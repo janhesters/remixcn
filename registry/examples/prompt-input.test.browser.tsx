@@ -1,4 +1,5 @@
-import type { RemixNode } from 'remix/component'
+import { ref } from 'remix/component'
+import type { Handle, RemixNode } from 'remix/component'
 import { render } from 'remix/component/test'
 import { renderToString } from 'remix/component/server'
 import * as assert from 'remix/assert'
@@ -71,6 +72,29 @@ function setup(t: TestContext, props: PromptInputProps = {}) {
     </PromptInput>,
   )
   return { ...result, sent }
+}
+
+/** A caller that shows a receipt for the sent message and moves focus to it once it renders. */
+function WithReceipt(handle: Handle) {
+  let sent = false
+  let receipt: HTMLButtonElement | undefined
+
+  return () => (
+    <div>
+      <PromptInput
+        onSubmit={() => {
+          sent = true
+          void handle.update()
+          handle.queueTask(() => receipt?.focus())
+        }}
+      />
+      {sent ? (
+        <button type="button" mix={ref((node: HTMLButtonElement) => (receipt = node))}>
+          Sent
+        </button>
+      ) : null}
+    </div>
+  )
 }
 
 describe('Prompt Input in the browser', () => {
@@ -191,6 +215,34 @@ describe('Prompt Input in the browser', () => {
     await act(() => pick(file, ['b.txt']))
     assert.deepEqual(chips(container), ['b.txt'])
     assert.equal(file.files?.length, 1)
+  })
+
+  it('moves focus to the cleared field when a send from Send turns it off', async (t) => {
+    let { container, act } = setup(t)
+    await act(() => wait())
+    let { form, textarea, send } = parts(container)
+
+    await act(() => type(textarea, 'Hello'))
+    send.focus()
+    await act(() => form.requestSubmit(send))
+    await act(() => wait())
+
+    assert.ok(send.disabled)
+    assert.equal(document.activeElement, textarea)
+  })
+
+  it('leaves focus where your onSubmit moved it once its own update rendered', async (t) => {
+    let { container, act } = mount(t, <WithReceipt />)
+    await act(() => wait())
+    let { form, textarea, send } = parts(container)
+
+    await act(() => type(textarea, 'Hello'))
+    send.focus()
+    await act(() => form.requestSubmit(send))
+    await act(() => wait())
+
+    assert.ok(send.disabled)
+    assert.equal(document.activeElement?.textContent, 'Sent')
   })
 
   it('keeps the text and the files when your onSubmit returns false', async (t) => {

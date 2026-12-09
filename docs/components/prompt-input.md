@@ -35,14 +35,14 @@ import { PromptInput } from '#remixcn/components/prompt-input.tsx'
 
 Prompt Input runs inside your client entry, as `PromptInputExample` does. It isn't one itself: an entry's props must serialize to JSON, so it couldn't take your `onSubmit` or your controls.
 
-With an `action`, the browser posts the text, the files and the hidden inputs of the controls inside to it as multipart form data, without `onSubmit` or before the script runs. `PromptInputForm` does that. Without an `action`, Send stays disabled until the script runs, so a message typed early waits for your `onSubmit` instead of going to the page's own URL. Typing and attaching work all along.
+Give it `onSubmit`, an `action`, or both. With an `action`, the browser posts the text, the files and the hidden inputs of the controls inside to it as multipart form data, without `onSubmit` or before the script runs. `PromptInputForm` does that. Without an `action`, Send stays disabled until the script runs, so a message typed early waits for your `onSubmit` instead of going to the page's own URL. With neither, the form has nowhere to send: once the script runs, Send posts to the page's own URL, as any form without an `action` does. Typing and attaching work all along.
 
 ## API
 
 ### `PromptInput`
 
 - `onSubmit(message, event)`: gets `{ text, files, formData }` once someone sends. The field clears afterwards; return `false` to keep the text and the files, such as when the send failed.
-- `action`: where the form posts without `onSubmit`.
+- `action`: where the form posts without `onSubmit`. Give it or `onSubmit`: with neither, a hydrated form posts to the page's own URL.
 - `name` and `filesName`: the field names of the text and the files, `text` and `files` by default.
 - `accept` and `multiple`: as on the file input. With `multiple={false}`, a new pick replaces the file.
 - `defaultValue`, `placeholder`, `disabled`: as usual. `disabled` turns off typing, attaching, removing and sending.
@@ -62,7 +62,7 @@ The attach button's and the chips' icons.
 
 - **Keyboard.** Enter sends, Shift+Enter adds a new line. Enter that ends an input method's composition only ends it, also in Safari, which reports such an Enter as `keyCode` 229 after `compositionend`.
 - **Files.** Each pick adds its files. Removing one moves focus to the next file's remove button, or to the attach button once none are left. The file input always holds the files the chips show, so a native post sends them. A status tells screen readers how many files are attached.
-- **Sending.** Send stays disabled while the text is blank. A send clears the text and the files; Enter leaves focus in the textarea.
+- **Sending.** Send stays disabled while the text is blank. A send clears the text and the files, which turns Send off. Enter leaves focus in the textarea, and a send from the Send button moves focus there, so it never drops onto the page.
 
 ## Source and behavior map
 
@@ -70,7 +70,7 @@ The attach button's and the chips' icons.
 | --- | --- | --- |
 | `<form onSubmit>` around `InputGroup` and `InputGroupTextarea` | `PromptInput` | A native form, also without JavaScript |
 | Attach `InputGroupButton` that clicks a hidden file input | A `<label>` styled as the button, for a visually hidden file input | Opens the picker without a script; the input keeps keyboard focus and draws its ring on the label |
-| Attachment chips in a `block-start` addon, each with a remove button | The same, with `Attachment size="sm"` | Fixed-width chips, so short names keep their remove button beside them |
+| Attachment chips in a `block-start` addon, each with a remove button | The same, with `Attachment size="sm"` | Fixed-width chips, so they line up. Attachment keeps a short name's remove button beside it at its natural width too |
 | Enter versus Shift+Enter with `requestSubmit()` | The same, through `isSendKey()` | Adds the input method checks |
 | `disabled={!canSend}` on send | The same, once the script runs | Before that, `required` on the textarea, and Send disabled without an `action` |
 | Model and effort menus before the send button | `children` | Model Selector's menus fit there |
@@ -80,7 +80,7 @@ The attach button's and the chips' icons.
 
 Automated, in Chromium and Firefox here, and WebKit in CI:
 
-- Enter sends and Shift+Enter adds a line, with real typing; an input method composition in Chromium commits with Enter and sends nothing.
+- Enter sends and Shift+Enter adds a line, with real typing; Enter on the Send button sends and moves focus to the cleared textarea; an input method composition in Chromium commits with Enter and sends nothing.
 - The attach button opens the browser's file picker, also without JavaScript; it's reached with Tab and shows a focus ring.
 - Removing files with Enter and Space moves focus to the next file, then to the attach button.
 - The native form posts the text, the files and the model, with and without a client entry; an empty message isn't sent.
