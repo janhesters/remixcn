@@ -518,7 +518,11 @@ const finishedSteps: ChainOfThoughtStepSeed[] = [
     label: 'Searched the web for image cache key',
     results: ['docs.example.com', 'status.example.com'],
   },
-  { id: 'docs', label: 'Read the image optimization docs', href: '#image-optimization' },
+  {
+    id: 'docs',
+    label: 'Read the image optimization docs',
+    href: 'https://nextjs.org/docs/app/api-reference/components/image',
+  },
   { id: 'code', label: 'Searched the code for cacheKey', files: ['app.config.ts', 'scripts/optimize-images.ts'] },
   { id: 'chart', label: 'Charted the last five deploys', chart: [40, 46, 52, 58, 92] },
 ]

@@ -130,7 +130,10 @@ describe('Chain of Thought, Reasoning and Plan examples', () => {
     // Tab moves from the step to the link step, past the badges, which aren't tab stops.
     await page.keyboard.press('Tab')
     assert.equal(await focusedText(page), 'Read the image optimization docs')
-    assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('href')), '#image-optimization')
+    assert.equal(
+      await page.evaluate(() => document.activeElement?.getAttribute('href')),
+      'https://nextjs.org/docs/app/api-reference/components/image',
+    )
 
     await summary.focus()
     await page.keyboard.press(' ')
@@ -150,6 +153,26 @@ describe('Chain of Thought, Reasoning and Plan examples', () => {
     let failed = example(page, 'Chain of thought: failed')
     await failed.getByRole('button', { name: 'Failed to search the web for image cache key (failed)' }).click()
     await failed.getByText('Search timed out after 30s').waitFor()
+  })
+
+  it("follow the finished summary's link step to the docs it read", async (t) => {
+    let { page } = await open(t)
+    // The docs are the real Image reference upstream links. The test answers for
+    // the site, so it runs offline and doesn't depend on that site's uptime.
+    await page
+      .context()
+      .route('https://nextjs.org/**', (route) =>
+        route.fulfill({ contentType: 'text/html', body: '<title>Image component reference</title>' }),
+      )
+    let link = example(page, 'Chain of thought: finished').getByRole('link', {
+      name: 'Read the image optimization docs',
+      exact: true,
+    })
+
+    await link.focus()
+    await page.keyboard.press('Enter')
+    await page.waitForURL('https://nextjs.org/docs/app/api-reference/components/image', { timeout: 5_000 })
+    assert.equal(await page.title(), 'Image component reference')
   })
 
   it("stream reasoning open while it runs and closed once it's done, and keep the reader's choice", async (t) => {
