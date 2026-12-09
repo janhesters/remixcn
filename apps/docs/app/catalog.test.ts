@@ -172,17 +172,17 @@ describe("the site's machine-readable files", () => {
     assert.equal(routes[0]!.page!.path, 'docs/')
     assert.ok(routes.every((route) => route.page!.path.startsWith('docs/')))
     assert.ok(!routes.some((route) => route.page!.path.startsWith('blocks/')))
-    let twins = routes.map((route) => ({
-      url: route.metadata.url,
-      markdown: `---\ntitle: "${route.page!.title}"\nurl: "${route.metadata.url}"\n---\n\nSome text: é ✓\n`,
-    }))
+    let twins = routes.map(
+      (route) => `---\ntitle: "${route.page!.title}"\nurl: "${route.metadata.url}"\n---\n\nSome text: é ✓\n`,
+    )
     let text = llmsFullTxt(twins)
     assert.equal(llmsFullTxt(twins), text)
     let at = -1
-    for (let twin of twins) {
-      let found = text.indexOf(twin.markdown)
-      assert.ok(found > at, `${twin.url} comes once, in order`)
-      assert.equal(text.indexOf(twin.markdown, found + 1), -1, twin.url)
+    for (let [index, twin] of twins.entries()) {
+      let url = routes[index]!.metadata.url
+      let found = text.indexOf(twin)
+      assert.ok(found > at, `${url} comes once, in order`)
+      assert.equal(text.indexOf(twin, found + 1), -1, url)
       at = found
     }
 
@@ -192,7 +192,7 @@ describe("the site's machine-readable files", () => {
       new RegExp(`is ${size} bytes, over its limit of ${size - 1} bytes`),
     )
     assert.equal(llmsFullTxt(twins, size), text)
-    assert.throws(() => llmsFullTxt([{ url: 'x', markdown: 'broken \ud800\n' }]), /isn't valid UTF-8/)
+    assert.throws(() => llmsFullTxt(['broken \ud800\n']), /isn't valid UTF-8/)
   })
 
   it('name the catalog entries without a page, so the site refuses to build', () => {
