@@ -6,7 +6,8 @@
 // with the arrows, a kept-open menubar menu that refuses a switch, a navigation
 // panel under the pointer, the shared surface
 // after a switch to the next navigation panel, forced colors,
-// right-to-left text, a menu at 320px with text at 200%, and a navigation
+// right-to-left text, a menu at 320px with text at 200%, the landmark a panel
+// takes from a button with an id of its own, and a navigation
 // panel the browser opens natively without JavaScript.
 // Run `bun run capture:menu-examples`.
 import { mkdirSync } from 'node:fs'
@@ -204,6 +205,20 @@ const shots: Shot[] = [
           Math.abs(surface.height - box.height) < 1,
         )
       })
+    },
+  },
+  {
+    name: 'navigation-menu-names-light',
+    width: desktop,
+    colorScheme: 'light',
+    example: 'navigation-names',
+    async prepare(page) {
+      // A button with an id of its own: its panel is the landmark Reports in Ledger.
+      await page
+        .locator('[data-example="navigation-names"]')
+        .getByRole('button', { name: 'Reports', exact: true })
+        .click()
+      await page.getByRole('navigation', { name: 'Reports in Ledger', exact: true }).waitFor()
     },
   },
   {
