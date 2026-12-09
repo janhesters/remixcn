@@ -1,6 +1,8 @@
 // The site search on the static build, as GitHub Pages serves it: titles,
 // headings and article text, the article index it loads once, its shortcuts
 // and its focus. test/site.ts holds the build and the helpers.
+import { setTimeout as delay } from 'node:timers/promises'
+
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
@@ -255,6 +257,76 @@ function settle(page: Page) {
   return page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
 }
 
+/**
+ * Holds one stage of the fallback each, for as long as the regression test
+ * says: `shortcut` keeps the page's main thread busy as it takes Ctrl+K, as a
+ * loaded runner's renderer can, and `answer` makes the route wait before it
+ * answers the index request. Both stay bounded, and a failed try releases the
+ * route at once.
+ */
+type FallbackHolds = { shortcut: number; answer: number }
+
+async function holdShortcut(page: Page, ms: number) {
+  if (ms <= 0) return
+  await page.evaluate((busy) => {
+    let held = (event: KeyboardEvent) => {
+      if (!event.ctrlKey || event.key.toLowerCase() !== 'k') return
+      window.removeEventListener('keydown', held, true)
+      let end = performance.now() + busy
+      while (performance.now() < end) {
+        // Keeps the main thread busy before the search takes the key.
+      }
+    }
+    window.addEventListener('keydown', held, true)
+  }, ms)
+}
+
+/**
+ * Opens the search with Ctrl+K while the article index answers 404, and
+ * checks the reader still finds pages by their titles and is told why.
+ */
+async function checkTitleFallback(t: TestContext, holds: FallbackHolds = { shortcut: 0, answer: 0 }) {
+  let { page, problems } = await open(t, button)
+  let trace = await traceSearchFallback(t, page)
+  let release = new AbortController()
+  t.after(() => release.abort())
+  await holdShortcut(page, holds.shortcut)
+  await page.route(`**${searchIndexUrl}`, async (route) => {
+    trace.note(`route got the index request ${searchIndexUrl}`)
+    if (holds.answer > 0) await delay(holds.answer, undefined, { signal: release.signal }).catch(() => {})
+    await route.fulfill({ status: 404, body: 'Not found' })
+    trace.note('route fulfilled the 404')
+  })
+  await trace.run(async () => {
+    // The notice can only show once the page has the 404, so its five seconds
+    // start there: a stall before the answer fails on the response, a notice
+    // that never renders fails on the footer (PR #270's CI run 46936221644).
+    let refused = page.waitForResponse((response) => new URL(response.url()).pathname === searchIndexUrl)
+    trace.note('response wait started')
+
+    trace.note('test sends Ctrl+K')
+    await page.keyboard.press('Control+k')
+    trace.note('Ctrl+K press returned')
+    let search = await searchReady(page)
+    trace.note('search ready')
+    assert.equal((await refused).status(), 404)
+    trace.note('response wait returned')
+    await waitForText(search.locator('[data-docs-search-footer]'), 'the article index didn’t load')
+    trace.note('test saw the fallback notice')
+    await page.keyboard.type('select')
+    await waitForText(search.getByRole('option', { selected: true }), /^Select$/)
+    assert.equal(await search.locator('[data-docs-search-result]').count(), 0)
+
+    await page.keyboard.press('Control+a')
+    await page.keyboard.type('the cascade layers')
+    await waitForText(search.getByRole('status'), 'No results found.')
+    assert.deepEqual(
+      problems.map((problem) => problem.replace(/ https?:\/\/[^/]+/, ' ')),
+      [`404 ${searchIndexUrl}`],
+    )
+  })
+}
+
 describe('the search', () => {
   it('ranks Button first for its title, with its install command, and opens it', async (t) => {
     let { page, problems } = await open(t, href('docs/'))
@@ -475,40 +547,13 @@ describe('the search', () => {
   })
 
   it('finds pages by their titles when the index fails to load, and says so', async (t) => {
-    let { page, problems } = await open(t, button)
-    let trace = await traceSearchFallback(t, page)
-    await page.route(`**${searchIndexUrl}`, (route) => {
-      trace.note(`route got the index request ${searchIndexUrl}`)
-      return route.fulfill({ status: 404, body: 'Not found' }).then(() => trace.note('route fulfilled the 404'))
-    })
-    await trace.run(async () => {
-      // The notice can only show once the page has the 404, so its five seconds
-      // start there: a stall before the answer fails on the response, a notice
-      // that never renders fails on the footer (PR #270's CI run 46936221644).
-      let refused = page.waitForResponse((response) => new URL(response.url()).pathname === searchIndexUrl)
-      trace.note('response wait started')
+    await checkTitleFallback(t)
+  })
 
-      trace.note('test sends Ctrl+K')
-      await page.keyboard.press('Control+k')
-      trace.note('Ctrl+K press returned')
-      let search = await searchReady(page)
-      trace.note('search ready')
-      assert.equal((await refused).status(), 404)
-      trace.note('response wait returned')
-      await waitForText(search.locator('[data-docs-search-footer]'), 'the article index didn’t load')
-      trace.note('test saw the fallback notice')
-      await page.keyboard.type('select')
-      await waitForText(search.getByRole('option', { selected: true }), /^Select$/)
-      assert.equal(await search.locator('[data-docs-search-result]').count(), 0)
-
-      await page.keyboard.press('Control+a')
-      await page.keyboard.type('the cascade layers')
-      await waitForText(search.getByRole('status'), 'No results found.')
-      assert.deepEqual(
-        problems.map((problem) => problem.replace(/ https?:\/\/[^/]+/, ' ')),
-        [`404 ${searchIndexUrl}`],
-      )
-    })
+  // Regression: the 404 came within five seconds of its request, but the wait
+  // counted from before Ctrl+K and timed out on a loaded CI runner; #616.
+  it('finds pages by their titles when the shortcut and the 404 are each slow, within their own five seconds', async (t) => {
+    await checkTitleFallback(t, { shortcut: 3_000, answer: 2_500 })
   })
 })
 
