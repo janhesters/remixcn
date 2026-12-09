@@ -9,8 +9,10 @@ import { join, relative, sep } from 'node:path'
 import { commit, readSetUpProject } from './add.ts'
 import type { Change, Context, FileResult, WriteOptions } from './add.ts'
 import { placeFiles } from './install.ts'
+import { fontStyleSheet } from './preset-files.ts'
 import {
   checkPresetIcons,
+  fontStyleSheetPath,
   mergePreset,
   presetField,
   presetFile,
@@ -72,6 +74,9 @@ export async function apply(options: ApplyOptions, context: Context): Promise<Ap
   let current = readText(stylesheet)
   let content = presetStyleSheetFile(next)
   let written = current === undefined || current === content || (kept && current === presetStyleSheetFile(kept))
+  // fonts.css is remixcn's to replace the same way: an edited one still asks first.
+  let fonts = join(directories.lib, fontStyleSheetPath)
+  let fontsWritten = takesFonts && kept?.parts.includes('font') && readText(fonts) === fontStyleSheet(kept.config)
 
   let changes: Change[] = [
     {
@@ -81,11 +86,13 @@ export async function apply(options: ApplyOptions, context: Context): Promise<Ap
     },
     { path: stylesheet, content, merge: !!written },
     ...(takesFonts
-      ? await presetFileChanges(next, {
-          lib: directories.lib,
-          registries: registries(),
-          fetchBytes: context.fetchBytes,
-        })
+      ? (
+          await presetFileChanges(next, {
+            lib: directories.lib,
+            registries: registries(),
+            fetchBytes: context.fetchBytes,
+          })
+        ).map((change) => (change.path === fonts && fontsWritten ? { ...change, merge: true } : change))
       : []),
   ]
 
