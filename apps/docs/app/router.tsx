@@ -94,6 +94,53 @@ function clientModules() {
 
 type Respond = () => Response | Promise<Response>
 
+interface RenderedPage {
+  status: number
+  headers: Headers
+  body: Uint8Array<ArrayBuffer>
+}
+
+/**
+ * Each HTML page, rendered once through a request of the cache's own, which no
+ * reader holds, so a reader who cancels never cuts the render short. Every
+ * reader, the page's Markdown twin and the search index get the same bytes,
+ * and the static build writes the very page its twin was read from. A render
+ * that fails or answers with a server error is tried again on the next request.
+ */
+function createPageCache(fetch: (request: Request) => Promise<Response>) {
+  let own = new WeakSet<Request>()
+  let rendered = new Map<string, Promise<RenderedPage>>()
+  let load = (url: string) => {
+    let page = rendered.get(url)
+    if (!page) {
+      let request = new Request(new URL(url, 'http://localhost'))
+      own.add(request)
+      page = fetch(request).then(async (response) => {
+        let body = new Uint8Array(await response.arrayBuffer())
+        if (response.status >= 500) throw new Error(`${url} answered ${response.status}`)
+        return { status: response.status, headers: response.headers, body }
+      })
+      rendered.set(url, page)
+      page.catch(() => rendered.delete(url))
+    }
+    return page
+  }
+  return {
+    /** Answers a reader of the page at `url` from the cache, and the cache's own request with a render. */
+    async serve(url: string, request: Request, render: () => Response | Promise<Response>) {
+      if (own.has(request)) return render()
+      let { status, headers, body } = await load(url)
+      return new Response(body, { status, headers })
+    },
+    /** The HTML of the page at `url`, which must answer `status`. */
+    async html(url: string, status = 200) {
+      let page = await load(url)
+      if (page.status !== status) throw new Error(`${url} answered ${page.status}, not ${status}`)
+      return new TextDecoder().decode(page.body)
+    },
+  }
+}
+
 const respond =
   (body: string | Uint8Array<ArrayBuffer>, type: string): Respond =>
   () =>
@@ -253,16 +300,13 @@ export async function createDocsSite(options: DocsSiteOptions = {}) {
   }
 
   let router = createRouter({ middleware: [render({ assets })] })
+  let cache = createPageCache((request) => router.fetch(request))
   router.get(
     `${basePath}assets/*`,
     async ({ request }) => (await assets.fetch(request)) ?? new Response('Not found', { status: 404 }),
   )
   // The HTML this router renders for a page, which the search index and the Markdown files read.
-  let renderPage = async (url: string, status = 200) => {
-    let response = await router.fetch(new Request(new URL(url, 'http://localhost')))
-    if (response.status !== status) throw new Error(`${url} answered ${response.status}, not ${status}`)
-    return response.text()
-  }
+  let renderPage = (url: string, status = 200) => cache.html(url, status)
   // Read once, from the pages this router renders, the first time anyone asks.
   let searchIndex: Promise<string> | undefined
   router.get(createNoticesUrl, () => {
@@ -273,7 +317,10 @@ export async function createDocsSite(options: DocsSiteOptions = {}) {
     return new Response(await searchIndex, { headers: { 'Content-Type': 'application/json; charset=utf-8' } })
   })
   for (let page of pages) {
-    router.get(href(page.path), (context) => context.render(<DocsDocument page={page} assets={site} />))
+    let url = href(page.path)
+    router.get(url, (context) =>
+      cache.serve(url, context.request, () => context.render(<DocsDocument page={page} assets={site} />)),
+    )
   }
   // Each block's preview page, then the page the gallery frames in its place, where it has one.
   let previews = (
@@ -291,16 +338,26 @@ export async function createDocsSite(options: DocsSiteOptions = {}) {
   ).flat()
   for (let preview of previews) {
     router.get(preview.url, (context) =>
-      context.render(
-        <BlockViewDocument metadata={preview.metadata} Page={preview.Page} props={preview.props} assets={site} />,
+      cache.serve(preview.url, context.request, () =>
+        context.render(
+          <BlockViewDocument metadata={preview.metadata} Page={preview.Page} props={preview.props} assets={site} />,
+        ),
       ),
     )
   }
   let canvases = await createCanvases()
   let items = createItems(canvases)
-  router.get(href(createPath), (context) => context.render(<CreateDocument items={items} assets={site} />))
+  router.get(href(createPath), (context) =>
+    cache.serve(href(createPath), context.request, () =>
+      context.render(<CreateDocument items={items} assets={site} />),
+    ),
+  )
   for (let canvas of canvases) {
-    router.get(canvas.preview, (context) => context.render(<CreatePreviewDocument canvas={canvas} assets={site} />))
+    router.get(canvas.preview, (context) =>
+      cache.serve(canvas.preview, context.request, () =>
+        context.render(<CreatePreviewDocument canvas={canvas} assets={site} />),
+      ),
+    )
   }
   // Every HTML page the site emits, with its metadata: the pages, the blocks' previews, the Create editor and its canvases, then the not-found page.
   let routes: SiteRoute[] = [
@@ -390,7 +447,10 @@ export async function createDocsSite(options: DocsSiteOptions = {}) {
     if (pageUrls.includes(withSlash)) {
       return new Response(null, { status: 301, headers: { Location: withSlash } })
     }
-    return context.render(<NotFoundDocument assets={site} />, { status: 404 })
+    // Every unknown path shows the one not-found page, which the static build writes as 404.html.
+    return cache.serve(notFoundPath, context.request, () =>
+      context.render(<NotFoundDocument assets={site} />, { status: 404 }),
+    )
   })
 
   return {
