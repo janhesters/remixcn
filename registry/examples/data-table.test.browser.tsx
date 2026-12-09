@@ -51,6 +51,45 @@ async function until(check: () => boolean, what: string) {
   }
 }
 
+/**
+ * Holds every timer of `delay` milliseconds, as DataTableServer's made-up
+ * server sets one for each answer, until the test calls answer(). A timer the
+ * page clears leaves the hold. Other timers run as usual.
+ */
+function holdAnswers(t: TestContext, delay: number) {
+  let held = new Map<number, () => void>()
+  let originalSet = window.setTimeout
+  let originalClear = window.clearTimeout
+  window.setTimeout = ((handler: TimerHandler, ms?: number, ...rest: unknown[]) => {
+    if (ms !== delay || typeof handler !== 'function') return originalSet(handler, ms, ...rest)
+    let id = originalSet(() => {}, 2 ** 31 - 1)
+    held.set(id, () => handler(...rest))
+    return id
+  }) as typeof setTimeout
+  window.clearTimeout = ((id?: number) => {
+    if (id !== undefined) held.delete(id)
+    originalClear(id)
+  }) as typeof clearTimeout
+  t.after(() => {
+    window.setTimeout = originalSet
+    window.clearTimeout = originalClear
+    for (let id of held.keys()) originalClear(id)
+  })
+  return {
+    delay,
+    pending: () => held.size,
+    /** Answers the oldest request the server still holds. */
+    answer() {
+      let [first] = held
+      assert.ok(first, 'the server holds no request')
+      let [id, run] = first
+      held.delete(id)
+      originalClear(id)
+      run()
+    },
+  }
+}
+
 function rowIds(container: HTMLElement) {
   return [...container.querySelectorAll('tr[data-row-id]')].map((row) => row.getAttribute('data-row-id'))
 }
@@ -802,11 +841,11 @@ describe('Data Table in the browser', () => {
   })
 
   it('shows server results, marks itself busy while it waits, and stops waiting once it is removed', async (t) => {
-    // The made-up server answers after a delay the busy state can't outlast
-    // before it's read, also in a Firefox frame that runs few animation frames
-    // (PR #193's Firefox run read no attribute with a 40ms delay).
-    let delay = 1_000
-    let { container, cleanup } = render(<DataTableServer rows={many} delay={delay} />)
+    // The test answers for the made-up server, so the busy state holds until
+    // it's read, also in a Firefox frame that runs few animation frames (PR
+    // #193's Firefox run read no attribute with a 40ms delay, #378).
+    let server = holdAnswers(t, 60_000)
+    let { container, cleanup } = render(<DataTableServer rows={many} delay={server.delay} />)
     let cleaned = false
     t.after(() => {
       if (!cleaned) cleanup()
@@ -818,10 +857,18 @@ describe('Data Table in the browser', () => {
     let table = () => container.querySelector('table')!
     container.querySelector<HTMLAnchorElement>('[data-page-link="next"]')!.click()
     await until(() => table().getAttribute('aria-busy') === 'true', 'the table marks itself busy')
+    await frames()
+    assert.equal(table().getAttribute('aria-busy'), 'true', 'the table stays busy while the answer is held')
+    assert.deepEqual(rowIds(container), ['p1', 'p2'])
+    assert.equal(server.pending(), 1)
+
+    server.answer()
     await until(() => !table().hasAttribute('aria-busy'), 'the table stops being busy')
     assert.deepEqual(rowIds(container), ['p3', 'p4'])
 
     type(container.querySelector<HTMLInputElement>('input[type="search"]')!, 'fail')
+    await until(() => server.pending() === 1, 'the table asks for the filtered rows')
+    server.answer()
     await until(
       () => container.querySelector('[role="alert"]')?.textContent?.includes('failed') === true,
       'the failure shows',
@@ -832,9 +879,11 @@ describe('Data Table in the browser', () => {
     window.addEventListener('error', listener)
     t.after(() => window.removeEventListener('error', listener))
     type(container.querySelector<HTMLInputElement>('input[type="search"]')!, 'user')
+    await until(() => server.pending() === 1, 'the table asks again')
     cleanup()
     cleaned = true
-    await new Promise((resolve) => setTimeout(resolve, delay + 200))
+    assert.equal(server.pending(), 0, 'the removed table drops the answer it waited for')
+    await frames()
     assert.deepEqual(errors, [])
   })
 })

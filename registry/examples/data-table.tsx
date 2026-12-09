@@ -147,6 +147,12 @@ export interface DataTableModel<Row> {
    * other pages are the server's.
    */
   selectedMatching: number | undefined
+  /**
+   * The selected ids whose rows match the filters, in selection order, for an
+   * action on the selected rows the filters show. With `rowCount`, undefined,
+   * since only your server knows which match.
+   */
+  selectedMatchingIds: string[] | undefined
   /** How many selected rows the filters hide, or undefined when `selectedMatching` is. */
   selectedHidden: number | undefined
   /** Whether all, some or none of the current page's rows are selected. */
@@ -332,11 +338,13 @@ export function dataTableModel<Row>(
 
   let selected = server ? [...new Set(state.selected)] : [...new Set(state.selected)].filter((id) => seen.has(id))
   let chosen = new Set(selected)
+  let matchingIds = server ? undefined : new Set(matching.map((row) => ids.get(row)!))
+  let selectedMatchingIds = matchingIds && selected.filter((id) => matchingIds.has(id))
   let selectedMatching = server
     ? selectedRowCount === undefined
       ? undefined
       : Math.min(selected.length, Math.max(0, selectedRowCount))
-    : matching.filter((row) => chosen.has(ids.get(row)!)).length
+    : selectedMatchingIds!.length
   let modelRows = pageRows.map((row) => {
     let id = ids.get(row)!
     return { id, row, selected: chosen.has(id) }
@@ -350,6 +358,7 @@ export function dataTableModel<Row>(
     pageCount,
     selected,
     selectedMatching,
+    selectedMatchingIds,
     selectedHidden: selectedMatching === undefined ? undefined : selected.length - selectedMatching,
     pageSelection: dataTablePageSelection(
       selected,
@@ -1373,8 +1382,7 @@ export const DataTableControlled = clientEntry(
 
     return () => {
       let model = dataTableModel(rows, columns, state, { getRowId: (payment) => payment.id })
-      let shown = new Set(filterDataTableRows(rows, columns, state.filters).map((payment) => payment.id))
-      let matchingSelected = model.selected.filter((id) => shown.has(id))
+      let matchingSelected = model.selectedMatchingIds ?? []
 
       return (
         <div mix={[stackStyles, ref((element) => (root = element as HTMLElement))]}>
