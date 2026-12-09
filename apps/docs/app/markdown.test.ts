@@ -7,7 +7,7 @@ import { articleMarkdown, fenceInfo, pageMarkdown } from './markdown.ts'
 import { articles } from './pages.ts'
 import { createDocsSite } from './router.tsx'
 import { manualItems } from './reference.ts'
-import { canonicalUrl, href, manualHref, markdownAliases, markdownHref, publicUrl } from './site.ts'
+import { canonicalUrl, href, manualHref, markdownAliases, markdownHref, publicUrl, searchIndexUrl } from './site.ts'
 
 const info = {
   title: 'Field',
@@ -344,6 +344,64 @@ describe('the Markdown files', () => {
       let notFound = await (await get('/404.md')).text()
       assert.ok(notFound.includes('\n# Page not found\n'))
       assert.ok(notFound.includes(`[Browse the components](${canonicalUrl('docs/components/')})`))
+    } finally {
+      await site.close()
+    }
+  })
+
+  it('reads each twin from the page the site serves, rendering each page once for its twin, the search index and its readers', async () => {
+    let site = await createDocsSite()
+    let get = async (url: string, status = 200) => {
+      let response = await site.fetch(new Request(new URL(url, 'http://localhost')))
+      assert.equal(response.status, status, url)
+      return response.text()
+    }
+    try {
+      // Each render names its client entries and their parts anew, so a page rendered twice differs.
+      let button = href('docs/components/button/')
+      let preview = href('blocks/view/sidebar-07/')
+      let twin = await get(markdownHref('docs/components/button/'))
+      await get(searchIndexUrl)
+      await get(markdownHref('blocks/view/sidebar-07/'))
+      await get('/404.md')
+      let page = await get(button)
+      assert.equal(await get(button), page)
+      let route = site.routes.find((candidate) => candidate.url === button)!
+      assert.equal(
+        twin,
+        pageMarkdown(
+          page,
+          { title: route.page!.title, description: route.page!.summary, url: route.metadata.url },
+          'article',
+        ),
+      )
+      let block = await get(preview)
+      assert.match(block, /data-slot="sidebar-container"[^>]* id="/, 'the preview names its parts')
+      assert.equal(await get(preview), block)
+      assert.equal(await get('/404.html', 404), await get('/not-a-page/', 404))
+    } finally {
+      await site.close()
+    }
+  })
+
+  it('gives later readers the whole page and its twin when a reader cancels while the page renders', async () => {
+    let site = await createDocsSite()
+    let url = new URL(href('docs/components/card/'), 'http://localhost')
+    try {
+      let reader = new AbortController()
+      let canceled = site.fetch(new Request(url, { signal: reader.signal }))
+      reader.abort()
+      await canceled.then(
+        (response) => response.text(),
+        () => undefined,
+      )
+
+      let response = await site.fetch(new Request(url))
+      assert.equal(response.status, 200)
+      let page = await response.text()
+      assert.match(page, /data-docs-page[\s\S]*<\/html>\s*(<!--[^>]*-->)?$/)
+      let twin = await (await site.fetch(new Request(new URL(markdownHref('docs/components/card/'), url)))).text()
+      assert.ok(twin.includes('\n# Card\n'), twin.slice(0, 300))
     } finally {
       await site.close()
     }
