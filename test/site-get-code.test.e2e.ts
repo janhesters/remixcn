@@ -220,6 +220,8 @@ describe('Get Code in the Create editor', () => {
       )
       // Only the full preset replaces the app's icons.tsx, which shadcn asks about first.
       assert.equal(await dialog(page).locator('[data-get-code-replace]').count(), mode === 'full' ? 1 : 0, title)
+      // The modes that write fonts.css say which faces it loads.
+      assert.equal(await dialog(page).locator('[data-get-code-fonts]').count(), mode === 'theme' ? 0 : 1, title)
       // Every mode asks before it replaces a preset file the app has with other content.
       assert.match((await dialog(page).locator('[data-get-code-keep]').textContent()) ?? '', /answer y/, title)
     }
@@ -246,6 +248,8 @@ describe('Get Code in the Create editor', () => {
     )
     let copied = await copyFrom(page, 'Copy Theme')
     assert.equal(copied, themeCss(mono))
+    // The copy names the fonts without loading a file, so the app loads the faces itself, as the panel says.
+    assert.doesNotMatch(copied, /@font-face|@import|url\(/, 'the copied tokens load no font file')
 
     // An app with another preset's stylesheets from Get Code links theme.css, then them; the copied CSS comes last, as the panel says.
     let theme = readFileSync(new URL('../registry/lib/theme.css', import.meta.url), 'utf8')
