@@ -1,8 +1,9 @@
 // Captures the Attachment, Bubble, Marker and Message examples in headless
 // Chromium for UI reviews: the desktop page in both themes, the narrow page
 // in both themes in three parts, and the important non-default states:
-// picked files with local previews, a failed image, a canceled upload with
-// keyboard focus, the preview dialog, a link trigger's focus ring in forced
+// picked files with local previews, short names at their natural width, a
+// failed image, a canceled upload with keyboard focus, the preview dialog, a
+// link trigger's focus ring in forced
 // colors, copied and failed messages, right-to-left text, long names on a
 // narrow screen with text at 200%, and the scrollable group's fade at the
 // start, midway, at the end, and at the start in right-to-left text.
@@ -201,7 +202,8 @@ const shots: Shot[] = [
     colorScheme: 'light',
     clip: '[data-example="marker-status"]',
   },
-  { name: 'right-to-left-dark', width: desktop, colorScheme: 'dark', clip: '#direction' },
+  { name: 'short-names-light', width: desktop, colorScheme: 'light', clip: '[data-example="attachment-short-names"]' },
+  { name: 'right-to-left-dark', width: desktop, colorScheme: 'dark', clip: 'section[aria-labelledby="direction"]' },
   ...(['start', 'middle', 'end'] as const).map((place): Shot => ({
     name: `group-scroll-fade-${place}-light`,
     width: desktop,
