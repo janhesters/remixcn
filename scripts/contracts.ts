@@ -346,7 +346,7 @@ function checkReconciliation(catalog: Catalog): string[] {
   let problems: string[] = []
   let { reconciliation, entries } = catalog
   let components = entries.filter((entry) => entry.kind === 'component')
-  let companions = reconciliation.companionRecipes ?? []
+  let companions = [...new Set(reconciliation.companionRecipes)]
   let recipes = entries
     .filter((entry) => entry.kind === 'recipe' && !companions.includes(entry.name))
     .map((entry) => entry.name)

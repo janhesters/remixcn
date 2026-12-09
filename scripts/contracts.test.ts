@@ -480,6 +480,25 @@ describe('checkCatalog', () => {
     assert.deepEqual(checkCatalog(catalog), [])
   })
 
+  it('counts a companion recipe listed twice once', () => {
+    let catalog = validCatalog()
+    catalog.reconciliation.companionRecipes = ['form', 'form']
+    catalog.entries.push({
+      name: 'form',
+      title: 'Form',
+      kind: 'recipe',
+      batch: 1,
+      source:
+        'https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/forms/react-hook-form.mdx',
+      docs: 'https://ui.shadcn.com/docs/forms/react-hook-form',
+      dependsOn: ['button'],
+      upstreamImports: ['react-hook-form'],
+      target: 'registry/examples/form.tsx',
+    })
+
+    assert.deepEqual(checkCatalog(catalog), [])
+  })
+
   it('keeps companion recipes to recipe entries, and other entries to Components pages', () => {
     let catalog = validCatalog()
     catalog.reconciliation.companionRecipes = ['button']
