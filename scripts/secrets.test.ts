@@ -6,6 +6,8 @@ import {
   mkdtempSync,
   readdirSync,
   readFileSync,
+  readlinkSync,
+  realpathSync,
   rmSync,
   symlinkSync,
   writeFileSync,
@@ -22,6 +24,7 @@ import { describe, it } from 'remix/test'
 import { createSecretScanner, exactUtf8, findSecrets, isSecretFile, showPath } from './secrets.ts'
 import type { SecretFinding } from './secrets.ts'
 import { readTrace, traceChunkBytes, traceLimits } from './trace-scan.ts'
+import type { TraceLimits } from './trace-scan.ts'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 
@@ -516,6 +519,17 @@ function traceRecords(bytes: number) {
   return Buffer.alloc(bytes, '{"type":"log","message":"waiting"}\n')
 }
 
+/** The paths of the files this process holds open, as Linux lists them. */
+function openFiles() {
+  return readdirSync('/proc/self/fd').flatMap((descriptor) => {
+    try {
+      return [readlinkSync(`/proc/self/fd/${descriptor}`)]
+    } catch {
+      return []
+    }
+  })
+}
+
 describe('readTrace', () => {
   function traceFile(t: { after(cleanup: () => void): void }, content: Buffer) {
     let directory = mkdtempSync(join(tmpdir(), 'remixcn-trace-'))
@@ -561,6 +575,22 @@ describe('readTrace', () => {
       }
     }
   })
+
+  it(
+    'reads its options before it opens the file, so an option that fails leaves no file open',
+    { skip: process.platform === 'linux' ? false : "only Linux lists a process's open files in /proc/self/fd" },
+    (t) => {
+      let path = realpathSync(traceFile(t, traceRecords(1024)))
+      let failing = {
+        get limits(): TraceLimits {
+          throw new Error('an invented option failure')
+        },
+      }
+
+      assert.throws(() => readTrace(path, failing), /an invented option failure/)
+      assert.ok(!openFiles().includes(path), 'no descriptor of this process still names the trace')
+    },
+  )
 
   it(
     'holds every byte of a file that grows past the size it had when it opened',
