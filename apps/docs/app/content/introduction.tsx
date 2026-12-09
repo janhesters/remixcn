@@ -22,8 +22,7 @@ export const page: DocsPage = {
   path: 'docs/',
   title: 'Introduction',
   crumbTitle: 'Docs',
-  summary:
-    'RemixCN brings shadcn components to Remix V3: a Remix V3 component library whose source you copy into your app and own.',
+  summary: "RemixCN is shadcn/ui's component catalog for Remix V3, as source you copy into your app and own.",
   seo: {
     title: 'RemixCN docs: shadcn/ui for Remix',
     description:
@@ -50,8 +49,8 @@ export const page: DocsPage = {
           <Code>css()</Code> styles, with no React, Tailwind or headless UI kit.
         </li>
         <li>
-          <strong>Distribution:</strong> a Remix 3 shadcn registry in shadcn's format, so shadcn's CLI copies an item
-          with every file it imports.
+          <strong>Distribution:</strong> a registry in shadcn's format, so its CLI copies an item with every file it
+          imports.
         </li>
         <li>
           <strong>Accessible defaults:</strong> shadcn's Neutral theme in light and dark, with text and focus contrast
