@@ -5,8 +5,11 @@ import {
   shadcnAddCommand,
   shadcnCommands,
   shadcnDiscoveryCommands,
+  shadcnPackage,
   shadcnRun,
   shadcnUrlCommand,
+  testedShadcnRun,
+  testedShadcnVersion,
 } from '../install.ts'
 import type { DocsPage } from '../page.ts'
 import { A, Code, H3, List, P, ReferenceTable, Rule, Section, Snippet } from '../ui.tsx'
@@ -47,7 +50,7 @@ export const guideCommands = {
   overwrite: `${shadcnCommands.namespaced} --overwrite`,
 }
 
-/** The options of `shadcn add` a RemixCN app uses, as `npx shadcn@latest add --help` lists them. */
+/** The options of `shadcn add` a RemixCN app uses, as the tested release's `add --help` lists them. */
 const addOptions: Array<[option: string, does: string]> = [
   ['-y, --yes', 'Skips the confirmation prompts.'],
   ['-o, --overwrite', 'Replaces files whose content differs from the registry, without asking.'],
@@ -69,7 +72,7 @@ const searchOptions: Array<[option: string, does: string]> = [
   ['-c, --cwd <cwd>', "The app's root, whose components.json names the registries."],
 ]
 
-/** What shadcn's CLI says when something goes wrong, and what to do, as shadcn 4.24.1 prints it. */
+/** What shadcn's CLI says when something goes wrong, and what to do, as the tested shadcn release prints it. */
 const troubles: Array<[says: string, fix: string]> = [
   [
     `Unknown registry "${namespace}". Make sure it is defined under "registries" in your components.json or package.json file`,
@@ -147,6 +150,12 @@ export const page: DocsPage = {
           Each command starts with <Code>{shadcnRun}</Code>. <Code>{shadcnRun} &lt;command&gt; --help</Code> prints its
           options. The <A to="docs/mcp/">MCP guide</A> covers <Code>mcp</Code>, which serves the same registry to an AI
           client.
+        </P>
+        <P>
+          <Code>{shadcnPackage}</Code> runs shadcn's newest release. RemixCN's tests run every command on this page with
+          shadcn {testedShadcnVersion}, and the options and errors below are that release's. To repeat a command with
+          it, start it as <Code>{testedShadcnRun}</Code> instead, such as{' '}
+          <Code>{`${testedShadcnRun} view ${namespace}/button`}</Code>.
         </P>
         <Rule />
         <H3 id="command-add">add</H3>

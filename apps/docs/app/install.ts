@@ -2,6 +2,8 @@
 // registry, and the commands every page shows, copies, indexes and exports,
 // from one formatter. test/shadcn.test.e2e.ts follows these steps with shadcn's
 // CLI, and test/cli.test.ts copies files by hand with the same values.
+import { readFileSync } from 'node:fs'
+
 import { defaultDirectories } from '../../../packages/cli/src/init.ts'
 import { defaultAliases, defaultNamespace, defaultRegistryUrl } from '../../../packages/cli/src/project.ts'
 import { addItems, runPackage, writeFileCommand } from './public/shell-commands.ts'
@@ -66,6 +68,18 @@ export const shadcnPackage = 'shadcn@latest'
 
 /** How every command starts shadcn's published CLI. */
 export const shadcnRun = runPackage(shadcnRunner, shadcnPackage)
+
+/**
+ * The shadcn release RemixCN's tests run every documented command with: the
+ * workspace's pinned development dependency, which test/shadcn.test.e2e.ts
+ * checks it runs.
+ */
+export const testedShadcnVersion: string = JSON.parse(
+  readFileSync(new URL('../../../package.json', import.meta.url), 'utf8'),
+).devDependencies.shadcn
+
+/** How a reader starts the tested shadcn release instead of the newest one. */
+export const testedShadcnRun = runPackage(shadcnRunner, `shadcn@${testedShadcnVersion}`)
 
 /** An item's address in the @remixcn namespace, such as `@remixcn/button`. */
 export const itemAddress = (name: string) => `${defaultNamespace}/${name}`

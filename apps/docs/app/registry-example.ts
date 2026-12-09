@@ -12,7 +12,7 @@ import type { Catalog, CatalogItem, Registry } from '../../../packages/cli/src/r
 import { defaultDirectories } from '../../../packages/cli/src/init.ts'
 import { supportedRemix } from '../../../packages/cli/src/project.ts'
 import { allowsJsx, findCssImports, findScriptImports } from '../../../packages/cli/src/source.ts'
-import { packageImports, shadcnComponentsJson, shadcnRun } from './install.ts'
+import { packageImports, shadcnComponentsJson, shadcnRun, testedShadcnVersion } from './install.ts'
 import { repository } from './site.ts'
 
 const fixture = new URL('../../../test/fixtures/registries/installable/', import.meta.url)
@@ -204,7 +204,7 @@ const workspace = JSON.parse(readFileSync(new URL('../../../package.json', impor
 /** The versions the walkthrough's test runs with. */
 export const checkedWith = {
   remix: supportedRemix,
-  shadcn: workspace.devDependencies.shadcn!,
+  shadcn: testedShadcnVersion,
   typescript: workspace.devDependencies.typescript!,
   node: workspace.engines.node.replace(/^>=/, ''),
 }
