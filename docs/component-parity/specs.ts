@@ -7,11 +7,14 @@ import { batch410, typography410 } from './batches/410/specs.ts'
 /**
  * Where an example's preview sits: the first match of `selector` after the
  * heading with `heading` as its id and before the next heading of the same or
- * a higher level, or the first match on the page without `heading`.
+ * a higher level, with `namedSections` the next such heading with an id, or
+ * the first match on the page without `heading`.
  */
 export interface Locate {
   selector: string
   heading?: string
+  /** Ends the section only at a heading with an id, for a page whose sections hold headings of their own without ids. */
+  namedSections?: boolean
 }
 
 export interface ExampleSpec {
@@ -2073,8 +2076,8 @@ specs.push(
 )
 
 // The reference's chart steps hold headings of their own, without ids, before
-// their previews, so a step's preview is the first one after its heading.
-const chartStep = (heading: string): Locate => ({ selector: `#${heading} ~ .preview, #${heading} ~ * .preview` })
+// their previews, so a step's section ends at the next heading with an id.
+export const chartStep = (heading: string): Locate => ({ selector: '.preview', heading, namedSections: true })
 
 // Batch #246: Chart, Progress and Slider. The batch's own script,
 // batches/246/interactions.ts, drives their hovers, buttons, keys and drags.
@@ -2179,28 +2182,24 @@ specs.push(
         id: 'add-a-grid',
         title: 'Add a Grid',
         shadcn: chartStep('add-a-grid'),
-        note: "The reference's preview is the first after #add-a-grid",
         remixcn: remixcnPreview('ChartStepGrid'),
       },
       {
         id: 'add-an-axis',
         title: 'Add an Axis',
         shadcn: chartStep('add-an-axis'),
-        note: "The reference's preview is the first after #add-an-axis",
         remixcn: remixcnPreview('ChartStepAxis'),
       },
       {
         id: 'add-tooltip',
         title: 'Add Tooltip',
         shadcn: chartStep('add-tooltip'),
-        note: "The reference's preview is the first after #add-tooltip",
         remixcn: remixcnPreview('ChartStepTooltip'),
       },
       {
         id: 'add-legend',
         title: 'Add Legend',
         shadcn: chartStep('add-legend'),
-        note: "The reference's preview is the first after #add-legend",
         remixcn: remixcnPreview('ChartStepLegend'),
       },
       {

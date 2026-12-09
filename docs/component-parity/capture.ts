@@ -215,7 +215,7 @@ export type Presence = 'missing' | 'rootless' | 'found'
 /** Marks an example's preview, so a locator finds it, and says whether it holds the component's root. */
 export async function locatePreview(page: Page, locate: Locate, attribute: string, root: string): Promise<Presence> {
   return page.evaluate(
-    ({ selector, heading, attribute, root }) => {
+    ({ selector, heading, namedSections, attribute, root }) => {
       let anchor = heading ? document.getElementById(heading) : null
       if (heading && !anchor) return 'missing'
       // The example's section ends at the next heading of the same or a higher level, so a heading without a preview never takes the next example's.
@@ -224,7 +224,8 @@ export async function locatePreview(page: Page, locate: Locate, attribute: strin
         ? [...document.querySelectorAll('h1, h2, h3, h4, h5, h6')].find(
             (candidate) =>
               anchor.compareDocumentPosition(candidate) & Node.DOCUMENT_POSITION_FOLLOWING &&
-              level(candidate) <= level(anchor),
+              level(candidate) <= level(anchor) &&
+              (!namedSections || candidate.id !== ''),
           )
         : undefined
       let found = [...document.querySelectorAll(selector)].find(
