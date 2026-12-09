@@ -29,9 +29,13 @@ describe('Checkpoint', () => {
       <Checkpoint messageId="m4" label="Docs updated" canRestore={false} onRestore={() => {}} />,
     )
     let bare = await renderToString(<Checkpoint messageId="m2" label="Button renamed" />)
+    let restorable = await renderToString(<Checkpoint messageId="m2" label="Button renamed" canRestore />)
 
     assert.equal(tags(latest, 'button').length, 0)
     assert.equal(tags(bare, 'button').length, 0)
+    // canRestore says there is something to restore, but only onRestore can restore it.
+    assert.equal(tags(restorable, 'button').length, 0)
+    assert.equal(text(restorable), 'Button renamed')
     assert.equal(text(latest), 'Docs updated')
   })
 

@@ -69,7 +69,15 @@ describe('AI Message', () => {
 
   it('renders your own content in place of the text, and marks a streaming reply busy with its actions waiting', async () => {
     let html = await renderToString(
-      <AiMessage messageId="r1" from="assistant" text="Plain" streaming rating="up" onRetry={() => {}}>
+      <AiMessage
+        messageId="r1"
+        from="assistant"
+        text="Plain"
+        streaming
+        rating="up"
+        onRate={() => {}}
+        onRetry={() => {}}
+      >
         <p>
           <strong>Rich</strong> reply
         </p>
@@ -92,6 +100,13 @@ describe('AI Message', () => {
       ],
     )
     assert.equal(tags(html, 'button')[1]?.attributes.get('aria-pressed'), 'true')
+  })
+
+  it('shows no ratings to press for a rating without onRate, as AI Elements renders an action only with its handler', async () => {
+    let html = await renderToString(<AiMessage messageId="r1" from="assistant" text="Done." rating="up" />)
+
+    assert.deepEqual(buttonNames(html), ['Copy'])
+    assert.equal(html.includes('aria-pressed'), false)
   })
 
   it('takes translated labels', async () => {

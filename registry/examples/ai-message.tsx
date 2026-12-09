@@ -5,7 +5,7 @@
 import { clientEntry, css, on, ref } from 'remix/component'
 import type { Handle, MixValue, RemixNode } from 'remix/component'
 
-import { CheckIcon, CircleAlertIcon, CopyIcon, Icon } from '#remixcn/lib/icons.tsx'
+import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { Bubble, BubbleContent } from '#remixcn/ui/bubble.tsx'
@@ -15,9 +15,9 @@ import {
   CodeBlock,
   CodeBlockActions,
   CodeBlockContent,
+  CodeBlockCopyButton,
   CodeBlockHeader,
   CodeBlockTitle,
-  codeBlockCopiedDuration,
 } from '#remixcn/ui/code-block.tsx'
 import type { CodeBlockCopyButtonProps } from '#remixcn/ui/code-block.tsx'
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupTextarea } from '#remixcn/ui/input-group.tsx'
@@ -77,8 +77,9 @@ export interface AiMessageProps {
   /** Whether the reply is still arriving. Its body is aria-busy, and rating and retry wait until it ends. */
   streaming?: boolean
   /**
-   * The reply's rating, for a rating you hold. Leave it out and the message
-   * keeps the person's rating itself; null means none.
+   * The reply's rating, for a rating you hold, which the rating buttons
+   * show while you pass onRate. Leave it out and the message keeps the
+   * person's rating itself; null means none.
    */
   rating?: AiMessageRating | null
   /** Shows Good response and Bad response on a reply. Called with the new rating, or null when one is pressed again. */
@@ -156,116 +157,16 @@ export function splitMessageText(text: string): AiMessageBlock[] {
 
 const textStyles = css({ margin: 0, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' })
 
-type CopyState = 'idle' | 'copied' | 'failed'
-
-const copyFailedStyles = css({
-  '&[data-copy-failed]': { color: 'color-mix(in oklab, var(--destructive) 75%, var(--foreground))' },
-})
-const copyStatusStyles = css(visuallyHidden)
-
 /**
  * Code Block's copy button for text that grows. It copies value as it is
  * when pressed, and its "Copied" or "Couldn't copy" stays for that press,
- * also when a streaming chunk changes value meanwhile. Code Block's own
- * button clears its status whenever value changes, which would erase it
- * before anyone sees or hears it. It's disabled until it runs in the browser.
+ * also when a streaming chunk changes value meanwhile, until resetKey
+ * changes. Code Block's own button clears its status whenever value
+ * changes, which would erase it before anyone sees or hears it. It's
+ * disabled until it runs in the browser.
  */
 export function AiMessageCopyButton(handle: Handle<CodeBlockCopyButtonProps>) {
-  // Tasks run only in the browser, after the first commit.
-  let running = false
-  let state: CopyState = 'idle'
-  // Each press gets a number, so a late answer for an earlier one changes nothing.
-  let attempt = 0
-  let timer: ReturnType<typeof setTimeout> | undefined
-
-  function reset() {
-    attempt++
-    clearTimeout(timer)
-    timer = undefined
-    state = 'idle'
-  }
-
-  handle.signal.addEventListener('abort', reset)
-
-  let copy = on<HTMLButtonElement, 'click'>('click', (event) => {
-    if (event.defaultPrevented) return
-
-    reset()
-    let current = attempt
-    // Clears the last status first, so the next one is announced again.
-    let cleared = handle.update()
-
-    let write: Promise<void>
-    try {
-      write = navigator.clipboard.writeText(handle.props.value)
-    } catch (error) {
-      write = Promise.reject(error)
-    }
-
-    let settle = async (next: CopyState) => {
-      await cleared
-      if (current !== attempt || handle.signal.aborted) return
-      state = next
-      if (next === 'copied') {
-        timer = setTimeout(() => {
-          state = 'idle'
-          timer = undefined
-          void handle.update()
-        }, codeBlockCopiedDuration)
-      }
-      void handle.update()
-    }
-
-    write.then(
-      () => settle('copied'),
-      () => settle('failed'),
-    )
-  })
-
-  return () => {
-    let {
-      value: _value,
-      copiedLabel = 'Copied',
-      failedLabel = "Couldn't copy",
-      'aria-label': label = 'Copy',
-      variant = 'ghost',
-      size = 'icon-xs',
-      disabled,
-      mix,
-      ...props
-    } = handle.props
-
-    if (!running) {
-      handle.queueTask(() => {
-        running = true
-        void handle.update()
-      })
-    }
-
-    let status = state === 'copied' ? copiedLabel : state === 'failed' ? failedLabel : ''
-
-    return (
-      <>
-        <Button
-          data-slot="code-block-copy-button"
-          data-copied={state === 'copied' ? '' : undefined}
-          data-copy-failed={state === 'failed' ? '' : undefined}
-          {...props}
-          variant={variant}
-          size={size}
-          type="button"
-          disabled={disabled || !running}
-          aria-label={status || label}
-          mix={[copyFailedStyles, mix, copy]}
-        >
-          {state === 'copied' ? <CheckIcon /> : state === 'failed' ? <CircleAlertIcon /> : <CopyIcon />}
-        </Button>
-        <span role="status" data-slot="code-block-copy-status" mix={copyStatusStyles}>
-          {status}
-        </span>
-      </>
-    )
-  }
+  return () => <CodeBlockCopyButton {...handle.props} resetKey={handle.props.resetKey ?? 0} />
 }
 
 export interface AiMessageTextProps {
@@ -405,6 +306,8 @@ export function AiMessage(handle: Handle<AiMessageProps>) {
   // The rating given here, while its owner holds none.
   let ownRating: AiMessageRating | null = null
   let ratedId: string | undefined
+  // Counts the retries, so Copy's feedback belongs to one reply.
+  let replies = 0
   // Tasks run only in the browser, after the first commit.
   let running = false
 
@@ -427,8 +330,9 @@ export function AiMessage(handle: Handle<AiMessageProps>) {
   function retry() {
     let { messageId, streaming, retryDisabled, onRetry } = handle.props
     if (streaming || retryDisabled) return
-    // A new reply starts without a rating.
+    // A new reply starts without a rating, or feedback from copying the last one.
     ownRating = null
+    replies++
     onRetry?.(messageId)
     void handle.update()
   }
@@ -440,7 +344,6 @@ export function AiMessage(handle: Handle<AiMessageProps>) {
       text,
       children,
       streaming = false,
-      rating,
       onRate,
       onRetry,
       retryDisabled = false,
@@ -462,7 +365,7 @@ export function AiMessage(handle: Handle<AiMessageProps>) {
       })
     }
     let rated = currentRating()
-    let showRating = !user && (onRate !== undefined || rating !== undefined)
+    let showRating = !user && onRate !== undefined
     let showRetry = !user && onRetry !== undefined
     let showEdit = user && onEdit !== undefined
     let hasFooter = copy || showRating || showRetry || showEdit || actions !== undefined
@@ -493,6 +396,7 @@ export function AiMessage(handle: Handle<AiMessageProps>) {
                 <Tooltip>
                   <AiMessageCopyButton
                     value={text}
+                    resetKey={replies}
                     size="icon-sm"
                     aria-label={words.copy}
                     copiedLabel={words.copied}

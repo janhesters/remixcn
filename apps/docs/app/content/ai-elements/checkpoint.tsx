@@ -17,8 +17,8 @@ import { Checkpoint } from '#remixcn/components/checkpoint.tsx'
   usageNotes: () => (
     <P>
       A mark after a turn, such as “Button renamed”, with Restore, which drops every message after it. It's a{' '}
-      <A to="docs/components/marker/">Marker</A> with a button. Render it inside your client entry. Restore shows while
-      you pass <Code>onRestore</Code>; set <Code>canRestore={'{false}'}</Code> on the latest turn.
+      <A to="docs/components/marker/">Marker</A> with a button. Render it inside your client entry. Restore shows only
+      while you pass <Code>onRestore</Code>; set <Code>canRestore={'{false}'}</Code> on the latest turn.
     </P>
   ),
   examples: {

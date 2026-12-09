@@ -143,6 +143,7 @@ Takes every prop of `Button` but `type`, `value`, `children` and `focusableWhenD
 | `aria-label` | `string` | `'Copy'` | Its name while it waits for a click, such as `'Copy install command'` |
 | `copiedLabel` | `string` | `'Copied'` | Its name and the status after a copy |
 | `failedLabel` | `string` | `"Couldn't copy"` | Its name and the status when the browser refuses the copy |
+| `resetKey` | `string \| number` | `value` | What the feedback belongs to: a change clears it. Keep it the same for text that grows, as AI Message does while a reply streams |
 | `variant`, `size` | Button's | `'ghost'`, `'icon-xs'` | Its look |
 | `disabled` | `boolean` | `false` | Such as while the code still streams |
 | `mix` | mixins | | Your mixins. They run before the copy, so `event.preventDefault()` in a click handler cancels it |
