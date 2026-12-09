@@ -6,7 +6,8 @@
 // text at 200%, a popover the browser opens natively without JavaScript, and
 // on /dropdown, a popover whose native dropdown kept the browser's default
 // choice, which moved to the body, and one whose choice changed before the
-// script ran, which stayed where it was with that choice.
+// script ran, which stayed where it was with that choice, and on /contained, a
+// popover and an inline fixed popup inside transformed boxes, each scrolled.
 // Run `bun run capture:overlays`.
 import { mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -189,6 +190,17 @@ const shots: Shot[] = [
       await page.locator(`${await popupOf(page, 'dropdown-changed')}[data-open]`).waitFor()
     },
   },
+  ...(['light', 'dark'] as const).map((colorScheme): Shot => ({
+    name: `contained-scrolled-${colorScheme}`,
+    width: desktop,
+    colorScheme,
+    path: '/contained',
+    section: 'contained',
+    async prepare(page) {
+      // Each box scrolls its trigger up, and its popup follows.
+      await page.locator('[data-transformed-box]').evaluateAll((boxes) => boxes.forEach((box) => (box.scrollTop = 40)))
+    },
+  })),
 ]
 
 const output = fileURLToPath(new URL('../../../docs/images/overlays/', import.meta.url))
