@@ -65,7 +65,14 @@ Such a run deployed nothing, and the site still serves the earlier deployment. S
 **It failed after the deploy action created a deployment, or it's unclear** when the last step's log shows *Creating Pages deployment with payload*, or the run timed out or was canceled while the last step ran. The deploy action can create the deployment and then fail while it asks for its status, such as after too many errors in a row or when it runs out of time, and Pages may finish that deployment anyway. It also fails when the request that creates the deployment fails, and then can't say whether Pages created one. So the failed run alone doesn't say which release is serving. Before you start another run:
 
 1. Find the deployment's ID in the last step's log. The payload under *Creating Pages deployment with payload* names `pages_build_version`: the workflow's revision on `main` when the run started, which the Actions list shows as the run's commit, not the `commit` you entered. Pages knows the deployment by that version, so the line *Created deployment for …, ID: …* shows the same SHA as its ID, as in [run 48207253320](https://github.com/janhesters/remixcn/actions/runs/48207253320). When that line is missing, because the request that creates the deployment failed or the job stopped first, take `pages_build_version` from the payload as the ID. Also note the log's last status lines, such as *Current status: …*, *Deployment failed, try again later.*, *Too many errors, aborting!*, *Timeout reached, aborting!* or *Canceled deployment with ID …*.
-2. Ask GitHub Pages for that deployment's status: `gh api repos/janhesters/remixcn/pages/deployments/<ID> --jq .status`. It needs read access to the Pages site, and a request without it gets *Not Found* too. Only these answers settle anything:
+2. Ask GitHub Pages for that deployment's status. Put the ID from step 1 between the single quotes of the first line, then run both lines; the second passes the whole API path as one quoted argument:
+
+   ```sh
+   deployment_id='paste the ID from step 1 here'
+   gh api "repos/janhesters/remixcn/pages/deployments/${deployment_id}" --jq .status
+   ```
+
+   It needs read access to the Pages site, and a request without it gets *Not Found* too. Only these answers settle anything:
    - `succeed`: Pages published that deployment.
    - `deployment_failed`, `deployment_content_failed` or `deployment_cancelled`: Pages didn't publish it.
    - `deployment_in_progress`, `syncing_files`, `finished_file_sync`, `updating_pages`, `purging_cdn` or `deployment_attempt_error`: the deployment is still running. Ask again in a minute.
@@ -73,7 +80,19 @@ Such a run deployed nothing, and the site still serves the earlier deployment. S
    Any other answer leaves the outcome unknown: *Not Found*, an empty status, `deployment_lost`, or a value not listed here. Pages has answered *Not Found* to a request without access and an empty status for a deployment that had succeeded, so neither proves that a deployment never started. The run's entry under Deployments → `github-pages` doesn't settle it either: it follows the job, so a failed job shows a failed deployment even when Pages published the upload.
 
    Since Pages answers by version, an earlier Pages run that started from the same revision of `main` shares the ID, and the answer may describe that run's deployment instead. Check the Actions list: when such a run exists, the status says nothing about the failed run.
-3. Check which release is serving: compare `curl -fsS https://remixcn.com/r/registry.json | sha256sum` with the SHA-256 of `r/registry.json` in the failed run's summary and in the summary of the last run that deployed. Pages lets caches keep a file for up to 10 minutes (`cache-control: max-age=600`), so check again 10 minutes after the deployment's last status before you trust a match with the earlier release. When both commits build the same `r/registry.json`, look instead for a change the reviewed commit makes on the site, such as its entry on https://remixcn.com/docs/changelog/.
+3. Check which release is serving. This downloads the live `r/registry.json` to a temporary file, prints its SHA-256 only when the download succeeded, and removes the file either way. A failed or cut-off download prints no checksum and ends with a nonzero status:
+
+   ```sh
+   (
+     set -o pipefail
+     registry_file=$(mktemp) || exit 1
+     trap 'rm -f -- "$registry_file"' EXIT
+     curl -fsS -o "$registry_file" https://remixcn.com/r/registry.json || exit 1
+     sha256sum < "$registry_file" | cut -d ' ' -f 1
+   )
+   ```
+
+   Compare that checksum with the SHA-256 of `r/registry.json` in the failed run's summary and in the summary of the last run that deployed. Pages lets caches keep a file for up to 10 minutes (`cache-control: max-age=600`), so check again 10 minutes after the deployment's last status before you trust a match with the earlier release. When both commits build the same `r/registry.json`, look instead for a change the reviewed commit makes on the site, such as its entry on https://remixcn.com/docs/changelog/.
 
 What the site serves shows only that moment, so the status decides whether the first deployment can still publish. Then:
 
