@@ -10,7 +10,7 @@ An AI Elements pattern: a tool call that failed, as a row of a [Trace](trace.md)
 
 ```tsx
 // npx shadcn@latest add @remixcn/stack-trace installs it in your components directory.
-import { Trace } from '#remixcn/ui/trace.tsx'
+import { Trace } from './ui/trace.tsx'
 import { StackTrace } from './stack-trace.tsx'
 
 <Trace>
