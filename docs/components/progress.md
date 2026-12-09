@@ -59,7 +59,7 @@ It renders `aria-valuemin`, `aria-valuemax`, `aria-valuenow` (clamped to the ran
 | `data-indeterminate`, `data-progressing`, `data-complete` | Same | |
 | shadcn's Nova track `h-1 rounded-full bg-muted`, fill `bg-primary transition-all` | Same, with `transition()` | The docs' Base UI previews use the Nova style |
 | No indeterminate style | A sliding bar, still for reduced motion | |
-| Docs: the demo, Label, Controlled, RTL; examples: Progress Bar, With Label, File Upload List | `ProgressDemo`, `ProgressWithLabel`, `ProgressControlled`, `ProgressRtl`, in the docs' order, then `ProgressValues` and `ProgressFileList` | The bars without a visible label are named with `aria-label`. `ProgressRtl` shows Arabic digits with a function child |
+| Docs: the demo, Label, Controlled, RTL; examples: Progress Bar, With Label, File Upload List | `ProgressDemo`, `ProgressWithLabel`, `ProgressControlled`, `ProgressRtl`, in the docs' order, then `ProgressValues` and `ProgressFileList` | The bars without a visible label are named with `aria-label`. `ProgressRtl` shows Arabic digits with a function child. `ProgressDemo` and `ProgressControlled` are client entries, which run in the browser: the demo's timer moves its bar, and the slider sets the other. The other examples render on the server only, and their bars don't change |
 | — | `ProgressIndeterminate`, `ProgressFormatted` | |
 
 ## Accessibility checks
