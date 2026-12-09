@@ -56,13 +56,19 @@ export function formatTokens(value: number): string {
 
 /**
  * The share of the limit used, as a whole percent: 8 for 10,660 of 128,000.
- * It passes 100 once the conversation uses more than the limit. Without a
- * positive limit, there's no share: null.
+ * It passes 100 once the conversation uses more than half a percent over the
+ * limit; a smaller overage still rounds to 100. Without a positive limit,
+ * there's no share: null.
  */
 export function getContextPercent(usedTokens: number, maxTokens: number): number | null {
   if (!Number.isFinite(maxTokens) || maxTokens <= 0) return null
   let used = Number.isFinite(usedTokens) ? Math.max(0, usedTokens) : 0
   return Math.round((used / maxTokens) * 100)
+}
+
+// Compares the counts themselves, since the rounded share reads 100 for a small overage.
+function isOverLimit(usedTokens: number, maxTokens: number): boolean {
+  return getContextPercent(usedTokens, maxTokens) !== null && Number.isFinite(usedTokens) && usedTokens > maxTokens
 }
 
 const usageKinds: ContextUsageKind[] = ['input', 'output', 'reasoning', 'cachedInput']
@@ -78,6 +84,7 @@ interface ContextApi {
   usedTokens: number
   maxTokens: number
   percent: number | null
+  overLimit: boolean
   usage: ContextUsage
   modelId: string | undefined
   format: (tokens: number) => string
@@ -138,6 +145,7 @@ export function Context(handle: Handle<ContextProps>) {
       usedTokens,
       maxTokens,
       percent: getContextPercent(usedTokens, maxTokens),
+      overLimit: isOverLimit(usedTokens, maxTokens),
       usage,
       modelId,
       format,
@@ -187,7 +195,7 @@ export function ContextTrigger(handle: Handle<ContextTriggerProps>) {
     return (
       <button
         data-slot="context-trigger"
-        data-over-limit={api.percent !== null && api.percent > 100 ? '' : undefined}
+        data-over-limit={api.overLimit ? '' : undefined}
         {...props}
         type={type}
         mix={[

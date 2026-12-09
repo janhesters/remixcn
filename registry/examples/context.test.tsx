@@ -100,6 +100,16 @@ describe('Context on the server', () => {
     assert.ok(text(html).includes('212k / 200k'))
   })
 
+  it('marks the button from the token counts, also when the share still rounds to 100', async () => {
+    let over = await renderToString(<Context usedTokens={200_400} maxTokens={200_000} />)
+    let full = await renderToString(<Context usedTokens={200_000} maxTokens={200_000} />)
+
+    assert.ok(text(over).startsWith('100% context'))
+    assert.equal(attributes(over, 'button').get('data-over-limit'), '')
+    assert.ok(text(full).startsWith('100% context'))
+    assert.equal(attributes(full, 'button').get('data-over-limit'), undefined)
+  })
+
   it('shows no share and no bar without a known limit', async () => {
     let html = await renderToString(<Context usedTokens={5400} maxTokens={0} usage={{ input: 5000 }} />)
 
