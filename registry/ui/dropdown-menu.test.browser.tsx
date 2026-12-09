@@ -43,6 +43,18 @@ async function settle(ms = 20) {
   await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
 }
 
+/** Counts the animation frames the page requests from now on. */
+function countFrames(t: TestContext) {
+  let count = 0
+  let request = window.requestAnimationFrame
+  window.requestAnimationFrame = (callback) => {
+    count++
+    return request.call(window, callback)
+  }
+  t.after(() => (window.requestAnimationFrame = request))
+  return () => count
+}
+
 function center(element: Element) {
   let rect = element.getBoundingClientRect()
   return { clientX: rect.left + rect.width / 2, clientY: rect.top + rect.height / 2 }
@@ -408,6 +420,12 @@ describe('Dropdown Menu in the browser', () => {
     await settle()
     assert.equal(isOpen(content), true)
     assert.equal(content.hasAttribute('data-anchor-hidden'), true)
+    assert.equal(document.activeElement, trigger)
+
+    // While it waits, it asks for no frame of its own: the positioner showing it wakes the focus.
+    let frames = countFrames(t)
+    await wait(100)
+    assert.equal(frames(), 0, 'a menu waiting for its trigger to show requests no frames')
     assert.equal(document.activeElement, trigger)
 
     trigger.scrollIntoView({ block: 'center' })
@@ -1315,6 +1333,48 @@ function recordChanges(content: HTMLElement) {
   return changes
 }
 
+const pressTypes = new Set(['pointerup', 'pointercancel', 'pointermove', 'selectstart', 'dragstart'])
+
+/**
+ * Records the listeners for a press's end that the page's document gets from now on, and returns which of them
+ * still listen: added, and neither removed nor aborted by their signal.
+ */
+function trackPressListeners(t: TestContext) {
+  type Entry = { type: string; listener: EventListenerOrEventListenerObject; capture: boolean }
+  let live = new Set<Entry>()
+  let add = document.addEventListener
+  let remove = document.removeEventListener
+  let captures = (options?: boolean | EventListenerOptions) =>
+    typeof options === 'boolean' ? options : Boolean(options?.capture)
+  document.addEventListener = function (
+    type: string,
+    listener: EventListenerOrEventListenerObject,
+    options?: boolean | AddEventListenerOptions,
+  ) {
+    add.call(this, type, listener, options)
+    let signal = typeof options === 'object' ? options.signal : undefined
+    if (!pressTypes.has(type) || signal?.aborted) return
+    let entry = { type, listener, capture: captures(options) }
+    live.add(entry)
+    signal?.addEventListener('abort', () => live.delete(entry))
+  }
+  document.removeEventListener = function (
+    type: string,
+    listener: EventListenerOrEventListenerObject,
+    options?: boolean | EventListenerOptions,
+  ) {
+    remove.call(this, type, listener, options)
+    for (let entry of live) {
+      if (entry.type === type && entry.listener === listener && entry.capture === captures(options)) live.delete(entry)
+    }
+  }
+  t.after(() => {
+    Reflect.deleteProperty(document, 'addEventListener')
+    Reflect.deleteProperty(document, 'removeEventListener')
+  })
+  return () => [...live].map((entry) => entry.type).sort()
+}
+
 describe('Dropdown Menu on a mouse press', () => {
   it('opens before the press ends, and runs the item the press ends on once', async (t) => {
     let log: string[] = []
@@ -1550,6 +1610,65 @@ describe('Dropdown Menu on a mouse press', () => {
     key('Escape')
     await settle()
     assert.deepEqual(changes, ['true:trigger-press', 'false:trigger-press', 'true:list-navigation', 'false:escape-key'])
+  })
+
+  it('stops listening for a pressed trigger’s release once it leaves, while the press is still held', async (t) => {
+    let log: string[] = []
+    let changes: string[] = []
+    let controls = { set: (_parts: { trigger: boolean; menu: boolean }) => {} }
+    function Removable(handle: Handle) {
+      let shown = { trigger: true, menu: true }
+      controls.set = (next) => {
+        shown = next
+        void handle.update()
+      }
+      return () =>
+        shown.menu ? (
+          <DropdownMenu>
+            {shown.trigger ? <DropdownMenuTrigger mix={at(100, 100)}>Actions</DropdownMenuTrigger> : null}
+            <DropdownMenuContent
+              mix={on(dropdownMenuOpenChangeType, (event) => void changes.push(`${event.open}:${event.reason}`))}
+            >
+              <DropdownMenuItem mix={on('click', () => void log.push('Edit'))}>Edit</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        ) : null
+    }
+    let { container } = mount(t, <Removable />)
+    await settle()
+    let listening = trackPressListeners(t)
+
+    for (let leaving of ['trigger', 'menu'] as const) {
+      mouse('pointerdown', parts(container).trigger)
+      await settle()
+      assert.ok(listening().length > 0, 'the held press listens on the page')
+      controls.set({ trigger: false, menu: leaving === 'trigger' })
+      await settle()
+      assert.equal(container.querySelector('[data-slot="dropdown-menu-trigger"]'), null)
+      assert.deepEqual(listening(), [], `once the ${leaving} leaves, nothing waits for the held press to end`)
+
+      // With the mouse still held, a pen presses the trigger that comes back, and its quick click keeps the menu open.
+      controls.set({ trigger: true, menu: true })
+      await settle()
+      changes.length = 0
+      let { trigger } = parts(container)
+      mouse('pointerdown', trigger, { pointerId: 2, pointerType: 'pen' })
+      await settle()
+      mouse('pointerup', trigger, { pointerId: 2, pointerType: 'pen' })
+      trigger.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, detail: 1, ...center(trigger) }))
+      await settle()
+      assert.equal(isOpen(parts(container).content), true, `after the ${leaving} left, a pen press opens the menu`)
+
+      // The first press's release, on an item, belongs to no trigger or menu any more.
+      mouse('pointerup', menuItem(parts(container).content, 'Edit'))
+      await settle()
+      assert.equal(isOpen(parts(container).content), true, 'the held press’s release leaves the menu open')
+      assert.deepEqual(log, [], 'and runs no item')
+      press(trigger)
+      await settle()
+      assert.equal(isOpen(parts(container).content), false, 'the next press closes it once')
+      assert.deepEqual(changes, ['true:trigger-press', 'false:trigger-press'])
+    }
   })
 
   it('leaves a touch to the tap, which opens the menu on its click', async (t) => {
