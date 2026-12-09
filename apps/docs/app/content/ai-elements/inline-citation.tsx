@@ -37,8 +37,8 @@ import { Citation } from '#remixcn/components/inline-citation.tsx'
         native button with <Code>aria-expanded</Code>.
       </li>
       <li>
-        On touch, the first tap opens the card without leaving the page, and a second tap follows the link. A tap
-        elsewhere closes it.
+        A mouse click follows the link. On touch or with a pen, the first tap opens the card without leaving the page,
+        and a second tap follows the link. A tap elsewhere closes it.
       </li>
     </List>
   ),

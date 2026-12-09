@@ -53,7 +53,8 @@ Or compose the parts:
 
 - **In a paragraph.** Every part renders phrasing content (`span`, `a`, `button`, `q`), so a citation sits inside a `<p>`. A `<div>`, such as `HoverCardContent`, would end the paragraph in the server's HTML, so the card is a span made a hover card with `hoverCardContent()`.
 - **Pointer and keyboard.** The card opens 10ms after the pointer rests on the chip, or at once on keyboard focus, and stays while the pointer or focus is on it. Tab moves from the chip into the card's links. Escape closes it and returns focus to the chip.
-- **Touch.** Hover Card never opens on touch, so a tap would only follow the link. Here the first tap opens the card, without leaving the page, and a second tap follows the chip's link, as on many touch screens. A tap elsewhere closes it.
+- **Mouse.** A click on a linked chip follows its link at once, also after Escape closed the card, since resting the pointer on the chip already shows the card.
+- **Touch and pen.** Hover Card never opens on touch, so a tap would only follow the link. Here the first tap or pen press on a linked chip opens the card, without leaving the page, and a second one follows the chip's link, as on many touch screens. A tap elsewhere closes it. The chip tells them apart by the `pointerType` of the press before the click; a click from the keyboard follows the link.
 - **The chip.** It's a native link to the first source, which opens a new tab, so it works before your script runs and without JavaScript. When that URL isn't http or https, it's a native button that opens the card instead, with `aria-expanded`.
 - **Safe links.** Only absolute `http:` and `https:` URLs become links; others show as text. Caller text never renders as markup.
 
