@@ -428,9 +428,9 @@ export function TransferFunds() {
           <Item variant="muted" mix={s.stacked}>
             <ItemContent mix={s.gap3}>
               <SummaryRow label="Estimated arrival" value="Today, Apr 14" />
-              <Separator decorative />
+              <Separator role="none" />
               <SummaryRow label="Transaction fee" value="$0.00" />
-              <Separator decorative />
+              <Separator role="none" />
               <SummaryRow label="Total amount" value="$1,200.00" strong labelStrong />
             </ItemContent>
           </Item>
@@ -606,7 +606,7 @@ export function PowerUsage(handle: Handle<CanvasCardProps>) {
             <Bar dataKey="usage" radius={barRadius(handle.props.style, 4)} />
           </BarChart>
         </ChartContainer>
-        <Separator decorative />
+        <Separator role="none" />
         <div mix={styles.facts}>
           <div mix={styles.fact}>
             <span mix={s.muted}>Currently Using</span>
@@ -844,7 +844,7 @@ export function StockPerformance(handle: Handle<CanvasCardProps>) {
             </Combobox>
           </Field>
         </FieldGroup>
-        {handle.props.style === 'sera' ? null : <Separator decorative />}
+        {handle.props.style === 'sera' ? null : <Separator role="none" />}
         <ChartContainer config={priceConfig} mix={[styles.chart('12.5rem'), styles.trend]}>
           <AreaChart
             data={pricesOf(ticker)}

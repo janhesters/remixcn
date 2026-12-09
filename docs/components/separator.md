@@ -1,6 +1,6 @@
 # Separator
 
-A horizontal or vertical line, meaningful or decorative.
+A horizontal or vertical line, with the separator role and its orientation.
 
 - Source: `registry/ui/separator.tsx`. Needs `registry/lib/theme.css`.
 - Examples: `registry/examples/separator-example.tsx`. Run them with `bun run display-examples`.
@@ -12,7 +12,8 @@ A horizontal or vertical line, meaningful or decorative.
 import { Separator } from '#remixcn/ui/separator.tsx'
 
 <Separator />
-<Separator orientation="vertical" decorative />
+<Separator orientation="vertical" />
+<Separator role="none" />
 ```
 
 ## API
@@ -24,21 +25,23 @@ A `<div>` that takes every native `<div>` prop, `mix`, and:
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | A line across, or a line down that stretches to the row's height |
-| `decorative` | `boolean` | `false` | Renders `role="none"`, so assistive technology skips a line that only draws |
+| `decorative` | `boolean` | `false` | Renders `role="none"`, the same as passing that role. Kept for blocks and examples copied from an earlier RemixCN |
 
-A meaningful separator renders `role="separator"` and `aria-orientation`, as Base UI does. Both render `data-slot="separator"` and `data-orientation`.
+It renders `role="separator"` and `aria-orientation`, as Base UI does, and always `data-slot="separator"` and `data-orientation`. A `role` you pass replaces the separator role, as in Base UI; a role other than `separator`, such as `none`, renders no `aria-orientation`, which ARIA allows only on a separator.
 
 ## Composition
 
-- Use a meaningful separator between sections, and a decorative one between things that already read as separate, such as links in a row.
-- A list or a description list may hold only its items, so put separators between lists, not in them, or use Item's `ItemSeparator`, which is decorative.
+- Separators follow Base UI and upstream's examples and blocks: each line between sections or entries is a separator with its orientation, and the blocks' header lines are too. Pass `role="none"` for a line that only draws, as the site's own header does.
+- A list or a description list may hold only its items, so put separators between lists, not in them, or use Item's `ItemSeparator`, which renders `role="none"`.
+- **Earlier copies:** blocks and examples copied before #909 pass `decorative`, which still renders `role="none"`, so they keep type-checking and rendering as they did. Drop it to match upstream, or write `role="none"` to keep the line hidden.
 
 ## Source and behavior map
 
 | Upstream | RemixCN | Notes |
 | --- | --- | --- |
 | Base UI `Separator`: `role="separator"`, `aria-orientation` | Same | |
-| — | `decorative` | Not in Base UI; shadcn's Radix version had it. Renders `role="none"` |
+| Base UI: a `role` prop replaces `separator` | Same | A role other than `separator` renders no `aria-orientation` |
+| — | `decorative` | Not in Base UI; shadcn's Radix version had it. Kept for earlier copies; renders `role="none"`, and no RemixCN example or block passes it |
 | `bg-border` with `h-px` or `w-px` | A 1px border in `--border` | Stays visible in forced colors |
 | `data-horizontal`, `data-vertical` | `data-orientation` | |
 | Docs: the demo, then Vertical, Menu, List, RTL | `SeparatorDemo`, `SeparatorVertical`, `SeparatorMenu`, `SeparatorList`, `SeparatorRtl`, in that order, then `SeparatorHorizontal`, `SeparatorVerticalMenu` and `SeparatorInList` | Each row of List is a description list of its own, as upstream's are |

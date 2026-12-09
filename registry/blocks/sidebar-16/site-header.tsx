@@ -57,7 +57,7 @@ export function SiteHeader() {
           <PanelLeftIcon />
           <span mix={styles.hidden}>Toggle Sidebar</span>
         </SidebarTrigger>
-        <Separator orientation="vertical" decorative mix={styles.separator} />
+        <Separator orientation="vertical" mix={styles.separator} />
         <Breadcrumb mix={styles.breadcrumb}>
           <BreadcrumbList>
             <BreadcrumbItem>
