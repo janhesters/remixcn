@@ -106,10 +106,13 @@ jobs:
         run: bun run build:site -- --out dist/site
       - name: Add the registry
         run: bun run build:registry -- --out dist/site/r
+      # Both checks name bash, so GitHub runs them with pipefail, as their tests
+      # do, and a command that fails early in a pipeline stops the step (#437).
       - name: Record the commit and checksums
         env:
           COMMIT: ${{ inputs.commit }}
         working-directory: dist/site
+        shell: bash
         run: |
           find . -type f | sed 's|^\./||' | LC_ALL=C sort > "$RUNNER_TEMP/site-files"
           tr '\n' '\0' < "$RUNNER_TEMP/site-files" | xargs -0 sha256sum > "$RUNNER_TEMP/site.SHA256SUMS"
@@ -133,6 +136,7 @@ jobs:
           path: dist/site
           include-hidden-files: true
       - name: Check that the upload holds exactly the site's files
+        shell: bash
         run: |
           tar -tf "$RUNNER_TEMP/artifact.tar" | grep -v '/$' | sed 's|^\./||' | LC_ALL=C sort > "$RUNNER_TEMP/uploaded-files"
           if ! diff -u "$RUNNER_TEMP/site-files" "$RUNNER_TEMP/uploaded-files"; then

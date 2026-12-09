@@ -1,8 +1,10 @@
 // Runs the Pages workflow's own shell steps on a small site, as the runner
-// would (#39): the checksum step must list the same bytes as a release
-// build's site.SHA256SUMS, and the upload check must refuse an archive that
-// lost a file, as the upload action's default drops .nojekyll, and the Bun
-// step must stop before it adds a folder to the path that holds no Bun (#765).
+// would (#39), with the bash options GitHub gives each step's shell: the
+// checksum step must list the same bytes as a release build's
+// site.SHA256SUMS, and the upload check must refuse an archive that lost a
+// file, as the upload action's default drops .nojekyll, both must stop when a
+// command early in a pipeline fails (#437), and the Bun step must stop before
+// it adds a folder to the path that holds no Bun (#765).
 import { spawnSync } from 'node:child_process'
 import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -17,12 +19,19 @@ import { checksumList, sha256 } from '../scripts/site-checksums.ts'
 const root = fileURLToPath(new URL('..', import.meta.url))
 const workflow = readFileSync(join(root, '.github/workflows/pages.yml'), 'utf8')
 
-/** The `run: |` script of the step the workflow names `name`, without its indentation. */
-function stepScript(name: string): string {
+/** The lines of the step the workflow names `name`, up to the next step. */
+function stepLines(name: string): string[] {
   let lines = workflow.split('\n')
   let start = lines.indexOf(`      - name: ${name}`)
   assert.ok(start !== -1, `pages.yml has no step named ${name}`)
-  let run = lines.indexOf('        run: |', start)
+  let end = lines.findIndex((line, index) => index > start && /^ {6}- /.test(line))
+  return lines.slice(start, end === -1 ? undefined : end)
+}
+
+/** The `run: |` script of the step the workflow names `name`, without its indentation. */
+function stepScript(name: string): string {
+  let lines = stepLines(name)
+  let run = lines.indexOf('        run: |')
   let script: string[] = []
   for (let line of lines.slice(run + 1)) {
     if (line !== '' && !line.startsWith('          ')) break
@@ -31,9 +40,23 @@ function stepScript(name: string): string {
   return script.join('\n')
 }
 
-/** Runs a step's script with bash as GitHub's runner does: errexit and pipefail. */
+/**
+ * The bash options GitHub's Linux runner uses for the step's `shell`: errexit
+ * and pipefail for `shell: bash`, and errexit alone when the step names none,
+ * so a failure early in a pipeline goes unnoticed there.
+ */
+function stepShell(name: string): string[] {
+  let shell = stepLines(name)
+    .find((line) => line.startsWith('        shell: '))
+    ?.slice('        shell: '.length)
+  if (shell === undefined) return ['-e']
+  assert.equal(shell, 'bash', `pages.yml runs ${name} with ${shell}`)
+  return ['--noprofile', '--norc', '-eo', 'pipefail']
+}
+
+/** Runs a step's script with bash as GitHub's runner does for the step's shell. */
 function runStep(name: string, cwd: string, env: Record<string, string>) {
-  return spawnSync('bash', ['--noprofile', '--norc', '-eo', 'pipefail', '-c', stepScript(name)], {
+  return spawnSync('bash', [...stepShell(name), '-c', stepScript(name)], {
     cwd,
     env: { ...process.env, ...env },
     encoding: 'utf8',
@@ -118,6 +141,41 @@ describe('the Pages workflow steps', () => {
     archive(site, join(runnerTemp, 'artifact.tar'), true)
     let result = runStep("Check that the upload holds exactly the site's files", scratch, { RUNNER_TEMP: runnerTemp })
     assert.equal(result.status, 0, result.stdout + result.stderr)
+  })
+
+  it('stops the checksum step when listing the site fails, before it summarizes a partial list', () => {
+    let stubs = join(scratch, 'failing-find')
+    let partial = join(scratch, 'partial-runner')
+    let partialSummary = join(scratch, 'partial-summary.md')
+    mkdirSync(stubs, { recursive: true })
+    mkdirSync(partial, { recursive: true })
+    writeFileSync(partialSummary, '')
+    // A find that lists the site, then fails as it does on a folder it can't read.
+    let find = spawnSync('sh', ['-c', 'command -v find'], { encoding: 'utf8' }).stdout.trim()
+    writeFileSync(join(stubs, 'find'), `#!/bin/sh\n"${find}" "$@"\necho "find: './r': Permission denied" >&2\nexit 1\n`)
+    chmodSync(join(stubs, 'find'), 0o755)
+
+    let result = runStep('Record the commit and checksums', site, {
+      PATH: `${stubs}${delimiter}${process.env.PATH ?? ''}`,
+      COMMIT: commit,
+      RUNNER_TEMP: partial,
+      GITHUB_STEP_SUMMARY: partialSummary,
+    })
+
+    assert.equal(result.status, 1, result.stdout + result.stderr)
+    assert.equal(readFileSync(partialSummary, 'utf8'), '')
+  })
+
+  it("stops the upload check when the archive can't be read, before it compares the lists", () => {
+    let broken = join(scratch, 'broken-runner')
+    mkdirSync(broken, { recursive: true })
+    writeFileSync(join(broken, 'site-files'), readFileSync(join(runnerTemp, 'site-files')))
+    writeFileSync(join(broken, 'artifact.tar'), 'not a tar archive')
+
+    let result = runStep("Check that the upload holds exactly the site's files", scratch, { RUNNER_TEMP: broken })
+
+    assert.notEqual(result.status, 0, result.stdout + result.stderr)
+    assert.doesNotMatch(result.stdout, /doesn't hold exactly the files of the checked site/)
   })
 
   it("refuses an upload without hidden files, as the action's default makes it", () => {
