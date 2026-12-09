@@ -78,10 +78,31 @@ export const page: DocsPage = {
       <Section {...sections.without}>
         <P>
           The server renders every component to HTML, so a page reads, navigates and submits its forms before scripts
-          run, also when a script never loads. Native controls stay native: a select or combobox is a native select
-          until its script runs. Each component page has a <strong>Without JavaScript</strong> section that says what
-          works before its script, and these docs show their own examples the same way. See{' '}
-          <A to="docs/installation/#client-entries">Start the browser runtime</A> for what makes them interactive.
+          run, also when a script never loads. In your app, these keep working without a script:
+        </P>
+        <List>
+          <li>
+            Native controls: inputs, text areas, checkboxes, radios, switches and sliders type, check, validate, submit
+            and reset as the browser's own. A select or combobox is a native select until its script runs.
+          </li>
+          <li>Links, and forms with their submit and reset buttons.</li>
+          <li>
+            Popovers and dropdown menus open from their trigger with <Code>popovertarget</Code>, in the middle of the
+            screen, and dialogs open and close from their buttons where the browser supports invoker commands.
+          </li>
+        </List>
+        <P>
+          Parts that need a script, such as tabs, accordions and tooltips, show the state the server rendered and wait
+          for it. Each component page has a <strong>Without JavaScript</strong> section that says exactly what works
+          before its script. See <A to="docs/installation/#client-entries">Start the browser runtime</A> for what makes
+          them interactive.
+        </P>
+        <P>
+          The previews on these docs are different: each example stays inert until its script runs, so without
+          JavaScript nothing in it takes focus, submits or follows a link, and a note says it runs with JavaScript. This
+          site is static, so the routes the examples' forms and links name don't exist here. Once the script runs, a
+          preview keeps their sends on the page and says what they would have sent. Read a component's{' '}
+          <strong>Without JavaScript</strong> section, not its preview, for how it behaves in your app.
         </P>
       </Section>
     </>
