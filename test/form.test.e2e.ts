@@ -4,7 +4,7 @@ import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 import type { BrowserContext } from 'playwright'
 
-import { browserOnly } from '../apps/docs/app/content/forms.tsx'
+import { sharedRules } from '../apps/docs/app/content/forms.tsx'
 import { findAccessibilityViolations } from './accessibility.ts'
 import { createFormExamples } from './fixtures/form/server.tsx'
 import { tags } from './html.ts'
@@ -260,28 +260,41 @@ describe('Form recipe', () => {
     assert.equal(await form(page).locator('[aria-invalid="true"]').count(), 0)
   })
 
-  it("refuses the Forms guide's amount and impossible date in the browser, which the server's checks accept", async (t) => {
-    let { page } = await open(t)
+  it("refuses the Forms guide's amount and impossible date in the browser, and the server refuses them too", async (t) => {
+    let { page, server } = await open(t)
     let amount = control(page, 'amount')
-    await amount.fill(browserOnly.amount.value)
-    assert.equal(await amount.inputValue(), browserOnly.amount.value, 'the amount keeps what was typed')
+    await amount.fill(sharedRules.amount.value)
+    assert.equal(await amount.inputValue(), sharedRules.amount.value, 'the amount keeps what was typed')
     assert.equal(
       await amount.evaluate((input: HTMLInputElement) => input.validity.stepMismatch),
       true,
-      `${browserOnly.amount.value} doesn't fit step ${browserOnly.amount.step}`,
+      `${sharedRules.amount.value} doesn't fit step ${sharedRules.amount.step}`,
     )
 
     let due = control(page, 'due')
     await due.fill(valid.due)
     assert.equal(await due.inputValue(), valid.due)
     // Assigned in the page, since fill() may refuse a day that doesn't exist before the input sanitizes it.
-    await due.evaluate((input: HTMLInputElement, value) => (input.value = value), browserOnly.due.value)
-    assert.equal(await due.inputValue(), '', `the date input drops ${browserOnly.due.value}`)
+    await due.evaluate((input: HTMLInputElement, value) => (input.value = value), sharedRules.due.value)
+    assert.equal(await due.inputValue(), '', `the date input drops ${sharedRules.due.value}`)
     assert.equal(
       await due.evaluate((input: HTMLInputElement) => input.validity.valueMissing),
       true,
       'the emptied required date is missing',
     )
+
+    // A post that skips the browser, as a script or another client may send it.
+    let post = async (fields: Record<string, string>) => {
+      let body = new URLSearchParams({ ...valid, currency: 'CHF', ...fields })
+      let response = await fetch(new URL('/invoices', server.baseUrl), { method: 'POST', body })
+      return { status: response.status, html: await response.text() }
+    }
+    let amountPost = await post({ amount: sharedRules.amount.value })
+    assert.equal(amountPost.status, 400)
+    assert.match(amountPost.html, /Enter an amount in steps of 0\.05, such as 10\.05\./)
+    let duePost = await post({ due: sharedRules.due.value })
+    assert.equal(duePost.status, 400)
+    assert.match(duePost.html, /Enter a due date that exists, in 2026 or later\./)
   })
 
   it('validates, rejects, recovers and resets without JavaScript', async (t) => {
