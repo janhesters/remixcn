@@ -345,6 +345,29 @@ describe('Slider pointer', () => {
     assert.ok(!log.some((entry) => entry.startsWith('commit') || entry.startsWith('native change')), log.join('; '))
   })
 
+  it('returns a canceled drag to its start within the range the app narrowed during the drag', async (t) => {
+    let { container, root, act } = mount(t, <Slider aria-label="Window" defaultValue={[20, 60]} />)
+    let log = record(container)
+    let control = slot(container, 'slider-control')
+
+    await act(() => pointer(control, 'pointerdown', at(container, 0.2), { pointerType: 'touch' }))
+    await act(() => pointer(control, 'pointermove', at(container, 0.3), { pointerType: 'touch' }))
+    assert.deepEqual(values(container), ['30', '60'])
+    await act(() => {
+      root.render(
+        <div style={frame}>
+          <Slider aria-label="Window" defaultValue={[20, 60]} max={50} />
+        </div>,
+      )
+    })
+    assert.deepEqual(values(container), ['30', '50'])
+    await act(() => pointer(control, 'pointercancel', at(container, 0.3), { pointerType: 'touch' }))
+
+    assert.deepEqual(values(container), ['20', '50'], 'the thumbs')
+    assert.deepEqual(log.at(-1), 'change cancel 0 [20, 50]', log.join('; '))
+    assert.ok(!log.some((entry) => entry.startsWith('commit') || entry.startsWith('native change')), log.join('; '))
+  })
+
   it('leaves the keys to stop at a neighbour after a push, so both thumbs still move from the keyboard', async (t) => {
     let { container, act } = mount(t, <Slider aria-label="Window" defaultValue={[25, 50]} />)
     let control = slot(container, 'slider-control')

@@ -609,7 +609,7 @@ export function SliderRoot(handle: Handle<SliderRootProps>) {
     let { startValues, index } = drag
     endDrag()
     if (handle.signal.aborted || index >= current.length || startValues.length !== current.length) return
-    change(startValues, index, 'cancel')
+    change(normalizeSliderValues(startValues, range), index, 'cancel')
   }
 
   function valueAt(event: PointerEvent) {

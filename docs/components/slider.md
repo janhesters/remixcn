@@ -82,7 +82,7 @@ The slider tells its ancestors about changes in two ways:
 | `index` | The thumb that moved, or `-1` for a reset |
 | `reason` | Change: `'keyboard'`, `'track-press'`, `'drag'`, `'cancel'`, `'input'` or `'reset'`. Commit: `'keyboard'`, `'track-press'`, `'drag'` or `'input'` |
 
-Listen with `onSliderChange(handler)` and `onSliderCommit(handler)` on the slider or any ancestor that hydrates. A change fires while a thumb moves; a commit fires after each key, and when a press or drag ends. Neither fires when nothing moved. A canceled drag fires a change back to where it started and commits nothing.
+Listen with `onSliderChange(handler)` and `onSliderCommit(handler)` on the slider or any ancestor that hydrates. A change fires while a thumb moves; a commit fires after each key, and when a press or drag ends. Neither fires when nothing moved. A canceled drag fires a change back to where it started, within the slider's current range, and commits nothing.
 
 ### Value helpers
 
@@ -120,7 +120,7 @@ Keys with Alt, Control or Meta stay with the browser. The slider keeps a handled
 
 - **Press.** A press on the track moves the nearest thumb there and focuses it. The value commits when the press ends.
 - **Drag.** The slider captures the pointer, so a drag keeps going outside the track and outside the window. Only the pointer that started the drag moves the thumb.
-- **Cancel.** When the browser cancels the pointer, such as when a touch turns into scrolling, the dragged thumb returns to where it started, and nothing commits. The other thumbs keep their values. A horizontal slider lets the page scroll vertically, and a vertical one horizontally.
+- **Cancel.** When the browser cancels the pointer, such as when a touch turns into scrolling, every thumb returns to where the drag started, also the neighbours it pushed, and nothing commits. The slider fires one change with reason `'cancel'`, which names the dragged thumb and carries every value, and each thumb that moves back fires its native `input`. When the app changed `min`, `max` or `step` during the drag, the starting values are first snapped and clamped to the new range, as a changed range does to the current values, so listeners never get a value outside it. A horizontal slider lets the page scroll vertically, and a vertical one horizontally.
 - **Removal.** Removing the slider during a drag removes its listeners, so a late pointer event changes and commits nothing. A slider that becomes disabled during a drag, by its prop or its `<fieldset>`, cancels it. When a controlled owner removes the dragged thumb, the drag ends where the owner's value is, without restoring old values.
 
 ## Without JavaScript and before hydration
@@ -139,7 +139,7 @@ When the slider hydrates, it takes over the values the user set before.
 - **Labels.** Name one thumb with `aria-label`, `aria-labelledby`, or `id` with `<label for>`. Name several thumbs with `thumbLabels`, and the group with `aria-label` or `aria-labelledby`, or put the slider in a `<fieldset>` with a `<legend>`.
 - **Value text.** Show the values next to the slider by listening for `SliderChangeEvent`, as the Controlled and Form examples do. Use `format` so screen readers hear the same text.
 - **Size.** A horizontal slider is as wide as its container. A vertical one is as tall as its container, at least 10rem. Set `--slider-thumb-size` on the root or an ancestor for larger thumbs; the default is 0.75rem. The control takes presses on a band at least 24px across, WCAG 2.2's minimum target size, so a slider takes 24px of height (or width, when vertical) around its 12px thumbs.
-- **Colors.** The track uses `--muted` and the thumb border and filled range `--primary`, so a `--primary` on an ancestor reaches them.
+- **Colors.** The track uses `--muted`, the filled range `--primary`, and the thumb's border, its hover halo and its focus ring `--ring`, on a white thumb. A `--primary` on an ancestor reaches the filled range, and a `--ring` the thumb.
 - **Parts.** The root, control, track, range and thumbs carry `data-slot` (`slider`, `slider-control`, `slider-track`, `slider-range`, `slider-thumb`), and `data-orientation`, `data-disabled` and `data-dragging`. A thumb also has `data-index`. The root's `--slider-start` and `--slider-end` hold where the range starts and ends, from 0 to 1. Target them from a rule in `@layer app`.
 
 ## Source and behavior map
@@ -180,7 +180,7 @@ Automated (`bun run check`). The component and end-to-end tests run in Chromium,
 - Chromium's accessibility tree gives each thumb of a range the bounds its neighbours leave it, and updates them when a neighbour moves.
 - Arrows, Shift, Page Up, Page Down, Home and End move a thumb, with the arrows swapped in right-to-left text. Keys at an end don't scroll the page.
 - A press, a mouse drag past the end of the track, a tap, and a canceled touch behave as described above.
-- Thumbs never cross, by key, pointer or assistive technology, and keep their inputs and names. A pointer drag pushes its neighbours by default, also several in turn and in both directions, keeps them on the way back, and a canceled one returns every thumb. With `'none'` it stops at its neighbour. Keys still stop at a neighbour after a push.
+- Thumbs never cross, by key, pointer or assistive technology, and keep their inputs and names. A pointer drag pushes its neighbours by default, also several in turn and in both directions, keeps them on the way back, and a canceled one returns every thumb, also within a range the app narrowed during the drag. With `'none'` it stops at its neighbour. Keys still stop at a neighbour after a push.
 - Forms get one value per thumb in order, reset works and a canceled reset changes nothing, a disabled slider or fieldset submits nothing and ignores keys and the pointer, and the form works without JavaScript.
 - The filled range and the thumb border are 3:1 or more against their surface in both themes.
 - The focus ring shows on the focused thumb, also in forced colors. The track and range stay visible in forced colors.
