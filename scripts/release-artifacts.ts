@@ -2,7 +2,12 @@
 // hold, the package.json the tarball ships, and the manifest that records the
 // release's source, checksums, coverage and notices. scripts/release.ts runs
 // the build and checks it with these.
+import { spawnSync } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
+
 import { isSecretFile } from './secrets.ts'
+
+const checkSecrets = fileURLToPath(new URL('check-secrets.ts', import.meta.url))
 
 export interface PackageManifest {
   name: string
@@ -31,6 +36,21 @@ export function checkReleaseVersion(version: string): string[] {
   }
   if (version === '0.0.0') return ['version 0.0.0 is the unreleased placeholder: set the version to release']
   return []
+}
+
+/**
+ * Checks the staged package's files, the ones npm packs, with the credential
+ * check. The check reads a .tgz only as its compressed bytes, so a scan of the
+ * release folder alone never sees what the tarball unpacks to (#437).
+ */
+export function checkPackageCredentials(staging: string): string[] {
+  let result = spawnSync(process.execPath, [checkSecrets, staging], { encoding: 'utf8' })
+  if (result.status === 0) return []
+  let problems = result.stderr
+    .split('\n')
+    .filter((line) => line.startsWith('✗ '))
+    .map((line) => `the package's files: ${line.slice(2)}`)
+  return problems.length > 0 ? problems : [`the credential check of the package's files exited with ${result.status}`]
 }
 
 /** What the tarball holds: package.json, README.md, the license texts, the schema, and one compiled module per source module. */

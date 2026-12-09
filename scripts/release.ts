@@ -22,6 +22,7 @@ import { homepage } from '../packages/cli/src/homepage.ts'
 import { configSchemaUrl, defaultRegistryUrl } from '../packages/cli/src/project.ts'
 import { buildMatrix, reportPath } from './conformance.ts'
 import {
+  checkPackageCredentials,
   checkPackedFiles,
   checkReleaseUrls,
   checkReleaseVersion,
@@ -124,7 +125,7 @@ function sourceModules() {
     .sort()
 }
 
-/** Stages packages/cli with its release package.json, builds it, packs it with npm, and checks the tarball's files. */
+/** Stages packages/cli with its release package.json, builds it, packs it with npm, and checks the tarball's files and their contents. */
 async function packCli(out: string, pkg: PackageManifest) {
   let staging = join(out, '.package')
   mkdirSync(staging)
@@ -159,7 +160,7 @@ async function packCli(out: string, pkg: PackageManifest) {
       files: Array<{ path: string; size: number }>
     } = Array.isArray(report) ? report[0] : Object.values<any>(report)[0]
     let files = packed.files.map((file) => file.path).sort()
-    let problems = checkPackedFiles(files, sourceModules())
+    let problems = [...checkPackedFiles(files, sourceModules()), ...checkPackageCredentials(staging)]
     if (problems.length > 0) fail(...problems)
     return { ...packed, filename: basename(packed.filename), files }
   } finally {
@@ -391,7 +392,7 @@ async function release(out: string, allowDirty: boolean) {
 
   let secrets = spawnSync(process.execPath, ['scripts/check-secrets.ts', out], { cwd: root, encoding: 'utf8' })
   if (secrets.status !== 0) fail(`check:secrets found problems in ${out}:\n${secrets.stderr}`)
-  step('No credentials in the tarball or the site')
+  step("No credentials in the package's files or the site")
 
   let smoke = await smokeTest(tarball, site, pkg.version)
   step(
