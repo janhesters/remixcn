@@ -22,13 +22,7 @@ import type { BlockPageProps } from './blocks.ts'
 import { iconLinks } from './brand.ts'
 import { createMetadata, createPath, createSummary, createTitle, getCodeSetup } from './create.tsx'
 import type { CreateCanvasPage } from './create.tsx'
-import {
-  canvasPreviewMetadata,
-  docsPageMetadata,
-  notFoundMetadata,
-  shareImageDimensions,
-  structuredDataScript,
-} from './metadata.ts'
+import { canvasPreviewMetadata, docsPageMetadata, notFoundMetadata, structuredDataScript } from './metadata.ts'
 import type { PageMetadata } from './metadata.ts'
 import type { DocsPage } from './page.ts'
 import { crumbsFor, navigation, neighborsFor, searchEntries } from './pages.ts'
@@ -43,6 +37,7 @@ import { CreateSample } from './public/create-sample.tsx'
 import type { CopyPageProps } from './public/copy-page.tsx'
 import { OutlineSpy } from './public/outline-spy.tsx'
 import { themeColors, themeColorScript } from './public/theme-color.ts'
+import { shareImageSize } from './share-image.ts'
 import { basePath, canonicalUrl, homepage, href, markdownHref, repository, searchIndexUrl, siteName } from './site.ts'
 import { A, FooterPager, PageHeader, TitlePager } from './ui.tsx'
 import type { SectionInfo } from './ui.tsx'
@@ -90,8 +85,8 @@ function PageHead(handle: Handle<{ metadata: PageMetadata }>) {
         {canonical ? <meta property="og:url" content={canonical} /> : null}
         <meta property="og:image" content={image} />
         <meta property="og:image:type" content="image/png" />
-        <meta property="og:image:width" content={String(shareImageDimensions.width)} />
-        <meta property="og:image:height" content={String(shareImageDimensions.height)} />
+        <meta property="og:image:width" content={String(shareImageSize.width)} />
+        <meta property="og:image:height" content={String(shareImageSize.height)} />
         <meta property="og:image:alt" content={metadata.image.alt} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={metadata.title} />
