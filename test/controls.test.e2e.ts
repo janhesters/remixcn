@@ -7,6 +7,7 @@ import { findAccessibilityViolations } from './accessibility.ts'
 import { createControls } from './fixtures/controls/server.tsx'
 import { createHold } from './held-entry.ts'
 import type { Hold } from './held-entry.ts'
+import { assertNamedByLegend } from './legend.ts'
 import { suppressValidationMessages } from './validation.ts'
 
 interface OpenOptions {
@@ -51,29 +52,6 @@ function example(page: Page, title: string) {
 
 function section(page: Page, id: string) {
   return page.locator(`section[aria-labelledby="${id}"]`)
-}
-
-// Where a group's aria-labelledby points: the element, whether it sits in the
-// group's own fieldset, and whether it shows.
-function nameSource(group: ReturnType<Page['locator']>) {
-  return group.evaluate((element) => {
-    let source = document.getElementById(element.getAttribute('aria-labelledby') ?? '')
-    return {
-      tag: source?.tagName,
-      inSameFieldset: source?.parentElement === element.closest('fieldset'),
-      visible: source?.checkVisibility() ?? false,
-    }
-  })
-}
-
-// The text of the elements a group's aria-describedby names, in order.
-function describedText(group: ReturnType<Page['locator']>) {
-  return group.evaluate((element) =>
-    (element.getAttribute('aria-describedby') ?? '')
-      .split(/\s+/)
-      .map((id) => document.getElementById(id)?.textContent?.trim())
-      .join(' '),
-  )
 }
 
 function computed(locator: ReturnType<Page['locator']>, property: string) {
@@ -225,12 +203,9 @@ describe('controls', () => {
 
     assert.equal(await plan.count(), 1)
     assert.equal(await notify.count(), 1)
-    assert.deepEqual(await nameSource(plan), { tag: 'LEGEND', inSameFieldset: true, visible: true })
-    assert.deepEqual(await nameSource(notify), { tag: 'LEGEND', inSameFieldset: true, visible: true })
-
-    assert.equal(await describedText(plan), 'Yearly and lifetime plans offer significant savings.')
-    assert.equal(
-      await describedText(notify),
+    await assertNamedByLegend(plan, 'Yearly and lifetime plans offer significant savings.')
+    await assertNamedByLegend(
+      notify,
       "Choose how you want to receive notifications. Email can't reach you yet. Confirm your address or choose SMS.",
     )
     assert.equal(await notify.getAttribute('aria-required'), 'true')
