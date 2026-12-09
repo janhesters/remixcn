@@ -10,8 +10,8 @@ import { createAssetServer } from 'remix/assets'
 import { render } from 'remix/middleware/render'
 import { createRouter } from 'remix/router'
 
-import { allBlocks, blockCategories } from './blocks.ts'
-import type { BlockPageProps, SiteBlock } from './blocks.ts'
+import { allBlocks, blockCategories, loadBlockPage } from './blocks.ts'
+import type { BlockPage, BlockPageProps, SiteBlock } from './blocks.ts'
 import { allCharts } from './charts.ts'
 import { brandFiles, faviconSvg, oneColourMarkSvg, rasterIcons, rootFileUrl, webManifest } from './brand.ts'
 import {
@@ -42,7 +42,7 @@ import {
   NotFoundDocument,
   notFoundSummary,
 } from './document.tsx'
-import type { BlockPage, SiteAssets } from './document.tsx'
+import type { SiteAssets } from './document.tsx'
 import { renderIcon, renderShareImage } from './images.ts'
 import { manualItems, manualSources } from './reference.ts'
 import { manualMarkdown, pageMarkdown } from './markdown.ts'
@@ -326,8 +326,7 @@ export async function createDocsSite(options: DocsSiteOptions = {}) {
   let previews = (
     await Promise.all(
       allBlocks.map(async (block): Promise<PreviewPage[]> => {
-        let module = await import(new URL(`../../../${block.files[0]!.path}`, import.meta.url).href)
-        let Page = module.Page as BlockPage
+        let Page = await loadBlockPage(block)
         let preview = { url: block.preview, block, Page, metadata: blockPreviewMetadata(block) }
         let { frame } = block
         if (!frame) return [preview]

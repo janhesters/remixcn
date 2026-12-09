@@ -11,8 +11,7 @@ import type { RemixNode } from 'remix/component'
 import { presetFontFaces } from '../../../packages/cli/src/preset-fonts.ts'
 import { presetIconLibraries } from '../../../packages/cli/src/preset-icons.ts'
 import { supportedRemix } from '../../../packages/cli/src/project.ts'
-import { allBlocks, blockToday } from './blocks.ts'
-import type { BlockPage } from './document.tsx'
+import { allBlocks, blockToday, loadBlockPage } from './blocks.ts'
 import { aiElementPages } from './content/ai-elements.tsx'
 import { componentPages } from './content/components.tsx'
 import { standalonePageMetadata } from './metadata.ts'
@@ -128,8 +127,7 @@ export async function createCanvases(): Promise<CreateCanvasPage[]> {
   let canvasPath = `${createPath}preview/${canvasName}/`
   let blocks = await Promise.all(
     allBlocks.map(async (block): Promise<CreateCanvasPage> => {
-      let module = await import(new URL(`../../../${block.files[0]!.path}`, import.meta.url).href)
-      let Page = module.Page as BlockPage
+      let Page = await loadBlockPage(block)
       let previewPath = `${createPath}preview/${block.name}/`
       return {
         name: block.name,

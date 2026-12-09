@@ -357,7 +357,7 @@ interface PickerSection {
 }
 
 interface PickerSpec {
-  /** The picker's name, which its data attribute and its lock name. */
+  /** The picker's name, which its data attribute and its lock carry. */
   id: string
   label: string
   /** The field the lock keeps on shuffle. */

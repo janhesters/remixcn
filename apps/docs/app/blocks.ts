@@ -5,6 +5,8 @@
 // shows in both, and a category shows once its first block ships.
 import { readFileSync } from 'node:fs'
 
+import type { Handle, RemixNode } from 'remix/component'
+
 import type { RegistryItem } from '../../../packages/cli/src/registry.ts'
 import { defaultDirectories } from '../../../packages/cli/src/init.ts'
 import { itemUrl } from './install.ts'
@@ -48,6 +50,15 @@ export interface BlockFile {
 export interface BlockPageProps {
   /** Whether the block's dialog starts open, as Sidebar 13's does as it installs. */
   defaultOpen?: boolean
+}
+
+/** A block's Page export. A block with a calendar takes today. */
+export type BlockPage = (handle: Handle<{ today?: string } & BlockPageProps>) => () => RemixNode
+
+/** Imports a block's Page from its first file, page.tsx, for the gallery's preview pages and Create's canvases alike. */
+export async function loadBlockPage(block: Pick<SiteBlock, 'files'>): Promise<BlockPage> {
+  let module = (await import(new URL(block.files[0]!.path, root).href)) as { Page: BlockPage }
+  return module.Page
 }
 
 /** The page the gallery frames in place of a block's preview page: the same Page, given props. */

@@ -18,7 +18,7 @@ import { themeScript } from '../../../registry/lib/theme-keeper.ts'
 
 import { blockToday } from './blocks.ts'
 import { catalogFiles } from './catalog.ts'
-import type { BlockPageProps } from './blocks.ts'
+import type { BlockPage, BlockPageProps } from './blocks.ts'
 import { iconLinks } from './brand.ts'
 import { createMetadata, createPath, createSummary, createTitle, getCodeSetup } from './create.tsx'
 import type { CreateCanvasPage } from './create.tsx'
@@ -37,7 +37,17 @@ import type { CopyPageProps } from './public/copy-page.tsx'
 import { OutlineSpy } from './public/outline-spy.tsx'
 import { themeColors, themeColorScript } from './public/theme-color.ts'
 import { shareImageSize } from './share-image.ts'
-import { basePath, canonicalUrl, homepage, href, markdownHref, repository, searchIndexUrl, siteName } from './site.ts'
+import {
+  basePath,
+  canonicalUrl,
+  docsLandingPath,
+  homepage,
+  href,
+  markdownHref,
+  repository,
+  searchIndexUrl,
+  siteName,
+} from './site.ts'
 import { A, FooterPager, PageHeader, TitlePager } from './ui.tsx'
 import type { NeighborProps, SectionInfo } from './ui.tsx'
 
@@ -46,9 +56,6 @@ export interface ScriptEntry {
   importMap: ImportMapData
   preloads: readonly string[]
 }
-
-/** A block's Page export. A block with a calendar takes today. */
-export type BlockPage = (handle: Handle<{ today?: string } & BlockPageProps>) => () => RemixNode
 
 export interface SiteAssets {
   /** theme.css first, so its @layer statement orders the layers, then the site's own. */
@@ -407,7 +414,7 @@ export function CreatePreviewDocument(handle: Handle<{ canvas: CreateCanvasPage;
         </head>
         <body data-create-preview-page={canvas.name}>
           {canvas.group === 'Sample' ? (
-            <CreateSample />
+            <CreateSample docs={href(docsLandingPath)} />
           ) : canvas.group === 'Blocks' || canvas.group === 'Canvases' ? (
             canvas.render()
           ) : (

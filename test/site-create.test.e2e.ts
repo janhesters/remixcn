@@ -1,12 +1,19 @@
 // The Create editor (#263) on the static build, as GitHub Pages serves it:
-// the header's way in, a shared link and a hard reload, each picker's preview
+// the header's way in, a shared link and a hard reload, a picker's preview
 // by pointer and keys, also on a narrow window, and its commit, locks and
 // shuffle, undo and redo on the current canvas with the share link updated in
 // place, Back and Forward through visited canvases (C-3628), the reset's
 // confirmation, Open Preset, Copy and Share, an inherited heading font, the
 // item search, the frame's messages, single-key shortcuts turned off and on
-// from the menu in the editor and its preview, keys typed into fields, touch
-// on a phone's width, text at 200%, the theme and axe-core. test/site.ts holds the build and the helpers.
+// from the menu in the editor and its preview, keys typed into fields, the
+// style sample's Read the docs link, touch on a phone's width, text at 200%,
+// the theme and axe-core. test/site.ts holds the build and the helpers.
+// Every picker renders through the one Picker control, so the tests drive its
+// preview, commit, Escape, lock and touch through Theme, the picker shuffle
+// and undo change most visibly, and reach Base Color and the fonts only where
+// their own rules show: a link that names a gray, and an inherited heading.
+// preset.test.ts checks the rules every picker's change goes through; no test
+// drives a picker's disabled choices, such as Lyra's radius.
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
@@ -450,6 +457,29 @@ describe('the Create editor', () => {
     await frameReady(page)
     assert.equal((await frame(page).locator('[data-slot="sidebar"]').count()) > 0, true)
     await until(() => framePreset(page), encodePreset(blue), 'the new canvas shows the preset')
+  })
+
+  it('opens the docs landing page in the editor’s window from the style sample’s Read the docs link, by keyboard', async (t) => {
+    let { page, problems } = await openEditor(t, `${create}?preset=${encodePreset(blue)}`)
+    let link = frame(page).getByRole('link', { name: 'Read the docs' })
+    assert.equal(await link.getAttribute('href'), href('docs/'))
+    assert.equal(await link.getAttribute('data-variant'), 'link', 'it keeps the sample’s link style')
+
+    await frame(page).getByRole('button', { name: 'Cancel' }).focus()
+    await page.keyboard.press('Tab')
+    assert.equal(await isFocused(link), true, 'Tab reaches the link after Cancel')
+    let ring = await link.evaluate((node) => [node.matches(':focus-visible'), getComputedStyle(node).outlineStyle])
+    assert.deepEqual(ring, [true, 'solid'], 'the keyboard shows its focus ring')
+
+    await page.keyboard.press('Enter')
+    await until(async () => new URL(page.url()).pathname, href('docs/'), 'the editor’s window opens the docs')
+    await page.getByRole('heading', { level: 1, name: 'Introduction' }).waitFor()
+    assert.equal(
+      await page.locator('iframe[data-create-frame]').count(),
+      0,
+      'the docs replace the editor, not the frame',
+    )
+    assert.deepEqual(problems, [])
   })
 
   it('passes shortcuts pressed in the frame on, and ignores messages from anywhere but the editor', async (t) => {
