@@ -33,6 +33,8 @@ function ThemeName(handle: Handle) {
 interface SurfaceProps {
   portaled?: boolean
   tabOrder?: boolean
+  /** Once it settles, the surface moves only if `isUntouched` lets it, as a popup's content the server rendered does. */
+  guard?: Promise<unknown>
   children?: RemixNode
 }
 
@@ -40,11 +42,18 @@ interface SurfaceProps {
 function Surface(handle: Handle<SurfaceProps>) {
   let owner: HTMLElement | null = null
   let surface: HTMLElement | null = null
-  handle.queueTask(() => void handle.update())
+  let guarded = handle.props.guard !== undefined
+  let untouched = !guarded
+  if (guarded) {
+    void handle.props.guard!.then(() => {
+      untouched = isUntouched(surface)
+      void handle.update()
+    })
+  } else handle.queueTask(() => void handle.update())
 
   return () => {
     let { portaled = true, tabOrder = false, children } = handle.props
-    let target = portaled ? portalTarget(owner) : null
+    let target = portaled && untouched ? portalTarget(owner) : null
     return (
       <Fragment>
         <button type="button" mix={ref((node) => (owner = node))}>
@@ -305,5 +314,125 @@ describe('isUntouched', () => {
     fresh.hidePopover()
     assert.equal(isUntouched(fresh), true)
     assert.equal(isUntouched(null), true)
+  })
+
+  it("counts a dropdown on the browser's default choice, its first enabled option, as untouched", (t) => {
+    let fresh = surface(
+      '<select>' +
+        '<option disabled>Pick one</option>' +
+        '<optgroup label="Retired" disabled><option>GBP</option></optgroup>' +
+        '<optgroup label="Current"><option>EUR</option><option>USD</option></optgroup>' +
+        '</select>',
+    )
+    t.after(() => fresh.remove())
+    let select = fresh.querySelector('select')!
+    assert.equal(select.value, 'EUR')
+    assert.equal(isUntouched(fresh), true)
+
+    select.value = 'USD'
+    assert.equal(isUntouched(fresh), false)
+    select.value = 'EUR'
+    assert.equal(isUntouched(fresh), true)
+    select.selectedIndex = -1
+    assert.equal(isUntouched(fresh), false)
+
+    // An option a div wraps inside a disabled group is disabled too.
+    select.value = 'EUR'
+    let wrapped = surface(
+      '<select>' +
+        '<optgroup label="Retired" disabled><div><option>GBP</option></div></optgroup>' +
+        '<optgroup label="Current"><option>EUR</option><option>USD</option></optgroup>' +
+        '</select>',
+    )
+    t.after(() => wrapped.remove())
+    let wrappedSelect = wrapped.querySelector('select')!
+    assert.equal(wrappedSelect.value, 'EUR')
+    assert.equal(isUntouched(wrapped), true)
+    wrappedSelect.value = 'USD'
+    assert.equal(isUntouched(wrapped), false)
+  })
+
+  it('tells two options with the same value apart', (t) => {
+    let fresh = surface(
+      '<select><option value="net-30">Net 30</option><option value="net-30">Net 30 days</option></select>' +
+        '<select><option value="eur">EUR</option><option value="eur" selected>Euro</option></select>',
+    )
+    t.after(() => fresh.remove())
+    let [implicit, explicit] = fresh.querySelectorAll('select')
+    assert.equal(isUntouched(fresh), true)
+
+    implicit!.selectedIndex = 1
+    assert.equal(isUntouched(fresh), false)
+    implicit!.selectedIndex = 0
+    explicit!.selectedIndex = 0
+    assert.equal(isUntouched(fresh), false)
+  })
+
+  it('reads the last explicit default of a dropdown, also a disabled one, as its default', (t) => {
+    let fresh = surface(
+      '<select><option selected>EUR</option><option selected>USD</option><option>GBP</option></select>' +
+        '<select><option>Pick one</option><option disabled selected>Archived</option></select>',
+    )
+    t.after(() => fresh.remove())
+    let [twice, disabled] = fresh.querySelectorAll('select')
+    assert.equal(twice!.value, 'USD')
+    assert.equal(disabled!.value, 'Archived')
+    assert.equal(isUntouched(fresh), true)
+
+    twice!.selectedIndex = 0
+    assert.equal(isUntouched(fresh), false)
+    twice!.selectedIndex = 1
+    disabled!.selectedIndex = 0
+    assert.equal(isUntouched(fresh), false)
+  })
+
+  it('gives a multiple select and a list box no implicit choice', (t) => {
+    let fresh = surface(
+      '<select multiple><option>EUR</option><option>USD</option></select>' +
+        '<select size="3"><option>EUR</option><option>USD</option></select>' +
+        '<select multiple><option selected>EUR</option><option selected>USD</option></select>',
+    )
+    t.after(() => fresh.remove())
+    let [multiple, listbox, chosen] = fresh.querySelectorAll('select')
+    assert.equal(multiple!.selectedIndex, -1)
+    assert.equal(listbox!.selectedIndex, -1)
+    assert.equal(isUntouched(fresh), true)
+
+    multiple!.options[0]!.selected = true
+    assert.equal(isUntouched(fresh), false)
+    multiple!.options[0]!.selected = false
+    listbox!.selectedIndex = 0
+    assert.equal(isUntouched(fresh), false)
+    listbox!.selectedIndex = -1
+    chosen!.options[1]!.selected = false
+    assert.equal(isUntouched(fresh), false)
+    chosen!.options[1]!.selected = true
+    assert.equal(isUntouched(fresh), true)
+  })
+
+  it("moves a surface whose dropdown keeps the browser's default choice, and keeps one changed before the script ran where it is", async (t) => {
+    let dropdown = (
+      <select name="currency">
+        <option disabled>Pick one</option>
+        <optgroup label="Retired" disabled>
+          <option>GBP</option>
+        </optgroup>
+        <option>EUR</option>
+        <option>USD</option>
+      </select>
+    )
+    let untouched = mount(t, <Surface guard={wait()}>{dropdown}</Surface>)
+    await wait(40)
+    assert.equal(surfaceOf().parentElement, document.body)
+    assert.equal(surfaceOf().querySelector('select')!.value, 'EUR')
+    untouched.cleanup()
+
+    let { container } = mount(t, <Surface guard={wait()}>{dropdown}</Surface>)
+    let select = surfaceOf().querySelector('select')!
+    select.value = 'USD'
+    await wait(40)
+    assert.equal(container.contains(surfaceOf()), true)
+    assert.equal(surfaceOf().querySelector('select'), select)
+    assert.equal(select.value, 'USD')
   })
 })

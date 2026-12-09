@@ -3,7 +3,10 @@
 // opened from the keyboard, a popover and a hover card under the pointer, a
 // tooltip on keyboard focus, a tooltip that follows the pointer, nested
 // popovers, forced colors, right-to-left text, the popover form at 320px with
-// text at 200%, and a popover the browser opens natively without JavaScript.
+// text at 200%, a popover the browser opens natively without JavaScript, and
+// on /dropdown, a popover whose native dropdown kept the browser's default
+// choice, which moved to the body, and one whose choice changed before the
+// script ran, which stayed where it was with that choice.
 // Run `bun run capture:overlays`.
 import { mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -27,6 +30,10 @@ interface Shot {
   example?: string
   // Capture the window as it is, such as a popover the browser centers in it.
   viewport?: boolean
+  // The page, / by default.
+  path?: string
+  // Runs on the server's HTML while the page's scripts wait.
+  beforeScript?: (page: Page) => Promise<void>
   prepare?: (page: Page) => Promise<void>
 }
 
@@ -153,6 +160,35 @@ const shots: Shot[] = [
       await trigger.click()
     },
   },
+  {
+    name: 'dropdown-untouched-light',
+    width: desktop,
+    colorScheme: 'light',
+    path: '/dropdown',
+    example: 'dropdown-untouched',
+    async prepare(page) {
+      await page.locator('[data-example="dropdown-untouched"] [data-slot="popover-trigger"]').click()
+      await page.locator(`${await popupOf(page, 'dropdown-untouched')}[data-open]`).waitFor()
+    },
+  },
+  {
+    name: 'dropdown-changed-light',
+    width: desktop,
+    colorScheme: 'light',
+    path: '/dropdown',
+    example: 'dropdown-changed',
+    async beforeScript(page) {
+      // The browser opens it natively, the reader picks US Dollar, and Escape closes it again.
+      await page.locator('[data-example="dropdown-changed"] [data-slot="popover-trigger"]').click()
+      await page.locator('[data-example="dropdown-changed"] select').selectOption('usd')
+      await page.keyboard.press('Escape')
+      await page.locator('h1').click()
+    },
+    async prepare(page) {
+      await page.locator('[data-example="dropdown-changed"] [data-slot="popover-trigger"]').click()
+      await page.locator(`${await popupOf(page, 'dropdown-changed')}[data-open]`).waitFor()
+    },
+  },
 ]
 
 const output = fileURLToPath(new URL('../../../docs/images/overlays/', import.meta.url))
@@ -171,7 +207,22 @@ try {
       forcedColors: shot.forcedColors ?? 'none',
       reducedMotion: 'reduce',
     })
-    await page.goto(server.baseUrl)
+    let release = () => {}
+    if (shot.beforeScript) {
+      let released = new Promise<void>((resolve) => (release = resolve))
+      await page.route(
+        (url) => /\.(ts|tsx|js)$/.test(url.pathname),
+        async (route) => {
+          await released
+          await route.continue()
+        },
+      )
+    }
+    await page.goto(new URL(shot.path ?? '/', server.baseUrl).href, shot.beforeScript ? { waitUntil: 'commit' } : {})
+    if (shot.beforeScript) {
+      await shot.beforeScript(page)
+      release()
+    }
     if (javaScript) await page.locator('html[data-ready]').waitFor({ state: 'attached' })
     if (shot.fontSize) await page.locator('html').evaluate((html, size) => (html.style.fontSize = size), shot.fontSize)
 

@@ -630,6 +630,57 @@ describe('Popover, Hover Card and Tooltip examples', () => {
     assert.equal(await node.evaluate((field: HTMLInputElement) => field.value), '39px')
   })
 
+  it("move a popover whose dropdown keeps the browser's default choice, and keep one whose choice changed before the script ran", async (t) => {
+    let { page } = await serveExamples(t, 'overlay', createOverlayExamples)
+    let release!: () => void
+    let released = new Promise<void>((resolve) => (release = resolve))
+    await page.route(
+      (url) => /\.(ts|tsx|js)$/.test(url.pathname),
+      async (route) => {
+        await released
+        await route.continue()
+      },
+    )
+    await page.goto('/dropdown', { waitUntil: 'commit' })
+
+    let untouched = example(page, 'dropdown-untouched')
+    let changed = example(page, 'dropdown-changed')
+    // No option is marked selected: the browser starts on the first enabled one, after the disabled prompt and group.
+    assert.equal(await untouched.locator('select').inputValue(), 'eur')
+    let changedContent = '[data-example="dropdown-changed"] [data-slot="popover-content"]'
+    await changed.getByRole('button', { name: 'Currency' }).click()
+    assert.equal(await isOpen(page, changedContent), true)
+    let select = page.locator(changedContent).getByRole('combobox', { name: 'Currency' })
+    await select.selectOption('usd')
+    let node = await select.evaluateHandle((field) => field)
+    await page.keyboard.press('Escape')
+    assert.equal(await isOpen(page, changedContent), false)
+    await page.locator('h1').click()
+    phase(t, 'changed before the script')
+
+    release()
+    await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+    let untouchedTrigger = untouched.getByRole('button', { name: 'Currency' })
+    let untouchedContent = await popupOf(untouchedTrigger)
+    await page.waitForFunction(
+      (selector) => document.querySelector(selector)?.parentElement === document.body,
+      untouchedContent,
+    )
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+
+    assert.equal(await page.locator(changedContent).count(), 1, 'the changed popover stays in its example')
+    assert.deepEqual(await node.evaluate((field: HTMLSelectElement) => [field.isConnected, field.value]), [true, 'usd'])
+
+    await changed.getByRole('button', { name: 'Currency' }).click()
+    await page.locator(`${changedContent}[data-open][data-side]`).waitFor()
+    assert.equal(await page.locator(changedContent).getByRole('combobox', { name: 'Currency' }).inputValue(), 'usd')
+    await page.keyboard.press('Escape')
+
+    await untouchedTrigger.click()
+    await page.locator(`${untouchedContent}[data-open][data-side]`).waitFor()
+    assert.equal(await page.locator(untouchedContent).getByRole('combobox', { name: 'Currency' }).inputValue(), 'eur')
+  })
+
   it('fit an open popover into 320px with text at 200%, without scrolling sideways', async (t) => {
     let { page } = await open(t)
     await page.setViewportSize({ width: 320, height: 640 })
