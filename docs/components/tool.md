@@ -10,7 +10,7 @@ An AI Elements pattern: one tool call the agent makes, such as running a command
 
 ```tsx
 // npx shadcn@latest add @remixcn/tool installs it in your components directory.
-import { Trace } from '#remixcn/ui/trace.tsx'
+import { Trace } from './ui/trace.tsx'
 import { Tool } from './tool.tsx'
 
 <Trace>
