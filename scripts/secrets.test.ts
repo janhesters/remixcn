@@ -77,7 +77,7 @@ function inLineOrder(findings: SecretFinding[]) {
 /** A repeatable sequence of numbers in [0, 1), so a generated case fails the same way every run. */
 function numbers(seed: number) {
   return () => {
-    seed = (seed * 1_103_515_245 + 12_345) % 2_147_483_648
+    seed = (Math.imul(seed, 1_103_515_245) + 12_345) & 0x7fff_ffff
     return seed / 2_147_483_648
   }
 }
