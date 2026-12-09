@@ -635,9 +635,13 @@ describe('Carousel autoplay', () => {
     await page.clock.runFor(2010)
     await swipe(page, { x, y }, { x, y: y - 60 })
     await eventually(async () => (await recorded(autoplay)).scrollEnds.length > 0, 'the first rotation never ended')
-    // The page can fling on after the rotation ended. A finger that lands on a
-    // moving page stops it there, and Chromium won't let a slide cancel that
-    // finger's moves, so the second swipe starts on a page at rest.
+    // The page can fling on after the finger lifts, and the carousel's own
+    // scrollend can come in the middle of that fling, so the test waits for
+    // the document's. In traces of this case (#97), Chromium sent a touch that
+    // landed after the carousel's scrollend but before the document's with
+    // cancelable false: it stopped the fling there, and a slide couldn't cancel
+    // its moves. A touch after the document's scrollend could be cancelled, so
+    // the second swipe starts on a page at rest.
     await eventually(
       async () => (await recordedPage(page)).scrollEnds.some((end) => end > before),
       async () => `the page never stopped scrolling: ${JSON.stringify(await recordedPage(page))}`,
@@ -668,8 +672,14 @@ describe('Carousel autoplay', () => {
       cancels.length > 0 && cancels.every(Boolean),
       `a slide could not cancel the swipe: ${JSON.stringify(cancels)}`,
     )
+    // Every scroll the page records from the start of the swipe stays at its
+    // start, so a page that moves and comes back fails too.
     let pageScrolls = (await recordedPage(page)).scrolls.slice(settled)
-    assert.equal(await pageScroll(), before, `the cancelled swipe scrolled the page to ${JSON.stringify(pageScrolls)}`)
+    let now = await pageScroll()
+    assert.ok(
+      [...pageScrolls, now].every((scrollY) => scrollY === before),
+      `the cancelled swipe scrolled the page from ${before} through ${JSON.stringify(pageScrolls)} to ${now}`,
+    )
 
     let { selections, announcements, scrollEnds, touches } = await recorded(autoplay)
     let cancelled = touches[firstSwipe.length]
