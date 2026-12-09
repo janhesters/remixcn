@@ -14,7 +14,6 @@ The Pages workflow builds the site and the registry from the commit itself, so a
 git switch --detach <reviewed commit>
 bun install --frozen-lockfile
 bun run build:site
-bun run build:registry -- --out dist/site/r
 bun run preview:site
 ```
 
@@ -120,7 +119,7 @@ Why the wait is there: `actions/deploy-pages` looks the upload up once, through 
 
 ## Rollback
 
-- **Site:** run the Pages workflow again with an earlier reviewed commit on main, such as the one that served before, as in step 4. The checksum and upload checks and the wait for the upload are the workflow's own steps, so they run for a commit from before this release too; only the commit's own `build:site` and `build:registry` run from its checkout. This rollback leaves the workflow on `main` as it is, so a deployment still starts only by hand. To take the site down, unpublish it under Settings → Pages. Keep `remixcn.com` verified for the account, so nobody else can claim it while it points nowhere.
+- **Site:** run the Pages workflow again with an earlier reviewed commit on main, such as the one that served before, as in step 4. The checksum and upload checks and the wait for the upload are the workflow's own steps, so they run for a commit from before this release too; only the commit's own `build:site`, and for a commit whose site build doesn't check the registry its `build:registry`, run from its checkout. This rollback leaves the workflow on `main` as it is, so a deployment still starts only by hand. To take the site down, unpublish it under Settings → Pages. Keep `remixcn.com` verified for the account, so nobody else can claim it while it points nowhere.
 - **Revert:** revert a commit on main and deploy the revert only when every file the commit changed belongs to the site or the registry. A revert undoes the whole commit on main, not just the site. Reverting a commit that also changed a workflow, a dependency pin or the CLI would undo those too. Run workflow always uses the workflow from `main`, so a revert of a workflow change changes every later deployment. Reverting `4de33ede`, which made Pages start only by hand, would bring back its trigger on every push to main, and the revert's own push would deploy without anyone running the workflow. Reverting `878743f1` would also take the workspace's Remix and Bun pins and the CLI's supported Remix version back. Before you revert, look at every file the commit changed. Put its full SHA between the single quotes, then run the three lines:
 
   ```sh

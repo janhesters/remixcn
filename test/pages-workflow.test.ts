@@ -3,10 +3,12 @@
 // checksum step must list the same bytes as a release build's
 // site.SHA256SUMS, and the upload check must refuse an archive that lost a
 // file, as the upload action's default drops .nojekyll, both must stop when a
-// command early in a pipeline fails (#437), and the Bun step must stop before
-// it adds a folder to the path that holds no Bun (#765).
+// command early in a pipeline fails (#437), the Bun step must stop before it
+// adds a folder to the path that holds no Bun (#765), and the registry step
+// must build the registry again only for a commit whose site build doesn't
+// check it (#943).
 import { spawnSync } from 'node:child_process'
-import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { delimiter, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -291,4 +293,51 @@ describe("the Pages workflow's Bun step", () => {
       assert.equal(readFileSync(pathFile, 'utf8'), earlierPath)
     })
   }
+})
+
+describe("the Pages workflow's registry step", () => {
+  let scratch = ''
+  let stubs = ''
+  let calls = ''
+
+  before(() => {
+    scratch = mkdtempSync(join(tmpdir(), 'remixcn-pages-registry-'))
+    stubs = join(scratch, 'bin')
+    calls = join(scratch, 'bun-calls')
+    mkdirSync(stubs)
+    writeFileSync(join(stubs, 'bun'), '#!/bin/sh\necho "$*" >> "$BUN_CALLS"\n')
+    chmodSync(join(stubs, 'bun'), 0o755)
+  })
+
+  after(() => {
+    rmSync(scratch, { recursive: true, force: true })
+  })
+
+  function check(commit: string) {
+    rmSync(calls, { force: true })
+    return runStep('Check the registry', commit, {
+      PATH: `${stubs}${delimiter}${process.env.PATH ?? ''}`,
+      BUN_CALLS: calls,
+    })
+  }
+
+  it('deploys the registry the site build checked, without building it again', () => {
+    assert.match(
+      readFileSync(join(root, 'apps/docs/build.ts'), 'utf8'),
+      /^import \{ buildCheckedRegistry \} from '\.\.\/\.\.\/scripts\/registry-checks\.ts'$/m,
+    )
+    let result = check(root)
+
+    assert.equal(result.status, 0, result.stdout + result.stderr)
+    assert.equal(existsSync(calls), false)
+  })
+
+  it('builds it again with its checks for an earlier commit, whose site build skipped them', () => {
+    let earlier = join(scratch, 'earlier')
+    mkdirSync(join(earlier, 'scripts'), { recursive: true })
+    let result = check(earlier)
+
+    assert.equal(result.status, 0, result.stdout + result.stderr)
+    assert.equal(readFileSync(calls, 'utf8'), 'run build:registry -- --out dist/site/r\n')
+  })
 })

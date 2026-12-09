@@ -14,7 +14,6 @@ import {
   mkdirSync,
   mkdtempSync,
   readdirSync,
-  readFileSync,
   renameSync,
   rmSync,
   writeFileSync,
@@ -23,7 +22,8 @@ import { basename, dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 
-import { buildRegistryFolder } from '../../packages/cli/src/build.ts'
+import { CliError } from '../../packages/cli/src/errors.ts'
+import { buildCheckedRegistry } from '../../scripts/registry-checks.ts'
 import { catalogFiles } from './app/catalog.ts'
 import { createDocsSite, notFoundPath } from './app/router.tsx'
 import type { DocsSiteOptions } from './app/router.tsx'
@@ -75,12 +75,8 @@ export async function buildSite(out: string, options: DocsSiteOptions = {}): Pro
   let registry = mkdtempSync(join(dirname(out), `.${basename(out)}-registry-`))
   let site: Awaited<ReturnType<typeof createDocsSite>> | undefined
   try {
-    let workspace = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
-    let items = buildRegistryFolder({
-      root,
-      out: join(registry, registryFolder),
-      remix: workspace.devDependencies.remix,
-    })
+    // The registry gets every check build:registry runs, so the Pages workflow deploys it as built (#943).
+    let items = buildCheckedRegistry({ root, out: join(registry, registryFolder) })
 
     site = await createDocsSite(options)
     let docs = site
@@ -186,6 +182,7 @@ if (import.meta.main) {
     process.stdout.write(`  ${llmsFullLine(llmsFull)}\n`)
     process.stdout.write(`  Run \`bun run preview:site\` to serve them under ${basePath}\n`)
   } catch (error) {
+    if (error instanceof CliError) for (let problem of error.details) process.stderr.write(`✗ ${problem}\n`)
     process.stderr.write(`✗ ${error instanceof Error ? error.message : String(error)}\n`)
     process.exitCode = 1
   }

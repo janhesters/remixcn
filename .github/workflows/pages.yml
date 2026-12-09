@@ -1,14 +1,15 @@
 # Publishes the site and the registry to GitHub Pages at https://remixcn.com/
 # (R-1202, #39) only when Jan starts it by hand, for the reviewed commit he
 # names. A push or a merge deploys nothing. It checks that the commit is on
-# main, builds the static site from it, adds the registry's index and items
-# under r/, records the deployed commit and checksums in the run's summary,
-# uploads the folder with its .nojekyll, checks that the upload holds exactly
-# the checked files, waits until the artifact service lists that upload, and
-# deploys it. The checksum and upload checks and the wait are this workflow's
-# own steps, so an earlier commit without them still deploys for a rollback.
-# A failed run needs a fresh Run workflow, never Re-run jobs (#836). It reads
-# no secrets: deploy-pages signs in with the job's own OIDC token.
+# main, builds the static site from it with the registry's index and items
+# under r/, rebuilds those with build:registry for an earlier commit whose site
+# build doesn't check them, records the deployed commit and checksums in the
+# run's summary, uploads the folder with its .nojekyll, checks that the upload
+# holds exactly the checked files, waits until the artifact service lists that
+# upload, and deploys it. The checksum and upload checks and the wait are this
+# workflow's own steps, so an earlier commit without them still deploys for a
+# rollback. A failed run needs a fresh Run workflow, never Re-run jobs (#836).
+# It reads no secrets: deploy-pages signs in with the job's own OIDC token.
 # docs/release.md holds Jan's steps.
 name: Pages
 
@@ -104,8 +105,18 @@ jobs:
 
       - name: Build the site
         run: bun run build:site -- --out dist/site
-      - name: Add the registry
-        run: bun run build:registry -- --out dist/site/r
+      # The site build wrote the registry into dist/site/r. A commit whose
+      # site build checks it with shadcn's schema and TypeScript's imports,
+      # through scripts/registry-checks.ts, deploys it as built (#943). An
+      # earlier commit, deployed for a rollback, builds it again with
+      # build:registry, the one step that ran those checks then.
+      - name: Check the registry
+        run: |
+          if [ -f scripts/registry-checks.ts ]; then
+            echo "The site build checked the registry in dist/site/r with shadcn's schema and TypeScript, so it deploys as built."
+          else
+            bun run build:registry -- --out dist/site/r
+          fi
       # Both checks name bash, so GitHub runs them with pipefail, as their tests
       # do, and a command that fails early in a pipeline stops the step (#437).
       - name: Record the commit and checksums
