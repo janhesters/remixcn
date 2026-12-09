@@ -4,7 +4,7 @@ A button that opens a menu: actions, such as a row's Edit and Delete, options th
 
 The port covers the single-choice picker approved on #83, the actions and options the Table and Data Table examples need (#21), and the parts [Context Menu](context-menu.md) and [Menubar](menubar.md) share with it (#16): the root, a trigger that composes with Button, the popup, actions, links, options, a radio group and its choices, groups with labels, separators, shortcuts and submenus. This file also holds the menu engine those two build on, and each part takes its `data-slot` from the menu it's in, such as `context-menu-item` inside a Context Menu.
 
-- Source: `registry/ui/dropdown-menu.tsx`. Needs `registry/lib/theme.css`, `styles.ts`, `icons.tsx`, `composite.ts`, `layer.ts`, `focus-scope.ts`, `modal.ts`, `anchor-position.ts`, `hover-intent.ts` and `portal.tsx`.
+- Source: `registry/ui/dropdown-menu.tsx`. Needs `registry/lib/theme.css`, `styles.ts`, `icons.tsx`, `composite.ts`, `layer.ts`, `focus-scope.ts`, `modal.ts`, `anchor-position.ts`, `hover-intent.ts`, `portal.tsx` and `top-layer.ts`.
 - Example: `registry/examples/dropdown-menu-example.tsx`, which also uses `registry/ui/button.tsx`, so the item depends on `@remixcn/button` and one `npx shadcn@latest add @remixcn/dropdown-menu` installs both. Run it with `bun run dropdown-menu-examples`.
 - Upstream: shadcn/ui [`dropdown-menu.tsx`](https://github.com/shadcn-ui/ui/blob/055aa6b7837b1808456a24beb4c97a677864aa82/apps/v4/registry/bases/base/ui/dropdown-menu.tsx), the same file as at the catalog's pinned commit, its classes in [`style-nova.css`](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/styles/style-nova.css), shadcn's default style (#232; Mira's before), its [docs](https://ui.shadcn.com/docs/components/base/dropdown-menu), and [Base UI 1.6.0's Menu](https://github.com/mui/base-ui/tree/b34551d644f2e58ebf8fc1050d949f6654ceca6c/packages/react/src/menu) ([docs](https://base-ui.com/react/components/menu.md)).
 
@@ -201,7 +201,7 @@ The types `DropdownMenuProps`, `DropdownMenuContentProps`, `DropdownMenuItemProp
 | shadcn's `DropdownMenuPortal` | `DropdownMenuPortal` | Renders its children in place: the content renders through `portal.tsx` itself |
 | `Menu.Arrow`, `Backdrop`, `Viewport` | Not ported | shadcn's menu doesn't draw them; `modal` makes the page inert instead of a backdrop |
 | Classes in `style-nova.css` | Same measures and colors: `text-sm` items with `px-1.5 py-1` and `gap-1.5`, `size-4` icons, `text-xs` labels and shortcuts, `rounded-md` choices, `p-1`, `rounded-lg` popup. A `min-h-7` keeps each item 28px tall | `ring-1` becomes a border, drawn in `CanvasText` in forced colors, with a `Highlight` outline on the focused choice. Keyboard focus also draws the shared `--ring` outline, which shadcn's `focus:bg-accent` alone doesn't |
-| Fade, zoom and slide in and out | A fade in | A transform would move the box the positioning measures; it closes at once |
+| Fade, zoom and slide in and out | A fade in and out | A transform would move the box the positioning measures. Once the script runs, `top-layer.ts` keeps a closing menu, a submenu too, shown and `inert` until its fade ends, so it takes no input meanwhile; a menu the browser opened before the script ran closes at once |
 | Examples: With Radio Group, Radio with Icons | `DropdownMenuThemePicker` | A Light, Dark and System picker on an icon button, with icons drawn with `Icon`, that closes on a choice |
 | Actions and checkboxes in use | Table's `TableWithActions`, the Data Table's Columns menu and `PaymentActions` | See [Table](table.md) and [Data Table](data-table.md); `bun run table-examples` shows them |
 | Examples with groups, shortcuts, submenus and links | Context Menu's and Menubar's examples | `bun run menu-examples` shows them, with the fixture's own Dropdown Menu of these parts |
@@ -228,7 +228,7 @@ Automated, in Chromium, Firefox and WebKit (`bun run test`, `test:browser`, `tes
 - A submenu opens under the resting pointer after its delay, but not when its item became disabled meanwhile, and with a click, Enter, Space or the inward arrow at its first item; the other arrow and Escape close it with focus back on its item. In right-to-left text it opens to the left, and the arrows swap. Tab from a submenu closes every menu and moves on from the trigger.
 - A group is named by its label; the keys skip labels and separators; Space follows a link item, and following it closes the menu.
 - A disabled menu keeps its trigger disabled and stays closed.
-- It fades in only without reduced motion; its border is `CanvasText` and the focused choice's outline `Highlight` in forced colors.
+- It fades in and out without reduced motion, and a closing menu takes no presses during its fade; its border is `CanvasText` and the focused choice's outline `Highlight` in forced colors.
 
 Not checked, so not claimed:
 

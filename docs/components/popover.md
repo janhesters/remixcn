@@ -2,7 +2,7 @@
 
 A non-modal dialog beside its trigger, in a native `popover` element in the top layer. A click opens it and moves focus inside, and with `openOnHover` the pointer resting on its trigger opens it too; Escape, a press elsewhere, focus leaving it and its trigger, and its close button close it. Escape and the close button return focus to the trigger.
 
-- Source: `registry/ui/popover.tsx`. Needs `registry/lib/theme.css`, `styles.ts`, `layer.ts`, `focus-scope.ts`, `modal.ts`, `anchor-position.ts`, `hover-intent.ts` and `portal.tsx`.
+- Source: `registry/ui/popover.tsx`. Needs `registry/lib/theme.css`, `styles.ts`, `layer.ts`, `focus-scope.ts`, `modal.ts`, `anchor-position.ts`, `hover-intent.ts`, `portal.tsx` and `top-layer.ts`.
 - Examples: `registry/examples/popover-example.tsx`. Run them with `bun run overlays`.
 - Upstream: shadcn/ui [`popover.tsx`](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/popover.tsx), its [docs](https://ui.shadcn.com/docs/components/base/popover), [Base UI Popover](https://base-ui.com/react/components/popover.md), and Remix's [`popover.ts`](https://github.com/remix-run/remix/blob/6ab529634e35cac4eff786b048800831d1c5cf99/packages/ui/src/popover.ts).
 
@@ -122,7 +122,7 @@ Dispatched on the content before the popover opens or closes, with `open`, the n
 | Root `open`, `defaultOpen` | Same | |
 | Root `onOpenChange` | `PopoverOpenChangeEvent` on the content | Cancelable, like `eventDetails.cancel()` |
 | Root `modal` | `modal: boolean` | `'trap-focus'` isn't ported: `inert` traps focus and blocks the page together |
-| Root `actionsRef`, `onOpenChangeComplete` | Not ported | No exit animation to wait for: the popover hides at once |
+| Root `actionsRef`, `onOpenChangeComplete` | Not ported | `top-layer.ts` ends the exit on its own, so nothing waits for it |
 | Root `handle`, `triggerId`, `defaultTriggerId`, Trigger `payload` | Not ported | One trigger per popover |
 | `PopoverTrigger` on `Popover.Trigger` | `PopoverTrigger` and `popoverTrigger()` | `popoverTrigger()` replaces `render` and `nativeButton` |
 | Trigger `openOnHover`, `delay`, `closeDelay` | Same, with Base UI's defaults: off, 300 ms and 0 ms | The pointer's safe path and timers come from `hover-intent.ts`. A press keeps a popover hover opened, as Base UI's `stickIfOpen`. Hover opening skips the focus manager and the modal backdrop, as Base UI's popup does for `'trigger-hover'` |
@@ -138,7 +138,7 @@ Dispatched on the content before the popover opens or closes, with `open`, the n
 | Base UI's `Popover.Close` | `PopoverClose` | shadcn doesn't export one |
 | `Popover.Arrow`, `Backdrop`, `Viewport` | Not ported | shadcn's popover doesn't draw them |
 | Classes in `style-vega.css` | Same measures and colors | `ring-1` becomes a border, drawn in `CanvasText` in forced colors; `w-72` stays, within the room on screen |
-| Fade and zoom in and out | A fade in | A transform would move the box the positioning measures; it closes at once |
+| Fade and zoom in and out | A fade in and out | A transform would move the box the positioning measures. `top-layer.ts` keeps the closing popup shown, `inert` and where it was, also while its trigger scrolls, until its transitions end, as Remix UI's popover does at commit `9681e82`; a popover the browser opened before the script ran closes at once |
 | Docs: lead preview (`popover-demo`), Basic, Align, With Form, RTL | `PopoverDemo`, `PopoverBasic`, `PopoverAlignments`, `PopoverWithForm`, `PopoverRtl`, in the reference's order and with its text | The demo names its dialog with `PopoverTitle`, where the reference's has a plain heading and no name. The parity comparison is in `docs/component-parity/popover.md` (#252) |
 | Example: Sides | `PopoverSides` | |
 | Example: In Dialog | `PopoverNested`, `PopoverModal` | The dialog example waits for the Dialog port |
@@ -150,7 +150,7 @@ Dispatched on the content before the popover opens or closes, with `open`, the n
 Automated, in Chromium, Firefox and WebKit (`bun run test`, `test:browser`, `test:e2e`):
 
 - The trigger is a button with `aria-haspopup="dialog"`, `aria-controls` and `aria-expanded`; the content is a dialog named by its title and described by its description, in the server HTML too.
-- Enter and a click open it with focus on the first field; Tab moves through it; Escape closes it with focus back on the trigger; Tab out of it, and Shift+Tab out through the trigger, close it with focus where it went; the close button returns focus.
+- Enter and a click open it with focus on the first field; Tab moves through it; Escape closes it with focus back on the trigger; Tab out of it, and Shift+Tab out through the trigger, close it with focus where it went; the close button returns focus. Focus returns as it closes, not after its fade, and only while it's on the page's body or inside the popover or a popup opened from it, portaled or in a shadow tree: a press or focus move onto an outside button during the fade keeps focus there.
 - With `openOnHover`, the pointer opens it after the delay without moving focus, the way into it keeps it open, leaving closes it after the close delay, and coming back cancels that; a quick pass, keyboard focus, touch and a disabled trigger open nothing; a press or Enter keeps it open with focus inside, and Escape's close holds after a press made during the delay; an `[autofocus]` element inside doesn't take focus on hover; a trigger in a disabled fieldset opens nothing; it stays non-modal until pressed, also when a controlled owner keeps it open after a close request; a controlled owner hears `'trigger-hover'`.
 - A press outside closes it without pulling focus back; a press in a nested popover keeps the outer one open, and Escape closes the nested one first.
 - `initialFocus={false}` leaves focus on the trigger; `finalFocus` picks where focus goes, or nowhere.
@@ -160,7 +160,7 @@ Automated, in Chromium, Firefox and WebKit (`bun run test`, `test:browser`, `tes
 - Its trigger removed while open closes it, with focus on a neighbor.
 - axe-core finds no WCAG 2.2 A or AA violation with one open, in both themes.
 - An open popover fits a 320px viewport with text at 200%, and scrolls what doesn't fit.
-- It fades in only without reduced motion; its border is drawn in `CanvasText` in forced colors.
+- It fades in and out without reduced motion, each property on its own timing; during the fade out it takes no presses, focus or Tab, a reopen keeps it, and with no motion it hides at once; its border is drawn in `CanvasText` in forced colors.
 
 Not checked, so not claimed:
 

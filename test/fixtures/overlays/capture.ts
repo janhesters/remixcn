@@ -35,6 +35,8 @@ interface Shot {
   path?: string
   // Runs on the server's HTML while the page's scripts wait.
   beforeScript?: (page: Page) => Promise<void>
+  // Motion as the system allows it, for a frame during a transition; otherwise reduced.
+  motion?: boolean
   prepare?: (page: Page) => Promise<void>
 }
 
@@ -61,6 +63,19 @@ async function tabInto(page: Page, example: string) {
   await page.keyboard.press('Tab')
 }
 
+/** Holds every running transition halfway, such as a closing menu's fade, once a closing popup still shows. */
+async function holdHalfway(page: Page) {
+  await page.waitForFunction(() => {
+    let animations = document.getAnimations()
+    if (!document.querySelector('[inert]:popover-open') || animations.length === 0) return false
+    for (let animation of animations) {
+      animation.pause()
+      animation.currentTime = Number(animation.effect?.getComputedTiming().duration ?? 0) / 2
+    }
+    return true
+  })
+}
+
 const desktop = 1280
 const narrow = 390
 const shots: Shot[] = [
@@ -78,6 +93,22 @@ const shots: Shot[] = [
       await tabInto(page, 'popover-form')
       await page.keyboard.press('Enter')
       await page.keyboard.press('ArrowUp')
+    },
+  },
+  {
+    name: 'popover-closing-halfway-dark',
+    width: desktop,
+    colorScheme: 'dark',
+    example: 'popover-form',
+    motion: true,
+    async prepare(page) {
+      // Escape closes it: it fades out where it was, out of reach, with focus back on its trigger.
+      await tabInto(page, 'popover-form')
+      await page.keyboard.press('Enter')
+      await page.locator(`${await popupOf(page, 'popover-form')}[data-open]`).waitFor()
+      await page.waitForTimeout(300)
+      await page.keyboard.press('Escape')
+      await holdHalfway(page)
     },
   },
   {
@@ -217,7 +248,7 @@ try {
     await page.emulateMedia({
       colorScheme: shot.colorScheme,
       forcedColors: shot.forcedColors ?? 'none',
-      reducedMotion: 'reduce',
+      reducedMotion: shot.motion ? 'no-preference' : 'reduce',
     })
     let release = () => {}
     if (shot.beforeScript) {
