@@ -388,6 +388,25 @@ describe('check:secrets', () => {
     assert.doesNotMatch(result.stdout, /hold no credentials/)
   })
 
+  it('refuses a linked folder without listing or reading what it holds', (t) => {
+    let outside = mkdtempSync(join(tmpdir(), 'remixcn-outside-'))
+    let directory = mkdtempSync(join(tmpdir(), 'remixcn-secrets-'))
+    t.after(() => {
+      rmSync(directory, { recursive: true, force: true })
+      rmSync(outside, { recursive: true, force: true })
+    })
+    mkdirSync(join(outside, 'nested'))
+    writeFileSync(join(outside, 'nested/outside.log'), `token ${examples['a GitHub token']}\n`)
+    writeFileSync(join(directory, 'e2e.log'), 'ok\n')
+    symlinkSync(outside, join(directory, 'linked-folder'))
+
+    let result = checkSecrets([directory])
+
+    assert.equal(result.status, 1)
+    assert.match(result.stderr, /linked-folder: is a link, not a regular file/)
+    assert.doesNotMatch(result.stderr + result.stdout, /nested|outside\.log|GitHub token/)
+  })
+
   it('fails a folder that is itself a link', (t) => {
     let outside = mkdtempSync(join(tmpdir(), 'remixcn-outside-'))
     let parent = mkdtempSync(join(tmpdir(), 'remixcn-secrets-'))
@@ -594,18 +613,21 @@ syncBuiltinESMExports()
   }
 
   /**
-   * A module to preload into the check that fails its recursive listing with
-   * the error given, as a folder deep in the tree that can't be read would.
+   * A module to preload into the check that fails its listing of the folder
+   * named `folder`, or of any folder, with the error given, as a folder deep in
+   * the tree that can't be read would.
    */
-  function failingListing(directory: string, failure: { message: string; code?: string }) {
+  function failingListing(directory: string, failure: { message: string; code?: string }, folder?: string) {
     let path = join(directory, 'failing-listing.mjs')
     writeFileSync(
       path,
       `import fs from 'node:fs'
+import { basename } from 'node:path'
 import { syncBuiltinESMExports } from 'node:module'
 const { readdirSync } = fs
+const folder = ${JSON.stringify(folder ?? null)}
 fs.readdirSync = (path, options) => {
-  if (options?.recursive) throw Object.assign(new Error(${JSON.stringify(failure.message)}), ${JSON.stringify(failure.code === undefined ? {} : { code: failure.code })})
+  if (options?.withFileTypes && (folder === null || basename(String(path)) === folder)) throw Object.assign(new Error(${JSON.stringify(failure.message)}), ${JSON.stringify(failure.code === undefined ? {} : { code: failure.code })})
   return readdirSync(path, options)
 }
 syncBuiltinESMExports()
@@ -994,10 +1016,11 @@ syncBuiltinESMExports()
     mkdirSync(join(diagnostics, 'traces/page'))
     writeFileSync(join(diagnostics, 'e2e.log'), 'invented data\n')
     let nested = '/home/ada/acme-runner/work/widgets/.diagnostics/traces/page'
-    let preload = failingListing(dirname(diagnostics), {
-      message: `EACCES: permission denied, scandir '${nested}'`,
-      code: 'EACCES',
-    })
+    let preload = failingListing(
+      dirname(diagnostics),
+      { message: `EACCES: permission denied, scandir '${nested}'`, code: 'EACCES' },
+      'page',
+    )
 
     let result = stageSecrets(diagnostics, stage, preload)
 
