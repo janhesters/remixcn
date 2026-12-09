@@ -13,7 +13,7 @@ import { createRequestListener } from 'remix/node-fetch-server'
 import { render } from 'remix/middleware/render'
 import { createRouter } from 'remix/router'
 
-import { BlockPage, blocks, Echo, Index, loadPage, PairPage } from './page.tsx'
+import { BlockPage, blocks, Echo, echoAction, Index, loadPage, PairPage } from './page.tsx'
 
 const root = fileURLToPath(new URL('../../..', import.meta.url))
 
@@ -41,7 +41,7 @@ export async function createBlockExamples() {
     '/assets/*',
     async ({ request }) => (await assets.fetch(request)) ?? new Response('Not found', { status: 404 }),
   )
-  router.post('/echo', async (context) => {
+  router.post(echoAction, async (context) => {
     let lines = [...(await context.request.formData())].map(([name, value]) =>
       name.endsWith('password') ? `${name}: ${String(value).length} characters` : `${name}: ${String(value)}`,
     )

@@ -2,7 +2,8 @@
 // would in an app, and `/` links them all. A query string picks the theme
 // (`theme=dark`), right-to-left text (`dir=rtl`), today (`today=2026-10-08`,
 // the default, so a calendar's page stays the same) and the route a login or
-// signup form posts to (`action=/echo`, which lists what it got), and
+// signup form posts to (`action=/echo`, which lists what it got; any other
+// value leaves the form a demo), and
 // `/<block>/pair` shows a block twice in one document, light and dark. It is a
 // test fixture for browser tests and UI reviews, not the public site.
 import { readFileSync } from 'node:fs'
@@ -31,6 +32,9 @@ export const blocks: FixtureBlock[] = JSON.parse(readFileSync(catalogUrl, 'utf8'
 
 /** A block's Page. A block with a calendar takes today, and a login or signup block the route its form posts to. */
 export type BlockComponent = (handle: Handle<{ today?: string; action?: string }>) => () => RemixNode
+
+/** The one route `?action=` may give a form: the fixture's own `/echo`. */
+export const echoAction = '/echo'
 
 /** The day the fixture calls today, unless `?today=` names another. */
 export const fixtureToday = '2026-10-08'
@@ -94,10 +98,11 @@ export function BlockPage(
     let { block, Page, search, stylesheets, script } = handle.props
     let theme = search.get('theme') ?? undefined
     let dir = search.get('dir') === 'rtl' ? ('rtl' as const) : undefined
+    let action = search.get('action') === echoAction ? echoAction : undefined
 
     return (
       <Document title={`RemixCN ${block.title}`} stylesheets={stylesheets} script={script} theme={theme} dir={dir}>
-        <Page today={search.get('today') ?? fixtureToday} action={search.get('action') ?? undefined} />
+        <Page today={search.get('today') ?? fixtureToday} action={action} />
       </Document>
     )
   }
