@@ -534,7 +534,7 @@ describe('the current page and its section (#230)', () => {
     assert.deepEqual(problems, [])
   })
 
-  it('marks Components with the component in the Menu at 390px, on another article and back', async (t) => {
+  it('marks Components with the component in the Menu at 390px, on another article and back, and one current page on the index and Introduction', async (t) => {
     let { page, problems } = await open(t, href('docs/components/alert/'), { width: 390 })
     let trigger = page.getByRole('button', { name: 'Menu' })
     let menu = page.getByRole('dialog', { name: 'Menu' })
@@ -546,6 +546,7 @@ describe('the current page and its section (#230)', () => {
 
     await openMenu()
     assert.deepEqual(await marked(menu), ['Components: true', 'Alert: page'])
+    let headerLinks = menu.getByRole('region', { name: 'Menu' })
     let sections = menu.getByRole('region', { name: 'Sections' })
     assert.match(await highlight(sections.getByRole('link', { name: 'Components' })), /underline/)
     assert.doesNotMatch(await highlight(sections.getByRole('link', { name: 'Theming' })), /underline/)
@@ -572,6 +573,22 @@ describe('the current page and its section (#230)', () => {
       ['Components: true', 'Components: page'],
       'the header link comes first and repeats it',
     )
+    // Both groups keep their link to the page, and only Sections' is the current page (#192).
+    let states = (header: string, section: string) =>
+      Promise.all([
+        headerLinks.getByRole('link', { name: header, exact: true }).getAttribute('aria-current'),
+        sections.getByRole('link', { name: section, exact: true }).getAttribute('aria-current'),
+      ])
+    assert.deepEqual(await states('Components', 'Components'), ['true', 'page'])
+    assert.equal(await menu.locator('[aria-current="page"]').count(), 1)
+
+    await sections.getByRole('link', { name: 'Introduction', exact: true }).click()
+    await waitForText(heading(page), 'Introduction')
+    await menu.waitFor({ state: 'hidden' })
+    await openMenu()
+    assert.deepEqual(await marked(menu), ['Docs: true', 'Introduction: page'])
+    assert.deepEqual(await states('Docs', 'Introduction'), ['true', 'page'])
+    assert.equal(await menu.locator('[aria-current="page"]').count(), 1)
     assert.deepEqual(problems, [])
   })
 
