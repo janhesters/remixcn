@@ -3,6 +3,7 @@ import { describe } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { findAccessibilityViolations } from './accessibility.ts'
+import { createHold } from './held-entry.ts'
 import { createOverlayExamples } from './fixtures/overlays/server.tsx'
 import { reportMetric } from './metrics.ts'
 import { phase, probe } from './phases.ts'
@@ -631,16 +632,9 @@ describe('Popover, Hover Card and Tooltip examples', () => {
   })
 
   it("move a popover whose dropdown keeps the browser's default choice, and keep one whose choice changed before the script ran", async (t) => {
+    let hold = createHold(t, { record: (step) => phase(t, step) })
     let { page } = await serveExamples(t, 'overlay', createOverlayExamples)
-    let release!: () => void
-    let released = new Promise<void>((resolve) => (release = resolve))
-    await page.route(
-      (url) => /\.(ts|tsx|js)$/.test(url.pathname),
-      async (route) => {
-        await released
-        await route.continue()
-      },
-    )
+    await hold.attach(page, (url) => /\.(ts|tsx|js)$/.test(url.pathname))
     await page.goto('/dropdown', { waitUntil: 'commit' })
 
     let untouched = example(page, 'dropdown-untouched')
@@ -658,7 +652,7 @@ describe('Popover, Hover Card and Tooltip examples', () => {
     await page.locator('h1').click()
     phase(t, 'changed before the script')
 
-    release()
+    hold.release()
     await page.locator('html[data-ready]').waitFor({ state: 'attached' })
     let untouchedTrigger = untouched.getByRole('button', { name: 'Currency' })
     let untouchedContent = await popupOf(untouchedTrigger)
