@@ -9,8 +9,11 @@
  * 47316770466, 47317832552 and 47318935425, and the main-shaped runs
  * 47319918311 and 47327083754. Firefox's and WebKit's are the median of those
  * two main-shaped runs, where every file reported at least once: the first one's
- * cancelled shards stopped after 73 Firefox and 62 WebKit files. Refresh them
- * from a few complete passing runs when the shards drift apart.
+ * cancelled shards stopped after 73 Firefox and 62 WebKit files. Chromium's
+ * parity capture is the median of five passing Chromium shards on 9 Dec 2026,
+ * since one of the runs above failed its shard (#941): the runs 48342384828,
+ * 48342091986, 48340721142, 48340462315 and 48340311248. Refresh them from a
+ * few complete passing runs when the shards drift apart.
  *
  * These are file times on the runner's four parallel workers: the sum of a file's
  * test times, as the runner reports it, without its hooks. So a site file's time
@@ -21,7 +24,7 @@
  */
 export const e2eSeconds: Record<string, Record<string, number>> = {
   chromium: {
-    'docs/component-parity/capture.test.e2e.ts': 98,
+    'docs/component-parity/capture.test.e2e.ts': 97,
     'test/accessibility.test.e2e.ts': 2,
     'test/agent-work.test.e2e.ts': 26,
     'test/batch-255.test.e2e.ts': 3,
