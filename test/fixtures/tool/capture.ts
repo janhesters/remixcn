@@ -51,8 +51,11 @@ const shots: Shot[] = [
     async prepare(page) {
       let demo = example(page, 'Tool demo')
       await demo.getByRole('button', { name: 'Send message' }).click()
-      await demo.getByRole('button', { name: 'Replay' }).waitFor({ timeout: 15_000 })
+      // Replay shows from the first call on; the run is done once the reply shows and Replay works again.
+      await demo.getByText('Node 24 and npm 11 are installed. pnpm is not.').waitFor({ timeout: 15_000 })
+      await demo.locator('button:not([aria-disabled="true"]):not([disabled])', { hasText: 'Replay' }).waitFor()
       await demo.getByRole('button', { name: /^Failed to run pnpm --version/ }).click()
+      await demo.getByText('command not found: pnpm').waitFor()
     },
   },
   {

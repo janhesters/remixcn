@@ -5,10 +5,19 @@ import type { TestContext } from 'remix/test'
 
 import { findAccessibilityViolations } from './accessibility.ts'
 import { createToolExamples } from './fixtures/tool/server.tsx'
+import { createHold } from './held-entry.ts'
+import type { Hold } from './held-entry.ts'
+
+interface OpenOptions {
+  // Holds the entry module, so the page stays as the server rendered it until the test releases it.
+  hold?: Hold
+  // Stops the page's clock once it hydrated, so the demos' timers run only when the test moves it on.
+  clock?: boolean
+}
 
 // Pages open with reduced motion, so panels move in 0s and running titles
 // don't shimmer.
-async function open(t: TestContext, { hydrate = true } = {}) {
+async function open(t: TestContext, { hold, clock = false }: OpenOptions = {}) {
   let examples = await createToolExamples()
   t.after(() => void examples.close())
 
@@ -19,9 +28,13 @@ async function open(t: TestContext, { hydrate = true } = {}) {
     if (message.type() === 'error') errors.push(message.text())
   })
   page.on('pageerror', (error) => errors.push(error.message))
+  if (hold) await hold.attach(page, '**/entry.ts*')
+  if (clock) await page.clock.install()
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' })
-  await page.goto('/')
-  if (hydrate) await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+  // A held entry module also holds the load event, so such a page is read once it commits.
+  await page.goto('/', { waitUntil: hold ? 'commit' : 'load' })
+  if (!hold) await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+  if (clock) await page.clock.pauseAt(Date.now() + 60_000)
   return { page, server, errors }
 }
 
@@ -70,8 +83,13 @@ function states(page: Page) {
 
 describe('Tool, Confirmation and Stack Trace examples', () => {
   it('render the first state on the server, keep it through hydration without errors, and stay still without JavaScript', async (t) => {
-    let { page, server, errors } = await open(t, { hydrate: false })
+    let hold = createHold(t)
+    let { page, server, errors } = await open(t, { hold })
+    // The parser has read the whole page once it leaves "loading", before the held module could run.
+    await page.waitForFunction(() => document.readyState !== 'loading')
     let before = await states(page)
+    assert.equal(await page.locator('html[data-ready]').count(), 0, 'the first sample reads the server HTML')
+    hold.release()
     await page.locator('html[data-ready]').waitFor({ state: 'attached' })
     assert.deepEqual(await states(page), before)
     assert.deepEqual(errors, [])
@@ -232,23 +250,27 @@ describe('Tool, Confirmation and Stack Trace examples', () => {
   })
 
   it('play the stack trace demo, where the failed call keeps the row a reader opened from the keyboard while it ran', async (t) => {
-    let { page } = await open(t)
+    let { page } = await open(t, { clock: true })
     let demo = example(page, 'Stack Trace demo')
 
+    // The demo starts the reset at 300 ms, ends it at 1200 ms, starts the seed at 1500 ms and fails it at 2400 ms.
     await demo.getByRole('button', { name: 'Send message' }).click()
-    let running = await demo
-      .getByRole('button', { name: /^Running bun run db:seed/ })
-      .elementHandle({ timeout: 10_000 })
+    await page.clock.runFor(1500)
+    let running = await demo.getByRole('button', { name: /^Running bun run db:seed/ }).elementHandle()
     assert.ok(running)
     await running.focus()
     await page.keyboard.press('Enter')
+    assert.equal(await running.getAttribute('aria-expanded'), 'true')
+    assert.equal(await title(demo, 'Failed to run bun run db:seed').count(), 0, 'the seed still runs')
 
-    await title(demo, 'Failed to run bun run db:seed').waitFor({ timeout: 10_000 })
+    await page.clock.runFor(900)
+    await title(demo, 'Failed to run bun run db:seed').waitFor()
     assert.equal(await running.evaluate((node) => node.isConnected && node === document.activeElement), true)
     assert.equal(await running.getAttribute('aria-expanded'), 'true')
     await demo.getByText(/^TypeError: Cannot read properties of undefined/).waitFor()
     await demo.getByText('seedUsers in db/seed.ts:27').waitFor()
-    await demo.getByText(/^The migrations ran/).waitFor({ timeout: 10_000 })
+    await page.clock.runFor(300)
+    await demo.getByText(/^The migrations ran/).waitFor()
     await demo.getByRole('button', { name: 'Ran bun run db:reset', exact: true }).waitFor()
     await demo.getByRole('button', { name: '4 framework frames' }).waitFor()
   })
