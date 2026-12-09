@@ -7,7 +7,8 @@
 // reader picked, the search open, with article results in both
 // themes and on a narrow screen through /, an example after a
 // form and a copy, the Dialog page without JavaScript, where its lead shows
-// its heading, a lead preview with its source open, the Dialog lead open, an
+// its heading, a lead preview with its source open, Typography's lead and table
+// with their source open, the Dialog lead open, an
 // example with View Code closed and the outline marking it, Typography's long
 // outline in a 1280 by 600 window, at its start and with the keyboard on its
 // last link, the components
@@ -92,6 +93,7 @@ const button = href('docs/components/button/')
 const select = href('docs/components/select/')
 const components = href('docs/components/')
 const dialog = href('docs/components/dialog/')
+const typography = href('docs/components/typography/')
 const accordion = href('docs/components/accordion/')
 const dataTable = href('docs/components/data-table/')
 const calendar = href('docs/components/calendar/')
@@ -946,6 +948,28 @@ const shots: Shot[] = [
       await viewCode(page, 'ButtonForm')
       await page.evaluate(() =>
         document.querySelector('[data-docs-example="ButtonForm"] [data-docs-code]')?.scrollIntoView(),
+      )
+    },
+  },
+  {
+    name: 'typography-code-open-desktop-light',
+    path: typography,
+    width: desktop,
+    colorScheme: 'light',
+    async prepare(page) {
+      await viewCode(page, 'TypographyDemo')
+      await page.evaluate(() => document.querySelector('[data-docs-lead] [data-docs-code]')?.scrollIntoView())
+    },
+  },
+  {
+    name: 'typography-code-open-narrow-dark',
+    path: typography,
+    width: narrow,
+    colorScheme: 'dark',
+    async prepare(page) {
+      await viewCode(page, 'TypographyTable')
+      await page.evaluate(() =>
+        document.querySelector('[data-docs-example="TypographyTable"] [data-docs-code]')?.scrollIntoView(),
       )
     },
   },
