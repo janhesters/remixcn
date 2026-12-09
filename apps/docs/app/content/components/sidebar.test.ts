@@ -66,7 +66,9 @@ describe("the Sidebar page's usage sections", () => {
 
   it('import each name from the registry file that exports it', async () => {
     let checked = 0
-    for (let [name, code] of Object.entries({ ...partSnippets, cookieRoute })) {
+    let usage = page.reference?.usage ?? ''
+    assert.ok(usage.includes("from '#remixcn/ui/sidebar.tsx'"), 'the lead usage imports from sidebar.tsx')
+    for (let [name, code] of Object.entries({ usage, ...partSnippets, cookieRoute })) {
       for (let [, names, file] of code.matchAll(
         /import\s*(?:type\s*)?\{([^}]*)\}\s*from\s*'#remixcn\/ui\/([\w-]+\.tsx)'/g,
       )) {
@@ -90,6 +92,14 @@ describe("the Sidebar page's usage sections", () => {
         assert.ok(ids.has(id), `${name} names its list with #${id}, which it doesn't render`)
       }
     }
+  })
+
+  it('name the list the SidebarMenuSkeleton snippet holds Teams, with the label it renders', () => {
+    let code = partSnippets.menuSkeleton
+    let [, id] = code.match(/<SidebarMenu\s[^>]*aria-labelledby="([^"]+)"/) ?? []
+    assert.ok(id, "the skeleton's SidebarMenu names itself with aria-labelledby")
+    let [, label] = code.match(new RegExp(`\\sid="${id}"[^>]*>([^<]*)<`)) ?? []
+    assert.equal(label?.trim(), 'Teams')
   })
 
   it('render each section with its heading, and link only to parts of the page that exist', async () => {
