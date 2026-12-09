@@ -476,7 +476,11 @@ export function StyleReference(handle: Handle<{ stylesheets: string[] }>) {
             </div>
           </Section>
 
-          <Section id="text" title="Text" description="System fonts on a rem scale. Muted text stays at 4.5:1 or more.">
+          <Section
+            id="text"
+            title="Text"
+            description="Inter where it's installed, then the system's fonts, on a rem scale. Muted text stays at 4.5:1 or more."
+          >
             <div>
               {typeScale.map(([size, sample]) => (
                 <p
