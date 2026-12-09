@@ -16,7 +16,6 @@ export function globalSetup() {
 export function globalTeardown() {
   let run = process.env[siteRunVariable]!
   let teardown = {
-    run,
     started: existsSync(join(records, 'started')),
     exited: existsSync(join(records, 'exited')),
     claimed: existsSync(join(run, 'site-building')),

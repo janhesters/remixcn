@@ -39,7 +39,6 @@ const waitLimit = 1_500
 const pastLimit = (limit: number) => `The docs setup ran past its limit of ${limit / 1000}s`
 
 interface Teardown {
-  run: string
   started: boolean
   exited: boolean
   claimed: boolean

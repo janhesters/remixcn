@@ -18,7 +18,7 @@ import { siteBuild } from './site-run.ts'
 export const docsSetupLimit = 240_000
 
 /** The hook's room past the setup's own limit, for the build's process to exit. */
-export const docsSetupRoom = 10_000
+const docsSetupRoom = 10_000
 
 /**
  * Returns the run's shared site build, built with `build` when this file
