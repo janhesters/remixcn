@@ -38,13 +38,20 @@ interface SelectState {
   multiple: boolean
   /** Set once an option's own selected prop took a single select's choice in this render. */
   claimed: boolean
+  /**
+   * Where a single select's first choice stands in this render: no enabled
+   * option yet, the first enabled one declined with its own selected prop,
+   * or settled.
+   */
+  fallback: 'none' | 'declined' | 'settled'
   /** Each option's own selected prop, for the options that have one. */
   own: WeakMap<HTMLOptionElement, boolean>
 }
 
-/** An option for {@link chosenOptions}: its value, and its own selected prop if it has one. */
+/** An option for {@link chosenOptions}: its value, whether it's disabled, and its own selected prop if it has one. */
 interface OptionChoice {
   value: string
+  disabled: boolean
   own?: boolean
 }
 
@@ -63,13 +70,16 @@ function ownSelected(selected: unknown) {
  * Which options a select shows for its values. An option's own selected
  * prop decides it. In a single select, the last option whose own selected is
  * true is the choice, and otherwise the last option the values match, as
- * the browser reads several selected attributes in the server HTML.
+ * the browser reads several selected attributes in the server HTML. With
+ * neither, it's the first enabled option that doesn't decline with its own
+ * selected false, where the browser would show the first enabled option.
  */
 function chosenOptions(options: readonly OptionChoice[], values: readonly string[], multiple: boolean) {
   let wanted = options.map((option) => option.own ?? values.includes(option.value))
   if (multiple) return wanted
   let lastOwn = options.findLastIndex((option) => option.own === true)
   let choice = lastOwn >= 0 ? lastOwn : wanted.lastIndexOf(true)
+  if (choice < 0) choice = options.findIndex((option) => !option.disabled && option.own !== false)
   return options.map((_, index) => index === choice)
 }
 
@@ -160,7 +170,7 @@ export function NativeSelect(handle: Handle<NativeSelectProps, SelectState>) {
     if (!controlledValues) return
     let options = [...select.options]
     let chosen = chosenOptions(
-      options.map((option) => ({ value: option.value, own: own.get(option) })),
+      options.map((option) => ({ value: option.value, disabled: option.matches(':disabled'), own: own.get(option) })),
       controlledValues,
       select.multiple,
     )
@@ -181,7 +191,14 @@ export function NativeSelect(handle: Handle<NativeSelectProps, SelectState>) {
     let controlled = value !== undefined
     let multiple = Boolean(props.multiple)
     controlledValues = controlled ? list(value) : undefined
-    handle.context.set({ values: list(controlled ? value : defaultValue), controlled, multiple, claimed: false, own })
+    handle.context.set({
+      values: list(controlled ? value : defaultValue),
+      controlled,
+      multiple,
+      claimed: false,
+      fallback: 'none',
+      own,
+    })
 
     // Since Remix 3.3, hydration keeps the options as the server rendered
     // them, with a choice the user made before the script ran, and an update
@@ -216,7 +233,9 @@ export function NativeSelect(handle: Handle<NativeSelectProps, SelectState>) {
  * An option. Inside a NativeSelect with a value or defaultValue, it is
  * selected when its value, or its text without one, matches. Its own
  * selected prop wins: `selected={false}` keeps a matching option unselected,
- * and in a single select an option with `selected` is the choice.
+ * and in a single select an option with `selected` is the choice. A single
+ * select whose value's option declines shows the first enabled option that
+ * doesn't.
  */
 export function NativeSelectOption(handle: Handle<Props<'option'>>) {
   let element: HTMLOptionElement | undefined
@@ -245,14 +264,17 @@ export function NativeSelectOption(handle: Handle<Props<'option'>>) {
         ? !select.claimed && select.values.includes(text)
         : undefined
     if (own === true && select && !select.multiple) select.claimed = true
-    let selected = matches !== undefined && (select?.controlled || onServer) ? { selected: matches } : {}
+    // An option in a disabled group is disabled too, as the browser's fallback reads it.
+    let disabled = ownSelected(props.disabled) === true || handle.context.get(NativeSelectOptGroup)?.disabled === true
+    let chosen = select?.values && !select.multiple ? firstChoice(select, disabled, own, matches) : matches
+    let selected = chosen !== undefined && (select?.controlled || onServer) ? { selected: chosen } : {}
 
     // A default in the browser writes the selected attribute only when it
     // differs. So hydration leaves the server's attribute, and the choice a
     // user or the browser's autofill made before it, as they are.
-    if (matches !== undefined && !select?.controlled && !onServer) {
+    if (chosen !== undefined && !select?.controlled && !onServer) {
       handle.queueTask(() => {
-        if (element && element.defaultSelected !== matches) element.defaultSelected = matches
+        if (element && element.defaultSelected !== chosen) element.defaultSelected = chosen
       })
     }
 
@@ -260,10 +282,25 @@ export function NativeSelectOption(handle: Handle<Props<'option'>>) {
   }
 }
 
+/**
+ * Whether an option of a single select with a value is selected, in render
+ * order. When the first enabled option declines with its own selected false
+ * and nothing before it is selected, the browser would still show it, so the
+ * next enabled option that doesn't decline is selected instead. A later
+ * selected option still wins, since the browser shows the last one.
+ */
+function firstChoice(select: SelectState, disabled: boolean, own: boolean | undefined, matches: boolean | undefined) {
+  let chosen = select.fallback === 'declined' && !disabled && own === undefined ? true : matches
+  if (chosen === true || own === true) select.fallback = 'settled'
+  else if (select.fallback === 'none' && !disabled) select.fallback = own === false ? 'declined' : 'settled'
+  return chosen
+}
+
 /** A labelled group of options. */
-export function NativeSelectOptGroup(handle: Handle<Props<'optgroup'>>) {
+export function NativeSelectOptGroup(handle: Handle<Props<'optgroup'>, { disabled: boolean }>) {
   return () => {
     let { mix, ...props } = handle.props
+    handle.context.set({ disabled: ownSelected(props.disabled) === true })
 
     return <optgroup data-slot="native-select-optgroup" {...props} mix={[optionRule, mix]} />
   }
