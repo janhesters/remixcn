@@ -1,53 +1,60 @@
+import type { Page as BrowserPage } from 'playwright'
 import * as assert from 'remix/assert'
-import { createTestServer } from 'remix/node-fetch-server/test'
-import { describe, it } from 'remix/test'
+import { describe } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { contrastRatio } from '../scripts/color.ts'
 import { findAccessibilityViolations } from './accessibility.ts'
 import { createSelectExamples } from './fixtures/select/server.tsx'
+import { createHold } from './held-entry.ts'
+import type { Hold } from './held-entry.ts'
 import { paintColors, toRgba } from './paint.ts'
+import { phase, probe } from './phases.ts'
+import { serveExamples } from './serve-examples.ts'
+
+// Each test records its phases, so one that fails or never finishes says where it was (#104).
+const it = probe('select')
 
 interface OpenOptions {
   // off: the browser runs no script. never: scripting is on, but the page's scripts never load.
   javaScript?: 'on' | 'off' | 'never'
-  // Holds the page's entry module, and with it hydration, until this settles.
-  hold?: Promise<void>
+  // Holds the page's entry module, and with it hydration, until its release().
+  hold?: Hold
   colorScheme?: 'light' | 'dark'
 }
 
 // Pages open with reduced motion, so the list shows without a fade and every read sees the final style.
+// serveExamples() closes the contexts a test opens beside the runner's page before its server (#104).
 async function open(t: TestContext, { javaScript = 'on', hold, colorScheme = 'light' }: OpenOptions = {}) {
-  let examples = await createSelectExamples()
-  t.after(() => void examples.close())
-
-  let server = await createTestServer(examples.fetch)
-  let page = await t.serve(server)
-  if (javaScript === 'off') {
-    let context = await page.context().browser()!.newContext({ javaScriptEnabled: false, baseURL: server.baseUrl })
-    t.after(() => context.close())
-    page = await context.newPage()
-  }
+  let served = await serveExamples(t, 'select', createSelectExamples)
+  let { newPage } = served
+  // A page without JavaScript never answers the watchdog's checks.
+  let page =
+    javaScript === 'off'
+      ? await newPage('no JavaScript', { javaScriptEnabled: false }, { watchdog: false })
+      : served.page
 
   let errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   page.on('console', (message) => message.type() === 'error' && errors.push(message.text()))
-  if (javaScript === 'never') {
-    await page.route('**/assets/**', (route) =>
-      route.request().url().endsWith('.css') ? route.continue() : route.abort(),
-    )
-  }
-  if (hold) {
-    await page.route('**/entry.ts*', async (route) => {
-      await hold
-      await route.continue()
-    })
-  }
+  if (javaScript === 'never') await withoutScripts(page)
+  if (hold) await hold.attach(page, '**/entry.ts*')
   await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
   // A held entry module also holds the load event, so such a page is read once it commits.
   await page.goto('/', { waitUntil: hold ? 'commit' : 'load' })
-  if (javaScript === 'on' && !hold) await page.locator('html[data-ready]').waitFor({ state: 'attached' })
-  return { page, server, errors }
+  phase(t, 'open: navigated')
+  if (javaScript === 'on' && !hold) {
+    await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+    phase(t, 'open: hydrated')
+  }
+  return { page, errors, newPage }
+}
+
+/** Keeps the module scripts from loading, so the page stays as the server rendered it. */
+function withoutScripts(page: BrowserPage) {
+  return page.route('**/assets/**', (route) =>
+    route.request().url().endsWith('.css') ? route.continue() : route.abort(),
+  )
 }
 
 type Page = Awaited<ReturnType<typeof open>>['page']
@@ -159,15 +166,15 @@ describe('Select examples', () => {
   })
 
   it('keep a choice made in the native select before hydration', async (t) => {
-    let release!: () => void
-    let hold = new Promise<void>((resolve) => (release = resolve))
+    // Created before anything awaits, so its teardown settles the held entry even if the test fails first.
+    let hold = createHold(t, { record: (step) => phase(t, step) })
     let { page, errors } = await open(t, { hold })
     let form = example(page, 'Required')
     await form.getByLabel('Billing country').waitFor()
 
     await form.getByLabel('Billing country').selectOption('DE')
     await form.getByLabel('Billing country').focus()
-    release()
+    hold.release()
     await page.locator('html[data-ready]').waitFor({ state: 'attached' })
     await trigger(page, 'Required').waitFor({ state: 'visible' })
 
@@ -189,14 +196,14 @@ describe('Select examples', () => {
   })
 
   it('leave focus elsewhere on the page where it is through hydration', async (t) => {
-    let release!: () => void
-    let hold = new Promise<void>((resolve) => (release = resolve))
+    // Created before anything awaits, so its teardown settles the held entry even if the test fails first.
+    let hold = createHold(t, { record: (step) => phase(t, step) })
     let { page } = await open(t, { hold })
     let search = example(page, 'Inline').getByRole('textbox', { name: 'Search' })
     await search.waitFor()
 
     await search.focus()
-    release()
+    hold.release()
     await page.locator('html[data-ready]').waitFor({ state: 'attached' })
     await trigger(page, 'Required').waitFor({ state: 'visible' })
     await page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 100)))
@@ -422,7 +429,7 @@ describe('Select examples', () => {
   })
 
   it('pass axe-core before hydration, after it, with a list open, and in the dark theme', async (t) => {
-    let { page: served, server } = await open(t)
+    let { page: served, newPage } = await open(t)
     assert.deepEqual(await findAccessibilityViolations(served), [])
 
     await trigger(served, 'Groups').click()
@@ -432,13 +439,8 @@ describe('Select examples', () => {
     await served.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' })
     assert.deepEqual(await findAccessibilityViolations(served), [], 'dark')
 
-    let context = await served.context().browser()!.newContext({ baseURL: server.baseUrl })
-    t.after(() => context.close())
-    let page = await context.newPage()
-    // Keep the module scripts from loading, so the page stays as the server rendered it.
-    await page.route('**/assets/**', (route) =>
-      route.request().url().endsWith('.css') ? route.continue() : route.abort(),
-    )
+    let page = await newPage('before hydration')
+    await withoutScripts(page)
     await page.goto('/')
     assert.deepEqual(await findAccessibilityViolations(page), [], 'before hydration')
   })

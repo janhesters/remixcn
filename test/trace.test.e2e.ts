@@ -10,18 +10,10 @@ import { createTraceExamples } from './fixtures/trace/server.tsx'
 import { createHold } from './held-entry.ts'
 import type { Hold } from './held-entry.ts'
 import { paintColors, toRgba } from './paint.ts'
-import { phase, probe, traceOnFailure, watchPage } from './phases.ts'
+import { phase, probe, step, traceOnFailure, watchPage } from './phases.ts'
 
 // Each test records its phases, so one that fails or never finishes says where it was (#343).
 const it = probe('trace')
-
-/** Records a setup step's start before it waits, and its end, so a step that never ends is the last record. */
-async function step<T>(t: TestContext, name: string, run: () => Promise<T>) {
-  phase(t, `${name}: start`)
-  let result = await run()
-  phase(t, `${name}: done`)
-  return result
-}
 
 // Pages open with reduced motion, so panels move in 0s and running titles
 // don't shimmer. The motion tests opt back in. With a hold, the entry module
@@ -39,7 +31,10 @@ async function open(
   // Before the no-JavaScript context's close, so its teardown keeps that context's trace too.
   let staticTrace = traceOnFailure(t, { label: 'no JavaScript' })
   let examples = await step(t, 'open: create the fixture', createTraceExamples)
-  t.after(() => void examples.close())
+  // Returns the close, so its record ends once the asset server has closed (#355).
+  t.after(function closeExamples() {
+    return step(t, 'close the trace examples', async () => examples.close())
+  })
 
   let server = await step(t, 'open: start the server', () => createTestServer(examples.fetch))
   // The runner runs cleanups in the order they were added, and t.serve() adds the close of its page
