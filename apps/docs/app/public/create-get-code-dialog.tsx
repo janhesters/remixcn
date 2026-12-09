@@ -438,6 +438,12 @@ export function GetCodeDialog(handle: Handle<GetCodeDialogProps>) {
                 When your app already has one of these files with other content, they ask before replacing it: answer y
                 to take the preset's, or anything else to keep yours.
               </FieldDescription>
+              {mode === 'theme' ? null : (
+                <FieldDescription data-get-code-fonts="">
+                  Once you take its fonts.css, your app loads this preset's faces, also one an earlier preset installed.
+                  A face the preset drops stops loading, and its file stays under remixcn/presets/ until you delete it.
+                </FieldDescription>
+              )}
               {mode === 'full' ? (
                 <FieldDescription data-get-code-replace="">
                   Your app has its own icons.tsx, so shadcn asks whether to overwrite {output.icons}.tsx, the preset's
@@ -479,7 +485,9 @@ export function GetCodeDialog(handle: Handle<GetCodeDialogProps>) {
                 <FieldDescription>
                   Copy the CSS variables for this preset into a stylesheet your app links last: after theme.css, and
                   after {presetStyleSheets.theme} and {presetStyleSheets.font} when Get Code wrote them, since the last
-                  one wins.
+                  one wins. They name the preset's fonts in --font-sans and --font-heading but load no font file: where
+                  your app doesn't load those faces, as Existing Project's Fonts only commands do, text falls back to
+                  the system's fonts unless the device has the font installed.
                 </FieldDescription>
               </FieldSet>
               <div mix={styles.pane}>
