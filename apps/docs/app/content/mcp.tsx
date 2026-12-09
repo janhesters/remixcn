@@ -84,6 +84,10 @@ export const page: DocsPage = {
         </P>
         <Snippet title="Terminal" code={mcpInitCommand('claude')} label="the MCP setup command" />
         <P>
+          It leaves <Code>components.json</Code> alone, so map <Code>{namespace}</Code> there first, as above. Until
+          then the server refuses to list or search <Code>{namespace}</Code>.
+        </P>
+        <P>
           It also adds <Code>shadcn</Code> to the app's development dependencies. For Codex, it prints the config to add
           to <Code>~/.codex/config.toml</Code> instead of writing it. Or write the config yourself; each starts the
           server with <Code>npx</Code>, which can run shadcn from npm's cache without adding it to your project's
@@ -125,8 +129,9 @@ export const page: DocsPage = {
           </li>
           <li>
             <strong>Run it in the app.</strong> This <Code>add</Code> writes your project's files: shadcn's CLI copies
-            Dialog with the theme, the license texts and every file it imports. Finding Dialog, reading its source and
-            getting the command leave your project's files alone.
+            Dialog with the theme, the license texts and every file it imports. It leaves out each file's license
+            header, which a file you <A to="docs/installation/#manual">copy by hand</A> keeps. Finding Dialog, reading
+            its source and getting the command leave your project's files alone.
           </li>
           <li>
             <strong>Render it.</strong> Import Dialog in your own code, as the{' '}

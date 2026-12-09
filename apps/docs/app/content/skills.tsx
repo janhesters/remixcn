@@ -111,8 +111,10 @@ export const page: DocsPage = {
       </Section>
       <Section {...sections.file}>
         <P>
-          This is <Code>{skillPath}</Code>, version {skill.version}. It may run only <Code>npx shadcn@latest</Code>{' '}
-          commands (<Code>{skill.allowedTools}</Code>), and it's MIT licensed like the rest of RemixCN.
+          This is <Code>{skillPath}</Code>, version {skill.version}, MIT licensed like the rest of RemixCN. Its{' '}
+          <Code>allowed-tools</Code> field, <Code>{skill.allowedTools}</Code>, lets Claude Code run{' '}
+          <Code>npx shadcn@latest</Code> commands without asking while the skill is active. It doesn't limit the
+          assistant to them: every other tool still follows your permission settings.
         </P>
         <Snippet title="SKILL.md" code={skillText} label="the skill" />
       </Section>
