@@ -25,7 +25,7 @@ import { Checkpoint } from './checkpoint.tsx'
 />
 ```
 
-Restore shows while you pass `onRestore`. Set `canRestore={false}` on the latest turn, which nothing follows, and Restore hides.
+Restore shows only while you pass `onRestore`, also with `canRestore`, so it never offers a press that restores nothing. Set `canRestore={false}` on the latest turn, which nothing follows, and Restore hides.
 
 ## API
 
@@ -36,7 +36,7 @@ Restore shows while you pass `onRestore`. Set `canRestore={false}` on the latest
 | `messageId` | `string` | required | The turn it follows. `onRestore` gets it back |
 | `label` | `string` | required | What the conversation had reached, such as "Button renamed" |
 | `onRestore` | `(messageId: string) => void` | | Shows Restore, and is called when the person presses it |
-| `canRestore` | `boolean` | `true` with `onRestore` | Whether there is anything to restore |
+| `canRestore` | `boolean` | `true` | Whether there is anything to restore. Restore still needs `onRestore` |
 | `icon` | `RemixNode` | a bookmark | The icon before the label |
 | `labels` | `Partial<CheckpointLabels>` | `checkpointLabels` | The button's text, its name, and the restored status |
 | `mix` | `MixValue` | | Mixins for the Marker |

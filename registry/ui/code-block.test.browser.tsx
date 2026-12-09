@@ -223,6 +223,31 @@ describe('CodeBlockCopyButton in the browser', () => {
     )
   })
 
+  it('keeps its status while the value changes under one resetKey, and clears it for a new one', async (t) => {
+    let writes = holdClipboard(t)
+    let { container, act, root } = mount(t, <CodeBlockCopyButton value="Install" resetKey={0} />)
+    await settle(act)
+
+    await act(() => copyButton(container).click())
+    await settle(act, () => writes[0].resolve())
+    root.render(
+      <div mix={tokens}>
+        <CodeBlockCopyButton value="Install Dialog" resetKey={0} />
+      </div>,
+    )
+    root.flush()
+    assert.equal(statusOf(container), 'Copied')
+
+    root.render(
+      <div mix={tokens}>
+        <CodeBlockCopyButton value="" resetKey={1} />
+      </div>,
+    )
+    root.flush()
+    assert.equal(statusOf(container), '')
+    assert.equal(copyButton(container).getAttribute('aria-label'), 'Copy')
+  })
+
   it('ignores a late answer for a value that changed while it waited', async (t) => {
     let writes = holdClipboard(t)
     let { container, act, root } = mount(t, <CodeBlockCopyButton value="first" />)

@@ -50,8 +50,8 @@ The component reads its props on every render, so a new chunk updates the same m
 | --- | --- | --- | --- |
 | Copy | both | `copy` isn't `false` | Copies `text` once the browser confirms the write, shows a check for two seconds and says "Copied" in a status, or says when the browser refuses |
 | Edit | the person's message | `onEdit` | Calls `onEdit({ messageId, text })`, to put the text back in your field |
-| Good response, Bad response | the reply | `onRate` or `rating` | Toggles with `aria-pressed`, and calls `onRate(rating, messageId)` with `'up'`, `'down'` or `null` |
-| Retry | the reply | `onRetry` | Calls `onRetry(messageId)` and clears the rating it keeps. With `retryDisabled`, it stays focusable but does nothing |
+| Good response, Bad response | the reply | `onRate` | Toggles with `aria-pressed`, and calls `onRate(rating, messageId)` with `'up'`, `'down'` or `null` |
+| Retry | the reply | `onRetry` | Calls `onRetry(messageId)`, and clears the rating it keeps and Copy's "Copied" or "Couldn't copy" for the new reply. With `retryDisabled`, it stays focusable but does nothing |
 
 Each action is a ghost icon button named by its label, with a tooltip that shows the label on hover and keyboard focus. Add your own with `actions` and `AiMessageAction`.
 
@@ -66,7 +66,7 @@ Each action is a ghost icon button named by its label, with a tooltip that shows
 | `text` | `string` | required | The plain text: what shows without children, and what Copy copies |
 | `children` | `RemixNode` | | Your own content, in place of the text |
 | `streaming` | `boolean` | `false` | Marks the reply busy and holds its ratings and Retry |
-| `rating` | `'up' \| 'down' \| null` | not set: kept by the message | The rating, for a rating you hold |
+| `rating` | `'up' \| 'down' \| null` | not set: kept by the message | The rating, for a rating you hold. The buttons show it while you pass `onRate` |
 | `onRate` | `(rating, messageId) => void` | | Shows the rating buttons on a reply |
 | `onRetry` | `(messageId) => void` | | Shows Retry on a reply |
 | `retryDisabled` | `boolean` | `false` | Holds Retry, focusable, such as while another reply of the thread streams |
@@ -82,7 +82,7 @@ A Button with `variant="ghost"`, `size="icon-sm"`, `aria-label={label}` and a to
 
 ### `AiMessageCopyButton`
 
-Code Block's copy button for text that grows: it takes the same props as `CodeBlockCopyButton` and copies `value` as it is when pressed. Its "Copied" or "Couldn't copy" belongs to that press, so a new `value` doesn't clear it.
+Code Block's copy button for text that grows: it takes the same props as `CodeBlockCopyButton` and copies `value` as it is when pressed. Its "Copied" or "Couldn't copy" belongs to that press, so a new `value` doesn't clear it; a new `resetKey` does, as AI Message's Retry passes one for the next reply.
 
 ### `AiMessageText` and `splitMessageText()`
 
@@ -96,7 +96,8 @@ The actions stay disabled until the component runs in the browser inside your cl
 
 - shadcn's page composes Message, Bubble, Button and Tooltip in place. RemixCN ships them as the `AiMessage` part with typed data and callbacks, as AI SDK Elements' Message, MessageActions and MessageAction did.
 - shadcn renders the reply with Streamdown. RemixCN adds no Markdown runtime: the text renders escaped with fenced code in Code Blocks, and you pass children for anything richer.
-- Copy works like Code Block's copy button: it waits for the browser's answer and says when the write fails. `AiMessageCopyButton` keeps that answer while the text grows, where Code Block's button clears it on every change, so the reply's Copy and its code's Copy keep their feedback through a stream.
+- Copy is Code Block's copy button: it waits for the browser's answer and says when the write fails. `AiMessageCopyButton` passes it a `resetKey` that stays while the text grows, where Code Block's button clears its answer on every change, so the reply's Copy and its code's Copy keep their feedback through a stream, and Retry clears it.
+- An action shows only with its callback, as AI Elements renders each action with its handler: a `rating` without `onRate` shows no buttons that can't rate.
 - The ratings and Retry wait while the reply streams, and the reply's body is `aria-busy`.
 - Retry and Edit work in the demo: Retry streams the reply again, and Edit puts the question back in a field below.
 - The icons are RemixCN's own.

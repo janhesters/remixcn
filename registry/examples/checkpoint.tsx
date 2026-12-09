@@ -37,9 +37,9 @@ export interface CheckpointProps {
   /** Shows Restore. Called with the message's id: keep that turn and drop every message after it. */
   onRestore?: (messageId: string) => void
   /**
-   * Whether there is anything to restore. Defaults to true while you pass
-   * onRestore. Set it to false for the latest turn, which nothing follows:
-   * Restore then hides.
+   * Whether there is anything to restore. Defaults to true. Set it to false
+   * for the latest turn, which nothing follows: Restore then hides. Restore
+   * shows only while you pass onRestore too.
    */
   canRestore?: boolean
   /** The icon before the label. Defaults to a bookmark. */
@@ -99,9 +99,11 @@ export function Checkpoint(handle: Handle<CheckpointProps>) {
   }
 
   return () => {
-    let { messageId, label, onRestore, canRestore = onRestore !== undefined, icon, labels, mix } = handle.props
+    let { messageId, label, onRestore, canRestore = true, icon, labels, mix } = handle.props
     let words = { ...checkpointLabels, ...labels }
-    if (canRestore || restoredId !== messageId) restoredId = undefined
+    // Only a callback can restore, so Restore never shows without one.
+    let restorable = canRestore && onRestore !== undefined
+    if (restorable || restoredId !== messageId) restoredId = undefined
 
     if (!running) {
       handle.queueTask(() => {
@@ -130,7 +132,7 @@ export function Checkpoint(handle: Handle<CheckpointProps>) {
         <MarkerContent mix={contentStyles}>
           <MarkerIcon>{icon ?? <BookmarkIcon />}</MarkerIcon>
           {label}
-          {canRestore ? (
+          {restorable ? (
             <Button
               size="xs"
               variant="outline"

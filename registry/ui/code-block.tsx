@@ -67,6 +67,13 @@ export interface CodeBlockCopyButtonProps extends Omit<
   copiedLabel?: string
   /** The button's name and the status when the browser refuses the copy. Defaults to "Couldn't copy". */
   failedLabel?: string
+  /**
+   * What a "Copied" or "Couldn't copy" belongs to: it clears when this
+   * changes. Defaults to value, so new text clears it. For text that grows,
+   * such as a streaming reply, pass a key that stays the same while it grows
+   * and changes when the text starts over.
+   */
+  resetKey?: string | number
 }
 
 /** How long the button shows that it copied, in milliseconds. */
@@ -528,7 +535,8 @@ type CopyState = 'idle' | 'copied' | 'failed'
  * so in a status for screen readers; when the browser refuses, it shows an
  * alert icon and says so too. It's always type="button", so it never sends
  * a surrounding form. Your mixins run first: call preventDefault() in a click
- * handler to cancel the copy.
+ * handler to cancel the copy. New text clears the feedback, or a new resetKey
+ * when you pass one.
  *
  * It copies once it runs in the browser, inside a client entry. Until then,
  * and on a page that only renders on the server, it's disabled.
@@ -537,11 +545,11 @@ export function CodeBlockCopyButton(handle: Handle<CodeBlockCopyButtonProps>) {
   // Tasks run only in the browser, after the first commit.
   let running = false
   let state: CopyState = 'idle'
-  // Each copy and each new value gets a number, so a late answer from the
-  // clipboard for an earlier one changes nothing.
+  // Each copy and each new reset key gets a number, so a late answer from
+  // the clipboard for an earlier one changes nothing.
   let attempt = 0
   let timer: ReturnType<typeof setTimeout> | undefined
-  let shownValue: string | undefined
+  let shownKey: string | number | undefined
 
   function reset() {
     attempt++
@@ -596,14 +604,15 @@ export function CodeBlockCopyButton(handle: Handle<CodeBlockCopyButtonProps>) {
       variant = 'ghost',
       size = 'icon-xs',
       disabled,
+      resetKey = value,
       mix,
       ...props
     } = handle.props
 
-    // A copied or failed state belongs to the text it copied.
-    if (value !== shownValue) {
-      if (shownValue !== undefined) reset()
-      shownValue = value
+    // A copied or failed state belongs to the text it copied, or to the reset key.
+    if (resetKey !== shownKey) {
+      if (shownKey !== undefined) reset()
+      shownKey = resetKey
     }
 
     if (!running) {

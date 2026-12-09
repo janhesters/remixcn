@@ -105,6 +105,18 @@ function stubClipboard(t: TestContext) {
   return written
 }
 
+function refuseClipboard(t: TestContext) {
+  let original = Object.getOwnPropertyDescriptor(navigator, 'clipboard')
+  Object.defineProperty(navigator, 'clipboard', {
+    configurable: true,
+    value: { writeText: () => Promise.reject(new DOMException('Write permission denied.', 'NotAllowedError')) },
+  })
+  t.after(() => {
+    if (original) Object.defineProperty(navigator, 'clipboard', original)
+    else delete (navigator as { clipboard?: unknown }).clipboard
+  })
+}
+
 function settle() {
   return new Promise((resolve) => setTimeout(resolve, 0))
 }
@@ -231,6 +243,26 @@ describe('AI Message in the browser', () => {
     assert.ok(question.querySelector('[aria-label="Copied"]'))
     assert.equal(question.querySelector('[role="status"]')?.textContent, 'Copied')
   })
+
+  it("clears a refused copy's feedback when Retry starts the next reply", async (t) => {
+    refuseClipboard(t)
+    let { act, reply, end } = setup(t)
+    await act(() => end())
+    await act(() => nextFrame())
+
+    let footer = reply().querySelector('[data-slot="message-footer"]') as HTMLElement
+    await act(() => button(footer, 'Copy').click())
+    await act(() => settle())
+    assert.equal(footer.querySelector('[role="status"]')?.textContent, "Couldn't copy")
+
+    await act(() => button(footer, 'Retry').click())
+    await act(() => settle())
+
+    assert.equal(footer.querySelector('[role="status"]')?.textContent, '')
+    assert.ok(footer.querySelector('[aria-label="Copy"]'))
+    assert.equal(footer.querySelector('[data-copy-failed]'), null)
+  })
+
   it('keeps the feedback of a copy while chunks arrive, in the reply and in its open code, and copies the newer text next time', async (t) => {
     let written = stubClipboard(t)
     let { act, reply, chunk } = setup(t)

@@ -33,7 +33,7 @@ In a form, a suggestion can send itself without JavaScript: give it `type="submi
 
 ## Scrolling
 
-The row scrolls sideways when the suggestions don't fit, and each label stays on one line. A label wider than the row itself, as with large text on a narrow screen, wraps inside its button, as Button's labels do, so all of it shows. Once it runs in the browser, it fades the end that has more to show, in the text's direction, and marks it with `data-scrollable="start"`, `"end"` or `"start end"`. Each fade is 2.5rem wide, or a fifth of the row when that's less. Keyboard focus brings a suggestion all the way into view with its focus ring, and while a suggestion has keyboard focus the row draws no fade, so a suggestion as wide as the row, as with large text in a narrow window, shows its whole label and ring. A thin scrollbar stays, so a mouse without a sideways wheel can drag it. Forced colors show no fade.
+The row scrolls sideways when the suggestions don't fit, and each label stays on one line. A label wider than the row itself, as with large text on a narrow screen, wraps inside its button, as Button's labels do, so all of it shows. Once it runs in the browser, it fades the end that has more to show, in the text's direction, and marks it with `data-scrollable="start"`, `"end"` or `"start end"`. Each fade is 2.5rem wide, or a fifth of the row when that's less. Focus brings a suggestion all the way into view with its focus ring: the row scrolls sideways, by its own `scrollLeft`, and the page doesn't move, and while a suggestion has keyboard focus the row draws no fade, so a suggestion as wide as the row, as with large text in a narrow window, shows its whole label and ring. A thin scrollbar stays, so a mouse without a sideways wheel can drag it. Forced colors show no fade.
 
 ## API
 
@@ -62,7 +62,7 @@ A suggestion with a callback stays disabled until it runs in the browser inside 
 - shadcn's page writes a row of Buttons in place. RemixCN ships them as `Suggestions` and `Suggestion`, with AI SDK Elements' callback as `onSelect`, and the suggestion as the button's value for forms.
 - The fade comes from the row's scroll position instead of the `scroll-fade-x` utility, and follows the text's direction.
 - The row keeps a thin scrollbar, where shadcn hides it.
-- Focus scrolls a partly hidden suggestion all the way into view, and the fade lifts while a suggestion has keyboard focus.
+- Focus scrolls the row sideways, and only the row, to bring a partly hidden suggestion all the way into view, and the fade lifts while a suggestion has keyboard focus.
 - A label wider than the row wraps, where shadcn keeps every label on one line.
 - The demo's replies are invented.
 

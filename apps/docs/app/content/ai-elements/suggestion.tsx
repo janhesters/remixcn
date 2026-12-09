@@ -26,7 +26,7 @@ import { Suggestion, Suggestions } from '#remixcn/components/suggestion.tsx'
     titles: { SuggestionDemo: 'Demo' },
   },
   keyboard: [
-    ['Tab', 'Reaches each suggestion, and scrolls it all the way into view.'],
+    ['Tab', 'Reaches each suggestion, and scrolls the row sideways, not the page, to show all of it.'],
     ['Enter, Space', 'Send the suggestion.'],
   ],
   accessibility: () => (
