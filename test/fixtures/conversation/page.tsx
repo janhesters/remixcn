@@ -60,6 +60,15 @@ import {
   MessageUntrusted,
   MessageWithAvatar,
 } from '../../../registry/examples/message-example.tsx'
+import { Icon, XIcon } from '../../../registry/lib/icons.tsx'
+import {
+  Attachment,
+  AttachmentAction,
+  AttachmentActions,
+  AttachmentContent,
+  AttachmentMedia,
+  AttachmentTitle,
+} from '../../../registry/ui/attachment.tsx'
 import { Toaster } from '../../../registry/ui/sonner.tsx'
 
 interface ScriptEntry {
@@ -147,6 +156,38 @@ const echoListStyles = css({
   '& dt': { fontWeight: 600 },
   '& dd': { margin: 0 },
 })
+
+const shortNamesStyles = css({
+  display: 'flex',
+  flexWrap: 'wrap',
+  alignItems: 'center',
+  gap: 'calc(var(--spacing) * 3)',
+})
+
+/** Short file names at each size, at the width their content gives them, each with its remove button. */
+function AttachmentShortNames() {
+  return () => (
+    <div mix={shortNamesStyles}>
+      {(['default', 'sm', 'xs'] as const).map((size) => (
+        <Attachment key={size} size={size}>
+          <AttachmentMedia>
+            <Icon>
+              <path d="M6 3.5h8l4 4V20.5H6Z" />
+            </Icon>
+          </AttachmentMedia>
+          <AttachmentContent>
+            <AttachmentTitle>a.txt</AttachmentTitle>
+          </AttachmentContent>
+          <AttachmentActions>
+            <AttachmentAction aria-label={`Remove a.txt, ${size} size`}>
+              <XIcon />
+            </AttachmentAction>
+          </AttachmentActions>
+        </Attachment>
+      ))}
+    </div>
+  )
+}
 
 function Section(handle: Handle<{ id: string; title: string; description: string; children?: RemixNode }>) {
   return () => {
@@ -267,6 +308,13 @@ export function ConversationExamples(handle: Handle<{ stylesheets: string[]; scr
             </Example>
             <Example id="attachment-sizes" title="Sizes">
               <AttachmentSizes />
+            </Example>
+            <Example
+              id="attachment-short-names"
+              title="Short names"
+              description="At their natural width, the remove button stays beside the name."
+            >
+              <AttachmentShortNames />
             </Example>
             <Example id="attachment-states-vertical" title="States, vertical" wide>
               <AttachmentStates orientation="vertical" />
