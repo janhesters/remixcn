@@ -25,7 +25,7 @@ function readFolder(directory: string): { files: string[]; refused: string[] } {
     let root = lstatSync(directory)
     if (root.isSymbolicLink()) return { files: [], refused: [`${name}: is a link, not a folder`] }
     if (!root.isDirectory()) return { files: [], refused: [`${name}: is not a folder`] }
-    listed = readdirSync(directory, { recursive: true, withFileTypes: true })
+    listed = listTree(directory)
   } catch (error) {
     let upload = stage === undefined ? '' : ', so nothing is staged or uploaded'
     fail(`${inputName(directory)}: can't be opened or listed (${errorCode(error)})${upload}`)
@@ -43,6 +43,23 @@ function readFolder(directory: string): { files: string[]; refused: string[] } {
     else if (!entry.isDirectory()) refused.push(`${show()}: is not a regular file`)
   }
   return { files, refused }
+}
+
+/**
+ * Every entry under a folder, each folder's own entries before those of the
+ * folders inside it. It descends only into an entry the listing names as a
+ * folder, never through a link, which Node's recursive listing follows.
+ */
+function listTree(directory: string): Dirent[] {
+  let listed: Dirent[] = []
+  let folders = [directory]
+  for (let next = 0; next < folders.length; next += 1) {
+    for (let entry of readdirSync(folders[next]!, { withFileTypes: true })) {
+      listed.push(entry)
+      if (entry.isDirectory()) folders.push(join(entry.parentPath, entry.name))
+    }
+  }
+  return listed
 }
 
 /**
