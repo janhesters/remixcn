@@ -69,7 +69,7 @@ The same steps ran on both sites for each of the 14 shared previews in all four 
 - In Dropdown, the script opened both menus in turn. "More" showed Settings, Copy path and Open location on both sites, and "Search In..." showed Documentation, Blog Posts and Changelog on both. After each, Escape closed the menu and focus went back to its trigger on both. Their screenshots are `popup-open` and `popup-open-2`.
 - The script counts only the animations on the example and on a popup it opened. Spinner's and RTL's spinners turn once a second on both sites, and no other example animates while typing. Opening a menu or the popover fades it in over 100ms on both, with the trigger's color changes: 150ms on the reference and 100ms on RemixCN. Where RemixCN's record lists none, the fade most likely ended before the script's first frame.
 - None of the reference's examples has a form or a submit button, so there was no submit to compare. RemixCN's own In a card and Search form send their named fields, which the preview's status line names, and their reset buttons empty them; their `submitted` and `reset` pairs show RemixCN alone.
-- RemixCN's own Custom control is an incomplete result: the script's lookup of its control timed out in every run, on all four combinations. It has no reference counterpart.
+- RemixCN's own Custom control is an incomplete result: the script's step that presses an addon timed out in every run, on all four combinations, since its group has a native select and no addon. The script now skips that step where a group has no addon, so a later run records the example's other steps. It has no reference counterpart.
 - The focus ring differs, as [below](#kept-on-purpose-remix-or-accessibility) says.
 
 ## Fixed

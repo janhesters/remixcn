@@ -4,10 +4,11 @@
 // types into them: it hovers the first enabled text control, reaches it with
 // Tab, reads the focus ring on its box (the control, its input group or the
 // active OTP slot), types, and records the value, the box's size, whether the
-// preview or the page moved and the transitions that ran. In an input group,
-// it presses the first addon's text and records where focus went. Where the
-// example has a popover or a menu, it opens it with the pointer, closes it
-// with Escape and records where focus returned, for each trigger in turn.
+// preview or the page moved and the transitions that ran. In an input group
+// with an addon, it presses the first addon's text and records where focus
+// went. Where the example has a popover or a menu, it opens it with the
+// pointer, closes it with Escape and records where focus returned, for each
+// trigger in turn.
 // Where it has a form or a submit button, it counts the submits typing
 // caused, fills the form with valid made-up values, submits it, records the
 // fields each submit sent and the preview's status line, and resets it with its
@@ -428,9 +429,10 @@ async function interact(page: Page, box: Locator, shoot: Shoot, relocate: () => 
     steps.backspace = { value: await input.inputValue() }
   }
 
-  // A press on an addon's text focuses the group's control.
-  if (control.group) {
-    let addon = box.locator('[data-slot="input-group-addon"]').first()
+  // A press on an addon's text focuses the group's control. A group without
+  // an addon, such as RemixCN's Custom control, has nothing to press.
+  let addon = box.locator('[data-slot="input-group-addon"]').first()
+  if (control.group && (await addon.count()) > 0) {
     await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur())
     let point = await addon.evaluate((element) => {
       let interactive = element.querySelector('button, a, input, select, textarea, [tabindex]')
