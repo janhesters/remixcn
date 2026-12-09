@@ -17,8 +17,8 @@ export interface HoldOptions {
 export interface Hold {
   /** Lets held requests through, and later ones too. Safe to call more than once. */
   release(): void
-  /** Starts holding the page's requests that match the pattern. */
-  attach(page: Page, pattern: string): Promise<void>
+  /** Starts holding the page's requests that match the pattern, as `page.route()` matches them. */
+  attach(page: Page, pattern: Parameters<Page['route']>[0]): Promise<void>
   /** How the hold ended, once it did. */
   readonly outcome: HoldOutcome | undefined
 }
