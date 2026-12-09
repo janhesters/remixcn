@@ -6,7 +6,7 @@
 // time it opens, without the search in its URL, so nothing typed leaves the
 // page. Without the index, it still finds the pages. Without scripting, the
 // button hides and the navigation lists every page.
-import { css, navigate, on } from 'remix/component'
+import { css, navigate, on, ref } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { ChevronRightIcon, SearchIcon } from '../../../../registry/lib/icons.tsx'
@@ -127,6 +127,19 @@ export function isSearchShortcut(event: KeyboardEvent) {
   return (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k'
 }
 
+/**
+ * What a key typed outside the search field makes of the query: the query
+ * with its character added, or its last character removed for Backspace.
+ * Nothing for any other key, a shortcut or a key an input method composes.
+ */
+export function typedInto(search: string, event: KeyboardEvent): string | undefined {
+  if (event.defaultPrevented || event.isComposing || event.keyCode === 229) return undefined
+  // AltGr reads as Ctrl+Alt on Windows, and types characters.
+  if (event.metaKey || (event.ctrlKey && !event.altKey)) return undefined
+  if (event.key === 'Backspace') return [...search].slice(0, -1).join('')
+  return [...event.key].length === 1 ? search + event.key : undefined
+}
+
 function isApple() {
   return /Mac|iPhone|iPad/.test(navigator.platform)
 }
@@ -163,6 +176,7 @@ export function DocsSearch(handle: Handle<DocsSearchProps>) {
   let highlighted = ''
   let indexState: IndexState = 'idle'
   let index: PreparedIndex | undefined
+  let field: HTMLInputElement | null = null
 
   // Loads the index once. A failed load leaves the titles to search, and the next opening tries again.
   let loadIndex = () => {
@@ -220,6 +234,30 @@ export function DocsSearch(handle: Handle<DocsSearchProps>) {
     else if (!id) window.scrollTo(0, 0)
   }
 
+  // Moves focus into the field once it's on, with the caret after the query.
+  let focusField = () => {
+    if (!open || !field?.isConnected || field.disabled || field === document.activeElement) return
+    field.focus()
+    field.setSelectionRange(field.value.length, field.value.length)
+  }
+
+  // A reader may type as soon as the search opens, before the dialog moves
+  // focus into the field on its first frame, which comes late on a busy
+  // page. Those keys reach the button that opened it or the element the
+  // browser focused as the dialog opened, such as the results list. They
+  // go into the query instead, and the field takes focus once it's on.
+  // Stopping them here keeps the dialog from reading them as the reader
+  // moving focus, so it still focuses the field on that frame.
+  let catchEarlyKey = (event: KeyboardEvent) => {
+    if (!open || event.target === field) return
+    let next = typedInto(search, event)
+    if (next === undefined) return
+    event.preventDefault()
+    event.stopPropagation()
+    search = next
+    void handle.update().then(focusField)
+  }
+
   if (typeof document !== 'undefined') {
     document.addEventListener(
       'keydown',
@@ -230,6 +268,7 @@ export function DocsSearch(handle: Handle<DocsSearchProps>) {
       },
       { signal: handle.signal },
     )
+    document.addEventListener('keydown', catchEarlyKey, { capture: true, signal: handle.signal })
   }
 
   return () => {
@@ -283,6 +322,7 @@ export function DocsSearch(handle: Handle<DocsSearchProps>) {
             <CommandInput
               placeholder="Search the docs…"
               value={search}
+              mix={ref((node) => (field = node as HTMLInputElement))}
               onValueChange={(value) => {
                 search = value
                 void handle.update()

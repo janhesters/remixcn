@@ -276,6 +276,35 @@ function searchFor(text: string) {
 
 const search = searchFor('but')
 
+/**
+ * Opens the search as `searchFor` does, but types right away, while the
+ * page's animation frames are held, as on a busy page: the dialog moves focus
+ * into its field only on its first frame, so the keys come before it.
+ */
+function searchBeforeFocus(text: string) {
+  return async (page: Page) => {
+    await page.evaluate(() => {
+      let request = window.requestAnimationFrame.bind(window)
+      let held: FrameRequestCallback[] = []
+      window.requestAnimationFrame = (callback) => (held.push(callback), 0)
+      Object.assign(window, {
+        releaseFrames() {
+          window.requestAnimationFrame = request
+          for (let callback of held) request(callback)
+        },
+      })
+    })
+    let trigger = page.getByRole('button', { name: /Search the docs/ })
+    if (await trigger.isVisible()) await trigger.click()
+    else await page.keyboard.press('Control+k')
+    await page.keyboard.type(text)
+    await page.evaluate(() => (window as unknown as { releaseFrames(): void }).releaseFrames())
+    let dialog = page.getByRole('dialog', { name: 'Search the docs' })
+    await dialog.getByRole('combobox').and(page.locator(':focus')).waitFor()
+    await dialog.getByRole('option', { name: 'Select', exact: true }).waitFor()
+  }
+}
+
 /** Opens the gallery's alert dialog. */
 async function openAlertDialog(page: Page) {
   await page.locator('[data-docs-showcase]').getByRole('button', { name: 'Alert Dialog' }).click()
@@ -822,6 +851,20 @@ const shots: Shot[] = [
     prepare: searchFor('select'),
   },
   { name: 'search-select-narrow-dark', path: button, width: narrow, colorScheme: 'dark', prepare: searchFor('select') },
+  {
+    name: 'search-before-focus-desktop-light',
+    path: button,
+    width: desktop,
+    colorScheme: 'light',
+    prepare: searchBeforeFocus('select'),
+  },
+  {
+    name: 'search-before-focus-narrow-dark',
+    path: button,
+    width: narrow,
+    colorScheme: 'dark',
+    prepare: searchBeforeFocus('select'),
+  },
   {
     name: 'search-article-desktop-light',
     path: button,

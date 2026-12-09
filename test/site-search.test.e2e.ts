@@ -181,6 +181,44 @@ function settle(page: Page) {
 }
 
 /**
+ * Holds the page's animation frames until `release()`, as a browser does for a
+ * busy page or one of several pages at once. The search's field takes focus
+ * on the dialog's first frame, so keys typed meanwhile land where the browser
+ * put focus as the dialog opened. Release lets every held frame run, and
+ * later frames run as usual.
+ */
+async function holdFrames(page: Page) {
+  await page.evaluate(() => {
+    let request = window.requestAnimationFrame.bind(window)
+    let cancel = window.cancelAnimationFrame.bind(window)
+    let held = new Map<number, FrameRequestCallback>()
+    let released = new Map<number, number>()
+    let holding = true
+    let next = -1
+    window.requestAnimationFrame = (callback) => {
+      if (!holding) return request(callback)
+      let id = next--
+      held.set(id, callback)
+      return id
+    }
+    window.cancelAnimationFrame = (id) => {
+      held.delete(id)
+      cancel(released.get(id) ?? id)
+    }
+    Object.assign(window, {
+      releaseFrames() {
+        holding = false
+        for (let [id, callback] of held) released.set(id, request(callback))
+        held.clear()
+      },
+    })
+  })
+  return {
+    release: () => page.evaluate(() => (window as unknown as { releaseFrames(): void }).releaseFrames()),
+  }
+}
+
+/**
  * Holds one stage of the fallback each, for as long as the regression test
  * says: `shortcut` keeps the page's main thread busy as it takes Ctrl+K, as a
  * loaded runner's renderer can, and `answer` makes the route wait before it
@@ -431,6 +469,40 @@ describe('the search', () => {
     assert.equal(await second.getAttribute('aria-selected'), 'true')
     await page.keyboard.press('ArrowUp')
     assert.equal(await search.getByRole('option').first().getAttribute('aria-selected'), 'true')
+  })
+
+  // Regression: keys typed right after the Search button opened the search,
+  // before its field took focus on the dialog's first frame, went to the
+  // results list, and the query stayed empty; #103.
+  it('keeps the keys typed before its field takes focus, from the Search button and Ctrl+K, with their results', async (t) => {
+    let { page } = await open(t, button)
+    let trigger = page.getByRole('button', { name: /Search the docs/ })
+
+    for (let opening of ['button', 'shortcut']) {
+      let frames = await holdFrames(page)
+      if (opening === 'button') await trigger.click()
+      else {
+        await trigger.focus()
+        await page.keyboard.press('Control+k')
+      }
+      await page.keyboard.type('select')
+      await frames.release()
+
+      let search = searchDialog(page)
+      await search.waitFor()
+      await settle(page)
+      let field = search.getByRole('combobox')
+      assert.equal(await field.inputValue(), 'select', `${opening}: the query keeps every key`)
+      await searchReady(page)
+      await waitForText(search.getByRole('option', { selected: true }), /^Select$/)
+      await page.keyboard.press('ArrowDown')
+      let second = search.getByRole('option').nth(1)
+      assert.equal(await second.getAttribute('aria-selected'), 'true', `${opening}: the arrow keys still move`)
+      await page.keyboard.press('Escape')
+      await search.waitFor({ state: 'hidden' })
+      await focusLeftDialogs(page)
+      assert.ok(await isFocused(trigger), `${opening}: focus returns to the button`)
+    }
   })
 
   it('loads the index once, when it first opens, under the base path, and sends nothing typed', async (t) => {
