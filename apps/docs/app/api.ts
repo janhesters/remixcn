@@ -441,11 +441,3 @@ export function readModuleApi(file: string): ModuleApi {
   }
   return readApi(readFileSync(new URL(file, root), 'utf8'))
 }
-
-/** The doc comment of one export of a registry file, such as an example's description. */
-export function readExportDescription(file: string, name: string): string {
-  let source = readFileSync(new URL(file, root), 'utf8')
-  return (
-    readDeclarations(source).find((declaration) => declaration.exported && declaration.name === name)?.description ?? ''
-  )
-}

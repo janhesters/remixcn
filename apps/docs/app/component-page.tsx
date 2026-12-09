@@ -7,7 +7,7 @@ import { css } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../../../registry/ui/table.tsx'
-import { readExportDescription, readModuleApi } from './api.ts'
+import { readModuleApi } from './api.ts'
 import type { BaseDoc, MemberDoc, ModuleApi, PartDoc, PropsDoc, ReexportDoc } from './api.ts'
 import { namespace, registryMappingLine, shadcnAddCommand, shadcnUrlCommand } from './install.ts'
 import type { DocsPage } from './page.ts'
@@ -447,8 +447,9 @@ function ApiReference(handle: Handle<{ api: ModuleApi; reference: ComponentRefer
         <P>
           Generated from <A href={repositoryFile(reference.target)}>{reference.target}</A>. A part that renders an
           element says which element's props it takes, and forwards them with <Code>mix</Code>, so your{' '}
-          <Code>css()</Code>, <Code>on()</Code> and <Code>ref()</Code> mixins reach that element. A part without that
-          sentence, such as a root that renders no element of its own, takes only the props its table lists.
+          <Code>css()</Code>, <Code>on()</Code> and <Code>ref()</Code> mixins reach that element. A part that takes
+          another part's props lists only its own, and that part's section lists the rest. Any other part takes only the
+          props its table lists.
         </P>
         {api.parts.map((part) => (
           <Part key={part.name} part={part} />
@@ -737,7 +738,7 @@ function readExamples(reference: ComponentReference, file: string, spec: Example
     if (missing.length > 0) {
       throw new Error(`${reference.name}: ${part.name} needs ${missing.map((member) => member.name).join(', ')}`)
     }
-    let description = spec.descriptions?.[part.name] ?? readExportDescription(file, part.name)
+    let description = spec.descriptions?.[part.name] ?? part.description
     if (description === '') throw new Error(`${reference.name}: ${part.name} needs a description`)
     if (typeof spec.module[part.name] !== 'function') throw new Error(`${file} doesn't export ${part.name}`)
     let title = spec.titles?.[part.name] ?? exampleTitle(reference.title, part.name)

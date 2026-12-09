@@ -53,6 +53,14 @@ export const page: DocsPage = {
           <Code>data-*</Code> and <Code>form</Code> work as on the element. Use HTML's names: <Code>for</Code> on a
           label and <Code>class</Code>, as Remix does.
         </P>
+        <P>
+          A part may also build on another part and take its props. Its table then lists only the props it adds, and the
+          other part's section lists the ones it inherits. On Dialog's page, for example,{' '}
+          <A to="docs/components/dialog/#api-dialogcontent">DialogContent</A> says it takes the props of DialogPopup:
+          its own table lists only what it adds, and{' '}
+          <A to="docs/components/dialog/#api-dialogpopup">DialogPopup's section</A> lists the props both take, the{' '}
+          <Code>{'<dialog>'}</Code> element's among them.
+        </P>
       </Section>
       <Section {...sections.mix}>
         <P>
