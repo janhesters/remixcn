@@ -44,9 +44,6 @@ export interface PageMetadata {
   structuredData: object[]
 }
 
-/** The width and height of every share image. */
-export const shareImageDimensions = { width: 1200, height: 630 } as const
-
 /** Adds the site's name to a title that doesn't say it. */
 export function withSiteName(title: string): string {
   return title.includes(siteName) ? title : `${title} - ${siteName}`

@@ -9,6 +9,7 @@ import { brandColors, markShapes } from './brand.ts'
 import type { FontMetrics } from './font-metrics.ts'
 import { siteName } from './site.ts'
 
+/** The width and height of every share image, which the social tags declare and the renderer draws. */
 export const shareImageSize = { width: 1200, height: 630 } as const
 
 /** The family the share images set their text in, which the renderer loads from apps/docs/fonts/. */

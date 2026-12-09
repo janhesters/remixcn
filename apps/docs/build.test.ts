@@ -261,6 +261,14 @@ describe('the site build', () => {
       let imageFile = staticFilePath(basePath + ogImage[0]!.slice(homepage.length), basePath)
       let png = readFileSync(join(out, imageFile))
       assert.deepEqual(pngSize(png), [1200, 630], imageFile)
+      assert.deepEqual(
+        [
+          attribute(html, /<meta property="og:image:width" content="([^"]*)"/),
+          attribute(html, /<meta property="og:image:height" content="([^"]*)"/),
+        ],
+        ['1200', '630'],
+        `${file} declares the size its share image has`,
+      )
       let shown = readPngText(png)
       let documentTitle = decode(attribute(html, /<title>([^<]*)<\/title>/))!
       let documentDescription = decode(attribute(html, /<meta name="description" content="([^"]*)"/))!
