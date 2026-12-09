@@ -15,6 +15,7 @@ import {
   DataTableRtl,
   DataTableServer,
   defaultDataTableState,
+  paymentActionsColumn,
   paymentColumns,
   payments,
 } from './data-table.tsx'
@@ -575,6 +576,33 @@ describe('Data Table in the browser', () => {
     assert.equal(text(container, 'data-table-action'), 'Showing payment 5kma53ae.')
     assert.equal(isOpen(content), false)
     assert.equal(document.activeElement, trigger)
+  })
+
+  it('keeps each row’s payment, readiness and handler when the column’s options carry more fields', async (t) => {
+    let calls: string[] = []
+    let stranger = payment('stranger', 'stranger@example.com', 1)
+    let options = {
+      removable: true,
+      payment: stranger,
+      ready: false,
+      onAction: () => calls.push('options'),
+    }
+    let columns = [...paymentColumns(), paymentActionsColumn((action, id) => calls.push(`${action} ${id}`), options)]
+    let { container } = mount(
+      t,
+      <DataTable caption="Payments" rows={payments} columns={columns} getRowId={(row) => row.id} />,
+    )
+    await frames()
+
+    let triggers = [...container.querySelectorAll<HTMLButtonElement>('tr[data-row-id] button[aria-haspopup]')]
+    assert.deepEqual(
+      triggers.map((trigger) => [trigger.getAttribute('aria-label'), trigger.disabled]),
+      payments.map((row) => [`Actions for ${row.email}`, false]),
+    )
+    let { content } = await openActions(container, 'Silas22@example.com')
+    menuItem(content, 'Remove payment').click()
+    await frames()
+    assert.deepEqual(calls, ['remove 5kma53ae'])
   })
 
   it('gives each Arabic row its actions in Arabic, opened from the keyboard and closed with Escape', async (t) => {
