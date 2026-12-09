@@ -167,6 +167,8 @@ interface Labels {
   toDo: string
   done: string
   docs: string
+  /** Each open panel's landmark name, for a language the panel's default name, such as Getting started in Main, doesn't fit. */
+  panels?: { gettingStarted: string; components: string; withIcon: string }
 }
 
 const english: Labels = {
@@ -266,6 +268,11 @@ const arabic: Labels = {
   toDo: 'المهام',
   done: 'منجز',
   docs: 'الوثائق',
+  panels: {
+    gettingStarted: 'البدء في الرئيسية',
+    components: 'المكونات في الرئيسية',
+    withIcon: 'مع أيقونة في الرئيسية',
+  },
 }
 
 /** The reference's menu, in the language its labels give. */
@@ -277,7 +284,7 @@ function ReferenceMenu(handle: Handle<{ labels: Labels }>) {
         <NavigationMenuList>
           <NavigationMenuItem>
             <NavigationMenuTrigger>{t.gettingStarted}</NavigationMenuTrigger>
-            <NavigationMenuContent>
+            <NavigationMenuContent aria-label={t.panels?.gettingStarted}>
               <ul mix={referenceListStyles}>
                 {t.guides.map((entry) => (
                   <ReferenceListItem key={entry.href} {...entry} />
@@ -287,7 +294,7 @@ function ReferenceMenu(handle: Handle<{ labels: Labels }>) {
           </NavigationMenuItem>
           <NavigationMenuItem mix={wideOnlyStyles}>
             <NavigationMenuTrigger>{t.components}</NavigationMenuTrigger>
-            <NavigationMenuContent>
+            <NavigationMenuContent aria-label={t.panels?.components}>
               <ul mix={componentGridStyles}>
                 {t.componentLinks.map((entry) => (
                   <ReferenceListItem key={entry.href} {...entry} />
@@ -297,7 +304,7 @@ function ReferenceMenu(handle: Handle<{ labels: Labels }>) {
           </NavigationMenuItem>
           <NavigationMenuItem>
             <NavigationMenuTrigger>{t.withIcon}</NavigationMenuTrigger>
-            <NavigationMenuContent>
+            <NavigationMenuContent aria-label={t.panels?.withIcon}>
               <ul mix={iconListStyles}>
                 <li>
                   <NavigationMenuLink href="#backlog" mix={iconLinkStyles}>
@@ -336,7 +343,10 @@ export const NavigationMenuDemo = clientEntry(import.meta.url, function Navigati
   return () => <ReferenceMenu labels={english} />
 })
 
-/** Right-to-left text: the buttons run from the right, and panels line up with their button's right edge, its start. */
+/**
+ * Right-to-left text: the buttons run from the right, and panels line up with
+ * their button's right edge, its start. Each panel takes an Arabic name.
+ */
 export const NavigationMenuRtl = clientEntry(import.meta.url, function NavigationMenuRtl() {
   return () => (
     <div dir="rtl" lang="ar">
