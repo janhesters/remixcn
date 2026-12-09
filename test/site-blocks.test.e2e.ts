@@ -27,14 +27,27 @@ function block(page: Page, name: string) {
   return page.locator(`[data-docs-block="${name}"]`)
 }
 
-/** Checks that the entry shows a pane for each file, titled with its install path, in order. */
-async function assertFilesShown(entry: ReturnType<typeof block>, files: ReadonlyArray<{ installsTo: string }>) {
+/**
+ * Checks that the entry shows a pane for each file, in order, titled with its install path, and
+ * that each pane's source shows and holds the file's code, so a reader gets the code, not only its
+ * name (https://github.com/janhesters/remixcn/pull/1013#pullrequestreview-6264417332).
+ */
+async function assertFilesShown(
+  entry: ReturnType<typeof block>,
+  files: ReadonlyArray<{ installsTo: string; code: string }>,
+) {
   let titles = entry.locator('[data-docs-block-file] [data-slot="code-block-title"]')
   assert.deepEqual(
     (await titles.allTextContents()).map((title) => title.trim()),
     files.map((file) => file.installsTo),
   )
-  for (let index of files.keys()) assert.ok(await titles.nth(index).isVisible(), `${files[index]!.installsTo} shows`)
+  for (let [index, file] of files.entries()) {
+    let pane = entry.locator(`[data-docs-block-file="${index}"]`)
+    let source = pane.locator('[data-slot="code-block-code"]')
+    assert.ok(await pane.locator('[data-slot="code-block-title"]').isVisible(), `${file.installsTo} shows`)
+    assert.ok(await source.isVisible(), `${file.installsTo}'s source shows`)
+    assert.equal(await source.textContent(), file.code, `${file.installsTo}'s source holds its code`)
+  }
 }
 
 /** The names of the blocks a gallery page shows, in its order. */
