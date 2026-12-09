@@ -474,6 +474,17 @@ describe('positionFloating strategy', () => {
     assert.deepEqual(box(unshifted.floating), { left: 340, top: 123, right: 540, bottom: 223 })
   })
 
+  it('restores a start or end placement that the browser reads back in another order', async (t) => {
+    for (let align of ['start', 'end'] as const) {
+      let { anchor, floating } = setup(t, 'left: 100px; top: 50px')
+      let before = floating.getAttribute('style')
+      let cleanup = start(t, floating, anchor, { align })
+      await nextFrame()
+      cleanup()
+      assert.equal(floating.getAttribute('style'), before)
+    }
+  })
+
   it('falls back to measuring where CSS anchor positioning is missing', async (t) => {
     t.mock.method(CSS, 'supports', () => false)
     let { anchor, floating } = setup(t, 'left: 100px; top: 50px')
