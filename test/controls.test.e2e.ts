@@ -586,9 +586,11 @@ describe('controls', () => {
     await page.keyboard.press('ArrowLeft')
     assert.deepEqual([await checked(), await focused()], [['quarterly'], 'yearly'])
     await page.keyboard.press('Space')
+    assert.deepEqual(await checked(), ['quarterly'], 'Space on Yearly')
     await invoice.getByText('Monthly', { exact: true }).click()
+    assert.deepEqual(await checked(), ['quarterly'], "Monthly's label")
     await group.getByRole('radio', { name: 'Monthly' }).click()
-    assert.deepEqual(await checked(), ['quarterly'])
+    assert.deepEqual(await checked(), ['quarterly'], 'a press on Monthly')
     assert.equal(await invoice.locator('[data-changes]').innerText(), 'Change events: 0')
   })
 
@@ -612,13 +614,17 @@ describe('controls', () => {
       }
     })
     await group.getByRole('radio', { name: 'Monthly' }).click()
+    assert.deepEqual(await checked(), ['quarterly'], 'a press on Monthly')
     await invoice.getByText('Yearly', { exact: true }).click()
-    await group.getByRole('radio', { name: 'Quarterly' }).focus()
+    assert.deepEqual(await checked(), ['quarterly'], "Yearly's label")
+    // Space on a radio other than the selected one, which it would select.
+    await group.getByRole('radio', { name: 'Yearly' }).focus()
     await page.keyboard.press('Space')
+    assert.deepEqual([await checked(), await focused()], [['quarterly'], 'yearly'], 'Space on Yearly')
     await page.keyboard.press('ArrowDown')
-    assert.deepEqual([await checked(), await focused()], [['quarterly'], 'yearly'])
+    assert.deepEqual([await checked(), await focused()], [['quarterly'], 'monthly'])
     await page.keyboard.press('ArrowUp')
-    assert.deepEqual([await checked(), await focused()], [['quarterly'], 'quarterly'])
+    assert.deepEqual([await checked(), await focused()], [['quarterly'], 'yearly'])
     assert.equal(await invoice.locator('[data-changes]').innerText(), 'Change events: 0')
   })
 

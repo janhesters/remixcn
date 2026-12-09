@@ -988,20 +988,44 @@ describe('Input OTP beside a password manager badge', () => {
 
   it('takes no room for a known badge that names another field', async (t) => {
     let { page } = await open(t, { clock: true })
-    // A LastPass badge beside a field of another form, which names that field.
-    await page.evaluate(() => {
+    let input = page.locator('#input-otp-demo-digits')
+    // In view first, so the press scrolls nothing and the badge stays on the probe point.
+    await input.scrollIntoViewIfNeeded()
+    // A LastPass badge beside a field of another form, which names that field. It covers
+    // the point where the code looks for a badge that names no field: 18px inside the
+    // slots' right edge, halfway down.
+    let probe = await page.evaluate(() => {
+      let box = document.getElementById('input-otp-demo-digits')!.parentElement!
+      let rect = box.getBoundingClientRect()
+      let point = { x: rect.right - 18, y: rect.top + rect.height / 2 }
       let row = document.createElement('div')
       let field = Object.assign(document.createElement('input'), { id: 'other-field' })
       field.setAttribute('aria-label', 'Another field')
       let badge = document.createElement('div')
       badge.setAttribute('data-lastpass-icon-root', 'true')
+      Object.assign(badge.style, {
+        position: 'fixed',
+        zIndex: '2147483646',
+        width: '24px',
+        height: '24px',
+        left: `${point.x - 12}px`,
+        top: `${point.y - 12}px`,
+      })
       row.append(field, badge)
       document.body.append(row)
+      return point
     })
-    let input = page.locator('#input-otp-demo-digits')
 
     await input.click()
     await page.clock.runFor(wholeBadgeSearch)
+    assert.equal(
+      await page.evaluate(
+        ({ x, y }) => document.elementFromPoint(x, y)?.hasAttribute('data-lastpass-icon-root'),
+        probe,
+      ),
+      true,
+      "the other field's badge covers the probe point",
+    )
     let layout = await badgeLayout(page, 'input-otp-demo-digits')
     assert.equal(layout.spaced, false)
     assert.equal(layout.input.width, layout.box.width)
@@ -1016,6 +1040,8 @@ describe('Input OTP beside a password manager badge', () => {
     it(`makes room for ${name}`, async (t) => {
       let { page } = await open(t, { clock: true })
       let input = page.locator('#input-otp-demo-digits')
+      // Paused after hydration, so only runFor moves the search, however slow the machine.
+      await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 1000)
 
       await input.click()
       await page.keyboard.type('12')
@@ -1024,6 +1050,9 @@ describe('Input OTP beside a password manager badge', () => {
       assert.equal((await badgeLayout(page, 'input-otp-demo-digits')).spaced, false, 'no search ran since it came')
 
       await page.clock.runFor(1100)
+      assert.equal((await badgeLayout(page, 'input-otp-demo-digits')).spaced, true, 'the next search found it')
+      // The page's animation frames run again, which the wait polls with.
+      await page.clock.resume()
       await badgeBesideLastSlot(page, 'input-otp-demo-digits')
       let layout = await badgeLayout(page, 'input-otp-demo-digits')
       assert.equal(layout.input.width, layout.box.width + 40)
