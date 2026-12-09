@@ -1,9 +1,11 @@
+import { on } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 import { render } from 'remix/component/test'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
+import { collapsibleChangeType } from '#remixcn/ui/collapsible.tsx'
 import { Trace } from '#remixcn/ui/trace.tsx'
 
 import { Terminal, TerminalDemo, TerminalOutput } from './terminal.tsx'
@@ -119,6 +121,40 @@ describe('Terminal', () => {
     await act(() => trigger(container).click())
     assert.equal(trigger(container).getAttribute('aria-expanded'), 'true')
     assert.deepEqual(changes, [false, true])
+  })
+
+  it('stays open or closed when a listener on it or further up cancels the change, and calls back with nothing', async (t) => {
+    let changes: string[] = []
+    let cancel = on<HTMLDivElement, typeof collapsibleChangeType>(collapsibleChangeType, (event) =>
+      event.preventDefault(),
+    )
+    let record = (command: string) => (open: boolean) => changes.push(`${command} ${open}`)
+    let { container, act } = mount(
+      t,
+      <div>
+        <Trace>
+          <Terminal command="ls" exitCode={0} output="a" onOpenChange={record('ls')} mix={cancel} />
+          <Terminal command="pwd" exitCode={0} output="/app" defaultOpen onOpenChange={record('pwd')} mix={cancel} />
+        </Trace>
+        <Trace mix={cancel}>
+          <Terminal command="whoami" exitCode={0} output="ada" onOpenChange={record('whoami')} />
+          <Terminal command="date" exitCode={0} output="Tue" defaultOpen onOpenChange={record('date')} />
+        </Trace>
+      </div>,
+    )
+    let triggers = [...container.querySelectorAll<HTMLButtonElement>('[data-slot="trace-collapsible-trigger"]')]
+
+    for (let trigger of triggers) await act(() => trigger.click())
+    for (let i = 0; i < 3; i++) await act(() => nextFrame())
+    assert.deepEqual(
+      triggers.map((trigger) => trigger.getAttribute('aria-expanded')),
+      ['false', 'true', 'false', 'true'],
+    )
+    assert.deepEqual(
+      [...container.querySelectorAll('[data-slot="code-block-content"]')].map((node) => node.textContent),
+      ['/app', 'Tue'],
+    )
+    assert.deepEqual(changes, [])
   })
 
   it('follows a controlled open prop over its own state', async (t) => {
