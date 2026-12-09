@@ -7,10 +7,13 @@ import { join } from 'node:path'
  * Serves the JSON files of `directory` under `basePath` on a free local port,
  * and the preset font files and notices under presets/fonts/, as a static host
  * such as GitHub Pages serves the built registry: GET only, no listings,
- * nothing outside the directory.
+ * nothing outside the directory. `requests` lists the path and query of each
+ * request as it arrived, since routing reads only the path.
  */
 export async function serveRegistry(directory: string, basePath: string) {
+  let requests: string[] = []
   let server = createServer(async (request, response) => {
+    requests.push(request.url ?? '')
     let { pathname } = new URL(request.url ?? '/', 'http://localhost')
     let name = pathname.startsWith(basePath) ? pathname.slice(basePath.length) : ''
 
@@ -35,6 +38,7 @@ export async function serveRegistry(directory: string, basePath: string) {
 
   return {
     url: `http://127.0.0.1:${port}${basePath}`,
+    requests,
     close: () => new Promise<void>((resolve) => server.close(() => resolve())),
   }
 }
