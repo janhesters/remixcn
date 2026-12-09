@@ -84,7 +84,8 @@ function skipped(element: ElementNode, context?: Pick<Context, 'demos'>) {
   let demos = context?.demos === true
   return (
     (skippedElements.has(name) && !(demos && demoKept.has(name))) ||
-    attributes.has('hidden') ||
+    (attributes.has('hidden') && !attributes.has('data-docs-twin-only')) ||
+    attributes.has('data-docs-page-only') ||
     (attributes.has('inert') && !demos) ||
     attributes.get('aria-hidden') === 'true' ||
     attributes.get('role') === 'status' ||

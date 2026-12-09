@@ -491,7 +491,15 @@ globalThis.fetch = (input, init) => {
         markdown.indexOf('\n### Manual\n'),
         markdown.indexOf('\n## ', markdown.indexOf('\n### Manual\n')),
       )
-      assert.ok(manual.includes('by relative paths'), manual.slice(0, 400))
+      // The Manual gives a direct copy instruction and links the guide that explains shared files and relative imports.
+      assert.ok(
+        manual.includes(
+          `\nCopy each file to the path above it, as [Manual](${homepage}docs/installation/#manual) explains.\n`,
+        ),
+        manual.slice(0, 400),
+      )
+      let guide = await (await fetch(`${origin}docs/installation.md`)).text()
+      assert.ok(guide.includes('The files import each other by relative paths already.'), 'the guide explains imports')
       let files = filesIn(manual)
       for (let [, path, url] of manual.matchAll(/^`([^`\n]+)`: copy it from \[[^\]]*\]\(([^)\s]+)\)/gm)) {
         let response = await fetch(local(url!))

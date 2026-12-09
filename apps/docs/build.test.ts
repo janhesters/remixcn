@@ -491,6 +491,14 @@ describe('the site build', () => {
 
     // A file another item ships, such as Button's theme, links that item's files to copy, which hold it as the Manual does; the component's own file stays whole.
     let button = body('/docs/components/button.md')
+    // The Manual's twin gives a direct instruction and links the guide that explains shared files, which the page itself shows.
+    assert.ok(
+      button.includes(
+        '\nCopy each file to the path above it, as [Manual](https://remixcn.com/docs/installation/#manual) explains.\n',
+      ),
+    )
+    assert.ok(!button.includes('marked Shared'))
+    assert.ok(read('docs/components/button/index.html').includes('A file marked Shared'))
     assert.ok(
       button.includes(
         '\n`app/ui/public/lib/theme.css`: copy it from [`@remixcn/theme`](https://remixcn.com/manual/theme.md).\n',
