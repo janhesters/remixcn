@@ -7,6 +7,7 @@ import type { BrowserContext } from 'playwright'
 import { contrastRatio } from '../scripts/color.ts'
 import { findAccessibilityViolations } from './accessibility.ts'
 import { createFieldExamples } from './fixtures/field/server.tsx'
+import { createHold } from './held-entry.ts'
 import { tags } from './html.ts'
 import { paintColors, toRgba } from './paint.ts'
 
@@ -325,6 +326,28 @@ describe('Field examples', () => {
     assert.equal(await form.getByLabel('Note').inputValue(), 'Thanks for the quick payment.')
     // A controlled select shows its owner's value once it runs.
     assert.equal(await example(page, 'native-select-controlled').getByLabel('Currency').inputValue(), 'CHF')
+  })
+
+  it("show a Native Select option's own selected over the owner's value in the server HTML, once it hydrates and after an update", async (t) => {
+    let examples = await createFieldExamples()
+    t.after(() => void examples.close())
+    let page = await t.serve(await createTestServer(examples.fetch))
+    let hold = createHold(t)
+    await hold.attach(page, /entry\.ts/)
+    // A module script holds DOMContentLoaded, so wait for the server's HTML instead.
+    await page.goto('/pinned', { waitUntil: 'commit' })
+    let pinned = page.locator('[data-pinned="currency"]')
+    let currency = pinned.getByLabel('Currency')
+    await currency.waitFor()
+
+    assert.equal(await currency.inputValue(), 'EUR', 'the server HTML')
+    hold.release()
+    await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+    assert.equal(await currency.inputValue(), 'EUR', 'once it hydrates')
+
+    await pinned.getByRole('button', { name: "Set the owner's value to USD" }).click()
+    await pinned.getByText("The owner's value is USD.").waitFor()
+    assert.equal(await currency.inputValue(), 'EUR', "after the owner's update")
   })
 
   it('validate in the browser without JavaScript, and show the server errors in the HTML', async (t) => {

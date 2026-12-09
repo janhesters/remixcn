@@ -34,7 +34,7 @@ Every other prop goes to the `<select>`: `id`, `name`, `required`, `disabled`, `
 
 ### `NativeSelectOption`
 
-An `<option>`. Inside a NativeSelect with a `value` or `defaultValue`, it is selected when its `value` matches, or its text without one. Its own `selected` wins. It takes the system colors `Canvas` and `CanvasText`, so the browser's list stays readable in either scheme.
+An `<option>`. Inside a NativeSelect with a `value` or `defaultValue`, it is selected when its `value` matches, or its text without one. Its own `selected` wins: `selected={false}` keeps a matching option unselected, and in a single select an option with `selected` is the choice, wherever it sits among the options. The server HTML, the first render in the browser and every later render of a controlled select show the same choice. It takes the system colors `Canvas` and `CanvasText`, so the browser's list stays readable in either scheme.
 
 ### `NativeSelectOptGroup`
 
@@ -42,7 +42,7 @@ An `<optgroup>` with a `label`.
 
 ## Composition
 
-- **Values.** Remix's server writes no selected option for `<select value>` or `defaultValue`. NativeSelect writes them on the options, so the page shows the right choice before any script runs. In the browser, a default is written only when it differs from the server's, so hydration keeps a choice the user, or the browser's form restore, made before it. A `defaultValue` changed later writes the options' `selected` attributes again, which the browser shows unless the user picked that option.
+- **Values.** NativeSelect writes the choice on the options rather than passing `value` or `defaultValue` to the `<select>`, so the page shows the right choice before any script runs. In the browser, a default is written only when it differs from the server's, so hydration keeps a choice the user, or the browser's form restore, made before it. A `defaultValue` changed later writes the options' `selected` attributes again, which the browser shows unless the user picked that option.
 - **Width.** The wrapper is as wide as the select's text. It fills a stacked Field, and `class` or a `css()` mixin sizes it anywhere else.
 - **Errors.** Set `aria-invalid` and name the error in `aria-describedby`. A disabled select dims through its wrapper.
 - **Multiple.** `multiple` shows a list box. The chevron hides, since there is no menu to open.
@@ -65,4 +65,4 @@ An `<optgroup>` with a `label`.
 
 ## Accessibility checks
 
-Automated: the selected option in the server HTML for defaults, controlled and multiple values; reset; a choice made before hydration stays; a controlled value returns when the owner declines a change; form association; the chevron takes no clicks and mirrors in right-to-left text; a focus ring, border and chevron in forced colors; and axe-core's WCAG 2.2 A and AA rules. Screen readers weren't run. This isn't an accessibility certification.
+Automated: the selected option in the server HTML for defaults, controlled and multiple values; an option's own `selected` against a value that disagrees, in the server HTML, once it hydrates, when it mounts in the browser and after a controlled update; reset; a choice made before hydration stays; a controlled value returns when the owner declines a change; form association; the chevron takes no clicks and mirrors in right-to-left text; a focus ring, border and chevron in forced colors; and axe-core's WCAG 2.2 A and AA rules. Screen readers weren't run. This isn't an accessibility certification.

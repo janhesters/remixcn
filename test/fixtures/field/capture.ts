@@ -6,7 +6,9 @@
 // server refused, recipient rows that changed, keyboard focus on an invalid
 // field in forced colors, a theme panel with text at 200%, the Subscription
 // Plan radio group its legend names, right-to-left text, and the invoice form
-// typed into without JavaScript after theme.css failed to load. Run
+// typed into without JavaScript after theme.css failed to load, and on
+// /pinned a controlled Native Select that shows its option's own selected
+// once it hydrates and after its owner's update. Run
 // `bun run capture:field-examples`.
 import { mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -19,6 +21,8 @@ import { createFieldExamples } from './server.tsx'
 
 interface Shot {
   name: string
+  // The page to open, / by default.
+  path?: string
   width: number
   colorScheme: 'light' | 'dark'
   forcedColors?: 'active'
@@ -132,6 +136,19 @@ const shots: Shot[] = [
     clip: '[data-example="field-subscription-plan"]',
   },
   { name: 'right-to-left-dark', width: desktop, colorScheme: 'dark', clip: '#right-to-left' },
+  { name: 'native-select-own-selected-light', path: '/pinned', width: desktop, colorScheme: 'light', clip: 'main' },
+  {
+    name: 'native-select-own-selected-updated-dark',
+    path: '/pinned',
+    width: desktop,
+    colorScheme: 'dark',
+    clip: 'main',
+    async prepare(page) {
+      let pinned = page.locator('[data-pinned="currency"]')
+      await pinned.getByRole('button', { name: "Set the owner's value to USD" }).click()
+      await pinned.getByText("The owner's value is USD.").waitFor()
+    },
+  },
   {
     name: 'invoice-theme-failed-light',
     width: desktop,
@@ -183,7 +200,7 @@ try {
       forcedColors: shot.forcedColors ?? 'none',
       reducedMotion: 'reduce',
     })
-    await page.goto(server.baseUrl)
+    await page.goto(new URL(shot.path ?? '/', server.baseUrl).href)
     if (!shot.themeFailed) await page.locator('html[data-ready]').waitFor({ state: 'attached' })
     if (shot.fontSize) await page.evaluate((size) => (document.documentElement.style.fontSize = size), shot.fontSize)
     await shot.prepare?.(page)

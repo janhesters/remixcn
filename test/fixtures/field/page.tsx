@@ -27,6 +27,7 @@ import {
   FieldSwitches,
   FieldTextareas,
 } from './states.tsx'
+import { PinnedCurrency } from './pinned.tsx'
 import {
   InputBasic,
   InputDisabled,
@@ -651,6 +652,22 @@ export function FieldExamples(handle: Handle<{ stylesheets: string[]; script: Sc
           >
             <Overrides />
           </Section>
+        </main>
+      </Document>
+    )
+  }
+}
+
+/** A controlled Native Select whose option's own selected disagrees with the owner's value, on a page of its own. */
+export function PinnedExamples(handle: Handle<{ stylesheets: string[]; script: ScriptEntry }>) {
+  return () => {
+    let { stylesheets, script } = handle.props
+
+    return (
+      <Document title="Native Select option precedence" stylesheets={stylesheets} script={script}>
+        <main mix={pageStyles}>
+          <h1 mix={titleStyles}>Native Select option precedence</h1>
+          <PinnedCurrency />
         </main>
       </Document>
     )

@@ -3,7 +3,9 @@
 // client entries, and the stylesheets and browser modules through Remix's
 // asset server. The invoice form posts to /invoices, which validates it on
 // the server and renders the page again with its errors, or shows what it
-// received. Other forms send to /echo. Run `bun run field-examples`.
+// received. Other forms send to /echo. /pinned holds a controlled Native
+// Select whose option's own selected disagrees with its value. Run
+// `bun run field-examples`.
 import * as http from 'node:http'
 import { fileURLToPath } from 'node:url'
 
@@ -13,7 +15,7 @@ import { render } from 'remix/middleware/render'
 import { createRouter } from 'remix/router'
 
 import type { FieldErrorEntry } from '../../../registry/ui/field.tsx'
-import { Echo, FieldExamples } from './page.tsx'
+import { Echo, FieldExamples, PinnedExamples } from './page.tsx'
 import type { InvoiceResult } from './page.tsx'
 
 const root = fileURLToPath(new URL('../../..', import.meta.url))
@@ -62,7 +64,7 @@ export async function createFieldExamples() {
     rootDir: root,
     basePath: '/assets',
     mounts: { registry: 'registry', fixture: 'test/fixtures/field', npm: 'node_modules' },
-    allowFiles: [...stylesheets, entry, 'registry/**'],
+    allowFiles: [...stylesheets, entry, 'test/fixtures/field/pinned.tsx', 'registry/**'],
     allowPackages: ['remix'],
     denyFiles: ['**/*.test.*'],
     watch: false,
@@ -72,6 +74,7 @@ export async function createFieldExamples() {
 
   let router = createRouter({ middleware: [render({ assets })] })
   router.get('/', (context) => context.render(<FieldExamples stylesheets={hrefs} script={script} />))
+  router.get('/pinned', (context) => context.render(<PinnedExamples stylesheets={hrefs} script={script} />))
   router.get(
     '/assets/*',
     async ({ request }) => (await assets.fetch(request)) ?? new Response('Not found', { status: 404 }),

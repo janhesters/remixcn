@@ -110,6 +110,52 @@ describe('NativeSelect', () => {
     assert.equal(tags(html, 'option')[0].attributes.get('data-slot'), 'native-select-option')
   })
 
+  it("lets an option's own selected win over a value that disagrees, wherever the option sits", async () => {
+    // The browser shows the last selected option of a single select.
+    let shown = (html: string) => selected(html).at(-1)
+    let countries = (first: boolean) => {
+      let austria = (
+        <NativeSelectOption key="at" value="at" selected>
+          Austria
+        </NativeSelectOption>
+      )
+      return [
+        first && austria,
+        <NativeSelectOption key="ch" value="ch">
+          Switzerland
+        </NativeSelectOption>,
+        <NativeSelectOption key="de" value="de">
+          Germany
+        </NativeSelectOption>,
+        !first && austria,
+      ]
+    }
+
+    for (let first of [true, false]) {
+      let controlled = await renderToString(<NativeSelect value="ch">{countries(first)}</NativeSelect>)
+      let starting = await renderToString(<NativeSelect defaultValue="ch">{countries(first)}</NativeSelect>)
+
+      assert.equal(shown(controlled), 'at', `controlled, Austria ${first ? 'first' : 'last'}`)
+      assert.equal(shown(starting), 'at', `defaultValue, Austria ${first ? 'first' : 'last'}`)
+    }
+  })
+
+  it("lets each option's own selected decide it in a multiple select", async () => {
+    let html = await renderToString(
+      <NativeSelect multiple value={['urgent', 'draft']}>
+        <NativeSelectOption value="urgent">Urgent</NativeSelectOption>
+        <NativeSelectOption value="draft" selected={false}>
+          Draft
+        </NativeSelectOption>
+        <NativeSelectOption value="paid" selected>
+          Paid
+        </NativeSelectOption>
+      </NativeSelect>,
+    )
+
+    assert.deepEqual(selected(html), ['urgent', 'paid'])
+  })
+
   it('selects nothing itself without a value', async () => {
     let html = await renderToString(
       <NativeSelect>

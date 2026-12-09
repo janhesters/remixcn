@@ -1,5 +1,6 @@
 import { css, on } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
+import { renderToString } from 'remix/component/server'
 import { render } from 'remix/component/test'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
@@ -131,6 +132,87 @@ function Tags(handle: Handle) {
   )
 }
 
+// The owner keeps the country, but Austria's own selected disagrees with it.
+function PinnedCountry(handle: Handle<{ austriaFirst?: boolean }>) {
+  let country = 'ch'
+
+  return () => {
+    let austria = (
+      <NativeSelectOption key="at" value="at" selected>
+        Austria
+      </NativeSelectOption>
+    )
+
+    return (
+      <div>
+        <NativeSelect
+          name="country"
+          value={country}
+          mix={on('change', (event) => {
+            country = (event.target as HTMLSelectElement).value
+            void handle.update()
+          })}
+        >
+          {handle.props.austriaFirst && austria}
+          <NativeSelectOption key="ch" value="ch">
+            Switzerland
+          </NativeSelectOption>
+          <NativeSelectOption key="de" value="de">
+            Germany
+          </NativeSelectOption>
+          {!handle.props.austriaFirst && austria}
+        </NativeSelect>
+        <button
+          type="button"
+          mix={on('click', () => {
+            country = 'de'
+            void handle.update()
+          })}
+        >
+          Germany
+        </button>
+      </div>
+    )
+  }
+}
+
+// The owner keeps the tags, but Draft's and Paid's own selected disagree with them.
+function PinnedTags(handle: Handle) {
+  let tags = ['urgent', 'draft']
+
+  return () => (
+    <div>
+      <NativeSelect name="tags" multiple value={tags}>
+        <NativeSelectOption value="urgent">Urgent</NativeSelectOption>
+        <NativeSelectOption value="draft" selected={false}>
+          Draft
+        </NativeSelectOption>
+        <NativeSelectOption value="paid" selected>
+          Paid
+        </NativeSelectOption>
+      </NativeSelect>
+      <button
+        type="button"
+        mix={on('click', () => {
+          tags = ['draft']
+          void handle.update()
+        })}
+      >
+        Draft only
+      </button>
+    </div>
+  )
+}
+
+// Renders the server's HTML into the page, as a document would, for a later render to hydrate in place.
+async function serverHtml(t: TestContext, node: RemixNode) {
+  let container = document.createElement('div')
+  container.innerHTML = (await renderToString(node)).replace(/<head>[\s\S]*?<\/head>/, '')
+  document.body.append(container)
+  t.after(() => container.remove())
+  return container
+}
+
 function selectedValues(element: HTMLSelectElement) {
   return [...element.selectedOptions].map((option) => option.value)
 }
@@ -204,6 +286,63 @@ describe('NativeSelect in the browser', () => {
     await act(() => pick(tags, ['urgent', 'draft', 'paid']))
     await act(() => {})
     assert.deepEqual(selectedValues(tags), ['urgent', 'draft'], 'the declined choice is gone')
+  })
+
+  it("shows an option's own selected over a controlled value on the first render, in the server HTML and once it hydrates", async (t) => {
+    for (let austriaFirst of [false, true]) {
+      let node = <PinnedCountry austriaFirst={austriaFirst} />
+      let container = await serverHtml(t, node)
+      let country = select(container, 'country')
+      let where = `Austria ${austriaFirst ? 'first' : 'last'}`
+
+      assert.equal(country.value, 'at', `${where}: the server HTML`)
+      let { act, cleanup } = render(node, { container })
+      t.after(cleanup)
+      await act(() => {})
+      assert.equal(select(container, 'country'), country, `${where}: hydration keeps the select`)
+      assert.equal(country.value, 'at', `${where}: once it runs`)
+    }
+
+    let node = <PinnedTags />
+    let container = await serverHtml(t, node)
+    let tags = select(container, 'tags')
+
+    assert.deepEqual(selectedValues(tags), ['urgent', 'paid'], 'the server HTML')
+    let { act, cleanup } = render(node, { container })
+    t.after(cleanup)
+    await act(() => {})
+    assert.deepEqual(selectedValues(tags), ['urgent', 'paid'], 'once it runs')
+  })
+
+  it("shows an option's own selected over a controlled value when it mounts in the browser", async (t) => {
+    for (let austriaFirst of [false, true]) {
+      let { container } = mount(t, <PinnedCountry austriaFirst={austriaFirst} />)
+
+      assert.equal(select(container, 'country').value, 'at', `Austria ${austriaFirst ? 'first' : 'last'}`)
+    }
+
+    let { container } = mount(t, <PinnedTags />)
+    assert.deepEqual(selectedValues(select(container, 'tags')), ['urgent', 'paid'])
+  })
+
+  it("keeps an option's own selected when the controlled value changes later, or the user picks another", async (t) => {
+    for (let austriaFirst of [false, true]) {
+      let { container, act } = mount(t, <PinnedCountry austriaFirst={austriaFirst} />)
+      let country = select(container, 'country')
+      let where = `Austria ${austriaFirst ? 'first' : 'last'}`
+
+      await act(() => container.querySelector('button')!.click())
+      assert.equal(country.value, 'at', `${where}: the owner's update`)
+      await act(() => choose(country, 'ch'))
+      await act(() => {})
+      assert.equal(country.value, 'at', `${where}: the user's pick`)
+    }
+
+    let { container, act } = mount(t, <PinnedTags />)
+    let tags = select(container, 'tags')
+
+    await act(() => container.querySelector('button')!.click())
+    assert.deepEqual(selectedValues(tags), ['paid'])
   })
 
   it('submits as a native select, inside groups and from outside its form, but not when disabled', async (t) => {

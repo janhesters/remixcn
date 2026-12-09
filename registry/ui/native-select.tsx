@@ -35,6 +35,17 @@ export interface NativeSelectProps extends Omit<Props<'select'>, 'size' | 'value
 interface SelectState {
   values?: readonly string[]
   controlled: boolean
+  multiple: boolean
+  /** Set once an option's own selected prop took a single select's choice in this render. */
+  claimed: boolean
+  /** Each option's own selected prop, for the options that have one. */
+  own: WeakMap<HTMLOptionElement, boolean>
+}
+
+/** An option for {@link chosenOptions}: its value, and its own selected prop if it has one. */
+interface OptionChoice {
+  value: string
+  own?: boolean
 }
 
 const onServer = typeof document === 'undefined'
@@ -42,6 +53,24 @@ const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 
 function list(value: string | readonly string[] | undefined) {
   return typeof value === 'string' ? [value] : value
+}
+
+function ownSelected(selected: unknown) {
+  return selected === undefined || selected === null ? undefined : selected === '' || Boolean(selected)
+}
+
+/**
+ * Which options a select shows for its values. An option's own selected
+ * prop decides it. In a single select, the last option whose own selected is
+ * true is the choice, and otherwise the last option the values match, as
+ * the browser reads several selected attributes in the server HTML.
+ */
+function chosenOptions(options: readonly OptionChoice[], values: readonly string[], multiple: boolean) {
+  let wanted = options.map((option) => option.own ?? values.includes(option.value))
+  if (multiple) return wanted
+  let lastOwn = options.findLastIndex((option) => option.own === true)
+  let choice = lastOwn >= 0 ? lastOwn : wanted.lastIndexOf(true)
+  return options.map((_, index) => index === choice)
 }
 
 // An option without a value submits its text, with whitespace collapsed, as the browser does.
@@ -124,12 +153,18 @@ const optionRule = css({ backgroundColor: 'Canvas', color: 'CanvasText' })
 export function NativeSelect(handle: Handle<NativeSelectProps, SelectState>) {
   let controlledValues: readonly string[] | undefined
   let element: HTMLSelectElement | undefined
-  let mounted = false
+  let own = new WeakMap<HTMLOptionElement, boolean>()
   let rememberElement = ref<HTMLSelectElement>((node) => (element = node))
 
   let showControlledValues = (select: HTMLSelectElement) => {
     if (!controlledValues) return
-    for (let option of select.options) option.selected = controlledValues.includes(option.value)
+    let options = [...select.options]
+    let chosen = chosenOptions(
+      options.map((option) => ({ value: option.value, own: own.get(option) })),
+      controlledValues,
+      select.multiple,
+    )
+    options.forEach((option, index) => (option.selected = chosen[index] === true))
   }
 
   // The browser has already moved the choice when change fires. After the
@@ -144,14 +179,16 @@ export function NativeSelect(handle: Handle<NativeSelectProps, SelectState>) {
   return () => {
     let { size = 'default', value, defaultValue, mix, class: className, style, children, ...props } = handle.props
     let controlled = value !== undefined
+    let multiple = Boolean(props.multiple)
     controlledValues = controlled ? list(value) : undefined
-    handle.context.set({ values: list(controlled ? value : defaultValue), controlled })
+    handle.context.set({ values: list(controlled ? value : defaultValue), controlled, multiple, claimed: false, own })
 
     // Since Remix 3.3, hydration keeps the options as the server rendered
-    // them, with a choice the user made before the script ran. A controlled
-    // select shows its owner's value instead.
-    if (!mounted && !onServer) {
-      mounted = true
+    // them, with a choice the user made before the script ran, and an update
+    // sets each option's selected prop in turn. A controlled select shows its
+    // owner's value after every render instead, with each option's own
+    // selected prop first.
+    if (controlled && !onServer) {
       handle.queueTask(() => {
         if (element) showControlledValues(element)
       })
@@ -178,18 +215,36 @@ export function NativeSelect(handle: Handle<NativeSelectProps, SelectState>) {
 /**
  * An option. Inside a NativeSelect with a value or defaultValue, it is
  * selected when its value, or its text without one, matches. Its own
- * selected prop wins.
+ * selected prop wins: `selected={false}` keeps a matching option unselected,
+ * and in a single select an option with `selected` is the choice.
  */
 export function NativeSelectOption(handle: Handle<Props<'option'>>) {
   let element: HTMLOptionElement | undefined
-  let rememberElement = ref<HTMLOptionElement>((node) => (element = node))
+  let select: SelectState | undefined
+  let own: boolean | undefined
+  let remember = (node: HTMLOptionElement) => {
+    if (own === undefined) select?.own.delete(node)
+    else select?.own.set(node, own)
+  }
+  let rememberElement = ref<HTMLOptionElement>((node) => {
+    element = node
+    remember(node)
+  })
 
   return () => {
     let { mix, ...props } = handle.props
-    let select = handle.context.get(NativeSelect)
-    let own = props.value === undefined ? optionText(props.children) : String(props.value)
+    select = handle.context.get(NativeSelect)
+    own = ownSelected(props.selected)
+    if (element) remember(element)
+    let text = props.value === undefined ? optionText(props.children) : String(props.value)
+    // In a single select, an option with its own selected comes before the
+    // value's: an option after it doesn't match, and one before it loses to
+    // it, since the browser shows the last selected option.
     let matches =
-      props.selected === undefined && select?.values && own !== undefined ? select.values.includes(own) : undefined
+      own === undefined && select?.values && text !== undefined
+        ? !select.claimed && select.values.includes(text)
+        : undefined
+    if (own === true && select && !select.multiple) select.claimed = true
     let selected = matches !== undefined && (select?.controlled || onServer) ? { selected: matches } : {}
 
     // A default in the browser writes the selected attribute only when it
