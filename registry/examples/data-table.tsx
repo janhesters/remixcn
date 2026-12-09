@@ -1239,6 +1239,8 @@ export function paymentActionsColumn(
   onAction: PaymentActionsProps['onAction'],
   options: Pick<PaymentActionsProps, 'removable' | 'labels' | 'width'> = {},
 ): DataTableColumn<Payment> {
+  // Only the menu's own options pass on, so a wider object can't replace the row, its readiness or the handler.
+  let { removable, labels, width } = options
   return {
     id: 'actions',
     header: 'Actions',
@@ -1246,7 +1248,16 @@ export function paymentActionsColumn(
     hideable: false,
     sortable: false,
     align: 'end',
-    cell: (payment, { ready }) => <PaymentActions payment={payment} ready={ready} onAction={onAction} {...options} />,
+    cell: (payment, { ready }) => (
+      <PaymentActions
+        payment={payment}
+        ready={ready}
+        onAction={onAction}
+        removable={removable}
+        labels={labels}
+        width={width}
+      />
+    ),
   }
 }
 
