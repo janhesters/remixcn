@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { findScriptImports } from './source.ts'
+import { findCssUrls, findScriptImports } from './source.ts'
 
 describe('findScriptImports', () => {
   it('finds static, type-only, re-exported, side-effect and dynamic imports', () => {
@@ -144,5 +144,19 @@ describe('findScriptImports', () => {
     )
 
     assert.deepEqual(findScriptImports(button), ['remix/component', '#remixcn/lib/cx.ts'])
+  })
+})
+
+describe('findCssUrls', () => {
+  it('reads url() in any case, quoted or not, with escapes decoded, and skips comments and strings', () => {
+    let css = [
+      '/* url(./commented.woff2) */',
+      '.a { content: "url(./quoted-text.woff2)"; }',
+      '@font-face { src: url("./a.woff2") format("woff2"), URL( \'./b.woff2\' ), Url(./c.woff2); }',
+      '.d { background: \\75rl(./d\\2e png); }',
+      '.e { background: my-url(./not-a-url.png); }',
+    ].join('\n')
+
+    assert.deepEqual(findCssUrls(css), ['./a.woff2', './b.woff2', './c.woff2', './d.png'])
   })
 })

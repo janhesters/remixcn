@@ -2,3 +2,15 @@
   font-family: "Brand Sans";
   src: url("./brand-sans.woff2") format("woff2");
 }
+
+@font-face {
+  font-family: "Brand Sans";
+  font-weight: 700;
+  src: URL( './brand-bold.woff2' ) format("woff2");
+}
+
+@font-face {
+  font-family: "Brand Sans";
+  font-style: italic;
+  src: \75rl(./brand-italic.woff2) format("woff2");
+}

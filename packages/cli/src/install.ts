@@ -1,7 +1,8 @@
 // Plans where each item file goes in the app and what it holds there: the
 // target alias picks the directory, each file must keep the source rules the
 // registry build checks, and each #remixcn/ui, #remixcn/lib or
-// #remixcn/components import becomes a relative path to the installed file.
+// #remixcn/components import specifier becomes a relative path to the
+// installed file, while comments and other strings stay as they are.
 // Nothing is written here.
 import { existsSync, lstatSync, readFileSync, realpathSync } from 'node:fs'
 import { dirname, relative, resolve, sep } from 'node:path'
@@ -11,7 +12,7 @@ import { isInside } from './project.ts'
 import type { Directories } from './project.ts'
 import { isPlainPath } from './registry.ts'
 import type { Item } from './resolve.ts'
-import { checkSourceContent } from './source.ts'
+import { allowsJsx, checkSourceContent, findImportLiterals } from './source.ts'
 
 export interface FileContent {
   path: string
@@ -39,7 +40,7 @@ export interface PlaceOptions {
 }
 
 const scriptFile = /\.[cm]?[jt]sx?$/
-const aliasImport = /(['"])#remixcn\/(ui|lib|components)\/([^'"\n]*)\1/g
+const aliasImport = /^#remixcn\/(ui|lib|components)\/(.*)$/
 
 function toImportPath(from: string, to: string) {
   let path = relative(dirname(from), to).split(sep).join('/')
@@ -84,20 +85,24 @@ export function placeFiles(items: Item[], options: PlaceOptions): FileContent[] 
   let files = placed.map(({ item, file, path }) => {
     if (!scriptFile.test(path)) return { path, content: file.content, item: item.name }
 
-    let content = file.content.replace(
-      aliasImport,
-      (specifier, quote: string, alias: keyof Directories, rest: string) => {
-        let target = installed.get(`@${alias}/${rest}`) ?? resolve(directories[alias], rest)
-        if (!isPlainPath(rest) || (!installed.has(`@${alias}/${rest}`) && !existsSync(target))) {
-          problems.push(
-            `${item.name}: ${file.path} imports #remixcn/${alias}/${rest}, which neither this install nor the app provides`,
-          )
-          return specifier
-        }
-        return `${quote}${toImportPath(path, target)}${quote}`
-      },
-    )
-    return { path, content, item: item.name }
+    let content = ''
+    let copied = 0
+    for (let literal of findImportLiterals(file.content, { jsx: allowsJsx(path) })) {
+      let match = aliasImport.exec(literal.specifier)
+      if (!match) continue
+      let [, alias, rest] = match as unknown as [string, keyof Directories, string]
+      let target = installed.get(`@${alias}/${rest}`) ?? resolve(directories[alias], rest)
+      if (!isPlainPath(rest) || (!installed.has(`@${alias}/${rest}`) && !existsSync(target))) {
+        problems.push(
+          `${item.name}: ${file.path} imports ${literal.specifier}, which neither this install nor the app provides`,
+        )
+        continue
+      }
+      let quote = file.content[literal.index]
+      content += `${file.content.slice(copied, literal.index)}${quote}${toImportPath(path, target)}${quote}`
+      copied = literal.end
+    }
+    return { path, content: content + file.content.slice(copied), item: item.name }
   })
 
   if (problems.length > 0)
