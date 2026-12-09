@@ -7,10 +7,12 @@ import type { TestContext } from 'remix/test'
 import { Toaster, toast } from './sonner.tsx'
 import type { ToasterProps } from './sonner.tsx'
 
+/** Fake timers with a clock that moves with them, in a window that has focus, which the runner's frame may not. */
 function useClock(t: TestContext) {
   let timers = t.useFakeTimers()
   let now = 0
   t.mock.method(performance, 'now', () => now)
+  t.mock.method(document, 'hasFocus', () => true)
   return {
     advance(ms: number) {
       now += ms
@@ -470,6 +472,49 @@ describe('Sonner in the browser', () => {
     await settle({ act })
     assert.deepEqual(titles(container).sort(), ['Exported', 'Saved'])
     assert.equal(container.querySelector('[role="alert"]')?.textContent, 'Exported')
+  })
+
+  it('moves focus to the newest toast with Alt+T and back, and leaves Alt+T to the page while its origin is disabled or a modal dialog keeps the toasts out of reach', async (t) => {
+    let { container, act } = mount(
+      t,
+      {},
+      <>
+        <button type="button">Send reminder</button>
+        <dialog>
+          <button type="button">Confirm payment</button>
+        </dialog>
+      </>,
+    )
+    await act(() => void toast('Invoice sent'))
+    let press = () => {
+      let event = new KeyboardEvent('keydown', {
+        key: 't',
+        code: 'KeyT',
+        altKey: true,
+        bubbles: true,
+        cancelable: true,
+      })
+      document.dispatchEvent(event)
+      return event
+    }
+    let origin = button(container, 'Send reminder')
+    origin.focus()
+    assert.equal(press().defaultPrevented, true)
+    assert.equal(document.activeElement, toasts(container)[0])
+    origin.disabled = true
+    assert.equal(press().defaultPrevented, false, 'a disabled origin leaves Alt+T alone')
+    assert.equal(document.activeElement, toasts(container)[0])
+    origin.disabled = false
+    assert.equal(press().defaultPrevented, true)
+    assert.equal(document.activeElement, origin)
+
+    let dialog = container.querySelector('dialog')!
+    dialog.showModal()
+    t.after(() => dialog.close())
+    let confirm = button(dialog, 'Confirm payment')
+    confirm.focus()
+    assert.equal(press().defaultPrevented, false)
+    assert.equal(document.activeElement, confirm)
   })
 
   it('keeps Toasters apart by id', async (t) => {

@@ -19,11 +19,16 @@ import {
 } from './toast.tsx'
 import type { ToastManager, ToastPosition, ToastProviderProps, ToastStore } from './toast.tsx'
 
-/** Fake timers with a clock that moves with them, so paused timers know how much time is left. */
-function useClock(t: TestContext) {
+/**
+ * Fake timers with a clock that moves with them, so paused timers know how
+ * much time is left. It also fakes whether the window has focus, which the
+ * runner's own frame may not have.
+ */
+function useClock(t: TestContext, { windowFocused = true } = {}) {
   let timers = t.useFakeTimers()
   let now = 0
   t.mock.method(performance, 'now', () => now)
+  t.mock.method(document, 'hasFocus', () => windowFocused)
   return {
     advance(ms: number) {
       now += ms
@@ -367,6 +372,78 @@ describe('Toast in the browser', () => {
     assert.deepEqual(toasts(container), [])
   })
 
+  it('waits while it mounts in a window in the background, and runs only the time left once the last pause ends', async (t) => {
+    let clock = useClock(t, { windowFocused: false })
+    let hidden = false
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => hidden })
+    t.after(() => delete (document as { hidden?: boolean }).hidden)
+    let { container, act, manager } = mount(t, { timeout: 1000 })
+    await act(() => manager.add({ title: 'Invoice sent' }))
+    await act(() => clock.advance(5000))
+    await settle({ act })
+    assert.deepEqual(titles(container), ['Invoice sent'])
+
+    await act(() => pointer(toasts(container)[0], 'pointerenter'))
+    hidden = true
+    await act(() => document.dispatchEvent(new Event('visibilitychange')))
+    await act(() => window.dispatchEvent(new FocusEvent('focus')))
+    await act(() => clock.advance(5000))
+    hidden = false
+    await act(() => document.dispatchEvent(new Event('visibilitychange')))
+    await act(() => clock.advance(5000))
+    await settle({ act })
+    assert.deepEqual(titles(container), ['Invoice sent'], 'the pointer still holds it')
+
+    await act(() => pointer(toasts(container)[0], 'pointerleave'))
+    await act(() => clock.advance(600))
+    await act(() => window.dispatchEvent(new FocusEvent('blur')))
+    await act(() => clock.advance(5000))
+    await act(() => window.dispatchEvent(new FocusEvent('focus')))
+    await act(() => clock.advance(399))
+    await settle({ act })
+    assert.deepEqual(titles(container), ['Invoice sent'])
+    await act(() => clock.advance(1))
+    await settle({ act })
+    assert.deepEqual(toasts(container), [])
+  })
+
+  it('lifts its pauses and stops listening once it goes away, while its provider stays', async (t) => {
+    let clock = useClock(t, { windowFocused: false })
+    let manager = createToastManager()
+    let closed: string[] = []
+    function Page(handle: Handle<{ viewport: boolean }>) {
+      return () => (
+        <ToastProvider toastManager={manager} timeout={1000}>
+          {handle.props.viewport ? (
+            <ToastViewport>
+              <ToastList />
+            </ToastViewport>
+          ) : null}
+        </ToastProvider>
+      )
+    }
+    let result = render(<Page viewport />)
+    t.after(result.cleanup)
+    let { container, act, root } = result
+    await act(() => manager.add({ title: 'Invoice sent', onClose: () => void closed.push('invoice') }))
+    await act(() => pointer(toasts(container)[0], 'pointerenter'))
+    await act(() => clock.advance(5000))
+    assert.equal(closed.length, 0)
+
+    root.render(<Page viewport={false} />)
+    await act(() => root.flush())
+    await act(() => clock.advance(1000))
+    assert.deepEqual(closed, ['invoice'])
+
+    await act(() => manager.add({ title: 'Ticket opened', onClose: () => void closed.push('ticket') }))
+    await act(() => window.dispatchEvent(new FocusEvent('blur')))
+    let hotkey = new KeyboardEvent('keydown', { key: 'F6', code: 'F6', bubbles: true, cancelable: true })
+    await act(() => document.dispatchEvent(hotkey))
+    await act(() => clock.advance(1000))
+    assert.deepEqual(closed, ['invoice', 'ticket'])
+    assert.equal(hotkey.defaultPrevented, false)
+  })
+
   it('keeps a persistent toast until it is closed', async (t) => {
     let clock = useClock(t)
     let { container, act, manager } = mount(t, { timeout: 1000 })
@@ -511,6 +588,29 @@ describe('Toast in the browser', () => {
     assert.equal(document.activeElement, origin)
   })
 
+  it('leaves the hotkey to the page and keeps focus on the toast while the place it came from cannot take focus', async (t) => {
+    let { container, act, manager } = mount(t, { children: <button type="button">Send reminder</button> })
+    await act(() => manager.add({ title: 'Invoice sent' }))
+    let origin = button(container, 'Send reminder')
+    origin.focus()
+    let press = () => {
+      let event = new KeyboardEvent('keydown', { key: 'F6', code: 'F6', bubbles: true, cancelable: true })
+      document.dispatchEvent(event)
+      return event
+    }
+    await act(press)
+    let [toast] = toasts(container)
+    assert.equal(document.activeElement, toast)
+
+    origin.disabled = true
+    assert.equal(press().defaultPrevented, false)
+    assert.equal(document.activeElement, toast)
+
+    origin.disabled = false
+    assert.equal(press().defaultPrevented, true)
+    assert.equal(document.activeElement, origin)
+  })
+
   it('leaves the hotkey alone when there is no toast to focus, and stops listening once removed', async (t) => {
     let { act, cleanup } = mount(t)
     let event = new KeyboardEvent('keydown', { key: 'F6', code: 'F6', bubbles: true, cancelable: true })
@@ -522,6 +622,67 @@ describe('Toast in the browser', () => {
     let afterwards = new KeyboardEvent('keydown', { key: 'F6', code: 'F6', bubbles: true, cancelable: true })
     document.dispatchEvent(afterwards)
     assert.equal(afterwards.defaultPrevented, false)
+  })
+
+  it('hands focus past a toast that cannot take it, and to the page when the place it came from cannot take it', async (t) => {
+    let { container, act, manager } = mount(t, { children: <button type="button">Send reminder</button> })
+    await act(() => {
+      manager.add({ title: 'Oldest' })
+      manager.add({ title: 'Middle' })
+      manager.add({ title: 'Newest' })
+    })
+    let origin = button(container, 'Send reminder')
+    origin.focus()
+    let [newest, middle, oldest] = toasts(container)
+    await act(() =>
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'F6', code: 'F6', bubbles: true, cancelable: true })),
+    )
+    assert.equal(document.activeElement, newest)
+
+    middle.hidden = true
+    await act(() =>
+      newest.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })),
+    )
+    await settle({ act })
+    assert.equal(document.activeElement, oldest)
+
+    origin.disabled = true
+    await act(() =>
+      oldest.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })),
+    )
+    await settle({ act })
+    assert.equal(document.activeElement, document.body)
+    assert.deepEqual(titles(container), ['Middle'])
+  })
+
+  it('leaves the hotkey to the page while a modal dialog keeps the toasts out of reach, as the platform does', async (t) => {
+    let { container, act, manager } = mount(t, {
+      children: (
+        <dialog>
+          <button type="button">Confirm payment</button>
+        </dialog>
+      ),
+    })
+    await act(() => manager.add({ title: 'Invoice sent' }))
+    let dialog = container.querySelector('dialog')!
+    dialog.showModal()
+    t.after(() => dialog.close())
+    let confirm = button(dialog, 'Confirm payment')
+    confirm.focus()
+    let press = () => {
+      let event = new KeyboardEvent('keydown', { key: 'F6', code: 'F6', bubbles: true, cancelable: true })
+      document.dispatchEvent(event)
+      return event
+    }
+
+    let blocked = press()
+    assert.equal(blocked.defaultPrevented, false)
+    assert.equal(document.activeElement, confirm)
+
+    dialog.close()
+    let open = press()
+    assert.equal(open.defaultPrevented, true)
+    assert.equal(document.activeElement, toasts(container)[0])
   })
 
   it('renders custom parts from the same toast object', async (t) => {

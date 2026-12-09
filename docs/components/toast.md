@@ -113,7 +113,7 @@ function OpenCount(handle: Handle) {
 
 The fixed `<section>` the toasts show in, a region named `Notifications (F6)`. It takes `position`, `label`, `hotkey` and `expanded` as the Toaster does, and every prop of a native `<section>`, including your `mix`. It renders its children again whenever the toasts change, so put your list inside it. Beside it, it renders the two hidden live regions that announce the toasts. A toast without a title or description isn't announced until an update gives it text.
 
-It pauses the timers while a pointer is over the stack, keyboard focus is in it, a pointer presses a toast, the page is hidden, or the window is in the background, and resumes them with the time that was left. Hover and keyboard focus also expand the stack. On a touch screen, a tap expands it until a tap lands outside. It marks itself `data-expanded` and `data-position`, and sets `--toast-frontmost-height`.
+It pauses the timers while a pointer is over the stack, keyboard focus is in it, a pointer presses a toast, the page is hidden, or the window is in the background, and resumes them with the time that was left once the last of those ends. It reads whether its own document is hidden and has focus when it mounts, so a viewport that mounts in a window in the background waits from the start, as Remix UI's toast does. Each reason ends on its own: the window coming back doesn't end a hover. A viewport that goes away while its provider stays ends the pauses it started and stops listening. Hover and keyboard focus also expand the stack. On a touch screen, a tap expands it until a tap lands outside. It marks itself `data-expanded` and `data-position`, and sets `--toast-frontmost-height`.
 
 ### `Toast`
 
@@ -189,9 +189,9 @@ It renders `data-type`, `data-priority`, `data-front`, `data-expanded`, `data-li
 Automated, in Chromium, Firefox and WebKit (`bun run test`, `test:browser`, `test:e2e`):
 
 - Each toast is announced once: a status for low priority, an alert for high. Hovering, new data, other toasts and other renders don't repeat it; a new title or description does.
-- The region is named with its hotkey. F6 moves focus to the newest toast and back, Escape closes a focused toast, and focus then moves to the next toast or back to where it was.
+- The region is named with its hotkey. F6 moves focus to the newest toast and back, Escape closes a focused toast, and focus then moves to the next toast or back to where it was. A toast or a place that can't take focus, such as a hidden toast or a disabled button, is skipped, and focus goes back to the page when nothing else can take it. F6 stays the page's when no toast can take focus, such as while a modal dialog is open, and when the place focus came from can't take it back, such as a button that is now disabled: focus then stays on the toast.
 - Action and close buttons have names, run on Enter and click, and an action never runs on hover, focus or timeout. An action that throws is reported, and the toast and its timer go on.
-- Timers pause while a pointer is over the stack or presses a toast, while keyboard focus is in it, while the page is hidden and while the window is in the background. Persistent and loading toasts stay.
+- Timers pause while a pointer is over the stack or presses a toast, while keyboard focus is in it, while the page is hidden and while the window is in the background, also when the window was already in the background as the viewport mounted. They go on with the time that was left once the last reason ends. Persistent and loading toasts stay.
 - Past the limit, older toasts are hidden and inert until newer ones close.
 - Updates to closing toasts, promises that settle after a toast closed, a toast re-added while it closes, and an unmounted provider change nothing else and leave no timer.
 - No WCAG 2.2 A or AA violations from axe-core with several toasts open, in both themes. The description is 4.5:1 or more on the toast in both themes.
