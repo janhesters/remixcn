@@ -257,10 +257,21 @@ describe('CI', () => {
     assert.equal(gate(passed, { event: 'push', ref: 'refs/heads/main' }).status, 0)
   })
 
-  it("cancels a pull request's older runs, and never one of main's", () => {
+  it("cancels a pull request's run for an older head or base, and never one of main's", () => {
     assert.match(
       ci,
-      /^concurrency:\n {2}group: \$\{\{ github\.event_name == 'pull_request' && format\('ci-pr-\{0\}', github\.event\.pull_request\.number\) \|\| format\('ci-\{0\}-\{1\}', github\.event_name, github\.run_id\) \}\}\n {2}cancel-in-progress: \$\{\{ github\.event_name == 'pull_request' \}\}$/m,
+      /^concurrency:\n {2}group: \$\{\{ github\.event_name == 'pull_request' && format\('ci-pr-\{0\}', github\.event\.pull_request\.number\) \|\| format\('ci-\{0\}-\{1\}', github\.event_name, github\.run_id\) \}\}\n {2}cancel-in-progress: \$\{\{ github\.event_name == 'pull_request' && \(github\.event\.action != 'edited' \|\| github\.event\.changes\.base\.ref\.from != null\) \}\}$/m,
+    )
+  })
+
+  it('runs every job again when a pull request moves to another base, such as a stacked one moved to main (#1039)', () => {
+    let pullRequest = ci.match(/^ {2}pull_request:\n((?: {4}.+\n)*)/m)
+
+    assert.equal(pullRequest?.[1], '    types: [opened, synchronize, reopened, edited]\n')
+    assert.doesNotMatch(
+      ci,
+      /^ +if: .*github\.event\.(?:action|changes)/m,
+      'an edit skips no job, so CI never reports skipped',
     )
   })
 

@@ -797,7 +797,8 @@ const jobScopes = ['actions: read', 'contents: read']
 
 /**
  * Checks a GitHub Actions workflow against the CI contract: it runs for pull
- * requests, main, a manual run and the nightly's call, only reads the
+ * requests, also when one moves to another base, main, a manual run and the
+ * nightly's call, only reads the
  * repository, and a job at most its Actions runs too, pins each action to a
  * commit and its container to the Playwright image of the locked version,
  * runs on free hosted runners without secrets within 15 minutes a job,
@@ -811,6 +812,11 @@ export function checkWorkflow(workflow: string, { image }: { image: string }): s
     if (!['pull_request', 'push', 'workflow_dispatch', 'workflow_call'].includes(trigger)) {
       problems.push(`trigger "${trigger}": CI runs only for pull requests, pushes, a manual run and the nightly's call`)
     }
+  }
+  if (!/^ {2}pull_request:\n {4}types: \[opened, synchronize, reopened, edited\]$/m.test(workflow)) {
+    problems.push(
+      'pull_request must run for "opened", "synchronize", "reopened" and "edited", so a pull request moved to main runs again (#1039)',
+    )
   }
   if (!/^ {2}push:\n {4}branches: \[main\]$/m.test(workflow))
     problems.push('push must run for main only, as "branches: [main]"')
