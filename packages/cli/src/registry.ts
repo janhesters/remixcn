@@ -355,11 +355,31 @@ function checkCatalogBlock(item: RegistryItem, block: CatalogBlock | undefined):
   return problems
 }
 
-function checkItem(item: RegistryItem, source: RegistrySource, owners: Map<string, string>): string[] {
+/** What every item's check looks up, built once per registry. */
+interface Lookups {
+  names: Set<string>
+  catalog: Map<string, CatalogItem>
+  blocks: Map<string, CatalogBlock>
+  /** The item that first lists each source path. */
+  owners: Map<string, string>
+}
+
+function lookupsOf(source: RegistrySource): Lookups {
+  let owners = new Map<string, string>()
+  for (let item of source.registry.items) {
+    for (let file of item.files ?? []) if (!owners.has(file.path)) owners.set(file.path, item.name)
+  }
+  return {
+    names: new Set(source.registry.items.map((entry) => entry.name)),
+    catalog: new Map(catalogItems(source.catalog).map((entry) => [entry.name, entry])),
+    blocks: new Map((source.catalog.blocks?.items ?? []).map((block) => [block.name, block])),
+    owners,
+  }
+}
+
+function checkItem(item: RegistryItem, source: RegistrySource, lookups: Lookups): string[] {
   let problems: string[] = []
-  let names = new Set(source.registry.items.map((entry) => entry.name))
-  let catalog = new Map(catalogItems(source.catalog).map((entry) => [entry.name, entry]))
-  let blocks = new Map((source.catalog.blocks?.items ?? []).map((block) => [block.name, block]))
+  let { names, catalog, blocks, owners } = lookups
 
   if (!itemName.test(item.name)) problems.push(`${item.name}: item names are lowercase words joined by hyphens`)
   if (item.name === 'registry') problems.push('registry: the index is registry.json, so no item may take this name')
@@ -444,16 +464,12 @@ export function checkRegistry(source: RegistrySource): string[] {
   if (registry.homepage !== catalog.homepage) problems.push(`registry homepage must be ${catalog.homepage}`)
   if (registry.include !== undefined) problems.push('registry must list its items itself, without include')
 
-  let owners = new Map<string, string>()
-  for (let item of registry.items) {
-    for (let file of item.files ?? []) if (!owners.has(file.path)) owners.set(file.path, item.name)
-  }
-
+  let lookups = lookupsOf(source)
   let seen = new Set<string>()
   for (let item of registry.items) {
     if (seen.has(item.name)) problems.push(`${item.name}: listed more than once`)
     seen.add(item.name)
-    problems.push(...checkItem(item, source, owners))
+    problems.push(...checkItem(item, source, lookups))
   }
 
   let installers = new Map<string, string[]>()

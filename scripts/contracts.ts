@@ -5,7 +5,13 @@ import { homepage } from '../packages/cli/src/homepage.ts'
 
 export { checkSourceHeader } from '../packages/cli/src/header.ts'
 
-export { checkImport, findCssImports, findFontFaces, findTailwindDirectives } from '../packages/cli/src/source.ts'
+export {
+  checkImport,
+  findCssImports,
+  findCssUrls,
+  findFontFaces,
+  findTailwindDirectives,
+} from '../packages/cli/src/source.ts'
 
 export const seoPhrase = 'shadcn components for Remix V3'
 export { homepage }

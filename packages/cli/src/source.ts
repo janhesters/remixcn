@@ -44,6 +44,89 @@ function findCssAtRules(css: string): Array<{ name: string; prelude: string }> {
   return rules
 }
 
+const cssNameChar = /[\w\-\u0080-￿]/
+const cssSpace = /[ \t\n\r\f]/
+
+/**
+ * Lists the URLs of a stylesheet's url() tokens, as a browser reads them: in
+ * any case, with escapes in the name and the URL decoded, quoted or not.
+ * Comments and strings don't count.
+ */
+export function findCssUrls(css: string): string[] {
+  let urls: string[] = []
+  let index = 0
+
+  function readEscape() {
+    let hex = /^[0-9a-fA-F]{1,6}/.exec(css.slice(index + 1, index + 7))?.[0]
+    if (hex === undefined) {
+      index += 2
+      return css[index - 1] ?? ''
+    }
+    index += hex.length + 1
+    if (cssSpace.test(css[index] ?? '')) index++
+    let code = parseInt(hex, 16)
+    return code === 0 || code > 0x10ffff || (code >= 0xd800 && code <= 0xdfff) ? '�' : String.fromCodePoint(code)
+  }
+
+  function readName() {
+    let name = ''
+    while (index < css.length) {
+      if (css[index] === '\\' && css[index + 1] !== '\n') name += readEscape()
+      else if (cssNameChar.test(css[index])) name += css[index++]
+      else break
+    }
+    return name
+  }
+
+  function readString() {
+    let quote = css[index++]
+    let value = ''
+    while (index < css.length && css[index] !== quote && css[index] !== '\n') {
+      if (css[index] === '\\') {
+        if (css[index + 1] === '\n') index += 2
+        else value += readEscape()
+      } else value += css[index++]
+    }
+    index++
+    return value
+  }
+
+  function readUrl() {
+    while (cssSpace.test(css[index] ?? '')) index++
+    let value = ''
+    if (css[index] === '"' || css[index] === "'") value = readString()
+    else {
+      while (index < css.length && css[index] !== ')' && !cssSpace.test(css[index])) {
+        value += css[index] === '\\' ? readEscape() : css[index++]
+      }
+    }
+    while (index < css.length && css[index] !== ')') index++
+    index++
+    return value
+  }
+
+  while (index < css.length) {
+    let char = css[index]
+
+    if (css.startsWith('/*', index)) {
+      let end = css.indexOf('*/', index + 2)
+      index = end === -1 ? css.length : end + 2
+    } else if (char === '"' || char === "'") readString()
+    else if (char === '@' || char === '#') {
+      index++
+      readName()
+    } else if (cssNameChar.test(char) || (char === '\\' && css[index + 1] !== '\n')) {
+      let name = readName()
+      if (name.toLowerCase() === 'url' && css[index] === '(') {
+        index++
+        urls.push(readUrl())
+      }
+    } else index++
+  }
+
+  return urls
+}
+
 export function findCssImports(css: string): string[] {
   return findCssAtRules(css)
     .filter((rule) => rule.name === 'import')
@@ -377,22 +460,45 @@ export function allowsJsx(path: string): boolean {
  * read imports through tsc instead.
  */
 export function findScriptImports(source: string, options: { jsx?: boolean } = {}): string[] {
-  let { code, strings, references } = scanSource(source, options.jsx ?? true)
-
-  let found = importPatterns.flatMap(({ pattern, call }) =>
-    [...code.matchAll(pattern)].flatMap((match) => {
-      let position = match.index + match[0].length
-      let literal = strings.get(position)
-      if (!literal || (call && !/^\s*[,)]/.test(code.slice(literal.end)))) return []
-      return [{ index: position, specifier: literal.value }]
-    }),
-  )
+  let scan = scanSource(source, options.jsx ?? true)
 
   return [
     ...new Set(
-      [...references, ...found].sort((left, right) => left.index - right.index).map((entry) => entry.specifier),
+      [...scan.references, ...importLiterals(scan)]
+        .sort((left, right) => left.index - right.index)
+        .map((entry) => entry.specifier),
     ),
   ]
+}
+
+/** A module specifier's string literal in source: its value, and where its quotes start and end. */
+export interface ImportLiteral {
+  specifier: string
+  index: number
+  end: number
+}
+
+function importLiterals({ code, strings }: Scan): ImportLiteral[] {
+  return importPatterns
+    .flatMap(({ pattern, call }) =>
+      [...code.matchAll(pattern)].flatMap((match) => {
+        let position = match.index + match[0].length
+        let literal = strings.get(position)
+        if (!literal || (call && !/^\s*[,)]/.test(code.slice(literal.end)))) return []
+        return [{ specifier: literal.value, index: position, end: literal.end }]
+      }),
+    )
+    .sort((left, right) => left.index - right.index)
+}
+
+/**
+ * Lists every string literal that names an imported module, as
+ * findScriptImports reads them, so a caller can rewrite the specifiers and
+ * leave comments, strings and text as they are. Type reference directives
+ * aren't string literals, so they aren't listed.
+ */
+export function findImportLiterals(source: string, options: { jsx?: boolean } = {}): ImportLiteral[] {
+  return importLiterals(scanSource(source, options.jsx ?? true))
 }
 
 export function tailwindDirectiveProblem(directive: string): string {

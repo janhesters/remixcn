@@ -17,6 +17,7 @@ import {
   checkRegistryFiles,
   checkSourceHeader,
   findCssImports,
+  findCssUrls,
   findFontFaces,
   findTailwindDirectives,
 } from './contracts.ts'
@@ -34,8 +35,8 @@ const createStylesheet = 'apps/docs/app/public/create-assets.css'
 function checkCreateFaces(css: string): string[] {
   let mapped = new Set(presetFontFaces.map((face) => face.file))
   let problems: string[] = []
-  for (let [, url] of css.matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/g)) {
-    let file = posix.normalize(posix.join(posix.dirname(createStylesheet), url!))
+  for (let url of findCssUrls(css)) {
+    let file = posix.normalize(posix.join(posix.dirname(createStylesheet), url))
     if (!mapped.has(file)) problems.push(`${url} isn't a preset font file packages/cli/src/preset-fonts.ts maps`)
     else if (!existsSync(join(root, file))) problems.push(`${url} names a preset font file that doesn't exist`)
   }
@@ -109,7 +110,14 @@ let problems = [
   ...checkCatalog(catalog).map((problem) => `registry/catalog.json: ${problem}`),
   ...checkCatalogBlocks(catalog).map((problem) => `registry/catalog.json: ${problem}`),
   ...checkCatalogCharts(catalog).map((problem) => `registry/catalog.json: ${problem}`),
-  ...(shipped ? checkInventory(catalog, shipped) : []).map((problem) => `registry/catalog.json: ${problem}`),
+  ...(shipped
+    ? checkInventory(catalog, shipped)
+    : catalog.handover
+      ? [
+          "handover names owners for entries registry.json lacks, but registry.json is missing, so they can't be checked",
+        ]
+      : []
+  ).map((problem) => `registry/catalog.json: ${problem}`),
   ...(shipped ? checkBlockInventory(catalog, shipped) : []).map((problem) => `registry/catalog.json: ${problem}`),
   ...checkRegistryFiles(catalog, registryFiles),
   ...registryFiles.flatMap(checkHeader),

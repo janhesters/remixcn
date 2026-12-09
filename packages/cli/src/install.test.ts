@@ -192,6 +192,43 @@ describe('placeFiles', () => {
     ])
   })
 
+  it('rewrites only import specifiers and leaves an alias a comment quotes as text', () => {
+    let root = app()
+    let aiMessage = item('ai-message', [
+      [
+        'registry/examples/ai-message.tsx',
+        'registry:component',
+        '@components/ai-message.tsx',
+        'export const AiMessage = 1\n',
+      ],
+    ])
+    let chat = item('chat', [
+      [
+        'registry/examples/chat.tsx',
+        'registry:component',
+        '@components/chat.tsx',
+        "// Compose it with '#remixcn/components/ai-message.tsx'.\nimport { AiMessage, RetryIcon } from '#remixcn/components/ai-message.tsx'\nexport const label = \"#remixcn/lib/cx.ts\"\n",
+      ],
+    ])
+    let note = item('note', [
+      [
+        'registry/examples/note.tsx',
+        'registry:component',
+        '@components/note.tsx',
+        "/* Chat imports '#remixcn/components/ai-message.tsx'. */\nexport const Note = 1\n",
+      ],
+    ])
+
+    let files = placeFiles([aiMessage, chat], { root, directories: directoriesOf(root) })
+    assert.equal(
+      files[1].content,
+      "// Compose it with '#remixcn/components/ai-message.tsx'.\nimport { AiMessage, RetryIcon } from './ai-message.tsx'\nexport const label = \"#remixcn/lib/cx.ts\"\n",
+    )
+
+    files = placeFiles([note], { root, directories: directoriesOf(root) })
+    assert.equal(files[0].content, "/* Chat imports '#remixcn/components/ai-message.tsx'. */\nexport const Note = 1\n")
+  })
+
   it('refuses source that breaks the import and CSS rules, as the registry build does', () => {
     let root = app()
     let broken = item('broken', [

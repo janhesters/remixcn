@@ -1,0 +1,9 @@
+/* A face for Inter, the preset font. An old draft loaded url(./draft-sans.woff2). */
+@font-face {
+  font-family: "Inter Variable";
+  src: url("../../../../registry/presets/fonts/inter/inter-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+.note::after {
+  content: "url(./not-a-font.woff2)";
+}
