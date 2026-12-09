@@ -26,7 +26,6 @@ import { canvasPreviewMetadata, docsPageMetadata, notFoundMetadata, structuredDa
 import type { PageMetadata } from './metadata.ts'
 import type { DocsPage } from './page.ts'
 import { crumbsFor, navigation, neighborsFor, searchEntries } from './pages.ts'
-import type { Neighbors } from './pages.ts'
 import { DocsChrome } from './public/chrome.tsx'
 import type { DocsChromeProps } from './public/chrome.tsx'
 import { CopyPage } from './public/copy-page.tsx'
@@ -40,7 +39,7 @@ import { themeColors, themeColorScript } from './public/theme-color.ts'
 import { shareImageSize } from './share-image.ts'
 import { basePath, canonicalUrl, homepage, href, markdownHref, repository, searchIndexUrl, siteName } from './site.ts'
 import { A, FooterPager, PageHeader, TitlePager } from './ui.tsx'
-import type { SectionInfo } from './ui.tsx'
+import type { NeighborProps, SectionInfo } from './ui.tsx'
 
 export interface ScriptEntry {
   href: string
@@ -202,7 +201,7 @@ interface LayoutProps {
   crumbs: ReturnType<typeof crumbsFor>
   sections: SectionInfo[]
   /** The pages before and after this one in the sidebar, linked beside the title and below the article. */
-  neighbors?: Neighbors
+  neighbors?: NeighborProps
   /** The article's Markdown file and public URL, for the Copy Page control beside the title. */
   copy?: CopyPageProps
   /** Leaves the heading, the summary and the table of contents to the page's content. */

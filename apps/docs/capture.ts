@@ -271,14 +271,19 @@ async function scrollToEnd(page: Page) {
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
 }
 
-/** Moves keyboard focus to the first control in the page's content, past the title's links, as Tab after the skip link does. */
+/**
+ * Moves keyboard focus to the first control in the page's content, past the title's links, as Tab after the skip
+ * link does, and fails when ten presses never reach one, so the shot never shows another control's ring.
+ */
 async function focusContent(page: Page) {
+  let focused = page.locator('[data-docs-content] :focus')
   await page.locator('#main-content').focus()
-  for (let press = 0; press < 10; press++) {
-    await page.keyboard.press('Tab')
-    if (await page.locator('[data-docs-content] :focus').count()) break
+  for (let press = 0; press < 10 && (await focused.count()) === 0; press++) await page.keyboard.press('Tab')
+  if ((await focused.count()) === 0) {
+    let current = await page.evaluate(() => document.activeElement?.outerHTML.slice(0, 120) ?? 'nothing')
+    throw new Error(`Tab never reached a control in the article on ${page.url()}; focus is on ${current}`)
   }
-  await page.locator(':focus').scrollIntoViewIfNeeded()
+  await focused.scrollIntoViewIfNeeded()
 }
 
 /** Opens the search with its button, or with Ctrl+K on a narrow screen, which hides the button, and types into it. */
@@ -817,19 +822,27 @@ const shots: Shot[] = [
   ),
   // The previous and next links in both themes: the top of a page in the
   // middle of the sequence, where it crosses from the sections to the
-  // components, and of the first and the last page, which show only one way,
-  // on a wide and a narrow screen, and the article's end with its named links
-  // on a wide screen. A narrow screen shows those only from 40rem, so only the
-  // middle page's end is captured there, without them.
+  // components, and of the last page, which shows only the way back, on a
+  // wide and a narrow screen, and the article's end with its named links on a
+  // wide screen, also of the first page, which shows only the way on. The
+  // first page's top is the introduction's shots above, at the same widths
+  // and themes. A narrow screen shows the named links only from 40rem, so
+  // only the middle page's end is captured there, without them.
   ...(['light', 'dark'] as const).flatMap((colorScheme) =>
-    [
-      ['pager-middle', href('docs/registry/')],
-      ['pager-first', href('docs/')],
-      ['pager-last', href('docs/licenses/')],
-    ].flatMap(([name, path]): Shot[] => [
-      { name: `${name}-title-desktop-${colorScheme}`, path: path!, width: desktop, colorScheme },
-      { name: `${name}-title-narrow-${colorScheme}`, path: path!, width: narrow, colorScheme },
-      { name: `${name}-end-desktop-${colorScheme}`, path: path!, width: desktop, colorScheme, prepare: scrollToEnd },
+    (
+      [
+        ['pager-middle', href('docs/registry/'), true],
+        ['pager-first', href('docs/'), false],
+        ['pager-last', href('docs/licenses/'), true],
+      ] as const
+    ).flatMap(([name, path, top]): Shot[] => [
+      ...(top
+        ? [
+            { name: `${name}-title-desktop-${colorScheme}`, path, width: desktop, colorScheme },
+            { name: `${name}-title-narrow-${colorScheme}`, path, width: narrow, colorScheme },
+          ]
+        : []),
+      { name: `${name}-end-desktop-${colorScheme}`, path, width: desktop, colorScheme, prepare: scrollToEnd },
     ]),
   ),
   {
