@@ -523,7 +523,9 @@ export const AppLayout = clientEntry(import.meta.url, function AppLayout(handle:
       </P>
       <P>
         On a wide screen the sidebar expands and collapses, off the screen or to icons whose labels show in tooltips.
-        Below 48rem the same parts open in a <A to="docs/components/sheet/">Sheet</A>. The parts run inside your client
+        Below 48rem the same parts open in a <A to="docs/components/sheet/">Sheet</A>, a modal dialog at the window's
+        edge whose backdrop covers the page. The window's width decides, not the box around the sidebar, so on a phone
+        the examples below open their sheet across this page, outside their preview. The parts run inside your client
         entry, which takes serializable props such as the current path. Read the state with{' '}
         <Code>getSidebarContext(handle)</Code>, in place of <Code>useSidebar()</Code>. This site's own navigation is a
         Sidebar.

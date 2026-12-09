@@ -199,6 +199,27 @@ describe('the component pages', () => {
     assert.deepEqual(problems, [])
   })
 
+  it("open a Sidebar example's narrow sheet as a modal across the window, outside its preview", async (t) => {
+    let { page, problems } = await open(t, href('docs/components/sidebar/'), { width: 390, height: 700 })
+    let docs = example(page, 'SidebarDocs')
+    let trigger = docs.locator('[data-slot="sidebar-trigger"]')
+    await trigger.click()
+    let sheet = docs.locator('[data-slot="sidebar"][data-mobile="true"]')
+    await sheet.waitFor()
+    assert.equal(await sheet.evaluate((element) => element.matches(':modal')), true, 'the sheet is modal')
+    let box = (await sheet.boundingBox())!
+    let canvas = (await docs.locator('[data-docs-canvas]').boundingBox())!
+    assert.equal(Math.round(box.x), 0, 'it starts at the window’s edge')
+    assert.equal(Math.round(box.y), 0, 'it starts at the window’s top')
+    assert.equal(Math.round(box.height), 700, 'it spans the window’s height')
+    assert.ok(box.height > canvas.height, 'it reaches past the preview')
+
+    await page.keyboard.press('Escape')
+    await sheet.waitFor({ state: 'hidden' })
+    assert.equal(await trigger.evaluate((element) => element === document.activeElement), true)
+    assert.deepEqual(problems, [])
+  })
+
   it('find a recipe by one of its helpers, and an MCP tool by its name', async (t) => {
     let { page } = await open(t, href('docs/'))
 
