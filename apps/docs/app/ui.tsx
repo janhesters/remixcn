@@ -30,7 +30,7 @@ import {
 import { ExampleGuard } from './public/example-guard.tsx'
 import { isPlain, languageOf, tokenize } from './public/highlight.ts'
 import type { Language } from './public/highlight.ts'
-import { MethodTabs } from './public/install-tabs.tsx'
+import { MethodTabs, methodIds } from './public/install-tabs.tsx'
 import { CopyShownCode, SourcePane, ToneText, toneLines, toneNodes, toneRule } from './public/source-pane.tsx'
 import { href } from './site.ts'
 import { readExample } from './source.ts'
@@ -332,12 +332,16 @@ export interface MethodPanel {
  * Ways to install, as tabs: Command first. The panels are the page's own
  * content, so the source panes and command blocks in them hydrate on their
  * own, and without scripting each shows in turn under its heading. Each
- * heading has the panel's id, so the search index finds the panel's text
- * under it, and a link to it selects its tab.
+ * heading has the id a link names, such as `manual`, so the search index
+ * finds the panel's text under it, and a link to it selects its tab. Each
+ * panel has an id of its own, which its tab names in aria-controls, and is
+ * a tab stop, since it opens with text before its first control, so Tab from
+ * the tabs reaches that text, as the ARIA tabs pattern advises.
  */
 export function InstallMethods(handle: Handle<{ id: string; label: string; methods: MethodPanel[] }>) {
   return () => {
     let { id, label, methods } = handle.props
+    let ids = methodIds(id)
     return (
       <div data-docs-install="" mix={methodsRule(methods.map((method) => method.value))}>
         <MethodTabs
@@ -348,8 +352,10 @@ export function InstallMethods(handle: Handle<{ id: string; label: string; metho
         {methods.map((method) => (
           <section
             key={method.value}
+            id={ids.panel(method.value)}
             role="tabpanel"
-            aria-labelledby={`${id}-tab-${encodeURIComponent(method.value)}`}
+            aria-labelledby={ids.tab(method.value)}
+            tabindex={0}
             data-docs-install-panel={method.value}
           >
             <h3 id={method.panel} mix={methodHeading}>
@@ -938,12 +944,15 @@ export function SourceDisclosure(handle: Handle<SourceDisclosureProps>) {
 const fileStyles = {
   file: css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(2), minWidth: 0 }),
   path: css({ margin: 0, ...text('sm'), fontWeight: 500, overflowWrap: 'anywhere' }),
+  shared: css({ margin: 0, ...text('sm'), color: 'var(--muted-foreground)', overflowWrap: 'anywhere' }),
 }
 
 /**
  * A file to copy by hand: the path it goes to, and its source behind View Code.
- * A file another item ships names that item and the Markdown file that holds
- * its files to copy, which the page's Markdown twin links instead of repeating it.
+ * A file another item ships says so under its path: it goes to the same path
+ * for every component that uses it, so a reader copies it once. It also names
+ * the Markdown file that holds that item's files to copy, which the page's
+ * Markdown twin links instead of repeating it.
  */
 export function FileSource(handle: Handle<{ path: string; code: string; shared?: { item: string; href: string } }>) {
   return () => {
@@ -958,6 +967,12 @@ export function FileSource(handle: Handle<{ path: string; code: string; shared?:
         <p mix={fileStyles.path}>
           <Code>{path}</Code>
         </p>
+        {shared ? (
+          <p data-docs-file-shared="" mix={fileStyles.shared}>
+            Shared: part of <Code>{`@remixcn/${shared.item}`}</Code>, which other components use too. It goes to the
+            same path for each of them, so copy it once.
+          </p>
+        ) : null}
         <SourceDisclosure title={path} code={code} label={`the source of ${path}`} language={languageOf(path)} />
       </div>
     )

@@ -55,7 +55,8 @@ function ManualSetup() {
       <List ordered>
         <li>
           Open the component's page, choose Manual under its Installation, and copy each file it shows to the path above
-          its code. It shows every file the component imports, the theme and the license texts too.
+          its code. It shows every file the component imports. Files marked Shared, such as the theme and the license
+          texts above, come from another item and go to the same path for every component, so skip the ones you have.
         </li>
         <li>
           The files import each other by relative paths already. In <Code>{relativeImportExample.file}</Code>, the

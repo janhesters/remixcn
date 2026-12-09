@@ -552,8 +552,9 @@ function Installation(
               <>
                 <P>
                   Copy each file to the path above it, in a Remix 3 app. Your app needs nothing else: the files import
-                  only <Code>remix/component</Code> and each other, by relative paths. Skip a file you copied for
-                  another component already: it's the same file.
+                  only <Code>remix/component</Code> and each other, by relative paths. A file marked Shared, such as the
+                  theme and the license texts, goes to the same path for every component that uses it: skip it if you
+                  copied it already.
                 </P>
                 {sources.map((file) => (
                   <FileSource
