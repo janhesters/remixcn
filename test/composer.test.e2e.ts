@@ -238,6 +238,23 @@ describe('Context, Model Selector and Prompt Input examples', () => {
     assert.ok(await isFocused(field))
   })
 
+  it('move focus to the cleared field when Enter or Space on Send sends the message', async (t) => {
+    let { page } = await open(t)
+    let prompt = example(page, 'prompt-input-example')
+    let field = prompt.getByRole('textbox', { name: 'Message' })
+    let send = prompt.getByRole('button', { name: 'Send' })
+
+    for (let [index, key] of ['Enter', 'Space'].entries()) {
+      await field.fill(`Message ${index + 1}`)
+      await send.focus()
+      await page.keyboard.press(key)
+      await prompt.locator('li').nth(index).waitFor()
+      assert.equal(await field.inputValue(), '')
+      assert.ok(await send.isDisabled())
+      assert.ok(await isFocused(field), `${key} leaves focus in the composer`)
+    }
+  })
+
   it('attach files from the file picker, remove them with the keyboard, and send the rest', async (t) => {
     let { page } = await open(t)
     let prompt = example(page, 'prompt-input-example')

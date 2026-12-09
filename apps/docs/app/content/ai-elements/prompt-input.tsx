@@ -36,6 +36,7 @@ import { PromptInput } from '#remixcn/components/prompt-input.tsx'
     ['Shift+Enter', 'Adds a new line.'],
     ['Tab', 'Reaches the field, the attach button, each file’s remove button, your controls and Send.'],
     ['Enter, Space on a remove button', 'Removes the file and moves focus to the next one, or to the attach button.'],
+    ['Enter, Space on Send', 'Sends and moves focus to the cleared field.'],
   ],
   accessibility: () => (
     <List>
@@ -51,7 +52,8 @@ import { PromptInput } from '#remixcn/components/prompt-input.tsx'
       It's a native form. With an <Code>action</Code>, the browser posts the text, the files and your controls' hidden
       inputs as multipart form data, without <Code>onSubmit</Code> or before the script runs. With <Code>onSubmit</Code>
       , you get <Code>{'{ text, files, formData }'}</Code>; return <Code>false</Code> to keep the text and files, such
-      as when the send failed.
+      as when the send failed. Give it one or both: with neither, a hydrated form posts to the page's own URL, as any
+      form without an <Code>action</Code> does.
     </P>
   ),
   withoutJavaScript: () => (

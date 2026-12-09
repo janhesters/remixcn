@@ -162,7 +162,7 @@ const toolsStyles = css({
   minWidth: 'min(100%, 8rem)',
 })
 const chipsStyles = css({ gap: space(2) })
-// A fixed width keeps a short name's remove button beside it, and lines the chips up.
+// A fixed width lines the chips up.
 const chipStyles = css({ width: 'min(100%, 14rem)' })
 
 /**
@@ -213,12 +213,17 @@ export function PromptInput(handle: Handle<PromptInputProps>) {
     if (changed) announcement = labels().attached(picked.length)
   }
 
-  function clear() {
+  async function clear(sentFrom: Element | null) {
     if (textarea) textarea.value = ''
     if (fileInput) fileInput.value = ''
     setFiles([])
     canSend = false
-    void handle.update()
+    await handle.update()
+    // The empty field turns Send off, which drops focus onto the page. Only then does the field take it, so focus
+    // your onSubmit moved, also once its own update rendered, stays where it went.
+    let lost =
+      document.activeElement === sentFrom || document.activeElement === document.body || !document.activeElement
+    if (sentFrom instanceof HTMLButtonElement && sentFrom.disabled && lost) textarea?.focus()
   }
 
   async function remove(id: number) {
@@ -278,7 +283,8 @@ export function PromptInput(handle: Handle<PromptInputProps>) {
             event.preventDefault()
             let formData = new FormData(event.currentTarget, event.submitter)
             let message = { text, files: picked.map((entry) => entry.file), formData }
-            if (onSubmit(message, event) !== false) clear()
+            let sentFrom = document.activeElement
+            if (onSubmit(message, event) !== false) void clear(sentFrom)
           }),
           on('reset', () => {
             // The form's controls reset after this listener runs.
