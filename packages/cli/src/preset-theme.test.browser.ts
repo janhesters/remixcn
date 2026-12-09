@@ -3,7 +3,7 @@ import { describe, it } from 'remix/test'
 
 import { contrastRatio } from './color.ts'
 import { baseColorOptions, defaultPreset, menuAccentOptions, themesForBaseColor } from './preset.ts'
-import { contrastRules, resolvePreset } from './preset-theme.ts'
+import { contrastRules, presetStyleSheet, resolvePreset } from './preset-theme.ts'
 
 /** Paints a color over a surface on a canvas, as the browser composites it, and returns both as sRGB bytes. */
 function painter() {
@@ -63,5 +63,29 @@ describe('preset themes as the browser paints them', () => {
     let { tokens } = resolvePreset({ ...defaultPreset, theme: 'cyan', chartColor: 'cyan' })
     let ratio = painter()(tokens.light['sidebar-primary-foreground'], tokens.light['sidebar-primary'])
     assert.ok(ratio >= 4.5, `${ratio}`)
+  })
+})
+
+describe('an installed preset in the cascade', () => {
+  it('lets the app override a token in @layer app, as the Theming guide shows, and overrides the theme', () => {
+    let resolved = resolvePreset({ ...defaultPreset, theme: 'violet', chartColor: 'violet', font: 'figtree' })
+    let sheets = [
+      '@layer base, rmx, app;\n@layer base {\n  :root {\n    --primary: oklch(0.1 0 0);\n    --radius: 1rem;\n  }\n}',
+      presetStyleSheet(resolved),
+      '@layer app {\n  :root {\n    --primary: oklch(0.45 0.2 264);\n  }\n}',
+    ].map((text) => {
+      let style = document.createElement('style')
+      style.textContent = text
+      document.head.append(style)
+      return style
+    })
+    try {
+      let root = getComputedStyle(document.documentElement)
+      assert.equal(root.getPropertyValue('--primary').trim(), 'oklch(0.45 0.2 264)')
+      assert.equal(root.getPropertyValue('--radius').trim(), resolved.tokens.shared.radius)
+      assert.match(root.getPropertyValue('--font-sans'), /Figtree/)
+    } finally {
+      for (let style of sheets) style.remove()
+    }
   })
 })

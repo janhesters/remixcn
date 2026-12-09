@@ -7,3 +7,5 @@ bun.lock
 # Fixtures that keep unusual syntax on purpose.
 test/fixtures/imports/
 test/fixtures/registries/forbidden/
+# An earlier remixcn's preset.css, byte for byte, for the upgrade test.
+test/fixtures/presets/preset-before-layers.css
