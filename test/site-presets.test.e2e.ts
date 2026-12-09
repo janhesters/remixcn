@@ -280,6 +280,34 @@ describe('the preset icons', () => {
     assert.deepEqual(problems, [])
   })
 
+  it('draw the style sample’s settings glyph on its Options menu, which every keyboard stop of the row acts on', async (t) => {
+    // Regression: a separate Project settings button drew the glyph and took a keyboard stop that did nothing; https://github.com/janhesters/remixcn/issues/598
+    let { page, problems } = await open(t, `${sample}?preset=${code({})}`)
+    await settled(page.mainFrame(), code({}))
+    let sampleRoot = page.locator('[data-create-sample]')
+    let settings = presetIconDrawing('settings', 'lucide').glyph
+    let glyph = `svg:has(> [data-preset-icon="lucide"][data-preset-icon-glyph="${settings}"])`
+    assert.equal(await sampleRoot.locator(glyph).count(), 1, 'the sample draws the settings glyph once')
+
+    let trigger = sampleRoot.locator('button', { has: page.locator(glyph) })
+    assert.equal(await trigger.getAttribute('aria-haspopup'), 'menu', 'the glyph sits on the menu trigger')
+    assert.equal((await trigger.innerText()).trim(), 'Options')
+
+    await page.locator('#create-sample-name').focus()
+    let stops: string[] = []
+    for (let step = 0; step < 3; step++) {
+      await page.keyboard.press('Tab')
+      stops.push(await page.evaluate(() => document.activeElement!.textContent!.trim()))
+    }
+    assert.deepEqual(stops, ['Create project', 'Preview', 'Options'], 'no stop without an action')
+
+    await page.keyboard.press('Enter')
+    let menu = page.getByRole('menu')
+    await menu.waitFor()
+    assert.ok(await menu.getByRole('menuitem', { name: /^Rename/ }).isVisible(), 'the glyph’s control opens the menu')
+    assert.deepEqual(problems, [])
+  })
+
   it('draw the components’ own icons, such as Select’s chevron, in the preset’s library, as an installed app does', async (t) => {
     let { page, problems } = await open(t, canvas01)
     let frame = page.mainFrame()

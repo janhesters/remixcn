@@ -141,11 +141,9 @@ export const CreateSample = clientEntry(import.meta.url, function CreateSample(h
                 <SearchIcon data-icon="inline-start" />
                 Preview
               </Button>
-              <Button variant="ghost" size="icon" aria-label="Project settings">
-                <SettingsIcon />
-              </Button>
               <DropdownMenu>
                 <DropdownMenuTrigger mix={buttonVariants({ variant: 'outline' })}>
+                  <SettingsIcon data-icon="inline-start" />
                   Options
                   <ChevronDownIcon data-icon="inline-end" />
                 </DropdownMenuTrigger>
