@@ -7,7 +7,7 @@ import type { TestContext } from 'remix/test'
 
 import { anchorPosition } from '#remixcn/lib/anchor-position.ts'
 import { focusScope } from '#remixcn/lib/focus-scope.ts'
-import { dismissableLayer, getOpenLayers, openLayer } from '#remixcn/lib/layer.ts'
+import { containsComposed, dismissableLayer, getLayerBranch, getOpenLayers, openLayer } from '#remixcn/lib/layer.ts'
 import { modal } from '#remixcn/lib/modal.ts'
 import type { DismissReason, Layer, LayerOptions } from '#remixcn/lib/layer.ts'
 
@@ -482,5 +482,36 @@ describe('composed overlays', () => {
     assert.equal(document.activeElement, openDialog)
     assert.equal(getOpenLayers(document).length, 0)
     assert.equal(document.documentElement.style.overflowY, '')
+  })
+})
+
+describe('getLayerBranch', () => {
+  it('lists a layer with the layers it owns, also elsewhere in the page, and keeps that branch once it leaves', (t) => {
+    let parent = box(t, 'parent', 0, 0)
+    let trigger = box(t, 'trigger', 0, 0, parent)
+    let child = box(t, 'child', 100, 0)
+    let grandchild = box(t, 'grandchild', 200, 0)
+    let other = box(t, 'other', 300, 0)
+    let a = track(t, parent)
+    let b = track(t, child, { trigger })
+    let c = track(t, grandchild, { trigger: child })
+    track(t, other)
+    assert.deepEqual(getLayerBranch(parent), [parent, child, grandchild])
+    assert.deepEqual(getLayerBranch(child), [child, grandchild])
+    assert.deepEqual(getLayerBranch(other), [other])
+
+    a.layer.release()
+    assert.deepEqual(getLayerBranch(parent), [parent, child, grandchild], 'the branch it had as it left')
+    b.layer.release()
+    c.layer.release()
+    assert.deepEqual(getLayerBranch(document.createElement('div')).length, 1)
+  })
+
+  it('reads containment through shadow roots', (t) => {
+    let host = box(t, 'host', 0, 0)
+    let root = host.attachShadow({ mode: 'open' })
+    root.innerHTML = '<button>Inside</button>'
+    assert.equal(containsComposed(host, root.querySelector('button')), true)
+    assert.equal(containsComposed(root.querySelector('button')!, host), false)
   })
 })

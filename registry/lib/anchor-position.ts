@@ -613,6 +613,21 @@ export function positionFloating(
   anchor: Element | AnchorPoint | VirtualAnchor,
   options: FloatingOptions = {},
 ): () => void {
+  return startPositioning(floating, anchor, options).stop
+}
+
+interface Positioning {
+  stop(): void
+  /** Keeps the floating element where it shows now, in the viewport, until `resume()`: nothing moves or hides it. */
+  hold(): void
+  resume(): void
+}
+
+function startPositioning(
+  floating: HTMLElement,
+  anchor: Element | AnchorPoint | VirtualAnchor,
+  options: FloatingOptions,
+): Positioning {
   let document = floating.ownerDocument
   let view = document.defaultView!
   let anchorElement = anchor instanceof view.Element ? anchor : null
@@ -637,6 +652,7 @@ export function positionFloating(
   let anchorName = canUseCss ? `${helperName}${++anchorCount}` : null
   let controller = new AbortController()
   let frame = 0
+  let held = false
 
   floatingStyles.style('position', 'fixed')
   if (anchorName) {
@@ -671,7 +687,7 @@ export function positionFloating(
     setBox(auto, cssMargins)
   }
 
-  function useMeasuredPlacement(position: Position, frame: FixedFrame) {
+  function useMeasuredPlacement(position: { x: number; y: number }, frame: FixedFrame) {
     if (canUseCss) {
       floatingStyles.style('position-area', 'none')
       floatingStyles.style('position-try-fallbacks', 'none')
@@ -690,6 +706,7 @@ export function positionFloating(
   }
 
   function update() {
+    if (held) return
     // A popup that isn't shown yet, such as one that mounts open before its popover shows, has no size
     // to place: the room found then would cap its size. It's placed once it shows.
     if (floating.getClientRects().length === 0) return
@@ -785,7 +802,7 @@ export function positionFloating(
   }
 
   function schedule() {
-    if (frame || controller.signal.aborted) return
+    if (frame || held || controller.signal.aborted) return
     frame = view.requestAnimationFrame(() => {
       frame = 0
       update()
@@ -827,7 +844,24 @@ export function positionFloating(
   update()
   virtualAnchor?.watch?.(schedule, controller.signal)
 
-  return () => {
+  function hold() {
+    if (held || controller.signal.aborted) return
+    held = true
+    view.cancelAnimationFrame(frame)
+    frame = 0
+    // The browser's placement follows the anchor as it scrolls: pin the box where it shows instead.
+    if (floating.getClientRects().length === 0 || floating.hasAttribute('data-anchor-hidden')) return
+    let rect = floating.getBoundingClientRect()
+    useMeasuredPlacement(rect, getFixedFrame(floating))
+  }
+
+  function resume() {
+    if (!held || controller.signal.aborted) return
+    held = false
+    update()
+  }
+
+  function stop() {
     if (controller.signal.aborted) return
     controller.abort()
     view.cancelAnimationFrame(frame)
@@ -843,6 +877,8 @@ export function positionFloating(
       }
     }
   }
+
+  return { stop, hold, resume }
 }
 
 export type AnchorTarget = Element | AnchorPoint | VirtualAnchor | null
@@ -880,27 +916,37 @@ export const anchorPosition: MixinFactory<HTMLElement, [options: AnchorPositionO
     let host: HTMLElement | null = null
     let options: AnchorPositionOptions
     let started: { anchor: AnchorTarget; options: FloatingOptions } | null = null
-    let stop: (() => void) | null = null
+    let running: Positioning | null = null
 
     function sync() {
+      // A popover that closed but still shows, while its exit plays, stays where it shows in the viewport,
+      // also when its anchor scrolls away, goes away or another popup takes it. It lets go once the
+      // popover hides, and follows its anchor again when it reopens.
+      if (running && host && options.open === false && host.matches(':popover-open')) {
+        running.hold()
+        return
+      }
+      running?.resume()
       let anchor = typeof options.anchor === 'function' ? options.anchor() : options.anchor
       let active = host !== null && anchor !== null && options.open !== false
-      if (stop && (!active || !sameAnchor(started!.anchor, anchor) || !samePlacement(started!.options, options))) {
-        stop()
-        stop = null
+      if (running && (!active || !sameAnchor(started!.anchor, anchor) || !samePlacement(started!.options, options))) {
+        running.stop()
+        running = null
       }
-      if (active && !stop) {
+      if (active && !running) {
         started = { anchor, options }
-        stop = positionFloating(host!, anchor!, options)
+        running = startPositioning(host!, anchor!, options)
       }
     }
 
     handle.addEventListener('insert', (event) => {
       host = event.node
+      host.addEventListener('toggle', sync, { signal: handle.signal })
       sync()
     })
 
     handle.addEventListener('remove', () => {
+      host?.removeEventListener('toggle', sync)
       host = null
       sync()
     })

@@ -20,22 +20,30 @@ import { readScriptImports, tsc } from '../scripts/typescript.ts'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 // The behavior helpers. registry/lib also holds the style helpers, which need the theme stylesheet.
-const helpers = ['anchor-position.ts', 'composite.ts', 'focus-scope.ts', 'layer.ts', 'modal.ts']
+const helpers = ['anchor-position.ts', 'composite.ts', 'focus-scope.ts', 'layer.ts', 'modal.ts', 'top-layer.ts']
 
 describe('registry/lib behavior helpers', () => {
-  it('are the focus, dismissal, modal, composite and positioning helpers', () => {
+  it('are the focus, dismissal, modal, composite, positioning and top-layer helpers', () => {
     let files = readdirSync(join(root, 'registry/lib'))
 
     for (let file of helpers) assert.ok(files.includes(file), file)
   })
 
-  it('import nothing but remix/component', () => {
+  it('import nothing but remix/component and each other', () => {
     let imports = readScriptImports(
       root,
       helpers.map((file) => `registry/lib/${file}`),
     )
+    let allowed = new Set(['remix/component', ...helpers.map((file) => `#remixcn/lib/${file}`)])
 
-    for (let [file, specifiers] of imports) assert.deepEqual(specifiers, ['remix/component'], file)
+    for (let [file, specifiers] of imports) {
+      assert.ok(specifiers.includes('remix/component'), file)
+      assert.deepEqual(
+        specifiers.filter((specifier) => !allowed.has(specifier)),
+        [],
+        file,
+      )
+    }
   })
 
   it('typecheck as copied source in a Remix app that has only remix', (t) => {
@@ -63,6 +71,7 @@ import { rovingFocus } from './remixcn/lib/composite.ts'
 import { focusScope } from './remixcn/lib/focus-scope.ts'
 import { dismissableLayer } from './remixcn/lib/layer.ts'
 import { modal } from './remixcn/lib/modal.ts'
+import { topLayer } from './remixcn/lib/top-layer.ts'
 
 export const Menu = clientEntry(import.meta.url, function Menu(handle: Handle<{ open: boolean }>) {
   return () => (
@@ -75,6 +84,7 @@ export const Menu = clientEntry(import.meta.url, function Menu(handle: Handle<{ 
         modal({ open: handle.props.open }),
         anchorPosition({ anchor: null, open: handle.props.open, side: 'bottom', align: 'start' }),
         rovingFocus({ items: '[role=menuitem]', orientation: 'vertical', typeahead: true }),
+        topLayer({ open: handle.props.open }),
       ]}
     />
   )

@@ -1,6 +1,6 @@
 // RemixCN Dismissable layer: https://remixcn.com/
 // Copyright (c) 2026 Jan Hesters. MIT License.
-// Adapted from Base UI (MIT, Copyright (c) 2019 Material-UI SAS).
+// Adapted from Base UI (MIT, Copyright (c) 2019 Material-UI SAS) and Remix (MIT, Copyright (c) 2025 Shopify Inc.).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { createMixin } from 'remix/component'
 import type { MixinFactory } from 'remix/component'
@@ -89,6 +89,48 @@ interface Stack {
 }
 
 const stacks = new WeakMap<Document, Stack>()
+
+// The branch each layer had when it left the stack, for whoever decides about it right after, such as where
+// focus goes back to once its children are gone or belong to another layer.
+const releasedBranches = new WeakMap<Element, HTMLElement[]>()
+
+/** Whether `node` is inside `container`, also from inside a shadow tree within it. */
+export function containsComposed(container: Node, node: Node | null): boolean {
+  for (let current = node; current;) {
+    if (container.contains(current)) return true
+    let root = current.getRootNode()
+    current = root instanceof ShadowRoot ? root.host : null
+  }
+  return false
+}
+
+function branchOf(stack: Stack | undefined, element: HTMLElement): HTMLElement[] {
+  let branch = new Set([element])
+  let entries = stack?.entries ?? []
+  let size: number
+  do {
+    size = branch.size
+    for (let { layer } of entries) {
+      let owned =
+        (layer.parent && branch.has(layer.parent.element)) ||
+        [...branch].some((owner) => containsComposed(owner, layer.element))
+      if (owned) branch.add(layer.element)
+    }
+  } while (branch.size !== size)
+  return [...branch]
+}
+
+/**
+ * The layer `element` opened as and the layers it owns, such as a child popup
+ * rendered elsewhere in the page or in a shadow tree, or only `element` when
+ * it never opened as a layer. For a layer that just left the stack, the
+ * branch it had then.
+ */
+export function getLayerBranch(element: HTMLElement): HTMLElement[] {
+  let stack = stacks.get(element.ownerDocument)
+  if (stack?.entries.some(({ layer }) => layer.element === element)) return branchOf(stack, element)
+  return releasedBranches.get(element) ?? [element]
+}
 
 function resolve<T>(value: T | (() => T)): T {
   return typeof value === 'function' ? (value as () => T)() : value
@@ -227,7 +269,7 @@ export function openLayer(element: HTMLElement, options: LayerOptions): Layer {
   let trigger = resolve(options.trigger)
   let parent =
     stack.entries.findLast(
-      ({ layer }) => layer.element.contains(element) || (trigger && layer.element.contains(trigger)),
+      ({ layer }) => containsComposed(layer.element, element) || (trigger && containsComposed(layer.element, trigger)),
     )?.layer ?? null
 
   let controller = new AbortController()
@@ -246,6 +288,7 @@ export function openLayer(element: HTMLElement, options: LayerOptions): Layer {
       release() {
         let index = stack.entries.indexOf(entry)
         if (index === -1) return
+        releasedBranches.set(element, branchOf(stack, element))
         stack.entries.splice(index, 1)
         controller.abort()
 

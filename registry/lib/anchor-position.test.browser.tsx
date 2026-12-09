@@ -885,13 +885,70 @@ describe('anchorPosition', () => {
     await nextFrame()
     assert.equal(box(popup).bottom, 150)
 
-    await act(() => root.render(<Popup open={false} side="top" />))
+    // Closed while the popover still shows, as while its exit plays, it stays where it was, also when the
+    // placement changes, until the popover hides.
+    await act(() => root.render(<Popup open={false} side="bottom" />))
+    assert.equal(popup.dataset.side, 'top')
+    assert.equal(box(popup).bottom, 150)
+    popup.hidePopover()
+    await new Promise((resolve) => setTimeout(resolve, 20))
     assert.equal(popup.hasAttribute('data-side'), false)
     assert.equal(popup.style.getPropertyValue('position-anchor'), '')
 
+    popup.showPopover()
     await act(() => root.render(<Popup open side="top" />))
     assert.equal(popup.dataset.side, 'top')
     await act(() => root.render(<div />))
     assert.equal(popup.hasAttribute('data-side'), false)
+  })
+
+  function ScrollingPopup(handle: Handle<{ open: boolean }>) {
+    let trigger: HTMLElement | null = null
+    return () => (
+      <div>
+        <div
+          data-scroller
+          style={{ position: 'fixed', left: '0', top: '100px', width: '300px', height: '150px', overflow: 'auto' }}
+        >
+          <button
+            type="button"
+            style={{ display: 'block', marginTop: '20px', width: '40px', height: '20px' }}
+            mix={ref((node) => (trigger = node as HTMLElement))}
+          >
+            Open
+          </button>
+          <div style={{ height: '1000px' }} />
+        </div>
+        <div
+          popover="manual"
+          style={{ width: '100px', height: '50px', padding: 0, border: 0, margin: 0 }}
+          mix={anchorPosition({ anchor: () => trigger, open: handle.props.open, side: 'bottom', align: 'start' })}
+        />
+      </div>
+    )
+  }
+
+  it('holds a popup that closed but still shows where it was while its anchor scrolls away, and follows again on a reopen', async (t) => {
+    let { $, act, root, cleanup } = render(<ScrollingPopup open />)
+    t.after(cleanup)
+    let popup = $('[popover]') as HTMLElement
+    let scroller = $('[data-scroller]') as HTMLElement
+    popup.showPopover()
+    await nextFrame()
+    let placed = box(popup)
+    assert.equal(placed.top, 140)
+
+    await act(() => root.render(<ScrollingPopup open={false} />))
+    scroller.scrollTop = 500
+    await nextFrame()
+    await nextFrame()
+    assert.deepEqual(box(popup), placed)
+    assert.equal(getComputedStyle(popup).visibility, 'visible')
+
+    await act(() => root.render(<ScrollingPopup open />))
+    scroller.scrollTop = 10
+    await nextFrame()
+    await nextFrame()
+    assert.equal(box(popup).top, 130)
   })
 })
