@@ -154,7 +154,7 @@ Automated (`bun run test`, `test:browser`, `test:e2e`):
 
 - Server HTML: native fieldsets, legends and labels; `aria-invalid` is always `"true"` or `"false"`; `data-invalid` and `data-disabled` are `"true"` or absent; no empty alert; every id is unique and every `for`, `aria-describedby`, `aria-labelledby`, `list` and `form` reference exists.
 - Errors appear, list, clear and move between several changing fields without empty alerts, false invalid flags or stale references. Rows added and removed keep their own ids.
-- A click on a label or anywhere on a choice card focuses or toggles its control. Field sets name their radio groups. Tab follows the document order, skips disabled fields and stops on read-only ones.
+- A click on a label or anywhere on a choice card focuses or toggles its control. Each legend names its fieldset, and the Radio and Choice Card examples give the radio group inside the same name with `aria-labelledby` pointing at that legend: the Field and controls suites check that the legend shows and is the group's own, and the description the browser computes for the group (`test/legend.ts`). Tab follows the document order, skips disabled fields and stops on read-only ones.
 - Validation works without JavaScript, from the server's HTML, and once hydrated, with focus on the first invalid field. A refused save marks no field invalid.
 - Labels, legends, descriptions, errors and values are 4.5:1 or more in both themes; focus rings, borders, separators and the chevron stay visible in forced colors; transitions take 0s with reduced motion; rows mirror in right-to-left text; the page fits 320px with text at 200%; and it passes axe-core's WCAG 2.2 A and AA rules in both color schemes.
 
