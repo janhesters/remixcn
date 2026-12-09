@@ -31,6 +31,13 @@
       "commit": "83d5fe3c41f04542ee57355752a946b782e59c73",
       "license": "MIT",
       "copyright": "Copyright (c) 2025 Shopify Inc."
+    },
+    "remixUi": {
+      "package": "@remix-run/ui@0.15.0",
+      "repository": "https://github.com/remix-run/remix",
+      "commit": "9681e82041a42e0b455ea6e3611fa39aa5efe85e",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2025 Shopify Inc."
     }
   },
   "reconciliation": {
@@ -1940,6 +1947,7 @@
       "kind": "helper",
       "batch": 4,
       "source": "https://github.com/mui/base-ui/blob/06cf9a0064231a1393cd43d86439bbc52255fa5a/packages/react/src/utils/popups/positioning/usePositioner.tsx",
+      "behavior": "https://github.com/remix-run/remix/blob/9681e82041a42e0b455ea6e3611fa39aa5efe85e/packages/ui/src/anchor.ts",
       "dependsOn": [],
       "upstreamImports": [
         "@floating-ui/react-dom",
