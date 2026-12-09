@@ -24,6 +24,7 @@ import type { DismissReason } from '#remixcn/lib/layer.ts'
 import { modal as modalMixin } from '#remixcn/lib/modal.ts'
 import { isUntouched, PopupPortal, portalTarget } from '#remixcn/lib/portal.tsx'
 import { disabledState, focusRing, mergeStyles, mirrorInRtl, transition } from '#remixcn/lib/styles.ts'
+import { topLayer } from '#remixcn/lib/top-layer.ts'
 
 // A button that opens a menu: actions, such as Edit and Delete, options that
 // turn on and off, such as the columns a table shows, and choices of which
@@ -881,20 +882,6 @@ function defaultPlacement(api: MenuApi): Placement {
   return { side: 'bottom', sideOffset: 4, align: 'start', alignOffset: 0 }
 }
 
-// Shows the host in the top layer while open, and leaves it alone while
-// `open` is null. The browser hides a closed popover.
-const topLayer = createMixin<HTMLElement, [open: boolean | null]>(
-  (handle) => (open) => {
-    handle.queueTask((node) => {
-      if (open === null || !node.isConnected || node.matches(':popover-open') === open) return
-      if (open) node.showPopover()
-      else node.hidePopover()
-    })
-    return handle.element
-  },
-  { ssr: false },
-)
-
 // The keys the menu takes while it has focus itself, as after a click opened
 // it, and the letters typed on the menu and its own items. One query holds
 // them, so a name typed after a press opened the menu goes on once the first
@@ -1089,8 +1076,9 @@ const contentStyles = css(
       },
       // Only while open: the browser hides a closed popover with display: none, which any display here would beat.
       '&:popover-open': { display: 'flex', flexDirection: 'column' },
-      // Fades in. A transform would move the box the positioning measures.
+      // Fades in, and once it runs, out. A transform would move the box the positioning measures.
       '@starting-style': { opacity: 0 },
+      '&[popover="manual"][data-closed]': { opacity: 0 },
     },
     transition('opacity'),
   ),
@@ -1148,7 +1136,7 @@ export function DropdownMenuContent(handle: Handle<DropdownMenuContentProps>) {
             mix,
             ref((node, signal) => api.attachContent(node, signal)),
             // Until it runs, the browser may have opened it natively; the menu keeps it open once it runs.
-            topLayer(running ? open : null),
+            topLayer({ open: running ? open : null }),
             anchorPosition({
               open,
               anchor: () => api.anchor ?? api.trigger,

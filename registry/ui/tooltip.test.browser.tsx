@@ -15,6 +15,7 @@ import {
   tooltipTrigger,
 } from './tooltip.tsx'
 import type { TooltipOpenChangeReason, TooltipTrackCursorAxis } from './tooltip.tsx'
+import { getOpenLayers } from '#remixcn/lib/layer.ts'
 
 function mount(t: TestContext, node: RemixNode) {
   let result = render(node)
@@ -790,5 +791,84 @@ describe('Tooltip following the pointer', () => {
     move(trigger, { x: 260, y: 240 })
     await settle()
     near(placement(content).centerX, 260, 'center after the next move')
+  })
+})
+
+// Browser tests run without the theme, so a tooltip fades only where a test gives it a duration.
+const slowExit = css({ '--duration-fast': '200ms' })
+
+describe('Tooltip closing', () => {
+  it('fades out where it was, out of reach, and keeps its description and Escape for the next one', async (t) => {
+    let { container } = mount(
+      t,
+      <Tooltip>
+        <TooltipTrigger mix={fixed(200, 200)}>Archive</TooltipTrigger>
+        <TooltipContent mix={slowExit}>Archive the invoice</TooltipContent>
+      </Tooltip>,
+    )
+    await settle()
+    let { trigger, content } = parts(container)
+    hover(trigger)
+    await settle(250)
+    let before = content.getBoundingClientRect()
+
+    unhover(trigger)
+    await settle()
+    assert.equal(isOpen(content), true, 'still shown while it fades')
+    assert.ok(content.hasAttribute('inert'))
+    assert.equal(content.getBoundingClientRect().top, before.top)
+    assert.equal(trigger.getAttribute('aria-describedby'), content.id)
+
+    // A fading tooltip is no layer: Escape now belongs to whatever is open.
+    assert.ok(!getOpenLayers(document).some((layer) => layer.element === content))
+
+    hover(trigger)
+    await settle()
+    assert.ok(!content.hasAttribute('inert'), 'hover brings it back during the fade')
+    await wait(250)
+    assert.equal(isOpen(content), true)
+    escape(trigger)
+    await wait(300)
+    assert.equal(isOpen(content), false)
+  })
+
+  it('ends the fade of the tooltip before when the next one of its group opens at once', async (t) => {
+    let { container } = mount(
+      t,
+      <TooltipProvider delay={150}>
+        <Tooltip>
+          <TooltipTrigger mix={fixed(100, 200)}>Archive</TooltipTrigger>
+          <TooltipContent mix={slowExit}>Archive</TooltipContent>
+        </Tooltip>
+        <Tooltip>
+          <TooltipTrigger mix={fixed(220, 200)}>Delete</TooltipTrigger>
+          <TooltipContent mix={slowExit}>Delete</TooltipContent>
+        </Tooltip>
+      </TooltipProvider>,
+    )
+    await settle()
+    let first = parts(container, 0)
+    let second = parts(container, 1)
+
+    hover(first.trigger)
+    await settle(400)
+    assert.equal(isOpen(first.content), true)
+
+    // The pointer leaves first, so the tooltip starts its fade, and the next one opens at once.
+    unhover(first.trigger)
+    await settle()
+    assert.equal(isOpen(first.content), true, 'fading')
+    hover(second.trigger)
+    await settle()
+    assert.equal(isOpen(second.content), true)
+    assert.equal(isOpen(first.content), false, 'two tooltips never show together')
+
+    // Straight from one to the next, the open one hides at once.
+    await settle(250)
+    unhover(second.trigger)
+    hover(first.trigger)
+    await settle()
+    assert.equal(isOpen(first.content), true)
+    assert.equal(isOpen(second.content), false)
   })
 })

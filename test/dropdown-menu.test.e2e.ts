@@ -140,6 +140,14 @@ function ringColors(page: Page) {
 
 const toRgba = ([r, g, b]: number[]) => ({ r: r / 255, g: g / 255, b: b / 255, alpha: 1 })
 
+/** Waits for the popup's fade in to end, then lengthens the fade out, so each read lands inside it on a slow runner too. A reversed transition shortens, so one that turns back early would end at once. */
+async function slowFadeOut(page: Page, selector: string) {
+  await page
+    .locator(selector)
+    .evaluate((element) => Promise.all(element.getAnimations().map((animation) => animation.finished)))
+  await page.evaluate(() => document.documentElement.style.setProperty('--duration-fast', '1.5s'))
+}
+
 describe('Dropdown Menu examples', () => {
   it('show a picker open beside its trigger with the chosen theme checked, and pass axe in both themes', async (t) => {
     for (let colorScheme of ['light', 'dark'] as const) {
@@ -449,7 +457,7 @@ describe('Dropdown Menu examples', () => {
     assert.ok(top >= 5 && bottom <= 635, `${top} to ${bottom}`)
   })
 
-  it('fade in only without reduced motion', async (t) => {
+  it('fade in and out without reduced motion', async (t) => {
     for (let [reducedMotion, duration] of [
       ['reduce', '0s'],
       ['no-preference', '0.1s'],
@@ -460,6 +468,37 @@ describe('Dropdown Menu examples', () => {
         .evaluate((element) => getComputedStyle(element).transitionDuration)
       assert.equal(duration_, duration, reducedMotion)
     }
+  })
+
+  it('fade a closing menu out where it was, letting presses through, and keep it when it opens again', async (t) => {
+    let { page } = await open(t, { reducedMotion: 'no-preference' })
+    let menu = await content(page, 'theme')
+    await focusTrigger(trigger(page, 'theme'))
+    await page.keyboard.press('Enter')
+    await waitFocused(page, 'Light')
+    await slowFadeOut(page, menu)
+    let before = await box(page, menu)
+
+    await page.keyboard.press('Escape')
+    let fading = await page.locator(menu).evaluate((element) => {
+      let { left, top, width, height } = element.getBoundingClientRect()
+      return {
+        shown: element.matches(':popover-open'),
+        inert: element.hasAttribute('inert'),
+        hit: element.contains(document.elementFromPoint(left + width / 2, top + height / 2)),
+      }
+    })
+    assert.deepEqual(fading, { shown: true, inert: true, hit: false }, JSON.stringify(fading))
+    assert.deepEqual(await box(page, menu), before, 'it fades where it was')
+    await waitFocused(page, 'Theme: System')
+
+    // Opening again during the fade keeps it, with its keys.
+    await page.keyboard.press('Enter')
+    await waitFocused(page, 'Light')
+    await page.waitForTimeout(1700)
+    assert.equal(await isOpen(page, menu), true)
+    await page.keyboard.press('ArrowDown')
+    assert.equal(await focused(page), 'Dark')
   })
 
   it('draw the edge and the focused choice in system colors in forced colors', async (t) => {

@@ -1305,3 +1305,146 @@ describe('Popover opening on hover', () => {
     ])
   })
 })
+
+// Browser tests run without the theme, so a popover fades only where a test gives it a duration.
+const slowExit = css({ '--duration-fast': '200ms' })
+
+const opacityOf = (element: Element) => Number(getComputedStyle(element).opacity)
+
+describe('Popover closing', () => {
+  it('fades out after a close, out of reach and with focus back at once, and hides once the fade ends', async (t) => {
+    let { container } = mount(t, <Dimensions mix={slowExit} />)
+    await settle()
+    let { trigger, content } = parts(container)
+    trigger.click()
+    await settle(250)
+    let before = content.getBoundingClientRect()
+
+    escape()
+    await settle()
+    assert.equal(isOpen(content), true, 'still shown while it fades')
+    assert.ok(content.hasAttribute('data-closed'))
+    assert.ok(content.hasAttribute('inert'), 'out of reach while it fades')
+    assert.ok(opacityOf(content) < 1, 'fading out')
+    assert.equal(document.activeElement, trigger, 'focus came back at the close')
+    let during = content.getBoundingClientRect()
+    assert.deepEqual([during.left, during.top], [before.left, before.top], 'it fades where it was')
+
+    await wait(250)
+    assert.equal(isOpen(content), false)
+    assert.ok(!content.hasAttribute('inert'))
+    assert.equal(document.activeElement, trigger)
+  })
+
+  it('keeps a popover opened again during its fade, with focus inside, and the first close hides nothing', async (t) => {
+    let { container } = mount(t, <Dimensions mix={slowExit} />)
+    await settle()
+    let { trigger, content } = parts(container)
+    trigger.click()
+    await settle(250)
+    escape()
+    await settle()
+    assert.equal(document.activeElement, trigger)
+
+    trigger.click()
+    await settle()
+    assert.equal(isOpen(content), true)
+    assert.ok(!content.hasAttribute('inert'))
+    assert.ok(content.contains(document.activeElement), 'focus went back inside')
+
+    await wait(300)
+    assert.equal(isOpen(content), true, 'the first fade ended without hiding it')
+    // WebKit can end the transition back a hair short of 1.
+    assert.ok(opacityOf(content) > 0.99, `fully shown again, at ${opacityOf(content)}`)
+    assert.ok(content.contains(document.activeElement))
+  })
+
+  it('leaves focus on a button pressed outside, also when focus moves there while it fades', async (t) => {
+    let { container } = mount(
+      t,
+      <div>
+        <Dimensions mix={slowExit} />
+        <button type="button" mix={at(500, 500)}>
+          Elsewhere
+        </button>
+      </div>,
+    )
+    await settle()
+    let { trigger, content } = parts(container)
+    let elsewhere = byText(container, 'Elsewhere')
+
+    trigger.click()
+    await settle(250)
+    elsewhere.focus()
+    press(elsewhere)
+    await settle()
+    assert.equal(isOpen(content), true, 'it fades')
+    assert.equal(document.activeElement, elsewhere)
+    await wait(250)
+    assert.equal(isOpen(content), false)
+    assert.equal(document.activeElement, elsewhere, 'the end of the fade takes no focus')
+
+    trigger.click()
+    await settle(250)
+    escape()
+    await settle()
+    assert.equal(document.activeElement, trigger)
+    elsewhere.focus()
+    await wait(250)
+    assert.equal(isOpen(content), false)
+    assert.equal(document.activeElement, elsewhere, 'focus moved during the fade stays')
+  })
+
+  it("returns focus from a control that went away, and keeps finalFocus's choice", async (t) => {
+    let target: HTMLElement | null = null
+    let { container } = mount(
+      t,
+      <div>
+        <Dimensions mix={slowExit} trigger="First" />
+        <Dimensions mix={slowExit} finalFocus={() => target} trigger="Second" />
+        <Dimensions mix={slowExit} finalFocus={false} trigger="Third" />
+        <button type="button">Summary</button>
+      </div>,
+    )
+    await settle()
+    target = byText(container, 'Summary')
+    let first = parts(container, 0)
+    first.trigger.click()
+    await settle(250)
+    let field = first.content.querySelector('input')!
+    field.focus()
+    field.remove()
+    t.after(() => first.content.querySelector('p')?.after(field))
+    first.trigger.click()
+    await settle()
+    assert.equal(document.activeElement, first.trigger, 'focus that fell to the page comes back')
+
+    let second = parts(container, 1)
+    second.trigger.click()
+    await settle(250)
+    escape()
+    await settle()
+    assert.equal(document.activeElement, target)
+
+    let third = parts(container, 2)
+    third.trigger.click()
+    await settle(250)
+    let inside = document.activeElement
+    assert.ok(third.content.contains(inside))
+    escape()
+    await wait(300)
+    assert.notEqual(document.activeElement, third.trigger, 'finalFocus false never moves focus back')
+  })
+
+  it('hides at once without a duration, as with reduced motion', async (t) => {
+    let { container } = mount(t, <Dimensions />)
+    await settle()
+    let { trigger, content } = parts(container)
+    trigger.click()
+    await settle()
+    escape()
+    await settle(0)
+    assert.equal(isOpen(content), false)
+    assert.ok(!content.hasAttribute('inert'))
+  })
+})

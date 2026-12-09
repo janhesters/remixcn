@@ -11,6 +11,7 @@ import { hoverIntent } from '#remixcn/lib/hover-intent.ts'
 import { dismissableLayer } from '#remixcn/lib/layer.ts'
 import { PopupPortal, portalTarget } from '#remixcn/lib/portal.tsx'
 import { mergeStyles, transition } from '#remixcn/lib/styles.ts'
+import { topLayer } from '#remixcn/lib/top-layer.ts'
 
 // A hover card previews what's behind a link for sighted pointer and
 // keyboard users: it opens while the pointer rests on the link or the link
@@ -204,19 +205,6 @@ export interface CollisionAvoidance {
 
 export interface HoverCardContentProps extends Props<'div'>, HoverCardContentOptions {}
 
-// Shows the host in the top layer while open. The browser hides a closed popover.
-const topLayer = createMixin<HTMLElement, [open: boolean]>(
-  (handle) => (open) => {
-    handle.queueTask((node) => {
-      if (!node.isConnected || node.matches(':popover-open') === open) return
-      if (open) node.showPopover()
-      else node.hidePopover()
-    })
-    return handle.element
-  },
-  { ssr: false },
-)
-
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 
 const contentStyles = css(
@@ -239,8 +227,9 @@ const contentStyles = css(
       fontSize: 'var(--text-sm)',
       lineHeight: 'var(--text-sm--line-height)',
       overflowWrap: 'break-word',
-      // Fades in. A transform would move the box the positioning measures.
+      // Fades in and out. A transform would move the box the positioning measures.
       '@starting-style': { opacity: 0 },
+      '&[data-closed]': { opacity: 0 },
     },
     transition('opacity'),
   ),
@@ -286,7 +275,7 @@ const contentMixin = createMixin<HTMLElement, [options: HoverCardContentOptions]
       data-closed={open ? undefined : ''}
       mix={[
         ref((node, signal) => api.attachContent(node, signal)),
-        topLayer(open),
+        topLayer({ open }),
         anchorPosition({
           open,
           anchor: anchor ?? (() => api.trigger),
