@@ -1,7 +1,7 @@
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { judgeRetry, onlyPattern, planRetry, readFilesReport } from './retry.ts'
+import { judgeRetry, onlyPattern, planRetry, readFilesReport, readTapResults } from './retry.ts'
 
 /** Output as the runner's `files` reporter prints it, with its colors. */
 const failedRun = [
@@ -98,6 +98,27 @@ describe('onlyPattern', () => {
     assert.ok(pattern.test(name))
     assert.ok(!pattern.test(`${name} again`))
     assert.ok(!pattern.test('Dialog'))
+  })
+})
+
+describe('readTapResults', () => {
+  it("reads each test's row by its name, with or without colors and a project, and skips the details under it", () => {
+    let output = [
+      'TAP version 14',
+      '\u001b[32mok 1 - Dialog > keeps focus # e2e:webkit\u001b[39m',
+      'not ok 2 - Menu > opens # issue #12 # browser:firefox',
+      '  ---',
+      '  message: ok 3 - an invented line in an error',
+      '  ...',
+      'ok 3 - Store > saves',
+      '# pass 2',
+    ].join('\n')
+
+    assert.deepEqual(readTapResults(output), [
+      { name: 'Dialog > keeps focus', passed: true },
+      { name: 'Menu > opens # issue #12', passed: false },
+      { name: 'Store > saves', passed: true },
+    ])
   })
 })
 
