@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { type ListedArtifact, recovery, retryDelaysSeconds, run } from '../.github/actions/pages-artifact-wait/wait.ts'
+import { type ListedArtifact, recovery, run } from '../.github/actions/pages-artifact-wait/wait.ts'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const name = 'github-pages'
@@ -62,8 +62,6 @@ async function job(listing: ReturnType<typeof service>, id = String(upload.id)) 
   return { failure, deployed, slept, log, lookups: listing.lookups }
 }
 
-const sum = (seconds: readonly number[]) => seconds.reduce((total, next) => total + next, 0)
-
 describe('the Pages artifact wait', () => {
   it('reproduces the failure: the deploy lookup right after the upload finds no artifact', async () => {
     let listing = service([[], [upload]])
@@ -100,17 +98,12 @@ describe('the Pages artifact wait', () => {
     assert.deepEqual(result.slept, [1, 2])
   })
 
-  it('covers the published delay of about 46 seconds within a budget of about a minute', () => {
-    assert.ok(sum(retryDelaysSeconds) >= 46 && sum(retryDelaysSeconds) <= 60, String(retryDelaysSeconds))
-  })
-
-  it('stops within its budget and deploys nothing when the listing stays empty', async () => {
+  it('stops after its seven pauses, 60 seconds that cover the published delay of about 46, and deploys nothing', async () => {
     let result = await job(service([[]]))
 
     assert.equal(result.deployed, undefined)
-    assert.deepEqual(result.slept, retryDelaysSeconds)
-    assert.equal(result.lookups, retryDelaysSeconds.length + 1)
-    assert.ok(sum(result.slept) <= 60)
+    assert.deepEqual(result.slept, [1, 2, 4, 8, 15, 15, 15])
+    assert.equal(result.lookups, 8)
     assert.ok(
       result.failure?.startsWith(
         `The artifact service still lists no artifact named "github-pages" for this run after 8 lookups over 60 seconds, though the upload finalized it as ID ${upload.id}.`,
