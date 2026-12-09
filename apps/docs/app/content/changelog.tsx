@@ -18,6 +18,12 @@ export const entries: ChangelogEntry[] = [
   {
     day: '2026-12-09',
     change:
+      "Create's style sample draws its settings glyph on the Options menu's button, without a separate settings button that took a keyboard stop and did nothing",
+    prs: [990],
+  },
+  {
+    day: '2026-12-09',
+    change:
       "Prompt Input moves focus to its cleared field when a press on Send sends, Context marks a conversation over its limit from the token counts also while the share rounds to 100, and Attachment keeps a short name's actions beside it at its natural width",
     prs: [966],
   },
