@@ -72,7 +72,7 @@ export const LongLabels = clientEntry(import.meta.url, function LongLabels() {
 
 const daysConfig = {
   day: { label: 'Day' },
-  visitors: { label: 'Visitors', color: 'var(--chart-1)' },
+  visitors: { label: 'Visitors', color: 'var(--chart-2)' },
 } satisfies ChartConfig
 
 const aprilDays = Array.from({ length: 30 }, (_, index) => ({
@@ -84,7 +84,7 @@ const aprilDays = Array.from({ length: 30 }, (_, index) => ({
 export const ReversedDays = clientEntry(import.meta.url, function ReversedDays() {
   return () => (
     <ChartContainer config={daysConfig}>
-      <LineChart data={aprilDays} aria-label="Visitors in April, newest first">
+      <LineChart data={aprilDays} aria-label="Visitors each day in April">
         <CartesianGrid vertical={false} />
         <XAxis dataKey="day" tickLine={false} axisLine={false} tickMargin={8} minTickGap={32} reversed />
         <ChartTooltip content={<ChartTooltipContent />} />

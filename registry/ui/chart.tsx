@@ -810,7 +810,7 @@ export interface XAxisProps {
   tickFormatter?: (value: unknown, index: number) => string
   /** Which labels to draw when they don't all fit: every one after this many (a number), or as many as fit, keeping the last or the first. */
   interval?: number | 'preserveEnd' | 'preserveStart'
-  /** The least room between two labels it draws, in pixels, when they don't all fit (defaults to `4`). */
+  /** Least room between label edges, in pixels, with `'preserveEnd'` or `'preserveStart'` (defaults to `4`). */
   minTickGap?: number
   /** Runs the categories from right to left, for right-to-left text (defaults to `false`). */
   reversed?: boolean

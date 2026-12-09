@@ -567,23 +567,33 @@ describe('BarChart on the server', () => {
     assert.ok(!text(axis).startsWith('Day 1Day'), 'the first label would cross the chart, so it hides')
   })
 
-  it('keeps at least minTickGap pixels between the labels it draws, as Recharts does', async () => {
+  it('keeps at least minTickGap pixels between the edges of the labels it draws, as Recharts does', async () => {
     let days = Array.from({ length: 30 }, (_, index) => ({ day: `Apr ${index + 1}`, desktop: index }))
-    let tickXs = (html: string) =>
-      [...html.matchAll(/<g data-slot="chart-tick"><text x="([\d.]+)"/g)].map((match) => Number(match[1]))
-    let labelsOf = (gap?: number) =>
-      chart(
-        <BarChart data={days}>
-          <XAxis dataKey="day" tickLine={false} minTickGap={gap} />
-          <Bar dataKey="desktop" />
-        </BarChart>,
-      )
+    let width = (label: string) => label.length * 12 * 0.6
+    let labelsOf = async (gap?: number) =>
+      textTags(
+        fromSlot(
+          await chart(
+            <BarChart data={days}>
+              <XAxis dataKey="day" tickLine={false} minTickGap={gap} />
+              <Bar dataKey="desktop" />
+            </BarChart>,
+          ),
+          'chart-x-axis',
+        ),
+      ).map((tag) => ({ label: tag.content, x: Number(tag.attributes.get('x')) }))
     let [packed, spaced] = await Promise.all([labelsOf(), labelsOf(32)])
-    let spacedXs = tickXs(spaced)
-    assert.ok(spacedXs.length < tickXs(packed).length, 'fewer labels with the wider gap')
-    assert.match(text(spaced.slice(spaced.indexOf('<g data-slot="chart-x-axis"'))), /Apr 30/)
-    for (let index = 1; index < spacedXs.length; index++) {
-      assert.ok(spacedXs[index]! - spacedXs[index - 1]! > 32, `labels ${index - 1} and ${index} keep the gap`)
+    assert.ok(spaced.length < packed.length, 'fewer labels with the wider gap')
+    assert.equal(spaced.at(-1)?.label, 'Apr 30')
+    for (let [labels, gap] of [
+      [packed, 4],
+      [spaced, 32],
+    ] as const) {
+      for (let index = 1; index < labels.length; index++) {
+        let [left, right] = [labels[index - 1]!, labels[index]!]
+        let room = right.x - width(right.label) / 2 - (left.x + width(left.label) / 2)
+        assert.ok(room >= gap - 0.01, `${left.label} and ${right.label} keep ${gap}px between their edges, got ${room}`)
+      }
     }
   })
 
