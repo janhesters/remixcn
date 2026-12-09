@@ -619,7 +619,7 @@ describe('Input OTP', () => {
     assert.deepEqual(await received(page), ['code=007123'])
   })
 
-  it("sends the Form example's complete code only with Verify, as the reference does", async (t) => {
+  it("sends the Form example's code only with Verify, where the reference's Verify sits outside any form and sends nothing", async (t) => {
     let { page } = await open(t)
     await page.evaluate(() => {
       let submits = { count: 0 }
