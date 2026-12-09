@@ -103,6 +103,13 @@ describe('parseShard', () => {
       assert.equal(parseShard(value), undefined, value)
     }
   })
+
+  it('refuses a shard or count past the safe integers, which no longer reads as the number written', () => {
+    assert.deepEqual(parseShard('1/9007199254740991'), { index: 1, count: Number.MAX_SAFE_INTEGER })
+    for (let value of ['1/9007199254740992', '9007199254740993/9007199254740993', `1/${'9'.repeat(400)}`]) {
+      assert.equal(parseShard(value), undefined, value)
+    }
+  })
 })
 
 describe('splitFiles', () => {
@@ -410,6 +417,15 @@ describe('the end-to-end shards', () => {
     for (let project of projects) {
       for (let file of Object.keys(e2e.shards!.seconds[project]!))
         assert.ok(suite.includes(file), `${project}: ${file}`)
+    }
+  })
+
+  it('give a shard no files when its count leaves a shard without one, before planning that many shards', () => {
+    let three = ['test/a.test.e2e.ts', 'test/b.test.e2e.ts', 'test/c.test.e2e.ts']
+
+    assert.deepEqual(laneFiles(e2e, three, { shard: { index: 3, count: 3 } }), ['test/c.test.e2e.ts'])
+    for (let count of [4, Number.MAX_SAFE_INTEGER]) {
+      assert.deepEqual(laneFiles(e2e, three, { shard: { index: 1, count } }), [], String(count))
     }
   })
 

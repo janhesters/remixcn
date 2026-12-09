@@ -204,12 +204,30 @@ describe('check', () => {
     let { status, stdout } = runCheck('stuck', ['e2e', '--shard', '2/2'])
 
     assert.equal(status, 1, stdout)
-    assert.match(stdout, /^ {2}✗ e2e \(shard 2\/2\): shard 2\/2 has no test files, so it proves nothing$/m)
+    assert.match(
+      stdout,
+      /^ {2}✗ e2e \(shard 2\/2\): 2 shards split only 1 test file, so some shard has none and proves nothing$/m,
+    )
     assert.doesNotMatch(stdout, /^stuck /m)
   })
 
+  it(
+    'fails every shard of a count that leaves one without files, without planning that many',
+    { timeout: 60_000 },
+    () => {
+      let { status, stdout } = runCheck('shards', ['e2e', '--shard', '1/9007199254740991'])
+
+      assert.equal(status, 1, stdout)
+      assert.match(
+        stdout,
+        /^ {2}✗ e2e \(shard 1\/9007199254740991\): 9007199254740991 shards split only 3 test files, so some shard has none and proves nothing$/m,
+      )
+      assert.doesNotMatch(stdout, /^files: /m)
+    },
+  )
+
   it('rejects a shard it cannot read, and a shard of lanes without shards', () => {
-    for (let value of ['3/2', '0/2', 'one']) {
+    for (let value of ['3/2', '0/2', 'one', '1/9007199254740992']) {
       let { status, output } = runCheck('shards', ['e2e', '--shard', value])
       assert.equal(status, 1, value)
       assert.ok(

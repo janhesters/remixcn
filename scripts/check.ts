@@ -10,7 +10,7 @@ import { setTimeout as delay } from 'node:timers/promises'
 import { pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
 
-import { laneArgs, laneFiles, lanes, parseShard, planLanes, readPassCount } from './lanes.ts'
+import { laneArgs, laneFiles, lanes, parseShard, planLanes, readPassCount, testFiles } from './lanes.ts'
 import type { Lane, LanePlan, Shard } from './lanes.ts'
 import { waitForExit } from './processes.ts'
 import { judgeRetry, onlyPattern, planRetry, readFilesReport } from './retry.ts'
@@ -250,7 +250,12 @@ async function runLane(lane: Lane, project: string | undefined, prefix: string, 
   process.stdout.write(`\n▸ ${name}: ${lane.checks}\n`)
   // A shard without files would run the whole lane, or nothing, so it fails instead.
   if (shard && lane.shards && files.length === 0) {
-    return { ...result, problem: `shard ${shard.index}/${shard.count} has no test files, so it proves nothing` }
+    let total = testFiles(lane, workspaceFiles).length
+    let problem =
+      shard.count > total
+        ? `${shard.count} shards split only ${total} test ${total === 1 ? 'file' : 'files'}, so some shard has none and proves nothing`
+        : `shard ${shard.index}/${shard.count} has no test files, so it proves nothing`
+    return { ...result, problem }
   }
   if (shard && lane.shards) result.files = files.length
 
