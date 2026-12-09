@@ -6,10 +6,16 @@ import type { TestContext } from 'remix/test'
 
 import { findAccessibilityViolations } from './accessibility.ts'
 import { createTerminalExamples } from './fixtures/terminal/server.tsx'
+import { createHold } from './held-entry.ts'
+import type { Hold } from './held-entry.ts'
+
+const isModule = (url: URL) => /\.(ts|tsx|js)$/.test(url.pathname)
 
 // Pages open with reduced motion, so panels move in 0s and running titles
-// don't shimmer. With clock, page timers run only inside runFor.
-async function open(t: TestContext, { clock = false, hydrate = true } = {}) {
+// don't shimmer. With clock, page timers run only inside runFor. With hold,
+// the page's modules wait for its release, so the test first reads the
+// server's HTML.
+async function open(t: TestContext, { clock = false, hold }: { clock?: boolean; hold?: Hold } = {}) {
   let examples = await createTerminalExamples()
   t.after(() => examples.close())
 
@@ -24,8 +30,15 @@ async function open(t: TestContext, { clock = false, hydrate = true } = {}) {
     await page.clock.install()
     await page.clock.pauseAt(Date.now() + 1000)
   }
-  await page.goto('/')
-  if (hydrate) await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+  if (hold) {
+    await hold.attach(page, isModule)
+    // The module scripts wait, so the page never reaches DOMContentLoaded until they're released.
+    await page.goto('/', { waitUntil: 'commit' })
+    await page.waitForFunction(() => document.readyState !== 'loading')
+  } else {
+    await page.goto('/')
+    await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+  }
   async function newContext(options: BrowserContextOptions) {
     let context = await page
       .context()
@@ -263,8 +276,11 @@ describe('Terminal and Test Results examples', () => {
   })
 
   it('render the first state on the server, keep it through hydration, and read without JavaScript', async (t) => {
-    let { page, server, newContext } = await open(t, { hydrate: false })
+    let hold = createHold(t)
+    let { page, server, newContext } = await open(t, { hold })
     let before = await states(page)
+    assert.equal(await page.locator('html[data-ready]').count(), 0, 'the first states come from the server')
+    hold.release()
     await page.locator('html[data-ready]').waitFor({ state: 'attached' })
     assert.deepEqual(await states(page), before)
 
