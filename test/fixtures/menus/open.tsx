@@ -6,7 +6,7 @@
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { InfoIcon } from '#remixcn/lib/icons.tsx'
+import { InfoIcon, SearchIcon } from '#remixcn/lib/icons.tsx'
 import { buttonVariants } from '#remixcn/ui/button.tsx'
 import {
   DropdownMenu,
@@ -179,7 +179,9 @@ export const OpenNavigationMenu = clientEntry(import.meta.url, function OpenNavi
 /**
  * A panel's landmark names, in every way a menu, a button or the panel takes
  * a name: a menu named by a heading, an icon button with a label, panels the
- * app names itself, and a menu without a name.
+ * app names itself, and a menu without a name. Ledger's buttons have their own
+ * id, or label references that are all or partly missing; Payments' panels
+ * have blank names beside or without a name of their own.
  */
 export const NavigationMenuNames = clientEntry(import.meta.url, function NavigationMenuNames() {
   return () => (
@@ -210,6 +212,81 @@ export const NavigationMenuNames = clientEntry(import.meta.url, function Navigat
                 Export formats
               </p>
               <NavigationMenuLink href="#csv">CSV</NavigationMenuLink>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+        </NavigationMenuList>
+      </NavigationMenu>
+      <span id="navigation-names-monthly" hidden>
+        Monthly
+      </span>
+      <NavigationMenu aria-label="Ledger">
+        <NavigationMenuList>
+          <NavigationMenuItem>
+            <NavigationMenuTrigger id="navigation-names-reports">Reports</NavigationMenuTrigger>
+            <NavigationMenuContent>
+              <NavigationMenuLink href="#revenue">Revenue</NavigationMenuLink>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+          <NavigationMenuItem>
+            <NavigationMenuTrigger aria-labelledby="navigation-names-missing">Drafts</NavigationMenuTrigger>
+            <NavigationMenuContent>
+              <NavigationMenuLink href="#all-drafts">All drafts</NavigationMenuLink>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+          <NavigationMenuItem>
+            <NavigationMenuTrigger aria-label="Search" aria-labelledby="navigation-names-missing navigation-names-gone">
+              <SearchIcon />
+            </NavigationMenuTrigger>
+            <NavigationMenuContent>
+              <NavigationMenuLink href="#find-invoice">Find an invoice</NavigationMenuLink>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+          <NavigationMenuItem>
+            <NavigationMenuTrigger
+              id="navigation-names-totals"
+              aria-labelledby="navigation-names-missing navigation-names-monthly navigation-names-totals"
+            >
+              Totals
+            </NavigationMenuTrigger>
+            <NavigationMenuContent>
+              <NavigationMenuLink href="#by-month">By month</NavigationMenuLink>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+        </NavigationMenuList>
+      </NavigationMenu>
+      <NavigationMenu aria-label="Payments">
+        <NavigationMenuList>
+          <NavigationMenuItem>
+            <NavigationMenuTrigger>Customers</NavigationMenuTrigger>
+            <NavigationMenuContent aria-label={undefined} aria-labelledby={undefined}>
+              <NavigationMenuLink href="#customer-list">Customer list</NavigationMenuLink>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+          <NavigationMenuItem>
+            <NavigationMenuTrigger>Vendors</NavigationMenuTrigger>
+            <NavigationMenuContent aria-label="" aria-labelledby="">
+              <NavigationMenuLink href="#vendor-list">Vendor list</NavigationMenuLink>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+          <NavigationMenuItem>
+            <NavigationMenuTrigger>Taxes</NavigationMenuTrigger>
+            <NavigationMenuContent aria-label="  " aria-labelledby=" ">
+              <NavigationMenuLink href="#tax-rates">Tax rates</NavigationMenuLink>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+          <NavigationMenuItem>
+            <NavigationMenuTrigger>Refunds</NavigationMenuTrigger>
+            <NavigationMenuContent aria-label="Refund history" aria-labelledby=" ">
+              <NavigationMenuLink href="#refunds">Past refunds</NavigationMenuLink>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+          <NavigationMenuItem>
+            <NavigationMenuTrigger>Payouts</NavigationMenuTrigger>
+            <NavigationMenuContent aria-label="" aria-labelledby="navigation-names-payouts">
+              <p id="navigation-names-payouts" mix={status}>
+                Payout schedule
+              </p>
+              <NavigationMenuLink href="#payout-dates">Payout dates</NavigationMenuLink>
             </NavigationMenuContent>
           </NavigationMenuItem>
         </NavigationMenuList>

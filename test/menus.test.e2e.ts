@@ -544,6 +544,31 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     await check('Support', 'Support', 'Contact')
     assert.equal(await landmark('Archive in Invoices').count(), 0)
     assert.equal(await landmark('Export in Invoices').count(), 0)
+
+    // A button with its own id: the panel points at that id, and the button still controls the panel.
+    let reports = names.getByRole('button', { name: 'Reports', exact: true })
+    assert.equal(await reports.getAttribute('id'), 'navigation-names-reports')
+    await reports.click()
+    let panel = landmark('Reports in Ledger')
+    await panel.waitFor()
+    assert.equal(await panel.count(), 1)
+    assert.equal(await panel.getByRole('link', { name: 'Revenue', exact: true }).count(), 1)
+    assert.equal((await panel.getAttribute('aria-labelledby'))!.split(' ')[0], 'navigation-names-reports')
+    assert.equal(await reports.getAttribute('aria-controls'), await panel.getAttribute('id'))
+    assert.equal(await reports.getAttribute('aria-expanded'), 'true')
+    await page.keyboard.press('Escape')
+    await panel.waitFor({ state: 'hidden' })
+    // Buttons whose label references are all missing, named by their text or their label, and one
+    // whose references partly resolve, named by those in order: a hidden word, then the button itself.
+    await check('Drafts', 'Drafts in Ledger', 'All drafts')
+    await check('Search', 'Search in Ledger', 'Find an invoice')
+    await check('Monthly Totals', 'Monthly Totals in Ledger', 'By month')
+    // Panels with an undefined, empty or blank name keep the one they make, and a name beside a blank one stays.
+    await check('Customers', 'Customers in Payments', 'Customer list')
+    await check('Vendors', 'Vendors in Payments', 'Vendor list')
+    await check('Taxes', 'Taxes in Payments', 'Tax rates')
+    await check('Refunds', 'Refund history', 'Past refunds')
+    await check('Payouts', 'Payout schedule', 'Payout dates')
   })
 
   it('open a dropdown and a menubar menu on a press, run the item it ends on once, and close it when it ends outside', async (t) => {

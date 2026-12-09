@@ -110,13 +110,18 @@ interface RootApi {
 
 interface ItemApi {
   value: string
+  /** The id the button renders: its own `id`, or `generatedTriggerId`. */
   triggerId: string
+  generatedTriggerId: string
   contentId: string
   trigger: HTMLElement | null
   content: HTMLElement | null
   /** The ids the button's own `aria-labelledby` names, which a panel in a portal points at directly. */
   triggerLabelledBy: string | undefined
 }
+
+/** A name or id prop with text, or `undefined` for an omitted, empty or whitespace-only one. */
+const nonblank = (value: string | undefined) => (value?.trim() ? value : undefined)
 
 function useRoot(handle: { context: { get(type: unknown): unknown } }, part: string) {
   let api = handle.context.get(NavigationMenu) as RootApi | undefined
@@ -373,6 +378,7 @@ export function NavigationMenuItem(handle: Handle<NavigationMenuItemProps, ItemA
   let item: ItemApi = {
     value: handle.id,
     triggerId: `${handle.id}-trigger`,
+    generatedTriggerId: `${handle.id}-trigger`,
     contentId: `${handle.id}-content`,
     trigger: null,
     content: null,
@@ -465,15 +471,16 @@ export function NavigationMenuTrigger(handle: Handle<Props<'button'>>) {
   return () => {
     let root = useRoot(handle, 'NavigationMenuTrigger')
     let item = useItem(handle, 'NavigationMenuTrigger')
-    let { type = 'button', disabled, children, mix, ...props } = handle.props
+    let { id, type = 'button', disabled, children, mix, ...props } = handle.props
     let open = root.value === item.value
+    item.triggerId = nonblank(id) ?? item.generatedTriggerId
     item.triggerLabelledBy = props['aria-labelledby']
 
     return (
       <button
         data-slot="navigation-menu-trigger"
-        id={item.triggerId}
         {...props}
+        id={item.triggerId}
         type={type}
         disabled={disabled}
         data-value={item.value}
@@ -644,6 +651,17 @@ const contentStyles = css(
 const idrefs = (value: string | undefined) => value?.trim().split(/\s+/).filter(Boolean) ?? []
 
 /**
+ * The elements the button's `aria-labelledby` names that exist in its
+ * document or shadow root, in their order, or the button itself when none
+ * does, so the name falls back to its `aria-label` or text, as the button's own does.
+ */
+function triggerLabels(item: ItemApi) {
+  let tree = item.trigger?.getRootNode() as Document | ShadowRoot | undefined
+  let found = idrefs(item.triggerLabelledBy).filter((id) => tree?.getElementById?.(id))
+  return found.length > 0 ? found : [item.triggerId]
+}
+
+/**
  * The name of a panel in a portal: its button's, then `in` and the menu's,
  * such as Reports in Billing, or the button's alone in an unnamed menu. It
  * points at each element that names them, since a name never follows the
@@ -651,15 +669,12 @@ const idrefs = (value: string | undefined) => value?.trim().split(/\s+/).filter(
  * the hidden part between them.
  */
 function portalName(root: RootApi, item: ItemApi) {
-  let button = idrefs(item.triggerLabelledBy)
   let menu = idrefs(root.name['aria-labelledby'])
   let label = root.name['aria-label']?.trim()
   let connector = menu.length > 0 ? 'in' : label ? `in ${label}` : null
   let connectorId = `${item.contentId}-name`
   return {
-    labelledBy: [...(button.length > 0 ? button : [item.triggerId]), ...(connector ? [connectorId] : []), ...menu].join(
-      ' ',
-    ),
+    labelledBy: [...triggerLabels(item), ...(connector ? [connectorId] : []), ...menu].join(' '),
     connector,
     connectorId,
   }
@@ -676,11 +691,13 @@ export function NavigationMenuContent(handle: Handle<Omit<Props<'div'>, 'id'>>) 
   return () => {
     let root = useRoot(handle, 'NavigationMenuContent')
     let item = useItem(handle, 'NavigationMenuContent')
-    let { mix, children, ...props } = handle.props
+    let { mix, children, 'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledBy, ...props } = handle.props
     let open = root.value === item.value
     let target = root.running && root.portals(item.content) ? portalTarget(item.trigger) : null
-    let named = Boolean(props['aria-label']?.trim() || props['aria-labelledby']?.trim())
-    let name = target && !named ? portalName(root, item) : null
+    // A blank name is no name, so the panel keeps the one it makes.
+    let label = nonblank(ariaLabel)
+    let labelledBy = nonblank(ariaLabelledBy)
+    let name = target && !label && !labelledBy ? portalName(root, item) : null
 
     return (
       <PopupPortal target={target} surface={() => item.content} tabOrder={open}>
@@ -689,8 +706,9 @@ export function NavigationMenuContent(handle: Handle<Omit<Props<'div'>, 'id'>>) 
           {...target?.inherited}
           // Out of the <nav>, its links stay in a landmark, as Base UI's Popup renders a nav, named after its button.
           {...(target ? { role: 'navigation' } : null)}
-          {...(name ? { 'aria-labelledby': name.labelledBy } : null)}
           {...props}
+          aria-label={label}
+          aria-labelledby={name ? name.labelledBy : labelledBy}
           id={item.contentId}
           popover={root.running ? 'manual' : 'auto'}
           data-open={open ? '' : undefined}

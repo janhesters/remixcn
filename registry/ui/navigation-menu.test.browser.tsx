@@ -388,6 +388,118 @@ describe('NavigationMenu in the browser', () => {
     assert.equal(panels('Export').hasAttribute('aria-label'), false)
   })
 
+  it('keeps the name it makes with a button id of its own, missing button labels and blank panel names', async (t) => {
+    let { container } = mount(
+      t,
+      <div>
+        <span id="month-word">Monthly</span>
+        <span id="totals-word">totals</span>
+        <NavigationMenu aria-label="Ledger">
+          <NavigationMenuList>
+            <NavigationMenuItem>
+              <NavigationMenuTrigger id="reports-button">Reports</NavigationMenuTrigger>
+              <NavigationMenuContent>
+                <NavigationMenuLink href="#revenue">Revenue</NavigationMenuLink>
+              </NavigationMenuContent>
+            </NavigationMenuItem>
+            <NavigationMenuItem>
+              <NavigationMenuTrigger id="  ">Spaced</NavigationMenuTrigger>
+              <NavigationMenuContent>
+                <NavigationMenuLink href="#spaced">Spaced</NavigationMenuLink>
+              </NavigationMenuContent>
+            </NavigationMenuItem>
+            <NavigationMenuItem>
+              <NavigationMenuTrigger aria-labelledby="gone-one gone-two">Drafts</NavigationMenuTrigger>
+              <NavigationMenuContent>
+                <NavigationMenuLink href="#drafts">All drafts</NavigationMenuLink>
+              </NavigationMenuContent>
+            </NavigationMenuItem>
+            <NavigationMenuItem>
+              <NavigationMenuTrigger aria-label="Search" aria-labelledby="gone-one">
+                ⌕
+              </NavigationMenuTrigger>
+              <NavigationMenuContent>
+                <NavigationMenuLink href="#find">Find</NavigationMenuLink>
+              </NavigationMenuContent>
+            </NavigationMenuItem>
+            <NavigationMenuItem>
+              <NavigationMenuTrigger aria-labelledby="gone-one month-word gone-two totals-word">
+                Summary
+              </NavigationMenuTrigger>
+              <NavigationMenuContent>
+                <NavigationMenuLink href="#summary">By month</NavigationMenuLink>
+              </NavigationMenuContent>
+            </NavigationMenuItem>
+            <NavigationMenuItem>
+              <NavigationMenuTrigger>Customers</NavigationMenuTrigger>
+              <NavigationMenuContent aria-label={undefined} aria-labelledby={undefined}>
+                <NavigationMenuLink href="#customers">Customer list</NavigationMenuLink>
+              </NavigationMenuContent>
+            </NavigationMenuItem>
+            <NavigationMenuItem>
+              <NavigationMenuTrigger>Vendors</NavigationMenuTrigger>
+              <NavigationMenuContent aria-label="" aria-labelledby="">
+                <NavigationMenuLink href="#vendors">Vendor list</NavigationMenuLink>
+              </NavigationMenuContent>
+            </NavigationMenuItem>
+            <NavigationMenuItem>
+              <NavigationMenuTrigger>Taxes</NavigationMenuTrigger>
+              <NavigationMenuContent aria-label="  " aria-labelledby={' \t'}>
+                <NavigationMenuLink href="#taxes">Tax rates</NavigationMenuLink>
+              </NavigationMenuContent>
+            </NavigationMenuItem>
+            <NavigationMenuItem>
+              <NavigationMenuTrigger>Refunds</NavigationMenuTrigger>
+              <NavigationMenuContent aria-label="Refund history" aria-labelledby=" ">
+                <NavigationMenuLink href="#refunds">Past refunds</NavigationMenuLink>
+              </NavigationMenuContent>
+            </NavigationMenuItem>
+            <NavigationMenuItem>
+              <NavigationMenuTrigger>Payouts</NavigationMenuTrigger>
+              <NavigationMenuContent aria-label="" aria-labelledby="month-word">
+                <NavigationMenuLink href="#payouts">Payout dates</NavigationMenuLink>
+              </NavigationMenuContent>
+            </NavigationMenuItem>
+          </NavigationMenuList>
+        </NavigationMenu>
+      </div>,
+    )
+    await settle()
+    let button = (text: string) =>
+      [...container.querySelectorAll<HTMLElement>('[data-slot="navigation-menu-trigger"]')].find(
+        (element) => element.textContent!.trim() === text,
+      )!
+    let panel = (text: string) => document.getElementById(button(text).getAttribute('aria-controls')!)!
+    let refs = (text: string) => panel(text).getAttribute('aria-labelledby')?.split(' ')
+    let connector = (text: string) => `${panel(text).id}-name`
+    assert.equal(panel('Reports').parentElement, document.body)
+
+    assert.equal(button('Reports').id, 'reports-button')
+    assert.deepEqual(refs('Reports'), ['reports-button', connector('Reports')], 'the id the button renders')
+    assert.notEqual(button('Spaced').id.trim(), '', 'a blank id gives way to the one made for it')
+    assert.deepEqual(refs('Spaced'), [button('Spaced').id, connector('Spaced')])
+
+    // With every reference missing, the panel points at the button, whose label or text names it.
+    assert.deepEqual(refs('Drafts'), [button('Drafts').id, connector('Drafts')])
+    assert.deepEqual(refs('⌕'), [button('⌕').id, connector('⌕')])
+    assert.deepEqual(
+      refs('Summary'),
+      ['month-word', 'totals-word', connector('Summary')],
+      'the ones that exist, in order',
+    )
+
+    for (let text of ['Customers', 'Vendors', 'Taxes']) {
+      assert.deepEqual(refs(text), [button(text).id, connector(text)], text)
+      assert.equal(panel(text).hasAttribute('aria-label'), false, text)
+      assert.equal(panel(text).querySelector('[hidden]')?.textContent, 'in Ledger', text)
+    }
+    assert.equal(panel('Refunds').getAttribute('aria-label'), 'Refund history')
+    assert.equal(panel('Refunds').hasAttribute('aria-labelledby'), false)
+    assert.equal(panel('Payouts').getAttribute('aria-labelledby'), 'month-word')
+    assert.equal(panel('Payouts').hasAttribute('aria-label'), false)
+    assert.equal(panel('Payouts').querySelector('[hidden]'), null)
+  })
+
   it('reports each change with a reason, follows a value the app controls, and keeps it when canceled', async (t) => {
     let changes: Array<[string | null, NavigationMenuValueChangeReason]> = []
     function Controlled(handle: Handle) {
