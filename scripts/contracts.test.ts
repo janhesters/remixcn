@@ -1292,9 +1292,31 @@ jobs:
 
     assert.deepEqual(checkPagesWorkflow(fromCommit), [
       '"./.github/actions/pages-artifact-wait": pin each action to a full commit SHA',
-      'check out the artifact wait from the workflow\'s own revision, as "ref: ${{ github.sha }}", into .pages-workflow, with "persist-credentials: false"',
+      'check out the artifact wait with actions/checkout pinned to a full commit SHA, from the workflow\'s own revision, as "ref: ${{ github.sha }}", into .pages-workflow, with "persist-credentials: false"',
       'install the artifact wait\'s client from its lockfile without scripts, as "npm ci --ignore-scripts"',
       'wait with ./.pages-workflow/.github/actions/pages-artifact-wait for "name: github-pages", the deploy action\'s artifact, and the "artifact-id" of the upload step, "id: upload"',
+    ])
+  })
+
+  it("reports the wait's sparse checkout run by another pinned action or an unpinned checkout", () => {
+    let waitCheckout = `      - name: Check out the artifact wait\n        uses: actions/checkout@${sha} # v7.0.1\n`
+    let otherAction = workflow.replace(
+      waitCheckout,
+      `      - name: Check out the artifact wait\n        uses: acme/checkout@${sha} # v1.0.0\n`,
+    )
+
+    assert.deepEqual(checkPagesWorkflow(otherAction), [
+      'check out the artifact wait with actions/checkout pinned to a full commit SHA, from the workflow\'s own revision, as "ref: ${{ github.sha }}", into .pages-workflow, with "persist-credentials: false"',
+    ])
+
+    let unpinned = workflow.replace(
+      waitCheckout,
+      '      - name: Check out the artifact wait\n        uses: actions/checkout@v7\n',
+    )
+
+    assert.deepEqual(checkPagesWorkflow(unpinned), [
+      '"actions/checkout@v7": pin each action to a full commit SHA',
+      'check out the artifact wait with actions/checkout pinned to a full commit SHA, from the workflow\'s own revision, as "ref: ${{ github.sha }}", into .pages-workflow, with "persist-credentials: false"',
     ])
   })
 

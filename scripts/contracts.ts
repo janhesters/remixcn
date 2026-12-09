@@ -705,6 +705,15 @@ function quoted(values: string[]) {
   return values.map((value) => `"${value}"`).join(', ')
 }
 
+/** An action reference pinned to a full commit SHA, such as `actions/checkout@<sha>`. */
+const pinnedAction = /^[\w.-]+\/[\w./-]+@[0-9a-f]{40}$/
+
+/** Whether a trimmed step line runs `action` pinned to a full commit SHA, with or without a version comment. */
+function usesPinned(line: string, action: string): boolean {
+  let reference = /^(?:- )?uses:\s*([^\s#]+)(?:\s+#.*)?$/.exec(line)?.[1]
+  return reference !== undefined && reference.startsWith(`${action}@`) && pinnedAction.test(reference)
+}
+
 /**
  * The rules every workflow keeps: free hosted runners, actions pinned to a
  * commit, caches without fallback keys, and no secrets.
@@ -722,8 +731,7 @@ function checkRunnerAndInputs(workflow: string, localActions: readonly string[] 
 
   for (let [, action] of workflow.matchAll(/^\s*(?:- )?uses:\s*([^\s#]+)/gm)) {
     let local = /^\.\/\.github\/workflows\/[\w.-]+\.yml$/.test(action) || localActions.includes(action)
-    if (!local && !/^[\w.-]+\/[\w./-]+@[0-9a-f]{40}$/.test(action))
-      problems.push(`"${action}": pin each action to a full commit SHA`)
+    if (!local && !pinnedAction.test(action)) problems.push(`"${action}": pin each action to a full commit SHA`)
   }
 
   if (/^\s*restore-keys:/m.test(workflow)) {
@@ -908,27 +916,31 @@ function workflowSteps(workflow: string): { at: number; lines: string[] }[] {
 /**
  * Checks the Pages workflow's wait for its upload (#836): after the upload
  * check, it checks out the workflow's own revision into `pagesWaitCheckout`
- * without credentials, installs the wait's client from its lockfile without
- * lifecycle scripts, and runs the wait within a step timeout of at most two
- * minutes, for the deploy action's artifact name and the upload step's ID,
- * before the deploy action. No step runs on a condition or goes on after an
+ * with `actions/checkout` pinned to a full commit SHA, without credentials,
+ * installs the wait's client from its lockfile without lifecycle scripts, and
+ * runs the wait within a step timeout of at most two minutes, for the deploy
+ * action's artifact name and the upload step's ID, before the deploy action. No step runs on a condition or goes on after an
  * error, so a failed wait stops the deployment.
  */
 function checkPagesWait(workflow: string, uploadCheck: number, deploy: number): string[] {
   let problems: string[] = []
   let steps = workflowSteps(workflow)
-  let find = (...lines: string[]) => steps.find((step) => lines.every((line) => step.lines.includes(line)))?.at ?? -1
+  let find = (lines: string[], holds: (step: { lines: string[] }) => boolean = () => true) =>
+    steps.find((step) => holds(step) && lines.every((line) => step.lines.includes(line)))?.at ?? -1
 
   let checkout = find(
-    'ref: ${{ github.sha }}',
-    `path: ${pagesWaitCheckout}`,
-    `sparse-checkout: ${pagesWaitAction.slice(`./${pagesWaitCheckout}/`.length)}`,
-    'persist-credentials: false',
+    [
+      'ref: ${{ github.sha }}',
+      `path: ${pagesWaitCheckout}`,
+      `sparse-checkout: ${pagesWaitAction.slice(`./${pagesWaitCheckout}/`.length)}`,
+      'persist-credentials: false',
+    ],
+    (step) => step.lines.some((line) => usesPinned(line, 'actions/checkout')),
   )
-  let install = find(
+  let install = find([
     `working-directory: ${pagesWaitAction.slice(2)}`,
     'run: npm ci --ignore-scripts --no-audit --no-fund',
-  )
+  ])
   let waitStep = steps.find((step) => step.lines.includes(`uses: ${pagesWaitAction}`))
   let wait = waitStep?.at ?? -1
   let limit = waitStep?.lines.find((line) => line.startsWith('timeout-minutes: '))?.slice('timeout-minutes: '.length)
@@ -941,7 +953,7 @@ function checkPagesWait(workflow: string, uploadCheck: number, deploy: number): 
 
   if (checkout === -1) {
     problems.push(
-      `check out the artifact wait from the workflow's own revision, as "ref: \${{ github.sha }}", into ${pagesWaitCheckout}, with "persist-credentials: false"`,
+      `check out the artifact wait with actions/checkout pinned to a full commit SHA, from the workflow's own revision, as "ref: \${{ github.sha }}", into ${pagesWaitCheckout}, with "persist-credentials: false"`,
     )
   }
   if (install === -1) {
