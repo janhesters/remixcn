@@ -18,6 +18,12 @@ export const entries: ChangelogEntry[] = [
   {
     day: '2026-12-09',
     change:
+      "Prompt Input moves focus to its cleared field when a press on Send sends, Context marks a conversation over its limit from the token counts also while the share rounds to 100, and Attachment keeps a short name's actions beside it at its natural width",
+    prs: [966],
+  },
+  {
+    day: '2026-12-09',
+    change:
       "Chat turns off Send and holds every reply's Retry while the agent answers, as AI Elements' Chat does, keeps Stop disabled until its script runs, and offers only Retry on a reply without text; Prompt Input gains sendDisabled and AI Message retryDisabled",
     prs: [959],
   },
