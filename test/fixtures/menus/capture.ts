@@ -7,7 +7,8 @@
 // panel under the pointer, the shared surface
 // after a switch to the next navigation panel, forced colors,
 // right-to-left text, a menu at 320px with text at 200%, the landmark a panel
-// takes from a button with an id of its own, and a navigation
+// takes from a button with an id of its own, an open panel's name before and
+// after its button's missing label appears, and a navigation
 // panel the browser opens natively without JavaScript.
 // Run `bun run capture:menu-examples`.
 import { mkdirSync } from 'node:fs'
@@ -47,6 +48,26 @@ async function waitOpen(page: Page, selector: string) {
     (selector) => [...document.querySelectorAll(selector)].some((element) => element.matches(':popover-open')),
     selector,
   )
+}
+
+/**
+ * Writes the accessible names of the open Drafts button and its panel, as
+ * Playwright's ARIA snapshot computes them, into the Landmark names example,
+ * so a screenshot shows them.
+ */
+async function captionDraftsNames(page: Page) {
+  let names = page.locator('[data-example="navigation-names"]')
+  let button = await names.getByRole('button', { expanded: true }).ariaSnapshot()
+  let panel = await page.getByRole('navigation', { name: /in Ledger$/ }).ariaSnapshot()
+  // Each snapshot's first line, its role, name and states, such as button "Drafts" [expanded].
+  let lines = [button, panel].map((snapshot) => /^- (\w+ "[^"]*"(?: \[[^\]]+\])*)/.exec(snapshot)?.[1] ?? snapshot)
+  await names.evaluate((example, lines) => {
+    let caption = document.createElement('pre')
+    caption.dataset.caption = ''
+    caption.style.cssText = 'margin: 1rem 0 0; font-size: 0.75rem; white-space: pre-wrap'
+    caption.textContent = `Accessible names:\n${lines.join('\n')}`
+    example.append(caption)
+  }, lines)
 }
 
 /** Presses on `target` and, with the button still down, moves the pointer onto the menu item named `item`. */
@@ -219,6 +240,41 @@ const shots: Shot[] = [
         .getByRole('button', { name: 'Reports', exact: true })
         .click()
       await page.getByRole('navigation', { name: 'Reports in Ledger', exact: true }).waitFor()
+    },
+  },
+  {
+    name: 'navigation-menu-label-missing-light',
+    width: desktop,
+    colorScheme: 'light',
+    example: 'navigation-names',
+    async prepare(page) {
+      // Drafts' label reference is missing: its open panel is the landmark Drafts in Ledger.
+      await page
+        .locator('[data-example="navigation-names"] [data-slot="navigation-menu-trigger"]', { hasText: 'Drafts' })
+        .click()
+      await page.getByRole('navigation', { name: 'Drafts in Ledger', exact: true }).waitFor()
+      await captionDraftsNames(page)
+    },
+  },
+  {
+    name: 'navigation-menu-label-resolved-light',
+    width: desktop,
+    colorScheme: 'light',
+    example: 'navigation-names',
+    async prepare(page) {
+      // The label it names appears while the panel is open: the panel becomes Unsent in Ledger.
+      await page
+        .locator('[data-example="navigation-names"] [data-slot="navigation-menu-trigger"]', { hasText: 'Drafts' })
+        .click()
+      await page.getByRole('navigation', { name: 'Drafts in Ledger', exact: true }).waitFor()
+      await page.evaluate(() => {
+        let span = document.createElement('span')
+        span.id = 'navigation-names-missing'
+        span.textContent = 'Unsent'
+        document.querySelector('[data-example="navigation-names"]')!.append(span)
+      })
+      await page.getByRole('navigation', { name: 'Unsent in Ledger', exact: true }).waitFor()
+      await captionDraftsNames(page)
     },
   },
   {

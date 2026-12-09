@@ -569,6 +569,53 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     await check('Payouts', 'Payout schedule', 'Payout dates')
   })
 
+  it('renames an open navigation panel as its button’s label appears and goes', async (t) => {
+    let { page } = await open(t)
+    let names = example(page, 'navigation-names')
+    let landmark = (name: string) => page.getByRole('navigation', { name, exact: true })
+    // Search names itself with the same missing reference, so the open button is the one that counts.
+    let expanded = (name: string) => names.getByRole('button', { name, exact: true, expanded: true })
+    let drafts = names.locator('[data-slot="navigation-menu-trigger"]', { hasText: 'Drafts' })
+    // The button's one label reference, missing until the page adds it.
+    let label = () =>
+      page.evaluate(() => {
+        let span = document.createElement('span')
+        span.id = 'navigation-names-missing'
+        span.textContent = 'Unsent'
+        document.querySelector('[data-example="navigation-names"]')!.append(span)
+      })
+    let unlabel = () => page.evaluate(() => document.getElementById('navigation-names-missing')!.remove())
+
+    await drafts.click()
+    await landmark('Drafts in Ledger').waitFor()
+    assert.equal(await expanded('Drafts').count(), 1)
+
+    await label()
+    await landmark('Unsent in Ledger').waitFor()
+    assert.equal(await expanded('Unsent').count(), 1, 'the button takes the label')
+    assert.equal(await expanded('Drafts').count(), 0)
+    assert.equal(await landmark('Unsent in Ledger').count(), 1, 'and so does its open panel')
+    assert.equal(await landmark('Drafts in Ledger').count(), 0)
+    assert.equal(await landmark('Unsent in Ledger').getByRole('link', { name: 'All drafts', exact: true }).count(), 1)
+
+    await unlabel()
+    await landmark('Drafts in Ledger').waitFor()
+    assert.equal(await expanded('Drafts').count(), 1, 'the button falls back to its text')
+    assert.equal(await expanded('Unsent').count(), 0)
+    assert.equal(await landmark('Drafts in Ledger').count(), 1, 'and so does its open panel')
+    assert.equal(await landmark('Unsent in Ledger').count(), 0)
+    assert.equal(await landmark('in Ledger').count(), 0, 'no reference left pointing nowhere')
+
+    // Once closed, it watches nothing; it takes the label it finds when it opens again.
+    await page.keyboard.press('Escape')
+    await landmark('Drafts in Ledger').waitFor({ state: 'hidden' })
+    await label()
+    await drafts.click()
+    await landmark('Unsent in Ledger').waitFor()
+    assert.equal(await expanded('Unsent').count(), 1)
+    assert.equal(await landmark('Unsent in Ledger').count(), 1)
+  })
+
   it('open a dropdown and a menubar menu on a press, run the item it ends on once, and close it when it ends outside', async (t) => {
     let { page } = await open(t)
     await countItemClicks(page)
