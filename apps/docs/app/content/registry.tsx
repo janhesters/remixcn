@@ -202,12 +202,21 @@ export const page: DocsPage = {
           </li>
           <li>
             Where the popup lands decides what the DOM decides: which listeners hear its events, which form owns its
-            fields, the styles and tokens it inherits, and the Tab order. A date picker in a form still submits and
-            resets with it. A listener on a wrapper around the trigger, such as one that handles the links inside it,
-            hears the popup only once you mark the wrapper with <Code>data-portal-container</Code>. A token you set on a
-            wrapper reaches the popup only from the page's root, a marked wrapper or the popup's own rule. The popup
-            keeps the text direction, language and <Code>data-theme</Code> of its trigger, and Tab moves into it and out
-            of it where you declared it. A submenu renders at the end of its menu, so it stays inside it.
+            fields, and the styles and tokens it inherits. A date picker in a form still submits and resets with it. A
+            listener on a wrapper around the trigger, such as one that handles the links inside it, hears the popup only
+            once you mark the wrapper with <Code>data-portal-container</Code>. A token you set on a wrapper reaches the
+            popup only from the page's root, a marked wrapper or the popup's own rule. The popup keeps the text
+            direction, language and <Code>data-theme</Code> of its trigger. A submenu renders at the end of its menu, so
+            it stays inside it.
+          </li>
+          <li>
+            Tab doesn't follow where a popup lands. A popup that lets Tab through, such as a popover that isn't modal,
+            keeps its place in the Tab order where you declared it. The menus differ. In Navigation Menu, Tab moves from
+            a button into its open panel and through the panel's links, and Shift+Tab from the first link goes back to
+            the button. Tab from the last link closes the panel and moves on to whatever can take focus after its
+            button, such as the next button or link. Dropdown Menu, Context Menu and Menubar close on Tab or Shift+Tab
+            instead, with every submenu, and move focus on from where the menu gives it back: the trigger, the element
+            focused when a context menu opened, or the menubar's button, so Tab leaves the menubar.
           </li>
           <li>
             A popover or dialog the browser opened, focused or took input in before your entry ran stays where it is,
