@@ -140,6 +140,40 @@ describe('Terminal and Test Results examples', () => {
     assert.equal(await focusedText(page), 'user-api.test.ts, 3 tests, 1 failed, 1 skipped')
   })
 
+  it('keep a row open or closed when a listener cancels its change, before or after the row hears it', async (t) => {
+    let { page } = await open(t)
+    let rows = [
+      example(page, 'Exit code').getByRole('button', { name: 'Ran pnpm install' }),
+      example(page, 'Exit code').getByRole('button', { name: 'pnpm lint exited with code 1' }),
+      example(page, 'Suites').getByRole('button', { name: /^Ran 8 tests/ }),
+      example(page, 'Test results states').getByRole('button', { name: /^Ran 3 tests/ }),
+    ]
+    let before = await Promise.all(rows.map((row) => row.getAttribute('aria-expanded')))
+    assert.deepEqual(before, ['false', 'true', 'true', 'false'])
+
+    // A capture listener on the document runs before the row's own, and a bubbling one after it.
+    for (let capture of [true, false]) {
+      await page.evaluate((capture) => {
+        let cancel = (event: Event) => event.preventDefault()
+        document.addEventListener('remixcn:collapsible-change', cancel, { capture })
+        Object.assign(window, {
+          stopCancelling: () => document.removeEventListener('remixcn:collapsible-change', cancel, { capture }),
+        })
+      }, capture)
+      for (let row of rows) {
+        await row.click()
+        await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+      }
+      await page.evaluate(() => (window as unknown as { stopCancelling: () => void }).stopCancelling())
+
+      let after = await Promise.all(rows.map((row) => row.getAttribute('aria-expanded')))
+      let phase = capture ? 'capture' : 'bubble'
+      assert.deepEqual(after, before, `aria-expanded after clicks a ${phase} listener cancelled: ${after.join(', ')}`)
+      assert.equal(await example(page, 'Exit code').getByText('Lockfile is up to date').count(), 0, phase)
+      await example(page, 'Suites').getByText('Expected status 200, received 500').waitFor()
+    }
+  })
+
   it('stream the demo output, keep the place of a reader who scrolls back, and follow again from the end', async (t) => {
     // The clock holds the stream while each wheel scrolls. A line that follows while Chromium's compositor
     // still applies the wheel can undo the scroll on a busy machine; the browser tests cover those orders.

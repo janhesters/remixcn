@@ -1,9 +1,11 @@
+import { on } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 import { render } from 'remix/component/test'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
+import { collapsibleChangeType } from '#remixcn/ui/collapsible.tsx'
 import { Trace } from '#remixcn/ui/trace.tsx'
 
 import { TestResults, TestResultsDemo } from './test-results.tsx'
@@ -108,6 +110,38 @@ describe('TestResults', () => {
     await act(() => run.set({ running: true, suites: undefined }))
     await act(() => run.set({ running: false, suites }))
     assert.equal(row(container, /^Ran/).getAttribute('aria-expanded'), 'true')
+  })
+
+  it('stays open or closed when a listener on it or further up cancels the change, and calls back with nothing', async (t) => {
+    let changes: string[] = []
+    let cancel = on<HTMLDivElement, typeof collapsibleChangeType>(collapsibleChangeType, (event) =>
+      event.preventDefault(),
+    )
+    let record = (command: string) => (open: boolean) => changes.push(`${command} ${open}`)
+    let { container, act } = mount(
+      t,
+      <div>
+        <Trace>
+          <TestResults command="pnpm test a" suites={suites} onOpenChange={record('a')} mix={cancel} />
+          <TestResults command="pnpm test b" suites={suites.slice(0, 1)} onOpenChange={record('b')} mix={cancel} />
+        </Trace>
+        <Trace mix={cancel}>
+          <TestResults command="pnpm test c" suites={suites} onOpenChange={record('c')} />
+          <TestResults command="pnpm test d" suites={suites.slice(0, 1)} onOpenChange={record('d')} />
+        </Trace>
+      </div>,
+    )
+    let runs = [...container.querySelectorAll<HTMLElement>('[data-test-results]')].map((run) =>
+      run.querySelector<HTMLButtonElement>('[data-slot="trace-collapsible-trigger"]')!,
+    )
+
+    for (let run of runs) await act(() => run.click())
+    await settle(act)
+    assert.deepEqual(
+      runs.map((run) => run.getAttribute('aria-expanded')),
+      ['true', 'false', 'true', 'false'],
+    )
+    assert.deepEqual(changes, [])
   })
 
   it("keeps each suite's state while the run is closed", async (t) => {

@@ -66,7 +66,7 @@ A failure to run shows the tool's `error` in place of the output, and its line a
 | `onOpenChange` | `(open: boolean) => void` | | Called when the reader opens or closes it |
 | `emptyLabel` | `string` | | As in `TerminalOutput` |
 
-Other props reach the `TraceCollapsible`. The reader's choice holds for the rest of the run; a new run (`running` turning true again) starts from `defaultOpen` again.
+Other props reach the `TraceCollapsible`. The reader's choice holds for the rest of the run; a new run (`running` turning true again) starts from `defaultOpen` again. A `collapsibleChangeType` listener that calls `preventDefault()`, in `mix` or on any ancestor, keeps the row as it is, without calling `onOpenChange`: the row decides once the event has reached every listener.
 
 ### `TerminalOutput`
 

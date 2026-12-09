@@ -55,7 +55,7 @@ The run stays one row from its start to its results, so its line stays in place 
 
 | Export | Props | |
 | --- | --- | --- |
-| `TestResults` | `command`, `suites`, `running`, `error`, `open`, `defaultOpen`, `onOpenChange` | The run. Opens by itself when it failed, unless the reader opened or closed it during that run. Other props reach the `TraceCollapsible` |
+| `TestResults` | `command`, `suites`, `running`, `error`, `open`, `defaultOpen`, `onOpenChange` | The run. Opens by itself when it failed, unless the reader opened or closed it during that run. Other props reach the `TraceCollapsible`. A `collapsibleChangeType` listener that calls `preventDefault()`, in `mix` or on any ancestor, keeps it as it is, without calling `onOpenChange` |
 | `TestSuite` | `suite`, `defaultOpen` (whether a test failed) | A file's tests. Keeps its tests' rows while it's closed |
 | `TestCase` | `test`, `defaultOpen` (true) | A test. A failure with an `error` is a row; a skipped test's title starts with "Skipped" |
 | `countTests`, `formatTestCounts` | | "14 tests, 2 failed, 1 skipped", leaving out zeros |

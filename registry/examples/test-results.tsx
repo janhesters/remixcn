@@ -244,10 +244,19 @@ export function summarizeTestResults(run: TestRun): TestRunSummary {
   return counts.failed > 0 ? { state: 'failed', status: 'error', title, counts } : { state: 'passed', title, counts }
 }
 
-/** Calls back for the row's own change only: a nested row's change event bubbles through it too. */
+/**
+ * Calls back for the row's own change only: a nested row's change event
+ * bubbles through it too. A listener on the row or on any ancestor may
+ * cancel the change, so it calls back once the event has finished its way,
+ * and only when nobody cancelled it.
+ */
 function onOwnChange(handler: (open: boolean) => void) {
   return on<HTMLDivElement, typeof collapsibleChangeType>(collapsibleChangeType, (event) => {
-    if (event.target === event.currentTarget) handler(event.open)
+    if (event.target !== event.currentTarget) return
+    // The event is dispatched from script, so this runs after its last listener.
+    queueMicrotask(() => {
+      if (!event.defaultPrevented) handler(event.open)
+    })
   })
 }
 

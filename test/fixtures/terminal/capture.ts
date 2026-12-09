@@ -2,9 +2,10 @@
 // UI reviews: desktop and narrow pages in both themes, then states that
 // differ from the first render: the Terminal demo while it streams, the
 // output scrolled back while new lines arrive, the tests while they run,
-// keyboard focus on a suite in dark mode, the failed rows in forced colors,
-// right-to-left text in dark mode, and the rows on a narrow screen with text
-// at 200%. Run `bun run capture:terminal-examples`.
+// keyboard focus on a suite in dark mode, rows a listener kept as they were
+// after Enter, the failed rows in forced colors, right-to-left text in dark
+// mode, and the rows on a narrow screen with text at 200%. Run
+// `bun run capture:terminal-examples`.
 import { mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
@@ -35,6 +36,17 @@ const narrow = 390
 
 function example(page: Page, title: string) {
   return page.locator(`[data-example="${title}"]`).first()
+}
+
+/** Cancels every Collapsible change on the page, then presses Enter on each row, so the last one keeps focus. */
+async function pressCancelled(page: Page, rows: Array<[example: string, name: string]>) {
+  await page.evaluate(() =>
+    document.addEventListener('remixcn:collapsible-change', (event) => event.preventDefault(), { capture: true }),
+  )
+  for (let [title, name] of rows) {
+    await example(page, title).getByRole('button', { name }).focus()
+    await page.keyboard.press('Enter')
+  }
 }
 
 const shots: Shot[] = [
@@ -91,6 +103,28 @@ const shots: Shot[] = [
       await suites.getByRole('button', { name: /^auth\.test\.ts/ }).focus()
       await page.keyboard.press('Enter')
     },
+  },
+  {
+    name: 'terminal-cancelled-light',
+    width: desktop,
+    colorScheme: 'light',
+    clip: '[aria-labelledby="terminal"]',
+    prepare: (page) =>
+      pressCancelled(page, [
+        ['Exit code', 'Ran pnpm install'],
+        ['Exit code', 'pnpm lint exited with code 1'],
+      ]),
+  },
+  {
+    name: 'test-results-cancelled-light',
+    width: desktop,
+    colorScheme: 'light',
+    clip: '[aria-labelledby="test-results"]',
+    prepare: (page) =>
+      pressCancelled(page, [
+        ['Test results states', 'Ran 3 tests'],
+        ['Suites', 'Ran 8 tests'],
+      ]),
   },
   {
     name: 'failures-forced-colors',
