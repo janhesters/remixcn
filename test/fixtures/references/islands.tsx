@@ -132,9 +132,15 @@ export const ChangingFileTree = clientEntry(import.meta.url, function ChangingFi
   )
 })
 
-/** A tree whose open folders its owner keeps, with an action beside a file. */
+/**
+ * A tree whose open folders and selection its owner keeps, with an action
+ * beside a file. Removing README.md clears the selection when it was the
+ * selected file, with `null`.
+ */
 export const ControlledFileTree = clientEntry(import.meta.url, function ControlledFileTree(handle: Handle) {
   let expanded: string[] = ['src']
+  let selected: string | null = null
+  let readme = true
   let opened = ''
 
   return () => (
@@ -144,6 +150,11 @@ export const ControlledFileTree = clientEntry(import.meta.url, function Controll
         expanded={expanded}
         onExpandedChange={(next) => {
           expanded = next
+          void handle.update()
+        }}
+        selectedPath={selected}
+        onSelect={(path) => {
+          selected = path
           void handle.update()
         }}
       >
@@ -163,10 +174,24 @@ export const ControlledFileTree = clientEntry(import.meta.url, function Controll
             </FileTreeActions>
           </FileTreeFile>
         </FileTreeFolder>
-        <FileTreeFile path="README.md" name="README.md" />
+        {readme ? <FileTreeFile path="README.md" name="README.md" /> : null}
       </FileTree>
+      <div mix={rowStyles}>
+        <Button
+          variant="outline"
+          size="sm"
+          disabled={!readme}
+          mix={on('click', () => {
+            readme = false
+            if (selected === 'README.md') selected = null
+            void handle.update()
+          })}
+        >
+          Remove README.md
+        </Button>
+      </div>
       <p data-log mix={logStyles}>
-        Open: {expanded.join(', ') || 'none'}
+        Open: {expanded.join(', ') || 'none'}; selected: {selected ?? 'none'}
         {opened ? `; diff of ${opened}` : ''}
       </p>
     </div>

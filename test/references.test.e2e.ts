@@ -369,6 +369,37 @@ describe('File Tree examples', () => {
     assert.equal(await controlled.locator('[aria-current]').count(), 0)
   })
 
+  it('clear the selection when its owner passes null after the selected file is removed', async (t) => {
+    let { page, errors } = await open(t)
+    let controlled = example(page, 'Controlled')
+    let log = controlled.locator('[data-log]')
+    let readme = controlled.getByRole('button', { name: 'README.md', exact: true })
+
+    await readme.focus()
+    await page.keyboard.press('Enter')
+    await log.getByText('selected: README.md').waitFor()
+    assert.equal(await readme.getAttribute('aria-current'), 'true')
+
+    // From elsewhere, as when the agent drops the file, so focus stays on its row until it goes.
+    await controlled.getByRole('button', { name: 'Remove README.md' }).dispatchEvent('click')
+    await readme.waitFor({ state: 'detached' })
+    await log.getByText('selected: none').waitFor()
+    assert.equal(await controlled.locator('[aria-current]').count(), 0)
+    assert.equal(await focusedText(page), 'src')
+    assert.deepEqual(
+      await controlled
+        .locator('[data-slot="file-tree-row"]')
+        .evaluateAll((nodes) => nodes.map((node) => `${node.textContent} ${node.getAttribute('tabindex')}`)),
+      ['src 0', 'index.ts -1'],
+    )
+
+    await page.keyboard.press('ArrowDown')
+    await page.keyboard.press('Enter')
+    await log.getByText('selected: src/index.ts').waitFor()
+    assert.equal(await controlled.locator('[aria-current="true"]').textContent(), 'index.ts')
+    assert.deepEqual(errors, [])
+  })
+
   it('show the server state and move nothing without JavaScript', async (t) => {
     let { newPage } = await open(t, { hydrate: false })
     let still = await newPage({ javaScriptEnabled: false })

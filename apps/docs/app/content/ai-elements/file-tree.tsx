@@ -67,7 +67,7 @@ import { FileTree, FileTreeItems, folderPaths } from '#remixcn/components/file-t
       </li>
       <li>
         Pass <Code>expanded</Code> with <Code>onExpandedChange</Code>, or <Code>selectedPath</Code> with{' '}
-        <Code>onSelect</Code>, to keep the state yourself.
+        <Code>onSelect</Code>, to keep the state yourself. <Code>selectedPath={'{null}'}</Code> selects no file.
       </li>
     </List>
   ),

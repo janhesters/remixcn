@@ -46,8 +46,8 @@ export interface FileTreeProps extends Omit<Props<'div'>, 'onSelect'> {
   defaultExpanded?: readonly string[]
   /** Called with the open folders' paths after the reader opens or closes one. */
   onExpandedChange?: (expanded: string[]) => void
-  /** The selected file's path, for a tree whose owner keeps it. Update it from `onSelect`. */
-  selectedPath?: string
+  /** The selected file's path, or `null` for none, for a tree whose owner keeps it. Update it from `onSelect`. */
+  selectedPath?: string | null
   /** The path of the file selected at the start. */
   defaultSelectedPath?: string
   /** Called with a file's path when the reader picks it. */
@@ -111,7 +111,7 @@ export function FileTree(handle: Handle<FileTreeProps, FileTreeContext>) {
   let uncontrolledSelected = handle.props.defaultSelectedPath
 
   let expanded = () => handle.props.expanded ?? uncontrolledExpanded
-  let selected = () => handle.props.selectedPath ?? uncontrolledSelected
+  let selected = () => (handle.props.selectedPath === undefined ? uncontrolledSelected : handle.props.selectedPath)
 
   function setExpanded(path: string, open: boolean) {
     if (expanded().includes(path) === open) return

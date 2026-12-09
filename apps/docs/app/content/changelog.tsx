@@ -17,6 +17,11 @@ export interface ChangelogEntry {
 export const entries: ChangelogEntry[] = [
   {
     day: '2026-12-09',
+    change: 'File Tree takes selectedPath={null} for no selected file, so an owner can clear the selection',
+    prs: [997],
+  },
+  {
+    day: '2026-12-09',
     change:
       "Create's style sample draws its settings glyph on the Options menu's button, without a separate settings button that took a keyboard stop and did nothing",
     prs: [990],
