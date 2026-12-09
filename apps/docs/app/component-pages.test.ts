@@ -8,7 +8,6 @@ import { describe, it } from 'remix/test'
 
 import * as dialogExamples from '../../../registry/examples/dialog-example.tsx'
 import * as formExamples from '../../../registry/examples/form.tsx'
-import { readModuleApi } from './api.ts'
 import { arrangeExamples, componentPage } from './component-page.tsx'
 import { pages, searchEntries } from './pages.ts'
 import { shadcnAddCommand, shadcnCommands, shadcnUrlCommand } from './install.ts'
@@ -152,19 +151,27 @@ describe('the component pages', () => {
     }
   })
 
-  it('document every export of the component file, and nothing it lacks', async () => {
+  it('list in the rendered API reference every runtime export of the component file, and nothing it lacks', async () => {
     for (let page of componentPages) {
       let { target } = componentReference(page.reference!.name)
-      let api = readModuleApi(target)
+      let html = await renderToString(jsx(page.Content, {}))
+      let start = html.indexOf('id="api-reference"')
+      assert.ok(start >= 0, `${target}: the page renders no API reference`)
+      let section = html.slice(start, html.indexOf('<h2', start))
+      let types = section.indexOf('id="api-types"')
+      let exportsShown = types >= 0 ? section.slice(0, types) : section
+      let headings = [...exportsShown.matchAll(/<h3 [^>]*><code[^>]*>([^<]+)<\/code><\/h3>/g)]
+      let rows = [...exportsShown.matchAll(/role="region" aria-label="([^"]*)"[^>]*>([\s\S]*?)<\/table>/g)]
+        .filter(([, label]) => label!.endsWith(' functions and values') || label!.includes(' parts from '))
+        .flatMap(([, , table]) => [...table!.matchAll(/<tr[^>]*><td[^>]*><code[^>]*>([^<]+)<\/code><\/td>/g)])
       // A recipe's examples live in its own file: the page shows them as examples, not as parts.
       let shown = page.reference!.exampleFile === target ? page.reference!.examples : []
-      let documented = [...api.parts, ...api.events, ...api.functions, ...api.values, ...api.reexports]
-        .map((entry) => entry.name)
-        .filter((name) => !shown.includes(name))
+      let rendered = [...headings, ...rows]
+        .map(([, name]) => name!)
         .concat(shown)
         .sort()
       let runtime = Object.keys(await import(new URL(target, root).href)).sort()
-      assert.deepEqual(documented, runtime, target)
+      assert.deepEqual(rendered, runtime, `${target}: ${rendered.join(',')} vs ${runtime.join(',')}`)
     }
   })
 
