@@ -49,6 +49,7 @@ import {
   PopoverTrigger,
 } from '#remixcn/ui/popover.tsx'
 import { Tooltip, TooltipContent, TooltipTrigger } from '#remixcn/ui/tooltip.tsx'
+import { CurrencyPopover } from './dropdown.tsx'
 import { LinkHoverCard, OpenHoverCard, OpenPopover, OpenTooltip } from './open.tsx'
 
 interface ScriptEntry {
@@ -412,6 +413,50 @@ export function OverlayExamples(handle: Handle<{ stylesheets: string[]; script: 
                 <TooltipTrigger mix={buttonVariants({ variant: 'outline' })}>Archive</TooltipTrigger>
                 <TooltipContent>Moves the invoice to the archive</TooltipContent>
               </Tooltip>
+            </Example>
+          </div>
+        </Section>
+      </main>
+    </Document>
+  )
+}
+
+/**
+ * Two popovers whose dropdowns start on the browser's default choice, on a page of their own: once the entry runs,
+ * one left as it was moves to the body, and one whose choice changed before that stays where it is.
+ */
+export function DropdownExamples(handle: Handle<{ stylesheets: string[]; script: ScriptEntry }>) {
+  return () => (
+    <Document
+      title="RemixCN Popover with a native dropdown"
+      stylesheets={handle.props.stylesheets}
+      script={handle.props.script}
+    >
+      <main mix={pageStyles}>
+        <header mix={headerStyles}>
+          <h1 mix={titleStyles}>Popover with a native dropdown</h1>
+          <p mix={mutedStyles}>A synthetic test fixture with invented data, not the public site.</p>
+        </header>
+
+        <Section
+          id="dropdown"
+          title="Dropdown"
+          description="No option is marked selected, so the browser starts on the first enabled one."
+        >
+          <div mix={gridStyles}>
+            <Example title="Untouched" name="dropdown-untouched" description="Moves to the body once its script runs.">
+              <div mix={roomBelow(16)}>
+                <CurrencyPopover label="Currency" />
+              </div>
+            </Example>
+            <Example
+              title="Changed before the script"
+              name="dropdown-changed"
+              description="Stays where it is, with the choice made before the script ran."
+            >
+              <div mix={roomBelow(16)}>
+                <CurrencyPopover label="Currency" />
+              </div>
             </Example>
           </div>
         </Section>

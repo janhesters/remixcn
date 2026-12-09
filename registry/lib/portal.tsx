@@ -95,6 +95,24 @@ export function portalTarget(owner: Element | null | undefined): PortalTarget | 
   return { container, inherited: inheritedFrom(owner, container) }
 }
 
+// An option is disabled in its own right or by its group, also through a div that wraps it in the group.
+const isDisabledOption = (option: HTMLOptionElement) => {
+  let group = option.closest('optgroup, select')
+  return option.disabled || (group instanceof HTMLOptGroupElement && group.disabled)
+}
+
+/**
+ * The index of the option a dropdown starts on: its last option with a
+ * `selected` attribute, or else the first enabled one, as the browser picks
+ * it. Only a single select shown as a dropdown gets an implicit choice.
+ */
+function defaultIndex(select: HTMLSelectElement): number {
+  let options = [...select.options]
+  let explicit = options.findLastIndex((option) => option.defaultSelected)
+  if (explicit !== -1) return explicit
+  return options.findIndex((option) => !isDisabledOption(option))
+}
+
 function isDirty(field: Element) {
   if (field instanceof HTMLInputElement) {
     return field.type === 'checkbox' || field.type === 'radio'
@@ -102,8 +120,10 @@ function isDirty(field: Element) {
       : field.value !== field.defaultValue
   }
   if (field instanceof HTMLTextAreaElement) return field.value !== field.defaultValue
-  if (field instanceof HTMLSelectElement)
+  if (field instanceof HTMLSelectElement) {
+    if (!field.multiple && field.size <= 1) return field.selectedIndex !== defaultIndex(field)
     return [...field.options].some((option) => option.selected !== option.defaultSelected)
+  }
   return false
 }
 

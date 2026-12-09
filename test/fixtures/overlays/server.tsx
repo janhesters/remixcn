@@ -1,7 +1,7 @@
 // Serves the Popover, Hover Card and Tooltip examples the way a Remix app
 // would: the page through the render middleware, which resolves client
 // entries, and the stylesheets and browser modules through Remix's asset
-// server. Run `bun run overlays`.
+// server. `/dropdown` holds two popovers with a native dropdown. Run `bun run overlays`.
 import * as http from 'node:http'
 import { fileURLToPath } from 'node:url'
 
@@ -10,7 +10,7 @@ import { createRequestListener } from 'remix/node-fetch-server'
 import { render } from 'remix/middleware/render'
 import { createRouter } from 'remix/router'
 
-import { OverlayExamples } from './page.tsx'
+import { DropdownExamples, OverlayExamples } from './page.tsx'
 
 const root = fileURLToPath(new URL('../../..', import.meta.url))
 
@@ -23,7 +23,13 @@ export async function createOverlayExamples() {
     rootDir: root,
     basePath: '/assets',
     mounts: { registry: 'registry', fixture: 'test/fixtures/overlays', npm: 'node_modules' },
-    allowFiles: [...stylesheets, entry, 'test/fixtures/overlays/open.tsx', 'registry/**'],
+    allowFiles: [
+      ...stylesheets,
+      entry,
+      'test/fixtures/overlays/open.tsx',
+      'test/fixtures/overlays/dropdown.tsx',
+      'registry/**',
+    ],
     allowPackages: ['remix'],
     denyFiles: ['**/*.test.*'],
     watch: false,
@@ -33,6 +39,7 @@ export async function createOverlayExamples() {
 
   let router = createRouter({ middleware: [render({ assets })] })
   router.get('/', (context) => context.render(<OverlayExamples stylesheets={hrefs} script={script} />))
+  router.get('/dropdown', (context) => context.render(<DropdownExamples stylesheets={hrefs} script={script} />))
   router.get(
     '/assets/*',
     async ({ request }) => (await assets.fetch(request)) ?? new Response('Not found', { status: 404 }),
