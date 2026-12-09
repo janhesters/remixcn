@@ -34,7 +34,7 @@ Every other prop goes to the `<select>`: `id`, `name`, `required`, `disabled`, `
 
 ### `NativeSelectOption`
 
-An `<option>`. Inside a NativeSelect with a `value` or `defaultValue`, it is selected when its `value` matches, or its text without one. Its own `selected` wins: `selected={false}` keeps a matching option unselected, and in a single select an option with `selected` is the choice, wherever it sits among the options. The server HTML, the first render in the browser and every later render of a controlled select show the same choice. It takes the system colors `Canvas` and `CanvasText`, so the browser's list stays readable in either scheme.
+An `<option>`. Inside a NativeSelect with a `value` or `defaultValue`, it is selected when its `value` matches, or its text without one. Its own `selected` wins: `selected={false}` keeps a matching option unselected, and in a single select an option with `selected` is the choice, wherever it sits among the options. When a single select's value names an option that declines with `selected={false}`, and no option is selected before it, the first enabled option that doesn't decline is the choice, since a single select always shows one. An option inside a disabled `NativeSelectOptGroup` counts as disabled there. The server HTML, the first render in the browser and every later render of a controlled select show the same choice. It takes the system colors `Canvas` and `CanvasText`, so the browser's list stays readable in either scheme.
 
 ### `NativeSelectOptGroup`
 
@@ -65,4 +65,4 @@ An `<optgroup>` with a `label`.
 
 ## Accessibility checks
 
-Automated: the selected option in the server HTML for defaults, controlled and multiple values; an option's own `selected` against a value that disagrees, in the server HTML, once it hydrates, when it mounts in the browser and after a controlled update; reset; a choice made before hydration stays; a controlled value returns when the owner declines a change; form association; the chevron takes no clicks and mirrors in right-to-left text; a focus ring, border and chevron in forced colors; and axe-core's WCAG 2.2 A and AA rules. Screen readers weren't run. This isn't an accessibility certification.
+Automated: the selected option in the server HTML for defaults, controlled and multiple values; an option's own `selected` against a value that disagrees, and the shown and submitted choice of a single select whose value's option declines, in the server HTML, once it hydrates, when it mounts in the browser and after a controlled update; reset; a choice made before hydration stays; a controlled value returns when the owner declines a change; form association; the chevron takes no clicks and mirrors in right-to-left text; a focus ring, border and chevron in forced colors; and axe-core's WCAG 2.2 A and AA rules. Screen readers weren't run. This isn't an accessibility certification.

@@ -1,4 +1,5 @@
 import { css } from 'remix/component'
+import type { RemixNode } from 'remix/component'
 import { renderToString } from 'remix/component/server'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
@@ -138,6 +139,58 @@ describe('NativeSelect', () => {
       assert.equal(shown(controlled), 'at', `controlled, Austria ${first ? 'first' : 'last'}`)
       assert.equal(shown(starting), 'at', `defaultValue, Austria ${first ? 'first' : 'last'}`)
     }
+  })
+
+  it("selects the first enabled option that accepts when the value's option declines in a single select", async () => {
+    let currencies = (lead?: RemixNode) => [
+      lead,
+      <NativeSelectOption key="chf" value="chf" selected={false}>
+        CHF
+      </NativeSelectOption>,
+      <NativeSelectOption key="eur" value="eur">
+        EUR
+      </NativeSelectOption>,
+      <NativeSelectOption key="usd" value="usd">
+        USD
+      </NativeSelectOption>,
+    ]
+    let disabled = (
+      <NativeSelectOption key="none" value="" disabled>
+        Pick a currency
+      </NativeSelectOption>
+    )
+
+    for (let lead of [undefined, disabled]) {
+      let where = lead ? 'after a disabled option' : 'first'
+      let controlled = await renderToString(<NativeSelect value="chf">{currencies(lead)}</NativeSelect>)
+      let starting = await renderToString(<NativeSelect defaultValue="chf">{currencies(lead)}</NativeSelect>)
+
+      assert.deepEqual(selected(controlled), ['eur'], `controlled, CHF ${where}`)
+      assert.deepEqual(selected(starting), ['eur'], `defaultValue, CHF ${where}`)
+    }
+
+    let later = await renderToString(
+      <NativeSelect value="chf">
+        {currencies()}
+        <NativeSelectOption value="gbp" selected>
+          GBP
+        </NativeSelectOption>
+      </NativeSelect>,
+    )
+    assert.equal(selected(later).at(-1), 'gbp', 'a later option with its own selected still wins')
+
+    let grouped = await renderToString(
+      <NativeSelect value="chf">
+        <NativeSelectOption value="chf" selected={false}>
+          CHF
+        </NativeSelectOption>
+        <NativeSelectOptGroup label="Euro area" disabled>
+          <NativeSelectOption value="eur">EUR</NativeSelectOption>
+        </NativeSelectOptGroup>
+        <NativeSelectOption value="usd">USD</NativeSelectOption>
+      </NativeSelect>,
+    )
+    assert.deepEqual(selected(grouped), ['usd'], 'an option in a disabled group is skipped')
   })
 
   it("lets each option's own selected decide it in a multiple select", async () => {

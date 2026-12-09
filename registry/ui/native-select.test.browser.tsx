@@ -204,6 +204,43 @@ function PinnedTags(handle: Handle) {
   )
 }
 
+// The owner keeps CHF and declines every pick, but CHF's own selected declines it.
+function DecliningCurrency(handle: Handle<{ starting?: boolean; euroDisabled?: boolean }>) {
+  let currency = 'chf'
+  let owner = (value: string) => (
+    <button
+      type="button"
+      mix={on('click', () => {
+        currency = value
+        void handle.update()
+      })}
+    >
+      {value.toUpperCase()}
+    </button>
+  )
+
+  return () => (
+    <form>
+      <NativeSelect name="currency" {...(handle.props.starting ? { defaultValue: currency } : { value: currency })}>
+        <NativeSelectOption value="chf" selected={false}>
+          CHF
+        </NativeSelectOption>
+        <NativeSelectOptGroup label="Euro area" disabled={handle.props.euroDisabled}>
+          <NativeSelectOption value="eur">EUR</NativeSelectOption>
+        </NativeSelectOptGroup>
+        <NativeSelectOption value="usd">USD</NativeSelectOption>
+      </NativeSelect>
+      {owner('usd')}
+      {owner('chf')}
+    </form>
+  )
+}
+
+/** What the select shows and what its form would submit. */
+function shownAndSent(container: HTMLElement) {
+  return [select(container, 'currency').value, new FormData(container.querySelector('form')!).get('currency')]
+}
+
 // Renders the server's HTML into the page, as a document would, for a later render to hydrate in place.
 async function serverHtml(t: TestContext, node: RemixNode) {
   let container = document.createElement('div')
@@ -343,6 +380,48 @@ describe('NativeSelect in the browser', () => {
 
     await act(() => container.querySelector('button')!.click())
     assert.deepEqual(selectedValues(tags), ['paid'])
+  })
+
+  it("shows and submits the first option that accepts when the value's option declines, from the server HTML on", async (t) => {
+    let node = <DecliningCurrency />
+    let container = await serverHtml(t, node)
+
+    assert.deepEqual(shownAndSent(container), ['eur', 'eur'], 'the server HTML')
+    let { act, cleanup } = render(node, { container })
+    t.after(cleanup)
+    await act(() => {})
+    assert.deepEqual(shownAndSent(container), ['eur', 'eur'], 'once it hydrates')
+
+    let fresh = mount(t, <DecliningCurrency />)
+    assert.deepEqual(shownAndSent(fresh.container), ['eur', 'eur'], 'a fresh mount')
+
+    let [toUsd, toChf] = fresh.container.querySelectorAll('button')
+    await fresh.act(() => toUsd!.click())
+    assert.deepEqual(shownAndSent(fresh.container), ['usd', 'usd'], "the owner's USD")
+    await fresh.act(() => toChf!.click())
+    assert.deepEqual(shownAndSent(fresh.container), ['eur', 'eur'], "the owner's CHF again")
+    await fresh.act(() => choose(select(fresh.container, 'currency'), 'usd'))
+    await fresh.act(() => {})
+    assert.deepEqual(shownAndSent(fresh.container), ['eur', 'eur'], 'a pick the owner declines')
+
+    let starting = mount(t, <DecliningCurrency starting />)
+    assert.deepEqual(shownAndSent(starting.container), ['eur', 'eur'], 'a defaultValue')
+  })
+
+  it("skips the options of a disabled group when the value's option declines, before and after it hydrates", async (t) => {
+    let node = <DecliningCurrency euroDisabled />
+    let container = await serverHtml(t, node)
+
+    assert.deepEqual(shownAndSent(container), ['usd', 'usd'], 'the server HTML')
+    let { act, cleanup } = render(node, { container })
+    t.after(cleanup)
+    await act(() => {})
+    assert.deepEqual(shownAndSent(container), ['usd', 'usd'], 'once it hydrates')
+
+    let fresh = mount(t, <DecliningCurrency euroDisabled />)
+    assert.deepEqual(shownAndSent(fresh.container), ['usd', 'usd'], 'a fresh mount')
+    let starting = mount(t, <DecliningCurrency starting euroDisabled />)
+    assert.deepEqual(shownAndSent(starting.container), ['usd', 'usd'], 'a defaultValue')
   })
 
   it('submits as a native select, inside groups and from outside its form, but not when disabled', async (t) => {
