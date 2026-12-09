@@ -379,7 +379,12 @@ describe('Get Code in the Create editor', () => {
     await settled()
     assert.equal(await copied(), 0, 'the bun command is not marked copied')
     assert.equal(await status(page).textContent(), '', 'no status for the npm copy')
-    assert.equal(await dialog(page).locator('[data-get-code-copy-icon="new-project"] svg').count(), 1)
+    // Copy's drawing has a rect and Check's has none, so the pane's icon shows it wasn't marked copied.
+    assert.equal(
+      await dialog(page).locator('[data-get-code-copy-icon="new-project"] svg rect').count(),
+      1,
+      'the bun pane shows the copy icon, not the check',
+    )
     assert.equal(await copyCommand.textContent(), 'Copy Commands')
 
     // Another pane before a refusal: nothing in the new pane is selected or reported.
@@ -406,6 +411,11 @@ describe('Get Code in the Create editor', () => {
     assert.equal(await copied(), 0, 'the full preset copy reports nothing')
     await answer()
     await until(copied, 1, 'the theme copy says Copied')
+    assert.equal(
+      await dialog(page).locator('[data-get-code-copy-icon="existing-project"] svg rect').count(),
+      0,
+      'the copied pane shows the check icon',
+    )
     assert.match((await status(page).textContent()) ?? '', /^Copied the theme only commands/)
     assert.deepEqual(problems, [])
   })

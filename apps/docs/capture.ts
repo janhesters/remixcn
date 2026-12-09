@@ -720,7 +720,7 @@ const createShots: Shot[] = [
       // The clipboard answers the npm copy only after bun shows, so its result belongs to no command on screen.
       await page.evaluate(() => {
         let answers: (() => void)[] = []
-        Object.assign(window, { answerClipboard: () => answers.shift()?.() })
+        Object.assign(window, { answerClipboard: () => answers.shift()?.(), pendingWrites: () => answers.length })
         Object.defineProperty(navigator, 'clipboard', {
           configurable: true,
           value: { writeText: () => new Promise<void>((resolve) => answers.push(resolve)) },
@@ -729,7 +729,9 @@ const createShots: Shot[] = [
       await page.locator('[data-docs-header]').getByRole('button', { name: 'Get Code' }).click()
       let dialog = page.getByRole('dialog', { name: 'Get Code' })
       await dialog.getByRole('button', { name: 'Copy Commands', exact: true }).click()
+      await page.waitForFunction(() => (window as unknown as { pendingWrites: () => number }).pendingWrites() === 1)
       await dialog.getByRole('tab', { name: 'bun' }).click()
+      await dialog.locator('[data-get-code-command="new-project"]', { hasText: 'bunx' }).waitFor()
       await page.evaluate(() => (window as unknown as { answerClipboard: () => void }).answerClipboard())
       await page.waitForTimeout(400)
     },
