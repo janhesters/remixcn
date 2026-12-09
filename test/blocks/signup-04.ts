@@ -103,7 +103,7 @@ export default {
             help: ["We'll use this to contact you. We will not share your email with anyone else."],
           },
           { label: 'Password', name: 'password', help: passwordHelp },
-          { label: 'Confirm Password', name: 'confirm-password', help: passwordHelp },
+          { label: 'Confirm Password', name: 'confirm-password', help: passwordHelp, sharesHelpWith: 'password' },
         ])
       },
     })),
