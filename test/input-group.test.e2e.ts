@@ -16,6 +16,9 @@ import { phase, probe, traceOnFailure, watchPage } from './phases.ts'
 // Each test records its phases, so one that fails or never finishes says where it was.
 const it = probe('input-group')
 
+/** How long the teardown test's request may stay held once it arrived: its context's close ends it at once. */
+const heldLimitMs = 10_000
+
 interface OpenOptions {
   // off: the browser runs no script. never: scripting is on, but the page's scripts never load.
   javaScript?: 'on' | 'off' | 'never'
@@ -270,14 +273,34 @@ describe('Input Group and Input OTP examples', () => {
   // In CI, the test above stalled in that close while its own context was still open (#93).
   it('close the contexts their tests open before the server, also with a request unanswered', async (t) => {
     let arrived = Promise.withResolvers<void>()
+    let expired = false
     let { newContext } = await open(t, {
       answer(request) {
         if (new URL(request.url).pathname !== '/unanswered') return undefined
         arrived.resolve()
-        return new Promise((resolve) =>
-          request.signal.addEventListener('abort', () => resolve(new Response(null, { status: 499 }))),
-        )
+        return new Promise((resolve) => {
+          // A server close that waits for requests in progress, as in #93, waits on this response when the
+          // contexts close after it, so it's answered at the deadline and the check below names the order (#104).
+          let deadline = setTimeout(() => {
+            expired = true
+            phase(t, `unanswered request: still held ${heldLimitMs / 1000} s after it arrived, so it is answered`)
+            resolve(new Response(null, { status: 503 }))
+          }, heldLimitMs)
+          request.signal.addEventListener('abort', () => {
+            clearTimeout(deadline)
+            resolve(new Response(null, { status: 499 }))
+          })
+        })
       },
+    })
+    // Registered after open(), so it runs after t.serve()'s close of its page and server.
+    t.after(function checkCleanupOrder() {
+      assert.equal(
+        expired,
+        false,
+        `the unanswered request was still held ${heldLimitMs / 1000} s after it arrived: ` +
+          "the contexts a test opens must close before t.serve()'s server, whose close waits on it",
+      )
     })
     let other = await (await newContext()).newPage()
     await other.goto('/echo')
