@@ -18,6 +18,12 @@ export const entries: ChangelogEntry[] = [
   {
     day: '2026-12-09',
     change:
+      "A tap on another Menubar button switches menus, as Base UI's does, shortcut keys such as ⌘E keep their order in right-to-left text, and a Navigation Menu panel shows only over its background while it resizes",
+    prs: [971],
+  },
+  {
+    day: '2026-12-09',
+    change:
       "Create's style sample draws its settings glyph on the Options menu's button, without a separate settings button that took a keyboard stop and did nothing",
     prs: [990],
   },
