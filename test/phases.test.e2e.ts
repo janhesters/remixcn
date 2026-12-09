@@ -95,6 +95,21 @@ function cleanupsOf(records: string[]) {
 }
 
 /**
+ * Checks that every record is there and that they come in the given order. A missing record's
+ * index, -1, would sort before the others and let a bare comparison pass.
+ */
+function assertInOrder(records: string[], expected: string[], log: string) {
+  let order = expected.map((record) => records.indexOf(record))
+  let missing = expected.filter((_, index) => order[index] === -1)
+  assert.deepEqual(missing, [], `missing records\n${log}`)
+  assert.deepEqual(
+    order,
+    order.toSorted((a, b) => a - b),
+    `${JSON.stringify(expected)} out of order\n${log}`,
+  )
+}
+
+/**
  * Checks that a fixture test failed at its planned assertion: once it read the code from its page,
  * the deep comparison of 12 with 123.
  */
@@ -108,8 +123,7 @@ function assertFailedAtCodeCheck(records: string[], output: string, log: string)
     ],
     log,
   )
-  let order = [`${read} start`, `${read} done`, failures[0]!].map((record) => records.indexOf(record))
-  assert.ok(!order.includes(-1) && order[0]! < order[1]! && order[1]! < order[2]!, `${JSON.stringify(order)}\n${log}`)
+  assertInOrder(records, [`${read} start`, `${read} done`, failures[0]!], log)
   assert.ok(output.includes(`[last phase: ${read} done]`), output)
 }
 
@@ -148,9 +162,8 @@ describe('phase records', () => {
       // Each context's trace is kept before that context closes.
       for (let label of ['page', 'second']) {
         let file = `fixture--${test.replaceAll(' ', '-')}--${label}--${engine}.zip`
-        let saved = records.indexOf(`trace (${label}): saved to traces/${file}`)
-        assert.ok(saved > records.indexOf('teardown start'), `${label} trace saved\n${log}`)
-        assert.ok(saved < records.indexOf(`${label}: closed`), `${label} trace saved before its page closed\n${log}`)
+        // Saved in the teardown, before its page closed.
+        assertInOrder(records, ['teardown start', `trace (${label}): saved to traces/${file}`, `${label}: closed`], log)
         let trace = readFileSync(join(diagnostics, 'traces', file))
         assert.equal(trace.subarray(0, 2).toString('latin1'), 'PK', 'a zip file')
       }
@@ -216,7 +229,7 @@ describe('phase records', () => {
     let records = recordsOf(log, 'waits on a step outside its page that never settles')
 
     assert.equal(records.at(-1), stuck, log)
-    assert.ok(records.indexOf('step: create a fixture start') < records.indexOf('step: create a fixture done'), log)
+    assertInOrder(records, ['step: create a fixture start', 'step: create a fixture done'], log)
     assert.ok(!records.includes('test end'), log)
   })
 
@@ -259,7 +272,7 @@ describe('phase records', () => {
     let serve = [...cleanups.keys()].find((name) => name.endsWith(`(${serveCleanup})`))
     assert.ok(serve, log)
     assert.deepEqual(cleanups.get(serve), ['start'], log)
-    assert.ok(records.indexOf(`${serve}: start`) < records.indexOf('page: closed'), log)
+    assertInOrder(records, [`${serve}: start`, 'page: closed'], log)
     assert.ok(!records.includes('teardown done'), log)
   })
 
