@@ -118,6 +118,84 @@ describe('the installation controls', () => {
     assert.deepEqual(problems, [])
   })
 
+  it('names each installation tab its own panel, and Tab enters the shown panel before its first link', async (t) => {
+    let { page, problems } = await open(t, button)
+    let tabs = page.getByRole('tablist', { name: 'Installation method' }).getByRole('tab')
+
+    let links = await tabs.evaluateAll((nodes) =>
+      nodes.map((tab) => {
+        let controls = tab.getAttribute('aria-controls') ?? ''
+        let matches = document.querySelectorAll(`[id="${CSS.escape(controls)}"]`)
+        let panel = matches[0]
+        return {
+          tab: tab.textContent,
+          controls,
+          matches: matches.length,
+          role: panel?.getAttribute('role'),
+          labelledBy: panel?.getAttribute('aria-labelledby') === tab.id,
+          value: panel?.getAttribute('data-docs-install-panel'),
+        }
+      }),
+    )
+    assert.deepEqual(
+      links.map(({ controls: _controls, ...link }) => link),
+      [
+        { tab: 'Command', matches: 1, role: 'tabpanel', labelledBy: true, value: 'command' },
+        { tab: 'Manual', matches: 1, role: 'tabpanel', labelledBy: true, value: 'manual' },
+      ],
+    )
+    assert.equal(new Set(links.map((link) => link.controls)).size, 2, 'each panel has an id of its own')
+
+    // Each panel opens with text, so Tab stops on the panel, where a screen reader reads it, before its first link.
+    for (let [name, value, link] of [
+      ['Command', 'command', 'installation guide'],
+      ['Manual', 'manual', 'View Code'],
+    ] as const) {
+      await selectByKeyboard(page, 'Installation method', name)
+      await page.keyboard.press('Tab')
+      assert.equal(
+        await page.evaluate(() => document.activeElement?.getAttribute('data-docs-install-panel')),
+        value,
+        `Tab from ${name} enters its panel`,
+      )
+      assert.ok(
+        await panel(page, value).evaluate((node) => node.matches(':focus-visible')),
+        `${name}'s panel shows focus`,
+      )
+      await page.keyboard.press('Tab')
+      assert.match(
+        (await page.evaluate(
+          () => document.activeElement?.textContent || document.activeElement?.getAttribute('aria-label'),
+        )) ?? '',
+        new RegExp(link),
+        `then ${name}'s first control`,
+      )
+    }
+    assert.deepEqual(problems, [])
+  })
+
+  it("marks the files Dialog's Manual shares with other components, and the guide's Manual says where they go", async (t) => {
+    let { page, problems } = await open(t, dialog)
+    let files = installedSources(['dialog'])
+
+    await page.getByRole('tab', { name: 'Manual' }).click()
+    let manual = panel(page, 'manual')
+    await manual.waitFor()
+    for (let file of files) {
+      let note = manual.locator(`[data-docs-file="${file.installsTo}"] [data-docs-file-shared]`)
+      if (file.item === 'dialog') assert.equal(await note.count(), 0, file.installsTo)
+      else {
+        assert.ok(await note.isVisible(), file.installsTo)
+        assert.match((await note.textContent())!, new RegExp(`@remixcn/${file.item}\\b.*same path`), file.installsTo)
+      }
+    }
+
+    await page.goto(`${installation}#manual`)
+    let guide = page.getByRole('region', { name: 'Copy the files by hand' })
+    await guide.getByText(/marked Shared/).waitFor()
+    assert.deepEqual(problems, [])
+  })
+
   it("opens the installation guide's hand mapping from Button's Command tab on a fresh visit", async (t) => {
     let { page, problems } = await open(t, button)
 

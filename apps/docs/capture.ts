@@ -125,8 +125,16 @@ async function openManual(page: Page) {
   await file.locator('[data-docs-source]').waitFor()
 }
 
+/** Moves focus from the selected installation tab into its panel with Tab, as a keyboard reader would. */
+async function focusInstallPanel(page: Page) {
+  await page.getByRole('tablist', { name: 'Installation method' }).getByRole('tab', { selected: true }).focus()
+  await page.keyboard.press('Tab')
+  await page.locator('[data-docs-install-panel="command"]:focus-visible').waitFor()
+}
+
 /**
- * The installation guide's setup, Dialog's Installation with its commands,
+ * The installation guide's setup and its files to copy by hand, Dialog's
+ * Installation with its commands, its Command panel focused from the tabs,
  * its Manual panel, and the dialog.tsx it opened there, on a wide and a
  * narrow screen in both themes, and Dialog's Installation without JavaScript.
  */
@@ -138,7 +146,16 @@ function installShots(): Shot[] {
   let schemes = ['light', 'dark'] as const
   let views = [
     { name: 'installation-setup', path: href('docs/installation/'), prepare: scrollTo('#shadcn') },
+    { name: 'installation-manual', path: href('docs/installation/'), prepare: scrollTo('#manual') },
     { name: 'dialog-install-command', path: dialog, prepare: scrollTo('#installation') },
+    {
+      name: 'dialog-install-focus',
+      path: dialog,
+      prepare: async (page: Page) => {
+        await scrollTo('#installation')(page)
+        await focusInstallPanel(page)
+      },
+    },
     {
       name: 'dialog-install-manual',
       path: dialog,

@@ -5,7 +5,7 @@
 // other, and the tabs hide. So do
 // the method tabs two seconds after the page shows while they still don't run. Those
 // rules sit in docs.css, in the app layer, which beats the components' own.
-import { clientEntry, on, ref } from 'remix/component'
+import { attrs, clientEntry, on, ref } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { Tabs, TabsList, TabsTrigger, tabsChangeType } from '../../../../registry/ui/tabs.tsx'
@@ -27,6 +27,19 @@ export interface MethodTabsProps {
   /** The tab list's name, such as Installation method. */
   label: string
   methods: InstallMethod[]
+}
+
+/**
+ * The ids of the method tabs and their panels, from the tabs' own id: each
+ * tab's, as Tabs derives it, and its panel's, which the tab names in
+ * aria-controls and which no heading or link uses.
+ */
+export function methodIds(id: string) {
+  let key = (value: string) => encodeURIComponent(value)
+  return {
+    tab: (value: string) => `${id}-tab-${key(value)}`,
+    panel: (value: string) => `${id}-panel-${key(value)}`,
+  }
 }
 
 /**
@@ -95,6 +108,7 @@ export const MethodTabs = clientEntry(import.meta.url, function MethodTabs(handl
 
   return () => {
     let { id, label, methods } = handle.props
+    let ids = methodIds(id)
     return (
       <Tabs
         id={id}
@@ -105,7 +119,11 @@ export const MethodTabs = clientEntry(import.meta.url, function MethodTabs(handl
       >
         <TabsList variant="line" aria-label={label}>
           {methods.map((method) => (
-            <TabsTrigger key={method.value} value={method.value}>
+            <TabsTrigger
+              key={method.value}
+              value={method.value}
+              mix={attrs({ 'aria-controls': ids.panel(method.value) })}
+            >
               {method.title}
             </TabsTrigger>
           ))}
