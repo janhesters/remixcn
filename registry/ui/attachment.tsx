@@ -345,6 +345,9 @@ const contentRule = css({
   minWidth: 'min(100%, 6rem)',
   lineHeight: 1.25,
   [`${vertical} > &`]: { paddingInline: space(1) },
+  // A card sized by its content counts that percentage minimum as nothing, so a short name's actions would wrap
+  // below it. This empty line counts the 6rem there, and never gets wider than the content.
+  '&::before': { content: '""', display: 'block', width: '6rem', maxWidth: '100%' },
 })
 
 /** Holds the title and the description, and takes the room the attachment has. */

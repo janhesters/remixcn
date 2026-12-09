@@ -303,6 +303,42 @@ describe('Attachment in the browser', () => {
     assert.ok(content.right <= card.right)
   })
 
+  it('keeps the remove action beside a short name at the natural width, in each size', async (t) => {
+    let { container } = mount(
+      t,
+      <div style={{ ...tokens, width: '640px' }}>
+        {(['default', 'sm', 'xs'] as const).map((size) => (
+          <Attachment key={size} size={size}>
+            <AttachmentMedia>
+              <svg />
+            </AttachmentMedia>
+            <AttachmentContent>
+              <AttachmentTitle>a.txt</AttachmentTitle>
+            </AttachmentContent>
+            <AttachmentActions>
+              <AttachmentAction aria-label="Remove a.txt">
+                <svg />
+              </AttachmentAction>
+            </AttachmentActions>
+          </Attachment>
+        ))}
+      </div>,
+    )
+
+    for (let card of container.querySelectorAll<HTMLElement>('[data-slot="attachment"]')) {
+      let size = card.dataset.size
+      let box = (slot: string) => card.querySelector(`[data-slot="${slot}"]`)!.getBoundingClientRect()
+      let media = box('attachment-media')
+      let content = box('attachment-content')
+      let action = box('attachment-action')
+      assert.ok(content.top < media.bottom, `${size}: the name sits beside the media`)
+      assert.ok(action.top < content.bottom, `${size}: the action sits beside the name, not below it`)
+      assert.ok(action.left >= content.right, `${size}: the action follows the name`)
+      assert.ok(content.width >= 96, `${size}: the content keeps its 6rem, ${content.width}px`)
+      assert.ok(card.getBoundingClientRect().width < 640, `${size}: the card keeps its natural width`)
+    }
+  })
+
   it('keeps the actions above the trigger, so a click on an action never activates the card', async (t) => {
     let opened = 0
     let removed = 0
