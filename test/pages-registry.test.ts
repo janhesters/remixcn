@@ -1,5 +1,5 @@
-// Builds what the Pages workflow uploads, in its order and with its options:
-// the static site, then the registry into its r/ folder. It serves the folder
+// Builds what the Pages workflow uploads, with its options: the static site,
+// with the checked registry the site build writes into its r/ folder (#943). It serves the folder
 // at the root, as GitHub Pages serves https://remixcn.com/, checks that pages,
 // sitemap, schema, registry and the executable's defaults name that one origin,
 // checks the registry against shadcn's schemas and the source manifest,
@@ -44,7 +44,6 @@ import { presetAssetFiles } from '../packages/cli/src/preset-asset-files.ts'
 import { configSchemaUrl, defaultRegistryUrl } from '../packages/cli/src/project.ts'
 import { startMcp } from './mcp-client.ts'
 import { createConsumerApp, packCli, runNode as runCli, typecheckApp } from './packed-cli.ts'
-import { runNode } from './run-node.ts'
 import { buildSiteCommand } from './site-command.ts'
 import { siteBuild } from './site-run.ts'
 import { createStepLog } from './timed-steps.ts'
@@ -107,7 +106,6 @@ describe('the Pages artifact', () => {
   let origin = ''
   let server: http.Server | undefined
   let setup = new AbortController()
-  let registryBuild: Promise<unknown> | undefined
   let released: Promise<void> | undefined
   let log: ReturnType<typeof createStepLog> | undefined
   let payloads = new Map<string, Payload>()
@@ -149,21 +147,13 @@ globalThis.fetch = (input, init) => {
       origin = `http://127.0.0.1:${(server.address() as AddressInfo).port}/`
     })
 
-    // .github/workflows/pages.yml runs build:site, then build:registry into its r/ folder, with no other options.
+    // .github/workflows/pages.yml runs build:site with no other options, and deploys the registry it writes into r/.
     let built = await log.step("the run's site build", () =>
       siteBuild((folder) => buildSiteCommand(folder, signal), signal),
     )
     await log.step('copy of the site', () => {
       signal.throwIfAborted()
       cpSync(built, site, { recursive: true })
-    })
-    await log.step('registry build', () => {
-      signal.throwIfAborted()
-      registryBuild = runNode(['scripts/build-registry.ts', '--out', join(site, 'r')], {
-        cwd: root,
-        signal,
-      })
-      return registryBuild
     })
 
     await log.step(`fetch of ${source.items.length} registry items`, async () => {
@@ -172,12 +162,11 @@ globalThis.fetch = (input, init) => {
     log.end()
   }
 
-  /** Stops the registry build and waits for its process to exit, closes the server and its connections, and removes the folder. Once. */
+  /** Stops the setup, closes the server and its connections, and removes the folder. Once. */
   function release() {
     log ??= createStepLog('pages-setup')
     released ??= log.step('release of the fixture', async () => {
       setup.abort(new Error('The Pages fixture was released'))
-      await registryBuild?.catch(() => {})
       if (server?.listening) {
         let closed = new Promise((resolve) => server?.close(resolve))
         server.closeAllConnections()

@@ -168,20 +168,13 @@ async function packCli(out: string, pkg: PackageManifest) {
   }
 }
 
-/** Builds the site as the Pages workflow does: build:site, then build:registry into its r/ folder. */
+/** Builds the site as the Pages workflow does: build:site, which writes the checked registry into its r/ folder (#943). */
 async function buildSite(site: string) {
   expectSuccess(
     'build:site',
     await run(process.execPath, ['--import', 'remix/node-tsx', 'apps/docs/build.ts', '--out', site], {
       cwd: root,
       limit: 10 * minute,
-    }),
-  )
-  expectSuccess(
-    'build:registry',
-    await run(process.execPath, ['scripts/build-registry.ts', '--out', join(site, 'r')], {
-      cwd: root,
-      limit: 5 * minute,
     }),
   )
 }
