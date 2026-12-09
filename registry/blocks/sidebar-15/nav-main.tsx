@@ -5,7 +5,7 @@
 import type { Handle, RemixNode } from 'remix/component'
 
 import type { IconProps } from '#remixcn/lib/icons.tsx'
-import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '#remixcn/ui/sidebar.tsx'
+import { SidebarMenu, SidebarMenuBadge, SidebarMenuButton, SidebarMenuItem } from '#remixcn/ui/sidebar.tsx'
 
 export interface NavItem {
   title: string
@@ -27,6 +27,7 @@ export function NavMain(handle: Handle<{ items: NavItem[] }>) {
             <item.icon />
             <span>{item.title}</span>
           </SidebarMenuButton>
+          {item.badge ? <SidebarMenuBadge>{item.badge}</SidebarMenuBadge> : null}
         </SidebarMenuItem>
       ))}
     </SidebarMenu>
