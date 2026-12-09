@@ -23,6 +23,12 @@ export const entries: ChangelogEntry[] = [
   {
     day: '2026-12-09',
     change:
+      "The Login blocks' Your routes guide lists the fields and props each block uses, with Login 05's email alone and no forgotPasswordHref, and gives the files that connect Login 01 or Login 05 to /login in a remix new app: the route, a sign-in check, a signed session cookie, a controller in the starter's Document that checks the post and keeps the user in the session before it redirects, and a router that refuses sign-in posts from other sites",
+    prs: [993],
+  },
+  {
+    day: '2026-12-09',
+    change:
       "A tap on another Menubar button switches menus, as Base UI's does, shortcut keys such as ⌘E keep their order in right-to-left text, and a Navigation Menu panel shows only over its background while it resizes",
     prs: [971],
   },
