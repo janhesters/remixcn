@@ -32,7 +32,7 @@ import { typography } from './typography.tsx'
 | h1, h2, h3, h4, p, blockquote, table, list, inline code, lead, large, small, muted | Same names in `typography` | Same sizes and weights, with logical margins and borders |
 | `[&[align=center]]` on cells | `data-align` | |
 | Table wrapper `overflow-y-auto` | A named, focusable region that scrolls sideways | |
-| The demo article and the examples | `TypographyDemo` and `TypographyH1` to `TypographyMuted` | shadcn's text, with the page leading with the demo as the retired Base UI page did. H1 is centered, as upstream's. Inline code shows `remix/component` in place of a Radix package. The table's region is named with `aria-label`, so it shows no caption, as upstream's |
+| The demo article and the examples | `TypographyDemo` and `TypographyH1` to `TypographyMuted` | shadcn's text, with the page leading with the demo as the retired Base UI page did. H1 is centered, as upstream's. Each example writes out its own markup, as upstream's files do, so its View Code shows every element with the style it takes, the demo's and the RTL example's tables too. Inline code shows `remix/component` in place of a Radix package. The table's region is named with `aria-label`, so it shows no caption, as upstream's |
 | The RTL example | `TypographyRtl` | shadcn's Arabic text, with the same styles: the logical margins and borders move to the right |
 
 ## Accessibility checks

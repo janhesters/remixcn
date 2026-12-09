@@ -2,6 +2,7 @@ import { renderToString } from 'remix/component/server'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
+import { readExample } from '../../apps/docs/app/source.ts'
 import { tags } from '../../test/html.ts'
 import {
   TypographyBlockquote,
@@ -141,5 +142,19 @@ describe('Typography', () => {
       'th',
       'tr',
     ])
+  })
+
+  it('shows the styled markup itself in View Code, with no helper component that hides it in another part of the file', () => {
+    let article = ['h1', 'h2', 'h3', 'p', 'link', 'blockquote', 'list', 'tableRegion', 'table', 'tr', 'th', 'td']
+    for (let [name, styles] of [
+      ['TypographyDemo', article],
+      ['TypographyRtl', article],
+      ['TypographyTable', ['tableRegion', 'table', 'tr', 'th', 'td']],
+    ] as const) {
+      let source = readExample('registry/examples/typography.tsx', name)
+      assert.doesNotMatch(source, /<[A-Z]/, `${name} renders a helper component`)
+      for (let style of styles)
+        assert.ok(source.includes(`mix={typography.${style}}`), `${name} hides typography.${style}`)
+    }
   })
 })
