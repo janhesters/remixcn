@@ -7,6 +7,8 @@ import type { TestContext } from 'remix/test'
 import { contrastRatio } from '../scripts/color.ts'
 import { findAccessibilityViolations } from './accessibility.ts'
 import { createTraceExamples } from './fixtures/trace/server.tsx'
+import { createHold } from './held-entry.ts'
+import type { Hold } from './held-entry.ts'
 import { paintColors, toRgba } from './paint.ts'
 import { phase, probe, traceOnFailure, watchPage } from './phases.ts'
 
@@ -22,8 +24,15 @@ async function step<T>(t: TestContext, name: string, run: () => Promise<T>) {
 }
 
 // Pages open with reduced motion, so panels move in 0s and running titles
-// don't shimmer. The motion tests opt back in.
-async function open(t: TestContext, { reducedMotion = 'reduce' as 'reduce' | 'no-preference', hydrate = true } = {}) {
+// don't shimmer. The motion tests opt back in. With a hold, the entry module
+// waits for the test's release, so the page stays as the server rendered it until then.
+async function open(
+  t: TestContext,
+  {
+    reducedMotion = 'reduce' as 'reduce' | 'no-preference',
+    hold,
+  }: { reducedMotion?: 'reduce' | 'no-preference'; hold?: Hold } = {},
+) {
   phase(t, 'open: start')
   // First, so its teardown keeps a failed test's trace before the page closes.
   let trace = traceOnFailure(t)
@@ -43,9 +52,11 @@ async function open(t: TestContext, { reducedMotion = 'reduce' as 'reduce' | 'no
   let page = watchPage(t, await step(t, "open: open the runner's page", () => t.serve(server)))
   await step(t, 'open: start the trace', () => trace.start(page))
   await page.emulateMedia({ colorScheme: 'light', reducedMotion })
-  await page.goto('/')
+  if (hold) await hold.attach(page, '**/entry.ts*')
+  // A held entry module also holds the load event, so such a page is read once it commits.
+  await page.goto('/', { waitUntil: hold ? 'commit' : 'load' })
   phase(t, 'open: navigated')
-  if (hydrate) {
+  if (!hold) {
     await page.locator('html[data-ready]').waitFor({ state: 'attached' })
     phase(t, 'open: hydrated')
   }
@@ -93,17 +104,22 @@ function states(page: Page) {
     .locator(
       '[data-slot="trace-line"], [data-slot="trace-collapsible-trigger"], [data-slot="trace-collapsible-content"]',
     )
-    .evaluateAll((nodes) =>
-      nodes.map((node) =>
+    .evaluateAll((nodes) => {
+      let describe = (node: Element) =>
         [
           node.getAttribute('data-slot'),
           node.getAttribute('data-status'),
           node.getAttribute('aria-expanded'),
           node.getAttribute('hidden'),
           node.textContent?.trim().slice(0, 24),
-        ].join(' '),
-      ),
-    )
+        ].join(' ')
+      // A closed dialog moves into a portal at the end of the page once it runs (dialog.tsx),
+      // so its lines keep their own order, apart from the page's.
+      return {
+        page: nodes.filter((node) => !node.closest('dialog')).map(describe),
+        dialogs: nodes.filter((node) => node.closest('dialog')).map(describe),
+      }
+    })
 }
 
 describe('Trace examples', () => {
@@ -342,8 +358,14 @@ describe('Trace examples', () => {
   })
 
   it('render the first state on the server, keep it through hydration, and do nothing without JavaScript', async (t) => {
-    let { page, server, withoutJavaScript } = await open(t, { hydrate: false })
+    let hold = createHold(t, { record: (step) => phase(t, step) })
+    let { page, server, withoutJavaScript } = await open(t, { hold })
+    // The parser has read the whole page once it leaves "loading", before the held module could run.
+    await page.waitForFunction(() => document.readyState !== 'loading')
     let before = await states(page)
+    assert.equal(await page.locator('html[data-ready]').count(), 0, 'the first sample reads the server HTML')
+    assert.ok(before.page.length > 0 && before.dialogs.length > 0, 'the server renders lines and a dialog')
+    hold.release()
     await page.locator('html[data-ready]').waitFor({ state: 'attached' })
     assert.deepEqual(await states(page), before)
 
