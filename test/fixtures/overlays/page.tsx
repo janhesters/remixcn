@@ -50,6 +50,7 @@ import {
 } from '#remixcn/ui/popover.tsx'
 import { Tooltip, TooltipContent, TooltipTrigger } from '#remixcn/ui/tooltip.tsx'
 import { CurrencyPopover } from './dropdown.tsx'
+import { ContainedPopover, InlineFixedPopup } from './contained.tsx'
 import { LinkHoverCard, OpenHoverCard, OpenPopover, OpenTooltip } from './open.tsx'
 
 interface ScriptEntry {
@@ -457,6 +458,46 @@ export function DropdownExamples(handle: Handle<{ stylesheets: string[]; script:
               <div mix={roomBelow(16)}>
                 <CurrencyPopover label="Currency" />
               </div>
+            </Example>
+          </div>
+        </Section>
+      </main>
+    </Document>
+  )
+}
+
+export function ContainedExamples(handle: Handle<{ stylesheets: string[]; script: ScriptEntry }>) {
+  return () => (
+    <Document
+      title="RemixCN popups in a transformed box"
+      stylesheets={handle.props.stylesheets}
+      script={handle.props.script}
+    >
+      <main mix={pageStyles}>
+        <header mix={headerStyles}>
+          <h1 mix={titleStyles}>Popups in a transformed box</h1>
+          <p mix={mutedStyles}>A synthetic test fixture with invented data, not the public site.</p>
+        </header>
+
+        <Section
+          id="contained"
+          title="Contained"
+          description="Each box has a transform, which gives fixed elements inside it their containing block, and scrolls."
+        >
+          <div mix={gridStyles}>
+            <Example
+              title="Popover in a portal container"
+              name="contained-popover"
+              description="Renders into the box and shows in the top layer."
+            >
+              <ContainedPopover />
+            </Example>
+            <Example
+              title="Inline fixed popup"
+              name="contained-inline"
+              description="Stays in the box and is placed by measurement."
+            >
+              <InlineFixedPopup />
             </Example>
           </div>
         </Section>
