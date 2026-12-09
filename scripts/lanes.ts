@@ -121,12 +121,12 @@ export function laneArgs(lane: Lane, options: { project?: string; files?: string
   return ['run', lane.script, ...(project ? ['--project', project] : []), ...(options.files ?? [])]
 }
 
-/** Reads a shard such as `1/2`: whole numbers, with the index from 1 to the count. */
+/** Reads a shard such as `1/2`: safe whole numbers, with the index from 1 to the count. */
 export function parseShard(value: string): Shard | undefined {
   let match = /^([1-9]\d*)\/([1-9]\d*)$/.exec(value)
   if (!match) return undefined
   let [index, count] = [Number(match[1]), Number(match[2])]
-  return index <= count ? { index, count } : undefined
+  return Number.isSafeInteger(count) && index <= count ? { index, count } : undefined
 }
 
 /** The lane's test files among the workspace's files, in name order. */
@@ -324,12 +324,15 @@ export function laneShardPlan(lane: Lane, files: string[], options: { project?: 
 /**
  * The test files a run of the lane passes its script. A shard gets only its own
  * files: its project's files that share a setup first, then longest first. A
+ * count above the lane's number of files leaves some shard without one, so
+ * every shard of it gets none, before anything plans that many shards. A
  * run of the whole lane gets every file in that order, then the lane's glob, so
  * it runs every test file even where the workspace's list missed one. A lane without shards gets none, so its script finds them.
  */
 export function laneFiles(lane: Lane, files: string[], options: { project?: string; shard?: Shard } = {}): string[] {
   if (!lane.shards) return []
   let { project, shard } = options
+  if (shard && shard.count > testFiles(lane, files).length) return []
   if (shard) return laneShardPlan(lane, files, { project, count: shard.count }).shards[shard.index - 1]?.files ?? []
   return [...laneShardPlan(lane, files, { project, count: 1 }).shards[0]!.files, lane.shards.glob]
 }
