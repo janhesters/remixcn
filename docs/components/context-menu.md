@@ -33,7 +33,7 @@ Put it in a component you mark with `clientEntry(...)`, as the examples do. A co
 
 ### `ContextMenu`
 
-Groups the parts and holds whether the menu is open. It renders no element. It takes Dropdown Menu's root props but `modal`: `open`, `defaultOpen`, `disabled`, `orientation`, `loopFocus` and `highlightItemOnHover`. A disabled context menu leaves the browser's own menu.
+Groups the parts and holds whether the menu is open. It renders no element. It takes Dropdown Menu's root props but `modal`: `open`, `defaultOpen` and `disabled`. A context menu is always modal. A disabled context menu leaves the browser's own menu.
 
 ### `ContextMenuTrigger` and `contextMenuTrigger()`
 
