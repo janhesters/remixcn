@@ -23,9 +23,12 @@ export const cleanupLimitMs = 45_000
 /** The limit a test that runs a fixture takes, so the fixture's own limit and its stop come first. */
 export const cleanupTimeout = { timeout: cleanupLimitMs + 15_000 }
 
+/** How long listing the processes may take, so a stop that can't list them fails rather than hangs. */
+const psLimitMs = 5_000
+
 /** Each process under `pid`, with its process group, read before any of them stops, since a stopped parent leaves its children to init. */
 function processTree(pid: number) {
-  let table = execFileSync('ps', ['-A', '-o', 'pid=,ppid=,pgid='], { encoding: 'utf8' })
+  let table = execFileSync('ps', ['-A', '-o', 'pid=,ppid=,pgid='], { encoding: 'utf8', timeout: psLimitMs })
     .trim()
     .split('\n')
     .map((line) => line.trim().split(/\s+/).map(Number))
@@ -105,10 +108,14 @@ export async function assertCleanupsEnd(t: TestContext, fixture: string, file: s
   let running = () => child.exitCode === null && child.signalCode === null
   let stopped: Promise<void> | undefined
   let stop = () => (stopped ??= stopProcessTree(child.pid!))
+  // A stop that fails fails the test with its error, and the scratch folder goes either way.
   t.after(async () => {
-    if (running()) await stop()
-    else await stopped
-    rmSync(diagnostics, { recursive: true, force: true })
+    try {
+      if (running()) await stop()
+      else await stopped
+    } finally {
+      rmSync(diagnostics, { recursive: true, force: true })
+    }
   })
   let output = ''
   child.stdout.setEncoding('utf8').on('data', (chunk: string) => (output += chunk))
