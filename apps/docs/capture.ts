@@ -824,6 +824,15 @@ const shots: Shot[] = [
   { name: 'dialog-scrolled-narrow-dark', path: dialog, width: narrow, colorScheme: 'dark', prepare: scrollHalfway },
   { name: 'menu-narrow-light', path: dialog, width: narrow, colorScheme: 'light', prepare: openMenu },
   { name: 'menu-narrow-dark', path: dialog, width: narrow, colorScheme: 'dark', prepare: openMenu },
+  // One current page in the Menu where the header's link repeats a Sections link (#192).
+  {
+    name: 'menu-introduction-narrow-light',
+    path: href('docs/'),
+    width: narrow,
+    colorScheme: 'light',
+    prepare: openMenu,
+  },
+  { name: 'menu-components-narrow-dark', path: components, width: narrow, colorScheme: 'dark', prepare: openMenu },
   {
     name: 'menu-without-javascript-narrow-light',
     path: dialog,
