@@ -26,7 +26,8 @@ const styles = {
     },
   }),
   label: css(visuallyHidden),
-  input: css({ paddingInlineStart: 'calc(var(--spacing) * 8)' }),
+  // As shadcn's field: 32px tall on a phone too, where its text grows to 16px.
+  input: css({ height: 'calc(var(--spacing) * 8)', paddingInlineStart: 'calc(var(--spacing) * 8)' }),
 }
 
 /** A search field for the sidebar's header. It sends `q` to the page it's on. */
