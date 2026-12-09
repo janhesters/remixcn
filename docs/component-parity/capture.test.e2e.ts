@@ -343,7 +343,9 @@ describe('the component parity capture', () => {
       let before = browser.contexts().length
 
       let png = await page.locator('.preview').nth(1).screenshot()
-      // Chromium draws a PNG cut after its header as far as it goes, so this one ends inside the header's size.
+      // The second preview's PNG screenshot, cut to its first 20 bytes: the signature, the header chunk's length and type,
+      // and the width, without the height. Chromium 156 (Playwright 1.64.1) can't decode it, though it draws a PNG cut
+      // after its whole header as far as the data goes.
       let truncated = png.subarray(0, 20)
       let blanks = { shadcn: ['no preview'], remixcn: ['no preview'] }
       let fresh = () => {
@@ -397,17 +399,27 @@ describe('the component parity capture', () => {
           },
           { source: `data:image/webp;base64,${webp.toString('base64')}`, border },
         )
+      // Chromium also decodes a PNG labeled image/webp, so only the file's RIFF header shows it's a whole WebP.
+      let header = (file: Buffer) => [
+        file.toString('latin1', 0, 4),
+        file.readUInt32LE(4) + 8,
+        file.toString('latin1', 8, 12),
+      ]
       let width = png.readUInt32BE(16)
       let height = png.readUInt32BE(20)
 
       let out = fresh()
       await settled(writePair(browser, out, 'pairs/both.webp', 'Widget · Basic', { shadcn: png, remixcn: png }, blanks))
-      let both = await read(readFileSync(join(out, 'pairs/both.webp')), width + 16)
+      let bothFile = readFileSync(join(out, 'pairs/both.webp'))
+      assert.deepEqual(header(bothFile), ['RIFF', bothFile.length, 'WEBP'])
+      let both = await read(bothFile, width + 16)
       assert.deepEqual(both && [both.width, both.height], [width * 2 + 16, height + 52])
       assert.equal(browser.contexts().length, before, 'a written pair left its context open')
 
       await settled(writePair(browser, out, 'pairs/one.webp', 'Widget · Gone', { shadcn: png }, blanks))
-      let one = await read(readFileSync(join(out, 'pairs/one.webp')), width + 16)
+      let oneFile = readFileSync(join(out, 'pairs/one.webp'))
+      assert.deepEqual(header(oneFile), ['RIFF', oneFile.length, 'WEBP'])
+      let one = await read(oneFile, width + 16)
       assert.deepEqual(one && [one.width, one.height], [width + 16 + 320, Math.max(height, 120) + 52])
       assert.ok(
         one!.border.every((channel) => channel > 110 && channel < 200),
