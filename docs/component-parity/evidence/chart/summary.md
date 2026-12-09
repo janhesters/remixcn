@@ -11,10 +11,10 @@ Captured 2026-12-06T00:28:39.532Z with Chromium 156.0.8078.4, headless, Playwrig
 | --- | --- | --- | --- |
 | Lead preview | lead preview | ChartBarInteractiveExample |  |
 | Your First Chart | #your-first-chart | ChartStepBars |  |
-| Add a Grid | lead preview | ChartStepGrid | The reference's preview is the first after #add-a-grid |
-| Add an Axis | lead preview | ChartStepAxis | The reference's preview is the first after #add-an-axis |
-| Add Tooltip | lead preview | ChartStepTooltip | The reference's preview is the first after #add-tooltip |
-| Add Legend | lead preview | ChartStepLegend | The reference's preview is the first after #add-legend |
+| Add a Grid | #add-a-grid | ChartStepGrid |  |
+| Add an Axis | #add-an-axis | ChartStepAxis |  |
+| Add Tooltip | #add-tooltip | ChartStepTooltip |  |
+| Add Legend | #add-legend | ChartStepLegend |  |
 | Tooltip | #tooltip | ChartTooltipExample |  |
 | RTL | #rtl | ChartRtlExample |  |
 | Area | None | ChartAreaExample |  |

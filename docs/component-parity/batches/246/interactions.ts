@@ -22,6 +22,10 @@ import { parseArgs } from 'node:util'
 import { chromium } from 'playwright'
 import type { Browser, Locator, Page } from 'playwright'
 
+import { locatePreview } from '../../capture.ts'
+import { chartStep } from '../../specs.ts'
+import type { Locate } from '../../specs.ts'
+
 type Side = 'shadcn' | 'remixcn'
 const sides: Side[] = ['shadcn', 'remixcn']
 const viewports = [
@@ -29,27 +33,39 @@ const viewports = [
   { name: 'mobile', width: 390, height: 844 },
 ] as const
 
-/** Where each example's preview sits: shadcn's first `.preview` after a heading, RemixCN's by export name. */
+/**
+ * Where each example's preview sits: shadcn's in its heading's section, as the
+ * capture finds it, and RemixCN's by export name.
+ */
 interface Target {
-  shadcn: { heading?: string }
+  shadcn: Locate
   remixcn: string
 }
 
-function preview(page: Page, side: Side, target: Target): Promise<Locator> {
-  if (side === 'remixcn') {
-    return Promise.resolve(page.locator(`[data-docs-example="${target.remixcn}"] [data-docs-preview]`))
-  }
-  return page
-    .evaluate((heading) => {
-      for (let old of document.querySelectorAll('[data-parity-preview]')) old.removeAttribute('data-parity-preview')
-      let anchor = heading ? document.getElementById(heading) : null
-      let found = [...document.querySelectorAll('.preview')].find(
-        (element) => !anchor || anchor.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING,
-      )
-      found?.setAttribute('data-parity-preview', '')
-      return Boolean(found)
-    }, target.shadcn.heading)
-    .then(() => page.locator('[data-parity-preview]'))
+const shadcnPreview = (heading?: string): Locate => ({ selector: '.preview', heading })
+
+function locateOn(side: Side, target: Target): Locate {
+  return side === 'shadcn' ? target.shadcn : { selector: `[data-docs-example="${target.remixcn}"] [data-docs-preview]` }
+}
+
+/** Marks the example's preview, or says it's missing: a heading without a preview in its section never takes another one. */
+async function findPreview(page: Page, side: Side, target: Target): Promise<boolean> {
+  await page.evaluate(() => {
+    for (let old of document.querySelectorAll('[data-parity-preview]')) old.removeAttribute('data-parity-preview')
+  })
+  return (await locatePreview(page, locateOn(side, target), 'data-parity-preview', '*')) !== 'missing'
+}
+
+async function preview(page: Page, side: Side, target: Target): Promise<Locator> {
+  if (!(await findPreview(page, side, target))) throw new Error(missingPreview(side, target))
+  return page.locator('[data-parity-preview]')
+}
+
+function missingPreview(side: Side, target: Target) {
+  if (side === 'remixcn') return `${target.remixcn} isn't on the page`
+  return target.shadcn.heading
+    ? `no preview in the reference's #${target.shadcn.heading} section`
+    : 'no preview on the page'
 }
 
 const round = (value: number) => Math.round(value * 10) / 10
@@ -98,10 +114,7 @@ async function sliderSteps(page: Page, side: Side, target: Target, shoot: Shoot)
   steps.hoverThumb = await root.evaluate((element) => {
     let thumb = element.querySelector('[data-slot="slider-thumb"]')!
     let input = element.querySelector('input[type="range"]')!
-    let look = getComputedStyle(
-      thumb.tagName === 'INPUT' ? thumb : thumb,
-      thumb.tagName === 'INPUT' ? '::-webkit-slider-thumb' : null,
-    )
+    let look = getComputedStyle(thumb, thumb.tagName === 'INPUT' ? '::-webkit-slider-thumb' : null)
     return {
       boxShadow: look.boxShadow,
       size: `${look.width}×${look.height}`,
@@ -418,16 +431,16 @@ const plan = [
     component: 'slider',
     paths: { shadcn: '/docs/components/base/slider', remixcn: '/docs/components/slider/' },
     runs: [
-      { example: 'lead', target: { shadcn: {}, remixcn: 'SliderBasic' }, run: sliderSteps },
-      { example: 'range', target: { shadcn: { heading: 'range' }, remixcn: 'SliderRange' }, run: sliderSteps },
+      { example: 'lead', target: { shadcn: shadcnPreview(), remixcn: 'SliderBasic' }, run: sliderSteps },
+      { example: 'range', target: { shadcn: shadcnPreview('range'), remixcn: 'SliderRange' }, run: sliderSteps },
       {
         example: 'range-collisions',
-        target: { shadcn: { heading: 'range' }, remixcn: 'SliderRange' },
+        target: { shadcn: shadcnPreview('range'), remixcn: 'SliderRange' },
         run: sliderCollisions,
       },
       {
         example: 'multiple',
-        target: { shadcn: { heading: 'multiple-thumbs' }, remixcn: 'SliderMultiple' },
+        target: { shadcn: shadcnPreview('multiple-thumbs'), remixcn: 'SliderMultiple' },
         run: sliderPushMultiple,
       },
     ],
@@ -436,10 +449,10 @@ const plan = [
     component: 'progress',
     paths: { shadcn: '/docs/components/base/progress', remixcn: '/docs/components/progress/' },
     runs: [
-      { example: 'lead', target: { shadcn: {}, remixcn: 'ProgressDemo' }, run: progressDemo },
+      { example: 'lead', target: { shadcn: shadcnPreview(), remixcn: 'ProgressDemo' }, run: progressDemo },
       {
         example: 'controlled',
-        target: { shadcn: { heading: 'controlled' }, remixcn: 'ProgressControlled' },
+        target: { shadcn: shadcnPreview('controlled'), remixcn: 'ProgressControlled' },
         run: progressControlled,
       },
     ],
@@ -448,13 +461,13 @@ const plan = [
     component: 'chart',
     paths: { shadcn: '/docs/components/base/chart', remixcn: '/docs/components/chart/' },
     runs: [
-      { example: 'lead', target: { shadcn: {}, remixcn: 'ChartBarInteractiveExample' }, run: chartLead },
+      { example: 'lead', target: { shadcn: shadcnPreview(), remixcn: 'ChartBarInteractiveExample' }, run: chartLead },
       {
         example: 'add-tooltip',
-        target: { shadcn: { heading: 'add-tooltip' }, remixcn: 'ChartStepTooltip' },
+        target: { shadcn: chartStep('add-tooltip'), remixcn: 'ChartStepTooltip' },
         run: chartHover,
       },
-      { example: 'rtl', target: { shadcn: { heading: 'rtl' }, remixcn: 'ChartRtlExample' }, run: chartHover },
+      { example: 'rtl', target: { shadcn: shadcnPreview('rtl'), remixcn: 'ChartRtlExample' }, run: chartHover },
     ],
   },
 ]
@@ -565,11 +578,9 @@ async function main() {
             let png = await box.screenshot()
             ;(shots[`${example}-${viewport.name}-${state}`] ??= {})[side] = { png, reading }
           }
-          let found = side === 'remixcn' ? await page.locator(`[data-docs-example="${target.remixcn}"]`).count() : 1
+          let found = await findPreview(page, side, target)
           try {
-            entry[side] = found
-              ? await run(page, side, target, shoot)
-              : { missing: `${target.remixcn} isn't on the page` }
+            entry[side] = found ? await run(page, side, target, shoot) : { missing: missingPreview(side, target) }
           } catch (error) {
             entry[side] = { error: String(error).split('\n')[0] }
           }

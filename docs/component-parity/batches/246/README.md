@@ -3,7 +3,7 @@
 Batch #246 compares Chart, Progress and Slider. Two tools made its evidence:
 
 - #240's [`capture.ts`](../../capture.ts), with this batch's entries at the end of [`specs.ts`](../../specs.ts). A preview without the component's root, such as the reference's chart tooltip demo, which shows tooltips without a chart, is recorded as rootless.
-- [`interactions.ts`](interactions.ts): the hovers, buttons, keys, presses and drags the capture can't script. It screenshots each changed state on both sites, side by side.
+- [`interactions.ts`](interactions.ts): the hovers, buttons, keys, presses and drags the capture can't script. It screenshots each changed state on both sites, side by side. It finds each preview with the capture's `locatePreview` and the same sections, so a reference heading that's gone, or whose section has no preview, is recorded as `missing` for that side rather than as the steps of another preview.
 
 Both reach external sites, so no check lane runs them. They need Node 24.3.0 or later and Playwright's Chromium (`bunx playwright install chromium`).
 

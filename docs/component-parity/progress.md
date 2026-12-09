@@ -1,6 +1,6 @@
 # Progress
 
-**Result: Pending.** #246 matched the examples to the reference: the demo leads and fills from 13 to 66, then Label, Controlled with a slider, and RTL, at the reference's widths on Nova's 4px track. RemixCN's other four examples follow them. The scripted steps give the reference's values. What remains is the theme's colors, font and motion timing, which stay after [#232](https://github.com/janhesters/remixcn/issues/232) and the shared-style sweep in [#410](https://github.com/janhesters/remixcn/issues/410) checks, and the docs preview's padding, which the shared page renderer owns.
+**Result: Pending.** #246 matched the examples to the reference: the demo leads and fills from 13 to 66, then Label, Controlled with a slider, and RTL, at the reference's widths on Nova's 4px track. RemixCN's other four examples follow them. The scripted steps give the reference's values. What remains is the theme's colors, font and motion timing, which stay after [#232](https://github.com/janhesters/remixcn/issues/232), and the docs preview's padding, which the shared page renderer owns. The shared-style sweep in [#410](https://github.com/janhesters/remixcn/issues/410) checks the colors, font and timing.
 
 ## Capture inputs
 
@@ -38,16 +38,16 @@ The summaries link the other two combinations of each.
 
 ## Changed states
 
-The scripted steps screenshot each state they reach on both sites, shadcn on the left and RemixCN on the right, with what each reads above it. The page's clock stays paused until the demo's first screenshot, so it shows both bars at 13 before their 500ms timers move them. In light, at both widths:
+The scripted steps screenshot each state they reach on both sites, shadcn on the left and RemixCN on the right, with what each reads above it. The page's clock stays paused until the demo's first screenshot, so it shows both bars at 13 before their 500ms timers move them. Then the replay runs the clock 600ms, past each timer, lets it run on and waits 1.5 seconds more before the last screenshot, so that frame shows the settled state: `aria-valuenow` 66 and a fill of 66% of the track on both sites, well after the reference's 0.15s and RemixCN's 0.1s transitions end. The pairs' captions and the `after1500ms` key of `interactions.json` name only the last wait. In light, at both widths:
 
 | Example | State | Width | Pairs |
 | --- | --- | --- | --- |
 | Lead preview | At first | 1280 | [before](evidence/progress/baseline/interaction-pairs/lead-desktop-start.webp), [after](evidence/progress/interaction-pairs/lead-desktop-start.webp) |
-| Lead preview | After 1.5 seconds | 1280 | [before](evidence/progress/baseline/interaction-pairs/lead-desktop-filled.webp), [after](evidence/progress/interaction-pairs/lead-desktop-filled.webp) |
+| Lead preview | Settled at 66 | 1280 | [before](evidence/progress/baseline/interaction-pairs/lead-desktop-filled.webp), [after](evidence/progress/interaction-pairs/lead-desktop-filled.webp) |
 | Controlled | After five Arrow Right presses and End | 1280 | [before](evidence/progress/baseline/interaction-pairs/controlled-desktop-end.webp), [after](evidence/progress/interaction-pairs/controlled-desktop-end.webp) |
 | Controlled | Then a press at a quarter of the slider's track | 1280 | [before](evidence/progress/baseline/interaction-pairs/controlled-desktop-pressed.webp), [after](evidence/progress/interaction-pairs/controlled-desktop-pressed.webp) |
 | Lead preview | At first | 390 | [before](evidence/progress/baseline/interaction-pairs/lead-mobile-start.webp), [after](evidence/progress/interaction-pairs/lead-mobile-start.webp) |
-| Lead preview | After 1.5 seconds | 390 | [before](evidence/progress/baseline/interaction-pairs/lead-mobile-filled.webp), [after](evidence/progress/interaction-pairs/lead-mobile-filled.webp) |
+| Lead preview | Settled at 66 | 390 | [before](evidence/progress/baseline/interaction-pairs/lead-mobile-filled.webp), [after](evidence/progress/interaction-pairs/lead-mobile-filled.webp) |
 | Controlled | After five Arrow Right presses and End | 390 | [before](evidence/progress/baseline/interaction-pairs/controlled-mobile-end.webp), [after](evidence/progress/interaction-pairs/controlled-mobile-end.webp) |
 | Controlled | Then a press at a quarter of the slider's track | 390 | [before](evidence/progress/baseline/interaction-pairs/controlled-mobile-pressed.webp), [after](evidence/progress/interaction-pairs/controlled-mobile-pressed.webp) |
 
@@ -55,7 +55,7 @@ The scripted steps screenshot each state they reach on both sites, shadcn on the
 
 Each value is from the capture's computed styles or the scripted steps.
 
-1. **The demo.** The reference's lead starts at 13 and moves to 66 after half a second, 60% of the preview wide. RemixCN had no such example. Now it does: both read `aria-valuenow` 13 at first, 66 after 1.5 seconds, and fill the same share.
+1. **The demo.** The reference's lead starts at 13 and moves to 66 after half a second, 60% of the preview wide. RemixCN had no such example. Now it does: both read `aria-valuenow` 13 at first and settle at 66, with the same 66% fill.
 2. **The track.** Nova's track is 4px tall (`h-1`), as `style-nova.css` at the pinned shadcn commit writes it. RemixCN's was 6px. Now both are 4px, with a full radius.
 3. **Width.** The reference's Label, Controlled and RTL examples are at most 384px wide (`max-w-sm`), centered. RemixCN's were 590px at 1280. Now Label, Controlled and RTL are 384px wide on both sites, with no width difference at 1280.
 4. **Controlled.** The reference pairs a bar with a slider that sets it. RemixCN's showed a bar labeled "Monthly goal" with its percentage over a plain, labeled range input. Its keys already gave the reference's values, 55 and 100. Now it's the bar and RemixCN's Slider, 16px apart where they're drawn, as the reference's `gap-4` leaves them. Both start at 50; five Arrow Right presses give 55 and End 100 on both sites.
