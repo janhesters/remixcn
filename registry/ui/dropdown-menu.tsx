@@ -609,7 +609,9 @@ export function MenuRoot(handle: Handle<MenuRootProps, MenuApi>) {
     // A menu that becomes disabled closes, and stays closed once enabled again.
     if (api.disabled) uncontrolledOpen = false
     api.closeParentOnEsc = closeParentOnEsc
-    api.contentId = found.content ?? `${handle.id}-content`
+    // The content's own id, where the render can see it, so the server's trigger already points at it.
+    let ownContentId = findProps<{ id?: string }>(handle.props.children, DropdownMenuContent, [DropdownMenuPortal])?.id
+    api.contentId = ownContentId ?? found.content ?? `${handle.id}-content`
     api.triggerId = found.trigger ?? `${handle.id}-trigger`
     // An owner that lets go of a refused menu may open it again later.
     if (refused && !open) refused = false
@@ -880,7 +882,9 @@ const topLayer = createMixin<HTMLElement, [open: boolean | null]>(
 )
 
 // The keys the menu takes while it has focus itself, as after a click opened
-// it, and the typed letters that pick an item, as its items take them.
+// it, and the letters typed on the menu and its own items. One query holds
+// them, so a name typed after a press opened the menu goes on once the first
+// letter moved focus to an item.
 const menuKeys = createMixin<HTMLElement>((handle) => {
   let typeahead = createTypeahead()
   handle.addEventListener('remove', () => typeahead.reset())
@@ -889,18 +893,27 @@ const menuKeys = createMixin<HTMLElement>((handle) => {
     <handle.element
       mix={on('keydown', (event) => {
         let content = event.currentTarget as HTMLElement
-        if (event.defaultPrevented || event.target !== content) return
-        if (event.ctrlKey || event.metaKey || event.altKey) return
+        if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return
         let items = getItems(content)
-        let none = items.map(() => false)
-        let next = getNextIndex(event.key, -1, none, { orientation: 'vertical', loop: true })
+        let onMenu = event.target === content
+        let item = ownItem(content, event.target)
+        let current = item ? items.indexOf(item) : -1
+        if (!onMenu && current === -1) return
+        let next = onMenu
+          ? getNextIndex(
+              event.key,
+              -1,
+              items.map(() => false),
+              { orientation: 'vertical', loop: true },
+            )
+          : undefined
         if (next === undefined) {
           let query = typeahead.type(event)
           if (query === undefined) return
           next = findTypeaheadMatch(
             items.map((item) => item.textContent ?? ''),
             query,
-            -1,
+            current,
           )
           if (next === -1) return
         }
@@ -1149,7 +1162,7 @@ export function DropdownMenuContent(handle: Handle<DropdownMenuContentProps>) {
               open: open && api.modal,
               keep: () => (byArea ? [] : [api.trigger, ...(api.group?.keep() ?? [])]),
             }),
-            rovingFocus({ items: itemSelector, orientation: 'vertical', loop: true, typeahead: true }),
+            rovingFocus({ items: itemSelector, orientation: 'vertical', loop: true }),
             menuKeys(),
             pointerFocus(),
             on('keydown', (event) => onContentKeyDown(api, event)),
@@ -1172,18 +1185,23 @@ function isElement(node: unknown): node is RemixElement {
   return typeof node === 'object' && node !== null && '$rmx' in node
 }
 
-/** The props of the first `type` element among `node`, through host elements and fragments, but not other components. */
-function findProps<P>(node: unknown, type: unknown): P | undefined {
+/**
+ * The props of the first `type` element among `node`, through host elements,
+ * fragments and the components in `through`, but not other components.
+ */
+function findProps<P>(node: unknown, type: unknown, through: unknown[] = []): P | undefined {
   if (Array.isArray(node)) {
     for (let child of node) {
-      let found = findProps<P>(child, type)
+      let found = findProps<P>(child, type, through)
       if (found) return found
     }
     return undefined
   }
   if (!isElement(node)) return undefined
   if (node.type === type) return node.props as P
-  if (typeof node.type === 'string' || node.type === Fragment) return findProps<P>(node.props.children, type)
+  if (typeof node.type === 'string' || node.type === Fragment || through.includes(node.type)) {
+    return findProps<P>(node.props.children, type, through)
+  }
   return undefined
 }
 
