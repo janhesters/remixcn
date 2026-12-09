@@ -61,6 +61,8 @@ export interface CatalogItem {
   docs?: string
   example?: string
   behavior?: string
+  /** Files at another pinned upstream commit, such as Remix UI's, that the target also adapts. */
+  adaptedFrom?: string[]
   compatibleWith?: string
   note?: string
   dependsOn: string[]
@@ -286,6 +288,13 @@ function checkItem(item: CatalogItem, catalog: Catalog, byName: Map<string, Cata
         ? `${item.name}: source must link a file at a pinned upstream commit`
         : `${item.name}: source must link a file at shadcn commit ${shadcn.commit}`,
     )
+  }
+
+  let upstreams = Object.values(catalog.upstream)
+  for (let link of item.adaptedFrom ?? []) {
+    if (!upstreams.some(({ repository, commit }) => link.startsWith(`${repository}/blob/${commit}/`))) {
+      problems.push(`${item.name}: adaptedFrom must link a file at a pinned upstream commit: ${link}`)
+    }
   }
 
   let companion = catalog.reconciliation.companionRecipes?.includes(item.name) ?? false

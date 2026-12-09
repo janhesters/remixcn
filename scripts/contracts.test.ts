@@ -366,6 +366,18 @@ describe('checkCatalog', () => {
     ])
   })
 
+  it('lets an entry credit files it also adapts, only at a pinned upstream commit', () => {
+    let catalog = validCatalog()
+    catalog.upstream.remixUi = { repository: 'https://github.com/remix-run/remix', commit: 'def456' }
+    catalog.entries[0].adaptedFrom = ['https://github.com/remix-run/remix/blob/def456/packages/ui/src/toast.tsx']
+    assert.deepEqual(checkCatalog(catalog), [])
+
+    catalog.entries[0].adaptedFrom = ['https://github.com/remix-run/remix/blob/main/packages/ui/src/toast.tsx']
+    assert.deepEqual(checkCatalog(catalog), [
+      'button: adaptedFrom must link a file at a pinned upstream commit: https://github.com/remix-run/remix/blob/main/packages/ui/src/toast.tsx',
+    ])
+  })
+
   it('requires a Components docs page for components and recipes', () => {
     let catalog = validCatalog()
     delete catalog.entries[3].docs
