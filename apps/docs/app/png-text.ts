@@ -2,19 +2,9 @@
 // such as the Title and Description keywords the PNG specification lists.
 // The share images record the title and description they were drawn from,
 // so a test of the built site can compare each image with its page's head.
+import { crc32 } from 'node:zlib'
 
 const signatureLength = 8
-const crcTable = Array.from({ length: 256 }, (_, n) => {
-  let c = n
-  for (let bit = 0; bit < 8; bit++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1
-  return c >>> 0
-})
-
-function crc32(bytes: Uint8Array): number {
-  let crc = 0xffffffff
-  for (let byte of bytes) crc = crcTable[(crc ^ byte) & 0xff]! ^ (crc >>> 8)
-  return (crc ^ 0xffffffff) >>> 0
-}
 
 function chunk(type: string, data: Uint8Array): Uint8Array {
   let bytes = new Uint8Array(12 + data.byteLength)
