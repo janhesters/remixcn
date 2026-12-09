@@ -38,12 +38,11 @@ const directory = () => process.env.REMIXCN_DIAGNOSTICS
 
 /**
  * Records the phases and steps of `wrapper`, a context a probed test wraps around its own `t`, such as
- * one whose t.serve() fails, in `t`'s records, and returns it.
+ * one whose t.serve() fails, in `t`'s records. Outside a probed test it does nothing.
  */
-export function shareRecorder(t: TestContext, wrapper: TestContext) {
+export function shareRecorder(t: TestContext, wrapper: TestContext): void {
   let recorder = recorders.get(t)
   if (recorder) recorders.set(wrapper, recorder)
-  return wrapper
 }
 
 /** Records a phase of the running test. Outside a probed test it does nothing. */
