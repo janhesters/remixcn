@@ -1003,6 +1003,77 @@ function checkPagesWait(workflow: string, uploadCheck: number, deploy: number): 
   return problems
 }
 
+/** The module a commit's site build checks its registry with (#943), whose presence the Pages workflow reads. */
+const registryChecks = 'scripts/registry-checks.ts'
+
+/** The Pages workflow's lines that put a Bun on the path: the folder mise names for the commit's own Bun, read inline or kept as `installed`. */
+const bunPathLines = ['echo "$(mise where "$bun")/bin" >> "$GITHUB_PATH"', 'echo "$installed/bin" >> "$GITHUB_PATH"']
+
+/**
+ * Checks the Pages workflow's setup (#943), step by step: after the commit
+ * check, an exact Node from a pinned actions/setup-node, a pinned
+ * jdx/mise-action, one step that reads package.json's packageManager,
+ * installs that Bun with mise and puts the folder mise names for it on the
+ * path, then "bun install --frozen-lockfile", all before the site build. No
+ * other line adds a folder to the path, so the build runs only that Bun.
+ */
+function checkPagesSetup(workflow: string, onMain: number, site: number): string[] {
+  let steps = workflowSteps(workflow)
+  let at = (holds: (step: { lines: string[]; fields: string[] }) => boolean) => steps.find(holds)?.at ?? -1
+  let node = at(
+    (step) =>
+      step.fields.some((field) => usesPinned(field, 'actions/setup-node')) &&
+      step.lines.some((line) => /^node-version: \d+\.\d+\.\d+$/.test(line)),
+  )
+  let mise = at((step) => step.fields.some((field) => usesPinned(field, 'jdx/mise-action')))
+  let bun = at((step) => {
+    let read = step.lines.indexOf('bun="$(node -p \'require("./package.json").packageManager\')"')
+    let install = step.lines.indexOf('mise install "$bun"')
+    let path = step.lines.findIndex((line) => bunPathLines.includes(line))
+    let kept =
+      step.lines[path] !== bunPathLines[1] ||
+      step.lines.some((line, index) => index < path && /\binstalled="\$\(mise where "\$bun"\)"/.test(line))
+    return read !== -1 && read < install && install < path && kept
+  })
+  let install = at((step) => step.fields.includes('run: bun install --frozen-lockfile'))
+  let order = [Math.max(onMain, 0), node, mise, bun, install, site]
+
+  let problems: string[] = []
+  if (order.some((index) => index === -1) || order.some((index, place) => place > 0 && index < order[place - 1]!)) {
+    problems.push(
+      'after the commit check and before the site build, set up an exact Node with a pinned actions/setup-node, set up mise with a pinned jdx/mise-action, install the Bun that package.json\'s packageManager names with "mise install", put the folder mise names for it on the path, and install with "bun install --frozen-lockfile", in that order',
+    )
+  }
+  let paths = workflow
+    .split('\n')
+    .map((line) => line.trim())
+    .filter((line) => line.includes('GITHUB_PATH') && !bunPathLines.includes(line))
+  if (paths.length > 0) {
+    problems.push(`only the folder mise names for the commit's Bun goes on the path (${quoted(paths)})`)
+  }
+  return problems
+}
+
+/**
+ * Where the Pages workflow's "Check the registry" step starts, or -1: a commit
+ * whose site build checks its registry, which has `registryChecks`, deploys
+ * it as built, and an earlier one, deployed for a rollback, builds it again
+ * with build:registry, which ran those checks then (#943).
+ */
+function checkPagesRegistry(workflow: string): number {
+  let step = workflowSteps(workflow).find((candidate) => candidate.fields.includes('name: Check the registry'))
+  if (step === undefined) return -1
+  let script = step.lines.slice(step.lines.indexOf('run: |') + 1).filter(Boolean)
+  let gated =
+    script[0] === `if [ -f ${registryChecks} ]; then` &&
+    script.length === 5 &&
+    script[1]!.startsWith('echo ') &&
+    script[2] === 'else' &&
+    script[3] === 'bun run build:registry -- --out dist/site/r' &&
+    script[4] === 'fi'
+  return gated ? step.at : -1
+}
+
 /**
  * Checks the Pages workflow (R-1202, #39): it deploys the site and the
  * registry only when started by hand, for the reviewed commit its required
@@ -1011,8 +1082,9 @@ function checkPagesWait(workflow: string, uploadCheck: number, deploy: number): 
  * a script only through the environment. It runs in one job of the
  * github-pages environment that may write only Pages and its OIDC token, never
  * cancels a running deployment, ends within 10 minutes, and keeps the rules
- * every workflow keeps. It builds the registry after the site, since the site
- * build replaces its folder, records the checksums, uploads that one folder
+ * every workflow keeps. It sets up the commit's Node and Bun and installs
+ * from the lockfile, builds the site with its checked registry, which an
+ * earlier commit builds again, records the checksums, uploads that one folder
  * with its hidden .nojekyll, and checks the upload holds exactly the site's
  * files before it deploys. Then it waits until the artifact service lists that
  * upload, with its own action from the workflow's revision, installed from its
@@ -1095,7 +1167,14 @@ export function checkPagesWorkflow(workflow: string): string[] {
   if (published.length > 0) problems.push(`Pages publishes nothing but the site (${quoted(published)})`)
 
   let site = workflow.indexOf('run: bun run build:site -- --out dist/site\n')
-  let registry = workflow.indexOf('run: bun run build:registry -- --out dist/site/r\n')
+  let setup = checkPagesSetup(workflow, onMain, site)
+  problems.push(...setup)
+  let registry = checkPagesRegistry(workflow)
+  if (registry === -1) {
+    problems.push(
+      `after the site build, a step named "Check the registry" deploys the registry the site build checked when the commit has ${registryChecks}, and builds it again with "bun run build:registry -- --out dist/site/r" otherwise`,
+    )
+  }
   let checksums = workflow.indexOf('      - name: Record the commit and checksums\n')
   let upload =
     /^\s*- (?:id: upload\n {8})?uses: actions\/upload-pages-artifact@\S+.*\n {8}with:\n {10}path: dist\/site$/m.exec(
@@ -1106,14 +1185,14 @@ export function checkPagesWorkflow(workflow: string): string[] {
   if (
     site === -1 ||
     site < onMain ||
-    registry < site ||
+    (registry !== -1 && registry < site) ||
     checksums < registry ||
     upload < checksums ||
     uploadCheck < upload ||
     deploy < uploadCheck
   ) {
     problems.push(
-      'check the commit is on main, build the site into dist/site, then the registry into dist/site/r, record the checksums, upload dist/site, check the upload, and deploy it, in that order',
+      'check the commit is on main, build the site into dist/site with its registry, check the registry, record the checksums, upload dist/site, check the upload, and deploy it, in that order',
     )
   }
   problems.push(...checkPagesWait(workflow, uploadCheck, deploy))
