@@ -2,8 +2,9 @@
 // Chromium for UI reviews: the desktop page in both themes, the narrow page
 // in both themes in two parts, and the interactive states: the open Context
 // card near and past the limit, the open model menu, attached files with a
-// typed message and the send button's focus, a sent message, right-to-left
-// text, and a narrow composer with text at 200%.
+// typed message and the send button's focus, a message sent from the send
+// button with focus back in the field, right-to-left text, and a narrow
+// composer with text at 200%.
 // Run `bun run capture:composer-examples`.
 import { mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -50,7 +51,8 @@ const shots: Shot[] = [
     margin: { blockEnd: 260 },
     async prepare(page) {
       await example(page, 'context-example').getByRole('button').hover()
-      await example(page, 'context-example').locator('[data-slot="context-content"]').waitFor()
+      // The card renders through a portal at the end of the body, beside its button.
+      await page.locator('[data-slot="context-content"]:popover-open').waitFor()
     },
   },
   {
@@ -64,7 +66,9 @@ const shots: Shot[] = [
       await limits.getByRole('button', { name: '106% context' }).focus()
       await page.keyboard.press('Shift+Tab')
       await page.keyboard.press('Tab')
-      await limits.locator('[data-slot="context-content"]').nth(2).waitFor()
+      await page.locator('[data-slot="context-content"]:popover-open', { hasText: '212k / 200k' }).waitFor()
+      // The card of the button before it closes after its delay.
+      await page.locator('[data-slot="context-content"]:popover-open').nth(1).waitFor({ state: 'detached' })
     },
   },
   {
@@ -110,11 +114,13 @@ const shots: Shot[] = [
       let prompt = example(page, 'prompt-input-example')
       await prompt.getByLabel('Attach files').setInputFiles([file('notes.txt', 'Made-up notes.')])
       await prompt.getByRole('textbox', { name: 'Message' }).fill('Fix the header spacing.')
-      await prompt.getByRole('textbox', { name: 'Message' }).press('Enter')
+      // Sent from the keyboard on Send, which hands focus to the cleared field.
+      await prompt.getByRole('button', { name: 'Send' }).focus()
+      await page.keyboard.press('Enter')
       await prompt.locator('li').waitFor()
     },
   },
-  { name: 'right-to-left-dark', width: desktop, colorScheme: 'dark', clip: '#direction' },
+  { name: 'right-to-left-dark', width: desktop, colorScheme: 'dark', clip: 'section[aria-labelledby="direction"]' },
   {
     name: 'narrow-text-200-light',
     width: 320,
