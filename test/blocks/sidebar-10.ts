@@ -64,24 +64,54 @@ export default {
       },
     },
     {
-      title: "lets the pointer and the keyboard reach Export in Sidebar 10's page actions at 390 by 500",
+      title:
+        'lets the keyboard and the pointer each reach Export in a fresh Page actions popover of Sidebar 10 at 390 by 500',
       async run(t, { open, visit, waitForFocus }) {
         let page = await open(t, '/sidebar-10', { width: 390 })
         await page.setViewportSize({ width: 390, height: 500 })
-        await visit(page, '/sidebar-10')
         let popover = page.getByLabel('Page actions').and(page.locator(':popover-open'))
-        await popover.waitFor()
         let exportAction = popover.getByRole('button', { name: 'Export' })
-        await exportAction.evaluate((node) => {
-          ;(window as { presses?: number }).presses = 0
-          node.addEventListener('click', () => (window as { presses?: number }).presses!++)
-        })
         let presses = () => page.evaluate(() => (window as { presses?: number }).presses)
-        let [popup, action] = await Promise.all([popover.boundingBox(), exportAction.boundingBox()])
-        assert.ok(popup && action)
-        assert.ok(popup.y + popup.height <= 500, 'the popover fits the window')
-        assert.ok(action.y > popup.y + popup.height, 'Export starts below the popover, out of view')
+        let inView = () =>
+          exportAction.evaluate((node) => {
+            let box = node.getBoundingClientRect()
+            return document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2) === node
+          })
 
+        // Each part opens the page afresh, so its popover starts at the top, with Export below it, out of view.
+        let openAfresh = async () => {
+          await visit(page, '/sidebar-10')
+          await popover.waitFor()
+          await exportAction.evaluate((node) => {
+            ;(window as { presses?: number }).presses = 0
+            node.addEventListener('click', () => (window as { presses?: number }).presses!++)
+          })
+          let [popup, action] = await Promise.all([popover.boundingBox(), exportAction.boundingBox()])
+          assert.ok(popup && action)
+          assert.ok(popup.y + popup.height <= 500, 'the popover fits the window')
+          assert.ok(action.y > popup.y + popup.height, 'Export starts below the popover, out of view')
+          assert.equal(await inView(), false, 'Export starts out of view')
+          return popup
+        }
+
+        await openAfresh()
+        await waitForFocus(popover.getByRole('button', { name: 'Customize Page' }))
+        let tabs = 0
+        while (!(await exportAction.evaluate((node) => node === document.activeElement)) && tabs < 20) {
+          await page.keyboard.press('Tab')
+          tabs++
+          assert.ok(
+            await popover.evaluate((node) => node.contains(document.activeElement)),
+            `Tab ${tabs} keeps focus in the popover`,
+          )
+        }
+        await waitForFocus(exportAction)
+        assert.equal(tabs, 12, 'Tab reaches Export from the first action, past the eleven between them')
+        assert.ok(await inView(), 'focus brings Export into view')
+        await page.keyboard.press('Enter')
+        assert.equal(await presses(), 1, 'Enter reaches Export')
+
+        let popup = await openAfresh()
         await page.mouse.move(popup.x + popup.width / 2, popup.y + popup.height / 2)
         for (let step = 0; step < 4; step++) await page.mouse.wheel(0, 150)
         await page.waitForFunction(
@@ -95,12 +125,6 @@ export default {
         let shown = (await exportAction.boundingBox())!
         await page.mouse.click(shown.x + shown.width / 2, shown.y + shown.height / 2)
         assert.equal(await presses(), 1, 'a click reaches Export')
-
-        await popover.getByRole('button', { name: 'Import' }).focus()
-        await page.keyboard.press('Tab')
-        await waitForFocus(exportAction)
-        await page.keyboard.press('Enter')
-        assert.equal(await presses(), 2, 'Enter reaches Export')
       },
     },
   ],
