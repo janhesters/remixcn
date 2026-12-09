@@ -4,7 +4,8 @@
 // reach it through the tokens the frame sets, and it names the style and the
 // icon library, which RemixCN's single component base stores in the preset.
 // Its icons are drawn by the preset's icon library, and its text in the
-// preset's local fonts, through create-assets.css.
+// preset's local fonts, through create-assets.css. Its Read the docs link
+// opens the docs landing page in the editor's window, not inside the frame.
 import { clientEntry, css, on, ref } from 'remix/component'
 import type { Handle } from 'remix/component'
 
@@ -89,7 +90,12 @@ function shownPreset(): PresetConfig {
   return parsed?.ok ? parsed.config : defaultPreset
 }
 
-export const CreateSample = clientEntry(import.meta.url, function CreateSample(handle: Handle) {
+export interface CreateSampleProps {
+  /** The docs landing page's URL, which the footer's link opens. */
+  docs: string
+}
+
+export const CreateSample = clientEntry(import.meta.url, function CreateSample(handle: Handle<CreateSampleProps>) {
   let config = defaultPreset
   let notifications = true
 
@@ -200,7 +206,9 @@ export const CreateSample = clientEntry(import.meta.url, function CreateSample(h
           </CardContent>
           <CardFooter mix={styles.row}>
             <Button variant="ghost">Cancel</Button>
-            <Button variant="link">Read the docs</Button>
+            <a href={handle.props.docs} target="_top" mix={buttonVariants({ variant: 'link' })}>
+              Read the docs
+            </a>
           </CardFooter>
         </Card>
       </main>

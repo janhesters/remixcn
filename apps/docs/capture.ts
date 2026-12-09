@@ -44,7 +44,8 @@
 // narrow screen in both themes, its introduction, a picker previewing a
 // choice, a picker opened by touch on a phone, the item search, Open Preset
 // refusing a code, the reset's confirmation, the menu with single-key
-// shortcuts on and off, Canvas 02's File Upload card with files within
+// shortcuts on and off, the style sample's Read the docs link focused from
+// the keyboard in both themes, Canvas 02's File Upload card with files within
 // and over its 10MB limit, Canvas 01 in the editor on both
 // screens in both themes and alone at its grid's width, a component canvas and a block
 // canvas, the editor at 320px with text at 200%, Get Code's tabs on both screens
@@ -513,6 +514,22 @@ const createShots: Shot[] = [
       if (setting === 'off') await item.click()
       await page.locator(`[role="menuitemcheckbox"][aria-checked="${setting === 'on'}"]`).waitFor()
       await item.hover()
+    },
+  })),
+  ...(['light', 'dark'] as const).map((colorScheme): Shot => ({
+    name: `create-sample-docs-link-desktop-${colorScheme}`,
+    path: createShared,
+    width: desktop,
+    height: 800,
+    colorScheme,
+    async prepare(page) {
+      await startEditorWithFonts(page)
+      let frame = page.locator('iframe[data-create-frame]').contentFrame()
+      await frame.getByRole('button', { name: 'Cancel' }).focus()
+      await page.keyboard.press('Tab')
+      await frame.getByRole('link', { name: 'Read the docs' }).evaluate((link) => {
+        if (link !== document.activeElement) throw new Error('Tab left Read the docs unfocused')
+      })
     },
   })),
   {
