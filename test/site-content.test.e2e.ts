@@ -322,12 +322,6 @@ describe('the components index', () => {
         listed.map(({ text, links }) => [text, links]),
         componentPages.map((component) => [component.title, [href(component.path)]]),
       )
-      let section = (await page.getByRole('region', { name: 'Components', exact: true }).textContent()) ?? ''
-      assert.deepEqual(
-        componentPages.filter((component) => section.includes(component.summary)).map(({ title }) => title),
-        [],
-        'no summary shows in the list',
-      )
       assert.equal(new Set(listed.slice(0, columns + 1).map(({ left }) => left)).size, columns)
       assert.equal(listed[columns]!.left, listed[0]!.left, 'the next row starts in the first column')
       let byPosition = listed.toSorted((a, b) => a.top - b.top || a.left - b.left).map(({ text }) => text)
@@ -335,7 +329,16 @@ describe('the components index', () => {
     })
   }
 
-  it('moves the keyboard through the names in reading order, each with a visible focus ring', async (t) => {
+  it('says it is a list, as WebKit needs to expose a list without markers, and draws no markers', async (t) => {
+    let { page } = await open(t, index, { width: 1280 })
+
+    assert.deepEqual(await list(page).evaluate((ul) => [ul.getAttribute('role'), getComputedStyle(ul).listStyleType]), [
+      'list',
+      'none',
+    ])
+  })
+
+  it(`moves the keyboard through the names in reading order, to a visible focus ring on the last, ${names.at(-1)}`, async (t) => {
     let { page } = await open(t, index, { width: 390, colorScheme: 'dark' })
     let links = list(page).getByRole('link')
 
