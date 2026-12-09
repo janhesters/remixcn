@@ -57,13 +57,31 @@ function isElement(node: RemixNode): node is RemixNode & PartElement {
   return typeof node === 'object' && node !== null && !Array.isArray(node) && 'type' in node
 }
 
-// Text counts as content, and so does a component, whose text is unknown
-// until it renders. Empty strings, arrays and fragments don't.
+// Elements that show something of their own without children, such as an image.
+const shownWithoutChildren = new Set([
+  'img',
+  'svg',
+  'video',
+  'audio',
+  'canvas',
+  'iframe',
+  'embed',
+  'object',
+  'input',
+  'select',
+  'textarea',
+  'hr',
+])
+
+// Text counts as content, and so does an element that shows something of its
+// own, such as a bare image, and a component, whose text is unknown until it
+// renders. Empty strings, arrays, fragments and empty wrappers don't.
 function hasContent(node: RemixNode): boolean {
   if (Array.isArray(node)) return node.some(hasContent)
   if (typeof node === 'string') return node.trim() !== ''
   if (typeof node === 'number') return true
   if (node == null || typeof node === 'boolean') return false
+  if (isElement(node) && typeof node.type === 'string' && shownWithoutChildren.has(node.type)) return true
   if (isElement(node) && (typeof node.type === 'string' || node.type === Fragment)) {
     return hasContent(node.props.children)
   }
@@ -150,8 +168,12 @@ export function Reasoning(handle: Handle<ReasoningProps, ReasoningContext>) {
           mix,
           on<HTMLDivElement, typeof collapsibleChangeType>(collapsibleChangeType, (event) => {
             // A nested row's change bubbles through this one.
-            if (event.target !== event.currentTarget || event.defaultPrevented) return
-            change(event.open)
+            if (event.target !== event.currentTarget) return
+            // Listeners around the row see the change after this one and may
+            // still cancel it, so it applies once the dispatch is over.
+            queueMicrotask(() => {
+              if (!event.defaultPrevented) change(event.open)
+            })
           }),
         ]}
       >
