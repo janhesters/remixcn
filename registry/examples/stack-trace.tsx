@@ -46,8 +46,11 @@ export interface ParsedStack {
 // V8: "at name (file:1:2)", "at async name (file:1:2)" or "at file:1:2".
 const v8Frame = /^at (?:async )?(?:(.+?) \((.+):(\d+):(\d+)\)|(.+):(\d+):(\d+))$/
 // Firefox and Safari: "name@file:1:2", with an empty name for an anonymous function
-// and a name with a space for Safari's "global code".
+// and a name with a space for Safari's "global code" or Firefox's "setTimeout handler*retry".
 const atFrame = /^([^@]*)@(.+):(\d+):(\d+)$/
+// A message that ends in a source location, such as "Error: Could not read @ https://x/a.ts:8:3",
+// isn't a frame: no engine's name ends in a space or holds a colon and a space.
+const messageName = /\s$|:\s/
 // A function of the engine: "at JSON.parse (<anonymous>)" in V8, "parse@[native code]" in Safari.
 const nativeFrame = /^(?:at (?:async )?(.+?) \((?:<anonymous>|native)\)|([^@]*)@\[native code\])$/
 const internalFile = /(?:^|[/\\])node_modules[/\\]|^node:|^internal[/\\]/
@@ -73,7 +76,7 @@ export function parseStackFrame(line: string): StackFrame | undefined {
       : frame(text, undefined, v8[5] ?? '', v8[6] ?? '', v8[7] ?? '')
   }
   let at = atFrame.exec(text)
-  if (at) return frame(text, at[1], at[2] ?? '', at[3] ?? '', at[4] ?? '')
+  if (at && !messageName.test(at[1] ?? '')) return frame(text, at[1], at[2] ?? '', at[3] ?? '', at[4] ?? '')
   let native = nativeFrame.exec(text)
   if (native) {
     let name = native[1] ?? native[2]
@@ -116,12 +119,21 @@ export function stackFrameLabel(frame: StackFrame) {
 
 // A link from stack text could carry a script. Only links that load a page
 // or open an app, such as an editor, stay links.
-const scriptScheme = /^\s*(?:javascript|data|vbscript):/i
+const scriptProtocols = new Set(['javascript:', 'data:', 'vbscript:'])
 
-/** Whether a frame link is safe to render: anything but a javascript:, data: or vbscript: URL. */
+/**
+ * Whether a frame link is safe to render: anything but a javascript:, data:
+ * or vbscript: URL. It reads the protocol as the browser's URL parser does,
+ * which drops the control characters and spaces around a URL and the tabs and
+ * newlines inside it, so "\u0001java\tscript:" is a script too. A link the
+ * parser refuses goes nowhere, so it renders as text.
+ */
 export function isSafeFrameHref(href: string) {
-  // Browsers drop tabs and newlines from URLs, so "java\tscript:" is a script too.
-  return !scriptScheme.test(href.replace(/[\t\n\r]/g, ''))
+  try {
+    return !scriptProtocols.has(new URL(href, 'https://example.invalid/').protocol)
+  } catch {
+    return false
+  }
 }
 
 /** The words of the parts. Translate them. */
@@ -219,8 +231,8 @@ function FrameLine(handle: Handle<{ frame: StackFrame }>) {
 }
 
 /** The error of a stack, given or read from its lines, without empty lines around it. */
-function errorOf(stack: string, error: string | undefined) {
-  return error === undefined ? parseStack(stack).error : error.trim()
+function errorOf(parsed: Pick<ParsedStack, 'error'>, error: string | undefined) {
+  return error === undefined ? parsed.error : error.trim()
 }
 
 /**
@@ -233,8 +245,9 @@ export function StackTraceDetail(handle: Handle<StackTraceDetailProps>) {
   return () => {
     let { stack, error, frameHref, labels } = handle.props
     let words = { ...stackTraceLabels, ...labels }
-    let { frames } = parseStack(stack)
-    let message = errorOf(stack, error)
+    let parsed = parseStack(stack)
+    let { frames } = parsed
+    let message = errorOf(parsed, error)
     let own = frames.filter((frame) => !frame.internal)
     let framework = frames.filter((frame) => frame.internal)
 
@@ -289,7 +302,8 @@ export function StackTrace(handle: Handle<StackTraceProps>) {
   return () => {
     let { stack, error, defaultOpen, open, frameHref, icon, labels, mix } = handle.props
     let words = { ...stackTraceLabels, ...labels }
-    let headline = errorOf(stack, error).split('\n')[0] ?? ''
+    let message = errorOf(parseStack(stack), error)
+    let headline = message.split('\n')[0] ?? ''
 
     return (
       <TraceCollapsible
@@ -304,7 +318,7 @@ export function StackTrace(handle: Handle<StackTraceProps>) {
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent mix={contentStyles}>
-          <StackTraceDetail stack={stack} error={error} frameHref={frameHref} labels={labels} />
+          <StackTraceDetail stack={stack} error={message} frameHref={frameHref} labels={labels} />
         </TraceCollapsibleContent>
       </TraceCollapsible>
     )

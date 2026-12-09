@@ -76,6 +76,31 @@ describe('parseStack', () => {
     )
   })
 
+  it("reads Safari's and Firefox's names with spaces, but keeps a message that ends in a source location as the error", () => {
+    let { error, frames } = parseStack(
+      [
+        'Error: Could not read revision @ https://example.test/source.ts:8:3',
+        'TypeError: Load failed: config@https://example.test/config.ts:2:1',
+        'module code@https://example.test/entry.ts:4:1',
+        'setTimeout handler*retry@https://example.test/source.ts:20:5',
+        'global code@https://example.test/entry.ts:9:2',
+      ].join('\n'),
+    )
+
+    assert.equal(
+      error,
+      'Error: Could not read revision @ https://example.test/source.ts:8:3\nTypeError: Load failed: config@https://example.test/config.ts:2:1',
+    )
+    assert.deepEqual(
+      frames.map((frame) => [frame.name, frame.file, frame.line]),
+      [
+        ['module code', 'https://example.test/entry.ts', 4],
+        ['setTimeout handler*retry', 'https://example.test/source.ts', 20],
+        ['global code', 'https://example.test/entry.ts', 9],
+      ],
+    )
+  })
+
   it("reads the engine's own frames as framework frames, also when one comes first", () => {
     let v8 = parseStack(
       'SyntaxError: Unexpected end of JSON input\n    at JSON.parse (<anonymous>)\n    at load (a.ts:1:2)',
@@ -102,7 +127,15 @@ describe('parseStack', () => {
 
 describe('isSafeFrameHref', () => {
   it('lets pages, fragments and editor links through, and stops script URLs, also with case and whitespace tricks', () => {
-    for (let href of ['#app/lib/billing.ts:42', '/files/billing.ts', 'https://example.com/x', 'vscode://file/x.ts:4']) {
+    for (let href of [
+      '#app/lib/billing.ts:42',
+      '/files/billing.ts',
+      'files/billing.ts',
+      'https://example.com/x',
+      'vscode://file/x.ts:4',
+      'file:///home/ada/app/x.ts',
+      'javascript-notes.md',
+    ]) {
       assert.ok(isSafeFrameHref(href), href)
     }
     for (let href of [
@@ -113,6 +146,18 @@ describe('isSafeFrameHref', () => {
       'vbscript:x',
     ]) {
       assert.ok(!isSafeFrameHref(href), href)
+    }
+  })
+
+  it('stops a script URL behind the control characters a browser trims from a URL', () => {
+    for (let href of [
+      '\u0000javascript:alert(1)',
+      '\u0001javascript:alert(1)',
+      '\u001fdata:text/html,x',
+      '\u000bvbscript:x',
+      '\u0008java\u000ascript:alert(1)',
+    ]) {
+      assert.ok(!isSafeFrameHref(href), JSON.stringify(href))
     }
   })
 })
@@ -137,7 +182,13 @@ describe('StackTrace', () => {
       <StackTrace
         stack={stack}
         defaultOpen
-        frameHref={(frame) => (frame.name === 'formatInvoice' ? `#${frame.file}:${frame.line}` : 'javascript:alert(1)')}
+        frameHref={(frame) =>
+          frame.name === 'formatInvoice'
+            ? `#${frame.file}:${frame.line}`
+            : frame.name === 'loadInvoice'
+              ? '\u0001javascript:alert(1)'
+              : 'javascript:alert(1)'
+        }
       />,
     )
 
