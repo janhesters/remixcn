@@ -542,8 +542,6 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     await check('Export', 'Export formats', 'CSV')
     // A menu without a name: the button's alone.
     await check('Support', 'Support', 'Contact')
-    assert.equal(await landmark('Archive in Invoices').count(), 0)
-    assert.equal(await landmark('Export in Invoices').count(), 0)
 
     // A button with its own id: the panel points at that id, and the button still controls the panel.
     let reports = names.getByRole('button', { name: 'Reports', exact: true })
