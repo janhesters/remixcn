@@ -1,7 +1,7 @@
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { onlyHeaderMoved } from './header.ts'
+import { checkSourceHeader, onlyHeaderMoved } from './header.ts'
 import { homepage, previousHomepages } from './homepage.ts'
 
 const [earlier] = previousHomepages
@@ -49,5 +49,20 @@ describe('onlyHeaderMoved', () => {
       assert.equal(onlyHeaderMoved(blockHeader(earlier, lines) + body, blockHeader(homepage, lines) + body), false)
     }
     assert.equal(onlyHeaderMoved(lineHeader(earlier, []) + body, lineHeader(homepage, []) + body), false)
+  })
+})
+
+describe('checkSourceHeader', () => {
+  it('accepts a complete line or block header', () => {
+    assert.deepEqual(checkSourceHeader(lineHeader(homepage) + body, 'Class names'), [])
+    assert.deepEqual(checkSourceHeader(blockHeader(homepage) + ':root {}\n', 'Theme'), [])
+  })
+
+  it('refuses a block header without its closing delimiter', () => {
+    let unclosed = blockHeader(homepage).replace(/ \*\/\n$/, '')
+    assert.deepEqual(checkSourceHeader(unclosed, 'Theme'), [
+      'must start with the installed-source header from SOURCES.md',
+    ])
+    assert.equal(onlyHeaderMoved(blockHeader(earlier).replace(/ \*\/\n$/, ''), unclosed), false)
   })
 })
