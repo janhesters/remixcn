@@ -6,6 +6,7 @@
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
+import { InfoIcon } from '#remixcn/lib/icons.tsx'
 import { buttonVariants } from '#remixcn/ui/button.tsx'
 import {
   DropdownMenu,
@@ -172,5 +173,57 @@ export const OpenNavigationMenu = clientEntry(import.meta.url, function OpenNavi
         </NavigationMenuItem>
       </NavigationMenuList>
     </NavigationMenu>
+  )
+})
+
+/**
+ * A panel's landmark names, in every way a menu, a button or the panel takes
+ * a name: a menu named by a heading, an icon button with a label, panels the
+ * app names itself, and a menu without a name.
+ */
+export const NavigationMenuNames = clientEntry(import.meta.url, function NavigationMenuNames() {
+  return () => (
+    <div mix={stack}>
+      <p id="navigation-names-heading" mix={status}>
+        Invoices
+      </p>
+      <NavigationMenu aria-labelledby="navigation-names-heading">
+        <NavigationMenuList>
+          <NavigationMenuItem>
+            <NavigationMenuTrigger aria-label="Help">
+              <InfoIcon />
+            </NavigationMenuTrigger>
+            <NavigationMenuContent>
+              <NavigationMenuLink href="#guides">Guides</NavigationMenuLink>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+          <NavigationMenuItem>
+            <NavigationMenuTrigger>Archive</NavigationMenuTrigger>
+            <NavigationMenuContent aria-label="Archived invoices">
+              <NavigationMenuLink href="#archived">Archived</NavigationMenuLink>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+          <NavigationMenuItem>
+            <NavigationMenuTrigger>Export</NavigationMenuTrigger>
+            <NavigationMenuContent aria-labelledby="navigation-names-export">
+              <p id="navigation-names-export" mix={status}>
+                Export formats
+              </p>
+              <NavigationMenuLink href="#csv">CSV</NavigationMenuLink>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+        </NavigationMenuList>
+      </NavigationMenu>
+      <NavigationMenu>
+        <NavigationMenuList>
+          <NavigationMenuItem>
+            <NavigationMenuTrigger>Support</NavigationMenuTrigger>
+            <NavigationMenuContent>
+              <NavigationMenuLink href="#contact">Contact</NavigationMenuLink>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+        </NavigationMenuList>
+      </NavigationMenu>
+    </div>
   )
 })

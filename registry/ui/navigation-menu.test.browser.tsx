@@ -291,13 +291,29 @@ describe('NavigationMenu in the browser', () => {
     assert.deepEqual(openPanels(container), [])
   })
 
-  it('keeps its links in a navigation landmark named as the menu once a panel renders in the body', async (t) => {
+  it('names a panel in the body after its button and the menu, and keeps a name the app gives it', async (t) => {
+    // The ids a panel's name points at, each with its text or label.
+    let names = (panel: Element) =>
+      panel
+        .getAttribute('aria-labelledby')!
+        .split(' ')
+        .map((id) => {
+          let element = document.getElementById(id)
+          return element?.getAttribute('aria-label') ?? element?.textContent ?? `missing ${id}`
+        })
+
     let { container } = mount(t, <Site />)
     await settle()
-    let panel = parts(container).content('Invoices')
+    let { trigger, content } = parts(container)
+    let panel = content('Invoices')
     assert.equal(panel.parentElement, document.body)
     assert.equal(panel.getAttribute('role'), 'navigation')
-    assert.equal(panel.getAttribute('aria-label'), 'Main')
+    assert.equal(panel.hasAttribute('aria-label'), false)
+    assert.equal(panel.getAttribute('aria-labelledby')!.split(' ')[0], trigger('Invoices').id)
+    assert.deepEqual(names(panel), ['Invoices', 'in Main'])
+    assert.equal(panel.querySelector('[hidden]')?.textContent, 'in Main', 'the words between them stay hidden')
+    assert.deepEqual(names(content('Customers')), ['Customers', 'in Main'])
+    assert.equal(container.querySelector('nav')!.getAttribute('aria-label'), 'Main', 'the menu keeps its own name')
 
     let labelled = mount(
       t,
@@ -308,8 +324,68 @@ describe('NavigationMenu in the browser', () => {
     )
     await settle()
     let named = parts(labelled.container).content('Invoices')
-    assert.equal(named.getAttribute('aria-labelledby'), 'billing-heading')
-    assert.equal(named.hasAttribute('aria-label'), false)
+    assert.deepEqual(named.getAttribute('aria-labelledby')!.split(' ').slice(-1), ['billing-heading'])
+    assert.deepEqual(names(named), ['Invoices', 'in', 'Billing'])
+
+    let unnamed = mount(t, <Site aria-label={undefined} />)
+    await settle()
+    let alone = parts(unnamed.container)
+    assert.equal(alone.content('Invoices').getAttribute('aria-labelledby'), alone.trigger('Invoices').id)
+    assert.equal(alone.content('Invoices').querySelector('[hidden]'), null)
+
+    let own = mount(
+      t,
+      <div>
+        <span id="drafts-label">Draft invoices</span>
+        <NavigationMenu aria-label="Ledger">
+          <NavigationMenuList>
+            <NavigationMenuItem>
+              <NavigationMenuTrigger aria-label="Help">?</NavigationMenuTrigger>
+              <NavigationMenuContent>
+                <NavigationMenuLink href="#guides">Guides</NavigationMenuLink>
+              </NavigationMenuContent>
+            </NavigationMenuItem>
+            <NavigationMenuItem>
+              <NavigationMenuTrigger aria-labelledby="drafts-label">Drafts</NavigationMenuTrigger>
+              <NavigationMenuContent>
+                <NavigationMenuLink href="#drafts">All drafts</NavigationMenuLink>
+              </NavigationMenuContent>
+            </NavigationMenuItem>
+            <NavigationMenuItem>
+              <NavigationMenuTrigger>Archive</NavigationMenuTrigger>
+              <NavigationMenuContent aria-label="Archived invoices">
+                <NavigationMenuLink href="#archived">Archived</NavigationMenuLink>
+              </NavigationMenuContent>
+            </NavigationMenuItem>
+            <NavigationMenuItem>
+              <NavigationMenuTrigger>Export</NavigationMenuTrigger>
+              <NavigationMenuContent aria-labelledby="drafts-label">
+                <NavigationMenuLink href="#csv">CSV</NavigationMenuLink>
+              </NavigationMenuContent>
+            </NavigationMenuItem>
+          </NavigationMenuList>
+        </NavigationMenu>
+      </div>,
+    )
+    await settle()
+    let panels = (name: string) =>
+      document.getElementById(
+        [...own.container.querySelectorAll('[data-slot="navigation-menu-trigger"]')]
+          .find((element) => element.textContent === name)!
+          .getAttribute('aria-controls')!,
+      )!
+    assert.deepEqual(names(panels('?')), ['Help', 'in Ledger'], 'a button’s own label')
+    assert.equal(
+      panels('Drafts').getAttribute('aria-labelledby')!.split(' ')[0],
+      'drafts-label',
+      'the element that names the button, since a name never follows a second reference',
+    )
+    assert.deepEqual(names(panels('Drafts')), ['Draft invoices', 'in Ledger'])
+    assert.equal(panels('Archive').getAttribute('aria-label'), 'Archived invoices')
+    assert.equal(panels('Archive').hasAttribute('aria-labelledby'), false)
+    assert.equal(panels('Archive').querySelector('[hidden]'), null)
+    assert.equal(panels('Export').getAttribute('aria-labelledby'), 'drafts-label')
+    assert.equal(panels('Export').hasAttribute('aria-label'), false)
   })
 
   it('reports each change with a reason, follows a value the app controls, and keeps it when canceled', async (t) => {

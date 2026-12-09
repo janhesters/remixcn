@@ -96,7 +96,7 @@ interface RootApi {
   element: HTMLElement | null
   /** The shared surface the open panel shows on, while a NavigationMenuPositioner runs. */
   positioner: HTMLElement | null
-  /** The `<nav>`'s accessible name, which a panel in a portal repeats, so its links stay in a landmark of that name. */
+  /** The `<nav>`'s accessible name, which a panel in a portal adds to its button's, such as Reports in Billing. */
   name: { 'aria-label'?: string; 'aria-labelledby'?: string }
   /** Whether a panel renders through a portal: one the browser opened or focused before the menu ran stays in place. */
   portals(content: HTMLElement | null): boolean
@@ -114,6 +114,8 @@ interface ItemApi {
   contentId: string
   trigger: HTMLElement | null
   content: HTMLElement | null
+  /** The ids the button's own `aria-labelledby` names, which a panel in a portal points at directly. */
+  triggerLabelledBy: string | undefined
 }
 
 function useRoot(handle: { context: { get(type: unknown): unknown } }, part: string) {
@@ -374,6 +376,7 @@ export function NavigationMenuItem(handle: Handle<NavigationMenuItemProps, ItemA
     contentId: `${handle.id}-content`,
     trigger: null,
     content: null,
+    triggerLabelledBy: undefined,
   }
   handle.context.set(item)
 
@@ -464,6 +467,7 @@ export function NavigationMenuTrigger(handle: Handle<Props<'button'>>) {
     let item = useItem(handle, 'NavigationMenuTrigger')
     let { type = 'button', disabled, children, mix, ...props } = handle.props
     let open = root.value === item.value
+    item.triggerLabelledBy = props['aria-labelledby']
 
     return (
       <button
@@ -637,6 +641,30 @@ const contentStyles = css(
   ),
 )
 
+const idrefs = (value: string | undefined) => value?.trim().split(/\s+/).filter(Boolean) ?? []
+
+/**
+ * The name of a panel in a portal: its button's, then `in` and the menu's,
+ * such as Reports in Billing, or the button's alone in an unnamed menu. It
+ * points at each element that names them, since a name never follows the
+ * `aria-labelledby` of an element it points at. `connector` is the text of
+ * the hidden part between them.
+ */
+function portalName(root: RootApi, item: ItemApi) {
+  let button = idrefs(item.triggerLabelledBy)
+  let menu = idrefs(root.name['aria-labelledby'])
+  let label = root.name['aria-label']?.trim()
+  let connector = menu.length > 0 ? 'in' : label ? `in ${label}` : null
+  let connectorId = `${item.contentId}-name`
+  return {
+    labelledBy: [...(button.length > 0 ? button : [item.triggerId]), ...(connector ? [connectorId] : []), ...menu].join(
+      ' ',
+    ),
+    connector,
+    connectorId,
+  }
+}
+
 /**
  * An item's panel: a native popover below its button, with the item's links.
  * It stays in the document while closed, hidden, so its links are in the
@@ -648,17 +676,20 @@ export function NavigationMenuContent(handle: Handle<Omit<Props<'div'>, 'id'>>) 
   return () => {
     let root = useRoot(handle, 'NavigationMenuContent')
     let item = useItem(handle, 'NavigationMenuContent')
-    let { mix, ...props } = handle.props
+    let { mix, children, ...props } = handle.props
     let open = root.value === item.value
     let target = root.running && root.portals(item.content) ? portalTarget(item.trigger) : null
+    let named = Boolean(props['aria-label']?.trim() || props['aria-labelledby']?.trim())
+    let name = target && !named ? portalName(root, item) : null
 
     return (
       <PopupPortal target={target} surface={() => item.content} tabOrder={open}>
         <div
           data-slot="navigation-menu-content"
           {...target?.inherited}
-          // Out of the <nav>, its links stay in a landmark of the same name, as Base UI's Popup renders a nav.
-          {...(target ? { role: 'navigation', ...root.name } : null)}
+          // Out of the <nav>, its links stay in a landmark, as Base UI's Popup renders a nav, named after its button.
+          {...(target ? { role: 'navigation' } : null)}
+          {...(name ? { 'aria-labelledby': name.labelledBy } : null)}
           {...props}
           id={item.contentId}
           popover={root.running ? 'manual' : 'auto'}
@@ -709,7 +740,14 @@ export function NavigationMenuContent(handle: Handle<Omit<Props<'div'>, 'id'>>) 
             }),
             on('focusout', (event) => closeOnFocusOut(root, item, event)),
           ]}
-        />
+        >
+          {name?.connector ? (
+            <span id={name.connectorId} hidden>
+              {name.connector}
+            </span>
+          ) : null}
+          {children}
+        </div>
       </PopupPortal>
     )
   }

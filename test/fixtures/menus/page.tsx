@@ -44,7 +44,7 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from '#remixcn/ui/navigation-menu.tsx'
-import { DropdownMenuParts, OpenDropdownMenu, OpenMenubar, OpenNavigationMenu } from './open.tsx'
+import { DropdownMenuParts, NavigationMenuNames, OpenDropdownMenu, OpenMenubar, OpenNavigationMenu } from './open.tsx'
 
 interface ScriptEntry {
   href: string
@@ -284,6 +284,13 @@ export function MenuExamples(handle: Handle<{ stylesheets: string[]; script: Scr
             </Example>
             <Example title="Vertical" name="navigation-vertical">
               <NavigationMenuVertical />
+            </Example>
+            <Example
+              title="Landmark names"
+              name="navigation-names"
+              description="An open panel is a landmark named after its button and the menu, unless it has a name of its own."
+            >
+              <NavigationMenuNames />
             </Example>
           </div>
         </Section>

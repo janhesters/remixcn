@@ -52,6 +52,34 @@ describe('the Navigation Menu demo at 390px', () => {
   })
 })
 
+describe('the Navigation Menu right-to-left example', () => {
+  it('names each open panel in Arabic, with its links', async (t) => {
+    let { page } = await open(t, href('docs/components/navigation-menu/'))
+    let rtl = example(page, 'NavigationMenuRtl')
+    await rtl.scrollIntoViewIfNeeded()
+    let landmark = (name: string) => page.getByRole('navigation', { name, exact: true })
+    for (let [button, name, link] of [
+      ['البدء', 'البدء في الرئيسية', 'مقدمة'],
+      ['المكونات', 'المكونات في الرئيسية', 'حوار التنبيه'],
+      ['مع أيقونة', 'مع أيقونة في الرئيسية', 'المهام'],
+    ] as const) {
+      await rtl.getByRole('button', { name: button, exact: true }).focus()
+      await page.keyboard.press('Enter')
+      await landmark(name).waitFor()
+      assert.equal(await landmark(name).count(), 1, name)
+      assert.equal(
+        await landmark(name)
+          .getByRole('link', { name: new RegExp(`^${link}`) })
+          .count(),
+        1,
+        name,
+      )
+      await page.keyboard.press('Escape')
+      await landmark(name).waitFor({ state: 'hidden' })
+    }
+  })
+})
+
 describe('the Dropdown Menu Complex example', () => {
   it('opens More Projects beside its trigger, moves focus into it and gives it back', async (t) => {
     let { page } = await open(t, href('docs/components/dropdown-menu/'))

@@ -458,12 +458,20 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
         name,
       )
 
+    let landmark = (name: string) => page.getByRole('navigation', { name, exact: true })
+    // This menu and its right-to-left copy.
+    let billings = await landmark('Billing').count()
+    assert.equal(await navigation.getByRole('navigation', { name: 'Billing', exact: true }).count(), 1)
+
     await navigation.getByRole('button', { name: 'Getting started' }).hover()
     await page.waitForFunction(() => document.querySelector('[data-example="navigation-basic"] [aria-expanded="true"]'))
     assert.equal(await panel('Getting started'), true)
-    // In the body, the panel's links stay in a navigation landmark of the menu's name.
-    let billing = page.getByRole('navigation', { name: 'Billing', exact: true })
-    assert.equal(await billing.getByRole('link', { name: /^Introduction/ }).count(), 1)
+    // In the body, the panel's links stay in a navigation landmark named after its button and the menu.
+    let started = landmark('Getting started in Billing')
+    await started.waitFor()
+    assert.equal(await started.count(), 1)
+    assert.equal(await started.getByRole('link', { name: /^Introduction/ }).count(), 1)
+    assert.equal(await landmark('Billing').count(), billings, 'no second landmark of the menu’s name')
     await navigation.getByRole('button', { name: 'Reports' }).hover()
     await page.waitForFunction(() =>
       document
@@ -471,6 +479,13 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
         ?.textContent?.startsWith('Reports'),
     )
     assert.equal(await panel('Getting started'), false)
+    let reports = landmark('Reports in Billing')
+    await reports.waitFor()
+    await started.waitFor({ state: 'hidden' })
+    assert.equal(await started.count(), 0)
+    assert.equal(await reports.count(), 1)
+    assert.equal(await reports.getByRole('link', { name: /^Revenue/ }).count(), 1)
+    assert.equal(await landmark('Billing').count(), billings)
     // One shared surface lies under the open panel, and follows it to the next.
     await page.waitForFunction(() => {
       let root = document.querySelector('[data-example="navigation-basic"]')!
@@ -497,8 +512,38 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     assert.match(await focused(page), /^Revenue/)
     await page.keyboard.press('Escape')
     await waitFocused(page, 'Reports')
-    let started = await popupOf(page, navigation.getByRole('button', { name: 'Getting started' }))
-    assert.equal(await page.locator(`${started} a[href="#introduction"]`).getAttribute('aria-current'), 'page')
+    await reports.waitFor({ state: 'hidden' })
+    assert.equal(await reports.count(), 0)
+    assert.equal(await landmark('Billing').count(), billings, 'closing it leaves the menu’s own landmark')
+    assert.equal(await navigation.getByRole('navigation', { name: 'Billing', exact: true }).count(), 1)
+    let startedPanel = await popupOf(page, navigation.getByRole('button', { name: 'Getting started' }))
+    assert.equal(await page.locator(`${startedPanel} a[href="#introduction"]`).getAttribute('aria-current'), 'page')
+  })
+
+  it('names an open navigation panel after its button and its menu, or by the name the app gives it', async (t) => {
+    let { page } = await open(t)
+    let names = example(page, 'navigation-names')
+    let landmark = (name: string) => page.getByRole('navigation', { name, exact: true })
+    // Opens the panel of `button`, and checks that it alone is a landmark named `name` that holds `link`.
+    let check = async (button: string, name: string, link: string) => {
+      await names.getByRole('button', { name: button, exact: true }).click()
+      await landmark(name).waitFor()
+      assert.equal(await landmark(name).count(), 1, name)
+      assert.equal(await landmark(name).getByRole('link', { name: link, exact: true }).count(), 1, name)
+      await page.keyboard.press('Escape')
+      await landmark(name).waitFor({ state: 'hidden' })
+    }
+
+    assert.equal(await names.getByRole('navigation', { name: 'Invoices', exact: true }).count(), 1)
+    // An icon button's label, and a menu a heading names.
+    await check('Help', 'Help in Invoices', 'Guides')
+    // The names the app gives its panels.
+    await check('Archive', 'Archived invoices', 'Archived')
+    await check('Export', 'Export formats', 'CSV')
+    // A menu without a name: the button's alone.
+    await check('Support', 'Support', 'Contact')
+    assert.equal(await landmark('Archive in Invoices').count(), 0)
+    assert.equal(await landmark('Export in Invoices').count(), 0)
   })
 
   it('open a dropdown and a menubar menu on a press, run the item it ends on once, and close it when it ends outside', async (t) => {
