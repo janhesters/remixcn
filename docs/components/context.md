@@ -57,7 +57,7 @@ Context
 
 ### `ContextTrigger`
 
-An outline Button, size `sm`, with `hoverCardTrigger()`: `delay` 10 and `closeDelay` 100, as in shadcn. It shows "8% context", or "Context" without a positive limit, and sets `data-over-limit` once the share passes 100.
+An outline Button, size `sm`, with `hoverCardTrigger()`: `delay` 10 and `closeDelay` 100, as in shadcn. It shows "8% context", or "Context" without a positive limit, and sets `data-over-limit` once the tokens used pass the limit, also while the share still rounds to 100.
 
 ### `ContextContent`
 
