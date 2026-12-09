@@ -16,6 +16,12 @@ export interface ChangelogEntry {
 /** The user-facing changes on main, newest day first, from the merged pull requests (#449). */
 export const entries: ChangelogEntry[] = [
   {
+    day: '2026-12-09',
+    change:
+      "Chat turns off Send and holds every reply's Retry while the agent answers, as AI Elements' Chat does, keeps Stop disabled until its script runs, and offers only Retry on a reply without text; Prompt Input gains sendDisabled and AI Message retryDisabled",
+    prs: [959],
+  },
+  {
     day: '2026-12-08',
     change:
       "Dialog, Alert Dialog, Sheet, Drawer and Command Dialog render their dialogs through Remix 3.4.0's Portal once their client entry runs, at the end of the body or of the dialog, popover or form around them, and stay in place in server HTML, without JavaScript, and when the browser opened or took input in them first",
