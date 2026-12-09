@@ -1076,6 +1076,19 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
 
   it('keep the navigation indicator under its button when the list wraps with a panel open', async (t) => {
     let { page } = await open(t)
+    // The indicator sits beside the list, which holds only items.
+    assert.deepEqual(
+      await page.evaluate(() =>
+        [...document.querySelectorAll('[data-slot="navigation-menu-list"] > :not(li)')].map((child) => child.outerHTML),
+      ),
+      [],
+    )
+    assert.equal(
+      await example(page, 'navigation-indicator')
+        .locator('[data-slot="navigation-menu-indicator"]')
+        .evaluate((indicator) => indicator.parentElement?.getAttribute('data-slot')),
+      'navigation-menu',
+    )
     let help = example(page, 'navigation-indicator').getByRole('button', { name: 'Help' })
     await help.focus()
     await page.keyboard.press('Enter')
@@ -1100,6 +1113,64 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     let after = await help.boundingBox()
     assert.notDeepEqual(after, before, 'the button moved')
     assert.equal(await help.getAttribute('aria-expanded'), 'true')
+  })
+
+  it('show the next navigation panel only over the shared surface while it resizes', async (t) => {
+    // With motion, so the surface resizes over --duration-fast.
+    let { newPage } = await open(t)
+    let page = await newPage('motion', { reducedMotion: 'no-preference' })
+    await page.goto('/')
+    await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+    let navigation = example(page, 'navigation-basic')
+    await navigation.scrollIntoViewIfNeeded()
+    await navigation.getByRole('button', { name: 'Reports' }).hover()
+    await page.waitForFunction(
+      () =>
+        document.querySelector('[data-example="navigation-basic"] [aria-expanded="true"]')?.textContent === 'Reports',
+    )
+    await page.waitForTimeout(300)
+    await page.evaluate(() => {
+      let samples: Array<{ bottom: number; right: number; left: number; opacity: number }> = []
+      ;(window as unknown as { samples: typeof samples }).samples = samples
+      let surface = document.querySelector(
+        '[data-example="navigation-basic"] [data-slot="navigation-menu-positioner"]',
+      )!
+      // The part of each open panel that shows, past the surface's edges, on every frame.
+      let sample = () => {
+        let edge = surface.getBoundingClientRect()
+        for (let panel of document.querySelectorAll<HTMLElement>(
+          '[data-slot="navigation-menu-content"]:popover-open',
+        )) {
+          let box = panel.getBoundingClientRect()
+          let style = getComputedStyle(panel)
+          // Each length whole, also one in exponent form, such as 5.55602e-06px.
+          let inset = /^inset\((.*)\)$/.exec(style.clipPath)?.[1]?.trim().split(/\s+/).map(parseFloat) ?? []
+          let [top = 0, right = top, bottom = top, left = right] = inset
+          samples.push({
+            bottom: box.bottom - bottom - edge.bottom,
+            right: box.right - right - edge.right,
+            left: edge.left - (box.left + left),
+            opacity: Number(style.opacity),
+          })
+        }
+        if (samples.length < 200) next()
+      }
+      // After every callback of the frame, so it reads the frame as it paints.
+      let next = () => requestAnimationFrame(() => setTimeout(sample))
+      next()
+    })
+    await navigation.getByRole('button', { name: 'Getting started' }).hover()
+    await page.waitForFunction(
+      () =>
+        document.querySelector('[data-example="navigation-basic"] [aria-expanded="true"]')?.textContent ===
+        'Getting started',
+    )
+    await page.waitForTimeout(600)
+    let samples = await page.evaluate(() => (window as unknown as { samples: Array<Record<string, number>> }).samples)
+    let shown = samples.filter((sample) => sample.opacity! > 0)
+    assert.ok(shown.length > 5, `sampled ${shown.length} frames`)
+    let past = shown.filter((sample) => sample.bottom! > 0.5 || sample.right! > 0.5 || sample.left! > 0.5)
+    assert.deepEqual(past, [], `no frame shows a panel past the surface: ${JSON.stringify(shown)}`)
   })
 
   it('keep a navigation panel the browser opened before the script ran, now below its button', async (t) => {
@@ -1190,7 +1261,6 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     let x = areaBox.x + areaBox.width - 20
     assert.ok(Math.abs(placed.right - x) <= 1, `ends at ${placed.right}, not at the pointer at ${x}`)
   })
-})
 
   it('keep the keys of a shortcut in their order, at the end of the item, in right-to-left text', async (t) => {
     let { page } = await open(t)
@@ -1341,3 +1411,4 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     await frames(page)
     assert.equal(await status.textContent(), 'Open menu: Invoices. Reports stayed closed: Invoices is kept open.')
   })
+})

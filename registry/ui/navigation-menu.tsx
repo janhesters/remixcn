@@ -838,6 +838,38 @@ const popupStyles = css({
 })
 
 /**
+ * Clips `panel` to the box of `surface` while the surface resizes to it, as
+ * Base UI's viewport clips the incoming panel, so no part of the panel shows
+ * past the surface's edges. It follows the surface's own width and height
+ * transition, so with reduced motion nothing runs.
+ */
+function clipToSurface(panel: HTMLElement, surface: HTMLElement): Animation | null {
+  let edge = surface.getBoundingClientRect()
+  let resize = surface
+    .getAnimations()
+    .find(
+      (animation) =>
+        'transitionProperty' in animation &&
+        ['width', 'height'].includes((animation as CSSTransition).transitionProperty) &&
+        animation.playState === 'running',
+    )
+  let timing = resize?.effect?.getComputedTiming()
+  // The share of the resize still to come, so the clip starts where the surface started.
+  let rest = 1 - (timing?.progress ?? 1)
+  if (!resize?.effect || !timing || rest <= 0) return null
+  let box = panel.getBoundingClientRect()
+  let inset = [edge.top - box.top, box.right - edge.right, box.bottom - edge.bottom, edge.left - box.left]
+    .map((past) => `${Math.max(0, past / rest)}px`)
+    .join(' ')
+  let clip = panel.animate([{ clipPath: `inset(${inset})` }, { clipPath: 'inset(0px)' }], {
+    duration: timing.duration,
+    easing: resize.effect.getTiming().easing,
+  })
+  clip.currentTime = resize.currentTime
+  return clip
+}
+
+/**
  * The surface the open panel shows on, which every panel of the menu shares.
  * It sits below the open panel's button, takes the panel's size, and resizes
  * and moves as another panel opens. NavigationMenu renders one after its
@@ -852,12 +884,23 @@ export function NavigationMenuPositioner(handle: Handle<Omit<Props<'div'>, 'popo
   let observer: ResizeObserver | null = null
   // Whether the next size applies at once: the first panel after the surface was closed.
   let instant = true
+  // The open panel's clip while the surface resizes to it.
+  let clip: Animation | null = null
 
   function size() {
     if (!element || !panel || panel.offsetWidth === 0) return
     element.style.setProperty('--popup-width', `${panel.offsetWidth}px`)
     element.style.setProperty('--popup-height', `${panel.offsetHeight}px`)
-    if (!instant) return
+    if (!instant) {
+      let [surface, shown] = [element, panel]
+      // On the next frame, before it paints: the surface has moved to its new button by then.
+      requestAnimationFrame(() => {
+        if (panel !== shown || !shown.matches(':popover-open')) return
+        clip?.cancel()
+        clip = clipToSurface(shown, surface)
+      })
+      return
+    }
     instant = false
     let positioner = element
     // Once the browser has drawn the first size, later sizes resize.
@@ -872,6 +915,8 @@ export function NavigationMenuPositioner(handle: Handle<Omit<Props<'div'>, 'popo
   function follow(next: HTMLElement | null) {
     if (next === panel) return
     observer?.disconnect()
+    clip?.cancel()
+    clip = null
     panel = next
     if (!element || !next) return
     observer ??= new ResizeObserver(size)
@@ -879,7 +924,10 @@ export function NavigationMenuPositioner(handle: Handle<Omit<Props<'div'>, 'popo
     size()
   }
 
-  handle.signal.addEventListener('abort', () => observer?.disconnect())
+  handle.signal.addEventListener('abort', () => {
+    observer?.disconnect()
+    clip?.cancel()
+  })
 
   return () => {
     let root = useRoot(handle, 'NavigationMenuPositioner')
@@ -988,8 +1036,9 @@ const indicatorStyles = css({
 
 /**
  * A small arrow below the open panel's button. Inside an item, it shows while
- * that item's panel is open; in the list or the root, it follows whichever
- * button has its panel open.
+ * that item's panel is open; beside the list, in the root, it follows
+ * whichever button has its panel open. The list holds only items, so it
+ * never goes in the list itself.
  */
 export function NavigationMenuIndicator(handle: Handle<Props<'div'>>) {
   let element: HTMLElement | null = null
