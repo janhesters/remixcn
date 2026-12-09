@@ -128,6 +128,19 @@ async function until(page: Page, condition: () => boolean | Promise<boolean>, me
   assert.fail(message)
 }
 
+// With the clock paused, the scroller follows a chunk only once the browser reports its resize and the clock then
+// runs the animation frame it asked for. A resize reported after the test's last runFor waits for a frame that never
+// comes (#1034), so this steps the clock one frame at a time and gives the browser a moment to render after each.
+async function untilFrames(page: Page, condition: () => Promise<boolean>, message: string, frames = 20) {
+  for (let frame = 0; frame < frames; frame++) {
+    if (await condition()) return
+    await page.clock.runFor(16)
+    await page.waitForTimeout(25)
+  }
+  if (await condition()) return
+  assert.fail(message)
+}
+
 function focusedLabel(page: Page) {
   return page.evaluate(() => {
     let element = document.activeElement
@@ -249,9 +262,20 @@ describe('Chat examples', () => {
     )
     // Back at the live edge, the rest of the same reply is followed to its end.
     let jumped = ((await next.textContent()) ?? '').length
+    let jumpedTop = await scrollTop(transcript)
     await page.clock.runFor(200)
     assert.ok(((await next.textContent()) ?? '').length > jumped, 'more chunks arrive after the jump')
-    await until(page, () => atEnd(transcript), 'the view follows the chunks after the jump')
+    // The chunks grow the reply, so following them moves the view down from where the jump left it.
+    await untilFrames(
+      page,
+      async () => (await scrollTop(transcript)) > jumpedTop && (await atEnd(transcript)),
+      'the view follows the chunks after the jump',
+    )
+    assert.equal(
+      await demo.locator('[data-slot="chat"]').getAttribute('data-status'),
+      'streaming',
+      'the view reaches the live edge while the same reply still streams',
+    )
     await page.clock.runFor(5000)
     await status(demo, 'ready')
     await page.clock.resume()
