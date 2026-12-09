@@ -632,3 +632,81 @@ describe('Menubar in the browser', () => {
     assert.deepEqual(openMenus(container), [])
   })
 })
+
+/** Gives every menu a fade, as the theme's motion token does: browser tests run without the theme. */
+function slowExits(t: TestContext) {
+  document.documentElement.style.setProperty('--duration-fast', '200ms')
+  t.after(() => document.documentElement.style.removeProperty('--duration-fast'))
+}
+
+describe('Menubar menus closing', () => {
+  it('fades the menu and submenu it leaves out of reach, so the next menu takes every key and press', async (t) => {
+    slowExits(t)
+    let { container } = mount(t, <App />)
+    await settle()
+    let { trigger, content } = parts(container)
+
+    trigger('File').focus()
+    key('ArrowDown')
+    await settle(250)
+    key('ArrowDown')
+    assert.equal(focused(), 'Export')
+    key('ArrowRight')
+    await settle(250)
+    assert.equal(focused(), 'PDF')
+    let file = content('File')
+    let exportMenu = document.getElementById(document.activeElement!.closest('[role="menu"]')!.id)!
+    let fileBox = file.getBoundingClientRect()
+
+    // From the submenu, the arrow moves on to the next menu of the bar.
+    key('ArrowRight')
+    await settle()
+    let edit = content('Edit')
+    assert.ok(edit.matches(':popover-open'))
+    assert.equal(focused(), 'Undo')
+    for (let menu of [file, exportMenu]) {
+      assert.ok(menu.matches(':popover-open'), `${menu.dataset.slot} still fades`)
+      assert.ok(menu.hasAttribute('inert'), `${menu.dataset.slot} is out of reach`)
+    }
+    assert.equal(file.getBoundingClientRect().left, fileBox.left, 'it fades where it was')
+    // Where the fading menus still show, presses land on what lies under them.
+    let { clientX, clientY } = center(file)
+    let hit = document.elementFromPoint(clientX, clientY)
+    assert.ok(hit && !file.contains(hit) && !exportMenu.contains(hit), `hit ${hit?.outerHTML.slice(0, 60)}`)
+
+    key('ArrowDown')
+    assert.equal(focused(), 'Undo', 'the open menu keeps its keys')
+    await wait(250)
+    assert.ok(!file.matches(':popover-open') && !exportMenu.matches(':popover-open'))
+    assert.ok(!file.hasAttribute('inert'))
+    assert.deepEqual(openMenus(container), ['Edit'])
+
+    // Escape closes the open menu, as before, with focus back on its button.
+    key('Escape')
+    await settle()
+    assert.equal(focused(), 'Edit')
+    await wait(250)
+    assert.deepEqual(openMenus(container), [])
+  })
+
+  it('keeps a menu opened again during its fade, with its keys', async (t) => {
+    slowExits(t)
+    let { container } = mount(t, <App />)
+    await settle()
+    let { trigger, content } = parts(container)
+
+    press(trigger('File'))
+    await settle(250)
+    press(trigger('File'))
+    await settle()
+    let file = content('File')
+    assert.ok(file.hasAttribute('inert'), 'fading')
+    press(trigger('File'))
+    await settle()
+    assert.ok(!file.hasAttribute('inert'))
+    await wait(250)
+    assert.deepEqual(openMenus(container), ['File'])
+    key('ArrowDown', file)
+    assert.equal(focused(), 'New invoice')
+  })
+})

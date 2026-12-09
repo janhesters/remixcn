@@ -818,3 +818,69 @@ function underButton(indicator: Element, button: Element) {
   assert.ok(Math.abs(mark.width - box.width) < 1, `width: ${mark.width} and ${box.width}`)
   assert.ok(Math.abs(mark.top - box.bottom) < 1, `top: ${mark.top} and ${box.bottom}`)
 }
+
+/** Gives the panels and their surface a fade, as the theme's motion token does: browser tests run without the theme. */
+function slowExits(t: TestContext) {
+  document.documentElement.style.setProperty('--duration-fast', '200ms')
+  t.after(() => document.documentElement.style.removeProperty('--duration-fast'))
+}
+
+describe('NavigationMenu closing', () => {
+  it('switches panels at once, and fades the open panel and its surface out together as the menu closes', async (t) => {
+    slowExits(t)
+    let { container } = mount(t, <Site />)
+    await settle()
+    let { trigger, content } = parts(container)
+    let surface = container.querySelector<HTMLElement>('[data-slot="navigation-menu-positioner"]')!
+
+    press(trigger('Invoices'))
+    await settle(250)
+    assert.ok(surface.matches(':popover-open'))
+    press(trigger('Customers'))
+    await settle()
+    assert.equal(content('Invoices').matches(':popover-open'), false, 'the panel it replaces goes at once')
+    assert.ok(!content('Invoices').hasAttribute('inert'))
+    assert.deepEqual(openPanels(container), ['All customers'])
+    await wait(250)
+
+    let customers = content('Customers')
+    let before = customers.getBoundingClientRect()
+    customers.querySelector<HTMLElement>('a')!.focus()
+    key('Escape')
+    await settle()
+    assert.equal(focused(), 'Customers', 'focus is back on its button at once')
+    assert.equal(trigger('Customers').getAttribute('aria-expanded'), 'false')
+    for (let element of [customers, surface]) {
+      assert.ok(element.matches(':popover-open'), `${element.dataset.slot} still fades`)
+      assert.ok(element.hasAttribute('inert'), `${element.dataset.slot} is out of reach`)
+    }
+    assert.equal(customers.getBoundingClientRect().left, before.left, 'it fades where it was')
+
+    await wait(250)
+    assert.ok(!customers.matches(':popover-open') && !surface.matches(':popover-open'))
+    assert.ok(!customers.hasAttribute('inert') && !surface.hasAttribute('inert'))
+  })
+
+  it('opens a panel again during the fade on its surface, at the size of the next panel', async (t) => {
+    slowExits(t)
+    let { container } = mount(t, <Site />)
+    await settle()
+    let { trigger, content } = parts(container)
+    let surface = container.querySelector<HTMLElement>('[data-slot="navigation-menu-positioner"]')!
+
+    press(trigger('Invoices'))
+    await settle(250)
+    press(trigger('Invoices'))
+    await settle()
+    assert.ok(content('Invoices').hasAttribute('inert'), 'fading')
+
+    press(trigger('Customers'))
+    await settle()
+    assert.equal(content('Invoices').matches(':popover-open'), false, 'the fading panel goes at once')
+    assert.deepEqual(openPanels(container), ['All customers'])
+    assert.ok(surface.matches(':popover-open') && !surface.hasAttribute('inert'))
+    await wait(250)
+    assert.ok(surface.matches(':popover-open'), 'the first fade hid nothing')
+    assert.equal(surface.offsetWidth, content('Customers').offsetWidth)
+  })
+})

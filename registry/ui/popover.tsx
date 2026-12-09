@@ -14,6 +14,7 @@ import { dismissableLayer } from '#remixcn/lib/layer.ts'
 import { modal as modalMixin } from '#remixcn/lib/modal.ts'
 import { isUntouched, PopupPortal, portalTarget } from '#remixcn/lib/portal.tsx'
 import { keptRadius, mergeStyles, transition } from '#remixcn/lib/styles.ts'
+import { topLayer } from '#remixcn/lib/top-layer.ts'
 
 // A popover is a non-modal dialog next to its trigger. A click on the
 // trigger opens it and moves focus inside; Escape, a press elsewhere, Tab
@@ -429,30 +430,6 @@ export interface PopoverContentProps extends Props<'div'> {
   finalFocus?: FocusScopeOptions['returnFocus']
 }
 
-// Shows the host in the top layer while open, and leaves it alone while
-// `open` is null. The browser hides a closed popover. Without `focus`, it
-// shows it without the browser's move to an `[autofocus]` element inside.
-const topLayer = createMixin<HTMLElement, [open: boolean | null, focus: boolean]>(
-  (handle) => (open, focus) => {
-    handle.queueTask((node) => {
-      if (open === null || !node.isConnected || node.matches(':popover-open') === open) return
-      if (!open) return node.hidePopover()
-      if (focus) return node.showPopover()
-      let autofocused = [node, ...node.querySelectorAll('[autofocus]')]
-        .filter((element) => element.hasAttribute('autofocus'))
-        .map((element) => [element, element.getAttribute('autofocus') ?? ''] as const)
-      for (let [element] of autofocused) element.removeAttribute('autofocus')
-      try {
-        node.showPopover()
-      } finally {
-        for (let [element, value] of autofocused) element.setAttribute('autofocus', value)
-      }
-    })
-    return handle.element
-  },
-  { ssr: false },
-)
-
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const textSm = { fontSize: 'var(--text-sm)', lineHeight: 'var(--text-sm--line-height)' }
 
@@ -477,8 +454,9 @@ const contentStyles = css(
       overflowWrap: 'break-word',
       // Only while open: the browser hides a closed popover with display: none, which any display here would beat.
       '&:popover-open': { display: 'flex', flexDirection: 'column', gap: space(4) },
-      // Fades in. A transform would move the box the positioning measures.
+      // Fades in, and once it runs, out. A transform would move the box the positioning measures.
       '@starting-style': { opacity: 0 },
+      '&[popover="manual"][data-closed]': { opacity: 0 },
     },
     transition('opacity'),
   ),
@@ -536,7 +514,7 @@ export function PopoverContent(handle: Handle<PopoverContentProps>) {
             ref((node, signal) => api.attachContent(node, signal)),
             // Until it runs, the browser may have opened it natively; the root keeps it open once it runs.
             // Hover alone leaves focus where it is, also with an [autofocus] element inside.
-            topLayer(api.running ? open : null, !hovered),
+            topLayer({ open: api.running ? open : null, focus: !hovered }),
             anchorPosition({
               open,
               anchor: anchor ?? (() => api.trigger),

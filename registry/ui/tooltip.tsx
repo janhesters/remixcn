@@ -1,6 +1,6 @@
 // RemixCN Tooltip: https://remixcn.com/
 // Copyright (c) 2026 Jan Hesters. MIT License.
-// Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn) and Base UI (MIT, Copyright (c) 2019 Material-UI SAS).
+// Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn), Base UI (MIT, Copyright (c) 2019 Material-UI SAS) and Remix (MIT, Copyright (c) 2025 Shopify Inc.).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { attrs, createMixin, css, Fragment, ref } from 'remix/component'
 import type { Handle, MixinDescriptor, Props, RemixElement, RemixNode } from 'remix/component'
@@ -11,6 +11,8 @@ import { hoverIntent } from '#remixcn/lib/hover-intent.ts'
 import { dismissableLayer } from '#remixcn/lib/layer.ts'
 import { PopupPortal, portalTarget } from '#remixcn/lib/portal.tsx'
 import { mergeStyles, transition } from '#remixcn/lib/styles.ts'
+import { createPopupExit, topLayer } from '#remixcn/lib/top-layer.ts'
+import type { PopupExit } from '#remixcn/lib/top-layer.ts'
 
 // A tooltip describes its trigger: the trigger's aria-describedby points at
 // the content, which stays in the document while hidden, so the description
@@ -82,6 +84,8 @@ interface TooltipGroup {
   current: TooltipApi | null
   /** When the last one closed, from performance.now(). */
   closedAt: number
+  /** The tooltip of the group that closed last, whose exit may still play. */
+  closing: TooltipApi | null
 }
 
 interface TooltipApi {
@@ -98,6 +102,10 @@ interface TooltipApi {
   group: TooltipGroup
   trigger: HTMLElement | null
   content: HTMLElement | null
+  /** Its closes, which the next tooltip of its group ends at once, so two never show together. */
+  exit: PopupExit
+  /** Whether it closes without its exit: another tooltip of its group took its place. */
+  instant: boolean
   setOpen(open: boolean, reason: TooltipOpenChangeReason, cause?: Event): void
   attachTrigger(element: HTMLElement, signal: AbortSignal): void
   attachContent(element: HTMLElement, signal: AbortSignal): void
@@ -151,7 +159,7 @@ function createCursorAnchor(
 }
 
 function createGroup(): TooltipGroup {
-  return { delay: 0, closeDelay: 0, timeout: 400, current: null, closedAt: -Infinity }
+  return { delay: 0, closeDelay: 0, timeout: 400, current: null, closedAt: -Infinity, closing: null }
 }
 
 // Tooltips outside a provider share one group with the provider's defaults.
@@ -254,12 +262,15 @@ export function Tooltip(handle: Handle<TooltipProps, TooltipApi>) {
     group: defaultGroup,
     trigger: null,
     content: null,
+    exit: createPopupExit(),
+    instant: false,
     setOpen(open, reason, cause) {
       if (handle.signal.aborted || (open && (!api.running || api.disabled))) return
       if (open === (handle.props.open ?? uncontrolledOpen)) return
       let event = new TooltipOpenChangeEvent(open, reason, cause)
       api.content?.dispatchEvent(event)
       if (event.defaultPrevented) return
+      api.instant = !open && reason === 'none'
       openedByPointer = open && reason === 'trigger-hover'
       if (handle.props.open === undefined) uncontrolledOpen = open
       void handle.update()
@@ -298,15 +309,20 @@ export function Tooltip(handle: Handle<TooltipProps, TooltipApi>) {
 
   handle.signal.addEventListener('abort', () => {
     if (api.group.current === api) api.group.current = null
+    if (api.group.closing === api) api.group.closing = null
   })
 
   function syncGroup(open: boolean) {
     let { group } = api
     if (open) {
+      // The one before it goes at once, also while it still fades out, as Base UI's delay group switches.
       if (group.current && group.current !== api) group.current.setOpen(false, 'none')
+      if (group.closing && group.closing !== api) group.closing.exit.finish()
+      group.closing = null
       group.current = api
     } else if (group.current === api) {
       group.current = null
+      group.closing = api
       group.closedAt = performance.now()
     }
   }
@@ -342,6 +358,8 @@ export function Tooltip(handle: Handle<TooltipProps, TooltipApi>) {
     api.hoverable = !disableHoverablePopup && trackCursorAxis !== 'both'
     api.contentId = findProps<{ id?: string }>(children, TooltipContent)?.id ?? foundId ?? `${handle.id}-content`
     api.open = api.running && !disabled && (open ?? uncontrolledOpen)
+    // Only a close its group asked for skips the exit.
+    if (api.open) api.instant = false
     let closed = renderedOpen && !api.open
     if (api.open !== renderedOpen) {
       renderedOpen = api.open
@@ -453,19 +471,6 @@ export interface TooltipContentProps extends Props<'div'> {
   anchor?: AnchorTarget | (() => AnchorTarget)
 }
 
-// Shows the host in the top layer while open. The browser hides a closed popover.
-const topLayer = createMixin<HTMLElement, [open: boolean]>(
-  (handle) => (open) => {
-    handle.queueTask((node) => {
-      if (!node.isConnected || node.matches(':popover-open') === open) return
-      if (open) node.showPopover()
-      else node.hidePopover()
-    })
-    return handle.element
-  },
-  { ssr: false },
-)
-
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 
 // A tooltip under the pointer lets it through, as Base UI's positioner does.
@@ -496,8 +501,9 @@ const contentStyles = css(
       overflowWrap: 'break-word',
       // Only while open: the browser hides a closed popover with display: none, which any display here would beat.
       '&:popover-open': { display: 'inline-flex', alignItems: 'center', gap: space(1.5) },
-      // Fades in. A transform would move the box the positioning measures.
+      // Fades in and out. A transform would move the box the positioning measures.
       '@starting-style': { opacity: 0 },
+      '&[data-closed]': { opacity: 0 },
     },
     transition('opacity'),
   ),
@@ -568,7 +574,7 @@ export function TooltipContent(handle: Handle<TooltipContentProps>) {
             api.trackCursorAxis === 'both' ? passThrough : undefined,
             mix,
             ref((node, signal) => api.attachContent(node, signal)),
-            topLayer(open),
+            topLayer({ open, exit: api.instant ? false : api.exit }),
             anchorPosition({
               open,
               anchor: anchor ?? (() => api.cursorAnchor ?? api.trigger),

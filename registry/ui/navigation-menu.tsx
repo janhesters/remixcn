@@ -14,6 +14,7 @@ import { ChevronDownIcon } from '#remixcn/lib/icons.tsx'
 import { dismissableLayer } from '#remixcn/lib/layer.ts'
 import { isUntouched, PopupPortal, portalTarget } from '#remixcn/lib/portal.tsx'
 import { keptRadius, mergeStyles, transition } from '#remixcn/lib/styles.ts'
+import { createPopupExit } from '#remixcn/lib/top-layer.ts'
 
 // A navigation menu is a site's main links: a list of links and of buttons
 // that each show a panel of more links. It is no ARIA menu: the links stay
@@ -579,21 +580,34 @@ function closeOnFocusOut(root: RootApi, item: ItemApi, event: FocusEvent) {
 // Shows the host in the top layer while open, and leaves it alone while
 // `open` is null. The browser hides a closed popover. A surface the host
 // shows on, `below`, enters the top layer first, so the host stays above it,
-// also when the surface arrives while the host is open already.
-const topLayer = createMixin<HTMLElement, [open: boolean | null, below?: () => HTMLElement | null]>(
-  (handle) => (open, below) => {
-    handle.queueTask((node) => {
-      if (open === null || !node.isConnected) return
-      let shown = node.matches(':popover-open')
-      if (!open) return void (shown && node.hidePopover())
-      let surface = below?.()
-      let missing = Boolean(surface?.isConnected && !surface.matches(':popover-open'))
-      if (shown && !missing) return
-      if (missing) surface!.showPopover()
-      if (shown) raise(node)
-      else node.showPopover()
-    })
-    return handle.element
+// also when the surface arrives while the host is open already. When the
+// whole menu closes, `exits`, the panel finishes its exit first; a panel
+// another one replaces goes at once.
+const topLayer = createMixin<HTMLElement, [open: boolean | null, below: () => HTMLElement | null, exits: boolean]>(
+  (handle) => {
+    let exit = createPopupExit()
+    handle.signal.addEventListener('abort', () => exit.cancel())
+
+    return (open, below, exits) => {
+      handle.queueTask((node) => {
+        if (open === null || !node.isConnected) return
+        let shown = node.matches(':popover-open')
+        if (!open) {
+          if (!shown) return void (exit.closing && exit.cancel())
+          if (exits) return exit.close(node)
+          exit.cancel()
+          return node.hidePopover()
+        }
+        exit.cancel()
+        let surface = below()
+        let missing = Boolean(surface?.isConnected && !surface.matches(':popover-open'))
+        if (shown && !missing) return
+        if (missing) surface!.showPopover()
+        if (shown) raise(node)
+        else node.showPopover()
+      })
+      return handle.element
+    }
   },
   { ssr: false },
 )
@@ -641,8 +655,9 @@ const contentStyles = css(
       '&[data-viewport]': { borderColor: 'transparent', backgroundColor: 'transparent', boxShadow: 'none' },
       // Only while open: the browser hides a closed popover with display: none, which any display here would beat.
       '&:popover-open': { display: 'block' },
-      // Fades in. A transform would move the box the positioning measures.
+      // Fades in, and once it runs, out as the menu closes. A transform would move the box the positioning measures.
       '@starting-style': { opacity: 0 },
+      '&[popover="manual"][data-closed]': { opacity: 0 },
     },
     transition('opacity'),
   ),
@@ -758,7 +773,7 @@ export function NavigationMenuContent(handle: Handle<Omit<Props<'div'>, 'id'>>) 
                 if (item.content === node) item.content = null
               })
             }),
-            topLayer(root.running ? open : null, () => root.positioner),
+            topLayer(root.running ? open : null, () => root.positioner, root.value === null),
             anchorPosition({ open, anchor: () => item.trigger, ...root.placement }),
             dismissableLayer({
               open,
@@ -823,6 +838,8 @@ const positionerStyles = css(
       // Only while open: the browser hides a closed popover with display: none, which any display here would beat.
       '&:popover-open': { display: 'block' },
       '@starting-style': { opacity: 0 },
+      // It fades out with the panel as the menu closes.
+      '&:not([data-open])': { opacity: 0 },
       // Opening from closed takes the panel's size at once; only a switch between panels resizes.
       '&[data-instant]': { transitionProperty: 'opacity' },
     },
@@ -886,6 +903,8 @@ export function NavigationMenuPositioner(handle: Handle<Omit<Props<'div'>, 'popo
   let instant = true
   // The open panel's clip while the surface resizes to it.
   let clip: Animation | null = null
+  // Its fade as the menu closes.
+  let exit = createPopupExit()
 
   function size() {
     if (!element || !panel || panel.offsetWidth === 0) return
@@ -927,6 +946,7 @@ export function NavigationMenuPositioner(handle: Handle<Omit<Props<'div'>, 'popo
   handle.signal.addEventListener('abort', () => {
     observer?.disconnect()
     clip?.cancel()
+    exit.cancel()
   })
 
   return () => {
@@ -942,11 +962,15 @@ export function NavigationMenuPositioner(handle: Handle<Omit<Props<'div'>, 'popo
       let button = trigger()
       let controls = button?.getAttribute('aria-controls')
       follow(controls ? button!.ownerDocument.getElementById(controls) : null)
-      // The open panel shows it; it hides once every panel closes, and takes the next one's size at once.
-      if (open || !element) return
-      if (element.matches(':popover-open')) element.hidePopover()
-      instant = true
-      element.setAttribute('data-instant', '')
+      // The open panel shows it; it fades out with the panel once every panel closes, and takes the next
+      // one's size at once.
+      if (!element) return
+      if (open) return exit.cancel()
+      if (!instant) {
+        instant = true
+        element.setAttribute('data-instant', '')
+      }
+      if (element.matches(':popover-open')) exit.close(element)
     })
     let { mix, ...props } = handle.props
 

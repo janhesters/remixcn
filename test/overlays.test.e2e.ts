@@ -137,6 +137,14 @@ function focused(page: Page) {
   })
 }
 
+/** Waits for the popup's fade in to end, then lengthens the fade out, so each read lands inside it on a slow runner too. A reversed transition shortens, so one that turns back early would end at once. */
+async function slowFadeOut(page: Page, selector: string) {
+  await page
+    .locator(selector)
+    .evaluate((element) => Promise.all(element.getAnimations().map((animation) => animation.finished)))
+  await page.evaluate(() => document.documentElement.style.setProperty('--duration-fast', '1.5s'))
+}
+
 describe('Popover, Hover Card and Tooltip examples', () => {
   it('show one of each open in the top layer beside its trigger, and pass axe in both themes', async (t) => {
     for (let colorScheme of ['light', 'dark'] as const) {
@@ -693,7 +701,7 @@ describe('Popover, Hover Card and Tooltip examples', () => {
     assert.ok(await page.locator(content).evaluate((element) => element.scrollHeight >= element.clientHeight))
   })
 
-  it('fade in only without reduced motion', async (t) => {
+  it('fade in and out without reduced motion', async (t) => {
     for (let [reducedMotion, duration] of [
       ['reduce', '0s'],
       ['no-preference', '0.1s'],
@@ -704,6 +712,73 @@ describe('Popover, Hover Card and Tooltip examples', () => {
         .evaluate((element) => getComputedStyle(element).transitionDuration)
       assert.equal(duration_, duration, reducedMotion)
     }
+  })
+
+  it('fade a popover out of reach, keep it on a reopen, and leave focus on the field pressed during the fade', async (t) => {
+    let { page } = await open(t, { reducedMotion: 'no-preference' })
+    let form = example(page, 'popover-form')
+    let trigger = form.getByRole('button', { name: 'Open Popover' })
+    let content = await popup(page, 'popover-form', 'popover')
+    let fading = () =>
+      page.locator(content).evaluate((element) => {
+        let { left, top, width, height } = element.getBoundingClientRect()
+        let hit = document.elementFromPoint(left + width / 2, top + height / 2)
+        return {
+          shown: element.matches(':popover-open'),
+          closed: element.hasAttribute('data-closed'),
+          inert: element.hasAttribute('inert'),
+          hit: element.contains(hit),
+        }
+      })
+
+    await trigger.click()
+    await page.getByRole('dialog', { name: 'Dimensions' }).getByLabel('Width').waitFor()
+    await waitFocusIn(page, content)
+    await slowFadeOut(page, content)
+    await page.keyboard.press('Escape')
+    let state = await fading()
+    assert.deepEqual(state, { shown: true, closed: true, inert: true, hit: false }, JSON.stringify(state))
+    await waitFocused(page, 'Open Popover')
+
+    // Scrolling the trigger away during the fade neither moves nor hides it.
+    let placed = () =>
+      page.locator(content).evaluate((element) => ({
+        shown: element.matches(':popover-open'),
+        top: Math.round(element.getBoundingClientRect().top),
+        visibility: getComputedStyle(element).visibility,
+      }))
+    let before = await placed()
+    let scrolled = await page.evaluate(() => scrollY)
+    await page.mouse.wheel(0, 2000)
+    await page.waitForFunction((from) => scrollY > from, scrolled)
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+    let during = await placed()
+    assert.deepEqual(during, { ...before, shown: true }, JSON.stringify({ before, during }))
+    await waitOpen(page, content, false)
+
+    // Opening again during the fade keeps it, and the old fade hides nothing.
+    await trigger.click()
+    await page.locator(`${content}[data-open]:not([inert])`).waitFor()
+    await waitFocusIn(page, content)
+    await slowFadeOut(page, content)
+    await page.keyboard.press('Escape')
+    await trigger.click()
+    await page.locator(`${content}[data-open]:not([inert])`).waitFor()
+    await page.waitForTimeout(1700)
+    assert.equal(await isOpen(page, content), true)
+
+    // A press on a field outside closes it; focus stays on that field through the fade.
+    let outside = page.locator('[data-outside-field]')
+    await page.evaluate(() => {
+      let field = document.createElement('input')
+      field.setAttribute('aria-label', 'Note')
+      field.setAttribute('data-outside-field', '')
+      document.body.prepend(field)
+    })
+    await outside.click()
+    assert.equal((await fading()).inert, true)
+    await waitOpen(page, content, false)
+    assert.equal(await focused(page), 'Note')
   })
 
   it('draw their edges in the system text color in forced colors', async (t) => {

@@ -326,3 +326,46 @@ describe('Hover Card in the browser', () => {
     assert.equal(isOpen(content), false)
   })
 })
+
+// Browser tests run without the theme, so a card fades only where a test gives it a duration.
+const slowExit = css({ '--duration-fast': '200ms' })
+
+describe('Hover Card closing', () => {
+  it('fades out where it was, out of reach, and opens again at once when the pointer comes back to its link', async (t) => {
+    let { container } = mount(
+      t,
+      <HoverCard>
+        <HoverCardTrigger href="#acme" delay={0} closeDelay={0} mix={at(200, 200)}>
+          Acme Labs
+        </HoverCardTrigger>
+        <HoverCardContent mix={slowExit}>
+          <a href="#acme-invoices">Open invoices</a>
+        </HoverCardContent>
+      </HoverCard>,
+    )
+    await settle()
+    let { trigger, content } = parts(container)
+    pointer('pointerenter', trigger)
+    await settle(250)
+    assert.equal(isOpen(content), true)
+    let before = content.getBoundingClientRect()
+
+    pointer('pointerleave', trigger, 'mouse', { x: 1, y: 1 })
+    await settle()
+    assert.equal(isOpen(content), true, 'still shown while it fades')
+    assert.ok(content.hasAttribute('inert'), 'the pointer and Tab pass it by')
+    assert.equal(content.getBoundingClientRect().top, before.top)
+
+    pointer('pointerenter', trigger)
+    await settle()
+    assert.equal(isOpen(content), true)
+    assert.ok(!content.hasAttribute('inert'))
+    await wait(250)
+    assert.equal(isOpen(content), true, 'the fade that ended hid nothing')
+
+    pointer('pointerleave', trigger, 'mouse', { x: 1, y: 1 })
+    await wait(300)
+    assert.equal(isOpen(content), false)
+    assert.ok(!content.hasAttribute('inert'))
+  })
+})
