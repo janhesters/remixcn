@@ -17,6 +17,14 @@ function wait(ms = 20) {
   return new Promise((resolve) => setTimeout(resolve, ms))
 }
 
+async function waitFor(condition: () => boolean, message: string) {
+  let deadline = performance.now() + 3000
+  while (!condition()) {
+    if (performance.now() > deadline) throw new Error(`Timed out: ${message}`)
+    await wait(10)
+  }
+}
+
 function Theme(handle: Handle<{ value: string; children?: RemixNode }, { value: string }>) {
   let context = { value: handle.props.value }
   handle.context.set(context)
@@ -33,7 +41,10 @@ function ThemeName(handle: Handle) {
 interface SurfaceProps {
   portaled?: boolean
   tabOrder?: boolean
-  /** Once it settles, the surface moves only if `isUntouched` lets it, as a popup's content the server rendered does. */
+  /**
+   * Once it settles, the surface moves only if `isUntouched` lets it, as a popup's content the server rendered does.
+   * The surface's `data-guard` reads `pending` until then and `settled` once that decision has rendered.
+   */
   guard?: Promise<unknown>
   children?: RemixNode
 }
@@ -44,9 +55,11 @@ function Surface(handle: Handle<SurfaceProps>) {
   let surface: HTMLElement | null = null
   let guarded = handle.props.guard !== undefined
   let untouched = !guarded
+  let settled = false
   if (guarded) {
     void handle.props.guard!.then(() => {
       untouched = isUntouched(surface)
+      settled = true
       void handle.update()
     })
   } else handle.queueTask(() => void handle.update())
@@ -60,7 +73,12 @@ function Surface(handle: Handle<SurfaceProps>) {
           Owner
         </button>
         <PopupPortal target={target} surface={() => surface} tabOrder={tabOrder}>
-          <div data-surface {...target?.inherited} mix={ref((node) => (surface = node))}>
+          <div
+            data-surface
+            data-guard={guarded ? (settled ? 'settled' : 'pending') : undefined}
+            {...target?.inherited}
+            mix={ref((node) => (surface = node))}
+          >
             {children}
           </div>
         </PopupPortal>
@@ -421,16 +439,25 @@ describe('isUntouched', () => {
         <option>USD</option>
       </select>
     )
-    let untouched = mount(t, <Surface guard={wait()}>{dropdown}</Surface>)
-    await wait(40)
+    let guardState = () => surfaceOf().getAttribute('data-guard')
+
+    let untouchedGuard = Promise.withResolvers<void>()
+    let untouched = mount(t, <Surface guard={untouchedGuard.promise}>{dropdown}</Surface>)
+    assert.equal(guardState(), 'pending')
+    assert.equal(untouched.container.contains(surfaceOf()), true)
+    untouchedGuard.resolve()
+    await waitFor(() => guardState() === 'settled', 'the guard lets the untouched surface move')
     assert.equal(surfaceOf().parentElement, document.body)
     assert.equal(surfaceOf().querySelector('select')!.value, 'EUR')
     untouched.cleanup()
 
-    let { container } = mount(t, <Surface guard={wait()}>{dropdown}</Surface>)
+    let changedGuard = Promise.withResolvers<void>()
+    let { container } = mount(t, <Surface guard={changedGuard.promise}>{dropdown}</Surface>)
     let select = surfaceOf().querySelector('select')!
     select.value = 'USD'
-    await wait(40)
+    assert.equal(guardState(), 'pending')
+    changedGuard.resolve()
+    await waitFor(() => guardState() === 'settled', 'the guard keeps the changed surface in place')
     assert.equal(container.contains(surfaceOf()), true)
     assert.equal(surfaceOf().querySelector('select'), select)
     assert.equal(select.value, 'USD')
