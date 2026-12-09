@@ -673,8 +673,10 @@ function portalName(root: RootApi, item: ItemApi) {
   let label = root.name['aria-label']?.trim()
   let connector = menu.length > 0 ? 'in' : label ? `in ${label}` : null
   let connectorId = `${item.contentId}-name`
+  let buttonLabels = triggerLabels(item)
   return {
-    labelledBy: [...triggerLabels(item), ...(connector ? [connectorId] : []), ...menu].join(' '),
+    labelledBy: [...buttonLabels, ...(connector ? [connectorId] : []), ...menu].join(' '),
+    buttonLabels: buttonLabels.join(' '),
     connector,
     connectorId,
   }
@@ -688,6 +690,34 @@ function portalName(root: RootApi, item: ItemApi) {
  * when another panel was open, for an animation that follows.
  */
 export function NavigationMenuContent(handle: Handle<Omit<Props<'div'>, 'id'>>) {
+  let observer: MutationObserver | null = null
+  let watched: Node | null = null
+  // The button's label references the name it rendered last points at.
+  let rendered = ''
+
+  /**
+   * Renders again once the button's label references that exist change, as
+   * they appear in or leave `tree`, its document or shadow root, until `null`.
+   */
+  function follow(item: ItemApi, tree: Node | null) {
+    if (tree !== watched) {
+      observer?.disconnect()
+      watched = tree
+      if (tree) {
+        let view = tree.ownerDocument?.defaultView ?? (tree as Document).defaultView
+        observer = view ? new view.MutationObserver(() => refresh(item)) : null
+        observer?.observe(tree, { subtree: true, childList: true, attributes: true, attributeFilter: ['id'] })
+      }
+    }
+    if (tree) refresh(item)
+  }
+
+  function refresh(item: ItemApi) {
+    if (!handle.signal.aborted && triggerLabels(item).join(' ') !== rendered) void handle.update()
+  }
+
+  handle.signal.addEventListener('abort', () => observer?.disconnect())
+
   return () => {
     let root = useRoot(handle, 'NavigationMenuContent')
     let item = useItem(handle, 'NavigationMenuContent')
@@ -698,6 +728,10 @@ export function NavigationMenuContent(handle: Handle<Omit<Props<'div'>, 'id'>>) 
     let label = nonblank(ariaLabel)
     let labelledBy = nonblank(ariaLabelledBy)
     let name = target && !label && !labelledBy ? portalName(root, item) : null
+    rendered = name ? name.buttonLabels : ''
+    // While its open panel names itself after the button's label references, it follows them.
+    let following = Boolean(open && name && idrefs(item.triggerLabelledBy).length > 0)
+    handle.queueTask(() => follow(item, following ? (item.trigger?.getRootNode() ?? null) : null))
 
     return (
       <PopupPortal target={target} surface={() => item.content} tabOrder={open}>

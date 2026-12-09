@@ -500,6 +500,71 @@ describe('NavigationMenu in the browser', () => {
     assert.equal(panel('Payouts').querySelector('[hidden]'), null)
   })
 
+  it('follows its button’s label references in the name it makes while its panel is open', async (t) => {
+    let { container } = mount(
+      t,
+      <div>
+        <NavigationMenu aria-label="Ledger">
+          <NavigationMenuList>
+            <NavigationMenuItem>
+              <NavigationMenuTrigger aria-labelledby="unsent-word drafts-word">Drafts</NavigationMenuTrigger>
+              <NavigationMenuContent>
+                <NavigationMenuLink href="#drafts">All drafts</NavigationMenuLink>
+                <NavigationMenuLink href="#sent">Sent</NavigationMenuLink>
+              </NavigationMenuContent>
+            </NavigationMenuItem>
+            <NavigationMenuItem>
+              <NavigationMenuTrigger>Archive</NavigationMenuTrigger>
+              <NavigationMenuContent aria-labelledby="unsent-word">
+                <NavigationMenuLink href="#archived">Archived</NavigationMenuLink>
+              </NavigationMenuContent>
+            </NavigationMenuItem>
+          </NavigationMenuList>
+        </NavigationMenu>
+      </div>,
+    )
+    await settle()
+    let { trigger, content } = parts(container)
+    let refs = (name: string) => content(name).getAttribute('aria-labelledby')!.split(' ')
+    let connector = `${content('Drafts').id}-name`
+    let word = (id: string, text: string) => {
+      let span = document.createElement('span')
+      span.id = id
+      span.textContent = text
+      container.append(span)
+      return span
+    }
+
+    press(trigger('Drafts'))
+    await settle()
+    assert.deepEqual(refs('Drafts'), [trigger('Drafts').id, connector])
+    content('Drafts').querySelector('a')!.focus()
+
+    let unsent = word('unsent-word', 'Unsent')
+    await settle()
+    assert.deepEqual(refs('Drafts'), ['unsent-word', connector], 'a label that appears')
+    let drafts = word('drafts-word', 'drafts')
+    await settle()
+    assert.deepEqual(refs('Drafts'), ['unsent-word', 'drafts-word', connector], 'in the button’s order')
+    unsent.remove()
+    await settle()
+    assert.deepEqual(refs('Drafts'), ['drafts-word', connector], 'a label that goes')
+    drafts.id = 'renamed'
+    await settle()
+    assert.deepEqual(refs('Drafts'), [trigger('Drafts').id, connector], 'back to the button once none is left')
+    assert.equal(content('Drafts').matches(':popover-open'), true, 'the panel stays open')
+    assert.equal(focused(), 'All drafts', 'and keeps its focus')
+    assert.equal(content('Archive').getAttribute('aria-labelledby'), 'unsent-word', 'a name the app gives stays')
+
+    // Closed, it takes the labels it finds when it opens again.
+    press(trigger('Drafts'))
+    await settle()
+    drafts.id = 'drafts-word'
+    press(trigger('Drafts'))
+    await settle()
+    assert.deepEqual(refs('Drafts'), ['drafts-word', connector])
+  })
+
   it('reports each change with a reason, follows a value the app controls, and keeps it when canceled', async (t) => {
     let changes: Array<[string | null, NavigationMenuValueChangeReason]> = []
     function Controlled(handle: Handle) {
