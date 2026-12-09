@@ -8,7 +8,9 @@ import { describe, it } from 'remix/test'
 
 import { snippets as typeset } from '../apps/docs/app/content/typeset.tsx'
 import { canonicalUrl, href } from '../apps/docs/app/site.ts'
+import { contrastRatio } from '../scripts/color.ts'
 import { createHold } from './held-entry.ts'
+import { toRgba } from './paint.ts'
 import {
   button,
   example,
@@ -748,6 +750,31 @@ describe('the previous and next links', () => {
     ])
   })
 
+  // shadcn/ui's article shows the named links from its `sm` breakpoint, 40rem.
+  for (let [width, named] of [
+    [639, false],
+    [640, true],
+  ] as const) {
+    it(`${named ? 'add' : 'leave out'} the named links below the article at ${width}px, beside the title's arrows`, async (t) => {
+      let { page } = await open(t, lastSection, { width })
+
+      let arrows = titleLinks(page)
+      assert.equal(await arrows.count(), 2)
+      for (let arrow of await arrows.all()) assert.ok(await arrow.isVisible(), 'the title keeps its arrows')
+      assert.equal(await footer(page).isVisible(), named)
+      if (named) {
+        assert.deepEqual(await names(footer(page).getByRole('link')), [
+          ['Previous: Registry', href('docs/registry/')],
+          ['Next: Accordion', accordion],
+        ])
+        let row = (await footer(page).boundingBox())!
+        let content = (await page.locator('[data-docs-content]').boundingBox())!
+        assert.ok(row.y >= content.y + content.height, 'the named links follow the article')
+        assert.ok(row.x + row.width <= width, `the row fits the window at ${row.x + row.width}`)
+      }
+    })
+  }
+
   for (let width of [390, 1280]) {
     it(`work without JavaScript at ${width}px under the site's base path`, async (t) => {
       let { page } = await open(t, lastSection, { width, javaScript: false })
@@ -1144,10 +1171,28 @@ describe('the narrow layout', () => {
     })
   }
 
-  // The reading metrics of shadcn/ui's Base UI docs, measured on its Introduction, Installation and Dialog pages (#184).
+  // The reading metrics of shadcn/ui's Base UI docs, measured on its Introduction, Installation and Dialog pages (#184):
+  // the outline's 224px track beside the column, 8px from the title's row to the description, 24px from the
+  // header to the content, and the gap between sections, 1.75 times a section heading's size.
   const reading = {
-    1280: { column: 640, gutter: undefined, lead: [16, 24], body: [16, 24], h2: [18.75, 26.25] },
-    390: { column: 342, gutter: 24, lead: [16.8, 25.2], body: [18.9, 33.075], h2: [23.625, 33.075] },
+    1280: {
+      column: 640,
+      gutter: undefined,
+      outlineTrack: '224px',
+      lead: [16, 24],
+      body: [16, 24],
+      h2: [18.75, 26.25],
+      gaps: { description: 8, content: 24, sections: 32.8125 },
+    },
+    390: {
+      column: 342,
+      gutter: 24,
+      outlineTrack: undefined,
+      lead: [16.8, 25.2],
+      body: [18.9, 33.075],
+      h2: [23.625, 33.075],
+      gaps: { description: 8, content: 24, sections: 41.34375 },
+    },
   } as const
 
   for (let path of ['docs/', 'docs/installation/', 'docs/components/dialog/']) {
@@ -1167,9 +1212,23 @@ describe('the narrow layout', () => {
           let code = content.querySelector(':scope > section:not([data-docs-example]) > :is(p, ul, ol) code')
           let link = document.querySelector('[data-docs-toc] a')!
           let box = content.getBoundingClientRect()
+          let header = document.querySelector('[data-docs-page] > header')!.getBoundingClientRect()
+          let titleRow = document.querySelector('[data-docs-title-row]')!.getBoundingClientRect()
+          let description = document.querySelector('main header > p')!.getBoundingClientRect()
+          let sections = [...content.querySelectorAll(':scope > section')].flatMap((section) =>
+            section.previousElementSibling?.matches('section')
+              ? [section.getBoundingClientRect().top - section.previousElementSibling.getBoundingClientRect().bottom]
+              : [],
+          )
+          let toc = document.querySelector('[data-docs-toc]')!
           return {
             column: box.width,
             gutter: box.left,
+            outlineTrack:
+              getComputedStyle(toc).display !== 'none'
+                ? getComputedStyle(document.querySelector('[data-docs-page]')!).gridTemplateColumns.split(' ').at(-1)
+                : undefined,
+            gaps: { description: description.top - titleRow.bottom, content: box.top - header.bottom, sections },
             h1: [...size(h1), getComputedStyle(h1).fontWeight, getComputedStyle(h1).letterSpacing],
             lead: size(document.querySelector('main header > p')),
             body: size(content.querySelector(':scope > section:not([data-docs-example]) > p')),
@@ -1186,6 +1245,11 @@ describe('the narrow layout', () => {
 
         assert.equal(Math.round(measured.column), expected.column)
         if (expected.gutter !== undefined) assert.equal(Math.round(measured.gutter), expected.gutter)
+        assert.equal(measured.outlineTrack, expected.outlineTrack, 'the outline beside the column')
+        near([measured.gaps.description], [expected.gaps.description], 'from the title to the description')
+        near([measured.gaps.content], [expected.gaps.content], 'from the header to the content')
+        assert.ok(measured.gaps.sections.length > 0, 'the page has sections side by side')
+        measured.gaps.sections.forEach((gap) => near([gap], [expected.gaps.sections], 'between sections'))
         assert.deepEqual(measured.h1, [30, 36, '600', '-0.75px'])
         near(measured.lead, expected.lead, 'the description')
         near(measured.body, expected.body, 'the body text')
@@ -1197,7 +1261,7 @@ describe('the narrow layout', () => {
     }
   }
 
-  it('keeps a long command in its own pane and the focus ring visible in both themes at 320px with text at 200%', async (t) => {
+  it('keeps a long command in its own pane, scrolled by its keys, and the focus ring in view on its surface in both themes at 320px with text at 200%', async (t) => {
     let { page } = await open(t, href('docs/installation/'), { width: 320 })
     await page.evaluate(() => (document.documentElement.style.fontSize = '32px'))
 
@@ -1217,6 +1281,23 @@ describe('the narrow layout', () => {
     )
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320)
 
+    // A pane that clipped its line would fit the window too, so the command's end must come into view from the keyboard.
+    let command = page
+      .locator('[data-docs-content] pre[aria-label="Terminal"]', { hasText: 'npx shadcn@latest add @remixcn/button' })
+      .first()
+    await command.focus()
+    await page.keyboard.press('Shift+Tab')
+    await page.keyboard.press('Tab')
+    assert.ok(await isFocused(command), 'Tab reaches the command')
+    assert.ok(
+      await command.evaluate((element) => element.scrollWidth > element.clientWidth),
+      'the command is longer than its pane',
+    )
+    for (let press = 0; press < 10; press++) await page.keyboard.press('ArrowRight')
+    // Firefox scrolls smoothly over the next frames, so wait for the line to move.
+    await page.waitForFunction((element) => element!.scrollLeft > 0, await command.elementHandle(), { timeout: 2_000 })
+    assert.equal(await page.evaluate(() => window.scrollX), 0, 'the page stays where it is')
+
     for (let colorScheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme })
       await page.locator('#main-content').focus()
@@ -1226,18 +1307,57 @@ describe('the narrow layout', () => {
       }
       let ring = await page.locator(':focus').evaluate((element) => {
         let style = getComputedStyle(element)
+        let canvas = document.createElement('canvas')
+        canvas.width = canvas.height = 1
+        let context = canvas.getContext('2d', { willReadFrequently: true })!
+        let paint = (color: string) => {
+          context.fillStyle = '#010203'
+          context.fillStyle = color
+          if (context.fillStyle === '#010203') throw new Error(`The canvas can't paint ${color}`)
+          context.fillRect(0, 0, 1, 1)
+        }
+        let read = () => [...context.getImageData(0, 0, 1, 1).data]
+        // The outline sits outside the control at its offset, so the surface behind it is the backgrounds around
+        // the control, composited up to the first opaque one, such as the root's: the body's own is transparent.
+        let layers: string[] = []
+        let opaque = false
+        let start = parseFloat(style.outlineOffset) < 0 ? element : element.parentElement
+        for (let node = start; node && !opaque; node = node.parentElement) {
+          let background = getComputedStyle(node).backgroundColor
+          layers.unshift(background)
+          context.clearRect(0, 0, 1, 1)
+          paint(background)
+          opaque = read()[3] === 255
+        }
+        if (!opaque) throw new Error('No opaque surface sits behind the focus ring')
+        context.clearRect(0, 0, 1, 1)
+        for (let layer of layers) paint(layer)
+        let surface = read()
+        paint(style.outlineColor)
+        let box = element.getBoundingClientRect()
+        let edge = parseFloat(style.outlineOffset) + parseFloat(style.outlineWidth)
+        let probe = document.elementFromPoint(box.left + box.width / 2, Math.max(box.top, 0) + 2)
         return {
           inContent: element.closest('[data-docs-content]') !== null,
           visible: element.matches(':focus-visible') && style.outlineStyle !== 'none' && style.outlineWidth === '2px',
-          color: style.outlineColor,
-          background: getComputedStyle(document.body).backgroundColor,
+          ring: read(),
+          surface,
+          inView:
+            box.top - edge >= 0 &&
+            box.top < window.innerHeight &&
+            box.left - edge >= 0 &&
+            box.right + edge <= window.innerWidth &&
+            probe !== null &&
+            element.contains(probe),
         }
       })
       assert.ok(
         ring.inContent && ring.visible,
         `the first control in the content shows its focus ring in ${colorScheme}`,
       )
-      assert.notEqual(ring.color, ring.background)
+      assert.ok(ring.inView, `the focused control and its ring's start edge show, under no header, in ${colorScheme}`)
+      let ratio = contrastRatio(toRgba(ring.ring), toRgba(ring.surface))
+      assert.ok(ratio >= 3, `the ring is ${ratio.toFixed(2)}:1 against its surface in ${colorScheme}`)
     }
   })
 })

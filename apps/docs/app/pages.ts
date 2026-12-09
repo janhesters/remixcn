@@ -32,7 +32,7 @@ import type { DocsPage } from './page.ts'
 import type { NavGroup, NavItem } from './public/chrome.tsx'
 import type { SearchEntry } from './public/search-match.ts'
 import { basePath, href } from './site.ts'
-import type { Crumb } from './ui.tsx'
+import type { Crumb, NeighborProps } from './ui.tsx'
 
 export const pages: DocsPage[] = [
   home,
@@ -185,18 +185,13 @@ export const articles: DocsPage[] = pages.filter((page) => !page.landing)
 /** The URLs of the pages that read in sequence. */
 const articleUrls = new Set(articles.map((page) => href(page.path)))
 
-export interface Neighbors {
-  previous?: NavItem
-  next?: NavItem
-}
-
 /**
  * The pages before and after a page in the reading order, under their
  * sidebar names, across the groups and without wrapping. An entry that
  * repeats an earlier URL, or that has no published page, takes no place in
  * the sequence, and a page outside it, such as home, has no neighbors.
  */
-export function neighborsFor(url: string, groups: NavGroup[] = readingOrder, published = articleUrls): Neighbors {
+export function neighborsFor(url: string, groups: NavGroup[] = readingOrder, published = articleUrls): NeighborProps {
   let sequence = groups
     .flatMap((group) => group.items)
     .filter(
