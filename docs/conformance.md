@@ -42,7 +42,7 @@ No defect is open.
 
 ## Limitations
 
-- No manual assistive-technology session is on record. Nobody has tested the components with a screen reader, voice control or switch access, so this report makes no claim about them. Each component's notes in `docs/components/` list what its automated checks cover.
+- No manual assistive-technology session is on record: this report holds no results from a screen reader, voice control or switch access, so it makes no claim about how the components work with them. Each component's notes in `docs/components/` list what its automated checks cover.
 - axe-core and the contrast checks test the synthetic examples and states the tests render. Other content, colors or compositions in an app can fail where these pass.
 - The cross-library claims are those of the notes: each component follows shadcn's Base UI variant and Base UI's behavior, and its notes list where it differs. No check compares the behavior with React's at run time.
 - WebKit needs Ubuntu's libraries. On other systems, run Chromium and Firefox locally and rely on CI for WebKit.
