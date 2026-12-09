@@ -6,10 +6,13 @@ import type { BrowserContext } from 'playwright'
 
 import { findAccessibilityViolations } from './accessibility.ts'
 import { createThinkingExamples } from './fixtures/thinking/server.tsx'
+import { createHold } from './held-entry.ts'
+import type { Hold } from './held-entry.ts'
 
 // Pages open with reduced motion, so panels move in 0s and running titles
-// don't shimmer.
-async function open(t: TestContext, { hydrate = true } = {}) {
+// don't shimmer. With a hold, the entry module waits for the test's release,
+// so the page stays as the server rendered it until then.
+async function open(t: TestContext, { hold }: { hold?: Hold } = {}) {
   let examples = await createThinkingExamples()
   t.after(() => void examples.close())
 
@@ -21,8 +24,10 @@ async function open(t: TestContext, { hydrate = true } = {}) {
   t.after(() => Promise.all(contexts.map((context) => context.close())))
   let page = await t.serve(server)
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' })
-  await page.goto('/')
-  if (hydrate) await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+  if (hold) await hold.attach(page, '**/entry.ts*')
+  // A held entry module also holds the load event, so such a page is read once it commits.
+  await page.goto('/', { waitUntil: hold ? 'commit' : 'load' })
+  if (!hold) await page.locator('html[data-ready]').waitFor({ state: 'attached' })
 
   async function withoutJavaScript() {
     let context = await page.context().browser()!.newContext({ javaScriptEnabled: false, baseURL: server.baseUrl })
@@ -259,8 +264,14 @@ describe('Chain of Thought, Reasoning and Plan examples', () => {
   })
 
   it('render the first state on the server, keep it through hydration, and change nothing without JavaScript', async (t) => {
-    let { page, server, withoutJavaScript } = await open(t, { hydrate: false })
+    let hold = createHold(t)
+    let { page, server, withoutJavaScript } = await open(t, { hold })
+    // The parser has read the whole page once it leaves "loading", before the held module could run.
+    await page.waitForFunction(() => document.readyState !== 'loading')
     let before = await states(page)
+    assert.equal(await page.locator('html[data-ready]').count(), 0, 'the first sample reads the server HTML')
+    assert.ok(before.length > 0, 'the server renders lines')
+    hold.release()
     await page.locator('html[data-ready]').waitFor({ state: 'attached' })
     assert.deepEqual(await states(page), before)
 

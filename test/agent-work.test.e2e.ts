@@ -4,19 +4,24 @@ import type { TestContext } from 'remix/test'
 
 import { findAccessibilityViolations } from './accessibility.ts'
 import { createAgentWorkExamples } from './fixtures/agent-work/server.tsx'
-import { probe } from './phases.ts'
+import { createHold } from './held-entry.ts'
+import type { Hold } from './held-entry.ts'
+import { phase, probe } from './phases.ts'
 import { serveExamples } from './serve-examples.ts'
 
 // Each test records its phases, so one that fails or never finishes says where it was (#655).
 const it = probe('agent-work')
 
 // Pages open with reduced motion, so panels move in 0s and running titles
-// don't shimmer.
-async function open(t: TestContext, { hydrate = true } = {}) {
+// don't shimmer. With a hold, the entry module waits for the test's release,
+// so the page stays as the server rendered it until then.
+async function open(t: TestContext, { hold }: { hold?: Hold } = {}) {
   let { page, server, newPage } = await serveExamples(t, 'agent work', createAgentWorkExamples)
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' })
-  await page.goto('/', { waitUntil: hydrate ? 'domcontentloaded' : 'commit' })
-  if (hydrate) await page.locator('html[data-ready]').waitFor({ state: 'attached', timeout: 30_000 })
+  if (hold) await hold.attach(page, '**/entry.ts*')
+  // A held entry module also holds the load event, so such a page is read once it commits.
+  await page.goto('/', { waitUntil: hold ? 'commit' : 'domcontentloaded' })
+  if (!hold) await page.locator('html[data-ready]').waitFor({ state: 'attached', timeout: 30_000 })
   return { page, server, newPage }
 }
 
@@ -229,9 +234,14 @@ describe('Task, Queue and Subagent examples', () => {
   })
 
   it('render the first state on the server, keep it through hydration, and do nothing without JavaScript', async (t) => {
-    let { page, server, newPage } = await open(t, { hydrate: false })
-    await page.waitForLoadState('domcontentloaded')
+    let hold = createHold(t, { record: (step) => phase(t, step) })
+    let { page, server, newPage } = await open(t, { hold })
+    // The parser has read the whole page once it leaves "loading", before the held module could run.
+    await page.waitForFunction(() => document.readyState !== 'loading')
     let before = await states(page)
+    assert.equal(await page.locator('html[data-ready]').count(), 0, 'the first sample reads the server HTML')
+    assert.ok(before.length > 0, 'the server renders rows')
+    hold.release()
     await page.locator('html[data-ready]').waitFor({ state: 'attached', timeout: 30_000 })
     assert.deepEqual(await states(page), before)
 
