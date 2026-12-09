@@ -164,6 +164,18 @@ Then decide.
     assert.ok(!article.includes('Send') && !article.includes('More') && !article.includes('Home'), article)
   })
 
+  it("reads a paragraph's shorter twin text instead of the text the page shows, and still skips other hidden text", () => {
+    let markdown = articleMarkdown(
+      `<div data-docs-page=""><p data-docs-page-only="">Copy each file, and skip a shared one you have.</p><p hidden="" data-docs-twin-only="">Copy each file, as <a href="/docs/installation/#manual">Manual</a> explains.</p><p hidden="">Gone</p></div>`,
+      info,
+    )
+    assert.ok(
+      markdown.endsWith('\n\nCopy each file, as [Manual](https://remixcn.com/docs/installation/#manual) explains.\n'),
+      markdown,
+    )
+    assert.ok(!markdown.includes('skip a shared one') && !markdown.includes('Gone'), markdown)
+  })
+
   it('writes only the front matter for a page without an article, such as the home page', () => {
     assert.equal(
       articleMarkdown('<main><div data-docs-landing=""><h1>RemixCN</h1></div></main>', info),

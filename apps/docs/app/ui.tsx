@@ -658,8 +658,26 @@ const guideStyles = {
   rule: css({ width: '100%', margin: 0, border: 0, borderBlockStart: '1px solid var(--border)' }),
 }
 
-export function P(handle: Handle<{ children?: RemixNode }>) {
-  return () => <p mix={styles.p}>{handle.props.children}</p>
+/**
+ * A paragraph. With `twin`, the page's Markdown twin reads that shorter text
+ * instead, such as a direct instruction that links the guide which explains it
+ * in full, while the page shows `children`.
+ */
+export function P(handle: Handle<{ children?: RemixNode; twin?: RemixNode }>) {
+  return () => {
+    let { children, twin } = handle.props
+    if (twin === undefined) return <p mix={styles.p}>{children}</p>
+    return (
+      <>
+        <p mix={styles.p} data-docs-page-only="">
+          {children}
+        </p>
+        <p hidden data-docs-twin-only="">
+          {twin}
+        </p>
+      </>
+    )
+  }
 }
 
 export function List(handle: Handle<{ children?: RemixNode; ordered?: boolean }>) {

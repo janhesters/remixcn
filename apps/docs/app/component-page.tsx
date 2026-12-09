@@ -550,7 +550,13 @@ function Installation(
             panel: 'installation-manual',
             content: (
               <>
-                <P>
+                <P
+                  twin={
+                    <>
+                      Copy each file to the path above it, as <A to="docs/installation/#manual">Manual</A> explains.
+                    </>
+                  }
+                >
                   Copy each file to the path above it, in a Remix 3 app. Your app needs nothing else: the files import
                   only <Code>remix/component</Code> and each other, by relative paths. A file marked Shared, such as the
                   theme and the license texts, goes to the same path for every component that uses it: skip it if you
