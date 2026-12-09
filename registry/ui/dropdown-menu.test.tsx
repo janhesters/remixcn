@@ -167,6 +167,31 @@ describe('Dropdown Menu on the server', () => {
     assert.ok(trigger.get('popovertarget'))
   })
 
+  it('points the trigger at a menu and a submenu with ids of their own, also through a portal', async () => {
+    let html = await renderToString(
+      <DropdownMenu>
+        <DropdownMenuTrigger>Theme</DropdownMenuTrigger>
+        <DropdownMenuPortal>
+          <DropdownMenuContent id="theme-menu">
+            <DropdownMenuSub>
+              <DropdownMenuSubTrigger>More</DropdownMenuSubTrigger>
+              <DropdownMenuSubContent id="theme-more">
+                <DropdownMenuItem>Contrast</DropdownMenuItem>
+              </DropdownMenuSubContent>
+            </DropdownMenuSub>
+          </DropdownMenuContent>
+        </DropdownMenuPortal>
+      </DropdownMenu>,
+    )
+    let trigger = attributes(html, 'slot:dropdown-menu-trigger')
+    let subTrigger = attributes(html, 'slot:dropdown-menu-sub-trigger')
+    assert.equal(attributes(html, 'slot:dropdown-menu-content').get('id'), 'theme-menu')
+    assert.equal(trigger.get('popovertarget'), 'theme-menu')
+    assert.equal(trigger.get('aria-controls'), 'theme-menu')
+    assert.equal(attributes(html, 'slot:dropdown-menu-sub-content').get('id'), 'theme-more')
+    assert.equal(subTrigger.get('aria-controls'), 'theme-more')
+  })
+
   it('refuses parts outside a menu, and a choice outside a radio group', async () => {
     await assert.rejects(
       () => renderToString(<DropdownMenuRadioItem value="light">Light</DropdownMenuRadioItem>),

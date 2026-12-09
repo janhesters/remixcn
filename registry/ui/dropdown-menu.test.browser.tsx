@@ -25,7 +25,7 @@ import {
   dropdownMenuOpenChangeType,
   dropdownMenuValueChangeType,
 } from './dropdown-menu.tsx'
-import type { DropdownMenuOpenChangeReason, DropdownMenuProps } from './dropdown-menu.tsx'
+import type { DropdownMenuOpenChangeEvent, DropdownMenuOpenChangeReason, DropdownMenuProps } from './dropdown-menu.tsx'
 
 function mount(t: TestContext, node: RemixNode) {
   let result = render(node)
@@ -452,6 +452,57 @@ describe('Dropdown Menu in the browser', () => {
     }
   })
 
+  it('spells one name from letters typed after a press opened it, as focus moves from the menu to a choice', async (t) => {
+    let { container } = mount(
+      t,
+      <DropdownMenu>
+        <DropdownMenuTrigger mix={at(100, 100)}>Theme</DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuRadioGroup aria-label="Theme" defaultValue="system">
+            <DropdownMenuRadioItem value="light">Light</DropdownMenuRadioItem>
+            <DropdownMenuRadioItem value="dark">Dark</DropdownMenuRadioItem>
+            <DropdownMenuRadioItem value="dim">Dim</DropdownMenuRadioItem>
+            <DropdownMenuRadioItem value="system">System</DropdownMenuRadioItem>
+          </DropdownMenuRadioGroup>
+        </DropdownMenuContent>
+      </DropdownMenu>,
+    )
+    await settle()
+    let { trigger, content } = parts(container)
+
+    press(trigger)
+    await settle()
+    assert.equal(document.activeElement, content)
+    key('d')
+    assert.equal(focused(), 'Dark', 'the first letter moves focus from the menu to a choice')
+    key('i')
+    assert.equal(focused(), 'Dim', 'the second letter goes on with the same name')
+    await wait(600)
+    key('d')
+    assert.equal(focused(), 'Dark', 'a pause starts a new name, from the focused choice on')
+  })
+
+  it('points its trigger at a menu with an id of its own, which the trigger then opens', async (t) => {
+    let { container } = mount(
+      t,
+      <DropdownMenu>
+        <DropdownMenuTrigger>Theme</DropdownMenuTrigger>
+        <DropdownMenuContent id="theme-menu">
+          <DropdownMenuItem>Light</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>,
+    )
+    let trigger = container.querySelector<HTMLElement>('[data-slot="dropdown-menu-trigger"]')!
+    await settle()
+    let content = document.getElementById('theme-menu')
+    assert.ok(content)
+    assert.equal(content.getAttribute('role'), 'menu')
+    assert.equal(trigger.getAttribute('aria-controls'), 'theme-menu', 'once it runs')
+    press(trigger)
+    await settle()
+    assert.equal(isOpen(content), true)
+  })
+
   it('closes on Tab and moves on from the trigger, or back with Shift', async (t) => {
     let { container } = mount(
       t,
@@ -859,6 +910,57 @@ describe('DropdownMenu submenus, groups and links', () => {
     assert.equal(isOpen(content), false, 'an item of the submenu closes every menu')
     assert.equal(isOpen(sub), false)
     assert.equal(document.activeElement, trigger)
+  })
+
+  it('tells a submenu that its menu closed it, and Escape in the submenu still says Escape', async (t) => {
+    let { container } = mount(
+      t,
+      <div>
+        <File />
+        <button type="button" mix={at(500, 100)}>
+          After
+        </button>
+      </div>,
+    )
+    await settle()
+    let { trigger, content } = parts(container)
+    let sub = subContent(content)
+    let reasons: Array<[string, boolean, DropdownMenuOpenChangeReason]> = []
+    let listen = (name: string, menu: Element) =>
+      menu.addEventListener(dropdownMenuOpenChangeType, (event) => {
+        let change = event as DropdownMenuOpenChangeEvent
+        reasons.push([name, change.open, change.reason])
+      })
+    listen('menu', content)
+    listen('submenu', sub)
+
+    press(trigger)
+    await settle()
+    key('ArrowDown')
+    key('ArrowDown')
+    key('ArrowRight')
+    await settle()
+    assert.equal(isOpen(sub), true)
+    key('Escape')
+    await settle()
+    assert.equal(isOpen(sub), false)
+    assert.equal(isOpen(content), true, 'Escape closes only the submenu')
+
+    key('ArrowRight')
+    await settle()
+    assert.equal(isOpen(sub), true)
+    key('Tab')
+    await settle()
+    assert.equal(isOpen(content), false)
+    assert.equal(isOpen(sub), false)
+    assert.deepEqual(reasons, [
+      ['menu', true, 'trigger-press'],
+      ['submenu', true, 'list-navigation'],
+      ['submenu', false, 'escape-key'],
+      ['submenu', true, 'list-navigation'],
+      ['menu', false, 'focus-out'],
+      ['submenu', false, 'parent-dismissed'],
+    ])
   })
 
   it('swaps the arrows that open and close a submenu in right-to-left text', async (t) => {
