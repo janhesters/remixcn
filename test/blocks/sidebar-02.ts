@@ -43,5 +43,27 @@ export default {
         assert.ok(await isFocused(guide))
       },
     },
+    {
+      title: "keeps Sidebar 02's search field 32px tall in the phone drawer, where its text grows to 16px",
+      async run(t, { open, trigger }) {
+        let page = await open(t, '/sidebar-02', { width: 390 })
+        await trigger(page).click()
+        let drawer = page.getByRole('dialog')
+        await drawer.waitFor()
+        let field = drawer.getByRole('textbox', { name: 'Search' })
+        let measured = await field.evaluate((input) => ({
+          height: input.getBoundingClientRect().height,
+          fontSize: getComputedStyle(input).fontSize,
+        }))
+        assert.equal(measured.fontSize, '16px')
+        assert.ok(Math.abs(measured.height - 32) <= 0.5, `the field is ${measured.height}px tall`)
+
+        // Typing keeps the field's height and shows the text.
+        await field.fill('Routing')
+        assert.equal(await field.inputValue(), 'Routing')
+        let height = await field.evaluate((input) => input.getBoundingClientRect().height)
+        assert.ok(Math.abs(height - 32) <= 0.5, `the field is ${height}px tall with text`)
+      },
+    },
   ],
 } satisfies SidebarBlockTests
