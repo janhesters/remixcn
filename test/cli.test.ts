@@ -57,6 +57,7 @@ import {
   typecheckCommand,
 } from '../apps/docs/app/registry-example.ts'
 import { defaultDirectories } from '../packages/cli/src/init.ts'
+import { allowsJsx, findScriptImports } from '../packages/cli/src/source.ts'
 import {
   defaultPreset,
   encodePreset,
@@ -76,6 +77,19 @@ import type { PackedCli } from './packed-cli.ts'
 import { serveRegistry } from './static-server.ts'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
+
+/**
+ * Lists every import of the installed scripts `files` in `directory`, static,
+ * side-effect or dynamic, that is neither remix/component nor another
+ * installed file, as `<file> imports <specifier>`.
+ */
+function foreignImports(directory: string, files: string[]): string[] {
+  return files.flatMap((file) =>
+    findScriptImports(readFileSync(join(directory, file), 'utf8'), { jsx: allowsJsx(file) })
+      .filter((specifier) => specifier !== 'remix/component' && !specifier.startsWith('.'))
+      .map((specifier) => `${file} imports ${specifier}`),
+  )
+}
 const fixture = join(root, 'test/fixtures/registries/installable')
 const shadcn = join(root, 'node_modules/shadcn/dist/index.js')
 
@@ -121,7 +135,8 @@ describe('the packed remixcn executable', () => {
 
   function typecheck(app: string) {
     let result = typecheckApp(app)
-    assert.equal(result.status, 0, result.stdout + result.stderr)
+    let exit = result.status === null ? 'tsc exited without a status' : `tsc exited with status ${result.status}`
+    assert.equal(result.status, 0, `${exit}\n${result.stdout}${result.stderr}`)
   }
 
   before(async () => {
@@ -567,12 +582,7 @@ describe('the packed remixcn executable', () => {
         // The base Message keeps its own name and install path.
         assert.ok(files.includes('components/ui/message.tsx'), files.join('\n'))
         // Each installed file imports only Remix's component package and other installed files.
-        for (let file of files) {
-          let source = readFileSync(join(installed, file), 'utf8')
-          for (let [, specifier] of source.matchAll(/^import [^'"]*['"]([^'"]+)['"]/gm)) {
-            assert.ok(specifier === 'remix/component' || specifier.startsWith('.'), `${file} imports ${specifier}`)
-          }
-        }
+        assert.deepEqual(foreignImports(installed, files), [])
 
         mkdirSync(join(app, 'app/actions'), { recursive: true })
         writeFileSync(
@@ -643,12 +653,7 @@ describe('the packed remixcn executable', () => {
           assert.ok(files.includes(`components/${pattern}.tsx`), files.join('\n'))
         }
         // Each installed file imports only Remix's component package and other installed files.
-        for (let file of files) {
-          let source = readFileSync(join(installed, file), 'utf8')
-          for (let [, specifier] of source.matchAll(/^import [^'"]*['"]([^'"]+)['"]/gm)) {
-            assert.ok(specifier === 'remix/component' || specifier.startsWith('.'), `${file} imports ${specifier}`)
-          }
-        }
+        assert.deepEqual(foreignImports(installed, files), [])
         assert.match(
           readFileSync(join(installed, 'components/confirmation.tsx'), 'utf8'),
           /import \{ Tool, ToolIcon \} from '\.\/tool\.tsx'/,
@@ -718,7 +723,7 @@ describe('the packed remixcn executable', () => {
         assert.equal(compilerOptions.noUncheckedIndexedAccess, true)
 
         await remixcn(['init', '--cwd', app])
-        let added = await remixcn(['add', 'dropdown-menu', 'context-menu', 'menubar', 'navigation-menu', '--cwd', app])
+        await remixcn(['add', 'dropdown-menu', 'context-menu', 'menubar', 'navigation-menu', '--cwd', app])
         for (let file of [
           'components/ui/dropdown-menu.tsx',
           'components/ui/context-menu.tsx',
@@ -729,7 +734,7 @@ describe('the packed remixcn executable', () => {
           'lib/hover-intent.ts',
           'lib/layer.ts',
         ]) {
-          assert.ok(added.stdout.includes(`app/ui/public/${file}`), added.stdout)
+          assert.ok(existsSync(join(app, 'app/ui/public', file)), `${file} isn't installed`)
         }
         typecheck(app)
       } finally {
@@ -760,13 +765,10 @@ describe('the packed remixcn executable', () => {
         }
 
         // Each installed file imports only remix and the files the installer put beside it.
-        let installed = readdirSync(join(app, 'app/ui/public'), { recursive: true, encoding: 'utf8' })
-        for (let file of installed.filter((name) => /\.tsx?$/.test(name))) {
-          let source = readFileSync(join(app, 'app/ui/public', file), 'utf8')
-          for (let [, specifier] of source.matchAll(/from '([^']+)'/g)) {
-            assert.ok(/^remix\/|^\.\.?\//.test(specifier), `${file} imports ${specifier}`)
-          }
-        }
+        let scripts = readdirSync(join(app, 'app/ui/public'), { recursive: true, encoding: 'utf8' }).filter((name) =>
+          /\.tsx?$/.test(name),
+        )
+        assert.deepEqual(foreignImports(join(app, 'app/ui/public'), scripts), [])
 
         mkdirSync(join(app, 'app/actions'), { recursive: true })
         writeFileSync(
@@ -829,14 +831,10 @@ describe('the packed remixcn executable', () => {
         }
 
         // Each installed file imports only remix and the files the installer put beside it.
-        let installed = readdirSync(join(app, 'app/ui/public'), { recursive: true, encoding: 'utf8' })
-        let scripts = installed.filter((name) => /\.tsx?$/.test(name))
-        for (let file of scripts) {
-          let source = readFileSync(join(app, 'app/ui/public', file), 'utf8')
-          for (let [, specifier] of source.matchAll(/from '([^']+)'/g)) {
-            assert.ok(/^remix\/|^\.\.?\//.test(specifier), `${file} imports ${specifier}`)
-          }
-        }
+        let scripts = readdirSync(join(app, 'app/ui/public'), { recursive: true, encoding: 'utf8' }).filter((name) =>
+          /\.tsx?$/.test(name),
+        )
+        assert.deepEqual(foreignImports(join(app, 'app/ui/public'), scripts), [])
 
         mkdirSync(join(app, 'app/actions'), { recursive: true })
         writeFileSync(
@@ -1143,12 +1141,7 @@ describe('the packed remixcn executable', () => {
         ]) {
           assert.ok(files.includes(file), files.join('\n'))
         }
-        for (let file of files) {
-          let source = readFileSync(join(installed, file), 'utf8')
-          for (let [, specifier] of source.matchAll(/^import [^'"]*['"]([^'"]+)['"]/gm)) {
-            assert.ok(specifier === 'remix/component' || specifier.startsWith('.'), `${file} imports ${specifier}`)
-          }
-        }
+        assert.deepEqual(foreignImports(installed, files), [])
         let chat = readFileSync(join(installed, 'components/chat.tsx'), 'utf8')
         assert.match(chat, /from '\.\/ai-message\.tsx'/)
         assert.match(chat, /from '\.\/ui\/message-scroller\.tsx'/)

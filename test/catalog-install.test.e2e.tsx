@@ -445,7 +445,7 @@ document.documentElement.dataset.failed = JSON.stringify(failed)
       {
         key: 'data-table/DataTableDemo',
         async use(section) {
-          let checkbox = section.locator('input[type="checkbox"]').first()
+          let checkbox = section.getByRole('checkbox', { name: 'Select ken99@example.com' })
           await checkbox.check()
           assert.ok(await checkbox.isChecked())
         },
