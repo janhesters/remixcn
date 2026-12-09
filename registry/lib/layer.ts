@@ -19,7 +19,9 @@ import type { MixinFactory } from 'remix/component'
 //   WebKit, as on iPhones, sends no click for a tap on a part of the page that
 //   isn't clickable, such as the empty page around a menu. A tap outside a
 //   modal layer only dismisses: the mouse events and click the browser sends
-//   after it don't reach the page, which is no longer inert by then.
+//   after it don't reach the page, which is no longer inert by then. A tap on
+//   an element the modal layer keeps usable, such as a menubar beside its
+//   menu, still reaches it.
 // - Releasing a layer dismisses the child layers it still owns.
 
 export type DismissReason = 'escape-key' | 'outside-press' | 'close-request' | 'parent-dismissed'
@@ -41,6 +43,11 @@ export interface LayerOptions {
   dismissOnEscape?: boolean
   /** Whether outside presses dismiss the layer, or a function that decides per pressed element (defaults to `true`). */
   dismissOnOutsidePress?: boolean | ((target: Element) => boolean)
+  /**
+   * Elements outside a modal layer that stay usable while it's open, as `modal.ts` keeps them, such as the
+   * menubar beside a menu. A tap on one still reaches it with its click.
+   */
+  keep?: () => Iterable<Element | null>
 }
 
 export interface Layer {
@@ -145,7 +152,8 @@ function onPress(stack: Stack, event: MouseEvent): boolean {
 
   for (let entry of outside.reverse()) entry.options.onDismiss({ reason: 'outside-press', event })
   let modalEntry = entries[modal]
-  return modalEntry !== undefined && !isInside(stack, modalEntry, up, upPoint)
+  if (modalEntry === undefined || isInside(stack, modalEntry, up, upPoint)) return false
+  return ![...(modalEntry.options.keep?.() ?? [])].some((element) => element?.contains(up))
 }
 
 // Ahead of the page's own listeners, the mouse events and click that follow a
