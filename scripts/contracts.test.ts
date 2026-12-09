@@ -1320,6 +1320,25 @@ jobs:
     ])
   })
 
+  it("reads the wait's checkout action from the step itself, not from a key nested inside it", () => {
+    let waitCheckout = `      - name: Check out the artifact wait\n        uses: actions/checkout@${sha} # v7.0.1\n        with:\n`
+    let firstLine = workflow.replace(
+      waitCheckout,
+      `      - uses: actions/checkout@${sha} # v7.0.1\n        name: Check out the artifact wait\n        with:\n`,
+    )
+
+    assert.deepEqual(checkPagesWorkflow(firstLine), [])
+
+    let nested = workflow.replace(
+      waitCheckout,
+      `      - name: Check out the artifact wait\n        uses: acme/checkout@${sha} # v1.0.0\n        with:\n          uses: actions/checkout@${sha}\n`,
+    )
+
+    assert.deepEqual(checkPagesWorkflow(nested), [
+      'check out the artifact wait with actions/checkout pinned to a full commit SHA, from the workflow\'s own revision, as "ref: ${{ github.sha }}", into .pages-workflow, with "persist-credentials: false"',
+    ])
+  })
+
   it('reports a wait for another artifact or without a time limit, and one that runs after the deploy action', () => {
     let unbounded = workflow
       .replace('          artifact-id: ${{ steps.upload.outputs.artifact_id }}\n', '          artifact-id: 1\n')
