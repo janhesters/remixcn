@@ -46,7 +46,7 @@ An `<input>` that takes every native prop, `mix`, and:
 | `aria-invalid:border-destructive` with a ring | `invalidState` | |
 | `disabled:opacity-50 cursor-not-allowed` | `disabledState` | |
 | `file:` utilities | `::file-selector-button` | |
-| Docs (#253): the demo, Basic, Field, Field Group, Disabled, Invalid, File, Inline, Grid, Required, Badge, Input Group, Button Group, Form, RTL | `InputDemo`, `InputBasic`, `InputField`, `InputFieldGroup`, `InputDisabled`, `InputInvalid`, `InputFile`, `InputInline`, `InputGrid`, `InputRequired`, `InputBadge`, `InputInputGroup`, `InputButtonGroup`, `InputForm`, `InputRtl` | In shadcn's order. Field Group and Form post to the action you pass, Form's Cancel resets it, the required mark is hidden from assistive technology, and Grid stacks below 8rem a column |
+| Docs (#253): the demo, Basic, Field, Field Group, Disabled, Invalid, File, Inline, Grid, Required, Badge, Input Group, Button Group, Form, RTL | `InputDemo`, `InputBasic`, `InputField`, `InputFieldGroup`, `InputDisabled`, `InputInvalid`, `InputFile`, `InputInline`, `InputGrid`, `InputRequired`, `InputBadge`, `InputInputGroup`, `InputButtonGroup`, `InputForm`, `InputRtl` | In shadcn's order. Field Group and Form send their fields to the action you pass with GET, as query parameters, Form's Cancel resets it, the required mark is hidden from assistive technology, and Grid stacks below 8rem a column |
 | — | `InputWithLabel`, `InputWithDescription`, `InputReadOnly`, `InputTypes`, `InputWithDatalist`, `InputWithButton`, `InputWithNativeSelect` | RemixCN's own, after shadcn's |
 
 ## Accessibility checks
