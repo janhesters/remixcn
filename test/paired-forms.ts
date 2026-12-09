@@ -9,12 +9,14 @@ export interface PairedField {
   name: string
   /** The help text the field reads, in order. */
   help?: string[]
+  /** The name of a field whose help elements this field reads too, the same elements of its own form. */
+  sharesHelpWith?: string
 }
 
 /** What one copy's labels and help text resolve to, read from the DOM. */
 interface CopyReport {
   labels: Array<{ text: string; id: string; copies: number; control: string | null; ownForm: boolean }>
-  described: Array<{ name: string; references: Array<{ copies: number; ownForm: boolean; text: string }> }>
+  described: Array<{ name: string; references: Array<{ id: string; copies: number; ownForm: boolean; text: string }> }>
 }
 
 function report(sections: Element[]): CopyReport[] {
@@ -36,6 +38,7 @@ function report(sections: Element[]): CopyReport[] {
         .map((id) => {
           let target = document.getElementById(id)
           return {
+            id,
             copies: copies(id),
             ownForm: target !== null && form.contains(target),
             text: target?.textContent?.trim() ?? `missing #${id}`,
@@ -48,8 +51,9 @@ function report(sections: Element[]): CopyReport[] {
 
 /**
  * Asserts that each copy's labels name ids no other element has and resolve to
- * that copy's field of the same name, that each field reads only its own
- * copy's help text, and that the copies share no id. In Chromium, it also
+ * that copy's field of the same name, so the copies share no field id, that
+ * each field reads only its own copy's help text, and that a field with
+ * `sharesHelpWith` reads the same help elements as that field. In Chromium, it also
  * clicks each label of the second copy and expects its own field to take
  * focus.
  */
@@ -77,12 +81,16 @@ export async function assertPairedFields(page: Page, fields: PairedField[]) {
         assert.ok(reference.copies === 1 && reference.ownForm, `${copy}'s ${name} reads help text of its own form`)
       }
     }
+    let helpIds = (field: string) => described.find(({ name }) => name === field)?.references.map(({ id }) => id) ?? []
+    for (let { name, sharesHelpWith } of fields) {
+      if (!sharesHelpWith) continue
+      assert.deepEqual(
+        helpIds(name),
+        helpIds(sharesHelpWith),
+        `${copy}'s ${name} reads the same help element as its ${sharesHelpWith}`,
+      )
+    }
   }
-  let [first, second] = copies.map(({ labels }) => labels.map(({ id }) => id))
-  assert.ok(
-    first!.every((id) => !second!.includes(id)),
-    'the two copies share no field id',
-  )
 
   if (page.context().browser()?.browserType().name() !== 'chromium') return
   let form = page.locator('[data-pair]').nth(1).locator('form')

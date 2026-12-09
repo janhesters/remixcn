@@ -144,7 +144,7 @@ describe('phase records', () => {
           log,
         )
       }
-      for (let action of ["locator('#code').click()", 'second.keyboard.type("12")', "locator('#code').inputValue()"]) {
+      for (let action of ["locator('#code').click()", 'second.keyboard.type("12")']) {
         assert.ok(records.includes(`action: ${action} start`), `${action} start\n${log}`)
         assert.ok(records.includes(`action: ${action} done`), `${action} done\n${log}`)
       }

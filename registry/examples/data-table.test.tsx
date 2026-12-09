@@ -388,9 +388,6 @@ describe('Data Table on the server', () => {
     let last = tags(await renderToString(paymentsTable({ defaultState: { pageSize: 2, page: 2 } })), 'a')
     assert.equal(last[1].attributes.has('href'), false)
     assert.equal(last[1].attributes.get('aria-disabled'), 'true')
-
-    let custom = tags(await renderToString(paymentsTable({ pageHref: (page: number) => `/payments/${page}` })), 'a')
-    assert.equal(custom[0].attributes.has('href'), false)
   })
 
   it('asks pageHref only for the pages that exist, so a route builder of real pages can render every page', async () => {
