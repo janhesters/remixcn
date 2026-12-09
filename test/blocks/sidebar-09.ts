@@ -91,17 +91,38 @@ export default {
     },
     {
       title: "keeps Sidebar 09's folder icons in place when Tab comes while the sidebar opens again",
-      async run(t, { open }) {
+      async run(t, { open, sidebar }) {
         let page = await open(t, '/sidebar-09')
         await page.emulateMedia({ reducedMotion: 'no-preference' })
         let folders = page.getByRole('list', { name: 'Folders' })
         let resting = await folders.evaluate((list) => list.getBoundingClientRect().left)
         let account = page.getByRole('button', { name: 'AM Alex Morgan alex@example.com' })
+        let gap = page.locator(`${sidebar}[data-state] > [data-slot="sidebar-gap"]`).first()
+        let gapWidth = () => gap.evaluate((node) => node.getBoundingClientRect().width)
+        let wide = await gapWidth()
         await account.focus()
         await page.keyboard.press('Control+b')
         await page.waitForFunction(() => document.querySelector('[data-state="collapsed"]'))
         await page.waitForTimeout(400)
+        let collapsed = await gapWidth()
 
+        // The page records the sidebar's state and width as the Tab arrives, so the test shows it was still widening.
+        await gap.evaluate((node) => {
+          let record = (event: KeyboardEvent) => {
+            if (event.key !== 'Tab') return
+            removeEventListener('keydown', record, true)
+            Object.assign(window, {
+              atTab: {
+                state: node.parentElement!.getAttribute('data-state'),
+                width: node.getBoundingClientRect().width,
+                transition: node
+                  .getAnimations()
+                  .some((animation) => animation instanceof CSSTransition && animation.transitionProperty === 'width'),
+              },
+            })
+          }
+          addEventListener('keydown', record, true)
+        })
         await account.focus()
         await page.keyboard.press('Control+b')
         await page.keyboard.press('Tab')
@@ -122,6 +143,16 @@ export default {
           await page.getByRole('switch', { name: 'Unreads' }).evaluate((node) => node === document.activeElement),
           'the Tab reached the messages while the sidebar opened',
         )
+        let atTab = await page.evaluate(
+          () => (window as { atTab?: { state: string; width: number; transition: boolean } }).atTab,
+        )
+        assert.ok(atTab, 'the page recorded the Tab')
+        let widening = `the sidebar was ${atTab.state}, ${atTab.width}px wide of ${collapsed}px to ${wide}px, ${atTab.transition ? 'with' : 'without'} its width transition`
+        assert.equal(atTab.state, 'expanded', `the Tab came once the sidebar opened again: ${widening}`)
+        assert.ok(
+          atTab.transition && collapsed <= atTab.width && atTab.width < wide,
+          `the Tab came while the sidebar widened: ${widening}`,
+        )
         assert.deepEqual([...new Set(moved)], [resting], 'the folder icons stay where they rest')
       },
     },
@@ -131,14 +162,16 @@ export default {
       async run(t, { open }) {
         let page = await open(t, '/sidebar-09', { width: 390 })
         let { frame, drawer, wheel, galleryY } = await openInGallery(page, 673)
-        assert.ok(
-          await drawer.evaluate((dialog) =>
-            [dialog, ...dialog.querySelectorAll('*')]
+        // The scroll lock counts even 1px of room as a scroll the drawer takes, so the drawer must have none.
+        let room = await drawer.evaluate((dialog) =>
+          Math.max(
+            0,
+            ...[dialog, ...dialog.querySelectorAll('*')]
               .filter((node) => /auto|scroll/.test(getComputedStyle(node).overflowY))
-              .every((node) => node.scrollHeight <= node.clientHeight + 1),
+              .map((node) => node.scrollHeight - node.clientHeight),
           ),
-          'nothing in the drawer scrolls at 673px',
         )
+        assert.equal(room, 0, `nothing in the drawer has room to scroll at 673px (${room}px)`)
 
         await wheel(150, 300, 200)
         assert.equal(await galleryY(), 60, 'a wheel down leaves the gallery still')
