@@ -315,20 +315,6 @@ describe('remixcn init', () => {
     assert.deepEqual(JSON.parse(read(app, 'components.json')), { ...config, $schema: configSchemaUrl })
   })
 
-  it('updates an installed file whose only change is the header naming the earlier site', async () => {
-    let app = await initializedApp()
-    assert.equal((await remixcn(['add', 'button', '--cwd', app])).code, 0)
-    let current = snapshot(app)
-    asEarlierInstall(app)
-
-    let result = await remixcn(['add', 'button', '--cwd', app])
-
-    assert.equal(result.code, 0, result.stderr)
-    let installed = (files: Record<string, unknown>) =>
-      Object.fromEntries(Object.entries(files).filter(([path]) => path !== 'components.json'))
-    assert.deepEqual(installed(snapshot(app)), installed(current))
-  })
-
   it('still refuses to replace an installed file the user edited, also when its header names the earlier site', async () => {
     let app = await initializedApp()
     asEarlierInstall(app)
@@ -339,80 +325,6 @@ describe('remixcn init', () => {
 
     assert.equal(result.code, 7, result.stdout)
     assert.match(result.stderr, /theme\.css/)
-    assert.deepEqual(snapshot(app), before)
-  })
-
-  it('still refuses to replace an installed button whose header names the earlier site once its body is edited', async () => {
-    let app = await initializedApp()
-    assert.equal((await remixcn(['add', 'button', '--cwd', app])).code, 0)
-    asEarlierInstall(app)
-    writeFileSync(join(app, `${ui}/button.tsx`), `${read(app, `${ui}/button.tsx`)}\nexport const mine = true\n`)
-    let before = snapshot(app)
-
-    let result = await remixcn(['add', 'button', '--cwd', app])
-
-    assert.equal(result.code, 7, result.stdout)
-    assert.match(result.stderr, /button\.tsx/)
-    assert.deepEqual(snapshot(app), before)
-  })
-
-  it('keeps a custom item whose body names the earlier site until the user approves replacing it', async () => {
-    let app = await initializedApp()
-    let item = join(scratch, `links-${apps}.json`)
-    let content = `export const docs = '${homepage}'\n`
-    writeFileSync(
-      item,
-      JSON.stringify({
-        name: 'links',
-        type: 'registry:lib',
-        title: 'Links',
-        files: [{ path: 'registry/lib/links.ts', type: 'registry:lib', target: '@lib/links.ts', content }],
-        meta: { remix: '3.4.0' },
-      }),
-    )
-    assert.equal((await remixcn(['add', item, '--cwd', app])).code, 0)
-    let edited = `export const docs = '${earlierSite}'\n`
-    writeFileSync(join(app, `${lib}/links.ts`), edited)
-    let before = snapshot(app)
-
-    let refused = await remixcn(['add', item, '--cwd', app])
-    assert.equal(refused.code, 7, refused.stdout)
-    assert.match(refused.stderr, /- app\/ui\/public\/lib\/links\.ts/)
-    assert.deepEqual(snapshot(app), before)
-
-    let approved = await remixcn(['add', item, '--cwd', app], { confirm: async () => true })
-    assert.equal(approved.code, 0, approved.stderr)
-    assert.equal(read(app, `${lib}/links.ts`), content)
-
-    writeFileSync(join(app, `${lib}/links.ts`), edited)
-    let overwritten = await remixcn(['add', item, '--overwrite', '--cwd', app])
-    assert.equal(overwritten.code, 0, overwritten.stderr)
-    assert.match(overwritten.stdout, /✓ Overwrote 1 file:\n {4}app\/ui\/public\/lib\/links\.ts/)
-    assert.equal(read(app, `${lib}/links.ts`), content)
-  })
-
-  it('keeps a custom item whose leading comment, not a complete header, names the earlier site', async () => {
-    let app = await initializedApp()
-    let item = join(scratch, `project-${apps}.json`)
-    let content = `// RemixCN Project: ${homepage}\nexport const project = 1\n`
-    writeFileSync(
-      item,
-      JSON.stringify({
-        name: 'project',
-        type: 'registry:lib',
-        title: 'Project',
-        files: [{ path: 'registry/lib/project.ts', type: 'registry:lib', target: '@lib/project.ts', content }],
-        meta: { remix: '3.4.0' },
-      }),
-    )
-    assert.equal((await remixcn(['add', item, '--cwd', app])).code, 0)
-    writeFileSync(join(app, `${lib}/project.ts`), content.replace(homepage, earlierSite))
-    let before = snapshot(app)
-
-    let refused = await remixcn(['add', item, '--cwd', app])
-
-    assert.equal(refused.code, 7, refused.stdout)
-    assert.match(refused.stderr, /- app\/ui\/public\/lib\/project\.ts/)
     assert.deepEqual(snapshot(app), before)
   })
 
@@ -825,6 +737,94 @@ describe('remixcn add', () => {
 
     assert.equal(result.code, 8)
     assert.match(result.stderr, /no space left on device.*undid every change/)
+    assert.deepEqual(snapshot(app), before)
+  })
+
+  it('updates an installed file whose only change is the header naming the earlier site', async () => {
+    let app = await initializedApp()
+    assert.equal((await remixcn(['add', 'button', '--cwd', app])).code, 0)
+    let current = snapshot(app)
+    asEarlierInstall(app)
+
+    let result = await remixcn(['add', 'button', '--cwd', app])
+
+    assert.equal(result.code, 0, result.stderr)
+    let installed = (files: Record<string, unknown>) =>
+      Object.fromEntries(Object.entries(files).filter(([path]) => path !== 'components.json'))
+    assert.deepEqual(installed(snapshot(app)), installed(current))
+  })
+
+  it('still refuses to replace an installed button whose header names the earlier site once its body is edited', async () => {
+    let app = await initializedApp()
+    assert.equal((await remixcn(['add', 'button', '--cwd', app])).code, 0)
+    asEarlierInstall(app)
+    writeFileSync(join(app, `${ui}/button.tsx`), `${read(app, `${ui}/button.tsx`)}\nexport const mine = true\n`)
+    let before = snapshot(app)
+
+    let result = await remixcn(['add', 'button', '--cwd', app])
+
+    assert.equal(result.code, 7, result.stdout)
+    assert.match(result.stderr, /button\.tsx/)
+    assert.deepEqual(snapshot(app), before)
+  })
+
+  it('keeps a custom item whose body names the earlier site until the user approves replacing it', async () => {
+    let app = await initializedApp()
+    let item = join(scratch, `links-${apps}.json`)
+    let content = `export const docs = '${homepage}'\n`
+    writeFileSync(
+      item,
+      JSON.stringify({
+        name: 'links',
+        type: 'registry:lib',
+        title: 'Links',
+        files: [{ path: 'registry/lib/links.ts', type: 'registry:lib', target: '@lib/links.ts', content }],
+        meta: { remix: '3.4.0' },
+      }),
+    )
+    assert.equal((await remixcn(['add', item, '--cwd', app])).code, 0)
+    let edited = `export const docs = '${earlierSite}'\n`
+    writeFileSync(join(app, `${lib}/links.ts`), edited)
+    let before = snapshot(app)
+
+    let refused = await remixcn(['add', item, '--cwd', app])
+    assert.equal(refused.code, 7, refused.stdout)
+    assert.match(refused.stderr, /- app\/ui\/public\/lib\/links\.ts/)
+    assert.deepEqual(snapshot(app), before)
+
+    let approved = await remixcn(['add', item, '--cwd', app], { confirm: async () => true })
+    assert.equal(approved.code, 0, approved.stderr)
+    assert.equal(read(app, `${lib}/links.ts`), content)
+
+    writeFileSync(join(app, `${lib}/links.ts`), edited)
+    let overwritten = await remixcn(['add', item, '--overwrite', '--cwd', app])
+    assert.equal(overwritten.code, 0, overwritten.stderr)
+    assert.match(overwritten.stdout, /✓ Overwrote 1 file:\n {4}app\/ui\/public\/lib\/links\.ts/)
+    assert.equal(read(app, `${lib}/links.ts`), content)
+  })
+
+  it('keeps a custom item whose leading comment, not a complete header, names the earlier site', async () => {
+    let app = await initializedApp()
+    let item = join(scratch, `project-${apps}.json`)
+    let content = `// RemixCN Project: ${homepage}\nexport const project = 1\n`
+    writeFileSync(
+      item,
+      JSON.stringify({
+        name: 'project',
+        type: 'registry:lib',
+        title: 'Project',
+        files: [{ path: 'registry/lib/project.ts', type: 'registry:lib', target: '@lib/project.ts', content }],
+        meta: { remix: '3.4.0' },
+      }),
+    )
+    assert.equal((await remixcn(['add', item, '--cwd', app])).code, 0)
+    writeFileSync(join(app, `${lib}/project.ts`), content.replace(homepage, earlierSite))
+    let before = snapshot(app)
+
+    let refused = await remixcn(['add', item, '--cwd', app])
+
+    assert.equal(refused.code, 7, refused.stdout)
+    assert.match(refused.stderr, /- app\/ui\/public\/lib\/project\.ts/)
     assert.deepEqual(snapshot(app), before)
   })
 })

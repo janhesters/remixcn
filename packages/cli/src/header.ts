@@ -5,17 +5,18 @@
 import { homepage, previousHomepages } from './homepage.ts'
 
 const noticesUrl = 'https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md'
-export const copyrightLine = 'Copyright (c) 2026 Jan Hesters. MIT License.'
-export const licenseLine = `License texts: ${noticesUrl}`
+const copyrightLine = 'Copyright (c) 2026 Jan Hesters. MIT License.'
+const licenseLine = `License texts: ${noticesUrl}`
 
-/** Reads the comment a file starts with: its `//` lines, or its first `/* *\/` block. */
-export function readLeadingComment(source: string): string[] {
+/** Reads the comment a file starts with: its `//` lines, or its first closed `/* *\/` block. */
+function readLeadingComment(source: string): string[] {
   let text = source.trimStart()
 
   if (text.startsWith('/*')) {
     let end = text.indexOf('*/')
+    if (end === -1) return []
     return text
-      .slice(2, end === -1 ? text.length : end)
+      .slice(2, end)
       .split('\n')
       .map((line) => line.replace(/^\s*\*?\s?/, '').trimEnd())
       .filter((line) => line !== '')
