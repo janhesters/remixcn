@@ -6,7 +6,8 @@
 // a menu, a menubar menu moved to
 // with the arrows, a kept-open menubar menu that refuses a switch, a navigation
 // panel under the pointer, the shared surface
-// after a switch to the next navigation panel, forced colors,
+// after a switch to the next navigation panel and halfway through one, the
+// navigation indicator beside its list, a menubar switched with taps, forced colors,
 // right-to-left text, a menu at 320px with text at 200%, the landmark a panel
 // takes from a button with an id of its own, an open panel's name before and
 // after its button's missing label appears, and a navigation
@@ -35,6 +36,10 @@ interface Shot {
   example?: string
   // Capture the window as it is, such as a panel the browser centers in it.
   viewport?: boolean
+  // A touch screen, for taps.
+  touch?: boolean
+  // Motion as the system allows it, for a frame during a transition; otherwise reduced.
+  motion?: boolean
   prepare?: (page: Page) => Promise<void>
 }
 
@@ -243,6 +248,57 @@ const shots: Shot[] = [
     },
   },
   {
+    name: 'navigation-menu-switch-halfway-dark',
+    width: desktop,
+    colorScheme: 'dark',
+    example: 'navigation-basic',
+    motion: true,
+    async prepare(page) {
+      let navigation = page.locator('[data-example="navigation-basic"]')
+      await navigation.getByRole('button', { name: 'Reports' }).hover()
+      await waitOpen(page, '[data-slot="navigation-menu-content"]')
+      await page.waitForTimeout(300)
+      await navigation.getByRole('button', { name: 'Getting started' }).hover()
+      // Halfway through the surface's resize, with the taller panel clipped to it, everything holds still.
+      await page.waitForFunction(() => {
+        let animations = document.getAnimations()
+        let clip = animations.find(
+          (animation) => (animation.effect as KeyframeEffect | null)?.getKeyframes()[0]?.clipPath !== undefined,
+        )
+        if (!clip) return false
+        for (let animation of animations) {
+          animation.pause()
+          animation.currentTime = 40
+        }
+        return true
+      })
+    },
+  },
+  {
+    name: 'navigation-menu-indicator-light',
+    width: desktop,
+    colorScheme: 'light',
+    example: 'navigation-indicator',
+    async prepare(page) {
+      await page.locator('[data-example="navigation-indicator"]').getByRole('button', { name: 'Help' }).hover()
+      await waitOpen(page, '[data-slot="navigation-menu-content"]')
+    },
+  },
+  {
+    name: 'menubar-tap-switch-light',
+    width: desktop,
+    colorScheme: 'light',
+    example: 'menubar-controlled',
+    touch: true,
+    async prepare(page) {
+      let menubar = page.locator('[data-example="menubar-controlled"]')
+      await menubar.getByRole('menuitem', { name: 'Invoices' }).tap()
+      await menubar.getByRole('status').filter({ hasText: 'Open menu: Invoices.' }).waitFor()
+      await menubar.getByRole('menuitem', { name: 'Reports' }).tap()
+      await menubar.getByRole('status').filter({ hasText: 'Open menu: Reports.' }).waitFor()
+    },
+  },
+  {
     name: 'navigation-menu-names-light',
     width: desktop,
     colorScheme: 'light',
@@ -336,11 +392,15 @@ let browser = await chromium.launch()
 try {
   for (let shot of shots) {
     let javaScript = shot.javaScript ?? true
-    let page = await browser.newPage({ viewport: { width: shot.width, height: 900 }, javaScriptEnabled: javaScript })
+    let page = await browser.newPage({
+      viewport: { width: shot.width, height: 900 },
+      javaScriptEnabled: javaScript,
+      hasTouch: shot.touch ?? false,
+    })
     await page.emulateMedia({
       colorScheme: shot.colorScheme,
       forcedColors: shot.forcedColors ?? 'none',
-      reducedMotion: 'reduce',
+      reducedMotion: shot.motion ? 'no-preference' : 'reduce',
     })
     await page.goto(new URL(shot.path ?? '/', server.baseUrl).href)
     if (javaScript) await page.locator('html[data-ready]').waitFor({ state: 'attached' })
