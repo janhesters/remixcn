@@ -2,7 +2,8 @@
 // Dropdown Menu parts they share, in headless Chromium for UI reviews: a menu of each family open in
 // both themes on desktop and narrow screens, a menu and its submenu opened
 // from the keyboard, a context menu at the pointer, a menu and a context
-// menu held open by a press over an item, a menubar menu moved to
+// menu held open by a press over an item, a name typed after a click opened
+// a menu, a menubar menu moved to
 // with the arrows, a kept-open menubar menu that refuses a switch, a navigation
 // panel under the pointer, the shared surface
 // after a switch to the next navigation panel, forced colors,
@@ -147,6 +148,19 @@ const shots: Shot[] = [
       )
     },
   },
+  ...(['light', 'dark'] as const).map((colorScheme): Shot => ({
+    name: `dropdown-typeahead-after-press-${colorScheme}`,
+    width: desktop,
+    colorScheme,
+    example: 'dropdown-parts',
+    async prepare(page) {
+      // A click opens the menu with focus on it; E moves focus to Edit, and X goes on with the same name to Export.
+      await page.locator('[data-example="dropdown-parts"] [data-slot="dropdown-menu-trigger"]').click()
+      await waitOpen(page, '[data-slot="dropdown-menu-content"]')
+      await page.keyboard.type('ex')
+      await page.waitForFunction(() => document.activeElement?.textContent?.trim() === 'Export')
+    },
+  })),
   {
     name: 'context-menu-right-press-drag-dark',
     width: desktop,
