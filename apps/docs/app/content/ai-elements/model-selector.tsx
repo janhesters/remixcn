@@ -13,8 +13,14 @@ const providers = [
   { name: 'Anthropic', models: [{ id: 'claude-sonnet-4-5', name: 'Claude Sonnet 4.5' }] },
 ]
 
-<ModelSelector providers={providers} name="model" />
-<ModelEffortSelector name="effort" defaultValue="medium" />`,
+function MessageMenus() {
+  return () => (
+    <>
+      <ModelSelector providers={providers} name="model" />
+      <ModelEffortSelector name="effort" defaultValue="medium" />
+    </>
+  )
+}`,
   usageNotes: () => (
     <P>
       Two menus for a message field: the model, grouped by provider, and the effort. They are{' '}

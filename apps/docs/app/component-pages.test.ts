@@ -556,6 +556,20 @@ describe('the component pages', () => {
     }
   })
 
+  it('link the base Message and AI Message to each other', () => {
+    let related = (name: string) => componentPages.find((page) => page.reference!.name === name)!.reference!.related
+    assert.ok(related('message').includes('ai-message'), 'Message links no AI Message')
+    assert.ok(related('ai-message').includes('message'), 'AI Message links no Message')
+  })
+
+  it("show Model Selector's two menus as TSX that parses", async () => {
+    let usage = componentPages.find((page) => page.reference!.name === 'model-selector')!.reference!.usage
+    assert.ok(usage.includes('<ModelSelector ') && usage.includes('<ModelEffortSelector '), usage)
+    await format(usage, { filepath: 'usage.tsx' }).catch((error: Error) => {
+      throw new Error(`Model Selector's usage doesn't parse: ${error.message.split('\n')[0]}`)
+    })
+  })
+
   it('are found in the search by their exports', () => {
     let menubar = searchEntries.find((entry) => entry.href === href('docs/components/menubar/'))
     assert.ok(menubar?.keywords.includes('MenubarItem'))
