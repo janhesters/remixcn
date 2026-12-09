@@ -112,6 +112,7 @@ Automated, in Chromium, Firefox and WebKit (`bun run test`, `test:browser`, `tes
 - The menubar has role `menubar` with `aria-orientation` and one tab stop; its buttons have role `menuitem` with `aria-haspopup="menu"` and name their menus, in the server HTML too.
 - The arrows, Home and End move between the buttons past a disabled one; Arrow Down opens a menu at its first item; Escape returns focus to its button.
 - Arrow Left and Right move between the open menus, wrapping and skipping a disabled menu, after opening or closing a submenu first.
+- Without reduced motion, the menu and submenu it leaves fade out where they were, out of reach: presses land on what's below, and the next menu keeps its keys and Escape; reopening during the fade keeps the menu.
 - A press opens a menu before the release, and letting go over an item after moving there runs it once.
 - The pointer switches menus once one is open, and a click keeps a menu it opened. A tap on another button switches menus, and a tap or click there leaves a menu that refuses the switch open.
 - The page waits behind an open menu while the menubar stays usable; a disabled menubar opens nothing.

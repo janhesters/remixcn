@@ -56,6 +56,19 @@ async function waitOpen(page: Page, selector: string) {
   )
 }
 
+/** Holds every running transition halfway, such as a closing menu's fade, once a closing popup still shows. */
+async function holdHalfway(page: Page) {
+  await page.waitForFunction(() => {
+    let animations = document.getAnimations()
+    if (!document.querySelector('[inert]:popover-open') || animations.length === 0) return false
+    for (let animation of animations) {
+      animation.pause()
+      animation.currentTime = Number(animation.effect?.getComputedTiming().duration ?? 0) / 2
+    }
+    return true
+  })
+}
+
 /**
  * Writes the accessible names of the open Drafts button and its panel, as
  * Playwright's ARIA snapshot computes them, into the Landmark names example,
@@ -272,6 +285,38 @@ const shots: Shot[] = [
         }
         return true
       })
+    },
+  },
+  {
+    name: 'navigation-menu-closing-halfway-light',
+    width: desktop,
+    colorScheme: 'light',
+    example: 'navigation-basic',
+    motion: true,
+    async prepare(page) {
+      let navigation = page.locator('[data-example="navigation-basic"]')
+      await navigation.getByRole('button', { name: 'Reports' }).click()
+      await waitOpen(page, '[data-slot="navigation-menu-content"]')
+      await page.waitForTimeout(300)
+      // Escape closes it: the panel and its surface fade out together where they were.
+      await page.keyboard.press('Escape')
+      await holdHalfway(page)
+    },
+  },
+  {
+    name: 'menubar-switch-halfway-light',
+    width: desktop,
+    colorScheme: 'light',
+    example: 'menubar-basic',
+    motion: true,
+    async prepare(page) {
+      // Arrow Down opens File; Arrow Right opens Edit while File fades out of reach.
+      await tabInto(page, 'menubar-basic')
+      await page.keyboard.press('ArrowDown')
+      await waitOpen(page, '[data-slot="menubar-content"]')
+      await page.waitForTimeout(300)
+      await page.keyboard.press('ArrowRight')
+      await holdHalfway(page)
     },
   },
   {

@@ -858,6 +858,9 @@
       "docs": "https://ui.shadcn.com/docs/components/base/hover-card",
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/examples/hover-card-example.tsx",
       "behavior": "https://base-ui.com/react/components/hover-card.md",
+      "adaptedFrom": [
+        "https://github.com/remix-run/remix/blob/9681e82041a42e0b455ea6e3611fa39aa5efe85e/packages/ui/src/popover.ts"
+      ],
       "dependsOn": [
         "theme",
         "styles",
@@ -1170,6 +1173,9 @@
       "docs": "https://ui.shadcn.com/docs/components/base/popover",
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/examples/popover-example.tsx",
       "behavior": "https://base-ui.com/react/components/popover.md",
+      "adaptedFrom": [
+        "https://github.com/remix-run/remix/blob/9681e82041a42e0b455ea6e3611fa39aa5efe85e/packages/ui/src/popover.ts"
+      ],
       "dependsOn": [
         "theme",
         "styles",
@@ -1644,6 +1650,9 @@
       "docs": "https://ui.shadcn.com/docs/components/base/tooltip",
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/examples/tooltip-example.tsx",
       "behavior": "https://base-ui.com/react/components/tooltip.md",
+      "adaptedFrom": [
+        "https://github.com/remix-run/remix/blob/9681e82041a42e0b455ea6e3611fa39aa5efe85e/packages/ui/src/tooltip.ts"
+      ],
       "dependsOn": [
         "theme",
         "styles",
@@ -1910,7 +1919,9 @@
       "kind": "helper",
       "batch": 4,
       "source": "https://github.com/mui/base-ui/blob/06cf9a0064231a1393cd43d86439bbc52255fa5a/packages/react/src/utils/popups/interactions/useDismiss.ts",
-      "behavior": "https://github.com/remix-run/remix/blob/9681e82041a42e0b455ea6e3611fa39aa5efe85e/packages/ui/src/lib/dismissable-layer.ts",
+      "adaptedFrom": [
+        "https://github.com/remix-run/remix/blob/9681e82041a42e0b455ea6e3611fa39aa5efe85e/packages/ui/src/lib/dismissable-layer.ts"
+      ],
       "dependsOn": [],
       "upstreamImports": [
         "react"
@@ -1923,7 +1934,10 @@
       "kind": "helper",
       "batch": 4,
       "source": "https://github.com/mui/base-ui/blob/06cf9a0064231a1393cd43d86439bbc52255fa5a/packages/react/src/utils/popups/focus/FloatingFocusManager.tsx",
-      "behavior": "https://github.com/remix-run/remix/blob/9681e82041a42e0b455ea6e3611fa39aa5efe85e/packages/ui/src/popover.ts",
+      "adaptedFrom": [
+        "https://github.com/remix-run/remix/blob/9681e82041a42e0b455ea6e3611fa39aa5efe85e/packages/ui/src/popover.ts",
+        "https://github.com/remix-run/remix/blob/9681e82041a42e0b455ea6e3611fa39aa5efe85e/packages/ui/src/lib/focus-boundary.tsx"
+      ],
       "dependsOn": [
         "layer"
       ],
@@ -1964,6 +1978,11 @@
       "kind": "helper",
       "batch": 4,
       "source": "https://github.com/remix-run/remix/blob/9681e82041a42e0b455ea6e3611fa39aa5efe85e/packages/ui/src/lib/finish-animations.ts",
+      "adaptedFrom": [
+        "https://github.com/remix-run/remix/blob/9681e82041a42e0b455ea6e3611fa39aa5efe85e/packages/ui/src/popover.ts",
+        "https://github.com/remix-run/remix/blob/9681e82041a42e0b455ea6e3611fa39aa5efe85e/packages/ui/src/tooltip.ts",
+        "https://github.com/remix-run/remix/blob/9681e82041a42e0b455ea6e3611fa39aa5efe85e/packages/ui/src/animation/animate-mixins.ts"
+      ],
       "dependsOn": [],
       "upstreamImports": [
         "@remix-run/component"

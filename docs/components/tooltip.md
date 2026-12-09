@@ -2,7 +2,7 @@
 
 A short description of its trigger. Hover and keyboard focus open it, Escape and a press elsewhere close it, and touch never opens it. The trigger's `aria-describedby` points at the tooltip's text, which stays in the document while hidden, so the description works before any script runs and while the tooltip is closed.
 
-- Source: `registry/ui/tooltip.tsx`. Needs `registry/lib/theme.css`, `styles.ts`, `layer.ts`, `anchor-position.ts`, `hover-intent.ts` and `portal.tsx`, with `focus-scope.ts`.
+- Source: `registry/ui/tooltip.tsx`. Needs `registry/lib/theme.css`, `styles.ts`, `layer.ts`, `anchor-position.ts`, `hover-intent.ts`, `portal.tsx` and `top-layer.ts`, with `focus-scope.ts`.
 - Examples: `registry/examples/tooltip-example.tsx`. Run them with `bun run overlays`.
 - Upstream: shadcn/ui [`tooltip.tsx`](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/tooltip.tsx), its [docs](https://ui.shadcn.com/docs/components/base/tooltip), and [Base UI Tooltip](https://base-ui.com/react/components/tooltip.md).
 
@@ -94,7 +94,7 @@ Dispatched on the content before the tooltip opens or closes, with `open`, `reas
 | Arrow's position from Floating UI | `--anchor-center-x` and `--anchor-center-y` from `anchor-position.ts` | It points at the trigger's center, 10px from the corners. `data-uncentered` isn't ported |
 | `aria-describedby` while open | `aria-describedby` at all times | The hidden text still describes the trigger. `describe: false` leaves it out for a tooltip that repeats the trigger's name |
 | Classes in `style-vega.css` | Same measures and colors, and the tighter end padding around a Kbd | An outline in `CanvasText` draws the edge in forced colors, where the arrow hides |
-| Fade and zoom | A fade in | As in Popover |
+| Fade and zoom | A fade in and out | As in Popover. A fading tooltip leaves the layer stack, so Escape reaches what's under it, and a tooltip of the same provider that opens ends the previous one's fade at once, as Remix UI's tooltip does at commit `9681e82` |
 | Docs: lead preview (`tooltip-demo`), Side, With Keyboard Shortcut, Disabled Button, RTL | `TooltipBasic`, `TooltipSides`, `TooltipWithKeyboard`, `TooltipDisabled`, `TooltipRtl`, in the reference's order and with its text | `TooltipWithKeyboard` shows the shortcut with Kbd and names its icon button with `aria-label`. `TooltipDisabled` keeps the disabled button focusable instead of wrapping it in a span, so keyboard users reach the tooltip too. The parity comparison is in `docs/component-parity/tooltip.md` (#252) |
 | Examples: With Icon, Long Content, On Link, Formatted, Toolbar | `TooltipWithIcon`, `TooltipLongContent`, `TooltipOnLink`, `TooltipFormatted`, `TooltipToolbar` | RemixCN's own, after the reference's |
 | — | `TooltipToolbar` | A provider with a delay: the next tooltip opens at once |
