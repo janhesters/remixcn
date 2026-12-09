@@ -63,6 +63,20 @@ describe('a timed setup log', () => {
     assert.equal(lines.at(-1), '[setup] failed registry build after 2.0s: registry build exited with 1\n')
   })
 
+  it('names the test file on every line, so the files that share one log stay apart', async () => {
+    let lines: string[] = []
+    let { now, advance } = clock()
+    let log = createStepLog('site-setup', { write: (line) => lines.push(line), now, file: 'test/site.test.e2e.ts' })
+
+    await log.step("wait for another file's site build", () => void advance(4_200))
+
+    assert.match(lines[0], /^\[site-setup\] test\/site\.test\.e2e\.ts: began on Node v\d+/)
+    assert.deepEqual(lines.slice(1), [
+      "[site-setup] test/site.test.e2e.ts: start wait for another file's site build at +0.0s\n",
+      "[site-setup] test/site.test.e2e.ts: done wait for another file's site build in 4.2s\n",
+    ])
+  })
+
   it("writes each line to stderr and appends it to <name>.log in check's diagnostics folder", () => {
     let folder = mkdtempSync(join(tmpdir(), 'remixcn-steps-'))
     let previous = process.env.REMIXCN_DIAGNOSTICS

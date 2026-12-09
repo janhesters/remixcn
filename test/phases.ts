@@ -336,8 +336,11 @@ export async function traceContext(t: TestContext, context: BrowserContext, labe
   return () => keepTrace(t, context, label)
 }
 
-/** Where a cleanup was registered: the file and line of the call to t.after. */
-function registeredAt(stack: string | undefined) {
+/**
+ * Where a function was called, from a stack its callee made: the file, relative to the working directory,
+ * and the line, such as where a cleanup was registered with t.after.
+ */
+export function registeredAt(stack: string | undefined) {
   let frame = stack?.split('\n')[2] ?? ''
   let match = /\(?(?:file:\/\/)?([^()\s?]+?)(?:\?[^:()\s]*)?:(\d+)(?::\d+)*\)?$/.exec(frame.trim())
   return match ? `${relative(process.cwd(), match[1])}:${match[2]}` : 'an unknown place'

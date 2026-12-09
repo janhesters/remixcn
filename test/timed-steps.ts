@@ -12,6 +12,8 @@ export interface StepLogOptions {
   write?: (line: string) => void
   /** Milliseconds from any fixed point. Defaults to `performance.now()`. */
   now?: () => number
+  /** Names the test file whose setup this is on every line, since the files of a run share one log. */
+  file?: string
 }
 
 function seconds(ms: number) {
@@ -40,11 +42,12 @@ export function diagnosticsWriter(name: string, stderr: (line: string) => void =
  */
 export function createStepLog(
   name: string,
-  { write = diagnosticsWriter(name), now = () => performance.now() }: StepLogOptions = {},
+  { write = diagnosticsWriter(name), now = () => performance.now(), file }: StepLogOptions = {},
 ) {
   let began = now()
   let current: string | undefined
-  let record = (text: string) => write(`[${name}] ${text}\n`)
+  let prefix = file ? `[${name}] ${file}: ` : `[${name}] `
+  let record = (text: string) => write(`${prefix}${text}\n`)
   record(`began on Node ${process.version} at ${new Date().toISOString()}`)
 
   return {

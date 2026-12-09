@@ -10,10 +10,12 @@ import { siteRunVariable } from './site-run.ts'
 let created: string | undefined
 
 /**
- * Names a folder for this run, where the site's end-to-end files share one
- * static build: the first file that needs it builds it, the others wait. A
- * build per file cost each e2e shard minutes on CI's four cores (#219). A run
- * inside a run keeps the outer run's folder.
+ * Names a folder for this run, where the files that read the site share one
+ * static build: the site's end-to-end files and, in the server lane, the site
+ * build's own tests and the Pages artifact's (#328, #338). The first file that
+ * needs it builds it, the others wait. A build per file cost each e2e shard
+ * minutes on CI's four cores (#219). A run inside a run keeps the outer run's
+ * folder.
  */
 export function globalSetup() {
   if (process.env[siteRunVariable]) return

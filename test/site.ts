@@ -18,6 +18,7 @@ import { buildSite } from '../apps/docs/build.ts'
 import { createStaticSite } from '../apps/docs/preview.ts'
 import { staticFilePath } from '../apps/docs/static.ts'
 import type { Hold } from './held-entry.ts'
+import { registeredAt } from './phases.ts'
 import { siteBuild } from './site-run.ts'
 import { createStepLog } from './timed-steps.ts'
 
@@ -41,14 +42,16 @@ let built: Promise<void> | undefined
  * in WebKit's e2e shard 2/3 took over three on a runner that ran every file of
  * that shard 1.6 times slower (#214). Each file logs how long it built or
  * waited for the build as `[site-setup]` lines, since the runner's file times
- * leave out its hooks (#366).
+ * leave out its hooks (#366), each naming the file that calls it, so the
+ * log shows which file built the site and which waited (#371).
  */
 export function useSiteBuild() {
-  beforeAll(() => (built ??= prepareSite()), { timeout: 300_000 })
+  let file = registeredAt(new Error().stack).replace(/:\d+$/, '')
+  beforeAll(() => (built ??= prepareSite(file)), { timeout: 300_000 })
 }
 
-async function prepareSite() {
-  site = await siteBuild(buildSite, undefined, createStepLog('site-setup'))
+async function prepareSite(file: string) {
+  site = await siteBuild(buildSite, undefined, createStepLog('site-setup', { file }))
 }
 
 type Clipboard = 'resolve' | 'reject'
