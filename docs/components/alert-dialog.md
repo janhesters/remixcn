@@ -9,6 +9,8 @@ A modal dialog that interrupts with something important and waits for an answer.
 ## Usage
 
 ```tsx
+import { clientEntry, on } from 'remix/component'
+import type { Handle } from 'remix/component'
 import {
   AlertDialog,
   AlertDialogAction,
@@ -22,28 +24,42 @@ import {
 } from '#remixcn/ui/alert-dialog.tsx'
 import { buttonVariants } from '#remixcn/ui/button.tsx'
 
-<AlertDialog>
-  <AlertDialogTrigger mix={buttonVariants({ variant: 'destructive' })}>Delete invoice</AlertDialogTrigger>
-  <AlertDialogContent size="sm">
-    <AlertDialogHeader>
-      <AlertDialogTitle>Delete INV-0042?</AlertDialogTitle>
-      <AlertDialogDescription>The invoice and its reminders go away for good.</AlertDialogDescription>
-    </AlertDialogHeader>
-    <AlertDialogFooter>
-      <AlertDialogCancel>Cancel</AlertDialogCancel>
-      <AlertDialogAction variant="destructive" mix={on('click', deleteInvoice)}>
-        Delete
-      </AlertDialogAction>
-    </AlertDialogFooter>
-  </AlertDialogContent>
-</AlertDialog>
+export const DeleteInvoice = clientEntry(import.meta.url, function DeleteInvoice(handle: Handle) {
+  let open = false
+  let setOpen = (next: boolean) => void ((open = next), handle.update())
+
+  return () => (
+    <AlertDialog open={open} onOpenChange={setOpen}>
+      <AlertDialogTrigger mix={buttonVariants({ variant: 'destructive' })}>Delete invoice</AlertDialogTrigger>
+      <AlertDialogContent size="sm">
+        <AlertDialogHeader>
+          <AlertDialogTitle>Delete INV-0042?</AlertDialogTitle>
+          <AlertDialogDescription>The invoice and its reminders go away for good.</AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogAction
+            variant="destructive"
+            mix={on('click', async () => {
+              await deleteInvoice()
+              setOpen(false)
+            })}
+          >
+            Delete
+          </AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  )
+})
 ```
 
 ## How it answers
 
 - It's always modal, with the `alertdialog` role, a name from its title and a description from its description.
 - **Cancel** closes it with the reason `close-press`. It carries the native close command, so it works before any script runs. **Escape** cancels too, with `escape-key`.
-- **The action** confirms: your click handlers run first, then it closes with `action-press`. It carries no native command, so it never confirms without your code, unless you make it a submit button of a real form, which then posts to your server. Call `preventDefault()` in your handler to keep the dialog open while the confirmation runs, and close it from your owner.
+- **The action** confirms, and you decide when the dialog closes. It's a plain Button, as in Base UI: it runs your click handlers and leaves the dialog open. Control the dialog with `open` and `onOpenChange`, and set `open` to `false` once the confirmation is done, as every example does, or keep it open while the work runs. It carries no native command, so it never confirms without your code, unless you make it a submit button of a real form, which then posts to your server; close the dialog from the form's `submit`, as `AlertDialogWithForm` does.
+- **Earlier copies:** before #909 the action closed the dialog itself with the reason `action-press`, unless a handler called `preventDefault()`. An owner that relied on that now closes it from the action's handler. `action-press` stays a `DialogChangeReason`, so code that compares with it still type-checks, but no RemixCN part reports it.
 - **No press outside closes it** by default. `disablePointerDismissal={false}` allows it.
 - **Focus starts on the cancel button**, the answer that changes nothing, also when a link in the description comes first.
 - **A held key doesn't confirm.** Enter or Space that is still repeating from a press before the action had focus, such as the Enter that opened the dialog, doesn't press the action.
@@ -90,12 +106,12 @@ The header is a centered grid that aligns to the start in a wide default alert d
 | `AlertDialogContent` with `size` | Same | `data-size` on the dialog |
 | `AlertDialogHeader`, `AlertDialogFooter`, `AlertDialogMedia`, `AlertDialogTitle`, `AlertDialogDescription` | Same | |
 | `AlertDialogCancel` on `AlertDialog.Close` with `render={<Button />}` | `AlertDialogCancel`, a `Button` with the native close command | |
-| `AlertDialogAction`, a plain `Button` | `AlertDialogAction`, a `Button` that closes after your handlers | shadcn's base action doesn't close the dialog; Radix's action does. RemixCN closes, unless your handler calls `preventDefault()`, and reports `action-press`, so the owner tells confirm from cancel |
+| `AlertDialogAction`, a plain `Button` | Same | It leaves the dialog open, as shadcn's base action does (#909). Your handler confirms, and your owner closes it through `open`; onOpenChange then reports only cancels and dismissals |
 | — | A held key doesn't press the action | So the Enter that opened the dialog can't confirm it |
 | — | Enter in a field doesn't submit through the action | A hidden, disabled submit button with `data-slot="alert-dialog-enter-guard"` comes first in the form, so the browser's implicit submission presses nothing. A submit button of your own before the action stays the default button |
 | `group/alert-dialog-content` and `has-data-[slot=alert-dialog-media]` classes | Each part's own rule reacts to `[data-slot="alert-dialog-content"][data-size]` on its ancestor, and the header to `:has([data-slot="alert-dialog-media"])` | AGENTS.md "Layers and overrides" |
 | `text-left` | `text-align: start` | So right-to-left text aligns to the right |
-| Docs: the lead demo, Basic, Small, Media, Small with Media, Destructive, RTL | `AlertDialogDemo`, `AlertDialogBasic`, `AlertDialogSmall`, `AlertDialogWithMedia`, `AlertDialogSmallWithMedia`, `AlertDialogDestructive`, `AlertDialogRtl` | shadcn's triggers, such as Show Dialog, and its text, in its order (#235). The destructive example also says in a status whether the chat was deleted or kept |
+| Docs: the lead demo, Basic, Small, Media, Small with Media, Destructive, RTL | `AlertDialogDemo`, `AlertDialogBasic`, `AlertDialogSmall`, `AlertDialogWithMedia`, `AlertDialogSmallWithMedia`, `AlertDialogDestructive`, `AlertDialogRtl` | shadcn's triggers, such as Show Dialog, and its text, in its order (#235). Each controls `open` and closes on its action, where shadcn's stays open. The destructive example also says in a status whether the chat was deleted or kept |
 | Example file: In Dialog | `AlertDialogInDialog` | |
 | — | `AlertDialogWithForm` | An action that posts a form with a field |
 

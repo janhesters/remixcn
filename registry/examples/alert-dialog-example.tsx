@@ -34,7 +34,9 @@ import {
 
 // Every example handles events, so each is a client entry. Before the
 // browser runs it, the trigger and the cancel button still open and close
-// the native dialog in browsers with invoker commands.
+// the native dialog in browsers with invoker commands. The action is a plain
+// Button, as in Base UI, so each example controls `open` and closes the
+// alert dialog itself once its action ran.
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const outline = buttonVariants({ variant: 'outline' })
@@ -112,10 +114,17 @@ function TrashIcon(handle: Handle<IconProps>) {
   )
 }
 
-/** A title, a description, and the two answers, opened from Show Dialog. */
-export const AlertDialogDemo = clientEntry(import.meta.url, function AlertDialogDemo() {
+/**
+ * A title, a description, and the two answers, opened from Show Dialog. The
+ * action is a plain Button, as in Base UI, so the example closes the alert
+ * dialog itself: it controls `open` and sets it to `false` on Continue.
+ */
+export const AlertDialogDemo = clientEntry(import.meta.url, function AlertDialogDemo(handle: Handle) {
+  let open = false
+  let setOpen = (next: boolean) => void ((open = next), handle.update())
+
   return () => (
-    <AlertDialog>
+    <AlertDialog open={open} onOpenChange={setOpen}>
       <AlertDialogTrigger mix={outline}>Show Dialog</AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
@@ -126,7 +135,7 @@ export const AlertDialogDemo = clientEntry(import.meta.url, function AlertDialog
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>Cancel</AlertDialogCancel>
-          <AlertDialogAction>Continue</AlertDialogAction>
+          <AlertDialogAction mix={on('click', () => setOpen(false))}>Continue</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
@@ -134,9 +143,12 @@ export const AlertDialogDemo = clientEntry(import.meta.url, function AlertDialog
 })
 
 /** A title, a description, and the two answers. Focus starts on Cancel, and returns to the trigger. */
-export const AlertDialogBasic = clientEntry(import.meta.url, function AlertDialogBasic() {
+export const AlertDialogBasic = clientEntry(import.meta.url, function AlertDialogBasic(handle: Handle) {
+  let open = false
+  let setOpen = (next: boolean) => void ((open = next), handle.update())
+
   return () => (
-    <AlertDialog>
+    <AlertDialog open={open} onOpenChange={setOpen}>
       <AlertDialogTrigger mix={outline}>Show Dialog</AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
@@ -148,7 +160,7 @@ export const AlertDialogBasic = clientEntry(import.meta.url, function AlertDialo
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>Cancel</AlertDialogCancel>
-          <AlertDialogAction>Continue</AlertDialogAction>
+          <AlertDialogAction mix={on('click', () => setOpen(false))}>Continue</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
@@ -156,9 +168,12 @@ export const AlertDialogBasic = clientEntry(import.meta.url, function AlertDialo
 })
 
 /** `size="sm"`: narrow at every width, with the answers side by side. */
-export const AlertDialogSmall = clientEntry(import.meta.url, function AlertDialogSmall() {
+export const AlertDialogSmall = clientEntry(import.meta.url, function AlertDialogSmall(handle: Handle) {
+  let open = false
+  let setOpen = (next: boolean) => void ((open = next), handle.update())
+
   return () => (
-    <AlertDialog>
+    <AlertDialog open={open} onOpenChange={setOpen}>
       <AlertDialogTrigger mix={outline}>Show Dialog</AlertDialogTrigger>
       <AlertDialogContent size="sm">
         <AlertDialogHeader>
@@ -169,7 +184,7 @@ export const AlertDialogSmall = clientEntry(import.meta.url, function AlertDialo
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>Don't allow</AlertDialogCancel>
-          <AlertDialogAction>Allow</AlertDialogAction>
+          <AlertDialogAction mix={on('click', () => setOpen(false))}>Allow</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
@@ -177,9 +192,12 @@ export const AlertDialogSmall = clientEntry(import.meta.url, function AlertDialo
 })
 
 /** An icon in AlertDialogMedia, beside the text in a wide alert dialog. */
-export const AlertDialogWithMedia = clientEntry(import.meta.url, function AlertDialogWithMedia() {
+export const AlertDialogWithMedia = clientEntry(import.meta.url, function AlertDialogWithMedia(handle: Handle) {
+  let open = false
+  let setOpen = (next: boolean) => void ((open = next), handle.update())
+
   return () => (
-    <AlertDialog>
+    <AlertDialog open={open} onOpenChange={setOpen}>
       <AlertDialogTrigger mix={outline}>Share Project</AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
@@ -193,7 +211,7 @@ export const AlertDialogWithMedia = clientEntry(import.meta.url, function AlertD
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>Cancel</AlertDialogCancel>
-          <AlertDialogAction>Share</AlertDialogAction>
+          <AlertDialogAction mix={on('click', () => setOpen(false))}>Share</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
@@ -201,43 +219,51 @@ export const AlertDialogWithMedia = clientEntry(import.meta.url, function AlertD
 })
 
 /** A small alert dialog with media above its text. */
-export const AlertDialogSmallWithMedia = clientEntry(import.meta.url, function AlertDialogSmallWithMedia() {
-  return () => (
-    <AlertDialog>
-      <AlertDialogTrigger mix={outline}>Show Dialog</AlertDialogTrigger>
-      <AlertDialogContent size="sm">
-        <AlertDialogHeader>
-          <AlertDialogMedia>
-            <BluetoothIcon />
-          </AlertDialogMedia>
-          <AlertDialogTitle>Allow accessory to connect?</AlertDialogTitle>
-          <AlertDialogDescription>
-            Do you want to allow the USB accessory to connect to this device?
-          </AlertDialogDescription>
-        </AlertDialogHeader>
-        <AlertDialogFooter>
-          <AlertDialogCancel>Don't allow</AlertDialogCancel>
-          <AlertDialogAction>Allow</AlertDialogAction>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
-  )
-})
+export const AlertDialogSmallWithMedia = clientEntry(
+  import.meta.url,
+  function AlertDialogSmallWithMedia(handle: Handle) {
+    let open = false
+    let setOpen = (next: boolean) => void ((open = next), handle.update())
+
+    return () => (
+      <AlertDialog open={open} onOpenChange={setOpen}>
+        <AlertDialogTrigger mix={outline}>Show Dialog</AlertDialogTrigger>
+        <AlertDialogContent size="sm">
+          <AlertDialogHeader>
+            <AlertDialogMedia>
+              <BluetoothIcon />
+            </AlertDialogMedia>
+            <AlertDialogTitle>Allow accessory to connect?</AlertDialogTitle>
+            <AlertDialogDescription>
+              Do you want to allow the USB accessory to connect to this device?
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Don't allow</AlertDialogCancel>
+            <AlertDialogAction mix={on('click', () => setOpen(false))}>Allow</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    )
+  },
+)
 
 /**
- * A destructive answer that confirms: the action's click handler deletes,
- * then the alert dialog closes, and a status says what happened. Cancel,
- * Escape and closing never delete.
+ * A destructive answer that confirms: the action's click handler deletes and
+ * closes the alert dialog, and a status says what happened. Cancel, Escape
+ * and closing never delete.
  */
 export const AlertDialogDestructive = clientEntry(import.meta.url, function AlertDialogDestructive(handle: Handle) {
+  let open = false
   let status = ''
 
   return () => (
     <div mix={stackStyles}>
       <AlertDialog
-        onOpenChange={(open, details) => {
-          if (open || details.reason === 'action-press') return
-          status = 'The chat was kept.'
+        open={open}
+        onOpenChange={(next) => {
+          open = next
+          if (!next) status = 'The chat was kept.'
           void handle.update()
         }}
       >
@@ -258,6 +284,7 @@ export const AlertDialogDestructive = clientEntry(import.meta.url, function Aler
             <AlertDialogAction
               variant="destructive"
               mix={on('click', () => {
+                open = false
                 status = 'The chat was deleted.'
                 void handle.update()
               })}
@@ -277,10 +304,15 @@ export const AlertDialogDestructive = clientEntry(import.meta.url, function Aler
 const rowStyles = css({ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: space(4) })
 
 /** Arabic, right to left: the alert dialogs read from the right, and their answers start there. */
-export const AlertDialogRtl = clientEntry(import.meta.url, function AlertDialogRtl() {
+export const AlertDialogRtl = clientEntry(import.meta.url, function AlertDialogRtl(handle: Handle) {
+  let open = false
+  let smallOpen = false
+  let setOpen = (next: boolean) => void ((open = next), handle.update())
+  let setSmallOpen = (next: boolean) => void ((smallOpen = next), handle.update())
+
   return () => (
     <div dir="rtl" lang="ar" mix={rowStyles}>
-      <AlertDialog>
+      <AlertDialog open={open} onOpenChange={setOpen}>
         <AlertDialogTrigger mix={outline}>إظهار الحوار</AlertDialogTrigger>
         <AlertDialogContent>
           <AlertDialogHeader>
@@ -291,11 +323,11 @@ export const AlertDialogRtl = clientEntry(import.meta.url, function AlertDialogR
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>إلغاء</AlertDialogCancel>
-            <AlertDialogAction>متابعة</AlertDialogAction>
+            <AlertDialogAction mix={on('click', () => setOpen(false))}>متابعة</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-      <AlertDialog>
+      <AlertDialog open={smallOpen} onOpenChange={setSmallOpen}>
         <AlertDialogTrigger mix={outline}>إظهار الحوار (صغير)</AlertDialogTrigger>
         <AlertDialogContent size="sm">
           <AlertDialogHeader>
@@ -307,7 +339,7 @@ export const AlertDialogRtl = clientEntry(import.meta.url, function AlertDialogR
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>عدم السماح</AlertDialogCancel>
-            <AlertDialogAction>السماح</AlertDialogAction>
+            <AlertDialogAction mix={on('click', () => setSmallOpen(false))}>السماح</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
@@ -318,17 +350,20 @@ export const AlertDialogRtl = clientEntry(import.meta.url, function AlertDialogR
 /**
  * An answer that posts a form: the action is its submit button, and the
  * server receives the reason with it. Enter in the field doesn't confirm;
- * only pressing Write off does.
+ * only pressing Write off does, and the form's submit closes the alert dialog.
  */
 export const AlertDialogWithForm = clientEntry(
   import.meta.url,
   function AlertDialogWithForm(handle: Handle<{ action: string }>) {
+    let open = false
+    let setOpen = (next: boolean) => void ((open = next), handle.update())
+
     return () => {
       let reason = `${handle.id}-reason`
 
       return (
-        <form action={handle.props.action} method="post">
-          <AlertDialog>
+        <form action={handle.props.action} method="post" mix={on('submit', () => setOpen(false))}>
+          <AlertDialog open={open} onOpenChange={setOpen}>
             <AlertDialogTrigger mix={outline}>Write off invoice</AlertDialogTrigger>
             <AlertDialogContent>
               <AlertDialogHeader>
@@ -355,8 +390,11 @@ export const AlertDialogWithForm = clientEntry(
   },
 )
 
-/** An alert dialog opened from a dialog. Escape closes the alert dialog first. */
-export const AlertDialogInDialog = clientEntry(import.meta.url, function AlertDialogInDialog() {
+/** An alert dialog opened from a dialog. Escape closes the alert dialog first, and Void closes only it. */
+export const AlertDialogInDialog = clientEntry(import.meta.url, function AlertDialogInDialog(handle: Handle) {
+  let open = false
+  let setOpen = (next: boolean) => void ((open = next), handle.update())
+
   return () => (
     <Dialog>
       <DialogTrigger mix={outline}>Open dialog</DialogTrigger>
@@ -366,7 +404,7 @@ export const AlertDialogInDialog = clientEntry(import.meta.url, function AlertDi
           <DialogDescription>Void the invoice from here, after you confirm.</DialogDescription>
         </DialogHeader>
         <DialogFooter>
-          <AlertDialog>
+          <AlertDialog open={open} onOpenChange={setOpen}>
             <AlertDialogTrigger mix={buttonVariants()}>Void invoice</AlertDialogTrigger>
             <AlertDialogContent size="sm">
               <AlertDialogHeader>
@@ -375,7 +413,7 @@ export const AlertDialogInDialog = clientEntry(import.meta.url, function AlertDi
               </AlertDialogHeader>
               <AlertDialogFooter>
                 <AlertDialogCancel>Cancel</AlertDialogCancel>
-                <AlertDialogAction>Void</AlertDialogAction>
+                <AlertDialogAction mix={on('click', () => setOpen(false))}>Void</AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>
           </AlertDialog>

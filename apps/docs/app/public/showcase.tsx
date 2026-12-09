@@ -185,7 +185,10 @@ const styles = {
  * Buttons, fields, badges, choices, an alert dialog and a button group with
  * its menu, as the reference's first card shows them.
  */
-export const UiElements = clientEntry(import.meta.url, function UiElements() {
+export const UiElements = clientEntry(import.meta.url, function UiElements(handle: Handle) {
+  let alertOpen = false
+  let setAlertOpen = (next: boolean) => void ((alertOpen = next), handle.update())
+
   return () => (
     <Card>
       <CardContent mix={styles.stack}>
@@ -224,7 +227,7 @@ export const UiElements = clientEntry(import.meta.url, function UiElements() {
           </div>
         </div>
         <div mix={styles.rowWide}>
-          <AlertDialog>
+          <AlertDialog open={alertOpen} onOpenChange={setAlertOpen}>
             <AlertDialogTrigger mix={buttonVariants({ variant: 'outline' })}>Alert Dialog</AlertDialogTrigger>
             <AlertDialogContent size="sm">
               <AlertDialogHeader>
@@ -235,7 +238,7 @@ export const UiElements = clientEntry(import.meta.url, function UiElements() {
               </AlertDialogHeader>
               <AlertDialogFooter>
                 <AlertDialogCancel>Don't allow</AlertDialogCancel>
-                <AlertDialogAction>Allow</AlertDialogAction>
+                <AlertDialogAction mix={on('click', () => setAlertOpen(false))}>Allow</AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>
           </AlertDialog>

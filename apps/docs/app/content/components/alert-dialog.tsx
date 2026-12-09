@@ -5,7 +5,8 @@ import { Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'alert-dialog',
   keywords: ['confirm', 'confirmation', 'modal', 'delete', 'destructive', 'alertdialog'],
-  usage: `import { on } from 'remix/component'
+  usage: `import { clientEntry, on } from 'remix/component'
+import type { Handle } from 'remix/component'
 import {
   AlertDialog,
   AlertDialogAction,
@@ -19,26 +20,40 @@ import {
 } from '#remixcn/ui/alert-dialog.tsx'
 import { buttonVariants } from '#remixcn/ui/button.tsx'
 
-<AlertDialog>
-  <AlertDialogTrigger mix={buttonVariants({ variant: 'destructive' })}>Delete invoice</AlertDialogTrigger>
-  <AlertDialogContent size="sm">
-    <AlertDialogHeader>
-      <AlertDialogTitle>Delete INV-0042?</AlertDialogTitle>
-      <AlertDialogDescription>The invoice and its reminders go away for good.</AlertDialogDescription>
-    </AlertDialogHeader>
-    <AlertDialogFooter>
-      <AlertDialogCancel>Cancel</AlertDialogCancel>
-      <AlertDialogAction variant="destructive" mix={on('click', deleteInvoice)}>
-        Delete
-      </AlertDialogAction>
-    </AlertDialogFooter>
-  </AlertDialogContent>
-</AlertDialog>`,
+export const DeleteInvoice = clientEntry(import.meta.url, function DeleteInvoice(handle: Handle) {
+  let open = false
+  let setOpen = (next: boolean) => void ((open = next), handle.update())
+
+  return () => (
+    <AlertDialog open={open} onOpenChange={setOpen}>
+      <AlertDialogTrigger mix={buttonVariants({ variant: 'destructive' })}>Delete invoice</AlertDialogTrigger>
+      <AlertDialogContent size="sm">
+        <AlertDialogHeader>
+          <AlertDialogTitle>Delete INV-0042?</AlertDialogTitle>
+          <AlertDialogDescription>The invoice and its reminders go away for good.</AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogAction
+            variant="destructive"
+            mix={on('click', async () => {
+              await deleteInvoice()
+              setOpen(false)
+            })}
+          >
+            Delete
+          </AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  )
+})`,
   usageNotes: () => (
     <P>
-      The action runs your click handlers, then closes the dialog. Call <Code>preventDefault()</Code> in your handler to
-      keep it open while the confirmation runs, and close it from its owner. It's built on <Code>Dialog</Code>, so its
-      parts run inside your client entry too.
+      The action is a plain button, as in Base UI: it runs your click handlers and leaves the dialog open, so you decide
+      when it closes. Control it with <Code>open</Code> and <Code>onOpenChange</Code>, and set <Code>open</Code> to{' '}
+      <Code>false</Code> once the confirmation is done. It's built on <Code>Dialog</Code>, so its parts run inside your
+      client entry too.
     </P>
   ),
   examples: { module: examples, props: { AlertDialogWithForm: { action: '/invoices/delete' } } },

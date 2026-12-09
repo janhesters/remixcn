@@ -93,7 +93,7 @@ describe('Alert Dialog in the browser', () => {
     assert.equal(document.activeElement, button('Keep invoice'))
   })
 
-  it('separates confirm and cancel: only the action confirms, and both close the dialog', async (t) => {
+  it('separates confirm and cancel: only the action confirms, and only cancel closes the dialog by itself', async (t) => {
     let confirmed = 0
     let reasons: DialogChangeReason[] = []
     let { $, act } = mount(
@@ -107,11 +107,13 @@ describe('Alert Dialog in the browser', () => {
     assert.equal(dialog.open, false)
     assert.equal(confirmed, 0)
 
+    // As in Base UI, the action is a plain Button: the app decides when the dialog closes.
     await act(() => button('Delete invoice').click())
     await act(() => button('Delete').click())
-    assert.equal(dialog.open, false)
+    await nextFrame()
+    assert.equal(dialog.open, true)
     assert.equal(confirmed, 1)
-    assert.deepEqual(reasons, ['trigger-press', 'close-press', 'trigger-press', 'action-press'])
+    assert.deepEqual(reasons, ['trigger-press', 'close-press', 'trigger-press'])
   })
 
   it('cancels on Escape and never confirms by closing', async (t) => {
@@ -154,7 +156,7 @@ describe('Alert Dialog in the browser', () => {
     assert.ok($('dialog'))
   })
 
-  it('stays open while a confirmation that called preventDefault runs, until its owner closes it', async (t) => {
+  it('stays open while the confirmation runs, until its owner closes it', async (t) => {
     function Page(handle: Handle) {
       let open = false
       let status = ''
@@ -163,8 +165,7 @@ describe('Alert Dialog in the browser', () => {
           <DeleteInvoice
             open={open}
             onOpenChange={(next) => void ((open = next), handle.update())}
-            onConfirm={(event) => {
-              event.preventDefault()
+            onConfirm={() => {
               status = 'Deleting…'
               void handle.update()
             }}
@@ -246,10 +247,10 @@ describe('Alert Dialog in the browser', () => {
     assert.equal(getComputedStyle(guard).display, 'none')
     assert.equal(document.querySelector('footer, [data-slot="alert-dialog-footer"]')!.children.length, 3)
 
-    // Pressing the action itself still confirms and submits through it.
+    // Pressing the action itself still confirms and submits through it, and leaves closing to the app.
     await act(() => button('Write off').click())
     assert.deepEqual(submitters, ['Write off'])
-    assert.equal(document.querySelector('dialog')!.open, false)
+    assert.equal(document.querySelector('dialog')!.open, true)
   })
 
   it("leaves the default button alone when the form's first submit button isn't the action", async (t) => {
