@@ -124,7 +124,7 @@ React forms validate with hooks. A Remix form validates natively, and the exampl
 
 1. Native attributes, such as `required`, `type="email"` and `min`, make the browser check the form before it sends it, also without JavaScript.
 2. The server checks again and adds its own rules. It renders the page with `values`, field `errors` and a `formError`, so the server HTML already holds `aria-invalid="true"`, the error ids and `autofocus` on the first field it rejected.
-3. Once hydrated, a client entry listens for `invalid` in the capture phase, calls `preventDefault()` to replace the browser's bubble with a `FieldError`, focuses the first invalid field, and clears an error on `input` as soon as `validity.valid`.
+3. Once hydrated, a client entry listens for `invalid` in the capture phase, calls `preventDefault()` to replace the browser's bubble with a `FieldError`, focuses the first invalid field, and on `input` updates a shown error to the field's current `validationMessage`, clearing it as soon as `validity.valid`.
 
 See `FieldInvoiceForm` in the examples and `validateInvoice` in `test/fixtures/field/server.tsx`.
 
