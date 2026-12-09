@@ -1,6 +1,6 @@
 // RemixCN Toast: https://remixcn.com/
 // Copyright (c) 2026 Jan Hesters. MIT License.
-// Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn) and Base UI (MIT, Copyright (c) 2019 Material-UI SAS).
+// Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn), Base UI (MIT, Copyright (c) 2019 Material-UI SAS) and Remix (MIT, Copyright (c) 2025 Shopify Inc.).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { TypedEventTarget, clientEntry, css, on, ref } from 'remix/component'
 import type { Handle, Props, RemixNode } from 'remix/component'
@@ -31,6 +31,7 @@ export type ToastSwipeDirection = 'up' | 'down' | 'left' | 'right'
 export type ToastCloseReason = 'timeout' | 'dismiss'
 /** Why the timers wait. Each source pauses and resumes on its own. */
 export type ToastPauseReason = 'hover' | 'focus' | 'interaction' | 'hidden' | 'blur'
+const pauseReasons: ToastPauseReason[] = ['hover', 'focus', 'interaction', 'hidden', 'blur']
 
 /** The action button's props: its label as children, and your on('click') in mix. */
 export type ToastActionProps = Props<'button'>
@@ -634,10 +635,14 @@ export function ToastViewport(handle: Handle<ToastViewportProps, ViewportContext
     let doc = section?.ownerDocument ?? document
     let win = doc.defaultView ?? window
     store.addEventListener('change', () => void handle.update(), { signal })
+    // Toasts don't wait for a viewport that's gone.
+    signal.addEventListener('abort', () => pauseReasons.forEach((reason) => store.resume(reason)))
 
     let syncHidden = () => (doc.hidden ? store.pause('hidden') : store.resume('hidden'))
     syncHidden()
     doc.addEventListener('visibilitychange', syncHidden, { signal })
+    // A window already in the background sends no blur.
+    if (!doc.hasFocus()) store.pause('blur')
     win.addEventListener('blur', (event) => event.target === win && store.pause('blur'), { signal })
     win.addEventListener('focus', (event) => event.target === win && store.resume('blur'), { signal })
 
@@ -646,18 +651,15 @@ export function ToastViewport(handle: Handle<ToastViewportProps, ViewportContext
       (event) => {
         if (event.defaultPrevented || !section || !matchesHotkey(event, handle.props.hotkey ?? ['F6'])) return
         if (section.contains(doc.activeElement)) {
-          // The hotkey again returns to where you were.
-          event.preventDefault()
-          returnFocus(store, doc)
+          // The hotkey again returns to where you were, if it can.
+          if (returnFocus(store, section)) event.preventDefault()
           return
         }
-        let front = [...section.querySelectorAll<HTMLElement>('[data-slot="toast"]')].find(
-          (toast) => !toast.inert && !toast.hasAttribute('data-ending-style'),
-        )
-        if (!front) return
+        let from = doc.activeElement instanceof win.HTMLElement ? doc.activeElement : null
+        // Under a modal dialog, no toast takes focus: leave the key to the page.
+        if (!focusFirst(openToasts(section))) return
         event.preventDefault()
-        store.returnFocus = doc.activeElement instanceof win.HTMLElement ? doc.activeElement : null
-        front.focus()
+        store.returnFocus = from
       },
       { signal },
     )
@@ -742,8 +744,10 @@ export function ToastViewport(handle: Handle<ToastViewportProps, ViewportContext
               )
             }),
             on('focusin', (event) => {
+              let viewport = event.currentTarget
               let from = event.relatedTarget
-              if (from instanceof HTMLElement && !event.currentTarget.contains(from)) store.returnFocus = from
+              let win = viewport.ownerDocument.defaultView ?? window
+              if (from instanceof win.HTMLElement && !viewport.contains(from)) store.returnFocus = from
               if (isKeyboardFocus(event.target as Element)) store.pause('focus')
             }),
             on('focusout', (event) => {
@@ -904,29 +908,41 @@ function naturalHeight(element: HTMLElement) {
   return natural
 }
 
-/**
- * Returns focus to where it was before it entered the viewport. When that was
- * the page itself, or the element is gone, focus goes back to the page.
- */
-function returnFocus(store: ToastStore, doc: Document) {
-  let target = store.returnFocus
-  store.returnFocus = null
-  if (target?.isConnected && target !== doc.body) target.focus()
-  else (doc.activeElement as HTMLElement | null)?.blur()
+/** The toasts that may take focus, front first. */
+function openToasts(scope: ParentNode) {
+  return [...scope.querySelectorAll<HTMLElement>('[data-slot="toast"]')].filter(
+    (toast) => !toast.hasAttribute('data-ending-style') && !toast.closest('[inert]'),
+  )
+}
+
+/** Focuses the first candidate that takes focus, and says whether one did. */
+function focusFirst(candidates: readonly HTMLElement[]) {
+  return candidates.some((candidate) => {
+    candidate.focus()
+    return candidate.ownerDocument.activeElement === candidate
+  })
+}
+
+/** Returns focus to where it came from, the page or an element, and says whether it did. */
+function returnFocus(store: ToastStore, region: HTMLElement) {
+  let doc = region.ownerDocument
+  let target = store.returnFocus ?? doc.body
+  if (target === doc.body) (doc.activeElement as HTMLElement | null)?.blur()
+  else target.focus()
+  let returned = !region.contains(doc.activeElement)
+  if (returned) store.returnFocus = null
+  return returned
 }
 
 /** Moves focus out of a closing toast: to the next open toast, the previous one, or where it was before. */
 function moveFocusOut(element: HTMLElement, store: ToastStore) {
   let doc = element.ownerDocument
   if (!element.contains(doc.activeElement)) return
-  let toasts = [
-    ...(element.closest('[data-slot="toast-viewport"]') ?? doc).querySelectorAll<HTMLElement>('[data-slot="toast"]'),
-  ]
-  let open = (toast: HTMLElement) => toast !== element && !toast.inert && !toast.hasAttribute('data-ending-style')
-  let index = toasts.indexOf(element)
-  let next = toasts.slice(index + 1).find(open) ?? toasts.slice(0, Math.max(index, 0)).reverse().find(open)
-  if (next) next.focus()
-  else returnFocus(store, doc)
+  let viewport = element.closest<HTMLElement>('[data-slot="toast-viewport"]') ?? element
+  let open = openToasts(viewport)
+  let next = open.filter((toast) => element.compareDocumentPosition(toast) & Node.DOCUMENT_POSITION_FOLLOWING)
+  let previous = open.filter((toast) => !next.includes(toast)).reverse()
+  if (!focusFirst([...next, ...previous]) && !returnFocus(store, viewport)) (doc.activeElement as HTMLElement).blur()
 }
 
 /**

@@ -96,7 +96,7 @@ A client entry over `ToastProvider`, `ToastViewport` and Sonner's list. Its prop
 Sonner's entry renders Toast's parts, so [Toast's checks](toast.md#accessibility-checks) apply. Also automated, in Chromium, Firefox and WebKit:
 
 - `important` toasts are announced as alerts, others as a status.
-- Alt+T moves focus to the newest toast and back.
+- Alt+T moves focus to the newest toast and back. It stays the page's when no toast can take focus, such as while a modal dialog is open, or when the place focus came from can't take it back.
 - Action and cancel buttons close their toast after `onClick` unless it prevents that; a toast that isn't dismissible has no close button and ignores Escape.
 - `onAutoClose` runs when the time runs out, `onDismiss` when it's dismissed.
 - Toasters with different ids keep their toasts apart.
