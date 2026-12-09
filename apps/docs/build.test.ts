@@ -6,6 +6,8 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
 import { text } from '../../test/html.ts'
+import { resolveImport } from '../../test/import-map.ts'
+import type { ImportMap } from '../../test/import-map.ts'
 import { buildSiteCommand } from '../../test/site-command.ts'
 import { beforeDocsSiteBuild, docsSetupLimit } from '../../test/docs-setup.ts'
 import { allBlocks, blockCategories, featuredBlocks } from './app/blocks.ts'
@@ -713,25 +715,28 @@ describe('the site build', () => {
       }
     }
 
-    // A relative import that climbs out of the assets, such as ../../../../registry/lib/theme-keeper.ts,
-    // reaches its module through the import map every page carries.
+    // Each import of a built module reaches a file the build holds, as the browser resolves it for that
+    // module: a relative import that climbs out of the assets, such as ../../../../registry/lib/theme-keeper.ts,
+    // through the top-level imports, and a bare one, such as #remixcn/ui/button.tsx, through a scope that
+    // holds the importing module, never through a mapping meant for another importer.
     let importMap = JSON.parse(
       attribute(read('index.html'), /<script[^>]*type="importmap"[^>]*>(.*?)<\/script>/s)!,
-    ) as {
-      imports?: Record<string, string>
-      scopes?: Record<string, Record<string, string>>
-    }
-    let mapped = new Map(
-      [importMap.imports ?? {}, ...Object.values(importMap.scopes ?? {})].flatMap((entries) => Object.entries(entries)),
-    )
+    ) as ImportMap
+    let origin = 'http://localhost'
+    let checked = 0
     for (let file of files.filter((name) => name.endsWith('.js'))) {
-      let module = `${basePath}${file}`
-      for (let [, specifier] of read(file).matchAll(/(?:\bfrom\s*|\bimport\s*\(?\s*)"(\.{1,2}\/[^"]+)"/g)) {
-        let target = new URL(specifier!, new URL(module, 'http://localhost')).pathname
-        let resolved = exists(target) ? target : mapped.get(target)
-        assert.ok(resolved !== undefined && exists(resolved), `${file} imports ${specifier}, which is missing`)
+      let importer = `${origin}${basePath}${file}`
+      for (let [, specifier] of read(file).matchAll(/(?:\bfrom\s*|\bimport\s*\(?\s*)"([./#@\w][^"\s$]*)"/g)) {
+        let resolved = resolveImport(importMap, `${origin}${basePath}`, importer, specifier!)
+        let path = resolved === undefined ? undefined : new URL(resolved).pathname
+        assert.ok(
+          path !== undefined && exists(path),
+          `${file} imports ${specifier}, which ${path ? `resolves to ${path}, a file the build doesn't hold` : 'no mapping for this module names'}`,
+        )
+        checked++
       }
     }
+    assert.ok(checked > 0, 'the built modules import each other')
 
     assert.deepEqual(
       files.filter((file) => /\.(tsx?|mts|jsx)$/.test(file)),
