@@ -295,8 +295,8 @@ describe('the end-to-end shards', () => {
       .slice(0, count)
       .map(([file]) => file)
 
-  it('runs three shards in Chromium, four in Firefox and four in WebKit, on pull requests and main alike (#1072)', () => {
-    assert.deepEqual(projects.map(counts), [[3], [4], [4]])
+  it('runs three shards in Chromium, four in Firefox and five in WebKit, on pull requests and main alike (#1072, #1080)', () => {
+    assert.deepEqual(projects.map(counts), [[3], [4], [5]])
   })
 
   it("cover the workspace's end-to-end files once in each project, without fixtures, and no shard is empty", () => {
@@ -354,23 +354,23 @@ describe('the end-to-end shards', () => {
     )
   })
 
-  it("run WebKit's site files in three of its four shards with a build each, each shard's first, longest first", () => {
+  it("run WebKit's site files in four of its five shards with a build each, each shard's first, longest first", () => {
     let shards = shardsOf(workspace, 'webkit')
     let site = suite.filter((file) => siteBuildFiles.test(file))
     let seconds = e2e.shards!.seconds.webkit!
 
     assert.deepEqual(e2e.shards!.together, { webkit: [webkitSiteBuild] })
-    assert.deepEqual(webkitSiteBuild, { files: siteBuildFiles, parts: 3, setupSeconds: 58 })
+    assert.deepEqual(webkitSiteBuild, { files: siteBuildFiles, parts: 4, setupSeconds: 61 })
     assert.deepEqual(shards.flatMap((shard) => shard.filter((file) => siteBuildFiles.test(file))).sort(), site)
-    assert.equal(shards.length, 4)
+    assert.equal(shards.length, 5)
     let building = shards.filter((shard) => shard.some((file) => siteBuildFiles.test(file)))
-    assert.equal(building.length, 3)
+    assert.equal(building.length, 4)
     for (let shard of building) {
       let own = shard.filter((file) => siteBuildFiles.test(file))
       assert.ok(own.length >= 4, 'enough site files to fill the four workers while the build runs')
       assert.deepEqual(shard.slice(0, own.length), own)
     }
-    let plan = laneShardPlan(e2e, workspace, { project: 'webkit', count: 4 })
+    let plan = laneShardPlan(e2e, workspace, { project: 'webkit', count: 5 })
     assert.deepEqual(
       plan.shards.map((shard) => shard.files),
       shards,

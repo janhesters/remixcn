@@ -190,10 +190,10 @@ describe('CI', () => {
     )
   })
 
-  it('runs the same fifteen jobs for every event, CI included, so a pull request runs what main runs (#1039, #1072, #1079)', () => {
+  it('runs the same sixteen jobs for every event, CI included, so a pull request runs what main runs (#1039, #1072, #1079, #1080)', () => {
     let { tests } = readCiChecks(ci)
 
-    assert.equal(1 + tests.length + 1, 15)
+    assert.equal(1 + tests.length + 1, 16)
     for (let key of ['static', 'tests']) {
       assert.equal(job(key).match(/github\.event_name/g)?.length, 1, `${key} reads the event only to skip a text edit`)
     }
