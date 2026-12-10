@@ -803,9 +803,14 @@ export function Combobox<Item = any>(handle: Handle<ComboboxProps<Item>, Combobo
     return moved
   }
 
+  /** What the native select gives the form: its chosen options' values, or none for the placeholder. */
+  function formValue(select: HTMLSelectElement) {
+    return [...select.selectedOptions].filter((option) => !isPlaceholder(option)).map((option) => option.value)
+  }
+
   function readNative(): unknown[] {
     if (!native) return currentValues()
-    let wanted = [...native.selectedOptions].filter((option) => !isPlaceholder(option)).map((option) => option.value)
+    let wanted = formValue(native)
     // The items the native select offered: from items, or else those the list registered.
     let offered = api.allItems ?? sortedRecords().map((record) => record.item)
     let known = [...offered, ...currentValues(), ...api.defaults]
@@ -831,11 +836,6 @@ export function Combobox<Item = any>(handle: Handle<ComboboxProps<Item>, Combobo
       let selected = selection(option)
       if (option.selected !== selected) option.selected = selected
     }
-  }
-
-  /** What the native select gives the form: its chosen options' values, or none for the placeholder. */
-  function formValue(select: HTMLSelectElement) {
-    return [...select.selectedOptions].filter((option) => !isPlaceholder(option)).map((option) => option.value)
   }
 
   /**
