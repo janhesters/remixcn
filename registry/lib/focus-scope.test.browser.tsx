@@ -29,6 +29,9 @@ function countFrames(t: TestContext) {
   return () => count
 }
 
+/** The Navigation API, where the browser has it, whose navigatesuccess follows its focus reset. */
+const navigation = (window as Window & { navigation?: EventTarget }).navigation
+
 function settle() {
   return new Promise((resolve) => setTimeout(resolve))
 }
@@ -382,6 +385,102 @@ describe('createFocusScope', () => {
     popup.querySelector<HTMLElement>('button:last-child')!.focus()
     release()
     assert.equal(tab(), false)
+  })
+
+  it('takes focus back to the last control focused inside when a page update drops it on the body', async (t) => {
+    let { popup } = setup(t, '<input value="Name"><input value="Email"><button>Save</button>')
+    let release = createFocusScope(popup, { trapFocus: true })
+    t.after(release)
+    await nextFrame()
+    let [name, email] = popup.querySelectorAll('input')
+    email.focus()
+
+    // A Remix frame reload that replaces the focused field drops focus on the body.
+    let replaced = email.cloneNode() as HTMLInputElement
+    email.replaceWith(replaced)
+    assert.equal(getDeepActiveElement(document), null)
+    await settle()
+    assert.equal(document.activeElement, name, 'the last control focused inside that can still take focus')
+
+    // A navigation's focus reset moves focus from a control that is still there.
+    replaced.focus()
+    replaced.blur()
+    navigation?.dispatchEvent(new Event('navigatesuccess'))
+    if (navigation) assert.equal(document.activeElement, replaced)
+
+    // A click on text inside also leaves focus on the body, with the control still there: it stays.
+    replaced.blur()
+    popup.append(document.createElement('p'))
+    await settle()
+    assert.equal(getDeepActiveElement(document), null)
+  })
+
+  it('leaves focus alone without a trap, after initialFocus false, outside the scope and in a nested trap', async (t) => {
+    let { popup, toolbar } = setup(t, '<button>First</button><button>Second</button>')
+    let untrapped = createFocusScope(popup)
+    await nextFrame()
+    popup.querySelector('button')!.replaceWith(document.createElement('button'))
+    await settle()
+    assert.equal(getDeepActiveElement(document), null, 'a scope without a trap never takes focus back')
+    untrapped()
+
+    let { popup: kept } = setup(t, '<button>First</button>')
+    let optedOut = createFocusScope(kept, { trapFocus: true, initialFocus: false })
+    await nextFrame()
+    ;(document.activeElement as HTMLElement | null)?.blur()
+    navigation?.dispatchEvent(new Event('navigatesuccess'))
+    kept.append(document.createElement('p'))
+    await settle()
+    assert.equal(getDeepActiveElement(document), null, 'nothing was focused inside, so nothing comes back')
+
+    kept.querySelector('button')!.focus()
+    toolbar.querySelector('button')!.focus()
+    toolbar.querySelector('button')!.blur()
+    navigation?.dispatchEvent(new Event('navigatesuccess'))
+    assert.equal(getDeepActiveElement(document), null, 'focus the user moved outside, such as to a toast, stays out')
+    optedOut()
+
+    let { popup: outer } = setup(t, '<button>Outer</button>')
+    let { popup: inner } = setup(t, '<button>Inner</button><button>Other</button>')
+    let releaseOuter = createFocusScope(outer, { trapFocus: true })
+    await nextFrame()
+    let releaseInner = createFocusScope(inner, { trapFocus: true })
+    t.after(() => (releaseInner(), releaseOuter()))
+    await nextFrame()
+    assert.equal(focused(), 'Inner')
+    inner.querySelector('button')!.replaceWith(document.createElement('span'))
+    await settle()
+    assert.equal(focused(), 'Other', 'the newest trap takes focus back into its own container')
+  })
+
+  it('wraps Tab to a control the scrolling container shows, without scrolling the page, also two frames later', async (t) => {
+    let fields = Array.from({ length: 12 }, (_, index) => `<input value="Field ${index + 1}">`).join('')
+    let { popup } = setup(t, fields)
+    popup.style.cssText = 'height: 8rem; overflow-y: auto; display: grid; gap: 1rem'
+    let release = createFocusScope(popup, { trapFocus: true })
+    t.after(release)
+    await nextFrame()
+    let inputs = [...popup.querySelectorAll('input')]
+    let shown = (input: HTMLInputElement) => {
+      let box = input.getBoundingClientRect()
+      let frame = popup.getBoundingClientRect()
+      return box.top >= frame.top - 0.5 && box.bottom <= frame.bottom + 0.5
+    }
+
+    // Firefox scrolls a focused control into view on its next frame, as a user's Tab comes after.
+    inputs.at(-1)!.focus()
+    await nextFrame()
+    let page = [scrollX, scrollY]
+    assert.equal(tab(), true)
+    await nextFrame()
+    assert.equal(document.activeElement, inputs[0])
+    assert.ok(shown(inputs[0]), 'Tab wraps to the first field, in view')
+
+    assert.equal(tab(true), true)
+    await nextFrame()
+    assert.equal(document.activeElement, inputs.at(-1))
+    assert.ok(shown(inputs.at(-1)!), 'Shift+Tab wraps to the last field, in view')
+    assert.deepEqual([scrollX, scrollY], page)
   })
 
   it('treats a radio group as one stop at the edges of the trap, as the browser does', async (t) => {

@@ -1950,7 +1950,8 @@
       "source": "https://github.com/mui/base-ui/blob/06cf9a0064231a1393cd43d86439bbc52255fa5a/packages/react/src/utils/popups/focus/FloatingFocusManager.tsx",
       "adaptedFrom": [
         "https://github.com/remix-run/remix/blob/9681e82041a42e0b455ea6e3611fa39aa5efe85e/packages/ui/src/popover.ts",
-        "https://github.com/remix-run/remix/blob/9681e82041a42e0b455ea6e3611fa39aa5efe85e/packages/ui/src/lib/focus-boundary.tsx"
+        "https://github.com/remix-run/remix/blob/9681e82041a42e0b455ea6e3611fa39aa5efe85e/packages/ui/src/lib/focus-boundary.tsx",
+        "https://github.com/remix-run/remix/blob/9681e82041a42e0b455ea6e3611fa39aa5efe85e/packages/ui/src/lib/focus-scope.ts"
       ],
       "dependsOn": [
         "layer"

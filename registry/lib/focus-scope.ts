@@ -150,6 +150,51 @@ export function getDeepActiveElement(document: Document): Element | null {
   return active === document.body ? null : active
 }
 
+/**
+ * Scrolls each scrolling box from `target` up to `container` just enough to
+ * show it at its nearest edge, and never the page or a frame around it.
+ */
+function scrollToNearest(target: Element, container: Element) {
+  let box = target.getBoundingClientRect()
+  for (let parent = target.parentElement; parent; parent = parent.parentElement) {
+    let style = getComputedStyle(parent)
+    if (/auto|scroll/.test(style.overflowY + style.overflowX)) {
+      let frame = parent.getBoundingClientRect()
+      let top = frame.top + parent.clientTop
+      let left = frame.left + parent.clientLeft
+      let down = box.bottom - (top + parent.clientHeight)
+      let up = box.top - top
+      let right = box.right - (left + parent.clientWidth)
+      let leftShift = box.left - left
+      let y = up < 0 ? up : down > 0 ? Math.min(down, up) : 0
+      let x = leftShift < 0 ? leftShift : right > 0 ? Math.min(right, leftShift) : 0
+      if (y !== 0 || x !== 0) {
+        parent.scrollBy({ top: y, left: x, behavior: 'instant' })
+        box = target.getBoundingClientRect()
+      }
+    }
+    if (parent === container) break
+  }
+}
+
+/**
+ * Focuses `target` without the browser's own scroll, then shows it at the
+ * nearest edge of the boxes that scroll inside `container`. Firefox replays a
+ * stale scroll after the focus scroll of a redirected Tab and leaves the
+ * target out of view, as Remix UI found (remix-run/remix#12462).
+ */
+function focusInView(target: HTMLElement, container: Element) {
+  target.focus({ preventScroll: true })
+  if (container.contains(target)) scrollToNearest(target, container)
+}
+
+/** A running scope that may take focus back, newest last, per document. */
+interface Recovery {
+  readonly trapping: boolean
+}
+
+const recoveries = new WeakMap<Document, Recovery[]>()
+
 /** A running focus scope: call it to end it, or update the options that matter while it runs. */
 export interface FocusScope {
   /** Ends the scope and returns focus. Safe to call twice. */
@@ -193,7 +238,12 @@ export function createFocusScope(container: HTMLElement, options: FocusScopeOpti
     let active = document.activeElement
     if (tabbable.length > 0 && !isSameStop(active, edge) && active !== container) return
     event.preventDefault()
-    ;(event.shiftKey ? tabbable.at(-1) : tabbable[0])?.focus()
+    let target = (event.shiftKey ? tabbable.at(-1) : tabbable[0]) ?? container
+    if (target === container && !container.hasAttribute('tabindex')) {
+      container.tabIndex = -1
+      addedTabIndex = true
+    }
+    focusInView(target, container)
   }
   container.addEventListener('keydown', wrapTab)
 
@@ -269,6 +319,88 @@ export function createFocusScope(container: HTMLElement, options: FocusScopeOpti
   let frame = 0
   schedule()
 
+  // While it traps focus, a scope takes focus back from <body> when an update
+  // of the page drops it there, as Remix UI's modal scopes do: a Remix frame
+  // reload that replaced the focused control, or a navigation whose focus
+  // reset moved it. It takes the last control focused inside that can still
+  // take focus, else its first tabbable element, else the container. It
+  // leaves focus anywhere else alone, a scope whose focus the caller kept out
+  // with `initialFocus: false` and that nothing focused inside since, and
+  // focus the user moved outside, such as to a toast. Only the newest
+  // trapping scope acts, so a nested modal keeps it.
+  let focusHistory: HTMLElement[] = []
+  let leftScope = false
+  let recovery: Recovery = {
+    get trapping() {
+      return !released && current.trapFocus === true
+    },
+  }
+  let scopes = recoveries.get(document) ?? []
+  recoveries.set(document, [...scopes, recovery])
+
+  function inScope(element: Element) {
+    return getLayerBranch(container).some((layer) => containsComposed(layer, element))
+  }
+
+  function noteFocus() {
+    let active = getDeepActiveElement(document)
+    if (!(active instanceof HTMLElement)) return
+    if (!inScope(active)) {
+      leftScope = true
+      return
+    }
+    leftScope = false
+    focusHistory = [...focusHistory.filter((element) => element !== active && element.isConnected), active]
+  }
+  document.addEventListener('focusin', noteFocus, true)
+  noteFocus()
+
+  function recover(always: boolean) {
+    if (!recovery.trapping || leftScope || focusHistory.length === 0) return
+    if (recoveries.get(document)?.findLast((scope) => scope.trapping) !== recovery) return
+    if (getDeepActiveElement(document)) return
+    let usable = focusHistory.filter((element) => isFocusable(element) && inScope(element))
+    // A click on text inside leaves focus on <body> too, with the last control still there: only a change that
+    // took that control away, or a navigation, moves focus back.
+    if (!always && usable.at(-1) === focusHistory.at(-1)) return
+    let target = usable.at(-1) ?? getTabbableElements(container)[0] ?? container
+    if (target === container && !container.hasAttribute('tabindex')) {
+      container.tabIndex = -1
+      addedTabIndex = true
+    }
+    focusInView(target, container)
+  }
+  // Only a trapping scope watches the page, so a menu or a popover adds no work to every change.
+  let pageWatcher = new view.MutationObserver(() => recover(false))
+  let navigation = (view as Window & { navigation?: EventTarget }).navigation
+  let afterNavigation = () => recover(true)
+  let watching = false
+  function watchPage() {
+    if (recovery.trapping === watching) return
+    watching = recovery.trapping
+    if (watching) {
+      pageWatcher.observe(document.documentElement, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['disabled', 'hidden', 'inert'],
+      })
+      navigation?.addEventListener('navigatesuccess', afterNavigation)
+    } else {
+      pageWatcher.disconnect()
+      navigation?.removeEventListener('navigatesuccess', afterNavigation)
+    }
+  }
+  watchPage()
+
+  function stopRecovering() {
+    document.removeEventListener('focusin', noteFocus, true)
+    watchPage()
+    let remaining = (recoveries.get(document) ?? []).filter((scope) => scope !== recovery)
+    if (remaining.length > 0) recoveries.set(document, remaining)
+    else recoveries.delete(document)
+  }
+
   function getReturnTarget() {
     let target = current.returnFocus === undefined ? returnTarget : resolve(current.returnFocus || null)
     if (isFocusable(target)) return target
@@ -285,6 +417,7 @@ export function createFocusScope(container: HTMLElement, options: FocusScopeOpti
     released = true
     view.cancelAnimationFrame(frame)
     stopWaiting()
+    stopRecovering()
     container.removeEventListener('keydown', wrapTab)
     if (addedTabIndex) container.removeAttribute('tabindex')
     if (current.returnFocus === false) return
@@ -310,6 +443,7 @@ export function createFocusScope(container: HTMLElement, options: FocusScopeOpti
         returnFocus: next.returnFocus,
         fallbackFocus: next.fallbackFocus,
       }
+      watchPage()
     },
   })
 }
