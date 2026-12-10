@@ -1,6 +1,6 @@
 // RemixCN Combobox: https://remixcn.com/
 // Copyright (c) 2026 Jan Hesters. MIT License.
-// Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn) and Base UI (MIT, Copyright (c) 2019 Material-UI SAS).
+// Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn), Base UI (MIT, Copyright (c) 2019 Material-UI SAS) and Remix (MIT, Copyright (c) 2025 Shopify Inc.).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { createMixin, css, Fragment, on, ref } from 'remix/component'
 import type { Handle, Props, RemixElement, RemixNode } from 'remix/component'
@@ -20,6 +20,7 @@ import { CheckIcon, ChevronDownIcon, XIcon } from '#remixcn/lib/icons.tsx'
 import { dismissableLayer } from '#remixcn/lib/layer.ts'
 import { modal as modalMixin } from '#remixcn/lib/modal.ts'
 import { PopupPortal, portalTarget } from '#remixcn/lib/portal.tsx'
+import { topLayer } from '#remixcn/lib/top-layer.ts'
 import {
   buttonGroupItem,
   fieldItem,
@@ -50,7 +51,10 @@ import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '
 // with aria-activedescendant (composite.ts). The text is a search, never a
 // value: when the list closes, it goes back to the chosen item's label. The
 // list is a native popover in the top layer, placed beside the input
-// (anchor-position.ts). Escape and a press outside close it (layer.ts).
+// (anchor-position.ts). Escape and a press outside close it (layer.ts). A
+// choice commits its label, the form value and the native select's change at
+// the render that closes the list, and the list fades out after it
+// (top-layer.ts), as Remix UI's does.
 //
 // Once it runs, in Remix 3.4.0 and later, the popup moves into a portal at
 // the end of the page, as Base UI's does, or of the dialog, popover or form
@@ -392,6 +396,8 @@ interface ComboboxInternals {
   /** The text the input starts with on the server. */
   readonly initialInput: string
   readonly shown: Shown
+  /** Called once the closed list's exit ended, so it may show the results of the closed state. */
+  exited(): void
   /** How many items the list shows. */
   readonly count: number
   /** Whether the user typed a search since the list opened. */
@@ -613,12 +619,16 @@ export function Combobox<Item = any>(handle: Handle<ComboboxProps<Item>, Combobo
   // The highlighted item, so a highlight survives its item rendering again under a new id.
   let highlightedItem: { item: unknown } | null = null
   let invalid = false
+  // The form value before a choice, while the render that commits the choice hasn't run.
+  let unannounced: string[] | null = null
   let query: AbortController | null = null
   let typeahead = createTypeahead()
   let native: HTMLSelectElement | null = null
   let form: HTMLFormElement | null = null
   let formController: AbortController | null = null
   let shown: Shown = { entries: [], flat: [] }
+  // The list keeps the results it showed while it fades out, and the next open shows fresh ones.
+  let keepShown = false
   let inputSeenInPopup = false
   handle.signal.addEventListener('abort', () => {
     typeahead.reset()
@@ -711,8 +721,16 @@ export function Combobox<Item = any>(handle: Handle<ComboboxProps<Item>, Combobo
    * before that count them already.
    */
   function isShown(element: HTMLElement | null): element is HTMLElement {
-    if (!element?.isConnected || element.closest('[inert]')) return false
-    return api.popup?.matches(':popover-open') === false ? true : isFocusableItem(element)
+    if (!element?.isConnected) return false
+    let popup = api.popup
+    let inert = element.closest('[inert]')
+    // A list that opens again while its last close still fades out: the inert the fade put on the
+    // popup goes with the render that opens it.
+    if (inert && !(inert === popup && isOpen())) return false
+    if (popup?.matches(':popover-open') === false) return true
+    return inert
+      ? element.getClientRects().length > 0 && getComputedStyle(element).visibility === 'visible'
+      : isFocusableItem(element)
   }
 
   function firstEnabled(list: ItemRecord[]) {
@@ -812,6 +830,30 @@ export function Combobox<Item = any>(handle: Handle<ComboboxProps<Item>, Combobo
     for (let option of native.options) {
       let selected = selection(option)
       if (option.selected !== selected) option.selected = selected
+    }
+  }
+
+  /** What the native select gives the form: its chosen options' values, or none for the placeholder. */
+  function formValue(select: HTMLSelectElement) {
+    return [...select.selectedOptions].filter((option) => !isPlaceholder(option)).map((option) => option.value)
+  }
+
+  /**
+   * Tells listeners of the native select about a choice, as a native select does, once the render
+   * that commits it ran: the form then holds the value the owner accepted, the input reads its
+   * label, and the popup may still be closing. A choice the owner declined changed nothing to tell.
+   */
+  function announce() {
+    let before = unannounced
+    unannounced = null
+    if (!native || !before) return
+    let after = formValue(native)
+    if (after.length === before.length && after.every((value, index) => value === before[index])) return
+    native.dispatchEvent(new Event('input', { bubbles: true }))
+    native.dispatchEvent(new Event('change', { bubbles: true }))
+    if (invalid && native.checkValidity()) {
+      invalid = false
+      void handle.update()
     }
   }
 
@@ -927,6 +969,11 @@ export function Combobox<Item = any>(handle: Handle<ComboboxProps<Item>, Combobo
     get shown() {
       return shown
     },
+    exited() {
+      if (!keepShown) return
+      keepShown = false
+      void handle.update()
+    },
     get count() {
       return api.hasItems ? shown.flat.length : records.size
     },
@@ -1023,9 +1070,12 @@ export function Combobox<Item = any>(handle: Handle<ComboboxProps<Item>, Combobo
         pendingFirst = true
       }
       if (handle.props.open === undefined) uncontrolledOpen = open
-      // The items of the closed list are those the open one shows, unless the text just changed: the
-      // first highlight is known now, so a key pressed before the render steps from it.
-      if (open && isOpen() && reason !== 'input-change' && version === renderedVersion) resolveHighlight()
+      // The items of the closed list are those the open one shows, unless the text just changed or the
+      // list still shows the results it kept for its fade: the first highlight is known now, so a key
+      // pressed before the render steps from it.
+      if (open && isOpen() && reason !== 'input-change' && !keepShown && version === renderedVersion) {
+        resolveHighlight()
+      }
       if (!open) {
         let insidePopup = api.popup?.contains(api.popup.ownerDocument.activeElement) ?? false
         searching = false
@@ -1101,19 +1151,8 @@ export function Combobox<Item = any>(handle: Handle<ComboboxProps<Item>, Combobo
         return false
       }
       if (!isControlled()) uncontrolledValues = next
-      if (native && reason !== 'native-change' && reason !== 'reset') {
-        // As a native select: the form already holds the new value when input and change fire.
-        void handle.update().then(() => {
-          if (!native || handle.signal.aborted) return
-          writeNative(currentValues())
-          native.dispatchEvent(new Event('input', { bubbles: true }))
-          native.dispatchEvent(new Event('change', { bubbles: true }))
-          if (invalid && native.checkValidity()) {
-            invalid = false
-            void handle.update()
-          }
-        })
-      }
+      // The next render commits the value the owner keeps, and tells the native select's listeners.
+      if (native && reason !== 'native-change' && reason !== 'reset') unannounced ??= formValue(native)
       void handle.update()
       return true
     },
@@ -1270,9 +1309,12 @@ export function Combobox<Item = any>(handle: Handle<ComboboxProps<Item>, Combobo
       searching = false
       highlightedId = null
       highlightedItem = null
+      keepShown = true
     }
+    if (open) keepShown = false
     wasOpen = open
-    shown = computeShown()
+    // A choice fills the input with its label, which would match other items while the list fades out.
+    if (!keepShown) shown = computeShown()
 
     if (!onServer) {
       handle.queueTask(() => {
@@ -1282,6 +1324,7 @@ export function Combobox<Item = any>(handle: Handle<ComboboxProps<Item>, Combobo
         syncNative()
         syncForm()
         api.syncInput()
+        announce()
         if (resolveHighlight()) void handle.update()
       })
     }
@@ -1966,19 +2009,6 @@ export function ComboboxValue(handle: Handle<ComboboxValueProps>) {
   }
 }
 
-// Shows the host in the top layer while open. The browser hides a closed popover.
-const topLayer = createMixin<HTMLElement, [open: boolean]>(
-  (handle) => (open) => {
-    handle.queueTask((node) => {
-      if (!node.isConnected || node.matches(':popover-open') === open) return
-      if (open) node.showPopover()
-      else node.hidePopover()
-    })
-    return handle.element
-  },
-  { ssr: false },
-)
-
 // Runs a task after the mixins before it, such as once the popover shows and is placed.
 const afterMixins = createMixin<HTMLElement, [task: () => void]>(
   (handle) => (task) => {
@@ -2017,6 +2047,8 @@ const contentRule = css(
       '&:popover-open': { display: 'flex', flexDirection: 'column' },
       // Fades in beside the input. A transform would move the box the positioning measures.
       '@starting-style': { opacity: 0 },
+      // Fades out from its closed marker, and stays shown until it has (top-layer.ts).
+      '&[data-closed]': { opacity: 0 },
     },
     transition('opacity'),
   ),
@@ -2189,7 +2221,7 @@ export function ComboboxContent(handle: Handle<ComboboxContentProps, ContentApi>
             contentRule,
             api.inputInPopup ? triggerAnchoredRule : null,
             mix,
-            topLayer(open),
+            topLayer({ open, onExited: api.exited }),
             anchorPosition({
               open,
               anchor: () => resolveAnchor(anchor),

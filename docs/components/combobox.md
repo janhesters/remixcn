@@ -2,7 +2,7 @@
 
 A text input that filters a list of items to choose from, with one value or several shown as chips. The chosen value lives in a native `<select>`, which is also the control until the script runs and on a page without JavaScript.
 
-- Source: `registry/ui/combobox.tsx`. Needs `registry/lib/theme.css`, `styles.ts`, `aria.ts`, `icons.tsx`, `composite.ts`, `layer.ts`, `focus-scope.ts`, `modal.ts`, `anchor-position.ts` and `portal.tsx`, and `registry/ui/button.tsx` and `input-group.tsx`.
+- Source: `registry/ui/combobox.tsx`. Needs `registry/lib/theme.css`, `styles.ts`, `aria.ts`, `icons.tsx`, `composite.ts`, `layer.ts`, `focus-scope.ts`, `modal.ts`, `anchor-position.ts`, `portal.tsx` and `top-layer.ts`, and `registry/ui/button.tsx` and `input-group.tsx`.
 - Examples: `registry/examples/combobox-example.tsx`. Run them with `bun run combobox-examples`.
 - Upstream: shadcn/ui [`combobox.tsx`](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/combobox.tsx), its [examples](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/examples/combobox-example.tsx) and [docs](https://ui.shadcn.com/docs/components/base/combobox), and [Base UI Combobox](https://base-ui.com/react/components/combobox.md).
 
@@ -48,7 +48,7 @@ The parts run in the browser inside your client entry: they take your functions 
 - **Text and value.** The input's text is a search, never a value, as in Base UI. Typing filters the list; choosing an item writes its label into the input; when the list closes, the text goes back to the chosen item's label, or empties in a multiple combobox and in a popup's search. Text you edit while the list stays closed goes back once focus leaves the combobox. Emptying the input of a single combobox clears its value. A `name` on ComboboxInput sends the text too, but only once the script runs, so a page without it never sends a text the native select doesn't match. Prefer `name` on Combobox.
 - **Ids and ARIA.** The control's `id`, `aria-label`, `aria-labelledby`, `aria-describedby`, `aria-invalid`, `aria-errormessage`, `aria-details` and `aria-description` go to whichever control shows: the native select before the script runs, then the input, or the trigger when the search sits in the popup. So a `<label for>`, a description and an error name and describe both. Its `disabled`, `required` and `placeholder` go to the native select too.
 - **Validation.** A required combobox without a choice blocks the form, before and after the script runs. Once it runs, the browser's check moves the native select over the input, so its message points there, and focus goes on to the input, which turns `aria-invalid` until a valid choice.
-- **Events.** A choice dispatches `input` and `change` from the native select, so a form's change listener and `new FormData(form)` see the new value.
+- **Events.** A choice dispatches `input` and `change` from the native select, so a form's change listener and `new FormData(form)` see the new value. They fire with the render that commits the value your owner keeps, while the list may still fade out, and the input reads the item's label by then. Choosing the chosen item again, a choice `details.cancel()` stops and one a controlled owner declines change nothing and fire nothing, and neither does a reset, as with a native select.
 - **Reset.** A form reset returns to the default value, and the input to its label. A reset that a listener cancels changes nothing.
 - **Results.** The list's status says how many items match once a search rests for 600ms, such as "3 results available.", and ComboboxEmpty, a live region, says when none does.
 
@@ -70,7 +70,7 @@ Focus stays in the input, an editable combobox with list autocomplete, and `aria
 
 In a multiple combobox, Enter, Space and a click toggle the highlighted item. The list stays open, unless you chose from a search: then the search clears and the list closes, as in Base UI. Disabled items are skipped. A press on the input, the chevron or the trigger, or an arrow key, opens the list with the chosen item highlighted, in a multiple combobox the last one chosen, as Base UI's selected index does (#249). A list in a popup takes that highlight once its items render.
 
-Keys during an input method composition belong to it: the search waits for the committed text, and Enter there confirms the composition and chooses nothing.
+Keys during an input method composition belong to it: the input shows each draft, the list keeps the matches of the last committed text until the composition commits, and Enter, the arrows and Escape there pick, move through or cancel the candidates, choosing, moving and closing nothing, as in Base UI. Safari may end the composition before the key that confirms it, which then carries only key code 229: the input and the list's layer leave that key alone too.
 
 | Chips | |
 | --- | --- |
@@ -232,7 +232,7 @@ In place of Base UI's `useFilter()`: `contains`, `startsWith` and `endsWith` wit
 | Root `inputValue`, `defaultInputValue`, `onInputValueChange` | Same | `details.signal` is new: it aborts with the next text, for results you load |
 | Root `open`, `defaultOpen`, `onOpenChange`, `autoHighlight`, `highlightItemOnHover`, `openOnInputClick`, `loopFocus`, `modal`, `onItemHighlighted` | Same | `autoHighlight` takes `true` or `'always'` |
 | Root `name`, `form`, `autoComplete`, `required`, `disabled`, `readOnly` | `name`, `form`, `autocomplete`, `required`, `disabled`, `readOnly` | On the native select |
-| Root `actionsRef`, `onOpenChangeComplete`, `inputRef`, `id`, `inline`, `grid`, `virtualized`, `Combobox.Row` | Not ported | No exit animation to wait for; find the native select by `[data-slot="combobox-native-select"]` |
+| Root `actionsRef`, `onOpenChangeComplete`, `inputRef`, `id`, `inline`, `grid`, `virtualized`, `Combobox.Row` | Not ported | The value commits before the exit ends, so nothing waits for it; find the native select by `[data-slot="combobox-native-select"]` |
 | `Combobox.createItems()` | `itemToStringValue` and `isItemEqualToValue` | Stable ids for object items without a collection type |
 | `useFilter()`, `useFilteredItems()` | `createComboboxFilter()`, the list's function | Plain functions instead of hooks |
 | `useComboboxAnchor()` | `createComboboxAnchor()` | A `ref()` mixin and `current`, made once in setup; ComboboxChips anchors by itself |
@@ -251,10 +251,10 @@ In place of Base UI's `useFilter()`: `contains`, `startsWith` and `endsWith` wit
 | `Combobox.Label`, `Combobox.Icon`, `Combobox.InputGroup`, `Arrow`, `Backdrop` | Not ported | shadcn doesn't use them; label the control with Field or `aria-label` |
 | Input and trigger `data-popup-open`, item `data-selected`, `data-highlighted`, `data-disabled`, popup `data-empty` | Same | `data-popup-side`, `data-list-empty`, `data-pressed` and the Field states aren't ported |
 | Base UI's Escape on a closed combobox | Same | Clears the value and the text, and keeps the key from a dialog only when it cleared something |
-| Base UI's composition handling | Same | The search waits for `compositionend`; Enter during a composition chooses nothing |
+| Base UI's composition handling | Same | The input shows the draft and the search waits for `compositionend`; the keys of a composition, and Safari's key code 229 after it, choose, move and close nothing (Remix UI #12415, which filters by the draft instead) |
 | Classes in `style-vega.css` | Same measures and colors | `ring-1` becomes a border, drawn in `CanvasText` in forced colors; the focus ring is the theme's outline; the search in a popup and the dark chips box take lighter tints, so the muted chips and the search show on RemixCN's darker `--input`; chips wrap instead of `whitespace-nowrap`; the remove button is 70% opaque instead of 50%; the list's scrollbar is thin instead of hidden |
 | `w-(--anchor-width)` and `min-w-[calc(var(--anchor-width)+--spacing(7))]` | As wide as the input's group, the chips or the trigger | Base UI anchors to the input inside shadcn's group, so shadcn widens the popup by the chevron; RemixCN anchors to the group |
-| Fade and zoom in and out | A fade in | A transform would move the box the positioning measures; it closes at once |
+| Fade and zoom in and out | A fade in and out | A transform would move the box the positioning measures. The closing list stays shown, inert, until its fade ends (`top-layer.ts`), while the choice, the input's label and the form value commit at once, as Remix UI #12262 does. The fading list keeps the results it showed, since the chosen label would match other items, and the next open filters again |
 | Docs: Basic, Multiple, Clear Button, Groups, Custom Items, Invalid, Disabled, Auto Highlight, Popup, Input Group, RTL | `ComboboxBasic`, `ComboboxMultiple`, `ComboboxWithClear`, `ComboboxWithGroups`, `ComboboxWithCustomItems`, `ComboboxInvalid`, `ComboboxDisabled`, `ComboboxAutoHighlight`, `ComboboxInPopup`, `ComboboxInputAddon`, `ComboboxRtl` | In the docs' order, with their data, widths and separators (#249). Icons drawn for RemixCN; Clear Button starts with a value; Custom Items' titles may wrap, where the docs keep them on one line, so the list fits 320px with text at 200%; the RTL example shows its Arabic text only, with `name` and an Arabic results count |
 | Examples: Sides, Large List, With Form, Multiple Disabled, Multiple Invalid, Multiple No Remove, In Dialog, With Other Inputs, Disabled Items | `ComboboxSides`, `ComboboxLargeList`, `ComboboxWithForm`, `ComboboxMultipleDisabled`, `ComboboxMultipleInvalid`, `ComboboxMultipleNoRemove`, `ComboboxInDialog`, `ComboboxWithOtherInputs`, `ComboboxDisabledItems` | From shadcn's example file, after the docs' examples. The form sends to `/echo` with `name` on Combobox, instead of showing a toast with the input's text; the dialog's buttons close it |
 | — | `ComboboxControlled`, `ComboboxAsync` | A value you control, and results loaded for each search |
@@ -268,16 +268,17 @@ Automated, in Chromium, Firefox and WebKit (`bun run test`, `test:browser`, `tes
 - The input is a combobox with `aria-autocomplete="list"`, `aria-expanded`, `aria-controls` and `aria-required`; the list is a listbox named by the control's label, with groups named by their labels; separators are hidden from assistive technology; `aria-activedescendant` always points at one shown option, also while items change.
 - Typing, the arrow keys through the input, Enter, Space, Escape on an open and a closed list, Tab past a modal list, and the chips' keys work as the tables above say; the end-to-end tests press real keys for typing, the arrows, Enter, Escape and the chips. A disabled item is never chosen.
 - Typed text that isn't chosen goes back to the chosen label, and the form gets only the chosen value.
-- An input method composition, real in Chromium and as events in every engine, searches only once it commits, and Enter during it chooses nothing.
+- An input method composition, real in Chromium and as events in every engine, shows each draft, searches only once it commits, and its Enter, arrows and Escape, and Safari's key code 229 after it, choose, move and close nothing; the keys work again once it ends.
 - Focus stays in the combobox when chips go, also when your JSX renders the input anew.
 - The signal of an older search aborts, so its late answer never replaces a newer one.
 - The search in a popup takes focus, and a choice gives it back to the trigger; in a dialog, Escape closes only the list.
+- A choice by keyboard or pointer shows its label and gives the form its value while the list still fades out, with the results it showed, and a change listener reads it from `FormData`; a repeated, canceled or declined choice, an equal item and a reset fire no change.
 - Changing items, a controlled value and text the owner declines, a combobox that turns off, a new default, a form reset and required validation behave as described; unmounting releases its layer.
 - The status says how many items match once a search rests, and ComboboxEmpty says when none does.
 - axe-core finds no WCAG 2.2 A or AA violation before hydration, after it, with a list open, with no results, and in the dark theme.
 - The text, the chips, the items, the group labels, the empty state and the highlighted item keep 4.5:1 in both themes.
 - The focus ring, the highlighted item, the chips and the edges stay visible in forced colors.
-- The list fades in only without reduced motion; the chevron, the checks and the chips' keys mirror in right-to-left text; the page fits 320px with text at 200%, also with a list open.
+- The list fades in and out only without reduced motion; the chevron, the checks and the chips' keys mirror in right-to-left text; the page fits 320px with text at 200%, also with a list open.
 
 Not checked, so not claimed:
 

@@ -119,6 +119,24 @@ function isOpen(content: HTMLElement) {
   return content.matches(':popover-open')
 }
 
+/** Makes the popups' fades last seconds, so a test sees a closing popup still on the page. */
+function slowExit(t: TestContext) {
+  let root = document.documentElement
+  root.style.setProperty('--duration-fast', '3s')
+  t.after(() => root.style.removeProperty('--duration-fast'))
+}
+
+/** Whether the popup closed but still shows, fading out. */
+function isClosing(content: HTMLElement) {
+  return content.matches(':popover-open') && content.hasAttribute('data-closed')
+}
+
+/** Ends a popup's fade, in or out, at once. A close during the fade in would only reverse it. */
+async function finishFade(content: HTMLElement) {
+  for (let animation of content.getAnimations()) animation.finish()
+  await settle()
+}
+
 /** The highlighted item's text, after checking the input points at it and it shows. */
 function highlighted(input: HTMLElement) {
   let id = input.getAttribute('aria-activedescendant')
@@ -733,6 +751,257 @@ describe('Combobox', () => {
     assert.deepEqual(texts, ['Rem'], 'the committed text searches once')
     assert.deepEqual(shownItems(list), ['Remix'])
     assert.equal(highlighted(input), 'Remix')
+  })
+
+  it('shows each draft of an input method but filters by the confirmed text, and leaves it the keys, also Safari’s', async (t) => {
+    let changes: unknown[] = []
+    let { container } = mount(
+      t,
+      <form>
+        <Framework onValueChange={(value) => void changes.push(value)} />
+      </form>,
+    )
+    await settle()
+    let { input, content, list, native } = parts(container)
+    let form = container.querySelector('form')!
+    let events: string[] = []
+    form.addEventListener('change', () => events.push(`change ${formValues(form)}`))
+    input.focus()
+
+    await type(input, 'e')
+    assert.deepEqual(shownItems(list), ['Next.js', 'SvelteKit', 'Remix'])
+    await key(input, 'ArrowDown')
+    assert.equal(highlighted(input), 'Next.js')
+
+    input.dispatchEvent(new CompositionEvent('compositionstart', { bubbles: true, data: '' }))
+    for (let draft of ['ex', 'exs', 'ext']) {
+      input.value = draft
+      input.dispatchEvent(
+        new InputEvent('input', { bubbles: true, inputType: 'insertCompositionText', data: draft, isComposing: true }),
+      )
+      await settle()
+      assert.equal(input.value, draft, 'the input shows the draft')
+      assert.deepEqual(shownItems(list), ['Next.js', 'SvelteKit', 'Remix'], `${draft} filters nothing yet`)
+    }
+    for (let name of ['ArrowDown', 'ArrowUp', 'Enter', 'Escape']) {
+      let event = await key(input, name, { isComposing: true })
+      assert.equal(event.defaultPrevented, false, `${name} belongs to the input method`)
+      assert.ok(isOpen(content), `${name} keeps the list open`)
+      assert.equal(highlighted(input), 'Next.js', `${name} keeps the highlight`)
+    }
+
+    input.value = 'ex'
+    input.dispatchEvent(new CompositionEvent('compositionend', { bubbles: true, data: 'ex' }))
+    await settle()
+    assert.deepEqual(shownItems(list), ['Next.js'], 'the confirmed text filters')
+    assert.equal(input.value, 'ex')
+
+    // Safari may end the composition before the key that confirms or cancels it, marked only by key code 229.
+    for (let name of ['ArrowDown', 'ArrowUp', 'Enter', 'Escape']) {
+      let event = await key(input, name, { keyCode: 229 })
+      assert.equal(event.defaultPrevented, false, `Safari’s ${name} belongs to the input method`)
+      assert.ok(isOpen(content), `Safari’s ${name} keeps the list open`)
+    }
+    assert.deepEqual(changes, [])
+    assert.equal(native.value, '')
+
+    await key(input, 'ArrowDown')
+    assert.equal(highlighted(input), 'Next.js')
+    assert.ok((await key(input, 'Enter')).defaultPrevented, 'the keys work again once the composition ends')
+    assert.equal(input.value, 'Next.js')
+    assert.deepEqual(changes, ['Next.js'])
+    assert.deepEqual(events, ['change Next.js'])
+  })
+
+  it('commits a choice by keyboard and by pointer at the render that closes the list, while it still fades out', async (t) => {
+    slowExit(t)
+    let changes: unknown[] = []
+    let { container } = mount(
+      t,
+      <form>
+        <Framework onValueChange={(value) => void changes.push(value)} />
+      </form>,
+    )
+    await settle()
+    let { input, content, native } = parts(container)
+    let form = container.querySelector('form')!
+    let seen: Array<[FormDataEntryValue[], string, boolean]> = []
+    form.addEventListener('change', () => seen.push([formValues(form), input.value, isOpen(content)]))
+    input.focus()
+
+    await key(input, 'ArrowDown')
+    await finishFade(content)
+    await key(input, 'ArrowDown')
+    assert.equal(highlighted(input), 'SvelteKit')
+    await key(input, 'Enter')
+    assert.deepEqual(seen, [[['SvelteKit'], 'SvelteKit', true]], 'the listener reads the value and its label')
+    assert.ok(isClosing(content), 'the list is still fading out')
+    assert.equal(native.value, 'SvelteKit')
+
+    // Opening again during the fade keeps the list, and a press chooses as Enter does.
+    await key(input, 'ArrowDown')
+    assert.ok(isOpen(content) && !isClosing(content))
+    await finishFade(content)
+    await press(item(container, 'Remix'))
+    assert.deepEqual(seen.at(-1), [['Remix'], 'Remix', true])
+    assert.ok(isClosing(content))
+
+    // Choosing the chosen item again tells nobody.
+    await key(input, 'ArrowDown')
+    await finishFade(content)
+    assert.equal(highlighted(input), 'Remix')
+    await key(input, 'Enter')
+    assert.equal(seen.length, 2)
+    assert.deepEqual(changes, ['SvelteKit', 'Remix'])
+
+    await finishFade(content)
+    assert.equal(isOpen(content), false, 'the list hides once its fade ends')
+    assert.equal(content.hasAttribute('inert'), false)
+    assert.equal(document.activeElement, input)
+  })
+
+  it('keeps the results it showed while it fades out after a choice from a search, and shows them all on the next open', async (t) => {
+    slowExit(t)
+    let { container } = mount(t, <Framework />)
+    await settle()
+    let { input, content, native } = parts(container)
+    input.focus()
+
+    await type(input, 'svel')
+    await finishFade(content)
+    assert.deepEqual(shownItems(content), ['SvelteKit'])
+    await key(input, 'ArrowDown')
+    await key(input, 'Enter')
+    assert.ok(isClosing(content), 'the list is still fading out')
+    assert.equal(input.value, 'SvelteKit')
+    assert.equal(native.value, 'SvelteKit')
+    assert.deepEqual(shownItems(content), ['SvelteKit'], 'no other item shows up in the fading list')
+
+    await finishFade(content)
+    assert.equal(isOpen(content), false)
+    await key(input, 'ArrowDown')
+    await finishFade(content)
+    assert.deepEqual(shownItems(content), frameworks, 'the next open matches the chosen label, so it shows every item')
+  })
+
+  it('highlights the first of all items when it opens again during the fade that followed an Escape from a search', async (t) => {
+    slowExit(t)
+    let { container } = mount(t, <Framework />)
+    await settle()
+    let { input, content, native } = parts(container)
+    input.focus()
+
+    await type(input, 'svel')
+    await finishFade(content)
+    await key(input, 'ArrowDown')
+    assert.equal(highlighted(input), 'SvelteKit')
+    await key(input, 'Escape')
+    assert.ok(isClosing(content), 'the list is still fading out')
+    assert.equal(input.value, '')
+
+    await key(input, 'ArrowDown')
+    assert.deepEqual(shownItems(content), frameworks)
+    assert.equal(highlighted(input), 'Next.js', 'the reopened list starts on its own first item')
+    await key(input, 'Enter')
+    assert.equal(native.value, 'Next.js')
+  })
+
+  it('tells the form about a choice only once its owner keeps it, and never on a cancel, an equal item or a reset', async (t) => {
+    let accept = false
+    function Controlled(handle: Handle) {
+      let value = 'Next.js'
+      return () => (
+        <Framework
+          value={value}
+          onValueChange={(next) => {
+            if (!accept) return
+            value = next ?? ''
+            void handle.update()
+          }}
+        />
+      )
+    }
+    type Entry = { value: string; label: string }
+    let entries: Entry[] = frameworks.map((name) => ({ value: name.toLowerCase(), label: name }))
+    let { container } = mount(
+      t,
+      <form>
+        <div data-case="controlled">
+          <Controlled />
+        </div>
+        <div data-case="canceled">
+          <Framework name="canceled" defaultValue="Astro" onValueChange={(_value, details) => details.cancel()} />
+        </div>
+        <div data-case="equal">
+          <Combobox
+            name="equal"
+            items={entries}
+            defaultValue={{ value: 'remix', label: 'Remix' }}
+            isItemEqualToValue={(entry: Entry, value: Entry) => entry.value === value.value}
+          >
+            <ComboboxInput aria-label="Equal" />
+            <ComboboxContent>
+              <ComboboxList>
+                {(entry: Entry) => (
+                  <ComboboxItem key={entry.value} value={entry}>
+                    {entry.label}
+                  </ComboboxItem>
+                )}
+              </ComboboxList>
+            </ComboboxContent>
+          </Combobox>
+        </div>
+        <div data-case="multiple">
+          <MultipleFrameworks defaultValue={['Astro']} />
+        </div>
+      </form>,
+    )
+    await settle()
+    let form = container.querySelector('form')!
+    let seen: string[] = []
+    form.addEventListener('change', (event) => {
+      let name = (event.target as HTMLSelectElement).name
+      seen.push(`${name} ${new FormData(form).getAll(name).join(',')}`)
+    })
+    let area = (name: string) => container.querySelector<HTMLElement>(`[data-case="${name}"]`)!
+    let choose = async (name: string, text: string) => {
+      let input = area(name).querySelector<HTMLInputElement>('input[role="combobox"]')!
+      input.focus()
+      if (input.getAttribute('aria-expanded') !== 'true') await key(input, 'ArrowDown')
+      await press(item(document.getElementById(input.getAttribute('aria-controls')!)!, text))
+      return input
+    }
+
+    let controlled = await choose('controlled', 'Remix')
+    assert.deepEqual(seen, [], 'the owner kept Next.js')
+    assert.equal(controlled.value, 'Next.js')
+    accept = true
+    await choose('controlled', 'Astro')
+    assert.deepEqual(seen, ['framework Astro'])
+
+    let canceled = await choose('canceled', 'Remix')
+    assert.equal(canceled.value, 'Astro')
+    await key(canceled, 'Escape')
+
+    let equal = await choose('equal', 'Remix')
+    assert.equal(equal.value, 'Remix')
+    await choose('equal', 'Astro')
+    assert.deepEqual(seen.slice(1), ['equal astro'])
+
+    await choose('multiple', 'Remix')
+    await choose('multiple', 'Next.js')
+    assert.deepEqual(
+      seen.slice(2),
+      ['frameworks Astro,Remix', 'frameworks Astro,Remix,Next.js'],
+      'one change per choice, in the order chosen',
+    )
+
+    form.reset()
+    await wait(20)
+    await settle()
+    assert.deepEqual(new FormData(form).getAll('framework'), ['Next.js'], 'the owner took its first value back')
+    assert.deepEqual(new FormData(form).getAll('frameworks'), ['Astro'])
+    assert.equal(seen.length, 4, 'a reset fires no change, as a native select’s doesn’t')
   })
 
   it('removes chips with Backspace, the arrow keys and their buttons, keeping focus in the combobox', async (t) => {
