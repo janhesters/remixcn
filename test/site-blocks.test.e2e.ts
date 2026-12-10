@@ -102,6 +102,19 @@ async function frameOf(page: Page, name: string) {
   return { element, frame }
 }
 
+/**
+ * Waits, at most 30s, for Dashboard 01's frame to hydrate. In WebKit its hydration holds the gallery's main
+ * thread too, for 2.1 to 2.9s alone and 4.2 to 7.8s at a shard's load, so a read of the gallery meanwhile ran
+ * out of its 5s action timeout (https://github.com/janhesters/remixcn/issues/1086).
+ */
+function dashboardHydrated(page: Page) {
+  return block(page, 'dashboard-01')
+    .locator('iframe')
+    .contentFrame()
+    .locator('html[data-ready]')
+    .waitFor({ state: 'attached', timeout: 30_000 })
+}
+
 /** Waits, at most `timeout` ms, for a block's frame to run two animation frame callbacks, as `frameOf` explains. */
 async function framesDrawn(element: ReturnType<Page['locator']>, name: string, timeout = 30_000) {
   let document = await (await element.elementHandle())!.contentFrame()
@@ -255,6 +268,7 @@ describe('the Blocks gallery', () => {
     await page.waitForURL(`**${href('blocks/')}`)
     let hero = page.getByRole('region', { name: 'Building Blocks for the Web' })
     await hero.waitFor()
+    await dashboardHydrated(page)
     assert.equal(await heading(page).innerText(), 'Building Blocks for the Web')
     assert.equal(await hero.getByRole('link', { name: 'Browse Blocks' }).getAttribute('href'), '#blocks')
     assert.equal(
@@ -273,12 +287,7 @@ describe('the Blocks gallery', () => {
     assert.equal(await page.locator('[data-docs-sidebar]').isVisible(), false)
     assert.equal(await page.locator('[data-docs-copy-page]').count(), 0)
 
-    // The Dashboard's frame and the viewers start first: a loaded WebKit runner draws no frame meanwhile.
-    await block(page, 'dashboard-01')
-      .locator('iframe')
-      .contentFrame()
-      .locator('html[data-ready]')
-      .waitFor({ state: 'attached', timeout: 30_000 })
+    // The viewers start first too: a loaded WebKit runner draws no frame meanwhile.
     await page
       .locator('[data-docs-block-viewer][data-docs-ready]')
       .nth(featuredBlocks.length - 1)
@@ -306,6 +315,7 @@ describe('the Blocks gallery', () => {
 
   it('serves each gallery page, the old Dashboard page, block anchors and every preview page from a direct link', async (t) => {
     let { page, problems } = await open(t, `${dashboard}#dashboard-01`)
+    await dashboardHydrated(page)
     assert.deepEqual(await shownBlocks(page), ['dashboard-01'])
     assert.equal(await page.locator('[data-docs-gallery-categories] [aria-current]').count(), 0)
     assert.ok((await page.locator('#dashboard-01').evaluate((node) => node.getBoundingClientRect().top)) < 200)
@@ -317,7 +327,7 @@ describe('the Blocks gallery', () => {
 
     for (let entry of allBlocks) {
       await page.goto(entry.preview)
-      await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+      await page.locator('html[data-ready]').waitFor({ state: 'attached', timeout: 30_000 })
       assert.equal(await page.title(), `${entry.title} block preview - RemixCN`)
       let form = entry.category === 'login' || entry.category === 'signup'
       let shows = form ? page.getByRole('textbox', { name: 'Email' }) : page.locator('[data-slot="sidebar"]')
