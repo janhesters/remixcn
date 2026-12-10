@@ -911,25 +911,25 @@ export function checkNightlyWorkflow(workflow: string, { node }: { node: string 
   return problems
 }
 
-/** The checks each CI job runs, the same for every event (#1039): the static job's lanes and each test job's `bun run check` arguments. */
+/** The checks each CI job runs, the same for every event (#1039): the static job's and each test job's `bun run check` arguments. */
 export interface CiChecks {
   static: string
   tests: string[]
 }
 
 /**
- * Reads the static job's lanes and the test matrix's entries, as plain values.
+ * Reads the static job's `CHECK` and the test matrix's entries, as plain values.
  * A value that an expression picks, such as one per event, throws, so pull
  * requests can't drift from main again unnoticed.
  */
 export function readCiChecks(workflow: string): CiChecks {
-  let lanes = /^ {6}LANES: ([^$'"\n]+)$/m.exec(workflow)
+  let staticCheck = /^ {6}CHECK: ([^$'"\n]+)$/m.exec(workflow)
   let matrix = /^ {8}check:\n((?: {10}- [^$'"\n]+\n)+)/m.exec(workflow)
-  if (!lanes || !matrix) {
+  if (!staticCheck || !matrix) {
     throw new Error("CI's static lanes or test matrix are no longer plain lists, the same for every event")
   }
   return {
-    static: lanes[1]!.trim(),
+    static: staticCheck[1]!.trim(),
     tests: matrix[1]!
       .split('\n')
       .filter(Boolean)
