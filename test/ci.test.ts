@@ -1,11 +1,14 @@
 import { spawnSync } from 'node:child_process'
-import { readdirSync, readFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
+import { llmsFullLimit, llmsFullMargin } from '../apps/docs/app/catalog.ts'
 import { checkNightlyWorkflow, checkPagesWorkflow, checkWorkflow, readCiChecks } from '../scripts/contracts.ts'
 import { ciNode, ciProjects, laneFiles, lanes, parseShard, testFiles } from '../scripts/lanes.ts'
 import { listWorkspaceFiles } from '../scripts/workspace.ts'
@@ -245,6 +248,65 @@ describe('CI', () => {
       assert.match(stdout, /^static: \w+$/m, what)
     }
     assert.match(gate({ static: 'success', tests: undefined }).stdout, /^tests: missing$/m)
+  })
+
+  it("keeps 64 KiB free in llms-full.txt, checked on the static job's own site build once every lane passed (#1071)", () => {
+    assert.ok(readCiChecks(ci).static.split(' ').includes('site'), 'the static job runs the site lane')
+    let steps = job('static').split(/^ {6}- /m)
+    let lanesStep = steps.findIndex((step) => step.startsWith('name: Run the checks\n'))
+    let room = steps.findIndex((step) => step.startsWith('name: Keep room in llms-full.txt\n'))
+    assert.equal(room, lanesStep + 1)
+    assert.doesNotMatch(steps[room]!, /^ {8}(?:if|continue-on-error):/m)
+    let command = /^ {8}run: (.+)$/m.exec(steps[room]!)![1]!
+    assert.equal(command, 'node scripts/check-llms-full.ts dist/site')
+
+    let allowed = llmsFullLimit - llmsFullMargin
+    assert.equal(allowed, 4_128_768)
+    // A folder where the step's command finds the workspace's scripts and a site of its own, as the job's checkout does.
+    let site = (content?: string | Uint8Array) => {
+      let folder = mkdtempSync(join(tmpdir(), 'remixcn-room-'))
+      symlinkSync(join(root, 'scripts'), join(folder, 'scripts'))
+      mkdirSync(join(folder, 'dist/site'), { recursive: true })
+      if (content !== undefined) writeFileSync(join(folder, 'dist/site/llms-full.txt'), content)
+      return folder
+    }
+    let step = (content?: string | Uint8Array) => {
+      let folder = site(content)
+      try {
+        let env = { ...process.env, GITHUB_ACTIONS: 'true', GITHUB_STEP_SUMMARY: '' }
+        return spawnSync('bash', ['-e', '-c', command], { cwd: folder, env, encoding: 'utf8' })
+      } finally {
+        rmSync(folder, { recursive: true, force: true })
+      }
+    }
+    // Three-byte check marks, so the file holds fewer characters than bytes.
+    let text = (bytes: number) => '✓'.repeat(1_000_000) + 'a'.repeat(bytes - 3_000_000)
+
+    let atMargin = step(text(allowed))
+    assert.equal(atMargin.status, 0, atMargin.stderr)
+    assert.match(atMargin.stdout, /llms-full\.txt is 4128768 bytes, 65536 bytes left under its limit of 4194304 bytes/)
+
+    let oneOver = step(text(allowed + 1))
+    assert.equal(oneOver.status, 1)
+    assert.match(oneOver.stderr, /llms-full\.txt is 4128769 bytes, 65535 bytes left under its limit of 4194304 bytes/)
+    assert.match(oneOver.stderr, /may hold at most 4128768 bytes: free 1 byte,/)
+    assert.match(oneOver.stdout, /^::error title=llms-full\.txt room::llms-full\.txt is 4128769 bytes/m)
+
+    let characters = step('✓'.repeat(1_376_257))
+    assert.equal(characters.status, 1, 'counts bytes, not its 1376257 characters')
+    assert.match(characters.stderr, /is 4128771 bytes, .*: free 3 bytes,/)
+
+    let overLimit = step(text(llmsFullLimit + 1))
+    assert.equal(overLimit.status, 1)
+    assert.match(overLimit.stderr, /is 4194305 bytes, 1 byte over its limit of 4194304 bytes\. .*: free 65537 bytes,/)
+
+    let missing = step()
+    assert.equal(missing.status, 1, 'a site build that wrote no llms-full.txt fails')
+    assert.match(missing.stderr, /dist\/site\/llms-full\.txt can't be read \(ENOENT\)/)
+
+    let invalid = step(new Uint8Array([0x61, 0xff, 0x62]))
+    assert.equal(invalid.status, 1)
+    assert.match(invalid.stderr, /isn't valid UTF-8/)
   })
 
   it('checks main by hand, and nothing else', () => {

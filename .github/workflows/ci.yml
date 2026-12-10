@@ -71,6 +71,12 @@ jobs:
       - name: Run the checks
         timeout-minutes: 12
         run: bun run check $LANES --diagnostics .diagnostics
+      # The site lane above built the site into dist/site. This step runs only
+      # when every lane passed, and fails when llms-full.txt is missing or
+      # leaves less than 64 KiB under its 4 MiB limit, naming the bytes to
+      # free, so a change can't fill the room another one needs (#1071).
+      - name: Keep room in llms-full.txt
+        run: node scripts/check-llms-full.ts dist/site
 
       # Diagnostics come from fixtures with invented data. The check reads
       # every file and each entry of every trace, copies the bytes it passed
