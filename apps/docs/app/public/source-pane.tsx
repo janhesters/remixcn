@@ -44,7 +44,7 @@ export function toneNodes(tokens: ToneToken[]): RemixNode[] {
  * one row and the code's own newlines break it.
  */
 export function ToneText(handle: Handle<{ tokens: ToneToken[] }>) {
-  return () => <span>{toneNodes(handle.props.tokens)}</span>
+  return () => <span data-docs-tones="">{toneNodes(handle.props.tokens)}</span>
 }
 
 /**
