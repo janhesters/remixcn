@@ -243,7 +243,7 @@ export function ButtonExamples(handle: Handle<{ stylesheets: string[]; script: S
             </Example>
             <Example
               title="Press guard"
-              description="A disabled submit button that keeps focus. Its presses log here until you unlock it."
+              description="A disabled submit button that keeps focus. While it's locked, pressing Send logs nothing and sends nothing; only its keys log here. Unlock it, and a press logs and submits the form."
             >
               <PressGuard action="/echo" />
             </Example>
