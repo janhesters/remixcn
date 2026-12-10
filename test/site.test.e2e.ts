@@ -1355,7 +1355,20 @@ describe('the narrow layout', () => {
         let box = element.getBoundingClientRect()
         let edge = parseFloat(style.outlineOffset) + parseFloat(style.outlineWidth)
         let probe = document.elementFromPoint(box.left + box.width / 2, Math.max(box.top, 0) + 2)
+        let header = document.querySelector('[data-docs-header]')?.getBoundingClientRect()
+        // A failure names what it measured, since its retry runs alone and may land elsewhere (#1097).
+        let geometry = [
+          `ring top ${(box.top - edge).toFixed(2)}`,
+          `left ${(box.left - edge).toFixed(2)}`,
+          `right ${(box.right + edge).toFixed(2)}`,
+          `header bottom ${header ? header.bottom.toFixed(2) : 'none'}`,
+          `scroll padding ${getComputedStyle(document.documentElement).scrollPaddingTop}`,
+          `scrollY ${window.scrollY}`,
+          `window ${window.innerWidth}x${window.innerHeight}`,
+          `point under ${probe === null ? 'nothing' : element.contains(probe) ? 'the control' : probe.closest('[data-docs-header]') ? 'the header' : probe.tagName}`,
+        ].join(', ')
         return {
+          geometry,
           inContent: element.closest('[data-docs-content]') !== null,
           visible: element.matches(':focus-visible') && style.outlineStyle !== 'none' && style.outlineWidth === '2px',
           ring: read(),
@@ -1373,7 +1386,10 @@ describe('the narrow layout', () => {
         ring.inContent && ring.visible,
         `the first control in the content shows its focus ring in ${colorScheme}`,
       )
-      assert.ok(ring.inView, `the focused control and its ring's start edge show, under no header, in ${colorScheme}`)
+      assert.ok(
+        ring.inView,
+        `the focused control and its ring's start edge show, under no header, in ${colorScheme}: ${ring.geometry}`,
+      )
       let ratio = contrastRatio(toRgba(ring.ring), toRgba(ring.surface))
       assert.ok(ratio >= 3, `the ring is ${ratio.toFixed(2)}:1 against its surface in ${colorScheme}`)
     }
