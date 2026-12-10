@@ -358,7 +358,7 @@ describe('the end-to-end shards', () => {
     let seconds = e2e.shards!.seconds.webkit!
 
     assert.deepEqual(e2e.shards!.together, { webkit: [webkitSiteBuild] })
-    assert.deepEqual(webkitSiteBuild, { files: siteBuildFiles, parts: 3, setupSeconds: 86 })
+    assert.deepEqual(webkitSiteBuild, { files: siteBuildFiles, parts: 3, setupSeconds: 58 })
     assert.deepEqual(shards.flatMap((shard) => shard.filter((file) => siteBuildFiles.test(file))).sort(), site)
     assert.equal(shards.length, 4)
     let building = shards.filter((shard) => shard.some((file) => siteBuildFiles.test(file)))

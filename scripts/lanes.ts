@@ -65,13 +65,17 @@ export const siteBuildFiles = /^test\/site(-[a-z]+)*\.test\.e2e\.ts$/
 
 /**
  * WebKit's site files: in the Playwright image they take about half of
- * WebKit's file seconds, so a shard or two of them would set WebKit's slowest
- * job (#496, #543). They run in three of its four shards, each with a build
- * of its own: the 21.4-second median build the image's WebKit shards report
- * as `[site-setup]`, on each of the runner's four workers, since every worker
- * waits for it. The fourth shard runs files that need no build.
+ * WebKit's file seconds, so a shard of them alone would set WebKit's slowest
+ * job (#496, #543). They split between three of its four shards, each with a
+ * build of its own and other files beside them, and the fourth shard runs
+ * files that need no build: packed into fewer shards, they slow each other
+ * down (#1072). Each build counts as the
+ * 14.3-second median build the image's WebKit shards report as `[site-setup]`
+ * in the runs `e2e-timings.ts` names, on each of the runner's four workers,
+ * since every worker waits for it. That median also counts the builds an
+ * isolated retry of a site file makes for itself (#1077).
  */
-export const webkitSiteBuild: SharedSetup = { files: siteBuildFiles, parts: 3, setupSeconds: 86 }
+export const webkitSiteBuild: SharedSetup = { files: siteBuildFiles, parts: 3, setupSeconds: 58 }
 
 export const lanes: Lane[] = [
   { name: 'format', script: 'check:format', checks: 'Prettier formatting' },
