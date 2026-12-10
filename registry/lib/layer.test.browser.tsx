@@ -497,7 +497,7 @@ describe('composed overlays', () => {
     assert.equal(dialog.open, false)
     assert.equal(document.activeElement, openDialog)
     assert.equal(getOpenLayers(document).length, 0)
-    assert.equal(document.documentElement.style.overflowY, '')
+    assert.notEqual(getComputedStyle(document.documentElement).overflowY, 'hidden')
   })
 })
 

@@ -678,7 +678,7 @@ describe('Menubar menus closing', () => {
     assert.equal(focused(), 'Undo', 'the open menu keeps its keys')
     await wait(250)
     assert.ok(!file.matches(':popover-open') && !exportMenu.matches(':popover-open'))
-    assert.ok(!file.hasAttribute('inert'))
+    assert.ok(file.hasAttribute('inert'), 'the faded menu stays out of reach while Edit is modal')
     assert.deepEqual(openMenus(container), ['Edit'])
 
     // Escape closes the open menu, as before, with focus back on its button.
@@ -687,6 +687,9 @@ describe('Menubar menus closing', () => {
     assert.equal(focused(), 'Edit')
     await wait(250)
     assert.deepEqual(openMenus(container), [])
+    for (let menu of [file, exportMenu, edit]) {
+      assert.ok(!menu.hasAttribute('inert'), `${menu.dataset.slot} is no longer inert`)
+    }
   })
 
   it('keeps a menu opened again during its fade, with its keys', async (t) => {

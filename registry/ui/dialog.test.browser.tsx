@@ -115,7 +115,7 @@ describe('Dialog in the browser', () => {
     assert.equal(dialog.open, false)
     assert.equal(trigger.getAttribute('aria-expanded'), 'false')
     assert.equal(document.activeElement, trigger)
-    assert.equal(document.documentElement.style.overflowY, '')
+    assert.notEqual(getComputedStyle(document.documentElement).overflowY, 'hidden')
     assert.deepEqual(changes, [
       [true, 'trigger-press'],
       [false, 'escape-key'],
@@ -177,7 +177,7 @@ describe('Dialog in the browser', () => {
     assert.equal(dialog.matches(':modal'), false)
     assert.equal(document.activeElement, close, 'focus stays where it was')
     assert.equal(tab(), false, 'a dialog that is not modal leaves Tab to the browser')
-    assert.equal(document.documentElement.style.overflowY, '')
+    assert.notEqual(getComputedStyle(document.documentElement).overflowY, 'hidden')
 
     await act(() =>
       root.render(<InvoiceDialog modal onOpenChange={(_open, details) => reasons.push(details.reason)} />),
@@ -391,7 +391,7 @@ describe('Dialog in the browser', () => {
     await nextFrame()
     assert.ok(dialog.open)
     assert.equal(dialog.matches(':modal'), false)
-    assert.equal(document.documentElement.style.overflowY, '', 'the page keeps scrolling')
+    assert.notEqual(getComputedStyle(document.documentElement).overflowY, 'hidden', 'the page keeps scrolling')
     assert.equal(button('Page action').closest('[inert]'), null)
 
     await act(() => trigger.click())
@@ -548,7 +548,7 @@ describe('Dialog in the browser', () => {
     await nextFrame()
     assert.equal(dialog.open, false)
     assert.equal(getOpenLayers(document).length, 0)
-    assert.equal(document.documentElement.style.overflowY, '')
+    assert.notEqual(getComputedStyle(document.documentElement).overflowY, 'hidden')
   })
 
   it('cleans up when it unmounts while open', async (t) => {
@@ -579,7 +579,7 @@ describe('Dialog in the browser', () => {
     await nextFrame()
     assert.equal($('dialog'), null)
     assert.equal(getOpenLayers(document).length, 0)
-    assert.equal(document.documentElement.style.overflowY, '')
+    assert.notEqual(getComputedStyle(document.documentElement).overflowY, 'hidden')
   })
 
   it('follows a native close, such as a form with method="dialog", and lets a controlled owner keep it open', async (t) => {

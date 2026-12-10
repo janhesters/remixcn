@@ -686,7 +686,7 @@ function menuHold(page: Page) {
     return {
       open: menu.matches(':popover-open'),
       inert: Boolean(document.querySelector('#main-content')?.closest('[inert]')),
-      locked: document.documentElement.style.overflowY === 'hidden',
+      locked: getComputedStyle(document.documentElement).overflowY === 'hidden',
       focused: menu.contains(document.activeElement),
     }
   })
@@ -702,7 +702,7 @@ async function menuLetGo(page: Page) {
         return (
           !menu.matches(':popover-open') &&
           !document.querySelector('#main-content')?.closest('[inert]') &&
-          document.documentElement.style.overflowY !== 'hidden' &&
+          getComputedStyle(document.documentElement).overflowY !== 'hidden' &&
           !menu.contains(document.activeElement)
         )
       },

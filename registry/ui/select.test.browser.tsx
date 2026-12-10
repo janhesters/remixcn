@@ -1216,11 +1216,11 @@ describe('Select', () => {
 
     await press(trigger)
     assert.equal(getOpenLayers(document).length, 1)
-    assert.equal(document.documentElement.style.overflowY, 'hidden')
+    assert.equal(getComputedStyle(document.documentElement).overflowY, 'hidden')
     show(false)
     await settle()
     assert.equal(getOpenLayers(document).length, 0)
-    assert.equal(document.documentElement.style.overflowY, '')
+    assert.notEqual(getComputedStyle(document.documentElement).overflowY, 'hidden')
     assert.equal(document.querySelector('[inert]'), null)
   })
 
