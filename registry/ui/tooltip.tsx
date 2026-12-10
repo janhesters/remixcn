@@ -13,7 +13,7 @@ import { dismissableLayer } from '#remixcn/lib/layer.ts'
 import { PopupPortal, portalTarget } from '#remixcn/lib/portal.tsx'
 import { mergeStyles, transition } from '#remixcn/lib/styles.ts'
 import { createPopupExit, topLayer } from '#remixcn/lib/top-layer.ts'
-import type { PopupExit } from '#remixcn/lib/top-layer.ts'
+import type { PopupExit, PopupExitDecision } from '#remixcn/lib/top-layer.ts'
 
 // A tooltip describes its trigger: the trigger's aria-describedby points at
 // the content, which stays in the document while hidden, so the description
@@ -107,8 +107,8 @@ interface TooltipApi {
   content: HTMLElement | null
   /** Its closes, which the next tooltip of its group ends at once, so two never show together. */
   exit: PopupExit
-  /** Whether it closes without its exit: another tooltip of its group took its place. */
-  instant: boolean
+  /** How a close goes, decided as it starts: at once when another tooltip of its group took its place, else with its exit. */
+  closeExit: PopupExitDecision
   /** Asks for the change, and says whether it took effect: false when it's the current state or its event was canceled. */
   setOpen(open: boolean, reason: TooltipOpenChangeReason, cause?: Event): boolean
   /** Closes it on Escape or a press elsewhere, and once that took effect, keeps the hover and focus on it now from reopening it. */
@@ -176,7 +176,12 @@ const defaultGroup = createGroup()
 
 /** Whether a tooltip of the group is open, or just closed, so the next one may open at once. */
 function isWarm(group: TooltipGroup, api: TooltipApi) {
-  return (group.current !== null && group.current !== api) || performance.now() - group.closedAt < group.timeout
+  return isReplaced(group, api) || performance.now() - group.closedAt < group.timeout
+}
+
+/** Whether another tooltip of the group is open now, so this one goes without its exit, as Base UI's delay group switches. */
+function isReplaced(group: TooltipGroup, api: TooltipApi) {
+  return group.current !== null && group.current !== api
 }
 
 function isElement(node: unknown): node is RemixElement {
@@ -272,7 +277,7 @@ export function Tooltip(handle: Handle<TooltipProps, TooltipApi>) {
     trigger: null,
     content: null,
     exit: createPopupExit(),
-    instant: false,
+    closeExit: () => (isReplaced(api.group, api) ? false : api.exit),
     intent: null,
     setOpen(open, reason, cause) {
       if (handle.signal.aborted || (open && (!api.running || api.disabled))) return false
@@ -280,7 +285,6 @@ export function Tooltip(handle: Handle<TooltipProps, TooltipApi>) {
       let event = new TooltipOpenChangeEvent(open, reason, cause)
       api.content?.dispatchEvent(event)
       if (event.defaultPrevented) return false
-      api.instant = !open && reason === 'none'
       openedByPointer = open && reason === 'trigger-hover'
       if (handle.props.open === undefined) uncontrolledOpen = open
       void handle.update()
@@ -379,8 +383,6 @@ export function Tooltip(handle: Handle<TooltipProps, TooltipApi>) {
     api.hoverable = !disableHoverablePopup && trackCursorAxis !== 'both'
     api.contentId = findProps<{ id?: string }>(children, TooltipContent)?.id ?? foundId ?? `${handle.id}-content`
     api.open = api.running && !disabled && (open ?? uncontrolledOpen)
-    // Only a close its group asked for skips the exit.
-    if (api.open) api.instant = false
     let closed = renderedOpen && !api.open
     if (api.open !== renderedOpen) {
       renderedOpen = api.open
@@ -596,7 +598,7 @@ export function TooltipContent(handle: Handle<TooltipContentProps>) {
             api.trackCursorAxis === 'both' ? passThrough : undefined,
             mix,
             ref((node, signal) => api.attachContent(node, signal)),
-            topLayer({ open, exit: api.instant ? false : api.exit }),
+            topLayer({ open, exit: api.closeExit }),
             anchorPosition({
               open,
               anchor: anchor ?? (() => api.cursorAnchor ?? api.trigger),

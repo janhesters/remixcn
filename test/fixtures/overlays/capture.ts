@@ -58,6 +58,15 @@ async function popupOf(page: Page, example: string) {
   return `[id="${id}"]`
 }
 
+/** A toolbar button and the selector of the tooltip it names. */
+function toolbarTooltip(page: Page, name: string) {
+  let trigger = page.locator('[data-example="tooltip-toolbar"]').getByRole('button', { name })
+  return {
+    trigger,
+    content: async () => `[id="${await trigger.getAttribute('aria-describedby')}"]`,
+  }
+}
+
 /** Tabs from the example's heading to its first control. */
 async function tabInto(page: Page, example: string) {
   await page.locator(`[data-example="${example}"] h3`).click()
@@ -192,6 +201,51 @@ const shots: Shot[] = [
       await page.mouse.move(area.x + 20, area.y + area.height / 2)
       await page.mouse.move(area.x + area.width - 24, area.y + area.height / 2, { steps: 4 })
       await page.locator(`${await popupOf(page, 'tooltip-track-cursor')}[data-open]`).waitFor()
+    },
+  },
+  {
+    name: 'tooltip-toolbar-switch-light',
+    width: desktop,
+    colorScheme: 'light',
+    example: 'tooltip-toolbar',
+    motion: true,
+    async prepare(page) {
+      // From Archive straight to Send: Send fades in, held halfway, and Archive's tooltip is already gone.
+      let archive = toolbarTooltip(page, 'Archive')
+      let send = toolbarTooltip(page, 'Send')
+      await archive.trigger.hover()
+      await page.locator(`${await archive.content()}[data-open]`).waitFor()
+      await page.waitForTimeout(300)
+      await send.trigger.hover()
+      let content = await send.content()
+      await page.locator(`${content}[data-open]`).waitFor()
+      await page.waitForFunction(
+        ([archive, send]) => {
+          if (document.querySelector(archive)!.matches(':popover-open')) return false
+          for (let animation of document.querySelector(send)!.getAnimations()) {
+            animation.pause()
+            animation.currentTime = Number(animation.effect?.getComputedTiming().duration ?? 0) / 2
+          }
+          return true
+        },
+        [await archive.content(), content] as const,
+      )
+    },
+  },
+  {
+    name: 'tooltip-toolbar-closing-halfway-light',
+    width: desktop,
+    colorScheme: 'light',
+    example: 'tooltip-toolbar',
+    motion: true,
+    async prepare(page) {
+      // The pointer leaves the toolbar: an ordinary close, which fades out where it was.
+      let send = toolbarTooltip(page, 'Send')
+      await send.trigger.hover()
+      await page.locator(`${await send.content()}[data-open]`).waitFor()
+      await page.waitForTimeout(800)
+      await page.locator('[data-example="tooltip-toolbar"] h3').hover()
+      await holdHalfway(page)
     },
   },
   {
