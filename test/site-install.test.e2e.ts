@@ -90,7 +90,7 @@ describe('the installation controls', () => {
       /registry directory\. Once the install succeeds, it saves the mapping in components\.json/,
     )
     let ordered = await command.evaluate((element) =>
-      [...element.querySelectorAll('[data-docs-source], p a[href$="#map-registry"]')].map((node) =>
+      [...element.querySelectorAll('[data-docs-source], p:not([hidden]) a[href$="#map-registry"]')].map((node) =>
         node.matches('a') ? 'map' : node.textContent!.includes('https://') ? 'url' : 'name',
       ),
     )

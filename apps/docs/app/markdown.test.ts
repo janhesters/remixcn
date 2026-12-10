@@ -241,12 +241,11 @@ describe('the Markdown files', () => {
       assert.ok(button.startsWith('---\ntitle: "Button"\n'))
       assert.ok(button.includes(`url: "${canonicalUrl('docs/components/button/')}"`))
       assert.ok(button.includes('\n# Button\n'))
-      // The setup it needs comes first, then shadcn's command by name, the mapping it saves, the hand mapping, and the URL form.
+      // The setup it needs comes first, then shadcn's command by name, the hand mapping, and the URL form.
       let order = [
         `(${canonicalUrl('docs/installation/#shadcn')})`,
         '\n```bash\nnpx shadcn@latest add @remixcn/button\n```\n',
-        '`"@remixcn": "https://remixcn.com/r/{name}.json"`',
-        `(${canonicalUrl('docs/installation/#map-registry')})`,
+        `If shadcn's CLI doesn't know \`@remixcn\`, [map it by hand](${canonicalUrl('docs/installation/#map-registry')}), or add the items by URL:`,
         '\n```bash\nnpx shadcn@latest add https://remixcn.com/r/button.json\n```\n',
       ].map((text) => button.indexOf(text))
       assert.ok(
@@ -257,6 +256,8 @@ describe('the Markdown files', () => {
         order,
         [...order].sort((a, b) => a - b),
       )
+      // The mapping shadcn saves stays on the page, which the installation guide explains in full.
+      assert.ok(!button.includes('registry directory'))
       let select = await (await get(markdownHref('docs/components/select/'))).text()
       assert.ok(select.includes('\n```bash\nnpx shadcn@latest add @remixcn/select @remixcn/field\n```\n'))
       assert.ok(button.includes('\n| Prop | Type | Description |\n| --- | --- | --- |\n'))
