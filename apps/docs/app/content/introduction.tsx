@@ -178,6 +178,7 @@ export const page: DocsPage = {
             beside the files, whether shadcn's CLI copies them or you do. A file you copy by hand keeps its license
             header; shadcn's CLI leaves the header out. The <A to="docs/licenses/">Licenses</A> page has the full texts.
           </P>
+          <P>{'x' + ' éééé'.repeat(272)}</P>
         </Question>
       </Section>
     </>
