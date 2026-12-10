@@ -510,6 +510,22 @@ describe('the site build', () => {
     )
     assert.ok(!button.includes('relative imports that reach it'))
     assert.ok(read('docs/components/button/index.html').includes('update the relative imports that reach it'))
+    // The Command panel's setup, its closing steps and the usage's alias note read shorter in the twin too, each linking the guide's section that explains it, while the page keeps them whole (#1071).
+    for (let line of [
+      "\nOnce your app is [set up for shadcn's CLI](https://remixcn.com/docs/installation/#shadcn), add Button and everything it imports by name:\n",
+      '\nThen [link the theme](https://remixcn.com/docs/installation/#theme) and [start the browser runtime](https://remixcn.com/docs/installation/#client-entries).\n',
+      "\nIts `#remixcn/` imports need the [installation guide's aliases](https://remixcn.com/docs/installation/#shadcn), or relative paths after a [copy by hand](https://remixcn.com/docs/installation/#manual).\n",
+    ]) {
+      assert.ok(button.includes(line), line)
+    }
+    for (let text of [
+      "shadcn's settings and RemixCN's aliases",
+      'You own the copied source',
+      'The snippet imports through',
+    ]) {
+      assert.ok(!button.includes(text), text)
+      assert.ok(read('docs/components/button/index.html').includes(text), text)
+    }
     assert.ok(
       button.includes(
         '\n`app/ui/public/lib/theme.css`: copy it from [`@remixcn/theme`](https://remixcn.com/manual/theme.md).\n',
