@@ -5,7 +5,7 @@
 // its result on the page: a status line, a report it opens, a dismissed card
 // with Undo, or the field it needs filled. Nothing leaves the page.
 import { clientEntry, css, on, ref } from 'remix/component'
-import type { Handle, RemixNode } from 'remix/component'
+import type { Handle, MixValue, RemixNode } from 'remix/component'
 
 import { Icon } from '../../../../registry/lib/icons.tsx'
 import type { IconProps } from '../../../../registry/lib/icons.tsx'
@@ -28,7 +28,6 @@ import {
   ItemDescription,
   ItemFooter,
   ItemGroup,
-  ItemMedia,
   ItemTitle,
   itemVariants,
 } from '../../../../registry/ui/item.tsx'
@@ -118,6 +117,30 @@ const styles = {
   full: css({ width: '100%' }),
   notes: css({ minHeight: '6.25rem' }),
   danger: css({ color: 'var(--destructive)' }),
+  rowMedia: css({
+    display: 'flex',
+    flexShrink: 0,
+    alignItems: 'center',
+    justifyContent: 'center',
+    alignSelf: 'flex-start',
+    translate: '0 0.125rem',
+    '& svg': { width: '1rem', height: '1rem', pointerEvents: 'none' },
+  }),
+  rowText: css({
+    display: 'flex',
+    flex: '1 1 0%',
+    flexDirection: 'column',
+    gap: space(1),
+    minWidth: 'min(100%, 8rem)',
+  }),
+  rowTitle: css({ ...text('sm'), lineHeight: 1.375, fontWeight: 500, overflowWrap: 'anywhere' }),
+  rowDescription: css({
+    ...text('sm'),
+    lineHeight: 1.5,
+    color: 'var(--muted-foreground)',
+    textAlign: 'start',
+    overflowWrap: 'anywhere',
+  }),
   rowButton: css({ width: '100%', textAlign: 'start', font: 'inherit', cursor: 'pointer' }),
   onward: css({ width: '1rem', height: '1rem', flexShrink: 0, color: 'var(--muted-foreground)' }),
   clamp: css({ overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 1, WebkitBoxOrient: 'vertical' }),
@@ -132,6 +155,27 @@ const styles = {
     '& > li': { display: 'flex', justifyContent: 'space-between', gap: space(2), ...text('sm') },
     '& > li:last-child': { paddingBlockStart: space(1), borderBlockStart: '1px solid var(--border)', fontWeight: 600 },
   }),
+}
+
+/**
+ * The icon at the start of a row that is a native button. A button holds only
+ * phrasing content, so this and RowText are spans that draw what a muted
+ * Item's ItemMedia, ItemContent, ItemTitle and ItemDescription draw.
+ */
+export function RowMedia(handle: Handle<{ mix?: MixValue; children?: RemixNode }>) {
+  return () => <span mix={[styles.rowMedia, handle.props.mix]}>{handle.props.children}</span>
+}
+
+/** The title and description of a row that is a native button, on a line each. */
+export function RowText(handle: Handle<{ title: string; description: string; clamp?: boolean }>) {
+  return () => (
+    <span mix={styles.rowText}>
+      <span mix={styles.rowTitle}>{handle.props.title}</span>
+      <span mix={[styles.rowDescription, handle.props.clamp ? styles.clamp : undefined]}>
+        {handle.props.description}
+      </span>
+    </span>
+  )
 }
 
 /** The line where a card says what its last action did. */
@@ -625,15 +669,42 @@ export const NewMilestone = clientEntry(import.meta.url, function NewMilestone()
   return () => <MilestoneCard id="showcase" targetDate="Dec 2027" level={3} />
 })
 
-/** The currency and minimum of a payout, which Save Threshold confirms, and which the reader can dismiss. */
+const payoutCurrencies = {
+  usd: { name: 'USD (US Dollar)', sign: '$' },
+  eur: { name: 'EUR (Euro)', sign: '€' },
+  chf: { name: 'CHF (Swiss Franc)', sign: 'CHF ' },
+} as const
+
+type PayoutCurrency = keyof typeof payoutCurrencies
+
+const isPayoutCurrency = (value: string): value is PayoutCurrency => Object.hasOwn(payoutCurrencies, value)
+
+/** An amount in a payout currency, such as €2,500.00, or €2,500 without cents. */
+const payoutAmount = (currency: PayoutCurrency, amount: number, cents = true) =>
+  `${payoutCurrencies[currency].sign}${amount.toLocaleString('en-US', {
+    minimumFractionDigits: cents ? 2 : 0,
+    maximumFractionDigits: cents ? 2 : 0,
+  })}`
+
+/**
+ * The currency and minimum of a payout, which Save Threshold confirms, and
+ * which the reader can dismiss. The amounts, the progress bar's text and the
+ * confirmation all follow the currency the select shows, also one the browser
+ * restored on a reload.
+ */
 export const PayoutThreshold = clientEntry(import.meta.url, function PayoutThreshold(handle: Handle) {
   let dismiss = dismissible(handle, 'Payout threshold')
-  let fields: Fields = {}
+  let currency: PayoutCurrency = 'usd'
   let message = ''
 
+  let follow = (select: HTMLSelectElement | null | undefined) => {
+    if (!select || !isPayoutCurrency(select.value) || select.value === currency) return
+    currency = select.value
+    void handle.update()
+  }
+
   let save = () => {
-    let currency = fields.currency instanceof HTMLSelectElement ? fields.currency.selectedOptions[0]?.text : ''
-    message = `Saved: payouts start at $2,500.00, in ${currency}. Nothing left this page.`
+    message = `Saved: payouts start at ${payoutAmount(currency, 2500)}, in ${payoutCurrencies[currency].name}. Nothing left this page.`
     void handle.update()
   }
 
@@ -652,28 +723,36 @@ export const PayoutThreshold = clientEntry(import.meta.url, function PayoutThres
               <NativeSelect
                 id="showcase-currency"
                 defaultValue="usd"
-                mix={[styles.full, ref((node) => void (fields.currency = node.querySelector('select') ?? undefined))]}
+                mix={[
+                  styles.full,
+                  ref((node) => follow(node.querySelector('select'))),
+                  on('change', (event) => follow(event.target as HTMLSelectElement)),
+                ]}
               >
-                <NativeSelectOption value="usd">USD (US Dollar)</NativeSelectOption>
-                <NativeSelectOption value="eur">EUR (Euro)</NativeSelectOption>
-                <NativeSelectOption value="chf">CHF (Swiss Franc)</NativeSelectOption>
+                {Object.entries(payoutCurrencies).map(([value, { name }]) => (
+                  <NativeSelectOption key={value} value={value}>
+                    {name}
+                  </NativeSelectOption>
+                ))}
               </NativeSelect>
             </Field>
             <Field>
               <div mix={styles.baseline}>
                 <FieldLabel id="showcase-payout-label">Minimum Payout Amount</FieldLabel>
                 <span mix={css({ ...text('2xl'), fontWeight: 600, fontVariantNumeric: 'tabular-nums' })}>
-                  $2,500.00
+                  {payoutAmount(currency, 2500)}
                 </span>
               </div>
               <Progress
                 value={25}
                 aria-labelledby="showcase-payout-label"
-                getAriaValueText={() => '$2,500 of $10,000'}
+                getAriaValueText={() =>
+                  `${payoutAmount(currency, 2500, false)} of ${payoutAmount(currency, 10000, false)}`
+                }
               />
               <div mix={styles.spread}>
-                <FieldDescription>$50 (MIN)</FieldDescription>
-                <FieldDescription>$10,000 (MAX)</FieldDescription>
+                <FieldDescription>{payoutAmount(currency, 50, false)} (MIN)</FieldDescription>
+                <FieldDescription>{payoutAmount(currency, 10000, false)} (MAX)</FieldDescription>
               </div>
             </Field>
             <Field>
@@ -698,7 +777,7 @@ type AccessField = 'email' | 'password'
 
 const accessErrors: Record<AccessField, string> = {
   email: 'Enter an email address, such as name@example.com.',
-  password: 'Enter your current password.',
+  password: 'Enter a sample password. This demo keeps nothing.',
 }
 
 /**
@@ -744,7 +823,7 @@ export const AccountAccess = clientEntry(import.meta.url, function AccountAccess
           {(
             [
               ['email', 'Email Address', 'email', 'artist@studio.example'],
-              ['password', 'Current Password', 'password', '\u2022'.repeat(16)],
+              ['password', 'Sample Password', 'password', '\u2022'.repeat(16)],
             ] as const
           ).map(([name, label, type, placeholder]) => (
             <Field key={name} invalid={invalid[name] === true}>
@@ -778,13 +857,10 @@ export const AccountAccess = clientEntry(import.meta.url, function AccountAccess
             }),
           ]}
         >
-          <ItemMedia variant="icon" mix={styles.danger}>
+          <RowMedia mix={styles.danger}>
             <AlertIcon />
-          </ItemMedia>
-          <ItemContent>
-            <ItemTitle>Danger Zone</ItemTitle>
-            <ItemDescription mix={styles.clamp}>Archive account and remove catalog</ItemDescription>
-          </ItemContent>
+          </RowMedia>
+          <RowText title="Danger Zone" description="Archive account and remove catalog" clamp />
           <span mix={styles.onward}>
             <ChevronRightIcon />
           </span>

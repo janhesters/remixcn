@@ -49,14 +49,7 @@ import {
 } from '../../../../registry/ui/dropdown-menu.tsx'
 import { Field, FieldGroup } from '../../../../registry/ui/field.tsx'
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from '../../../../registry/ui/input-group.tsx'
-import {
-  ItemContent,
-  ItemDescription,
-  ItemGroup,
-  ItemMedia,
-  ItemTitle,
-  itemVariants,
-} from '../../../../registry/ui/item.tsx'
+import { ItemGroup, itemVariants } from '../../../../registry/ui/item.tsx'
 import { RadioGroup, RadioGroupItem } from '../../../../registry/ui/radio-group.tsx'
 import {
   Sidebar,
@@ -101,6 +94,8 @@ import {
   QrConnect,
   QuestionIcon,
   RepeatIcon,
+  RowMedia,
+  RowText,
   SavingsTargets,
   SettingsIcon,
   ShieldIcon,
@@ -474,13 +469,10 @@ export function PaymentsCard(
                       }),
                     ]}
                   >
-                    <ItemMedia variant="icon">
+                    <RowMedia>
                       <ActionIcon />
-                    </ItemMedia>
-                    <ItemContent>
-                      <ItemTitle>{action.title}</ItemTitle>
-                      <ItemDescription>{action.description}</ItemDescription>
-                    </ItemContent>
+                    </RowMedia>
+                    <RowText title={action.title} description={action.description} />
                     <span mix={styles.onward}>
                       <OnwardIcon />
                     </span>

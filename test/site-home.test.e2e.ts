@@ -9,7 +9,17 @@ import { agentPrompt, agentPromptCommands, agentPromptLinks, mapRegistryUrl } fr
 import { registryMappingLine } from '../apps/docs/app/install.ts'
 import { href, repository } from '../apps/docs/app/site.ts'
 import { findAccessibilityViolations } from './accessibility.ts'
-import { clickWithMouse, heading, home, isFocused, open, themeButton, useSiteBuild, waitForText } from './site.ts'
+import {
+  clickWithMouse,
+  heading,
+  home,
+  hydrated,
+  isFocused,
+  open,
+  themeButton,
+  useSiteBuild,
+  waitForText,
+} from './site.ts'
 import type { Page } from './site.ts'
 
 useSiteBuild()
@@ -22,6 +32,35 @@ function card(page: Page, name: string) {
 /** The line where a gallery card says what its last action did. */
 function status(cell: ReturnType<Page['locator']>) {
   return cell.locator('[data-docs-showcase-status]')
+}
+
+/**
+ * The Payout Threshold card's currency, the amounts it shows, and the text
+ * its progress bar gives assistive technology.
+ */
+async function payoutAmounts(payout: ReturnType<Page['locator']>) {
+  let amount = payout.locator('[data-slot="field"]').nth(1)
+  let limits = await amount.locator('[data-slot="field-description"]').allTextContents()
+  return {
+    currency: await payout
+      .getByLabel('Preferred Currency')
+      .evaluate((select) => (select as HTMLSelectElement).selectedOptions[0]?.text ?? ''),
+    shown: [await amount.locator('label + span').textContent(), ...limits].map((text) => text?.trim()).join(' '),
+    progress: (await payout.getByRole('progressbar').getAttribute('aria-valuetext')) ?? '',
+  }
+}
+
+/**
+ * The elements inside each button that aren't phrasing content, which HTML
+ * forbids there, such as a div or a paragraph. An svg's own parts are its own.
+ */
+function flowContentIn(buttons: Element[]) {
+  let phrasing = new Set(['span', 'svg', 'b', 'strong', 'em', 'i', 'small', 'abbr', 'code', 'kbd', 'br', 'img', 'time'])
+  return buttons.flatMap((button) =>
+    [...button.querySelectorAll('*')]
+      .filter((element) => !element.parentElement?.closest('svg') && !phrasing.has(element.localName))
+      .map((element) => `${button.textContent?.trim()}: ${element.localName}`),
+  )
 }
 
 /** Whether the page scrolls sideways, which a layout that fits the window never does. */
@@ -417,10 +456,21 @@ describe('the home page', () => {
     assert.equal(await history.getByRole('button', { name: 'Hide Full Report' }).getAttribute('aria-expanded'), 'true')
 
     let payout = card(page, 'payout-threshold')
+    assert.deepEqual(await payoutAmounts(payout), {
+      currency: 'USD (US Dollar)',
+      shown: '$2,500.00 $50 (MIN) $10,000 (MAX)',
+      progress: '$2,500 of $10,000',
+    })
     await payout.getByLabel('Preferred Currency').selectOption('eur')
+    await waitForText(payout, '€2,500.00')
+    assert.deepEqual(await payoutAmounts(payout), {
+      currency: 'EUR (Euro)',
+      shown: '€2,500.00 €50 (MIN) €10,000 (MAX)',
+      progress: '€2,500 of €10,000',
+    })
     await payout.getByLabel('Notes').fill('Pay out on the 15th.')
     await payout.getByRole('button', { name: 'Save Threshold' }).click()
-    await waitForText(status(payout), 'Saved: payouts start at $2,500.00, in EUR (Euro).')
+    await waitForText(status(payout), 'Saved: payouts start at €2,500.00, in EUR (Euro).')
 
     for (let [name, title] of [
       ['dividend-income', 'Dividend income'],
@@ -458,12 +508,15 @@ describe('the home page', () => {
 
     let access = card(page, 'account-access')
     let email = access.getByLabel('Email Address')
-    let password = access.getByLabel('Current Password')
+    let password = access.getByRole('textbox', { name: 'Sample Password', exact: true })
+    assert.equal(await access.getByLabel(/current password/i).count(), 0)
+    assert.equal(await password.inputValue(), '')
     let update = access.getByRole('button', { name: 'Update Security' })
     await update.click()
     await waitForText(access.getByRole('alert').first(), 'Enter an email address, such as name@example.com.')
     assert.ok(await isFocused(email))
     assert.equal(await password.getAttribute('aria-invalid'), 'true')
+    await waitForText(access.getByRole('alert').nth(1), 'Enter a sample password. This demo keeps nothing.')
     await page.keyboard.type('artist@studio.example')
     await password.fill('correct horse')
     await update.click()
@@ -479,6 +532,53 @@ describe('the home page', () => {
 
     assert.equal(page.url(), before)
     assert.deepEqual(departures, [])
+  })
+
+  it('keeps the amounts in the currency the select shows after a reload, which Firefox restores', async (t) => {
+    let { page } = await open(t, home, { width: 1440 })
+    let payout = card(page, 'payout-threshold')
+
+    await payout.getByLabel('Preferred Currency').selectOption('chf')
+    await waitForText(payout, 'CHF 2,500.00')
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    await hydrated(page)
+
+    let { currency, shown, progress } = await payoutAmounts(card(page, 'payout-threshold'))
+    let sign = { 'USD (US Dollar)': '$', 'CHF (Swiss Franc)': 'CHF ' }[currency]
+    assert.ok(sign, `the select shows ${currency}`)
+    assert.equal(shown, `${sign}2,500.00 ${sign}50 (MIN) ${sign}10,000 (MAX)`)
+    assert.equal(progress, `${sign}2,500 of ${sign}10,000`)
+  })
+
+  it('keeps only phrasing content inside the row buttons, which the mouse, Enter and Space still press', async (t) => {
+    let { page } = await open(t, home, { width: 1440 })
+    let payments = card(page, 'payments')
+    let access = card(page, 'account-access')
+    let rows = payments
+      .locator('[data-slot="item-group"] > [role="listitem"] > button')
+      .or(access.getByRole('button', { name: /Danger Zone/ }))
+
+    assert.equal(await rows.count(), 4)
+    assert.deepEqual(await rows.evaluateAll(flowContentIn), [])
+
+    await clickWithMouse(
+      page,
+      payments.getByRole('button', {
+        name: 'Scheduled transfers Set up a transfer to send at a later date.',
+        exact: true,
+      }),
+    )
+    await waitForText(status(payments), 'Scheduled transfers opens its own page in an app.')
+    await payments
+      .getByRole('button', { name: 'Recurring card payments Manage your repeated card transactions.', exact: true })
+      .focus()
+    await page.keyboard.press('Space')
+    await waitForText(status(payments), 'Recurring card payments opens its own page in an app.')
+
+    let danger = access.getByRole('button', { name: 'Danger Zone Archive account and remove catalog', exact: true })
+    await danger.focus()
+    await page.keyboard.press('Enter')
+    await waitForText(status(access), 'Danger Zone opens the archive settings in an app. Nothing was archived.')
   })
 
   it('opens the alert dialog and the quick actions from the keyboard, and gives focus back', async (t) => {
