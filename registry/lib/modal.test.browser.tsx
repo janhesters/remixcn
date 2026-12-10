@@ -65,6 +65,127 @@ describe('lockScroll', () => {
     assert.equal(scrollY, 200)
   })
 
+  it("holds over the app's important rules and gives them back", (t) => {
+    makeScrollable(t)
+    let app = new CSSStyleSheet()
+    // theme.css declares the layers first, so an app's own rules stay below the lock.
+    app.replaceSync(
+      '@layer base, rmx, app; @layer app { html { overflow-y: scroll !important } } html { overflow-x: auto !important }',
+    )
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, app]
+    root.style.setProperty('overflow-y', 'scroll')
+    t.after(() => {
+      root.style.removeProperty('overflow-y')
+      document.adoptedStyleSheets = document.adoptedStyleSheets.filter((sheet) => sheet !== app)
+    })
+    scrollTo(0, 200)
+    let style = root.getAttribute('style')
+
+    let unlockFirst = lockScroll()
+    let unlockSecond = lockScroll()
+    assert.equal(getComputedStyle(root).overflowY, 'hidden')
+    assert.equal(scrollY, 200)
+
+    unlockFirst()
+    unlockFirst()
+    assert.equal(getComputedStyle(root).overflowY, 'hidden')
+    unlockSecond()
+    assert.equal(root.getAttribute('style'), style)
+    assert.equal(getComputedStyle(root).overflowY, 'scroll')
+    assert.ok(document.adoptedStyleSheets.includes(app), "the app's own sheets stay")
+    assert.equal(scrollY, 200)
+  })
+
+  it("holds while an update replaces <html>'s style attribute, and keeps the new styles once released", (t) => {
+    makeScrollable(t)
+    let style = root.getAttribute('style')
+    t.after(() => (style === null ? root.removeAttribute('style') : root.setAttribute('style', style)))
+    scrollTo(0, 150)
+    let unlock = lockScroll()
+
+    // A Remix frame reload writes <html>'s attributes as the server rendered them.
+    root.setAttribute('style', 'overflow-y: auto; scroll-padding-top: 2rem')
+    assert.equal(getComputedStyle(root).overflowY, 'hidden')
+    assert.equal(getComputedStyle(root).overscrollBehaviorY, 'contain')
+
+    unlock()
+    assert.equal(getComputedStyle(root).overflowY, 'auto')
+    assert.equal(root.style.scrollPaddingTop, '2rem')
+    assert.equal(scrollY, 150)
+  })
+
+  it('holds while an update writes an important overflow on <html>, and gives back the latest one', async (t) => {
+    makeScrollable(t)
+    let style = root.getAttribute('style')
+    t.after(() => (style === null ? root.removeAttribute('style') : root.setAttribute('style', style)))
+    root.setAttribute('style', 'overflow-y: auto !important')
+    let unlock = lockScroll()
+    assert.equal(getComputedStyle(root).overflowY, 'hidden')
+
+    root.setAttribute('style', 'overflow-y: scroll !important; scroll-padding-top: 2rem')
+    await Promise.resolve()
+    assert.equal(getComputedStyle(root).overflowY, 'hidden')
+
+    unlock()
+    assert.equal(root.style.getPropertyValue('overflow-y'), 'scroll')
+    assert.equal(root.style.getPropertyPriority('overflow-y'), 'important')
+    assert.equal(root.style.scrollPaddingTop, '2rem')
+    assert.equal(getComputedStyle(root).overflowY, 'scroll')
+
+    root.setAttribute('style', 'overflow-y: scroll !important')
+    let again = lockScroll()
+    root.setAttribute('style', 'overflow-y: auto')
+    await Promise.resolve()
+    again()
+    assert.equal(root.getAttribute('style'), 'overflow-y: auto', 'a dropped important declaration stays dropped')
+  })
+
+  it("gives back an update's own important hidden overflow, and keeps the author's through other style changes", async (t) => {
+    makeScrollable(t)
+    let style = root.getAttribute('style')
+    t.after(() => (style === null ? root.removeAttribute('style') : root.setAttribute('style', style)))
+    root.setAttribute('style', 'overflow-y: scroll !important; scroll-padding-top: 1rem')
+    let unlock = lockScroll()
+
+    // The update serves the lock's own value: the page means it, so it stays once the lock ends.
+    root.setAttribute('style', 'overflow-y: hidden !important; scroll-padding-top: 2rem')
+    await Promise.resolve()
+    assert.equal(getComputedStyle(root).overflowY, 'hidden')
+    unlock()
+    assert.equal(root.style.getPropertyValue('overflow-y'), 'hidden')
+    assert.equal(root.style.getPropertyPriority('overflow-y'), 'important')
+    assert.equal(root.style.scrollPaddingTop, '2rem')
+
+    // A change of another property keeps the author's declaration under the lock.
+    root.setAttribute('style', 'overflow-y: scroll !important')
+    let again = lockScroll()
+    root.style.setProperty('scroll-padding-top', '3rem')
+    await Promise.resolve()
+    assert.equal(getComputedStyle(root).overflowY, 'hidden')
+    again()
+    assert.equal(root.style.getPropertyValue('overflow-y'), 'scroll')
+    assert.equal(root.style.getPropertyPriority('overflow-y'), 'important')
+    assert.equal(root.style.scrollPaddingTop, '3rem')
+    assert.equal(getComputedStyle(root).overflowY, 'scroll')
+  })
+
+  it('falls back to inline styles where the browser takes no constructed stylesheet', async (t) => {
+    let frame = document.createElement('iframe')
+    document.body.append(frame)
+    t.after(() => frame.remove())
+    let view = frame.contentWindow as Window & typeof globalThis
+    let framed = frame.contentDocument!
+    framed.documentElement.style.setProperty('overflow-y', 'scroll', 'important')
+    Reflect.deleteProperty(view, 'CSSStyleSheet')
+
+    let unlock = lockScroll(framed)
+    assert.equal(framed.documentElement.style.overflowY, 'hidden')
+    assert.equal(view.getComputedStyle(framed.documentElement).overflowY, 'hidden')
+    unlock()
+    assert.equal(framed.documentElement.style.getPropertyValue('overflow-y'), 'scroll')
+    assert.equal(framed.documentElement.style.getPropertyPriority('overflow-y'), 'important')
+  })
+
   it("keeps a wheel over a modal dialog's backdrop from scrolling the page around a frame, while it holds", (t) => {
     let dialog = document.createElement('dialog')
     dialog.style.cssText = 'margin: 0; inset: 0 auto 0 0; width: 10rem; height: 10rem'
@@ -271,6 +392,20 @@ describe('inertOthers with sibling modals and changing content', () => {
     assert.deepEqual(inertNames(), [])
   })
 
+  it('shields an element again when an update renders it without inert, and leaves it interactive once closed', async (t) => {
+    let { $, popup } = page(t)
+    let release = inertOthers([popup])
+
+    // A Remix frame reload renders the server's attributes again, without inert, on the elements it keeps.
+    $('[data-a]').removeAttribute('inert')
+    $('aside').removeAttribute('inert')
+    await Promise.resolve()
+    assert.deepEqual(inertNames(), ['sectiondata-a', 'p', 'aside'])
+
+    release()
+    assert.deepEqual(inertNames(), [], 'the aside the update rendered without inert stays interactive')
+  })
+
   it('makes content added while open inert, and forgets content removed while open', async (t) => {
     let { $, popup } = page(t)
     let release = inertOthers([popup])
@@ -318,12 +453,12 @@ describe('modal', () => {
 
     await act(() => app.render(<Popup open={false} />))
     assert.equal(others.inert, false)
-    assert.equal(root.style.overflowY, '')
+    assert.notEqual(getComputedStyle(root).overflowY, 'hidden')
 
     await act(() => app.render(<Popup open />))
     await act(() => app.render(<span />))
     assert.equal(others.inert, false)
-    assert.equal(root.style.overflowY, '')
+    assert.notEqual(getComputedStyle(root).overflowY, 'hidden')
   })
 
   it('keeps the rest of the popup interactive when keep names an element inside it', async (t) => {

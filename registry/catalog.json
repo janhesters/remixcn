@@ -1967,6 +1967,10 @@
       "kind": "helper",
       "batch": 4,
       "source": "https://github.com/remix-run/remix/blob/6ab529634e35cac4eff786b048800831d1c5cf99/packages/ui/src/lib/scroll-lock.ts",
+      "adaptedFrom": [
+        "https://github.com/remix-run/remix/blob/9681e82041a42e0b455ea6e3611fa39aa5efe85e/packages/ui/src/lib/scroll-lock.ts",
+        "https://github.com/remix-run/remix/blob/9681e82041a42e0b455ea6e3611fa39aa5efe85e/packages/ui/src/lib/focus-scope.ts"
+      ],
       "dependsOn": [],
       "upstreamImports": [],
       "target": "registry/lib/modal.ts"

@@ -60,10 +60,102 @@ function canScroll(element: Element, delta: number, vertical: boolean) {
   return delta > 0 ? position < range - 0.5 : position > 0.5
 }
 
+/** Whether the document takes constructed stylesheets, which no attribute a frame update replaces can remove. */
+function adoptsSheets(document: Document, view: Window & typeof globalThis) {
+  return 'adoptedStyleSheets' in document && typeof view.CSSStyleSheet?.prototype.replaceSync === 'function'
+}
+
+/**
+ * Locks the root with a constructed stylesheet: an important rule in the rmx
+ * layer beats the root's own normal inline styles and the app's rules, and no
+ * update of <html>'s attributes, such as a Remix frame reload, removes it.
+ * The root's important inline declarations get an inline guard. Removing the
+ * sheet restores every earlier style.
+ */
+function lockWithSheet(document: Document, view: Window & typeof globalThis, gutter: boolean) {
+  let sheet = new view.CSSStyleSheet()
+  sheet.replaceSync(
+    `@layer rmx { :root { overflow: hidden !important; overscroll-behavior: contain !important;${
+      gutter ? ' scrollbar-gutter: stable !important;' : ''
+    } } }`,
+  )
+  document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet]
+  let unguard = guardInlineImportant(document.documentElement, view)
+  return () => {
+    unguard()
+    document.adoptedStyleSheets = document.adoptedStyleSheets.filter((current) => current !== sheet)
+  }
+}
+
+const guardedStyles = [
+  ['overflow-x', 'hidden'],
+  ['overflow-y', 'hidden'],
+  ['overscroll-behavior-x', 'contain'],
+  ['overscroll-behavior-y', 'contain'],
+] as const
+
+/**
+ * Holds the lock over the root's own important inline declarations, which
+ * beat every stylesheet: each one, also one an update of <html>'s style
+ * attribute writes while the lock holds, gives way to an important lock of
+ * its own. The lock's declaration reads `var(--remixcn-scroll-lock, hidden)`,
+ * so a page's own `hidden !important` never passes for it. Releasing writes
+ * back the author's latest declaration with its priority, where the lock's
+ * still stands.
+ */
+function guardInlineImportant(root: HTMLElement, view: Window & typeof globalThis) {
+  let authors = new Map<string, string>()
+  let locks = new Map<string, string>()
+  let guard = () => {
+    for (let [property, value] of guardedStyles) {
+      let current = root.style.getPropertyValue(property)
+      let important = root.style.getPropertyPriority(property) === 'important'
+      if (important && locks.get(property) === current) continue
+      authors.delete(property)
+      locks.delete(property)
+      if (!important) continue
+      authors.set(property, current)
+      root.style.setProperty(property, `var(--remixcn-scroll-lock, ${value})`, 'important')
+      locks.set(property, root.style.getPropertyValue(property))
+    }
+  }
+  guard()
+  let observer = new view.MutationObserver(() => {
+    guard()
+    observer.takeRecords()
+  })
+  observer.observe(root, { attributes: true, attributeFilter: ['style'] })
+  return () => {
+    observer.disconnect()
+    guard()
+    for (let [property, author] of authors) root.style.setProperty(property, author, 'important')
+  }
+}
+
+/** Locks the root with inline styles, where the browser takes no constructed stylesheet, and restores them. */
+function lockInline(root: HTMLElement, gutter: boolean) {
+  let saved = ['overflow-x', 'overflow-y', 'scrollbar-gutter', 'overscroll-behavior-x', 'overscroll-behavior-y'].map(
+    (property) => [property, root.style.getPropertyValue(property), root.style.getPropertyPriority(property)] as const,
+  )
+  if (gutter) root.style.setProperty('scrollbar-gutter', 'stable')
+  root.style.setProperty('overflow-x', 'hidden')
+  root.style.setProperty('overflow-y', 'hidden')
+  root.style.setProperty('overscroll-behavior-x', 'contain')
+  root.style.setProperty('overscroll-behavior-y', 'contain')
+  return () => {
+    for (let [property, value, priority] of saved) {
+      if (value) root.style.setProperty(property, value, priority)
+      else root.style.removeProperty(property)
+    }
+  }
+}
+
 /**
  * Stops the document from scrolling until every returned unlock function has
- * run. In a frame, such as a gallery's preview, it also keeps scrolling from
- * passing on to the page around the frame, as it would once the locked
+ * run. The lock holds while a Remix frame update replaces <html>'s
+ * attributes, and the last unlock restores the earlier styles and scroll
+ * position. In a frame, such as a gallery's preview, it also keeps scrolling
+ * from passing on to the page around the frame, as it would once the locked
  * document can't take it: it cancels a wheel over a modal dialog's backdrop,
  * and, in a frame, a wheel inside a modal dialog that no scrolling part
  * between its target and the dialog can take the wheel's way. A wheel that
@@ -71,27 +163,16 @@ function canScroll(element: Element, delta: number, vertical: boolean) {
  * which zooms, over the backdrop too.
  */
 export function lockScroll(document: Document = globalThis.document): () => void {
-  let view = document.defaultView
+  let view = document.defaultView as (Window & typeof globalThis) | null
   if (!view) return () => {}
 
   let lock = scrollLocks.get(document)
   if (!lock) {
     let root = document.documentElement
     let { scrollX, scrollY } = view
-    let scrollbarWidth = view.innerWidth - root.clientWidth
-    let saved = ['overflow-x', 'overflow-y', 'scrollbar-gutter', 'overscroll-behavior-x', 'overscroll-behavior-y'].map(
-      (property) =>
-        [property, root.style.getPropertyValue(property), root.style.getPropertyPriority(property)] as const,
-    )
-
     // Keep the space of a classic scrollbar, so the page doesn't shift sideways.
-    if (scrollbarWidth > 0 && getComputedStyle(root).scrollbarGutter === 'auto') {
-      root.style.setProperty('scrollbar-gutter', 'stable')
-    }
-    root.style.setProperty('overflow-x', 'hidden')
-    root.style.setProperty('overflow-y', 'hidden')
-    root.style.setProperty('overscroll-behavior-x', 'contain')
-    root.style.setProperty('overscroll-behavior-y', 'contain')
+    let gutter = view.innerWidth - root.clientWidth > 0 && view.getComputedStyle(root).scrollbarGutter === 'auto'
+    let unlockRoot = adoptsSheets(document, view) ? lockWithSheet(document, view, gutter) : lockInline(root, gutter)
 
     // Firefox passes a wheel over a backdrop, or one inside a modal dialog that nothing there can scroll, on to the
     // page around the frame whatever the root's overscroll-behavior says.
@@ -102,15 +183,13 @@ export function lockScroll(document: Document = globalThis.document): () => void
     }
     document.addEventListener('wheel', onWheel, { capture: true, passive: false })
 
+    let locked = view
     lock = {
       count: 0,
       restore() {
         document.removeEventListener('wheel', onWheel, { capture: true })
-        for (let [property, value, priority] of saved) {
-          if (value) root.style.setProperty(property, value, priority)
-          else root.style.removeProperty(property)
-        }
-        view.scrollTo(scrollX, scrollY)
+        unlockRoot()
+        locked.scrollTo(scrollX, scrollY)
       },
     }
     scrollLocks.set(document, lock)
@@ -174,19 +253,34 @@ function reconcile(state: InertState, document: Document) {
     if (!wasInert) element.removeAttribute('inert')
   }
   for (let element of wanted) {
-    if (state.marked.has(element)) continue
-    let wasInert = element.hasAttribute('inert')
-    state.marked.set(element, wasInert)
-    if (!wasInert) element.setAttribute('inert', '')
+    if (state.marked.has(element)) {
+      // An update that rendered it again without inert, such as a Remix frame reload, wants it interactive once
+      // the modal closes: shield it again, and leave it interactive then.
+      if (element.hasAttribute('inert')) continue
+      state.marked.set(element, false)
+    } else {
+      state.marked.set(element, element.hasAttribute('inert'))
+    }
+    if (!element.hasAttribute('inert')) element.setAttribute('inert', '')
   }
   state.parents = parents
+  // Its own writes need no other pass.
+  state.observer.takeRecords()
+}
+
+/** Whether a change can alter what the newest scope shields: children of a decided parent, or a shielded element's inert. */
+function concerns(state: InertState, record: MutationRecord) {
+  let target = record.target as Element
+  return record.type === 'childList' ? state.parents.has(target) : state.marked.has(target)
 }
 
 /**
  * Makes everything in the document outside `keep` inert: the siblings of each
- * kept element and of its ancestors, also when content is added later. Only
- * the newest call applies, so a modal opened from another modal, even in a
- * sibling portal, stays interactive; closing it applies the one below again.
+ * kept element and of its ancestors, also when content is added later or an
+ * update, such as a Remix frame reload, renders a shielded element again
+ * without its inert attribute. Only the newest call applies, so a modal
+ * opened from another modal, even in a sibling portal, stays interactive;
+ * closing it applies the one below again.
  * Returns a function that undoes it; elements that were inert before stay inert.
  */
 export function inertOthers(keep: Iterable<Element>): () => void {
@@ -202,10 +296,15 @@ export function inertOthers(keep: Iterable<Element>): () => void {
       marked: new Map(),
       parents: new Set(),
       observer: new MutationObserver((records) => {
-        if (records.some((record) => created.parents.has(record.target as Element))) reconcile(created, document)
+        if (records.some((record) => concerns(created, record))) reconcile(created, document)
       }),
     }
-    created.observer.observe(document.body, { childList: true, subtree: true })
+    created.observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['inert'],
+    })
     inertStates.set(document, created)
     state = created
   }
