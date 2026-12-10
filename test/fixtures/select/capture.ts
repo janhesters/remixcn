@@ -2,8 +2,9 @@
 // desktop and narrow pages in both themes, a list lined up with its trigger,
 // a list opened from the keyboard, a long list that scrolls, a multiple
 // select, a select in a dialog, a required select the browser stops, forced
-// colors, right-to-left text, a list at 320px with text at 200%, and the
-// native selects a page without JavaScript shows. Run
+// colors, right-to-left text, a list at 320px with text at 200%, a choice
+// while its list fades out, and the native selects a page without JavaScript
+// shows. Run
 // `bun run capture:select-examples`.
 import { mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -27,6 +28,8 @@ interface Shot {
   example?: string
   // Capture the window as it is, such as a long list that scrolls in it.
   viewport?: boolean
+  // Motion as the system allows it, for a frame during a transition; otherwise reduced.
+  motion?: boolean
   prepare?: (page: Page) => Promise<void>
 }
 
@@ -42,6 +45,19 @@ function list(page: Page, example: string, index = 0) {
 
 async function waitOpen(page: Page, example: string) {
   await list(page, example).and(page.locator('[data-open]')).waitFor()
+}
+
+/** Holds every running transition halfway, such as a closing list's fade, once a closing popup still shows. */
+async function holdHalfway(page: Page) {
+  await page.waitForFunction(() => {
+    let animations = document.getAnimations()
+    if (!document.querySelector('[inert]:popover-open') || animations.length === 0) return false
+    for (let animation of animations) {
+      animation.pause()
+      animation.currentTime = Number(animation.effect?.getComputedTiming().duration ?? 0) / 2
+    }
+    return true
+  })
 }
 
 const desktop = 1280
@@ -165,6 +181,23 @@ const shots: Shot[] = [
       await waitOpen(page, 'Plan')
     },
   },
+  {
+    name: 'chosen-closing-halfway-light',
+    width: desktop,
+    colorScheme: 'light',
+    example: 'Sides',
+    motion: true,
+    async prepare(page) {
+      // Enter chooses Banana: the trigger shows it, and the form holds it, while the list fades out beside it.
+      await trigger(page, 'Sides', 3).focus()
+      await page.keyboard.press('ArrowDown')
+      await list(page, 'Sides', 3).and(page.locator('[data-open]')).waitFor()
+      await page.waitForTimeout(300)
+      await page.keyboard.press('ArrowDown')
+      await page.keyboard.press('Enter')
+      await holdHalfway(page)
+    },
+  },
   { name: 'without-javascript-light', width: desktop, colorScheme: 'light', javaScript: false, section: 'forms' },
 ]
 
@@ -182,7 +215,7 @@ try {
     await page.emulateMedia({
       colorScheme: shot.colorScheme,
       forcedColors: shot.forcedColors ?? 'none',
-      reducedMotion: 'reduce',
+      reducedMotion: shot.motion ? 'no-preference' : 'reduce',
     })
     await page.goto(server.baseUrl)
     if (javaScript) await page.locator('html[data-ready]').waitFor({ state: 'attached' })
