@@ -522,7 +522,17 @@ function Installation(
                   <Code>tsconfig.json</Code>. Then add {extra.length > 0 ? 'them' : 'it'} by name:
                 </P>
                 <Snippet title="Terminal" code={shadcnAddCommand(installs)} label="the shadcn install command" />
-                <P>
+                <P
+                  twin={
+                    <>
+                      If shadcn's CLI doesn't know <Code>{namespace}</Code>,{' '}
+                      <A to="docs/installation/#map-registry" document>
+                        map it by hand
+                      </A>
+                      , or add the items by URL:
+                    </>
+                  }
+                >
                   shadcn's CLI finds <Code>{namespace}</Code> in its registry directory. Once the install succeeds, it
                   saves the mapping in <Code>components.json</Code>, as <Code>{registryMappingLine}</Code> under{' '}
                   <Code>registries</Code>, so later commands read it from there. If it says it doesn't know the
@@ -573,7 +583,15 @@ function Installation(
                       : { shared: { item: file.item, href: manualHref(file.item) } })}
                   />
                 ))}
-                <P>
+                <P
+                  twin={
+                    <>
+                      Keep each file's license header and the license texts. Then{' '}
+                      <A to="docs/installation/#theme">link the theme</A> and{' '}
+                      <A to="docs/installation/#client-entries">start the browser runtime</A>.
+                    </>
+                  }
+                >
                   If you put a file somewhere else, update the relative imports that reach it. Keep each file's license
                   header, and the license texts beside the files. Then{' '}
                   <A to="docs/installation/#theme">link the theme</A> and{' '}

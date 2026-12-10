@@ -502,6 +502,14 @@ describe('the site build', () => {
     )
     assert.ok(!button.includes('marked Shared'))
     assert.ok(read('docs/components/button/index.html').includes('A file marked Shared'))
+    // The install panels' closing steps read shorter in the twin, which every component page repeats, and keep the license, theme and runtime steps.
+    assert.ok(
+      button.includes(
+        "\nKeep each file's license header and the license texts. Then [link the theme](https://remixcn.com/docs/installation/#theme) and [start the browser runtime](https://remixcn.com/docs/installation/#client-entries).\n",
+      ),
+    )
+    assert.ok(!button.includes('relative imports that reach it'))
+    assert.ok(read('docs/components/button/index.html').includes('update the relative imports that reach it'))
     assert.ok(
       button.includes(
         '\n`app/ui/public/lib/theme.css`: copy it from [`@remixcn/theme`](https://remixcn.com/manual/theme.md).\n',
