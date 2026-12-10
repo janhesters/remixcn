@@ -1,6 +1,6 @@
 // RemixCN Button: https://remixcn.com/
 // Copyright (c) 2026 Jan Hesters. MIT License.
-// Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn) and Base UI (MIT, Copyright (c) 2019 Material-UI SAS).
+// Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn), Base UI (MIT, Copyright (c) 2019 Material-UI SAS) and Remix (MIT, Copyright (c) 2025 Shopify Inc.).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { attrs, css, on } from 'remix/component'
 import type { Handle, MixValue, Props } from 'remix/component'
@@ -32,7 +32,7 @@ export interface ButtonProps extends Props<'button'>, ButtonVariantOptions {
   /**
    * Keeps a disabled button focusable while it runs in the browser, so focus
    * stays put while it waits, such as in a loading state. It then renders
-   * aria-disabled="true" instead of disabled and cancels its clicks. A Button
+   * aria-disabled="true" instead of disabled and cancels its presses. A Button
    * runs in the browser inside a client entry. Before that, and on a page
    * that only renders on the server, the button is disabled natively.
    */
@@ -215,18 +215,23 @@ export function buttonVariants({ variant = 'default', size = 'default' }: Button
   return [buttonRule(variant, size), attrs({ 'data-slot': 'button', 'data-variant': variant, 'data-size': size })]
 }
 
-// An aria-disabled button stays focusable, so the browser still activates it.
-// Cancel the click before the button's own handlers run, so it neither submits,
-// resets nor calls them.
-const cancelDisabledClick = on<HTMLButtonElement, 'click'>(
-  'click',
-  (event) => {
-    if (event.currentTarget.getAttribute('aria-disabled') !== 'true') return
-    event.preventDefault()
-    event.stopImmediatePropagation()
-  },
-  true,
-)
+// An aria-disabled button stays focusable, so the browser still presses and
+// activates it. Cancel the press and the click before the button's own
+// handlers run, so it neither submits, resets nor calls them, as Remix UI's
+// button guards its pointerdown, mousedown and click. The click a key or a
+// form's implicit submission sends ends here too, and other keys, hover and
+// focus still reach your mixins.
+function cancelWhileDisabled(event: Event & { currentTarget: HTMLButtonElement }) {
+  if (event.currentTarget.getAttribute('aria-disabled') !== 'true') return
+  event.preventDefault()
+  event.stopImmediatePropagation()
+}
+
+const cancelDisabledPress = [
+  on<HTMLButtonElement, 'pointerdown'>('pointerdown', cancelWhileDisabled, true),
+  on<HTMLButtonElement, 'mousedown'>('mousedown', cancelWhileDisabled, true),
+  on<HTMLButtonElement, 'click'>('click', cancelWhileDisabled, true),
+]
 
 /**
  * A native button with shadcn's variants and sizes. It defaults to
@@ -235,7 +240,7 @@ const cancelDisabledClick = on<HTMLButtonElement, 'click'>(
  *
  * It isn't a client entry, because your mixins can't cross from the server
  * to the browser. It runs in the browser inside your client entry, where it
- * can keep a disabled button focusable and cancel its clicks. Until then a
+ * can keep a disabled button focusable and cancel its presses. Until then a
  * disabled or aria-disabled button is disabled natively, so it never submits.
  */
 export function Button(handle: Handle<ButtonProps>) {
@@ -273,7 +278,7 @@ export function Button(handle: Handle<ButtonProps>) {
         type={type}
         disabled={(disabled || ariaDisabled) && !keepsFocus}
         aria-disabled={keepsFocus ? 'true' : props['aria-disabled']}
-        mix={[buttonVariants({ variant, size }), cancelDisabledClick, mix]}
+        mix={[buttonVariants({ variant, size }), cancelDisabledPress, mix]}
       />
     )
   }

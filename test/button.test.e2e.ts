@@ -218,6 +218,76 @@ describe('Button examples', () => {
     assert.equal(await button.evaluate((element) => element === document.activeElement), true)
   })
 
+  it("keep a real press on a focusable disabled button from the caller's mixins, and run them once it's enabled", async (t) => {
+    let { page } = await open(t)
+    let guard = example(page, 'Press guard')
+    let send = guard.getByRole('button', { name: 'Send' })
+    let press = async (button: typeof send) => {
+      let box = (await button.boundingBox())!
+      await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
+    }
+
+    await send.focus()
+    await press(send)
+
+    assert.equal(await send.getAttribute('aria-disabled'), 'true')
+    assert.equal(await send.evaluate((element) => element === document.activeElement), true)
+
+    // The enabled button's mixins log its press, after anything the disabled one's would have logged.
+    await press(guard.getByRole('button', { name: 'Unlock' }))
+    await guard.getByRole('button', { name: 'Lock' }).waitFor()
+    assert.equal(
+      await guard.locator('[data-presses]').textContent(),
+      'Unlock pointerdown, Unlock mousedown, Unlock click',
+    )
+    assert.equal(new URL(page.url()).pathname, '/')
+
+    await press(send)
+
+    assert.deepEqual(await received(page), {
+      request: 'POST /echo',
+      fields: ['reference=INV-1024', 'intent=send'],
+    })
+  })
+
+  it('keep a focusable disabled default submitter from Enter, Space and implicit submission, but leave Tab and Escape to it', async (t) => {
+    let { page } = await open(t)
+    let guard = example(page, 'Press guard')
+    let reference = guard.getByRole('textbox', { name: 'Reference' })
+    let submitters = await guard.locator('form').evaluateHandle((form) => {
+      let submitters: string[] = []
+      form.addEventListener('submit', (event) => {
+        event.preventDefault()
+        submitters.push((event as SubmitEvent).submitter?.textContent?.trim() ?? '')
+      })
+      return submitters
+    })
+    let focused = () => page.evaluate(() => document.activeElement?.textContent?.trim() ?? '')
+
+    await reference.focus()
+    await page.keyboard.press('Enter')
+    await page.keyboard.press('Tab')
+    assert.equal(await focused(), 'Send')
+    await page.keyboard.press('Enter')
+    await page.keyboard.press('Space')
+    await page.keyboard.press('Escape')
+    assert.equal(await focused(), 'Send')
+    await page.keyboard.press('Tab')
+    assert.equal(await focused(), 'Unlock')
+    assert.deepEqual(await submitters.jsonValue(), [])
+
+    await page.keyboard.press('Enter')
+    await guard.getByRole('button', { name: 'Lock' }).waitFor()
+    await reference.focus()
+    await page.keyboard.press('Enter')
+
+    assert.deepEqual(await submitters.jsonValue(), ['Send'])
+    assert.equal(
+      await guard.locator('[data-presses]').textContent(),
+      'Send Enter, Send  , Send Escape, Send Tab, Unlock Enter, Unlock click, Send click',
+    )
+  })
+
   it('navigate natively when they are links, with a click or Enter', async (t) => {
     let { page } = await open(t)
     let links = example(page, 'As links')
