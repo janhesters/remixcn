@@ -242,20 +242,26 @@ describe('the examples', () => {
     // WebKit's wheel scrolls smoothly, and a frame before it rests the outline reads 1px short of its end,
     // where the last link's ring still crosses the scrollport's edge by under a pixel
     // (https://github.com/janhesters/remixcn/issues/1083). So the last link has 5s to show whole.
+    // Its geometry is read for the failure message only.
     let last = links.last()
     let settled = Date.now() + 5_000
-    while (!(await shown(last)) && Date.now() < settled) await page.waitForTimeout(50)
-    assert.ok(
-      await shown(last),
-      `the wheel over the outline reaches its last link: ${JSON.stringify(
-        await last.evaluate((element) => {
-          let nav = element.closest('[data-docs-toc]')!
-          let { top, bottom } = element.getBoundingClientRect()
-          let edge = nav.getBoundingClientRect().bottom
-          return { scrollTop: nav.scrollTop, end: nav.scrollHeight - nav.clientHeight, top, bottom, edge }
-        }),
-      )}`,
-    )
+    let reached = await shown(last)
+    while (!reached && Date.now() < settled) {
+      await page.waitForTimeout(50)
+      reached = await shown(last)
+    }
+    if (!reached) {
+      assert.fail(
+        `the wheel over the outline reaches its last link: ${JSON.stringify(
+          await last.evaluate((element) => {
+            let nav = element.closest('[data-docs-toc]')!
+            let { top, bottom } = element.getBoundingClientRect()
+            let edge = nav.getBoundingClientRect().bottom
+            return { scrollTop: nav.scrollTop, end: nav.scrollHeight - nav.clientHeight, top, bottom, edge }
+          }),
+        )}`,
+      )
+    }
 
     let article = (await page.locator('[data-docs-content]').boundingBox())!
     let before = await page.evaluate(() => window.scrollY)
