@@ -30,7 +30,7 @@ import { Separator } from '../../../../registry/ui/separator.tsx'
 import { Tabs, TabsList, TabsTrigger, tabsChangeType } from '../../../../registry/ui/tabs.tsx'
 import { ToggleGroup, ToggleGroupItem, toggleGroupChangeType } from '../../../../registry/ui/toggle-group.tsx'
 
-import { highlightShown } from './highlight-on-open.ts'
+import { highlightShown, repaintSelection } from './highlight-on-open.ts'
 
 /** The frame's widths, as shares of the stage, as the reference's toggles resize its panel, with each toggle's name and icon. */
 export const previewWidths = {
@@ -160,7 +160,9 @@ export const BlockViewer = clientEntry(import.meta.url, function BlockViewer(han
     view = event.value
     void handle.update().then(() => {
       let section = root?.closest('[data-docs-block]')
-      if (view === 'code' && section) highlightShown(section)
+      if (view !== 'code' || !section) return
+      highlightShown(section)
+      repaintSelection(section)
     })
   })
 
@@ -406,7 +408,9 @@ export const BlockFiles = clientEntry(import.meta.url, function BlockFiles(handl
       selected = index
       void handle.update().then(() => {
         let section = root?.closest('[data-docs-block]')
-        if (section) highlightShown(section)
+        if (!section) return
+        highlightShown(section)
+        repaintSelection(section)
       })
     })
 
