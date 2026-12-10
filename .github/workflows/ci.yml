@@ -6,7 +6,8 @@
 # arguments it names, as it runs locally (#543): the static checks with the
 # first of two server test shards, the formatting check with the second
 # (#1079), the browser tests of every engine, and three end-to-end shards in
-# Chromium and four in Firefox and WebKit, fifteen jobs with CI (#1072).
+# Chromium, four in Firefox and five in WebKit, sixteen jobs with CI (#1072,
+# #1080).
 # Every event runs the same jobs, so a pull request runs the end-to-end tests
 # main runs (#1039), apart from an edit of a pull request's title or text,
 # which changes no code: it runs only the CI job, which reports the newest
@@ -141,10 +142,11 @@ jobs:
           - e2e --project firefox --shard 2/4
           - e2e --project firefox --shard 3/4
           - e2e --project firefox --shard 4/4
-          - e2e --project webkit --shard 1/4
-          - e2e --project webkit --shard 2/4
-          - e2e --project webkit --shard 3/4
-          - e2e --project webkit --shard 4/4
+          - e2e --project webkit --shard 1/5
+          - e2e --project webkit --shard 2/5
+          - e2e --project webkit --shard 3/5
+          - e2e --project webkit --shard 4/5
+          - e2e --project webkit --shard 5/5
     env:
       CHECK: ${{ matrix.check }}
     steps:

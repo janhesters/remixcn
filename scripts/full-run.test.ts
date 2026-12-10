@@ -80,10 +80,10 @@ describe('the run identity', () => {
   })
 
   it('lists the jobs every full run reports, from the workflow: the static checks, each test job, and CI last', () => {
-    assert.equal(expected.length, 15)
+    assert.equal(expected.length, 16)
     assert.equal(expected[0], 'Static checks')
     assert.equal(expected.at(-1), 'CI')
-    assert.ok(expected.includes('e2e --project webkit --shard 4/4'))
+    assert.ok(expected.includes('e2e --project webkit --shard 5/5'))
     assert.ok(expected.includes('format test --shard 2/2'), "the server tests' second shard (#1079)")
   })
 })
@@ -139,7 +139,7 @@ describe('judgeFullRun and judgeJobs', () => {
     )
     let jobsJudgment = judgeJobs(jobs({}, 2), { run: full, attempt: 2, expected })
     assert.equal(jobsJudgment.verdict, 'pass')
-    assert.match(jobsJudgment.message, /runs\/200\/attempts\/2 passed all 15 jobs, CI included\.$/)
+    assert.match(jobsJudgment.message, /runs\/200\/attempts\/2 passed all 16 jobs, CI included\.$/)
   })
 
   it('fails a missing run, and one that failed, was canceled or skipped, with the way to fresh full CI', () => {
@@ -423,7 +423,7 @@ describe('check-full-run', () => {
     assert.ok(result.stdout.includes(`tested as the merge ${s.tested} on ${s.base}.`))
     assert.ok(
       result.stdout.includes(
-        'Full run: The full CI run https://github.com/acme/widgets/actions/runs/200/attempts/2 passed all 15 jobs',
+        'Full run: The full CI run https://github.com/acme/widgets/actions/runs/200/attempts/2 passed all 16 jobs',
       ),
     )
     assert.ok(result.summary.includes('- Source run: https://github.com/acme/widgets/actions/runs/200/attempts/2'))
