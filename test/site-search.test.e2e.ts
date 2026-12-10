@@ -46,11 +46,43 @@ function stage<T>() {
 }
 
 /**
+ * Where the search stands, as the page shows it: whether the page hydrated,
+ * whether the search started, which enables its button, and the state of its
+ * article index, which its footer names once it rendered. A page that doesn't
+ * answer within two seconds reads as such.
+ */
+async function searchState(page: Page) {
+  let read = page
+    .evaluate(() => {
+      let trigger = document.querySelector<HTMLButtonElement>('[data-docs-search-trigger]')
+      let index = document.querySelector('[data-docs-search-index]')?.getAttribute('data-docs-search-index')
+      return [
+        document.documentElement.hasAttribute('data-ready') ? 'hydrated' : 'not hydrated',
+        !trigger ? 'no search button' : trigger.disabled ? 'search not started' : 'search started',
+        `index ${index ?? 'not rendered'}`,
+      ].join(', ')
+    })
+    .catch((error: Error) => `unreadable: ${error.message.split('\n')[0]}`)
+  let stop = new AbortController()
+  let late = delay(2_000, 'the page did not answer within 2s', { signal: stop.signal }).catch(() => '')
+  try {
+    return await Promise.race([read, late])
+  } finally {
+    stop.abort()
+  }
+}
+
+/** What a stage's five seconds resolve with once they pass first. */
+const missed = Symbol('missed')
+
+/**
  * Follows the page's load of the article index stage by stage, from listeners
- * attached before anything asks for it: the request, the route's answer, then
- * the response or the failure the page gets. `response()` waits for the stages
- * in order, each for five seconds after the one before it came, and fails with
- * the first stage that didn't come and the time of each stage that did.
+ * attached before anything asks for it: the shortcut, with where the search
+ * stood as it was pressed, the request, the route's answer, then the response
+ * or the failure the page gets. `response()` waits for the stages in order,
+ * each for five seconds after the one before it came, and fails with the first
+ * stage that didn't come, the time of each stage that did, and where the search
+ * stood then.
  */
 function watchIndexLoad(page: Page) {
   let start = Date.now()
@@ -79,17 +111,22 @@ function watchIndexLoad(page: Page) {
 
   async function next<T>(reached: Promise<T>, missing: string) {
     let timer: ReturnType<typeof setTimeout> | undefined
-    let late = new Promise<never>((_, reject) => {
-      timer = setTimeout(() => reject(new Error(`${missing} within 5s (seen: ${seen.join(', ') || 'nothing'})`)), 5_000)
-    })
+    let late = new Promise<typeof missed>((resolve) => (timer = setTimeout(() => resolve(missed), 5_000)))
     try {
-      return await Promise.race([reached, late])
+      let result = await Promise.race([reached, late])
+      if (result !== missed) return result as T
     } finally {
       clearTimeout(timer)
     }
+    let then = await searchState(page)
+    throw new Error(`${missing} within 5s (seen: ${seen.join(', ') || 'nothing'}; then: ${then})`)
   }
 
   return {
+    /** Records where the search stands just before the test presses its shortcut. */
+    async shortcut(keys: string) {
+      record(`${keys} (${await searchState(page)})`)
+    },
     /** Records that the route answered the request. */
     answered() {
       record('route answered')
@@ -262,6 +299,7 @@ async function checkTitleFallback(t: TestContext, holds: FallbackHolds = { short
   // is never missed, and gets its own five seconds once the one before it
   // came. So the press and the dialog's render no longer use up the
   // response's time, and a failure names the first stage that didn't come.
+  await index.shortcut('Control+k')
   await page.keyboard.press('Control+k')
   let search = await searchReady(page)
   let refused = await index.response()
