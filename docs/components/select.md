@@ -2,7 +2,7 @@
 
 A button that shows the chosen value and opens a list of items to choose from. The form value lives in a native `<select>`, which is also the control until the script runs and on a page without JavaScript.
 
-- Source: `registry/ui/select.tsx`. Needs `registry/lib/theme.css`, `styles.ts`, `aria.ts`, `icons.tsx`, `composite.ts`, `layer.ts`, `focus-scope.ts`, `modal.ts`, `anchor-position.ts` and `portal.tsx`.
+- Source: `registry/ui/select.tsx`. Needs `registry/lib/theme.css`, `styles.ts`, `aria.ts`, `icons.tsx`, `composite.ts`, `layer.ts`, `focus-scope.ts`, `modal.ts`, `anchor-position.ts`, `portal.tsx` and `top-layer.ts`.
 - Examples: `registry/examples/select-example.tsx`. Run them with `bun run select-examples`.
 - Upstream: shadcn/ui [`select.tsx`](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/select.tsx), its [examples](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/examples/select-example.tsx) and [docs](https://ui.shadcn.com/docs/components/base/select), and [Base UI Select](https://base-ui.com/react/components/select.md).
 
@@ -163,7 +163,7 @@ A line between groups, hidden from assistive technology. The scroll buttons show
 | Root `items` | Same | Maps, lists and groups of labels |
 | Root `name`, `form`, `autoComplete`, `required`, `disabled`, `readOnly` | `name`, `form`, `autocomplete`, `required`, `disabled`, `readOnly` | On the native select; read-only offers no other native option |
 | Root `open`, `defaultOpen`, `onOpenChange`, `modal`, `highlightItemOnHover` | Same | |
-| Root `actionsRef`, `onOpenChangeComplete`, `inputRef`, `id` | Not ported | No exit animation to wait for; find the native select by `[data-slot="select-native-select"]` |
+| Root `actionsRef`, `onOpenChangeComplete`, `inputRef`, `id` | Not ported | The value commits before the exit ends, so nothing waits for it; find the native select by `[data-slot="select-native-select"]` |
 | `SelectTrigger` on `Select.Trigger` and `Select.Icon` | `SelectTrigger` with a chevron | `size: 'sm' \| 'default'` as in shadcn; `render` and `nativeButton` aren't ported |
 | `SelectValue` on `Select.Value` | Same | `placeholder` and function children as in Base UI |
 | `SelectContent` on `Portal`, `Positioner`, `Popup` and `List` | `SelectContent`, a native popover with a listbox, rendered through `portal.tsx` | Once its client entry runs, Remix's `Portal` renders it into the body, or the dialog, popover or form around its trigger, or an element marked with `data-portal-container`, which stand in for `container`. Server HTML stays in place. Without `Portal`, it renders in place |
@@ -183,7 +183,7 @@ A line between groups, hidden from assistive technology. The scroll buttons show
 | Classes in `style-vega.css` | Same measures and colors | `ring-1` becomes a border, drawn in `CanvasText` in forced colors; the focus ring is the theme's outline; the dark hover tint is 40% instead of 50%, so the placeholder keeps 4.5:1; the menu translucency of shadcn's create options isn't ported |
 | `w-(--anchor-width)` and items without wrapping | At least the trigger's width, as wide as the longest item, within the viewport | Long items wrap instead of being cut off |
 | The trigger's value on one line, cut off | One line while it fits | It wraps once the trigger has no more room, so 320px with text at 200% shows all of it |
-| Fade and zoom in and out | A fade in beside the trigger | A transform would move the box the positioning measures; it closes at once, and over the trigger it shows at once, as in shadcn |
+| Fade and zoom in and out | A fade in and out beside the trigger | A transform would move the box the positioning measures. The closing list stays shown, inert, until its fade ends (`top-layer.ts`), while the choice, the trigger's label and the form value commit at once, as Remix UI #12262 does. A controlled select tells the form at the render that shows the value its owner keeps, so a declined choice fires nothing. Over the trigger it shows and hides at once, as in shadcn |
 | Docs: Basic, Align Item With Trigger, Groups, Scrollable, Disabled, Invalid, RTL | `SelectBasic`, `SelectItemAligned`, `SelectWithGroups`, `SelectLargeList`, `SelectDisabled`, `SelectInvalid`, `SelectRtl` | In the docs' order, with their data and widths (#249). The switch of Align Item With Trigger is RemixCN's Switch |
 | Examples: Sides, With Icons, Multiple, Sizes, Plan, With Button, With Field, Inline, In Dialog | `SelectSides`, `SelectWithIcons`, `SelectMultiple`, `SelectSizes`, `SelectPlan`, `SelectWithButton`, `SelectWithField`, `SelectInline`, `SelectInDialog` | From shadcn's example file, after the docs' examples. Icons drawn for RemixCN; the Plan example uses string values |
 | — | `SelectControlled`, `SelectForm` | A value you control, and a required select in a form that works without JavaScript |
@@ -198,13 +198,14 @@ Automated, in Chromium, Firefox and WebKit (`bun run test`, `test:browser`, `tes
 - The keyboard opens, moves, types, chooses, cancels and moves on as the table above says, with real key presses; Tab closes the list and moves on past the page the open list kept inert.
 - A click and a press dragged from the trigger choose, and a quick click the page handles late leaves the list open; a click outside closes and returns focus to the trigger; a label focuses the trigger without opening it.
 - The form gets one value from one control, also from several selects; required validation focuses the trigger and marks it invalid until a valid choice; a reset returns to the default.
+- A choice by keyboard or pointer gives the form its value before `input` and `change` fire, and the trigger its label while the list still fades out; choosing the chosen item again fires nothing, and a controlled owner's listeners hear only the value it renders.
 - Changing items, a value without an item, a disabled chosen item, disabled items and groups, a controlled value the owner declines, and cancelled changes behave as described.
 - The chosen item opens over the trigger with its text where the value is, and the list opens on every side beside the trigger otherwise, also mirrored in right-to-left text.
 - Unmounting releases its layer, the scroll lock and the inert page.
 - axe-core finds no WCAG 2.2 A or AA violation before hydration, after it, with a list open, and in the dark theme.
 - The value, the placeholder, the items, the group labels and the highlighted item keep 4.5:1 in both themes.
 - The focus ring, the trigger's and list's edges and the highlighted item stay visible in forced colors.
-- The list fades in only without reduced motion; the page fits 320px with text at 200%, also with a list open.
+- The list fades in and out only without reduced motion; the page fits 320px with text at 200%, also with a list open.
 
 Not checked, so not claimed:
 

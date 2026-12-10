@@ -514,6 +514,39 @@ describe('Combobox examples', () => {
     assert.deepEqual(await shownItems(page, 'Auto highlight'), ['Remix'])
   })
 
+  it('show an input method’s drafts over the committed search’s matches until it commits', async (t) => {
+    let { page } = await open(t)
+    if (page.context().browser()?.browserType().name() !== 'chromium') return
+    let field = input(page, 'Basic')
+    await field.focus()
+    let session = await page.context().newCDPSession(page)
+
+    await page.keyboard.type('e')
+    await waitItems(page, 'Basic', ['Next.js', 'SvelteKit', 'Remix'])
+    for (let draft of ['x', 'xs', 'xt']) {
+      await session.send('Input.imeSetComposition', {
+        text: draft,
+        selectionStart: draft.length,
+        selectionEnd: draft.length,
+      })
+      assert.equal(await field.inputValue(), `e${draft}`, 'the input shows the draft')
+      assert.deepEqual(
+        await shownItems(page, 'Basic'),
+        ['Next.js', 'SvelteKit', 'Remix'],
+        `e${draft} filters nothing yet`,
+      )
+    }
+    await session.send('Input.insertText', { text: 'x' })
+    await waitItems(page, 'Basic', ['Next.js'])
+    assert.equal(await field.inputValue(), 'ex')
+
+    await page.keyboard.press('ArrowDown')
+    await waitHighlighted(page, 'Basic', 'Next.js')
+    await page.keyboard.press('Enter')
+    await waitOpen(page, 'Basic', false)
+    assert.equal(await field.inputValue(), 'Next.js')
+  })
+
   it('drop the answer to an older search that arrives late', async (t) => {
     let { page } = await open(t)
     let field = input(page, 'Async results')
@@ -589,6 +622,68 @@ describe('Combobox examples', () => {
     assert.equal(await dialog.isVisible(), true)
     await page.keyboard.press('Escape')
     await dialog.waitFor({ state: 'hidden' })
+  })
+
+  it('commit a choice in a dialog by keys and by pointer while the list still fades out', async (t) => {
+    let { page, errors } = await open(t)
+    await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'no-preference' })
+    // A fade of seconds, so the choice shows while the list still fades out.
+    await page.evaluate(() => document.documentElement.style.setProperty('--duration-fast', '3s'))
+    await example(page, 'In a dialog').getByRole('button', { name: 'Open dialog' }).click()
+    let dialog = page.getByRole('dialog', { name: 'Select framework' })
+    await dialog.waitFor()
+    let field = dialog.getByRole('combobox', { name: 'Framework' })
+    await page.evaluate(() => {
+      let changes: Array<[string, string, boolean]> = []
+      Object.assign(window, { changes })
+      document.addEventListener('change', (event) => {
+        let native = event.target as HTMLSelectElement
+        let dialog = native.closest('dialog')
+        if (!dialog) return
+        let input = dialog.querySelector<HTMLInputElement>('input[role="combobox"]')!
+        let popup = dialog.querySelector('[data-slot="combobox-content"]')!
+        changes.push([native.value, input.value, popup.matches(':popover-open')])
+      })
+    })
+    let changes = () => page.evaluate(() => (window as unknown as { changes: unknown[] }).changes)
+    let popup = 'dialog[open] [data-slot="combobox-content"]'
+    let shown = () =>
+      page.waitForFunction(
+        (popup) => {
+          let element = document.querySelector(popup)
+          return element?.matches(':popover-open:not([data-closed])') && getComputedStyle(element).opacity === '1'
+        },
+        popup,
+        { timeout: 10_000 },
+      )
+    let closing = () =>
+      page.evaluate((popup) => document.querySelector(popup)?.matches(':popover-open[data-closed][inert]'), popup)
+
+    await field.click()
+    await shown()
+    await page.keyboard.press('ArrowDown')
+    await page.keyboard.press('ArrowDown')
+    await page.keyboard.press('Enter')
+    await page.waitForFunction(() => (window as unknown as { changes: unknown[] }).changes.length === 1)
+    assert.deepEqual(await changes(), [['SvelteKit', 'SvelteKit', true]], 'the change listener reads the new value')
+    assert.equal(await closing(), true, 'the list still fades out')
+    assert.equal(await field.inputValue(), 'SvelteKit')
+
+    // Opening during the fade keeps the list, and a press chooses while the next fade runs.
+    await field.click()
+    await shown()
+    await dialog.getByRole('option', { name: 'Remix' }).click()
+    await page.waitForFunction(() => (window as unknown as { changes: unknown[] }).changes.length === 2)
+    assert.deepEqual((await changes())[1], ['Remix', 'Remix', true])
+    assert.equal(await closing(), true)
+    assert.equal(await field.inputValue(), 'Remix')
+
+    await page.waitForFunction((popup) => !document.querySelector(popup)?.matches(':popover-open'), popup, {
+      timeout: 10_000,
+    })
+    assert.equal(await dialog.isVisible(), true, 'the dialog stays open')
+    assert.ok(await isFocused(field))
+    assert.deepEqual(errors, [])
   })
 
   it('leave the combobox the page renders outside any client entry a native select', async (t) => {

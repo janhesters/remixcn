@@ -86,6 +86,24 @@ function isOpen(content: HTMLElement) {
   return content.matches(':popover-open')
 }
 
+/** Makes the popups' fades last seconds, so a test sees a closing popup still on the page. */
+function slowExit(t: TestContext) {
+  let root = document.documentElement
+  root.style.setProperty('--duration-fast', '3s')
+  t.after(() => root.style.removeProperty('--duration-fast'))
+}
+
+/** Whether the popup closed but still shows, fading out. */
+function isClosing(content: HTMLElement) {
+  return content.matches(':popover-open') && content.hasAttribute('data-closed')
+}
+
+/** Ends a popup's fade, in or out, at once. A close during the fade in would only reverse it. */
+async function finishFade(content: HTMLElement) {
+  for (let animation of content.getAnimations()) animation.finish()
+  await settle()
+}
+
 /** The highlighted item's text, after checking the trigger points at it and it shows. */
 function highlighted(trigger: HTMLElement) {
   let id = trigger.getAttribute('aria-activedescendant')
@@ -221,6 +239,54 @@ describe('Select', () => {
     assert.equal(native.value, 'pineapple')
     assert.deepEqual(changes, [['pineapple', 'item-press']])
     assert.deepEqual(events, ['input pineapple', 'change pineapple'])
+    assert.equal(document.activeElement, trigger)
+  })
+
+  it('commits a choice by pointer and by keyboard at once, while the list still fades out', async (t) => {
+    slowExit(t)
+    let changes: unknown[] = []
+    let { container } = mount(
+      t,
+      <form>
+        <Fruit defaultValue="banana" onValueChange={(value) => void changes.push(value)} />
+      </form>,
+    )
+    await settle()
+    let { trigger, content } = parts(container)
+    let form = container.querySelector('form')!
+    let seen: Array<[FormDataEntryValue[], boolean]> = []
+    form.addEventListener('change', () => seen.push([formValues(form), isOpen(content)]))
+
+    await press(trigger)
+    await finishFade(content)
+    item(container, 'Pineapple').click()
+    await settle()
+    assert.deepEqual(seen, [[['pineapple'], true]], 'the change listener reads the new value while the list shows')
+    assert.ok(isClosing(content), 'the list is still fading out')
+    assert.equal(valueText(trigger), 'Pineapple')
+    assert.deepEqual(formValues(form), ['pineapple'])
+
+    // Opening again during the fade keeps the list, and choosing the chosen item again changes nothing.
+    await press(trigger)
+    assert.ok(isOpen(content) && !isClosing(content))
+    item(container, 'Pineapple').click()
+    await settle()
+    assert.equal(seen.length, 1)
+    assert.deepEqual(changes, ['pineapple'])
+
+    await press(trigger)
+    await finishFade(content)
+    await key(trigger, 'ArrowUp')
+    assert.equal(highlighted(trigger), 'Blueberry')
+    await key(trigger, 'Enter')
+    assert.deepEqual(seen.at(-1), [['blueberry'], true])
+    assert.ok(isClosing(content))
+    assert.equal(valueText(trigger), 'Blueberry')
+    assert.deepEqual(changes, ['pineapple', 'blueberry'])
+
+    await finishFade(content)
+    assert.equal(isOpen(content), false, 'the list hides once its fade ends')
+    assert.equal(content.hasAttribute('inert'), false)
     assert.equal(document.activeElement, trigger)
   })
 
@@ -427,8 +493,9 @@ describe('Select', () => {
     assert.deepEqual(formValues(form, 'theme'), [''])
   })
 
-  it('asks a controlled owner, and shows only the value it renders', async (t) => {
+  it('asks a controlled owner, and shows only the value it renders, also to the form’s listeners', async (t) => {
     let calls: Array<[unknown, SelectValueChangeDetails['reason']]> = []
+    let heard: string[] = []
     let accept = false
     function Controlled(handle: Handle) {
       let value = 'apple'
@@ -449,12 +516,17 @@ describe('Select', () => {
     let { container } = mount(t, <Controlled />)
     await settle()
     let { trigger, native } = parts(container)
+    let form = container.querySelector('form')!
+    for (let type of ['input', 'change']) {
+      form.addEventListener(type, () => heard.push(`${type} ${formValues(form).join()} ${valueText(trigger)}`))
+    }
 
     await press(trigger)
     item(container, 'Banana').click()
     await settle()
     assert.equal(valueText(trigger), 'Apple', 'the owner declined')
     assert.equal(native.value, 'apple')
+    assert.deepEqual(heard, [], 'the form never heard of the declined choice')
 
     accept = true
     await press(trigger)
@@ -462,6 +534,7 @@ describe('Select', () => {
     await settle()
     assert.equal(valueText(trigger), 'Blueberry')
     assert.equal(native.value, 'blueberry')
+    assert.deepEqual(heard, ['input blueberry Blueberry', 'change blueberry Blueberry'])
     assert.deepEqual(calls, [
       ['banana', 'item-press'],
       ['blueberry', 'item-press'],

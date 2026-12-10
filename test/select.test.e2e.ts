@@ -294,6 +294,67 @@ describe('Select examples', () => {
     assert.equal(await value(page, 'Groups'), 'Carrot')
   })
 
+  it('commit a choice by keys and by pointer at once, while the list beside the trigger still fades out', async (t) => {
+    let { page, errors } = await open(t)
+    await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'no-preference' })
+    // A fade of seconds, so the choice shows while the list still fades out.
+    await page.evaluate(() => document.documentElement.style.setProperty('--duration-fast', '3s'))
+    let button = trigger(page, 'Sides', 3)
+    let popup = await contentSelector(page, 'Sides', 3)
+    await example(page, 'Sides')
+      .locator('select')
+      .nth(3)
+      .evaluate((native: HTMLSelectElement, popup) => {
+        let changes: Array<[string, boolean]> = []
+        Object.assign(window, { changes })
+        native.addEventListener('change', () =>
+          changes.push([native.value, document.querySelector(popup)!.matches(':popover-open')]),
+        )
+      }, popup)
+    let changes = () => page.evaluate(() => (window as unknown as { changes: Array<[string, boolean]> }).changes)
+    let shown = () =>
+      page.waitForFunction(
+        (popup) => {
+          let element = document.querySelector(popup)
+          return element?.matches(':popover-open:not([data-closed])') && getComputedStyle(element).opacity === '1'
+        },
+        popup,
+        { timeout: 10_000 },
+      )
+    let closing = () =>
+      page.evaluate((popup) => document.querySelector(popup)?.matches(':popover-open[data-closed][inert]'), popup)
+
+    await button.click()
+    await shown()
+    await page.keyboard.press('ArrowDown')
+    let handle = await button.elementHandle()
+    await page.waitForFunction(
+      (button) => document.getElementById(button!.getAttribute('aria-activedescendant') ?? '')?.textContent === 'Apple',
+      handle,
+      { timeout: 5000 },
+    )
+    await page.keyboard.press('Enter')
+    await page.waitForFunction(() => (window as unknown as { changes: unknown[] }).changes.length === 1)
+    assert.deepEqual(await changes(), [['apple', true]], 'the change listener reads the new value while the list shows')
+    assert.equal(await closing(), true, 'the list still fades out')
+    assert.equal(await value(page, 'Sides', 3), 'Apple', 'the trigger shows the choice during the fade')
+
+    // Opening during the fade keeps the list, and a click chooses while the next fade runs.
+    await button.click()
+    await shown()
+    await page.locator(popup).getByRole('option', { name: 'Banana' }).click()
+    await page.waitForFunction(() => (window as unknown as { changes: unknown[] }).changes.length === 2)
+    assert.deepEqual((await changes())[1], ['banana', true])
+    assert.equal(await closing(), true)
+    assert.equal(await value(page, 'Sides', 3), 'Banana')
+
+    await page.waitForFunction((popup) => !document.querySelector(popup)?.matches(':popover-open'), popup, {
+      timeout: 10_000,
+    })
+    assert.ok(await button.evaluate((element) => element === document.activeElement))
+    assert.deepEqual(errors, [])
+  })
+
   it('line the chosen item up with the trigger, and place the list on every side', async (t) => {
     let { page } = await open(t)
     await page.setViewportSize({ width: 1280, height: 900 })

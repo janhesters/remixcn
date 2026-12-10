@@ -1,6 +1,6 @@
 // RemixCN Select: https://remixcn.com/
 // Copyright (c) 2026 Jan Hesters. MIT License.
-// Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn) and Base UI (MIT, Copyright (c) 2019 Material-UI SAS).
+// Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn), Base UI (MIT, Copyright (c) 2019 Material-UI SAS) and Remix (MIT, Copyright (c) 2025 Shopify Inc.).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { createMixin, css, Fragment, on, ref } from 'remix/component'
 import type { Handle, Props, RemixElement, RemixNode } from 'remix/component'
@@ -20,6 +20,7 @@ import { CheckIcon, ChevronDownIcon } from '#remixcn/lib/icons.tsx'
 import { dismissableLayer } from '#remixcn/lib/layer.ts'
 import { modal as modalMixin } from '#remixcn/lib/modal.ts'
 import { PopupPortal, portalTarget } from '#remixcn/lib/portal.tsx'
+import { topLayer } from '#remixcn/lib/top-layer.ts'
 import { buttonGroupItem, fieldItem, invalidState, keptRadius, mergeStyles, transition } from '#remixcn/lib/styles.ts'
 
 // A select: a button that shows the chosen value and opens a list of items,
@@ -39,7 +40,9 @@ import { buttonGroupItem, fieldItem, invalidState, keptRadius, mergeStyles, tran
 // (composite.ts). The list is a native popover in the top layer, placed with
 // the chosen item over the trigger, or beside it (anchor-position.ts).
 // Escape and a press outside close it (layer.ts), and a modal select keeps
-// the rest of the page still while it's open (modal.ts).
+// the rest of the page still while it's open (modal.ts). A choice commits
+// the form value and its change at once, and the list fades out after it
+// (top-layer.ts), as Remix UI's does.
 //
 // Once it runs, in Remix 3.4.0 and later, the list moves into a portal at the
 // end of the page, as Base UI's does, or of the dialog, popover or form
@@ -402,6 +405,7 @@ export function Select<Value extends string = string>(handle: Handle<SelectProps
   let form: HTMLFormElement | null = null
   let formController: AbortController | null = null
   let dispatching = false
+  let unannounced: string[] | null = null
   handle.signal.addEventListener('abort', () => {
     typeahead.reset()
     formController?.abort()
@@ -530,21 +534,43 @@ export function Select<Value extends string = string>(handle: Handle<SelectProps
       void handle.update()
       return false
     }
-    if (!isControlled()) uncontrolledValues = next
-    if (dispatch && native) {
-      // As a native select: the form already holds the new value when input and change fire.
-      writeNative(next)
-      dispatching = true
-      try {
-        native.dispatchEvent(new Event('input', { bubbles: true }))
-        native.dispatchEvent(new Event('change', { bubbles: true }))
-      } finally {
-        dispatching = false
+    if (dispatch && native && isControlled()) {
+      // The owner may keep another value, so the form hears of the choice at the render that shows it.
+      unannounced ??= readNative()
+    } else {
+      if (!isControlled()) uncontrolledValues = next
+      if (dispatch && native) {
+        // As a native select: the form already holds the new value when input and change fire.
+        writeNative(next)
+        announceChange()
       }
     }
     if (invalid && native?.checkValidity()) invalid = false
     void handle.update()
     return true
+  }
+
+  function announceChange() {
+    if (!native) return
+    dispatching = true
+    try {
+      native.dispatchEvent(new Event('input', { bubbles: true }))
+      native.dispatchEvent(new Event('change', { bubbles: true }))
+    } finally {
+      dispatching = false
+    }
+  }
+
+  /** Tells the form about a controlled choice once the owner rendered the value it keeps, if that changed it. */
+  function announce() {
+    let before = unannounced
+    unannounced = null
+    if (!native || !before || sameValues(before, readNative())) return
+    announceChange()
+    if (invalid && native.checkValidity()) {
+      invalid = false
+      void handle.update()
+    }
   }
 
   function firstEnabled(from: ItemRecord[]) {
@@ -869,6 +895,7 @@ export function Select<Value extends string = string>(handle: Handle<SelectProps
         if (version !== renderedVersion) return void handle.update()
         syncNative()
         syncForm()
+        announce()
       })
     }
 
@@ -1207,19 +1234,6 @@ export function SelectValue(handle: Handle<SelectValueProps>) {
   }
 }
 
-// Shows the host in the top layer while open. The browser hides a closed popover.
-const topLayer = createMixin<HTMLElement, [open: boolean]>(
-  (handle) => (open) => {
-    handle.queueTask((node) => {
-      if (!node.isConnected || node.matches(':popover-open') === open) return
-      if (open) node.showPopover()
-      else node.hidePopover()
-    })
-    return handle.element
-  },
-  { ssr: false },
-)
-
 // Runs a task after the mixins before it, such as once the popover shows and is placed.
 const afterMixins = createMixin<HTMLElement, [task: () => void]>(
   (handle) => (task) => {
@@ -1500,6 +1514,8 @@ const contentRule = css(
       '&:popover-open': { display: 'flex', flexDirection: 'column' },
       // Fades in beside the trigger. Lined up with the trigger, it shows at once, as in shadcn.
       '@starting-style': { opacity: 0 },
+      // Fades out from its closed marker, and stays shown until it has (top-layer.ts).
+      '&[data-closed]': { opacity: 0 },
       '&[data-align-trigger="true"]': { transitionProperty: 'none' },
     },
     transition('opacity'),
@@ -1612,7 +1628,7 @@ export function SelectContent(handle: Handle<SelectContentProps, ContentApi>) {
           mix={[
             contentRule,
             mix,
-            topLayer(open),
+            topLayer({ open }),
             itemAligned({
               open: open && api.placement === 'item',
               trigger: () => api.trigger,

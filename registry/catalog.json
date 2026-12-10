@@ -558,6 +558,10 @@
       "docs": "https://ui.shadcn.com/docs/components/base/combobox",
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/examples/combobox-example.tsx",
       "behavior": "https://base-ui.com/react/components/combobox.md",
+      "adaptedFrom": [
+        "https://github.com/remix-run/remix/blob/9681e82041a42e0b455ea6e3611fa39aa5efe85e/packages/ui/src/combobox.tsx",
+        "https://github.com/remix-run/remix/blob/9681e82041a42e0b455ea6e3611fa39aa5efe85e/packages/ui/src/listbox.ts"
+      ],
       "dependsOn": [
         "theme",
         "styles",
@@ -570,7 +574,8 @@
         "anchor-position",
         "button",
         "input-group",
-        "portal"
+        "portal",
+        "top-layer"
       ],
       "upstreamImports": [
         "@base-ui/react",
@@ -1310,6 +1315,10 @@
       "docs": "https://ui.shadcn.com/docs/components/base/select",
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/examples/select-example.tsx",
       "behavior": "https://base-ui.com/react/components/select.md",
+      "adaptedFrom": [
+        "https://github.com/remix-run/remix/blob/9681e82041a42e0b455ea6e3611fa39aa5efe85e/packages/ui/src/select.tsx",
+        "https://github.com/remix-run/remix/blob/9681e82041a42e0b455ea6e3611fa39aa5efe85e/packages/ui/src/listbox.ts"
+      ],
       "dependsOn": [
         "theme",
         "styles",
@@ -1320,7 +1329,8 @@
         "focus-scope",
         "modal",
         "anchor-position",
-        "portal"
+        "portal",
+        "top-layer"
       ],
       "upstreamImports": [
         "@base-ui/react",
@@ -1920,7 +1930,8 @@
       "batch": 4,
       "source": "https://github.com/mui/base-ui/blob/06cf9a0064231a1393cd43d86439bbc52255fa5a/packages/react/src/utils/popups/interactions/useDismiss.ts",
       "adaptedFrom": [
-        "https://github.com/remix-run/remix/blob/9681e82041a42e0b455ea6e3611fa39aa5efe85e/packages/ui/src/lib/dismissable-layer.ts"
+        "https://github.com/remix-run/remix/blob/9681e82041a42e0b455ea6e3611fa39aa5efe85e/packages/ui/src/lib/dismissable-layer.ts",
+        "https://github.com/remix-run/remix/blob/9681e82041a42e0b455ea6e3611fa39aa5efe85e/packages/ui/src/combobox.tsx"
       ],
       "dependsOn": [],
       "upstreamImports": [
