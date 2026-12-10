@@ -789,26 +789,42 @@ describe('the Blocks gallery', () => {
 
       // The reader scrolls on to Sidebar 10 by wheel, which ends the link's hold on Sidebar 09's place, so
       // its frame runs the work it left for an animation frame, such as its popover's initial focus.
+      // The place the wheel leaves is read once its whole scroll landed: WebKit animates it over several
+      // frames, and on a busy runner held one place for two samples mid-scroll, then moved on another 579px
+      // (https://github.com/janhesters/remixcn/issues/1083). Its scrollend can also come before the scroll
+      // is over, so each wait reads the place, as message-scroller.test.e2e.ts does. Firefox scrolls one
+      // wheel at most about a window's height, so the reader turns it in steps of 400px, each landing
+      // where its distance puts it. A frame that moves the gallery meanwhile keeps a step from landing
+      // there, which fails the wait.
       let frame = block(page, 'sidebar-10').locator('iframe')
-      let distance = await frame.evaluate((element) => element.getBoundingClientRect().top - 100)
-      await page.mouse.move(5, 5)
-      await page.mouse.wheel(0, distance)
-      await explained(
-        page.waitForFunction(
-          () => {
-            let last = window as unknown as { lastScrollY?: number }
-            let rect = document.querySelector('[data-docs-block="sidebar-10"] iframe')!.getBoundingClientRect()
-            let still = last.lastScrollY === window.scrollY
-            last.lastScrollY = window.scrollY
-            return still && rect.top < window.innerHeight && rect.bottom > 0
-          },
-          undefined,
-          { polling: 100, timeout: 10_000 },
+      let target = await frame.evaluate((element) =>
+        Math.min(
+          window.scrollY + Math.round(element.getBoundingClientRect().top - 100),
+          document.documentElement.scrollHeight - window.innerHeight,
         ),
-        "The wheel brings Sidebar 10's frame into the window within 10s",
-        page,
-        watched,
       )
+      await page.mouse.move(5, 5)
+      for (let from = await place(); Math.abs(target - from) > 2; from = await place()) {
+        let to = from + Math.max(-400, Math.min(400, target - from))
+        await page.mouse.wheel(0, to - from)
+        await explained(
+          page.waitForFunction(
+            ({ to, last }) => {
+              let rect = document.querySelector('[data-docs-block="sidebar-10"] iframe')!.getBoundingClientRect()
+              let sample = window as unknown as { lastScrollY?: number }
+              let still = sample.lastScrollY === window.scrollY
+              sample.lastScrollY = window.scrollY
+              let shows = rect.top < window.innerHeight && rect.bottom > 0
+              return still && Math.abs(window.scrollY - to) <= 2 && (!last || shows)
+            },
+            { to, last: Math.abs(target - to) <= 2 },
+            { polling: 100, timeout: 10_000 },
+          ),
+          `The wheel lands each step within 10s and brings Sidebar 10's frame into the window: from ${from}px to ${to}px of ${target}px`,
+          page,
+          watched,
+        )
+      }
       let shown = Date.now()
       let landed = await place()
       await explained(
