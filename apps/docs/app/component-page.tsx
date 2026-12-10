@@ -500,6 +500,10 @@ function Installation(
   return () => {
     let { reference, installs, sources } = handle.props
     let extra = installs.slice(1)
+    let alsoUsed =
+      extra.length > 0
+        ? `, and ${extra.map((name) => componentReference(name).title).join(' and ')}, which the usage below uses too,`
+        : ''
     return (
       <InstallMethods
         id="installation-method"
@@ -511,15 +515,19 @@ function Installation(
             panel: 'installation-command',
             content: (
               <>
-                <P>
-                  Add {reference.title} and everything it imports
-                  {extra.length > 0
-                    ? `, and ${extra.map((name) => componentReference(name).title).join(' and ')}, which the usage below uses too,`
-                    : ''}{' '}
-                  with shadcn's CLI. Set up your Remix app's root once, as the{' '}
-                  <A to="docs/installation/#shadcn">installation guide</A> shows: <Code>components.json</Code> with
-                  shadcn's settings and RemixCN's aliases, the import aliases in <Code>package.json</Code> and{' '}
-                  <Code>tsconfig.json</Code>. Then add {extra.length > 0 ? 'them' : 'it'} by name:
+                <P
+                  twin={
+                    <>
+                      Once your app is <A to="docs/installation/#shadcn">set up for shadcn's CLI</A>, add{' '}
+                      {reference.title} and everything it imports{alsoUsed} by name:
+                    </>
+                  }
+                >
+                  Add {reference.title} and everything it imports{alsoUsed} with shadcn's CLI. Set up your Remix app's
+                  root once, as the <A to="docs/installation/#shadcn">installation guide</A> shows:{' '}
+                  <Code>components.json</Code> with shadcn's settings and RemixCN's aliases, the import aliases in{' '}
+                  <Code>package.json</Code> and <Code>tsconfig.json</Code>. Then add {extra.length > 0 ? 'them' : 'it'}{' '}
+                  by name:
                 </P>
                 <Snippet title="Terminal" code={shadcnAddCommand(installs)} label="the shadcn install command" />
                 <P
@@ -547,7 +555,14 @@ function Installation(
                   code={shadcnUrlCommand(installs)}
                   label="the shadcn install command with URLs"
                 />
-                <P>
+                <P
+                  twin={
+                    <>
+                      Then <A to="docs/installation/#theme">link the theme</A> and{' '}
+                      <A to="docs/installation/#client-entries">start the browser runtime</A>.
+                    </>
+                  }
+                >
                   Then <A to="docs/installation/#theme">link the theme</A> and{' '}
                   <A to="docs/installation/#client-entries">start the browser runtime</A>, as the guide goes on to show.
                   You own the copied source from then on.
@@ -930,7 +945,15 @@ export function componentPage(content: ComponentPageContent): DocsPage {
           <Snippet title="Usage" code={content.usage} label="the usage example" />
           {content.usageNotes?.()}
           {aliasImports(content.usage).length > 0 ? (
-            <P>
+            <P
+              twin={
+                <>
+                  Its <Code>#remixcn/</Code> imports need the{' '}
+                  <A to="docs/installation/#shadcn">installation guide's aliases</A>, or relative paths after a{' '}
+                  <A to="docs/installation/#manual">copy by hand</A>.
+                </>
+              }
+            >
               The snippet imports through the <Code>#remixcn/</Code> aliases, which shadcn's CLI keeps with the{' '}
               <A to="docs/installation/#shadcn">installation guide's setup</A>. After a copy by hand, import by relative
               paths, as <A to="docs/installation/#manual">Manual</A> explains.
