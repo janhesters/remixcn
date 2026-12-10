@@ -40,10 +40,14 @@ const fixtures = {
   combobox: { name: 'combobox', create: createComboboxExamples },
 } satisfies Record<string, Fixture>
 
-type Role = 'button' | 'link' | 'combobox' | 'dialog' | 'alertdialog' | 'menu' | 'menuitem' | 'listbox' | 'tooltip'
+type Role =
+  'button' | 'link' | 'textbox' | 'combobox' | 'dialog' | 'alertdialog' | 'menu' | 'menuitem' | 'listbox' | 'tooltip'
 
 /** An element found by its role and accessible name, or by a selector where it has no role. */
 type Target = { role: Role; name: string } | { selector: string }
+
+/** A stop of the Tab order, found in the open popup or in the page around it. */
+type Stop = Target & { in: 'popup' | 'page' }
 
 interface Overlay {
   /** The family and the variant, as the tests name it. */
@@ -75,11 +79,12 @@ interface Overlay {
    */
   trap: boolean
   /**
-   * Whether Tab moves between the popup and the page as if the popup sat at its trigger, where it renders through a
-   * portal at the end of the body: from a trigger that kept focus, Tab enters the popup at its first stop, and from the
-   * popup, Tab reaches the page's next stop after the trigger.
+   * Where the first Tab from the open popup lands, where Tab moves between the popup and the page as if the popup sat
+   * at its trigger, though it renders through a portal at the end of the body: from a trigger that kept focus, Tab
+   * enters the popup at its first stop, and from the popup, Tab reaches the page's next stop after the trigger. Null
+   * where Tab doesn't move across.
    */
-  tabAcross: boolean
+  tabAcross: Stop | null
 }
 
 /** A popup that opens another of its family from inside it, for the topmost Escape. */
@@ -104,7 +109,7 @@ const dialog: Overlay = {
   outsidePress: 'closes',
   modal: true,
   trap: true,
-  tabAcross: false,
+  tabAcross: null,
 }
 
 const popover: Overlay = {
@@ -119,7 +124,7 @@ const popover: Overlay = {
   outsidePress: 'closes',
   modal: false,
   trap: false,
-  tabAcross: true,
+  tabAcross: { in: 'popup', role: 'textbox', name: 'Height' },
 }
 
 const drawer: Overlay = {
@@ -134,7 +139,7 @@ const drawer: Overlay = {
   outsidePress: 'closes',
   modal: true,
   trap: true,
-  tabAcross: false,
+  tabAcross: null,
 }
 
 const dropdownMenu: Overlay = {
@@ -149,7 +154,8 @@ const dropdownMenu: Overlay = {
   outsidePress: 'closes',
   modal: true,
   trap: false,
-  tabAcross: true,
+  // The menu closes on Tab, and focus goes on to the next example's context menu area.
+  tabAcross: { in: 'page', selector: '[data-example="context-basic"] [data-slot="context-menu-trigger"]' },
 }
 
 const overlays: Overlay[] = [
@@ -162,7 +168,8 @@ const overlays: Overlay[] = [
     popup: { role: 'dialog', name: 'Keyboard shortcuts' },
     modal: false,
     trap: false,
-    tabAcross: true,
+    // The dialog's one stop is its close button, so Tab goes on to the next example's trigger.
+    tabAcross: { in: 'page', role: 'button', name: 'Open from the list' },
   },
   {
     ...dialog,
@@ -190,7 +197,7 @@ const overlays: Overlay[] = [
     outsidePress: 'stays',
     modal: false,
     trap: false,
-    tabAcross: true,
+    tabAcross: { in: 'popup', role: 'button', name: 'Close' },
   },
   popover,
   {
@@ -201,7 +208,7 @@ const overlays: Overlay[] = [
     popup: { role: 'dialog', name: 'Void INV-0042?' },
     modal: true,
     trap: false,
-    tabAcross: false,
+    tabAcross: null,
   },
   dropdownMenu,
   {
@@ -216,7 +223,8 @@ const overlays: Overlay[] = [
     outsidePress: 'closes',
     modal: true,
     trap: false,
-    tabAcross: true,
+    // The list closes on Tab, and focus goes on to the next example's select.
+    tabAcross: { in: 'page', selector: '[data-example="Groups"] [role="combobox"][aria-label="Produce"]' },
   },
   {
     name: 'Combobox',
@@ -230,7 +238,11 @@ const overlays: Overlay[] = [
     outsidePress: 'closes',
     modal: false,
     trap: false,
-    tabAcross: true,
+    // The list closes on Tab, and focus goes on to the next example's combobox.
+    tabAcross: {
+      in: 'page',
+      selector: '[data-example="Clear button"] [role="combobox"][aria-label="Framework, clearable"]',
+    },
   },
   {
     name: 'Hover Card',
@@ -244,7 +256,7 @@ const overlays: Overlay[] = [
     outsidePress: 'closes',
     modal: false,
     trap: false,
-    tabAcross: true,
+    tabAcross: { in: 'popup', role: 'link', name: 'Open invoices' },
   },
   {
     name: 'Tooltip',
@@ -259,7 +271,7 @@ const overlays: Overlay[] = [
     modal: false,
     trap: false,
     // Nothing in a tooltip takes focus.
-    tabAcross: false,
+    tabAcross: null,
   },
 ]
 
@@ -421,14 +433,73 @@ async function nextStopAfter(trigger: Locator) {
   })
 }
 
-function scrollState(page: Page) {
-  return page.evaluate(() => getComputedStyle(document.documentElement).overflowY)
+/** A point in the window, in CSS pixels from its top-left corner, where the mouse presses and turns the wheel. */
+interface Point {
+  x: number
+  y: number
 }
 
-/** Whether a press at the top-left corner of the window lands outside the popup. */
-async function cornerIsOutside(popup: Locator) {
+/** Near the window's top-left corner, where no example's popup opens. */
+const outside: Point = { x: 4, y: 4 }
+
+/**
+ * Measures the popup's rectangle and proves the point lies outside it, so a press or a wheel there is one outside the
+ * popup. A popup without a box fails, since nothing proves where it is.
+ */
+async function assertOutside(popup: Locator, point: Point) {
   let box = await popup.boundingBox()
-  return !box || box.x > 8 || box.y > 8
+  assert.ok(box, 'the open popup has a measured rectangle')
+  let inside = point.x >= box.x && point.x <= box.x + box.width && point.y >= box.y && point.y <= box.y + box.height
+  assert.equal(inside, false, `(${point.x}, ${point.y}) is outside the popup at ${JSON.stringify(box)}`)
+}
+
+/** How far one wheel turn asks the page to scroll: less than the window's height, which Firefox scrolls at most. */
+const wheelDistance = 240
+
+/** The page's scroll position and the room it has to move from there. */
+function scrollRoom(page: Page) {
+  return page.evaluate(() => ({
+    y: window.scrollY,
+    up: window.scrollY,
+    down: document.documentElement.scrollHeight - window.innerHeight - window.scrollY,
+  }))
+}
+
+/** The way the page has room for a whole wheel turn from where it is: down where it can, else up. */
+async function roomyWay(page: Page): Promise<1 | -1> {
+  let room = await scrollRoom(page)
+  assert.ok(
+    Math.max(room.up, room.down) >= wheelDistance,
+    `the page has room to scroll ${wheelDistance}px from ${room.y}px: ${JSON.stringify(room)}`,
+  )
+  return room.down >= wheelDistance ? 1 : -1
+}
+
+/**
+ * Turns the wheel once at the point, waits up to 5 seconds for the page to receive it, then up to `within` for the
+ * page to move that way, and says whether it moved. WebKit's wheel can land well after Playwright sends it, so a wheel
+ * the page never received fails rather than passes as still.
+ */
+async function wheelMovesPage(page: Page, point: Point, way: 1 | -1, within: number) {
+  let before = await page.evaluate(() => {
+    let counted = window as unknown as { conformanceWheels?: number }
+    if (counted.conformanceWheels === undefined) {
+      counted.conformanceWheels = 0
+      window.addEventListener('wheel', () => counted.conformanceWheels!++, { capture: true, passive: true })
+    }
+    return { y: window.scrollY, wheels: counted.conformanceWheels }
+  })
+  await page.mouse.move(point.x, point.y)
+  await page.mouse.wheel(0, way * wheelDistance)
+  await page.waitForFunction(
+    (wheels) => (window as unknown as { conformanceWheels: number }).conformanceWheels > wheels,
+    before.wheels,
+    { timeout: 5000 },
+  )
+  return page
+    .waitForFunction(({ y, way }) => Math.sign(window.scrollY - y) === way, { y: before.y, way }, { timeout: within })
+    .then(() => true)
+    .catch(() => false)
 }
 
 for (let overlay of overlays) {
@@ -485,9 +556,9 @@ for (let overlay of overlays) {
       let page = await open(t, overlay.fixture)
       let { popup } = await openFromKeyboard(page, overlay)
       await waitFocusEntered(page, overlay, triggerOf(page, overlay), popup)
-      assert.equal(await cornerIsOutside(popup), true, 'the window corner is outside the popup')
+      await assertOutside(popup, outside)
 
-      await page.mouse.click(4, 4)
+      await page.mouse.click(outside.x, outside.y)
       if (overlay.outsidePress === 'closes') {
         await popup.waitFor({ state: 'hidden' })
       } else {
@@ -503,10 +574,11 @@ for (let overlay of overlays) {
       it('keeps the page behind out of reach and still while open, and gives it back on close', async (t) => {
         let page = await open(t, overlay.fixture)
         let heading = page.locator('h1')
-        let before = await scrollState(page)
+        let before = await page.evaluate(() => getComputedStyle(document.documentElement).overflowY)
         assert.equal(await heading.evaluate((element) => element.closest('[inert]') === null), true)
         let { trigger, popup } = await openFromKeyboard(page, overlay)
         await waitFocusEntered(page, overlay, trigger, popup)
+        let way = await roomyWay(page)
 
         // A native modal dialog makes the page inert itself; every other modal popup marks it.
         let shielded = () =>
@@ -519,6 +591,12 @@ for (let overlay of overlays) {
           timeout: 5000,
         })
         assert.equal(await shielded(), true, 'the page is inert')
+        // The same wheel that moves the page once the popup closed leaves it still while it's open. A second is long
+        // after a smooth scroll's first frame in every engine.
+        await assertOutside(popup, outside)
+        let locked = await scrollRoom(page)
+        assert.equal(await wheelMovesPage(page, outside, way, 1000), false, 'a wheel leaves the locked page still')
+        assert.equal((await scrollRoom(page)).y, locked.y)
         // A control behind the popup can't take focus.
         let behind = page.locator('[data-conformance-behind]')
         await page.evaluate((example) => {
@@ -549,21 +627,25 @@ for (let overlay of overlays) {
         )
         assert.equal(await shielded(), false)
         assert.equal(await page.locator('[inert]').count(), 0)
+        assert.equal((await scrollRoom(page)).y, locked.y, 'the page is where the popup found it')
+        assert.equal(await wheelMovesPage(page, outside, way, 5000), true, 'the same wheel moves the page again')
       })
     } else {
       it('leaves the page behind usable and scrollable while open', async (t) => {
         let page = await open(t, overlay.fixture)
-        let before = await scrollState(page)
         let { trigger, popup } = await openFromKeyboard(page, overlay)
         await waitFocusEntered(page, overlay, trigger, popup)
 
         assert.equal(await page.locator('[inert]').count(), 0)
         assert.equal(await page.locator('dialog:modal').count(), 0)
-        assert.equal(await scrollState(page), before)
+        let way = await roomyWay(page)
+        await assertOutside(popup, outside)
+        assert.equal(await wheelMovesPage(page, outside, way, 5000), true, 'a wheel outside the popup moves the page')
       })
     }
 
-    if (overlay.tabAcross) {
+    let firstStop = overlay.tabAcross
+    if (firstStop) {
       it('moves Tab from the popup to the page after its trigger, as if it sat there, through no hidden stop', async (t) => {
         let page = await open(t, overlay.fixture)
         let trigger = triggerOf(page, overlay)
@@ -599,17 +681,22 @@ for (let overlay of overlays) {
           // A generated focus guard is a hidden stop: Tab never rests on one.
           assert.equal(stop.hidden, false, `Tab rests on a hidden stop: ${stop.label}`)
           visited.push(stop.label)
-          if (press === 0 && overlay.focus === 'trigger') {
-            // The trigger kept focus, so the first Tab enters the popup at its first stop before the page goes on.
+          if (press === 0) {
+            // The first Tab lands on the stop the overlay names, in the popup or in the page after its trigger. A
+            // menu or a select moves focus there once it closed, so the check waits for it.
+            let expected = await find(
+              firstStop.in === 'popup' ? popupOf(page, overlay) : page,
+              firstStop,
+            ).elementHandle()
+            let landed = await page
+              .waitForFunction((element) => element === document.activeElement, expected, { timeout: 5000 })
+              .then(() => true)
+              .catch(() => false)
+            assert.ok(landed, `the first Tab went to ${stop.label}, not to ${JSON.stringify(firstStop)}`)
             assert.equal(
-              await surface.evaluate(
-                (element) =>
-                  element.querySelector(
-                    ':is(a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]):not([tabindex="-1"])',
-                  ) === document.activeElement,
-              ),
-              true,
-              `the first Tab went to ${stop.label}, not to the popup's first stop`,
+              await holdsFocus(surface),
+              firstStop.in === 'popup',
+              `the first stop is in the ${firstStop.in}`,
             )
           }
           if (!(await holdsFocus(surface))) break
