@@ -153,7 +153,9 @@ function isInside(stack: Stack, entry: Entry, target: Element, point?: Point): b
 }
 
 function onKeyDown(stack: Stack, event: KeyboardEvent) {
-  if (event.key !== 'Escape' || event.defaultPrevented || event.isComposing) return
+  // An input method's Escape cancels its candidates. Safari may end the composition before that
+  // keydown, which then says so only with key code 229.
+  if (event.key !== 'Escape' || event.defaultPrevented || event.isComposing || event.keyCode === 229) return
 
   let top = stack.entries.at(-1)
   if (!top) return
