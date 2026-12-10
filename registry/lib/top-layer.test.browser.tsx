@@ -76,15 +76,31 @@ function mount(t: TestContext, props: { exit?: Exit; styles?: ReturnType<typeof 
 }
 
 describe('topLayer', () => {
-  it('hides at once when no finite animation runs, as with reduced motion', async (t) => {
-    let { control, popup } = mount(t, { styles: css({ transition: 'opacity 0s', '&[data-closed]': { opacity: 0 } }) })
-    await control.set(true)
-    assert.equal(isShown(popup), true)
+  it('hides at once and completes once without motion, as with reduced motion, and with no animation at all', async (t) => {
+    let reduced = mount(t, { styles: css({ transition: 'opacity 0s', '&[data-closed]': { opacity: 0 } }) })
+    let exit = createPopupExit()
+    let still = mount(t, { exit, styles: css({}) })
+    for (let { control, popup } of [reduced, still]) {
+      await control.set(true)
+      assert.equal(isShown(popup), true)
+      await control.set(false)
+      assert.equal(isShown(popup), false, 'hidden in the same update')
+      assert.equal(popup.hasAttribute('inert'), false)
+      assert.equal(control.exited, 1)
+    }
+    exit.finish()
+    await wait(30)
+    assert.equal(still.control.exited, 1, 'a later finish completes nothing')
 
-    await control.set(false)
-    assert.equal(isShown(popup), false, 'hidden in the same update')
-    assert.equal(popup.hasAttribute('inert'), false)
-    assert.equal(control.exited, 1)
+    let done = 0
+    let element = document.createElement('div')
+    element.popover = 'manual'
+    document.body.append(element)
+    t.after(() => element.remove())
+    element.showPopover()
+    exit.close(element, () => done++)
+    exit.finish()
+    assert.equal(done, 1)
   })
 
   it('stays shown and out of reach until every property finished on its own timing', async (t) => {
@@ -217,31 +233,6 @@ describe('topLayer', () => {
     await wait(400)
     assert.equal(isShown(popup), false, 'a later close completes on its own')
     assert.equal(control.exited, 2)
-  })
-
-  it('completes once without motion, as with reduced motion, and with no animation at all', async (t) => {
-    let reduced = mount(t, { styles: css({ transition: 'opacity 0s', '&[data-closed]': { opacity: 0 } }) })
-    let exit = createPopupExit()
-    let still = mount(t, { exit, styles: css({}) })
-    for (let { control, popup } of [reduced, still]) {
-      await control.set(true)
-      await control.set(false)
-      assert.equal(isShown(popup), false)
-      assert.equal(control.exited, 1)
-    }
-    exit.finish()
-    await wait(30)
-    assert.equal(still.control.exited, 1)
-
-    let done = 0
-    let element = document.createElement('div')
-    element.popover = 'manual'
-    document.body.append(element)
-    t.after(() => element.remove())
-    element.showPopover()
-    exit.close(element, () => done++)
-    exit.finish()
-    assert.equal(done, 1)
   })
 
   it('leaves alone a popup that closes while not shown, and one the browser hid during its exit', async (t) => {
