@@ -145,6 +145,37 @@ async function slowFadeOut(page: Page, selector: string) {
   await page.evaluate(() => document.documentElement.style.setProperty('--duration-fast', '1.5s'))
 }
 
+/** Times the popup's next close on the page's own clock: from its closed marker to its hiding, so test round trips don't count. */
+async function timeClose(page: Page, selector: string) {
+  await page.evaluate((selector) => {
+    let element = document.querySelector(selector)!
+    let close: { closedAt?: number; hiddenAt?: number } = {}
+    let closes = ((window as any).closes ??= {}) as Record<string, typeof close>
+    closes[selector] = close
+    new MutationObserver((_, observer) => {
+      if (!element.hasAttribute('data-closed')) return
+      close.closedAt ??= performance.now()
+      observer.disconnect()
+    }).observe(element, { attributes: true, attributeFilter: ['data-closed'] })
+    element.addEventListener('beforetoggle', function hidden(event) {
+      if ((event as ToggleEvent).newState !== 'closed') return
+      close.hiddenAt ??= performance.now()
+      element.removeEventListener('beforetoggle', hidden)
+    })
+  }, selector)
+}
+
+/** Waits for the close `timeClose` watches to hide the popup, and gives the milliseconds it showed after it closed. */
+async function closeTime(page: Page, selector: string) {
+  let handle = await page.waitForFunction((selector) => {
+    let close = (window as any).closes[selector] as { closedAt?: number; hiddenAt?: number }
+    // Wrapped, since an instant hide may measure 0ms on a coarse clock, which waitForFunction reads as not yet.
+    return close.closedAt !== undefined && close.hiddenAt !== undefined && [close.hiddenAt - close.closedAt]
+  }, selector)
+  let [shown] = (await handle.jsonValue()) as [number]
+  return shown
+}
+
 describe('Popover, Hover Card and Tooltip examples', () => {
   it('show one of each open in the top layer beside its trigger, and pass axe in both themes', async (t) => {
     for (let colorScheme of ['light', 'dark'] as const) {
@@ -839,6 +870,54 @@ describe('Popover, Hover Card and Tooltip examples', () => {
         .evaluate((element) => getComputedStyle(element).transitionDuration)
       assert.equal(duration_, duration, reducedMotion)
     }
+  })
+
+  it("end a toolbar tooltip's fade when the next one of its group opens, and fade an ordinary close", async (t) => {
+    let { page } = await open(t, { reducedMotion: 'no-preference' })
+    let toolbar = example(page, 'tooltip-toolbar')
+    let archive = toolbar.getByRole('button', { name: 'Archive' })
+    let send = toolbar.getByRole('button', { name: 'Send' })
+    let first = await popupOf(archive)
+    let second = await popupOf(send)
+    let settled = (selector: string) =>
+      page
+        .locator(selector)
+        .evaluate((element) => Promise.all(element.getAnimations().map((animation) => animation.finished)))
+
+    // Straight from one trigger to the next: the next opens at once, and the one before hides without its 1.5s fade.
+    await archive.hover()
+    await page.locator(`${first}[data-open]`).waitFor()
+    await slowFadeOut(page, first)
+    await timeClose(page, first)
+    await send.hover()
+    await page.locator(`${second}[data-open]`).waitFor()
+    let switched = await closeTime(page, first)
+    assert.ok(switched < 750, `the previous tooltip showed ${switched}ms after its group moved on`)
+
+    // Leaving the toolbar is an ordinary close: it fades out of reach.
+    await settled(second)
+    await timeClose(page, second)
+    await toolbar.locator('h3').hover()
+    await page.locator(`${second}[data-closed][inert]`).waitFor()
+    assert.equal(await isOpen(page, second), true, 'fading')
+    let faded = await closeTime(page, second)
+    assert.ok(faded >= 1000, `an ordinary close showed only ${faded}ms`)
+
+    // From the keyboard, Escape fades the tooltip and leaves focus on its trigger, and Tab ends that fade.
+    await tabInto(page, 'tooltip-toolbar')
+    await waitFocused(page, 'Archive')
+    await page.locator(`${first}[data-open]`).waitFor()
+    await settled(first)
+    await timeClose(page, first)
+    await page.keyboard.press('Escape')
+    await page.locator(`${first}[data-closed][inert]`).waitFor()
+    assert.equal(await isOpen(page, first), true, 'Escape fades it')
+    assert.equal(await focused(page), 'Archive')
+    await page.keyboard.press('Tab')
+    await waitFocused(page, 'Send')
+    await page.locator(`${second}[data-open]`).waitFor()
+    let tabbed = await closeTime(page, first)
+    assert.ok(tabbed < 750, `the faded tooltip showed ${tabbed}ms after Tab opened the next`)
   })
 
   it('fade a popover out of reach, keep it on a reopen, and leave focus on the field pressed during the fade', async (t) => {
