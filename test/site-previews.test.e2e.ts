@@ -25,6 +25,21 @@ function repeatedIds(page: Page) {
   })
 }
 
+/**
+ * Whether an outline link shows whole in the outline's scrollport and the
+ * window, with its 2px focus ring 2px out. It runs in the page.
+ */
+function showsWhole(element: Element) {
+  let ring = 4
+  let box = element.getBoundingClientRect()
+  let nav = element.closest('[data-docs-toc]')!.getBoundingClientRect()
+  return (
+    box.top - ring >= Math.max(nav.top, 0) - 0.5 &&
+    box.bottom + ring <= Math.min(nav.bottom, window.innerHeight) + 0.5 &&
+    box.left - ring >= nav.left - 0.5
+  )
+}
+
 /** The outline's link the spy marks as the part of the page in view. */
 async function waitForCurrent(page: Page, hash: string) {
   await page.waitForFunction(
@@ -186,18 +201,7 @@ describe('the examples', () => {
     let count = await links.count()
     let scroller = () =>
       outline.evaluate((nav) => ({ top: nav.scrollTop, height: nav.scrollHeight, client: nav.clientHeight }))
-    // Each link shows whole in the outline's scrollport and the window, with its 2px focus ring 2px out.
-    let shown = (link: ReturnType<Page['locator']>) =>
-      link.evaluate((element) => {
-        let ring = 4
-        let box = element.getBoundingClientRect()
-        let nav = element.closest('[data-docs-toc]')!.getBoundingClientRect()
-        return (
-          box.top - ring >= Math.max(nav.top, 0) - 0.5 &&
-          box.bottom + ring <= Math.min(nav.bottom, window.innerHeight) + 0.5 &&
-          box.left - ring >= nav.left - 0.5
-        )
-      })
+    let shown = (link: ReturnType<Page['locator']>) => link.evaluate(showsWhole)
 
     let box = (await outline.boundingBox())!
     assert.ok(box.y + box.height <= 600, `the outline ends inside the window, at ${box.y + box.height}`)
@@ -224,15 +228,17 @@ describe('the examples', () => {
     })
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
     await page.mouse.wheel(0, start.height)
-    await page.waitForFunction(
-      () => {
-        let nav = document.querySelector('[data-docs-toc]')!
-        return nav.scrollTop > 0 && nav.scrollTop >= nav.scrollHeight - nav.clientHeight - 1
-      },
-      undefined,
-      { timeout: 5_000 },
+    // WebKit's wheel scroll passes a pixel short of the end, where the last link's ring is cut, a frame before it
+    // rests there (#1082). So wait for the last link to show whole, then check where the scroll ended.
+    let last = links.last()
+    await page.waitForFunction(showsWhole, await last.elementHandle(), { timeout: 5_000 }).catch(() => {})
+    let end = await scroller()
+    let reached = `scrolled ${end.top} of ${end.height - end.client}, last link at ${JSON.stringify(await last.evaluate((element) => element.getBoundingClientRect().toJSON()))}`
+    assert.ok(
+      end.top > 0 && end.top >= end.height - end.client - 1,
+      `the wheel scrolls the outline to its end: ${reached}`,
     )
-    assert.ok(await shown(links.last()), 'the wheel over the outline reaches its last link')
+    assert.ok(await shown(last), `the wheel over the outline reaches its last link: ${reached}`)
 
     let article = (await page.locator('[data-docs-content]').boundingBox())!
     let before = await page.evaluate(() => window.scrollY)
