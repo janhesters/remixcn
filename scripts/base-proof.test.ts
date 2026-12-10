@@ -1,13 +1,9 @@
-import { execFile, execFileSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { createServer } from 'node:http'
-import type { AddressInfo } from 'node:net'
-import { tmpdir } from 'node:os'
-import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
+
+import { actionsApi, mergeRepository, runScript } from '../test/actions-api.ts'
 
 import { awaitBase, bindBase, judgeBase, readRuns, withRetries, type WorkflowRun, workflowFile } from './base-proof.ts'
 
@@ -240,83 +236,8 @@ describe('awaitBase', () => {
   })
 })
 
-/** A git repository whose HEAD merges a pull request's head into main, as GitHub's test merge does: main first. */
-function mergeRepository(t: { after: (fn: () => void) => void }) {
-  let directory = mkdtempSync(join(tmpdir(), 'remixcn-base-'))
-  t.after(() => rmSync(directory, { recursive: true, force: true }))
-  let env = {
-    ...process.env,
-    GIT_AUTHOR_NAME: 'Ada Example',
-    GIT_AUTHOR_EMAIL: 'ada@example.com',
-    GIT_COMMITTER_NAME: 'Ada Example',
-    GIT_COMMITTER_EMAIL: 'ada@example.com',
-    GIT_CONFIG_GLOBAL: '/dev/null',
-    GIT_CONFIG_NOSYSTEM: '1',
-  }
-  let git = (...args: string[]) => execFileSync('git', args, { cwd: directory, env, encoding: 'utf8' }).trim()
-  git('init', '--quiet', '--initial-branch', 'main')
-  writeFileSync(join(directory, 'a.txt'), 'main\n')
-  git('add', '.')
-  git('commit', '--quiet', '-m', 'Main')
-  let base = git('rev-parse', 'HEAD')
-  git('checkout', '--quiet', '-b', 'feature')
-  writeFileSync(join(directory, 'b.txt'), 'feature\n')
-  git('add', '.')
-  git('commit', '--quiet', '-m', 'Feature')
-  let head = git('rev-parse', 'HEAD')
-  git('checkout', '--quiet', 'main')
-  git('merge', '--quiet', '--no-ff', '-m', 'Merge', 'feature')
-  return { directory, base, head, tested: git('rev-parse', 'HEAD') }
-}
-
-/** Serves the runs `answer` gives for each request, as the Actions API would, and records the requests. */
-async function actionsApi(
-  t: { after: (fn: () => void) => void },
-  answer: (url: URL) => { status: number; body: unknown },
-) {
-  let requests: { url: URL; authorization?: string }[] = []
-  let server = createServer((request, response) => {
-    let url = new URL(request.url!, 'http://localhost')
-    requests.push({ url, authorization: request.headers.authorization })
-    let { status, body } = answer(url)
-    response.writeHead(status, { 'content-type': 'application/json' }).end(JSON.stringify(body))
-  })
-  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve))
-  t.after(() => server.close())
-  return { url: `http://127.0.0.1:${(server.address() as AddressInfo).port}`, requests }
-}
-
 /** Runs the CLI as CI's gate does, with GitHub's variables for a pull request into main, unless `env` says otherwise. */
-function runCli(cwd: string, env: Record<string, string>, args: string[] = []) {
-  return new Promise<{ status: number | null; stdout: string; summary: string }>((resolve) => {
-    let summaryFile = join(cwd, '.summary.md')
-    writeFileSync(summaryFile, '')
-    execFile(
-      process.execPath,
-      [cli, ...args],
-      {
-        cwd,
-        timeout: 60_000,
-        env: {
-          PATH: process.env.PATH,
-          GITHUB_EVENT_NAME: 'pull_request',
-          GITHUB_BASE_REF: 'main',
-          GITHUB_REPOSITORY: repository,
-          GITHUB_WORKFLOW_REF: `${repository}/.github/workflows/ci.yml@refs/pull/7/merge`,
-          GITHUB_TOKEN: 'token-1',
-          GITHUB_STEP_SUMMARY: summaryFile,
-          ...env,
-        },
-      },
-      (error, stdout) =>
-        resolve({
-          status: error ? ((error as { code?: number }).code ?? null) : 0,
-          stdout,
-          summary: readFileSync(summaryFile, 'utf8'),
-        }),
-    )
-  })
-}
+const runCli = (cwd: string, env: Record<string, string>, args: string[] = []) => runScript(cli, cwd, env, args)
 
 describe('check-base', () => {
   it("passes a pull request whose tested merge sits on main's green push run, and records the base and the run", async (t) => {

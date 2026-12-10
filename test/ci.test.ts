@@ -12,6 +12,7 @@ import { llmsFullLimit, llmsFullMargin } from '../apps/docs/app/catalog.ts'
 import { checkNightlyWorkflow, checkPagesWorkflow, checkWorkflow, readCiChecks } from '../scripts/contracts.ts'
 import { ciNode, ciProjects, laneFiles, lanes, parseShard, testFiles } from '../scripts/lanes.ts'
 import { listWorkspaceFiles } from '../scripts/workspace.ts'
+import { expectedJobs, identityName, readIdentity } from '../scripts/full-run.ts'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const workflowFiles = readdirSync(`${root}/.github/workflows`)
@@ -23,6 +24,9 @@ function read(file: string) {
 }
 
 const ci = read('.github/workflows/ci.yml')
+
+/** What makes a run an edit of a pull request's title or text: an edited event that changes no base (#1078). */
+const textEdit = "github.event_name == 'pull_request' && github.event.action == 'edited' && !github.event.changes.base"
 
 /** The Playwright version bun.lock holds, which the CI image must carry. */
 function lockedPlaywright() {
@@ -50,7 +54,10 @@ function script(step: string) {
 }
 
 /** Runs the CI job's script with the results GitHub's expressions give it: each job's, empty when it has none, and all of them. */
-function gate(needs: Record<string, string | undefined>, { event = 'pull_request', ref = 'refs/pull/1/merge' } = {}) {
+function gate(
+  needs: Record<string, string | undefined>,
+  { event = 'pull_request', ref = 'refs/pull/1/merge', textEdit = 'false' } = {},
+) {
   let results = Object.values(needs).filter((result) => result !== undefined)
   return spawnSync('bash', ['-e', '-c', script(job('ci'))], {
     env: {
@@ -60,6 +67,7 @@ function gate(needs: Record<string, string | undefined>, { event = 'pull_request
       RESULTS: results.join(' '),
       EVENT: event,
       REF: ref,
+      TEXT_EDIT: textEdit,
     },
     encoding: 'utf8',
   })
@@ -176,9 +184,11 @@ describe('CI', () => {
     let { tests } = readCiChecks(ci)
 
     assert.equal(1 + tests.length + 1, 14)
-    assert.doesNotMatch(job('static'), /github\.event_name/)
-    assert.doesNotMatch(job('tests'), /github\.event_name/)
+    for (let key of ['static', 'tests']) {
+      assert.equal(job(key).match(/github\.event_name/g)?.length, 1, `${key} reads the event only to skip a text edit`)
+    }
     assert.ok(tests.includes('e2e --project firefox --shard 4/4'))
+    assert.deepEqual(expectedJobs(ci), ['Static checks', ...tests, 'CI'])
   })
 
   it('runs the browser tests of every engine in one job of their own', () => {
@@ -234,6 +244,7 @@ describe('CI', () => {
 
   it('passes CI only when every job it needs succeeded', () => {
     assert.equal(gate({ static: 'success', tests: 'success' }).status, 0)
+    assert.notEqual(gate({ static: 'skipped', tests: 'skipped' }).status, 0, 'skipped jobs of a full run')
     let cases: Array<[Record<string, string | undefined>, string]> = [
       [{ static: 'failure', tests: 'success' }, 'a failed static job'],
       [{ static: 'success', tests: 'failure' }, 'a failed test job, such as one shard'],
@@ -319,22 +330,72 @@ describe('CI', () => {
     assert.equal(gate(passed, { event: 'push', ref: 'refs/heads/main' }).status, 0)
   })
 
-  it("cancels a pull request's run for an older head or base, and never one of main's", () => {
-    assert.match(
-      ci,
-      /^concurrency:\n {2}group: \$\{\{ github\.event_name == 'pull_request' && format\('ci-pr-\{0\}', github\.event\.pull_request\.number\) \|\| format\('ci-\{0\}-\{1\}', github\.event_name, github\.run_id\) \}\}\n {2}cancel-in-progress: \$\{\{ github\.event_name == 'pull_request' && \(github\.event\.action != 'edited' \|\| github\.event\.changes\.base\.ref\.from != null\) \}\}$/m,
+  it("cancels a pull request's full run for an older head or base, an edit's for a newer edit, and never one of main's (#1078)", () => {
+    let concurrency = /^concurrency:\n {2}group: (.+)\n {2}cancel-in-progress: (.+)\n/m.exec(ci)
+
+    assert.equal(
+      concurrency?.[1],
+      "${{ github.event_name == 'pull_request' && format('ci-pr-{0}-{1}', github.event.pull_request.number, (github.event.action == 'edited' && !github.event.changes.base) && 'edit' || 'full') || format('ci-{0}-{1}', github.event_name, github.run_id) }}",
     )
+    assert.equal(concurrency?.[2], "${{ github.event_name == 'pull_request' }}")
   })
 
   it('runs every job again when a pull request moves to another base, such as a stacked one moved to main (#1039)', () => {
     let pullRequest = ci.match(/^ {2}pull_request:\n((?: {4}.+\n)*)/m)
 
     assert.equal(pullRequest?.[1], '    types: [opened, synchronize, reopened, edited]\n')
-    assert.doesNotMatch(
-      ci,
-      /^ +if: .*github\.event\.(?:action|changes)/m,
-      'an edit skips no job, so CI never reports skipped',
+    assert.ok(textEdit.includes('!github.event.changes.base'), 'an edit that changes the base runs in full')
+  })
+
+  it("skips the static and test jobs only on an edit of a pull request's title or text, never CI (#1078)", () => {
+    for (let key of ['static', 'tests']) {
+      assert.equal(/^ {4}if: (.+)$/m.exec(job(key))?.[1], `\${{ !(${textEdit}) }}`, key)
+    }
+    assert.equal(/^ {4}if: (.+)$/m.exec(job('ci'))?.[1], '${{ always() }}')
+    let edits = [...ci.matchAll(/github\.event\.action == 'edited'[^}]*/g)].map(([found]) => found)
+    assert.equal(edits.length, 7)
+    for (let found of edits)
+      assert.ok(found.startsWith("github.event.action == 'edited' && !github.event.changes.base"), found)
+  })
+
+  it("names each pull request's run by what it tests, so an edit finds its full run in the API (#1078)", () => {
+    let runName =
+      /^run-name: "\$\{\{ github\.event_name == 'pull_request' && format\('(.+?)', \(github\.event\.action == 'edited' && !github\.event\.changes\.base\) && 'edit' \|\| 'full', github\.event\.pull_request\.number, github\.event\.pull_request\.head\.sha, github\.event\.pull_request\.base\.ref, github\.sha\) \|\| ' ' \}\}"$/m.exec(
+        ci,
+      )
+
+    assert.ok(
+      runName,
+      'run-name formats the kind, number, head, base branch and tested merge, and leaves other runs to GitHub',
     )
+    let identity = {
+      kind: 'full',
+      pullRequest: 1078,
+      head: 'a'.repeat(40),
+      baseRef: 'main',
+      merge: 'b'.repeat(40),
+    } as const
+    let formatted = runName[1]!.replace(/\{(\d)\}/g, (_, index) =>
+      String([identity.kind, identity.pullRequest, identity.head, identity.baseRef, identity.merge][Number(index)]),
+    )
+    assert.equal(formatted, identityName(identity))
+    assert.deepEqual(readIdentity(formatted), identity)
+  })
+
+  it('quotes every workflow value whose expression holds " #", which YAML would otherwise read as a comment', () => {
+    for (let file of workflowFiles) {
+      for (let line of read(file).split('\n')) {
+        let value = /^\s*(?:- )?[\w-]+: (\$\{\{.*)$/.exec(line)?.[1]
+        assert.ok(!value?.includes(' #'), `${file}: ${line.trim()}`)
+      }
+    }
+  })
+
+  it("passes the first step of an edit's CI, whose skipped jobs the full run's result stands for", () => {
+    let edit = gate({ static: 'skipped', tests: 'skipped' }, { textEdit: 'true' })
+
+    assert.equal(edit.status, 0)
+    assert.match(edit.stdout, /^An edit of the title or text runs no job: static: skipped, tests: skipped\.$/m)
   })
 
   it('reports one check named CI that waits for every job, whatever they end with', () => {
@@ -355,17 +416,34 @@ describe('CI', () => {
     let lanesStep = index(/^name: Require every job to pass\n/)
     let checkout = index(/uses: actions\/checkout@/)
     let node = index(/uses: actions\/setup-node@/)
+    let reuse = index(/^name: Reuse the full run\n/)
     let proof = index(/^name: Prove the base\n/)
 
     assert.match(gateJob, /^ {4}permissions:\n {6}actions: read\n {6}contents: read\n {4}steps:$/m)
-    assert.deepEqual([lanesStep, checkout, node, proof], [0, 1, 2, 3])
-    for (let step of steps.slice(1)) assert.match(step, /^(?:name: .+\n {8})?if: \$\{\{ !cancelled\(\) \}\}$/m)
+    assert.deepEqual([lanesStep, checkout, node, reuse, proof], [0, 1, 2, 3, 4])
+    for (let step of steps.slice(1))
+      assert.match(step, /^(?:name: .+\n {8})?if: \$\{\{ !cancelled\(\)(?: && .+)? \}\}$/m)
     assert.match(steps[checkout]!, /^ {10}persist-credentials: false$/m)
     assert.match(steps[checkout]!, /^ {10}fetch-depth: 2$/m)
     assert.match(steps[proof]!, /^ {8}timeout-minutes: 12$/m)
     assert.match(steps[proof]!, /^ {10}GITHUB_TOKEN: \$\{\{ github\.token \}\}$/m)
     assert.match(steps[proof]!, /^ {10}HEAD_SHA: \$\{\{ github\.event\.pull_request\.head\.sha \}\}$/m)
-    assert.match(steps[proof]!, /^ {8}run: node scripts\/check-base\.ts --wait-minutes 10$/m)
+    assert.equal(/^ {10}WAIT_MINUTES: (.+)$/m.exec(steps[proof]!)?.[1], `\${{ (${textEdit}) && '1' || '10' }}`)
+    assert.match(steps[proof]!, /^ {8}run: node scripts\/check-base\.ts --wait-minutes "\$WAIT_MINUTES"$/m)
+  })
+
+  it('reports the newest full run on an edit, with a read-only token, before it proves the base again (#1078)', () => {
+    let reuse = job('ci')
+      .split(/^ {6}- /m)
+      .find((step) => step.startsWith('name: Reuse the full run\n'))!
+
+    assert.match(reuse, /^ {8}if: (.+)$/m)
+    assert.equal(/^ {8}if: (.+)$/m.exec(reuse)?.[1], `\${{ !cancelled() && ${textEdit} }}`)
+    assert.match(reuse, /^ {8}timeout-minutes: 11$/m)
+    assert.match(reuse, /^ {10}GITHUB_TOKEN: \$\{\{ github\.token \}\}$/m)
+    assert.match(reuse, /^ {10}HEAD_SHA: \$\{\{ github\.event\.pull_request\.head\.sha \}\}$/m)
+    assert.match(reuse, /^ {10}PR_NUMBER: \$\{\{ github\.event\.pull_request\.number \}\}$/m)
+    assert.match(reuse, /^ {8}run: node scripts\/check-full-run\.ts --wait-minutes 10$/m)
   })
 
   it('grants the nightly the Actions read access the CI job asks for, since a called workflow gets no more than its caller', () => {
