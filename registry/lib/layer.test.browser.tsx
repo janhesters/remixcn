@@ -58,8 +58,8 @@ function press(down: Element, up: Element = down, pointerType = 'mouse') {
   common!.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, detail: 1, ...center(up) }))
 }
 
-function escape(target: Element = document.body) {
-  let event = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })
+function escape(target: Element = document.body, init: KeyboardEventInit = {}) {
+  let event = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true, ...init })
   target.dispatchEvent(event)
   return event
 }
@@ -102,6 +102,22 @@ describe('openLayer', () => {
     escape(input)
     escape()
     assert.deepEqual([a.dismissed, b.dismissed], [[], []])
+  })
+
+  it('leaves an input method its Escape, also when Safari ends the composition first and sends key code 229', (t) => {
+    let element = box(t, 'popup', 0, 0)
+    let { dismissed } = track(t, element)
+    let input = document.createElement('input')
+    element.append(input)
+
+    let composing = escape(input, { isComposing: true })
+    let safari = escape(input, { keyCode: 229 })
+    assert.deepEqual(dismissed, [], 'the candidates close, not the layer')
+    assert.equal(composing.defaultPrevented, false)
+    assert.equal(safari.defaultPrevented, false)
+
+    assert.ok(escape(input).defaultPrevented)
+    assert.deepEqual(dismissed, ['escape-key'])
   })
 
   it('dismisses every layer a press lands outside of, topmost first', (t) => {
