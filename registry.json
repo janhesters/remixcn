@@ -222,7 +222,7 @@
       "type": "registry:ui",
       "title": "Dialog",
       "description": "A native dialog over a dimmed page, modal or not, controlled or not, with triggers, close buttons, a title, a description, a header and a footer.",
-      "registryDependencies": ["@remixcn/button", "@remixcn/focus-scope", "@remixcn/icons", "@remixcn/layer", "@remixcn/modal", "@remixcn/portal", "@remixcn/styles", "@remixcn/theme"],
+      "registryDependencies": ["@remixcn/button", "@remixcn/focus-scope", "@remixcn/icons", "@remixcn/layer", "@remixcn/modal", "@remixcn/portal", "@remixcn/styles", "@remixcn/theme", "@remixcn/top-layer"],
       "files": [{ "path": "registry/ui/dialog.tsx", "type": "registry:ui", "target": "@ui/dialog.tsx" }]
     },
     {

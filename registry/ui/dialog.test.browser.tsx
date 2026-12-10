@@ -662,6 +662,77 @@ describe('Dialog in the browser', () => {
     assert.deepEqual(completed, [true, false])
   })
 
+  it('reports each opening and closing once, after the finite motion of the dialog and its backdrop alone', async (t) => {
+    let sheet = new CSSStyleSheet()
+    sheet.replaceSync(`
+      @keyframes test-turn { to { rotate: 1turn } }
+      dialog[data-motion] { transition: opacity 30s, display 30s allow-discrete, overlay 30s allow-discrete }
+      dialog[data-motion]::backdrop { transition: opacity 60s, display 60s allow-discrete, overlay 60s allow-discrete }
+      [data-spinner] { display: inline-block; animation: test-turn 1s linear infinite }
+      [data-unrelated] { display: inline-block; animation: test-turn 90s linear 1 }
+    `)
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet]
+    t.after(() => (document.adoptedStyleSheets = document.adoptedStyleSheets.filter((current) => current !== sheet)))
+    let completed: boolean[] = []
+    let { $, act } = mount(
+      t,
+      <Dialog onOpenChangeComplete={(open) => completed.push(open)}>
+        <DialogTrigger>Export</DialogTrigger>
+        <DialogContent data-motion="">
+          <DialogTitle>Exporting invoices</DialogTitle>
+          <span data-spinner="">Working</span>
+          <span data-unrelated="">Queued</span>
+        </DialogContent>
+      </Dialog>,
+    )
+    let dialog = $('dialog') as HTMLDialogElement
+    // WebKit names the pseudo-element of a ::backdrop effect "".
+    let motion = (pseudoElement: string | null) =>
+      dialog.getAnimations({ subtree: true }).filter((animation) => {
+        let effect = animation.effect as KeyframeEffect
+        return (
+          effect.target === dialog &&
+          (effect.pseudoElement === '' ? '::backdrop' : effect.pseudoElement) === pseudoElement
+        )
+      })
+    let tick = () => new Promise((resolve) => setTimeout(resolve, 20))
+
+    await act(() => button('Export').click())
+    await nextFrame()
+    assert.ok(motion('::backdrop').length > 0, 'the backdrop fades in')
+    for (let animation of motion(null)) animation.finish()
+    await tick()
+    assert.deepEqual(completed, [], 'the backdrop still moves')
+    for (let animation of motion('::backdrop')) animation.finish()
+    await tick()
+    assert.deepEqual(completed, [true], 'the spinner and the child animation hold nothing')
+
+    await act(() => escape(dialog))
+    await nextFrame()
+    for (let animation of [...motion(null), ...motion('::backdrop')]) animation.cancel()
+    await tick()
+    assert.deepEqual(completed, [true, false], 'canceled transitions end the closing')
+
+    await act(() => button('Export').click())
+    await nextFrame()
+    for (let animation of [...motion(null), ...motion('::backdrop')]) animation.finish()
+    await tick()
+    await act(() => escape(dialog))
+    // Firefox plays no exit on a closing <dialog>, so its closing ends at once and the reopening reports again.
+    let exiting = motion(null).length > 0
+    await act(() => button('Export').click())
+    await nextFrame()
+    for (let animation of [...motion(null), ...motion('::backdrop')]) animation.finish()
+    await tick()
+    let reopened = exiting ? [true, false, true] : [true, false, true, false, true]
+    assert.deepEqual(completed, reopened, 'a reopening during the exit reports nothing new')
+    await act(() => escape(dialog))
+    await nextFrame()
+    for (let animation of [...motion(null), ...motion('::backdrop')]) animation.finish()
+    await tick()
+    assert.deepEqual(completed, [...reopened, false])
+  })
+
   it("runs the caller's mixins and attributes on the native dialog", async (t) => {
     let node: HTMLDialogElement | undefined
     let { $ } = mount(

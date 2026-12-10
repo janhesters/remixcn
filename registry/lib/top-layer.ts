@@ -14,16 +14,33 @@ import type { MixinFactory } from 'remix/component'
 // an operation of its own, so a close that finishes after the popup opened
 // again hides nothing.
 
+/** The pseudo-element an effect runs on, by name. WebKit names a `::backdrop` effect's pseudo-element `""`. */
+function pseudoElementOf(effect: KeyframeEffect) {
+  return effect.pseudoElement === '' ? '::backdrop' : effect.pseudoElement
+}
+
+/** The animations that run on `node` itself and on the named pseudo-elements of it, such as `::backdrop`. */
+function animationsOf(node: Element, pseudoElements: readonly string[]) {
+  if (pseudoElements.length === 0) return node.getAnimations()
+  return node.getAnimations({ subtree: true }).filter((animation) => {
+    let effect = animation.effect as KeyframeEffect | null
+    if (effect?.target !== node) return false
+    let pseudoElement = pseudoElementOf(effect)
+    return pseudoElement === null || pseudoElements.includes(pseudoElement)
+  })
+}
+
 /**
- * Waits for the finite animations that run on `nodes` now, or returns
+ * Waits for the finite animations that run on `nodes` now, and on the
+ * `pseudoElements` of them, such as a dialog's `::backdrop`, or returns
  * `undefined` when none runs, so the caller can finish at once. Reading them
  * starts the transitions the latest style changes asked for, each property
  * with its own timing. An infinite animation, such as a spinner's, never
- * keeps a closed popup on the page.
+ * keeps a closed popup on the page, and a child's animation never counts.
  */
-export function finishAnimations(nodes: Element[]): Promise<void> | undefined {
+export function finishAnimations(nodes: Element[], pseudoElements: readonly string[] = []): Promise<void> | undefined {
   let animations = nodes
-    .flatMap((node) => node.getAnimations())
+    .flatMap((node) => animationsOf(node, pseudoElements))
     .filter((animation) => animation.effect?.getComputedTiming().endTime !== Infinity)
   if (animations.length === 0) return undefined
   return Promise.all(animations.map((animation) => animation.finished.catch(() => {}))).then(() => {})

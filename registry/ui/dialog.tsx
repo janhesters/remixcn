@@ -1,6 +1,6 @@
 // RemixCN Dialog: https://remixcn.com/
 // Copyright (c) 2026 Jan Hesters. MIT License.
-// Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn) and Base UI (MIT, Copyright (c) 2019 Material-UI SAS).
+// Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn), Base UI (MIT, Copyright (c) 2019 Material-UI SAS) and Remix (MIT, Copyright (c) 2025 Shopify Inc.).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { createMixin, css, on, ref } from 'remix/component'
 import type { Handle, MixinFactory, Props, RemixNode } from 'remix/component'
@@ -14,6 +14,7 @@ import { isUntouched, PopupPortal, portalTarget, RemixPortal } from '#remixcn/li
 import type { PortalTarget } from '#remixcn/lib/portal.tsx'
 import { mergeStyles, transition, visuallyHidden } from '#remixcn/lib/styles.ts'
 import type { Styles } from '#remixcn/lib/styles.ts'
+import { finishAnimations } from '#remixcn/lib/top-layer.ts'
 import { buttonVariants } from '#remixcn/ui/button.tsx'
 
 // The dialog is a native <dialog>. showModal() puts it in the browser's top
@@ -321,10 +322,13 @@ const nativeDialog: MixinFactory<HTMLDialogElement, [options: NativeDialogOption
     let settled: boolean | undefined
     let generation = 0
 
+    // The opening or closing ends with the finite motion of the dialog and its backdrop, as Remix UI's dialog
+    // waits for its surface and backdrop: a child's animation, such as a spinner's, never holds it, and a
+    // transition a later change canceled ends it. A newer opening or closing supersedes it, so it reports once.
     function settle(open: boolean) {
       let current = ++generation
-      let animations = host?.getAnimations({ subtree: true }) ?? []
-      void Promise.allSettled(animations.map((animation) => animation.finished)).then(() => {
+      let motion = host ? finishAnimations([host], ['::backdrop']) : undefined
+      void (motion ?? Promise.resolve()).then(() => {
         if (current !== generation || settled === open) return
         settled = open
         options.onSettled(open)
