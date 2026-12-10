@@ -3,9 +3,9 @@
 // search without results, groups browsed with the keyboard, chips with their
 // list open, results loaded for a search, the search in a popup, a combobox
 // in a dialog, a required combobox the browser stops, an item with an empty
-// value chosen with its list open again, forced colors,
-// right-to-left text, a list at 320px with text at 200%, and the native
-// selects a page without JavaScript shows. Run
+// value chosen with its list open again, forced colors, right-to-left text,
+// a list at 320px with text at 200%, a choice while its list fades out, and
+// the native selects a page without JavaScript shows. Run
 // `bun run capture:combobox-examples`.
 import { mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -29,6 +29,8 @@ interface Shot {
   example?: string
   // Capture the window as it is, such as a long list that scrolls in it.
   viewport?: boolean
+  // Motion as the system allows it, for a frame during a transition; otherwise reduced.
+  motion?: boolean
   prepare?: (page: Page) => Promise<void>
 }
 
@@ -54,6 +56,19 @@ async function waitHighlighted(page: Page, example: string) {
     (example) => document.querySelector(`[data-example="${example}"] input[aria-activedescendant]`),
     example,
   )
+}
+
+/** Holds every running transition halfway, such as a closing list's fade, once a closing popup still shows. */
+async function holdHalfway(page: Page) {
+  await page.waitForFunction(() => {
+    let animations = document.getAnimations()
+    if (!document.querySelector('[inert]:popover-open') || animations.length === 0) return false
+    for (let animation of animations) {
+      animation.pause()
+      animation.currentTime = Number(animation.effect?.getComputedTiming().duration ?? 0) / 2
+    }
+    return true
+  })
 }
 
 const desktop = 1280
@@ -229,6 +244,23 @@ const shots: Shot[] = [
       await waitOpen(page, 'Empty values')
     },
   },
+  {
+    name: 'chosen-closing-halfway-light',
+    width: desktop,
+    colorScheme: 'light',
+    example: 'Basic',
+    motion: true,
+    async prepare(page) {
+      // Enter chooses SvelteKit: the input shows it, and the form holds it, while the list fades out below it.
+      await input(page, 'Basic').focus()
+      await page.keyboard.press('ArrowDown')
+      await waitOpen(page, 'Basic')
+      await page.waitForTimeout(300)
+      await page.keyboard.press('ArrowDown')
+      await page.keyboard.press('Enter')
+      await holdHalfway(page)
+    },
+  },
   { name: 'without-javascript-light', width: desktop, colorScheme: 'light', javaScript: false, section: 'forms' },
 ]
 
@@ -246,7 +278,7 @@ try {
     await page.emulateMedia({
       colorScheme: shot.colorScheme,
       forcedColors: shot.forcedColors ?? 'none',
-      reducedMotion: 'reduce',
+      reducedMotion: shot.motion ? 'no-preference' : 'reduce',
     })
     await page.goto(server.baseUrl)
     if (javaScript) await page.locator('html[data-ready]').waitFor({ state: 'attached' })
