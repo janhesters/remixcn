@@ -252,6 +252,33 @@ ${sections.join('\n\n')}
 /** llms-full.txt's limit: 4 MiB. The docs' Markdown came to 3.46 MiB when it was set, so it catches a page repeated by mistake, as each Manual's shared files once did. */
 export const llmsFullLimit = 4 * 1024 * 1024
 
+/**
+ * The room a pull request must leave under `llmsFullLimit`: 64 KiB (#1071).
+ * Main's site build once failed when two changes that each fit together
+ * passed the limit, so CI refuses a candidate that leaves less, while a
+ * site build and a release still stop only at the limit itself.
+ */
+export const llmsFullMargin = 64 * 1024
+
+/** The room llms-full.txt of `bytes` leaves: under its limit, and above the margin a pull request must keep free. */
+export interface LlmsFullRoom {
+  bytes: number
+  limit: number
+  margin: number
+  /** The bytes left under the limit, below zero when the file passes it. */
+  remaining: number
+  /** The most a pull request's llms-full.txt may hold: its limit less the margin. */
+  allowed: number
+  /** The bytes a pull request must free to keep the margin, zero when it does. */
+  toFree: number
+}
+
+/** Measures the room llms-full.txt of `bytes` leaves under its limit and the margin a pull request keeps. */
+export function llmsFullRoom(bytes: number, { limit = llmsFullLimit, margin = llmsFullMargin } = {}): LlmsFullRoom {
+  let allowed = limit - margin
+  return { bytes, limit, margin, remaining: limit - bytes, allowed, toFree: Math.max(0, bytes - allowed) }
+}
+
 /** The pages llms-full.txt joins: the docs landing and every docs, component and AI Elements page, in the page model's order. */
 export function llmsFullRoutes(routes: readonly SiteRoute[]): SiteRoute[] {
   return routes.filter((route) => route.kind === 'page' && route.page!.path.startsWith('docs/'))
