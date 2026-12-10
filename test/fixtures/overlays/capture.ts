@@ -1,7 +1,8 @@
 // Captures the Popover, Hover Card and Tooltip examples in headless Chromium
 // for UI reviews: the desktop and narrow pages in both themes, a popover form
 // opened from the keyboard, a popover and a hover card under the pointer, a
-// tooltip on keyboard focus, a tooltip that follows the pointer, nested
+// tooltip on keyboard focus, a tooltip that Escape closed under the resting
+// mouse and the same one hovered again, a tooltip that follows the pointer, nested
 // popovers, forced colors, right-to-left text, the popover form at 320px with
 // text at 200%, a popover the browser opens natively without JavaScript, and
 // on /dropdown, a popover whose native dropdown kept the browser's default
@@ -139,6 +140,43 @@ const shots: Shot[] = [
     async prepare(page) {
       await tabInto(page, 'tooltip-keyboard')
       await page.locator(`${await popupOf(page, 'tooltip-keyboard')}[data-open]`).waitFor()
+    },
+  },
+  {
+    name: 'tooltip-escaped-mouse-resting-light',
+    width: desktop,
+    colorScheme: 'light',
+    example: 'tooltip-basic',
+    async prepare(page) {
+      // Keyboard focus opens it, the mouse comes to rest on the trigger, and Escape closes it: it stays closed.
+      await tabInto(page, 'tooltip-basic')
+      let tooltip = await popupOf(page, 'tooltip-basic')
+      await page.locator(`${tooltip}[data-open]`).waitFor()
+      let area = (await page.locator('[data-example="tooltip-basic"] button').boundingBox())!
+      await page.mouse.move(area.x + area.width / 2, area.y + area.height / 2, { steps: 4 })
+      await page.keyboard.press('Escape')
+      await page.locator(tooltip).waitFor({ state: 'hidden' })
+      await page.mouse.move(area.x + area.width / 2 + 2, area.y + area.height / 2 + 1, { steps: 2 })
+      await page.waitForTimeout(300)
+    },
+  },
+  {
+    name: 'tooltip-escaped-hovered-again-light',
+    width: desktop,
+    colorScheme: 'light',
+    example: 'tooltip-basic',
+    async prepare(page) {
+      // After Escape, the mouse leaves and comes back, which opens it again.
+      await tabInto(page, 'tooltip-basic')
+      let tooltip = await popupOf(page, 'tooltip-basic')
+      await page.locator(`${tooltip}[data-open]`).waitFor()
+      let trigger = page.locator('[data-example="tooltip-basic"] button')
+      await trigger.hover()
+      await page.keyboard.press('Escape')
+      await page.locator(tooltip).waitFor({ state: 'hidden' })
+      await page.mouse.move(5, 5)
+      await trigger.hover()
+      await page.locator(`${tooltip}[data-open]`).waitFor()
     },
   },
   {
