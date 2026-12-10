@@ -218,10 +218,17 @@ describe('the examples', () => {
       'the next Tab enters the article',
     )
 
+    // The keyboard left the outline at its end, so the wheel starts from both tops once the reset took,
+    // or the checks below would pass without it.
     await page.evaluate(() => {
       window.scrollTo(0, 0)
       document.querySelector('[data-docs-toc]')!.scrollTop = 0
     })
+    await page.waitForFunction(
+      () => window.scrollY === 0 && document.querySelector('[data-docs-toc]')!.scrollTop === 0,
+      undefined,
+      { timeout: 5_000 },
+    )
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
     await page.mouse.wheel(0, start.height)
     await page.waitForFunction(
@@ -232,7 +239,23 @@ describe('the examples', () => {
       undefined,
       { timeout: 5_000 },
     )
-    assert.ok(await shown(links.last()), 'the wheel over the outline reaches its last link')
+    // WebKit's wheel scrolls smoothly, and a frame before it rests the outline reads 1px short of its end,
+    // where the last link's ring still crosses the scrollport's edge by under a pixel
+    // (https://github.com/janhesters/remixcn/issues/1083). So the last link has 5s to show whole.
+    let last = links.last()
+    let settled = Date.now() + 5_000
+    while (!(await shown(last)) && Date.now() < settled) await page.waitForTimeout(50)
+    assert.ok(
+      await shown(last),
+      `the wheel over the outline reaches its last link: ${JSON.stringify(
+        await last.evaluate((element) => {
+          let nav = element.closest('[data-docs-toc]')!
+          let { top, bottom } = element.getBoundingClientRect()
+          let edge = nav.getBoundingClientRect().bottom
+          return { scrollTop: nav.scrollTop, end: nav.scrollHeight - nav.clientHeight, top, bottom, edge }
+        }),
+      )}`,
+    )
 
     let article = (await page.locator('[data-docs-content]').boundingBox())!
     let before = await page.evaluate(() => window.scrollY)
