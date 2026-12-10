@@ -866,6 +866,91 @@ describe('Select', () => {
     assert.ok(form.checkValidity())
   })
 
+  describe('with a required controlled value', () => {
+    type Answer = 'ignore' | 'cancel' | 'accept'
+
+    function mountRequired(t: TestContext) {
+      let heard: string[] = []
+      let state = { answer: 'accept' as Answer }
+      function Controlled(handle: Handle) {
+        let value: string | null = null
+        return () => (
+          <form>
+            <Fruit
+              required
+              value={value}
+              onValueChange={(next, details) => {
+                if (state.answer === 'cancel') return details.cancel()
+                if (state.answer === 'ignore') return
+                value = next as string | null
+                void handle.update()
+              }}
+            />
+          </form>
+        )
+      }
+      let { container } = mount(t, <Controlled />)
+      let form = container.querySelector('form')!
+      form.addEventListener('submit', (event) => event.preventDefault())
+      for (let type of ['invalid', 'input', 'change']) {
+        form.addEventListener(type, (event) => heard.push(`${type} ${(event.target as HTMLSelectElement).value}`), true)
+      }
+      async function choose(text: string, answer: Answer) {
+        state.answer = answer
+        let { trigger } = parts(container)
+        await press(trigger)
+        item(container, text).click()
+        await settle()
+      }
+      async function submit() {
+        form.requestSubmit()
+        await settle()
+      }
+      return { container, form, heard, choose, submit }
+    }
+
+    it('clears the failed check once the owner accepts a choice, without failing again', async (t) => {
+      let { container, form, heard, choose, submit } = mountRequired(t)
+      await settle()
+      let { trigger, native } = parts(container)
+
+      await submit()
+      assert.deepEqual(heard, ['invalid '])
+      assert.equal(trigger.getAttribute('aria-invalid'), 'true')
+
+      await choose('Banana', 'accept')
+      assert.deepEqual(heard, ['invalid ', 'input banana', 'change banana'])
+      assert.equal(native.value, 'banana')
+      assert.equal(valueText(trigger), 'Banana')
+      assert.equal(trigger.hasAttribute('aria-invalid'), false)
+      assert.ok(native.validity.valid)
+      assert.deepEqual(formValues(form), ['banana'])
+    })
+
+    it('stays invalid through an ignored or canceled choice, and fails once per later submit', async (t) => {
+      let { container, form, heard, choose, submit } = mountRequired(t)
+      await settle()
+      let { trigger, native } = parts(container)
+
+      await submit()
+      await choose('Banana', 'ignore')
+      await choose('Apple', 'cancel')
+      assert.deepEqual(heard, ['invalid '], 'a choice the owner kept out tells the form nothing')
+      assert.equal(native.value, '')
+      assert.equal(valueText(trigger), 'Select a fruit')
+      assert.equal(trigger.getAttribute('aria-invalid'), 'true')
+
+      await submit()
+      assert.deepEqual(heard, ['invalid ', 'invalid '])
+      assert.equal(trigger.getAttribute('aria-invalid'), 'true')
+
+      await choose('Blueberry', 'accept')
+      assert.deepEqual(heard, ['invalid ', 'invalid ', 'input blueberry', 'change blueberry'])
+      assert.equal(trigger.hasAttribute('aria-invalid'), false)
+      assert.deepEqual(formValues(form), ['blueberry'])
+    })
+  })
+
   it('submits one value from one control', async (t) => {
     let { container } = mount(
       t,
