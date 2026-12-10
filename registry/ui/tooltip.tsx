@@ -8,6 +8,7 @@ import type { Handle, MixinDescriptor, Props, RemixElement, RemixNode } from 're
 import { anchorPosition } from '#remixcn/lib/anchor-position.ts'
 import type { Align, AnchorTarget, Rect, Side, VirtualAnchor } from '#remixcn/lib/anchor-position.ts'
 import { hoverIntent } from '#remixcn/lib/hover-intent.ts'
+import type { HoverIntent } from '#remixcn/lib/hover-intent.ts'
 import { dismissableLayer } from '#remixcn/lib/layer.ts'
 import { PopupPortal, portalTarget } from '#remixcn/lib/portal.tsx'
 import { mergeStyles, transition } from '#remixcn/lib/styles.ts'
@@ -18,8 +19,10 @@ import type { PopupExit } from '#remixcn/lib/top-layer.ts'
 // the content, which stays in the document while hidden, so the description
 // works before any script runs and while the tooltip is closed. Hover and
 // keyboard focus open it, Escape and a press elsewhere close it, and touch
-// never opens it. The content is a native manual popover, so it shows in the
-// top layer, above everything and outside any box that clips its overflow.
+// never opens it. Once dismissed, it stays closed until the pointer leaves the
+// trigger and comes back, or focus leaves and returns, as Remix UI's does. The
+// content is a native manual popover, so it shows in the top layer, above
+// everything and outside any box that clips its overflow.
 //
 // The parts run in the browser inside your client entry, like Button, so they
 // take your mixins. On the server and until they run, the tooltip renders
@@ -106,7 +109,13 @@ interface TooltipApi {
   exit: PopupExit
   /** Whether it closes without its exit: another tooltip of its group took its place. */
   instant: boolean
-  setOpen(open: boolean, reason: TooltipOpenChangeReason, cause?: Event): void
+  /** Asks for the change, and says whether it took effect: false when it's the current state or its event was canceled. */
+  setOpen(open: boolean, reason: TooltipOpenChangeReason, cause?: Event): boolean
+  /** Closes it on Escape or a press elsewhere, and once that took effect, keeps the hover and focus on it now from reopening it. */
+  dismiss(reason: TooltipOpenChangeReason, cause?: Event): void
+  /** The trigger's hover and focus, while it runs. */
+  intent: HoverIntent | null
+  connectIntent(intent: HoverIntent, signal: AbortSignal): void
   attachTrigger(element: HTMLElement, signal: AbortSignal): void
   attachContent(element: HTMLElement, signal: AbortSignal): void
   /** Takes the id the content renders, for content the root's render can't see. */
@@ -264,16 +273,28 @@ export function Tooltip(handle: Handle<TooltipProps, TooltipApi>) {
     content: null,
     exit: createPopupExit(),
     instant: false,
+    intent: null,
     setOpen(open, reason, cause) {
-      if (handle.signal.aborted || (open && (!api.running || api.disabled))) return
-      if (open === (handle.props.open ?? uncontrolledOpen)) return
+      if (handle.signal.aborted || (open && (!api.running || api.disabled))) return false
+      if (open === (handle.props.open ?? uncontrolledOpen)) return false
       let event = new TooltipOpenChangeEvent(open, reason, cause)
       api.content?.dispatchEvent(event)
-      if (event.defaultPrevented) return
+      if (event.defaultPrevented) return false
       api.instant = !open && reason === 'none'
       openedByPointer = open && reason === 'trigger-hover'
       if (handle.props.open === undefined) uncontrolledOpen = open
       void handle.update()
+      return true
+    },
+    dismiss(reason, cause) {
+      // An owner that declines keeps it open, and the hover and focus on it still count.
+      if (api.setOpen(false, reason, cause)) api.intent?.dismiss()
+    },
+    connectIntent(intent, signal) {
+      api.intent = intent
+      signal.addEventListener('abort', () => {
+        if (api.intent === intent) api.intent = null
+      })
     },
     attachTrigger(element, signal) {
       api.trigger = element
@@ -409,6 +430,7 @@ const triggerMixin = createMixin<HTMLElement, [options: TooltipTriggerOptions]>(
           closeDelay: closeDelay ?? api.group.closeDelay,
           popup: () => (api.hoverable ? api.content : null),
           onOpenChange: (open, reason, event) => api.setOpen(open, reason, event),
+          connect: (intent, signal) => api.connectIntent(intent, signal),
         }),
       ]}
     />
@@ -590,8 +612,7 @@ export function TooltipContent(handle: Handle<TooltipContentProps>) {
             dismissableLayer({
               open,
               trigger: () => api.trigger,
-              onDismiss: ({ reason, event }) =>
-                api.setOpen(false, reason === 'close-request' ? 'escape-key' : reason, event),
+              onDismiss: ({ reason, event }) => api.dismiss(reason === 'close-request' ? 'escape-key' : reason, event),
             }),
           ]}
         >

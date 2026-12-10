@@ -317,6 +317,90 @@ describe('createHoverIntent', () => {
     assert.equal(state.open, true)
   })
 
+  it('stays closed once its owner dismisses it, until the pointer or focus leaves and comes back', async (t) => {
+    let { trigger, popup, outside } = setup(t)
+    let connected: Array<[unknown, AbortSignal]> = []
+    let { intent, changes, state, update } = track(t, trigger, {
+      popup: () => popup,
+      connect: (intent, signal) => connected.push([intent, signal]),
+    })
+    assert.equal(connected.length, 1)
+    assert.equal(connected[0][0], intent)
+
+    trigger.focus()
+    enter(trigger, 150, 120)
+    // The pointer crosses the gap and rests on the popup.
+    leave(trigger, 150, 142)
+    enter(popup, 150, 160)
+    assert.equal(state.open, true)
+
+    // The owner closes it itself, as on Escape.
+    intent.dismiss()
+    state.open = false
+    update({})
+    leave(popup, 150, 300)
+    move(150, 300)
+    await wait(20)
+    assert.equal(state.open, false)
+    assert.equal(changes.length, 1)
+
+    enter(trigger, 150, 120)
+    await wait(20)
+    assert.equal(state.open, true, 'the pointer coming back opens it')
+    leave(trigger, 90, 120)
+    await wait(20)
+    assert.equal(state.open, false, 'focus, still on the trigger, holds it open no more')
+
+    outside.focus()
+    trigger.focus()
+    assert.equal(state.open, true, 'focus coming back opens it')
+
+    intent.release()
+    assert.equal(connected[0][1].aborted, true)
+  })
+
+  it('after a dismissal, ignores the pointer entering the trigger until it moves off the trigger', async (t) => {
+    let { trigger } = setup(t)
+    let { intent, state, update } = track(t, trigger)
+
+    enter(trigger, 150, 120)
+    assert.equal(state.open, true)
+    intent.dismiss()
+    state.open = false
+    update({})
+
+    // The browser's pointerenter for a pointer that never moved, as when the popup covered the trigger and went.
+    enter(trigger, 150, 120)
+    move(160, 120)
+    await wait(20)
+    assert.equal(state.open, false)
+    move(160, 130)
+    await wait(20)
+    assert.equal(state.open, false, 'moving on the trigger keeps it held')
+
+    move(90, 120)
+    enter(trigger, 110, 120)
+    await wait(20)
+    assert.equal(state.open, true, 'moving off the trigger and back opens it')
+  })
+
+  it('after a dismissal that only focus held open, opens on the first hover of a pointer that was elsewhere', async (t) => {
+    let { trigger } = setup(t)
+    let { intent, state, update } = track(t, trigger)
+
+    move(90, 120)
+    trigger.focus()
+    assert.equal(state.open, true)
+    intent.dismiss()
+    state.open = false
+    update({})
+
+    enter(trigger, 110, 120)
+    move(120, 120)
+    await wait(20)
+    assert.equal(state.open, true)
+  })
+
   it('never calls back once released, even with a timer running', async (t) => {
     let { trigger } = setup(t)
     let { intent, changes } = track(t, trigger, { delay: 30 })

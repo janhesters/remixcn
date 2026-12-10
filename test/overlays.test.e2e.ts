@@ -416,6 +416,118 @@ describe('Popover, Hover Card and Tooltip examples', () => {
     assert.equal(await page.locator(content).getAttribute('data-side'), 'top')
   })
 
+  it('keep a tooltip that keyboard focus opened closed after Escape while the mouse rests on it, until hover or focus returns', async (t) => {
+    // Motion on, so the tooltip's exit plays before the checks that it stays closed.
+    let { page } = await open(t, { reducedMotion: 'no-preference' })
+    let trigger = example(page, 'tooltip-basic').getByRole('button', { name: 'Hover' })
+    let content = await popup(page, 'tooltip-basic', 'tooltip')
+    let center = async (selector: string) => {
+      let { left, top, right, bottom } = await box(page, selector)
+      return { x: (left + right) / 2, y: (top + bottom) / 2 }
+    }
+
+    // The mouse rests on the trigger, then on the tooltip, when Escape closes it.
+    for (let rest of ['trigger', 'tooltip'] as const) {
+      await page.mouse.move(5, 5)
+      await tabInto(page, 'tooltip-basic')
+      await waitOpen(page, content)
+      assert.equal(await focused(page), 'Hover')
+      let on = await center(rest === 'trigger' ? '[data-example="tooltip-basic"] button' : content)
+      await page.mouse.move(on.x, on.y, { steps: 4 })
+      await page.locator(`${content}[data-open]`).waitFor()
+
+      await page.keyboard.press('Escape')
+      await waitOpen(page, content, false)
+      // The tooltip has no delay, and its exit has ended: a reopen would show by now.
+      await page.mouse.move(on.x + 2, on.y + 1, { steps: 2 })
+      await page.waitForTimeout(300)
+      assert.equal(await isOpen(page, content), false, `the mouse resting on the ${rest} opens it again`)
+      assert.equal(await focused(page), 'Hover')
+
+      // The mouse leaves while focus stays: still closed.
+      await page.mouse.move(5, 5, { steps: 4 })
+      await page.waitForTimeout(300)
+      assert.equal(await isOpen(page, content), false, `the mouse leaving the ${rest} opens it again`)
+      assert.equal(await focused(page), 'Hover')
+    }
+
+    // A new hover opens it, and leaving closes it.
+    await trigger.hover()
+    await waitOpen(page, content)
+    await page.mouse.move(5, 5)
+    await waitOpen(page, content, false)
+
+    // Focus leaving and coming back opens it.
+    await page.keyboard.press('Shift+Tab')
+    await page.keyboard.press('Tab')
+    assert.equal(await focused(page), 'Hover')
+    await waitOpen(page, content)
+  })
+
+  it('open a tooltip that Escape closed on the first hover of a mouse that was away from it', async (t) => {
+    let { page } = await open(t, { reducedMotion: 'no-preference' })
+    let trigger = example(page, 'tooltip-basic').getByRole('button', { name: 'Hover' })
+    let content = await popup(page, 'tooltip-basic', 'tooltip')
+
+    await tabInto(page, 'tooltip-basic')
+    await waitOpen(page, content)
+    // The mouse rests away from the trigger and the tooltip.
+    await page.mouse.move(5, 5)
+    await page.keyboard.press('Escape')
+    await waitOpen(page, content, false)
+    assert.equal(await focused(page), 'Hover')
+
+    // One move, so the first move the page sees after Escape is the one that enters the trigger.
+    let { x, y, width, height } = (await trigger.boundingBox())!
+    await page.mouse.move(x + width / 2, y + height / 2)
+    await waitOpen(page, content)
+    assert.equal(await focused(page), 'Hover')
+  })
+
+  it('keep a tooltip that covers its trigger closed after Escape while the mouse stays still on it', async (t) => {
+    let { page } = await serveExamples(t, 'overlay', createOverlayExamples)
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await page.goto('/overlapping')
+    await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+    let content = await popup(page, 'tooltip-overlapping', 'tooltip')
+    let trigger = '[data-example="tooltip-overlapping"] button'
+
+    await page.mouse.move(5, 5)
+    await tabInto(page, 'tooltip-overlapping')
+    await waitOpen(page, content)
+    let { left, top, right, bottom } = await box(page, trigger)
+    let on = { x: (left + right) / 2, y: (top + bottom) / 2 }
+    // The tooltip covers the trigger's center, where the mouse comes to rest.
+    assert.equal(
+      await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.closest('[role="tooltip"]') !== null, on),
+      true,
+    )
+    await page.mouse.move(on.x, on.y, { steps: 4 })
+
+    // The exit uncovers the trigger under the still mouse, and the browser says the mouse entered it.
+    await page.locator(content).evaluate((element) => {
+      let changes: string[] = ((window as any).tooltipChanges = [])
+      element.addEventListener('remixcn:tooltip-open-change', (event: any) =>
+        changes.push(`${event.reason}: ${event.open}`),
+      )
+    })
+    await page.keyboard.press('Escape')
+    await page.waitForTimeout(500)
+    assert.deepEqual(await page.evaluate(() => (window as any).tooltipChanges), ['escape-key: false'])
+    assert.equal(await isOpen(page, content), false, 'the still mouse opens it again')
+    assert.equal(await focused(page), 'Hover')
+
+    // Moving on the trigger is the same hover.
+    await page.mouse.move(on.x + 2, on.y + 1, { steps: 2 })
+    await page.waitForTimeout(300)
+    assert.equal(await isOpen(page, content), false, 'moving on the trigger opens it again')
+
+    // Leaving and coming back is a new hover.
+    await page.mouse.move(5, 5, { steps: 4 })
+    await page.mouse.move(on.x, on.y, { steps: 4 })
+    await waitOpen(page, content)
+  })
+
   it('follow real mouse moves only on the axes each tooltip tracks, and open at the trigger from the keyboard', async (t) => {
     let { page } = await open(t)
     let tracking = example(page, 'tooltip-track-cursor')

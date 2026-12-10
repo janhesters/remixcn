@@ -52,6 +52,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '#remixcn/ui/tooltip.tsx
 import { CurrencyPopover } from './dropdown.tsx'
 import { ContainedPopover, InlineFixedPopup } from './contained.tsx'
 import { LinkHoverCard, OpenHoverCard, OpenPopover, OpenTooltip } from './open.tsx'
+import { OverlappingTooltip } from './overlapping.tsx'
 
 interface ScriptEntry {
   href: string
@@ -498,6 +499,33 @@ export function ContainedExamples(handle: Handle<{ stylesheets: string[]; script
               description="Stays in the box and is placed by measurement."
             >
               <InlineFixedPopup />
+            </Example>
+          </div>
+        </Section>
+      </main>
+    </Document>
+  )
+}
+
+export function OverlappingExamples(handle: Handle<{ stylesheets: string[]; script: ScriptEntry }>) {
+  return () => (
+    <Document
+      title="RemixCN tooltip over its trigger"
+      stylesheets={handle.props.stylesheets}
+      script={handle.props.script}
+    >
+      <main mix={pageStyles}>
+        <header mix={headerStyles}>
+          <h1 mix={titleStyles}>A tooltip over its trigger</h1>
+          <p mix={mutedStyles}>A synthetic test fixture with invented data, not the public site.</p>
+        </header>
+
+        <Section id="overlapping" title="Overlapping" description="The tooltip covers its trigger once it opens.">
+          <div mix={gridStyles}>
+            <Example title="Over its trigger" name="tooltip-overlapping">
+              <div mix={roomAbove}>
+                <OverlappingTooltip />
+              </div>
             </Example>
           </div>
         </Section>

@@ -127,6 +127,129 @@ describe('Tooltip in the browser', () => {
     assert.equal(isOpen(content), true)
   })
 
+  it('stays closed after Escape while the pointer and focus rest on it, until each leaves and comes back', async (t) => {
+    let { container } = mount(
+      t,
+      <TooltipProvider>
+        <Tooltip>
+          <TooltipTrigger mix={fixed(200, 200)}>Archive</TooltipTrigger>
+          <TooltipContent>Moves the invoice to the archive</TooltipContent>
+        </Tooltip>
+      </TooltipProvider>,
+    )
+    await settle()
+    let { trigger, content } = parts(container)
+
+    trigger.focus()
+    hover(trigger)
+    await settle()
+    assert.equal(isOpen(content), true)
+    // The pointer crosses onto the tooltip and rests there.
+    let onContent = content.getBoundingClientRect()
+    unhover(trigger, { x: onContent.left + 5, y: onContent.top + 5 })
+    hover(content)
+    await settle()
+
+    escape(trigger)
+    await settle()
+    assert.equal(isOpen(content), false)
+    assert.equal(document.activeElement, trigger)
+    // The hidden tooltip lets the pointer go, and focus is still where it was: neither opens it again.
+    unhover(content, { x: 1, y: 1 })
+    await settle(50)
+    assert.equal(isOpen(content), false)
+
+    hover(trigger)
+    await settle()
+    assert.equal(isOpen(content), true, 'the pointer coming back opens it')
+    unhover(trigger)
+    await settle()
+    assert.equal(isOpen(content), false, 'focus, still on the trigger since Escape, keeps it open no more')
+
+    trigger.blur()
+    trigger.focus()
+    await settle()
+    assert.equal(isOpen(content), true, 'focus coming back opens it')
+  })
+
+  it('stays closed after Escape when it covered its trigger and the still pointer enters the trigger', async (t) => {
+    let { container } = mount(
+      t,
+      <TooltipProvider>
+        <Tooltip>
+          <TooltipTrigger mix={fixed(200, 200)}>Archive</TooltipTrigger>
+          <TooltipContent sideOffset={-35}>Moves the invoice to the archive</TooltipContent>
+        </Tooltip>
+      </TooltipProvider>,
+    )
+    await settle()
+    let { trigger, content } = parts(container)
+    let still = { x: 250, y: 215 }
+
+    trigger.focus()
+    await settle()
+    assert.equal(isOpen(content), true)
+    pointer('pointerenter', content, 'mouse', still)
+    await settle()
+
+    escape(trigger)
+    // The tooltip goes from under the still pointer, which the browser now places on the trigger.
+    pointer('pointerleave', content, 'mouse', still)
+    pointer('pointerenter', trigger, 'mouse', still)
+    await settle(50)
+    assert.equal(isOpen(content), false)
+    pointer('pointermove', trigger, 'mouse', { x: still.x + 2, y: still.y })
+    await settle(50)
+    assert.equal(isOpen(content), false, 'moving on the trigger is the same hover')
+
+    unhover(trigger)
+    hover(trigger)
+    await settle()
+    assert.equal(isOpen(content), true, 'a new hover opens it')
+  })
+
+  it('keeps counting the hover when its owner declines Escape, so leaving still closes it', async (t) => {
+    let reasons: Array<[boolean, TooltipOpenChangeReason]> = []
+    let open = false
+
+    function Controlled(handle: Handle) {
+      return () => (
+        <Tooltip open={open}>
+          <TooltipTrigger mix={fixed(200, 200)}>Archive</TooltipTrigger>
+          <TooltipContent
+            mix={on(tooltipOpenChangeType, (event) => {
+              reasons.push([event.open, event.reason])
+              if (event.reason === 'escape-key') return event.preventDefault()
+              open = event.open
+              void handle.update()
+            })}
+          >
+            Moves the invoice to the archive
+          </TooltipContent>
+        </Tooltip>
+      )
+    }
+
+    let { container } = mount(t, <Controlled />)
+    await settle()
+    let { trigger, content } = parts(container)
+
+    hover(trigger)
+    await settle()
+    escape(trigger)
+    await settle()
+    assert.equal(isOpen(content), true)
+
+    unhover(trigger)
+    await settle()
+    assert.equal(isOpen(content), false)
+    assert.deepEqual(reasons, [
+      [true, 'trigger-hover'],
+      [false, 'escape-key'],
+      [false, 'trigger-hover'],
+    ])
+  })
+
   it('waits for the delay on hover and opens nothing if the pointer leaves first', async (t) => {
     // Its own provider, so no tooltip that just closed in another test opens it at once.
     let { container } = mount(
