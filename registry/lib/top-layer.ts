@@ -41,7 +41,7 @@ export interface PopupExit {
    * operation took over. A popover that is closing already goes on.
    */
   close(popover: HTMLElement, done?: () => void, with_?: Element[]): void
-  /** Ends a running close now, as if its animations had ended. */
+  /** Ends a running close now, as if its animations had ended. Its animations ending later finish nothing more. */
   finish(): void
 }
 
@@ -67,8 +67,10 @@ export function createPopupExit(): PopupExit {
       operation++
       settle()
       let current = operation
+      let ended = false
       let finish = () => {
-        if (current !== operation) return
+        if (ended || current !== operation) return
+        ended = true
         settle()
         if (node.isConnected && node.matches(':popover-open')) node.hidePopover()
         done?.()
@@ -101,6 +103,13 @@ export function showPopup(node: HTMLElement, focus = true) {
   }
 }
 
+/**
+ * How a popup closes, decided when the close starts: through its exit, by
+ * the `PopupExit` given or its own with `true`, or at once with `false`,
+ * `null` or `undefined`.
+ */
+export type PopupExitDecision = (popover: HTMLElement) => PopupExit | boolean | null | undefined
+
 export interface TopLayerOptions {
   /** Whether it shows, or `null` to leave it alone, such as while the browser runs it natively before the script. */
   open: boolean | null
@@ -109,9 +118,11 @@ export interface TopLayerOptions {
   /**
    * How it closes: through its exit, run by its own operations or by the
    * `PopupExit` given, which its owner may finish early, or at once with
-   * `false`, such as for a panel another one replaces.
+   * `false`, such as for a panel another one replaces. A function decides
+   * when each close starts, from the closing popover and the state it reads
+   * then, such as whether another popup took its place.
    */
-  exit?: PopupExit | false
+  exit?: PopupExit | false | PopupExitDecision
   /** Called once a close finished and the popover is hidden. */
   onExited?: () => void
 }
@@ -134,10 +145,12 @@ export const topLayer: MixinFactory<HTMLElement, [options: TopLayerOptions]> = c
       handle.queueTask((node) => {
         let { open, focus = true, exit = own, onExited } = options
         if (open === null || !node.isConnected) return
-        if (exit && exit !== used) {
+        let adopt = (next: PopupExit) => {
+          if (next === used) return
           used.cancel()
-          used = exit
+          used = next
         }
+        if (exit && typeof exit !== 'function') adopt(exit)
         let shown = node.matches(':popover-open')
         if (open) {
           used.cancel()
@@ -149,12 +162,16 @@ export const topLayer: MixinFactory<HTMLElement, [options: TopLayerOptions]> = c
           if (used.closing) used.cancel()
           return
         }
-        if (exit === false) {
+        // A decision is made once per close: a close that is running already goes on.
+        if (typeof exit === 'function' && used.closing) return
+        let decided = typeof exit === 'function' ? exit(node) : exit
+        if (!decided) {
           used.cancel()
           node.hidePopover()
           onExited?.()
           return
         }
+        adopt(decided === true ? own : decided)
         used.close(node, onExited)
       })
       return handle.element
