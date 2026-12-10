@@ -119,6 +119,7 @@ export async function readRuns({
   repository,
   workflow,
   sha,
+  event,
   fetch = globalThis.fetch,
 }: {
   api: string
@@ -126,12 +127,44 @@ export async function readRuns({
   repository: string
   workflow: string
   sha: string
+  event?: string
   fetch?: typeof globalThis.fetch
 }): Promise<WorkflowRun[]> {
-  let runs: WorkflowRun[] = []
+  let filter = event ? `&event=${encodeURIComponent(event)}` : ''
+  return readPages({
+    url: (page) =>
+      `${api}/repos/${repository}/actions/workflows/${encodeURIComponent(workflow)}/runs?head_sha=${sha}${filter}&per_page=${pageSize}&page=${page}`,
+    list: 'workflow_runs',
+    what: 'runs',
+    of: sha,
+    token,
+    fetch,
+  }) as Promise<WorkflowRun[]>
+}
+
+/**
+ * Reads every page of a list the Actions API answers with, such as a
+ * workflow's runs or a run's jobs. Any answer but that list is an error, and
+ * the error never quotes the answer or the token.
+ */
+export async function readPages({
+  url,
+  list,
+  what,
+  of,
+  token,
+  fetch,
+}: {
+  url: (page: number) => string
+  list: string
+  what: string
+  of: string
+  token: string
+  fetch: typeof globalThis.fetch
+}): Promise<unknown[]> {
+  let items: unknown[] = []
   for (let page = 1; page <= maxPages; page += 1) {
-    let url = `${api}/repos/${repository}/actions/workflows/${encodeURIComponent(workflow)}/runs?head_sha=${sha}&per_page=${pageSize}&page=${page}`
-    let response = await fetch(url, {
+    let response = await fetch(url(page), {
       headers: {
         accept: 'application/vnd.github+json',
         authorization: `Bearer ${token}`,
@@ -140,15 +173,15 @@ export async function readRuns({
       signal: AbortSignal.timeout(30_000),
     })
     if (!response.ok) throw new Error(`the Actions API answered ${response.status}`)
-    let body = (await response.json().catch(() => undefined)) as
-      { total_count?: unknown; workflow_runs?: unknown } | undefined
-    if (!Array.isArray(body?.workflow_runs) || typeof body.total_count !== 'number') {
-      throw new Error('the Actions API answered without a list of runs')
+    let body = (await response.json().catch(() => undefined)) as Record<string, unknown> | undefined
+    let found = body?.[list]
+    if (!Array.isArray(found) || typeof body?.total_count !== 'number') {
+      throw new Error(`the Actions API answered without a list of ${what}`)
     }
-    runs.push(...(body.workflow_runs as WorkflowRun[]))
-    if (body.workflow_runs.length < pageSize || runs.length >= body.total_count) return runs
+    items.push(...found)
+    if (found.length < pageSize || items.length >= body.total_count) return items
   }
-  throw new Error(`the Actions API lists more than ${pageSize * maxPages} runs for ${sha}`)
+  throw new Error(`the Actions API lists more than ${pageSize * maxPages} ${what} for ${of}`)
 }
 
 /** Calls `read` up to `attempts` times, waiting between them, and throws the last error. */
