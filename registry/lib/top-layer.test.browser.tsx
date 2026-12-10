@@ -1,12 +1,12 @@
 import * as assert from 'remix/assert'
-import { css } from 'remix/component'
+import { createMixin, css } from 'remix/component'
 import type { Handle } from 'remix/component'
 import { render } from 'remix/component/test'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { createPopupExit, finishAnimations, topLayer } from '#remixcn/lib/top-layer.ts'
-import type { PopupExit } from '#remixcn/lib/top-layer.ts'
+import type { TopLayerOptions } from '#remixcn/lib/top-layer.ts'
 
 function wait(ms = 30) {
   return new Promise((resolve) => setTimeout(resolve, ms))
@@ -25,9 +25,18 @@ const exitStyles = css({
 interface Control {
   set(open: boolean): Promise<void>
   exited: number
+  /** Runs in a task the render queues before the popup's own, so after the render and before the close starts. */
+  afterRender?: () => void
 }
 
-function Popup(handle: Handle<{ control: Control; exit?: PopupExit | false; styles?: ReturnType<typeof css> }>) {
+const beforeTopLayer = createMixin<HTMLElement, [control: Control]>((handle) => (control) => {
+  handle.queueTask(() => control.afterRender?.())
+  return handle.element
+})
+
+type Exit = TopLayerOptions['exit']
+
+function Popup(handle: Handle<{ control: Control; exit?: Exit; styles?: ReturnType<typeof css> }>) {
   let open = false
   handle.props.control.set = async (next) => {
     open = next
@@ -42,6 +51,7 @@ function Popup(handle: Handle<{ control: Control; exit?: PopupExit | false; styl
         data-closed={open ? undefined : ''}
         mix={[
           styles,
+          beforeTopLayer(control),
           topLayer({
             open,
             exit,
@@ -57,7 +67,7 @@ function Popup(handle: Handle<{ control: Control; exit?: PopupExit | false; styl
   }
 }
 
-function mount(t: TestContext, props: { exit?: PopupExit | false; styles?: ReturnType<typeof css> } = {}) {
+function mount(t: TestContext, props: { exit?: Exit; styles?: ReturnType<typeof css> } = {}) {
   let control: Control = { set: async () => {}, exited: 0 }
   let result = render(<Popup control={control} {...props} />)
   t.after(result.cleanup)
@@ -136,6 +146,102 @@ describe('topLayer', () => {
     assert.equal(isShown(owned.popup), false)
     assert.equal(owned.popup.hasAttribute('inert'), false)
     assert.equal(owned.control.exited, 1)
+  })
+
+  it('decides its exit once per close, as the close starts, from the closing popover and the state then', async (t) => {
+    let state = { animate: true }
+    let calls: HTMLElement[] = []
+    let { control, popup } = mount(t, {
+      exit: (node) => {
+        calls.push(node)
+        return state.animate
+      },
+    })
+    await control.set(true)
+    await control.set(true)
+    assert.equal(calls.length, 0, 'idle on render and open')
+    await wait(300)
+
+    await control.set(false)
+    assert.equal(calls.length, 1)
+    assert.equal(calls[0], popup, 'given the closing popover itself')
+    assert.equal(isShown(popup), true, 'an animated result plays the exit')
+    assert.equal(popup.hasAttribute('inert'), true)
+    let properties = popup.getAnimations().map((animation) => (animation as CSSTransition).transitionProperty)
+    assert.deepEqual(properties.sort(), ['opacity', 'translate'])
+    await control.set(false)
+    assert.equal(calls.length, 1, 'a render during the exit decides nothing again')
+    await wait(140)
+    assert.equal(isShown(popup), true, 'the slower translate still runs')
+    await wait(200)
+    assert.equal(isShown(popup), false)
+    assert.equal(control.exited, 1)
+
+    await control.set(true)
+    await wait(300)
+    // The state changes after the render that closes it, and the decision still reads it.
+    control.afterRender = () => (state.animate = false)
+    await control.set(false)
+    assert.equal(calls.length, 2)
+    assert.equal(calls[1], popup, 'given the closing popover itself')
+    assert.equal(isShown(popup), false, 'an instant result hides in the same task')
+    assert.equal(popup.hasAttribute('inert'), false)
+    assert.equal(control.exited, 2)
+  })
+
+  it('completes an exit ended early once, also when its animations settle later, and a reopen leaves nothing stale', async (t) => {
+    let exit = createPopupExit()
+    let { control, popup } = mount(t, { exit })
+    await control.set(true)
+    await wait(300)
+
+    await control.set(false)
+    exit.finish()
+    exit.finish()
+    assert.equal(isShown(popup), false)
+    assert.equal(control.exited, 1)
+    await wait(400)
+    assert.equal(control.exited, 1, 'the animations that settled later complete nothing')
+
+    await control.set(true)
+    await wait(300)
+    await control.set(false)
+    await wait(30)
+    await control.set(true)
+    exit.finish()
+    await wait(400)
+    assert.equal(isShown(popup), true, 'the reopened popup stays')
+    assert.equal(control.exited, 1, 'the superseded close never completes')
+
+    await control.set(false)
+    await wait(400)
+    assert.equal(isShown(popup), false, 'a later close completes on its own')
+    assert.equal(control.exited, 2)
+  })
+
+  it('completes once without motion, as with reduced motion, and with no animation at all', async (t) => {
+    let reduced = mount(t, { styles: css({ transition: 'opacity 0s', '&[data-closed]': { opacity: 0 } }) })
+    let exit = createPopupExit()
+    let still = mount(t, { exit, styles: css({}) })
+    for (let { control, popup } of [reduced, still]) {
+      await control.set(true)
+      await control.set(false)
+      assert.equal(isShown(popup), false)
+      assert.equal(control.exited, 1)
+    }
+    exit.finish()
+    await wait(30)
+    assert.equal(still.control.exited, 1)
+
+    let done = 0
+    let element = document.createElement('div')
+    element.popover = 'manual'
+    document.body.append(element)
+    t.after(() => element.remove())
+    element.showPopover()
+    exit.close(element, () => done++)
+    exit.finish()
+    assert.equal(done, 1)
   })
 
   it('leaves alone a popup that closes while not shown, and one the browser hid during its exit', async (t) => {
