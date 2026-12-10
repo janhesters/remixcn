@@ -16,6 +16,12 @@ export interface ChangelogEntry {
 /** The user-facing changes on main, newest day first, from the merged pull requests (#449). */
 export const entries: ChangelogEntry[] = [
   {
+    day: '2026-12-10',
+    change:
+      'A Button that stays focusable while disabled ignores a pointer press: its pointerdown, mousedown and click no longer reach your mixins, while keys, hover and focus still do, so a tooltip can say why it waits',
+    prs: [1056],
+  },
+  {
     day: '2026-12-09',
     change: 'File Tree takes selectedPath={null} for no selected file, so an owner can clear the selection',
     prs: [997],
