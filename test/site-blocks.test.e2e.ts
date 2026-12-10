@@ -795,7 +795,9 @@ describe('the Blocks gallery', () => {
       // is over, so each wait reads the place, as message-scroller.test.e2e.ts does. Firefox scrolls one
       // wheel at most about a window's height, so the reader turns it in steps of 400px, each landing
       // where its distance puts it. A frame that moves the gallery meanwhile keeps a step from landing
-      // there, which fails the wait.
+      // there, which fails the wait. Each step starts from the place its wait accepted, and the last one is
+      // the place the gallery must keep: a later read would take a shift since that wait as the baseline
+      // (https://github.com/janhesters/remixcn/issues/1086).
       let frame = block(page, 'sidebar-10').locator('iframe')
       let target = await frame.evaluate((element) =>
         Math.min(
@@ -804,10 +806,12 @@ describe('the Blocks gallery', () => {
         ),
       )
       await page.mouse.move(5, 5)
-      for (let from = await place(); Math.abs(target - from) > 2; from = await place()) {
+      let landed = await place()
+      while (Math.abs(target - landed) > 2) {
+        let from = landed
         let to = from + Math.max(-400, Math.min(400, target - from))
         await page.mouse.wheel(0, to - from)
-        await explained(
+        let accepted = await explained(
           page.waitForFunction(
             ({ to, last }) => {
               let rect = document.querySelector('[data-docs-block="sidebar-10"] iframe')!.getBoundingClientRect()
@@ -816,6 +820,8 @@ describe('the Blocks gallery', () => {
               sample.lastScrollY = window.scrollY
               let shows = rect.top < window.innerHeight && rect.bottom > 0
               return still && Math.abs(window.scrollY - to) <= 2 && (!last || shows)
+                ? { scrollY: window.scrollY }
+                : null
             },
             { to, last: Math.abs(target - to) <= 2 },
             { polling: 100, timeout: 10_000 },
@@ -824,9 +830,9 @@ describe('the Blocks gallery', () => {
           page,
           watched,
         )
+        landed = (await accepted.jsonValue())!.scrollY
       }
       let shown = Date.now()
-      let landed = await place()
       await explained(
         framesDrawn(frame, 'Sidebar 10', 10_000),
         "Sidebar 10's frame draws two frames within 10s once it shows",
