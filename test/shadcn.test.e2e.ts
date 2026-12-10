@@ -782,6 +782,7 @@ export function InstalledPage() {
           'portal',
           'styles',
           'theme',
+          'top-layer',
         ])
         checkInstalled(app, payloads)
         mkdirSync(join(app, 'app/actions/public'), { recursive: true })
