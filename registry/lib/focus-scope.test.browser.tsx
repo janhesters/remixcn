@@ -521,7 +521,10 @@ describe('createFocusScope', () => {
     t.after(release)
     await nextFrame()
     assert.equal(focused(), 'Trigger')
+    // The toggle event comes as a task of its own, which WebKit may run after a frame (#1076).
+    let toggled = new Promise((resolve) => popup.addEventListener('toggle', resolve, { once: true }))
     popup.showPopover()
+    await toggled
     await nextFrame()
     assert.equal(focused(), 'First', 'a popover that opens wakes the focus')
   })
