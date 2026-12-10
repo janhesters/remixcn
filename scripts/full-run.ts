@@ -183,6 +183,13 @@ export function judgeJobs(
   }
 }
 
+/** An error's own short code or message, never an answer's body. */
+export function errorReason(error: unknown): string {
+  let cause = (error as { cause?: { code?: unknown } })?.cause?.code
+  if (typeof cause === 'string') return cause
+  return error instanceof Error ? error.message : 'an unknown error'
+}
+
 /** Reads each job's latest attempt in a run from the Actions API. */
 export async function readJobs({
   api,
@@ -240,8 +247,21 @@ export async function awaitFullRun(
   for (;;) {
     let run = newestFullRun(await read.runs(), { repository, workflowPath, identity })
     let judgment = judgeFullRun(run, identity)
-    if (judgment.verdict === 'pass')
-      return judgeJobs(await read.jobs(judgment.run.id), { run: judgment.run, attempt: judgment.attempt, expected })
+    if (judgment.verdict === 'pass') {
+      let { run: source, attempt } = judgment
+      let jobs: readonly RunJob[]
+      try {
+        jobs = await read.jobs(source.id)
+      } catch (error) {
+        return {
+          verdict: 'fail',
+          run: source,
+          attempt,
+          message: `The jobs of the full CI run ${attemptUrl(source, attempt)} can't be read: ${errorReason(error)}. Run this job again once the Actions API answers. ${fresh}`,
+        }
+      }
+      return judgeJobs(jobs, { run: source, attempt, expected })
+    }
     if (judgment.verdict === 'fail') return judgment
     if (now() + pollSeconds * 1000 > deadline) {
       let waited = waitSeconds > 0 ? `, after waiting ${Math.round(waitSeconds / 60)} minutes` : ''

@@ -10,6 +10,7 @@ import { parseArgs } from 'node:util'
 import { bindBase, readRuns, withRetries, workflowFile } from './base-proof.ts'
 import {
   attemptUrl,
+  errorReason,
   awaitFullRun,
   expectedJobs,
   type PullRequestRun,
@@ -54,7 +55,7 @@ let expected: string[]
 try {
   expected = expectedJobs(readFileSync(workflowPath, 'utf8'))
 } catch (error) {
-  fail(`The jobs CI names can't be read from ${workflowPath}: ${reason(error)}`)
+  fail(`The jobs CI names can't be read from ${workflowPath}: ${errorReason(error)}`)
 }
 
 let identity: RunIdentity = { kind: 'full', pullRequest, head, baseRef, merge: tested }
@@ -87,9 +88,10 @@ try {
     },
   )
 } catch (error) {
-  fail(
-    `The full CI run of head ${head} into ${baseRef} can't be read: ${reason(error)}. Run this job again, or push a commit or close and reopen the pull request to run full CI.`,
-  )
+  reuse = {
+    verdict: 'fail',
+    message: `The full CI runs of head ${head} into ${baseRef} can't be read: ${errorReason(error)}. Run this job again, or push a commit or close and reopen the pull request to run full CI.`,
+  }
 }
 
 let summary = [
@@ -114,13 +116,6 @@ function required(name: string): string {
 
 function git(...args: string[]): string {
   return execFileSync('git', args, { encoding: 'utf8' }).trim()
-}
-
-/** An error's own short code or message, never an answer's body. */
-function reason(error: unknown): string {
-  let cause = (error as { cause?: { code?: unknown } })?.cause?.code
-  if (typeof cause === 'string') return cause
-  return error instanceof Error ? error.message : 'an unknown error'
 }
 
 function appendSummary(text: string) {

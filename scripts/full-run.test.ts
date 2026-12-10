@@ -283,6 +283,26 @@ describe('awaitFullRun', () => {
     assert.equal(waiting.run?.id, 202)
   })
 
+  it("keeps the run and attempt it chose when that run's jobs can't be read", async () => {
+    let judgment = await awaitFullRun(
+      {
+        runs: async () => [run({ run_attempt: 2 })],
+        jobs: async () => {
+          throw new Error('the Actions API answered 404')
+        },
+      },
+      options(clock()),
+    )
+
+    assert.equal(judgment.verdict, 'fail')
+    assert.equal(judgment.run?.id, 200)
+    assert.equal('attempt' in judgment && judgment.attempt, 2)
+    assert.match(
+      judgment.message,
+      /^The jobs of the full CI run https:\/\/github\.com\/acme\/widgets\/actions\/runs\/200\/attempts\/2 can't be read: the Actions API answered 404\./,
+    )
+  })
+
   it('fails at once without a full run of this tuple, such as after a new head or base, and waits for none', async () => {
     let at = clock()
     let judgment = await awaitFullRun(
@@ -404,8 +424,10 @@ describe('check-full-run', () => {
     assert.equal(unavailable.status, 1)
     assert.match(
       unavailable.stdout,
-      /::error title=Full run::The full CI run of head \w+ into main can't be read: the Actions API answered 502/,
+      /::error title=Full run::The full CI runs of head \w+ into main can't be read: the Actions API answered 502/,
     )
+    assert.ok(unavailable.summary.includes('- Source run: none'))
+    assert.match(unavailable.summary, /^- Result: The full CI runs of head \w+ into main can't be read/m)
 
     current = [s.full()]
     let moved = await runScript(cli, s.directory, { ...s.env, HEAD_SHA: 'd'.repeat(40) })
@@ -425,7 +447,15 @@ describe('check-full-run', () => {
     list = 404
     let unreadable = await runScript(cli, s.directory, s.env)
     assert.equal(unreadable.status, 1)
-    assert.match(unreadable.stdout, /can't be read: the Actions API answered 404/)
+    assert.match(
+      unreadable.stdout,
+      /::error title=Full run::The jobs of the full CI run https:\/\/github\.com\/acme\/widgets\/actions\/runs\/200\/attempts\/1 can't be read: the Actions API answered 404\. Run this job again/,
+    )
+    assert.ok(unreadable.summary.includes('- Source run: https://github.com/acme/widgets/actions/runs/200/attempts/1'))
+    assert.match(
+      unreadable.summary,
+      /^- Result: The jobs of the full CI run .* can't be read: the Actions API answered 404\./m,
+    )
   })
 
   it('refuses a run of another event and a pull request number it can’t read', async (t) => {
