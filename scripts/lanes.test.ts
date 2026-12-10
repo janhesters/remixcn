@@ -15,6 +15,8 @@ import {
   planLanes,
   planShards,
   readPassCount,
+  serverProject,
+  serverSiteBuildFiles,
   siteBuildFiles,
   splitFiles,
   testFiles,
@@ -432,5 +434,66 @@ describe('the end-to-end shards', () => {
   it('give a lane without shards no files, so its script finds them', () => {
     let browser = lanes.find((lane) => lane.name === 'browser')!
     assert.deepEqual(laneFiles(browser, workspace, { project: 'webkit' }), [])
+  })
+})
+
+describe('the server shards', () => {
+  let server = lanes.find((lane) => lane.name === 'test')!
+  let workspace = listWorkspaceFiles(root)
+  let suite = testFiles(server, workspace)
+  let seconds = server.shards!.seconds[serverProject]!
+  let shardsOf = (files: string[], count = 2) =>
+    Array.from({ length: count }, (_, i) => laneFiles(server, files, { shard: { index: i + 1, count } }))
+
+  it("cover the workspace's server files once in two shards, without fixtures, and no shard is empty (#1079)", () => {
+    assert.ok(suite.length > 2)
+    assert.ok(suite.every((file) => !file.startsWith('test/fixtures/')))
+    let shards = shardsOf(workspace)
+    for (let shard of shards) assert.ok(shard.length > 0)
+    assert.deepEqual(shards.flat().sort(), suite)
+  })
+
+  it('take a new server file into exactly one shard', () => {
+    let added = 'test/zz-new.test.ts'
+    let shards = shardsOf([...workspace, added])
+    assert.equal(shards.flat().filter((file) => file === added).length, 1)
+    assert.deepEqual(shards.flat().sort(), [...suite, added].sort())
+  })
+
+  it("split the same way, whatever the workspace's order", () => {
+    assert.deepEqual(shardsOf([...workspace].reverse()), shardsOf(workspace))
+  })
+
+  it("run the files that share the run's site build in one shard, first there, so the shards build it once", () => {
+    let users = suite.filter((file) =>
+      /\b(?:siteBuild|beforeDocsSiteBuild)\(/.test(readFileSync(join(root, file), 'utf8')),
+    )
+    assert.deepEqual(users, ['apps/docs/build.test.ts', 'test/pages-registry.test.ts'])
+    assert.deepEqual(
+      suite.filter((file) => serverSiteBuildFiles.test(file)),
+      users,
+    )
+    let building = shardsOf(workspace).filter((shard) => shard.some((file) => serverSiteBuildFiles.test(file)))
+    assert.equal(building.length, 1)
+    assert.deepEqual(building[0]!.slice(0, users.length).sort(), users)
+  })
+
+  it('start the other shard with the longest file, and keep the shards within a tenth of each other', () => {
+    let longest = Object.entries(seconds).sort(([, a], [, b]) => b - a)[0]![0]
+    let plan = laneShardPlan(server, workspace, { count: 2 })
+    assert.ok(plan.shards.some((shard) => shard.files[0] === longest))
+    let [a, b] = plan.shards.map((shard) => shard.seconds)
+    assert.ok(Math.abs(a! - b!) <= Math.max(a!, b!) / 10, `${a} and ${b}`)
+  })
+
+  it('run every file, longest first after the shared build, and then the glob in a run of the whole lane', () => {
+    let files = laneFiles(server, workspace)
+    assert.equal(files.at(-1), '**/*.test.{ts,tsx}')
+    assert.deepEqual(files.slice(0, -1).sort(), suite)
+  })
+
+  it('time only files that exist', () => {
+    assert.deepEqual(Object.keys(server.shards!.seconds), [serverProject])
+    for (let file of Object.keys(seconds)) assert.ok(suite.includes(file), file)
   })
 })

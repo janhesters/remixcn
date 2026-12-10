@@ -84,28 +84,38 @@ function readCheck(args: string) {
 }
 
 /**
- * Lists what an event's CI jobs run: every lane once without a project, and a
- * browser lane's files in each project, each file once for every shard that
- * names it, so a file left out or run twice shows.
+ * Lists what an event's CI jobs run: every lane without a project once, apart
+ * from the server shards, and the files of each shard of the server lane and
+ * of a browser lane in each project, each file once for every shard that names
+ * it, so a file left out or run twice shows.
  */
 function coverage(checks: { static: string; tests: string[] }) {
   let workspace = listWorkspaceFiles(root)
-  let runs = [...checks.static.split(' ').map((lane) => readCheck(lane)), ...checks.tests.map(readCheck)]
-  let plain = runs.flatMap((run) => run.lanes.filter((name) => !lanes.find((lane) => lane.name === name)!.perProject))
+  let runs = [readCheck(checks.static), ...checks.tests.map(readCheck)]
+  let plain: string[] = []
+  let server: Record<string, string[]> = {}
   let browser: Record<string, string[]> = {}
   for (let run of runs) {
     for (let name of run.lanes) {
       let lane = lanes.find((candidate) => candidate.name === name)!
-      if (!lane.perProject) continue
+      let shard = run.shard && lane.shards ? parseShard(run.shard) : undefined
+      if (!lane.perProject) {
+        if (!shard) plain.push(name)
+        else {
+          let files = laneFiles(lane, workspace, { shard })
+          assert.ok(files.length > 0, `${run.lanes.join(' ')} ${run.shard} has files`)
+          ;(server[name] ??= []).push(...files)
+        }
+        continue
+      }
       for (let project of run.projects) {
-        let shard = run.shard && lane.shards ? parseShard(run.shard) : undefined
         let files = shard ? laneFiles(lane, workspace, { project, shard }) : testFiles(lane, workspace)
         assert.ok(files.length > 0, `${run.lanes.join(' ')} ${project} ${run.shard} has files`)
         ;(browser[`${name} ${project}`] ??= []).push(...files)
       }
     }
   }
-  return { plain: plain.sort(), browser }
+  return { plain: plain.sort(), server, browser }
 }
 
 describe('CI', () => {
@@ -176,14 +186,14 @@ describe('CI', () => {
     )
     assert.match(
       job('static'),
-      /- name: Run the checks\n {8}timeout-minutes: 12\n {8}run: bun run check \$LANES --diagnostics \.diagnostics$/m,
+      /- name: Run the checks\n {8}timeout-minutes: 12\n {8}run: bun run check \$CHECK --diagnostics \.diagnostics$/m,
     )
   })
 
-  it('runs the same fourteen jobs for every event, CI included, so a pull request runs what main runs (#1039, #1072)', () => {
+  it('runs the same fifteen jobs for every event, CI included, so a pull request runs what main runs (#1039, #1072, #1079)', () => {
     let { tests } = readCiChecks(ci)
 
-    assert.equal(1 + tests.length + 1, 14)
+    assert.equal(1 + tests.length + 1, 15)
     for (let key of ['static', 'tests']) {
       assert.equal(job(key).match(/github\.event_name/g)?.length, 1, `${key} reads the event only to skip a text edit`)
     }
@@ -198,18 +208,20 @@ describe('CI', () => {
     assert.deepEqual(browser, [{ lanes: ['browser'], projects: [...ciProjects], shard: undefined }])
   })
 
-  it('runs every lane, the browser and end-to-end tests in every engine, each file once', () => {
-    let { plain, browser } = coverage(readCiChecks(ci))
+  it('runs every lane, the server tests in their shards, and the browser and end-to-end tests in every engine, each file once', () => {
+    let { plain, server, browser } = coverage(readCiChecks(ci))
     let workspace = listWorkspaceFiles(root)
     let lane = (name: string) => lanes.find((candidate) => candidate.name === name)!
 
     assert.deepEqual(
-      plain,
+      [...plain, ...Object.keys(server)].sort(),
       lanes
         .filter((candidate) => !candidate.perProject)
         .map((candidate) => candidate.name)
         .sort(),
     )
+    assert.deepEqual(Object.keys(server), ['test'])
+    assert.deepEqual(server.test!.sort(), testFiles(lane('test'), workspace))
     for (let project of ciProjects) {
       assert.deepEqual(browser[`browser ${project}`], testFiles(lane('browser'), workspace), project)
       assert.deepEqual(browser[`e2e ${project}`]!.sort(), testFiles(lane('e2e'), workspace), project)
@@ -234,10 +246,24 @@ describe('CI', () => {
     }
   })
 
+  it('splits the server tests in two, one shard in the static job with the site build and one beside the formatting check (#1079)', () => {
+    let { static: staticCheck, tests } = readCiChecks(ci)
+    let server = [staticCheck, ...tests].map(readCheck).filter((check) => check.lanes.includes('test'))
+
+    assert.deepEqual(server, [
+      {
+        lanes: ['lint', 'typecheck', 'components', 'secrets', 'build', 'registry', 'site', 'test'],
+        projects: [],
+        shard: '1/2',
+      },
+      { lanes: ['format', 'test'], projects: [], shard: '2/2' },
+    ])
+  })
+
   it('reads the static lanes and the test matrix only as plain values, never picked per event', () => {
     let perEvent = ci.replace(
-      /^ {6}LANES: (.+)$/m,
-      "      LANES: ${{ github.event_name == 'pull_request' && 'format' || '$1' }}",
+      /^ {6}CHECK: (.+)$/m,
+      "      CHECK: ${{ github.event_name == 'pull_request' && 'format' || '$1' }}",
     )
     assert.throws(() => readCiChecks(perEvent), /no longer plain lists/)
   })

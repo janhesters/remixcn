@@ -1,6 +1,7 @@
 import { stripVTControlCharacters } from 'node:util'
 
 import { e2eSeconds } from './e2e-timings.ts'
+import { serverSeconds } from './server-timings.ts'
 
 /** The Playwright projects CI runs every browser lane in. */
 export const ciProjects = ['chromium', 'firefox', 'webkit']
@@ -31,7 +32,9 @@ export interface Lane {
    * such as the site build: a pattern's files go to one shard, or a
    * `SharedSetup`'s to as many shards as its `parts`, each with its own run of
    * the setup, and start first there, so they wait for that setup side by side
-   * instead of beside other files' load (#366, #496).
+   * instead of beside other files' load (#366, #496). A lane that runs in no
+   * Playwright project, such as the server tests, keeps both under
+   * `serverProject` (#1079).
    */
   shards?: {
     glob: string
@@ -77,6 +80,17 @@ export const siteBuildFiles = /^test\/site(-[a-z]+)*\.test\.e2e\.ts$/
  */
 export const webkitSiteBuild: SharedSetup = { files: siteBuildFiles, parts: 3, setupSeconds: 58 }
 
+/** Where a lane that runs in no Playwright project keeps its shards' times and shared setups. */
+export const serverProject = 'server'
+
+/**
+ * The server files that share the run's site build through `siteBuild()` in
+ * `test/site-run.ts`: the site build's own tests and the Pages artifact's. They
+ * run in one shard, so CI's server shards build the site once, as the whole
+ * lane does (#1079).
+ */
+export const serverSiteBuildFiles = /^(apps\/docs\/build|test\/pages-registry)\.test\.ts$/
+
 export const lanes: Lane[] = [
   { name: 'format', script: 'check:format', checks: 'Prettier formatting' },
   { name: 'lint', script: 'lint', checks: 'oxlint correctness rules' },
@@ -86,6 +100,11 @@ export const lanes: Lane[] = [
     script: 'test',
     checks: 'server tests',
     tests: { pattern: /\.test\.tsx?$/, label: '*.test.{ts,tsx}' },
+    shards: {
+      glob: '**/*.test.{ts,tsx}',
+      seconds: { [serverProject]: serverSeconds },
+      together: { [serverProject]: [serverSiteBuildFiles] },
+    },
   },
   {
     name: 'browser',
@@ -320,7 +339,7 @@ export function splitFiles(
 
 /** The plan of a sharded lane's test files in `count` shards, by the project's times and shared setups. */
 export function laneShardPlan(lane: Lane, files: string[], options: { project?: string; count: number }): ShardPlan {
-  let project = lane.perProject ? options.project : undefined
+  let project = lane.perProject ? options.project : serverProject
   let together = project === undefined ? [] : (lane.shards?.together?.[project] ?? [])
   return planShards(testFiles(lane, files), options.count, fileSeconds(lane, project), together)
 }
