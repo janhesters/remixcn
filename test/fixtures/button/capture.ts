@@ -1,7 +1,8 @@
 // Captures the Button and Button Group examples in headless Chromium for UI
 // reviews: desktop and narrow pages in both themes, the loading button while
-// it keeps focus in dark mode, a focused group part in forced colors, and the
-// Button Group section on a narrow screen with text at 200%.
+// it keeps focus in dark mode, the press guard's disabled button keeping focus
+// after a press, a focused group part in forced colors, and the Button Group
+// section on a narrow screen with text at 200%.
 // Run `bun run capture:button-examples`.
 import { mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -47,6 +48,22 @@ const shots: Shot[] = [
       await button.focus()
       await page.keyboard.press('Enter')
       await page.getByRole('button', { name: 'Saving template…' }).waitFor()
+    },
+  },
+  {
+    name: 'press-guard-focus-light',
+    width: desktop,
+    colorScheme: 'light',
+    clip: '[data-example="Press guard"]',
+    async prepare(page) {
+      // Keyboard focus on the disabled Send, then a real press on it, which logs nothing and keeps focus.
+      await page.getByRole('textbox', { name: 'Reference' }).focus()
+      await page.keyboard.press('Tab')
+      let box = (await page
+        .locator('[data-example="Press guard"]')
+        .getByRole('button', { name: 'Send' })
+        .boundingBox())!
+      await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
     },
   },
   {

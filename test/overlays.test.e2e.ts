@@ -467,12 +467,27 @@ describe('Popover, Hover Card and Tooltip examples', () => {
     assert.ok(near(placed.bottom, area.y - 4), `bottom ${placed.bottom}`)
   })
 
-  it('show the tooltip of a disabled button that keeps focus', async (t) => {
+  it('show the tooltip of a disabled button that keeps focus, from keyboard focus and from hover, and keep it when pressed', async (t) => {
     let { page } = await open(t)
+    let disabled = example(page, 'tooltip-disabled')
+    let content = await popup(page, 'tooltip-disabled', 'tooltip')
     await tabInto(page, 'tooltip-disabled')
 
     assert.equal(await focused(page), 'Disabled')
-    await page.locator(`${await popup(page, 'tooltip-disabled', 'tooltip')}[data-open]`).waitFor()
+    await page.locator(`${content}[data-open]`).waitFor()
+
+    // The heading's click moves focus away and closes it, and the pointer opens it again.
+    await disabled.locator('h3').click()
+    await waitOpen(page, content, false)
+    let trigger = disabled.getByRole('button', { name: 'Disabled' })
+    await trigger.hover()
+    await page.locator(`${content}[data-open]`).waitFor()
+
+    // The press runs nothing on the disabled trigger, so the tooltip that says why stays.
+    await page.mouse.down()
+    await page.mouse.up()
+    assert.equal(await isOpen(page, content), true)
+    assert.equal(await trigger.getAttribute('aria-disabled'), 'true')
   })
 
   it('open the next tooltip of a toolbar at once', async (t) => {

@@ -33,6 +33,8 @@ import {
 } from '../../../registry/examples/button-group-example.tsx'
 import { Button } from '#remixcn/ui/button.tsx'
 
+import { PressGuard } from './islands.tsx'
+
 interface ScriptEntry {
   href: string
   importMap: ImportMapData
@@ -238,6 +240,12 @@ export function ButtonExamples(handle: Handle<{ stylesheets: string[]; script: S
                   App layer
                 </Button>
               </div>
+            </Example>
+            <Example
+              title="Press guard"
+              description="A disabled submit button that keeps focus. Its presses log here until you unlock it."
+            >
+              <PressGuard action="/echo" />
             </Example>
             <Example
               title="Server only"

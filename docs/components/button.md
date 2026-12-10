@@ -32,7 +32,7 @@ Takes every prop of a native `<button>`, and:
 
 The button renders `data-slot="button"`, `data-variant` and `data-size`, so an app rule can target one variant.
 
-`disabled` disables the button natively. With `focusableWhenDisabled`, or when you mark it `aria-disabled="true"` yourself, a disabled button stays in the tab order while it runs in the browser: it renders `aria-disabled="true"` instead and cancels its clicks before your handlers run, so it neither submits, resets nor calls them.
+`disabled` disables the button natively. With `focusableWhenDisabled`, or when you mark it `aria-disabled="true"` yourself, a disabled button stays in the tab order while it runs in the browser: it renders `aria-disabled="true"` instead and cancels its `pointerdown`, `mousedown` and `click` before your handlers run, so a press neither submits, resets nor calls them. Enter, Space and a form's implicit submission activate a native button with a click, so the same guard stops them. Other keys, such as Tab, Escape and the arrow keys, hover and focus still reach your handlers, so a tooltip can say why the button waits.
 
 Button runs in the browser inside a client entry, like any component that handles events. It isn't a client entry itself, because your mixins can't cross from the server to the browser: Remix serializes an entry's props to JSON. So before hydration, and on a page that only renders on the server, a disabled or aria-disabled button is disabled natively. It never submits there, but it leaves the tab order. That's fine on a static page, where nothing changes the disabled state while a button has focus.
 
@@ -61,7 +61,7 @@ Returns the mixins that give any element a button's look, plus `data-slot`, `dat
 | `Button` on Base UI's `Button` | `Button`, a native `<button>` | |
 | Base UI's default `type="button"` | Same default | Base UI's usage guidelines ask for an explicit `type="submit"` too |
 | `disabled` | Native `disabled` | |
-| `focusableWhenDisabled` | Same prop | Base UI sets `aria-disabled` and skips your handlers. RemixCN does so while it runs in the browser and cancels the click, which also stops submit and reset. A button you mark `aria-disabled` behaves the same. Before hydration, and outside a client entry, both are natively disabled |
+| `focusableWhenDisabled` | Same prop | Base UI sets `aria-disabled` and skips your press and click handlers. RemixCN does so while it runs in the browser: as Remix UI's `button()` does, it cancels `pointerdown`, `mousedown` and `click` in the capture phase, which also stops submit and reset. A button you mark `aria-disabled` behaves the same. Base UI also skips your key handlers; RemixCN leaves keys to them and to the native button, whose Enter and Space send a click the guard cancels. Before hydration, and outside a client entry, both are natively disabled |
 | `render` and `nativeButton={false}` | Not ported | `buttonVariants()` on the native element replaces them. shadcn's docs advise against rendering links through Button, because Base UI adds `role="button"` |
 | `buttonVariants` (cva class names) | `buttonVariants()`, returning mixins | Adds the data attributes, so a link in a Button Group joins its neighbors |
 | Variants and sizes in `style-nova.css`, shadcn's default style (#232) | Same names and measures: `rounded-lg`, `h-8` by default, `h-7` with `text-[0.8rem]` for `sm`, no shadow on `outline` | Tailwind classes become theme tokens, such as `h-8` to a minimum height of `calc(var(--spacing) * 8)`, so a long label may wrap |
