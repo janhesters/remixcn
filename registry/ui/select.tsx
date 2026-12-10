@@ -545,8 +545,16 @@ export function Select<Value extends string = string>(handle: Handle<SelectProps
         announceChange()
       }
     }
-    if (invalid && native?.checkValidity()) invalid = false
+    // A controlled value reaches the native select only at the owner's render, which checks it then.
+    if (!isControlled()) settleValidity()
     void handle.update()
+    return true
+  }
+
+  /** Clears a failed required check once the native select holds a valid value, without the invalid event checkValidity() fires. */
+  function settleValidity() {
+    if (!invalid || !native?.validity.valid) return false
+    invalid = false
     return true
   }
 
@@ -567,10 +575,6 @@ export function Select<Value extends string = string>(handle: Handle<SelectProps
     unannounced = null
     if (!native || !before || sameValues(before, readNative())) return
     announceChange()
-    if (invalid && native.checkValidity()) {
-      invalid = false
-      void handle.update()
-    }
   }
 
   function firstEnabled(from: ItemRecord[]) {
@@ -896,6 +900,7 @@ export function Select<Value extends string = string>(handle: Handle<SelectProps
         syncNative()
         syncForm()
         announce()
+        if (settleValidity()) void handle.update()
       })
     }
 
