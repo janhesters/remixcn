@@ -7,16 +7,24 @@
 # tests of every engine, and three end-to-end shards in Chromium and four in
 # Firefox and WebKit, fourteen jobs with the static checks and CI (#1072).
 # Every event runs the same jobs, so a pull request runs the end-to-end tests
-# main runs (#1039). The CI job at the end is the one check branch protection
-# requires.
+# main runs (#1039), apart from an edit of a pull request's title or text,
+# which changes no code: it runs only the CI job, which reports the newest
+# full run of the same head, base and tested merge (#1078). The CI job at the
+# end is the one check branch protection requires.
 name: CI
+
+# A pull request's run names what it tests, from the event and the merge it
+# checks out, and whether it's a full run or an edit's, so an edit finds its
+# full run in the Actions API, also while that run still waits. Other runs
+# keep GitHub's own name. The quotes keep YAML from reading " #" as a comment.
+run-name: "${{ github.event_name == 'pull_request' && format('CI {0} of #{1}: head {2}, base {3}, merge {4}', (github.event.action == 'edited' && !github.event.changes.base) && 'edit' || 'full', github.event.pull_request.number, github.event.pull_request.head.sha, github.event.pull_request.base.ref, github.sha) || ' ' }}"
 
 on:
   # GitHub's default pull request events leave out a change of base, so a
   # stacked pull request moved to main would keep the result of its old base.
-  # `edited` runs every job again then, and after an edit of the title or
-  # text too: skipping them would report a skipped CI, which branch
-  # protection counts as passing (#1039).
+  # `edited` runs every job again then (#1039). An edit of only the title or
+  # text runs the CI job alone, which still reports a verdict, since branch
+  # protection counts a skipped CI as passing (#1078).
   pull_request:
     types: [opened, synchronize, reopened, edited]
   push:
@@ -33,15 +41,19 @@ permissions:
   contents: read
 
 # A pull request runs only its latest head and base: a push or a new base
-# cancels its older run, and an edit of its title or text waits for it. Every
-# run on main finishes, so one push never cancels or replaces another's run.
+# cancels its older full run. An edit of its title or text has a group of its
+# own, so it never cancels or replaces a full run, running or pending, and a
+# newer edit replaces an older one. Every run on main finishes, so one push
+# never cancels or replaces another's run.
 concurrency:
-  group: ${{ github.event_name == 'pull_request' && format('ci-pr-{0}', github.event.pull_request.number) || format('ci-{0}-{1}', github.event_name, github.run_id) }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' && (github.event.action != 'edited' || github.event.changes.base.ref.from != null) }}
+  group: ${{ github.event_name == 'pull_request' && format('ci-pr-{0}-{1}', github.event.pull_request.number, (github.event.action == 'edited' && !github.event.changes.base) && 'edit' || 'full') || format('ci-{0}-{1}', github.event_name, github.run_id) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   static:
     name: Static checks
+    # An edit of a pull request's title or text runs only the CI job.
+    if: ${{ !(github.event_name == 'pull_request' && github.event.action == 'edited' && !github.event.changes.base) }}
     runs-on: ubuntu-24.04
     # GitHub's home and workspace belong to the runner's user, which Firefox
     # needs, and Chromium shares the host's memory.
@@ -102,6 +114,7 @@ jobs:
 
   tests:
     name: ${{ matrix.check }}
+    if: ${{ !(github.event_name == 'pull_request' && github.event.action == 'edited' && !github.event.changes.base) }}
     runs-on: ubuntu-24.04
     container:
       image: mcr.microsoft.com/playwright:v1.64.1-noble
@@ -178,7 +191,10 @@ jobs:
   # main, it also proves the base: the main commit under the merge every job
   # tested must have a green CI run of its own push (#1039). It reads that
   # run with a read-only token, and a push or the nightly needs no proof, so
-  # main's own run never waits for an earlier one.
+  # main's own run never waits for an earlier one. On an edit of a pull
+  # request's title or text, which runs no other job, it reports the newest
+  # full run of the same head, base and tested merge instead, and proves the
+  # base again, since a newer run on main may have turned it red (#1078).
   ci:
     name: CI
     needs: [static, tests]
@@ -196,10 +212,16 @@ jobs:
           RESULTS: ${{ join(needs.*.result, ' ') }}
           EVENT: ${{ github.event_name }}
           REF: ${{ github.ref }}
+          TEXT_EDIT: ${{ github.event_name == 'pull_request' && github.event.action == 'edited' && !github.event.changes.base }}
         run: |
           if [ "$EVENT" = workflow_dispatch ] && [ "$REF" != refs/heads/main ]; then
             echo "A manual run checks main, not $REF."
             exit 1
+          fi
+          if [ "$TEXT_EDIT" = true ]; then
+            echo "An edit of the title or text runs no job: static: ${STATIC:-missing}, tests: ${TESTS:-missing}."
+            echo "The full run of the same head, base and tested merge decides."
+            exit 0
           fi
           echo "static: ${STATIC:-missing}"
           echo "tests: ${TESTS:-missing}"
@@ -222,13 +244,27 @@ jobs:
         with:
           node-version: ${{ inputs.node || '24.3.0' }}
           package-manager-cache: false
+      # Waits up to twelve minutes for the newest full run, queued or running,
+      # and fails one that's red, canceled, missing, of another head, base or
+      # merge, without every job's success, or still running after that.
+      - name: Reuse the full run
+        if: ${{ !cancelled() && github.event_name == 'pull_request' && github.event.action == 'edited' && !github.event.changes.base }}
+        timeout-minutes: 13
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: node scripts/check-full-run.ts --wait-minutes 12
       # Waits up to ten minutes for a base run still going, such as main's run
       # of a push that landed just before, and fails a base that's red,
-      # canceled, unknown, of another commit, or still running after that.
+      # canceled, unknown, of another commit, or still running after that. An
+      # edit, whose full run proved the base already, waits one minute, so
+      # both waits fit the job's limit.
       - name: Prove the base
         if: ${{ !cancelled() }}
         timeout-minutes: 12
         env:
           GITHUB_TOKEN: ${{ github.token }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: node scripts/check-base.ts --wait-minutes 10
+          WAIT_MINUTES: ${{ (github.event_name == 'pull_request' && github.event.action == 'edited' && !github.event.changes.base) && '1' || '10' }}
+        run: node scripts/check-base.ts --wait-minutes "$WAIT_MINUTES"
