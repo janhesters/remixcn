@@ -313,6 +313,29 @@ for (let strategy of ['auto', 'measure'] as const) {
       })
     }
 
+    it('sizes an inline fixed popup as wide as its anchor inside a scaled ancestor, scaling the width once', async (t) => {
+      let { anchor, floating, gap, ...parts } = setupInline(t, 'transform: scale(1.5, 0.75); transform-origin: 0 0')
+      floating.style.width = 'var(--anchor-width)'
+      start(t, floating, anchor, { strategy, align: 'start', sideOffset: 4 })
+      await nextFrame()
+
+      let anchorBox = box(anchor)
+      assert.equal(anchorBox.right - anchorBox.left, 60)
+      assert.deepEqual(
+        { left: box(floating).left, right: box(floating).right },
+        { left: anchorBox.left, right: anchorBox.right },
+      )
+      assert.equal(floating.style.getPropertyValue('--anchor-width'), '40px')
+      assert.deepEqual(gap(), { x: 0, y: 3 })
+
+      parts.ancestor.scrollTop = 30
+      await nextFrame()
+      assert.deepEqual(
+        { left: box(floating).left, right: box(floating).right },
+        { left: box(anchor).left, right: box(anchor).right },
+      )
+    })
+
     it('keeps an inline fixed popup at its gap when a translated static body with a margin contains it', async (t) => {
       let frame = await openFrame(t, new URL('./anchor-position.ts', import.meta.url), { width: 600, height: 400 })
       frame.document.body.style.cssText = 'margin: 12px; transform: translate(24px, 20px)'
