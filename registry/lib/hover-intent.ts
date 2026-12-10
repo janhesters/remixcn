@@ -1,6 +1,6 @@
 // RemixCN Hover intent: https://remixcn.com/
 // Copyright (c) 2026 Jan Hesters. MIT License.
-// Adapted from Base UI (MIT, Copyright (c) 2019 Material-UI SAS).
+// Adapted from Base UI (MIT, Copyright (c) 2019 Material-UI SAS) and Remix (MIT, Copyright (c) 2025 Shopify Inc.).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { createMixin } from 'remix/component'
 import type { MixinFactory } from 'remix/component'
@@ -55,7 +55,9 @@ export function isInSafeArea(point: Point, anchor: Rect, floating: Rect): boolea
 // close delay. Without openOnFocus, only the pointer opens it, as a submenu. A hoverable popup stays open while the pointer is on it, or on
 // its way there across the gap. Touch pointers never open it, so the first
 // tap on a link still follows it. It only asks: the popup's owner decides and
-// passes the new `open` state back with `update()`.
+// passes the new `open` state back with `update()`. An owner that closes the
+// popup itself, as a tooltip on Escape, calls `dismiss()`, so the hover and
+// focus on it then don't open it again until they leave and come back.
 
 export type HoverIntentReason = 'trigger-hover' | 'trigger-focus' | 'trigger-press' | 'focus-out'
 
@@ -86,11 +88,23 @@ export interface HoverIntentOptions {
   trackFocus?: boolean
   /** Whether to ignore hover and focus, and cancel a pending change (defaults to `false`). */
   disabled?: boolean
+  /**
+   * Receives the helper once it runs, and a signal that aborts once it's
+   * released, so the owner can call `dismiss()` when it closes the popup itself.
+   * Read once, when the helper starts.
+   */
+  connect?: (intent: HoverIntent, signal: AbortSignal) => void
 }
 
 export interface HoverIntent {
   /** Replaces the options, such as the new `open` state. A pending change that no longer applies stops. */
   update(options: HoverIntentOptions): void
+  /**
+   * Says the owner closed the popup itself, such as on Escape. The hover and
+   * focus that held it open no longer count, and a pending change stops, so it
+   * stays closed until the pointer comes back or focus returns.
+   */
+  dismiss(): void
   /** Removes every listener and timer. Safe to call twice. */
   release(): void
 }
@@ -118,6 +132,8 @@ export function createHoverIntent(trigger: HTMLElement, initial: HoverIntentOpti
   let overPopup = false
   let bridging = false
   let focused = false
+  // Set while the pointer that rested on the trigger or the popup at a dismissal hasn't moved off the trigger.
+  let pointerHeld: AbortController | null = null
   let timer = 0
   let pending: { open: boolean; reason: HoverIntentReason; delay: number; event?: Event } | null = null
 
@@ -170,6 +186,39 @@ export function createHoverIntent(trigger: HTMLElement, initial: HoverIntentOpti
     } else if (!pending?.open) start({ open: true, reason, delay, event })
   }
 
+  // The pointer and focus that are on the trigger or the popup now count again only once they leave and come back.
+  function suppress() {
+    let resting = overTrigger || overPopup
+    overTrigger = false
+    overPopup = false
+    focused = false
+    stopBridge()
+    cancel()
+    if (resting) holdPointer()
+    else releasePointer()
+  }
+
+  // A popup that covered the trigger and goes makes the browser send the trigger a pointerenter, though the pointer
+  // never moved. Until the pointer that rested there moves off the trigger, its entering doesn't count. A pointer
+  // that was elsewhere isn't held, so its first hover counts.
+  function holdPointer() {
+    releasePointer()
+    pointerHeld = new AbortController()
+    document.addEventListener(
+      'pointermove',
+      (event) => {
+        if (event.pointerType === 'touch') return
+        if (!contains(trigger, event.composedPath()[0] ?? event.target)) releasePointer()
+      },
+      { capture: true, passive: true, signal: AbortSignal.any([pointerHeld.signal, controller.signal]) },
+    )
+  }
+
+  function releasePointer() {
+    pointerHeld?.abort()
+    pointerHeld = null
+  }
+
   function resolveDelay() {
     let { delay = 0 } = options
     return typeof delay === 'function' ? delay() : delay
@@ -213,7 +262,7 @@ export function createHoverIntent(trigger: HTMLElement, initial: HoverIntentOpti
     element.addEventListener(
       'pointerenter',
       (event) => {
-        if (event.pointerType === 'touch') return
+        if (event.pointerType === 'touch' || (part === 'trigger' && pointerHeld)) return
         setOver(true)
         stopBridge()
         evaluate('trigger-hover', event)
@@ -224,6 +273,8 @@ export function createHoverIntent(trigger: HTMLElement, initial: HoverIntentOpti
       'pointerleave',
       (event) => {
         if (event.pointerType === 'touch') return
+        let point = { x: event.clientX, y: event.clientY }
+        if (part === 'trigger' || !within(point, trigger.getBoundingClientRect())) releasePointer()
         setOver(false)
         updateBridge(event)
         evaluate('trigger-hover', event)
@@ -276,17 +327,14 @@ export function createHoverIntent(trigger: HTMLElement, initial: HoverIntentOpti
     (event) => {
       if (!options.closeOnClick) return
       // Closed until the pointer comes back or focus returns.
-      overTrigger = false
-      focused = false
-      stopBridge()
-      cancel()
+      suppress()
       request(false, 'trigger-press', event)
     },
     { signal: controller.signal },
   )
   bindPopup()
 
-  return {
+  let intent: HoverIntent = {
     update(next) {
       options = next
       assumedOpen = null
@@ -298,14 +346,22 @@ export function createHoverIntent(trigger: HTMLElement, initial: HoverIntentOpti
       let delay = pending.open ? resolveDelay() : (next.closeDelay ?? 0)
       if (pending.reason !== 'focus-out' && pending.delay !== delay) start({ ...pending, delay })
     },
+    dismiss() {
+      if (controller.signal.aborted) return
+      suppress()
+      assumedOpen = false
+    },
     release() {
       if (controller.signal.aborted) return
       controller.abort()
       cancel()
       stopBridge()
+      releasePointer()
       popupController?.abort()
     },
   }
+  initial.connect?.(intent, controller.signal)
+  return intent
 }
 
 /**

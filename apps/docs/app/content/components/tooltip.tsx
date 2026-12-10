@@ -30,7 +30,10 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '#remixcn/ui/tooltip.tsx
         The trigger's <Code>aria-describedby</Code> points at the tooltip's text, which stays in the document while
         hidden, so the description is there before it opens, in the server HTML too.
       </li>
-      <li>Hover and keyboard focus open it; Escape and a press elsewhere close it. Touch never opens it.</li>
+      <li>
+        Hover and keyboard focus open it; Escape and a press elsewhere close it, and it stays closed until the pointer
+        or focus leaves the trigger and comes back. Touch never opens it.
+      </li>
       <li>
         The pointer can move onto it without closing it, unless <Code>disableHoverablePopup</Code> is set or{' '}
         <Code>trackCursorAxis</Code> is <Code>'both'</Code>: then it sits under the pointer, which passes through it.

@@ -291,6 +291,46 @@ describe('Popover in the browser', () => {
     assert.equal(isOpen(content), false)
   })
 
+  it('lets Escape close only a tooltip inside it, which the pointer resting on its trigger opens no more', async (t) => {
+    let { container } = mount(
+      t,
+      <Popover>
+        <PopoverTrigger>Filters</PopoverTrigger>
+        <PopoverContent>
+          <Tooltip>
+            <TooltipTrigger>Status</TooltipTrigger>
+            <TooltipContent>Paid, open or overdue</TooltipContent>
+          </Tooltip>
+        </PopoverContent>
+      </Popover>,
+    )
+    await settle()
+    let { trigger, content } = parts(container)
+    let tooltip = document.querySelector<HTMLElement>('[data-slot="tooltip-content"]')!
+    let tooltipTrigger = byText(content, 'Status')
+
+    trigger.click()
+    await settle()
+    tooltipTrigger.dispatchEvent(new PointerEvent('pointerenter', { pointerType: 'mouse', ...center(tooltipTrigger) }))
+    await settle()
+    assert.equal(isOpen(tooltip), true)
+
+    escape()
+    await settle()
+    assert.equal(isOpen(tooltip), false)
+    assert.equal(isOpen(content), true)
+    assert.equal(document.activeElement, tooltipTrigger)
+    // The pointer moves off the trigger while focus stays on it: the tooltip stays closed.
+    tooltipTrigger.dispatchEvent(new PointerEvent('pointerleave', { pointerType: 'mouse', clientX: 1, clientY: 1 }))
+    await settle(50)
+    assert.equal(isOpen(tooltip), false)
+    assert.equal(isOpen(content), true)
+
+    escape()
+    await settle()
+    assert.equal(isOpen(content), false)
+  })
+
   it('keeps a hover card inside it open for presses in the card, and Escape closes the card first', async (t) => {
     let { container } = mount(
       t,

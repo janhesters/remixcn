@@ -2,7 +2,8 @@
 // would: the page through the render middleware, which resolves client
 // entries, and the stylesheets and browser modules through Remix's asset
 // server. `/dropdown` holds two popovers with a native dropdown, and
-// `/contained` popups inside transformed boxes that scroll. Run `bun run overlays`.
+// `/contained` popups inside transformed boxes that scroll, and `/overlapping`
+// a tooltip that covers its trigger. Run `bun run overlays`.
 import * as http from 'node:http'
 import { fileURLToPath } from 'node:url'
 
@@ -11,7 +12,7 @@ import { createRequestListener } from 'remix/node-fetch-server'
 import { render } from 'remix/middleware/render'
 import { createRouter } from 'remix/router'
 
-import { ContainedExamples, DropdownExamples, OverlayExamples } from './page.tsx'
+import { ContainedExamples, DropdownExamples, OverlappingExamples, OverlayExamples } from './page.tsx'
 
 const root = fileURLToPath(new URL('../../..', import.meta.url))
 
@@ -30,6 +31,7 @@ export async function createOverlayExamples() {
       'test/fixtures/overlays/open.tsx',
       'test/fixtures/overlays/dropdown.tsx',
       'test/fixtures/overlays/contained.tsx',
+      'test/fixtures/overlays/overlapping.tsx',
       'registry/**',
     ],
     allowPackages: ['remix'],
@@ -43,6 +45,7 @@ export async function createOverlayExamples() {
   router.get('/', (context) => context.render(<OverlayExamples stylesheets={hrefs} script={script} />))
   router.get('/dropdown', (context) => context.render(<DropdownExamples stylesheets={hrefs} script={script} />))
   router.get('/contained', (context) => context.render(<ContainedExamples stylesheets={hrefs} script={script} />))
+  router.get('/overlapping', (context) => context.render(<OverlappingExamples stylesheets={hrefs} script={script} />))
   router.get(
     '/assets/*',
     async ({ request }) => (await assets.fetch(request)) ?? new Response('Not found', { status: 404 }),
