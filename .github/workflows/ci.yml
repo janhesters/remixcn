@@ -3,9 +3,12 @@
 # reads the repository, publishes and deploys nothing, and runs on GitHub's
 # free hosted runners in the official Playwright image, which brings the
 # browsers and their system libraries. Each test job runs `bun run check` with
-# the arguments its matrix entry names, as it runs locally (#543). Every event
-# runs the same jobs, so a pull request runs the end-to-end tests main runs
-# (#1039). The CI job at the end is the one check branch protection requires.
+# the arguments its matrix entry names, as it runs locally (#543): the browser
+# tests of every engine, and three end-to-end shards in Chromium and four in
+# Firefox and WebKit, fourteen jobs with the static checks and CI (#1072).
+# Every event runs the same jobs, so a pull request runs the end-to-end tests
+# main runs (#1039). The CI job at the end is the one check branch protection
+# requires.
 name: CI
 
 on:

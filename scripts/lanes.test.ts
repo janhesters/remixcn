@@ -293,7 +293,7 @@ describe('the end-to-end shards', () => {
       .slice(0, count)
       .map(([file]) => file)
 
-  it('runs three shards in Chromium, four in Firefox and four in WebKit, on pull requests and main alike', () => {
+  it('runs three shards in Chromium, four in Firefox and four in WebKit, on pull requests and main alike (#1072)', () => {
     assert.deepEqual(projects.map(counts), [[3], [4], [4]])
   })
 

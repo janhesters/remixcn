@@ -172,13 +172,13 @@ describe('CI', () => {
     )
   })
 
-  it('runs the same fourteen jobs for every event, CI included, so a pull request runs what main runs (#1039)', () => {
+  it('runs the same fourteen jobs for every event, CI included, so a pull request runs what main runs (#1039, #1072)', () => {
     let { tests } = readCiChecks(ci)
 
     assert.equal(1 + tests.length + 1, 14)
     assert.doesNotMatch(job('static'), /github\.event_name/)
     assert.doesNotMatch(job('tests'), /github\.event_name/)
-    assert.ok(tests.includes('e2e --project webkit --shard 3/4'))
+    assert.ok(tests.includes('e2e --project firefox --shard 4/4'))
   })
 
   it('runs the browser tests of every engine in one job of their own', () => {
