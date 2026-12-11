@@ -322,8 +322,12 @@ export function createFocusScope(container: HTMLElement, options: FocusScopeOpti
   // While it traps focus, a scope takes focus back from <body> when an update
   // of the page drops it there, as Remix UI's modal scopes do: a Remix frame
   // reload that replaced the focused control, or a navigation whose focus
-  // reset moved it. It takes the last control focused inside that can still
-  // take focus, else its first tabbable element, else the container. It
+  // reset moved it. A render that hides, disables or makes inert the focused
+  // control inside, such as with a new style or class, counts too: Chromium
+  // and Firefox keep focus on it until their next frame, then drop it on
+  // <body> without a change to watch, so the scope moves it before then. It
+  // takes the last control focused inside that can still take focus, else
+  // its first tabbable element, else the container. It
   // leaves focus anywhere else alone, a scope whose focus the caller kept out
   // with `initialFocus: false` and that nothing focused inside since, and
   // focus the user moved outside, such as to a toast. Only the newest
@@ -342,6 +346,10 @@ export function createFocusScope(container: HTMLElement, options: FocusScopeOpti
     return getLayerBranch(container).some((layer) => containsComposed(layer, element))
   }
 
+  function lostFocus(element: Element) {
+    return !isVisible(element) || element.matches(':disabled') || element.closest('[inert]') !== null
+  }
+
   function noteFocus() {
     let active = getDeepActiveElement(document)
     if (!(active instanceof HTMLElement)) return
@@ -358,7 +366,10 @@ export function createFocusScope(container: HTMLElement, options: FocusScopeOpti
   function recover(always: boolean) {
     if (!recovery.trapping || leftScope || focusHistory.length === 0) return
     if (recoveries.get(document)?.findLast((scope) => scope.trapping) !== recovery) return
-    if (getDeepActiveElement(document)) return
+    // A popup that hides or turns inert, such as while it closes, takes no focus back.
+    if (lostFocus(container)) return
+    let active = getDeepActiveElement(document)
+    if (active && !(inScope(active) && lostFocus(active))) return
     let usable = focusHistory.filter((element) => isFocusable(element) && inScope(element))
     // A click on text inside leaves focus on <body> too, with the last control still there: only a change that
     // took that control away, or a navigation, moves focus back.
@@ -383,7 +394,7 @@ export function createFocusScope(container: HTMLElement, options: FocusScopeOpti
         childList: true,
         subtree: true,
         attributes: true,
-        attributeFilter: ['disabled', 'hidden', 'inert'],
+        attributeFilter: ['class', 'disabled', 'hidden', 'inert', 'style'],
       })
       navigation?.addEventListener('navigatesuccess', afterNavigation)
     } else {
