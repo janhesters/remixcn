@@ -4,6 +4,7 @@ import * as assert from 'remix/assert'
 
 import { sections } from '../../registry/blocks/dashboard-01/data.tsx'
 import type { DashboardBlockTests } from '../block-tests.ts'
+import { reportMetric } from '../metrics.ts'
 
 const path = '/dashboard-01'
 
@@ -34,6 +35,41 @@ async function waitForText(locator: Locator, text: string) {
       [await locator.elementHandle(), text] as const,
       { timeout: 5_000 },
     )
+}
+
+/**
+ * Presses a pager button and waits for the page it names. It reports the time from the page's click to the new
+ * status, which depends on the runner's speed, instead of asserting it (#1120): closed row menus and selects made
+ * WebKit lay the table out again for each of them, so a page change took over a second there.
+ */
+async function changePageTimed(page: Page, direction: 'next' | 'previous', expected: string) {
+  let pages = page.locator('[data-slot="data-table-page"]')
+  let timing = await pages.evaluateHandle((element, expected) => {
+    let timing: { clicked?: number; shown?: number } = {}
+    element.ownerDocument.addEventListener('click', () => (timing.clicked ??= performance.now()), {
+      capture: true,
+      once: true,
+    })
+    let observer = new MutationObserver(() => {
+      if ((element as HTMLElement).innerText.trim() !== expected) return
+      timing.shown ??= performance.now()
+      observer.disconnect()
+    })
+    observer.observe(element, { childList: true, subtree: true, characterData: true })
+    return timing
+  }, expected)
+  await page.getByRole('button', { name: `Go to ${direction} page` }).click()
+  await waitForText(pages, expected)
+  let { clicked, shown } = await timing.jsonValue()
+  await timing.dispose()
+  assert.ok(Number.isFinite(clicked), 'the page saw no click on the pager button')
+  assert.ok(Number.isFinite(shown), `the page status never showed ${expected}`)
+  reportMetric({
+    name: "Dashboard 01's page change, from the click to the new page's status",
+    budgetMs: 500,
+    observedMs: shown! - clicked!,
+    project: page.context().browser()?.browserType().name(),
+  })
 }
 
 /**
@@ -275,8 +311,7 @@ export default {
         await waitForText(summary, '10 of 68 row(s) selected.')
 
         assert.equal(await pages.innerText(), 'Page 1 of 7')
-        await page.getByRole('button', { name: 'Go to next page' }).click()
-        await waitForText(pages, 'Page 2 of 7')
+        await changePageTimed(page, 'next', 'Page 2 of 7')
         assert.equal((await order(page))[0], sections[10]!.header)
         await page.getByRole('combobox', { name: 'Rows per page' }).click()
         await page.getByRole('option', { name: '20' }).click()
