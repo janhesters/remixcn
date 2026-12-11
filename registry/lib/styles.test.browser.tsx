@@ -5,7 +5,7 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
-import { keptRadius, mergeStyles, scrollFade } from '#remixcn/lib/styles.ts'
+import { indicator, keptRadius, mergeStyles, scrollFade } from '#remixcn/lib/styles.ts'
 import type { ScrollFadeEdges, ScrollFadeOptions } from '#remixcn/lib/styles.ts'
 
 // Browser tests run without theme.css, so the root gets the radius tokens as
@@ -271,5 +271,174 @@ describe('scrollFade', () => {
   it('keeps the content whole where scroll-driven animations are missing', (t) => {
     let scroller = mountScroller(t, {})
     assert.equal(getComputedStyle(scroller).maskImage === 'none', !scrollTimelines)
+  })
+})
+
+interface Host {
+  tag?: 'input' | 'span'
+  type?: 'checkbox' | 'radio'
+  styles: Parameters<typeof css>[0]
+  dir?: 'ltr' | 'rtl'
+  checked?: boolean
+}
+
+/** A plain host, such as a native checkbox with `appearance: none` or an empty span, with the indicator's styles. */
+function mountHost(t: TestContext, { tag = 'input', type = 'checkbox', styles, dir = 'ltr', checked }: Host) {
+  let base = {
+    appearance: 'none',
+    margin: 0,
+    padding: 0,
+    border: 0,
+    width: '32px',
+    height: '20px',
+    color: 'rgb(1, 2, 3)',
+  }
+  let rule = css(mergeStyles(base, styles))
+  let result = render(
+    <div dir={dir}>
+      {tag === 'input' ? (
+        <input type={type} aria-label="Paid" defaultChecked={checked} mix={rule} />
+      ) : (
+        <span aria-hidden="true" mix={rule} />
+      )}
+    </div>,
+  )
+  t.after(result.cleanup)
+  let host = result.container.querySelector(tag) as HTMLElement
+  let mark = () => getComputedStyle(host, '::after')
+  let place = () => {
+    let style = mark()
+    return { left: style.left, right: style.right, margin: style.marginLeft, width: style.width, height: style.height }
+  }
+  return { host, mark, place }
+}
+
+const drawn = (style: CSSStyleDeclaration) => style.content !== 'none' && style.content !== 'normal'
+const masked = (style: CSSStyleDeclaration) => (style.maskImage || style.webkitMaskImage).includes('data:image/svg+xml')
+
+describe('indicator', () => {
+  it('draws a check only while its state matches, centered and in the text color', (t) => {
+    let { host, mark, place } = mountHost(t, { styles: indicator('check', { when: '&:checked' }) })
+    assert.equal(drawn(mark()), false)
+
+    ;(host as HTMLInputElement).click()
+    assert.equal(drawn(mark()), true)
+    assert.equal(masked(mark()), true)
+    assert.equal(mark().backgroundColor, 'rgb(1, 2, 3)')
+    assert.deepEqual(place(), { left: '0px', right: '0px', margin: '9px', width: '14px', height: '14px' })
+    assert.equal(mark().pointerEvents, 'none')
+    assert.equal(getComputedStyle(host).position, 'relative')
+  })
+
+  it('always draws a mark without a state, at its size and color', (t) => {
+    let { mark, place } = mountHost(t, {
+      tag: 'span',
+      styles: { display: 'inline-block', ...indicator('dot', { size: '8px', color: 'rgb(9, 8, 7)' }) },
+    })
+
+    assert.equal(drawn(mark()), true)
+    assert.equal(masked(mark()), false)
+    assert.equal(mark().backgroundColor, 'rgb(9, 8, 7)')
+    assert.equal(mark().borderTopLeftRadius, '9999px')
+    assert.deepEqual(place(), { left: '0px', right: '0px', margin: '12px', width: '8px', height: '8px' })
+  })
+
+  it('draws a mark for each state of a list', (t) => {
+    let { host, mark } = mountHost(t, {
+      tag: 'span',
+      styles: {
+        display: 'inline-block',
+        ...indicator('minus', { when: '&[data-state="mixed"], &[data-state="some"]' }),
+      },
+    })
+
+    for (let [state, shows] of [
+      ['mixed', true],
+      ['some', true],
+      ['none', false],
+    ] as const) {
+      host.dataset.state = state
+      assert.equal(drawn(mark()), shows, state)
+    }
+  })
+
+  it("draws the later of two marks where both states match, as a mixed state's minus over a check", (t) => {
+    let { host, mark } = mountHost(t, {
+      checked: true,
+      styles: mergeStyles(indicator('check', { when: '&:checked' }), indicator('minus', { when: '&:indeterminate' })),
+    })
+    let check = mark().maskImage || mark().webkitMaskImage
+
+    ;(host as HTMLInputElement).indeterminate = true
+    let minus = mark().maskImage || mark().webkitMaskImage
+    assert.notEqual(minus, check)
+    assert.match(decodeURIComponent(minus), /M5 12h14/)
+
+    ;(host as HTMLInputElement).indeterminate = false
+    ;(host as HTMLInputElement).checked = false
+    assert.equal(drawn(mark()), false)
+  })
+
+  it('draws on a plain sibling of the native control', (t) => {
+    let rule = css(
+      mergeStyles(
+        { display: 'inline-block', width: '16px', height: '16px' },
+        indicator('dot', { when: ':where(input:checked) ~ &' }),
+      ),
+    )
+    let result = render(
+      <label>
+        <input type="radio" name="delivery" value="email" />
+        <span aria-hidden="true" mix={rule} />
+        Email
+      </label>,
+    )
+    t.after(result.cleanup)
+    let input = result.container.querySelector('input') as HTMLInputElement
+    let mark = () => getComputedStyle(result.container.querySelector('span') as HTMLElement, '::after')
+
+    assert.equal(drawn(mark()), false)
+    input.click()
+    assert.equal(drawn(mark()), true)
+  })
+
+  it('moves a thumb from the inline start to the inline end, mirrored in right-to-left text', (t) => {
+    for (let dir of ['ltr', 'rtl'] as const) {
+      let { host, place } = mountHost(t, { dir, styles: indicator('thumb', { when: '&:checked', size: '16px' }) })
+      let start: 'left' | 'right' = dir === 'ltr' ? 'left' : 'right'
+
+      assert.equal(place()[start], '0px', dir)
+      ;(host as HTMLInputElement).click()
+      assert.equal(place()[start], '16px', dir)
+    }
+  })
+
+  it('places a chevron at the inline end and turns it while its state matches', (t) => {
+    for (let dir of ['ltr', 'rtl'] as const) {
+      let { host, mark, place } = mountHost(t, {
+        tag: 'span',
+        dir,
+        styles: {
+          display: 'inline-block',
+          width: '100px',
+          ...indicator('chevron', { when: '&[data-open]', place: { inlineEnd: '10px' } }),
+        },
+      })
+
+      assert.equal(place()[dir === 'ltr' ? 'right' : 'left'], '10px', dir)
+      assert.equal(mark().rotate, 'none', dir)
+      host.dataset.open = ''
+      assert.equal(mark().rotate, '180deg', dir)
+    }
+  })
+
+  it("keeps the native control's name, keys and size", (t) => {
+    let { host } = mountHost(t, { styles: indicator('check', { when: '&:checked' }) })
+    let input = host as HTMLInputElement
+
+    assert.equal(input.getAttribute('aria-label'), 'Paid')
+    assert.equal(input.tabIndex, 0)
+    let box = input.getBoundingClientRect()
+    assert.deepEqual([box.width, box.height], [32, 20])
   })
 })

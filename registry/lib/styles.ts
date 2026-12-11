@@ -1,6 +1,7 @@
 // RemixCN Style conventions: https://remixcn.com/
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
+// Indicator paths from Lucide 0.474.0 (ISC, Copyright (c) Lucide Contributors 2022).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import type { css } from 'remix/component'
 
@@ -261,6 +262,160 @@ export function scrollFade(edges: ScrollFadeEdges = 'y', options: ScrollFadeOpti
       '@media not (forced-colors: active)': scoped(selector, fade),
     },
   })
+}
+
+/** The marks indicator() draws: shadcn's check, radio dot, mixed-state minus, select chevron and switch thumb. */
+export type IndicatorMark = 'check' | 'dot' | 'minus' | 'chevron' | 'thumb'
+
+export interface IndicatorOptions {
+  /**
+   * The state the mark draws, as a selector on the host, such as '&:checked'
+   * on a native checkbox, '&[aria-checked="mixed"]' or
+   * ':where(input:checked) ~ &' on a sibling of the input. The check, dot and
+   * minus show only while it matches, a chevron points up, and a thumb sits
+   * at the inline end. A list joins several states. Without it, a check, dot,
+   * minus or chevron always shows, and a thumb stays at the start.
+   */
+  when?: string
+  /** The width and height of the mark, or the thumb's diameter. */
+  size?: string
+  /** The mark's color, which forced colors replace with the text color. Defaults to the host's text color. */
+  color?: string
+  /**
+   * Where the mark sits: in the middle of the host, or at its inline end, as
+   * a select's chevron does, this far in. A thumb always starts at the inline
+   * start.
+   */
+  place?: 'center' | { inlineEnd: string }
+}
+
+const indicatorPaths: Record<Exclude<IndicatorMark, 'dot' | 'thumb'>, string> = {
+  check: 'M20 6 9 17l-5-5',
+  minus: 'M5 12h14',
+  chevron: 'm6 9 6 6 6-6',
+}
+
+const indicatorSizes: Record<IndicatorMark, string> = {
+  check: '0.875rem',
+  dot: '0.5rem',
+  minus: '0.875rem',
+  chevron: '1rem',
+  thumb: '1rem',
+}
+
+/** Lucide's stroke path as a CSS mask, so the mark takes any color the host gives it. */
+function strokeMask(path: string): string {
+  let svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='${path}'/></svg>`
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}") center / contain no-repeat`
+}
+
+/** Adds a pseudo-element to every selector of a list, such as '&:checked, &[aria-checked="true"]'. */
+function withPseudo(selector: string, pseudo: string): string {
+  let parts: string[] = []
+  let depth = 0
+  let start = 0
+  for (let index = 0; index < selector.length; index++) {
+    let char = selector[index]
+    if (char === '(' || char === '[') depth++
+    else if (char === ')' || char === ']') depth--
+    else if (char === ',' && depth === 0) {
+      parts.push(selector.slice(start, index))
+      start = index + 1
+    }
+  }
+  parts.push(selector.slice(start))
+  return parts.map((part) => `${part.trim()}${pseudo}`).join(', ')
+}
+
+// Forced colors paint every background with the canvas, so there each mark is
+// drawn with borders in the text color, which they keep: a check as an L
+// turned 45 degrees, a chevron as a V, a minus as a line and a dot or thumb as
+// a disc. Each sets every property another mark's would, so the later of two
+// marks on one host draws alone.
+function forcedMark(mark: IndicatorMark, size: string): Styles {
+  let line = `max(2px, calc(${size} / 8))`
+  let shape = (width: string, height: string, borderWidth: string, turned: boolean, shift = '0') => ({
+    mask: 'none',
+    backgroundColor: 'transparent',
+    boxSizing: 'border-box',
+    width,
+    height,
+    borderStyle: 'solid',
+    borderColor: 'CanvasText',
+    borderWidth,
+    borderRadius: turned ? 0 : '9999px',
+    translate: `0 ${shift}`,
+    rotate: turned ? '45deg' : '0deg',
+  })
+  let scaled = (factor: number) => `calc(${size} * ${factor})`
+
+  if (mark === 'check') return shape(scaled(0.375), scaled(0.625), `0 ${line} ${line} 0`, true, scaled(-0.06))
+  if (mark === 'chevron') return shape(scaled(0.45), scaled(0.45), `0 ${line} ${line} 0`, true, scaled(-0.1))
+  if (mark === 'minus') return mergeStyles(shape(scaled(0.6), line, `${line} 0 0`, false), { borderRadius: 0 })
+  return shape(size, size, `calc(${size} / 2)`, false)
+}
+
+/**
+ * Draws a status mark on the element it styles, without an icon child: a
+ * check, a radio's dot, a mixed state's minus, a select's chevron or a
+ * switch's thumb. Merge it into the css() of the host, such as a native
+ * checkbox with `appearance: none` or an aria-hidden span beside one, so the
+ * caller's control keeps its name, keys and size.
+ *
+ * The mark is the host's ::after, over its middle, and takes no pointer
+ * events. The host gets `position: relative`, which a later style can change
+ * to another position. A check, minus or chevron is Lucide's path as a mask,
+ * and a dot or thumb a disc, in the host's text color or `color`. In forced
+ * colors each mark is drawn with borders in the system's text color, so a
+ * selected or mixed state still shows. Several marks on one host each draw
+ * only in their own `when`, and the later one wins where two match, as a
+ * mixed state's minus over a check.
+ */
+export function indicator(mark: IndicatorMark, options: IndicatorOptions = {}): Styles {
+  let { when, size = indicatorSizes[mark], color = 'currentColor', place = 'center' } = options
+  // A chevron and a thumb always show, and their state turns or moves them.
+  let moves = mark === 'chevron' || mark === 'thumb'
+  let shown = moves || when === undefined ? '&::after' : withPseudo(when, '::after')
+  let changed = moves && when !== undefined ? withPseudo(when, '::after') : undefined
+
+  let placed: Styles =
+    mark === 'thumb'
+      ? { insetInlineStart: 0 }
+      : place === 'center'
+        ? { insetInline: 0, marginInline: 'auto' }
+        : { insetInlineEnd: place.inlineEnd }
+  let drawing: Styles =
+    mark === 'dot' || mark === 'thumb'
+      ? { mask: 'none', borderRadius: '9999px' }
+      : { mask: strokeMask(indicatorPaths[mark]), borderRadius: 0 }
+  let box = mergeStyles(
+    {
+      content: '""',
+      position: 'absolute',
+      insetBlock: 0,
+      marginBlock: 'auto',
+      boxSizing: 'border-box',
+      width: size,
+      height: size,
+      border: 0,
+      pointerEvents: 'none',
+      backgroundColor: color,
+    },
+    placed,
+    drawing,
+    mark === 'thumb' ? transition('inset-inline-start') : mark === 'chevron' ? transition('rotate') : {},
+  )
+
+  let drawn = mergeStyles({ position: 'relative' }, nested(shown, box))
+  let forced = nested(shown, forcedMark(mark, size))
+  if (changed && mark === 'thumb') {
+    drawn = mergeStyles(drawn, nested(changed, { insetInlineStart: `calc(100% - ${size})` }))
+  } else if (changed) {
+    drawn = mergeStyles(drawn, nested(changed, { rotate: '180deg' }))
+    forced = mergeStyles(forced, nested(changed, { rotate: '225deg', translate: `0 calc(${size} * 0.1)` }))
+  }
+
+  return mergeStyles(drawn, { '@media (forced-colors: active)': forced })
 }
 
 /** Mirrors a directional icon, such as a chevron that points onward, in right-to-left text. */
