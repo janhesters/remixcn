@@ -191,11 +191,35 @@ The registry namespace is `@remixcn`, so users address an item as `@remixcn/<nam
 Everything in `registry/ui`, `registry/lib`, `registry/examples` and `registry/blocks` runs in the user's browser once installed. So does every file under a `public/` directory in `apps/docs`. That source:
 
 - imports only `remix/component` (and its JSX runtime) and the `#remixcn/` aliases;
-- never imports React, Tailwind, Base UI, Radix, Floating UI, or `@remix-run/ui`, and never uses Tailwind directives in CSS;
+- never imports React, Tailwind, Base UI, Radix, Floating UI, or Remix UI (`remix/ui` or `@remix-run/ui`), and never uses Tailwind directives in CSS;
 - never uses Node built-ins or globals, and holds no secrets;
-- exports each part by name and wraps only the parts that handle browser events in `clientEntry(...)`, with serializable props. A part that takes your mixins, such as Button, can't be an entry, since Remix serializes an entry's props to JSON. Neither can a part with live children, such as a panel group, a scroll area or a toggle group, since the server renders an entry's component children to static HTML. Such a part runs in the browser inside your client entry, and its server HTML must be safe without it.
+- exports each mixin and component by name. A mixin is never a client entry: it runs on the element the caller renders, and its browser behavior runs inside the caller's client entry, so its server HTML must be safe without it. Wrap a component in `clientEntry(...)` only when it handles browser events and all its props serialize. A component that takes your mixins can't be an entry, since Remix serializes an entry's props to JSON. Neither can a component with live children, such as a Context component around a widget's parts, since the server renders an entry's component children to static HTML. See [Component API](#component-api).
 
 `check:components` enforces the import rules. It reads imports with the pinned TypeScript compiler, so import text in strings, comments, and JSX doesn't count. `apps/docs/package.json` may list `remix` and nothing else under `dependencies`.
+
+## Component API
+
+RemixCN's registry API follows Remix's host-element model (R-1667). These rules hold for every new or changed entry, and for the migration of the existing ones, which lands wave by wave. An entry that hasn't migrated yet keeps its current API until its wave changes it.
+
+- **Callers render their own elements.** The caller writes the `<button>`, `<dialog>`, `<a>` or `<input>`, and attaches an entry's behavior and styles through `mix`, such as `<button mix={[button({ variant: 'outline' }), dialog.trigger()]}>Edit</button>`. Mixins stack, so one element can be a styled button, a dialog trigger and a tooltip trigger at once. The Custom Mixins section of `node_modules/remix/src/component/README.md` shows how `createMixin()` works.
+- **Components only where an element can't hold it.** A Context component, such as `dialog.Context`, holds state that a widget's parts share, such as a trigger and its dialog, and renders nothing of its own. Use one only for that shared state. A component may also render several elements an entry computes, such as Calendar's grid or a chart's SVG, or move a node, as a Portal does. Never wrap a single element in a component to give it a look or a behavior.
+- **One supported API per entry.** Each entry exposes one way to do each thing: no compatibility layer, deprecated alias or second component beside its mixin. A pull request that removes or renames an export migrates every internal consumer in the same pull request: the other registry entries, recipes, AI Elements patterns, blocks, examples, fixtures, tests, the site's pages and the skill.
+- **Remix is the only runtime dependency.** The mixins come from RemixCN's own source: their implementations live in `registry/lib`, beside the [shared behavior helpers](#shared-behavior-helpers), and each entry's file exposes the mixins of its roles, such as `dialog.trigger()`, through its installable item, whose `registryDependencies` list the helpers it imports. Never import Remix UI, `remix/ui` or `@remix-run/ui`, also once a Remix release ships it. A local mixin may take a familiar name, such as the one Remix UI or Base UI gives the same role, so readers recognize it, but its code stays RemixCN's.
+- **The references stay.** shadcn's Base UI variant, with `@base-ui/react`'s behavior, stays the reference for a component's behavior, accessibility, look and examples, and AI Elements for a pattern's (see R-1191 under [Accepted decisions](#accepted-decisions)). Remix is the model for the API: a reference's parts become the mixins of its roles, and the state its props control goes to the Context or the mixin that owns it.
+- **No-JavaScript behavior stays.** A migrated entry keeps every behavior it has before its script runs or without it: native overlay markup, such as `<dialog>`, `popover`, `popovertarget` and invoker commands, that opens and closes in the browser, native `<details>`, real links and form posts, and native `<input type="checkbox">` controls for Checkbox and Switch, so they toggle and post without JavaScript. Mixins render on the server by default, so their attributes, ARIA and styles reach the server HTML. Pass `{ ssr: false }` only to a mixin whose absence leaves correct server HTML.
+
+### Checks for each migration pull request
+
+Each pull request that adds a mixin or migrates an entry runs and records these checks, beside the usual lanes:
+
+- **Plain-element mixins.** Each new mixin has browser tests on a plain element, without the entry's other parts: what it renders on the server, its events, cancellation and the browser's default actions, and its cleanup when it's removed or its options change.
+- **Behavior in every engine.** The entry's browser and end-to-end tests pass in Chromium, Firefox and WebKit: `bun run check browser e2e`, or CI's jobs.
+- **Server HTML without JavaScript.** The entry's end-to-end suite checks the server's HTML without JavaScript, and with a script that loads late where the entry hydrates, as its suite already does.
+- **Accessibility.** Keyboard input, focus, ARIA and axe-core with `test/accessibility.ts`, with right-to-left text and forced colors where the entry uses them.
+- **Installable registry.** `bun run build:registry` passes, and a clean consumer install resolves every local mixin the entry imports and works with `remix` alone, as `test/shadcn.test.e2e.ts` and `test/catalog-install.test.ts` check.
+- **Docs and examples.** The entry's component page, its Usage, API reference, previews and copyable examples, and every example, recipe, block and guide that uses it, the Remix components guide and the skill too, show the new API, and the site lane builds.
+- **Markdown twins and `llms.txt`.** Each affected page's Markdown twin shows the new API, and `llms.txt` still links it.
+- **The `llms-full.txt` budget.** `node scripts/check-llms-full.ts dist/site` passes on the site build, and the pull request's description shows the file's byte count and the room left above the 64 KiB margin (`llmsFullMargin`).
 
 ## Styling
 
@@ -403,7 +427,7 @@ Each family's runner holds the checks every block of it shares, such as renderin
 
 ## Shared behavior helpers
 
-Overlays, menus, and selection components build their behavior from the helpers in `registry/lib`, not from their own copies. Each exports plain functions for any DOM and a `createMixin` mixin for the `mix` prop. The mixins run only in the browser, take an `open` option, and undo their changes when the popup closes or unmounts.
+Overlays, menus, and selection components build their behavior from the helpers in `registry/lib`, not from their own copies, and so do the role mixins that [Component API](#component-api) puts beside them. Each helper below exports plain functions for any DOM and a `createMixin` mixin for the `mix` prop. These helpers' mixins run only in the browser, take an `open` option, and undo their changes when the popup closes or unmounts.
 
 | Helper | Gives |
 | --- | --- |
@@ -480,7 +504,8 @@ Jan decided these on his cards. Follow them, and ask the PM before changing one.
 - C-980: RemixCN is MIT licensed.
 - C-981: the site is static, on GitHub Pages. R-1202 moved it to the root of https://remixcn.com/.
 - R-1228 (#232): the default look follows shadcn's default Base UI view, the Nova style with the Neutral theme, Inter and Lucide: its radius scale, its radii and title sizes for every component, Nova's measures for Button, Alert, Dialog, Alert Dialog and the menus, and Lucide's icons. It replaces C-977's system fonts and small radii. RemixCN still loads no font, draws focus as an outline and keeps its contrast fixes, and its other components keep their Vega measures; `SOURCES.md` lists each difference.
-- R-1191: each component's reference is shadcn's Base UI variant, under `apps/v4/registry/bases/base` at the pinned commit, with the behavior and API of `@base-ui/react`, such as Menubar's per-menu `open`, `defaultOpen` and `onOpenChange`. Port from those sources and docs, and adapt to Remix where it needs to. Where a demonstrated edge case needs more, add the smallest fix and document it in the component's source and behavior map. List any Radix behavior that ships instead in the component's docs, for later review.
+- R-1667: registry APIs are mixins first. Callers render their own elements and attach behavior and styles through `mix`, Context components hold only state a widget's parts share, each entry keeps one supported API, `remix` stays the only runtime dependency, and no-JavaScript behavior stays. See [Component API](#component-api).
+- R-1191, as R-1667 changed it: each component's reference for behavior, accessibility and look is shadcn's Base UI variant, under `apps/v4/registry/bases/base` at the pinned commit, with the behavior of `@base-ui/react`, such as Menubar's per-menu open state (`open`, `defaultOpen` and `onOpenChange`), and each AI Elements pattern's is its AI Elements page and demo. Port that behavior from those sources and docs. The API follows Remix's host-element model instead of `@base-ui/react`'s components, as [Component API](#component-api) says. Where a demonstrated edge case needs more, add the smallest fix and document it in the component's source and behavior map. List any Radix behavior that ships instead in the component's docs, for later review.
 
 Every later UI PR, such as a component, the gallery, or the site, still needs screenshots and Jan's interface review.
 
