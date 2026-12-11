@@ -16,7 +16,7 @@ import { runNode } from './run-node.ts'
 const root = fileURLToPath(new URL('..', import.meta.url))
 
 /** The Node arguments of the workspace's `build:site` script, which must run `node`. */
-function buildSiteArgs(script: string): string[] {
+export function buildSiteArgs(script: string): string[] {
   let [command, ...args] = script.trim().split(/\s+/)
   assert.equal(command, 'node', `build:site runs ${command}, not node`)
   return args
