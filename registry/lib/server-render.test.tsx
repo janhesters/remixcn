@@ -4,7 +4,7 @@ import 'remix/component'
 import { renderToString } from 'remix/component/server'
 import { describe, it } from 'remix/test'
 
-const helpers = ['anchor-position', 'composite', 'focus-scope', 'layer', 'modal', 'image-status']
+const helpers = ['anchor-position', 'composite', 'focus-scope', 'layer', 'modal', 'image-status', 'gesture']
 
 const browserGlobals = [
   'window',
@@ -66,6 +66,7 @@ describe('registry/lib on the server', () => {
         { dismissableLayer },
         { modal },
         { imageStatus },
+        { drag },
       ] = modules
 
       html = await renderToString(
@@ -84,6 +85,7 @@ describe('registry/lib on the server', () => {
               <button type="button">Bold</button>
             </div>
             <input role="combobox" mix={activeDescendant({ items: () => [] })} />
+            <div role="separator" tabIndex={0} mix={drag({ axis: 'x', threshold: 4 })} />
           </div>
           <span data-image-root>
             <img src="/ada.png" alt="Ada Lovelace" mix={imageStatus({ onStatusChange() {} })} />
@@ -96,7 +98,7 @@ describe('registry/lib on the server', () => {
     assert.deepEqual(touched, [])
     assert.equal(
       html,
-      '<main><button type="button">Open</button><div popover="manual"><div role="toolbar"><button type="button">Bold</button></div><input role="combobox" /></div><span data-image-root="true"><img src="/ada.png" alt="Ada Lovelace" /><span>AL</span></span></main>',
+      '<main><button type="button">Open</button><div popover="manual"><div role="toolbar"><button type="button">Bold</button></div><input role="combobox" /><div role="separator" tabindex="0"></div></div><span data-image-root="true"><img src="/ada.png" alt="Ada Lovelace" /><span>AL</span></span></main>',
     )
   })
 })
