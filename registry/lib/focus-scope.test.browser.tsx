@@ -415,6 +415,73 @@ describe('createFocusScope', () => {
     assert.equal(getDeepActiveElement(document), null)
   })
 
+  it('takes focus back when a render hides the focused field with its inline style or a class', async (t) => {
+    let { popup } = setup(
+      t,
+      '<style>.gone { display: none }</style><input value="Name"><div><input value="Email"></div><button>Save</button>',
+    )
+    let release = createFocusScope(popup, { trapFocus: true })
+    t.after(release)
+    await nextFrame()
+    let [name, email] = popup.querySelectorAll('input')
+    let row = email.parentElement!
+
+    email.focus()
+    email.style.display = 'none'
+    await nextFrame()
+    assert.equal(document.activeElement, name, 'an inline style that hides the field')
+
+    email.style.display = ''
+    email.focus()
+    email.className = 'gone'
+    await nextFrame()
+    assert.equal(document.activeElement, name, 'a class that hides the field')
+
+    email.className = ''
+    email.focus()
+    row.classList.add('gone')
+    await nextFrame()
+    assert.equal(document.activeElement, name, 'a class that hides a box around the field')
+  })
+
+  it('leaves valid focus, focus kept out and a closed scope alone when a render hides a field', async (t) => {
+    let { popup } = setup(t, '<input value="Name"><input value="Email"><button>Save</button>')
+    let release = createFocusScope(popup, { trapFocus: true })
+    t.after(release)
+    await nextFrame()
+    let [name, email] = popup.querySelectorAll('input')
+    email.focus()
+    name.style.display = 'none'
+    await nextFrame()
+    assert.equal(document.activeElement, email, 'focus that is still valid stays')
+    name.style.display = ''
+
+    // A closing popup turns inert during its exit, while its scope may still trap for a moment.
+    popup.inert = true
+    await nextFrame()
+    assert.equal(popup.hasAttribute('tabindex'), false, 'a closing popup takes no focus back')
+    assert.notEqual(document.activeElement, popup)
+    popup.inert = false
+    email.focus()
+
+    release.update({ trapFocus: true, returnFocus: false })
+    release()
+    await settle()
+    assert.equal(document.activeElement, email)
+    email.style.display = 'none'
+    await nextFrame()
+    assert.equal(getDeepActiveElement(document), null, 'a closed scope never pulls focus back in')
+
+    let { popup: kept, trigger } = setup(t, '<input value="Kept">')
+    let optedOut = createFocusScope(kept, { trapFocus: true, initialFocus: false })
+    t.after(optedOut)
+    await nextFrame()
+    trigger.blur()
+    kept.querySelector('input')!.style.display = 'none'
+    await nextFrame()
+    assert.equal(getDeepActiveElement(document), null, 'nothing was focused inside, so nothing comes back')
+  })
+
   it('leaves focus alone without a trap, after initialFocus false, outside the scope and in a nested trap', async (t) => {
     let { popup, toolbar } = setup(t, '<button>First</button><button>Second</button>')
     let untrapped = createFocusScope(popup)
