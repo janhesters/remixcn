@@ -212,7 +212,7 @@ RemixCN's registry API follows Remix's host-element model (R-1667). These rules 
 
 Each pull request that adds a mixin or migrates an entry runs and records these checks, beside the usual lanes:
 
-- **Plain-element mixins.** Each new mixin has browser tests on a plain element, without the entry's other parts: what it renders on the server, its events, cancellation and the browser's default actions, and its cleanup when it's removed or its options change.
+- **Plain-element mixins.** Each new mixin has browser tests on a plain element, without the entry's other parts: what it renders on the server, its events, cancellation and the browser's default actions, and its cleanup when it's removed or its options change. `mountMixins()` in `test/mixin-mount.tsx` mounts the caller's element, such as `<button mix={[...]}>`, optionally `within` a Context, from the server's HTML with `server`, and gives the element, `update()`, `unmount()` and Remix's test controls; `serverHtml()` gives what the server writes. `test/mixin-mount.test.browser.tsx` shows each use.
 - **Behavior in every engine.** The entry's browser and end-to-end tests pass in Chromium, Firefox and WebKit: `bun run check browser e2e`, or CI's jobs.
 - **Server HTML without JavaScript.** The entry's end-to-end suite checks the server's HTML without JavaScript, and with a script that loads late where the entry hydrates, as its suite already does.
 - **Accessibility.** Keyboard input, focus, ARIA and axe-core with `test/accessibility.ts`, with right-to-left text and forced colors where the entry uses them.
