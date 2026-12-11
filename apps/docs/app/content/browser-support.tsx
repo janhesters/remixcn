@@ -101,17 +101,17 @@ export const page: DocsPage = {
         <List>
           <li>
             <strong>Before a preview starts.</strong> The server renders each example inert, so nothing in it takes
-            focus, submits or follows a link, which could move this page or reload it and reset the other examples.
-            Without JavaScript, or when the script is two seconds late, a note says the example runs with JavaScript.
+            focus, submits or follows a link, which could move or reload this page and reset the other examples. Without
+            JavaScript, or when its script is two seconds late, a note says it runs with JavaScript.
           </li>
           <li>
-            <strong>Once it starts.</strong> The preview stops each primary click on a link and each form submit the
-            example leaves to the browser, and says below it where the link goes or what the form would send, with
-            passwords hidden. A middle click still opens the link in a new tab. Some destinations are placeholders:{' '}
-            <Code>#</Code> is the top of this page, and an app route such as <Code>/echo</Code> doesn't exist here.
-            Others exist: Marker's <A to="docs/components/marker/#example-links-and-buttons">Links and buttons</A>{' '}
-            example links to its own heading, which the preview names instead of scrolling to. What an example handles
-            itself, such as a toast button or a form its own code sends, runs as in your app.
+            <strong>Once it starts.</strong> The preview stops each primary link click and form submit the example
+            leaves to the browser, and says below it where the link goes or what the form would send, passwords hidden.
+            A middle click still opens a new tab. <Code>#</Code>, this page's top, and app routes such as{' '}
+            <Code>/echo</Code> are placeholders. A real destination, such as the heading Marker's{' '}
+            <A to="docs/components/marker/#example-links-and-buttons">Links and buttons</A> example links to, is named
+            instead of scrolled to. What an example handles itself, such as a toast button or a form its own code sends,
+            runs as in your app.
           </li>
         </List>
         <P>

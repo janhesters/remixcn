@@ -962,7 +962,13 @@ export function componentPage(content: ComponentPageContent): DocsPage {
         </Section>
         {below.length > 0 ? (
           <Section {...s.examples}>
-            <P>
+            <P
+              twin={
+                <>
+                  Examples run as <A to="docs/browser-support/#without-javascript">previews</A>.
+                </>
+              }
+            >
               Each example runs on its own. Their forms and links stay on this page and say what they would send. View
               Code shows an example's source.
             </P>
