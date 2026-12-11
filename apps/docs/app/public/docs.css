@@ -71,15 +71,37 @@
    * the header. The chrome's provider adds no box of its own, so its header
    * and sidebar take their places beside the server's page.
    *
-   * The padding is the header's 4rem and a 1rem gap, written in em: on the
-   * root, em is the root's own font size in every engine, while WebKit reads
-   * rem in the root's own properties at the initial 16px. So a stylesheet
-   * that sets the root's text to 200% would leave WebKit's padding at half
-   * the header, and a focused control under it (#1038).
+   * The padding is the header's height and a 1em gap. The browser entry's
+   * header-offset.ts gives the rendered height, since on a narrow window
+   * with large text the header wraps onto several rows (#1121). Until it
+   * runs, --docs-header-fallback stands in: the header's 4rem, and the rows
+   * it wraps to when the window is narrow for its text, measured the same in
+   * Chromium, Firefox and WebKit: below 14em it takes 6.5em, below 10em
+   * 7.4em, and below 8em up to 11.6em. Each clamp adds its rows below its
+   * width and nothing above it. From 64rem the main links show, and below
+   * 32em they wrap the header to 6.25em. Firefox leaves a focused control
+   * that shows inside the padding where it is, so a padding short of the
+   * header left one hidden under it.
+   *
+   * It's written in em: on the root, em is the root's own font size in every
+   * engine, while WebKit reads rem in the root's own properties at the
+   * initial 16px. So a stylesheet that sets the root's text to 200% would
+   * leave WebKit's padding at half the header, and a focused control under
+   * it (#1038).
    */
   :root {
     --docs-header-height: 4rem;
-    scroll-padding-block-start: 5em;
+    --docs-header-fallback: calc(
+      4em + clamp(0px, (14em - 100vw) * 1000, 2.5em) + clamp(0px, (10em - 100vw) * 1000, 1em) +
+        clamp(0px, (8em - 100vw) * 1000, 4.5em)
+    );
+    scroll-padding-block-start: calc(var(--docs-header-block-size, var(--docs-header-fallback)) + 1em);
+  }
+
+  @media (width >= 64rem) {
+    :root {
+      --docs-header-fallback: calc(4em + clamp(0px, (32em - 100vw) * 1000, 2.5em));
+    }
   }
 
   [data-docs-layout] {
