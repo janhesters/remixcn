@@ -1,0 +1,10 @@
+{
+  "chromium": {
+    "inline-style": "focused before: input \"@peduarte\" inDialog=true; after hiding: body",
+    "class": "focused before: input \"@peduarte\" inDialog=true; after hiding: body"
+  },
+  "firefox": {
+    "inline-style": "focused before: input \"@peduarte\" inDialog=true; after hiding: body",
+    "class": "focused before: input \"@peduarte\" inDialog=true; after hiding: body"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "chromium": {
+    "inline-style": "focused before: input \"@peduarte\" inDialog=true; after hiding: input \"Pedro Duarte\" inDialog=true",
+    "class": "focused before: input \"@peduarte\" inDialog=true; after hiding: input \"Pedro Duarte\" inDialog=true"
+  },
+  "firefox": {
+    "inline-style": "focused before: input \"@peduarte\" inDialog=true; after hiding: input \"Pedro Duarte\" inDialog=true",
+    "class": "focused before: input \"@peduarte\" inDialog=true; after hiding: input \"Pedro Duarte\" inDialog=true"
+  }
+}
