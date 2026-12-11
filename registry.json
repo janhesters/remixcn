@@ -1514,7 +1514,7 @@
       "name": "styles",
       "type": "registry:lib",
       "title": "Style conventions",
-      "description": "Style objects for css(): focus ring, invalid and disabled states, hidden text, transitions, a text shimmer, right-to-left mirroring and button group joins.",
+      "description": "Style objects for css(): focus ring, invalid and disabled states, hidden text, transitions, a text shimmer, right-to-left mirroring, button group joins and status marks drawn on the element itself.",
       "registryDependencies": ["@remixcn/licenses"],
       "files": [{ "path": "registry/lib/styles.ts", "type": "registry:lib", "target": "@lib/styles.ts" }]
     },
