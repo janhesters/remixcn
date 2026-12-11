@@ -1568,7 +1568,11 @@ export interface SelectContentProps extends Props<'div'> {
 interface ContentApi {
   arrows: { up: HTMLElement | null; down: HTMLElement | null }
   list: HTMLElement | null
-  /** Shows each scroll button while the list can scroll its way. */
+  /**
+   * Shows each scroll button while the list can scroll its way. It reads nothing while the list is closed, since its
+   * buttons never show then and the read would lay out the page for each select a render mounts (#1120); opening the
+   * list checks again.
+   */
   updateArrows(): void
 }
 
@@ -1585,7 +1589,7 @@ export function SelectContent(handle: Handle<SelectContentProps, ContentApi>) {
     list: null,
     updateArrows() {
       let list = content.list
-      if (!list) return
+      if (!list || !api.open) return
       let up = list.scrollTop > 1
       let down = list.scrollTop + list.clientHeight < list.scrollHeight - 1
       content.arrows.up?.toggleAttribute('data-visible', up)

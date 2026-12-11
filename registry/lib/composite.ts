@@ -361,9 +361,14 @@ export const rovingFocus: MixinFactory<HTMLElement, [options: RovingFocusOptions
       host.addEventListener('focusout', onFocusOut)
       observer = new MutationObserver(sync)
       observer.observe(host, { childList: true, subtree: true, attributes: true, attributeFilter: watchedAttributes })
-      sync()
-      // An outer group may have taken this group's items before it started.
-      for (let node = host.parentElement; node; node = node.parentElement) rovingHosts.get(node)?.()
+      // After the commit, so groups that mount together, such as a menu in each row of a table, measure their
+      // items once the render's writes are done, rather than laying the page out again for each group (#1120).
+      handle.queueTask(() => {
+        if (!host) return
+        sync()
+        // An outer group may have taken this group's items before it started.
+        for (let node = host.parentElement; node; node = node.parentElement) rovingHosts.get(node)?.()
+      })
     })
 
     handle.addEventListener('remove', () => {
