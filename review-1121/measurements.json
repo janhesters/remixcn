@@ -1,0 +1,114 @@
+{
+  "before-light": {
+    "tab": {
+      "element": "a shadcn CLIAdd RemixCN items wi",
+      "top": 155.02,
+      "headerBottom": 208,
+      "scrollPadding": "160px",
+      "scrollY": 3655
+    },
+    "forward": {
+      "element": "pre components.json",
+      "top": 155.3,
+      "headerBottom": 208,
+      "scrollPadding": "160px",
+      "scrollY": 9595
+    },
+    "shiftTab": {
+      "element": "a ManualCopy each file by hand, ",
+      "top": 219.02,
+      "headerBottom": 208,
+      "scrollPadding": "160px",
+      "scrollY": 4105
+    },
+    "skip": {
+      "element": "#main-content",
+      "top": 160,
+      "headerBottom": 208,
+      "scrollPadding": "160px",
+      "scrollY": 48
+    },
+    "anchor": {
+      "element": "#shadcn",
+      "top": 319.69,
+      "headerBottom": 208,
+      "scrollPadding": "160px",
+      "scrollY": 4445
+    }
+  },
+  "after-light": {
+    "tab": {
+      "element": "a shadcn CLIAdd RemixCN items wi",
+      "top": 236.02,
+      "headerBottom": 208,
+      "scrollPadding": "240px",
+      "scrollY": 3574
+    },
+    "forward": {
+      "element": "pre components.json",
+      "top": 235.3,
+      "headerBottom": 208,
+      "scrollPadding": "240px",
+      "scrollY": 9515
+    },
+    "shiftTab": {
+      "element": "a ManualCopy each file by hand, ",
+      "top": 259.02,
+      "headerBottom": 208,
+      "scrollPadding": "240px",
+      "scrollY": 4065
+    },
+    "skip": {
+      "element": "#main-content",
+      "top": 208,
+      "headerBottom": 208,
+      "scrollPadding": "240px",
+      "scrollY": 0
+    },
+    "anchor": {
+      "element": "#shadcn",
+      "top": 399.69,
+      "headerBottom": 208,
+      "scrollPadding": "240px",
+      "scrollY": 4365
+    }
+  },
+  "after-dark": {
+    "tab": {
+      "element": "a shadcn CLIAdd RemixCN items wi",
+      "top": 236.02,
+      "headerBottom": 208,
+      "scrollPadding": "240px",
+      "scrollY": 3574
+    },
+    "forward": {
+      "element": "pre components.json",
+      "top": 235.3,
+      "headerBottom": 208,
+      "scrollPadding": "240px",
+      "scrollY": 9515
+    },
+    "shiftTab": {
+      "element": "a ManualCopy each file by hand, ",
+      "top": 259.02,
+      "headerBottom": 208,
+      "scrollPadding": "240px",
+      "scrollY": 4065
+    },
+    "skip": {
+      "element": "#main-content",
+      "top": 208,
+      "headerBottom": 208,
+      "scrollPadding": "240px",
+      "scrollY": 0
+    },
+    "anchor": {
+      "element": "#shadcn",
+      "top": 399.69,
+      "headerBottom": 208,
+      "scrollPadding": "240px",
+      "scrollY": 4365
+    }
+  },
+  "webkit": "27.2"
+}
