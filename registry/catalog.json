@@ -2088,6 +2088,23 @@
       "target": "registry/lib/hover-intent.ts"
     },
     {
+      "name": "gesture",
+      "title": "Pointer drag",
+      "kind": "helper",
+      "batch": 3,
+      "source": "https://github.com/mui/base-ui/blob/06cf9a0064231a1393cd43d86439bbc52255fa5a/packages/react/src/utils/useSwipeDismiss.ts",
+      "adaptedFrom": [
+        "https://github.com/remix-run/remix/blob/83d5fe3c41f04542ee57355752a946b782e59c73/packages/component/README.md"
+      ],
+      "behavior": "https://www.w3.org/TR/pointerevents3/",
+      "dependsOn": [],
+      "upstreamImports": [
+        "react"
+      ],
+      "target": "registry/lib/gesture.ts",
+      "note": "Not shipped: it ships with its first consuming entry, such as Drawer or Slider, whose registry item then lists it, so each install change lands with its consumer (#1172). One pointer drag on a host element as typed start, move, end and cancel events: pointer capture, a threshold, an axis lock, velocity, cancellation and cleanup. Snapping, reordering, resizing and keys stay with each widget. Nested hosts hand a press to the innermost one that takes it."
+    },
+    {
       "name": "civil-date",
       "title": "Civil dates",
       "kind": "helper",
