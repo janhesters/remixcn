@@ -4,12 +4,17 @@
 // sitemap, schema, registry and the executable's defaults name that one origin,
 // checks the registry against shadcn's schemas and the source manifest,
 // registry.json, and installs from it with the packed executable and its MCP
-// server, through the registry URL a project names in components.json. The site
+// server, through the registry URL a project names in components.json. It also
+// runs the site build on a copy of the registry that passes the core build,
+// `remixcn build`, but not shadcn's schema, and checks that it stops there with
+// the schema's problem, while the same registry unchanged, the valid control,
+// ships what the core build writes (#1122). The site
 // is a copy of the run's shared build, which apps/docs/build.test.ts reads too:
 // a build of its own beside that one kept this setup past its three minutes on
 // CI's four cores (#328), and on a slow runner the shared build alone took
 // longer (#214). Whichever file claims that build runs build:site's command
 // and checks its report on stdout (test/site-command.ts, #781).
+import { createHash } from 'node:crypto'
 import {
   cpSync,
   existsSync,
@@ -24,7 +29,7 @@ import {
 import * as http from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
-import { dirname, join } from 'node:path'
+import { dirname, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { Client } from '@modelcontextprotocol/client'
@@ -44,7 +49,7 @@ import { presetAssetFiles } from '../packages/cli/src/preset-asset-files.ts'
 import { configSchemaUrl, defaultRegistryUrl } from '../packages/cli/src/project.ts'
 import { startMcp } from './mcp-client.ts'
 import { createConsumerApp, packCli, runNode as runCli, typecheckApp } from './packed-cli.ts'
-import { buildSiteCommand } from './site-command.ts'
+import { buildSiteArgs, buildSiteCommand } from './site-command.ts'
 import { siteBuild } from './site-run.ts'
 import { createStepLog } from './timed-steps.ts'
 
@@ -313,6 +318,109 @@ globalThis.fetch = (input, init) => {
       }
     }
   })
+
+  /**
+   * A workspace in the scratch folder whose registry inputs are copies: registry/, the license texts and
+   * registry.json, which `change` may edit. Its other files link to the repository's, apps/docs/build.ts too,
+   * so the site build run through that link builds this workspace's registry beside the repository's site.
+   */
+  function registryWorkspace(name: string, change?: (registry: { items: Array<Record<string, unknown>> }) => void) {
+    let workspace = join(scratch, name)
+    let copies = new Set(['registry', 'registry.json', 'LICENSE', 'THIRD_PARTY_NOTICES.md'])
+    mkdirSync(join(workspace, 'apps/docs'), { recursive: true })
+    for (let entry of readdirSync(root)) {
+      if (['.git', 'dist', 'apps'].includes(entry)) continue
+      if (copies.has(entry)) cpSync(join(root, entry), join(workspace, entry), { recursive: true })
+      else symlinkSync(join(root, entry), join(workspace, entry))
+    }
+    for (let entry of readdirSync(join(root, 'apps'))) {
+      if (entry !== 'docs') symlinkSync(join(root, 'apps', entry), join(workspace, 'apps', entry))
+    }
+    for (let entry of readdirSync(join(root, 'apps/docs'))) {
+      symlinkSync(join(root, 'apps/docs', entry), join(workspace, 'apps/docs', entry))
+    }
+    if (change) {
+      let registry = JSON.parse(readFileSync(join(workspace, 'registry.json'), 'utf8'))
+      change(registry)
+      writeFileSync(join(workspace, 'registry.json'), `${JSON.stringify(registry, null, 2)}\n`)
+    }
+    return workspace
+  }
+
+  /** The core registry build, `remixcn build` run from source, without the checks the site build adds. */
+  function coreBuild(workspace: string, out: string) {
+    return runCli(
+      [join(root, 'packages/cli/src/bin.ts'), 'build', join(workspace, 'registry.json'), '--output', out],
+      root,
+    )
+  }
+
+  /** Each file's path under `folder` and its SHA-256. */
+  function digests(folder: string) {
+    return new Map(
+      readdirSync(folder, { recursive: true, withFileTypes: true })
+        .filter((entry) => entry.isFile())
+        .map((entry) => join(entry.parentPath, entry.name))
+        .map((file) => [relative(folder, file), createHash('sha256').update(readFileSync(file)).digest('hex')] as const)
+        .sort(([a], [b]) => a.localeCompare(b)),
+    )
+  }
+
+  it(
+    "ships the payloads the core build writes from the same registry, as the valid control of the site build's checks",
+    { timeout: 60_000 },
+    async () => {
+      // The run's site build, by build:site as the Pages workflow runs it, built this same registry.json and passed.
+      let workspace = registryWorkspace('valid-registry')
+      assert.deepEqual(readFileSync(join(workspace, 'registry.json')), readFileSync(join(root, 'registry.json')))
+
+      let out = join(scratch, 'valid-core')
+      let core = await coreBuild(workspace, out)
+
+      assert.equal(core.status, 0, core.stdout + core.stderr)
+      assert.match(core.stdout, new RegExp(`^✓ Built ${source.items.length} items: `))
+      assert.deepEqual(digests(join(site, 'r')), digests(out))
+    },
+  )
+
+  it(
+    "refuses a registry that passes the core build but not shadcn's schema, and leaves the earlier site as it was",
+    { timeout: 120_000 },
+    async () => {
+      // shadcn's schema takes an item's $schema only as text, which the core build neither checks nor ships.
+      let workspace = registryWorkspace('invalid-registry', (registry) => {
+        registry.items[0]!.$schema = 1
+      })
+
+      let core = await coreBuild(workspace, join(scratch, 'invalid-core'))
+      assert.equal(core.status, 0, core.stdout + core.stderr)
+      assert.match(core.stdout, new RegExp(`^✓ Built ${source.items.length} items: `))
+
+      let parent = join(scratch, 'invalid-site')
+      let earlier = join(parent, 'site')
+      mkdirSync(earlier, { recursive: true })
+      writeFileSync(join(earlier, '.nojekyll'), '')
+      writeFileSync(join(earlier, 'index.html'), '<h1>Earlier</h1>\n')
+
+      // build:site's own arguments. --preserve-symlinks-main keeps build.ts at the workspace's path,
+      // so it builds the workspace's registry.
+      let script = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).scripts['build:site']
+      let built = await runCli(['--preserve-symlinks-main', ...buildSiteArgs(script), '--out', earlier], workspace)
+
+      assert.equal(built.status, 1, built.stdout + built.stderr)
+      assert.deepEqual(
+        built.stderr.split('\n').filter((line) => line.startsWith('✗ ')),
+        [
+          "✗ registry.json does not match shadcn's registry schema at items.0.$schema: Invalid input: expected string, received number",
+          '✗ 1 problem(s). Nothing was written.',
+        ],
+      )
+      assert.doesNotMatch(built.stdout, /✓ Built/)
+      assert.deepEqual(readdirSync(parent), ['site'])
+      assert.deepEqual(readdirSync(earlier).sort(), ['.nojekyll', 'index.html'])
+      assert.equal(readFileSync(join(earlier, 'index.html'), 'utf8'), '<h1>Earlier</h1>\n')
+    },
+  )
 
   it('publishes the registry URL and the shadcn commands in the Installation guide', async () => {
     let response = await fetch(`${origin}docs/installation/`)
