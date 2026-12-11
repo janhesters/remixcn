@@ -1863,6 +1863,17 @@
       "note": "Writes boolean aria-* props as \"true\" or \"false\". Remix's server writes a boolean attribute as a bare name, which ARIA reads as false, so a control that passes your ARIA props through writes them as strings."
     },
     {
+      "name": "image-status",
+      "title": "Image status",
+      "kind": "helper",
+      "batch": 2,
+      "source": "https://github.com/mui/base-ui/blob/06cf9a0064231a1393cd43d86439bbc52255fa5a/packages/react/src/avatar/image/useImageLoadingStatus.ts",
+      "dependsOn": [],
+      "upstreamImports": ["react"],
+      "target": "registry/lib/image-status.ts",
+      "note": "Not shipped: it ships with its first consumer, Avatar or Attachment, once one migrates to it. The imageStatus mixin tracks whether a native img is loading, loaded or failed, and writes it as data-image-status on the image and on its parent marked with data-image-root, so CSS shows a fallback without a Context."
+    },
+    {
       "name": "use-mobile",
       "title": "Mobile breakpoint",
       "kind": "helper",
