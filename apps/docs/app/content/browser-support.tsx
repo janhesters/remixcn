@@ -97,12 +97,26 @@ export const page: DocsPage = {
           before its script. See <A to="docs/installation/#client-entries">Start the browser runtime</A> for what makes
           them interactive.
         </P>
+        <P>The previews on these docs work differently:</P>
+        <List>
+          <li>
+            <strong>Before a preview starts.</strong> The server renders each example inert, so nothing in it takes
+            focus, submits or follows a link, which could move this page or reload it and reset the other examples.
+            Without JavaScript, or when the script is two seconds late, a note says the example runs with JavaScript.
+          </li>
+          <li>
+            <strong>Once it starts.</strong> The preview stops each primary click on a link and each form submit the
+            example leaves to the browser, and says below it where the link goes or what the form would send, with
+            passwords hidden. A middle click still opens the link in a new tab. Some destinations are placeholders:{' '}
+            <Code>#</Code> is the top of this page, and an app route such as <Code>/echo</Code> doesn't exist here.
+            Others exist: Marker's <A to="docs/components/marker/#example-links-and-buttons">Links and buttons</A>{' '}
+            example links to its own heading, which the preview names instead of scrolling to. What an example handles
+            itself, such as a toast button or a form its own code sends, runs as in your app.
+          </li>
+        </List>
         <P>
-          The previews on these docs are different: each example stays inert until its script runs, so without
-          JavaScript nothing in it takes focus, submits or follows a link, and a note says it runs with JavaScript. This
-          site is static, so the routes the examples' forms and links name don't exist here. Once the script runs, a
-          preview keeps their sends on the page and says what they would have sent. Read a component's{' '}
-          <strong>Without JavaScript</strong> section, not its preview, for how it behaves in your app.
+          Read a component's <strong>Without JavaScript</strong> section, not its preview, for how it behaves in your
+          app.
         </P>
       </Section>
     </>
