@@ -186,9 +186,9 @@ describe('Display and feedback examples', () => {
     let nested = example(page, 'direction-nested')
     assert.deepEqual(
       await nested
-        .locator('[data-slot="direction"]')
-        .evaluateAll((providers) => providers.map((p) => p.getAttribute('dir'))),
-      ['rtl', 'ltr'],
+        .locator('[dir]')
+        .evaluateAll((hosts) => hosts.map((host) => `${host.getAttribute('dir')} ${host.getAttribute('lang')}`)),
+      ['rtl ar', 'ltr en'],
     )
 
     let toggle = example(page, 'direction-switch')
@@ -199,10 +199,34 @@ describe('Display and feedback examples', () => {
 
     await toggle.getByRole('button', { name: 'Right to left' }).click()
 
-    await toggle.locator('[data-slot="direction"][dir="rtl"]').waitFor()
+    await toggle.locator('[dir="rtl"][lang="ar"]').waitFor()
     assert.equal(await computed(page, chevron, 'transform'), 'matrix(-1, 0, 0, 1, 0, 0)')
     assert.equal(await title.innerText(), 'الفاتورة INV-0042')
     assert.equal(await toggle.getByRole('button', { name: 'Right to left' }).getAttribute('aria-pressed'), 'true')
+    await toggle.getByRole('status').filter({ hasText: 'directionOf() reads rtl' }).waitFor()
+  })
+
+  it("lay out the direction examples from the server's dir and lang, without JavaScript", async (t) => {
+    let { newPage } = await open(t, { hydrate: false })
+    // A page without JavaScript never answers the watchdog's checks.
+    let static_ = await newPage('static', { javaScriptEnabled: false }, { watchdog: false })
+    await static_.goto('/')
+
+    let nested = example(static_, 'direction-nested')
+    let read = await nested
+      .locator('[data-slot="card-title"]')
+      .evaluateAll((titles) =>
+        titles.map((title) => `${getComputedStyle(title).direction} ${title.closest('[lang]')?.getAttribute('lang')}`),
+      )
+    assert.deepEqual(read, ['rtl ar', 'ltr en'])
+    let chevrons = await nested
+      .locator('[data-slot="breadcrumb-separator"] > span')
+      .evaluateAll((spans) => spans.map((span) => getComputedStyle(span).transform))
+    let mirrored = 'matrix(-1, 0, 0, 1, 0, 0)'
+    assert.deepEqual(chevrons, [mirrored, mirrored, 'none', 'none'])
+    let toggle = example(static_, 'direction-switch')
+    assert.equal(await toggle.locator('[dir]').getAttribute('dir'), 'ltr')
+    assert.equal(await toggle.locator('[data-slot="card-title"]').innerText(), 'Invoice INV-0042')
   })
 
   it('make an item group a list of list items, with links that are whole rows', async (t) => {

@@ -13,7 +13,7 @@ import { hoverIntent } from '#remixcn/lib/hover-intent.ts'
 import { ChevronDownIcon } from '#remixcn/lib/icons.tsx'
 import { dismissableLayer } from '#remixcn/lib/layer.ts'
 import { isUntouched, PopupPortal, portalTarget } from '#remixcn/lib/portal.tsx'
-import { keptRadius, mergeStyles, transition } from '#remixcn/lib/styles.ts'
+import { directionOf, keptRadius, mergeStyles, transition } from '#remixcn/lib/styles.ts'
 import { createPopupExit } from '#remixcn/lib/top-layer.ts'
 
 // A navigation menu is a site's main links: a list of links and of buttons
@@ -136,10 +136,6 @@ function useItem(handle: { context: { get(type: unknown): unknown } }, part: str
   return item
 }
 
-function getDirection(element: Element | null) {
-  return element && getComputedStyle(element).direction === 'rtl' ? 'rtl' : 'ltr'
-}
-
 export interface NavigationMenuProps extends Omit<Props<'nav'>, 'defaultValue'> {
   /** The open item's value, or `null` with every panel closed, for a menu you control. Update it from `NavigationMenuValueChangeEvent`. */
   value?: string | null
@@ -255,7 +251,7 @@ export function NavigationMenu(handle: Handle<NavigationMenuProps, RootApi>) {
       : []
     let index = (value: string) => triggers.findIndex((trigger) => trigger.dataset.value === value)
     let after = index(next) > index(previous)
-    if (getDirection(api.element) === 'rtl') after = !after
+    if (api.element && directionOf(api.element) === 'rtl') after = !after
     return after ? ('right' as const) : ('left' as const)
   }
 
@@ -355,7 +351,7 @@ export function NavigationMenuList(handle: Handle<Props<'ul'>>) {
               event.key,
               current,
               controls.map((control) => control.matches(':disabled')),
-              { orientation: root.orientation, dir: getDirection(list) },
+              { orientation: root.orientation, dir: directionOf(list) },
             )
             if (next === undefined) return
             event.preventDefault()
@@ -516,7 +512,7 @@ export function NavigationMenuTrigger(handle: Handle<Props<'button'>>) {
             if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return
             let inward =
               root.orientation === 'vertical'
-                ? getDirection(event.currentTarget as Element) === 'rtl'
+                ? directionOf(event.currentTarget as Element) === 'rtl'
                   ? 'ArrowLeft'
                   : 'ArrowRight'
                 : 'ArrowDown'
@@ -798,7 +794,7 @@ export function NavigationMenuContent(handle: Handle<Omit<Props<'div'>, 'id'>>) 
                 {
                   orientation: 'both',
                   loop: false,
-                  dir: getDirection(content),
+                  dir: directionOf(content),
                 },
               )
               if (next === undefined) return
@@ -1093,7 +1089,7 @@ export function NavigationMenuIndicator(handle: Handle<Props<'div'>>) {
     let frame = parent.getBoundingClientRect()
     // Measured from the inside of the parent's border, as absolute positioning counts.
     let start =
-      getDirection(element) === 'rtl'
+      directionOf(element) === 'rtl'
         ? frame.right - box.right - (parent.offsetWidth - parent.clientWidth - parent.clientLeft)
         : box.left - frame.left - parent.clientLeft
     element.style.setProperty('--indicator-start', `${start}px`)

@@ -229,8 +229,8 @@
       "name": "direction",
       "type": "registry:ui",
       "title": "Direction",
-      "description": "Sets the text direction of a subtree with the native dir attribute, and reads it while rendering or in the browser.",
-      "registryDependencies": ["@remixcn/theme"],
+      "description": "Reads the text direction the browser gives an element from the native dir attribute on it or its ancestors.",
+      "registryDependencies": ["@remixcn/styles", "@remixcn/theme"],
       "files": [{ "path": "registry/ui/direction.tsx", "type": "registry:ui", "target": "@ui/direction.tsx" }]
     },
     {

@@ -79,7 +79,7 @@ async function assertLayout(page: Page, { label, dir, total }: (typeof sections)
     .evaluate((element) => getComputedStyle(element).transform)
   assert.equal(chevron, dir === 'rtl' ? 'matrix(-1, 0, 0, 1, 0, 0)' : 'none', `${label}: the onward chevron`)
 
-  assert.equal(await part.getByText(total, { exact: true }).count(), 1, `${label}: getDirection picks the words`)
+  assert.equal(await part.getByText(total, { exact: true }).count(), 1, `${label}: the locale picks the words`)
 }
 
 describe('the right-to-left guide', () => {

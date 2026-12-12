@@ -6,7 +6,6 @@ import { clientEntry, css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { Button, buttonVariants } from '#remixcn/ui/button.tsx'
-import { DirectionProvider } from '#remixcn/ui/direction.tsx'
 import { Field, FieldGroup, FieldLabel } from '#remixcn/ui/field.tsx'
 import { Input } from '#remixcn/ui/input.tsx'
 import { Label } from '#remixcn/ui/label.tsx'
@@ -164,40 +163,38 @@ export const SheetNoCloseButton = clientEntry(import.meta.url, function SheetNoC
 /**
  * The profile sheet in Arabic, right to left. It opens from the left, the
  * end of a right-to-left line, and takes its direction and language from the
- * provider around it. It stays inside the form, so Save sends the fields.
+ * form's dir and lang. It stays inside the form, so Save sends the fields.
  */
 export const SheetRtl = clientEntry(import.meta.url, function SheetRtl(handle: Handle) {
   return () => {
     let id = handle.id
 
     return (
-      <DirectionProvider direction="rtl" lang="ar">
-        <form method="post" mix={triggerForm}>
-          <Sheet>
-            <SheetTrigger mix={outline}>فتح</SheetTrigger>
-            <SheetContent side="left">
-              <SheetHeader>
-                <SheetTitle>تعديل الملف الشخصي</SheetTitle>
-                <SheetDescription>قم بإجراء تغييرات على ملفك الشخصي هنا. انقر حفظ عند الانتهاء.</SheetDescription>
-              </SheetHeader>
-              <FieldGroup mix={paddedGroup}>
-                <Field>
-                  <FieldLabel for={`${id}-name`}>الاسم</FieldLabel>
-                  <Input id={`${id}-name`} name="name" defaultValue="Pedro Duarte" />
-                </Field>
-                <Field>
-                  <FieldLabel for={`${id}-username`}>اسم المستخدم</FieldLabel>
-                  <Input id={`${id}-username`} name="username" defaultValue="peduarte" />
-                </Field>
-              </FieldGroup>
-              <SheetFooter>
-                <Button type="submit">حفظ التغييرات</Button>
-                <SheetClose mix={outline}>إغلاق</SheetClose>
-              </SheetFooter>
-            </SheetContent>
-          </Sheet>
-        </form>
-      </DirectionProvider>
+      <form method="post" dir="rtl" lang="ar" mix={triggerForm}>
+        <Sheet>
+          <SheetTrigger mix={outline}>فتح</SheetTrigger>
+          <SheetContent side="left">
+            <SheetHeader>
+              <SheetTitle>تعديل الملف الشخصي</SheetTitle>
+              <SheetDescription>قم بإجراء تغييرات على ملفك الشخصي هنا. انقر حفظ عند الانتهاء.</SheetDescription>
+            </SheetHeader>
+            <FieldGroup mix={paddedGroup}>
+              <Field>
+                <FieldLabel for={`${id}-name`}>الاسم</FieldLabel>
+                <Input id={`${id}-name`} name="name" defaultValue="Pedro Duarte" />
+              </Field>
+              <Field>
+                <FieldLabel for={`${id}-username`}>اسم المستخدم</FieldLabel>
+                <Input id={`${id}-username`} name="username" defaultValue="peduarte" />
+              </Field>
+            </FieldGroup>
+            <SheetFooter>
+              <Button type="submit">حفظ التغييرات</Button>
+              <SheetClose mix={outline}>إغلاق</SheetClose>
+            </SheetFooter>
+          </SheetContent>
+        </Sheet>
+      </form>
     )
   }
 })

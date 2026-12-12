@@ -150,7 +150,7 @@ function getLabel(item: HTMLElement) {
   return item.dataset.label ?? item.textContent ?? ''
 }
 
-function getDirection(host: HTMLElement, dir: Direction | undefined): Direction {
+function resolveDirection(host: HTMLElement, dir: Direction | undefined): Direction {
   return dir ?? (getComputedStyle(host).direction === 'rtl' ? 'rtl' : 'ltr')
 }
 
@@ -312,7 +312,7 @@ export const rovingFocus: MixinFactory<HTMLElement, [options: RovingFocusOptions
       if (current === -1) return
 
       let disabled = items.map(isSkipped)
-      let next = getNextIndex(event.key, current, disabled, { ...options, dir: getDirection(host, options.dir) })
+      let next = getNextIndex(event.key, current, disabled, { ...options, dir: resolveDirection(host, options.dir) })
 
       if (next === undefined && options.typeahead) {
         let query = typeahead.type(event)
@@ -505,7 +505,7 @@ export const activeDescendant: MixinFactory<HTMLElement, [options: ActiveDescend
       let highlighted = options.current ? options.current() : getActiveDescendant(host)
       let current = highlighted ? items.indexOf(highlighted) : -1
       let disabled = items.map(isSkipped)
-      let next = getNextIndex(key, current, disabled, { ...options, dir: getDirection(host, options.dir) })
+      let next = getNextIndex(key, current, disabled, { ...options, dir: resolveDirection(host, options.dir) })
 
       if (next === undefined && alias === undefined && !textField && options.typeahead !== false) {
         let query = typeahead.type(event)

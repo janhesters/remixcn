@@ -23,7 +23,7 @@ import { dismissableLayer } from '#remixcn/lib/layer.ts'
 import type { DismissReason } from '#remixcn/lib/layer.ts'
 import { modal as modalMixin } from '#remixcn/lib/modal.ts'
 import { isUntouched, PopupPortal, portalTarget } from '#remixcn/lib/portal.tsx'
-import { disabledState, focusRing, mergeStyles, mirrorInRtl, transition } from '#remixcn/lib/styles.ts'
+import { directionOf, disabledState, focusRing, mergeStyles, mirrorInRtl, transition } from '#remixcn/lib/styles.ts'
 import { topLayer } from '#remixcn/lib/top-layer.ts'
 
 // A button that opens a menu: actions, such as Edit and Delete, options that
@@ -647,14 +647,10 @@ export function DropdownMenuPortal(handle: Handle<{ children?: RemixNode }>) {
   return () => handle.props.children
 }
 
-function getDirection(element: Element | null) {
-  return element && getComputedStyle(element).direction === 'rtl' ? 'rtl' : 'ltr'
-}
-
 /** The item a key on a trigger opens the menu at, or `undefined` when the key doesn't open it. */
 function openingKey(api: MenuApi, event: KeyboardEvent): 'first' | 'last' | undefined {
   if (api.group?.orientation === 'vertical') {
-    let inward = getDirection(event.currentTarget as Element) === 'rtl' ? 'ArrowLeft' : 'ArrowRight'
+    let inward = directionOf(event.currentTarget as Element) === 'rtl' ? 'ArrowLeft' : 'ArrowRight'
     return event.key === inward ? 'first' : undefined
   }
   if (event.key === 'ArrowDown') return 'first'
@@ -1011,7 +1007,7 @@ function onContentKeyDown(api: MenuApi, event: KeyboardEvent) {
   }
 
   if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
-  let rtl = getDirection(content) === 'rtl'
+  let rtl = directionOf(content) === 'rtl'
   let inward = rtl ? 'ArrowLeft' : 'ArrowRight'
   let submenu = triggerMenus.get(target)
 
