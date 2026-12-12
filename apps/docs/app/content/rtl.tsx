@@ -35,14 +35,13 @@ export const snippets = {
   install: { file: 'Terminal', code: shadcnAddCommand(['direction']) },
   scope: {
     file: 'app/actions/arabic-section.tsx',
-    code: `import { DirectionProvider } from '../ui/public/components/ui/direction.tsx'
-import { InvoiceToolbar } from './invoice-toolbar.tsx'
+    code: `import { InvoiceToolbar } from './invoice-toolbar.tsx'
 
 export function ArabicSection() {
   return () => (
-    <DirectionProvider direction="rtl" lang="ar">
-      <InvoiceToolbar />
-    </DirectionProvider>
+    <div dir="rtl" lang="ar">
+      <InvoiceToolbar locale="ar" />
+    </div>
   )
 }`,
   },
@@ -76,22 +75,10 @@ export function OnwardIcon() {
   read: {
     file: 'app/actions/invoice-total.tsx',
     code: `import type { Handle } from 'remix/component'
-import { getDirection } from '../ui/public/components/ui/direction.tsx'
 
-export function InvoiceTotal(handle: Handle) {
-  return () => <p>{getDirection(handle) === 'rtl' ? 'المجموع' : 'Total'}</p>
+export function InvoiceTotal(handle: Handle<{ locale: 'ar' | 'en' }>) {
+  return () => <p>{handle.props.locale === 'ar' ? 'المجموع' : 'Total'}</p>
 }`,
-  },
-  page: {
-    file: 'app/actions/document.tsx',
-    code: `<html lang="ar" dir="rtl">
-  <head>…</head>
-  <body>
-    <DirectionProvider direction="rtl" lang="ar">
-      …
-    </DirectionProvider>
-  </body>
-</html>`,
   },
 } satisfies Record<string, GuideSnippet>
 
@@ -113,9 +100,8 @@ export const page: DocsPage = {
     'arabic',
     'hebrew',
     'persian',
-    'DirectionProvider',
-    'getDirection',
     'directionOf',
+    ':dir()',
     'logical properties',
     'mirrorInRtl',
   ],
@@ -145,32 +131,24 @@ export const page: DocsPage = {
       </Section>
       <Section {...sections.scope}>
         <P>
-          For one right-to-left section on a left-to-right page, or the other way round, add the{' '}
-          <A to="docs/components/direction/">Direction</A> component. Set your app up for shadcn's CLI first, as the{' '}
-          <A to="docs/installation/#shadcn">Installation</A> guide shows, or copy the files by hand as its manual steps
-          say.
-        </P>
-        <Snippet title={snippets.install.file} code={snippets.install.code} label="the Direction install command" />
-        <P>
-          Wrap the section in <Code>DirectionProvider</Code>, with a <Code>lang</Code> that matches its text. Import it
-          by its relative path, which works whether shadcn's CLI installed it or you copied it by hand. The paths here
-          are the default ones, from a file in <Code>app/actions/</Code>, and <Code>InvoiceToolbar</Code> stands for
-          your own content:
+          For one right-to-left section on a left-to-right page, or the other way round, write <Code>dir</Code> and{' '}
+          <Code>lang</Code> on the element that holds it, as the <A to="docs/components/direction/">Direction</A> page
+          shows. The paths here are the default ones, from a file in <Code>app/actions/</Code>, and{' '}
+          <Code>InvoiceToolbar</Code> stands for your own content:
         </P>
         <Snippet title={snippets.scope.file} code={snippets.scope.code} label="the scoped direction" />
         <List>
           <li>
-            The provider renders a <Code>{'<div dir="rtl">'}</Code> with <Code>display: contents</Code>, so it adds no
-            box and changes no layout around its content. It takes every <Code>{'<div>'}</Code> prop, such as{' '}
-            <Code>lang</Code>.
+            <Code>dir</Code> is <Code>"ltr"</Code> or <Code>"rtl"</Code>. The server writes it, so the section reads in
+            its direction before any script runs, and it adds no wrapper you didn't write.
           </li>
           <li>
-            <Code>direction</Code> is <Code>"ltr"</Code> or <Code>"rtl"</Code>, and <Code>"ltr"</Code> when you leave it
-            out.
+            An element inside another sets its own direction for its part, such as <Code>{'dir="ltr" lang="en"'}</Code>{' '}
+            for an English quote on an Arabic page.
           </li>
           <li>
-            A provider inside another sets its own direction for its part, such as <Code>{'direction="ltr"'}</Code> for
-            an English quote on an Arabic page.
+            The section's own content takes its locale as a prop, such as <Code>{'locale="ar"'}</Code>, to pick its
+            words.
           </li>
         </List>
       </Section>
@@ -190,7 +168,9 @@ export const page: DocsPage = {
           Text and layout mirror, but an icon doesn't. Mirror an icon that points onward, such as a chevron, with{' '}
           <Code>mirrorInRtl</Code> from the shared styles, as Breadcrumb's separators, Pagination's arrows and Dropdown
           Menu's submenu chevrons do. <Code>mirrorInRtl</Code> comes with the shared styles, and the chevron with the
-          icons. A component that uses them installs them for you; to use them on their own, add them:
+          icons. A component that uses them installs them for you; to use them on their own, set your app up for
+          shadcn's CLI as the <A to="docs/installation/#shadcn">Installation</A> guide shows, or copy the files by hand
+          as its manual steps say, and add them:
         </P>
         <Snippet
           title={snippets.helpers.file}
@@ -201,34 +181,26 @@ export const page: DocsPage = {
       </Section>
       <Section {...sections.read}>
         <P>
-          A component that needs the direction while it renders, such as to pick its words, reads it with{' '}
-          <Code>getDirection(handle)</Code>:
+          Nothing reads the direction while a component renders, on the server or in the browser. A component that picks
+          its words takes the locale from its caller, who writes the <Code>dir</Code> and <Code>lang</Code> beside it:
         </P>
-        <Snippet title={snippets.read.file} code={snippets.read.code} label="the direction reader" />
+        <Snippet title={snippets.read.file} code={snippets.read.code} label="the locale reader" />
         <P>
-          <Code>getDirection</Code> reads the nearest <Code>DirectionProvider</Code>, on the server and in the browser.
-          Without one it returns <Code>"ltr"</Code>, also on a page whose <Code>{'<html>'}</Code> says{' '}
-          <Code>dir="rtl"</Code>. On a right-to-left page, wrap the content in a provider too:
+          Its styles follow the direction without reading it: use logical properties, as above, or a{' '}
+          <Code>:dir(rtl)</Code> selector, as <Code>mirrorInRtl</Code> does.
         </P>
-        <Snippet title={snippets.page.file} code={snippets.page.code} label="the page-wide provider" />
-        <List>
-          <li>
-            A client entry doesn't see a provider rendered only on the server, outside any client entry: in the browser
-            it reads <Code>"ltr"</Code>, and its HTML doesn't match the server's. Put the provider inside the entry, as
-            the Direction page's <A to="docs/components/direction/#example-switch">Switch example</A> does. The entry
-            can take the direction as a prop for it.
-          </li>
-          <li>
-            In an event handler, <Code>directionOf(element)</Code> returns the direction the browser uses for an
-            element, from any <Code>dir</Code> above it, such as to map arrow keys to onward and back.
-          </li>
-        </List>
+        <P>
+          In the browser, such as in an event handler that maps arrow keys to onward and back,{' '}
+          <Code>directionOf(element)</Code> returns the direction an element takes from its own <Code>dir</Code> or the
+          nearest one above it. Add it with the Direction component, which brings the shared styles it comes from:
+        </P>
+        <Snippet title={snippets.install.file} code={snippets.install.code} label="the Direction install command" />
       </Section>
       <Section {...sections.overlays}>
         <P>
           Popovers, tooltips, menus, selects and dialogs stay where you render them in the document and show in the
-          browser's top layer, so they take the direction of the section you render them in. No extra provider is
-          needed. RemixCN's tests check these in right-to-left text:
+          browser's top layer, so they take the direction of the section you render them in. Nothing else is needed.
+          RemixCN's tests check these in right-to-left text:
         </P>
         <List>
           <li>A Popover aligned to its trigger's start lines up with the trigger's right edge.</li>
