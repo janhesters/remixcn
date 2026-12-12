@@ -7,8 +7,18 @@ import { css } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../../../registry/ui/table.tsx'
-import { readModuleApi } from './api.ts'
-import type { BaseDoc, MemberDoc, ModuleApi, PartDoc, PropsDoc, ReexportDoc } from './api.ts'
+import { exportedNames, readModuleApi } from './api.ts'
+import type {
+  BaseDoc,
+  MemberDoc,
+  MixinDoc,
+  ModuleApi,
+  NamespaceDoc,
+  PartDoc,
+  PropsDoc,
+  ReexportDoc,
+  RoleDoc,
+} from './api.ts'
 import { namespace, registryMappingLine, shadcnAddCommand, shadcnUrlCommand } from './install.ts'
 import type { DocsPage } from './page.ts'
 import {
@@ -304,16 +314,13 @@ function PropsBlock(handle: Handle<{ part: string; props: PropsDoc }>) {
   }
 }
 
-function Part(handle: Handle<{ part: PartDoc }>) {
+/** What the reference says about a part under its heading: its description, its kind and its props. */
+function PartDetails(handle: Handle<{ part: PartDoc; label: string; shapeHeading: 'h4' | 'h5' }>) {
   return () => {
-    let { part } = handle.props
-    let id = `api-${slug(part.name)}`
+    let { part, label, shapeHeading: ShapeHeading } = handle.props
     let empty = part.props.bases.length === 0 && part.props.members.length === 0 && part.oneOf.length === 0
     return (
-      <section aria-labelledby={id} mix={styles.part}>
-        <h3 id={id} mix={styles.h3}>
-          <Code>{part.name}</Code>
-        </h3>
+      <>
         {part.description ? <P>{docText(part.description)}</P> : null}
         {part.clientEntry ? (
           <P>
@@ -327,17 +334,162 @@ function Part(handle: Handle<{ part: PartDoc }>) {
             props.
           </P>
         ) : null}
-        <PropsBlock part={part.name} props={part.props} />
+        <PropsBlock part={label} props={part.props} />
         {part.oneOf.length > 0 ? <P>It also takes the props of one of these shapes:</P> : null}
         {part.oneOf.map((shape) => (
           <div key={shape.name} mix={styles.part}>
-            <h4 mix={styles.h4}>
+            <ShapeHeading mix={styles.h4}>
               With <Code>{shape.name}</Code>
-            </h4>
-            <PropsBlock part={`${part.name}, ${shape.name},`} props={shape} />
+            </ShapeHeading>
+            <PropsBlock part={`${label}, ${shape.name},`} props={shape} />
           </div>
         ))}
         {empty ? <P>It takes no props.</P> : null}
+      </>
+    )
+  }
+}
+
+function Part(handle: Handle<{ part: PartDoc }>) {
+  return () => {
+    let { part } = handle.props
+    let id = `api-${slug(part.name)}`
+    return (
+      <section aria-labelledby={id} mix={styles.part}>
+        <h3 id={id} mix={styles.h3}>
+          <Code>{part.name}</Code>
+        </h3>
+        <PartDetails part={part} label={part.name} shapeHeading="h4" />
+      </section>
+    )
+  }
+}
+
+/** How a mixin is called, such as `dialog.trigger()` or `button(options?)`. */
+function mixinCall(mixin: MixinDoc, path: string): string {
+  return `${path}(${mixin.args.map((arg) => `${arg.name}${arg.optional ? '?' : ''}`).join(', ')})`
+}
+
+/** The registry file a module alias names, such as `registry/lib/button.ts` for `#remixcn/lib/button.ts`. */
+function registryPath(from: string): string {
+  return from.replace(/^#remixcn\/(ui|lib)\//, 'registry/$1/')
+}
+
+/** What the reference says about a mixin under its heading: how to attach it, where it comes from, and what it takes. */
+function MixinDetails(handle: Handle<{ mixin: MixinDoc; call: string }>) {
+  return () => {
+    let { mixin, call } = handle.props
+    let anyElement = mixin.host === 'Element' || mixin.host === 'HTMLElement'
+    let { options } = mixin
+    let noOptions =
+      mixin.args.length === 0 || (options !== undefined && options.bases.length === 0 && options.members.length === 0)
+    return (
+      <>
+        {mixin.description ? <P>{docText(mixin.description)}</P> : null}
+        {anyElement ? null : (
+          <P>
+            It attaches to an <Code>{mixin.host}</Code>.
+          </P>
+        )}
+        {mixin.from ? (
+          <P>
+            Shared from <A href={repositoryFile(registryPath(mixin.from))}>{registryPath(mixin.from)}</A>, which
+            installs with this entry.
+          </P>
+        ) : null}
+        {noOptions ? <P>It takes no options.</P> : null}
+        {!noOptions && options ? (
+          <>
+            <P>
+              Its <Code>{options.argument}</Code> argument, of type <Code>{options.type}</Code>, takes:
+            </P>
+            {options.bases.length > 0 ? (
+              <P>
+                The members of{' '}
+                {joinCode(
+                  options.bases.map((base) =>
+                    base.element !== undefined ? `Props<'${base.element}'>` : (base.type ?? ''),
+                  ),
+                )}
+                {options.bases.some((base) => base.omit.length > 0)
+                  ? [' except ', ...joinCode(options.bases.flatMap((base) => base.omit))]
+                  : null}
+                .
+              </P>
+            ) : null}
+            {options.members.length > 0 ? (
+              <MembersTable label={`${call} options`} heading="Option" members={options.members} />
+            ) : null}
+          </>
+        ) : null}
+        {!noOptions && !options ? (
+          <MembersTable label={`${call} arguments`} heading="Argument" members={mixin.args} />
+        ) : null}
+      </>
+    )
+  }
+}
+
+function Mixin(handle: Handle<{ mixin: MixinDoc }>) {
+  return () => {
+    let { mixin } = handle.props
+    let id = `api-${slug(mixin.name)}`
+    return (
+      <section aria-labelledby={id} mix={styles.part}>
+        <h3 id={id} mix={styles.h3}>
+          <Code>{mixin.name}</Code>
+        </h3>
+        <MixinDetails mixin={mixin} call={mixinCall(mixin, mixin.name)} />
+      </section>
+    )
+  }
+}
+
+/** A role's name as a caller writes it, such as `dialog.trigger()` or `dialog.Context`. */
+function roleName(namespace: NamespaceDoc, role: RoleDoc): string {
+  let path = `${namespace.name}.${role.name}`
+  return role.mixin ? mixinCall(role.mixin, path) : path
+}
+
+function Namespace(handle: Handle<{ namespace: NamespaceDoc }>) {
+  return () => {
+    let { namespace } = handle.props
+    let id = `api-${slug(namespace.name)}`
+    let roleId = (role: RoleDoc) => `api-${slug(`${namespace.name}-${role.name}`)}`
+    return (
+      <section aria-labelledby={id} mix={styles.part}>
+        <h3 id={id} mix={styles.h3}>
+          <Code>{namespace.name}</Code>
+        </h3>
+        {namespace.description ? <P>{docText(namespace.description)}</P> : null}
+        <P>
+          Its members:{' '}
+          {namespace.roles.flatMap((role, index) => [
+            index === 0 ? '' : index === namespace.roles.length - 1 ? ' and ' : ', ',
+            <A key={role.name} href={`#${roleId(role)}`}>
+              <Code>{roleName(namespace, role)}</Code>
+            </A>,
+          ])}
+          .
+        </P>
+        {namespace.roles.map((role) => (
+          <div key={role.name} mix={styles.part}>
+            <h4 id={roleId(role)} mix={styles.h4}>
+              <Code>{roleName(namespace, role)}</Code>
+            </h4>
+            {role.mixin ? (
+              <MixinDetails mixin={{ ...role.mixin, description: role.description }} call={roleName(namespace, role)} />
+            ) : role.part ? (
+              <PartDetails
+                part={{ ...role.part, description: role.description }}
+                label={roleName(namespace, role)}
+                shapeHeading="h5"
+              />
+            ) : (
+              <P>{docText(role.description || 'A value.')}</P>
+            )}
+          </div>
+        ))}
       </section>
     )
   }
@@ -380,7 +532,9 @@ function reexportLinks(reexports: ReexportDoc[]): ReexportLink[] {
     if (!match) throw new Error(`The docs can't link ${reexport.name} from ${reexport.from}`)
     let source = componentReference(match[1]!)
     let api = readModuleApi(source.target)
-    let anchor = [...api.parts, ...api.events].some((entry) => entry.name === reexport.original)
+    let anchor = [...api.parts, ...api.mixins, ...api.namespaces, ...api.events].some(
+      (entry) => entry.name === reexport.original,
+    )
       ? `api-${slug(reexport.original)}`
       : [...api.functions, ...api.values].some((entry) => entry.name === reexport.original)
         ? 'api-functions-and-values'
@@ -436,7 +590,10 @@ function Reexports(handle: Handle<{ links: ReexportLink[]; title: string }>) {
   }
 }
 
-function ApiReference(handle: Handle<{ api: ModuleApi; reference: ComponentReference }>) {
+/** The API reference of a module, from what `readModuleApi` read in its source. */
+export function ApiReference(
+  handle: Handle<{ api: ModuleApi; reference: Pick<ComponentReference, 'target' | 'title'> }>,
+) {
   return () => {
     let { api, reference } = handle.props
     let others = [...api.functions, ...api.values]
@@ -451,8 +608,21 @@ function ApiReference(handle: Handle<{ api: ModuleApi; reference: ComponentRefer
           another part's props lists only its own, and that part's section lists the rest. Any other part takes only the
           props its table lists.
         </P>
+        {api.mixins.length > 0 || api.namespaces.length > 0 ? (
+          <P>
+            Pass a mixin to the <Code>mix</Code> prop of an element you render, beside your own{' '}
+            <A to="docs/remix-components/#mixins">mixins</A>. A namespace groups a widget's role mixins with the Context
+            part whose state they share.
+          </P>
+        ) : null}
         {api.parts.map((part) => (
           <Part key={part.name} part={part} />
+        ))}
+        {api.mixins.map((mixin) => (
+          <Mixin key={mixin.name} mixin={mixin} />
+        ))}
+        {api.namespaces.map((namespace) => (
+          <Namespace key={namespace.name} namespace={namespace} />
         ))}
         {api.events.map((event) => {
           let id = `api-${slug(event.name)}`
@@ -883,9 +1053,7 @@ export function componentPage(content: ComponentPageContent): DocsPage {
     ...(related.length > 0 ? [s.related] : []),
     s.credits,
   ]
-  let exportNames = [...api.parts, ...api.events, ...api.functions, ...api.values, ...api.reexports].map(
-    (entry) => entry.name,
-  )
+  let exportNames = exportedNames(api)
 
   return {
     path: referencePath(content.name),
