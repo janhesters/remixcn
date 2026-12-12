@@ -1,7 +1,11 @@
 import * as assert from 'remix/assert'
+import { jsx } from 'remix/component/jsx-runtime'
+import { renderToString } from 'remix/component/server'
 import { describe, it } from 'remix/test'
 
-import { readApi, readModuleApi, splitTopLevel } from './api.ts'
+import { exportedNames, readApi, readModuleApi, splitTopLevel } from './api.ts'
+import { ApiReference } from './component-page.tsx'
+import { articleMarkdown } from './markdown.ts'
 
 const source = `import { css } from 'remix/component'
 import type { Handle, Props } from 'remix/component'
@@ -76,6 +80,104 @@ export {
   dropdownMenuOpenChangeType,
 } from '#remixcn/ui/dropdown-menu.tsx'
 export type { DropdownMenuItemProps as MeterMenuItemProps } from '#remixcn/ui/dropdown-menu.tsx'
+`
+
+/** Shared helpers a mixin entry takes from `registry/lib`, by the alias it imports them with. */
+const libSources: Record<string, string> = {
+  '#remixcn/lib/button.ts': `import { createMixin } from 'remix/component'
+import type { MixinFactory } from 'remix/component'
+
+export interface ButtonOptions {
+  /** The button's look. */
+  variant?: 'default' | 'outline'
+  size?: 'sm' | 'default'
+}
+
+/** Gives a button its look. */
+export const button: MixinFactory<HTMLButtonElement, [options?: ButtonOptions]> = createMixin<
+  HTMLButtonElement,
+  [options?: ButtonOptions]
+>((handle) => (options = {}) => <handle.element data-variant={options.variant} />)
+
+export const buttonPressType = 'remixcn:button-press' as const
+
+/** Dispatched before a press runs. */
+export class ButtonPressEvent extends Event {
+  constructor() {
+    super(buttonPressType, { bubbles: true, cancelable: true })
+  }
+}
+`,
+  '#remixcn/lib/sheet-layer.ts': `import { createMixin } from 'remix/component'
+
+interface DismissOptions {
+  /** Called on a press outside the sheet. */
+  onDismiss: () => void
+}
+
+/** Closes a layer on a press outside it. */
+export const dismiss = createMixin<HTMLElement, [options: DismissOptions]>((handle) => () => handle.element)
+`,
+}
+
+const loadLib = (from: string) => {
+  let source = libSources[from]
+  if (source === undefined) throw new Error(`No fixture for ${from}`)
+  return source
+}
+
+const mixinSource = `import { createMixin } from 'remix/component'
+import type { Handle, MixinFactory, RemixNode } from 'remix/component'
+
+import { dismiss as dismissLayer } from '#remixcn/lib/sheet-layer.ts'
+
+export { button, ButtonPressEvent, buttonPressType } from '#remixcn/lib/button.ts'
+
+interface SheetSurfaceOptions {
+  /** The edge the sheet slides in from. */
+  side?: 'top' | 'right' | 'bottom' | 'left'
+}
+
+interface SheetContextProps {
+  /** Whether the sheet starts open. */
+  defaultOpen?: boolean
+  children?: RemixNode
+}
+
+/** Holds the open state its trigger, surface and close share. */
+function SheetContext(handle: Handle<SheetContextProps>) {
+  return () => handle.props.children
+}
+
+/** Opens the sheet. */
+const sheetTrigger = createMixin<HTMLButtonElement>((handle) => () => handle.element)
+
+const sheetClose: MixinFactory<HTMLButtonElement, [value?: string]> = createMixin<HTMLButtonElement, [value?: string]>(
+  (handle) => () => handle.element,
+)
+
+/** The sheet's roles, and the Context they share. */
+export const sheet = {
+  Context: SheetContext,
+  trigger: sheetTrigger,
+  /** The sheet itself, on a native dialog. */
+  surface: createMixin<HTMLDialogElement, [options?: SheetSurfaceOptions]>(
+    (handle) => () => handle.element,
+  ),
+  /** Closes the sheet, sending its value. */
+  close: sheetClose,
+  dismiss: dismissLayer,
+  /** The edges a sheet slides in from. */
+  sides: ['top', 'right', 'bottom', 'left'],
+}
+
+/** Marks a field's control. */
+export const field = createMixin<HTMLElement, [options: { invalid?: boolean }]>((handle) => () => handle.element)
+
+/** Labels that aren't roles. */
+export const sheetLabels = {
+  close: 'Close',
+}
 `
 
 describe('readApi', () => {
@@ -186,9 +288,211 @@ describe('readApi', () => {
       },
     ])
   })
+
+  it('reads a module without mixins as before, with no mixins or namespaces', () => {
+    assert.deepEqual(api.mixins, [])
+    assert.deepEqual(api.namespaces, [])
+  })
+})
+
+describe('readApi on a mixin entry', () => {
+  let api = readApi(mixinSource, loadLib)
+
+  it('takes in a mixin and an event passed on from registry/lib as its own, with where they come from', () => {
+    let button = api.mixins.find((mixin) => mixin.name === 'button')!
+    assert.deepEqual(button, {
+      name: 'button',
+      description: 'Gives a button its look.',
+      host: 'HTMLButtonElement',
+      args: [{ name: 'options', type: 'ButtonOptions', optional: true, description: '' }],
+      options: {
+        argument: 'options',
+        type: 'ButtonOptions',
+        bases: [],
+        members: [
+          { name: 'variant', type: "'default' | 'outline'", optional: true, description: "The button's look." },
+          { name: 'size', type: "'sm' | 'default'", optional: true, description: '' },
+        ],
+      },
+      from: '#remixcn/lib/button.ts',
+    })
+    assert.deepEqual(
+      api.events.map((event) => [event.name, event.type, event.typeConstant, event.fields]),
+      [['ButtonPressEvent', 'remixcn:button-press', 'buttonPressType', []]],
+    )
+    assert.deepEqual(
+      api.values.map((value) => value.name),
+      ['sheetLabels', 'buttonPressType'],
+    )
+    assert.deepEqual(api.reexports, [])
+  })
+
+  it('reads a mixin with typed options written in place', () => {
+    let field = api.mixins.find((mixin) => mixin.name === 'field')!
+    assert.equal(field.host, 'HTMLElement')
+    assert.equal(field.description, "Marks a field's control.")
+    assert.deepEqual(
+      field.options?.members.map((member) => [member.name, member.type, member.optional]),
+      [['invalid', 'boolean', true]],
+    )
+  })
+
+  it("reads a namespace's roles: its Context's props, mixins without options or with typed options, a shared mixin and a value", () => {
+    assert.deepEqual(
+      api.namespaces.map((namespace) => [namespace.name, namespace.description]),
+      [['sheet', "The sheet's roles, and the Context they share."]],
+    )
+    let roles = api.namespaces[0]!.roles
+    assert.deepEqual(
+      roles.map((role) => [role.name, role.description, role.mixin ? 'mixin' : role.part ? 'part' : 'value']),
+      [
+        ['Context', 'Holds the open state its trigger, surface and close share.', 'part'],
+        ['trigger', 'Opens the sheet.', 'mixin'],
+        ['surface', 'The sheet itself, on a native dialog.', 'mixin'],
+        ['close', 'Closes the sheet, sending its value.', 'mixin'],
+        ['dismiss', 'Closes a layer on a press outside it.', 'mixin'],
+        ['sides', 'The edges a sheet slides in from.', 'value'],
+      ],
+    )
+    let role = (name: string) => roles.find((entry) => entry.name === name)!
+    assert.deepEqual(
+      role('Context').part!.props.members.map((member) => [member.name, member.description]),
+      [
+        ['defaultOpen', 'Whether the sheet starts open.'],
+        ['children', ''],
+      ],
+    )
+    assert.deepEqual(
+      [role('trigger').mixin!.host, role('trigger').mixin!.args, role('trigger').mixin!.options],
+      ['HTMLButtonElement', [], undefined],
+    )
+    assert.equal(role('surface').mixin!.host, 'HTMLDialogElement')
+    assert.deepEqual(
+      role('surface').mixin!.options?.members.map((member) => [member.name, member.description]),
+      [['side', 'The edge the sheet slides in from.']],
+    )
+    assert.deepEqual(role('close').mixin!.args, [{ name: 'value', type: 'string', optional: true, description: '' }])
+    assert.equal(role('close').mixin!.options, undefined)
+    assert.equal(role('dismiss').mixin!.from, '#remixcn/lib/sheet-layer.ts')
+    assert.deepEqual(
+      role('dismiss').mixin!.options?.members.map((member) => [member.name, member.optional]),
+      [['onDismiss', false]],
+    )
+  })
+
+  it('lists every export once, mixins and namespaces after the values, for the page and the conformance report', () => {
+    assert.deepEqual(exportedNames(api), [
+      'ButtonPressEvent',
+      'sheetLabels',
+      'buttonPressType',
+      'field',
+      'button',
+      'sheet',
+    ])
+  })
+
+  it('reads an object without a mixin as a value, and fails on a name registry/lib lacks', () => {
+    assert.ok(!api.namespaces.some((namespace) => namespace.name === 'sheetLabels'))
+    assert.throws(
+      () => readApi(`export { missing } from '#remixcn/lib/button.ts'\n`, loadLib),
+      /#remixcn\/lib\/button\.ts exports no missing/,
+    )
+  })
+})
+
+describe('the API reference of a mixin entry', () => {
+  let render = () =>
+    renderToString(
+      jsx('div', {
+        'data-docs-page': '',
+        children: jsx(ApiReference, {
+          api: readApi(mixinSource, loadLib),
+          reference: { title: 'Sheet', target: 'registry/ui/sheet.tsx' },
+        }),
+      }),
+    )
+  let info = { title: 'Sheet', description: 'A panel.', url: 'https://remixcn.com/docs/components/sheet/' }
+
+  it('documents each export once, as a part, mixin, namespace, event or value, never as a re-export', async () => {
+    let html = await render()
+    let headings = [...html.matchAll(/<h3 [^>]*><code[^>]*>([^<]+)<\/code><\/h3>/g)].map(([, name]) => name!)
+    let rows = [...html.matchAll(/aria-label="Sheet functions and values"[\s\S]*?<\/table>/g)].flatMap(([table]) =>
+      [...table.matchAll(/<tr[^>]*><td[^>]*><code[^>]*>([^<]+)<\/code><\/td>/g)].map(([, name]) => name!),
+    )
+    let documented = [...headings, ...rows]
+    assert.deepEqual(documented, [...new Set(documented)])
+    assert.deepEqual(documented.sort(), [
+      'ButtonPressEvent',
+      'button',
+      'buttonPressType',
+      'field',
+      'sheet',
+      'sheetLabels',
+    ])
+    assert.ok(!html.includes(' parts from '), html)
+  })
+
+  it("links each of a namespace's roles to its own heading, which names it as a caller writes it", async () => {
+    let html = await render()
+    let links = [...html.matchAll(/<a href="#(api-sheet-[a-z-]+)"[^>]*><code[^>]*>([^<]+)<\/code><\/a>/g)]
+    assert.deepEqual(
+      links.map(([, , name]) => name),
+      [
+        'sheet.Context',
+        'sheet.trigger()',
+        'sheet.surface(options?)',
+        'sheet.close(value?)',
+        'sheet.dismiss(options)',
+        'sheet.sides',
+      ],
+    )
+    for (let [, id, name] of links) {
+      let target = [...html.matchAll(new RegExp(`<h4 id="${id}"[^>]*><code[^>]*>([^<]+)</code></h4>`, 'g'))]
+      assert.deepEqual(
+        target.map(([, heading]) => heading),
+        [name],
+      )
+    }
+  })
+
+  it('gives the Markdown twin the same headings in the same order, with its links resolved and its tables', async () => {
+    let html = await render()
+    let fromHtml = [...html.matchAll(/<h([34])[^>]*>(?:<code[^>]*>([^<]+)<\/code>|([^<]+))<\/h\1>/g)].map(
+      ([, level, code, text]) => `${'#'.repeat(Number(level))} ${code ? `\`${code}\`` : text}`,
+    )
+    let markdown = articleMarkdown(html, info)
+    assert.deepEqual(markdown.match(/^#{3,4} .*$/gm), fromHtml)
+    for (let excerpt of [
+      'Its members: [`sheet.Context`](https://remixcn.com/docs/components/sheet/#api-sheet-context), [`sheet.trigger()`](https://remixcn.com/docs/components/sheet/#api-sheet-trigger),',
+      '#### `sheet.Context`\n\nHolds the open state its trigger, surface and close share.\n\n| Prop | Type | Description |',
+      '| `defaultOpen?` | `boolean` | Whether the sheet starts open. |',
+      '#### `sheet.trigger()`\n\nOpens the sheet.\n\nIt attaches to an `HTMLButtonElement`.\n\nIt takes no options.\n',
+      "| `variant?` | `'default' \\| 'outline'` | The button's look. |",
+      'Shared from [registry/lib/button.ts](https://github.com/janhesters/remixcn/blob/main/registry/lib/button.ts), which installs with this entry.',
+      '| `value?` | `string` | Optional. |',
+      'Pass a mixin to the `mix` prop of an element you render, beside your own [mixins](https://remixcn.com/docs/remix-components/#mixins).',
+      '#### `sheet.dismiss(options)`\n\nCloses a layer on a press outside it.\n\nShared from',
+    ]) {
+      assert.ok(markdown.includes(excerpt), `${excerpt}\n\n${markdown}`)
+    }
+  })
+
+  it('says nothing about mixins on the page of a module without them', async () => {
+    let html = await renderToString(
+      jsx(ApiReference, { api: readApi(source), reference: { title: 'Meter', target: 'registry/ui/meter.tsx' } }),
+    )
+    assert.ok(!html.includes('Pass a mixin'), html)
+  })
 })
 
 describe('readModuleApi', () => {
+  it("reads the shared mixins of registry/lib with their options, such as composite's roving focus", () => {
+    let roving = readModuleApi('registry/lib/composite.ts').mixins.find((mixin) => mixin.name === 'rovingFocus')!
+    assert.equal(roving.host, 'HTMLElement')
+    assert.equal(roving.options?.type, 'RovingFocusOptions')
+    assert.ok(roving.options!.members.some((member) => member.name === 'orientation'))
+  })
+
   it('reads registry source only', () => {
     assert.ok(readModuleApi('registry/ui/checkbox.tsx').parts.some((part) => part.name === 'Checkbox'))
     assert.throws(() => readModuleApi('apps/docs/app/site.ts'), /registry source only/)
