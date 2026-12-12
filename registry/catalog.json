@@ -1959,6 +1959,22 @@
       "note": "Not shipped: it ships with the first entry that imports it. It holds the shared contract of stateful widgets: controllable() keeps a Context's value with Base UI's controlled and uncontrolled rules, defineChangeEvent() defines the bubbling, cancelable event that announces a proposed change and its on…() mixin, and createRegistry() with registerPart() lets parts join their Context through Remix's ref()."
     },
     {
+      "name": "disclosure",
+      "title": "Disclosure",
+      "kind": "helper",
+      "batch": 1,
+      "source": "https://github.com/mui/base-ui/blob/06cf9a0064231a1393cd43d86439bbc52255fa5a/packages/react/src/collapsible/panel/useCollapsiblePanel.ts",
+      "adaptedFrom": [
+        "https://github.com/mui/base-ui/blob/06cf9a0064231a1393cd43d86439bbc52255fa5a/packages/react/src/collapsible/trigger/CollapsibleTrigger.tsx"
+      ],
+      "dependsOn": [],
+      "upstreamImports": [
+        "react"
+      ],
+      "target": "registry/lib/disclosure.ts",
+      "note": "Not shipped: it ships with the first entry that imports it. It holds the trigger and panel of disclosure widgets such as Collapsible and Accordion, from Collapsible's behavior: disclosureTrigger() links a native button to its panel with aria-expanded and aria-controls and proposes the other state on click, and disclosurePanel() hides a closed panel, or hides it until found, and grows and shrinks it through --collapsible-panel-height."
+    },
+    {
       "name": "layer",
       "title": "Dismissable layer",
       "kind": "helper",
