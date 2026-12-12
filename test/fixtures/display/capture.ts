@@ -2,7 +2,8 @@
 // reviews: the desktop page in both themes, the narrow page in both themes in
 // two parts, and the important non-default states: failed and replaced avatar
 // images, a reloading skeleton, an expanded breadcrumb with keyboard focus,
-// forced colors, the alerts on a narrow screen with text at 200%, and the
+// forced colors, the alerts on a narrow screen with text at 200%, the
+// Direction examples before and after the switch, and the
 // Typography article alone and after the plain paragraph example, without a script.
 // Run `bun run capture:display-examples`.
 import { mkdirSync } from 'node:fs'
@@ -90,6 +91,18 @@ const shots: Shot[] = [
     },
   },
   { name: 'narrow-text-200-light', width: narrow, colorScheme: 'light', fontSize: '32px', clip: '#alert' },
+  { name: 'direction-light', width: desktop, colorScheme: 'light', clip: '#direction' },
+  {
+    name: 'direction-switched-dark',
+    width: desktop,
+    colorScheme: 'dark',
+    clip: '#direction',
+    prepare: async (page) => {
+      let example = page.locator('[data-example="direction-switch"]')
+      await example.getByRole('button', { name: 'Right to left' }).click()
+      await example.getByRole('status').filter({ hasText: 'directionOf() reads rtl' }).waitFor()
+    },
+  },
   {
     name: 'typography-alone-light',
     path: '/typography?order=alone',

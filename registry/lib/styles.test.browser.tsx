@@ -5,7 +5,7 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
-import { indicator, keptRadius, mergeStyles, scrollFade } from '#remixcn/lib/styles.ts'
+import { directionOf, indicator, keptRadius, mergeStyles, scrollFade } from '#remixcn/lib/styles.ts'
 import type { ScrollFadeEdges, ScrollFadeOptions } from '#remixcn/lib/styles.ts'
 
 // Browser tests run without theme.css, so the root gets the radius tokens as
@@ -440,5 +440,64 @@ describe('indicator', () => {
     assert.equal(input.tabIndex, 0)
     let box = input.getBoundingClientRect()
     assert.deepEqual([box.width, box.height], [32, 20])
+  })
+})
+
+describe('directionOf', () => {
+  // Plain elements, as an app writes them: dir and lang on the host or an ancestor.
+  function mountTree(t: TestContext, html: string) {
+    let root = document.createElement('div')
+    root.innerHTML = html
+    document.body.append(root)
+    t.after(() => root.remove())
+    return (selector: string) => root.querySelector(selector)!
+  }
+
+  it('reads left to right without any dir, as the document starts', (t) => {
+    let find = mountTree(t, '<p><span id="plain">Invoices</span></p>')
+
+    assert.equal(directionOf(find('#plain')), 'ltr')
+  })
+
+  it("reads the host's own dir, and a dir on any ancestor", (t) => {
+    let find = mountTree(
+      t,
+      '<p id="host" dir="rtl" lang="ar">الفواتير</p><section dir="rtl" lang="ar"><div><span id="deep">شكرا</span></div></section>',
+    )
+
+    assert.equal(directionOf(find('#host')), 'rtl')
+    assert.equal(directionOf(find('#deep')), 'rtl')
+  })
+
+  it('reads the nearest dir, so a nested subtree keeps its own direction', (t) => {
+    let find = mountTree(
+      t,
+      '<div dir="rtl" lang="ar"><span id="outer">أ</span><div dir="ltr" lang="en"><span id="inner">A</span></div></div>',
+    )
+
+    assert.deepEqual([directionOf(find('#outer')), directionOf(find('#inner'))], ['rtl', 'ltr'])
+  })
+
+  it('follows a dir that changes, and a direction style, as :dir() selectors do', (t) => {
+    let find = mountTree(t, '<div id="section" dir="ltr"><span id="text">Total</span></div><b id="styled">x</b>')
+    let section = find('#section') as HTMLElement
+    let styled = find('#styled') as HTMLElement
+
+    section.dir = 'rtl'
+    assert.equal(directionOf(find('#text')), 'rtl')
+    assert.equal(find('#text').matches(':dir(rtl)'), true)
+    section.removeAttribute('dir')
+    assert.equal(directionOf(find('#text')), 'ltr')
+
+    styled.style.direction = 'rtl'
+    assert.equal(directionOf(styled), 'rtl')
+  })
+
+  it('reads an element inside a shadow tree from its host', (t) => {
+    let find = mountTree(t, '<div id="host" dir="rtl"></div>')
+    let shadow = find('#host').attachShadow({ mode: 'open' })
+    shadow.innerHTML = '<span>داخل</span>'
+
+    assert.equal(directionOf(shadow.querySelector('span')!), 'rtl')
   })
 })

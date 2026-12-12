@@ -10,7 +10,6 @@ import { ImportMap } from 'remix/component/server'
 
 import { ChevronRightIcon } from '#remixcn/lib/icons.tsx'
 import { mergeStyles, mirrorInRtl } from '#remixcn/lib/styles.ts'
-import { DirectionProvider, getDirection } from '#remixcn/ui/direction.tsx'
 
 import { DropdownMenuThemePicker } from '../../../registry/examples/dropdown-menu-example.tsx'
 import { ToggleGroupBasic } from '../../../registry/examples/toggle-group-example.tsx'
@@ -44,19 +43,22 @@ export function OnwardIcon() {
   )
 }
 
+type Locale = 'ar' | 'en'
+
 const words = {
-  ltr: { toolbar: 'Invoice toolbar', note: 'Two invoices are due this week.', next: 'Next invoice' },
-  rtl: { toolbar: 'شريط الفواتير', note: 'فاتورتان مستحقتان هذا الأسبوع.', next: 'الفاتورة التالية' },
+  en: { toolbar: 'Invoice toolbar', note: 'Two invoices are due this week.', next: 'Next invoice' },
+  ar: { toolbar: 'شريط الفواتير', note: 'فاتورتان مستحقتان هذا الأسبوع.', next: 'الفاتورة التالية' },
 }
 
-export function InvoiceTotal(handle: Handle) {
-  return () => <p>{getDirection(handle) === 'rtl' ? 'المجموع' : 'Total'}</p>
+export function InvoiceTotal(handle: Handle<{ locale: 'ar' | 'en' }>) {
+  return () => <p>{handle.props.locale === 'ar' ? 'المجموع' : 'Total'}</p>
 }
 
-/** The shipped examples, with the guide's logical note, mirrored icon and direction reader, in the words of its direction. */
-function InvoiceToolbar(handle: Handle) {
+/** The shipped examples, with the guide's logical note, mirrored icon and total, in the words of its locale. */
+function InvoiceToolbar(handle: Handle<{ locale: Locale }>) {
   return () => {
-    let text = words[getDirection(handle)]
+    let { locale } = handle.props
+    let text = words[locale]
 
     return (
       <section aria-label={text.toolbar} mix={sectionStyles}>
@@ -71,7 +73,7 @@ function InvoiceToolbar(handle: Handle) {
           {text.next}
           <OnwardIcon />
         </a>
-        <InvoiceTotal />
+        <InvoiceTotal locale={locale} />
       </section>
     )
   }
@@ -79,9 +81,9 @@ function InvoiceToolbar(handle: Handle) {
 
 export function ArabicSection() {
   return () => (
-    <DirectionProvider direction="rtl" lang="ar">
-      <InvoiceToolbar />
-    </DirectionProvider>
+    <div dir="rtl" lang="ar">
+      <InvoiceToolbar locale="ar" />
+    </div>
   )
 }
 
@@ -122,23 +124,20 @@ function Main(handle: Handle<{ heading: string; children?: RemixNode }>) {
 }
 
 /**
- * A page that is right to left as a whole: dir on <html> for the browser, and
- * a provider around the content for getDirection(), with a left-to-right
- * section inside.
+ * A page that is right to left as a whole: dir and lang on <html>, with a
+ * left-to-right section inside.
  */
 export function ArabicPage(handle: Handle<Omit<DocumentProps, 'title'>>) {
   return () => (
     <html lang="ar" dir="rtl">
       <Head title="الفواتير" {...handle.props} />
       <body>
-        <DirectionProvider direction="rtl" lang="ar">
-          <Main heading="الفواتير">
-            <InvoiceToolbar />
-            <DirectionProvider direction="ltr" lang="en">
-              <InvoiceToolbar />
-            </DirectionProvider>
-          </Main>
-        </DirectionProvider>
+        <Main heading="الفواتير">
+          <InvoiceToolbar locale="ar" />
+          <div dir="ltr" lang="en">
+            <InvoiceToolbar locale="en" />
+          </div>
+        </Main>
       </body>
     </html>
   )
@@ -151,7 +150,7 @@ export function EnglishPage(handle: Handle<Omit<DocumentProps, 'title'>>) {
       <Head title="Invoices" {...handle.props} />
       <body>
         <Main heading="Invoices">
-          <InvoiceToolbar />
+          <InvoiceToolbar locale="en" />
           <ArabicSection />
         </Main>
       </body>
