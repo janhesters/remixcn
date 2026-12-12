@@ -1975,6 +1975,34 @@
       "note": "Not shipped: it ships with the first entry that imports it. It holds the trigger and panel of disclosure widgets such as Collapsible and Accordion, from Collapsible's behavior: disclosureTrigger() links a native button to its panel with aria-expanded and aria-controls and proposes the other state on click, and disclosurePanel() hides a closed panel, or hides it until found, and grows and shrinks it through --collapsible-panel-height."
     },
     {
+      "name": "scroll-follow",
+      "title": "Scroll follow",
+      "kind": "helper",
+      "batch": 1,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/packages/react/src/message-scroller/use-message-scroller-controller.ts",
+      "dependsOn": [
+        "state"
+      ],
+      "upstreamImports": [
+        "react"
+      ],
+      "target": "registry/lib/scroll-follow.ts",
+      "note": "Not shipped: it ships with the first entry that imports it. It keeps a native scroll surface at its end while content arrives, stops when the reader scrolls toward the start, and follows again at the end or after an explicit jump, announcing each change with a cancelable ScrollFollowChangeEvent. It extracts Message Scroller's following, for the scroller and any plain surface."
+    },
+    {
+      "name": "announce",
+      "title": "Announcer",
+      "kind": "helper",
+      "batch": 1,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/trace.tsx",
+      "dependsOn": [],
+      "upstreamImports": [
+        "react"
+      ],
+      "target": "registry/lib/announce.tsx",
+      "note": "Not shipped: it ships with the first entry that imports it. It reads changes aloud through one live region that liveRegion() renders empty on the server: each update passes its phrases together and goes out as one change of the region's text, each phrase once, every update its own change, and the same words again still change it. It extracts Trace's status announcements, for Trace and any plain live region."
+    },
+    {
       "name": "layer",
       "title": "Dismissable layer",
       "kind": "helper",
