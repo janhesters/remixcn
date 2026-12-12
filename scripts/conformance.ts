@@ -7,7 +7,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
-import { readModuleApi } from '../apps/docs/app/api.ts'
+import { exportedNames, readModuleApi } from '../apps/docs/app/api.ts'
 import { pages } from '../apps/docs/app/pages.ts'
 import { aliasImports, componentReference, entryOfImport } from '../apps/docs/app/reference.ts'
 import { catalogItems, checkSourceHeader } from './contracts.ts'
@@ -84,7 +84,7 @@ export interface MatrixRow {
   payload: string
   /** Every file `remixcn add <name>` installs, its dependencies' too. */
   installs: number
-  /** What the installed module exports: its parts, events, functions, values and re-exports. */
+  /** What the installed module exports: its parts, events, functions, values, mixins, namespaces and re-exports. */
   exports: string[]
   /** The examples its page shows, exports of its example file. */
   examples: string[]
@@ -95,8 +95,7 @@ export interface MatrixRow {
 const expectedType = { component: 'registry:ui', recipe: 'registry:component', pattern: 'registry:component' }
 
 function exportNames(file: string): string[] {
-  let api = readModuleApi(file)
-  return [...api.parts, ...api.events, ...api.functions, ...api.values, ...api.reexports].map((entry) => entry.name)
+  return exportedNames(readModuleApi(file))
 }
 
 /** The ticket that owns `item`, or the problems that keep it from having exactly one. */
