@@ -2003,6 +2003,17 @@
       "note": "Not shipped: it ships with the first entry that imports it. It reads changes aloud through one live region that liveRegion() renders empty on the server: each update passes its phrases together and goes out as one change of the region's text, each phrase once, every update its own change, and the same words again still change it. It extracts Trace's status announcements, for Trace and any plain live region."
     },
     {
+      "name": "navigation",
+      "title": "Navigation",
+      "kind": "helper",
+      "batch": 1,
+      "source": "https://github.com/remix-run/remix/blob/83d5fe3c41f04542ee57355752a946b782e59c73/packages/component/src/runtime/navigation.ts",
+      "dependsOn": [],
+      "upstreamImports": [],
+      "target": "registry/lib/navigation.ts",
+      "note": "Not shipped: it ships with the first entry that imports it (#1175). pending() marks a submit button or a form with data-pending and aria-busy=\"true\" while a navigation it started runs, from Remix's rmx:navigation event until its finished promise settles."
+    },
+    {
       "name": "layer",
       "title": "Dismissable layer",
       "kind": "helper",
