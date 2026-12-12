@@ -1975,6 +1975,17 @@
       "note": "Not shipped: it ships with the first entry that imports it. It holds the trigger and panel of disclosure widgets such as Collapsible and Accordion, from Collapsible's behavior: disclosureTrigger() links a native button to its panel with aria-expanded and aria-controls and proposes the other state on click, and disclosurePanel() hides a closed panel, or hides it until found, and grows and shrinks it through --collapsible-panel-height."
     },
     {
+      "name": "navigation",
+      "title": "Navigation",
+      "kind": "helper",
+      "batch": 1,
+      "source": "https://github.com/remix-run/remix/blob/83d5fe3c41f04542ee57355752a946b782e59c73/packages/component/src/runtime/navigation.ts",
+      "dependsOn": [],
+      "upstreamImports": [],
+      "target": "registry/lib/navigation.ts",
+      "note": "Not shipped: it ships with the first entry that imports it (#1175). pending() marks a submit button or a form with data-pending and aria-busy=\"true\" while a navigation it started runs, from Remix's rmx:navigation event until its finished promise settles."
+    },
+    {
       "name": "layer",
       "title": "Dismissable layer",
       "kind": "helper",
