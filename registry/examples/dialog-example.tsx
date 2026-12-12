@@ -18,7 +18,6 @@ import {
   DialogTrigger,
 } from '#remixcn/ui/dialog.tsx'
 import type { DialogChangeReason } from '#remixcn/ui/dialog.tsx'
-import { DirectionProvider } from '#remixcn/ui/direction.tsx'
 import { Field, FieldGroup } from '#remixcn/ui/field.tsx'
 import { Input } from '#remixcn/ui/input.tsx'
 import { Label } from '#remixcn/ui/label.tsx'
@@ -192,40 +191,38 @@ export const DialogScrollableContent = clientEntry(import.meta.url, function Dia
 
 /**
  * The form dialog in Arabic, right to left. The dialog stays where you render
- * it, so it takes its direction and language from the provider around it.
+ * it, so it takes its direction and language from the form's dir and lang.
  */
 export const DialogRtl = clientEntry(import.meta.url, function DialogRtl(handle: Handle) {
   return () => {
     let id = handle.id
 
     return (
-      <DirectionProvider direction="rtl" lang="ar">
-        <form method="post" mix={triggerForm}>
-          <Dialog>
-            <DialogTrigger mix={outline}>فتح الحوار</DialogTrigger>
-            <DialogContent mix={smallDialog}>
-              <DialogHeader>
-                <DialogTitle>تعديل الملف الشخصي</DialogTitle>
-                <DialogDescription>قم بإجراء تغييرات على ملفك الشخصي هنا. انقر فوق حفظ عند الانتهاء.</DialogDescription>
-              </DialogHeader>
-              <FieldGroup>
-                <Field>
-                  <Label for={`${id}-name`}>الاسم</Label>
-                  <Input id={`${id}-name`} name="name" defaultValue="Pedro Duarte" />
-                </Field>
-                <Field>
-                  <Label for={`${id}-username`}>اسم المستخدم</Label>
-                  <Input id={`${id}-username`} name="username" defaultValue="@peduarte" />
-                </Field>
-              </FieldGroup>
-              <DialogFooter>
-                <DialogClose mix={outline}>إلغاء</DialogClose>
-                <Button type="submit">حفظ التغييرات</Button>
-              </DialogFooter>
-            </DialogContent>
-          </Dialog>
-        </form>
-      </DirectionProvider>
+      <form method="post" dir="rtl" lang="ar" mix={triggerForm}>
+        <Dialog>
+          <DialogTrigger mix={outline}>فتح الحوار</DialogTrigger>
+          <DialogContent mix={smallDialog}>
+            <DialogHeader>
+              <DialogTitle>تعديل الملف الشخصي</DialogTitle>
+              <DialogDescription>قم بإجراء تغييرات على ملفك الشخصي هنا. انقر فوق حفظ عند الانتهاء.</DialogDescription>
+            </DialogHeader>
+            <FieldGroup>
+              <Field>
+                <Label for={`${id}-name`}>الاسم</Label>
+                <Input id={`${id}-name`} name="name" defaultValue="Pedro Duarte" />
+              </Field>
+              <Field>
+                <Label for={`${id}-username`}>اسم المستخدم</Label>
+                <Input id={`${id}-username`} name="username" defaultValue="@peduarte" />
+              </Field>
+            </FieldGroup>
+            <DialogFooter>
+              <DialogClose mix={outline}>إلغاء</DialogClose>
+              <Button type="submit">حفظ التغييرات</Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+      </form>
     )
   }
 })

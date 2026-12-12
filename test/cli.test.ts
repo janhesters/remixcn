@@ -1010,6 +1010,7 @@ describe('the packed remixcn executable', () => {
             '    </main>,',
             '  ),',
             ')',
+            'process.stdout.write(`\\n${typeof directionOf}`)',
             '',
           ].join('\n'),
         )
@@ -1163,6 +1164,7 @@ describe('the packed remixcn executable', () => {
             '    </main>,',
             '  ),',
             ')',
+            'process.stdout.write(`\\n${typeof directionOf}`)',
             '',
           ].join('\n'),
         )
@@ -1453,14 +1455,21 @@ describe('the packed remixcn executable', () => {
         }
         writeFileSync(
           join(app, 'app/actions/invoice-toolbar.tsx'),
-          'export function InvoiceToolbar() {\n  return () => <p>شريط الفواتير</p>\n}\n',
+          [
+            "import type { Handle } from 'remix/component'",
+            '',
+            "export function InvoiceToolbar(handle: Handle<{ locale: 'ar' | 'en' }>) {",
+            "  return () => <p>{handle.props.locale === 'ar' ? 'شريط الفواتير' : 'Invoice toolbar'}</p>",
+            '}',
+            '',
+          ].join('\n'),
         )
         writeFileSync(
           join(app, 'app/actions/render-rtl.tsx'),
           [
             "import { renderToString } from 'remix/component/server'",
             '',
-            "import { DirectionProvider } from '../ui/public/components/ui/direction.tsx'",
+            "import { directionOf } from '../ui/public/components/ui/direction.tsx'",
             "import { ArabicSection } from './arabic-section.tsx'",
             "import { InvoiceTotal } from './invoice-total.tsx'",
             "import { note } from './note.ts'",
@@ -1470,15 +1479,16 @@ describe('the packed remixcn executable', () => {
             '  await renderToString(',
             '    <main>',
             '      <ArabicSection />',
-            '      <DirectionProvider direction="rtl" lang="ar">',
-            '        <InvoiceTotal />',
+            '      <div dir="rtl" lang="ar">',
+            '        <InvoiceTotal locale="ar" />',
             '        <OnwardIcon />',
-            '      </DirectionProvider>',
-            '      <InvoiceTotal />',
+            '      </div>',
+            '      <InvoiceTotal locale="en" />',
             '      <p mix={note}>Two invoices are due.</p>',
             '    </main>,',
             '  ),',
             ')',
+            'process.stdout.write(`\\n${typeof directionOf}`)',
             '',
           ].join('\n'),
         )
@@ -1489,6 +1499,7 @@ describe('the packed remixcn executable', () => {
         assert.match(rendered.stdout, /lang="ar"/)
         assert.match(rendered.stdout, /<p>المجموع<\/p>.*<svg[^>]*>.*<p>Total<\/p>/s)
         assert.match(rendered.stdout, /<p class="[^"]+">Two invoices are due\.<\/p>/)
+        assert.match(rendered.stdout, /\nfunction$/)
       } finally {
         await workspace.close()
       }
@@ -1948,6 +1959,7 @@ describe('the packed remixcn executable', () => {
             '    </main>,',
             '  ),',
             ')',
+            'process.stdout.write(`\\n${typeof directionOf}`)',
             '',
           ].join('\n'),
         )

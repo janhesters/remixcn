@@ -1,12 +1,12 @@
-import { css, on } from 'remix/component'
-import type { Handle, RemixNode } from 'remix/component'
+import type { RemixNode } from 'remix/component'
 import { render } from 'remix/component/test'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
-import { mirrorInRtl } from '#remixcn/lib/styles.ts'
-import { DirectionProvider, directionOf, getDirection } from './direction.tsx'
+import { directionOf as stylesDirectionOf } from '#remixcn/lib/styles.ts'
+import { DirectionNested, DirectionSwitch } from '../examples/direction-example.tsx'
+import { directionOf } from './direction.tsx'
 
 function mount(t: TestContext, node: RemixNode) {
   let result = render(node)
@@ -14,112 +14,61 @@ function mount(t: TestContext, node: RemixNode) {
   return result
 }
 
-function find(container: HTMLElement, testId: string) {
-  let element = container.querySelector(`[data-test="${testId}"]`)
-  assert.ok(element instanceof HTMLElement, `no element ${testId}`)
-  return element
+/** Waits until the check holds, reading it every 10ms, and fails after 5 seconds. */
+async function until(check: () => boolean, what: string) {
+  let end = performance.now() + 5_000
+  while (!check()) {
+    if (performance.now() > end) throw new Error(`Timed out: ${what}`)
+    await new Promise((resolve) => setTimeout(resolve, 10))
+  }
 }
 
-const arrow = css({ display: 'inline-block', '&': mirrorInRtl })
-
-function Reader(handle: Handle<{ name: string }>) {
-  return () => (
-    <span data-test={handle.props.name} mix={arrow}>
-      {getDirection(handle)}
-    </span>
+function separators(container: HTMLElement) {
+  return [...container.querySelectorAll('[data-slot="breadcrumb-separator"] > span')].map(
+    (separator) => getComputedStyle(separator).transform,
   )
 }
 
-// Flips its subtree with a button, to change the provider's prop after hydration.
-function Switcher(handle: Handle) {
-  let direction: 'ltr' | 'rtl' = 'ltr'
-
-  return () => (
-    <div>
-      <button
-        type="button"
-        mix={on('click', () => {
-          direction = direction === 'ltr' ? 'rtl' : 'ltr'
-          void handle.update()
-        })}
-      >
-        Flip
-      </button>
-      <DirectionProvider direction={direction}>
-        <Reader name="outer" />
-        <DirectionProvider direction="ltr">
-          <Reader name="inner" />
-        </DirectionProvider>
-      </DirectionProvider>
-    </div>
-  )
-}
-
-describe('DirectionProvider in the browser', () => {
-  it('gives nested subtrees their own direction, which directionOf and :dir() read', async (t) => {
-    let { container } = mount(
-      t,
-      <DirectionProvider direction="rtl">
-        <Reader name="outer" />
-        <DirectionProvider direction="ltr">
-          <Reader name="inner" />
-        </DirectionProvider>
-      </DirectionProvider>,
-    )
-    let outer = find(container, 'outer')
-    let inner = find(container, 'inner')
-
-    assert.deepEqual([directionOf(outer), directionOf(inner)], ['rtl', 'ltr'])
-    assert.deepEqual([outer.textContent, inner.textContent], ['rtl', 'ltr'])
-    assert.equal(getComputedStyle(outer).transform, 'matrix(-1, 0, 0, 1, 0, 0)')
-    assert.equal(getComputedStyle(inner).transform, 'none')
+describe('Direction in the browser', () => {
+  it('passes on the one browser reader of the shared styles', () => {
+    assert.equal(directionOf, stylesDirectionOf)
   })
 
-  it('follows a changed direction, while a nested provider keeps its own', async (t) => {
-    let { container, act } = mount(t, <Switcher />)
-    let outer = find(container, 'outer')
-    let inner = find(container, 'inner')
-    assert.deepEqual([directionOf(outer), directionOf(inner)], ['ltr', 'ltr'])
+  it('gives nested authored subtrees their own direction, which directionOf and :dir() read', (t) => {
+    let { container } = mount(t, <DirectionNested />)
+    let [arabic, english] = [...container.querySelectorAll('[data-slot="card-title"]')]
 
-    await act(() => container.querySelector('button')!.click())
-
-    assert.deepEqual([directionOf(outer), directionOf(inner)], ['rtl', 'ltr'])
-    assert.deepEqual([outer.textContent, inner.textContent], ['rtl', 'ltr'])
-    assert.equal(outer.closest('[data-slot="direction"]')?.getAttribute('dir'), 'rtl')
-
-    await act(() => container.querySelector('button')!.click())
-
-    assert.deepEqual([directionOf(outer), outer.textContent], ['ltr', 'ltr'])
+    assert.deepEqual([directionOf(arabic!), directionOf(english!)], ['rtl', 'ltr'])
+    assert.deepEqual(
+      [arabic!.closest('[lang]')?.getAttribute('lang'), english!.closest('[lang]')?.getAttribute('lang')],
+      ['ar', 'en'],
+    )
+    let mirrored = 'matrix(-1, 0, 0, 1, 0, 0)'
+    assert.deepEqual(separators(container), [mirrored, mirrored, 'none', 'none'])
   })
 
-  it('adds no box of its own, so it never changes the layout around its content', async (t) => {
-    let { container } = mount(
-      t,
-      <div style={{ display: 'flex', gap: '8px' }}>
-        <DirectionProvider direction="rtl">
-          <span data-test="a">أ</span>
-          <span data-test="b">ب</span>
-        </DirectionProvider>
-      </div>,
+  it('switches the locale, dir and lang together, and reads the new direction after it renders', async (t) => {
+    let { container, act } = mount(t, <DirectionSwitch />)
+    let button = container.querySelector('button')!
+    let title = () => container.querySelector('[data-slot="card-title"]')!
+    let status = container.querySelector('[role="status"]')!
+    assert.deepEqual([directionOf(title()), title().textContent, status.textContent], ['ltr', 'Invoice INV-0042', ''])
+
+    await act(() => button.click())
+
+    assert.deepEqual([directionOf(title()), title().textContent], ['rtl', 'الفاتورة INV-0042'])
+    assert.equal(title().closest('[lang]')?.getAttribute('lang'), 'ar')
+    assert.equal(button.getAttribute('aria-pressed'), 'true')
+    assert.equal(separators(container)[0], 'matrix(-1, 0, 0, 1, 0, 0)')
+    // The switch reads the direction once its new dir has rendered, then shows it.
+    await until(() => status.textContent === 'directionOf() reads rtl', 'the status names rtl')
+
+    await act(() => button.click())
+    await until(() => status.textContent === 'directionOf() reads ltr', 'the status names ltr')
+
+    assert.deepEqual(
+      [directionOf(title()), title().textContent, status.textContent],
+      ['ltr', 'Invoice INV-0042', 'directionOf() reads ltr'],
     )
-    let provider = container.querySelector('[data-slot="direction"]')!
-
-    assert.equal(getComputedStyle(provider).display, 'contents')
-    // The spans are flex items of the outer row, so its gap sits between them.
-    let a = find(container, 'a').getBoundingClientRect()
-    let b = find(container, 'b').getBoundingClientRect()
-    assert.equal(Math.round(b.left - a.right), 8)
-    assert.equal(a.top, b.top)
-  })
-
-  it('reads a dir set anywhere, not only by a provider', async (t) => {
-    let { container } = mount(
-      t,
-      <p dir="rtl">
-        <span data-test="text">شكرا</span>
-      </p>,
-    )
-
-    assert.equal(directionOf(find(container, 'text')), 'rtl')
   })
 })

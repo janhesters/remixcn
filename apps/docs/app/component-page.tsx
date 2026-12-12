@@ -8,7 +8,7 @@ import type { Handle, RemixNode } from 'remix/component'
 
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../../../registry/ui/table.tsx'
 import { readModuleApi } from './api.ts'
-import type { BaseDoc, MemberDoc, ModuleApi, PartDoc, PropsDoc, ReexportDoc } from './api.ts'
+import type { BaseDoc, MemberDoc, ModuleApi, PartDoc, PropsDoc, ReexportDoc, ValueDoc } from './api.ts'
 import { namespace, registryMappingLine, shadcnAddCommand, shadcnUrlCommand } from './install.ts'
 import type { DocsPage } from './page.ts'
 import {
@@ -374,6 +374,24 @@ interface ReexportLink extends ReexportDoc {
   to: string
 }
 
+const helperModule = /^#remixcn\/lib\/([a-z0-9-]+\.tsx?)$/
+
+/**
+ * The functions and values a component passes on from a shared helper, such
+ * as Direction's directionOf() from the styles, with the helper's own
+ * description, so its page documents them beside its own.
+ */
+function helperReexports(reexports: ReexportDoc[]): ValueDoc[] {
+  return reexports.flatMap((reexport) => {
+    let match = helperModule.exec(reexport.from)
+    if (!match) return []
+    let api = readModuleApi(`registry/lib/${match[1]}`)
+    let found = [...api.functions, ...api.values].find((entry) => entry.name === reexport.original)
+    if (!found) throw new Error(`registry/lib/${match[1]} documents no ${reexport.original}`)
+    return [{ ...found, name: reexport.name }]
+  })
+}
+
 function reexportLinks(reexports: ReexportDoc[]): ReexportLink[] {
   return reexports.map((reexport) => {
     let match = /^#remixcn\/ui\/([a-z0-9-]+)\.tsx$/.exec(reexport.from)
@@ -439,7 +457,8 @@ function Reexports(handle: Handle<{ links: ReexportLink[]; title: string }>) {
 function ApiReference(handle: Handle<{ api: ModuleApi; reference: ComponentReference }>) {
   return () => {
     let { api, reference } = handle.props
-    let others = [...api.functions, ...api.values]
+    let components = api.reexports.filter((reexport) => !helperModule.test(reexport.from))
+    let others = [...api.functions, ...api.values, ...helperReexports(api.reexports)]
     let partProps = new Set(api.parts.map((part) => `${part.name}Props`))
     let types = api.types.filter((type) => !partProps.has(type.name))
     return (
@@ -472,7 +491,7 @@ function ApiReference(handle: Handle<{ api: ModuleApi; reference: ComponentRefer
             </section>
           )
         })}
-        {api.reexports.length > 0 ? <Reexports links={reexportLinks(api.reexports)} title={reference.title} /> : null}
+        {components.length > 0 ? <Reexports links={reexportLinks(components)} title={reference.title} /> : null}
         {others.length > 0 ? (
           <section aria-labelledby="api-functions-and-values" mix={styles.part}>
             <h3 id="api-functions-and-values" mix={styles.h3}>

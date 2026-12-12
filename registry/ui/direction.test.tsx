@@ -1,57 +1,46 @@
 import { renderToString } from 'remix/component/server'
-import type { Handle } from 'remix/component'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
+import { DirectionDemo, DirectionNested, DirectionSwitch } from '../examples/direction-example.tsx'
 import { tags, text } from '../../test/html.ts'
-import { DirectionProvider, getDirection } from './direction.tsx'
 
-function Reader(handle: Handle) {
-  return () => <span>{getDirection(handle)}</span>
+function directions(html: string) {
+  return tags(html)
+    .filter((tag) => tag.attributes.has('dir'))
+    .map((tag) => `${tag.name} ${tag.attributes.get('dir')} ${tag.attributes.get('lang')}`)
 }
 
-describe('DirectionProvider', () => {
-  it('sets the native dir attribute on its subtree', async () => {
-    let [provider] = tags(await renderToString(<DirectionProvider direction="rtl">مرحبا</DirectionProvider>), 'div')
+describe('Direction on the server', () => {
+  it('writes dir and lang on the authored host, without a wrapper of its own', async () => {
+    let html = await renderToString(<DirectionDemo />)
 
-    assert.equal(provider.attributes.get('dir'), 'rtl')
-    assert.equal(provider.attributes.get('data-slot'), 'direction')
+    assert.deepEqual(directions(html), ['div rtl ar'])
+    let host = tags(html).find((tag) => tag.attributes.has('dir'))!
+    assert.equal(host.attributes.get('data-slot'), 'card')
+    assert.equal(html.includes('data-slot="direction"'), false)
+    assert.match(text(html), /تسجيل الدخول إلى حسابك/)
   })
 
-  it('defaults to left to right, as Base UI does', async () => {
-    let [provider] = tags(await renderToString(<DirectionProvider>Invoices</DirectionProvider>), 'div')
+  it('keeps a nested subtree in its own direction and language, with words from its locale', async () => {
+    let html = await renderToString(<DirectionNested />)
 
-    assert.equal(provider.attributes.get('dir'), 'ltr')
-  })
-
-  it('isolates nested subtrees: each provider sets its own dir', async () => {
-    let html = await renderToString(
-      <DirectionProvider direction="rtl">
-        <DirectionProvider direction="ltr">INV-0042</DirectionProvider>
-      </DirectionProvider>,
-    )
-
-    assert.deepEqual(
-      tags(html, 'div').map((tag) => tag.attributes.get('dir')),
-      ['rtl', 'ltr'],
+    assert.deepEqual(directions(html), ['div rtl ar', 'div ltr en'])
+    let words = text(html)
+    assert.ok(words.indexOf('الفاتورة INV-0042') < words.indexOf('Invoice INV-0042'), words)
+    assert.equal(
+      tags(html, 'nav')
+        .map((nav) => nav.attributes.get('aria-label'))
+        .join(),
+      'المسار,Location',
     )
   })
-})
 
-describe('getDirection', () => {
-  it('reads the nearest provider while rendering, also on the server', async () => {
-    let html = await renderToString(
-      <div>
-        <Reader />
-        <DirectionProvider direction="rtl">
-          <Reader />
-          <DirectionProvider direction="ltr">
-            <Reader />
-          </DirectionProvider>
-        </DirectionProvider>
-      </div>,
-    )
+  it('starts the switch left to right in English, before any script runs', async () => {
+    let html = await renderToString(<DirectionSwitch />)
 
-    assert.equal(text(html), 'ltrrtlltr')
+    assert.deepEqual(directions(html), ['div ltr en'])
+    assert.match(text(html), /Invoice INV-0042/)
+    assert.equal(tags(html, 'button')[0]!.attributes.get('aria-pressed'), 'false')
   })
 })

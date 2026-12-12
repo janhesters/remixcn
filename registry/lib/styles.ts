@@ -423,6 +423,21 @@ export const mirrorInRtl: Styles = {
   '&:dir(rtl)': { transform: 'scaleX(-1)' },
 }
 
+/** A text direction: left to right or right to left. */
+export type Direction = 'ltr' | 'rtl'
+
+/**
+ * Reads the direction the browser uses for an element, from its own dir
+ * attribute or direction style or those of its ancestors. Call it in the
+ * browser, such as in an event handler that maps arrow keys to onward and
+ * back. Styles follow the direction without it, through logical properties
+ * and :dir().
+ */
+export function directionOf(element: Element): Direction {
+  let view = element.ownerDocument.defaultView
+  return view?.getComputedStyle(element).direction === 'rtl' ? 'rtl' : 'ltr'
+}
+
 const inStackedField =
   ':where([data-slot="field"]:is([data-orientation="vertical"], [data-orientation="responsive"])) > &'
 const inRowField = ':where([data-slot="field"][data-orientation="horizontal"]) > &'
