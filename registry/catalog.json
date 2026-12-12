@@ -2040,6 +2040,31 @@
       "target": "registry/lib/portal.tsx"
     },
     {
+      "name": "popup",
+      "title": "Popup",
+      "kind": "helper",
+      "batch": 4,
+      "source": "https://github.com/mui/base-ui/blob/06cf9a0064231a1393cd43d86439bbc52255fa5a/packages/react/src/popover/root/PopoverRoot.tsx",
+      "adaptedFrom": [
+        "https://github.com/mui/base-ui/blob/06cf9a0064231a1393cd43d86439bbc52255fa5a/packages/react/src/popover/trigger/PopoverTrigger.tsx"
+      ],
+      "dependsOn": [
+        "anchor-position",
+        "focus-scope",
+        "hover-intent",
+        "layer",
+        "modal",
+        "portal",
+        "state",
+        "top-layer"
+      ],
+      "upstreamImports": [
+        "react"
+      ],
+      "target": "registry/lib/popup.tsx",
+      "note": "Not shipped: it ships with the first entry that imports it. It holds the shared contract of native popups: createPopup() keeps a Context's open state, its triggers and surface and the open-change event, and popupTrigger(), popupSurface() and popupClose() wire plain elements natively before the script runs and compose placement, dismissal, focus, modality, the top layer and hover intent once it does."
+    },
+    {
       "name": "top-layer",
       "title": "Top layer",
       "kind": "helper",
