@@ -1010,7 +1010,6 @@ describe('the packed remixcn executable', () => {
             '    </main>,',
             '  ),',
             ')',
-            'process.stdout.write(`\\n${typeof directionOf}`)',
             '',
           ].join('\n'),
         )
@@ -1164,7 +1163,6 @@ describe('the packed remixcn executable', () => {
             '    </main>,',
             '  ),',
             ')',
-            'process.stdout.write(`\\n${typeof directionOf}`)',
             '',
           ].join('\n'),
         )
@@ -1959,7 +1957,6 @@ describe('the packed remixcn executable', () => {
             '    </main>,',
             '  ),',
             ')',
-            'process.stdout.write(`\\n${typeof directionOf}`)',
             '',
           ].join('\n'),
         )

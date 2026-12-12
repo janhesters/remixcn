@@ -43,7 +43,15 @@ const forgotStyles = css({
 const loginFooterStyles = css({ flexDirection: 'column', gap: space(2) })
 const fullWidth = css({ width: '100%' })
 
-const statusStyles = css({
+// Shares the button's row without margins, so the row keeps its height once the reading shows.
+const readingStyles = css({
+  margin: 0,
+  fontSize: 'var(--text-sm)',
+  lineHeight: 'var(--text-sm--line-height)',
+  color: 'var(--muted-foreground)',
+})
+
+const loginStatusStyles = css({
   minHeight: 'var(--text-sm--line-height)',
   fontSize: 'var(--text-sm)',
   lineHeight: 'var(--text-sm--line-height)',
@@ -107,7 +115,7 @@ export const DirectionDemo = clientEntry(import.meta.url, function DirectionDemo
           <Button variant="outline" mix={fullWidth}>
             تسجيل الدخول باستخدام Google
           </Button>
-          <p role="status" mix={[statusStyles, fullWidth]}>
+          <p role="status" mix={[loginStatusStyles, fullWidth]}>
             {submitted ? 'هذا مثال، فلم يُرسَل شيء.' : ''}
           </p>
         </CardFooter>
@@ -220,7 +228,7 @@ export const DirectionSwitch = clientEntry(import.meta.url, function DirectionSw
         >
           Right to left
         </Button>
-        <p role="status" mix={statusStyles}>
+        <p role="status" mix={readingStyles}>
           {read ? `directionOf() reads ${read}` : ''}
         </p>
       </div>
