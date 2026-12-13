@@ -11,7 +11,7 @@ import { clientEntry, css, on, ref } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { EllipsisIcon } from '#remixcn/lib/icons.tsx'
-import { Badge } from '#remixcn/ui/badge.tsx'
+import { badge } from '#remixcn/ui/badge.tsx'
 import type { BadgeVariant } from '#remixcn/ui/badge.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '#remixcn/ui/dropdown-menu.tsx'
@@ -192,10 +192,10 @@ export function TableWithBadges() {
           <TableRow key={invoice}>
             <TableCell mix={strong}>{invoice}</TableCell>
             <TableCell>
-              <Badge variant={statusBadges[status]}>{status}</Badge>
+              <span mix={badge({ variant: statusBadges[status] })}>{status}</span>
             </TableCell>
             <TableCell mix={endAligned}>
-              <Badge variant="outline">{priority}</Badge>
+              <span mix={badge({ variant: 'outline' })}>{priority}</span>
             </TableCell>
           </TableRow>
         ))}

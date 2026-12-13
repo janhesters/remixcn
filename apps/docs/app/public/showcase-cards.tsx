@@ -9,7 +9,7 @@ import type { Handle, MixValue, Props, RemixNode } from 'remix/component'
 
 import { Icon } from '../../../../registry/lib/icons.tsx'
 import type { IconProps } from '../../../../registry/lib/icons.tsx'
-import { Badge } from '../../../../registry/ui/badge.tsx'
+import { badge } from '../../../../registry/ui/badge.tsx'
 import { button } from '../../../../registry/ui/button.tsx'
 import {
   Card,
@@ -505,10 +505,10 @@ export function ClaimableBalance() {
         <CardTitle level={3} mix={styles.balance}>
           ${usd(total)}
         </CardTitle>
-        <Badge variant="outline">
+        <span mix={badge({ variant: 'outline' })}>
           <span aria-hidden="true" mix={styles.pending} />
           Pending Setup
-        </Badge>
+        </span>
       </CardHeader>
       <CardContent mix={styles.bottom}>
         <Item variant="muted" mix={styles.stacked}>

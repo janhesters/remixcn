@@ -25,7 +25,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '../../../../registry/ui/alert-dialog.tsx'
-import { Badge } from '../../../../registry/ui/badge.tsx'
+import { badge } from '../../../../registry/ui/badge.tsx'
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -210,8 +210,8 @@ export const UiElements = clientEntry(import.meta.url, function UiElements(handl
           </Field>
         </FieldGroup>
         <div mix={styles.row}>
-          <Badge>Badge</Badge>
-          <Badge variant="secondary">Secondary</Badge>
+          <span mix={badge()}>Badge</span>
+          <span mix={badge({ variant: 'secondary' })}>Secondary</span>
           <div mix={styles.choices}>
             <RadioGroup defaultValue="apple" aria-label="Fruit preference">
               <RadioGroupItem value="apple" aria-label="Apple" />

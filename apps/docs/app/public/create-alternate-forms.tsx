@@ -8,7 +8,7 @@ import { clientEntry, css, on, ref } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { Alert, AlertDescription, AlertTitle } from '../../../../registry/ui/alert.tsx'
-import { Badge } from '../../../../registry/ui/badge.tsx'
+import { badge } from '../../../../registry/ui/badge.tsx'
 import { button } from '../../../../registry/ui/button.tsx'
 import {
   Card,
@@ -106,7 +106,7 @@ export const Invoice = clientEntry(import.meta.url, function Invoice(handle: Han
         <CardTitle>Invoice #INV-2847</CardTitle>
         <CardDescription>Due March 30, 2026</CardDescription>
         <CardAction>
-          <Badge variant="secondary">Pending</Badge>
+          <span mix={badge({ variant: 'secondary' })}>Pending</span>
         </CardAction>
       </CardHeader>
       <CardContent>

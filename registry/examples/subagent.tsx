@@ -7,7 +7,7 @@ import type { Handle } from 'remix/component'
 
 import { CircleAlertIcon, CircleCheckIcon, Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
-import { Badge } from '#remixcn/ui/badge.tsx'
+import { badge } from '#remixcn/ui/badge.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { CodeBlock, CodeBlockContent } from '#remixcn/ui/code-block.tsx'
 import { collapsibleChangeType } from '#remixcn/ui/collapsible.tsx'
@@ -270,11 +270,11 @@ export function Subagent(handle: Handle<SubagentProps>) {
         <TraceCollapsibleContent keepMounted mix={contentStyles}>
           {details ? (
             <div mix={badgesStyles}>
-              {run.model ? <Badge variant="secondary">{run.model}</Badge> : null}
+              {run.model ? <span mix={badge({ variant: 'secondary' })}>{run.model}</span> : null}
               {(run.tools ?? []).map((tool) => (
-                <Badge key={tool} variant="outline" mix={toolBadgeStyles}>
+                <span key={tool} mix={[badge({ variant: 'outline' }), toolBadgeStyles]}>
                   {tool}
-                </Badge>
+                </span>
               ))}
             </div>
           ) : null}

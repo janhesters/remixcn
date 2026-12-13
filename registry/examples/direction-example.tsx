@@ -5,7 +5,7 @@
 import { clientEntry, css, on, ref } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { Badge } from '#remixcn/ui/badge.tsx'
+import { badge } from '#remixcn/ui/badge.tsx'
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -184,7 +184,7 @@ function InvoiceSummary(handle: Handle<{ locale: Locale }>) {
             <ProgressValue />
           </Progress>
           <div mix={rowStyles}>
-            <Badge variant="secondary">{words.sent}</Badge>
+            <span mix={badge({ variant: 'secondary' })}>{words.sent}</span>
           </div>
         </CardContent>
       </Card>

@@ -9,7 +9,7 @@ import { css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import type { CivilDate } from '../../../../registry/lib/civil-date.ts'
-import { Badge } from '../../../../registry/ui/badge.tsx'
+import { badge } from '../../../../registry/ui/badge.tsx'
 import { button } from '../../../../registry/ui/button.tsx'
 import { Calendar } from '../../../../registry/ui/calendar.tsx'
 import {
@@ -351,7 +351,7 @@ export function CardOverview() {
         <CardContent mix={s.column2}>
           <div mix={s.spread}>
             <CardDescription id="c01-activity-title">Yearly Activity</CardDescription>
-            <Badge variant="secondary">+US$0.25 Daily Rewards</Badge>
+            <span mix={badge({ variant: 'secondary' })}>+US$0.25 Daily Rewards</span>
           </div>
           <ChartContainer config={activityConfig} mix={[styles.chart('5rem'), styles.activityAxis]}>
             <BarChart
@@ -701,7 +701,7 @@ export function UpcomingPayments(handle: Handle<{ today: CivilDate }>) {
                 <ItemTitle>{payment.title}</ItemTitle>
                 <ItemDescription>{payment.date}</ItemDescription>
               </ItemContent>
-              <Badge variant="secondary">{payment.amount}</Badge>
+              <span mix={badge({ variant: 'secondary' })}>{payment.amount}</span>
             </Item>
           ))}
         </ItemGroup>

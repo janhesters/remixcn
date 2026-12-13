@@ -8,7 +8,7 @@ import type { Handle } from 'remix/component'
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { mirrorInRtl } from '#remixcn/lib/styles.ts'
-import { Badge, badgeVariants } from '#remixcn/ui/badge.tsx'
+import { badge } from '#remixcn/ui/badge.tsx'
 import { Spinner } from '#remixcn/ui/spinner.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -50,10 +50,10 @@ export function BookmarkIcon(handle: Handle<IconProps>) {
 export function BadgeDemo() {
   return () => (
     <div mix={centeredStyles}>
-      <Badge>Badge</Badge>
-      <Badge variant="secondary">Secondary</Badge>
-      <Badge variant="destructive">Destructive</Badge>
-      <Badge variant="outline">Outline</Badge>
+      <span mix={badge()}>Badge</span>
+      <span mix={badge({ variant: 'secondary' })}>Secondary</span>
+      <span mix={badge({ variant: 'destructive' })}>Destructive</span>
+      <span mix={badge({ variant: 'outline' })}>Outline</span>
     </div>
   )
 }
@@ -62,11 +62,11 @@ export function BadgeDemo() {
 export function BadgeVariants() {
   return () => (
     <div mix={rowStyles}>
-      <Badge>Default</Badge>
-      <Badge variant="secondary">Secondary</Badge>
-      <Badge variant="destructive">Destructive</Badge>
-      <Badge variant="outline">Outline</Badge>
-      <Badge variant="ghost">Ghost</Badge>
+      <span mix={badge()}>Default</span>
+      <span mix={badge({ variant: 'secondary' })}>Secondary</span>
+      <span mix={badge({ variant: 'destructive' })}>Destructive</span>
+      <span mix={badge({ variant: 'outline' })}>Outline</span>
+      <span mix={badge({ variant: 'ghost' })}>Ghost</span>
     </div>
   )
 }
@@ -75,14 +75,14 @@ export function BadgeVariants() {
 export function BadgeWithIcons() {
   return () => (
     <div mix={rowStyles}>
-      <Badge variant="secondary">
+      <span mix={badge({ variant: 'secondary' })}>
         <VerifiedIcon data-icon="inline-start" />
         Verified
-      </Badge>
-      <Badge variant="outline">
+      </span>
+      <span mix={badge({ variant: 'outline' })}>
         Bookmark
         <BookmarkIcon data-icon="inline-end" />
-      </Badge>
+      </span>
     </div>
   )
 }
@@ -91,24 +91,24 @@ export function BadgeWithIcons() {
 export function BadgeWithSpinner() {
   return () => (
     <div mix={rowStyles}>
-      <Badge variant="destructive">
+      <span mix={badge({ variant: 'destructive' })}>
         <Spinner decorative data-icon="inline-start" />
         Deleting
-      </Badge>
-      <Badge variant="secondary">
+      </span>
+      <span mix={badge({ variant: 'secondary' })}>
         Generating
         <Spinner decorative data-icon="inline-end" />
-      </Badge>
+      </span>
     </div>
   )
 }
 
 const onwardStyles = css({ '& svg': mirrorInRtl })
 
-/** A native link with badgeVariants(). Only a badge that is a link reacts to the pointer. */
+/** A native link with badge(). Only a badge that is a link reacts to the pointer. */
 export function BadgeAsLink() {
   return () => (
-    <a href="#link" mix={[badgeVariants(), onwardStyles]}>
+    <a href="#link" mix={[badge(), onwardStyles]}>
       Open Link <ArrowUpRightIcon data-icon="inline-end" />
     </a>
   )
@@ -148,9 +148,9 @@ export function BadgeCustomColors() {
   return () => (
     <div mix={rowStyles}>
       {colors.map(({ name, background, color }) => (
-        <Badge key={name} mix={css({ backgroundColor: background, color })}>
+        <span key={name} mix={[badge(), css({ backgroundColor: background, color })]}>
           {name}
-        </Badge>
+        </span>
       ))}
     </div>
   )
@@ -160,18 +160,18 @@ export function BadgeCustomColors() {
 export function BadgeRtl() {
   return () => (
     <div dir="rtl" lang="ar" mix={centeredStyles}>
-      <Badge>شارة</Badge>
-      <Badge variant="secondary">ثانوي</Badge>
-      <Badge variant="destructive">مدمر</Badge>
-      <Badge variant="outline">مخطط</Badge>
-      <Badge variant="secondary">
+      <span mix={badge()}>شارة</span>
+      <span mix={badge({ variant: 'secondary' })}>ثانوي</span>
+      <span mix={badge({ variant: 'destructive' })}>مدمر</span>
+      <span mix={badge({ variant: 'outline' })}>مخطط</span>
+      <span mix={badge({ variant: 'secondary' })}>
         <VerifiedIcon data-icon="inline-start" />
         متحقق
-      </Badge>
-      <Badge variant="outline">
+      </span>
+      <span mix={badge({ variant: 'outline' })}>
         إشارة مرجعية
         <BookmarkIcon data-icon="inline-end" />
-      </Badge>
+      </span>
     </div>
   )
 }
@@ -180,7 +180,7 @@ export function BadgeRtl() {
 export function BadgeLongText() {
   return () => (
     <div mix={rowStyles}>
-      <Badge variant="secondary">Waiting for the customer to confirm the new billing address</Badge>
+      <span mix={badge({ variant: 'secondary' })}>Waiting for the customer to confirm the new billing address</span>
     </div>
   )
 }
@@ -189,9 +189,9 @@ export function BadgeLongText() {
 export function BadgeInvalid() {
   return () => (
     <div mix={rowStyles}>
-      <Badge variant="outline" aria-invalid="true">
+      <span aria-invalid="true" mix={badge({ variant: 'outline' })}>
         Missing tax ID
-      </Badge>
+      </span>
     </div>
   )
 }

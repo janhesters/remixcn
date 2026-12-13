@@ -8,7 +8,7 @@ import type { Handle, RemixNode } from 'remix/component'
 import { ChevronRightIcon, CircleAlertIcon, CircleCheckIcon, Icon, SearchIcon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { mirrorInRtl, visuallyHidden } from '#remixcn/lib/styles.ts'
-import { Badge } from '#remixcn/ui/badge.tsx'
+import { badge } from '#remixcn/ui/badge.tsx'
 import { Bubble, BubbleContent } from '#remixcn/ui/bubble.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { CodeBlock, CodeBlockContent, CodeBlockLine } from '#remixcn/ui/code-block.tsx'
@@ -532,8 +532,8 @@ export const TraceSteps = clientEntry(import.meta.url, function TraceSteps() {
               </TraceLine>
             </TraceCollapsibleTrigger>
             <TraceCollapsibleContent mix={badgesStyles}>
-              <Badge variant="secondary">docs.example.com</Badge>
-              <Badge variant="secondary">status.example.com</Badge>
+              <span mix={badge({ variant: 'secondary' })}>docs.example.com</span>
+              <span mix={badge({ variant: 'secondary' })}>status.example.com</span>
             </TraceCollapsibleContent>
           </TraceCollapsible>
           <a href="#trace-steps">

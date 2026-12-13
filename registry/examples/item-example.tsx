@@ -9,7 +9,7 @@ import { ChevronDownIcon, ChevronRightIcon, Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { mirrorInRtl } from '#remixcn/lib/styles.ts'
 import { Avatar, AvatarFallback, AvatarImage } from '#remixcn/ui/avatar.tsx'
-import { Badge } from '#remixcn/ui/badge.tsx'
+import { badge } from '#remixcn/ui/badge.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import {
   DropdownMenu,
@@ -577,7 +577,7 @@ export function ItemWithMedia() {
           <ItemDescription>grace.hopper@globex.example</ItemDescription>
         </ItemContent>
         <ItemActions>
-          <Badge variant="secondary">Admin</Badge>
+          <span mix={badge({ variant: 'secondary' })}>Admin</span>
         </ItemActions>
       </Item>
       <Item variant="muted">
@@ -633,7 +633,7 @@ export function ItemWithHeaderAndFooter() {
   return () => (
     <Item variant="outline">
       <ItemHeader>
-        <Badge variant="outline">Overdue</Badge>
+        <span mix={badge({ variant: 'outline' })}>Overdue</span>
         <span>Due 4 November</span>
       </ItemHeader>
       <ItemContent>

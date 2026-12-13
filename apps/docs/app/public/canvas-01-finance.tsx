@@ -7,7 +7,7 @@
 import { css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { Badge } from '../../../../registry/ui/badge.tsx'
+import { badge } from '../../../../registry/ui/badge.tsx'
 import { button } from '../../../../registry/ui/button.tsx'
 import {
   Card,
@@ -539,10 +539,10 @@ export function ClaimableBalance() {
         <CardTitle level={2} mix={styles.balance}>
           $0.00
         </CardTitle>
-        <Badge variant="outline">
+        <span mix={badge({ variant: 'outline' })}>
           <span aria-hidden="true" mix={styles.pending} />
           Pending Setup
-        </Badge>
+        </span>
       </CardHeader>
       <CardContent mix={s.fillDown}>
         <Item variant="muted" mix={s.stacked}>

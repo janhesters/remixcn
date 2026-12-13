@@ -3,7 +3,7 @@
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { attrs, css } from 'remix/component'
-import type { Handle, MixValue, Props } from 'remix/component'
+import type { MixInput } from 'remix/component'
 
 import { invalidState, mergeStyles, transition } from '#remixcn/lib/styles.ts'
 import type { Styles } from '#remixcn/lib/styles.ts'
@@ -12,12 +12,10 @@ export const badgeVariantNames = ['default', 'secondary', 'destructive', 'outlin
 
 export type BadgeVariant = (typeof badgeVariantNames)[number]
 
-export interface BadgeVariantOptions {
+export interface BadgeOptions {
   /** The look: a filled primary badge by default. */
   variant?: BadgeVariant
 }
-
-export interface BadgeProps extends Props<'span'>, BadgeVariantOptions {}
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 // Only a badge that is a link reacts to the pointer; a plain badge is a label.
@@ -110,19 +108,16 @@ function badgeRule(variant: BadgeVariant) {
 }
 
 /**
- * Returns the mixins that give any element a badge's look and its data-slot
- * and data-variant attributes. Use it on a native link, so it keeps its link
- * role and navigation: <a href="/invoices" mix={badgeVariants()}>.
+ * Gives the element you render shadcn's badge look, with its variant, and
+ * data-slot="badge" and data-variant attributes, such as
+ * `<span mix={badge({ variant: 'secondary' })}>Paid</span>`. On a native
+ * link, `<a href="/invoices" mix={badge()}>`, it keeps the link's role and
+ * navigation, and only a link reacts to the pointer. Your own attributes,
+ * events and mixins stay as they are.
+ *
+ * It returns the look's rule first, so a `css()` made for your element and
+ * mixed in after it wins.
  */
-export function badgeVariants({ variant = 'default' }: BadgeVariantOptions = {}): MixValue {
+export function badge({ variant = 'default' }: BadgeOptions = {}): MixInput<HTMLElement> {
   return [badgeRule(variant), attrs({ 'data-slot': 'badge', 'data-variant': variant })]
-}
-
-/** A small label for a status, a count or a category. */
-export function Badge(handle: Handle<BadgeProps>) {
-  return () => {
-    let { variant = 'default', mix, ...props } = handle.props
-
-    return <span data-slot="badge" data-variant={variant} {...props} mix={[badgeVariants({ variant }), mix]} />
-  }
 }

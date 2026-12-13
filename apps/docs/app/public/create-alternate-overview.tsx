@@ -18,7 +18,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '../../../../registry/ui/alert-dialog.tsx'
-import { Badge } from '../../../../registry/ui/badge.tsx'
+import { badge } from '../../../../registry/ui/badge.tsx'
 import { button } from '../../../../registry/ui/button.tsx'
 import { ButtonGroup } from '../../../../registry/ui/button-group.tsx'
 import { Card, CardContent, CardFooter } from '../../../../registry/ui/card.tsx'
@@ -435,9 +435,9 @@ export const UiElements = clientEntry(import.meta.url, function UiElements(handl
         </FieldGroup>
         <div mix={styles.row}>
           <div mix={styles.row}>
-            <Badge>Badge</Badge>
-            <Badge variant="secondary">Secondary</Badge>
-            <Badge variant="outline">Outline</Badge>
+            <span mix={badge()}>Badge</span>
+            <span mix={badge({ variant: 'secondary' })}>Secondary</span>
+            <span mix={badge({ variant: 'outline' })}>Outline</span>
           </div>
           <RadioGroup defaultValue="apple" aria-label="Fruit" mix={styles.choices}>
             <RadioGroupItem value="apple" aria-label="Apple" />

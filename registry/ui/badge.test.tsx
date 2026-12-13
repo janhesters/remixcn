@@ -1,32 +1,34 @@
+import { css } from 'remix/component'
 import { renderToString } from 'remix/component/server'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
 import { attributes, text } from '../../test/html.ts'
-import { Badge, badgeVariantNames, badgeVariants } from './badge.tsx'
+import { badge, badgeVariantNames } from './badge.tsx'
 
-describe('Badge', () => {
-  it('renders a span with the default variant', async () => {
-    let html = await renderToString(<Badge>Paid</Badge>)
-    let badge = attributes(html, 'span')
+describe('badge()', () => {
+  it('gives the span you render the default variant', async () => {
+    let html = await renderToString(<span mix={badge()}>Paid</span>)
+    let span = attributes(html, 'span')
 
-    assert.equal(badge.get('data-slot'), 'badge')
-    assert.equal(badge.get('data-variant'), 'default')
+    assert.equal(span.get('data-slot'), 'badge')
+    assert.equal(span.get('data-variant'), 'default')
+    assert.ok(span.get('class'))
     assert.equal(text(html), 'Paid')
   })
 
   it('renders each variant', async () => {
     for (let variant of badgeVariantNames) {
-      let badge = attributes(await renderToString(<Badge variant={variant}>Draft</Badge>), 'span')
+      let span = attributes(await renderToString(<span mix={badge({ variant })}>Draft</span>), 'span')
 
-      assert.equal(badge.get('data-variant'), variant)
+      assert.equal(span.get('data-variant'), variant)
     }
   })
 
   it('gives a native link the badge look, so it keeps its link role and navigation', async () => {
     let link = attributes(
       await renderToString(
-        <a href="/invoices?status=overdue" mix={badgeVariants({ variant: 'destructive' })}>
+        <a href="/invoices?status=overdue" mix={badge({ variant: 'destructive' })}>
           3 overdue
         </a>,
       ),
@@ -39,19 +41,25 @@ describe('Badge', () => {
     assert.ok(link.get('class'))
   })
 
-  it('passes ARIA, data and class attributes to the span', async () => {
-    let badge = attributes(
+  it("keeps the caller's own attributes, data-slot and classes", async () => {
+    let span = attributes(
       await renderToString(
-        <Badge aria-invalid="true" title="Missing tax ID" class="status" data-test="status">
+        <span
+          aria-invalid="true"
+          title="Missing tax ID"
+          data-slot="invoice-status"
+          mix={[badge({ variant: 'outline' }), css({ color: 'red' })]}
+        >
           Blocked
-        </Badge>,
+        </span>,
       ),
       'span',
     )
 
-    assert.equal(badge.get('aria-invalid'), 'true')
-    assert.equal(badge.get('title'), 'Missing tax ID')
-    assert.equal(badge.get('data-test'), 'status')
-    assert.ok(badge.get('class')?.split(' ').includes('status'))
+    assert.equal(span.get('aria-invalid'), 'true')
+    assert.equal(span.get('title'), 'Missing tax ID')
+    assert.equal(span.get('data-slot'), 'invoice-status')
+    assert.equal(span.get('data-variant'), 'outline')
+    assert.equal(span.get('class')?.split(' ').length, 2)
   })
 })

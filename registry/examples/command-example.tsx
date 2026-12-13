@@ -20,7 +20,7 @@ import {
   CommandSeparator,
   CommandShortcut,
 } from '#remixcn/ui/command.tsx'
-import { Kbd, KbdGroup } from '#remixcn/ui/kbd.tsx'
+import { kbd } from '#remixcn/ui/kbd.tsx'
 
 // Every example runs in its own client entry, so its command runs in the
 // browser. The server renders each list with a disabled input, and each
@@ -602,16 +602,16 @@ export const CommandWithKeyboardShortcut = clientEntry(
       <div mix={stackStyles}>
         <p mix={statusStyles}>
           Press{' '}
-          <KbdGroup>
-            <Kbd>Ctrl</Kbd>
+          <kbd mix={kbd.group()}>
+            <kbd mix={kbd()}>Ctrl</kbd>
             <span>+</span>
-            <Kbd>J</Kbd>
-          </KbdGroup>{' '}
+            <kbd mix={kbd()}>J</kbd>
+          </kbd>{' '}
           or{' '}
-          <KbdGroup>
-            <Kbd>⌘</Kbd>
-            <Kbd>J</Kbd>
-          </KbdGroup>
+          <kbd mix={kbd.group()}>
+            <kbd mix={kbd()}>⌘</kbd>
+            <kbd mix={kbd()}>J</kbd>
+          </kbd>
         </p>
         <CommandDialog
           open={open}

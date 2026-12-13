@@ -7,7 +7,7 @@
 import { css } from 'remix/component'
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../../../../registry/ui/accordion.tsx'
-import { Badge } from '../../../../registry/ui/badge.tsx'
+import { badge } from '../../../../registry/ui/badge.tsx'
 import { button } from '../../../../registry/ui/button.tsx'
 import {
   Card,
@@ -485,9 +485,7 @@ export function FrontDoor() {
       </CardHeader>
       <CardContent>
         <div role="img" aria-label="Front door camera" mix={styles.camera}>
-          <Badge variant="destructive" mix={styles.live}>
-            Live
-          </Badge>
+          <span mix={[badge({ variant: 'destructive' }), styles.live]}>Live</span>
         </div>
       </CardContent>
     </Card>
@@ -548,7 +546,7 @@ export function ReleaseCatalog() {
                 </ItemDescription>
               </ItemContent>
               <div mix={styles.holdingEnd}>
-                <Badge variant="outline">{holding.type}</Badge>
+                <span mix={badge({ variant: 'outline' })}>{holding.type}</span>
                 <div mix={styles.value}>
                   <span mix={styles.valueLabel}>Value</span>
                   <span mix={styles.valueFigure}>{holding.value}</span>

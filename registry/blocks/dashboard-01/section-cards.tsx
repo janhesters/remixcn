@@ -5,7 +5,7 @@
 import { css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { Badge } from '#remixcn/ui/badge.tsx'
+import { badge } from '#remixcn/ui/badge.tsx'
 import { Card, CardAction, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
 
 import { TrendingDownIcon, TrendingUpIcon } from '#remixcn/components/blocks/dashboard-01/icons.tsx'
@@ -119,10 +119,10 @@ export function SectionCards() {
             <CardDescription>{metric.label}</CardDescription>
             <CardTitle mix={styles.value}>{metric.value}</CardTitle>
             <CardAction>
-              <Badge variant="outline" mix={styles.badge}>
+              <span mix={[badge({ variant: 'outline' }), styles.badge]}>
                 <Trend trend={metric.trend} />
                 {metric.change}
-              </Badge>
+              </span>
             </CardAction>
           </CardHeader>
           <CardFooter mix={styles.footer}>

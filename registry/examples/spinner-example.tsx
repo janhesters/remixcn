@@ -7,7 +7,7 @@ import type { Handle, Props } from 'remix/component'
 
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
-import { Badge } from '#remixcn/ui/badge.tsx'
+import { badge } from '#remixcn/ui/badge.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '#remixcn/ui/empty.tsx'
 import {
@@ -172,18 +172,18 @@ export function SpinnerInButtons() {
 export function SpinnerInBadges() {
   return () => (
     <div mix={rowStyles}>
-      <Badge>
+      <span mix={badge()}>
         <Spinner decorative data-icon="inline-start" />
         Syncing
-      </Badge>
-      <Badge variant="secondary">
+      </span>
+      <span mix={badge({ variant: 'secondary' })}>
         <Spinner decorative data-icon="inline-start" />
         Updating
-      </Badge>
-      <Badge variant="outline">
+      </span>
+      <span mix={badge({ variant: 'outline' })}>
         <Spinner decorative data-icon="inline-start" />
         Processing
-      </Badge>
+      </span>
     </div>
   )
 }

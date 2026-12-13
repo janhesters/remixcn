@@ -132,6 +132,46 @@ describe('Display and feedback examples', () => {
     )
   })
 
+  it("style badges and keys from the server's HTML without JavaScript, with link badges that stay links", async (t) => {
+    let { newPage } = await open(t, { hydrate: false })
+    // A page without JavaScript never answers the watchdog's checks.
+    let static_ = await newPage('static', { javaScriptEnabled: false }, { watchdog: false })
+    await static_.emulateMedia({ colorScheme: 'light' })
+    await static_.goto('/')
+
+    let variants = await example(static_, 'badge-variants')
+      .locator('[data-slot="badge"]')
+      .evaluateAll((badges) =>
+        badges.map((badge) => [
+          badge.tagName,
+          badge.getAttribute('data-variant'),
+          getComputedStyle(badge).borderRadius,
+        ]),
+      )
+    assert.deepEqual(
+      variants.map(([tag, variant]) => `${tag} ${variant}`),
+      ['SPAN default', 'SPAN secondary', 'SPAN destructive', 'SPAN outline', 'SPAN ghost'],
+    )
+    assert.ok(
+      variants.every(([, , radius]) => radius === '999px'),
+      `every badge is a pill: ${JSON.stringify(variants)}`,
+    )
+    let link = example(static_, 'badge-links').getByRole('link', { name: 'Open Link' })
+    assert.equal(await link.getAttribute('data-slot'), 'badge')
+    await link.press('Enter')
+    assert.equal(new URL(static_.url()).hash, '#link')
+
+    let combination = example(static_, 'kbd-icons').locator('[data-slot="kbd-group"]')
+    assert.deepEqual(
+      await combination.locator('kbd').evaluateAll((keys) => keys.map((key) => key.getAttribute('data-slot'))),
+      ['kbd', 'kbd'],
+    )
+    assert.equal(await combination.evaluate((group) => getComputedStyle(group).columnGap), '4px')
+    let key = example(static_, 'kbd-basic').locator('[data-slot="kbd"]').first()
+    assert.equal(await key.evaluate((element) => element.tagName), 'KBD')
+    assert.equal(await key.evaluate((element) => getComputedStyle(element).pointerEvents), 'none')
+  })
+
   it('show collapsed breadcrumb levels from a named button, and move focus to the first one', async (t) => {
     let { page } = await open(t)
     let trail = example(page, 'breadcrumb-collapsed').getByRole('navigation', { name: 'breadcrumb' })

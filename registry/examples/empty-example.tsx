@@ -13,7 +13,7 @@ import { button } from '#remixcn/ui/button.tsx'
 import { Card } from '#remixcn/ui/card.tsx'
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '#remixcn/ui/empty.tsx'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '#remixcn/ui/input-group.tsx'
-import { Kbd } from '#remixcn/ui/kbd.tsx'
+import { kbd } from '#remixcn/ui/kbd.tsx'
 import { Spinner } from '#remixcn/ui/spinner.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -282,7 +282,7 @@ export function EmptyInputGroup() {
             <SearchIcon />
           </InputGroupAddon>
           <InputGroupAddon align="inline-end">
-            <Kbd>/</Kbd>
+            <kbd mix={kbd()}>/</kbd>
           </InputGroupAddon>
         </InputGroup>
         <EmptyDescription>

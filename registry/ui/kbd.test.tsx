@@ -3,24 +3,25 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
 import { tags, text } from '../../test/html.ts'
-import { Kbd, KbdGroup } from './kbd.tsx'
+import { kbd } from './kbd.tsx'
 
-describe('Kbd', () => {
-  it('renders a native kbd element for one key', async () => {
-    let html = await renderToString(<Kbd>Esc</Kbd>)
-    let [kbd] = tags(html, 'kbd')
+describe('kbd()', () => {
+  it('gives the native kbd you render for one key its slot and look', async () => {
+    let html = await renderToString(<kbd mix={kbd()}>Esc</kbd>)
+    let [key] = tags(html, 'kbd')
 
-    assert.equal(kbd.attributes.get('data-slot'), 'kbd')
+    assert.equal(key.attributes.get('data-slot'), 'kbd')
+    assert.ok(key.attributes.get('class'))
     assert.equal(text(html), 'Esc')
   })
 
-  it('nests the keys of a combination in an outer kbd, as HTML marks up key combinations', async () => {
+  it('nests the keys of a combination in an outer kbd with kbd.group(), as HTML marks up key combinations', async () => {
     let html = await renderToString(
-      <KbdGroup>
-        <Kbd>Ctrl</Kbd>
+      <kbd mix={kbd.group()}>
+        <kbd mix={kbd()}>Ctrl</kbd>
         <span>+</span>
-        <Kbd>B</Kbd>
-      </KbdGroup>,
+        <kbd mix={kbd()}>B</kbd>
+      </kbd>,
     )
 
     assert.deepEqual(
@@ -30,18 +31,18 @@ describe('Kbd', () => {
     assert.equal(text(html), 'Ctrl+B')
   })
 
-  it('passes titles, ARIA and data attributes to the element', async () => {
-    let [kbd] = tags(
+  it("keeps the caller's titles, ARIA and data attributes", async () => {
+    let [key] = tags(
       await renderToString(
-        <Kbd title="Command" aria-hidden="true" data-test="cmd">
+        <kbd title="Command" aria-hidden="true" data-test="cmd" mix={kbd()}>
           ⌘
-        </Kbd>,
+        </kbd>,
       ),
       'kbd',
     )
 
-    assert.equal(kbd.attributes.get('title'), 'Command')
-    assert.equal(kbd.attributes.get('aria-hidden'), 'true')
-    assert.equal(kbd.attributes.get('data-test'), 'cmd')
+    assert.equal(key.attributes.get('title'), 'Command')
+    assert.equal(key.attributes.get('aria-hidden'), 'true')
+    assert.equal(key.attributes.get('data-test'), 'cmd')
   })
 })

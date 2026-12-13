@@ -12,7 +12,7 @@ import type { Handle } from 'remix/component'
 import { defaultPreset, fontOptions, parsePresetCode } from '../../../../packages/cli/src/preset.ts'
 import type { PresetConfig } from '../../../../packages/cli/src/preset.ts'
 import { resolvePreset } from '../../../../packages/cli/src/preset-theme.ts'
-import { Badge } from '../../../../registry/ui/badge.tsx'
+import { badge } from '../../../../registry/ui/badge.tsx'
 import { button } from '../../../../registry/ui/button.tsx'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '../../../../registry/ui/card.tsx'
 import {
@@ -182,9 +182,9 @@ export const CreateSample = clientEntry(import.meta.url, function CreateSample(h
               </DropdownMenu>
             </div>
             <div mix={styles.row}>
-              <Badge>Theme</Badge>
-              <Badge variant="secondary">Base color</Badge>
-              <Badge variant="outline">Radius {radius}</Badge>
+              <span mix={badge()}>Theme</span>
+              <span mix={badge({ variant: 'secondary' })}>Base color</span>
+              <span mix={badge({ variant: 'outline' })}>Radius {radius}</span>
             </div>
             <div role="img" aria-label="The five chart colors" data-create-sample-chart="" mix={styles.chart}>
               {bars.map((bar) => (

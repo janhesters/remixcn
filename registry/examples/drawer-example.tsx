@@ -7,7 +7,7 @@ import type { Handle, RemixNode } from 'remix/component'
 
 import { disabledState, invalidState, mergeStyles, transition } from '#remixcn/lib/styles.ts'
 import { watchMobile } from '#remixcn/lib/use-mobile.ts'
-import { Badge } from '#remixcn/ui/badge.tsx'
+import { badge } from '#remixcn/ui/badge.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import {
   Dialog,
@@ -222,7 +222,7 @@ export const DrawerDemo = clientEntry(import.meta.url, function DrawerDemo(handl
                     <FieldContent>
                       <FieldTitle id={`${id}-${time.value}-title`} mix={choiceTitleStyles}>
                         {time.label}
-                        {time.badge ? <Badge variant="secondary">{time.badge}</Badge> : null}
+                        {time.badge ? <span mix={badge({ variant: 'secondary' })}>{time.badge}</span> : null}
                       </FieldTitle>
                       <FieldDescription id={`${id}-${time.value}-hint`}>{time.description}</FieldDescription>
                     </FieldContent>

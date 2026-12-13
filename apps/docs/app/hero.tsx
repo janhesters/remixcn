@@ -6,7 +6,7 @@ import { css } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 
 import { Icon } from '../../../registry/lib/icons.tsx'
-import { badgeVariants } from '../../../registry/ui/badge.tsx'
+import { badge } from '../../../registry/ui/badge.tsx'
 import { button } from '../../../registry/ui/button.tsx'
 
 import { href } from './site.ts'
@@ -106,7 +106,7 @@ export function Hero(handle: Handle<HeroProps>) {
         <a
           href={href(announcement.path)}
           data-docs-announcement=""
-          mix={[badgeVariants({ variant: 'secondary' }), styles.announcement]}
+          mix={[badge({ variant: 'secondary' }), styles.announcement]}
         >
           {announcement.title} <ArrowRight />
         </a>
