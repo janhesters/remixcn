@@ -166,11 +166,12 @@ export const page: DocsPage = {
         </P>
         <P>
           Text and layout mirror, but an icon doesn't. Mirror an icon that points onward, such as a chevron, with{' '}
-          <Code>mirrorInRtl</Code> from the shared styles, as Breadcrumb's separators, Pagination's arrows and Dropdown
-          Menu's submenu chevrons do. <Code>mirrorInRtl</Code> comes with the shared styles, and the chevron with the
-          icons. A component that uses them installs them for you; to use them on their own, set your app up for
-          shadcn's CLI as the <A to="docs/installation/#shadcn">Installation</A> guide shows, or copy the files by hand
-          as its manual steps say, and add them:
+          <Code>mirrorInRtl</Code> from the shared styles, as Dropdown Menu's submenu chevrons do. Breadcrumb's
+          separators and Pagination's arrows draw theirs with <Code>indicator()</Code>, which turns them for you.{' '}
+          <Code>mirrorInRtl</Code> comes with the shared styles, and the chevron with the icons. A component that uses
+          them installs them for you; to use them on their own, set your app up for shadcn's CLI as the{' '}
+          <A to="docs/installation/#shadcn">Installation</A> guide shows, or copy the files by hand as its manual steps
+          say, and add them:
         </P>
         <Snippet
           title={snippets.helpers.file}
