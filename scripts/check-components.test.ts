@@ -29,12 +29,15 @@ function copyFixture(name: string) {
 
 describe('check:components', () => {
   it('passes the workspace', () => {
+    let catalog = JSON.parse(readFileSync(join(root, 'registry/catalog.json'), 'utf8'))
     let result = checkComponents('.')
 
     assert.equal(result.status, 0, result.stderr)
     assert.match(
       result.stdout,
-      /registry\/catalog\.json: 68 entries, 32 helpers and 21 AI Elements patterns in 16 batches/,
+      new RegExp(
+        `registry/catalog\\.json: 68 entries, ${catalog.helpers.length} helpers and 21 AI Elements patterns in 16 batches`,
+      ),
     )
   })
 
