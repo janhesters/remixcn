@@ -17,7 +17,7 @@ import { createRequire } from 'node:module'
 import { createServer } from 'node:net'
 import type { AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
-import { dirname, join } from 'node:path'
+import { basename, dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { Client } from '@modelcontextprotocol/client'
@@ -30,6 +30,7 @@ import { chartCategories } from '../apps/docs/app/charts.ts'
 import { categoryCommand, chartPath, copiedCharts } from '../apps/docs/app/content/charts.tsx'
 import { usage as formUsage } from '../apps/docs/app/content/components/form.tsx'
 import { snippets as formsGuide } from '../apps/docs/app/content/forms.tsx'
+import { mixinRows, snippets as mixinsGuide } from '../apps/docs/app/content/mixins.tsx'
 import { snippets as rtlGuide } from '../apps/docs/app/content/rtl.tsx'
 import { snippets as scrollFadeGuide } from '../apps/docs/app/content/scroll-fade.tsx'
 import { snippets as shimmerGuide } from '../apps/docs/app/content/shimmer.tsx'
@@ -1969,6 +1970,62 @@ describe('the packed remixcn executable', () => {
         assert.match(rendered.stdout, /<div class="[^"]+"><p class="[^"]+">Sending…<\/p><\/div>/)
         assert.match(rendered.stdout, /remixcn-shimmer/)
         assert.match(rendered.stdout, /remixcn-scroll-fade-t/)
+      } finally {
+        await workspace.close()
+      }
+    },
+  )
+
+  it(
+    'installs every item the mixins reference links, whose installed files export what it names, and follows its usage in a fresh app (#1178)',
+    { timeout: 120_000 },
+    async () => {
+      let out = join(scratch, 'mixins-site/r')
+      let build = await runNode([bin, 'build', join(root, 'registry.json'), '--output', out], scratch)
+      assert.equal(build.status, 0, build.stderr)
+      let workspace = await serveRegistry(out, '/remixcn/r/')
+      try {
+        let app = createApp('mixins', {}, workspace.url)
+        await remixcn(['init', '--cwd', app])
+        await remixcn([...argumentsOf(mixinsGuide.install.code, 'npx shadcn@latest'), '--cwd', app])
+        await remixcn(['add', ...new Set(mixinRows.map((row) => row.item)), '--cwd', app])
+
+        for (let row of mixinRows) {
+          let installed = readFileSync(join(app, 'app/ui/public/lib', basename(row.file)), 'utf8')
+          let declared =
+            row.kind === 'component'
+              ? `export function ${row.name}(`
+              : row.kind === 'function'
+                ? `export function ${row.name}(`
+                : `export const ${row.name}: MixinFactory<${row.element},`
+          assert.ok(installed.includes(declared), `${row.file} installs with ${declared}`)
+          assert.doesNotMatch(installed, /from '#remixcn\//, `${row.file} installs with relative imports`)
+        }
+
+        let { usage } = mixinsGuide
+        mkdirSync(join(app, dirname(usage.file)), { recursive: true })
+        writeFileSync(join(app, usage.file), `${usage.code}\n`)
+        writeFileSync(
+          join(app, 'app/render-mixins.tsx'),
+          [
+            "import { renderToString } from 'remix/component/server'",
+            '',
+            "import { DigestSettings } from './ui/public/components/digest-settings.tsx'",
+            '',
+            'process.stdout.write(await renderToString(<DigestSettings />))',
+            '',
+          ].join('\n'),
+        )
+        typecheck(app)
+        let rendered = await runNode(['--import', 'remix/node-tsx', 'app/render-mixins.tsx'], app)
+        assert.equal(rendered.status, 0, rendered.stderr)
+        // The mixins run only in the browser, so the server's toolbar keeps every button and the box its own value.
+        assert.match(
+          rendered.stdout,
+          /<div role="toolbar" aria-label="Digest"><button name="digest" value="daily">Daily<\/button>/,
+        )
+        assert.match(rendered.stdout, /<input type="checkbox" name="reminders" value="on"\s*\/?>/)
+        assert.doesNotMatch(rendered.stdout, /tabindex/)
       } finally {
         await workspace.close()
       }

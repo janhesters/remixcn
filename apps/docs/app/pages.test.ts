@@ -39,8 +39,9 @@ describe('navigation', () => {
     )
   })
 
-  it("lists the shimmer and scroll fade guides under Utilities at shadcn/ui's paths (#451)", () => {
+  it("lists the mixins reference (#1178), then the shimmer and scroll fade guides at shadcn/ui's paths (#451), under Utilities", () => {
     assert.deepEqual(navigation.find((group) => group.title === 'Utilities')!.items, [
+      { title: 'Mixins', href: href('docs/utils/mixins/') },
       { title: 'Scroll Fade', href: href('docs/utils/scroll-fade/') },
       { title: 'Shimmer', href: href('docs/utils/shimmer/') },
     ])
@@ -323,7 +324,7 @@ describe('neighborsFor', () => {
     })
     assert.deepEqual(neighborsFor(href('docs/registry/')).next?.href, href('docs/changelog/'))
     assert.deepEqual(neighborsFor(href('docs/changelog/')).next?.href, href('docs/components/accordion/'))
-    assert.deepEqual(neighborsFor(href('docs/accessibility/')).next?.href, href('docs/utils/scroll-fade/'))
+    assert.deepEqual(neighborsFor(href('docs/accessibility/')).next?.href, href('docs/utils/mixins/'))
     assert.deepEqual(neighborsFor(href('docs/utils/shimmer/')).next?.href, href('docs/registry/examples/'))
     assert.deepEqual(neighborsFor(href('docs/registry/faq/')).next?.href, href('docs/contributing/'))
     assert.deepEqual(neighborsFor(href()), {})

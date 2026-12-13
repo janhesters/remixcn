@@ -92,6 +92,10 @@ import { Button } from '#remixcn/ui/button.tsx'
           keeps its role and navigation while it looks like a button:{' '}
           <Code>{'<a href="/invoices" mix={buttonVariants()}>'}</Code>. This is where shadcn uses <Code>asChild</Code>.
         </P>
+        <P>
+          The behavior widgets share, such as dismissal, focus and keyboard navigation, comes as{' '}
+          <A to="docs/utils/mixins/">mixins</A> for your own elements too.
+        </P>
       </Section>
       <Section {...sections.events}>
         <P>
