@@ -4,7 +4,7 @@
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { Input } from '#remixcn/ui/input.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -37,19 +37,18 @@ export const PressGuard = clientEntry(import.meta.url, function PressGuard(handl
     <form action={handle.props.action} method="post" mix={formStyles}>
       <Input name="reference" aria-label="Reference" defaultValue="INV-1024" />
       <div mix={rowStyles}>
-        <Button
+        <button
           type="submit"
           name="intent"
           value="send"
           disabled={locked}
-          focusableWhenDisabled
-          mix={logPresses('Send')}
+          mix={[button({ focusableWhenDisabled: true }), logPresses('Send')]}
         >
           Send
-        </Button>
-        <Button
-          variant="outline"
+        </button>
+        <button
           mix={[
+            button({ variant: 'outline' }),
             logPresses(locked ? 'Unlock' : 'Lock'),
             on<HTMLButtonElement, 'click'>('click', () => {
               locked = !locked
@@ -58,7 +57,7 @@ export const PressGuard = clientEntry(import.meta.url, function PressGuard(handl
           ]}
         >
           {locked ? 'Unlock' : 'Lock'}
-        </Button>
+        </button>
       </div>
       <p data-presses mix={logStyles}>
         {presses.join(', ')}

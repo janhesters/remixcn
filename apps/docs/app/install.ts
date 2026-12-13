@@ -153,15 +153,17 @@ await app.ready()`
 
 /** Rendering Button from your own code, through the alias shadcn's CLI keeps. */
 export const buttonSnippet = `// app/actions/invoice-actions.tsx
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 
 export function InvoiceActions() {
   return () => (
     <form method="post" action="/invoices">
-      <Button type="submit">Save invoice</Button>
-      <Button type="reset" variant="outline">
+      <button type="submit" mix={button()}>
+        Save invoice
+      </button>
+      <button type="reset" mix={button({ variant: 'outline' })}>
         Reset
-      </Button>
+      </button>
     </form>
   )
 }`

@@ -8,7 +8,7 @@ import type { Handle, Props, RemixNode } from 'remix/component'
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { mirrorInRtl, visuallyHidden } from '#remixcn/lib/styles.ts'
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import {
   Trace,
   TraceCollapsible,
@@ -279,9 +279,7 @@ export const SourcesDemo = clientEntry(import.meta.url, function SourcesDemo(han
       <p mix={questionStyles}>How do I start a project with pnpm?</p>
       {arrived > 0 ? <p>{answer}</p> : null}
       <SourceList sources={exampleSources.slice(0, Math.max(0, arrived - 1))} />
-      <Button variant="outline" size="sm" mix={[replayStyles, on('click', replay)]}>
-        Replay
-      </Button>
+      <button mix={[button({ variant: 'outline', size: 'sm' }), replayStyles, on('click', replay)]}>Replay</button>
     </div>
   )
 })

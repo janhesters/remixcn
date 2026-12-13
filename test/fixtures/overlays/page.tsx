@@ -38,7 +38,7 @@ import {
   TooltipWithIcon,
   TooltipWithKeyboard,
 } from '../../../registry/examples/tooltip-example.tsx'
-import { buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import {
   Popover,
   PopoverClose,
@@ -398,21 +398,21 @@ export function OverlayExamples(handle: Handle<{ stylesheets: string[]; script: 
               description="The browser opens it natively, in the middle of the screen."
             >
               <Popover>
-                <PopoverTrigger mix={buttonVariants({ variant: 'outline' })}>Payment terms</PopoverTrigger>
+                <PopoverTrigger mix={button({ variant: 'outline' })}>Payment terms</PopoverTrigger>
                 <PopoverContent>
                   <PopoverHeader>
                     <PopoverTitle>Payment terms</PopoverTitle>
                     <PopoverDescription>Invoices are due 30 days after they are sent.</PopoverDescription>
                   </PopoverHeader>
                   <div>
-                    <PopoverClose mix={buttonVariants({ variant: 'outline', size: 'sm' })}>Close</PopoverClose>
+                    <PopoverClose mix={button({ variant: 'outline', size: 'sm' })}>Close</PopoverClose>
                   </div>
                 </PopoverContent>
               </Popover>
             </Example>
             <Example title="Tooltip" name="server-tooltip" description="Its text still describes the trigger.">
               <Tooltip>
-                <TooltipTrigger mix={buttonVariants({ variant: 'outline' })}>Archive</TooltipTrigger>
+                <TooltipTrigger mix={button({ variant: 'outline' })}>Archive</TooltipTrigger>
                 <TooltipContent>Moves the invoice to the archive</TooltipContent>
               </Tooltip>
             </Example>

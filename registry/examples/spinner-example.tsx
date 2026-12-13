@@ -8,7 +8,7 @@ import type { Handle, Props } from 'remix/component'
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { Badge } from '#remixcn/ui/badge.tsx'
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '#remixcn/ui/empty.tsx'
 import {
   InputGroup,
@@ -152,18 +152,18 @@ const buttonsStyles = css({ display: 'flex', flexDirection: 'column', alignItems
 export function SpinnerInButtons() {
   return () => (
     <div mix={buttonsStyles}>
-      <Button disabled size="sm">
+      <button disabled mix={button({ size: 'sm' })}>
         <Spinner decorative data-icon="inline-start" />
         Loading...
-      </Button>
-      <Button variant="outline" disabled size="sm">
+      </button>
+      <button disabled mix={button({ variant: 'outline', size: 'sm' })}>
         <Spinner decorative data-icon="inline-start" />
         Please wait
-      </Button>
-      <Button variant="secondary" disabled size="sm">
+      </button>
+      <button disabled mix={button({ variant: 'secondary', size: 'sm' })}>
         <Spinner decorative data-icon="inline-start" />
         Processing
-      </Button>
+      </button>
     </div>
   )
 }
@@ -242,9 +242,7 @@ export function SpinnerEmpty() {
         <EmptyDescription>Please wait while we process your request. Do not refresh the page.</EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
-        <Button variant="outline" size="sm">
-          Cancel
-        </Button>
+        <button mix={button({ variant: 'outline', size: 'sm' })}>Cancel</button>
       </EmptyContent>
     </Empty>
   )

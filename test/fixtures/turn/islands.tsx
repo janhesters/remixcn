@@ -4,7 +4,7 @@
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { AiMessage } from '#remixcn/components/ai-message.tsx'
 import { Suggestion, Suggestions } from '#remixcn/components/suggestion.tsx'
 
@@ -78,18 +78,18 @@ export const StreamingReply = clientEntry(import.meta.url, function StreamingRep
             write(`retry ${id}`)
           }}
         />
-        <Button
-          variant="outline"
-          size="sm"
+        <button
           disabled={!streaming}
-          focusableWhenDisabled
-          mix={on('click', () => {
-            sent = Math.min(sent + 1, chunks.length)
-            void handle.update()
-          })}
+          mix={[
+            button({ variant: 'outline', size: 'sm', focusableWhenDisabled: true }),
+            on('click', () => {
+              sent = Math.min(sent + 1, chunks.length)
+              void handle.update()
+            }),
+          ]}
         >
           Next chunk
-        </Button>
+        </button>
         <ol aria-label="Actions">
           {log.map((entry, index) => (
             <li key={index}>{entry}</li>

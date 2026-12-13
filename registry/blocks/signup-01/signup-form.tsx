@@ -6,7 +6,7 @@ import { css, on, ref } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
 import { Field, FieldDescription, FieldGroup, FieldLabel } from '#remixcn/ui/field.tsx'
 import { Input } from '#remixcn/ui/input.tsx'
@@ -143,16 +143,18 @@ export function SignupForm(handle: Handle<SignupFormProps>) {
               </Field>
               <FieldGroup>
                 <Field>
-                  <Button type="submit" disabled={!action && !listening}>
+                  <button type="submit" disabled={!action && !listening} mix={button()}>
                     Create Account
-                  </Button>
-                  <Button
-                    variant="outline"
+                  </button>
+                  <button
                     type="button"
-                    mix={on('click', () => say('Demo: nothing was sent. Your app would continue with Google here.'))}
+                    mix={[
+                      button({ variant: 'outline' }),
+                      on('click', () => say('Demo: nothing was sent. Your app would continue with Google here.')),
+                    ]}
                   >
                     Sign up with Google
-                  </Button>
+                  </button>
                   <p role="status" mix={styles.status}>
                     {status}
                   </p>

@@ -5,7 +5,8 @@ import { Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'item',
   keywords: ['row', 'list item', 'media', 'list', 'itemVariants'],
-  usage: `import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from '#remixcn/ui/item.tsx'
+  usage: `import { button } from '#remixcn/ui/button.tsx'
+import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from '#remixcn/ui/item.tsx'
 
 <ItemGroup aria-label="Customers">
   <Item variant="outline">
@@ -13,7 +14,7 @@ export const page = componentPage({
       <ItemTitle>Acme Labs</ItemTitle>
       <ItemDescription>3 open invoices</ItemDescription>
     </ItemContent>
-    <ItemActions><Button size="sm">Remind</Button></ItemActions>
+    <ItemActions><button mix={button({ size: 'sm' })}>Remind</button></ItemActions>
   </Item>
 </ItemGroup>`,
   usageNotes: () => (

@@ -5,7 +5,7 @@
 import { clientEntry, css } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 
-import { Button, buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import {
   Drawer,
   DrawerClose,
@@ -20,7 +20,7 @@ import {
 import type { DrawerSnapPoint, DrawerSwipeDirection } from '#remixcn/ui/drawer.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
-const outline = buttonVariants({ variant: 'outline' })
+const outline = button({ variant: 'outline' })
 const rowStyles = css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: space(2) })
 const bodyStyles = css({ padding: space(4) })
 // A stand-in for content: a muted block, as tall as shadcn's on a vertical drawer, and filling a side drawer.
@@ -82,7 +82,7 @@ function PayHeader() {
 function PayFooter() {
   return () => (
     <DrawerFooter>
-      <Button>Pay now</Button>
+      <button mix={button()}>Pay now</button>
       <DrawerClose mix={outline}>Cancel</DrawerClose>
     </DrawerFooter>
   )
@@ -161,7 +161,7 @@ export const DrawerEdges = clientEntry(import.meta.url, function DrawerEdges() {
               <Placeholder />
             </div>
             <DrawerFooter>
-              <Button>Save goal</Button>
+              <button mix={button()}>Save goal</button>
               <DrawerClose mix={outline}>Cancel</DrawerClose>
             </DrawerFooter>
           </DrawerContent>
@@ -211,10 +211,10 @@ export const DrawerInvoices = clientEntry(import.meta.url, function DrawerInvoic
           <DrawerTitle>Open invoices</DrawerTitle>
           <DrawerDescription>Drag the drawer between a peek and its full height.</DrawerDescription>
           <div mix={snapButtonsStyles}>
-            <DrawerSnapPointButton snapPoint="20rem" mix={buttonVariants({ variant: 'outline', size: 'sm' })}>
+            <DrawerSnapPointButton snapPoint="20rem" mix={button({ variant: 'outline', size: 'sm' })}>
               Peek
             </DrawerSnapPointButton>
-            <DrawerSnapPointButton snapPoint={1} mix={buttonVariants({ variant: 'outline', size: 'sm' })}>
+            <DrawerSnapPointButton snapPoint={1} mix={button({ variant: 'outline', size: 'sm' })}>
               Full height
             </DrawerSnapPointButton>
           </div>
@@ -254,7 +254,7 @@ function NestedLevel(handle: Handle<{ direction: DrawerSwipeDirection; depth: nu
         <DrawerFooter>
           {depth < 2 ? (
             <Drawer swipeDirection={direction} showSwipeHandle>
-              <DrawerTrigger mix={buttonVariants()}>{depth === 0 ? 'Open payment' : 'Open transfer'}</DrawerTrigger>
+              <DrawerTrigger mix={button()}>{depth === 0 ? 'Open payment' : 'Open transfer'}</DrawerTrigger>
               <NestedLevel direction={direction} depth={depth + 1} />
             </Drawer>
           ) : null}

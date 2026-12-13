@@ -8,7 +8,7 @@ import type { Handle } from 'remix/component'
 import { addDays, dateParts, dayOfWeek, formatCivilDate, todayIn, toCivilDate } from '#remixcn/lib/civil-date.ts'
 import type { CivilDate } from '#remixcn/lib/civil-date.ts'
 import { CalendarIcon, ClockIcon } from '#remixcn/lib/icons.tsx'
-import { Button, buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { Calendar } from '#remixcn/ui/calendar.tsx'
 import type { CalendarLabels, DateRange } from '#remixcn/ui/calendar.tsx'
 import { Card, CardContent, CardFooter } from '#remixcn/ui/card.tsx'
@@ -145,11 +145,10 @@ export const CalendarWithPresets = clientEntry(
         </CardContent>
         <CardFooter border mix={presetsStyles}>
           {presets.map((preset) => (
-            <Button
+            <button
               key={preset.days}
-              variant="outline"
-              size="sm"
               mix={[
+                button({ variant: 'outline', size: 'sm' }),
                 presetStyles,
                 on('click', () => {
                   date = addDays(today, preset.days)
@@ -159,7 +158,7 @@ export const CalendarWithPresets = clientEntry(
               ]}
             >
               {preset.label}
-            </Button>
+            </button>
           ))}
         </CardFooter>
       </Card>
@@ -465,7 +464,7 @@ export const CalendarInPopover = clientEntry(
   function CalendarInPopover(handle: Handle<CalendarExampleProps>) {
     return () => (
       <Popover>
-        <PopoverTrigger mix={buttonVariants({ variant: 'outline' })}>
+        <PopoverTrigger mix={button({ variant: 'outline' })}>
           <CalendarIcon data-icon="inline-start" />
           Open calendar
         </PopoverTrigger>

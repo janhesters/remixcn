@@ -20,7 +20,7 @@ import {
 } from '#remixcn/ui/attachment.tsx'
 import { Avatar, AvatarFallback, AvatarImage } from '#remixcn/ui/avatar.tsx'
 import { Bubble, BubbleContent, BubbleGroup, BubbleReactions } from '#remixcn/ui/bubble.tsx'
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { Marker, MarkerContent, MarkerIcon } from '#remixcn/ui/marker.tsx'
 import {
   Message,
@@ -386,29 +386,25 @@ export const MessageActions = clientEntry(import.meta.url, function MessageActio
               <BubbleContent>{reply}</BubbleContent>
             </Bubble>
             <MessageFooter>
-              <Button variant="ghost" size="icon" aria-label={copyLabel} title={copyLabel} mix={copy}>
+              <button aria-label={copyLabel} title={copyLabel} mix={[button({ variant: 'ghost', size: 'icon' }), copy]}>
                 {copied === 'copied' ? <CheckIcon /> : <CopyIcon />}
-              </Button>
-              <Button
-                variant="ghost"
-                size="icon"
+              </button>
+              <button
                 aria-label="Like"
                 title="Like"
                 aria-pressed={feedback === 'like' ? 'true' : 'false'}
-                mix={rate('like')}
+                mix={[button({ variant: 'ghost', size: 'icon' }), rate('like')]}
               >
                 <ThumbsUpIcon />
-              </Button>
-              <Button
-                variant="ghost"
-                size="icon"
+              </button>
+              <button
                 aria-label="Dislike"
                 title="Dislike"
                 aria-pressed={feedback === 'dislike' ? 'true' : 'false'}
-                mix={rate('dislike')}
+                mix={[button({ variant: 'ghost', size: 'icon' }), rate('dislike')]}
               >
                 <ThumbsDownIcon />
-              </Button>
+              </button>
               <span role="status" mix={hiddenStyles}>
                 {copied === 'copied' ? 'Copied' : copied === 'failed' ? "Couldn't copy" : ''}
               </span>
@@ -425,22 +421,23 @@ export const MessageActions = clientEntry(import.meta.url, function MessageActio
                 {delivery === 'failed' ? 'Failed to send' : delivery === 'sending' ? 'Sending…' : 'Delivered'}
               </span>
               {delivery === 'failed' ? (
-                <Button
-                  variant="ghost"
-                  size="icon-xs"
+                <button
                   aria-label="Retry"
                   title="Retry"
-                  mix={on('click', () => {
-                    delivery = 'sending'
-                    void handle.update()
-                    later(() => {
-                      delivery = 'delivered'
+                  mix={[
+                    button({ variant: 'ghost', size: 'icon-xs' }),
+                    on('click', () => {
+                      delivery = 'sending'
                       void handle.update()
-                    }, 1000)
-                  })}
+                      later(() => {
+                        delivery = 'delivered'
+                        void handle.update()
+                      }, 1000)
+                    }),
+                  ]}
                 >
                   <RetryIcon />
-                </Button>
+                </button>
               ) : null}
             </MessageFooter>
           </MessageContent>
@@ -606,9 +603,12 @@ export const MessageStatus = clientEntry(import.meta.url, function MessageStatus
         </MessageContent>
       </Message>
       <div mix={endStyles}>
-        <Button size="sm" variant="outline" disabled={step === 'checking'} focusableWhenDisabled mix={on('click', ask)}>
+        <button
+          disabled={step === 'checking'}
+          mix={[button({ variant: 'outline', size: 'sm', focusableWhenDisabled: true }), on('click', ask)]}
+        >
           Ask again
-        </Button>
+        </button>
       </div>
     </div>
   )

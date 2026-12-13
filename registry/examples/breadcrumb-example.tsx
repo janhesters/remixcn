@@ -18,7 +18,7 @@ import {
   BreadcrumbSeparator,
   breadcrumbLinkVariants,
 } from '#remixcn/ui/breadcrumb.tsx'
-import { buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -79,7 +79,7 @@ export const BreadcrumbDemo = clientEntry(import.meta.url, function BreadcrumbDe
         <BreadcrumbSeparator />
         <BreadcrumbItem>
           <DropdownMenu>
-            <DropdownMenuTrigger aria-label="Toggle menu" mix={buttonVariants({ variant: 'ghost', size: 'icon-sm' })}>
+            <DropdownMenuTrigger aria-label="Toggle menu" mix={button({ variant: 'ghost', size: 'icon-sm' })}>
               <BreadcrumbEllipsis />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start">
@@ -224,7 +224,7 @@ export const BreadcrumbCollapsed = clientEntry(import.meta.url, function Breadcr
                   type="button"
                   aria-label={hidden.length === 1 ? 'Show 1 hidden level' : `Show ${hidden.length} hidden levels`}
                   mix={[
-                    buttonVariants({ variant: 'ghost', size: 'icon-xs' }),
+                    button({ variant: 'ghost', size: 'icon-xs' }),
                     ellipsisButtonStyles,
                     on('click', async () => {
                       expanded = true

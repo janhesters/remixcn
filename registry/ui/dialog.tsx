@@ -15,7 +15,7 @@ import type { PortalTarget } from '#remixcn/lib/portal.tsx'
 import { mergeStyles, transition, visuallyHidden } from '#remixcn/lib/styles.ts'
 import type { Styles } from '#remixcn/lib/styles.ts'
 import { finishAnimations } from '#remixcn/lib/top-layer.ts'
-import { buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 
 // The dialog is a native <dialog>. showModal() puts it in the browser's top
 // layer, above every stacking context. It makes the rest of the page inert
@@ -191,7 +191,7 @@ export interface DialogTriggerProps extends Omit<Props<'button'>, 'type' | 'comm
 /**
  * A native button that opens the dialog, as many as you need. It renders
  * unstyled, like Base UI's trigger: give it a button's look with
- * `mix={buttonVariants({ variant: 'outline' })}`.
+ * `mix={button({ variant: 'outline' })}`.
  */
 export function DialogTrigger(handle: Handle<DialogTriggerProps>) {
   let pointerType = ''
@@ -242,7 +242,7 @@ export function DialogTrigger(handle: Handle<DialogTriggerProps>) {
 
 export interface DialogCloseProps extends Omit<Props<'button'>, 'type' | 'command' | 'commandfor' | 'commandFor'> {}
 
-/** A native button that closes the dialog. Unstyled; give it a look with `buttonVariants()`. */
+/** A native button that closes the dialog. Unstyled; give it a look with `button()`. */
 export function DialogClose(handle: Handle<DialogCloseProps>) {
   return () => {
     let dialog = getDialogContext(handle, 'DialogClose')
@@ -629,10 +629,7 @@ const hiddenTextRule = css(visuallyHidden)
 /** The close button in the corner of DialogContent. Its name is "Close". */
 function CornerClose(handle: Handle<{ slot: string }>) {
   return () => (
-    <DialogClose
-      data-slot={handle.props.slot}
-      mix={[buttonVariants({ variant: 'ghost', size: 'icon-sm' }), cornerCloseRule]}
-    >
+    <DialogClose data-slot={handle.props.slot} mix={[button({ variant: 'ghost', size: 'icon-sm' }), cornerCloseRule]}>
       <XIcon />
       <span mix={hiddenTextRule}>Close</span>
     </DialogClose>
@@ -720,7 +717,7 @@ export function DialogFooter(handle: Handle<DialogFooterProps>) {
     return (
       <div data-slot="dialog-footer" {...props} mix={[footerRule, mix]}>
         {children}
-        {showCloseButton ? <DialogClose mix={buttonVariants({ variant: 'outline' })}>Close</DialogClose> : null}
+        {showCloseButton ? <DialogClose mix={button({ variant: 'outline' })}>Close</DialogClose> : null}
       </div>
     )
   }

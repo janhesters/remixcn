@@ -22,7 +22,7 @@ import {
   DrawerWithSwipeHandle,
 } from '../../../registry/examples/drawer-example.tsx'
 import { Toaster } from '../../../registry/ui/sonner.tsx'
-import { buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { DrawerEdges, DrawerHandles, DrawerInvoices, DrawerNestedEdges, DrawerParts } from './islands.tsx'
 import {
   Drawer,
@@ -272,14 +272,14 @@ export function DrawerExamples(handle: Handle<{ stylesheets: string[]; script: S
               wide
             >
               <Drawer>
-                <DrawerTrigger mix={buttonVariants({ variant: 'outline' })}>Open native drawer</DrawerTrigger>
+                <DrawerTrigger mix={button({ variant: 'outline' })}>Open native drawer</DrawerTrigger>
                 <DrawerContent>
                   <DrawerHeader>
                     <DrawerTitle>Native drawer</DrawerTitle>
                     <DrawerDescription>No script runs this drawer. The browser opens and closes it.</DrawerDescription>
                   </DrawerHeader>
                   <DrawerFooter>
-                    <DrawerClose mix={buttonVariants({ variant: 'outline' })}>Close</DrawerClose>
+                    <DrawerClose mix={button({ variant: 'outline' })}>Close</DrawerClose>
                   </DrawerFooter>
                 </DrawerContent>
               </Drawer>

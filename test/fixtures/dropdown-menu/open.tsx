@@ -6,7 +6,7 @@
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -42,7 +42,7 @@ export const ThemeMenu = clientEntry(import.meta.url, function ThemeMenu(handle:
     return (
       <div mix={stack}>
         <DropdownMenu defaultOpen={defaultOpen} modal={modal}>
-          <DropdownMenuTrigger mix={buttonVariants({ variant: 'outline' })}>{name}</DropdownMenuTrigger>
+          <DropdownMenuTrigger mix={button({ variant: 'outline' })}>{name}</DropdownMenuTrigger>
           <DropdownMenuContent align={align}>
             <DropdownMenuRadioGroup
               aria-label={name}

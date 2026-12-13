@@ -7,8 +7,8 @@ import type { Handle, Props } from 'remix/component'
 
 import { buttonGroupItem, fieldItem, focusRing, keptRadius, mergeStyles, transition } from '#remixcn/lib/styles.ts'
 import type { Styles } from '#remixcn/lib/styles.ts'
-import { Button } from '#remixcn/ui/button.tsx'
-import type { ButtonProps, ButtonSize, ButtonVariant } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
+import type { ButtonOptions, ButtonSize, ButtonVariant } from '#remixcn/ui/button.tsx'
 import { Input } from '#remixcn/ui/input.tsx'
 import type { InputProps } from '#remixcn/ui/input.tsx'
 import { Textarea } from '#remixcn/ui/textarea.tsx'
@@ -32,7 +32,7 @@ export interface InputGroupAddonProps extends Props<'div'> {
   align?: InputGroupAddonAlign
 }
 
-export interface InputGroupButtonProps extends Omit<ButtonProps, 'size' | 'type'> {
+export interface InputGroupButtonProps extends Omit<Props<'button'>, 'type'>, Omit<ButtonOptions, 'size'> {
   /** Extra small by default. The icon sizes make a square for an icon without text. */
   size?: InputGroupButtonSize
   /** A button by default, so it only submits or resets a form when you say so. */
@@ -247,11 +247,15 @@ function buttonRule(variant: ButtonVariant, size: InputGroupButtonSize) {
  */
 export function InputGroupButton(handle: Handle<InputGroupButtonProps>) {
   return () => {
-    let { size = 'xs', variant = 'ghost', mix, ...props } = handle.props
+    let { size = 'xs', variant = 'ghost', focusableWhenDisabled, mix, ...props } = handle.props
     let buttonSize: ButtonSize = size === 'sm' ? 'default' : size === 'icon-sm' ? 'icon' : size
 
     return (
-      <Button {...props} variant={variant} size={buttonSize} data-size={size} mix={[buttonRule(variant, size), mix]} />
+      <button
+        {...props}
+        data-size={size}
+        mix={[button({ variant, size: buttonSize, focusableWhenDisabled }), buttonRule(variant, size), mix]}
+      />
     )
   }
 }

@@ -2,7 +2,7 @@
   "name": "button",
   "type": "registry:ui",
   "title": "Button",
-  "description": "A native button in six variants and eight sizes, and buttonVariants() for links that look like buttons.",
-  "registryDependencies": ["@remixcn/styles", "@remixcn/theme"],
+  "description": "A button() mixin that gives your own button or link shadcn's six variants and eight sizes, with type=\"button\" by default and a disabled button that can keep focus.",
+  "registryDependencies": ["@remixcn/aria", "@remixcn/styles", "@remixcn/theme"],
   "files": [{ "path": "registry/ui/button.tsx", "type": "registry:ui", "target": "@ui/button.tsx" }]
 }

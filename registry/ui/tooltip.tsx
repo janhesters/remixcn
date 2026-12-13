@@ -453,7 +453,7 @@ export function tooltipTrigger(
 
 export interface TooltipTriggerProps extends Props<'button'>, TooltipTriggerOptions {}
 
-/** A native button that opens the tooltip on hover and keyboard focus. Give it `buttonVariants()` to look like a Button. */
+/** A native button that opens the tooltip on hover and keyboard focus. Give it `button()` for the look of a button. */
 export function TooltipTrigger(handle: Handle<TooltipTriggerProps>) {
   return () => {
     let { delay, closeDelay, closeOnClick, describe, type = 'button', mix, ...props } = handle.props

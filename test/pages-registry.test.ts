@@ -611,7 +611,7 @@ globalThis.fetch = (input, init) => {
       let guide = await (await fetch(`${origin}docs/installation.md`)).text()
       assert.ok(guide.includes('The files import each other by relative paths already.'), 'the guide explains imports')
       let files = filesIn(manual)
-      for (let [, path, url] of manual.matchAll(/^`([^`\n]+)`: copy it from \[[^\]]*\]\(([^)\s]+)\)/gm)) {
+      for (let [, path, url] of manual.matchAll(/^`([^`\n]+)`: \[[^\]]*\]\(([^)\s]+)\)/gm)) {
         let response = await fetch(local(url!))
         assert.equal(response.status, 200, url)
         assert.match(response.headers.get('content-type') ?? '', /^text\/markdown/, url)

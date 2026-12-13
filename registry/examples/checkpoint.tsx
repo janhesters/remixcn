@@ -9,7 +9,7 @@ import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { Bubble, BubbleContent } from '#remixcn/ui/bubble.tsx'
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { Marker, MarkerContent, MarkerIcon } from '#remixcn/ui/marker.tsx'
 import { Message, MessageContent } from '#remixcn/ui/message.tsx'
 
@@ -86,15 +86,15 @@ export function Checkpoint(handle: Handle<CheckpointProps>) {
   // The message this checkpoint restored last, until something follows it again.
   let restoredId: string | undefined
   let marker: HTMLElement | undefined
-  let button: HTMLElement | undefined
+  let restoreButton: HTMLElement | undefined
 
   function restore() {
     let { messageId, onRestore } = handle.props
-    let focused = button !== undefined && button === document.activeElement
+    let focused = restoreButton !== undefined && restoreButton === document.activeElement
     restoredId = messageId
     onRestore?.(messageId)
     void handle.update().then(() => {
-      if (focused && marker?.isConnected && !button?.isConnected) marker.focus()
+      if (focused && marker?.isConnected && !restoreButton?.isConnected) marker.focus()
     })
   }
 
@@ -133,23 +133,22 @@ export function Checkpoint(handle: Handle<CheckpointProps>) {
           <MarkerIcon>{icon ?? <BookmarkIcon />}</MarkerIcon>
           {label}
           {restorable ? (
-            <Button
-              size="xs"
-              variant="outline"
+            <button
               aria-label={words.restoreTo(label)}
               disabled={!running}
               mix={[
+                button({ variant: 'outline', size: 'xs' }),
                 on('click', restore),
                 ref<HTMLButtonElement>((node, signal) => {
-                  button = node
+                  restoreButton = node
                   signal.addEventListener('abort', () => {
-                    if (button === node) button = undefined
+                    if (restoreButton === node) restoreButton = undefined
                   })
                 }),
               ]}
             >
               {words.restore}
-            </Button>
+            </button>
           ) : null}
           <span role="status" mix={hiddenStyles}>
             {restoredId === messageId ? words.restored(label) : ''}
@@ -273,15 +272,16 @@ export const CheckpointDemo = clientEntry(import.meta.url, function CheckpointDe
             ) : null,
           ]
         })}
-        <Button
-          variant="outline"
-          size="sm"
+        <button
           disabled={busy || shown >= script.length}
-          focusableWhenDisabled
-          mix={[continueStyles, on('click', next)]}
+          mix={[
+            button({ variant: 'outline', size: 'sm', focusableWhenDisabled: true }),
+            continueStyles,
+            on('click', next),
+          ]}
         >
           Continue
-        </Button>
+        </button>
       </div>
     )
   }

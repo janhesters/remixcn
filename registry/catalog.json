@@ -367,7 +367,8 @@
       ],
       "dependsOn": [
         "theme",
-        "styles"
+        "styles",
+        "aria"
       ],
       "upstreamImports": [
         "@base-ui/react",
@@ -1860,7 +1861,7 @@
       "dependsOn": [],
       "upstreamImports": [],
       "target": "registry/lib/aria.ts",
-      "note": "Writes boolean aria-* props as \"true\" or \"false\". Remix's server writes a boolean attribute as a bare name, which ARIA reads as false, so a control that passes your ARIA props through writes them as strings."
+      "note": "Writes boolean aria-* props as \"true\" or \"false\". Remix's server writes a boolean attribute as a bare name, which ARIA reads as false, so a control that passes your ARIA props through writes them as strings. Its disabledControl() mixin keeps a disabled control focusable with aria-disabled once it runs, and cancels its presses, as Base UI's focusableWhenDisabled does."
     },
     {
       "name": "image-status",

@@ -5,7 +5,7 @@
 import { clientEntry, css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { Button, buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { Field, FieldGroup, FieldLabel } from '#remixcn/ui/field.tsx'
 import { Input } from '#remixcn/ui/input.tsx'
 import { Label } from '#remixcn/ui/label.tsx'
@@ -26,7 +26,7 @@ import type { SheetSide } from '#remixcn/ui/sheet.tsx'
 // the native dialog in browsers with invoker commands.
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
-const outline = buttonVariants({ variant: 'outline' })
+const outline = button({ variant: 'outline' })
 // A form around a trigger keeps it centered where its container is wider, as the docs' preview of a field group is.
 const triggerForm = css({ display: 'flex', justifyContent: 'center' })
 const rowStyles = css({ display: 'flex', flexWrap: 'wrap', gap: space(2) })
@@ -102,7 +102,9 @@ export const SheetWithForm = clientEntry(import.meta.url, function SheetWithForm
               </div>
             </div>
             <SheetFooter>
-              <Button type="submit">Save changes</Button>
+              <button type="submit" mix={button()}>
+                Save changes
+              </button>
               <SheetClose mix={outline}>Close</SheetClose>
             </SheetFooter>
           </SheetContent>
@@ -133,7 +135,9 @@ export const SheetSides = clientEntry(import.meta.url, function SheetSides() {
               ))}
             </div>
             <SheetFooter>
-              <Button type="submit">Save changes</Button>
+              <button type="submit" mix={button()}>
+                Save changes
+              </button>
               <SheetClose mix={outline}>Cancel</SheetClose>
             </SheetFooter>
           </SheetContent>
@@ -189,7 +193,9 @@ export const SheetRtl = clientEntry(import.meta.url, function SheetRtl(handle: H
               </Field>
             </FieldGroup>
             <SheetFooter>
-              <Button type="submit">حفظ التغييرات</Button>
+              <button type="submit" mix={button()}>
+                حفظ التغييرات
+              </button>
               <SheetClose mix={outline}>إغلاق</SheetClose>
             </SheetFooter>
           </SheetContent>

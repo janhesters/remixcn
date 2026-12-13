@@ -6,7 +6,7 @@ import { clientEntry, css, on } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
-import { Button, buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
 import {
   Dialog,
@@ -59,7 +59,7 @@ const resultStyles = css({
 })
 const labelStyles = css({ ...smallText, display: 'inline-flex', alignItems: 'center', gap: space(2) })
 const strongStyles = css({ fontWeight: 500 })
-const outline = buttonVariants({ variant: 'outline' })
+const outline = button({ variant: 'outline' })
 
 /** Formats a snapshot's answers on one line, such as "direction: delegation · signals: skipped". */
 export function describeAnswers(answers: QuestionnaireSnapshot['answers']) {
@@ -742,9 +742,9 @@ export const QuestionnaireResume = clientEntry(import.meta.url, function Questio
           <QuestionnaireInput aria-label="Saved migration note" />
         </QuestionnaireItem>
         <QuestionnaireActions>
-          <Button type="reset" variant="outline">
+          <button type="reset" mix={button({ variant: 'outline' })}>
             Reset changes
-          </Button>
+          </button>
           <QuestionnairePrevious />
           <QuestionnaireNext />
           <QuestionnaireSubmit>Update draft</QuestionnaireSubmit>

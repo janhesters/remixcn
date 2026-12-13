@@ -810,12 +810,12 @@ const triggerMixin = createMixin<HTMLElement>((handle, type) => {
 
 /**
  * Makes any element the menu's trigger, such as a styled button:
- * `<button type="button" mix={[buttonVariants({ variant: 'outline' }), dropdownMenuTrigger()]}>`.
+ * `<button type="button" mix={[button({ variant: 'outline' }), dropdownMenuTrigger()]}>`.
  * On a native button, it opens the menu before the browser runs it too.
  */
 export const dropdownMenuTrigger: MixinFactory<HTMLElement, []> = triggerMixin
 
-/** A native button that opens and closes the menu. Give it `buttonVariants()` to look like a Button. */
+/** A native button that opens and closes the menu. Give it `button()` for the look of a button. */
 export function DropdownMenuTrigger(handle: Handle<Props<'button'>>) {
   return () => {
     let { type = 'button', mix, ...props } = handle.props

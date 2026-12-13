@@ -6,7 +6,7 @@ import { Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'drawer',
   keywords: ['bottom sheet', 'swipe', 'snap points', 'mobile', 'modal', 'gesture'],
-  usage: `import { Button, buttonVariants } from '#remixcn/ui/button.tsx'
+  usage: `import { button } from '#remixcn/ui/button.tsx'
 import {
   Drawer,
   DrawerClose,
@@ -19,7 +19,7 @@ import {
 } from '#remixcn/ui/drawer.tsx'
 
 <Drawer>
-  <DrawerTrigger mix={buttonVariants({ variant: 'outline' })}>Pay invoice</DrawerTrigger>
+  <DrawerTrigger mix={button({ variant: 'outline' })}>Pay invoice</DrawerTrigger>
   <DrawerContent>
     <DrawerHeader>
       <DrawerTitle>Pay INV-0042</DrawerTitle>
@@ -27,8 +27,8 @@ import {
     </DrawerHeader>
     …
     <DrawerFooter>
-      <Button>Pay now</Button>
-      <DrawerClose mix={buttonVariants({ variant: 'outline' })}>Cancel</DrawerClose>
+      <button mix={button()}>Pay now</button>
+      <DrawerClose mix={button({ variant: 'outline' })}>Cancel</DrawerClose>
     </DrawerFooter>
   </DrawerContent>
 </Drawer>`,

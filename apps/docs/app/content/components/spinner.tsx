@@ -5,13 +5,14 @@ import { Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'spinner',
   keywords: ['loading', 'loader', 'busy', 'pending', 'progress'],
-  usage: `import { Spinner } from '#remixcn/ui/spinner.tsx'
+  usage: `import { button } from '#remixcn/ui/button.tsx'
+import { Spinner } from '#remixcn/ui/spinner.tsx'
 
 <Spinner label="Loading invoices" />
-<Button disabled>
+<button disabled mix={button()}>
   <Spinner decorative data-icon="inline-start" />
   Sending…
-</Button>`,
+</button>`,
   usageNotes: () => (
     <P>
       A spinner is a named status by default. Mark it <Code>decorative</Code> where the text around it already says

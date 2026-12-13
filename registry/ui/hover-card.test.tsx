@@ -2,7 +2,7 @@ import { renderToString } from 'remix/component/server'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 
 import { HoverCard, HoverCardContent, HoverCardTrigger, hoverCardTrigger } from './hover-card.tsx'
 
@@ -41,7 +41,7 @@ describe('Hover Card on the server', () => {
   it("passes the caller's attributes, and makes any element a trigger through hoverCardTrigger()", async () => {
     let html = await renderToString(
       <HoverCard>
-        <button type="button" mix={[buttonVariants({ variant: 'outline' }), hoverCardTrigger({ delay: 100 })]}>
+        <button type="button" mix={[button({ variant: 'outline' }), hoverCardTrigger({ delay: 100 })]}>
           Preview
         </button>
         <HoverCardContent id="preview-card" class="wide" data-test="card">
@@ -49,10 +49,10 @@ describe('Hover Card on the server', () => {
         </HoverCardContent>
       </HoverCard>,
     )
-    let button = attributes(html, 'type="button"')
+    let trigger = attributes(html, 'type="button"')
     let content = attributes(html, 'id="preview-card"')
 
-    assert.equal(button.get('data-slot'), 'button', "the Button's own slot stays")
+    assert.equal(trigger.get('data-slot'), 'button', "the button's own slot stays")
     assert.equal(content.get('data-test'), 'card')
     assert.ok(content.get('class')?.split(' ').includes('wide'))
   })

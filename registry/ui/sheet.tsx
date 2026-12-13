@@ -8,7 +8,7 @@ import type { Handle, Props } from 'remix/component'
 import { XIcon } from '#remixcn/lib/icons.tsx'
 import { mergeStyles, visuallyHidden } from '#remixcn/lib/styles.ts'
 import type { Styles } from '#remixcn/lib/styles.ts'
-import { buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import {
   Dialog,
   DialogClose,
@@ -31,12 +31,12 @@ export function Sheet(handle: Handle<SheetProps>) {
   return () => <Dialog {...handle.props} />
 }
 
-/** A native button that opens the sheet. Unstyled; give it a look with `buttonVariants()`. */
+/** A native button that opens the sheet. Unstyled; give it a look with `button()`. */
 export function SheetTrigger(handle: Handle<DialogTriggerProps>) {
   return () => <DialogTrigger data-slot="sheet-trigger" {...handle.props} />
 }
 
-/** A native button that closes the sheet. Unstyled; give it a look with `buttonVariants()`. */
+/** A native button that closes the sheet. Unstyled; give it a look with `button()`. */
 export function SheetClose(handle: Handle<DialogCloseProps>) {
   return () => <DialogClose data-slot="sheet-close" {...handle.props} />
 }
@@ -172,7 +172,7 @@ export function SheetContent(handle: Handle<SheetContentProps>) {
       >
         {children}
         {showCloseButton ? (
-          <DialogClose data-slot="sheet-close" mix={[buttonVariants({ variant: 'ghost', size: 'icon-sm' }), closeRule]}>
+          <DialogClose data-slot="sheet-close" mix={[button({ variant: 'ghost', size: 'icon-sm' }), closeRule]}>
             <XIcon />
             <span mix={hiddenTextRule}>Close</span>
           </DialogClose>

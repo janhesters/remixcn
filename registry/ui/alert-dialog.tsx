@@ -8,8 +8,8 @@ import type { Handle, Props } from 'remix/component'
 import { getTabbableElements } from '#remixcn/lib/focus-scope.ts'
 import { mergeStyles } from '#remixcn/lib/styles.ts'
 import type { Styles } from '#remixcn/lib/styles.ts'
-import { Button } from '#remixcn/ui/button.tsx'
-import type { ButtonProps } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
+import type { ButtonOptions } from '#remixcn/ui/button.tsx'
 import {
   centeredDialogStyles,
   descriptionLinkStyles,
@@ -40,7 +40,7 @@ export function AlertDialog(handle: Handle<AlertDialogProps>) {
   }
 }
 
-/** A native button that opens the alert dialog. Unstyled; give it a look with `buttonVariants()`. */
+/** A native button that opens the alert dialog. Unstyled; give it a look with `button()`. */
 export function AlertDialogTrigger(handle: Handle<DialogTriggerProps>) {
   return () => <DialogTrigger data-slot="alert-dialog-trigger" {...handle.props} />
 }
@@ -211,6 +211,9 @@ export function AlertDialogDescription(handle: Handle<Omit<Props<'p'>, 'id'>>) {
   }
 }
 
+/** The props of AlertDialogAction and AlertDialogCancel: a native button's, with button()'s options. */
+export interface AlertDialogButtonProps extends Props<'button'>, ButtonOptions {}
+
 /**
  * A Button that confirms, as Base UI's plain Button does: it runs your click
  * handlers and leaves the alert dialog open, so you decide when it closes.
@@ -220,18 +223,19 @@ export function AlertDialogDescription(handle: Handle<Omit<Props<'p'>, 'id'>>) {
  * the action had focus, such as the Enter that opened the dialog, nor Enter
  * in a field of its form, also before any script runs.
  */
-export function AlertDialogAction(handle: Handle<ButtonProps>) {
+export function AlertDialogAction(handle: Handle<AlertDialogButtonProps>) {
   // Whether the key that is down was pressed on this button.
   let pressedHere = false
 
   return () => {
     getDialogContext(handle, 'AlertDialogAction')
-    let { mix, ...props } = handle.props
+    let { variant, size, focusableWhenDisabled, mix, ...props } = handle.props
     let action = (
-      <Button
+      <button
         data-slot="alert-dialog-action"
         {...props}
         mix={[
+          button({ variant, size, focusableWhenDisabled }),
           on('keydown', (event) => {
             if (event.key !== 'Enter' && event.key !== ' ') return
             if (!event.repeat) pressedHere = true
@@ -263,20 +267,22 @@ export function AlertDialogAction(handle: Handle<ButtonProps>) {
  * A Button that cancels: it closes the alert dialog with the reason
  * `close-press`, natively too before any script runs. Outline by default.
  */
-export function AlertDialogCancel(handle: Handle<Omit<ButtonProps, 'type' | 'command' | 'commandfor' | 'commandFor'>>) {
+export function AlertDialogCancel(
+  handle: Handle<Omit<AlertDialogButtonProps, 'type' | 'command' | 'commandfor' | 'commandFor'>>,
+) {
   return () => {
     let dialog = getDialogContext(handle, 'AlertDialogCancel')
-    let { variant = 'outline', mix, ...props } = handle.props
+    let { variant = 'outline', size, focusableWhenDisabled, mix, ...props } = handle.props
 
     return (
-      <Button
+      <button
         data-slot="alert-dialog-cancel"
-        variant={variant}
         {...props}
         type="button"
         commandfor={dialog.ids.popup}
         command="close"
         mix={[
+          button({ variant, size, focusableWhenDisabled }),
           mix,
           on('click', (event) => {
             if (event.defaultPrevented) return

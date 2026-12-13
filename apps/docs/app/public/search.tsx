@@ -10,7 +10,7 @@ import { css, navigate, on, ref } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { ChevronRightIcon, SearchIcon } from '../../../../registry/lib/icons.tsx'
-import { Button } from '../../../../registry/ui/button.tsx'
+import { button } from '../../../../registry/ui/button.tsx'
 import {
   Command,
   CommandDialog,
@@ -288,13 +288,12 @@ export function DocsSearch(handle: Handle<DocsSearchProps>) {
 
     return (
       <>
-        <Button
-          variant="outline"
+        <button
           disabled={!running}
           aria-haspopup="dialog"
           aria-keyshortcuts="Control+K Meta+K"
           data-docs-search-trigger=""
-          mix={[triggerStyles, on('click', () => setOpen(true))]}
+          mix={[button({ variant: 'outline' }), triggerStyles, on('click', () => setOpen(true))]}
         >
           <SearchIcon data-icon="inline-start" />
           <span mix={labelStyles}>Search the docs…</span>
@@ -302,7 +301,7 @@ export function DocsSearch(handle: Handle<DocsSearchProps>) {
             <Kbd>{apple ? '⌘' : 'Ctrl'}</Kbd>
             <Kbd>K</Kbd>
           </KbdGroup>
-        </Button>
+        </button>
         <CommandDialog
           open={open}
           onOpenChange={setOpen}

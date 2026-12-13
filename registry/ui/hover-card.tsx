@@ -177,7 +177,7 @@ const triggerMixin = createMixin<HTMLElement, [options: HoverCardTriggerOptions]
 
 /**
  * Makes any element the card's trigger, such as a Button:
- * `<button mix={[buttonVariants(), hoverCardTrigger()]}>`. Use a focusable element.
+ * `<button mix={[button(), hoverCardTrigger()]}>`. Use a focusable element.
  */
 export function hoverCardTrigger(
   options: HoverCardTriggerOptions = {},

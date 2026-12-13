@@ -8,7 +8,7 @@
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { Checkbox } from '#remixcn/ui/checkbox.tsx'
 import {
   Field,
@@ -174,10 +174,12 @@ export const LabelInField = clientEntry(import.meta.url, function LabelInField(h
           </FieldGroup>
         </FieldSet>
         <Field orientation="horizontal">
-          <Button type="submit">Submit</Button>
-          <Button variant="outline" type="button">
+          <button type="submit" mix={button()}>
+            Submit
+          </button>
+          <button type="button" mix={button({ variant: 'outline' })}>
             Cancel
-          </Button>
+          </button>
         </Field>
         <p role="status" mix={styles.status}>
           {kept ? 'Nothing was sent. This example keeps the payment details on the page.' : ''}

@@ -7,7 +7,7 @@ import type { Handle, RemixNode } from 'remix/component'
 
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import {
   SidebarGroup,
   SidebarGroupContent,
@@ -54,10 +54,10 @@ export function NavMain(handle: Handle<{ items: NavMainItem[] }>) {
             <CirclePlusFilledIcon />
             <span>Quick Create</span>
           </SidebarMenuButton>
-          <Button size="icon" variant="outline" mix={styles.inbox}>
+          <button mix={[button({ variant: 'outline', size: 'icon' }), styles.inbox]}>
             <MailIcon />
             <span mix={styles.hidden}>Inbox</span>
-          </Button>
+          </button>
         </div>
         <SidebarMenu aria-label="Pages">
           {handle.props.items.map((item) => (

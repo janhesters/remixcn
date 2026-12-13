@@ -260,7 +260,7 @@ describe('the Markdown files', () => {
       assert.ok(!button.includes('registry directory'))
       let select = await (await get(markdownHref('docs/components/select/'))).text()
       assert.ok(select.includes('\n```bash\nnpx shadcn@latest add @remixcn/select @remixcn/field\n```\n'))
-      assert.ok(button.includes('\n| Prop | Type | Description |\n| --- | --- | --- |\n'))
+      assert.ok(button.includes('\n| Export | Description |\n| --- | --- |\n'))
       assert.ok(button.includes(`(${canonicalUrl('docs/installation/#manual')})`))
       assert.ok(!button.includes('Copy Page') && !button.includes('Next:') && !button.includes('On this page'))
 
@@ -299,7 +299,10 @@ describe('the Markdown files', () => {
         return [...markdown.matchAll(/^(`{3,})(.*)\n([\s\S]*?)\n\1$/gm)].map((match) => `${match[2]}\n${match[3]}`)
       }
       let usage = (await fences('docs/components/button/')).find((fence) => fence.startsWith('tsx title="Usage"\n'))
-      assert.ok(usage?.includes("from '../ui/button.tsx'") || usage?.includes('<Button'), 'the usage is a tsx fence')
+      assert.ok(
+        usage?.includes("from '../ui/button.tsx'") || usage?.includes('mix={button('),
+        'the usage is a tsx fence',
+      )
       assert.ok(
         (await fences('docs/cli/')).some((fence) => fence.startsWith('json title="components.json"\n"registries": {')),
       )

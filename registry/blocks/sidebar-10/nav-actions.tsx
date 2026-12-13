@@ -7,7 +7,7 @@ import type { Handle, RemixNode } from 'remix/component'
 
 import { ArrowDownIcon, CopyIcon, EllipsisIcon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { Popover, PopoverContent, popoverOpenChangeType, popoverTrigger } from '#remixcn/ui/popover.tsx'
 import {
   Sidebar,
@@ -98,13 +98,16 @@ export function NavActions(handle: Handle) {
   return () => (
     <div mix={styles.root}>
       <div mix={styles.edited}>Edit Oct 08</div>
-      <Button variant="ghost" size="icon-sm" aria-label="Favorite">
+      <button aria-label="Favorite" mix={button({ variant: 'ghost', size: 'icon-sm' })}>
         <StarIcon />
-      </Button>
+      </button>
       <Popover defaultOpen>
-        <Button variant="ghost" size="icon-sm" aria-label="Page actions" mix={[styles.open, popoverTrigger()]}>
+        <button
+          aria-label="Page actions"
+          mix={[button({ variant: 'ghost', size: 'icon-sm' }), styles.open, popoverTrigger()]}
+        >
           <EllipsisIcon />
-        </Button>
+        </button>
         <PopoverContent
           align="end"
           aria-label="Page actions"

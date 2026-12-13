@@ -7,7 +7,7 @@ import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { InfoIcon, SearchIcon } from '#remixcn/lib/icons.tsx'
-import { buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -59,7 +59,7 @@ export const DropdownMenuParts = clientEntry(import.meta.url, function DropdownM
   return () => (
     <div mix={stack}>
       <DropdownMenu>
-        <DropdownMenuTrigger mix={buttonVariants({ variant: 'outline' })}>Invoice INV-2041</DropdownMenuTrigger>
+        <DropdownMenuTrigger mix={button({ variant: 'outline' })}>Invoice INV-2041</DropdownMenuTrigger>
         <DropdownMenuContent mix={menuWidth}>
           <DropdownMenuGroup>
             <DropdownMenuLabel>Invoice</DropdownMenuLabel>
@@ -102,7 +102,7 @@ export const DropdownMenuParts = clientEntry(import.meta.url, function DropdownM
 export const OpenDropdownMenu = clientEntry(import.meta.url, function OpenDropdownMenu() {
   return () => (
     <DropdownMenu defaultOpen modal={false}>
-      <DropdownMenuTrigger mix={buttonVariants({ variant: 'outline' })}>Invoice INV-2041</DropdownMenuTrigger>
+      <DropdownMenuTrigger mix={button({ variant: 'outline' })}>Invoice INV-2041</DropdownMenuTrigger>
       <DropdownMenuContent finalFocus={false} mix={menuWidth}>
         <DropdownMenuGroup>
           <DropdownMenuLabel>Invoice</DropdownMenuLabel>

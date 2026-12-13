@@ -6,7 +6,7 @@ import { css, on, ref } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
 import { Field, FieldDescription, FieldGroup, FieldLabel } from '#remixcn/ui/field.tsx'
 import { Input } from '#remixcn/ui/input.tsx'
@@ -152,9 +152,9 @@ export function SignupForm(handle: Handle<SignupFormProps>) {
                   <FieldDescription id="password-description">Must be at least 8 characters long.</FieldDescription>
                 </Field>
                 <Field>
-                  <Button type="submit" disabled={!action && !listening}>
+                  <button type="submit" disabled={!action && !listening} mix={button()}>
                     Create Account
-                  </Button>
+                  </button>
                   <p role="status" mix={styles.status}>
                     {status}
                   </p>

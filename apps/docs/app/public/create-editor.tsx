@@ -50,7 +50,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '../../../../registry/ui/alert-dialog.tsx'
-import { Button } from '../../../../registry/ui/button.tsx'
+import { button } from '../../../../registry/ui/button.tsx'
 import {
   Command,
   CommandDialog,
@@ -1195,18 +1195,18 @@ export const CreateEditor = clientEntry(import.meta.url, function CreateEditor(h
             ))}
           </ul>
           <div mix={styles.footer}>
-            <Button variant="outline" data-create-copy="" title={`--preset ${code}`} mix={on('click', copyPreset)}>
+            <button
+              data-create-copy=""
+              title={`--preset ${code}`}
+              mix={[button({ variant: 'outline' }), on('click', copyPreset)]}
+            >
               <span mix={styles.code}>{copied ? 'Copied' : `--preset ${code}`}</span>
-            </Button>
-            <Button variant="outline" mix={on('click', () => run('open-preset'))}>
+            </button>
+            <button mix={[button({ variant: 'outline' }), on('click', () => run('open-preset'))]}>
               {mobile ? 'Open' : 'Open Preset'}
-            </Button>
-            <Button variant="outline" mix={on('click', () => run('shuffle'))}>
-              Shuffle
-            </Button>
-            <Button variant="outline" mix={on('click', share)}>
-              Share
-            </Button>
+            </button>
+            <button mix={[button({ variant: 'outline' }), on('click', () => run('shuffle'))]}>Shuffle</button>
+            <button mix={[button({ variant: 'outline' }), on('click', share)]}>Share</button>
           </div>
           <p role="status" data-create-status="" data-kind={notice?.kind} mix={styles.status}>
             {notice?.text}
@@ -1243,7 +1243,9 @@ export const CreateEditor = clientEntry(import.meta.url, function CreateEditor(h
               </Field>
               <DialogFooter>
                 <DialogClose>Cancel</DialogClose>
-                <Button type="submit">Open</Button>
+                <button type="submit" mix={button()}>
+                  Open
+                </button>
               </DialogFooter>
             </form>
           </DialogContent>

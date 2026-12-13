@@ -19,7 +19,7 @@ import type { Handle } from 'remix/component'
 
 import { CheckIcon, Icon } from '../../../../registry/lib/icons.tsx'
 import { visuallyHidden } from '../../../../registry/lib/styles.ts'
-import { Button, buttonVariants } from '../../../../registry/ui/button.tsx'
+import { button } from '../../../../registry/ui/button.tsx'
 import {
   ResizableHandle,
   ResizablePanel,
@@ -282,37 +282,33 @@ export const BlockViewer = clientEntry(import.meta.url, function BlockViewer(han
                 target="_blank"
                 title="Open in New Tab"
                 data-docs-block-open=""
-                mix={buttonVariants({ variant: 'ghost', size: 'icon-xs' })}
+                mix={button({ variant: 'ghost', size: 'icon-xs' })}
               >
                 <OpenIcon />
                 <span mix={hidden}>Open {title} in a new tab</span>
               </a>
               <Separator orientation="vertical" role="none" data-docs-block-separator="open" />
-              <Button
-                variant="ghost"
-                size="icon-xs"
+              <button
                 title="Refresh Preview"
                 aria-label={`Reload the ${title} preview`}
                 disabled={!ready}
                 data-docs-block-reload=""
-                mix={reload}
+                mix={[button({ variant: 'ghost', size: 'icon-xs' }), reload]}
               >
                 <ReloadIcon />
-              </Button>
+              </button>
             </div>
             <Separator orientation="vertical" role="none" data-docs-block-separator="tools" />
-            <Button
-              variant="outline"
-              size="sm"
+            <button
               disabled={!ready}
               data-docs-block-copy=""
               data-copied={copied ? '' : undefined}
-              mix={copy}
+              mix={[button({ variant: 'outline', size: 'sm' }), copy]}
             >
               {copied ? <CheckIcon data-icon="inline-start" /> : <TerminalIcon />}
               <span mix={hidden}>Copy </span>
               <span>{shown}</span>
-            </Button>
+            </button>
             <span role="status" mix={hidden}>
               {status}
             </span>

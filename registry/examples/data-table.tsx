@@ -8,7 +8,7 @@ import type { Handle, MixValue, RemixNode } from 'remix/component'
 import { ArrowDownIcon, ChevronDownIcon, CircleAlertIcon, EllipsisIcon, Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
-import { Button, buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { Checkbox } from '#remixcn/ui/checkbox.tsx'
 import {
   DropdownMenu,
@@ -826,7 +826,7 @@ export function DataTable<Row>(handle: Handle<DataTableProps<Row>>) {
                 <DropdownMenuTrigger
                   data-columns-menu=""
                   disabled={!running}
-                  mix={[buttonVariants({ variant: 'outline', size: 'sm' }), styles.columnsTrigger]}
+                  mix={[button({ variant: 'outline', size: 'sm' }), styles.columnsTrigger]}
                 >
                   {labels.columns}
                   <ChevronDownIcon data-icon="inline-end" />
@@ -901,12 +901,11 @@ export function DataTable<Row>(handle: Handle<DataTableProps<Row>>) {
                     mix={align}
                   >
                     {sortable ? (
-                      <Button
-                        variant="ghost"
-                        size="sm"
+                      <button
                         disabled={!running}
                         data-sort={column.id}
                         mix={[
+                          button({ variant: 'ghost', size: 'sm' }),
                           styles.sortButton,
                           on('click', (event) => {
                             let now = latest().state
@@ -922,7 +921,7 @@ export function DataTable<Row>(handle: Handle<DataTableProps<Row>>) {
                         ) : (
                           <ArrowUpDownIcon data-icon="inline-end" />
                         )}
-                      </Button>
+                      </button>
                     ) : column.headerHidden ? (
                       <span mix={styles.hiddenHeader}>{column.header}</span>
                     ) : (
@@ -1188,7 +1187,7 @@ export function PaymentActions(handle: Handle<PaymentActionsProps>) {
         <DropdownMenuTrigger
           aria-label={labels.trigger(payment)}
           disabled={!ready}
-          mix={buttonVariants({ variant: 'ghost', size: 'icon-xs' })}
+          mix={button({ variant: 'ghost', size: 'icon-xs' })}
         >
           <EllipsisIcon />
         </DropdownMenuTrigger>
@@ -1402,11 +1401,10 @@ export const DataTableControlled = clientEntry(
             })}
           />
           <div mix={actionsRow}>
-            <Button
-              variant="outline"
-              size="sm"
+            <button
               disabled={matchingSelected.length === 0}
               mix={[
+                button({ variant: 'outline', size: 'sm' }),
                 ref((element) => (removeButton = element as HTMLButtonElement)),
                 on('click', () => {
                   // Only rows the filter shows go: a hidden selected row never takes an action by surprise.
@@ -1417,12 +1415,11 @@ export const DataTableControlled = clientEntry(
               ]}
             >
               Remove {matchingSelected.length} selected
-            </Button>
-            <Button
-              variant="ghost"
-              size="sm"
+            </button>
+            <button
               disabled={removed.length === 0}
               mix={[
+                button({ variant: 'ghost', size: 'sm' }),
                 ref((element) => (restoreButton = element as HTMLButtonElement)),
                 on('click', () => {
                   rows = [...(handle.props.rows ?? payments)]
@@ -1433,7 +1430,7 @@ export const DataTableControlled = clientEntry(
               ]}
             >
               Restore rows
-            </Button>
+            </button>
           </div>
           <p data-slot="data-table-state" mix={statusLine}>
             Sort: {state.sort ? `${state.sort.column}, ${state.sort.direction}` : 'none'} · Page {model.page + 1} of{' '}

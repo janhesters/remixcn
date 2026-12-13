@@ -8,7 +8,7 @@ import { css } from 'remix/component'
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../../../../registry/ui/accordion.tsx'
 import { Badge } from '../../../../registry/ui/badge.tsx'
-import { Button, buttonVariants } from '../../../../registry/ui/button.tsx'
+import { button } from '../../../../registry/ui/button.tsx'
 import {
   Card,
   CardAction,
@@ -170,9 +170,7 @@ export function SavingsTargets() {
           <CardTitle level={2}>Savings Targets</CardTitle>
           <CardDescription>Active milestones for 2024</CardDescription>
           <CardAction>
-            <Button variant="outline" size="sm">
-              New Goal
-            </Button>
+            <button mix={button({ variant: 'outline', size: 'sm' })}>New Goal</button>
           </CardAction>
         </CardHeader>
         <CardContent>
@@ -227,7 +225,7 @@ export function SavingsTargets() {
           </FieldGroup>
         </CardContent>
         <CardFooter mix={[s.footerStack, s.gap3]}>
-          <Button mix={s.full}>Review Order</Button>
+          <button mix={[button(), s.full]}>Review Order</button>
           <CardDescription mix={s.centered}>
             Trades are typically executed within minutes during market hours.
           </CardDescription>
@@ -255,9 +253,7 @@ export function RecentTransactions() {
         </CardTitle>
         <CardDescription>Your latest account activity.</CardDescription>
         <CardAction>
-          <Button variant="outline" size="sm">
-            View All
-          </Button>
+          <button mix={button({ variant: 'outline', size: 'sm' })}>View All</button>
         </CardAction>
       </CardHeader>
       <CardContent>
@@ -286,7 +282,7 @@ export function RecentTransactions() {
                     <DropdownMenu>
                       <DropdownMenuTrigger
                         aria-label={`Actions for ${row.name}`}
-                        mix={buttonVariants({ variant: 'ghost', size: 'icon-sm' })}
+                        mix={button({ variant: 'ghost', size: 'icon-sm' })}
                       >
                         <EllipsisIcon />
                       </DropdownMenuTrigger>
@@ -454,12 +450,8 @@ export function Faq() {
         </Tabs>
       </CardContent>
       <CardFooter>
-        <Button variant="outline" mix={s.full}>
-          Contact Support
-        </Button>
-        <Button variant="link" mix={s.full}>
-          Learn More
-        </Button>
+        <button mix={[button({ variant: 'outline' }), s.full]}>Contact Support</button>
+        <button mix={[button({ variant: 'link' }), s.full]}>Learn More</button>
       </CardFooter>
     </Card>
   )

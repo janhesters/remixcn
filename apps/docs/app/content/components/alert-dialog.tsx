@@ -18,7 +18,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '#remixcn/ui/alert-dialog.tsx'
-import { buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 
 export const DeleteInvoice = clientEntry(import.meta.url, function DeleteInvoice(handle: Handle) {
   let open = false
@@ -26,7 +26,7 @@ export const DeleteInvoice = clientEntry(import.meta.url, function DeleteInvoice
 
   return () => (
     <AlertDialog open={open} onOpenChange={setOpen}>
-      <AlertDialogTrigger mix={buttonVariants({ variant: 'destructive' })}>Delete invoice</AlertDialogTrigger>
+      <AlertDialogTrigger mix={button({ variant: 'destructive' })}>Delete invoice</AlertDialogTrigger>
       <AlertDialogContent size="sm">
         <AlertDialogHeader>
           <AlertDialogTitle>Delete INV-0042?</AlertDialogTitle>

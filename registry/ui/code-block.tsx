@@ -8,8 +8,8 @@ import type { Handle, Props, RemixNode } from 'remix/component'
 import { CheckIcon, CircleAlertIcon, CopyIcon } from '#remixcn/lib/icons.tsx'
 import { focusRing, mergeStyles, scrollFade, transition, visuallyHidden } from '#remixcn/lib/styles.ts'
 import type { Styles } from '#remixcn/lib/styles.ts'
-import { Button } from '#remixcn/ui/button.tsx'
-import type { ButtonProps } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
+import type { ButtonOptions } from '#remixcn/ui/button.tsx'
 
 export const codeBlockVariantNames = ['default', 'destructive'] as const
 export const codeBlockSizes = ['default', 'sm'] as const
@@ -57,10 +57,8 @@ export interface CodeBlockLineProps extends Omit<Props<'span'>, 'innerHTML'> {
   tokens?: CodeBlockToken[]
 }
 
-export interface CodeBlockCopyButtonProps extends Omit<
-  ButtonProps,
-  'type' | 'value' | 'children' | 'focusableWhenDisabled'
-> {
+export interface CodeBlockCopyButtonProps
+  extends Omit<Props<'button'>, 'type' | 'value' | 'children'>, Omit<ButtonOptions, 'focusableWhenDisabled'> {
   /** The exact text to copy, with its line endings and blank lines. */
   value: string
   /** The button's name and the status after a copy. Defaults to "Copied". */
@@ -626,20 +624,18 @@ export function CodeBlockCopyButton(handle: Handle<CodeBlockCopyButtonProps>) {
 
     return (
       <>
-        <Button
+        <button
           data-slot="code-block-copy-button"
           data-copied={state === 'copied' ? '' : undefined}
           data-copy-failed={state === 'failed' ? '' : undefined}
           {...props}
-          variant={variant}
-          size={size}
           type="button"
           disabled={disabled || !running}
           aria-label={status || label}
-          mix={[copyRule, mix, copy]}
+          mix={[button({ variant, size }), copyRule, mix, copy]}
         >
           {state === 'copied' ? <CheckIcon /> : state === 'failed' ? <CircleAlertIcon /> : <CopyIcon />}
-        </Button>
+        </button>
         <span role="status" data-slot="code-block-copy-status" mix={statusRule}>
           {status}
         </span>

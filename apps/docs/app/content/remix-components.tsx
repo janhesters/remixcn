@@ -71,11 +71,11 @@ export const page: DocsPage = {
         <Snippet
           title="TSX"
           code={`import { css, on } from 'remix/component'
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 
-<Button
-  variant="outline"
+<button
   mix={[
+    button({ variant: 'outline' }),
     css({ width: '100%' }),
     on('click', () => {
       saved = true
@@ -84,13 +84,13 @@ import { Button } from '#remixcn/ui/button.tsx'
   ]}
 >
   Save draft
-</Button>`}
+</button>`}
           label="mixins on a button"
         />
         <P>
-          A part with a native look also exports its styles as mixins, such as <Code>buttonVariants()</Code>, so a link
-          keeps its role and navigation while it looks like a button:{' '}
-          <Code>{'<a href="/invoices" mix={buttonVariants()}>'}</Code>. This is where shadcn uses <Code>asChild</Code>.
+          An entry with a native look gives it as a mixin, such as <Code>button()</Code>, so you render the element: a
+          link keeps its role and navigation while it looks like a button,{' '}
+          <Code>{'<a href="/invoices" mix={button()}>'}</Code>. This is where shadcn uses <Code>asChild</Code>.
         </P>
         <P>
           The behavior widgets share, such as dismissal, focus and keyboard navigation, comes as{' '}

@@ -7,7 +7,7 @@ import type { Handle } from 'remix/component'
 
 import { CircleAlertIcon, CircleCheckIcon, Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { collapsibleChangeType } from '#remixcn/ui/collapsible.tsx'
 import { Spinner } from '#remixcn/ui/spinner.tsx'
 import {
@@ -396,9 +396,9 @@ export const TaskDemo = clientEntry(
             announce
           />,
         ]}
-        <Button variant="outline" size="sm" mix={on('click', () => (running ? stop() : start()))}>
+        <button mix={[button({ variant: 'outline', size: 'sm' }), on('click', () => (running ? stop() : start()))]}>
           {running ? 'Stop' : 'Run again'}
-        </Button>
+        </button>
       </div>
     )
   },

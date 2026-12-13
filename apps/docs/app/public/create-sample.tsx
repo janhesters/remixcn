@@ -13,7 +13,7 @@ import { defaultPreset, fontOptions, parsePresetCode } from '../../../../package
 import type { PresetConfig } from '../../../../packages/cli/src/preset.ts'
 import { resolvePreset } from '../../../../packages/cli/src/preset-theme.ts'
 import { Badge } from '../../../../registry/ui/badge.tsx'
-import { Button, buttonVariants } from '../../../../registry/ui/button.tsx'
+import { button } from '../../../../registry/ui/button.tsx'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '../../../../registry/ui/card.tsx'
 import {
   DropdownMenu,
@@ -139,16 +139,16 @@ export const CreateSample = clientEntry(import.meta.url, function CreateSample(h
               <FieldDescription>The preset applies to every component you add.</FieldDescription>
             </Field>
             <div mix={styles.row}>
-              <Button>
+              <button mix={button()}>
                 <PlusIcon data-icon="inline-start" />
                 Create project
-              </Button>
-              <Button variant="secondary">
+              </button>
+              <button mix={button({ variant: 'secondary' })}>
                 <SearchIcon data-icon="inline-start" />
                 Preview
-              </Button>
+              </button>
               <DropdownMenu>
-                <DropdownMenuTrigger mix={buttonVariants({ variant: 'outline' })}>
+                <DropdownMenuTrigger mix={button({ variant: 'outline' })}>
                   <SettingsIcon data-icon="inline-start" />
                   Options
                   <ChevronDownIcon data-icon="inline-end" />
@@ -205,8 +205,8 @@ export const CreateSample = clientEntry(import.meta.url, function CreateSample(h
             </dl>
           </CardContent>
           <CardFooter mix={styles.row}>
-            <Button variant="ghost">Cancel</Button>
-            <a href={handle.props.docs} target="_top" mix={buttonVariants({ variant: 'link' })}>
+            <button mix={button({ variant: 'ghost' })}>Cancel</button>
+            <a href={handle.props.docs} target="_top" mix={button({ variant: 'link' })}>
               Read the docs
             </a>
           </CardFooter>

@@ -7,7 +7,7 @@ import type { Handle, MixValue, RemixNode } from 'remix/component'
 
 import { CheckIcon, XIcon } from '#remixcn/lib/icons.tsx'
 import { Bubble, BubbleContent } from '#remixcn/ui/bubble.tsx'
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from '#remixcn/ui/item.tsx'
 import { Message, MessageContent } from '#remixcn/ui/message.tsx'
 import { Trace } from '#remixcn/ui/trace.tsx'
@@ -146,14 +146,17 @@ export function Confirmation(handle: Handle<ConfirmationProps>) {
           })}
         >
           {state === 'pending' ? (
-            <Button variant="outline" size="sm" disabled={disabled || !running} mix={on('click', () => decide(false))}>
+            <button
+              disabled={disabled || !running}
+              mix={[button({ variant: 'outline', size: 'sm' }), on('click', () => decide(false))]}
+            >
               {words.deny}
-            </Button>
+            </button>
           ) : null}
           {state === 'pending' ? (
-            <Button size="sm" disabled={disabled || !running} mix={on('click', () => decide(true))}>
+            <button disabled={disabled || !running} mix={[button({ size: 'sm' }), on('click', () => decide(true))]}>
               {words.approve}
-            </Button>
+            </button>
           ) : null}
           <span
             role="status"
@@ -311,15 +314,16 @@ export const ConfirmationDemo = clientEntry(import.meta.url, function Confirmati
           </MessageContent>
         </Message>
       )}
-      <Button
-        variant="outline"
-        size="sm"
+      <button
         disabled={phase === 'asking' || phase === 'running'}
-        focusableWhenDisabled
-        mix={[sendStyles, on('click', () => (phase === 'idle' ? send() : reset()))]}
+        mix={[
+          button({ variant: 'outline', size: 'sm', focusableWhenDisabled: true }),
+          sendStyles,
+          on('click', () => (phase === 'idle' ? send() : reset())),
+        ]}
       >
         {phase === 'idle' ? 'Send message' : 'Reset'}
-      </Button>
+      </button>
     </div>
   )
 })

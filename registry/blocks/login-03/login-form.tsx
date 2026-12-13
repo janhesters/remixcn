@@ -6,7 +6,7 @@ import { css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
 import { Field, FieldDescription, FieldGroup, FieldLabel, FieldSeparator } from '#remixcn/ui/field.tsx'
 import { Input } from '#remixcn/ui/input.tsx'
@@ -107,14 +107,14 @@ export function LoginForm(handle: Handle<LoginFormProps>) {
             >
               <FieldGroup>
                 <Field>
-                  <Button variant="outline" type="button" mix={provider('Apple')}>
+                  <button type="button" mix={[button({ variant: 'outline' }), provider('Apple')]}>
                     <AppleIcon data-icon="inline-start" />
                     Login with Apple
-                  </Button>
-                  <Button variant="outline" type="button" mix={provider('Google')}>
+                  </button>
+                  <button type="button" mix={[button({ variant: 'outline' }), provider('Google')]}>
                     <GoogleIcon data-icon="inline-start" />
                     Login with Google
-                  </Button>
+                  </button>
                 </Field>
                 <FieldSeparator>Or continue with</FieldSeparator>
                 <Field>
@@ -138,9 +138,9 @@ export function LoginForm(handle: Handle<LoginFormProps>) {
                   <Input id="password" name="password" type="password" autocomplete="current-password" required />
                 </Field>
                 <Field>
-                  <Button type="submit" disabled={!action && !listening}>
+                  <button type="submit" disabled={!action && !listening} mix={button()}>
                     Login
-                  </Button>
+                  </button>
                   <p role="status" mix={styles.status}>
                     {status}
                   </p>

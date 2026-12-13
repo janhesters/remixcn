@@ -8,7 +8,7 @@ import type { Handle } from 'remix/component'
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { Badge } from '#remixcn/ui/badge.tsx'
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
 import { Input } from '#remixcn/ui/input.tsx'
 import { Label } from '#remixcn/ui/label.tsx'
@@ -94,7 +94,7 @@ function LoginCard(
           <CardTitle>{text.title}</CardTitle>
           <CardDescription>{text.description}</CardDescription>
           <CardAction>
-            <Button variant="link">{text.signUp}</Button>
+            <button mix={button({ variant: 'link' })}>{text.signUp}</button>
           </CardAction>
         </CardHeader>
         <CardContent>
@@ -117,12 +117,10 @@ function LoginCard(
           </form>
         </CardContent>
         <CardFooter mix={stackedFooterStyles}>
-          <Button type="submit" form={form} mix={fullWidth}>
+          <button type="submit" form={form} mix={[button(), fullWidth]}>
             {text.login}
-          </Button>
-          <Button variant="outline" mix={fullWidth}>
-            {text.loginWithGoogle}
-          </Button>
+          </button>
+          <button mix={[button({ variant: 'outline' }), fullWidth]}>{text.loginWithGoogle}</button>
         </CardFooter>
       </Card>
     )
@@ -190,12 +188,8 @@ export function CardSmall() {
         </ul>
       </CardContent>
       <CardFooter mix={stackedFooterStyles}>
-        <Button size="sm" mix={fullWidth}>
-          Set up scheduled reports
-        </Button>
-        <Button variant="outline" size="sm" mix={fullWidth}>
-          See what's new
-        </Button>
+        <button mix={[button({ size: 'sm' }), fullWidth]}>Set up scheduled reports</button>
+        <button mix={[button({ variant: 'outline', size: 'sm' }), fullWidth]}>See what's new</button>
       </CardFooter>
     </Card>
   )
@@ -295,8 +289,8 @@ export function CardEdgeToEdge(handle: Handle) {
         </div>
       </CardContent>
       <CardFooter mix={endFooterStyles}>
-        <Button variant="outline">Decline</Button>
-        <Button>Accept</Button>
+        <button mix={button({ variant: 'outline' })}>Decline</button>
+        <button mix={button()}>Accept</button>
       </CardFooter>
     </Card>
   )
@@ -347,7 +341,7 @@ export function CardImage() {
         <CardDescription>A practical talk on component APIs, accessibility, and shipping faster.</CardDescription>
       </CardHeader>
       <CardFooter>
-        <Button mix={fullWidth}>View Event</Button>
+        <button mix={[button(), fullWidth]}>View Event</button>
       </CardFooter>
     </Card>
   )
@@ -386,9 +380,7 @@ export function CardWithForm(handle: Handle<{ action: string }>) {
           </CardTitle>
           <CardDescription>Acme Labs gets an email with a link to pay INV-0042.</CardDescription>
           <CardAction>
-            <Button variant="link" size="sm">
-              Preview
-            </Button>
+            <button mix={button({ variant: 'link', size: 'sm' })}>Preview</button>
           </CardAction>
         </CardHeader>
         <CardContent>
@@ -407,9 +399,9 @@ export function CardWithForm(handle: Handle<{ action: string }>) {
           </form>
         </CardContent>
         <CardFooter>
-          <Button type="submit" form={`${handle.id}-form`} name="intent" value="remind" mix={fullWidth}>
+          <button type="submit" form={`${handle.id}-form`} name="intent" value="remind" mix={[button(), fullWidth]}>
             Send reminder
-          </Button>
+          </button>
         </CardFooter>
       </Card>
     )
@@ -464,9 +456,7 @@ export function CardWithImage() {
         <CardDescription>January to June</CardDescription>
       </CardHeader>
       <CardFooter>
-        <Button variant="outline" size="sm">
-          Download
-        </Button>
+        <button mix={button({ variant: 'outline', size: 'sm' })}>Download</button>
       </CardFooter>
     </Card>
   )

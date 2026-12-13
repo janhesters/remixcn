@@ -9,7 +9,7 @@ import type { Handle } from 'remix/component'
 
 import { Alert, AlertDescription, AlertTitle } from '../../../../registry/ui/alert.tsx'
 import { Badge } from '../../../../registry/ui/badge.tsx'
-import { Button } from '../../../../registry/ui/button.tsx'
+import { button } from '../../../../registry/ui/button.tsx'
 import {
   Card,
   CardAction,
@@ -148,12 +148,23 @@ export const Invoice = clientEntry(import.meta.url, function Invoice(handle: Han
         <Status message={message} />
       </CardContent>
       <CardFooter>
-        <Button variant="outline" size="sm" mix={say('The PDF downloads in an app. This preview downloads nothing.')}>
+        <button
+          mix={[
+            button({ variant: 'outline', size: 'sm' }),
+            say('The PDF downloads in an app. This preview downloads nothing.'),
+          ]}
+        >
           Download PDF
-        </Button>
-        <Button size="sm" mix={[styles.pushEnd, say('Payment happens in an app. This preview charges nothing.')]}>
+        </button>
+        <button
+          mix={[
+            button({ size: 'sm' }),
+            styles.pushEnd,
+            say('Payment happens in an app. This preview charges nothing.'),
+          ]}
+        >
           Pay Now
-        </Button>
+        </button>
       </CardFooter>
     </Card>
   )
@@ -272,12 +283,12 @@ export const ShippingAddress = clientEntry(import.meta.url, function ShippingAdd
           <Status message={message} />
         </CardContent>
         <CardFooter>
-          <Button variant="outline" size="sm" mix={on<HTMLElement>('click', () => form?.reset())}>
+          <button mix={[button({ variant: 'outline', size: 'sm' }), on<HTMLElement>('click', () => form?.reset())]}>
             Cancel
-          </Button>
-          <Button type="submit" form={`${id}-form`} size="sm" mix={styles.pushEnd}>
+          </button>
+          <button type="submit" form={`${id}-form`} mix={[button({ size: 'sm' }), styles.pushEnd]}>
             Save Address
-          </Button>
+          </button>
         </CardFooter>
       </Card>
     )
@@ -412,12 +423,14 @@ export const ReportBug = clientEntry(import.meta.url, function ReportBug(handle:
         </CardContent>
         <CardFooter>
           <Field orientation="horizontal" mix={styles.bugActions}>
-            <Button variant="outline" mix={[styles.seraGrow, on<HTMLElement>('click', () => picker?.click())]}>
+            <button
+              mix={[button({ variant: 'outline' }), styles.seraGrow, on<HTMLElement>('click', () => picker?.click())]}
+            >
               Attach File
-            </Button>
-            <Button type="submit" form={`${id}-form`} mix={styles.seraGrow}>
+            </button>
+            <button type="submit" form={`${id}-form`} mix={[button(), styles.seraGrow]}>
               Submit Bug
-            </Button>
+            </button>
           </Field>
         </CardFooter>
       </Card>
@@ -483,9 +496,9 @@ export const FeedbackForm = clientEntry(import.meta.url, function FeedbackForm(h
           <Status message={message} />
         </CardContent>
         <CardFooter>
-          <Button type="submit" form={`${id}-form`} mix={styles.seraFull}>
+          <button type="submit" form={`${id}-form`} mix={[button(), styles.seraFull]}>
             Submit
-          </Button>
+          </button>
         </CardFooter>
       </Card>
     )
@@ -535,8 +548,9 @@ export const BookAppointment = clientEntry(import.meta.url, function BookAppoint
           <Status message={message} />
         </CardContent>
         <CardFooter>
-          <Button
+          <button
             mix={[
+              button(),
               styles.full,
               on<HTMLElement>('click', () => {
                 let slot = times[Number(picked[0]?.replace('slot-', ''))]
@@ -548,7 +562,7 @@ export const BookAppointment = clientEntry(import.meta.url, function BookAppoint
             ]}
           >
             Book Appointment
-          </Button>
+          </button>
         </CardFooter>
       </Card>
     )
@@ -623,9 +637,9 @@ export const GithubProfile = clientEntry(import.meta.url, function GithubProfile
           <Status message={message} />
         </CardContent>
         <CardFooter>
-          <Button type="submit" form={`${id}-form`} mix={styles.seraFull}>
+          <button type="submit" form={`${id}-form`} mix={[button(), styles.seraFull]}>
             Save Profile
-          </Button>
+          </button>
         </CardFooter>
       </Card>
     )
@@ -678,9 +692,9 @@ export const ContributionsActivity = clientEntry(import.meta.url, function Contr
           <Status message={message} />
         </CardContent>
         <CardFooter>
-          <Button type="submit" form={`${id}-form`} mix={styles.seraFull}>
+          <button type="submit" form={`${id}-form`} mix={[button(), styles.seraFull]}>
             Save Changes
-          </Button>
+          </button>
         </CardFooter>
       </Card>
     )

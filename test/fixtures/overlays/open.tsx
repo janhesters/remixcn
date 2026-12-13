@@ -8,7 +8,7 @@
 import { clientEntry, css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '#remixcn/ui/hover-card.tsx'
 import {
   Popover,
@@ -48,7 +48,7 @@ export const OpenPopover = clientEntry(import.meta.url, function OpenPopover(han
 
     return (
       <Popover defaultOpen>
-        <PopoverTrigger mix={buttonVariants({ variant: 'outline' })}>Reminder schedule</PopoverTrigger>
+        <PopoverTrigger mix={button({ variant: 'outline' })}>Reminder schedule</PopoverTrigger>
         <PopoverContent align="start" initialFocus={false} finalFocus={false}>
           <PopoverHeader>
             <PopoverTitle>Reminder schedule</PopoverTitle>
@@ -59,7 +59,7 @@ export const OpenPopover = clientEntry(import.meta.url, function OpenPopover(han
             <input id={days} type="number" min={1} defaultValue="3" mix={inputStyles} />
           </div>
           <div mix={actionsStyles}>
-            <PopoverClose mix={buttonVariants({ size: 'sm' })}>Save</PopoverClose>
+            <PopoverClose mix={button({ size: 'sm' })}>Save</PopoverClose>
           </div>
         </PopoverContent>
       </Popover>
@@ -72,7 +72,7 @@ export const OpenPopover = clientEntry(import.meta.url, function OpenPopover(han
 export const OpenHoverCard = clientEntry(import.meta.url, function OpenHoverCard(handle: Handle<{ card: string }>) {
   return () => (
     <HoverCard defaultOpen>
-      <HoverCardTrigger href="#acme-labs" mix={buttonVariants({ variant: 'link' })}>
+      <HoverCardTrigger href="#acme-labs" mix={button({ variant: 'link' })}>
         Acme Labs
       </HoverCardTrigger>
       <HoverCardContent align="start" data-card={handle.props.card}>
@@ -91,7 +91,7 @@ export const OpenHoverCard = clientEntry(import.meta.url, function OpenHoverCard
 export const LinkHoverCard = clientEntry(import.meta.url, function LinkHoverCard(handle: Handle<{ card: string }>) {
   return () => (
     <HoverCard>
-      <HoverCardTrigger href="#acme-labs" delay={100} closeDelay={200} mix={buttonVariants({ variant: 'link' })}>
+      <HoverCardTrigger href="#acme-labs" delay={100} closeDelay={200} mix={button({ variant: 'link' })}>
         @acme-labs
       </HoverCardTrigger>
       <HoverCardContent data-card={handle.props.card}>
@@ -114,7 +114,7 @@ export const OpenTooltip = clientEntry(import.meta.url, function OpenTooltip() {
   return () => (
     <TooltipProvider>
       <Tooltip defaultOpen>
-        <TooltipTrigger mix={buttonVariants({ variant: 'outline' })}>Archive</TooltipTrigger>
+        <TooltipTrigger mix={button({ variant: 'outline' })}>Archive</TooltipTrigger>
         <TooltipContent>Moves the invoice to the archive</TooltipContent>
       </Tooltip>
     </TooltipProvider>

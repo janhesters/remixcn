@@ -8,7 +8,7 @@ import type { Handle } from 'remix/component'
 import { CheckIcon, ChevronDownIcon, Icon, InfoIcon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { Bubble, BubbleContent, BubbleGroup, BubbleReactions, bubbleContentVariants } from '#remixcn/ui/bubble.tsx'
-import { Button, buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import {
   Popover,
   PopoverContent,
@@ -264,13 +264,14 @@ export const BubbleWithReactions = clientEntry(import.meta.url, function BubbleW
       <Bubble variant="destructive">
         <BubbleContent>Are you sure I can run this command?</BubbleContent>
         <BubbleReactions>
-          <Button
-            variant="ghost"
-            size="xs"
-            mix={on('click', () => void toast.success('You clicked yes, running command...'))}
+          <button
+            mix={[
+              button({ variant: 'ghost', size: 'xs' }),
+              on('click', () => void toast.success('You clicked yes, running command...')),
+            ]}
           >
             Yes, run it
-          </Button>
+          </button>
         </BubbleReactions>
       </Bubble>
     </div>
@@ -304,11 +305,11 @@ export const BubbleShowMore = clientEntry(import.meta.url, function BubbleShowMo
         <Bubble variant="muted" align="end">
           <BubbleContent mix={preLineStyles}>
             <div id={content}>{expanded ? longReply : `${longReply.slice(0, previewLength)}...`}</div>
-            <Button
-              variant="link"
+            <button
               aria-expanded={expanded ? 'true' : 'false'}
               aria-controls={content}
               mix={[
+                button({ variant: 'link' }),
                 moreStyles,
                 on('click', () => {
                   expanded = !expanded
@@ -318,7 +319,7 @@ export const BubbleShowMore = clientEntry(import.meta.url, function BubbleShowMo
             >
               {expanded ? 'Show less' : 'Show more'}
               <ChevronDownIcon data-icon="inline-end" />
-            </Button>
+            </button>
           </BubbleContent>
         </Bubble>
       </div>
@@ -343,7 +344,7 @@ export const BubbleTooltip = clientEntry(import.meta.url, function BubbleTooltip
             <button
               type="button"
               aria-label="Read"
-              mix={[buttonVariants({ variant: 'ghost', size: 'icon-xs' }), tooltipTrigger()]}
+              mix={[button({ variant: 'ghost', size: 'icon-xs' }), tooltipTrigger()]}
             >
               <CheckIcon />
             </button>
@@ -368,7 +369,7 @@ export const BubblePopover = clientEntry(import.meta.url, function BubblePopover
           <Popover>
             <PopoverTrigger
               aria-label="Show error details"
-              mix={[buttonVariants({ variant: 'ghost', size: 'icon-xs' }), errorTriggerStyles]}
+              mix={[button({ variant: 'ghost', size: 'icon-xs' }), errorTriggerStyles]}
             >
               <InfoIcon />
             </PopoverTrigger>
@@ -417,19 +418,20 @@ export const BubbleReactionButtons = clientEntry(import.meta.url, function Bubbl
       <Bubble variant="secondary">
         <BubbleContent>Shall I merge the fix now?</BubbleContent>
         <BubbleReactions>
-          <Button
-            variant="ghost"
-            size="xs"
+          <button
             aria-label={liked ? 'Thumbs up, 2 people including you' : 'Thumbs up, 1 person'}
             aria-pressed={liked ? 'true' : 'false'}
-            mix={on('click', () => {
-              liked = !liked
-              void handle.update()
-            })}
+            mix={[
+              button({ variant: 'ghost', size: 'xs' }),
+              on('click', () => {
+                liked = !liked
+                void handle.update()
+              }),
+            ]}
           >
             <ThumbsUpIcon data-icon="inline-start" />
             {liked ? '2' : '1'}
-          </Button>
+          </button>
         </BubbleReactions>
       </Bubble>
     </div>

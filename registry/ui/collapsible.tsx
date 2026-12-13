@@ -112,7 +112,7 @@ export function Collapsible(handle: Handle<CollapsibleProps, CollapsibleContext>
 /**
  * The native button that opens and closes the panel. It is always
  * type="button", so it never submits a form. Give it a button's look with
- * `mix={buttonVariants(...)}` from button.tsx.
+ * `mix={button(...)}` from button.tsx.
  */
 export function CollapsibleTrigger(handle: Handle<CollapsibleTriggerProps>) {
   return () => {

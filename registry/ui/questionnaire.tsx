@@ -7,7 +7,7 @@ import type { Handle, Props, RemixNode } from 'remix/component'
 
 import { CheckIcon, CircleAlertIcon } from '#remixcn/lib/icons.tsx'
 import { focusRing, keptRadius, mergeStyles, transition } from '#remixcn/lib/styles.ts'
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import type { ButtonSize, ButtonVariant } from '#remixcn/ui/button.tsx'
 import { Input } from '#remixcn/ui/input.tsx'
 import type { InputProps } from '#remixcn/ui/input.tsx'
@@ -2009,9 +2009,7 @@ function NavigationAction(kind: ActionKind, label: string, defaultVariant: Butto
       let shortcut = (kind === 'next' || kind === 'submit') && visible && !disabled && running ? 'Enter' : undefined
 
       return (
-        <Button
-          variant={variant}
-          size={size}
+        <button
           data-slot={`questionnaire-${kind}`}
           data-kind={kind}
           data-visible={visible ? '' : undefined}
@@ -2027,6 +2025,7 @@ function NavigationAction(kind: ActionKind, label: string, defaultVariant: Butto
           hidden={running && !visible ? true : undefined}
           inert={running && !visible ? true : undefined}
           mix={[
+            button({ variant, size }),
             actionRule,
             mix,
             on('click', (event) => {
@@ -2043,7 +2042,7 @@ function NavigationAction(kind: ActionKind, label: string, defaultVariant: Butto
         >
           {ownPending ? <Spinner decorative data-icon="inline-start" /> : null}
           {ownPending && pendingLabel !== undefined ? pendingLabel : (children ?? label)}
-        </Button>
+        </button>
       )
     }
   }

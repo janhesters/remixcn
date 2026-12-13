@@ -12,7 +12,7 @@ import {
   AccordionTrigger,
   accordionChangeType,
 } from '#remixcn/ui/accordion.tsx'
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -289,7 +289,7 @@ export const AccordionRichContent = clientEntry(import.meta.url, function Accord
           <p>
             <a href="#plans">Yearly billing</a> saves two months. Every plan starts with a 14-day trial.
           </p>
-          <Button size="sm">Compare plans</Button>
+          <button mix={button({ size: 'sm' })}>Compare plans</button>
         </>
       ),
     },

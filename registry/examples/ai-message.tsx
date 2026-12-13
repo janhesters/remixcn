@@ -3,14 +3,14 @@
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { clientEntry, css, on, ref } from 'remix/component'
-import type { Handle, MixValue, RemixNode } from 'remix/component'
+import type { Handle, MixValue, Props, RemixNode } from 'remix/component'
 
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { Bubble, BubbleContent } from '#remixcn/ui/bubble.tsx'
-import { Button } from '#remixcn/ui/button.tsx'
-import type { ButtonProps } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
+import type { ButtonOptions } from '#remixcn/ui/button.tsx'
 import {
   CodeBlock,
   CodeBlockActions,
@@ -246,7 +246,7 @@ export function ThumbsDownIcon(handle: Handle<IconProps>) {
   )
 }
 
-export interface AiMessageActionProps extends Omit<ButtonProps, 'aria-label'> {
+export interface AiMessageActionProps extends Omit<Props<'button'>, 'aria-label'>, ButtonOptions {
   /** The action's name. The button reads it, and the tooltip shows it. */
   label: string
 }
@@ -254,24 +254,27 @@ export interface AiMessageActionProps extends Omit<ButtonProps, 'aria-label'> {
 const pressedStyles = css({ '&[aria-pressed="true"] svg': { fill: 'currentColor' } })
 
 /**
- * An action under a message: a ghost icon Button named by its label, with
+ * An action under a message: a ghost icon button named by its label, with
  * a tooltip that shows the label on hover and keyboard focus.
  */
 export function AiMessageAction(handle: Handle<AiMessageActionProps>) {
   return () => {
-    let { label, variant = 'ghost', size = 'icon-sm', mix, children, ...props } = handle.props
+    let { label, variant = 'ghost', size = 'icon-sm', focusableWhenDisabled, mix, children, ...props } = handle.props
 
     return (
       <Tooltip>
-        <Button
+        <button
           {...props}
-          variant={variant}
-          size={size}
           aria-label={label}
-          mix={[pressedStyles, mix, tooltipTrigger({ describe: false })]}
+          mix={[
+            button({ variant, size, focusableWhenDisabled }),
+            pressedStyles,
+            mix,
+            tooltipTrigger({ describe: false }),
+          ]}
         >
           {children}
-        </Button>
+        </button>
         <TooltipContent>{label}</TooltipContent>
       </Tooltip>
     )

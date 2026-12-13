@@ -7,7 +7,7 @@ import type { Handle } from 'remix/component'
 
 import { InfoIcon } from '#remixcn/lib/icons.tsx'
 import { Badge } from '#remixcn/ui/badge.tsx'
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { ButtonGroup } from '#remixcn/ui/button-group.tsx'
 import { Field, FieldDescription, FieldGroup, FieldLabel } from '#remixcn/ui/field.tsx'
 import { Input } from '#remixcn/ui/input.tsx'
@@ -95,10 +95,12 @@ export function InputFieldGroup(handle: Handle<{ action: string }>) {
           <FieldDescription id="fieldgroup-email-hint">We'll send updates to this address.</FieldDescription>
         </Field>
         <Field orientation="horizontal">
-          <Button type="reset" variant="outline">
+          <button type="reset" mix={button({ variant: 'outline' })}>
             Reset
-          </Button>
-          <Button type="submit">Submit</Button>
+          </button>
+          <button type="submit" mix={button()}>
+            Submit
+          </button>
         </Field>
       </FieldGroup>
     </form>
@@ -156,7 +158,7 @@ export function InputInline() {
   return () => (
     <Field orientation="horizontal">
       <Input type="search" name="q" aria-label="Search" placeholder="Search..." />
-      <Button>Search</Button>
+      <button mix={button()}>Search</button>
     </Field>
   )
 }
@@ -239,7 +241,7 @@ export function InputButtonGroup() {
       <FieldLabel for="input-button-group">Search</FieldLabel>
       <ButtonGroup mix={fullGroupStyles}>
         <Input id="input-button-group" name="q" placeholder="Type to search..." mix={groupInputStyles} />
-        <Button variant="outline">Search</Button>
+        <button mix={button({ variant: 'outline' })}>Search</button>
       </ButtonGroup>
     </Field>
   )
@@ -300,10 +302,12 @@ export const InputForm = clientEntry(import.meta.url, function InputForm(handle:
           <Input id="form-address" name="address" type="text" placeholder="123 Main St" autocomplete="street-address" />
         </Field>
         <Field orientation="horizontal">
-          <Button type="reset" variant="outline">
+          <button type="reset" mix={button({ variant: 'outline' })}>
             Cancel
-          </Button>
-          <Button type="submit">Submit</Button>
+          </button>
+          <button type="submit" mix={button()}>
+            Submit
+          </button>
         </Field>
       </FieldGroup>
     </form>
@@ -424,7 +428,9 @@ export function InputWithButton() {
   return () => (
     <form role="search" method="get" mix={[rowStyles, formStyles]}>
       <Input type="search" name="q" aria-label="Search invoices" placeholder="Search…" mix={growStyles} />
-      <Button type="submit">Search</Button>
+      <button type="submit" mix={button()}>
+        Search
+      </button>
     </form>
   )
 }

@@ -2,7 +2,7 @@ import { renderToString } from 'remix/component/server'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 
 import {
   Popover,
@@ -118,7 +118,7 @@ describe('Popover on the server', () => {
     let html = await renderToString(
       <div>
         <Popover>
-          <button type="button" mix={[buttonVariants({ variant: 'outline' }), popoverTrigger()]}>
+          <button type="button" mix={[button({ variant: 'outline' }), popoverTrigger()]}>
             Filters
           </button>
           <PopoverContent>Filters</PopoverContent>

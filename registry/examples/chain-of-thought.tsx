@@ -10,7 +10,7 @@ import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { mirrorInRtl } from '#remixcn/lib/styles.ts'
 import { Badge } from '#remixcn/ui/badge.tsx'
 import type { BadgeProps } from '#remixcn/ui/badge.tsx'
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { CodeBlock, CodeBlockContent } from '#remixcn/ui/code-block.tsx'
 import { collapsibleChangeType } from '#remixcn/ui/collapsible.tsx'
 import { Spinner } from '#remixcn/ui/spinner.tsx'
@@ -682,9 +682,12 @@ export const ChainOfThoughtDemo = clientEntry(import.meta.url, function ChainOfT
         </Trace>
       ) : null}
       {answered ? <p>{demoAnswer}</p> : null}
-      <Button variant="outline" size="sm" disabled={sent && !answered} focusableWhenDisabled mix={on('click', run)}>
+      <button
+        disabled={sent && !answered}
+        mix={[button({ variant: 'outline', size: 'sm', focusableWhenDisabled: true }), on('click', run)]}
+      >
         {sent ? 'Run again' : 'Run'}
-      </Button>
+      </button>
     </div>
   )
 })

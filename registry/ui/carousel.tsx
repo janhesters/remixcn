@@ -8,8 +8,8 @@ import type { Handle, Props, RemixElement, RemixNode } from 'remix/component'
 import { ChevronLeftIcon, ChevronRightIcon, Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { mirrorInRtl, visuallyHidden } from '#remixcn/lib/styles.ts'
-import { Button } from '#remixcn/ui/button.tsx'
-import type { ButtonProps } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
+import type { ButtonOptions } from '#remixcn/ui/button.tsx'
 
 // A carousel is a native scroll container with CSS scroll snapping, so it
 // scrolls by touch, trackpad and keyboard before any script runs. In the
@@ -1238,7 +1238,7 @@ export function CarouselItem(handle: Handle<Props<'div'>>) {
   }
 }
 
-export interface CarouselButtonProps extends ButtonProps {
+export interface CarouselButtonProps extends Props<'button'>, Omit<ButtonOptions, 'focusableWhenDisabled'> {
   /** The button's name, hidden but read aloud. Your children replace the icon and the name. */
   label?: string
 }
@@ -1271,16 +1271,13 @@ function navigationButton(side: 'previous' | 'next') {
       )
 
       return (
-        <Button
+        <button
           data-slot={slot}
           data-orientation={carousel?.orientation ?? 'horizontal'}
-          variant={variant}
-          size={size}
           {...props}
           // At an end the button stays focusable, so focus doesn't drop to the page.
           disabled={disabled || !enabled}
-          focusableWhenDisabled
-          mix={[styles, mix, click]}
+          mix={[button({ variant, size, focusableWhenDisabled: true }), styles, mix, click]}
         >
           {children ?? [
             <Chevron key="icon" />,
@@ -1288,7 +1285,7 @@ function navigationButton(side: 'previous' | 'next') {
               {label}
             </span>,
           ]}
-        </Button>
+        </button>
       )
     }
   }
@@ -1316,7 +1313,7 @@ function PlayIcon(handle: Handle<IconProps>) {
   )
 }
 
-export interface CarouselAutoplayToggleProps extends ButtonProps {
+export interface CarouselAutoplayToggleProps extends Props<'button'>, ButtonOptions {
   /** The name while autoplay rotates. */
   stopLabel?: string
   /** The name while autoplay is stopped. */
@@ -1339,6 +1336,7 @@ export function CarouselAutoplayToggle(handle: Handle<CarouselAutoplayToggleProp
       startLabel = 'Start slide rotation',
       variant = 'outline',
       size = 'icon-sm',
+      focusableWhenDisabled,
       disabled,
       mix,
       ...props
@@ -1346,18 +1344,16 @@ export function CarouselAutoplayToggle(handle: Handle<CarouselAutoplayToggleProp
     let playing = carousel?.playing ?? false
 
     return (
-      <Button
+      <button
         data-slot="carousel-autoplay-toggle"
         data-state={playing ? 'playing' : 'stopped'}
-        variant={variant}
-        size={size}
         {...props}
         disabled={disabled || !carousel?.ready || !carousel.autoplay}
-        mix={[mix, click]}
+        mix={[button({ variant, size, focusableWhenDisabled }), mix, click]}
       >
         {playing ? <PauseIcon /> : <PlayIcon />}
         <span mix={hiddenText}>{playing ? stopLabel : startLabel}</span>
-      </Button>
+      </button>
     )
   }
 }

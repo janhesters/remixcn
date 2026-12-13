@@ -22,7 +22,7 @@ import {
   safeAttachmentUrl,
 } from '#remixcn/ui/attachment.tsx'
 import type { AttachmentImageStatus, AttachmentState } from '#remixcn/ui/attachment.tsx'
-import { Button, buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import {
   Dialog,
   DialogContent,
@@ -568,7 +568,7 @@ export const AttachmentTriggers = clientEntry(
                     href={href}
                     download="contract-review.txt"
                     aria-label="Download contract-review.txt"
-                    mix={buttonVariants({ variant: 'ghost', size: 'icon-xs' })}
+                    mix={button({ variant: 'ghost', size: 'icon-xs' })}
                   >
                     <DownloadIcon />
                   </a>
@@ -587,16 +587,18 @@ export const AttachmentTriggers = clientEntry(
               {href ? <a href={href} aria-label="Open contract-review.txt" mix={attachmentTriggerVariants()} /> : null}
             </Attachment>
           ) : (
-            <Button
-              variant="outline"
+            <button
               data-action="restore"
-              mix={on('click', () => {
-                visible = true
-                void focusAfterUpdate(handle, () => root, '[data-action="remove"]')
-              })}
+              mix={[
+                button({ variant: 'outline' }),
+                on('click', () => {
+                  visible = true
+                  void focusAfterUpdate(handle, () => root, '[data-action="remove"]')
+                }),
+              ]}
             >
               Restore attachment
-            </Button>
+            </button>
           )}
         </div>
       )
@@ -620,16 +622,18 @@ export const AttachmentFiles = clientEntry(import.meta.url, function AttachmentF
     return (
       <div mix={[stackStyles, keep]}>
         {list.length === 0 ? (
-          <Button
-            variant="outline"
+          <button
             data-action="restore"
-            mix={on('click', () => {
-              shown = files.map((file) => file.name)
-              void focusAfterUpdate(handle, () => root, '[data-action="remove"]')
-            })}
+            mix={[
+              button({ variant: 'outline' }),
+              on('click', () => {
+                shown = files.map((file) => file.name)
+                void focusAfterUpdate(handle, () => root, '[data-action="remove"]')
+              }),
+            ]}
           >
             Restore files
-          </Button>
+          </button>
         ) : null}
         {list.map((file, index) => (
           <Attachment key={file.name} mix={fullStyles}>
@@ -729,15 +733,15 @@ export const AttachmentImagePicker = clientEntry(import.meta.url, function Attac
           </AttachmentContent>
         </Attachment>
         <div mix={rowStyles}>
-          <Button size="sm" variant="outline" aria-pressed={choice === 'harbor'} mix={pick('harbor')}>
+          <button aria-pressed={choice === 'harbor'} mix={[button({ variant: 'outline', size: 'sm' }), pick('harbor')]}>
             Harbor
-          </Button>
-          <Button size="sm" variant="outline" aria-pressed={choice === 'meadow'} mix={pick('meadow')}>
+          </button>
+          <button aria-pressed={choice === 'meadow'} mix={[button({ variant: 'outline', size: 'sm' }), pick('meadow')]}>
             Meadow
-          </Button>
-          <Button size="sm" variant="outline" aria-pressed={choice === 'broken'} mix={pick('broken')}>
+          </button>
+          <button aria-pressed={choice === 'broken'} mix={[button({ variant: 'outline', size: 'sm' }), pick('broken')]}>
             Use a broken link
-          </Button>
+          </button>
         </div>
         <p mix={hintStyles}>Preview: {status}.</p>
       </div>
@@ -885,12 +889,12 @@ export const AttachmentComposer = clientEntry(
             {picked.length > 0 ? status : ''}
           </p>
           <div mix={rowStyles}>
-            <Button type="submit" name="intent" value="send-files">
+            <button type="submit" name="intent" value="send-files" mix={button()}>
               Send
-            </Button>
-            <Button type="reset" variant="outline">
+            </button>
+            <button type="reset" mix={button({ variant: 'outline' })}>
               Clear
-            </Button>
+            </button>
           </div>
         </form>
       )
@@ -962,9 +966,9 @@ export const AttachmentUpload = clientEntry(import.meta.url, function Attachment
     if (state === 'removed') {
       return (
         <div mix={[stackStyles, keep]}>
-          <Button variant="outline" data-action="restore" mix={on('click', () => set('idle', 'start'))}>
+          <button data-action="restore" mix={[button({ variant: 'outline' }), on('click', () => set('idle', 'start'))]}>
             Restore {name}
-          </Button>
+          </button>
           <p role="status" mix={hiddenStyles}>
             {name} removed
           </p>

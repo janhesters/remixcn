@@ -5,7 +5,7 @@
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { Field, FieldGroup, FieldLabel } from '#remixcn/ui/field.tsx'
 import { Input } from '#remixcn/ui/input.tsx'
 import { Label } from '#remixcn/ui/label.tsx'
@@ -64,7 +64,7 @@ export const PopoverDemo = clientEntry(import.meta.url, function PopoverDemo(han
 
   return () => (
     <Popover>
-      <PopoverTrigger mix={buttonVariants({ variant: 'outline' })}>Open popover</PopoverTrigger>
+      <PopoverTrigger mix={button({ variant: 'outline' })}>Open popover</PopoverTrigger>
       <PopoverContent mix={width(20)}>
         <div mix={demoGrid(4)}>
           <PopoverHeader mix={demoHeader}>
@@ -91,7 +91,7 @@ const fitStyles = css({ width: 'fit-content' })
 export const PopoverBasic = clientEntry(import.meta.url, function PopoverBasic() {
   return () => (
     <Popover>
-      <PopoverTrigger mix={[buttonVariants({ variant: 'outline' }), fitStyles]}>Open Popover</PopoverTrigger>
+      <PopoverTrigger mix={[button({ variant: 'outline' }), fitStyles]}>Open Popover</PopoverTrigger>
       <PopoverContent align="start">
         <PopoverHeader>
           <PopoverTitle>Dimensions</PopoverTitle>
@@ -110,7 +110,7 @@ export const PopoverAlignments = clientEntry(import.meta.url, function PopoverAl
     <div mix={alignRowStyles}>
       {(['start', 'center', 'end'] as const).map((align) => (
         <Popover key={align}>
-          <PopoverTrigger mix={buttonVariants({ variant: 'outline', size: 'sm' })}>
+          <PopoverTrigger mix={button({ variant: 'outline', size: 'sm' })}>
             {align[0].toUpperCase() + align.slice(1)}
           </PopoverTrigger>
           <PopoverContent align={align} mix={narrowStyles}>
@@ -139,7 +139,7 @@ const rowInputStyles = css({ flex: '0 1 100%', minWidth: 0 })
 export const PopoverWithForm = clientEntry(import.meta.url, function PopoverWithForm(handle: Handle) {
   return () => (
     <Popover>
-      <PopoverTrigger mix={buttonVariants({ variant: 'outline' })}>Open Popover</PopoverTrigger>
+      <PopoverTrigger mix={button({ variant: 'outline' })}>Open Popover</PopoverTrigger>
       <PopoverContent align="start" mix={width(16)}>
         <PopoverHeader>
           <PopoverTitle>Dimensions</PopoverTitle>
@@ -191,7 +191,7 @@ export const PopoverRtl = clientEntry(import.meta.url, function PopoverRtl() {
         <div key={row.join()} mix={centeredRowStyles}>
           {row.map((side) => (
             <Popover key={side}>
-              <PopoverTrigger mix={buttonVariants({ variant: 'outline' })}>{arabic[side]}</PopoverTrigger>
+              <PopoverTrigger mix={button({ variant: 'outline' })}>{arabic[side]}</PopoverTrigger>
               <PopoverContent side={side}>
                 <PopoverHeader>
                   <PopoverTitle>{arabic.title}</PopoverTitle>
@@ -219,7 +219,7 @@ export const PopoverSides = clientEntry(import.meta.url, function PopoverSides()
         <div key={row.join()} mix={rowStyles}>
           {row.map((side) => (
             <Popover key={side}>
-              <PopoverTrigger mix={buttonVariants({ variant: 'outline' })}>{side.replace('-', ' ')}</PopoverTrigger>
+              <PopoverTrigger mix={button({ variant: 'outline' })}>{side.replace('-', ' ')}</PopoverTrigger>
               <PopoverContent side={side} mix={narrowStyles}>
                 <p mix={textStyles}>Popover on {side.replace('-', ' ')}</p>
               </PopoverContent>
@@ -242,7 +242,7 @@ const actionsStyles = css({ display: 'flex', justifyContent: 'flex-end', gap: sp
 export const PopoverOpenOnHover = clientEntry(import.meta.url, function PopoverOpenOnHover() {
   return () => (
     <Popover>
-      <PopoverTrigger openOnHover delay={200} closeDelay={150} mix={buttonVariants({ variant: 'outline' })}>
+      <PopoverTrigger openOnHover delay={200} closeDelay={150} mix={button({ variant: 'outline' })}>
         Acme Labs
       </PopoverTrigger>
       <PopoverContent align="start">
@@ -250,7 +250,7 @@ export const PopoverOpenOnHover = clientEntry(import.meta.url, function PopoverO
           <PopoverTitle>Acme Labs</PopoverTitle>
           <PopoverDescription>2 open invoices, 1 overdue. Last paid on 12 November.</PopoverDescription>
         </PopoverHeader>
-        <a href="#acme-invoices" mix={buttonVariants({ variant: 'outline', size: 'sm' })}>
+        <a href="#acme-invoices" mix={button({ variant: 'outline', size: 'sm' })}>
           View invoices
         </a>
       </PopoverContent>
@@ -281,7 +281,7 @@ export const PopoverControlled = clientEntry(import.meta.url, function PopoverCo
     <div mix={stackStyles}>
       <div mix={rowStyles}>
         <Popover open={open}>
-          <PopoverTrigger mix={buttonVariants({ variant: 'outline' })}>Overdue invoices</PopoverTrigger>
+          <PopoverTrigger mix={button({ variant: 'outline' })}>Overdue invoices</PopoverTrigger>
           <PopoverContent
             align="start"
             mix={on(popoverOpenChangeType, (event) => {
@@ -294,13 +294,13 @@ export const PopoverControlled = clientEntry(import.meta.url, function PopoverCo
               <PopoverTitle>3 overdue invoices</PopoverTitle>
               <PopoverDescription>INV-0042, INV-0047 and INV-0051 are past due.</PopoverDescription>
             </PopoverHeader>
-            <PopoverClose mix={buttonVariants({ variant: 'outline', size: 'sm' })}>Close</PopoverClose>
+            <PopoverClose mix={button({ variant: 'outline', size: 'sm' })}>Close</PopoverClose>
           </PopoverContent>
         </Popover>
         <button
           type="button"
           mix={[
-            buttonVariants({ variant: 'ghost' }),
+            button({ variant: 'ghost' }),
             on('click', () => {
               open = true
               last = 'Opened by the other button.'
@@ -325,7 +325,7 @@ export const PopoverControlled = clientEntry(import.meta.url, function PopoverCo
 export const PopoverNested = clientEntry(import.meta.url, function PopoverNested() {
   return () => (
     <Popover>
-      <PopoverTrigger mix={buttonVariants({ variant: 'outline' })}>Filters</PopoverTrigger>
+      <PopoverTrigger mix={button({ variant: 'outline' })}>Filters</PopoverTrigger>
       <PopoverContent align="start">
         <PopoverHeader>
           <PopoverTitle>Filters</PopoverTitle>
@@ -333,11 +333,11 @@ export const PopoverNested = clientEntry(import.meta.url, function PopoverNested
         </PopoverHeader>
         <div>
           <Popover>
-            <PopoverTrigger mix={buttonVariants({ variant: 'outline', size: 'sm' })}>Customer</PopoverTrigger>
+            <PopoverTrigger mix={button({ variant: 'outline', size: 'sm' })}>Customer</PopoverTrigger>
             <PopoverContent side="inline-end" align="start" mix={narrowStyles}>
               <PopoverTitle>Customer</PopoverTitle>
-              <PopoverClose mix={buttonVariants({ variant: 'ghost', size: 'sm' })}>Acme Labs</PopoverClose>
-              <PopoverClose mix={buttonVariants({ variant: 'ghost', size: 'sm' })}>Globex</PopoverClose>
+              <PopoverClose mix={button({ variant: 'ghost', size: 'sm' })}>Acme Labs</PopoverClose>
+              <PopoverClose mix={button({ variant: 'ghost', size: 'sm' })}>Globex</PopoverClose>
             </PopoverContent>
           </Popover>
         </div>
@@ -353,15 +353,15 @@ export const PopoverNested = clientEntry(import.meta.url, function PopoverNested
 export const PopoverModal = clientEntry(import.meta.url, function PopoverModal() {
   return () => (
     <Popover modal>
-      <PopoverTrigger mix={buttonVariants({ variant: 'outline' })}>Void invoice</PopoverTrigger>
+      <PopoverTrigger mix={button({ variant: 'outline' })}>Void invoice</PopoverTrigger>
       <PopoverContent align="start">
         <PopoverHeader>
           <PopoverTitle>Void INV-0042?</PopoverTitle>
           <PopoverDescription>Acme Labs won't be able to pay it anymore.</PopoverDescription>
         </PopoverHeader>
         <div mix={actionsStyles}>
-          <PopoverClose mix={buttonVariants({ variant: 'outline', size: 'sm' })}>Keep</PopoverClose>
-          <PopoverClose mix={buttonVariants({ variant: 'destructive', size: 'sm' })}>Void</PopoverClose>
+          <PopoverClose mix={button({ variant: 'outline', size: 'sm' })}>Keep</PopoverClose>
+          <PopoverClose mix={button({ variant: 'destructive', size: 'sm' })}>Void</PopoverClose>
         </div>
       </PopoverContent>
     </Popover>

@@ -5,7 +5,7 @@
 import { css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { Label } from '#remixcn/ui/label.tsx'
 import { NativeSelect, NativeSelectOption } from '#remixcn/ui/native-select.tsx'
 import {
@@ -126,9 +126,9 @@ export function PaginationWithRows(handle: Handle<PageProps & { rows?: number }>
               </NativeSelectOption>
             ))}
           </NativeSelect>
-          <Button type="submit" variant="outline" size="sm">
+          <button type="submit" mix={button({ variant: 'outline', size: 'sm' })}>
             Show
-          </Button>
+          </button>
         </form>
         <Pagination aria-label="Rows" mix={fitStyles}>
           <PaginationContent>

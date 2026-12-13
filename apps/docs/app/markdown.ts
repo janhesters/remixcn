@@ -356,7 +356,7 @@ function element(node: ElementNode, context: Context): string[] {
   let copy = node.attributes.get('data-docs-file-copy')
   if (shared && copy && node.attributes.has('data-docs-file')) {
     return [
-      `${codeSpan(node.attributes.get('data-docs-file')!)}: copy it from [${codeSpan(`@remixcn/${shared}`)}](${resolveLink(copy, context.base)}).`,
+      `${codeSpan(node.attributes.get('data-docs-file')!)}: [${codeSpan(`@remixcn/${shared}`)}](${resolveLink(copy, context.base)}).`,
     ]
   }
 

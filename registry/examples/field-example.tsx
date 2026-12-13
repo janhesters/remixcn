@@ -12,7 +12,7 @@ import type { Handle } from 'remix/component'
 
 import { CircleAlertIcon } from '#remixcn/lib/icons.tsx'
 import { Alert, AlertDescription, AlertTitle } from '#remixcn/ui/alert.tsx'
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { Checkbox } from '#remixcn/ui/checkbox.tsx'
 import {
   describedBy,
@@ -255,10 +255,12 @@ function PaymentForm(handle: Handle<{ prefix: string; text: PaymentText; monthLa
             </FieldGroup>
           </FieldSet>
           <Field orientation="horizontal">
-            <Button type="submit">{text.submit}</Button>
-            <Button variant="outline" type="button">
+            <button type="submit" mix={button()}>
+              {text.submit}
+            </button>
+            <button type="button" mix={button({ variant: 'outline' })}>
               {text.cancel}
-            </Button>
+            </button>
           </Field>
           <p role="status" mix={styles.status}>
             {kept ? text.kept : ''}
@@ -636,10 +638,12 @@ export function FieldResponsive() {
               />
             </Field>
             <Field orientation="responsive">
-              <Button type="submit">Submit</Button>
-              <Button type="button" variant="outline">
+              <button type="submit" mix={button()}>
+                Submit
+              </button>
+              <button type="button" mix={button({ variant: 'outline' })}>
                 Cancel
-              </Button>
+              </button>
             </Field>
           </FieldGroup>
         </FieldSet>
@@ -708,11 +712,13 @@ export function FieldSignIn(handle: Handle<{ action: string }>) {
             required
           />
         </Field>
-        <Button type="submit">Sign in</Button>
+        <button type="submit" mix={button()}>
+          Sign in
+        </button>
         <FieldSeparator>Or continue with</FieldSeparator>
-        <Button type="submit" variant="outline" name="provider" value="sso" formNoValidate>
+        <button type="submit" name="provider" value="sso" formNoValidate mix={button({ variant: 'outline' })}>
           Single sign-on
-        </Button>
+        </button>
       </FieldGroup>
     </form>
   )
@@ -930,10 +936,12 @@ export const FieldInvoiceForm = clientEntry(
               </FieldGroup>
             </FieldSet>
             <div mix={rowStyles}>
-              <Button type="submit">Create invoice</Button>
-              <Button type="reset" variant="outline">
+              <button type="submit" mix={button()}>
+                Create invoice
+              </button>
+              <button type="reset" mix={button({ variant: 'outline' })}>
                 Reset
-              </Button>
+              </button>
             </div>
           </form>
           <Field>
@@ -1025,18 +1033,23 @@ export const FieldRecipients = clientEntry(
                   aria-describedby={describedBy('recipients-hint', row.error ? `${row.id}-error` : false)}
                   mix={[growStyles, ...check(row.id)]}
                 />
-                <Button variant="outline" aria-label={`Remove recipient ${index + 1}`} mix={remove(row.id)}>
+                <button
+                  aria-label={`Remove recipient ${index + 1}`}
+                  mix={[button({ variant: 'outline' }), remove(row.id)]}
+                >
                   Remove
-                </Button>
+                </button>
               </div>
               <FieldError id={`${row.id}-error`} errors={[{ message: row.error }]} />
             </Field>
           ))}
         </FieldGroup>
         <div>
-          <Button variant="secondary" mix={[add, ref<HTMLButtonElement>((button) => void (addButton = button))]}>
+          <button
+            mix={[button({ variant: 'secondary' }), add, ref<HTMLButtonElement>((button) => void (addButton = button))]}
+          >
             Add recipient
-          </Button>
+          </button>
         </div>
       </FieldSet>
     )

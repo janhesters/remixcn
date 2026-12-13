@@ -8,7 +8,7 @@ import type { Handle, RemixNode } from 'remix/component'
 import { CopyIcon, Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import {
   Command,
   CommandDialog,
@@ -287,9 +287,12 @@ function OpenButton(handle: Handle<{ onOpen: () => void; children?: RemixNode }>
     }
 
     return (
-      <Button variant="outline" disabled={!running} mix={[fitStyles, on('click', () => handle.props.onOpen())]}>
+      <button
+        disabled={!running}
+        mix={[button({ variant: 'outline' }), fitStyles, on('click', () => handle.props.onOpen())]}
+      >
         {handle.props.children}
-      </Button>
+      </button>
     )
   }
 }

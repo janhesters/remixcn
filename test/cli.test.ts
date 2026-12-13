@@ -2089,7 +2089,7 @@ describe('the packed remixcn executable', () => {
         [
           "import { renderToString } from 'remix/component/server'",
           '',
-          "import { Button } from '../ui/public/components/ui/button.tsx'",
+          "import { button } from '../ui/public/components/ui/button.tsx'",
           "import { Dialog, DialogContent, DialogTitle, DialogTrigger } from '../ui/public/components/ui/dialog.tsx'",
           '',
           'process.stdout.write(',
@@ -2098,7 +2098,7 @@ describe('the packed remixcn executable', () => {
           '      <DialogTrigger>Edit profile</DialogTrigger>',
           '      <DialogContent>',
           '        <DialogTitle>Edit profile</DialogTitle>',
-          '        <Button variant="outline">Save</Button>',
+          "        <button mix={button({ variant: 'outline' })}>Save</button>",
           '      </DialogContent>',
           '    </Dialog>,',
           '  ),',

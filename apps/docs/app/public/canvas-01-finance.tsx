@@ -8,7 +8,7 @@ import { css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { Badge } from '../../../../registry/ui/badge.tsx'
-import { Button } from '../../../../registry/ui/button.tsx'
+import { button } from '../../../../registry/ui/button.tsx'
 import {
   Card,
   CardAction,
@@ -205,7 +205,7 @@ export function ContributionHistory(handle: Handle<CanvasCardProps>) {
         </div>
       </CardContent>
       <CardFooter>
-        <Button mix={s.full}>View Full Report</Button>
+        <button mix={[button(), s.full]}>View Full Report</button>
       </CardFooter>
     </Card>
   )
@@ -227,7 +227,7 @@ export function EmptyDistributeTrack() {
             </EmptyDescription>
           </EmptyHeader>
           <EmptyContent>
-            <Button>Create Release</Button>
+            <button mix={button()}>Create Release</button>
           </EmptyContent>
         </Empty>
       </CardContent>
@@ -302,9 +302,7 @@ export function QrConnect() {
         <CardDescription>Open the companion mobile app and scan this code to link your device.</CardDescription>
       </CardHeader>
       <CardFooter>
-        <Button variant="secondary" mix={s.full}>
-          Got it
-        </Button>
+        <button mix={[button({ variant: 'secondary' }), s.full]}>Got it</button>
       </CardFooter>
     </Card>
   )
@@ -436,7 +434,7 @@ export function SyncingState() {
             </EmptyDescription>
           </EmptyHeader>
           <EmptyContent>
-            <Button variant="outline">Cancel</Button>
+            <button mix={button({ variant: 'outline' })}>Cancel</button>
           </EmptyContent>
         </Empty>
       </CardContent>
@@ -526,7 +524,7 @@ export function PayoutThreshold(handle: Handle) {
         </FieldGroup>
       </CardContent>
       <CardFooter>
-        <Button mix={s.full}>Save Threshold</Button>
+        <button mix={[button(), s.full]}>Save Threshold</button>
       </CardFooter>
     </Card>
   )
@@ -604,8 +602,8 @@ export function Preferences(handle: Handle<CanvasCardProps>) {
           </FieldGroup>
         </CardContent>
         <CardFooter>
-          <Button variant="outline">Reset</Button>
-          <Button mix={s.pushEnd}>Save Preferences</Button>
+          <button mix={button({ variant: 'outline' })}>Reset</button>
+          <button mix={[button(), s.pushEnd]}>Save Preferences</button>
         </CardFooter>
       </Card>
     )

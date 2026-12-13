@@ -19,7 +19,7 @@ import {
   AlertDialogTrigger,
 } from '../../../../registry/ui/alert-dialog.tsx'
 import { Badge } from '../../../../registry/ui/badge.tsx'
-import { Button, buttonVariants } from '../../../../registry/ui/button.tsx'
+import { button } from '../../../../registry/ui/button.tsx'
 import { ButtonGroup } from '../../../../registry/ui/button-group.tsx'
 import { Card, CardContent, CardFooter } from '../../../../registry/ui/card.tsx'
 import { Checkbox } from '../../../../registry/ui/checkbox.tsx'
@@ -280,7 +280,7 @@ export const TypographySpecimen = clientEntry(import.meta.url, function Typograp
               void handle.update()
             }}
           >
-            <DialogTrigger mix={[buttonVariants({ variant: 'outline' }), styles.full]}>Share Feedback</DialogTrigger>
+            <DialogTrigger mix={[button({ variant: 'outline' }), styles.full]}>Share Feedback</DialogTrigger>
             <DialogContent>
               <form
                 method={keptOnCard}
@@ -342,8 +342,10 @@ export const TypographySpecimen = clientEntry(import.meta.url, function Typograp
                   </Field>
                 </FieldGroup>
                 <DialogFooter>
-                  <DialogClose mix={buttonVariants({ variant: 'outline' })}>Cancel</DialogClose>
-                  <Button type="submit">Submit</Button>
+                  <DialogClose mix={button({ variant: 'outline' })}>Cancel</DialogClose>
+                  <button type="submit" mix={button()}>
+                    Submit
+                  </button>
                 </DialogFooter>
               </form>
             </DialogContent>
@@ -392,10 +394,10 @@ export const UiElements = clientEntry(import.meta.url, function UiElements(handl
       <CardContent mix={styles.elements}>
         <div mix={styles.stack}>
           <div mix={styles.wrap}>
-            <Button>Button</Button>
-            <Button variant="secondary">Secondary</Button>
-            <Button variant="outline">Outline</Button>
-            <Button variant="ghost">Ghost</Button>
+            <button mix={button()}>Button</button>
+            <button mix={button({ variant: 'secondary' })}>Secondary</button>
+            <button mix={button({ variant: 'outline' })}>Outline</button>
+            <button mix={button({ variant: 'ghost' })}>Ghost</button>
           </div>
           <Item variant="outline">
             <ItemContent>
@@ -403,13 +405,14 @@ export const UiElements = clientEntry(import.meta.url, function UiElements(handl
               <ItemDescription>Verify via email or phone number.</ItemDescription>
             </ItemContent>
             <ItemActions mix={styles.wideActions}>
-              <Button
-                size="sm"
-                variant="secondary"
-                mix={on('click', say('Two-factor authentication turns on in an app. This preview changes nothing.'))}
+              <button
+                mix={[
+                  button({ variant: 'secondary', size: 'sm' }),
+                  on('click', say('Two-factor authentication turns on in an app. This preview changes nothing.')),
+                ]}
               >
                 Enable
-              </Button>
+              </button>
             </ItemActions>
           </Item>
         </div>
@@ -446,7 +449,7 @@ export const UiElements = clientEntry(import.meta.url, function UiElements(handl
         </div>
         <div mix={styles.rowWide}>
           <AlertDialog open={alertOpen} onOpenChange={setAlertOpen}>
-            <AlertDialogTrigger mix={buttonVariants({ variant: 'outline' })}>
+            <AlertDialogTrigger mix={button({ variant: 'outline' })}>
               <span mix={styles.wideLabel}>Alert Dialog</span>
               <span mix={styles.narrowLabel}>Dialog</span>
             </AlertDialogTrigger>
@@ -471,15 +474,12 @@ export const UiElements = clientEntry(import.meta.url, function UiElements(handl
             </AlertDialogContent>
           </AlertDialog>
           <ButtonGroup>
-            <Button variant="outline">
+            <button mix={button({ variant: 'outline' })}>
               <span mix={styles.groupLabel}>Button Group</span>
               <span mix={styles.groupShort}>Group</span>
-            </Button>
+            </button>
             <DropdownMenu>
-              <DropdownMenuTrigger
-                aria-label="Conversation actions"
-                mix={buttonVariants({ variant: 'outline', size: 'icon' })}
-              >
+              <DropdownMenuTrigger aria-label="Conversation actions" mix={button({ variant: 'outline', size: 'icon' })}>
                 <ChevronUpIcon />
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" side="top">

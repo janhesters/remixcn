@@ -7,7 +7,7 @@ import type { Handle } from 'remix/component'
 
 import { CircleAlertIcon, CircleCheckIcon } from '#remixcn/lib/icons.tsx'
 import { Alert, AlertDescription, AlertTitle } from '#remixcn/ui/alert.tsx'
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import {
   describedBy,
   Field,
@@ -248,10 +248,12 @@ export const InvoiceForm = clientEntry(import.meta.url, function InvoiceForm(han
           </FieldGroup>
         </FieldSet>
         <div mix={actionsStyles}>
-          <Button type="submit">Create invoice</Button>
-          <Button type="reset" variant="outline">
+          <button type="submit" mix={button()}>
+            Create invoice
+          </button>
+          <button type="reset" mix={button({ variant: 'outline' })}>
             Reset
-          </Button>
+          </button>
         </div>
       </form>
     )

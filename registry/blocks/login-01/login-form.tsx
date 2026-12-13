@@ -6,7 +6,7 @@ import { css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
 import { Field, FieldDescription, FieldGroup, FieldLabel } from '#remixcn/ui/field.tsx'
 import { Input } from '#remixcn/ui/input.tsx'
@@ -112,16 +112,18 @@ export function LoginForm(handle: Handle<LoginFormProps>) {
                   <Input id="password" name="password" type="password" autocomplete="current-password" required />
                 </Field>
                 <Field>
-                  <Button type="submit" disabled={!action && !listening}>
+                  <button type="submit" disabled={!action && !listening} mix={button()}>
                     Login
-                  </Button>
-                  <Button
-                    variant="outline"
+                  </button>
+                  <button
                     type="button"
-                    mix={on('click', () => say('Demo: nothing was sent. Your app would continue with Google here.'))}
+                    mix={[
+                      button({ variant: 'outline' }),
+                      on('click', () => say('Demo: nothing was sent. Your app would continue with Google here.')),
+                    ]}
                   >
                     Login with Google
-                  </Button>
+                  </button>
                   <p role="status" mix={styles.status}>
                     {status}
                   </p>

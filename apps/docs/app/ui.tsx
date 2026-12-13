@@ -14,7 +14,7 @@ import {
   BreadcrumbSeparator,
 } from '../../../registry/ui/breadcrumb.tsx'
 import { Alert } from '../../../registry/ui/alert.tsx'
-import { buttonVariants } from '../../../registry/ui/button.tsx'
+import { button } from '../../../registry/ui/button.tsx'
 import { ChevronDownIcon, Icon } from '../../../registry/lib/icons.tsx'
 import type { IconProps } from '../../../registry/lib/icons.tsx'
 import { transition, visuallyHidden } from '../../../registry/lib/styles.ts'
@@ -446,7 +446,7 @@ export interface NeighborProps {
 export function TitlePager(handle: Handle<NeighborProps>) {
   return () => {
     let { previous, next } = handle.props
-    let look = buttonVariants({ variant: 'secondary', size: 'icon-sm' })
+    let look = button({ variant: 'secondary', size: 'icon-sm' })
 
     return (
       <>
@@ -471,7 +471,7 @@ export function TitlePager(handle: Handle<NeighborProps>) {
 export function FooterPager(handle: Handle<NeighborProps>) {
   return () => {
     let { previous, next } = handle.props
-    let look = buttonVariants({ variant: 'secondary', size: 'sm' })
+    let look = button({ variant: 'secondary', size: 'sm' })
 
     return (
       <nav aria-label="Previous and next pages" data-docs-pager="" mix={styles.pager}>

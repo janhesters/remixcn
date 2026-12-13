@@ -6,7 +6,7 @@ import { css, on, ref } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { Card, CardContent } from '#remixcn/ui/card.tsx'
 import { Field, FieldDescription, FieldGroup, FieldLabel, FieldSeparator } from '#remixcn/ui/field.tsx'
 import { Input } from '#remixcn/ui/input.tsx'
@@ -218,27 +218,27 @@ export function SignupForm(handle: Handle<SignupFormProps>) {
                   </FieldDescription>
                 </Field>
                 <Field>
-                  <Button type="submit" disabled={!action && !listening}>
+                  <button type="submit" disabled={!action && !listening} mix={button()}>
                     Create Account
-                  </Button>
+                  </button>
                   <p role="status" mix={styles.status}>
                     {status}
                   </p>
                 </Field>
                 <FieldSeparator>Or continue with</FieldSeparator>
                 <Field mix={styles.providers}>
-                  <Button variant="outline" type="button" mix={provider('Apple')}>
+                  <button type="button" mix={[button({ variant: 'outline' }), provider('Apple')]}>
                     <AppleIcon />
                     <span mix={styles.label}>Sign up with Apple</span>
-                  </Button>
-                  <Button variant="outline" type="button" mix={provider('Google')}>
+                  </button>
+                  <button type="button" mix={[button({ variant: 'outline' }), provider('Google')]}>
                     <GoogleIcon />
                     <span mix={styles.label}>Sign up with Google</span>
-                  </Button>
-                  <Button variant="outline" type="button" mix={provider('Meta')}>
+                  </button>
+                  <button type="button" mix={[button({ variant: 'outline' }), provider('Meta')]}>
                     <MetaIcon />
                     <span mix={styles.label}>Sign up with Meta</span>
-                  </Button>
+                  </button>
                 </Field>
                 <FieldDescription mix={styles.signIn}>
                   Already have an account? <a href={signInHref}>Sign in</a>

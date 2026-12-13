@@ -21,7 +21,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '#remixcn/ui/alert-dialog.tsx'
-import { buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import {
   Dialog,
   DialogContent,
@@ -39,7 +39,7 @@ import {
 // alert dialog itself once its action ran.
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
-const outline = buttonVariants({ variant: 'outline' })
+const outline = button({ variant: 'outline' })
 const stackStyles = css({ display: 'grid', justifyItems: 'start', gap: space(2) })
 const statusStyles = css({
   margin: 0,
@@ -267,7 +267,7 @@ export const AlertDialogDestructive = clientEntry(import.meta.url, function Aler
           void handle.update()
         }}
       >
-        <AlertDialogTrigger mix={buttonVariants({ variant: 'destructive' })}>Delete Chat</AlertDialogTrigger>
+        <AlertDialogTrigger mix={button({ variant: 'destructive' })}>Delete Chat</AlertDialogTrigger>
         <AlertDialogContent size="sm">
           <AlertDialogHeader>
             <AlertDialogMedia mix={destructiveMediaStyles}>
@@ -405,7 +405,7 @@ export const AlertDialogInDialog = clientEntry(import.meta.url, function AlertDi
         </DialogHeader>
         <DialogFooter>
           <AlertDialog open={open} onOpenChange={setOpen}>
-            <AlertDialogTrigger mix={buttonVariants()}>Void invoice</AlertDialogTrigger>
+            <AlertDialogTrigger mix={button()}>Void invoice</AlertDialogTrigger>
             <AlertDialogContent size="sm">
               <AlertDialogHeader>
                 <AlertDialogTitle>Void INV-0042?</AlertDialogTitle>

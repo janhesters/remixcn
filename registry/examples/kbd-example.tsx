@@ -8,7 +8,7 @@ import type { Handle } from 'remix/component'
 import { Icon, SearchIcon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
-import { Button, buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { ButtonGroup } from '#remixcn/ui/button-group.tsx'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '#remixcn/ui/input-group.tsx'
 import { Kbd, KbdGroup } from '#remixcn/ui/kbd.tsx'
@@ -122,13 +122,13 @@ export function KbdCombinations() {
 /** A key at the end of a button's label. The key passes presses through to the button. */
 export function KbdButton() {
   return () => (
-    <Button variant="outline">
+    <button mix={button({ variant: 'outline' })}>
       Accept{' '}
       <Kbd data-icon="inline-end" title="Enter" mix={returnKeyStyles}>
         <span aria-hidden="true">⏎</span>
         <span mix={hiddenStyles}>Enter</span>
       </Kbd>
-    </Button>
+    </button>
   )
 }
 
@@ -141,13 +141,13 @@ export const KbdTooltip = clientEntry(import.meta.url, function KbdTooltip() {
     <div mix={tooltipRowStyles}>
       <ButtonGroup>
         <Tooltip>
-          <TooltipTrigger mix={buttonVariants({ variant: 'outline' })}>Save</TooltipTrigger>
+          <TooltipTrigger mix={button({ variant: 'outline' })}>Save</TooltipTrigger>
           <TooltipContent>
             Save Changes <Kbd>S</Kbd>
           </TooltipContent>
         </Tooltip>
         <Tooltip>
-          <TooltipTrigger mix={buttonVariants({ variant: 'outline' })}>Print</TooltipTrigger>
+          <TooltipTrigger mix={button({ variant: 'outline' })}>Print</TooltipTrigger>
           <TooltipContent>
             Print Document{' '}
             <KbdGroup>
@@ -239,10 +239,10 @@ export function KbdWithIcons() {
 export function KbdInControls(handle: Handle) {
   return () => (
     <div mix={rowStyles}>
-      <Button variant="outline" size="sm">
+      <button mix={button({ variant: 'outline', size: 'sm' })}>
         Save draft
         <Kbd>S</Kbd>
-      </Button>
+      </button>
       <label mix={searchStyles}>
         <input
           type="search"

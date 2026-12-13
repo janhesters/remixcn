@@ -13,7 +13,7 @@ import type { Handle } from 'remix/component'
 import { EllipsisIcon } from '#remixcn/lib/icons.tsx'
 import { Badge } from '#remixcn/ui/badge.tsx'
 import type { BadgeVariant } from '#remixcn/ui/badge.tsx'
-import { buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '#remixcn/ui/dropdown-menu.tsx'
 import { Input } from '#remixcn/ui/input.tsx'
 import { NativeSelect, NativeSelectOption } from '#remixcn/ui/native-select.tsx'
@@ -430,7 +430,7 @@ export const TableWithActions = clientEntry(import.meta.url, function TableWithA
                     aria-label={`Actions for ${product.name}`}
                     disabled={!running}
                     mix={[
-                      buttonVariants({ variant: 'ghost', size: 'icon' }),
+                      button({ variant: 'ghost', size: 'icon' }),
                       ref((element, signal) => {
                         triggers.set(product.id, element as HTMLElement)
                         signal.addEventListener('abort', () => triggers.delete(product.id))

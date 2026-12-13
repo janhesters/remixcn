@@ -365,7 +365,7 @@ const triggerMixin = createMixin<HTMLElement, [options: PopoverTriggerOptions]>(
 
 /**
  * Makes any element the popover's trigger, such as a styled button:
- * `<button type="button" mix={[buttonVariants({ variant: 'outline' }), popoverTrigger()]}>`.
+ * `<button type="button" mix={[button({ variant: 'outline' }), popoverTrigger()]}>`.
  * On a native button, it opens the popover before the browser runs it too.
  * `popoverTrigger({ openOnHover: true })` also opens it on hover.
  */
@@ -377,7 +377,7 @@ export function popoverTrigger(
 
 export type PopoverTriggerProps = Props<'button'> & PopoverTriggerOptions
 
-/** A native button that opens and closes the popover, and with `openOnHover` opens it on hover. Give it `buttonVariants()` to look like a Button. */
+/** A native button that opens and closes the popover, and with `openOnHover` opens it on hover. Give it `button()` for the look of a button. */
 export function PopoverTrigger(handle: Handle<PopoverTriggerProps>) {
   return () => {
     let { openOnHover, delay, closeDelay, type = 'button', mix, ...props } = handle.props

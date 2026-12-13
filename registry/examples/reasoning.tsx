@@ -6,7 +6,7 @@ import { clientEntry, css, Fragment, on } from 'remix/component'
 import type { Handle, Props, RemixNode } from 'remix/component'
 
 import { CircleCheckIcon } from '#remixcn/lib/icons.tsx'
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { collapsibleChangeType } from '#remixcn/ui/collapsible.tsx'
 import { Spinner } from '#remixcn/ui/spinner.tsx'
 import {
@@ -338,9 +338,12 @@ export const ReasoningDemo = clientEntry(import.meta.url, function ReasoningDemo
         </Trace>
       )}
       {phase === 'answered' ? <p>{demoAnswer}</p> : null}
-      <Button variant="outline" size="sm" disabled={phase === 'thinking'} focusableWhenDisabled mix={on('click', run)}>
+      <button
+        disabled={phase === 'thinking'}
+        mix={[button({ variant: 'outline', size: 'sm', focusableWhenDisabled: true }), on('click', run)]}
+      >
         {phase === 'idle' ? 'Run' : 'Run again'}
-      </Button>
+      </button>
     </div>
   )
 })

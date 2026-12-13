@@ -9,8 +9,8 @@ import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { Bubble, BubbleContent } from '#remixcn/ui/bubble.tsx'
-import { Button } from '#remixcn/ui/button.tsx'
-import type { ButtonProps } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
+import type { ButtonOptions } from '#remixcn/ui/button.tsx'
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupTextarea } from '#remixcn/ui/input-group.tsx'
 import { Message, MessageContent } from '#remixcn/ui/message.tsx'
 
@@ -118,7 +118,7 @@ export function Suggestions(handle: Handle<Props<'div'>>) {
   }
 }
 
-export interface SuggestionProps extends Omit<ButtonProps, 'value'> {
+export interface SuggestionProps extends Omit<Props<'button'>, 'value'>, ButtonOptions {
   /** The prompt. It is the button's text unless you pass children, and its value in a form. */
   suggestion: string
   /** Called with the suggestion when the person picks it. Call preventDefault() in your own click handler to stop it. */
@@ -126,7 +126,7 @@ export interface SuggestionProps extends Omit<ButtonProps, 'value'> {
 }
 
 /**
- * A prompt the person sends in one press: an outline Button with the
+ * A prompt the person sends in one press: an outline button with the
  * suggestion as its label. It calls onSelect with the suggestion inside
  * your client entry, and stays disabled until then.
  *
@@ -148,6 +148,7 @@ export function Suggestion(handle: Handle<SuggestionProps>) {
       onSelect: _onSelect,
       variant = 'outline',
       size = 'sm',
+      focusableWhenDisabled,
       type = 'button',
       disabled,
       children,
@@ -163,19 +164,17 @@ export function Suggestion(handle: Handle<SuggestionProps>) {
     }
 
     return (
-      <Button
+      <button
         data-slot="suggestion"
         {...props}
         type={type}
-        variant={variant}
-        size={size}
         value={suggestion}
         // A native submit works before the browser runs it; a callback doesn't.
         disabled={disabled || (!running && type !== 'submit')}
-        mix={[mix, select]}
+        mix={[button({ variant, size, focusableWhenDisabled }), mix, select]}
       >
         {children ?? suggestion}
-      </Button>
+      </button>
     )
   }
 }

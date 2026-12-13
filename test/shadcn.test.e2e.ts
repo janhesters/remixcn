@@ -772,6 +772,7 @@ export function InstalledPage() {
 
         let payloads = await closure([form === 'url' ? address! : `${origin}r/dialog.json`])
         assert.deepEqual([...payloads.keys()].sort(), [
+          'aria',
           'button',
           'dialog',
           'focus-scope',
@@ -790,7 +791,7 @@ export function InstalledPage() {
           join(app, 'app/actions/public/edit-invoice.tsx'),
           `import { clientEntry } from 'remix/component'
 
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import {
   Dialog,
   DialogClose,
@@ -813,7 +814,9 @@ export const EditInvoice = clientEntry(import.meta.url, function EditInvoice() {
         </DialogHeader>
         <DialogFooter>
           <DialogClose>Cancel</DialogClose>
-          <Button type="button">Save</Button>
+          <button type="button" mix={button()}>
+            Save
+          </button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

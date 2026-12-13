@@ -7,7 +7,7 @@ import { clientEntry, css, ref } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 
 import { anchorPosition } from '#remixcn/lib/anchor-position.ts'
-import { buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import {
   Popover,
   PopoverContent,
@@ -54,7 +54,7 @@ export const ContainedPopover = clientEntry(import.meta.url, function ContainedP
   return () => (
     <TransformedBox portal>
       <Popover defaultOpen>
-        <PopoverTrigger mix={buttonVariants({ variant: 'outline' })}>Payment terms</PopoverTrigger>
+        <PopoverTrigger mix={button({ variant: 'outline' })}>Payment terms</PopoverTrigger>
         <PopoverContent align="start" initialFocus={false} finalFocus={false}>
           <PopoverHeader>
             <PopoverTitle>Payment terms</PopoverTitle>
@@ -70,10 +70,7 @@ export const InlineFixedPopup = clientEntry(import.meta.url, function InlineFixe
   let trigger: HTMLElement | null = null
   return () => (
     <TransformedBox>
-      <button
-        type="button"
-        mix={[buttonVariants({ variant: 'outline' }), ref((node) => (trigger = node as HTMLElement))]}
-      >
+      <button type="button" mix={[button({ variant: 'outline' }), ref((node) => (trigger = node as HTMLElement))]}>
         Due date
       </button>
       <div

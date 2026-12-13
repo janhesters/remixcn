@@ -7,7 +7,7 @@ import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { Badge } from '../../../../registry/ui/badge.tsx'
-import { Button } from '../../../../registry/ui/button.tsx'
+import { button } from '../../../../registry/ui/button.tsx'
 import {
   Card,
   CardAction,
@@ -201,9 +201,9 @@ export const BarChartCard = clientEntry(import.meta.url, function BarChartCard(h
           <Status message={report.message()} />
         </CardContent>
         <CardFooter>
-          <Button mix={[styles.full, report.on('The report opens in an app. This preview stays here.')]}>
+          <button mix={[button(), styles.full, report.on('The report opens in an app. This preview stays here.')]}>
             View report
-          </Button>
+          </button>
         </CardFooter>
       </Card>
     )
@@ -332,13 +332,15 @@ export const SleepReport = clientEntry(import.meta.url, function SleepReport(han
         </CardContent>
         <CardFooter>
           <Badge variant="outline">Good</Badge>
-          <Button
-            variant="outline"
-            size="sm"
-            mix={[styles.pushEnd, details.on('The night’s details open in an app. This preview stays here.')]}
+          <button
+            mix={[
+              button({ variant: 'outline', size: 'sm' }),
+              styles.pushEnd,
+              details.on('The night’s details open in an app. This preview stays here.'),
+            ]}
           >
             Details
-          </Button>
+          </button>
         </CardFooter>
       </Card>
     )
@@ -384,9 +386,11 @@ export const WeeklyFitnessSummary = clientEntry(import.meta.url, function Weekly
         <Status message={details.message()} />
       </CardContent>
       <CardFooter>
-        <Button mix={[styles.full, details.on('The week’s details open in an app. This preview stays here.')]}>
+        <button
+          mix={[button(), styles.full, details.on('The week’s details open in an app. This preview stays here.')]}
+        >
           View details
-        </Button>
+        </button>
       </CardFooter>
     </Card>
   )
@@ -417,13 +421,14 @@ export const AnalyticsCard = clientEntry(import.meta.url, function AnalyticsCard
             418.2K Visitors <Badge>+10%</Badge>
           </CardDescription>
           <CardAction>
-            <Button
-              variant="outline"
-              size="sm"
-              mix={analytics.on('Analytics open in an app. This preview stays here.')}
+            <button
+              mix={[
+                button({ variant: 'outline', size: 'sm' }),
+                analytics.on('Analytics open in an app. This preview stays here.'),
+              ]}
             >
               View Analytics
-            </Button>
+            </button>
           </CardAction>
         </CardHeader>
         <CardContent>

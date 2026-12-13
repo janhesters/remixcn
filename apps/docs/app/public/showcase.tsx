@@ -34,7 +34,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '../../../../registry/ui/breadcrumb.tsx'
-import { Button, buttonVariants } from '../../../../registry/ui/button.tsx'
+import { button } from '../../../../registry/ui/button.tsx'
 import { ButtonGroup } from '../../../../registry/ui/button-group.tsx'
 import { Card, CardContent, CardHeader } from '../../../../registry/ui/card.tsx'
 import { Checkbox } from '../../../../registry/ui/checkbox.tsx'
@@ -188,11 +188,11 @@ export const UiElements = clientEntry(import.meta.url, function UiElements(handl
     <Card>
       <CardContent mix={styles.stack}>
         <div mix={styles.row}>
-          <Button>
+          <button mix={button()}>
             Button <ArrowRightIcon data-icon="inline-end" />
-          </Button>
-          <Button variant="secondary">Secondary</Button>
-          <Button variant="outline">Outline</Button>
+          </button>
+          <button mix={button({ variant: 'secondary' })}>Secondary</button>
+          <button mix={button({ variant: 'outline' })}>Outline</button>
         </div>
         <FieldGroup>
           <Field>
@@ -223,7 +223,7 @@ export const UiElements = clientEntry(import.meta.url, function UiElements(handl
         </div>
         <div mix={styles.rowWide}>
           <AlertDialog open={alertOpen} onOpenChange={setAlertOpen}>
-            <AlertDialogTrigger mix={buttonVariants({ variant: 'outline' })}>Alert Dialog</AlertDialogTrigger>
+            <AlertDialogTrigger mix={button({ variant: 'outline' })}>Alert Dialog</AlertDialogTrigger>
             <AlertDialogContent size="sm">
               <AlertDialogHeader>
                 <AlertDialogTitle>Allow accessory to connect?</AlertDialogTitle>
@@ -238,12 +238,9 @@ export const UiElements = clientEntry(import.meta.url, function UiElements(handl
             </AlertDialogContent>
           </AlertDialog>
           <ButtonGroup mix={styles.pushEnd}>
-            <Button variant="outline">Button Group</Button>
+            <button mix={button({ variant: 'outline' })}>Button Group</button>
             <DropdownMenu>
-              <DropdownMenuTrigger
-                aria-label="Open quick actions"
-                mix={buttonVariants({ variant: 'outline', size: 'icon' })}
-              >
+              <DropdownMenuTrigger aria-label="Open quick actions" mix={button({ variant: 'outline', size: 'icon' })}>
                 <ArrowUpIcon />
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" side="top">
@@ -430,10 +427,7 @@ export function PaymentsCard(
               <BreadcrumbSeparator />
               <BreadcrumbItem>
                 <DropdownMenu>
-                  <DropdownMenuTrigger
-                    aria-label="Account options"
-                    mix={buttonVariants({ variant: 'ghost', size: 'icon-sm' })}
-                  >
+                  <DropdownMenuTrigger aria-label="Account options" mix={button({ variant: 'ghost', size: 'icon-sm' })}>
                     <MenuIcon />
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="start">

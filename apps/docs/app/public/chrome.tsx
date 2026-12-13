@@ -12,7 +12,7 @@ import type { Handle } from 'remix/component'
 import { Icon } from '../../../../registry/lib/icons.tsx'
 import { pageTheme } from '../../../../registry/lib/theme-keeper.ts'
 import type { ThemeKeeper } from '../../../../registry/lib/theme-keeper.ts'
-import { Button, buttonVariants } from '../../../../registry/ui/button.tsx'
+import { button } from '../../../../registry/ui/button.tsx'
 import {
   Popover,
   PopoverContent,
@@ -159,18 +159,19 @@ function ThemeToggle(handle: Handle) {
     let next = keeper ? nextScheme(keeper.choice, deviceDark) : undefined
 
     return (
-      <Button
-        variant="ghost"
-        size="icon-sm"
+      <button
         disabled={next === undefined}
         aria-label={next ? `Switch to ${next} theme` : 'Switch theme'}
         data-docs-theme-toggle=""
-        mix={on('click', () => {
-          if (next) keeper?.set(next)
-        })}
+        mix={[
+          button({ variant: 'ghost', size: 'icon-sm' }),
+          on('click', () => {
+            if (next) keeper?.set(next)
+          }),
+        ]}
       >
         <ThemeIcon />
-      </Button>
+      </button>
     )
   }
 }
@@ -236,7 +237,7 @@ function DocsMenu(
 
     return (
       <Popover open={open} modal>
-        <PopoverTrigger data-docs-menu-trigger="" mix={buttonVariants({ variant: 'ghost' })}>
+        <PopoverTrigger data-docs-menu-trigger="" mix={button({ variant: 'ghost' })}>
           <MenuIcon />
           Menu
         </PopoverTrigger>
@@ -395,7 +396,7 @@ export const DocsChrome = clientEntry(import.meta.url, function DocsChrome(handl
             open={menuOpen}
             onOpenChange={setMenuOpen}
           />
-          <a href={brand.href} data-docs-brand="" mix={buttonVariants({ variant: 'ghost', size: 'sm' })}>
+          <a href={brand.href} data-docs-brand="" mix={button({ variant: 'ghost', size: 'sm' })}>
             <BrandMark />
             <span data-docs-brand-name="">{brand.name}</span>
           </a>
@@ -405,7 +406,7 @@ export const DocsChrome = clientEntry(import.meta.url, function DocsChrome(handl
                 key={link.href}
                 href={link.href}
                 aria-current={link.href === current ? 'page' : undefined}
-                mix={buttonVariants({ variant: 'ghost', size: 'sm' })}
+                mix={button({ variant: 'ghost', size: 'sm' })}
               >
                 {link.title}
               </a>
@@ -415,7 +416,7 @@ export const DocsChrome = clientEntry(import.meta.url, function DocsChrome(handl
             {/* The open Menu keeps the rest of the page inert, the search too, so it closes first. */}
             <DocsSearch entries={search} index={searchIndex} onOpen={closeMenuForSearch} />
             <Separator orientation="vertical" role="none" data-docs-search-separator="" />
-            <a href={repository} mix={buttonVariants({ variant: 'ghost', size: 'sm' })}>
+            <a href={repository} mix={button({ variant: 'ghost', size: 'sm' })}>
               GitHub
             </a>
             <Separator orientation="vertical" role="none" data-docs-theme-separator="" />
@@ -423,9 +424,9 @@ export const DocsChrome = clientEntry(import.meta.url, function DocsChrome(handl
             {action ? (
               <>
                 <Separator orientation="vertical" role="none" data-docs-action-separator="" />
-                <Button size="sm" aria-haspopup="dialog" data-docs-app-action={action.name}>
+                <button aria-haspopup="dialog" data-docs-app-action={action.name} mix={button({ size: 'sm' })}>
                   {action.label}
-                </Button>
+                </button>
               </>
             ) : null}
           </div>

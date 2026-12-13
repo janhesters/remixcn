@@ -265,11 +265,11 @@ const banner = css({
         <Snippet
           title="TSX"
           code={`import { css } from 'remix/component'
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 
 const wide = css({ width: '100%' })
 
-<Button mix={wide}>Pay invoice</Button>`}
+<button mix={[button(), wide]}>Pay invoice</button>`}
           label="the mix override"
         />
         <P>

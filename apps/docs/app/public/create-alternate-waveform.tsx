@@ -7,7 +7,7 @@
 import { clientEntry, css, on, ref } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { Button } from '../../../../registry/ui/button.tsx'
+import { button } from '../../../../registry/ui/button.tsx'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '../../../../registry/ui/card.tsx'
 
 type Mode = 'static' | 'scrolling'
@@ -183,39 +183,42 @@ export const LiveWaveformCard = clientEntry(import.meta.url, function LiveWavefo
           </div>
         </CardContent>
         <CardFooter mix={styles.footer}>
-          <Button
-            size="sm"
-            variant={listening ? 'default' : 'outline'}
+          <button
             aria-pressed={listening ? 'true' : 'false'}
-            mix={change(() => {
-              listening = !listening
-              if (listening) processing = false
-              history = []
-            })}
+            mix={[
+              button({ variant: listening ? 'default' : 'outline', size: 'sm' }),
+              change(() => {
+                listening = !listening
+                if (listening) processing = false
+                history = []
+              }),
+            ]}
           >
             {listening ? 'Stop' : 'Start'} Listening
-          </Button>
-          <Button
-            size="sm"
-            variant={processing ? 'default' : 'outline'}
+          </button>
+          <button
             aria-pressed={processing ? 'true' : 'false'}
-            mix={change(() => {
-              processing = !processing
-              if (processing) listening = false
-            })}
+            mix={[
+              button({ variant: processing ? 'default' : 'outline', size: 'sm' }),
+              change(() => {
+                processing = !processing
+                if (processing) listening = false
+              }),
+            ]}
           >
             {processing ? 'Stop' : 'Start'} Processing
-          </Button>
-          <Button
-            size="sm"
-            variant="outline"
-            mix={change(() => {
-              mode = mode === 'static' ? 'scrolling' : 'static'
-              history = []
-            })}
+          </button>
+          <button
+            mix={[
+              button({ variant: 'outline', size: 'sm' }),
+              change(() => {
+                mode = mode === 'static' ? 'scrolling' : 'static'
+                history = []
+              }),
+            ]}
           >
             {mode === 'static' ? 'Static' : 'Scrolling'}
-          </Button>
+          </button>
         </CardFooter>
       </Card>
     )

@@ -16,7 +16,7 @@ import { ArrowDownIcon, Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { Bubble, BubbleContent } from '#remixcn/ui/bubble.tsx'
 import type { BubbleVariant } from '#remixcn/ui/bubble.tsx'
-import { Button, buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
 import {
   DropdownMenu,
@@ -475,7 +475,7 @@ function ResetButton(handle: Handle<{ label: string; disabled?: boolean; onReset
           aria-label={label}
           aria-disabled={disabled ? 'true' : undefined}
           mix={[
-            buttonVariants({ variant: 'outline', size: 'icon' }),
+            button({ variant: 'outline', size: 'icon' }),
             tooltipTrigger(),
             on('click', () => {
               if (!handle.props.disabled) handle.props.onReset()
@@ -565,7 +565,7 @@ function Composer(handle: Handle<{ chat: Chat; empty: string; children?: RemixNo
           </div>
           <InputGroupAddon align="block-end" mix={styles.addon}>
             <DropdownMenu>
-              <DropdownMenuTrigger aria-label="Add files" mix={buttonVariants({ variant: 'outline', size: 'icon-sm' })}>
+              <DropdownMenuTrigger aria-label="Add files" mix={button({ variant: 'outline', size: 'icon-sm' })}>
                 <PlusIcon />
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start" side="top" mix={styles.menu}>
@@ -725,12 +725,11 @@ export const MessageScrollerAnchoring = clientEntry(import.meta.url, function Me
                 Assistant
               </ToggleGroupItem>
             </ToggleGroup>
-            <Button
-              size="icon"
+            <button
               aria-label="Send Message"
               disabled={!next}
-              focusableWhenDisabled
               mix={[
+                button({ size: 'icon', focusableWhenDisabled: true }),
                 styles.end,
                 on('click', () => {
                   let message = anchoringScript[messages.length]
@@ -742,7 +741,7 @@ export const MessageScrollerAnchoring = clientEntry(import.meta.url, function Me
               ]}
             >
               <ArrowUpIcon />
-            </Button>
+            </button>
           </>
         }
         caption="Toggle the anchor role, then send messages to compare where turns settle."
@@ -872,18 +871,19 @@ export const MessageScrollerGroupChat = clientEntry(import.meta.url, function Me
         footerMix={styles.stackedFooter}
         footer={
           <>
-            <Button
-              variant="secondary"
+            <button
               disabled={turn === 'message'}
-              focusableWhenDisabled
-              mix={on('click', () => {
-                if (turn === 'message') return
-                turn = turn === 'idle' ? 'marker' : 'message'
-                void handle.update()
-              })}
+              mix={[
+                button({ variant: 'secondary', focusableWhenDisabled: true }),
+                on('click', () => {
+                  if (turn === 'message') return
+                  turn = turn === 'idle' ? 'marker' : 'message'
+                  void handle.update()
+                }),
+              ]}
             >
               {turn === 'idle' ? 'Add Rocky' : 'Send Message as Rocky'}
-            </Button>
+            </button>
             <p mix={styles.hint}>
               {turn === 'idle'
                 ? 'This will create a marker and make it the anchor'
@@ -1128,19 +1128,20 @@ export const MessageScrollerLoadHistory = clientEntry(
           footerMix={styles.stackedFooter}
           footer={
             <>
-              <Button
-                variant="secondary"
+              <button
                 disabled={!canLoad}
-                focusableWhenDisabled
-                mix={on('click', () => {
-                  if (visible >= incidentHistory.length) return
-                  visible = incidentHistory.length
-                  void handle.update()
-                  toast('History loaded', { description: 'Scroll up to see earlier messages.' })
-                })}
+                mix={[
+                  button({ variant: 'secondary', focusableWhenDisabled: true }),
+                  on('click', () => {
+                    if (visible >= incidentHistory.length) return
+                    visible = incidentHistory.length
+                    void handle.update()
+                    toast('History loaded', { description: 'Scroll up to see earlier messages.' })
+                  }),
+                ]}
               >
                 {canLoad ? 'Load History' : 'History Loaded'}
-              </Button>
+              </button>
               <p mix={styles.hint}>Restore earlier messages while keeping your place.</p>
             </>
           }
@@ -1228,15 +1229,17 @@ export const MessageScrollerAnimation = clientEntry(import.meta.url, function Me
               </SelectGroup>
             </SelectContent>
           </Select>
-          <Button
-            size="icon"
+          <button
             aria-label="Send Message"
             disabled={!chat.next || chat.busy}
-            focusableWhenDisabled
-            mix={[styles.end, on('click', () => chat.send(animation))]}
+            mix={[
+              button({ size: 'icon', focusableWhenDisabled: true }),
+              styles.end,
+              on('click', () => chat.send(animation)),
+            ]}
           >
             <ArrowUpIcon />
-          </Button>
+          </button>
         </>
       }
       caption="Select an animation then click send to see it in action."
@@ -1284,7 +1287,7 @@ function CommandMenu(handle: Handle) {
     let scroller = getMessageScroller(handle)
     return (
       <DropdownMenu>
-        <DropdownMenuTrigger mix={buttonVariants({ variant: 'secondary' })}>Jump to...</DropdownMenuTrigger>
+        <DropdownMenuTrigger mix={button({ variant: 'secondary' })}>Jump to...</DropdownMenuTrigger>
         <DropdownMenuContent align="end" side="bottom" mix={styles.wideMenu}>
           <DropdownMenuGroup>
             <DropdownMenuLabel>Conversations</DropdownMenuLabel>

@@ -15,7 +15,7 @@ import {
   InputGroupTextarea,
 } from '#remixcn/ui/input-group.tsx'
 import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot, REGEXP_ONLY_DIGITS } from '#remixcn/ui/input-otp.tsx'
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { Spinner } from '#remixcn/ui/spinner.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -336,7 +336,9 @@ export const PasswordManager = clientEntry(import.meta.url, function PasswordMan
         </Field>
       </FieldGroup>
       <div>
-        <Button type="submit">Send codes</Button>
+        <button type="submit" mix={button()}>
+          Send codes
+        </button>
       </div>
     </form>
   )

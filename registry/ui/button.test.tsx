@@ -2,7 +2,7 @@ import { renderToString } from 'remix/component/server'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { Button, buttonSizes, buttonVariantNames, buttonVariants } from './button.tsx'
+import { button, buttonSizes, buttonVariantNames } from './button.tsx'
 
 /** Reads the attributes of the first tag with this name. */
 function attributes(html: string, tag: string) {
@@ -10,23 +10,25 @@ function attributes(html: string, tag: string) {
   return new Map([...source.matchAll(/([\w:-]+)(?:="([^"]*)")?/g)].map(([, name, value]) => [name, value ?? '']))
 }
 
-describe('Button', () => {
+describe('button()', () => {
   it('renders a native button that never submits a form by accident', async () => {
-    let button = attributes(await renderToString(<Button>Preview</Button>), 'button')
+    let host = attributes(await renderToString(<button mix={button()}>Preview</button>), 'button')
 
-    assert.equal(button.get('type'), 'button')
-    assert.equal(button.get('data-slot'), 'button')
-    assert.equal(button.get('data-variant'), 'default')
-    assert.equal(button.get('data-size'), 'default')
+    assert.equal(host.get('type'), 'button')
+    assert.equal(host.get('data-slot'), 'button')
+    assert.equal(host.get('data-variant'), 'default')
+    assert.equal(host.get('data-size'), 'default')
   })
 
   it('keeps an explicit submit or reset type, and the submitter name and value', async () => {
     let html = await renderToString(
       <form>
-        <Button type="submit" name="intent" value="send" formAction="/reminders/send" formNoValidate>
+        <button type="submit" name="intent" value="send" formAction="/reminders/send" formNoValidate mix={button()}>
           Send
-        </Button>
-        <Button type="reset">Clear</Button>
+        </button>
+        <button type="reset" mix={button()}>
+          Clear
+        </button>
       </form>,
     )
     let [submit, reset] = html.split('</button>').map((part) => attributes(part, 'button'))
@@ -39,49 +41,61 @@ describe('Button', () => {
     assert.equal(reset.get('type'), 'reset')
   })
 
-  it('passes ARIA, data, id, form and class attributes to the native button', async () => {
-    let button = attributes(
+  it("keeps the caller's ARIA, data, id, form, class and slot attributes", async () => {
+    let host = attributes(
       await renderToString(
-        <Button size="icon" aria-label="Add invoice" id="add" form="invoice" class="toolbar-button" data-test="add">
+        <button
+          aria-label="Add invoice"
+          id="add"
+          form="invoice"
+          class="toolbar-button"
+          data-test="add"
+          data-slot="toolbar-add"
+          mix={button({ size: 'icon' })}
+        >
           +
-        </Button>,
+        </button>,
       ),
       'button',
     )
 
-    assert.equal(button.get('aria-label'), 'Add invoice')
-    assert.equal(button.get('id'), 'add')
-    assert.equal(button.get('form'), 'invoice')
-    assert.equal(button.get('data-test'), 'add')
-    assert.ok(button.get('class')?.split(' ').includes('toolbar-button'), button.get('class'))
+    assert.equal(host.get('aria-label'), 'Add invoice')
+    assert.equal(host.get('id'), 'add')
+    assert.equal(host.get('form'), 'invoice')
+    assert.equal(host.get('data-test'), 'add')
+    assert.equal(host.get('data-slot'), 'toolbar-add')
+    assert.equal(host.get('data-size'), 'icon')
+    assert.ok(host.get('class')?.split(' ').includes('toolbar-button'), host.get('class'))
   })
 
   it('disables natively on the server, also when it should keep focus once hydrated', async () => {
     for (let node of [
-      <Button disabled>Archive</Button>,
-      <Button disabled focusableWhenDisabled type="submit">
+      <button disabled mix={button()}>
+        Archive
+      </button>,
+      <button type="submit" disabled mix={button({ focusableWhenDisabled: true })}>
         Saving
-      </Button>,
+      </button>,
     ]) {
-      let button = attributes(await renderToString(node), 'button')
+      let host = attributes(await renderToString(node), 'button')
 
-      assert.ok(button.has('disabled'))
-      assert.equal(button.has('aria-disabled'), false)
+      assert.ok(host.has('disabled'))
+      assert.equal(host.has('aria-disabled'), false)
     }
   })
 
   it('disables an aria-disabled button natively on the server, so it never submits before it runs in the browser', async () => {
-    let button = attributes(
+    let host = attributes(
       await renderToString(
-        <Button type="submit" aria-disabled="true">
+        <button type="submit" aria-disabled="true" mix={button()}>
           Pay
-        </Button>,
+        </button>,
       ),
       'button',
     )
 
-    assert.ok(button.has('disabled'))
-    assert.equal(button.get('aria-disabled'), 'true')
+    assert.ok(host.has('disabled'))
+    assert.equal(host.get('aria-disabled'), 'true')
   })
 
   it('renders one rule per variant and size, in the rmx layer', async () => {
@@ -91,9 +105,9 @@ describe('Button', () => {
         <body>
           {buttonVariantNames.flatMap((variant) =>
             buttonSizes.map((size) => (
-              <Button key={`${variant}-${size}`} variant={variant} size={size}>
+              <button key={`${variant}-${size}`} mix={button({ variant, size })}>
                 {variant} {size}
-              </Button>
+              </button>
             )),
           )}
         </body>
@@ -105,9 +119,9 @@ describe('Button', () => {
     for (let [, selector, rule] of rules) assert.ok(rule.startsWith(`@layer rmx.${selector} {`), rule)
   })
 
-  it('gives a native link the button styles without changing its role', async () => {
+  it('gives a native link the button look without changing its role, type or href', async () => {
     let html = await renderToString(
-      <a href="/invoices" mix={buttonVariants({ variant: 'outline', size: 'sm' })}>
+      <a href="/invoices" mix={button({ variant: 'outline', size: 'sm' })}>
         Invoices
       </a>,
     )
@@ -119,16 +133,17 @@ describe('Button', () => {
     assert.equal(link.get('data-size'), 'sm')
     assert.equal(link.has('role'), false)
     assert.equal(link.has('type'), false)
+    assert.equal(link.has('disabled'), false)
     assert.ok(link.get('class'), html)
   })
 
-  it('shares one rule between a Button and a link of the same variant and size', async () => {
+  it('shares one rule between a button and a link of the same variant and size', async () => {
     let html = await renderToString(
       <html>
         <head />
         <body>
-          <Button variant="ghost">Cancel</Button>
-          <a href="/" mix={buttonVariants({ variant: 'ghost' })}>
+          <button mix={button({ variant: 'ghost' })}>Cancel</button>
+          <a href="/" mix={button({ variant: 'ghost' })}>
             Home
           </a>
         </body>

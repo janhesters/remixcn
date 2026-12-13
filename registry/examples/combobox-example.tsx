@@ -6,7 +6,7 @@ import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { ChevronDownIcon, Icon, LoaderIcon } from '#remixcn/lib/icons.tsx'
-import { Button, buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { Card, CardContent, CardFooter } from '#remixcn/ui/card.tsx'
 import {
   Combobox,
@@ -553,12 +553,12 @@ export const ComboboxWithForm = clientEntry(import.meta.url, function ComboboxWi
         </form>
       </CardContent>
       <CardFooter mix={rowStyles}>
-        <Button type="submit" form={formId}>
+        <button type="submit" form={formId} mix={button()}>
           Submit
-        </Button>
-        <Button type="reset" form={formId} variant="outline">
+        </button>
+        <button type="reset" form={formId} mix={button({ variant: 'outline' })}>
           Reset
-        </Button>
+        </button>
       </CardFooter>
     </Card>
   )
@@ -609,7 +609,7 @@ export const ComboboxInDialog = clientEntry(import.meta.url, function ComboboxIn
 
   return () => (
     <Dialog>
-      <DialogTrigger mix={buttonVariants({ variant: 'outline' })}>Open dialog</DialogTrigger>
+      <DialogTrigger mix={button({ variant: 'outline' })}>Open dialog</DialogTrigger>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Select framework</DialogTitle>
@@ -626,8 +626,8 @@ export const ComboboxInDialog = clientEntry(import.meta.url, function ComboboxIn
           </Combobox>
         </Field>
         <DialogFooter>
-          <DialogClose mix={buttonVariants({ variant: 'outline' })}>Cancel</DialogClose>
-          <DialogClose mix={buttonVariants()}>Confirm</DialogClose>
+          <DialogClose mix={button({ variant: 'outline' })}>Cancel</DialogClose>
+          <DialogClose mix={button()}>Confirm</DialogClose>
         </DialogFooter>
       </DialogContent>
     </Dialog>
@@ -664,10 +664,10 @@ export const ComboboxWithOtherInputs = clientEntry(import.meta.url, function Com
           </SelectGroup>
         </SelectContent>
       </Select>
-      <Button variant="outline" mix={fakeTriggerStyles}>
+      <button mix={[button({ variant: 'outline' }), fakeTriggerStyles]}>
         Select a framework
         <ChevronDownIcon />
-      </Button>
+      </button>
       <Input aria-label="Framework, input" placeholder="Select a framework" mix={otherWidth} />
       <InputGroup mix={otherWidth}>
         <InputGroupInput aria-label="Framework, input group" placeholder="Select a framework" />
@@ -710,9 +710,7 @@ export const ComboboxControlled = clientEntry(import.meta.url, function Combobox
             <FrameworkList />
           </ComboboxContent>
         </Combobox>
-        <Button variant="outline" mix={on('click', () => set(null))}>
-          Clear
-        </Button>
+        <button mix={[button({ variant: 'outline' }), on('click', () => set(null))]}>Clear</button>
       </div>
       <p role="status" mix={statusStyles}>
         {value ? `You chose ${value}.` : 'No framework chosen.'}

@@ -6,7 +6,7 @@ import { clientEntry, css, on } from 'remix/component'
 import type { Handle, MixValue, Props, RemixNode } from 'remix/component'
 
 import { mergeStyles, transition, visuallyHidden } from '#remixcn/lib/styles.ts'
-import { buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { HoverCard, hoverCardContent, hoverCardOpenChangeType, hoverCardTrigger } from '#remixcn/ui/hover-card.tsx'
 import type { HoverCardContentOptions } from '#remixcn/ui/hover-card.tsx'
 
@@ -175,7 +175,7 @@ export function InlineCitationCardTrigger(handle: Handle<InlineCitationCardTrigg
           {...props}
           type="button"
           aria-expanded={card.open ? 'true' : 'false'}
-          mix={[buttonVariants({ variant: 'secondary', size: 'xs' }), triggerStyles, mix, behavior]}
+          mix={[button({ variant: 'secondary', size: 'xs' }), triggerStyles, mix, behavior]}
         >
           {label}
         </button>
@@ -189,7 +189,7 @@ export function InlineCitationCardTrigger(handle: Handle<InlineCitationCardTrigg
         href={href}
         target="_blank"
         rel="noreferrer"
-        mix={[buttonVariants({ variant: 'secondary', size: 'xs' }), triggerStyles, mix, behavior]}
+        mix={[button({ variant: 'secondary', size: 'xs' }), triggerStyles, mix, behavior]}
       >
         {label}
         <span mix={hiddenStyles}> (opens in a new tab)</span>
