@@ -1,6 +1,6 @@
 # Kbd
 
-Native `<kbd>` elements for single keys and key combinations.
+Mixins for the native `<kbd>` elements of single keys and key combinations.
 
 - Source: `registry/ui/kbd.tsx`. Needs `registry/lib/theme.css`.
 - Examples: `registry/examples/kbd-example.tsx`. Run them with `bun run display-examples`.
@@ -9,21 +9,19 @@ Native `<kbd>` elements for single keys and key combinations.
 ## Usage
 
 ```tsx
-import { Kbd, KbdGroup } from '#remixcn/ui/kbd.tsx'
+import { kbd } from '#remixcn/ui/kbd.tsx'
 
-<KbdGroup>
-  <Kbd>Ctrl</Kbd>
+<kbd mix={kbd.group()}>
+  <kbd mix={kbd()}>Ctrl</kbd>
   <span>+</span>
-  <Kbd>B</Kbd>
-</KbdGroup>
+  <kbd mix={kbd()}>B</kbd>
+</kbd>
 ```
 
 ## API
 
-- `Kbd` renders a `<kbd>` for one key. It passes pointer presses through to the control around it.
-- `KbdGroup` renders an outer `<kbd>` for a combination, as HTML marks one up. It takes the theme's mono font at the size of the text around it, so a `+` between its keys keeps the sentence's size.
-
-Both take every native prop and `mix`, and render `data-slot="kbd"` or `"kbd-group"`. Inside a later Tooltip (`data-slot="tooltip-content"`), a key takes the tooltip's colors.
+- `kbd()` gives a `<kbd>` for one key its look and `data-slot="kbd"`. It passes pointer presses through to the control around it, and inside a Tooltip (`data-slot="tooltip-content"`) takes the tooltip's colors.
+- `kbd.group()` gives the outer `<kbd>` of a combination, as HTML marks one up, `data-slot="kbd-group"` and the theme's mono font at the size of the text around it, so a `+` between its keys keeps the sentence's size.
 
 ## Composition
 
@@ -34,7 +32,7 @@ Both take every native prop and `mix`, and render `data-slot="kbd"` or `"kbd-gro
 
 | Upstream | RemixCN | Notes |
 | --- | --- | --- |
-| `Kbd`, `KbdGroup` (both `<kbd>`) | Same | |
+| `Kbd`, `KbdGroup` (both `<kbd>`) | `kbd()` and `kbd.group()` on the `<kbd>` you render (R-1667) | |
 | `h-5 min-w-5 px-1 rounded-sm bg-muted text-xs` | Same measures, `min-height` instead of a fixed height | |
 | `pointer-events-none select-none` | Same | |
 | `in-data-[slot=tooltip-content]` colors | Same | |

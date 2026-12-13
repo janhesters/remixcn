@@ -5,17 +5,17 @@ import { Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'kbd',
   keywords: ['keyboard', 'key', 'shortcut', 'hotkey', 'kbd', 'samp'],
-  usage: `import { Kbd, KbdGroup } from '#remixcn/ui/kbd.tsx'
+  usage: `import { kbd } from '#remixcn/ui/kbd.tsx'
 
-<KbdGroup>
-  <Kbd>Ctrl</Kbd>
+<kbd mix={kbd.group()}>
+  <kbd mix={kbd()}>Ctrl</kbd>
   <span>+</span>
-  <Kbd>B</Kbd>
-</KbdGroup>`,
+  <kbd mix={kbd()}>B</kbd>
+</kbd>`,
   usageNotes: () => (
     <P>
-      Kbd renders native <Code>{'<kbd>'}</Code> elements. Put menu items and other output in <Code>{'<samp>'}</Code>{' '}
-      inside <Code>{'<kbd>'}</Code>.
+      Render the native <Code>{'<kbd>'}</Code> yourself. Put menu items and other output in <Code>{'<samp>'}</Code>{' '}
+      inside it.
     </P>
   ),
   examples: {

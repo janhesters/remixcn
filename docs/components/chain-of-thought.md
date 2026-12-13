@@ -38,7 +38,7 @@ The parts run in the browser inside your client entry, which owns the stream: re
 | `ChainOfThoughtContent` | A `TraceCollapsibleContent` with `keepMounted`, and a `Trace` for the steps | `TraceCollapsibleContent`'s props |
 | `ChainOfThoughtStep` | A `TraceLine`; a link with `href`; a row that opens with children | `label`, `status`, `description`, `icon`, `href`, `defaultOpen`, children (the detail) |
 | `ChainOfThoughtSearchResults` | A wrapping row for results | `div` props |
-| `ChainOfThoughtSearchResult` | A `secondary` `Badge` | `Badge`'s props |
+| `ChainOfThoughtSearchResult` | A `<span>` with `badge({ variant: 'secondary' })` | `span` props and `variant` |
 | `ChainOfThoughtImage` | A `figure` with a muted frame and a `figcaption` | `caption`, children (an `img` or `svg`) |
 | `ChainOfThoughtStatusIcon` | A spinner, an alert, an empty circle or a check | `status` |
 
