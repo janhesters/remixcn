@@ -5,7 +5,7 @@ import { Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'sheet',
   keywords: ['side panel', 'slide over', 'off-canvas', 'drawer', 'modal', 'side'],
-  usage: `import { buttonVariants } from '#remixcn/ui/button.tsx'
+  usage: `import { button } from '#remixcn/ui/button.tsx'
 import {
   Sheet,
   SheetClose,
@@ -18,7 +18,7 @@ import {
 } from '#remixcn/ui/sheet.tsx'
 
 <Sheet>
-  <SheetTrigger mix={buttonVariants({ variant: 'outline' })}>Filters</SheetTrigger>
+  <SheetTrigger mix={button({ variant: 'outline' })}>Filters</SheetTrigger>
   <SheetContent side="left">
     <SheetHeader>
       <SheetTitle>Filter invoices</SheetTitle>
@@ -26,7 +26,7 @@ import {
     </SheetHeader>
     …
     <SheetFooter>
-      <SheetClose mix={buttonVariants({ variant: 'outline' })}>Done</SheetClose>
+      <SheetClose mix={button({ variant: 'outline' })}>Done</SheetClose>
     </SheetFooter>
   </SheetContent>
 </Sheet>`,

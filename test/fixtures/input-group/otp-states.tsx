@@ -5,7 +5,7 @@
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { Field, FieldDescription, FieldLabel } from '#remixcn/ui/field.tsx'
 import {
   InputOTP,
@@ -66,17 +66,18 @@ export const ClearableCode = clientEntry(import.meta.url, function ClearableCode
             <InputOTPSlot index={5} />
           </InputOTPGroup>
         </InputOTP>
-        <Button
-          variant="outline"
-          size="sm"
+        <button
           disabled={value === ''}
-          mix={on('click', () => {
-            value = ''
-            void handle.update()
-          })}
+          mix={[
+            button({ variant: 'outline', size: 'sm' }),
+            on('click', () => {
+              value = ''
+              void handle.update()
+            }),
+          ]}
         >
           Clear
-        </Button>
+        </button>
       </div>
       <FieldDescription id="input-otp-clearable-status">
         {value === '' ? 'Enter your one-time password.' : `You entered: ${value}`}

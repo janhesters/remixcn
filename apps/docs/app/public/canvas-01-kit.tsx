@@ -8,7 +8,7 @@ import { css } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 
 import type { PresetStyle } from '../../../../packages/cli/src/preset.ts'
-import { Button } from '../../../../registry/ui/button.tsx'
+import { button } from '../../../../registry/ui/button.tsx'
 import { presetIcon } from './preset-icon.tsx'
 
 const CloseIcon = presetIcon('x')
@@ -134,9 +134,9 @@ export const canvasStyles = {
 /** The ghost icon button in a card's action slot, on a muted background, that would close the card in an app. */
 export function DismissButton(handle: Handle<{ label: string }>) {
   return () => (
-    <Button variant="ghost" size="icon-sm" aria-label={handle.props.label} mix={canvasStyles.dismiss}>
+    <button aria-label={handle.props.label} mix={[button({ variant: 'ghost', size: 'icon-sm' }), canvasStyles.dismiss]}>
       <CloseIcon />
-    </Button>
+    </button>
   )
 }
 

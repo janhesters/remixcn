@@ -9,7 +9,7 @@ import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { transition } from '#remixcn/lib/styles.ts'
 import { Bubble, BubbleContent } from '#remixcn/ui/bubble.tsx'
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import {
   CodeBlock,
   CodeBlockActions,
@@ -284,14 +284,12 @@ export const CodeBlockDemo = clientEntry(import.meta.url, function CodeBlockDemo
         </CodeBlockTitle>
         <CodeBlockActions>
           <WrapButton wrap={wrap} onToggle={() => ((wrap = !wrap), void handle.update())} />
-          <Button
-            variant="ghost"
-            size="icon-xs"
+          <button
             aria-label="Download"
-            mix={on('click', () => download(source, 'invoices.ts'))}
+            mix={[button({ variant: 'ghost', size: 'icon-xs' }), on('click', () => download(source, 'invoices.ts'))]}
           >
             <DownloadIcon />
-          </Button>
+          </button>
           <CodeBlockCopyButton value={source} />
         </CodeBlockActions>
       </CodeBlockHeader>
@@ -309,15 +307,13 @@ export const CodeBlockDemo = clientEntry(import.meta.url, function CodeBlockDemo
 /** A wrap toggle that says its state with aria-pressed. */
 function WrapButton(handle: Handle<{ wrap: boolean; onToggle: () => void }>) {
   return () => (
-    <Button
-      variant="ghost"
-      size="icon-xs"
+    <button
       aria-label="Wrap lines"
       aria-pressed={handle.props.wrap ? 'true' : 'false'}
-      mix={[pressedStyles, on('click', () => handle.props.onToggle())]}
+      mix={[button({ variant: 'ghost', size: 'icon-xs' }), pressedStyles, on('click', () => handle.props.onToggle())]}
     >
       <WrapTextIcon />
-    </Button>
+    </button>
   )
 }
 
@@ -337,14 +333,12 @@ export const CodeBlockWithActions = clientEntry(import.meta.url, function CodeBl
         </CodeBlockTitle>
         <CodeBlockActions>
           <WrapButton wrap={wrap} onToggle={() => ((wrap = !wrap), void handle.update())} />
-          <Button
-            variant="ghost"
-            size="icon-xs"
+          <button
             aria-label="Download"
-            mix={on('click', () => download(lint, 'lint.log'))}
+            mix={[button({ variant: 'ghost', size: 'icon-xs' }), on('click', () => download(lint, 'lint.log'))]}
           >
             <DownloadIcon />
-          </Button>
+          </button>
           <CodeBlockCopyButton value={lint} />
         </CodeBlockActions>
       </CodeBlockHeader>
@@ -466,12 +460,11 @@ export const CodeBlockShowMore = clientEntry(
             {code}
           </CodeBlockContent>
           <CodeBlockFooter mix={centerStyles}>
-            <Button
-              variant="ghost"
-              size="xs"
+            <button
               aria-expanded={expanded ? 'true' : 'false'}
               aria-controls={content}
               mix={[
+                button({ variant: 'ghost', size: 'xs' }),
                 chevronStyles,
                 on('click', () => {
                   expanded = !expanded
@@ -481,7 +474,7 @@ export const CodeBlockShowMore = clientEntry(
             >
               <ChevronDownIcon data-icon="inline-start" />
               {expanded ? 'Show less' : 'Show more'}
-            </Button>
+            </button>
           </CodeBlockFooter>
         </CodeBlock>
       )
@@ -515,12 +508,11 @@ export const CodeBlockMaxHeight = clientEntry(import.meta.url, function CodeBloc
           {code}
         </CodeBlockContent>
         <CodeBlockFooter mix={centerStyles}>
-          <Button
-            variant="ghost"
-            size="xs"
+          <button
             aria-expanded={expanded ? 'true' : 'false'}
             aria-controls={content}
             mix={[
+              button({ variant: 'ghost', size: 'xs' }),
               chevronStyles,
               on('click', () => {
                 expanded = !expanded
@@ -530,7 +522,7 @@ export const CodeBlockMaxHeight = clientEntry(import.meta.url, function CodeBloc
           >
             <ChevronDownIcon data-icon="inline-start" />
             {expanded ? 'Show less' : 'Show more'}
-          </Button>
+          </button>
         </CodeBlockFooter>
       </CodeBlock>
     )
@@ -869,10 +861,10 @@ export const CodeBlockMarkdown = clientEntry(
             </MessageContent>
           </Message>
           <div mix={replayRow}>
-            <Button variant="outline" size="sm" disabled={!done} mix={on('click', replay)}>
+            <button disabled={!done} mix={[button({ variant: 'outline', size: 'sm' }), on('click', replay)]}>
               <ReplayIcon data-icon="inline-start" />
               Replay
-            </Button>
+            </button>
           </div>
         </div>
       )
@@ -1309,10 +1301,10 @@ export const CodeBlockStreaming = clientEntry(
             </CodeBlockContent>
           </CodeBlock>
           <div mix={rowStyles}>
-            <Button variant="outline" size="sm" disabled={!done} mix={on('click', replay)}>
+            <button disabled={!done} mix={[button({ variant: 'outline', size: 'sm' }), on('click', replay)]}>
               <ReplayIcon data-icon="inline-start" />
               Replay
-            </Button>
+            </button>
           </div>
         </div>
       )
@@ -1358,9 +1350,9 @@ export const CodeBlockInForm = clientEntry(
             <CodeBlockContent>{command}</CodeBlockContent>
           </CodeBlock>
           <div mix={rowStyles}>
-            <Button type="submit" name="intent" value="send-steps">
+            <button type="submit" name="intent" value="send-steps" mix={button()}>
               Send steps
-            </Button>
+            </button>
           </div>
         </form>
       )

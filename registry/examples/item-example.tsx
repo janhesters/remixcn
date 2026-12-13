@@ -10,7 +10,7 @@ import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { mirrorInRtl } from '#remixcn/lib/styles.ts'
 import { Avatar, AvatarFallback, AvatarImage } from '#remixcn/ui/avatar.tsx'
 import { Badge } from '#remixcn/ui/badge.tsx'
-import { Button, buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -46,7 +46,7 @@ const linkColumn = column('28rem', 4)
 const grayscaleStyles = css({ filter: 'grayscale(1)' })
 const roundStyles = css({ borderRadius: '9999px' })
 // css() names a rule by its declarations, so this one must differ from roundStyles to be a rule
-// of its own. After buttonVariants() in the same mix, it renders after the ghost button's rule
+// of its own. After button() in the same mix, it renders after the ghost button's rule
 // and wins over its corners. The value is Tailwind's rounded-full.
 const roundGhostStyles = css({ borderRadius: 'calc(infinity * 1px)' })
 const iconStyles = (size: number) => css({ '& svg': { width: space(size), height: space(size) } })
@@ -149,9 +149,7 @@ export function ItemDemo() {
           <ItemDescription>A simple item with title and description.</ItemDescription>
         </ItemContent>
         <ItemActions>
-          <Button variant="outline" size="sm">
-            Action
-          </Button>
+          <button mix={button({ variant: 'outline', size: 'sm' })}>Action</button>
         </ItemActions>
       </Item>
       <a href="#verified" mix={[itemVariants({ variant: 'outline', size: 'sm' }), onwardStyles]}>
@@ -232,9 +230,7 @@ export function ItemIcon() {
           <ItemDescription>New login detected from unknown device.</ItemDescription>
         </ItemContent>
         <ItemActions>
-          <Button size="sm" variant="outline">
-            Review
-          </Button>
+          <button mix={button({ variant: 'outline', size: 'sm' })}>Review</button>
         </ItemActions>
       </Item>
     </div>
@@ -266,9 +262,9 @@ export function ItemAvatar() {
           <ItemDescription>Last seen 5 months ago</ItemDescription>
         </ItemContent>
         <ItemActions>
-          <Button size="icon-sm" variant="outline" aria-label="Invite" mix={roundStyles}>
+          <button aria-label="Invite" mix={[button({ variant: 'outline', size: 'icon-sm' }), roundStyles]}>
             <PlusIcon />
-          </Button>
+          </button>
         </ItemActions>
       </Item>
       <Item variant="outline">
@@ -287,9 +283,7 @@ export function ItemAvatar() {
           <ItemDescription>Invite your team to collaborate on this project.</ItemDescription>
         </ItemContent>
         <ItemActions>
-          <Button size="sm" variant="outline">
-            Invite
-          </Button>
+          <button mix={button({ variant: 'outline', size: 'sm' })}>Invite</button>
         </ItemActions>
       </Item>
     </div>
@@ -382,7 +376,7 @@ export function ItemGroupWithActions() {
             <button
               type="button"
               aria-label={`Add ${person.username}`}
-              mix={[buttonVariants({ variant: 'ghost', size: 'icon' }), roundGhostStyles]}
+              mix={[button({ variant: 'ghost', size: 'icon' }), roundGhostStyles]}
             >
               <PlusIcon />
             </button>
@@ -476,7 +470,7 @@ const menuDescriptionStyles = css({ lineHeight: 1 })
 export const ItemDropdown = clientEntry(import.meta.url, function ItemDropdown() {
   return () => (
     <DropdownMenu>
-      <DropdownMenuTrigger mix={buttonVariants({ variant: 'outline' })}>
+      <DropdownMenuTrigger mix={button({ variant: 'outline' })}>
         Select <ChevronDownIcon />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" mix={menuStyles}>
@@ -513,9 +507,7 @@ export function ItemRtl() {
           <ItemDescription>عنصر بسيط يحتوي على عنوان ووصف.</ItemDescription>
         </ItemContent>
         <ItemActions>
-          <Button variant="outline" size="sm">
-            إجراء
-          </Button>
+          <button mix={button({ variant: 'outline', size: 'sm' })}>إجراء</button>
         </ItemActions>
       </Item>
       <a href="#verified" mix={[itemVariants({ variant: 'outline', size: 'sm' }), onwardStyles]}>
@@ -549,9 +541,7 @@ export function ItemVariantsAndSizes() {
               <ItemDescription>Acme Labs has 3 open invoices.</ItemDescription>
             </ItemContent>
             <ItemActions>
-              <Button size="sm" variant="outline">
-                Remind
-              </Button>
+              <button mix={button({ variant: 'outline', size: 'sm' })}>Remind</button>
             </ItemActions>
           </Item>
         )),
@@ -573,9 +563,7 @@ export function ItemWithMedia() {
           <ItemDescription>Customers get a reminder 3 days after the due date.</ItemDescription>
         </ItemContent>
         <ItemActions>
-          <Button size="sm" variant="outline">
-            Change
-          </Button>
+          <button mix={button({ variant: 'outline', size: 'sm' })}>Change</button>
         </ItemActions>
       </Item>
       <Item variant="outline">
@@ -656,9 +644,7 @@ export function ItemWithHeaderAndFooter() {
       </ItemContent>
       <ItemFooter>
         <span>€1,200.00</span>
-        <Button size="sm" variant="outline">
-          Remind
-        </Button>
+        <button mix={button({ variant: 'outline', size: 'sm' })}>Remind</button>
       </ItemFooter>
     </Item>
   )

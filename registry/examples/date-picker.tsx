@@ -16,7 +16,7 @@ import {
 } from '#remixcn/lib/civil-date.ts'
 import type { CivilDate } from '#remixcn/lib/civil-date.ts'
 import { CalendarIcon, ChevronDownIcon, XIcon } from '#remixcn/lib/icons.tsx'
-import { buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { Calendar, getCalendarFocusTarget } from '#remixcn/ui/calendar.tsx'
 import type { CalendarLabels, DateRange } from '#remixcn/ui/calendar.tsx'
 import { describedBy, Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '#remixcn/ui/field.tsx'
@@ -122,7 +122,7 @@ export const DatePickerDemo = clientEntry(import.meta.url, function DatePickerDe
         <PopoverTrigger
           id={id.trigger}
           data-empty={date ? undefined : ''}
-          mix={[buttonVariants({ variant: 'outline' }), spreadTriggerStyles, fieldWidth(13.25)]}
+          mix={[button({ variant: 'outline' }), spreadTriggerStyles, fieldWidth(13.25)]}
         >
           {date ? longDate(date, locale) : <span>Pick a date</span>}
           <ChevronDownIcon data-icon="inline-end" />
@@ -167,7 +167,7 @@ export const DatePickerBasic = clientEntry(import.meta.url, function DatePickerB
           <PopoverTrigger
             id={id.trigger}
             aria-labelledby={`${id.label} ${id.trigger}`}
-            mix={[buttonVariants({ variant: 'outline' }), triggerStyles]}
+            mix={[button({ variant: 'outline' }), triggerStyles]}
           >
             {date ? longDate(date, locale) : <span>Pick a date</span>}
           </PopoverTrigger>
@@ -217,7 +217,7 @@ export const DatePickerRange = clientEntry(import.meta.url, function DatePickerR
             id={id.trigger}
             aria-labelledby={`${id.label} ${id.trigger}`}
             data-empty={range ? undefined : ''}
-            mix={[buttonVariants({ variant: 'outline' }), triggerStyles, rangeTriggerStyles]}
+            mix={[button({ variant: 'outline' }), triggerStyles, rangeTriggerStyles]}
           >
             <CalendarIcon data-icon="inline-start" />
             {label ?? <span>Pick a date</span>}
@@ -271,7 +271,7 @@ export const DatePickerDateOfBirth = clientEntry(
             <PopoverTrigger
               id={id.trigger}
               aria-labelledby={`${id.label} ${id.trigger}`}
-              mix={[buttonVariants({ variant: 'outline' }), triggerStyles]}
+              mix={[button({ variant: 'outline' }), triggerStyles]}
             >
               {date ? formatCivilDate(date, locale, { dateStyle: 'medium' }) : 'Select date'}
             </PopoverTrigger>
@@ -494,7 +494,7 @@ export const DatePickerTime = clientEntry(import.meta.url, function DatePickerTi
             <PopoverTrigger
               id={id.trigger}
               aria-labelledby={`${id.label} ${id.trigger}`}
-              mix={[buttonVariants({ variant: 'outline' }), spreadTriggerStyles]}
+              mix={[button({ variant: 'outline' }), spreadTriggerStyles]}
             >
               {date ? formatCivilDate(date, locale, { dateStyle: 'medium' }) : 'Select date'}
               <ChevronDownIcon data-icon="inline-end" />
@@ -580,7 +580,7 @@ export const DatePickerRtl = clientEntry(
             dir="rtl"
             lang={text.locale}
             data-empty={date ? undefined : ''}
-            mix={[buttonVariants({ variant: 'outline' }), spreadTriggerStyles, fieldWidth(13.25)]}
+            mix={[button({ variant: 'outline' }), spreadTriggerStyles, fieldWidth(13.25)]}
           >
             {date ? longDate(date, text.locale) : <span>{text.placeholder}</span>}
             <ChevronDownIcon data-icon="inline-end" />

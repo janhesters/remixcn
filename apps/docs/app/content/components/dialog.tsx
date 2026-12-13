@@ -5,7 +5,7 @@ import { Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'dialog',
   keywords: ['modal', 'popup', 'window', 'overlay', 'lightbox', 'showModal'],
-  usage: `import { buttonVariants } from '#remixcn/ui/button.tsx'
+  usage: `import { button } from '#remixcn/ui/button.tsx'
 import {
   Dialog,
   DialogClose,
@@ -18,7 +18,7 @@ import {
 } from '#remixcn/ui/dialog.tsx'
 
 <Dialog>
-  <DialogTrigger mix={buttonVariants({ variant: 'outline' })}>Edit customer</DialogTrigger>
+  <DialogTrigger mix={button({ variant: 'outline' })}>Edit customer</DialogTrigger>
   <DialogContent>
     <DialogHeader>
       <DialogTitle>Edit customer</DialogTitle>
@@ -26,7 +26,7 @@ import {
     </DialogHeader>
     …
     <DialogFooter>
-      <DialogClose mix={buttonVariants({ variant: 'outline' })}>Cancel</DialogClose>
+      <DialogClose mix={button({ variant: 'outline' })}>Cancel</DialogClose>
     </DialogFooter>
   </DialogContent>
 </Dialog>`,

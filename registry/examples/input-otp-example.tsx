@@ -7,7 +7,7 @@ import type { Handle } from 'remix/component'
 
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
 import { Field, FieldDescription, FieldError, FieldLabel } from '#remixcn/ui/field.tsx'
 import {
@@ -266,17 +266,18 @@ export const InputOTPForm = clientEntry(import.meta.url, function InputOTPForm(h
           <Field>
             <div mix={labelRowStyles}>
               <FieldLabel for="input-otp-demo-form-code">Verification code</FieldLabel>
-              <Button
-                variant="outline"
-                size="xs"
-                mix={on('click', () => {
-                  resent++
-                  void handle.update()
-                })}
+              <button
+                mix={[
+                  button({ variant: 'outline', size: 'xs' }),
+                  on('click', () => {
+                    resent++
+                    void handle.update()
+                  }),
+                ]}
               >
                 <RefreshIcon data-icon="inline-start" />
                 Resend Code
-              </Button>
+              </button>
             </div>
             <InputOTP
               id="input-otp-demo-form-code"
@@ -308,9 +309,9 @@ export const InputOTPForm = clientEntry(import.meta.url, function InputOTPForm(h
       </CardContent>
       <CardFooter>
         <div mix={footerStyles}>
-          <Button type="submit" form="input-otp-demo-form" mix={fullStyles}>
+          <button type="submit" form="input-otp-demo-form" mix={[button(), fullStyles]}>
             Verify
-          </Button>
+          </button>
           <p mix={mutedStyles}>
             Having trouble signing in? <a href="#input-otp-demo-form">Contact support</a>.
           </p>

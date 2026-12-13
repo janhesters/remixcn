@@ -5,7 +5,7 @@ import { Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'popover',
   keywords: ['popup', 'floating', 'dropdown panel', 'anchor', 'non-modal dialog', 'top layer'],
-  usage: `import { buttonVariants } from '#remixcn/ui/button.tsx'
+  usage: `import { button } from '#remixcn/ui/button.tsx'
 import {
   Popover,
   PopoverContent,
@@ -16,7 +16,7 @@ import {
 } from '#remixcn/ui/popover.tsx'
 
 <Popover>
-  <PopoverTrigger mix={buttonVariants({ variant: 'outline' })}>Payment terms</PopoverTrigger>
+  <PopoverTrigger mix={button({ variant: 'outline' })}>Payment terms</PopoverTrigger>
   <PopoverContent align="start">
     <PopoverHeader>
       <PopoverTitle>Payment terms</PopoverTitle>

@@ -2,8 +2,10 @@ import * as assert from 'remix/assert'
 import { describe } from 'remix/test'
 
 import { contrastRatio } from '../scripts/color.ts'
+import { findAccessibilityViolations } from './accessibility.ts'
 import { open } from './button.ts'
 import { assertCleanupsEnd, cleanupTimeout } from './cleanup-fixture.ts'
+import { createHold } from './held-entry.ts'
 import { probe } from './phases.ts'
 import { suppressValidationMessages } from './validation.ts'
 
@@ -145,6 +147,42 @@ describe('Button examples', () => {
 
     await example(static_, 'Form').getByRole('button', { name: 'Schedule' }).click()
     assert.deepEqual((await received(static_)).fields, ['email=billing@acme.example', 'intent=schedule'])
+  })
+
+  it('stay natively disabled until a late entry module hydrates them, then keep focus with aria-disabled', async (t) => {
+    let { newContext } = await open(t, { hydrate: false })
+    let page = await (await newContext()).newPage()
+    let hold = createHold(t)
+    await hold.attach(page, /entry\.ts/)
+    // A module script holds DOMContentLoaded, so wait for the server's HTML instead.
+    await page.goto('/', { waitUntil: 'commit' })
+    let fewer = page.getByRole('button', { name: 'Fewer invoices' })
+    await fewer.waitFor()
+
+    assert.equal(await fewer.isDisabled(), true, 'the server HTML')
+    assert.equal(await fewer.getAttribute('aria-disabled'), null, 'the server HTML')
+    assert.equal(await fewer.getAttribute('type'), 'button', 'the server HTML')
+
+    hold.release()
+    await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+    await page.waitForFunction(
+      () => document.querySelector('[aria-label="Fewer invoices"]')?.getAttribute('aria-disabled') === 'true',
+    )
+    assert.equal(await fewer.evaluate((element: HTMLButtonElement) => element.disabled), false, 'once it hydrates')
+
+    await fewer.focus()
+    await page.keyboard.press('Enter')
+    assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('aria-label')), 'Fewer invoices')
+    let stepper = fewer.locator('xpath=..')
+    assert.equal(await stepper.locator('output').textContent(), '1', 'a disabled press changes nothing')
+  })
+
+  it('pass axe-core in both themes, with focusable disabled and loading buttons', async (t) => {
+    let { page } = await open(t)
+    for (let colorScheme of ['light', 'dark'] as const) {
+      await page.emulateMedia({ colorScheme })
+      assert.deepEqual(await findAccessibilityViolations(page), [], colorScheme)
+    }
   })
 
   it('stay natively disabled when the page renders them outside a client entry, also after hydration', async (t) => {

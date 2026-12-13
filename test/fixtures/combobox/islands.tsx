@@ -4,7 +4,7 @@
 import { clientEntry, css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import {
   Combobox,
   ComboboxChip,
@@ -92,10 +92,12 @@ export const EmptyValueChoices = clientEntry(import.meta.url, function EmptyValu
         </Field>
       </FieldGroup>
       <div mix={rowStyles}>
-        <Button type="submit">Submit</Button>
-        <Button type="reset" variant="outline">
+        <button type="submit" mix={button()}>
+          Submit
+        </button>
+        <button type="reset" mix={button({ variant: 'outline' })}>
           Reset
-        </Button>
+        </button>
       </div>
     </form>
   )
@@ -147,7 +149,9 @@ export const ListedEmptyValueChoices = clientEntry(import.meta.url, function Lis
         </Field>
       </FieldGroup>
       <div mix={rowStyles}>
-        <Button type="submit">Submit</Button>
+        <button type="submit" mix={button()}>
+          Submit
+        </button>
       </div>
     </form>
   )

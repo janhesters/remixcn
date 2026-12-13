@@ -5,16 +5,17 @@ import { Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'button',
   keywords: ['link', 'submit', 'form', 'loading', 'variant', 'icon button'],
-  usage: `import { Button, buttonVariants } from '#remixcn/ui/button.tsx'
+  usage: `import { button } from '#remixcn/ui/button.tsx'
 
-<Button variant="outline">Archive</Button>
-<Button type="submit" name="intent" value="send">Send reminder</Button>
-<a href="/invoices" mix={buttonVariants({ variant: 'outline' })}>View invoices</a>`,
+<button mix={button({ variant: 'outline', size: 'sm' })}>Archive</button>
+<a href="/invoices" mix={button()}>View invoices</a>
+<button disabled={saving} mix={button({ focusableWhenDisabled: true })}>Save</button>`,
   usageNotes: () => (
     <P>
-      A button's <Code>type</Code> is <Code>button</Code> unless you say <Code>submit</Code> or <Code>reset</Code>, so
-      it never sends a form by accident. Give a link a button's look with <Code>buttonVariants()</Code>: it stays a link
-      and works without JavaScript.
+      You render the element and <Code>button()</Code> gives it the look, as Remix UI's <Code>button()</Code> does, with
+      the look included. On a <Code>{'<button>'}</Code>, <Code>type</Code> is <Code>button</Code> unless you say{' '}
+      <Code>submit</Code> or <Code>reset</Code>, so it never sends a form by accident. A link keeps its role and works
+      without JavaScript.
     </P>
   ),
   examples: {
@@ -46,7 +47,7 @@ export const page = componentPage({
   },
   keyboard: [
     ['Tab', 'Moves focus to the button, also to a disabled one with focusableWhenDisabled.'],
-    ['Enter, Space', 'Presses the button. Enter follows a link styled with buttonVariants().'],
+    ['Enter, Space', 'Presses the button. Enter follows a link with button().'],
   ],
   accessibility: () => (
     <List>
@@ -55,8 +56,8 @@ export const page = componentPage({
         themselves from assistive technology.
       </li>
       <li>
-        While it works, set <Code>disabled</Code> with <Code>focusableWhenDisabled</Code>: focus stays on the button,
-        presses do nothing, and a status says when it's done.
+        While it works, set <Code>disabled</Code> and pass <Code>focusableWhenDisabled: true</Code>: focus stays on the
+        button, which says <Code>aria-disabled="true"</Code>, presses do nothing, and a status says when it's done.
       </li>
       <li>Text is 4.5:1 or more in every variant, at rest and on hover, in both themes.</li>
     </List>
@@ -70,7 +71,7 @@ export const page = componentPage({
   ),
   withoutJavaScript: () => (
     <P>
-      Button is a native element and needs no script: it submits, resets and follows links before any script runs. A{' '}
+      Your element is native and needs no script: it submits, resets and follows links before any script runs. A{' '}
       <Code>focusableWhenDisabled</Code> button is natively disabled until the browser runs it.
     </P>
   ),

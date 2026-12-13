@@ -9,7 +9,7 @@ import type { Handle } from 'remix/component'
 
 import { CheckIcon, CircleAlertIcon, CopyIcon } from '../../../../registry/lib/icons.tsx'
 import { visuallyHidden } from '../../../../registry/lib/styles.ts'
-import { Button } from '../../../../registry/ui/button.tsx'
+import { button } from '../../../../registry/ui/button.tsx'
 
 export interface CopyPromptProps {
   /** The prompt the button copies, as plain text. */
@@ -95,14 +95,12 @@ export const CopyPrompt = clientEntry(import.meta.url, function CopyPrompt(handl
 
     return (
       <div data-docs-copy-prompt="">
-        <Button
-          variant="ghost"
-          size="xs"
+        <button
           data-docs-copy-prompt-button=""
           data-copied={state === 'copied' ? '' : undefined}
           data-copy-failed={state === 'failed' ? '' : undefined}
           disabled={!running}
-          mix={[styles, copy]}
+          mix={[button({ variant: 'ghost', size: 'xs' }), styles, copy]}
         >
           {state === 'copied' ? (
             <CheckIcon data-icon="inline-start" />
@@ -112,7 +110,7 @@ export const CopyPrompt = clientEntry(import.meta.url, function CopyPrompt(handl
             <CopyIcon data-icon="inline-start" />
           )}
           Copy prompt for your agent
-        </Button>
+        </button>
         <span role="status" data-docs-copy-prompt-status="" mix={hidden}>
           {status}
         </span>

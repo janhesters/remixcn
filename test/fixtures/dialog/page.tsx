@@ -35,7 +35,7 @@ import {
   SheetSides,
   SheetWithForm,
 } from '../../../registry/examples/sheet-example.tsx'
-import { buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import {
   Dialog,
   DialogClose,
@@ -253,14 +253,14 @@ export function DialogExamples(handle: Handle<{ stylesheets: string[]; script: S
               wide
             >
               <Dialog>
-                <DialogTrigger mix={buttonVariants({ variant: 'outline' })}>Open native dialog</DialogTrigger>
+                <DialogTrigger mix={button({ variant: 'outline' })}>Open native dialog</DialogTrigger>
                 <DialogContent>
                   <DialogHeader>
                     <DialogTitle>Native dialog</DialogTitle>
                     <DialogDescription>No script runs this dialog. The browser opens and closes it.</DialogDescription>
                   </DialogHeader>
                   <DialogFooter>
-                    <DialogClose mix={buttonVariants({ variant: 'outline' })}>Close</DialogClose>
+                    <DialogClose mix={button({ variant: 'outline' })}>Close</DialogClose>
                   </DialogFooter>
                 </DialogContent>
               </Dialog>

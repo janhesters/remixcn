@@ -9,7 +9,7 @@ import type { Handle } from 'remix/component'
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { mirrorInRtl } from '#remixcn/lib/styles.ts'
-import { Button, buttonSizes, buttonVariantNames, buttonVariants } from '#remixcn/ui/button.tsx'
+import { button, buttonSizes, buttonVariantNames } from '#remixcn/ui/button.tsx'
 import { ButtonGroup } from '#remixcn/ui/button-group.tsx'
 import {
   DropdownMenu,
@@ -248,10 +248,10 @@ const menuStyles = css({ width: space(40) })
 export function ButtonDemo() {
   return () => (
     <div mix={demoRowStyles}>
-      <Button variant="outline">Button</Button>
-      <Button variant="outline" size="icon" aria-label="Submit">
+      <button mix={button({ variant: 'outline' })}>Button</button>
+      <button aria-label="Submit" mix={button({ variant: 'outline', size: 'icon' })}>
         <ArrowUpIcon />
-      </Button>
+      </button>
     </div>
   )
 }
@@ -269,12 +269,10 @@ export function ButtonSize() {
     <div mix={sizeStyles}>
       {sizes.map(([size, iconSize, label]) => (
         <div key={size} mix={sizePairStyles}>
-          <Button size={size} variant="outline">
-            {label}
-          </Button>
-          <Button size={iconSize} aria-label="Submit" variant="outline">
+          <button mix={button({ variant: 'outline', size })}>{label}</button>
+          <button aria-label="Submit" mix={button({ variant: 'outline', size: iconSize })}>
             <ArrowUpRightIcon />
-          </Button>
+          </button>
         </div>
       ))}
     </div>
@@ -283,40 +281,40 @@ export function ButtonSize() {
 
 /** The default variant: a filled primary action. */
 export function ButtonDefault() {
-  return () => <Button>Button</Button>
+  return () => <button mix={button()}>Button</button>
 }
 
 /** The outline variant. */
 export function ButtonOutline() {
-  return () => <Button variant="outline">Outline</Button>
+  return () => <button mix={button({ variant: 'outline' })}>Outline</button>
 }
 
 /** The secondary variant. */
 export function ButtonSecondary() {
-  return () => <Button variant="secondary">Secondary</Button>
+  return () => <button mix={button({ variant: 'secondary' })}>Secondary</button>
 }
 
 /** The ghost variant, which shows a background only on hover. */
 export function ButtonGhost() {
-  return () => <Button variant="ghost">Ghost</Button>
+  return () => <button mix={button({ variant: 'ghost' })}>Ghost</button>
 }
 
 /** The destructive variant, for an action that deletes or can't be undone. */
 export function ButtonDestructive() {
-  return () => <Button variant="destructive">Destructive</Button>
+  return () => <button mix={button({ variant: 'destructive' })}>Destructive</button>
 }
 
 /** The link variant: a button that looks like a link. */
 export function ButtonLink() {
-  return () => <Button variant="link">Link</Button>
+  return () => <button mix={button({ variant: 'link' })}>Link</button>
 }
 
 /** An icon button. Its aria-label names the action, since no text shows. */
 export function ButtonIcon() {
   return () => (
-    <Button variant="outline" size="icon" aria-label="Upgrade">
+    <button aria-label="Upgrade" mix={button({ variant: 'outline', size: 'icon' })}>
       <CircleFadingArrowUpIcon />
-    </Button>
+    </button>
   )
 }
 
@@ -324,13 +322,13 @@ export function ButtonIcon() {
 export function ButtonWithIcon() {
   return () => (
     <div mix={pairStyles}>
-      <Button variant="outline">
+      <button mix={button({ variant: 'outline' })}>
         <GitBranchIcon data-icon="inline-start" /> New Branch
-      </Button>
-      <Button variant="outline">
+      </button>
+      <button mix={button({ variant: 'outline' })}>
         Fork
         <GitForkIcon data-icon="inline-end" />
-      </Button>
+      </button>
     </div>
   )
 }
@@ -339,10 +337,10 @@ export function ButtonWithIcon() {
 export function ButtonRounded() {
   return () => (
     <div mix={pairStyles}>
-      <Button mix={roundStyles}>Get Started</Button>
-      <Button variant="outline" size="icon" aria-label="Scroll to top" mix={roundStyles}>
+      <button mix={[button(), roundStyles]}>Get Started</button>
+      <button aria-label="Scroll to top" mix={[button({ variant: 'outline', size: 'icon' }), roundStyles]}>
         <ArrowUpIcon />
-      </Button>
+      </button>
     </div>
   )
 }
@@ -351,14 +349,14 @@ export function ButtonRounded() {
 export function ButtonSpinner() {
   return () => (
     <div mix={pairStyles}>
-      <Button variant="outline" disabled>
+      <button disabled mix={button({ variant: 'outline' })}>
         <Spinner decorative data-icon="inline-start" />
         Generating
-      </Button>
-      <Button variant="secondary" disabled>
+      </button>
+      <button disabled mix={button({ variant: 'secondary' })}>
         Downloading
         <Spinner decorative data-icon="inline-end" />
-      </Button>
+      </button>
     </div>
   )
 }
@@ -371,20 +369,20 @@ export const ButtonInGroup = clientEntry(import.meta.url, function ButtonInGroup
   return () => (
     <ButtonGroup aria-label="Message actions">
       <ButtonGroup mix={hiddenOnPhoneStyles}>
-        <Button variant="outline" size="icon" aria-label="Go Back">
+        <button aria-label="Go Back" mix={button({ variant: 'outline', size: 'icon' })}>
           <ArrowLeftIcon />
-        </Button>
+        </button>
       </ButtonGroup>
       <ButtonGroup>
-        <Button variant="outline">Archive</Button>
-        <Button variant="outline">Report</Button>
+        <button mix={button({ variant: 'outline' })}>Archive</button>
+        <button mix={button({ variant: 'outline' })}>Report</button>
       </ButtonGroup>
       <ButtonGroup>
-        <Button variant="outline">Snooze</Button>
+        <button mix={button({ variant: 'outline' })}>Snooze</button>
         <DropdownMenu>
-          <Button variant="outline" size="icon" aria-label="More Options" mix={dropdownMenuTrigger()}>
+          <button aria-label="More Options" mix={[button({ variant: 'outline', size: 'icon' }), dropdownMenuTrigger()]}>
             <EllipsisIcon />
-          </Button>
+          </button>
           <DropdownMenuContent align="end" mix={menuStyles}>
             <DropdownMenuGroup>
               <DropdownMenuItem>
@@ -438,10 +436,10 @@ export const ButtonInGroup = clientEntry(import.meta.url, function ButtonInGroup
   )
 })
 
-/** A native link with a button's look from buttonVariants(). It stays a link and navigates without JavaScript. */
+/** A native link with the look of a button from button(). It stays a link and navigates without JavaScript. */
 export function ButtonLogin() {
   return () => (
-    <a href="#login" mix={buttonVariants({ variant: 'secondary', size: 'sm' })}>
+    <a href="#login" mix={button({ variant: 'secondary', size: 'sm' })}>
       Login
     </a>
   )
@@ -454,17 +452,17 @@ const onwardStyles = css({ '& svg': mirrorInRtl })
 export function ButtonRtl() {
   return () => (
     <div dir="rtl" lang="ar" mix={demoRowStyles}>
-      <Button variant="outline">زر</Button>
-      <Button variant="destructive">حذف</Button>
-      <Button variant="outline" mix={onwardStyles}>
+      <button mix={button({ variant: 'outline' })}>زر</button>
+      <button mix={button({ variant: 'destructive' })}>حذف</button>
+      <button mix={[button({ variant: 'outline' }), onwardStyles]}>
         إرسال <ArrowRightIcon data-icon="inline-end" />
-      </Button>
-      <Button variant="outline" size="icon" aria-label="إضافة">
+      </button>
+      <button aria-label="إضافة" mix={button({ variant: 'outline', size: 'icon' })}>
         <PlusIcon />
-      </Button>
-      <Button variant="secondary" disabled>
+      </button>
+      <button disabled mix={button({ variant: 'secondary' })}>
         <Spinner decorative data-icon="inline-start" /> جاري التحميل
-      </Button>
+      </button>
     </div>
   )
 }
@@ -476,9 +474,9 @@ export function ButtonVariantsAndSizes() {
       {(['xs', 'sm', 'default', 'lg'] as const).map((size) => (
         <div key={size} mix={rowStyles}>
           {buttonVariantNames.map((variant) => (
-            <Button key={variant} size={size} variant={variant}>
+            <button key={variant} mix={button({ variant, size })}>
               {variant === 'default' ? 'Send' : variant[0].toUpperCase() + variant.slice(1)}
-            </Button>
+            </button>
           ))}
         </div>
       ))}
@@ -490,18 +488,18 @@ export function ButtonVariantsAndSizes() {
 export function ButtonWithIcons() {
   return () => (
     <div mix={rowStyles}>
-      <Button variant="outline">
+      <button mix={button({ variant: 'outline' })}>
         <PlusIcon data-icon="inline-start" />
         New invoice
-      </Button>
-      <Button mix={onwardStyles}>
+      </button>
+      <button mix={[button(), onwardStyles]}>
         Continue
         <ArrowRightIcon data-icon="inline-end" />
-      </Button>
-      <Button variant="destructive" size="sm">
+      </button>
+      <button mix={button({ variant: 'destructive', size: 'sm' })}>
         <TrashIcon data-icon="inline-start" />
         Delete draft
-      </Button>
+      </button>
     </div>
   )
 }
@@ -513,16 +511,16 @@ export function ButtonIconOnly() {
   return () => (
     <div mix={rowStyles}>
       {sizes.map((size) => (
-        <Button key={size} size={size} variant="outline" aria-label="Add a line item">
+        <button key={size} aria-label="Add a line item" mix={button({ variant: 'outline', size })}>
           <PlusIcon />
-        </Button>
+        </button>
       ))}
-      <Button size="icon" variant="destructive" aria-label="Delete invoice INV-0042">
+      <button aria-label="Delete invoice INV-0042" mix={button({ variant: 'destructive', size: 'icon' })}>
         <TrashIcon />
-      </Button>
-      <Button size="icon" aria-label="Continue to payment" mix={onwardStyles}>
+      </button>
+      <button aria-label="Continue to payment" mix={[button({ size: 'icon' }), onwardStyles]}>
         <ArrowRightIcon />
-      </Button>
+      </button>
     </div>
   )
 }
@@ -531,13 +529,13 @@ export function ButtonIconOnly() {
 export function ButtonAsLink() {
   return () => (
     <div mix={rowStyles}>
-      <a href="#invoices" mix={buttonVariants()}>
+      <a href="#invoices" mix={button()}>
         View invoices
       </a>
-      <a href="#reminders" mix={buttonVariants({ variant: 'outline' })}>
+      <a href="#reminders" mix={button({ variant: 'outline' })}>
         Reminders
       </a>
-      <a href="#terms" mix={buttonVariants({ variant: 'link' })}>
+      <a href="#terms" mix={button({ variant: 'link' })}>
         Payment terms
       </a>
     </div>
@@ -549,9 +547,9 @@ export function ButtonInvalid() {
   return () => (
     <div mix={rowStyles}>
       {buttonVariantNames.map((variant) => (
-        <Button key={variant} variant={variant} aria-invalid="true">
+        <button key={variant} aria-invalid="true" mix={button({ variant })}>
           {variant[0].toUpperCase() + variant.slice(1)}
-        </Button>
+        </button>
       ))}
     </div>
   )
@@ -565,15 +563,15 @@ export function ButtonDisabled(handle: Handle) {
     return (
       <div mix={stackStyles}>
         <div mix={rowStyles}>
-          <Button disabled aria-describedby={reason}>
+          <button disabled aria-describedby={reason} mix={button()}>
             Send
-          </Button>
-          <Button variant="outline" disabled aria-describedby={reason}>
+          </button>
+          <button disabled aria-describedby={reason} mix={button({ variant: 'outline' })}>
             Schedule
-          </Button>
-          <Button variant="destructive" disabled aria-describedby={reason}>
+          </button>
+          <button disabled aria-describedby={reason} mix={button({ variant: 'destructive' })}>
             Delete
-          </Button>
+          </button>
         </div>
         <p id={reason} mix={hintStyles}>
           Paid invoices can't be sent, scheduled or deleted.
@@ -624,28 +622,30 @@ export const ButtonForm = clientEntry(import.meta.url, function ButtonForm(handl
           <input id={email} name="email" type="email" required defaultValue="billing@acme.example" mix={inputStyles} />
         </div>
         <div mix={rowStyles}>
-          <Button type="submit" name="intent" value="send" mix={onwardStyles}>
+          <button type="submit" name="intent" value="send" mix={[button(), onwardStyles]}>
             Send reminder
             <ArrowRightIcon data-icon="inline-end" />
-          </Button>
-          <Button type="submit" name="intent" value="schedule" variant="outline">
+          </button>
+          <button type="submit" name="intent" value="schedule" mix={button({ variant: 'outline' })}>
             Schedule
-          </Button>
-          <Button type="submit" variant="secondary" formAction={draftAction} formNoValidate>
+          </button>
+          <button type="submit" formAction={draftAction} formNoValidate mix={button({ variant: 'secondary' })}>
             Save draft
-          </Button>
-          <Button
-            variant="ghost"
-            mix={on('click', () => {
-              previews++
-              void handle.update()
-            })}
+          </button>
+          <button
+            mix={[
+              button({ variant: 'ghost' }),
+              on('click', () => {
+                previews++
+                void handle.update()
+              }),
+            ]}
           >
             Preview
-          </Button>
-          <Button type="reset" variant="ghost">
+          </button>
+          <button type="reset" mix={button({ variant: 'ghost' })}>
             Reset
-          </Button>
+          </button>
         </div>
         <p role="status" mix={hintStyles}>
           {previews === 0 ? '' : `Preview opened ${previews === 1 ? 'once' : `${previews} times`}. Nothing was sent.`}
@@ -693,21 +693,22 @@ export const ButtonLoading = clientEntry(
 
       return (
         <div mix={rowStyles}>
-          <Button
-            variant="outline"
+          <button
             disabled={saving}
-            focusableWhenDisabled
             aria-labelledby={label}
-            mix={on('click', async (_event, signal) => {
-              saving = true
-              saved = false
-              await handle.update()
-              await wait(handle.props.duration ?? 2000, signal)
-              if (signal.aborted) return
-              saving = false
-              saved = true
-              void handle.update()
-            })}
+            mix={[
+              button({ variant: 'outline', focusableWhenDisabled: true }),
+              on('click', async (_event, signal) => {
+                saving = true
+                saved = false
+                await handle.update()
+                await wait(handle.props.duration ?? 2000, signal)
+                if (signal.aborted) return
+                saving = false
+                saved = true
+                void handle.update()
+              }),
+            ]}
           >
             {saving ? (
               <span mix={spinStyles} data-icon="inline-start">
@@ -717,7 +718,7 @@ export const ButtonLoading = clientEntry(
               <SaveIcon data-icon="inline-start" />
             )}
             <span id={label}>{saving ? 'Saving template…' : 'Save template'}</span>
-          </Button>
+          </button>
           <p role="status" mix={hintStyles}>
             {saved ? 'Template saved.' : ''}
           </p>
@@ -743,12 +744,12 @@ const brandStyles = css({
 export function ButtonOverrides() {
   return () => (
     <div mix={rowStyles}>
-      <Button mix={pillStyles} data-override="mix">
+      <button mix={[button(), pillStyles]} data-override="mix">
         Pill
-      </Button>
+      </button>
       <span mix={brandStyles} data-override="token">
-        <Button>Brand color</Button>
-        <a href="#brand" mix={buttonVariants({ variant: 'link' })}>
+        <button mix={button()}>Brand color</button>
+        <a href="#brand" mix={button({ variant: 'link' })}>
           Brand link
         </a>
       </span>

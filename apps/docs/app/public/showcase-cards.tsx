@@ -10,7 +10,7 @@ import type { Handle, MixValue, RemixNode } from 'remix/component'
 import { Icon } from '../../../../registry/lib/icons.tsx'
 import type { IconProps } from '../../../../registry/lib/icons.tsx'
 import { Badge } from '../../../../registry/ui/badge.tsx'
-import { Button } from '../../../../registry/ui/button.tsx'
+import { button } from '../../../../registry/ui/button.tsx'
 import {
   Card,
   CardAction,
@@ -214,27 +214,32 @@ function dismissible(handle: Handle, title: string) {
               <span role="status" mix={styles.muted}>
                 {title} dismissed.
               </span>
-              <Button
-                variant="outline"
-                size="sm"
-                mix={[ref((node) => void (undo = node as HTMLElement)), on('click', toggle)]}
+              <button
+                mix={[
+                  button({ variant: 'outline', size: 'sm' }),
+                  ref((node) => void (undo = node as HTMLElement)),
+                  on('click', toggle),
+                ]}
               >
                 Undo
-              </Button>
+              </button>
             </CardContent>
           </Card>
         ) : null}
       </>
     ),
     Button: () => (
-      <Button
-        variant="ghost"
-        size="icon-sm"
+      <button
         aria-label={`Dismiss ${title.toLowerCase()}`}
-        mix={[styles.dismiss, ref((node) => void (dismiss = node as HTMLElement)), on('click', toggle)]}
+        mix={[
+          button({ variant: 'ghost', size: 'icon-sm' }),
+          styles.dismiss,
+          ref((node) => void (dismiss = node as HTMLElement)),
+          on('click', toggle),
+        ]}
       >
         <CloseIcon />
-      </Button>
+      </button>
     ),
   }
 }
@@ -467,10 +472,11 @@ export const ContributionHistory = clientEntry(import.meta.url, function Contrib
         </div>
       </CardContent>
       <CardFooter>
-        <Button
+        <button
           aria-expanded={report ? 'true' : 'false'}
           aria-controls={report ? 'showcase-contribution-report' : undefined}
           mix={[
+            button(),
             styles.full,
             on('click', () => {
               report = !report
@@ -479,7 +485,7 @@ export const ContributionHistory = clientEntry(import.meta.url, function Contrib
           ]}
         >
           {report ? 'Hide Full Report' : 'View Full Report'}
-        </Button>
+        </button>
       </CardFooter>
     </Card>
   )
@@ -653,10 +659,8 @@ export function MilestoneCard(handle: Handle<{ id: string; targetDate: string; l
           </FieldGroup>
         </CardContent>
         <CardFooter mix={styles.footerStack}>
-          <Button mix={[styles.full, on('click', create)]}>Create Goal</Button>
-          <Button variant="outline" mix={[styles.full, on('click', cancel)]}>
-            Cancel
-          </Button>
+          <button mix={[button(), styles.full, on('click', create)]}>Create Goal</button>
+          <button mix={[button({ variant: 'outline' }), styles.full, on('click', cancel)]}>Cancel</button>
           <Status message={message} />
         </CardFooter>
       </Card>
@@ -766,7 +770,7 @@ export const PayoutThreshold = clientEntry(import.meta.url, function PayoutThres
           </FieldGroup>
         </CardContent>
         <CardFooter mix={styles.footerStack}>
-          <Button mix={[styles.full, on('click', save)]}>Save Threshold</Button>
+          <button mix={[button(), styles.full, on('click', save)]}>Save Threshold</button>
           <Status message={message} />
         </CardFooter>
       </Card>,
@@ -842,10 +846,10 @@ export const AccountAccess = clientEntry(import.meta.url, function AccountAccess
         </FieldGroup>
       </CardContent>
       <CardFooter mix={styles.footerStackWide}>
-        <Button mix={[styles.full, on('click', update)]}>
+        <button mix={[button(), styles.full, on('click', update)]}>
           <LockIcon data-icon="inline-start" />
           Update Security
-        </Button>
+        </button>
         <button
           type="button"
           mix={[

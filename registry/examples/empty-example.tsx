@@ -9,7 +9,7 @@ import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { Avatar, AvatarFallback, AvatarGroup } from '#remixcn/ui/avatar.tsx'
-import { Button, buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { Card } from '#remixcn/ui/card.tsx'
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '#remixcn/ui/empty.tsx'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '#remixcn/ui/input-group.tsx'
@@ -159,10 +159,10 @@ function EmptyProjects(handle: Handle<{ text: ProjectsText; dir?: 'ltr' | 'rtl';
           <EmptyDescription>{text.description}</EmptyDescription>
         </EmptyHeader>
         <EmptyContent mix={actionsRowStyles}>
-          <Button>{text.createProject}</Button>
-          <Button variant="outline">{text.importProject}</Button>
+          <button mix={button()}>{text.createProject}</button>
+          <button mix={button({ variant: 'outline' })}>{text.importProject}</button>
         </EmptyContent>
-        <a href="#" mix={[buttonVariants({ variant: 'link', size: 'sm' }), learnMoreStyles]}>
+        <a href="#" mix={[button({ variant: 'link', size: 'sm' }), learnMoreStyles]}>
           {text.learnMore} <ArrowUpRightIcon data-icon="inline-end" />
         </a>
       </Empty>
@@ -187,9 +187,7 @@ export function EmptyOutline() {
         <EmptyDescription>Upload files to your cloud storage to access them anywhere.</EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
-        <Button variant="outline" size="sm">
-          Upload Files
-        </Button>
+        <button mix={button({ variant: 'outline', size: 'sm' })}>Upload Files</button>
       </EmptyContent>
     </Empty>
   )
@@ -209,10 +207,10 @@ export function EmptyBackground() {
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
-        <Button variant="outline">
+        <button mix={button({ variant: 'outline' })}>
           <RefreshIcon data-icon="inline-start" />
           Refresh
-        </Button>
+        </button>
       </EmptyContent>
     </Empty>
   )
@@ -234,7 +232,7 @@ export function EmptyAvatar() {
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
-        <Button size="sm">Leave Message</Button>
+        <button mix={button({ size: 'sm' })}>Leave Message</button>
       </EmptyContent>
     </Empty>
   )
@@ -258,10 +256,10 @@ export function EmptyAvatarGroup() {
         <EmptyDescription>Invite your team to collaborate on this project.</EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
-        <Button size="sm">
+        <button mix={button({ size: 'sm' })}>
           <PlusIcon />
           Invite Members
-        </Button>
+        </button>
       </EmptyContent>
     </Empty>
   )
@@ -323,8 +321,8 @@ export function EmptyBasic() {
       </EmptyHeader>
       <EmptyContent>
         <div mix={rowStyles}>
-          <Button>New invoice</Button>
-          <a href="#import" mix={buttonVariants({ variant: 'outline' })}>
+          <button mix={button()}>New invoice</button>
+          <a href="#import" mix={button({ variant: 'outline' })}>
             Import
           </a>
         </div>
@@ -346,9 +344,7 @@ export function EmptyOutlineAndBackground() {
           <EmptyDescription>Attach a contract or a purchase order to this customer.</EmptyDescription>
         </EmptyHeader>
         <EmptyContent>
-          <Button variant="outline" size="sm">
-            Upload a file
-          </Button>
+          <button mix={button({ variant: 'outline', size: 'sm' })}>Upload a file</button>
         </EmptyContent>
       </Empty>
       <Empty mix={mutedStyles}>
@@ -379,7 +375,7 @@ export function EmptyWithAvatars() {
         <EmptyDescription>Invite people to send invoices and see payments.</EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
-        <Button size="sm">Invite people</Button>
+        <button mix={button({ size: 'sm' })}>Invite people</button>
       </EmptyContent>
     </Empty>
   )

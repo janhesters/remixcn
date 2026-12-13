@@ -16,7 +16,7 @@ import {
   AttachmentMedia,
   AttachmentTitle,
 } from '#remixcn/ui/attachment.tsx'
-import { buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupTextarea } from '#remixcn/ui/input-group.tsx'
 import {
   ArrowUpIcon,
@@ -375,7 +375,7 @@ export function PromptInput(handle: Handle<PromptInputProps>) {
             <label
               for={fileId}
               data-slot="prompt-input-attach"
-              mix={[buttonVariants({ variant: 'outline', size: 'icon-sm' }), attachStyles]}
+              mix={[button({ variant: 'outline', size: 'icon-sm' }), attachStyles]}
             >
               <PlusIcon />
             </label>

@@ -5,16 +5,17 @@ import { Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'card',
   keywords: ['surface', 'panel', 'container', 'box', 'header', 'footer'],
-  usage: `import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
+  usage: `import { button } from '#remixcn/ui/button.tsx'
+import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
 
 <Card>
   <CardHeader>
     <CardTitle level={3}>INV-0042</CardTitle>
     <CardDescription>Due 4 November</CardDescription>
-    <CardAction><Button variant="link">Edit</Button></CardAction>
+    <CardAction><button mix={button({ variant: 'link' })}>Edit</button></CardAction>
   </CardHeader>
   <CardContent>€1,200.00</CardContent>
-  <CardFooter><Button>Send</Button></CardFooter>
+  <CardFooter><button mix={button()}>Send</button></CardFooter>
 </Card>`,
   usageNotes: () => (
     <P>

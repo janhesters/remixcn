@@ -14,7 +14,7 @@ import type { Handle } from 'remix/component'
 import { EllipsisIcon, Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { Avatar, AvatarFallback, AvatarImage } from '#remixcn/ui/avatar.tsx'
-import { buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -333,7 +333,7 @@ const themes = [
   { value: 'system', label: 'System', icon: ScreenIcon },
 ] as const
 
-const outline = buttonVariants({ variant: 'outline' })
+const outline = button({ variant: 'outline' })
 // An invented portrait, drawn inline, so the example loads no photo.
 const portrait = `data:image/svg+xml,${encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80"><rect width="80" height="80" fill="#525252"/><circle cx="40" cy="32" r="14" fill="#fafafa"/><path d="M14 80c2-16 12-24 26-24s24 8 26 24Z" fill="#fafafa"/></svg>',
@@ -651,7 +651,7 @@ export const DropdownMenuAvatar = clientEntry(import.meta.url, function Dropdown
     <DropdownMenu>
       <DropdownMenuTrigger
         aria-label="Account"
-        mix={[buttonVariants({ variant: 'ghost', size: 'icon' }), styles.avatarTrigger]}
+        mix={[button({ variant: 'ghost', size: 'icon' }), styles.avatarTrigger]}
       >
         <Avatar>
           <AvatarImage src={portrait} alt="" />
@@ -982,7 +982,7 @@ export const DropdownMenuThemePicker = clientEntry(import.meta.url, function Dro
         <DropdownMenu>
           <DropdownMenuTrigger
             aria-label={`Theme: ${current.label}`}
-            mix={buttonVariants({ variant: 'outline', size: 'icon' })}
+            mix={button({ variant: 'outline', size: 'icon' })}
           >
             <CurrentIcon />
           </DropdownMenuTrigger>

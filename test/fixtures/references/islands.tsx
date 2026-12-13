@@ -24,7 +24,7 @@ import {
   InlineCitationText,
 } from '../../../registry/examples/inline-citation.tsx'
 import { SourceList } from '../../../registry/examples/sources.tsx'
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const stackStyles = css({ display: 'grid', gap: space(3), width: '100%', maxWidth: '20rem' })
@@ -114,16 +114,17 @@ export const ChangingFileTree = clientEntry(import.meta.url, function ChangingFi
         <FileTreeItems nodes={changed ? after : before} />
       </FileTree>
       <div mix={rowStyles}>
-        <Button
-          variant="outline"
-          size="sm"
-          mix={on('click', () => {
-            changed = !changed
-            void handle.update()
-          })}
+        <button
+          mix={[
+            button({ variant: 'outline', size: 'sm' }),
+            on('click', () => {
+              changed = !changed
+              void handle.update()
+            }),
+          ]}
         >
           {changed ? 'Undo the change' : 'Apply the change'}
-        </Button>
+        </button>
       </div>
       <p data-log mix={logStyles}>
         {log.join('; ')}
@@ -161,34 +162,36 @@ export const ControlledFileTree = clientEntry(import.meta.url, function Controll
         <FileTreeFolder path="src" name="src">
           <FileTreeFile path="src/index.ts" name="index.ts">
             <FileTreeActions>
-              <Button
-                variant="ghost"
-                size="xs"
-                mix={on('click', () => {
-                  opened = 'src/index.ts'
-                  void handle.update()
-                })}
+              <button
+                mix={[
+                  button({ variant: 'ghost', size: 'xs' }),
+                  on('click', () => {
+                    opened = 'src/index.ts'
+                    void handle.update()
+                  }),
+                ]}
               >
                 Diff
-              </Button>
+              </button>
             </FileTreeActions>
           </FileTreeFile>
         </FileTreeFolder>
         {readme ? <FileTreeFile path="README.md" name="README.md" /> : null}
       </FileTree>
       <div mix={rowStyles}>
-        <Button
-          variant="outline"
-          size="sm"
+        <button
           disabled={!readme}
-          mix={on('click', () => {
-            readme = false
-            if (selected === 'README.md') selected = null
-            void handle.update()
-          })}
+          mix={[
+            button({ variant: 'outline', size: 'sm' }),
+            on('click', () => {
+              readme = false
+              if (selected === 'README.md') selected = null
+              void handle.update()
+            }),
+          ]}
         >
           Remove README.md
-        </Button>
+        </button>
       </div>
       <p data-log mix={logStyles}>
         Open: {expanded.join(', ') || 'none'}; selected: {selected ?? 'none'}

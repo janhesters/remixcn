@@ -4,7 +4,7 @@
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { css } from 'remix/component'
 
-import { buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { Separator } from '#remixcn/ui/separator.tsx'
 import { SidebarTrigger } from '#remixcn/ui/sidebar.tsx'
 
@@ -56,7 +56,7 @@ export function SiteHeader() {
             href={sourceUrl}
             target="_blank"
             rel="noopener noreferrer"
-            mix={[buttonVariants({ variant: 'ghost', size: 'sm' }), styles.github]}
+            mix={[button({ variant: 'ghost', size: 'sm' }), styles.github]}
           >
             GitHub
           </a>

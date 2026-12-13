@@ -8,7 +8,7 @@ import type { Handle, Props, RemixNode } from 'remix/component'
 import { CircleCheckIcon, InfoIcon, LoaderIcon, OctagonXIcon, TriangleAlertIcon, XIcon } from '#remixcn/lib/icons.tsx'
 import { keptRadius, mergeStyles, visuallyHidden } from '#remixcn/lib/styles.ts'
 import type { Styles } from '#remixcn/lib/styles.ts'
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 
 /** The types the built-in icon knows. Any other string styles a toast through data-type. */
 export const toastTypes = ['success', 'info', 'warning', 'error', 'loading'] as const
@@ -1200,17 +1200,15 @@ export function ToastAction(handle: Handle<Props<'button'>>) {
     let label = actionChildren ?? children
     if (label == null) return null
     return (
-      <Button
-        variant="outline"
-        size="sm"
+      <button
         data-slot="toast-action"
         data-type={item.type}
         {...props}
         {...action}
-        mix={[actionStyles, mix, actionMix]}
+        mix={[button({ variant: 'outline', size: 'sm' }), actionStyles, mix, actionMix]}
       >
         {label}
-      </Button>
+      </button>
     )
   }
 }
@@ -1230,14 +1228,13 @@ export function ToastClose(handle: Handle<Props<'button'>>) {
     let { toast: item, store } = useToast(handle, 'ToastClose')
     let { mix, children, ...props } = handle.props
     return (
-      <Button
-        variant="ghost"
-        size="icon-sm"
+      <button
         data-slot="toast-close"
         data-type={item.type}
         aria-label="Close toast"
         {...props}
         mix={[
+          button({ variant: 'ghost', size: 'icon-sm' }),
           closeStyles,
           mix,
           on('click', (event) => {
@@ -1246,7 +1243,7 @@ export function ToastClose(handle: Handle<Props<'button'>>) {
         ]}
       >
         {children ?? <XIcon />}
-      </Button>
+      </button>
     )
   }
 }

@@ -14,7 +14,7 @@ import { visuallyHidden } from '../../../../registry/lib/styles.ts'
 import { Alert, AlertDescription } from '../../../../registry/ui/alert.tsx'
 import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from '../../../../registry/ui/avatar.tsx'
 import { Badge } from '../../../../registry/ui/badge.tsx'
-import { Button, buttonVariants } from '../../../../registry/ui/button.tsx'
+import { button } from '../../../../registry/ui/button.tsx'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '../../../../registry/ui/card.tsx'
 import {
   DropdownMenu,
@@ -323,7 +323,7 @@ export const CodespacesCard = clientEntry(import.meta.url, function CodespacesCa
                     <TooltipTrigger
                       aria-label="New codespace"
                       mix={[
-                        buttonVariants({ variant: 'ghost', size: 'icon-sm' }),
+                        button({ variant: 'ghost', size: 'icon-sm' }),
                         say.on('A codespace on main starts in an app. This preview starts nothing.'),
                       ]}
                     >
@@ -334,7 +334,7 @@ export const CodespacesCard = clientEntry(import.meta.url, function CodespacesCa
                   <DropdownMenu>
                     <DropdownMenuTrigger
                       aria-label="Codespace options"
-                      mix={buttonVariants({ variant: 'ghost', size: 'icon-sm' })}
+                      mix={button({ variant: 'ghost', size: 'icon-sm' })}
                     >
                       <MoreIcon />
                     </DropdownMenuTrigger>
@@ -382,22 +382,23 @@ export const CodespacesCard = clientEntry(import.meta.url, function CodespacesCa
                   <EmptyDescription>You don't have any codespaces with this repository checked out</EmptyDescription>
                 </EmptyHeader>
                 <EmptyContent>
-                  <Button
-                    size="sm"
+                  <button
                     disabled={creating}
-                    focusableWhenDisabled
-                    mix={on('click', async (_event, signal) => {
-                      creating = true
-                      void handle.update()
-                      await new Promise((resolve) => setTimeout(resolve, 2000))
-                      if (signal.aborted) return
-                      creating = false
-                      void handle.update()
-                    })}
+                    mix={[
+                      button({ size: 'sm', focusableWhenDisabled: true }),
+                      on('click', async (_event, signal) => {
+                        creating = true
+                        void handle.update()
+                        await new Promise((resolve) => setTimeout(resolve, 2000))
+                        if (signal.aborted) return
+                        creating = false
+                        void handle.update()
+                      }),
+                    ]}
                   >
                     {creating ? <Spinner decorative data-icon="inline-start" /> : null}
                     {creating ? 'Creating Codespace…' : 'Create Codespace'}
-                  </Button>
+                  </button>
                   <a
                     href="#learn-more"
                     mix={[
@@ -439,25 +440,26 @@ export const CodespacesCard = clientEntry(import.meta.url, function CodespacesCa
               </Tabs>
               <Separator mix={styles.bleed} />
               <div mix={styles.openWith}>
-                <Button
-                  variant="ghost"
-                  size="sm"
+                <button
                   mix={[
+                    button({ variant: 'ghost', size: 'sm' }),
                     styles.startAligned,
                     say.on('The desktop app opens the repository in an app. This preview opens nothing.'),
                   ]}
                 >
                   <MonitorIcon data-icon="inline-start" />
                   Open with Desktop
-                </Button>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  mix={[styles.startAligned, say.on('The ZIP downloads in an app. This preview downloads nothing.')]}
+                </button>
+                <button
+                  mix={[
+                    button({ variant: 'ghost', size: 'sm' }),
+                    styles.startAligned,
+                    say.on('The ZIP downloads in an app. This preview downloads nothing.'),
+                  ]}
                 >
                   <DownloadIcon data-icon="inline-start" />
                   Download ZIP
-                </Button>
+                </button>
               </div>
             </TabsContent>
           </Tabs>
@@ -503,15 +505,17 @@ export const EnvironmentVariables = clientEntry(import.meta.url, function Enviro
         <Status message={say.message()} />
       </CardContent>
       <CardFooter>
-        <Button
-          variant="outline"
-          mix={say.on('The variables open for editing in an app. This preview changes nothing.')}
+        <button
+          mix={[
+            button({ variant: 'outline' }),
+            say.on('The variables open for editing in an app. This preview changes nothing.'),
+          ]}
         >
           Edit
-        </Button>
-        <Button mix={[styles.pushEnd, say.on('Production deploys in an app. This preview deploys nothing.')]}>
+        </button>
+        <button mix={[button(), styles.pushEnd, say.on('Production deploys in an app. This preview deploys nothing.')]}>
           Deploy
-        </Button>
+        </button>
       </CardFooter>
     </Card>
   )
@@ -571,26 +575,29 @@ export const InviteTeam = clientEntry(import.meta.url, function InviteTeam(handl
               </div>
             ))}
           </div>
-          <Button
-            variant="outline"
-            mix={on<HTMLElement>('click', async () => {
-              let key = next++
-              invites = [...invites, { key, email: '', role: 'viewer' }]
-              await handle.update()
-              added = fields.get(key)
-              added?.focus()
-            })}
+          <button
+            mix={[
+              button({ variant: 'outline' }),
+              on<HTMLElement>('click', async () => {
+                let key = next++
+                invites = [...invites, { key, email: '', role: 'viewer' }]
+                await handle.update()
+                added = fields.get(key)
+                added?.focus()
+              }),
+            ]}
           >
             <PlusIcon data-icon="inline-start" />
             Add another
-          </Button>
+          </button>
           <Separator />
           <CopyField id={`${id}-link`} label="Or share invite link" value="https://app.example.com/invite/x8f2k" />
           <Status message={message} />
         </CardContent>
         <CardFooter>
-          <Button
+          <button
             mix={[
+              button(),
               styles.full,
               on<HTMLElement>('click', () => {
                 let count = [...fields.values()].filter((field) => field.isConnected && field.value.trim()).length
@@ -600,7 +607,7 @@ export const InviteTeam = clientEntry(import.meta.url, function InviteTeam(handl
             ]}
           >
             Send Invites
-          </Button>
+          </button>
         </CardFooter>
       </Card>
     )
@@ -679,17 +686,18 @@ export const ActivateAgentDialog = clientEntry(import.meta.url, function Activat
         <Status message={say.message()} />
       </CardContent>
       <CardFooter mix={styles.agentFooter}>
-        <Button variant="outline" mix={[styles.agentCancel, say.on('The agent stays off.')]}>
+        <button mix={[button({ variant: 'outline' }), styles.agentCancel, say.on('The agent stays off.')]}>
           Cancel
-        </Button>
-        <Button
+        </button>
+        <button
           mix={[
+            button(),
             styles.agentEnable,
             say.on('The agent and its credits turn on in an app. This preview charges nothing.'),
           ]}
         >
           Enable with $100 credits
-        </Button>
+        </button>
       </CardFooter>
     </Card>
   )
@@ -716,9 +724,9 @@ export const ObservabilityCard = clientEntry(import.meta.url, function Observabi
         </CardDescription>
       </CardHeader>
       <CardFooter>
-        <Button mix={say.on('A query opens in an app. This preview queries nothing.')}>
+        <button mix={[button(), say.on('A query opens in an app. This preview queries nothing.')]}>
           Create Query <PlusIcon data-icon="inline-end" />
-        </Button>
+        </button>
         <Badge variant="secondary" mix={styles.pushEnd}>
           Warning
         </Badge>
@@ -786,9 +794,11 @@ export const NoTeamMembers = clientEntry(import.meta.url, function NoTeamMembers
             <EmptyDescription>Invite your team to collaborate on this project.</EmptyDescription>
           </EmptyHeader>
           <EmptyContent>
-            <Button size="sm" mix={say.on('Invitations go out from an app. This preview invites no one.')}>
+            <button
+              mix={[button({ size: 'sm' }), say.on('Invitations go out from an app. This preview invites no one.')]}
+            >
               Invite Members
-            </Button>
+            </button>
             <Status message={say.message()} />
           </EmptyContent>
         </Empty>
@@ -922,7 +932,7 @@ export const FileUpload = clientEntry(import.meta.url, function FileUpload(handl
                 }),
               ]}
             />
-            <Button mix={on<HTMLElement>('click', () => picker?.click())}>Browse Files</Button>
+            <button mix={[button(), on<HTMLElement>('click', () => picker?.click())]}>Browse Files</button>
             <Status message={message} />
           </EmptyContent>
         </Empty>
@@ -1054,9 +1064,9 @@ export const AnomalyAlert = clientEntry(import.meta.url, function AnomalyAlert(h
             <EmptyDescription>Automatically monitor your projects for anomalies and get notified.</EmptyDescription>
           </EmptyHeader>
           <EmptyContent>
-            <Button mix={say.on('The upgrade happens in an app. This preview charges nothing.')}>
+            <button mix={[button(), say.on('The upgrade happens in an app. This preview charges nothing.')]}>
               Upgrade to Observability Plus
-            </Button>
+            </button>
             <Status message={say.message()} />
           </EmptyContent>
         </Empty>
@@ -1107,12 +1117,15 @@ export const NotFound = clientEntry(import.meta.url, function NotFound(handle: H
                 </InputGroupAddon>
               </InputGroup>
             </form>
-            <Button
-              variant="link"
-              mix={[styles.homeLink, say.on('The homepage opens in an app. This preview stays here.')]}
+            <button
+              mix={[
+                button({ variant: 'link' }),
+                styles.homeLink,
+                say.on('The homepage opens in an app. This preview stays here.'),
+              ]}
             >
               Go to homepage
-            </Button>
+            </button>
             <Status message={say.message()} />
           </EmptyContent>
         </Empty>

@@ -10,7 +10,7 @@ import type { Handle } from 'remix/component'
 
 import type { CivilDate } from '../../../../registry/lib/civil-date.ts'
 import { Badge } from '../../../../registry/ui/badge.tsx'
-import { Button, buttonVariants } from '../../../../registry/ui/button.tsx'
+import { button } from '../../../../registry/ui/button.tsx'
 import { Calendar } from '../../../../registry/ui/calendar.tsx'
 import {
   Card,
@@ -273,10 +273,10 @@ export function AccountAccess() {
         </FieldGroup>
       </CardContent>
       <CardFooter mix={s.footerStackWide}>
-        <Button mix={s.full}>
+        <button mix={[button(), s.full]}>
           <LockIcon data-icon="inline-start" />
           Update Security
-        </Button>
+        </button>
         <a href="#" mix={[itemVariants({ variant: 'muted' }), styles.dangerLink]}>
           <ItemMedia variant="icon" mix={styles.danger}>
             <AlertIcon />
@@ -332,9 +332,7 @@ export function CardOverview() {
               1 Apr
             </CardTitle>
           </div>
-          <Button variant="outline" size="sm" mix={styles.payEarly}>
-            Pay Early
-          </Button>
+          <button mix={[button({ variant: 'outline', size: 'sm' }), styles.payEarly]}>Pay Early</button>
         </CardContent>
       </Card>
       <Card mix={styles.spanBoth}>
@@ -437,7 +435,7 @@ export function TransferFunds() {
         </FieldGroup>
       </CardContent>
       <CardFooter>
-        <Button mix={s.full}>Confirm Transfer</Button>
+        <button mix={[button(), s.full]}>Confirm Transfer</button>
       </CardFooter>
     </Card>
   )
@@ -475,7 +473,7 @@ export function CoverArt(handle: Handle) {
         />
       </CardContent>
       <CardFooter mix={s.footerStack}>
-        <label for="c01-cover-art" mix={[buttonVariants({ variant: 'secondary' }), styles.uploadButton]}>
+        <label for="c01-cover-art" mix={[button({ variant: 'secondary' }), styles.uploadButton]}>
           Upload Artwork
         </label>
         <CardDescription id="c01-cover-art-hint" mix={styles.fileNote}>
@@ -567,9 +565,9 @@ export function ReceivingMethod() {
         </FieldGroup>
       </CardContent>
       <CardFooter>
-        <Button disabled mix={s.full}>
+        <button disabled mix={[button(), s.full]}>
           Save Payout Settings
-        </Button>
+        </button>
       </CardFooter>
     </Card>
   )
@@ -647,7 +645,7 @@ export function EmptyConnectBank() {
             </EmptyDescription>
           </EmptyHeader>
           <EmptyContent>
-            <Button>Set Up Payouts</Button>
+            <button mix={button()}>Set Up Payouts</button>
           </EmptyContent>
         </Empty>
       </CardContent>
@@ -876,7 +874,7 @@ export function EmptyExploreCatalog() {
             <EmptyDescription>Check your ISRC codes, metadata, and visual assets before going live.</EmptyDescription>
           </EmptyHeader>
           <EmptyContent>
-            <Button>View Catalog</Button>
+            <button mix={button()}>View Catalog</button>
           </EmptyContent>
         </Empty>
       </CardContent>
@@ -927,10 +925,8 @@ export function SocialLinks() {
         </FieldGroup>
       </CardContent>
       <CardFooter mix={styles.footerEnd}>
-        <Button variant="secondary" mix={styles.growInSera}>
-          Discard
-        </Button>
-        <Button mix={styles.growInSera}>Save Changes</Button>
+        <button mix={[button({ variant: 'secondary' }), styles.growInSera]}>Discard</button>
+        <button mix={[button(), styles.growInSera]}>Save Changes</button>
       </CardFooter>
     </Card>
   )
@@ -998,7 +994,7 @@ export function NotificationSettings(handle: Handle) {
           </FieldGroup>
         </CardContent>
         <CardFooter>
-          <Button mix={s.full}>Save Preferences</Button>
+          <button mix={[button(), s.full]}>Save Preferences</button>
         </CardFooter>
       </Card>
     )

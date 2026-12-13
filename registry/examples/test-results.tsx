@@ -7,7 +7,7 @@ import type { Handle } from 'remix/component'
 
 import { CheckIcon, Icon, XIcon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { CodeBlock, CodeBlockContent } from '#remixcn/ui/code-block.tsx'
 import { collapsibleChangeType } from '#remixcn/ui/collapsible.tsx'
 import {
@@ -399,9 +399,12 @@ export const TestResultsDemo = clientEntry(
           <TestResults command="pnpm test checkout" running={running} suites={running ? undefined : checkoutSuites} />
         </Trace>
         {running ? null : <p>{checkoutAnswer}</p>}
-        <Button variant="outline" size="sm" disabled={running} focusableWhenDisabled mix={on('click', replay)}>
+        <button
+          disabled={running}
+          mix={[button({ variant: 'outline', size: 'sm', focusableWhenDisabled: true }), on('click', replay)]}
+        >
           Replay
-        </Button>
+        </button>
       </div>
     )
   },

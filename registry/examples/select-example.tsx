@@ -6,7 +6,7 @@ import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { Icon } from '#remixcn/lib/icons.tsx'
-import { Button, buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import {
   Dialog,
   DialogContent,
@@ -502,13 +502,11 @@ export const SelectWithButton = clientEntry(import.meta.url, function SelectWith
     <div mix={stackStyles}>
       <div mix={rowStyles}>
         <SizedFruit size="sm" />
-        <Button variant="outline" size="sm">
-          Submit
-        </Button>
+        <button mix={button({ variant: 'outline', size: 'sm' })}>Submit</button>
       </div>
       <div mix={rowStyles}>
         <SizedFruit size="default" />
-        <Button variant="outline">Submit</Button>
+        <button mix={button({ variant: 'outline' })}>Submit</button>
       </div>
     </div>
   )
@@ -574,7 +572,7 @@ export const SelectInline = clientEntry(import.meta.url, function SelectInline()
 export const SelectInDialog = clientEntry(import.meta.url, function SelectInDialog() {
   return () => (
     <Dialog>
-      <DialogTrigger mix={buttonVariants({ variant: 'outline' })}>Open dialog</DialogTrigger>
+      <DialogTrigger mix={button({ variant: 'outline' })}>Open dialog</DialogTrigger>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Select example</DialogTitle>
@@ -624,9 +622,7 @@ export const SelectControlled = clientEntry(import.meta.url, function SelectCont
             </SelectGroup>
           </SelectContent>
         </Select>
-        <Button variant="outline" mix={on('click', () => set(null))}>
-          Clear
-        </Button>
+        <button mix={[button({ variant: 'outline' }), on('click', () => set(null))]}>Clear</button>
       </div>
       <p role="status" mix={statusStyles}>
         {value
@@ -667,10 +663,12 @@ export const SelectForm = clientEntry(import.meta.url, function SelectForm(handl
         <FieldDescription id={`${id}-hint`}>Invoices show the tax rules of this country.</FieldDescription>
       </Field>
       <div mix={rowStyles}>
-        <Button type="submit">Save</Button>
-        <Button type="reset" variant="outline">
+        <button type="submit" mix={button()}>
+          Save
+        </button>
+        <button type="reset" mix={button({ variant: 'outline' })}>
           Reset
-        </Button>
+        </button>
       </div>
     </form>
   )

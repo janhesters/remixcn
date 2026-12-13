@@ -7,7 +7,7 @@ import type { Handle, Props } from 'remix/component'
 
 import { ChevronLeftIcon, ChevronRightIcon, EllipsisIcon } from '#remixcn/lib/icons.tsx'
 import { mirrorInRtl, visuallyHidden } from '#remixcn/lib/styles.ts'
-import { buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import type { ButtonSize } from '#remixcn/ui/button.tsx'
 
 // Pagination is native navigation: links with the caller's URLs. It needs no
@@ -97,7 +97,7 @@ export function PaginationLink(handle: Handle<PaginationLinkProps>) {
         aria-disabled={disabled ? 'true' : props['aria-disabled']}
         aria-current={isActive ? 'page' : props['aria-current']}
         data-active={isActive ? '' : undefined}
-        mix={[buttonVariants({ variant: isActive ? 'outline' : 'ghost', size }), mix]}
+        mix={[button({ variant: isActive ? 'outline' : 'ghost', size }), mix]}
       />
     )
   }

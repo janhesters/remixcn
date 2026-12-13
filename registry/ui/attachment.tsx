@@ -7,8 +7,8 @@ import type { Handle, MixValue, Props } from 'remix/component'
 
 import { focusRing, mergeStyles, scrollFade, shimmer, transition } from '#remixcn/lib/styles.ts'
 import type { Styles } from '#remixcn/lib/styles.ts'
-import { Button } from '#remixcn/ui/button.tsx'
-import type { ButtonProps } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
+import type { ButtonOptions } from '#remixcn/ui/button.tsx'
 
 export const attachmentStates = ['idle', 'uploading', 'processing', 'error', 'done'] as const
 export const attachmentSizes = ['default', 'sm', 'xs'] as const
@@ -54,7 +54,7 @@ export type AttachmentImageProps = Props<'img'> & {
   onLoadingStatusChange?: (status: AttachmentImageStatus) => void
 }
 
-export type AttachmentActionProps = ButtonProps
+export interface AttachmentActionProps extends Props<'button'>, ButtonOptions {}
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const text = (size: 'xs' | 'sm'): Styles => ({
@@ -437,9 +437,11 @@ export function AttachmentActions(handle: Handle<Props<'div'>>) {
  */
 export function AttachmentAction(handle: Handle<AttachmentActionProps>) {
   return () => {
-    let { variant = 'ghost', size = 'icon-xs', ...props } = handle.props
+    let { variant = 'ghost', size = 'icon-xs', focusableWhenDisabled, mix, ...props } = handle.props
 
-    return <Button data-slot="attachment-action" {...props} variant={variant} size={size} />
+    return (
+      <button data-slot="attachment-action" {...props} mix={[button({ variant, size, focusableWhenDisabled }), mix]} />
+    )
   }
 }
 

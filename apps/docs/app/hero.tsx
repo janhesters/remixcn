@@ -7,7 +7,7 @@ import type { Handle, RemixNode } from 'remix/component'
 
 import { Icon } from '../../../registry/lib/icons.tsx'
 import { badgeVariants } from '../../../registry/ui/badge.tsx'
-import { buttonVariants } from '../../../registry/ui/button.tsx'
+import { button } from '../../../registry/ui/button.tsx'
 
 import { href } from './site.ts'
 
@@ -115,10 +115,10 @@ export function Hero(handle: Handle<HeroProps>) {
         </h1>
         <p mix={styles.lead}>{summary}</p>
         <div mix={styles.actions}>
-          <a href={primary.href} mix={[buttonVariants(), styles.primary]}>
+          <a href={primary.href} mix={[button(), styles.primary]}>
             {primary.title}
           </a>
-          <a href={secondary.href} mix={buttonVariants({ variant: 'secondary' })}>
+          <a href={secondary.href} mix={button({ variant: 'secondary' })}>
             {secondary.title}
           </a>
         </div>

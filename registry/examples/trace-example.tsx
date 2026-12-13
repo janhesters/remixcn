@@ -10,7 +10,7 @@ import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { mirrorInRtl, visuallyHidden } from '#remixcn/lib/styles.ts'
 import { Badge } from '#remixcn/ui/badge.tsx'
 import { Bubble, BubbleContent } from '#remixcn/ui/bubble.tsx'
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { CodeBlock, CodeBlockContent, CodeBlockLine } from '#remixcn/ui/code-block.tsx'
 import type { CodeBlockLineVariant } from '#remixcn/ui/code-block.tsx'
 import { collapsibleChangeType } from '#remixcn/ui/collapsible.tsx'
@@ -404,9 +404,9 @@ export const TraceOpen = clientEntry(import.meta.url, function TraceOpen(handle:
           <Output>{'$ pnpm --version\n10.33.4'}</Output>
         </TraceCollapsibleContent>
       </TraceCollapsible>
-      <Button variant="outline" size="sm" mix={on('click', () => toggle(!open))}>
+      <button mix={[button({ variant: 'outline', size: 'sm' }), on('click', () => toggle(!open))]}>
         {open ? 'Hide' : 'Show'} the pnpm output
-      </Button>
+      </button>
     </div>
   )
 })
@@ -920,15 +920,16 @@ function SendButton(handle: Handle<{ busy: boolean; sent: boolean; onSend: () =>
     let { busy, sent, onSend, onReset } = handle.props
 
     return (
-      <Button
-        variant="outline"
-        size="sm"
+      <button
         disabled={busy}
-        focusableWhenDisabled
-        mix={[sendStyles, on('click', () => (sent ? onReset() : onSend()))]}
+        mix={[
+          button({ variant: 'outline', size: 'sm', focusableWhenDisabled: true }),
+          sendStyles,
+          on('click', () => (sent ? onReset() : onSend())),
+        ]}
       >
         {sent ? 'Reset' : 'Send message'}
-      </Button>
+      </button>
     )
   }
 }
@@ -1131,15 +1132,12 @@ export const TraceDemo = clientEntry(import.meta.url, function TraceDemo(handle:
         </Trace>
         {answered ? <p>{demoAnswer}</p> : null}
       </Answer>
-      <Button
-        variant="outline"
-        size="sm"
+      <button
         disabled={!answered}
-        focusableWhenDisabled
-        mix={[sendStyles, on('click', replay)]}
+        mix={[button({ variant: 'outline', size: 'sm', focusableWhenDisabled: true }), sendStyles, on('click', replay)]}
       >
         Replay
-      </Button>
+      </button>
     </div>
   )
 })

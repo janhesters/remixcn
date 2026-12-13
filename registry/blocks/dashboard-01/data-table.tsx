@@ -8,7 +8,7 @@ import type { Handle } from 'remix/component'
 import { mirrorInRtl, transition, visuallyHidden } from '#remixcn/lib/styles.ts'
 import { watchMobile } from '#remixcn/lib/use-mobile.ts'
 import { Badge } from '#remixcn/ui/badge.tsx'
-import { Button, buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -584,15 +584,14 @@ export function DataTable(handle: Handle<{ data: Section[] }>) {
       sortable: false,
       hideable: false,
       cell: (row) => (
-        <Button
-          variant="ghost"
-          size="icon"
+        <button
           data-drag-handle=""
           aria-label={`Reorder ${row.header}`}
           aria-describedby={`${handle.id}-reorder-help`}
           aria-pressed={lifted?.id === row.id ? 'true' : 'false'}
           disabled={!running}
           mix={[
+            button({ variant: 'ghost', size: 'icon' }),
             styles.handle,
             on('keydown', (event) => onHandleKey(event, row.id)),
             on('blur', () => {
@@ -606,7 +605,7 @@ export function DataTable(handle: Handle<{ data: Section[] }>) {
           ]}
         >
           <GripVerticalIcon />
-        </Button>
+        </button>
       ),
     },
     {
@@ -691,7 +690,7 @@ export function DataTable(handle: Handle<{ data: Section[] }>) {
         <DropdownMenu>
           <DropdownMenuTrigger
             disabled={!running}
-            mix={[buttonVariants({ variant: 'ghost', size: 'icon' }), styles.menuButton]}
+            mix={[button({ variant: 'ghost', size: 'icon' }), styles.menuButton]}
           >
             <DotsVerticalIcon />
             <span mix={styles.hidden}>Open menu for {row.header}</span>
@@ -778,7 +777,7 @@ export function DataTable(handle: Handle<{ data: Section[] }>) {
           </TabsList>
           <div mix={styles.actions}>
             <DropdownMenu>
-              <DropdownMenuTrigger disabled={!running} mix={buttonVariants({ variant: 'outline', size: 'sm' })}>
+              <DropdownMenuTrigger disabled={!running} mix={button({ variant: 'outline', size: 'sm' })}>
                 <LayoutColumnsIcon data-icon="inline-start" />
                 <span mix={styles.largeOnly}>Customize Columns</span>
                 <span mix={styles.smallOnly}>Columns</span>
@@ -801,10 +800,10 @@ export function DataTable(handle: Handle<{ data: Section[] }>) {
                   ))}
               </DropdownMenuContent>
             </DropdownMenu>
-            <Button variant="outline" size="sm">
+            <button mix={button({ variant: 'outline', size: 'sm' })}>
               <PlusIcon data-icon="inline-start" />
               <span mix={styles.addText}>Add Section</span>
-            </Button>
+            </button>
           </div>
         </div>
         <TabsContent value="outline" mix={styles.panel}>
@@ -934,42 +933,48 @@ export function DataTable(handle: Handle<{ data: Section[] }>) {
                 Page {current.page + 1} of {current.pageCount}
               </p>
               <div mix={styles.pageButtons}>
-                <Button
+                <button
                   data-page-button="first"
-                  variant="outline"
-                  size="icon"
                   disabled={!running || !canPrevious}
-                  mix={[styles.pageButton, styles.edgeButton, on('click', () => void goTo(0, 'first'))]}
+                  mix={[
+                    button({ variant: 'outline', size: 'icon' }),
+                    styles.pageButton,
+                    styles.edgeButton,
+                    on('click', () => void goTo(0, 'first')),
+                  ]}
                 >
                   <span mix={styles.hidden}>Go to first page</span>
                   <ChevronsLeftIcon />
-                </Button>
-                <Button
+                </button>
+                <button
                   data-page-button="previous"
-                  variant="outline"
-                  size="icon"
                   disabled={!running || !canPrevious}
-                  mix={[styles.pageButton, on('click', () => void goTo(current.page - 1, 'previous'))]}
+                  mix={[
+                    button({ variant: 'outline', size: 'icon' }),
+                    styles.pageButton,
+                    on('click', () => void goTo(current.page - 1, 'previous')),
+                  ]}
                 >
                   <span mix={styles.hidden}>Go to previous page</span>
                   <ChevronLeftIcon />
-                </Button>
-                <Button
+                </button>
+                <button
                   data-page-button="next"
-                  variant="outline"
-                  size="icon"
                   disabled={!running || !canNext}
-                  mix={[styles.pageButton, on('click', () => void goTo(current.page + 1, 'next'))]}
+                  mix={[
+                    button({ variant: 'outline', size: 'icon' }),
+                    styles.pageButton,
+                    on('click', () => void goTo(current.page + 1, 'next')),
+                  ]}
                 >
                   <span mix={styles.hidden}>Go to next page</span>
                   <ChevronRightIcon />
-                </Button>
-                <Button
+                </button>
+                <button
                   data-page-button="last"
-                  variant="outline"
-                  size="icon"
                   disabled={!running || !canNext}
                   mix={[
+                    button({ variant: 'outline', size: 'icon' }),
                     styles.pageButton,
                     styles.edgeButton,
                     on('click', () => void goTo(current.pageCount - 1, 'last')),
@@ -977,7 +982,7 @@ export function DataTable(handle: Handle<{ data: Section[] }>) {
                 >
                   <span mix={styles.hidden}>Go to last page</span>
                   <ChevronsRightIcon />
-                </Button>
+                </button>
               </div>
             </div>
           </div>
@@ -1089,7 +1094,7 @@ function TableCellViewer(
           }
         }}
       >
-        <DrawerTrigger mix={[buttonVariants({ variant: 'link' }), viewerStyles.trigger]}>{item.header}</DrawerTrigger>
+        <DrawerTrigger mix={[button({ variant: 'link' }), viewerStyles.trigger]}>{item.header}</DrawerTrigger>
         <DrawerContent mix={viewerStyles.popup}>
           <DrawerHeader mix={viewerStyles.header}>
             <DrawerTitle>{item.header}</DrawerTitle>
@@ -1204,10 +1209,10 @@ function TableCellViewer(
             </div>
           ) : null}
           <DrawerFooter>
-            <Button type="submit" form={id('form')}>
+            <button type="submit" form={id('form')} mix={button()}>
               Submit
-            </Button>
-            <DrawerClose mix={buttonVariants({ variant: 'outline' })}>Done</DrawerClose>
+            </button>
+            <DrawerClose mix={button({ variant: 'outline' })}>Done</DrawerClose>
           </DrawerFooter>
         </DrawerContent>
       </Drawer>

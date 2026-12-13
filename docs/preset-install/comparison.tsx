@@ -11,7 +11,7 @@
 import { clientEntry, css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { Button, buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { ButtonGroup } from '#remixcn/ui/button-group.tsx'
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
 import {
@@ -169,9 +169,12 @@ function Preferences(handle: Handle<{ style: string }>) {
           <CardTitle level={2}>Preferences</CardTitle>
           <CardDescription>Manage your account settings and notifications.</CardDescription>
           <CardAction>
-            <Button variant="ghost" size="icon-sm" aria-label="Dismiss preferences" mix={styles.dismiss}>
+            <button
+              aria-label="Dismiss preferences"
+              mix={[button({ variant: 'ghost', size: 'icon-sm' }), styles.dismiss]}
+            >
               <XIcon />
-            </Button>
+            </button>
           </CardAction>
         </CardHeader>
         <CardContent>
@@ -212,8 +215,8 @@ function Preferences(handle: Handle<{ style: string }>) {
           </FieldGroup>
         </CardContent>
         <CardFooter>
-          <Button variant="outline">Reset</Button>
-          <Button mix={styles.pushEnd}>Save Preferences</Button>
+          <button mix={button({ variant: 'outline' })}>Reset</button>
+          <button mix={[button(), styles.pushEnd]}>Save Preferences</button>
         </CardFooter>
       </Card>
     )
@@ -259,7 +262,7 @@ function ContributionHistory(handle: Handle<{ style: string }>) {
         </div>
       </CardContent>
       <CardFooter>
-        <Button mix={styles.full}>View Full Report</Button>
+        <button mix={[button(), styles.full]}>View Full Report</button>
       </CardFooter>
     </Card>
   )
@@ -300,7 +303,7 @@ function TrafficChannels(handle: Handle<{ style: string }>) {
           </dl>
         </CardContent>
         <CardFooter>
-          <Button mix={styles.full}>View report</Button>
+          <button mix={[button(), styles.full]}>View report</button>
         </CardFooter>
       </Card>
     )
@@ -312,20 +315,17 @@ function MenuCard() {
     <Card data-compare="menu">
       <CardContent mix={styles.menuStack}>
         <div mix={styles.row}>
-          <Button>Button</Button>
-          <Button variant="secondary">Secondary</Button>
-          <Button variant="outline">Outline</Button>
-          <Button variant="ghost">Ghost</Button>
+          <button mix={button()}>Button</button>
+          <button mix={button({ variant: 'secondary' })}>Secondary</button>
+          <button mix={button({ variant: 'outline' })}>Outline</button>
+          <button mix={button({ variant: 'ghost' })}>Ghost</button>
         </div>
         <div mix={styles.room} />
         <div mix={styles.row}>
           <ButtonGroup>
-            <Button variant="outline">Button Group</Button>
+            <button mix={button({ variant: 'outline' })}>Button Group</button>
             <DropdownMenu>
-              <DropdownMenuTrigger
-                aria-label="Conversation actions"
-                mix={buttonVariants({ variant: 'outline', size: 'icon' })}
-              >
+              <DropdownMenuTrigger aria-label="Conversation actions" mix={button({ variant: 'outline', size: 'icon' })}>
                 <span mix={styles.up}>
                   <ChevronDownIcon />
                 </span>

@@ -32,7 +32,7 @@ import {
   DatePickerTime,
 } from '../../../registry/examples/date-picker.tsx'
 import type { CivilDate } from '#remixcn/lib/civil-date.ts'
-import { buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { Calendar } from '#remixcn/ui/calendar.tsx'
 import { FormRange, LocaleCalendar } from './islands.tsx'
 
@@ -331,10 +331,10 @@ export function CalendarExamples(handle: Handle<{ stylesheets: string[]; script:
               <DatePickerBasic today={today} name="due" />
               <FormRange today={today} name="stay" from="2026-10-12" to="2026-10-16" />
               <div mix={actionsStyles}>
-                <button type="submit" mix={buttonVariants()}>
+                <button type="submit" mix={button()}>
                   Send
                 </button>
-                <button type="reset" mix={buttonVariants({ variant: 'outline' })}>
+                <button type="reset" mix={button({ variant: 'outline' })}>
                   Reset
                 </button>
               </div>

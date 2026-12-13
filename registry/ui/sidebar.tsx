@@ -10,8 +10,8 @@ import { Icon } from '#remixcn/lib/icons.tsx'
 import { mergeStyles, transition, visuallyHidden } from '#remixcn/lib/styles.ts'
 import type { Styles } from '#remixcn/lib/styles.ts'
 import { MOBILE_BREAKPOINT, watchMobile } from '#remixcn/lib/use-mobile.ts'
-import { Button } from '#remixcn/ui/button.tsx'
-import type { ButtonProps } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
+import type { ButtonOptions } from '#remixcn/ui/button.tsx'
 import { getDialogContext } from '#remixcn/ui/dialog.tsx'
 import type { DialogChangeReason } from '#remixcn/ui/dialog.tsx'
 import { Input } from '#remixcn/ui/input.tsx'
@@ -780,30 +780,32 @@ const triggerRule = css({
   [unscripted]: { display: 'none' },
 })
 
+/** The props of SidebarTrigger: a native button's, with button()'s options. */
+export interface SidebarTriggerProps extends Props<'button'>, ButtonOptions {}
+
 /**
- * A ghost icon Button that toggles the sidebar: the sheet on a narrow screen,
+ * A ghost icon button that toggles the sidebar: the sheet on a narrow screen,
  * the column on a wide one. Its name is "Toggle Sidebar"; children replace
  * the icon and the name. It says whether the sidebar is open with
  * aria-expanded once it runs.
  */
-export function SidebarTrigger(handle: Handle<ButtonProps>) {
+export function SidebarTrigger(handle: Handle<SidebarTriggerProps>) {
   return () => {
     let provider = getProvider(handle, 'SidebarTrigger')
-    let { variant = 'ghost', size = 'icon-sm', mix, children, ...props } = handle.props
+    let { variant = 'ghost', size = 'icon-sm', focusableWhenDisabled, mix, children, ...props } = handle.props
     let { running, isMobile } = provider
     let expanded = isMobile ? provider.openMobile : provider.open
 
     return (
-      <Button
+      <button
         data-sidebar="trigger"
         data-slot="sidebar-trigger"
         aria-expanded={running ? (expanded ? 'true' : 'false') : undefined}
         aria-controls={running ? provider.controls : undefined}
         aria-haspopup={running && isMobile ? 'dialog' : undefined}
         {...props}
-        variant={variant}
-        size={size}
         mix={[
+          button({ variant, size, focusableWhenDisabled }),
           triggerRule,
           ref((node, signal) => provider.registerTrigger(node, signal)),
           mix,
@@ -820,7 +822,7 @@ export function SidebarTrigger(handle: Handle<ButtonProps>) {
             <span mix={hiddenRule}>Toggle Sidebar</span>
           </>
         )}
-      </Button>
+      </button>
     )
   }
 }

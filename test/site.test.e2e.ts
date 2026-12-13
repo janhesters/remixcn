@@ -849,7 +849,7 @@ describe('Copy Page', () => {
       assert.ok(text.includes(`\n# ${title}\n`))
       if (title === 'Button') {
         assert.ok(text.includes('\n```bash\nnpx shadcn@latest add @remixcn/button\n```\n'), 'a command keeps its fence')
-        assert.ok(text.includes('\n| Prop | Type | Description |\n| --- | --- | --- |\n'), 'a table keeps its columns')
+        assert.ok(text.includes('\n| Export | Description |\n| --- | --- |\n'), 'a table keeps its columns')
         assert.ok(text.includes('[Manual](https://remixcn.com/docs/installation/#manual)'))
       } else {
         assert.ok(text.includes('\n```json title="components.json"\n{\n'), 'a file keeps its fence and name')

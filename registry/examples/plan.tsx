@@ -8,7 +8,7 @@ import type { Handle, Props, RemixNode } from 'remix/component'
 import { CircleCheckIcon, Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { collapsibleChangeType } from '#remixcn/ui/collapsible.tsx'
 import {
   Trace,
@@ -497,9 +497,12 @@ export const PlanWithActions = clientEntry(import.meta.url, function PlanWithAct
           <PlanDescription>{approved ? 'Approved' : 'Waiting for approval'}</PlanDescription>
           <PlanAction>
             <PlanTrigger>
-              <Button variant="outline" size="xs" disabled={approved} focusableWhenDisabled mix={on('click', approve)}>
+              <button
+                disabled={approved}
+                mix={[button({ variant: 'outline', size: 'xs', focusableWhenDisabled: true }), on('click', approve)]}
+              >
                 {approved ? 'Approved' : 'Approve'}
-              </Button>
+              </button>
             </PlanTrigger>
           </PlanAction>
         </PlanHeader>
@@ -563,9 +566,12 @@ export const PlanDemo = clientEntry(import.meta.url, function PlanDemo(handle: H
         </Trace>
       ) : null}
       {answered ? <p>{demoAnswer}</p> : null}
-      <Button variant="outline" size="sm" disabled={sent && !answered} focusableWhenDisabled mix={on('click', run)}>
+      <button
+        disabled={sent && !answered}
+        mix={[button({ variant: 'outline', size: 'sm', focusableWhenDisabled: true }), on('click', run)]}
+      >
         {sent ? 'Run again' : 'Run'}
-      </Button>
+      </button>
     </div>
   )
 })

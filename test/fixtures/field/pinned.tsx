@@ -5,7 +5,7 @@
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { Field, FieldDescription, FieldLabel } from '#remixcn/ui/field.tsx'
 import { NativeSelect, NativeSelectOption } from '#remixcn/ui/native-select.tsx'
 
@@ -39,16 +39,18 @@ export const PinnedCurrency = clientEntry(import.meta.url, function PinnedCurren
           The owner's value is {currency}.
         </FieldDescription>
       </Field>
-      <Button
+      <button
         type="button"
-        variant="outline"
-        mix={on('click', () => {
-          currency = 'USD'
-          void handle.update()
-        })}
+        mix={[
+          button({ variant: 'outline' }),
+          on('click', () => {
+            currency = 'USD'
+            void handle.update()
+          }),
+        ]}
       >
         Set the owner's value to USD
-      </Button>
+      </button>
     </div>
   )
 })

@@ -13,7 +13,7 @@ import type { Handle } from 'remix/component'
 import type { PresetConfig } from '../../../../packages/cli/src/preset.ts'
 import { CheckIcon, CopyIcon } from '../../../../registry/lib/icons.tsx'
 import { visuallyHidden } from '../../../../registry/lib/styles.ts'
-import { Button } from '../../../../registry/ui/button.tsx'
+import { button } from '../../../../registry/ui/button.tsx'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '../../../../registry/ui/dialog.tsx'
 import {
   Field,
@@ -259,15 +259,13 @@ export function GetCodeDialog(handle: Handle<GetCodeDialogProps>) {
 
   function CopyIconButton(iconHandle: Handle<{ target: CopyTarget; label: string; onCopy: () => void }>) {
     return () => (
-      <Button
-        variant="ghost"
-        size="icon-sm"
+      <button
         aria-label={iconHandle.props.label}
         data-get-code-copy-icon={iconHandle.props.target}
-        mix={[styles.paneCopy, on('click', iconHandle.props.onCopy)]}
+        mix={[button({ variant: 'ghost', size: 'icon-sm' }), styles.paneCopy, on('click', iconHandle.props.onCopy)]}
       >
         {copied === iconHandle.props.target ? <CheckIcon /> : <CopyIcon />}
-      </Button>
+      </button>
     )
   }
 
@@ -409,9 +407,9 @@ export function GetCodeDialog(handle: Handle<GetCodeDialogProps>) {
                   </TabsContent>
                 ))}
               </Tabs>
-              <Button data-get-code-copy="new-project" mix={[styles.copy, on('click', copyNewProject)]}>
+              <button data-get-code-copy="new-project" mix={[button(), styles.copy, on('click', copyNewProject)]}>
                 {copyLabel('new-project', 'Copy Commands')}
-              </Button>
+              </button>
               <FieldDescription>Then link the stylesheets in the app's document, the theme's first:</FieldDescription>
               {linksPane('new-project-links', newLinks, copyNewLinks)}
               {iconsNote}
@@ -470,9 +468,9 @@ export function GetCodeDialog(handle: Handle<GetCodeDialogProps>) {
                   {applied}
                 </pre>
               </div>
-              <Button data-get-code-copy="existing-project" mix={[styles.copy, on('click', copyApply)]}>
+              <button data-get-code-copy="existing-project" mix={[button(), styles.copy, on('click', copyApply)]}>
                 {copyLabel('existing-project', 'Copy Commands')}
-              </Button>
+              </button>
               <FieldDescription>Then link what they wrote right after the theme's stylesheet:</FieldDescription>
               {linksPane('existing-project-links', appliedLinks, copyAppliedLinks)}
               {mode === 'full' ? iconsNote : null}
@@ -505,9 +503,9 @@ export function GetCodeDialog(handle: Handle<GetCodeDialogProps>) {
                   {output.theme}
                 </pre>
               </div>
-              <Button data-get-code-copy="theme" mix={[styles.copy, on('click', copyTheme)]}>
+              <button data-get-code-copy="theme" mix={[button(), styles.copy, on('click', copyTheme)]}>
                 {copyLabel('theme', 'Copy Theme')}
-              </Button>
+              </button>
               {status}
             </TabsContent>
           </Tabs>

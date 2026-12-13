@@ -6,7 +6,7 @@ import { css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
 import { SidebarInput } from '#remixcn/ui/sidebar.tsx'
 
@@ -75,9 +75,9 @@ export function SidebarOptInForm(handle: Handle) {
               placeholder="Email"
               mix={styles.input}
             />
-            <Button type="submit" disabled={!listening} mix={styles.submit}>
+            <button type="submit" disabled={!listening} mix={[button(), styles.submit]}>
               Subscribe
-            </Button>
+            </button>
           </div>
           <p role="status" mix={[styles.status, thanks ? styles.said : undefined]}>
             {thanks}

@@ -5,7 +5,8 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
-import { Button, buttonVariants } from './button.tsx'
+import { mountMixins } from '../../test/mixin-mount.tsx'
+import { button } from './button.tsx'
 import { Spinner } from './spinner.tsx'
 
 function mount(t: TestContext, node: RemixNode) {
@@ -14,7 +15,7 @@ function mount(t: TestContext, node: RemixNode) {
   return result
 }
 
-function button(container: HTMLElement, name: string) {
+function named(container: HTMLElement, name: string) {
   let found = [...container.querySelectorAll('button')].find((element) => element.textContent?.trim() === name)
   assert.ok(found instanceof HTMLButtonElement, `no button named ${name}`)
   return found
@@ -36,18 +37,18 @@ describe('Button in the browser', () => {
     let { container } = mount(
       t,
       <div>
-        <Button size="sm">
+        <button mix={button({ size: 'sm' })}>
           <svg data-icon="inline-start" viewBox="0 0 24 24" aria-hidden="true" />
           Save
-        </Button>
-        <Button size="sm" disabled>
+        </button>
+        <button disabled mix={button({ size: 'sm' })}>
           <Spinner decorative data-icon="inline-start" />
           Saving
-        </Button>
-        <Button size="xs" disabled>
+        </button>
+        <button disabled mix={button({ size: 'xs' })}>
           <Spinner decorative data-icon="inline-start" />
           Saving
-        </Button>
+        </button>
       </div>,
     )
     let [icon, small, extraSmall] = container.querySelectorAll('svg')
@@ -62,13 +63,18 @@ describe('Button in the browser', () => {
     let node: HTMLButtonElement | undefined
     let { container, act } = mount(
       t,
-      <Button
-        mix={[ref((element) => (node = element)), on('click', () => void clicks++), css({ letterSpacing: '3px' })]}
+      <button
+        mix={[
+          button(),
+          ref((element) => (node = element)),
+          on('click', () => void clicks++),
+          css({ letterSpacing: '3px' }),
+        ]}
       >
         Remind
-      </Button>,
+      </button>,
     )
-    let element = button(container, 'Remind')
+    let element = named(container, 'Remind')
 
     await act(() => element.click())
 
@@ -82,18 +88,18 @@ describe('Button in the browser', () => {
       t,
       <form>
         <input name="customer" value="Acme Labs" />
-        <Button>Preview</Button>
-        <Button type="submit" name="intent" value="send">
+        <button mix={button()}>Preview</button>
+        <button type="submit" name="intent" value="send" mix={button()}>
           Send
-        </Button>
+        </button>
       </form>,
     )
     let submissions = recordSubmissions(container.querySelector('form')!)
 
-    await act(() => button(container, 'Preview').click())
+    await act(() => named(container, 'Preview').click())
     assert.deepEqual(submissions, [])
 
-    await act(() => button(container, 'Send').click())
+    await act(() => named(container, 'Send').click())
     assert.deepEqual(submissions, [{ customer: 'Acme Labs', intent: 'send' }])
   })
 
@@ -101,12 +107,12 @@ describe('Button in the browser', () => {
     let { container } = mount(
       t,
       <form action="/reminders" method="post">
-        <Button type="submit" formAction="/reminders/schedule" formMethod="get" formNoValidate>
+        <button type="submit" formAction="/reminders/schedule" formMethod="get" formNoValidate mix={button()}>
           Schedule
-        </Button>
+        </button>
       </form>,
     )
-    let schedule = button(container, 'Schedule')
+    let schedule = named(container, 'Schedule')
 
     assert.equal(new URL(schedule.formAction).pathname, '/reminders/schedule')
     assert.equal(schedule.formMethod, 'get')
@@ -118,30 +124,32 @@ describe('Button in the browser', () => {
       t,
       <form>
         <input name="note" defaultValue="Pay by Friday" />
-        <Button type="reset">Clear</Button>
+        <button type="reset" mix={button()}>
+          Clear
+        </button>
       </form>,
     )
     let note = container.querySelector('input')!
     note.value = 'Changed'
 
-    await act(() => button(container, 'Clear').click())
+    await act(() => named(container, 'Clear').click())
 
     assert.equal(note.value, 'Pay by Friday')
   })
 
   it('reads changing props on every render', async (t) => {
-    let { container, root } = mount(t, <Button>Save</Button>)
-    let element = button(container, 'Save')
+    let { container, root } = mount(t, <button mix={button()}>Save</button>)
+    let element = named(container, 'Save')
     let defaultClass = element.className
 
     root.render(
-      <Button variant="outline" size="sm" type="submit" disabled>
+      <button type="submit" disabled mix={button({ variant: 'outline', size: 'sm' })}>
         Saved
-      </Button>,
+      </button>,
     )
     root.flush()
 
-    assert.equal(button(container, 'Saved'), element)
+    assert.equal(named(container, 'Saved'), element)
     assert.equal(element.dataset.variant, 'outline')
     assert.equal(element.dataset.size, 'sm')
     assert.equal(element.type, 'submit')
@@ -153,28 +161,36 @@ describe('Button in the browser', () => {
     let clicks = 0
     let { container, act } = mount(
       t,
-      <Button disabled mix={on('click', () => void clicks++)}>
+      <button disabled mix={[button(), on('click', () => void clicks++)]}>
         Archive
-      </Button>,
+      </button>,
     )
 
-    await act(() => button(container, 'Archive').click())
+    await act(() => named(container, 'Archive').click())
 
     assert.equal(clicks, 0)
   })
 
-  it('keeps focus while disabled once hydrated, and cancels clicks until enabled again', async (t) => {
+  it("keeps focus while disabled once hydrated, and cancels clicks before the caller's capturing and bubbling handlers until enabled again", async (t) => {
     let clicks = 0
     let form = (disabled: boolean) => (
       <form>
-        <Button type="submit" focusableWhenDisabled disabled={disabled} mix={on('click', () => void clicks++)}>
+        <button
+          type="submit"
+          disabled={disabled}
+          mix={[
+            button({ focusableWhenDisabled: true }),
+            on('click', () => void clicks++),
+            on('click', () => void clicks++, true),
+          ]}
+        >
           Save
-        </Button>
+        </button>
       </form>
     )
     let { container, root, act } = mount(t, form(false))
     let submissions = recordSubmissions(container.querySelector('form')!)
-    let save = button(container, 'Save')
+    let save = named(container, 'Save')
     save.focus()
 
     await act(() => root.render(form(true)))
@@ -191,7 +207,7 @@ describe('Button in the browser', () => {
     await act(() => save.click())
 
     assert.equal(save.hasAttribute('aria-disabled'), false)
-    assert.equal(clicks, 1)
+    assert.equal(clicks, 2)
     assert.equal(submissions.length, 1)
   })
 
@@ -200,29 +216,29 @@ describe('Button in the browser', () => {
     let { container, act } = mount(
       t,
       <form>
-        <Button type="submit" aria-disabled="true" mix={on('click', () => void clicks++)}>
+        <button type="submit" aria-disabled="true" mix={[button(), on('click', () => void clicks++)]}>
           Pay
-        </Button>
+        </button>
       </form>,
     )
     let submissions = recordSubmissions(container.querySelector('form')!)
     await act(() => {})
 
-    await act(() => button(container, 'Pay').click())
+    await act(() => named(container, 'Pay').click())
 
-    assert.equal(button(container, 'Pay').disabled, false)
+    assert.equal(named(container, 'Pay').disabled, false)
     assert.equal(clicks, 0)
     assert.deepEqual(submissions, [])
   })
 
   it('keeps focus when you mark a focused button aria-disabled', async (t) => {
     let pay = (ariaDisabled: boolean) => (
-      <Button type="submit" aria-disabled={ariaDisabled ? 'true' : undefined}>
+      <button type="submit" aria-disabled={ariaDisabled ? 'true' : undefined} mix={button()}>
         Pay
-      </Button>
+      </button>
     )
     let { container, root, act } = mount(t, pay(false))
-    let element = button(container, 'Pay')
+    let element = named(container, 'Pay')
     element.focus()
     // The browser drops focus from a disabled element only when it next renders,
     // so watch the attribute: even a passing native disabled would drop it there.
@@ -244,27 +260,30 @@ describe('Button in the browser', () => {
     let { container, act } = mount(
       t,
       <div>
-        <Button focusableWhenDisabled disabled mix={on('click', () => void clicks.push('first'))}>
+        <button disabled mix={[button({ focusableWhenDisabled: true }), on('click', () => void clicks.push('first'))]}>
           First
-        </Button>
-        <Button focusableWhenDisabled mix={on('click', () => void clicks.push('second'))}>
+        </button>
+        <button mix={[button({ focusableWhenDisabled: true }), on('click', () => void clicks.push('second'))]}>
           Second
-        </Button>
+        </button>
       </div>,
     )
     await act(() => {})
 
-    await act(() => button(container, 'First').click())
-    await act(() => button(container, 'Second').click())
+    await act(() => named(container, 'First').click())
+    await act(() => named(container, 'Second').click())
 
-    assert.equal(button(container, 'First').getAttribute('aria-disabled'), 'true')
-    assert.equal(button(container, 'Second').hasAttribute('aria-disabled'), false)
+    assert.equal(named(container, 'First').getAttribute('aria-disabled'), 'true')
+    assert.equal(named(container, 'Second').hasAttribute('aria-disabled'), false)
     assert.deepEqual(clicks, ['second'])
   })
 
   it("ends the caller's ref signal when the button is removed", async (t) => {
     let signal: AbortSignal | undefined
-    let { cleanup } = mount(t, <Button mix={ref((_element, refSignal) => (signal = refSignal))}>Close</Button>)
+    let { cleanup } = mount(
+      t,
+      <button mix={[button(), ref((_element, refSignal) => (signal = refSignal))]}>Close</button>,
+    )
 
     assert.equal(signal?.aborted, false)
     cleanup()
@@ -275,7 +294,7 @@ describe('Button in the browser', () => {
   it("leaves a native link's click to the browser, so it follows its href", async (t) => {
     let { container } = mount(
       t,
-      <a href="#invoices" mix={buttonVariants({ variant: 'link' })}>
+      <a href="#invoices" mix={button({ variant: 'link' })}>
         Invoices
       </a>,
     )
@@ -294,5 +313,56 @@ describe('Button in the browser', () => {
 
     assert.equal(cancelled, false)
     assert.equal(link.getAttribute('href'), '#invoices')
+  })
+
+  it('hydrates a disabled button from the server, then keeps focus with aria-disabled', async (t) => {
+    let clicks = 0
+    let mount = await mountMixins<HTMLButtonElement>(
+      t,
+      <button type="submit" disabled mix={[button({ focusableWhenDisabled: true }), on('click', () => void clicks++)]}>
+        Saving
+      </button>,
+      { server: true, within: (element) => <form>{element}</form> },
+    )
+    let submissions = recordSubmissions(mount.element.form!)
+    await mount.act(() => {})
+
+    mount.element.focus()
+    await mount.act(() => mount.element.click())
+
+    assert.equal(mount.element.disabled, false)
+    assert.equal(mount.element.getAttribute('aria-disabled'), 'true')
+    assert.equal(document.activeElement, mount.element)
+    assert.equal(clicks, 0)
+    assert.deepEqual(submissions, [])
+  })
+
+  it('gives a link the look on update, and blocks it only while you mark it aria-disabled', async (t) => {
+    let link = (variant: 'link' | 'outline', disabled = false) => (
+      <a href="#invoices" aria-disabled={disabled ? 'true' : undefined} mix={button({ variant })}>
+        Invoices
+      </a>
+    )
+    let mount = await mountMixins<HTMLAnchorElement>(t, link('link'))
+    let linkClass = mount.element.className
+    await mount.update({ element: link('outline', true) })
+    // dispatchEvent() returns false once a listener canceled the click, which then never navigates.
+    let followed = mount.element.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }))
+
+    assert.equal(mount.element.dataset.variant, 'outline')
+    assert.notEqual(mount.element.className, linkClass)
+    assert.equal(followed, false)
+  })
+
+  it("lets a caller's css() after it win, also when both rules first render on the same element", async (t) => {
+    let pill = css({ borderRadius: '9999px', paddingInline: '1.5rem' })
+    let mount = await mountMixins<HTMLButtonElement>(
+      t,
+      <button mix={[button({ variant: 'secondary', size: 'icon-lg' }), pill]}>Archive</button>,
+    )
+    let style = getComputedStyle(mount.element)
+
+    assert.equal(style.borderTopLeftRadius, '9999px')
+    assert.equal(style.paddingInlineStart, '24px')
   })
 })

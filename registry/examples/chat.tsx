@@ -9,7 +9,7 @@ import { ArrowDownIcon, Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { Attachment, AttachmentContent, AttachmentMedia, AttachmentTitle } from '#remixcn/ui/attachment.tsx'
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '#remixcn/ui/empty.tsx'
 import { InputGroupButton } from '#remixcn/ui/input-group.tsx'
 import {
@@ -667,10 +667,10 @@ export const ChatDemo = clientEntry(import.meta.url, function ChatDemo(handle: H
             <h3 id={titleId}>{handle.props.title ?? 'New thread'}</h3>
             <p>Ask the agent to change your code.</p>
           </div>
-          <Button variant="outline" size="sm" mix={on('click', reset)}>
+          <button mix={[button({ variant: 'outline', size: 'sm' }), on('click', reset)]}>
             <RetryIcon data-icon="inline-start" />
             Reset
-          </Button>
+          </button>
         </header>
         <div mix={bodyStyles}>
           <Chat

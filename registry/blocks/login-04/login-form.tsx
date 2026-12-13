@@ -6,7 +6,7 @@ import { css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { Card, CardContent } from '#remixcn/ui/card.tsx'
 import { Field, FieldDescription, FieldGroup, FieldLabel, FieldSeparator } from '#remixcn/ui/field.tsx'
 import { Input } from '#remixcn/ui/input.tsx'
@@ -154,27 +154,27 @@ export function LoginForm(handle: Handle<LoginFormProps>) {
                   <Input id={id('password')} name="password" type="password" autocomplete="current-password" required />
                 </Field>
                 <Field>
-                  <Button type="submit" disabled={!action && !listening}>
+                  <button type="submit" disabled={!action && !listening} mix={button()}>
                     Login
-                  </Button>
+                  </button>
                   <p role="status" mix={styles.status}>
                     {status}
                   </p>
                 </Field>
                 <FieldSeparator>Or continue with</FieldSeparator>
                 <Field mix={styles.providers}>
-                  <Button variant="outline" type="button" mix={provider('Apple')}>
+                  <button type="button" mix={[button({ variant: 'outline' }), provider('Apple')]}>
                     <AppleIcon />
                     <span mix={styles.label}>Login with Apple</span>
-                  </Button>
-                  <Button variant="outline" type="button" mix={provider('Google')}>
+                  </button>
+                  <button type="button" mix={[button({ variant: 'outline' }), provider('Google')]}>
                     <GoogleIcon />
                     <span mix={styles.label}>Login with Google</span>
-                  </Button>
-                  <Button variant="outline" type="button" mix={provider('Meta')}>
+                  </button>
+                  <button type="button" mix={[button({ variant: 'outline' }), provider('Meta')]}>
                     <MetaIcon />
                     <span mix={styles.label}>Login with Meta</span>
-                  </Button>
+                  </button>
                 </Field>
                 <FieldDescription mix={styles.signUp}>
                   Don't have an account? <a href={signUpHref}>Sign up</a>

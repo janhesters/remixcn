@@ -6,7 +6,7 @@ export const page = componentPage({
   name: 'dropdown-menu',
   keywords: ['menu', 'actions', 'more', 'overflow', 'theme picker', 'checkbox item', 'radio item', 'submenu'],
   usage: `import { on } from 'remix/component'
-import { buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -17,7 +17,7 @@ import {
 } from '#remixcn/ui/dropdown-menu.tsx'
 
 <DropdownMenu>
-  <DropdownMenuTrigger aria-label={\`Theme: \${label}\`} mix={buttonVariants({ variant: 'outline', size: 'icon' })}>
+  <DropdownMenuTrigger aria-label={\`Theme: \${label}\`} mix={button({ variant: 'outline', size: 'icon' })}>
     <SunIcon />
   </DropdownMenuTrigger>
   <DropdownMenuContent align="end">

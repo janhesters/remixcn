@@ -5,7 +5,7 @@
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { ToastList, ToastProvider, ToastViewport, toast } from '#remixcn/ui/toast.tsx'
 import type { ToastStore } from '#remixcn/ui/toast.tsx'
 
@@ -22,18 +22,20 @@ function wait(ms: number) {
 /** A title, a description and an Undo action that closes it. It closes by itself after five seconds. */
 export const ToastBasic = clientEntry(import.meta.url, function ToastBasic() {
   return () => (
-    <Button
-      variant="outline"
-      mix={on('click', () => {
-        let id = toast.add({
-          title: 'Event created',
-          description: 'Sunday, December 3 at 9:00 AM',
-          actionProps: { children: 'Undo', mix: [on('click', () => toast.close(id))] },
-        })
-      })}
+    <button
+      mix={[
+        button({ variant: 'outline' }),
+        on('click', () => {
+          let id = toast.add({
+            title: 'Event created',
+            description: 'Sunday, December 3 at 9:00 AM',
+            actionProps: { children: 'Undo', mix: [on('click', () => toast.close(id))] },
+          })
+        }),
+      ]}
     >
       Show Toast
-    </Button>
+    </button>
   )
 })
 
@@ -53,9 +55,9 @@ export const ToastTypes = clientEntry(import.meta.url, function ToastTypes() {
   return () => (
     <div mix={rowStyles}>
       {typeExamples.map(({ label, options }) => (
-        <Button key={label} variant="outline" mix={on('click', () => void toast.add({ ...options }))}>
+        <button key={label} mix={[button({ variant: 'outline' }), on('click', () => void toast.add({ ...options }))]}>
           {label}
-        </Button>
+        </button>
       ))}
     </div>
   )
@@ -66,26 +68,28 @@ export const ToastPromise = clientEntry(
   import.meta.url,
   function ToastPromise(handle: Handle<{ duration?: number; fail?: boolean }>) {
     return () => (
-      <Button
-        variant="outline"
-        mix={on('click', () => {
-          let { duration = 2000, fail = false } = handle.props
-          let task = wait(duration).then(() => {
-            if (fail) throw new Error('The calendar did not answer.')
-            return { name: 'Event' }
-          })
-          toast
-            .promise(task, {
-              loading: 'Creating event…',
-              success: (data) => `${data.name} created.`,
-              error: 'Could not create event.',
+      <button
+        mix={[
+          button({ variant: 'outline' }),
+          on('click', () => {
+            let { duration = 2000, fail = false } = handle.props
+            let task = wait(duration).then(() => {
+              if (fail) throw new Error('The calendar did not answer.')
+              return { name: 'Event' }
             })
-            // The toast already shows the failure.
-            .catch(() => {})
-        })}
+            toast
+              .promise(task, {
+                loading: 'Creating event…',
+                success: (data) => `${data.name} created.`,
+                error: 'Could not create event.',
+              })
+              // The toast already shows the failure.
+              .catch(() => {})
+          }),
+        ]}
       >
         Create Event
-      </Button>
+      </button>
     )
   },
 )
@@ -93,26 +97,28 @@ export const ToastPromise = clientEntry(
 /** An Undo action. It runs only when someone activates it, and closes the toast itself. */
 export const ToastWithAction = clientEntry(import.meta.url, function ToastWithAction() {
   return () => (
-    <Button
-      variant="outline"
-      mix={on('click', () => {
-        let id = toast.add({
-          title: 'Invoice archived',
-          description: 'INV-0042 moved to the archive.',
-          actionProps: {
-            children: 'Undo',
-            mix: [
-              on('click', () => {
-                toast.close(id)
-                toast.add({ description: 'INV-0042 is back in your invoices.' })
-              }),
-            ],
-          },
-        })
-      })}
+    <button
+      mix={[
+        button({ variant: 'outline' }),
+        on('click', () => {
+          let id = toast.add({
+            title: 'Invoice archived',
+            description: 'INV-0042 moved to the archive.',
+            actionProps: {
+              children: 'Undo',
+              mix: [
+                on('click', () => {
+                  toast.close(id)
+                  toast.add({ description: 'INV-0042 is back in your invoices.' })
+                }),
+              ],
+            },
+          })
+        }),
+      ]}
     >
       Archive invoice
-    </Button>
+    </button>
   )
 })
 
@@ -122,21 +128,23 @@ export const ToastWithAction = clientEntry(import.meta.url, function ToastWithAc
  */
 export const ToastPersistent = clientEntry(import.meta.url, function ToastPersistent() {
   return () => (
-    <Button
-      variant="outline"
-      mix={on('click', () => {
-        let id = toast.add({
-          type: 'error',
-          priority: 'high',
-          timeout: 0,
-          title: 'Card declined',
-          description: 'The payment for INV-0040 failed. Nothing was charged.',
-          actionProps: { children: 'Retry', mix: [on('click', () => toast.close(id))] },
-        })
-      })}
+    <button
+      mix={[
+        button({ variant: 'outline' }),
+        on('click', () => {
+          let id = toast.add({
+            type: 'error',
+            priority: 'high',
+            timeout: 0,
+            title: 'Card declined',
+            description: 'The payment for INV-0040 failed. Nothing was charged.',
+            actionProps: { children: 'Retry', mix: [on('click', () => toast.close(id))] },
+          })
+        }),
+      ]}
     >
       Decline payment
-    </Button>
+    </button>
   )
 })
 
@@ -144,29 +152,27 @@ export const ToastPersistent = clientEntry(import.meta.url, function ToastPersis
 export const ToastDeduplicated = clientEntry(import.meta.url, function ToastDeduplicated(handle: Handle) {
   let copies = 0
   return () => (
-    <Button
-      variant="outline"
-      mix={on('click', () => {
-        copies++
-        toast.add({
-          id: `${handle.id}-copied`,
-          title: 'Payment link copied',
-          description: `Copied ${copies === 1 ? 'once' : `${copies} times`}.`,
-        })
-      })}
+    <button
+      mix={[
+        button({ variant: 'outline' }),
+        on('click', () => {
+          copies++
+          toast.add({
+            id: `${handle.id}-copied`,
+            title: 'Payment link copied',
+            description: `Copied ${copies === 1 ? 'once' : `${copies} times`}.`,
+          })
+        }),
+      ]}
     >
       Copy payment link
-    </Button>
+    </button>
   )
 })
 
 /** Closes every open toast. */
 export const ToastCloseAll = clientEntry(import.meta.url, function ToastCloseAll() {
-  return () => (
-    <Button variant="ghost" mix={on('click', () => toast.close())}>
-      Dismiss all
-    </Button>
-  )
+  return () => <button mix={[button({ variant: 'ghost' }), on('click', () => toast.close())]}>Dismiss all</button>
 })
 
 /**
@@ -187,15 +193,17 @@ export const ToastOwnProvider = clientEntry(import.meta.url, function ToastOwnPr
 
 function AddDraftSaved(handle: Handle) {
   return () => (
-    <Button
-      variant="outline"
-      mix={on('click', () => {
-        let store = handle.context.get(ToastProvider) as ToastStore
-        store.add({ type: 'success', title: 'Draft saved', description: 'Only this editor shows it.' })
-      })}
+    <button
+      mix={[
+        button({ variant: 'outline' }),
+        on('click', () => {
+          let store = handle.context.get(ToastProvider) as ToastStore
+          store.add({ type: 'success', title: 'Draft saved', description: 'Only this editor shows it.' })
+        }),
+      ]}
     >
       Save draft
-    </Button>
+    </button>
   )
 }
 
@@ -215,19 +223,21 @@ export const ToastRightToLeft = clientEntry(import.meta.url, function ToastRight
 
 function AddArabicToast(handle: Handle) {
   return () => (
-    <Button
-      variant="outline"
-      mix={on('click', () => {
-        let store = handle.context.get(ToastProvider) as ToastStore
-        store.add({
-          type: 'success',
-          title: 'تم إرسال الفاتورة',
-          description: 'أُرسلت الفاتورة INV-0042 إلى Acme Labs.',
-          actionProps: { children: 'تراجع', mix: [on('click', () => store.close())] },
-        })
-      })}
+    <button
+      mix={[
+        button({ variant: 'outline' }),
+        on('click', () => {
+          let store = handle.context.get(ToastProvider) as ToastStore
+          store.add({
+            type: 'success',
+            title: 'تم إرسال الفاتورة',
+            description: 'أُرسلت الفاتورة INV-0042 إلى Acme Labs.',
+            actionProps: { children: 'تراجع', mix: [on('click', () => store.close())] },
+          })
+        }),
+      ]}
     >
       إظهار إشعار
-    </Button>
+    </button>
   )
 }

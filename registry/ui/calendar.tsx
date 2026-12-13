@@ -28,7 +28,7 @@ import type { CivilDate, Weekday } from '#remixcn/lib/civil-date.ts'
 import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon } from '#remixcn/lib/icons.tsx'
 import { disabledState, mergeStyles, transition } from '#remixcn/lib/styles.ts'
 import type { Styles } from '#remixcn/lib/styles.ts'
-import { buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import type { ButtonVariant } from '#remixcn/ui/button.tsx'
 
 // A month grid of days to pick one day, several, or a range from. It counts
@@ -1314,7 +1314,7 @@ export function Calendar(handle: Handle<CalendarProps>) {
                 aria-label={labels.previousMonth}
                 aria-disabled={canGoBack ? undefined : 'true'}
                 mix={[
-                  buttonVariants({ variant: buttonVariant, size: 'icon' }),
+                  button({ variant: buttonVariant, size: 'icon' }),
                   navButtonStyles(buttonVariant),
                   on('click', () => {
                     if (canGoBack) setMonth(clampMonth(addMonths(first, -step)))
@@ -1329,7 +1329,7 @@ export function Calendar(handle: Handle<CalendarProps>) {
                 aria-label={labels.nextMonth}
                 aria-disabled={canGoForward ? undefined : 'true'}
                 mix={[
-                  buttonVariants({ variant: buttonVariant, size: 'icon' }),
+                  button({ variant: buttonVariant, size: 'icon' }),
                   navButtonStyles(buttonVariant),
                   on('click', () => {
                     if (canGoForward) setMonth(clampMonth(addMonths(first, step)))

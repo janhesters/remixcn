@@ -7,7 +7,7 @@ import type { TestContext } from 'remix/test'
 
 import { buttonGroupItem } from '#remixcn/lib/styles.ts'
 
-import { Button } from './button.tsx'
+import { button } from './button.tsx'
 import { ButtonGroup, ButtonGroupSeparator, ButtonGroupText } from './button-group.tsx'
 
 // Browser tests run without theme.css, so give the tokens these tests measure a value.
@@ -47,9 +47,9 @@ describe('ButtonGroup in the browser', () => {
     let { container } = mount(
       t,
       <ButtonGroup aria-label="Invoice actions">
-        <Button variant="outline">Archive</Button>
+        <button mix={button({ variant: 'outline' })}>Archive</button>
         <input data-slot="input" aria-label="Note" />
-        <Button variant="outline">Report</Button>
+        <button mix={button({ variant: 'outline' })}>Report</button>
       </ButtonGroup>,
     )
     let group = container.querySelector('[role="group"]') as HTMLElement
@@ -71,12 +71,12 @@ describe('ButtonGroup in the browser', () => {
         <form id="reminder">
           <ButtonGroup aria-label="Reminder">
             <input data-slot="input" name="days" defaultValue="14" aria-label="Days" />
-            <Button type="submit" name="intent" value="schedule">
+            <button type="submit" name="intent" value="schedule" mix={button()}>
               Schedule
-            </Button>
-            <Button type="submit" form="archive" name="intent" value="archive">
+            </button>
+            <button type="submit" form="archive" name="intent" value="archive" mix={button()}>
               Archive
-            </Button>
+            </button>
           </ButtonGroup>
         </form>
         <form id="archive" />
@@ -114,8 +114,8 @@ describe('ButtonGroup in the browser', () => {
           css({ columnGap: '3px' }),
         ]}
       >
-        <Button>In</Button>
-        <Button>Out</Button>
+        <button mix={button()}>In</button>
+        <button mix={button()}>Out</button>
       </ButtonGroup>,
     )
     let group = container.querySelector('[role="group"]') as HTMLElement
@@ -131,9 +131,9 @@ describe('ButtonGroup in the browser', () => {
     let { container } = mount(
       t,
       <ButtonGroup aria-label="Pages">
-        <Button variant="outline">Previous</Button>
-        <Button variant="outline">1</Button>
-        <Button variant="outline">Next</Button>
+        <button mix={button({ variant: 'outline' })}>Previous</button>
+        <button mix={button({ variant: 'outline' })}>1</button>
+        <button mix={button({ variant: 'outline' })}>Next</button>
       </ButtonGroup>,
     )
     let [first, middle, last] = container.querySelectorAll('button')
@@ -149,8 +149,8 @@ describe('ButtonGroup in the browser', () => {
     let { container } = mount(
       t,
       <ButtonGroup aria-label="Pages">
-        <Button variant="outline">Previous</Button>
-        <Button variant="outline">Next</Button>
+        <button mix={button({ variant: 'outline' })}>Previous</button>
+        <button mix={button({ variant: 'outline' })}>Next</button>
       </ButtonGroup>,
       { dir: 'rtl' },
     )
@@ -164,12 +164,12 @@ describe('ButtonGroup in the browser', () => {
     let { container } = mount(
       t,
       <ButtonGroup orientation="vertical" aria-label="Zoom">
-        <Button variant="outline" size="icon" aria-label="Zoom in">
+        <button aria-label="Zoom in" mix={button({ variant: 'outline', size: 'icon' })}>
           +
-        </Button>
-        <Button variant="outline" size="icon" aria-label="Zoom out">
+        </button>
+        <button aria-label="Zoom out" mix={button({ variant: 'outline', size: 'icon' })}>
           -
-        </Button>
+        </button>
       </ButtonGroup>,
     )
     let group = container.querySelector('[role="group"]')!
@@ -188,11 +188,11 @@ describe('ButtonGroup in the browser', () => {
         <ButtonGroupText>CHF</ButtonGroupText>
         {/* A native input joins and grows once its own css() merges buttonGroupItem. */}
         <input data-slot="input" aria-label="Amount" mix={css(buttonGroupItem)} />
-        <Button variant="secondary">Pay</Button>
+        <button mix={button({ variant: 'secondary' })}>Pay</button>
         <ButtonGroupSeparator />
-        <Button variant="secondary" size="icon" aria-label="More payment options">
+        <button aria-label="More payment options" mix={button({ variant: 'secondary', size: 'icon' })}>
           ⋯
-        </Button>
+        </button>
         <input type="hidden" name="currency" value="CHF" />
       </ButtonGroup>,
     )
@@ -212,10 +212,10 @@ describe('ButtonGroup in the browser', () => {
     let { container } = mount(
       t,
       <ButtonGroup aria-label="Follow">
-        <Button variant="outline">Follow</Button>
-        <Button variant="outline" aria-label="More options">
+        <button mix={button({ variant: 'outline' })}>Follow</button>
+        <button aria-label="More options" mix={button({ variant: 'outline' })}>
           ⋯
-        </Button>
+        </button>
         <div data-slot="dropdown-menu-content" popover="manual">
           Mute
         </div>
@@ -233,15 +233,15 @@ describe('ButtonGroup in the browser', () => {
       <div style={{ width: '320px' }}>
         <ButtonGroup aria-label="Search">
           <input data-slot="input" aria-label="Query" style={{ width: '100%' }} mix={css(buttonGroupItem)} />
-          <Button variant="outline">Search</Button>
+          <button mix={button({ variant: 'outline' })}>Search</button>
         </ButtonGroup>
       </div>,
     )
     let input = container.querySelector('input')!
-    let button = container.querySelector('button')!
+    let search = container.querySelector('button')!
 
-    assert.equal(button.getBoundingClientRect().top, input.getBoundingClientRect().top)
-    assert.ok(button.getBoundingClientRect().right <= 320.5, 'the button stays inside the group')
+    assert.equal(search.getBoundingClientRect().top, input.getBoundingClientRect().top)
+    assert.ok(search.getBoundingClientRect().right <= 320.5, 'the button stays inside the group')
   })
 
   it('spaces nested groups apart instead of joining them', async (t) => {
@@ -249,11 +249,11 @@ describe('ButtonGroup in the browser', () => {
       t,
       <ButtonGroup aria-label="Editor">
         <ButtonGroup aria-label="History">
-          <Button variant="outline">Undo</Button>
-          <Button variant="outline">Redo</Button>
+          <button mix={button({ variant: 'outline' })}>Undo</button>
+          <button mix={button({ variant: 'outline' })}>Redo</button>
         </ButtonGroup>
         <ButtonGroup aria-label="Zoom">
-          <Button variant="outline">Fit</Button>
+          <button mix={button({ variant: 'outline' })}>Fit</button>
         </ButtonGroup>
       </ButtonGroup>,
     )

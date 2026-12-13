@@ -5,7 +5,7 @@
 import { clientEntry, css } from 'remix/component'
 import type { Handle, Props, RemixNode } from 'remix/component'
 
-import { buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { HoverCard, HoverCardContent, hoverCardTrigger } from '#remixcn/ui/hover-card.tsx'
 import type { HoverCardContentProps } from '#remixcn/ui/hover-card.tsx'
 import { Progress } from '#remixcn/ui/progress.tsx'
@@ -198,12 +198,7 @@ export function ContextTrigger(handle: Handle<ContextTriggerProps>) {
         data-over-limit={api.overLimit ? '' : undefined}
         {...props}
         type={type}
-        mix={[
-          buttonVariants({ variant: 'outline', size: 'sm' }),
-          triggerStyles,
-          mix,
-          hoverCardTrigger({ delay, closeDelay }),
-        ]}
+        mix={[button({ variant: 'outline', size: 'sm' }), triggerStyles, mix, hoverCardTrigger({ delay, closeDelay })]}
       >
         {children ?? api.labels.trigger(api.percent)}
       </button>

@@ -2,7 +2,7 @@
   "name": "aria",
   "type": "registry:lib",
   "title": "ARIA states",
-  "description": "Writes boolean aria-* props as \"true\" or \"false\", the strings ARIA reads, also in server HTML.",
+  "description": "Writes boolean aria-* props as \"true\" or \"false\", the strings ARIA reads, also in server HTML, and a disabledControl() mixin that keeps a disabled control focusable with aria-disabled and cancels its presses.",
   "registryDependencies": ["@remixcn/licenses"],
   "files": [{ "path": "registry/lib/aria.ts", "type": "registry:lib", "target": "@lib/aria.ts" }]
 }

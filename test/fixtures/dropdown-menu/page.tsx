@@ -9,7 +9,7 @@ import { ImportMap } from 'remix/component/server'
 import type { ImportMapData } from 'remix/component/server'
 
 import { DropdownMenuThemePicker } from '../../../registry/examples/dropdown-menu-example.tsx'
-import { buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -267,7 +267,7 @@ export function DropdownMenuExamples(handle: Handle<{ stylesheets: string[]; scr
                 <input name="note" defaultValue="Call the supplier" />
               </label>
               <ThemeMenu name="Note theme" />
-              <button type="submit" mix={buttonVariants()}>
+              <button type="submit" mix={button()}>
                 Save
               </button>
             </form>
@@ -308,7 +308,7 @@ export function DropdownMenuExamples(handle: Handle<{ stylesheets: string[]; scr
             description="The browser opens it in the middle of the screen. Its choices do nothing."
           >
             <DropdownMenu>
-              <DropdownMenuTrigger mix={buttonVariants({ variant: 'outline' })}>Theme</DropdownMenuTrigger>
+              <DropdownMenuTrigger mix={button({ variant: 'outline' })}>Theme</DropdownMenuTrigger>
               <DropdownMenuContent>
                 <DropdownMenuRadioGroup aria-label="Theme" defaultValue="light">
                   <DropdownMenuRadioItem value="light">Light</DropdownMenuRadioItem>

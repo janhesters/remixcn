@@ -31,7 +31,7 @@ import {
   ButtonGroupWithInput,
   ButtonGroupWithText,
 } from '../../../registry/examples/button-group-example.tsx'
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 
 import { PressGuard } from './islands.tsx'
 
@@ -218,7 +218,7 @@ export function ButtonExamples(handle: Handle<{ stylesheets: string[]; script: S
             <Example title="Icon only" description="Each names its action with aria-label.">
               <ButtonIconOnly />
             </Example>
-            <Example title="As links" description="Native links with buttonVariants().">
+            <Example title="As links" description="Native links with button().">
               <ButtonAsLink />
             </Example>
             <Example title="Disabled">
@@ -236,9 +236,9 @@ export function ButtonExamples(handle: Handle<{ stylesheets: string[]; script: S
             <Example title="Overrides" description="A caller css(), a token, and a rule in @layer app.">
               <ButtonOverrides />
               <div>
-                <Button variant="outline" class="square" data-override="app">
+                <button class="square" data-override="app" mix={button({ variant: 'outline' })}>
                   App layer
-                </Button>
+                </button>
               </div>
             </Example>
             <Example
@@ -253,15 +253,15 @@ export function ButtonExamples(handle: Handle<{ stylesheets: string[]; script: S
             >
               <form action="/echo" method="post" mix={orderStyles}>
                 <div>
-                  <Button type="submit" name="intent" value="pay" aria-disabled="true">
+                  <button type="submit" name="intent" value="pay" aria-disabled="true" mix={button()}>
                     Pay
-                  </Button>{' '}
-                  <Button disabled focusableWhenDisabled>
+                  </button>{' '}
+                  <button disabled mix={button({ focusableWhenDisabled: true })}>
                     Wait
-                  </Button>{' '}
-                  <Button type="submit" name="intent" value="hold" variant="outline">
+                  </button>{' '}
+                  <button type="submit" name="intent" value="hold" mix={button({ variant: 'outline' })}>
                     Hold
-                  </Button>
+                  </button>
                 </div>
               </form>
             </Example>
@@ -311,9 +311,9 @@ export function ButtonExamples(handle: Handle<{ stylesheets: string[]; script: S
               <form action="/echo" method="post" mix={orderStyles}>
                 <ButtonGroupStepper label="invoices" name="invoices" initial={1} max={3} />
                 <ButtonGroupStepper label="reminders" name="reminders" initial={2} />
-                <Button type="submit" variant="outline" size="sm">
+                <button type="submit" mix={button({ variant: 'outline', size: 'sm' })}>
                   Order
-                </Button>
+                </button>
               </form>
             </Example>
           </div>

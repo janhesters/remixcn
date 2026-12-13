@@ -4,7 +4,7 @@
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { css } from 'remix/component'
 
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { Field, FieldDescription, FieldLabel } from '#remixcn/ui/field.tsx'
 import { Textarea } from '#remixcn/ui/textarea.tsx'
 
@@ -64,7 +64,7 @@ export function TextareaButton() {
   return () => (
     <div mix={stackStyles}>
       <Textarea name="message" aria-label="Message" placeholder="Type your message here." />
-      <Button>Send message</Button>
+      <button mix={button()}>Send message</button>
     </div>
   )
 }

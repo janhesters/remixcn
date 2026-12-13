@@ -509,12 +509,12 @@ export function Drawer(handle: Handle<DrawerProps, DrawerContext>) {
   }
 }
 
-/** A native button that opens the drawer. Unstyled; give it a look with `buttonVariants()`. */
+/** A native button that opens the drawer. Unstyled; give it a look with `button()`. */
 export function DrawerTrigger(handle: Handle<DialogTriggerProps>) {
   return () => <DialogTrigger data-slot="drawer-trigger" {...handle.props} />
 }
 
-/** A native button that closes the drawer. Unstyled; give it a look with `buttonVariants()`. */
+/** A native button that closes the drawer. Unstyled; give it a look with `button()`. */
 export function DrawerClose(handle: Handle<DialogCloseProps>) {
   return () => <DialogClose data-slot="drawer-close" {...handle.props} />
 }
@@ -1519,7 +1519,7 @@ export interface DrawerSnapPointButtonProps extends Omit<Props<'button'>, 'type'
  * reaches every height a drag does. It renders `aria-pressed` for the
  * active snap point. It stays disabled until the drawer runs in the browser,
  * and in a drawer without snap points. Unstyled; give it a look with
- * `buttonVariants()`.
+ * `button()`.
  */
 export function DrawerSnapPointButton(handle: Handle<DrawerSnapPointButtonProps>) {
   let running = false

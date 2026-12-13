@@ -10,7 +10,7 @@ import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { Avatar, AvatarBadge, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } from '#remixcn/ui/avatar.tsx'
 import type { ImageLoadingStatus } from '#remixcn/ui/avatar.tsx'
-import { Button, buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -203,7 +203,7 @@ export function AvatarSizes() {
 export const AvatarDropdown = clientEntry(import.meta.url, function AvatarDropdown() {
   return () => (
     <DropdownMenu>
-      <DropdownMenuTrigger mix={[buttonVariants({ variant: 'ghost', size: 'icon' }), roundStyles]}>
+      <DropdownMenuTrigger mix={[button({ variant: 'ghost', size: 'icon' }), roundStyles]}>
         <Avatar>
           <AvatarImage src={clara.photo} alt={clara.name} />
           <AvatarFallback>{clara.initials}</AvatarFallback>
@@ -309,15 +309,24 @@ export const AvatarPicker = clientEntry(import.meta.url, function AvatarPicker(h
         </p>
       </div>
       <div mix={rowStyles} role="group" aria-label="Photo">
-        <Button size="sm" variant="outline" aria-pressed={source === 'photo' ? 'true' : 'false'} mix={pick('photo')}>
+        <button
+          aria-pressed={source === 'photo' ? 'true' : 'false'}
+          mix={[button({ variant: 'outline', size: 'sm' }), pick('photo')]}
+        >
           Use photo
-        </Button>
-        <Button size="sm" variant="outline" aria-pressed={source === 'broken' ? 'true' : 'false'} mix={pick('broken')}>
+        </button>
+        <button
+          aria-pressed={source === 'broken' ? 'true' : 'false'}
+          mix={[button({ variant: 'outline', size: 'sm' }), pick('broken')]}
+        >
           Use a broken link
-        </Button>
-        <Button size="sm" variant="outline" aria-pressed={source === 'none' ? 'true' : 'false'} mix={pick('none')}>
+        </button>
+        <button
+          aria-pressed={source === 'none' ? 'true' : 'false'}
+          mix={[button({ variant: 'outline', size: 'sm' }), pick('none')]}
+        >
           Remove photo
-        </Button>
+        </button>
       </div>
     </div>
   )

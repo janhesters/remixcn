@@ -8,7 +8,7 @@ import type { Handle, MixValue, RemixNode } from 'remix/component'
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { Bubble, BubbleContent } from '#remixcn/ui/bubble.tsx'
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { CodeBlock, CodeBlockContent } from '#remixcn/ui/code-block.tsx'
 import { Message, MessageContent } from '#remixcn/ui/message.tsx'
 import {
@@ -460,15 +460,16 @@ export const StackTraceDemo = clientEntry(import.meta.url, function StackTraceDe
             </MessageContent>
           </Message>
         ) : null}
-        <Button
-          variant="outline"
-          size="sm"
+        <button
           disabled={busy}
-          focusableWhenDisabled
-          mix={[replayStyles, on('click', replay)]}
+          mix={[
+            button({ variant: 'outline', size: 'sm', focusableWhenDisabled: true }),
+            replayStyles,
+            on('click', replay),
+          ]}
         >
           {started > 0 ? 'Replay' : 'Send message'}
-        </Button>
+        </button>
       </div>
     )
   }

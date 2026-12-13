@@ -7,7 +7,7 @@ import type { Handle } from 'remix/component'
 
 import { CheckIcon, ChevronDownIcon, CopyIcon, EllipsisIcon, Icon, SearchIcon, XIcon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { ButtonGroup, ButtonGroupText } from '#remixcn/ui/button-group.tsx'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
 import {
@@ -1147,12 +1147,12 @@ export const InputGroupInCard = clientEntry(
           </form>
         </CardContent>
         <CardFooter>
-          <Button type="reset" form="input-group-demo-card" variant="outline">
+          <button type="reset" form="input-group-demo-card" mix={button({ variant: 'outline' })}>
             Reset
-          </Button>
-          <Button type="submit" form="input-group-demo-card">
+          </button>
+          <button type="submit" form="input-group-demo-card" mix={button()}>
             Save contact
-          </Button>
+          </button>
         </CardFooter>
       </Card>
     )

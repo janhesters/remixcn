@@ -31,7 +31,7 @@ import {
   transition,
   visuallyHidden,
 } from '#remixcn/lib/styles.ts'
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '#remixcn/ui/input-group.tsx'
 
 // A combobox: a text input that filters a list of items to choose from, as
@@ -2867,14 +2867,13 @@ export function ComboboxChip(handle: Handle<ComboboxChipProps>) {
       >
         {children}
         {showRemove ? (
-          <Button
-            variant="ghost"
-            size="icon-xs"
+          <button
             data-slot="combobox-chip-remove"
             tabindex={-1}
             aria-label={label}
             disabled={disabled || api.readOnly}
             mix={[
+              button({ variant: 'ghost', size: 'icon-xs' }),
               chipRemoveRule,
               on<HTMLButtonElement, 'mousedown'>('mousedown', (event) => event.preventDefault()),
               on<HTMLButtonElement, 'click'>('click', (event) => {
@@ -2885,7 +2884,7 @@ export function ComboboxChip(handle: Handle<ComboboxChipProps>) {
             ]}
           >
             <XIcon />
-          </Button>
+          </button>
         ) : null}
       </div>
     )

@@ -4,14 +4,14 @@
 // example to copy.
 import { clientEntry } from 'remix/component'
 
-import { buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '#remixcn/ui/tooltip.tsx'
 
 export const OverlappingTooltip = clientEntry(import.meta.url, function OverlappingTooltip() {
   return () => (
     <TooltipProvider>
       <Tooltip>
-        <TooltipTrigger mix={buttonVariants({ variant: 'outline' })}>Hover</TooltipTrigger>
+        <TooltipTrigger mix={button({ variant: 'outline' })}>Hover</TooltipTrigger>
         <TooltipContent sideOffset={-35}>Add to library</TooltipContent>
       </Tooltip>
     </TooltipProvider>

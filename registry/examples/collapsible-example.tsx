@@ -8,7 +8,7 @@ import type { Handle, RemixNode } from 'remix/component'
 import { ChevronDownIcon, ChevronRightIcon, Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { mirrorInRtl, visuallyHidden } from '#remixcn/lib/styles.ts'
-import { Button, buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger, collapsibleChangeType } from '#remixcn/ui/collapsible.tsx'
 import { Field } from '#remixcn/ui/field.tsx'
@@ -141,7 +141,7 @@ function Order(handle: Handle<{ text: OrderText; dir?: 'rtl'; lang?: string }>) 
       <Collapsible dir={dir} lang={lang} mix={orderStyles}>
         <div mix={orderHeaderStyles}>
           <h4 mix={orderTitleStyles}>{text.order}</h4>
-          <CollapsibleTrigger mix={buttonVariants({ variant: 'ghost', size: 'icon' })}>
+          <CollapsibleTrigger mix={button({ variant: 'ghost', size: 'icon' })}>
             <ChevronsUpDownIcon />
             <span mix={hiddenText}>Toggle details</span>
           </CollapsibleTrigger>
@@ -196,13 +196,13 @@ export const CollapsibleBasic = clientEntry(import.meta.url, function Collapsibl
     <Card mix={basicCardStyles}>
       <CardContent>
         <Collapsible mix={basicStyles}>
-          <CollapsibleTrigger mix={[buttonVariants({ variant: 'ghost' }), basicTriggerStyles]}>
+          <CollapsibleTrigger mix={[button({ variant: 'ghost' }), basicTriggerStyles]}>
             Product details
             <ChevronDownIcon />
           </CollapsibleTrigger>
           <CollapsibleContent mix={basicPanelStyles}>
             <div>This panel can be expanded or collapsed to reveal additional content.</div>
-            <Button size="xs">Learn More</Button>
+            <button mix={button({ size: 'xs' })}>Learn More</button>
           </CollapsibleContent>
         </Collapsible>
       </CardContent>
@@ -273,7 +273,7 @@ export const CollapsibleSettings = clientEntry(import.meta.url, function Collaps
           </div>
           <CollapsibleTrigger
             aria-label={open ? 'Hide the bottom corners' : 'Show the bottom corners'}
-            mix={buttonVariants({ variant: 'outline', size: 'icon' })}
+            mix={button({ variant: 'outline', size: 'icon' })}
           >
             {open ? <MinimizeIcon /> : <MaximizeIcon />}
           </CollapsibleTrigger>
@@ -341,7 +341,7 @@ function FileTree(handle: Handle<{ entries: Entry[] }>) {
       {handle.props.entries.map((entry) =>
         'items' in entry ? (
           <Collapsible key={entry.name}>
-            <CollapsibleTrigger mix={[buttonVariants({ variant: 'ghost', size: 'sm' }), folderStyles]}>
+            <CollapsibleTrigger mix={[button({ variant: 'ghost', size: 'sm' }), folderStyles]}>
               <ChevronRightIcon />
               <FolderIcon />
               {entry.name}
@@ -351,11 +351,7 @@ function FileTree(handle: Handle<{ entries: Entry[] }>) {
             </CollapsibleContent>
           </Collapsible>
         ) : (
-          <a
-            key={entry.name}
-            href={`#${entry.name}`}
-            mix={[buttonVariants({ variant: 'link', size: 'sm' }), fileStyles]}
-          >
+          <a key={entry.name} href={`#${entry.name}`} mix={[button({ variant: 'link', size: 'sm' }), fileStyles]}>
             <FileIcon />
             <span>{entry.name}</span>
           </a>
@@ -435,7 +431,7 @@ function Codes(handle: Handle<{ children?: RemixNode }>) {
 export const CollapsibleRecoveryKeys = clientEntry(import.meta.url, function CollapsibleRecoveryKeys() {
   return () => (
     <Collapsible mix={boxStyles}>
-      <CollapsibleTrigger mix={[buttonVariants({ variant: 'ghost', size: 'sm' }), keysTriggerStyles]}>
+      <CollapsibleTrigger mix={[button({ variant: 'ghost', size: 'sm' }), keysTriggerStyles]}>
         <ChevronRightIcon />
         Recovery keys
       </CollapsibleTrigger>

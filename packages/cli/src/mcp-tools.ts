@@ -223,7 +223,7 @@ const auditChecklist = `## Component Audit Checklist
 
 After adding or generating RemixCN components, check these common issues:
 
-- [ ] Imports: installed files import only \`remix/component\` and relative paths to other installed files. Use each component's named exports, such as \`import { Button } from './ui/button.tsx'\`.
+- [ ] Imports: installed files import only \`remix/component\` and relative paths to other installed files. Use each component's named exports, such as \`import { button } from './ui/button.tsx'\`.
 - [ ] Theme: the document links \`theme.css\` in \`<head>\`, before any other stylesheet.
 - [ ] Assets: \`allowFiles\` in \`app/assets.ts\` covers \`app/**/public/**\`, so the browser can load the component files.
 - [ ] Interactivity: interactive components are \`clientEntry(...)\` modules, and the app starts the browser runtime once with \`run()\`.

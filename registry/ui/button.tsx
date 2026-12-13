@@ -2,9 +2,10 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn), Base UI (MIT, Copyright (c) 2019 Material-UI SAS) and Remix (MIT, Copyright (c) 2025 Shopify Inc.).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { attrs, css, on } from 'remix/component'
-import type { Handle, MixValue, Props } from 'remix/component'
+import { attrs, createElement, createMixin, css } from 'remix/component'
+import type { MixInput } from 'remix/component'
 
+import { disabledControl } from '#remixcn/lib/aria.ts'
 import {
   buttonGroupItem,
   disabledState,
@@ -20,24 +21,6 @@ export const buttonSizes = ['default', 'xs', 'sm', 'lg', 'icon', 'icon-xs', 'ico
 
 export type ButtonVariant = (typeof buttonVariantNames)[number]
 export type ButtonSize = (typeof buttonSizes)[number]
-
-export interface ButtonVariantOptions {
-  /** The look: a filled primary action by default. */
-  variant?: ButtonVariant
-  /** The height and padding. The icon sizes make a square for an icon without text. */
-  size?: ButtonSize
-}
-
-export interface ButtonProps extends Props<'button'>, ButtonVariantOptions {
-  /**
-   * Keeps a disabled button focusable while it runs in the browser, so focus
-   * stays put while it waits, such as in a loading state. It then renders
-   * aria-disabled="true" instead of disabled and cancels its presses. A Button
-   * runs in the browser inside a client entry. Before that, and on a page
-   * that only renders on the server, the button is disabled natively.
-   */
-  focusableWhenDisabled?: boolean
-}
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const text = (size: 'xs' | 'sm'): Styles => ({
@@ -206,80 +189,52 @@ function buttonRule(variant: ButtonVariant, size: ButtonSize) {
   return rule
 }
 
-/**
- * Returns the mixins that give any element a button's look and its data-slot,
- * data-variant and data-size attributes. Use it on a native link, so it keeps
- * its link role and navigation: <a href="/invoices" mix={buttonVariants()}>.
- */
-export function buttonVariants({ variant = 'default', size = 'default' }: ButtonVariantOptions = {}): MixValue {
-  return [buttonRule(variant, size), attrs({ 'data-slot': 'button', 'data-variant': variant, 'data-size': size })]
+export interface ButtonOptions {
+  /** The look: a filled primary action by default. */
+  variant?: ButtonVariant
+  /** The height and padding. The icon sizes make a square for an icon without text. */
+  size?: ButtonSize
+  /** Keeps a disabled button focusable once it runs in the browser, with aria-disabled="true" instead, for a loading state. */
+  focusableWhenDisabled?: boolean
 }
 
-// An aria-disabled button stays focusable, so the browser still presses and
-// activates it. Cancel the press and the click before the button's own
-// handlers run, so it neither submits, resets nor calls them, as Remix UI's
-// button guards its pointerdown, mousedown and click. The click a key or a
-// form's implicit submission sends ends here too, and other keys, hover and
-// focus still reach your mixins.
-function cancelWhileDisabled(event: Event & { currentTarget: HTMLButtonElement }) {
-  if (event.currentTarget.getAttribute('aria-disabled') !== 'true') return
-  event.preventDefault()
-  event.stopImmediatePropagation()
-}
+const buttonBehavior = createMixin<HTMLElement, [options: Required<Pick<ButtonOptions, 'variant' | 'size'>>]>(
+  (handle, type) => {
+    // Only a native button submits by default, so only it gets type="button".
+    let defaults = type === 'button' ? { type: 'button' } : null
 
-const cancelDisabledPress = [
-  on<HTMLButtonElement, 'pointerdown'>('pointerdown', cancelWhileDisabled, true),
-  on<HTMLButtonElement, 'mousedown'>('mousedown', cancelWhileDisabled, true),
-  on<HTMLButtonElement, 'click'>('click', cancelWhileDisabled, true),
-]
-
-/**
- * A native button with shadcn's variants and sizes. It defaults to
- * type="button", so it only submits or resets a form when you say so.
- * Your attributes, events, refs and mixins all reach the native button.
- *
- * It isn't a client entry, because your mixins can't cross from the server
- * to the browser. It runs in the browser inside your client entry, where it
- * can keep a disabled button focusable and cancel its presses. Until then a
- * disabled or aria-disabled button is disabled natively, so it never submits.
- */
-export function Button(handle: Handle<ButtonProps>) {
-  // Tasks run only in the browser, after the first commit.
-  let running = false
-
-  return () => {
-    let {
-      variant = 'default',
-      size = 'default',
-      type = 'button',
-      disabled,
-      focusableWhenDisabled,
-      mix,
-      ...props
-    } = handle.props
-    let ariaDisabled = props['aria-disabled'] === true || props['aria-disabled'] === 'true'
-    // A disabled button may keep focus with focusableWhenDisabled, or when you mark it aria-disabled yourself.
-    let focusable = disabled ? Boolean(focusableWhenDisabled) : ariaDisabled
-    let keepsFocus = focusable && running
-
-    if (!running) {
-      handle.queueTask(() => {
-        running = true
-        if (focusable) void handle.update()
+    return ({ variant, size }) =>
+      createElement(handle.element, {
+        mix: attrs({ ...defaults, 'data-slot': 'button', 'data-variant': variant, 'data-size': size }),
       })
-    }
+  },
+)
 
-    return (
-      <button
-        data-slot="button"
-        data-variant={variant}
-        data-size={size}
-        {...props}
-        type={type}
-        disabled={(disabled || ariaDisabled) && !keepsFocus}
-        aria-disabled={keepsFocus ? 'true' : props['aria-disabled']}
-        mix={[buttonVariants({ variant, size }), cancelDisabledPress, mix]}
-      />
-    )
-  }
+/**
+ * Gives the element you render shadcn's button look, with its variant and
+ * size, and data-slot, data-variant and data-size attributes. On a native
+ * `<button>`, it defaults to type="button", so it only submits or resets a
+ * form when you say so. On a link, `<a href="/invoices" mix={button()}>`,
+ * it keeps the link's role and navigation. Your own attributes, events and
+ * mixins stay as they are.
+ *
+ * A disabled button stays natively disabled, also in the server's HTML. With
+ * `focusableWhenDisabled`, it keeps focus once it runs in the browser, inside
+ * your client entry: it then renders aria-disabled="true" instead of disabled
+ * and cancels its presses. A button you mark aria-disabled="true" yourself
+ * keeps focus the same way.
+ *
+ * Its options are `variant`, `size` and `focusableWhenDisabled`. It returns
+ * the look's rule first, as a style helper does, so a `css()` made for your
+ * element and mixed in after it wins, and its press guard before your own
+ * mixins, so a disabled press never reaches your capturing handlers. A rule
+ * that first rendered elsewhere, before Button's, still loses: write it in
+ * `@layer app` or set a token instead.
+ */
+export function button({
+  variant = 'default',
+  size = 'default',
+  focusableWhenDisabled,
+}: ButtonOptions = {}): MixInput<HTMLElement> {
+  return [buttonRule(variant, size), disabledControl({ focusableWhenDisabled }), buttonBehavior({ variant, size })]
 }

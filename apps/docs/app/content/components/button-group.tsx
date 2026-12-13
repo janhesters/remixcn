@@ -5,12 +5,12 @@ import { Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'button-group',
   keywords: ['group', 'toolbar', 'split button', 'segmented', 'stepper', 'joined'],
-  usage: `import { Button } from '#remixcn/ui/button.tsx'
+  usage: `import { button } from '#remixcn/ui/button.tsx'
 import { ButtonGroup } from '#remixcn/ui/button-group.tsx'
 
 <ButtonGroup aria-label="Invoice actions">
-  <Button variant="outline">Archive</Button>
-  <Button variant="outline">Report</Button>
+  <button mix={button({ variant: 'outline' })}>Archive</button>
+  <button mix={button({ variant: 'outline' })}>Report</button>
 </ButtonGroup>`,
   usageNotes: () => (
     <P>

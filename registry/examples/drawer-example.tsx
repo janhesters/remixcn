@@ -8,7 +8,7 @@ import type { Handle, RemixNode } from 'remix/component'
 import { disabledState, invalidState, mergeStyles, transition } from '#remixcn/lib/styles.ts'
 import { watchMobile } from '#remixcn/lib/use-mobile.ts'
 import { Badge } from '#remixcn/ui/badge.tsx'
-import { Button, buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import {
   Dialog,
   DialogContent,
@@ -42,8 +42,8 @@ import { toast } from '#remixcn/ui/sonner.tsx'
 // invoker commands, and the drawer slides in without gestures.
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
-const outline = buttonVariants({ variant: 'outline' })
-const secondary = buttonVariants({ variant: 'secondary' })
+const outline = button({ variant: 'outline' })
+const secondary = button({ variant: 'secondary' })
 const rowStyles = css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: space(2) })
 // The content between the header and the footer, as shadcn's flex-1 p-4.
 const growStyles = css({ flex: '1 1 auto', minHeight: 0, padding: space(4) })
@@ -238,7 +238,7 @@ export const DrawerDemo = clientEntry(import.meta.url, function DrawerDemo(handl
             </RadioGroup>
           </div>
           <DrawerFooter>
-            <Button mix={on('click', confirm)}>Confirm Delivery Time</Button>
+            <button mix={[button(), on('click', confirm)]}>Confirm Delivery Time</button>
             <DrawerClose mix={outline}>Cancel</DrawerClose>
           </DrawerFooter>
         </DrawerContent>
@@ -261,7 +261,7 @@ export const DrawerSides = clientEntry(import.meta.url, function DrawerSides() {
           <div mix={fillStyles} />
         </div>
         <DrawerFooter>
-          <DrawerClose mix={buttonVariants()}>Close</DrawerClose>
+          <DrawerClose mix={button()}>Close</DrawerClose>
         </DrawerFooter>
       </DrawerContent>
     </Drawer>
@@ -282,7 +282,7 @@ export const DrawerWithSwipeHandle = clientEntry(import.meta.url, function Drawe
           <div mix={blockStyles} />
         </div>
         <DrawerFooter>
-          <DrawerClose mix={buttonVariants()}>Close</DrawerClose>
+          <DrawerClose mix={button()}>Close</DrawerClose>
         </DrawerFooter>
       </DrawerContent>
     </Drawer>
@@ -360,7 +360,7 @@ export const DrawerNonModal = clientEntry(import.meta.url, function DrawerNonMod
           <div mix={blockStyles} />
         </div>
         <DrawerFooter>
-          <DrawerClose mix={buttonVariants()}>Close</DrawerClose>
+          <DrawerClose mix={button()}>Close</DrawerClose>
         </DrawerFooter>
       </DrawerContent>
     </Drawer>
@@ -385,10 +385,10 @@ export const DrawerSnapPoints = clientEntry(import.meta.url, function DrawerSnap
             Drag the drawer to snap between a compact peek and a near full-height view.
           </DrawerDescription>
           <div mix={snapButtonsStyles}>
-            <DrawerSnapPointButton snapPoint="31rem" mix={buttonVariants({ variant: 'outline', size: 'sm' })}>
+            <DrawerSnapPointButton snapPoint="31rem" mix={button({ variant: 'outline', size: 'sm' })}>
               Peek
             </DrawerSnapPointButton>
-            <DrawerSnapPointButton snapPoint={1} mix={buttonVariants({ variant: 'outline', size: 'sm' })}>
+            <DrawerSnapPointButton snapPoint={1} mix={button({ variant: 'outline', size: 'sm' })}>
               Full height
             </DrawerSnapPointButton>
           </div>
@@ -397,7 +397,7 @@ export const DrawerSnapPoints = clientEntry(import.meta.url, function DrawerSnap
           <div mix={blockStyles} />
         </div>
         <DrawerFooter>
-          <DrawerClose mix={buttonVariants()}>Close</DrawerClose>
+          <DrawerClose mix={button()}>Close</DrawerClose>
         </DrawerFooter>
       </DrawerContent>
     </Drawer>
@@ -424,7 +424,9 @@ function ProfileForm(handle: Handle<{ padded?: boolean }>) {
           <Label for={`${id}-username`}>Username</Label>
           <Input id={`${id}-username`} name="username" defaultValue="@shadcn" />
         </div>
-        <Button type="submit">Save changes</Button>
+        <button type="submit" mix={button()}>
+          Save changes
+        </button>
       </form>
     )
   }
@@ -576,7 +578,9 @@ export const DrawerWithForm = clientEntry(import.meta.url, function DrawerWithFo
               </label>
             </div>
             <DrawerFooter>
-              <Button type="submit">Save changes</Button>
+              <button type="submit" mix={button()}>
+                Save changes
+              </button>
               <DrawerClose mix={outline}>Cancel</DrawerClose>
             </DrawerFooter>
           </DrawerContent>
@@ -621,10 +625,10 @@ export const DrawerControlled = clientEntry(import.meta.url, function DrawerCont
             <DrawerTitle>Invoice INV-0042</DrawerTitle>
             <DrawerDescription>CHF 1,250.00, due on 30 November.</DrawerDescription>
             <div mix={snapButtonsStyles}>
-              <DrawerSnapPointButton snapPoint="20rem" mix={buttonVariants({ variant: 'outline', size: 'sm' })}>
+              <DrawerSnapPointButton snapPoint="20rem" mix={button({ variant: 'outline', size: 'sm' })}>
                 Peek
               </DrawerSnapPointButton>
-              <DrawerSnapPointButton snapPoint={1} mix={buttonVariants({ variant: 'outline', size: 'sm' })}>
+              <DrawerSnapPointButton snapPoint={1} mix={button({ variant: 'outline', size: 'sm' })}>
                 Full height
               </DrawerSnapPointButton>
             </div>

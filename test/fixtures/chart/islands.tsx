@@ -5,7 +5,7 @@
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import {
   Bar,
   BarChart,
@@ -136,19 +136,20 @@ export const ChangingData = clientEntry(import.meta.url, function ChangingData(h
     <div mix={stackStyles}>
       <div mix={rowStyles}>
         {(Object.keys(datasets) as Dataset[]).map((name) => (
-          <Button
+          <button
             key={name}
-            variant={shown === name ? 'secondary' : 'outline'}
-            size="sm"
             aria-pressed={shown === name ? 'true' : 'false'}
             data-dataset={name}
-            mix={on('click', () => {
-              shown = name
-              void handle.update()
-            })}
+            mix={[
+              button({ variant: shown === name ? 'secondary' : 'outline', size: 'sm' }),
+              on('click', () => {
+                shown = name
+                void handle.update()
+              }),
+            ]}
           >
             {name}
-          </Button>
+          </button>
         ))}
       </div>
       <ChartContainer config={lineConfig}>

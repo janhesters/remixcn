@@ -7,24 +7,24 @@ export const page = componentPage({
   name: 'toast',
   keywords: ['notification', 'snackbar', 'alert', 'message', 'promise', 'undo', 'toaster'],
   usage: `import { on } from 'remix/component'
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { Toaster, toast } from '#remixcn/ui/toast.tsx'
 
 // Once, at the end of <body>:
 <Toaster />
 
 // In your client entry:
-<Button
-  mix={on('click', () => {
+<button
+  mix={[button(), on('click', () => {
     let id = toast.add({
       title: 'Invoice archived',
       description: 'INV-0042 moved to the archive.',
       actionProps: { children: 'Undo', mix: [on('click', () => toast.close(id))] },
     })
-  })}
+  })]}
 >
   Archive
-</Button>`,
+</button>`,
   usageNotes: () => (
     <>
       <P>

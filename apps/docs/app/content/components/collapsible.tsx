@@ -6,11 +6,11 @@ export const page = componentPage({
   name: 'collapsible',
   keywords: ['expand', 'collapse', 'disclosure', 'show more', 'toggle', 'details'],
   usage: `import { on } from 'remix/component'
-import { buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger, collapsibleChangeType } from '#remixcn/ui/collapsible.tsx'
 
 <Collapsible id="filters" mix={on(collapsibleChangeType, (event) => save(event.open))}>
-  <CollapsibleTrigger mix={buttonVariants({ variant: 'ghost', size: 'sm' })}>Filters</CollapsibleTrigger>
+  <CollapsibleTrigger mix={button({ variant: 'ghost', size: 'sm' })}>Filters</CollapsibleTrigger>
   <CollapsibleContent>…</CollapsibleContent>
 </Collapsible>`,
   usageNotes: () => (

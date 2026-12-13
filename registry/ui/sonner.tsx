@@ -6,7 +6,7 @@ import { clientEntry, css, on, ref } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import {
   Toast,
   ToastClose,
@@ -419,23 +419,24 @@ function SonnerList(
               </div>
               <div mix={buttonsStyles}>
                 {options.cancel ? (
-                  <Button
-                    size="xs"
-                    variant="secondary"
+                  <button
                     data-slot="toast-cancel"
-                    mix={[buttonStyles, on('click', (event) => runCancel(event))]}
+                    mix={[
+                      button({ variant: 'secondary', size: 'xs' }),
+                      buttonStyles,
+                      on('click', (event) => runCancel(event)),
+                    ]}
                   >
                     {options.cancel.label}
-                  </Button>
+                  </button>
                 ) : null}
                 {options.action ? (
-                  <Button
-                    size="xs"
+                  <button
                     data-slot="toast-action"
-                    mix={[buttonStyles, on('click', (event) => runAction(event))]}
+                    mix={[button({ size: 'xs' }), buttonStyles, on('click', (event) => runAction(event))]}
                   >
                     {options.action.label}
-                  </Button>
+                  </button>
                 ) : null}
                 {(options.closeButton ?? closeButton) && dismissible ? (
                   <ToastClose aria-label={closeLabel}>{icons?.close}</ToastClose>

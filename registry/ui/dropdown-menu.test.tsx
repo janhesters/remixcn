@@ -3,7 +3,7 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
 import { attributes, slotTag, slots, tags } from '../../test/html.ts'
-import { buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -27,7 +27,7 @@ import {
 function ThemePicker() {
   return () => (
     <DropdownMenu>
-      <DropdownMenuTrigger mix={buttonVariants({ variant: 'outline' })}>Theme</DropdownMenuTrigger>
+      <DropdownMenuTrigger mix={button({ variant: 'outline' })}>Theme</DropdownMenuTrigger>
       <DropdownMenuContent>
         <DropdownMenuRadioGroup aria-label="Theme" defaultValue="dark">
           <DropdownMenuRadioItem value="light">Light</DropdownMenuRadioItem>

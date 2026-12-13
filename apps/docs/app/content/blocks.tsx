@@ -10,7 +10,7 @@
 import { css } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 
-import { buttonVariants } from '../../../../registry/ui/button.tsx'
+import { button } from '../../../../registry/ui/button.tsx'
 import { blockCategories, featuredBlocks, fileTree, hiddenCategories } from '../blocks.ts'
 import type { SiteBlock, SiteCategory } from '../blocks.ts'
 import { Hero } from '../hero.tsx'
@@ -73,7 +73,7 @@ function CategoryNav(handle: Handle<{ current?: string }>) {
               ))}
             </ul>
           </nav>
-          <a href={browseAll} data-docs-gallery-all="" mix={buttonVariants({ variant: 'secondary', size: 'sm' })}>
+          <a href={browseAll} data-docs-gallery-all="" mix={button({ variant: 'secondary', size: 'sm' })}>
             Browse all blocks
           </a>
         </div>
@@ -316,7 +316,7 @@ function Gallery(
               ))}
               {more ? (
                 <div data-docs-gallery-more="">
-                  <a href={browseAll} mix={buttonVariants({ variant: 'outline' })}>
+                  <a href={browseAll} mix={button({ variant: 'outline' })}>
                     Browse more blocks
                   </a>
                 </div>

@@ -2,7 +2,7 @@ import { renderToString } from 'remix/component/server'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { Button } from './button.tsx'
+import { button } from './button.tsx'
 import {
   ButtonGroup,
   ButtonGroupSeparator,
@@ -22,8 +22,8 @@ describe('ButtonGroup', () => {
     let group = attributes(
       await renderToString(
         <ButtonGroup aria-label="Invoice actions">
-          <Button variant="outline">Archive</Button>
-          <Button variant="outline">Report</Button>
+          <button mix={button({ variant: 'outline' })}>Archive</button>
+          <button mix={button({ variant: 'outline' })}>Report</button>
         </ButtonGroup>,
       ),
       'div',
@@ -40,9 +40,9 @@ describe('ButtonGroup', () => {
     let group = attributes(
       await renderToString(
         <ButtonGroup orientation="vertical" aria-labelledby="zoom" id="zoom-controls" class="toolbar">
-          <Button size="icon" aria-label="Zoom in">
+          <button aria-label="Zoom in" mix={button({ size: 'icon' })}>
             +
-          </Button>
+          </button>
         </ButtonGroup>,
       ),
       'div',

@@ -7,7 +7,7 @@ import type { Handle } from 'remix/component'
 
 import { CheckIcon, CircleAlertIcon, CircleCheckIcon, InfoIcon, TriangleAlertIcon } from '#remixcn/lib/icons.tsx'
 import { Alert, AlertAction, AlertDescription, AlertTitle } from '#remixcn/ui/alert.tsx'
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const stackStyles = css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(4) })
@@ -65,7 +65,7 @@ export function AlertWithActions() {
       <AlertTitle>Dark mode is now available</AlertTitle>
       <AlertDescription>Enable it under your profile settings to get started.</AlertDescription>
       <AlertAction>
-        <Button size="xs">Enable</Button>
+        <button mix={button({ size: 'xs' })}>Enable</button>
       </AlertAction>
     </Alert>
   )
@@ -159,15 +159,17 @@ export const AlertLiveStatus = clientEntry(import.meta.url, function AlertLiveSt
         </AlertDescription>
       </Alert>
       <div>
-        <Button
-          variant="outline"
-          mix={on('click', () => {
-            saves++
-            void handle.update()
-          })}
+        <button
+          mix={[
+            button({ variant: 'outline' }),
+            on('click', () => {
+              saves++
+              void handle.update()
+            }),
+          ]}
         >
           Save draft
-        </Button>
+        </button>
       </div>
     </div>
   )

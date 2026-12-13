@@ -14,7 +14,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '#remixcn/ui/breadcrumb.tsx'
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
 import { directionOf } from '#remixcn/ui/direction.tsx'
 import type { Direction } from '#remixcn/ui/direction.tsx'
@@ -78,7 +78,7 @@ export const DirectionDemo = clientEntry(import.meta.url, function DirectionDemo
           <CardTitle level={3}>تسجيل الدخول إلى حسابك</CardTitle>
           <CardDescription>أدخل بريدك الإلكتروني أدناه لتسجيل الدخول إلى حسابك</CardDescription>
           <CardAction>
-            <Button variant="link">إنشاء حساب</Button>
+            <button mix={button({ variant: 'link' })}>إنشاء حساب</button>
           </CardAction>
         </CardHeader>
         <CardContent>
@@ -109,12 +109,10 @@ export const DirectionDemo = clientEntry(import.meta.url, function DirectionDemo
           </form>
         </CardContent>
         <CardFooter mix={loginFooterStyles}>
-          <Button type="submit" form={form} mix={fullWidth}>
+          <button type="submit" form={form} mix={[button(), fullWidth]}>
             تسجيل الدخول
-          </Button>
-          <Button variant="outline" mix={fullWidth}>
-            تسجيل الدخول باستخدام Google
-          </Button>
+          </button>
+          <button mix={[button({ variant: 'outline' }), fullWidth]}>تسجيل الدخول باستخدام Google</button>
           <p role="status" mix={[loginStatusStyles, fullWidth]}>
             {submitted ? 'هذا مثال، فلم يُرسَل شيء.' : ''}
           </p>
@@ -215,19 +213,20 @@ export const DirectionSwitch = clientEntry(import.meta.url, function DirectionSw
   return () => (
     <div mix={stackStyles}>
       <div mix={rowStyles}>
-        <Button
-          variant="outline"
-          size="sm"
+        <button
           aria-pressed={locale === 'ar' ? 'true' : 'false'}
-          mix={on('click', async () => {
-            locale = locale === 'en' ? 'ar' : 'en'
-            await handle.update()
-            read = subtree && directionOf(subtree)
-            void handle.update()
-          })}
+          mix={[
+            button({ variant: 'outline', size: 'sm' }),
+            on('click', async () => {
+              locale = locale === 'en' ? 'ar' : 'en'
+              await handle.update()
+              read = subtree && directionOf(subtree)
+              void handle.update()
+            }),
+          ]}
         >
           Right to left
-        </Button>
+        </button>
         <p role="status" mix={readingStyles}>
           {read ? `directionOf() reads ${read}` : ''}
         </p>

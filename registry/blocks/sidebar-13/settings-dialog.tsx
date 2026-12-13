@@ -16,7 +16,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '#remixcn/ui/breadcrumb.tsx'
-import { buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '#remixcn/ui/dialog.tsx'
 import {
   Sidebar,
@@ -124,7 +124,7 @@ const current = 'Messages & media'
 export function SettingsDialog(handle: Handle<{ defaultOpen?: boolean }>) {
   return () => (
     <Dialog defaultOpen={handle.props.defaultOpen}>
-      <DialogTrigger mix={buttonVariants({ size: 'sm' })}>Open Dialog</DialogTrigger>
+      <DialogTrigger mix={button({ size: 'sm' })}>Open Dialog</DialogTrigger>
       <DialogContent mix={styles.dialog}>
         <DialogTitle mix={styles.hidden}>Settings</DialogTitle>
         <DialogDescription mix={styles.hidden}>Customize your settings here.</DialogDescription>

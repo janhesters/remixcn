@@ -12,7 +12,7 @@ import type { Handle } from 'remix/component'
 
 import { CheckIcon, ChevronDownIcon, CircleAlertIcon, CopyIcon, Icon } from '../../../../registry/lib/icons.tsx'
 import { visuallyHidden } from '../../../../registry/lib/styles.ts'
-import { Button, buttonVariants } from '../../../../registry/ui/button.tsx'
+import { button } from '../../../../registry/ui/button.tsx'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -166,14 +166,12 @@ export const CopyPage = clientEntry(import.meta.url, function CopyPage(handle: H
 
     return (
       <div data-docs-copy-page="">
-        <Button
-          variant="secondary"
-          size="sm"
+        <button
           data-docs-copy-page-button=""
           data-copied={state === 'copied' ? '' : undefined}
           data-copy-failed={state === 'failed' ? '' : undefined}
           disabled={!running}
-          mix={copy}
+          mix={[button({ variant: 'secondary', size: 'sm' }), copy]}
         >
           {state === 'copied' ? (
             <CheckIcon data-icon="inline-start" />
@@ -183,7 +181,7 @@ export const CopyPage = clientEntry(import.meta.url, function CopyPage(handle: H
             <CopyIcon data-icon="inline-start" />
           )}
           Copy Page
-        </Button>
+        </button>
         <span role="status" data-docs-copy-page-status="" mix={hidden}>
           {status}
         </span>
@@ -192,7 +190,7 @@ export const CopyPage = clientEntry(import.meta.url, function CopyPage(handle: H
           <DropdownMenuTrigger
             aria-label="More page options"
             data-docs-copy-page-trigger="menu"
-            mix={buttonVariants({ variant: 'secondary', size: 'icon-sm' })}
+            mix={button({ variant: 'secondary', size: 'icon-sm' })}
           >
             <ChevronDownIcon />
           </DropdownMenuTrigger>
@@ -215,7 +213,7 @@ export const CopyPage = clientEntry(import.meta.url, function CopyPage(handle: H
           <PopoverTrigger
             aria-label="More page options"
             data-docs-copy-page-trigger="popover"
-            mix={buttonVariants({ variant: 'secondary', size: 'icon-sm' })}
+            mix={button({ variant: 'secondary', size: 'icon-sm' })}
           >
             <ChevronDownIcon />
           </PopoverTrigger>
@@ -227,7 +225,7 @@ export const CopyPage = clientEntry(import.meta.url, function CopyPage(handle: H
                 target="_blank"
                 rel="noopener noreferrer"
                 data-docs-page-action={action.id}
-                mix={buttonVariants({ variant: 'ghost', size: 'lg' })}
+                mix={button({ variant: 'ghost', size: 'lg' })}
               >
                 <ActionIcon action={action} />
                 {action.label}

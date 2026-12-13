@@ -27,7 +27,7 @@ import {
   NavigationMenuVertical,
   NavigationMenuWithIndicator,
 } from '../../../registry/examples/navigation-menu-example.tsx'
-import { buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -328,7 +328,7 @@ export function MenuExamples(handle: Handle<{ stylesheets: string[]; script: Scr
               description="The browser opens it natively, in the middle of the screen, and its links work."
             >
               <DropdownMenu>
-                <DropdownMenuTrigger mix={buttonVariants({ variant: 'outline' })}>Help</DropdownMenuTrigger>
+                <DropdownMenuTrigger mix={button({ variant: 'outline' })}>Help</DropdownMenuTrigger>
                 <DropdownMenuContent>
                   <DropdownMenuLinkItem href="#guides">Guides</DropdownMenuLinkItem>
                   <DropdownMenuLinkItem href="#contact">Contact us</DropdownMenuLinkItem>

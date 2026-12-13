@@ -4,7 +4,7 @@
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { clientEntry, css } from 'remix/component'
 
-import { buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { HoverCard, HoverCardContent, HoverCardTrigger, hoverCardTrigger } from '#remixcn/ui/hover-card.tsx'
 
 // Each example is a client entry, so its hover cards run in the browser.
@@ -37,10 +37,7 @@ const capitalize = css({ textTransform: 'capitalize' })
 export const HoverCardBasic = clientEntry(import.meta.url, function HoverCardBasic() {
   return () => (
     <HoverCard>
-      <button
-        type="button"
-        mix={[buttonVariants({ variant: 'link' }), hoverCardTrigger({ delay: 10, closeDelay: 100 })]}
-      >
+      <button type="button" mix={[button({ variant: 'link' }), hoverCardTrigger({ delay: 10, closeDelay: 100 })]}>
         Hover Here
       </button>
       <HoverCardContent>
@@ -64,11 +61,7 @@ export const HoverCardSides = clientEntry(import.meta.url, function HoverCardSid
         <HoverCard key={side}>
           <button
             type="button"
-            mix={[
-              buttonVariants({ variant: 'outline' }),
-              capitalize,
-              hoverCardTrigger({ delay: 100, closeDelay: 100 }),
-            ]}
+            mix={[button({ variant: 'outline' }), capitalize, hoverCardTrigger({ delay: 100, closeDelay: 100 })]}
           >
             {side}
           </button>
@@ -110,7 +103,7 @@ export const HoverCardRtl = clientEntry(import.meta.url, function HoverCardRtl()
             <HoverCard key={side}>
               <button
                 type="button"
-                mix={[buttonVariants({ variant: 'outline' }), hoverCardTrigger({ delay: 10, closeDelay: 100 })]}
+                mix={[button({ variant: 'outline' }), hoverCardTrigger({ delay: 10, closeDelay: 100 })]}
               >
                 {arabic[side]}
               </button>
@@ -137,7 +130,7 @@ export const HoverCardDelays = clientEntry(import.meta.url, function HoverCardDe
   return () => (
     <div mix={rowStyles}>
       <HoverCard>
-        <HoverCardTrigger href="#globex" mix={buttonVariants({ variant: 'link' })}>
+        <HoverCardTrigger href="#globex" mix={button({ variant: 'link' })}>
           Globex (600ms)
         </HoverCardTrigger>
         <HoverCardContent>
@@ -146,7 +139,7 @@ export const HoverCardDelays = clientEntry(import.meta.url, function HoverCardDe
         </HoverCardContent>
       </HoverCard>
       <HoverCard>
-        <HoverCardTrigger href="#initech" delay={0} closeDelay={0} mix={buttonVariants({ variant: 'link' })}>
+        <HoverCardTrigger href="#initech" delay={0} closeDelay={0} mix={button({ variant: 'link' })}>
           Initech (at once)
         </HoverCardTrigger>
         <HoverCardContent>

@@ -7,8 +7,8 @@ import type { Handle, MixValue, Props, RemixNode } from 'remix/component'
 
 import { ArrowDownIcon } from '#remixcn/lib/icons.tsx'
 import { mergeStyles, transition, visuallyHidden } from '#remixcn/lib/styles.ts'
-import { Button } from '#remixcn/ui/button.tsx'
-import type { ButtonProps } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
+import type { ButtonOptions } from '#remixcn/ui/button.tsx'
 
 // A chat transcript in a native scroll container. The server renders every
 // row, so the transcript reads, scrolls and searches without JavaScript. In
@@ -107,7 +107,7 @@ export interface MessageScrollerItemProps extends Props<'div'> {
   scrollAnchor?: boolean
 }
 
-export interface MessageScrollerButtonProps extends ButtonProps {
+export interface MessageScrollerButtonProps extends Props<'button'>, ButtonOptions {
   /** The edge the button scrolls to. Defaults to end. */
   direction?: MessageScrollerButtonDirection
   /** The scroll behavior. Defaults to smooth, which turns instant for reduced motion. */
@@ -1230,6 +1230,7 @@ export function MessageScrollerButton(handle: Handle<MessageScrollerButtonProps>
       behavior = 'smooth',
       variant = 'secondary',
       size = 'icon-sm',
+      focusableWhenDisabled,
       tabIndex,
       children,
       mix,
@@ -1238,16 +1239,15 @@ export function MessageScrollerButton(handle: Handle<MessageScrollerButtonProps>
     let active = scroller.scrollable[direction]
 
     return (
-      <Button
+      <button
         {...props}
-        variant={variant}
-        size={size}
         data-slot="message-scroller-button"
         data-direction={direction}
         data-active={active ? 'true' : 'false'}
         tabIndex={active ? tabIndex : -1}
         {...(active ? {} : { inert: true })}
         mix={[
+          button({ variant, size, focusableWhenDisabled }),
           buttonStyles,
           // The caller's handlers run first, so they can cancel the scroll.
           mix,
@@ -1266,7 +1266,7 @@ export function MessageScrollerButton(handle: Handle<MessageScrollerButtonProps>
             <span mix={hiddenText}>{direction === 'end' ? 'Scroll to end' : 'Scroll to start'}</span>
           </>
         )}
-      </Button>
+      </button>
     )
   }
 }

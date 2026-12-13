@@ -6,13 +6,13 @@ export const page = componentPage({
   name: 'alert',
   keywords: ['callout', 'notice', 'banner', 'message', 'status', 'live region', 'destructive'],
   usage: `import { Alert, AlertAction, AlertDescription, AlertTitle } from '#remixcn/ui/alert.tsx'
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 
 <Alert variant="destructive">
   <AlertTitle>Payment failed</AlertTitle>
   <AlertDescription>The card ending in 4242 was declined.</AlertDescription>
   <AlertAction>
-    <Button size="xs" variant="destructive">Retry</Button>
+    <button mix={button({ variant: 'destructive', size: 'xs' })}>Retry</button>
   </AlertAction>
 </Alert>`,
   usageNotes: () => (

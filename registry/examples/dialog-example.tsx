@@ -6,7 +6,7 @@ import { clientEntry, css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
-import { Button, buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import {
   Dialog,
   DialogClose,
@@ -28,7 +28,7 @@ import { Label } from '#remixcn/ui/label.tsx'
 // invoker commands.
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
-const outline = buttonVariants({ variant: 'outline' })
+const outline = button({ variant: 'outline' })
 const rowStyles = css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: space(2) })
 const stackStyles = css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(4) })
 // shadcn's sm:max-w-sm and sm:max-w-md on DialogContent.
@@ -92,7 +92,9 @@ export const DialogWithForm = clientEntry(import.meta.url, function DialogWithFo
             </FieldGroup>
             <DialogFooter>
               <DialogClose mix={outline}>Cancel</DialogClose>
-              <Button type="submit">Save changes</Button>
+              <button type="submit" mix={button()}>
+                Save changes
+              </button>
             </DialogFooter>
           </DialogContent>
         </Dialog>
@@ -123,7 +125,7 @@ export const DialogCustomCloseButton = clientEntry(import.meta.url, function Dia
             </div>
           </div>
           <DialogFooter mix={startFooter}>
-            <DialogClose mix={buttonVariants()}>Close</DialogClose>
+            <DialogClose mix={button()}>Close</DialogClose>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -218,7 +220,9 @@ export const DialogRtl = clientEntry(import.meta.url, function DialogRtl(handle:
             </FieldGroup>
             <DialogFooter>
               <DialogClose mix={outline}>إلغاء</DialogClose>
-              <Button type="submit">حفظ التغييرات</Button>
+              <button type="submit" mix={button()}>
+                حفظ التغييرات
+              </button>
             </DialogFooter>
           </DialogContent>
         </Dialog>
@@ -268,7 +272,7 @@ export const DialogWithChoices = clientEntry(import.meta.url, function DialogWit
         </fieldset>
         <DialogFooter>
           <DialogClose mix={outline}>Cancel</DialogClose>
-          <DialogClose mix={buttonVariants()}>Save</DialogClose>
+          <DialogClose mix={button()}>Save</DialogClose>
         </DialogFooter>
       </DialogContent>
     </Dialog>

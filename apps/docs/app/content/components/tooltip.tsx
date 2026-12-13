@@ -5,11 +5,11 @@ import { Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'tooltip',
   keywords: ['hint', 'title', 'hover', 'describe', 'help text', 'tooltipTrigger'],
-  usage: `import { buttonVariants } from '#remixcn/ui/button.tsx'
+  usage: `import { button } from '#remixcn/ui/button.tsx'
 import { Tooltip, TooltipContent, TooltipTrigger } from '#remixcn/ui/tooltip.tsx'
 
 <Tooltip>
-  <TooltipTrigger mix={buttonVariants({ variant: 'outline' })}>Archive</TooltipTrigger>
+  <TooltipTrigger mix={button({ variant: 'outline' })}>Archive</TooltipTrigger>
   <TooltipContent>Moves the invoice to the archive</TooltipContent>
 </Tooltip>`,
   usageNotes: () => (

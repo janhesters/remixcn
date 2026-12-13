@@ -5,7 +5,7 @@
 import { clientEntry, css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { Label } from '#remixcn/ui/label.tsx'
 import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from '#remixcn/ui/native-select.tsx'
 import {
@@ -30,7 +30,7 @@ export const CurrencyPopover = clientEntry(
 
       return (
         <Popover>
-          <PopoverTrigger mix={buttonVariants({ variant: 'outline' })}>{handle.props.label}</PopoverTrigger>
+          <PopoverTrigger mix={button({ variant: 'outline' })}>{handle.props.label}</PopoverTrigger>
           <PopoverContent align="start">
             <PopoverHeader>
               <PopoverTitle>Invoice currency</PopoverTitle>
@@ -53,7 +53,7 @@ export const CurrencyPopover = clientEntry(
               </NativeSelect>
             </div>
             <div mix={actionsStyles}>
-              <PopoverClose mix={buttonVariants({ size: 'sm' })}>Done</PopoverClose>
+              <PopoverClose mix={button({ size: 'sm' })}>Done</PopoverClose>
             </div>
           </PopoverContent>
         </Popover>

@@ -4,7 +4,7 @@
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { Trace } from '#remixcn/ui/trace.tsx'
 import { Confirmation } from '#remixcn/components/confirmation.tsx'
 import type { ConfirmationDecision } from '#remixcn/components/confirmation.tsx'
@@ -45,16 +45,17 @@ export const DecisionLog = clientEntry(import.meta.url, function DecisionLog(han
           </li>
         ))}
       </ol>
-      <Button
-        variant="outline"
-        size="sm"
-        mix={on('click', () => {
-          round++
-          void handle.update()
-        })}
+      <button
+        mix={[
+          button({ variant: 'outline', size: 'sm' }),
+          on('click', () => {
+            round++
+            void handle.update()
+          }),
+        ]}
       >
         Ask again
-      </Button>
+      </button>
     </div>
   )
 })

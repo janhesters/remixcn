@@ -6,7 +6,7 @@ import { css, on, ref } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { Field, FieldDescription, FieldGroup, FieldLabel, FieldSeparator } from '#remixcn/ui/field.tsx'
 import { Input } from '#remixcn/ui/input.tsx'
 
@@ -160,23 +160,25 @@ export function SignupForm(handle: Handle<SignupFormProps>) {
             <FieldDescription id={id('confirm-password-description')}>Please confirm your password.</FieldDescription>
           </Field>
           <Field>
-            <Button type="submit" disabled={!action && !listening}>
+            <button type="submit" disabled={!action && !listening} mix={button()}>
               Create Account
-            </Button>
+            </button>
             <p role="status" mix={styles.status}>
               {status}
             </p>
           </Field>
           <FieldSeparator>Or continue with</FieldSeparator>
           <Field>
-            <Button
-              variant="outline"
+            <button
               type="button"
-              mix={on('click', () => say('Demo: nothing was sent. Your app would continue with GitHub here.'))}
+              mix={[
+                button({ variant: 'outline' }),
+                on('click', () => say('Demo: nothing was sent. Your app would continue with GitHub here.')),
+              ]}
             >
               <GitHubIcon data-icon="inline-start" />
               Sign up with GitHub
-            </Button>
+            </button>
             <FieldDescription mix={styles.signIn}>
               Already have an account? <a href={signInHref}>Sign in</a>
             </FieldDescription>

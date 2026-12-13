@@ -7,7 +7,7 @@ import type { Handle, RemixNode } from 'remix/component'
 
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { Avatar, AvatarFallback } from '#remixcn/ui/avatar.tsx'
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { Card, CardContent, CardHeader } from '#remixcn/ui/card.tsx'
 import { Skeleton } from '#remixcn/ui/skeleton.tsx'
 
@@ -214,23 +214,23 @@ export const SkeletonReload = clientEntry(
           )}
         </Loading>
         <div>
-          <Button
-            variant="outline"
-            size="sm"
+          <button
             disabled={loading}
-            focusableWhenDisabled
-            mix={on('click', async (_event, signal) => {
-              loading = true
-              await handle.update()
-              await new Promise((resolve) => setTimeout(resolve, handle.props.duration ?? 1500))
-              if (signal.aborted) return
-              loading = false
-              reloaded = true
-              void handle.update()
-            })}
+            mix={[
+              button({ variant: 'outline', size: 'sm', focusableWhenDisabled: true }),
+              on('click', async (_event, signal) => {
+                loading = true
+                await handle.update()
+                await new Promise((resolve) => setTimeout(resolve, handle.props.duration ?? 1500))
+                if (signal.aborted) return
+                loading = false
+                reloaded = true
+                void handle.update()
+              }),
+            ]}
           >
             Reload
-          </Button>
+          </button>
         </div>
       </div>
     )
