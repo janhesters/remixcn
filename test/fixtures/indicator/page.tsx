@@ -36,6 +36,14 @@ const sibling = css(
 const chevron = css(
   mergeStyles(host, { width: '6rem' }, indicator('chevron', { when: '&[data-open]', place: { inlineEnd: '0.5rem' } })),
 )
+const onward = css(mergeStyles(host, indicator('chevron', { points: 'inline-end' })))
+const back = css(
+  mergeStyles(
+    host,
+    { width: '6rem' },
+    indicator('chevron', { points: 'inline-start', place: { inlineStart: '0.5rem' } }),
+  ),
+)
 const hidden = css({ position: 'absolute', opacity: 0, pointerEvents: 'none', width: '1px', height: '1px', margin: 0 })
 const row = css({ display: 'flex', alignItems: 'center', gap: '0.5rem', margin: 0, padding: '0.5rem' })
 const fieldset = css({ border: 0, margin: 0, padding: 0 })
@@ -131,6 +139,18 @@ export function IndicatorPage(handle: { props: { stylesheets: string[] } }) {
             <p mix={row}>
               <span aria-hidden="true" data-host="chevron-open" data-open="" mix={chevron} />
               Open
+            </p>
+            <p mix={row}>
+              <span aria-hidden="true" data-host="chevron-onward" mix={onward} />
+              Onward
+            </p>
+            <p mix={row} dir="rtl" lang="ar">
+              <span aria-hidden="true" data-host="chevron-onward-rtl" mix={onward} />
+              التالي
+            </p>
+            <p mix={row}>
+              <span aria-hidden="true" data-host="chevron-back" mix={back} />
+              Back
             </p>
             <button type="submit">Save</button>
           </form>

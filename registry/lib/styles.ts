@@ -283,11 +283,20 @@ export interface IndicatorOptions {
   color?: string
   /**
    * Where the mark sits: in the middle of the host, or at its inline end, as
-   * a select's chevron does, this far in. A thumb always starts at the inline
-   * start.
+   * a select's chevron does, or its inline start, as a pager's back arrow
+   * does, this far in. A thumb always starts at the inline start.
    */
-  place?: 'center' | { inlineEnd: string }
+  place?: 'center' | { inlineEnd: string } | { inlineStart: string }
+  /**
+   * Which way a chevron points: down, as a select's does, or toward the
+   * inline end or start, as a breadcrumb's separator or a pager's arrows do,
+   * so it mirrors in right-to-left text. Its state turns it the other way.
+   */
+  points?: ChevronDirection
 }
+
+/** Which way a chevron points: down, or toward the inline end or start of the text. */
+export type ChevronDirection = 'down' | 'inline-end' | 'inline-start'
 
 const indicatorPaths: Record<Exclude<IndicatorMark, 'dot' | 'thumb'>, string> = {
   check: 'M20 6 9 17l-5-5',
@@ -372,7 +381,7 @@ function forcedMark(mark: IndicatorMark, size: string): Styles {
  * mixed state's minus over a check.
  */
 export function indicator(mark: IndicatorMark, options: IndicatorOptions = {}): Styles {
-  let { when, size = indicatorSizes[mark], color = 'currentColor', place = 'center' } = options
+  let { when, size = indicatorSizes[mark], color = 'currentColor', place = 'center', points = 'down' } = options
   // A chevron and a thumb always show, and their state turns or moves them.
   let moves = mark === 'chevron' || mark === 'thumb'
   let shown = moves || when === undefined ? '&::after' : withPseudo(when, '::after')
@@ -383,7 +392,9 @@ export function indicator(mark: IndicatorMark, options: IndicatorOptions = {}): 
       ? { insetInlineStart: 0 }
       : place === 'center'
         ? { insetInline: 0, marginInline: 'auto' }
-        : { insetInlineEnd: place.inlineEnd }
+        : 'inlineStart' in place
+          ? { insetInlineStart: place.inlineStart }
+          : { insetInlineEnd: place.inlineEnd }
   let drawing: Styles =
     mark === 'dot' || mark === 'thumb'
       ? { mask: 'none', borderRadius: '9999px' }
@@ -403,19 +414,57 @@ export function indicator(mark: IndicatorMark, options: IndicatorOptions = {}): 
     },
     placed,
     drawing,
-    mark === 'thumb' ? transition('inset-inline-start') : mark === 'chevron' ? transition('rotate') : {},
+    // A chevron turns only with its state, never when the text's direction flips it.
+    mark === 'thumb'
+      ? transition('inset-inline-start')
+      : mark === 'chevron' && when !== undefined
+        ? transition('rotate')
+        : {},
   )
 
   let drawn = mergeStyles({ position: 'relative' }, nested(shown, box))
   let forced = nested(shown, forcedMark(mark, size))
   if (changed && mark === 'thumb') {
     drawn = mergeStyles(drawn, nested(changed, { insetInlineStart: `calc(100% - ${size})` }))
+  } else if (mark === 'chevron' && points !== 'down') {
+    let turns = sidewaysChevron(points, size, when)
+    drawn = mergeStyles(drawn, turns.drawn)
+    forced = mergeStyles(forced, turns.forced)
   } else if (changed) {
     drawn = mergeStyles(drawn, nested(changed, { rotate: '180deg' }))
     forced = mergeStyles(forced, nested(changed, { rotate: '225deg', translate: `0 calc(${size} * 0.1)` }))
   }
 
   return mergeStyles(drawn, { '@media (forced-colors: active)': forced })
+}
+
+/**
+ * Turns a chevron toward the inline end or start, the other way in
+ * right-to-left text, and half a turn more while its state matches. In forced
+ * colors, its border drawing turns the same way and shifts back from its tip,
+ * so it stays centered.
+ */
+function sidewaysChevron(points: Exclude<ChevronDirection, 'down'>, size: string, when?: string) {
+  let quarter = points === 'inline-end' ? -90 : 90
+  let shift = (sign: number) => `calc(${size} * ${sign * 0.1}) 0`
+  // Each turn as the left-to-right angle, its mirror for right-to-left text, and the forced drawing's shift.
+  let turn = (angle: number) => ({
+    ltr: { rotate: `${angle}deg` },
+    rtl: { rotate: `${-angle}deg` },
+    forcedLtr: { rotate: `${45 + angle}deg`, translate: shift(angle === -90 || angle === 270 ? -1 : 1) },
+    forcedRtl: { rotate: `${45 - angle}deg`, translate: shift(angle === -90 || angle === 270 ? 1 : -1) },
+  })
+  let at = turn(quarter)
+  let drawn: Styles = { '&::after': at.ltr, '&:dir(rtl)::after': at.rtl }
+  let forced: Styles = { '&::after': at.forcedLtr, '&:dir(rtl)::after': at.forcedRtl }
+  if (when !== undefined) {
+    let back = turn(quarter + 180)
+    drawn = mergeStyles(drawn, nested(withPseudo(when, '::after'), back.ltr))
+    drawn = mergeStyles(drawn, nested(withPseudo(when, ':dir(rtl)::after'), back.rtl))
+    forced = mergeStyles(forced, nested(withPseudo(when, '::after'), back.forcedLtr))
+    forced = mergeStyles(forced, nested(withPseudo(when, ':dir(rtl)::after'), back.forcedRtl))
+  }
+  return { drawn, forced }
 }
 
 /** Mirrors a directional icon, such as a chevron that points onward, in right-to-left text. */

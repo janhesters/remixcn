@@ -32,6 +32,9 @@ interface Ink {
   /** The width of the first and last painted rows. */
   topRow: number
   bottomRow: number
+  /** The rows the first two and the last two painted columns span: an arm's edge spans more than a tip's. */
+  leftColumn: number
+  rightColumn: number
   /** The darkest painted channel, 0 for black. */
   darkest: number
 }
@@ -53,6 +56,7 @@ async function ink(page: Page, host: string): Promise<Ink> {
     let { data: bytes, width, height } = context.getImageData(0, 0, image.width, image.height)
     let behind = [bytes[0], bytes[1], bytes[2]]
     let rows = new Map<number, number>()
+    let columns = new Map<number, { top: number; bottom: number }>()
     let found = { pixels: 0, left: width, right: -1, top: height, bottom: -1, darkest: 255 }
 
     for (let y = 0; y < height; y++) {
@@ -67,7 +71,15 @@ async function ink(page: Page, host: string): Promise<Ink> {
         found.bottom = Math.max(found.bottom, y)
         found.darkest = Math.min(found.darkest, ...pixel)
         rows.set(y, (rows.get(y) ?? 0) + 1)
+        let column = columns.get(x)
+        columns.set(x, { top: Math.min(column?.top ?? y, y), bottom: Math.max(column?.bottom ?? y, y) })
       }
+    }
+
+    let span = (from: number, to: number) => {
+      let edge = [columns.get(from), columns.get(to)].filter((column) => column !== undefined)
+      if (edge.length === 0) return 0
+      return Math.max(...edge.map((column) => column.bottom)) - Math.min(...edge.map((column) => column.top)) + 1
     }
 
     return {
@@ -75,6 +87,8 @@ async function ink(page: Page, host: string): Promise<Ink> {
       width,
       topRow: rows.get(found.top) ?? 0,
       bottomRow: rows.get(found.bottom) ?? 0,
+      leftColumn: span(found.left, found.left + 1),
+      rightColumn: span(found.right - 1, found.right),
     }
   }, png)
 }
@@ -106,6 +120,18 @@ async function assertMarks(page: Page, mode: string) {
   assert.ok(center(closed) > closed.width * 0.75, `the chevron sits at the inline end (${mode})`)
   assert.ok(closed.topRow > closed.bottomRow, `a closed chevron points down (${mode})`)
   assert.ok(open.topRow < open.bottomRow, `an open chevron points up (${mode})`)
+
+  // A chevron that points sideways has its two arms in one column and its tip in the other.
+  let onward = await ink(page, 'chevron-onward')
+  let onwardRtl = await ink(page, 'chevron-onward-rtl')
+  let back = await ink(page, 'chevron-back')
+  assert.ok(onward.leftColumn > onward.rightColumn, `an onward chevron points right (${mode})`)
+  assert.ok(
+    onwardRtl.leftColumn < onwardRtl.rightColumn,
+    `an onward chevron points left in right-to-left text (${mode})`,
+  )
+  assert.ok(back.leftColumn < back.rightColumn, `a back chevron points left (${mode})`)
+  assert.ok(center(back) < back.width * 0.25, `the back chevron sits at the inline start (${mode})`)
 }
 
 describe('indicator', () => {
