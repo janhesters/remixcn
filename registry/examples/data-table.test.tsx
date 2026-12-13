@@ -519,8 +519,7 @@ describe('Data Table manifests', () => {
     .map((specifier) => specifier.replace(/^#remixcn\/(?:ui|lib)\/(.+)\.tsx?$/, '$1'))
 
   it('installs only the items its file imports', () => {
-    let registry = JSON.parse(read('registry.json'))
-    let item = registry.items.find((entry: { name: string }) => entry.name === 'data-table')
+    let item = JSON.parse(read('registry/items/data-table.json'))
     assert.deepEqual(
       item.registryDependencies.map((dependency: string) => dependency.replace('@remixcn/', '')).sort(),
       [...new Set(imported)].sort(),

@@ -1,19 +1,13 @@
-import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
+import { readRegistryItems } from '../../../../scripts/registry-manifest.ts'
 import { readModuleApi } from '../api.ts'
 import { mixinRows, snippets } from './mixins.tsx'
 
-interface RegistryItem {
-  name: string
-  files: Array<{ path: string }>
-}
-
-const registry: { items: RegistryItem[] } = JSON.parse(
-  readFileSync(new URL('../../../../registry.json', import.meta.url), 'utf8'),
-)
+const registry = { items: readRegistryItems(fileURLToPath(new URL('../../../../', import.meta.url))) }
 
 /** The option names a documented call passes, such as `open` and `onDismiss` in `dismissableLayer({ open, onDismiss })`. */
 function optionNames(call: string): string[] {
@@ -25,9 +19,9 @@ describe('the mixins reference (#1178)', () => {
   it('names each export as the registry item that ships its file exports it', () => {
     for (let row of mixinRows) {
       let item = registry.items.find((candidate) => candidate.name === row.item)
-      assert.ok(item, `registry.json ships no item ${row.item}`)
+      assert.ok(item, `the registry ships no item ${row.item}`)
       assert.deepEqual(
-        item.files.map((file) => file.path),
+        (item.files ?? []).map((file) => file.path),
         [row.file],
         `${row.item} ships ${row.file}`,
       )

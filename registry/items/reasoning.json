@@ -1,0 +1,8 @@
+{
+  "name": "reasoning",
+  "type": "registry:component",
+  "title": "Reasoning",
+  "description": "Streamed reasoning on Trace: a Thinking line until text arrives, then a row that opens while it streams, closes when it's done with the time it took, and keeps the reader's choice.",
+  "registryDependencies": ["@remixcn/button", "@remixcn/collapsible", "@remixcn/icons", "@remixcn/spinner", "@remixcn/trace"],
+  "files": [{ "path": "registry/examples/reasoning.tsx", "type": "registry:component", "target": "@components/reasoning.tsx" }]
+}

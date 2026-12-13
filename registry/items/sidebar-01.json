@@ -1,0 +1,15 @@
+{
+  "name": "sidebar-01",
+  "type": "registry:block",
+  "title": "Sidebar 01",
+  "description": "A simple sidebar with navigation grouped by section.",
+  "registryDependencies": ["@remixcn/breadcrumb", "@remixcn/dropdown-menu", "@remixcn/icons", "@remixcn/label", "@remixcn/separator", "@remixcn/sidebar", "@remixcn/styles"],
+  "files": [
+    { "path": "registry/blocks/sidebar-01/page.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-01/page.tsx" },
+    { "path": "registry/blocks/sidebar-01/app-sidebar.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-01/app-sidebar.tsx" },
+    { "path": "registry/blocks/sidebar-01/icons.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-01/icons.tsx" },
+    { "path": "registry/blocks/sidebar-01/search-form.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-01/search-form.tsx" },
+    { "path": "registry/blocks/sidebar-01/version-switcher.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-01/version-switcher.tsx" }
+  ],
+  "categories": ["sidebar", "dashboard"]
+}

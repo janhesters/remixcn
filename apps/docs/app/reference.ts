@@ -3,12 +3,14 @@
 // sources, the registry item that ships it, and the files an install
 // copies with it, in the order it copies them.
 import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 
 import { defaultDirectories } from '../../../packages/cli/src/init.ts'
 import { placeFiles } from '../../../packages/cli/src/install.ts'
 import { dependencyClosure } from '../../../packages/cli/src/registry.ts'
 import type { Item } from '../../../packages/cli/src/resolve.ts'
-import type { Catalog, CatalogItem, RegistryItem } from '../../../packages/cli/src/registry.ts'
+import type { Catalog, CatalogItem } from '../../../packages/cli/src/registry.ts'
+import { readRegistryItems } from '../../../scripts/registry-manifest.ts'
 import { homepage, repository } from './site.ts'
 
 const root = new URL('../../../', import.meta.url)
@@ -31,7 +33,7 @@ const catalog = readJson<
     reconciliation: { docsOnlyRecipes: string[]; companionRecipes: string[] }
   }
 >('registry/catalog.json')
-const registry = readJson<{ items: RegistryItem[] }>('registry.json')
+const registry = { items: readRegistryItems(fileURLToPath(root)) }
 
 /** A file an install copies: where it comes from, and where it lands with the default aliases. */
 export interface InstalledFile {
@@ -222,7 +224,7 @@ export function componentReference(name: string): ComponentReference {
   let entry = pattern ?? catalog.entries.find((candidate) => candidate.name === name)
   if (!entry) throw new Error(`The catalog has no entry ${name}`)
   let item = registry.items.find((candidate) => candidate.name === name)
-  if (!item) throw new Error(`registry.json doesn't ship ${name} yet`)
+  if (!item) throw new Error(`the registry doesn't ship ${name} yet: registry/items/ has no ${name}.json`)
 
   let files = installedFiles([name])
 

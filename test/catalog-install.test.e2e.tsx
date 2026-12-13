@@ -4,7 +4,7 @@
 // every example of the installed recipes and AI Elements patterns together on
 // one page, where no two elements share an ID, each example keeps the styles it
 // has alone, and using one example changes no other (#38).
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs'
+import { mkdtempSync, readdirSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, relative } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -23,7 +23,8 @@ import type { TestContext } from 'remix/test'
 import { readModuleApi } from '../apps/docs/app/api.ts'
 import { pages } from '../apps/docs/app/pages.ts'
 import { isIconVariant } from '../packages/cli/src/registry.ts'
-import { inPool, installInto, packCli, runNode } from './packed-cli.ts'
+import { readRegistryItems } from '../scripts/registry-manifest.ts'
+import { buildWorkspaceRegistry, inPool, installInto, packCli } from './packed-cli.ts'
 import { probe, probeHook, step, watchPage } from './phases.ts'
 import { serveRegistry } from './static-server.ts'
 
@@ -34,9 +35,7 @@ const it = probe(records)
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const installed = 'app/ui/public'
-const names: string[] = JSON.parse(readFileSync(join(root, 'registry.json'), 'utf8')).items.map(
-  (item: { name: string }) => item.name,
-)
+const names = readRegistryItems(root).map((item) => item.name)
 /** Each app's folder in the scratch folder, which also names its path under the asset server. */
 const combinedApp = 'combined'
 const aloneApps = names.map((name) => `alone-${name}`)
@@ -167,9 +166,7 @@ describe('the catalog installed in clean apps', () => {
       scratch = mkdtempSync(join(tmpdir(), 'remixcn-catalog-e2e-'))
       let { bin } = await hook.step('pack the CLI', () => packCli(scratch))
       let out = join(scratch, 'site/r')
-      let build = await hook.step('build the temporary registry', () =>
-        runNode([bin, 'build', join(root, 'registry.json'), '--output', out], scratch),
-      )
+      let build = await hook.step('build the temporary registry', () => buildWorkspaceRegistry(out, scratch))
       assert.equal(build.status, 0, build.stdout + build.stderr)
       registry = await hook.step('serve the temporary registry', () => serveRegistry(out, '/remixcn/r/'))
 

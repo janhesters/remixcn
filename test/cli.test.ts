@@ -74,7 +74,7 @@ import { presetStyleSheet, resolvePreset } from '../packages/cli/src/preset-them
 import { rewriteOption, shadcnComponentsJson } from '../apps/docs/app/install.ts'
 import { tsc } from '../scripts/typescript.ts'
 import { startMcp } from './mcp-client.ts'
-import { createConsumerApp, inPool, packCli, runNode, typecheckApp } from './packed-cli.ts'
+import { buildWorkspaceRegistry, createConsumerApp, inPool, packCli, runNode, typecheckApp } from './packed-cli.ts'
 import type { PackedCli } from './packed-cli.ts'
 import { serveRegistry } from './static-server.ts'
 
@@ -270,7 +270,7 @@ describe('the packed remixcn executable', () => {
     { timeout: 240_000 },
     async () => {
       let out = join(scratch, 'preset-workspace/r')
-      let build = await runNode([bin, 'build', join(root, 'registry.json'), '--output', out], scratch)
+      let build = await buildWorkspaceRegistry(out, scratch)
       assert.equal(build.status, 0, build.stdout + build.stderr)
       let workspace = await serveRegistry(out, '/remixcn/r/')
       let libraries = iconLibraryOptions.map((option) => option.value)
@@ -568,7 +568,7 @@ describe('the packed remixcn executable', () => {
     { timeout: 120_000 },
     async () => {
       let out = join(scratch, 'turn-workspace/r')
-      let build = await runNode([bin, 'build', join(root, 'registry.json'), '--output', out], scratch)
+      let build = await buildWorkspaceRegistry(out, scratch)
       assert.equal(build.status, 0, build.stderr)
       let workspace = await serveRegistry(out, '/remixcn/r/')
       try {
@@ -641,7 +641,7 @@ describe('the packed remixcn executable', () => {
     { timeout: 120_000 },
     async () => {
       let out = join(scratch, 'patterns-workspace/r')
-      let build = await runNode([bin, 'build', join(root, 'registry.json'), '--output', out], scratch)
+      let build = await buildWorkspaceRegistry(out, scratch)
       assert.equal(build.status, 0, build.stderr)
       let workspace = await serveRegistry(out, '/remixcn/r/')
       try {
@@ -716,7 +716,7 @@ describe('the packed remixcn executable', () => {
     { timeout: 120_000 },
     async () => {
       let out = join(scratch, 'workspace-site/r')
-      let build = await runNode([bin, 'build', join(root, 'registry.json'), '--output', out], scratch)
+      let build = await buildWorkspaceRegistry(out, scratch)
       assert.equal(build.status, 0, build.stderr)
       let workspace = await serveRegistry(out, '/remixcn/r/')
       try {
@@ -750,7 +750,7 @@ describe('the packed remixcn executable', () => {
     { timeout: 120_000 },
     async () => {
       let out = join(scratch, 'agent-work-site/r')
-      let build = await runNode([bin, 'build', join(root, 'registry.json'), '--output', out], scratch)
+      let build = await buildWorkspaceRegistry(out, scratch)
       assert.equal(build.status, 0, build.stderr)
       let workspace = await serveRegistry(out, '/remixcn/r/')
       try {
@@ -813,7 +813,7 @@ describe('the packed remixcn executable', () => {
     { timeout: 120_000 },
     async () => {
       let out = join(scratch, 'references-site/r')
-      let build = await runNode([bin, 'build', join(root, 'registry.json'), '--output', out], scratch)
+      let build = await buildWorkspaceRegistry(out, scratch)
       assert.equal(build.status, 0, build.stderr)
       let workspace = await serveRegistry(out, '/remixcn/r/')
       try {
@@ -895,7 +895,7 @@ describe('the packed remixcn executable', () => {
     { timeout: 120_000 },
     async () => {
       let out = join(scratch, 'thinking-site/r')
-      let build = await runNode([bin, 'build', join(root, 'registry.json'), '--output', out], scratch)
+      let build = await buildWorkspaceRegistry(out, scratch)
       assert.equal(build.status, 0, build.stderr)
       let workspace = await serveRegistry(out, '/remixcn/r/')
       try {
@@ -969,7 +969,7 @@ describe('the packed remixcn executable', () => {
     { timeout: 120_000 },
     async () => {
       let out = join(scratch, 'composer-site/r')
-      let build = await runNode([bin, 'build', join(root, 'registry.json'), '--output', out], scratch)
+      let build = await buildWorkspaceRegistry(out, scratch)
       assert.equal(build.status, 0, build.stderr)
       let workspace = await serveRegistry(out, '/remixcn/r/')
       try {
@@ -1049,7 +1049,7 @@ describe('the packed remixcn executable', () => {
     { timeout: 120_000 },
     async () => {
       let out = join(scratch, 'patterns-workspace-site/r')
-      let build = await runNode([bin, 'build', join(root, 'registry.json'), '--output', out], scratch)
+      let build = await buildWorkspaceRegistry(out, scratch)
       assert.equal(build.status, 0, build.stderr)
       let workspace = await serveRegistry(out, '/remixcn/r/')
       try {
@@ -1119,7 +1119,7 @@ describe('the packed remixcn executable', () => {
     { timeout: 120_000 },
     async () => {
       let out = join(scratch, 'chat-site/r')
-      let build = await runNode([bin, 'build', join(root, 'registry.json'), '--output', out], scratch)
+      let build = await buildWorkspaceRegistry(out, scratch)
       assert.equal(build.status, 0, build.stderr)
       let workspace = await serveRegistry(out, '/remixcn/r/')
       try {
@@ -1202,7 +1202,7 @@ describe('the packed remixcn executable', () => {
     { timeout: 120_000 },
     async () => {
       let out = join(scratch, 'form-site/r')
-      let build = await runNode([bin, 'build', join(root, 'registry.json'), '--output', out], scratch)
+      let build = await buildWorkspaceRegistry(out, scratch)
       assert.equal(build.status, 0, build.stderr)
       let workspace = await serveRegistry(out, '/remixcn/r/')
       try {
@@ -1333,7 +1333,7 @@ describe('the packed remixcn executable', () => {
     { timeout: 120_000 },
     async () => {
       let out = join(scratch, 'guide-site/r')
-      let build = await runNode([bin, 'build', join(root, 'registry.json'), '--output', out], scratch)
+      let build = await buildWorkspaceRegistry(out, scratch)
       assert.equal(build.status, 0, build.stderr)
       let workspace = await serveRegistry(out, '/remixcn/r/')
       try {
@@ -1437,7 +1437,7 @@ describe('the packed remixcn executable', () => {
     { timeout: 120_000 },
     async () => {
       let out = join(scratch, 'rtl-site/r')
-      let build = await runNode([bin, 'build', join(root, 'registry.json'), '--output', out], scratch)
+      let build = await buildWorkspaceRegistry(out, scratch)
       assert.equal(build.status, 0, build.stderr)
       let workspace = await serveRegistry(out, '/remixcn/r/')
       try {
@@ -1510,7 +1510,7 @@ describe('the packed remixcn executable', () => {
     { timeout: 120_000 },
     async () => {
       let out = join(scratch, 'forms-site/r')
-      let build = await runNode([bin, 'build', join(root, 'registry.json'), '--output', out], scratch)
+      let build = await buildWorkspaceRegistry(out, scratch)
       assert.equal(build.status, 0, build.stderr)
       let workspace = await serveRegistry(out, '/remixcn/r/')
       try {
@@ -1653,7 +1653,7 @@ describe('the packed remixcn executable', () => {
     { timeout: 120_000 },
     async () => {
       let out = join(scratch, 'login-site/r')
-      let build = await runNode([bin, 'build', join(root, 'registry.json'), '--output', out], scratch)
+      let build = await buildWorkspaceRegistry(out, scratch)
       assert.equal(build.status, 0, build.stderr)
       let workspace = await serveRegistry(out, '/remixcn/r/')
       try {
@@ -1820,7 +1820,7 @@ describe('the packed remixcn executable', () => {
     { timeout: 120_000 },
     async () => {
       let out = join(scratch, 'form-usage-site/r')
-      let build = await runNode([bin, 'build', join(root, 'registry.json'), '--output', out], scratch)
+      let build = await buildWorkspaceRegistry(out, scratch)
       assert.equal(build.status, 0, build.stderr)
       let workspace = await serveRegistry(out, '/remixcn/r/')
       try {
@@ -1872,7 +1872,7 @@ describe('the packed remixcn executable', () => {
     { timeout: 120_000 },
     async () => {
       let out = join(scratch, 'typeset-site/r')
-      let build = await runNode([bin, 'build', join(root, 'registry.json'), '--output', out], scratch)
+      let build = await buildWorkspaceRegistry(out, scratch)
       assert.equal(build.status, 0, build.stderr)
       let workspace = await serveRegistry(out, '/remixcn/r/')
       try {
@@ -1910,7 +1910,7 @@ describe('the packed remixcn executable', () => {
     { timeout: 120_000 },
     async () => {
       let out = join(scratch, 'utilities-site/r')
-      let build = await runNode([bin, 'build', join(root, 'registry.json'), '--output', out], scratch)
+      let build = await buildWorkspaceRegistry(out, scratch)
       assert.equal(build.status, 0, build.stderr)
       let workspace = await serveRegistry(out, '/remixcn/r/')
       try {
@@ -1981,7 +1981,7 @@ describe('the packed remixcn executable', () => {
     { timeout: 120_000 },
     async () => {
       let out = join(scratch, 'mixins-site/r')
-      let build = await runNode([bin, 'build', join(root, 'registry.json'), '--output', out], scratch)
+      let build = await buildWorkspaceRegistry(out, scratch)
       assert.equal(build.status, 0, build.stderr)
       let workspace = await serveRegistry(out, '/remixcn/r/')
       try {
@@ -2037,7 +2037,7 @@ describe('the packed remixcn executable', () => {
     { timeout: 300_000 },
     async () => {
       let out = join(scratch, 'charts-site/r')
-      let build = await runNode([bin, 'build', join(root, 'registry.json'), '--output', out], scratch)
+      let build = await buildWorkspaceRegistry(out, scratch)
       assert.equal(build.status, 0, build.stderr)
       let workspace = await serveRegistry(out, '/remixcn/r/')
       try {

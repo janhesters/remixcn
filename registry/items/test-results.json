@@ -1,0 +1,8 @@
+{
+  "name": "test-results",
+  "type": "registry:component",
+  "title": "Test Results",
+  "description": "A test run an agent starts as a Trace row: counts of passed, failed and skipped tests, a row per suite, and each failure's error in a Code Block.",
+  "registryDependencies": ["@remixcn/button", "@remixcn/code-block", "@remixcn/collapsible", "@remixcn/icons", "@remixcn/trace"],
+  "files": [{ "path": "registry/examples/test-results.tsx", "type": "registry:component", "target": "@components/test-results.tsx" }]
+}

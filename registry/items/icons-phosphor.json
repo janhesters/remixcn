@@ -1,0 +1,11 @@
+{
+  "name": "icons-phosphor",
+  "type": "registry:lib",
+  "title": "Icons (Phosphor Icons)",
+  "description": "RemixCN's icons and Icon wrapper drawn from Phosphor Icons, with its license texts, for a preset that names it. It installs where icons.tsx goes.",
+  "registryDependencies": ["@remixcn/licenses"],
+  "files": [
+    { "path": "registry/lib/icons-phosphor.tsx", "type": "registry:lib", "target": "@lib/icons.tsx" },
+    { "path": "registry/presets/icons/phosphor/LICENSE", "type": "registry:file", "target": "@lib/remixcn/presets/icons/phosphor/LICENSE" }
+  ]
+}

@@ -47,6 +47,7 @@ import { homepage as siteHomepage } from '../apps/docs/app/site.ts'
 import { defaultDirectories } from '../packages/cli/src/init.ts'
 import { presetAssetFiles } from '../packages/cli/src/preset-asset-files.ts'
 import { configSchemaUrl, defaultRegistryUrl } from '../packages/cli/src/project.ts'
+import { itemsFolder, readRegistryManifest } from '../scripts/registry-manifest.ts'
 import { startMcp } from './mcp-client.ts'
 import { createConsumerApp, packCli, runNode as runCli, typecheckApp } from './packed-cli.ts'
 import { buildSiteArgs, buildSiteCommand } from './site-command.ts'
@@ -89,7 +90,7 @@ interface Payload extends SourceItem {
   files: Array<{ path: string; type: string; target: string; content: string }>
 }
 
-const source: { homepage: string; items: SourceItem[] } = JSON.parse(readFileSync(join(root, 'registry.json'), 'utf8'))
+const source = readRegistryManifest(root).registry as unknown as { homepage: string; items: SourceItem[] }
 const remix = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).devDependencies.remix
 
 /**
@@ -320,13 +321,14 @@ globalThis.fetch = (input, init) => {
   })
 
   /**
-   * A workspace in the scratch folder whose registry inputs are copies: registry/, the license texts and
-   * registry.json, which `change` may edit. Its other files link to the repository's, apps/docs/build.ts too,
-   * so the site build run through that link builds this workspace's registry beside the repository's site.
+   * A workspace in the scratch folder whose registry inputs are copies: registry/, with its item files, and
+   * the license texts. `edit` may change one item's file. Its other files link to the repository's,
+   * apps/docs/build.ts too, so the site build run through that link builds this workspace's registry beside
+   * the repository's site.
    */
-  function registryWorkspace(name: string, change?: (registry: { items: Array<Record<string, unknown>> }) => void) {
+  function registryWorkspace(name: string, edit?: { item: string; change: (item: Record<string, unknown>) => void }) {
     let workspace = join(scratch, name)
-    let copies = new Set(['registry', 'registry.json', 'LICENSE', 'THIRD_PARTY_NOTICES.md'])
+    let copies = new Set(['registry', 'LICENSE', 'THIRD_PARTY_NOTICES.md'])
     mkdirSync(join(workspace, 'apps/docs'), { recursive: true })
     for (let entry of readdirSync(root)) {
       if (['.git', 'dist', 'apps'].includes(entry)) continue
@@ -339,20 +341,28 @@ globalThis.fetch = (input, init) => {
     for (let entry of readdirSync(join(root, 'apps/docs'))) {
       symlinkSync(join(root, 'apps/docs', entry), join(workspace, 'apps/docs', entry))
     }
-    if (change) {
-      let registry = JSON.parse(readFileSync(join(workspace, 'registry.json'), 'utf8'))
-      change(registry)
-      writeFileSync(join(workspace, 'registry.json'), `${JSON.stringify(registry, null, 2)}\n`)
+    if (edit) {
+      let file = join(workspace, itemsFolder, `${edit.item}.json`)
+      let item = JSON.parse(readFileSync(file, 'utf8'))
+      edit.change(item)
+      writeFileSync(file, `${JSON.stringify(item, null, 2)}\n`)
     }
     return workspace
   }
 
-  /** The core registry build, `remixcn build` run from source, without the checks the site build adds. */
+  /**
+   * The core registry build, `remixcn build` run from source, without the checks the site build adds. It
+   * takes a root registry.json, so it builds a copy of the workspace's registry files beside the manifest
+   * their item files assemble, as a registry built with the published executable keeps it.
+   */
   function coreBuild(workspace: string, out: string) {
-    return runCli(
-      [join(root, 'packages/cli/src/bin.ts'), 'build', join(workspace, 'registry.json'), '--output', out],
-      root,
-    )
+    let core = `${workspace}-core`
+    for (let entry of ['registry', 'LICENSE', 'THIRD_PARTY_NOTICES.md'])
+      cpSync(join(workspace, entry), join(core, entry), { recursive: true })
+    rmSync(join(core, itemsFolder), { recursive: true })
+    rmSync(join(core, 'registry/manifest.json'))
+    writeFileSync(join(core, 'registry.json'), JSON.stringify(readRegistryManifest(workspace).registry, null, 2))
+    return runCli([join(root, 'packages/cli/src/bin.ts'), 'build', join(core, 'registry.json'), '--output', out], root)
   }
 
   /** Each file's path under `folder` and its SHA-256. */
@@ -370,9 +380,9 @@ globalThis.fetch = (input, init) => {
     "ships the payloads the core build writes from the same registry, as the valid control of the site build's checks",
     { timeout: 60_000 },
     async () => {
-      // The run's site build, by build:site as the Pages workflow runs it, built this same registry.json and passed.
+      // The run's site build, by build:site as the Pages workflow runs it, built these same item files and passed.
       let workspace = registryWorkspace('valid-registry')
-      assert.deepEqual(readFileSync(join(workspace, 'registry.json')), readFileSync(join(root, 'registry.json')))
+      assert.deepEqual(readRegistryManifest(workspace).registry, readRegistryManifest(root).registry)
 
       let out = join(scratch, 'valid-core')
       let core = await coreBuild(workspace, out)
@@ -388,8 +398,11 @@ globalThis.fetch = (input, init) => {
     { timeout: 120_000 },
     async () => {
       // shadcn's schema takes an item's $schema only as text, which the core build neither checks nor ships.
-      let workspace = registryWorkspace('invalid-registry', (registry) => {
-        registry.items[0]!.$schema = 1
+      let workspace = registryWorkspace('invalid-registry', {
+        item: 'accordion',
+        change: (item) => {
+          item.$schema = 1
+        },
       })
 
       let core = await coreBuild(workspace, join(scratch, 'invalid-core'))
@@ -411,7 +424,7 @@ globalThis.fetch = (input, init) => {
       assert.deepEqual(
         built.stderr.split('\n').filter((line) => line.startsWith('✗ ')),
         [
-          "✗ registry.json does not match shadcn's registry schema at items.0.$schema: Invalid input: expected string, received number",
+          "✗ registry/items/accordion.json: does not match shadcn's registry-item schema at $schema: Invalid input: expected string, received number",
           '✗ 1 problem(s). Nothing was written.',
         ],
       )

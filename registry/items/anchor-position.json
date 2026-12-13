@@ -1,0 +1,8 @@
+{
+  "name": "anchor-position",
+  "type": "registry:lib",
+  "title": "Anchor positioning",
+  "description": "Places a popup beside an element or a point, flips and shifts it to stay in view, and keeps it there while the page scrolls and resizes.",
+  "registryDependencies": ["@remixcn/licenses"],
+  "files": [{ "path": "registry/lib/anchor-position.ts", "type": "registry:lib", "target": "@lib/anchor-position.ts" }]
+}

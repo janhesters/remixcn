@@ -11,6 +11,7 @@ import { homepage as siteHomepage } from '../apps/docs/app/site.ts'
 import { mcpWalkthrough } from '../apps/docs/app/tools.ts'
 import { checkCatalog, checkInventory, checkPackageMetadata, seoPhrase } from '../scripts/contracts.ts'
 import type { Catalog } from '../scripts/contracts.ts'
+import { readRegistryItems } from '../scripts/registry-manifest.ts'
 import { readSources } from '../scripts/sources.ts'
 import { listPackageFiles, listWorkspaceFiles } from '../scripts/workspace.ts'
 
@@ -224,7 +225,7 @@ describe('catalog', () => {
   })
 
   it('names an owner for each base entry absent at handover, and ships every other one', () => {
-    let registry = readJson('registry.json') as { items: Array<{ name: string }> }
+    let registry = { items: readRegistryItems(root) }
 
     assert.deepEqual(
       catalog.handover?.absent.map(({ name, owner }) => [name, owner]),

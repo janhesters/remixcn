@@ -1,0 +1,8 @@
+{
+  "name": "top-layer",
+  "type": "registry:lib",
+  "title": "Top layer",
+  "description": "Shows a popup's native popover in the top layer while it's open, and lets its exit transitions finish before it hides, out of reach meanwhile. A close that the popup's reopening replaced hides nothing.",
+  "registryDependencies": ["@remixcn/licenses"],
+  "files": [{ "path": "registry/lib/top-layer.ts", "type": "registry:lib", "target": "@lib/top-layer.ts" }]
+}

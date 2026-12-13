@@ -646,7 +646,7 @@ describe('checkInventory', () => {
 
   it('reports a base entry that ships nothing and has no owner', () => {
     assert.deepEqual(checkInventory(catalogWithHandover(), ['sonner', 'typography']), [
-      'button: registry.json has no button item, and handover.absent names no owner for it',
+      'button: the registry has no button item, and handover.absent names no owner for it',
     ])
   })
 
@@ -657,7 +657,7 @@ describe('checkInventory', () => {
   it('keeps the delivered marks in step with registry.json', () => {
     assert.deepEqual(checkInventory(catalogWithHandover(), ['button', 'toast', 'typography']), [
       'handover: toast ships now, so it needs the PR that delivered it',
-      'handover: sonner is marked delivered by #40, but registry.json has no sonner item',
+      'handover: sonner is marked delivered by #40, but the registry has no sonner item',
     ])
   })
 
@@ -761,10 +761,10 @@ describe('checkCatalogBlocks', () => {
 })
 
 describe('checkBlockInventory', () => {
-  it('reports each block of the catalog that registry.json lacks', () => {
+  it('reports each block of the catalog that the registry lacks', () => {
     assert.deepEqual(checkBlockInventory(catalogWithBlocks(), ['button', 'sidebar-01', 'sidebar-02']), [])
     assert.deepEqual(checkBlockInventory(catalogWithBlocks(), ['button', 'sidebar-01']), [
-      'sidebar-02: registry.json has no sidebar-02 item, and its category ships',
+      'sidebar-02: the registry has no sidebar-02 item, and its category ships',
     ])
   })
 })

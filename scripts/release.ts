@@ -33,6 +33,7 @@ import {
   releasePackageJson,
 } from './release-artifacts.ts'
 import type { PackageManifest } from './release-artifacts.ts'
+import { readRegistryItems } from './registry-manifest.ts'
 import { checksumList, listFiles, sha256 } from './site-checksums.ts'
 import { tsc } from './typescript.ts'
 
@@ -398,7 +399,7 @@ async function release(out: string, allowDirty: boolean) {
   writeFileSync(join(out, 'SHA256SUMS'), `${tarballSha256}  ${packed.filename}\n${sha256(siteSums)}  site.SHA256SUMS\n`)
 
   let catalog = readJson(join(root, 'registry/catalog.json'))
-  let registry = readJson<{ items: Array<{ name: string; type: string }> }>(join(root, 'registry.json'))
+  let registry = { items: readRegistryItems(root) }
   let shipped = new Set(registry.items.map((item) => item.name))
   let workspace = readJson(join(root, 'package.json'))
   let npmVersion = spawnSync('npm', ['--version'], { encoding: 'utf8' }).stdout.trim()

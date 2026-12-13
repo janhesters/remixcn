@@ -1,0 +1,8 @@
+{
+  "name": "skeleton",
+  "type": "registry:ui",
+  "title": "Skeleton",
+  "description": "A placeholder shape that pulses while content loads, hidden from assistive technology.",
+  "registryDependencies": ["@remixcn/theme"],
+  "files": [{ "path": "registry/ui/skeleton.tsx", "type": "registry:ui", "target": "@ui/skeleton.tsx" }]
+}

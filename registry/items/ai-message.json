@@ -1,0 +1,8 @@
+{
+  "name": "ai-message",
+  "type": "registry:component",
+  "title": "AI Message",
+  "description": "An AI Elements pattern: one turn of a conversation, the person's message as a Bubble and the agent's reply as text or your own content, with Copy, Edit, ratings and Retry.",
+  "registryDependencies": ["@remixcn/bubble", "@remixcn/button", "@remixcn/code-block", "@remixcn/icons", "@remixcn/input-group", "@remixcn/message", "@remixcn/styles", "@remixcn/tooltip"],
+  "files": [{ "path": "registry/examples/ai-message.tsx", "type": "registry:component", "target": "@components/ai-message.tsx" }]
+}

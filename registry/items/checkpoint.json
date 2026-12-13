@@ -1,0 +1,8 @@
+{
+  "name": "checkpoint",
+  "type": "registry:component",
+  "title": "Checkpoint",
+  "description": "An AI Elements pattern: a separator Marker after a turn that names a point in the conversation and restores it through your callback.",
+  "registryDependencies": ["@remixcn/bubble", "@remixcn/button", "@remixcn/icons", "@remixcn/marker", "@remixcn/message", "@remixcn/styles"],
+  "files": [{ "path": "registry/examples/checkpoint.tsx", "type": "registry:component", "target": "@components/checkpoint.tsx" }]
+}

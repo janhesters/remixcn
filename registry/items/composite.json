@@ -1,0 +1,8 @@
+{
+  "name": "composite",
+  "type": "registry:lib",
+  "title": "Composite navigation",
+  "description": "Keyboard navigation for toolbars, menus, tabs and lists: roving focus or active descendant, with orientation, right-to-left text, Home and End, typeahead, key aliases, and disabled, hidden and nested items, and a typeahead buffer for widgets that match items themselves.",
+  "registryDependencies": ["@remixcn/licenses"],
+  "files": [{ "path": "registry/lib/composite.ts", "type": "registry:lib", "target": "@lib/composite.ts" }]
+}

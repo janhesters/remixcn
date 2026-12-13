@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url'
 import * as assert from 'remix/assert'
 import { after, before, describe, it } from 'remix/test'
 
+import { readRegistryManifest } from '../../../scripts/registry-manifest.ts'
 import { serveRegistry } from '../../../test/static-server.ts'
 import { buildRegistryFolder } from './build.ts'
 import { run } from './cli.ts'
@@ -51,15 +52,15 @@ let queried: Awaited<ReturnType<typeof serveRegistry>>
 let plain = ''
 
 /**
- * Builds RemixCN's own registry, with its preset font files, and serves it
- * as remixcn.com does, as a mirror whose URL names the style, as a mirror of
- * its own for a URL with a query string, and as a copy where one font file was
- * changed and one license is missing.
+ * Builds RemixCN's own registry from its item files, with its preset font
+ * files, and serves it as remixcn.com does, as a mirror whose URL names the
+ * style, as a mirror of its own for a URL with a query string, and as a copy
+ * where one font file was changed and one license is missing.
  */
 before(async () => {
   scratch = mkdtempSync(join(tmpdir(), 'remixcn-apply-'))
   let out = join(scratch, 'r')
-  buildRegistryFolder({ root, out, remix: '3.4.0' })
+  buildRegistryFolder({ root, out, remix: '3.4.0', readInput: readRegistryManifest })
   registry = await serveRegistry(out, '/remixcn/r/')
   plain = `${registry.url}{name}.json`
   mirror = await serveRegistry(out, `/mirror/${vega.style}/`)

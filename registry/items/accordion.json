@@ -1,0 +1,8 @@
+{
+  "name": "accordion",
+  "type": "registry:ui",
+  "title": "Accordion",
+  "description": "Headings with native buttons that open and close their panels, one at a time or several, with disabled items and a cancelable change event.",
+  "registryDependencies": ["@remixcn/collapsible", "@remixcn/icons", "@remixcn/styles", "@remixcn/theme"],
+  "files": [{ "path": "registry/ui/accordion.tsx", "type": "registry:ui", "target": "@ui/accordion.tsx" }]
+}

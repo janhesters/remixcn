@@ -1,0 +1,17 @@
+{
+  "name": "sidebar-07",
+  "type": "registry:block",
+  "title": "Sidebar 07",
+  "description": "A sidebar that collapses to icons.",
+  "registryDependencies": ["@remixcn/avatar", "@remixcn/breadcrumb", "@remixcn/dropdown-menu", "@remixcn/icons", "@remixcn/separator", "@remixcn/sidebar", "@remixcn/styles", "@remixcn/tooltip"],
+  "files": [
+    { "path": "registry/blocks/sidebar-07/page.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-07/page.tsx" },
+    { "path": "registry/blocks/sidebar-07/app-sidebar.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-07/app-sidebar.tsx" },
+    { "path": "registry/blocks/sidebar-07/icons.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-07/icons.tsx" },
+    { "path": "registry/blocks/sidebar-07/nav-main.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-07/nav-main.tsx" },
+    { "path": "registry/blocks/sidebar-07/nav-projects.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-07/nav-projects.tsx" },
+    { "path": "registry/blocks/sidebar-07/nav-user.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-07/nav-user.tsx" },
+    { "path": "registry/blocks/sidebar-07/team-switcher.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-07/team-switcher.tsx" }
+  ],
+  "categories": ["sidebar", "dashboard"]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "sidebar-13",
+  "type": "registry:block",
+  "title": "Sidebar 13",
+  "description": "A sidebar in a dialog.",
+  "registryDependencies": ["@remixcn/breadcrumb", "@remixcn/button", "@remixcn/dialog", "@remixcn/icons", "@remixcn/sidebar", "@remixcn/styles"],
+  "files": [
+    { "path": "registry/blocks/sidebar-13/page.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-13/page.tsx" },
+    { "path": "registry/blocks/sidebar-13/icons.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-13/icons.tsx" },
+    { "path": "registry/blocks/sidebar-13/settings-dialog.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-13/settings-dialog.tsx" }
+  ],
+  "categories": ["sidebar", "dashboard"]
+}

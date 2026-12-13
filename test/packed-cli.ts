@@ -31,6 +31,15 @@ export function runNode(args: string[], cwd: string): Promise<NodeResult> {
   })
 }
 
+/**
+ * Builds the workspace's registry, which registry/manifest.json and
+ * registry/items/ assemble, into `out` as `bun run build:registry` does, for
+ * the packed executable to install from.
+ */
+export function buildWorkspaceRegistry(out: string, cwd: string): Promise<NodeResult> {
+  return runNode([join(root, 'scripts/build-registry.ts'), root, '--out', out], cwd)
+}
+
 export interface PackedCli {
   /** The packed executable, `dist/bin.js` of the unpacked tarball. */
   bin: string

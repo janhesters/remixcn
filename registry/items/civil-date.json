@@ -1,0 +1,8 @@
+{
+  "name": "civil-date",
+  "type": "registry:lib",
+  "title": "Civil dates",
+  "description": "YYYY-MM-DD days counted in the Gregorian calendar without Date parsing or host time zones: arithmetic, week numbers, week starts, today in a time zone and Intl formatting.",
+  "registryDependencies": ["@remixcn/licenses"],
+  "files": [{ "path": "registry/lib/civil-date.ts", "type": "registry:lib", "target": "@lib/civil-date.ts" }]
+}

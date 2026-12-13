@@ -1,0 +1,8 @@
+{
+  "name": "tooltip",
+  "type": "registry:ui",
+  "title": "Tooltip",
+  "description": "A short description of its trigger on hover and keyboard focus, with an arrow, shared delays and Escape. The trigger is described before any script runs.",
+  "registryDependencies": ["@remixcn/anchor-position", "@remixcn/hover-intent", "@remixcn/layer", "@remixcn/portal", "@remixcn/styles", "@remixcn/theme", "@remixcn/top-layer"],
+  "files": [{ "path": "registry/ui/tooltip.tsx", "type": "registry:ui", "target": "@ui/tooltip.tsx" }]
+}

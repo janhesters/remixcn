@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 
 import { format } from 'prettier'
 import * as assert from 'remix/assert'
@@ -8,6 +9,7 @@ import { describe, it } from 'remix/test'
 
 import * as dialogExamples from '../../../registry/examples/dialog-example.tsx'
 import * as formExamples from '../../../registry/examples/form.tsx'
+import { readRegistryItems } from '../../../scripts/registry-manifest.ts'
 import { arrangeExamples, componentPage } from './component-page.tsx'
 import { pages, searchEntries } from './pages.ts'
 import { shadcnAddCommand, shadcnCommands, shadcnUrlCommand } from './install.ts'
@@ -54,9 +56,7 @@ const advanced = [
 const everywhere = new Set(['cn', 'react', 'icon-placeholder'])
 
 const componentPages = pages.filter((page) => page.reference)
-const registry = JSON.parse(readFileSync(new URL('registry.json', root), 'utf8')) as {
-  items: Array<{ name: string; description?: string }>
-}
+const registry = { items: readRegistryItems(fileURLToPath(root)) }
 const catalog = JSON.parse(readFileSync(new URL('registry/catalog.json', root), 'utf8')) as {
   entries: Array<{ name: string; upstreamImports: string[] }>
   patterns: Array<{ name: string; upstreamImports: string[] }>
@@ -488,7 +488,7 @@ describe('the component pages', () => {
     let items = new Set(registry.items.map((item) => item.name))
     for (let page of componentPages) {
       let { installs } = page.reference!
-      for (let name of installs) assert.ok(items.has(name), `${name} isn't an item of registry.json`)
+      for (let name of installs) assert.ok(items.has(name), `${name} isn't an item of the registry`)
     }
     assert.equal(shadcnAddCommand(['button']), shadcnCommands.namespaced)
     assert.equal(shadcnAddCommand(['button']), 'npx shadcn@latest add @remixcn/button')

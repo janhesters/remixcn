@@ -3,6 +3,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, posix } from 'node:path'
 
+import { CliError } from '../packages/cli/src/errors.ts'
 import { presetFontFaces } from '../packages/cli/src/preset-fonts.ts'
 
 import {
@@ -22,6 +23,7 @@ import {
   findTailwindDirectives,
 } from './contracts.ts'
 import type { Catalog, PackageJson } from './contracts.ts'
+import { manifestHeader, readRegistryItems, rootManifest, usesItemFiles } from './registry-manifest.ts'
 import { readScriptImports } from './typescript.ts'
 
 const root = process.argv[2] ?? '.'
@@ -76,10 +78,16 @@ function checkSource(file: string, imports: Map<string, string[]>, allowRelative
 }
 
 let catalog = JSON.parse(readFileSync(join(root, 'registry/catalog.json'), 'utf8')) as Catalog
-let registryPath = join(root, 'registry.json')
-let shipped = existsSync(registryPath)
-  ? (JSON.parse(readFileSync(registryPath, 'utf8')) as { items: Array<{ name: string }> }).items.map(({ name }) => name)
-  : undefined
+let shipped: string[] | undefined
+let manifestProblems: string[] = []
+if (usesItemFiles(root) || existsSync(join(root, rootManifest))) {
+  try {
+    shipped = readRegistryItems(root).map(({ name }) => name)
+  } catch (error) {
+    if (!(error instanceof CliError)) throw error
+    manifestProblems = error.details
+  }
+}
 let registryFiles = ['registry/ui', 'registry/lib', 'registry/examples', 'registry/blocks'].flatMap(listSource)
 let docsFiles = listSource('apps/docs').filter((file) => file.includes('/public/'))
 let imports = readScriptImports(
@@ -110,11 +118,12 @@ let problems = [
   ...checkCatalog(catalog).map((problem) => `registry/catalog.json: ${problem}`),
   ...checkCatalogBlocks(catalog).map((problem) => `registry/catalog.json: ${problem}`),
   ...checkCatalogCharts(catalog).map((problem) => `registry/catalog.json: ${problem}`),
+  ...manifestProblems,
   ...(shipped
     ? checkInventory(catalog, shipped)
-    : catalog.handover
+    : catalog.handover && manifestProblems.length === 0
       ? [
-          "handover names owners for entries registry.json lacks, but registry.json is missing, so they can't be checked",
+          `handover names owners for entries the registry lacks, but neither ${manifestHeader} nor ${rootManifest} exists, so they can't be checked`,
         ]
       : []
   ).map((problem) => `registry/catalog.json: ${problem}`),

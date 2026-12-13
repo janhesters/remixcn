@@ -1,0 +1,8 @@
+{
+  "name": "field",
+  "type": "registry:ui",
+  "title": "Field",
+  "description": "Native fieldsets, legends, labels, descriptions, separators and error alerts that lay out a form control in three orientations.",
+  "registryDependencies": ["@remixcn/icons", "@remixcn/label", "@remixcn/separator", "@remixcn/styles", "@remixcn/theme"],
+  "files": [{ "path": "registry/ui/field.tsx", "type": "registry:ui", "target": "@ui/field.tsx" }]
+}

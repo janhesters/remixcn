@@ -1,0 +1,11 @@
+{
+  "name": "icons-remixicon",
+  "type": "registry:lib",
+  "title": "Icons (Remix Icon)",
+  "description": "RemixCN's icons and Icon wrapper drawn from Remix Icon, with its license texts, for a preset that names it. It installs where icons.tsx goes.",
+  "registryDependencies": ["@remixcn/licenses"],
+  "files": [
+    { "path": "registry/lib/icons-remixicon.tsx", "type": "registry:lib", "target": "@lib/icons.tsx" },
+    { "path": "registry/presets/icons/remixicon/License", "type": "registry:file", "target": "@lib/remixcn/presets/icons/remixicon/License" }
+  ]
+}

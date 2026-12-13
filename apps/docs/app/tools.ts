@@ -3,8 +3,10 @@
 // registry item. test/shadcn.test.e2e.ts serves a registry build to shadcn's
 // MCP server and makes these calls, and test/pages-registry.test.ts makes them
 // against what the Pages workflow uploads.
-import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 
+import type { RegistryItem } from '../../../packages/cli/src/registry.ts'
+import { readRegistryItems } from '../../../scripts/registry-manifest.ts'
 import { itemAddress, namespace, shadcnAddCommand, shadcnRun } from './install.ts'
 
 /** How a client starts shadcn's MCP server: `npx shadcn@latest mcp`. */
@@ -100,12 +102,12 @@ export function toolCall(call: { name: string; arguments: object }): string {
   return JSON.stringify(call, null, 2)
 }
 
-/** An item as registry.json lists it, and as the build serves it at r/<name>.json. */
+let registryItems: RegistryItem[] | undefined
+
+/** An item as a registry.json lists it, and as the build serves it at r/<name>.json. */
 export function exampleItem(name = 'kbd') {
-  let registry = JSON.parse(readFileSync(new URL('../../../registry.json', import.meta.url), 'utf8')) as {
-    items: Array<{ name: string }>
-  }
-  let item = registry.items.find((candidate) => candidate.name === name)
-  if (!item) throw new Error(`registry.json has no item named ${name}`)
+  registryItems ??= readRegistryItems(fileURLToPath(new URL('../../../', import.meta.url)))
+  let item = registryItems.find((candidate) => candidate.name === name)
+  if (!item) throw new Error(`the registry has no item named ${name}`)
   return JSON.stringify(item, null, 2)
 }

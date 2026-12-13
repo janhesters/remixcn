@@ -1,0 +1,8 @@
+{
+  "name": "navigation-menu",
+  "type": "registry:ui",
+  "title": "Navigation Menu",
+  "description": "A site's main links in a nav landmark: buttons show panels of links on hover, a click or Enter, the arrow keys move between them, and the current page is marked. Every link works without JavaScript.",
+  "registryDependencies": ["@remixcn/anchor-position", "@remixcn/composite", "@remixcn/focus-scope", "@remixcn/hover-intent", "@remixcn/icons", "@remixcn/layer", "@remixcn/portal", "@remixcn/styles", "@remixcn/theme", "@remixcn/top-layer"],
+  "files": [{ "path": "registry/ui/navigation-menu.tsx", "type": "registry:ui", "target": "@ui/navigation-menu.tsx" }]
+}

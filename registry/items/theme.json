@@ -1,0 +1,8 @@
+{
+  "name": "theme",
+  "type": "registry:style",
+  "title": "Theme",
+  "description": "The cascade layer order, shadcn's Neutral colors as light and dark tokens, the type, space, radius, shadow and motion tokens, and a small reset.",
+  "registryDependencies": ["@remixcn/licenses"],
+  "files": [{ "path": "registry/lib/theme.css", "type": "registry:file", "target": "@lib/theme.css" }]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "chain-of-thought",
+  "type": "registry:component",
+  "title": "Chain of Thought",
+  "description": "A summary row on Trace, such as Researched in 3 steps, that opens into the steps an agent took: lines, links and rows with search results, logs and images. It opens while the steps run and keeps the reader's choice.",
+  "registryDependencies": ["@remixcn/badge", "@remixcn/button", "@remixcn/code-block", "@remixcn/collapsible", "@remixcn/icons", "@remixcn/spinner", "@remixcn/styles", "@remixcn/trace"],
+  "files": [{ "path": "registry/examples/chain-of-thought.tsx", "type": "registry:component", "target": "@components/chain-of-thought.tsx" }]
+}

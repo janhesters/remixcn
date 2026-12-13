@@ -1,0 +1,13 @@
+{
+  "name": "sidebar-03",
+  "type": "registry:block",
+  "title": "Sidebar 03",
+  "description": "A sidebar with submenus.",
+  "registryDependencies": ["@remixcn/breadcrumb", "@remixcn/icons", "@remixcn/separator", "@remixcn/sidebar"],
+  "files": [
+    { "path": "registry/blocks/sidebar-03/page.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-03/page.tsx" },
+    { "path": "registry/blocks/sidebar-03/app-sidebar.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-03/app-sidebar.tsx" },
+    { "path": "registry/blocks/sidebar-03/icons.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-03/icons.tsx" }
+  ],
+  "categories": ["sidebar", "dashboard"]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "separator",
+  "type": "registry:ui",
+  "title": "Separator",
+  "description": "A horizontal or vertical line, meaningful or decorative.",
+  "registryDependencies": ["@remixcn/theme"],
+  "files": [{ "path": "registry/ui/separator.tsx", "type": "registry:ui", "target": "@ui/separator.tsx" }]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "spinner",
+  "type": "registry:ui",
+  "title": "Spinner",
+  "description": "A turning ring with a status name, or decorative next to text that says what is pending.",
+  "registryDependencies": ["@remixcn/theme"],
+  "files": [{ "path": "registry/ui/spinner.tsx", "type": "registry:ui", "target": "@ui/spinner.tsx" }]
+}

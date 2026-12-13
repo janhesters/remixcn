@@ -1,0 +1,8 @@
+{
+  "name": "label",
+  "type": "registry:ui",
+  "title": "Label",
+  "description": "A native label that names its control and dims with a disabled one.",
+  "registryDependencies": ["@remixcn/theme"],
+  "files": [{ "path": "registry/ui/label.tsx", "type": "registry:ui", "target": "@ui/label.tsx" }]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "marker",
+  "type": "registry:ui",
+  "title": "Marker",
+  "description": "A status line, note or labelled divider in a conversation, with a decorative icon and markerVariants() for links and buttons.",
+  "registryDependencies": ["@remixcn/styles", "@remixcn/theme"],
+  "files": [{ "path": "registry/ui/marker.tsx", "type": "registry:ui", "target": "@ui/marker.tsx" }]
+}
