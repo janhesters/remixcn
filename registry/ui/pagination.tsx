@@ -2,61 +2,26 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { css } from 'remix/component'
-import type { Handle, Props } from 'remix/component'
+import { attrs, createMixin, css } from 'remix/component'
+import type { ElementProps, MixInput } from 'remix/component'
 
-import { ChevronLeftIcon, ChevronRightIcon, EllipsisIcon } from '#remixcn/lib/icons.tsx'
-import { mirrorInRtl, visuallyHidden } from '#remixcn/lib/styles.ts'
+import { indicator, mergeStyles } from '#remixcn/lib/styles.ts'
+import type { ChevronDirection, Styles } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
-import type { ButtonSize } from '#remixcn/ui/button.tsx'
 
-// Pagination is native navigation: links with the caller's URLs. It needs no
-// JavaScript, fetches nothing and owns no routing.
-
-export type PaginationLinkProps = Omit<Props<'a'>, 'href' | 'role'> & {
-  /** Where the link goes, exactly as you write it, query and hash included. */
-  href?: string
-  role?: 'link'
-  /** Marks the link to the current page with aria-current="page" and the outline look. */
-  isActive?: boolean
-  /** A Button size. Page numbers are square icon buttons by default. */
-  size?: ButtonSize
-  /**
-   * Turns the link off, such as Previous on the first page. It renders no
-   * href, so there is nothing to follow, and role="link" with
-   * aria-disabled="true", so assistive technology still finds it.
-   */
-  disabled?: boolean
-}
-
-export type PaginationPreviousProps = Omit<PaginationLinkProps, 'children'> & {
-  /** The visible text. Without it, the link shows "Previous" and is named "Go to previous page". */
-  text?: string
-}
-
-export type PaginationNextProps = Omit<PaginationLinkProps, 'children'> & {
-  /** The visible text. Without it, the link shows "Next" and is named "Go to next page". */
-  text?: string
-}
+// Native links with your URLs: no JavaScript, no routing. Each link sets its
+// data-slot before button(), since the first default wins.
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 
-const paginationStyles = css({
+const navRule = css({
   display: 'flex',
   justifyContent: 'center',
   width: '100%',
   marginInline: 'auto',
 })
 
-/** A nav landmark named "Pagination". Give it your own aria-label when a page has several. */
-export function Pagination(handle: Handle<Props<'nav'>>) {
-  return () => {
-    let { mix, ...props } = handle.props
-    return <nav data-slot="pagination" aria-label="Pagination" {...props} mix={[paginationStyles, mix]} />
-  }
-}
-
-const contentStyles = css({
+const contentRule = css({
   display: 'flex',
   flexWrap: 'wrap',
   alignItems: 'center',
@@ -67,116 +32,103 @@ const contentStyles = css({
   listStyle: 'none',
 })
 
-/** The list of pages. */
-export function PaginationContent(handle: Handle<Props<'ul'>>) {
-  return () => {
-    let { mix, ...props } = handle.props
-    return <ul data-slot="pagination-content" {...props} mix={[contentStyles, mix]} />
-  }
+// The arrow is the link's ::after, where shadcn's icon sits, and mirrors in
+// right-to-left text. Below 640px the text shrinks to nothing but still names
+// the link.
+const arrowSide = `calc(${space(3)} + 1rem)`
+const narrowSide = `calc(${space(1.5)} + 1rem)`
+function arrowRule(points: Exclude<ChevronDirection, 'down'>) {
+  let side = points === 'inline-start' ? 'paddingInlineStart' : 'paddingInlineEnd'
+  let place = points === 'inline-start' ? { inlineStart: space(1.5) } : { inlineEnd: space(1.5) }
+  let wide: Styles = { [side]: arrowSide }
+  let narrow: Styles = { [side]: narrowSide, fontSize: 0 }
+  return css(mergeStyles(indicator('chevron', { points, place }), wide, { '@media (max-width: 39.99rem)': narrow }))
 }
+const previousRule = arrowRule('inline-start')
+const nextRule = arrowRule('inline-end')
 
-/** One entry in the list. */
-export function PaginationItem(handle: Handle<Props<'li'>>) {
-  return () => <li data-slot="pagination-item" {...handle.props} />
-}
-
-/**
- * A native link that looks like a ghost button, or an outline button for the
- * current page. Your href, query and hash stay as you wrote them.
- */
-export function PaginationLink(handle: Handle<PaginationLinkProps>) {
-  return () => {
-    let { isActive = false, size = 'icon', disabled = false, href, mix, ...props } = handle.props
-
-    return (
-      <a
-        data-slot="pagination-link"
-        {...props}
-        href={disabled ? undefined : href}
-        role={disabled ? 'link' : props.role}
-        aria-disabled={disabled ? 'true' : props['aria-disabled']}
-        aria-current={isActive ? 'page' : props['aria-current']}
-        data-active={isActive ? '' : undefined}
-        mix={[button({ variant: isActive ? 'outline' : 'ghost', size }), mix]}
-      />
-    )
-  }
-}
-
-// The arrow points the way the pages go, so it mirrors in right-to-left text.
-// The side with the arrow is tighter, as Nova's pl-1.5 and pr-1.5 make it.
-const previousStyles = css({ '& svg': mirrorInRtl, paddingInlineStart: space(1.5) })
-const nextStyles = css({ '& svg': mirrorInRtl, paddingInlineEnd: space(1.5) })
-
-// shadcn hides the text below 640px. Visually hidden text keeps naming the link there.
-const textStyles = css({ '@media (max-width: 39.99rem)': visuallyHidden })
-
-/** The link to the previous page, with a back arrow. */
-export function PaginationPrevious(handle: Handle<PaginationPreviousProps>) {
-  return () => {
-    let { text, mix, ...props } = handle.props
-
-    return (
-      <PaginationLink
-        aria-label={text === undefined ? 'Go to previous page' : undefined}
-        size="default"
-        {...props}
-        mix={[previousStyles, mix]}
-      >
-        <ChevronLeftIcon data-icon="inline-start" />
-        <span data-slot="pagination-previous-text" mix={textStyles}>
-          {text ?? 'Previous'}
-        </span>
-      </PaginationLink>
-    )
-  }
-}
-
-/** The link to the next page, with an onward arrow. */
-export function PaginationNext(handle: Handle<PaginationNextProps>) {
-  return () => {
-    let { text, mix, ...props } = handle.props
-
-    return (
-      <PaginationLink
-        aria-label={text === undefined ? 'Go to next page' : undefined}
-        size="default"
-        {...props}
-        mix={[nextStyles, mix]}
-      >
-        <span data-slot="pagination-next-text" mix={textStyles}>
-          {text ?? 'Next'}
-        </span>
-        <ChevronRightIcon data-icon="inline-end" />
-      </PaginationLink>
-    )
-  }
-}
-
-const ellipsisStyles = css({
+const ellipsisRule = css({
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
   width: space(8),
   height: space(8),
+  fontSize: 0,
   '& svg': { width: '1rem', height: '1rem' },
 })
 
-const hiddenText = css(visuallyHidden)
+// Button's outline look, for the link aria-current marks.
+const currentRule = css({
+  '&[aria-current]:not([aria-current="false"])': {
+    borderColor: 'light-dark(var(--border), var(--input))',
+    backgroundColor: 'light-dark(var(--background), color-mix(in oklab, var(--input) 30%, transparent))',
+    '&:hover': {
+      backgroundColor: 'light-dark(var(--muted), color-mix(in oklab, var(--input) 50%, transparent))',
+      color: 'var(--foreground)',
+    },
+  },
+})
+
+/** Whether the caller marked the link as the current one with aria-current. */
+function isCurrent(props: ElementProps): boolean {
+  let current = props['aria-current']
+  return current !== undefined && current !== null && current !== false && current !== 'false'
+}
+
+// Button's data-variant, and shadcn's data-active on the current link.
+const currentState = createMixin<HTMLElement>((handle) => (props) => {
+  let current = isCurrent(props)
+  return <handle.element data-variant={current ? 'outline' : 'ghost'} data-active={current ? '' : undefined} />
+})
+
+/** Centers the `<nav>` around the pages. Name it yourself, such as aria-label="Pagination". */
+function nav(): MixInput<HTMLElement> {
+  return [navRule, attrs({ 'data-slot': 'pagination' })]
+}
+
+/** Lays out the `<ul>` of pages in a row. Put each link in an `<li>`. */
+function content(): MixInput<HTMLElement> {
+  return [contentRule, attrs({ 'data-slot': 'pagination-content' })]
+}
 
 /**
- * Stands for pages left out of the list. Screen readers hear "More pages";
- * shadcn hides the whole part from them, text included.
+ * Gives a page's link the look of a square ghost button, or an outline button
+ * while it has aria-current="page". Turn a link off by leaving out its href
+ * and writing role="link" with aria-disabled="true".
  */
-export function PaginationEllipsis(handle: Handle<Props<'span'>>) {
-  return () => {
-    let { mix, ...props } = handle.props
-
-    return (
-      <span data-slot="pagination-ellipsis" {...props} mix={[ellipsisStyles, mix]}>
-        <EllipsisIcon />
-        <span mix={hiddenText}>More pages</span>
-      </span>
-    )
-  }
+function link(): MixInput<HTMLElement> {
+  return [
+    attrs({ 'data-slot': 'pagination-link' }),
+    button({ variant: 'ghost', size: 'icon' }),
+    currentRule,
+    currentState(),
+  ]
 }
+
+/** Gives the previous page's link a ghost button's look with a back arrow before your text. */
+function previous(): MixInput<HTMLElement> {
+  return [attrs({ 'data-slot': 'pagination-link' }), button({ variant: 'ghost' }), previousRule]
+}
+
+/** Gives the next page's link a ghost button's look with an onward arrow after your text. */
+function next(): MixInput<HTMLElement> {
+  return [attrs({ 'data-slot': 'pagination-link' }), button({ variant: 'ghost' }), nextRule]
+}
+
+/** Boxes the icon you render for pages left out. Its text, such as "More pages", is read but not shown. */
+function ellipsis(): MixInput<HTMLElement> {
+  return [ellipsisRule, attrs({ 'data-slot': 'pagination-ellipsis' })]
+}
+
+/**
+ * Page links on elements you render. They are native links, so the server
+ * picks the page from the URL, such as `?page=2`, also without JavaScript. A
+ * `css()` you mix in after a role wins.
+ */
+export const pagination = Object.assign(nav, {
+  content,
+  link,
+  previous,
+  next,
+  ellipsis,
+})

@@ -631,8 +631,8 @@ describe('Table and Data Table examples', () => {
 
     assert.ok(select!.x + select!.width > region!.x + region!.width - 60, 'the checkboxes sit at the right')
     assert.ok(amount!.x < region!.x + 200, 'the amounts sit at the left')
-    let arrow = table.locator('[data-page-link="next"] svg')
-    assert.equal(await arrow.evaluate((svg) => getComputedStyle(svg).transform !== 'none'), true)
+    let next = table.locator('[data-page-link="next"]')
+    assert.equal(await next.evaluate((link) => getComputedStyle(link, '::after').rotate), '90deg', 'Next points left')
   })
 
   it('draw row borders and the frame in forced colors', async (t) => {

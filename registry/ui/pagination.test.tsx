@@ -4,55 +4,53 @@ import { describe, it } from 'remix/test'
 
 import { attributes, slots, slotTag, tags } from '../../test/html.ts'
 
-import {
-  Pagination,
-  PaginationContent,
-  PaginationEllipsis,
-  PaginationItem,
-  PaginationLink,
-  PaginationNext,
-  PaginationPrevious,
-} from './pagination.tsx'
+import { pagination } from './pagination.tsx'
 
 const href = (page: number) => `/invoices?status=open&page=${page}#results`
 
-describe('Pagination', () => {
-  it('renders a named nav with a list of links', async () => {
+describe('pagination() on the server', () => {
+  it("renders the caller's named nav with a list of links", async () => {
     let html = await renderToString(
-      <Pagination>
-        <PaginationContent>
-          <PaginationItem>
-            <PaginationLink href={href(1)}>1</PaginationLink>
-          </PaginationItem>
-        </PaginationContent>
-      </Pagination>,
+      <nav aria-label="Pagination" mix={pagination()}>
+        <ul mix={pagination.content()}>
+          <li>
+            <a href={href(1)} mix={pagination.link()}>
+              1
+            </a>
+          </li>
+        </ul>
+      </nav>,
     )
 
     assert.equal(slotTag(html, 'pagination'), 'nav')
     assert.equal(attributes(html, 'slot:pagination').get('aria-label'), 'Pagination')
     assert.equal(slotTag(html, 'pagination-content'), 'ul')
-    assert.equal(slotTag(html, 'pagination-item'), 'li')
     assert.equal(slotTag(html, 'pagination-link'), 'a')
   })
 
-  it("keeps the caller's URLs exactly, and marks the current page", async () => {
+  it("keeps the caller's URLs and Remix's link attributes exactly, and looks current where the caller says so", async () => {
     let html = await renderToString(
-      <PaginationContent>
-        <PaginationItem>
-          <PaginationLink href={href(1)}>1</PaginationLink>
-        </PaginationItem>
-        <PaginationItem>
-          <PaginationLink href={href(2)} isActive>
+      <ul mix={pagination.content()}>
+        <li>
+          <a href={href(1)} data-rmx-prefetch="intent" data-rmx-target="results" mix={pagination.link()}>
+            1
+          </a>
+        </li>
+        <li>
+          <a href={href(2)} aria-current="page" mix={pagination.link()}>
             2
-          </PaginationLink>
-        </PaginationItem>
-      </PaginationContent>,
+          </a>
+        </li>
+      </ul>,
     )
     let [first, current] = slots(html, 'pagination-link')
 
     // The server escapes & in attributes. The browser reads the same URL back.
     assert.equal(first.get('href'), '/invoices?status=open&amp;page=1#results')
+    assert.equal(first.get('data-rmx-prefetch'), 'intent')
+    assert.equal(first.get('data-rmx-target'), 'results')
     assert.ok(!first.has('aria-current'))
+    assert.ok(!first.has('data-active'))
     assert.equal(first.get('data-variant'), 'ghost')
     assert.equal(current.get('aria-current'), 'page')
     assert.ok(current.has('data-active'))
@@ -60,45 +58,33 @@ describe('Pagination', () => {
     assert.equal(current.get('data-size'), 'icon')
   })
 
-  it('names the previous and next links, with the visible text in the name', async () => {
-    let html = await renderToString(
-      <PaginationContent>
-        <PaginationItem>
-          <PaginationPrevious href={href(1)} />
-        </PaginationItem>
-        <PaginationItem>
-          <PaginationNext href={href(3)} />
-        </PaginationItem>
-      </PaginationContent>,
-    )
-    let [previous, next] = slots(html, 'pagination-link')
-
-    assert.equal(previous.get('aria-label'), 'Go to previous page')
-    assert.equal(next.get('aria-label'), 'Go to next page')
-    assert.equal(previous.get('data-size'), 'default')
-    assert.ok(html.includes('>Previous<') && html.includes('>Next<'))
-    assert.equal(
-      tags(html).filter((tag) => tag.name === 'svg' && tag.attributes.get('aria-hidden') === 'true').length,
-      2,
-    )
-  })
-
-  it('names the links by their own text when the caller changes it', async () => {
+  it('keeps the names and text of the previous and next links, and draws their arrows without a child', async () => {
     let html = await renderToString(
       <div>
-        <PaginationPrevious href={href(1)} text="Zurück" />
-        <PaginationNext href={href(3)} text="Weiter" aria-label="Nächste Seite" />
+        <a href={href(1)} aria-label="Go to previous page" mix={pagination.previous()}>
+          Previous
+        </a>
+        <a href={href(3)} mix={pagination.next()}>
+          Weiter
+        </a>
       </div>,
     )
     let [previous, next] = slots(html, 'pagination-link')
 
-    assert.ok(!previous.has('aria-label'))
-    assert.ok(html.includes('>Zurück<'))
-    assert.equal(next.get('aria-label'), 'Nächste Seite')
+    assert.equal(previous.get('aria-label'), 'Go to previous page')
+    assert.ok(!next.has('aria-label'))
+    assert.equal(previous.get('data-size'), 'default')
+    assert.equal(next.get('data-variant'), 'ghost')
+    assert.ok(html.includes('>Previous<') && html.includes('>Weiter<'))
+    assert.equal(tags(html, 'svg').length, 0)
   })
 
-  it('disables a boundary link: no href, so nothing to follow, and announced as disabled', async () => {
-    let html = await renderToString(<PaginationPrevious href={href(0)} disabled />)
+  it('leaves a boundary link turned off as the caller writes it: no href, role="link" and aria-disabled', async () => {
+    let html = await renderToString(
+      <a role="link" aria-disabled="true" aria-label="Go to previous page" mix={pagination.previous()}>
+        Previous
+      </a>,
+    )
     let previous = attributes(html, 'slot:pagination-link')
 
     assert.ok(!previous.has('href'))
@@ -106,40 +92,32 @@ describe('Pagination', () => {
     assert.equal(previous.get('aria-disabled'), 'true')
   })
 
-  it('tells assistive technology that pages are left out', async () => {
-    let html = await renderToString(<PaginationEllipsis />)
+  it('keeps the text that tells assistive technology that pages are left out', async () => {
+    let html = await renderToString(<span mix={pagination.ellipsis()}>More pages</span>)
     let ellipsis = attributes(html, 'slot:pagination-ellipsis')
 
     assert.ok(!ellipsis.has('aria-hidden'))
-    assert.ok(html.includes('More pages'))
-    assert.equal(
-      tags(html)
-        .find((tag) => tag.name === 'svg')
-        ?.attributes.get('aria-hidden'),
-      'true',
-    )
+    assert.ok(html.includes('>More pages<'))
   })
 
-  it("passes the caller's label and attributes to each part", async () => {
+  it("keeps the caller's own slot and attributes on each part", async () => {
     let html = await renderToString(
-      <Pagination aria-label="Invoice pages" class="pages">
-        <PaginationContent class="list">
-          <PaginationItem class="item">
-            <PaginationLink href={href(1)} class="link" rel="prev" size="sm">
+      <nav aria-label="Invoice pages" class="pages" data-slot="invoice-pages" mix={pagination()}>
+        <ul class="list" mix={pagination.content()}>
+          <li class="item">
+            <a href={href(1)} class="link" rel="prev" mix={pagination.link()}>
               1
-            </PaginationLink>
-          </PaginationItem>
-        </PaginationContent>
-      </Pagination>,
+            </a>
+          </li>
+        </ul>
+      </nav>,
     )
     let link = attributes(html, 'slot:pagination-link')
 
-    assert.equal(attributes(html, 'slot:pagination').get('aria-label'), 'Invoice pages')
-    assert.ok(attributes(html, 'slot:pagination').get('class')?.split(' ').includes('pages'))
+    assert.equal(attributes(html, 'nav').get('data-slot'), 'invoice-pages')
+    assert.ok(attributes(html, 'nav').get('class')?.split(' ').includes('pages'))
     assert.ok(attributes(html, 'slot:pagination-content').get('class')?.split(' ').includes('list'))
-    assert.ok(attributes(html, 'slot:pagination-item').get('class')?.split(' ').includes('item'))
     assert.ok(link.get('class')?.split(' ').includes('link'))
     assert.equal(link.get('rel'), 'prev')
-    assert.equal(link.get('data-size'), 'sm')
   })
 })

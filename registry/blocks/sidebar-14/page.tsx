@@ -8,14 +8,7 @@ import { clientEntry, css } from 'remix/component'
 import { Icon } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '#remixcn/ui/breadcrumb.tsx'
+import { breadcrumb } from '#remixcn/ui/breadcrumb.tsx'
 import { SidebarInset, SidebarProvider, SidebarTrigger } from '#remixcn/ui/sidebar.tsx'
 
 import { AppSidebar } from '#remixcn/components/blocks/sidebar-14/app-sidebar.tsx'
@@ -77,17 +70,21 @@ export const Page = clientEntry(import.meta.url, function Page() {
     <SidebarProvider>
       <SidebarInset>
         <header mix={styles.header}>
-          <Breadcrumb>
-            <BreadcrumbList>
-              <BreadcrumbItem mix={styles.wideOnly}>
-                <BreadcrumbLink href="#">Build Your Application</BreadcrumbLink>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator mix={styles.wideSeparator} />
-              <BreadcrumbItem>
-                <BreadcrumbPage>Data Fetching</BreadcrumbPage>
-              </BreadcrumbItem>
-            </BreadcrumbList>
-          </Breadcrumb>
+          <nav aria-label="breadcrumb">
+            <ol mix={breadcrumb()}>
+              <li mix={styles.wideOnly}>
+                <a href="#" mix={breadcrumb.link()}>
+                  Build Your Application
+                </a>
+              </li>
+              <li mix={[breadcrumb.separator(), styles.wideSeparator]} />
+              <li>
+                <span aria-current="page" mix={breadcrumb.page()}>
+                  Data Fetching
+                </span>
+              </li>
+            </ol>
+          </nav>
           <SidebarTrigger mix={styles.trigger}>
             <PanelLeftIcon />
             <span mix={styles.hidden}>Toggle Sidebar</span>

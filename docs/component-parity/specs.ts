@@ -544,10 +544,10 @@ export const specs: ComponentSpec[] = [
     name: 'breadcrumb',
     shadcnPath: '/docs/components/base/breadcrumb',
     remixcnPath: '/docs/components/breadcrumb/',
-    root: '[data-slot="breadcrumb"]',
+    root: 'nav:has(> [data-slot="breadcrumb-list"])',
     parts: {
       list: '[data-slot="breadcrumb-list"]',
-      item: '[data-slot="breadcrumb-item"]',
+      item: '[data-slot="breadcrumb-list"] > li:not([data-slot="breadcrumb-separator"])',
       link: '[data-slot="breadcrumb-link"]',
       separator: '[data-slot="breadcrumb-separator"]',
       separatorIcon: '[data-slot="breadcrumb-separator"] svg',
@@ -1360,11 +1360,11 @@ specs.push(
     parts: {
       root: ':scope',
       content: '[data-slot="pagination-content"]',
-      previous: '[data-slot="pagination-link"]:has([data-icon="inline-start"])',
-      link: '[data-slot="pagination-link"]:not([aria-current]):not(:has(svg))',
+      previous: '[data-slot="pagination-content"] > li:first-child > [data-slot="pagination-link"]',
+      link: '[data-slot="pagination-content"] > li:not(:first-child, :last-child) > [data-slot="pagination-link"]:not([aria-current])',
       current: '[data-slot="pagination-link"][aria-current="page"]',
       ellipsis: '[data-slot="pagination-ellipsis"]',
-      next: '[data-slot="pagination-link"]:has([data-icon="inline-end"])',
+      next: '[data-slot="pagination-content"] > li:last-child > [data-slot="pagination-link"]',
       icon: '[data-slot="pagination-link"] svg',
     },
     examples: [

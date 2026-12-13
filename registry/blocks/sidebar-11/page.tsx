@@ -4,14 +4,7 @@
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { clientEntry, css } from 'remix/component'
 
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '#remixcn/ui/breadcrumb.tsx'
+import { breadcrumb } from '#remixcn/ui/breadcrumb.tsx'
 import { Separator } from '#remixcn/ui/separator.tsx'
 import { SidebarInset, SidebarProvider, SidebarTrigger } from '#remixcn/ui/sidebar.tsx'
 
@@ -67,21 +60,27 @@ export const Page = clientEntry(import.meta.url, function Page() {
         <header mix={styles.header}>
           <SidebarTrigger mix={styles.trigger} />
           <Separator orientation="vertical" mix={styles.separator} />
-          <Breadcrumb>
-            <BreadcrumbList>
-              <BreadcrumbItem mix={styles.wideOnly}>
-                <BreadcrumbLink href="#">components</BreadcrumbLink>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator mix={styles.wideSeparator} />
-              <BreadcrumbItem mix={styles.wideOnly}>
-                <BreadcrumbLink href="#">ui</BreadcrumbLink>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator mix={styles.wideSeparator} />
-              <BreadcrumbItem>
-                <BreadcrumbPage>button.tsx</BreadcrumbPage>
-              </BreadcrumbItem>
-            </BreadcrumbList>
-          </Breadcrumb>
+          <nav aria-label="breadcrumb">
+            <ol mix={breadcrumb()}>
+              <li mix={styles.wideOnly}>
+                <a href="#" mix={breadcrumb.link()}>
+                  components
+                </a>
+              </li>
+              <li mix={[breadcrumb.separator(), styles.wideSeparator]} />
+              <li mix={styles.wideOnly}>
+                <a href="#" mix={breadcrumb.link()}>
+                  ui
+                </a>
+              </li>
+              <li mix={[breadcrumb.separator(), styles.wideSeparator]} />
+              <li>
+                <span aria-current="page" mix={breadcrumb.page()}>
+                  button.tsx
+                </span>
+              </li>
+            </ol>
+          </nav>
         </header>
         <div mix={styles.body}>
           <div mix={styles.tiles}>

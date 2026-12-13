@@ -4,14 +4,7 @@
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { clientEntry, css } from 'remix/component'
 
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '#remixcn/ui/breadcrumb.tsx'
+import { breadcrumb } from '#remixcn/ui/breadcrumb.tsx'
 import { Separator } from '#remixcn/ui/separator.tsx'
 import { SidebarInset, SidebarProvider, SidebarTrigger } from '#remixcn/ui/sidebar.tsx'
 
@@ -67,17 +60,21 @@ export const Page = clientEntry(import.meta.url, function Page() {
         <header mix={styles.header}>
           <SidebarTrigger mix={styles.trigger} />
           <Separator orientation="vertical" mix={styles.separator} />
-          <Breadcrumb>
-            <BreadcrumbList>
-              <BreadcrumbItem mix={styles.wideOnly}>
-                <BreadcrumbLink href="#">Build Your Application</BreadcrumbLink>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator mix={styles.wideSeparator} />
-              <BreadcrumbItem>
-                <BreadcrumbPage>Data Fetching</BreadcrumbPage>
-              </BreadcrumbItem>
-            </BreadcrumbList>
-          </Breadcrumb>
+          <nav aria-label="breadcrumb">
+            <ol mix={breadcrumb()}>
+              <li mix={styles.wideOnly}>
+                <a href="#" mix={breadcrumb.link()}>
+                  Build Your Application
+                </a>
+              </li>
+              <li mix={[breadcrumb.separator(), styles.wideSeparator]} />
+              <li>
+                <span aria-current="page" mix={breadcrumb.page()}>
+                  Data Fetching
+                </span>
+              </li>
+            </ol>
+          </nav>
         </header>
         <div mix={styles.body}>
           <div mix={styles.tiles}>

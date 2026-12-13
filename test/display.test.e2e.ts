@@ -32,6 +32,13 @@ function example(page: Page, id: string) {
   return page.locator(`[data-example="${id}"]`).first()
 }
 
+/** How far a breadcrumb separator's drawn chevron turns: -90deg points right and 90deg left. */
+function chevronTurns(page: Page, selector: string) {
+  return page
+    .locator(`${selector} [data-slot="breadcrumb-separator"]`)
+    .evaluateAll((separators) => separators.map((separator) => getComputedStyle(separator, '::after').rotate))
+}
+
 function computed(page: Page, selector: string, property: string) {
   return page
     .locator(selector)
@@ -232,15 +239,15 @@ describe('Display and feedback examples', () => {
     )
 
     let toggle = example(page, 'direction-switch')
-    let chevron = '[data-example="direction-switch"] [data-slot="breadcrumb-separator"] > span'
-    assert.equal(await computed(page, chevron, 'transform'), 'none')
+    let switched = '[data-example="direction-switch"]'
+    assert.deepEqual(await chevronTurns(page, switched), ['-90deg', '-90deg'])
     let title = toggle.locator('[data-slot="card-title"]')
     assert.equal(await title.innerText(), 'Invoice INV-0042')
 
     await toggle.getByRole('button', { name: 'Right to left' }).click()
 
     await toggle.locator('[dir="rtl"][lang="ar"]').waitFor()
-    assert.equal(await computed(page, chevron, 'transform'), 'matrix(-1, 0, 0, 1, 0, 0)')
+    assert.deepEqual(await chevronTurns(page, switched), ['90deg', '90deg'])
     assert.equal(await title.innerText(), 'الفاتورة INV-0042')
     assert.equal(await toggle.getByRole('button', { name: 'Right to left' }).getAttribute('aria-pressed'), 'true')
     await toggle.getByRole('status').filter({ hasText: 'directionOf() reads rtl' }).waitFor()
@@ -259,11 +266,12 @@ describe('Display and feedback examples', () => {
         titles.map((title) => `${getComputedStyle(title).direction} ${title.closest('[lang]')?.getAttribute('lang')}`),
       )
     assert.deepEqual(read, ['rtl ar', 'ltr en'])
-    let chevrons = await nested
-      .locator('[data-slot="breadcrumb-separator"] > span')
-      .evaluateAll((spans) => spans.map((span) => getComputedStyle(span).transform))
-    let mirrored = 'matrix(-1, 0, 0, 1, 0, 0)'
-    assert.deepEqual(chevrons, [mirrored, mirrored, 'none', 'none'])
+    assert.deepEqual(await chevronTurns(static_, '[data-example="direction-nested"]'), [
+      '90deg',
+      '90deg',
+      '-90deg',
+      '-90deg',
+    ])
     let toggle = example(static_, 'direction-switch')
     assert.equal(await toggle.locator('[dir]').getAttribute('dir'), 'ltr')
     assert.equal(await toggle.locator('[data-slot="card-title"]').innerText(), 'Invoice INV-0042')
@@ -523,10 +531,7 @@ describe('Display and feedback styles', () => {
     let { page } = await open(t)
     let rtl = (id: string) => `[data-example="${id}"]`
 
-    assert.equal(
-      await computed(page, `${rtl('rtl-breadcrumb')} [data-slot="breadcrumb-separator"] > span`, 'transform'),
-      'matrix(-1, 0, 0, 1, 0, 0)',
-    )
+    assert.equal((await chevronTurns(page, rtl('rtl-breadcrumb')))[0], '90deg')
     let alert = (await page
       .locator(`${rtl('rtl-alert')} [data-slot="alert"]`)
       .first()
