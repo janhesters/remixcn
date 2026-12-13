@@ -72,9 +72,9 @@ function Toolbar(handle: Handle) {
     let { end } = watchMessageScrollerScrollable(handle)
     let { currentAnchorId } = watchMessageScrollerVisibility(handle)
     return (
-      <Button disabled={!end} mix={on('click', () => void scroller.scrollToEnd({ behavior: 'smooth' }))}>
+      <button disabled={!end} mix={[button(), on('click', () => void scroller.scrollToEnd({ behavior: 'smooth' }))]}>
         Latest message
-      </Button>
+      </button>
     )
   }
 }

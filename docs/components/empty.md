@@ -9,6 +9,7 @@ Shows that there is nothing here yet, and what to do about it.
 ## Usage
 
 ```tsx
+import { button } from '#remixcn/ui/button.tsx'
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '#remixcn/ui/empty.tsx'
 
 <Empty>
@@ -17,7 +18,7 @@ import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTi
     <EmptyTitle level={3}>No invoices yet</EmptyTitle>
     <EmptyDescription>Create your first invoice.</EmptyDescription>
   </EmptyHeader>
-  <EmptyContent><Button>New invoice</Button></EmptyContent>
+  <EmptyContent><button mix={button()}>New invoice</button></EmptyContent>
 </Empty>
 ```
 

@@ -11,7 +11,7 @@ The port covers the single-choice picker approved on #83, the actions and option
 ## Usage
 
 ```tsx
-import { buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -22,7 +22,7 @@ import {
 } from '#remixcn/ui/dropdown-menu.tsx'
 
 <DropdownMenu>
-  <DropdownMenuTrigger aria-label={`Theme: ${label}`} mix={buttonVariants({ variant: 'outline', size: 'icon' })}>
+  <DropdownMenuTrigger aria-label={`Theme: ${label}`} mix={button({ variant: 'outline', size: 'icon' })}>
     <SunIcon />
   </DropdownMenuTrigger>
   <DropdownMenuContent align="end">
@@ -59,9 +59,9 @@ Groups the parts and holds whether the menu is open. It renders no element.
 
 ### `DropdownMenuTrigger` and `dropdownMenuTrigger()`
 
-`DropdownMenuTrigger` is a native `<button type="button">` that opens and closes the menu. It takes every button prop and `mix`. Give it a Button's look with `mix={buttonVariants({ variant: 'outline' })}`.
+`DropdownMenuTrigger` is a native `<button type="button">` that opens and closes the menu. It takes every button prop and `mix`. Give it a Button's look with `mix={button({ variant: 'outline' })}`.
 
-`dropdownMenuTrigger()` makes any element the trigger, such as `<button type="button" mix={[buttonVariants(), dropdownMenuTrigger()]}>`. It keeps the element's own `id` and `data-slot`.
+`dropdownMenuTrigger()` makes any element the trigger, such as `<button type="button" mix={[button(), dropdownMenuTrigger()]}>`. It keeps the element's own `id` and `data-slot`.
 
 A mouse press toggles the menu before the button comes up, and the click that ends a quick press keeps it as it is. Held on, the press goes on into the menu: letting go over an item after the pointer moved more than 4 pixels or rested 300 ms activates the item through its own click, once, so its listeners, link and closing run as on a click. Letting go over a disabled item, a submenu's item that opens it, a label or the trigger leaves the menu open, and letting go anywhere else closes it with `'outside-press'`. A canceled pointer, the menu closing and its removal end the press. The click that ends a press counts as the press's only while that same pointer's press lasts: another pointer's release doesn't end it, and a canceled press or a trigger that leaves does. A tap opens it on its click, and a `pointerdown` listener of yours that calls `preventDefault()` first leaves the trigger to its click. Enter and Space open it with focus on the first choice; ArrowDown opens it on the first choice and ArrowUp on the last. The trigger renders `aria-haspopup="menu"`, `aria-controls` with the content's id, `aria-expanded` once the menu runs, and `data-popup-open` while open.
 

@@ -55,7 +55,7 @@ CodeBlock
 - **Selections.** Line numbers and diff markers are generated content, so a selection leaves them out. Every line ends with a newline, which renders nothing, so a copied selection keeps its line breaks and blank lines. Firefox puts no break between the lines' boxes without it.
 - **Floating actions.** Without a header, put `CodeBlockActions` directly inside `CodeBlock`. It floats at the top end, on its own surface, and shows while the pointer is over the block, while focus is inside it, on touch screens, and after a refused copy.
 - **Actions.** `CodeBlockActions` holds any buttons. For a wrap toggle, keep the state yourself, pass it to `wrap`, and say it with `aria-pressed="true"` or `"false"`, as the Actions example does.
-- **Show more.** Cap the content with a `css()` you pass in `mix`, such as `{ maxHeight: '10rem', overflowY: 'hidden' }`, and put a `Button` with `aria-expanded` and `aria-controls` in `CodeBlockFooter`. The Show more example shows it.
+- **Show more.** Cap the content with a `css()` you pass in `mix`, such as `{ maxHeight: '10rem', overflowY: 'hidden' }`, and put a native button with `button()`, `aria-expanded` and `aria-controls` in `CodeBlockFooter`. The Show more example shows it.
 - **Height.** Cap the height with `mix={css({ maxHeight: '12rem' })}`. The content scrolls inside the block.
 - **Streaming.** Render each new value as it arrives. Disable the copy button until the code is complete, and set `aria-busy="true"` on the content meanwhile, as the Streaming example does.
 - **Title links.** To link the title to a file, wrap `CodeBlockTitle` in an `<a href>`. The header lets it shrink.
@@ -135,7 +135,7 @@ Renders `data-slot="code-block-line"` and `data-variant`, with the text in `code
 
 ### `CodeBlockCopyButton`
 
-Takes every prop of `Button` but `type`, `value`, `children` and `focusableWhenDisabled`, and:
+Takes every prop of a native `<button>` but `type`, `value` and `children`, `button()`'s `variant` and `size`, and:
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |

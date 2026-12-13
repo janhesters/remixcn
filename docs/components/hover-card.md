@@ -34,7 +34,7 @@ Groups the parts and holds whether the card is open. It renders no element. Take
 | `delay` | `number` | `600` | Milliseconds the pointer rests on the link before the card opens. Keyboard focus opens it at once |
 | `closeDelay` | `number` | `300` | Milliseconds before it closes once the pointer has left the link and the card |
 
-`hoverCardTrigger({ delay, closeDelay })` makes any focusable element the trigger, such as a button with `buttonVariants()`. The trigger renders `data-popup-open` while the card is open.
+`hoverCardTrigger({ delay, closeDelay })` makes any focusable element the trigger, such as a button with `button()`. The trigger renders `data-popup-open` while the card is open.
 
 ### `HoverCardContent`
 

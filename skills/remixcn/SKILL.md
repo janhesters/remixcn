@@ -46,7 +46,8 @@ shadcn's CLI asks before it replaces a file whose content differs, such as one t
 
 ## Write Remix 3 code
 
-- Import an installed part through its alias, with its extension, as the docs' usage snippets do: `import { Button } from '#remixcn/ui/button.tsx'`. shadcn's CLI keeps these imports, and the `package.json` imports resolve them. If TypeScript reports TS2877, `tsconfig.json` still sets `rewriteRelativeImportExtensions`: delete it.
+- Import an installed part through its alias, with its extension, as the docs' usage snippets do: `import { button } from '#remixcn/ui/button.tsx'`. shadcn's CLI keeps these imports, and the `package.json` imports resolve them. If TypeScript reports TS2877, `tsconfig.json` still sets `rewriteRelativeImportExtensions`: delete it.
+- Render your own native element and give it an entry's look and behavior through `mix`, such as `<button type="submit" mix={button({ variant: 'outline' })}>Save</button>` or `<a href="/invoices" mix={button()}>Invoices</a>`, which stays a link.
 - A component is a function that takes a `handle` and returns a render function: `function Total(handle: Handle) { return () => <p>…</p> }`.
 - Style with `css()` from `remix/component` and the `mix` prop, never with `className` utilities or Tailwind. Read the theme's tokens, such as `var(--primary)`, `var(--text-sm)` and `calc(var(--spacing) * 4)`.
 - Wrap only a part that handles browser events in `clientEntry(...)`, with props that serialize to JSON.

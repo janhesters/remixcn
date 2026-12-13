@@ -49,7 +49,7 @@ import {
 | `AttachmentTitle` | `<span>` | The name. Shimmers while `uploading` or `processing`, keeping 4.5:1 through the sweep; still for reduced motion and in forced colors |
 | `AttachmentDescription` | `<span>` | The type, the size, the progress or why it failed. Red in the `error` state |
 | `AttachmentActions` | `<div>` | Above the trigger. Over the top end of a vertical attachment, on its own surface |
-| `AttachmentAction` | `Button` | `variant="ghost"` and `size="icon-xs"` by default, and every Button prop. Always `type="button"` unless you say otherwise |
+| `AttachmentAction` | `<button>` with `button()` | `variant="ghost"` and `size="icon-xs"` by default, and every button prop and `button()` option. Always `type="button"` unless you say otherwise |
 | `AttachmentTrigger` | `<button type="button">` | Covers the card, under the actions. Name it with `aria-label` |
 | `attachmentTriggerVariants()` | Mixins | The trigger's look and `data-slot` for a native `<a>`, in place of `render` |
 | `safeAttachmentUrl(value)` | A string or `undefined` | Keeps `http:`, `https:`, `blob:` and relative URLs, and drops everything else, such as `javascript:`, `data:` and `file:` URLs |

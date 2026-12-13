@@ -11,11 +11,11 @@ A native button that shows and hides a panel. Accordion builds its items on it.
 ```tsx
 import { on } from 'remix/component'
 
-import { buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger, collapsibleChangeType } from '#remixcn/ui/collapsible.tsx'
 
 <Collapsible id="filters" mix={on(collapsibleChangeType, (event) => save(event.open))}>
-  <CollapsibleTrigger mix={buttonVariants({ variant: 'ghost', size: 'sm' })}>Filters</CollapsibleTrigger>
+  <CollapsibleTrigger mix={button({ variant: 'ghost', size: 'sm' })}>Filters</CollapsibleTrigger>
   <CollapsibleContent>…</CollapsibleContent>
 </Collapsible>
 ```
@@ -66,7 +66,7 @@ It renders `data-slot="collapsible-content"`, `data-open` or `data-closed`, and 
 
 ## Composition
 
-- **Trigger looks.** Give the trigger a button's look with `mix={buttonVariants(...)}` from `button.tsx`. It stays one native button. This replaces Base UI's `render={<Button />}`.
+- **Trigger looks.** Give the trigger a button's look with `mix={button(...)}` from `button.tsx`. It stays one native button. This replaces Base UI's `render={<Button />}`.
 - **Placement.** The trigger and the panel may sit anywhere inside the collapsible, in any order, such as a trigger after its panel in a row. They find each other through the collapsible.
 - **Icons.** Turn a chevron with a rule on `[aria-expanded="true"]`, as the File tree example does. Mirror one that points onward with `mirrorInRtl`.
 - **Motion.** The panel grows and shrinks its height over `--duration-normal` with `--ease-out`. Reduced motion sets the duration to 0s. Override the transition with your own `css()`, such as `transitionDuration: '0s'`.
@@ -81,7 +81,7 @@ It renders `data-slot="collapsible-content"`, `data-open` or `data-closed`, and 
 | `open`, `defaultOpen`, `disabled` | Same props | |
 | `onOpenChange(open, details)` | `CollapsibleChangeEvent`, cancelable | Base UI's `details.cancel()` becomes `event.preventDefault()` |
 | `CollapsibleTrigger` on `Collapsible.Trigger` | A native button with `aria-expanded` and `aria-controls` | |
-| `render`, `nativeButton` | Not ported | `buttonVariants()` on the trigger gives it a button's look. The trigger is always a native button |
+| `render`, `nativeButton` | Not ported | `button()` on the trigger gives it a button's look. The trigger is always a native button |
 | `CollapsibleContent` on `Collapsible.Panel` | `CollapsibleContent` | |
 | `keepMounted`, `hiddenUntilFound` | Same props | `beforematch` opens the panel. If a listener cancels the change, or a controlled owner keeps it closed, the panel hides again |
 | `data-open`, `data-closed`, `data-panel-open`, `data-starting-style`, `data-ending-style` | Same attributes | |

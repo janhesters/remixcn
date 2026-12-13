@@ -88,7 +88,7 @@ A native `<a>`. `active` marks the page you're on with `aria-current="page"` and
 
 ### `navigationMenuTriggerStyle()`
 
-The buttons' look for a link beside them: `<NavigationMenuLink href="/docs" mix={navigationMenuTriggerStyle()}>`. It returns mixins, like `buttonVariants()`.
+The buttons' look for a link beside them: `<NavigationMenuLink href="/docs" mix={navigationMenuTriggerStyle()}>`. It returns mixins, like `button()`.
 
 ### `NavigationMenuIndicator`
 

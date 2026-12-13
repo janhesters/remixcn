@@ -9,7 +9,7 @@ A window over the page, modal or not, built on the native `<dialog>` element. Al
 ## Usage
 
 ```tsx
-import { buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import {
   Dialog,
   DialogClose,
@@ -22,7 +22,7 @@ import {
 } from '#remixcn/ui/dialog.tsx'
 
 <Dialog>
-  <DialogTrigger mix={buttonVariants({ variant: 'outline' })}>Edit customer</DialogTrigger>
+  <DialogTrigger mix={button({ variant: 'outline' })}>Edit customer</DialogTrigger>
   <DialogContent>
     <DialogHeader>
       <DialogTitle>Edit customer</DialogTitle>
@@ -30,7 +30,7 @@ import {
     </DialogHeader>
     …
     <DialogFooter>
-      <DialogClose mix={buttonVariants({ variant: 'outline' })}>Cancel</DialogClose>
+      <DialogClose mix={button({ variant: 'outline' })}>Cancel</DialogClose>
     </DialogFooter>
   </DialogContent>
 </Dialog>
@@ -64,7 +64,7 @@ Holds the open state and renders no element.
 
 ### `DialogTrigger`
 
-A native `<button type="button">` that opens the dialog, as many as you need inside the root. It renders unstyled, like Base UI's trigger; give it a look with `mix={buttonVariants({ variant: 'outline' })}`. It renders `aria-haspopup="dialog"`, `aria-expanded`, `aria-controls`, `data-popup-open` while open and `data-disabled`. A trigger of a dialog that isn't modal toggles it. `preventDefault()` in your click handler cancels the opening.
+A native `<button type="button">` that opens the dialog, as many as you need inside the root. It renders unstyled, like Base UI's trigger; give it a look with `mix={button({ variant: 'outline' })}`. It renders `aria-haspopup="dialog"`, `aria-expanded`, `aria-controls`, `data-popup-open` while open and `data-disabled`. A trigger of a dialog that isn't modal toggles it. `preventDefault()` in your click handler cancels the opening.
 
 ### `DialogContent`
 
@@ -98,7 +98,7 @@ The unstyled `<dialog>` that `DialogContent`, `AlertDialogContent` and `SheetCon
 
 ## Composition
 
-- **Triggers and close buttons** are native buttons. Style them with `buttonVariants()`. A `Button` with your own `on('click')` works too, for actions that aren't open or close.
+- **Triggers and close buttons** are native buttons. Style them with `button()`. A native button with `button()` and your own `on('click')` works too, for actions that aren't open or close.
 - **Forms.** The dialog stays where you render it in the document, so its fields belong to a form around it and a submit button sends them, also without a script. A form inside with `method="dialog"` closes it natively, with the reason `none`.
 - **Controlled.** Pass `open` and render the new value from `onOpenChange`. When you keep the old value, the dialog stays as it was, also after a native close.
 - **Several triggers** sit inside one root. Focus returns to the one that opened the dialog.
@@ -121,7 +121,7 @@ The unstyled `<dialog>` that `DialogContent`, `AlertDialogContent` and `SheetCon
 | `handle`, `Dialog.createHandle()`, detached triggers, `payload`, function children | Not ported | Triggers sit inside the root. For a dialog opened from elsewhere, control `open` from your own state, which can also hold what the payload held |
 | `triggerId`, `defaultTriggerId` | Not needed | Focus returns to the trigger that opened the dialog, without ids |
 | `Dialog.Trigger` | `DialogTrigger`, a native button | `aria-haspopup="dialog"`, `aria-expanded`, `data-popup-open`, `data-disabled` |
-| `render`, `nativeButton` | Not ported | Style the native button with `buttonVariants()`, as for Button |
+| `render`, `nativeButton` | Not ported | Style the native button with `button()`, as for Button |
 | `Dialog.Portal`, `DialogPortal` | The top layer, and `portal.tsx` once it runs | A modal dialog paints above everything. Once its client entry runs, Remix's `Portal` renders it into the body, or the dialog, popover or form around it, or an element marked with `data-portal-container`, which stand in for `container`. Server HTML, and a dialog that's open, focused or edited before hydration, stays in place. The closed content stays in the document as a closed `<dialog>`, which replaces `keepMounted`. A dialog that isn't modal stays in the page with `z-index: 50`, so an ancestor with a transform or a filter can clip it |
 | `Dialog.Backdrop`, `DialogOverlay` | The native `::backdrop`, drawn by `dialogOverlayStyles` | shadcn's `bg-black/10` and `backdrop-blur-xs`, with the same fade. Restyle it with `'&::backdrop'` |
 | `forceRender` on the backdrop | Not ported | Nested dialogs draw a transparent backdrop, as Base UI's default. Style `'&[data-nested]::backdrop'` to draw one |

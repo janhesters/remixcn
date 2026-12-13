@@ -24,15 +24,16 @@ Show toasts from browser code, such as an event handler in your client entry:
 
 ```tsx
 import { on } from 'remix/component'
+import { button } from '#remixcn/ui/button.tsx'
 import { toast } from '#remixcn/ui/toast.tsx'
 
-<Button
-  mix={on('click', () => {
+<button
+  mix={[button(), on('click', () => {
     toast.add({ title: 'Invoice sent', description: 'INV-0042 to Acme Labs.' })
-  })}
+  })]}
 >
   Send
-</Button>
+</button>
 ```
 
 An action is a button you describe with `actionProps`: its label as `children`, and your handler in `mix`:
@@ -134,8 +135,8 @@ It renders `data-type`, `data-priority`, `data-front`, `data-expanded`, `data-li
 | `ToastContent` | `<div>` | The row of icon, text and buttons. `data-behind` fades it out behind the front toast of a closed stack |
 | `ToastTitle` | `<h2>` | The toast's title, or your children. Nothing without either |
 | `ToastDescription` | `<p>` | The toast's description, or your children. Nothing without either |
-| `ToastAction` | an outline `Button`, size `sm` | Takes the toast's `actionProps`. Their label and props win over yours, as in Base UI. Nothing without a label |
-| `ToastClose` | a ghost `Button`, size `icon-sm`, named `Close toast` | Closes its toast. An X unless you give children. Your `mix` runs first, so `event.preventDefault()` keeps the toast open |
+| `ToastAction` | a `<button>` with `button()`, outline, size `sm` | Takes the toast's `actionProps`. Their label and props win over yours, as in Base UI. Nothing without a label |
+| `ToastClose` | a `<button>` with `button()`, ghost, size `icon-sm`, named `Close toast` | Closes its toast. An X unless you give children. Your `mix` runs first, so `event.preventDefault()` keeps the toast open |
 | `ToastIcon` | `<span>` with the icon of a known type | Hidden from assistive technology. The error icon is `--destructive`, and the loading ring turns, except for reduced motion |
 | `ToastList` | every toast of the provider with the parts above | What the Toaster renders. Takes `closeLabel` |
 

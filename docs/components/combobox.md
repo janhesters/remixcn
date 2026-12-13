@@ -247,7 +247,7 @@ In place of Base UI's `useFilter()`: `contains`, `startsWith` and `endsWith` wit
 | `ComboboxItem` on `Item` and `ItemIndicator` | `ComboboxItem` | `value` and `disabled` as in Base UI; Enter clicks the item |
 | `ComboboxEmpty` on `Empty` | Same | A live region outside the listbox |
 | `ComboboxSeparator` on `Separator` | Same | Hidden from assistive technology, since a listbox holds only options and groups |
-| `ComboboxChips`, `ComboboxChip`, `ComboboxChipsInput` on `Chips`, `Chip`, `ChipRemove`, `Input` | Same | The remove button is RemixCN's Button, named "Remove" and the chip's text |
+| `ComboboxChips`, `ComboboxChip`, `ComboboxChipsInput` on `Chips`, `Chip`, `ChipRemove`, `Input` | Same | The remove button is a native button with `button()`, named "Remove" and the chip's text |
 | `Combobox.Label`, `Combobox.Icon`, `Combobox.InputGroup`, `Arrow`, `Backdrop` | Not ported | shadcn doesn't use them; label the control with Field or `aria-label` |
 | Input and trigger `data-popup-open`, item `data-selected`, `data-highlighted`, `data-disabled`, popup `data-empty` | Same | `data-popup-side`, `data-list-empty`, `data-pressed` and the Field states aren't ported |
 | Base UI's Escape on a closed combobox | Same | Clears the value and the text, and keeps the key from a dialog only when it cleared something |
