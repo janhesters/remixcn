@@ -73,9 +73,9 @@ const shots: Shot[] = [
     clip: '#breadcrumb',
     async prepare(page) {
       let collapsed = page.locator('[data-example="breadcrumb-collapsed"]')
-      await collapsed.getByRole('button', { name: 'Show 2 hidden levels' }).focus()
+      await collapsed.getByRole('button', { name: 'Show 1 hidden level' }).focus()
       await page.keyboard.press('Enter')
-      await collapsed.getByRole('link', { name: 'Customers' }).waitFor()
+      await collapsed.getByRole('link', { name: 'Docs' }).waitFor()
     },
   },
   {
@@ -85,7 +85,7 @@ const shots: Shot[] = [
     forcedColors: 'active',
     clip: '[data-theme="light"]',
     async prepare(page) {
-      await page.locator('[data-theme="light"]').getByRole('link', { name: 'Drafts' }).focus()
+      await page.locator('[data-theme="light"]').getByRole('link', { name: 'Open Link' }).focus()
       await page.keyboard.press('Tab')
       await page.keyboard.press('Shift+Tab')
     },
