@@ -10,13 +10,14 @@ A callout for a message, with an optional icon, title, description and action. I
 
 ```tsx
 import { Alert, AlertAction, AlertDescription, AlertTitle } from '#remixcn/ui/alert.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 
 <Alert variant="destructive">
   <CircleAlertIcon />
   <AlertTitle>Payment failed</AlertTitle>
   <AlertDescription>The card ending in 4242 was declined.</AlertDescription>
   <AlertAction>
-    <Button size="xs" variant="destructive">Retry</Button>
+    <button mix={button({ variant: 'destructive', size: 'xs' })}>Retry</button>
   </AlertAction>
 </Alert>
 ```

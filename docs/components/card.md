@@ -9,16 +9,17 @@ A surface that groups a title, a description, an action, content and a footer ab
 ## Usage
 
 ```tsx
+import { button } from '#remixcn/ui/button.tsx'
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
 
 <Card>
   <CardHeader>
     <CardTitle level={3}>INV-0042</CardTitle>
     <CardDescription>Due 4 November</CardDescription>
-    <CardAction><Button variant="link">Edit</Button></CardAction>
+    <CardAction><button mix={button({ variant: 'link' })}>Edit</button></CardAction>
   </CardHeader>
   <CardContent>€1,200.00</CardContent>
-  <CardFooter><Button>Send</Button></CardFooter>
+  <CardFooter><button mix={button()}>Send</button></CardFooter>
 </Card>
 ```
 

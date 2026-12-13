@@ -63,7 +63,7 @@ Or compose the parts:
 | Upstream | RemixCN | Notes |
 | --- | --- | --- |
 | `HoverCard` | `InlineCitationCard` | Holds the open state, so a tap can open it |
-| `HoverCardTrigger render={<Button variant="secondary" size="xs" />}`, `delay={10}`, `closeDelay={100}` | `InlineCitationCardTrigger` with `buttonVariants()` and `hoverCardTrigger()` | A link, not a button, so it works without JavaScript; the label counts extra sources as AI SDK Elements does |
+| `HoverCardTrigger render={<Button variant="secondary" size="xs" />}`, `delay={10}`, `closeDelay={100}` | `InlineCitationCardTrigger` with `button()` and `hoverCardTrigger()` | A link, not a button, so it works without JavaScript; the label counts extra sources as AI SDK Elements does |
 | `HoverCardContent className="w-64"` | `InlineCitationCardBody`, a span | Hover Card's look in phrasing content, `18rem` wide within the room on screen |
 | Title, description and link | `InlineCitationSource` | |
 | AI SDK Elements' `InlineCitationQuote` | `InlineCitationQuote` | A `<q>`, not a `<blockquote>`, for the paragraph |

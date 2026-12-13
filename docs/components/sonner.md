@@ -87,7 +87,7 @@ A client entry over `ToastProvider`, `ToastViewport` and Sonner's list. Its prop
 | `richColors`, `invert` | Not ported | The neutral theme has no success, info or warning colors |
 | `className`, `style`, `classNames`, `unstyled`, `toastOptions.className` and `style` | Not ported | Style with `mix`, tokens or a rule in `@layer app` |
 | `offset`, `mobileOffset`, `gap` | Not ported | Toast's insets and gaps; change them in `@layer app` |
-| Sonner's dark action and gray cancel buttons | `Button` sizes `xs`: default and secondary | |
+| Sonner's dark action and gray cancel buttons | `button()` size `xs`: default and secondary | |
 | Docs: Basic, With Description | `SonnerBasic`, `SonnerWithDescription` | |
 | — | `SonnerTypes`, `SonnerWithAction`, `SonnerCustom` | Sonner's types and promise, an action with cancel, and custom content |
 

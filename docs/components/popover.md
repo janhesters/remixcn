@@ -9,7 +9,7 @@ A non-modal dialog beside its trigger, in a native `popover` element in the top 
 ## Usage
 
 ```tsx
-import { buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import {
   Popover,
   PopoverContent,
@@ -20,7 +20,7 @@ import {
 } from '#remixcn/ui/popover.tsx'
 
 <Popover>
-  <PopoverTrigger mix={buttonVariants({ variant: 'outline' })}>Payment terms</PopoverTrigger>
+  <PopoverTrigger mix={button({ variant: 'outline' })}>Payment terms</PopoverTrigger>
   <PopoverContent align="start">
     <PopoverHeader>
       <PopoverTitle>Payment terms</PopoverTitle>
@@ -46,9 +46,9 @@ Groups the parts and holds whether the popover is open. It renders no element.
 
 ### `PopoverTrigger` and `popoverTrigger()`
 
-`PopoverTrigger` is a native `<button type="button">` that opens and closes the popover. It takes every button prop and `mix`. Give it a Button's look with `mix={buttonVariants({ variant: 'outline' })}`.
+`PopoverTrigger` is a native `<button type="button">` that opens and closes the popover. It takes every button prop and `mix`. Give it a Button's look with `mix={button({ variant: 'outline' })}`.
 
-`popoverTrigger()` makes any element the trigger, such as `<button type="button" mix={[buttonVariants(), popoverTrigger()]}>`. It keeps the element's own `data-slot`. It takes the same options as an object, such as `popoverTrigger({ openOnHover: true })`.
+`popoverTrigger()` makes any element the trigger, such as `<button type="button" mix={[button(), popoverTrigger()]}>`. It keeps the element's own `data-slot`. It takes the same options as an object, such as `popoverTrigger({ openOnHover: true })`.
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
@@ -87,7 +87,7 @@ A `<div>` that stacks the title and description, an `<h2>` heading, and a `<p>`.
 
 ### `PopoverClose`
 
-A native `<button type="button">` that closes the popover with focus back on the trigger. Style it with `buttonVariants()`.
+A native `<button type="button">` that closes the popover with focus back on the trigger. Style it with `button()`.
 
 ### `PopoverOpenChangeEvent`
 

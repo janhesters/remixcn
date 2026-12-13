@@ -9,12 +9,12 @@ Joins related buttons, inputs and text into one control, in a row or a column.
 ## Usage
 
 ```tsx
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { ButtonGroup, ButtonGroupSeparator, ButtonGroupText } from '#remixcn/ui/button-group.tsx'
 
 <ButtonGroup aria-label="Invoice actions">
-  <Button variant="outline">Archive</Button>
-  <Button variant="outline">Report</Button>
+  <button mix={button({ variant: 'outline' })}>Archive</button>
+  <button mix={button({ variant: 'outline' })}>Report</button>
 </ButtonGroup>
 ```
 
@@ -52,7 +52,7 @@ The style object that joins a control to its neighbors. Merge it into a control'
 
 ```text
 ButtonGroup
-├── Button, a native input, or an element with buttonVariants()
+├── Button, a native input, or an element with button()
 ├── ButtonGroupSeparator
 ├── ButtonGroupText, or a label with buttonGroupTextVariants()
 └── ButtonGroup, nested
@@ -62,7 +62,7 @@ ButtonGroup
 - **Inputs.** Give a native input `data-slot="input"` and merge `buttonGroupItem` into its styles. It then joins its neighbors and grows into the room the group has.
 - **Labels.** `<label for="amount" mix={buttonGroupTextVariants()}>` keeps naming its field.
 - **Separators.** Outline buttons have their own borders. Add a separator between secondary or ghost buttons, as in a split button.
-- **Links.** A `<nav mix={buttonGroupVariants()}>` with `buttonVariants()` links joins them and keeps them native links.
+- **Links.** A `<nav mix={buttonGroupVariants()}>` with `button()` links joins them and keeps them native links.
 
 ## Source and behavior map
 

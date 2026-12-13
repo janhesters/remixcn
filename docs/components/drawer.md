@@ -9,7 +9,7 @@ A Dialog along one edge of the screen that follows the pointer: swipe it toward 
 ## Usage
 
 ```tsx
-import { Button, buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import {
   Drawer,
   DrawerClose,
@@ -22,7 +22,7 @@ import {
 } from '#remixcn/ui/drawer.tsx'
 
 <Drawer>
-  <DrawerTrigger mix={buttonVariants({ variant: 'outline' })}>Pay invoice</DrawerTrigger>
+  <DrawerTrigger mix={button({ variant: 'outline' })}>Pay invoice</DrawerTrigger>
   <DrawerContent>
     <DrawerHeader>
       <DrawerTitle>Pay INV-0042</DrawerTitle>
@@ -30,8 +30,8 @@ import {
     </DrawerHeader>
     …
     <DrawerFooter>
-      <Button>Pay now</Button>
-      <DrawerClose mix={buttonVariants({ variant: 'outline' })}>Cancel</DrawerClose>
+      <button mix={button()}>Pay now</button>
+      <DrawerClose mix={button({ variant: 'outline' })}>Cancel</DrawerClose>
     </DrawerFooter>
   </DrawerContent>
 </Drawer>
@@ -92,7 +92,7 @@ Holds the open state and the snap point, and renders no element. It takes Dialog
 
 ### `DrawerTrigger`, `DrawerClose`
 
-`DialogTrigger` and `DialogClose`, with the `drawer-trigger` and `drawer-close` slots: native, unstyled buttons. Give them a look with `buttonVariants()`.
+`DialogTrigger` and `DialogClose`, with the `drawer-trigger` and `drawer-close` slots: native, unstyled buttons. Give them a look with `button()`.
 
 ### `DrawerContent`
 

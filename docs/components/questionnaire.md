@@ -230,7 +230,7 @@ Upstream: `apps/v4/registry/bases/base/ui/questionnaire.tsx`, its classes in `ap
 | `QuestionnaireInput` with `value`, `defaultValue`, `onChange`, `type`, `render` | Input with the same text-entry types; its text comes from the answers |
 | `QuestionnaireError` with a contextual message, `role="alert"` | The same messages, an icon, a fresh announcement for a repeated message, and a questionnaire-level error outside items |
 | `QuestionnaireActions` grid | A wrapping row, so long labels and large text fit a narrow screen |
-| `QuestionnairePrevious`, `Skip`, `Next`, `Submit` on `buttonVariants`, `render` state | Button with `variant` and `size`; `data-status` and `data-visible` for the state, and `disabled` keeps the keys from it too |
+| `QuestionnairePrevious`, `Skip`, `Next`, `Submit` on `button()`, `render` state | Button with `variant` and `size`; `data-status` and `data-visible` for the state, and `disabled` keeps the keys from it too |
 | `aria-keyshortcuts` on the item, answers and actions | The same, once it runs |
 | `ring-3` focus on the row, `data-checked:bg-muted`, `hover:bg-muted/50`, `dark:bg-input/20` | The theme's 2px outline on the row, the same colors through `light-dark()`, a checked row that keeps a 2px edge in forced colors |
 | `data-active:animate-in` in the Animated example | `@starting-style` with the motion tokens, so reduced motion shows it at once |

@@ -82,7 +82,7 @@ A `<span>` with three dots, which screen readers hear as "More pages". It render
 | --- | --- | --- |
 | `Pagination` (`<nav role="navigation" aria-label="pagination">`) | `<nav aria-label="Pagination">` | A nav already has the navigation role |
 | `PaginationContent`, `PaginationItem` | Same `<ul>` and `<li>` | |
-| `PaginationLink` on `Button` with `render={<a />}` | A native `<a>` with `buttonVariants()` | Base UI's Button would add `role="button"` to the link |
+| `PaginationLink` on `Button` with `render={<a />}` | A native `<a>` with `button()` | Base UI's Button would add `role="button"` to the link |
 | `isActive`, `size` | Same props | Same `aria-current="page"` and `data-active` |
 | — | `disabled` | The ticket's disabled boundaries. shadcn's links can't be turned off |
 | `PaginationPrevious`, `PaginationNext`, with `text` | Same | A custom `text` drops the English `aria-label`, so the name matches the label |

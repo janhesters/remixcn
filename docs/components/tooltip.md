@@ -9,11 +9,11 @@ A short description of its trigger. Hover and keyboard focus open it, Escape and
 ## Usage
 
 ```tsx
-import { buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { Tooltip, TooltipContent, TooltipTrigger } from '#remixcn/ui/tooltip.tsx'
 
 <Tooltip>
-  <TooltipTrigger mix={buttonVariants({ variant: 'outline' })}>Archive</TooltipTrigger>
+  <TooltipTrigger mix={button({ variant: 'outline' })}>Archive</TooltipTrigger>
   <TooltipContent>Moves the invoice to the archive</TooltipContent>
 </Tooltip>
 ```
@@ -55,7 +55,7 @@ Groups the parts and holds whether the tooltip is open. It renders no element.
 | `closeOnClick` | `boolean` | `true` | Whether a click closes it until the pointer or focus comes back |
 | `describe` | `boolean` | `true` | Whether the trigger's `aria-describedby` points at the tooltip. Turn it off when the tooltip only shows the trigger's own name, as a sidebar collapsed to icons does, so screen readers don't hear it twice |
 
-`tooltipTrigger({ delay, closeDelay, closeOnClick, describe })` makes any focusable element the trigger, such as a link or a Button that stays focusable while disabled: `<Button disabled focusableWhenDisabled mix={tooltipTrigger()}>`. It adds the tooltip's id to the element's `aria-describedby`, keeping yours, and renders `data-popup-open` while open. `disabled` on `TooltipTrigger` disables the native button; disable the tooltip with `Tooltip`'s `disabled`.
+`tooltipTrigger({ delay, closeDelay, closeOnClick, describe })` makes any focusable element the trigger, such as a link or a button that stays focusable while disabled: `<button disabled mix={[button({ focusableWhenDisabled: true }), tooltipTrigger()]}>`. It adds the tooltip's id to the element's `aria-describedby`, keeping yours, and renders `data-popup-open` while open. `disabled` on `TooltipTrigger` disables the native button; disable the tooltip with `Tooltip`'s `disabled`.
 
 ### `TooltipContent`
 
@@ -70,7 +70,7 @@ Dispatched on the content before the tooltip opens or closes, with `open`, `reas
 ## Composition
 
 - **Icon buttons.** Name the action with `aria-label`; the tooltip describes it. Don't repeat the name in the tooltip.
-- **Disabled buttons.** Use `focusableWhenDisabled` on a Button with `tooltipTrigger()`, so keyboard users reach the tooltip that says why. shadcn wraps the button in a span instead, which keyboard focus never reaches.
+- **Disabled buttons.** Pass `focusableWhenDisabled: true` to `button()` beside `tooltipTrigger()`, so keyboard users reach the tooltip that says why. shadcn wraps the button in a span instead, which keyboard focus never reaches.
 - **Links.** Put `tooltipTrigger()` on a native link. It navigates as always, also on the first tap.
 - **Hovering the tooltip.** The pointer can move onto the tooltip without closing it, as WCAG 1.4.13 asks, unless `disableHoverablePopup` is set or it follows the pointer on both axes.
 - **Following the pointer.** `trackCursorAxis` keeps a tooltip that hover opened at the pointer on the axes it names, such as along a wide timeline with `'x'`. Placement still flips and shifts it into the room there is, and on the other axes it stays with the trigger as the page scrolls. It starts from the pointer anew each time it opens; when the option changes while it's open, it waits at the trigger for the next move.

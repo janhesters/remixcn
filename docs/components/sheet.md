@@ -9,7 +9,7 @@ A Dialog that slides in from an edge of the screen, for content that complements
 ## Usage
 
 ```tsx
-import { buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import {
   Sheet,
   SheetClose,
@@ -22,7 +22,7 @@ import {
 } from '#remixcn/ui/sheet.tsx'
 
 <Sheet>
-  <SheetTrigger mix={buttonVariants({ variant: 'outline' })}>Filters</SheetTrigger>
+  <SheetTrigger mix={button({ variant: 'outline' })}>Filters</SheetTrigger>
   <SheetContent side="left">
     <SheetHeader>
       <SheetTitle>Filter invoices</SheetTitle>
@@ -30,7 +30,7 @@ import {
     </SheetHeader>
     …
     <SheetFooter>
-      <SheetClose mix={buttonVariants({ variant: 'outline' })}>Done</SheetClose>
+      <SheetClose mix={button({ variant: 'outline' })}>Done</SheetClose>
     </SheetFooter>
   </SheetContent>
 </Sheet>

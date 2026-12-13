@@ -9,6 +9,7 @@ A row that shows media, a title, a description and actions about one thing. Item
 ## Usage
 
 ```tsx
+import { button } from '#remixcn/ui/button.tsx'
 import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle, itemVariants } from '#remixcn/ui/item.tsx'
 
 <ItemGroup aria-label="Customers">
@@ -17,7 +18,7 @@ import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle, 
       <ItemTitle>Acme Labs</ItemTitle>
       <ItemDescription>3 open invoices</ItemDescription>
     </ItemContent>
-    <ItemActions><Button size="sm">Remind</Button></ItemActions>
+    <ItemActions><button mix={button({ size: 'sm' })}>Remind</button></ItemActions>
   </Item>
 </ItemGroup>
 ```

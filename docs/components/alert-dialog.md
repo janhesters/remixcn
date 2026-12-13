@@ -22,7 +22,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '#remixcn/ui/alert-dialog.tsx'
-import { buttonVariants } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 
 export const DeleteInvoice = clientEntry(import.meta.url, function DeleteInvoice(handle: Handle) {
   let open = false
@@ -30,7 +30,7 @@ export const DeleteInvoice = clientEntry(import.meta.url, function DeleteInvoice
 
   return () => (
     <AlertDialog open={open} onOpenChange={setOpen}>
-      <AlertDialogTrigger mix={buttonVariants({ variant: 'destructive' })}>Delete invoice</AlertDialogTrigger>
+      <AlertDialogTrigger mix={button({ variant: 'destructive' })}>Delete invoice</AlertDialogTrigger>
       <AlertDialogContent size="sm">
         <AlertDialogHeader>
           <AlertDialogTitle>Delete INV-0042?</AlertDialogTitle>
@@ -87,7 +87,7 @@ The alert dialog in the middle of the screen. Takes the props of `DialogPopup` a
 
 ### `AlertDialogAction` and `AlertDialogCancel`
 
-Buttons with all of `Button`'s props. The cancel button is `outline` by default and always `type="button"`. The action is `default` and `type="button"` by default; make it `type="submit"` in a form to post the answer. A submit action renders its hidden Enter guard right before itself, with the same `form` attribute.
+Native buttons that take every button prop and `button()`'s `variant`, `size` and `focusableWhenDisabled`. The cancel button is `outline` by default and always `type="button"`. The action is `default` and `type="button"` by default; make it `type="submit"` in a form to post the answer. A submit action renders its hidden Enter guard right before itself, with the same `form` attribute.
 
 ### `AlertDialogHeader`, `AlertDialogMedia`, `AlertDialogTitle`, `AlertDialogDescription`, `AlertDialogFooter`
 
@@ -105,7 +105,7 @@ The header is a centered grid that aligns to the start in a wide default alert d
 | `AlertDialogPortal`, `AlertDialogOverlay` | The top layer and the native `::backdrop` | As for Dialog |
 | `AlertDialogContent` with `size` | Same | `data-size` on the dialog |
 | `AlertDialogHeader`, `AlertDialogFooter`, `AlertDialogMedia`, `AlertDialogTitle`, `AlertDialogDescription` | Same | |
-| `AlertDialogCancel` on `AlertDialog.Close` with `render={<Button />}` | `AlertDialogCancel`, a `Button` with the native close command | |
+| `AlertDialogCancel` on `AlertDialog.Close` with `render={<Button />}` | `AlertDialogCancel`, a native button with `button()` and the native close command | |
 | `AlertDialogAction`, a plain `Button` | Same | It leaves the dialog open, as shadcn's base action does (#909). Your handler confirms, and your owner closes it through `open`; onOpenChange then reports only cancels and dismissals |
 | — | A held key doesn't press the action | So the Enter that opened the dialog can't confirm it |
 | — | Enter in a field doesn't submit through the action | A hidden, disabled submit button with `data-slot="alert-dialog-enter-guard"` comes first in the form, so the browser's implicit submission presses nothing. A submit button of your own before the action stays the default button |

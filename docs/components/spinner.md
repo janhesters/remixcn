@@ -9,13 +9,14 @@ A turning ring that shows something is pending.
 ## Usage
 
 ```tsx
+import { button } from '#remixcn/ui/button.tsx'
 import { Spinner } from '#remixcn/ui/spinner.tsx'
 
 <Spinner label="Loading invoices" />
-<Button disabled>
+<button disabled mix={button()}>
   <Spinner decorative data-icon="inline-start" />
   Sending…
-</Button>
+</button>
 ```
 
 ## API
