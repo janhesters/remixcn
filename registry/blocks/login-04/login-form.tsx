@@ -9,7 +9,7 @@ import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
 import { Card, CardContent } from '#remixcn/ui/card.tsx'
 import { Field, FieldDescription, FieldGroup, FieldLabel, FieldSeparator } from '#remixcn/ui/field.tsx'
-import { Input } from '#remixcn/ui/input.tsx'
+import { input } from '#remixcn/ui/input.tsx'
 
 import { AppleIcon, CoverImage, GoogleIcon, MetaIcon } from '#remixcn/components/blocks/login-04/icons.tsx'
 
@@ -135,13 +135,14 @@ export function LoginForm(handle: Handle<LoginFormProps>) {
                 </div>
                 <Field>
                   <FieldLabel for={id('email')}>Email</FieldLabel>
-                  <Input
+                  <input
                     id={id('email')}
                     name="email"
                     type="email"
                     autocomplete="username"
                     placeholder="m@example.com"
                     required
+                    mix={input()}
                   />
                 </Field>
                 <Field>
@@ -151,7 +152,14 @@ export function LoginForm(handle: Handle<LoginFormProps>) {
                       Forgot your password?
                     </a>
                   </div>
-                  <Input id={id('password')} name="password" type="password" autocomplete="current-password" required />
+                  <input
+                    id={id('password')}
+                    name="password"
+                    type="password"
+                    autocomplete="current-password"
+                    required
+                    mix={input()}
+                  />
                 </Field>
                 <Field>
                   <button type="submit" disabled={!action && !listening} mix={button()}>

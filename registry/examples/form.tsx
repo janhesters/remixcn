@@ -20,9 +20,9 @@ import {
   FieldSet,
 } from '#remixcn/ui/field.tsx'
 import type { FieldErrorEntry } from '#remixcn/ui/field.tsx'
-import { Input } from '#remixcn/ui/input.tsx'
+import { input } from '#remixcn/ui/input.tsx'
 import { NativeSelect, NativeSelectOption } from '#remixcn/ui/native-select.tsx'
-import { Textarea } from '#remixcn/ui/textarea.tsx'
+import { textarea } from '#remixcn/ui/textarea.tsx'
 
 /** The names the form sends. Add a name here when you add a field, and read it in your action. */
 export const invoiceFormFields = ['customer', 'email', 'amount', 'currency', 'due', 'note'] as const
@@ -194,17 +194,24 @@ export const InvoiceForm = clientEntry(import.meta.url, function InvoiceForm(han
           <FieldGroup>
             <Field invalid={state.customer.invalid}>
               <FieldLabel for={id('customer')}>Customer (required)</FieldLabel>
-              <Input {...control('customer')} defaultValue={values.customer} autocomplete="organization" required />
+              <input
+                {...control('customer')}
+                defaultValue={values.customer}
+                autocomplete="organization"
+                required
+                mix={input()}
+              />
               <FieldError id={id('customer-error')} errors={state.customer.errors} />
             </Field>
             <Field invalid={state.email.invalid}>
               <FieldLabel for={id('email')}>Billing email (required)</FieldLabel>
-              <Input
+              <input
                 {...control('email', 'hint')}
                 type="email"
                 defaultValue={values.email}
                 autocomplete="email"
                 required
+                mix={input()}
               />
               <FieldDescription id={id('email-hint')}>The invoice and its reminders go here.</FieldDescription>
               <FieldError id={id('email-error')} errors={state.email.errors} />
@@ -212,7 +219,7 @@ export const InvoiceForm = clientEntry(import.meta.url, function InvoiceForm(han
             <div mix={columnsStyles}>
               <Field invalid={state.amount.invalid}>
                 <FieldLabel for={id('amount')}>Amount (required)</FieldLabel>
-                <Input
+                <input
                   {...control('amount', 'hint')}
                   type="number"
                   inputMode="decimal"
@@ -220,6 +227,7 @@ export const InvoiceForm = clientEntry(import.meta.url, function InvoiceForm(han
                   step={0.05}
                   defaultValue={values.amount}
                   required
+                  mix={input()}
                 />
                 <FieldDescription id={id('amount-hint')}>Up to 10,000 without approval.</FieldDescription>
                 <FieldError id={id('amount-error')} errors={state.amount.errors} />
@@ -236,12 +244,19 @@ export const InvoiceForm = clientEntry(import.meta.url, function InvoiceForm(han
             </div>
             <Field invalid={state.due.invalid}>
               <FieldLabel for={id('due')}>Due date (required)</FieldLabel>
-              <Input {...control('due')} type="date" min="2026-01-01" defaultValue={values.due} required />
+              <input
+                {...control('due')}
+                type="date"
+                min="2026-01-01"
+                defaultValue={values.due}
+                required
+                mix={input()}
+              />
               <FieldError id={id('due-error')} errors={state.due.errors} />
             </Field>
             <Field invalid={state.note.invalid}>
               <FieldLabel for={id('note')}>Note</FieldLabel>
-              <Textarea {...control('note', 'hint')} maxLength={500} defaultValue={values.note} />
+              <textarea {...control('note', 'hint')} maxLength={500} defaultValue={values.note} mix={textarea()} />
               <FieldDescription id={id('note-hint')}>Printed under the total. Up to 500 characters.</FieldDescription>
               <FieldError id={id('note-error')} errors={state.note.errors} />
             </Field>

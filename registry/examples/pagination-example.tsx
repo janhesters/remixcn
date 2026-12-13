@@ -6,7 +6,7 @@ import { css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { button } from '#remixcn/ui/button.tsx'
-import { Label } from '#remixcn/ui/label.tsx'
+import { label } from '#remixcn/ui/label.tsx'
 import { NativeSelect, NativeSelectOption } from '#remixcn/ui/native-select.tsx'
 import {
   Pagination,
@@ -118,7 +118,9 @@ export function PaginationWithRows(handle: Handle<PageProps & { rows?: number }>
     return (
       <div mix={barStyles}>
         <form method="get" mix={formStyles}>
-          <Label for={selectId}>Rows per page</Label>
+          <label for={selectId} mix={label()}>
+            Rows per page
+          </label>
           <NativeSelect id={selectId} name="rows" size="sm" defaultValue={String(rows)} mix={selectWidth}>
             {[10, 25, 50, 100].map((count) => (
               <NativeSelectOption key={count} value={String(count)}>

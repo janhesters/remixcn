@@ -9,7 +9,7 @@ import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
 import { Field, FieldDescription, FieldGroup, FieldLabel } from '#remixcn/ui/field.tsx'
-import { Input } from '#remixcn/ui/input.tsx'
+import { input } from '#remixcn/ui/input.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 
@@ -109,24 +109,33 @@ export function SignupForm(handle: Handle<SignupFormProps>) {
               <FieldGroup>
                 <Field>
                   <FieldLabel for="name">Full Name</FieldLabel>
-                  <Input id="name" name="name" type="text" autocomplete="name" placeholder="John Doe" required />
+                  <input
+                    id="name"
+                    name="name"
+                    type="text"
+                    autocomplete="name"
+                    placeholder="John Doe"
+                    required
+                    mix={input()}
+                  />
                 </Field>
                 <Field>
                   <FieldLabel for="email">Email</FieldLabel>
-                  <Input
+                  <input
                     id="email"
                     name="email"
                     type="email"
                     autocomplete="email"
                     placeholder="m@example.com"
                     required
+                    mix={input()}
                   />
                 </Field>
                 <Field>
                   <Field mix={styles.passwords}>
                     <Field>
                       <FieldLabel for="password">Password</FieldLabel>
-                      <Input
+                      <input
                         id="password"
                         name="password"
                         type="password"
@@ -134,11 +143,12 @@ export function SignupForm(handle: Handle<SignupFormProps>) {
                         minLength={8}
                         aria-describedby="password-description"
                         required
+                        mix={input()}
                       />
                     </Field>
                     <Field>
                       <FieldLabel for="confirm-password">Confirm Password</FieldLabel>
-                      <Input
+                      <input
                         id="confirm-password"
                         name="confirm-password"
                         type="password"
@@ -146,6 +156,7 @@ export function SignupForm(handle: Handle<SignupFormProps>) {
                         minLength={8}
                         aria-describedby="password-description"
                         required
+                        mix={input()}
                       />
                     </Field>
                   </Field>

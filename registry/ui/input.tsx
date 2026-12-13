@@ -2,10 +2,10 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { css } from 'remix/component'
-import type { Handle, Props } from 'remix/component'
+import { attrs, css } from 'remix/component'
+import type { MixInput } from 'remix/component'
 
-import { ariaStates } from '#remixcn/lib/aria.ts'
+import { ariaStateStrings } from '#remixcn/lib/aria.ts'
 import {
   buttonGroupItem,
   disabledState,
@@ -17,8 +17,8 @@ import {
 } from '#remixcn/lib/styles.ts'
 
 /**
- * The native types Input renders. Checkboxes, radios, ranges and buttons
- * have their own components, and a hidden input needs no styles.
+ * The native types input() suits. Checkboxes, radios, ranges and buttons
+ * have their own entries, and a hidden input needs no styles.
  */
 export type InputType =
   | 'text'
@@ -35,17 +35,6 @@ export type InputType =
   | 'week'
   | 'file'
   | 'color'
-
-export interface InputProps extends Omit<
-  Props<'input'>,
-  'type' | 'role' | 'list' | 'checked' | 'defaultChecked' | 'indeterminate'
-> {
-  /** The native type. Without one, the input is a text box. */
-  type?: InputType
-  /** The id of a <datalist> whose options the browser suggests. */
-  list?: string
-  role?: 'combobox' | 'searchbox' | 'spinbutton' | 'textbox'
-}
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 
@@ -91,16 +80,18 @@ const inputRule = css(
 )
 
 /**
- * A native input for text, email, numbers, dates, times, files and colors.
- * Every native attribute passes through: name, value or defaultValue,
- * required, readOnly, disabled, autocomplete, list, form and the rest. So
- * the browser validates, autofills, suggests, submits and resets it, also
- * before any script runs.
+ * Gives the native `<input>` you render shadcn's input look and
+ * data-slot="input", such as
+ * `<input name="email" type="email" required mix={input()} />`. Every native
+ * attribute stays yours: name, type, value or defaultValue, required,
+ * readOnly, disabled, autocomplete, list, form and the rest. So the browser
+ * validates, autofills, suggests, submits and resets it, also before any
+ * script runs. A boolean aria-* state, such as aria-invalid={true}, is
+ * written as "true" or "false".
+ *
+ * It returns the look's rule first, so a `css()` made for your element and
+ * mixed in after it wins.
  */
-export function Input(handle: Handle<InputProps>) {
-  return () => {
-    let { mix, ...props } = handle.props
-
-    return <input data-slot="input" {...(ariaStates(props) as Props<'input'>)} mix={[inputRule, mix]} />
-  }
+export function input(): MixInput<HTMLElement> {
+  return [inputRule, attrs({ 'data-slot': 'input' }), ariaStateStrings()]
 }

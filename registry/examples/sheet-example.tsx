@@ -7,8 +7,8 @@ import type { Handle } from 'remix/component'
 
 import { button } from '#remixcn/ui/button.tsx'
 import { Field, FieldGroup, FieldLabel } from '#remixcn/ui/field.tsx'
-import { Input } from '#remixcn/ui/input.tsx'
-import { Label } from '#remixcn/ui/label.tsx'
+import { input } from '#remixcn/ui/input.tsx'
+import { label } from '#remixcn/ui/label.tsx'
 import {
   Sheet,
   SheetClose,
@@ -93,12 +93,16 @@ export const SheetWithForm = clientEntry(import.meta.url, function SheetWithForm
             </SheetHeader>
             <div mix={fieldsStyles}>
               <div mix={fieldStyles}>
-                <Label for={`${id}-name`}>Name</Label>
-                <Input id={`${id}-name`} name="name" defaultValue="Pedro Duarte" />
+                <label for={`${id}-name`} mix={label()}>
+                  Name
+                </label>
+                <input id={`${id}-name`} name="name" defaultValue="Pedro Duarte" mix={input()} />
               </div>
               <div mix={fieldStyles}>
-                <Label for={`${id}-username`}>Username</Label>
-                <Input id={`${id}-username`} name="username" defaultValue="@peduarte" />
+                <label for={`${id}-username`} mix={label()}>
+                  Username
+                </label>
+                <input id={`${id}-username`} name="username" defaultValue="@peduarte" mix={input()} />
               </div>
             </div>
             <SheetFooter>
@@ -185,11 +189,11 @@ export const SheetRtl = clientEntry(import.meta.url, function SheetRtl(handle: H
             <FieldGroup mix={paddedGroup}>
               <Field>
                 <FieldLabel for={`${id}-name`}>الاسم</FieldLabel>
-                <Input id={`${id}-name`} name="name" defaultValue="Pedro Duarte" />
+                <input id={`${id}-name`} name="name" defaultValue="Pedro Duarte" mix={input()} />
               </Field>
               <Field>
                 <FieldLabel for={`${id}-username`}>اسم المستخدم</FieldLabel>
-                <Input id={`${id}-username`} name="username" defaultValue="peduarte" />
+                <input id={`${id}-username`} name="username" defaultValue="peduarte" mix={input()} />
               </Field>
             </FieldGroup>
             <SheetFooter>

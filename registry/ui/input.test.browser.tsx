@@ -5,7 +5,8 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
-import { Input } from './input.tsx'
+import { mountMixins } from '../../test/mixin-mount.tsx'
+import { input } from './input.tsx'
 
 function mount(t: TestContext, node: RemixNode) {
   let result = render(node)
@@ -22,7 +23,7 @@ const tokens = {
   '--radius-md': '6px',
 }
 
-function input(container: HTMLElement, name: string) {
+function named(container: HTMLElement, name: string) {
   let found = container.querySelector(`input[name="${name}"]`)
   assert.ok(found instanceof HTMLInputElement, `no input named ${name}`)
   return found
@@ -38,12 +39,13 @@ function EmailWithError(handle: Handle) {
 
   return () => (
     <div>
-      <Input
+      <input
         name="email"
         type="email"
         defaultValue="ada@"
         aria-invalid={invalid ? true : undefined}
         aria-describedby={invalid ? 'input-test-hint input-test-error' : 'input-test-hint'}
+        mix={input()}
       />
       <button
         type="button"
@@ -64,16 +66,17 @@ describe('Input in the browser', () => {
     let node: HTMLInputElement | undefined
     let { container, act } = mount(
       t,
-      <Input
+      <input
         name="customer"
         mix={[
+          input(),
           ref((element) => (node = element)),
           on('input', (event) => void typed.push(event.currentTarget.value)),
           css({ letterSpacing: '3px' }),
         ]}
       />,
     )
-    let element = input(container, 'customer')
+    let element = named(container, 'customer')
 
     await act(() => {
       element.value = 'Acme'
@@ -89,16 +92,16 @@ describe('Input in the browser', () => {
     let { container } = mount(
       t,
       <div style={tokens}>
-        <Input name="name" />
-        <Input name="email" aria-invalid={true} />
-        <Input name="company" disabled />
+        <input name="name" mix={input()} />
+        <input name="email" aria-invalid={true} mix={input()} />
+        <input name="company" disabled mix={input()} />
       </div>,
     )
 
-    assert.equal(getComputedStyle(input(container, 'name')).borderTopColor, 'rgb(120, 120, 120)')
-    assert.equal(getComputedStyle(input(container, 'email')).borderTopColor, 'rgb(200, 0, 0)')
-    assert.equal(getComputedStyle(input(container, 'company')).opacity, '0.5')
-    assert.equal(getComputedStyle(input(container, 'company')).cursor, 'not-allowed')
+    assert.equal(getComputedStyle(named(container, 'name')).borderTopColor, 'rgb(120, 120, 120)')
+    assert.equal(getComputedStyle(named(container, 'email')).borderTopColor, 'rgb(200, 0, 0)')
+    assert.equal(getComputedStyle(named(container, 'company')).opacity, '0.5')
+    assert.equal(getComputedStyle(named(container, 'company')).cursor, 'not-allowed')
   })
 
   it('submits, validates and resets as a native input, also from outside its form', async (t) => {
@@ -106,16 +109,16 @@ describe('Input in the browser', () => {
       t,
       <div>
         <form id="input-test-form">
-          <Input name="customer" defaultValue="Acme Labs" />
-          <Input name="email" type="email" required />
-          <Input name="reference" defaultValue="INV-0042" readOnly />
-          <Input name="company" defaultValue="Hidden Ltd" disabled />
+          <input name="customer" defaultValue="Acme Labs" mix={input()} />
+          <input name="email" type="email" required mix={input()} />
+          <input name="reference" defaultValue="INV-0042" readOnly mix={input()} />
+          <input name="company" defaultValue="Hidden Ltd" disabled mix={input()} />
         </form>
-        <Input name="note" form="input-test-form" defaultValue="Outside" />
+        <input name="note" form="input-test-form" defaultValue="Outside" mix={input()} />
       </div>,
     )
     let form = container.querySelector('form')!
-    let email = input(container, 'email')
+    let email = named(container, 'email')
 
     assert.equal(form.checkValidity(), false, 'a required input blocks the submission')
     assert.equal(email.validity.valueMissing, true)
@@ -135,12 +138,12 @@ describe('Input in the browser', () => {
     ])
 
     await act(() => {
-      input(container, 'customer').value = 'Changed'
-      input(container, 'note').value = 'Changed too'
+      named(container, 'customer').value = 'Changed'
+      named(container, 'note').value = 'Changed too'
       form.reset()
     })
-    assert.equal(input(container, 'customer').value, 'Acme Labs')
-    assert.equal(input(container, 'note').value, 'Outside')
+    assert.equal(named(container, 'customer').value, 'Acme Labs')
+    assert.equal(named(container, 'note').value, 'Outside')
     assert.equal(email.value, '')
   })
 
@@ -148,7 +151,7 @@ describe('Input in the browser', () => {
     let { container } = mount(
       t,
       <div>
-        <Input name="currency" list="input-test-currencies" />
+        <input name="currency" list="input-test-currencies" mix={input()} />
         <datalist id="input-test-currencies">
           <option value="CHF" />
           <option value="EUR" />
@@ -156,12 +159,12 @@ describe('Input in the browser', () => {
       </div>,
     )
 
-    assert.equal(input(container, 'currency').list?.id, 'input-test-currencies')
+    assert.equal(named(container, 'currency').list?.id, 'input-test-currencies')
   })
 
   it('writes a changing invalid state and description list, and removes them when the owner does', async (t) => {
     let { container, act } = mount(t, <EmailWithError />)
-    let email = input(container, 'email')
+    let email = named(container, 'email')
     let toggle = container.querySelector('button')!
 
     assert.equal(email.getAttribute('aria-invalid'), 'true')
@@ -177,7 +180,7 @@ describe('Input in the browser', () => {
 
   it('keeps what the user typed when the owner renders again with the same starting value', async (t) => {
     let { container, act } = mount(t, <EmailWithError />)
-    let email = input(container, 'email')
+    let email = named(container, 'email')
 
     await act(() => {
       email.value = 'ada@example.com'
@@ -186,5 +189,37 @@ describe('Input in the browser', () => {
     await act(() => container.querySelector('button')!.click())
 
     assert.equal(email.value, 'ada@example.com')
+  })
+})
+
+describe('input() on a plain input', () => {
+  it("hydrates the server's input and keeps its ARIA states strings while the owner changes them", async (t) => {
+    let mounted = await mountMixins<HTMLInputElement>(
+      t,
+      <input name="email" type="email" aria-invalid={true} aria-describedby="input-test-error" mix={input()} />,
+      { server: true },
+    )
+
+    assert.equal(mounted.container.querySelectorAll('input').length, 1, 'one input after hydration')
+    assert.equal(mounted.element.getAttribute('data-slot'), 'input')
+    assert.equal(mounted.element.getAttribute('aria-invalid'), 'true')
+    assert.equal(mounted.element.getAttribute('aria-describedby'), 'input-test-error')
+
+    await mounted.update({ element: <input name="email" type="email" aria-invalid={false} mix={input()} /> })
+    assert.equal(mounted.element.getAttribute('aria-invalid'), 'false')
+    assert.equal(mounted.element.hasAttribute('aria-describedby'), false)
+
+    await mounted.update({ element: <input name="email" type="email" mix={input()} /> })
+    assert.equal(mounted.element.hasAttribute('aria-invalid'), false)
+    assert.equal(mounted.element.getAttribute('data-slot'), 'input')
+  })
+
+  it('lets a css() mixed in after it change its look', async (t) => {
+    let { element } = await mountMixins<HTMLInputElement>(
+      t,
+      <input name="email" mix={[input(), css({ borderColor: 'rgb(0, 120, 0)' })]} />,
+    )
+
+    assert.equal(getComputedStyle(element).borderTopColor, 'rgb(0, 120, 0)')
   })
 })

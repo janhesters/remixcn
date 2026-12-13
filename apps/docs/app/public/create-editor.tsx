@@ -86,7 +86,7 @@ import {
   dropdownMenuValueChangeType,
 } from '../../../../registry/ui/dropdown-menu.tsx'
 import { Field, FieldError, FieldLabel, describedBy } from '../../../../registry/ui/field.tsx'
-import { Input } from '../../../../registry/ui/input.tsx'
+import { input } from '../../../../registry/ui/input.tsx'
 import {
   acceptsFrameCommand,
   canRedo,
@@ -1222,7 +1222,7 @@ export const CreateEditor = clientEntry(import.meta.url, function CreateEditor(h
               </DialogHeader>
               <Field data-invalid={presetError ? '' : undefined}>
                 <FieldLabel for="create-preset-code">Preset code</FieldLabel>
-                <Input
+                <input
                   id="create-preset-code"
                   name="preset"
                   placeholder="b0 or --preset b0"
@@ -1231,13 +1231,16 @@ export const CreateEditor = clientEntry(import.meta.url, function CreateEditor(h
                   spellcheck={false}
                   aria-invalid={presetError ? 'true' : undefined}
                   aria-describedby={describedBy(presetError && presetErrorId)}
-                  mix={on('input', (event) => {
-                    presetInput = (event.currentTarget as HTMLInputElement).value
-                    if (presetError) {
-                      presetError = ''
-                      void handle.update()
-                    }
-                  })}
+                  mix={[
+                    input(),
+                    on('input', (event) => {
+                      presetInput = (event.currentTarget as HTMLInputElement).value
+                      if (presetError) {
+                        presetError = ''
+                        void handle.update()
+                      }
+                    }),
+                  ]}
                 />
                 <FieldError id={presetErrorId}>{presetError || null}</FieldError>
               </Field>

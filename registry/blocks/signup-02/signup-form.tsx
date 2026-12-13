@@ -8,7 +8,7 @@ import type { Handle } from 'remix/component'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
 import { Field, FieldDescription, FieldGroup, FieldLabel, FieldSeparator } from '#remixcn/ui/field.tsx'
-import { Input } from '#remixcn/ui/input.tsx'
+import { input } from '#remixcn/ui/input.tsx'
 
 import { GitHubIcon } from '#remixcn/components/blocks/signup-02/icons.tsx'
 
@@ -116,11 +116,19 @@ export function SignupForm(handle: Handle<SignupFormProps>) {
           </div>
           <Field>
             <FieldLabel for={id('name')}>Full Name</FieldLabel>
-            <Input id={id('name')} name="name" type="text" autocomplete="name" placeholder="John Doe" required />
+            <input
+              id={id('name')}
+              name="name"
+              type="text"
+              autocomplete="name"
+              placeholder="John Doe"
+              required
+              mix={input()}
+            />
           </Field>
           <Field>
             <FieldLabel for={id('email')}>Email</FieldLabel>
-            <Input
+            <input
               id={id('email')}
               name="email"
               type="email"
@@ -128,6 +136,7 @@ export function SignupForm(handle: Handle<SignupFormProps>) {
               placeholder="m@example.com"
               aria-describedby={id('email-description')}
               required
+              mix={input()}
             />
             <FieldDescription id={id('email-description')}>
               We'll use this to contact you. We will not share your email with anyone else.
@@ -135,7 +144,7 @@ export function SignupForm(handle: Handle<SignupFormProps>) {
           </Field>
           <Field>
             <FieldLabel for={id('password')}>Password</FieldLabel>
-            <Input
+            <input
               id={id('password')}
               name="password"
               type="password"
@@ -143,12 +152,13 @@ export function SignupForm(handle: Handle<SignupFormProps>) {
               minLength={8}
               aria-describedby={id('password-description')}
               required
+              mix={input()}
             />
             <FieldDescription id={id('password-description')}>Must be at least 8 characters long.</FieldDescription>
           </Field>
           <Field>
             <FieldLabel for={id('confirm-password')}>Confirm Password</FieldLabel>
-            <Input
+            <input
               id={id('confirm-password')}
               name="confirm-password"
               type="password"
@@ -156,6 +166,7 @@ export function SignupForm(handle: Handle<SignupFormProps>) {
               minLength={8}
               aria-describedby={id('confirm-password-description')}
               required
+              mix={input()}
             />
             <FieldDescription id={id('confirm-password-description')}>Please confirm your password.</FieldDescription>
           </Field>

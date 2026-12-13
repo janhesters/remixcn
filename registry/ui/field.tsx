@@ -7,7 +7,7 @@ import type { Handle, Props, RemixNode } from 'remix/component'
 
 import { CircleAlertIcon } from '#remixcn/lib/icons.tsx'
 import { fieldRowBasis, focusRing, keptRadius, mergeStyles, transition } from '#remixcn/lib/styles.ts'
-import { Label } from '#remixcn/ui/label.tsx'
+import { label } from '#remixcn/ui/label.tsx'
 import { Separator } from '#remixcn/ui/separator.tsx'
 
 // Native elements carry the semantics: fieldset and legend group controls,
@@ -302,7 +302,7 @@ export function FieldLabel(handle: Handle<Props<'label'>>) {
   return () => {
     let { mix, ...props } = handle.props
 
-    return <Label data-slot="field-label" {...props} mix={[fieldLabelRule, mix]} />
+    return <label data-slot="field-label" {...props} mix={[label(), fieldLabelRule, mix]} />
   }
 }
 

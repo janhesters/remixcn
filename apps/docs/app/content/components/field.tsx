@@ -19,19 +19,20 @@ export const page = componentPage({
   name: 'field',
   keywords: ['form', 'label', 'fieldset', 'legend', 'description', 'error', 'validation', 'describedBy'],
   usage: `import { describedBy, Field, FieldDescription, FieldError, fieldErrorMessages, FieldLabel } from '#remixcn/ui/field.tsx'
-import { Input } from '#remixcn/ui/input.tsx'
+import { input } from '#remixcn/ui/input.tsx'
 
 let invalid = fieldErrorMessages(errors.email).length > 0
 
 <Field invalid={invalid}>
   <FieldLabel for="email">Billing email</FieldLabel>
-  <Input
+  <input
     id="email"
     name="email"
     type="email"
     required
     aria-invalid={invalid}
     aria-describedby={describedBy('email-hint', invalid && 'email-error')}
+    mix={input()}
   />
   <FieldDescription id="email-hint">The invoice and its reminders go here.</FieldDescription>
   <FieldError id="email-error" errors={errors.email} />

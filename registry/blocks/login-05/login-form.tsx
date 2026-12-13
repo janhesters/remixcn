@@ -8,7 +8,7 @@ import type { Handle } from 'remix/component'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
 import { Field, FieldDescription, FieldGroup, FieldLabel, FieldSeparator } from '#remixcn/ui/field.tsx'
-import { Input } from '#remixcn/ui/input.tsx'
+import { input } from '#remixcn/ui/input.tsx'
 
 import { AppleIcon, GalleryIcon, GoogleIcon } from '#remixcn/components/blocks/login-05/icons.tsx'
 
@@ -129,7 +129,15 @@ export function LoginForm(handle: Handle<LoginFormProps>) {
             </div>
             <Field>
               <FieldLabel for="email">Email</FieldLabel>
-              <Input id="email" name="email" type="email" autocomplete="email" placeholder="m@example.com" required />
+              <input
+                id="email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="m@example.com"
+                required
+                mix={input()}
+              />
             </Field>
             <Field>
               <button type="submit" disabled={!action && !listening} mix={button()}>

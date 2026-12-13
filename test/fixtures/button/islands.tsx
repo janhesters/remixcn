@@ -5,7 +5,7 @@ import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { button } from '#remixcn/ui/button.tsx'
-import { Input } from '#remixcn/ui/input.tsx'
+import { input } from '#remixcn/ui/input.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const formStyles = css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', justifyItems: 'start', gap: space(3) })
@@ -35,7 +35,7 @@ export const PressGuard = clientEntry(import.meta.url, function PressGuard(handl
 
   return () => (
     <form action={handle.props.action} method="post" mix={formStyles}>
-      <Input name="reference" aria-label="Reference" defaultValue="INV-1024" />
+      <input name="reference" aria-label="Reference" defaultValue="INV-1024" mix={input()} />
       <div mix={rowStyles}>
         <button
           type="submit"

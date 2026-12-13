@@ -9,9 +9,8 @@ import { buttonGroupItem, fieldItem, focusRing, keptRadius, mergeStyles, transit
 import type { Styles } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
 import type { ButtonOptions, ButtonSize, ButtonVariant } from '#remixcn/ui/button.tsx'
-import { Input } from '#remixcn/ui/input.tsx'
-import type { InputProps } from '#remixcn/ui/input.tsx'
-import { Textarea } from '#remixcn/ui/textarea.tsx'
+import { input } from '#remixcn/ui/input.tsx'
+import { textarea } from '#remixcn/ui/textarea.tsx'
 
 // The group draws one box around a native input or textarea and the addons
 // beside it. The control keeps its own element, events, refs and form value:
@@ -305,25 +304,27 @@ const inputRule = css(
 const textareaRule = css(mergeStyles(controlBase, { paddingBlock: space(2), resize: 'none' }))
 
 /**
- * An Input for the group, marked data-slot="input-group-control". Every
- * native attribute, event, ref and mixin reaches the native input, as on Input.
+ * A native input with input()'s look for the group, marked
+ * data-slot="input-group-control". Every native attribute, event, ref and
+ * mixin reaches the native input.
  */
-export function InputGroupInput(handle: Handle<InputProps>) {
+export function InputGroupInput(handle: Handle<Props<'input'>>) {
   return () => {
     let { mix, ...props } = handle.props
 
-    return <Input {...props} data-slot="input-group-control" mix={[inputRule, mix]} />
+    return <input {...props} data-slot="input-group-control" mix={[input(), inputRule, mix]} />
   }
 }
 
 /**
- * A Textarea for the group, marked data-slot="input-group-control". Every
- * native attribute, event, ref and mixin reaches the native textarea, as on Textarea.
+ * A native textarea with textarea()'s look for the group, marked
+ * data-slot="input-group-control". Every native attribute, event, ref and
+ * mixin reaches the native textarea.
  */
 export function InputGroupTextarea(handle: Handle<Props<'textarea'>>) {
   return () => {
     let { mix, ...props } = handle.props
 
-    return <Textarea {...props} data-slot="input-group-control" mix={[textareaRule, mix]} />
+    return <textarea {...props} data-slot="input-group-control" mix={[textarea(), textareaRule, mix]} />
   }
 }

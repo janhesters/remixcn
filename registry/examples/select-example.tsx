@@ -16,7 +16,7 @@ import {
   DialogTrigger,
 } from '#remixcn/ui/dialog.tsx'
 import { Field, FieldContent, FieldDescription, FieldError, FieldGroup, FieldLabel } from '#remixcn/ui/field.tsx'
-import { Input } from '#remixcn/ui/input.tsx'
+import { input } from '#remixcn/ui/input.tsx'
 import { Item, ItemContent, ItemDescription, ItemTitle } from '#remixcn/ui/item.tsx'
 import { NativeSelect, NativeSelectOption } from '#remixcn/ui/native-select.tsx'
 import {
@@ -543,7 +543,7 @@ const filters = [
 export const SelectInline = clientEntry(import.meta.url, function SelectInline() {
   return () => (
     <div mix={rowStyles}>
-      <Input aria-label="Search" placeholder="Search..." mix={growStyles} />
+      <input aria-label="Search" placeholder="Search..." mix={[input(), growStyles]} />
       <Select>
         <SelectTrigger aria-label="Filter" mix={narrowStyles}>
           <SelectValue />

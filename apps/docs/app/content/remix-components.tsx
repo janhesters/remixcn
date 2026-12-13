@@ -137,13 +137,17 @@ import { button } from '#remixcn/ui/button.tsx'
         <Snippet
           title="TSX"
           code={`import { ref } from 'remix/component'
+import { input } from '#remixcn/ui/input.tsx'
 
-<Input
+<input
   name="email"
-  mix={ref((input, signal) => {
-    input.focus()
-    signal.addEventListener('abort', () => console.log('removed'))
-  })}
+  mix={[
+    input(),
+    ref((element, signal) => {
+      element.focus()
+      signal.addEventListener('abort', () => console.log('removed'))
+    }),
+  ]}
 />`}
           label="a ref mixin"
         />

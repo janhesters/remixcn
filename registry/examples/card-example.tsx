@@ -10,8 +10,8 @@ import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { Badge } from '#remixcn/ui/badge.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
-import { Input } from '#remixcn/ui/input.tsx'
-import { Label } from '#remixcn/ui/label.tsx'
+import { input } from '#remixcn/ui/input.tsx'
+import { label } from '#remixcn/ui/label.tsx'
 import { ToggleGroup, ToggleGroupItem, toggleGroupChangeType } from '#remixcn/ui/toggle-group.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -101,17 +101,21 @@ function LoginCard(
           <form id={form} action={action} method="post">
             <div mix={loginFieldsStyles}>
               <div mix={loginFieldStyles}>
-                <Label for={email}>{text.email}</Label>
-                <Input id={email} name="email" type="email" placeholder="m@example.com" required />
+                <label for={email} mix={label()}>
+                  {text.email}
+                </label>
+                <input id={email} name="email" type="email" placeholder="m@example.com" required mix={input()} />
               </div>
               <div mix={loginFieldStyles}>
                 <div mix={loginLabelRowStyles}>
-                  <Label for={password}>{text.password}</Label>
+                  <label for={password} mix={label()}>
+                    {text.password}
+                  </label>
                   <a href="#" mix={forgotStyles}>
                     {text.forgotPassword}
                   </a>
                 </div>
-                <Input id={password} name="password" type="password" required />
+                <input id={password} name="password" type="password" required mix={input()} />
               </div>
             </div>
           </form>

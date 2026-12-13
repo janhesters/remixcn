@@ -31,8 +31,8 @@ import {
 } from '#remixcn/ui/drawer.tsx'
 import type { DrawerSnapPoint, DrawerSnapPointChangeReason, DrawerSwipeDirection } from '#remixcn/ui/drawer.tsx'
 import { Field, FieldContent, FieldDescription, FieldLabel, FieldTitle } from '#remixcn/ui/field.tsx'
-import { Input } from '#remixcn/ui/input.tsx'
-import { Label } from '#remixcn/ui/label.tsx'
+import { input } from '#remixcn/ui/input.tsx'
+import { label } from '#remixcn/ui/label.tsx'
 import { RadioGroup, RadioGroupItem } from '#remixcn/ui/radio-group.tsx'
 import { toast } from '#remixcn/ui/sonner.tsx'
 
@@ -417,12 +417,16 @@ function ProfileForm(handle: Handle<{ padded?: boolean }>) {
     return (
       <form method="post" mix={[profileFormStyles, handle.props.padded ? profileDrawerForm : undefined]}>
         <div mix={profileFieldStyles}>
-          <Label for={`${id}-email`}>Email</Label>
-          <Input type="email" id={`${id}-email`} name="email" defaultValue="shadcn@example.com" />
+          <label for={`${id}-email`} mix={label()}>
+            Email
+          </label>
+          <input type="email" id={`${id}-email`} name="email" defaultValue="shadcn@example.com" mix={input()} />
         </div>
         <div mix={profileFieldStyles}>
-          <Label for={`${id}-username`}>Username</Label>
-          <Input id={`${id}-username`} name="username" defaultValue="@shadcn" />
+          <label for={`${id}-username`} mix={label()}>
+            Username
+          </label>
+          <input id={`${id}-username`} name="username" defaultValue="@shadcn" mix={input()} />
         </div>
         <button type="submit" mix={button()}>
           Save changes

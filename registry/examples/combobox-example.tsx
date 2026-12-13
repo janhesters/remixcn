@@ -37,7 +37,7 @@ import {
   DialogTrigger,
 } from '#remixcn/ui/dialog.tsx'
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '#remixcn/ui/field.tsx'
-import { Input } from '#remixcn/ui/input.tsx'
+import { input } from '#remixcn/ui/input.tsx'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '#remixcn/ui/input-group.tsx'
 import { Item, ItemContent, ItemDescription, ItemTitle } from '#remixcn/ui/item.tsx'
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '#remixcn/ui/select.tsx'
@@ -668,7 +668,7 @@ export const ComboboxWithOtherInputs = clientEntry(import.meta.url, function Com
         Select a framework
         <ChevronDownIcon />
       </button>
-      <Input aria-label="Framework, input" placeholder="Select a framework" mix={otherWidth} />
+      <input aria-label="Framework, input" placeholder="Select a framework" mix={[input(), otherWidth]} />
       <InputGroup mix={otherWidth}>
         <InputGroupInput aria-label="Framework, input group" placeholder="Select a framework" />
         <InputGroupAddon align="inline-end">

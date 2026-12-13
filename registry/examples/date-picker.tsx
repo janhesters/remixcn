@@ -20,7 +20,7 @@ import { button } from '#remixcn/ui/button.tsx'
 import { Calendar, getCalendarFocusTarget } from '#remixcn/ui/calendar.tsx'
 import type { CalendarLabels, DateRange } from '#remixcn/ui/calendar.tsx'
 import { describedBy, Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '#remixcn/ui/field.tsx'
-import { Input } from '#remixcn/ui/input.tsx'
+import { input } from '#remixcn/ui/input.tsx'
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '#remixcn/ui/input-group.tsx'
 import { Popover, PopoverContent, popoverOpenChangeType, PopoverTrigger, popoverTrigger } from '#remixcn/ui/popover.tsx'
 
@@ -531,13 +531,13 @@ export const DatePickerTime = clientEntry(import.meta.url, function DatePickerTi
         </Field>
         <Field mix={timeFieldStyles}>
           <FieldLabel for={timeId}>Time</FieldLabel>
-          <Input
+          <input
             type="time"
             id={timeId}
             name={name ? `${name}-time` : undefined}
             step={1}
             defaultValue="10:30:00"
-            mix={timeInputStyles}
+            mix={[input(), timeInputStyles]}
           />
         </Field>
       </FieldGroup>

@@ -7,8 +7,8 @@ import type { Handle } from 'remix/component'
 
 import { button } from '#remixcn/ui/button.tsx'
 import { Field, FieldGroup, FieldLabel } from '#remixcn/ui/field.tsx'
-import { Input } from '#remixcn/ui/input.tsx'
-import { Label } from '#remixcn/ui/label.tsx'
+import { input } from '#remixcn/ui/input.tsx'
+import { label } from '#remixcn/ui/label.tsx'
 import {
   Popover,
   PopoverClose,
@@ -72,10 +72,12 @@ export const PopoverDemo = clientEntry(import.meta.url, function PopoverDemo(han
             <PopoverDescription>Set the dimensions for the layer.</PopoverDescription>
           </PopoverHeader>
           <div mix={demoGrid(2)}>
-            {fields.map(([name, label, value]) => (
+            {fields.map(([name, title, value]) => (
               <div key={name} mix={demoRow}>
-                <Label for={`${handle.id}-${name}`}>{label}</Label>
-                <Input id={`${handle.id}-${name}`} defaultValue={value} mix={demoInput} />
+                <label for={`${handle.id}-${name}`} mix={label()}>
+                  {title}
+                </label>
+                <input id={`${handle.id}-${name}`} defaultValue={value} mix={[input(), demoInput]} />
               </div>
             ))}
           </div>
@@ -150,13 +152,13 @@ export const PopoverWithForm = clientEntry(import.meta.url, function PopoverWith
             <FieldLabel for={`${handle.id}-width`} mix={halfStyles}>
               Width
             </FieldLabel>
-            <Input id={`${handle.id}-width`} mix={rowInputStyles} defaultValue="100%" />
+            <input id={`${handle.id}-width`} mix={[input(), rowInputStyles]} defaultValue="100%" />
           </Field>
           <Field orientation="horizontal" mix={oneRowStyles}>
             <FieldLabel for={`${handle.id}-height`} mix={halfStyles}>
               Height
             </FieldLabel>
-            <Input id={`${handle.id}-height`} mix={rowInputStyles} defaultValue="25px" />
+            <input id={`${handle.id}-height`} mix={[input(), rowInputStyles]} defaultValue="25px" />
           </Field>
         </FieldGroup>
       </PopoverContent>

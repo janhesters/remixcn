@@ -6,14 +6,14 @@ import { css } from 'remix/component'
 
 import { button } from '#remixcn/ui/button.tsx'
 import { Field, FieldDescription, FieldLabel } from '#remixcn/ui/field.tsx'
-import { Textarea } from '#remixcn/ui/textarea.tsx'
+import { textarea } from '#remixcn/ui/textarea.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const stackStyles = css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', width: '100%', gap: space(2) })
 
 /** A textarea that grows with its text where the browser supports it. */
 export function TextareaBasic() {
-  return () => <Textarea name="message" aria-label="Message" placeholder="Type your message here." />
+  return () => <textarea name="message" aria-label="Message" placeholder="Type your message here." mix={textarea()} />
 }
 
 /** A label, a description and the textarea, as a field lays them out. */
@@ -22,11 +22,12 @@ export function TextareaField() {
     <Field>
       <FieldLabel for="textarea-message">Message</FieldLabel>
       <FieldDescription id="textarea-message-hint">Enter your message below.</FieldDescription>
-      <Textarea
+      <textarea
         id="textarea-message"
         name="message"
         placeholder="Type your message here."
         aria-describedby="textarea-message-hint"
+        mix={textarea()}
       />
     </Field>
   )
@@ -37,7 +38,13 @@ export function TextareaDisabled() {
   return () => (
     <Field disabled>
       <FieldLabel for="textarea-demo-disabled">Message</FieldLabel>
-      <Textarea id="textarea-demo-disabled" name="message" placeholder="Type your message here." disabled />
+      <textarea
+        id="textarea-demo-disabled"
+        name="message"
+        placeholder="Type your message here."
+        disabled
+        mix={textarea()}
+      />
     </Field>
   )
 }
@@ -47,12 +54,13 @@ export function TextareaInvalid() {
   return () => (
     <Field invalid>
       <FieldLabel for="textarea-invalid">Message</FieldLabel>
-      <Textarea
+      <textarea
         id="textarea-invalid"
         name="message"
         placeholder="Type your message here."
         aria-invalid={true}
         aria-describedby="textarea-invalid-hint"
+        mix={textarea()}
       />
       <FieldDescription id="textarea-invalid-hint">Please enter a valid message.</FieldDescription>
     </Field>
@@ -63,7 +71,7 @@ export function TextareaInvalid() {
 export function TextareaButton() {
   return () => (
     <div mix={stackStyles}>
-      <Textarea name="message" aria-label="Message" placeholder="Type your message here." />
+      <textarea name="message" aria-label="Message" placeholder="Type your message here." mix={textarea()} />
       <button mix={button()}>Send message</button>
     </div>
   )
@@ -74,12 +82,13 @@ export function TextareaRtl() {
   return () => (
     <Field dir="rtl" lang="ar">
       <FieldLabel for="textarea-rtl-feedback">التعليقات</FieldLabel>
-      <Textarea
+      <textarea
         id="textarea-rtl-feedback"
         name="feedback"
         placeholder="تعليقاتك تساعدنا على التحسين..."
         rows={4}
         aria-describedby="textarea-rtl-feedback-hint"
+        mix={textarea()}
       />
       <FieldDescription id="textarea-rtl-feedback-hint">شاركنا أفكارك حول خدمتنا.</FieldDescription>
     </Field>
@@ -91,7 +100,13 @@ export function TextareaWithLabel() {
   return () => (
     <Field>
       <FieldLabel for="textarea-demo-message">Message</FieldLabel>
-      <Textarea id="textarea-demo-message" name="message" placeholder="Type your message here." rows={6} />
+      <textarea
+        id="textarea-demo-message"
+        name="message"
+        placeholder="Type your message here."
+        rows={6}
+        mix={textarea()}
+      />
     </Field>
   )
 }
@@ -101,13 +116,14 @@ export function TextareaWithDescription() {
   return () => (
     <Field>
       <FieldLabel for="textarea-demo-note">Note on the invoice</FieldLabel>
-      <Textarea
+      <textarea
         id="textarea-demo-note"
         name="note"
         placeholder="Thanks for your order."
         rows={6}
         maxLength={500}
         aria-describedby="textarea-demo-note-hint"
+        mix={textarea()}
       />
       <FieldDescription id="textarea-demo-note-hint">Up to 500 characters, printed under the total.</FieldDescription>
     </Field>

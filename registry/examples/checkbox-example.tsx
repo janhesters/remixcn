@@ -20,7 +20,7 @@ import {
   FieldSet,
   FieldTitle,
 } from '#remixcn/ui/field.tsx'
-import { Label } from '#remixcn/ui/label.tsx'
+import { label } from '#remixcn/ui/label.tsx'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '#remixcn/ui/table.tsx'
 
 // Widths of shadcn's demos, which shrink with a narrow screen.
@@ -41,7 +41,9 @@ export function CheckboxDemo() {
     <FieldGroup mix={styles.wide}>
       <Field orientation="horizontal">
         <Checkbox id="terms-checkbox" name="terms-checkbox" />
-        <Label for="terms-checkbox">Accept terms and conditions</Label>
+        <label for="terms-checkbox" mix={label()}>
+          Accept terms and conditions
+        </label>
       </Field>
       <Field orientation="horizontal">
         <Checkbox
@@ -263,7 +265,9 @@ export function CheckboxRtl() {
     <FieldGroup dir="rtl" lang="ar" mix={styles.wide}>
       <Field orientation="horizontal">
         <Checkbox id="terms-checkbox-rtl" name="terms-checkbox" />
-        <Label for="terms-checkbox-rtl">قبول الشروط والأحكام</Label>
+        <label for="terms-checkbox-rtl" mix={label()}>
+          قبول الشروط والأحكام
+        </label>
       </Field>
       <Field orientation="horizontal">
         <Checkbox

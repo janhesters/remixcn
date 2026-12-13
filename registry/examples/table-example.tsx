@@ -15,7 +15,7 @@ import { Badge } from '#remixcn/ui/badge.tsx'
 import type { BadgeVariant } from '#remixcn/ui/badge.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '#remixcn/ui/dropdown-menu.tsx'
-import { Input } from '#remixcn/ui/input.tsx'
+import { input } from '#remixcn/ui/input.tsx'
 import { NativeSelect, NativeSelectOption } from '#remixcn/ui/native-select.tsx'
 import {
   Table,
@@ -278,13 +278,13 @@ export function TableWithInput() {
           <TableRow key={item.id}>
             <TableCell mix={strong}>{item.product}</TableCell>
             <TableCell>
-              <Input
+              <input
                 type="number"
                 name={`quantity-${item.id}`}
                 aria-label={`Quantity of ${item.product}`}
                 defaultValue={item.quantity}
                 min="0"
-                mix={compactInput}
+                mix={[input(), compactInput]}
               />
             </TableCell>
             <TableCell mix={numeric}>{item.price}</TableCell>

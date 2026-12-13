@@ -6,7 +6,7 @@ import { css, on } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 
 import type { IconProps } from '#remixcn/lib/icons.tsx'
-import { Label } from '#remixcn/ui/label.tsx'
+import { label } from '#remixcn/ui/label.tsx'
 import {
   getSidebarContext,
   Sidebar,
@@ -331,7 +331,7 @@ export function AppSidebar(handle: Handle<SidebarProps>) {
                 <h2 id="mail-folder" mix={styles.title}>
                   {active.title}
                 </h2>
-                <Label mix={styles.unreads}>
+                <label mix={[label(), styles.unreads]}>
                   <span>Unreads</span>
                   <Switch
                     name="unread"
@@ -341,7 +341,7 @@ export function AppSidebar(handle: Handle<SidebarProps>) {
                       handle.update()
                     })}
                   />
-                </Label>
+                </label>
               </div>
               <form role="search" mix={on('submit', (event) => event.preventDefault())}>
                 <SidebarInput

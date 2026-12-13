@@ -60,7 +60,7 @@ import {
   FieldSet,
   FieldTitle,
 } from '../../../../registry/ui/field.tsx'
-import { Input } from '../../../../registry/ui/input.tsx'
+import { input } from '../../../../registry/ui/input.tsx'
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from '../../../../registry/ui/input-group.tsx'
 import {
   Item,
@@ -71,7 +71,7 @@ import {
   ItemTitle,
   itemVariants,
 } from '../../../../registry/ui/item.tsx'
-import { Label } from '../../../../registry/ui/label.tsx'
+import { label } from '../../../../registry/ui/label.tsx'
 import { Progress } from '../../../../registry/ui/progress.tsx'
 import { RadioGroup, RadioGroupItem } from '../../../../registry/ui/radio-group.tsx'
 import {
@@ -259,7 +259,13 @@ export function AccountAccess() {
         <FieldGroup>
           <Field>
             <FieldLabel for="c01-email-address">Email Address</FieldLabel>
-            <Input id="c01-email-address" type="email" autocomplete="off" defaultValue="artist@studio.example" />
+            <input
+              id="c01-email-address"
+              type="email"
+              autocomplete="off"
+              defaultValue="artist@studio.example"
+              mix={input()}
+            />
           </Field>
           <Field>
             <div mix={s.spread}>
@@ -268,7 +274,13 @@ export function AccountAccess() {
                 Forgot?
               </a>
             </div>
-            <Input id="c01-current-password" type="password" autocomplete="off" defaultValue="demo-password" />
+            <input
+              id="c01-current-password"
+              type="password"
+              autocomplete="off"
+              defaultValue="demo-password"
+              mix={input()}
+            />
           </Field>
         </FieldGroup>
       </CardContent>
@@ -448,9 +460,9 @@ export function CoverArt(handle: Handle) {
   return () => (
     <Card data-canvas-cover-art-card="">
       <CardContent mix={s.column3}>
-        <Label for="c01-cover-art" mix={styles.coverLabel}>
+        <label for="c01-cover-art" mix={[label(), styles.coverLabel]}>
           Cover Art
-        </Label>
+        </label>
         <Item variant="outline" mix={styles.dropZone}>
           <label for="c01-cover-art" mix={styles.dropLabel}>
             <ImageIcon />
@@ -533,7 +545,12 @@ export function ReceivingMethod() {
         <FieldGroup>
           <Field>
             <FieldLabel for="c01-account-holder">Account Holder Name</FieldLabel>
-            <Input id="c01-account-holder" autocomplete="off" defaultValue="Synthetic Horizons Music LLC" />
+            <input
+              id="c01-account-holder"
+              autocomplete="off"
+              defaultValue="Synthetic Horizons Music LLC"
+              mix={input()}
+            />
           </Field>
           <FieldSet>
             <FieldLegend variant="label">Receiving Method</FieldLegend>
@@ -560,7 +577,7 @@ export function ReceivingMethod() {
           </FieldSet>
           <Field>
             <FieldLabel for="c01-iban">IBAN / Account Number</FieldLabel>
-            <Input id="c01-iban" autocomplete="off" placeholder="DE89 3704 0044 ...." />
+            <input id="c01-iban" autocomplete="off" placeholder="DE89 3704 0044 ...." mix={input()} />
           </Field>
         </FieldGroup>
       </CardContent>

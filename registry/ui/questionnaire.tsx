@@ -9,8 +9,7 @@ import { CheckIcon, CircleAlertIcon } from '#remixcn/lib/icons.tsx'
 import { focusRing, keptRadius, mergeStyles, transition } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
 import type { ButtonSize, ButtonVariant } from '#remixcn/ui/button.tsx'
-import { Input } from '#remixcn/ui/input.tsx'
-import type { InputProps } from '#remixcn/ui/input.tsx'
+import { input } from '#remixcn/ui/input.tsx'
 import { Spinner } from '#remixcn/ui/spinner.tsx'
 
 // One question at a time, in one native form. Each question is a fieldset
@@ -1838,11 +1837,12 @@ export type QuestionnaireInputType =
   | 'week'
 
 export interface QuestionnaireInputProps extends Omit<
-  InputProps,
-  'type' | 'name' | 'form' | 'value' | 'defaultValue' | 'list'
+  Props<'input'>,
+  'type' | 'name' | 'form' | 'value' | 'defaultValue' | 'list' | 'role' | 'checked' | 'defaultChecked' | 'indeterminate'
 > {
   /** A text-entry type. Without one, text. */
   type?: QuestionnaireInputType
+  role?: 'combobox' | 'searchbox' | 'spinbutton' | 'textbox'
 }
 
 /**
@@ -1864,9 +1864,9 @@ export function QuestionnaireInput(handle: Handle<QuestionnaireInputProps>) {
 
     return (
       <div data-slot="questionnaire-input-wrapper" mix={inputWrapperRule}>
-        <Input
-          {...props}
-          type={type}
+        <input
+          // Remix types an input's props by its type, one literal at a time, so a type chosen at run time needs the general props.
+          {...({ ...props, type } as Props<'input'>)}
           data-slot="questionnaire-input"
           data-filled={answered ? '' : undefined}
           data-empty={answered ? undefined : ''}
@@ -1880,6 +1880,7 @@ export function QuestionnaireInput(handle: Handle<QuestionnaireInputProps>) {
           aria-invalid={item.invalid ? 'true' : undefined}
           aria-keyshortcuts={running && answered && !disabled ? 'Enter' : undefined}
           mix={[
+            input(),
             mix,
             on('input', (event) => {
               let input = event.currentTarget as HTMLInputElement

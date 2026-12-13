@@ -38,12 +38,13 @@ export const snippets = {
 
 <Field invalid={state.email.invalid}>
   <FieldLabel for={id('email')}>Billing email (required)</FieldLabel>
-  <Input
+  <input
     {...control('email', 'hint')}
     type="email"
     defaultValue={values.email}
     autocomplete="email"
     required
+    mix={input()}
   />
   <FieldDescription id={id('email-hint')}>The invoice and its reminders go here.</FieldDescription>
   <FieldError id={id('email-error')} errors={state.email.errors} />

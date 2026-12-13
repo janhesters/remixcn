@@ -9,7 +9,7 @@ import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
 import { Field, FieldDescription, FieldGroup, FieldLabel } from '#remixcn/ui/field.tsx'
-import { Input } from '#remixcn/ui/input.tsx'
+import { input } from '#remixcn/ui/input.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 
@@ -93,13 +93,14 @@ export function LoginForm(handle: Handle<LoginFormProps>) {
               <FieldGroup>
                 <Field>
                   <FieldLabel for="email">Email</FieldLabel>
-                  <Input
+                  <input
                     id="email"
                     name="email"
                     type="email"
                     autocomplete="username"
                     placeholder="m@example.com"
                     required
+                    mix={input()}
                   />
                 </Field>
                 <Field>
@@ -109,7 +110,14 @@ export function LoginForm(handle: Handle<LoginFormProps>) {
                       Forgot your password?
                     </a>
                   </div>
-                  <Input id="password" name="password" type="password" autocomplete="current-password" required />
+                  <input
+                    id="password"
+                    name="password"
+                    type="password"
+                    autocomplete="current-password"
+                    required
+                    mix={input()}
+                  />
                 </Field>
                 <Field>
                   <button type="submit" disabled={!action && !listening} mix={button()}>

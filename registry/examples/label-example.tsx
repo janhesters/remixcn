@@ -19,10 +19,10 @@ import {
   FieldSeparator,
   FieldSet,
 } from '#remixcn/ui/field.tsx'
-import { Input } from '#remixcn/ui/input.tsx'
-import { Label } from '#remixcn/ui/label.tsx'
+import { input } from '#remixcn/ui/input.tsx'
+import { label } from '#remixcn/ui/label.tsx'
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '#remixcn/ui/select.tsx'
-import { Textarea } from '#remixcn/ui/textarea.tsx'
+import { textarea } from '#remixcn/ui/textarea.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 
@@ -47,7 +47,9 @@ export function LabelWithCheckbox() {
   return () => (
     <div mix={styles.row}>
       <Checkbox id="label-demo-terms" name="terms" />
-      <Label for="label-demo-terms">Accept terms and conditions</Label>
+      <label for="label-demo-terms" mix={label()}>
+        Accept terms and conditions
+      </label>
     </div>
   )
 }
@@ -91,15 +93,16 @@ export const LabelInField = clientEntry(import.meta.url, function LabelInField(h
           <FieldGroup>
             <Field>
               <FieldLabel for="label-checkout-card-name">Name on Card</FieldLabel>
-              <Input id="label-checkout-card-name" placeholder="Evil Rabbit" required />
+              <input id="label-checkout-card-name" placeholder="Evil Rabbit" required mix={input()} />
             </Field>
             <Field>
               <FieldLabel for="label-checkout-card-number">Card Number</FieldLabel>
-              <Input
+              <input
                 id="label-checkout-card-number"
                 placeholder="1234 5678 9012 3456"
                 required
                 aria-describedby="label-checkout-card-number-description"
+                mix={input()}
               />
               <FieldDescription id="label-checkout-card-number-description">
                 Enter your 16-digit card number
@@ -142,7 +145,7 @@ export const LabelInField = clientEntry(import.meta.url, function LabelInField(h
               </Field>
               <Field>
                 <FieldLabel for="label-checkout-cvv">CVV</FieldLabel>
-                <Input id="label-checkout-cvv" placeholder="123" required />
+                <input id="label-checkout-cvv" placeholder="123" required mix={input()} />
               </Field>
             </div>
           </FieldGroup>
@@ -164,11 +167,11 @@ export const LabelInField = clientEntry(import.meta.url, function LabelInField(h
           <FieldGroup>
             <Field>
               <FieldLabel for="label-checkout-comments">Comments</FieldLabel>
-              <Textarea
+              <textarea
                 id="label-checkout-comments"
                 name="comments"
                 placeholder="Add any additional comments"
-                mix={styles.fixedSize}
+                mix={[textarea(), styles.fixedSize]}
               />
             </Field>
           </FieldGroup>
@@ -194,7 +197,9 @@ export function LabelRtl() {
   return () => (
     <div dir="rtl" lang="ar" mix={styles.row}>
       <Checkbox id="label-demo-terms-rtl" name="terms" />
-      <Label for="label-demo-terms-rtl">قبول الشروط والأحكام</Label>
+      <label for="label-demo-terms-rtl" mix={label()}>
+        قبول الشروط والأحكام
+      </label>
     </div>
   )
 }
@@ -203,8 +208,16 @@ export function LabelRtl() {
 export function LabelWithInput() {
   return () => (
     <Field>
-      <Label for="label-demo-username">Username</Label>
-      <Input id="label-demo-username" name="username" placeholder="ada.lovelace" autocomplete="username" />
+      <label for="label-demo-username" mix={label()}>
+        Username
+      </label>
+      <input
+        id="label-demo-username"
+        name="username"
+        placeholder="ada.lovelace"
+        autocomplete="username"
+        mix={input()}
+      />
     </Field>
   )
 }
@@ -213,8 +226,10 @@ export function LabelWithInput() {
 export function LabelDisabled() {
   return () => (
     <Field disabled>
-      <Label for="label-demo-disabled">Workspace</Label>
-      <Input id="label-demo-disabled" name="workspace" placeholder="Acme Labs" disabled />
+      <label for="label-demo-disabled" mix={label()}>
+        Workspace
+      </label>
+      <input id="label-demo-disabled" name="workspace" placeholder="Acme Labs" disabled mix={input()} />
     </Field>
   )
 }
@@ -223,8 +238,10 @@ export function LabelDisabled() {
 export function LabelWithTextarea() {
   return () => (
     <Field>
-      <Label for="label-demo-message">Message</Label>
-      <Textarea id="label-demo-message" name="message" placeholder="Thanks for your order." />
+      <label for="label-demo-message" mix={label()}>
+        Message
+      </label>
+      <textarea id="label-demo-message" name="message" placeholder="Thanks for your order." mix={textarea()} />
     </Field>
   )
 }

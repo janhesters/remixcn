@@ -6,7 +6,7 @@ import { clientEntry, css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { button } from '#remixcn/ui/button.tsx'
-import { Label } from '#remixcn/ui/label.tsx'
+import { label } from '#remixcn/ui/label.tsx'
 import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from '#remixcn/ui/native-select.tsx'
 import {
   Popover,
@@ -37,7 +37,9 @@ export const CurrencyPopover = clientEntry(
               <PopoverDescription>What Acme Labs pays its next invoice in.</PopoverDescription>
             </PopoverHeader>
             <div mix={fieldStyles}>
-              <Label for={currency}>Currency</Label>
+              <label for={currency} mix={label()}>
+                Currency
+              </label>
               <NativeSelect id={currency} name="currency">
                 <NativeSelectOption value="" disabled>
                   Choose a currency

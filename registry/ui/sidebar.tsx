@@ -14,8 +14,7 @@ import { button } from '#remixcn/ui/button.tsx'
 import type { ButtonOptions } from '#remixcn/ui/button.tsx'
 import { getDialogContext } from '#remixcn/ui/dialog.tsx'
 import type { DialogChangeReason } from '#remixcn/ui/dialog.tsx'
-import { Input } from '#remixcn/ui/input.tsx'
-import type { InputProps } from '#remixcn/ui/input.tsx'
+import { input } from '#remixcn/ui/input.tsx'
 import { Separator } from '#remixcn/ui/separator.tsx'
 import type { SeparatorProps } from '#remixcn/ui/separator.tsx'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '#remixcn/ui/sheet.tsx'
@@ -934,11 +933,11 @@ const sidebarInputRule = css({
   boxShadow: 'none',
 })
 
-/** An Input in the sidebar, such as a search field. Give it a label, such as a visually hidden one. */
-export function SidebarInput(handle: Handle<InputProps>) {
+/** A native input with input()'s look in the sidebar, such as a search field. Give it a label, such as a visually hidden one. */
+export function SidebarInput(handle: Handle<Props<'input'>>) {
   return () => {
     let { mix, ...props } = handle.props
-    return <Input data-slot="sidebar-input" data-sidebar="input" {...props} mix={[sidebarInputRule, mix]} />
+    return <input data-slot="sidebar-input" data-sidebar="input" {...props} mix={[input(), sidebarInputRule, mix]} />
   }
 }
 

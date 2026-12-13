@@ -18,7 +18,7 @@ import {
   dropdownMenuTrigger,
 } from '#remixcn/ui/dropdown-menu.tsx'
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '#remixcn/ui/field.tsx'
-import { Input } from '#remixcn/ui/input.tsx'
+import { input } from '#remixcn/ui/input.tsx'
 import {
   InputGroup,
   InputGroupAddon,
@@ -30,7 +30,7 @@ import {
 import { Kbd, KbdGroup } from '#remixcn/ui/kbd.tsx'
 import { Popover, PopoverContent, popoverTrigger } from '#remixcn/ui/popover.tsx'
 import { Spinner } from '#remixcn/ui/spinner.tsx'
-import { Textarea } from '#remixcn/ui/textarea.tsx'
+import { textarea } from '#remixcn/ui/textarea.tsx'
 
 // Every example is a client entry, so a press on an addon focuses its control.
 
@@ -749,7 +749,7 @@ export const InputGroupBasic = clientEntry(import.meta.url, function InputGroupB
     <FieldGroup>
       <Field>
         <FieldLabel for="input-group-demo-plain">Customer (plain input)</FieldLabel>
-        <Input id="input-group-demo-plain" placeholder="Acme Labs" />
+        <input id="input-group-demo-plain" placeholder="Acme Labs" mix={input()} />
       </Field>
       <Field>
         <FieldLabel for="input-group-demo-group">Customer (input group)</FieldLabel>
@@ -1165,7 +1165,7 @@ export const InputGroupTextareas = clientEntry(import.meta.url, function InputGr
     <FieldGroup>
       <Field>
         <FieldLabel for="input-group-demo-textarea-plain">Note (plain textarea)</FieldLabel>
-        <Textarea id="input-group-demo-textarea-plain" placeholder="Thanks for your order." />
+        <textarea id="input-group-demo-textarea-plain" placeholder="Thanks for your order." mix={textarea()} />
       </Field>
       <Field>
         <FieldLabel for="input-group-demo-textarea">Note (input group)</FieldLabel>

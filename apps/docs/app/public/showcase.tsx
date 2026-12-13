@@ -64,7 +64,7 @@ import {
   SidebarSeparator,
 } from '../../../../registry/ui/sidebar.tsx'
 import { Switch } from '../../../../registry/ui/switch.tsx'
-import { Textarea } from '../../../../registry/ui/textarea.tsx'
+import { textarea } from '../../../../registry/ui/textarea.tsx'
 import { MessageScrollerDemo } from '../../../../registry/examples/message-scroller-example.tsx'
 
 import { keepShortcutFromPage } from './page-keys.ts'
@@ -206,7 +206,7 @@ export const UiElements = clientEntry(import.meta.url, function UiElements(handl
             </InputGroup>
           </Field>
           <Field>
-            <Textarea aria-label="Message" placeholder="Message" mix={styles.noResize} />
+            <textarea aria-label="Message" placeholder="Message" mix={[textarea(), styles.noResize]} />
           </Field>
         </FieldGroup>
         <div mix={styles.row}>
