@@ -8,7 +8,7 @@ import type { Handle, RemixNode } from 'remix/component'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { avatar } from '#remixcn/ui/avatar.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import { Card, CardContent, CardHeader } from '#remixcn/ui/card.tsx'
+import { card } from '#remixcn/ui/card.tsx'
 import { skeleton } from '#remixcn/ui/skeleton.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -105,15 +105,15 @@ const coverStyles = css({ width: '100%', aspectRatio: '16 / 9' })
 export function SkeletonCard() {
   return () => (
     <Loading label="Loading the card">
-      <Card mix={narrowStyles('20rem')}>
-        <CardHeader>
+      <div mix={[card(), narrowStyles('20rem')]}>
+        <div mix={card.header()}>
           <div aria-hidden="true" mix={[skeleton(), line('66.667%')]} />
           <div aria-hidden="true" mix={[skeleton(), line('50%')]} />
-        </CardHeader>
-        <CardContent>
+        </div>
+        <div mix={card.content()}>
           <div aria-hidden="true" mix={[skeleton(), coverStyles]} />
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     </Loading>
   )
 }

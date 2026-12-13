@@ -2,7 +2,7 @@
   "name": "aspect-ratio",
   "type": "registry:ui",
   "title": "Aspect Ratio",
-  "description": "Keeps its content at a width-to-height ratio with the native aspect-ratio property.",
-  "registryDependencies": ["@remixcn/theme"],
+  "description": "An aspectRatio() mixin that keeps your own element at a width-to-height ratio with the native aspect-ratio property.",
+  "registryDependencies": ["@remixcn/aspect-ratio-mixin", "@remixcn/theme"],
   "files": [{ "path": "registry/ui/aspect-ratio.tsx", "type": "registry:ui", "target": "@ui/aspect-ratio.tsx" }]
 }

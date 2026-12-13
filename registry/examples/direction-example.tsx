@@ -8,7 +8,7 @@ import type { Handle } from 'remix/component'
 import { badge } from '#remixcn/ui/badge.tsx'
 import { breadcrumb } from '#remixcn/ui/breadcrumb.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
+import { card } from '#remixcn/ui/card.tsx'
 import { directionOf } from '#remixcn/ui/direction.tsx'
 import type { Direction } from '#remixcn/ui/direction.tsx'
 import { input } from '#remixcn/ui/input.tsx'
@@ -76,15 +76,15 @@ export const DirectionDemo = clientEntry(import.meta.url, function DirectionDemo
     let password = `${handle.id}-password`
 
     return (
-      <Card dir="rtl" lang="ar" mix={loginCardStyles}>
-        <CardHeader>
-          <CardTitle level={3}>تسجيل الدخول إلى حسابك</CardTitle>
-          <CardDescription>أدخل بريدك الإلكتروني أدناه لتسجيل الدخول إلى حسابك</CardDescription>
-          <CardAction>
+      <div dir="rtl" lang="ar" mix={[card(), loginCardStyles]}>
+        <div mix={card.header()}>
+          <h3 mix={card.title()}>تسجيل الدخول إلى حسابك</h3>
+          <div mix={card.description()}>أدخل بريدك الإلكتروني أدناه لتسجيل الدخول إلى حسابك</div>
+          <div mix={card.action()}>
             <button mix={button({ variant: 'link' })}>إنشاء حساب</button>
-          </CardAction>
-        </CardHeader>
-        <CardContent>
+          </div>
+        </div>
+        <div mix={card.content()}>
           <form
             id={form}
             method="post"
@@ -114,8 +114,8 @@ export const DirectionDemo = clientEntry(import.meta.url, function DirectionDemo
               </div>
             </div>
           </form>
-        </CardContent>
-        <CardFooter mix={loginFooterStyles}>
+        </div>
+        <div mix={[card.footer(), loginFooterStyles]}>
           <button type="submit" form={form} mix={[button(), fullWidth]}>
             تسجيل الدخول
           </button>
@@ -123,8 +123,8 @@ export const DirectionDemo = clientEntry(import.meta.url, function DirectionDemo
           <p role="status" mix={[loginStatusStyles, fullWidth]}>
             {submitted ? 'هذا مثال، فلم يُرسَل شيء.' : ''}
           </p>
-        </CardFooter>
-      </Card>
+        </div>
+      </div>
     )
   }
 })
@@ -163,12 +163,12 @@ function InvoiceSummary(handle: Handle<{ locale: Locale }>) {
     let words = copy[handle.props.locale]
 
     return (
-      <Card size="sm">
-        <CardHeader>
-          <CardTitle level={3}>{words.title}</CardTitle>
-          <CardDescription>{words.due}</CardDescription>
-        </CardHeader>
-        <CardContent mix={stackStyles}>
+      <div mix={card({ size: 'sm' })}>
+        <div mix={card.header()}>
+          <h3 mix={card.title()}>{words.title}</h3>
+          <div mix={card.description()}>{words.due}</div>
+        </div>
+        <div mix={[card.content(), stackStyles]}>
           <nav aria-label={words.path}>
             <ol mix={breadcrumb()}>
               <li>
@@ -204,8 +204,8 @@ function InvoiceSummary(handle: Handle<{ locale: Locale }>) {
           <div mix={rowStyles}>
             <span mix={badge({ variant: 'secondary' })}>{words.sent}</span>
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     )
   }
 }

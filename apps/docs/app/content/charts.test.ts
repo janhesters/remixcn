@@ -36,8 +36,8 @@ describe('the charts gallery’s add commands', () => {
     )
     assert.deepEqual(
       chartInstalls([
-        "import { Card } from '#remixcn/ui/card.tsx'",
-        "import { Card } from '#remixcn/ui/card.tsx'\nimport { addDays } from '#remixcn/lib/civil-date.ts'",
+        "import { card } from '#remixcn/ui/card.tsx'",
+        "import { card } from '#remixcn/ui/card.tsx'\nimport { addDays } from '#remixcn/lib/civil-date.ts'",
       ]),
       ['card', 'civil-date'],
     )

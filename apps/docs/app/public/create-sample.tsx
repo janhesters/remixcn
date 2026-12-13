@@ -14,7 +14,7 @@ import type { PresetConfig } from '../../../../packages/cli/src/preset.ts'
 import { resolvePreset } from '../../../../packages/cli/src/preset-theme.ts'
 import { badge } from '../../../../registry/ui/badge.tsx'
 import { button } from '../../../../registry/ui/button.tsx'
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '../../../../registry/ui/card.tsx'
+import { card } from '../../../../registry/ui/card.tsx'
 import { menu, onMenuCheckedChange } from '../../../../registry/ui/dropdown-menu.tsx'
 import { field } from '../../../../registry/ui/field.tsx'
 import { input } from '../../../../registry/ui/input.tsx'
@@ -114,14 +114,14 @@ export const CreateSample = clientEntry(import.meta.url, function CreateSample(h
         data-icon-library={config.iconLibrary}
         mix={[styles.page, follow]}
       >
-        <Card mix={styles.card}>
-          <CardHeader>
-            <CardTitle level={1}>Ship your design system</CardTitle>
-            <CardDescription>
+        <div mix={[card(), styles.card]}>
+          <div mix={card.header()}>
+            <h1 mix={card.title()}>Ship your design system</h1>
+            <div mix={card.description()}>
               <span data-create-sample-style="">{resolved.style.label}</span>: {resolved.style.description}
-            </CardDescription>
-          </CardHeader>
-          <CardContent mix={styles.grid}>
+            </div>
+          </div>
+          <div mix={[card.content(), styles.grid]}>
             <div mix={field()}>
               <label for="create-sample-name" mix={field.label()}>
                 Project name
@@ -202,14 +202,14 @@ export const CreateSample = clientEntry(import.meta.url, function CreateSample(h
                 {resolved.menu.label}, {resolved.menu.accent === 'bold' ? 'bold' : 'subtle'} accent
               </dd>
             </dl>
-          </CardContent>
-          <CardFooter mix={styles.row}>
+          </div>
+          <div mix={[card.footer(), styles.row]}>
             <button mix={button({ variant: 'ghost' })}>Cancel</button>
             <a href={handle.props.docs} target="_top" mix={button({ variant: 'link' })}>
               Read the docs
             </a>
-          </CardFooter>
-        </Card>
+          </div>
+        </div>
       </main>
     )
   }

@@ -5,7 +5,7 @@
 import { clientEntry, css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
+import { card } from '#remixcn/ui/card.tsx'
 import { chart, ChartCenterLabel, chartStyle, ChartTooltipContent, Pie, PieChart, Sector } from '#remixcn/ui/chart.tsx'
 import type { ChartConfig, SectorShapeProps } from '#remixcn/ui/chart.tsx'
 import { onSelectChange, select } from '#remixcn/ui/select.tsx'
@@ -99,13 +99,13 @@ export const ChartPieInteractive = clientEntry(import.meta.url, function ChartPi
     let active = desktopData.find((item) => item.month === activeMonth)!
 
     return (
-      <Card mix={cardStyles} style={chartStyle(chartConfig)}>
-        <CardHeader mix={headerStyles}>
+      <div style={chartStyle(chartConfig)} mix={[card(), cardStyles]}>
+        <div mix={[card.header(), headerStyles]}>
           <div mix={titleStyles}>
-            <CardTitle level={3} id={`${handle.id}-title`}>
+            <h3 id={`${handle.id}-title`} mix={card.title()}>
               Pie Chart - Interactive
-            </CardTitle>
-            <CardDescription>January - June 2024</CardDescription>
+            </h3>
+            <div mix={card.description()}>January - June 2024</div>
           </div>
           <select.Context value={activeMonth} items={monthLabels}>
             <button
@@ -140,8 +140,8 @@ export const ChartPieInteractive = clientEntry(import.meta.url, function ChartPi
               <select.Options />
             </select>
           </select.Context>
-        </CardHeader>
-        <CardContent mix={contentStyles}>
+        </div>
+        <div mix={[card.content(), contentStyles]}>
           <chart.Context config={chartConfig}>
             <div mix={[chart.container(), containerStyles]}>
               <PieChart aria-labelledby={`${handle.id}-title`}>
@@ -160,8 +160,8 @@ export const ChartPieInteractive = clientEntry(import.meta.url, function ChartPi
               </PieChart>
             </div>
           </chart.Context>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     )
   }
 })

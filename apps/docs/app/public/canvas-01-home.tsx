@@ -12,15 +12,7 @@ import type { CivilDate } from '../../../../registry/lib/civil-date.ts'
 import { badge } from '../../../../registry/ui/badge.tsx'
 import { button } from '../../../../registry/ui/button.tsx'
 import { Calendar } from '../../../../registry/ui/calendar.tsx'
-import {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '../../../../registry/ui/card.tsx'
+import { card } from '../../../../registry/ui/card.tsx'
 import {
   Area,
   AreaChart,
@@ -225,12 +217,12 @@ const styles = {
 /** An email and a password filled in, a link for a forgotten password, and a Danger Zone link. */
 export function AccountAccess() {
   return () => (
-    <Card>
-      <CardHeader>
-        <CardTitle level={2}>Account Access</CardTitle>
-        <CardDescription>Update your credentials or re-authenticate.</CardDescription>
-      </CardHeader>
-      <CardContent>
+    <div mix={card()}>
+      <div mix={card.header()}>
+        <h2 mix={card.title()}>Account Access</h2>
+        <div mix={card.description()}>Update your credentials or re-authenticate.</div>
+      </div>
+      <div mix={card.content()}>
         <div mix={field.group()}>
           <div mix={field()}>
             <label for="c01-email-address" mix={field.label()}>
@@ -262,8 +254,8 @@ export function AccountAccess() {
             />
           </div>
         </div>
-      </CardContent>
-      <CardFooter mix={s.footerStackWide}>
+      </div>
+      <div mix={[card.footer(), s.footerStackWide]}>
         <button mix={[button(), s.full]}>
           <LockIcon data-icon="inline-start" />
           Update Security
@@ -280,8 +272,8 @@ export function AccountAccess() {
             <ArrowRightIcon />
           </span>
         </a>
-      </CardFooter>
-    </Card>
+      </div>
+    </div>
   )
 }
 
@@ -306,30 +298,28 @@ const activityConfig = { amount: { label: 'Activity', color: 'var(--chart-2)' } 
 export function CardOverview() {
   return () => (
     <div mix={styles.pairTight}>
-      <Card>
-        <CardContent>
-          <CardDescription>Card Balance</CardDescription>
-          <CardTitle level={2} mix={styles.small}>
-            US$12.94
-          </CardTitle>
-          <CardDescription mix={s.tabular}>US$11,337.06 Available</CardDescription>
-        </CardContent>
-      </Card>
-      <Card>
-        <CardContent mix={styles.between}>
+      <div mix={card()}>
+        <div mix={card.content()}>
+          <div mix={card.description()}>Card Balance</div>
+          <h2 mix={[card.title(), styles.small]}>US$12.94</h2>
+          <div mix={[card.description(), s.tabular]}>US$11,337.06 Available</div>
+        </div>
+      </div>
+      <div mix={card()}>
+        <div mix={[card.content(), styles.between]}>
           <div mix={s.column2}>
-            <CardDescription>Payment Due</CardDescription>
-            <CardTitle level={2} mix={styles.small}>
-              1 Apr
-            </CardTitle>
+            <div mix={card.description()}>Payment Due</div>
+            <h2 mix={[card.title(), styles.small]}>1 Apr</h2>
           </div>
           <button mix={[button({ variant: 'outline', size: 'sm' }), styles.payEarly]}>Pay Early</button>
-        </CardContent>
-      </Card>
-      <Card mix={styles.spanBoth}>
-        <CardContent mix={s.column2}>
+        </div>
+      </div>
+      <div mix={[card(), styles.spanBoth]}>
+        <div mix={[card.content(), s.column2]}>
           <div mix={s.spread}>
-            <CardDescription id="c01-activity-title">Yearly Activity</CardDescription>
+            <div id="c01-activity-title" mix={card.description()}>
+              Yearly Activity
+            </div>
             <span mix={badge({ variant: 'secondary' })}>+US$0.25 Daily Rewards</span>
           </div>
           <chart.Context config={activityConfig}>
@@ -353,8 +343,8 @@ export function CardOverview() {
               </BarChart>
             </div>
           </chart.Context>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     </div>
   )
 }
@@ -398,15 +388,15 @@ function AccountSelect(handle: Handle<{ id: string; accounts: typeof fromAccount
 /** An amount, the accounts to move it between, and what the transfer costs. */
 export function TransferFunds() {
   return () => (
-    <Card>
-      <CardHeader>
-        <CardTitle level={2}>Transfer Funds</CardTitle>
-        <CardDescription>Move money between your connected accounts.</CardDescription>
-        <CardAction>
+    <div mix={card()}>
+      <div mix={card.header()}>
+        <h2 mix={card.title()}>Transfer Funds</h2>
+        <div mix={card.description()}>Move money between your connected accounts.</div>
+        <div mix={card.action()}>
           <DismissButton label="Dismiss transfer funds" />
-        </CardAction>
-      </CardHeader>
-      <CardContent>
+        </div>
+      </div>
+      <div mix={card.content()}>
         <div mix={field.group()}>
           <div mix={field()}>
             <label for="c01-transfer-amount" mix={field.label()}>
@@ -441,11 +431,11 @@ export function TransferFunds() {
             </div>
           </div>
         </div>
-      </CardContent>
-      <CardFooter>
+      </div>
+      <div mix={card.footer()}>
         <button mix={[button(), s.full]}>Confirm Transfer</button>
-      </CardFooter>
-    </Card>
+      </div>
+    </div>
   )
 }
 
@@ -454,8 +444,8 @@ export function CoverArt(handle: Handle) {
   let chosen = ''
 
   return () => (
-    <Card data-canvas-cover-art-card="">
-      <CardContent mix={s.column3}>
+    <div data-canvas-cover-art-card="" mix={card()}>
+      <div mix={[card.content(), s.column3]}>
         <label for="c01-cover-art" mix={[label(), styles.coverLabel]}>
           Cover Art
         </label>
@@ -479,33 +469,33 @@ export function CoverArt(handle: Handle) {
             }),
           ]}
         />
-      </CardContent>
-      <CardFooter mix={s.footerStack}>
+      </div>
+      <div mix={[card.footer(), s.footerStack]}>
         <label for="c01-cover-art" mix={[button({ variant: 'secondary' }), styles.uploadButton]}>
           Upload Artwork
         </label>
-        <CardDescription id="c01-cover-art-hint" mix={styles.fileNote}>
+        <div id="c01-cover-art-hint" mix={[card.description(), styles.fileNote]}>
           Minimum 3000 × 3000px
           <br />
           JPEG or PNG only
-        </CardDescription>
+        </div>
         <p role="status" data-canvas-cover-art="" mix={styles.chosen}>
           {chosen}
         </p>
-      </CardFooter>
-    </Card>
+      </div>
+    </div>
   )
 }
 
 /** A card that waits for its content: skeletons of a title, a picture, three lines and two buttons. */
 export function LoadingCard() {
   return () => (
-    <Card role="status" aria-busy="true" aria-label="Loading">
-      <CardHeader>
+    <div role="status" aria-busy="true" aria-label="Loading" mix={card()}>
+      <div mix={card.header()}>
         <div aria-hidden="true" mix={[skeleton(), styles.skeletonTitle]} />
         <div aria-hidden="true" mix={[skeleton(), styles.skeletonLine]} />
-      </CardHeader>
-      <CardContent mix={s.column}>
+      </div>
+      <div mix={[card.content(), s.column]}>
         <div aria-hidden="true" mix={[skeleton(), styles.skeletonMedia]} />
         <div mix={s.column2}>
           <div aria-hidden="true" mix={[skeleton(), styles.skeletonFull]} />
@@ -516,8 +506,8 @@ export function LoadingCard() {
           <div aria-hidden="true" mix={[skeleton(), styles.skeletonButton]} />
           <div aria-hidden="true" mix={[skeleton(), styles.skeletonButton]} />
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   )
 }
 
@@ -529,15 +519,15 @@ const methods = [
 /** An account holder, two receiving methods as choice cards, and an IBAN, whose Save stays disabled. */
 export function ReceivingMethod() {
   return () => (
-    <Card>
-      <CardHeader>
-        <CardDescription>Payout Preferences</CardDescription>
-        <CardTitle level={2}>Receiving Method</CardTitle>
-        <CardAction>
+    <div mix={card()}>
+      <div mix={card.header()}>
+        <div mix={card.description()}>Payout Preferences</div>
+        <h2 mix={card.title()}>Receiving Method</h2>
+        <div mix={card.action()}>
           <DismissButton label="Dismiss receiving method" />
-        </CardAction>
-      </CardHeader>
-      <CardContent>
+        </div>
+      </div>
+      <div mix={card.content()}>
         <div mix={field.group()}>
           <div mix={field()}>
             <label for="c01-account-holder" mix={field.label()}>
@@ -586,13 +576,13 @@ export function ReceivingMethod() {
             <input id="c01-iban" autocomplete="off" placeholder="DE89 3704 0044 ...." mix={input()} />
           </div>
         </div>
-      </CardContent>
-      <CardFooter>
+      </div>
+      <div mix={card.footer()}>
         <button disabled mix={[button(), s.full]}>
           Save Payout Settings
         </button>
-      </CardFooter>
-    </Card>
+      </div>
+    </div>
   )
 }
 
@@ -612,14 +602,14 @@ const usageConfig = { usage: { label: 'Usage (kW)', color: 'var(--chart-2)' } } 
 /** A day's power use in bars, what the home uses and makes now, and the battery's level. */
 export function PowerUsage(handle: Handle<CanvasCardProps>) {
   return () => (
-    <Card>
-      <CardHeader>
-        <CardTitle level={2} id="c01-power-title">
+    <div mix={card()}>
+      <div mix={card.header()}>
+        <h2 id="c01-power-title" mix={card.title()}>
           Power Usage
-        </CardTitle>
-        <CardDescription>Whole Home</CardDescription>
-      </CardHeader>
-      <CardContent mix={s.column}>
+        </h2>
+        <div mix={card.description()}>Whole Home</div>
+      </div>
+      <div mix={[card.content(), s.column]}>
         <chart.Context config={usageConfig}>
           <div mix={[chart.container(), styles.chart('8.75rem')]}>
             <BarChart data={usage} margin={{ left: 0, right: 0, top: 4, bottom: 0 }} aria-labelledby="c01-power-title">
@@ -642,8 +632,8 @@ export function PowerUsage(handle: Handle<CanvasCardProps>) {
             <span mix={[styles.factFigure, styles.solar]}>+1.2 kW</span>
           </div>
         </div>
-      </CardContent>
-      <CardFooter mix={styles.battery}>
+      </div>
+      <div mix={[card.footer(), styles.battery]}>
         <span id="c01-battery" mix={s.muted}>
           Battery Level
         </span>
@@ -653,16 +643,16 @@ export function PowerUsage(handle: Handle<CanvasCardProps>) {
           </div>
           <span mix={s.amount}>85%</span>
         </div>
-      </CardFooter>
-    </Card>
+      </div>
+    </div>
   )
 }
 
 /** An empty payout method that asks to set one up. */
 export function EmptyConnectBank() {
   return () => (
-    <Card>
-      <CardContent>
+    <div mix={card()}>
+      <div mix={card.content()}>
         <Empty mix={styles.emptyPadding}>
           <EmptyMedia variant="icon">
             <CardIcon />
@@ -677,8 +667,8 @@ export function EmptyConnectBank() {
             <button mix={button()}>Set Up Payouts</button>
           </EmptyContent>
         </Empty>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   )
 }
 
@@ -691,12 +681,12 @@ const upcoming = [
 /** A calendar that starts on today, and three payments due. Picking a day only moves the selection. */
 export function UpcomingPayments(handle: Handle<{ today: CivilDate }>) {
   return () => (
-    <Card>
-      <CardHeader>
-        <CardTitle level={2}>Upcoming Payments</CardTitle>
-        <CardDescription>Select a date to view scheduled payments.</CardDescription>
-      </CardHeader>
-      <CardContent mix={s.column}>
+    <div mix={card()}>
+      <div mix={card.header()}>
+        <h2 mix={card.title()}>Upcoming Payments</h2>
+        <div mix={card.description()}>Select a date to view scheduled payments.</div>
+      </div>
+      <div mix={[card.content(), s.column]}>
         <div mix={[item({ variant: 'outline' }), styles.calendarFrame]}>
           <Calendar
             mode="single"
@@ -717,8 +707,8 @@ export function UpcomingPayments(handle: Handle<{ today: CivilDate }>) {
             </div>
           ))}
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   )
 }
 
@@ -735,12 +725,12 @@ export function RollerShades(handle: Handle) {
   let position = 50
 
   return () => (
-    <Card>
-      <CardHeader>
-        <CardTitle level={2}>Living Room</CardTitle>
-        <CardDescription>Roller Shades</CardDescription>
-      </CardHeader>
-      <CardContent mix={s.column}>
+    <div mix={card()}>
+      <div mix={card.header()}>
+        <h2 mix={card.title()}>Living Room</h2>
+        <div mix={card.description()}>Roller Shades</div>
+      </div>
+      <div mix={[card.content(), s.column]}>
         <div mix={styles.shade} aria-hidden="true">
           <div data-canvas-shade="" mix={styles.shadeFabric} style={{ height: `${position}%` }} />
         </div>
@@ -764,8 +754,8 @@ export function RollerShades(handle: Handle) {
             Close
           </span>
         </div>
-      </CardContent>
-      <CardFooter>
+      </div>
+      <div mix={card.footer()}>
         <ToggleGroup
           aria-label="Shade presets"
           value={[shadePreset(position)]}
@@ -794,8 +784,8 @@ export function RollerShades(handle: Handle) {
             Closed
           </ToggleGroupItem>
         </ToggleGroup>
-      </CardFooter>
-    </Card>
+      </div>
+    </div>
   )
 }
 
@@ -839,12 +829,12 @@ export function StockPerformance(handle: Handle<CanvasCardProps>) {
   let ticker = 'NWX'
 
   return () => (
-    <Card>
-      <CardHeader>
-        <CardTitle level={2}>Stock Performance</CardTitle>
-        <CardDescription>6-month price history.</CardDescription>
-      </CardHeader>
-      <CardContent mix={s.column}>
+    <div mix={card()}>
+      <div mix={card.header()}>
+        <h2 mix={card.title()}>Stock Performance</h2>
+        <div mix={card.description()}>6-month price history.</div>
+      </div>
+      <div mix={[card.content(), s.column]}>
         <div mix={field.group()}>
           <div mix={field()}>
             <label for="c01-ticker-select" mix={field.label()}>
@@ -890,16 +880,16 @@ export function StockPerformance(handle: Handle<CanvasCardProps>) {
             </AreaChart>
           </div>
         </chart.Context>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   )
 }
 
 /** An empty catalog that asks to check its releases. */
 export function EmptyExploreCatalog() {
   return () => (
-    <Card>
-      <CardContent>
+    <div mix={card()}>
+      <div mix={card.content()}>
         <Empty mix={styles.emptyPadding}>
           <EmptyMedia variant="icon">
             <AudioLinesIcon />
@@ -912,8 +902,8 @@ export function EmptyExploreCatalog() {
             <button mix={button()}>View Catalog</button>
           </EmptyContent>
         </Empty>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   )
 }
 
@@ -932,11 +922,11 @@ const socialFields = [
 /** Four links, each in an input group with its icon. */
 export function SocialLinks() {
   return () => (
-    <Card>
-      <CardHeader>
-        <CardTitle level={2}>Social Links</CardTitle>
-      </CardHeader>
-      <CardContent>
+    <div mix={card()}>
+      <div mix={card.header()}>
+        <h2 mix={card.title()}>Social Links</h2>
+      </div>
+      <div mix={card.content()}>
         <div mix={field.group()}>
           {socialFields.map((social) => {
             let FieldIcon = social.icon
@@ -961,12 +951,12 @@ export function SocialLinks() {
             )
           })}
         </div>
-      </CardContent>
-      <CardFooter mix={styles.footerEnd}>
+      </div>
+      <div mix={[card.footer(), styles.footerEnd]}>
         <button mix={[button({ variant: 'secondary' }), styles.growInSera]}>Discard</button>
         <button mix={[button(), styles.growInSera]}>Save Changes</button>
-      </CardFooter>
-    </Card>
+      </div>
+    </div>
   )
 }
 
@@ -990,12 +980,12 @@ export function NotificationSettings(handle: Handle) {
   return () => {
     let state = selectAllState(checked)
     return (
-      <Card>
-        <CardHeader>
-          <CardTitle level={2}>Notifications</CardTitle>
-          <CardDescription>Choose what you want to be notified about.</CardDescription>
-        </CardHeader>
-        <CardContent>
+      <div mix={card()}>
+        <div mix={card.header()}>
+          <h2 mix={card.title()}>Notifications</h2>
+          <div mix={card.description()}>Choose what you want to be notified about.</div>
+        </div>
+        <div mix={card.content()}>
           <div mix={field.group()}>
             <div mix={field({ orientation: 'horizontal' })}>
               <Checkbox
@@ -1036,11 +1026,11 @@ export function NotificationSettings(handle: Handle) {
               </div>
             ))}
           </div>
-        </CardContent>
-        <CardFooter>
+        </div>
+        <div mix={card.footer()}>
           <button mix={[button(), s.full]}>Save Preferences</button>
-        </CardFooter>
-      </Card>
+        </div>
+      </div>
     )
   }
 }

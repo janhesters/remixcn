@@ -7,7 +7,7 @@ import type { Handle } from 'remix/component'
 
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
+import { card } from '#remixcn/ui/card.tsx'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '#remixcn/ui/tabs.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -153,13 +153,13 @@ function SectionTabs(handle: Handle<{ sections: Section[]; label: string; dir?: 
         </TabsList>
         {sections.map((section) => (
           <TabsContent key={section.value} value={section.value}>
-            <Card>
-              <CardHeader>
-                <CardTitle>{section.title}</CardTitle>
-                <CardDescription>{section.description}</CardDescription>
-              </CardHeader>
-              <CardContent mix={cardText}>{section.content}</CardContent>
-            </Card>
+            <div mix={card()}>
+              <div mix={card.header()}>
+                <div mix={card.title()}>{section.title}</div>
+                <div mix={card.description()}>{section.description}</div>
+              </div>
+              <div mix={[card.content(), cardText]}>{section.content}</div>
+            </div>
           </TabsContent>
         ))}
       </Tabs>

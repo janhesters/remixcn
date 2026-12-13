@@ -8,15 +8,7 @@ import type { Handle } from 'remix/component'
 
 import { badge } from '../../../../registry/ui/badge.tsx'
 import { button } from '../../../../registry/ui/button.tsx'
-import {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '../../../../registry/ui/card.tsx'
+import { card } from '../../../../registry/ui/card.tsx'
 import {
   Area,
   AreaChart,
@@ -164,17 +156,17 @@ export const BarChartCard = clientEntry(import.meta.url, function BarChartCard(h
     let radius = barRadius(shown.preset().style, 6)
     let title = `${handle.id}-title`
     return (
-      <Card data-create-bar-chart="" data-square-bars={radius === 0 ? '' : undefined} mix={shown.follow}>
-        <CardHeader>
-          <CardTitle id={title} mix={styles.lead}>
+      <div data-create-bar-chart="" data-square-bars={radius === 0 ? '' : undefined} mix={[card(), shown.follow]}>
+        <div mix={card.header()}>
+          <div id={title} mix={[card.title(), styles.lead]}>
             Traffic channels
-          </CardTitle>
-          <CardDescription mix={styles.clamp}>
+          </div>
+          <div mix={[card.description(), styles.clamp]}>
             Monthly desktop and mobile traffic for the last six months—compare volume and mix across platforms and
             devices at a glance.
-          </CardDescription>
-        </CardHeader>
-        <CardContent mix={styles.stack}>
+          </div>
+        </div>
+        <div mix={[card.content(), styles.stack]}>
           <chart.Context config={trafficConfig} locale="en-US">
             <div mix={[chart.container(), styles.chart('180px')]}>
               <BarChart data={traffic} margin={{ left: 0, right: 0, top: 8, bottom: 0 }} aria-labelledby={title}>
@@ -202,13 +194,13 @@ export const BarChartCard = clientEntry(import.meta.url, function BarChartCard(h
             ))}
           </dl>
           <Status message={report.message()} />
-        </CardContent>
-        <CardFooter>
+        </div>
+        <div mix={card.footer()}>
           <button mix={[button(), styles.full, report.on('The report opens in an app. This preview stays here.')]}>
             View report
           </button>
-        </CardFooter>
-      </Card>
+        </div>
+      </div>
     )
   }
 })
@@ -238,15 +230,17 @@ export const PieChartCard = clientEntry(import.meta.url, function PieChartCard(h
   return () => {
     let title = `${handle.id}-title`
     return (
-      <Card>
-        <CardHeader mix={styles.pieHeader}>
-          <CardTitle id={title}>Browser Share</CardTitle>
-          <CardDescription>January - June 2026</CardDescription>
-          <CardAction>
+      <div mix={card()}>
+        <div mix={[card.header(), styles.pieHeader]}>
+          <div id={title} mix={card.title()}>
+            Browser Share
+          </div>
+          <div mix={card.description()}>January - June 2026</div>
+          <div mix={card.action()}>
             <span mix={badge({ variant: 'outline' })}>{topLabel}</span>
-          </CardAction>
-        </CardHeader>
-        <CardContent mix={styles.pieContent}>
+          </div>
+        </div>
+        <div mix={[card.content(), styles.pieContent]}>
           <chart.Context config={browserConfig} locale="en-US">
             <div mix={[chart.container(), styles.pie]}>
               <PieChart aria-labelledby={title}>
@@ -259,8 +253,8 @@ export const PieChartCard = clientEntry(import.meta.url, function PieChartCard(h
               </PieChart>
             </div>
           </chart.Context>
-        </CardContent>
-        <CardFooter mix={styles.pieFooter}>
+        </div>
+        <div mix={[card.footer(), styles.pieFooter]}>
           <div mix={styles.share}>
             <span mix={styles.shareName}>{topLabel}</span>
             <span mix={styles.shareValue}>{topShare}%</span>
@@ -272,8 +266,8 @@ export const PieChartCard = clientEntry(import.meta.url, function PieChartCard(h
           >
             <div mix={progress.indicator()} />
           </div>
-        </CardFooter>
-      </Card>
+        </div>
+      </div>
     )
   }
 })
@@ -314,12 +308,14 @@ export const SleepReport = clientEntry(import.meta.url, function SleepReport(han
   return () => {
     let title = `${handle.id}-title`
     return (
-      <Card>
-        <CardHeader>
-          <CardTitle id={title}>Sleep Report</CardTitle>
-          <CardDescription>Last night · 7h 24m</CardDescription>
-        </CardHeader>
-        <CardContent mix={styles.stack3}>
+      <div mix={card()}>
+        <div mix={card.header()}>
+          <div id={title} mix={card.title()}>
+            Sleep Report
+          </div>
+          <div mix={card.description()}>Last night · 7h 24m</div>
+        </div>
+        <div mix={[card.content(), styles.stack3]}>
           <chart.Context config={sleepConfig} locale="en-US">
             <div mix={[chart.container(), styles.chart(space(32))]}>
               <BarChart
@@ -344,8 +340,8 @@ export const SleepReport = clientEntry(import.meta.url, function SleepReport(han
             ))}
           </dl>
           <Status message={details.message()} />
-        </CardContent>
-        <CardFooter>
+        </div>
+        <div mix={card.footer()}>
           <span mix={badge({ variant: 'outline' })}>Good</span>
           <button
             mix={[
@@ -356,8 +352,8 @@ export const SleepReport = clientEntry(import.meta.url, function SleepReport(han
           >
             Details
           </button>
-        </CardFooter>
-      </Card>
+        </div>
+      </div>
     )
   }
 })
@@ -377,12 +373,12 @@ export const WeeklyFitnessSummary = clientEntry(import.meta.url, function Weekly
   let details = opener(handle)
 
   return () => (
-    <Card>
-      <CardHeader>
-        <CardTitle>Weekly Fitness Summary</CardTitle>
-        <CardDescription>Calories and workout load by day</CardDescription>
-      </CardHeader>
-      <CardContent mix={styles.stack3}>
+    <div mix={card()}>
+      <div mix={card.header()}>
+        <div mix={card.title()}>Weekly Fitness Summary</div>
+        <div mix={card.description()}>Calories and workout load by day</div>
+      </div>
+      <div mix={[card.content(), styles.stack3]}>
         <ul aria-label="Workout load by day" mix={styles.days}>
           {weeklyLoad.map((day) => (
             <li key={day.name} mix={styles.day}>
@@ -399,15 +395,15 @@ export const WeeklyFitnessSummary = clientEntry(import.meta.url, function Weekly
           ))}
         </ul>
         <Status message={details.message()} />
-      </CardContent>
-      <CardFooter>
+      </div>
+      <div mix={card.footer()}>
         <button
           mix={[button(), styles.full, details.on('The week’s details open in an app. This preview stays here.')]}
         >
           View details
         </button>
-      </CardFooter>
-    </Card>
+      </div>
+    </div>
   )
 })
 
@@ -429,13 +425,15 @@ export const AnalyticsCard = clientEntry(import.meta.url, function AnalyticsCard
   return () => {
     let title = `${handle.id}-title`
     return (
-      <Card size="sm" mix={styles.analytics}>
-        <CardHeader>
-          <CardTitle id={title}>Analytics</CardTitle>
-          <CardDescription>
+      <div mix={[card({ size: 'sm' }), styles.analytics]}>
+        <div mix={card.header()}>
+          <div id={title} mix={card.title()}>
+            Analytics
+          </div>
+          <div mix={card.description()}>
             418.2K Visitors <span mix={badge()}>+10%</span>
-          </CardDescription>
-          <CardAction>
+          </div>
+          <div mix={card.action()}>
             <button
               mix={[
                 button({ variant: 'outline', size: 'sm' }),
@@ -444,11 +442,11 @@ export const AnalyticsCard = clientEntry(import.meta.url, function AnalyticsCard
             >
               View Analytics
             </button>
-          </CardAction>
-        </CardHeader>
-        <CardContent>
+          </div>
+        </div>
+        <div mix={card.content()}>
           <Status message={analytics.message()} />
-        </CardContent>
+        </div>
         <chart.Context config={visitsConfig} locale="en-US">
           <div mix={[chart.container(), styles.analyticsChart]}>
             <AreaChart data={visits} margin={{ left: 0, right: 0 }} aria-labelledby={title}>
@@ -460,7 +458,7 @@ export const AnalyticsCard = clientEntry(import.meta.url, function AnalyticsCard
             </AreaChart>
           </div>
         </chart.Context>
-      </Card>
+      </div>
     )
   }
 })
@@ -485,18 +483,20 @@ export const Visitors = clientEntry(import.meta.url, function Visitors(handle: H
   return () => {
     let title = `${handle.id}-title`
     return (
-      <Card mix={styles.visitors}>
-        <CardHeader>
-          <CardTitle id={title}>Visitors</CardTitle>
-          <CardDescription>Last 6 months</CardDescription>
-          <CardAction>
+      <div mix={[card(), styles.visitors]}>
+        <div mix={card.header()}>
+          <div id={title} mix={card.title()}>
+            Visitors
+          </div>
+          <div mix={card.description()}>Last 6 months</div>
+          <div mix={card.action()}>
             <span mix={badge({ variant: trend >= 0 ? 'secondary' : 'destructive' })}>
               {trend > 0 ? '+' : ''}
               {trend}% vs last month
             </span>
-          </CardAction>
-        </CardHeader>
-        <CardContent mix={styles.flush}>
+          </div>
+        </div>
+        <div mix={[card.content(), styles.flush]}>
           <chart.Context config={desktopConfig} locale="en-US">
             <div mix={[chart.container(), styles.chart(space(48))]}>
               <AreaChart data={desktopVisits} margin={{ left: 0, right: 0, top: 6, bottom: 0 }} aria-labelledby={title}>
@@ -515,8 +515,8 @@ export const Visitors = clientEntry(import.meta.url, function Visitors(handle: H
               </AreaChart>
             </div>
           </chart.Context>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     )
   }
 })

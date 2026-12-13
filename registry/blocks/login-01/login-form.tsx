@@ -7,7 +7,7 @@ import type { Handle } from 'remix/component'
 
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
+import { card } from '#remixcn/ui/card.tsx'
 import { field } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 
@@ -74,12 +74,12 @@ export function LoginForm(handle: Handle<LoginFormProps>) {
 
     return (
       <div mix={styles.root}>
-        <Card>
-          <CardHeader>
-            <CardTitle level={1}>Login to your account</CardTitle>
-            <CardDescription>Enter your email below to login to your account</CardDescription>
-          </CardHeader>
-          <CardContent>
+        <div mix={card()}>
+          <div mix={card.header()}>
+            <h1 mix={card.title()}>Login to your account</h1>
+            <div mix={card.description()}>Enter your email below to login to your account</div>
+          </div>
+          <div mix={card.content()}>
             <form
               method="post"
               action={action}
@@ -145,8 +145,8 @@ export function LoginForm(handle: Handle<LoginFormProps>) {
                 </div>
               </div>
             </form>
-          </CardContent>
-        </Card>
+          </div>
+        </div>
       </div>
     )
   }

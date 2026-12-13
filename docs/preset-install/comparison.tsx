@@ -13,7 +13,7 @@ import type { Handle } from 'remix/component'
 
 import { button } from '#remixcn/ui/button.tsx'
 import { buttonGroup } from '#remixcn/ui/button-group.tsx'
-import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
+import { card } from '#remixcn/ui/card.tsx'
 import {
   Bar,
   BarChart,
@@ -155,20 +155,20 @@ function Preferences(handle: Handle<{ style: string }>) {
   return () => {
     let separated = handle.props.style !== 'sera'
     return (
-      <Card data-compare="preferences">
-        <CardHeader>
-          <CardTitle level={2}>Preferences</CardTitle>
-          <CardDescription>Manage your account settings and notifications.</CardDescription>
-          <CardAction>
+      <div data-compare="preferences" mix={card()}>
+        <div mix={card.header()}>
+          <h2 mix={card.title()}>Preferences</h2>
+          <div mix={card.description()}>Manage your account settings and notifications.</div>
+          <div mix={card.action()}>
             <button
               aria-label="Dismiss preferences"
               mix={[button({ variant: 'ghost', size: 'icon-sm' }), styles.dismiss]}
             >
               <XIcon />
             </button>
-          </CardAction>
-        </CardHeader>
-        <CardContent>
+          </div>
+        </div>
+        <div mix={card.content()}>
           <div mix={field.group()}>
             <div mix={field()}>
               <label for="default-currency" mix={field.label()}>
@@ -217,26 +217,26 @@ function Preferences(handle: Handle<{ style: string }>) {
               <Switch id="email-notifications" defaultChecked />
             </div>
           </div>
-        </CardContent>
-        <CardFooter>
+        </div>
+        <div mix={card.footer()}>
           <button mix={button({ variant: 'outline' })}>Reset</button>
           <button mix={[button(), styles.pushEnd]}>Save Preferences</button>
-        </CardFooter>
-      </Card>
+        </div>
+      </div>
     )
   }
 }
 
 function ContributionHistory(handle: Handle<{ style: string }>) {
   return () => (
-    <Card data-compare="contribution-history">
-      <CardHeader>
-        <CardTitle level={2} id="contribution-title">
+    <div data-compare="contribution-history" mix={card()}>
+      <div mix={card.header()}>
+        <h2 id="contribution-title" mix={card.title()}>
           Contribution History
-        </CardTitle>
-        <CardDescription>Last 6 months of activity</CardDescription>
-      </CardHeader>
-      <CardContent>
+        </h2>
+        <div mix={card.description()}>Last 6 months of activity</div>
+      </div>
+      <div mix={card.content()}>
         <chart.Context config={contributionConfig}>
           <div mix={[chart.container(), styles.chart('12.5rem')]}>
             <BarChart
@@ -252,8 +252,8 @@ function ContributionHistory(handle: Handle<{ style: string }>) {
             </BarChart>
           </div>
         </chart.Context>
-      </CardContent>
-      <CardContent>
+      </div>
+      <div mix={card.content()}>
         <div mix={styles.pairWide}>
           {[
             { label: 'Upcoming', value: 'May 25, 2024', note: '$1,000 scheduled' },
@@ -268,11 +268,11 @@ function ContributionHistory(handle: Handle<{ style: string }>) {
             </div>
           ))}
         </div>
-      </CardContent>
-      <CardFooter>
+      </div>
+      <div mix={card.footer()}>
         <button mix={[button(), styles.full]}>View Full Report</button>
-      </CardFooter>
-    </Card>
+      </div>
+    </div>
   )
 }
 
@@ -280,17 +280,17 @@ function TrafficChannels(handle: Handle<{ style: string }>) {
   return () => {
     let radius = barRadius(handle.props.style, 6)
     return (
-      <Card data-compare="traffic-channels">
-        <CardHeader>
-          <CardTitle id="traffic-title" mix={styles.lead}>
+      <div data-compare="traffic-channels" mix={card()}>
+        <div mix={card.header()}>
+          <div id="traffic-title" mix={[card.title(), styles.lead]}>
             Traffic channels
-          </CardTitle>
-          <CardDescription mix={styles.clamp}>
+          </div>
+          <div mix={[card.description(), styles.clamp]}>
             Monthly desktop and mobile traffic for the last six months—compare volume and mix across platforms and
             devices at a glance.
-          </CardDescription>
-        </CardHeader>
-        <CardContent mix={styles.stack}>
+          </div>
+        </div>
+        <div mix={[card.content(), styles.stack]}>
           <chart.Context config={trafficConfig} locale="en-US">
             <div mix={[chart.container(), styles.chart('180px')]}>
               <BarChart
@@ -317,19 +317,19 @@ function TrafficChannels(handle: Handle<{ style: string }>) {
               </div>
             ))}
           </dl>
-        </CardContent>
-        <CardFooter>
+        </div>
+        <div mix={card.footer()}>
           <button mix={[button(), styles.full]}>View report</button>
-        </CardFooter>
-      </Card>
+        </div>
+      </div>
     )
   }
 }
 
 function MenuCard() {
   return () => (
-    <Card data-compare="menu">
-      <CardContent mix={styles.menuStack}>
+    <div data-compare="menu" mix={card()}>
+      <div mix={[card.content(), styles.menuStack]}>
         <div mix={styles.row}>
           <button mix={button()}>Button</button>
           <button mix={button({ variant: 'secondary' })}>Secondary</button>
@@ -372,8 +372,8 @@ function MenuCard() {
           </div>
           <Switch defaultChecked aria-label="Notifications" mix={styles.pushEnd} />
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   )
 }
 

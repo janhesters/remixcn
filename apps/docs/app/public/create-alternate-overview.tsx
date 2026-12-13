@@ -12,7 +12,7 @@ import { alertDialog } from '../../../../registry/ui/alert-dialog.tsx'
 import { badge } from '../../../../registry/ui/badge.tsx'
 import { button } from '../../../../registry/ui/button.tsx'
 import { buttonGroup } from '../../../../registry/ui/button-group.tsx'
-import { Card, CardContent, CardFooter } from '../../../../registry/ui/card.tsx'
+import { card } from '../../../../registry/ui/card.tsx'
 import { Checkbox } from '../../../../registry/ui/checkbox.tsx'
 import { dialog, onDialogChange } from '../../../../registry/ui/dialog.tsx'
 import { menu } from '../../../../registry/ui/dropdown-menu.tsx'
@@ -184,8 +184,8 @@ export const StyleOverview = clientEntry(import.meta.url, function StyleOverview
   return () => {
     let labels = presetLabels(shown.preset())
     return (
-      <Card data-create-style-overview="" mix={shown.follow}>
-        <CardContent mix={styles.overview}>
+      <div data-create-style-overview="" mix={[card(), shown.follow]}>
+        <div mix={[card.content(), styles.overview]}>
           <div mix={styles.titles}>
             <p data-create-style-title="" mix={styles.styleTitle}>
               {labels.style} - {labels.heading ?? labels.body}
@@ -202,8 +202,8 @@ export const StyleOverview = clientEntry(import.meta.url, function StyleOverview
               </li>
             ))}
           </ul>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     )
   }
 })
@@ -228,8 +228,8 @@ export const TypographySpecimen = clientEntry(import.meta.url, function Typograp
     let labels = presetLabels(shown.preset())
     let id = handle.id
     return (
-      <Card data-create-typography-specimen="" mix={shown.follow}>
-        <CardContent mix={styles.specimen}>
+      <div data-create-typography-specimen="" mix={[card(), shown.follow]}>
+        <div mix={[card.content(), styles.specimen]}>
           <p data-create-font-labels="" mix={styles.fonts}>
             {labels.heading ?? 'Inherit'} - {labels.body}
           </p>
@@ -239,8 +239,8 @@ export const TypographySpecimen = clientEntry(import.meta.url, function Typograp
           </p>
           <p mix={styles.body}>Thoughtful spacing and cadence help paragraphs scan quickly without feeling dense.</p>
           <Status message={message} />
-        </CardContent>
-        <CardFooter>
+        </div>
+        <div mix={card.footer()}>
           <dialog.Context open={open}>
             <button mix={[button({ variant: 'outline' }), styles.full, dialog.trigger()]}>Share Feedback</button>
             <dialog
@@ -340,8 +340,8 @@ export const TypographySpecimen = clientEntry(import.meta.url, function Typograp
               </button>
             </dialog>
           </dialog.Context>
-        </CardFooter>
-      </Card>
+        </div>
+      </div>
     )
   }
 })
@@ -351,8 +351,8 @@ export const IconPreviewGrid = clientEntry(import.meta.url, function IconPreview
   let shown = followPreset(handle)
 
   return () => (
-    <Card data-create-icon-grid="" data-icon-library={shown.preset().iconLibrary} mix={shown.follow}>
-      <CardContent>
+    <div data-create-icon-grid="" data-icon-library={shown.preset().iconLibrary} mix={[card(), shown.follow]}>
+      <div mix={card.content()}>
         <ul aria-label="Icons" mix={styles.grid}>
           {previewIcons.map(({ name, Icon }) => (
             <li key={name} mix={styles.iconCell}>
@@ -360,8 +360,8 @@ export const IconPreviewGrid = clientEntry(import.meta.url, function IconPreview
             </li>
           ))}
         </ul>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   )
 })
 
@@ -380,8 +380,8 @@ export const UiElements = clientEntry(import.meta.url, function UiElements(handl
   let setAlertOpen = (next: boolean) => void ((alertOpen = next), handle.update())
 
   return () => (
-    <Card mix={styles.full}>
-      <CardContent mix={styles.elements}>
+    <div mix={[card(), styles.full]}>
+      <div mix={[card.content(), styles.elements]}>
         <div mix={styles.stack}>
           <div mix={styles.wrap}>
             <button mix={button()}>Button</button>
@@ -517,7 +517,7 @@ export const UiElements = clientEntry(import.meta.url, function UiElements(handl
           <Switch defaultChecked aria-label="Notifications" mix={styles.pushEnd} />
         </div>
         <Status message={message} />
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   )
 })

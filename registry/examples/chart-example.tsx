@@ -8,7 +8,7 @@ import type { Handle, RemixNode } from 'remix/component'
 import { Icon } from '#remixcn/lib/icons.tsx'
 import { mergeStyles, transition } from '#remixcn/lib/styles.ts'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
+import { card } from '#remixcn/ui/card.tsx'
 import {
   Area,
   AreaChart,
@@ -322,13 +322,13 @@ export const ChartBarInteractiveExample = clientEntry(
     }
 
     return () => (
-      <Card mix={interactiveCardStyles}>
-        <CardHeader mix={interactiveHeaderStyles}>
+      <div mix={[card(), interactiveCardStyles]}>
+        <div mix={[card.header(), interactiveHeaderStyles]}>
           <div mix={interactiveTitleStyles}>
-            <CardTitle level={3} id={`${handle.id}-title`}>
+            <h3 id={`${handle.id}-title`} mix={card.title()}>
               Bar Chart - Interactive
-            </CardTitle>
-            <CardDescription>Showing total visitors for April 1–30, 2024</CardDescription>
+            </h3>
+            <div mix={card.description()}>Showing total visitors for April 1–30, 2024</div>
           </div>
           <div mix={seriesButtonsStyles}>
             {(['desktop', 'mobile'] as const).map((key) => (
@@ -350,8 +350,8 @@ export const ChartBarInteractiveExample = clientEntry(
               </button>
             ))}
           </div>
-        </CardHeader>
-        <CardContent mix={interactiveContentStyles}>
+        </div>
+        <div mix={[card.content(), interactiveContentStyles]}>
           <chart.Context config={daysConfig}>
             <div mix={[chart.container(), tallStyles]}>
               <BarChart data={days} margin={{ left: 12, right: 12 }} aria-labelledby={`${handle.id}-title`}>
@@ -375,8 +375,8 @@ export const ChartBarInteractiveExample = clientEntry(
               </BarChart>
             </div>
           </chart.Context>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     )
   },
 )
@@ -586,14 +586,14 @@ export const ChartTooltipExample = clientEntry(import.meta.url, function ChartTo
 /** An area under one series, with a natural curve and a line indicator in its tooltip. */
 export const ChartAreaExample = clientEntry(import.meta.url, function ChartAreaExample(handle: Handle) {
   return () => (
-    <Card mix={cardStyles}>
-      <CardHeader>
-        <CardTitle level={3} id={`${handle.id}-title`}>
+    <div mix={[card(), cardStyles]}>
+      <div mix={card.header()}>
+        <h3 id={`${handle.id}-title`} mix={card.title()}>
           Area Chart
-        </CardTitle>
-        <CardDescription>Showing total visitors for the last 6 months</CardDescription>
-      </CardHeader>
-      <CardContent>
+        </h3>
+        <div mix={card.description()}>Showing total visitors for the last 6 months</div>
+      </div>
+      <div mix={card.content()}>
         <chart.Context config={visitsConfig}>
           <div mix={chart.container()}>
             <AreaChart data={months} margin={{ left: 12, right: 12 }} aria-labelledby={`${handle.id}-title`}>
@@ -606,25 +606,25 @@ export const ChartAreaExample = clientEntry(import.meta.url, function ChartAreaE
             </AreaChart>
           </div>
         </chart.Context>
-      </CardContent>
-      <CardFooter>
+      </div>
+      <div mix={card.footer()}>
         <Trend>January - June 2024</Trend>
-      </CardFooter>
-    </Card>
+      </div>
+    </div>
   )
 })
 
 /** Two series side by side in each month, with a dashed indicator in the tooltip. */
 export const ChartBarExample = clientEntry(import.meta.url, function ChartBarExample(handle: Handle) {
   return () => (
-    <Card mix={cardStyles}>
-      <CardHeader>
-        <CardTitle level={3} id={`${handle.id}-title`}>
+    <div mix={[card(), cardStyles]}>
+      <div mix={card.header()}>
+        <h3 id={`${handle.id}-title`} mix={card.title()}>
           Bar Chart - Multiple
-        </CardTitle>
-        <CardDescription>January - June 2024</CardDescription>
-      </CardHeader>
-      <CardContent>
+        </h3>
+        <div mix={card.description()}>January - June 2024</div>
+      </div>
+      <div mix={card.content()}>
         <chart.Context config={visitsConfig}>
           <div mix={chart.container()}>
             <BarChart data={months} aria-labelledby={`${handle.id}-title`}>
@@ -638,25 +638,25 @@ export const ChartBarExample = clientEntry(import.meta.url, function ChartBarExa
             </BarChart>
           </div>
         </chart.Context>
-      </CardContent>
-      <CardFooter>
+      </div>
+      <div mix={card.footer()}>
         <Trend>Showing total visitors for the last 6 months</Trend>
-      </CardFooter>
-    </Card>
+      </div>
+    </div>
   )
 })
 
 /** Two series stacked in each month, with a legend and the cursor band behind the bars. */
 export const ChartBarStackedExample = clientEntry(import.meta.url, function ChartBarStackedExample(handle: Handle) {
   return () => (
-    <Card mix={cardStyles}>
-      <CardHeader>
-        <CardTitle level={3} id={`${handle.id}-title`}>
+    <div mix={[card(), cardStyles]}>
+      <div mix={card.header()}>
+        <h3 id={`${handle.id}-title`} mix={card.title()}>
           Bar Chart - Stacked + Legend
-        </CardTitle>
-        <CardDescription>January - June 2024</CardDescription>
-      </CardHeader>
-      <CardContent>
+        </h3>
+        <div mix={card.description()}>January - June 2024</div>
+      </div>
+      <div mix={card.content()}>
         <chart.Context config={visitsConfig}>
           <div mix={chart.container()}>
             <BarChart data={months} aria-labelledby={`${handle.id}-title`}>
@@ -671,11 +671,11 @@ export const ChartBarStackedExample = clientEntry(import.meta.url, function Char
             </BarChart>
           </div>
         </chart.Context>
-      </CardContent>
-      <CardFooter>
+      </div>
+      <div mix={card.footer()}>
         <Trend>Showing total visitors for the last 6 months</Trend>
-      </CardFooter>
-    </Card>
+      </div>
+    </div>
   )
 })
 
@@ -696,14 +696,14 @@ const profitConfig = {
 /** Values below zero hang down from the zero line, with a value axis and a label on each bar. */
 export const ChartBarNegativeExample = clientEntry(import.meta.url, function ChartBarNegativeExample(handle: Handle) {
   return () => (
-    <Card mix={cardStyles}>
-      <CardHeader>
-        <CardTitle level={3} id={`${handle.id}-title`}>
+    <div mix={[card(), cardStyles]}>
+      <div mix={card.header()}>
+        <h3 id={`${handle.id}-title`} mix={card.title()}>
           Bar Chart - Negative
-        </CardTitle>
-        <CardDescription>January - June 2024</CardDescription>
-      </CardHeader>
-      <CardContent>
+        </h3>
+        <div mix={card.description()}>January - June 2024</div>
+      </div>
+      <div mix={card.content()}>
         <chart.Context config={profitConfig}>
           <div mix={chart.container()}>
             <BarChart data={profits} margin={{ top: 20, bottom: 20 }} aria-labelledby={`${handle.id}-title`}>
@@ -716,25 +716,25 @@ export const ChartBarNegativeExample = clientEntry(import.meta.url, function Cha
             </BarChart>
           </div>
         </chart.Context>
-      </CardContent>
-      <CardFooter>
+      </div>
+      <div mix={card.footer()}>
         <Trend>Profit in thousands of francs</Trend>
-      </CardFooter>
-    </Card>
+      </div>
+    </div>
   )
 })
 
 /** Two lines with a monotone curve and no dots; the active dot follows the pointer and keyboard. */
 export const ChartLineExample = clientEntry(import.meta.url, function ChartLineExample(handle: Handle) {
   return () => (
-    <Card mix={cardStyles}>
-      <CardHeader>
-        <CardTitle level={3} id={`${handle.id}-title`}>
+    <div mix={[card(), cardStyles]}>
+      <div mix={card.header()}>
+        <h3 id={`${handle.id}-title`} mix={card.title()}>
           Line Chart - Multiple
-        </CardTitle>
-        <CardDescription>January - June 2024</CardDescription>
-      </CardHeader>
-      <CardContent>
+        </h3>
+        <div mix={card.description()}>January - June 2024</div>
+      </div>
+      <div mix={card.content()}>
         <chart.Context config={visitsConfig}>
           <div mix={chart.container()}>
             <LineChart data={months} margin={{ left: 12, right: 12 }} aria-labelledby={`${handle.id}-title`}>
@@ -748,25 +748,25 @@ export const ChartLineExample = clientEntry(import.meta.url, function ChartLineE
             </LineChart>
           </div>
         </chart.Context>
-      </CardContent>
-      <CardFooter>
+      </div>
+      <div mix={card.footer()}>
         <Trend>Showing total visitors for the last 6 months</Trend>
-      </CardFooter>
-    </Card>
+      </div>
+    </div>
   )
 })
 
 /** Two areas stacked, with a legend above and a value axis. */
 export const ChartAreaStackedExample = clientEntry(import.meta.url, function ChartAreaStackedExample(handle: Handle) {
   return () => (
-    <Card mix={cardStyles}>
-      <CardHeader>
-        <CardTitle level={3} id={`${handle.id}-title`}>
+    <div mix={[card(), cardStyles]}>
+      <div mix={card.header()}>
+        <h3 id={`${handle.id}-title`} mix={card.title()}>
           Area Chart - Stacked
-        </CardTitle>
-        <CardDescription>Showing total visitors for the last 6 months</CardDescription>
-      </CardHeader>
-      <CardContent>
+        </h3>
+        <div mix={card.description()}>Showing total visitors for the last 6 months</div>
+      </div>
+      <div mix={card.content()}>
         <chart.Context config={visitsConfig}>
           <div mix={chart.container()}>
             <AreaChart data={months} margin={{ left: 0, right: 12 }} aria-labelledby={`${handle.id}-title`}>
@@ -782,11 +782,11 @@ export const ChartAreaStackedExample = clientEntry(import.meta.url, function Cha
             </AreaChart>
           </div>
         </chart.Context>
-      </CardContent>
-      <CardFooter>
+      </div>
+      <div mix={card.footer()}>
         <Trend>January - June 2024</Trend>
-      </CardFooter>
-    </Card>
+      </div>
+    </div>
   )
 })
 
@@ -814,14 +814,14 @@ export const ChartPieExample = clientEntry(import.meta.url, function ChartPieExa
     let total = browsers.reduce((sum, row) => sum + row.visitors, 0)
 
     return (
-      <Card mix={cardStyles}>
-        <CardHeader mix={centered}>
-          <CardTitle level={3} id={`${handle.id}-title`}>
+      <div mix={[card(), cardStyles]}>
+        <div mix={[card.header(), centered]}>
+          <h3 id={`${handle.id}-title`} mix={card.title()}>
             Pie Chart - Donut with Text
-          </CardTitle>
-          <CardDescription>January - June 2024</CardDescription>
-        </CardHeader>
-        <CardContent>
+          </h3>
+          <div mix={card.description()}>January - June 2024</div>
+        </div>
+        <div mix={card.content()}>
           <chart.Context config={browserConfig}>
             <div mix={[chart.container(), square('17.5rem')]}>
               <PieChart aria-labelledby={`${handle.id}-title`}>
@@ -834,11 +834,11 @@ export const ChartPieExample = clientEntry(import.meta.url, function ChartPieExa
               </PieChart>
             </div>
           </chart.Context>
-        </CardContent>
-        <CardFooter>
+        </div>
+        <div mix={card.footer()}>
           <Trend centered>Showing total visitors for the last 6 months</Trend>
-        </CardFooter>
-      </Card>
+        </div>
+      </div>
     )
   }
 })
@@ -854,14 +854,14 @@ const radialConfig = {
 /** One ring whose end angle shows the share, over a muted track, with the value in its center. */
 export const ChartRadialExample = clientEntry(import.meta.url, function ChartRadialExample(handle: Handle) {
   return () => (
-    <Card mix={cardStyles}>
-      <CardHeader mix={centered}>
-        <CardTitle level={3} id={`${handle.id}-title`}>
+    <div mix={[card(), cardStyles]}>
+      <div mix={[card.header(), centered]}>
+        <h3 id={`${handle.id}-title`} mix={card.title()}>
           Radial Chart - Shape
-        </CardTitle>
-        <CardDescription>January - June 2024</CardDescription>
-      </CardHeader>
-      <CardContent>
+        </h3>
+        <div mix={card.description()}>January - June 2024</div>
+      </div>
+      <div mix={card.content()}>
         <chart.Context config={radialConfig}>
           <div mix={[chart.container(), square('13.125rem')]}>
             <RadialBarChart
@@ -886,25 +886,25 @@ export const ChartRadialExample = clientEntry(import.meta.url, function ChartRad
             </RadialBarChart>
           </div>
         </chart.Context>
-      </CardContent>
-      <CardFooter>
+      </div>
+      <div mix={card.footer()}>
         <Trend centered>Showing total visitors for the last 6 months</Trend>
-      </CardFooter>
-    </Card>
+      </div>
+    </div>
   )
 })
 
 /** Two series over six spokes, one translucent over the other. */
 export const ChartRadarExample = clientEntry(import.meta.url, function ChartRadarExample(handle: Handle) {
   return () => (
-    <Card mix={cardStyles}>
-      <CardHeader mix={centered}>
-        <CardTitle level={3} id={`${handle.id}-title`}>
+    <div mix={[card(), cardStyles]}>
+      <div mix={[card.header(), centered]}>
+        <h3 id={`${handle.id}-title`} mix={card.title()}>
           Radar Chart - Multiple
-        </CardTitle>
-        <CardDescription>Showing total visitors for the last 6 months</CardDescription>
-      </CardHeader>
-      <CardContent>
+        </h3>
+        <div mix={card.description()}>Showing total visitors for the last 6 months</div>
+      </div>
+      <div mix={card.content()}>
         <chart.Context config={visitsConfig}>
           <div mix={[chart.container(), square('15.625rem')]}>
             <RadarChart data={months} aria-labelledby={`${handle.id}-title`}>
@@ -918,10 +918,10 @@ export const ChartRadarExample = clientEntry(import.meta.url, function ChartRada
             </RadarChart>
           </div>
         </chart.Context>
-      </CardContent>
-      <CardFooter>
+      </div>
+      <div mix={card.footer()}>
         <Trend centered>January - June 2024</Trend>
-      </CardFooter>
-    </Card>
+      </div>
+    </div>
   )
 })

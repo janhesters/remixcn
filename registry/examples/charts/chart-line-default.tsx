@@ -8,7 +8,7 @@ import type { Handle } from 'remix/component'
 
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
+import { card } from '#remixcn/ui/card.tsx'
 import { CartesianGrid, chart, ChartTooltipContent, Line, LineChart, XAxis } from '#remixcn/ui/chart.tsx'
 import type { ChartConfig } from '#remixcn/ui/chart.tsx'
 
@@ -55,14 +55,14 @@ function TrendingUpIcon(handle: Handle<IconProps>) {
 /** One line along a natural curve, without dots. */
 export const ChartLineDefault = clientEntry(import.meta.url, function ChartLineDefault(handle: Handle) {
   return () => (
-    <Card mix={cardStyles}>
-      <CardHeader>
-        <CardTitle level={3} id={`${handle.id}-title`}>
+    <div mix={[card(), cardStyles]}>
+      <div mix={card.header()}>
+        <h3 id={`${handle.id}-title`} mix={card.title()}>
           Line Chart
-        </CardTitle>
-        <CardDescription>January - June 2024</CardDescription>
-      </CardHeader>
-      <CardContent>
+        </h3>
+        <div mix={card.description()}>January - June 2024</div>
+      </div>
+      <div mix={card.content()}>
         <chart.Context config={chartConfig}>
           <div mix={chart.container()}>
             <LineChart data={chartData} margin={{ left: 12, right: 12 }} aria-labelledby={`${handle.id}-title`}>
@@ -75,13 +75,13 @@ export const ChartLineDefault = clientEntry(import.meta.url, function ChartLineD
             </LineChart>
           </div>
         </chart.Context>
-      </CardContent>
-      <CardFooter mix={footerStyles}>
+      </div>
+      <div mix={[card.footer(), footerStyles]}>
         <div mix={trendStyles}>
           Trending up by 5.2% this month <TrendingUpIcon />
         </div>
         <div mix={mutedStyles}>Showing total visitors for the last 6 months</div>
-      </CardFooter>
-    </Card>
+      </div>
+    </div>
   )
 })

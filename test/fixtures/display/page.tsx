@@ -6,6 +6,8 @@ import type { Handle, RemixNode } from 'remix/component'
 import { ImportMap } from 'remix/component/server'
 import type { ImportMapData } from 'remix/component/server'
 
+import { aspectRatio } from '../../../registry/ui/aspect-ratio.tsx'
+import { card } from '../../../registry/ui/card.tsx'
 import {
   AlertBasic,
   AlertCustomColors,
@@ -163,6 +165,11 @@ const exampleStyles = css({
   '@media (max-width: 40rem)': { padding: space(4) },
 })
 const wideStyles = css({ gridColumn: '1 / -1' })
+const coverStyles = css({ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' })
+// A made-up cover: a gray gradient drawn inline, so the page loads no outside image.
+const cover = `data:image/svg+xml,${encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 9"><linearGradient id="g"><stop offset="0" stop-color="#d4d4d4"/><stop offset="1" stop-color="#a3a3a3"/></linearGradient><rect width="16" height="9" fill="url(#g)"/></svg>',
+)}`
 const mutedStyles = css({
   margin: 0,
   color: 'var(--muted-foreground)',
@@ -362,6 +369,11 @@ export function DisplayExamples(handle: Handle<{ stylesheets: string[]; script: 
             <Example id="aspect-ratio-video" title="Video frame">
               <AspectRatioVideo />
             </Example>
+            <Example id="aspect-ratio-mixin" title="On your own element">
+              <div mix={aspectRatio(16 / 9)}>
+                <img src={cover} alt="" mix={coverStyles} />
+              </div>
+            </Example>
           </div>
         </Section>
 
@@ -448,6 +460,14 @@ export function DisplayExamples(handle: Handle<{ stylesheets: string[]; script: 
             </Example>
             <Example id="card-spacing" title="Custom spacing">
               <CardCustomSpacing />
+            </Example>
+            <Example id="card-mixins" title="On your own elements">
+              <div mix={card()}>
+                <div mix={card.header()}>
+                  <h4 mix={card.title()}>Revenue</h4>
+                </div>
+                <div mix={card.content()}>€12,400.00 this month</div>
+              </div>
             </Example>
           </div>
         </Section>

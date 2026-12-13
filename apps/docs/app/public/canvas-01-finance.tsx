@@ -9,15 +9,7 @@ import type { Handle } from 'remix/component'
 
 import { badge } from '../../../../registry/ui/badge.tsx'
 import { button } from '../../../../registry/ui/button.tsx'
-import {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '../../../../registry/ui/card.tsx'
+import { card } from '../../../../registry/ui/card.tsx'
 import {
   Bar,
   BarChart,
@@ -145,14 +137,14 @@ const contributionConfig = { amount: { label: 'Contribution', color: 'var(--char
 /** Six months of contributions in a bar chart, with the next one and the savings plan below. */
 export function ContributionHistory(handle: Handle<CanvasCardProps>) {
   return () => (
-    <Card>
-      <CardHeader>
-        <CardTitle level={2} id="c01-contribution-title">
+    <div mix={card()}>
+      <div mix={card.header()}>
+        <h2 id="c01-contribution-title" mix={card.title()}>
           Contribution History
-        </CardTitle>
-        <CardDescription>Last 6 months of activity</CardDescription>
-      </CardHeader>
-      <CardContent>
+        </h2>
+        <div mix={card.description()}>Last 6 months of activity</div>
+      </div>
+      <div mix={card.content()}>
         <chart.Context config={contributionConfig}>
           <div mix={[chart.container(), styles.chart('12.5rem')]}>
             <BarChart
@@ -168,8 +160,8 @@ export function ContributionHistory(handle: Handle<CanvasCardProps>) {
             </BarChart>
           </div>
         </chart.Context>
-      </CardContent>
-      <CardContent>
+      </div>
+      <div mix={card.content()}>
         <div mix={styles.pairWide}>
           {[
             { label: 'Upcoming', value: 'May 25, 2024', note: '$1,000 scheduled' },
@@ -184,19 +176,19 @@ export function ContributionHistory(handle: Handle<CanvasCardProps>) {
             </div>
           ))}
         </div>
-      </CardContent>
-      <CardFooter>
+      </div>
+      <div mix={card.footer()}>
         <button mix={[button(), s.full]}>View Full Report</button>
-      </CardFooter>
-    </Card>
+      </div>
+    </div>
   )
 }
 
 /** An empty catalog that asks for the first release. */
 export function EmptyDistributeTrack() {
   return () => (
-    <Card>
-      <CardContent>
+    <div mix={card()}>
+      <div mix={card.content()}>
         <Empty mix={styles.emptyPadding}>
           <EmptyMedia variant="icon">
             <PlusIcon />
@@ -211,8 +203,8 @@ export function EmptyDistributeTrack() {
             <button mix={button()}>Create Release</button>
           </EmptyContent>
         </Empty>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   )
 }
 
@@ -262,8 +254,8 @@ const qrPath = qrCells
 /** A QR code that links a phone, with the steps to scan it. */
 export function QrConnect() {
   return () => (
-    <Card>
-      <CardContent mix={styles.qrContent}>
+    <div mix={card()}>
+      <div mix={[card.content(), styles.qrContent]}>
         <div mix={styles.qrFrame}>
           <svg
             viewBox={`0 0 ${qrSize} ${qrSize}`}
@@ -277,15 +269,15 @@ export function QrConnect() {
             <path d={qrPath} fill="currentColor" />
           </svg>
         </div>
-      </CardContent>
-      <CardHeader mix={s.centered}>
-        <CardTitle level={2}>Scan to connect your mobile device</CardTitle>
-        <CardDescription>Open the companion mobile app and scan this code to link your device.</CardDescription>
-      </CardHeader>
-      <CardFooter>
+      </div>
+      <div mix={[card.header(), s.centered]}>
+        <h2 mix={card.title()}>Scan to connect your mobile device</h2>
+        <div mix={card.description()}>Open the companion mobile app and scan this code to link your device.</div>
+      </div>
+      <div mix={card.footer()}>
         <button mix={[button({ variant: 'secondary' }), s.full]}>Got it</button>
-      </CardFooter>
-    </Card>
+      </div>
+    </div>
   )
 }
 
@@ -341,15 +333,15 @@ const dividendConfig = { value: { label: 'Dividend', color: 'var(--chart-2)' } }
 /** Four holdings, each with its quarters in a small bar chart and its total, from 48rem wide. */
 export function DividendIncome(handle: Handle<CanvasCardProps>) {
   return () => (
-    <Card>
-      <CardHeader>
-        <CardTitle level={2}>Q2 Dividend Income</CardTitle>
-        <CardDescription>Quarterly dividend payouts across your portfolio holdings.</CardDescription>
-        <CardAction>
+    <div mix={card()}>
+      <div mix={card.header()}>
+        <h2 mix={card.title()}>Q2 Dividend Income</h2>
+        <div mix={card.description()}>Quarterly dividend payouts across your portfolio holdings.</div>
+        <div mix={card.action()}>
           <DismissButton label="Dismiss dividend income" />
-        </CardAction>
-      </CardHeader>
-      <CardContent>
+        </div>
+      </div>
+      <div mix={card.content()}>
         <div role="list" mix={item.group()}>
           {holdings.map((holding) => (
             <div key={holding.name} role="listitem" mix={item({ variant: 'muted' })}>
@@ -376,38 +368,38 @@ export function DividendIncome(handle: Handle<CanvasCardProps>) {
             </div>
           ))}
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   )
 }
 
 /** A short article with a link that stays on the page. */
 export function IndexInvesting() {
   return () => (
-    <Card>
-      <CardHeader>
-        <CardTitle level={2}>Dollar-Cost Averaging</CardTitle>
-        <CardDescription>A strategy for building wealth over time.</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <CardDescription mix={styles.relaxed}>
+    <div mix={card()}>
+      <div mix={card.header()}>
+        <h2 mix={card.title()}>Dollar-Cost Averaging</h2>
+        <div mix={card.description()}>A strategy for building wealth over time.</div>
+      </div>
+      <div mix={card.content()}>
+        <div mix={[card.description(), styles.relaxed]}>
           <a href="#" mix={s.link}>
             Over time
           </a>
           , this smooths out the average cost of your investments. When prices drop, your fixed amount buys more shares.
           When prices rise, you buy fewer. The result is a lower average cost per share compared to lump-sum investing
           during volatile periods.
-        </CardDescription>
-      </CardContent>
-    </Card>
+        </div>
+      </div>
+    </div>
   )
 }
 
 /** A loading state: a spinner and what it waits for. */
 export function SyncingState() {
   return () => (
-    <Card>
-      <CardContent mix={styles.flush}>
+    <div mix={card()}>
+      <div mix={[card.content(), styles.flush]}>
         <Empty mix={styles.emptyPadding}>
           <EmptyHeader>
             <EmptyMedia variant="icon">
@@ -422,8 +414,8 @@ export function SyncingState() {
             <button mix={button({ variant: 'outline' })}>Cancel</button>
           </EmptyContent>
         </Empty>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   )
 }
 
@@ -466,15 +458,15 @@ export function PayoutThreshold(handle: Handle) {
   let amount = 2500
 
   return () => (
-    <Card>
-      <CardHeader>
-        <CardTitle level={2}>Payout Threshold</CardTitle>
-        <CardDescription>Set the minimum balance required before a payout is triggered.</CardDescription>
-        <CardAction>
+    <div mix={card()}>
+      <div mix={card.header()}>
+        <h2 mix={card.title()}>Payout Threshold</h2>
+        <div mix={card.description()}>Set the minimum balance required before a payout is triggered.</div>
+        <div mix={card.action()}>
           <DismissButton label="Dismiss payout threshold" />
-        </CardAction>
-      </CardHeader>
-      <CardContent>
+        </div>
+      </div>
+      <div mix={card.content()}>
         <div mix={field.group()}>
           <div mix={field()}>
             <label for="c01-preferred-currency" mix={field.label()}>
@@ -520,29 +512,27 @@ export function PayoutThreshold(handle: Handle) {
             />
           </div>
         </div>
-      </CardContent>
-      <CardFooter>
+      </div>
+      <div mix={card.footer()}>
         <button mix={[button(), s.full]}>Save Threshold</button>
-      </CardFooter>
-    </Card>
+      </div>
+    </div>
   )
 }
 
 /** A balance that waits for a bank: every figure is zero until payouts are set up. */
 export function ClaimableBalance() {
   return () => (
-    <Card>
-      <CardHeader>
-        <CardDescription>Claimable Balance</CardDescription>
-        <CardTitle level={2} mix={styles.balance}>
-          $0.00
-        </CardTitle>
+    <div mix={card()}>
+      <div mix={card.header()}>
+        <div mix={card.description()}>Claimable Balance</div>
+        <h2 mix={[card.title(), styles.balance]}>$0.00</h2>
         <span mix={badge({ variant: 'outline' })}>
           <span aria-hidden="true" mix={styles.pending} />
           Pending Setup
         </span>
-      </CardHeader>
-      <CardContent mix={s.fillDown}>
+      </div>
+      <div mix={[card.content(), s.fillDown]}>
         <div mix={[item({ variant: 'muted' }), s.stacked]}>
           <div mix={[item.content(), s.gap3]}>
             <SummaryRow label="Net Royalties" value="$0.00" />
@@ -551,14 +541,14 @@ export function ClaimableBalance() {
             <SummaryRow label="Total Ready to Claim" value="$0.00 USD" strong />
           </div>
         </div>
-      </CardContent>
-      <CardFooter>
-        <CardDescription>
+      </div>
+      <div mix={card.footer()}>
+        <div mix={card.description()}>
           Once your bank is connected, balances over $10.00 are automatically eligible for monthly distribution on the
           15th of each month.
-        </CardDescription>
-      </CardFooter>
-    </Card>
+        </div>
+      </div>
+    </div>
   )
 }
 
@@ -567,15 +557,15 @@ export function Preferences(handle: Handle<CanvasCardProps>) {
   return () => {
     let separated = handle.props.style !== 'sera'
     return (
-      <Card>
-        <CardHeader>
-          <CardTitle level={2}>Preferences</CardTitle>
-          <CardDescription>Manage your account settings and notifications.</CardDescription>
-          <CardAction>
+      <div mix={card()}>
+        <div mix={card.header()}>
+          <h2 mix={card.title()}>Preferences</h2>
+          <div mix={card.description()}>Manage your account settings and notifications.</div>
+          <div mix={card.action()}>
             <DismissButton label="Dismiss preferences" />
-          </CardAction>
-        </CardHeader>
-        <CardContent>
+          </div>
+        </div>
+        <div mix={card.content()}>
           <div mix={field.group()}>
             <div mix={field()}>
               <label for="c01-default-currency" mix={field.label()}>
@@ -604,12 +594,12 @@ export function Preferences(handle: Handle<CanvasCardProps>) {
               <Switch id="c01-email-notifications" defaultChecked />
             </div>
           </div>
-        </CardContent>
-        <CardFooter>
+        </div>
+        <div mix={card.footer()}>
           <button mix={button({ variant: 'outline' })}>Reset</button>
           <button mix={[button(), s.pushEnd]}>Save Preferences</button>
-        </CardFooter>
-      </Card>
+        </div>
+      </div>
     )
   }
 }
@@ -627,8 +617,8 @@ const savingsConfig = {
 /** A donut of saved against remaining, from twelve o'clock clockwise, with the total in its center. */
 export function SavingsProgress() {
   return () => (
-    <Card>
-      <CardContent>
+    <div mix={card()}>
+      <div mix={card.content()}>
         <chart.Context config={savingsConfig}>
           <div mix={[chart.container(), styles.donut]}>
             <PieChart aria-label="Savings progress: $24,000 saved of $30,000">
@@ -649,8 +639,8 @@ export function SavingsProgress() {
             </PieChart>
           </div>
         </chart.Context>
-      </CardContent>
-      <CardFooter mix={styles.facts}>
+      </div>
+      <div mix={[card.footer(), styles.facts]}>
         <div mix={styles.fact}>
           <span mix={s.muted}>Projected Finish</span>
           <span mix={s.strong}>October 2024</span>
@@ -665,8 +655,8 @@ export function SavingsProgress() {
           <span mix={s.muted}>Top Contributor</span>
           <span mix={s.strong}>Auto-Transfer</span>
         </div>
-      </CardFooter>
-    </Card>
+      </div>
+    </div>
   )
 }
 
@@ -705,11 +695,11 @@ export function KitchenIsland(handle: Handle) {
   let levels: Record<Light, number> = { ...scenes.cooking }
 
   return () => (
-    <Card>
-      <CardHeader>
-        <CardTitle level={2}>Kitchen Island</CardTitle>
-        <CardDescription>Color Ambient</CardDescription>
-        <CardAction>
+    <div mix={card()}>
+      <div mix={card.header()}>
+        <h2 mix={card.title()}>Kitchen Island</h2>
+        <div mix={card.description()}>Color Ambient</div>
+        <div mix={card.action()}>
           <Switch
             aria-label="Kitchen Island lights"
             checked={enabled}
@@ -718,9 +708,9 @@ export function KitchenIsland(handle: Handle) {
               void handle.update()
             })}
           />
-        </CardAction>
-      </CardHeader>
-      <CardContent mix={s.column}>
+        </div>
+      </div>
+      <div mix={[card.content(), s.column]}>
         <div mix={s.column2}>
           <span id="c01-scenes" mix={styles.visuallyHidden}>
             Scenes
@@ -784,7 +774,7 @@ export function KitchenIsland(handle: Handle) {
             )
           })}
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   )
 }

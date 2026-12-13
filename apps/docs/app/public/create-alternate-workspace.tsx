@@ -15,7 +15,7 @@ import { Alert, AlertDescription } from '../../../../registry/ui/alert.tsx'
 import { avatar } from '../../../../registry/ui/avatar.tsx'
 import { badge } from '../../../../registry/ui/badge.tsx'
 import { button } from '../../../../registry/ui/button.tsx'
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '../../../../registry/ui/card.tsx'
+import { card } from '../../../../registry/ui/card.tsx'
 import { menu } from '../../../../registry/ui/dropdown-menu.tsx'
 import {
   Empty,
@@ -283,8 +283,8 @@ export const CodespacesCard = clientEntry(import.meta.url, function CodespacesCa
   return () => {
     let id = handle.id
     return (
-      <Card>
-        <CardContent>
+      <div mix={card()}>
+        <div mix={card.content()}>
           <Tabs defaultValue="codespaces">
             <TabsList mix={styles.full}>
               <TabsTrigger value="codespaces">Codespaces</TabsTrigger>
@@ -446,8 +446,8 @@ export const CodespacesCard = clientEntry(import.meta.url, function CodespacesCa
             </TabsContent>
           </Tabs>
           <Status message={say.message()} />
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     )
   }
 })
@@ -463,12 +463,12 @@ export const EnvironmentVariables = clientEntry(import.meta.url, function Enviro
   let say = sayer(handle)
 
   return () => (
-    <Card>
-      <CardHeader>
-        <CardTitle>Environment Variables</CardTitle>
-        <CardDescription>Production · 8 variables</CardDescription>
-      </CardHeader>
-      <CardContent mix={styles.stack2}>
+    <div mix={card()}>
+      <div mix={card.header()}>
+        <div mix={card.title()}>Environment Variables</div>
+        <div mix={card.description()}>Production · 8 variables</div>
+      </div>
+      <div mix={[card.content(), styles.stack2]}>
         {variables.map((variable) => (
           <div key={variable.key} mix={styles.variable}>
             <span mix={styles.strong}>{variable.key}</span>
@@ -485,8 +485,8 @@ export const EnvironmentVariables = clientEntry(import.meta.url, function Enviro
           </div>
         ))}
         <Status message={say.message()} />
-      </CardContent>
-      <CardFooter>
+      </div>
+      <div mix={card.footer()}>
         <button
           mix={[
             button({ variant: 'outline' }),
@@ -498,8 +498,8 @@ export const EnvironmentVariables = clientEntry(import.meta.url, function Enviro
         <button mix={[button(), styles.pushEnd, say.on('Production deploys in an app. This preview deploys nothing.')]}>
           Deploy
         </button>
-      </CardFooter>
-    </Card>
+      </div>
+    </div>
   )
 })
 
@@ -523,12 +523,12 @@ export const InviteTeam = clientEntry(import.meta.url, function InviteTeam(handl
   return () => {
     let id = handle.id
     return (
-      <Card>
-        <CardHeader>
-          <CardTitle>Invite Team</CardTitle>
-          <CardDescription>Add members to your workspace</CardDescription>
-        </CardHeader>
-        <CardContent mix={styles.stack}>
+      <div mix={card()}>
+        <div mix={card.header()}>
+          <div mix={card.title()}>Invite Team</div>
+          <div mix={card.description()}>Add members to your workspace</div>
+        </div>
+        <div mix={[card.content(), styles.stack]}>
           <div mix={styles.stack3}>
             {invites.map((invite, index) => (
               <div key={invite.key} mix={styles.row}>
@@ -582,8 +582,8 @@ export const InviteTeam = clientEntry(import.meta.url, function InviteTeam(handl
           <div mix={separator()} />
           <CopyField id={`${id}-link`} label="Or share invite link" value="https://app.example.com/invite/x8f2k" />
           <Status message={message} />
-        </CardContent>
-        <CardFooter>
+        </div>
+        <div mix={card.footer()}>
           <button
             mix={[
               button(),
@@ -597,8 +597,8 @@ export const InviteTeam = clientEntry(import.meta.url, function InviteTeam(handl
           >
             Send Invites
           </button>
-        </CardFooter>
-      </Card>
+        </div>
+      </div>
     )
   }
 })
@@ -637,10 +637,10 @@ export const ActivateAgentDialog = clientEntry(import.meta.url, function Activat
   let terms = say.on('The terms open in an app. This preview links nowhere.')
 
   return () => (
-    <Card>
-      <CardHeader>
-        <CardTitle>Ship faster & safer with Acme Agent</CardTitle>
-        <CardDescription>
+    <div mix={card()}>
+      <div mix={card.header()}>
+        <div mix={card.title()}>Ship faster & safer with Acme Agent</div>
+        <div mix={card.description()}>
           Your use is subject to Acme's{' '}
           <a href="#terms" mix={[styles.inlineLink, terms]}>
             Public Beta Agreement
@@ -650,9 +650,9 @@ export const ActivateAgentDialog = clientEntry(import.meta.url, function Activat
             AI Product Terms
           </a>
           .
-        </CardDescription>
-      </CardHeader>
-      <CardContent mix={styles.stack}>
+        </div>
+      </div>
+      <div mix={[card.content(), styles.stack]}>
         <div role="list" mix={[item.group(), css({ gap: 0 })]}>
           {agentFeatures.map((feature) => (
             <div key={feature.id} role="listitem" mix={[item({ size: 'xs' }), styles.feature]}>
@@ -671,8 +671,8 @@ export const ActivateAgentDialog = clientEntry(import.meta.url, function Activat
           </AlertDescription>
         </Alert>
         <Status message={say.message()} />
-      </CardContent>
-      <CardFooter mix={styles.agentFooter}>
+      </div>
+      <div mix={[card.footer(), styles.agentFooter]}>
         <button mix={[button({ variant: 'outline' }), styles.agentCancel, say.on('The agent stays off.')]}>
           Cancel
         </button>
@@ -685,8 +685,8 @@ export const ActivateAgentDialog = clientEntry(import.meta.url, function Activat
         >
           Enable with $100 credits
         </button>
-      </CardFooter>
-    </Card>
+      </div>
+    </div>
   )
 })
 
@@ -700,34 +700,34 @@ export const ObservabilityCard = clientEntry(import.meta.url, function Observabi
   let say = sayer(handle)
 
   return () => (
-    <Card mix={styles.photoCard}>
+    <div mix={[card(), styles.photoCard]}>
       <div aria-hidden="true" mix={styles.photoTint} />
       <img src={observabilityImage} alt="Gray hills under a pale sky" mix={styles.photo} />
-      <CardHeader>
-        <CardTitle>Observability Plus is replacing Monitoring</CardTitle>
-        <CardDescription>
+      <div mix={card.header()}>
+        <div mix={card.title()}>Observability Plus is replacing Monitoring</div>
+        <div mix={card.description()}>
           Switch to the improved way to explore your data, with natural language. Monitoring will no longer be available
           on the Pro plan in November, 2025
-        </CardDescription>
-      </CardHeader>
-      <CardFooter>
+        </div>
+      </div>
+      <div mix={card.footer()}>
         <button mix={[button(), say.on('A query opens in an app. This preview queries nothing.')]}>
           Create Query <PlusIcon data-icon="inline-end" />
         </button>
         <span mix={[badge({ variant: 'secondary' }), styles.pushEnd]}>Warning</span>
-      </CardFooter>
-      <CardContent>
+      </div>
+      <div mix={card.content()}>
         <Status message={say.message()} />
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   )
 })
 
 /** A card's loading state: an avatar, two lines of a title, three of text, and two buttons. */
 export function SkeletonLoading() {
   return () => (
-    <Card aria-busy="true">
-      <CardContent mix={styles.stack}>
+    <div aria-busy="true" mix={card()}>
+      <div mix={[card.content(), styles.stack]}>
         <span mix={styles.hidden}>Loading</span>
         <div mix={styles.skeletonHead}>
           <div aria-hidden="true" mix={[skeleton(), styles.circle]} />
@@ -745,8 +745,8 @@ export function SkeletonLoading() {
           <div aria-hidden="true" mix={[skeleton(), styles.line(8, space(20))]} />
           <div aria-hidden="true" mix={[skeleton(), styles.line(8, space(20))]} />
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   )
 }
 
@@ -761,8 +761,8 @@ export const NoTeamMembers = clientEntry(import.meta.url, function NoTeamMembers
   let say = sayer(handle)
 
   return () => (
-    <Card>
-      <CardContent>
+    <div mix={card()}>
+      <div mix={card.content()}>
         <Empty mix={[styles.tallEmpty(56), styles.bordered]}>
           <EmptyHeader>
             <EmptyMedia>
@@ -787,8 +787,8 @@ export const NoTeamMembers = clientEntry(import.meta.url, function NoTeamMembers
             <Status message={say.message()} />
           </EmptyContent>
         </Empty>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   )
 })
 
@@ -823,13 +823,13 @@ export const Contributors = clientEntry(import.meta.url, function Contributors(h
   let say = sayer(handle)
 
   return () => (
-    <Card mix={css({ maxWidth: '24rem' })}>
-      <CardHeader>
-        <CardTitle>
+    <div mix={[card(), css({ maxWidth: '24rem' })]}>
+      <div mix={card.header()}>
+        <div mix={card.title()}>
           Contributors <span mix={badge({ variant: 'secondary' })}>312</span>
-        </CardTitle>
-      </CardHeader>
-      <CardContent>
+        </div>
+      </div>
+      <div mix={card.content()}>
         <ul aria-label="Contributors" mix={styles.people}>
           {contributors.map((person) => (
             <li key={person.name}>
@@ -843,16 +843,16 @@ export const Contributors = clientEntry(import.meta.url, function Contributors(h
           ))}
         </ul>
         <Status message={say.message()} />
-      </CardContent>
-      <CardFooter>
+      </div>
+      <div mix={card.footer()}>
         <a
           href="#contributors"
           mix={[styles.textLink, say.on('The full list opens in an app. This preview links nowhere.')]}
         >
           + 810 contributors
         </a>
-      </CardFooter>
-    </Card>
+      </div>
+    </div>
   )
 })
 
@@ -889,12 +889,12 @@ export const FileUpload = clientEntry(import.meta.url, function FileUpload(handl
   let message = ''
 
   return () => (
-    <Card>
-      <CardHeader>
-        <CardTitle>File Upload</CardTitle>
-        <CardDescription>Browse files on your device</CardDescription>
-      </CardHeader>
-      <CardContent>
+    <div mix={card()}>
+      <div mix={card.header()}>
+        <div mix={card.title()}>File Upload</div>
+        <div mix={card.description()}>Browse files on your device</div>
+      </div>
+      <div mix={card.content()}>
         <Empty mix={styles.bordered}>
           <EmptyHeader>
             <EmptyMedia variant="icon">
@@ -923,8 +923,8 @@ export const FileUpload = clientEntry(import.meta.url, function FileUpload(handl
             <Status message={message} />
           </EmptyContent>
         </Empty>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   )
 })
 
@@ -974,11 +974,11 @@ function CircularGauge(handle: Handle<{ percentage: number }>) {
 /** Six resources of a billing cycle, each with a gauge of its share and its amount. */
 export function UsageCard() {
   return () => (
-    <Card mix={styles.usageCard}>
-      <CardHeader>
-        <CardTitle mix={styles.usageTitle}>5 days remaining in cycle</CardTitle>
-      </CardHeader>
-      <CardContent>
+    <div mix={[card(), styles.usageCard]}>
+      <div mix={card.header()}>
+        <div mix={[card.title(), styles.usageTitle]}>5 days remaining in cycle</div>
+      </div>
+      <div mix={card.content()}>
         <div role="list" mix={[item.group(), styles.usageGroup]}>
           {usage.map((entry) => (
             <div key={entry.name} role="listitem" mix={[item({ size: 'xs' }), styles.usageItem]}>
@@ -997,8 +997,8 @@ export function UsageCard() {
             </div>
           ))}
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   )
 }
 
@@ -1013,8 +1013,8 @@ const shortcuts = [
 /** Five shortcuts with their keys. None of them is bound. */
 export function Shortcuts() {
   return () => (
-    <Card>
-      <CardContent mix={styles.stack3}>
+    <div mix={card()}>
+      <div mix={[card.content(), styles.stack3]}>
         <p mix={styles.shortcutsTitle}>Shortcuts</p>
         <div role="list" data-size="xs" mix={[item.group(), styles.shortcuts]}>
           {shortcuts.flatMap(({ label, keys }, index) => [
@@ -1035,8 +1035,8 @@ export function Shortcuts() {
             </div>,
           ])}
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   )
 }
 
@@ -1045,8 +1045,8 @@ export const AnomalyAlert = clientEntry(import.meta.url, function AnomalyAlert(h
   let say = sayer(handle)
 
   return () => (
-    <Card>
-      <CardContent>
+    <div mix={card()}>
+      <div mix={card.content()}>
         <Empty mix={styles.tallEmpty(48)}>
           <EmptyHeader>
             <EmptyTitle>Get alerted for anomalies</EmptyTitle>
@@ -1059,8 +1059,8 @@ export const AnomalyAlert = clientEntry(import.meta.url, function AnomalyAlert(h
             <Status message={say.message()} />
           </EmptyContent>
         </Empty>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   )
 })
 
@@ -1069,8 +1069,8 @@ export const NotFound = clientEntry(import.meta.url, function NotFound(handle: H
   let say = sayer(handle)
 
   return () => (
-    <Card>
-      <CardContent>
+    <div mix={card()}>
+      <div mix={card.content()}>
         <Empty mix={styles.tallEmpty(72)}>
           <EmptyHeader>
             <EmptyTitle>404 - Not Found</EmptyTitle>
@@ -1119,7 +1119,7 @@ export const NotFound = clientEntry(import.meta.url, function NotFound(handle: H
             <Status message={say.message()} />
           </EmptyContent>
         </Empty>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   )
 })

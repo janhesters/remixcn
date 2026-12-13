@@ -17,7 +17,7 @@ import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { bubble } from '#remixcn/ui/bubble.tsx'
 import type { BubbleVariant } from '#remixcn/ui/bubble.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
+import { card } from '#remixcn/ui/card.tsx'
 import { menu } from '#remixcn/ui/dropdown-menu.tsx'
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '#remixcn/ui/empty.tsx'
 import { hoverCard } from '#remixcn/ui/hover-card.tsx'
@@ -422,7 +422,6 @@ function ChatCard(
     description: string
     action?: RemixNode
     footer?: RemixNode
-    footerBorder?: boolean
     footerMix?: ReturnType<typeof css>
     caption: string
     /** Sits beside the card, outside its clipped content, such as an outline. */
@@ -431,23 +430,19 @@ function ChatCard(
   }>,
 ) {
   return () => {
-    let { title, description, action, footer, footerBorder, footerMix, caption, aside, children } = handle.props
+    let { title, description, action, footer, footerMix, caption, aside, children } = handle.props
     return (
       <div mix={styles.frame}>
         <div mix={styles.cardBox}>
-          <Card mix={styles.card}>
-            <CardHeader border>
-              <CardTitle>{title}</CardTitle>
-              <CardDescription>{description}</CardDescription>
-              {action ? <CardAction>{action}</CardAction> : null}
-            </CardHeader>
-            <CardContent mix={styles.content}>{children}</CardContent>
-            {footer ? (
-              <CardFooter border={footerBorder} mix={[styles.footer, footerMix]}>
-                {footer}
-              </CardFooter>
-            ) : null}
-          </Card>
+          <div mix={[card(), styles.card]}>
+            <div mix={card.header({ border: true })}>
+              <div mix={card.title()}>{title}</div>
+              <div mix={card.description()}>{description}</div>
+              {action ? <div mix={card.action()}>{action}</div> : null}
+            </div>
+            <div mix={[card.content(), styles.content]}>{children}</div>
+            {footer ? <div mix={[card.footer(), styles.footer, footerMix]}>{footer}</div> : null}
+          </div>
           {aside}
         </div>
         <p mix={styles.caption}>{caption}</p>
@@ -861,7 +856,6 @@ export const MessageScrollerGroupChat = clientEntry(import.meta.url, function Me
             }}
           />
         }
-        footerBorder
         footerMix={styles.stackedFooter}
         footer={
           <>
@@ -1024,7 +1018,6 @@ export const MessageScrollerOpeningPosition = clientEntry(
       <ChatCard
         title="Opening Position"
         description="Choose where a saved transcript opens."
-        footerBorder
         footer={
           <Tabs
             value={position}
@@ -1118,7 +1111,6 @@ export const MessageScrollerLoadHistory = clientEntry(
               }}
             />
           }
-          footerBorder
           footerMix={styles.stackedFooter}
           footer={
             <>
@@ -1199,7 +1191,6 @@ export const MessageScrollerAnimation = clientEntry(import.meta.url, function Me
           onReset={chat.reset}
         />
       }
-      footerBorder
       footer={
         <>
           <select.Context value={animation}>
@@ -1480,7 +1471,6 @@ export const MessageScrollerScrollable = clientEntry(import.meta.url, function M
       <ChatCard
         title="Scroll Status"
         description="Where the reader can go scroll to based on current scroll position."
-        footerBorder
         footerMix={styles.stackedFooter}
         footer={<ScrollStatus />}
         caption="Scroll the transcript to see the footer update."

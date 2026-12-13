@@ -19,7 +19,7 @@ import { badge } from '../../../../registry/ui/badge.tsx'
 import { breadcrumb } from '../../../../registry/ui/breadcrumb.tsx'
 import { button } from '../../../../registry/ui/button.tsx'
 import { buttonGroup } from '../../../../registry/ui/button-group.tsx'
-import { Card, CardContent, CardHeader } from '../../../../registry/ui/card.tsx'
+import { card } from '../../../../registry/ui/card.tsx'
 import { Checkbox } from '../../../../registry/ui/checkbox.tsx'
 import { dialog, onDialogChange } from '../../../../registry/ui/dialog.tsx'
 import { menu } from '../../../../registry/ui/dropdown-menu.tsx'
@@ -161,8 +161,8 @@ export const UiElements = clientEntry(import.meta.url, function UiElements(handl
   let setAlertOpen = (next: boolean) => void ((alertOpen = next), handle.update())
 
   return () => (
-    <Card>
-      <CardContent mix={styles.stack}>
+    <div mix={card()}>
+      <div mix={[card.content(), styles.stack]}>
         <div mix={styles.row}>
           <button mix={button()}>
             Button <ArrowRightIcon data-icon="inline-end" />
@@ -246,8 +246,8 @@ export const UiElements = clientEntry(import.meta.url, function UiElements(handl
             </menu.Context>
           </div>
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   )
 })
 
@@ -317,7 +317,7 @@ export function NavCard(handle: Handle<{ id: string; sections: NavSection[] }>) 
   return () => {
     let { id, sections } = handle.props
     return (
-      <Card mix={styles.sidebarCard}>
+      <div mix={[card(), styles.sidebarCard]}>
         <SidebarProvider keyboardShortcut={false} mix={styles.sidebarWrapper}>
           <Sidebar collapsible="none" mix={styles.sidebar}>
             <SidebarContent mix={styles.sidebarContent}>
@@ -358,7 +358,7 @@ export function NavCard(handle: Handle<{ id: string; sections: NavSection[] }>) 
             </SidebarContent>
           </Sidebar>
         </SidebarProvider>
-      </Card>
+      </div>
     )
   }
 }
@@ -405,8 +405,8 @@ export function PaymentsCard(
     let MenuIcon = handle.props.menuIcon ?? EllipsisIcon
     let OnwardIcon = handle.props.onwardIcon ?? ChevronRightIcon
     return (
-      <Card>
-        <CardHeader>
+      <div mix={card()}>
+        <div mix={card.header()}>
           <nav aria-label="Payments breadcrumb">
             <ol mix={breadcrumb()}>
               <li>
@@ -440,8 +440,8 @@ export function PaymentsCard(
               </li>
             </ol>
           </nav>
-        </CardHeader>
-        <CardContent>
+        </div>
+        <div mix={card.content()}>
           <div role="list" mix={item.group()}>
             {handle.props.actions.map((action) => {
               let ActionIcon = action.icon
@@ -471,8 +471,8 @@ export function PaymentsCard(
             })}
           </div>
           <Status message={message} />
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     )
   }
 }

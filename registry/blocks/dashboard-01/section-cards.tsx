@@ -6,7 +6,7 @@ import { css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { badge } from '#remixcn/ui/badge.tsx'
-import { Card, CardAction, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
+import { card } from '#remixcn/ui/card.tsx'
 
 import { TrendingDownIcon, TrendingUpIcon } from '#remixcn/components/blocks/dashboard-01/icons.tsx'
 
@@ -114,24 +114,24 @@ export function SectionCards() {
   return () => (
     <div data-slot="section-cards" mix={styles.grid}>
       {metrics.map((metric) => (
-        <Card key={metric.label} mix={styles.card}>
-          <CardHeader mix={styles.header}>
-            <CardDescription>{metric.label}</CardDescription>
-            <CardTitle mix={styles.value}>{metric.value}</CardTitle>
-            <CardAction>
+        <div key={metric.label} mix={[card(), styles.card]}>
+          <div mix={[card.header(), styles.header]}>
+            <div mix={card.description()}>{metric.label}</div>
+            <div mix={[card.title(), styles.value]}>{metric.value}</div>
+            <div mix={card.action()}>
               <span mix={[badge({ variant: 'outline' }), styles.badge]}>
                 <Trend trend={metric.trend} />
                 {metric.change}
               </span>
-            </CardAction>
-          </CardHeader>
-          <CardFooter mix={styles.footer}>
+            </div>
+          </div>
+          <div mix={[card.footer(), styles.footer]}>
             <p mix={styles.summary}>
               {metric.summary} <Trend trend={metric.trend} />
             </p>
             <p mix={styles.detail}>{metric.detail}</p>
-          </CardFooter>
-        </Card>
+          </div>
+        </div>
       ))}
     </div>
   )

@@ -8,7 +8,7 @@ import type { Handle, RemixNode } from 'remix/component'
 import { XIcon } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
-import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
+import { card } from '#remixcn/ui/card.tsx'
 import { dialog, onDialogChange } from '#remixcn/ui/dialog.tsx'
 import { nativeSelect } from '#remixcn/ui/native-select.tsx'
 import {
@@ -420,51 +420,51 @@ export const QuestionnaireValidation = clientEntry(import.meta.url, function Que
           void handle.update()
         }}
       >
-        <Card mix={cardStyles}>
+        <div mix={[card(), cardStyles]}>
           <QuestionnaireItem name="detail">
-            <CardHeader>
+            <div mix={card.header()}>
               <QuestionnaireTitle>How much detail should the answer include?</QuestionnaireTitle>
               <QuestionnaireDescription>Choose the response depth.</QuestionnaireDescription>
-              <CardAction>
+              <div mix={card.action()}>
                 <QuestionnaireProgress mix={compactProgressStyles}>
                   {({ current, total }) => `${current} / ${total}`}
                 </QuestionnaireProgress>
-              </CardAction>
-            </CardHeader>
-            <CardContent>
+              </div>
+            </div>
+            <div mix={card.content()}>
               <QuestionnaireChoices>
                 <QuestionnaireChoice value="summary">Concise summary</QuestionnaireChoice>
                 <QuestionnaireChoice value="complete">Complete answer</QuestionnaireChoice>
               </QuestionnaireChoices>
               <QuestionnaireError />
-            </CardContent>
+            </div>
           </QuestionnaireItem>
           <QuestionnaireItem name="audience">
-            <CardHeader>
+            <div mix={card.header()}>
               <QuestionnaireTitle>Who will read the answer?</QuestionnaireTitle>
               <QuestionnaireDescription>Public answers require complete context.</QuestionnaireDescription>
-              <CardAction>
+              <div mix={card.action()}>
                 <QuestionnaireProgress mix={compactProgressStyles}>
                   {({ current, total }) => `${current} / ${total}`}
                 </QuestionnaireProgress>
-              </CardAction>
-            </CardHeader>
-            <CardContent>
+              </div>
+            </div>
+            <div mix={card.content()}>
               <QuestionnaireChoices>
                 <QuestionnaireChoice value="team">My team</QuestionnaireChoice>
                 <QuestionnaireChoice value="public">Public audience</QuestionnaireChoice>
               </QuestionnaireChoices>
               <QuestionnaireError />
-            </CardContent>
+            </div>
           </QuestionnaireItem>
-          <CardFooter>
+          <div mix={card.footer()}>
             <QuestionnaireActions>
               <QuestionnairePrevious />
               <QuestionnaireNext />
               <QuestionnaireSubmit>Validate answers</QuestionnaireSubmit>
             </QuestionnaireActions>
-          </CardFooter>
-        </Card>
+          </div>
+        </div>
       </Questionnaire>
       <Result>{result}</Result>
     </div>
@@ -1105,7 +1105,7 @@ export const QuestionnaireCard = clientEntry(import.meta.url, function Questionn
             void handle.update()
           }}
         >
-          <Card mix={cardStyles}>
+          <div mix={[card(), cardStyles]}>
             {questions.map((question) => (
               <QuestionnaireItem
                 key={question.name}
@@ -1113,16 +1113,18 @@ export const QuestionnaireCard = clientEntry(import.meta.url, function Questionn
                 aria-labelledby={`${id}-${question.name}-title`}
                 aria-describedby={`${id}-${question.name}-description`}
               >
-                <CardHeader>
-                  <CardTitle id={`${id}-${question.name}-title`} level={3}>
+                <div mix={card.header()}>
+                  <h3 id={`${id}-${question.name}-title`} mix={card.title()}>
                     {question.title}
-                  </CardTitle>
-                  <CardDescription id={`${id}-${question.name}-description`}>{question.description}</CardDescription>
-                  <CardAction>
+                  </h3>
+                  <div id={`${id}-${question.name}-description`} mix={card.description()}>
+                    {question.description}
+                  </div>
+                  <div mix={card.action()}>
                     <QuestionnaireProgress />
-                  </CardAction>
-                </CardHeader>
-                <CardContent>
+                  </div>
+                </div>
+                <div mix={card.content()}>
                   <QuestionnaireChoices>
                     {question.choices.map(([value, label]) => (
                       <QuestionnaireChoice key={value} value={value}>
@@ -1131,17 +1133,17 @@ export const QuestionnaireCard = clientEntry(import.meta.url, function Questionn
                     ))}
                   </QuestionnaireChoices>
                   <QuestionnaireError />
-                </CardContent>
+                </div>
               </QuestionnaireItem>
             ))}
-            <CardFooter>
+            <div mix={card.footer()}>
               <QuestionnaireActions mix={fullWidthStyles}>
                 <QuestionnairePrevious />
                 <QuestionnaireNext />
                 <QuestionnaireSubmit>Create task</QuestionnaireSubmit>
               </QuestionnaireActions>
-            </CardFooter>
-          </Card>
+            </div>
+          </div>
         </Questionnaire>
         <Result>{result}</Result>
       </div>

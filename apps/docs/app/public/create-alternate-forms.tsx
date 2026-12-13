@@ -10,15 +10,7 @@ import type { Handle } from 'remix/component'
 import { Alert, AlertDescription, AlertTitle } from '../../../../registry/ui/alert.tsx'
 import { badge } from '../../../../registry/ui/badge.tsx'
 import { button } from '../../../../registry/ui/button.tsx'
-import {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '../../../../registry/ui/card.tsx'
+import { card } from '../../../../registry/ui/card.tsx'
 import { Checkbox } from '../../../../registry/ui/checkbox.tsx'
 import { field } from '../../../../registry/ui/field.tsx'
 import { input } from '../../../../registry/ui/input.tsx'
@@ -86,15 +78,15 @@ export const Invoice = clientEntry(import.meta.url, function Invoice(handle: Han
     })
 
   return () => (
-    <Card>
-      <CardHeader>
-        <CardTitle>Invoice #INV-2847</CardTitle>
-        <CardDescription>Due March 30, 2026</CardDescription>
-        <CardAction>
+    <div mix={card()}>
+      <div mix={card.header()}>
+        <div mix={card.title()}>Invoice #INV-2847</div>
+        <div mix={card.description()}>Due March 30, 2026</div>
+        <div mix={card.action()}>
           <span mix={badge({ variant: 'secondary' })}>Pending</span>
-        </CardAction>
-      </CardHeader>
-      <CardContent>
+        </div>
+      </div>
+      <div mix={card.content()}>
         <div role="region" aria-label="Invoice #INV-2847 items" tabIndex={0} mix={table.container()}>
           <table aria-label="Invoice #INV-2847" mix={table()}>
             <thead mix={table.header()}>
@@ -130,8 +122,8 @@ export const Invoice = clientEntry(import.meta.url, function Invoice(handle: Han
           </table>
         </div>
         <Status message={message} />
-      </CardContent>
-      <CardFooter>
+      </div>
+      <div mix={card.footer()}>
         <button
           mix={[
             button({ variant: 'outline', size: 'sm' }),
@@ -149,8 +141,8 @@ export const Invoice = clientEntry(import.meta.url, function Invoice(handle: Han
         >
           Pay Now
         </button>
-      </CardFooter>
-    </Card>
+      </div>
+    </div>
   )
 })
 
@@ -174,12 +166,12 @@ export const ShippingAddress = clientEntry(import.meta.url, function ShippingAdd
   return () => {
     let id = handle.id
     return (
-      <Card>
-        <CardHeader>
-          <CardTitle>Shipping Address</CardTitle>
-          <CardDescription>Where should we deliver?</CardDescription>
-        </CardHeader>
-        <CardContent>
+      <div mix={card()}>
+        <div mix={card.header()}>
+          <div mix={card.title()}>Shipping Address</div>
+          <div mix={card.description()}>Where should we deliver?</div>
+        </div>
+        <div mix={card.content()}>
           <form
             id={`${id}-form`}
             method={keptOnCard}
@@ -304,16 +296,16 @@ export const ShippingAddress = clientEntry(import.meta.url, function ShippingAdd
             </div>
           </form>
           <Status message={message} />
-        </CardContent>
-        <CardFooter>
+        </div>
+        <div mix={card.footer()}>
           <button mix={[button({ variant: 'outline', size: 'sm' }), on<HTMLElement>('click', () => form?.reset())]}>
             Cancel
           </button>
           <button type="submit" form={`${id}-form`} mix={[button({ size: 'sm' }), styles.pushEnd]}>
             Save Address
           </button>
-        </CardFooter>
-      </Card>
+        </div>
+      </div>
     )
   }
 })
@@ -345,12 +337,12 @@ export const ReportBug = clientEntry(import.meta.url, function ReportBug(handle:
   return () => {
     let id = handle.id
     return (
-      <Card>
-        <CardHeader>
-          <CardTitle>Report Bug</CardTitle>
-          <CardDescription>Help us fix issues faster.</CardDescription>
-        </CardHeader>
-        <CardContent>
+      <div mix={card()}>
+        <div mix={card.header()}>
+          <div mix={card.title()}>Report Bug</div>
+          <div mix={card.description()}>Help us fix issues faster.</div>
+        </div>
+        <div mix={card.content()}>
           <form
             id={`${id}-form`}
             method={keptOnCard}
@@ -466,8 +458,8 @@ export const ReportBug = clientEntry(import.meta.url, function ReportBug(handle:
             />
           </form>
           <Status message={message} />
-        </CardContent>
-        <CardFooter>
+        </div>
+        <div mix={card.footer()}>
           <div mix={[field({ orientation: 'horizontal' }), styles.bugActions]}>
             <button
               mix={[button({ variant: 'outline' }), styles.seraGrow, on<HTMLElement>('click', () => picker?.click())]}
@@ -478,8 +470,8 @@ export const ReportBug = clientEntry(import.meta.url, function ReportBug(handle:
               Submit Bug
             </button>
           </div>
-        </CardFooter>
-      </Card>
+        </div>
+      </div>
     )
   }
 })
@@ -505,8 +497,8 @@ export const FeedbackForm = clientEntry(import.meta.url, function FeedbackForm(h
   return () => {
     let id = handle.id
     return (
-      <Card>
-        <CardContent>
+      <div mix={card()}>
+        <div mix={card.content()}>
           <form
             id={`${id}-form`}
             method={keptOnCard}
@@ -549,13 +541,13 @@ export const FeedbackForm = clientEntry(import.meta.url, function FeedbackForm(h
             </div>
           </form>
           <Status message={message} />
-        </CardContent>
-        <CardFooter>
+        </div>
+        <div mix={card.footer()}>
           <button type="submit" form={`${id}-form`} mix={[button(), styles.seraFull]}>
             Submit
           </button>
-        </CardFooter>
-      </Card>
+        </div>
+      </div>
     )
   }
 })
@@ -570,12 +562,12 @@ export const BookAppointment = clientEntry(import.meta.url, function BookAppoint
   return () => {
     let label = `${handle.id}-day`
     return (
-      <Card>
-        <CardHeader>
-          <CardTitle>Book Appointment</CardTitle>
-          <CardDescription>Dr. Sarah Chen · Cardiology</CardDescription>
-        </CardHeader>
-        <CardContent mix={styles.stack}>
+      <div mix={card()}>
+        <div mix={card.header()}>
+          <div mix={card.title()}>Book Appointment</div>
+          <div mix={card.description()}>Dr. Sarah Chen · Cardiology</div>
+        </div>
+        <div mix={[card.content(), styles.stack]}>
           <div mix={field.group()}>
             <div mix={field()}>
               <label id={label} mix={field.label()}>
@@ -603,8 +595,8 @@ export const BookAppointment = clientEntry(import.meta.url, function BookAppoint
             <AlertDescription>Please arrive 15 minutes early.</AlertDescription>
           </Alert>
           <Status message={message} />
-        </CardContent>
-        <CardFooter>
+        </div>
+        <div mix={card.footer()}>
           <button
             mix={[
               button(),
@@ -620,8 +612,8 @@ export const BookAppointment = clientEntry(import.meta.url, function BookAppoint
           >
             Book Appointment
           </button>
-        </CardFooter>
-      </Card>
+        </div>
+      </div>
     )
   }
 })
@@ -633,12 +625,12 @@ export const GithubProfile = clientEntry(import.meta.url, function GithubProfile
   return () => {
     let id = handle.id
     return (
-      <Card mix={styles.profile}>
-        <CardHeader>
-          <CardTitle>Profile</CardTitle>
-          <CardDescription>Manage your profile information.</CardDescription>
-        </CardHeader>
-        <CardContent>
+      <div mix={[card(), styles.profile]}>
+        <div mix={card.header()}>
+          <div mix={card.title()}>Profile</div>
+          <div mix={card.description()}>Manage your profile information.</div>
+        </div>
+        <div mix={card.content()}>
           <form
             id={`${id}-form`}
             method={keptOnCard}
@@ -703,13 +695,13 @@ export const GithubProfile = clientEntry(import.meta.url, function GithubProfile
             </div>
           </form>
           <Status message={message} />
-        </CardContent>
-        <CardFooter>
+        </div>
+        <div mix={card.footer()}>
           <button type="submit" form={`${id}-form`} mix={[button(), styles.seraFull]}>
             Save Profile
           </button>
-        </CardFooter>
-      </Card>
+        </div>
+      </div>
     )
   }
 })
@@ -721,12 +713,12 @@ export const ContributionsActivity = clientEntry(import.meta.url, function Contr
   return () => {
     let id = handle.id
     return (
-      <Card>
-        <CardHeader>
-          <CardTitle>Contributions & Activity</CardTitle>
-          <CardDescription>Manage your contributions and activity visibility.</CardDescription>
-        </CardHeader>
-        <CardContent>
+      <div mix={card()}>
+        <div mix={card.header()}>
+          <div mix={card.title()}>Contributions & Activity</div>
+          <div mix={card.description()}>Manage your contributions and activity visibility.</div>
+        </div>
+        <div mix={card.content()}>
           <form
             id={`${id}-form`}
             method={keptOnCard}
@@ -760,13 +752,13 @@ export const ContributionsActivity = clientEntry(import.meta.url, function Contr
             </div>
           </form>
           <Status message={message} />
-        </CardContent>
-        <CardFooter>
+        </div>
+        <div mix={card.footer()}>
           <button type="submit" form={`${id}-form`} mix={[button(), styles.seraFull]}>
             Save Changes
           </button>
-        </CardFooter>
-      </Card>
+        </div>
+      </div>
     )
   }
 })

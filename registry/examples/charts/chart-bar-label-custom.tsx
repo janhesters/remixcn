@@ -8,7 +8,7 @@ import type { Handle } from 'remix/component'
 
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
+import { card } from '#remixcn/ui/card.tsx'
 import { Bar, BarChart, CartesianGrid, chart, ChartTooltipContent, LabelList, YAxis } from '#remixcn/ui/chart.tsx'
 import type { ChartConfig } from '#remixcn/ui/chart.tsx'
 
@@ -60,14 +60,14 @@ function TrendingUpIcon(handle: Handle<IconProps>) {
 /** Horizontal bars with each month's name inside its bar and its value after it. */
 export const ChartBarLabelCustom = clientEntry(import.meta.url, function ChartBarLabelCustom(handle: Handle) {
   return () => (
-    <Card mix={cardStyles}>
-      <CardHeader>
-        <CardTitle level={3} id={`${handle.id}-title`}>
+    <div mix={[card(), cardStyles]}>
+      <div mix={card.header()}>
+        <h3 id={`${handle.id}-title`} mix={card.title()}>
           Bar Chart - Custom Label
-        </CardTitle>
-        <CardDescription>January - June 2024</CardDescription>
-      </CardHeader>
-      <CardContent>
+        </h3>
+        <div mix={card.description()}>January - June 2024</div>
+      </div>
+      <div mix={card.content()}>
         <chart.Context config={chartConfig}>
           <div mix={chart.container()}>
             <BarChart data={chartData} layout="vertical" margin={{ right: 16 }} aria-labelledby={`${handle.id}-title`}>
@@ -83,13 +83,13 @@ export const ChartBarLabelCustom = clientEntry(import.meta.url, function ChartBa
             </BarChart>
           </div>
         </chart.Context>
-      </CardContent>
-      <CardFooter mix={footerStyles}>
+      </div>
+      <div mix={[card.footer(), footerStyles]}>
         <div mix={trendStyles}>
           Trending up by 5.2% this month <TrendingUpIcon />
         </div>
         <div mix={mutedStyles}>Showing total visitors for the last 6 months</div>
-      </CardFooter>
-    </Card>
+      </div>
+    </div>
   )
 })

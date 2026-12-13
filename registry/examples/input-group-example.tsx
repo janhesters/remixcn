@@ -9,7 +9,7 @@ import { CheckIcon, ChevronDownIcon, CopyIcon, EllipsisIcon, Icon, SearchIcon, X
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { buttonGroup } from '#remixcn/ui/button-group.tsx'
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
+import { card } from '#remixcn/ui/card.tsx'
 import { menu } from '#remixcn/ui/dropdown-menu.tsx'
 import { field, FieldError } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
@@ -1195,12 +1195,12 @@ export const InputGroupInCard = clientEntry(
   import.meta.url,
   function InputGroupInCard(handle: Handle<{ action: string }>) {
     return () => (
-      <Card>
-        <CardHeader>
-          <CardTitle level={3}>Billing contact</CardTitle>
-          <CardDescription>Where we send invoices and questions about them.</CardDescription>
-        </CardHeader>
-        <CardContent>
+      <div mix={card()}>
+        <div mix={card.header()}>
+          <h3 mix={card.title()}>Billing contact</h3>
+          <div mix={card.description()}>Where we send invoices and questions about them.</div>
+        </div>
+        <div mix={card.content()}>
           <form id="input-group-demo-card" action={handle.props.action} method="get" mix={formStyles}>
             <div mix={field.group()}>
               <div mix={field()}>
@@ -1263,16 +1263,16 @@ export const InputGroupInCard = clientEntry(
               </div>
             </div>
           </form>
-        </CardContent>
-        <CardFooter>
+        </div>
+        <div mix={card.footer()}>
           <button type="reset" form="input-group-demo-card" mix={button({ variant: 'outline' })}>
             Reset
           </button>
           <button type="submit" form="input-group-demo-card" mix={button()}>
             Save contact
           </button>
-        </CardFooter>
-      </Card>
+        </div>
+      </div>
     )
   },
 )

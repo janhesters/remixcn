@@ -8,7 +8,7 @@ import type { Handle } from 'remix/component'
 import { addDays, compareDates, formatCivilDate } from '#remixcn/lib/civil-date.ts'
 import type { CivilDate } from '#remixcn/lib/civil-date.ts'
 import { watchMobile } from '#remixcn/lib/use-mobile.ts'
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
+import { card } from '#remixcn/ui/card.tsx'
 import { Area, AreaChart, CartesianGrid, chart, ChartTooltipContent, XAxis } from '#remixcn/ui/chart.tsx'
 import type { ChartConfig } from '#remixcn/ui/chart.tsx'
 import { onSelectChange, select } from '#remixcn/ui/select.tsx'
@@ -216,14 +216,16 @@ export function ChartAreaInteractive(handle: Handle) {
     let label = rangeLabels[timeRange]!
 
     return (
-      <Card data-slot="chart-area-interactive" mix={styles.card}>
-        <CardHeader>
-          <CardTitle id={titleId}>Total Visitors</CardTitle>
-          <CardDescription>
+      <div data-slot="chart-area-interactive" mix={[card(), styles.card]}>
+        <div mix={card.header()}>
+          <div id={titleId} mix={card.title()}>
+            Total Visitors
+          </div>
+          <div mix={card.description()}>
             <span mix={styles.wideOnly}>Total for the {label.toLowerCase()}</span>
             <span mix={styles.narrowOnly}>{label}</span>
-          </CardDescription>
-          <CardAction>
+          </div>
+          <div mix={card.action()}>
             <ToggleGroup
               aria-label="Time range"
               value={[timeRange]}
@@ -272,9 +274,9 @@ export function ChartAreaInteractive(handle: Handle) {
                 <select.Options />
               </select>
             </select.Context>
-          </CardAction>
-        </CardHeader>
-        <CardContent mix={styles.content}>
+          </div>
+        </div>
+        <div mix={[card.content(), styles.content]}>
           <Gradients id={fillId} />
           <chart.Context config={chartConfig} initialDimension={{ width: 800, height: 250 }}>
             <div
@@ -302,8 +304,8 @@ export function ChartAreaInteractive(handle: Handle) {
               </AreaChart>
             </div>
           </chart.Context>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     )
   }
 }

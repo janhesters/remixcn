@@ -8,7 +8,7 @@ import { clientEntry, css, on, ref } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { button } from '../../../../registry/ui/button.tsx'
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '../../../../registry/ui/card.tsx'
+import { card } from '../../../../registry/ui/card.tsx'
 
 type Mode = 'static' | 'scrolling'
 
@@ -166,12 +166,12 @@ export const LiveWaveformCard = clientEntry(import.meta.url, function LiveWavefo
   return () => {
     let state = listening ? 'Listening to a made-up voice' : processing ? 'Processing audio' : 'Audio waveform idle'
     return (
-      <Card>
-        <CardHeader>
-          <CardTitle>Live Audio Waveform</CardTitle>
-          <CardDescription>Real-time visualization of a made-up voice with audio reactivity</CardDescription>
-        </CardHeader>
-        <CardContent>
+      <div mix={card()}>
+        <div mix={card.header()}>
+          <div mix={card.title()}>Live Audio Waveform</div>
+          <div mix={card.description()}>Real-time visualization of a made-up voice with audio reactivity</div>
+        </div>
+        <div mix={card.content()}>
           <div
             role="img"
             aria-label={state}
@@ -181,8 +181,8 @@ export const LiveWaveformCard = clientEntry(import.meta.url, function LiveWavefo
             {!listening && !processing ? <div aria-hidden="true" mix={styles.idleLine} /> : null}
             <canvas aria-hidden="true" mix={[styles.canvas, draw]} />
           </div>
-        </CardContent>
-        <CardFooter mix={styles.footer}>
+        </div>
+        <div mix={[card.footer(), styles.footer]}>
           <button
             aria-pressed={listening ? 'true' : 'false'}
             mix={[
@@ -219,8 +219,8 @@ export const LiveWaveformCard = clientEntry(import.meta.url, function LiveWavefo
           >
             {mode === 'static' ? 'Static' : 'Scrolling'}
           </button>
-        </CardFooter>
-      </Card>
+        </div>
+      </div>
     )
   }
 })

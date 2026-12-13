@@ -8,7 +8,7 @@ import type { Handle } from 'remix/component'
 
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
+import { card } from '#remixcn/ui/card.tsx'
 import { Area, AreaChart, CartesianGrid, chart, ChartTooltipContent, XAxis } from '#remixcn/ui/chart.tsx'
 import type { ChartConfig } from '#remixcn/ui/chart.tsx'
 
@@ -63,14 +63,14 @@ function TrendingUpIcon(handle: Handle<IconProps>) {
 /** Three stacked areas drawn as each month's shares, so the stack always fills the chart. */
 export const ChartAreaStackedExpand = clientEntry(import.meta.url, function ChartAreaStackedExpand(handle: Handle) {
   return () => (
-    <Card mix={cardStyles}>
-      <CardHeader>
-        <CardTitle level={3} id={`${handle.id}-title`}>
+    <div mix={[card(), cardStyles]}>
+      <div mix={card.header()}>
+        <h3 id={`${handle.id}-title`} mix={card.title()}>
           Area Chart - Stacked Expanded
-        </CardTitle>
-        <CardDescription>Showing total visitors for the last 6months</CardDescription>
-      </CardHeader>
-      <CardContent>
+        </h3>
+        <div mix={card.description()}>Showing total visitors for the last 6months</div>
+      </div>
+      <div mix={card.content()}>
         <chart.Context config={chartConfig}>
           <div mix={chart.container()}>
             <AreaChart
@@ -111,13 +111,13 @@ export const ChartAreaStackedExpand = clientEntry(import.meta.url, function Char
             </AreaChart>
           </div>
         </chart.Context>
-      </CardContent>
-      <CardFooter mix={footerStyles}>
+      </div>
+      <div mix={[card.footer(), footerStyles]}>
         <div mix={trendStyles}>
           Trending up by 5.2% this month <TrendingUpIcon />
         </div>
         <div mix={mutedStyles}>January - June 2024</div>
-      </CardFooter>
-    </Card>
+      </div>
+    </div>
   )
 })

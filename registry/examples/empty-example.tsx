@@ -10,7 +10,7 @@ import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { avatar } from '#remixcn/ui/avatar.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import { Card } from '#remixcn/ui/card.tsx'
+import { card } from '#remixcn/ui/card.tsx'
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '#remixcn/ui/empty.tsx'
 import { inputGroup } from '#remixcn/ui/input-group.tsx'
 import { kbd } from '#remixcn/ui/kbd.tsx'
@@ -408,7 +408,7 @@ export function EmptyWithSearch(handle: Handle) {
 /** A pending state: a named spinner says what loads. */
 export function EmptyLoading() {
   return () => (
-    <Card>
+    <div mix={card()}>
       <Empty aria-busy="true">
         <EmptyHeader>
           <EmptyMedia>
@@ -418,6 +418,6 @@ export function EmptyLoading() {
           <EmptyDescription>This takes a few seconds for a year of payments.</EmptyDescription>
         </EmptyHeader>
       </Empty>
-    </Card>
+    </div>
   )
 }

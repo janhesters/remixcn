@@ -7,7 +7,7 @@ import type { Handle } from 'remix/component'
 
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
+import { card } from '#remixcn/ui/card.tsx'
 import { SidebarInput } from '#remixcn/ui/sidebar.tsx'
 
 const styles = {
@@ -48,12 +48,12 @@ export function SidebarOptInForm(handle: Handle) {
   })
 
   return () => (
-    <Card size="sm" mix={styles.card}>
-      <CardHeader>
-        <CardTitle>Subscribe to our newsletter</CardTitle>
-        <CardDescription>Opt-in to receive updates and news about the sidebar.</CardDescription>
-      </CardHeader>
-      <CardContent>
+    <div mix={[card({ size: 'sm' }), styles.card]}>
+      <div mix={card.header()}>
+        <div mix={card.title()}>Subscribe to our newsletter</div>
+        <div mix={card.description()}>Opt-in to receive updates and news about the sidebar.</div>
+      </div>
+      <div mix={card.content()}>
         <form
           method="post"
           mix={on('submit', (event) => {
@@ -83,7 +83,7 @@ export function SidebarOptInForm(handle: Handle) {
             {thanks}
           </p>
         </form>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   )
 }

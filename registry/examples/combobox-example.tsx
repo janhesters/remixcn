@@ -7,7 +7,7 @@ import type { Handle } from 'remix/component'
 
 import { ChevronDownIcon, Icon, LoaderIcon, XIcon } from '#remixcn/lib/icons.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import { Card, CardContent, CardFooter } from '#remixcn/ui/card.tsx'
+import { card } from '#remixcn/ui/card.tsx'
 import {
   Combobox,
   ComboboxChip,
@@ -525,8 +525,8 @@ export const ComboboxWithForm = clientEntry(import.meta.url, function ComboboxWi
   let formId = `${handle.id}-form`
 
   return () => (
-    <Card size="sm" mix={css({ width: 'min(100%, 24rem)' })}>
-      <CardContent>
+    <div mix={[card({ size: 'sm' }), css({ width: 'min(100%, 24rem)' })]}>
+      <div mix={card.content()}>
         <form id={formId} method="get" action="/echo">
           <div mix={field.group()}>
             <div mix={field()}>
@@ -546,16 +546,16 @@ export const ComboboxWithForm = clientEntry(import.meta.url, function ComboboxWi
             </div>
           </div>
         </form>
-      </CardContent>
-      <CardFooter mix={rowStyles}>
+      </div>
+      <div mix={[card.footer(), rowStyles]}>
         <button type="submit" form={formId} mix={button()}>
           Submit
         </button>
         <button type="reset" form={formId} mix={button({ variant: 'outline' })}>
           Reset
         </button>
-      </CardFooter>
-    </Card>
+      </div>
+    </div>
   )
 })
 
