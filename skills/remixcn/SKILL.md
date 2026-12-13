@@ -51,7 +51,7 @@ shadcn's CLI asks before it replaces a file whose content differs, such as one t
 - A component is a function that takes a `handle` and returns a render function: `function Total(handle: Handle) { return () => <p>…</p> }`.
 - Style with `css()` from `remix/component` and the `mix` prop, never with `className` utilities or Tailwind. Read the theme's tokens, such as `var(--primary)`, `var(--text-sm)` and `calc(var(--spacing) * 4)`.
 - Wrap only a part that handles browser events in `clientEntry(...)`, with props that serialize to JSON.
-- Use the components before custom markup: `Field` and `label()` for form fields, `Alert` for callouts, `Separator` for rules, `Badge` for status.
+- Use the components before custom markup: `Field` and `label()` for form fields, `Alert` for callouts, `Separator` for rules, `badge()` for status.
 - Name every Dialog, Sheet and Drawer with its title part, or with `aria-label`. Mark an invalid control with `aria-invalid="true"` and point `aria-describedby` at its message.
 
 ## Theme

@@ -1,6 +1,6 @@
 # Badge
 
-A small label for a status, a count or a category, in six variants, and `badgeVariants()` for links that look like badges.
+A small label for a status, a count or a category, in six variants, as `badge()`, a mixin for the `<span>` or link you render.
 
 - Source: `registry/ui/badge.tsx`. Needs `registry/lib/theme.css` and `registry/lib/styles.ts`.
 - Examples: `registry/examples/badge-example.tsx`. Run them with `bun run display-examples`.
@@ -9,21 +9,17 @@ A small label for a status, a count or a category, in six variants, and `badgeVa
 ## Usage
 
 ```tsx
-import { Badge, badgeVariants } from '#remixcn/ui/badge.tsx'
+import { badge } from '#remixcn/ui/badge.tsx'
 
-<Badge variant="secondary">Paid</Badge>
-<a href="/invoices?status=overdue" mix={badgeVariants({ variant: 'destructive' })}>3 overdue</a>
+<span mix={badge({ variant: 'secondary' })}>Paid</span>
+<a href="/invoices?status=overdue" mix={badge({ variant: 'destructive' })}>3 overdue</a>
 ```
 
 ## API
 
-### `Badge`
+### `badge(options?)`
 
-A `<span>` that takes every native `<span>` prop, `mix`, and `variant`: `'default'`, `'secondary'`, `'destructive'`, `'outline'`, `'ghost'` or `'link'`. It renders `data-slot="badge"` and `data-variant`. `aria-invalid="true"` draws a red border.
-
-### `badgeVariants(options?)`
-
-Returns the mixins that give any element a badge's look, `data-slot` and `data-variant`. Use it on a native link, so it keeps its link role and navigation. `badgeVariantNames` lists the variants.
+Returns the mixins that give the element you render a badge's look, `data-slot="badge"` and `data-variant`: a `<span>` for a label, or a native link, which keeps its link role and navigation. `variant` is `'default'`, `'secondary'`, `'destructive'`, `'outline'`, `'ghost'` or `'link'`, and `badgeVariantNames` lists them. Your own attributes and mixins stay; a `css()` mixed in after it wins. `aria-invalid="true"` draws a red border.
 
 ## Composition
 
@@ -35,7 +31,7 @@ Returns the mixins that give any element a badge's look, `data-slot` and `data-v
 
 | Upstream | RemixCN | Notes |
 | --- | --- | --- |
-| `Badge` with `render` | `Badge`, and `badgeVariants()` on another element | |
+| `Badge` with `render` | `badge()` on the element you render (R-1667) | A link keeps its own role |
 | Six variants | Same names and colors | |
 | `[a]:hover` colors | Same | Ghost's hover applies only to links too, so a plain badge never looks clickable |
 | `whitespace-nowrap overflow-hidden` | Wraps only when it would overflow | So no text is cut off on a narrow screen or with large text |

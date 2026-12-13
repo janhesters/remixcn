@@ -2,7 +2,7 @@
   "name": "kbd",
   "type": "registry:ui",
   "title": "Kbd",
-  "description": "Native kbd elements for single keys and key combinations.",
+  "description": "kbd() and kbd.group() for native kbd elements of single keys and key combinations.",
   "registryDependencies": ["@remixcn/theme"],
   "files": [{ "path": "registry/ui/kbd.tsx", "type": "registry:ui", "target": "@ui/kbd.tsx" }]
 }

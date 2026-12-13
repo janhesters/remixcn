@@ -4,11 +4,11 @@ import { Code, List, P } from '../../ui.tsx'
 
 export const page = componentPage({
   name: 'badge',
-  keywords: ['label', 'tag', 'status', 'count', 'chip', 'pill', 'badgeVariants'],
-  usage: `import { Badge, badgeVariants } from '#remixcn/ui/badge.tsx'
+  keywords: ['label', 'tag', 'status', 'count', 'chip', 'pill'],
+  usage: `import { badge } from '#remixcn/ui/badge.tsx'
 
-<Badge variant="secondary">Paid</Badge>
-<a href="/invoices?status=overdue" mix={badgeVariants({ variant: 'destructive' })}>3 overdue</a>`,
+<span mix={badge({ variant: 'secondary' })}>Paid</span>
+<a href="/invoices?status=overdue" mix={badge({ variant: 'destructive' })}>3 overdue</a>`,
   usageNotes: () => (
     <P>
       Mark an icon or spinner with <Code>data-icon="inline-start"</Code> or <Code>"inline-end"</Code> to tighten the
