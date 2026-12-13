@@ -5,9 +5,9 @@ import { Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'input',
   keywords: ['text field', 'textbox', 'email', 'number', 'date', 'file', 'form'],
-  usage: `import { Input } from '#remixcn/ui/input.tsx'
+  usage: `import { input } from '#remixcn/ui/input.tsx'
 
-<Input id="email" name="email" type="email" autocomplete="email" required />`,
+<input id="email" name="email" type="email" autocomplete="email" required mix={input()} />`,
   usageNotes: () => (
     <P>
       Use <Code>defaultValue</Code> in server-rendered forms: it's what a reset returns to, and hydration keeps what the
@@ -71,8 +71,8 @@ export const page = componentPage({
         Give it an id and a label's <Code>for</Code>, or an <Code>aria-label</Code> when no visible text names it.
       </li>
       <li>
-        Mark an error with <Code>aria-invalid</Code>, written as the string Remix 3 needs, and name it in{' '}
-        <Code>aria-describedby</Code>.
+        Mark an error with <Code>aria-invalid</Code>, which <Code>input()</Code> writes as the string Remix 3 needs, and
+        name it in <Code>aria-describedby</Code>.
       </li>
       <li>Its focus ring and border stay visible in forced colors.</li>
     </List>
@@ -83,5 +83,5 @@ export const page = componentPage({
       browser's own.
     </P>
   ),
-  withoutJavaScript: () => <P>Input needs no script, and hydration keeps a value typed before it.</P>,
+  withoutJavaScript: () => <P>It needs no script, and hydration keeps a value typed before it.</P>,
 })

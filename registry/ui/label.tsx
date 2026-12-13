@@ -2,8 +2,8 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { css } from 'remix/component'
-import type { Handle, Props } from 'remix/component'
+import { attrs, css } from 'remix/component'
+import type { MixInput } from 'remix/component'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const dimmed = { opacity: 0.5, cursor: 'not-allowed' }
@@ -26,14 +26,15 @@ const labelRule = css({
 })
 
 /**
- * A native label. Point for (or htmlFor) at the control's id, or put the
- * control inside it. A click on it focuses or toggles the control, as the
- * browser does for every label.
+ * Gives the native `<label>` you render shadcn's label look and
+ * data-slot="label", such as `<label for="email" mix={label()}>Email</label>`.
+ * Point for at the control's id, or put the control inside it. A click on it
+ * focuses or toggles the control, as the browser does for every label. It
+ * dims beside, around or inside a disabled control, field or fieldset.
+ *
+ * It returns the look's rule first, so a `css()` made for your element and
+ * mixed in after it wins.
  */
-export function Label(handle: Handle<Props<'label'>>) {
-  return () => {
-    let { mix, ...props } = handle.props
-
-    return <label data-slot="label" {...props} mix={[labelRule, mix]} />
-  }
+export function label(): MixInput<HTMLElement> {
+  return [labelRule, attrs({ 'data-slot': 'label' })]
 }

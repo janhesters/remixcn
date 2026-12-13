@@ -19,8 +19,8 @@ import {
   dropdownMenuCheckedChangeType,
   dropdownMenuOpenChangeType,
 } from '#remixcn/ui/dropdown-menu.tsx'
-import { Input } from '#remixcn/ui/input.tsx'
-import { Label } from '#remixcn/ui/label.tsx'
+import { input } from '#remixcn/ui/input.tsx'
+import { label } from '#remixcn/ui/label.tsx'
 import { NativeSelect, NativeSelectOption } from '#remixcn/ui/native-select.tsx'
 import {
   Pagination,
@@ -805,7 +805,7 @@ export function DataTable<Row>(handle: Handle<DataTableProps<Row>>) {
         {filterColumn || columnsMenu || toolbar ? (
           <div data-slot="data-table-toolbar" mix={styles.toolbar}>
             {filterColumn ? (
-              <Input
+              <input
                 type="search"
                 aria-label={labels.filter}
                 placeholder={labels.filterPlaceholder}
@@ -813,6 +813,7 @@ export function DataTable<Row>(handle: Handle<DataTableProps<Row>>) {
                 value={filterValue}
                 disabled={!running}
                 mix={[
+                  input(),
                   styles.filter,
                   on('input', (event) => {
                     let query = event.currentTarget.value
@@ -946,7 +947,9 @@ export function DataTable<Row>(handle: Handle<DataTableProps<Row>>) {
             {selectable && model.selectedHidden ? <span>{labels.selectedHidden(model.selectedHidden)}</span> : null}
           </p>
           <div data-slot="data-table-page-size" mix={styles.pageSize}>
-            <Label for={pageSizeId}>{labels.rowsPerPage}</Label>
+            <label for={pageSizeId} mix={label()}>
+              {labels.rowsPerPage}
+            </label>
             <NativeSelect
               id={pageSizeId}
               size="sm"

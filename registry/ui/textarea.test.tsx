@@ -3,28 +3,30 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
 import { attributes, text } from '../../test/html.ts'
-import { Textarea } from './textarea.tsx'
+import { textarea } from './textarea.tsx'
 
-describe('Textarea', () => {
+describe('textarea()', () => {
   it('renders a native textarea', async () => {
-    let textarea = attributes(await renderToString(<Textarea name="note" rows={4} />), 'textarea')
+    let host = attributes(await renderToString(<textarea name="note" rows={4} mix={textarea()} />), 'textarea')
 
-    assert.equal(textarea.get('data-slot'), 'textarea')
-    assert.equal(textarea.get('name'), 'note')
-    assert.equal(textarea.get('rows'), '4')
+    assert.equal(host.get('data-slot'), 'textarea')
+    assert.equal(host.get('name'), 'note')
+    assert.equal(host.get('rows'), '4')
   })
 
   it('writes the starting text as escaped content, so a form reset returns to it', async () => {
-    let html = await renderToString(<Textarea name="note" defaultValue={'Pay by Friday.\n<script>alert(1)</script>'} />)
+    let html = await renderToString(
+      <textarea name="note" defaultValue={'Pay by Friday.\n<script>alert(1)</script>'} mix={textarea()} />,
+    )
 
     assert.ok(html.includes('&lt;script&gt;'), html)
     assert.equal(text(html), 'Pay by Friday.\n<script>alert(1)</script>')
   })
 
   it('keeps the native constraints, autofill hints and form owner', async () => {
-    let textarea = attributes(
+    let host = attributes(
       await renderToString(
-        <Textarea
+        <textarea
           name="address"
           form="invoice-form"
           required
@@ -33,37 +35,43 @@ describe('Textarea', () => {
           placeholder="Street and number"
           minLength={5}
           maxLength={200}
+          mix={textarea()}
         />,
       ),
       'textarea',
     )
 
-    assert.equal(textarea.get('form'), 'invoice-form')
-    assert.ok(textarea.has('required'))
-    assert.ok(textarea.has('readonly'))
-    assert.equal(textarea.get('autocomplete'), 'street-address')
-    assert.equal(textarea.get('placeholder'), 'Street and number')
-    assert.equal(textarea.get('minlength'), '5')
-    assert.equal(textarea.get('maxlength'), '200')
+    assert.equal(host.get('form'), 'invoice-form')
+    assert.ok(host.has('required'))
+    assert.ok(host.has('readonly'))
+    assert.equal(host.get('autocomplete'), 'street-address')
+    assert.equal(host.get('placeholder'), 'Street and number')
+    assert.equal(host.get('minlength'), '5')
+    assert.equal(host.get('maxlength'), '200')
   })
 
   it('writes boolean ARIA states as "true" or "false"', async () => {
-    let textarea = attributes(await renderToString(<Textarea aria-invalid={true} aria-required={false} />), 'textarea')
-
-    assert.equal(textarea.get('aria-invalid'), 'true')
-    assert.equal(textarea.get('aria-required'), 'false')
-  })
-
-  it('passes ids, descriptions, data attributes and classes to the textarea', async () => {
-    let textarea = attributes(
-      await renderToString(<Textarea id="note" aria-describedby="note-hint" data-test="note" class="tall" disabled />),
+    let host = attributes(
+      await renderToString(<textarea aria-invalid={true} aria-required={false} mix={textarea()} />),
       'textarea',
     )
 
-    assert.equal(textarea.get('id'), 'note')
-    assert.equal(textarea.get('aria-describedby'), 'note-hint')
-    assert.equal(textarea.get('data-test'), 'note')
-    assert.ok(textarea.get('class')?.split(' ').includes('tall'))
-    assert.ok(textarea.has('disabled'))
+    assert.equal(host.get('aria-invalid'), 'true')
+    assert.equal(host.get('aria-required'), 'false')
+  })
+
+  it('passes ids, descriptions, data attributes and classes to the textarea', async () => {
+    let host = attributes(
+      await renderToString(
+        <textarea id="note" aria-describedby="note-hint" data-test="note" class="tall" disabled mix={textarea()} />,
+      ),
+      'textarea',
+    )
+
+    assert.equal(host.get('id'), 'note')
+    assert.equal(host.get('aria-describedby'), 'note-hint')
+    assert.equal(host.get('data-test'), 'note')
+    assert.ok(host.get('class')?.split(' ').includes('tall'))
+    assert.ok(host.has('disabled'))
   })
 })

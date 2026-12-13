@@ -29,7 +29,7 @@ import {
   FieldLegend,
   FieldSet,
 } from '../../../../registry/ui/field.tsx'
-import { Input } from '../../../../registry/ui/input.tsx'
+import { input } from '../../../../registry/ui/input.tsx'
 import { NativeSelect, NativeSelectOption } from '../../../../registry/ui/native-select.tsx'
 import {
   Select,
@@ -40,7 +40,7 @@ import {
   SelectValue,
 } from '../../../../registry/ui/select.tsx'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../../../../registry/ui/table.tsx'
-import { Textarea } from '../../../../registry/ui/textarea.tsx'
+import { textarea } from '../../../../registry/ui/textarea.tsx'
 import { ToggleGroup, ToggleGroupItem, toggleGroupChangeType } from '../../../../registry/ui/toggle-group.tsx'
 import { keptOnCard, underSera } from './create-alternate-preset.ts'
 import { Status } from './showcase-cards.tsx'
@@ -220,16 +220,22 @@ export const ShippingAddress = clientEntry(import.meta.url, function ShippingAdd
             <FieldGroup>
               <Field>
                 <FieldLabel for={`${id}-street`}>Street address</FieldLabel>
-                <Input id={`${id}-street`} name="street" autocomplete="off" placeholder="123 Main Street" />
+                <input
+                  id={`${id}-street`}
+                  name="street"
+                  autocomplete="off"
+                  placeholder="123 Main Street"
+                  mix={input()}
+                />
               </Field>
               <Field>
                 <FieldLabel for={`${id}-apt`}>Apt / Suite</FieldLabel>
-                <Input id={`${id}-apt`} name="apt" autocomplete="off" placeholder="Apt 4B" />
+                <input id={`${id}-apt`} name="apt" autocomplete="off" placeholder="Apt 4B" mix={input()} />
               </Field>
               <FieldGroup mix={styles.pairGroup}>
                 <Field>
                   <FieldLabel for={`${id}-city`}>City</FieldLabel>
-                  <Input id={`${id}-city`} name="city" autocomplete="off" placeholder="San Francisco" />
+                  <input id={`${id}-city`} name="city" autocomplete="off" placeholder="San Francisco" mix={input()} />
                 </Field>
                 <Field>
                   <FieldLabel for={`${id}-state`}>State</FieldLabel>
@@ -252,7 +258,14 @@ export const ShippingAddress = clientEntry(import.meta.url, function ShippingAdd
               <FieldGroup mix={styles.pairGroup}>
                 <Field>
                   <FieldLabel for={`${id}-zip`}>ZIP Code</FieldLabel>
-                  <Input id={`${id}-zip`} name="zip" autocomplete="off" inputMode="numeric" placeholder="94102" />
+                  <input
+                    id={`${id}-zip`}
+                    name="zip"
+                    autocomplete="off"
+                    inputMode="numeric"
+                    placeholder="94102"
+                    mix={input()}
+                  />
                 </Field>
                 <Field>
                   <FieldLabel for={`${id}-country`}>Country</FieldLabel>
@@ -350,11 +363,12 @@ export const ReportBug = clientEntry(import.meta.url, function ReportBug(handle:
             <FieldGroup>
               <Field>
                 <FieldLabel for={`${id}-title`}>Title</FieldLabel>
-                <Input
+                <input
                   id={`${id}-title`}
                   name="title"
                   autocomplete="off"
                   placeholder="Brief description of the issue"
+                  mix={input()}
                 />
               </Field>
               <div mix={styles.pair}>
@@ -395,11 +409,11 @@ export const ReportBug = clientEntry(import.meta.url, function ReportBug(handle:
               </div>
               <Field>
                 <FieldLabel for={`${id}-steps`}>Steps to reproduce</FieldLabel>
-                <Textarea
+                <textarea
                   id={`${id}-steps`}
                   name="steps"
                   placeholder={'1. Go to\n2. Click on\n3. Observe...'}
-                  mix={styles.steps}
+                  mix={[textarea(), styles.steps]}
                 />
               </Field>
             </FieldGroup>
@@ -489,7 +503,12 @@ export const FeedbackForm = clientEntry(import.meta.url, function FeedbackForm(h
               </Field>
               <Field>
                 <FieldLabel for={`${id}-feedback`}>Feedback</FieldLabel>
-                <Textarea id={`${id}-feedback`} name="feedback" placeholder="Your feedback helps us improve..." />
+                <textarea
+                  id={`${id}-feedback`}
+                  name="feedback"
+                  placeholder="Your feedback helps us improve..."
+                  mix={textarea()}
+                />
               </Field>
             </FieldGroup>
           </form>
@@ -597,7 +616,7 @@ export const GithubProfile = clientEntry(import.meta.url, function GithubProfile
             <FieldGroup>
               <Field>
                 <FieldLabel for={`${id}-name`}>Name</FieldLabel>
-                <Input id={`${id}-name`} name="name" autocomplete="off" placeholder="acme" />
+                <input id={`${id}-name`} name="name" autocomplete="off" placeholder="acme" mix={input()} />
                 <FieldDescription>
                   Your name may appear around the site where you contribute or are mentioned. You can remove it at any
                   time.
@@ -629,7 +648,12 @@ export const GithubProfile = clientEntry(import.meta.url, function GithubProfile
               </Field>
               <Field>
                 <FieldLabel for={`${id}-bio`}>Bio</FieldLabel>
-                <Textarea id={`${id}-bio`} name="bio" placeholder="Tell us a little bit about yourself" />
+                <textarea
+                  id={`${id}-bio`}
+                  name="bio"
+                  placeholder="Tell us a little bit about yourself"
+                  mix={textarea()}
+                />
                 <FieldDescription>You can @mention other users and organizations to link to them.</FieldDescription>
               </Field>
             </FieldGroup>

@@ -18,11 +18,11 @@ import {
   FieldTitle,
 } from '#remixcn/ui/field.tsx'
 import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from '#remixcn/ui/native-select.tsx'
-import { Input } from '#remixcn/ui/input.tsx'
+import { input } from '#remixcn/ui/input.tsx'
 import { RadioGroup, RadioGroupItem } from '#remixcn/ui/radio-group.tsx'
 import { Slider } from '#remixcn/ui/slider.tsx'
 import { Switch } from '#remixcn/ui/switch.tsx'
-import { Textarea } from '#remixcn/ui/textarea.tsx'
+import { textarea } from '#remixcn/ui/textarea.tsx'
 
 const requiredStyles = css({ color: 'var(--destructive)' })
 const endStyles = css({ marginInlineStart: 'auto' })
@@ -33,22 +33,23 @@ export function FieldInputs() {
     <FieldGroup>
       <Field>
         <FieldLabel for="field-demo-basic">Company name</FieldLabel>
-        <Input id="field-demo-basic" name="company" placeholder="Acme Labs" autocomplete="organization" />
+        <input id="field-demo-basic" name="company" placeholder="Acme Labs" autocomplete="organization" mix={input()} />
       </Field>
       <Field>
         <FieldLabel for="field-demo-username">Username</FieldLabel>
-        <Input id="field-demo-username" name="username" aria-describedby="field-demo-username-hint" />
+        <input id="field-demo-username" name="username" aria-describedby="field-demo-username-hint" mix={input()} />
         <FieldDescription id="field-demo-username-hint">Your teammates see it on shared invoices.</FieldDescription>
       </Field>
       <Field>
         <FieldLabel for="field-demo-email">Email address</FieldLabel>
         <FieldDescription id="field-demo-email-hint">We never share your email.</FieldDescription>
-        <Input
+        <input
           id="field-demo-email"
           name="email"
           type="email"
           placeholder="ada@example.com"
           aria-describedby="field-demo-email-hint"
+          mix={input()}
         />
       </Field>
       <Field>
@@ -58,7 +59,7 @@ export function FieldInputs() {
             *
           </span>
         </FieldLabel>
-        <Input id="field-demo-required" name="vat" required aria-describedby="field-demo-required-hint" />
+        <input id="field-demo-required" name="vat" required aria-describedby="field-demo-required-hint" mix={input()} />
         <FieldDescription id="field-demo-required-hint">Required for invoices to companies.</FieldDescription>
       </Field>
       <Field>
@@ -68,27 +69,29 @@ export function FieldInputs() {
             Recommended
           </Badge>
         </FieldLabel>
-        <Input id="field-demo-badge" name="reference" placeholder="PO-1234" />
+        <input id="field-demo-badge" name="reference" placeholder="PO-1234" mix={input()} />
       </Field>
       <Field invalid>
         <FieldLabel for="field-demo-invalid">IBAN</FieldLabel>
-        <Input
+        <input
           id="field-demo-invalid"
           name="iban"
           defaultValue="CH93 0076"
           aria-invalid={true}
           aria-describedby="field-demo-invalid-error"
+          mix={input()}
         />
         <FieldError id="field-demo-invalid-error" errors={[{ message: 'Enter all 21 characters of a Swiss IBAN.' }]} />
       </Field>
       <Field disabled>
         <FieldLabel for="field-demo-disabled">Workspace</FieldLabel>
-        <Input
+        <input
           id="field-demo-disabled"
           name="workspace"
           defaultValue="Acme Labs"
           disabled
           aria-describedby="field-demo-disabled-hint"
+          mix={input()}
         />
         <FieldDescription id="field-demo-disabled-hint">Your administrator sets the workspace name.</FieldDescription>
       </Field>
@@ -102,28 +105,41 @@ export function FieldTextareas() {
     <FieldGroup>
       <Field>
         <FieldLabel for="field-demo-comments">Comments</FieldLabel>
-        <Textarea
+        <textarea
           id="field-demo-comments"
           name="comments"
           placeholder="Share your thoughts…"
           maxLength={500}
           aria-describedby="field-demo-comments-hint"
+          mix={textarea()}
         />
         <FieldDescription id="field-demo-comments-hint">Up to 500 characters.</FieldDescription>
       </Field>
       <Field>
         <FieldLabel for="field-demo-bio">About your company</FieldLabel>
         <FieldDescription id="field-demo-bio-hint">A few sentences for your customers.</FieldDescription>
-        <Textarea id="field-demo-bio" name="bio" rows={4} aria-describedby="field-demo-bio-hint" />
+        <textarea id="field-demo-bio" name="bio" rows={4} aria-describedby="field-demo-bio-hint" mix={textarea()} />
       </Field>
       <Field invalid>
         <FieldLabel for="field-demo-reason">Reason for the credit note</FieldLabel>
-        <Textarea id="field-demo-reason" name="reason" aria-invalid={true} aria-describedby="field-demo-reason-error" />
+        <textarea
+          id="field-demo-reason"
+          name="reason"
+          aria-invalid={true}
+          aria-describedby="field-demo-reason-error"
+          mix={textarea()}
+        />
         <FieldError id="field-demo-reason-error" errors={[{ message: 'Say why you credit this invoice.' }]} />
       </Field>
       <Field disabled>
         <FieldLabel for="field-demo-terms-text">Standard terms</FieldLabel>
-        <Textarea id="field-demo-terms-text" name="terms" defaultValue="Payable within 30 days." disabled />
+        <textarea
+          id="field-demo-terms-text"
+          name="terms"
+          defaultValue="Payable within 30 days."
+          disabled
+          mix={textarea()}
+        />
       </Field>
     </FieldGroup>
   )

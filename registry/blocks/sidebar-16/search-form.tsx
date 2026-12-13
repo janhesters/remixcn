@@ -7,7 +7,7 @@ import type { Handle, Props } from 'remix/component'
 
 import { SearchIcon } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
-import { Label } from '#remixcn/ui/label.tsx'
+import { label } from '#remixcn/ui/label.tsx'
 import { SidebarInput } from '#remixcn/ui/sidebar.tsx'
 
 const styles = {
@@ -34,9 +34,9 @@ export function SearchForm(handle: Handle<Props<'form'>>) {
   return () => (
     <form role="search" {...handle.props}>
       <div mix={styles.field}>
-        <Label for="site-search" mix={styles.label}>
+        <label for="site-search" mix={[label(), styles.label]}>
           Search
-        </Label>
+        </label>
         <SidebarInput id="site-search" name="q" placeholder="Type to search..." mix={styles.input} />
         <SearchIcon />
       </div>

@@ -12,7 +12,7 @@ import { button } from '#remixcn/ui/button.tsx'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger, collapsibleChangeType } from '#remixcn/ui/collapsible.tsx'
 import { Field } from '#remixcn/ui/field.tsx'
-import { Input } from '#remixcn/ui/input.tsx'
+import { input } from '#remixcn/ui/input.tsx'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '#remixcn/ui/tabs.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -232,7 +232,7 @@ function RadiusField(handle: Handle<{ label: string; name: string }>) {
         <label for={id} data-slot="field-label" mix={hiddenText}>
           {handle.props.label}
         </label>
-        <Input id={id} name={handle.props.name} inputMode="numeric" placeholder="0" defaultValue="0" />
+        <input id={id} name={handle.props.name} inputMode="numeric" placeholder="0" defaultValue="0" mix={input()} />
       </Field>
     )
   }

@@ -5,9 +5,9 @@ import { Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'textarea',
   keywords: ['multiline', 'text', 'message', 'note', 'form'],
-  usage: `import { Textarea } from '#remixcn/ui/textarea.tsx'
+  usage: `import { textarea } from '#remixcn/ui/textarea.tsx'
 
-<Textarea id="note" name="note" maxLength={500} defaultValue="Thanks for your order." />`,
+<textarea id="note" name="note" maxLength={500} defaultValue="Thanks for your order." mix={textarea()} />`,
   usageNotes: () => (
     <P>
       It grows with its text where the browser supports it. Start a <Code>defaultValue</Code> with text, not a line
@@ -36,5 +36,5 @@ export const page = componentPage({
     </List>
   ),
   forms: () => <P>It submits, validates and resets natively, and hydration keeps text typed before it.</P>,
-  withoutJavaScript: () => <P>Textarea needs no script.</P>,
+  withoutJavaScript: () => <P>It needs no script.</P>,
 })

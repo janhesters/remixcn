@@ -2,10 +2,10 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { css } from 'remix/component'
-import type { Handle, Props } from 'remix/component'
+import { attrs, css } from 'remix/component'
+import type { MixInput } from 'remix/component'
 
-import { ariaStates } from '#remixcn/lib/aria.ts'
+import { ariaStateStrings } from '#remixcn/lib/aria.ts'
 import { disabledState, fieldItem, invalidState, keptRadius, mergeStyles, transition } from '#remixcn/lib/styles.ts'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -42,15 +42,17 @@ const textareaRule = css(
 )
 
 /**
- * A native textarea. Every native attribute passes through: name, value or
- * defaultValue, rows, required, readOnly, disabled, maxLength, autocomplete,
- * form and the rest. So the browser validates, autofills, submits and resets
- * it, also before any script runs.
+ * Gives the native `<textarea>` you render shadcn's textarea look and
+ * data-slot="textarea", such as `<textarea name="notes" mix={textarea()} />`.
+ * Every native attribute stays yours: name, value or defaultValue, rows,
+ * required, readOnly, disabled, maxLength, autocomplete, form and the rest.
+ * So the browser validates, autofills, submits and resets it, also before
+ * any script runs. A boolean aria-* state, such as aria-invalid={true}, is
+ * written as "true" or "false".
+ *
+ * It returns the look's rule first, so a `css()` made for your element and
+ * mixed in after it wins.
  */
-export function Textarea(handle: Handle<Props<'textarea'>>) {
-  return () => {
-    let { mix, ...props } = handle.props
-
-    return <textarea data-slot="textarea" {...ariaStates(props)} mix={[textareaRule, mix]} />
-  }
+export function textarea(): MixInput<HTMLElement> {
+  return [textareaRule, attrs({ 'data-slot': 'textarea' }), ariaStateStrings()]
 }

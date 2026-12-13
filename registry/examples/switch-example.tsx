@@ -17,7 +17,7 @@ import {
   FieldLabel,
   FieldTitle,
 } from '#remixcn/ui/field.tsx'
-import { Label } from '#remixcn/ui/label.tsx'
+import { label } from '#remixcn/ui/label.tsx'
 import { Switch } from '#remixcn/ui/switch.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -41,7 +41,9 @@ export function SwitchBasic() {
   return () => (
     <div mix={styles.row}>
       <Switch id="airplane-mode" name="airplane" />
-      <Label for="airplane-mode">Airplane Mode</Label>
+      <label for="airplane-mode" mix={label()}>
+        Airplane Mode
+      </label>
     </div>
   )
 }

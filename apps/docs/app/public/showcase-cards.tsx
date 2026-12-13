@@ -5,7 +5,7 @@
 // its result on the page: a status line, a report it opens, a dismissed card
 // with Undo, or the field it needs filled. Nothing leaves the page.
 import { clientEntry, css, on, ref } from 'remix/component'
-import type { Handle, MixValue, RemixNode } from 'remix/component'
+import type { Handle, MixValue, Props, RemixNode } from 'remix/component'
 
 import { Icon } from '../../../../registry/lib/icons.tsx'
 import type { IconProps } from '../../../../registry/lib/icons.tsx'
@@ -21,7 +21,7 @@ import {
   CardTitle,
 } from '../../../../registry/ui/card.tsx'
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '../../../../registry/ui/field.tsx'
-import { Input } from '../../../../registry/ui/input.tsx'
+import { input } from '../../../../registry/ui/input.tsx'
 import {
   Item,
   ItemContent,
@@ -34,7 +34,7 @@ import {
 import { NativeSelect, NativeSelectOption } from '../../../../registry/ui/native-select.tsx'
 import { Progress } from '../../../../registry/ui/progress.tsx'
 import { Separator } from '../../../../registry/ui/separator.tsx'
-import { Textarea } from '../../../../registry/ui/textarea.tsx'
+import { textarea } from '../../../../registry/ui/textarea.tsx'
 import { visuallyHidden } from '../../../../registry/lib/styles.ts'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -626,33 +626,33 @@ export function MilestoneCard(handle: Handle<{ id: string; targetDate: string; l
           <FieldGroup>
             <Field invalid={missingName}>
               <FieldLabel for={`${id}-goal-name`}>Goal Name</FieldLabel>
-              <Input
+              <input
                 id={`${id}-goal-name`}
                 autocomplete="off"
                 placeholder="e.g. New Car, Home Downpayment"
                 aria-invalid={missingName ? 'true' : undefined}
                 aria-describedby={missingName ? `${id}-goal-name-error` : undefined}
-                mix={[collect(fields, 'name'), typed]}
+                mix={[input(), collect(fields, 'name'), typed]}
               />
               {missingName ? <FieldError id={`${id}-goal-name-error`}>Enter a name for the goal.</FieldError> : null}
             </Field>
             <div mix={styles.half}>
               <Field>
                 <FieldLabel for={`${id}-target-amount`}>Target Amount</FieldLabel>
-                <Input
+                <input
                   id={`${id}-target-amount`}
                   autocomplete="off"
                   defaultValue="$15,000"
-                  mix={collect(fields, 'amount')}
+                  mix={[input(), collect(fields, 'amount')]}
                 />
               </Field>
               <Field>
                 <FieldLabel for={`${id}-target-date`}>Target Date</FieldLabel>
-                <Input
+                <input
                   id={`${id}-target-date`}
                   autocomplete="off"
                   defaultValue={targetDate}
-                  mix={collect(fields, 'date')}
+                  mix={[input(), collect(fields, 'date')]}
                 />
               </Field>
             </div>
@@ -761,10 +761,10 @@ export const PayoutThreshold = clientEntry(import.meta.url, function PayoutThres
             </Field>
             <Field>
               <FieldLabel for="showcase-payout-notes">Notes</FieldLabel>
-              <Textarea
+              <textarea
                 id="showcase-payout-notes"
                 placeholder="Add any notes for this payout configuration..."
-                mix={styles.notes}
+                mix={[textarea(), styles.notes]}
               />
             </Field>
           </FieldGroup>
@@ -832,13 +832,13 @@ export const AccountAccess = clientEntry(import.meta.url, function AccountAccess
           ).map(([name, label, type, placeholder]) => (
             <Field key={name} invalid={invalid[name] === true}>
               <FieldLabel for={`showcase-${name}`}>{label}</FieldLabel>
-              <Input
+              <input
+                {...({ type } as Props<'input'>)}
                 id={`showcase-${name}`}
-                type={type}
                 autocomplete="off"
                 placeholder={placeholder}
                 {...described(name)}
-                mix={[collect(fields, name), typed(name)]}
+                mix={[input(), collect(fields, name), typed(name)]}
               />
               {invalid[name] ? <FieldError id={`showcase-${name}-error`}>{accessErrors[name]}</FieldError> : null}
             </Field>

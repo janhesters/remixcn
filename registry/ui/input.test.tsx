@@ -2,60 +2,37 @@ import { renderToString } from 'remix/component/server'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { attributes, tags } from '../../test/html.ts'
-import { Input } from './input.tsx'
-import type { InputType } from './input.tsx'
+import { attributes } from '../../test/html.ts'
+import { input } from './input.tsx'
 
-describe('Input', () => {
+describe('input()', () => {
   it('renders a native input, a text box when it has no type', async () => {
-    let input = attributes(await renderToString(<Input name="customer" />), 'input')
+    let host = attributes(await renderToString(<input name="customer" mix={input()} />), 'input')
 
-    assert.equal(input.get('data-slot'), 'input')
-    assert.equal(input.get('name'), 'customer')
-    assert.equal(input.has('type'), false)
+    assert.equal(host.get('data-slot'), 'input')
+    assert.equal(host.get('name'), 'customer')
+    assert.equal(host.has('type'), false)
   })
 
-  it('passes every text-like native type through', async () => {
-    let types: InputType[] = [
-      'text',
-      'email',
-      'password',
-      'number',
-      'search',
-      'tel',
-      'url',
-      'date',
-      'datetime-local',
-      'month',
-      'time',
-      'week',
-      'file',
-      'color',
-    ]
-    let html = await renderToString(
-      <div>
-        {types.map((type) => (
-          <Input key={type} type={type} />
-        ))}
-      </div>,
-    )
+  it("keeps the caller's own data-slot, as a part built on input() names itself", async () => {
+    let host = attributes(await renderToString(<input data-slot="search-field" mix={input()} />), 'input')
 
-    assert.deepEqual(
-      tags(html, 'input').map((input) => input.attributes.get('type')),
-      types,
-    )
+    assert.equal(host.get('data-slot'), 'search-field')
   })
 
   it('writes the starting value, so a form reset returns to it', async () => {
-    let input = attributes(await renderToString(<Input name="amount" type="number" defaultValue={120} />), 'input')
+    let host = attributes(
+      await renderToString(<input name="amount" type="number" defaultValue={120} mix={input()} />),
+      'input',
+    )
 
-    assert.equal(input.get('value'), '120')
+    assert.equal(host.get('value'), '120')
   })
 
   it('keeps the native constraints, autofill hints, suggestions and form owner', async () => {
-    let input = attributes(
+    let host = attributes(
       await renderToString(
-        <Input
+        <input
           type="email"
           name="email"
           form="invoice-form"
@@ -68,26 +45,30 @@ describe('Input', () => {
           minLength={3}
           maxLength={80}
           list="email-suggestions"
+          mix={input()}
         />,
       ),
       'input',
     )
 
-    assert.equal(input.get('form'), 'invoice-form')
-    assert.ok(input.has('required'))
-    assert.ok(input.has('readonly'))
-    assert.equal(input.get('autocomplete'), 'email')
-    assert.equal(input.get('inputmode'), 'email')
-    assert.equal(input.get('placeholder'), 'name@example.com')
-    assert.equal(input.get('pattern'), '.+@.+')
-    assert.equal(input.get('minlength'), '3')
-    assert.equal(input.get('maxlength'), '80')
-    assert.equal(input.get('list'), 'email-suggestions')
+    assert.equal(host.get('form'), 'invoice-form')
+    assert.ok(host.has('required'))
+    assert.ok(host.has('readonly'))
+    assert.equal(host.get('autocomplete'), 'email')
+    assert.equal(host.get('inputmode'), 'email')
+    assert.equal(host.get('placeholder'), 'name@example.com')
+    assert.equal(host.get('pattern'), '.+@.+')
+    assert.equal(host.get('minlength'), '3')
+    assert.equal(host.get('maxlength'), '80')
+    assert.equal(host.get('list'), 'email-suggestions')
   })
 
   it('writes boolean ARIA states as "true" or "false", so an invalid input reads as invalid before any script runs', async () => {
-    let invalid = attributes(await renderToString(<Input aria-invalid={true} aria-required={false} />), 'input')
-    let valid = attributes(await renderToString(<Input aria-invalid="false" />), 'input')
+    let invalid = attributes(
+      await renderToString(<input aria-invalid={true} aria-required={false} mix={input()} />),
+      'input',
+    )
+    let valid = attributes(await renderToString(<input aria-invalid="false" mix={input()} />), 'input')
 
     assert.equal(invalid.get('aria-invalid'), 'true')
     assert.equal(invalid.get('aria-required'), 'false')
@@ -95,17 +76,24 @@ describe('Input', () => {
   })
 
   it('passes ids, descriptions, data attributes and classes to the input', async () => {
-    let input = attributes(
+    let host = attributes(
       await renderToString(
-        <Input id="email" aria-describedby="email-hint email-error" data-test="email" class="wide" disabled />,
+        <input
+          id="email"
+          aria-describedby="email-hint email-error"
+          data-test="email"
+          class="wide"
+          disabled
+          mix={input()}
+        />,
       ),
       'input',
     )
 
-    assert.equal(input.get('id'), 'email')
-    assert.equal(input.get('aria-describedby'), 'email-hint email-error')
-    assert.equal(input.get('data-test'), 'email')
-    assert.ok(input.get('class')?.split(' ').includes('wide'))
-    assert.ok(input.has('disabled'))
+    assert.equal(host.get('id'), 'email')
+    assert.equal(host.get('aria-describedby'), 'email-hint email-error')
+    assert.equal(host.get('data-test'), 'email')
+    assert.ok(host.get('class')?.split(' ').includes('wide'))
+    assert.ok(host.has('disabled'))
   })
 })

@@ -21,11 +21,11 @@ import {
 } from './field.tsx'
 import type { FieldErrorEntry } from './field.tsx'
 import { Checkbox } from './checkbox.tsx'
-import { Input } from './input.tsx'
+import { input } from './input.tsx'
 import { NativeSelect, NativeSelectOption } from './native-select.tsx'
 import { RadioGroup, RadioGroupItem } from './radio-group.tsx'
 import { Switch } from './switch.tsx'
-import { Textarea } from './textarea.tsx'
+import { textarea } from './textarea.tsx'
 
 function mount(t: TestContext, node: RemixNode) {
   let result = render(node)
@@ -92,12 +92,13 @@ function EmailField(handle: Handle<{ name: string }>) {
       <div data-owner={name}>
         <Field invalid={invalid}>
           <FieldLabel for={`${name}-input`}>Email</FieldLabel>
-          <Input
+          <input
             id={`${name}-input`}
             name={name}
             type="email"
             aria-invalid={invalid}
             aria-describedby={describedBy(`${name}-hint`, invalid && `${name}-error`)}
+            mix={input()}
           />
           <FieldDescription id={`${name}-hint`}>We send invoices here.</FieldDescription>
           <FieldError id={`${name}-error`} errors={errors} />
@@ -173,7 +174,7 @@ describe('Field in the browser', () => {
       <Frame width="400px">
         <Field>
           <FieldLabel for="field-test-name">Name</FieldLabel>
-          <Input id="field-test-name" />
+          <input id="field-test-name" mix={input()} />
           <NativeSelect id="field-test-country">
             <NativeSelectOption value="ch">Switzerland</NativeSelectOption>
           </NativeSelect>
@@ -182,13 +183,13 @@ describe('Field in the browser', () => {
       </Frame>,
     )
     let label = box(find(container, 'label'))
-    let input = box(find(container, 'input'))
+    let control = box(find(container, 'input'))
     let select = box(find(container, '[data-slot="native-select-wrapper"]'))
     let description = box(find(container, 'p'))
 
-    assert.ok(label.bottom <= input.top && input.bottom <= select.top && select.bottom <= description.top)
+    assert.ok(label.bottom <= control.top && control.bottom <= select.top && select.bottom <= description.top)
     assert.equal(label.width, 400, 'the label fills the field, so its whole row focuses the control')
-    assert.equal(input.width, 400)
+    assert.equal(control.width, 400)
     assert.equal(select.width, 400)
   })
 
@@ -230,7 +231,7 @@ describe('Field in the browser', () => {
               <NativeSelect id={`field-test-plan-${width}`}>
                 <NativeSelectOption value="pro">Pro</NativeSelectOption>
               </NativeSelect>
-              <Input id={`field-test-seats-${width}`} aria-label="Seats" mix={css({ width: '6rem' })} />
+              <input id={`field-test-seats-${width}`} aria-label="Seats" mix={[input(), css({ width: '6rem' })]} />
             </Field>
           </FieldGroup>
         </Frame>,
@@ -261,7 +262,7 @@ describe('Field in the browser', () => {
               <FieldLabel for={`field-test-username-${width}`}>Username</FieldLabel>
               <FieldDescription>Shown on shared invoices.</FieldDescription>
             </FieldContent>
-            <Input id={`field-test-username-${width}`} />
+            <input id={`field-test-username-${width}`} mix={input()} />
           </Field>
           <Field orientation="horizontal">
             <input type="checkbox" id={`field-test-copy-${width}`} />
@@ -311,11 +312,11 @@ describe('Field in the browser', () => {
         <FieldGroup>
           <Field orientation="horizontal">
             <FieldLabel for="field-test-row-name">Username</FieldLabel>
-            <Input id="field-test-row-name" />
+            <input id="field-test-row-name" mix={input()} />
           </Field>
           <Field orientation="horizontal">
             <FieldLabel for="field-test-row-bio">A longer label for the bio</FieldLabel>
-            <Textarea id="field-test-row-bio" />
+            <textarea id="field-test-row-bio" mix={textarea()} />
           </Field>
           <Field orientation="horizontal">
             <FieldLabel for="field-test-row-country">Country</FieldLabel>
@@ -339,12 +340,12 @@ describe('Field in the browser', () => {
       <Frame width="400px">
         <Field invalid>
           <FieldLabel for="field-test-email">Email</FieldLabel>
-          <Input id="field-test-email" aria-invalid={true} />
+          <input id="field-test-email" aria-invalid={true} mix={input()} />
           <FieldDescription>We send invoices here.</FieldDescription>
         </Field>
         <Field disabled>
           <FieldLabel for="field-test-company">Company</FieldLabel>
-          <Input id="field-test-company" disabled />
+          <input id="field-test-company" disabled mix={input()} />
           <FieldTitle>Set by your workspace</FieldTitle>
         </Field>
       </Frame>,
@@ -499,7 +500,7 @@ describe('Field in the browser', () => {
           <FieldGroup>
             <Field>
               <FieldLabel for="field-test-street">Street</FieldLabel>
-              <Input id="field-test-street" name="street" defaultValue="Bahnhofstrasse 1" />
+              <input id="field-test-street" name="street" defaultValue="Bahnhofstrasse 1" mix={input()} />
             </Field>
           </FieldGroup>
         </FieldSet>

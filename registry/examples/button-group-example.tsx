@@ -50,7 +50,7 @@ import {
   dropdownMenuTrigger,
 } from '#remixcn/ui/dropdown-menu.tsx'
 import { Field, FieldDescription, FieldLabel } from '#remixcn/ui/field.tsx'
-import { Input } from '#remixcn/ui/input.tsx'
+import { input } from '#remixcn/ui/input.tsx'
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '#remixcn/ui/input-group.tsx'
 import {
   Popover,
@@ -61,7 +61,7 @@ import {
   popoverTrigger,
 } from '#remixcn/ui/popover.tsx'
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '#remixcn/ui/select.tsx'
-import { Textarea } from '#remixcn/ui/textarea.tsx'
+import { textarea } from '#remixcn/ui/textarea.tsx'
 import { Tooltip, TooltipContent, tooltipTrigger } from '#remixcn/ui/tooltip.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -521,7 +521,7 @@ export function ButtonGroupWithInput(handle: Handle<{ action: string }>) {
   return () => (
     <form role="search" action={handle.props.action} method="get" mix={stackStyles}>
       <ButtonGroup>
-        <Input type="search" name="q" aria-label="Search invoices" placeholder="Search..." />
+        <input type="search" name="q" aria-label="Search invoices" placeholder="Search..." mix={input()} />
         <button type="submit" aria-label="Search" mix={button({ variant: 'outline' })}>
           <SearchIcon />
         </button>
@@ -652,7 +652,7 @@ export const ButtonGroupSelect = clientEntry(import.meta.url, function ButtonGro
             </SelectGroup>
           </SelectContent>
         </Select>
-        <Input aria-label="Amount" placeholder="10.00" pattern="[0-9]*" />
+        <input aria-label="Amount" placeholder="10.00" pattern="[0-9]*" mix={input()} />
       </ButtonGroup>
       <ButtonGroup>
         <button aria-label="Send" mix={[button({ variant: 'outline', size: 'icon' }), onwardStyles]}>
@@ -686,7 +686,7 @@ export const ButtonGroupPopover = clientEntry(import.meta.url, function ButtonGr
               <FieldLabel for={task} mix={css(visuallyHidden)}>
                 Task Description
               </FieldLabel>
-              <Textarea id={task} placeholder="I need to..." mix={noResizeStyles} />
+              <textarea id={task} placeholder="I need to..." mix={[textarea(), noResizeStyles]} />
               <FieldDescription>Copilot will open a pull request for review.</FieldDescription>
             </Field>
           </PopoverContent>

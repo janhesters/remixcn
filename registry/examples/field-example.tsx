@@ -29,13 +29,13 @@ import {
   FieldTitle,
 } from '#remixcn/ui/field.tsx'
 import type { FieldErrorEntry } from '#remixcn/ui/field.tsx'
-import { Input } from '#remixcn/ui/input.tsx'
+import { input } from '#remixcn/ui/input.tsx'
 import { NativeSelect, NativeSelectOption } from '#remixcn/ui/native-select.tsx'
 import { RadioGroup, RadioGroupItem } from '#remixcn/ui/radio-group.tsx'
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '#remixcn/ui/select.tsx'
 import { onSliderChange, SliderRoot } from '#remixcn/ui/slider.tsx'
 import { Switch } from '#remixcn/ui/switch.tsx'
-import { Textarea } from '#remixcn/ui/textarea.tsx'
+import { textarea } from '#remixcn/ui/textarea.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 // Widths of shadcn's demos, which shrink with a narrow screen.
@@ -200,15 +200,16 @@ function PaymentForm(handle: Handle<{ prefix: string; text: PaymentText; monthLa
             <FieldGroup>
               <Field>
                 <FieldLabel for={id('card-name')}>{text.nameOnCard}</FieldLabel>
-                <Input id={id('card-name')} placeholder="Evil Rabbit" required />
+                <input id={id('card-name')} placeholder="Evil Rabbit" required mix={input()} />
               </Field>
               <Field>
                 <FieldLabel for={id('card-number')}>{text.cardNumber}</FieldLabel>
-                <Input
+                <input
                   id={id('card-number')}
                   placeholder="1234 5678 9012 3456"
                   required
                   aria-describedby={id('card-number-description')}
+                  mix={input()}
                 />
                 <FieldDescription id={id('card-number-description')}>{text.cardNumberDescription}</FieldDescription>
               </Field>
@@ -223,7 +224,7 @@ function PaymentForm(handle: Handle<{ prefix: string; text: PaymentText; monthLa
                 </Field>
                 <Field>
                   <FieldLabel for={id('cvv')}>{text.cvv}</FieldLabel>
-                  <Input id={id('cvv')} placeholder="123" required />
+                  <input id={id('cvv')} placeholder="123" required mix={input()} />
                 </Field>
               </div>
             </FieldGroup>
@@ -245,11 +246,11 @@ function PaymentForm(handle: Handle<{ prefix: string; text: PaymentText; monthLa
             <FieldGroup>
               <Field>
                 <FieldLabel for={id('comments')}>{text.comments}</FieldLabel>
-                <Textarea
+                <textarea
                   id={id('comments')}
                   name="comments"
                   placeholder={text.commentsPlaceholder}
-                  mix={styles.fixedSize}
+                  mix={[textarea(), styles.fixedSize]}
                 />
               </Field>
             </FieldGroup>
@@ -290,12 +291,13 @@ export function FieldInputs() {
       <FieldGroup>
         <Field>
           <FieldLabel for="field-username">Username</FieldLabel>
-          <Input
+          <input
             id="field-username"
             name="username"
             type="text"
             placeholder="Max Leiter"
             aria-describedby="field-username-description"
+            mix={input()}
           />
           <FieldDescription id="field-username-description">
             Choose a unique username for your account.
@@ -304,12 +306,13 @@ export function FieldInputs() {
         <Field>
           <FieldLabel for="field-password">Password</FieldLabel>
           <FieldDescription id="field-password-description">Must be at least 8 characters long.</FieldDescription>
-          <Input
+          <input
             id="field-password"
             name="password"
             type="password"
             placeholder="••••••••"
             aria-describedby="field-password-description"
+            mix={input()}
           />
         </Field>
       </FieldGroup>
@@ -324,12 +327,13 @@ export function FieldTextareas() {
       <FieldGroup>
         <Field>
           <FieldLabel for="field-feedback">Feedback</FieldLabel>
-          <Textarea
+          <textarea
             id="field-feedback"
             name="feedback"
             placeholder="Your feedback helps us improve..."
             rows={4}
             aria-describedby="field-feedback-description"
+            mix={textarea()}
           />
           <FieldDescription id="field-feedback-description">Share your thoughts about our service.</FieldDescription>
         </Field>
@@ -409,16 +413,16 @@ export function FieldFieldset() {
       <FieldGroup>
         <Field>
           <FieldLabel for="field-street">Street Address</FieldLabel>
-          <Input id="field-street" name="street" type="text" placeholder="123 Main St" />
+          <input id="field-street" name="street" type="text" placeholder="123 Main St" mix={input()} />
         </Field>
         <div mix={styles.twoColumns}>
           <Field>
             <FieldLabel for="field-city">City</FieldLabel>
-            <Input id="field-city" name="city" type="text" placeholder="New York" />
+            <input id="field-city" name="city" type="text" placeholder="New York" mix={input()} />
           </Field>
           <Field>
             <FieldLabel for="field-zip">Postal Code</FieldLabel>
-            <Input id="field-zip" name="zip" type="text" placeholder="90502" />
+            <input id="field-zip" name="zip" type="text" placeholder="90502" mix={input()} />
           </Field>
         </div>
       </FieldGroup>
@@ -629,12 +633,13 @@ export function FieldResponsive() {
                   Provide your full name for identification
                 </FieldDescription>
               </FieldContent>
-              <Input
+              <input
                 id="field-profile-name"
                 name="name"
                 placeholder="Evil Rabbit"
                 required
                 aria-describedby="field-profile-name-description"
+                mix={input()}
               />
             </Field>
             <Field orientation="responsive">
@@ -661,14 +666,14 @@ export function FieldHorizontal() {
           <FieldLabel for="field-demo-h-username">Username</FieldLabel>
           <FieldDescription id="field-demo-h-username-hint">Your name on shared invoices.</FieldDescription>
         </FieldContent>
-        <Input id="field-demo-h-username" name="username" aria-describedby="field-demo-h-username-hint" />
+        <input id="field-demo-h-username" name="username" aria-describedby="field-demo-h-username-hint" mix={input()} />
       </Field>
       <Field orientation="horizontal">
         <FieldContent mix={contentWidthStyles}>
           <FieldLabel for="field-demo-h-bio">Bio</FieldLabel>
           <FieldDescription id="field-demo-h-bio-hint">A short description of yourself.</FieldDescription>
         </FieldContent>
-        <Textarea id="field-demo-h-bio" name="bio" aria-describedby="field-demo-h-bio-hint" />
+        <textarea id="field-demo-h-bio" name="bio" aria-describedby="field-demo-h-bio-hint" mix={textarea()} />
       </Field>
       <Field orientation="horizontal">
         <FieldContent mix={contentWidthStyles}>
@@ -699,17 +704,25 @@ export function FieldSignIn(handle: Handle<{ action: string }>) {
       <FieldGroup>
         <Field>
           <FieldLabel for="field-demo-sign-in-email">Email</FieldLabel>
-          <Input id="field-demo-sign-in-email" name="email" type="email" autocomplete="username" required />
+          <input
+            id="field-demo-sign-in-email"
+            name="email"
+            type="email"
+            autocomplete="username"
+            required
+            mix={input()}
+          />
         </Field>
         <Field>
           <FieldLabel for="field-demo-sign-in-password">Password</FieldLabel>
-          <Input
+          <input
             id="field-demo-sign-in-password"
             name="password"
             type="password"
             autocomplete="current-password"
             minLength={8}
             required
+            mix={input()}
           />
         </Field>
         <button type="submit" mix={button()}>
@@ -851,17 +864,24 @@ export const FieldInvoiceForm = clientEntry(
               <FieldGroup>
                 <Field invalid={state.customer.invalid}>
                   <FieldLabel for="invoice-customer">Customer (required)</FieldLabel>
-                  <Input {...control('customer')} defaultValue={values.customer} autocomplete="organization" required />
+                  <input
+                    {...control('customer')}
+                    defaultValue={values.customer}
+                    autocomplete="organization"
+                    required
+                    mix={input()}
+                  />
                   <FieldError id="invoice-customer-error" errors={state.customer.errors} />
                 </Field>
                 <Field invalid={state.email.invalid}>
                   <FieldLabel for="invoice-email">Billing email (required)</FieldLabel>
-                  <Input
+                  <input
                     {...control('email', 'hint')}
                     type="email"
                     defaultValue={values.email}
                     autocomplete="email"
                     required
+                    mix={input()}
                   />
                   <FieldDescription id="invoice-email-hint">The invoice and its reminders go here.</FieldDescription>
                   <FieldError id="invoice-email-error" errors={state.email.errors} />
@@ -869,7 +889,7 @@ export const FieldInvoiceForm = clientEntry(
                 <div mix={columnsStyles}>
                   <Field invalid={state.amount.invalid}>
                     <FieldLabel for="invoice-amount">Amount (required)</FieldLabel>
-                    <Input
+                    <input
                       {...control('amount', 'hint')}
                       type="number"
                       inputMode="decimal"
@@ -877,6 +897,7 @@ export const FieldInvoiceForm = clientEntry(
                       step={0.05}
                       defaultValue={values.amount}
                       required
+                      mix={input()}
                     />
                     <FieldDescription id="invoice-amount-hint">Up to 10,000 without approval.</FieldDescription>
                     <FieldError id="invoice-amount-error" errors={state.amount.errors} />
@@ -894,12 +915,24 @@ export const FieldInvoiceForm = clientEntry(
                 <div mix={columnsStyles}>
                   <Field invalid={state.due.invalid}>
                     <FieldLabel for="invoice-due">Due date (required)</FieldLabel>
-                    <Input {...control('due')} type="date" min="2026-01-01" defaultValue={values.due} required />
+                    <input
+                      {...control('due')}
+                      type="date"
+                      min="2026-01-01"
+                      defaultValue={values.due}
+                      required
+                      mix={input()}
+                    />
                     <FieldError id="invoice-due-error" errors={state.due.errors} />
                   </Field>
                   <Field invalid={state.terms.invalid}>
                     <FieldLabel for="invoice-terms">Payment terms</FieldLabel>
-                    <Input {...control('terms')} list="invoice-terms-list" defaultValue={values.terms ?? 'Net 30'} />
+                    <input
+                      {...control('terms')}
+                      list="invoice-terms-list"
+                      defaultValue={values.terms ?? 'Net 30'}
+                      mix={input()}
+                    />
                     <datalist id="invoice-terms-list">
                       <option value="Due on receipt" />
                       <option value="Net 15" />
@@ -911,23 +944,24 @@ export const FieldInvoiceForm = clientEntry(
                 <div mix={columnsStyles}>
                   <Field>
                     <FieldLabel for="invoice-number">Invoice number</FieldLabel>
-                    <Input
+                    <input
                       id="invoice-number"
                       name="number"
                       defaultValue="INV-2026-0042"
                       readOnly
                       aria-describedby="invoice-number-hint"
+                      mix={input()}
                     />
                     <FieldDescription id="invoice-number-hint">Numbers are given out in order.</FieldDescription>
                   </Field>
                   <Field disabled>
                     <FieldLabel for="invoice-workspace">Workspace</FieldLabel>
-                    <Input id="invoice-workspace" name="workspace" defaultValue="Acme Labs" disabled />
+                    <input id="invoice-workspace" name="workspace" defaultValue="Acme Labs" disabled mix={input()} />
                   </Field>
                 </div>
                 <Field invalid={state.note.invalid}>
                   <FieldLabel for="invoice-note">Note</FieldLabel>
-                  <Textarea {...control('note', 'hint')} maxLength={500} defaultValue={values.note} />
+                  <textarea {...control('note', 'hint')} maxLength={500} defaultValue={values.note} mix={textarea()} />
                   <FieldDescription id="invoice-note-hint">
                     Printed under the total. Up to 500 characters.
                   </FieldDescription>
@@ -946,12 +980,13 @@ export const FieldInvoiceForm = clientEntry(
           </form>
           <Field>
             <FieldLabel for="invoice-reference">Internal reference</FieldLabel>
-            <Input
+            <input
               id="invoice-reference"
               name="reference"
               form="invoice-form"
               defaultValue={values.reference}
               aria-describedby="invoice-reference-hint"
+              mix={input()}
             />
             <FieldDescription id="invoice-reference-hint">
               Outside the form, and sent with it through its form attribute.
@@ -1023,7 +1058,7 @@ export const FieldRecipients = clientEntry(
             <Field key={row.id} invalid={Boolean(row.error)}>
               <FieldLabel for={row.id}>Recipient {index + 1}</FieldLabel>
               <div mix={rowStyles}>
-                <Input
+                <input
                   id={row.id}
                   name="recipients"
                   type="email"
@@ -1031,7 +1066,7 @@ export const FieldRecipients = clientEntry(
                   autocomplete="off"
                   aria-invalid={Boolean(row.error)}
                   aria-describedby={describedBy('recipients-hint', row.error ? `${row.id}-error` : false)}
-                  mix={[growStyles, ...check(row.id)]}
+                  mix={[input(), growStyles, ...check(row.id)]}
                 />
                 <button
                   aria-label={`Remove recipient ${index + 1}`}

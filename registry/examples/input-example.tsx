@@ -3,14 +3,14 @@
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { clientEntry, css } from 'remix/component'
-import type { Handle } from 'remix/component'
+import type { Handle, Props } from 'remix/component'
 
 import { InfoIcon } from '#remixcn/lib/icons.tsx'
 import { Badge } from '#remixcn/ui/badge.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { ButtonGroup } from '#remixcn/ui/button-group.tsx'
 import { Field, FieldDescription, FieldGroup, FieldLabel } from '#remixcn/ui/field.tsx'
-import { Input } from '#remixcn/ui/input.tsx'
+import { input } from '#remixcn/ui/input.tsx'
 import type { InputType } from '#remixcn/ui/input.tsx'
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from '#remixcn/ui/input-group.tsx'
 import { NativeSelect, NativeSelectOption } from '#remixcn/ui/native-select.tsx'
@@ -37,13 +37,14 @@ export function InputDemo() {
   return () => (
     <Field>
       <FieldLabel for="input-demo-api-key">API Key</FieldLabel>
-      <Input
+      <input
         id="input-demo-api-key"
         name="api-key"
         type="password"
         placeholder="sk-..."
         autocomplete="off"
         aria-describedby="input-demo-api-key-hint"
+        mix={input()}
       />
       <FieldDescription id="input-demo-api-key-hint">Your API key is encrypted and stored securely.</FieldDescription>
     </Field>
@@ -52,7 +53,7 @@ export function InputDemo() {
 
 /** A text input on its own. Without a visible label, aria-label names it. */
 export function InputBasic() {
-  return () => <Input name="text" aria-label="Text" placeholder="Enter text" />
+  return () => <input name="text" aria-label="Text" placeholder="Enter text" mix={input()} />
 }
 
 /** A label, the input and a description, as a field lays them out. */
@@ -60,13 +61,14 @@ export function InputField() {
   return () => (
     <Field>
       <FieldLabel for="input-field-username">Username</FieldLabel>
-      <Input
+      <input
         id="input-field-username"
         name="username"
         type="text"
         placeholder="Enter your username"
         autocomplete="username"
         aria-describedby="input-field-username-hint"
+        mix={input()}
       />
       <FieldDescription id="input-field-username-hint">Choose a unique username for your account.</FieldDescription>
     </Field>
@@ -80,17 +82,18 @@ export function InputFieldGroup(handle: Handle<{ action: string }>) {
       <FieldGroup>
         <Field>
           <FieldLabel for="fieldgroup-name">Name</FieldLabel>
-          <Input id="fieldgroup-name" name="name" placeholder="Jordan Lee" autocomplete="name" />
+          <input id="fieldgroup-name" name="name" placeholder="Jordan Lee" autocomplete="name" mix={input()} />
         </Field>
         <Field>
           <FieldLabel for="fieldgroup-email">Email</FieldLabel>
-          <Input
+          <input
             id="fieldgroup-email"
             name="email"
             type="email"
             placeholder="name@example.com"
             autocomplete="email"
             aria-describedby="fieldgroup-email-hint"
+            mix={input()}
           />
           <FieldDescription id="fieldgroup-email-hint">We'll send updates to this address.</FieldDescription>
         </Field>
@@ -112,13 +115,14 @@ export function InputDisabled() {
   return () => (
     <Field disabled>
       <FieldLabel for="input-demo-disabled">Email</FieldLabel>
-      <Input
+      <input
         id="input-demo-disabled"
         name="email"
         type="email"
         placeholder="Email"
         disabled
         aria-describedby="input-demo-disabled-hint"
+        mix={input()}
       />
       <FieldDescription id="input-demo-disabled-hint">This field is currently disabled.</FieldDescription>
     </Field>
@@ -130,12 +134,13 @@ export function InputInvalid() {
   return () => (
     <Field invalid>
       <FieldLabel for="input-invalid">Invalid Input</FieldLabel>
-      <Input
+      <input
         id="input-invalid"
         name="invalid"
         placeholder="Error"
         aria-invalid={true}
         aria-describedby="input-invalid-hint"
+        mix={input()}
       />
       <FieldDescription id="input-invalid-hint">This field contains validation errors.</FieldDescription>
     </Field>
@@ -147,7 +152,13 @@ export function InputFile() {
   return () => (
     <Field>
       <FieldLabel for="input-file-picture">Picture</FieldLabel>
-      <Input id="input-file-picture" name="picture" type="file" aria-describedby="input-file-picture-hint" />
+      <input
+        id="input-file-picture"
+        name="picture"
+        type="file"
+        aria-describedby="input-file-picture-hint"
+        mix={input()}
+      />
       <FieldDescription id="input-file-picture-hint">Select a picture to upload.</FieldDescription>
     </Field>
   )
@@ -157,7 +168,7 @@ export function InputFile() {
 export function InputInline() {
   return () => (
     <Field orientation="horizontal">
-      <Input type="search" name="q" aria-label="Search" placeholder="Search..." />
+      <input type="search" name="q" aria-label="Search" placeholder="Search..." mix={input()} />
       <button mix={button()}>Search</button>
     </Field>
   )
@@ -169,11 +180,17 @@ export function InputGrid() {
     <FieldGroup mix={twoColumnStyles}>
       <Field>
         <FieldLabel for="input-grid-first-name">First Name</FieldLabel>
-        <Input id="input-grid-first-name" name="first-name" placeholder="Jordan" autocomplete="given-name" />
+        <input
+          id="input-grid-first-name"
+          name="first-name"
+          placeholder="Jordan"
+          autocomplete="given-name"
+          mix={input()}
+        />
       </Field>
       <Field>
         <FieldLabel for="input-grid-last-name">Last Name</FieldLabel>
-        <Input id="input-grid-last-name" name="last-name" placeholder="Lee" autocomplete="family-name" />
+        <input id="input-grid-last-name" name="last-name" placeholder="Lee" autocomplete="family-name" mix={input()} />
       </Field>
     </FieldGroup>
   )
@@ -189,12 +206,13 @@ export function InputRequired() {
           *
         </span>
       </FieldLabel>
-      <Input
+      <input
         id="input-required"
         name="required"
         placeholder="This field is required"
         required
         aria-describedby="input-required-hint"
+        mix={input()}
       />
       <FieldDescription id="input-required-hint">This field must be filled out.</FieldDescription>
     </Field>
@@ -211,7 +229,7 @@ export function InputBadge() {
           Beta
         </Badge>
       </FieldLabel>
-      <Input id="input-badge" name="webhook" type="url" placeholder="https://api.example.com/webhook" />
+      <input id="input-badge" name="webhook" type="url" placeholder="https://api.example.com/webhook" mix={input()} />
     </Field>
   )
 }
@@ -240,7 +258,7 @@ export function InputButtonGroup() {
     <Field>
       <FieldLabel for="input-button-group">Search</FieldLabel>
       <ButtonGroup mix={fullGroupStyles}>
-        <Input id="input-button-group" name="q" placeholder="Type to search..." mix={groupInputStyles} />
+        <input id="input-button-group" name="q" placeholder="Type to search..." mix={[input(), groupInputStyles]} />
         <button mix={button({ variant: 'outline' })}>Search</button>
       </ButtonGroup>
     </Field>
@@ -260,24 +278,40 @@ export const InputForm = clientEntry(import.meta.url, function InputForm(handle:
       <FieldGroup>
         <Field>
           <FieldLabel for="form-name">Name</FieldLabel>
-          <Input id="form-name" name="name" type="text" placeholder="Evil Rabbit" autocomplete="name" required />
+          <input
+            id="form-name"
+            name="name"
+            type="text"
+            placeholder="Evil Rabbit"
+            autocomplete="name"
+            required
+            mix={input()}
+          />
         </Field>
         <Field>
           <FieldLabel for="form-email">Email</FieldLabel>
-          <Input
+          <input
             id="form-email"
             name="email"
             type="email"
             placeholder="john@example.com"
             autocomplete="email"
             aria-describedby="form-email-hint"
+            mix={input()}
           />
           <FieldDescription id="form-email-hint">We'll never share your email with anyone.</FieldDescription>
         </Field>
         <div mix={twoColumnStyles}>
           <Field>
             <FieldLabel for="form-phone">Phone</FieldLabel>
-            <Input id="form-phone" name="phone" type="tel" placeholder="+1 (555) 123-4567" autocomplete="tel" />
+            <input
+              id="form-phone"
+              name="phone"
+              type="tel"
+              placeholder="+1 (555) 123-4567"
+              autocomplete="tel"
+              mix={input()}
+            />
           </Field>
           <Field>
             <FieldLabel for="form-country">Country</FieldLabel>
@@ -299,7 +333,14 @@ export const InputForm = clientEntry(import.meta.url, function InputForm(handle:
         </div>
         <Field>
           <FieldLabel for="form-address">Address</FieldLabel>
-          <Input id="form-address" name="address" type="text" placeholder="123 Main St" autocomplete="street-address" />
+          <input
+            id="form-address"
+            name="address"
+            type="text"
+            placeholder="123 Main St"
+            autocomplete="street-address"
+            mix={input()}
+          />
         </Field>
         <Field orientation="horizontal">
           <button type="reset" mix={button({ variant: 'outline' })}>
@@ -319,13 +360,14 @@ export function InputRtl() {
   return () => (
     <Field dir="rtl" lang="ar">
       <FieldLabel for="input-rtl-api-key">مفتاح API</FieldLabel>
-      <Input
+      <input
         id="input-rtl-api-key"
         name="api-key"
         type="password"
         placeholder="sk-..."
         autocomplete="off"
         aria-describedby="input-rtl-api-key-hint"
+        mix={input()}
       />
       <FieldDescription id="input-rtl-api-key-hint">مفتاح API الخاص بك مشفر ومخزن بأمان.</FieldDescription>
     </Field>
@@ -337,7 +379,14 @@ export function InputWithLabel() {
   return () => (
     <Field>
       <FieldLabel for="input-demo-email">Email</FieldLabel>
-      <Input id="input-demo-email" name="email" type="email" placeholder="name@example.com" autocomplete="email" />
+      <input
+        id="input-demo-email"
+        name="email"
+        type="email"
+        placeholder="name@example.com"
+        autocomplete="email"
+        mix={input()}
+      />
     </Field>
   )
 }
@@ -347,12 +396,13 @@ export function InputWithDescription() {
   return () => (
     <Field>
       <FieldLabel for="input-demo-username">Username</FieldLabel>
-      <Input
+      <input
         id="input-demo-username"
         name="username"
         placeholder="ada.lovelace"
         autocomplete="username"
         aria-describedby="input-demo-username-hint"
+        mix={input()}
       />
       <FieldDescription id="input-demo-username-hint">Your teammates see it on shared invoices.</FieldDescription>
     </Field>
@@ -364,12 +414,13 @@ export function InputReadOnly() {
   return () => (
     <Field>
       <FieldLabel for="input-demo-invoice-number">Invoice number</FieldLabel>
-      <Input
+      <input
         id="input-demo-invoice-number"
         name="number"
         defaultValue="INV-2026-0042"
         readOnly
         aria-describedby="input-demo-invoice-number-hint"
+        mix={input()}
       />
       <FieldDescription id="input-demo-invoice-number-hint">Numbers are given out in order.</FieldDescription>
     </Field>
@@ -394,12 +445,14 @@ export function InputTypes() {
       {types.map(({ type, label, placeholder, autocomplete }) => (
         <Field key={type}>
           <FieldLabel for={`input-demo-${type}`}>{label}</FieldLabel>
-          <Input
+          <input
+            // Remix types an input's props by its type, so a type from a list needs the general props.
+            {...({ type } as Props<'input'>)}
             id={`input-demo-${type}`}
             name={type}
-            type={type}
             placeholder={placeholder}
             autocomplete={autocomplete}
+            mix={input()}
           />
         </Field>
       ))}
@@ -412,7 +465,7 @@ export function InputWithDatalist() {
   return () => (
     <Field>
       <FieldLabel for="input-demo-terms">Payment terms</FieldLabel>
-      <Input id="input-demo-terms" name="terms" list="input-demo-terms-list" placeholder="Net 30" />
+      <input id="input-demo-terms" name="terms" list="input-demo-terms-list" placeholder="Net 30" mix={input()} />
       <datalist id="input-demo-terms-list">
         <option value="Due on receipt" />
         <option value="Net 15" />
@@ -427,7 +480,7 @@ export function InputWithDatalist() {
 export function InputWithButton() {
   return () => (
     <form role="search" method="get" mix={[rowStyles, formStyles]}>
-      <Input type="search" name="q" aria-label="Search invoices" placeholder="Search…" mix={growStyles} />
+      <input type="search" name="q" aria-label="Search invoices" placeholder="Search…" mix={[input(), growStyles]} />
       <button type="submit" mix={button()}>
         Search
       </button>
@@ -444,7 +497,7 @@ export function InputWithNativeSelect() {
         <NativeSelectOption value="+44">+44</NativeSelectOption>
         <NativeSelectOption value="+49">+49</NativeSelectOption>
       </NativeSelect>
-      <Input type="tel" name="phone" aria-label="Phone number" placeholder="44 123 45 67" mix={growStyles} />
+      <input type="tel" name="phone" aria-label="Phone number" placeholder="44 123 45 67" mix={[input(), growStyles]} />
     </div>
   )
 }

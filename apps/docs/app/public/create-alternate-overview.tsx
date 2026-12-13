@@ -43,7 +43,7 @@ import {
   DropdownMenuTrigger,
 } from '../../../../registry/ui/dropdown-menu.tsx'
 import { Field, FieldGroup, FieldLabel } from '../../../../registry/ui/field.tsx'
-import { Input } from '../../../../registry/ui/input.tsx'
+import { input } from '../../../../registry/ui/input.tsx'
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from '../../../../registry/ui/input-group.tsx'
 import { Item, ItemActions, ItemContent, ItemDescription, ItemTitle } from '../../../../registry/ui/item.tsx'
 import { RadioGroup, RadioGroupItem } from '../../../../registry/ui/radio-group.tsx'
@@ -57,7 +57,7 @@ import {
 } from '../../../../registry/ui/select.tsx'
 import { Slider } from '../../../../registry/ui/slider.tsx'
 import { Switch } from '../../../../registry/ui/switch.tsx'
-import { Textarea } from '../../../../registry/ui/textarea.tsx'
+import { textarea } from '../../../../registry/ui/textarea.tsx'
 import { ChevronUpIcon, SearchIcon, previewIcons } from './create-alternate-icons.tsx'
 import {
   followPreset,
@@ -301,16 +301,17 @@ export const TypographySpecimen = clientEntry(import.meta.url, function Typograp
                   <div mix={styles.pair}>
                     <Field>
                       <FieldLabel for={`${id}-name`}>Name</FieldLabel>
-                      <Input id={`${id}-name`} name="name" autocomplete="off" placeholder="Your name" />
+                      <input id={`${id}-name`} name="name" autocomplete="off" placeholder="Your name" mix={input()} />
                     </Field>
                     <Field>
                       <FieldLabel for={`${id}-email`}>Email</FieldLabel>
-                      <Input
+                      <input
                         id={`${id}-email`}
                         name="email"
                         type="email"
                         autocomplete="off"
                         placeholder="you@example.com"
+                        mix={input()}
                       />
                     </Field>
                   </div>
@@ -333,11 +334,11 @@ export const TypographySpecimen = clientEntry(import.meta.url, function Typograp
                   </Field>
                   <Field>
                     <FieldLabel for={`${id}-message`}>Message</FieldLabel>
-                    <Textarea
+                    <textarea
                       id={`${id}-message`}
                       name="message"
                       placeholder="Tell us what's on your mind..."
-                      mix={styles.message}
+                      mix={[textarea(), styles.message]}
                     />
                   </Field>
                 </FieldGroup>
@@ -429,7 +430,7 @@ export const UiElements = clientEntry(import.meta.url, function UiElements(handl
             </InputGroup>
           </Field>
           <Field>
-            <Textarea aria-label="Message" placeholder="Message" mix={styles.noResize} />
+            <textarea aria-label="Message" placeholder="Message" mix={[textarea(), styles.noResize]} />
           </Field>
         </FieldGroup>
         <div mix={styles.row}>

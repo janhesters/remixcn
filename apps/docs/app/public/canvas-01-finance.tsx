@@ -67,7 +67,7 @@ import { Separator } from '../../../../registry/ui/separator.tsx'
 import { onSliderChange, SliderRoot } from '../../../../registry/ui/slider.tsx'
 import { Spinner } from '../../../../registry/ui/spinner.tsx'
 import { Switch } from '../../../../registry/ui/switch.tsx'
-import { Textarea } from '../../../../registry/ui/textarea.tsx'
+import { textarea } from '../../../../registry/ui/textarea.tsx'
 import { ToggleGroup, ToggleGroupItem, toggleGroupChangeType } from '../../../../registry/ui/toggle-group.tsx'
 import { barRadius, canvasStyles as s, DismissButton, space, SummaryRow, text } from './canvas-01-kit.tsx'
 import type { CanvasCardProps } from './canvas-01-kit.tsx'
@@ -515,10 +515,10 @@ export function PayoutThreshold(handle: Handle) {
           </Field>
           <Field>
             <FieldLabel for="c01-payout-notes">Notes</FieldLabel>
-            <Textarea
+            <textarea
               id="c01-payout-notes"
               placeholder="Add any notes for this payout configuration..."
-              mix={styles.notes}
+              mix={[textarea(), styles.notes]}
             />
           </Field>
         </FieldGroup>

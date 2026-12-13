@@ -5,7 +5,8 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
-import { Label } from './label.tsx'
+import { mountMixins } from '../../test/mixin-mount.tsx'
+import { label } from './label.tsx'
 
 function mount(t: TestContext, node: RemixNode) {
   let result = render(node)
@@ -13,7 +14,7 @@ function mount(t: TestContext, node: RemixNode) {
   return result
 }
 
-function label(container: HTMLElement, name: string) {
+function named(container: HTMLElement, name: string) {
   let found = [...container.querySelectorAll('label')].find((element) => element.textContent?.trim() === name)
   assert.ok(found instanceof HTMLLabelElement, `no label named ${name}`)
   return found
@@ -24,12 +25,14 @@ describe('Label in the browser', () => {
     let { container, act } = mount(
       t,
       <form>
-        <Label for="label-test-number">Invoice number</Label>
+        <label for="label-test-number" mix={label()}>
+          Invoice number
+        </label>
         <input id="label-test-number" name="number" />
-        <Label>
+        <label mix={label()}>
           <input type="checkbox" name="remind" />
           Remind the customer
-        </Label>
+        </label>
       </form>,
     )
     let input = container.querySelector<HTMLInputElement>('#label-test-number')!
@@ -39,10 +42,10 @@ describe('Label in the browser', () => {
       [...input.labels!].map((element) => element.textContent),
       ['Invoice number'],
     )
-    await act(() => label(container, 'Invoice number').click())
+    await act(() => named(container, 'Invoice number').click())
     assert.equal(document.activeElement, input)
 
-    await act(() => label(container, 'Remind the customer').click())
+    await act(() => named(container, 'Remind the customer').click())
     assert.equal(checkbox.checked, true)
   })
 
@@ -51,24 +54,32 @@ describe('Label in the browser', () => {
       t,
       <div>
         <input type="checkbox" id="label-test-archived" disabled />
-        <Label for="label-test-archived">Archived</Label>
-        <Label>
+        <label for="label-test-archived" mix={label()}>
+          Archived
+        </label>
+        <label mix={label()}>
           <input type="checkbox" disabled />
           Locked
-        </Label>
+        </label>
         <fieldset disabled>
-          <Label for="label-test-plan">Plan</Label>
+          <label for="label-test-plan" mix={label()}>
+            Plan
+          </label>
           <input id="label-test-plan" />
         </fieldset>
         <div data-slot="field" data-disabled="true">
-          <Label for="label-test-company">Company</Label>
+          <label for="label-test-company" mix={label()}>
+            Company
+          </label>
           <input id="label-test-company" disabled />
         </div>
-        <Label for="label-test-name">Name</Label>
+        <label for="label-test-name" mix={label()}>
+          Name
+        </label>
         <input id="label-test-name" />
       </div>,
     )
-    let opacity = (name: string) => getComputedStyle(label(container, name)).opacity
+    let opacity = (name: string) => getComputedStyle(named(container, name)).opacity
 
     assert.equal(opacity('Archived'), '0.5')
     assert.equal(opacity('Locked'), '0.5')
@@ -81,13 +92,46 @@ describe('Label in the browser', () => {
     let clicks = 0
     let { container, act } = mount(
       t,
-      <Label mix={[on('click', () => void clicks++), css({ letterSpacing: '3px' })]}>Due date</Label>,
+      <label mix={[label(), on('click', () => void clicks++), css({ letterSpacing: '3px' })]}>Due date</label>,
     )
-    let element = label(container, 'Due date')
+    let element = named(container, 'Due date')
 
     await act(() => element.click())
 
     assert.equal(clicks, 1)
     assert.equal(getComputedStyle(element).letterSpacing, '3px')
+  })
+})
+
+describe('label() on a plain label', () => {
+  it("hydrates the server's label, which still names and focuses its control", async (t) => {
+    let mounted = await mountMixins<HTMLLabelElement>(
+      t,
+      <label for="label-test-email" mix={label()}>
+        Email
+      </label>,
+      { server: true },
+    )
+    let control = document.createElement('input')
+    control.id = 'label-test-email'
+    mounted.container.append(control)
+
+    assert.equal(mounted.container.querySelectorAll('label').length, 1, 'one label after hydration')
+    assert.equal(mounted.element.getAttribute('data-slot'), 'label')
+    assert.deepEqual(
+      [...control.labels!].map((element) => element.textContent),
+      ['Email'],
+    )
+    await mounted.act(() => mounted.element.click())
+    assert.equal(document.activeElement, control)
+  })
+
+  it('lets a css() mixed in after it change its look', async (t) => {
+    let { element } = await mountMixins<HTMLLabelElement>(
+      t,
+      <label mix={[label(), css({ fontWeight: 700 })]}>Due date</label>,
+    )
+
+    assert.equal(getComputedStyle(element).fontWeight, '700')
   })
 })

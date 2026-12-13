@@ -18,8 +18,8 @@ import { button } from '#remixcn/ui/button.tsx'
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
 import { directionOf } from '#remixcn/ui/direction.tsx'
 import type { Direction } from '#remixcn/ui/direction.tsx'
-import { Input } from '#remixcn/ui/input.tsx'
-import { Label } from '#remixcn/ui/label.tsx'
+import { input } from '#remixcn/ui/input.tsx'
+import { label } from '#remixcn/ui/label.tsx'
 import { Progress, ProgressLabel, ProgressValue } from '#remixcn/ui/progress.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -93,17 +93,21 @@ export const DirectionDemo = clientEntry(import.meta.url, function DirectionDemo
           >
             <div mix={loginFieldsStyles}>
               <div mix={loginFieldStyles}>
-                <Label for={email}>البريد الإلكتروني</Label>
-                <Input id={email} name="email" type="email" placeholder="m@example.com" required />
+                <label for={email} mix={label()}>
+                  البريد الإلكتروني
+                </label>
+                <input id={email} name="email" type="email" placeholder="m@example.com" required mix={input()} />
               </div>
               <div mix={loginFieldStyles}>
                 <div mix={passwordRowStyles}>
-                  <Label for={password}>كلمة المرور</Label>
+                  <label for={password} mix={label()}>
+                    كلمة المرور
+                  </label>
                   <a href="#" mix={forgotStyles}>
                     نسيت كلمة المرور؟
                   </a>
                 </div>
-                <Input id={password} type="password" required />
+                <input id={password} type="password" required mix={input()} />
               </div>
             </div>
           </form>

@@ -28,7 +28,7 @@ import {
   dropdownMenuCheckedChangeType,
 } from '../../../../registry/ui/dropdown-menu.tsx'
 import { Field, FieldDescription, FieldLabel } from '../../../../registry/ui/field.tsx'
-import { Input } from '../../../../registry/ui/input.tsx'
+import { input } from '../../../../registry/ui/input.tsx'
 import { presetAppliedType } from './create-canvas.tsx'
 import { presetIcon } from './preset-icon.tsx'
 
@@ -135,7 +135,13 @@ export const CreateSample = clientEntry(import.meta.url, function CreateSample(h
           <CardContent mix={styles.grid}>
             <Field>
               <FieldLabel for="create-sample-name">Project name</FieldLabel>
-              <Input id="create-sample-name" name="project" placeholder="Acme dashboard" autocomplete="off" />
+              <input
+                id="create-sample-name"
+                name="project"
+                placeholder="Acme dashboard"
+                autocomplete="off"
+                mix={input()}
+              />
               <FieldDescription>The preset applies to every component you add.</FieldDescription>
             </Field>
             <div mix={styles.row}>

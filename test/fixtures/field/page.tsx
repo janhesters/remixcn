@@ -78,9 +78,9 @@ import {
 } from '#remixcn/ui/field.tsx'
 import type { FieldErrorEntry } from '#remixcn/ui/field.tsx'
 import { Checkbox } from '#remixcn/ui/checkbox.tsx'
-import { Input } from '#remixcn/ui/input.tsx'
+import { input } from '#remixcn/ui/input.tsx'
 import { NativeSelect, NativeSelectOption } from '#remixcn/ui/native-select.tsx'
-import { Textarea } from '#remixcn/ui/textarea.tsx'
+import { textarea } from '#remixcn/ui/textarea.tsx'
 
 interface ScriptEntry {
   href: string
@@ -271,17 +271,18 @@ function ThemePanel(handle: Handle<{ theme: 'light' | 'dark' }>) {
         <FieldGroup>
           <Field>
             <FieldLabel for={id('customer')}>Customer</FieldLabel>
-            <Input id={id('customer')} placeholder="Acme Labs" aria-describedby={id('customer-hint')} />
+            <input id={id('customer')} placeholder="Acme Labs" aria-describedby={id('customer-hint')} mix={input()} />
             <FieldDescription id={id('customer-hint')}>As it appears on invoices.</FieldDescription>
           </Field>
           <Field invalid>
             <FieldLabel for={id('email')}>Billing email</FieldLabel>
-            <Input
+            <input
               id={id('email')}
               type="email"
               defaultValue="ada@"
               aria-invalid={true}
               aria-describedby={id('email-error')}
+              mix={input()}
             />
             <FieldError
               id={id('email-error')}
@@ -297,7 +298,7 @@ function ThemePanel(handle: Handle<{ theme: 'light' | 'dark' }>) {
           </Field>
           <Field>
             <FieldLabel for={id('note')}>Note</FieldLabel>
-            <Textarea id={id('note')} placeholder="Thanks for your order." />
+            <textarea id={id('note')} placeholder="Thanks for your order." mix={textarea()} />
           </Field>
           <Field orientation="horizontal">
             <Checkbox id={id('remind')} defaultChecked />
@@ -320,7 +321,7 @@ function ThemePanel(handle: Handle<{ theme: 'light' | 'dark' }>) {
           <FieldSeparator>Or</FieldSeparator>
           <Field disabled>
             <FieldLabel for={id('workspace')}>Workspace</FieldLabel>
-            <Input id={id('workspace')} defaultValue="Acme Labs" disabled />
+            <input id={id('workspace')} defaultValue="Acme Labs" disabled mix={input()} />
           </Field>
         </FieldGroup>
       </div>
@@ -335,13 +336,14 @@ function RightToLeft() {
         <FieldGroup>
           <Field invalid>
             <FieldLabel for="rtl-email">البريد الإلكتروني</FieldLabel>
-            <Input
+            <input
               id="rtl-email"
               type="email"
               dir="ltr"
               defaultValue="ada@"
               aria-invalid={true}
               aria-describedby="rtl-email-hint rtl-email-error"
+              mix={input()}
             />
             <FieldDescription id="rtl-email-hint">نرسل الفواتير إلى هذا العنوان.</FieldDescription>
             <FieldError id="rtl-email-error" errors={[{ message: 'أدخل عنوان بريد إلكتروني صالحًا.' }]} />
@@ -372,7 +374,7 @@ function RightToLeft() {
         <FieldSeparator>أو</FieldSeparator>
         <Field>
           <FieldLabel for="rtl-note">ملاحظة</FieldLabel>
-          <Textarea id="rtl-note" placeholder="شكرًا لطلبك." />
+          <textarea id="rtl-note" placeholder="شكرًا لطلبك." mix={textarea()} />
         </Field>
       </Example>
     </div>
@@ -390,7 +392,7 @@ function Overrides() {
           </Field>
           <Field>
             <FieldLabel for="override-brand-name">Customer</FieldLabel>
-            <Input id="override-brand-name" placeholder="Acme Labs" />
+            <input id="override-brand-name" placeholder="Acme Labs" mix={input()} />
           </Field>
         </FieldGroup>
       </Example>
@@ -404,7 +406,12 @@ function Overrides() {
         <div mix={narrowStyles}>
           <Field invalid>
             <FieldLabel for="override-narrow-email">accounts-receivable@example.com</FieldLabel>
-            <Input id="override-narrow-email" aria-invalid={true} aria-describedby="override-narrow-error" />
+            <input
+              id="override-narrow-email"
+              aria-invalid={true}
+              aria-describedby="override-narrow-error"
+              mix={input()}
+            />
             <FieldError
               id="override-narrow-error"
               errors={[{ message: 'Thisaddresscannotreceiveemailfromoutsideyourorganization.' }]}

@@ -18,7 +18,7 @@ import {
   FieldSet,
   FieldTitle,
 } from '#remixcn/ui/field.tsx'
-import { Label } from '#remixcn/ui/label.tsx'
+import { label } from '#remixcn/ui/label.tsx'
 import { RadioGroup, RadioGroupItem } from '#remixcn/ui/radio-group.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -56,7 +56,9 @@ export function RadioGroupBasic() {
       {densities.map((density, index) => (
         <div key={density.value} mix={styles.row}>
           <RadioGroupItem value={density.value} id={`r${index + 1}`} />
-          <Label for={`r${index + 1}`}>{density.label}</Label>
+          <label for={`r${index + 1}`} mix={label()}>
+            {density.label}
+          </label>
         </div>
       ))}
     </RadioGroup>

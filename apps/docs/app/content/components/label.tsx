@@ -5,10 +5,10 @@ import { Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'label',
   keywords: ['form', 'name', 'caption', 'for'],
-  usage: `import { Label } from '#remixcn/ui/label.tsx'
+  usage: `import { label } from '#remixcn/ui/label.tsx'
 
-<Label for="username">Username</Label>
-<Input id="username" name="username" />`,
+<label for="username" mix={label()}>Username</label>
+<input id="username" name="username" />`,
   usageNotes: () => (
     <P>
       Point <Code>for</Code> at the control's id, or put the control inside the label. Inside a Field, use{' '}
@@ -27,5 +27,5 @@ export const page = componentPage({
       <li>It dims with a disabled control.</li>
     </List>
   ),
-  withoutJavaScript: () => <P>Label is a native element: it needs no script.</P>,
+  withoutJavaScript: () => <P>It needs no script.</P>,
 })

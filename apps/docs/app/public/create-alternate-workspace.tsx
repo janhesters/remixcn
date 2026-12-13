@@ -33,7 +33,7 @@ import {
   EmptyTitle,
 } from '../../../../registry/ui/empty.tsx'
 import { Field, FieldDescription, FieldLabel } from '../../../../registry/ui/field.tsx'
-import { Input } from '../../../../registry/ui/input.tsx'
+import { input } from '../../../../registry/ui/input.tsx'
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '../../../../registry/ui/input-group.tsx'
 import {
   Item,
@@ -550,13 +550,13 @@ export const InviteTeam = clientEntry(import.meta.url, function InviteTeam(handl
           <div mix={styles.stack3}>
             {invites.map((invite, index) => (
               <div key={invite.key} mix={styles.row}>
-                <Input
+                <input
                   type="email"
                   aria-label={`Email ${index + 1}`}
                   autocomplete="off"
                   defaultValue={invite.email}
                   placeholder="name@example.com"
-                  mix={[styles.grow, ref((node) => void fields.set(invite.key, node as HTMLInputElement))]}
+                  mix={[input(), styles.grow, ref((node) => void fields.set(invite.key, node as HTMLInputElement))]}
                 />
                 <Select defaultValue={invite.role}>
                   <SelectTrigger aria-label={`Role ${index + 1}`} mix={styles.role}>

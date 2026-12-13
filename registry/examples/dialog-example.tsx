@@ -19,8 +19,8 @@ import {
 } from '#remixcn/ui/dialog.tsx'
 import type { DialogChangeReason } from '#remixcn/ui/dialog.tsx'
 import { Field, FieldGroup } from '#remixcn/ui/field.tsx'
-import { Input } from '#remixcn/ui/input.tsx'
-import { Label } from '#remixcn/ui/label.tsx'
+import { input } from '#remixcn/ui/input.tsx'
+import { label } from '#remixcn/ui/label.tsx'
 
 // Every example handles events, so each is a client entry: its dialog parts
 // run in the browser inside it. Before the browser runs them, triggers and
@@ -82,12 +82,16 @@ export const DialogWithForm = clientEntry(import.meta.url, function DialogWithFo
             </DialogHeader>
             <FieldGroup>
               <Field>
-                <Label for={`${id}-name`}>Name</Label>
-                <Input id={`${id}-name`} name="name" defaultValue="Pedro Duarte" />
+                <label for={`${id}-name`} mix={label()}>
+                  Name
+                </label>
+                <input id={`${id}-name`} name="name" defaultValue="Pedro Duarte" mix={input()} />
               </Field>
               <Field>
-                <Label for={`${id}-username`}>Username</Label>
-                <Input id={`${id}-username`} name="username" defaultValue="@peduarte" />
+                <label for={`${id}-username`} mix={label()}>
+                  Username
+                </label>
+                <input id={`${id}-username`} name="username" defaultValue="@peduarte" mix={input()} />
               </Field>
             </FieldGroup>
             <DialogFooter>
@@ -118,10 +122,10 @@ export const DialogCustomCloseButton = clientEntry(import.meta.url, function Dia
           </DialogHeader>
           <div mix={linkRowStyles}>
             <div mix={linkFieldStyles}>
-              <Label for={link} mix={hiddenLabel}>
+              <label for={link} mix={[label(), hiddenLabel]}>
                 Link
-              </Label>
-              <Input id={link} defaultValue="https://remixcn.com/docs/installation/" readOnly />
+              </label>
+              <input id={link} defaultValue="https://remixcn.com/docs/installation/" readOnly mix={input()} />
             </div>
           </div>
           <DialogFooter mix={startFooter}>
@@ -210,12 +214,16 @@ export const DialogRtl = clientEntry(import.meta.url, function DialogRtl(handle:
             </DialogHeader>
             <FieldGroup>
               <Field>
-                <Label for={`${id}-name`}>الاسم</Label>
-                <Input id={`${id}-name`} name="name" defaultValue="Pedro Duarte" />
+                <label for={`${id}-name`} mix={label()}>
+                  الاسم
+                </label>
+                <input id={`${id}-name`} name="name" defaultValue="Pedro Duarte" mix={input()} />
               </Field>
               <Field>
-                <Label for={`${id}-username`}>اسم المستخدم</Label>
-                <Input id={`${id}-username`} name="username" defaultValue="@peduarte" />
+                <label for={`${id}-username`} mix={label()}>
+                  اسم المستخدم
+                </label>
+                <input id={`${id}-username`} name="username" defaultValue="@peduarte" mix={input()} />
               </Field>
             </FieldGroup>
             <DialogFooter>

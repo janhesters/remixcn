@@ -18,9 +18,9 @@ import {
   DropdownMenuTrigger,
   dropdownMenuCheckedChangeType,
 } from '#remixcn/ui/dropdown-menu.tsx'
-import { Input } from '#remixcn/ui/input.tsx'
+import { input } from '#remixcn/ui/input.tsx'
 import { Checkbox } from '#remixcn/ui/checkbox.tsx'
-import { Label } from '#remixcn/ui/label.tsx'
+import { label } from '#remixcn/ui/label.tsx'
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '#remixcn/ui/select.tsx'
 import { toast } from '#remixcn/ui/sonner.tsx'
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '#remixcn/ui/table.tsx'
@@ -541,10 +541,10 @@ export function DataTable(handle: Handle<{ data: Section[] }>) {
     await say(`Dropped ${headerOf(current.id)} in row ${place.index} of ${place.count}.`)
   }
 
-  function numberCell(field: 'target' | 'limit', label: string): DataTableColumn<Section> {
+  function numberCell(field: 'target' | 'limit', heading: string): DataTableColumn<Section> {
     return {
       id: field,
-      header: label,
+      header: heading,
       value: (row) => row[field],
       sortable: false,
       align: 'end',
@@ -555,16 +555,17 @@ export function DataTable(handle: Handle<{ data: Section[] }>) {
             save(row.id, readChanges(new FormData(event.currentTarget), [field]), field)
           })}
         >
-          <Label for={`${handle.id}-${row.id}-${field}`} mix={styles.hidden}>
-            {label} of {row.header}
-          </Label>
-          <Input
+          <label for={`${handle.id}-${row.id}-${field}`} mix={[label(), styles.hidden]}>
+            {heading} of {row.header}
+          </label>
+          <input
             id={`${handle.id}-${row.id}-${field}`}
             name={field}
             inputMode="numeric"
             defaultValue={drafts.get(draftKey(row.id, field)) ?? row[field]}
             disabled={!running}
             mix={[
+              input(),
               styles.number,
               on('input', (event) => {
                 drafts.set(draftKey(row.id, field), event.currentTarget.value)
@@ -654,9 +655,9 @@ export function DataTable(handle: Handle<{ data: Section[] }>) {
           row.reviewer
         ) : (
           <>
-            <Label for={`${handle.id}-${row.id}-reviewer`} mix={styles.hidden}>
+            <label for={`${handle.id}-${row.id}-reviewer`} mix={[label(), styles.hidden]}>
               Reviewer of {row.header}
-            </Label>
+            </label>
             <Select
               items={reviewers.map((name) => ({ value: name, label: name }))}
               value={row.reviewer === unassigned ? null : row.reviewer}
@@ -738,9 +739,9 @@ export function DataTable(handle: Handle<{ data: Section[] }>) {
         ]}
       >
         <div mix={styles.bar}>
-          <Label for={`${handle.id}-view`} mix={styles.hidden}>
+          <label for={`${handle.id}-view`} mix={[label(), styles.hidden]}>
             View
-          </Label>
+          </label>
           <Select
             value={view}
             items={viewLabels}
@@ -905,9 +906,9 @@ export function DataTable(handle: Handle<{ data: Section[] }>) {
             </p>
             <div mix={styles.pager}>
               <div mix={styles.pageSize}>
-                <Label for={pageSizeId} mix={styles.pageSizeLabel}>
+                <label for={pageSizeId} mix={[label(), styles.pageSizeLabel]}>
                   Rows per page
-                </Label>
+                </label>
                 <Select
                   value={String(state.pageSize)}
                   items={Object.fromEntries(pageSizes.map((size) => [String(size), String(size)]))}
@@ -1139,12 +1140,16 @@ function TableCellViewer(
                 ]}
               >
                 <div mix={viewerStyles.field}>
-                  <Label for={id('header')}>Header</Label>
-                  <Input id={id('header')} name="header" defaultValue={item.header} />
+                  <label for={id('header')} mix={label()}>
+                    Header
+                  </label>
+                  <input id={id('header')} name="header" defaultValue={item.header} mix={input()} />
                 </div>
                 <div mix={viewerStyles.pair}>
                   <div mix={viewerStyles.field}>
-                    <Label for={id('type')}>Type</Label>
+                    <label for={id('type')} mix={label()}>
+                      Type
+                    </label>
                     <Select name="type" defaultValue={item.type}>
                       <SelectTrigger id={id('type')} mix={viewerStyles.full}>
                         <SelectValue placeholder="Select a type" />
@@ -1161,7 +1166,9 @@ function TableCellViewer(
                     </Select>
                   </div>
                   <div mix={viewerStyles.field}>
-                    <Label for={id('status')}>Status</Label>
+                    <label for={id('status')} mix={label()}>
+                      Status
+                    </label>
                     <Select name="status" defaultValue={item.status}>
                       <SelectTrigger id={id('status')} mix={viewerStyles.full}>
                         <SelectValue placeholder="Select a status" />
@@ -1180,16 +1187,28 @@ function TableCellViewer(
                 </div>
                 <div mix={viewerStyles.pair}>
                   <div mix={viewerStyles.field}>
-                    <Label for={id('target')}>Target</Label>
-                    <Input id={id('target')} name="target" inputMode="numeric" defaultValue={item.target} />
+                    <label for={id('target')} mix={label()}>
+                      Target
+                    </label>
+                    <input
+                      id={id('target')}
+                      name="target"
+                      inputMode="numeric"
+                      defaultValue={item.target}
+                      mix={input()}
+                    />
                   </div>
                   <div mix={viewerStyles.field}>
-                    <Label for={id('limit')}>Limit</Label>
-                    <Input id={id('limit')} name="limit" inputMode="numeric" defaultValue={item.limit} />
+                    <label for={id('limit')} mix={label()}>
+                      Limit
+                    </label>
+                    <input id={id('limit')} name="limit" inputMode="numeric" defaultValue={item.limit} mix={input()} />
                   </div>
                 </div>
                 <div mix={viewerStyles.field}>
-                  <Label for={id('reviewer')}>Reviewer</Label>
+                  <label for={id('reviewer')} mix={label()}>
+                    Reviewer
+                  </label>
                   <Select name="reviewer" defaultValue={item.reviewer === unassigned ? null : item.reviewer}>
                     <SelectTrigger id={id('reviewer')} mix={viewerStyles.full}>
                       <SelectValue placeholder="Select a reviewer" />
