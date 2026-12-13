@@ -5,14 +5,7 @@
 import { css } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '../../../registry/ui/breadcrumb.tsx'
+import { breadcrumb } from '../../../registry/ui/breadcrumb.tsx'
 import { Alert } from '../../../registry/ui/alert.tsx'
 import { button } from '../../../registry/ui/button.tsx'
 import { ChevronDownIcon, Icon } from '../../../registry/lib/icons.tsx'
@@ -380,19 +373,23 @@ export function PageHeader(handle: Handle<{ crumbs: Crumb[]; title: string; summ
     return (
       <header mix={styles.header}>
         {crumbs.length > 0 ? (
-          <Breadcrumb>
-            <BreadcrumbList>
+          <nav aria-label="breadcrumb" data-docs-breadcrumb="">
+            <ol mix={breadcrumb()}>
               {crumbs.flatMap((crumb) => [
-                <BreadcrumbItem key={crumb.path}>
-                  <BreadcrumbLink href={href(crumb.path)}>{crumb.title}</BreadcrumbLink>
-                </BreadcrumbItem>,
-                <BreadcrumbSeparator key={`${crumb.path}-separator`} />,
+                <li key={crumb.path}>
+                  <a href={href(crumb.path)} mix={breadcrumb.link()}>
+                    {crumb.title}
+                  </a>
+                </li>,
+                <li key={`${crumb.path}-separator`} mix={breadcrumb.separator()} />,
               ])}
-              <BreadcrumbItem>
-                <BreadcrumbPage>{title}</BreadcrumbPage>
-              </BreadcrumbItem>
-            </BreadcrumbList>
-          </Breadcrumb>
+              <li>
+                <span aria-current="page" mix={breadcrumb.page()}>
+                  {title}
+                </span>
+              </li>
+            </ol>
+          </nav>
         ) : null}
         <div data-docs-title-row="" mix={styles.titleRow}>
           <h1 mix={styles.h1}>{title}</h1>

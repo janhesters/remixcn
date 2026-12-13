@@ -23,9 +23,10 @@ async function until(check: () => boolean, what: string) {
   }
 }
 
+/** Each breadcrumb chevron's turn: -90deg points right, onward in left-to-right text, and 90deg left. */
 function separators(container: HTMLElement) {
-  return [...container.querySelectorAll('[data-slot="breadcrumb-separator"] > span')].map(
-    (separator) => getComputedStyle(separator).transform,
+  return [...container.querySelectorAll('[data-slot="breadcrumb-separator"]')].map(
+    (separator) => getComputedStyle(separator, '::after').rotate,
   )
 }
 
@@ -43,8 +44,7 @@ describe('Direction in the browser', () => {
       [arabic!.closest('[lang]')?.getAttribute('lang'), english!.closest('[lang]')?.getAttribute('lang')],
       ['ar', 'en'],
     )
-    let mirrored = 'matrix(-1, 0, 0, 1, 0, 0)'
-    assert.deepEqual(separators(container), [mirrored, mirrored, 'none', 'none'])
+    assert.deepEqual(separators(container), ['90deg', '90deg', '-90deg', '-90deg'])
   })
 
   it('switches the locale, dir and lang together, and reads the new direction after it renders', async (t) => {
@@ -59,7 +59,7 @@ describe('Direction in the browser', () => {
     assert.deepEqual([directionOf(title()), title().textContent], ['rtl', 'الفاتورة INV-0042'])
     assert.equal(title().closest('[lang]')?.getAttribute('lang'), 'ar')
     assert.equal(button.getAttribute('aria-pressed'), 'true')
-    assert.equal(separators(container)[0], 'matrix(-1, 0, 0, 1, 0, 0)')
+    assert.equal(separators(container)[0], '90deg')
     // The switch reads the direction once its new dir has rendered, then shows it.
     await until(() => status.textContent === 'directionOf() reads rtl', 'the status names rtl')
 

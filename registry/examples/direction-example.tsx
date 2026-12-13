@@ -6,14 +6,7 @@ import { clientEntry, css, on, ref } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { badge } from '#remixcn/ui/badge.tsx'
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '#remixcn/ui/breadcrumb.tsx'
+import { breadcrumb } from '#remixcn/ui/breadcrumb.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
 import { directionOf } from '#remixcn/ui/direction.tsx'
@@ -164,21 +157,27 @@ function InvoiceSummary(handle: Handle<{ locale: Locale }>) {
           <CardDescription>{words.due}</CardDescription>
         </CardHeader>
         <CardContent mix={stackStyles}>
-          <Breadcrumb aria-label={words.path}>
-            <BreadcrumbList>
-              <BreadcrumbItem>
-                <BreadcrumbLink href="#home">{words.home}</BreadcrumbLink>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator />
-              <BreadcrumbItem>
-                <BreadcrumbLink href="#invoices">{words.invoices}</BreadcrumbLink>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator />
-              <BreadcrumbItem>
-                <BreadcrumbPage>INV-0042</BreadcrumbPage>
-              </BreadcrumbItem>
-            </BreadcrumbList>
-          </Breadcrumb>
+          <nav aria-label={words.path}>
+            <ol mix={breadcrumb()}>
+              <li>
+                <a href="#home" mix={breadcrumb.link()}>
+                  {words.home}
+                </a>
+              </li>
+              <li mix={breadcrumb.separator()} />
+              <li>
+                <a href="#invoices" mix={breadcrumb.link()}>
+                  {words.invoices}
+                </a>
+              </li>
+              <li mix={breadcrumb.separator()} />
+              <li>
+                <span aria-current="page" mix={breadcrumb.page()}>
+                  INV-0042
+                </span>
+              </li>
+            </ol>
+          </nav>
           <Progress value={60}>
             <ProgressLabel>{words.sent}</ProgressLabel>
             <ProgressValue />

@@ -8,14 +8,7 @@ import type { Handle, RemixNode } from 'remix/component'
 import { CheckIcon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '#remixcn/ui/breadcrumb.tsx'
+import { breadcrumb } from '#remixcn/ui/breadcrumb.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '#remixcn/ui/dialog.tsx'
 import {
@@ -150,17 +143,21 @@ export function SettingsDialog(handle: Handle<{ defaultOpen?: boolean }>) {
           <main mix={styles.main}>
             <header mix={styles.header}>
               <div mix={styles.trail}>
-                <Breadcrumb>
-                  <BreadcrumbList>
-                    <BreadcrumbItem mix={styles.wideOnly}>
-                      <BreadcrumbLink href="#">Settings</BreadcrumbLink>
-                    </BreadcrumbItem>
-                    <BreadcrumbSeparator mix={styles.wideSeparator} />
-                    <BreadcrumbItem>
-                      <BreadcrumbPage>{current}</BreadcrumbPage>
-                    </BreadcrumbItem>
-                  </BreadcrumbList>
-                </Breadcrumb>
+                <nav aria-label="breadcrumb">
+                  <ol mix={breadcrumb()}>
+                    <li mix={styles.wideOnly}>
+                      <a href="#" mix={breadcrumb.link()}>
+                        Settings
+                      </a>
+                    </li>
+                    <li mix={[breadcrumb.separator(), styles.wideSeparator]} />
+                    <li>
+                      <span aria-current="page" mix={breadcrumb.page()}>
+                        {current}
+                      </span>
+                    </li>
+                  </ol>
+                </nav>
               </div>
             </header>
             <div mix={styles.body}>

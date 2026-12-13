@@ -3,21 +3,13 @@
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { attrs, css } from 'remix/component'
-import type { Handle, MixValue, Props } from 'remix/component'
+import type { MixInput } from 'remix/component'
 
-import { ChevronRightIcon, EllipsisIcon } from '#remixcn/lib/icons.tsx'
-import { mergeStyles, mirrorInRtl, transition } from '#remixcn/lib/styles.ts'
+import { indicator, mergeStyles, transition } from '#remixcn/lib/styles.ts'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 
-/**
- * A navigation landmark for the trail to the current page. It is named
- * "breadcrumb", as in shadcn; pass aria-label to name it otherwise.
- */
-export function Breadcrumb(handle: Handle<Props<'nav'>>) {
-  return () => <nav aria-label="breadcrumb" data-slot="breadcrumb" {...handle.props} />
-}
-
+// :where() keeps the <li> rule weak, so a css() you mix into an <li> wins.
 const listRule = css({
   display: 'flex',
   flexWrap: 'wrap',
@@ -30,27 +22,8 @@ const listRule = css({
   fontSize: 'var(--text-sm)',
   lineHeight: 'var(--text-sm--line-height)',
   overflowWrap: 'break-word',
+  '& > :where(li)': { display: 'inline-flex', alignItems: 'center', gap: space(1), minWidth: 0 },
 })
-
-/** The ordered list of levels, which wraps on a narrow screen. */
-export function BreadcrumbList(handle: Handle<Props<'ol'>>) {
-  return () => {
-    let { mix, ...props } = handle.props
-
-    return <ol data-slot="breadcrumb-list" {...props} mix={[listRule, mix]} />
-  }
-}
-
-const itemRule = css({ display: 'inline-flex', alignItems: 'center', gap: space(1), minWidth: 0 })
-
-/** One level of the trail. */
-export function BreadcrumbItem(handle: Handle<Props<'li'>>) {
-  return () => {
-    let { mix, ...props } = handle.props
-
-    return <li data-slot="breadcrumb-item" {...props} mix={[itemRule, mix]} />
-  }
-}
 
 const linkRule = css(
   mergeStyles(
@@ -69,70 +42,18 @@ const linkRule = css(
   ),
 )
 
-/**
- * Returns the mixins that give any element a breadcrumb link's look and
- * data-slot, such as a button that opens a menu of the collapsed levels.
- */
-export function breadcrumbLinkVariants(): MixValue {
-  return [linkRule, attrs({ 'data-slot': 'breadcrumb-link' })]
-}
-
-/** A native link to a level above the current page. */
-export function BreadcrumbLink(handle: Handle<Props<'a'>>) {
-  return () => {
-    let { mix, ...props } = handle.props
-
-    return <a data-slot="breadcrumb-link" {...props} mix={[breadcrumbLinkVariants(), mix]} />
-  }
-}
-
 const pageRule = css({ color: 'var(--foreground)', fontWeight: 400 })
 
-/**
- * The current page, the last level. As in shadcn, it is a disabled link with
- * aria-current="page", so a screen reader announces it as the current page.
- */
-export function BreadcrumbPage(handle: Handle<Props<'span'>>) {
-  return () => {
-    let { mix, ...props } = handle.props
-
-    return (
-      <span
-        data-slot="breadcrumb-page"
-        role="link"
-        aria-disabled="true"
-        aria-current="page"
-        {...props}
-        mix={[pageRule, mix]}
-      />
-    )
-  }
-}
-
+// An empty separator draws an onward chevron; your children replace it.
 const separatorRule = css({
   display: 'inline-flex',
   alignItems: 'center',
   '& svg': { width: '0.875rem', height: '0.875rem' },
+  '&:empty': mergeStyles(
+    { width: '0.875rem', height: '0.875rem' },
+    indicator('chevron', { size: '0.875rem', points: 'inline-end' }),
+  ),
 })
-// The default chevron points onward, so it mirrors in right-to-left text.
-const chevronRule = css(mergeStyles({ display: 'inline-flex' }, mirrorInRtl))
-
-/** Draws the line between two levels, a chevron by default. Assistive technology skips it. */
-export function BreadcrumbSeparator(handle: Handle<Props<'li'>>) {
-  return () => {
-    let { children, mix, ...props } = handle.props
-
-    return (
-      <li data-slot="breadcrumb-separator" role="presentation" aria-hidden="true" {...props} mix={[separatorRule, mix]}>
-        {children ?? (
-          <span mix={chevronRule}>
-            <ChevronRightIcon />
-          </span>
-        )}
-      </li>
-    )
-  }
-}
 
 const ellipsisRule = css({
   display: 'flex',
@@ -143,19 +64,39 @@ const ellipsisRule = css({
   '& > svg': { width: '1rem', height: '1rem' },
 })
 
-/**
- * Three dots for collapsed levels. Assistive technology skips it, so put it
- * in a control that names what it does, such as a button labelled "Show the
- * hidden levels".
- */
-export function BreadcrumbEllipsis(handle: Handle<Props<'span'>>) {
-  return () => {
-    let { mix, ...props } = handle.props
-
-    return (
-      <span data-slot="breadcrumb-ellipsis" role="presentation" aria-hidden="true" {...props} mix={[ellipsisRule, mix]}>
-        <EllipsisIcon />
-      </span>
-    )
-  }
+/** Lays out the trail's `<ol>` in a row that wraps. Put it in a `<nav aria-label="Breadcrumb">` and each level in an `<li>`. */
+function list(): MixInput<HTMLElement> {
+  return [listRule, attrs({ 'data-slot': 'breadcrumb-list' })]
 }
+
+/** Gives a level's link, or a button that opens a menu of collapsed levels, its look. */
+function link(): MixInput<HTMLElement> {
+  return [linkRule, attrs({ 'data-slot': 'breadcrumb-link' })]
+}
+
+/** Marks the current page with role="link" and aria-disabled="true", as shadcn does. Add aria-current="page" yourself. */
+function page(): MixInput<HTMLElement> {
+  return [pageRule, attrs({ 'data-slot': 'breadcrumb-page', role: 'link', 'aria-disabled': 'true' })]
+}
+
+/** Makes an `<li>` between two levels hidden from assistive technology. Left empty, it draws a chevron. */
+function separator(): MixInput<HTMLElement> {
+  return [separatorRule, attrs({ 'data-slot': 'breadcrumb-separator', role: 'presentation', 'aria-hidden': 'true' })]
+}
+
+/** Boxes the icon you render for collapsed levels. It's aria-hidden, so put it in a named control. */
+function ellipsis(): MixInput<HTMLElement> {
+  return [ellipsisRule, attrs({ 'data-slot': 'breadcrumb-ellipsis', role: 'presentation', 'aria-hidden': 'true' })]
+}
+
+/**
+ * The trail to the current page, on elements you render. Its links are
+ * native, so it works without JavaScript. A `css()` you mix in after a role
+ * wins.
+ */
+export const breadcrumb = Object.assign(list, {
+  link,
+  page,
+  separator,
+  ellipsis,
+})

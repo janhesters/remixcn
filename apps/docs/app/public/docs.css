@@ -743,7 +743,7 @@
   @media (width < 48rem) {
     [data-docs-header] [data-docs-search-trigger],
     [data-docs-search-separator],
-    [data-docs-page] > header [data-slot="breadcrumb"] {
+    [data-docs-page] > header [data-docs-breadcrumb] {
       display: none;
     }
   }

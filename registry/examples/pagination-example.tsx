@@ -3,20 +3,14 @@
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { css } from 'remix/component'
-import type { Handle } from 'remix/component'
+import type { Handle, Props } from 'remix/component'
+
+import { EllipsisIcon } from '#remixcn/lib/icons.tsx'
 
 import { button } from '#remixcn/ui/button.tsx'
 import { label } from '#remixcn/ui/label.tsx'
 import { NativeSelect, NativeSelectOption } from '#remixcn/ui/native-select.tsx'
-import {
-  Pagination,
-  PaginationContent,
-  PaginationEllipsis,
-  PaginationItem,
-  PaginationLink,
-  PaginationNext,
-  PaginationPrevious,
-} from '#remixcn/ui/pagination.tsx'
+import { pagination } from '#remixcn/ui/pagination.tsx'
 
 // Pagination needs no client entry: its links work as plain HTML. The
 // examples link to ?page=N on the current URL. Your app builds its own URLs,
@@ -33,6 +27,14 @@ export interface PageProps {
 
 const pageHref = (page: number) => `?page=${page}`
 
+/**
+ * A link's target, or, where there's no page to go to, such as Previous on
+ * the first page, no href, so there's nothing to follow, and role="link" with
+ * aria-disabled="true", so assistive technology still finds it.
+ */
+const target = (url: string, off: boolean): Props<'a'> =>
+  off ? { role: 'link', 'aria-disabled': 'true' } : { href: url }
+
 const pageWindow = (page: number, pages: number) => {
   let first = Math.max(1, Math.min(page - 1, pages - 2))
   return [first, first + 1, first + 2].filter((number) => number <= pages)
@@ -45,28 +47,35 @@ export function PaginationBasic(handle: Handle<PageProps>) {
     let shown = pageWindow(page, pages)
 
     return (
-      <Pagination>
-        <PaginationContent>
-          <PaginationItem>
-            <PaginationPrevious href={href(page - 1)} disabled={page <= 1} />
-          </PaginationItem>
+      <nav aria-label="Pagination" mix={pagination()}>
+        <ul mix={pagination.content()}>
+          <li>
+            <a aria-label="Go to previous page" {...target(href(page - 1), page <= 1)} mix={pagination.previous()}>
+              Previous
+            </a>
+          </li>
           {shown.map((number) => (
-            <PaginationItem key={number}>
-              <PaginationLink href={href(number)} isActive={number === page}>
+            <li key={number}>
+              <a href={href(number)} aria-current={number === page ? 'page' : undefined} mix={pagination.link()}>
                 {number}
-              </PaginationLink>
-            </PaginationItem>
+              </a>
+            </li>
           ))}
           {shown.at(-1)! < pages ? (
-            <PaginationItem>
-              <PaginationEllipsis />
-            </PaginationItem>
+            <li>
+              <span mix={pagination.ellipsis()}>
+                <EllipsisIcon />
+                More pages
+              </span>
+            </li>
           ) : null}
-          <PaginationItem>
-            <PaginationNext href={href(page + 1)} disabled={page >= pages} />
-          </PaginationItem>
-        </PaginationContent>
-      </Pagination>
+          <li>
+            <a aria-label="Go to next page" {...target(href(page + 1), page >= pages)} mix={pagination.next()}>
+              Next
+            </a>
+          </li>
+        </ul>
+      </nav>
     )
   }
 }
@@ -78,17 +87,17 @@ export function PaginationSimple(handle: Handle<PageProps>) {
     let numbers = Array.from({ length: pages }, (_, index) => index + 1)
 
     return (
-      <Pagination aria-label="Report pages">
-        <PaginationContent>
+      <nav aria-label="Report pages" mix={pagination()}>
+        <ul mix={pagination.content()}>
           {numbers.map((number) => (
-            <PaginationItem key={number}>
-              <PaginationLink href={href(number)} isActive={number === page}>
+            <li key={number}>
+              <a href={href(number)} aria-current={number === page ? 'page' : undefined} mix={pagination.link()}>
                 {number}
-              </PaginationLink>
-            </PaginationItem>
+              </a>
+            </li>
           ))}
-        </PaginationContent>
-      </Pagination>
+        </ul>
+      </nav>
     )
   }
 }
@@ -132,16 +141,20 @@ export function PaginationWithRows(handle: Handle<PageProps & { rows?: number }>
             Show
           </button>
         </form>
-        <Pagination aria-label="Rows" mix={fitStyles}>
-          <PaginationContent>
-            <PaginationItem>
-              <PaginationPrevious href={href(page - 1)} disabled={page <= 1} />
-            </PaginationItem>
-            <PaginationItem>
-              <PaginationNext href={href(page + 1)} disabled={page >= pages} />
-            </PaginationItem>
-          </PaginationContent>
-        </Pagination>
+        <nav aria-label="Rows" mix={[pagination(), fitStyles]}>
+          <ul mix={pagination.content()}>
+            <li>
+              <a aria-label="Go to previous page" {...target(href(page - 1), page <= 1)} mix={pagination.previous()}>
+                Previous
+              </a>
+            </li>
+            <li>
+              <a aria-label="Go to next page" {...target(href(page + 1), page >= pages)} mix={pagination.next()}>
+                Next
+              </a>
+            </li>
+          </ul>
+        </nav>
       </div>
     )
   }
@@ -156,28 +169,35 @@ export function PaginationRtl(handle: Handle<PageProps>) {
     let shown = pageWindow(page, pages)
 
     return (
-      <Pagination dir="rtl" lang="ar" aria-label="الصفحات">
-        <PaginationContent>
-          <PaginationItem>
-            <PaginationPrevious href={href(page - 1)} disabled={page <= 1} text="السابق" />
-          </PaginationItem>
+      <nav dir="rtl" lang="ar" aria-label="الصفحات" mix={pagination()}>
+        <ul mix={pagination.content()}>
+          <li>
+            <a {...target(href(page - 1), page <= 1)} mix={pagination.previous()}>
+              السابق
+            </a>
+          </li>
           {shown.map((number) => (
-            <PaginationItem key={number}>
-              <PaginationLink href={href(number)} isActive={number === page}>
+            <li key={number}>
+              <a href={href(number)} aria-current={number === page ? 'page' : undefined} mix={pagination.link()}>
                 {arabicDigits(number)}
-              </PaginationLink>
-            </PaginationItem>
+              </a>
+            </li>
           ))}
           {shown.at(-1)! < pages ? (
-            <PaginationItem>
-              <PaginationEllipsis />
-            </PaginationItem>
+            <li>
+              <span mix={pagination.ellipsis()}>
+                <EllipsisIcon />
+                More pages
+              </span>
+            </li>
           ) : null}
-          <PaginationItem>
-            <PaginationNext href={href(page + 1)} disabled={page >= pages} text="التالي" />
-          </PaginationItem>
-        </PaginationContent>
-      </Pagination>
+          <li>
+            <a {...target(href(page + 1), page >= pages)} mix={pagination.next()}>
+              التالي
+            </a>
+          </li>
+        </ul>
+      </nav>
     )
   }
 }

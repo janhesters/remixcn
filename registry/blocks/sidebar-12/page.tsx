@@ -8,7 +8,7 @@ import type { Handle } from 'remix/component'
 import { formatCivilDate, todayIn } from '#remixcn/lib/civil-date.ts'
 import type { CivilDate } from '#remixcn/lib/civil-date.ts'
 
-import { Breadcrumb, BreadcrumbItem, BreadcrumbList, BreadcrumbPage } from '#remixcn/ui/breadcrumb.tsx'
+import { breadcrumb } from '#remixcn/ui/breadcrumb.tsx'
 import { Separator } from '#remixcn/ui/separator.tsx'
 import { SidebarInset, SidebarProvider, SidebarTrigger } from '#remixcn/ui/sidebar.tsx'
 
@@ -63,13 +63,15 @@ export const Page = clientEntry(import.meta.url, function Page(handle: Handle<{ 
           <header mix={styles.header}>
             <SidebarTrigger mix={styles.trigger} />
             <Separator orientation="vertical" mix={styles.separator} />
-            <Breadcrumb>
-              <BreadcrumbList>
-                <BreadcrumbItem>
-                  <BreadcrumbPage>{formatCivilDate(today, 'en-US', { month: 'long', year: 'numeric' })}</BreadcrumbPage>
-                </BreadcrumbItem>
-              </BreadcrumbList>
-            </Breadcrumb>
+            <nav aria-label="breadcrumb">
+              <ol mix={breadcrumb()}>
+                <li>
+                  <span aria-current="page" mix={breadcrumb.page()}>
+                    {formatCivilDate(today, 'en-US', { month: 'long', year: 'numeric' })}
+                  </span>
+                </li>
+              </ol>
+            </nav>
           </header>
           <div mix={styles.body}>
             <div mix={styles.days}>

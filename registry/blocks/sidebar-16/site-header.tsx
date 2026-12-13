@@ -5,14 +5,7 @@
 import { css } from 'remix/component'
 
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '#remixcn/ui/breadcrumb.tsx'
+import { breadcrumb } from '#remixcn/ui/breadcrumb.tsx'
 import { Separator } from '#remixcn/ui/separator.tsx'
 import { SidebarTrigger } from '#remixcn/ui/sidebar.tsx'
 
@@ -58,17 +51,21 @@ export function SiteHeader() {
           <span mix={styles.hidden}>Toggle Sidebar</span>
         </SidebarTrigger>
         <Separator orientation="vertical" mix={styles.separator} />
-        <Breadcrumb mix={styles.breadcrumb}>
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink href="#">Build Your Application</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>Data Fetching</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
+        <nav aria-label="breadcrumb" mix={styles.breadcrumb}>
+          <ol mix={breadcrumb()}>
+            <li>
+              <a href="#" mix={breadcrumb.link()}>
+                Build Your Application
+              </a>
+            </li>
+            <li mix={breadcrumb.separator()} />
+            <li>
+              <span aria-current="page" mix={breadcrumb.page()}>
+                Data Fetching
+              </span>
+            </li>
+          </ol>
+        </nav>
         <SearchForm mix={styles.search} />
       </div>
     </header>

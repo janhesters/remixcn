@@ -5,19 +5,10 @@
 import { clientEntry, css, on, ref } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { ChevronDownIcon, Icon } from '#remixcn/lib/icons.tsx'
+import { ChevronDownIcon, EllipsisIcon, Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 
-import {
-  Breadcrumb,
-  BreadcrumbEllipsis,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-  breadcrumbLinkVariants,
-} from '#remixcn/ui/breadcrumb.tsx'
+import { breadcrumb } from '#remixcn/ui/breadcrumb.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import {
   DropdownMenu,
@@ -71,93 +62,115 @@ function MenuItems(handle: Handle<{ labels?: [string, string, string] }>) {
  */
 export const BreadcrumbDemo = clientEntry(import.meta.url, function BreadcrumbDemo() {
   return () => (
-    <Breadcrumb>
-      <BreadcrumbList>
-        <BreadcrumbItem>
-          <BreadcrumbLink href="#home">Home</BreadcrumbLink>
-        </BreadcrumbItem>
-        <BreadcrumbSeparator />
-        <BreadcrumbItem>
+    <nav aria-label="breadcrumb">
+      <ol mix={breadcrumb()}>
+        <li>
+          <a href="#home" mix={breadcrumb.link()}>
+            Home
+          </a>
+        </li>
+        <li mix={breadcrumb.separator()} />
+        <li>
           <DropdownMenu>
             <DropdownMenuTrigger aria-label="Toggle menu" mix={button({ variant: 'ghost', size: 'icon-sm' })}>
-              <BreadcrumbEllipsis />
+              <span mix={breadcrumb.ellipsis()}>
+                <EllipsisIcon />
+              </span>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start">
               <MenuItems />
             </DropdownMenuContent>
           </DropdownMenu>
-        </BreadcrumbItem>
-        <BreadcrumbSeparator />
-        <BreadcrumbItem>
-          <BreadcrumbLink href="#components">Components</BreadcrumbLink>
-        </BreadcrumbItem>
-        <BreadcrumbSeparator />
-        <BreadcrumbItem>
-          <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
-        </BreadcrumbItem>
-      </BreadcrumbList>
-    </Breadcrumb>
+        </li>
+        <li mix={breadcrumb.separator()} />
+        <li>
+          <a href="#components" mix={breadcrumb.link()}>
+            Components
+          </a>
+        </li>
+        <li mix={breadcrumb.separator()} />
+        <li>
+          <span aria-current="page" mix={breadcrumb.page()}>
+            Breadcrumb
+          </span>
+        </li>
+      </ol>
+    </nav>
   )
 })
 
 /** Native links, chevrons between them, and the current page last. */
 export function BreadcrumbBasic() {
   return () => (
-    <Breadcrumb>
-      <BreadcrumbList>
-        <BreadcrumbItem>
-          <BreadcrumbLink href="#home">Home</BreadcrumbLink>
-        </BreadcrumbItem>
-        <BreadcrumbSeparator />
-        <BreadcrumbItem>
-          <BreadcrumbLink href="#components">Components</BreadcrumbLink>
-        </BreadcrumbItem>
-        <BreadcrumbSeparator />
-        <BreadcrumbItem>
-          <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
-        </BreadcrumbItem>
-      </BreadcrumbList>
-    </Breadcrumb>
+    <nav aria-label="breadcrumb">
+      <ol mix={breadcrumb()}>
+        <li>
+          <a href="#home" mix={breadcrumb.link()}>
+            Home
+          </a>
+        </li>
+        <li mix={breadcrumb.separator()} />
+        <li>
+          <a href="#components" mix={breadcrumb.link()}>
+            Components
+          </a>
+        </li>
+        <li mix={breadcrumb.separator()} />
+        <li>
+          <span aria-current="page" mix={breadcrumb.page()}>
+            Breadcrumb
+          </span>
+        </li>
+      </ol>
+    </nav>
   )
 }
 
 /** Your own separator as the separator's children, such as a dot. */
 export function BreadcrumbCustomSeparator() {
   return () => (
-    <Breadcrumb>
-      <BreadcrumbList>
-        <BreadcrumbItem>
-          <BreadcrumbLink href="#home">Home</BreadcrumbLink>
-        </BreadcrumbItem>
-        <BreadcrumbSeparator>
+    <nav aria-label="breadcrumb">
+      <ol mix={breadcrumb()}>
+        <li>
+          <a href="#home" mix={breadcrumb.link()}>
+            Home
+          </a>
+        </li>
+        <li mix={breadcrumb.separator()}>
           <DotIcon />
-        </BreadcrumbSeparator>
-        <BreadcrumbItem>
-          <BreadcrumbLink href="#components">Components</BreadcrumbLink>
-        </BreadcrumbItem>
-        <BreadcrumbSeparator>
+        </li>
+        <li>
+          <a href="#components" mix={breadcrumb.link()}>
+            Components
+          </a>
+        </li>
+        <li mix={breadcrumb.separator()}>
           <DotIcon />
-        </BreadcrumbSeparator>
-        <BreadcrumbItem>
-          <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
-        </BreadcrumbItem>
-      </BreadcrumbList>
-    </Breadcrumb>
+        </li>
+        <li>
+          <span aria-current="page" mix={breadcrumb.page()}>
+            Breadcrumb
+          </span>
+        </li>
+      </ol>
+    </nav>
   )
 }
 
 /** A level that opens a menu of its siblings. The menu runs in the browser, so this example is a client entry. */
 export const BreadcrumbDropdown = clientEntry(import.meta.url, function BreadcrumbDropdown() {
   return () => (
-    <Breadcrumb>
-      <BreadcrumbList>
-        <BreadcrumbItem>
-          <BreadcrumbLink href="#home">Home</BreadcrumbLink>
-        </BreadcrumbItem>
-        <BreadcrumbSeparator>
+    <nav aria-label="breadcrumb">
+      <ol mix={breadcrumb()}>
+        <li>
+          <a href="#home" mix={breadcrumb.link()}>
+            Home
+          </a>
+        </li>
+        <li mix={breadcrumb.separator()}>
           <DotIcon />
-        </BreadcrumbSeparator>
-        <BreadcrumbItem>
+        </li>
+        <li>
           <DropdownMenu>
             <DropdownMenuTrigger mix={menuTriggerStyles}>
               Components
@@ -167,15 +180,17 @@ export const BreadcrumbDropdown = clientEntry(import.meta.url, function Breadcru
               <MenuItems />
             </DropdownMenuContent>
           </DropdownMenu>
-        </BreadcrumbItem>
-        <BreadcrumbSeparator>
+        </li>
+        <li mix={breadcrumb.separator()}>
           <DotIcon />
-        </BreadcrumbSeparator>
-        <BreadcrumbItem>
-          <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
-        </BreadcrumbItem>
-      </BreadcrumbList>
-    </Breadcrumb>
+        </li>
+        <li>
+          <span aria-current="page" mix={breadcrumb.page()}>
+            Breadcrumb
+          </span>
+        </li>
+      </ol>
+    </nav>
   )
 })
 
@@ -199,27 +214,29 @@ export const BreadcrumbCollapsed = clientEntry(import.meta.url, function Breadcr
     let hidden = levels.slice(1, -1)
 
     return (
-      <Breadcrumb>
-        <BreadcrumbList>
-          <BreadcrumbItem>
-            <BreadcrumbLink href={levels[0].href}>{levels[0].label}</BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
+      <nav aria-label="breadcrumb">
+        <ol mix={breadcrumb()}>
+          <li>
+            <a href={levels[0].href} mix={breadcrumb.link()}>
+              {levels[0].label}
+            </a>
+          </li>
+          <li mix={breadcrumb.separator()} />
           {expanded ? (
             hidden.map((level, index) => [
-              <BreadcrumbItem key={level.href}>
-                <BreadcrumbLink
+              <li key={level.href}>
+                <a
                   href={level.href}
-                  mix={index === 0 ? ref((element) => (firstRevealed = element)) : undefined}
+                  mix={[breadcrumb.link(), index === 0 ? ref((element) => (firstRevealed = element)) : undefined]}
                 >
                   {level.label}
-                </BreadcrumbLink>
-              </BreadcrumbItem>,
-              <BreadcrumbSeparator key={`${level.href}-separator`} />,
+                </a>
+              </li>,
+              <li key={`${level.href}-separator`} mix={breadcrumb.separator()} />,
             ])
           ) : (
             <>
-              <BreadcrumbItem>
+              <li>
                 <button
                   type="button"
                   aria-label={hidden.length === 1 ? 'Show 1 hidden level' : `Show ${hidden.length} hidden levels`}
@@ -233,66 +250,76 @@ export const BreadcrumbCollapsed = clientEntry(import.meta.url, function Breadcr
                     }),
                   ]}
                 >
-                  <BreadcrumbEllipsis />
+                  <span mix={breadcrumb.ellipsis()}>
+                    <EllipsisIcon />
+                  </span>
                 </button>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator />
+              </li>
+              <li mix={breadcrumb.separator()} />
             </>
           )}
-          <BreadcrumbItem>
-            <BreadcrumbLink href={levels[levels.length - 1].href}>{levels[levels.length - 1].label}</BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
-          </BreadcrumbItem>
-        </BreadcrumbList>
-      </Breadcrumb>
+          <li>
+            <a href={levels[levels.length - 1].href} mix={breadcrumb.link()}>
+              {levels[levels.length - 1].label}
+            </a>
+          </li>
+          <li mix={breadcrumb.separator()} />
+          <li>
+            <span aria-current="page" mix={breadcrumb.page()}>
+              Breadcrumb
+            </span>
+          </li>
+        </ol>
+      </nav>
     )
   }
 })
 
 /**
- * breadcrumbLinkVariants() gives any element the link look, where shadcn
- * passes a router's Link to render. In Remix, a native link is the router's
- * link, so these are plain anchors.
+ * breadcrumb.link() gives any element the link look, where shadcn passes a
+ * router's Link to render. In Remix, a native link is the router's link, so
+ * these are plain anchors.
  */
 export function BreadcrumbWithLinkVariants() {
   return () => (
-    <Breadcrumb>
-      <BreadcrumbList>
-        <BreadcrumbItem>
-          <a href="#link-component" mix={breadcrumbLinkVariants()}>
+    <nav aria-label="breadcrumb">
+      <ol mix={breadcrumb()}>
+        <li>
+          <a href="#link-component" mix={breadcrumb.link()}>
             Home
           </a>
-        </BreadcrumbItem>
-        <BreadcrumbSeparator />
-        <BreadcrumbItem>
-          <a href="#link-component" mix={breadcrumbLinkVariants()}>
+        </li>
+        <li mix={breadcrumb.separator()} />
+        <li>
+          <a href="#link-component" mix={breadcrumb.link()}>
             Components
           </a>
-        </BreadcrumbItem>
-        <BreadcrumbSeparator />
-        <BreadcrumbItem>
-          <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
-        </BreadcrumbItem>
-      </BreadcrumbList>
-    </Breadcrumb>
+        </li>
+        <li mix={breadcrumb.separator()} />
+        <li>
+          <span aria-current="page" mix={breadcrumb.page()}>
+            Breadcrumb
+          </span>
+        </li>
+      </ol>
+    </nav>
   )
 }
 
 /** The dropdown trail in Arabic, right to left. The menu opens at the trigger's start edge. */
 export const BreadcrumbRtl = clientEntry(import.meta.url, function BreadcrumbRtl() {
   return () => (
-    <Breadcrumb dir="rtl" lang="ar" aria-label="مسار التنقل">
-      <BreadcrumbList>
-        <BreadcrumbItem>
-          <BreadcrumbLink href="#home">الرئيسية</BreadcrumbLink>
-        </BreadcrumbItem>
-        <BreadcrumbSeparator>
+    <nav dir="rtl" lang="ar" aria-label="مسار التنقل">
+      <ol mix={breadcrumb()}>
+        <li>
+          <a href="#home" mix={breadcrumb.link()}>
+            الرئيسية
+          </a>
+        </li>
+        <li mix={breadcrumb.separator()}>
           <DotIcon />
-        </BreadcrumbSeparator>
-        <BreadcrumbItem>
+        </li>
+        <li>
           <DropdownMenu>
             <DropdownMenuTrigger mix={menuTriggerStyles}>
               المكونات
@@ -302,14 +329,16 @@ export const BreadcrumbRtl = clientEntry(import.meta.url, function BreadcrumbRtl
               <MenuItems labels={['التوثيق', 'السمات', 'جيت هاب']} />
             </DropdownMenuContent>
           </DropdownMenu>
-        </BreadcrumbItem>
-        <BreadcrumbSeparator>
+        </li>
+        <li mix={breadcrumb.separator()}>
           <DotIcon />
-        </BreadcrumbSeparator>
-        <BreadcrumbItem>
-          <BreadcrumbPage>مسار التنقل</BreadcrumbPage>
-        </BreadcrumbItem>
-      </BreadcrumbList>
-    </Breadcrumb>
+        </li>
+        <li>
+          <span aria-current="page" mix={breadcrumb.page()}>
+            مسار التنقل
+          </span>
+        </li>
+      </ol>
+    </nav>
   )
 })

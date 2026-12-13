@@ -26,14 +26,7 @@ import {
   AlertDialogTrigger,
 } from '../../../../registry/ui/alert-dialog.tsx'
 import { badge } from '../../../../registry/ui/badge.tsx'
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '../../../../registry/ui/breadcrumb.tsx'
+import { breadcrumb } from '../../../../registry/ui/breadcrumb.tsx'
 import { button } from '../../../../registry/ui/button.tsx'
 import { ButtonGroup } from '../../../../registry/ui/button-group.tsx'
 import { Card, CardContent, CardHeader } from '../../../../registry/ui/card.tsx'
@@ -419,13 +412,15 @@ export function PaymentsCard(
     return (
       <Card>
         <CardHeader>
-          <Breadcrumb aria-label="Payments breadcrumb">
-            <BreadcrumbList>
-              <BreadcrumbItem>
-                <BreadcrumbLink href={handle.props.home}>Home</BreadcrumbLink>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator />
-              <BreadcrumbItem>
+          <nav aria-label="Payments breadcrumb">
+            <ol mix={breadcrumb()}>
+              <li>
+                <a href={handle.props.home} mix={breadcrumb.link()}>
+                  Home
+                </a>
+              </li>
+              <li mix={breadcrumb.separator()} />
+              <li>
                 <DropdownMenu>
                   <DropdownMenuTrigger aria-label="Account options" mix={button({ variant: 'ghost', size: 'icon-sm' })}>
                     <MenuIcon />
@@ -438,13 +433,15 @@ export function PaymentsCard(
                     </DropdownMenuGroup>
                   </DropdownMenuContent>
                 </DropdownMenu>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator />
-              <BreadcrumbItem>
-                <BreadcrumbPage>Payments</BreadcrumbPage>
-              </BreadcrumbItem>
-            </BreadcrumbList>
-          </Breadcrumb>
+              </li>
+              <li mix={breadcrumb.separator()} />
+              <li>
+                <span aria-current="page" mix={breadcrumb.page()}>
+                  Payments
+                </span>
+              </li>
+            </ol>
+          </nav>
         </CardHeader>
         <CardContent>
           <ItemGroup>

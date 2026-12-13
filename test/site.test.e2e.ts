@@ -1176,7 +1176,7 @@ describe('the narrow layout', () => {
     it(`starts ${href(path)} with its title and text at 390px, without an outline, breadcrumbs or search above`, async (t) => {
       let { page } = await open(t, href(path), { width: 390 })
 
-      for (let hidden of ['[data-docs-toc]', '[data-slot="breadcrumb"]', '[data-docs-search-trigger]']) {
+      for (let hidden of ['[data-docs-toc]', '[data-docs-breadcrumb]', '[data-docs-search-trigger]']) {
         assert.equal(await page.locator(hidden).isVisible(), false, `${hidden} hides`)
       }
       let title = await heading(page).boundingBox()

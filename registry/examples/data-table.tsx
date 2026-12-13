@@ -22,13 +22,7 @@ import {
 import { input } from '#remixcn/ui/input.tsx'
 import { label } from '#remixcn/ui/label.tsx'
 import { NativeSelect, NativeSelectOption } from '#remixcn/ui/native-select.tsx'
-import {
-  Pagination,
-  PaginationContent,
-  PaginationItem,
-  PaginationNext,
-  PaginationPrevious,
-} from '#remixcn/ui/pagination.tsx'
+import { pagination } from '#remixcn/ui/pagination.tsx'
 import { Spinner } from '#remixcn/ui/spinner.tsx'
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '#remixcn/ui/table.tsx'
 
@@ -979,28 +973,28 @@ export function DataTable<Row>(handle: Handle<DataTableProps<Row>>) {
           <p data-slot="data-table-page" role="status" mix={styles.pageText}>
             {labels.page(model.page + 1, model.pageCount)}
           </p>
-          <Pagination aria-label={labels.pagination} mix={styles.pagination}>
-            <PaginationContent>
-              <PaginationItem>
-                <PaginationPrevious
+          <nav aria-label={labels.pagination} mix={[pagination(), styles.pagination]}>
+            <ul mix={pagination.content()}>
+              <li>
+                <a
                   data-page-link="previous"
-                  text={labels.previous}
-                  href={canPrevious ? pageHref(model.page - 1) : undefined}
-                  disabled={!canPrevious}
-                  mix={on('click', (event) => void goTo(event, 'previous'))}
-                />
-              </PaginationItem>
-              <PaginationItem>
-                <PaginationNext
+                  {...(canPrevious ? { href: pageHref(model.page - 1) } : { role: 'link', 'aria-disabled': 'true' })}
+                  mix={[pagination.previous(), on('click', (event) => void goTo(event, 'previous'))]}
+                >
+                  {labels.previous}
+                </a>
+              </li>
+              <li>
+                <a
                   data-page-link="next"
-                  text={labels.next}
-                  href={canNext ? pageHref(model.page + 1) : undefined}
-                  disabled={!canNext}
-                  mix={on('click', (event) => void goTo(event, 'next'))}
-                />
-              </PaginationItem>
-            </PaginationContent>
-          </Pagination>
+                  {...(canNext ? { href: pageHref(model.page + 1) } : { role: 'link', 'aria-disabled': 'true' })}
+                  mix={[pagination.next(), on('click', (event) => void goTo(event, 'next'))]}
+                >
+                  {labels.next}
+                </a>
+              </li>
+            </ul>
+          </nav>
         </div>
       </div>
     )

@@ -332,6 +332,52 @@ describe('Accordion, Collapsible, Tabs and Pagination examples', () => {
     assert.notEqual(await focusedText(page), 'Previous', 'a turned-off link takes no focus')
   })
 
+  it('draw the arrows of Previous and Next from their own CSS, and show only the arrows at a phone width', async (t) => {
+    let { page, newPage } = await open(t)
+    let staticPage = await withoutJavaScript(newPage)
+
+    for (let current of [page, staticPage]) {
+      let arrows = (title: string) =>
+        example(current, title)
+          .locator('[data-slot="pagination-link"]')
+          .evaluateAll((links) =>
+            links
+              .filter((link) => /Previous|Next|السابق|التالي/.test(link.textContent ?? ''))
+              .map((link) => ({
+                children: link.childElementCount,
+                turn: getComputedStyle(link, '::after').rotate,
+                width: link.getBoundingClientRect().width,
+              })),
+          )
+
+      await current.setViewportSize({ width: 1280, height: 720 })
+      let wide = await arrows('Pagination basic')
+      assert.deepEqual(
+        wide.map(({ children, turn }) => [children, turn]),
+        [
+          [0, '90deg'],
+          [0, '-90deg'],
+        ],
+      )
+      // Basic and its Arabic version, right to left: Previous points right and Next left.
+      assert.deepEqual(
+        (await arrows('صفحات')).map(({ turn }) => turn),
+        ['-90deg', '90deg', '-90deg', '90deg'],
+      )
+
+      await current.setViewportSize({ width: 375, height: 720 })
+      let basic = example(current, 'Pagination basic')
+      // shadcn's measures: the arrow's side, the arrow, the other side and the border, 6 + 16 + 10 + 2.
+      assert.deepEqual(
+        (await arrows('Pagination basic')).map(({ width }) => width),
+        [34, 34],
+      )
+      await basic.getByRole('link', { name: 'Go to next page' }).waitFor()
+      assert.match(await basic.locator('[data-slot="pagination-ellipsis"]').ariaSnapshot(), /More pages/)
+      await current.setViewportSize({ width: 1280, height: 720 })
+    }
+  })
+
   it("pass axe's WCAG 2.2 A and AA rules in both color schemes, with panels open", async (t) => {
     let { page } = await open(t)
     await example(page, 'Basic').getByRole('button', { name: 'Can I change my subscription plan?' }).click()
@@ -433,9 +479,11 @@ describe('Accordion, Collapsible, Tabs and Pagination examples', () => {
     let rtl = page.locator('[aria-labelledby="direction"]')
 
     let next = rtl.getByRole('link', { name: 'Go to next page' })
-    let [arrow, text] = await Promise.all([next.locator('svg').boundingBox(), next.getByText('Next').boundingBox()])
-    assert.ok(arrow && text && arrow.x < text.x, 'the onward arrow sits on the left')
-    assert.equal(await next.locator('svg').evaluate((e) => getComputedStyle(e).transform), 'matrix(-1, 0, 0, 1, 0, 0)')
+    let arrow = await next.evaluate((link) => {
+      let style = getComputedStyle(link, '::after')
+      return { left: style.left, rotate: style.rotate }
+    })
+    assert.deepEqual(arrow, { left: '6px', rotate: '90deg' }, 'the onward arrow sits on the left and points left')
 
     let trigger = rtl.getByRole('button', { name: 'Is my data secure?' })
     let [chevron, label] = await Promise.all([trigger.locator('svg').boundingBox(), trigger.boundingBox()])
