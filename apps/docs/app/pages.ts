@@ -17,6 +17,7 @@ import { page as installation } from './content/installation.tsx'
 import { page as introduction } from './content/introduction.tsx'
 import { page as licenses } from './content/licenses.tsx'
 import { page as mcp } from './content/mcp.tsx'
+import { page as mixins } from './content/mixins.tsx'
 import { page as registryExamples } from './content/registry-examples.tsx'
 import { page as registryFaq } from './content/registry-faq.tsx'
 import { page as registry } from './content/registry.tsx'
@@ -53,6 +54,7 @@ export const pages: DocsPage[] = [
   ...blockCategoryPages,
   charts,
   ...chartCategoryPages,
+  mixins,
   scrollFade,
   shimmer,
   registry,
@@ -102,7 +104,7 @@ export const navigationGroups: PageGroup[] = [
     ],
     pages: [rtl, remixComponents, forms, browserSupport, accessibility],
   },
-  { title: 'Utilities', pages: [scrollFade, shimmer] },
+  { title: 'Utilities', pages: [mixins, scrollFade, shimmer] },
   { title: 'Registry', pages: [registryExamples, registryFaq] },
   { title: 'Project', pages: [contributing, licenses] },
 ]
