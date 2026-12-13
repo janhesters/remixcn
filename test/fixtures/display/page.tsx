@@ -400,7 +400,7 @@ export function DisplayExamples(handle: Handle<{ stylesheets: string[]; script: 
             <Example id="badge-spinner" title="With a spinner">
               <BadgeWithSpinner />
             </Example>
-            <Example id="badge-links" title="As links" description="Native links with badgeVariants().">
+            <Example id="badge-links" title="As links" description="Native links with badge().">
               <BadgeAsLink />
             </Example>
             <Example id="badge-long" title="Long text">

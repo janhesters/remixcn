@@ -13,7 +13,7 @@ import { portrait } from '../../../../registry/examples/avatar-example.tsx'
 import { visuallyHidden } from '../../../../registry/lib/styles.ts'
 import { Alert, AlertDescription } from '../../../../registry/ui/alert.tsx'
 import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from '../../../../registry/ui/avatar.tsx'
-import { Badge } from '../../../../registry/ui/badge.tsx'
+import { badge } from '../../../../registry/ui/badge.tsx'
 import { button } from '../../../../registry/ui/button.tsx'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '../../../../registry/ui/card.tsx'
 import {
@@ -46,7 +46,7 @@ import {
   ItemSeparator,
   ItemTitle,
 } from '../../../../registry/ui/item.tsx'
-import { Kbd } from '../../../../registry/ui/kbd.tsx'
+import { kbd } from '../../../../registry/ui/kbd.tsx'
 import {
   Select,
   SelectContent,
@@ -636,9 +636,7 @@ const agentFeatures: { id: string; content: RemixNode }[] = [
     content: (
       <>
         <strong>Root-cause analysis</strong> for production issues with deployment context.{' '}
-        <Badge variant="secondary" mix={styles.credit}>
-          Requires Observability Plus
-        </Badge>
+        <span mix={[badge({ variant: 'secondary' }), styles.credit]}>Requires Observability Plus</span>
       </>
     ),
   },
@@ -727,9 +725,7 @@ export const ObservabilityCard = clientEntry(import.meta.url, function Observabi
         <button mix={[button(), say.on('A query opens in an app. This preview queries nothing.')]}>
           Create Query <PlusIcon data-icon="inline-end" />
         </button>
-        <Badge variant="secondary" mix={styles.pushEnd}>
-          Warning
-        </Badge>
+        <span mix={[badge({ variant: 'secondary' }), styles.pushEnd]}>Warning</span>
       </CardFooter>
       <CardContent>
         <Status message={say.message()} />
@@ -841,7 +837,7 @@ export const Contributors = clientEntry(import.meta.url, function Contributors(h
     <Card mix={css({ maxWidth: '24rem' })}>
       <CardHeader>
         <CardTitle>
-          Contributors <Badge variant="secondary">312</Badge>
+          Contributors <span mix={badge({ variant: 'secondary' })}>312</span>
         </CardTitle>
       </CardHeader>
       <CardContent>
@@ -1038,7 +1034,9 @@ export function Shortcuts() {
                 <ItemActions>
                   <span mix={styles.keys}>
                     {keys.map((key) => (
-                      <Kbd key={key}>{key}</Kbd>
+                      <kbd key={key} mix={kbd()}>
+                        {key}
+                      </kbd>
                     ))}
                   </span>
                 </ItemActions>
@@ -1113,7 +1111,7 @@ export const NotFound = clientEntry(import.meta.url, function NotFound(handle: H
                   <SearchIcon />
                 </InputGroupAddon>
                 <InputGroupAddon align="inline-end">
-                  <Kbd>/</Kbd>
+                  <kbd mix={kbd()}>/</kbd>
                 </InputGroupAddon>
               </InputGroup>
             </form>

@@ -8,7 +8,7 @@ import type { Handle } from 'remix/component'
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import { Kbd } from '#remixcn/ui/kbd.tsx'
+import { kbd } from '#remixcn/ui/kbd.tsx'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger, tooltipTrigger } from '#remixcn/ui/tooltip.tsx'
 
 // Each example is a client entry, so its tooltips run in the browser. Without
@@ -98,7 +98,7 @@ export const TooltipWithKeyboard = clientEntry(import.meta.url, function Tooltip
         <SaveIcon />
       </TooltipTrigger>
       <TooltipContent>
-        Save Changes <Kbd>S</Kbd>
+        Save Changes <kbd mix={kbd()}>S</kbd>
       </TooltipContent>
     </Tooltip>
   )

@@ -6,7 +6,7 @@ import { clientEntry, css } from 'remix/component'
 import type { Handle, Props } from 'remix/component'
 
 import { InfoIcon } from '#remixcn/lib/icons.tsx'
-import { Badge } from '#remixcn/ui/badge.tsx'
+import { badge } from '#remixcn/ui/badge.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { ButtonGroup } from '#remixcn/ui/button-group.tsx'
 import { Field, FieldDescription, FieldGroup, FieldLabel } from '#remixcn/ui/field.tsx'
@@ -224,10 +224,7 @@ export function InputBadge() {
   return () => (
     <Field>
       <FieldLabel for="input-badge">
-        Webhook URL{' '}
-        <Badge variant="secondary" mix={badgeEndStyles}>
-          Beta
-        </Badge>
+        Webhook URL <span mix={[badge({ variant: 'secondary' }), badgeEndStyles]}>Beta</span>
       </FieldLabel>
       <input id="input-badge" name="webhook" type="url" placeholder="https://api.example.com/webhook" mix={input()} />
     </Field>

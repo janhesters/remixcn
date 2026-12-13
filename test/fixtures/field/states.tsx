@@ -4,7 +4,7 @@
 // examples until #247 matched those to shadcn's; the tests keep them here.
 import { css } from 'remix/component'
 
-import { Badge } from '#remixcn/ui/badge.tsx'
+import { badge } from '#remixcn/ui/badge.tsx'
 import { Checkbox } from '#remixcn/ui/checkbox.tsx'
 import {
   Field,
@@ -65,9 +65,7 @@ export function FieldInputs() {
       <Field>
         <FieldLabel for="field-demo-badge">
           Reference
-          <Badge variant="secondary" mix={endStyles}>
-            Recommended
-          </Badge>
+          <span mix={[badge({ variant: 'secondary' }), endStyles]}>Recommended</span>
         </FieldLabel>
         <input id="field-demo-badge" name="reference" placeholder="PO-1234" mix={input()} />
       </Field>

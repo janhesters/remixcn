@@ -27,7 +27,7 @@ import {
   InputGroupText,
   InputGroupTextarea,
 } from '#remixcn/ui/input-group.tsx'
-import { Kbd, KbdGroup } from '#remixcn/ui/kbd.tsx'
+import { kbd } from '#remixcn/ui/kbd.tsx'
 import { Popover, PopoverContent, popoverTrigger } from '#remixcn/ui/popover.tsx'
 import { Spinner } from '#remixcn/ui/spinner.tsx'
 import { textarea } from '#remixcn/ui/textarea.tsx'
@@ -554,7 +554,7 @@ export const InputGroupKbd = clientEntry(import.meta.url, function InputGroupKbd
         <SearchIcon />
       </InputGroupAddon>
       <InputGroupAddon align="inline-end">
-        <Kbd>⌘K</Kbd>
+        <kbd mix={kbd()}>⌘K</kbd>
       </InputGroupAddon>
     </InputGroup>
   )
@@ -989,23 +989,23 @@ export const InputGroupWithKbd = clientEntry(import.meta.url, function InputGrou
         <InputGroup>
           <InputGroupInput id="input-group-demo-kbd" placeholder="Jump to…" />
           <InputGroupAddon>
-            <Kbd>⌘K</Kbd>
+            <kbd mix={kbd()}>⌘K</kbd>
           </InputGroupAddon>
         </InputGroup>
         <InputGroup>
           <InputGroupInput aria-label="Ask the assistant" placeholder="Ask about an invoice…" />
           <InputGroupAddon align="inline-end">Ask</InputGroupAddon>
           <InputGroupAddon align="inline-end">
-            <Kbd>Tab</Kbd>
+            <kbd mix={kbd()}>Tab</kbd>
           </InputGroupAddon>
         </InputGroup>
         <InputGroup>
           <InputGroupInput aria-label="Copy a reference" placeholder="Reference" />
           <InputGroupAddon align="inline-end">
-            <KbdGroup>
-              <Kbd>Ctrl</Kbd>
-              <Kbd>C</Kbd>
-            </KbdGroup>
+            <kbd mix={kbd.group()}>
+              <kbd mix={kbd()}>Ctrl</kbd>
+              <kbd mix={kbd()}>C</kbd>
+            </kbd>
           </InputGroupAddon>
         </InputGroup>
       </Field>

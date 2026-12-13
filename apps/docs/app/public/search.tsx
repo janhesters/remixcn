@@ -20,7 +20,7 @@ import {
   CommandItem,
   CommandList,
 } from '../../../../registry/ui/command.tsx'
-import { Kbd, KbdGroup } from '../../../../registry/ui/kbd.tsx'
+import { kbd } from '../../../../registry/ui/kbd.tsx'
 
 import {
   articleValue,
@@ -297,10 +297,10 @@ export function DocsSearch(handle: Handle<DocsSearchProps>) {
         >
           <SearchIcon data-icon="inline-start" />
           <span mix={labelStyles}>Search the docs…</span>
-          <KbdGroup aria-hidden="true">
-            <Kbd>{apple ? '⌘' : 'Ctrl'}</Kbd>
-            <Kbd>K</Kbd>
-          </KbdGroup>
+          <kbd aria-hidden="true" mix={kbd.group()}>
+            <kbd mix={kbd()}>{apple ? '⌘' : 'Ctrl'}</kbd>
+            <kbd mix={kbd()}>K</kbd>
+          </kbd>
         </button>
         <CommandDialog
           open={open}
@@ -373,7 +373,10 @@ export function DocsSearch(handle: Handle<DocsSearchProps>) {
           </Command>
           <div data-docs-search-footer="" mix={footerStyles}>
             <span>
-              <Kbd aria-hidden="true">↵</Kbd> Go to page
+              <kbd aria-hidden="true" mix={kbd()}>
+                ↵
+              </kbd>{' '}
+              Go to page
             </span>
             {install ? (
               <span data-docs-search-install="">

@@ -11,7 +11,7 @@ import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
 import { ButtonGroup } from '#remixcn/ui/button-group.tsx'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '#remixcn/ui/input-group.tsx'
-import { Kbd, KbdGroup } from '#remixcn/ui/kbd.tsx'
+import { kbd } from '#remixcn/ui/kbd.tsx'
 import { Tooltip, TooltipContent, TooltipTrigger } from '#remixcn/ui/tooltip.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -61,10 +61,10 @@ const hiddenStyles = css(visuallyHidden)
  */
 export function Key(handle: Handle<{ symbol: string; name: string }>) {
   return () => (
-    <Kbd title={handle.props.name}>
+    <kbd title={handle.props.name} mix={kbd()}>
       <span aria-hidden="true">{handle.props.symbol}</span>
       <span mix={hiddenStyles}>{handle.props.name}</span>
-    </Kbd>
+    </kbd>
   )
 }
 
@@ -88,17 +88,17 @@ export function ArrowDownIcon(handle: Handle<IconProps>) {
 export function KbdDemo() {
   return () => (
     <div mix={columnStyles}>
-      <KbdGroup>
+      <kbd mix={kbd.group()}>
         <Key symbol="⌘" name="Command" />
         <Key symbol="⇧" name="Shift" />
         <Key symbol="⌥" name="Option" />
         <Key symbol="⌃" name="Control" />
-      </KbdGroup>
-      <KbdGroup>
-        <Kbd>Ctrl</Kbd>
+      </kbd>
+      <kbd mix={kbd.group()}>
+        <kbd mix={kbd()}>Ctrl</kbd>
         <span>+</span>
-        <Kbd>B</Kbd>
-      </KbdGroup>
+        <kbd mix={kbd()}>B</kbd>
+      </kbd>
     </div>
   )
 }
@@ -109,10 +109,10 @@ export function KbdCombinations() {
     <div mix={columnStyles}>
       <p mix={textStyles}>
         Use{' '}
-        <KbdGroup>
-          <Kbd>Ctrl + B</Kbd>
-          <Kbd>Ctrl + K</Kbd>
-        </KbdGroup>{' '}
+        <kbd mix={kbd.group()}>
+          <kbd mix={kbd()}>Ctrl + B</kbd>
+          <kbd mix={kbd()}>Ctrl + K</kbd>
+        </kbd>{' '}
         to open the command palette
       </p>
     </div>
@@ -124,10 +124,10 @@ export function KbdButton() {
   return () => (
     <button mix={button({ variant: 'outline' })}>
       Accept{' '}
-      <Kbd data-icon="inline-end" title="Enter" mix={returnKeyStyles}>
+      <kbd data-icon="inline-end" title="Enter" mix={[kbd(), returnKeyStyles]}>
         <span aria-hidden="true">⏎</span>
         <span mix={hiddenStyles}>Enter</span>
-      </Kbd>
+      </kbd>
     </button>
   )
 }
@@ -143,17 +143,17 @@ export const KbdTooltip = clientEntry(import.meta.url, function KbdTooltip() {
         <Tooltip>
           <TooltipTrigger mix={button({ variant: 'outline' })}>Save</TooltipTrigger>
           <TooltipContent>
-            Save Changes <Kbd>S</Kbd>
+            Save Changes <kbd mix={kbd()}>S</kbd>
           </TooltipContent>
         </Tooltip>
         <Tooltip>
           <TooltipTrigger mix={button({ variant: 'outline' })}>Print</TooltipTrigger>
           <TooltipContent>
             Print Document{' '}
-            <KbdGroup>
-              <Kbd>Ctrl</Kbd>
-              <Kbd>P</Kbd>
-            </KbdGroup>
+            <kbd mix={kbd.group()}>
+              <kbd mix={kbd()}>Ctrl</kbd>
+              <kbd mix={kbd()}>P</kbd>
+            </kbd>
           </TooltipContent>
         </Tooltip>
       </ButtonGroup>
@@ -172,7 +172,7 @@ export function KbdInputGroup() {
         </InputGroupAddon>
         <InputGroupAddon align="inline-end">
           <Key symbol="⌘" name="Command" />
-          <Kbd>K</Kbd>
+          <kbd mix={kbd()}>K</kbd>
         </InputGroupAddon>
       </InputGroup>
     </div>
@@ -183,17 +183,17 @@ export function KbdInputGroup() {
 export function KbdRtl() {
   return () => (
     <div dir="rtl" lang="ar" mix={columnStyles}>
-      <KbdGroup>
+      <kbd mix={kbd.group()}>
         <Key symbol="⌘" name="Command" />
         <Key symbol="⇧" name="Shift" />
         <Key symbol="⌥" name="Option" />
         <Key symbol="⌃" name="Control" />
-      </KbdGroup>
-      <KbdGroup>
-        <Kbd>Ctrl</Kbd>
+      </kbd>
+      <kbd mix={kbd.group()}>
+        <kbd mix={kbd()}>Ctrl</kbd>
         <span>+</span>
-        <Kbd>B</Kbd>
-      </KbdGroup>
+        <kbd mix={kbd()}>B</kbd>
+      </kbd>
     </div>
   )
 }
@@ -202,13 +202,13 @@ export function KbdRtl() {
 export function KbdBasic() {
   return () => (
     <div mix={rowStyles}>
-      <Kbd>Esc</Kbd>
-      <Kbd>Tab</Kbd>
-      <Kbd>Enter</Kbd>
+      <kbd mix={kbd()}>Esc</kbd>
+      <kbd mix={kbd()}>Tab</kbd>
+      <kbd mix={kbd()}>Enter</kbd>
       <Key symbol="⌘" name="Command" />
       <Key symbol="⇧" name="Shift" />
       <Key symbol="⌥" name="Option" />
-      <Kbd>Ctrl</Kbd>
+      <kbd mix={kbd()}>Ctrl</kbd>
     </div>
   )
 }
@@ -217,20 +217,20 @@ export function KbdBasic() {
 export function KbdWithIcons() {
   return () => (
     <div mix={rowStyles}>
-      <KbdGroup>
-        <Kbd>
+      <kbd mix={kbd.group()}>
+        <kbd mix={kbd()}>
           <ArrowUpIcon />
           <span mix={hiddenStyles}>Up arrow</span>
-        </Kbd>
-        <Kbd>
+        </kbd>
+        <kbd mix={kbd()}>
           <ArrowDownIcon />
           <span mix={hiddenStyles}>Down arrow</span>
-        </Kbd>
-      </KbdGroup>
-      <Kbd>
+        </kbd>
+      </kbd>
+      <kbd mix={kbd()}>
         <ArrowUpIcon />
         Shift
-      </Kbd>
+      </kbd>
     </div>
   )
 }
@@ -241,7 +241,7 @@ export function KbdInControls(handle: Handle) {
     <div mix={rowStyles}>
       <button mix={button({ variant: 'outline', size: 'sm' })}>
         Save draft
-        <Kbd>S</Kbd>
+        <kbd mix={kbd()}>S</kbd>
       </button>
       <label mix={searchStyles}>
         <input
@@ -251,10 +251,10 @@ export function KbdInControls(handle: Handle) {
           placeholder="Search invoices"
           id={`${handle.id}-search`}
         />
-        <KbdGroup aria-hidden="true">
-          <Kbd>⌘</Kbd>
-          <Kbd>K</Kbd>
-        </KbdGroup>
+        <kbd aria-hidden="true" mix={kbd.group()}>
+          <kbd mix={kbd()}>⌘</kbd>
+          <kbd mix={kbd()}>K</kbd>
+        </kbd>
       </label>
     </div>
   )
@@ -265,13 +265,13 @@ export function KbdWithSamp() {
   return () => (
     <p mix={textStyles}>
       Choose{' '}
-      <Kbd>
+      <kbd mix={kbd()}>
         <samp>File</samp>
-      </Kbd>{' '}
+      </kbd>{' '}
       then{' '}
-      <Kbd>
+      <kbd mix={kbd()}>
         <samp>Export as CSV</samp>
-      </Kbd>
+      </kbd>
       .
     </p>
   )

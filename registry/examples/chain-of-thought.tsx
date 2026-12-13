@@ -8,8 +8,8 @@ import type { Handle, Props, RemixNode } from 'remix/component'
 import { ChevronRightIcon, CircleAlertIcon, CircleCheckIcon, Icon, SearchIcon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { mirrorInRtl } from '#remixcn/lib/styles.ts'
-import { Badge } from '#remixcn/ui/badge.tsx'
-import type { BadgeProps } from '#remixcn/ui/badge.tsx'
+import { badge } from '#remixcn/ui/badge.tsx'
+import type { BadgeOptions } from '#remixcn/ui/badge.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { codeBlock, CodeBlockContent } from '#remixcn/ui/code-block.tsx'
 import { collapsibleChangeType } from '#remixcn/ui/collapsible.tsx'
@@ -321,11 +321,11 @@ export function ChainOfThoughtSearchResults(handle: Handle<Props<'div'>>) {
 const resultRule = css({ maxWidth: '100%', overflowWrap: 'anywhere', whiteSpace: 'normal' })
 
 /** One search result, such as a site's hostname, as a secondary Badge. */
-export function ChainOfThoughtSearchResult(handle: Handle<BadgeProps>) {
+export function ChainOfThoughtSearchResult(handle: Handle<Props<'span'> & BadgeOptions>) {
   return () => {
     let { variant = 'secondary', mix, ...props } = handle.props
 
-    return <Badge data-slot="chain-of-thought-search-result" variant={variant} {...props} mix={[resultRule, mix]} />
+    return <span data-slot="chain-of-thought-search-result" {...props} mix={[badge({ variant }), resultRule, mix]} />
   }
 }
 

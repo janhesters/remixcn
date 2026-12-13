@@ -2,8 +2,8 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { css } from 'remix/component'
-import type { Handle, Props } from 'remix/component'
+import { attrs, css } from 'remix/component'
+import type { MixInput } from 'remix/component'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 
@@ -37,15 +37,6 @@ const kbdRule = css({
   '@media (forced-colors: active)': { border: '1px solid' },
 })
 
-/** Shows a key the user presses, as a native kbd element. */
-export function Kbd(handle: Handle<Props<'kbd'>>) {
-  return () => {
-    let { mix, ...props } = handle.props
-
-    return <kbd data-slot="kbd" {...props} mix={[kbdRule, mix]} />
-  }
-}
-
 // A kbd takes the browser's monospace font at a smaller size. As Tailwind's reset
 // does for shadcn, the group takes the theme's mono font at the text's size, so a
 // separator such as + between its keys keeps the size of the sentence.
@@ -58,13 +49,25 @@ const kbdGroupRule = css({
 })
 
 /**
- * Groups the keys of a combination, such as Ctrl + B, in an outer kbd: HTML
- * marks up a key combination as kbd elements inside a kbd.
+ * Gives the outer `<kbd>` of a key combination, such as Ctrl + B, the group's
+ * layout and data-slot="kbd-group": HTML marks up a combination as kbd
+ * elements inside a kbd.
  */
-export function KbdGroup(handle: Handle<Props<'kbd'>>) {
-  return () => {
-    let { mix, ...props } = handle.props
-
-    return <kbd data-slot="kbd-group" {...props} mix={[kbdGroupRule, mix]} />
-  }
+function group(): MixInput<HTMLElement> {
+  return [kbdGroupRule, attrs({ 'data-slot': 'kbd-group' })]
 }
+
+/**
+ * Gives the native `<kbd>` you render shadcn's key look and data-slot="kbd",
+ * such as `<kbd mix={kbd()}>Esc</kbd>`. Group the keys of a combination in an
+ * outer kbd with `kbd.group()`:
+ * `<kbd mix={kbd.group()}><kbd mix={kbd()}>Ctrl</kbd><span>+</span><kbd mix={kbd()}>B</kbd></kbd>`.
+ *
+ * It returns the look's rule first, so a `css()` made for your element and
+ * mixed in after it wins.
+ */
+export function kbd(): MixInput<HTMLElement> {
+  return [kbdRule, attrs({ 'data-slot': 'kbd' })]
+}
+
+kbd.group = group

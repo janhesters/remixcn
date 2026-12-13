@@ -6,7 +6,7 @@
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { Badge } from '../../../../registry/ui/badge.tsx'
+import { badge } from '../../../../registry/ui/badge.tsx'
 import { button } from '../../../../registry/ui/button.tsx'
 import {
   Card,
@@ -240,7 +240,7 @@ export const PieChartCard = clientEntry(import.meta.url, function PieChartCard(h
           <CardTitle id={title}>Browser Share</CardTitle>
           <CardDescription>January - June 2026</CardDescription>
           <CardAction>
-            <Badge variant="outline">{topLabel}</Badge>
+            <span mix={badge({ variant: 'outline' })}>{topLabel}</span>
           </CardAction>
         </CardHeader>
         <CardContent mix={styles.pieContent}>
@@ -331,7 +331,7 @@ export const SleepReport = clientEntry(import.meta.url, function SleepReport(han
           <Status message={details.message()} />
         </CardContent>
         <CardFooter>
-          <Badge variant="outline">Good</Badge>
+          <span mix={badge({ variant: 'outline' })}>Good</span>
           <button
             mix={[
               button({ variant: 'outline', size: 'sm' }),
@@ -418,7 +418,7 @@ export const AnalyticsCard = clientEntry(import.meta.url, function AnalyticsCard
         <CardHeader>
           <CardTitle id={title}>Analytics</CardTitle>
           <CardDescription>
-            418.2K Visitors <Badge>+10%</Badge>
+            418.2K Visitors <span mix={badge()}>+10%</span>
           </CardDescription>
           <CardAction>
             <button
@@ -471,10 +471,10 @@ export const Visitors = clientEntry(import.meta.url, function Visitors(handle: H
           <CardTitle id={title}>Visitors</CardTitle>
           <CardDescription>Last 6 months</CardDescription>
           <CardAction>
-            <Badge variant={trend >= 0 ? 'secondary' : 'destructive'}>
+            <span mix={badge({ variant: trend >= 0 ? 'secondary' : 'destructive' })}>
               {trend > 0 ? '+' : ''}
               {trend}% vs last month
-            </Badge>
+            </span>
           </CardAction>
         </CardHeader>
         <CardContent mix={styles.flush}>

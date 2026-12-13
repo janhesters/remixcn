@@ -7,7 +7,7 @@ import type { Handle } from 'remix/component'
 
 import { mirrorInRtl, transition, visuallyHidden } from '#remixcn/lib/styles.ts'
 import { watchMobile } from '#remixcn/lib/use-mobile.ts'
-import { Badge } from '#remixcn/ui/badge.tsx'
+import { badge } from '#remixcn/ui/badge.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import {
   DropdownMenu,
@@ -625,9 +625,7 @@ export function DataTable(handle: Handle<{ data: Section[] }>) {
       sortable: false,
       cell: (row) => (
         <div mix={styles.type}>
-          <Badge variant="outline" mix={styles.badge}>
-            {row.type}
-          </Badge>
+          <span mix={[badge({ variant: 'outline' }), styles.badge]}>{row.type}</span>
         </div>
       ),
     },
@@ -637,10 +635,10 @@ export function DataTable(handle: Handle<{ data: Section[] }>) {
       value: (row) => row.status,
       sortable: false,
       cell: (row) => (
-        <Badge variant="outline" mix={[styles.badge, row.status === 'Done' ? styles.done : undefined]}>
+        <span mix={[badge({ variant: 'outline' }), styles.badge, row.status === 'Done' ? styles.done : undefined]}>
           {row.status === 'Done' ? <CircleCheckFilledIcon /> : <LoaderIcon />}
           {row.status}
-        </Badge>
+        </span>
       ),
     },
     numberCell('target', 'Target'),
@@ -768,11 +766,7 @@ export function DataTable(handle: Handle<{ data: Section[] }>) {
             {views.map((entry) => (
               <TabsTrigger key={entry.value} value={entry.value}>
                 {entry.label}
-                {entry.count ? (
-                  <Badge variant="secondary" mix={styles.count}>
-                    {entry.count}
-                  </Badge>
-                ) : null}
+                {entry.count ? <span mix={[badge({ variant: 'secondary' }), styles.count]}>{entry.count}</span> : null}
               </TabsTrigger>
             ))}
           </TabsList>

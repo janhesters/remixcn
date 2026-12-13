@@ -7,7 +7,7 @@ import type { Handle } from 'remix/component'
 
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
-import { Badge } from '#remixcn/ui/badge.tsx'
+import { badge } from '#remixcn/ui/badge.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
 import { input } from '#remixcn/ui/input.tsx'
@@ -339,7 +339,7 @@ export function CardImage() {
       <img src={cover} alt="Event cover" width="160" height="90" mix={coverStyles} />
       <CardHeader>
         <CardAction>
-          <Badge variant="secondary">Featured</Badge>
+          <span mix={badge({ variant: 'secondary' })}>Featured</span>
         </CardAction>
         <CardTitle>Design systems meetup</CardTitle>
         <CardDescription>A practical talk on component APIs, accessibility, and shipping faster.</CardDescription>
