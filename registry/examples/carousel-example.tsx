@@ -14,7 +14,7 @@ import { ChevronLeftIcon, ChevronRightIcon } from '#remixcn/lib/icons.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { carousel, onCarouselSelect } from '#remixcn/ui/carousel.tsx'
 import type { CarouselMessages } from '#remixcn/ui/carousel.tsx'
-import { Card, CardContent } from '#remixcn/ui/card.tsx'
+import { card } from '#remixcn/ui/card.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const text = (size: 'sm' | '2xl' | '3xl' | '4xl') => ({
@@ -138,19 +138,19 @@ const styles = {
 
 type NumberSize = keyof typeof styles.number
 
-// shadcn's Card with a number in its CardContent, in a p-1 slot unless the API demo's m-px replaces it.
+// shadcn's Card with a number in its content, in a p-1 slot unless the API demo's m-px replaces it.
 function NumberCard(handle: Handle<{ label: string; size?: NumberSize; square?: boolean; inset?: boolean }>) {
   return () => {
     let { label, size = '4xl', square = true, inset = true } = handle.props
-    let card = (
-      <Card mix={[inset ? null : styles.hairline, square ? null : styles.fill]}>
-        <CardContent mix={[styles.content, square ? styles.square : styles.fillContent]}>
+    let number = (
+      <div mix={[card(), inset ? null : styles.hairline, square ? null : styles.fill]}>
+        <div mix={[card.content(), styles.content, square ? styles.square : styles.fillContent]}>
           <span mix={styles.number[size]}>{label}</span>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     )
 
-    return inset ? <div mix={[styles.slide, square ? null : styles.fill]}>{card}</div> : card
+    return inset ? <div mix={[styles.slide, square ? null : styles.fill]}>{number}</div> : number
   }
 }
 

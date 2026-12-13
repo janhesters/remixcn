@@ -1,0 +1,8 @@
+{
+  "name": "card-mixin",
+  "type": "registry:lib",
+  "title": "Card mixin",
+  "description": "The looks behind card() and its roles: the card's surface and spacing, its header, title, description, action, content and footer.",
+  "registryDependencies": ["@remixcn/licenses"],
+  "files": [{ "path": "registry/lib/card-mixin.ts", "type": "registry:lib", "target": "@lib/card-mixin.ts" }]
+}

@@ -11,15 +11,7 @@ import { Icon } from '../../../../registry/lib/icons.tsx'
 import type { IconProps } from '../../../../registry/lib/icons.tsx'
 import { badge } from '../../../../registry/ui/badge.tsx'
 import { button } from '../../../../registry/ui/button.tsx'
-import {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '../../../../registry/ui/card.tsx'
+import { card } from '../../../../registry/ui/card.tsx'
 import { field, FieldError } from '../../../../registry/ui/field.tsx'
 import { input } from '../../../../registry/ui/input.tsx'
 import { item } from '../../../../registry/ui/item.tsx'
@@ -197,12 +189,12 @@ function dismissible(handle: Handle, title: string) {
   }
 
   return {
-    Card: (card: RemixNode) => (
+    Card: (content: RemixNode) => (
       <>
-        <div hidden={dismissed ? true : undefined}>{card}</div>
+        <div hidden={dismissed ? true : undefined}>{content}</div>
         {dismissed ? (
-          <Card>
-            <CardContent mix={styles.spread}>
+          <div mix={card()}>
+            <div mix={[card.content(), styles.spread]}>
               <span role="status" mix={styles.muted}>
                 {title} dismissed.
               </span>
@@ -215,8 +207,8 @@ function dismissible(handle: Handle, title: string) {
               >
                 Undo
               </button>
-            </CardContent>
-          </Card>
+            </div>
+          </div>
         ) : null}
       </>
     ),
@@ -351,14 +343,14 @@ export function SavingsTargets() {
   ]
 
   return () => (
-    <Card>
-      <CardHeader>
-        <CardTitle level={3}>Savings Targets</CardTitle>
-        <CardDescription>
+    <div mix={card()}>
+      <div mix={card.header()}>
+        <h3 mix={card.title()}>Savings Targets</h3>
+        <div mix={card.description()}>
           Active milestones for this year across your portfolio. Monitor how close you are to each savings goal.
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
+        </div>
+      </div>
+      <div mix={card.content()}>
         <div role="list" mix={[item.group(), styles.gap3]}>
           {targets.map((target) => (
             <div key={target.name} role="listitem" mix={[item({ variant: 'muted' }), styles.stacked]}>
@@ -376,11 +368,11 @@ export function SavingsTargets() {
             </div>
           ))}
         </div>
-      </CardContent>
-      <CardFooter>
-        <CardDescription mix={styles.centered}>You have not met your targets for this year.</CardDescription>
-      </CardFooter>
-    </Card>
+      </div>
+      <div mix={card.footer()}>
+        <div mix={[card.description(), styles.centered]}>You have not met your targets for this year.</div>
+      </div>
+    </div>
   )
 }
 
@@ -411,12 +403,12 @@ export const ContributionHistory = clientEntry(import.meta.url, function Contrib
   let report = false
 
   return () => (
-    <Card>
-      <CardHeader>
-        <CardTitle level={3}>Contribution History</CardTitle>
-        <CardDescription>Last 6 months of activity</CardDescription>
-      </CardHeader>
-      <CardContent>
+    <div mix={card()}>
+      <div mix={card.header()}>
+        <h3 mix={card.title()}>Contribution History</h3>
+        <div mix={card.description()}>Last 6 months of activity</div>
+      </div>
+      <div mix={card.content()}>
         <div role="img" aria-label="Last 6 months of contribution activity" mix={styles.bars}>
           {contributions.map((item, index) => (
             <div key={item.month} mix={styles.bar}>
@@ -430,9 +422,9 @@ export const ContributionHistory = clientEntry(import.meta.url, function Contrib
             </div>
           ))}
         </div>
-      </CardContent>
+      </div>
       {report ? (
-        <CardContent>
+        <div mix={card.content()}>
           <ul id="showcase-contribution-report" aria-label="Contributions by month" mix={styles.report}>
             {contributions.map((item) => (
               <li key={item.month}>
@@ -445,9 +437,9 @@ export const ContributionHistory = clientEntry(import.meta.url, function Contrib
               <span>{dollars(total)}</span>
             </li>
           </ul>
-        </CardContent>
+        </div>
       ) : null}
-      <CardContent>
+      <div mix={card.content()}>
         <div mix={styles.pair}>
           <div mix={[item({ variant: 'muted' }), styles.stacked]}>
             <div mix={[item.content(), styles.gap1]}>
@@ -464,8 +456,8 @@ export const ContributionHistory = clientEntry(import.meta.url, function Contrib
             </div>
           </div>
         </div>
-      </CardContent>
-      <CardFooter>
+      </div>
+      <div mix={card.footer()}>
         <button
           aria-expanded={report ? 'true' : 'false'}
           aria-controls={report ? 'showcase-contribution-report' : undefined}
@@ -480,8 +472,8 @@ export const ContributionHistory = clientEntry(import.meta.url, function Contrib
         >
           {report ? 'Hide Full Report' : 'View Full Report'}
         </button>
-      </CardFooter>
-    </Card>
+      </div>
+    </div>
   )
 })
 
@@ -493,18 +485,16 @@ export function ClaimableBalance() {
   let total = royalties - fee
 
   return () => (
-    <Card>
-      <CardHeader>
-        <CardDescription>Claimable Balance</CardDescription>
-        <CardTitle level={3} mix={styles.balance}>
-          ${usd(total)}
-        </CardTitle>
+    <div mix={card()}>
+      <div mix={card.header()}>
+        <div mix={card.description()}>Claimable Balance</div>
+        <h3 mix={[card.title(), styles.balance]}>${usd(total)}</h3>
         <span mix={badge({ variant: 'outline' })}>
           <span aria-hidden="true" mix={styles.pending} />
           Pending Setup
         </span>
-      </CardHeader>
-      <CardContent mix={styles.bottom}>
+      </div>
+      <div mix={[card.content(), styles.bottom]}>
         <div mix={[item({ variant: 'muted' }), styles.stacked]}>
           <div mix={[item.content(), styles.gap3]}>
             <div mix={styles.spread}>
@@ -522,14 +512,14 @@ export function ClaimableBalance() {
             </div>
           </div>
         </div>
-      </CardContent>
-      <CardFooter>
-        <CardDescription>
+      </div>
+      <div mix={card.footer()}>
+        <div mix={card.description()}>
           Once your bank is connected, balances over $10.00 are automatically eligible for monthly distribution on the
           15th of each month.
-        </CardDescription>
-      </CardFooter>
-    </Card>
+        </div>
+      </div>
+    </div>
   )
 }
 
@@ -545,13 +535,13 @@ export const DividendIncome = clientEntry(import.meta.url, function DividendInco
 
   return () =>
     dismiss.Card(
-      <Card>
-        <CardHeader>
-          <CardTitle level={3}>Q2 Dividend Income</CardTitle>
-          <CardDescription>Quarterly dividend payouts across your portfolio holdings.</CardDescription>
-          <CardAction>{dismiss.Button()}</CardAction>
-        </CardHeader>
-        <CardContent>
+      <div mix={card()}>
+        <div mix={card.header()}>
+          <h3 mix={card.title()}>Q2 Dividend Income</h3>
+          <div mix={card.description()}>Quarterly dividend payouts across your portfolio holdings.</div>
+          <div mix={card.action()}>{dismiss.Button()}</div>
+        </div>
+        <div mix={card.content()}>
           <div role="list" mix={item.group()}>
             {holdings.map((holding) => {
               let most = Math.max(...holding.data)
@@ -570,8 +560,8 @@ export const DividendIncome = clientEntry(import.meta.url, function DividendInco
               )
             })}
           </div>
-        </CardContent>
-      </Card>,
+        </div>
+      </div>,
     )
 })
 
@@ -611,12 +601,16 @@ export function MilestoneCard(handle: Handle<{ id: string; targetDate: string; l
   return () => {
     let { id, targetDate, level } = handle.props
     return (
-      <Card>
-        <CardHeader>
-          <CardTitle level={level}>Set a new milestone</CardTitle>
-          <CardDescription>Define your financial target and we'll help you pace your savings.</CardDescription>
-        </CardHeader>
-        <CardContent>
+      <div mix={card()}>
+        <div mix={card.header()}>
+          {level === 2 ? (
+            <h2 mix={card.title()}>Set a new milestone</h2>
+          ) : (
+            <h3 mix={card.title()}>Set a new milestone</h3>
+          )}
+          <div mix={card.description()}>Define your financial target and we'll help you pace your savings.</div>
+        </div>
+        <div mix={card.content()}>
           <div mix={field.group()}>
             <div mix={field({ invalid: missingName })}>
               <label for={`${id}-goal-name`} mix={field.label()}>
@@ -657,13 +651,13 @@ export function MilestoneCard(handle: Handle<{ id: string; targetDate: string; l
               </div>
             </div>
           </div>
-        </CardContent>
-        <CardFooter mix={styles.footerStack}>
+        </div>
+        <div mix={[card.footer(), styles.footerStack]}>
           <button mix={[button(), styles.full, on('click', create)]}>Create Goal</button>
           <button mix={[button({ variant: 'outline' }), styles.full, on('click', cancel)]}>Cancel</button>
           <Status message={message} />
-        </CardFooter>
-      </Card>
+        </div>
+      </div>
     )
   }
 }
@@ -714,13 +708,13 @@ export const PayoutThreshold = clientEntry(import.meta.url, function PayoutThres
 
   return () =>
     dismiss.Card(
-      <Card>
-        <CardHeader>
-          <CardTitle level={3}>Payout Threshold</CardTitle>
-          <CardDescription>Set the minimum balance required before a payout is triggered.</CardDescription>
-          <CardAction>{dismiss.Button()}</CardAction>
-        </CardHeader>
-        <CardContent>
+      <div mix={card()}>
+        <div mix={card.header()}>
+          <h3 mix={card.title()}>Payout Threshold</h3>
+          <div mix={card.description()}>Set the minimum balance required before a payout is triggered.</div>
+          <div mix={card.action()}>{dismiss.Button()}</div>
+        </div>
+        <div mix={card.content()}>
           <div mix={field.group()}>
             <div mix={field()}>
               <label for="showcase-currency" mix={field.label()}>
@@ -774,12 +768,12 @@ export const PayoutThreshold = clientEntry(import.meta.url, function PayoutThres
               />
             </div>
           </div>
-        </CardContent>
-        <CardFooter mix={styles.footerStack}>
+        </div>
+        <div mix={[card.footer(), styles.footerStack]}>
           <button mix={[button(), styles.full, on('click', save)]}>Save Threshold</button>
           <Status message={message} />
-        </CardFooter>
-      </Card>,
+        </div>
+      </div>,
     )
 })
 
@@ -823,12 +817,12 @@ export const AccountAccess = clientEntry(import.meta.url, function AccountAccess
     invalid[name] ? { 'aria-invalid': 'true' as const, 'aria-describedby': `showcase-${name}-error` } : {}
 
   return () => (
-    <Card>
-      <CardHeader>
-        <CardTitle level={3}>Account Access</CardTitle>
-        <CardDescription>Update your credentials or re-authenticate.</CardDescription>
-      </CardHeader>
-      <CardContent>
+    <div mix={card()}>
+      <div mix={card.header()}>
+        <h3 mix={card.title()}>Account Access</h3>
+        <div mix={card.description()}>Update your credentials or re-authenticate.</div>
+      </div>
+      <div mix={card.content()}>
         <div mix={field.group()}>
           {(
             [
@@ -852,8 +846,8 @@ export const AccountAccess = clientEntry(import.meta.url, function AccountAccess
             </div>
           ))}
         </div>
-      </CardContent>
-      <CardFooter mix={styles.footerStackWide}>
+      </div>
+      <div mix={[card.footer(), styles.footerStackWide]}>
         <button mix={[button(), styles.full, on('click', update)]}>
           <LockIcon data-icon="inline-start" />
           Update Security
@@ -878,15 +872,15 @@ export const AccountAccess = clientEntry(import.meta.url, function AccountAccess
           </span>
         </button>
         <Status message={message} />
-      </CardFooter>
-    </Card>
+      </div>
+    </div>
   )
 })
 
 export function QrConnect() {
   return () => (
-    <Card>
-      <CardContent mix={styles.qrContent}>
+    <div mix={card()}>
+      <div mix={[card.content(), styles.qrContent]}>
         <div mix={styles.qrFrame}>
           <svg
             viewBox="0 0 25 25"
@@ -899,13 +893,13 @@ export function QrConnect() {
             <path d={qrPath} fill="currentColor" />
           </svg>
         </div>
-      </CardContent>
-      <CardHeader mix={styles.centered}>
-        <CardTitle level={3}>Scan to open RemixCN on your phone</CardTitle>
-        <CardDescription mix={styles.balanced}>
+      </div>
+      <div mix={[card.header(), styles.centered]}>
+        <h3 mix={card.title()}>Scan to open RemixCN on your phone</h3>
+        <div mix={[card.description(), styles.balanced]}>
           The code links to remixcn.com, so you can try the components on a small screen.
-        </CardDescription>
-      </CardHeader>
-    </Card>
+        </div>
+      </div>
+    </div>
   )
 }

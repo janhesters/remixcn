@@ -240,7 +240,8 @@
       "docs": "https://ui.shadcn.com/docs/components/base/aspect-ratio",
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/examples/aspect-ratio-example.tsx",
       "dependsOn": [
-        "theme"
+        "theme",
+        "aspect-ratio-mixin"
       ],
       "upstreamImports": [
         "cn"
@@ -438,7 +439,8 @@
       "docs": "https://ui.shadcn.com/docs/components/base/card",
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/examples/card-example.tsx",
       "dependsOn": [
-        "theme"
+        "theme",
+        "card-mixin"
       ],
       "upstreamImports": [
         "cn",
@@ -2264,6 +2266,36 @@
       ],
       "target": "registry/lib/field-wiring.tsx",
       "note": "Ships with Field, as field.Context and the parts field.label(), field.control(), field.description() and field.error() join (#1189). FieldContext shares one field's ids, and fieldLabel(), fieldControl(), fieldDescription() and fieldError() link the label, control, descriptions and errors in the server HTML and the browser, as Base UI's Field parts do; readsAsFieldPart() lets a component, such as FieldError, say which part it renders. Native for, id and aria-describedby need none of it."
+    },
+    {
+      "name": "aspect-ratio-mixin",
+      "title": "Aspect Ratio mixin",
+      "kind": "helper",
+      "batch": 1,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/aspect-ratio.tsx",
+      "dependsOn": [
+        "theme"
+      ],
+      "upstreamImports": [
+        "cn"
+      ],
+      "target": "registry/lib/aspect-ratio-mixin.tsx",
+      "note": "The look behind Aspect Ratio's aspectRatio() mixin: the native aspect-ratio property read from --ratio, which it adds to the element's own style, with data-slot=\"aspect-ratio\". It ships with Aspect Ratio, whose public aspectRatio() delegates to it."
+    },
+    {
+      "name": "card-mixin",
+      "title": "Card mixin",
+      "kind": "helper",
+      "batch": 1,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/card.tsx",
+      "dependsOn": [
+        "theme"
+      ],
+      "upstreamImports": [
+        "cn"
+      ],
+      "target": "registry/lib/card-mixin.ts",
+      "note": "The looks behind Card's card() mixin and its roles: the surface with the spacing its parts read from --card-spacing, the header, title, description, action, content and footer, each with its data-slot. It ships with Card, whose public card() and roles delegate to it."
     },
     {
       "name": "skeleton-mixin",

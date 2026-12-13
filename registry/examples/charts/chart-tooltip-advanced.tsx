@@ -7,7 +7,7 @@ import type { Handle } from 'remix/component'
 
 import { formatCivilDate } from '#remixcn/lib/civil-date.ts'
 import type { CivilDate } from '#remixcn/lib/civil-date.ts'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
+import { card } from '#remixcn/ui/card.tsx'
 import { Bar, BarChart, chart, ChartTooltipContent, XAxis } from '#remixcn/ui/chart.tsx'
 import type { ChartConfig } from '#remixcn/ui/chart.tsx'
 
@@ -84,14 +84,14 @@ const formatter = (value: number | string, name: string, _item: unknown, index: 
 /** Each row drawn by `formatter`, with a total under the last one. */
 export const ChartTooltipAdvanced = clientEntry(import.meta.url, function ChartTooltipAdvanced(handle: Handle) {
   return () => (
-    <Card mix={cardStyles}>
-      <CardHeader>
-        <CardTitle level={3} id={`${handle.id}-title`}>
+    <div mix={[card(), cardStyles]}>
+      <div mix={card.header()}>
+        <h3 id={`${handle.id}-title`} mix={card.title()}>
           Tooltip - Advanced
-        </CardTitle>
-        <CardDescription>Tooltip with custom formatter and total.</CardDescription>
-      </CardHeader>
-      <CardContent>
+        </h3>
+        <div mix={card.description()}>Tooltip with custom formatter and total.</div>
+      </div>
+      <div mix={card.content()}>
         <chart.Context config={chartConfig}>
           <div mix={chart.container()}>
             <BarChart data={chartData} aria-labelledby={`${handle.id}-title`}>
@@ -104,7 +104,7 @@ export const ChartTooltipAdvanced = clientEntry(import.meta.url, function ChartT
             </BarChart>
           </div>
         </chart.Context>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   )
 })

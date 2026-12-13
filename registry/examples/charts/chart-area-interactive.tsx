@@ -7,7 +7,7 @@ import type { Handle } from 'remix/component'
 
 import { addDays, compareDates, formatCivilDate } from '#remixcn/lib/civil-date.ts'
 import type { CivilDate } from '#remixcn/lib/civil-date.ts'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
+import { card } from '#remixcn/ui/card.tsx'
 import {
   Area,
   AreaChart,
@@ -184,13 +184,13 @@ export const ChartAreaInteractive = clientEntry(import.meta.url, function ChartA
   let timeRange: TimeRange = '90d'
 
   return () => (
-    <Card mix={cardStyles}>
-      <CardHeader mix={headerStyles}>
+    <div mix={[card(), cardStyles]}>
+      <div mix={[card.header(), headerStyles]}>
         <div mix={titleStyles}>
-          <CardTitle level={3} id={`${handle.id}-title`}>
+          <h3 id={`${handle.id}-title`} mix={card.title()}>
             Area Chart - Interactive
-          </CardTitle>
-          <CardDescription>Showing total visitors for the last 3 months</CardDescription>
+          </h3>
+          <div mix={card.description()}>Showing total visitors for the last 3 months</div>
         </div>
         <select.Context value={timeRange} items={rangeLabels}>
           <button
@@ -222,8 +222,8 @@ export const ChartAreaInteractive = clientEntry(import.meta.url, function ChartA
             <select.Options />
           </select>
         </select.Context>
-      </CardHeader>
-      <CardContent mix={contentStyles}>
+      </div>
+      <div mix={[card.content(), contentStyles]}>
         <chart.Context config={chartConfig}>
           <div mix={[chart.container(), containerStyles]}>
             <AreaChart data={daysInRange(timeRange)} aria-labelledby={`${handle.id}-title`}>
@@ -258,7 +258,7 @@ export const ChartAreaInteractive = clientEntry(import.meta.url, function ChartA
             </AreaChart>
           </div>
         </chart.Context>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   )
 })

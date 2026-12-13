@@ -2,7 +2,7 @@
   "name": "card",
   "type": "registry:ui",
   "title": "Card",
-  "description": "A surface with a header, title, description, action, content and footer, in two sizes.",
-  "registryDependencies": ["@remixcn/theme"],
+  "description": "Seven mixins that give your own elements shadcn's card look, in two sizes, with a header, title, description, action, content and footer.",
+  "registryDependencies": ["@remixcn/card-mixin", "@remixcn/theme"],
   "files": [{ "path": "registry/ui/card.tsx", "type": "registry:ui", "target": "@ui/card.tsx" }]
 }

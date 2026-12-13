@@ -7,7 +7,7 @@ import type { Handle } from 'remix/component'
 
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
+import { card } from '#remixcn/ui/card.tsx'
 import { field } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 
@@ -87,14 +87,12 @@ export function LoginForm(handle: Handle<LoginFormProps>) {
 
     return (
       <div mix={styles.root}>
-        <Card>
-          <CardHeader mix={styles.header}>
-            <CardTitle level={1} mix={styles.title}>
-              Welcome back
-            </CardTitle>
-            <CardDescription>Login with your Apple or Google account</CardDescription>
-          </CardHeader>
-          <CardContent>
+        <div mix={card()}>
+          <div mix={[card.header(), styles.header]}>
+            <h1 mix={[card.title(), styles.title]}>Welcome back</h1>
+            <div mix={card.description()}>Login with your Apple or Google account</div>
+          </div>
+          <div mix={card.content()}>
             <form
               method="post"
               action={action}
@@ -165,8 +163,8 @@ export function LoginForm(handle: Handle<LoginFormProps>) {
                 </div>
               </div>
             </form>
-          </CardContent>
-        </Card>
+          </div>
+        </div>
         <p mix={[field.description(), styles.terms]}>
           By clicking continue, you agree to our <a href={termsHref}>Terms of Service</a> and{' '}
           <a href={privacyHref}>Privacy Policy</a>.

@@ -11,7 +11,7 @@ import { CalendarIcon, ClockIcon } from '#remixcn/lib/icons.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { Calendar, onCalendarChange, onCalendarMonthChange } from '#remixcn/ui/calendar.tsx'
 import type { CalendarLabels, DateRange } from '#remixcn/ui/calendar.tsx'
-import { Card, CardContent, CardFooter } from '#remixcn/ui/card.tsx'
+import { card } from '#remixcn/ui/card.tsx'
 import { field } from '#remixcn/ui/field.tsx'
 import { inputGroup } from '#remixcn/ui/input-group.tsx'
 import { Popover, PopoverContent, PopoverTrigger } from '#remixcn/ui/popover.tsx'
@@ -129,8 +129,10 @@ export const CalendarWithPresets = clientEntry(
     let month: CivilDate = inThisMonth(today, 1)
 
     return () => (
-      <Card size="sm" mix={css({ width: 'fit-content', maxWidth: 'min(100%, 300px)', marginInline: 'auto' })}>
-        <CardContent>
+      <div
+        mix={[card({ size: 'sm' }), css({ width: 'fit-content', maxWidth: 'min(100%, 300px)', marginInline: 'auto' })]}
+      >
+        <div mix={card.content()}>
           <Calendar
             today={handle.props.today ?? today}
             value={date}
@@ -148,8 +150,8 @@ export const CalendarWithPresets = clientEntry(
               }),
             ]}
           />
-        </CardContent>
-        <CardFooter border mix={presetsStyles}>
+        </div>
+        <div mix={[card.footer(), presetsStyles]}>
           {presets.map((preset) => (
             <button
               key={preset.days}
@@ -166,8 +168,8 @@ export const CalendarWithPresets = clientEntry(
               {preset.label}
             </button>
           ))}
-        </CardFooter>
-      </Card>
+        </div>
+      </div>
     )
   },
 )
@@ -182,8 +184,8 @@ export const CalendarWithTime = clientEntry(
     let to = `${handle.id}-to`
 
     return () => (
-      <Card size="sm" mix={css({ width: 'fit-content', maxWidth: '100%', marginInline: 'auto' })}>
-        <CardContent>
+      <div mix={[card({ size: 'sm' }), css({ width: 'fit-content', maxWidth: '100%', marginInline: 'auto' })]}>
+        <div mix={card.content()}>
           <Calendar
             today={handle.props.today ?? today}
             value={date}
@@ -195,8 +197,8 @@ export const CalendarWithTime = clientEntry(
               }),
             ]}
           />
-        </CardContent>
-        <CardFooter border mix={timeFooterStyles}>
+        </div>
+        <div mix={[card.footer(), timeFooterStyles]}>
           <div mix={field.group()}>
             <div mix={field()}>
               <label for={from} mix={field.label()}>
@@ -233,8 +235,8 @@ export const CalendarWithTime = clientEntry(
               </div>
             </div>
           </div>
-        </CardFooter>
-      </Card>
+        </div>
+      </div>
     )
   },
 )
@@ -250,8 +252,8 @@ export const CalendarBookedDates = clientEntry(
     )
 
     return () => (
-      <Card mix={fitCard}>
-        <CardContent mix={flushContent}>
+      <div mix={[card(), fitCard]}>
+        <div mix={[card.content(), flushContent]}>
           <Calendar
             today={handle.props.today ?? today}
             defaultMonth={date ?? undefined}
@@ -264,8 +266,8 @@ export const CalendarBookedDates = clientEntry(
               void handle.update()
             })}
           />
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     )
   },
 )
@@ -282,8 +284,8 @@ export const CalendarCustomDays = clientEntry(
     let range: DateRange | null = { from, to: addDays(from, 10) }
 
     return () => (
-      <Card mix={fitCard}>
-        <CardContent mix={flushContent}>
+      <div mix={[card(), fitCard]}>
+        <div mix={[card.content(), flushContent]}>
           <Calendar
             today={handle.props.today ?? today}
             mode="range"
@@ -312,8 +314,8 @@ export const CalendarCustomDays = clientEntry(
               }),
             ]}
           />
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     )
   },
 )
@@ -326,8 +328,8 @@ export const CalendarWeekNumbers = clientEntry(
     let date: CivilDate | null = toCivilDate({ year: year(today), month: 1, day: 12 })
 
     return () => (
-      <Card mix={fitCard}>
-        <CardContent mix={flushContent}>
+      <div mix={[card(), fitCard]}>
+        <div mix={[card.content(), flushContent]}>
           <Calendar
             today={handle.props.today ?? today}
             defaultMonth={date ?? undefined}
@@ -338,8 +340,8 @@ export const CalendarWeekNumbers = clientEntry(
               void handle.update()
             })}
           />
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     )
   },
 )
@@ -402,8 +404,8 @@ export const CalendarSingle = clientEntry(
     let date: CivilDate | null = inThisMonth(today, 12)
 
     return () => (
-      <Card mix={fitCard}>
-        <CardContent mix={flushContent}>
+      <div mix={[card(), fitCard]}>
+        <div mix={[card.content(), flushContent]}>
           <Calendar
             today={handle.props.today ?? today}
             value={date}
@@ -413,8 +415,8 @@ export const CalendarSingle = clientEntry(
               void handle.update()
             })}
           />
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     )
   },
 )
@@ -424,11 +426,11 @@ export const CalendarMultiple = clientEntry(
   import.meta.url,
   function CalendarMultiple(handle: Handle<CalendarExampleProps>) {
     return () => (
-      <Card mix={fitCard}>
-        <CardContent mix={flushContent}>
+      <div mix={[card(), fitCard]}>
+        <div mix={[card.content(), flushContent]}>
           <Calendar today={handle.props.today} mode="multiple" />
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     )
   },
 )
@@ -451,8 +453,8 @@ export const CalendarRangeMultipleMonths = clientEntry(
     let range: DateRange | null = { from, to: addDays(from, 60) }
 
     return () => (
-      <Card mix={fitCard}>
-        <CardContent mix={flushContent}>
+      <div mix={[card(), fitCard]}>
+        <div mix={[card.content(), flushContent]}>
           <Calendar
             today={handle.props.today ?? today}
             mode="range"
@@ -467,8 +469,8 @@ export const CalendarRangeMultipleMonths = clientEntry(
               void handle.update()
             })}
           />
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     )
   },
 )
@@ -478,11 +480,11 @@ export const CalendarInCard = clientEntry(
   import.meta.url,
   function CalendarInCard(handle: Handle<CalendarExampleProps>) {
     return () => (
-      <Card mix={fitCard}>
-        <CardContent mix={flushContent}>
+      <div mix={[card(), fitCard]}>
+        <div mix={[card.content(), flushContent]}>
           <Calendar today={handle.props.today} />
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     )
   },
 )

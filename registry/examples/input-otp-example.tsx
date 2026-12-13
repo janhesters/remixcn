@@ -8,7 +8,7 @@ import type { Handle } from 'remix/component'
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
+import { card } from '#remixcn/ui/card.tsx'
 import { field, FieldError } from '#remixcn/ui/field.tsx'
 import {
   InputOTP,
@@ -256,14 +256,14 @@ export const InputOTPForm = clientEntry(import.meta.url, function InputOTPForm(h
   let resent = 0
 
   return () => (
-    <Card>
-      <CardHeader>
-        <CardTitle level={3}>Verify your login</CardTitle>
-        <CardDescription>
+    <div mix={card()}>
+      <div mix={card.header()}>
+        <h3 mix={card.title()}>Verify your login</h3>
+        <div mix={card.description()}>
           Enter the verification code we sent to your email address: <span mix={mediumStyles}>m@example.com</span>.
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
+        </div>
+      </div>
+      <div mix={card.content()}>
         <form id="input-otp-demo-form" action={handle.props.action} method="post" mix={formStyles}>
           <div mix={field()}>
             <div mix={labelRowStyles}>
@@ -310,8 +310,8 @@ export const InputOTPForm = clientEntry(import.meta.url, function InputOTPForm(h
             </p>
           </div>
         </form>
-      </CardContent>
-      <CardFooter>
+      </div>
+      <div mix={card.footer()}>
         <div mix={footerStyles}>
           <button type="submit" form="input-otp-demo-form" mix={[button(), fullStyles]}>
             Verify
@@ -320,8 +320,8 @@ export const InputOTPForm = clientEntry(import.meta.url, function InputOTPForm(h
             Having trouble signing in? <a href="#input-otp-demo-form">Contact support</a>.
           </p>
         </div>
-      </CardFooter>
-    </Card>
+      </div>
+    </div>
   )
 })
 

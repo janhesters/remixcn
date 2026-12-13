@@ -9,7 +9,7 @@ import { ChevronDownIcon, ChevronRightIcon, Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { mirrorInRtl, visuallyHidden } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
+import { card } from '#remixcn/ui/card.tsx'
 import { collapsible, onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
 import { field } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
@@ -195,8 +195,8 @@ const basicPanelStyles = css({
 /** A full-width trigger whose chevron turns as its panel opens, on a muted background. */
 export const CollapsibleBasic = clientEntry(import.meta.url, function CollapsibleBasic() {
   return () => (
-    <Card mix={basicCardStyles}>
-      <CardContent>
+    <div mix={[card(), basicCardStyles]}>
+      <div mix={card.content()}>
         <collapsible.Context>
           <div data-slot="collapsible" mix={basicStyles}>
             <button mix={[button({ variant: 'ghost' }), basicTriggerStyles, collapsible.trigger()]}>
@@ -209,8 +209,8 @@ export const CollapsibleBasic = clientEntry(import.meta.url, function Collapsibl
             </div>
           </div>
         </collapsible.Context>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   )
 })
 
@@ -251,12 +251,12 @@ export const CollapsibleSettings = clientEntry(import.meta.url, function Collaps
   let open = false
 
   return () => (
-    <Card size="sm" mix={settingsCardStyles}>
-      <CardHeader>
-        <CardTitle>Radius</CardTitle>
-        <CardDescription>Set the corner radius of the element.</CardDescription>
-      </CardHeader>
-      <CardContent>
+    <div mix={[card({ size: 'sm' }), settingsCardStyles]}>
+      <div mix={card.header()}>
+        <div mix={card.title()}>Radius</div>
+        <div mix={card.description()}>Set the corner radius of the element.</div>
+      </div>
+      <div mix={card.content()}>
         <collapsible.Context open={open}>
           <div
             data-slot="collapsible"
@@ -284,8 +284,8 @@ export const CollapsibleSettings = clientEntry(import.meta.url, function Collaps
             </button>
           </div>
         </collapsible.Context>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   )
 })
 
@@ -372,24 +372,24 @@ function FileTree(handle: Handle<{ entries: Entry[] }>) {
 /** Folders that open and close inside each other, with file links, under tabs that switch to an outline. */
 export const CollapsibleFileTree = clientEntry(import.meta.url, function CollapsibleFileTree() {
   return () => (
-    <Card size="sm" mix={treeCardStyles}>
+    <div mix={[card({ size: 'sm' }), treeCardStyles]}>
       <Tabs defaultValue="explorer">
-        <CardHeader>
+        <div mix={card.header()}>
           <TabsList aria-label="Sidebar" mix={tabsWidth}>
             <TabsTrigger value="explorer">Explorer</TabsTrigger>
             <TabsTrigger value="outline">Outline</TabsTrigger>
           </TabsList>
-        </CardHeader>
-        <CardContent>
+        </div>
+        <div mix={card.content()}>
           <TabsContent value="explorer" tabindex={-1}>
             <FileTree entries={files} />
           </TabsContent>
           <TabsContent value="outline">
             <p mix={hintStyles}>Open a file to see its outline.</p>
           </TabsContent>
-        </CardContent>
+        </div>
       </Tabs>
-    </Card>
+    </div>
   )
 })
 

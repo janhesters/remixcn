@@ -1,0 +1,8 @@
+{
+  "name": "aspect-ratio-mixin",
+  "type": "registry:lib",
+  "title": "Aspect Ratio mixin",
+  "description": "The look behind aspectRatio(): the native aspect-ratio property, read from a --ratio the mixin adds to the element's own style.",
+  "registryDependencies": ["@remixcn/licenses"],
+  "files": [{ "path": "registry/lib/aspect-ratio-mixin.tsx", "type": "registry:lib", "target": "@lib/aspect-ratio-mixin.tsx" }]
+}

@@ -8,7 +8,7 @@ import type { Handle } from 'remix/component'
 
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
+import { card } from '#remixcn/ui/card.tsx'
 import { CartesianGrid, chart, ChartTooltipContent, Line, LineChart, XAxis } from '#remixcn/ui/chart.tsx'
 import type { ChartConfig, ChartDotProps } from '#remixcn/ui/chart.tsx'
 
@@ -78,14 +78,14 @@ function TrendingUpIcon(handle: Handle<IconProps>) {
 /** A line through each browser's visitors, with a dot in the browser's own color. */
 export const ChartLineDotsColors = clientEntry(import.meta.url, function ChartLineDotsColors(handle: Handle) {
   return () => (
-    <Card mix={cardStyles}>
-      <CardHeader>
-        <CardTitle level={3} id={`${handle.id}-title`}>
+    <div mix={[card(), cardStyles]}>
+      <div mix={card.header()}>
+        <h3 id={`${handle.id}-title`} mix={card.title()}>
           Line Chart - Dots Colors
-        </CardTitle>
-        <CardDescription>January - June 2024</CardDescription>
-      </CardHeader>
-      <CardContent>
+        </h3>
+        <div mix={card.description()}>January - June 2024</div>
+      </div>
+      <div mix={card.content()}>
         <chart.Context config={chartConfig}>
           <div mix={chart.container()}>
             <LineChart
@@ -102,13 +102,13 @@ export const ChartLineDotsColors = clientEntry(import.meta.url, function ChartLi
             </LineChart>
           </div>
         </chart.Context>
-      </CardContent>
-      <CardFooter mix={footerStyles}>
+      </div>
+      <div mix={[card.footer(), footerStyles]}>
         <div mix={trendStyles}>
           Trending up by 5.2% this month <TrendingUpIcon />
         </div>
         <div mix={mutedStyles}>Showing total visitors for the last 6 months</div>
-      </CardFooter>
-    </Card>
+      </div>
+    </div>
   )
 })

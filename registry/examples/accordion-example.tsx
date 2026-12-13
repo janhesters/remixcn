@@ -13,7 +13,7 @@ import {
   accordionChangeType,
 } from '#remixcn/ui/accordion.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
+import { card } from '#remixcn/ui/card.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 // shadcn's previews hold an accordion at 24rem (max-w-sm), and its RTL one at 28rem (max-w-md).
@@ -231,17 +231,17 @@ export const AccordionCard = clientEntry(import.meta.url, function AccordionCard
   ]
 
   return () => (
-    <Card mix={narrowStyles}>
-      <CardHeader>
-        <CardTitle>Subscription & Billing</CardTitle>
-        <CardDescription>Common questions about your account, plans, payments and cancellations.</CardDescription>
-      </CardHeader>
-      <CardContent>
+    <div mix={[card(), narrowStyles]}>
+      <div mix={card.header()}>
+        <div mix={card.title()}>Subscription & Billing</div>
+        <div mix={card.description()}>Common questions about your account, plans, payments and cancellations.</div>
+      </div>
+      <div mix={card.content()}>
         <Accordion defaultValue={['plans']}>
           <Questions items={items} />
         </Accordion>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   )
 })
 
@@ -311,12 +311,12 @@ export const AccordionRichContent = clientEntry(import.meta.url, function Accord
   ]
 
   return () => (
-    <Card mix={narrowStyles}>
-      <CardHeader>
-        <CardTitle level={4}>Plans and billing</CardTitle>
-        <CardDescription>Questions about your plan and payments.</CardDescription>
-      </CardHeader>
-      <CardContent>
+    <div mix={[card(), narrowStyles]}>
+      <div mix={card.header()}>
+        <h4 mix={card.title()}>Plans and billing</h4>
+        <div mix={card.description()}>Questions about your plan and payments.</div>
+      </div>
+      <div mix={card.content()}>
         <Accordion multiple defaultValue={['plans']} headingLevel={5}>
           {items.map((item) => (
             <AccordionItem key={item.value} value={item.value}>
@@ -325,8 +325,8 @@ export const AccordionRichContent = clientEntry(import.meta.url, function Accord
             </AccordionItem>
           ))}
         </Accordion>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   )
 })
 

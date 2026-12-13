@@ -9,7 +9,7 @@ import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { badge } from '#remixcn/ui/badge.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
+import { card } from '#remixcn/ui/card.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import { label } from '#remixcn/ui/label.tsx'
 import { ToggleGroup, ToggleGroupItem, toggleGroupChangeType } from '#remixcn/ui/toggle-group.tsx'
@@ -89,15 +89,20 @@ function LoginCard(
     let password = `${handle.id}-password`
 
     return (
-      <Card dir={dir} lang={lang} style={spacing ? { '--card-spacing': spacing } : undefined} mix={loginCardStyles}>
-        <CardHeader>
-          <CardTitle>{text.title}</CardTitle>
-          <CardDescription>{text.description}</CardDescription>
-          <CardAction>
+      <div
+        dir={dir}
+        lang={lang}
+        style={spacing ? { '--card-spacing': spacing } : undefined}
+        mix={[card(), loginCardStyles]}
+      >
+        <div mix={card.header()}>
+          <div mix={card.title()}>{text.title}</div>
+          <div mix={card.description()}>{text.description}</div>
+          <div mix={card.action()}>
             <button mix={button({ variant: 'link' })}>{text.signUp}</button>
-          </CardAction>
-        </CardHeader>
-        <CardContent>
+          </div>
+        </div>
+        <div mix={card.content()}>
           <form id={form} action={action} method="post">
             <div mix={loginFieldsStyles}>
               <div mix={loginFieldStyles}>
@@ -119,14 +124,14 @@ function LoginCard(
               </div>
             </div>
           </form>
-        </CardContent>
-        <CardFooter mix={stackedFooterStyles}>
+        </div>
+        <div mix={[card.footer(), stackedFooterStyles]}>
           <button type="submit" form={form} mix={[button(), fullWidth]}>
             {text.login}
           </button>
           <button mix={[button({ variant: 'outline' }), fullWidth]}>{text.loginWithGoogle}</button>
-        </CardFooter>
-      </Card>
+        </div>
+      </div>
     )
   }
 }
@@ -170,12 +175,12 @@ const featureListStyles = css({
 /** The small size: 0.75rem around and between the parts, and a smaller title. */
 export function CardSmall() {
   return () => (
-    <Card size="sm" mix={smallCardStyles}>
-      <CardHeader>
-        <CardTitle>Scheduled reports</CardTitle>
-        <CardDescription>Weekly snapshots. No more manual exports.</CardDescription>
-      </CardHeader>
-      <CardContent>
+    <div mix={[card({ size: 'sm' }), smallCardStyles]}>
+      <div mix={card.header()}>
+        <div mix={card.title()}>Scheduled reports</div>
+        <div mix={card.description()}>Weekly snapshots. No more manual exports.</div>
+      </div>
+      <div mix={card.content()}>
         <ul mix={featureListStyles}>
           <li>
             <ChevronIcon />
@@ -190,12 +195,12 @@ export function CardSmall() {
             <span>Include charts, tables, and key metrics.</span>
           </li>
         </ul>
-      </CardContent>
-      <CardFooter mix={stackedFooterStyles}>
+      </div>
+      <div mix={[card.footer(), stackedFooterStyles]}>
         <button mix={[button({ size: 'sm' }), fullWidth]}>Set up scheduled reports</button>
         <button mix={[button({ variant: 'outline', size: 'sm' }), fullWidth]}>See what's new</button>
-      </CardFooter>
-    </Card>
+      </div>
+    </div>
   )
 }
 
@@ -267,12 +272,14 @@ const endFooterStyles = css({ justifyContent: 'flex-end' })
  */
 export function CardEdgeToEdge(handle: Handle) {
   return () => (
-    <Card mix={termsCardStyles}>
-      <CardHeader>
-        <CardTitle id={`${handle.id}-title`}>Terms of Service</CardTitle>
-        <CardDescription>Review the terms before accepting the agreement.</CardDescription>
-      </CardHeader>
-      <CardContent mix={termsContentStyles}>
+    <div mix={[card(), termsCardStyles]}>
+      <div mix={card.header()}>
+        <div id={`${handle.id}-title`} mix={card.title()}>
+          Terms of Service
+        </div>
+        <div mix={card.description()}>Review the terms before accepting the agreement.</div>
+      </div>
+      <div mix={[card.content(), termsContentStyles]}>
         <div role="region" aria-labelledby={`${handle.id}-title`} tabIndex={0} mix={termsStyles}>
           <p>
             These terms govern your use of the workspace, including access to shared documents, project files, and
@@ -291,12 +298,12 @@ export function CardEdgeToEdge(handle: Handle) {
             acceptable use policies.
           </p>
         </div>
-      </CardContent>
-      <CardFooter mix={endFooterStyles}>
+      </div>
+      <div mix={[card.footer(), endFooterStyles]}>
         <button mix={button({ variant: 'outline' })}>Decline</button>
         <button mix={button()}>Accept</button>
-      </CardFooter>
-    </Card>
+      </div>
+    </div>
   )
 }
 
@@ -334,20 +341,20 @@ const coverStyles = css({
 /** An image above the header, with a badge as the header's action. */
 export function CardImage() {
   return () => (
-    <Card mix={imageCardStyles}>
+    <div mix={[card(), imageCardStyles]}>
       <div mix={coverShadeStyles} />
       <img src={cover} alt="Event cover" width="160" height="90" mix={coverStyles} />
-      <CardHeader>
-        <CardAction>
+      <div mix={card.header()}>
+        <div mix={card.action()}>
           <span mix={badge({ variant: 'secondary' })}>Featured</span>
-        </CardAction>
-        <CardTitle>Design systems meetup</CardTitle>
-        <CardDescription>A practical talk on component APIs, accessibility, and shipping faster.</CardDescription>
-      </CardHeader>
-      <CardFooter>
+        </div>
+        <div mix={card.title()}>Design systems meetup</div>
+        <div mix={card.description()}>A practical talk on component APIs, accessibility, and shipping faster.</div>
+      </div>
+      <div mix={card.footer()}>
         <button mix={[button(), fullWidth]}>View Event</button>
-      </CardFooter>
-    </Card>
+      </div>
+    </div>
   )
 }
 
@@ -377,17 +384,17 @@ export function CardWithForm(handle: Handle<{ action: string }>) {
     let email = `${handle.id}-email`
 
     return (
-      <Card role="region" aria-labelledby={title}>
-        <CardHeader>
-          <CardTitle level={3} id={title}>
+      <div role="region" aria-labelledby={title} mix={card()}>
+        <div mix={card.header()}>
+          <h3 id={title} mix={card.title()}>
             Send a reminder
-          </CardTitle>
-          <CardDescription>Acme Labs gets an email with a link to pay INV-0042.</CardDescription>
-          <CardAction>
+          </h3>
+          <div mix={card.description()}>Acme Labs gets an email with a link to pay INV-0042.</div>
+          <div mix={card.action()}>
             <button mix={button({ variant: 'link', size: 'sm' })}>Preview</button>
-          </CardAction>
-        </CardHeader>
-        <CardContent>
+          </div>
+        </div>
+        <div mix={card.content()}>
           <form id={`${handle.id}-form`} action={handle.props.action} method="post" mix={stackStyles}>
             <div mix={fieldStyles}>
               <label for={email}>Billing email</label>
@@ -401,13 +408,13 @@ export function CardWithForm(handle: Handle<{ action: string }>) {
               />
             </div>
           </form>
-        </CardContent>
-        <CardFooter>
+        </div>
+        <div mix={card.footer()}>
           <button type="submit" form={`${handle.id}-form`} name="intent" value="remind" mix={[button(), fullWidth]}>
             Send reminder
           </button>
-        </CardFooter>
-      </Card>
+        </div>
+      </div>
     )
   }
 }
@@ -422,12 +429,12 @@ export function CardSizes() {
   return () => (
     <div mix={stackStyles}>
       {(['default', 'sm'] as const).map((size) => (
-        <Card key={size} size={size}>
-          <CardHeader border>
-            <CardTitle level={3}>INV-0042</CardTitle>
-            <CardDescription>{size === 'sm' ? 'Small size' : 'Default size'}, due 4 November</CardDescription>
-          </CardHeader>
-          <CardContent>
+        <div key={size} mix={card({ size: size })}>
+          <div mix={card.header({ border: true })}>
+            <h3 mix={card.title()}>INV-0042</h3>
+            <div mix={card.description()}>{size === 'sm' ? 'Small size' : 'Default size'}, due 4 November</div>
+          </div>
+          <div mix={card.content()}>
             <ul mix={linesStyles}>
               {lines.map((line) => (
                 <li key={line.label} mix={lineStyles}>
@@ -436,11 +443,11 @@ export function CardSizes() {
                 </li>
               ))}
             </ul>
-          </CardContent>
-          <CardFooter>
+          </div>
+          <div mix={card.footer()}>
             <p mix={totalStyles}>€1,200.00</p>
-          </CardFooter>
-        </Card>
+          </div>
+        </div>
       ))}
     </div>
   )
@@ -453,16 +460,16 @@ const chart = `data:image/svg+xml,${encodeURIComponent(
 /** An image that starts the card reaches its edges. */
 export function CardWithImage() {
   return () => (
-    <Card>
+    <div mix={card()}>
       <img src={chart} alt="Revenue rising from January to June" width="320" height="160" />
-      <CardHeader>
-        <CardTitle level={3}>Revenue report</CardTitle>
-        <CardDescription>January to June</CardDescription>
-      </CardHeader>
-      <CardFooter>
+      <div mix={card.header()}>
+        <h3 mix={card.title()}>Revenue report</h3>
+        <div mix={card.description()}>January to June</div>
+      </div>
+      <div mix={card.footer()}>
         <button mix={button({ variant: 'outline', size: 'sm' })}>Download</button>
-      </CardFooter>
-    </Card>
+      </div>
+    </div>
   )
 }
 
@@ -471,12 +478,12 @@ const roomyStyles = css({ '--card-spacing': space(10) })
 /** --card-spacing sets the padding and gaps of every part. */
 export function CardCustomSpacing() {
   return () => (
-    <Card mix={roomyStyles}>
-      <CardHeader>
-        <CardTitle level={3}>Annual plan</CardTitle>
-        <CardDescription>2.5rem around and between the parts.</CardDescription>
-      </CardHeader>
-      <CardContent>Billed once a year, with two months free.</CardContent>
-    </Card>
+    <div mix={[card(), roomyStyles]}>
+      <div mix={card.header()}>
+        <h3 mix={card.title()}>Annual plan</h3>
+        <div mix={card.description()}>2.5rem around and between the parts.</div>
+      </div>
+      <div mix={card.content()}>Billed once a year, with two months free.</div>
+    </div>
   )
 }

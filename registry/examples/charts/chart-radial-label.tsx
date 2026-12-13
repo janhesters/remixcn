@@ -8,7 +8,7 @@ import type { Handle } from 'remix/component'
 
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
+import { card } from '#remixcn/ui/card.tsx'
 import { chart, ChartTooltipContent, LabelList, RadialBar, RadialBarChart } from '#remixcn/ui/chart.tsx'
 import type { ChartConfig } from '#remixcn/ui/chart.tsx'
 
@@ -76,14 +76,14 @@ function TrendingUpIcon(handle: Handle<IconProps>) {
 /** A ring per browser over its track, with the browser's name along the ring's start. */
 export const ChartRadialLabel = clientEntry(import.meta.url, function ChartRadialLabel(handle: Handle) {
   return () => (
-    <Card mix={cardStyles}>
-      <CardHeader mix={headerStyles}>
-        <CardTitle level={3} id={`${handle.id}-title`}>
+    <div mix={[card(), cardStyles]}>
+      <div mix={[card.header(), headerStyles]}>
+        <h3 id={`${handle.id}-title`} mix={card.title()}>
           Radial Chart - Label
-        </CardTitle>
-        <CardDescription>January - June 2024</CardDescription>
-      </CardHeader>
-      <CardContent mix={contentStyles}>
+        </h3>
+        <div mix={card.description()}>January - June 2024</div>
+      </div>
+      <div mix={[card.content(), contentStyles]}>
         <chart.Context config={chartConfig}>
           <div mix={[chart.container(), containerStyles]}>
             <RadialBarChart
@@ -109,13 +109,13 @@ export const ChartRadialLabel = clientEntry(import.meta.url, function ChartRadia
             </RadialBarChart>
           </div>
         </chart.Context>
-      </CardContent>
-      <CardFooter mix={footerStyles}>
+      </div>
+      <div mix={[card.footer(), footerStyles]}>
         <div mix={trendStyles}>
           Trending up by 5.2% this month <TrendingUpIcon />
         </div>
         <div mix={mutedStyles}>Showing total visitors for the last 6 months</div>
-      </CardFooter>
-    </Card>
+      </div>
+    </div>
   )
 })

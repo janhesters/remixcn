@@ -7,7 +7,7 @@ import type { Handle } from 'remix/component'
 
 import { formatCivilDate } from '#remixcn/lib/civil-date.ts'
 import type { CivilDate } from '#remixcn/lib/civil-date.ts'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
+import { card } from '#remixcn/ui/card.tsx'
 import { Bar, BarChart, chart, ChartTooltipContent, XAxis } from '#remixcn/ui/chart.tsx'
 import type { ChartConfig } from '#remixcn/ui/chart.tsx'
 
@@ -32,14 +32,14 @@ const cardStyles = css({ width: '100%' })
 /** The tooltip as it comes: the day, then each series' swatch, name and value. */
 export const ChartTooltipDefault = clientEntry(import.meta.url, function ChartTooltipDefault(handle: Handle) {
   return () => (
-    <Card mix={cardStyles}>
-      <CardHeader>
-        <CardTitle level={3} id={`${handle.id}-title`}>
+    <div mix={[card(), cardStyles]}>
+      <div mix={card.header()}>
+        <h3 id={`${handle.id}-title`} mix={card.title()}>
           Tooltip - Default
-        </CardTitle>
-        <CardDescription>Default tooltip with ChartTooltipContent.</CardDescription>
-      </CardHeader>
-      <CardContent>
+        </h3>
+        <div mix={card.description()}>Default tooltip with ChartTooltipContent.</div>
+      </div>
+      <div mix={card.content()}>
         <chart.Context config={chartConfig}>
           <div mix={chart.container()}>
             <BarChart data={chartData} aria-labelledby={`${handle.id}-title`}>
@@ -52,7 +52,7 @@ export const ChartTooltipDefault = clientEntry(import.meta.url, function ChartTo
             </BarChart>
           </div>
         </chart.Context>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   )
 })

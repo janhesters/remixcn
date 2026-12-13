@@ -7,7 +7,7 @@ import type { Handle } from 'remix/component'
 
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
+import { card } from '#remixcn/ui/card.tsx'
 import { field } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 
@@ -75,12 +75,12 @@ export function SignupForm(handle: Handle<SignupFormProps>) {
     let { action, signInHref = '#' } = handle.props
 
     return (
-      <Card>
-        <CardHeader>
-          <CardTitle level={1}>Create an account</CardTitle>
-          <CardDescription>Enter your information below to create your account</CardDescription>
-        </CardHeader>
-        <CardContent>
+      <div mix={card()}>
+        <div mix={card.header()}>
+          <h1 mix={card.title()}>Create an account</h1>
+          <div mix={card.description()}>Enter your information below to create your account</div>
+        </div>
+        <div mix={card.content()}>
           <form
             method="post"
             action={action}
@@ -188,8 +188,8 @@ export function SignupForm(handle: Handle<SignupFormProps>) {
               </div>
             </div>
           </form>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     )
   }
 }

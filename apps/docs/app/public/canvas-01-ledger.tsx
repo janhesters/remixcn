@@ -9,15 +9,7 @@ import { css } from 'remix/component'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../../../../registry/ui/accordion.tsx'
 import { badge } from '../../../../registry/ui/badge.tsx'
 import { button } from '../../../../registry/ui/button.tsx'
-import {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '../../../../registry/ui/card.tsx'
+import { card } from '../../../../registry/ui/card.tsx'
 import { menu } from '../../../../registry/ui/dropdown-menu.tsx'
 import { field } from '../../../../registry/ui/field.tsx'
 import { inputGroup } from '../../../../registry/ui/input-group.tsx'
@@ -151,15 +143,15 @@ const targets = [
 export function SavingsTargets() {
   return () => (
     <div data-canvas-pair="" mix={styles.pairStretch}>
-      <Card>
-        <CardHeader>
-          <CardTitle level={2}>Savings Targets</CardTitle>
-          <CardDescription>Active milestones for 2024</CardDescription>
-          <CardAction>
+      <div mix={card()}>
+        <div mix={card.header()}>
+          <h2 mix={card.title()}>Savings Targets</h2>
+          <div mix={card.description()}>Active milestones for 2024</div>
+          <div mix={card.action()}>
             <button mix={button({ variant: 'outline', size: 'sm' })}>New Goal</button>
-          </CardAction>
-        </CardHeader>
-        <CardContent>
+          </div>
+        </div>
+        <div mix={card.content()}>
           <div role="list" mix={[item.group(), s.gap3]}>
             {targets.map((target) => (
               <div key={target.name} role="listitem" mix={[item({ variant: 'muted' }), s.stacked]}>
@@ -177,16 +169,16 @@ export function SavingsTargets() {
               </div>
             ))}
           </div>
-        </CardContent>
-        <CardFooter>
-          <CardDescription mix={s.centered}>You have not met your targets for this year.</CardDescription>
-        </CardFooter>
-      </Card>
-      <Card>
-        <CardHeader>
-          <CardTitle level={2}>Buy Investment</CardTitle>
-        </CardHeader>
-        <CardContent mix={styles.growContent}>
+        </div>
+        <div mix={card.footer()}>
+          <div mix={[card.description(), s.centered]}>You have not met your targets for this year.</div>
+        </div>
+      </div>
+      <div mix={card()}>
+        <div mix={card.header()}>
+          <h2 mix={card.title()}>Buy Investment</h2>
+        </div>
+        <div mix={[card.content(), styles.growContent]}>
           <div mix={[field.group(), styles.grow]}>
             <div mix={field()}>
               <label for="c01-invest-amount" mix={field.label()}>
@@ -217,14 +209,14 @@ export function SavingsTargets() {
               <SummaryRow label="Buying Power" value="$12,450.00" strong />
             </div>
           </div>
-        </CardContent>
-        <CardFooter mix={[s.footerStack, s.gap3]}>
+        </div>
+        <div mix={[card.footer(), s.footerStack, s.gap3]}>
           <button mix={[button(), s.full]}>Review Order</button>
-          <CardDescription mix={s.centered}>
+          <div mix={[card.description(), s.centered]}>
             Trades are typically executed within minutes during market hours.
-          </CardDescription>
-        </CardFooter>
-      </Card>
+          </div>
+        </div>
+      </div>
     </div>
   )
 }
@@ -240,17 +232,17 @@ const transactions = [
 /** Five transactions in a table, each with a menu of what to do with it. */
 export function RecentTransactions() {
   return () => (
-    <Card>
-      <CardHeader>
-        <CardTitle level={2} id="c01-transactions-title">
+    <div mix={card()}>
+      <div mix={card.header()}>
+        <h2 id="c01-transactions-title" mix={card.title()}>
           Recent Transactions
-        </CardTitle>
-        <CardDescription>Your latest account activity.</CardDescription>
-        <CardAction>
+        </h2>
+        <div mix={card.description()}>Your latest account activity.</div>
+        <div mix={card.action()}>
           <button mix={button({ variant: 'outline', size: 'sm' })}>View All</button>
-        </CardAction>
-      </CardHeader>
-      <CardContent>
+        </div>
+      </div>
+      <div mix={card.content()}>
         <div mix={table.container()}>
           <table aria-labelledby="c01-transactions-title" mix={table()}>
             <tbody mix={table.body()}>
@@ -296,8 +288,8 @@ export function RecentTransactions() {
             </tbody>
           </table>
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   )
 }
 
@@ -421,8 +413,8 @@ const questionTabs: { value: string; label: string; questions: Question[] }[] = 
 /** Three tabs of questions, each an accordion whose first answer starts open. */
 export function Faq() {
   return () => (
-    <Card>
-      <CardContent>
+    <div mix={card()}>
+      <div mix={card.content()}>
         <Tabs defaultValue="general">
           <TabsList mix={styles.fullTabs}>
             {questionTabs.map((tab) => (
@@ -444,12 +436,12 @@ export function Faq() {
             </TabsContent>
           ))}
         </Tabs>
-      </CardContent>
-      <CardFooter>
+      </div>
+      <div mix={card.footer()}>
         <button mix={[button({ variant: 'outline' }), s.full]}>Contact Support</button>
         <button mix={[button({ variant: 'link' }), s.full]}>Learn More</button>
-      </CardFooter>
-    </Card>
+      </div>
+    </div>
   )
 }
 
@@ -468,23 +460,23 @@ export function Payments() {
 /** A door lock's state and a striped camera placeholder marked Live. */
 export function FrontDoor() {
   return () => (
-    <Card>
-      <CardHeader>
-        <CardTitle level={2}>Front Door</CardTitle>
-        <CardDescription>Smart Lock Pro</CardDescription>
-        <CardAction>
+    <div mix={card()}>
+      <div mix={card.header()}>
+        <h2 mix={card.title()}>Front Door</h2>
+        <div mix={card.description()}>Smart Lock Pro</div>
+        <div mix={card.action()}>
           <div mix={styles.locked}>
             Locked
             <LockIcon />
           </div>
-        </CardAction>
-      </CardHeader>
-      <CardContent>
+        </div>
+      </div>
+      <div mix={card.content()}>
         <div role="img" aria-label="Front door camera" mix={styles.camera}>
           <span mix={[badge({ variant: 'destructive' }), styles.live]}>Live</span>
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   )
 }
 
@@ -512,8 +504,8 @@ const catalog = [
 /** A search field and a filter over four holdings. Both stay as they are, as upstream's card does. */
 export function ReleaseCatalog() {
   return () => (
-    <Card aria-label="Holdings">
-      <CardHeader>
+    <div aria-label="Holdings" mix={card()}>
+      <div mix={card.header()}>
         <div mix={styles.toolbar}>
           <div mix={[inputGroup(), styles.search]}>
             <div mix={inputGroup.addon()}>
@@ -531,8 +523,8 @@ export function ReleaseCatalog() {
             <ToggleGroupItem value="reits">REITs</ToggleGroupItem>
           </ToggleGroup>
         </div>
-      </CardHeader>
-      <CardContent>
+      </div>
+      <div mix={card.content()}>
         <div role="list" mix={item.group()}>
           {catalog.map((holding) => (
             <div key={holding.ticker} role="listitem" mix={item({ variant: 'muted' })}>
@@ -555,7 +547,7 @@ export function ReleaseCatalog() {
             </div>
           ))}
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   )
 }

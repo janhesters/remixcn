@@ -7,7 +7,7 @@ import type { Handle } from 'remix/component'
 
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
-import { Card, CardContent } from '#remixcn/ui/card.tsx'
+import { card } from '#remixcn/ui/card.tsx'
 import { field } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 
@@ -149,8 +149,8 @@ export function SignupForm(handle: Handle<SignupFormProps>) {
 
     return (
       <div mix={styles.root}>
-        <Card mix={styles.card}>
-          <CardContent mix={styles.content}>
+        <div mix={[card(), styles.card]}>
+          <div mix={[card.content(), styles.content]}>
             <form
               method="post"
               action={action}
@@ -260,8 +260,8 @@ export function SignupForm(handle: Handle<SignupFormProps>) {
             <div mix={styles.cover}>
               <img src={placeholder} alt="" mix={styles.coverImage} />
             </div>
-          </CardContent>
-        </Card>
+          </div>
+        </div>
         <p mix={[field.description(), styles.terms]}>
           By clicking continue, you agree to our <a href={termsHref}>Terms of Service</a> and{' '}
           <a href={privacyHref}>Privacy Policy</a>.

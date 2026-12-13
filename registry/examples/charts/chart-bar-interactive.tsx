@@ -7,7 +7,7 @@ import type { Handle } from 'remix/component'
 
 import { formatCivilDate } from '#remixcn/lib/civil-date.ts'
 import type { CivilDate } from '#remixcn/lib/civil-date.ts'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
+import { card } from '#remixcn/ui/card.tsx'
 import { Bar, BarChart, CartesianGrid, chart, ChartTooltipContent, XAxis } from '#remixcn/ui/chart.tsx'
 import type { ChartConfig } from '#remixcn/ui/chart.tsx'
 
@@ -189,13 +189,13 @@ export const ChartBarInteractive = clientEntry(import.meta.url, function ChartBa
   let active: (typeof series)[number] = 'desktop'
 
   return () => (
-    <Card mix={cardStyles}>
-      <CardHeader mix={headerStyles}>
+    <div mix={[card(), cardStyles]}>
+      <div mix={[card.header(), headerStyles]}>
         <div mix={titleStyles}>
-          <CardTitle level={3} id={`${handle.id}-title`}>
+          <h3 id={`${handle.id}-title`} mix={card.title()}>
             Bar Chart - Interactive
-          </CardTitle>
-          <CardDescription>Showing total visitors for the last 3 months</CardDescription>
+          </h3>
+          <div mix={card.description()}>Showing total visitors for the last 3 months</div>
         </div>
         <div mix={togglesStyles}>
           {series.map((key) => (
@@ -216,8 +216,8 @@ export const ChartBarInteractive = clientEntry(import.meta.url, function ChartBa
             </button>
           ))}
         </div>
-      </CardHeader>
-      <CardContent mix={contentStyles}>
+      </div>
+      <div mix={[card.content(), contentStyles]}>
         <chart.Context config={chartConfig}>
           <div mix={[chart.container(), containerStyles]}>
             <BarChart data={chartData} margin={{ left: 12, right: 12 }} aria-labelledby={`${handle.id}-title`}>
@@ -230,7 +230,7 @@ export const ChartBarInteractive = clientEntry(import.meta.url, function ChartBa
             </BarChart>
           </div>
         </chart.Context>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   )
 })

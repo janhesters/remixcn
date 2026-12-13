@@ -4,7 +4,7 @@
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { css } from 'remix/component'
 
-import { AspectRatio } from '#remixcn/ui/aspect-ratio.tsx'
+import { aspectRatio } from '#remixcn/ui/aspect-ratio.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const rowStyles = css({
@@ -71,27 +71,27 @@ const centeredCaptionStyles = css({
 /** A 16:9 photo, as wide as its container up to 24rem. */
 export function AspectRatioDemo() {
   return () => (
-    <AspectRatio ratio={16 / 9} mix={[wideStyles, photoFrameStyles]}>
+    <div mix={[aspectRatio(16 / 9), wideStyles, photoFrameStyles]}>
       <img src={photo} alt="Photo" mix={photoStyles} />
-    </AspectRatio>
+    </div>
   )
 }
 
 /** A square, 1:1, up to 12rem wide. */
 export function AspectRatioSquare() {
   return () => (
-    <AspectRatio ratio={1} mix={[squareStyles, photoFrameStyles]}>
+    <div mix={[aspectRatio(1), squareStyles, photoFrameStyles]}>
       <img src={photo} alt="Photo" mix={photoStyles} />
-    </AspectRatio>
+    </div>
   )
 }
 
 /** A portrait, 9:16, up to 10rem wide. */
 export function AspectRatioPortrait() {
   return () => (
-    <AspectRatio ratio={9 / 16} mix={[portraitStyles, photoFrameStyles]}>
+    <div mix={[aspectRatio(9 / 16), portraitStyles, photoFrameStyles]}>
       <img src={photo} alt="Photo" mix={photoStyles} />
-    </AspectRatio>
+    </div>
   )
 }
 
@@ -99,9 +99,9 @@ export function AspectRatioPortrait() {
 export function AspectRatioRtl() {
   return () => (
     <figure dir="rtl" lang="ar" mix={figureStyles}>
-      <AspectRatio ratio={16 / 9} mix={photoFrameStyles}>
+      <div mix={[aspectRatio(16 / 9), photoFrameStyles]}>
         <img src={photo} alt="صورة" mix={photoStyles} />
-      </AspectRatio>
+      </div>
       <figcaption mix={centeredCaptionStyles}>منظر طبيعي جميل</figcaption>
     </figure>
   )
@@ -120,9 +120,9 @@ export function AspectRatioRatios() {
     <div mix={rowStyles}>
       {ratios.map(({ label, ratio }) => (
         <figure key={label} style={{ margin: 0 }}>
-          <AspectRatio ratio={ratio} mix={frameStyles}>
+          <div mix={[aspectRatio(ratio), frameStyles]}>
             <img src={chart} alt={`Revenue chart in ${label}`} mix={fillStyles} />
-          </AspectRatio>
+          </div>
           <figcaption mix={captionStyles}>{label}</figcaption>
         </figure>
       ))}
@@ -133,8 +133,8 @@ export function AspectRatioRatios() {
 /** A video frame keeps its 16:9 shape at every width. */
 export function AspectRatioVideo() {
   return () => (
-    <AspectRatio ratio={16 / 9} mix={frameStyles}>
+    <div mix={[aspectRatio(16 / 9), frameStyles]}>
       <img src={chart} alt="Monthly revenue, rising from January to June" mix={fillStyles} />
-    </AspectRatio>
+    </div>
   )
 }

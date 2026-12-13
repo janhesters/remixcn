@@ -296,6 +296,38 @@ describe('Display and feedback examples', () => {
     assert.equal(await toggle.locator('[data-slot="card-title"]').innerText(), 'Invoice INV-0042')
   })
 
+  it("give the caller's own card and ratio box their roles and shape, with and without JavaScript", async (t) => {
+    let { page, newPage } = await open(t)
+    // A page without JavaScript never answers the watchdog's checks.
+    let static_ = await newPage('static', { javaScriptEnabled: false }, { watchdog: false })
+    await static_.goto('/')
+
+    for (let [name, current] of [
+      ['hydrated', page],
+      ['without JavaScript', static_],
+    ] as const) {
+      let mixins = example(current, 'card-mixins')
+      let title = mixins.getByRole('heading', { level: 4, name: 'Revenue' })
+      assert.equal(await title.getAttribute('data-slot'), 'card-title', name)
+      assert.deepEqual(
+        await mixins.locator('[data-slot]').evaluateAll((parts) => parts.map((part) => part.getAttribute('data-slot'))),
+        ['card', 'card-header', 'card-title', 'card-content'],
+        name,
+      )
+      assert.equal(await title.evaluate((element) => getComputedStyle(element).marginTop), '0px', name)
+
+      let box = example(current, 'aspect-ratio-mixin').locator('[data-slot="aspect-ratio"]')
+      let [width, height] = await box.evaluate((element) => {
+        let rect = element.getBoundingClientRect()
+        return [rect.width, rect.height]
+      })
+      assert.ok(width > 0, name)
+      assert.ok(Math.abs(height - (width * 9) / 16) < 1, `${name}: ${width} by ${height}`)
+      let image = await box.locator('img').evaluate((element) => element.getBoundingClientRect().height)
+      assert.ok(Math.abs(image - height) < 1, `${name}: the image fills the box`)
+    }
+  })
+
   it('make an item group a list of list items, with links that are whole rows', async (t) => {
     let { page } = await open(t)
     let group = example(page, 'item-links').getByRole('list', { name: 'Customers' })
