@@ -1,0 +1,8 @@
+{
+  "name": "icons",
+  "type": "registry:lib",
+  "title": "Icons",
+  "description": "The Icon wrapper for inline SVG on a 24 by 24 grid, and the icons RemixCN draws itself.",
+  "registryDependencies": ["@remixcn/licenses"],
+  "files": [{ "path": "registry/lib/icons.tsx", "type": "registry:lib", "target": "@lib/icons.tsx" }]
+}

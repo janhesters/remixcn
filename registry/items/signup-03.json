@@ -1,0 +1,13 @@
+{
+  "name": "signup-03",
+  "type": "registry:block",
+  "title": "Signup 03",
+  "description": "A signup page with a muted background color.",
+  "registryDependencies": ["@remixcn/button", "@remixcn/card", "@remixcn/field", "@remixcn/icons", "@remixcn/input", "@remixcn/styles"],
+  "files": [
+    { "path": "registry/blocks/signup-03/page.tsx", "type": "registry:component", "target": "@components/blocks/signup-03/page.tsx" },
+    { "path": "registry/blocks/signup-03/icons.tsx", "type": "registry:component", "target": "@components/blocks/signup-03/icons.tsx" },
+    { "path": "registry/blocks/signup-03/signup-form.tsx", "type": "registry:component", "target": "@components/blocks/signup-03/signup-form.tsx" }
+  ],
+  "categories": ["authentication", "signup"]
+}

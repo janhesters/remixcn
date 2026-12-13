@@ -1,0 +1,8 @@
+{
+  "name": "breadcrumb",
+  "type": "registry:ui",
+  "title": "Breadcrumb",
+  "description": "A navigation landmark with an ordered list of native links, separators, the current page and an ellipsis.",
+  "registryDependencies": ["@remixcn/icons", "@remixcn/styles", "@remixcn/theme"],
+  "files": [{ "path": "registry/ui/breadcrumb.tsx", "type": "registry:ui", "target": "@ui/breadcrumb.tsx" }]
+}

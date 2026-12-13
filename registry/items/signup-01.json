@@ -1,0 +1,12 @@
+{
+  "name": "signup-01",
+  "type": "registry:block",
+  "title": "Signup 01",
+  "description": "A simple signup form.",
+  "registryDependencies": ["@remixcn/button", "@remixcn/card", "@remixcn/field", "@remixcn/input", "@remixcn/styles"],
+  "files": [
+    { "path": "registry/blocks/signup-01/page.tsx", "type": "registry:component", "target": "@components/blocks/signup-01/page.tsx" },
+    { "path": "registry/blocks/signup-01/signup-form.tsx", "type": "registry:component", "target": "@components/blocks/signup-01/signup-form.tsx" }
+  ],
+  "categories": ["authentication", "signup"]
+}

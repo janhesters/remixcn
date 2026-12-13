@@ -1,0 +1,13 @@
+{
+  "name": "signup-05",
+  "type": "registry:block",
+  "title": "Signup 05",
+  "description": "A simple signup form with social providers.",
+  "registryDependencies": ["@remixcn/button", "@remixcn/field", "@remixcn/icons", "@remixcn/input", "@remixcn/styles"],
+  "files": [
+    { "path": "registry/blocks/signup-05/page.tsx", "type": "registry:component", "target": "@components/blocks/signup-05/page.tsx" },
+    { "path": "registry/blocks/signup-05/icons.tsx", "type": "registry:component", "target": "@components/blocks/signup-05/icons.tsx" },
+    { "path": "registry/blocks/signup-05/signup-form.tsx", "type": "registry:component", "target": "@components/blocks/signup-05/signup-form.tsx" }
+  ],
+  "categories": ["authentication", "signup"]
+}

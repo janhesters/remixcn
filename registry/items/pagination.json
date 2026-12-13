@@ -1,0 +1,8 @@
+{
+  "name": "pagination",
+  "type": "registry:ui",
+  "title": "Pagination",
+  "description": "Native page links with the current page, Previous and Next, an ellipsis, and turned-off boundary links. No JavaScript needed.",
+  "registryDependencies": ["@remixcn/button", "@remixcn/icons", "@remixcn/styles", "@remixcn/theme"],
+  "files": [{ "path": "registry/ui/pagination.tsx", "type": "registry:ui", "target": "@ui/pagination.tsx" }]
+}

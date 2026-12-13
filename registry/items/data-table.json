@@ -1,0 +1,8 @@
+{
+  "name": "data-table",
+  "type": "registry:component",
+  "title": "Data Table",
+  "description": "A typed data table on Table: sorting, a text filter, pages, selection by row id across pages, controlled state, server results, and loading, error and empty states, without a table engine.",
+  "registryDependencies": ["@remixcn/button", "@remixcn/checkbox", "@remixcn/dropdown-menu", "@remixcn/icons", "@remixcn/input", "@remixcn/label", "@remixcn/native-select", "@remixcn/pagination", "@remixcn/spinner", "@remixcn/styles", "@remixcn/table"],
+  "files": [{ "path": "registry/examples/data-table.tsx", "type": "registry:component", "target": "@components/data-table.tsx" }]
+}

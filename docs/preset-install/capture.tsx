@@ -350,7 +350,7 @@ interface Result {
 /** Installs every preset, captures each beside Create and returns the measures. */
 async function capture(): Promise<Result[]> {
   let { bin } = packCli(scratch)
-  await run([bin, 'build', join(root, 'registry.json'), '--output', join(scratch, 'r')], scratch)
+  await run([join(root, 'scripts/build-registry.ts'), root, '--out', join(scratch, 'r')], scratch)
   let registry = await serveRegistry(join(scratch, 'r'), '/remixcn/r/')
   let site = await createDocsSite()
   let docs = await listen((request) => site.fetch(request))

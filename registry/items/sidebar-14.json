@@ -1,0 +1,12 @@
+{
+  "name": "sidebar-14",
+  "type": "registry:block",
+  "title": "Sidebar 14",
+  "description": "A sidebar on the right.",
+  "registryDependencies": ["@remixcn/breadcrumb", "@remixcn/icons", "@remixcn/sidebar", "@remixcn/styles"],
+  "files": [
+    { "path": "registry/blocks/sidebar-14/page.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-14/page.tsx" },
+    { "path": "registry/blocks/sidebar-14/app-sidebar.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-14/app-sidebar.tsx" }
+  ],
+  "categories": ["sidebar", "dashboard"]
+}

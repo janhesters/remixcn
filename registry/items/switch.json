@@ -1,0 +1,8 @@
+{
+  "name": "switch",
+  "type": "registry:ui",
+  "title": "Switch",
+  "description": "A native checkbox with the switch role, drawn as a track and a thumb in two sizes.",
+  "registryDependencies": ["@remixcn/styles", "@remixcn/theme", "@remixcn/unchecked-value"],
+  "files": [{ "path": "registry/ui/switch.tsx", "type": "registry:ui", "target": "@ui/switch.tsx" }]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "toggle",
+  "type": "registry:ui",
+  "title": "Toggle",
+  "description": "A native button that turns on and off, with a literal aria-pressed, in two variants and three sizes.",
+  "registryDependencies": ["@remixcn/styles", "@remixcn/theme"],
+  "files": [{ "path": "registry/ui/toggle.tsx", "type": "registry:ui", "target": "@ui/toggle.tsx" }]
+}

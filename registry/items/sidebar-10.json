@@ -1,0 +1,19 @@
+{
+  "name": "sidebar-10",
+  "type": "registry:block",
+  "title": "Sidebar 10",
+  "description": "A sidebar in a popover.",
+  "registryDependencies": ["@remixcn/breadcrumb", "@remixcn/button", "@remixcn/dropdown-menu", "@remixcn/icons", "@remixcn/popover", "@remixcn/separator", "@remixcn/sidebar", "@remixcn/styles"],
+  "files": [
+    { "path": "registry/blocks/sidebar-10/page.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-10/page.tsx" },
+    { "path": "registry/blocks/sidebar-10/app-sidebar.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-10/app-sidebar.tsx" },
+    { "path": "registry/blocks/sidebar-10/icons.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-10/icons.tsx" },
+    { "path": "registry/blocks/sidebar-10/nav-actions.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-10/nav-actions.tsx" },
+    { "path": "registry/blocks/sidebar-10/nav-favorites.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-10/nav-favorites.tsx" },
+    { "path": "registry/blocks/sidebar-10/nav-main.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-10/nav-main.tsx" },
+    { "path": "registry/blocks/sidebar-10/nav-secondary.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-10/nav-secondary.tsx" },
+    { "path": "registry/blocks/sidebar-10/nav-workspaces.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-10/nav-workspaces.tsx" },
+    { "path": "registry/blocks/sidebar-10/team-switcher.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-10/team-switcher.tsx" }
+  ],
+  "categories": ["sidebar", "dashboard"]
+}

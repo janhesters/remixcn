@@ -1,0 +1,8 @@
+{
+  "name": "avatar",
+  "type": "registry:ui",
+  "title": "Avatar",
+  "description": "An image with a fallback while it loads or when it fails, plus a corner badge, groups and a count.",
+  "registryDependencies": ["@remixcn/theme"],
+  "files": [{ "path": "registry/ui/avatar.tsx", "type": "registry:ui", "target": "@ui/avatar.tsx" }]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "sidebar-12",
+  "type": "registry:block",
+  "title": "Sidebar 12",
+  "description": "A sidebar with a calendar.",
+  "registryDependencies": ["@remixcn/avatar", "@remixcn/breadcrumb", "@remixcn/calendar", "@remixcn/civil-date", "@remixcn/dropdown-menu", "@remixcn/icons", "@remixcn/separator", "@remixcn/sidebar"],
+  "files": [
+    { "path": "registry/blocks/sidebar-12/page.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-12/page.tsx" },
+    { "path": "registry/blocks/sidebar-12/app-sidebar.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-12/app-sidebar.tsx" },
+    { "path": "registry/blocks/sidebar-12/calendars.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-12/calendars.tsx" },
+    { "path": "registry/blocks/sidebar-12/date-picker.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-12/date-picker.tsx" },
+    { "path": "registry/blocks/sidebar-12/icons.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-12/icons.tsx" },
+    { "path": "registry/blocks/sidebar-12/nav-user.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-12/nav-user.tsx" }
+  ],
+  "categories": ["sidebar", "dashboard"]
+}

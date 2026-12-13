@@ -1,0 +1,8 @@
+{
+  "name": "bubble",
+  "type": "registry:ui",
+  "title": "Bubble",
+  "description": "A message surface in seven looks that sizes to its text, aligns to either side, groups, and carries reactions, with bubbleContentVariants() for links and buttons.",
+  "registryDependencies": ["@remixcn/styles", "@remixcn/theme"],
+  "files": [{ "path": "registry/ui/bubble.tsx", "type": "registry:ui", "target": "@ui/bubble.tsx" }]
+}

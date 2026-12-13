@@ -60,7 +60,7 @@
   "aiElements": {
     "index": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/meta.json",
     "docsPages": 21,
-    "note": "The 21 Base pages that apps/v4/content/docs/ai-elements/base/meta.json lists at the shadcn commit. Each pattern composes base entries and ships as a registry:component recipe in registry/examples, so the installer and MCP server need nothing new. Its source links its page, and its example the page's demo in apps/v4/examples/base. Message installs as ai-message, so the base message item keeps its name. R-1154 adds the patterns that Jan's C-978 answer had left out of the first release; Blocks stay out. A pattern ships once its batch's ticket adds it to registry.json."
+    "note": "The 21 Base pages that apps/v4/content/docs/ai-elements/base/meta.json lists at the shadcn commit. Each pattern composes base entries and ships as a registry:component recipe in registry/examples, so the installer and MCP server need nothing new. Its source links its page, and its example the page's demo in apps/v4/examples/base. Message installs as ai-message, so the base message item keeps its name. R-1154 adds the patterns that Jan's C-978 answer had left out of the first release; Blocks stay out. A pattern ships once its batch's ticket adds its file to registry/items/"
   },
   "upstreamImportNotes": {
     "cn": "shadcn's class-name helper (clsx and tailwind-merge) for Tailwind classes.",
@@ -2671,7 +2671,7 @@
   "handover": {
     "request": "R-1154",
     "date": "2026-11-30",
-    "note": "The base entries registry.json lacked when RemixCN moved to the DealBill team, each with the ticket that owns its payload. A catalog entry alone installs nothing. An entry that ships since names the PR that delivered it.",
+    "note": "The base entries the registry lacked when RemixCN moved to the DealBill team, each with the ticket that owns its payload. A catalog entry alone installs nothing. An entry that ships since names the PR that delivered it.",
     "absent": [
       {
         "name": "chart",

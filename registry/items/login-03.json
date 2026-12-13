@@ -1,0 +1,13 @@
+{
+  "name": "login-03",
+  "type": "registry:block",
+  "title": "Login 03",
+  "description": "A login page with a muted background color.",
+  "registryDependencies": ["@remixcn/button", "@remixcn/card", "@remixcn/field", "@remixcn/icons", "@remixcn/input", "@remixcn/styles"],
+  "files": [
+    { "path": "registry/blocks/login-03/page.tsx", "type": "registry:component", "target": "@components/blocks/login-03/page.tsx" },
+    { "path": "registry/blocks/login-03/icons.tsx", "type": "registry:component", "target": "@components/blocks/login-03/icons.tsx" },
+    { "path": "registry/blocks/login-03/login-form.tsx", "type": "registry:component", "target": "@components/blocks/login-03/login-form.tsx" }
+  ],
+  "categories": ["authentication", "login"]
+}

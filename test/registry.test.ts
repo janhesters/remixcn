@@ -12,6 +12,7 @@ import { createAssetServer } from 'remix/assets'
 import { after, before, describe, it } from 'remix/test'
 import { registryItemSchema, registrySchema } from 'shadcn/schema'
 
+import { readRegistryManifest } from '../scripts/registry-manifest.ts'
 import { tsc } from '../scripts/typescript.ts'
 import { startMcp } from './mcp-client.ts'
 import { serveRegistry } from './static-server.ts'
@@ -171,16 +172,35 @@ describe('the built registry', () => {
     assert.equal((await fetch(`${registry.url}../registry.json`)).status, 404)
   })
 
-  it("passes shadcn's registry validator, as does the workspace registry.json", { timeout: 60_000 }, () => {
-    for (let workspace of [fixture, root]) {
-      let result = spawnSync(process.execPath, [shadcn, 'registry', 'validate', '--cwd', workspace], {
-        encoding: 'utf8',
-      })
+  it(
+    "passes shadcn's registry validator, as does the registry the workspace's item files assemble",
+    { timeout: 60_000 },
+    () => {
+      // shadcn reads a root registry.json, so the workspace's assembled manifest goes beside links to its files.
+      let assembled = mkdtempSync(join(tmpdir(), 'remixcn-assembled-'))
+      try {
+        for (let entry of ['registry', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'package.json'])
+          symlinkSync(join(root, entry), join(assembled, entry))
+        let { registry } = readRegistryManifest(root)
+        writeFileSync(join(assembled, 'registry.json'), JSON.stringify(registry, null, 2))
 
-      assert.equal(result.status, 0, result.stdout + result.stderr)
-      assert.match(result.stdout + result.stderr, /Registry is valid/)
-    }
-  })
+        for (let [workspace, items] of [
+          [fixture, 4],
+          [assembled, registry.items.length],
+        ] as const) {
+          let result = spawnSync(process.execPath, [shadcn, 'registry', 'validate', '--cwd', workspace], {
+            encoding: 'utf8',
+          })
+
+          assert.equal(result.status, 0, result.stdout + result.stderr)
+          assert.match(result.stdout + result.stderr, /Registry is valid/)
+          assert.match(result.stdout + result.stderr, new RegExp(`Checked 1 registry file and ${items} items`))
+        }
+      } finally {
+        rmSync(assembled, { recursive: true, force: true })
+      }
+    },
+  )
 
   it("lets shadcn's MCP server list, search and view the items", { timeout: 60_000 }, async () => {
     let mcp = startMcp(shadcn, createApp('mcp', true))

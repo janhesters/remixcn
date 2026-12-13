@@ -1,0 +1,8 @@
+{
+  "name": "plan",
+  "type": "registry:component",
+  "title": "Plan",
+  "description": "A plan on Trace: a title and progress such as 2 of 4 done, steps that are done, running or not started, actions beside it and a footer under it. It runs while it streams and stays as open as the reader left it.",
+  "registryDependencies": ["@remixcn/button", "@remixcn/collapsible", "@remixcn/icons", "@remixcn/styles", "@remixcn/trace"],
+  "files": [{ "path": "registry/examples/plan.tsx", "type": "registry:component", "target": "@components/plan.tsx" }]
+}

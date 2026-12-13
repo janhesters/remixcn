@@ -1,0 +1,8 @@
+{
+  "name": "use-mobile",
+  "type": "registry:lib",
+  "title": "Mobile breakpoint",
+  "description": "Tells whether the viewport is narrower than shadcn's 48rem mobile breakpoint, now or as it changes, with the media query the CSS uses too.",
+  "registryDependencies": ["@remixcn/licenses"],
+  "files": [{ "path": "registry/lib/use-mobile.ts", "type": "registry:lib", "target": "@lib/use-mobile.ts" }]
+}

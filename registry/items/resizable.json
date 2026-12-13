@@ -1,0 +1,8 @@
+{
+  "name": "resizable",
+  "type": "registry:ui",
+  "title": "Resizable",
+  "description": "Panel groups that resize with the pointer and the keyboard: rows, columns and nested groups, minimum, maximum and default sizes, collapsible panels, and layout events.",
+  "registryDependencies": ["@remixcn/styles", "@remixcn/theme"],
+  "files": [{ "path": "registry/ui/resizable.tsx", "type": "registry:ui", "target": "@ui/resizable.tsx" }]
+}

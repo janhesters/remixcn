@@ -1,0 +1,8 @@
+{
+  "name": "drawer",
+  "type": "registry:ui",
+  "title": "Drawer",
+  "description": "A native dialog on any edge of the screen that follows mouse, touch and pen drags: swipe it closed or between snap points, with buttons that do the same from the keyboard.",
+  "registryDependencies": ["@remixcn/dialog", "@remixcn/styles", "@remixcn/theme"],
+  "files": [{ "path": "registry/ui/drawer.tsx", "type": "registry:ui", "target": "@ui/drawer.tsx" }]
+}

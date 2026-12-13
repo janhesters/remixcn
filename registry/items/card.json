@@ -1,0 +1,8 @@
+{
+  "name": "card",
+  "type": "registry:ui",
+  "title": "Card",
+  "description": "A surface with a header, title, description, action, content and footer, in two sizes.",
+  "registryDependencies": ["@remixcn/theme"],
+  "files": [{ "path": "registry/ui/card.tsx", "type": "registry:ui", "target": "@ui/card.tsx" }]
+}

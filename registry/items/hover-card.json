@@ -1,0 +1,8 @@
+{
+  "name": "hover-card",
+  "type": "registry:ui",
+  "title": "Hover Card",
+  "description": "Previews what's behind a link while the pointer rests on it or it has keyboard focus. The card can be hovered, and touch follows the link.",
+  "registryDependencies": ["@remixcn/anchor-position", "@remixcn/hover-intent", "@remixcn/layer", "@remixcn/portal", "@remixcn/styles", "@remixcn/theme", "@remixcn/top-layer"],
+  "files": [{ "path": "registry/ui/hover-card.tsx", "type": "registry:ui", "target": "@ui/hover-card.tsx" }]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "hover-intent",
+  "type": "registry:lib",
+  "title": "Hover intent",
+  "description": "Opens a popup while the pointer rests on its trigger or it has keyboard focus, with delays, a safe path to the popup and no opening on touch.",
+  "registryDependencies": ["@remixcn/licenses"],
+  "files": [{ "path": "registry/lib/hover-intent.ts", "type": "registry:lib", "target": "@lib/hover-intent.ts" }]
+}

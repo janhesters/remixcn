@@ -1,0 +1,19 @@
+{
+  "name": "sidebar-16",
+  "type": "registry:block",
+  "title": "Sidebar 16",
+  "description": "A sidebar with a sticky site header.",
+  "registryDependencies": ["@remixcn/avatar", "@remixcn/breadcrumb", "@remixcn/dropdown-menu", "@remixcn/icons", "@remixcn/label", "@remixcn/separator", "@remixcn/sidebar", "@remixcn/styles"],
+  "files": [
+    { "path": "registry/blocks/sidebar-16/page.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-16/page.tsx" },
+    { "path": "registry/blocks/sidebar-16/app-sidebar.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-16/app-sidebar.tsx" },
+    { "path": "registry/blocks/sidebar-16/icons.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-16/icons.tsx" },
+    { "path": "registry/blocks/sidebar-16/nav-main.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-16/nav-main.tsx" },
+    { "path": "registry/blocks/sidebar-16/nav-projects.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-16/nav-projects.tsx" },
+    { "path": "registry/blocks/sidebar-16/nav-secondary.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-16/nav-secondary.tsx" },
+    { "path": "registry/blocks/sidebar-16/nav-user.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-16/nav-user.tsx" },
+    { "path": "registry/blocks/sidebar-16/search-form.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-16/search-form.tsx" },
+    { "path": "registry/blocks/sidebar-16/site-header.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-16/site-header.tsx" }
+  ],
+  "categories": ["sidebar", "dashboard"]
+}

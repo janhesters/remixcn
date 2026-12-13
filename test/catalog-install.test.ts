@@ -17,16 +17,15 @@ import { after, before, describe, it } from 'remix/test'
 import { installedFiles } from '../apps/docs/app/reference.ts'
 import { isIconVariant } from '../packages/cli/src/registry.ts'
 import { allowsJsx, findScriptImports } from '../packages/cli/src/source.ts'
+import { readRegistryItems } from '../scripts/registry-manifest.ts'
 import { tsc } from '../scripts/typescript.ts'
-import { inPool, installInto, packCli, runNode } from './packed-cli.ts'
+import { buildWorkspaceRegistry, inPool, installInto, packCli, runNode } from './packed-cli.ts'
 import { serveRegistry } from './static-server.ts'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const installed = 'app/ui/public'
 const fixture = JSON.parse(readFileSync(join(root, 'test/fixtures/consumer-app/package.json'), 'utf8'))
-const names: string[] = JSON.parse(readFileSync(join(root, 'registry.json'), 'utf8')).items.map(
-  (item: { name: string }) => item.name,
-)
+const names = readRegistryItems(root).map((item) => item.name)
 /** The items one app takes together: every item but the icon libraries', which each replace icons.tsx. */
 const together = names.filter((name) => !isIconVariant(name))
 
@@ -71,7 +70,7 @@ describe('the full catalog in clean consumer apps', () => {
       bin = packCli(scratch).bin
 
       let out = join(scratch, 'site/r')
-      let build = await runNode([bin, 'build', join(root, 'registry.json'), '--output', out], scratch)
+      let build = await buildWorkspaceRegistry(out, scratch)
       assert.equal(build.status, 0, build.stdout + build.stderr)
       registry = await serveRegistry(out, '/remixcn/r/')
 

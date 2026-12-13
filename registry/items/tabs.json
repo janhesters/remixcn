@@ -1,0 +1,8 @@
+{
+  "name": "tabs",
+  "type": "registry:ui",
+  "title": "Tabs",
+  "description": "A tab list with one tab stop and arrow-key navigation, manual or automatic activation, default and line variants, in rows or columns.",
+  "registryDependencies": ["@remixcn/composite", "@remixcn/styles", "@remixcn/theme"],
+  "files": [{ "path": "registry/ui/tabs.tsx", "type": "registry:ui", "target": "@ui/tabs.tsx" }]
+}

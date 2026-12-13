@@ -1,0 +1,8 @@
+{
+  "name": "textarea",
+  "type": "registry:ui",
+  "title": "Textarea",
+  "description": "A native textarea that grows with its text where the browser supports it.",
+  "registryDependencies": ["@remixcn/aria", "@remixcn/styles", "@remixcn/theme"],
+  "files": [{ "path": "registry/ui/textarea.tsx", "type": "registry:ui", "target": "@ui/textarea.tsx" }]
+}

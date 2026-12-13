@@ -1,14 +1,16 @@
 // The site's catalog of blocks, read at build time on the server from the
-// catalog and registry.json: each category that ships, its blocks in the
+// catalog and the registry's items: each category that ships, its blocks in the
 // catalog's order, and each block's files, add command and preview URL. The
 // browse pages and the preview pages both read it, so a block that ships
 // shows in both, and a category shows once its first block ships.
 import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 
 import type { Handle, RemixNode } from 'remix/component'
 
 import type { RegistryItem } from '../../../packages/cli/src/registry.ts'
 import { defaultDirectories } from '../../../packages/cli/src/init.ts'
+import { readRegistryItems } from '../../../scripts/registry-manifest.ts'
 import { itemUrl } from './install.ts'
 import type { FileTreeEntry } from './public/block-viewer.tsx'
 import { href } from './site.ts'
@@ -125,7 +127,7 @@ function installsTo(target: string | undefined, path: string): string {
   return placeholder ? `${defaultDirectories.components}/${placeholder[1]}` : path
 }
 
-/** Builds the site's blocks from the catalog and the items registry.json ships. */
+/** Builds the site's blocks from the catalog and the items the registry ships. */
 export function siteBlocks(
   catalog: CatalogBlocks,
   items: RegistryItem[],
@@ -173,7 +175,7 @@ export function siteBlocks(
 /** The categories that ship, with their blocks. */
 export const blockCategories: SiteCategory[] = siteBlocks(
   readJson<{ blocks: CatalogBlocks }>('registry/catalog.json').blocks,
-  readJson<{ items: RegistryItem[] }>('registry.json').items,
+  readRegistryItems(fileURLToPath(root)),
   (path) => readFileSync(new URL(path, root), 'utf8'),
 )
 

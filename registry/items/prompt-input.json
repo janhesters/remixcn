@@ -1,0 +1,8 @@
+{
+  "name": "prompt-input",
+  "type": "registry:component",
+  "title": "Prompt Input",
+  "description": "The field people message an agent with: a native form with an Input Group textarea, attached files as Attachment chips, room for the Model Selector menus, and a send button. Enter sends and Shift+Enter adds a line.",
+  "registryDependencies": ["@remixcn/attachment", "@remixcn/button", "@remixcn/icons", "@remixcn/input-group", "@remixcn/model-selector", "@remixcn/styles"],
+  "files": [{ "path": "registry/examples/prompt-input.tsx", "type": "registry:component", "target": "@components/prompt-input.tsx" }]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "layer",
+  "type": "registry:lib",
+  "title": "Dismissable layer",
+  "description": "A stack of open popups: Escape and outside presses dismiss the topmost layer, with nested and parallel layers.",
+  "registryDependencies": ["@remixcn/licenses"],
+  "files": [{ "path": "registry/lib/layer.ts", "type": "registry:lib", "target": "@lib/layer.ts" }]
+}

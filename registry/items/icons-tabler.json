@@ -1,0 +1,11 @@
+{
+  "name": "icons-tabler",
+  "type": "registry:lib",
+  "title": "Icons (Tabler Icons)",
+  "description": "RemixCN's icons and Icon wrapper drawn from Tabler Icons, with its license texts, for a preset that names it. It installs where icons.tsx goes.",
+  "registryDependencies": ["@remixcn/licenses"],
+  "files": [
+    { "path": "registry/lib/icons-tabler.tsx", "type": "registry:lib", "target": "@lib/icons.tsx" },
+    { "path": "registry/presets/icons/tabler/LICENSE", "type": "registry:file", "target": "@lib/remixcn/presets/icons/tabler/LICENSE" }
+  ]
+}

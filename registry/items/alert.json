@@ -1,0 +1,8 @@
+{
+  "name": "alert",
+  "type": "registry:ui",
+  "title": "Alert",
+  "description": "A callout with an optional icon, title, description and action, whose live role follows the message's urgency.",
+  "registryDependencies": ["@remixcn/theme"],
+  "files": [{ "path": "registry/ui/alert.tsx", "type": "registry:ui", "target": "@ui/alert.tsx" }]
+}

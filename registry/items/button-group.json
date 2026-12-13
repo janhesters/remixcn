@@ -1,0 +1,8 @@
+{
+  "name": "button-group",
+  "type": "registry:ui",
+  "title": "Button Group",
+  "description": "Joins buttons, inputs, text and separators into one control, in a row or a column.",
+  "registryDependencies": ["@remixcn/styles", "@remixcn/theme"],
+  "files": [{ "path": "registry/ui/button-group.tsx", "type": "registry:ui", "target": "@ui/button-group.tsx" }]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "modal",
+  "type": "registry:lib",
+  "title": "Modal inertness and scroll lock",
+  "description": "Stops page scrolling and makes everything outside a modal popup inert, and restores both when it closes.",
+  "registryDependencies": ["@remixcn/licenses"],
+  "files": [{ "path": "registry/lib/modal.ts", "type": "registry:lib", "target": "@lib/modal.ts" }]
+}

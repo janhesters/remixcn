@@ -1,0 +1,8 @@
+{
+  "name": "sheet",
+  "type": "registry:ui",
+  "title": "Sheet",
+  "description": "A Dialog that slides in from the top, right, bottom or left edge of the screen.",
+  "registryDependencies": ["@remixcn/button", "@remixcn/dialog", "@remixcn/icons", "@remixcn/styles", "@remixcn/theme"],
+  "files": [{ "path": "registry/ui/sheet.tsx", "type": "registry:ui", "target": "@ui/sheet.tsx" }]
+}

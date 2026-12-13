@@ -1,0 +1,15 @@
+{
+  "name": "sidebar-06",
+  "type": "registry:block",
+  "title": "Sidebar 06",
+  "description": "A sidebar with submenus as dropdowns.",
+  "registryDependencies": ["@remixcn/breadcrumb", "@remixcn/button", "@remixcn/card", "@remixcn/dropdown-menu", "@remixcn/icons", "@remixcn/separator", "@remixcn/sidebar", "@remixcn/styles"],
+  "files": [
+    { "path": "registry/blocks/sidebar-06/page.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-06/page.tsx" },
+    { "path": "registry/blocks/sidebar-06/app-sidebar.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-06/app-sidebar.tsx" },
+    { "path": "registry/blocks/sidebar-06/icons.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-06/icons.tsx" },
+    { "path": "registry/blocks/sidebar-06/nav-main.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-06/nav-main.tsx" },
+    { "path": "registry/blocks/sidebar-06/sidebar-opt-in-form.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-06/sidebar-opt-in-form.tsx" }
+  ],
+  "categories": ["sidebar", "dashboard"]
+}

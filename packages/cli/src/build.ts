@@ -26,8 +26,17 @@ import { buildRegistry, checkRegistry, checkSourcePath, defaultServedUrl } from 
 import type { Catalog, Registry, RegistrySource } from './registry.ts'
 import { allowsJsx, findCssImports, findScriptImports } from './source.ts'
 
+/** A registry the build reads, with where each of its problems needs fixing. */
+export interface RegistryInput {
+  registry: unknown
+  /** What the input's own checks call the registry, such as registry.json. */
+  label: string
+  /** Names the file to fix before a problem the contracts find. */
+  locate: (problem: string) => string
+}
+
 export interface RegistryBuild {
-  /** The folder that holds registry.json and registry/catalog.json. */
+  /** The folder that holds registry/catalog.json and, unless `readInput` reads the registry, registry.json. */
   root: string
   out: string
   /** The Remix version the items are written for, recorded in each item's meta. */
@@ -36,8 +45,10 @@ export interface RegistryBuild {
   url?: string
   /** Reads the imports of each TypeScript file. The default needs no compiler. */
   readScriptImports?: (root: string, files: Map<string, string>) => Map<string, string[]>
-  /** Checks registry.json before anything else reads it. */
-  checkInput?: (registry: unknown) => string[]
+  /** Reads the registry, by default the root registry.json. A CliError it throws fails the build. */
+  readInput?: (root: string) => RegistryInput
+  /** Checks the registry before anything else reads it, with the input's label. */
+  checkInput?: (registry: unknown, label: string) => string[]
   /** Checks the output before it is written. */
   checkOutput?: (output: Map<string, string>) => string[]
 }
@@ -50,43 +61,47 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
+/** Checks one item's shape, the fields the registry contracts read, naming it by `at`. */
+export function checkItemShape(item: unknown, at: string): string[] {
+  if (!isRecord(item)) return [`${at} must be an object`]
+
+  let problems: string[] = []
+  for (let field of ['name', 'type'] as const)
+    if (typeof item[field] !== 'string') problems.push(`${at}.${field} must be text`)
+  for (let field of ['title', 'description', 'docs'] as const) {
+    if (item[field] !== undefined && typeof item[field] !== 'string') problems.push(`${at}.${field} must be text`)
+  }
+  for (let field of ['registryDependencies', 'dependencies', 'devDependencies', 'categories'] as const) {
+    let list = item[field]
+    if (list !== undefined && !(Array.isArray(list) && list.every((entry) => typeof entry === 'string'))) {
+      problems.push(`${at}.${field} must be a list of text`)
+    }
+  }
+  if (item.files !== undefined && !Array.isArray(item.files)) return [...problems, `${at}.files must be a list`]
+  ;(item.files ?? []).forEach((file: unknown, fileIndex: number) => {
+    if (
+      !isRecord(file) ||
+      typeof file.path !== 'string' ||
+      typeof file.type !== 'string' ||
+      typeof file.target !== 'string'
+    ) {
+      problems.push(`${at}.files.${fileIndex} needs a path, a type and a target`)
+    }
+  })
+  return problems
+}
+
 /** Checks the shape the registry contracts read, so a malformed registry.json fails with a reason. */
-export function checkRegistryShape(registry: unknown): string[] {
-  if (!isRecord(registry)) return ['registry.json must hold an object']
+export function checkRegistryShape(registry: unknown, file = 'registry.json'): string[] {
+  if (!isRecord(registry)) return [`${file} must hold an object`]
 
   let problems: string[] = []
   for (let field of ['name', 'homepage'] as const) {
-    if (typeof registry[field] !== 'string') problems.push(`registry.json: ${field} must be text`)
+    if (typeof registry[field] !== 'string') problems.push(`${file}: ${field} must be text`)
   }
-  if (!Array.isArray(registry.items)) return [...problems, 'registry.json: items must be a list']
+  if (!Array.isArray(registry.items)) return [...problems, `${file}: items must be a list`]
 
-  registry.items.forEach((item: unknown, index) => {
-    let at = `registry.json: items.${index}`
-    if (!isRecord(item)) return problems.push(`${at} must be an object`)
-    for (let field of ['name', 'type'] as const)
-      if (typeof item[field] !== 'string') problems.push(`${at}.${field} must be text`)
-    for (let field of ['title', 'description', 'docs'] as const) {
-      if (item[field] !== undefined && typeof item[field] !== 'string') problems.push(`${at}.${field} must be text`)
-    }
-    for (let field of ['registryDependencies', 'dependencies', 'devDependencies', 'categories'] as const) {
-      let list = item[field]
-      if (list !== undefined && !(Array.isArray(list) && list.every((entry) => typeof entry === 'string'))) {
-        problems.push(`${at}.${field} must be a list of text`)
-      }
-    }
-    if (item.files !== undefined && !Array.isArray(item.files)) return problems.push(`${at}.files must be a list`)
-    ;(item.files ?? []).forEach((file: unknown, fileIndex: number) => {
-      if (
-        !isRecord(file) ||
-        typeof file.path !== 'string' ||
-        typeof file.type !== 'string' ||
-        typeof file.target !== 'string'
-      ) {
-        problems.push(`${at}.files.${fileIndex} needs a path, a type and a target`)
-      }
-    })
-  })
-
+  registry.items.forEach((item: unknown, index) => problems.push(...checkItemShape(item, `${file}: items.${index}`)))
   return problems
 }
 
@@ -209,6 +224,17 @@ function writeOutput(out: string, output: Map<string, string | Uint8Array>) {
   }
 }
 
+/** Reads the root registry.json, as `remixcn build` names it. */
+function readRootRegistry(root: string): RegistryInput {
+  if (!existsSync(join(root, 'registry.json'))) fail(['registry.json does not exist'])
+  try {
+    let registry: unknown = JSON.parse(readFileSync(join(root, 'registry.json'), 'utf8'))
+    return { registry, label: 'registry.json', locate: (problem) => `registry.json: ${problem}` }
+  } catch (error) {
+    fail([`registry.json is not valid JSON: ${(error as Error).message}`])
+  }
+}
+
 /** Checks and builds the registry at `build.root`, then writes it to `build.out`. Returns the item names. */
 export function buildRegistryFolder(build: RegistryBuild): string[] {
   let { root, out } = build
@@ -216,17 +242,11 @@ export function buildRegistryFolder(build: RegistryBuild): string[] {
   let outputFolderProblems = checkOutputFolder(out)
   if (outputFolderProblems.length > 0) fail(outputFolderProblems, 'CONFLICT')
 
-  for (let file of ['registry.json', 'registry/catalog.json']) {
-    if (!existsSync(join(root, file))) fail([`${file} does not exist`])
-  }
+  let input = (build.readInput ?? readRootRegistry)(root)
+  let registry = input.registry as Registry
 
-  let registry: Registry
+  if (!existsSync(join(root, 'registry/catalog.json'))) fail(['registry/catalog.json does not exist'])
   let catalog: Catalog
-  try {
-    registry = JSON.parse(readFileSync(join(root, 'registry.json'), 'utf8'))
-  } catch (error) {
-    fail([`registry.json is not valid JSON: ${(error as Error).message}`])
-  }
   try {
     catalog = JSON.parse(readFileSync(join(root, 'registry/catalog.json'), 'utf8'))
   } catch (error) {
@@ -243,11 +263,11 @@ export function buildRegistryFolder(build: RegistryBuild): string[] {
     fail(['registry/catalog.json needs a namespace, a homepage, entries and helpers, and patterns as a list if any'])
   }
 
-  let inputProblems = (build.checkInput ?? checkRegistryShape)(registry)
+  let inputProblems = (build.checkInput ?? checkRegistryShape)(registry, input.label)
   if (inputProblems.length > 0) fail(inputProblems)
 
   let { files, problems: fileProblems } = readFiles(root, registry)
-  if (fileProblems.length > 0) fail(fileProblems.map((problem) => `registry.json: ${problem}`))
+  if (fileProblems.length > 0) fail(fileProblems.map(input.locate))
   let presetFiles = readPresetFiles(root)
   if (presetFiles.problems.length > 0) fail(presetFiles.problems)
 
@@ -258,7 +278,7 @@ export function buildRegistryFolder(build: RegistryBuild): string[] {
 
   let source: RegistrySource = { registry, catalog, files, imports }
   let problems = checkRegistry(source)
-  if (problems.length > 0) fail(problems.map((problem) => `registry.json: ${problem}`))
+  if (problems.length > 0) fail(problems.map(input.locate))
 
   let url = build.url ?? defaultServedUrl(registry.homepage)
   let urlProblem = checkServedUrl(url)

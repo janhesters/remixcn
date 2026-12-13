@@ -45,7 +45,7 @@ describe('check:components', () => {
     assert.match(result.stdout, /5 browser-reachable files/)
   })
 
-  it('fails a declared handover when registry.json is missing, since no owner can be checked', () => {
+  it('fails a declared handover when the registry has no manifest, since no owner can be checked', () => {
     let directory = copyFixture('clean')
     let catalogPath = join(directory, 'registry/catalog.json')
     let catalog = JSON.parse(readFileSync(catalogPath, 'utf8'))
@@ -57,7 +57,7 @@ describe('check:components', () => {
     assert.equal(result.status, 1, result.stdout)
     assert.match(
       result.stderr,
-      /registry\/catalog\.json: handover names owners for entries registry\.json lacks, but registry\.json is missing/,
+      /registry\/catalog\.json: handover names owners for entries the registry lacks, but neither registry\/manifest\.json nor registry\.json exists/,
     )
   })
 

@@ -1,0 +1,8 @@
+{
+  "name": "file-tree",
+  "type": "registry:component",
+  "title": "File Tree",
+  "description": "The files an agent changed, as folders that open: Collapsible folders and file buttons keyed by path, one tab stop with arrow keys and typeahead, and selection through your callbacks.",
+  "registryDependencies": ["@remixcn/collapsible", "@remixcn/composite", "@remixcn/icons", "@remixcn/styles"],
+  "files": [{ "path": "registry/examples/file-tree.tsx", "type": "registry:component", "target": "@components/file-tree.tsx" }]
+}

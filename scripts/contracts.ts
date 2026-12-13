@@ -107,7 +107,7 @@ export interface Catalog {
   blocks?: CatalogBlocks
   /** The charts gallery: shadcn's chart examples, by category, which ship in no registry item. */
   charts?: CatalogCharts
-  /** The base entries registry.json lacked at a handover, each with the ticket that owns it. */
+  /** The base entries the registry lacked at a handover, each with the ticket that owns it. */
   handover?: {
     request: string
     date: string
@@ -549,16 +549,16 @@ export function checkCatalogCharts(catalog: Catalog): string[] {
   return problems
 }
 
-/** Reports catalog blocks that registry.json doesn't ship: a category ships whole. */
+/** Reports catalog blocks that the registry doesn't ship: a category ships whole. */
 export function checkBlockInventory(catalog: Catalog, shipped: string[]): string[] {
   let shipping = new Set(shipped)
   return (catalog.blocks?.items ?? [])
     .filter(({ name }) => !shipping.has(name))
-    .map(({ name }) => `${name}: registry.json has no ${name} item, and its category ships`)
+    .map(({ name }) => `${name}: the registry has no ${name} item, and its category ships`)
 }
 
 /**
- * Checks the handover inventory against the items registry.json ships: every
+ * Checks the handover inventory against the items the registry ships: every
  * base entry without an item has an owner ticket, and an entry absent at the
  * handover that ships since names the PR that delivered it. A catalog entry
  * alone installs nothing, so this keeps each missing payload owned.
@@ -587,13 +587,13 @@ export function checkInventory(catalog: Catalog, shipped: string[]): string[] {
     } else if (delivered === undefined && shipping.has(name)) {
       problems.push(`handover: ${name} ships now, so it needs the PR that delivered it`)
     } else if (delivered !== undefined && !shipping.has(name)) {
-      problems.push(`handover: ${name} is marked delivered by ${delivered}, but registry.json has no ${name} item`)
+      problems.push(`handover: ${name} is marked delivered by ${delivered}, but the registry has no ${name} item`)
     }
   }
 
   let unowned = catalog.entries.filter(({ name }) => !shipping.has(name) && !listed.has(name))
   for (let { name } of unowned) {
-    problems.push(`${name}: registry.json has no ${name} item, and handover.absent names no owner for it`)
+    problems.push(`${name}: the registry has no ${name} item, and handover.absent names no owner for it`)
   }
 
   return problems

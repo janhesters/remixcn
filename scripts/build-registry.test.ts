@@ -1,5 +1,15 @@
 import { spawnSync } from 'node:child_process'
-import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import {
+  cpSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  renameSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -224,6 +234,160 @@ describe('build:registry', () => {
 
       assert.equal(result.status, 1, result.stdout)
       assert.match(result.stderr, problem)
+      assert.deepEqual(readTree(out), new Map([['registry.json', 'the previous build\n']]))
+      assert.deepEqual(readdirSync(parent), ['r'])
+    })
+  }
+})
+
+/** Moves a workspace's root registry.json into registry/manifest.json and one registry/items/<name>.json per item. */
+function splitManifest(workspace: string) {
+  let { items, ...header } = JSON.parse(readFileSync(join(workspace, 'registry.json'), 'utf8'))
+  rmSync(join(workspace, 'registry.json'))
+  writeFileSync(join(workspace, 'registry/manifest.json'), `${JSON.stringify(header, null, 2)}\n`)
+  mkdirSync(join(workspace, 'registry/items'))
+  for (let item of items) {
+    writeFileSync(join(workspace, `registry/items/${item.name}.json`), `${JSON.stringify(item, null, 2)}\n`)
+  }
+}
+
+/** The installable fixture with its items in files of their own, changed by `change`, built over an earlier output. */
+function buildSplit(change: (workspace: string) => void = () => {}) {
+  let directory = scratchDirectory()
+  let workspace = join(directory, 'workspace')
+  let out = join(directory, 'public/r')
+  cpSync(fixture, workspace, { recursive: true })
+  splitManifest(workspace)
+  change(workspace)
+
+  mkdirSync(out, { recursive: true })
+  writeFileSync(join(out, 'registry.json'), 'the previous build\n')
+
+  return { result: build(workspace, out), out, parent: join(directory, 'public'), workspace }
+}
+
+function editItem(workspace: string, name: string, change: (item: Record<string, any>) => void) {
+  let file = join(workspace, `registry/items/${name}.json`)
+  let item = JSON.parse(readFileSync(file, 'utf8'))
+  change(item)
+  writeFileSync(file, JSON.stringify(item))
+}
+
+describe('build:registry from item files (#1275)', () => {
+  it('writes the same bytes as the root registry.json of the same items, on every build', { timeout: 60_000 }, () => {
+    let fromRoot = join(scratchDirectory(), 'r')
+    assert.equal(build(fixture, fromRoot).status, 0)
+
+    let { result, out, workspace } = buildSplit()
+    assert.equal(result.status, 0, result.stderr)
+    assert.match(result.stdout, /✓ Built 4 items: button, cx, licenses, theme/)
+    assert.deepEqual(readTree(out), readTree(fromRoot))
+
+    assert.equal(build(workspace, out).status, 0)
+    assert.deepEqual(readTree(out), readTree(fromRoot))
+  })
+
+  it("builds an edit of one item from that item's file alone", { timeout: 60_000 }, () => {
+    let { result, out } = buildSplit((workspace) =>
+      editItem(workspace, 'cx', (item) => {
+        item.description = 'Joins class names.'
+      }),
+    )
+
+    assert.equal(result.status, 0, result.stderr)
+    assert.equal(JSON.parse(readFileSync(join(out, 'cx.json'), 'utf8')).description, 'Joins class names.')
+    let index = JSON.parse(readFileSync(join(out, 'registry.json'), 'utf8'))
+    assert.deepEqual(
+      index.items.map((item: { name: string }) => item.name),
+      ['button', 'cx', 'licenses', 'theme'],
+    )
+  })
+
+  for (let [name, change, problems] of [
+    [
+      'an item file that is not valid JSON',
+      (workspace) => writeFileSync(join(workspace, 'registry/items/cx.json'), '{ "name": "cx", }'),
+      [/✗ registry\/items\/cx\.json is not valid JSON/],
+    ],
+    [
+      "an item that shadcn's item schema rejects",
+      (workspace) =>
+        editItem(workspace, 'licenses', (item) => {
+          delete item.files[0].target
+        }),
+      [
+        /✗ registry\/items\/licenses\.json\.files\.0 needs a path, a type and a target/,
+        /✗ registry\/items\/licenses\.json: does not match shadcn's registry-item schema at files\.0\.target/,
+      ],
+    ],
+    [
+      'two files that hold one item',
+      (workspace) => cpSync(join(workspace, 'registry/items/cx.json'), join(workspace, 'registry/items/cx-copy.json')),
+      [
+        /✗ registry\/items\/cx-copy\.json and registry\/items\/cx\.json hold the same item cx: keep it in registry\/items\/cx\.json alone/,
+      ],
+    ],
+    [
+      'a file named after another item',
+      (workspace) =>
+        editItem(workspace, 'cx', (item) => {
+          item.name = 'classes'
+        }),
+      [/✗ registry\/items\/cx\.json holds the item classes: name the file classes\.json, after its item/],
+    ],
+    [
+      'an item that breaks the contracts',
+      (workspace) =>
+        editItem(workspace, 'button', (item) => {
+          item.registryDependencies = ['@remixcn/theme']
+        }),
+      [/✗ registry\/items\/button\.json: button: registry\/ui\/button\.tsx imports #remixcn\/lib\/cx\.ts from cx/],
+    ],
+    [
+      'an item name that the registry refuses',
+      (workspace) => {
+        editItem(workspace, 'cx', (item) => {
+          item.name = 'registry button'
+        })
+        renameSync(join(workspace, 'registry/items/cx.json'), join(workspace, 'registry/items/registry button.json'))
+      },
+      [/✗ registry\/items\/registry button\.json: registry button: item names are lowercase words joined by hyphens/],
+    ],
+    [
+      'a dependency cycle across item files',
+      (workspace) =>
+        editItem(workspace, 'cx', (item) => {
+          item.registryDependencies.push('@remixcn/button')
+        }),
+      [/✗ registry\/items\/: dependency cycle: button → cx → button/],
+    ],
+    [
+      'a header that names another registry',
+      (workspace) => {
+        let file = join(workspace, 'registry/manifest.json')
+        writeFileSync(file, JSON.stringify({ ...JSON.parse(readFileSync(file, 'utf8')), name: 'acme' }))
+      },
+      [/✗ registry\/manifest\.json: registry name must be "remixcn"/],
+    ],
+    [
+      'a header that lists items',
+      (workspace) => {
+        let file = join(workspace, 'registry/manifest.json')
+        writeFileSync(file, JSON.stringify({ ...JSON.parse(readFileSync(file, 'utf8')), items: [] }))
+      },
+      [/✗ registry\/manifest\.json: items don't belong in the header/],
+    ],
+    [
+      'a root registry.json beside the item files',
+      (workspace) => cpSync(join(fixture, 'registry.json'), join(workspace, 'registry.json')),
+      [/✗ registry\.json and registry\/manifest\.json both exist/],
+    ],
+  ] as Array<[string, (workspace: string) => void, RegExp[]]>) {
+    it(`fails on ${name}, naming the file to fix, without touching the output`, { timeout: 60_000 }, () => {
+      let { result, out, parent } = buildSplit(change)
+
+      assert.equal(result.status, 1, result.stdout)
+      for (let problem of problems) assert.match(result.stderr, problem)
       assert.deepEqual(readTree(out), new Map([['registry.json', 'the previous build\n']]))
       assert.deepEqual(readdirSync(parent), ['r'])
     })

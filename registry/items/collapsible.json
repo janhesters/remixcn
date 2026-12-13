@@ -1,0 +1,8 @@
+{
+  "name": "collapsible",
+  "type": "registry:ui",
+  "title": "Collapsible",
+  "description": "A native button that shows and hides a panel, open by default or controlled, with transitions that reduced motion turns off.",
+  "registryDependencies": ["@remixcn/theme"],
+  "files": [{ "path": "registry/ui/collapsible.tsx", "type": "registry:ui", "target": "@ui/collapsible.tsx" }]
+}

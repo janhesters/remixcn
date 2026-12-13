@@ -1,0 +1,13 @@
+{
+  "name": "login-05",
+  "type": "registry:block",
+  "title": "Login 05",
+  "description": "A simple email-only login page.",
+  "registryDependencies": ["@remixcn/button", "@remixcn/field", "@remixcn/icons", "@remixcn/input", "@remixcn/styles"],
+  "files": [
+    { "path": "registry/blocks/login-05/page.tsx", "type": "registry:component", "target": "@components/blocks/login-05/page.tsx" },
+    { "path": "registry/blocks/login-05/icons.tsx", "type": "registry:component", "target": "@components/blocks/login-05/icons.tsx" },
+    { "path": "registry/blocks/login-05/login-form.tsx", "type": "registry:component", "target": "@components/blocks/login-05/login-form.tsx" }
+  ],
+  "categories": ["authentication", "login"]
+}

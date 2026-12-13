@@ -1,0 +1,8 @@
+{
+  "name": "portal",
+  "type": "registry:lib",
+  "title": "Portal",
+  "description": "Renders a popup's surface into the page's body, or the dialog, popover or form around its owner, with Remix's Portal from Remix 3.4.0 on, keeping its context, text direction, theme and place in the Tab order. In an earlier Remix 3 it renders in place.",
+  "registryDependencies": ["@remixcn/focus-scope", "@remixcn/licenses"],
+  "files": [{ "path": "registry/lib/portal.tsx", "type": "registry:lib", "target": "@lib/portal.tsx" }]
+}

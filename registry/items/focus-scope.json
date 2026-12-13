@@ -1,0 +1,8 @@
+{
+  "name": "focus-scope",
+  "type": "registry:lib",
+  "title": "Focus scope",
+  "description": "Initial and return focus for popups, with a fallback when the trigger was removed or disabled.",
+  "registryDependencies": ["@remixcn/layer", "@remixcn/licenses"],
+  "files": [{ "path": "registry/lib/focus-scope.ts", "type": "registry:lib", "target": "@lib/focus-scope.ts" }]
+}

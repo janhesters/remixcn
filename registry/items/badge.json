@@ -1,0 +1,8 @@
+{
+  "name": "badge",
+  "type": "registry:ui",
+  "title": "Badge",
+  "description": "A small label in six variants, and badgeVariants() for links that look like badges.",
+  "registryDependencies": ["@remixcn/styles", "@remixcn/theme"],
+  "files": [{ "path": "registry/ui/badge.tsx", "type": "registry:ui", "target": "@ui/badge.tsx" }]
+}

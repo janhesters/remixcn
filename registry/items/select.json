@@ -1,0 +1,8 @@
+{
+  "name": "select",
+  "type": "registry:ui",
+  "title": "Select",
+  "description": "A button that opens a list of items over or beside it, with groups, keys, typing, single and multiple values, and a native select that holds the form value and works without JavaScript.",
+  "registryDependencies": ["@remixcn/anchor-position", "@remixcn/aria", "@remixcn/composite", "@remixcn/focus-scope", "@remixcn/icons", "@remixcn/layer", "@remixcn/modal", "@remixcn/portal", "@remixcn/styles", "@remixcn/theme", "@remixcn/top-layer"],
+  "files": [{ "path": "registry/ui/select.tsx", "type": "registry:ui", "target": "@ui/select.tsx" }]
+}

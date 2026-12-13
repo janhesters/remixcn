@@ -1,0 +1,17 @@
+{
+  "name": "sidebar-08",
+  "type": "registry:block",
+  "title": "Sidebar 08",
+  "description": "An inset sidebar with secondary navigation.",
+  "registryDependencies": ["@remixcn/avatar", "@remixcn/breadcrumb", "@remixcn/dropdown-menu", "@remixcn/icons", "@remixcn/separator", "@remixcn/sidebar", "@remixcn/styles"],
+  "files": [
+    { "path": "registry/blocks/sidebar-08/page.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-08/page.tsx" },
+    { "path": "registry/blocks/sidebar-08/app-sidebar.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-08/app-sidebar.tsx" },
+    { "path": "registry/blocks/sidebar-08/icons.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-08/icons.tsx" },
+    { "path": "registry/blocks/sidebar-08/nav-main.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-08/nav-main.tsx" },
+    { "path": "registry/blocks/sidebar-08/nav-projects.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-08/nav-projects.tsx" },
+    { "path": "registry/blocks/sidebar-08/nav-secondary.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-08/nav-secondary.tsx" },
+    { "path": "registry/blocks/sidebar-08/nav-user.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-08/nav-user.tsx" }
+  ],
+  "categories": ["sidebar", "dashboard"]
+}

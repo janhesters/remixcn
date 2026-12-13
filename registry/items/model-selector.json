@@ -1,0 +1,8 @@
+{
+  "name": "model-selector",
+  "type": "registry:component",
+  "title": "Model Selector",
+  "description": "Two Dropdown Menus on Input Group buttons: one picks the model the agent runs, grouped by provider, the other how hard it thinks. Each can send its choice with the form.",
+  "registryDependencies": ["@remixcn/dropdown-menu", "@remixcn/icons", "@remixcn/input-group", "@remixcn/styles"],
+  "files": [{ "path": "registry/examples/model-selector.tsx", "type": "registry:component", "target": "@components/model-selector.tsx" }]
+}

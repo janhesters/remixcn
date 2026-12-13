@@ -12,6 +12,7 @@ import { pages } from '../apps/docs/app/pages.ts'
 import { aliasImports, componentReference, entryOfImport } from '../apps/docs/app/reference.ts'
 import { catalogItems, checkSourceHeader } from './contracts.ts'
 import type { Catalog, CatalogItem } from './contracts.ts'
+import { readRegistryItems } from './registry-manifest.ts'
 import { readSources, rowCells } from './sources.ts'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
@@ -153,9 +154,7 @@ function rowCovers(row: string, file: string, title: string): boolean {
  */
 export function buildMatrix(): { rows: MatrixRow[]; problems: string[] } {
   let catalog = JSON.parse(read('registry/catalog.json')) as Catalog
-  let items = new Map(
-    (JSON.parse(read('registry.json')) as { items: RegistryItem[] }).items.map((item) => [item.name, item]),
-  )
+  let items = new Map(readRegistryItems(root).map((item) => [item.name, item as RegistryItem]))
   let assembled = readSources()
   let credits = sourceRows(assembled.text)
   let pagesByName = new Map(pages.flatMap((page) => (page.reference ? [[page.reference.name, page] as const] : [])))
@@ -178,7 +177,7 @@ export function buildMatrix(): { rows: MatrixRow[]; problems: string[] } {
     let item = items.get(entry.name)
     let page = pagesByName.get(entry.name)
     if (!item) {
-      problems.push(`${entry.name}: registry.json ships no payload for it`)
+      problems.push(`${entry.name}: the registry ships no payload for it`)
       continue
     }
     if (item.type !== expectedType[kind]) issues.push(`its payload is ${item.type}, not ${expectedType[kind]}`)
@@ -248,7 +247,7 @@ export function buildMatrix(): { rows: MatrixRow[]; problems: string[] } {
 
   for (let helper of catalog.helpers) {
     if (!items.has(helper.name) && !(helper.note ?? '').startsWith('Not shipped: ')) {
-      problems.push(`${helper.name}: registry.json leaves the helper out, and its note doesn't say why`)
+      problems.push(`${helper.name}: the registry leaves the helper out, and its note doesn't say why`)
     }
   }
 

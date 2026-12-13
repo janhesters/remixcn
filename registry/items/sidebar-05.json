@@ -1,0 +1,14 @@
+{
+  "name": "sidebar-05",
+  "type": "registry:block",
+  "title": "Sidebar 05",
+  "description": "A sidebar with collapsible submenus.",
+  "registryDependencies": ["@remixcn/breadcrumb", "@remixcn/icons", "@remixcn/label", "@remixcn/separator", "@remixcn/sidebar", "@remixcn/styles"],
+  "files": [
+    { "path": "registry/blocks/sidebar-05/page.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-05/page.tsx" },
+    { "path": "registry/blocks/sidebar-05/app-sidebar.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-05/app-sidebar.tsx" },
+    { "path": "registry/blocks/sidebar-05/icons.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-05/icons.tsx" },
+    { "path": "registry/blocks/sidebar-05/search-form.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-05/search-form.tsx" }
+  ],
+  "categories": ["sidebar", "dashboard"]
+}

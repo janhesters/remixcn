@@ -1,0 +1,8 @@
+{
+  "name": "direction",
+  "type": "registry:ui",
+  "title": "Direction",
+  "description": "Reads the text direction the browser gives an element from the native dir attribute on it or its ancestors.",
+  "registryDependencies": ["@remixcn/styles", "@remixcn/theme"],
+  "files": [{ "path": "registry/ui/direction.tsx", "type": "registry:ui", "target": "@ui/direction.tsx" }]
+}
