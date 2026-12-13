@@ -1,7 +1,9 @@
 // Assembles the complete SOURCES.md: the tracked file's shared credits, with
-// each block's row from sources/blocks/<block>.md in the table between its
-// block-sources markers, in the catalog's order. A block PR then changes only
-// its own file. The conformance matrix and the workspace tests read the same
+// each catalog entry's rows from sources/entries/<entry>.md, where it has one,
+// in the table between its entry-sources markers, and each block's row from
+// sources/blocks/<block>.md in the table between its block-sources markers,
+// both in the catalog's order. A migration or block PR then changes only its
+// own file. The conformance matrix and the workspace tests read the same
 // assembled text, and `bun run build:sources` writes it to dist/sources/,
 // with its relative links pointing back at the workspace's files.
 // Usage: node scripts/sources.ts [--out directory]
@@ -17,7 +19,18 @@ const workspaceRoot = fileURLToPath(new URL('..', import.meta.url))
 export const fragmentsDirectory = 'sources/blocks'
 export const begin = '<!-- block-sources:begin -->'
 export const end = '<!-- block-sources:end -->'
+export const entryFragmentsDirectory = 'sources/entries'
+export const entryBegin = '<!-- entry-sources:begin -->'
+export const entryEnd = '<!-- entry-sources:end -->'
 export const tableHeader = ['| RemixCN file | Upstream | What changed |', '| --- | --- | --- |']
+
+/** A catalog entry, with the files that are its own. */
+export interface SourceEntry {
+  name: string
+  title: string
+  target: string
+  exampleTarget?: string
+}
 
 export interface SourcesInput {
   /** The tracked SOURCES.md. */
@@ -26,23 +39,60 @@ export interface SourcesInput {
   blocks: string[]
   /** Each file of sources/blocks/ by its name, such as sidebar-07.md, with its text. */
   fragments: Record<string, string>
+  /** The catalog's entries, helpers and patterns, in its order. */
+  entries?: SourceEntry[]
+  /** Each file of sources/entries/ by its name, such as alert.md, with its text. */
+  entryFragments?: Record<string, string>
 }
 
 /** The trimmed cells of a Markdown table row, split at each pipe that no backslash escapes. */
 export function rowCells(row: string): string[] {
   return row
+    .trim()
     .replace(/^\|/, '')
     .replace(/(?<!\\)\|$/, '')
     .split(/(?<!\\)\|/)
     .map((cell) => cell.trim())
 }
 
+/** Whether a line is a table row, as GitHub reads one: it starts with a pipe, and its closing pipe is optional. */
+const isTableRow = (line: string) => line.trim().startsWith('|')
+
+/** Whether a first cell starts with a whole path in backticks, such as `registry/ui/alert.tsx`. */
+const startsWithPath = (cell: string) => /^`[^`\s]+`/.test(cell)
+
+/**
+ * The trimmed first cell of each table row of a text that starts with a path
+ * in backticks: the files the row credits, however the row pads its cells and
+ * whether or not it closes with a pipe.
+ */
+export function sourceRows(text: string): string[] {
+  return text
+    .split('\n')
+    .filter(isTableRow)
+    .map((line) => rowCells(line.trim())[0]!)
+    .filter(startsWithPath)
+}
+
+/**
+ * Whether a row's first cell credits `file`: by its path, by its file name
+ * after a first path in the same directory, or as `<name>-example.tsx for` a
+ * list of titles that holds the entry's.
+ */
+export function rowCovers(row: string, file: string, title: string): boolean {
+  if (row.includes(`\`${file}\``)) return true
+  let directory = file.slice(0, file.lastIndexOf('/') + 1)
+  let name = file.slice(directory.length)
+  if (row.startsWith(`\`${directory}`) && row.includes(`\`${name}\``)) return true
+  let titles = /^`registry\/examples\/<name>-example\.tsx` for (.+)$/.exec(row)?.[1]
+  return name.endsWith('-example.tsx') && titles !== undefined && titles.split(/, | and /).includes(title)
+}
+
 /** The columns of the Adapted files table: the RemixCN file, its upstream and what changed. */
 const columns = rowCells(tableHeader[0]!).length
 
-/** The rows of one block's file, or the problems that keep it from crediting `block`. */
-function fragmentRows(block: string, text: string): { rows: string[]; problems: string[] } {
-  let file = `${fragmentsDirectory}/${block}.md`
+/** The rows of one credit file, or the problems that keep it from crediting `first` in its first row. */
+function fragmentRows(file: string, first: string, text: string): { rows: string[]; problems: string[] } {
   let lines = text.split('\n')
   if (text.includes('\r') || lines.pop() !== '')
     return { rows: [], problems: [`${file} must use LF line ends and end with one`] }
@@ -51,66 +101,135 @@ function fragmentRows(block: string, text: string): { rows: string[]; problems: 
     lines[0] !== tableHeader[0] ||
     lines[1] !== tableHeader[1] ||
     rows.length === 0 ||
-    rows.some((row) => !/^\| `.+ \|$/.test(row))
+    rows.some((row) => !isTableRow(row))
   ) {
     return {
       rows: [],
       problems: [`${file} must hold the Adapted files table header and then one row per credited path, nothing else`],
     }
   }
-  if (rowCells(rows[0]!)[0] !== `\`registry/blocks/${block}/\``) {
-    return { rows: [], problems: [`${file} must credit \`registry/blocks/${block}/\` in its first row`] }
-  }
-  let incomplete = rows.flatMap((row, index) => {
+  let malformed = rows.flatMap((row, index) => {
     let cells = rowCells(row)
-    return cells.length === columns && cells.every((cell) => cell !== '') ? [] : [index + 1]
-  })
-  if (incomplete.length > 0) {
-    return {
-      rows: [],
-      problems: incomplete.map(
-        (row) => `${file} row ${row} must fill its three cells: the RemixCN file, its upstream and what changed`,
-      ),
+    if (cells.length !== columns || cells.some((cell) => cell === '')) {
+      return [`${file} row ${index + 1} must fill its three cells: the RemixCN file, its upstream and what changed`]
     }
+    if (!startsWithPath(cells[0]!)) {
+      return [`${file} row ${index + 1} must start its first cell with a path in backticks, such as \`${first}\``]
+    }
+    return []
+  })
+  if (malformed.length > 0) return { rows: [], problems: malformed }
+  if (rowCells(rows[0]!)[0] !== `\`${first}\``) {
+    return { rows: [], problems: [`${file} must credit \`${first}\` in its first row`] }
   }
   return { rows, problems: [] }
 }
 
+/** The names in `fragments` that aren't `<name>.md` of a known name. */
+function strayFragments(fragments: Record<string, string>, names: string[]): string[] {
+  let known = new Set(names)
+  return Object.keys(fragments)
+    .sort()
+    .filter((name) => !name.endsWith('.md') || !known.has(name.replace(/\.md$/, '')))
+}
+
 /**
- * The complete SOURCES.md and every problem with its parts: a block without
- * its file, a file without its block, a file that isn't one block's rows, and
- * missing or repeated markers. The text is the same bytes for the same input.
+ * Each problem of an entry's file that credits one of the catalog's entry
+ * paths, a target or an example, that another place credits too: SOURCES.md
+ * itself, another entry's file or a block's.
  */
-export function assembleSources({ root, blocks, fragments }: SourcesInput): { text: string; problems: string[] } {
+function duplicateCredits(places: Array<{ file: string; rows: string[] }>, entries: SourceEntry[]): string[] {
   let problems: string[] = []
-  let known = new Set(blocks)
-  for (let name of Object.keys(fragments).sort()) {
-    let block = name.replace(/\.md$/, '')
-    if (!name.endsWith('.md') || !known.has(block)) {
-      problems.push(`${fragmentsDirectory}/${name} credits no block of registry/catalog.json`)
+  for (let entry of entries) {
+    for (let path of [entry.target, entry.exampleTarget ?? []].flat()) {
+      let crediting = places.filter((place) => place.rows.some((row) => rowCovers(row, path, entry.title)))
+      for (let place of crediting) {
+        if (!place.file.startsWith(`${entryFragmentsDirectory}/`)) continue
+        let others = crediting.filter((other) => other !== place).map((other) => other.file)
+        if (others.length > 0) {
+          problems.push(
+            `${place.file} credits \`${path}\`, which ${others.join(' and ')} ${others.length === 1 ? 'credits' : 'credit'} too: keep one credit for it`,
+          )
+        }
+      }
     }
   }
+  return problems.sort((a, b) => a.localeCompare(b, 'en'))
+}
 
-  let rows: string[] = []
-  for (let block of blocks) {
-    let text = fragments[`${block}.md`]
-    if (text === undefined) {
-      problems.push(`${fragmentsDirectory}/${block}.md is missing: every block needs its credit row there`)
-      continue
-    }
-    let fragment = fragmentRows(block, text)
-    problems.push(...fragment.problems)
-    rows.push(...fragment.rows)
-  }
-
-  let from = root.indexOf(begin)
-  let to = root.indexOf(end)
-  if (from === -1 || to < from || root.indexOf(begin, from + 1) !== -1 || root.indexOf(end, to + 1) !== -1) {
-    problems.push(`SOURCES.md needs one ${begin} and one ${end} after it`)
-    return { text: root, problems }
+/** The root with `rows` as one table between `from` and `to`, or undefined without one pair of them. */
+function fillMarkers(root: string, from: string, to: string, rows: string[]): string | undefined {
+  let start = root.indexOf(from)
+  let stop = root.indexOf(to)
+  if (start === -1 || stop < start || root.indexOf(from, start + 1) !== -1 || root.indexOf(to, stop + 1) !== -1) {
+    return undefined
   }
   let table = ['', '', ...tableHeader, ...rows, '', ''].join('\n')
-  return { text: root.slice(0, from + begin.length) + table + root.slice(to), problems }
+  return root.slice(0, start + from.length) + table + root.slice(stop)
+}
+
+/**
+ * The complete SOURCES.md and every problem with its parts: a block without
+ * its file, a file without its block or entry, a file that isn't one block's
+ * or entry's rows, an entry's file that credits a target or example another
+ * place credits too, and missing or repeated markers. The text is the same
+ * bytes for the same input, whatever the order of its files.
+ */
+export function assembleSources({ root, blocks, fragments, entries = [], entryFragments = {} }: SourcesInput): {
+  text: string
+  problems: string[]
+} {
+  let problems: string[] = []
+  for (let name of strayFragments(fragments, blocks)) {
+    problems.push(`${fragmentsDirectory}/${name} credits no block of registry/catalog.json`)
+  }
+
+  let blockRows: string[] = []
+  let places: Array<{ file: string; rows: string[] }> = [{ file: 'SOURCES.md', rows: sourceRows(root) }]
+  for (let block of blocks) {
+    let file = `${fragmentsDirectory}/${block}.md`
+    let text = fragments[`${block}.md`]
+    if (text === undefined) {
+      problems.push(`${file} is missing: every block needs its credit row there`)
+      continue
+    }
+    let fragment = fragmentRows(file, `registry/blocks/${block}/`, text)
+    problems.push(...fragment.problems)
+    blockRows.push(...fragment.rows)
+    places.push({ file, rows: sourceRows(fragment.rows.join('\n')) })
+  }
+
+  for (let name of strayFragments(
+    entryFragments,
+    entries.map((entry) => entry.name),
+  )) {
+    problems.push(`${entryFragmentsDirectory}/${name} credits no entry of registry/catalog.json`)
+  }
+  let entryRows: string[] = []
+  for (let entry of entries) {
+    let text = entryFragments[`${entry.name}.md`]
+    if (text === undefined) continue
+    let file = `${entryFragmentsDirectory}/${entry.name}.md`
+    let fragment = fragmentRows(file, entry.target, text)
+    problems.push(...fragment.problems)
+    entryRows.push(...fragment.rows)
+    places.push({ file, rows: sourceRows(fragment.rows.join('\n')) })
+  }
+  problems.push(...duplicateCredits(places, entries))
+
+  let text = root
+  for (let [from, to, rows] of [
+    [entryBegin, entryEnd, entryRows],
+    [begin, end, blockRows],
+  ] as const) {
+    let filled = fillMarkers(text, from, to, rows)
+    if (filled === undefined) {
+      problems.push(`SOURCES.md needs one ${from} and one ${to} after it`)
+      return { text: root, problems }
+    }
+    text = filled
+  }
+  return { text, problems }
 }
 
 /**
@@ -126,16 +245,23 @@ export function rebaseLinks(text: string, base: string): string {
   )
 }
 
-/** Reads the tracked SOURCES.md, the catalog's blocks and their files from a workspace. */
+/** Reads the tracked SOURCES.md, the catalog's entries and blocks, and their files from a workspace. */
 export function readSourcesInput(directory = workspaceRoot): SourcesInput {
   let read = (file: string) => readFileSync(join(directory, file), 'utf8')
+  let readFolder = (folder: string) => {
+    let path = join(directory, folder)
+    let names = existsSync(path) ? readdirSync(path).sort() : []
+    return Object.fromEntries(names.map((name) => [name, read(`${folder}/${name}`)]))
+  }
   let catalog = JSON.parse(read('registry/catalog.json')) as Catalog
-  let folder = join(directory, fragmentsDirectory)
-  let names = existsSync(folder) ? readdirSync(folder).sort() : []
   return {
     root: read('SOURCES.md'),
     blocks: (catalog.blocks?.items ?? []).map((block) => block.name),
-    fragments: Object.fromEntries(names.map((name) => [name, read(`${fragmentsDirectory}/${name}`)])),
+    fragments: readFolder(fragmentsDirectory),
+    entries: [...catalog.entries, ...catalog.helpers, ...(catalog.patterns ?? [])].map(
+      ({ name, title, target, exampleTarget }) => ({ name, title, target, exampleTarget }),
+    ),
+    entryFragments: readFolder(entryFragmentsDirectory),
   }
 }
 

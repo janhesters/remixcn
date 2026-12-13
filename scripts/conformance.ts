@@ -13,7 +13,7 @@ import { aliasImports, componentReference, entryOfImport } from '../apps/docs/ap
 import { catalogItems, checkSourceHeader } from './contracts.ts'
 import type { Catalog, CatalogItem } from './contracts.ts'
 import { readRegistryItems } from './registry-manifest.ts'
-import { readSources, rowCells } from './sources.ts'
+import { readSources, rowCells, rowCovers, sourceRows } from './sources.ts'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const read = (file: string) => readFileSync(new URL(file, `file://${root}`), 'utf8')
@@ -125,25 +125,6 @@ function namesFile(text: string, file: string): boolean {
     text.includes(`\`${name}\``) ||
     (name.endsWith('-example.tsx') && text.includes('`registry/examples/<name>-example.tsx`'))
   )
-}
-
-/** The first cell of each row of SOURCES.md's tables: the files the row credits. */
-function sourceRows(sources: string): string[] {
-  return [...sources.matchAll(/^\| (`[^|]*) \|/gm)].map((match) => match[1]!)
-}
-
-/**
- * Whether a SOURCES.md row credits `file`: by its path, by its file name after
- * a first path in the same directory, or as `<name>-example.tsx for` a list of
- * titles that holds the entry's.
- */
-function rowCovers(row: string, file: string, title: string): boolean {
-  if (row.includes(`\`${file}\``)) return true
-  let directory = file.slice(0, file.lastIndexOf('/') + 1)
-  let name = file.slice(directory.length)
-  if (row.startsWith(`\`${directory}`) && row.includes(`\`${name}\``)) return true
-  let titles = /^`registry\/examples\/<name>-example\.tsx` for (.+)$/.exec(row)?.[1]
-  return name.endsWith('-example.tsx') && titles !== undefined && titles.split(/, | and /).includes(title)
 }
 
 /**

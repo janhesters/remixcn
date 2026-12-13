@@ -7,10 +7,35 @@ import { fileURLToPath } from 'node:url'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { assembleSources, begin, end, readSources, readSourcesInput, rebaseLinks, tableHeader } from './sources.ts'
+import {
+  assembleSources,
+  begin,
+  end,
+  entryBegin,
+  entryEnd,
+  readSources,
+  readSourcesInput,
+  rebaseLinks,
+  sourceRows,
+  tableHeader,
+} from './sources.ts'
+import type { SourceEntry } from './sources.ts'
 
 const root = [
   '# Sources',
+  '',
+  '## Adapted files',
+  '',
+  ...tableHeader,
+  '| `registry/ui/card.tsx` | Upstream card | Changed card |',
+  '',
+  '## Entries',
+  '',
+  entryBegin,
+  '',
+  'The rows are in sources/entries/.',
+  '',
+  entryEnd,
   '',
   '## Blocks',
   '',
@@ -27,6 +52,17 @@ const root = [
 function fragment(...rows: string[]) {
   return [...tableHeader, ...rows, ''].join('\n')
 }
+
+const entries: SourceEntry[] = ['card', 'alert', 'empty', 'table', 'skeleton', 'bubble', 'marker'].map((name) => ({
+  name,
+  title: name[0]!.toUpperCase() + name.slice(1),
+  target: `registry/ui/${name}.tsx`,
+  exampleTarget: `registry/examples/${name}-example.tsx`,
+}))
+
+const entryRow = (name: string) => `| \`registry/ui/${name}.tsx\` | Upstream ${name} | Changed ${name} |`
+const entryExampleRow = (name: string) =>
+  `| \`registry/examples/${name}-example.tsx\` | Upstream ${name} examples | Changed ${name} examples |`
 
 const rowOf = (block: string) => `| \`registry/blocks/${block}/\` | Upstream ${block} | Changed ${block} |`
 
@@ -46,6 +82,19 @@ describe('the assembled SOURCES.md', () => {
       text,
       [
         '# Sources',
+        '',
+        '## Adapted files',
+        '',
+        ...tableHeader,
+        '| `registry/ui/card.tsx` | Upstream card | Changed card |',
+        '',
+        '## Entries',
+        '',
+        entryBegin,
+        '',
+        ...tableHeader,
+        '',
+        entryEnd,
         '',
         '## Blocks',
         '',
@@ -103,11 +152,164 @@ describe('the assembled SOURCES.md', () => {
     ])
   })
 
-  it('needs one pair of markers', () => {
-    for (let broken of [root.replace(begin, ''), root.replace(end, ''), `${root}${begin}\n`]) {
-      let { problems } = assembleSources({ root: broken, blocks: [], fragments: {} })
-      assert.deepEqual(problems, [`SOURCES.md needs one ${begin} and one ${end} after it`])
+  it('needs one pair of each kind of markers', () => {
+    for (let [from, to] of [
+      [begin, end],
+      [entryBegin, entryEnd],
+    ] as const) {
+      for (let broken of [root.replace(from, ''), root.replace(to, ''), `${root}${from}\n`]) {
+        let { problems } = assembleSources({ root: broken, blocks: [], fragments: {} })
+        assert.deepEqual(problems, [`SOURCES.md needs one ${from} and one ${to} after it`])
+      }
     }
+  })
+
+  it("puts each entry's rows between its markers in the catalog's order, whichever file changed", () => {
+    let entryFragments = {
+      'table.md': fragment(entryRow('table'), entryExampleRow('table')),
+      'alert.md': fragment(entryRow('alert')),
+    }
+    let assemble = (fragments: Record<string, string>) =>
+      assembleSources({ root, blocks: [], fragments: {}, entries, entryFragments: fragments })
+    let { text, problems } = assemble(entryFragments)
+
+    assert.deepEqual(problems, [])
+    assert.ok(
+      text.includes(
+        [
+          entryBegin,
+          '',
+          ...tableHeader,
+          entryRow('alert'),
+          entryRow('table'),
+          entryExampleRow('table'),
+          '',
+          entryEnd,
+        ].join('\n'),
+      ),
+    )
+
+    let edited = {
+      ...entryFragments,
+      'alert.md': fragment(entryRow('alert').replace('Changed alert', 'Changed alert again')),
+      'table.md': fragment(entryRow('table').replace('Changed table', 'Changed table again'), entryExampleRow('table')),
+    }
+    let reordered = Object.fromEntries(Object.entries(edited).reverse())
+    assert.equal(assemble(edited).text, assemble(reordered).text)
+    assert.deepEqual(
+      assemble(edited)
+        .text.split('\n')
+        .filter((line) => line.includes('again')),
+      [
+        entryRow('alert').replace('Changed alert', 'Changed alert again'),
+        entryRow('table').replace('Changed table', 'Changed table again'),
+      ],
+    )
+  })
+
+  it("names an entry's file that credits no entry, isn't its rows, or credits a path another place credits too", () => {
+    let { problems } = assembleSources({
+      root,
+      blocks: [],
+      fragments: {},
+      entries,
+      entryFragments: {
+        'alert.md': fragment(entryRow('alert'), '| `registry/ui/card.tsx` | Upstream card | Changed card |'),
+        'table.md': `${entryRow('table')}\n`,
+        'empty.md': fragment(entryExampleRow('empty')),
+        'skeleton.md': fragment(entryRow('skeleton'), '| `registry/examples/skeleton-example.tsx` |  | Changed |'),
+        'bubble.md': fragment(entryRow('bubble'), entryExampleRow('marker')),
+        'marker.md': fragment(entryRow('marker'), entryExampleRow('marker')),
+        'carousel.md': fragment('| `registry/ui/carousel.tsx` | Upstream carousel | Changed carousel |'),
+      },
+    })
+
+    assert.deepEqual(problems, [
+      'sources/entries/carousel.md credits no entry of registry/catalog.json',
+      'sources/entries/empty.md must credit `registry/ui/empty.tsx` in its first row',
+      'sources/entries/table.md must hold the Adapted files table header and then one row per credited path, nothing else',
+      'sources/entries/skeleton.md row 2 must fill its three cells: the RemixCN file, its upstream and what changed',
+      'sources/entries/alert.md credits `registry/ui/card.tsx`, which SOURCES.md credits too: keep one credit for it',
+      'sources/entries/bubble.md credits `registry/examples/marker-example.tsx`, which sources/entries/marker.md credits too: keep one credit for it',
+      'sources/entries/marker.md credits `registry/examples/marker-example.tsx`, which sources/entries/bubble.md credits too: keep one credit for it',
+    ])
+  })
+
+  it('names an entry whose file credits an example a shared row of SOURCES.md still lists', () => {
+    let shared = root.replace(
+      '| `registry/ui/card.tsx` | Upstream card | Changed card |',
+      '| `registry/examples/<name>-example.tsx` for Card and Empty | Upstream examples | Changed examples |',
+    )
+    let { problems } = assembleSources({
+      root: shared,
+      blocks: [],
+      fragments: {},
+      entries,
+      entryFragments: { 'empty.md': fragment(entryRow('empty'), entryExampleRow('empty')) },
+    })
+
+    assert.deepEqual(problems, [
+      'sources/entries/empty.md credits `registry/examples/empty-example.tsx`, which SOURCES.md credits too: keep one credit for it',
+    ])
+  })
+
+  it("names an entry's file whose row doesn't start with a whole path in backticks", () => {
+    let { problems } = assembleSources({
+      root,
+      blocks: [],
+      fragments: {},
+      entries,
+      entryFragments: {
+        'alert.md': fragment(
+          entryRow('alert'),
+          '| `registry/examples/alert-example.tsx | Upstream alert examples | Changed alert examples |',
+        ),
+      },
+    })
+
+    assert.deepEqual(problems, [
+      'sources/entries/alert.md row 2 must start its first cell with a path in backticks, such as `registry/ui/alert.tsx`',
+    ])
+  })
+
+  it("names an entry's file whose target a padded row of SOURCES.md, or one without its closing pipe, credits too", () => {
+    for (let padded of [
+      '|  `registry/ui/alert.tsx` | Upstream alert | Changed alert |',
+      '| `registry/ui/alert.tsx`   |   Upstream alert | Changed alert |',
+      '| `registry/ui/alert.tsx` | Upstream alert | Changed alert',
+    ]) {
+      let { problems } = assembleSources({
+        root: root.replace(
+          '| `registry/ui/card.tsx` | Upstream card | Changed card |',
+          `| \`registry/ui/card.tsx\` | Upstream card | Changed card |\n${padded}`,
+        ),
+        blocks: [],
+        fragments: {},
+        entries,
+        entryFragments: { 'alert.md': fragment(entryRow('alert')) },
+      })
+
+      assert.deepEqual(problems, [
+        'sources/entries/alert.md credits `registry/ui/alert.tsx`, which SOURCES.md credits too: keep one credit for it',
+      ])
+    }
+  })
+
+  it("reads each row's first path the way GitHub renders the table: padded or without its closing pipe", () => {
+    let text = [
+      ...tableHeader,
+      '| `registry/ui/card.tsx` | Upstream | Changed |',
+      '|   `registry/examples/aspect-ratio-example.tsx`   | Upstream | Changed',
+      '| `registry/examples/<name>-example.tsx` for Attachment and Message | Upstream | Changed |',
+      '| Not a path | Upstream | Changed |',
+      'Text that `registry/ui/alert.tsx` names | outside a table',
+    ].join('\n')
+
+    assert.deepEqual(sourceRows(text), [
+      '`registry/ui/card.tsx`',
+      '`registry/examples/aspect-ratio-example.tsx`',
+      '`registry/examples/<name>-example.tsx` for Attachment and Message',
+    ])
   })
 
   it("credits every block of the workspace's catalog", () => {
@@ -117,6 +319,26 @@ describe('the assembled SOURCES.md', () => {
     assert.deepEqual(problems, [])
     assert.deepEqual(Object.keys(input.fragments), input.blocks.map((block) => `${block}.md`).sort())
     for (let block of input.blocks) assert.ok(text.includes(`| \`registry/blocks/${block}/\` |`), block)
+  })
+
+  it('keeps the credits of the entries that migrate next in their own files, each file and example credited once', () => {
+    let input = readSourcesInput()
+    let { text } = readSources()
+    let migrating = ['alert', 'bubble', 'button-group', 'empty', 'marker', 'skeleton', 'table']
+
+    assert.deepEqual(
+      migrating.filter((name) => input.entryFragments?.[`${name}.md`] === undefined),
+      [],
+    )
+    let credited = [...text.matchAll(/^\| (`[^|]*) \|/gm)].map((match) => match[1]!)
+    for (let entry of input.entries ?? []) {
+      if (!migrating.includes(entry.name)) continue
+      for (let path of [entry.target, entry.exampleTarget!]) {
+        let rows = credited.filter((row) => row.startsWith(`\`${path}\``))
+        assert.ok(rows.length > 0, path)
+        assert.ok(input.entryFragments![`${entry.name}.md`]!.includes(`| \`${path}\``), path)
+      }
+    }
   })
 
   it('reads relative links from the folder the text moves to, and keeps URLs and fragments', () => {
