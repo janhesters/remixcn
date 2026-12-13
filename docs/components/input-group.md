@@ -56,7 +56,7 @@ A `<span data-slot="input-group-text">` for a prefix, a unit or a count.
 
 ### `InputGroupInput` and `InputGroupTextarea`
 
-[Input](./input.md) and [Textarea](./textarea.md), marked `data-slot="input-group-control"`. They take every prop of their component; `id`, `name`, `aria-*`, events, refs and mixins reach the native control. They drop their own border, background and ring, which the group draws instead. The textarea doesn't resize by hand.
+A native input and textarea with [input()](./input.md) and [textarea()](./textarea.md), marked `data-slot="input-group-control"`. They take every native prop; `id`, `name`, `aria-*`, events, refs and mixins reach the native control. They drop their own border, background and ring, which the group draws instead. The textarea doesn't resize by hand.
 
 ## Composition
 

@@ -602,11 +602,15 @@ export function ApiReference(
     return (
       <>
         <P>
-          Generated from <A href={repositoryFile(reference.target)}>{reference.target}</A>. A part that renders an
-          element says which element's props it takes, and forwards them with <Code>mix</Code>, so your{' '}
-          <Code>css()</Code>, <Code>on()</Code> and <Code>ref()</Code> mixins reach that element. A part that takes
-          another part's props lists only its own, and that part's section lists the rest. Any other part takes only the
-          props its table lists.
+          Generated from <A href={repositoryFile(reference.target)}>{reference.target}</A>.
+          {api.parts.length > 0 ? (
+            <>
+              {' '}
+              Each part names the element whose props it takes and passes your <Code>mix</Code> to it, so your{' '}
+              <Code>css()</Code>, <Code>on()</Code> and <Code>ref()</Code> mixins reach that element. A part that takes
+              another part's props lists only its own.
+            </>
+          ) : null}
         </P>
         {api.mixins.length > 0 || api.namespaces.length > 0 ? (
           <P>

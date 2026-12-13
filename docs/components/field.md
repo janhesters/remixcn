@@ -10,19 +10,20 @@ Native fieldsets, legends, labels, descriptions, separators and error alerts tha
 
 ```tsx
 import { describedBy, Field, FieldDescription, FieldError, fieldErrorMessages, FieldLabel } from '#remixcn/ui/field.tsx'
-import { Input } from '#remixcn/ui/input.tsx'
+import { input } from '#remixcn/ui/input.tsx'
 
 let invalid = fieldErrorMessages(errors.email).length > 0
 
 <Field invalid={invalid}>
   <FieldLabel for="email">Billing email</FieldLabel>
-  <Input
+  <input
     id="email"
     name="email"
     type="email"
     required
     aria-invalid={invalid}
     aria-describedby={describedBy('email-hint', invalid && 'email-error')}
+    mix={input()}
   />
   <FieldDescription id="email-hint">The invoice and its reminders go here.</FieldDescription>
   <FieldError id="email-error" errors={errors.email} />
@@ -77,7 +78,7 @@ A `<div>` that stacks a label and its description beside a control in a row.
 
 ### `FieldLabel`
 
-A [Label](./label.md) for a field's control. Around a whole `Field` with a checkbox or radio, it is a choice card: a bordered box that is one large target, with a hover tint, a focus ring and a tint while its control is checked.
+A native label with [label()](./label.md) for a field's control. Around a whole `Field` with a checkbox or radio, it is a choice card: a bordered box that is one large target, with a hover tint, a focus ring and a tint while its control is checked.
 
 ### `FieldTitle`
 

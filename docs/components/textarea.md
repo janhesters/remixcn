@@ -1,6 +1,6 @@
 # Textarea
 
-A native textarea that grows with its text where the browser supports it.
+The look of a native textarea that grows with its text where the browser supports it, as a mixin on the `<textarea>` you render.
 
 - Source: `registry/ui/textarea.tsx`. Needs `registry/lib/theme.css`, `registry/lib/styles.ts` and `registry/lib/aria.ts`.
 - Examples: `registry/examples/textarea-example.tsx`. Run them with `bun run field-examples`.
@@ -9,16 +9,16 @@ A native textarea that grows with its text where the browser supports it.
 ## Usage
 
 ```tsx
-import { Textarea } from '#remixcn/ui/textarea.tsx'
+import { textarea } from '#remixcn/ui/textarea.tsx'
 
-<Textarea id="note" name="note" maxLength={500} defaultValue="Thanks for your order." />
+<textarea id="note" name="note" maxLength={500} defaultValue="Thanks for your order." mix={textarea()} />
 ```
 
 ## API
 
-### `Textarea`
+### `textarea()`
 
-A `<textarea>` that takes every native prop and `mix`: `name`, `value` or `defaultValue`, `rows`, `required`, `readOnly`, `disabled`, `minLength`, `maxLength`, `autocomplete`, `form` and the rest. The server writes `defaultValue` as the textarea's escaped text, which a form reset returns to. Boolean `aria-*` props are written as `"true"` or `"false"`. It renders `data-slot="textarea"`.
+Takes no options and returns the look's rule, then `data-slot="textarea"`, unless you set your own, and boolean `aria-*` props written as `"true"` or `"false"`. Every native attribute stays yours.
 
 It is at least 4rem tall and grows with its text where the browser supports `field-sizing: content`; elsewhere it keeps its rows. The user may resize it up and down, never sideways.
 
@@ -32,7 +32,7 @@ It is at least 4rem tall and grows with its text where the browser supports `fie
 
 | Upstream | RemixCN | Notes |
 | --- | --- | --- |
-| `field-sizing-content min-h-16 w-full` | Same | A browser without `field-sizing` keeps the rows |
+| `field-sizing-content min-h-16 w-full` | `textarea()` on your `<textarea>` | A browser without `field-sizing` keeps the rows |
 | `px-2.5 py-2`, `border-input`, `rounded-md`, `shadow-xs`, `dark:bg-input/30`, `text-base md:text-sm` | Same tokens | |
 | Tailwind's preflight `resize: vertical` | Same | |
 | `focus-visible:ring`, `aria-invalid:border-destructive`, `disabled:opacity-50` | The theme's outline, `invalidState`, `disabledState` | |

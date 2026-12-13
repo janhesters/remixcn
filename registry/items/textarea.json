@@ -2,7 +2,7 @@
   "name": "textarea",
   "type": "registry:ui",
   "title": "Textarea",
-  "description": "A native textarea that grows with its text where the browser supports it.",
+  "description": "A textarea() mixin that gives your own native textarea shadcn's look, growing with its text where the browser supports it, with literal ARIA states.",
   "registryDependencies": ["@remixcn/aria", "@remixcn/styles", "@remixcn/theme"],
   "files": [{ "path": "registry/ui/textarea.tsx", "type": "registry:ui", "target": "@ui/textarea.tsx" }]
 }

@@ -131,7 +131,7 @@ The page, a `<main>`. Beside the inset variant on a wide screen it sits in a rou
 
 ### `SidebarHeader`, `SidebarFooter`, `SidebarContent`, `SidebarSeparator`, `SidebarInput`
 
-A padded column at the top, one at the bottom, the part between them that scrolls, a Separator in the sidebar's border color, and an Input with the page's background. Give the input a label, such as `aria-label`. When a control in `SidebarContent` takes keyboard focus near the edge of its scroll area, the content scrolls so the whole focus ring shows. The browser alone brings in only the control's box, and Firefox can leave the control partly hidden.
+A padded column at the top, one at the bottom, the part between them that scrolls, a Separator in the sidebar's border color, and a native input with `input()`'s look and the page's background. Give the input a label, such as `aria-label`. When a control in `SidebarContent` takes keyboard focus near the edge of its scroll area, the content scrolls so the whole focus ring shows. The browser alone brings in only the control's box, and Firefox can leave the control partly hidden.
 
 ### `SidebarGroup`, `SidebarGroupLabel`, `SidebarGroupAction`, `SidebarGroupContent`
 
