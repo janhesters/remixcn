@@ -432,6 +432,36 @@ describe('indicator', () => {
     }
   })
 
+  it('points a chevron toward the inline end or start, mirrored in right-to-left text, and turns it back with its state', (t) => {
+    for (let dir of ['ltr', 'rtl'] as const) {
+      let onward = dir === 'ltr' ? '-90deg' : '90deg'
+      let back = dir === 'ltr' ? '90deg' : '-90deg'
+      let end = mountHost(t, {
+        tag: 'span',
+        dir,
+        styles: { display: 'inline-block', ...indicator('chevron', { points: 'inline-end', when: '&[data-open]' }) },
+      })
+      let start = mountHost(t, {
+        tag: 'span',
+        dir,
+        styles: {
+          display: 'inline-block',
+          width: '100px',
+          ...indicator('chevron', { points: 'inline-start', place: { inlineStart: '6px' } }),
+        },
+      })
+
+      assert.equal(end.mark().rotate, onward, dir)
+      assert.equal(end.mark().transitionProperty, 'rotate', dir)
+      end.host.dataset.open = ''
+      assert.equal(end.mark().rotate, dir === 'ltr' ? '90deg' : '-90deg', dir)
+      assert.equal(start.mark().rotate, back, dir)
+      assert.equal(start.place()[dir === 'ltr' ? 'left' : 'right'], '6px', dir)
+      // A chevron without a state never turns, so a direction change flips it at once.
+      assert.equal(start.mark().transitionProperty, 'all', dir)
+    }
+  })
+
   it("keeps the native control's name, keys and size", (t) => {
     let { host } = mountHost(t, { styles: indicator('check', { when: '&:checked' }) })
     let input = host as HTMLInputElement
