@@ -22,6 +22,24 @@ export function ariaStates<P extends object>(props: P): P {
   return result as P
 }
 
+// Writes only the values ariaStates() changed, so a host without a boolean aria-* prop keeps its props as they are.
+const ariaStateStringsMixin = createMixin<HTMLElement>((handle) => (props) => {
+  let own = props as Record<string, unknown>
+  let changed = Object.entries(ariaStates(own)).filter(([name, value]) => value !== own[name])
+  if (changed.length === 0) return handle.element
+  return createElement(handle.element, Object.fromEntries(changed))
+})
+
+/**
+ * Writes each boolean aria-* prop of the element as "true" or "false", as
+ * {@link ariaStates} does for props, so aria-invalid={true} reads as invalid
+ * in the server's HTML in every Remix 3 release. Put it after the mixins that
+ * set ARIA states.
+ */
+export function ariaStateStrings(): MixInput<HTMLElement> {
+  return ariaStateStringsMixin()
+}
+
 /** Options of {@link disabledControl}. */
 export interface DisabledControlOptions {
   /**
