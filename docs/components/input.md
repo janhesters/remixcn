@@ -1,6 +1,6 @@
 # Input
 
-A native input for text, email, numbers, dates, times, files and colors.
+The look of a native input for text, email, numbers, dates, times, files and colors, as a mixin on the `<input>` you render.
 
 - Source: `registry/ui/input.tsx`. Needs `registry/lib/theme.css`, `registry/lib/styles.ts` and `registry/lib/aria.ts`.
 - Examples: `registry/examples/input-example.tsx`. Run them with `bun run field-examples`.
@@ -9,23 +9,16 @@ A native input for text, email, numbers, dates, times, files and colors.
 ## Usage
 
 ```tsx
-import { Input } from '#remixcn/ui/input.tsx'
+import { input } from '#remixcn/ui/input.tsx'
 
-<Input id="email" name="email" type="email" autocomplete="email" required />
+<input id="email" name="email" type="email" autocomplete="email" required mix={input()} />
 ```
 
 ## API
 
-### `Input`
+### `input()`
 
-An `<input>` that takes every native prop, `mix`, and:
-
-| Prop | Type | What it does |
-| --- | --- | --- |
-| `type` | `'text' \| 'email' \| 'password' \| 'number' \| 'search' \| 'tel' \| 'url' \| 'date' \| 'datetime-local' \| 'month' \| 'time' \| 'week' \| 'file' \| 'color'` | The native type. Without one, it's a text box. Checkboxes, radios, ranges and buttons have their own components, and a hidden input needs no styles |
-| `list` | `string` | The id of a `<datalist>` whose options the browser suggests |
-
-`name`, `value` or `defaultValue`, `required`, `readOnly`, `disabled`, `autocomplete`, `inputMode`, `pattern`, `min`, `max`, `step`, `minLength`, `maxLength`, `placeholder` and `form` pass through. So the browser validates, autofills, suggests, submits and resets the input, also before any script runs. Boolean `aria-*` props are written as `"true"` or `"false"`, so `aria-invalid={true}` reads as invalid in the server HTML too. It renders `data-slot="input"`.
+Takes no options and returns the mixins for your `<input>`: the look's rule first, so a `css()` you mix in after it wins, then `data-slot="input"`, unless you set your own, and boolean `aria-*` props written as `"true"` or `"false"`, so `aria-invalid={true}` reads as invalid in the server HTML too. Every native attribute stays yours, so the browser validates, autofills, suggests, submits and resets the input, also before any script runs. It suits the text-like types, `InputType`; checkboxes, radios, ranges and buttons have their own entries, and a hidden input needs no styles.
 
 ## Composition
 
@@ -38,8 +31,7 @@ An `<input>` that takes every native prop, `mix`, and:
 
 | Upstream | RemixCN | Notes |
 | --- | --- | --- |
-| Base UI `Input` around `<input>` | A native `<input>` | Base UI adds field state hooks; Field leaves that state to the caller |
-| `type` passed through | `InputType`: the text-like native types | Choice, range and button types have their own components |
+| Base UI `Input` around `<input>` | `input()` on your `<input>` | Base UI adds field state hooks; Field leaves that state to the caller. Remix UI has an `input()` mixin of the same name; RemixCN writes its own, with the look |
 | `h-9`, `px-2.5`, `py-1`, `border-input`, `rounded-md`, `shadow-xs`, `dark:bg-input/30` | Same tokens, with a minimum height | Grows with text at 200% |
 | `text-base md:text-sm` | Same, from 48rem | 16px text keeps phones from zooming in on focus |
 | `focus-visible:border-ring` with a 3px `ring-ring/50` | Border in `--ring` and the theme's 2px outline | The outline stays in forced colors |

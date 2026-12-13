@@ -1,6 +1,6 @@
 # Label
 
-A native label that names its control and dims with a disabled one.
+The look of a native label that names its control and dims with a disabled one, as a mixin on the `<label>` you render.
 
 - Source: `registry/ui/label.tsx`. Needs `registry/lib/theme.css`.
 - Examples: `registry/examples/label-example.tsx`. Run them with `bun run field-examples`.
@@ -9,19 +9,17 @@ A native label that names its control and dims with a disabled one.
 ## Usage
 
 ```tsx
-import { Label } from '#remixcn/ui/label.tsx'
+import { label } from '#remixcn/ui/label.tsx'
 
-<Label for="username">Username</Label>
-<Input id="username" name="username" />
+<label for="username" mix={label()}>Username</label>
+<input id="username" name="username" />
 ```
 
 ## API
 
-### `Label`
+### `label()`
 
-A `<label>` that takes every native prop and `mix`. `for` and shadcn's `htmlFor` both point it at a control's id. It renders `data-slot="label"`.
-
-It dims to half opacity right after a disabled control, around one, inside a disabled `<fieldset>`, and inside a `Field` marked `disabled`.
+Takes no options and returns the look's rule, then `data-slot="label"`, unless you set your own. The label dims to half opacity right after a disabled control, around one, inside a disabled `<fieldset>`, and inside a `Field` marked `disabled`.
 
 ## Composition
 
@@ -32,7 +30,7 @@ It dims to half opacity right after a disabled control, around one, inside a dis
 
 | Upstream | RemixCN | Notes |
 | --- | --- | --- |
-| `<label>` with `flex items-center gap-2 text-sm leading-none font-medium select-none` | Same | Long words break |
+| `<label>` with `flex items-center gap-2 text-sm leading-none font-medium select-none` | `label()` on your `<label>` | Long words break |
 | `peer-disabled:opacity-50 cursor-not-allowed` | Right after a disabled control, or around one | Tailwind's `peer` class becomes the `+` and `:has()` selectors |
 | `group-data-[disabled=true]:opacity-50 pointer-events-none` | Inside a `Field` with `data-disabled="true"` | Also inside a disabled `<fieldset>` |
 | Examples at shadcn commit `c1ead5c`, in the live page's order (#247): Demo, Label in Field, RTL | `LabelWithCheckbox`, `LabelInField`, `LabelRtl` | Same content. Label in Field is a client entry, since its month and year are Selects. RTL shows Arabic only, without upstream's language picker |

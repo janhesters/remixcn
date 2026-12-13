@@ -2,7 +2,7 @@
   "name": "label",
   "type": "registry:ui",
   "title": "Label",
-  "description": "A native label that names its control and dims with a disabled one.",
+  "description": "A label() mixin that gives your own native label shadcn's look, dimmed with a disabled control.",
   "registryDependencies": ["@remixcn/theme"],
   "files": [{ "path": "registry/ui/label.tsx", "type": "registry:ui", "target": "@ui/label.tsx" }]
 }

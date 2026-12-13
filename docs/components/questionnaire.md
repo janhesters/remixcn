@@ -176,7 +176,7 @@ A `<span>` for more about a choice, below its text.
 
 ### QuestionnaireInput
 
-A freeform answer: Input, with `data-slot="questionnaire-input"`. It takes the text-entry `type`s and Input's other props, but not `name`, `value` or `defaultValue`: its text comes from the answers. It submits under the question's name while its text is the answer. In a single-answer question, typing replaces the chosen choice, and picking a choice replaces the text, which stays in the box for later; emptying that box keeps the choice. Otherwise the box shows the answer's text, also when your `answers` keep it empty or clear it. Give it a name with a label, `aria-label` or `aria-labelledby`: a placeholder isn't one.
+A freeform answer: a native input with `input()`'s look and `data-slot="questionnaire-input"`. It takes the text-entry `type`s and an input's other props, but not `name`, `value` or `defaultValue`: its text comes from the answers. It submits under the question's name while its text is the answer. In a single-answer question, typing replaces the chosen choice, and picking a choice replaces the text, which stays in the box for later; emptying that box keeps the choice. Otherwise the box shows the answer's text, also when your `answers` keep it empty or clear it. Give it a name with a label, `aria-label` or `aria-labelledby`: a placeholder isn't one.
 
 ### QuestionnaireError
 
