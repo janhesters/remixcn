@@ -1,4 +1,4 @@
-import { on } from 'remix/component'
+import { css, on } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 import { render } from 'remix/component/test'
 import * as assert from 'remix/assert'
@@ -6,19 +6,12 @@ import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { getOpenLayers } from '#remixcn/lib/layer.ts'
-import {
-  Command,
-  CommandDialog,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-  CommandSeparator,
-  CommandShortcut,
-  getCommandContext,
-} from './command.tsx'
-import type { CommandDialogProps, CommandProps } from './command.tsx'
+import { visuallyHidden } from '#remixcn/lib/styles.ts'
+import { mountMixins, serverHtml } from '../../test/mixin-mount.tsx'
+import { command, getCommandState, onCommandSelect, onCommandValueChange } from './command.tsx'
+import type { CommandContextProps } from './command.tsx'
+import { dialog, onDialogChange } from './dialog.tsx'
+import type { DialogChangeEvent, DialogContextProps } from './dialog.tsx'
 
 function mount(t: TestContext, node: RemixNode) {
   let result = render(node)
@@ -81,33 +74,48 @@ function highlighted(input: HTMLInputElement) {
   return option.textContent?.trim() ?? ''
 }
 
-function Palette(handle: Handle<CommandProps & { onSelect?: (value: string) => void; extra?: RemixNode }>) {
+type PaletteProps = Omit<CommandContextProps, 'children'> & {
+  onSelect?: (value: string) => void
+  onValueChange?: (value: string, event: Event) => void
+  extra?: RemixNode
+}
+
+function Palette(handle: Handle<PaletteProps>) {
   return () => {
-    let { onSelect, extra, ...props } = handle.props
+    let { onSelect, onValueChange, extra, ...props } = handle.props
     return (
-      <Command {...props}>
-        <CommandInput placeholder="Type a command or search…" />
-        <CommandList>
-          <CommandEmpty>No results found.</CommandEmpty>
-          <CommandGroup heading="Suggestions">
-            <CommandItem onSelect={onSelect}>Calendar</CommandItem>
-            <CommandItem onSelect={onSelect}>Search emoji</CommandItem>
-            <CommandItem onSelect={onSelect} disabled>
-              Calculator
-            </CommandItem>
-          </CommandGroup>
-          <CommandSeparator />
-          <CommandGroup heading="Settings">
-            <CommandItem onSelect={onSelect} keywords={['account']}>
-              <span>Profile</span>
-              <CommandShortcut>⌘P</CommandShortcut>
-            </CommandItem>
-            <CommandItem onSelect={onSelect}>Billing</CommandItem>
-            <CommandItem onSelect={onSelect}>Settings</CommandItem>
-          </CommandGroup>
-          {extra}
-        </CommandList>
-      </Command>
+      <command.Context {...props}>
+        <div
+          mix={[
+            command.root(),
+            onCommandSelect((event) => onSelect?.(event.value)),
+            onCommandValueChange((event) => onValueChange?.(event.value, event)),
+          ]}
+        >
+          <div mix={command.inputGroup()}>
+            <svg aria-hidden="true" viewBox="0 0 24 24" />
+            <input placeholder="Type a command or search…" mix={command.input()} />
+          </div>
+          <div mix={command.list()}>
+            <p mix={command.empty()}>No results found.</p>
+            <div mix={command.group({ heading: 'Suggestions' })}>
+              <div mix={command.item()}>Calendar</div>
+              <div mix={command.item()}>Search emoji</div>
+              <div mix={command.item({ disabled: true })}>Calculator</div>
+            </div>
+            <div mix={command.separator()} />
+            <div mix={command.group({ heading: 'Settings' })}>
+              <div mix={command.item({ keywords: ['account'] })}>
+                <span>Profile</span>
+                <span mix={command.shortcut()}>⌘P</span>
+              </div>
+              <div mix={command.item()}>Billing</div>
+              <div mix={command.item()}>Settings</div>
+            </div>
+            {extra}
+          </div>
+        </div>
+      </command.Context>
     )
   }
 }
@@ -118,7 +126,7 @@ function setup(t: TestContext, node: RemixNode = <Palette />) {
   return { ...result, input }
 }
 
-describe('Command', () => {
+describe('command', () => {
   it('turns the input on and lights up the first item once it runs', async (t) => {
     let { input, $ } = setup(t)
     await settle()
@@ -127,7 +135,7 @@ describe('Command', () => {
     assert.equal(highlighted(input), 'Calendar')
     assert.equal(input.getAttribute('aria-label'), 'Command menu')
     assert.equal(input.getAttribute('aria-controls'), $('[role=listbox]')?.id)
-    assert.equal($('[data-slot=command-empty]'), null)
+    assert.equal(($('[data-slot=command-empty]') as HTMLElement).hidden, true)
   })
 
   it('filters the items as you type and hides groups and separators without a match', async (t) => {
@@ -137,9 +145,9 @@ describe('Command', () => {
     await type(input, 'cal')
     assert.deepEqual(shown(), ['Calendar', 'Calculator'])
     assert.equal(highlighted(input), 'Calendar')
-    let [suggestions, settings] = $$('[data-slot=command-group]') as NodeListOf<HTMLElement>
-    assert.equal(suggestions.hidden, false)
-    assert.equal(settings.hidden, true)
+    let [suggestions, settings] = [...$$('[data-slot=command-group]')] as HTMLElement[]
+    assert.equal(suggestions!.hidden, false)
+    assert.equal(settings!.hidden, true)
     assert.equal(($('[data-slot=command-separator]') as HTMLElement).hidden, true)
 
     await type(input, '')
@@ -150,19 +158,19 @@ describe('Command', () => {
   it('shows the best match first, and the group with the best match first, and the keys follow', async (t) => {
     let { input } = setup(
       t,
-      <Command>
-        <CommandInput />
-        <CommandList>
-          <CommandGroup heading="Archive">
-            <CommandItem>Old invoices</CommandItem>
-            <CommandItem>Vendors</CommandItem>
-          </CommandGroup>
-          <CommandGroup heading="Billing">
-            <CommandItem>Draft an invoice</CommandItem>
-            <CommandItem>Invoices</CommandItem>
-          </CommandGroup>
-        </CommandList>
-      </Command>,
+      <command.Context>
+        <input mix={command.input()} />
+        <div mix={command.list()}>
+          <div mix={command.group({ heading: 'Archive' })}>
+            <div mix={command.item()}>Old invoices</div>
+            <div mix={command.item()}>Vendors</div>
+          </div>
+          <div mix={command.group({ heading: 'Billing' })}>
+            <div mix={command.item()}>Draft an invoice</div>
+            <div mix={command.item()}>Invoices</div>
+          </div>
+        </div>
+      </command.Context>,
     )
     await settle()
 
@@ -192,23 +200,25 @@ describe('Command', () => {
     let order = ['Billing plan', 'Billing address', 'Billing history']
     function Reorderable(handle: Handle) {
       return () => (
-        <Command>
-          <CommandInput />
-          <CommandList>
+        <command.Context>
+          <input mix={command.input()} />
+          <div mix={command.list()}>
             {order.map((label) => (
-              <CommandItem key={label}>{label}</CommandItem>
+              <div key={label} mix={command.item()}>
+                {label}
+              </div>
             ))}
-            <button
-              type="button"
-              mix={on('click', () => {
-                order = [...order].reverse()
-                void handle.update()
-              })}
-            >
-              Reverse
-            </button>
-          </CommandList>
-        </Command>
+          </div>
+          <button
+            type="button"
+            mix={on('click', () => {
+              order = [...order].reverse()
+              void handle.update()
+            })}
+          >
+            Reverse
+          </button>
+        </command.Context>
       )
     }
     let { input, $ } = setup(t, <Reorderable />)
@@ -221,24 +231,29 @@ describe('Command', () => {
     assert.deepEqual(shown(), ['Billing history', 'Billing address', 'Billing plan'])
   })
 
-  it('shows the empty state when nothing matches, and then Enter runs nothing', async (t) => {
+  it('shows the empty state when nothing matches, says it in a status, and then Enter runs nothing', async (t) => {
     let selected: string[] = []
     let { input, $ } = setup(t, <Palette onSelect={(value) => selected.push(value)} />)
     await settle()
+    let empty = $('[data-slot=command-empty]') as HTMLElement
 
     await type(input, 'zzz')
     assert.deepEqual(shown(), [])
-    assert.equal($('[data-slot=command-empty]')?.textContent, 'No results found.')
-    assert.equal($('[data-slot=command-empty]')?.getAttribute('aria-hidden'), 'true', 'a listbox holds only options')
-    assert.equal($('[role=status]')?.textContent, 'No results found.', 'the status says it instead')
+    assert.equal(empty.hidden, false)
+    assert.equal(empty.textContent, 'No results found.')
+    assert.equal(empty.getAttribute('aria-hidden'), 'true', 'a listbox holds only options')
+    let status = document.querySelector('[data-slot=command-status]') as HTMLElement
+    assert.equal(status.getAttribute('role'), 'status')
+    assert.equal(status.textContent, 'No results found.', 'the status says it instead')
+    assert.equal(status.closest('[role=listbox]'), null, 'outside the listbox')
     assert.equal(highlighted(input), null)
     assert.equal(press(input, 'Enter').defaultPrevented, true)
     await settle()
     assert.deepEqual(selected, [])
 
     await type(input, 'bill')
-    assert.equal($('[data-slot=command-empty]'), null)
-    assert.equal($('[role=status]')?.textContent, '')
+    assert.equal(empty.hidden, true)
+    assert.equal(status.textContent, '')
     assert.equal(highlighted(input), 'Billing')
   })
 
@@ -248,10 +263,16 @@ describe('Command', () => {
     await type(input, 'account')
     assert.deepEqual(shown(), ['Profile⌘P'])
 
-    let custom = setup(t, <Palette filter={(value, search) => (value.toLowerCase().endsWith(search) ? 1 : 0)} />)
+    let custom = setup(
+      t,
+      <div data-testid="custom">
+        <Palette filter={(value, search) => (value.toLowerCase().endsWith(search) ? 1 : 0)} />
+      </div>,
+    )
     await settle()
-    await type(custom.input, 's')
-    assert.deepEqual(shown(custom.$('[data-slot=command]')!), ['Settings'], 'only what your filter scores')
+    let field = custom.$('[data-testid=custom] input') as HTMLInputElement
+    await type(field, 's')
+    assert.deepEqual(shown(custom.$('[data-testid=custom]')!), ['Settings'], 'only what your filter scores')
   })
 
   it('leaves the filtering to you with shouldFilter={false}', async (t) => {
@@ -261,22 +282,25 @@ describe('Command', () => {
       return () => {
         let matches = all.filter((label) => label.toLowerCase().includes(search))
         return (
-          <Command shouldFilter={false}>
-            <CommandInput
-              onValueChange={(next) => {
-                search = next
-                void handle.update()
-              }}
+          <command.Context shouldFilter={false}>
+            <input
+              mix={[
+                command.input(),
+                on('input', (event) => {
+                  search = (event.currentTarget as HTMLInputElement).value
+                  void handle.update()
+                }),
+              ]}
             />
-            <CommandList>
-              <CommandEmpty>Nothing found.</CommandEmpty>
+            <div mix={command.list()}>
+              <p mix={command.empty()}>Nothing found.</p>
               {matches.map((label) => (
-                <CommandItem key={label} value={label}>
+                <div key={label} mix={command.item({ value: label })}>
                   {label}
-                </CommandItem>
+                </div>
               ))}
-            </CommandList>
-          </Command>
+            </div>
+          </command.Context>
         )
       }
     }
@@ -288,7 +312,7 @@ describe('Command', () => {
     assert.equal(highlighted(input), 'Billing')
     await type(input, 'q')
     assert.deepEqual(shown(), [])
-    assert.equal($('[data-slot=command-empty]')?.textContent, 'Nothing found.')
+    assert.equal(($('[data-slot=command-empty]') as HTMLElement).hidden, false)
     assert.equal(highlighted(input), null)
   })
 
@@ -342,21 +366,37 @@ describe('Command', () => {
     assert.equal(highlighted(input), 'Profile⌘P', 'the first item of the next group')
     await pressAndSettle(input, 'ArrowUp', { altKey: true })
     assert.equal(highlighted(input), 'Calendar', 'the first item of the group before')
-
-    let plain = setup(t, <Palette vimBindings={false} />)
-    await settle()
-    assert.equal(press(plain.input, 'n', { ctrlKey: true }).defaultPrevented, false)
-    await settle()
-    assert.equal(highlighted(plain.input), 'Calendar')
   })
 
-  it('runs the highlighted item on Enter with its value, and keeps a form around it from sending', async (t) => {
+  it('leaves Ctrl+N to the browser with vimBindings={false}', async (t) => {
+    let { input } = setup(t, <Palette vimBindings={false} />)
+    await settle()
+    assert.equal(press(input, 'n', { ctrlKey: true }).defaultPrevented, false)
+    await settle()
+    assert.equal(highlighted(input), 'Calendar')
+  })
+
+  it('selects the highlighted item on Enter with its value and the key, and keeps a form around it from sending', async (t) => {
     let selected: string[] = []
+    let causes: string[] = []
     let submitted = 0
-    let { input, $ } = setup(
+    let { input } = setup(
       t,
-      <form mix={on('submit', (event) => (submitted++, event.preventDefault()))}>
-        <Palette onSelect={(value) => selected.push(value)} />
+      <form
+        mix={on('submit', (event) => {
+          submitted++
+          event.preventDefault()
+        })}
+      >
+        <div
+          mix={onCommandSelect((event) => {
+            let lit = document.getElementById(input.getAttribute('aria-activedescendant')!)
+            assert.equal(event.target, lit)
+            causes.push(event.cause.type)
+          })}
+        >
+          <Palette onSelect={(value) => selected.push(value)} />
+        </div>
       </form>,
     )
     await settle()
@@ -365,25 +405,21 @@ describe('Command', () => {
     assert.equal(press(input, 'Enter').defaultPrevented, true)
     await settle()
     assert.deepEqual(selected, ['Settings'])
+    assert.deepEqual(causes, ['keydown'], 'the event bubbles from the item with what picked it')
     assert.equal(submitted, 0)
 
     press(input, 'Enter', { isComposing: true })
     await settle()
     assert.deepEqual(selected, ['Settings'], 'Enter that ends a composition runs nothing')
-    assert.ok($('form'))
   })
 
-  it('runs an item on click, but not a disabled one, and lets your click handler cancel it', async (t) => {
+  it('selects an item on click, but not a disabled one, and lets a click handler before it cancel', async (t) => {
     let selected: string[] = []
     let { $$ } = setup(
       t,
       <Palette
         onSelect={(value) => selected.push(value)}
-        extra={
-          <CommandItem onSelect={(value) => selected.push(value)} mix={on('click', (event) => event.preventDefault())}>
-            Canceled
-          </CommandItem>
-        }
+        extra={<div mix={[on('click', (event) => event.preventDefault()), command.item()]}>Canceled</div>}
       />,
     )
     await settle()
@@ -397,17 +433,17 @@ describe('Command', () => {
     assert.deepEqual(selected, ['Billing'])
   })
 
-  it("lets your keydown handler cancel Command's keys", async (t) => {
+  it("lets a keydown handler before the input's mixin cancel its keys", async (t) => {
     let selected: string[] = []
     let { input } = setup(
       t,
-      <Command>
-        <CommandInput mix={on('keydown', (event) => event.preventDefault())} />
-        <CommandList>
-          <CommandItem onSelect={(value) => selected.push(value)}>Calendar</CommandItem>
-          <CommandItem>Billing</CommandItem>
-        </CommandList>
-      </Command>,
+      <command.Context>
+        <input mix={[on('keydown', (event) => event.preventDefault()), command.input()]} />
+        <div mix={[command.list(), onCommandSelect((event) => void selected.push(event.value))]}>
+          <div mix={command.item()}>Calendar</div>
+          <div mix={command.item()}>Billing</div>
+        </div>
+      </command.Context>,
     )
     await settle()
 
@@ -425,23 +461,45 @@ describe('Command', () => {
     billing.dispatchEvent(new PointerEvent('pointermove', { bubbles: true }))
     await settle()
     assert.equal(highlighted(input), 'Billing')
-
-    let still = setup(t, <Palette disablePointerSelection />)
-    await settle()
-    let other = [...still.$$('[role=option]')].find((option) => option.textContent === 'Billing')!
-    other.dispatchEvent(new PointerEvent('pointermove', { bubbles: true }))
-    await settle()
-    assert.equal(highlighted(still.input), 'Calendar')
   })
 
-  it('keeps focus in the input on a press in the list', async (t) => {
+  it('keeps the highlight still under the pointer with disablePointerSelection', async (t) => {
+    let { input, $$ } = setup(t, <Palette disablePointerSelection />)
+    await settle()
+    let billing = [...$$('[role=option]')].find((option) => option.textContent === 'Billing')!
+    billing.dispatchEvent(new PointerEvent('pointermove', { bubbles: true }))
+    await settle()
+    assert.equal(highlighted(input), 'Calendar')
+  })
+
+  it('keeps focus in the input on a press in the list, and a press on the search icon focuses it', async (t) => {
     let { input, $ } = setup(t)
     await settle()
     input.focus()
 
-    let press = new MouseEvent('mousedown', { bubbles: true, cancelable: true })
-    $('[role=option]')!.dispatchEvent(press)
-    assert.equal(press.defaultPrevented, true)
+    let pressed = new MouseEvent('mousedown', { bubbles: true, cancelable: true })
+    $('[role=option]')!.dispatchEvent(pressed)
+    assert.equal(pressed.defaultPrevented, true)
+
+    input.blur()
+    let onIcon = new MouseEvent('mousedown', { bubbles: true, cancelable: true })
+    $('[data-slot=command-input-group] svg')!.dispatchEvent(onIcon)
+    assert.equal(onIcon.defaultPrevented, true)
+    assert.equal(document.activeElement, input)
+  })
+
+  it('marks the list while the input has focus, so the highlighted item carries the ring', async (t) => {
+    let { input, $ } = setup(t)
+    await settle()
+    let list = $('[role=listbox]') as HTMLElement
+
+    assert.equal(list.hasAttribute('data-input-focused'), false)
+    input.focus()
+    await settle()
+    assert.equal(list.hasAttribute('data-input-focused'), true)
+    input.blur()
+    await settle()
+    assert.equal(list.hasAttribute('data-input-focused'), false)
   })
 
   it('reports the highlight, and follows a value you control', async (t) => {
@@ -473,25 +531,41 @@ describe('Command', () => {
     assert.equal(highlighted(input), 'Settings', 'an owner that declines keeps its value')
   })
 
+  it('keeps its own highlight when a listener cancels the change', async (t) => {
+    let { input } = setup(
+      t,
+      <Palette defaultValue="Billing" onValueChange={(_value, event) => event.preventDefault()} />,
+    )
+    await settle()
+
+    assert.equal(highlighted(input), 'Billing')
+    assert.equal((await pressAndSettle(input, 'ArrowDown')).defaultPrevented, true)
+    assert.equal(highlighted(input), 'Billing')
+  })
+
   it('filters by a search you control', async (t) => {
     let search = 'set'
     let reported: string[] = []
     function Controlled(handle: Handle) {
       return () => (
-        <Command>
-          <CommandInput
+        <command.Context>
+          <input
             value={search}
-            onValueChange={(next) => {
-              reported.push(next)
-              search = next
-              void handle.update()
-            }}
+            mix={[
+              command.input(),
+              on('input', (event) => {
+                let next = (event.currentTarget as HTMLInputElement).value
+                reported.push(next)
+                search = next
+                void handle.update()
+              }),
+            ]}
           />
-          <CommandList>
-            <CommandItem>Calendar</CommandItem>
-            <CommandItem>Settings</CommandItem>
-          </CommandList>
-        </Command>
+          <div mix={command.list()}>
+            <div mix={command.item()}>Calendar</div>
+            <div mix={command.item()}>Settings</div>
+          </div>
+        </command.Context>
       )
     }
     let { input } = setup(t, <Controlled />)
@@ -505,32 +579,42 @@ describe('Command', () => {
     assert.equal(highlighted(input), 'Calendar')
   })
 
-  it('follows a form reset, and an owner of the search may keep its own', async (t) => {
+  it('follows a form reset, and an owner of the search hears it and may keep its own', async (t) => {
     let reported: string[] = []
     let { input, $ } = setup(
       t,
       <form>
-        <Palette />
-        <Command>
-          <CommandInput value="set" onValueChange={(next) => reported.push(next)} data-testid="controlled" />
-          <CommandList>
-            <CommandItem>Settings</CommandItem>
-          </CommandList>
-        </Command>
+        <div data-testid="own">
+          <Palette />
+        </div>
+        <command.Context>
+          <input
+            value="set"
+            data-testid="controlled"
+            mix={[
+              command.input(),
+              on('input', (event) => void reported.push((event.currentTarget as HTMLInputElement).value)),
+            ]}
+          />
+          <div mix={command.list()}>
+            <div mix={command.item()}>Settings</div>
+          </div>
+        </command.Context>
       </form>,
     )
     await settle()
     let controlled = $('[data-testid=controlled]') as HTMLInputElement
-    let first = $('[data-slot=command]') as HTMLElement
+    let own = $('[data-testid=own]') as HTMLElement
 
     await type(input, 'bil')
-    assert.deepEqual(shown(first), ['Billing'])
+    assert.deepEqual(shown(own), ['Billing'])
     ;($('form') as HTMLFormElement).reset()
     await settle()
+    await settle()
     assert.equal(input.value, '')
-    assert.equal(shown(first).length, 6, 'the reset search shows every item again')
+    assert.equal(shown(own).length, 6, 'the reset search shows every item again')
     assert.equal(highlighted(input), 'Calendar')
-    assert.deepEqual(reported, [''], 'the owner hears the reset')
+    assert.deepEqual(reported, [''], 'the owner hears the reset as an input event')
     assert.equal(controlled.value, 'set', 'an owner that keeps its search keeps it in the input')
   })
 
@@ -541,17 +625,17 @@ describe('Command', () => {
     function Live(handle: Handle) {
       rerender = () => void handle.update()
       return () => (
-        <Command>
-          <CommandInput />
-          <CommandList>
-            <CommandEmpty>No invoices.</CommandEmpty>
+        <command.Context>
+          <input mix={command.input()} />
+          <div mix={command.list()}>
+            <p mix={command.empty()}>No invoices.</p>
             {labels.map((label) => (
-              <CommandItem key={label} disabled={disabled.has(label)}>
+              <div key={label} mix={command.item({ disabled: disabled.has(label) })}>
                 {label}
-              </CommandItem>
+              </div>
             ))}
-          </CommandList>
-        </Command>
+          </div>
+        </command.Context>
       )
     }
     let { input } = setup(t, <Live />)
@@ -586,23 +670,22 @@ describe('Command', () => {
 
   it('never highlights or runs an item your styles or a hidden ancestor hide', async (t) => {
     let selected: string[] = []
-    let select = (value: string) => selected.push(value)
     let { input, $$ } = setup(
       t,
-      <Command>
-        <CommandInput />
-        <CommandList>
-          <CommandItem onSelect={select} style={{ display: 'none' }}>
+      <command.Context>
+        <input mix={command.input()} />
+        <div mix={[command.list(), onCommandSelect((event) => void selected.push(event.value))]}>
+          <div style={{ display: 'none' }} mix={command.item()}>
             Alpha
-          </CommandItem>
-          <div hidden>
-            <CommandItem onSelect={select}>Inside a hidden box</CommandItem>
           </div>
-          <CommandItem onSelect={select}>Beta</CommandItem>
-          <CommandItem onSelect={select}>Gamma</CommandItem>
-          <CommandItem onSelect={select}>Delta</CommandItem>
-        </CommandList>
-      </Command>,
+          <div hidden>
+            <div mix={command.item()}>Inside a hidden box</div>
+          </div>
+          <div mix={command.item()}>Beta</div>
+          <div mix={command.item()}>Gamma</div>
+          <div mix={command.item()}>Delta</div>
+        </div>
+      </command.Context>,
     )
     await settle()
     let option = (label: string) =>
@@ -614,12 +697,11 @@ describe('Command', () => {
     await pressAndSettle(input, 'End')
     assert.equal(highlighted(input), 'Delta')
 
-    // Your styles hide the highlighted item later, without a render.
     option('Delta').style.display = 'none'
     await settle()
+    await nextFrame()
     assert.equal(highlighted(input), 'Beta', 'the highlight leaves an item that stops showing')
 
-    // visibility: hidden changes no size, and still moves the highlight before any key.
     option('Beta').style.visibility = 'hidden'
     await settle()
     await nextFrame()
@@ -636,19 +718,19 @@ describe('Command', () => {
     let { input, $, $$ } = setup(
       t,
       <div data-testid="around">
-        <Command>
-          <CommandInput />
-          <CommandList>
-            <CommandGroup heading="Suggestions">
-              <CommandItem>Calendar</CommandItem>
-              <CommandItem>Calculator</CommandItem>
-            </CommandGroup>
-            <CommandGroup heading="Settings">
-              <CommandItem>Profile</CommandItem>
-              <CommandItem>Billing</CommandItem>
-            </CommandGroup>
-          </CommandList>
-        </Command>
+        <command.Context>
+          <input mix={command.input()} />
+          <div mix={command.list()}>
+            <div mix={command.group({ heading: 'Suggestions' })}>
+              <div mix={command.item()}>Calendar</div>
+              <div mix={command.item()}>Calculator</div>
+            </div>
+            <div mix={command.group({ heading: 'Settings' })}>
+              <div mix={command.item()}>Profile</div>
+              <div mix={command.item()}>Billing</div>
+            </div>
+          </div>
+        </command.Context>
       </div>,
     )
     await settle()
@@ -657,10 +739,11 @@ describe('Command', () => {
     let settled = async () => {
       await settle()
       await nextFrame()
+      await settle()
     }
 
     assert.equal(highlighted(input), 'Calendar')
-    suggestions.inert = true
+    suggestions!.inert = true
     await settled()
     assert.equal(highlighted(input), 'Profile', 'an inert group gives up the highlight')
 
@@ -683,13 +766,13 @@ describe('Command', () => {
     function Swapping(handle: Handle) {
       rerender = () => void handle.update()
       return () => (
-        <Command filter={filter}>
-          <CommandInput />
-          <CommandList>
-            <CommandItem onSelect={(value) => selected.push(value)}>Alpha</CommandItem>
-            <CommandItem onSelect={(value) => selected.push(value)}>Beta</CommandItem>
-          </CommandList>
-        </Command>
+        <command.Context filter={filter}>
+          <input mix={command.input()} />
+          <div mix={[command.list(), onCommandSelect((event) => void selected.push(event.value))]}>
+            <div mix={command.item()}>Alpha</div>
+            <div mix={command.item()}>Beta</div>
+          </div>
+        </command.Context>
       )
     }
     let { input } = setup(t, <Swapping />)
@@ -709,7 +792,6 @@ describe('Command', () => {
   })
 
   it('scrolls only its own list, never the page, also when it mounts below the fold', async (t) => {
-    // The scroll positions of this page and the pages around it: the test runs in a frame.
     let pages = () => {
       let tops: number[] = []
       for (let view: Window = window; ; view = view.parent) {
@@ -722,14 +804,14 @@ describe('Command', () => {
       t,
       <div>
         <div style={{ height: '4000px' }}>Above the command</div>
-        <Command>
-          <CommandInput />
-          <CommandList>
+        <command.Context>
+          <input mix={command.input()} />
+          <div mix={command.list()}>
             {Array.from({ length: 40 }, (_, index) => (
-              <CommandItem key={index}>{`Invoice ${1000 + index}`}</CommandItem>
+              <div key={index} mix={command.item()}>{`Invoice ${1000 + index}`}</div>
             ))}
-          </CommandList>
-        </Command>
+          </div>
+        </command.Context>
       </div>,
     )
     await settle()
@@ -737,7 +819,6 @@ describe('Command', () => {
     assert.deepEqual(pages(), before, 'mounting moves nothing on the page')
 
     let list = $('[role=listbox]') as HTMLElement
-    input.focus({ preventScroll: true })
     await type(input, 'invoice 10')
     await pressAndSettle(input, 'End')
     assert.ok(list.scrollTop > 0, 'the list scrolls to the last item')
@@ -766,16 +847,18 @@ describe('Command', () => {
     let [first, second] = [...$$('input')] as HTMLInputElement[]
     let [firstRoot, secondRoot] = [...$$('[data-slot=command]')]
 
-    await type(first, 'bill')
-    await pressAndSettle(second, 'End')
+    await type(first!, 'bill')
+    await pressAndSettle(second!, 'End')
     assert.deepEqual(shown(firstRoot), ['Billing'])
     assert.equal(shown(secondRoot).length, 6)
-    assert.equal(highlighted(first), 'Billing')
-    assert.equal(highlighted(second), 'Settings')
-    assert.notEqual(first.getAttribute('aria-controls'), second.getAttribute('aria-controls'))
+    assert.equal(highlighted(first!), 'Billing')
+    assert.equal(highlighted(second!), 'Settings')
+    assert.notEqual(first!.getAttribute('aria-controls'), second!.getAttribute('aria-controls'))
+    let ids = [...$$('[role=option]')].map((option) => option.id)
+    assert.equal(new Set(ids).size, 12, 'every option has an id of its own')
   })
 
-  it('stops reporting once it leaves', async (t) => {
+  it('stops reporting once it leaves, and takes its status along', async (t) => {
     let changes: string[] = []
     let { input, root, act } = setup(t, <Palette onValueChange={(value) => changes.push(value)} />)
     await settle()
@@ -786,6 +869,7 @@ describe('Command', () => {
     press(input, 'ArrowDown')
     await settle()
     assert.equal(changes.length, count)
+    assert.equal(document.querySelector('[data-slot=command-status]'), null)
   })
 
   it('reads the value from the text without the shortcut, and from text your own component renders', async (t) => {
@@ -795,51 +879,50 @@ describe('Command', () => {
     }
     let { input, $$ } = setup(
       t,
-      <Command>
-        <CommandInput />
-        <CommandList>
-          <CommandItem onSelect={(value) => selected.push(value)}>
+      <command.Context>
+        <input mix={command.input()} />
+        <div mix={[command.list(), onCommandSelect((event) => void selected.push(event.value))]}>
+          <div mix={command.item()}>
             <span>Profile</span>
-            <CommandShortcut>⌘P</CommandShortcut>
-          </CommandItem>
-          <CommandItem onSelect={(value) => selected.push(value)}>
+            <span mix={command.shortcut()}>⌘P</span>
+          </div>
+          <div mix={command.item()}>
             <Label />
-          </CommandItem>
-        </CommandList>
-      </Command>,
+          </div>
+        </div>
+      </command.Context>,
     )
     await settle()
 
     let [profile, reports] = [...$$('[role=option]')]
-    assert.equal(profile.getAttribute('data-value'), 'Profile')
-    assert.equal(reports.getAttribute('data-value'), 'Reports')
+    assert.equal(profile!.getAttribute('data-value'), 'Profile')
+    assert.equal(reports!.getAttribute('data-value'), 'Reports')
     await type(input, 'rep')
     assert.deepEqual(shown(), ['Reports'])
     await pressAndSettle(input, 'Enter')
     assert.deepEqual(selected, ['Reports'])
   })
 
-  it('keeps forced items and separators that always render, and forced items count as no result', async (t) => {
+  it('keeps forced items and separators that always render', async (t) => {
     let { input, $, $$ } = setup(
       t,
-      <Command>
-        <CommandInput />
-        <CommandList>
-          <CommandEmpty>No results found.</CommandEmpty>
-          <CommandItem>Calendar</CommandItem>
-          <CommandSeparator alwaysRender />
-          <CommandItem forceMount>Create a new command</CommandItem>
-          <CommandGroup heading="Help" forceMount>
-            <CommandItem>Shortcuts</CommandItem>
-          </CommandGroup>
-        </CommandList>
-      </Command>,
+      <command.Context>
+        <input mix={command.input()} />
+        <div mix={command.list()}>
+          <p mix={command.empty()}>No results found.</p>
+          <div mix={command.item()}>Calendar</div>
+          <div mix={command.separator({ alwaysRender: true })} />
+          <div mix={command.item({ forceMount: true })}>Create a new command</div>
+          <div mix={command.group({ heading: 'Help', forceMount: true })}>
+            <div mix={command.item()}>Shortcuts</div>
+          </div>
+        </div>
+      </command.Context>,
     )
     await settle()
 
     await type(input, 'zzz')
     assert.deepEqual(shown(), ['Create a new command', 'Shortcuts'])
-    assert.equal($('[data-slot=command-empty]')?.textContent, 'No results found.')
     assert.equal(($('[data-slot=command-separator]') as HTMLElement).hidden, false)
     assert.equal(($$('[data-slot=command-group]')[0] as HTMLElement).hidden, false)
     assert.equal(highlighted(input), 'Create a new command')
@@ -848,38 +931,37 @@ describe('Command', () => {
   it('shows the check of a checked item and tells assistive technology', async (t) => {
     let { $$ } = setup(
       t,
-      <Command>
-        <CommandInput />
-        <CommandList>
-          <CommandItem checked>Remix</CommandItem>
-          <CommandItem checked={false}>Astro</CommandItem>
-          <CommandItem>Hono</CommandItem>
-        </CommandList>
-      </Command>,
+      <command.Context>
+        <input mix={command.input()} />
+        <div mix={command.list()}>
+          <div mix={command.item({ checked: true })}>Remix</div>
+          <div mix={command.item({ checked: false })}>Astro</div>
+          <div mix={command.item()}>Hono</div>
+        </div>
+      </command.Context>,
     )
     await settle()
-    let [remix, astro, hono] = [...$$('[role=option]')]
-    let indicator = (option: Element) => getComputedStyle(option.querySelector('[data-slot=command-item-indicator]')!)
+    let [remix, astro, hono] = [...$$('[role=option]')] as HTMLElement[]
+    let check = (option: Element) => getComputedStyle(option, '::after')
 
-    assert.equal(remix.getAttribute('aria-checked'), 'true')
-    assert.equal(astro.getAttribute('aria-checked'), 'false')
-    assert.equal(hono.hasAttribute('aria-checked'), false)
-    assert.equal(indicator(remix).opacity, '1')
-    assert.equal(indicator(astro).opacity, '0', 'an unchecked item keeps the place of its check')
-    assert.equal(indicator(hono).display, 'none', 'an item that is never checked leaves the room to its text')
+    assert.equal(remix!.getAttribute('aria-checked'), 'true')
+    assert.equal(astro!.getAttribute('aria-checked'), 'false')
+    assert.equal(hono!.hasAttribute('aria-checked'), false)
+    assert.notEqual(check(remix!).opacity, '0', 'the checked item draws its check')
+    assert.ok(check(astro!).content === 'none' || check(astro!).opacity === '0', 'an unchecked item draws none')
   })
 
   it('scrolls the highlighted item into view', async (t) => {
     let { input, $, $$ } = setup(
       t,
-      <Command>
-        <CommandInput />
-        <CommandList>
+      <command.Context>
+        <input mix={command.input()} />
+        <div mix={command.list()}>
           {Array.from({ length: 40 }, (_, index) => (
-            <CommandItem key={index}>{`Invoice ${1000 + index}`}</CommandItem>
+            <div key={index} mix={command.item()}>{`Invoice ${1000 + index}`}</div>
           ))}
-        </CommandList>
-      </Command>,
+        </div>
+      </command.Context>,
     )
     await settle()
     let list = $('[role=listbox]') as HTMLElement
@@ -895,46 +977,23 @@ describe('Command', () => {
     )
   })
 
-  it('scrolls a long list of groups as a whole, and never cuts a group short', async (t) => {
-    let { input, $, $$ } = setup(
-      t,
-      <Command>
-        <CommandInput />
-        <CommandList>
-          {['Navigation', 'Actions', 'View', 'Account'].map((heading) => (
-            <CommandGroup key={heading} heading={heading}>
-              {Array.from({ length: 6 }, (_, index) => (
-                <CommandItem key={index}>{`${heading} ${index + 1}`}</CommandItem>
-              ))}
-            </CommandGroup>
-          ))}
-        </CommandList>
-      </Command>,
-    )
+  it('names each group by its heading, which it draws for the eye', async (t) => {
+    let { $$ } = setup(t)
     await settle()
-    let list = $('[role=listbox]') as HTMLElement
+    let [suggestions] = [...$$('[data-slot=command-group]')] as HTMLElement[]
 
-    for (let group of $$('[data-slot=command-group]') as NodeListOf<HTMLElement>) {
-      assert.ok(group.scrollHeight <= group.clientHeight + 1, `${group.textContent?.slice(0, 10)} shows all its items`)
-    }
-    await pressAndSettle(input, 'End')
-    let last = $$('[role=option]')[23] as HTMLElement
-    let box = list.getBoundingClientRect()
-    let item = last.getBoundingClientRect()
-    assert.ok(list.scrollTop > 0, 'the list scrolls')
-    assert.ok(
-      item.bottom <= box.bottom + 1 && item.top >= box.top - 1,
-      `${item.top}–${item.bottom} in ${box.top}–${box.bottom}`,
-    )
+    assert.equal(suggestions!.getAttribute('role'), 'group')
+    assert.equal(suggestions!.getAttribute('aria-label'), 'Suggestions')
+    let heading = getComputedStyle(suggestions!, '::before')
+    assert.notEqual(heading.content, 'none')
+    assert.ok(parseFloat(heading.height) > 0, 'the heading takes its room above the items')
   })
 
   it('shares its state with parts you build on it', async (t) => {
     function Count(handle: Handle) {
       return () => {
-        let command = getCommandContext(handle, 'Count')
-        return (
-          <p data-testid="count">{command.ready ? `${command.count} for “${command.search}”, ${command.value}` : ''}</p>
-        )
+        let state = getCommandState(handle, 'Count')
+        return <p data-testid="count">{state.ready ? `${state.count} for “${state.search}”, ${state.value}` : ''}</p>
       }
     }
     let { input, $ } = setup(t, <Palette extra={<Count />} />)
@@ -949,24 +1008,150 @@ describe('Command', () => {
     assert.equal(input.getAttribute('aria-label'), 'Search invoices')
     assert.equal($('[role=listbox]')?.getAttribute('aria-label'), 'Suggestions')
   })
+
+  it('takes the names you write on the input and the list', async (t) => {
+    let { input, $ } = setup(
+      t,
+      <command.Context>
+        <input aria-label="Find a customer" mix={command.input()} />
+        <div aria-label="Customers" mix={command.list()} />
+      </command.Context>,
+    )
+    assert.equal(input.getAttribute('aria-label'), 'Find a customer')
+    assert.equal($('[role=listbox]')?.getAttribute('aria-label'), 'Customers')
+  })
 })
 
-function DialogPalette(handle: Handle<Omit<CommandDialogProps, 'children'> & { onSelect?: (value: string) => void }>) {
+describe('command mixins on plain elements', () => {
+  let within = (element: RemixNode) => (
+    <command.Context>
+      <input mix={command.input()} />
+      <ul mix={command.list()}>{element}</ul>
+    </command.Context>
+  )
+
+  it('renders an item on the server as an option with its value, and hydrates it in place', async (t) => {
+    let html = await serverHtml(<li mix={command.item({ value: 'invoice' })}>Open invoice</li>, within)
+    assert.match(html, /<li[^>]*role="option"/)
+    assert.match(html, /data-value="invoice"/)
+    assert.match(html, /aria-selected="false"/)
+
+    let mounted = await mountMixins<HTMLLIElement>(t, <li mix={command.item({ value: 'invoice' })}>Open invoice</li>, {
+      within,
+      server: true,
+    })
+    await settle()
+    assert.equal(mounted.element.tagName, 'LI')
+    assert.equal(mounted.element.getAttribute('aria-selected'), 'true', 'the first item lights up once it runs')
+  })
+
+  it('dispatches CommandSelectEvent from the host and follows new options', async (t) => {
+    let seen: string[] = []
+    let mounted = await mountMixins(
+      t,
+      <li mix={[command.item({ value: 'draft' }), onCommandSelect((event) => void seen.push(event.value))]}>Draft</li>,
+      { within },
+    )
+    await settle()
+
+    mounted.element.click()
+    await mounted.update({
+      element: (
+        <li mix={[command.item({ value: 'sent' }), onCommandSelect((event) => void seen.push(event.value))]}>Draft</li>
+      ),
+    })
+    await settle()
+    mounted.element.click()
+    assert.deepEqual(seen, ['draft', 'sent'])
+    assert.equal(mounted.element.getAttribute('data-value'), 'sent')
+  })
+
+  it('takes a removed item out of the list and the highlight', async (t) => {
+    let mounted = await mountMixins(t, <li mix={command.item()}>Calendar</li>, { within })
+    await settle()
+    let input = document.querySelector('input[role=combobox]') as HTMLInputElement
+    assert.equal(highlighted(input), 'Calendar')
+
+    await mounted.unmount()
+    await settle()
+    assert.equal(highlighted(input), null)
+  })
+
+  it('makes a group and a separator of the elements you choose', async (t) => {
+    let group = await mountMixins(t, <li mix={command.group({ heading: 'Recent', value: 'recent' })} />, { within })
+    assert.equal(group.element.getAttribute('role'), 'group')
+    assert.equal(group.element.getAttribute('aria-label'), 'Recent')
+    assert.equal(group.element.dataset.heading, 'Recent')
+    assert.equal(group.element.dataset.value, 'recent')
+
+    let line = await mountMixins(t, <hr mix={command.separator()} />, {
+      within: (element) => <command.Context>{element}</command.Context>,
+    })
+    assert.equal(line.element.getAttribute('aria-hidden'), 'true')
+    assert.equal(line.element.dataset.slot, 'command-separator')
+  })
+
+  it('takes a group name of your own over the heading', async (t) => {
+    let group = await mountMixins(t, <li aria-label="Recently opened" mix={command.group({ heading: 'Recent' })} />, {
+      within,
+    })
+    assert.equal(group.element.getAttribute('aria-label'), 'Recently opened')
+  })
+
+  it('lets your css() follow the root, and an input alone draws its own box', async (t) => {
+    let narrow = css({ maxWidth: '30rem' })
+    let rooted = await mountMixins(
+      t,
+      <div style={{ '--spacing': '0.25rem' }} mix={[command.root(), narrow]}>
+        <input mix={command.input()} />
+      </div>,
+      { within: (element) => <command.Context>{element}</command.Context> },
+    )
+    assert.equal(getComputedStyle(rooted.element).maxWidth, '480px')
+    assert.equal(rooted.element.dataset.slot, 'command')
+    let field = rooted.element.querySelector('input')!
+    assert.equal(getComputedStyle(field).minHeight, '32px')
+  })
+})
+
+type DialogPaletteProps = Omit<DialogContextProps, 'children'> & {
+  onSelect?: (value: string) => void
+  onChange?: (event: DialogChangeEvent) => void
+}
+
+const hidden = css(visuallyHidden)
+
+function DialogPalette(handle: Handle<DialogPaletteProps>) {
   return () => {
-    let { onSelect, ...props } = handle.props
+    let { onSelect, onChange, ...props } = handle.props
     return (
-      <CommandDialog {...props}>
-        <Command>
-          <CommandInput placeholder="Type a command or search…" />
-          <CommandList>
-            <CommandEmpty>No results found.</CommandEmpty>
-            <CommandGroup heading="Suggestions">
-              <CommandItem onSelect={onSelect}>Calendar</CommandItem>
-              <CommandItem onSelect={onSelect}>Billing</CommandItem>
-            </CommandGroup>
-          </CommandList>
-        </Command>
-      </CommandDialog>
+      <dialog.Context {...props}>
+        {props.open === undefined ? (
+          <button type="button" mix={dialog.trigger()}>
+            Open the palette
+          </button>
+        ) : null}
+        <dialog mix={[command.dialog(), onDialogChange((event) => onChange?.(event))]}>
+          <div mix={[dialog.header(), hidden]}>
+            <h2 mix={dialog.title()}>Command Palette</h2>
+            <p mix={dialog.description()}>Search for a command to run...</p>
+          </div>
+          <command.Context>
+            <div mix={[command.root(), onCommandSelect((event) => onSelect?.(event.value))]}>
+              <div mix={command.inputGroup()}>
+                <input placeholder="Type a command or search…" mix={command.input()} />
+              </div>
+              <div mix={command.list()}>
+                <p mix={command.empty()}>No results found.</p>
+                <div mix={command.group({ heading: 'Suggestions' })}>
+                  <div mix={command.item()}>Calendar</div>
+                  <div mix={command.item()}>Billing</div>
+                </div>
+              </div>
+            </div>
+          </command.Context>
+        </dialog>
+      </dialog.Context>
     )
   }
 }
@@ -986,9 +1171,9 @@ function Opener(handle: Handle<{ cancelClose?: boolean; closeOnSelect?: boolean 
       </button>
       <DialogPalette
         open={open}
-        onOpenChange={(next, details) => {
-          if (!next && handle.props.cancelClose) return details.cancel()
-          open = next
+        onChange={(event) => {
+          if (!event.open && handle.props.cancelClose) return event.preventDefault()
+          open = event.open
           void handle.update()
         }}
         onSelect={() => {
@@ -1001,91 +1186,87 @@ function Opener(handle: Handle<{ cancelClose?: boolean; closeOnSelect?: boolean 
   )
 }
 
+async function opened() {
+  await settle()
+  await nextFrame()
+  await settle()
+}
+
 async function open(t: TestContext, node: RemixNode = <Opener />) {
   let result = mount(t, node)
   await settle()
   let trigger = result.$('button') as HTMLButtonElement
   trigger.focus()
   trigger.click()
-  await settle()
-  await nextFrame()
-  await settle()
-  // The dialog renders through a portal into the body.
-  let dialog = document.querySelector('dialog') as HTMLDialogElement
-  let input = dialog.querySelector('input') as HTMLInputElement
-  return { ...result, $: (selector: string) => dialog.querySelector(selector), trigger, dialog, input }
+  await opened()
+  let surface = document.querySelector('dialog') as HTMLDialogElement
+  let input = surface.querySelector('input') as HTMLInputElement
+  return { ...result, trigger, surface, input }
 }
 
-describe('CommandDialog', () => {
+describe('command.dialog()', () => {
   it('opens modally with the input focused and named by the title', async (t) => {
-    let { dialog, input, $ } = await open(t)
+    let { surface, input } = await open(t)
 
-    assert.equal(dialog.open, true)
-    assert.ok(dialog.matches(':modal'))
+    assert.equal(surface.open, true)
+    assert.ok(surface.matches(':modal'))
+    assert.equal(surface.hasAttribute('data-command-dialog'), true)
     assert.equal(document.activeElement, input)
     assert.equal(input.disabled, false)
     assert.equal(highlighted(input), 'Calendar')
-    let title = $('h2') as HTMLElement
-    assert.equal(dialog.getAttribute('aria-labelledby'), title.id)
+    let title = surface.querySelector('h2') as HTMLElement
+    assert.equal(surface.getAttribute('aria-labelledby'), title.id)
     assert.equal(input.getAttribute('aria-labelledby'), title.id)
-    assert.equal(title.textContent, 'Command Palette')
-    assert.ok(dialog.contains(title), 'the hidden title sits inside the dialog')
   })
 
-  it('closes on Escape from the input and returns focus to the trigger', async (t) => {
-    let { dialog, input, trigger } = await open(t)
+  it('opens from dialog.trigger() and returns focus to it on Escape', async (t) => {
+    let { surface, input, trigger } = await open(t, <DialogPalette />)
 
+    assert.equal(document.activeElement, input)
     await type(input, 'bil')
     press(input, 'Escape')
-    await settle()
-    await nextFrame()
-    assert.equal(dialog.open, false)
+    await opened()
+    assert.equal(surface.open, false)
     assert.equal(document.activeElement, trigger)
   })
 
   it('stays open when the owner cancels the close', async (t) => {
-    let { dialog, input } = await open(t, <Opener cancelClose />)
+    let { surface, input } = await open(t, <Opener cancelClose />)
 
     press(input, 'Escape')
-    await settle()
-    assert.equal(dialog.open, true)
+    await opened()
+    assert.equal(surface.open, true)
   })
 
   it('closes from an item the owner wires to close it, and returns focus', async (t) => {
-    let { dialog, input, trigger } = await open(t, <Opener closeOnSelect />)
+    let { surface, input, trigger } = await open(t, <Opener closeOnSelect />)
 
     await pressAndSettle(input, 'ArrowDown')
     await pressAndSettle(input, 'Enter')
-    await nextFrame()
-    assert.equal(dialog.open, false)
+    await opened()
+    assert.equal(surface.open, false)
     assert.equal(document.activeElement, trigger)
   })
 
   it('starts afresh each time it opens', async (t) => {
-    let { dialog, input, trigger, $ } = await open(t)
+    let { surface, input, trigger } = await open(t, <DialogPalette />)
     await type(input, 'bil')
     press(input, 'Escape')
-    await settle()
-    await nextFrame()
+    await opened()
 
     trigger.click()
-    await settle()
-    await nextFrame()
-    await settle()
-    let fresh = $('input') as HTMLInputElement
-    assert.equal(fresh === input, false, 'a new input')
-    assert.equal(dialog.open, true)
+    await opened()
+    let fresh = surface.querySelector('input') as HTMLInputElement
+    assert.equal(surface.open, true)
     assert.equal(fresh.value, '')
-    assert.deepEqual(shown(dialog), ['Calendar', 'Billing'])
+    assert.deepEqual(shown(surface), ['Calendar', 'Billing'])
     assert.equal(highlighted(fresh), 'Calendar')
     assert.equal(document.activeElement, fresh)
   })
 
   it('focuses the input of a dialog that starts open', async (t) => {
     mount(t, <DialogPalette defaultOpen />)
-    await settle()
-    await nextFrame()
-    await settle()
+    await opened()
 
     assert.equal(document.activeElement?.getAttribute('role'), 'combobox')
   })

@@ -36,21 +36,13 @@ import {
 } from '../../../../packages/cli/src/preset.ts'
 import type { PresetConfig, PresetField } from '../../../../packages/cli/src/preset.ts'
 import { palettes } from '../../../../packages/cli/src/preset-palettes.ts'
-import { Icon, XIcon } from '../../../../registry/lib/icons.tsx'
+import { Icon, SearchIcon, XIcon } from '../../../../registry/lib/icons.tsx'
 import { pageTheme } from '../../../../registry/lib/theme-keeper.ts'
 import { watchMobile } from '../../../../registry/lib/use-mobile.ts'
 import { focusRing, mergeStyles, visuallyHidden } from '../../../../registry/lib/styles.ts'
 import { alertDialog } from '../../../../registry/ui/alert-dialog.tsx'
 import { button } from '../../../../registry/ui/button.tsx'
-import {
-  Command,
-  CommandDialog,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-} from '../../../../registry/ui/command.tsx'
+import { command, onCommandSelect } from '../../../../registry/ui/command.tsx'
 import { dialog, onDialogChange } from '../../../../registry/ui/dialog.tsx'
 import {
   DropdownMenu,
@@ -1275,36 +1267,46 @@ export const CreateEditor = clientEntry(import.meta.url, function CreateEditor(h
           </dialog>
         </dialog.Context>
 
-        <CommandDialog
-          open={openDialog === 'navigate'}
-          onOpenChange={(open) => setDialog(open ? 'navigate' : 'none')}
-          title="Open a canvas"
-          description="Search the style sample, the components' examples and the blocks."
-        >
-          <Command loop label="Search canvases">
-            <CommandInput placeholder="Search" />
-            <CommandList>
-              <CommandEmpty>No items found.</CommandEmpty>
-              {groups.map((group) => (
-                <CommandGroup key={group} heading={group}>
-                  {handle.props.items
-                    .filter((entry) => entry.group === group)
-                    .map((entry) => (
-                      <CommandItem
-                        key={entry.name}
-                        value={`${entry.group} ${entry.title} ${entry.name}`}
-                        keywords={[entry.name]}
-                        checked={entry.name === item}
-                        onSelect={() => setItem(entry.name)}
-                      >
-                        {entry.title}
-                      </CommandItem>
-                    ))}
-                </CommandGroup>
-              ))}
-            </CommandList>
-          </Command>
-        </CommandDialog>
+        <dialog.Context open={openDialog === 'navigate'}>
+          <dialog mix={[command.dialog(), onDialogChange((event) => setDialog(event.open ? 'navigate' : 'none'))]}>
+            <h2 mix={[dialog.title(), styles.heading]}>Open a canvas</h2>
+            <p mix={[dialog.description(), styles.heading]}>
+              Search the style sample, the components' examples and the blocks.
+            </p>
+            <command.Context loop label="Search canvases">
+              <div mix={command.root()}>
+                <div mix={command.inputGroup()}>
+                  <SearchIcon />
+                  <input placeholder="Search" mix={command.input()} />
+                </div>
+                <div mix={command.list()}>
+                  <p mix={command.empty()}>No items found.</p>
+                  {groups.map((group) => (
+                    <div key={group} mix={command.group({ heading: group })}>
+                      {handle.props.items
+                        .filter((entry) => entry.group === group)
+                        .map((entry) => (
+                          <div
+                            key={entry.name}
+                            mix={[
+                              command.item({
+                                value: `${entry.group} ${entry.title} ${entry.name}`,
+                                keywords: [entry.name],
+                                checked: entry.name === item,
+                              }),
+                              onCommandSelect(() => setItem(entry.name)),
+                            ]}
+                          >
+                            {entry.title}
+                          </div>
+                        ))}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </command.Context>
+          </dialog>
+        </dialog.Context>
 
         <dialog.Context open={openDialog === 'welcome'}>
           <dialog

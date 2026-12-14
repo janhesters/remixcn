@@ -11,15 +11,9 @@ import type { Handle } from 'remix/component'
 
 import { ChevronRightIcon, SearchIcon } from '../../../../registry/lib/icons.tsx'
 import { button } from '../../../../registry/ui/button.tsx'
-import {
-  Command,
-  CommandDialog,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-} from '../../../../registry/ui/command.tsx'
+import { visuallyHidden } from '../../../../registry/lib/styles.ts'
+import { command, onCommandSelect, onCommandValueChange } from '../../../../registry/ui/command.tsx'
+import { dialog, onDialogChange, onDialogChangeComplete } from '../../../../registry/ui/dialog.tsx'
 import { kbd } from '../../../../registry/ui/kbd.tsx'
 
 import {
@@ -61,6 +55,7 @@ const triggerStyles = css({
   fontWeight: 400,
   '@media (scripting: none)': { display: 'none' },
 })
+const hiddenStyles = css(visuallyHidden)
 const labelStyles = css({ flex: '1 1 auto', minWidth: 0, textAlign: 'start' })
 const resultStyles = css({ flex: '1 1 auto', minWidth: 0, display: 'grid', gap: 'calc(var(--spacing) * 0.5)' })
 const pathStyles = css({
@@ -302,92 +297,111 @@ export function DocsSearch(handle: Handle<DocsSearchProps>) {
             <kbd mix={kbd()}>K</kbd>
           </kbd>
         </button>
-        <CommandDialog
-          open={open}
-          onOpenChange={setOpen}
-          onOpenChangeComplete={(isOpen) => void settled(isOpen)}
-          finalFocus={returnTo ?? undefined}
-          title="Search the docs"
-          description="Find a page by its title, or a section by its heading or text."
-        >
-          <Command
-            loop
-            shouldFilter={false}
-            onValueChange={(value) => {
-              highlighted = value
-              void handle.update()
-            }}
+        <dialog.Context open={open}>
+          <dialog
+            mix={[
+              command.dialog({ finalFocus: returnTo ?? undefined }),
+              onDialogChange((event) => setOpen(event.open)),
+              onDialogChangeComplete((event) => void settled(event.open)),
+            ]}
           >
-            <CommandInput
-              placeholder="Search the docs…"
-              value={search}
-              mix={ref((node) => (field = node as HTMLInputElement))}
-              onValueChange={(value) => {
-                search = value
-                void handle.update()
-              }}
-            />
-            <CommandList label="Results">
-              <CommandEmpty>{waiting ? 'Searching the articles…' : 'No results found.'}</CommandEmpty>
-              {pages.map(({ group, entries }) => (
-                <CommandGroup key={group} heading={group}>
-                  {entries.map((entry) => (
-                    <CommandItem key={entry.href} value={pageValue(entry.href)} onSelect={() => go(entry.href)}>
-                      {entry.title}
-                    </CommandItem>
+            <h2 mix={[dialog.title(), hiddenStyles]}>Search the docs</h2>
+            <p mix={[dialog.description(), hiddenStyles]}>
+              Find a page by its title, or a section by its heading or text.
+            </p>
+            <command.Context loop shouldFilter={false}>
+              <div
+                mix={[
+                  command.root(),
+                  onCommandValueChange((event) => {
+                    highlighted = event.value
+                    void handle.update()
+                  }),
+                ]}
+              >
+                <div mix={command.inputGroup()}>
+                  <SearchIcon />
+                  <input
+                    placeholder="Search the docs…"
+                    value={search}
+                    mix={[
+                      command.input(),
+                      ref((node) => (field = node as HTMLInputElement)),
+                      on('input', (event) => {
+                        search = event.currentTarget.value
+                        void handle.update()
+                      }),
+                    ]}
+                  />
+                </div>
+                <div aria-label="Results" mix={command.list()}>
+                  <p mix={command.empty()}>{waiting ? 'Searching the articles…' : 'No results found.'}</p>
+                  {pages.map(({ group, entries }) => (
+                    <div key={group} mix={command.group({ heading: group })}>
+                      {entries.map((entry) => (
+                        <div
+                          key={entry.href}
+                          mix={[command.item({ value: pageValue(entry.href) }), onCommandSelect(() => go(entry.href))]}
+                        >
+                          {entry.title}
+                        </div>
+                      ))}
+                    </div>
                   ))}
-                </CommandGroup>
-              ))}
-              {articles.length > 0 ? (
-                <CommandGroup key="articles" heading="In the articles">
-                  {articles.map((result) => (
-                    <CommandItem
-                      key={result.href}
-                      value={articleValue(result.href)}
-                      data-docs-search-result=""
-                      onSelect={() => go(result.href)}
-                    >
-                      <span mix={resultStyles}>
-                        <span mix={pathStyles}>
-                          {result.page}
-                          {result.heading ? (
-                            <>
-                              <ChevronRightIcon />
-                              <span>
-                                <MarkedText {...result.heading} />
+                  {articles.length > 0 ? (
+                    <div key="articles" mix={command.group({ heading: 'In the articles' })}>
+                      {articles.map((result) => (
+                        <div
+                          key={result.href}
+                          data-docs-search-result=""
+                          mix={[
+                            command.item({ value: articleValue(result.href) }),
+                            onCommandSelect(() => go(result.href)),
+                          ]}
+                        >
+                          <span mix={resultStyles}>
+                            <span mix={pathStyles}>
+                              {result.page}
+                              {result.heading ? (
+                                <>
+                                  <ChevronRightIcon />
+                                  <span>
+                                    <MarkedText {...result.heading} />
+                                  </span>
+                                </>
+                              ) : null}
+                            </span>
+                            {result.snippet.before || result.snippet.match || result.snippet.after ? (
+                              <span mix={snippetStyles} data-docs-search-snippet="">
+                                <MarkedText {...result.snippet} />
                               </span>
-                            </>
-                          ) : null}
-                        </span>
-                        {result.snippet.before || result.snippet.match || result.snippet.after ? (
-                          <span mix={snippetStyles} data-docs-search-snippet="">
-                            <MarkedText {...result.snippet} />
+                            ) : null}
                           </span>
-                        ) : null}
-                      </span>
-                    </CommandItem>
-                  ))}
-                </CommandGroup>
-              ) : null}
-            </CommandList>
-          </Command>
-          <div data-docs-search-footer="" mix={footerStyles}>
-            <span>
-              <kbd aria-hidden="true" mix={kbd()}>
-                ↵
-              </kbd>{' '}
-              Go to page
-            </span>
-            {install ? (
-              <span data-docs-search-install="">
-                Install with <code>{install}</code>
+                        </div>
+                      ))}
+                    </div>
+                  ) : null}
+                </div>
+              </div>
+            </command.Context>
+            <div data-docs-search-footer="" mix={footerStyles}>
+              <span>
+                <kbd aria-hidden="true" mix={kbd()}>
+                  ↵
+                </kbd>{' '}
+                Go to page
               </span>
-            ) : null}
-            <span aria-live="polite" data-docs-search-index={indexState}>
-              {indexState === 'failed' ? 'Only titles: the article index didn’t load.' : ''}
-            </span>
-          </div>
-        </CommandDialog>
+              {install ? (
+                <span data-docs-search-install="">
+                  Install with <code>{install}</code>
+                </span>
+              ) : null}
+              <span aria-live="polite" data-docs-search-index={indexState}>
+                {indexState === 'failed' ? 'Only titles: the article index didn’t load.' : ''}
+              </span>
+            </div>
+          </dialog>
+        </dialog.Context>
       </>
     )
   }

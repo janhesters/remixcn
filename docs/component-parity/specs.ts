@@ -1158,8 +1158,8 @@ export const specs: ComponentSpec[] = [
     parts: {
       root: ':scope',
       input: '[data-slot="command-input"]',
-      inputWrapper: '[data-slot="command-input-wrapper"]',
-      icon: '[data-slot="command-input-wrapper"] svg',
+      inputWrapper: '[data-slot="command-input-wrapper"], [data-slot="command-input-group"]',
+      icon: '[data-slot="command-input-wrapper"] svg, [data-slot="command-input-group"] > svg',
       list: '[data-slot="command-list"]',
       group: '[data-slot="command-group"]',
       heading: '[cmdk-group-heading], [data-slot="command-group-heading"]',
