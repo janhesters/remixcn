@@ -12,7 +12,7 @@ import type { Styles } from '#remixcn/lib/styles.ts'
 import { MOBILE_BREAKPOINT, watchMobile } from '#remixcn/lib/use-mobile.ts'
 import { button } from '#remixcn/ui/button.tsx'
 import type { ButtonOptions } from '#remixcn/ui/button.tsx'
-import { getDialogContext } from '#remixcn/ui/dialog.tsx'
+import { getDialogState } from '#remixcn/ui/dialog.tsx'
 import type { DialogChangeReason } from '#remixcn/ui/dialog.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import { Separator } from '#remixcn/ui/separator.tsx'
@@ -647,7 +647,7 @@ const hiddenRule = css(visuallyHidden)
 function SheetId(handle: Handle) {
   return () => {
     let provider = getProvider(handle, 'Sidebar')
-    let id = getDialogContext(handle, 'Sidebar').ids.popup
+    let id = getDialogState(handle, 'Sidebar').ids.popup
     if (provider.controls !== id) handle.queueTask(() => provider.adoptSheetId(id))
     return null
   }

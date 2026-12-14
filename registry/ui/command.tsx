@@ -6,17 +6,11 @@ import { css, Fragment, on, ref } from 'remix/component'
 import type { Handle, Props, RemixNode } from 'remix/component'
 
 import { activeDescendant, getNextIndex, isFocusableItem } from '#remixcn/lib/composite.ts'
-import { CheckIcon, SearchIcon } from '#remixcn/lib/icons.tsx'
+import { CheckIcon, SearchIcon, XIcon } from '#remixcn/lib/icons.tsx'
 import { focusRing, mergeStyles, visuallyHidden } from '#remixcn/lib/styles.ts'
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  getDialogContext,
-} from '#remixcn/ui/dialog.tsx'
-import type { DialogContentProps, DialogProps } from '#remixcn/ui/dialog.tsx'
+import { button } from '#remixcn/ui/button.tsx'
+import { dialog, dialogCallbacks, getDialogState } from '#remixcn/ui/dialog.tsx'
+import type { DialogCallbacks, DialogContextProps, DialogSurfaceOptions } from '#remixcn/ui/dialog.tsx'
 
 // A command menu: a search field over a list of commands, as cmdk draws it
 // for shadcn/ui, without cmdk. The input is a native text field with the
@@ -1308,10 +1302,10 @@ function CommandDialogScope(handle: Handle<{ children?: RemixNode }, CommandDial
   let wasOpen = false
 
   return () => {
-    let dialog = getDialogContext(handle, 'CommandDialog')
-    if (dialog.open && !wasOpen) opened++
-    wasOpen = dialog.open
-    handle.context.set({ titleId: dialog.ids.title })
+    let state = getDialogState(handle, 'CommandDialog')
+    if (state.open && !wasOpen) opened++
+    wasOpen = state.open
+    handle.context.set({ titleId: state.ids.title })
     // Remix compares a lone child by its type only. In a list, the new key remounts it.
     return [<Fragment key={String(opened)}>{handle.props.children}</Fragment>]
   }
@@ -1332,7 +1326,7 @@ const dialogRule = css({
   '&[open]': { display: 'flex', flexDirection: 'column', gap: 0 },
 })
 
-export interface CommandDialogProps extends Omit<DialogProps, 'role'> {
+export interface CommandDialogProps extends Omit<DialogContextProps, 'children'>, DialogCallbacks {
   /** The dialog's name, hidden on screen (defaults to `'Command Palette'`). It also names the input. */
   title?: string
   /** The dialog's description, hidden on screen (defaults to `'Search for a command to run...'`). */
@@ -1340,12 +1334,15 @@ export interface CommandDialogProps extends Omit<DialogProps, 'role'> {
   /** Shows a close button in the corner (defaults to `false`). */
   showCloseButton?: boolean
   /** Your mixins for the dialog surface. */
-  mix?: DialogContentProps['mix']
+  mix?: Props<'dialog'>['mix']
   /** What to focus when the dialog opens (defaults to the input). */
-  initialFocus?: DialogContentProps['initialFocus']
+  initialFocus?: DialogSurfaceOptions['initialFocus']
   /** What to focus when it closes (defaults to the trigger that opened it). */
-  finalFocus?: DialogContentProps['finalFocus']
+  finalFocus?: DialogSurfaceOptions['finalFocus']
+  children?: RemixNode
 }
+
+const hiddenTextRule = css(visuallyHidden)
 
 /**
  * A Command in a modal Dialog, a third of the way down the screen. Put a
@@ -1359,6 +1356,8 @@ export function CommandDialog(handle: Handle<CommandDialogProps>) {
       title = 'Command Palette',
       description = 'Search for a command to run...',
       showCloseButton = false,
+      onOpenChange,
+      onOpenChangeComplete,
       mix,
       initialFocus,
       finalFocus,
@@ -1366,22 +1365,34 @@ export function CommandDialog(handle: Handle<CommandDialogProps>) {
       ...props
     } = handle.props
 
+    let surface = (
+      <dialog
+        data-command-dialog=""
+        mix={[
+          dialog.content({ initialFocus, finalFocus }),
+          dialogRule,
+          dialogCallbacks({ onOpenChange, onOpenChangeComplete }),
+          mix,
+        ]}
+      >
+        <div mix={[dialog.header(), hiddenHeaderRule]}>
+          <h2 mix={dialog.title()}>{title}</h2>
+          <p mix={dialog.description()}>{description}</p>
+        </div>
+        <CommandDialogScope>{children}</CommandDialogScope>
+        {showCloseButton ? (
+          <button mix={[button({ variant: 'ghost', size: 'icon-sm' }), dialog.close({ corner: true })]}>
+            <XIcon />
+            <span mix={hiddenTextRule}>Close</span>
+          </button>
+        ) : null}
+      </dialog>
+    )
+
     return (
-      <Dialog {...props}>
-        <DialogContent
-          data-command-dialog=""
-          showCloseButton={showCloseButton}
-          initialFocus={initialFocus}
-          finalFocus={finalFocus}
-          mix={[dialogRule, mix]}
-        >
-          <DialogHeader mix={hiddenHeaderRule}>
-            <DialogTitle>{title}</DialogTitle>
-            <DialogDescription>{description}</DialogDescription>
-          </DialogHeader>
-          <CommandDialogScope>{children}</CommandDialogScope>
-        </DialogContent>
-      </Dialog>
+      <dialog.Context {...props}>
+        {props.modal === false ? <dialog.Portal>{surface}</dialog.Portal> : surface}
+      </dialog.Context>
     )
   }
 }

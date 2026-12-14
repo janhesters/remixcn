@@ -171,7 +171,7 @@ A `<span>` at the end of an item for the keys of a command, as text. Command lis
 
 ### `CommandDialog`
 
-A Command in a modal [Dialog](dialog.md), a third of the way down the screen. It takes Dialog's props (`open`, `defaultOpen`, `onOpenChange`, `onOpenChangeComplete`, `modal`, `disablePointerDismissal`), DialogContent's `initialFocus` and `finalFocus`, `mix` for the surface, and:
+A Command in a modal [Dialog](dialog.md), a third of the way down the screen. It takes `dialog.Context`'s props (`open`, `defaultOpen`, `modal`, `disablePointerDismissal`), `onOpenChange` and `onOpenChangeComplete`, which hear its own `DialogChangeEvent` and `DialogChangeCompleteEvent`, `dialog.content()`'s `initialFocus` and `finalFocus`, `mix` for the surface, and:
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
@@ -208,7 +208,7 @@ CommandDialog, optional
 - **Items your styles hide**, such as with `display: none`, `visibility: hidden` or a hidden or inert box around them, never light up or run, also when they match the search. When an item stops showing, the highlight moves to the first item that shows, before any key: Command watches the `class`, `style`, `hidden`, `inert` and `open` attributes of the items, of the boxes inside the command and of every box around it, and the size of each item. A change no attribute or size shows, such as a style sheet's media query toggling `visibility`, is caught before the next key acts, and Enter never runs a hidden item. Hidden items still count as matches for `CommandEmpty`.
 - **Your own filtering.** With `shouldFilter={false}`, keep the search in your state with `onValueChange` on the input, and render the matching items, as the Your filter example does. Command still moves the highlight, runs items and shows `CommandEmpty`.
 - **A palette that closes.** Close the dialog from `onSelect`: set `open` to `false`. Focus returns to the trigger.
-- **Opening without a script.** `CommandDialog` renders its own Dialog root, so its opener is your button. A button that sets state does nothing before your script runs, so the examples disable theirs until then. For a palette that opens before hydration, compose `Dialog`, `DialogTrigger`, `DialogContent` and a `Command` yourself.
+- **Opening without a script.** `CommandDialog` renders its own `dialog.Context`, so its opener is your button. A button that sets state does nothing before your script runs, so the examples disable theirs until then. For a palette that opens before hydration, compose `dialog.Context`, a button with `dialog.trigger()`, a `<dialog>` with `dialog.content()` and a `Command` yourself.
 - **Overrides.** A `css()` you pass with `mix` renders after the part's own rule, so it wins.
 
 ## Source and behavior map

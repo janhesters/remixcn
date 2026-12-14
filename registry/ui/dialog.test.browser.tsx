@@ -7,17 +7,9 @@ import type { TestContext } from 'remix/test'
 
 import { focusScope } from '#remixcn/lib/focus-scope.ts'
 import { dismissableLayer, getOpenLayers } from '#remixcn/lib/layer.ts'
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from './dialog.tsx'
-import type { DialogChangeReason, DialogProps } from './dialog.tsx'
+import { mountMixins } from '../../test/mixin-mount.tsx'
+import { dialog, onDialogChange, onDialogChangeComplete } from './dialog.tsx'
+import type { DialogChangeEvent, DialogChangeReason, DialogContextProps } from './dialog.tsx'
 
 function mount(t: TestContext, node: RemixNode) {
   let result = render(node)
@@ -25,7 +17,7 @@ function mount(t: TestContext, node: RemixNode) {
     result.cleanup()
     for (let layer of getOpenLayers(document)) layer.release()
   })
-  // The dialog renders through a portal into the body, so look in the whole document.
+  // A dialog may render through dialog.Portal into the body, so look in the whole document.
   return { ...result, $: (selector: string) => document.querySelector(selector) }
 }
 
@@ -56,32 +48,57 @@ function pressAt(target: Element, clientX: number, clientY: number) {
 }
 
 /** A press on a modal dialog's backdrop: the dialog element is the target, the point lies outside its box. */
-function pressBackdrop(dialog: HTMLDialogElement) {
-  let rect = dialog.getBoundingClientRect()
-  pressAt(dialog, Math.max(1, rect.left / 2), Math.max(1, rect.top / 2))
+function pressBackdrop(native: HTMLDialogElement) {
+  let rect = native.getBoundingClientRect()
+  pressAt(native, Math.max(1, rect.left / 2), Math.max(1, rect.top / 2))
 }
 
-function InvoiceDialog(handle: Handle<DialogProps & { label?: string; extra?: RemixNode }>) {
+interface InvoiceDialogProps extends DialogContextProps {
+  label?: string
+  extra?: RemixNode
+  /** Renders the dialog through dialog.Portal. */
+  portal?: boolean
+  /** Hears the dialog's own change proposals, not a nested dialog's. */
+  onChange?: (event: DialogChangeEvent) => void
+  onComplete?: (open: boolean) => void
+}
+
+/** A dialog built from the mixins on authored elements, as a caller writes it, with a named close button in the corner. */
+function InvoiceDialog(handle: Handle<InvoiceDialogProps>) {
   return () => {
-    let { label = 'Edit invoice', extra, ...props } = handle.props
+    let { label = 'Edit invoice', extra, portal, onChange, onComplete, ...props } = handle.props
+    let surface = (
+      <dialog
+        mix={[
+          dialog.content(),
+          onDialogChange((event) => {
+            if (event.target === event.currentTarget) onChange?.(event)
+          }),
+          onDialogChangeComplete((event) => {
+            if (event.target === event.currentTarget) onComplete?.(event.open)
+          }),
+        ]}
+      >
+        <div mix={dialog.header()}>
+          <h2 mix={dialog.title()}>Edit invoice</h2>
+          <p mix={dialog.description()}>Change the due date of INV-0042.</p>
+        </div>
+        <label>
+          Due date <input name="due" defaultValue="2026-11-30" />
+        </label>
+        {extra}
+        <div mix={dialog.footer()}>
+          <button mix={dialog.close()}>Cancel</button>
+        </div>
+        <button mix={dialog.close({ corner: true })}>Close</button>
+      </dialog>
+    )
 
     return (
-      <Dialog {...props}>
-        <DialogTrigger>{label}</DialogTrigger>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>Edit invoice</DialogTitle>
-            <DialogDescription>Change the due date of INV-0042.</DialogDescription>
-          </DialogHeader>
-          <label>
-            Due date <input name="due" defaultValue="2026-11-30" />
-          </label>
-          {extra}
-          <DialogFooter>
-            <DialogClose>Cancel</DialogClose>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      <dialog.Context {...props}>
+        <button mix={dialog.trigger()}>{label}</button>
+        {portal ? <dialog.Portal>{surface}</dialog.Portal> : surface}
+      </dialog.Context>
     )
   }
 }
@@ -93,18 +110,18 @@ describe('Dialog in the browser', () => {
       t,
       <main>
         <button type="button">Before</button>
-        <InvoiceDialog onOpenChange={(open, details) => changes.push([open, details.reason])} />
+        <InvoiceDialog onChange={(event) => changes.push([event.open, event.reason])} />
       </main>,
     )
     let trigger = button('Edit invoice')
-    let dialog = $('dialog') as HTMLDialogElement
+    let native = $('dialog') as HTMLDialogElement
     trigger.focus()
 
     await act(() => trigger.click())
     await nextFrame()
-    assert.ok(dialog.matches(':modal'))
+    assert.ok(native.matches(':modal'))
     assert.equal(trigger.getAttribute('aria-expanded'), 'true')
-    assert.ok(dialog.hasAttribute('data-open'))
+    assert.ok(native.hasAttribute('data-open'))
     assert.equal((document.activeElement as HTMLInputElement).name, 'due')
     assert.equal(getComputedStyle(document.documentElement).overflowY, 'hidden', 'the page stops scrolling')
     button('Before').focus()
@@ -112,7 +129,7 @@ describe('Dialog in the browser', () => {
 
     await act(() => escape())
     await nextFrame()
-    assert.equal(dialog.open, false)
+    assert.equal(native.open, false)
     assert.equal(trigger.getAttribute('aria-expanded'), 'false')
     assert.equal(document.activeElement, trigger)
     assert.notEqual(getComputedStyle(document.documentElement).overflowY, 'hidden')
@@ -159,59 +176,55 @@ describe('Dialog in the browser', () => {
       return event.defaultPrevented
     }
     let reasons: DialogChangeReason[] = []
-    let { $, act, root } = mount(t, <InvoiceDialog onOpenChange={(_open, details) => reasons.push(details.reason)} />)
-    let dialog = $('dialog') as HTMLDialogElement
+    let { $, act, root } = mount(t, <InvoiceDialog onChange={(event) => reasons.push(event.reason)} />)
+    let native = $('dialog') as HTMLDialogElement
     let trigger = button('Edit invoice')
 
     await act(() => trigger.click())
     await nextFrame()
-    let close = button('Close', dialog)
+    let close = button('Close', native)
     close.focus()
     assert.equal(tab(), true, 'a modal dialog wraps Tab')
     close.focus()
 
-    await act(() =>
-      root.render(<InvoiceDialog modal={false} onOpenChange={(_open, details) => reasons.push(details.reason)} />),
-    )
-    assert.ok(dialog.open)
-    assert.equal(dialog.matches(':modal'), false)
+    await act(() => root.render(<InvoiceDialog modal={false} onChange={(event) => reasons.push(event.reason)} />))
+    assert.ok(native.open)
+    assert.equal(native.matches(':modal'), false)
     assert.equal(document.activeElement, close, 'focus stays where it was')
     assert.equal(tab(), false, 'a dialog that is not modal leaves Tab to the browser')
     assert.notEqual(getComputedStyle(document.documentElement).overflowY, 'hidden')
 
-    await act(() =>
-      root.render(<InvoiceDialog modal onOpenChange={(_open, details) => reasons.push(details.reason)} />),
-    )
-    assert.ok(dialog.matches(':modal'))
+    await act(() => root.render(<InvoiceDialog modal onChange={(event) => reasons.push(event.reason)} />))
+    assert.ok(native.matches(':modal'))
     assert.equal(document.activeElement, close)
     assert.equal(tab(), true, 'the newly modal dialog wraps Tab again')
     assert.equal(getComputedStyle(document.documentElement).overflowY, 'hidden')
 
     await act(() => escape())
     await nextFrame()
-    assert.equal(dialog.open, false)
+    assert.equal(native.open, false)
     assert.equal(document.activeElement, trigger)
     assert.deepEqual(reasons, ['trigger-press', 'escape-key'], 'switching never closed it')
   })
 
   it('closes from its close buttons and from a press on the backdrop, but not from a press inside', async (t) => {
     let reasons: DialogChangeReason[] = []
-    let { $, act } = mount(t, <InvoiceDialog onOpenChange={(_open, details) => reasons.push(details.reason)} />)
-    let dialog = $('dialog') as HTMLDialogElement
+    let { $, act } = mount(t, <InvoiceDialog onChange={(event) => reasons.push(event.reason)} />)
+    let native = $('dialog') as HTMLDialogElement
 
     await act(() => button('Edit invoice').click())
     await act(() => pressAt($('input')!, 10, 10))
-    assert.ok(dialog.open, 'a press inside keeps it open')
+    assert.ok(native.open, 'a press inside keeps it open')
     await act(() => button('Cancel').click())
-    assert.equal(dialog.open, false)
+    assert.equal(native.open, false)
 
     await act(() => button('Edit invoice').click())
-    await act(() => button('Close', dialog).click())
-    assert.equal(dialog.open, false)
+    await act(() => button('Close', native).click())
+    assert.equal(native.open, false)
 
     await act(() => button('Edit invoice').click())
-    await act(() => pressBackdrop(dialog))
-    assert.equal(dialog.open, false)
+    await act(() => pressBackdrop(native))
+    assert.equal(native.open, false)
     assert.deepEqual(reasons, [
       'trigger-press',
       'close-press',
@@ -224,13 +237,13 @@ describe('Dialog in the browser', () => {
 
   it('keeps open on backdrop presses with disablePointerDismissal, and still closes on Escape', async (t) => {
     let { $, act } = mount(t, <InvoiceDialog disablePointerDismissal />)
-    let dialog = $('dialog') as HTMLDialogElement
+    let native = $('dialog') as HTMLDialogElement
 
     await act(() => button('Edit invoice').click())
-    await act(() => pressBackdrop(dialog))
-    assert.ok(dialog.open)
-    await act(() => escape(dialog))
-    assert.equal(dialog.open, false)
+    await act(() => pressBackdrop(native))
+    assert.ok(native.open)
+    await act(() => escape(native))
+    assert.equal(native.open, false)
   })
 
   it('follows a controlled open prop, and opens or closes only when its owner renders the change', async (t) => {
@@ -245,10 +258,10 @@ describe('Dialog in the browser', () => {
           </button>
           <InvoiceDialog
             open={open}
-            onOpenChange={(next, details) => {
-              requests.push([next, details.reason])
+            onChange={(event) => {
+              requests.push([event.open, event.reason])
               if (!handle.props.accept) return
-              open = next
+              open = event.open
               void handle.update()
             }}
           />
@@ -257,19 +270,19 @@ describe('Dialog in the browser', () => {
     }
 
     let { $, act, root } = mount(t, <Owner accept={false} />)
-    let dialog = $('dialog') as HTMLDialogElement
+    let native = $('dialog') as HTMLDialogElement
 
     await act(() => button('Edit invoice').click())
-    assert.equal(dialog.open, false, 'the owner kept it closed')
+    assert.equal(native.open, false, 'the owner kept it closed')
 
     await act(() => button('Toggle from outside').click())
-    assert.ok(dialog.matches(':modal'))
-    await act(() => escape(dialog))
-    assert.ok(dialog.open, 'the owner kept it open')
+    assert.ok(native.matches(':modal'))
+    await act(() => escape(native))
+    assert.ok(native.open, 'the owner kept it open')
 
     await act(() => root.render(<Owner accept />))
-    await act(() => escape(dialog))
-    assert.equal(dialog.open, false)
+    await act(() => escape(native))
+    assert.equal(native.open, false)
     assert.deepEqual(requests, [
       [true, 'trigger-press'],
       [false, 'escape-key'],
@@ -277,25 +290,25 @@ describe('Dialog in the browser', () => {
     ])
   })
 
-  it('keeps its state when onOpenChange cancels the change', async (t) => {
-    let { $, act } = mount(t, <InvoiceDialog onOpenChange={(open, details) => !open && details.cancel()} />)
-    let dialog = $('dialog') as HTMLDialogElement
+  it('keeps its state when a listener cancels the change', async (t) => {
+    let { $, act } = mount(t, <InvoiceDialog onChange={(event) => !event.open && event.preventDefault()} />)
+    let native = $('dialog') as HTMLDialogElement
 
     await act(() => button('Edit invoice').click())
-    await act(() => escape(dialog))
+    await act(() => escape(native))
     await act(() => button('Cancel').click())
-    assert.ok(dialog.open)
+    assert.ok(native.open)
   })
 
   it('lets the trigger cancel its own opening with preventDefault', async (t) => {
     let { $, act } = mount(
       t,
-      <Dialog>
-        <DialogTrigger mix={on('click', (event) => event.preventDefault())}>Locked</DialogTrigger>
-        <DialogContent>
-          <DialogTitle>Locked</DialogTitle>
-        </DialogContent>
-      </Dialog>,
+      <dialog.Context>
+        <button mix={[on('click', (event) => event.preventDefault()), dialog.trigger()]}>Locked</button>
+        <dialog mix={dialog.content()}>
+          <h2 mix={dialog.title()}>Locked</h2>
+        </dialog>
+      </dialog.Context>,
     )
 
     await act(() => button('Locked').click())
@@ -305,14 +318,14 @@ describe('Dialog in the browser', () => {
   it('opens from any of its triggers and returns focus to the one that opened it, also where a click leaves focus elsewhere', async (t) => {
     let { $, act } = mount(
       t,
-      <Dialog>
-        <DialogTrigger>From the list</DialogTrigger>
-        <DialogTrigger>From the toolbar</DialogTrigger>
-        <DialogContent>
-          <DialogTitle>Reminder</DialogTitle>
-          <DialogClose>Done</DialogClose>
-        </DialogContent>
-      </Dialog>,
+      <dialog.Context>
+        <button mix={dialog.trigger()}>From the list</button>
+        <button mix={dialog.trigger()}>From the toolbar</button>
+        <dialog mix={dialog.content()}>
+          <h2 mix={dialog.title()}>Reminder</h2>
+          <button mix={dialog.close()}>Done</button>
+        </dialog>
+      </dialog.Context>,
     )
     let toolbar = button('From the toolbar')
 
@@ -335,29 +348,31 @@ describe('Dialog in the browser', () => {
         return () => (
           <main>
             <button type="button">Before</button>
-            <Dialog>
+            <dialog.Context>
               {changed && change === 'removed' ? null : (
-                <DialogTrigger disabled={changed && change === 'disabled'}>Archive</DialogTrigger>
+                <button disabled={changed && change === 'disabled'} mix={dialog.trigger()}>
+                  Archive
+                </button>
               )}
-              <DialogContent>
-                <DialogTitle>Archive</DialogTitle>
+              <dialog mix={dialog.content()}>
+                <h2 mix={dialog.title()}>Archive</h2>
                 <button type="button" mix={on('click', () => void ((changed = true), handle.update()))}>
                   Change trigger
                 </button>
-              </DialogContent>
-            </Dialog>
+              </dialog>
+            </dialog.Context>
           </main>
         )
       }
 
       let { $, act } = mount(t, <Page />)
-      let dialog = $('dialog') as HTMLDialogElement
+      let native = $('dialog') as HTMLDialogElement
 
       await act(() => button('Archive').click())
       await act(() => button('Change trigger').click())
-      await act(() => escape(dialog))
+      await act(() => escape(native))
       await nextFrame()
-      assert.equal(dialog.open, false)
+      assert.equal(native.open, false)
       assert.equal(focused(), 'Before')
     })
   }
@@ -365,14 +380,14 @@ describe('Dialog in the browser', () => {
   it('focuses the dialog itself when a touch opened it, so no virtual keyboard opens', async (t) => {
     let { $, act } = mount(t, <InvoiceDialog />)
     let trigger = button('Edit invoice')
-    let dialog = $('dialog') as HTMLDialogElement
+    let native = $('dialog') as HTMLDialogElement
 
     await act(() => {
       trigger.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, pointerType: 'touch' }))
       trigger.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, detail: 1 }))
     })
     await nextFrame()
-    assert.equal(document.activeElement, dialog)
+    assert.equal(document.activeElement, native)
   })
 
   it('works beside the page when it is not modal, and closes when focus leaves it', async (t) => {
@@ -381,30 +396,30 @@ describe('Dialog in the browser', () => {
       t,
       <main>
         <button type="button">Page action</button>
-        <InvoiceDialog modal={false} onOpenChange={(_open, details) => reasons.push(details.reason)} />
+        <InvoiceDialog modal={false} onChange={(event) => reasons.push(event.reason)} />
       </main>,
     )
-    let dialog = $('dialog') as HTMLDialogElement
+    let native = $('dialog') as HTMLDialogElement
     let trigger = button('Edit invoice')
 
     await act(() => trigger.click())
     await nextFrame()
-    assert.ok(dialog.open)
-    assert.equal(dialog.matches(':modal'), false)
+    assert.ok(native.open)
+    assert.equal(native.matches(':modal'), false)
     assert.notEqual(getComputedStyle(document.documentElement).overflowY, 'hidden', 'the page keeps scrolling')
     assert.equal(button('Page action').closest('[inert]'), null)
 
     await act(() => trigger.click())
-    assert.equal(dialog.open, false, 'its trigger toggles it')
+    assert.equal(native.open, false, 'its trigger toggles it')
 
     await act(() => trigger.click())
     await nextFrame()
     await act(() => button('Page action').focus())
-    assert.equal(dialog.open, false)
+    assert.equal(native.open, false)
 
     await act(() => trigger.click())
     await act(() => pressAt(button('Page action'), 1, 1))
-    assert.equal(dialog.open, false)
+    assert.equal(native.open, false)
     assert.deepEqual(reasons, [
       'trigger-press',
       'trigger-press',
@@ -422,22 +437,29 @@ describe('Dialog in the browser', () => {
     function Page(handle: Handle) {
       let open = false
       return () => (
-        <Dialog open={open} onOpenChange={(next) => void ((open = next), handle.update())}>
-          <DialogTrigger>Invoice</DialogTrigger>
-          <DialogContent>
-            <DialogTitle>Invoice</DialogTitle>
-            <Dialog onOpenChange={(next, details) => inner.push([next, details.reason])}>
-              <DialogTrigger>Delete</DialogTrigger>
-              <DialogContent>
-                <DialogTitle>Delete invoice?</DialogTitle>
-                <DialogClose>Keep</DialogClose>
+        <dialog.Context open={open}>
+          <button mix={dialog.trigger()}>Invoice</button>
+          <dialog
+            mix={[
+              dialog.content(),
+              onDialogChange((event) => {
+                if (event.target === event.currentTarget) void ((open = event.open), handle.update())
+              }),
+            ]}
+          >
+            <h2 mix={dialog.title()}>Invoice</h2>
+            <dialog.Context>
+              <button mix={dialog.trigger()}>Delete</button>
+              <dialog mix={[dialog.content(), onDialogChange((event) => void inner.push([event.open, event.reason]))]}>
+                <h2 mix={dialog.title()}>Delete invoice?</h2>
+                <button mix={dialog.close()}>Keep</button>
                 <button type="button" mix={on('click', () => void ((open = false), handle.update()))}>
                   Delete and close
                 </button>
-              </DialogContent>
-            </Dialog>
-          </DialogContent>
-        </Dialog>
+              </dialog>
+            </dialog.Context>
+          </dialog>
+        </dialog.Context>
       )
     }
 
@@ -502,7 +524,7 @@ describe('Dialog in the browser', () => {
     }
 
     let { $, act } = mount(t, <InvoiceDialog extra={<Menu />} />)
-    let dialog = $('dialog') as HTMLDialogElement
+    let native = $('dialog') as HTMLDialogElement
 
     await act(() => button('Edit invoice').click())
     await nextFrame()
@@ -514,21 +536,21 @@ describe('Dialog in the browser', () => {
     await act(() => escape())
     await nextFrame()
     assert.equal($('[popover]'), null)
-    assert.ok(dialog.open)
+    assert.ok(native.open)
     assert.equal(focused(), 'Options')
 
     await act(() => button('Options').click())
     await nextFrame()
     await act(() => button('Duplicate').focus())
-    assert.ok(dialog.open, 'focus in a popover it owns stays inside')
+    assert.ok(native.open, 'focus in a popover it owns stays inside')
     await act(() => escape())
     await act(() => escape())
-    assert.equal(dialog.open, false)
+    assert.equal(native.open, false)
   })
 
   it('ends in the last state after rapid opening and closing', async (t) => {
     let { $, act } = mount(t, <InvoiceDialog />)
-    let dialog = $('dialog') as HTMLDialogElement
+    let native = $('dialog') as HTMLDialogElement
     let trigger = button('Edit invoice')
 
     await act(() => {
@@ -540,13 +562,13 @@ describe('Dialog in the browser', () => {
     }
     // Let the close events of the earlier closings arrive.
     await nextFrame()
-    assert.ok(dialog.matches(':modal'))
+    assert.ok(native.matches(':modal'))
     assert.equal(getOpenLayers(document).length, 1)
     assert.equal(trigger.getAttribute('aria-expanded'), 'true')
 
     await act(() => button('Cancel').click())
     await nextFrame()
-    assert.equal(dialog.open, false)
+    assert.equal(native.open, false)
     assert.equal(getOpenLayers(document).length, 0)
     assert.notEqual(getComputedStyle(document.documentElement).overflowY, 'hidden')
   })
@@ -567,12 +589,12 @@ describe('Dialog in the browser', () => {
     let { $, act } = mount(t, <Page />)
     await act(() => {})
     await nextFrame()
-    let dialog = $('dialog') as HTMLDialogElement
-    assert.ok(dialog.matches(':modal'))
+    let native = $('dialog') as HTMLDialogElement
+    assert.ok(native.matches(':modal'))
     assert.equal(getComputedStyle(document.documentElement).overflowY, 'hidden')
 
     await act(() => {
-      dialog.close()
+      native.close()
       // The page itself hides the dialog, from code outside it.
       button('Hide').click()
     })
@@ -586,35 +608,35 @@ describe('Dialog in the browser', () => {
     let reasons: DialogChangeReason[] = []
     let { $, act } = mount(
       t,
-      <Dialog defaultOpen onOpenChange={(_open, details) => reasons.push(details.reason)}>
-        <DialogContent>
-          <DialogTitle>Terms</DialogTitle>
+      <dialog.Context defaultOpen>
+        <dialog mix={[dialog.content(), onDialogChange((event) => void reasons.push(event.reason))]}>
+          <h2 mix={dialog.title()}>Terms</h2>
           <form method="dialog">
             <button type="submit">Accept</button>
           </form>
-        </DialogContent>
-      </Dialog>,
+        </dialog>
+      </dialog.Context>,
     )
     await act(() => {})
-    let dialog = $('dialog') as HTMLDialogElement
-    assert.ok(dialog.matches(':modal'))
+    let native = $('dialog') as HTMLDialogElement
+    assert.ok(native.matches(':modal'))
 
     await act(() => button('Accept').click())
     await new Promise((resolve) => setTimeout(resolve, 20))
     await act(() => {})
-    assert.equal(dialog.open, false)
+    assert.equal(native.open, false)
     assert.deepEqual(reasons, ['none'])
 
     let kept = mount(
       t,
-      <Dialog open onOpenChange={() => {}}>
-        <DialogContent>
-          <DialogTitle>Required</DialogTitle>
+      <dialog.Context open>
+        <dialog mix={dialog.content()}>
+          <h2 mix={dialog.title()}>Required</h2>
           <form method="dialog">
             <button type="submit">Skip</button>
           </form>
-        </DialogContent>
-      </Dialog>,
+        </dialog>
+      </dialog.Context>,
     )
     await kept.act(() => {})
     let required = [...document.querySelectorAll('dialog')].at(-1)!
@@ -630,10 +652,10 @@ describe('Dialog in the browser', () => {
     function Page(handle: Handle) {
       let step = 1
       return () => (
-        <Dialog onOpenChangeComplete={(open) => completed.push(open)}>
-          <DialogTrigger>Wizard</DialogTrigger>
-          <DialogContent>
-            <DialogTitle>Step {step}</DialogTitle>
+        <dialog.Context>
+          <button mix={dialog.trigger()}>Wizard</button>
+          <dialog mix={[dialog.content(), onDialogChangeComplete((event) => void completed.push(event.open))]}>
+            <h2 mix={dialog.title()}>Step {step}</h2>
             {step === 1 ? (
               <button type="button" mix={on('click', () => void ((step = 2), handle.update()))}>
                 Next
@@ -643,21 +665,21 @@ describe('Dialog in the browser', () => {
                 Reference <input name="reference" />
               </label>
             )}
-          </DialogContent>
-        </Dialog>
+          </dialog>
+        </dialog.Context>
       )
     }
 
     let { $, act } = mount(t, <Page />)
-    let dialog = $('dialog') as HTMLDialogElement
+    let native = $('dialog') as HTMLDialogElement
 
     await act(() => button('Wizard').click())
     await act(() => button('Next').click())
-    assert.ok(dialog.matches(':modal'))
+    assert.ok(native.matches(':modal'))
     assert.equal($('h2')?.textContent, 'Step 2')
     assert.ok($('input[name="reference"]'))
 
-    await act(() => escape(dialog))
+    await act(() => escape(native))
     await nextFrame()
     assert.deepEqual(completed, [true, false])
   })
@@ -676,22 +698,25 @@ describe('Dialog in the browser', () => {
     let completed: boolean[] = []
     let { $, act } = mount(
       t,
-      <Dialog onOpenChangeComplete={(open) => completed.push(open)}>
-        <DialogTrigger>Export</DialogTrigger>
-        <DialogContent data-motion="">
-          <DialogTitle>Exporting invoices</DialogTitle>
+      <dialog.Context>
+        <button mix={dialog.trigger()}>Export</button>
+        <dialog
+          data-motion=""
+          mix={[dialog.content(), onDialogChangeComplete((event) => void completed.push(event.open))]}
+        >
+          <h2 mix={dialog.title()}>Exporting invoices</h2>
           <span data-spinner="">Working</span>
           <span data-unrelated="">Queued</span>
-        </DialogContent>
-      </Dialog>,
+        </dialog>
+      </dialog.Context>,
     )
-    let dialog = $('dialog') as HTMLDialogElement
+    let native = $('dialog') as HTMLDialogElement
     // WebKit names the pseudo-element of a ::backdrop effect "".
     let motion = (pseudoElement: string | null) =>
-      dialog.getAnimations({ subtree: true }).filter((animation) => {
+      native.getAnimations({ subtree: true }).filter((animation) => {
         let effect = animation.effect as KeyframeEffect
         return (
-          effect.target === dialog &&
+          effect.target === native &&
           (effect.pseudoElement === '' ? '::backdrop' : effect.pseudoElement) === pseudoElement
         )
       })
@@ -707,7 +732,7 @@ describe('Dialog in the browser', () => {
     await tick()
     assert.deepEqual(completed, [true], 'the spinner and the child animation hold nothing')
 
-    await act(() => escape(dialog))
+    await act(() => escape(native))
     await nextFrame()
     for (let animation of [...motion(null), ...motion('::backdrop')]) animation.cancel()
     await tick()
@@ -717,7 +742,7 @@ describe('Dialog in the browser', () => {
     await nextFrame()
     for (let animation of [...motion(null), ...motion('::backdrop')]) animation.finish()
     await tick()
-    await act(() => escape(dialog))
+    await act(() => escape(native))
     // Firefox plays no exit on a closing <dialog>, so its closing ends at once and the reopening reports again.
     let exiting = motion(null).length > 0
     await act(() => button('Export').click())
@@ -726,7 +751,7 @@ describe('Dialog in the browser', () => {
     await tick()
     let reopened = exiting ? [true, false, true] : [true, false, true, false, true]
     assert.deepEqual(completed, reopened, 'a reopening during the exit reports nothing new')
-    await act(() => escape(dialog))
+    await act(() => escape(native))
     await nextFrame()
     for (let animation of [...motion(null), ...motion('::backdrop')]) animation.finish()
     await tick()
@@ -737,11 +762,11 @@ describe('Dialog in the browser', () => {
     let node: HTMLDialogElement | undefined
     let { $ } = mount(
       t,
-      <Dialog>
-        <DialogContent data-test="custom" mix={ref((element) => (node = element as HTMLDialogElement))}>
-          <DialogTitle>Custom</DialogTitle>
-        </DialogContent>
-      </Dialog>,
+      <dialog.Context>
+        <dialog data-test="custom" mix={[ref((element) => (node = element)), dialog.content()]}>
+          <h2 mix={dialog.title()}>Custom</h2>
+        </dialog>
+      </dialog.Context>,
     )
 
     assert.equal(node, $('dialog'))
@@ -754,29 +779,29 @@ describe('Dialog through the portal in the browser', () => {
     let { act } = mount(
       t,
       <main data-theme="dark" dir="rtl" lang="ar">
-        <InvoiceDialog />
+        <InvoiceDialog portal />
         <button type="button">After</button>
       </main>,
     )
-    let dialog = document.querySelector('dialog') as HTMLDialogElement
+    let native = document.querySelector('dialog') as HTMLDialogElement
     let main = document.querySelector('main') as HTMLElement
 
-    assert.equal(dialog.parentElement, document.body, 'it renders in the body')
-    assert.equal(main.contains(dialog), false)
+    assert.equal(native.parentElement, document.body, 'it renders in the body')
+    assert.equal(main.contains(native), false)
     assert.equal(main.querySelector('[data-slot="portal-anchor"]')?.hasAttribute('hidden'), true)
-    assert.deepEqual([dialog.dir, dialog.lang, dialog.dataset.theme], ['rtl', 'ar', 'dark'])
+    assert.deepEqual([native.dir, native.lang, native.dataset.theme], ['rtl', 'ar', 'dark'])
     // The title and description read the root's ids through the portal.
-    let title = dialog.querySelector('h2') as HTMLElement
-    assert.equal(dialog.getAttribute('aria-labelledby'), title.id)
-    assert.equal(button('Edit invoice').getAttribute('aria-controls'), dialog.id)
+    let title = native.querySelector('h2') as HTMLElement
+    assert.equal(native.getAttribute('aria-labelledby'), title.id)
+    assert.equal(button('Edit invoice').getAttribute('aria-controls'), native.id)
 
     await act(() => button('Edit invoice').click())
     await nextFrame()
-    assert.ok(dialog.matches(':modal'))
+    assert.ok(native.matches(':modal'))
     assert.equal((document.activeElement as HTMLInputElement).name, 'due')
     await act(() => escape())
     await nextFrame()
-    assert.equal(dialog.open, false)
+    assert.equal(native.open, false)
     assert.equal(document.activeElement, button('Edit invoice'))
   })
 
@@ -785,15 +810,15 @@ describe('Dialog through the portal in the browser', () => {
       t,
       <form>
         <input name="client" defaultValue="Acme Labs" />
-        <InvoiceDialog />
+        <InvoiceDialog portal />
       </form>,
     )
     let form = document.querySelector('form') as HTMLFormElement
-    let dialog = document.querySelector('dialog') as HTMLDialogElement
-    assert.equal(dialog.parentElement, form)
+    let native = document.querySelector('dialog') as HTMLDialogElement
+    assert.equal(native.parentElement, form)
 
     await act(() => button('Edit invoice').click())
-    let due = dialog.querySelector('input') as HTMLInputElement
+    let due = native.querySelector('input') as HTMLInputElement
     due.value = '2026-12-31'
     assert.deepEqual(
       [...new FormData(form)],
@@ -809,19 +834,23 @@ describe('Dialog through the portal in the browser', () => {
   it('renders a nested dialog inside the dialog around it', async (t) => {
     let { act } = mount(
       t,
-      <Dialog>
-        <DialogTrigger>Invoice</DialogTrigger>
-        <DialogContent>
-          <DialogTitle>Invoice</DialogTitle>
-          <Dialog>
-            <DialogTrigger>Delete</DialogTrigger>
-            <DialogContent>
-              <DialogTitle>Delete invoice?</DialogTitle>
-              <DialogClose>Keep</DialogClose>
-            </DialogContent>
-          </Dialog>
-        </DialogContent>
-      </Dialog>,
+      <dialog.Context>
+        <button mix={dialog.trigger()}>Invoice</button>
+        <dialog.Portal>
+          <dialog mix={dialog.content()}>
+            <h2 mix={dialog.title()}>Invoice</h2>
+            <dialog.Context>
+              <button mix={dialog.trigger()}>Delete</button>
+              <dialog.Portal>
+                <dialog mix={dialog.content()}>
+                  <h2 mix={dialog.title()}>Delete invoice?</h2>
+                  <button mix={dialog.close()}>Keep</button>
+                </dialog>
+              </dialog.Portal>
+            </dialog.Context>
+          </dialog>
+        </dialog.Portal>
+      </dialog.Context>,
     )
     let [outer, nested] = [...document.querySelectorAll('dialog')]
     assert.equal(outer.parentElement, document.body)
@@ -844,22 +873,22 @@ describe('Dialog through the portal in the browser', () => {
     let { act } = mount(
       t,
       <main>
-        <InvoiceDialog modal={false} onOpenChange={(_open, details) => reasons.push(details.reason)} />
+        <InvoiceDialog portal modal={false} onChange={(event) => reasons.push(event.reason)} />
         <button type="button">After</button>
       </main>,
     )
-    let dialog = document.querySelector('dialog') as HTMLDialogElement
-    assert.equal(dialog.parentElement, document.body)
+    let native = document.querySelector('dialog') as HTMLDialogElement
+    assert.equal(native.parentElement, document.body)
 
     await act(() => button('Edit invoice').click())
     await nextFrame()
     // The corner Close button is its last stop.
-    button('Close', dialog).focus()
+    button('Close', native).focus()
     let tab = new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true })
     await act(() => document.activeElement!.dispatchEvent(tab))
     assert.ok(tab.defaultPrevented)
     assert.equal(focused(), 'After')
-    assert.equal(dialog.open, false)
+    assert.equal(native.open, false)
     assert.deepEqual(reasons, ['trigger-press', 'focus-out'])
   })
 
@@ -868,13 +897,13 @@ describe('Dialog through the portal in the browser', () => {
     mount(
       t,
       <main>
-        <InvoiceDialog defaultOpen onOpenChangeComplete={(open) => completed.push(open)} />
+        <InvoiceDialog portal defaultOpen onComplete={(open) => completed.push(open)} />
       </main>,
     )
-    let dialog = document.querySelector('dialog') as HTMLDialogElement
-    assert.equal(dialog.parentElement, document.body)
+    let native = document.querySelector('dialog') as HTMLDialogElement
+    assert.equal(native.parentElement, document.body)
     assert.equal(document.querySelectorAll('dialog').length, 1)
-    assert.ok(dialog.matches(':modal'))
+    assert.ok(native.matches(':modal'))
     await nextFrame()
     assert.equal((document.activeElement as HTMLInputElement).name, 'due')
     assert.deepEqual(completed, [true])
@@ -894,7 +923,7 @@ describe('Dialog through the portal in the browser', () => {
     let { act } = mount(
       t,
       <form>
-        <InvoiceDialog extra={probe} />
+        <InvoiceDialog portal extra={probe} />
       </form>,
     )
     let form = document.querySelector('form') as HTMLFormElement
@@ -908,11 +937,137 @@ describe('Dialog through the portal in the browser', () => {
   })
 
   it('removes the dialog and its anchor when it unmounts', async (t) => {
-    let { root } = mount(t, <InvoiceDialog />)
+    let { root } = mount(t, <InvoiceDialog portal />)
     assert.ok(document.querySelector('dialog'))
     root.render(null)
     root.flush()
     assert.equal(document.querySelector('dialog'), null)
     assert.equal(document.querySelector('[data-slot="portal-anchor"]'), null)
+  })
+})
+
+describe('Dialog mixins on plain elements', () => {
+  let within = (element: RemixNode) => <dialog.Context>{element}</dialog.Context>
+
+  it('makes a plain button a trigger that the server wires natively and the browser takes over', async (t) => {
+    let proposals: Array<[boolean, DialogChangeReason, EventTarget | undefined]> = []
+    let cancel = true
+    let { element, act } = await mountMixins<HTMLButtonElement>(
+      t,
+      <button
+        mix={[
+          dialog.trigger(),
+          onDialogChange((event) => {
+            proposals.push([event.open, event.reason, event.trigger])
+            if (cancel) event.preventDefault()
+          }),
+        ]}
+      >
+        Open
+      </button>,
+      { within, server: true },
+    )
+
+    assert.equal(element.type, 'button')
+    assert.equal(element.dataset.slot, 'dialog-trigger')
+    assert.equal(element.getAttribute('aria-haspopup'), 'dialog')
+    assert.equal(element.getAttribute('command'), 'show-modal')
+    assert.equal(element.getAttribute('commandfor'), element.getAttribute('aria-controls'))
+
+    // Without a dialog in the document, the proposal starts at the trigger, and a listener may cancel it.
+    await act(() => element.click())
+    assert.equal(element.getAttribute('aria-expanded'), 'false')
+    cancel = false
+    await act(() => element.click())
+    assert.equal(element.getAttribute('aria-expanded'), 'true')
+    assert.ok(element.hasAttribute('data-popup-open'))
+    assert.deepEqual(proposals, [
+      [true, 'trigger-press', element],
+      [true, 'trigger-press', element],
+    ])
+  })
+
+  it('makes a plain button a close button, and moves it to the corner only on request', async (t) => {
+    let mounted = await mountMixins<HTMLButtonElement>(t, <button mix={dialog.close()}>Close</button>, {
+      within,
+      server: true,
+    })
+    let { element } = mounted
+
+    assert.equal(element.type, 'button')
+    assert.equal(element.getAttribute('command'), 'close')
+    assert.equal(element.hasAttribute('data-corner'), false)
+    assert.equal(getComputedStyle(element).position, 'static')
+
+    await mounted.update({ element: <button mix={dialog.close({ corner: true })}>Close</button> })
+    assert.ok(mounted.element.hasAttribute('data-corner'))
+    assert.equal(getComputedStyle(mounted.element).position, 'absolute')
+
+    await mounted.update({ element: <button mix={dialog.close()}>Close</button> })
+    assert.equal(mounted.element.hasAttribute('data-corner'), false)
+    assert.equal(getComputedStyle(mounted.element).position, 'static')
+  })
+
+  it('makes a plain dialog the surface without a look, and lets go of the page when it is removed while open', async (t) => {
+    let completed: boolean[] = []
+    let mounted = await mountMixins<HTMLDialogElement>(
+      t,
+      <dialog mix={[dialog.surface(), onDialogChangeComplete((event) => void completed.push(event.open))]}>
+        <button type="button">Inside</button>
+      </dialog>,
+      { within: (element) => <dialog.Context defaultOpen>{element}</dialog.Context>, server: true },
+    )
+    await mounted.act(() => {})
+    await nextFrame()
+    let { element } = mounted
+
+    assert.equal(element.dataset.slot, 'dialog-surface')
+    assert.equal(element.getAttribute('class'), null, 'dialog.surface() brings no look')
+    assert.equal(element.hasAttribute('data-server-rendered'), false, 'the browser took it over')
+    assert.ok(element.matches(':modal'))
+    assert.equal(focused(), 'Inside')
+    assert.equal(getComputedStyle(document.documentElement).overflowY, 'hidden')
+    assert.equal(getOpenLayers(document).length, 1)
+    assert.deepEqual(completed, [true])
+
+    await mounted.unmount()
+    await nextFrame()
+    assert.equal(getOpenLayers(document).length, 0)
+    assert.notEqual(getComputedStyle(document.documentElement).overflowY, 'hidden')
+  })
+
+  it('lets go of the page when dialog.surface() is removed from an open modal dialog that stays mounted', async (t) => {
+    let outside = document.createElement('button')
+    outside.textContent = 'Outside'
+    document.body.append(outside)
+    t.after(() => outside.remove())
+    let within = (element: RemixNode) => <dialog.Context defaultOpen>{element}</dialog.Context>
+    let mounted = await mountMixins<HTMLDialogElement>(
+      t,
+      <dialog mix={dialog.surface()}>
+        <button type="button">Inside</button>
+      </dialog>,
+      { within },
+    )
+    await mounted.act(() => {})
+    await nextFrame()
+    let host = mounted.element
+    assert.ok(host.matches(':modal'))
+
+    await mounted.update({
+      element: (
+        <dialog>
+          <button type="button">Inside</button>
+        </dialog>
+      ),
+    })
+    await nextFrame()
+    assert.equal(mounted.element, host, 'the same dialog stays mounted')
+    assert.equal(host.hasAttribute('data-slot'), false)
+    assert.equal(host.matches(':modal'), false)
+    outside.focus()
+    assert.equal(document.activeElement, outside, 'focus moves back to the page')
+    assert.equal(getOpenLayers(document).length, 0)
+    assert.notEqual(getComputedStyle(document.documentElement).overflowY, 'hidden')
   })
 })

@@ -5,19 +5,11 @@
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 
+import { XIcon } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from '#remixcn/ui/dialog.tsx'
+import { dialog, onDialogChange } from '#remixcn/ui/dialog.tsx'
 import { NativeSelect, NativeSelectOption } from '#remixcn/ui/native-select.tsx'
 import {
   Questionnaire,
@@ -1172,19 +1164,19 @@ export const QuestionnaireDialog = clientEntry(import.meta.url, function Questio
   return () => (
     <div mix={exampleStyles}>
       <div>
-        <Dialog
-          open={open}
-          onOpenChange={(next) => {
-            open = next
-            void handle.update()
-          }}
-        >
-          <DialogTrigger mix={outline}>Open clarification</DialogTrigger>
-          <DialogContent>
-            <DialogTitle mix={visuallyHiddenStyles}>Clarify the task</DialogTitle>
-            <DialogDescription mix={visuallyHiddenStyles}>
-              Answer two questions before the agent starts.
-            </DialogDescription>
+        <dialog.Context open={open}>
+          <button mix={[outline, dialog.trigger()]}>Open clarification</button>
+          <dialog
+            mix={[
+              dialog.content(),
+              onDialogChange((event) => {
+                open = event.open
+                void handle.update()
+              }),
+            ]}
+          >
+            <h2 mix={[dialog.title(), visuallyHiddenStyles]}>Clarify the task</h2>
+            <p mix={[dialog.description(), visuallyHiddenStyles]}>Answer two questions before the agent starts.</p>
             <Questionnaire
               aria-label="Clarify the task"
               defaultItem="scope"
@@ -1199,13 +1191,13 @@ export const QuestionnaireDialog = clientEntry(import.meta.url, function Questio
               }}
             >
               <QuestionnaireItem name="scope">
-                <DialogHeader>
+                <div mix={dialog.header()}>
                   <QuestionnaireProgress />
                   <QuestionnaireTitle>Which files are in scope?</QuestionnaireTitle>
                   <QuestionnaireDescription>
                     Choose how broadly the agent can update the workspace.
                   </QuestionnaireDescription>
-                </DialogHeader>
+                </div>
                 <QuestionnaireChoices>
                   <QuestionnaireChoice value="component">Component only</QuestionnaireChoice>
                   <QuestionnaireChoice value="feature">Complete feature directory</QuestionnaireChoice>
@@ -1214,13 +1206,13 @@ export const QuestionnaireDialog = clientEntry(import.meta.url, function Questio
                 <QuestionnaireError />
               </QuestionnaireItem>
               <QuestionnaireItem name="tests">
-                <DialogHeader>
+                <div mix={dialog.header()}>
                   <QuestionnaireProgress />
                   <QuestionnaireTitle>How much verification is needed?</QuestionnaireTitle>
                   <QuestionnaireDescription>
                     Choose the checks the agent should run before handoff.
                   </QuestionnaireDescription>
-                </DialogHeader>
+                </div>
                 <QuestionnaireChoices>
                   <QuestionnaireChoice value="targeted">Targeted tests</QuestionnaireChoice>
                   <QuestionnaireChoice value="package">Package tests</QuestionnaireChoice>
@@ -1228,17 +1220,20 @@ export const QuestionnaireDialog = clientEntry(import.meta.url, function Questio
                 </QuestionnaireChoices>
                 <QuestionnaireError />
               </QuestionnaireItem>
-              <DialogFooter>
-                <DialogClose mix={outline}>Cancel</DialogClose>
+              <div mix={dialog.footer()}>
+                <button mix={[outline, dialog.close()]}>Cancel</button>
                 <QuestionnaireActions mix={dialogActionsStyles}>
                   <QuestionnairePrevious />
                   <QuestionnaireNext />
                   <QuestionnaireSubmit>Send answer</QuestionnaireSubmit>
                 </QuestionnaireActions>
-              </DialogFooter>
+              </div>
             </Questionnaire>
-          </DialogContent>
-        </Dialog>
+            <button mix={[button({ variant: 'ghost', size: 'icon-sm' }), dialog.close({ corner: true })]}>
+              <XIcon label="Close" />
+            </button>
+          </dialog>
+        </dialog.Context>
       </div>
       <Result>{result}</Result>
     </div>

@@ -5,7 +5,7 @@
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 
-import { ChevronRightIcon, CircleAlertIcon, CircleCheckIcon, Icon, SearchIcon } from '#remixcn/lib/icons.tsx'
+import { ChevronRightIcon, CircleAlertIcon, CircleCheckIcon, Icon, SearchIcon, XIcon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { mirrorInRtl, visuallyHidden } from '#remixcn/lib/styles.ts'
 import { badge } from '#remixcn/ui/badge.tsx'
@@ -14,14 +14,7 @@ import { button } from '#remixcn/ui/button.tsx'
 import { codeBlock, CodeBlockContent, CodeBlockLine } from '#remixcn/ui/code-block.tsx'
 import type { CodeBlockLineVariant } from '#remixcn/ui/code-block.tsx'
 import { collapsibleChangeType } from '#remixcn/ui/collapsible.tsx'
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from '#remixcn/ui/dialog.tsx'
+import { dialog } from '#remixcn/ui/dialog.tsx'
 import { Message, MessageContent } from '#remixcn/ui/message.tsx'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '#remixcn/ui/sheet.tsx'
 import { Spinner } from '#remixcn/ui/spinner.tsx'
@@ -421,8 +414,8 @@ const searchResults = [
 export const TraceDialog = clientEntry(import.meta.url, function TraceDialog() {
   return () => (
     <Trace mix={widthStyles}>
-      <Dialog>
-        <DialogTrigger>
+      <dialog.Context>
+        <button mix={dialog.trigger()}>
           <TraceLine>
             <TraceIcon>
               <GlobeIcon />
@@ -430,19 +423,22 @@ export const TraceDialog = clientEntry(import.meta.url, function TraceDialog() {
             <TraceTitle>Searched the web for cache keys</TraceTitle>
             <OnwardIcon />
           </TraceLine>
-        </DialogTrigger>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>Searched the web for cache keys</DialogTitle>
-            <DialogDescription>Three results were used in the response.</DialogDescription>
-          </DialogHeader>
+        </button>
+        <dialog mix={dialog.content()}>
+          <div mix={dialog.header()}>
+            <h2 mix={dialog.title()}>Searched the web for cache keys</h2>
+            <p mix={dialog.description()}>Three results were used in the response.</p>
+          </div>
           <Trace>
             {searchResults.map((result) => (
               <SourceLink key={result.href} href={result.href} title={result.title} />
             ))}
           </Trace>
-        </DialogContent>
-      </Dialog>
+          <button mix={[button({ variant: 'ghost', size: 'icon-sm' }), dialog.close({ corner: true })]}>
+            <XIcon label="Close" />
+          </button>
+        </dialog>
+      </dialog.Context>
     </Trace>
   )
 })

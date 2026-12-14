@@ -81,7 +81,10 @@ function focus(page: Page) {
     let active = document.activeElement
     let dialog = [...document.querySelectorAll('dialog[open]')].at(-1)
     return {
-      name: active?.getAttribute('aria-label') ?? active?.textContent?.trim() ?? '',
+      name:
+        active?.getAttribute('aria-label') ??
+        (active?.textContent?.trim() || active?.querySelector('[aria-label]')?.getAttribute('aria-label')) ??
+        '',
       tag: active?.localName ?? '',
       inside: Boolean(dialog && active && dialog.contains(active)),
     }
@@ -276,13 +279,17 @@ describe('Dialog examples', () => {
     await openFrom(page, 'alert-dialog', 'In a dialog', 'Open dialog', { slot: 'dialog-content' })
     await openDialog(page).getByRole('button', { name: 'Void invoice' }).click()
     await page.waitForFunction(() => document.querySelectorAll('dialog[open]').length === 2)
-    // The alert dialog opened from the dialog renders inside it, so the modal dialog's subtree holds it.
-    assert.equal(
+    // A modal dialog stays where it's rendered, and the alert dialog opened from it renders inside it, so the modal
+    // dialog's subtree holds it.
+    assert.deepEqual(
       await page.evaluate(() => {
         let [outer, inner] = [...document.querySelectorAll('dialog[open]')]
-        return outer!.parentElement === document.body && inner!.parentElement === outer
+        return {
+          outerInExample: Boolean(outer!.closest('[data-example]')),
+          innerInOuter: inner!.parentElement === outer,
+        }
       }),
-      true,
+      { outerInExample: true, innerInOuter: true },
     )
   })
 
@@ -356,6 +363,36 @@ describe('Dialog examples', () => {
     await openDialog(page).getByRole('button', { name: 'Save changes' }).click()
     await page.locator('[data-echo="fields"]').waitFor()
     assert.deepEqual(await page.locator('[data-echo="fields"] dd').allInnerTexts(), ['Pedro Duarte', '@acme'])
+  })
+
+  it('keep a controlled dialog the browser opened before the script ran open, and tell its owner', async (t) => {
+    let hold = createHold(t, { record: (step) => phase(t, step) })
+    let { page } = await serveExamples(t, 'dialog', createDialogExamples)
+    await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' })
+    await hold.attach(page, isModule)
+    await page.goto('/', { waitUntil: 'commit' })
+    if (!(await hasInvokerCommands(page))) return hold.release()
+
+    let controlled = example(page, 'dialog', 'Controlled')
+    let toolbar = controlled.getByRole('button', { name: 'Open from the toolbar' })
+    await toolbar.click()
+    await openDialog(page).waitFor()
+
+    hold.release()
+    await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+
+    assert.equal(await page.locator('dialog[open]').count(), 1)
+    assert.ok(await openDialog(page).evaluate((element) => element.matches(':modal')))
+    assert.equal(await toolbar.getAttribute('aria-expanded'), 'true')
+    assert.equal(await controlled.locator('[data-reason]').getAttribute('data-reason'), 'none', 'its owner heard of it')
+    assert.ok(await page.evaluate(() => Boolean(document.activeElement?.closest('dialog[open]'))))
+
+    // The owner holds it now: Escape closes it through the owner.
+    await page.keyboard.press('Escape')
+    await page.locator('dialog[open]').waitFor({ state: 'detached' })
+    assert.equal(await controlled.locator('[data-reason]').getAttribute('data-reason'), 'escape-key')
+    assert.equal(await toolbar.getAttribute('aria-expanded'), 'false')
   })
 
   it('work beside the page when not modal, and close when focus leaves them', async (t) => {
@@ -611,7 +648,7 @@ describe('Dialog, Alert Dialog and Sheet styles', () => {
     await page.locator('#direction ~ div [data-example]').first().getByRole('button', { name: 'Open Dialog' }).click()
     let { dialog, close } = await openDialog(page).evaluate((element) => ({
       dialog: element.getBoundingClientRect().toJSON(),
-      close: element.querySelector(':scope > [data-slot="dialog-close"]')!.getBoundingClientRect().toJSON(),
+      close: element.querySelector(':scope > [data-corner]')!.getBoundingClientRect().toJSON(),
     }))
     assert.ok(close.left - dialog.left < dialog.right - close.right, 'the close button sits at the left edge')
   })

@@ -5,12 +5,12 @@
 import { css } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 
-import { CheckIcon } from '#remixcn/lib/icons.tsx'
+import { CheckIcon, XIcon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { breadcrumb } from '#remixcn/ui/breadcrumb.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '#remixcn/ui/dialog.tsx'
+import { dialog } from '#remixcn/ui/dialog.tsx'
 import {
   Sidebar,
   SidebarContent,
@@ -116,11 +116,11 @@ const current = 'Messages & media'
  */
 export function SettingsDialog(handle: Handle<{ defaultOpen?: boolean }>) {
   return () => (
-    <Dialog defaultOpen={handle.props.defaultOpen}>
-      <DialogTrigger mix={button({ size: 'sm' })}>Open Dialog</DialogTrigger>
-      <DialogContent mix={styles.dialog}>
-        <DialogTitle mix={styles.hidden}>Settings</DialogTitle>
-        <DialogDescription mix={styles.hidden}>Customize your settings here.</DialogDescription>
+    <dialog.Context defaultOpen={handle.props.defaultOpen}>
+      <button mix={[button({ size: 'sm' }), dialog.trigger()]}>Open Dialog</button>
+      <dialog mix={[dialog.content(), styles.dialog]}>
+        <h2 mix={[dialog.title(), styles.hidden]}>Settings</h2>
+        <p mix={[dialog.description(), styles.hidden]}>Customize your settings here.</p>
         <SidebarProvider mix={styles.provider}>
           <Sidebar collapsible="none" mix={styles.sidebar}>
             <SidebarContent>
@@ -167,7 +167,10 @@ export function SettingsDialog(handle: Handle<{ defaultOpen?: boolean }>) {
             </div>
           </main>
         </SidebarProvider>
-      </DialogContent>
-    </Dialog>
+        <button mix={[button({ variant: 'ghost', size: 'icon-sm' }), dialog.close({ corner: true })]}>
+          <XIcon label="Close" />
+        </button>
+      </dialog>
+    </dialog.Context>
   )
 }

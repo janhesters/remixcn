@@ -36,7 +36,7 @@ import {
 } from '../../../../packages/cli/src/preset.ts'
 import type { PresetConfig, PresetField } from '../../../../packages/cli/src/preset.ts'
 import { palettes } from '../../../../packages/cli/src/preset-palettes.ts'
-import { Icon } from '../../../../registry/lib/icons.tsx'
+import { Icon, XIcon } from '../../../../registry/lib/icons.tsx'
 import { pageTheme } from '../../../../registry/lib/theme-keeper.ts'
 import { watchMobile } from '../../../../registry/lib/use-mobile.ts'
 import { focusRing, mergeStyles, visuallyHidden } from '../../../../registry/lib/styles.ts'
@@ -60,15 +60,7 @@ import {
   CommandItem,
   CommandList,
 } from '../../../../registry/ui/command.tsx'
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from '../../../../registry/ui/dialog.tsx'
+import { dialog, onDialogChange } from '../../../../registry/ui/dialog.tsx'
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -634,7 +626,7 @@ export const CreateEditor = clientEntry(import.meta.url, function CreateEditor(h
   let preview: PresetConfig | undefined
   let previewTimer: ReturnType<typeof setTimeout> | undefined
   let solidAccent: PresetConfig['menuAccent'] = defaultPreset.menuAccent
-  let dialog: DialogName = 'none'
+  let openDialog: DialogName = 'none'
   let presetInput = ''
   let presetError = ''
   let copied = false
@@ -748,7 +740,7 @@ export const CreateEditor = clientEntry(import.meta.url, function CreateEditor(h
 
   let setItem = (name: string) => {
     let next = itemOf(name).name
-    dialog = 'none'
+    openDialog = 'none'
     if (next === item) {
       void handle.update()
       return
@@ -759,18 +751,18 @@ export const CreateEditor = clientEntry(import.meta.url, function CreateEditor(h
   }
 
   let setDialog = (next: DialogName) => {
-    if (dialog === 'welcome' && next !== 'welcome') {
+    if (openDialog === 'welcome' && next !== 'welcome') {
       try {
         window.localStorage.setItem(welcomeStorageKey, 'true')
       } catch {
         // A blocked storage shows the introduction again next time.
       }
     }
-    if (next === 'open-preset' || dialog === 'open-preset') {
+    if (next === 'open-preset' || openDialog === 'open-preset') {
       presetInput = ''
       presetError = ''
     }
-    dialog = next
+    openDialog = next
     void handle.update()
   }
 
@@ -831,7 +823,7 @@ export const CreateEditor = clientEntry(import.meta.url, function CreateEditor(h
   let run = (command: EditorCommand) => {
     switch (command) {
       case 'navigate':
-        return setDialog(dialog === 'navigate' ? 'none' : 'navigate')
+        return setDialog(openDialog === 'navigate' ? 'none' : 'navigate')
       case 'open-preset':
         return setDialog('open-preset')
       case 'shuffle': {
@@ -847,15 +839,15 @@ export const CreateEditor = clientEntry(import.meta.url, function CreateEditor(h
       case 'redo':
         return travel(redoHistory(history))
       case 'reset':
-        if (dialog !== 'reset') return setDialog('reset')
+        if (openDialog !== 'reset') return setDialog('reset')
         setDialog('none')
         return commit(resetPreset(config))
     }
   }
 
   let overlay = (): OpenOverlay => {
-    if (dialog === 'reset') return 'reset'
-    if (dialog === 'navigate') return 'navigate'
+    if (openDialog === 'reset') return 'reset'
+    if (openDialog === 'navigate') return 'navigate'
     return document.querySelector('dialog[open], [popover]:popover-open') ? 'other' : 'none'
   }
 
@@ -977,7 +969,7 @@ export const CreateEditor = clientEntry(import.meta.url, function CreateEditor(h
     } catch {
       welcomed = true
     }
-    if (!welcomed) dialog = 'welcome'
+    if (!welcomed) openDialog = 'welcome'
     void handle.update()
   })
 
@@ -1213,13 +1205,16 @@ export const CreateEditor = clientEntry(import.meta.url, function CreateEditor(h
           </p>
         </section>
 
-        <Dialog open={dialog === 'open-preset'} onOpenChange={(open) => setDialog(open ? 'open-preset' : 'none')}>
-          <DialogContent data-create-open-preset="">
+        <dialog.Context open={openDialog === 'open-preset'}>
+          <dialog
+            data-create-open-preset=""
+            mix={[dialog.content(), onDialogChange((event) => setDialog(event.open ? 'open-preset' : 'none'))]}
+          >
             <form noValidate mix={on<HTMLFormElement, 'submit'>('submit', openPreset)}>
-              <DialogHeader>
-                <DialogTitle>Open Preset</DialogTitle>
-                <DialogDescription>Paste a preset code to load a saved configuration.</DialogDescription>
-              </DialogHeader>
+              <div mix={dialog.header()}>
+                <h2 mix={dialog.title()}>Open Preset</h2>
+                <p mix={dialog.description()}>Paste a preset code to load a saved configuration.</p>
+              </div>
               <Field data-invalid={presetError ? '' : undefined}>
                 <FieldLabel for="create-preset-code">Preset code</FieldLabel>
                 <input
@@ -1244,25 +1239,29 @@ export const CreateEditor = clientEntry(import.meta.url, function CreateEditor(h
                 />
                 <FieldError id={presetErrorId}>{presetError || null}</FieldError>
               </Field>
-              <DialogFooter>
-                <DialogClose>Cancel</DialogClose>
+              <div mix={dialog.footer()}>
+                <button mix={[button({ variant: 'outline' }), dialog.close()]}>Cancel</button>
                 <button type="submit" mix={button()}>
                   Open
                 </button>
-              </DialogFooter>
+              </div>
             </form>
-          </DialogContent>
-        </Dialog>
+            <button mix={[button({ variant: 'ghost', size: 'icon-sm' }), dialog.close({ corner: true })]}>
+              <XIcon />
+              <span mix={styles.heading}>Close</span>
+            </button>
+          </dialog>
+        </dialog.Context>
 
         <GetCodeDialog
-          open={dialog === 'get-code'}
+          open={openDialog === 'get-code'}
           onOpenChange={(open) => setDialog(open ? 'get-code' : 'none')}
           config={config}
           setup={handle.props.setup}
           returnFocus={() => document.querySelector<HTMLElement>(getCodeSelector)}
         />
 
-        <AlertDialog open={dialog === 'reset'} onOpenChange={(open) => setDialog(open ? 'reset' : 'none')}>
+        <AlertDialog open={openDialog === 'reset'} onOpenChange={(open) => setDialog(open ? 'reset' : 'none')}>
           <AlertDialogContent size="sm" data-create-reset="">
             <AlertDialogHeader>
               <AlertDialogTitle>Reset to defaults?</AlertDialogTitle>
@@ -1278,7 +1277,7 @@ export const CreateEditor = clientEntry(import.meta.url, function CreateEditor(h
         </AlertDialog>
 
         <CommandDialog
-          open={dialog === 'navigate'}
+          open={openDialog === 'navigate'}
           onOpenChange={(open) => setDialog(open ? 'navigate' : 'none')}
           title="Open a canvas"
           description="Search the style sample, the components' examples and the blocks."
@@ -1308,23 +1307,28 @@ export const CreateEditor = clientEntry(import.meta.url, function CreateEditor(h
           </Command>
         </CommandDialog>
 
-        <Dialog open={dialog === 'welcome'} onOpenChange={(open) => setDialog(open ? 'welcome' : 'none')}>
-          <DialogContent showCloseButton={false} data-create-welcome="">
+        <dialog.Context open={openDialog === 'welcome'}>
+          <dialog
+            data-create-welcome=""
+            mix={[dialog.content(), onDialogChange((event) => setDialog(event.open ? 'welcome' : 'none'))]}
+          >
             <div aria-hidden="true" mix={styles.welcomeArt}>
               RemixCN
             </div>
-            <DialogHeader>
-              <DialogTitle>Build your own RemixCN</DialogTitle>
-              <DialogDescription>
+            <div mix={dialog.header()}>
+              <h2 mix={dialog.title()}>Build your own RemixCN</h2>
+              <p mix={dialog.description()}>
                 Customize everything from the ground up. Pick your style, colors, fonts, radius and menus, and watch the
                 preview change.
-              </DialogDescription>
-            </DialogHeader>
-            <DialogFooter>
-              <DialogClose mix={css({ width: '100%' })}>Get Started</DialogClose>
-            </DialogFooter>
-          </DialogContent>
-        </Dialog>
+              </p>
+            </div>
+            <div mix={dialog.footer()}>
+              <button mix={[button({ variant: 'outline' }), dialog.close(), css({ width: '100%' })]}>
+                Get Started
+              </button>
+            </div>
+          </dialog>
+        </dialog.Context>
       </div>
     )
   }

@@ -89,7 +89,7 @@ describe('AI Message, Checkpoint and Suggestion examples', () => {
     assert.equal(await body.getAttribute('aria-busy'), null)
     assert.equal(await focusedLabel(page), 'Retry')
     // Markup in the text shows as text, and fenced code sits in a Code Block.
-    assert.ok((await body.textContent())?.includes('Wrap the button in a <DialogTrigger>'))
+    assert.ok((await body.textContent())?.includes('Mix dialog.trigger() into the gear button'))
     assert.equal(
       (await body.locator('[data-slot="ai-message-code"] pre').textContent())?.trim(),
       'npx shadcn@latest add @remixcn/dialog',
@@ -271,7 +271,7 @@ describe('AI Message, Checkpoint and Suggestion examples', () => {
     await plain.goto('/')
 
     let demo = example(plain, 'AI Message demo')
-    assert.ok((await demo.textContent())?.includes('Wrap the button in a <DialogTrigger>'))
+    assert.ok((await demo.textContent())?.includes('Mix dialog.trigger() into the gear button'))
     assert.equal(await demo.getByRole('button', { name: 'Retry' }).isDisabled(), true)
     assert.equal(
       await example(plain, 'Checkpoint demo').getByRole('button', { name: 'Restore to Button renamed' }).isDisabled(),

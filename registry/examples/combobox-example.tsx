@@ -5,7 +5,7 @@
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { ChevronDownIcon, Icon, LoaderIcon } from '#remixcn/lib/icons.tsx'
+import { ChevronDownIcon, Icon, LoaderIcon, XIcon } from '#remixcn/lib/icons.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { Card, CardContent, CardFooter } from '#remixcn/ui/card.tsx'
 import {
@@ -26,16 +26,7 @@ import {
   ComboboxValue,
 } from '#remixcn/ui/combobox.tsx'
 import type { ComboboxInputValueChangeDetails } from '#remixcn/ui/combobox.tsx'
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from '#remixcn/ui/dialog.tsx'
+import { dialog } from '#remixcn/ui/dialog.tsx'
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '#remixcn/ui/input-group.tsx'
@@ -608,13 +599,13 @@ export const ComboboxInDialog = clientEntry(import.meta.url, function ComboboxIn
   let id = `${handle.id}-framework`
 
   return () => (
-    <Dialog>
-      <DialogTrigger mix={button({ variant: 'outline' })}>Open dialog</DialogTrigger>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>Select framework</DialogTitle>
-          <DialogDescription>Choose your preferred framework from the list below.</DialogDescription>
-        </DialogHeader>
+    <dialog.Context>
+      <button mix={[button({ variant: 'outline' }), dialog.trigger()]}>Open dialog</button>
+      <dialog mix={dialog.content()}>
+        <div mix={dialog.header()}>
+          <h2 mix={dialog.title()}>Select framework</h2>
+          <p mix={dialog.description()}>Choose your preferred framework from the list below.</p>
+        </div>
         <Field>
           <FieldLabel for={id}>Framework</FieldLabel>
           <Combobox items={frameworks}>
@@ -625,12 +616,15 @@ export const ComboboxInDialog = clientEntry(import.meta.url, function ComboboxIn
             </ComboboxContent>
           </Combobox>
         </Field>
-        <DialogFooter>
-          <DialogClose mix={button({ variant: 'outline' })}>Cancel</DialogClose>
-          <DialogClose mix={button()}>Confirm</DialogClose>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+        <div mix={dialog.footer()}>
+          <button mix={[button({ variant: 'outline' }), dialog.close()]}>Cancel</button>
+          <button mix={[button(), dialog.close()]}>Confirm</button>
+        </div>
+        <button mix={[button({ variant: 'ghost', size: 'icon-sm' }), dialog.close({ corner: true })]}>
+          <XIcon label="Close" />
+        </button>
+      </dialog>
+    </dialog.Context>
   )
 })
 

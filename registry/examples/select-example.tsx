@@ -5,16 +5,9 @@
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { Icon } from '#remixcn/lib/icons.tsx'
+import { Icon, XIcon } from '#remixcn/lib/icons.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from '#remixcn/ui/dialog.tsx'
+import { dialog } from '#remixcn/ui/dialog.tsx'
 import { Field, FieldContent, FieldDescription, FieldError, FieldGroup, FieldLabel } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import { Item, ItemContent, ItemDescription, ItemTitle } from '#remixcn/ui/item.tsx'
@@ -571,13 +564,13 @@ export const SelectInline = clientEntry(import.meta.url, function SelectInline()
 /** A select in a dialog: its list opens above the dialog, and Escape closes only the list. */
 export const SelectInDialog = clientEntry(import.meta.url, function SelectInDialog() {
   return () => (
-    <Dialog>
-      <DialogTrigger mix={button({ variant: 'outline' })}>Open dialog</DialogTrigger>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>Select example</DialogTitle>
-          <DialogDescription>Use the select below to choose a fruit.</DialogDescription>
-        </DialogHeader>
+    <dialog.Context>
+      <button mix={[button({ variant: 'outline' }), dialog.trigger()]}>Open dialog</button>
+      <dialog mix={dialog.content()}>
+        <div mix={dialog.header()}>
+          <h2 mix={dialog.title()}>Select example</h2>
+          <p mix={dialog.description()}>Use the select below to choose a fruit.</p>
+        </div>
         <Select>
           <SelectTrigger aria-label="Fruit in the dialog">
             <SelectValue />
@@ -586,8 +579,11 @@ export const SelectInDialog = clientEntry(import.meta.url, function SelectInDial
             <FruitItems />
           </SelectContent>
         </Select>
-      </DialogContent>
-    </Dialog>
+        <button mix={[button({ variant: 'ghost', size: 'icon-sm' }), dialog.close({ corner: true })]}>
+          <XIcon label="Close" />
+        </button>
+      </dialog>
+    </dialog.Context>
   )
 })
 

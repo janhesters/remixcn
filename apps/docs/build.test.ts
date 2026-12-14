@@ -474,7 +474,11 @@ describe('the site build', () => {
       let page = pages.find((candidate) => candidate.reference?.name === name)!
       let text = body(markdownHref(page.path))
       assert.ok(text.startsWith(`# ${page.title}\n\n${referenceSummary(componentReference(name))}\n`), name)
-      assert.ok(text.includes(`\n\`\`\`bash\nnpx shadcn@latest add @remixcn/${name}\n\`\`\`\n`), name)
+      assert.match(
+        text,
+        new RegExp(`\n\`\`\`bash\nnpx shadcn@latest add @remixcn/${name}( @remixcn/[a-z-]+)*\n\`\`\`\n`),
+        name,
+      )
       assert.ok(text.includes(`\n## API reference\n`), name)
     }
     let plan = body('/docs/ai-elements/plan.md')

@@ -509,8 +509,18 @@ describe('Drawer styles', () => {
 
   it('slide with the motion tokens, and not at all for reduced motion', async (t) => {
     let { page } = await open(t, { reducedMotion: 'no-preference' })
+    await page.evaluate(() => {
+      let resized = ((window as unknown as { resizedAtOpen: number }).resizedAtOpen = 0)
+      new MutationObserver((records) => {
+        for (let { target } of records) if ((target as Element).hasAttribute('data-resizing')) resized++
+        ;(window as unknown as { resizedAtOpen: number }).resizedAtOpen = resized
+      }).observe(document.body, { attributes: true, attributeFilter: ['data-resizing'], subtree: true })
+    })
     await openFrom(page, 'Parts', 'Pay invoice')
     let durations = () => openDrawer(page).evaluate((dialog) => getComputedStyle(dialog).transitionDuration)
+
+    // Regression: its first measurement read the dialog before it showed, and the resize that followed skipped its slide in WebKit; https://github.com/janhesters/remixcn/pull/1309#pullrequestreview-6324341432
+    assert.equal(await page.evaluate(() => (window as unknown as { resizedAtOpen: number }).resizedAtOpen), 0)
 
     assert.ok(
       (await durations()).split(', ').every((duration) => duration === '0.4s'),

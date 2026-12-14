@@ -15,29 +15,37 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from './alert-dialog.tsx'
-import { Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger } from './dialog.tsx'
+import { dialog } from './dialog.tsx'
 
 // After Remix UI's dialog-frame-reload.test.tsx (remix-run/remix#12260): a modal stays protected while a Remix
 // frame behind it reloads, the top frame's reload replaces <html>'s attributes, or a navigation resets focus.
 
 const App = clientEntry('/js/app.js#App', function App(handle: Handle<{ label: string }>) {
   return () => (
-    <Dialog>
-      <DialogTrigger id="trigger">{handle.props.label}</DialogTrigger>
-      <DialogContent showCloseButton={false}>
-        <DialogTitle>Edit invoice</DialogTitle>
+    <dialog.Context>
+      <button id="trigger" mix={dialog.trigger()}>
+        {handle.props.label}
+      </button>
+      <dialog mix={dialog.content()}>
+        <h2 mix={dialog.title()}>Edit invoice</h2>
         <input id="field" aria-label="Field" />
-        <Dialog>
-          <DialogTrigger id="child-trigger">Open child</DialogTrigger>
-          <DialogContent showCloseButton={false}>
-            <DialogTitle>Child</DialogTitle>
+        <dialog.Context>
+          <button id="child-trigger" mix={dialog.trigger()}>
+            Open child
+          </button>
+          <dialog mix={dialog.content()}>
+            <h2 mix={dialog.title()}>Child</h2>
             <input id="child-field" aria-label="Child field" />
-            <DialogClose id="child-close">Close child</DialogClose>
-          </DialogContent>
-        </Dialog>
-        <DialogClose id="close">Close</DialogClose>
-      </DialogContent>
-    </Dialog>
+            <button id="child-close" mix={dialog.close()}>
+              Close child
+            </button>
+          </dialog>
+        </dialog.Context>
+        <button id="close" mix={dialog.close()}>
+          Close
+        </button>
+      </dialog>
+    </dialog.Context>
   )
 })
 

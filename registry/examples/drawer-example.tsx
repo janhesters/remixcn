@@ -5,18 +5,12 @@
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 
+import { XIcon } from '#remixcn/lib/icons.tsx'
 import { disabledState, invalidState, mergeStyles, transition } from '#remixcn/lib/styles.ts'
 import { watchMobile } from '#remixcn/lib/use-mobile.ts'
 import { badge } from '#remixcn/ui/badge.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from '#remixcn/ui/dialog.tsx'
+import { dialog } from '#remixcn/ui/dialog.tsx'
 import type { DialogChangeReason } from '#remixcn/ui/dialog.tsx'
 import {
   Drawer,
@@ -459,16 +453,19 @@ export const DrawerResponsive = clientEntry(import.meta.url, function DrawerResp
 
   return () =>
     wide ? (
-      <Dialog>
-        <DialogTrigger mix={outline}>Edit Profile</DialogTrigger>
-        <DialogContent mix={profileDialog}>
-          <DialogHeader>
-            <DialogTitle>Edit profile</DialogTitle>
-            <DialogDescription>Make changes to your profile here. Click save when you're done.</DialogDescription>
-          </DialogHeader>
+      <dialog.Context>
+        <button mix={[outline, dialog.trigger()]}>Edit Profile</button>
+        <dialog mix={[dialog.content(), profileDialog]}>
+          <div mix={dialog.header()}>
+            <h2 mix={dialog.title()}>Edit profile</h2>
+            <p mix={dialog.description()}>Make changes to your profile here. Click save when you're done.</p>
+          </div>
           <ProfileForm />
-        </DialogContent>
-      </Dialog>
+          <button mix={[button({ variant: 'ghost', size: 'icon-sm' }), dialog.close({ corner: true })]}>
+            <XIcon label="Close" />
+          </button>
+        </dialog>
+      </dialog.Context>
     ) : (
       <Drawer>
         <DrawerTrigger mix={outline}>Edit Profile</DrawerTrigger>

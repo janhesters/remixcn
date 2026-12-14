@@ -87,8 +87,8 @@ import { attachment } from '#remixcn/ui/attachment.tsx'
         as the Untrusted example does.
       </li>
       <li>
-        Open the file with <Code>attachment.trigger()</Code> on an <Code>{'<a>'}</Code>, or a preview with it on a{' '}
-        <A to="docs/components/dialog/">dialog trigger</A>.
+        Open the file with <Code>attachment.trigger()</Code> on an <Code>{'<a>'}</Code>, or a preview with it on a
+        button with <A to="docs/components/dialog/">dialog.trigger()</A>.
       </li>
     </List>
   ),

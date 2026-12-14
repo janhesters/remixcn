@@ -52,7 +52,7 @@ shadcn's CLI asks before it replaces a file whose content differs, such as one t
 - Style with `css()` from `remix/component` and the `mix` prop, never with `className` utilities or Tailwind. Read the theme's tokens, such as `var(--primary)`, `var(--text-sm)` and `calc(var(--spacing) * 4)`.
 - Wrap only a part that handles browser events in `clientEntry(...)`, with props that serialize to JSON.
 - Use the components before custom markup: `Field` and `label()` for form fields, `Alert` for callouts, `Separator` for rules, `badge()` for status.
-- Name every Dialog, Sheet and Drawer with its title part, or with `aria-label`. Mark an invalid control with `aria-invalid="true"` and point `aria-describedby` at its message.
+- Build a dialog from your own elements: `<dialog.Context>` around a `<button mix={dialog.trigger()}>` and a `<dialog mix={dialog.content()}>` whose `<h2 mix={dialog.title()}>` names it. Name every close button, such as an icon-only `dialog.close({ corner: true })` with text only screen readers read. Name every Sheet and Drawer with its title part, or with `aria-label`. Mark an invalid control with `aria-invalid="true"` and point `aria-describedby` at its message.
 
 ## Theme
 

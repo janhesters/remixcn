@@ -11,14 +11,7 @@ import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { attachment, onAttachmentStatus, safeAttachmentUrl } from '#remixcn/ui/attachment.tsx'
 import type { AttachmentState, ImageStatus } from '#remixcn/ui/attachment.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from '#remixcn/ui/dialog.tsx'
+import { dialog } from '#remixcn/ui/dialog.tsx'
 import { Spinner } from '#remixcn/ui/spinner.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -290,7 +283,7 @@ export const AttachmentImages = clientEntry(import.meta.url, function Attachment
     <div mix={frameStyles}>
       <div mix={[attachment.group(), fullStyles]}>
         {pictures.map((picture) => (
-          <Dialog key={picture.name}>
+          <dialog.Context key={picture.name}>
             <div mix={attachment({ orientation: 'vertical' })}>
               <div mix={attachment.media({ variant: 'image' })}>
                 <ImageIcon />
@@ -305,20 +298,23 @@ export const AttachmentImages = clientEntry(import.meta.url, function Attachment
                   <XIcon />
                 </button>
               </div>
-              <DialogTrigger
+              <button
                 data-slot="attachment-trigger"
                 aria-label={`Open ${picture.name}`}
-                mix={attachment.trigger()}
+                mix={[attachment.trigger(), dialog.trigger()]}
               />
             </div>
-            <DialogContent mix={dialogStyles}>
-              <DialogHeader>
-                <DialogTitle>{picture.name}</DialogTitle>
-                <DialogDescription>{picture.meta}</DialogDescription>
-              </DialogHeader>
+            <dialog mix={[dialog.content(), dialogStyles]}>
+              <div mix={dialog.header()}>
+                <h2 mix={dialog.title()}>{picture.name}</h2>
+                <p mix={dialog.description()}>{picture.meta}</p>
+              </div>
               <img src={picture.src} alt={picture.alt} mix={previewStyles} />
-            </DialogContent>
-          </Dialog>
+              <button mix={[button({ variant: 'ghost', size: 'icon-sm' }), dialog.close({ corner: true })]}>
+                <XIcon label="Close" />
+              </button>
+            </dialog>
+          </dialog.Context>
         ))}
       </div>
     </div>
@@ -493,7 +489,7 @@ export const AttachmentScrollableGroup = clientEntry(
 )
 
 /**
- * A DialogTrigger with the trigger's look fills the card and opens a preview,
+ * A dialog trigger with the attachment trigger's look fills the card and opens a preview,
  * and a link trigger opens the file. The actions sit above the trigger, so
  * each one is its own control.
  */
@@ -509,7 +505,7 @@ export const AttachmentTriggers = clientEntry(
 
       return (
         <div mix={[columnStyles, keep]}>
-          <Dialog>
+          <dialog.Context>
             <div mix={[attachment(), fullStyles]}>
               <div mix={attachment.media()}>
                 <FileSearchIcon />
@@ -526,22 +522,25 @@ export const AttachmentTriggers = clientEntry(
                   <XIcon />
                 </button>
               </div>
-              <DialogTrigger
+              <button
                 data-slot="attachment-trigger"
                 aria-label="Preview research-summary.pdf"
-                mix={attachment.trigger()}
+                mix={[attachment.trigger(), dialog.trigger()]}
               />
             </div>
-            <DialogContent mix={dialogStyles}>
-              <DialogHeader>
-                <DialogTitle>research-summary.pdf</DialogTitle>
-                <DialogDescription>
+            <dialog mix={[dialog.content(), dialogStyles]}>
+              <div mix={dialog.header()}>
+                <h2 mix={dialog.title()}>research-summary.pdf</h2>
+                <p mix={dialog.description()}>
                   The attachment trigger fills the card and opens the dialog, while the actions stay independently
                   clickable above it.
-                </DialogDescription>
-              </DialogHeader>
-            </DialogContent>
-          </Dialog>
+                </p>
+              </div>
+              <button mix={[button({ variant: 'ghost', size: 'icon-sm' }), dialog.close({ corner: true })]}>
+                <XIcon label="Close" />
+              </button>
+            </dialog>
+          </dialog.Context>
           {visible ? (
             <div mix={[attachment(), fullStyles]}>
               <div mix={attachment.media()}>

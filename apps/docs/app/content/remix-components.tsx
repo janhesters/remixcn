@@ -55,11 +55,11 @@ export const page: DocsPage = {
         </P>
         <P>
           A part may also build on another part and take its props. Its table then lists only the props it adds, and the
-          other part's section lists the ones it inherits. On Dialog's page, for example,{' '}
-          <A to="docs/components/dialog/#api-dialogcontent">DialogContent</A> says it takes the props of DialogPopup:
-          its own table lists only what it adds, and{' '}
-          <A to="docs/components/dialog/#api-dialogpopup">DialogPopup's section</A> lists the props both take, the{' '}
-          <Code>{'<dialog>'}</Code> element's among them.
+          other part's section lists the ones it inherits. On Accordion's page, for example,{' '}
+          <A to="docs/components/accordion/#api-accordiontrigger">AccordionTrigger</A> says it takes the props of
+          CollapsibleTrigger: its own table lists only what it adds, and{' '}
+          <A to="docs/components/collapsible/#api-collapsibletrigger">CollapsibleTrigger's section</A> lists the props
+          both take, the <Code>{'<button>'}</Code> element's among them.
         </P>
       </Section>
       <Section {...sections.mix}>
@@ -120,7 +120,7 @@ import { button } from '#remixcn/ui/button.tsx'
           <Code>toggleGroupChangeType</Code>. Listen with <Code>on(toggleGroupChangeType, (event) =&gt; …)</Code> and
           read <Code>event.value</Code>. Most are cancelable: <Code>event.preventDefault()</Code> keeps the current
           state. They take the place of shadcn's <Code>onValueChange</Code>. Parts that run only inside your client
-          entry, such as Select, Combobox, Dialog and Menubar, may also take Base UI's callbacks, such as{' '}
+          entry, such as Select, Combobox, Sheet and Menubar, may also take Base UI's callbacks, such as{' '}
           <Code>onValueChange</Code> and <Code>onOpenChange</Code>. Each component page lists its events, callbacks and
           their fields.
         </P>

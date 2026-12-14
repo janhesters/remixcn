@@ -9,41 +9,50 @@ import { XIcon } from '#remixcn/lib/icons.tsx'
 import { mergeStyles, visuallyHidden } from '#remixcn/lib/styles.ts'
 import type { Styles } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
-import {
-  Dialog,
-  DialogClose,
-  DialogPopup,
-  DialogTrigger,
-  dialogSurfaceStyles,
-  getDialogContext,
+import { dialog, dialogCallbacks, dialogSurfaceStyles, getDialogState } from '#remixcn/ui/dialog.tsx'
+import type {
+  DialogButtonProps,
+  DialogCallbacks,
+  DialogContextProps,
+  DialogSurfaceOptions,
 } from '#remixcn/ui/dialog.tsx'
-import type { DialogCloseProps, DialogPopupProps, DialogProps, DialogTriggerProps } from '#remixcn/ui/dialog.tsx'
 
 // A Sheet is a Dialog that slides in from an edge of the screen, for content
 // that complements the page, such as filters or details. Everything a Dialog
 // does, it does: modal or not, controlled or not, nested, with the same
 // focus, Escape and outside-press rules.
 
-export interface SheetProps extends Omit<DialogProps, 'role'> {}
+export interface SheetProps extends DialogContextProps, DialogCallbacks {}
 
 /** Holds the open state of a sheet. It renders no element of its own. */
-export function Sheet(handle: Handle<SheetProps>) {
-  return () => <Dialog {...handle.props} />
+export function Sheet(handle: Handle<SheetProps, () => DialogCallbacks>) {
+  handle.context.set(() => handle.props)
+
+  return () => {
+    let { onOpenChange: _onOpenChange, onOpenChangeComplete: _onOpenChangeComplete, ...props } = handle.props
+    return <dialog.Context {...props} />
+  }
 }
 
 /** A native button that opens the sheet. Unstyled; give it a look with `button()`. */
-export function SheetTrigger(handle: Handle<DialogTriggerProps>) {
-  return () => <DialogTrigger data-slot="sheet-trigger" {...handle.props} />
+export function SheetTrigger(handle: Handle<DialogButtonProps>) {
+  return () => {
+    let { mix, ...props } = handle.props
+    return <button data-slot="sheet-trigger" {...props} mix={[mix, dialog.trigger()]} />
+  }
 }
 
 /** A native button that closes the sheet. Unstyled; give it a look with `button()`. */
-export function SheetClose(handle: Handle<DialogCloseProps>) {
-  return () => <DialogClose data-slot="sheet-close" {...handle.props} />
+export function SheetClose(handle: Handle<DialogButtonProps>) {
+  return () => {
+    let { mix, ...props } = handle.props
+    return <button data-slot="sheet-close" {...props} mix={[mix, dialog.close()]} />
+  }
 }
 
 export type SheetSide = 'top' | 'right' | 'bottom' | 'left'
 
-export interface SheetContentProps extends DialogPopupProps {
+export interface SheetContentProps extends Omit<Props<'dialog'>, 'open' | 'id'>, DialogSurfaceOptions {
   /** The edge the sheet slides in from (defaults to `right`). Physical, so `right` stays right in right-to-left text. */
   side?: SheetSide
   /** Shows a close button in the corner, named "Close" (defaults to `true`). */
@@ -160,24 +169,30 @@ const hiddenTextRule = css(visuallyHidden)
  */
 export function SheetContent(handle: Handle<SheetContentProps>) {
   return () => {
-    let { side = 'right', showCloseButton = true, mix, children, ...props } = handle.props
+    let callbacks = handle.context.get(Sheet) as (() => DialogCallbacks) | undefined
+    let { side = 'right', showCloseButton = true, initialFocus, finalFocus, mix, children, ...props } = handle.props
 
     return (
-      <DialogPopup
-        data-slot="sheet-content"
-        data-side={side}
-        data-close-button={showCloseButton ? '' : undefined}
-        {...props}
-        mix={[contentRules[side], mix]}
-      >
-        {children}
-        {showCloseButton ? (
-          <DialogClose data-slot="sheet-close" mix={[button({ variant: 'ghost', size: 'icon-sm' }), closeRule]}>
-            <XIcon />
-            <span mix={hiddenTextRule}>Close</span>
-          </DialogClose>
-        ) : null}
-      </DialogPopup>
+      <dialog.Portal>
+        <dialog
+          data-slot="sheet-content"
+          data-side={side}
+          data-close-button={showCloseButton ? '' : undefined}
+          {...props}
+          mix={[dialog.surface({ initialFocus, finalFocus }), contentRules[side], dialogCallbacks(callbacks?.()), mix]}
+        >
+          {children}
+          {showCloseButton ? (
+            <button
+              data-slot="sheet-close"
+              mix={[button({ variant: 'ghost', size: 'icon-sm' }), dialog.close(), closeRule]}
+            >
+              <XIcon />
+              <span mix={hiddenTextRule}>Close</span>
+            </button>
+          ) : null}
+        </dialog>
+      </dialog.Portal>
     )
   }
 }
@@ -226,9 +241,9 @@ const titleRule = css({
 /** The sheet's name: an <h2> the sheet points to with aria-labelledby. */
 export function SheetTitle(handle: Handle<Omit<Props<'h2'>, 'id'>>) {
   return () => {
-    let dialog = getDialogContext(handle, 'SheetTitle')
+    let { ids } = getDialogState(handle, 'SheetTitle')
     let { mix, ...props } = handle.props
-    return <h2 data-slot="sheet-title" {...props} id={dialog.ids.title} mix={[titleRule, mix]} />
+    return <h2 data-slot="sheet-title" {...props} id={ids.title} mix={[titleRule, mix]} />
   }
 }
 
@@ -242,8 +257,8 @@ const descriptionRule = css({
 /** The sheet's description: a paragraph the sheet points to with aria-describedby. */
 export function SheetDescription(handle: Handle<Omit<Props<'p'>, 'id'>>) {
   return () => {
-    let dialog = getDialogContext(handle, 'SheetDescription')
+    let { ids } = getDialogState(handle, 'SheetDescription')
     let { mix, ...props } = handle.props
-    return <p data-slot="sheet-description" {...props} id={dialog.ids.description} mix={[descriptionRule, mix]} />
+    return <p data-slot="sheet-description" {...props} id={ids.description} mix={[descriptionRule, mix]} />
   }
 }

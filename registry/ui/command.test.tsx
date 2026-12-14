@@ -234,7 +234,7 @@ describe('CommandDialog on the server', () => {
     assert.ok(inside.includes('Command Palette') && inside.includes('Search for a command to run...'), inside)
     assert.equal(attributes(html, 'input').get('aria-labelledby'), title.get('id'), 'the input takes the dialog title')
     assert.equal(attributes(html, 'input').has('aria-label'), false)
-    assert.equal(html.includes('data-slot="dialog-close"'), false, 'no close button unless asked')
+    assert.doesNotMatch(html, /<button [^>]*data-slot="dialog-close"/, 'no close button unless asked')
   })
 
   it('takes your title, description and close button', async () => {
@@ -248,7 +248,7 @@ describe('CommandDialog on the server', () => {
     )
 
     assert.ok(text(html).includes('Jump to') && text(html).includes('Find a page or an invoice.'), html)
-    assert.ok(html.includes('data-slot="dialog-close"'))
+    assert.ok(html.includes('data-corner=""'), 'it draws the corner close button')
     assert.equal(attributes(html, 'input').get('aria-label'), 'Search pages', 'a label you give wins over the title')
   })
 })

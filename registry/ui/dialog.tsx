@@ -2,41 +2,23 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn), Base UI (MIT, Copyright (c) 2019 Material-UI SAS) and Remix (MIT, Copyright (c) 2025 Shopify Inc.).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { createMixin, css, on, ref } from 'remix/component'
-import type { Handle, MixinFactory, Props, RemixNode } from 'remix/component'
+import { attrs, createMixin, css, on, ref } from 'remix/component'
+import type { Handle, MixInput, Props, RemixNode } from 'remix/component'
 
 import { focusScope, getTabbableElements } from '#remixcn/lib/focus-scope.ts'
 import type { FocusScopeOptions } from '#remixcn/lib/focus-scope.ts'
-import { XIcon } from '#remixcn/lib/icons.tsx'
 import { dismissableLayer, getOpenLayers } from '#remixcn/lib/layer.ts'
 import { modal as modalBehavior } from '#remixcn/lib/modal.ts'
+import { isSwitchingModality, nativeDialog } from '#remixcn/lib/native-dialog.ts'
 import { isUntouched, PopupPortal, portalTarget, RemixPortal } from '#remixcn/lib/portal.tsx'
 import type { PortalTarget } from '#remixcn/lib/portal.tsx'
-import { mergeStyles, transition, visuallyHidden } from '#remixcn/lib/styles.ts'
+import { controllable, defineChangeEvent } from '#remixcn/lib/state.ts'
+import type { ChangeEventOf } from '#remixcn/lib/state.ts'
+import { mergeStyles, transition } from '#remixcn/lib/styles.ts'
 import type { Styles } from '#remixcn/lib/styles.ts'
-import { finishAnimations } from '#remixcn/lib/top-layer.ts'
-import { button } from '#remixcn/ui/button.tsx'
 
-// The dialog is a native <dialog>. showModal() puts it in the browser's top
-// layer, above every stacking context. It makes the rest of the page inert
-// and keeps Tab inside, and its ::backdrop is the overlay. The shared helpers
-// add what the element lacks: one Escape and outside press for the topmost
-// layer (layer.ts), initial and return focus with a fallback
-// (focus-scope.ts), and the scroll lock (modal.ts).
-//
-// The server renders a closed <dialog>, which takes no space, no tab stop
-// and no place in the accessibility tree. Its trigger and close buttons
-// carry invoker commands (commandfor and command), so in browsers that
-// support them the dialog opens and closes before any script runs. Once the
-// dialog runs in the browser, inside your client entry, its open state comes
-// from the Dialog root, and the native commands step aside.
-//
-// Once it runs, in Remix 3.4.0 and later, the dialog moves into a portal at
-// the end of the page, as Base UI's does, or of the dialog, popover or form
-// around it: see portal.tsx. So a form around it still owns its fields, and
-// a dialog opened from another one stays inside it. A dialog the browser
-// opened, focused or took input in before it ran stays where it is, with
-// what it holds, and one it opened stays open.
+// A native <dialog> you render. showModal() puts it in the top layer; layer.ts,
+// focus-scope.ts and modal.ts add Escape, outside presses, focus and the scroll lock.
 
 /** Why the dialog opens or closes, as Base UI names it, plus the native close paths. */
 export type DialogChangeReason =
@@ -51,40 +33,92 @@ export type DialogChangeReason =
   | 'swipe'
   | 'none'
 
+/**
+ * Proposes that the dialog open or close, on the dialog, or its trigger while
+ * there's none. It bubbles, and `preventDefault()` keeps the current state.
+ */
+export const DialogChangeEvent = defineChangeEvent(
+  'remixcn:dialog-change',
+  (open: boolean, reason: DialogChangeReason, cause?: Event, trigger?: HTMLElement) => ({
+    open,
+    reason,
+    cause,
+    trigger,
+  }),
+)
+export type DialogChangeEvent = ChangeEventOf<typeof DialogChangeEvent>
+
+/** Listens for DialogChangeEvent on the element it's mixed into and inside it. */
+export const onDialogChange = DialogChangeEvent.on
+
+/**
+ * Tells that the dialog finished opening or closing, after its transitions. It
+ * bubbles. The change is done by then, so `preventDefault()` changes nothing.
+ */
+export const DialogChangeCompleteEvent = defineChangeEvent('remixcn:dialog-change-complete', (open: boolean) => ({
+  open,
+}))
+export type DialogChangeCompleteEvent = ChangeEventOf<typeof DialogChangeCompleteEvent>
+
+/** Listens for DialogChangeCompleteEvent on the element it's mixed into and inside it. */
+export const onDialogChangeComplete = DialogChangeCompleteEvent.on
+
+/** What `onOpenChange` gets from Alert Dialog, Sheet, Drawer and Command Dialog. */
 export interface DialogChangeDetails {
   reason: DialogChangeReason
   /** The event that asked for the change, if any. */
   event?: Event
-  /** The trigger that opened the dialog, if a trigger did. */
+  /** The trigger that opened it, if a trigger did. */
   trigger?: HTMLElement
-  /** Keeps the current state: a dialog that would close stays open, and the other way round. */
+  /** Keeps the current state. */
   cancel(): void
   readonly isCanceled: boolean
 }
 
-export interface DialogProps {
-  /** Whether the dialog is open, for a dialog you control. Render the new value from onOpenChange. */
+export interface DialogCallbacks {
+  /** Called before it opens or closes. Call `details.cancel()` to keep the current state. */
+  onOpenChange?: (open: boolean, details: DialogChangeDetails) => void
+  /** Called once it finished opening or closing, after its transitions. */
+  onOpenChangeComplete?: (open: boolean) => void
+}
+
+/** Calls these for the dialog it's mixed into, not a nested one. */
+export const dialogCallbacks = createMixin<HTMLDialogElement, [callbacks?: DialogCallbacks]>((handle) => (...args) => {
+  let [{ onOpenChange, onOpenChangeComplete }] = optionsAndProps<DialogCallbacks, unknown>(args)
+  return (
+    <handle.element
+      mix={[
+        onDialogChange((event) => {
+          if (event.target !== event.currentTarget) return
+          onOpenChange?.(event.open, {
+            reason: event.reason,
+            event: event.cause,
+            trigger: event.trigger,
+            cancel: () => event.preventDefault(),
+            get isCanceled() {
+              return event.defaultPrevented
+            },
+          })
+        }),
+        onDialogChangeComplete((event) => {
+          if (event.target === event.currentTarget) onOpenChangeComplete?.(event.open)
+        }),
+      ]}
+    />
+  )
+})
+
+export interface DialogContextProps {
+  /** Whether the dialog is open, for a dialog you control. Render the new value from DialogChangeEvent. */
   open?: boolean
   /** Whether the dialog starts open, for a dialog that keeps its own state (defaults to `false`). */
   defaultOpen?: boolean
-  /** Called before the dialog opens or closes. Call `details.cancel()` to keep the current state. */
-  onOpenChange?: (open: boolean, details: DialogChangeDetails) => void
-  /** Called once the dialog finished opening or closing, after its transitions. */
-  onOpenChangeComplete?: (open: boolean) => void
-  /**
-   * Whether the rest of the page is inert while the dialog is open, with Tab
-   * kept inside and page scrolling stopped (defaults to `true`). A dialog that
-   * isn't modal lets the page work beside it, and closes when focus leaves it.
-   */
+  /** Whether the page behind is inert (defaults to `true`). One that isn't modal closes when focus leaves it. */
   modal?: boolean
   /** Keeps the dialog open on presses outside it, and, when it isn't modal, when focus leaves it. */
   disablePointerDismissal?: boolean
-  /** The dialog's role. Alert Dialog sets `alertdialog`. */
-  role?: 'dialog' | 'alertdialog'
   children?: RemixNode
 }
-
-type FocusTarget = FocusScopeOptions['initialFocus']
 
 export interface DialogChangeRequest {
   reason: DialogChangeReason
@@ -95,14 +129,13 @@ export interface DialogChangeRequest {
   pointerType?: string
 }
 
-/** What the Dialog root shares with its parts, and with parts you build on it. */
-export interface DialogContext {
+/** What dialog.Context shares with its parts, and with parts you build on it. */
+export interface DialogState {
   readonly open: boolean
   readonly modal: boolean
-  readonly role: 'dialog' | 'alertdialog'
   /** Whether presses outside, and focus leaving a dialog that isn't modal, close it. */
   readonly pointerDismissal: boolean
-  /** Whether the dialog sits inside another dialog. */
+  /** Whether the dialog sits inside another dialog's Context. */
   readonly nested: boolean
   /** The ids of the native dialog, its title and its description. */
   readonly ids: { readonly popup: string; readonly title: string; readonly description: string }
@@ -110,124 +143,163 @@ export interface DialogContext {
   readonly trigger: HTMLElement | null
   /** Whether the last opening came from a touch, so focus shouldn't open a virtual keyboard. */
   readonly openedByTouch: boolean
-  /** Asks the root to open or close the dialog. Returns `false` when `onOpenChange` canceled the change. */
+  /** The native dialog, once it's in the document. */
+  readonly surface: HTMLDialogElement | null
+  /** Asks to open or close it with a DialogChangeEvent. Returns `false` when a listener canceled it. */
   setOpen(open: boolean, request: DialogChangeRequest): boolean
-  /** Tells the root that the dialog finished opening or closing. */
-  complete(open: boolean): void
 }
 
-/** The context of the nearest Dialog. Throws when `part` sits outside one. */
-export function getDialogContext(handle: Handle<any, any>, part: string): DialogContext {
-  let context = handle.context.get(Dialog) as DialogContext | undefined
-  if (!context) throw new Error(`${part} must sit inside Dialog, Alert Dialog, Sheet or Drawer`)
-  return context
+interface DialogInternals extends DialogState {
+  /** Where dialog.Portal renders the dialog, `null` in place, or undefined while it decides. */
+  portal: PortalTarget | null | undefined
+  /** Calls `start` once dialog.Portal decided to keep the dialog in place. */
+  whenPlaced(start: () => void): void
+  placed(target: PortalTarget | null): void
+  attachSurface(element: HTMLDialogElement, signal: AbortSignal): void
 }
 
-/**
- * Holds the open state of a dialog and shares it with its trigger, content
- * and close buttons. It renders no element of its own. Without `open`, it
- * keeps its own state, starting from `defaultOpen`.
- */
-export function Dialog(handle: Handle<DialogProps, DialogContext>) {
-  let uncontrolledOpen = handle.props.defaultOpen ?? false
+const internals = new WeakMap<DialogState, DialogInternals>()
+
+interface ContextReader {
+  readonly context: { get(component: any): unknown }
+}
+
+/** The state of the nearest dialog.Context. Throws when `part` sits outside one. */
+export function getDialogState(handle: ContextReader, part: string): DialogState {
+  let state = handle.context.get(DialogContext) as DialogState | undefined
+  if (!state) throw new Error(`${part} must sit inside dialog.Context, Alert Dialog, Sheet or Drawer`)
+  return state
+}
+
+function inside(handle: ContextReader, part: string) {
+  return internals.get(getDialogState(handle, part))!
+}
+
+/** Holds the open state its parts share. It renders no element. */
+function DialogContext(handle: Handle<DialogContextProps, DialogState>) {
+  let nested = handle.context.get(DialogContext) !== undefined
   let trigger: HTMLElement | null = null
   let openedByTouch = false
-  let nested = handle.context.get(Dialog) !== undefined
+  let surface: HTMLDialogElement | null = null
+  let request: DialogChangeRequest = { reason: 'none' }
+  let waiting: (() => void)[] = []
   let ids = { popup: `${handle.id}-dialog`, title: `${handle.id}-title`, description: `${handle.id}-description` }
 
-  function isOpen() {
-    return handle.props.open ?? uncontrolledOpen
+  let update = () => {
+    if (!handle.signal.aborted) void handle.update()
   }
 
-  function setOpen(open: boolean, { reason, event, pointerType, ...request }: DialogChangeRequest) {
-    if (open === isOpen()) return true
+  let value = controllable<boolean>({
+    value: () => handle.props.open,
+    defaultValue: handle.props.defaultOpen ?? false,
+    change: (open) =>
+      new DialogChangeEvent(open, request.reason, request.event, request.trigger ?? state.trigger ?? undefined),
+    update,
+  })
 
-    let canceled = false
-    let details: DialogChangeDetails = {
-      reason,
-      event,
-      trigger: request.trigger ?? trigger ?? undefined,
-      cancel: () => void (canceled = true),
-      get isCanceled() {
-        return canceled
-      },
-    }
-    handle.props.onOpenChange?.(open, details)
-    if (canceled) return false
-
-    if (open) {
-      trigger = request.trigger ?? null
-      openedByTouch = pointerType === 'touch'
-    }
-    if (handle.props.open === undefined) uncontrolledOpen = open
-    void handle.update()
-    return true
+  let state: DialogInternals = {
+    get open() {
+      return value.value
+    },
+    get modal() {
+      return handle.props.modal ?? true
+    },
+    get pointerDismissal() {
+      return !handle.props.disablePointerDismissal
+    },
+    nested,
+    ids,
+    get trigger() {
+      return trigger?.isConnected ? trigger : null
+    },
+    get openedByTouch() {
+      return openedByTouch
+    },
+    get surface() {
+      return surface
+    },
+    portal: null,
+    whenPlaced(start) {
+      waiting.push(start)
+    },
+    placed(target) {
+      state.portal = target
+      let starts = waiting
+      waiting = []
+      // A portal mounts the dialog anew, and the new one starts on its own.
+      if (target === null) for (let start of starts) start()
+    },
+    setOpen(open, next) {
+      if (open === value.value) return true
+      request = next
+      let target: EventTarget = surface ?? next.trigger ?? state.trigger ?? new EventTarget()
+      if (!value.set(open, target)) return false
+      if (open) {
+        trigger = next.trigger ?? null
+        openedByTouch = next.pointerType === 'touch'
+      }
+      // A controlled dialog renders again too, so its parts learn what opened it.
+      update()
+      return true
+    },
+    attachSurface(element, signal) {
+      surface = element
+      signal.addEventListener('abort', () => {
+        if (surface === element) surface = null
+      })
+    },
   }
 
-  return () => {
-    let { modal = true, disablePointerDismissal = false, role = 'dialog' } = handle.props
+  internals.set(state, state)
+  handle.context.set(state)
 
-    handle.context.set({
-      open: isOpen(),
-      modal,
-      role,
-      pointerDismissal: !disablePointerDismissal,
-      nested,
-      ids,
-      trigger: trigger?.isConnected ? trigger : null,
-      openedByTouch,
-      setOpen,
-      complete: (open) => handle.props.onOpenChangeComplete?.(open),
-    })
-
-    return handle.props.children
-  }
+  return () => handle.props.children
 }
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 
-export interface DialogTriggerProps extends Omit<Props<'button'>, 'type' | 'command' | 'commandfor' | 'commandFor'> {}
+// A mixin gets its arguments, then the host's props, so a call without options gets only the props.
+function optionsAndProps<Options, Props>(args: readonly unknown[]): [Options, Props] {
+  return (args.length > 1 ? [args[0] ?? {}, args[1]] : [{}, args[0]]) as [Options, Props]
+}
 
 /**
- * A native button that opens the dialog, as many as you need. It renders
- * unstyled, like Base UI's trigger: give it a button's look with
- * `mix={button({ variant: 'outline' })}`.
+ * Makes your native button open the dialog, with invoker commands before any
+ * script runs. One of a dialog that isn't modal toggles it.
  */
-export function DialogTrigger(handle: Handle<DialogTriggerProps>) {
+const trigger = createMixin<HTMLButtonElement>((handle) => {
   let pointerType = ''
 
-  return () => {
-    let dialog = getDialogContext(handle, 'DialogTrigger')
-    let { mix, ...props } = handle.props
+  return (props) => {
+    let state = getDialogState(handle, 'dialog.trigger()')
 
     return (
-      <button
-        data-slot="dialog-trigger"
-        aria-haspopup="dialog"
-        aria-expanded={dialog.open ? 'true' : 'false'}
-        aria-controls={dialog.ids.popup}
-        data-popup-open={dialog.open ? '' : undefined}
-        data-disabled={props.disabled ? '' : undefined}
-        {...props}
+      <handle.element
         type="button"
-        commandfor={dialog.ids.popup}
+        aria-haspopup="dialog"
+        aria-expanded={state.open ? 'true' : 'false'}
+        aria-controls={state.ids.popup}
+        data-popup-open={state.open ? '' : undefined}
+        data-disabled={props.disabled ? '' : undefined}
+        commandfor={state.ids.popup}
         command="show-modal"
         mix={[
-          mix,
+          attrs({ 'data-slot': 'dialog-trigger' }),
           on('pointerdown', (event) => void (pointerType = event.pointerType)),
           on('click', (event) => {
-            // The caller may cancel the opening. Either way the native command stays out of it.
+            // The caller may cancel it; the native command stays out either way.
             if (event.defaultPrevented) return
             event.preventDefault()
-            let opening = !dialog.open
+            let current = getDialogState(handle, 'dialog.trigger()')
+            let opening = !current.open
             // A click from the keyboard has no pointer.
             let pointer = event.detail > 0 ? pointerType : ''
             pointerType = ''
-            // A dialog that isn't modal leaves its trigger reachable, so the trigger toggles it.
-            if (!opening && dialog.modal) return
-            // Safari doesn't focus a button on click. Focus it, so the native dialog returns focus to it.
+            // A trigger of a dialog that isn't modal toggles it.
+            if (!opening && current.modal) return
+            // Safari doesn't focus a clicked button, so focus couldn't return to it.
             if (opening) event.currentTarget.focus({ preventScroll: true })
-            dialog.setOpen(opening, {
+            current.setOpen(opening, {
               reason: 'trigger-press',
               event,
               trigger: event.currentTarget,
@@ -238,42 +310,52 @@ export function DialogTrigger(handle: Handle<DialogTriggerProps>) {
       />
     )
   }
+})
+
+/** A native button's props, for a part that wraps dialog.trigger() or dialog.close(). */
+export interface DialogButtonProps extends Omit<Props<'button'>, 'type' | 'command' | 'commandfor' | 'commandFor'> {}
+
+export interface DialogCloseOptions {
+  /** Places it in the dialog's top end corner (defaults to `false`). */
+  corner?: boolean
 }
 
-export interface DialogCloseProps extends Omit<Props<'button'>, 'type' | 'command' | 'commandfor' | 'commandFor'> {}
+const closeRule = css({
+  '&[data-corner]': { position: 'absolute', insetBlockStart: space(2), insetInlineEnd: space(2) },
+})
 
-/** A native button that closes the dialog. Unstyled; give it a look with `button()`. */
-export function DialogClose(handle: Handle<DialogCloseProps>) {
-  return () => {
-    let dialog = getDialogContext(handle, 'DialogClose')
-    let { mix, ...props } = handle.props
+const closeRole = createMixin<HTMLButtonElement, [options?: DialogCloseOptions]>((handle) => (...args) => {
+  let [options, props] = optionsAndProps<DialogCloseOptions, (typeof args)[1]>(args)
+  let state = getDialogState(handle, 'dialog.close()')
 
-    return (
-      <button
-        data-slot="dialog-close"
-        data-disabled={props.disabled ? '' : undefined}
-        {...props}
-        type="button"
-        commandfor={dialog.ids.popup}
-        command="close"
-        mix={[
-          mix,
-          on('click', (event) => {
-            if (event.defaultPrevented) return
-            event.preventDefault()
-            dialog.setOpen(false, { reason: 'close-press', event })
-          }),
-        ]}
-      />
-    )
-  }
+  return (
+    <handle.element
+      type="button"
+      data-disabled={props.disabled ? '' : undefined}
+      data-corner={options.corner ? '' : undefined}
+      commandfor={state.ids.popup}
+      command="close"
+      mix={[
+        attrs({ 'data-slot': 'dialog-close' }),
+        on('click', (event) => {
+          if (event.defaultPrevented) return
+          event.preventDefault()
+          getDialogState(handle, 'dialog.close()').setOpen(false, { reason: 'close-press', event })
+        }),
+      ]}
+    />
+  )
+})
+
+/** Makes your native button close the dialog, natively too before any script runs. Write its name. */
+function close(options?: DialogCloseOptions): MixInput<HTMLButtonElement> {
+  return [closeRule, closeRole(options)]
 }
 
 // Marks the dialog the server rendered until the browser takes it over.
 const serverMark = 'data-server-rendered'
 
-// Whether a node sits inside a client entry, whose server HTML Remix wraps in <!-- rmx:h:<id> --> and <!-- /rmx:h -->
-// comments, so hydration can still take it over. A dialog the page renders outside every entry never runs a script.
+// Whether a node sits between Remix's client entry comments.
 function inClientEntry(node: Node) {
   for (let current: Node | null = node; current; current = current.parentNode) {
     let closed = 0
@@ -287,107 +369,10 @@ function inClientEntry(node: Node) {
   return false
 }
 
-// Whether a dialog the server rendered inside a client entry still waits for the browser to take it over.
+// Whether a server-rendered dialog in a client entry awaits hydration.
 function awaitsHydration(document: Document) {
   return [...document.querySelectorAll(`dialog[${serverMark}]`)].some(inClientEntry)
 }
-
-interface NativeDialogOptions {
-  /** Whether the dialog is open, or `null` to leave the native dialog as it is. */
-  open: boolean | null
-  modal: boolean
-  /** Called when the dialog closed without the root asking, such as a form with method="dialog". */
-  onNativeClose: (event: Event) => void
-  /** Called once the transitions of an opening or closing finished. */
-  onSettled: (open: boolean) => void
-}
-
-// Dialogs that are closing and opening again to switch between modal and
-// not. Closing moves focus out, which isn't the user leaving the dialog.
-const switching = new WeakSet<HTMLDialogElement>()
-
-/**
- * Opens and closes the native dialog to match `open`: showModal() for a
- * modal dialog, show() for one that isn't. A dialog the server rendered with
- * the open attribute becomes modal here. Switching an open dialog between
- * modal and not keeps focus where it was.
- */
-const nativeDialog: MixinFactory<HTMLDialogElement, [options: NativeDialogOptions]> = createMixin<
-  HTMLDialogElement,
-  [options: NativeDialogOptions]
->(
-  (handle) => {
-    let host: HTMLDialogElement | null = null
-    let options: NativeDialogOptions
-    let settled: boolean | undefined
-    let generation = 0
-
-    // The opening or closing ends with the finite motion of the dialog and its backdrop, as Remix UI's dialog
-    // waits for its surface and backdrop: a child's animation, such as a spinner's, never holds it, and a
-    // transition a later change canceled ends it. A newer opening or closing supersedes it, so it reports once.
-    function settle(open: boolean) {
-      let current = ++generation
-      let motion = host ? finishAnimations([host], ['::backdrop']) : undefined
-      void (motion ?? Promise.resolve()).then(() => {
-        if (current !== generation || settled === open) return
-        settled = open
-        options.onSettled(open)
-      })
-    }
-
-    function sync() {
-      if (!host?.isConnected || options.open === null) return
-      let { open, modal } = options
-
-      if (open) {
-        if (host.open && host.matches(':modal') === modal) return
-        // Switching between modal and not, or the open attribute from the server.
-        let active = host.ownerDocument.activeElement
-        let focused = host.open && active instanceof HTMLElement && host.contains(active) ? active : null
-        switching.add(host)
-        try {
-          if (host.open) host.close()
-          if (modal) host.showModal()
-          else host.show()
-          focused?.focus({ preventScroll: true })
-        } finally {
-          switching.delete(host)
-        }
-        settle(true)
-      } else if (host.open) {
-        host.close()
-        settle(false)
-      }
-    }
-
-    handle.addEventListener('insert', (event) => {
-      host = event.node
-      settled = host.open
-      host.addEventListener(
-        'close',
-        (event) => {
-          // Our own close() fires this later; by then the dialog is closed in our state, or open again.
-          if (host?.open || !options.open) return
-          options.onNativeClose(event)
-        },
-        { signal: handle.signal },
-      )
-      sync()
-    })
-
-    handle.addEventListener('remove', () => {
-      host = null
-      generation++
-    })
-
-    return (nextOptions) => {
-      options = nextOptions
-      if (host) handle.queueTask(sync)
-      return handle.element
-    }
-  },
-  { ssr: false },
-)
 
 /** Whether `target` sits in an open layer that `dialog` owns, such as a popover inside it. */
 function isInChildLayer(dialog: HTMLElement, target: Element) {
@@ -399,62 +384,58 @@ function isInChildLayer(dialog: HTMLElement, target: Element) {
   })
 }
 
-/**
- * Only the server writes the open attribute, so a dialog that starts open
- * reads without a script. In the browser, showModal() owns it, and the prop
- * must be absent: Remix removes an attribute whose prop is undefined on every
- * render, which would close the dialog.
- */
-function serverOpen(open: boolean): { open?: true } {
-  return typeof document === 'undefined' && open ? { open: true } : {}
-}
-
-export interface DialogPopupProps extends Omit<Props<'dialog'>, 'open' | 'id' | 'role'> {
-  /**
-   * What to focus when the dialog opens, or `false` to leave focus alone. By
-   * default, the first `[autofocus]` or tabbable element inside, and the
-   * dialog itself when it opened from a touch, so no virtual keyboard opens.
-   */
-  initialFocus?: FocusTarget
-  /** What to focus when the dialog closes, or `false` to leave focus alone (defaults to the trigger that opened it, else its first trigger, else a neighbor). */
+export interface DialogSurfaceOptions {
+  /** What to focus on open, or `false` (defaults to the first `[autofocus]` or tabbable element, or the dialog after a touch). */
+  initialFocus?: FocusScopeOptions['initialFocus']
+  /** What to focus on close, or `false` (defaults to the trigger that opened it). */
   finalFocus?: FocusScopeOptions['returnFocus']
 }
 
-/**
- * The unstyled native <dialog> that DialogContent, AlertDialogContent and
- * SheetContent style. Use it for a surface of your own: it brings the
- * dialog's open state, ids, dismissal, focus and modal behavior.
- */
-export function DialogPopup(handle: Handle<DialogPopupProps>) {
-  let dialog = getDialogContext(handle, 'DialogPopup')
+/** Makes your native `<dialog>` the dialog of its Context, without a look: its ids, open state and behavior. */
+const surface = createMixin<HTMLDialogElement, [options?: DialogSurfaceOptions]>((handle) => {
   let element: HTMLDialogElement | null = null
-  // Whether the browser renders it first, rather than taking over the dialog the server rendered.
-  let renderedFirst: boolean | undefined
-  // Where a dialog the browser renders first is declared, until it knows where it goes.
-  let anchor: HTMLElement | null = null
-  // Where the dialog renders once it runs: a portal, or `null` to stay in place. Until it decides, it's undefined.
-  let target: PortalTarget | null | undefined
-  // The element that had focus in a dialog the browser opened before it ran: it keeps focus once the dialog runs.
+  let state: DialogInternals
+  let running = false
+  // What had focus in a dialog the browser opened before it ran: it keeps focus.
   let keptFocus: HTMLElement | null = null
+  // A mixin's signal is read during setup or render only.
+  let signal = handle.signal
 
-  // Decides once, on the dialog the server rendered, or on the anchor of one the browser renders first.
-  function place() {
-    if (handle.signal.aborted || target !== undefined) return
-    element?.removeAttribute(serverMark)
-    // One the browser opened natively before the script ran stays open, unless its owner closes it.
-    if (element?.open && !dialog.open) dialog.setOpen(true, { reason: 'none' })
-    let active = element?.ownerDocument.activeElement
-    keptFocus = element?.open && active instanceof HTMLElement && element.contains(active) ? active : null
-    // Moving mounts it anew, so a dialog in use keeps its place.
-    target = isUntouched(element) ? portalTarget(element ?? anchor) : null
+  // Takes over the dialog the server rendered, or the one the browser rendered first.
+  function start() {
+    if (running || signal.aborted || !element) return
+    if (state.portal === undefined) return state.whenPlaced(start)
+    element.removeAttribute(serverMark)
+    let active = element.ownerDocument.activeElement
+    keptFocus = element.open && active instanceof HTMLElement && element.contains(active) ? active : null
+    if (!element.open || state.open) return run()
+    // One the browser opened natively stays open, unless its owner closes it: propose it
+    // once the commit bound the owner's listeners on this dialog.
+    queueMicrotask(() => {
+      if (running || signal.aborted || !element?.isConnected) return
+      if (element.open && !state.open) state.setOpen(true, { reason: 'none' })
+      run()
+    })
+  }
+
+  function run() {
+    running = true
     void handle.update()
   }
 
-  // The trigger that opened the dialog, else the first one that names it, such as for a dialog that starts open.
+  // On the host itself, not a task a move could outlive.
+  for (let type of ['insert', 'reclaimed'] as const) {
+    handle.addEventListener(type, (event) => {
+      element = event.node
+      start()
+    })
+  }
+
+  // The trigger that opened it, else the first one that names it.
   function defaultFinalFocus() {
     return (
-      dialog.trigger ??
-      element?.ownerDocument.querySelector<HTMLElement>(`[aria-controls="${CSS.escape(dialog.ids.popup)}"]`) ??
+      state.trigger ??
+      element?.ownerDocument.querySelector<HTMLElement>(`[aria-controls="${CSS.escape(state.ids.popup)}"]`) ??
       null
     )
   }
@@ -467,95 +448,131 @@ export function DialogPopup(handle: Handle<DialogPopupProps>) {
 
   function defaultInitialFocus() {
     if (!element) return null
-    if (dialog.openedByTouch) return element
+    if (state.openedByTouch) return element
     let autofocus = element.querySelector<HTMLElement>('[autofocus]')
     return autofocus ?? getTabbableElements(element)[0] ?? null
   }
 
+  return (...args) => {
+    let [options, props] = optionsAndProps<DialogSurfaceOptions, (typeof args)[1]>(args)
+    state = inside(handle, 'dialog.surface()')
+    let { initialFocus, finalFocus } = options
+    let { modal, ids } = state
+    let server = typeof document === 'undefined'
+    let open = running && state.open
+
+    let wiring: Record<string, string | true> = {}
+    if (props['aria-label'] === undefined && props['aria-labelledby'] === undefined) {
+      wiring['aria-labelledby'] = ids.title
+    }
+    if (props['aria-describedby'] === undefined) wiring['aria-describedby'] = ids.description
+    if (state.open) wiring['data-open'] = ''
+    else wiring['data-closed'] = ''
+    if (state.nested) wiring['data-nested'] = ''
+    // In the browser, showModal() owns the open attribute: Remix removes an attribute
+    // whose prop is undefined on every render, which would close the dialog.
+    if (server && state.open) wiring.open = true
+    if (server) wiring[serverMark] = ''
+
+    return (
+      <handle.element
+        id={ids.popup}
+        {...wiring}
+        mix={[
+          attrs({ 'data-slot': 'dialog-surface', ...state.portal?.inherited }),
+          nativeDialog({
+            open: running ? open : null,
+            modal,
+            onNativeClose: (event) => {
+              state.setOpen(false, { reason: 'none', event })
+              // A controlled owner may keep it open: render again, so the native dialog follows.
+              void handle.update()
+            },
+            onSettled: (settledOpen) => {
+              if (!settledOpen) keptFocus = null
+              element?.dispatchEvent(new DialogChangeCompleteEvent(settledOpen))
+            },
+          }),
+          ref((node, signal) => {
+            element = node
+            state.attachSurface(node, signal)
+          }),
+          on('focusout', (event) => {
+            let target = event.relatedTarget
+            let host = event.currentTarget
+            if (state.modal || !state.open || !state.pointerDismissal || !(target instanceof Element)) return
+            if (isSwitchingModality(host)) return
+            if (host.contains(target) || state.trigger?.contains(target) || isInChildLayer(host, target)) return
+            state.setOpen(false, { reason: 'focus-out', event })
+          }),
+          dismissableLayer({
+            open,
+            modal,
+            trigger: () => state.trigger,
+            dismissOnOutsidePress: state.pointerDismissal,
+            onDismiss: ({ reason, event }) => state.setOpen(false, { reason, event }),
+          }),
+          focusScope({
+            open,
+            trapFocus: modal,
+            initialFocus: keptFocus ? takeKeptFocus : (initialFocus ?? defaultInitialFocus),
+            returnFocus: finalFocus ?? defaultFinalFocus,
+          }),
+          modalBehavior({ open: open && modal }),
+        ]}
+      />
+    )
+  }
+})
+
+export interface DialogPortalProps {
+  children?: RemixNode
+}
+
+/**
+ * Renders a dialog that isn't modal at the end of the page, or of the dialog,
+ * popover or form around it, once it runs, so no box around it clips it.
+ */
+function DialogPortal(handle: Handle<DialogPortalProps>) {
+  // A portal, `null` to stay in place, or undefined until it decides.
+  let target: PortalTarget | null | undefined
+  // Where a dialog the browser renders first is declared.
+  let anchor: HTMLElement | null = null
+  // Whether the browser renders it first, rather than the server.
+  let renderedFirst: boolean | undefined
+  // Its dialog waits for the decision, so it starts where it stays.
+  if (typeof document !== 'undefined') inside(handle, 'dialog.Portal').portal = undefined
+
+  // Decides once, on the server's dialog or the anchor.
+  function place() {
+    if (handle.signal.aborted || target !== undefined) return
+    let state = inside(handle, 'dialog.Portal')
+    // Moving mounts it anew, so a dialog in use keeps its place.
+    target = isUntouched(state.surface) ? portalTarget(state.surface ?? anchor) : null
+    state.placed(target)
+    void handle.update()
+  }
+
   return () => {
-    dialog = getDialogContext(handle, 'DialogPopup')
-    let { initialFocus, finalFocus, mix, children, ...props } = handle.props
-    let { modal, ids } = dialog
-    let named = props['aria-label'] !== undefined || props['aria-labelledby'] !== undefined
-    let running = target !== undefined
-    if (!running && typeof document !== 'undefined') {
+    let state = inside(handle, 'dialog.Portal')
+    let { children } = handle.props
+    if (typeof document === 'undefined') return children
+    if (target === undefined) {
       handle.queueTask(place)
-      // Hydration finds the dialog where the server put it, so it stays there until it decides. Without one waiting
-      // to hydrate, the browser renders it first: only its anchor, so it mounts once, where it goes.
+      // A dialog the browser renders first renders only its anchor, so it mounts once, where it goes.
       renderedFirst ??= RemixPortal !== undefined && !awaitsHydration(document)
       if (renderedFirst) return <span hidden data-slot="portal-anchor" mix={ref((node) => (anchor = node))} />
     }
-    // Until it decides where it goes, its behavior waits, and the native dialog stays as the browser has it.
-    let open = running && dialog.open
 
     return (
-      <PopupPortal target={target ?? null} surface={() => element} tabOrder={open && !modal}>
-        <dialog
-          data-slot="dialog-popup"
-          id={ids.popup}
-          role={dialog.role === 'alertdialog' ? 'alertdialog' : undefined}
-          aria-labelledby={named ? undefined : ids.title}
-          aria-describedby={ids.description}
-          data-open={dialog.open ? '' : undefined}
-          data-closed={dialog.open ? undefined : ''}
-          data-nested={dialog.nested ? '' : undefined}
-          {...serverOpen(dialog.open)}
-          {...(typeof document === 'undefined' ? { [serverMark]: '' } : undefined)}
-          {...target?.inherited}
-          {...props}
-          mix={[
-            nativeDialog({
-              open: running ? open : null,
-              modal,
-              onNativeClose: (event) => {
-                dialog.setOpen(false, { reason: 'none', event })
-                // A controlled owner may keep it open: render again, so the native dialog follows.
-                void handle.update()
-              },
-              onSettled: (settledOpen) => {
-                if (!settledOpen) keptFocus = null
-                dialog.complete(settledOpen)
-              },
-            }),
-            ref((node) => (element = node)),
-            mix,
-            on('focusout', (event) => {
-              let target = event.relatedTarget
-              let host = event.currentTarget
-              if (dialog.modal || !dialog.open || !dialog.pointerDismissal || !(target instanceof Element)) return
-              if (switching.has(host)) return
-              if (host.contains(target) || dialog.trigger?.contains(target) || isInChildLayer(host, target)) return
-              dialog.setOpen(false, { reason: 'focus-out', event })
-            }),
-            dismissableLayer({
-              open,
-              modal,
-              trigger: () => dialog.trigger,
-              dismissOnOutsidePress: dialog.pointerDismissal,
-              onDismiss: ({ reason, event }) => dialog.setOpen(false, { reason, event }),
-            }),
-            focusScope({
-              open,
-              trapFocus: modal,
-              initialFocus: keptFocus ? takeKeptFocus : (initialFocus ?? defaultInitialFocus),
-              returnFocus: finalFocus ?? defaultFinalFocus,
-            }),
-            modalBehavior({ open: open && modal }),
-          ]}
-        >
-          {children}
-        </dialog>
+      <PopupPortal target={target ?? null} surface={() => state.surface} tabOrder={state.open && !state.modal}>
+        {children}
       </PopupPortal>
     )
   }
 }
 
-/**
- * The overlay, which shadcn renders as DialogOverlay: a modal dialog's native
- * ::backdrop, which covers the page right below the dialog in the top layer.
- * A dialog inside another one draws none, so the page dims once. Merge it
- * into a surface's own style, as DialogContent does.
- */
+/** The overlay: a modal dialog's ::backdrop. A nested dialog draws none. */
 export const dialogOverlayStyles: Styles = {
   '&::backdrop': mergeStyles(transition('opacity', 'display', 'overlay'), {
     transitionBehavior: 'allow-discrete',
@@ -568,13 +585,7 @@ export const dialogOverlayStyles: Styles = {
   '@starting-style': { '&[open]::backdrop': { opacity: 0 } },
 }
 
-/**
- * What every dialog surface shares: the overlay, hidden until open, a fade in
- * and out that reduced motion turns off, no presses while it fades out, and
- * no ring on the surface itself, which takes focus only when nothing inside
- * can. A dialog that isn't modal sits in the page, so it stacks above it.
- * Each surface adds its own movement and lists it in its transition.
- */
+/** What every dialog surface shares: the overlay and a fade in and out. */
 export const dialogSurfaceStyles: Styles = mergeStyles(dialogOverlayStyles, {
   transitionBehavior: 'allow-discrete',
   zIndex: 50,
@@ -585,12 +596,7 @@ export const dialogSurfaceStyles: Styles = mergeStyles(dialogOverlayStyles, {
   '@starting-style': { '&[open]': { opacity: 0 } },
 })
 
-/**
- * A dialog surface in the middle of the screen, as Dialog and Alert Dialog
- * draw it. shadcn's ring-1 ring-foreground/10 is a border here, so forced
- * colors keeps the edge. Content taller than the screen scrolls inside, so
- * text at 200% still reaches every part.
- */
+/** A centered surface that scrolls when taller, as Dialog and Alert Dialog draw it. */
 export const centeredDialogStyles: Styles = mergeStyles(
   dialogSurfaceStyles,
   transition('opacity', 'scale', 'display', 'overlay'),
@@ -623,67 +629,35 @@ const contentRule = css(
   }),
 )
 
-const cornerCloseRule = css({ position: 'absolute', insetBlockStart: space(2), insetInlineEnd: space(2) })
-const hiddenTextRule = css(visuallyHidden)
+const contentRole = createMixin<HTMLDialogElement, [options?: DialogSurfaceOptions]>((handle) => (...args) => {
+  let [options] = optionsAndProps<DialogSurfaceOptions, (typeof args)[1]>(args)
+  return <handle.element mix={[attrs({ 'data-slot': 'dialog-content' }), surface(options)]} />
+})
 
-/** The close button in the corner of DialogContent. Its name is "Close". */
-function CornerClose(handle: Handle<{ slot: string }>) {
-  return () => (
-    <DialogClose data-slot={handle.props.slot} mix={[button({ variant: 'ghost', size: 'icon-sm' }), cornerCloseRule]}>
-      <XIcon />
-      <span mix={hiddenTextRule}>Close</span>
-    </DialogClose>
-  )
+/** dialog.surface() with Dialog's look, in the middle of the screen. */
+function content(options?: DialogSurfaceOptions): MixInput<HTMLDialogElement> {
+  return [contentRule, contentRole(options)]
 }
 
-export interface DialogContentProps extends DialogPopupProps {
-  /** Shows a close button in the corner, named "Close" (defaults to `true`). */
-  showCloseButton?: boolean
-}
-
-/**
- * The dialog itself: a native <dialog> in the middle of the screen, over a
- * dimmed page. Put DialogHeader with DialogTitle and DialogDescription in
- * it, so the dialog has a name and a description.
- */
-export function DialogContent(handle: Handle<DialogContentProps>) {
-  return () => {
-    let { showCloseButton = true, mix, children, ...props } = handle.props
-
-    return (
-      <DialogPopup
-        data-slot="dialog-content"
-        data-close-button={showCloseButton ? '' : undefined}
-        {...props}
-        mix={[contentRule, mix]}
-      >
-        {children}
-        {showCloseButton ? <CornerClose slot="dialog-close" /> : null}
-      </DialogPopup>
-    )
-  }
-}
-
-// The corner close button sits over the header's end, so a long title wraps before it.
+// A long title wraps before a corner close button.
 const headerRule = css({
   display: 'flex',
   flexDirection: 'column',
   gap: space(2),
-  ':where([data-close-button]) > &': { paddingInlineEnd: space(6) },
+  ':where(:has(> [data-corner])) > &': { paddingInlineEnd: space(6) },
 })
 
+// Each styled role returns its rule first, so a css() you mix in after it wins.
+const slot = (name: string) =>
+  createMixin<HTMLElement>((handle) => () => <handle.element mix={attrs({ 'data-slot': name })} />)
+const headerRole = slot('dialog-header')
+
 /** Groups the title and description at the top of the dialog. */
-export function DialogHeader(handle: Handle<Props<'div'>>) {
-  return () => {
-    let { mix, ...props } = handle.props
-    return <div data-slot="dialog-header" {...props} mix={[headerRule, mix]} />
-  }
+function header(): MixInput<HTMLElement> {
+  return [headerRule, headerRole()]
 }
 
-/**
- * The footer of a centered dialog: a muted band along its bottom edge, which
- * reaches past the dialog's padding to its border, as in shadcn's default style.
- */
+/** A centered dialog's footer: a muted band along its bottom edge. */
 export const dialogFooterBandStyles: Styles = {
   marginInline: space(-4),
   marginBlockEnd: space(-4),
@@ -694,7 +668,6 @@ export const dialogFooterBandStyles: Styles = {
   backgroundColor: 'color-mix(in oklab, var(--muted) 50%, transparent)',
 }
 
-// A column on a narrow screen, with the first action at the bottom, and a row at the end from 40rem.
 const footerRule = css(
   mergeStyles(dialogFooterBandStyles, {
     display: 'flex',
@@ -704,34 +677,25 @@ const footerRule = css(
   }),
 )
 
-export interface DialogFooterProps extends Props<'div'> {
-  /** Adds an outline Close button after the footer's own actions (defaults to `false`). */
-  showCloseButton?: boolean
-}
+const footerRole = slot('dialog-footer')
 
-/** Holds the dialog's actions at the bottom. */
-export function DialogFooter(handle: Handle<DialogFooterProps>) {
-  return () => {
-    let { showCloseButton = false, mix, children, ...props } = handle.props
-
-    return (
-      <div data-slot="dialog-footer" {...props} mix={[footerRule, mix]}>
-        {children}
-        {showCloseButton ? <DialogClose mix={button({ variant: 'outline' })}>Close</DialogClose> : null}
-      </div>
-    )
-  }
+/** Holds the dialog's actions at the bottom, in a muted band. */
+function footer(): MixInput<HTMLElement> {
+  return [footerRule, footerRole()]
 }
 
 const titleRule = css({ margin: 0, fontSize: 'var(--text-base)', lineHeight: 1, fontWeight: 500 })
 
-/** The dialog's name: an <h2> the dialog points to with aria-labelledby. */
-export function DialogTitle(handle: Handle<Omit<Props<'h2'>, 'id'>>) {
-  return () => {
-    let dialog = getDialogContext(handle, 'DialogTitle')
-    let { mix, ...props } = handle.props
-    return <h2 data-slot="dialog-title" {...props} id={dialog.ids.title} mix={[titleRule, mix]} />
-  }
+const titleRole = createMixin<HTMLElement>((handle) => () => (
+  <handle.element
+    id={getDialogState(handle, 'dialog.title()').ids.title}
+    mix={attrs({ 'data-slot': 'dialog-title' })}
+  />
+))
+
+/** Makes your heading the dialog's name. */
+function title(): MixInput<HTMLElement> {
+  return [titleRule, titleRole()]
 }
 
 /** The links in a description underline, and turn to the text color on hover. */
@@ -752,11 +716,28 @@ const descriptionRule = css(
   ),
 )
 
-/** The dialog's description: a paragraph the dialog points to with aria-describedby. */
-export function DialogDescription(handle: Handle<Omit<Props<'p'>, 'id'>>) {
-  return () => {
-    let dialog = getDialogContext(handle, 'DialogDescription')
-    let { mix, ...props } = handle.props
-    return <p data-slot="dialog-description" {...props} id={dialog.ids.description} mix={[descriptionRule, mix]} />
-  }
+const descriptionRole = createMixin<HTMLElement>((handle) => () => (
+  <handle.element
+    id={getDialogState(handle, 'dialog.description()').ids.description}
+    mix={attrs({ 'data-slot': 'dialog-description' })}
+  />
+))
+
+/** Makes your paragraph the dialog's description. */
+function description(): MixInput<HTMLElement> {
+  return [descriptionRule, descriptionRole()]
+}
+
+/** Dialog's Context, Portal and role mixins. */
+export const dialog = {
+  Context: DialogContext,
+  Portal: DialogPortal,
+  trigger,
+  close,
+  surface,
+  content,
+  header,
+  footer,
+  title,
+  description,
 }

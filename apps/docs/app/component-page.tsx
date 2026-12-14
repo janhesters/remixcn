@@ -224,7 +224,7 @@ function joinCode(names: string[]): RemixNode[] {
   ])
 }
 
-/** The part a props type belongs to, such as `DialogPopup` for `DialogPopupProps`. */
+/** The part a props type belongs to, such as `CollapsibleTrigger` for `CollapsibleTriggerProps`. */
 function partOfProps(type: string): string {
   return type.replace(/<.*$/s, '').replace(/Props$/, '')
 }
@@ -233,8 +233,30 @@ function BaseSentence(handle: Handle<{ bases: BaseDoc[] }>) {
   return () => {
     let { bases } = handle.props
     if (bases.length === 0) return null
+    let forwards = bases.some((base) => base.element !== undefined)
+    // Nearly every part says this, so its Markdown twin keeps it short.
+    let twin = bases.flatMap((base, index) => [
+      index === 0 ? 'Props of ' : ', and of ',
+      <span key={index}>
+        <Code>{base.element !== undefined ? `<${base.element}>` : partOfProps(base.type!)}</Code>
+        {base.omit.length > 0 ? <> except {joinCode(base.omit)}</> : null}
+      </span>,
+    ])
     return (
-      <P>
+      <P
+        twin={
+          <>
+            {twin}
+            {forwards ? (
+              <>
+                , forwarded with <Code>mix</Code>.
+              </>
+            ) : (
+              ', passed on.'
+            )}
+          </>
+        }
+      >
         {bases.flatMap((base, index) => {
           let subject =
             base.element !== undefined ? (
@@ -255,7 +277,7 @@ function BaseSentence(handle: Handle<{ bases: BaseDoc[] }>) {
             </span>,
           ]
         })}
-        {bases.some((base) => base.element !== undefined) ? (
+        {forwards ? (
           <>
             {', and forwards them, with '}
             <Code>mix</Code>
@@ -678,7 +700,7 @@ export function ApiReference(
                 <P>
                   Its type is <Code>{event.type}</Code>, as <Code>{event.typeConstant}</Code> holds it. Listen with{' '}
                   <Code>{`${event.listener.name}((event) => …)`}</Code> in the <Code>mix</Code> of the element or an
-                  ancestor: it bubbles, and <Code>event.preventDefault()</Code> keeps the current state.
+                  ancestor: it bubbles.
                 </P>
               ) : (
                 <P>

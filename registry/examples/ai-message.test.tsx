@@ -128,7 +128,7 @@ describe('AI Message', () => {
     let custom = text(withoutScripts(await renderToString(<AiMessageCustomContent />)))
 
     assert.ok(demo.includes('How do I add a settings dialog?'), demo)
-    assert.ok(demo.includes('Wrap the button in a <DialogTrigger>'), demo)
+    assert.ok(demo.includes('Mix dialog.trigger() into the gear button'), demo)
     assert.ok(custom.includes('Release 2.4 adds three things:'), custom)
   })
 })
