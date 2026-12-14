@@ -7,12 +7,12 @@
 // Toggle examples, after shadcn's toggle-example.tsx. A toggle needs the
 // browser to change state, so each example is a client entry. The server
 // still renders every toggle with its pressed state.
-import { clientEntry, css, on } from 'remix/component'
+import { clientEntry, css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
-import { Toggle, toggleChangeType } from '#remixcn/ui/toggle.tsx'
+import { onToggleChange, toggle } from '#remixcn/ui/toggle.tsx'
 
 // Layout for the examples, the way an app would lay out its own forms. The
 // controls bring their own look; these rules only place labels and text.
@@ -77,24 +77,24 @@ const filledWhenPressed = css({ '&[aria-pressed="true"] svg': { fill: 'var(--for
 /** A small outline toggle with an icon and a label, whose icon fills in while it's pressed. */
 export const ToggleDemo = clientEntry(import.meta.url, function ToggleDemo() {
   return () => (
-    <Toggle aria-label="Toggle bookmark" size="sm" variant="outline" mix={filledWhenPressed}>
+    <button aria-label="Toggle bookmark" mix={[toggle({ size: 'sm', variant: 'outline' }), filledWhenPressed]}>
       <BookmarkIcon />
       Bookmark
-    </Toggle>
+    </button>
   )
 })
 
 export const ToggleOutline = clientEntry(import.meta.url, function ToggleOutline() {
   return () => (
     <div mix={styles.wrap}>
-      <Toggle variant="outline" aria-label="Toggle italic">
+      <button aria-label="Toggle italic" mix={toggle({ variant: 'outline' })}>
         <ItalicIcon />
         Italic
-      </Toggle>
-      <Toggle variant="outline" aria-label="Toggle bold">
+      </button>
+      <button aria-label="Toggle bold" mix={toggle({ variant: 'outline' })}>
         <BoldIcon />
         Bold
-      </Toggle>
+      </button>
     </div>
   )
 })
@@ -102,25 +102,25 @@ export const ToggleOutline = clientEntry(import.meta.url, function ToggleOutline
 /** A toggle with an icon before its label. */
 export const ToggleWithText = clientEntry(import.meta.url, function ToggleWithText() {
   return () => (
-    <Toggle aria-label="Toggle italic">
+    <button aria-label="Toggle italic" mix={toggle()}>
       <ItalicIcon />
       Italic
-    </Toggle>
+    </button>
   )
 })
 
 export const ToggleSizes = clientEntry(import.meta.url, function ToggleSizes() {
   return () => (
     <div mix={styles.wrap}>
-      <Toggle variant="outline" aria-label="Toggle small" size="sm">
+      <button aria-label="Toggle small" mix={toggle({ variant: 'outline', size: 'sm' })}>
         Small
-      </Toggle>
-      <Toggle variant="outline" aria-label="Toggle default">
+      </button>
+      <button aria-label="Toggle default" mix={toggle({ variant: 'outline' })}>
         Default
-      </Toggle>
-      <Toggle variant="outline" aria-label="Toggle large" size="lg">
+      </button>
+      <button aria-label="Toggle large" mix={toggle({ variant: 'outline', size: 'lg' })}>
         Large
-      </Toggle>
+      </button>
     </div>
   )
 })
@@ -128,12 +128,12 @@ export const ToggleSizes = clientEntry(import.meta.url, function ToggleSizes() {
 export const ToggleDisabled = clientEntry(import.meta.url, function ToggleDisabled() {
   return () => (
     <div mix={styles.wrap}>
-      <Toggle aria-label="Toggle disabled" disabled>
+      <button aria-label="Toggle disabled" disabled mix={toggle()}>
         Disabled
-      </Toggle>
-      <Toggle variant="outline" aria-label="Toggle disabled outline" disabled>
+      </button>
+      <button aria-label="Toggle disabled outline" disabled mix={toggle({ variant: 'outline' })}>
         Disabled
-      </Toggle>
+      </button>
     </div>
   )
 })
@@ -141,25 +141,25 @@ export const ToggleDisabled = clientEntry(import.meta.url, function ToggleDisabl
 /** The demo in right-to-left text. Its Arabic label names it, so the name matches what shows. */
 export const ToggleRtl = clientEntry(import.meta.url, function ToggleRtl() {
   return () => (
-    <Toggle size="sm" variant="outline" dir="rtl" lang="ar" mix={filledWhenPressed}>
+    <button dir="rtl" lang="ar" mix={[toggle({ size: 'sm', variant: 'outline' }), filledWhenPressed]}>
       <BookmarkIcon />
       إشارة مرجعية
-    </Toggle>
+    </button>
   )
 })
 
 export const ToggleBasic = clientEntry(import.meta.url, function ToggleBasic() {
   return () => (
     <div mix={styles.wrap}>
-      <Toggle aria-label="Bold" defaultPressed>
+      <button aria-label="Bold" mix={toggle({ defaultPressed: true })}>
         <BoldIcon />
-      </Toggle>
-      <Toggle aria-label="Italic">
+      </button>
+      <button aria-label="Italic" mix={toggle()}>
         <ItalicIcon />
-      </Toggle>
-      <Toggle aria-label="Underline">
+      </button>
+      <button aria-label="Underline" mix={toggle()}>
         <UnderlineIcon />
-      </Toggle>
+      </button>
     </div>
   )
 })
@@ -167,14 +167,14 @@ export const ToggleBasic = clientEntry(import.meta.url, function ToggleBasic() {
 export const ToggleWithIcon = clientEntry(import.meta.url, function ToggleWithIcon() {
   return () => (
     <div mix={styles.wrap}>
-      <Toggle defaultPressed>
+      <button mix={toggle({ defaultPressed: true })}>
         <BookmarkIcon />
         Bookmark
-      </Toggle>
-      <Toggle variant="outline">
+      </button>
+      <button mix={toggle({ variant: 'outline' })}>
         <BookmarkIcon />
         Bookmark
-      </Toggle>
+      </button>
     </div>
   )
 })
@@ -198,7 +198,7 @@ export const ToggleFormatting = clientEntry(import.meta.url, function ToggleForm
       <div
         mix={[
           styles.wrap,
-          on(toggleChangeType, (event) => {
+          onToggleChange((event) => {
             let format = (event.target as HTMLButtonElement).value as Format
             if (event.pressed) formats.add(format)
             else formats.delete(format)
@@ -209,15 +209,14 @@ export const ToggleFormatting = clientEntry(import.meta.url, function ToggleForm
         {(Object.keys(icons) as Format[]).map((format) => {
           let FormatIcon = icons[format]
           return (
-            <Toggle
+            <button
               key={format}
               value={format}
-              variant="outline"
               aria-label={labels[format]}
-              pressed={formats.has(format)}
+              mix={toggle({ variant: 'outline', pressed: formats.has(format) })}
             >
               <FormatIcon />
-            </Toggle>
+            </button>
           )
         })}
       </div>

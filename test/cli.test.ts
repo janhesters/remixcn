@@ -1452,7 +1452,7 @@ describe('the packed remixcn executable', () => {
             '',
             "import { nativeSelect } from '../ui/public/components/ui/native-select.tsx'",
             "import { Switch } from '../ui/public/components/ui/switch.tsx'",
-            "import { ToggleGroup, ToggleGroupItem } from '../ui/public/components/ui/toggle-group.tsx'",
+            "import { toggleGroup } from '../ui/public/components/ui/toggle-group.tsx'",
             '',
             'process.stdout.write(',
             '  await renderToString(',
@@ -1462,10 +1462,12 @@ describe('the packed remixcn executable', () => {
             '        <option value="solo">Solo</option>',
             '        <option value="team" mix={nativeSelect.option({ selected: true })}>Team</option>',
             '      </select>',
-            '      <ToggleGroup aria-label="Alignment" defaultValue={[\'start\']}>',
-            '        <ToggleGroupItem value="start">Start</ToggleGroupItem>',
-            '        <ToggleGroupItem value="end">End</ToggleGroupItem>',
-            '      </ToggleGroup>',
+            "      <toggleGroup.Context defaultValue={['start']}>",
+            '        <div aria-label="Alignment" mix={toggleGroup.root()}>',
+            "          <button mix={toggleGroup.item({ value: 'start' })}>Start</button>",
+            "          <button mix={toggleGroup.item({ value: 'end' })}>End</button>",
+            '        </div>',
+            '      </toggleGroup.Context>',
             '    </form>,',
             '  ),',
             ')',
@@ -1482,7 +1484,8 @@ describe('the packed remixcn executable', () => {
         assert.match(rendered.stdout, /<select [^>]*name="plan"/)
         assert.match(rendered.stdout, /<option [^>]*value="team" selected/)
         // Before its script runs, each toggle is a button of its own that shows whether it's pressed.
-        assert.match(rendered.stdout, /<button [^>]*value="start"[^>]*aria-pressed="true"/)
+        let start = /<button [^>]*value="start"[^>]*>/.exec(rendered.stdout)?.[0] ?? ''
+        assert.match(start, /aria-pressed="true"/)
 
         // A changed file stays until --overwrite.
         let switchFile = join(app, 'app/ui/public/components/ui/switch.tsx')

@@ -52,7 +52,7 @@ import { select } from '../../../../registry/ui/select.tsx'
 import { separator } from '../../../../registry/ui/separator.tsx'
 import { skeleton } from '../../../../registry/ui/skeleton.tsx'
 import { onSliderChange, SliderRoot } from '../../../../registry/ui/slider.tsx'
-import { ToggleGroup, ToggleGroupItem, toggleGroupChangeType } from '../../../../registry/ui/toggle-group.tsx'
+import { onToggleGroupChange, toggleGroup } from '../../../../registry/ui/toggle-group.tsx'
 import { barRadius, canvasStyles as s, DismissButton, space, SummaryRow, text } from './canvas-01-kit.tsx'
 import type { CanvasCardProps } from './canvas-01-kit.tsx'
 import { presetIcon } from './preset-icon.tsx'
@@ -756,34 +756,28 @@ export function RollerShades(handle: Handle) {
         </div>
       </div>
       <div mix={card.footer()}>
-        <ToggleGroup
-          aria-label="Shade presets"
-          value={[shadePreset(position)]}
-          variant="outline"
-          spacing={1}
-          mix={[
-            styles.fullGroup,
-            on(toggleGroupChangeType, (event) => {
-              let next = event.value[0] as ShadePreset | undefined
-              if (!next) {
-                event.preventDefault()
-                return
-              }
-              position = presetPositions[next]
-              void handle.update()
-            }),
-          ]}
-        >
-          <ToggleGroupItem value="open" mix={styles.grow}>
-            Open
-          </ToggleGroupItem>
-          <ToggleGroupItem value="half" mix={styles.grow}>
-            Half
-          </ToggleGroupItem>
-          <ToggleGroupItem value="closed" mix={styles.grow}>
-            Closed
-          </ToggleGroupItem>
-        </ToggleGroup>
+        <toggleGroup.Context value={[shadePreset(position)]} variant="outline" spacing={1}>
+          <div
+            aria-label="Shade presets"
+            mix={[
+              toggleGroup.root(),
+              styles.fullGroup,
+              onToggleGroupChange((event) => {
+                let next = event.value[0] as ShadePreset | undefined
+                if (!next) {
+                  event.preventDefault()
+                  return
+                }
+                position = presetPositions[next]
+                void handle.update()
+              }),
+            ]}
+          >
+            <button mix={[toggleGroup.item({ value: 'open' }), styles.grow]}>Open</button>
+            <button mix={[toggleGroup.item({ value: 'half' }), styles.grow]}>Half</button>
+            <button mix={[toggleGroup.item({ value: 'closed' }), styles.grow]}>Closed</button>
+          </div>
+        </toggleGroup.Context>
       </div>
     </div>
   )

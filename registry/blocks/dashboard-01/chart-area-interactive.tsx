@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { css, on } from 'remix/component'
+import { css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { addDays, compareDates, formatCivilDate } from '#remixcn/lib/civil-date.ts'
@@ -12,7 +12,7 @@ import { card } from '#remixcn/ui/card.tsx'
 import { Area, AreaChart, CartesianGrid, chart, ChartTooltipContent, XAxis } from '#remixcn/ui/chart.tsx'
 import type { ChartConfig } from '#remixcn/ui/chart.tsx'
 import { onSelectChange, select } from '#remixcn/ui/select.tsx'
-import { ToggleGroup, ToggleGroupItem, toggleGroupChangeType } from '#remixcn/ui/toggle-group.tsx'
+import { onToggleGroupChange, toggleGroup } from '#remixcn/ui/toggle-group.tsx'
 
 // Sample data: the visitors of each day. Load your own in your route instead.
 const chartData: Array<{ date: CivilDate; desktop: number; mobile: number }> = [
@@ -226,26 +226,26 @@ export function ChartAreaInteractive(handle: Handle) {
             <span mix={styles.narrowOnly}>{label}</span>
           </div>
           <div mix={card.action()}>
-            <ToggleGroup
-              aria-label="Time range"
-              value={[timeRange]}
-              variant="outline"
-              spacing={0}
-              mix={[
-                styles.toggles,
-                on(toggleGroupChangeType, (event) => {
-                  event.preventDefault()
-                  let [next] = event.value
-                  if (isRange(next)) choose(next)
-                }),
-              ]}
-            >
-              {ranges.map((range) => (
-                <ToggleGroupItem key={range.value} value={range.value} mix={styles.range}>
-                  {range.label}
-                </ToggleGroupItem>
-              ))}
-            </ToggleGroup>
+            <toggleGroup.Context value={[timeRange]} variant="outline" spacing={0}>
+              <div
+                aria-label="Time range"
+                mix={[
+                  toggleGroup.root(),
+                  styles.toggles,
+                  onToggleGroupChange((event) => {
+                    event.preventDefault()
+                    let [next] = event.value
+                    if (isRange(next)) choose(next)
+                  }),
+                ]}
+              >
+                {ranges.map((range) => (
+                  <button key={range.value} mix={[toggleGroup.item({ value: range.value }), styles.range]}>
+                    {range.label}
+                  </button>
+                ))}
+              </div>
+            </toggleGroup.Context>
             <select.Context value={timeRange} items={rangeLabels}>
               <button
                 aria-label="Time range"

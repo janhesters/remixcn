@@ -131,6 +131,27 @@ describe('controls', () => {
       .locator('[data-slot="toggle-group-item"]')
       .evaluateAll((items) => items.map((item) => (item as HTMLElement).tabIndex))
     assert.ok(tabIndexes.every((index) => index === 0))
+
+    // The mixins write each caller-written button's type and state on the server.
+    let hosts = await page
+      .locator('[data-slot="toggle"], [data-slot="toggle-group-item"]')
+      .evaluateAll((buttons) =>
+        buttons.map((button) => [
+          button.getAttribute('type'),
+          button.getAttribute('aria-pressed'),
+          button.getAttribute('data-state'),
+        ]),
+      )
+    assert.ok(hosts.length > 0)
+    for (let [type, pressed, state] of hosts) {
+      assert.equal(type, 'button')
+      assert.ok(pressed === 'true' || pressed === 'false')
+      assert.equal(state, pressed === 'true' ? 'on' : 'off')
+    }
+    let groups = await page
+      .locator('[data-slot="toggle-group"]')
+      .evaluateAll((roots) => roots.map((root) => root.getAttribute('role')))
+    assert.ok(groups.length > 0 && groups.every((role) => role === 'group'))
   })
 
   it('keeps those states once hydrated, without hydration errors, and adds the mixed state', async (t) => {

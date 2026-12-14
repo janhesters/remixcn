@@ -37,7 +37,7 @@ import { onSliderChange, SliderRoot } from '../../../../registry/ui/slider.tsx'
 import { Spinner } from '../../../../registry/ui/spinner.tsx'
 import { Switch } from '../../../../registry/ui/switch.tsx'
 import { textarea } from '../../../../registry/ui/textarea.tsx'
-import { ToggleGroup, ToggleGroupItem, toggleGroupChangeType } from '../../../../registry/ui/toggle-group.tsx'
+import { onToggleGroupChange, toggleGroup } from '../../../../registry/ui/toggle-group.tsx'
 import { barRadius, canvasStyles as s, DismissButton, space, SummaryRow, text } from './canvas-01-kit.tsx'
 import type { CanvasCardProps } from './canvas-01-kit.tsx'
 import { presetIcon } from './preset-icon.tsx'
@@ -715,32 +715,32 @@ export function KitchenIsland(handle: Handle) {
           <span id="c01-scenes" mix={styles.visuallyHidden}>
             Scenes
           </span>
-          <ToggleGroup
-            aria-labelledby="c01-scenes"
-            value={[scene]}
-            variant="outline"
-            spacing={1}
-            mix={[
-              styles.scenes,
-              on(toggleGroupChangeType, (event) => {
-                let next = event.value[0] as Scene | undefined
-                // A scene stays chosen: pressing it again keeps it, as upstream's card does.
-                if (!next) {
-                  event.preventDefault()
-                  return
-                }
-                scene = next
-                levels = { ...scenes[next] }
-                void handle.update()
-              }),
-            ]}
-          >
-            {(Object.keys(sceneLabels) as Scene[]).map((value) => (
-              <ToggleGroupItem key={value} value={value} disabled={!enabled}>
-                {sceneLabels[value]}
-              </ToggleGroupItem>
-            ))}
-          </ToggleGroup>
+          <toggleGroup.Context value={[scene]} variant="outline" spacing={1}>
+            <div
+              aria-labelledby="c01-scenes"
+              mix={[
+                toggleGroup.root(),
+                styles.scenes,
+                onToggleGroupChange((event) => {
+                  let next = event.value[0] as Scene | undefined
+                  // A scene stays chosen: pressing it again keeps it, as upstream's card does.
+                  if (!next) {
+                    event.preventDefault()
+                    return
+                  }
+                  scene = next
+                  levels = { ...scenes[next] }
+                  void handle.update()
+                }),
+              ]}
+            >
+              {(Object.keys(sceneLabels) as Scene[]).map((value) => (
+                <button key={value} disabled={!enabled} mix={toggleGroup.item({ value })}>
+                  {sceneLabels[value]}
+                </button>
+              ))}
+            </div>
+          </toggleGroup.Context>
         </div>
         <div role="list" mix={item.group()}>
           {lights.map((light) => {

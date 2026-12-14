@@ -1,0 +1,8 @@
+{
+  "name": "toggle-mixins",
+  "type": "registry:lib",
+  "title": "Toggle mixins",
+  "description": "The toggle() mixin that the Toggle entry exposes: it makes the native button you render a toggle with a literal aria-pressed, in two variants and three sizes, and announces each change with a cancelable ToggleChangeEvent.",
+  "registryDependencies": ["@remixcn/state", "@remixcn/styles", "@remixcn/theme"],
+  "files": [{ "path": "registry/lib/toggle-mixins.ts", "type": "registry:lib", "target": "@lib/toggle-mixins.ts" }]
+}
