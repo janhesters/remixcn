@@ -29,7 +29,7 @@ import { field } from '../../../../registry/ui/field.tsx'
 import { inputGroup } from '../../../../registry/ui/input-group.tsx'
 import { item } from '../../../../registry/ui/item.tsx'
 import { nativeSelect } from '../../../../registry/ui/native-select.tsx'
-import { Progress } from '../../../../registry/ui/progress.tsx'
+import { progress } from '../../../../registry/ui/progress.tsx'
 import { table } from '../../../../registry/ui/table.tsx'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../../../registry/ui/tabs.tsx'
 import { ToggleGroup, ToggleGroupItem } from '../../../../registry/ui/toggle-group.tsx'
@@ -172,7 +172,9 @@ export function SavingsTargets() {
                 <div mix={[item.content(), s.gap3]}>
                   <p mix={[item.description(), s.headingFont, s.overline]}>{target.name}</p>
                   <span mix={styles.figure}>{target.goal}</span>
-                  <Progress value={target.value} aria-label={`${target.name} savings progress`} />
+                  <div aria-label={`${target.name} savings progress`} mix={progress({ value: target.value })}>
+                    <div mix={progress.indicator()} />
+                  </div>
                 </div>
                 <div mix={item.footer()}>
                   <span mix={s.muted}>{target.value}% achieved</span>

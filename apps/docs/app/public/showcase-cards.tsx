@@ -24,7 +24,7 @@ import { field, FieldError } from '../../../../registry/ui/field.tsx'
 import { input } from '../../../../registry/ui/input.tsx'
 import { item } from '../../../../registry/ui/item.tsx'
 import { nativeSelect } from '../../../../registry/ui/native-select.tsx'
-import { Progress } from '../../../../registry/ui/progress.tsx'
+import { progress } from '../../../../registry/ui/progress.tsx'
 import { separator } from '../../../../registry/ui/separator.tsx'
 import { textarea } from '../../../../registry/ui/textarea.tsx'
 import { visuallyHidden } from '../../../../registry/lib/styles.ts'
@@ -365,7 +365,9 @@ export function SavingsTargets() {
               <div mix={[item.content(), styles.gap3]}>
                 <p mix={[item.description(), styles.overline]}>{target.name}</p>
                 <span mix={styles.figure}>{target.goal}</span>
-                <Progress value={target.value} aria-label={`${target.name} savings progress`} />
+                <div aria-label={`${target.name} savings progress`} mix={progress({ value: target.value })}>
+                  <div mix={progress.indicator()} />
+                </div>
               </div>
               <div mix={item.footer()}>
                 <span mix={styles.muted}>{target.value}% achieved</span>
@@ -749,13 +751,13 @@ export const PayoutThreshold = clientEntry(import.meta.url, function PayoutThres
                   {payoutAmount(currency, 2500)}
                 </span>
               </div>
-              <Progress
-                value={25}
+              <div
                 aria-labelledby="showcase-payout-label"
-                getAriaValueText={() =>
-                  `${payoutAmount(currency, 2500, false)} of ${payoutAmount(currency, 10000, false)}`
-                }
-              />
+                aria-valuetext={`${payoutAmount(currency, 2500, false)} of ${payoutAmount(currency, 10000, false)}`}
+                mix={progress({ value: 25 })}
+              >
+                <div mix={progress.indicator()} />
+              </div>
               <div mix={styles.spread}>
                 <p mix={field.description()}>{payoutAmount(currency, 50, false)} (MIN)</p>
                 <p mix={field.description()}>{payoutAmount(currency, 10000, false)} (MAX)</p>

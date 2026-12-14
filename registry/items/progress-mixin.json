@@ -1,0 +1,8 @@
+{
+  "name": "progress-mixin",
+  "type": "registry:lib",
+  "title": "Progress mixin",
+  "description": "The bar and fill behind progress(): role=\"progressbar\" with its range, value and text, the track, and a fill that slides while indeterminate.",
+  "registryDependencies": ["@remixcn/licenses", "@remixcn/styles"],
+  "files": [{ "path": "registry/lib/progress-mixin.ts", "type": "registry:lib", "target": "@lib/progress-mixin.ts" }]
+}

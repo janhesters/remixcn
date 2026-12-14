@@ -27,6 +27,7 @@ async function open(
 }
 
 type Page = Awaited<ReturnType<typeof open>>['page']
+type Locator = ReturnType<Page['locator']>
 
 function example(page: Page, id: string) {
   return page.locator(`[data-example="${id}"]`).first()
@@ -350,14 +351,46 @@ describe('Display and feedback examples', () => {
     let box = (await range.boundingBox())!
     await page.mouse.click(box.x + 2, box.y + box.height / 2)
     assert.equal(await bar.getAttribute('aria-valuenow'), '0')
-    assert.equal(
-      await bar.locator('[data-slot="progress-indicator"]').evaluate((e) => (e as HTMLElement).style.width),
-      '0%',
-    )
+    assert.equal(await bar.evaluate((e) => (e as HTMLElement).style.getPropertyValue('--progress-value')), '0%')
 
     let waiting = example(page, 'progress-indeterminate').getByRole('progressbar', { name: 'Preparing the export' })
     assert.equal(await waiting.getAttribute('aria-valuenow'), null)
     assert.equal(await waiting.getAttribute('aria-valuetext'), 'indeterminate progress')
+  })
+
+  it("render each progress bar's role, name, value and fill from the server's HTML, without JavaScript", async (t) => {
+    let { newPage } = await open(t, { hydrate: false })
+    // A page without JavaScript never answers the watchdog's checks.
+    let static_ = await newPage('static', { javaScriptEnabled: false }, { watchdog: false })
+    await static_.goto('/')
+
+    let read = (bar: Locator) =>
+      bar.evaluate((element) => {
+        let fill = element.querySelector('[data-slot="progress-indicator"]')!
+        return {
+          now: element.getAttribute('aria-valuenow'),
+          text: element.getAttribute('aria-valuetext'),
+          share: (element as HTMLElement).style.getPropertyValue('--progress-value'),
+          fill: (fill.getBoundingClientRect().width / element.getBoundingClientRect().width) * 100,
+        }
+      })
+
+    let labeled = example(static_, 'progress-label').getByRole('progressbar', { name: 'Upload progress' })
+    let steps = example(static_, 'progress-formatted').getByRole('progressbar', { name: 'Onboarding' })
+    let paid = example(static_, 'progress-formatted').getByRole('progressbar', { name: 'Paid of €2,000.00' })
+    let waiting = example(static_, 'progress-indeterminate').getByRole('progressbar', { name: 'Preparing the export' })
+    for (let [bar, now, text, share] of [
+      [labeled, '56', '56%', '56%'],
+      [steps, '3', 'Step 3 of 4', '75%'],
+      [paid, '1250', '€1,250.00', '62.5%'],
+    ] as const) {
+      let state = await read(bar)
+      assert.deepEqual([state.now, state.text, state.share], [now, text, share])
+      assert.ok(Math.abs(state.fill - Number.parseFloat(share)) < 1, `${text} fills ${state.fill}%`)
+    }
+    let idle = await read(waiting)
+    assert.deepEqual([idle.now, idle.text, idle.share], [null, 'indeterminate progress', ''])
+    assert.equal(await example(static_, 'progress-values').getByRole('progressbar').count(), 5)
   })
 
   it('mark a reloading region busy and say what loads, then show the content again', async (t) => {
@@ -449,8 +482,6 @@ describe('Display and feedback styles', () => {
       'alert-description',
       'avatar-fallback',
       'avatar-group-count',
-      'progress-label',
-      'progress-value',
       'item-title',
       'item-description',
       'empty-title',
@@ -459,10 +490,15 @@ describe('Display and feedback styles', () => {
       'breadcrumb-link',
       'breadcrumb-page',
     ]
+    // Progress's label and value are the example's own text beside the bar.
+    let texts = ['[data-example="progress-label"] span', '[data-example="progress-formatted"] span']
     let failures: string[] = []
 
     for (let theme of ['light', 'dark']) {
-      let selector = parts.map((part) => `[data-theme="${theme}"] [data-slot="${part}"]:not([aria-invalid])`).join(', ')
+      let selector = [
+        ...parts.map((part) => `[data-theme="${theme}"] [data-slot="${part}"]:not([aria-invalid])`),
+        ...texts.map((text) => `[data-theme="${theme}"] ${text}`),
+      ].join(', ')
       for (let { label, background, text } of await paintColors(page, selector)) {
         let ratio = contrastRatio(toRgba(text), toRgba(background))
         if (ratio < 4.5) failures.push(`${theme} ${label}: ${ratio.toFixed(2)}`)
@@ -517,7 +553,7 @@ describe('Display and feedback styles', () => {
     })
     assert.notEqual(fill, canvas)
     assert.equal(
-      await computed(page, '[data-example="progress-label"] [data-slot="progress-track"]', 'border-top-style'),
+      await computed(page, '[data-example="progress-label"] [data-slot="progress"]', 'border-top-style'),
       'solid',
     )
 
@@ -602,7 +638,7 @@ describe('Display and feedback styles', () => {
     assert.ok(badge.x < avatar.x + avatar.width / 2, 'the badge sits in the bottom left corner')
 
     let track = (await page
-      .locator(`${rtl('rtl-progress')} [data-slot="progress-track"]`)
+      .locator(`${rtl('rtl-progress')} [data-slot="progress"]`)
       .first()
       .boundingBox())!
     let fill = (await page

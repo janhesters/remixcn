@@ -8,7 +8,7 @@ import type { Handle, Props, RemixNode } from 'remix/component'
 import { button } from '#remixcn/ui/button.tsx'
 import { hoverCard } from '#remixcn/ui/hover-card.tsx'
 import type { HoverCardContentOptions } from '#remixcn/ui/hover-card.tsx'
-import { Progress } from '#remixcn/ui/progress.tsx'
+import { progress } from '#remixcn/ui/progress.tsx'
 
 // How much of the model's context window the conversation has used: a
 // Button that shows the share used, and a Hover Card with the tokens used,
@@ -281,7 +281,11 @@ export function ContextContentHeader(handle: Handle<Props<'div'>>) {
             {api.format(Math.max(0, api.usedTokens))} / {limit}
           </span>
         </div>
-        {api.percent === null ? null : <Progress value={Math.min(api.percent, 100)} aria-label={api.labels.progress} />}
+        {api.percent === null ? null : (
+          <div aria-label={api.labels.progress} mix={progress({ value: Math.min(api.percent, 100) })}>
+            <div mix={progress.indicator()} />
+          </div>
+        )}
         {children}
       </div>
     )

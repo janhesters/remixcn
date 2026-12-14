@@ -1,194 +1,159 @@
-import { on } from 'remix/component'
-import type { Handle, RemixNode } from 'remix/component'
-import { render } from 'remix/component/test'
+import { css } from 'remix/component'
+import type { RemixNode } from 'remix/component'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
-import type { TestContext } from 'remix/test'
 
-import { Progress, ProgressIndicator, ProgressLabel, ProgressTrack, ProgressValue } from './progress.tsx'
+import { mountMixins } from '../../test/mixin-mount.tsx'
+import { progress } from './progress.tsx'
 
-function mount(t: TestContext, node: RemixNode) {
-  let result = render(node)
-  t.after(result.cleanup)
-  return result
+// Browser tests run without theme.css, so the frame sets the tokens the bar reads.
+const tokens = {
+  '--muted': 'rgb(10, 20, 30)',
+  '--primary': 'rgb(200, 100, 0)',
+  '--spacing': '4px',
+  '--ease-in-out': 'ease-in-out',
 }
 
-// Steps through values with buttons, as an upload would.
-function Upload(handle: Handle<{ name: string }>) {
-  let value: number | null = 20
+const frame = (element: RemixNode) => <div style={{ width: '200px', ...tokens }}>{element}</div>
 
-  let set = (next: number | null) =>
-    on<HTMLButtonElement, 'click'>('click', () => {
-      value = next
-      void handle.update()
-    })
+const bar = (value: number | null, props: Record<string, unknown> = {}) => (
+  <div aria-label="Upload" {...props} mix={progress({ value })}>
+    <div mix={progress.indicator()} />
+  </div>
+)
 
-  return () => (
-    <div data-upload={handle.props.name}>
-      <button type="button" data-action="half" mix={set(50)}>
-        Half
-      </button>
-      <button type="button" data-action="done" mix={set(100)}>
-        Done
-      </button>
-      <button type="button" data-action="wait" mix={set(null)}>
-        Wait
-      </button>
-      <Progress value={value}>
-        <ProgressLabel>{handle.props.name}</ProgressLabel>
-        <ProgressValue />
-      </Progress>
-    </div>
-  )
-}
-
-function read(container: HTMLElement, name: string) {
-  let upload = container.querySelector(`[data-upload="${name}"]`)!
-  let root = upload.querySelector<HTMLElement>('[role="progressbar"]')!
-  let indicator = upload.querySelector<HTMLElement>('[data-slot="progress-indicator"]')!
-  let status = ['indeterminate', 'progressing', 'complete'].find((name) => root.hasAttribute(`data-${name}`))
+function read(element: HTMLElement) {
+  let fill = element.querySelector<HTMLElement>('[data-slot="progress-indicator"]')!
   return {
-    now: root.getAttribute('aria-valuenow'),
-    text: root.getAttribute('aria-valuetext'),
-    shown: upload.querySelector('[data-slot="progress-value"]')!.textContent,
-    width: indicator.style.width,
-    status,
-    indicatorStatus: ['indeterminate', 'progressing', 'complete'].find((name) =>
-      indicator.hasAttribute(`data-${name}`),
-    ),
+    now: element.getAttribute('aria-valuenow'),
+    text: element.getAttribute('aria-valuetext'),
+    share: element.style.getPropertyValue('--progress-value'),
+    status: ['indeterminate', 'progressing', 'complete'].find((name) => element.hasAttribute(`data-${name}`)),
+    animation: getComputedStyle(fill).animationName,
   }
 }
 
-function press(container: HTMLElement, name: string, action: string) {
-  container.querySelector<HTMLButtonElement>(`[data-upload="${name}"] [data-action="${action}"]`)!.click()
-}
+// The fill's width transitions with the motion tokens, so read its end state.
+const settled = (element: HTMLElement) =>
+  Promise.all(
+    element
+      .querySelector('[data-slot="progress-indicator"]')!
+      .getAnimations()
+      .map((a) => a.finished),
+  )
 
-describe('Progress in the browser', () => {
-  it('follows a changing value through progressing, complete and indeterminate, and back', async (t) => {
-    let { container, act } = mount(t, <Upload name="invoices.csv" />)
-    assert.deepEqual(read(container, 'invoices.csv'), {
-      now: '20',
-      text: '20%',
-      shown: '20%',
-      width: '20%',
+describe('progress() on a plain element', () => {
+  it("hydrates the server's bar with its role, value, track and fill", async (t) => {
+    let mounted = await mountMixins(t, bar(25), { within: frame, server: true })
+    let fill = mounted.element.querySelector<HTMLElement>('[data-slot="progress-indicator"]')!
+    let style = getComputedStyle(mounted.element)
+
+    assert.equal(mounted.container.querySelectorAll('[role="progressbar"]').length, 1, 'one bar after hydration')
+    assert.equal(mounted.element.getAttribute('aria-label'), 'Upload')
+    assert.deepEqual(read(mounted.element), {
+      now: '25',
+      text: '25%',
+      share: '25%',
       status: 'progressing',
-      indicatorStatus: 'progressing',
+      animation: 'none',
     })
+    assert.equal(style.backgroundColor, 'rgb(10, 20, 30)')
+    assert.equal(style.height, '4px')
+    assert.equal(fill.getBoundingClientRect().width, 50)
+    assert.equal(getComputedStyle(fill).backgroundColor, 'rgb(200, 100, 0)')
+  })
 
-    await act(() => press(container, 'invoices.csv', 'done'))
-    assert.deepEqual(read(container, 'invoices.csv'), {
+  it('follows a changing value through complete and indeterminate, and back', async (t) => {
+    let mounted = await mountMixins(t, bar(20), { within: frame })
+
+    await mounted.update({ element: bar(100) })
+    await settled(mounted.element)
+    assert.deepEqual(read(mounted.element), {
       now: '100',
       text: '100%',
-      shown: '100%',
-      width: '100%',
+      share: '100%',
       status: 'complete',
-      indicatorStatus: 'complete',
+      animation: 'none',
     })
+    assert.equal(mounted.element.querySelector('[data-slot="progress-indicator"]')!.getBoundingClientRect().width, 200)
 
-    await act(() => press(container, 'invoices.csv', 'wait'))
-    assert.deepEqual(read(container, 'invoices.csv'), {
+    await mounted.update({ element: bar(null) })
+    assert.deepEqual(read(mounted.element), {
       now: null,
       text: 'indeterminate progress',
-      shown: '',
-      width: '',
+      share: '',
       status: 'indeterminate',
-      indicatorStatus: 'indeterminate',
+      animation: 'remixcn-progress-indeterminate',
     })
 
-    await act(() => press(container, 'invoices.csv', 'half'))
-    assert.deepEqual(read(container, 'invoices.csv'), {
+    await mounted.update({ element: bar(50) })
+    assert.deepEqual(read(mounted.element), {
       now: '50',
       text: '50%',
-      shown: '50%',
-      width: '50%',
+      share: '50%',
       status: 'progressing',
-      indicatorStatus: 'progressing',
+      animation: 'none',
     })
   })
 
-  it('keeps each instance apart: its own value and its own label', async (t) => {
-    let { container, act } = mount(
+  it("keeps the caller's style, aria-valuetext and later css()", async (t) => {
+    let tall = css({ height: '8px' })
+    let mounted = await mountMixins(
       t,
-      <div>
-        <Upload name="invoices.csv" />
-        <Upload name="reminders.csv" />
+      <div
+        aria-label="Steps"
+        aria-valuetext="Step 1 of 4"
+        style="--primary: rgb(0, 128, 0)"
+        mix={[progress({ value: 1, max: 4 }), tall]}
+      >
+        <div mix={progress.indicator()} />
       </div>,
+      { within: frame, server: true },
     )
+    let fill = mounted.element.querySelector<HTMLElement>('[data-slot="progress-indicator"]')!
 
-    await act(() => press(container, 'reminders.csv', 'done'))
-
-    assert.equal(read(container, 'invoices.csv').now, '20')
-    assert.equal(read(container, 'reminders.csv').now, '100')
-    let bars = [...container.querySelectorAll('[role="progressbar"]')]
-    let names = bars.map((bar) => document.getElementById(bar.getAttribute('aria-labelledby')!)?.textContent)
-    assert.deepEqual(names, ['invoices.csv', 'reminders.csv'])
-  })
-
-  it('is named by labels that other components render, also with an id of their own', async (t) => {
-    function UploadLabel() {
-      return () => <ProgressLabel>Upload progress</ProgressLabel>
-    }
-    function ExportLabel() {
-      return () => <ProgressLabel id="export-label">Export</ProgressLabel>
-    }
-    let { container } = mount(
-      t,
-      <div>
-        <Progress value={50} data-test="upload">
-          <UploadLabel />
-        </Progress>
-        <Progress value={20} data-test="export">
-          <ExportLabel />
-        </Progress>
-      </div>,
-    )
-    await new Promise((resolve) => requestAnimationFrame(resolve))
-    let name = (test: string) => {
-      let bar = container.querySelector(`[data-test="${test}"]`)!
-      return document.getElementById(bar.getAttribute('aria-labelledby') ?? '')?.textContent
-    }
-
-    assert.equal(name('upload'), 'Upload progress')
-    assert.equal(name('export'), 'Export')
-  })
-
-  it('keeps a value-driven width next to a style string you give the indicator', async (t) => {
-    let { container } = mount(
-      t,
-      <div style={{ width: '200px' }}>
-        <Progress value={50} aria-label="Upload">
-          <ProgressTrack data-test="track">
-            <ProgressIndicator style="opacity: 0.5" data-test="fill" />
-          </ProgressTrack>
-        </Progress>
-      </div>,
-    )
-    let fill = container.querySelector<HTMLElement>('[data-test="fill"]')!
-
-    assert.equal(fill.getBoundingClientRect().width, 100)
-    assert.equal(getComputedStyle(fill).opacity, '0.5')
+    assert.equal(mounted.element.getAttribute('aria-valuetext'), 'Step 1 of 4')
+    assert.equal(mounted.element.style.getPropertyValue('--progress-value'), '25%')
+    assert.equal(getComputedStyle(mounted.element).height, '8px')
+    assert.equal(getComputedStyle(fill).backgroundColor, 'rgb(0, 128, 0)')
   })
 
   it('fills the track from the inline start, also in right-to-left text', async (t) => {
-    let { container } = mount(
-      t,
-      <div style={{ width: '200px' }}>
-        <Progress value={25} data-test="ltr" />
-        <div dir="rtl">
-          <Progress value={25} data-test="rtl" />
-        </div>
-      </div>,
-    )
-    let edges = (name: string) => {
-      let track = container.querySelector(`[data-test="${name}"] [data-slot="progress-track"]`)!.getBoundingClientRect()
-      let fill = container
-        .querySelector(`[data-test="${name}"] [data-slot="progress-indicator"]`)!
-        .getBoundingClientRect()
-      return { start: Math.round(fill.left - track.left), end: Math.round(track.right - fill.right), width: fill.width }
+    let mounted = await mountMixins(t, bar(25), {
+      within: (element) =>
+        frame(
+          <>
+            {element}
+            <div dir="rtl">{bar(25, { 'data-test': 'rtl' })}</div>
+          </>,
+        ),
+    })
+    let edges = (track: Element) => {
+      let box = track.getBoundingClientRect()
+      let fill = track.querySelector('[data-slot="progress-indicator"]')!.getBoundingClientRect()
+      return { start: Math.round(fill.left - box.left), end: Math.round(box.right - fill.right), width: fill.width }
     }
+    let ltr = edges(mounted.element)
+    let rtl = edges(mounted.container.querySelector('[data-test="rtl"]')!)
 
-    assert.equal(edges('ltr').start, 0)
-    assert.equal(edges('rtl').end, 0)
-    assert.equal(edges('ltr').width, edges('rtl').width)
+    assert.equal(ltr.start, 0)
+    assert.equal(rtl.end, 0)
+    assert.equal(ltr.width, rtl.width)
+  })
+
+  it('takes its attributes away when it leaves a host that stays, and goes with an unmounted host', async (t) => {
+    let mounted = await mountMixins(t, bar(40), { within: frame })
+
+    await mounted.update({ element: <div aria-label="Upload" data-test="plain" /> })
+
+    assert.equal(mounted.element.getAttribute('data-test'), 'plain')
+    assert.equal(mounted.element.hasAttribute('role'), false)
+    assert.equal(mounted.element.hasAttribute('aria-valuenow'), false)
+    assert.equal(mounted.element.hasAttribute('data-progressing'), false)
+    assert.equal(mounted.element.style.getPropertyValue('--progress-value'), '')
+
+    await mounted.unmount()
+
+    assert.equal(mounted.container.querySelector('[role="progressbar"]'), null)
   })
 })

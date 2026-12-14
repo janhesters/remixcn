@@ -1212,7 +1212,7 @@
       "behavior": "https://base-ui.com/react/components/progress.md",
       "dependsOn": [
         "theme",
-        "styles"
+        "progress-mixin"
       ],
       "upstreamImports": [
         "@base-ui/react",
@@ -2436,6 +2436,24 @@
       ],
       "target": "registry/lib/native-select-mixin.ts",
       "note": "The look behind Native Select's nativeSelect() mixin: shadcn's border, radius, sizes and states on the caller's own select, with its chevron drawn as two gradient strokes on the select's background, the browser's arrow in forced colors, data-slot=\"native-select\", data-size and literal ARIA states. It ships with Native Select, whose public nativeSelect() delegates to it."
+    },
+    {
+      "name": "progress-mixin",
+      "title": "Progress mixin",
+      "kind": "helper",
+      "batch": 2,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/progress.tsx",
+      "behavior": "https://base-ui.com/react/components/progress.md",
+      "dependsOn": [
+        "theme",
+        "styles"
+      ],
+      "upstreamImports": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "target": "registry/lib/progress-mixin.ts",
+      "note": "The bar and fill behind Progress's progress() mixin and its indicator role: role=\"progressbar\" with Base UI's range, clamping, status attributes and aria-valuetext, the value's share in --progress-value, and the Nova track and fill as css() rules. It ships with Progress, whose public progress() delegates to it."
     }
   ],
   "patterns": [

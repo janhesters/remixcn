@@ -8,7 +8,7 @@ import type { Handle } from 'remix/component'
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { item } from '#remixcn/ui/item.tsx'
-import { Progress, ProgressLabel, ProgressValue } from '#remixcn/ui/progress.tsx'
+import { progress } from '#remixcn/ui/progress.tsx'
 import { onSliderChange, SliderRoot } from '#remixcn/ui/slider.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -17,7 +17,6 @@ const stackStyles = css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)'
 // 24rem wide (w-full max-w-sm), in the middle of it.
 const demoStyles = css({ width: '60%', marginInline: 'auto' })
 const narrow = { width: '100%', maxWidth: '24rem', marginInline: 'auto' }
-const narrowStyles = css(narrow)
 // shadcn's 16px gap sits between the bar and the slider's track. The slider's
 // 24px press band reaches past its track, so the gap leaves that overhang out.
 const controlledStyles = css({
@@ -28,6 +27,19 @@ const controlledStyles = css({
 })
 // The bar's column is 8rem wide, and shrinks on a narrow screen.
 const barColumn = css({ flex: '0 1 8rem', minWidth: space(16) })
+// A visible label at the start, the value at the end, and the bar on its own
+// line below them, as shadcn's label and value parts lay out.
+const labeled = { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: space(3), minWidth: 0 } as const
+const labeledStyles = css(labeled)
+const narrowLabeledStyles = css({ ...labeled, ...narrow })
+const labelStyles = css({ fontSize: 'var(--text-sm)', lineHeight: 'var(--text-sm--line-height)', fontWeight: 500 })
+const valueStyles = css({
+  marginInlineStart: 'auto',
+  color: 'var(--muted-foreground)',
+  fontSize: 'var(--text-sm)',
+  lineHeight: 'var(--text-sm--line-height)',
+  fontVariantNumeric: 'tabular-nums',
+})
 const remainingStyles = css({
   minWidth: space(16),
   justifyContent: 'flex-end',
@@ -56,16 +68,29 @@ export const ProgressDemo = clientEntry(import.meta.url, function ProgressDemo(h
     signal.addEventListener('abort', () => clearTimeout(timer))
   })
 
-  return () => <Progress value={value} aria-label="Example progress" mix={demoStyles} />
+  return () => (
+    <div aria-label="Example progress" mix={[progress({ value }), demoStyles]}>
+      <div mix={progress.indicator()} />
+    </div>
+  )
 })
 
-/** A visible label names the bar, and the value shows next to it. */
-export function ProgressWithLabel() {
+/** A visible label names the bar through aria-labelledby, and the value shows next to it. */
+export function ProgressWithLabel(handle: Handle) {
+  let labelId = `${handle.id}-label`
+
   return () => (
-    <Progress value={56} mix={narrowStyles}>
-      <ProgressLabel>Upload progress</ProgressLabel>
-      <ProgressValue />
-    </Progress>
+    <div mix={narrowLabeledStyles}>
+      <span id={labelId} mix={labelStyles}>
+        Upload progress
+      </span>
+      <span aria-hidden="true" mix={valueStyles}>
+        56%
+      </span>
+      <div aria-labelledby={labelId} mix={progress({ value: 56 })}>
+        <div mix={progress.indicator()} />
+      </div>
+    </div>
   )
 }
 
@@ -75,7 +100,9 @@ export const ProgressControlled = clientEntry(import.meta.url, function Progress
 
   return () => (
     <div mix={controlledStyles}>
-      <Progress value={value} aria-label="Monthly goal" />
+      <div aria-label="Monthly goal" mix={progress({ value })}>
+        <div mix={progress.indicator()} />
+      </div>
       <SliderRoot
         aria-label="Set the progress"
         value={value}
@@ -94,13 +121,20 @@ export const ProgressControlled = clientEntry(import.meta.url, function Progress
 const arabicDigits = (value: number) => String(value).replace(/\d/g, (digit) => '٠١٢٣٤٥٦٧٨٩'[Number(digit)]!)
 
 /** Right-to-left text fills the bar from the right, with an Arabic label and Arabic digits. */
-export function ProgressRtl() {
+export function ProgressRtl(handle: Handle) {
+  let labelId = `${handle.id}-label`
+
   return () => (
-    <div dir="rtl" lang="ar" mix={narrowStyles}>
-      <Progress value={56} locale="ar">
-        <ProgressLabel>تقدم الرفع</ProgressLabel>
-        <ProgressValue>{(_, value) => `${arabicDigits(value ?? 0)}%`}</ProgressValue>
-      </Progress>
+    <div dir="rtl" lang="ar" mix={narrowLabeledStyles}>
+      <span id={labelId} mix={labelStyles}>
+        تقدم الرفع
+      </span>
+      <span aria-hidden="true" mix={valueStyles}>
+        {`${arabicDigits(56)}%`}
+      </span>
+      <div aria-labelledby={labelId} mix={progress({ value: 56, locale: 'ar' })}>
+        <div mix={progress.indicator()} />
+      </div>
     </div>
   )
 }
@@ -110,33 +144,71 @@ export function ProgressValues() {
   return () => (
     <div mix={stackStyles}>
       {[0, 25, 50, 75, 100].map((value) => (
-        <Progress key={value} value={value} aria-label={`Example at ${value}%`} />
+        <div key={value} aria-label={`Example at ${value}%`} mix={progress({ value })}>
+          <div mix={progress.indicator()} />
+        </div>
       ))}
     </div>
   )
 }
 
-/** Without a value, the bar is indeterminate: a short bar slides along the track, and stays still for reduced motion. */
-export function ProgressIndeterminate() {
+/**
+ * Without a value, the bar is indeterminate: a short bar slides along the
+ * track, and stays still for reduced motion. Its text says it's
+ * indeterminate, and no value shows.
+ */
+export function ProgressIndeterminate(handle: Handle) {
+  let labelId = `${handle.id}-label`
+
   return () => (
-    <Progress value={null}>
-      <ProgressLabel>Preparing the export</ProgressLabel>
-    </Progress>
+    <div mix={labeledStyles}>
+      <span id={labelId} mix={labelStyles}>
+        Preparing the export
+      </span>
+      <div aria-labelledby={labelId} mix={progress({ value: null })}>
+        <div mix={progress.indicator()} />
+      </div>
+    </div>
   )
 }
 
-/** Any range and any format: 3 of 4 steps, and an amount in euros. */
-export function ProgressFormatted() {
+const euros = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' })
+
+/**
+ * Any range and any text: 3 of 4 steps, read as written in aria-valuetext,
+ * and an amount in euros, which the bar formats for assistive technology.
+ */
+export function ProgressFormatted(handle: Handle) {
+  let stepsId = `${handle.id}-steps`
+  let paidId = `${handle.id}-paid`
+
   return () => (
     <div mix={stackStyles}>
-      <Progress value={3} min={0} max={4} getAriaValueText={(_, value) => `Step ${value} of 4`}>
-        <ProgressLabel>Onboarding</ProgressLabel>
-        <ProgressValue>{(_, value) => `Step ${value} of 4`}</ProgressValue>
-      </Progress>
-      <Progress value={1250} max={2000} format={{ style: 'currency', currency: 'EUR' }} locale="en-IE">
-        <ProgressLabel>Paid of €2,000.00</ProgressLabel>
-        <ProgressValue />
-      </Progress>
+      <div mix={labeledStyles}>
+        <span id={stepsId} mix={labelStyles}>
+          Onboarding
+        </span>
+        <span aria-hidden="true" mix={valueStyles}>
+          Step 3 of 4
+        </span>
+        <div aria-labelledby={stepsId} aria-valuetext="Step 3 of 4" mix={progress({ value: 3, min: 0, max: 4 })}>
+          <div mix={progress.indicator()} />
+        </div>
+      </div>
+      <div mix={labeledStyles}>
+        <span id={paidId} mix={labelStyles}>
+          Paid of €2,000.00
+        </span>
+        <span aria-hidden="true" mix={valueStyles}>
+          {euros.format(1250)}
+        </span>
+        <div
+          aria-labelledby={paidId}
+          mix={progress({ value: 1250, max: 2000, format: { style: 'currency', currency: 'EUR' }, locale: 'en-IE' })}
+        >
+          <div mix={progress.indicator()} />
+        </div>
+      </div>
     </div>
   )
 }
@@ -161,7 +233,9 @@ export function ProgressFileList() {
             <div mix={item.title()}>{file.name}</div>
           </div>
           <div mix={[item.content(), barColumn]}>
-            <Progress value={file.progress} aria-label={`Upload of ${file.name}`} />
+            <div aria-label={`Upload of ${file.name}`} mix={progress({ value: file.progress })}>
+              <div mix={progress.indicator()} />
+            </div>
           </div>
           <div mix={[item.actions(), remainingStyles]}>{file.remaining}</div>
         </div>
