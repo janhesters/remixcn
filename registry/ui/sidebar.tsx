@@ -15,8 +15,8 @@ import type { ButtonOptions } from '#remixcn/ui/button.tsx'
 import { dialog, getDialogState, onDialogChange } from '#remixcn/ui/dialog.tsx'
 import type { DialogChangeReason } from '#remixcn/ui/dialog.tsx'
 import { input } from '#remixcn/ui/input.tsx'
-import { Separator } from '#remixcn/ui/separator.tsx'
-import type { SeparatorProps } from '#remixcn/ui/separator.tsx'
+import { separator } from '#remixcn/ui/separator.tsx'
+import type { SeparatorOptions } from '#remixcn/ui/separator.tsx'
 import { sheet } from '#remixcn/ui/sheet.tsx'
 import { skeleton } from '#remixcn/ui/skeleton.tsx'
 import { tooltip as tip } from '#remixcn/ui/tooltip.tsx'
@@ -961,12 +961,19 @@ export function SidebarFooter(handle: Handle<Props<'div'>>) {
 
 const sidebarSeparatorRule = css({ width: 'auto', marginInline: space(2), borderColor: 'var(--sidebar-border)' })
 
+export interface SidebarSeparatorProps extends Props<'div'>, SeparatorOptions {}
+
 /** A line between parts of the sidebar. */
-export function SidebarSeparator(handle: Handle<SeparatorProps>) {
+export function SidebarSeparator(handle: Handle<SidebarSeparatorProps>) {
   return () => {
-    let { mix, ...props } = handle.props
+    let { orientation, decorative, mix, ...props } = handle.props
     return (
-      <Separator data-slot="sidebar-separator" data-sidebar="separator" {...props} mix={[sidebarSeparatorRule, mix]} />
+      <div
+        data-slot="sidebar-separator"
+        data-sidebar="separator"
+        {...props}
+        mix={[separator({ orientation, decorative }), sidebarSeparatorRule, mix]}
+      />
     )
   }
 }

@@ -968,8 +968,8 @@
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/examples/item-example.tsx",
       "dependsOn": [
         "theme",
-        "styles",
-        "separator"
+        "separator",
+        "item-mixins"
       ],
       "upstreamImports": [
         "@base-ui/react",
@@ -1358,7 +1358,8 @@
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/examples/separator-example.tsx",
       "behavior": "https://base-ui.com/react/components/separator.md",
       "dependsOn": [
-        "theme"
+        "theme",
+        "separator-mixins"
       ],
       "upstreamImports": [
         "@base-ui/react",
@@ -2348,6 +2349,42 @@
       ],
       "target": "registry/lib/marker-mixin.ts",
       "note": "The looks behind Marker's marker() mixin and its icon and content roles: shadcn's default, separator and border variants as css() rules, with data-slot and data-variant the caller may replace, and a decorative icon. It ships with Marker, whose public marker() delegates to it."
+    },
+    {
+      "name": "separator-mixins",
+      "title": "Separator mixins",
+      "kind": "helper",
+      "batch": 1,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/separator.tsx",
+      "adaptedFrom": [
+        "https://github.com/mui/base-ui/blob/06cf9a0064231a1393cd43d86439bbc52255fa5a/packages/react/src/separator/Separator.tsx"
+      ],
+      "dependsOn": [],
+      "upstreamImports": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "target": "registry/lib/separator-mixins.ts",
+      "note": "Holds separator(), which Separator exposes: it draws a horizontal or vertical line on the element you render, adds role=\"separator\" and aria-orientation on any element but an <hr>, and hides a decorative line with aria-hidden."
+    },
+    {
+      "name": "item-mixins",
+      "title": "Item mixins",
+      "kind": "helper",
+      "batch": 2,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/item.tsx",
+      "dependsOn": [
+        "styles",
+        "separator-mixins"
+      ],
+      "upstreamImports": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn",
+        "react"
+      ],
+      "target": "registry/lib/item-mixins.ts",
+      "note": "Holds item() and its roles, which Item exposes: the look, variants, sizes and data slots of a row of media, a title, a description and actions on the elements you render, and item.separator() between rows."
     }
   ],
   "patterns": [

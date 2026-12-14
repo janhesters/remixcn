@@ -33,7 +33,7 @@ import {
 } from '../../../../registry/ui/dropdown-menu.tsx'
 import { Field, FieldGroup } from '../../../../registry/ui/field.tsx'
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from '../../../../registry/ui/input-group.tsx'
-import { ItemGroup, itemVariants } from '../../../../registry/ui/item.tsx'
+import { item } from '../../../../registry/ui/item.tsx'
 import { RadioGroup, RadioGroupItem } from '../../../../registry/ui/radio-group.tsx'
 import {
   Sidebar,
@@ -444,7 +444,7 @@ export function PaymentsCard(
           </nav>
         </CardHeader>
         <CardContent>
-          <ItemGroup>
+          <div role="list" mix={item.group()}>
             {handle.props.actions.map((action) => {
               let ActionIcon = action.icon
               return (
@@ -452,7 +452,7 @@ export function PaymentsCard(
                   <button
                     type="button"
                     mix={[
-                      itemVariants({ variant: 'muted' }),
+                      item({ variant: 'muted' }),
                       styles.rowButton,
                       on('click', () => {
                         message = `${action.title} opens its own page in an app. This demo stays here.`
@@ -471,7 +471,7 @@ export function PaymentsCard(
                 </div>
               )
             })}
-          </ItemGroup>
+          </div>
           <Status message={message} />
         </CardContent>
       </Card>

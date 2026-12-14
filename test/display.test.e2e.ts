@@ -304,6 +304,34 @@ describe('Display and feedback examples', () => {
     assert.equal(new URL(page.url()).hash, '#globex')
   })
 
+  it("render the server's item rows and separator lines with their roles and looks, without JavaScript", async (t) => {
+    let { newPage } = await open(t, { hydrate: false })
+    // A page without JavaScript never answers the watchdog's checks.
+    let static_ = await newPage('static', { javaScriptEnabled: false }, { watchdog: false })
+    await static_.goto('/')
+
+    let group = example(static_, 'item-links').getByRole('list', { name: 'Customers' })
+    assert.equal(await group.getByRole('listitem').count(), 3)
+    assert.equal(await group.getByRole('link').count(), 3)
+    assert.equal(await group.getByRole('separator').count(), 0)
+    let lines = group.locator('[data-slot="item-separator"]')
+    assert.deepEqual(await lines.evaluateAll((all) => all.map((line) => line.getAttribute('aria-hidden'))), [
+      'true',
+      'true',
+    ])
+    let row = group.getByRole('link', { name: /Acme Labs/ })
+    assert.equal(await row.getAttribute('data-slot'), 'item')
+    assert.equal(await row.evaluate((link) => getComputedStyle(link).display), 'flex')
+
+    let across = example(static_, 'separator-horizontal').locator('hr[data-slot="separator"]')
+    assert.equal(await across.getAttribute('role'), null)
+    assert.equal(await across.evaluate((line) => getComputedStyle(line).borderTopWidth), '1px')
+    let down = example(static_, 'separator-vertical').getByRole('separator')
+    assert.equal(await down.count(), 2)
+    assert.equal(await down.first().getAttribute('aria-orientation'), 'vertical')
+    assert.ok((await down.first().evaluate((line) => line.getBoundingClientRect().height)) > 0)
+  })
+
   it('follow a controlled value from the keyboard and a pointer, and show indeterminate progress', async (t) => {
     let { page } = await open(t)
     let controlled = example(page, 'progress-controlled')

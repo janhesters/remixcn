@@ -35,7 +35,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '#remixcn/ui/dropdown-menu.tsx'
-import { Item, ItemContent, ItemDescription } from '#remixcn/ui/item.tsx'
+import { item } from '#remixcn/ui/item.tsx'
 import { Field, FieldContent, FieldDescription, FieldGroup, FieldLabel, FieldSeparator } from '#remixcn/ui/field.tsx'
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '#remixcn/ui/select.tsx'
 import { Switch } from '#remixcn/ui/switch.tsx'
@@ -251,13 +251,13 @@ function ContributionHistory(handle: Handle<{ style: string }>) {
             { label: 'Upcoming', value: 'May 25, 2024', note: '$1,000 scheduled' },
             { label: 'Auto-Save Plan', value: 'Accelerated', note: 'Recurring weekly' },
           ].map((fact) => (
-            <Item key={fact.label} variant="muted" mix={styles.stacked}>
-              <ItemContent mix={styles.gap1}>
-                <ItemDescription mix={styles.overline}>{fact.label}</ItemDescription>
+            <div key={fact.label} mix={[item({ variant: 'muted' }), styles.stacked]}>
+              <div mix={[item.content(), styles.gap1]}>
+                <p mix={[item.description(), styles.overline]}>{fact.label}</p>
                 <span mix={styles.plan}>{fact.value}</span>
                 <span mix={styles.muted}>{fact.note}</span>
-              </ItemContent>
-            </Item>
+              </div>
+            </div>
           ))}
         </div>
       </CardContent>

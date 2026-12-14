@@ -22,18 +22,10 @@ import {
 } from '../../../../registry/ui/card.tsx'
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '../../../../registry/ui/field.tsx'
 import { input } from '../../../../registry/ui/input.tsx'
-import {
-  Item,
-  ItemContent,
-  ItemDescription,
-  ItemFooter,
-  ItemGroup,
-  ItemTitle,
-  itemVariants,
-} from '../../../../registry/ui/item.tsx'
+import { item } from '../../../../registry/ui/item.tsx'
 import { NativeSelect, NativeSelectOption } from '../../../../registry/ui/native-select.tsx'
 import { Progress } from '../../../../registry/ui/progress.tsx'
-import { Separator } from '../../../../registry/ui/separator.tsx'
+import { separator } from '../../../../registry/ui/separator.tsx'
 import { textarea } from '../../../../registry/ui/textarea.tsx'
 import { visuallyHidden } from '../../../../registry/lib/styles.ts'
 
@@ -160,7 +152,7 @@ const styles = {
 /**
  * The icon at the start of a row that is a native button. A button holds only
  * phrasing content, so this and RowText are spans that draw what a muted
- * Item's ItemMedia, ItemContent, ItemTitle and ItemDescription draw.
+ * item's media, content, title and description roles draw.
  */
 export function RowMedia(handle: Handle<{ mix?: MixValue; children?: RemixNode }>) {
   return () => <span mix={[styles.rowMedia, handle.props.mix]}>{handle.props.children}</span>
@@ -367,21 +359,21 @@ export function SavingsTargets() {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <ItemGroup mix={styles.gap3}>
+        <div role="list" mix={[item.group(), styles.gap3]}>
           {targets.map((target) => (
-            <Item key={target.name} variant="muted" mix={styles.stacked}>
-              <ItemContent mix={styles.gap3}>
-                <ItemDescription mix={styles.overline}>{target.name}</ItemDescription>
+            <div key={target.name} role="listitem" mix={[item({ variant: 'muted' }), styles.stacked]}>
+              <div mix={[item.content(), styles.gap3]}>
+                <p mix={[item.description(), styles.overline]}>{target.name}</p>
                 <span mix={styles.figure}>{target.goal}</span>
                 <Progress value={target.value} aria-label={`${target.name} savings progress`} />
-              </ItemContent>
-              <ItemFooter>
+              </div>
+              <div mix={item.footer()}>
                 <span mix={styles.muted}>{target.value}% achieved</span>
                 <span mix={styles.amount}>{target.saved}</span>
-              </ItemFooter>
-            </Item>
+              </div>
+            </div>
           ))}
-        </ItemGroup>
+        </div>
       </CardContent>
       <CardFooter>
         <CardDescription mix={styles.centered}>You have not met your targets for this year.</CardDescription>
@@ -455,20 +447,20 @@ export const ContributionHistory = clientEntry(import.meta.url, function Contrib
       ) : null}
       <CardContent>
         <div mix={styles.pair}>
-          <Item variant="muted" mix={styles.stacked}>
-            <ItemContent mix={styles.gap1}>
-              <ItemDescription mix={styles.overline}>Upcoming</ItemDescription>
+          <div mix={[item({ variant: 'muted' }), styles.stacked]}>
+            <div mix={[item.content(), styles.gap1]}>
+              <p mix={[item.description(), styles.overline]}>Upcoming</p>
               <span mix={styles.heading}>July</span>
               <span mix={styles.muted}>Scheduled</span>
-            </ItemContent>
-          </Item>
-          <Item variant="muted" mix={[styles.stacked, styles.wideOnly]}>
-            <ItemContent mix={styles.gap1}>
-              <ItemDescription mix={styles.overline}>Savings Plan</ItemDescription>
+            </div>
+          </div>
+          <div mix={[item({ variant: 'muted' }), styles.stacked, styles.wideOnly]}>
+            <div mix={[item.content(), styles.gap1]}>
+              <p mix={[item.description(), styles.overline]}>Savings Plan</p>
               <span mix={styles.heading}>Accelerated</span>
               <span mix={styles.muted}>Recurring</span>
-            </ItemContent>
-          </Item>
+            </div>
+          </div>
         </div>
       </CardContent>
       <CardFooter>
@@ -511,8 +503,8 @@ export function ClaimableBalance() {
         </span>
       </CardHeader>
       <CardContent mix={styles.bottom}>
-        <Item variant="muted" mix={styles.stacked}>
-          <ItemContent mix={styles.gap3}>
+        <div mix={[item({ variant: 'muted' }), styles.stacked]}>
+          <div mix={[item.content(), styles.gap3]}>
             <div mix={styles.spread}>
               <span mix={styles.muted}>Net Royalties</span>
               <span mix={styles.amount}>${usd(royalties)}</span>
@@ -521,13 +513,13 @@ export function ClaimableBalance() {
               <span mix={styles.muted}>Processing Fee</span>
               <span mix={styles.amount}>-${usd(fee)}</span>
             </div>
-            <Separator role="none" />
+            <div role="none" mix={separator()} />
             <div mix={styles.spread}>
               <span mix={styles.muted}>Total Ready to Claim</span>
               <span mix={styles.total}>${usd(total)} USD</span>
             </div>
-          </ItemContent>
-        </Item>
+          </div>
+        </div>
       </CardContent>
       <CardFooter>
         <CardDescription>
@@ -558,24 +550,24 @@ export const DividendIncome = clientEntry(import.meta.url, function DividendInco
           <CardAction>{dismiss.Button()}</CardAction>
         </CardHeader>
         <CardContent>
-          <ItemGroup>
+          <div role="list" mix={item.group()}>
             {holdings.map((holding) => {
               let most = Math.max(...holding.data)
               return (
-                <Item key={holding.name} variant="muted">
-                  <ItemContent>
-                    <ItemTitle>{holding.name}</ItemTitle>
-                    <ItemDescription>{holding.shares}</ItemDescription>
-                  </ItemContent>
+                <div key={holding.name} role="listitem" mix={item({ variant: 'muted' })}>
+                  <div mix={item.content()}>
+                    <div mix={item.title()}>{holding.name}</div>
+                    <p mix={item.description()}>{holding.shares}</p>
+                  </div>
                   <div role="img" aria-label={`${holding.name} quarterly dividends`} mix={styles.sparkline}>
                     {holding.data.map((value, index) => (
                       <div key={index} mix={[styles.sparkBar, css({ height: `${(value / most) * 100}%` })]} />
                     ))}
                   </div>
-                </Item>
+                </div>
               )
             })}
-          </ItemGroup>
+          </div>
         </CardContent>
       </Card>,
     )
@@ -853,7 +845,7 @@ export const AccountAccess = clientEntry(import.meta.url, function AccountAccess
         <button
           type="button"
           mix={[
-            itemVariants({ variant: 'muted' }),
+            item({ variant: 'muted' }),
             styles.rowButton,
             on('click', () => {
               message = 'Danger Zone opens the archive settings in an app. Nothing was archived.'

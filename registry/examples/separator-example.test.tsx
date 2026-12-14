@@ -6,12 +6,20 @@ import type { RemixNode } from 'remix/component'
 import catalog from '../catalog.json' with { type: 'json' }
 import * as examples from './separator-example.tsx'
 
-/** Each Separator's role, aria-orientation and data-orientation, in the order they render. */
+/**
+ * Each Separator's role, aria-orientation and data-orientation, in the order they render, as
+ * assistive technology reads them: an `<hr>` is a horizontal separator without attributes.
+ */
 async function separators(node: RemixNode) {
   let html = await renderToString(node)
-  return [...html.matchAll(/<div\s[^>]*data-slot="separator"[^>]*>/g)].map(([tag]) => {
-    let read = (name: string) => tag.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1]
-    return { role: read('role'), aria: read('aria-orientation'), data: read('data-orientation') }
+  return [...html.matchAll(/<(div|hr)\s[^>]*data-slot="separator"[^>]*>/g)].map(([tag, name]) => {
+    let read = (attribute: string) => tag.match(new RegExp(`\\s${attribute}="([^"]*)"`))?.[1]
+    let native = name === 'hr' && read('role') === undefined
+    return {
+      role: read('role') ?? (native ? 'separator' : undefined),
+      aria: read('aria-orientation') ?? (native ? 'horizontal' : undefined),
+      data: read('data-orientation'),
+    }
   })
 }
 

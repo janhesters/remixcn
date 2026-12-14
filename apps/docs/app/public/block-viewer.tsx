@@ -26,7 +26,7 @@ import {
   ResizablePanelGroup,
   resizableLayoutChangeType,
 } from '../../../../registry/ui/resizable.tsx'
-import { Separator } from '../../../../registry/ui/separator.tsx'
+import { separator } from '../../../../registry/ui/separator.tsx'
 import { Tabs, TabsList, TabsTrigger, tabsChangeType } from '../../../../registry/ui/tabs.tsx'
 import { ToggleGroup, ToggleGroupItem, toggleGroupChangeType } from '../../../../registry/ui/toggle-group.tsx'
 
@@ -251,7 +251,7 @@ export const BlockViewer = clientEntry(import.meta.url, function BlockViewer(han
               </TabsTrigger>
             </TabsList>
           </Tabs>
-          <Separator orientation="vertical" role="none" data-docs-block-separator="views" />
+          <div role="none" data-docs-block-separator="views" mix={separator({ orientation: 'vertical' })} />
           <a href={`#${name}`} data-docs-block-description="">
             {description.replace(/\.$/, '')}
           </a>
@@ -276,7 +276,7 @@ export const BlockViewer = clientEntry(import.meta.url, function BlockViewer(han
                   )
                 })}
               </ToggleGroup>
-              <Separator orientation="vertical" role="none" data-docs-block-separator="widths" />
+              <div role="none" data-docs-block-separator="widths" mix={separator({ orientation: 'vertical' })} />
               <a
                 href={src}
                 target="_blank"
@@ -287,7 +287,7 @@ export const BlockViewer = clientEntry(import.meta.url, function BlockViewer(han
                 <OpenIcon />
                 <span mix={hidden}>Open {title} in a new tab</span>
               </a>
-              <Separator orientation="vertical" role="none" data-docs-block-separator="open" />
+              <div role="none" data-docs-block-separator="open" mix={separator({ orientation: 'vertical' })} />
               <button
                 title="Refresh Preview"
                 aria-label={`Reload the ${title} preview`}
@@ -298,7 +298,7 @@ export const BlockViewer = clientEntry(import.meta.url, function BlockViewer(han
                 <ReloadIcon />
               </button>
             </div>
-            <Separator orientation="vertical" role="none" data-docs-block-separator="tools" />
+            <div role="none" data-docs-block-separator="tools" mix={separator({ orientation: 'vertical' })} />
             <button
               disabled={!ready}
               data-docs-block-copy=""

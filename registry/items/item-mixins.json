@@ -1,0 +1,8 @@
+{
+  "name": "item-mixins",
+  "type": "registry:lib",
+  "title": "Item mixins",
+  "description": "The item() mixin and its roles that Item exposes: the look, variants, sizes and slots of a row of media, a title, a description and actions on your elements.",
+  "registryDependencies": ["@remixcn/separator-mixins", "@remixcn/styles"],
+  "files": [{ "path": "registry/lib/item-mixins.ts", "type": "registry:lib", "target": "@lib/item-mixins.ts" }]
+}
