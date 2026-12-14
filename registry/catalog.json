@@ -1435,7 +1435,9 @@
       "behavior": "https://base-ui.com/react/components/slider.md",
       "dependsOn": [
         "theme",
-        "styles"
+        "styles",
+        "state",
+        "gesture"
       ],
       "upstreamImports": [
         "@base-ui/react",

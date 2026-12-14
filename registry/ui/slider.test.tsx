@@ -1,3 +1,4 @@
+import type { Handle } from 'remix/component'
 import { renderToString } from 'remix/component/server'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
@@ -8,11 +9,11 @@ import {
   moveSliderThumb,
   normalizeSliderValues,
   pushSliderThumb,
-  Slider,
+  slider,
   SliderError,
-  SliderRoot,
   snapSliderValue,
 } from './slider.tsx'
+import type { SliderContextProps } from './slider.tsx'
 
 /** Lists each attribute of every element that matches the tag, in document order. */
 function elements(html: string, tag: string) {
@@ -196,9 +197,47 @@ describe('pushSliderThumb', () => {
   })
 })
 
-describe('Slider on the server', () => {
+interface Thumb {
+  name?: string
+  label?: string
+  id?: string
+  describedBy?: string
+}
+
+/** A slider as a caller writes it: the Context, a root with its track and range, and one native input per thumb. */
+function Range(
+  handle: Handle<SliderContextProps & { thumbs?: Thumb[]; root?: Record<string, string>; style?: string }>,
+) {
+  return () => {
+    let { thumbs: list = [{}], root = {}, style, ...context } = handle.props
+    return (
+      <slider.Context {...context}>
+        <div {...root} style={style} mix={slider.root()}>
+          <div mix={slider.track()}>
+            <div mix={slider.range()} />
+          </div>
+          {list.map((thumb, index) => (
+            <input
+              key={index}
+              type="range"
+              name={thumb.name}
+              id={thumb.id}
+              aria-label={thumb.label}
+              aria-describedby={thumb.describedBy}
+              mix={slider.thumb(index)}
+            />
+          ))}
+        </div>
+      </slider.Context>
+    )
+  }
+}
+
+describe('slider on the server', () => {
   it('renders one native range input per thumb with its value, range and name', async () => {
-    let html = await renderToString(<Slider name="volume" aria-label="Volume" defaultValue={40} max={80} step={2} />)
+    let html = await renderToString(
+      <Range defaultValue={40} max={80} step={2} thumbs={[{ name: 'volume', label: 'Volume' }]} />,
+    )
     let [thumb, ...rest] = thumbs(html)
 
     assert.equal(rest.length, 0)
@@ -214,7 +253,7 @@ describe('Slider on the server', () => {
   })
 
   it('starts one thumb at min without a value', async () => {
-    let html = await renderToString(<Slider aria-label="Volume" min={-10} />)
+    let html = await renderToString(<Range min={-10} />)
 
     assert.deepEqual(
       thumbs(html).map((thumb) => thumb.get('value')),
@@ -222,15 +261,17 @@ describe('Slider on the server', () => {
     )
   })
 
-  it('names a group of thumbs and each thumb, and repeats the form name in thumb order', async () => {
+  it('makes a named root of several thumbs a group, and gives each thumb its value in order', async () => {
     let html = await renderToString(
-      <Slider
-        name="price"
-        aria-labelledby="price-label"
-        thumbLabels={['Minimum price', 'Maximum price']}
+      <Range
         defaultValue={[800, 200]}
         max={1000}
         step={10}
+        root={{ 'aria-labelledby': 'price-label' }}
+        thumbs={[
+          { name: 'price', label: 'Minimum price' },
+          { name: 'price', label: 'Maximum price' },
+        ]}
       />,
     )
     let root = part(html, 'slider')
@@ -238,22 +279,27 @@ describe('Slider on the server', () => {
     assert.equal(root.get('role'), 'group')
     assert.equal(root.get('aria-labelledby'), 'price-label')
     assert.deepEqual(
-      thumbs(html).map((thumb) => [
-        thumb.get('name'),
-        thumb.get('value'),
-        thumb.get('aria-label'),
-        thumb.get('aria-labelledby'),
-      ]),
+      thumbs(html).map((thumb) => [thumb.get('name'), thumb.get('value'), thumb.get('aria-label')]),
       [
-        ['price', '200', 'Minimum price', undefined],
-        ['price', '800', 'Maximum price', undefined],
+        ['price', '200', 'Minimum price'],
+        ['price', '800', 'Maximum price'],
       ],
     )
   })
 
+  it("keeps the root's own role, and gives an unnamed root none", async () => {
+    let own = await renderToString(
+      <Range defaultValue={[10, 20]} root={{ role: 'none', 'aria-label': 'Window' }} thumbs={[{}, {}]} />,
+    )
+    let unnamed = await renderToString(<Range defaultValue={[10, 20]} thumbs={[{}, {}]} />)
+
+    assert.equal(part(own, 'slider').get('role'), 'none')
+    assert.equal(part(unnamed, 'slider').get('role'), undefined)
+  })
+
   it("narrows each thumb's bounds for assistive technology, and keeps the native range of the shared track", async () => {
     let html = await renderToString(
-      <Slider aria-label="Window" defaultValue={[20, 50, 90]} max={95} step={10} minStepsBetweenValues={1} />,
+      <Range defaultValue={[20, 50, 90]} max={95} step={10} minStepsBetweenValues={1} thumbs={[{}, {}, {}]} />,
     )
 
     assert.deepEqual(
@@ -271,27 +317,28 @@ describe('Slider on the server', () => {
     )
   })
 
-  it('names a thumb without its own label after the group', async () => {
-    let html = await renderToString(<Slider aria-label="Window" defaultValue={[10, 20, 70]} />)
-
-    assert.deepEqual(
-      thumbs(html).map((thumb) => thumb.get('aria-label')),
-      ['Window', 'Window', 'Window'],
+  it("keeps the caller's id and description on each thumb, so a label element names it", async () => {
+    let html = await renderToString(
+      <Range
+        defaultValue={[0.3, 0.7]}
+        max={1}
+        step={0.1}
+        thumbs={[{ id: 'temperature', describedBy: 'hint' }, { describedBy: 'hint' }]}
+      />,
     )
-  })
-
-  it('gives the first thumb the id, so a label element names it', async () => {
-    let html = await renderToString(<Slider id="temperature" defaultValue={[0.3, 0.7]} max={1} step={0.1} />)
 
     assert.deepEqual(
-      thumbs(html).map((thumb) => thumb.get('id')),
-      ['temperature', undefined],
+      thumbs(html).map((thumb) => [thumb.get('id'), thumb.get('aria-describedby')]),
+      [
+        ['temperature', 'hint'],
+        [undefined, 'hint'],
+      ],
     )
   })
 
   it('draws the range from the start of the track to a single thumb, and between the outer thumbs of a range', async () => {
-    let single = await renderToString(<Slider aria-label="Volume" defaultValue={25} />)
-    let range = await renderToString(<Slider aria-label="Window" defaultValue={[10, 20, 70]} />)
+    let single = await renderToString(<Range defaultValue={25} />)
+    let range = await renderToString(<Range defaultValue={[10, 20, 70]} thumbs={[{}, {}, {}]} />)
 
     assert.match(part(single, 'slider').get('style') ?? '', /--slider-start: 0; --slider-end: 0\.25/)
     assert.match(part(range, 'slider').get('style') ?? '', /--slider-start: 0\.1; --slider-end: 0\.7/)
@@ -299,10 +346,16 @@ describe('Slider on the server', () => {
     assert.equal(part(range, 'slider-range').has('data-from-start'), false)
   })
 
-  it('marks every part with its orientation, and names a vertical thumb as vertical', async () => {
-    let html = await renderToString(<Slider aria-label="Bass" orientation="vertical" defaultValue={50} />)
+  it("adds the range's custom properties after the root's own style", async () => {
+    let html = await renderToString(<Range defaultValue={50} style="max-width: 20rem;" />)
 
-    for (let slot of ['slider', 'slider-control', 'slider-track', 'slider-range']) {
+    assert.match(part(html, 'slider').get('style') ?? '', /^max-width: 20rem; --slider-start: 0; --slider-end: 0\.5/)
+  })
+
+  it('marks every part with its orientation, and names a vertical thumb as vertical', async () => {
+    let html = await renderToString(<Range orientation="vertical" defaultValue={50} />)
+
+    for (let slot of ['slider', 'slider-track', 'slider-range']) {
       assert.equal(part(html, slot).get('data-orientation'), 'vertical')
     }
     assert.equal(thumbs(html)[0].get('aria-orientation'), 'vertical')
@@ -310,7 +363,7 @@ describe('Slider on the server', () => {
   })
 
   it('disables every thumb natively, so a form leaves it out', async () => {
-    let html = await renderToString(<Slider name="volume" aria-label="Volume" defaultValue={[20, 40]} disabled />)
+    let html = await renderToString(<Range defaultValue={[20, 40]} thumbs={[{ name: 'v' }, { name: 'v' }]} disabled />)
 
     assert.equal(part(html, 'slider').has('data-disabled'), true)
     assert.deepEqual(
@@ -321,12 +374,12 @@ describe('Slider on the server', () => {
 
   it('describes each value with the number format, for screen readers', async () => {
     let html = await renderToString(
-      <Slider
-        aria-label="Budget"
+      <Range
         defaultValue={[200, 800]}
         max={1000}
         format={{ style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }}
         locale="en-US"
+        thumbs={[{}, {}]}
       />,
     )
 
@@ -337,25 +390,13 @@ describe('Slider on the server', () => {
   })
 
   it('renders the controlled value over the default value', async () => {
-    let html = await renderToString(<Slider aria-label="Volume" value={[30]} defaultValue={[60]} />)
+    let html = await renderToString(<Range value={[30]} defaultValue={[60]} />)
 
     assert.equal(thumbs(html)[0].get('value'), '30')
   })
 
-  it("passes the caller's attributes to the root", async () => {
-    let html = await renderToString(
-      <SliderRoot aria-label="Volume" class="volume" dir="rtl" data-testid="volume" style={{ maxWidth: '20rem' }} />,
-    )
-    let root = part(html, 'slider')
-
-    assert.match(root.get('class') ?? '', /\bvolume\b/)
-    assert.equal(root.get('dir'), 'rtl')
-    assert.equal(root.get('data-testid'), 'volume')
-    assert.match(root.get('style') ?? '', /max-width: 20rem/)
-  })
-
   it('fails the render with a developer error for an invalid range or value', async () => {
-    await assert.rejects(renderToString(<Slider aria-label="Volume" min={5} max={5} />), SliderError)
-    await assert.rejects(renderToString(<Slider aria-label="Volume" defaultValue={Number.NaN} />), SliderError)
+    await assert.rejects(renderToString(<Range min={5} max={5} />), SliderError)
+    await assert.rejects(renderToString(<Range defaultValue={Number.NaN} />), SliderError)
   })
 })

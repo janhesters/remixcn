@@ -2,18 +2,23 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn) and Base UI (MIT, Copyright (c) 2019 Material-UI SAS).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { clientEntry, css, on, ref } from 'remix/component'
-import type { Dispatched, Handle, Props } from 'remix/component'
+import { attrs, createMixin, css, on, ref } from 'remix/component'
+import type { Handle, MixInput, Props, RemixNode } from 'remix/component'
 
+import { drag, dragCancelType, dragEndType, dragMoveType, dragStartType } from '#remixcn/lib/gesture.ts'
+import type { Drag as GestureDrag, DragMoveEvent, DragStartEvent } from '#remixcn/lib/gesture.ts'
+import { controllable, createRegistry, defineChangeEvent, registerPart } from '#remixcn/lib/state.ts'
+import type { ChangeEventOf, Registry } from '#remixcn/lib/state.ts'
 import { focusRing, mergeStyles, transition } from '#remixcn/lib/styles.ts'
 import type { Styles } from '#remixcn/lib/styles.ts'
 
-// Each thumb is a native <input type="range">: it carries the slider role, the
-// value, keyboard focus and the form value, and it works before hydration and
-// without JavaScript. The thumbs of a range sit on top of each other over one
-// track. Once the slider hydrates, a small adapter takes over the pointer and
-// the keys, so thumbs keep their order, snap the same way in every browser,
-// and the range between them follows.
+// Each thumb is a native <input type="range"> you render: it carries the
+// slider role, the value, keyboard focus and the form value, and it works
+// before hydration and without JavaScript. The thumbs of a range sit on top
+// of each other over one track. Once the slider runs, its root takes the
+// pointer through drag() and its thumbs take the keys, so thumbs keep their
+// order, snap the same way in every browser, and the range between them
+// follows. slider.Context holds the values the parts share.
 
 export type SliderOrientation = 'horizontal' | 'vertical'
 
@@ -203,15 +208,31 @@ function fraction(value: number, range: SliderRange) {
   return precise((value - range.min) / (range.max - range.min), { ...range, min: 0, step: 1e-6 })
 }
 
-// Events
+function sameValues(a: readonly number[], b: readonly number[]) {
+  return a.length === b.length && a.every((value, index) => value === b[index])
+}
 
-const sliderChangeType = 'remixcn:slider-change' as const
-const sliderCommitType = 'remixcn:slider-commit' as const
+/** Which thumb a press at this value moves: the nearest, or, among thumbs on the same value, the one on the pressed side. */
+function closestThumb(values: readonly number[], value: number): { index: number; tied: number[] } | undefined {
+  let distances = values.map((item) => Math.abs(item - value))
+  let nearest = Math.min(...distances)
+  let candidates = distances.flatMap((distance, index) => (distance === nearest ? [index] : []))
+  let first = candidates[0]
+  let last = candidates.at(-1)
+  if (first === undefined || last === undefined) return undefined
+  let firstValue = values[first]
+  if (first === last || firstValue === undefined || values[last] !== firstValue) return { index: first, tied: [] }
+  if (value > firstValue) return { index: last, tied: [] }
+  if (value < firstValue) return { index: first, tied: [] }
+  return { index: first, tied: candidates }
+}
+
+// Events
 
 /**
  * What moved the thumbs: a key, a press on the track, a drag, a canceled drag
  * returning to where it started, a native input event (such as assistive
- * technology), or a form reset.
+ * technology, or a value set before the script ran), or a form reset.
  */
 export type SliderChangeReason = 'keyboard' | 'track-press' | 'drag' | 'cancel' | 'input' | 'reset'
 
@@ -219,79 +240,45 @@ export type SliderChangeReason = 'keyboard' | 'track-press' | 'drag' | 'cancel' 
 export type SliderCommitReason = 'keyboard' | 'track-press' | 'drag' | 'input'
 
 /**
- * Bubbles from the slider each time its values change, also while a thumb is
- * dragged. A controlled slider shows the new values only once its value prop
- * does. index is the thumb that moved, or -1 for a reset.
+ * Proposes new values, from the slider's root, each time they change, also
+ * while a thumb is dragged. It bubbles, and `preventDefault()` keeps the
+ * current values. A controlled slider shows the new values only once its
+ * `value` does. `index` is the thumb that moved, or -1 for a reset.
  */
-export class SliderChangeEvent extends Event {
-  readonly values: readonly number[]
-  readonly index: number
-  readonly reason: SliderChangeReason
+export const SliderChangeEvent = defineChangeEvent(
+  'remixcn:slider-change',
+  (values: readonly number[], index: number, reason: SliderChangeReason) => ({ values, index, reason }),
+)
+export type SliderChangeEvent = ChangeEventOf<typeof SliderChangeEvent>
 
-  constructor(values: readonly number[], index: number, reason: SliderChangeReason) {
-    super(sliderChangeType, { bubbles: true })
-    this.values = values
-    this.index = index
-    this.reason = reason
-  }
-}
+/** Listens for SliderChangeEvent on the element it's mixed into and inside it: mix={onSliderChange((event) => …)}. */
+export const onSliderChange = SliderChangeEvent.on
 
 /**
- * Bubbles from the slider when the user settles on values: after each key,
- * and when a press or drag ends. A canceled drag commits nothing.
+ * Tells, from the slider's root, that the user settled on values: after each
+ * key, and when a press or drag ends. A canceled drag commits nothing. It
+ * bubbles. The change is done by then, so `preventDefault()` changes nothing.
  */
-export class SliderCommitEvent extends Event {
-  readonly values: readonly number[]
-  readonly index: number
-  readonly reason: SliderCommitReason
+export const SliderCommitEvent = defineChangeEvent(
+  'remixcn:slider-commit',
+  (values: readonly number[], index: number, reason: SliderCommitReason) => ({ values, index, reason }),
+)
+export type SliderCommitEvent = ChangeEventOf<typeof SliderCommitEvent>
 
-  constructor(values: readonly number[], index: number, reason: SliderCommitReason) {
-    super(sliderCommitType, { bubbles: true })
-    this.values = values
-    this.index = index
-    this.reason = reason
-  }
-}
+/** Listens for SliderCommitEvent on the element it's mixed into and inside it: mix={onSliderCommit((event) => …)}. */
+export const onSliderCommit = SliderCommitEvent.on
 
-declare global {
-  interface HTMLElementEventMap {
-    [sliderChangeType]: SliderChangeEvent
-    [sliderCommitType]: SliderCommitEvent
-  }
-}
+// The Context
 
-type SliderEventHandler<event extends Event, target extends HTMLElement> = (
-  event: Dispatched<event, target>,
-  signal: AbortSignal,
-) => void | Promise<void>
-
-/** Listens for SliderChangeEvent on the slider or any ancestor: mix={onSliderChange((event) => …)}. */
-export function onSliderChange<target extends HTMLElement>(
-  handler: SliderEventHandler<SliderChangeEvent, target>,
-  capture?: boolean,
-): ReturnType<typeof on<target, typeof sliderChangeType>> {
-  return on(sliderChangeType, handler, capture)
-}
-
-/** Listens for SliderCommitEvent on the slider or any ancestor: mix={onSliderCommit((event) => …)}. */
-export function onSliderCommit<target extends HTMLElement>(
-  handler: SliderEventHandler<SliderCommitEvent, target>,
-  capture?: boolean,
-): ReturnType<typeof on<target, typeof sliderCommitType>> {
-  return on(sliderCommitType, handler, capture)
-}
-
-// Props
-
-export interface SliderProps {
+export interface SliderContextProps {
   /**
    * The controlled value: a number for one thumb, or one number per thumb.
    * The slider then shows only this value, and asks for changes with
    * SliderChangeEvent.
    */
-  value?: number | number[]
+  value?: number | readonly number[]
   /** The starting value when the slider owns it, and the value a form reset returns to. One thumb at min by default. */
-  defaultValue?: number | number[]
+  defaultValue?: number | readonly number[]
   min?: number
   max?: number
   step?: number
@@ -307,34 +294,423 @@ export interface SliderProps {
    */
   thumbCollisionBehavior?: 'push' | 'none'
   orientation?: SliderOrientation
+  /** Disables every thumb, so the form leaves their values out. A disabled fieldset disables them too. */
   disabled?: boolean
-  /** The form field name. Each thumb submits its own value under it, from the lowest to the highest. */
-  name?: string
-  /** The id of a form the slider belongs to when it sits outside it. */
-  form?: string
-  /** The first thumb's id, so a <label for> names it. */
-  id?: string
-  /** Names one thumb, or the group of several thumbs and each thumb without its own label. */
-  'aria-label'?: string
-  /** The id of visible text that names one thumb, or the group and each thumb without its own label. */
-  'aria-labelledby'?: string
-  /** The id of text that describes every thumb, such as a hint. */
-  'aria-describedby'?: string
-  /** One name per thumb, such as ['Minimum price', 'Maximum price']. Several thumbs need them to tell them apart. */
-  thumbLabels?: string[]
   /** Formats each value for screen readers, such as { style: 'currency', currency: 'EUR' }. */
   format?: Intl.NumberFormatOptions
   /** The locale of format. Set it to render the same text on the server and in the browser. */
   locale?: string
-  class?: string
-  style?: Props<'div'>['style']
-  dir?: 'ltr' | 'rtl' | 'auto'
-  [data: `data-${string}`]: string | number | boolean | undefined
+  children?: RemixNode
 }
 
-export interface SliderRootProps extends SliderProps {
-  /** Your mixins for the root element, such as css(), on() or onSliderChange(). */
-  mix?: Props<'div'>['mix']
+type Drag = {
+  /** The thumb that moves, or the first of the thumbs that sit on the same value until the pointer picks a side. */
+  index: number
+  tied: number[]
+  startValues: readonly number[]
+  reason: 'track-press' | 'drag'
+}
+
+interface SliderState {
+  /** The values the thumbs show, one per thumb, from the lowest to the highest. */
+  readonly values: readonly number[]
+  readonly range: SliderRange
+  readonly orientation: SliderOrientation
+  readonly disabled: boolean
+  /** The thumb the pointer drags, if any. */
+  readonly dragging: number | undefined
+  readonly formatter: Intl.NumberFormat | undefined
+  readonly thumbs: Registry<{ index: number }>
+  attachRoot(node: HTMLElement, signal: AbortSignal): void
+  connectDrag(drag: GestureDrag, signal: AbortSignal): void
+  isDisabled(): boolean
+  press(event: DragStartEvent): void
+  move(event: DragMoveEvent): void
+  release(): void
+  cancel(): void
+  key(event: KeyboardEvent, index: number): void
+  nativeInput(event: Event, index: number): void
+  nativeChange(event: Event, index: number): void
+}
+
+interface ContextReader {
+  readonly context: { get(component: any): unknown }
+}
+
+function getSliderState(handle: ContextReader, part: string): SliderState {
+  let state = handle.context.get(SliderContext) as SliderState | undefined
+  if (!state) throw new SliderError(`${part} must sit inside slider.Context`)
+  return state
+}
+
+const ownEvents = new WeakSet<Event>()
+
+function isRtl(element: Element) {
+  return getComputedStyle(element).direction === 'rtl'
+}
+
+/**
+ * Holds the values, the range and the drag that a slider's root, track, range
+ * and thumbs share. It renders no element.
+ */
+function SliderContext(handle: Handle<SliderContextProps, SliderState>) {
+  let range = getSliderRange(handle.props)
+  let controlled: number[] | undefined
+  // The value a controlled slider first rendered, which a reset returns to without a defaultValue.
+  let initialControlled: number[] | undefined
+  // The values the thumbs show: the Context's own or the owner's, or the ones the
+  // user moved to since the owner last rendered.
+  let current: number[] = []
+  let root: HTMLElement | null = null
+  let gesture: GestureDrag | null = null
+  let drag: Drag | undefined
+  let hydrated = false
+  // What the next SliderChangeEvent says moved the thumbs.
+  let pending: { index: number; reason: SliderChangeReason } = { index: -1, reason: 'input' }
+  let thumbs = createRegistry<{ index: number }>({ signal: handle.signal })
+  // The thumbs whose native input moved the slider since their last change
+  // event, which then commits them. A canceled native input leaves nothing to commit.
+  let nativeMoved = new Set<number>()
+
+  let update = () => {
+    if (!handle.signal.aborted) void handle.update()
+  }
+
+  let value = controllable<number[]>({
+    value: () => controlled,
+    defaultValue: normalizeSliderValues(handle.props.defaultValue ?? range.min, range),
+    change: (next) => new SliderChangeEvent(next, pending.index, pending.reason),
+    update,
+    equal: sameValues,
+  })
+
+  function inputs() {
+    let found: HTMLInputElement[] = []
+    for (let { node, item } of thumbs.entries()) {
+      if (node instanceof HTMLInputElement) found[item.index] = node
+    }
+    return found
+  }
+
+  // A disabled fieldset disables the inputs natively, without the disabled prop.
+  function isDisabled() {
+    return Boolean(handle.props.disabled) || inputs().some((input) => input?.matches(':disabled'))
+  }
+
+  /** Writes the shown values into the inputs, which a reset, a native event or a canceled change may have changed. */
+  function syncInputs() {
+    let found = inputs()
+    current.forEach((item, index) => {
+      let input = found[index]
+      if (input && input.value !== String(item)) input.value = String(item)
+    })
+  }
+
+  function dispatchNative(input: HTMLInputElement | undefined, type: 'input' | 'change') {
+    if (!input) return
+    let event = new Event(type, { bubbles: true })
+    ownEvents.add(event)
+    input.dispatchEvent(event)
+  }
+
+  /**
+   * Proposes new values with a SliderChangeEvent. Unless a listener cancels
+   * it, the inputs and listeners see them at once, and an uncontrolled slider
+   * keeps them. A controlled slider returns to its value unless its owner
+   * renders the new one.
+   */
+  function change(next: readonly number[], index: number, reason: SliderChangeReason, native = false) {
+    if (sameValues(next, current)) return false
+    let values = [...next]
+    let found = inputs()
+    pending = { index, reason }
+    let target: EventTarget = root ?? found[Math.max(index, 0)] ?? new EventTarget()
+    if (!value.set(values, target)) {
+      syncInputs()
+      return false
+    }
+    let moved = values.flatMap((item, thumb) => (item === current[thumb] ? [] : [thumb]))
+    current = values
+    values.forEach((item, thumb) => {
+      let input = found[thumb]
+      if (input && input.value !== String(item)) input.value = String(item)
+    })
+    // A push moves neighbours too, and each input that moved tells its own listeners.
+    if (!native && index >= 0) for (let thumb of moved) dispatchNative(found[thumb], 'input')
+    update()
+    return true
+  }
+
+  function commit(index: number, reason: SliderCommitReason, native = false, moved: readonly number[] = [index]) {
+    let found = inputs()
+    if (!native) for (let thumb of moved) dispatchNative(found[thumb], 'change')
+    let target: EventTarget = root ?? found[index] ?? new EventTarget()
+    target.dispatchEvent(new SliderCommitEvent([...current], index, reason))
+  }
+
+  function endDrag() {
+    if (!drag) return
+    drag = undefined
+    update()
+  }
+
+  // Returns every thumb to where the drag started, also the neighbours it pushed.
+  function cancelDrag() {
+    if (!drag) return
+    let { startValues, index } = drag
+    endDrag()
+    if (handle.signal.aborted || index >= current.length || startValues.length !== current.length) return
+    change(normalizeSliderValues(startValues, range), index, 'cancel')
+  }
+
+  function valueAt(clientX: number, clientY: number) {
+    if (!root) return range.min
+    let rect = root.getBoundingClientRect()
+    let first = inputs()[0]
+    let vertical = state.orientation === 'vertical'
+    let size = vertical ? rect.width : rect.height
+    if (first) {
+      let inputRect = first.getBoundingClientRect()
+      size = vertical ? inputRect.width : inputRect.height
+    }
+
+    let along: number
+    if (vertical) {
+      along = (rect.bottom - clientY - size / 2) / (rect.height - size)
+    } else {
+      along = (clientX - rect.left - size / 2) / (rect.width - size)
+      if (isRtl(root)) along = 1 - along
+    }
+    let clamped = Math.min(Math.max(Number.isFinite(along) ? along : 0, 0), 1)
+    return range.min + clamped * (range.max - range.min)
+  }
+
+  function moveTo(target: number, reason: 'track-press' | 'drag') {
+    if (!drag) return
+    let firstTied = drag.tied[0]
+    let lastTied = drag.tied.at(-1)
+    if (firstTied !== undefined && lastTied !== undefined) {
+      let tiedValue = current[firstTied]
+      let snapped = snapSliderValue(target, range)
+      if (snapped === tiedValue) return
+      drag.index = tiedValue !== undefined && snapped > tiedValue ? lastTied : firstTied
+      drag.tied = []
+      inputs()[drag.index]?.focus({ preventScroll: true })
+    }
+    let collision = handle.props.thumbCollisionBehavior ?? 'push'
+    let move = collision === 'push' ? pushSliderThumb : moveSliderThumb
+    if (change(move(current, drag.index, target, range), drag.index, reason)) drag.reason = reason
+  }
+
+  function keyTarget(event: KeyboardEvent, index: number): number | undefined {
+    let rtl = state.orientation === 'horizontal' && isRtl(event.currentTarget as Element)
+    let size = event.shiftKey ? Math.max(range.largeStep, range.step) : range.step
+    let item = current[index]
+    if (item === undefined) return undefined
+    let { lower, upper } = getThumbBounds(current, index, range)
+
+    switch (event.key) {
+      case 'ArrowUp':
+        return item + size
+      case 'ArrowDown':
+        return item - size
+      case 'ArrowRight':
+        return rtl ? item - size : item + size
+      case 'ArrowLeft':
+        return rtl ? item + size : item - size
+      case 'PageUp':
+        return item + Math.max(range.largeStep, range.step)
+      case 'PageDown':
+        return item - Math.max(range.largeStep, range.step)
+      case 'Home':
+        return lower
+      case 'End':
+        return upper
+    }
+  }
+
+  // A reset returns to defaultValue, or to the value a controlled slider first
+  // rendered. A slider whose number of thumbs changed since keeps its values.
+  function resetValues() {
+    let { defaultValue } = handle.props
+    let values =
+      defaultValue !== undefined
+        ? normalizeSliderValues(defaultValue, range)
+        : (initialControlled ?? normalizeSliderValues(range.min, range))
+    return values.length === current.length ? values : current
+  }
+
+  // Before hydration, the native inputs work on their own. Values the user set
+  // then become an uncontrolled slider's own once it hydrates, announced as input.
+  function adoptInputs() {
+    let dom = inputs()
+      .slice(0, current.length)
+      .map((input) => Number(input?.value))
+    if (!value.controlled && dom.length === current.length && dom.every(Number.isFinite)) {
+      let adopted = normalizeSliderValues(dom, range)
+      let moved = adopted.flatMap((item, thumb) => (item === current[thumb] ? [] : [thumb]))
+      let index = moved[0]
+      if (index !== undefined && change(adopted, index, 'input', true)) {
+        // Remix replays each edited input's change, which commits it.
+        for (let thumb of moved) nativeMoved.add(thumb)
+        return
+      }
+    }
+    syncInputs()
+  }
+
+  // Proposes a value a thumb's native input took, kept inside its bounds.
+  function proposeNative(index: number, raw: number) {
+    let next = moveSliderThumb(current, index, raw, range)
+    if (sameValues(next, current)) return syncInputs()
+    if (change(next, index, 'input', true)) nativeMoved.add(index)
+    else nativeMoved.delete(index)
+  }
+
+  // A form reset returns each input to its default value. The slider follows
+  // once the reset has finished, and tells a controlled owner. A listener may
+  // cancel the reset after this one runs, so the slider checks afterwards.
+  function onReset(event: Event) {
+    let form = inputs().find(Boolean)?.form
+    if (!form || event.target !== form) return
+    let timer = setTimeout(() => {
+      if (handle.signal.aborted || event.defaultPrevented) return
+      cancelDrag()
+      if (!change(resetValues(), -1, 'reset')) syncInputs()
+    })
+    handle.signal.addEventListener('abort', () => clearTimeout(timer), { once: true })
+  }
+
+  handle.queueTask(() => {
+    document.addEventListener('reset', onReset, { capture: true, signal: handle.signal })
+  })
+
+  let state: SliderState = {
+    get values() {
+      return current
+    },
+    get range() {
+      return range
+    },
+    get orientation() {
+      return handle.props.orientation ?? 'horizontal'
+    },
+    get disabled() {
+      return Boolean(handle.props.disabled)
+    },
+    get dragging() {
+      return drag && drag.tied.length === 0 ? drag.index : undefined
+    },
+    get formatter() {
+      let { format, locale } = handle.props
+      return format ? new Intl.NumberFormat(locale, format) : undefined
+    },
+    thumbs,
+    attachRoot(node, signal) {
+      root = node
+      signal.addEventListener('abort', () => {
+        if (root === node) root = null
+      })
+    },
+    connectDrag(next, signal) {
+      gesture = next
+      signal.addEventListener('abort', () => {
+        if (gesture === next) gesture = null
+      })
+    },
+    isDisabled,
+    press(event) {
+      if (drag || isDisabled()) return void gesture?.cancel()
+      // Keeps the native input from dragging or taking focus itself, and the page from selecting text.
+      event.pointerEvent?.preventDefault()
+      let target = valueAt(event.clientX, event.clientY)
+      let closest = closestThumb(current, target)
+      if (!closest) return void gesture?.cancel()
+      let { index, tied } = closest
+      drag = { index, tied, startValues: current, reason: 'track-press' }
+      inputs()[index]?.focus({ preventScroll: true })
+      moveTo(target, 'track-press')
+      update()
+    },
+    move(event) {
+      if (!drag) return
+      if (isDisabled()) return void gesture?.cancel()
+      moveTo(valueAt(event.clientX, event.clientY), 'drag')
+    },
+    release() {
+      if (!drag) return
+      if (isDisabled()) return cancelDrag()
+      let { index, startValues, reason } = drag
+      endDrag()
+      let moved = current.flatMap((item, thumb) => (item === startValues[thumb] ? [] : [thumb]))
+      if (moved.length > 0) commit(index, reason, false, moved)
+    },
+    cancel: cancelDrag,
+    key(event, index) {
+      if (isDisabled() || event.altKey || event.ctrlKey || event.metaKey) return
+      let target = keyTarget(event, index)
+      if (target === undefined) return
+      event.preventDefault()
+      if (change(moveSliderThumb(current, index, target, range), index, 'keyboard')) commit(index, 'keyboard')
+    },
+    // Assistive technology may set a native range input's value and fire input
+    // and change itself. The slider keeps that value inside the thumb's bounds.
+    nativeInput(event, index) {
+      if (ownEvents.has(event)) return
+      proposeNative(index, Number((event.currentTarget as HTMLInputElement).value))
+    },
+    // A native change commits only what its input moved, so a canceled edit commits nothing.
+    nativeChange(event, index) {
+      if (ownEvents.has(event)) return
+      let raw = Number((event.currentTarget as HTMLInputElement).value)
+      if (raw !== current[index]) proposeNative(index, raw)
+      if (nativeMoved.delete(index)) commit(index, 'input', true)
+    },
+  }
+
+  handle.context.set(state)
+
+  return () => {
+    let { value: owned, min, max, step, largeStep, minStepsBetweenValues, disabled } = handle.props
+    range = getSliderRange({ min, max, step, largeStep, minStepsBetweenValues })
+    controlled = owned === undefined ? undefined : normalizeSliderValues(owned, range)
+    if (controlled) initialControlled ??= controlled
+    current = controlled ?? normalizeSliderValues(value.value, range)
+    // A changed range clamps an uncontrolled slider's own value, which keeps
+    // the clamp when the range opens again. Nothing hears this change.
+    if (!controlled && !sameValues(current, value.value)) {
+      let clamped = current
+      handle.queueTask(() => {
+        if (value.controlled || !sameValues(clamped, current)) return
+        pending = { index: -1, reason: 'input' }
+        value.set(clamped, new EventTarget())
+      })
+    }
+
+    // New props may end a drag: disabling cancels it, and a thumb the owner
+    // removed ends it where the owner's value is, without restoring old values.
+    if (drag && disabled) handle.queueTask(() => gesture?.cancel() || cancelDrag())
+    else if (drag && [drag.index, ...drag.tied].some((index) => index >= current.length)) {
+      let ended = drag
+      handle.queueTask(() => {
+        if (drag !== ended) return
+        drag = undefined
+        // The gesture's cancel finds no drag to restore.
+        gesture?.cancel()
+        update()
+      })
+    }
+    // The slider writes each input's value itself after a render. A value prop
+    // would let the runtime restore the server's value on hydration, over one
+    // the user set before.
+    handle.queueTask(() => {
+      if (hydrated) return syncInputs()
+      hydrated = true
+      adoptInputs()
+    })
+
+    return handle.props.children
+  }
 }
 
 // Styles
@@ -342,7 +718,7 @@ export interface SliderRootProps extends SliderProps {
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const vertical = '&[data-orientation="vertical"]'
 const thumbSize = 'var(--slider-thumb-size)'
-// The control takes presses on a band at least WCAG 2.2's 24px target size
+// The root takes presses on a band at least WCAG 2.2's 24px target size
 // across, wider than shadcn's 12px thumb, which it centers.
 const bandSize = `max(24px, ${thumbSize})`
 // Where a thumb's input starts across the band, so the thumb sits in its middle.
@@ -350,15 +726,10 @@ const inset = `calc(50% - ${thumbSize} / 2)`
 // Where the center of a thumb sits at a fraction of the range. A native thumb
 // stays inside its input, so its center moves half a thumb in from each end.
 const center = (fraction: string) => `calc(${thumbSize} / 2 + ${fraction} * (100% - ${thumbSize}))`
+const disabledThumbs = ':has(> input[data-slot="slider-thumb"]:disabled)'
 
-const rootStyles = css({
+const rootRule = css({
   '--slider-thumb-size': '0.75rem',
-  display: 'block',
-  width: '100%',
-  [vertical]: { display: 'inline-block', width: 'auto', height: '100%' },
-})
-
-const controlStyles = css({
   position: 'relative',
   display: 'flex',
   alignItems: 'center',
@@ -369,18 +740,19 @@ const controlStyles = css({
   touchAction: 'pan-y',
   userSelect: 'none',
   [vertical]: {
+    display: 'inline-flex',
     flexDirection: 'column',
     width: bandSize,
     height: '100%',
     minHeight: space(40),
     touchAction: 'pan-x',
   },
-  // Matches disabledState in styles.ts, on the control, so the thumbs dim once.
+  // Matches disabledState in styles.ts, on the root, so the thumbs dim once.
   // A disabled fieldset disables the inputs without the disabled prop.
-  '&[data-disabled], &:has(> input:disabled)': { cursor: 'not-allowed', opacity: 0.5 },
+  [`&[data-disabled], &${disabledThumbs}`]: { cursor: 'not-allowed', opacity: 0.5 },
 })
 
-const trackStyles = css({
+const trackRule = css({
   position: 'relative',
   flexGrow: 1,
   width: '100%',
@@ -393,7 +765,7 @@ const trackStyles = css({
   '@media (forced-colors: active)': { border: '1px solid CanvasText' },
 })
 
-const rangeStyles = css({
+const rangeRule = css({
   position: 'absolute',
   insetBlock: 0,
   insetInlineStart: center('var(--slider-start)'),
@@ -409,7 +781,7 @@ const rangeStyles = css({
   [`${vertical}[data-from-start]`]: { bottom: 0 },
   '@media (forced-colors: active)': {
     backgroundColor: 'Highlight',
-    '&[data-disabled], :where([data-slot="slider-control"]:has(> input:disabled)) &': { backgroundColor: 'GrayText' },
+    [`&[data-disabled], :where([data-slot="slider"]${disabledThumbs}) &`]: { backgroundColor: 'GrayText' },
   },
 })
 
@@ -442,7 +814,7 @@ function thumbPart(part: '::-webkit-slider-thumb' | '::-moz-range-thumb'): Style
   return mergeStyles(styles, focusRing(`&:focus-visible${part}`))
 }
 
-const thumbStyles = css(
+const thumbRule = css(
   mergeStyles(
     {
       // Each input spans the whole track and is as tall as its thumb, so the
@@ -475,464 +847,159 @@ const thumbStyles = css(
   ),
 )
 
-// The adapter
+// The role mixins
 
-type Drag = {
-  pointerId: number
-  /** The thumb that moves, or the thumbs that sit on the same value until the pointer picks a side. */
-  index: number
-  tied: number[]
-  startValues: readonly number[]
-  reason: 'track-press' | 'drag'
-  controller: AbortController
+function stateAttributes(state: SliderState) {
+  let wiring: Record<string, string> = { 'data-orientation': state.orientation }
+  if (state.disabled) wiring['data-disabled'] = ''
+  return wiring
 }
 
-const ownEvents = new WeakSet<Event>()
+type StyleProp = Props<'div'>['style']
 
-function sameValues(a: readonly number[], b: readonly number[]) {
-  return a.length === b.length && a.every((value, index) => value === b[index])
-}
-
-/** Which thumb a press at this value moves: the nearest, or, among thumbs on the same value, the one on the pressed side. */
-function closestThumb(values: readonly number[], value: number): { index: number; tied: number[] } | undefined {
-  let distances = values.map((item) => Math.abs(item - value))
-  let nearest = Math.min(...distances)
-  let candidates = distances.flatMap((distance, index) => (distance === nearest ? [index] : []))
-  let first = candidates[0]
-  let last = candidates.at(-1)
-  if (first === undefined || last === undefined) return undefined
-  let firstValue = values[first]
-  if (first === last || firstValue === undefined || values[last] !== firstValue) return { index: first, tied: [] }
-  if (value > firstValue) return { index: last, tied: [] }
-  if (value < firstValue) return { index: first, tied: [] }
-  return { index: first, tied: candidates }
-}
-
-/**
- * The slider, for use inside a component that hydrates, such as your own
- * client entry. It takes mixins for its root. Render Slider instead in
- * server-rendered UI.
- */
-export function SliderRoot(handle: Handle<SliderRootProps>) {
-  let uncontrolled: number[] | undefined
-  // The value a controlled slider first rendered, which a reset returns to without a defaultValue.
-  let initialControlled: number[] | undefined
-  let current: number[] = []
-  let range: SliderRange = getSliderRange({})
-  let root: HTMLElement | undefined
-  let control: HTMLElement | undefined
-  let inputs: HTMLInputElement[] = []
-  let drag: Drag | undefined
-  let collision: SliderProps['thumbCollisionBehavior'] = 'push'
-  let hydrated = false
-
-  function isControlled() {
-    return handle.props.value !== undefined
-  }
-
-  // A reset returns to defaultValue, or to the value a controlled slider first
-  // rendered. A slider whose number of thumbs changed since keeps its values.
-  function resetValues() {
-    let { defaultValue } = handle.props
-    let values =
-      defaultValue !== undefined
-        ? normalizeSliderValues(defaultValue, range)
-        : (initialControlled ?? normalizeSliderValues(range.min, range))
-    return values.length === current.length ? values : current
-  }
-
-  // A disabled fieldset disables the inputs natively, without the disabled prop.
-  function isDisabled() {
-    return Boolean(handle.props.disabled) || inputs.some((input) => input?.matches(':disabled'))
-  }
-
-  function isRtl(element: Element) {
-    return getComputedStyle(element).direction === 'rtl'
-  }
-
-  /** Writes the shown values into the inputs, which a reset or a native event may have changed. */
-  function syncInputs() {
-    current.forEach((value, index) => {
-      let input = inputs[index]
-      if (input && input.value !== String(value)) input.value = String(value)
-    })
-  }
-
-  function dispatchNative(input: HTMLInputElement | undefined, type: 'input' | 'change') {
-    if (!input) return
-    let event = new Event(type, { bubbles: true })
-    ownEvents.add(event)
-    input.dispatchEvent(event)
-  }
-
-  /**
-   * Applies new values: an uncontrolled slider keeps them, and the inputs and
-   * listeners see them at once. A controlled slider returns to its value prop
-   * unless its owner renders the new one.
-   */
-  function change(next: readonly number[], index: number, reason: SliderChangeReason, native = false) {
-    if (sameValues(next, current)) return false
-    let values = [...next]
-    let moved = values.flatMap((value, thumb) => (value === current[thumb] ? [] : [thumb]))
-    if (!isControlled()) uncontrolled = values
-    current = values
-    values.forEach((value, thumb) => {
-      let input = inputs[thumb]
-      if (input && input.value !== String(value)) input.value = String(value)
-    })
-    // A push moves neighbours too, and each input that moved tells its own listeners.
-    if (!native && index >= 0) for (let thumb of moved) dispatchNative(inputs[thumb], 'input')
-    root?.dispatchEvent(new SliderChangeEvent(values, index, reason))
-    void handle.update().then(() => {
-      if (!handle.signal.aborted) syncInputs()
-    })
-    return true
-  }
-
-  function commit(index: number, reason: SliderCommitReason, native = false, moved: readonly number[] = [index]) {
-    if (!native) for (let thumb of moved) dispatchNative(inputs[thumb], 'change')
-    root?.dispatchEvent(new SliderCommitEvent([...current], index, reason))
-  }
-
-  function endDrag() {
-    if (!drag) return
-    let { controller, pointerId } = drag
-    drag = undefined
-    controller.abort()
-    if (control?.hasPointerCapture(pointerId)) control.releasePointerCapture(pointerId)
-    if (!handle.signal.aborted) void handle.update()
-  }
-
-  // Returns every thumb to where the drag started, also the neighbours it pushed.
-  function cancelDrag() {
-    if (!drag) return
-    let { startValues, index } = drag
-    endDrag()
-    if (handle.signal.aborted || index >= current.length || startValues.length !== current.length) return
-    change(normalizeSliderValues(startValues, range), index, 'cancel')
-  }
-
-  function valueAt(event: PointerEvent) {
-    let rect = control!.getBoundingClientRect()
-    let firstInput = inputs[0]
-    let orientation = handle.props.orientation ?? 'horizontal'
-    let size = orientation === 'vertical' ? rect.width : rect.height
-    if (firstInput) {
-      let inputRect = firstInput.getBoundingClientRect()
-      size = orientation === 'vertical' ? inputRect.width : inputRect.height
-    }
-
-    let along: number
-    if (orientation === 'vertical') {
-      along = (rect.bottom - event.clientY - size / 2) / (rect.height - size)
-    } else {
-      along = (event.clientX - rect.left - size / 2) / (rect.width - size)
-      if (isRtl(control!)) along = 1 - along
-    }
-    let clamped = Math.min(Math.max(Number.isFinite(along) ? along : 0, 0), 1)
-    return range.min + clamped * (range.max - range.min)
-  }
-
-  function moveTo(value: number, reason: 'track-press' | 'drag') {
-    if (!drag) return
-    let firstTied = drag.tied[0]
-    let lastTied = drag.tied.at(-1)
-    if (firstTied !== undefined && lastTied !== undefined) {
-      let tiedValue = current[firstTied]
-      let snapped = snapSliderValue(value, range)
-      if (snapped === tiedValue) return
-      drag.index = tiedValue !== undefined && snapped > tiedValue ? lastTied : firstTied
-      drag.tied = []
-      inputs[drag.index]?.focus({ preventScroll: true })
-    }
-    let move = collision === 'push' ? pushSliderThumb : moveSliderThumb
-    if (change(move(current, drag.index, value, range), drag.index, reason)) drag.reason = reason
-  }
-
-  function startDrag(event: PointerEvent) {
-    if (drag || !control || isDisabled()) return
-    if (event.pointerType === 'mouse' && event.button !== 0) return
-    // Keeps the native input from dragging or taking focus itself, and the page from selecting text.
-    event.preventDefault()
-
-    let value = valueAt(event)
-    let closest = closestThumb(current, value)
-    if (!closest) return
-    let { index, tied } = closest
-    let controller = new AbortController()
-    drag = { pointerId: event.pointerId, index, tied, startValues: current, reason: 'track-press', controller }
-    // Capture keeps the drag going outside the control. A script's synthetic
-    // pointer has no active pointer to capture, and still drags inside it.
-    try {
-      control.setPointerCapture(event.pointerId)
-    } catch {}
-    inputs[index]?.focus({ preventScroll: true })
-
-    let options = { signal: controller.signal }
-    let mine = (pointer: PointerEvent) => drag !== undefined && pointer.pointerId === drag.pointerId
-    control.addEventListener(
-      'pointermove',
-      (move) => {
-        if (!mine(move)) return
-        if (isDisabled()) return cancelDrag()
-        moveTo(valueAt(move), 'drag')
-      },
-      options,
-    )
-    control.addEventListener(
-      'pointerup',
-      (up) => {
-        if (!mine(up)) return
-        if (isDisabled()) return cancelDrag()
-        let { index: thumb, startValues, reason } = drag!
-        endDrag()
-        let moved = current.flatMap((value, index) => (value === startValues[index] ? [] : [index]))
-        if (moved.length > 0) commit(thumb, reason, false, moved)
-      },
-      options,
-    )
-    control.addEventListener('pointercancel', (cancel) => mine(cancel) && cancelDrag(), options)
-    control.addEventListener('lostpointercapture', (lost) => mine(lost) && cancelDrag(), options)
-
-    moveTo(value, 'track-press')
-    void handle.update()
-  }
-
-  function keyTarget(event: KeyboardEvent, index: number): number | undefined {
-    let orientation = handle.props.orientation ?? 'horizontal'
-    let rtl = orientation === 'horizontal' && isRtl(event.currentTarget as Element)
-    let size = event.shiftKey ? Math.max(range.largeStep, range.step) : range.step
-    let value = current[index]
-    if (value === undefined) return undefined
-    let { lower, upper } = getThumbBounds(current, index, range)
-
-    switch (event.key) {
-      case 'ArrowUp':
-        return value + size
-      case 'ArrowDown':
-        return value - size
-      case 'ArrowRight':
-        return rtl ? value - size : value + size
-      case 'ArrowLeft':
-        return rtl ? value + size : value - size
-      case 'PageUp':
-        return value + Math.max(range.largeStep, range.step)
-      case 'PageDown':
-        return value - Math.max(range.largeStep, range.step)
-      case 'Home':
-        return lower
-      case 'End':
-        return upper
-    }
-  }
-
-  function onKey(event: KeyboardEvent, index: number) {
-    if (isDisabled() || event.altKey || event.ctrlKey || event.metaKey) return
-    let target = keyTarget(event, index)
-    if (target === undefined) return
-    event.preventDefault()
-    if (change(moveSliderThumb(current, index, target, range), index, 'keyboard')) commit(index, 'keyboard')
-  }
-
-  // Assistive technology may set a native range input's value and fire input
-  // and change itself. The slider keeps that value inside the thumb's bounds.
-  function onNativeInput(event: Event, index: number) {
-    if (ownEvents.has(event)) return
-    let input = event.currentTarget as HTMLInputElement
-    let next = moveSliderThumb(current, index, Number(input.value), range)
-    if (!change(next, index, 'input', true)) syncInputs()
-  }
-
-  function onNativeChange(event: Event, index: number) {
-    if (ownEvents.has(event)) return
-    commit(index, 'input', true)
-  }
-
-  // Before hydration, the native inputs work on their own. Values the user set
-  // then become an uncontrolled slider's own once it hydrates.
-  function adoptInputs() {
-    let dom = inputs.slice(0, current.length).map((input) => Number(input?.value))
-    if (!isControlled() && dom.length === current.length && dom.every(Number.isFinite)) {
-      let adopted = normalizeSliderValues(dom, range)
-      if (!sameValues(adopted, current)) {
-        uncontrolled = adopted
-        current = adopted
-        void handle.update()
-      }
-    }
-    syncInputs()
-  }
-
-  // A form reset returns each input to its default value. The slider follows
-  // once the reset has finished, and tells a controlled owner. A listener may
-  // cancel the reset after this one runs, so the slider checks afterwards.
-  function onReset(event: Event) {
-    let form = inputs[0]?.form
-    if (!form || event.target !== form) return
-    let timer = setTimeout(() => {
-      if (handle.signal.aborted || event.defaultPrevented) return
-      cancelDrag()
-      if (!change(resetValues(), -1, 'reset')) syncInputs()
-    })
-    handle.signal.addEventListener('abort', () => clearTimeout(timer), { once: true })
-  }
-
-  handle.queueTask(() => {
-    document.addEventListener('reset', onReset, { capture: true, signal: handle.signal })
-    handle.signal.addEventListener('abort', () => drag?.controller.abort(), { once: true })
-  })
-
-  return () => {
-    let {
-      value,
-      defaultValue,
-      min,
-      max,
-      step,
-      largeStep,
-      minStepsBetweenValues,
-      thumbCollisionBehavior = 'push',
-      orientation = 'horizontal',
-      disabled = false,
-      name,
-      form,
-      id,
-      'aria-label': ariaLabel,
-      'aria-labelledby': ariaLabelledby,
-      'aria-describedby': ariaDescribedby,
-      thumbLabels,
-      format,
-      locale,
-      mix,
-      style,
-      ...rootProps
-    } = handle.props
-
-    range = getSliderRange({ min, max, step, largeStep, minStepsBetweenValues })
-    collision = thumbCollisionBehavior
-    if (value !== undefined) {
-      current = normalizeSliderValues(value, range)
-      initialControlled ??= current
-    } else {
-      uncontrolled = normalizeSliderValues(uncontrolled ?? defaultValue ?? range.min, range)
-      current = uncontrolled
-    }
-
-    // New props may end a drag: disabling cancels it, and a thumb the owner
-    // removed ends it where the owner's value is, without restoring old values.
-    if (drag && disabled) handle.queueTask(cancelDrag)
-    else if (drag && [drag.index, ...drag.tied].some((index) => index >= current.length)) handle.queueTask(endDrag)
-    // The slider writes each input's value itself after a render. A value prop
-    // would let the runtime restore the server's value on hydration, over one
-    // the user set before.
-    handle.queueTask(() => {
-      if (hydrated) return syncInputs()
-      hydrated = true
-      adoptInputs()
-    })
-
-    let multiple = current.length > 1
-    let first = current[0]
-    let last = current.at(-1)
-    let formatter = format ? new Intl.NumberFormat(locale, format) : undefined
-    let state = {
-      'data-orientation': orientation,
-      'data-disabled': disabled || undefined,
-      'data-dragging': drag ? true : undefined,
-    }
-    let fill = {
-      '--slider-start': String(multiple && first !== undefined ? fraction(first, range) : 0),
-      '--slider-end': String(last === undefined ? 0 : fraction(last, range)),
-    }
-    let fillText = Object.entries(fill)
+// The custom properties the range reads, after the caller's own style.
+function withFill(style: StyleProp, fill: Record<string, string>): StyleProp {
+  if (typeof style === 'string') {
+    let text = Object.entries(fill)
       .map(([property, amount]) => `${property}: ${amount}`)
       .join('; ')
-
-    return (
-      <div
-        {...rootProps}
-        data-slot="slider"
-        {...state}
-        role={multiple && (ariaLabel || ariaLabelledby) ? 'group' : undefined}
-        aria-label={multiple ? ariaLabel : undefined}
-        aria-labelledby={multiple ? ariaLabelledby : undefined}
-        style={typeof style === 'string' ? `${style}; ${fillText}` : { ...style, ...fill }}
-        mix={[
-          rootStyles,
-          ref((node, signal) => {
-            root = node
-            signal.addEventListener('abort', () => root === node && (root = undefined))
-          }),
-          mix,
-        ]}
-      >
-        <div
-          data-slot="slider-control"
-          {...state}
-          mix={[
-            controlStyles,
-            ref((node, signal) => {
-              control = node
-              signal.addEventListener('abort', () => control === node && (control = undefined))
-            }),
-            on<HTMLDivElement, 'pointerdown'>('pointerdown', startDrag),
-          ]}
-        >
-          <div data-slot="slider-track" {...state} mix={trackStyles}>
-            <div data-slot="slider-range" {...state} data-from-start={multiple ? undefined : true} mix={rangeStyles} />
-          </div>
-          {current.map((thumbValue, index) => {
-            let ownLabel = thumbLabels?.[index]
-            // The native min and max keep the shared track's geometry. A thumb
-            // whose neighbours narrow its bounds tells assistive technology.
-            let { lower, upper } = getThumbBounds(current, index, range)
-            return (
-              <input
-                key={index}
-                type="range"
-                data-slot="slider-thumb"
-                data-index={index}
-                {...state}
-                data-dragging={drag?.index === index ? true : undefined}
-                id={index === 0 ? id : undefined}
-                name={name}
-                form={form}
-                min={range.min}
-                max={range.max}
-                step={range.step}
-                defaultValue={String(thumbValue)}
-                disabled={disabled}
-                aria-label={ownLabel ?? ariaLabel}
-                aria-labelledby={ownLabel ? undefined : ariaLabelledby}
-                aria-describedby={ariaDescribedby}
-                aria-valuemin={lower !== range.min ? lower : undefined}
-                aria-valuemax={upper !== range.max ? upper : undefined}
-                aria-orientation={orientation === 'vertical' ? 'vertical' : undefined}
-                aria-valuetext={formatter?.format(thumbValue)}
-                mix={[
-                  thumbStyles,
-                  ref((node, signal) => {
-                    inputs[index] = node
-                    signal.addEventListener('abort', () => inputs[index] === node && delete inputs[index])
-                  }),
-                  on('keydown', (event) => onKey(event, index)),
-                  on('input', (event) => onNativeInput(event, index)),
-                  on('change', (event) => onNativeChange(event, index)),
-                ]}
-              />
-            )
-          })}
-        </div>
-      </div>
-    )
+    return style.trim() ? `${style.trim().replace(/;$/, '')}; ${text}` : text
   }
+  return { ...(style as object), ...fill } as StyleProp
 }
 
-/**
- * shadcn's Slider: one thumb for a number, one thumb per value for an array.
- * It hydrates by itself, so it works in server-rendered UI. Listen for
- * SliderChangeEvent and SliderCommitEvent on an ancestor, or read the form.
- */
-export const Slider = clientEntry(import.meta.url, function Slider(handle: Handle<SliderProps>) {
-  return () => <SliderRoot {...handle.props} />
+const rootRole = createMixin<HTMLElement>((handle) => (props) => {
+  let state = getSliderState(handle, 'slider.root()')
+  let { values, range } = state
+  let multiple = values.length > 1
+  let first = values[0]
+  let last = values.at(-1)
+  let wiring: Record<string, string> = stateAttributes(state)
+  if (state.dragging !== undefined) wiring['data-dragging'] = ''
+  // Several thumbs that the root names form a group, which screen readers announce.
+  let named = props['aria-label'] !== undefined || props['aria-labelledby'] !== undefined
+  if (multiple && named && props.role === undefined) wiring.role = 'group'
+  let fill = {
+    '--slider-start': String(multiple && first !== undefined ? fraction(first, range) : 0),
+    '--slider-end': String(last === undefined ? 0 : fraction(last, range)),
+  }
+
+  return (
+    <handle.element
+      {...wiring}
+      style={withFill(props.style, fill)}
+      mix={[
+        attrs({ 'data-slot': 'slider' }),
+        ref((node, signal) => getSliderState(handle, 'slider.root()').attachRoot(node, signal)),
+        drag({
+          // A press moves the nearest thumb at once, as Base UI's does.
+          threshold: 0,
+          disabled: state.disabled,
+          canStart: () => !getSliderState(handle, 'slider.root()').isDisabled(),
+          connect: (tracker, signal) => getSliderState(handle, 'slider.root()').connectDrag(tracker, signal),
+        }),
+        on(dragStartType, (event) => getSliderState(handle, 'slider.root()').press(event)),
+        on(dragMoveType, (event) => getSliderState(handle, 'slider.root()').move(event)),
+        on(dragEndType, () => getSliderState(handle, 'slider.root()').release()),
+        on(dragCancelType, () => getSliderState(handle, 'slider.root()').cancel()),
+      ]}
+    />
+  )
 })
+
+/**
+ * Makes your element the slider: it lays out the track and the thumbs inside
+ * it, takes every press and drag of the pointer, moves the nearest thumb, and
+ * announces SliderChangeEvent and SliderCommitEvent. Put the track and the
+ * thumbs directly inside it.
+ */
+function root(): MixInput<HTMLElement> {
+  return [rootRule, rootRole()]
+}
+
+const trackRole = createMixin<HTMLElement>((handle) => () => {
+  let state = getSliderState(handle, 'slider.track()')
+  return <handle.element {...stateAttributes(state)} mix={attrs({ 'data-slot': 'slider-track' })} />
+})
+
+/** Makes your element the track the thumbs move along. Put the range inside it. */
+function track(): MixInput<HTMLElement> {
+  return [trackRule, trackRole()]
+}
+
+const rangeRole = createMixin<HTMLElement>((handle) => () => {
+  let state = getSliderState(handle, 'slider.range()')
+  let wiring = stateAttributes(state)
+  // One thumb fills the track from its start; several fill it between the first and the last.
+  if (state.values.length <= 1) wiring['data-from-start'] = ''
+  return <handle.element {...wiring} mix={attrs({ 'data-slot': 'slider-range' })} />
+})
+
+/** Makes your element the filled part of the track: from its start to one thumb, or between the first and last of several. */
+function range(): MixInput<HTMLElement> {
+  return [rangeRule, rangeRole()]
+}
+
+const thumbRole = createMixin<HTMLInputElement, [index?: number]>((handle) => (...args) => {
+  let index = (args.length > 1 ? args[0] : undefined) ?? 0
+  let part = `slider.thumb(${index})`
+  let state = getSliderState(handle, part)
+  let { values, range } = state
+  let item = values[index]
+  if (item === undefined) {
+    throw new SliderError(
+      `${part} has no value: the slider holds ${values.length}, so its thumbs are 0 to ${values.length - 1}`,
+    )
+  }
+  // The native min and max keep the shared track's geometry. A thumb whose
+  // neighbours narrow its bounds tells assistive technology.
+  let { lower, upper } = getThumbBounds(values, index, range)
+  let wiring: Record<string, string | number | boolean> = stateAttributes(state)
+  wiring['data-index'] = index
+  if (state.dragging === index) wiring['data-dragging'] = ''
+  if (state.disabled) wiring.disabled = true
+  if (lower !== range.min) wiring['aria-valuemin'] = lower
+  if (upper !== range.max) wiring['aria-valuemax'] = upper
+  if (state.orientation === 'vertical') wiring['aria-orientation'] = 'vertical'
+  let text = state.formatter?.format(item)
+  if (text !== undefined) wiring['aria-valuetext'] = text
+
+  return (
+    <handle.element
+      type="range"
+      min={range.min}
+      max={range.max}
+      step={range.step}
+      // A value prop would let the runtime put the server's value back on
+      // hydration, over one the user set before. The Context writes it.
+      defaultValue={String(item)}
+      {...wiring}
+      mix={[
+        attrs({ 'data-slot': 'slider-thumb' }),
+        registerPart(state.thumbs, { index }),
+        on('keydown', (event) => getSliderState(handle, part).key(event, index)),
+        on('input', (event) => getSliderState(handle, part).nativeInput(event, index)),
+        on('change', (event) => getSliderState(handle, part).nativeChange(event, index)),
+      ]}
+    />
+  )
+})
+
+/**
+ * Makes your native `<input type="range">` the thumb at `index`, 0 by
+ * default, one per value. It keeps the slider role, the keyboard, the form
+ * value and its work before any script runs. Write its name, and its own
+ * `aria-label` where several thumbs need telling apart.
+ */
+function thumb(index?: number): MixInput<HTMLInputElement> {
+  return [thumbRule, thumbRole(index)]
+}
+
+/** Slider's Context and role mixins. */
+export const slider = {
+  Context: SliderContext,
+  root,
+  track,
+  range,
+  thumb,
+}

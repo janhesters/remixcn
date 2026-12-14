@@ -2,7 +2,7 @@
   "name": "slider",
   "type": "registry:ui",
   "title": "Slider",
-  "description": "One or more native range-input thumbs on a shared track: horizontal or vertical, right-to-left, keyboard and pointer, one form value per thumb.",
-  "registryDependencies": ["@remixcn/styles", "@remixcn/theme"],
+  "description": "A slider.Context and role mixins that make your own elements a slider: one or more native range-input thumbs on a shared track, horizontal or vertical, right-to-left, keyboard and pointer, one form value per thumb.",
+  "registryDependencies": ["@remixcn/gesture", "@remixcn/state", "@remixcn/styles", "@remixcn/theme"],
   "files": [{ "path": "registry/ui/slider.tsx", "type": "registry:ui", "target": "@ui/slider.tsx" }]
 }
