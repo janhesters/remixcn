@@ -2,7 +2,7 @@
 
 A row that shows media, a title, a description and actions about one thing. Items in a group form a list.
 
-- Source: `registry/ui/item.tsx`. Needs `registry/lib/theme.css`, `registry/lib/styles.ts` and `registry/ui/separator.tsx`.
+- Source: `registry/ui/item.tsx`, which exposes `registry/lib/item-mixins.ts`. Needs `registry/lib/theme.css`, `registry/lib/styles.ts`, `registry/lib/separator-mixins.ts` and `registry/ui/separator.tsx`.
 - Examples: `registry/examples/item-example.tsx`. Run them with `bun run display-examples`.
 - Upstream: shadcn/ui [`item.tsx`](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/item.tsx) and its [docs](https://ui.shadcn.com/docs/components/base/item).
 
@@ -10,49 +10,50 @@ A row that shows media, a title, a description and actions about one thing. Item
 
 ```tsx
 import { button } from '#remixcn/ui/button.tsx'
-import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle, itemVariants } from '#remixcn/ui/item.tsx'
+import { item } from '#remixcn/ui/item.tsx'
 
-<ItemGroup aria-label="Customers">
-  <Item variant="outline">
-    <ItemContent>
-      <ItemTitle>Acme Labs</ItemTitle>
-      <ItemDescription>3 open invoices</ItemDescription>
-    </ItemContent>
-    <ItemActions><button mix={button({ size: 'sm' })}>Remind</button></ItemActions>
-  </Item>
-</ItemGroup>
+<div role="list" aria-label="Customers" mix={item.group()}>
+  <div role="listitem" mix={item({ variant: 'outline' })}>
+    <div mix={item.content()}>
+      <h3 mix={item.title()}>Acme Labs</h3>
+      <p mix={item.description()}>3 open invoices</p>
+    </div>
+    <div mix={item.actions()}><button mix={button({ size: 'sm' })}>Remind</button></div>
+  </div>
+</div>
 ```
 
 ## API
 
-| Part | Renders | Notes |
-| --- | --- | --- |
-| `Item` | `<div>` | `variant`: `'default'`, `'outline'` or `'muted'`. `size`: `'default'`, `'sm'` or `'xs'`. In an `ItemGroup` it renders `role="listitem"`. A `role` you pass wins |
-| `itemVariants(options?)` | Mixins | The item look, `data-slot`, `data-variant` and `data-size` for another element, such as a link that is the whole row |
-| `ItemGroup` | `<div role="list">` | Name it with `aria-label` where it helps |
-| `ItemSeparator` | A horizontal Separator | Decorative by default, since a list holds only list items |
-| `ItemMedia` | `<div>` | `variant`: `'default'`, `'icon'` or `'image'`, which crops an image to a square that follows the item's size |
-| `ItemContent` | `<div>` | Takes the room the row has. On a row too narrow for 8rem, it wraps onto a line of its own. A second content part keeps its own width |
-| `ItemTitle` | `<div>`, or `<h1>`–`<h6>` with `level` | |
-| `ItemDescription` | `<p>` | Links are underlined |
-| `ItemActions` | `<div>` | Buttons or links at the end |
-| `ItemHeader`, `ItemFooter` | `<div>` | Full-width lines above and below the content |
+Each part is a mixin for the element you render. It adds its look and `data-slot`, unless your element names its own slot, and keeps every attribute, role and mixin of yours; a `css()` mixed in after it wins.
 
-Every part takes its native element's props and `mix`. `itemVariantNames` and `itemSizes` list the options.
+| Mixin | On | Notes |
+| --- | --- | --- |
+| `item(options?)` | A `<div>`, or an `<a>` that is the whole row | `variant`: `'default'`, `'outline'` or `'muted'`. `size`: `'default'`, `'sm'` or `'xs'`. Renders `data-variant` and `data-size` |
+| `item.group()` | A `<div>` | Give it `role="list"`, and a name with `aria-label` where it helps, when its items form a list |
+| `item.separator(options?)` | An `<hr>` or a `<div>` | A horizontal `separator()`, hidden from assistive technology, since a list holds only list items. `decorative: false` announces it outside a list |
+| `item.media(options?)` | A `<div>` | `variant`: `'default'`, `'icon'` or `'image'`, which crops an image to a square that follows the item's size |
+| `item.content()` | A `<div>` | Takes the room the row has. On a row too narrow for 8rem, it wraps onto a line of its own. A second content part keeps its own width |
+| `item.title()` | A `<div>`, or a heading such as an `<h3>` | A heading joins the document outline |
+| `item.description()` | A `<p>` | Links are underlined |
+| `item.actions()` | A `<div>` | Buttons or links at the end |
+| `item.header()`, `item.footer()` | A `<div>` | Full-width lines above and below the content |
+
+`itemVariantNames` and `itemSizes` list the options.
 
 ## Composition
 
-- **Link rows.** Use `itemVariants()` on a native `<a>`, so the whole row is one link. In a group, wrap it in an element with `role="listitem"`, since a link can't be a list item itself. The Group of links example shows it.
+- **Lists.** Write `role="list"` on the group and `role="listitem"` on each item where they form a list; the mixins add no role.
+- **Link rows.** Use `item()` on a native `<a>`, so the whole row is one link. In a group, wrap it in an element with `role="listitem"`, since a link with that role would no longer be a link. The Group of links example shows it.
 - **Media.** Give a decorative image `alt=""`; the title says what it is.
 
 ## Source and behavior map
 
 | Upstream | RemixCN | Notes |
 | --- | --- | --- |
-| `ItemGroup role="list"` | Same | |
-| `Item` without a role | `role="listitem"` inside a group | A list without list items fails WCAG's structure rules. Remix context tells the item it's in a group, also on the server |
-| `Item` with `render` | `itemVariants()` | |
-| `ItemSeparator` on Separator | Same, decorative | |
+| `ItemGroup role="list"` and its parts, components | `item.group()` and the other roles, mixins on the elements you render | You write `role="list"` and `role="listitem"`, also on the server |
+| `Item` with `render` | `item()` on your own element | |
+| `ItemSeparator` on Separator | `item.separator()` on `separator()`, decorative | |
 | Variants and sizes | Same names and measures | |
 | `focus-visible:ring-[3px]`, `outline-none` | The theme's 2px outline | Stays visible in forced colors |
 | `line-clamp-1` title, `line-clamp-2` description | Not clamped; long words break | So no text is lost on a narrow screen or with large text. Clamp with your own `css()` where the full text shows elsewhere |
@@ -63,4 +64,4 @@ Every part takes its native element's props and `mix`. `itemVariantNames` and `i
 
 ## Accessibility checks
 
-Automated: list and list item roles on the server, also for a caller's role; link rows navigate with Enter and show a focus ring also in forced colors; content wraps on a narrow row; title and description text are 4.5:1 or more in both themes; the page passes axe-core's WCAG 2.2 A and AA rules and fits 320px with text at 200%. This isn't an accessibility certification.
+Automated: each mixin on plain elements on the server and in the browser, with the caller's list roles and a link row that keeps its link role; link rows navigate with Enter and show a focus ring also in forced colors; content wraps on a narrow row; title and description text are 4.5:1 or more in both themes; the page passes axe-core's WCAG 2.2 A and AA rules and fits 320px with text at 200%. This isn't an accessibility certification.

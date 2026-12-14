@@ -52,7 +52,8 @@ shadcn's CLI asks before it replaces a file whose content differs, such as one t
 - A component is a function that takes a `handle` and returns a render function: `function Total(handle: Handle) { return () => <p>…</p> }`.
 - Style with `css()` from `remix/component` and the `mix` prop, never with `className` utilities or Tailwind. Read the theme's tokens, such as `var(--primary)`, `var(--text-sm)` and `calc(var(--spacing) * 4)`.
 - Wrap only a part that handles browser events in `clientEntry(...)`, with props that serialize to JSON.
-- Use the components before custom markup: `Field` and `label()` for form fields, `Alert` for callouts, `Separator` for rules, `badge()` for status.
+- Use the components before custom markup: `Field` and `label()` for form fields, `Alert` for callouts, `<hr mix={separator()} />` for rules, `badge()` for status.
+- A mixin gives a look and semantics, never list roles or headings: write them on your elements, such as `<div role="list" mix={item.group()}><div role="listitem"><a href="/plans/pro" mix={item({ variant: 'outline' })}><h4 mix={item.title()}>Pro</h4></a></div></div>`.
 - Build a dialog from your own elements: `<dialog.Context>` around a `<button mix={dialog.trigger()}>` and a `<dialog mix={dialog.content()}>` whose `<h2 mix={dialog.title()}>` names it. Name every close button, such as an icon-only `dialog.close({ corner: true })` with text only screen readers read. An alert dialog is the same with `<dialog.Context role="alertdialog">` and `alertDialog.content()`, with `autofocus` on its Cancel button so the browser focuses it before the script runs, and a sheet with `sheet.content({ side: 'right' })`. Name every Sheet and Drawer with its title part, or with `aria-label`. Mark an invalid control with `aria-invalid="true"` and point `aria-describedby` at its message.
 
 ## Theme
