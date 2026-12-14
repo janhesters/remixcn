@@ -46,23 +46,19 @@ function computed(page: Page, selector: string, property: string) {
     .evaluate((element, name) => getComputedStyle(element).getPropertyValue(name), property)
 }
 
-/** Reads one avatar: whether its image shows and is named, and its fallback text. */
+/** Reads one avatar: whether its image shows, and its fallback's text when it shows. */
 function avatarState(page: Page, selector: string) {
   return page
     .locator(selector)
     .first()
     .evaluate((root) => {
+      let shows = (element: Element | null) =>
+        !!element && getComputedStyle(element).display !== 'none' && getComputedStyle(element).visibility !== 'hidden'
       let image = root.querySelector('img')
       let fallback = root.querySelector('[data-slot="avatar-fallback"]')
       return {
-        image: !image
-          ? 'none'
-          : image.hidden
-            ? 'hidden'
-            : image.getAttribute('aria-hidden') === 'true'
-              ? 'unnamed'
-              : 'shown',
-        fallback: fallback ? fallback.textContent : null,
+        image: !image ? 'none' : shows(image) ? 'shown' : 'hidden',
+        fallback: shows(fallback) ? fallback!.textContent : null,
       }
     })
 }
@@ -105,7 +101,8 @@ describe('Display and feedback examples', () => {
 
     await picker.getByText('Photo: loaded.').waitFor()
     assert.deepEqual(await avatarState(page, avatar), { image: 'shown', fallback: null })
-    assert.equal(await picker.getByRole('img', { name: 'Clara Nilsson' }).count(), 1)
+    // A loaded image takes over the name from the fallback.
+    await picker.getByRole('img', { name: 'Clara Nilsson' }).waitFor()
 
     await picker.getByRole('button', { name: 'Use a broken link' }).click()
     await picker.getByText('Photo: error.').waitFor()
@@ -122,21 +119,42 @@ describe('Display and feedback examples', () => {
     assert.deepEqual(await avatarState(page, '[data-example-avatar="broken"]'), { image: 'hidden', fallback: 'CN' })
   })
 
-  it('keep avatars safe as plain HTML: the fallback names each one, and the box keeps its size', async (t) => {
+  it('show each avatar as plain HTML with one name: a photo over its fallback, and the fallback when the image fails', async (t) => {
     let { newPage } = await open(t, { hydrate: false })
     // A page without JavaScript never answers the watchdog's checks.
     let static_ = await newPage('static', { javaScriptEnabled: false }, { watchdog: false })
     await static_.goto('/')
+    let avatar = (name: string) => static_.locator(`[data-example-avatar="${name}"]`)
+    let painted = async (name: string) => {
+      await avatar(name).scrollIntoViewIfNeeded()
+      return avatar(name).evaluate((root) => {
+        let box = root.getBoundingClientRect()
+        let image = root.querySelector('img')
+        let top = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2)
+        return {
+          loaded: image ? image.complete && image.naturalWidth > 0 : null,
+          top: top?.getAttribute('data-slot') ?? null,
+          alt: image ? getComputedStyle(image).color : null,
+        }
+      })
+    }
 
-    let state = await avatarState(static_, '[data-example-avatar="broken"]')
-    assert.deepEqual(state, { image: 'unnamed', fallback: 'CN' })
-    let box = await static_.locator('[data-example-avatar="broken"]').boundingBox()
+    // No script reads the images, so the browser paints each one over its fallback, and the fallback names the avatar.
+    assert.deepEqual(await painted('delayed'), { loaded: true, top: 'avatar-image', alt: 'rgba(0, 0, 0, 0)' })
+    // Its fallback waits out its delay before it shows, and names the avatar then.
+    await avatar('delayed').locator('[data-slot="avatar-fallback"]').waitFor({ state: 'visible' })
+    assert.equal(await avatar('delayed').ariaSnapshot(), '- text: ER')
+
+    // A failed image draws its alt text transparent, so the fallback under it shows and names the avatar.
+    assert.deepEqual(await painted('broken'), { loaded: false, top: 'avatar-image', alt: 'rgba(0, 0, 0, 0)' })
+    assert.deepEqual(await avatarState(static_, '[data-example-avatar="broken"]'), { image: 'shown', fallback: 'CN' })
+    assert.equal(await avatar('broken').locator('[data-slot="avatar-fallback"]').isVisible(), true)
+    assert.equal(await avatar('broken').ariaSnapshot(), '- text: CN')
+    assert.equal(await avatar('broken').getAttribute('data-image-status'), null)
+
+    assert.deepEqual(await avatarState(static_, '[data-example-avatar="none"]'), { image: 'none', fallback: 'LR' })
+    let box = await avatar('broken').boundingBox()
     assert.deepEqual([box?.width, box?.height], [32, 32])
-    // A broken image paints its alt text transparent, so the initials stay readable.
-    assert.equal(
-      await static_.locator('[data-example-avatar="broken"] img').evaluate((image) => getComputedStyle(image).color),
-      'rgba(0, 0, 0, 0)',
-    )
   })
 
   it("style badges and keys from the server's HTML without JavaScript, with link badges that stay links", async (t) => {

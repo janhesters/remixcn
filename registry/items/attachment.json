@@ -3,6 +3,6 @@
   "type": "registry:ui",
   "title": "Attachment",
   "description": "A file or image with its name, details, upload state and actions, local previews that release their object URLs, a full-card trigger, and scrolling groups.",
-  "registryDependencies": ["@remixcn/button", "@remixcn/styles", "@remixcn/theme"],
+  "registryDependencies": ["@remixcn/button", "@remixcn/image-status", "@remixcn/state", "@remixcn/styles", "@remixcn/theme"],
   "files": [{ "path": "registry/ui/attachment.tsx", "type": "registry:ui", "target": "@ui/attachment.tsx" }]
 }

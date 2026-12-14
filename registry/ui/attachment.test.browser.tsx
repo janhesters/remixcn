@@ -5,19 +5,9 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
-import {
-  Attachment,
-  AttachmentAction,
-  AttachmentActions,
-  AttachmentContent,
-  AttachmentDescription,
-  AttachmentGroup,
-  AttachmentImage,
-  AttachmentMedia,
-  AttachmentTitle,
-  AttachmentTrigger,
-} from './attachment.tsx'
-import type { AttachmentImageStatus } from './attachment.tsx'
+import { mountMixins } from '../../test/mixin-mount.tsx'
+import { attachment, onAttachmentStatus } from './attachment.tsx'
+import type { ImageStatus } from './attachment.tsx'
 
 const square =
   '<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"><rect width="8" height="8" fill="teal"/></svg>'
@@ -91,7 +81,7 @@ function image(container: HTMLElement) {
 interface PreviewProps {
   initial: { src?: string; file?: Blob }
   next: { src?: string; file?: Blob }
-  statuses: AttachmentImageStatus[]
+  statuses: ImageStatus[]
 }
 
 // Swaps the preview and removes the attachment, as a composer does.
@@ -137,19 +127,19 @@ function Preview(handle: Handle<PreviewProps>) {
         Swap and remove
       </button>
       {removed ? null : (
-        <Attachment>
-          <AttachmentMedia variant="image">
+        <div mix={[attachment(), onAttachmentStatus((event) => void handle.props.statuses.push(event.status))]}>
+          <div mix={attachment.media({ variant: 'image' })}>
             <svg data-fallback="" />
-            <AttachmentImage
-              {...current}
+            <img
+              src={current.src}
               alt="Screenshot of the invoice list"
-              onLoadingStatusChange={(status) => handle.props.statuses.push(status)}
+              mix={attachment.image({ file: current.file })}
             />
-          </AttachmentMedia>
-          <AttachmentContent>
-            <AttachmentTitle>invoice-list.png</AttachmentTitle>
-          </AttachmentContent>
-        </Attachment>
+          </div>
+          <div mix={attachment.content()}>
+            <span mix={attachment.title()}>invoice-list.png</span>
+          </div>
+        </div>
       )}
     </div>
   )
@@ -159,25 +149,79 @@ function click(container: HTMLElement, action: string) {
   ;(container.querySelector(`[data-action="${action}"]`) as HTMLButtonElement).click()
 }
 
-describe('Attachment in the browser', () => {
+describe('attachment roles on plain elements', () => {
+  it('writes the image status on a bare image, announces it, and takes it off when the mixin goes', async (t) => {
+    let statuses: string[] = []
+    let mount = await mountMixins<HTMLImageElement>(
+      t,
+      <img
+        src={broken}
+        alt=""
+        mix={[attachment.image(), onAttachmentStatus((event) => void statuses.push(event.status))]}
+      />,
+    )
+
+    await waitFor(() => mount.element.dataset.imageStatus === 'error', 'the image fails')
+    await waitFor(() => statuses.at(-1) === 'error', 'the failure is announced')
+    assert.equal(getComputedStyle(mount.element).display, 'none')
+
+    await mount.update({ element: <img src={broken} alt="" /> })
+    assert.equal(mount.element.hasAttribute('data-image-status'), false)
+  })
+
+  it('swaps the object URL of a bare image when its file changes, and releases both', async (t) => {
+    let urls = trackObjectUrls(t)
+    let first = new Blob([square], { type: 'image/svg+xml' })
+    let second = new Blob([square.replace('teal', 'navy')], { type: 'image/svg+xml' })
+    let mount = await mountMixins<HTMLImageElement>(t, <img alt="" mix={attachment.image({ file: first })} />)
+
+    await waitFor(() => mount.element.dataset.imageStatus === 'loaded', 'the first file shows')
+    assert.equal(mount.element.src, urls.created[0])
+
+    await mount.update({ element: <img alt="" mix={attachment.image({ file: second })} /> })
+    await waitFor(
+      () => mount.element.dataset.imageStatus === 'loaded' && mount.element.src === urls.created[1],
+      'the second file shows',
+    )
+    await waitFor(() => urls.revoked.length === 1, 'the first URL is released')
+
+    await mount.unmount()
+    assert.deepEqual([...urls.revoked].sort(), [...urls.created].sort())
+  })
+
+  it('makes a plain link a trigger that keeps its href and takes keyboard focus', async (t) => {
+    let mount = await mountMixins<HTMLAnchorElement>(
+      t,
+      <a href="#report" aria-label="Open report.pdf" mix={attachment.trigger()} />,
+    )
+
+    assert.equal(mount.element.getAttribute('data-slot'), 'attachment-trigger')
+    assert.equal(mount.element.getAttribute('href'), '#report')
+    assert.equal(mount.element.hasAttribute('type'), false)
+    mount.element.focus()
+    assert.equal(document.activeElement, mount.element)
+  })
+})
+
+describe('attachment in the browser', () => {
   it('shows a loaded image over the icon, and hides a failed one so the icon shows', async (t) => {
-    let statuses: AttachmentImageStatus[] = []
+    let statuses: ImageStatus[] = []
     let { container } = mount(t, <Preview initial={{ src: photo }} next={{ src: broken }} statuses={statuses} />)
 
-    await waitFor(() => image(container)?.dataset.status === 'loaded', 'the image loads')
+    await waitFor(() => image(container)?.dataset.imageStatus === 'loaded', 'the image loads')
     let media = container.querySelector('[data-slot="attachment-media"]')!.getBoundingClientRect()
     let shown = image(container)!.getBoundingClientRect()
     assert.deepEqual([shown.width, shown.height], [media.width, media.height])
-    assert.equal(image(container)!.hidden, false)
+    assert.equal(getComputedStyle(image(container)!).display, 'block')
 
     click(container, 'swap')
-    await waitFor(() => image(container)?.dataset.status === 'error', 'the replaced image fails')
-    assert.equal(image(container)!.hidden, true)
+    await waitFor(() => image(container)?.dataset.imageStatus === 'error', 'the replaced image fails')
+    assert.equal(getComputedStyle(image(container)!).display, 'none')
     assert.equal(image(container)!.alt, 'Screenshot of the invoice list')
 
     click(container, 'swap')
-    await waitFor(() => image(container)?.dataset.status === 'loaded', 'the image loads again')
-    assert.equal(image(container)!.hidden, false)
+    await waitFor(() => image(container)?.dataset.imageStatus === 'loaded', 'the image loads again')
+    assert.equal(getComputedStyle(image(container)!).display, 'block')
     assert.equal(statuses.at(-1), 'loaded')
     assert.ok(statuses.includes('error'))
   })
@@ -186,10 +230,10 @@ describe('Attachment in the browser', () => {
     let urls = trackObjectUrls(t)
     let first = new Blob([square], { type: 'image/svg+xml' })
     let second = new Blob([square.replace('teal', 'navy')], { type: 'image/svg+xml' })
-    let statuses: AttachmentImageStatus[] = []
+    let statuses: ImageStatus[] = []
     let { container } = mount(t, <Preview initial={{ file: first }} next={{ file: second }} statuses={statuses} />)
 
-    await waitFor(() => image(container)?.dataset.status === 'loaded', 'the local file shows')
+    await waitFor(() => image(container)?.dataset.imageStatus === 'loaded', 'the local file shows')
     assert.equal(urls.created.length, 1)
     assert.equal(image(container)!.src, urls.created[0])
     assert.deepEqual(urls.revoked, [])
@@ -210,7 +254,7 @@ describe('Attachment in the browser', () => {
     let second = new Blob([square.replace('teal', 'navy')], { type: 'image/svg+xml' })
     let { container } = mount(t, <Preview initial={{ file: first }} next={{ file: second }} statuses={[]} />)
 
-    await waitFor(() => image(container)?.dataset.status === 'loaded', 'the local file shows')
+    await waitFor(() => image(container)?.dataset.imageStatus === 'loaded', 'the local file shows')
     click(container, 'swap-and-remove')
     await waitFor(() => image(container) === null, 'the preview is removed')
     await frames(5)
@@ -220,7 +264,7 @@ describe('Attachment in the browser', () => {
   })
 
   it('reports nothing after it is removed, even when the image finishes loading later', async (t) => {
-    let statuses: AttachmentImageStatus[] = []
+    let statuses: ImageStatus[] = []
     let file = new Blob([square], { type: 'image/svg+xml' })
     let { container } = mount(t, <Preview initial={{ file }} next={{ file }} statuses={statuses} />)
 
@@ -235,12 +279,12 @@ describe('Attachment in the browser', () => {
   })
 
   it('treats a file that is not an image as a failed preview', async (t) => {
-    let statuses: AttachmentImageStatus[] = []
+    let statuses: ImageStatus[] = []
     let file = new Blob(['not an image'], { type: 'image/png' })
     let { container } = mount(t, <Preview initial={{ file }} next={{ file }} statuses={statuses} />)
 
-    await waitFor(() => image(container)?.dataset.status === 'error', 'the preview fails')
-    assert.equal(image(container)!.hidden, true)
+    await waitFor(() => image(container)?.dataset.imageStatus === 'error', 'the preview fails')
+    assert.equal(getComputedStyle(image(container)!).display, 'none')
   })
 
   it('wraps a long name on a narrow screen and keeps the remove action in view', async (t) => {
@@ -248,20 +292,20 @@ describe('Attachment in the browser', () => {
     let { container } = mount(
       t,
       <div style={{ ...tokens, width: '320px' }}>
-        <Attachment style={{ width: '100%' }}>
-          <AttachmentMedia>
+        <div style={{ width: '100%' }} mix={attachment()}>
+          <div mix={attachment.media()}>
             <svg />
-          </AttachmentMedia>
-          <AttachmentContent>
-            <AttachmentTitle>{name}</AttachmentTitle>
-            <AttachmentDescription>Spreadsheet · 48 KB</AttachmentDescription>
-          </AttachmentContent>
-          <AttachmentActions>
-            <AttachmentAction aria-label={`Remove ${name}`}>
+          </div>
+          <div mix={attachment.content()}>
+            <span mix={attachment.title()}>{name}</span>
+            <span mix={attachment.description()}>Spreadsheet · 48 KB</span>
+          </div>
+          <div mix={attachment.actions()}>
+            <button aria-label={`Remove ${name}`} mix={attachment.action()}>
               <svg />
-            </AttachmentAction>
-          </AttachmentActions>
-        </Attachment>
+            </button>
+          </div>
+        </div>
       </div>,
     )
     let card = container.querySelector('[data-slot="attachment"]') as HTMLElement
@@ -279,19 +323,19 @@ describe('Attachment in the browser', () => {
     let { container } = mount(
       t,
       <div style={{ ...tokens, width: '150px' }}>
-        <Attachment style={{ width: '100%' }}>
-          <AttachmentMedia>
+        <div style={{ width: '100%' }} mix={attachment()}>
+          <div mix={attachment.media()}>
             <svg />
-          </AttachmentMedia>
-          <AttachmentContent>
-            <AttachmentTitle>sales-dashboard.pdf</AttachmentTitle>
-          </AttachmentContent>
-          <AttachmentActions>
-            <AttachmentAction aria-label="Remove sales-dashboard.pdf">
+          </div>
+          <div mix={attachment.content()}>
+            <span mix={attachment.title()}>sales-dashboard.pdf</span>
+          </div>
+          <div mix={attachment.actions()}>
+            <button aria-label="Remove sales-dashboard.pdf" mix={attachment.action()}>
               <svg />
-            </AttachmentAction>
-          </AttachmentActions>
-        </Attachment>
+            </button>
+          </div>
+        </div>
       </div>,
     )
     let media = container.querySelector('[data-slot="attachment-media"]')!.getBoundingClientRect()
@@ -308,19 +352,19 @@ describe('Attachment in the browser', () => {
       t,
       <div style={{ ...tokens, width: '640px' }}>
         {(['default', 'sm', 'xs'] as const).map((size) => (
-          <Attachment key={size} size={size}>
-            <AttachmentMedia>
+          <div key={size} mix={attachment({ size })}>
+            <div mix={attachment.media()}>
               <svg />
-            </AttachmentMedia>
-            <AttachmentContent>
-              <AttachmentTitle>a.txt</AttachmentTitle>
-            </AttachmentContent>
-            <AttachmentActions>
-              <AttachmentAction aria-label="Remove a.txt">
+            </div>
+            <div mix={attachment.content()}>
+              <span mix={attachment.title()}>a.txt</span>
+            </div>
+            <div mix={attachment.actions()}>
+              <button aria-label="Remove a.txt" mix={attachment.action()}>
                 <svg />
-              </AttachmentAction>
-            </AttachmentActions>
-          </Attachment>
+              </button>
+            </div>
+          </div>
         ))}
       </div>,
     )
@@ -345,20 +389,26 @@ describe('Attachment in the browser', () => {
     let { container } = mount(
       t,
       <div style={tokens}>
-        <Attachment>
-          <AttachmentMedia>
+        <div mix={attachment()}>
+          <div mix={attachment.media()}>
             <svg />
-          </AttachmentMedia>
-          <AttachmentContent>
-            <AttachmentTitle>research-summary.pdf</AttachmentTitle>
-          </AttachmentContent>
-          <AttachmentActions>
-            <AttachmentAction aria-label="Remove research-summary.pdf" mix={on('click', () => void removed++)}>
+          </div>
+          <div mix={attachment.content()}>
+            <span mix={attachment.title()}>research-summary.pdf</span>
+          </div>
+          <div mix={attachment.actions()}>
+            <button
+              aria-label="Remove research-summary.pdf"
+              mix={[attachment.action(), on('click', () => void removed++)]}
+            >
               <svg />
-            </AttachmentAction>
-          </AttachmentActions>
-          <AttachmentTrigger aria-label="Preview research-summary.pdf" mix={on('click', () => void opened++)} />
-        </Attachment>
+            </button>
+          </div>
+          <button
+            aria-label="Preview research-summary.pdf"
+            mix={[attachment.trigger(), on('click', () => void opened++)]}
+          />
+        </div>
       </div>,
     )
     let card = container.querySelector('[data-slot="attachment"]')!.getBoundingClientRect()
@@ -382,19 +432,19 @@ describe('Attachment in the browser', () => {
       t,
       <div style={tokens}>
         {(['ltr', 'rtl'] as const).map((dir) => (
-          <Attachment key={dir} dir={dir} orientation="vertical">
-            <AttachmentMedia variant="image">
-              <AttachmentImage src={photo} alt="" />
-            </AttachmentMedia>
-            <AttachmentContent>
-              <AttachmentTitle>desk.png</AttachmentTitle>
-            </AttachmentContent>
-            <AttachmentActions>
-              <AttachmentAction aria-label="Remove desk.png">
+          <div key={dir} dir={dir} mix={attachment({ orientation: 'vertical' })}>
+            <div mix={attachment.media({ variant: 'image' })}>
+              <img src={photo} alt="" mix={attachment.image()} />
+            </div>
+            <div mix={attachment.content()}>
+              <span mix={attachment.title()}>desk.png</span>
+            </div>
+            <div mix={attachment.actions()}>
+              <button aria-label="Remove desk.png" mix={attachment.action()}>
                 <svg />
-              </AttachmentAction>
-            </AttachmentActions>
-          </Attachment>
+              </button>
+            </div>
+          </div>
         ))}
       </div>,
     )
@@ -418,13 +468,13 @@ describe('Attachment in the browser', () => {
       t,
       <div style={tokens}>
         {(['idle', 'uploading', 'error', 'done'] as const).map((state) => (
-          <Attachment key={state} state={state}>
-            <AttachmentMedia variant="image" />
-            <AttachmentContent>
-              <AttachmentTitle>{state}</AttachmentTitle>
-              <AttachmentDescription>{state}</AttachmentDescription>
-            </AttachmentContent>
-          </Attachment>
+          <div key={state} mix={attachment({ state })}>
+            <div mix={attachment.media({ variant: 'image' })} />
+            <div mix={attachment.content()}>
+              <span mix={attachment.title()}>{state}</span>
+              <span mix={attachment.description()}>{state}</span>
+            </div>
+          </div>
         ))}
       </div>,
     )
@@ -447,15 +497,15 @@ describe('Attachment in the browser', () => {
     let { container } = mount(
       t,
       <div style={{ ...tokens, width: '320px' }}>
-        <AttachmentGroup>
+        <div mix={attachment.group()}>
           {['a.pdf', 'b.pdf', 'c.pdf'].map((name) => (
-            <Attachment key={name} style={{ width: '16rem' }}>
-              <AttachmentContent>
-                <AttachmentTitle>{name}</AttachmentTitle>
-              </AttachmentContent>
-            </Attachment>
+            <div key={name} style={{ width: '16rem' }} mix={attachment()}>
+              <div mix={attachment.content()}>
+                <span mix={attachment.title()}>{name}</span>
+              </div>
+            </div>
           ))}
-        </AttachmentGroup>
+        </div>
       </div>,
     )
     let group = container.querySelector('[data-slot="attachment-group"]') as HTMLElement

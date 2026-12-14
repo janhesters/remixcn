@@ -8,8 +8,8 @@ import type { Handle } from 'remix/component'
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
-import { Avatar, AvatarBadge, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } from '#remixcn/ui/avatar.tsx'
-import type { ImageLoadingStatus } from '#remixcn/ui/avatar.tsx'
+import { avatar, onAvatarStatus } from '#remixcn/ui/avatar.tsx'
+import type { ImageStatus } from '#remixcn/ui/avatar.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import {
   DropdownMenu,
@@ -76,10 +76,10 @@ function Person(handle: Handle<{ person: (typeof people)[number]; size?: 'sm' | 
   return () => {
     let { person, size } = handle.props
     return (
-      <Avatar size={size}>
-        <AvatarImage src={person.photo} alt={person.name} />
-        <AvatarFallback>{person.initials}</AvatarFallback>
-      </Avatar>
+      <span mix={avatar({ size })}>
+        <img src={person.photo} alt={person.name} mix={avatar.image()} />
+        <span mix={avatar.fallback()}>{person.initials}</span>
+      </span>
     )
   }
 }
@@ -88,24 +88,24 @@ function Person(handle: Handle<{ person: (typeof people)[number]; size?: 'sm' | 
 export function AvatarDemo() {
   return () => (
     <div mix={demoStyles}>
-      <Avatar>
-        <AvatarImage src={clara.photo} alt={clara.name} mix={grayscaleStyles} />
-        <AvatarFallback>{clara.initials}</AvatarFallback>
-      </Avatar>
-      <Avatar>
-        <AvatarImage src={emma.photo} alt={emma.name} />
-        <AvatarFallback>{emma.initials}</AvatarFallback>
-        <AvatarBadge role="img" aria-label="Online" mix={onlineStyles} />
-      </Avatar>
-      <AvatarGroup mix={grayscaleStyles}>
+      <span mix={avatar()}>
+        <img src={clara.photo} alt={clara.name} mix={[avatar.image(), grayscaleStyles]} />
+        <span mix={avatar.fallback()}>{clara.initials}</span>
+      </span>
+      <span mix={avatar()}>
+        <img src={emma.photo} alt={emma.name} mix={avatar.image()} />
+        <span mix={avatar.fallback()}>{emma.initials}</span>
+        <span role="img" aria-label="Online" mix={[avatar.badge(), onlineStyles]} />
+      </span>
+      <div mix={[avatar.group(), grayscaleStyles]}>
         <Person person={clara} />
         <Person person={leon} />
         <Person person={emma} />
-        <AvatarGroupCount>
+        <div mix={avatar.groupCount()}>
           <span aria-hidden="true">+3</span>
           <span mix={hiddenStyles}>and 3 more people</span>
-        </AvatarGroupCount>
-      </AvatarGroup>
+        </div>
+      </div>
     </div>
   )
 }
@@ -113,75 +113,75 @@ export function AvatarDemo() {
 /** An image with a fallback. */
 export function AvatarBasic() {
   return () => (
-    <Avatar>
-      <AvatarImage src={clara.photo} alt={clara.name} mix={grayscaleStyles} />
-      <AvatarFallback>{clara.initials}</AvatarFallback>
-    </Avatar>
+    <span mix={avatar()}>
+      <img src={clara.photo} alt={clara.name} mix={[avatar.image(), grayscaleStyles]} />
+      <span mix={avatar.fallback()}>{clara.initials}</span>
+    </span>
   )
 }
 
 /** A dot in the corner, such as an online status. role="img" and a name say it in text too. */
 export function AvatarWithBadge() {
   return () => (
-    <Avatar>
-      <AvatarImage src={clara.photo} alt={clara.name} />
-      <AvatarFallback>{clara.initials}</AvatarFallback>
-      <AvatarBadge role="img" aria-label="Online" mix={onlineStyles} />
-    </Avatar>
+    <span mix={avatar()}>
+      <img src={clara.photo} alt={clara.name} mix={avatar.image()} />
+      <span mix={avatar.fallback()}>{clara.initials}</span>
+      <span role="img" aria-label="Online" mix={[avatar.badge(), onlineStyles]} />
+    </span>
   )
 }
 
 /** A badge with an icon, named in text. */
 export function AvatarBadgeWithIcon() {
   return () => (
-    <Avatar mix={grayscaleStyles}>
-      <AvatarImage src={priya.photo} alt={priya.name} />
-      <AvatarFallback>{priya.initials}</AvatarFallback>
-      <AvatarBadge role="img" aria-label="Add">
+    <span mix={[avatar(), grayscaleStyles]}>
+      <img src={priya.photo} alt={priya.name} mix={avatar.image()} />
+      <span mix={avatar.fallback()}>{priya.initials}</span>
+      <span role="img" aria-label="Add" mix={avatar.badge()}>
         <PlusIcon />
-      </AvatarBadge>
-    </Avatar>
+      </span>
+    </span>
   )
 }
 
 /** Overlapping avatars, each with a ring in the page color. */
 export function AvatarGroupExample() {
   return () => (
-    <AvatarGroup mix={grayscaleStyles}>
+    <div mix={[avatar.group(), grayscaleStyles]}>
       <Person person={clara} />
       <Person person={leon} />
       <Person person={emma} />
-    </AvatarGroup>
+    </div>
   )
 }
 
 /** A count of the people the group leaves out, with the full sentence for screen readers. */
 export function AvatarGroupCountExample() {
   return () => (
-    <AvatarGroup mix={grayscaleStyles}>
+    <div mix={[avatar.group(), grayscaleStyles]}>
       <Person person={clara} />
       <Person person={leon} />
       <Person person={emma} />
-      <AvatarGroupCount>
+      <div mix={avatar.groupCount()}>
         <span aria-hidden="true">+3</span>
         <span mix={hiddenStyles}>and 3 more people</span>
-      </AvatarGroupCount>
-    </AvatarGroup>
+      </div>
+    </div>
   )
 }
 
 /** An icon in place of the count. */
 export function AvatarGroupWithIcon() {
   return () => (
-    <AvatarGroup mix={grayscaleStyles}>
+    <div mix={[avatar.group(), grayscaleStyles]}>
       <Person person={clara} />
       <Person person={leon} />
       <Person person={emma} />
-      <AvatarGroupCount>
+      <div mix={avatar.groupCount()}>
         <PlusIcon />
         <span mix={hiddenStyles}>and more people</span>
-      </AvatarGroupCount>
-    </AvatarGroup>
+      </div>
+    </div>
   )
 }
 
@@ -204,10 +204,10 @@ export const AvatarDropdown = clientEntry(import.meta.url, function AvatarDropdo
   return () => (
     <DropdownMenu>
       <DropdownMenuTrigger mix={[button({ variant: 'ghost', size: 'icon' }), roundStyles]}>
-        <Avatar>
-          <AvatarImage src={clara.photo} alt={clara.name} />
-          <AvatarFallback>{clara.initials}</AvatarFallback>
-        </Avatar>
+        <span mix={avatar()}>
+          <img src={clara.photo} alt={clara.name} mix={avatar.image()} />
+          <span mix={avatar.fallback()}>{clara.initials}</span>
+        </span>
       </DropdownMenuTrigger>
       <DropdownMenuContent mix={menuStyles}>
         <DropdownMenuGroup>
@@ -228,24 +228,24 @@ export const AvatarDropdown = clientEntry(import.meta.url, function AvatarDropdo
 export function AvatarRtl() {
   return () => (
     <div dir="rtl" lang="ar" mix={demoStyles}>
-      <Avatar>
-        <AvatarImage src={clara.photo} alt={clara.name} mix={grayscaleStyles} />
-        <AvatarFallback>{clara.initials}</AvatarFallback>
-      </Avatar>
-      <Avatar>
-        <AvatarImage src={emma.photo} alt={emma.name} />
-        <AvatarFallback>{emma.initials}</AvatarFallback>
-        <AvatarBadge role="img" aria-label="متصل" mix={onlineStyles} />
-      </Avatar>
-      <AvatarGroup mix={grayscaleStyles}>
+      <span mix={avatar()}>
+        <img src={clara.photo} alt={clara.name} mix={[avatar.image(), grayscaleStyles]} />
+        <span mix={avatar.fallback()}>{clara.initials}</span>
+      </span>
+      <span mix={avatar()}>
+        <img src={emma.photo} alt={emma.name} mix={avatar.image()} />
+        <span mix={avatar.fallback()}>{emma.initials}</span>
+        <span role="img" aria-label="متصل" mix={[avatar.badge(), onlineStyles]} />
+      </span>
+      <div mix={[avatar.group(), grayscaleStyles]}>
         <Person person={clara} />
         <Person person={leon} />
         <Person person={emma} />
-        <AvatarGroupCount>
+        <div mix={avatar.groupCount()}>
           <span aria-hidden="true">+٣</span>
           <span mix={hiddenStyles}>و٣ أشخاص آخرين</span>
-        </AvatarGroupCount>
-      </AvatarGroup>
+        </div>
+      </div>
     </div>
   )
 }
@@ -258,17 +258,17 @@ export function AvatarRtl() {
 export const AvatarFallbacks = clientEntry(import.meta.url, function AvatarFallbacks() {
   return () => (
     <div mix={rowStyles}>
-      <Avatar data-example-avatar="broken">
-        <AvatarImage src={brokenImage} alt={clara.name} />
-        <AvatarFallback>CN</AvatarFallback>
-      </Avatar>
-      <Avatar data-example-avatar="none">
-        <AvatarFallback>LR</AvatarFallback>
-      </Avatar>
-      <Avatar data-example-avatar="delayed">
-        <AvatarImage src={emma.photo} alt={emma.name} />
-        <AvatarFallback delay={600}>ER</AvatarFallback>
-      </Avatar>
+      <span data-example-avatar="broken" mix={avatar()}>
+        <img src={brokenImage} alt={clara.name} mix={avatar.image()} />
+        <span mix={avatar.fallback()}>CN</span>
+      </span>
+      <span data-example-avatar="none" mix={avatar()}>
+        <span mix={avatar.fallback()}>LR</span>
+      </span>
+      <span data-example-avatar="delayed" mix={avatar()}>
+        <img src={emma.photo} alt={emma.name} mix={avatar.image()} />
+        <span mix={avatar.fallback({ delay: 600 })}>ER</span>
+      </span>
     </div>
   )
 })
@@ -278,11 +278,12 @@ const sources = { photo: clara.photo, broken: brokenImage, none: undefined }
 /**
  * Swaps the image, as a profile form does after an upload. A failed or
  * removed image shows the fallback, and a late result for an image it
- * replaced can't bring that image back.
+ * replaced can't bring that image back. onAvatarStatus() on the avatar hears
+ * each status its image reports.
  */
 export const AvatarPicker = clientEntry(import.meta.url, function AvatarPicker(handle: Handle) {
   let source: keyof typeof sources = 'photo'
-  let status: ImageLoadingStatus = 'idle'
+  let status: ImageStatus | 'unknown' = 'unknown'
 
   let pick = (next: keyof typeof sources) =>
     on<HTMLButtonElement, 'click'>('click', () => {
@@ -293,17 +294,18 @@ export const AvatarPicker = clientEntry(import.meta.url, function AvatarPicker(h
   return () => (
     <div mix={stackStyles}>
       <div mix={rowStyles}>
-        <Avatar size="lg">
-          <AvatarImage
-            src={sources[source]}
-            alt={clara.name}
-            onLoadingStatusChange={(next) => {
-              status = next
+        <span
+          mix={[
+            avatar({ size: 'lg' }),
+            onAvatarStatus((event) => {
+              status = event.status
               void handle.update()
-            }}
-          />
-          <AvatarFallback>CN</AvatarFallback>
-        </Avatar>
+            }),
+          ]}
+        >
+          {sources[source] ? <img src={sources[source]} alt={clara.name} mix={avatar.image()} /> : null}
+          <span mix={avatar.fallback()}>CN</span>
+        </span>
         <p mix={hintStyles} data-avatar-status>
           {source === 'none' ? 'No photo.' : `Photo: ${status}.`}
         </p>

@@ -8,7 +8,7 @@ import type { Handle } from 'remix/component'
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
-import { Avatar, AvatarFallback, AvatarGroup } from '#remixcn/ui/avatar.tsx'
+import { avatar } from '#remixcn/ui/avatar.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { Card } from '#remixcn/ui/card.tsx'
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '#remixcn/ui/empty.tsx'
@@ -222,9 +222,9 @@ export function EmptyAvatar() {
     <Empty>
       <EmptyHeader>
         <EmptyMedia variant="default">
-          <Avatar mix={avatarStyles}>
-            <AvatarFallback>LR</AvatarFallback>
-          </Avatar>
+          <span mix={[avatar(), avatarStyles]}>
+            <span mix={avatar.fallback()}>LR</span>
+          </span>
         </EmptyMedia>
         <EmptyTitle>User Offline</EmptyTitle>
         <EmptyDescription>
@@ -246,9 +246,9 @@ export function EmptyAvatarGroup() {
         <EmptyMedia>
           <div mix={avatarStackStyles}>
             {['CN', 'LR', 'ER'].map((initials) => (
-              <Avatar key={initials}>
-                <AvatarFallback>{initials}</AvatarFallback>
-              </Avatar>
+              <span key={initials} mix={avatar()}>
+                <span mix={avatar.fallback()}>{initials}</span>
+              </span>
             ))}
           </div>
         </EmptyMedia>
@@ -363,13 +363,13 @@ export function EmptyWithAvatars() {
     <Empty mix={borderStyles}>
       <EmptyHeader>
         <EmptyMedia>
-          <AvatarGroup>
+          <div mix={avatar.group()}>
             {['AL', 'GH', 'KJ'].map((initials) => (
-              <Avatar key={initials} size="lg">
-                <AvatarFallback>{initials}</AvatarFallback>
-              </Avatar>
+              <span key={initials} mix={avatar({ size: 'lg' })}>
+                <span mix={avatar.fallback()}>{initials}</span>
+              </span>
             ))}
-          </AvatarGroup>
+          </div>
         </EmptyMedia>
         <EmptyTitle level={3}>No one is on the billing team</EmptyTitle>
         <EmptyDescription>Invite people to send invoices and see payments.</EmptyDescription>

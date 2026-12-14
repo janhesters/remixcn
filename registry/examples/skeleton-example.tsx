@@ -6,7 +6,7 @@ import { clientEntry, css, on } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
-import { Avatar, AvatarFallback } from '#remixcn/ui/avatar.tsx'
+import { avatar } from '#remixcn/ui/avatar.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { Card, CardContent, CardHeader } from '#remixcn/ui/card.tsx'
 import { skeleton } from '#remixcn/ui/skeleton.tsx'
@@ -203,9 +203,9 @@ export const SkeletonReload = clientEntry(
             </div>
           ) : (
             <div mix={rowStyles}>
-              <Avatar size="lg">
-                <AvatarFallback>GH</AvatarFallback>
-              </Avatar>
+              <span mix={avatar({ size: 'lg' })}>
+                <span mix={avatar.fallback()}>GH</span>
+              </span>
               <div>
                 <p mix={nameStyles}>Grace Hopper</p>
                 <p mix={mutedStyles}>Account owner</p>

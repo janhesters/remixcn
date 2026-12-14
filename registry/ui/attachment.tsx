@@ -2,9 +2,13 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { attrs, css, ref } from 'remix/component'
-import type { Handle, MixValue, Props } from 'remix/component'
+import { attrs, createElement, createMixin, css } from 'remix/component'
+import type { MixInput } from 'remix/component'
 
+import { imageStatus, imageStatusAttribute } from '#remixcn/lib/image-status.ts'
+import type { ImageStatus } from '#remixcn/lib/image-status.ts'
+import { defineChangeEvent } from '#remixcn/lib/state.ts'
+import type { ChangeEventOf } from '#remixcn/lib/state.ts'
 import { focusRing, mergeStyles, scrollFade, shimmer, transition } from '#remixcn/lib/styles.ts'
 import type { Styles } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
@@ -18,9 +22,9 @@ export type AttachmentState = (typeof attachmentStates)[number]
 export type AttachmentSize = (typeof attachmentSizes)[number]
 export type AttachmentOrientation = (typeof attachmentOrientations)[number]
 export type AttachmentMediaVariant = 'icon' | 'image'
-export type AttachmentImageStatus = 'idle' | 'loading' | 'loaded' | 'error'
+export type { ImageStatus }
 
-export interface AttachmentProps extends Props<'div'> {
+export interface AttachmentOptions {
   /**
    * Where the file is in its upload: idle has a dashed border, uploading and
    * processing shimmer the title, and error turns red. Say the state in the
@@ -33,28 +37,33 @@ export interface AttachmentProps extends Props<'div'> {
   orientation?: AttachmentOrientation
 }
 
-export interface AttachmentMediaProps extends Props<'div'> {
+export interface AttachmentMediaOptions {
   /** icon sizes an icon or a spinner; image crops an image to a square. */
   variant?: AttachmentMediaVariant
 }
 
-/**
- * A native img's props. Remix requires alt, which says what the image shows,
- * or "" when the title already says all there is.
- */
-export type AttachmentImageProps = Props<'img'> & {
+export interface AttachmentImageOptions {
   /**
    * A local file to preview, such as one from a file input. The image shows
    * it through an object URL, which it releases when the file changes or the
-   * image is removed. It takes the place of src and srcSet, and shows only in
+   * mixin is removed. It takes the place of src and srcSet, and shows only in
    * the browser.
    */
   file?: Blob
-  /** Runs in the browser each time the image starts loading, loads or fails, never after it's removed. */
-  onLoadingStatusChange?: (status: AttachmentImageStatus) => void
 }
 
-export interface AttachmentActionProps extends Props<'button'>, ButtonOptions {}
+/**
+ * Says that an attachment's image started loading, loaded or failed, read
+ * from the image itself. It bubbles from the `<img>`. The status is the
+ * browser's, so canceling it changes nothing.
+ */
+export const AttachmentStatusEvent = defineChangeEvent('remixcn:attachment-status', (status: ImageStatus) => ({
+  status,
+}))
+export type AttachmentStatusEvent = ChangeEventOf<typeof AttachmentStatusEvent>
+
+/** Listens for AttachmentStatusEvent on the element it's mixed into and inside it, such as the attachment or its image. */
+export const onAttachmentStatus = AttachmentStatusEvent.on
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const text = (size: 'xs' | 'sm'): Styles => ({
@@ -63,13 +72,13 @@ const text = (size: 'xs' | 'sm'): Styles => ({
 })
 // Parts react to their attachment's attributes from their own rule, so no
 // rule depends on the order in which Remix first renders them.
-const attachment = '[data-slot="attachment"]'
-const failed = `:where(${attachment}[data-state="error"])`
-const settled = `:where(${attachment}[data-state="idle"], ${attachment}[data-state="done"])`
-const busy = `:where(${attachment}[data-state="uploading"], ${attachment}[data-state="processing"])`
-const small = `:where(${attachment}[data-size="sm"])`
-const extraSmall = `:where(${attachment}[data-size="xs"])`
-const vertical = `:where(${attachment}[data-orientation="vertical"])`
+const attachmentSlot = '[data-slot="attachment"]'
+const failed = `:where(${attachmentSlot}[data-state="error"])`
+const settled = `:where(${attachmentSlot}[data-state="idle"], ${attachmentSlot}[data-state="done"])`
+const busy = `:where(${attachmentSlot}[data-state="uploading"], ${attachmentSlot}[data-state="processing"])`
+const small = `:where(${attachmentSlot}[data-size="sm"])`
+const extraSmall = `:where(${attachmentSlot}[data-size="xs"])`
+const vertical = `:where(${attachmentSlot}[data-orientation="vertical"])`
 const withContent = '&:has(> [data-slot="attachment-content"])'
 const withMedia = '&:has(> [data-slot="attachment-media"])'
 const withTrigger = '&:has(> [data-slot="attachment-trigger"])'
@@ -94,18 +103,8 @@ const groupRule = css(
   ),
 )
 
-/**
- * Lays attachments out in a row that scrolls sideways and snaps to each one.
- * Keyboard users reach an attachment by tabbing to its trigger or actions.
- * For a row of attachments without controls, make the row itself reachable:
- * tabIndex={0}, role="group" and an aria-label.
- */
-export function AttachmentGroup(handle: Handle<Props<'div'>>) {
-  return () => {
-    let { mix, ...props } = handle.props
-
-    return <div data-slot="attachment-group" {...props} mix={[groupRule, mix]} />
-  }
+function group(): MixInput<HTMLElement> {
+  return [groupRule, attrs({ 'data-slot': 'attachment-group' })]
 }
 
 const sizes: Record<AttachmentSize, Styles> = {
@@ -162,26 +161,15 @@ function rootRule(size: AttachmentSize, orientation: AttachmentOrientation) {
   return rule
 }
 
-/**
- * A file or an image attached to a message or a form: its media, name and
- * details, and actions such as Remove. Its name and details are your text,
- * which Remix escapes, so a file name can't add markup.
- */
-export function Attachment(handle: Handle<AttachmentProps>) {
-  return () => {
-    let { state = 'done', size = 'default', orientation = 'horizontal', mix, ...props } = handle.props
-
-    return (
-      <div
-        data-slot="attachment"
-        data-state={state}
-        data-size={size}
-        data-orientation={orientation}
-        {...props}
-        mix={[rootRule(size, orientation), mix]}
-      />
-    )
-  }
+function root({
+  state = 'done',
+  size = 'default',
+  orientation = 'horizontal',
+}: AttachmentOptions = {}): MixInput<HTMLElement> {
+  return [
+    rootRule(size, orientation),
+    attrs({ 'data-slot': 'attachment', 'data-state': state, 'data-size': size, 'data-orientation': orientation }),
+  ]
 }
 
 const mediaRule = css(
@@ -218,13 +206,8 @@ const mediaRule = css(
   ),
 )
 
-/** An icon, a spinner or an image at the start of the attachment, or above the content when it's vertical. */
-export function AttachmentMedia(handle: Handle<AttachmentMediaProps>) {
-  return () => {
-    let { variant = 'icon', mix, ...props } = handle.props
-
-    return <div data-slot="attachment-media" data-variant={variant} {...props} mix={[mediaRule, mix]} />
-  }
+function media({ variant = 'icon' }: AttachmentMediaOptions = {}): MixInput<HTMLElement> {
+  return [mediaRule, attrs({ 'data-slot': 'attachment-media', 'data-variant': variant })]
 }
 
 const imageRule = css({
@@ -235,106 +218,59 @@ const imageRule = css({
   objectFit: 'cover',
   // Without JavaScript, a broken image would draw its alt text over the icon.
   color: 'transparent',
+  // A failed image hides, so the icon behind it shows.
+  '&[data-image-status="error"]': { display: 'none' },
 })
 
-/**
- * The image in AttachmentMedia variant="image": a src, or a local file it
- * previews. Put an icon next to it; the image covers it once it loads, and
- * hides when it fails, so the icon shows instead of a broken image. It reads
- * its status from the element, so a late event for a replaced source or a
- * removed image changes nothing.
- */
-export function AttachmentImage(handle: Handle<AttachmentImageProps>) {
-  // Tasks run only in the browser, after the first commit.
-  let running = false
-  let image: HTMLImageElement | undefined
-  let status: AttachmentImageStatus = 'idle'
-  let source: string | undefined
-  let file: Blob | undefined
-  let objectUrl: string | undefined
+/** Shows a local file through an object URL, made in the browser and released when the file changes or the mixin goes. */
+const filePreview = createMixin<HTMLImageElement, [file: Blob | undefined]>(
+  (handle) => {
+    let file: Blob | undefined
+    let url: string | undefined
+    // URLs the image no longer shows, released once it shows the new one, or when the mixin goes first.
+    let replaced = new Set<string>()
 
-  handle.signal.addEventListener('abort', () => {
-    if (objectUrl) URL.revokeObjectURL(objectUrl)
-    objectUrl = undefined
-  })
+    let release = (old: string) => {
+      if (replaced.delete(old)) URL.revokeObjectURL(old)
+    }
 
-  function report(next: AttachmentImageStatus) {
-    if (next === status || handle.signal.aborted) return
-    status = next
-    handle.props.onLoadingStatusChange?.(next)
-    void handle.update()
-  }
-
-  // Reads the element, not the event, so a late event for a source the image
-  // no longer shows can't mark it loaded.
-  function check(element: HTMLImageElement) {
-    if (element !== image) return
-    report(!element.complete ? 'loading' : element.naturalWidth > 0 ? 'loaded' : 'error')
-  }
-
-  let track = ref<HTMLImageElement>((element, signal) => {
-    image = element
-    element.addEventListener('load', () => check(element), { signal })
-    element.addEventListener('error', () => check(element), { signal })
-    signal.addEventListener('abort', () => {
-      if (image === element) image = undefined
+    handle.addEventListener('remove', () => {
+      for (let old of replaced) release(old)
+      if (url) URL.revokeObjectURL(url)
+      file = undefined
+      url = undefined
     })
-    // It may have loaded or failed before this code ran, such as before hydration.
-    queueMicrotask(() => check(element))
+
+    return (next) => {
+      if (next !== file) {
+        let previous = url
+        file = next
+        url = next ? URL.createObjectURL(next) : undefined
+        if (previous) {
+          replaced.add(previous)
+          handle.queueTask(() => release(previous))
+        }
+      }
+      return url ? createElement(handle.element, { src: url, srcSet: undefined }) : handle.element
+    }
+  },
+  { ssr: false },
+)
+
+const announce = (next: ImageStatus, image: HTMLImageElement) =>
+  // A listener a parent's mixin adds starts after the image's own, so the
+  // status goes out once the commit is over, and only while it's still current.
+  queueMicrotask(() => {
+    if (image.getAttribute(imageStatusAttribute) === next) image.dispatchEvent(new AttachmentStatusEvent(next))
   })
 
-  return () => {
-    let {
-      file: nextFile,
-      src,
-      srcSet,
-      sizes,
-      onLoadingStatusChange: _onLoadingStatusChange,
-      mix,
-      ...props
-    } = handle.props
-
-    if (!running) {
-      handle.queueTask(() => {
-        running = true
-        if (handle.props.file) void handle.update()
-      })
-    }
-
-    // A new file gets a new object URL. The old one is released once the
-    // image shows the new one.
-    if (running && nextFile !== file) {
-      let previous = objectUrl
-      file = nextFile
-      objectUrl = nextFile ? URL.createObjectURL(nextFile) : undefined
-      if (previous) handle.queueTask(() => URL.revokeObjectURL(previous))
-    }
-
-    let url = nextFile ? objectUrl : src
-    let set = nextFile ? undefined : srcSet
-    let next = [url, set, sizes, props.crossOrigin, props.referrerPolicy].join('\n')
-    if (source !== undefined && next !== source && image) {
-      // The browser starts on the new source when this render commits.
-      let element = image
-      handle.queueTask(() => check(element))
-    }
-    source = next
-
-    if (!url && !set) return null
-
-    return (
-      <img
-        data-slot="attachment-image"
-        data-status={status}
-        hidden={status === 'error'}
-        {...props}
-        sizes={sizes}
-        srcSet={set}
-        src={url}
-        mix={[imageRule, track, mix]}
-      />
-    )
-  }
+function image({ file }: AttachmentImageOptions = {}): MixInput<HTMLImageElement> {
+  return [
+    imageRule,
+    attrs({ 'data-slot': 'attachment-image' }),
+    filePreview(file),
+    imageStatus({ onStatusChange: announce }),
+  ]
 }
 
 const contentRule = css({
@@ -350,13 +286,8 @@ const contentRule = css({
   '&::before': { content: '""', display: 'block', width: '6rem', maxWidth: '100%' },
 })
 
-/** Holds the title and the description, and takes the room the attachment has. */
-export function AttachmentContent(handle: Handle<Props<'div'>>) {
-  return () => {
-    let { mix, ...props } = handle.props
-
-    return <div data-slot="attachment-content" {...props} mix={[contentRule, mix]} />
-  }
+function content(): MixInput<HTMLElement> {
+  return [contentRule, attrs({ 'data-slot': 'attachment-content' })]
 }
 
 const titleRule = css(
@@ -374,13 +305,8 @@ const titleRule = css(
   ),
 )
 
-/** The file's name. It shimmers while the file uploads or processes. */
-export function AttachmentTitle(handle: Handle<Props<'span'>>) {
-  return () => {
-    let { mix, ...props } = handle.props
-
-    return <span data-slot="attachment-title" {...props} mix={[titleRule, mix]} />
-  }
+function title(): MixInput<HTMLElement> {
+  return [titleRule, attrs({ 'data-slot': 'attachment-title' })]
 }
 
 const descriptionRule = css({
@@ -394,13 +320,8 @@ const descriptionRule = css({
   [`${failed} &`]: { color: destructiveText },
 })
 
-/** Details such as the type and size, the upload progress, or why it failed. */
-export function AttachmentDescription(handle: Handle<Props<'span'>>) {
-  return () => {
-    let { mix, ...props } = handle.props
-
-    return <span data-slot="attachment-description" {...props} mix={[descriptionRule, mix]} />
-  }
+function description(): MixInput<HTMLElement> {
+  return [descriptionRule, attrs({ 'data-slot': 'attachment-description' })]
 }
 
 const actionsRule = css({
@@ -421,28 +342,17 @@ const actionsRule = css({
   },
 })
 
-/** Holds the actions at the end of the attachment, or over the top end of a vertical one. */
-export function AttachmentActions(handle: Handle<Props<'div'>>) {
-  return () => {
-    let { mix, ...props } = handle.props
-
-    return <div data-slot="attachment-actions" {...props} mix={[actionsRule, mix]} />
-  }
+function actions(): MixInput<HTMLElement> {
+  return [actionsRule, attrs({ 'data-slot': 'attachment-actions' })]
 }
 
-/**
- * An action such as Remove or Download: a ghost icon Button, so it never
- * submits a form unless you say so. Name it with an aria-label that names the
- * file too, such as "Remove report.pdf".
- */
-export function AttachmentAction(handle: Handle<AttachmentActionProps>) {
-  return () => {
-    let { variant = 'ghost', size = 'icon-xs', focusableWhenDisabled, mix, ...props } = handle.props
-
-    return (
-      <button data-slot="attachment-action" {...props} mix={[button({ variant, size, focusableWhenDisabled }), mix]} />
-    )
-  }
+function action({
+  variant = 'ghost',
+  size = 'icon-xs',
+  focusableWhenDisabled,
+}: ButtonOptions = {}): MixInput<HTMLElement> {
+  // Its own slot goes first, so it stays the action's and not the button's.
+  return [attrs({ 'data-slot': 'attachment-action' }), button({ variant, size, focusableWhenDisabled })]
 }
 
 const triggerRule = css({
@@ -456,30 +366,17 @@ const triggerRule = css({
   backgroundColor: 'transparent',
   cursor: 'pointer',
   // The attachment draws the ring around the whole card.
-  [`:where(${attachment}) > &:focus-visible`]: { outline: 'none' },
+  [`:where(${attachmentSlot}) > &:focus-visible`]: { outline: 'none' },
 })
 
-/**
- * Returns the mixins that make any element the attachment's trigger. Use it on
- * a native link, so the card opens the file: <a href={url} aria-label="Open
- * report.pdf" mix={attachmentTriggerVariants()} />. Pass the URL through
- * safeAttachmentUrl when it comes from a user.
- */
-export function attachmentTriggerVariants(): MixValue {
-  return [triggerRule, attrs({ 'data-slot': 'attachment-trigger' })]
-}
+const triggerBehavior = createMixin<HTMLElement>((handle, type) => {
+  // Only a native button submits by default, so only it gets type="button".
+  let defaults = type === 'button' ? { type: 'button' } : null
+  return () => createElement(handle.element, { mix: attrs({ ...defaults, 'data-slot': 'attachment-trigger' }) })
+})
 
-/**
- * A button that covers the card, such as to open a preview. It has no text,
- * so name it with an aria-label, such as "Preview report.pdf". It sits under
- * the actions, so both stay reachable.
- */
-export function AttachmentTrigger(handle: Handle<Props<'button'>>) {
-  return () => {
-    let { type = 'button', mix, ...props } = handle.props
-
-    return <button data-slot="attachment-trigger" {...props} type={type} mix={[attachmentTriggerVariants(), mix]} />
-  }
+function trigger(): MixInput<HTMLElement> {
+  return [triggerRule, triggerBehavior()]
 }
 
 const safeProtocols = new Set(['http:', 'https:', 'blob:'])
@@ -499,3 +396,60 @@ export function safeAttachmentUrl(value: string | null | undefined): string | un
     return undefined
   }
 }
+
+/**
+ * Makes the element you render an attachment: a file or an image attached to
+ * a message or a form, with its media, name and details, and actions such as
+ * Remove, such as
+ * `<div mix={attachment({ size: 'sm' })}><img src={url} alt="" mix={attachment.image()} /><span mix={attachment.title()}>invoice.pdf</span></div>`.
+ * Its options are `state`, `size` and `orientation`, which it writes as
+ * data-state, data-size and data-orientation, so each part reacts in CSS.
+ * Its name and details are your text, which Remix escapes, so a file name
+ * can't add markup.
+ *
+ * `attachment.group()` lays attachments out in a row that scrolls sideways
+ * and snaps to each one. Keyboard users reach an attachment by tabbing to its
+ * trigger or actions; for a row without controls, make the row itself
+ * reachable with tabIndex={0}, role="group" and an aria-label.
+ *
+ * `attachment.media({ variant })` holds an icon, a spinner or an image at the
+ * start, or above the content when it's vertical: icon sizes an icon, image
+ * crops an image to a square and dims it until the upload is done.
+ * `attachment.image()` goes on your native `<img>` inside it, beside an icon:
+ * the server's HTML shows the image, and once your client entry runs, it
+ * writes data-image-status on it, and a failed image hides so the icon shows.
+ * Each status goes out as AttachmentStatusEvent, which `onAttachmentStatus()`
+ * listens for. With `file`, it previews a local file, such as one from a file
+ * input, in the browser.
+ *
+ * `attachment.content()` holds `attachment.title()`, the file's name, which
+ * shimmers while it uploads or processes, and `attachment.description()`,
+ * details such as the size or why it failed. `attachment.actions()` holds the
+ * actions at the end, or over the top end of a vertical attachment.
+ * `attachment.action()` makes a native `<button>` one of them, such as Remove
+ * or Download: shadcn's ghost icon button, which takes Button's options and
+ * gets type="button", so it never submits a form unless you say so:
+ * `<button aria-label="Remove report.pdf" mix={attachment.action()}>`. Name
+ * each one with an aria-label that names the file too.
+ *
+ * `attachment.trigger()` makes an element that covers the card, under the
+ * actions, such as a native link that opens the file,
+ * `<a href={url} aria-label="Open report.pdf" mix={attachment.trigger()} />`,
+ * or a `<button>`, which it gives type="button". It has no text, so name it
+ * with an aria-label, and pass a URL from a user through safeAttachmentUrl.
+ * The card draws its focus ring.
+ *
+ * Each returns its look's rule first, so a `css()` made for your element and
+ * mixed in after it wins, and a data-slot you set yourself stays.
+ */
+export const attachment = Object.assign(root, {
+  group,
+  media,
+  image,
+  content,
+  title,
+  description,
+  actions,
+  action,
+  trigger,
+})

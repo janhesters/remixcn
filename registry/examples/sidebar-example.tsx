@@ -8,7 +8,7 @@ import type { Handle, RemixNode } from 'remix/component'
 import { CheckIcon, ChevronRightIcon, EllipsisIcon, Icon, SearchIcon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
-import { Avatar, AvatarFallback } from '#remixcn/ui/avatar.tsx'
+import { avatar } from '#remixcn/ui/avatar.tsx'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -758,9 +758,9 @@ function DemoNavUser(handle: Handle<{ user: DemoUser }>) {
         <SidebarMenuItem>
           <DropdownMenu>
             <SidebarMenuButton size="lg" mix={[userStyles.trigger, dropdownMenuTrigger()]}>
-              <Avatar mix={userStyles.avatar}>
-                <AvatarFallback>{user.initials}</AvatarFallback>
-              </Avatar>
+              <span mix={[avatar(), userStyles.avatar]}>
+                <span mix={avatar.fallback()}>{user.initials}</span>
+              </span>
               <span mix={userStyles.person}>
                 <span>{user.name}</span>
                 <span>{user.email}</span>
@@ -775,9 +775,9 @@ function DemoNavUser(handle: Handle<{ user: DemoUser }>) {
             >
               <DropdownMenuGroup>
                 <DropdownMenuLabel mix={userStyles.label}>
-                  <Avatar mix={userStyles.avatar}>
-                    <AvatarFallback>{user.initials}</AvatarFallback>
-                  </Avatar>
+                  <span mix={[avatar(), userStyles.avatar]}>
+                    <span mix={avatar.fallback()}>{user.initials}</span>
+                  </span>
                   <span mix={userStyles.person}>
                     <span>{user.name}</span>
                     <span>{user.email}</span>
@@ -1147,9 +1147,9 @@ export const SidebarIcons = clientEntry(import.meta.url, function SidebarIcons(h
             <SidebarMenu>
               <SidebarMenuItem>
                 <SidebarMenuButton href={pageHref('inbox')} size="lg" tooltip="Northwind Billing">
-                  <Avatar>
-                    <AvatarFallback>NB</AvatarFallback>
-                  </Avatar>
+                  <span mix={avatar()}>
+                    <span mix={avatar.fallback()}>NB</span>
+                  </span>
                   <span mix={styles.menuButtonText}>
                     <span>Northwind Billing</span>
                     <span mix={styles.muted}>Team plan</span>
@@ -1231,9 +1231,9 @@ export const SidebarIcons = clientEntry(import.meta.url, function SidebarIcons(h
             <SidebarMenu>
               <SidebarMenuItem>
                 <SidebarMenuButton href={pageHref('account')} size="lg" tooltip="Mia Chen">
-                  <Avatar>
-                    <AvatarFallback>MC</AvatarFallback>
-                  </Avatar>
+                  <span mix={avatar()}>
+                    <span mix={avatar.fallback()}>MC</span>
+                  </span>
                   <span mix={styles.menuButtonText}>
                     <span>Mia Chen</span>
                     <span mix={styles.muted}>mia.chen@northwind.example</span>

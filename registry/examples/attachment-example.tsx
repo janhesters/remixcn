@@ -8,20 +8,8 @@ import type { Handle } from 'remix/component'
 import { CheckIcon, CopyIcon, Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
-import {
-  Attachment,
-  AttachmentAction,
-  AttachmentActions,
-  AttachmentContent,
-  AttachmentDescription,
-  AttachmentGroup,
-  AttachmentImage,
-  AttachmentMedia,
-  AttachmentTitle,
-  attachmentTriggerVariants,
-  safeAttachmentUrl,
-} from '#remixcn/ui/attachment.tsx'
-import type { AttachmentImageStatus, AttachmentState } from '#remixcn/ui/attachment.tsx'
+import { attachment, onAttachmentStatus, safeAttachmentUrl } from '#remixcn/ui/attachment.tsx'
+import type { AttachmentState, ImageStatus } from '#remixcn/ui/attachment.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import {
   Dialog,
@@ -245,48 +233,48 @@ function FileIcon(handle: Handle<{ icon: FileEntry['icon'] }>) {
 export function AttachmentDemo() {
   return () => (
     <div mix={columnStyles}>
-      <AttachmentGroup>
+      <div mix={attachment.group()}>
         {pictures.map((picture) => (
-          <Attachment key={picture.name} orientation="vertical">
-            <AttachmentMedia variant="image">
+          <div key={picture.name} mix={attachment({ orientation: 'vertical' })}>
+            <div mix={attachment.media({ variant: 'image' })}>
               <ImageIcon />
-              <AttachmentImage src={picture.src} alt={picture.alt} />
-            </AttachmentMedia>
-            <AttachmentContent>
-              <AttachmentTitle>{picture.name}</AttachmentTitle>
-              <AttachmentDescription>{picture.meta}</AttachmentDescription>
-            </AttachmentContent>
-          </Attachment>
+              <img src={picture.src} alt={picture.alt} mix={attachment.image()} />
+            </div>
+            <div mix={attachment.content()}>
+              <span mix={attachment.title()}>{picture.name}</span>
+              <span mix={attachment.description()}>{picture.meta}</span>
+            </div>
+          </div>
         ))}
-      </AttachmentGroup>
-      <Attachment state="uploading" mix={fullStyles}>
-        <AttachmentMedia>
+      </div>
+      <div mix={[attachment({ state: 'uploading' }), fullStyles]}>
+        <div mix={attachment.media()}>
           <Spinner decorative />
-        </AttachmentMedia>
-        <AttachmentContent>
-          <AttachmentTitle>sales-dashboard.pdf</AttachmentTitle>
-          <AttachmentDescription>Uploading · 64%</AttachmentDescription>
-        </AttachmentContent>
-        <AttachmentActions>
-          <AttachmentAction aria-label="Cancel upload">
+        </div>
+        <div mix={attachment.content()}>
+          <span mix={attachment.title()}>sales-dashboard.pdf</span>
+          <span mix={attachment.description()}>Uploading · 64%</span>
+        </div>
+        <div mix={attachment.actions()}>
+          <button aria-label="Cancel upload" mix={attachment.action()}>
             <XIcon />
-          </AttachmentAction>
-        </AttachmentActions>
-      </Attachment>
-      <Attachment mix={fullStyles}>
-        <AttachmentMedia>
+          </button>
+        </div>
+      </div>
+      <div mix={[attachment(), fullStyles]}>
+        <div mix={attachment.media()}>
           <FileCodeIcon />
-        </AttachmentMedia>
-        <AttachmentContent>
-          <AttachmentTitle>message-renderer.tsx</AttachmentTitle>
-          <AttachmentDescription>TypeScript · 12 KB</AttachmentDescription>
-        </AttachmentContent>
-        <AttachmentActions>
-          <AttachmentAction aria-label="Remove message-renderer.tsx">
+        </div>
+        <div mix={attachment.content()}>
+          <span mix={attachment.title()}>message-renderer.tsx</span>
+          <span mix={attachment.description()}>TypeScript · 12 KB</span>
+        </div>
+        <div mix={attachment.actions()}>
+          <button aria-label="Remove message-renderer.tsx" mix={attachment.action()}>
             <XIcon />
-          </AttachmentAction>
-        </AttachmentActions>
-      </Attachment>
+          </button>
+        </div>
+      </div>
     </div>
   )
 }
@@ -300,29 +288,29 @@ export function AttachmentDemo() {
 export const AttachmentImages = clientEntry(import.meta.url, function AttachmentImages() {
   return () => (
     <div mix={frameStyles}>
-      <AttachmentGroup mix={fullStyles}>
+      <div mix={[attachment.group(), fullStyles]}>
         {pictures.map((picture) => (
           <Dialog key={picture.name}>
-            <Attachment orientation="vertical">
-              <AttachmentMedia variant="image">
+            <div mix={attachment({ orientation: 'vertical' })}>
+              <div mix={attachment.media({ variant: 'image' })}>
                 <ImageIcon />
-                <AttachmentImage src={picture.src} alt={picture.alt} />
-              </AttachmentMedia>
-              <AttachmentContent>
-                <AttachmentTitle>{picture.name}</AttachmentTitle>
-                <AttachmentDescription>{picture.meta}</AttachmentDescription>
-              </AttachmentContent>
-              <AttachmentActions>
-                <AttachmentAction aria-label={`Remove ${picture.name}`}>
+                <img src={picture.src} alt={picture.alt} mix={attachment.image()} />
+              </div>
+              <div mix={attachment.content()}>
+                <span mix={attachment.title()}>{picture.name}</span>
+                <span mix={attachment.description()}>{picture.meta}</span>
+              </div>
+              <div mix={attachment.actions()}>
+                <button aria-label={`Remove ${picture.name}`} mix={attachment.action()}>
                   <XIcon />
-                </AttachmentAction>
-              </AttachmentActions>
+                </button>
+              </div>
               <DialogTrigger
                 data-slot="attachment-trigger"
                 aria-label={`Open ${picture.name}`}
-                mix={attachmentTriggerVariants()}
+                mix={attachment.trigger()}
               />
-            </Attachment>
+            </div>
             <DialogContent mix={dialogStyles}>
               <DialogHeader>
                 <DialogTitle>{picture.name}</DialogTitle>
@@ -332,7 +320,7 @@ export const AttachmentImages = clientEntry(import.meta.url, function Attachment
             </DialogContent>
           </Dialog>
         ))}
-      </AttachmentGroup>
+      </div>
     </div>
   )
 })
@@ -366,7 +354,7 @@ function StateMedia(handle: Handle<{ state: AttachmentState }>) {
   return () => {
     let { state } = handle.props
     return (
-      <AttachmentMedia>
+      <div mix={attachment.media()}>
         {state === 'idle' ? (
           <ClockIcon />
         ) : state === 'uploading' ? (
@@ -378,7 +366,7 @@ function StateMedia(handle: Handle<{ state: AttachmentState }>) {
         ) : (
           <FileTextIcon />
         )}
-      </AttachmentMedia>
+      </div>
     )
   }
 }
@@ -394,25 +382,23 @@ export function AttachmentStates(handle: Handle<{ orientation?: 'horizontal' | '
     return (
       <div mix={vertical ? rowStyles : tightColumnStyles}>
         {states.map(({ state, name, details, actions }) => (
-          <Attachment
+          <div
             key={state}
-            state={state}
-            orientation={handle.props.orientation}
-            mix={vertical ? null : fullStyles}
+            mix={[attachment({ state, orientation: handle.props.orientation }), vertical ? null : fullStyles]}
           >
             <StateMedia state={state} />
-            <AttachmentContent>
-              <AttachmentTitle>{name}</AttachmentTitle>
-              <AttachmentDescription>{details}</AttachmentDescription>
-            </AttachmentContent>
-            <AttachmentActions>
+            <div mix={attachment.content()}>
+              <span mix={attachment.title()}>{name}</span>
+              <span mix={attachment.description()}>{details}</span>
+            </div>
+            <div mix={attachment.actions()}>
               {actions.map((action) => (
-                <AttachmentAction key={action} aria-label={action}>
+                <button key={action} aria-label={action} mix={attachment.action()}>
                   {action === 'Retry upload' ? <RetryIcon /> : <XIcon />}
-                </AttachmentAction>
+                </button>
               ))}
-            </AttachmentActions>
-          </Attachment>
+            </div>
+          </div>
         ))}
       </div>
     )
@@ -424,21 +410,21 @@ export function AttachmentSizes() {
   return () => (
     <div mix={columnStyles}>
       {(['default', 'sm', 'xs'] as const).map((size) => (
-        <Attachment key={size} size={size} mix={fullStyles}>
-          <AttachmentMedia>
+        <div key={size} mix={[attachment({ size }), fullStyles]}>
+          <div mix={attachment.media()}>
             <FileTextIcon />
-          </AttachmentMedia>
-          <AttachmentContent>
-            <AttachmentTitle>
+          </div>
+          <div mix={attachment.content()}>
+            <span mix={attachment.title()}>
               {size === 'default'
                 ? 'Default attachment'
                 : size === 'sm'
                   ? 'Small attachment'
                   : 'Extra small attachment'}
-            </AttachmentTitle>
-            {size === 'xs' ? null : <AttachmentDescription>PDF · 2.4 MB</AttachmentDescription>}
-          </AttachmentContent>
-        </Attachment>
+            </span>
+            {size === 'xs' ? null : <span mix={attachment.description()}>PDF · 2.4 MB</span>}
+          </div>
+        </div>
       ))}
     </div>
   )
@@ -464,39 +450,42 @@ export const AttachmentScrollableGroup = clientEntry(
 
       return (
         <div mix={[frameStyles, keep]}>
-          <AttachmentGroup
+          <div
             role="group"
             aria-label="Attached files"
             tabIndex={list.length === 0 ? -1 : undefined}
-            mix={fullStyles}
+            mix={[attachment.group(), fullStyles]}
           >
             {list.map((file, index) => (
-              <Attachment key={file.name} mix={cardStyles}>
-                <AttachmentMedia variant={file.image ? 'image' : 'icon'}>
+              <div key={file.name} mix={[attachment(), cardStyles]}>
+                <div mix={attachment.media({ variant: file.image ? 'image' : 'icon' })}>
                   <FileIcon icon={file.icon} />
-                  {file.image ? <AttachmentImage src={images[file.image].src} alt={file.name} /> : null}
-                </AttachmentMedia>
-                <AttachmentContent>
-                  <AttachmentTitle>{file.name}</AttachmentTitle>
-                  <AttachmentDescription>{file.details}</AttachmentDescription>
-                </AttachmentContent>
-                <AttachmentActions>
-                  <AttachmentAction
+                  {file.image ? <img src={images[file.image].src} alt={file.name} mix={attachment.image()} /> : null}
+                </div>
+                <div mix={attachment.content()}>
+                  <span mix={attachment.title()}>{file.name}</span>
+                  <span mix={attachment.description()}>{file.details}</span>
+                </div>
+                <div mix={attachment.actions()}>
+                  <button
                     aria-label={`Remove ${file.name}`}
                     data-file={file.name}
-                    mix={on('click', () => {
-                      shown = shown.filter((name) => name !== file.name)
-                      let next = list[index + 1] ?? list[index - 1]
-                      let target = next ? `[data-file="${next.name}"]` : '[data-slot="attachment-group"]'
-                      void focusAfterUpdate(handle, () => root, target)
-                    })}
+                    mix={[
+                      attachment.action(),
+                      on('click', () => {
+                        shown = shown.filter((name) => name !== file.name)
+                        let next = list[index + 1] ?? list[index - 1]
+                        let target = next ? `[data-file="${next.name}"]` : '[data-slot="attachment-group"]'
+                        void focusAfterUpdate(handle, () => root, target)
+                      }),
+                    ]}
                   >
                     <XIcon />
-                  </AttachmentAction>
-                </AttachmentActions>
-              </Attachment>
+                  </button>
+                </div>
+              </div>
             ))}
-          </AttachmentGroup>
+          </div>
         </div>
       )
     }
@@ -521,28 +510,28 @@ export const AttachmentTriggers = clientEntry(
       return (
         <div mix={[columnStyles, keep]}>
           <Dialog>
-            <Attachment mix={fullStyles}>
-              <AttachmentMedia>
+            <div mix={[attachment(), fullStyles]}>
+              <div mix={attachment.media()}>
                 <FileSearchIcon />
-              </AttachmentMedia>
-              <AttachmentContent>
-                <AttachmentTitle>research-summary.pdf</AttachmentTitle>
-                <AttachmentDescription>Open preview dialog</AttachmentDescription>
-              </AttachmentContent>
-              <AttachmentActions>
-                <AttachmentAction aria-label="Copy link">
+              </div>
+              <div mix={attachment.content()}>
+                <span mix={attachment.title()}>research-summary.pdf</span>
+                <span mix={attachment.description()}>Open preview dialog</span>
+              </div>
+              <div mix={attachment.actions()}>
+                <button aria-label="Copy link" mix={attachment.action()}>
                   <CopyIcon />
-                </AttachmentAction>
-                <AttachmentAction aria-label="Remove research-summary.pdf">
+                </button>
+                <button aria-label="Remove research-summary.pdf" mix={attachment.action()}>
                   <XIcon />
-                </AttachmentAction>
-              </AttachmentActions>
+                </button>
+              </div>
               <DialogTrigger
                 data-slot="attachment-trigger"
                 aria-label="Preview research-summary.pdf"
-                mix={attachmentTriggerVariants()}
+                mix={attachment.trigger()}
               />
-            </Attachment>
+            </div>
             <DialogContent mix={dialogStyles}>
               <DialogHeader>
                 <DialogTitle>research-summary.pdf</DialogTitle>
@@ -554,15 +543,15 @@ export const AttachmentTriggers = clientEntry(
             </DialogContent>
           </Dialog>
           {visible ? (
-            <Attachment mix={fullStyles}>
-              <AttachmentMedia>
+            <div mix={[attachment(), fullStyles]}>
+              <div mix={attachment.media()}>
                 <FileTextIcon />
-              </AttachmentMedia>
-              <AttachmentContent>
-                <AttachmentTitle>contract-review.txt</AttachmentTitle>
-                <AttachmentDescription>Text · 2 KB</AttachmentDescription>
-              </AttachmentContent>
-              <AttachmentActions>
+              </div>
+              <div mix={attachment.content()}>
+                <span mix={attachment.title()}>contract-review.txt</span>
+                <span mix={attachment.description()}>Text · 2 KB</span>
+              </div>
+              <div mix={attachment.actions()}>
                 {href ? (
                   <a
                     href={href}
@@ -573,19 +562,22 @@ export const AttachmentTriggers = clientEntry(
                     <DownloadIcon />
                   </a>
                 ) : null}
-                <AttachmentAction
+                <button
                   aria-label="Remove contract-review.txt"
                   data-action="remove"
-                  mix={on('click', () => {
-                    visible = false
-                    void focusAfterUpdate(handle, () => root, '[data-action="restore"]')
-                  })}
+                  mix={[
+                    attachment.action(),
+                    on('click', () => {
+                      visible = false
+                      void focusAfterUpdate(handle, () => root, '[data-action="restore"]')
+                    }),
+                  ]}
                 >
                   <XIcon />
-                </AttachmentAction>
-              </AttachmentActions>
-              {href ? <a href={href} aria-label="Open contract-review.txt" mix={attachmentTriggerVariants()} /> : null}
-            </Attachment>
+                </button>
+              </div>
+              {href ? <a href={href} aria-label="Open contract-review.txt" mix={attachment.trigger()} /> : null}
+            </div>
           ) : (
             <button
               data-action="restore"
@@ -636,30 +628,33 @@ export const AttachmentFiles = clientEntry(import.meta.url, function AttachmentF
           </button>
         ) : null}
         {list.map((file, index) => (
-          <Attachment key={file.name} mix={fullStyles}>
-            <AttachmentMedia>
+          <div key={file.name} mix={[attachment(), fullStyles]}>
+            <div mix={attachment.media()}>
               <FileIcon icon={file.icon} />
-            </AttachmentMedia>
-            <AttachmentContent>
-              <AttachmentTitle>{file.name}</AttachmentTitle>
-              <AttachmentDescription>{file.details}</AttachmentDescription>
-            </AttachmentContent>
-            <AttachmentActions>
-              <AttachmentAction
+            </div>
+            <div mix={attachment.content()}>
+              <span mix={attachment.title()}>{file.name}</span>
+              <span mix={attachment.description()}>{file.details}</span>
+            </div>
+            <div mix={attachment.actions()}>
+              <button
                 aria-label={`Remove ${file.name}`}
                 data-action="remove"
                 data-file={file.name}
-                mix={on('click', () => {
-                  shown = shown.filter((name) => name !== file.name)
-                  let next = list[index + 1] ?? list[index - 1]
-                  let target = next ? `[data-file="${next.name}"]` : '[data-action="restore"]'
-                  void focusAfterUpdate(handle, () => root, target)
-                })}
+                mix={[
+                  attachment.action(),
+                  on('click', () => {
+                    shown = shown.filter((name) => name !== file.name)
+                    let next = list[index + 1] ?? list[index - 1]
+                    let target = next ? `[data-file="${next.name}"]` : '[data-action="restore"]'
+                    void focusAfterUpdate(handle, () => root, target)
+                  }),
+                ]}
               >
                 <XIcon />
-              </AttachmentAction>
-            </AttachmentActions>
-          </Attachment>
+              </button>
+            </div>
+          </div>
         ))}
       </div>
     )
@@ -670,23 +665,23 @@ export const AttachmentFiles = clientEntry(import.meta.url, function AttachmentF
 export function AttachmentContentOnly() {
   return () => (
     <div mix={stackStyles}>
-      <Attachment mix={fullStyles}>
-        <AttachmentContent>
-          <AttachmentTitle>Remix component guide</AttachmentTitle>
-        </AttachmentContent>
-      </Attachment>
-      <Attachment mix={fullStyles}>
-        <AttachmentContent>
-          <AttachmentTitle>Building accessible components</AttachmentTitle>
-          <AttachmentDescription>docs.example.test · 8 min read</AttachmentDescription>
-        </AttachmentContent>
-      </Attachment>
-      <Attachment size="sm" mix={cardStyles}>
-        <AttachmentContent>
-          <AttachmentTitle>Export guide</AttachmentTitle>
-        </AttachmentContent>
-        <a href="#example-content-only" aria-label="Open the export guide" mix={attachmentTriggerVariants()} />
-      </Attachment>
+      <div mix={[attachment(), fullStyles]}>
+        <div mix={attachment.content()}>
+          <span mix={attachment.title()}>Remix component guide</span>
+        </div>
+      </div>
+      <div mix={[attachment(), fullStyles]}>
+        <div mix={attachment.content()}>
+          <span mix={attachment.title()}>Building accessible components</span>
+          <span mix={attachment.description()}>docs.example.test · 8 min read</span>
+        </div>
+      </div>
+      <div mix={[attachment({ size: 'sm' }), cardStyles]}>
+        <div mix={attachment.content()}>
+          <span mix={attachment.title()}>Export guide</span>
+        </div>
+        <a href="#example-content-only" aria-label="Open the export guide" mix={attachment.trigger()} />
+      </div>
     </div>
   )
 }
@@ -696,11 +691,12 @@ const choices = { harbor: images.harbor, meadow: images.meadow, broken: { src: b
 /**
  * Replaces the image, as a composer does when you pick another one. A failed
  * image shows the icon, and a late result for an image it replaced changes
- * nothing.
+ * nothing. onAttachmentStatus() on the attachment hears each status its image
+ * reports.
  */
 export const AttachmentImagePicker = clientEntry(import.meta.url, function AttachmentImagePicker(handle: Handle) {
   let choice: keyof typeof choices = 'harbor'
-  let status: AttachmentImageStatus = 'idle'
+  let status: ImageStatus | 'unknown' = 'unknown'
 
   let pick = (next: keyof typeof choices) =>
     on<HTMLButtonElement, 'click'>('click', () => {
@@ -713,25 +709,27 @@ export const AttachmentImagePicker = clientEntry(import.meta.url, function Attac
 
     return (
       <div mix={stackStyles}>
-        <Attachment mix={fullStyles}>
-          <AttachmentMedia variant="image">
+        <div
+          mix={[
+            attachment(),
+            fullStyles,
+            onAttachmentStatus((event) => {
+              status = event.status
+              void handle.update()
+            }),
+          ]}
+        >
+          <div mix={attachment.media({ variant: 'image' })}>
             <ImageIcon />
-            <AttachmentImage
-              src={image.src}
-              alt={image.alt}
-              onLoadingStatusChange={(next) => {
-                status = next
-                void handle.update()
-              }}
-            />
-          </AttachmentMedia>
-          <AttachmentContent>
-            <AttachmentTitle>cover-image.png</AttachmentTitle>
-            <AttachmentDescription>
+            <img src={image.src} alt={image.alt} mix={attachment.image()} />
+          </div>
+          <div mix={attachment.content()}>
+            <span mix={attachment.title()}>cover-image.png</span>
+            <span mix={attachment.description()}>
               {status === 'error' ? 'Preview unavailable' : status === 'loaded' ? 'PNG · 640 KB' : 'Loading preview'}
-            </AttachmentDescription>
-          </AttachmentContent>
-        </Attachment>
+            </span>
+          </div>
+        </div>
         <div mix={rowStyles}>
           <button aria-pressed={choice === 'harbor'} mix={[button({ variant: 'outline', size: 'sm' }), pick('harbor')]}>
             Harbor
@@ -761,17 +759,17 @@ export function AttachmentUntrusted() {
     let href = safeAttachmentUrl('javascript:alert(1)')
 
     return (
-      <Attachment mix={fullStyles}>
-        <AttachmentMedia>
+      <div mix={[attachment(), fullStyles]}>
+        <div mix={attachment.media()}>
           <FileAlertIcon />
-        </AttachmentMedia>
-        <AttachmentContent>
-          <AttachmentTitle>{name}</AttachmentTitle>
-          <AttachmentDescription>{details}</AttachmentDescription>
-          <AttachmentDescription>{href ? 'Opens in a new tab' : 'No link: the URL was not safe'}</AttachmentDescription>
-        </AttachmentContent>
-        {href ? <a href={href} aria-label={`Open ${name}`} mix={attachmentTriggerVariants()} /> : null}
-      </Attachment>
+        </div>
+        <div mix={attachment.content()}>
+          <span mix={attachment.title()}>{name}</span>
+          <span mix={attachment.description()}>{details}</span>
+          <span mix={attachment.description()}>{href ? 'Opens in a new tab' : 'No link: the URL was not safe'}</span>
+        </div>
+        {href ? <a href={href} aria-label={`Open ${name}`} mix={attachment.trigger()} /> : null}
+      </div>
     )
   }
 }
@@ -851,39 +849,42 @@ export const AttachmentComposer = clientEntry(
             ]}
           />
           {picked.length > 0 ? (
-            <AttachmentGroup role="group" aria-label="Files to send">
+            <div role="group" aria-label="Files to send" mix={attachment.group()}>
               {picked.map(({ id, file }, index) => {
                 let image = file.type.startsWith('image/')
                 return (
-                  <Attachment key={id} state="idle" mix={cardStyles}>
-                    <AttachmentMedia variant={image ? 'image' : 'icon'}>
+                  <div key={id} mix={[attachment({ state: 'idle' }), cardStyles]}>
+                    <div mix={attachment.media({ variant: image ? 'image' : 'icon' })}>
                       {image ? <ImageIcon /> : <FileTextIcon />}
-                      {image ? <AttachmentImage file={file} alt="" /> : null}
-                    </AttachmentMedia>
-                    <AttachmentContent>
-                      <AttachmentTitle>{file.name}</AttachmentTitle>
-                      <AttachmentDescription>
+                      {image ? <img alt="" mix={attachment.image({ file })} /> : null}
+                    </div>
+                    <div mix={attachment.content()}>
+                      <span mix={attachment.title()}>{file.name}</span>
+                      <span mix={attachment.description()}>
                         {kind(file)} · {size(file.size)} · Ready to send
-                      </AttachmentDescription>
-                    </AttachmentContent>
-                    <AttachmentActions>
-                      <AttachmentAction
+                      </span>
+                    </div>
+                    <div mix={attachment.actions()}>
+                      <button
                         aria-label={`Remove ${file.name}`}
                         data-picked={id}
-                        mix={on('click', () => {
-                          let next = picked[index + 1] ?? picked[index - 1]
-                          picked = picked.filter((entry) => entry.id !== id)
-                          syncInput()
-                          void focusAfterUpdate(handle, () => root, next ? `[data-picked="${next.id}"]` : 'input')
-                        })}
+                        mix={[
+                          attachment.action(),
+                          on('click', () => {
+                            let next = picked[index + 1] ?? picked[index - 1]
+                            picked = picked.filter((entry) => entry.id !== id)
+                            syncInput()
+                            void focusAfterUpdate(handle, () => root, next ? `[data-picked="${next.id}"]` : 'input')
+                          }),
+                        ]}
                       >
                         <XIcon />
-                      </AttachmentAction>
-                    </AttachmentActions>
-                  </Attachment>
+                      </button>
+                    </div>
+                  </div>
                 )
               })}
-            </AttachmentGroup>
+            </div>
           ) : null}
           <p role="status" mix={picked.length > 0 ? hintStyles : hiddenStyles}>
             {picked.length > 0 ? status : ''}
@@ -986,52 +987,57 @@ export const AttachmentUpload = clientEntry(import.meta.url, function Attachment
 
     return (
       <div mix={[stackStyles, keep]}>
-        <Attachment state={state} mix={fullStyles}>
-          <AttachmentMedia>
+        <div mix={[attachment({ state }), fullStyles]}>
+          <div mix={attachment.media()}>
             {busy ? <Spinner decorative /> : state === 'error' ? <FileAlertIcon /> : <FileTextIcon />}
-          </AttachmentMedia>
-          <AttachmentContent>
-            <AttachmentTitle>{name}</AttachmentTitle>
-            <AttachmentDescription>{details}</AttachmentDescription>
-          </AttachmentContent>
-          <AttachmentActions>
+          </div>
+          <div mix={attachment.content()}>
+            <span mix={attachment.title()}>{name}</span>
+            <span mix={attachment.description()}>{details}</span>
+          </div>
+          <div mix={attachment.actions()}>
             {state === 'idle' ? (
-              <AttachmentAction key="start" aria-label={`Upload ${name}`} data-action="start" mix={on('click', start)}>
+              <button
+                key="start"
+                aria-label={`Upload ${name}`}
+                data-action="start"
+                mix={[attachment.action(), on('click', start)]}
+              >
                 <UploadIcon />
-              </AttachmentAction>
+              </button>
             ) : null}
             {busy ? (
-              <AttachmentAction
+              <button
                 key="cancel"
                 aria-label={`Cancel upload of ${name}`}
                 data-action="cancel"
-                mix={on('click', () => stop('error', 'retry'))}
+                mix={[attachment.action(), on('click', () => stop('error', 'retry'))]}
               >
                 <XIcon />
-              </AttachmentAction>
+              </button>
             ) : null}
             {state === 'error' ? (
-              <AttachmentAction
+              <button
                 key="retry"
                 aria-label={`Retry upload of ${name}`}
                 data-action="retry"
-                mix={on('click', start)}
+                mix={[attachment.action(), on('click', start)]}
               >
                 <RetryIcon />
-              </AttachmentAction>
+              </button>
             ) : null}
             {busy ? null : (
-              <AttachmentAction
+              <button
                 key="remove"
                 aria-label={`Remove ${name}`}
                 data-action="remove"
-                mix={on('click', () => stop('removed', 'restore'))}
+                mix={[attachment.action(), on('click', () => stop('removed', 'restore'))]}
               >
                 <XIcon />
-              </AttachmentAction>
+              </button>
             )}
-          </AttachmentActions>
-        </Attachment>
+          </div>
+        </div>
         <p role="status" mix={hiddenStyles}>
           {state === 'idle' ? '' : `${name}: ${uploadLabels[state]}`}
         </p>
@@ -1044,34 +1050,34 @@ export const AttachmentUpload = clientEntry(import.meta.url, function Attachment
 export function AttachmentRtl() {
   return () => (
     <div dir="rtl" lang="ar" mix={stackStyles}>
-      <Attachment mix={fullStyles}>
-        <AttachmentMedia>
+      <div mix={[attachment(), fullStyles]}>
+        <div mix={attachment.media()}>
           <FileTextIcon />
-        </AttachmentMedia>
-        <AttachmentContent>
-          <AttachmentTitle>تقرير-المبيعات.pdf</AttachmentTitle>
-          <AttachmentDescription>PDF · 2.4 ميغابايت</AttachmentDescription>
-        </AttachmentContent>
-        <AttachmentActions>
-          <AttachmentAction aria-label="إزالة تقرير-المبيعات.pdf">
+        </div>
+        <div mix={attachment.content()}>
+          <span mix={attachment.title()}>تقرير-المبيعات.pdf</span>
+          <span mix={attachment.description()}>PDF · 2.4 ميغابايت</span>
+        </div>
+        <div mix={attachment.actions()}>
+          <button aria-label="إزالة تقرير-المبيعات.pdf" mix={attachment.action()}>
             <XIcon />
-          </AttachmentAction>
-        </AttachmentActions>
-      </Attachment>
-      <Attachment orientation="vertical">
-        <AttachmentMedia variant="image">
+          </button>
+        </div>
+      </div>
+      <div mix={attachment({ orientation: 'vertical' })}>
+        <div mix={attachment.media({ variant: 'image' })}>
           <ImageIcon />
-          <AttachmentImage src={images.harbor.src} alt="رسم لتلال خضراء تحت سماء زرقاء" />
-        </AttachmentMedia>
-        <AttachmentContent>
-          <AttachmentTitle>الميناء.png</AttachmentTitle>
-        </AttachmentContent>
-        <AttachmentActions>
-          <AttachmentAction aria-label="إزالة الميناء.png">
+          <img src={images.harbor.src} alt="رسم لتلال خضراء تحت سماء زرقاء" mix={attachment.image()} />
+        </div>
+        <div mix={attachment.content()}>
+          <span mix={attachment.title()}>الميناء.png</span>
+        </div>
+        <div mix={attachment.actions()}>
+          <button aria-label="إزالة الميناء.png" mix={attachment.action()}>
             <XIcon />
-          </AttachmentAction>
-        </AttachmentActions>
-      </Attachment>
+          </button>
+        </div>
+      </div>
     </div>
   )
 }

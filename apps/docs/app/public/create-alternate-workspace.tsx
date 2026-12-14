@@ -12,7 +12,7 @@ import type { Handle, RemixNode } from 'remix/component'
 import { portrait } from '../../../../registry/examples/avatar-example.tsx'
 import { visuallyHidden } from '../../../../registry/lib/styles.ts'
 import { Alert, AlertDescription } from '../../../../registry/ui/alert.tsx'
-import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from '../../../../registry/ui/avatar.tsx'
+import { avatar } from '../../../../registry/ui/avatar.tsx'
 import { badge } from '../../../../registry/ui/badge.tsx'
 import { button } from '../../../../registry/ui/button.tsx'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '../../../../registry/ui/card.tsx'
@@ -781,14 +781,14 @@ export const NoTeamMembers = clientEntry(import.meta.url, function NoTeamMembers
         <Empty mix={[styles.tallEmpty(56), styles.bordered]}>
           <EmptyHeader>
             <EmptyMedia>
-              <AvatarGroup mix={styles.grayscale}>
+              <div mix={[avatar.group(), styles.grayscale]}>
                 {team.map((person) => (
-                  <Avatar key={person.initials} size="lg">
-                    <AvatarImage src={person.photo} alt={person.name} />
-                    <AvatarFallback>{person.initials}</AvatarFallback>
-                  </Avatar>
+                  <span key={person.initials} mix={avatar({ size: 'lg' })}>
+                    <img src={person.photo} alt={person.name} mix={avatar.image()} />
+                    <span mix={avatar.fallback()}>{person.initials}</span>
+                  </span>
                 ))}
-              </AvatarGroup>
+              </div>
             </EmptyMedia>
             <EmptyTitle>No Team Members</EmptyTitle>
             <EmptyDescription>Invite your team to collaborate on this project.</EmptyDescription>
@@ -848,10 +848,12 @@ export const Contributors = clientEntry(import.meta.url, function Contributors(h
         <ul aria-label="Contributors" mix={styles.people}>
           {contributors.map((person) => (
             <li key={person.name}>
-              <Avatar mix={styles.grayscale}>
-                {person.photo ? <AvatarImage src={person.photo} alt={person.name} /> : null}
-                <AvatarFallback aria-label={person.name}>{person.initial}</AvatarFallback>
-              </Avatar>
+              <span mix={[avatar(), styles.grayscale]}>
+                {person.photo ? <img src={person.photo} alt={person.name} mix={avatar.image()} /> : null}
+                <span aria-label={person.name} mix={avatar.fallback()}>
+                  {person.initial}
+                </span>
+              </span>
             </li>
           ))}
         </ul>

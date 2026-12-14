@@ -5,7 +5,7 @@
 import { css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { Avatar, AvatarFallback } from '#remixcn/ui/avatar.tsx'
+import { avatar } from '#remixcn/ui/avatar.tsx'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -72,9 +72,9 @@ export function NavUser(handle: Handle<{ user: User }>) {
         <SidebarMenuItem>
           <DropdownMenu>
             <SidebarMenuButton size="lg" mix={[styles.trigger, dropdownMenuTrigger()]}>
-              <Avatar>
-                <AvatarFallback>{user.initials}</AvatarFallback>
-              </Avatar>
+              <span mix={avatar()}>
+                <span mix={avatar.fallback()}>{user.initials}</span>
+              </span>
               <span mix={styles.person}>
                 <span>{user.name}</span>
                 <span>{user.email}</span>
@@ -89,9 +89,9 @@ export function NavUser(handle: Handle<{ user: User }>) {
             >
               <DropdownMenuGroup>
                 <DropdownMenuLabel mix={styles.label}>
-                  <Avatar>
-                    <AvatarFallback>{user.initials}</AvatarFallback>
-                  </Avatar>
+                  <span mix={avatar()}>
+                    <span mix={avatar.fallback()}>{user.initials}</span>
+                  </span>
                   <span mix={styles.person}>
                     <span>{user.name}</span>
                     <span>{user.email}</span>

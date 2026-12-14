@@ -122,7 +122,7 @@ const shots: Shot[] = [
           buffer: Buffer.from('region,total\nnorth,100\n'),
         },
       ])
-      await composer.locator('[data-slot="attachment-image"][data-status="loaded"]').waitFor()
+      await composer.locator('[data-slot="attachment-image"][data-image-status="loaded"]').waitFor()
     },
   },
   {

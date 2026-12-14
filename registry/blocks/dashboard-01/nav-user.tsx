@@ -5,7 +5,7 @@
 import { css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { Avatar, AvatarFallback, AvatarImage } from '#remixcn/ui/avatar.tsx'
+import { avatar } from '#remixcn/ui/avatar.tsx'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -78,10 +78,10 @@ export function NavUser(handle: Handle<{ user: User }>) {
         <SidebarMenuItem>
           <DropdownMenu>
             <SidebarMenuButton size="lg" mix={[styles.trigger, dropdownMenuTrigger()]}>
-              <Avatar mix={[styles.avatar, styles.gray]}>
-                {user.avatar ? <AvatarImage src={user.avatar} alt="" /> : null}
-                <AvatarFallback mix={styles.fallback}>{user.initials}</AvatarFallback>
-              </Avatar>
+              <span mix={[avatar(), styles.avatar, styles.gray]}>
+                {user.avatar ? <img src={user.avatar} alt="" mix={avatar.image()} /> : null}
+                <span mix={[avatar.fallback(), styles.fallback]}>{user.initials}</span>
+              </span>
               <span mix={styles.person}>
                 <span>{user.name}</span>
                 <span>{user.email}</span>
@@ -96,10 +96,10 @@ export function NavUser(handle: Handle<{ user: User }>) {
             >
               <DropdownMenuGroup>
                 <DropdownMenuLabel mix={styles.label}>
-                  <Avatar mix={styles.avatar}>
-                    {user.avatar ? <AvatarImage src={user.avatar} alt="" /> : null}
-                    <AvatarFallback mix={styles.fallback}>{user.initials}</AvatarFallback>
-                  </Avatar>
+                  <span mix={[avatar(), styles.avatar]}>
+                    {user.avatar ? <img src={user.avatar} alt="" mix={avatar.image()} /> : null}
+                    <span mix={[avatar.fallback(), styles.fallback]}>{user.initials}</span>
+                  </span>
                   <span mix={styles.person}>
                     <span>{user.name}</span>
                     <span>{user.email}</span>
