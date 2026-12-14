@@ -4,43 +4,33 @@ import { describe, it } from 'remix/test'
 
 import { attributes, tags, text } from '../../test/html.ts'
 import {
-  Attachment,
-  AttachmentAction,
-  AttachmentActions,
-  AttachmentContent,
-  AttachmentDescription,
-  AttachmentGroup,
-  AttachmentImage,
-  AttachmentMedia,
-  AttachmentTitle,
-  AttachmentTrigger,
+  attachment,
   attachmentOrientations,
   attachmentSizes,
   attachmentStates,
-  attachmentTriggerVariants,
   safeAttachmentUrl,
 } from './attachment.tsx'
 
-describe('Attachment', () => {
-  it('renders every part with its data-slot, in order', async () => {
+describe('attachment', () => {
+  it('gives each element you render its part and data-slot', async () => {
     let html = await renderToString(
-      <AttachmentGroup>
-        <Attachment>
-          <AttachmentMedia>
+      <div mix={attachment.group()}>
+        <div mix={attachment()}>
+          <div mix={attachment.media()}>
             <svg />
-          </AttachmentMedia>
-          <AttachmentContent>
-            <AttachmentTitle>sales-dashboard.pdf</AttachmentTitle>
-            <AttachmentDescription>PDF · 2.4 MB</AttachmentDescription>
-          </AttachmentContent>
-          <AttachmentActions>
-            <AttachmentAction aria-label="Remove sales-dashboard.pdf">
+          </div>
+          <div mix={attachment.content()}>
+            <span mix={attachment.title()}>sales-dashboard.pdf</span>
+            <span mix={attachment.description()}>PDF · 2.4 MB</span>
+          </div>
+          <div mix={attachment.actions()}>
+            <button aria-label="Remove sales-dashboard.pdf" mix={attachment.action()}>
               <svg />
-            </AttachmentAction>
-          </AttachmentActions>
-          <AttachmentTrigger aria-label="Open sales-dashboard.pdf" />
-        </Attachment>
-      </AttachmentGroup>,
+            </button>
+          </div>
+          <button aria-label="Open sales-dashboard.pdf" mix={attachment.trigger()} />
+        </div>
+      </div>,
     )
 
     assert.deepEqual(
@@ -62,8 +52,8 @@ describe('Attachment', () => {
     assert.equal(text(html), 'sales-dashboard.pdfPDF · 2.4 MB')
   })
 
-  it('renders done, default and horizontal unless told otherwise, and each state, size and orientation', async () => {
-    let root = attributes(await renderToString(<Attachment />), 'div')
+  it('writes done, default and horizontal unless told otherwise, and each state, size and orientation', async () => {
+    let root = attributes(await renderToString(<div mix={attachment()} />), 'div')
     assert.equal(root.get('data-state'), 'done')
     assert.equal(root.get('data-size'), 'default')
     assert.equal(root.get('data-orientation'), 'horizontal')
@@ -71,28 +61,28 @@ describe('Attachment', () => {
     for (let state of attachmentStates) {
       for (let size of attachmentSizes) {
         for (let orientation of attachmentOrientations) {
-          let html = await renderToString(<Attachment state={state} size={size} orientation={orientation} />)
-          let attachment = attributes(html, 'div')
+          let html = await renderToString(<div mix={attachment({ state, size, orientation })} />)
+          let root = attributes(html, 'div')
 
-          assert.equal(attachment.get('data-state'), state)
-          assert.equal(attachment.get('data-size'), size)
-          assert.equal(attachment.get('data-orientation'), orientation)
+          assert.equal(root.get('data-state'), state)
+          assert.equal(root.get('data-size'), size)
+          assert.equal(root.get('data-orientation'), orientation)
         }
       }
     }
   })
 
-  it('renders icon media unless told otherwise', async () => {
-    assert.equal(attributes(await renderToString(<AttachmentMedia />), 'div').get('data-variant'), 'icon')
+  it('writes icon media unless told otherwise', async () => {
+    assert.equal(attributes(await renderToString(<div mix={attachment.media()} />), 'div').get('data-variant'), 'icon')
     assert.equal(
-      attributes(await renderToString(<AttachmentMedia variant="image" />), 'div').get('data-variant'),
+      attributes(await renderToString(<div mix={attachment.media({ variant: 'image' })} />), 'div').get('data-variant'),
       'image',
     )
   })
 
-  it('renders actions as ghost icon Buttons that never submit a form, with the label the caller gives', async () => {
+  it('makes an action a ghost icon button that never submits a form, with the label you give', async () => {
     let action = attributes(
-      await renderToString(<AttachmentAction aria-label="Remove workspace.png" />),
+      await renderToString(<button aria-label="Remove workspace.png" mix={attachment.action()} />),
       'slot:attachment-action',
     )
 
@@ -102,18 +92,21 @@ describe('Attachment', () => {
     assert.equal(action.get('aria-label'), 'Remove workspace.png')
 
     let outline = attributes(
-      await renderToString(<AttachmentAction variant="outline" size="icon-sm" aria-label="Retry" />),
+      await renderToString(
+        <button aria-label="Retry" mix={attachment.action({ variant: 'outline', size: 'icon-sm' })} />,
+      ),
       'button',
     )
     assert.equal(outline.get('data-variant'), 'outline')
     assert.equal(outline.get('data-size'), 'icon-sm')
+    assert.equal(outline.get('data-slot'), 'attachment-action')
   })
 
-  it('renders the trigger as a button that never submits a form, and gives a link its look in place of render', async () => {
+  it('makes a button trigger that never submits a form, and a link trigger that keeps its href and gets no type', async () => {
     let html = await renderToString(
       <>
-        <AttachmentTrigger aria-label="Preview research-summary.pdf" />
-        <a href="/files/contract.pdf" aria-label="Open contract.pdf" mix={attachmentTriggerVariants()} />
+        <button aria-label="Preview research-summary.pdf" mix={attachment.trigger()} />
+        <a href="/files/contract.pdf" aria-label="Open contract.pdf" mix={attachment.trigger()} />
       </>,
     )
 
@@ -124,16 +117,17 @@ describe('Attachment', () => {
     let link = attributes(html, 'a')
     assert.equal(link.get('data-slot'), 'attachment-trigger')
     assert.equal(link.get('href'), '/files/contract.pdf')
+    assert.equal(link.has('type'), false)
   })
 
   it('escapes file names and metadata, so untrusted text never becomes markup', async () => {
     let html = await renderToString(
-      <Attachment>
-        <AttachmentContent>
-          <AttachmentTitle>{'"><img src=x onerror=alert(1)>.png'}</AttachmentTitle>
-          <AttachmentDescription>{'<script>alert(1)</script>'}</AttachmentDescription>
-        </AttachmentContent>
-      </Attachment>,
+      <div mix={attachment()}>
+        <div mix={attachment.content()}>
+          <span mix={attachment.title()}>{'"><img src=x onerror=alert(1)>.png'}</span>
+          <span mix={attachment.description()}>{'<script>alert(1)</script>'}</span>
+        </div>
+      </div>,
     )
 
     assert.equal(tags(html, 'img').length, 0)
@@ -142,12 +136,12 @@ describe('Attachment', () => {
   })
 })
 
-describe('AttachmentImage', () => {
-  it('renders an image with a source on the server, with its alt text, so it loads without JavaScript', async () => {
+describe('attachment.image()', () => {
+  it('leaves the image with its source and alt text in the server HTML, with no status yet, so it loads without JavaScript', async () => {
     let html = await renderToString(
-      <AttachmentMedia variant="image">
-        <AttachmentImage src="/files/workspace.png" alt="A desk with two monitors" loading="lazy" />
-      </AttachmentMedia>,
+      <div mix={attachment.media({ variant: 'image' })}>
+        <img src="/files/workspace.png" alt="A desk with two monitors" loading="lazy" mix={attachment.image()} />
+      </div>,
     )
     let image = attributes(html, 'img')
 
@@ -156,17 +150,14 @@ describe('AttachmentImage', () => {
     assert.equal(image.get('alt'), 'A desk with two monitors')
     assert.equal(image.get('loading'), 'lazy')
     assert.equal(image.has('hidden'), false)
+    assert.equal(image.has('data-image-status'), false)
   })
 
-  it('renders nothing on the server for a local file, which only the browser can preview', async () => {
+  it('writes no object URL on the server for a local file, which only the browser can preview', async () => {
     let file = new Blob(['not an image'], { type: 'image/png' })
-    let html = await renderToString(<AttachmentImage file={file} alt="screenshot.png" />)
+    let image = attributes(await renderToString(<img alt="screenshot.png" mix={attachment.image({ file })} />), 'img')
 
-    assert.equal(tags(html, 'img').length, 0)
-  })
-
-  it('renders nothing without a source', async () => {
-    assert.equal(tags(await renderToString(<AttachmentImage alt="" />), 'img').length, 0)
+    assert.equal(image.has('src'), false)
   })
 })
 

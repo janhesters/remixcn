@@ -2,58 +2,41 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn) and Base UI (MIT, Copyright (c) 2019 Material-UI SAS).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { css, ref } from 'remix/component'
-import type { Handle, Props } from 'remix/component'
+import { attrs, createElement, createMixin, css } from 'remix/component'
+import type { MixInput } from 'remix/component'
+
+import { imageRootAttribute, imageStatus, imageStatusAttribute } from '#remixcn/lib/image-status.ts'
+import type { ImageStatus } from '#remixcn/lib/image-status.ts'
+import { defineChangeEvent } from '#remixcn/lib/state.ts'
+import type { ChangeEventOf } from '#remixcn/lib/state.ts'
 
 export type AvatarSize = 'default' | 'sm' | 'lg'
-export type ImageLoadingStatus = 'idle' | 'loading' | 'loaded' | 'error'
+export type { ImageStatus }
 
-export interface AvatarProps extends Props<'span'> {
+export interface AvatarOptions {
   /** 2rem by default, 1.5rem when small, or 2.5rem when large. */
   size?: AvatarSize
 }
 
-export type AvatarImageProps = Props<'img'> & {
-  /** Runs in the browser each time the image starts loading, loads or fails. */
-  onLoadingStatusChange?: (status: ImageLoadingStatus) => void
-}
-
-export interface AvatarFallbackProps extends Props<'span'> {
+export interface AvatarFallbackOptions {
   /**
-   * Waits this many milliseconds before showing the fallback, so a fast
-   * image doesn't flash it first. CSS keeps it hidden, so it shows after the
-   * delay also without JavaScript.
+   * Waits this many milliseconds before the fallback shows, so a fast image
+   * doesn't flash it first. CSS runs the wait, so it holds without JavaScript
+   * too.
    */
   delay?: number
 }
 
 /**
- * The status of an avatar's image, shared with its fallback. The image
- * reports it; the fallback updates when it changes.
+ * Says that an avatar's image started loading, loaded or failed, read from
+ * the image itself. It bubbles from the `<img>`. The status is the browser's,
+ * so canceling it changes nothing.
  */
-class AvatarImageState extends EventTarget {
-  status: ImageLoadingStatus = 'idle'
-  #image: HTMLImageElement | undefined
+export const AvatarStatusEvent = defineChangeEvent('remixcn:avatar-status', (status: ImageStatus) => ({ status }))
+export type AvatarStatusEvent = ChangeEventOf<typeof AvatarStatusEvent>
 
-  report(image: HTMLImageElement, status: ImageLoadingStatus) {
-    // An image that left the page can't change the avatar any more.
-    if (!image.isConnected) return
-    this.#image = image
-    this.#set(status)
-  }
-
-  release(image: HTMLImageElement) {
-    if (this.#image !== image) return
-    this.#image = undefined
-    this.#set('idle')
-  }
-
-  #set(status: ImageLoadingStatus) {
-    if (status === this.status) return
-    this.status = status
-    this.dispatchEvent(new Event('change'))
-  }
-}
+/** Listens for AvatarStatusEvent on the element it's mixed into and inside it, such as the avatar or its image. */
+export const onAvatarStatus = AvatarStatusEvent.on
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const inGroup = ':where([data-slot="avatar-group"]) >'
@@ -62,6 +45,8 @@ const groupItem = {
   [`${inGroup} &`]: { boxShadow: '0 0 0 2px var(--background)' },
   [`${inGroup} &:not(:first-child)`]: { marginInlineStart: space(-2) },
 }
+// The fallback sits under the image, so without a script a broken image shows it.
+const imageLoaded = `:where([${imageRootAttribute}][${imageStatusAttribute}="loaded"]) > &` as const
 
 const avatarRule = css({
   position: 'relative',
@@ -86,26 +71,8 @@ const avatarRule = css({
   ...groupItem,
 })
 
-/**
- * Shows a person or an entity as an image, with a fallback such as their
- * initials while the image loads or when it fails. The box has a fixed size,
- * so nothing moves when the image arrives.
- */
-export function Avatar(handle: Handle<AvatarProps, AvatarImageState>) {
-  let state = new AvatarImageState()
-
-  return () => {
-    let { size = 'default', mix, ...props } = handle.props
-    handle.context.set(state)
-
-    return <span data-slot="avatar" data-size={size} {...props} mix={[avatarRule, mix]} />
-  }
-}
-
-function subscribe(handle: Handle<any>, state: AvatarImageState | undefined, subscribed: Set<AvatarImageState>) {
-  if (!state || subscribed.has(state)) return
-  subscribed.add(state)
-  state.addEventListener('change', () => void handle.update(), { signal: handle.signal })
+function root({ size = 'default' }: AvatarOptions = {}): MixInput<HTMLElement> {
+  return [avatarRule, attrs({ 'data-slot': 'avatar', 'data-size': size, [imageRootAttribute]: '' })]
 }
 
 const imageRule = css({
@@ -114,81 +81,51 @@ const imageRule = css({
   width: '100%',
   height: '100%',
   aspectRatio: '1',
+  overflow: 'hidden',
   objectFit: 'cover',
   borderRadius: '9999px',
-  // Without JavaScript, a broken image draws its alt text over the fallback.
-  // Transparent text keeps the fallback readable; the fallback names the
-  // avatar until the image loads.
+  // A broken image's alt text would cover the fallback.
   color: 'transparent',
+  // While it loads, the fallback names the avatar, so the image waits unseen.
+  '&[data-image-status="loading"]': { visibility: 'hidden' },
+  '&[data-image-status="error"]': { display: 'none' },
 })
 
-/**
- * The image. It is in the server HTML, so the browser loads it right away
- * and paints it over the fallback, also without JavaScript. In the browser,
- * it reads whether the image loaded from the element itself: a loaded image
- * replaces the fallback and takes over the name with its alt text, and a
- * failed one hides, so the fallback shows instead of a broken image.
- */
-export function AvatarImage(handle: Handle<AvatarImageProps>) {
-  let image: HTMLImageElement | undefined
-  let source: string | undefined
-  let status: ImageLoadingStatus = 'idle'
-  let avatar: AvatarImageState | undefined
-
-  function report(element: HTMLImageElement, next: ImageLoadingStatus) {
-    avatar?.report(element, next)
-    if (next === status) return
-    status = next
-    handle.props.onLoadingStatusChange?.(next)
-    void handle.update()
-  }
-
-  // Reads the element, not the event, so a late event for a source the image
-  // no longer shows can't mark it loaded.
-  function check(element: HTMLImageElement) {
-    if (element !== image) return
-    report(element, !element.complete ? 'loading' : element.naturalWidth > 0 ? 'loaded' : 'error')
-  }
-
-  let track = ref<HTMLImageElement>((element, signal) => {
-    image = element
-    element.addEventListener('load', () => check(element), { signal })
-    element.addEventListener('error', () => check(element), { signal })
-    signal.addEventListener('abort', () => {
-      if (image === element) image = undefined
-      avatar?.release(element)
-    })
-    // It may have loaded or failed before this code ran, such as before hydration.
-    queueMicrotask(() => check(element))
+const announce = (next: ImageStatus, image: HTMLImageElement) =>
+  // A listener a parent's mixin adds starts after the image's own, so the
+  // status goes out once the commit is over, and only while it's still current.
+  queueMicrotask(() => {
+    if (image.getAttribute(imageStatusAttribute) === next) image.dispatchEvent(new AvatarStatusEvent(next))
   })
 
-  return () => {
-    let { src, srcSet, sizes, onLoadingStatusChange: _onLoadingStatusChange, mix, ...props } = handle.props
-    avatar = handle.context.get(Avatar)
-
-    let next = [src, srcSet, sizes, props.crossOrigin, props.referrerPolicy].join('\n')
-    if (source !== undefined && next !== source && image) {
-      // The browser starts on the new source when this render commits.
-      let element = image
-      handle.queueTask(() => check(element))
-    }
-    source = next
-
-    if (!src && !srcSet) return null
-
-    return (
-      <img
-        data-slot="avatar-image"
-        aria-hidden={status === 'loaded' ? undefined : 'true'}
-        hidden={status === 'error'}
-        {...props}
-        sizes={sizes}
-        srcSet={srcSet}
-        src={src}
-        mix={[imageRule, track, mix]}
-      />
-    )
+// The fallback names the avatar until the image loaded, so each avatar reads one name.
+const namedOnceLoaded = createMixin<HTMLImageElement>((handle) => {
+  let loaded = false
+  let stop: AbortController | undefined
+  let read = (event: Event) => {
+    loaded = (event as AvatarStatusEvent).status === 'loaded'
+    void handle.update()
   }
+  handle.addEventListener('insert', ({ node }) => {
+    stop?.abort()
+    stop = new AbortController()
+    node.addEventListener(AvatarStatusEvent.type, read, { signal: stop.signal })
+  })
+  handle.addEventListener('remove', () => {
+    stop?.abort()
+    loaded = false
+  })
+
+  return () => (loaded ? handle.element : createElement(handle.element, { 'aria-hidden': 'true' }))
+})
+
+function image(): MixInput<HTMLImageElement> {
+  return [
+    imageRule,
+    attrs({ 'data-slot': 'avatar-image' }),
+    imageStatus({ onStatusChange: announce }),
+    namedOnceLoaded(),
+  ]
 }
 
 const fallbackRule = css({
@@ -206,39 +143,26 @@ const fallbackRule = css({
     fontSize: 'var(--text-xs)',
     lineHeight: 'var(--text-xs--line-height)',
   },
+  [imageLoaded]: { display: 'none' },
+  // A fallback that shows again starts its wait again.
   '&[data-delayed]': { animationName: 'remixcn-avatar-fallback-delay', animationTimingFunction: 'step-end' },
   '@keyframes remixcn-avatar-fallback-delay': { '0%, 100%': { visibility: 'hidden' } },
 })
 
-/** Puts the delay before the caller's style, in either form, so the caller's own declarations still win. */
-function withAnimationDuration(duration: string, style: Props<'span'>['style']) {
-  return typeof style === 'string'
-    ? `animation-duration: ${duration}; ${style}`
-    : { animationDuration: duration, ...style }
+const delayRules = new Map<number, ReturnType<typeof css>>()
+
+function delayRule(delay: number) {
+  let rule = delayRules.get(delay)
+  if (!rule) {
+    rule = css({ animationDuration: `${delay}ms` })
+    delayRules.set(delay, rule)
+  }
+  return rule
 }
 
-/** Shows while the image loads, when it fails, or when there is none, such as initials or an icon. */
-export function AvatarFallback(handle: Handle<AvatarFallbackProps>) {
-  let subscribed = new Set<AvatarImageState>()
-
-  return () => {
-    let { delay = 0, style, mix, ...props } = handle.props
-    let state = handle.context.get(Avatar)
-    subscribe(handle, state, subscribed)
-    if (state?.status === 'loaded') return null
-
-    let delayed = delay > 0
-
-    return (
-      <span
-        data-slot="avatar-fallback"
-        data-delayed={delayed ? '' : undefined}
-        {...props}
-        style={delayed ? withAnimationDuration(`${delay}ms`, style) : style}
-        mix={[fallbackRule, mix]}
-      />
-    )
-  }
+function fallback({ delay = 0 }: AvatarFallbackOptions = {}): MixInput<HTMLElement> {
+  if (delay <= 0) return [fallbackRule, attrs({ 'data-slot': 'avatar-fallback' })]
+  return [fallbackRule, delayRule(delay), attrs({ 'data-slot': 'avatar-fallback', 'data-delayed': '' })]
 }
 
 const badgeRule = css({
@@ -267,27 +191,14 @@ const badgeRule = css({
   ':where([data-slot="avatar"][data-size="lg"]) > &': { width: space(3), height: space(3) },
 })
 
-/**
- * A dot in the corner, such as a presence status. Say what it means in text
- * too, for example with role="img" and aria-label="Online".
- */
-export function AvatarBadge(handle: Handle<Props<'span'>>) {
-  return () => {
-    let { mix, ...props } = handle.props
-
-    return <span data-slot="avatar-badge" {...props} mix={[badgeRule, mix]} />
-  }
+function badge(): MixInput<HTMLElement> {
+  return [badgeRule, attrs({ 'data-slot': 'avatar-badge' })]
 }
 
 const groupRule = css({ display: 'flex', flexWrap: 'wrap', rowGap: space(1) })
 
-/** Overlaps avatars in a row. */
-export function AvatarGroup(handle: Handle<Props<'div'>>) {
-  return () => {
-    let { mix, ...props } = handle.props
-
-    return <div data-slot="avatar-group" {...props} mix={[groupRule, mix]} />
-  }
+function group(): MixInput<HTMLElement> {
+  return [groupRule, attrs({ 'data-slot': 'avatar-group' })]
 }
 
 const groupSize = <Size extends AvatarSize>(size: Size) =>
@@ -313,11 +224,38 @@ const countRule = css({
   ...groupItem,
 })
 
-/** Counts the avatars a group leaves out, such as +3. It takes the size of the group's avatars. */
-export function AvatarGroupCount(handle: Handle<Props<'div'>>) {
-  return () => {
-    let { mix, ...props } = handle.props
-
-    return <div data-slot="avatar-group-count" {...props} mix={[countRule, mix]} />
-  }
+function groupCount(): MixInput<HTMLElement> {
+  return [countRule, attrs({ 'data-slot': 'avatar-group-count' })]
 }
+
+/**
+ * Makes the `<span>` you render an avatar: a person or an entity shown as an
+ * image, with a fallback such as their initials. Its box has a fixed size, so
+ * nothing moves when the image arrives:
+ * `<span mix={avatar({ size: 'lg' })}><img src={photo} alt="Ada" mix={avatar.image()} /><span mix={avatar.fallback()}>AL</span></span>`.
+ * It adds data-slot, data-size and data-image-root, which takes the image's
+ * status, so CSS picks what shows and no Context or render is needed.
+ *
+ * `avatar.image()` goes on your native `<img>`. Its src and alt stay yours,
+ * and the server renders it over the fallback, so the browser loads it at
+ * once, also without JavaScript. It stays aria-hidden until it's known to
+ * have loaded. Once your client entry runs, it reads the image's status from
+ * the element, also from before the script ran or after its src changes, and
+ * writes data-image-status on the image and the avatar: a loaded image hides
+ * the fallback, and a failed one hides itself. Each status goes out as
+ * AvatarStatusEvent, which `onAvatarStatus()` listens for.
+ *
+ * `avatar.fallback()`, such as initials or an icon, sits under the image, so
+ * it shows while the image loads, when it fails, or when there is none.
+ * `delay` waits before it shows, so a fast image doesn't flash it first.
+ *
+ * `avatar.badge()` makes a dot in the corner, such as a presence status: say
+ * what it means in text too, with role="img" and an aria-label such as
+ * "Online". `avatar.group()` overlaps avatars in a row, and
+ * `avatar.groupCount()` counts the ones it leaves out, such as +3, at the
+ * size of the group's avatars.
+ *
+ * Each returns its look's rule first, so a `css()` made for your element and
+ * mixed in after it wins, and a data-slot you set yourself stays.
+ */
+export const avatar = Object.assign(root, { image, fallback, badge, group, groupCount })

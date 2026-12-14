@@ -199,6 +199,9 @@ describe('Attachment, Bubble, Marker and Message examples', () => {
     let workspace = plain.locator('[data-example="attachment-images"] img[data-slot="attachment-image"]').first()
     assert.match((await workspace.getAttribute('src')) ?? '', /^data:image\/svg\+xml,/)
     assert.equal(await workspace.getAttribute('alt'), 'Workspace')
+    // The image shows without a status, which only the script writes.
+    assert.equal(await workspace.getAttribute('data-image-status'), null)
+    assert.equal(await workspace.isVisible(), true)
     // Buttons that never submit a form, also before JavaScript runs.
     for (let type of await plain
       .locator('[data-slot="attachment-action"], [data-slot="attachment-trigger"]')
@@ -405,7 +408,7 @@ describe('Attachment, Bubble, Marker and Message examples', () => {
     await composer.getByRole('status').getByText('2 files ready to send').waitFor()
     let preview = composer.locator('[data-slot="attachment-image"]')
     await page.waitForFunction(
-      (image) => image?.getAttribute('data-status') === 'loaded',
+      (image) => image?.getAttribute('data-image-status') === 'loaded',
       await preview.elementHandle(),
     )
     assert.match((await preview.getAttribute('src')) ?? '', /^blob:/)

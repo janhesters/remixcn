@@ -13,7 +13,7 @@ import type { Handle } from 'remix/component'
 
 import { EllipsisIcon, Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
-import { Avatar, AvatarFallback, AvatarImage } from '#remixcn/ui/avatar.tsx'
+import { avatar } from '#remixcn/ui/avatar.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import {
   DropdownMenu,
@@ -653,10 +653,10 @@ export const DropdownMenuAvatar = clientEntry(import.meta.url, function Dropdown
         aria-label="Account"
         mix={[button({ variant: 'ghost', size: 'icon' }), styles.avatarTrigger]}
       >
-        <Avatar>
-          <AvatarImage src={portrait} alt="" />
-          <AvatarFallback>LR</AvatarFallback>
-        </Avatar>
+        <span mix={avatar()}>
+          <img src={portrait} alt="" mix={avatar.image()} />
+          <span mix={avatar.fallback()}>LR</span>
+        </span>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuGroup>

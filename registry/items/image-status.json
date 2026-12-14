@@ -1,0 +1,8 @@
+{
+  "name": "image-status",
+  "type": "registry:lib",
+  "title": "Image status",
+  "description": "A mixin that reads whether a native image is loading, loaded or failed and writes it as data-image-status on the image and its marked parent, so CSS shows a fallback.",
+  "registryDependencies": ["@remixcn/licenses"],
+  "files": [{ "path": "registry/lib/image-status.ts", "type": "registry:lib", "target": "@lib/image-status.ts" }]
+}

@@ -8,7 +8,7 @@ import type { Handle, MixValue, RemixNode } from 'remix/component'
 import { ArrowDownIcon, Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
-import { Attachment, AttachmentContent, AttachmentMedia, AttachmentTitle } from '#remixcn/ui/attachment.tsx'
+import { attachment } from '#remixcn/ui/attachment.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '#remixcn/ui/empty.tsx'
 import { InputGroupButton } from '#remixcn/ui/input-group.tsx'
@@ -210,14 +210,14 @@ function ChatFiles(handle: Handle<{ files: ChatFile[]; label: string }>) {
     <ul aria-label={handle.props.label} data-slot="chat-files" mix={filesStyles}>
       {handle.props.files.map((file, index) => (
         <li key={index}>
-          <Attachment size="xs">
-            <AttachmentMedia>
+          <div mix={attachment({ size: 'xs' })}>
+            <div mix={attachment.media()}>
               <FileTextIcon />
-            </AttachmentMedia>
-            <AttachmentContent>
-              <AttachmentTitle>{file.name}</AttachmentTitle>
-            </AttachmentContent>
-          </Attachment>
+            </div>
+            <div mix={attachment.content()}>
+              <span mix={attachment.title()}>{file.name}</span>
+            </div>
+          </div>
         </li>
       ))}
     </ul>

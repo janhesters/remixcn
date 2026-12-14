@@ -260,7 +260,9 @@
       "dependsOn": [
         "theme",
         "styles",
-        "button"
+        "button",
+        "image-status",
+        "state"
       ],
       "upstreamImports": [
         "@base-ui/react",
@@ -281,7 +283,9 @@
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/examples/avatar-example.tsx",
       "behavior": "https://base-ui.com/react/components/avatar.md",
       "dependsOn": [
-        "theme"
+        "theme",
+        "image-status",
+        "state"
       ],
       "upstreamImports": [
         "@base-ui/react",
@@ -1870,7 +1874,7 @@
       "dependsOn": [],
       "upstreamImports": ["react"],
       "target": "registry/lib/image-status.ts",
-      "note": "Not shipped: it ships with its first consumer, Avatar or Attachment, once one migrates to it. The imageStatus mixin tracks whether a native img is loading, loaded or failed, and writes it as data-image-status on the image and on its parent marked with data-image-root, so CSS shows a fallback without a Context."
+      "note": "Ships with Avatar and Attachment. The imageStatus mixin tracks whether a native img is loading, loaded or failed, and writes it as data-image-status on the image and on its parent marked with data-image-root, so CSS shows a fallback without a Context."
     },
     {
       "name": "use-mobile",

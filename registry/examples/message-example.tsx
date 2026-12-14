@@ -8,17 +8,8 @@ import type { Handle } from 'remix/component'
 import { CheckIcon, CopyIcon, Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { shimmer, visuallyHidden } from '#remixcn/lib/styles.ts'
-import {
-  Attachment,
-  AttachmentContent,
-  AttachmentDescription,
-  AttachmentImage,
-  AttachmentMedia,
-  AttachmentTitle,
-  AttachmentAction,
-  AttachmentActions,
-} from '#remixcn/ui/attachment.tsx'
-import { Avatar, AvatarFallback, AvatarImage } from '#remixcn/ui/avatar.tsx'
+import { attachment } from '#remixcn/ui/attachment.tsx'
+import { avatar } from '#remixcn/ui/avatar.tsx'
 import { Bubble, BubbleContent, BubbleGroup, BubbleReactions } from '#remixcn/ui/bubble.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { Marker, MarkerContent, MarkerIcon } from '#remixcn/ui/marker.tsx'
@@ -144,10 +135,10 @@ export const MessageDemo = clientEntry(import.meta.url, function MessageDemo() {
     <div mix={closeColumnStyles}>
       <Message align="end">
         <MessageAvatar>
-          <Avatar>
-            <AvatarImage src={me.src} alt={me.alt} />
-            <AvatarFallback>{me.initials}</AvatarFallback>
-          </Avatar>
+          <span mix={avatar()}>
+            <img src={me.src} alt={me.alt} mix={avatar.image()} />
+            <span mix={avatar.fallback()}>{me.initials}</span>
+          </span>
         </MessageAvatar>
         <MessageContent>
           <Bubble>
@@ -157,10 +148,10 @@ export const MessageDemo = clientEntry(import.meta.url, function MessageDemo() {
       </Message>
       <Message>
         <MessageAvatar>
-          <Avatar>
-            <AvatarImage src={rabbit.src} alt={rabbit.alt} />
-            <AvatarFallback>{rabbit.initials}</AvatarFallback>
-          </Avatar>
+          <span mix={avatar()}>
+            <img src={rabbit.src} alt={rabbit.alt} mix={avatar.image()} />
+            <span mix={avatar.fallback()}>{rabbit.initials}</span>
+          </span>
         </MessageAvatar>
         <MessageContent>
           <Bubble variant="muted">
@@ -170,10 +161,10 @@ export const MessageDemo = clientEntry(import.meta.url, function MessageDemo() {
       </Message>
       <Message align="end">
         <MessageAvatar>
-          <Avatar>
-            <AvatarImage src={me.src} alt={me.alt} />
-            <AvatarFallback>{me.initials}</AvatarFallback>
-          </Avatar>
+          <span mix={avatar()}>
+            <img src={me.src} alt={me.alt} mix={avatar.image()} />
+            <span mix={avatar.fallback()}>{me.initials}</span>
+          </span>
         </MessageAvatar>
         <MessageContent>
           <Bubble>
@@ -184,10 +175,10 @@ export const MessageDemo = clientEntry(import.meta.url, function MessageDemo() {
       </Message>
       <Message>
         <MessageAvatar>
-          <Avatar>
-            <AvatarImage src={rabbit.src} alt={rabbit.alt} />
-            <AvatarFallback>{rabbit.initials}</AvatarFallback>
-          </Avatar>
+          <span mix={avatar()}>
+            <img src={rabbit.src} alt={rabbit.alt} mix={avatar.image()} />
+            <span mix={avatar.fallback()}>{rabbit.initials}</span>
+          </span>
         </MessageAvatar>
         <MessageContent>
           <BubbleGroup>
@@ -221,10 +212,10 @@ export const MessageWithAvatar = clientEntry(import.meta.url, function MessageWi
     <div mix={closeColumnStyles}>
       <Message>
         <MessageAvatar>
-          <Avatar>
-            <AvatarImage src={colleague.src} alt={colleague.alt} />
-            <AvatarFallback>{colleague.initials}</AvatarFallback>
-          </Avatar>
+          <span mix={avatar()}>
+            <img src={colleague.src} alt={colleague.alt} mix={avatar.image()} />
+            <span mix={avatar.fallback()}>{colleague.initials}</span>
+          </span>
         </MessageAvatar>
         <MessageContent>
           <Bubble variant="muted">
@@ -234,10 +225,10 @@ export const MessageWithAvatar = clientEntry(import.meta.url, function MessageWi
       </Message>
       <Message align="end">
         <MessageAvatar>
-          <Avatar>
-            <AvatarImage src={me.src} alt={colleague.alt} />
-            <AvatarFallback>{colleague.initials}</AvatarFallback>
-          </Avatar>
+          <span mix={avatar()}>
+            <img src={me.src} alt={colleague.alt} mix={avatar.image()} />
+            <span mix={avatar.fallback()}>{colleague.initials}</span>
+          </span>
         </MessageAvatar>
         <MessageContent>
           <Bubble>
@@ -247,10 +238,10 @@ export const MessageWithAvatar = clientEntry(import.meta.url, function MessageWi
       </Message>
       <Message>
         <MessageAvatar>
-          <Avatar>
-            <AvatarImage src={colleague.src} alt={colleague.alt} />
-            <AvatarFallback>{colleague.initials}</AvatarFallback>
-          </Avatar>
+          <span mix={avatar()}>
+            <img src={colleague.src} alt={colleague.alt} mix={avatar.image()} />
+            <span mix={avatar.fallback()}>{colleague.initials}</span>
+          </span>
         </MessageAvatar>
         <MessageContent>
           <BubbleGroup>
@@ -285,10 +276,10 @@ export const MessageGroupExample = clientEntry(import.meta.url, function Message
         </Message>
         <Message>
           <MessageAvatar>
-            <Avatar>
-              <AvatarImage src={rabbit.src} alt="@avatar" />
-              <AvatarFallback>CN</AvatarFallback>
-            </Avatar>
+            <span mix={avatar()}>
+              <img src={rabbit.src} alt="@avatar" mix={avatar.image()} />
+              <span mix={avatar.fallback()}>CN</span>
+            </span>
           </MessageAvatar>
           <MessageContent>
             <Bubble variant="muted">
@@ -453,12 +444,12 @@ export function MessageAttachment() {
     <div mix={columnStyles}>
       <Message align="end">
         <MessageContent>
-          <Attachment orientation="vertical">
-            <AttachmentMedia variant="image">
+          <div mix={attachment({ orientation: 'vertical' })}>
+            <div mix={attachment.media({ variant: 'image' })}>
               <ImageIcon />
-              <AttachmentImage src={workspaceImage} alt="Workspace" />
-            </AttachmentMedia>
-          </Attachment>
+              <img src={workspaceImage} alt="Workspace" mix={attachment.image()} />
+            </div>
+          </div>
           <Bubble>
             <BubbleContent>Here's the image. Can you add it to the PDF? Use it for the cover page.</BubbleContent>
           </Bubble>
@@ -469,20 +460,24 @@ export function MessageAttachment() {
           <Bubble variant="muted">
             <BubbleContent>Done. Here's the PDF with the image added as the cover page.</BubbleContent>
           </Bubble>
-          <Attachment>
-            <AttachmentMedia>
+          <div mix={attachment()}>
+            <div mix={attachment.media()}>
               <FileTextIcon />
-            </AttachmentMedia>
-            <AttachmentContent>
-              <AttachmentTitle>sales-dashboard.pdf</AttachmentTitle>
-              <AttachmentDescription>PDF · 2.4 MB</AttachmentDescription>
-            </AttachmentContent>
-            <AttachmentActions>
-              <AttachmentAction title="Download" aria-label="Download" size="icon-sm" variant="secondary">
+            </div>
+            <div mix={attachment.content()}>
+              <span mix={attachment.title()}>sales-dashboard.pdf</span>
+              <span mix={attachment.description()}>PDF · 2.4 MB</span>
+            </div>
+            <div mix={attachment.actions()}>
+              <button
+                title="Download"
+                aria-label="Download"
+                mix={attachment.action({ size: 'icon-sm', variant: 'secondary' })}
+              >
                 <DownloadIcon />
-              </AttachmentAction>
-            </AttachmentActions>
-          </Attachment>
+              </button>
+            </div>
+          </div>
         </MessageContent>
       </Message>
       <Message align="end">
@@ -534,9 +529,9 @@ export function MessageGroupChat() {
       {chat.map((message) => (
         <Message key={message.sender} align={message.align}>
           <MessageAvatar>
-            <Avatar>
-              <AvatarFallback>{message.initials}</AvatarFallback>
-            </Avatar>
+            <span mix={avatar()}>
+              <span mix={avatar.fallback()}>{message.initials}</span>
+            </span>
           </MessageAvatar>
           <MessageContent>
             <MessageHeader mix={gapStyles}>
@@ -639,9 +634,9 @@ export function MessageRtl() {
     <div dir="rtl" lang="ar" mix={threadStyles}>
       <Message>
         <MessageAvatar>
-          <Avatar>
-            <AvatarFallback>ل</AvatarFallback>
-          </Avatar>
+          <span mix={avatar()}>
+            <span mix={avatar.fallback()}>ل</span>
+          </span>
         </MessageAvatar>
         <MessageContent>
           <MessageHeader>ليلى</MessageHeader>

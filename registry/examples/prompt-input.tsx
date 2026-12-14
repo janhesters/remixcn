@@ -8,14 +8,7 @@ import type { Handle, RemixNode } from 'remix/component'
 import { Icon, XIcon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { focusRing, mergeStyles, visuallyHidden } from '#remixcn/lib/styles.ts'
-import {
-  Attachment,
-  AttachmentAction,
-  AttachmentActions,
-  AttachmentContent,
-  AttachmentMedia,
-  AttachmentTitle,
-} from '#remixcn/ui/attachment.tsx'
+import { attachment } from '#remixcn/ui/attachment.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupTextarea } from '#remixcn/ui/input-group.tsx'
 import {
@@ -300,29 +293,32 @@ export function PromptInput(handle: Handle<PromptInputProps>) {
           {picked.length > 0 ? (
             <InputGroupAddon align="block-start" aria-label={words.files} mix={chipsStyles}>
               {picked.map(({ id, file }) => (
-                <Attachment key={id} size="sm" mix={chipStyles}>
-                  <AttachmentMedia>
+                <div key={id} mix={[attachment({ size: 'sm' }), chipStyles]}>
+                  <div mix={attachment.media()}>
                     <FileTextIcon />
-                  </AttachmentMedia>
-                  <AttachmentContent>
-                    <AttachmentTitle>{file.name}</AttachmentTitle>
-                  </AttachmentContent>
-                  <AttachmentActions>
-                    <AttachmentAction
+                  </div>
+                  <div mix={attachment.content()}>
+                    <span mix={attachment.title()}>{file.name}</span>
+                  </div>
+                  <div mix={attachment.actions()}>
+                    <button
                       aria-label={words.remove(file.name)}
                       data-picked={id}
                       disabled={disabled}
-                      mix={on('click', (event) => {
-                        // The file goes, so its button leaves before the press reaches the addon. Its default
-                        // action would focus the message instead of the next file.
-                        event.preventDefault()
-                        void remove(id)
-                      })}
+                      mix={[
+                        attachment.action(),
+                        on('click', (event) => {
+                          // The file goes, so its button leaves before the press reaches the addon. Its default
+                          // action would focus the message instead of the next file.
+                          event.preventDefault()
+                          void remove(id)
+                        }),
+                      ]}
                     >
                       <XIcon />
-                    </AttachmentAction>
-                  </AttachmentActions>
-                </Attachment>
+                    </button>
+                  </div>
+                </div>
               ))}
             </InputGroupAddon>
           ) : null}

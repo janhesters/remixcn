@@ -61,14 +61,7 @@ import {
   MessageWithAvatar,
 } from '../../../registry/examples/message-example.tsx'
 import { Icon, XIcon } from '../../../registry/lib/icons.tsx'
-import {
-  Attachment,
-  AttachmentAction,
-  AttachmentActions,
-  AttachmentContent,
-  AttachmentMedia,
-  AttachmentTitle,
-} from '../../../registry/ui/attachment.tsx'
+import { attachment } from '../../../registry/ui/attachment.tsx'
 import { Toaster } from '../../../registry/ui/sonner.tsx'
 
 interface ScriptEntry {
@@ -169,21 +162,21 @@ function AttachmentShortNames() {
   return () => (
     <div mix={shortNamesStyles}>
       {(['default', 'sm', 'xs'] as const).map((size) => (
-        <Attachment key={size} size={size}>
-          <AttachmentMedia>
+        <div key={size} mix={attachment({ size })}>
+          <div mix={attachment.media()}>
             <Icon>
               <path d="M6 3.5h8l4 4V20.5H6Z" />
             </Icon>
-          </AttachmentMedia>
-          <AttachmentContent>
-            <AttachmentTitle>a.txt</AttachmentTitle>
-          </AttachmentContent>
-          <AttachmentActions>
-            <AttachmentAction aria-label={`Remove a.txt, ${size} size`}>
+          </div>
+          <div mix={attachment.content()}>
+            <span mix={attachment.title()}>a.txt</span>
+          </div>
+          <div mix={attachment.actions()}>
+            <button aria-label={`Remove a.txt, ${size} size`} mix={attachment.action()}>
               <XIcon />
-            </AttachmentAction>
-          </AttachmentActions>
-        </Attachment>
+            </button>
+          </div>
+        </div>
       ))}
     </div>
   )

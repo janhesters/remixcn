@@ -8,7 +8,7 @@ import type { Handle } from 'remix/component'
 import { ChevronDownIcon, ChevronRightIcon, Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { mirrorInRtl } from '#remixcn/lib/styles.ts'
-import { Avatar, AvatarFallback, AvatarImage } from '#remixcn/ui/avatar.tsx'
+import { avatar } from '#remixcn/ui/avatar.tsx'
 import { badge } from '#remixcn/ui/badge.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import {
@@ -252,10 +252,10 @@ export function ItemAvatar() {
     <div mix={lgColumn}>
       <Item variant="outline">
         <ItemMedia>
-          <Avatar size="lg">
-            <AvatarImage src={people[2].avatar} alt="" />
-            <AvatarFallback>{people[2].initials}</AvatarFallback>
-          </Avatar>
+          <span mix={avatar({ size: 'lg' })}>
+            <img src={people[2].avatar} alt="" mix={avatar.image()} />
+            <span mix={avatar.fallback()}>{people[2].initials}</span>
+          </span>
         </ItemMedia>
         <ItemContent>
           <ItemTitle>Emma Rossi</ItemTitle>
@@ -271,10 +271,10 @@ export function ItemAvatar() {
         <ItemMedia>
           <div mix={stackStylesTight}>
             {people.map((person) => (
-              <Avatar key={person.username}>
-                <AvatarImage src={person.avatar} alt={person.username} />
-                <AvatarFallback>{person.initials}</AvatarFallback>
-              </Avatar>
+              <span key={person.username} mix={avatar()}>
+                <img src={person.avatar} alt={person.username} mix={avatar.image()} />
+                <span mix={avatar.fallback()}>{person.initials}</span>
+              </span>
             ))}
           </div>
         </ItemMedia>
@@ -363,10 +363,10 @@ export function ItemGroupWithActions() {
       {people.map((person) => (
         <Item key={person.username} variant="outline">
           <ItemMedia>
-            <Avatar>
-              <AvatarImage src={person.avatar} alt="" mix={grayscaleStyles} />
-              <AvatarFallback>{person.username.charAt(0)}</AvatarFallback>
-            </Avatar>
+            <span mix={avatar()}>
+              <img src={person.avatar} alt="" mix={[avatar.image(), grayscaleStyles]} />
+              <span mix={avatar.fallback()}>{person.username.charAt(0)}</span>
+            </span>
           </ItemMedia>
           <ItemContent mix={tightContent}>
             <ItemTitle>{person.username}</ItemTitle>
@@ -479,10 +479,10 @@ export const ItemDropdown = clientEntry(import.meta.url, function ItemDropdown()
             <DropdownMenuItem key={person.username}>
               <Item size="xs" mix={menuItemStyles}>
                 <ItemMedia>
-                  <Avatar mix={menuAvatarStyles}>
-                    <AvatarImage src={person.avatar} alt="" mix={grayscaleStyles} />
-                    <AvatarFallback>{person.username.charAt(0)}</AvatarFallback>
-                  </Avatar>
+                  <span mix={[avatar(), menuAvatarStyles]}>
+                    <img src={person.avatar} alt="" mix={[avatar.image(), grayscaleStyles]} />
+                    <span mix={avatar.fallback()}>{person.username.charAt(0)}</span>
+                  </span>
                 </ItemMedia>
                 <ItemContent mix={menuContentStyles}>
                   <ItemTitle>{person.username}</ItemTitle>
@@ -568,9 +568,9 @@ export function ItemWithMedia() {
       </Item>
       <Item variant="outline">
         <ItemMedia>
-          <Avatar>
-            <AvatarFallback>GH</AvatarFallback>
-          </Avatar>
+          <span mix={avatar()}>
+            <span mix={avatar.fallback()}>GH</span>
+          </span>
         </ItemMedia>
         <ItemContent>
           <ItemTitle>Grace Hopper</ItemTitle>
