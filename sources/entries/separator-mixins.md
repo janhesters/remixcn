@@ -1,0 +1,3 @@
+| RemixCN file | Upstream | What changed |
+| --- | --- | --- |
+| `registry/lib/separator-mixins.ts` | At the shadcn/ui commit: `apps/v4/registry/bases/base/ui/separator.tsx` and its classes in `apps/v4/registry/styles/style-vega.css`. At the Base UI commit: `packages/react/src/separator/Separator.tsx` | A `separator()` mixin on the element you render, in place of the component (#1188). On any element but an `<hr>` it adds Base UI's role and orientation; a role you give replaces it, and one other than `separator` drops `aria-orientation`. `decorative` renders `aria-hidden="true"` without a role. A 1px border draws the line. `docs/components/separator.md` maps every part. |

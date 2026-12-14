@@ -1,0 +1,3 @@
+| RemixCN file | Upstream | What changed |
+| --- | --- | --- |
+| `registry/lib/item-mixins.ts` | At the shadcn/ui commit: `apps/v4/registry/bases/base/ui/item.tsx` and its classes in `apps/v4/registry/styles/style-vega.css` | Same parts, variants, sizes and data slots, as mixins on the elements you render: `item()` and its roles, such as `item.group()` and `item.title()`, in place of the components and the `render` prop (#1188). You write the list roles, a heading for a title that joins the outline, and a `<p>` for a description; `item.separator()` is hidden from assistive technology unless you pass `decorative: false`. Titles and descriptions wrap instead of clamping, and content wraps onto its own line below 8rem. `docs/components/item.md` maps every part. |

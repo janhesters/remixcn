@@ -13,7 +13,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '#remixcn/ui/breadcrumb.tsx'
-import { Separator } from '#remixcn/ui/separator.tsx'
+import { separator } from '#remixcn/ui/separator.tsx'
 import { SidebarTrigger } from '#remixcn/ui/sidebar.tsx'
 
 import { PanelLeftIcon } from '#remixcn/components/blocks/sidebar-16/icons.tsx'
@@ -57,7 +57,7 @@ export function SiteHeader() {
           <PanelLeftIcon />
           <span mix={styles.hidden}>Toggle Sidebar</span>
         </SidebarTrigger>
-        <Separator orientation="vertical" mix={styles.separator} />
+        <div mix={[separator({ orientation: 'vertical' }), styles.separator]} />
         <Breadcrumb mix={styles.breadcrumb}>
           <BreadcrumbList>
             <BreadcrumbItem>

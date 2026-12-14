@@ -2,7 +2,7 @@
   "name": "item",
   "type": "registry:ui",
   "title": "Item",
-  "description": "A row with media, a title, a description and actions, in groups that are lists, and itemVariants() for links.",
-  "registryDependencies": ["@remixcn/separator", "@remixcn/styles", "@remixcn/theme"],
+  "description": "An item() mixin and its roles that lay out a row of media, a title, a description and actions on the elements you render, links and lists too.",
+  "registryDependencies": ["@remixcn/item-mixins", "@remixcn/separator", "@remixcn/theme"],
   "files": [{ "path": "registry/ui/item.tsx", "type": "registry:ui", "target": "@ui/item.tsx" }]
 }

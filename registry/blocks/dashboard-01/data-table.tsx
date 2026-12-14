@@ -46,7 +46,7 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from '#remixcn/ui/drawer.tsx'
-import { Separator } from '#remixcn/ui/separator.tsx'
+import { separator } from '#remixcn/ui/separator.tsx'
 
 import {
   dataTableModel,
@@ -1108,7 +1108,7 @@ function TableCellViewer(
                       <Area dataKey="desktop" type="natural" fillOpacity={0.4} stackId="a" />
                     </AreaChart>
                   </ChartContainer>
-                  <Separator />
+                  <div mix={separator()} />
                   <div mix={viewerStyles.summary}>
                     <p mix={viewerStyles.trend}>
                       Trending up by 5.2% this month <TrendingUpIcon />
@@ -1118,7 +1118,7 @@ function TableCellViewer(
                       spans multiple lines and should wrap around.
                     </p>
                   </div>
-                  <Separator />
+                  <div mix={separator()} />
                 </>
               )}
               <form

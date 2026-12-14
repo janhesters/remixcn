@@ -39,7 +39,7 @@ import {
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '#remixcn/ui/input-group.tsx'
-import { Item, ItemContent, ItemDescription, ItemTitle } from '#remixcn/ui/item.tsx'
+import { item } from '#remixcn/ui/item.tsx'
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '#remixcn/ui/select.tsx'
 
 // Each example is a client entry, so its combobox runs in the browser. Until
@@ -328,14 +328,14 @@ export const ComboboxWithCustomItems = clientEntry(import.meta.url, function Com
         <ComboboxList>
           {(country: Country) => (
             <ComboboxItem key={country.code} value={country}>
-              <Item size="xs" mix={customItemStyles}>
-                <ItemContent>
-                  <ItemTitle>{country.label}</ItemTitle>
-                  <ItemDescription>
+              <div mix={[item({ size: 'xs' }), customItemStyles]}>
+                <div mix={item.content()}>
+                  <div mix={item.title()}>{country.label}</div>
+                  <p mix={item.description()}>
                     {country.continent} ({country.code})
-                  </ItemDescription>
-                </ItemContent>
-              </Item>
+                  </p>
+                </div>
+              </div>
             </ComboboxItem>
           )}
         </ComboboxList>

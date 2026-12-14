@@ -17,7 +17,7 @@ import {
 } from '#remixcn/ui/dialog.tsx'
 import { Field, FieldContent, FieldDescription, FieldError, FieldGroup, FieldLabel } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
-import { Item, ItemContent, ItemDescription, ItemTitle } from '#remixcn/ui/item.tsx'
+import { item } from '#remixcn/ui/item.tsx'
 import { NativeSelect, NativeSelectOption } from '#remixcn/ui/native-select.tsx'
 import {
   Select,
@@ -462,12 +462,12 @@ function PlanItem(handle: Handle<{ value: string | null }>) {
   return () => {
     let plan = plans.find((entry) => entry.value === handle.props.value) ?? plans[0]
     return (
-      <Item size="xs" mix={planItemStyles}>
-        <ItemContent>
-          <ItemTitle>{plan.name}</ItemTitle>
-          <ItemDescription>{plan.description}</ItemDescription>
-        </ItemContent>
-      </Item>
+      <div mix={[item({ size: 'xs' }), planItemStyles]}>
+        <div mix={item.content()}>
+          <div mix={item.title()}>{plan.name}</div>
+          <p mix={item.description()}>{plan.description}</p>
+        </div>
+      </div>
     )
   }
 }

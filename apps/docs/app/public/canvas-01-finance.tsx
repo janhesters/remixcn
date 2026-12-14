@@ -46,15 +46,7 @@ import {
   FieldLabel,
   FieldSeparator,
 } from '../../../../registry/ui/field.tsx'
-import {
-  Item,
-  ItemActions,
-  ItemContent,
-  ItemDescription,
-  ItemGroup,
-  ItemMedia,
-  ItemTitle,
-} from '../../../../registry/ui/item.tsx'
+import { item } from '../../../../registry/ui/item.tsx'
 import {
   Select,
   SelectContent,
@@ -63,7 +55,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '../../../../registry/ui/select.tsx'
-import { Separator } from '../../../../registry/ui/separator.tsx'
+import { separator } from '../../../../registry/ui/separator.tsx'
 import { onSliderChange, SliderRoot } from '../../../../registry/ui/slider.tsx'
 import { Spinner } from '../../../../registry/ui/spinner.tsx'
 import { Switch } from '../../../../registry/ui/switch.tsx'
@@ -194,13 +186,13 @@ export function ContributionHistory(handle: Handle<CanvasCardProps>) {
             { label: 'Upcoming', value: 'May 25, 2024', note: '$1,000 scheduled' },
             { label: 'Auto-Save Plan', value: 'Accelerated', note: 'Recurring weekly' },
           ].map((fact) => (
-            <Item key={fact.label} variant="muted" mix={s.stacked}>
-              <ItemContent mix={s.gap1}>
-                <ItemDescription mix={s.overline}>{fact.label}</ItemDescription>
+            <div key={fact.label} mix={[item({ variant: 'muted' }), s.stacked]}>
+              <div mix={[item.content(), s.gap1]}>
+                <p mix={[item.description(), s.overline]}>{fact.label}</p>
                 <span mix={[s.headingFont, styles.plan]}>{fact.value}</span>
                 <span mix={s.muted}>{fact.note}</span>
-              </ItemContent>
-            </Item>
+              </div>
+            </div>
           ))}
         </div>
       </CardContent>
@@ -369,13 +361,13 @@ export function DividendIncome(handle: Handle<CanvasCardProps>) {
         </CardAction>
       </CardHeader>
       <CardContent>
-        <ItemGroup>
+        <div role="list" mix={item.group()}>
           {holdings.map((holding) => (
-            <Item key={holding.name} variant="muted">
-              <ItemContent mix={styles.holdingContent}>
-                <ItemTitle>{holding.name}</ItemTitle>
-                <ItemDescription>{holding.shares}</ItemDescription>
-              </ItemContent>
+            <div key={holding.name} role="listitem" mix={item({ variant: 'muted' })}>
+              <div mix={[item.content(), styles.holdingContent]}>
+                <div mix={item.title()}>{holding.name}</div>
+                <p mix={item.description()}>{holding.shares}</p>
+              </div>
               <ChartContainer config={dividendConfig} mix={styles.miniChart}>
                 <BarChart
                   data={holding.data}
@@ -388,9 +380,9 @@ export function DividendIncome(handle: Handle<CanvasCardProps>) {
                 </BarChart>
               </ChartContainer>
               <span mix={styles.miniAmount}>{holding.amount}</span>
-            </Item>
+            </div>
           ))}
-        </ItemGroup>
+        </div>
       </CardContent>
     </Card>
   )
@@ -545,14 +537,14 @@ export function ClaimableBalance() {
         </span>
       </CardHeader>
       <CardContent mix={s.fillDown}>
-        <Item variant="muted" mix={s.stacked}>
-          <ItemContent mix={s.gap3}>
+        <div mix={[item({ variant: 'muted' }), s.stacked]}>
+          <div mix={[item.content(), s.gap3]}>
             <SummaryRow label="Net Royalties" value="$0.00" />
             <SummaryRow label="Processing Fee" value="-$0.00" />
-            <Separator role="none" />
+            <div role="none" mix={separator()} />
             <SummaryRow label="Total Ready to Claim" value="$0.00 USD" strong />
-          </ItemContent>
-        </Item>
+          </div>
+        </div>
       </CardContent>
       <CardFooter>
         <CardDescription>
@@ -647,12 +639,12 @@ export function SavingsProgress() {
           <span mix={s.muted}>Projected Finish</span>
           <span mix={s.strong}>October 2024</span>
         </div>
-        <Separator role="none" />
+        <div role="none" mix={separator()} />
         <div mix={styles.fact}>
           <span mix={s.muted}>Monthly Average</span>
           <span mix={s.strong}>$1,250</span>
         </div>
-        <Separator role="none" />
+        <div role="none" mix={separator()} />
         <div mix={styles.fact}>
           <span mix={s.muted}>Top Contributor</span>
           <span mix={s.strong}>Auto-Transfer</span>
@@ -744,20 +736,20 @@ export function KitchenIsland(handle: Handle) {
             ))}
           </ToggleGroup>
         </div>
-        <ItemGroup>
+        <div role="list" mix={item.group()}>
           {lights.map((light) => {
             let LightIcon = light.icon
             return (
-              <Item key={light.key} size="sm" variant="outline">
-                <ItemMedia variant="icon">
+              <div key={light.key} role="listitem" mix={item({ size: 'sm', variant: 'outline' })}>
+                <div mix={item.media({ variant: 'icon' })}>
                   <LightIcon />
-                </ItemMedia>
-                <ItemContent mix={styles.sliderRow}>
-                  <ItemTitle id={`c01-light-${light.key}`} mix={styles.noShrink}>
+                </div>
+                <div mix={[item.content(), styles.sliderRow]}>
+                  <div id={`c01-light-${light.key}`} mix={[item.title(), styles.noShrink]}>
                     {light.title}
-                  </ItemTitle>
-                </ItemContent>
-                <ItemActions mix={styles.sliderSlot}>
+                  </div>
+                </div>
+                <div mix={[item.actions(), styles.sliderSlot]}>
                   <SliderRoot
                     aria-labelledby={`c01-light-${light.key}`}
                     value={levels[light.key]}
@@ -771,11 +763,11 @@ export function KitchenIsland(handle: Handle) {
                       }),
                     ]}
                   />
-                </ItemActions>
-              </Item>
+                </div>
+              </div>
             )
           })}
-        </ItemGroup>
+        </div>
       </CardContent>
     </Card>
   )

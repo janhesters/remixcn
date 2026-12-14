@@ -12,7 +12,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '#remixcn/ui/breadcrumb.tsx'
-import { Separator } from '#remixcn/ui/separator.tsx'
+import { separator } from '#remixcn/ui/separator.tsx'
 import { SidebarInset, SidebarProvider, SidebarTrigger } from '#remixcn/ui/sidebar.tsx'
 
 import { AppSidebar } from '#remixcn/components/blocks/sidebar-07/app-sidebar.tsx'
@@ -77,7 +77,7 @@ export const Page = clientEntry(import.meta.url, function Page() {
       <SidebarInset>
         <header mix={styles.header}>
           <SidebarTrigger mix={styles.trigger} />
-          <Separator orientation="vertical" mix={styles.separator} />
+          <div mix={[separator({ orientation: 'vertical' }), styles.separator]} />
           <Breadcrumb>
             <BreadcrumbList>
               <BreadcrumbItem mix={styles.wideOnly}>

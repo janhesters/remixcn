@@ -18,21 +18,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '#remixcn/ui/dropdown-menu.tsx'
-import {
-  Item,
-  ItemActions,
-  ItemContent,
-  ItemDescription,
-  ItemFooter,
-  ItemGroup,
-  ItemHeader,
-  ItemMedia,
-  ItemSeparator,
-  ItemTitle,
-  itemSizes,
-  itemVariantNames,
-  itemVariants,
-} from '#remixcn/ui/item.tsx'
+import { item, itemSizes, itemVariantNames } from '#remixcn/ui/item.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const stackStyles = css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(4) })
@@ -143,25 +129,25 @@ const people = [
 export function ItemDemo() {
   return () => (
     <div mix={mdColumn}>
-      <Item variant="outline">
-        <ItemContent>
-          <ItemTitle>Basic Item</ItemTitle>
-          <ItemDescription>A simple item with title and description.</ItemDescription>
-        </ItemContent>
-        <ItemActions>
+      <div mix={item({ variant: 'outline' })}>
+        <div mix={item.content()}>
+          <div mix={item.title()}>Basic Item</div>
+          <p mix={item.description()}>A simple item with title and description.</p>
+        </div>
+        <div mix={item.actions()}>
           <button mix={button({ variant: 'outline', size: 'sm' })}>Action</button>
-        </ItemActions>
-      </Item>
-      <a href="#verified" mix={[itemVariants({ variant: 'outline', size: 'sm' }), onwardStyles]}>
-        <ItemMedia mix={mediumIcon}>
+        </div>
+      </div>
+      <a href="#verified" mix={[item({ variant: 'outline', size: 'sm' }), onwardStyles]}>
+        <div mix={[item.media(), mediumIcon]}>
           <VerifiedIcon />
-        </ItemMedia>
-        <ItemContent>
-          <ItemTitle>Your profile has been verified.</ItemTitle>
-        </ItemContent>
-        <ItemActions mix={smallIcon}>
+        </div>
+        <div mix={item.content()}>
+          <div mix={item.title()}>Your profile has been verified.</div>
+        </div>
+        <div mix={[item.actions(), smallIcon]}>
           <ChevronRightIcon />
-        </ItemActions>
+        </div>
       </a>
     </div>
   )
@@ -178,15 +164,15 @@ export function ItemVariantExample() {
   return () => (
     <div mix={mdColumn}>
       {variants.map(({ variant, title, description }) => (
-        <Item key={variant} variant={variant}>
-          <ItemMedia variant="icon">
+        <div key={variant} mix={item({ variant })}>
+          <div mix={item.media({ variant: 'icon' })}>
             <InboxIcon />
-          </ItemMedia>
-          <ItemContent>
-            <ItemTitle>{title}</ItemTitle>
-            <ItemDescription>{description}</ItemDescription>
-          </ItemContent>
-        </Item>
+          </div>
+          <div mix={item.content()}>
+            <div mix={item.title()}>{title}</div>
+            <p mix={item.description()}>{description}</p>
+          </div>
+        </div>
       ))}
     </div>
   )
@@ -203,15 +189,15 @@ export function ItemSizeExample() {
   return () => (
     <div mix={mdColumn}>
       {sizes.map(({ size, title, description }) => (
-        <Item key={size} variant="outline" size={size}>
-          <ItemMedia variant="icon">
+        <div key={size} mix={item({ variant: 'outline', size })}>
+          <div mix={item.media({ variant: 'icon' })}>
             <InboxIcon />
-          </ItemMedia>
-          <ItemContent>
-            <ItemTitle>{title}</ItemTitle>
-            <ItemDescription>{description}</ItemDescription>
-          </ItemContent>
-        </Item>
+          </div>
+          <div mix={item.content()}>
+            <div mix={item.title()}>{title}</div>
+            <p mix={item.description()}>{description}</p>
+          </div>
+        </div>
       ))}
     </div>
   )
@@ -221,18 +207,18 @@ export function ItemSizeExample() {
 export function ItemIcon() {
   return () => (
     <div mix={lgColumn}>
-      <Item variant="outline">
-        <ItemMedia variant="icon">
+      <div mix={item({ variant: 'outline' })}>
+        <div mix={item.media({ variant: 'icon' })}>
           <ShieldAlertIcon />
-        </ItemMedia>
-        <ItemContent>
-          <ItemTitle>Security Alert</ItemTitle>
-          <ItemDescription>New login detected from unknown device.</ItemDescription>
-        </ItemContent>
-        <ItemActions>
+        </div>
+        <div mix={item.content()}>
+          <div mix={item.title()}>Security Alert</div>
+          <p mix={item.description()}>New login detected from unknown device.</p>
+        </div>
+        <div mix={item.actions()}>
           <button mix={button({ variant: 'outline', size: 'sm' })}>Review</button>
-        </ItemActions>
-      </Item>
+        </div>
+      </div>
     </div>
   )
 }
@@ -250,25 +236,25 @@ const stackStylesTight = css({
 export function ItemAvatar() {
   return () => (
     <div mix={lgColumn}>
-      <Item variant="outline">
-        <ItemMedia>
+      <div mix={item({ variant: 'outline' })}>
+        <div mix={item.media()}>
           <Avatar size="lg">
             <AvatarImage src={people[2].avatar} alt="" />
             <AvatarFallback>{people[2].initials}</AvatarFallback>
           </Avatar>
-        </ItemMedia>
-        <ItemContent>
-          <ItemTitle>Emma Rossi</ItemTitle>
-          <ItemDescription>Last seen 5 months ago</ItemDescription>
-        </ItemContent>
-        <ItemActions>
+        </div>
+        <div mix={item.content()}>
+          <div mix={item.title()}>Emma Rossi</div>
+          <p mix={item.description()}>Last seen 5 months ago</p>
+        </div>
+        <div mix={item.actions()}>
           <button aria-label="Invite" mix={[button({ variant: 'outline', size: 'icon-sm' }), roundStyles]}>
             <PlusIcon />
           </button>
-        </ItemActions>
-      </Item>
-      <Item variant="outline">
-        <ItemMedia>
+        </div>
+      </div>
+      <div mix={item({ variant: 'outline' })}>
+        <div mix={item.media()}>
           <div mix={stackStylesTight}>
             {people.map((person) => (
               <Avatar key={person.username}>
@@ -277,15 +263,15 @@ export function ItemAvatar() {
               </Avatar>
             ))}
           </div>
-        </ItemMedia>
-        <ItemContent>
-          <ItemTitle>No Team Members</ItemTitle>
-          <ItemDescription>Invite your team to collaborate on this project.</ItemDescription>
-        </ItemContent>
-        <ItemActions>
+        </div>
+        <div mix={item.content()}>
+          <div mix={item.title()}>No Team Members</div>
+          <p mix={item.description()}>Invite your team to collaborate on this project.</p>
+        </div>
+        <div mix={item.actions()}>
           <button mix={button({ variant: 'outline', size: 'sm' })}>Invite</button>
-        </ItemActions>
-      </Item>
+        </div>
+      </div>
     </div>
   )
 }
@@ -329,26 +315,26 @@ const songGroupStyles = css({ gap: space(4) })
 export function ItemImage() {
   return () => (
     <div mix={mdColumn}>
-      <ItemGroup aria-label="Songs" mix={songGroupStyles}>
+      <div role="list" aria-label="Songs" mix={[item.group(), songGroupStyles]}>
         {music.map((song) => (
           <div key={song.href} role="listitem">
-            <a href={song.href} mix={itemVariants({ variant: 'outline' })}>
-              <ItemMedia variant="image">
+            <a href={song.href} mix={item({ variant: 'outline' })}>
+              <div mix={item.media({ variant: 'image' })}>
                 <img src={song.cover} alt="" width="32" height="32" mix={grayscaleStyles} />
-              </ItemMedia>
-              <ItemContent>
-                <ItemTitle mix={clampStyles}>
+              </div>
+              <div mix={item.content()}>
+                <div mix={[item.title(), clampStyles]}>
                   {song.title} - <span mix={mutedStyles}>{song.album}</span>
-                </ItemTitle>
-                <ItemDescription>{song.artist}</ItemDescription>
-              </ItemContent>
-              <ItemContent mix={durationStyles}>
-                <ItemDescription>{song.duration}</ItemDescription>
-              </ItemContent>
+                </div>
+                <p mix={item.description()}>{song.artist}</p>
+              </div>
+              <div mix={[item.content(), durationStyles]}>
+                <p mix={item.description()}>{song.duration}</p>
+              </div>
             </a>
           </div>
         ))}
-      </ItemGroup>
+      </div>
     </div>
   )
 }
@@ -359,20 +345,20 @@ const tightContent = css({ gap: space(1) })
 /** Items in a group, which is a list: each person with an action. */
 export function ItemGroupWithActions() {
   return () => (
-    <ItemGroup aria-label="People" mix={groupStyles}>
+    <div role="list" aria-label="People" mix={[item.group(), groupStyles]}>
       {people.map((person) => (
-        <Item key={person.username} variant="outline">
-          <ItemMedia>
+        <div key={person.username} role="listitem" mix={item({ variant: 'outline' })}>
+          <div mix={item.media()}>
             <Avatar>
               <AvatarImage src={person.avatar} alt="" mix={grayscaleStyles} />
               <AvatarFallback>{person.username.charAt(0)}</AvatarFallback>
             </Avatar>
-          </ItemMedia>
-          <ItemContent mix={tightContent}>
-            <ItemTitle>{person.username}</ItemTitle>
-            <ItemDescription>{person.email}</ItemDescription>
-          </ItemContent>
-          <ItemActions>
+          </div>
+          <div mix={[item.content(), tightContent]}>
+            <div mix={item.title()}>{person.username}</div>
+            <p mix={item.description()}>{person.email}</p>
+          </div>
+          <div mix={item.actions()}>
             <button
               type="button"
               aria-label={`Add ${person.username}`}
@@ -380,10 +366,10 @@ export function ItemGroupWithActions() {
             >
               <PlusIcon />
             </button>
-          </ItemActions>
-        </Item>
+          </div>
+        </div>
       ))}
-    </ItemGroup>
+    </div>
   )
 }
 
@@ -408,47 +394,47 @@ const headerImageStyles = css({
 export function ItemHeaderExample() {
   return () => (
     <div mix={modelsColumn}>
-      <ItemGroup aria-label="Models" mix={modelGridStyles}>
+      <div role="list" aria-label="Models" mix={[item.group(), modelGridStyles]}>
         {models.map((model) => (
-          <Item key={model.name} variant="outline">
-            <ItemHeader>
+          <div key={model.name} role="listitem" mix={item({ variant: 'outline' })}>
+            <div mix={item.header()}>
               <img src={model.image} alt={model.name} width="128" height="128" mix={headerImageStyles} />
-            </ItemHeader>
-            <ItemContent>
-              <ItemTitle>{model.name}</ItemTitle>
-              <ItemDescription>{model.description}</ItemDescription>
-            </ItemContent>
-          </Item>
+            </div>
+            <div mix={item.content()}>
+              <div mix={item.title()}>{model.name}</div>
+              <p mix={item.description()}>{model.description}</p>
+            </div>
+          </div>
         ))}
-      </ItemGroup>
+      </div>
     </div>
   )
 }
 
 /**
- * Whole rows that are native links, with itemVariants(). One opens in a new
+ * Whole rows that are native links, with item(). One opens in a new
  * tab, with rel="noopener noreferrer".
  */
 export function ItemLink() {
   return () => (
     <div mix={linkColumn}>
-      <a href="#documentation" mix={[itemVariants(), onwardStyles]}>
-        <ItemContent>
-          <ItemTitle>Visit our documentation</ItemTitle>
-          <ItemDescription>Learn how to get started with our components.</ItemDescription>
-        </ItemContent>
-        <ItemActions mix={smallIcon}>
+      <a href="#documentation" mix={[item(), onwardStyles]}>
+        <div mix={item.content()}>
+          <div mix={item.title()}>Visit our documentation</div>
+          <p mix={item.description()}>Learn how to get started with our components.</p>
+        </div>
+        <div mix={[item.actions(), smallIcon]}>
           <ChevronRightIcon />
-        </ItemActions>
+        </div>
       </a>
-      <a href="#external" target="_blank" rel="noopener noreferrer" mix={itemVariants({ variant: 'outline' })}>
-        <ItemContent>
-          <ItemTitle>External resource</ItemTitle>
-          <ItemDescription>Opens in a new tab with security attributes.</ItemDescription>
-        </ItemContent>
-        <ItemActions mix={smallIcon}>
+      <a href="#external" target="_blank" rel="noopener noreferrer" mix={item({ variant: 'outline' })}>
+        <div mix={item.content()}>
+          <div mix={item.title()}>External resource</div>
+          <p mix={item.description()}>Opens in a new tab with security attributes.</p>
+        </div>
+        <div mix={[item.actions(), smallIcon]}>
           <ExternalLinkIcon />
-        </ItemActions>
+        </div>
       </a>
     </div>
   )
@@ -461,7 +447,7 @@ const menuStyles = css({ minWidth: `min(${space(48)}, var(--available-width, cal
 // here too, so this sets the width alone.
 const menuItemStyles = css({ width: '100%' })
 const menuAvatarStyles = css({ width: space(6.5), height: space(6.5) })
-// ItemContent keeps 8rem so a row's text wraps below its media. A 12rem menu leaves little more
+// item.content() keeps 8rem so a row's text wraps below its media. A 12rem menu leaves little more
 // beside an avatar, so here the text shrinks instead, and each person keeps one row.
 const menuContentStyles = css({ gap: 0, minWidth: 0 })
 const menuDescriptionStyles = css({ lineHeight: 1 })
@@ -477,18 +463,18 @@ export const ItemDropdown = clientEntry(import.meta.url, function ItemDropdown()
         <DropdownMenuGroup>
           {people.map((person) => (
             <DropdownMenuItem key={person.username}>
-              <Item size="xs" mix={menuItemStyles}>
-                <ItemMedia>
+              <div mix={[item({ size: 'xs' }), menuItemStyles]}>
+                <div mix={item.media()}>
                   <Avatar mix={menuAvatarStyles}>
                     <AvatarImage src={person.avatar} alt="" mix={grayscaleStyles} />
                     <AvatarFallback>{person.username.charAt(0)}</AvatarFallback>
                   </Avatar>
-                </ItemMedia>
-                <ItemContent mix={menuContentStyles}>
-                  <ItemTitle>{person.username}</ItemTitle>
-                  <ItemDescription mix={menuDescriptionStyles}>{person.email}</ItemDescription>
-                </ItemContent>
-              </Item>
+                </div>
+                <div mix={[item.content(), menuContentStyles]}>
+                  <div mix={item.title()}>{person.username}</div>
+                  <p mix={[item.description(), menuDescriptionStyles]}>{person.email}</p>
+                </div>
+              </div>
             </DropdownMenuItem>
           ))}
         </DropdownMenuGroup>
@@ -501,25 +487,25 @@ export const ItemDropdown = clientEntry(import.meta.url, function ItemDropdown()
 export function ItemRtl() {
   return () => (
     <div dir="rtl" lang="ar" mix={mdColumn}>
-      <Item variant="outline">
-        <ItemContent>
-          <ItemTitle>عنصر أساسي</ItemTitle>
-          <ItemDescription>عنصر بسيط يحتوي على عنوان ووصف.</ItemDescription>
-        </ItemContent>
-        <ItemActions>
+      <div mix={item({ variant: 'outline' })}>
+        <div mix={item.content()}>
+          <div mix={item.title()}>عنصر أساسي</div>
+          <p mix={item.description()}>عنصر بسيط يحتوي على عنوان ووصف.</p>
+        </div>
+        <div mix={item.actions()}>
           <button mix={button({ variant: 'outline', size: 'sm' })}>إجراء</button>
-        </ItemActions>
-      </Item>
-      <a href="#verified" mix={[itemVariants({ variant: 'outline', size: 'sm' }), onwardStyles]}>
-        <ItemMedia mix={mediumIcon}>
+        </div>
+      </div>
+      <a href="#verified" mix={[item({ variant: 'outline', size: 'sm' }), onwardStyles]}>
+        <div mix={[item.media(), mediumIcon]}>
           <VerifiedIcon />
-        </ItemMedia>
-        <ItemContent>
-          <ItemTitle>تم التحقق من ملفك الشخصي.</ItemTitle>
-        </ItemContent>
-        <ItemActions mix={smallIcon}>
+        </div>
+        <div mix={item.content()}>
+          <div mix={item.title()}>تم التحقق من ملفك الشخصي.</div>
+        </div>
+        <div mix={[item.actions(), smallIcon]}>
           <ChevronRightIcon />
-        </ItemActions>
+        </div>
       </a>
     </div>
   )
@@ -533,17 +519,17 @@ export function ItemVariantsAndSizes() {
     <div mix={stackStyles}>
       {itemVariantNames.map((variant) =>
         itemSizes.map((size) => (
-          <Item key={`${variant}-${size}`} variant={variant} size={size}>
-            <ItemContent>
-              <ItemTitle>
+          <div key={`${variant}-${size}`} mix={item({ variant, size })}>
+            <div mix={item.content()}>
+              <div mix={item.title()}>
                 {label(variant)}, {size === 'default' ? 'default size' : size}
-              </ItemTitle>
-              <ItemDescription>Acme Labs has 3 open invoices.</ItemDescription>
-            </ItemContent>
-            <ItemActions>
+              </div>
+              <p mix={item.description()}>Acme Labs has 3 open invoices.</p>
+            </div>
+            <div mix={item.actions()}>
               <button mix={button({ variant: 'outline', size: 'sm' })}>Remind</button>
-            </ItemActions>
-          </Item>
+            </div>
+          </div>
         )),
       )}
     </div>
@@ -554,41 +540,41 @@ export function ItemVariantsAndSizes() {
 export function ItemWithMedia() {
   return () => (
     <div mix={stackStyles}>
-      <Item variant="outline">
-        <ItemMedia variant="icon">
+      <div mix={item({ variant: 'outline' })}>
+        <div mix={item.media({ variant: 'icon' })}>
           <BellIcon />
-        </ItemMedia>
-        <ItemContent>
-          <ItemTitle>Reminders are on</ItemTitle>
-          <ItemDescription>Customers get a reminder 3 days after the due date.</ItemDescription>
-        </ItemContent>
-        <ItemActions>
+        </div>
+        <div mix={item.content()}>
+          <div mix={item.title()}>Reminders are on</div>
+          <p mix={item.description()}>Customers get a reminder 3 days after the due date.</p>
+        </div>
+        <div mix={item.actions()}>
           <button mix={button({ variant: 'outline', size: 'sm' })}>Change</button>
-        </ItemActions>
-      </Item>
-      <Item variant="outline">
-        <ItemMedia>
+        </div>
+      </div>
+      <div mix={item({ variant: 'outline' })}>
+        <div mix={item.media()}>
           <Avatar>
             <AvatarFallback>GH</AvatarFallback>
           </Avatar>
-        </ItemMedia>
-        <ItemContent>
-          <ItemTitle>Grace Hopper</ItemTitle>
-          <ItemDescription>grace.hopper@globex.example</ItemDescription>
-        </ItemContent>
-        <ItemActions>
+        </div>
+        <div mix={item.content()}>
+          <div mix={item.title()}>Grace Hopper</div>
+          <p mix={item.description()}>grace.hopper@globex.example</p>
+        </div>
+        <div mix={item.actions()}>
           <span mix={badge({ variant: 'secondary' })}>Admin</span>
-        </ItemActions>
-      </Item>
-      <Item variant="muted">
-        <ItemMedia variant="image">
+        </div>
+      </div>
+      <div mix={item({ variant: 'muted' })}>
+        <div mix={item.media({ variant: 'image' })}>
           <img src={thumbnail} alt="" width="40" height="40" />
-        </ItemMedia>
-        <ItemContent>
-          <ItemTitle>Q3 revenue report</ItemTitle>
-          <ItemDescription>PDF, 2 pages</ItemDescription>
-        </ItemContent>
-      </Item>
+        </div>
+        <div mix={item.content()}>
+          <div mix={item.title()}>Q3 revenue report</div>
+          <p mix={item.description()}>PDF, 2 pages</p>
+        </div>
+      </div>
     </div>
   )
 }
@@ -604,48 +590,48 @@ const customers = [
 ]
 
 /**
- * A group is a list. Each Item is a list item. A whole row that is a link
- * sits in its own list item, and itemVariants() gives the link the look.
+ * A group is a list, and each row sits in a list item of its own. A whole row
+ * that is a link keeps its link role inside it, and item() gives the link the look.
  */
 export function ItemGroupOfLinks() {
   return () => (
-    <ItemGroup aria-label="Customers">
+    <div role="list" aria-label="Customers" mix={item.group()}>
       {customers.map((customer, index) => [
-        index > 0 ? <ItemSeparator key={`${customer.href}-separator`} /> : null,
+        index > 0 ? <div key={`${customer.href}-separator`} mix={item.separator()} /> : null,
         <div key={customer.href} role="listitem">
-          <a href={customer.href} mix={[itemVariants({ size: 'sm' }), onwardStyles]}>
-            <ItemContent>
-              <ItemTitle>{customer.name}</ItemTitle>
-              <ItemDescription>{customer.detail}</ItemDescription>
-            </ItemContent>
-            <ItemActions>
+          <a href={customer.href} mix={[item({ size: 'sm' }), onwardStyles]}>
+            <div mix={item.content()}>
+              <div mix={item.title()}>{customer.name}</div>
+              <p mix={item.description()}>{customer.detail}</p>
+            </div>
+            <div mix={item.actions()}>
               <ChevronRightIcon />
-            </ItemActions>
+            </div>
           </a>
         </div>,
       ])}
-    </ItemGroup>
+    </div>
   )
 }
 
 /** A full-width header and footer around the content. */
 export function ItemWithHeaderAndFooter() {
   return () => (
-    <Item variant="outline">
-      <ItemHeader>
+    <div mix={item({ variant: 'outline' })}>
+      <div mix={item.header()}>
         <span mix={badge({ variant: 'outline' })}>Overdue</span>
         <span>Due 4 November</span>
-      </ItemHeader>
-      <ItemContent>
-        <ItemTitle level={3}>INV-0042, Acme Labs</ItemTitle>
-        <ItemDescription>
+      </div>
+      <div mix={item.content()}>
+        <h3 mix={item.title()}>INV-0042, Acme Labs</h3>
+        <p mix={item.description()}>
           Design work and hosting for October. <a href="#inv-0042">Open the invoice</a>.
-        </ItemDescription>
-      </ItemContent>
-      <ItemFooter>
+        </p>
+      </div>
+      <div mix={item.footer()}>
         <span>€1,200.00</span>
         <button mix={button({ variant: 'outline', size: 'sm' })}>Remind</button>
-      </ItemFooter>
-    </Item>
+      </div>
+    </div>
   )
 }

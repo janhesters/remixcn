@@ -8,7 +8,7 @@ import type { Handle, MixValue, RemixNode } from 'remix/component'
 import { CheckIcon, XIcon } from '#remixcn/lib/icons.tsx'
 import { Bubble, BubbleContent } from '#remixcn/ui/bubble.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from '#remixcn/ui/item.tsx'
+import { item } from '#remixcn/ui/item.tsx'
 import { Message, MessageContent } from '#remixcn/ui/message.tsx'
 import { Trace } from '#remixcn/ui/trace.tsx'
 import { Tool, ToolIcon } from '#remixcn/components/tool.tsx'
@@ -123,27 +123,34 @@ export function Confirmation(handle: Handle<ConfirmationProps>) {
     }
 
     return (
-      <Item
-        variant="outline"
-        size="sm"
+      <div
         role="group"
         aria-labelledby={titleId}
         aria-describedby={description === undefined ? undefined : descriptionId}
         data-confirmation={state}
-        mix={mix}
+        mix={[item({ variant: 'outline', size: 'sm' }), mix]}
       >
-        <ItemMedia variant="icon">{icon ?? <ToolIcon />}</ItemMedia>
-        <ItemContent>
-          <ItemTitle id={titleId}>{title}</ItemTitle>
-          {description === undefined ? null : <ItemDescription id={descriptionId}>{description}</ItemDescription>}
-        </ItemContent>
-        <ItemActions
-          mix={ref<HTMLDivElement>((node, signal) => {
-            actions = node
-            signal.addEventListener('abort', () => {
-              if (actions === node) actions = undefined
-            })
-          })}
+        <div mix={item.media({ variant: 'icon' })}>{icon ?? <ToolIcon />}</div>
+        <div mix={item.content()}>
+          <div id={titleId} mix={item.title()}>
+            {title}
+          </div>
+          {description === undefined ? null : (
+            <p id={descriptionId} mix={item.description()}>
+              {description}
+            </p>
+          )}
+        </div>
+        <div
+          mix={[
+            item.actions(),
+            ref<HTMLDivElement>((node, signal) => {
+              actions = node
+              signal.addEventListener('abort', () => {
+                if (actions === node) actions = undefined
+              })
+            }),
+          ]}
         >
           {state === 'pending' ? (
             <button
@@ -174,8 +181,8 @@ export function Confirmation(handle: Handle<ConfirmationProps>) {
             {state === 'approved' ? [<CheckIcon key="icon" />, words.approved] : null}
             {state === 'denied' ? [<XIcon key="icon" />, words.denied] : null}
           </span>
-        </ItemActions>
-      </Item>
+        </div>
+      </div>
     )
   }
 }

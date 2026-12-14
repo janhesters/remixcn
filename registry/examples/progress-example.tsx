@@ -7,7 +7,7 @@ import type { Handle } from 'remix/component'
 
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
-import { Item, ItemActions, ItemContent, ItemGroup, ItemMedia, ItemTitle } from '#remixcn/ui/item.tsx'
+import { item } from '#remixcn/ui/item.tsx'
 import { Progress, ProgressLabel, ProgressValue } from '#remixcn/ui/progress.tsx'
 import { onSliderChange, SliderRoot } from '#remixcn/ui/slider.tsx'
 
@@ -151,21 +151,21 @@ const files = [
 /** Uploads in a list, each with its own bar named by the file. */
 export function ProgressFileList() {
   return () => (
-    <ItemGroup aria-label="Uploads">
+    <div role="list" aria-label="Uploads" mix={item.group()}>
       {files.map((file) => (
-        <Item key={file.name} size="xs">
-          <ItemMedia variant="icon">
+        <div key={file.name} role="listitem" mix={item({ size: 'xs' })}>
+          <div mix={item.media({ variant: 'icon' })}>
             <FileIcon />
-          </ItemMedia>
-          <ItemContent>
-            <ItemTitle>{file.name}</ItemTitle>
-          </ItemContent>
-          <ItemContent mix={barColumn}>
+          </div>
+          <div mix={item.content()}>
+            <div mix={item.title()}>{file.name}</div>
+          </div>
+          <div mix={[item.content(), barColumn]}>
             <Progress value={file.progress} aria-label={`Upload of ${file.name}`} />
-          </ItemContent>
-          <ItemActions mix={remainingStyles}>{file.remaining}</ItemActions>
-        </Item>
+          </div>
+          <div mix={[item.actions(), remainingStyles]}>{file.remaining}</div>
+        </div>
       ))}
-    </ItemGroup>
+    </div>
   )
 }

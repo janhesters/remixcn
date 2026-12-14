@@ -2,7 +2,7 @@
   "name": "separator",
   "type": "registry:ui",
   "title": "Separator",
-  "description": "A horizontal or vertical line, meaningful or decorative.",
-  "registryDependencies": ["@remixcn/theme"],
+  "description": "A separator() mixin that draws a horizontal or vertical line on your element, meaningful or decorative.",
+  "registryDependencies": ["@remixcn/separator-mixins", "@remixcn/theme"],
   "files": [{ "path": "registry/ui/separator.tsx", "type": "registry:ui", "target": "@ui/separator.tsx" }]
 }

@@ -35,17 +35,7 @@ import {
 import { Field, FieldDescription, FieldLabel } from '../../../../registry/ui/field.tsx'
 import { input } from '../../../../registry/ui/input.tsx'
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '../../../../registry/ui/input-group.tsx'
-import {
-  Item,
-  ItemActions,
-  ItemContent,
-  ItemDescription,
-  ItemGroup,
-  ItemHeader,
-  ItemMedia,
-  ItemSeparator,
-  ItemTitle,
-} from '../../../../registry/ui/item.tsx'
+import { item } from '../../../../registry/ui/item.tsx'
 import { kbd } from '../../../../registry/ui/kbd.tsx'
 import {
   Select,
@@ -55,7 +45,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '../../../../registry/ui/select.tsx'
-import { Separator } from '../../../../registry/ui/separator.tsx'
+import { separator } from '../../../../registry/ui/separator.tsx'
 import { skeleton } from '../../../../registry/ui/skeleton.tsx'
 import { Spinner } from '../../../../registry/ui/spinner.tsx'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../../../registry/ui/tabs.tsx'
@@ -313,12 +303,12 @@ export const CodespacesCard = clientEntry(import.meta.url, function CodespacesCa
               <TabsTrigger value="local">Local</TabsTrigger>
             </TabsList>
             <TabsContent value="codespaces">
-              <Item size="sm" mix={styles.header}>
-                <ItemContent>
-                  <ItemTitle>Codespaces</ItemTitle>
-                  <ItemDescription>Your workspaces in the cloud</ItemDescription>
-                </ItemContent>
-                <ItemActions>
+              <div mix={[item({ size: 'sm' }), styles.header]}>
+                <div mix={item.content()}>
+                  <div mix={item.title()}>Codespaces</div>
+                  <p mix={item.description()}>Your workspaces in the cloud</p>
+                </div>
+                <div mix={item.actions()}>
                   <Tooltip>
                     <TooltipTrigger
                       aria-label="New codespace"
@@ -370,9 +360,9 @@ export const CodespacesCard = clientEntry(import.meta.url, function CodespacesCa
                       </DropdownMenuGroup>
                     </DropdownMenuContent>
                   </DropdownMenu>
-                </ItemActions>
-              </Item>
-              <Separator mix={styles.bleed} />
+                </div>
+              </div>
+              <div mix={[separator(), styles.bleed]} />
               <Empty mix={styles.emptyPadded}>
                 <EmptyHeader>
                   <EmptyMedia variant="icon">
@@ -410,7 +400,7 @@ export const CodespacesCard = clientEntry(import.meta.url, function CodespacesCa
                   </a>
                 </EmptyContent>
               </Empty>
-              <Separator mix={styles.bleed} />
+              <div mix={[separator(), styles.bleed]} />
               <p mix={styles.footnote}>
                 Codespace usage for this repository is paid for by <span mix={styles.strong}>acme</span>.
               </p>
@@ -438,7 +428,7 @@ export const CodespacesCard = clientEntry(import.meta.url, function CodespacesCa
                   ))}
                 </div>
               </Tabs>
-              <Separator mix={styles.bleed} />
+              <div mix={[separator(), styles.bleed]} />
               <div mix={styles.openWith}>
                 <button
                   mix={[
@@ -590,7 +580,7 @@ export const InviteTeam = clientEntry(import.meta.url, function InviteTeam(handl
             <PlusIcon data-icon="inline-start" />
             Add another
           </button>
-          <Separator />
+          <div mix={separator()} />
           <CopyField id={`${id}-link`} label="Or share invite link" value="https://app.example.com/invite/x8f2k" />
           <Status message={message} />
         </CardContent>
@@ -664,18 +654,18 @@ export const ActivateAgentDialog = clientEntry(import.meta.url, function Activat
         </CardDescription>
       </CardHeader>
       <CardContent mix={styles.stack}>
-        <ItemGroup mix={css({ gap: 0 })}>
+        <div role="list" mix={[item.group(), css({ gap: 0 })]}>
           {agentFeatures.map((feature) => (
-            <Item key={feature.id} size="xs" mix={styles.feature}>
-              <ItemMedia variant="icon" mix={styles.featureIcon}>
+            <div key={feature.id} role="listitem" mix={[item({ size: 'xs' }), styles.feature]}>
+              <div mix={[item.media({ variant: 'icon' }), styles.featureIcon]}>
                 <CircleCheckIcon />
-              </ItemMedia>
-              <ItemContent>
-                <ItemTitle mix={styles.featureText}>{feature.content}</ItemTitle>
-              </ItemContent>
-            </Item>
+              </div>
+              <div mix={item.content()}>
+                <div mix={[item.title(), styles.featureText]}>{feature.content}</div>
+              </div>
+            </div>
           ))}
-        </ItemGroup>
+        </div>
         <Alert>
           <AlertDescription>
             Pro teams get $100 in Acme Agent trial credit for 2 weeks after activation.
@@ -988,24 +978,24 @@ export function UsageCard() {
         <CardTitle mix={styles.usageTitle}>5 days remaining in cycle</CardTitle>
       </CardHeader>
       <CardContent>
-        <ItemGroup mix={styles.usageGroup}>
+        <div role="list" mix={[item.group(), styles.usageGroup]}>
           {usage.map((entry) => (
-            <Item key={entry.name} size="xs" role="listitem" mix={styles.usageItem}>
-              <ItemMedia variant="icon" mix={styles.gauge}>
+            <div key={entry.name} role="listitem" mix={[item({ size: 'xs' }), styles.usageItem]}>
+              <div mix={[item.media({ variant: 'icon' }), styles.gauge]}>
                 <CircularGauge percentage={entry.percentage} />
-              </ItemMedia>
-              <ItemContent>
-                <ItemTitle mix={styles.usageName}>
+              </div>
+              <div mix={item.content()}>
+                <div mix={[item.title(), styles.usageName]}>
                   {entry.name}
                   <span mix={styles.hiddenLabel}>, {Math.round(entry.percentage)}% used</span>
-                </ItemTitle>
-              </ItemContent>
-              <ItemActions>
+                </div>
+              </div>
+              <div mix={item.actions()}>
                 <span mix={styles.usageValue}>{entry.value}</span>
-              </ItemActions>
-            </Item>
+              </div>
+            </div>
           ))}
-        </ItemGroup>
+        </div>
       </CardContent>
     </Card>
   )
@@ -1025,13 +1015,13 @@ export function Shortcuts() {
     <Card>
       <CardContent mix={styles.stack3}>
         <p mix={styles.shortcutsTitle}>Shortcuts</p>
-        <ItemGroup data-size="xs" mix={styles.shortcuts}>
+        <div role="list" data-size="xs" mix={[item.group(), styles.shortcuts]}>
           {shortcuts.flatMap(({ label, keys }, index) => [
-            index > 0 ? <ItemSeparator key={`${label}-separator`} /> : null,
-            <Item key={label} size="xs" role="listitem" mix={styles.shortcut}>
-              <ItemHeader>
-                <ItemTitle mix={styles.shortcutLabel}>{label}</ItemTitle>
-                <ItemActions>
+            index > 0 ? <div key={`${label}-separator`} mix={item.separator()} /> : null,
+            <div key={label} role="listitem" mix={[item({ size: 'xs' }), styles.shortcut]}>
+              <div mix={item.header()}>
+                <div mix={[item.title(), styles.shortcutLabel]}>{label}</div>
+                <div mix={item.actions()}>
                   <span mix={styles.keys}>
                     {keys.map((key) => (
                       <kbd key={key} mix={kbd()}>
@@ -1039,11 +1029,11 @@ export function Shortcuts() {
                       </kbd>
                     ))}
                   </span>
-                </ItemActions>
-              </ItemHeader>
-            </Item>,
+                </div>
+              </div>
+            </div>,
           ])}
-        </ItemGroup>
+        </div>
       </CardContent>
     </Card>
   )

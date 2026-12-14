@@ -27,15 +27,7 @@ import {
 } from '../../../../registry/ui/dropdown-menu.tsx'
 import { Field, FieldDescription, FieldGroup, FieldLabel } from '../../../../registry/ui/field.tsx'
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from '../../../../registry/ui/input-group.tsx'
-import {
-  Item,
-  ItemContent,
-  ItemDescription,
-  ItemFooter,
-  ItemGroup,
-  ItemMedia,
-  ItemTitle,
-} from '../../../../registry/ui/item.tsx'
+import { item } from '../../../../registry/ui/item.tsx'
 import { NativeSelect, NativeSelectOption } from '../../../../registry/ui/native-select.tsx'
 import { Progress } from '../../../../registry/ui/progress.tsx'
 import { Table, TableBody, TableCell, TableRow } from '../../../../registry/ui/table.tsx'
@@ -174,21 +166,21 @@ export function SavingsTargets() {
           </CardAction>
         </CardHeader>
         <CardContent>
-          <ItemGroup mix={s.gap3}>
+          <div role="list" mix={[item.group(), s.gap3]}>
             {targets.map((target) => (
-              <Item key={target.name} variant="muted" mix={s.stacked}>
-                <ItemContent mix={s.gap3}>
-                  <ItemDescription mix={[s.headingFont, s.overline]}>{target.name}</ItemDescription>
+              <div key={target.name} role="listitem" mix={[item({ variant: 'muted' }), s.stacked]}>
+                <div mix={[item.content(), s.gap3]}>
+                  <p mix={[item.description(), s.headingFont, s.overline]}>{target.name}</p>
                   <span mix={styles.figure}>{target.goal}</span>
                   <Progress value={target.value} aria-label={`${target.name} savings progress`} />
-                </ItemContent>
-                <ItemFooter>
+                </div>
+                <div mix={item.footer()}>
                   <span mix={s.muted}>{target.value}% achieved</span>
                   <span mix={s.amount}>{target.saved}</span>
-                </ItemFooter>
-              </Item>
+                </div>
+              </div>
             ))}
-          </ItemGroup>
+          </div>
         </CardContent>
         <CardFooter>
           <CardDescription mix={s.centered}>You have not met your targets for this year.</CardDescription>
@@ -533,18 +525,18 @@ export function ReleaseCatalog() {
         </div>
       </CardHeader>
       <CardContent>
-        <ItemGroup>
+        <div role="list" mix={item.group()}>
           {catalog.map((holding) => (
-            <Item key={holding.ticker} variant="muted">
-              <ItemMedia>
+            <div key={holding.ticker} role="listitem" mix={item({ variant: 'muted' })}>
+              <div mix={item.media()}>
                 <div mix={styles.ticker}>{holding.ticker}</div>
-              </ItemMedia>
-              <ItemContent>
-                <ItemTitle>{holding.name}</ItemTitle>
-                <ItemDescription mix={styles.holdingNote}>
+              </div>
+              <div mix={item.content()}>
+                <div mix={item.title()}>{holding.name}</div>
+                <p mix={[item.description(), styles.holdingNote]}>
                   {holding.shares} Shares · {holding.added}
-                </ItemDescription>
-              </ItemContent>
+                </p>
+              </div>
               <div mix={styles.holdingEnd}>
                 <span mix={badge({ variant: 'outline' })}>{holding.type}</span>
                 <div mix={styles.value}>
@@ -552,9 +544,9 @@ export function ReleaseCatalog() {
                   <span mix={styles.valueFigure}>{holding.value}</span>
                 </div>
               </div>
-            </Item>
+            </div>
           ))}
-        </ItemGroup>
+        </div>
       </CardContent>
     </Card>
   )

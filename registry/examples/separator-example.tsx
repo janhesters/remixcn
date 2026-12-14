@@ -5,7 +5,7 @@
 import { css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { Separator } from '#remixcn/ui/separator.tsx'
+import { separator } from '#remixcn/ui/separator.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const text = { fontSize: 'var(--text-sm)', lineHeight: 'var(--text-sm--line-height)' }
@@ -58,7 +58,7 @@ function SeparatedIntro(handle: Handle<{ text: DemoText; dir?: 'ltr' | 'rtl'; la
           <div mix={demoTitleStyles}>{text.title}</div>
           <div mix={demoMutedStyles}>{text.subtitle}</div>
         </div>
-        <Separator />
+        <hr mix={separator()} />
         <div>{text.description}</div>
       </div>
     )
@@ -84,9 +84,9 @@ export function SeparatorVertical() {
   return () => (
     <div mix={verticalStyles}>
       <div>Blog</div>
-      <Separator orientation="vertical" />
+      <div mix={separator({ orientation: 'vertical' })} />
       <div>Docs</div>
-      <Separator orientation="vertical" />
+      <div mix={separator({ orientation: 'vertical' })} />
       <div>Source</div>
     </div>
   )
@@ -119,12 +119,12 @@ export function SeparatorMenu() {
         <span mix={menuTitleStyles}>Settings</span>
         <span mix={menuDetailStyles}>Manage preferences</span>
       </div>
-      <Separator orientation="vertical" />
+      <div mix={separator({ orientation: 'vertical' })} />
       <div mix={menuEntryStyles}>
         <span mix={menuTitleStyles}>Account</span>
         <span mix={menuDetailStyles}>Profile & security</span>
       </div>
-      <Separator orientation="vertical" mix={wideOnlyStyles} />
+      <div mix={[separator({ orientation: 'vertical' }), wideOnlyStyles]} />
       <div mix={[menuEntryStyles, wideOnlyEntryStyles]}>
         <span mix={menuTitleStyles}>Help</span>
         <span mix={menuDetailStyles}>Support & docs</span>
@@ -154,7 +154,7 @@ export function SeparatorList() {
   return () => (
     <div mix={listRowsStyles}>
       {[1, 2, 3].map((row) => [
-        row > 1 ? <Separator key={`separator-${row}`} /> : null,
+        row > 1 ? <hr key={`separator-${row}`} mix={separator()} /> : null,
         <dl key={`item-${row}`} mix={listPairStyles}>
           <dt>Item {row}</dt>
           <dd>Value {row}</dd>
@@ -187,7 +187,7 @@ export function SeparatorHorizontal() {
         <h3 mix={headingStyles}>Acme Labs</h3>
         <p mix={mutedStyles}>Customer since March 2024</p>
       </div>
-      <Separator />
+      <hr mix={separator()} />
       <p mix={mutedStyles}>Pays by bank transfer within 14 days. Prefers invoices in English.</p>
     </div>
   )
@@ -204,7 +204,7 @@ export function SeparatorVerticalMenu() {
   return () => (
     <div mix={menuStyles}>
       {entries.map((entry, index) => [
-        index > 0 ? <Separator key={`${entry.title}-separator`} orientation="vertical" /> : null,
+        index > 0 ? <div key={`${entry.title}-separator`} mix={separator({ orientation: 'vertical' })} /> : null,
         <div key={entry.title} mix={entryStyles}>
           <span style={{ fontWeight: 500 }}>{entry.title}</span>
           <span mix={mutedStyles}>{entry.detail}</span>
@@ -228,7 +228,7 @@ export function SeparatorInList() {
   return () => (
     <div mix={listStyles}>
       {pairs.map(([term, value], index) => [
-        index > 0 ? <Separator key={`${term}-separator`} /> : null,
+        index > 0 ? <hr key={`${term}-separator`} mix={separator()} /> : null,
         <dl key={term} mix={pairStyles}>
           <dt>{term}</dt>
           <dd>{value}</dd>

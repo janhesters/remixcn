@@ -23,7 +23,7 @@ import {
   dropdownMenuValueChangeType,
 } from '#remixcn/ui/dropdown-menu.tsx'
 import { Popover, PopoverContent, popoverTrigger } from '#remixcn/ui/popover.tsx'
-import { Separator } from '#remixcn/ui/separator.tsx'
+import { separator } from '#remixcn/ui/separator.tsx'
 import {
   getSidebarContext,
   Sidebar,
@@ -246,7 +246,7 @@ function PageHeader(handle: Handle<{ title: string; children?: RemixNode }>) {
   return () => (
     <header mix={styles.header}>
       <SidebarTrigger />
-      <Separator orientation="vertical" mix={styles.separator} />
+      <div mix={[separator({ orientation: 'vertical' }), styles.separator]} />
       <h1 mix={styles.title}>{handle.props.title}</h1>
       {handle.props.children}
     </header>
