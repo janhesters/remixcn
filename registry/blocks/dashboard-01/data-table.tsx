@@ -9,15 +9,7 @@ import { mirrorInRtl, transition, visuallyHidden } from '#remixcn/lib/styles.ts'
 import { watchMobile } from '#remixcn/lib/use-mobile.ts'
 import { badge } from '#remixcn/ui/badge.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import {
-  DropdownMenu,
-  DropdownMenuCheckboxItem,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-  dropdownMenuCheckedChangeType,
-} from '#remixcn/ui/dropdown-menu.tsx'
+import { menu, onMenuCheckedChange } from '#remixcn/ui/dropdown-menu.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import { Checkbox } from '#remixcn/ui/checkbox.tsx'
 import { label } from '#remixcn/ui/label.tsx'
@@ -686,22 +678,22 @@ export function DataTable(handle: Handle<{ data: Section[] }>) {
       sortable: false,
       hideable: false,
       cell: (row) => (
-        <DropdownMenu>
-          <DropdownMenuTrigger
+        <menu.Context>
+          <button
             disabled={!running}
-            mix={[button({ variant: 'ghost', size: 'icon' }), styles.menuButton]}
+            mix={[button({ variant: 'ghost', size: 'icon' }), styles.menuButton, menu.trigger()]}
           >
             <DotsVerticalIcon />
             <span mix={styles.hidden}>Open menu for {row.header}</span>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" aria-label={row.header} mix={styles.menu}>
-            <DropdownMenuItem>Edit</DropdownMenuItem>
-            <DropdownMenuItem>Make a copy</DropdownMenuItem>
-            <DropdownMenuItem>Favorite</DropdownMenuItem>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem variant="destructive">Delete</DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
+          </button>
+          <div aria-label={row.header} mix={[menu.content({ align: 'end' }), styles.menu]}>
+            <button mix={menu.item()}>Edit</button>
+            <button mix={menu.item()}>Make a copy</button>
+            <button mix={menu.item()}>Favorite</button>
+            <hr mix={menu.separator()} />
+            <button mix={menu.item({ variant: 'destructive' })}>Delete</button>
+          </div>
+        </menu.Context>
       ),
     },
   ]
@@ -771,30 +763,32 @@ export function DataTable(handle: Handle<{ data: Section[] }>) {
             ))}
           </TabsList>
           <div mix={styles.actions}>
-            <DropdownMenu>
-              <DropdownMenuTrigger disabled={!running} mix={button({ variant: 'outline', size: 'sm' })}>
+            <menu.Context>
+              <button disabled={!running} mix={[button({ variant: 'outline', size: 'sm' }), menu.trigger()]}>
                 <LayoutColumnsIcon data-icon="inline-start" />
                 <span mix={styles.largeOnly}>Customize Columns</span>
                 <span mix={styles.smallOnly}>Columns</span>
                 <ChevronDownIcon data-icon="inline-end" />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" aria-label="Columns" mix={styles.columnsMenu}>
+              </button>
+              <div aria-label="Columns" mix={[menu.content({ align: 'end' }), styles.columnsMenu]}>
                 {columns
                   .filter((column) => column.hideable !== false)
                   .map((column) => (
-                    <DropdownMenuCheckboxItem
+                    <button
                       key={column.id}
                       data-column={column.id}
-                      checked={!hidden.has(column.id)}
-                      mix={on(dropdownMenuCheckedChangeType, (event) => {
-                        void change(withDataTableColumnVisible(state, column.id, event.checked))
-                      })}
+                      mix={[
+                        menu.checkboxItem({ checked: !hidden.has(column.id) }),
+                        onMenuCheckedChange((event) => {
+                          void change(withDataTableColumnVisible(state, column.id, event.checked))
+                        }),
+                      ]}
                     >
                       {menuLabel(column.id)}
-                    </DropdownMenuCheckboxItem>
+                    </button>
                   ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
+              </div>
+            </menu.Context>
             <button mix={button({ variant: 'outline', size: 'sm' })}>
               <PlusIcon data-icon="inline-start" />
               <span mix={styles.addText}>Add Section</span>

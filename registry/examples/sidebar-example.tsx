@@ -9,19 +9,7 @@ import { CheckIcon, ChevronRightIcon, EllipsisIcon, Icon, SearchIcon } from '#re
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { avatar } from '#remixcn/ui/avatar.tsx'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuLinkItem,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuSeparator,
-  dropdownMenuTrigger,
-  dropdownMenuValueChangeType,
-} from '#remixcn/ui/dropdown-menu.tsx'
+import { menu, onMenuValueChange } from '#remixcn/ui/dropdown-menu.tsx'
 import { Popover, PopoverContent, popoverTrigger } from '#remixcn/ui/popover.tsx'
 import { separator } from '#remixcn/ui/separator.tsx'
 import {
@@ -522,8 +510,8 @@ function DemoTeamSwitcher(handle: Handle<{ teams: DemoTeam[] }>) {
     return (
       <SidebarMenu>
         <SidebarMenuItem>
-          <DropdownMenu>
-            <SidebarMenuButton size="lg" mix={[teamStyles.trigger, dropdownMenuTrigger()]}>
+          <menu.Context>
+            <SidebarMenuButton size="lg" mix={[teamStyles.trigger, menu.trigger()]}>
               <span mix={teamStyles.logo}>
                 <team.logo />
               </span>
@@ -533,38 +521,42 @@ function DemoTeamSwitcher(handle: Handle<{ teams: DemoTeam[] }>) {
               </span>
               <DemoUpDownIcon />
             </SidebarMenuButton>
-            <DropdownMenuContent
-              align="start"
-              side={sidebar.isMobile ? 'bottom' : 'inline-end'}
-              sideOffset={4}
-              mix={fittedMenu}
+            <div
+              mix={[
+                menu.content({ align: 'start', side: sidebar.isMobile ? 'bottom' : 'inline-end', sideOffset: 4 }),
+                fittedMenu,
+              ]}
             >
-              <DropdownMenuRadioGroup
-                value={team.name}
-                mix={on(dropdownMenuValueChangeType, (event) => {
-                  active = event.value
-                  void handle.update()
-                })}
-              >
-                <DropdownMenuLabel mix={teamStyles.heading}>Teams</DropdownMenuLabel>
-                {teams.map((option) => (
-                  <DropdownMenuRadioItem key={option.name} value={option.name} mix={teamStyles.option}>
-                    <span mix={teamStyles.mark}>
-                      <option.logo />
-                    </span>
-                    {option.name}
-                  </DropdownMenuRadioItem>
-                ))}
-              </DropdownMenuRadioGroup>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem mix={teamStyles.add}>
+              <menu.RadioContext value={team.name}>
+                <div
+                  mix={[
+                    menu.radioGroup(),
+                    onMenuValueChange((event) => {
+                      active = event.value
+                      void handle.update()
+                    }),
+                  ]}
+                >
+                  <div mix={[menu.label(), teamStyles.heading]}>Teams</div>
+                  {teams.map((option) => (
+                    <button key={option.name} mix={[menu.radioItem({ value: option.name }), teamStyles.option]}>
+                      <span mix={teamStyles.mark}>
+                        <option.logo />
+                      </span>
+                      {option.name}
+                    </button>
+                  ))}
+                </div>
+              </menu.RadioContext>
+              <hr mix={menu.separator()} />
+              <button mix={[menu.item(), teamStyles.add]}>
                 <span mix={teamStyles.addMark}>
                   <DemoPlusIcon />
                 </span>
                 <span mix={teamStyles.addText}>Add team</span>
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+              </button>
+            </div>
+          </menu.Context>
         </SidebarMenuItem>
       </SidebarMenu>
     )
@@ -672,32 +664,36 @@ function DemoNavProjects(handle: Handle<{ projects: DemoProject[] }>) {
                 <project.icon />
                 <span>{project.name}</span>
               </SidebarMenuButton>
-              <DropdownMenu>
-                <SidebarMenuAction showOnHover mix={[projectStyles.action, dropdownMenuTrigger()]}>
+              <menu.Context>
+                <SidebarMenuAction showOnHover mix={[projectStyles.action, menu.trigger()]}>
                   <EllipsisIcon />
                   <span mix={hidden}>More for {project.name}</span>
                 </SidebarMenuAction>
-                <DropdownMenuContent
-                  side={sidebar.isMobile ? 'bottom' : 'inline-end'}
-                  align={sidebar.isMobile ? 'end' : 'start'}
+                <div
                   aria-label={project.name}
-                  mix={projectStyles.menu}
+                  mix={[
+                    menu.content({
+                      side: sidebar.isMobile ? 'bottom' : 'inline-end',
+                      align: sidebar.isMobile ? 'end' : 'start',
+                    }),
+                    projectStyles.menu,
+                  ]}
                 >
-                  <DropdownMenuLinkItem href={project.url}>
+                  <a href={project.url} mix={menu.item()}>
                     <DemoFolderIcon />
                     <span>View Project</span>
-                  </DropdownMenuLinkItem>
-                  <DropdownMenuItem mix={projectStyles.item}>
+                  </a>
+                  <button mix={[menu.item(), projectStyles.item]}>
                     <DemoForwardIcon />
                     <span>Share Project</span>
-                  </DropdownMenuItem>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem variant="destructive">
+                  </button>
+                  <hr mix={menu.separator()} />
+                  <button mix={menu.item({ variant: 'destructive' })}>
                     <DemoTrashIcon />
                     <span>Delete Project</span>
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
+                  </button>
+                </div>
+              </menu.Context>
             </SidebarMenuItem>
           ))}
           <SidebarMenuItem>
@@ -756,8 +752,8 @@ function DemoNavUser(handle: Handle<{ user: DemoUser }>) {
     return (
       <SidebarMenu>
         <SidebarMenuItem>
-          <DropdownMenu>
-            <SidebarMenuButton size="lg" mix={[userStyles.trigger, dropdownMenuTrigger()]}>
+          <menu.Context>
+            <SidebarMenuButton size="lg" mix={[userStyles.trigger, menu.trigger()]}>
               <span mix={[avatar(), userStyles.avatar]}>
                 <span mix={avatar.fallback()}>{user.initials}</span>
               </span>
@@ -767,14 +763,14 @@ function DemoNavUser(handle: Handle<{ user: DemoUser }>) {
               </span>
               <DemoUpDownIcon />
             </SidebarMenuButton>
-            <DropdownMenuContent
-              side={sidebar.isMobile ? 'bottom' : 'inline-end'}
-              align="end"
-              sideOffset={4}
-              mix={fittedMenu}
+            <div
+              mix={[
+                menu.content({ side: sidebar.isMobile ? 'bottom' : 'inline-end', align: 'end', sideOffset: 4 }),
+                fittedMenu,
+              ]}
             >
-              <DropdownMenuGroup>
-                <DropdownMenuLabel mix={userStyles.label}>
+              <div mix={menu.group()}>
+                <div mix={[menu.label(), userStyles.label]}>
                   <span mix={[avatar(), userStyles.avatar]}>
                     <span mix={avatar.fallback()}>{user.initials}</span>
                   </span>
@@ -782,37 +778,37 @@ function DemoNavUser(handle: Handle<{ user: DemoUser }>) {
                     <span>{user.name}</span>
                     <span>{user.email}</span>
                   </span>
-                </DropdownMenuLabel>
-              </DropdownMenuGroup>
-              <DropdownMenuSeparator />
-              <DropdownMenuGroup>
-                <DropdownMenuItem>
+                </div>
+              </div>
+              <hr mix={menu.separator()} />
+              <div mix={menu.group()}>
+                <button mix={menu.item()}>
                   <DemoSparkleIcon />
                   Upgrade to Pro
-                </DropdownMenuItem>
-              </DropdownMenuGroup>
-              <DropdownMenuSeparator />
-              <DropdownMenuGroup>
-                <DropdownMenuItem>
+                </button>
+              </div>
+              <hr mix={menu.separator()} />
+              <div mix={menu.group()}>
+                <button mix={menu.item()}>
                   <DemoBadgeIcon />
                   Account
-                </DropdownMenuItem>
-                <DropdownMenuItem>
+                </button>
+                <button mix={menu.item()}>
                   <DemoCardIcon />
                   Billing
-                </DropdownMenuItem>
-                <DropdownMenuItem>
+                </button>
+                <button mix={menu.item()}>
                   <DemoBellIcon />
                   Notifications
-                </DropdownMenuItem>
-              </DropdownMenuGroup>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem mix={userStyles.logOut}>
+                </button>
+              </div>
+              <hr mix={menu.separator()} />
+              <button mix={[menu.item(), userStyles.logOut]}>
                 <DemoLogOutIcon />
                 Log out
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+              </button>
+            </div>
+          </menu.Context>
         </SidebarMenuItem>
       </SidebarMenu>
     )

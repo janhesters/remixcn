@@ -75,11 +75,8 @@ export function clamp(value: number, max: number) {
 
 export const meterSizes = ['sm', 'default'] as const
 
-export {
-  DropdownMenuItem as MeterMenuItem,
-  dropdownMenuOpenChangeType,
-} from '#remixcn/ui/dropdown-menu.tsx'
-export type { DropdownMenuItemProps as MeterMenuItemProps } from '#remixcn/ui/dropdown-menu.tsx'
+export { menu as meterMenu, onMenuOpenChange } from '#remixcn/ui/dropdown-menu.tsx'
+export type { MenuItemOptions as MeterMenuItemOptions } from '#remixcn/ui/dropdown-menu.tsx'
 `
 
 /** Shared helpers a mixin entry takes from `registry/lib`, by the alias it imports them with. */
@@ -163,6 +160,23 @@ function sheetHandle(
   return [handleRule, sheetTrigger()]
 }
 
+interface SheetTitleOptions {
+  /** Hides the title from sight, for screen readers only. */
+  hidden?: boolean
+}
+
+const titleBehavior = createMixin<HTMLElement, [options?: SheetTitleOptions]>((handle) => () => handle.element)
+
+/** Names the sheet, its rule first. */
+function sheetTitle(options?: SheetTitleOptions): MixInput<HTMLHeadingElement> {
+  return [titleRule, titleBehavior(options)]
+}
+
+/** A line between the sheet's parts. */
+function sheetDivider(): MixInput<HTMLElement> {
+  return [dividerRule, attrs({ role: 'separator' })]
+}
+
 /** The sheet's roles, and the Context they share. */
 export const sheet = {
   Context: SheetContext,
@@ -173,6 +187,8 @@ export const sheet = {
   ),
   /** Closes the sheet, sending its value. */
   close: sheetClose,
+  title: sheetTitle,
+  divider: sheetDivider,
   dismiss: dismissLayer,
   handle: sheetHandle,
   /** The edges a sheet slides in from. */
@@ -288,12 +304,8 @@ describe('readApi', () => {
 
   it('reads the values a module passes on from another, but not its types', () => {
     assert.deepEqual(api.reexports, [
-      { name: 'MeterMenuItem', original: 'DropdownMenuItem', from: '#remixcn/ui/dropdown-menu.tsx' },
-      {
-        name: 'dropdownMenuOpenChangeType',
-        original: 'dropdownMenuOpenChangeType',
-        from: '#remixcn/ui/dropdown-menu.tsx',
-      },
+      { name: 'meterMenu', original: 'menu', from: '#remixcn/ui/dropdown-menu.tsx' },
+      { name: 'onMenuOpenChange', original: 'onMenuOpenChange', from: '#remixcn/ui/dropdown-menu.tsx' },
     ])
   })
 
@@ -358,6 +370,8 @@ describe('readApi on a mixin entry', () => {
         ['trigger', 'Opens the sheet.', 'mixin'],
         ['surface', 'The sheet itself, on a native dialog.', 'mixin'],
         ['close', 'Closes the sheet, sending its value.', 'mixin'],
+        ['title', 'Names the sheet, its rule first.', 'mixin'],
+        ['divider', "A line between the sheet's parts.", 'mixin'],
         ['dismiss', 'Closes a layer on a press outside it.', 'mixin'],
         ['handle', "The sheet's handle, with its look as a rule of its own.", 'mixin'],
         ['sides', 'The edges a sheet slides in from.', 'value'],
@@ -382,6 +396,12 @@ describe('readApi on a mixin entry', () => {
     )
     assert.deepEqual(role('close').mixin!.args, [{ name: 'value', type: 'string', optional: true, description: '' }])
     assert.equal(role('close').mixin!.options, undefined)
+    assert.equal(role('title').mixin!.host, 'HTMLHeadingElement')
+    assert.deepEqual(
+      role('title').mixin!.options?.members.map((member) => [member.name, member.description]),
+      [['hidden', 'Hides the title from sight, for screen readers only.']],
+    )
+    assert.deepEqual([role('divider').mixin!.host, role('divider').mixin!.args], ['HTMLElement', []])
     assert.equal(role('dismiss').mixin!.from, '#remixcn/lib/sheet-layer.ts')
     assert.equal(role('handle').mixin!.host, 'HTMLElement')
     assert.deepEqual(role('handle').mixin!.args, [
@@ -572,6 +592,8 @@ describe('the API reference of a mixin entry', () => {
         'sheet.trigger()',
         'sheet.surface(options?)',
         'sheet.close(value?)',
+        'sheet.title(options?)',
+        'sheet.divider()',
         'sheet.dismiss(options)',
         'sheet.handle(options?)',
         'sheet.sides',

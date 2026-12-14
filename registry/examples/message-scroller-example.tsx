@@ -18,15 +18,7 @@ import { bubble } from '#remixcn/ui/bubble.tsx'
 import type { BubbleVariant } from '#remixcn/ui/bubble.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from '#remixcn/ui/dropdown-menu.tsx'
+import { menu } from '#remixcn/ui/dropdown-menu.tsx'
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '#remixcn/ui/empty.tsx'
 import { hoverCard } from '#remixcn/ui/hover-card.tsx'
 import { inputGroup } from '#remixcn/ui/input-group.tsx'
@@ -566,30 +558,30 @@ function Composer(handle: Handle<{ chat: Chat; empty: string; children?: RemixNo
             <span data-status={chat.status}>{next ? next.text : <span mix={styles.muted}>{empty}</span>}</span>
           </div>
           <div mix={[inputGroup.addon({ align: 'block-end' }), styles.addon]}>
-            <DropdownMenu>
-              <DropdownMenuTrigger aria-label="Add files" mix={button({ variant: 'outline', size: 'icon-sm' })}>
+            <menu.Context>
+              <button aria-label="Add files" mix={[button({ variant: 'outline', size: 'icon-sm' }), menu.trigger()]}>
                 <PlusIcon />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="start" side="top" mix={styles.menu}>
-                <DropdownMenuItem>
+              </button>
+              <div mix={[menu.content({ align: 'start', side: 'top' }), styles.menu]}>
+                <button mix={menu.item()}>
                   <PaperclipIcon />
                   Add Photos & Files
-                </DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem>
+                </button>
+                <hr mix={menu.separator()} />
+                <button mix={menu.item()}>
                   <ImageIcon />
                   Create Image
-                </DropdownMenuItem>
-                <DropdownMenuItem>
+                </button>
+                <button mix={menu.item()}>
                   <TelescopeIcon />
                   Deep Research
-                </DropdownMenuItem>
-                <DropdownMenuItem>
+                </button>
+                <button mix={menu.item()}>
                   <GlobeIcon />
                   Web Search
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
+                </button>
+              </div>
+            </menu.Context>
             {children}
             <button
               type="submit"
@@ -1288,24 +1280,27 @@ function CommandMenu(handle: Handle) {
   return () => {
     let scroller = getMessageScroller(handle)
     return (
-      <DropdownMenu>
-        <DropdownMenuTrigger mix={button({ variant: 'secondary' })}>Jump to...</DropdownMenuTrigger>
-        <DropdownMenuContent align="end" side="bottom" mix={styles.wideMenu}>
-          <DropdownMenuGroup>
-            <DropdownMenuLabel>Conversations</DropdownMenuLabel>
+      <menu.Context>
+        <button mix={[button({ variant: 'secondary' }), menu.trigger()]}>Jump to...</button>
+        <div mix={[menu.content({ align: 'end', side: 'bottom' }), styles.wideMenu]}>
+          <div mix={menu.group()}>
+            <div mix={menu.label()}>Conversations</div>
             {onboardingThread
               .filter((message) => message.role === 'user')
               .map((message) => (
-                <DropdownMenuItem
+                <button
                   key={message.id}
-                  mix={on('click', () => void scroller.scrollToMessage(message.id, { behavior: 'smooth' }))}
+                  mix={[
+                    menu.item(),
+                    on('click', () => void scroller.scrollToMessage(message.id, { behavior: 'smooth' })),
+                  ]}
                 >
                   <span mix={styles.clamp}>{trimmed(message.text)}</span>
-                </DropdownMenuItem>
+                </button>
               ))}
-          </DropdownMenuGroup>
-        </DropdownMenuContent>
-      </DropdownMenu>
+          </div>
+        </div>
+      </menu.Context>
     )
   }
 }

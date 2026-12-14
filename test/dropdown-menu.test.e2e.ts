@@ -31,12 +31,12 @@ async function open(
 }
 
 // A hydrated menu starts handling keys a task after its first render, when its
-// trigger gains aria-expanded. The server-only picker never runs.
+// trigger gains aria-expanded. The server-only menus never run.
 async function waitRunning(page: Awaited<ReturnType<TestContext['serve']>>) {
   await page.locator('html[data-ready]').waitFor({ state: 'attached', timeout: 30_000 })
   await page.waitForFunction(() =>
-    [...document.querySelectorAll('[data-slot="dropdown-menu-trigger"]')]
-      .filter((trigger) => !trigger.closest('[data-example="server-only"]'))
+    [...document.querySelectorAll('[aria-haspopup="menu"]:not([role])')]
+      .filter((trigger) => !trigger.closest('[data-example^="server-"]'))
       .every((trigger) => trigger.hasAttribute('aria-expanded')),
   )
 }
@@ -48,16 +48,16 @@ function example(page: Page, name: string) {
 }
 
 function trigger(page: Page, name: string, index = 0) {
-  return example(page, name).locator('[data-slot="dropdown-menu-trigger"]').nth(index)
+  return example(page, name).locator('[aria-haspopup="menu"]:not([role])').nth(index)
 }
 
 /**
- * A selector for the menus of an example's triggers. Once a menu runs, it renders through a portal at the end of the
- * body (#826), so its trigger's aria-controls names it, also before it runs.
+ * A selector for the menus of an example's triggers. Each trigger's aria-controls names its menu, also before it
+ * runs.
  */
 async function content(page: Page, name: string) {
   let ids = await example(page, name)
-    .locator('[data-slot="dropdown-menu-trigger"]')
+    .locator('[aria-haspopup="menu"]:not([role])')
     .evaluateAll((triggers) => triggers.map((trigger) => trigger.getAttribute('aria-controls')))
   assert.ok(ids.length > 0 && ids.every(Boolean), `no menu in ${name}`)
   return `:is(${ids.map((id) => `[id="${id}"]`).join(', ')})`
@@ -154,7 +154,7 @@ describe('Dropdown Menu examples', () => {
       let { page } = await open(t, { colorScheme })
       let menu = await content(page, `open-${colorScheme}`)
       assert.equal(await isOpen(page, menu), true)
-      let anchor = await box(page, `[data-example="open-${colorScheme}"] [data-slot="dropdown-menu-trigger"]`)
+      let anchor = await box(page, `[data-example="open-${colorScheme}"] [aria-haspopup="menu"]:not([role])`)
       let popup = await box(page, menu)
       assert.equal(popup.top, anchor.bottom + 4)
       assert.equal(popup.left, anchor.left)
@@ -164,9 +164,13 @@ describe('Dropdown Menu examples', () => {
       let group = page.locator(menu).getByRole('group', { name: 'Theme' })
       assert.equal(await group.getByRole('menuitemradio', { name: 'Dark', checked: true }).count(), 1)
       assert.equal(await group.getByRole('menuitemradio', { checked: false }).count(), 2)
-      assert.equal(
-        await page.locator(menu).locator('[data-checked] [data-slot="dropdown-menu-radio-item-indicator"] svg').count(),
-        1,
+      assert.deepEqual(
+        await page
+          .locator(menu)
+          .getByRole('menuitemradio')
+          .evaluateAll((items) => items.map((item) => getComputedStyle(item, '::after').content !== 'none')),
+        [false, true, false],
+        'the check on the chosen one',
       )
 
       assert.deepEqual(await findAccessibilityViolations(page), [], colorScheme)
@@ -415,6 +419,54 @@ describe('Dropdown Menu examples', () => {
     }
   })
 
+  it('follow a link item without JavaScript and with it, with each group named by its label', async (t) => {
+    let { page, server } = await open(t)
+    let context = await page.context().browser()!.newContext({ javaScriptEnabled: false, baseURL: server.baseUrl })
+    t.after(() => context.close())
+    let static_ = await context.newPage()
+    await static_.goto('/')
+
+    // The server's HTML names the group by its label, before any script and on a page without one.
+    let staticAccount = await content(static_, 'account')
+    await trigger(static_, 'account').click()
+    await waitOpen(static_, staticAccount)
+    let staticMenu = static_.locator(staticAccount)
+    assert.equal(await staticMenu.getByRole('group', { name: 'My account' }).count(), 1)
+    await staticMenu.getByRole('menuitem', { name: 'Billing' }).click()
+    await static_.waitForURL('**/echo?from=account')
+
+    // A menu the page renders outside any client entry works the same way.
+    await static_.goto('/')
+    await example(static_, 'server-links').getByRole('button', { name: 'Help' }).click()
+    await waitOpen(static_, await content(static_, 'server-links'))
+    let help = static_.locator(await content(static_, 'server-links'))
+    assert.equal(await help.getByRole('group', { name: 'Help' }).count(), 1)
+    await help.getByRole('menuitem', { name: 'Guides' }).click()
+    await static_.waitForURL('**/echo?from=help')
+
+    // Once the menu runs, the same label still names the group, and the link still navigates.
+    let account = await content(page, 'account')
+    await trigger(page, 'account').click()
+    await waitOpen(page, account)
+    let menu = page.locator(account)
+    assert.equal(await menu.getByRole('group', { name: 'My account' }).count(), 1)
+    assert.equal(await menu.getByRole('separator').count(), 1)
+    assert.deepEqual(await findAccessibilityViolations(page), [])
+    await menu.getByRole('menuitem', { name: 'Billing' }).press('Enter')
+    await page.waitForURL('**/echo?from=account')
+  })
+
+  it('run an action from the account menu once and close it with focus on its trigger', async (t) => {
+    let { page } = await open(t)
+    let account = await content(page, 'account')
+    await trigger(page, 'account').click()
+    await waitOpen(page, account)
+    await page.locator(account).getByRole('menuitem', { name: 'Profile' }).click()
+    await waitOpen(page, account, false)
+    assert.equal(await example(page, 'account').locator('[data-status]').getAttribute('data-status'), 'Profile')
+    await waitFocused(page, 'Account')
+  })
+
   it('stay beside a trigger at either edge of a phone screen', async (t) => {
     let { page } = await open(t)
     await page.setViewportSize({ width: 390, height: 800 })
@@ -541,15 +593,12 @@ describe('Dropdown Menu examples', () => {
     await waitFocused(page, 'فاتح')
     await frames(page)
 
-    let button = await box(page, '[data-example="rtl"] [data-slot="dropdown-menu-trigger"]')
+    let button = await box(page, '[data-example="rtl"] [aria-haspopup="menu"]:not([role])')
     let menu = await box(page, await content(page, 'rtl'))
     assert.equal(menu.right, button.right)
     let checked = page.locator(`${await content(page, 'rtl')} [data-checked]`)
-    let row = await checked.evaluate((element) => element.getBoundingClientRect().left)
-    let mark = await checked
-      .locator('[data-slot="dropdown-menu-radio-item-indicator"]')
-      .evaluate((element) => element.getBoundingClientRect().left)
-    assert.ok(mark - row < 16, `the check sits at the left end: ${mark - row}px in`)
+    let inset = await checked.evaluate((element) => parseFloat(getComputedStyle(element, '::after').left))
+    assert.ok(inset < 16, `the check sits at the left end: ${inset}px in`)
 
     await page.keyboard.press('Escape')
     await waitFocused(page, 'المظهر')

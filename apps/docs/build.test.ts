@@ -1052,11 +1052,11 @@ describe('the site build', () => {
   })
 
   it('documents a component alias as a part, where the pages that pass it on link it', () => {
-    let dropdown = read('docs/components/dropdown-menu/index.html')
-    assert.match(dropdown, /<h3 id="api-dropdownmenusubcontent"/)
-    assert.match(dropdown, /The same part as <a href="#api-dropdownmenucontent"/)
+    let contextMenu = read('docs/components/context-menu/index.html')
+    assert.match(contextMenu, /<h3 id="api-contextmenusubcontent"/)
+    assert.match(contextMenu, /The same part as <a href="#api-contextmenucontent"/)
     let menubar = read('docs/components/menubar/index.html')
-    assert.ok(menubar.includes(`href="${href('docs/components/dropdown-menu/#api-dropdownmenusubcontent')}"`))
+    assert.ok(menubar.includes(`href="${href('docs/components/context-menu/#api-contextmenusubcontent')}"`))
   })
 
   it(

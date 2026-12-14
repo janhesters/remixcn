@@ -8,30 +8,14 @@
 // Radio Group example. Each is a client entry, so its menu runs in the
 // browser. Until then, and without JavaScript, the trigger opens the menu
 // natively in the middle of the screen, where the items do nothing.
-import { clientEntry, css, on } from 'remix/component'
+import { clientEntry, css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { EllipsisIcon, Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { avatar } from '#remixcn/ui/avatar.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import {
-  DropdownMenu,
-  DropdownMenuCheckboxItem,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuSeparator,
-  DropdownMenuShortcut,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
-  DropdownMenuTrigger,
-  dropdownMenuValueChangeType,
-} from '#remixcn/ui/dropdown-menu.tsx'
+import { menu, onMenuValueChange } from '#remixcn/ui/dropdown-menu.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const styles = {
@@ -341,215 +325,221 @@ const portrait = `data:image/svg+xml,${encodeURIComponent(
 /** The reference's demo: a labeled group with shortcuts, a submenu, a disabled item and Log out. */
 export const DropdownMenuDemo = clientEntry(import.meta.url, function DropdownMenuDemo() {
   return () => (
-    <DropdownMenu>
-      <DropdownMenuTrigger mix={outline}>Open</DropdownMenuTrigger>
-      <DropdownMenuContent align="start" mix={styles.width(10)}>
-        <DropdownMenuGroup>
-          <DropdownMenuLabel>My Account</DropdownMenuLabel>
-          <DropdownMenuItem>
+    <menu.Context>
+      <button mix={[outline, menu.trigger()]}>Open</button>
+      <div mix={[menu.content({ align: 'start' }), styles.width(10)]}>
+        <div mix={menu.group()}>
+          <div mix={menu.label()}>My Account</div>
+          <button mix={menu.item()}>
             Profile
-            <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut>
-          </DropdownMenuItem>
-          <DropdownMenuItem>
+            <span mix={menu.shortcut()}>⇧⌘P</span>
+          </button>
+          <button mix={menu.item()}>
             Billing
-            <DropdownMenuShortcut>⌘B</DropdownMenuShortcut>
-          </DropdownMenuItem>
-          <DropdownMenuItem>
+            <span mix={menu.shortcut()}>⌘B</span>
+          </button>
+          <button mix={menu.item()}>
             Settings
-            <DropdownMenuShortcut>⌘S</DropdownMenuShortcut>
-          </DropdownMenuItem>
-        </DropdownMenuGroup>
-        <DropdownMenuSeparator />
-        <DropdownMenuGroup>
-          <DropdownMenuItem>Team</DropdownMenuItem>
-          <DropdownMenuSub>
-            <DropdownMenuSubTrigger>Invite users</DropdownMenuSubTrigger>
-            <DropdownMenuSubContent>
-              <DropdownMenuItem>Email</DropdownMenuItem>
-              <DropdownMenuItem>Message</DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem>More...</DropdownMenuItem>
-            </DropdownMenuSubContent>
-          </DropdownMenuSub>
-          <DropdownMenuItem>
+            <span mix={menu.shortcut()}>⌘S</span>
+          </button>
+        </div>
+        <hr mix={menu.separator()} />
+        <div mix={menu.group()}>
+          <button mix={menu.item()}>Team</button>
+          <menu.Context>
+            <button mix={menu.subTrigger()}>Invite users</button>
+            <div mix={menu.content()}>
+              <button mix={menu.item()}>Email</button>
+              <button mix={menu.item()}>Message</button>
+              <hr mix={menu.separator()} />
+              <button mix={menu.item()}>More...</button>
+            </div>
+          </menu.Context>
+          <button mix={menu.item()}>
             New Team
-            <DropdownMenuShortcut>⌘+T</DropdownMenuShortcut>
-          </DropdownMenuItem>
-        </DropdownMenuGroup>
-        <DropdownMenuSeparator />
-        <DropdownMenuGroup>
-          <DropdownMenuItem>GitHub</DropdownMenuItem>
-          <DropdownMenuItem>Support</DropdownMenuItem>
-          <DropdownMenuItem disabled>API</DropdownMenuItem>
-        </DropdownMenuGroup>
-        <DropdownMenuSeparator />
-        <DropdownMenuGroup>
-          <DropdownMenuItem>
+            <span mix={menu.shortcut()}>⌘+T</span>
+          </button>
+        </div>
+        <hr mix={menu.separator()} />
+        <div mix={menu.group()}>
+          <button mix={menu.item()}>GitHub</button>
+          <button mix={menu.item()}>Support</button>
+          <button disabled mix={menu.item()}>
+            API
+          </button>
+        </div>
+        <hr mix={menu.separator()} />
+        <div mix={menu.group()}>
+          <button mix={menu.item()}>
             Log out
-            <DropdownMenuShortcut>⇧⌘Q</DropdownMenuShortcut>
-          </DropdownMenuItem>
-        </DropdownMenuGroup>
-      </DropdownMenuContent>
-    </DropdownMenu>
+            <span mix={menu.shortcut()}>⇧⌘Q</span>
+          </button>
+        </div>
+      </div>
+    </menu.Context>
   )
 })
 
 /** A label, items, a separator and a disabled item. */
 export const DropdownMenuBasic = clientEntry(import.meta.url, function DropdownMenuBasic() {
   return () => (
-    <DropdownMenu>
-      <DropdownMenuTrigger mix={outline}>Open</DropdownMenuTrigger>
-      <DropdownMenuContent>
-        <DropdownMenuGroup>
-          <DropdownMenuLabel>My Account</DropdownMenuLabel>
-          <DropdownMenuItem>Profile</DropdownMenuItem>
-          <DropdownMenuItem>Billing</DropdownMenuItem>
-          <DropdownMenuItem>Settings</DropdownMenuItem>
-        </DropdownMenuGroup>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem>GitHub</DropdownMenuItem>
-        <DropdownMenuItem>Support</DropdownMenuItem>
-        <DropdownMenuItem disabled>API</DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <menu.Context>
+      <button mix={[outline, menu.trigger()]}>Open</button>
+      <div mix={menu.content()}>
+        <div mix={menu.group()}>
+          <div mix={menu.label()}>My Account</div>
+          <button mix={menu.item()}>Profile</button>
+          <button mix={menu.item()}>Billing</button>
+          <button mix={menu.item()}>Settings</button>
+        </div>
+        <hr mix={menu.separator()} />
+        <button mix={menu.item()}>GitHub</button>
+        <button mix={menu.item()}>Support</button>
+        <button disabled mix={menu.item()}>
+          API
+        </button>
+      </div>
+    </menu.Context>
   )
 })
 
 /** A submenu inside a submenu. Hover, a click or Arrow Right opens one; Arrow Left closes it. */
 export const DropdownMenuSubmenu = clientEntry(import.meta.url, function DropdownMenuSubmenu() {
   return () => (
-    <DropdownMenu>
-      <DropdownMenuTrigger mix={outline}>Open</DropdownMenuTrigger>
-      <DropdownMenuContent>
-        <DropdownMenuGroup>
-          <DropdownMenuItem>Team</DropdownMenuItem>
-          <DropdownMenuSub>
-            <DropdownMenuSubTrigger>Invite users</DropdownMenuSubTrigger>
-            <DropdownMenuSubContent>
-              <DropdownMenuItem>Email</DropdownMenuItem>
-              <DropdownMenuItem>Message</DropdownMenuItem>
-              <DropdownMenuSub>
-                <DropdownMenuSubTrigger>More options</DropdownMenuSubTrigger>
-                <DropdownMenuSubContent>
-                  <DropdownMenuItem>Calendly</DropdownMenuItem>
-                  <DropdownMenuItem>Slack</DropdownMenuItem>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem>Webhook</DropdownMenuItem>
-                </DropdownMenuSubContent>
-              </DropdownMenuSub>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem>Advanced...</DropdownMenuItem>
-            </DropdownMenuSubContent>
-          </DropdownMenuSub>
-          <DropdownMenuItem>
+    <menu.Context>
+      <button mix={[outline, menu.trigger()]}>Open</button>
+      <div mix={menu.content()}>
+        <div mix={menu.group()}>
+          <button mix={menu.item()}>Team</button>
+          <menu.Context>
+            <button mix={menu.subTrigger()}>Invite users</button>
+            <div mix={menu.content()}>
+              <button mix={menu.item()}>Email</button>
+              <button mix={menu.item()}>Message</button>
+              <menu.Context>
+                <button mix={menu.subTrigger()}>More options</button>
+                <div mix={menu.content()}>
+                  <button mix={menu.item()}>Calendly</button>
+                  <button mix={menu.item()}>Slack</button>
+                  <hr mix={menu.separator()} />
+                  <button mix={menu.item()}>Webhook</button>
+                </div>
+              </menu.Context>
+              <hr mix={menu.separator()} />
+              <button mix={menu.item()}>Advanced...</button>
+            </div>
+          </menu.Context>
+          <button mix={menu.item()}>
             New Team
-            <DropdownMenuShortcut>⌘+T</DropdownMenuShortcut>
-          </DropdownMenuItem>
-        </DropdownMenuGroup>
-      </DropdownMenuContent>
-    </DropdownMenu>
+            <span mix={menu.shortcut()}>⌘+T</span>
+          </button>
+        </div>
+      </div>
+    </menu.Context>
   )
 })
 
 /** Keyboard shortcuts at the end of each item. They only show the keys: the app binds them. */
 export const DropdownMenuShortcuts = clientEntry(import.meta.url, function DropdownMenuShortcuts() {
   return () => (
-    <DropdownMenu>
-      <DropdownMenuTrigger mix={outline}>Open</DropdownMenuTrigger>
-      <DropdownMenuContent>
-        <DropdownMenuGroup>
-          <DropdownMenuLabel>My Account</DropdownMenuLabel>
-          <DropdownMenuItem>
+    <menu.Context>
+      <button mix={[outline, menu.trigger()]}>Open</button>
+      <div mix={menu.content()}>
+        <div mix={menu.group()}>
+          <div mix={menu.label()}>My Account</div>
+          <button mix={menu.item()}>
             Profile
-            <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut>
-          </DropdownMenuItem>
-          <DropdownMenuItem>
+            <span mix={menu.shortcut()}>⇧⌘P</span>
+          </button>
+          <button mix={menu.item()}>
             Billing
-            <DropdownMenuShortcut>⌘B</DropdownMenuShortcut>
-          </DropdownMenuItem>
-          <DropdownMenuItem>
+            <span mix={menu.shortcut()}>⌘B</span>
+          </button>
+          <button mix={menu.item()}>
             Settings
-            <DropdownMenuShortcut>⌘S</DropdownMenuShortcut>
-          </DropdownMenuItem>
-        </DropdownMenuGroup>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem>
+            <span mix={menu.shortcut()}>⌘S</span>
+          </button>
+        </div>
+        <hr mix={menu.separator()} />
+        <button mix={menu.item()}>
           Log out
-          <DropdownMenuShortcut>⇧⌘Q</DropdownMenuShortcut>
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+          <span mix={menu.shortcut()}>⇧⌘Q</span>
+        </button>
+      </div>
+    </menu.Context>
   )
 })
 
 /** An icon at the start of each item. */
 export const DropdownMenuIcons = clientEntry(import.meta.url, function DropdownMenuIcons() {
   return () => (
-    <DropdownMenu>
-      <DropdownMenuTrigger mix={outline}>Open</DropdownMenuTrigger>
-      <DropdownMenuContent>
-        <DropdownMenuItem>
+    <menu.Context>
+      <button mix={[outline, menu.trigger()]}>Open</button>
+      <div mix={menu.content()}>
+        <button mix={menu.item()}>
           <UserIcon />
           Profile
-        </DropdownMenuItem>
-        <DropdownMenuItem>
+        </button>
+        <button mix={menu.item()}>
           <CreditCardIcon />
           Billing
-        </DropdownMenuItem>
-        <DropdownMenuItem>
+        </button>
+        <button mix={menu.item()}>
           <SettingsIcon />
           Settings
-        </DropdownMenuItem>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem variant="destructive">
+        </button>
+        <hr mix={menu.separator()} />
+        <button mix={menu.item({ variant: 'destructive' })}>
           <LogOutIcon />
           Log out
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+        </button>
+      </div>
+    </menu.Context>
   )
 })
 
 /** Options that turn on and off and keep the menu open. A disabled one can't change. */
 export const DropdownMenuCheckboxes = clientEntry(import.meta.url, function DropdownMenuCheckboxes() {
   return () => (
-    <DropdownMenu>
-      <DropdownMenuTrigger mix={outline}>Open</DropdownMenuTrigger>
-      <DropdownMenuContent mix={styles.width(10)}>
-        <DropdownMenuGroup>
-          <DropdownMenuLabel>Appearance</DropdownMenuLabel>
-          <DropdownMenuCheckboxItem defaultChecked>Status Bar</DropdownMenuCheckboxItem>
-          <DropdownMenuCheckboxItem disabled>Activity Bar</DropdownMenuCheckboxItem>
-          <DropdownMenuCheckboxItem>Panel</DropdownMenuCheckboxItem>
-        </DropdownMenuGroup>
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <menu.Context>
+      <button mix={[outline, menu.trigger()]}>Open</button>
+      <div mix={[menu.content(), styles.width(10)]}>
+        <div mix={menu.group()}>
+          <div mix={menu.label()}>Appearance</div>
+          <button mix={menu.checkboxItem({ defaultChecked: true })}>Status Bar</button>
+          <button disabled mix={menu.checkboxItem()}>
+            Activity Bar
+          </button>
+          <button mix={menu.checkboxItem()}>Panel</button>
+        </div>
+      </div>
+    </menu.Context>
   )
 })
 
 /** Checkbox items with an icon before their text. */
 export const DropdownMenuCheckboxesIcons = clientEntry(import.meta.url, function DropdownMenuCheckboxesIcons() {
   return () => (
-    <DropdownMenu>
-      <DropdownMenuTrigger mix={outline}>Notifications</DropdownMenuTrigger>
-      <DropdownMenuContent mix={styles.width(12)}>
-        <DropdownMenuGroup>
-          <DropdownMenuLabel>Notification Preferences</DropdownMenuLabel>
-          <DropdownMenuCheckboxItem defaultChecked>
+    <menu.Context>
+      <button mix={[outline, menu.trigger()]}>Notifications</button>
+      <div mix={[menu.content(), styles.width(12)]}>
+        <div mix={menu.group()}>
+          <div mix={menu.label()}>Notification Preferences</div>
+          <button mix={menu.checkboxItem({ defaultChecked: true })}>
             <MailIcon />
             Email notifications
-          </DropdownMenuCheckboxItem>
-          <DropdownMenuCheckboxItem>
+          </button>
+          <button mix={menu.checkboxItem()}>
             <MessageSquareIcon />
             SMS notifications
-          </DropdownMenuCheckboxItem>
-          <DropdownMenuCheckboxItem defaultChecked>
+          </button>
+          <button mix={menu.checkboxItem({ defaultChecked: true })}>
             <BellIcon />
             Push notifications
-          </DropdownMenuCheckboxItem>
-        </DropdownMenuGroup>
-      </DropdownMenuContent>
-    </DropdownMenu>
+          </button>
+        </div>
+      </div>
+    </menu.Context>
   )
 })
 
@@ -560,31 +550,29 @@ export const DropdownMenuRadioGroupDemo = clientEntry(
     let position = 'bottom'
 
     return () => (
-      <DropdownMenu>
-        <DropdownMenuTrigger mix={outline}>Open</DropdownMenuTrigger>
-        <DropdownMenuContent mix={styles.width(8)}>
-          <DropdownMenuGroup>
-            <DropdownMenuLabel>Panel Position</DropdownMenuLabel>
-            <DropdownMenuRadioGroup
-              value={position}
-              mix={on(dropdownMenuValueChangeType, (event) => {
-                position = event.value
-                void handle.update()
-              })}
-            >
-              <DropdownMenuRadioItem closeOnClick={false} value="top">
-                Top
-              </DropdownMenuRadioItem>
-              <DropdownMenuRadioItem closeOnClick={false} value="bottom">
-                Bottom
-              </DropdownMenuRadioItem>
-              <DropdownMenuRadioItem closeOnClick={false} value="right">
-                Right
-              </DropdownMenuRadioItem>
-            </DropdownMenuRadioGroup>
-          </DropdownMenuGroup>
-        </DropdownMenuContent>
-      </DropdownMenu>
+      <menu.Context>
+        <button mix={[outline, menu.trigger()]}>Open</button>
+        <div mix={[menu.content(), styles.width(8)]}>
+          <div mix={menu.group()}>
+            <div mix={menu.label()}>Panel Position</div>
+            <menu.RadioContext value={position}>
+              <div
+                mix={[
+                  menu.radioGroup(),
+                  onMenuValueChange((event) => {
+                    position = event.value
+                    void handle.update()
+                  }),
+                ]}
+              >
+                <button mix={menu.radioItem({ closeOnClick: false, value: 'top' })}>Top</button>
+                <button mix={menu.radioItem({ closeOnClick: false, value: 'bottom' })}>Bottom</button>
+                <button mix={menu.radioItem({ closeOnClick: false, value: 'right' })}>Right</button>
+              </div>
+            </menu.RadioContext>
+          </div>
+        </div>
+      </menu.Context>
     )
   },
 )
@@ -592,285 +580,289 @@ export const DropdownMenuRadioGroupDemo = clientEntry(
 /** Radio items with an icon before their text. */
 export const DropdownMenuRadioIcons = clientEntry(import.meta.url, function DropdownMenuRadioIcons() {
   return () => (
-    <DropdownMenu>
-      <DropdownMenuTrigger mix={outline}>Payment Method</DropdownMenuTrigger>
-      <DropdownMenuContent mix={styles.minWidth}>
-        <DropdownMenuGroup>
-          <DropdownMenuLabel>Select Payment Method</DropdownMenuLabel>
-          <DropdownMenuRadioGroup defaultValue="card">
-            <DropdownMenuRadioItem closeOnClick={false} value="card">
-              <CreditCardIcon />
-              Credit Card
-            </DropdownMenuRadioItem>
-            <DropdownMenuRadioItem closeOnClick={false} value="paypal">
-              <WalletIcon />
-              PayPal
-            </DropdownMenuRadioItem>
-            <DropdownMenuRadioItem closeOnClick={false} value="bank">
-              <BuildingIcon />
-              Bank Transfer
-            </DropdownMenuRadioItem>
-          </DropdownMenuRadioGroup>
-        </DropdownMenuGroup>
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <menu.Context>
+      <button mix={[outline, menu.trigger()]}>Payment Method</button>
+      <div mix={[menu.content(), styles.minWidth]}>
+        <div mix={menu.group()}>
+          <div mix={menu.label()}>Select Payment Method</div>
+          <menu.RadioContext defaultValue="card">
+            <div mix={menu.radioGroup()}>
+              <button mix={menu.radioItem({ closeOnClick: false, value: 'card' })}>
+                <CreditCardIcon />
+                Credit Card
+              </button>
+              <button mix={menu.radioItem({ closeOnClick: false, value: 'paypal' })}>
+                <WalletIcon />
+                PayPal
+              </button>
+              <button mix={menu.radioItem({ closeOnClick: false, value: 'bank' })}>
+                <BuildingIcon />
+                Bank Transfer
+              </button>
+            </div>
+          </menu.RadioContext>
+        </div>
+      </div>
+    </menu.Context>
   )
 })
 
 /** A destructive item, for an action that deletes or can't be undone. */
 export const DropdownMenuDestructive = clientEntry(import.meta.url, function DropdownMenuDestructive() {
   return () => (
-    <DropdownMenu>
-      <DropdownMenuTrigger mix={outline}>Actions</DropdownMenuTrigger>
-      <DropdownMenuContent>
-        <DropdownMenuGroup>
-          <DropdownMenuItem>
+    <menu.Context>
+      <button mix={[outline, menu.trigger()]}>Actions</button>
+      <div mix={menu.content()}>
+        <div mix={menu.group()}>
+          <button mix={menu.item()}>
             <PencilIcon />
             Edit
-          </DropdownMenuItem>
-          <DropdownMenuItem>
+          </button>
+          <button mix={menu.item()}>
             <ShareIcon />
             Share
-          </DropdownMenuItem>
-        </DropdownMenuGroup>
-        <DropdownMenuSeparator />
-        <DropdownMenuGroup>
-          <DropdownMenuItem variant="destructive">
+          </button>
+        </div>
+        <hr mix={menu.separator()} />
+        <div mix={menu.group()}>
+          <button mix={menu.item({ variant: 'destructive' })}>
             <TrashIcon />
             Delete
-          </DropdownMenuItem>
-        </DropdownMenuGroup>
-      </DropdownMenuContent>
-    </DropdownMenu>
+          </button>
+        </div>
+      </div>
+    </menu.Context>
   )
 })
 
 /** An avatar as the trigger of an account menu, aligned with its end. */
 export const DropdownMenuAvatar = clientEntry(import.meta.url, function DropdownMenuAvatar() {
   return () => (
-    <DropdownMenu>
-      <DropdownMenuTrigger
+    <menu.Context>
+      <button
         aria-label="Account"
-        mix={[button({ variant: 'ghost', size: 'icon' }), styles.avatarTrigger]}
+        mix={[button({ variant: 'ghost', size: 'icon' }), styles.avatarTrigger, menu.trigger()]}
       >
         <span mix={avatar()}>
           <img src={portrait} alt="" mix={avatar.image()} />
           <span mix={avatar.fallback()}>LR</span>
         </span>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
-        <DropdownMenuGroup>
-          <DropdownMenuItem>
+      </button>
+      <div mix={menu.content({ align: 'end' })}>
+        <div mix={menu.group()}>
+          <button mix={menu.item()}>
             <BadgeCheckIcon />
             Account
-          </DropdownMenuItem>
-          <DropdownMenuItem>
+          </button>
+          <button mix={menu.item()}>
             <CreditCardIcon />
             Billing
-          </DropdownMenuItem>
-          <DropdownMenuItem>
+          </button>
+          <button mix={menu.item()}>
             <BellIcon />
             Notifications
-          </DropdownMenuItem>
-        </DropdownMenuGroup>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem>
+          </button>
+        </div>
+        <hr mix={menu.separator()} />
+        <button mix={menu.item()}>
           <LogOutIcon />
           Sign Out
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+        </button>
+      </div>
+    </menu.Context>
   )
 })
 
 /** Every part together: groups, icons, shortcuts, checkbox and radio items, and submenus three deep. */
 export const DropdownMenuComplex = clientEntry(import.meta.url, function DropdownMenuComplex() {
   return () => (
-    <DropdownMenu>
-      <DropdownMenuTrigger mix={outline}>Complex Menu</DropdownMenuTrigger>
-      <DropdownMenuContent mix={styles.width(11)}>
-        <DropdownMenuGroup>
-          <DropdownMenuLabel>File</DropdownMenuLabel>
-          <DropdownMenuItem>
+    <menu.Context>
+      <button mix={[outline, menu.trigger()]}>Complex Menu</button>
+      <div mix={[menu.content(), styles.width(11)]}>
+        <div mix={menu.group()}>
+          <div mix={menu.label()}>File</div>
+          <button mix={menu.item()}>
             <FileIcon />
             New File
-            <DropdownMenuShortcut>⌘N</DropdownMenuShortcut>
-          </DropdownMenuItem>
-          <DropdownMenuItem>
+            <span mix={menu.shortcut()}>⌘N</span>
+          </button>
+          <button mix={menu.item()}>
             <FolderIcon />
             New Folder
-            <DropdownMenuShortcut>⇧⌘N</DropdownMenuShortcut>
-          </DropdownMenuItem>
-          <DropdownMenuSub>
-            <DropdownMenuSubTrigger>
+            <span mix={menu.shortcut()}>⇧⌘N</span>
+          </button>
+          <menu.Context>
+            <button mix={menu.subTrigger()}>
               <FolderOpenIcon />
               Open Recent
-            </DropdownMenuSubTrigger>
-            <DropdownMenuSubContent>
-              <DropdownMenuGroup>
-                <DropdownMenuLabel>Recent Projects</DropdownMenuLabel>
-                <DropdownMenuItem>
+            </button>
+            <div mix={menu.content()}>
+              <div mix={menu.group()}>
+                <div mix={menu.label()}>Recent Projects</div>
+                <button mix={menu.item()}>
                   <FileCodeIcon />
                   Project Alpha
-                </DropdownMenuItem>
-                <DropdownMenuItem>
+                </button>
+                <button mix={menu.item()}>
                   <FileCodeIcon />
                   Project Beta
-                </DropdownMenuItem>
-                <DropdownMenuSub>
-                  <DropdownMenuSubTrigger>
+                </button>
+                <menu.Context>
+                  <button mix={menu.subTrigger()}>
                     <EllipsisIcon />
                     More Projects
-                  </DropdownMenuSubTrigger>
-                  <DropdownMenuSubContent>
-                    <DropdownMenuItem>
+                  </button>
+                  <div mix={menu.content()}>
+                    <button mix={menu.item()}>
                       <FileCodeIcon />
                       Project Gamma
-                    </DropdownMenuItem>
-                    <DropdownMenuItem>
+                    </button>
+                    <button mix={menu.item()}>
                       <FileCodeIcon />
                       Project Delta
-                    </DropdownMenuItem>
-                  </DropdownMenuSubContent>
-                </DropdownMenuSub>
-              </DropdownMenuGroup>
-              <DropdownMenuSeparator />
-              <DropdownMenuGroup>
-                <DropdownMenuItem>
+                    </button>
+                  </div>
+                </menu.Context>
+              </div>
+              <hr mix={menu.separator()} />
+              <div mix={menu.group()}>
+                <button mix={menu.item()}>
                   <FolderSearchIcon />
                   Browse...
-                </DropdownMenuItem>
-              </DropdownMenuGroup>
-            </DropdownMenuSubContent>
-          </DropdownMenuSub>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem>
+                </button>
+              </div>
+            </div>
+          </menu.Context>
+          <hr mix={menu.separator()} />
+          <button mix={menu.item()}>
             <SaveIcon />
             Save
-            <DropdownMenuShortcut>⌘S</DropdownMenuShortcut>
-          </DropdownMenuItem>
-          <DropdownMenuItem>
+            <span mix={menu.shortcut()}>⌘S</span>
+          </button>
+          <button mix={menu.item()}>
             <DownloadIcon />
             Export
-            <DropdownMenuShortcut>⇧⌘E</DropdownMenuShortcut>
-          </DropdownMenuItem>
-        </DropdownMenuGroup>
-        <DropdownMenuSeparator />
-        <DropdownMenuGroup>
-          <DropdownMenuLabel>View</DropdownMenuLabel>
-          <DropdownMenuCheckboxItem defaultChecked>
+            <span mix={menu.shortcut()}>⇧⌘E</span>
+          </button>
+        </div>
+        <hr mix={menu.separator()} />
+        <div mix={menu.group()}>
+          <div mix={menu.label()}>View</div>
+          <button mix={menu.checkboxItem({ defaultChecked: true })}>
             <EyeIcon />
             Show Sidebar
-          </DropdownMenuCheckboxItem>
-          <DropdownMenuCheckboxItem>
+          </button>
+          <button mix={menu.checkboxItem()}>
             <LayoutIcon />
             Show Status Bar
-          </DropdownMenuCheckboxItem>
-          <DropdownMenuSub>
-            <DropdownMenuSubTrigger>
+          </button>
+          <menu.Context>
+            <button mix={menu.subTrigger()}>
               <PaletteIcon />
               Theme
-            </DropdownMenuSubTrigger>
-            <DropdownMenuSubContent>
-              <DropdownMenuGroup>
-                <DropdownMenuLabel>Appearance</DropdownMenuLabel>
-                <DropdownMenuRadioGroup defaultValue="light">
-                  <DropdownMenuRadioItem closeOnClick={false} value="light">
-                    <SunIcon />
-                    Light
-                  </DropdownMenuRadioItem>
-                  <DropdownMenuRadioItem closeOnClick={false} value="dark">
-                    <MoonIcon />
-                    Dark
-                  </DropdownMenuRadioItem>
-                  <DropdownMenuRadioItem closeOnClick={false} value="system">
-                    <ScreenIcon />
-                    System
-                  </DropdownMenuRadioItem>
-                </DropdownMenuRadioGroup>
-              </DropdownMenuGroup>
-            </DropdownMenuSubContent>
-          </DropdownMenuSub>
-        </DropdownMenuGroup>
-        <DropdownMenuSeparator />
-        <DropdownMenuGroup>
-          <DropdownMenuLabel>Account</DropdownMenuLabel>
-          <DropdownMenuItem>
+            </button>
+            <div mix={menu.content()}>
+              <div mix={menu.group()}>
+                <div mix={menu.label()}>Appearance</div>
+                <menu.RadioContext defaultValue="light">
+                  <div mix={menu.radioGroup()}>
+                    <button mix={menu.radioItem({ closeOnClick: false, value: 'light' })}>
+                      <SunIcon />
+                      Light
+                    </button>
+                    <button mix={menu.radioItem({ closeOnClick: false, value: 'dark' })}>
+                      <MoonIcon />
+                      Dark
+                    </button>
+                    <button mix={menu.radioItem({ closeOnClick: false, value: 'system' })}>
+                      <ScreenIcon />
+                      System
+                    </button>
+                  </div>
+                </menu.RadioContext>
+              </div>
+            </div>
+          </menu.Context>
+        </div>
+        <hr mix={menu.separator()} />
+        <div mix={menu.group()}>
+          <div mix={menu.label()}>Account</div>
+          <button mix={menu.item()}>
             <UserIcon />
             Profile
-            <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut>
-          </DropdownMenuItem>
-          <DropdownMenuItem>
+            <span mix={menu.shortcut()}>⇧⌘P</span>
+          </button>
+          <button mix={menu.item()}>
             <CreditCardIcon />
             Billing
-          </DropdownMenuItem>
-          <DropdownMenuSub>
-            <DropdownMenuSubTrigger>
+          </button>
+          <menu.Context>
+            <button mix={menu.subTrigger()}>
               <SettingsIcon />
               Settings
-            </DropdownMenuSubTrigger>
-            <DropdownMenuSubContent>
-              <DropdownMenuGroup>
-                <DropdownMenuLabel>Preferences</DropdownMenuLabel>
-                <DropdownMenuItem>
+            </button>
+            <div mix={menu.content()}>
+              <div mix={menu.group()}>
+                <div mix={menu.label()}>Preferences</div>
+                <button mix={menu.item()}>
                   <KeyboardIcon />
                   Keyboard Shortcuts
-                </DropdownMenuItem>
-                <DropdownMenuItem>
+                </button>
+                <button mix={menu.item()}>
                   <LanguagesIcon />
                   Language
-                </DropdownMenuItem>
-                <DropdownMenuSub>
-                  <DropdownMenuSubTrigger>
+                </button>
+                <menu.Context>
+                  <button mix={menu.subTrigger()}>
                     <BellIcon />
                     Notifications
-                  </DropdownMenuSubTrigger>
-                  <DropdownMenuSubContent>
-                    <DropdownMenuGroup>
-                      <DropdownMenuLabel>Notification Types</DropdownMenuLabel>
-                      <DropdownMenuCheckboxItem defaultChecked>
+                  </button>
+                  <div mix={menu.content()}>
+                    <div mix={menu.group()}>
+                      <div mix={menu.label()}>Notification Types</div>
+                      <button mix={menu.checkboxItem({ defaultChecked: true })}>
                         <BellIcon />
                         Push Notifications
-                      </DropdownMenuCheckboxItem>
-                      <DropdownMenuCheckboxItem defaultChecked>
+                      </button>
+                      <button mix={menu.checkboxItem({ defaultChecked: true })}>
                         <MailIcon />
                         Email Notifications
-                      </DropdownMenuCheckboxItem>
-                    </DropdownMenuGroup>
-                  </DropdownMenuSubContent>
-                </DropdownMenuSub>
-              </DropdownMenuGroup>
-              <DropdownMenuSeparator />
-              <DropdownMenuGroup>
-                <DropdownMenuItem>
+                      </button>
+                    </div>
+                  </div>
+                </menu.Context>
+              </div>
+              <hr mix={menu.separator()} />
+              <div mix={menu.group()}>
+                <button mix={menu.item()}>
                   <ShieldIcon />
                   Privacy & Security
-                </DropdownMenuItem>
-              </DropdownMenuGroup>
-            </DropdownMenuSubContent>
-          </DropdownMenuSub>
-        </DropdownMenuGroup>
-        <DropdownMenuSeparator />
-        <DropdownMenuGroup>
-          <DropdownMenuItem>
+                </button>
+              </div>
+            </div>
+          </menu.Context>
+        </div>
+        <hr mix={menu.separator()} />
+        <div mix={menu.group()}>
+          <button mix={menu.item()}>
             <HelpCircleIcon />
             Help & Support
-          </DropdownMenuItem>
-          <DropdownMenuItem>
+          </button>
+          <button mix={menu.item()}>
             <FileTextIcon />
             Documentation
-          </DropdownMenuItem>
-        </DropdownMenuGroup>
-        <DropdownMenuSeparator />
-        <DropdownMenuGroup>
-          <DropdownMenuItem variant="destructive">
+          </button>
+        </div>
+        <hr mix={menu.separator()} />
+        <div mix={menu.group()}>
+          <button mix={menu.item({ variant: 'destructive' })}>
             <LogOutIcon />
             Sign Out
-            <DropdownMenuShortcut>⇧⌘Q</DropdownMenuShortcut>
-          </DropdownMenuItem>
-        </DropdownMenuGroup>
-      </DropdownMenuContent>
-    </DropdownMenu>
+            <span mix={menu.shortcut()}>⇧⌘Q</span>
+          </button>
+        </div>
+      </div>
+    </menu.Context>
   )
 })
 
@@ -878,88 +870,82 @@ export const DropdownMenuComplex = clientEntry(import.meta.url, function Dropdow
 export const DropdownMenuRtl = clientEntry(import.meta.url, function DropdownMenuRtl() {
   return () => (
     <div dir="rtl" lang="ar">
-      <DropdownMenu>
-        <DropdownMenuTrigger mix={outline}>افتح القائمة</DropdownMenuTrigger>
-        <DropdownMenuContent mix={styles.width(9)}>
-          <DropdownMenuGroup>
-            <DropdownMenuSub>
-              <DropdownMenuSubTrigger>الحساب</DropdownMenuSubTrigger>
-              <DropdownMenuSubContent>
-                <DropdownMenuGroup>
-                  <DropdownMenuItem>
+      <menu.Context>
+        <button mix={[outline, menu.trigger()]}>افتح القائمة</button>
+        <div mix={[menu.content(), styles.width(9)]}>
+          <div mix={menu.group()}>
+            <menu.Context>
+              <button mix={menu.subTrigger()}>الحساب</button>
+              <div mix={menu.content()}>
+                <div mix={menu.group()}>
+                  <button mix={menu.item()}>
                     <UserIcon />
                     الملف الشخصي
-                  </DropdownMenuItem>
-                  <DropdownMenuItem>
+                  </button>
+                  <button mix={menu.item()}>
                     <CreditCardIcon />
                     الفوترة
-                  </DropdownMenuItem>
-                  <DropdownMenuItem>
+                  </button>
+                  <button mix={menu.item()}>
                     <SettingsIcon />
                     الإعدادات
-                  </DropdownMenuItem>
-                </DropdownMenuGroup>
-              </DropdownMenuSubContent>
-            </DropdownMenuSub>
-          </DropdownMenuGroup>
-          <DropdownMenuSeparator />
-          <DropdownMenuGroup>
-            <DropdownMenuLabel>الفريق</DropdownMenuLabel>
-            <DropdownMenuItem>الفريق</DropdownMenuItem>
-            <DropdownMenuSub>
-              <DropdownMenuSubTrigger>دعوة المستخدمين</DropdownMenuSubTrigger>
-              <DropdownMenuSubContent>
-                <DropdownMenuItem>البريد الإلكتروني</DropdownMenuItem>
-                <DropdownMenuItem>رسالة</DropdownMenuItem>
-                <DropdownMenuSub>
-                  <DropdownMenuSubTrigger>المزيد</DropdownMenuSubTrigger>
-                  <DropdownMenuSubContent>
-                    <DropdownMenuItem>تقويم</DropdownMenuItem>
-                    <DropdownMenuItem>دردشة</DropdownMenuItem>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem>خطاف ويب</DropdownMenuItem>
-                  </DropdownMenuSubContent>
-                </DropdownMenuSub>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem>متقدم...</DropdownMenuItem>
-              </DropdownMenuSubContent>
-            </DropdownMenuSub>
-            <DropdownMenuItem>
+                  </button>
+                </div>
+              </div>
+            </menu.Context>
+          </div>
+          <hr mix={menu.separator()} />
+          <div mix={menu.group()}>
+            <div mix={menu.label()}>الفريق</div>
+            <button mix={menu.item()}>الفريق</button>
+            <menu.Context>
+              <button mix={menu.subTrigger()}>دعوة المستخدمين</button>
+              <div mix={menu.content()}>
+                <button mix={menu.item()}>البريد الإلكتروني</button>
+                <button mix={menu.item()}>رسالة</button>
+                <menu.Context>
+                  <button mix={menu.subTrigger()}>المزيد</button>
+                  <div mix={menu.content()}>
+                    <button mix={menu.item()}>تقويم</button>
+                    <button mix={menu.item()}>دردشة</button>
+                    <hr mix={menu.separator()} />
+                    <button mix={menu.item()}>خطاف ويب</button>
+                  </div>
+                </menu.Context>
+                <hr mix={menu.separator()} />
+                <button mix={menu.item()}>متقدم...</button>
+              </div>
+            </menu.Context>
+            <button mix={menu.item()}>
               فريق جديد
-              <DropdownMenuShortcut>⌘+T</DropdownMenuShortcut>
-            </DropdownMenuItem>
-          </DropdownMenuGroup>
-          <DropdownMenuSeparator />
-          <DropdownMenuGroup>
-            <DropdownMenuLabel>عرض</DropdownMenuLabel>
-            <DropdownMenuCheckboxItem defaultChecked>شريط الحالة</DropdownMenuCheckboxItem>
-            <DropdownMenuCheckboxItem>شريط النشاط</DropdownMenuCheckboxItem>
-            <DropdownMenuCheckboxItem>اللوحة</DropdownMenuCheckboxItem>
-          </DropdownMenuGroup>
-          <DropdownMenuSeparator />
-          <DropdownMenuGroup>
-            <DropdownMenuLabel>الموضع</DropdownMenuLabel>
-            <DropdownMenuRadioGroup defaultValue="bottom">
-              <DropdownMenuRadioItem closeOnClick={false} value="top">
-                أعلى
-              </DropdownMenuRadioItem>
-              <DropdownMenuRadioItem closeOnClick={false} value="bottom">
-                أسفل
-              </DropdownMenuRadioItem>
-              <DropdownMenuRadioItem closeOnClick={false} value="right">
-                يمين
-              </DropdownMenuRadioItem>
-              <DropdownMenuRadioItem closeOnClick={false} value="left">
-                يسار
-              </DropdownMenuRadioItem>
-            </DropdownMenuRadioGroup>
-          </DropdownMenuGroup>
-          <DropdownMenuSeparator />
-          <DropdownMenuGroup>
-            <DropdownMenuItem variant="destructive">تسجيل الخروج</DropdownMenuItem>
-          </DropdownMenuGroup>
-        </DropdownMenuContent>
-      </DropdownMenu>
+              <span mix={menu.shortcut()}>⌘+T</span>
+            </button>
+          </div>
+          <hr mix={menu.separator()} />
+          <div mix={menu.group()}>
+            <div mix={menu.label()}>عرض</div>
+            <button mix={menu.checkboxItem({ defaultChecked: true })}>شريط الحالة</button>
+            <button mix={menu.checkboxItem()}>شريط النشاط</button>
+            <button mix={menu.checkboxItem()}>اللوحة</button>
+          </div>
+          <hr mix={menu.separator()} />
+          <div mix={menu.group()}>
+            <div mix={menu.label()}>الموضع</div>
+            <menu.RadioContext defaultValue="bottom">
+              <div mix={menu.radioGroup()}>
+                <button mix={menu.radioItem({ closeOnClick: false, value: 'top' })}>أعلى</button>
+                <button mix={menu.radioItem({ closeOnClick: false, value: 'bottom' })}>أسفل</button>
+                <button mix={menu.radioItem({ closeOnClick: false, value: 'right' })}>يمين</button>
+                <button mix={menu.radioItem({ closeOnClick: false, value: 'left' })}>يسار</button>
+              </div>
+            </menu.RadioContext>
+          </div>
+          <hr mix={menu.separator()} />
+          <div mix={menu.group()}>
+            <button mix={menu.item({ variant: 'destructive' })}>تسجيل الخروج</button>
+          </div>
+        </div>
+      </menu.Context>
     </div>
   )
 })
@@ -979,31 +965,35 @@ export const DropdownMenuThemePicker = clientEntry(import.meta.url, function Dro
 
     return (
       <div mix={styles.stack}>
-        <DropdownMenu>
-          <DropdownMenuTrigger
+        <menu.Context>
+          <button
             aria-label={`Theme: ${current.label}`}
-            mix={button({ variant: 'outline', size: 'icon' })}
+            mix={[button({ variant: 'outline', size: 'icon' }), menu.trigger()]}
           >
             <CurrentIcon />
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <DropdownMenuRadioGroup
-              aria-label="Theme"
-              value={theme}
-              mix={on(dropdownMenuValueChangeType, (event) => {
-                theme = event.value
-                void handle.update()
-              })}
-            >
-              {themes.map(({ value, label, icon: ThemeIcon }) => (
-                <DropdownMenuRadioItem key={value} value={value}>
-                  <ThemeIcon />
-                  {label}
-                </DropdownMenuRadioItem>
-              ))}
-            </DropdownMenuRadioGroup>
-          </DropdownMenuContent>
-        </DropdownMenu>
+          </button>
+          <div mix={menu.content({ align: 'end' })}>
+            <menu.RadioContext value={theme}>
+              <div
+                aria-label="Theme"
+                mix={[
+                  menu.radioGroup(),
+                  onMenuValueChange((event) => {
+                    theme = event.value
+                    void handle.update()
+                  }),
+                ]}
+              >
+                {themes.map(({ value, label, icon: ThemeIcon }) => (
+                  <button key={value} mix={menu.radioItem({ value: value })}>
+                    <ThemeIcon />
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </menu.RadioContext>
+          </div>
+        </menu.Context>
         <p mix={styles.status}>Theme: {current.label}</p>
       </div>
     )

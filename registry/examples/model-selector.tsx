@@ -8,14 +8,7 @@ import type { Handle, MixValue } from 'remix/component'
 import { ChevronDownIcon, Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  dropdownMenuTrigger,
-  dropdownMenuValueChangeType,
-} from '#remixcn/ui/dropdown-menu.tsx'
+import { menu, onMenuValueChange } from '#remixcn/ui/dropdown-menu.tsx'
 import { inputGroup } from '#remixcn/ui/input-group.tsx'
 
 // Two menus for a message to an agent: one picks the model it runs, the
@@ -128,13 +121,13 @@ function SelectorMenu(handle: Handle<SelectorMenuProps>) {
     let menuId = `${handle.id}-${slot}`
 
     return [
-      <DropdownMenu key="menu">
+      <menu.Context key="menu">
         <button
           data-part={`${slot}-trigger`}
           // Until the script runs, a choice would change nothing the form sends, so the button only shows the
           // starting choice, which the hidden input holds. A disabled button doesn't open its menu natively either.
           disabled={disabled || !running}
-          mix={[inputGroup.button({ size: 'sm', variant: 'outline' }), triggerStyles, mix, dropdownMenuTrigger()]}
+          mix={[inputGroup.button({ size: 'sm', variant: 'outline' }), triggerStyles, mix, menu.trigger()]}
         >
           <span>
             {showLabel ? <span mix={labelStyles}>{label}</span> : <span mix={hiddenStyles}>{label}: </span>}
@@ -143,36 +136,40 @@ function SelectorMenu(handle: Handle<SelectorMenuProps>) {
           </span>
           <ChevronDownIcon data-icon="inline-end" />
         </button>
-        <DropdownMenuContent
-          align="start"
+        <div
           data-part={`${slot}-content`}
-          mix={on(dropdownMenuValueChangeType, (event) => {
-            if (event.defaultPrevented) return
-            if (handle.props.value === undefined) {
-              uncontrolled = event.value
-              void handle.update()
-            }
-            onValueChange?.(event.value)
-          })}
+          mix={[
+            menu.content({ align: 'start' }),
+            onMenuValueChange((event) => {
+              if (event.defaultPrevented) return
+              if (handle.props.value === undefined) {
+                uncontrolled = event.value
+                void handle.update()
+              }
+              onValueChange?.(event.value)
+            }),
+          ]}
         >
           {groups.map((group, index) => {
             let labelId = `${menuId}-group-${index}`
             return [
               index > 0 ? <div key={`separator-${index}`} role="separator" mix={separatorStyles} /> : null,
-              <DropdownMenuRadioGroup key={`group-${index}`} value={current?.id ?? ''} aria-labelledby={labelId}>
-                <div id={labelId} mix={groupLabelStyles}>
-                  {group.label}
+              <menu.RadioContext value={current?.id ?? ''}>
+                <div key={`group-${index}`} aria-labelledby={labelId} mix={menu.radioGroup()}>
+                  <div id={labelId} mix={groupLabelStyles}>
+                    {group.label}
+                  </div>
+                  {group.options.map((option) => (
+                    <button key={option.id} data-value={option.id} mix={menu.radioItem({ value: option.id })}>
+                      {option.name}
+                    </button>
+                  ))}
                 </div>
-                {group.options.map((option) => (
-                  <DropdownMenuRadioItem key={option.id} value={option.id} data-value={option.id}>
-                    {option.name}
-                  </DropdownMenuRadioItem>
-                ))}
-              </DropdownMenuRadioGroup>,
+              </menu.RadioContext>,
             ]
           })}
-        </DropdownMenuContent>
-      </DropdownMenu>,
+        </div>
+      </menu.Context>,
       name ? <input key="value" type="hidden" name={name} value={current?.id ?? ''} /> : null,
     ]
   }

@@ -85,6 +85,8 @@ interface Overlay {
    * where Tab doesn't move across.
    */
   tabAcross: Stop | null
+  /** Whether the popup renders where its caller wrote it, inside its example, rather than through a portal. */
+  inPlace?: boolean
 }
 
 /** A popup that opens another of its family from inside it, for the topmost Escape. */
@@ -156,6 +158,7 @@ const dropdownMenu: Overlay = {
   trap: false,
   // The menu closes on Tab, and focus goes on to the next example's context menu area.
   tabAcross: { in: 'page', selector: '[data-example="context-basic"] [data-slot="context-menu-trigger"]' },
+  inPlace: true,
 }
 
 const overlays: Overlay[] = [
@@ -656,8 +659,10 @@ for (let overlay of overlays) {
         let surface = (await popup.elementHandle())!
         assert.equal(
           await popup.evaluate((element, example) => element.closest(example) === null, overlay.example),
-          true,
-          'the popup renders through a portal, outside its example',
+          !overlay.inPlace,
+          overlay.inPlace
+            ? 'the popup stays in its example'
+            : 'the popup renders through a portal, outside its example',
         )
 
         let visited: string[] = []

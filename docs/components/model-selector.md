@@ -46,9 +46,9 @@ The send icon of the example, the default efforts, and the example's providers.
 
 | Upstream | RemixCN | Notes |
 | --- | --- | --- |
-| `DropdownMenuTrigger render={<InputGroupButton size="sm" />}` | The button inside `ModelSelector` and `ModelEffortSelector`, with `dropdownMenuTrigger()` | Outline, as in the demo, and named by its label |
-| `DropdownMenuRadioGroup value onValueChange` with `DropdownMenuGroup` and `DropdownMenuLabel` per provider | One `DropdownMenuRadioGroup` per provider, named by its label with `aria-labelledby`, and a separator between them | Uses only the Dropdown Menu's public parts |
-| `DropdownMenuRadioItem closeOnClick` | `DropdownMenuRadioItem` | A pick closes the menu and returns focus to the button |
+| `DropdownMenuTrigger render={<InputGroupButton size="sm" />}` | The button inside `ModelSelector` and `ModelEffortSelector`, with `menu.trigger()` | Outline, as in the demo, and named by its label |
+| `DropdownMenuRadioGroup value onValueChange` with `DropdownMenuGroup` and `DropdownMenuLabel` per provider | One `menu.RadioContext` and `menu.radioGroup()` per provider, named by its label with `aria-labelledby`, and a separator between them | Uses only the Dropdown Menu's public parts |
+| `DropdownMenuRadioItem closeOnClick` | `menu.radioItem()` | A pick closes the menu and returns focus to the button |
 | The model and effort in React state | `value`, `defaultValue`, `onValueChange`, and a hidden input with `name` | The form sends the IDs |
 | `ml-auto` on the first trigger | The caller's layout, or `mix` | Prompt Input puts them before the send button |
 | AI SDK `model` in the request body | Not ported | Read the hidden inputs from the form |

@@ -13,9 +13,9 @@ import {
   ContextMenuSubContent,
   ContextMenuSubTrigger,
   ContextMenuTrigger,
-  dropdownMenuOpenChangeType,
+  onMenuOpenChange,
 } from './context-menu.tsx'
-import type { ContextMenuProps, DropdownMenuOpenChangeReason } from './context-menu.tsx'
+import type { ContextMenuProps, MenuOpenChangeReason } from './context-menu.tsx'
 
 function mount(t: TestContext, node: RemixNode) {
   let result = render(node)
@@ -311,14 +311,12 @@ describe('ContextMenu in the browser', () => {
   })
 
   it('reports the reasons, and opens submenus beside itself', async (t) => {
-    let changes: Array<[boolean, DropdownMenuOpenChangeReason]> = []
+    let changes: Array<[boolean, MenuOpenChangeReason]> = []
     let { container } = mount(
       t,
       <ContextMenu>
         <ContextMenuTrigger mix={areaStyles}>Area</ContextMenuTrigger>
-        <ContextMenuContent
-          mix={on(dropdownMenuOpenChangeType, (event) => void changes.push([event.open, event.reason]))}
-        >
+        <ContextMenuContent mix={onMenuOpenChange((event) => void changes.push([event.open, event.reason]))}>
           <ContextMenuSub>
             <ContextMenuSubTrigger>Move to</ContextMenuSubTrigger>
             <ContextMenuSubContent>

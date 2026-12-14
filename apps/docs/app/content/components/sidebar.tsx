@@ -23,15 +23,15 @@ const header = `<Sidebar>
   <SidebarHeader>
     <SidebarMenu>
       <SidebarMenuItem>
-        <DropdownMenu>
-          <SidebarMenuButton mix={dropdownMenuTrigger()}>
+        <menu.Context>
+          <SidebarMenuButton mix={menu.trigger()}>
             <span>Select Workspace</span>
             <ChevronDownIcon />
           </SidebarMenuButton>
-          <DropdownMenuContent align="start">
-            <DropdownMenuItem>Acme Inc</DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
+          <div mix={menu.content({ align: 'start' })}>
+            <button mix={menu.item()}>Acme Inc</button>
+          </div>
+        </menu.Context>
       </SidebarMenuItem>
     </SidebarMenu>
   </SidebarHeader>
@@ -94,16 +94,16 @@ const menuActionOnHover = `<SidebarMenuItem>
     <FolderIcon />
     <span>Atlas</span>
   </SidebarMenuButton>
-  <DropdownMenu>
-    <SidebarMenuAction showOnHover mix={dropdownMenuTrigger()}>
+  <menu.Context>
+    <SidebarMenuAction showOnHover mix={menu.trigger()}>
       <EllipsisIcon />
       <span mix={css(visuallyHidden)}>More for Atlas</span>
     </SidebarMenuAction>
-    <DropdownMenuContent side="inline-end" align="start">
-      <DropdownMenuLinkItem href="/projects/atlas">View Project</DropdownMenuLinkItem>
-      <DropdownMenuItem>Delete Project</DropdownMenuItem>
-    </DropdownMenuContent>
-  </DropdownMenu>
+    <div mix={menu.content({ side: 'inline-end', align: 'start' })}>
+      <a href="/projects/atlas" mix={menu.item()}>View Project</a>
+      <button mix={menu.item()}>Delete Project</button>
+    </div>
+  </menu.Context>
 </SidebarMenuItem>`
 
 const menuSub = `<SidebarMenuItem>
@@ -250,7 +250,7 @@ export const partUsage: PartUsage[] = [
         <P>
           <Code>SidebarHeader</Code> holds what stays at the top while <Code>SidebarContent</Code> scrolls, such as a
           workspace switcher or a search form. A menu opens from a row whose <Code>SidebarMenuButton</Code> takes{' '}
-          <Code>dropdownMenuTrigger()</Code>, as the team switcher of the <A href="#example-demo">Demo</A> does.
+          <Code>menu.trigger()</Code>, as the team switcher of the <A href="#example-demo">Demo</A> does.
         </P>
         <Snippet title="SidebarHeader" code={header} label="a header with a workspace menu" />
       </>
@@ -312,8 +312,8 @@ export const partUsage: PartUsage[] = [
           menu is open, on a wide screen whose primary pointer can hover. Only the pointer the browser treats as primary
           counts: a laptop with a trackpad and a touchscreen usually hides the action, and a tablet with a mouse
           attached shows or hides it depending on which pointer its browser treats as primary. A menu opens from it with{' '}
-          <Code>dropdownMenuTrigger()</Code>. The projects of the <A href="#example-demo">Demo</A> open a menu this way,
-          and those of the <A href="#example-icons">Icons</A> example remove a project.
+          <Code>menu.trigger()</Code>. The projects of the <A href="#example-demo">Demo</A> open a menu this way, and
+          those of the <A href="#example-icons">Icons</A> example remove a project.
         </P>
         <Snippet title="SidebarMenuActionOnHover" code={menuActionOnHover} label="an action that shows on hover" />
       </>

@@ -5,27 +5,18 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
+import { mountMixins, serverHtml } from '../../test/mixin-mount.tsx'
+import { tooltip } from './tooltip.tsx'
+
 import {
-  DropdownMenu,
-  DropdownMenuCheckboxItem,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuLinkItem,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuSeparator,
-  DropdownMenuShortcut,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
-  DropdownMenuTrigger,
-  dropdownMenuCheckedChangeType,
-  dropdownMenuOpenChangeType,
-  dropdownMenuValueChangeType,
+  menu,
+  MenuOpenChangeEvent,
+  onMenuCheckedChange,
+  onMenuOpenChange,
+  onMenuSelect,
+  onMenuValueChange,
 } from './dropdown-menu.tsx'
-import type { DropdownMenuOpenChangeEvent, DropdownMenuOpenChangeReason, DropdownMenuProps } from './dropdown-menu.tsx'
+import type { MenuContextProps, MenuOpenChangeReason } from './dropdown-menu.tsx'
 
 function mount(t: TestContext, node: RemixNode) {
   let result = render(node)
@@ -41,6 +32,14 @@ function wait(ms = 30) {
 async function settle(ms = 20) {
   await wait(ms)
   await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+}
+
+/** Waits a frame at a time until `check` holds, for up to `ms`, as the browser reports a change on a later frame of its own. */
+async function frameUntil(check: () => boolean, ms = 2000) {
+  let end = performance.now() + ms
+  while (!check() && performance.now() < end) {
+    await new Promise((resolve) => requestAnimationFrame(resolve))
+  }
 }
 
 /** Counts the animation frames the page requests from now on. */
@@ -114,7 +113,7 @@ function focused() {
 
 const at = (left: number, top: number) => css({ position: 'fixed', left: `${left}px`, top: `${top}px`, margin: 0 })
 
-interface ThemeProps extends DropdownMenuProps {
+interface ThemeProps extends Omit<MenuContextProps, 'children'> {
   /** Every value the group was told about, in order. */
   log?: string[]
   /** Cancels every value change. */
@@ -128,25 +127,29 @@ function Theme(handle: Handle<ThemeProps>) {
   return () => {
     let { log = [], decline = false, left = 100, ...root } = handle.props
     return (
-      <DropdownMenu {...root}>
-        <DropdownMenuTrigger mix={at(left, 100)}>Theme</DropdownMenuTrigger>
-        <DropdownMenuContent>
-          <DropdownMenuRadioGroup
-            aria-label="Theme"
-            value={theme}
-            mix={on(dropdownMenuValueChangeType, (event) => {
-              log.push(event.value)
-              if (decline) return event.preventDefault()
-              theme = event.value
-              void handle.update()
-            })}
-          >
-            <DropdownMenuRadioItem value="light">Light</DropdownMenuRadioItem>
-            <DropdownMenuRadioItem value="dark">Dark</DropdownMenuRadioItem>
-            <DropdownMenuRadioItem value="system">System</DropdownMenuRadioItem>
-          </DropdownMenuRadioGroup>
-        </DropdownMenuContent>
-      </DropdownMenu>
+      <menu.Context {...root}>
+        <button mix={[at(left, 100), menu.trigger()]}>Theme</button>
+        <div mix={menu.content()}>
+          <menu.RadioContext value={theme}>
+            <div
+              aria-label="Theme"
+              mix={[
+                menu.radioGroup(),
+                onMenuValueChange((event) => {
+                  log.push(event.value)
+                  if (decline) return event.preventDefault()
+                  theme = event.value
+                  void handle.update()
+                }),
+              ]}
+            >
+              <button mix={menu.radioItem({ value: 'light' })}>Light</button>
+              <button mix={menu.radioItem({ value: 'dark' })}>Dark</button>
+              <button mix={menu.radioItem({ value: 'system' })}>System</button>
+            </div>
+          </menu.RadioContext>
+        </div>
+      </menu.Context>
     )
   }
 }
@@ -184,19 +187,17 @@ function Actions(handle: Handle<ActionsProps>) {
         if (failing.includes(name)) event.preventDefault()
       })
     return (
-      <DropdownMenu>
-        <DropdownMenuTrigger mix={at(100, 100)}>Actions</DropdownMenuTrigger>
-        <DropdownMenuContent>
-          <DropdownMenuItem mix={action('Edit')}>Edit</DropdownMenuItem>
-          <DropdownMenuItem disabled mix={action('Archive')}>
+      <menu.Context>
+        <button mix={[at(100, 100), menu.trigger()]}>Actions</button>
+        <div mix={menu.content()}>
+          <button mix={[menu.item(), action('Edit')]}>Edit</button>
+          <button disabled mix={[menu.item(), action('Archive')]}>
             Archive
-          </DropdownMenuItem>
+          </button>
           <hr />
-          <DropdownMenuItem variant="destructive" mix={action('Delete')}>
-            Delete
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+          <button mix={[menu.item({ variant: 'destructive' }), action('Delete')]}>Delete</button>
+        </div>
+      </menu.Context>
     )
   }
 }
@@ -214,28 +215,36 @@ function Columns(handle: Handle<ColumnsProps>) {
   return () => {
     let { log = [], decline = false } = handle.props
     return (
-      <DropdownMenu>
-        <DropdownMenuTrigger mix={at(100, 100)}>Columns</DropdownMenuTrigger>
-        <DropdownMenuContent>
+      <menu.Context>
+        <button mix={[at(100, 100), menu.trigger()]}>Columns</button>
+        <div mix={menu.content()}>
           {['status', 'email', 'amount'].map((column) => (
-            <DropdownMenuCheckboxItem
+            <button
               key={column}
-              checked={shown.has(column)}
-              mix={on(dropdownMenuCheckedChangeType, (event) => {
-                log.push(`${column}:${event.checked}`)
-                if (decline) return event.preventDefault()
-                if (event.checked) shown.add(column)
-                else shown.delete(column)
-                void handle.update()
-              })}
+              mix={[
+                menu.checkboxItem({ checked: shown.has(column) }),
+                onMenuCheckedChange((event) => {
+                  log.push(`${column}:${event.checked}`)
+                  if (decline) return event.preventDefault()
+                  if (event.checked) shown.add(column)
+                  else shown.delete(column)
+                  void handle.update()
+                }),
+              ]}
             >
               {column}
-            </DropdownMenuCheckboxItem>
+            </button>
           ))}
-        </DropdownMenuContent>
-      </DropdownMenu>
+        </div>
+      </menu.Context>
     )
   }
+}
+
+/** Whether the item draws its mark, a check or a chevron, in its own `::after`. */
+function drawn(element: Element) {
+  let mark = getComputedStyle(element, '::after')
+  return mark.content !== 'none' && mark.content !== 'normal'
 }
 
 function checkedOptions(content: Element) {
@@ -286,8 +295,8 @@ describe('Dropdown Menu in the browser', () => {
     await settle()
     assert.deepEqual(log, ['dark'])
     assert.deepEqual(checked(content), ['Dark'])
-    assert.ok(item(content, 'Dark').querySelector('[data-slot="dropdown-menu-radio-item-indicator"] svg'))
-    assert.equal(item(content, 'System').querySelector('svg'), null)
+    assert.equal(drawn(item(content, 'Dark')), true, 'a check on the chosen one')
+    assert.equal(drawn(item(content, 'System')), false)
     assert.equal(isOpen(content), false)
     assert.equal(trigger.getAttribute('aria-expanded'), 'false')
     assert.equal(document.activeElement, trigger)
@@ -319,17 +328,17 @@ describe('Dropdown Menu in the browser', () => {
   it('keeps an uncontrolled choice, and stays open for a choice that asks it to', async (t) => {
     let { container } = mount(
       t,
-      <DropdownMenu>
-        <DropdownMenuTrigger>Theme</DropdownMenuTrigger>
-        <DropdownMenuContent>
-          <DropdownMenuRadioGroup defaultValue="dark">
-            <DropdownMenuRadioItem value="light" closeOnClick={false}>
-              Light
-            </DropdownMenuRadioItem>
-            <DropdownMenuRadioItem value="dark">Dark</DropdownMenuRadioItem>
-          </DropdownMenuRadioGroup>
-        </DropdownMenuContent>
-      </DropdownMenu>,
+      <menu.Context>
+        <button mix={menu.trigger()}>Theme</button>
+        <div mix={menu.content()}>
+          <menu.RadioContext defaultValue="dark">
+            <div mix={menu.radioGroup()}>
+              <button mix={menu.radioItem({ value: 'light', closeOnClick: false })}>Light</button>
+              <button mix={menu.radioItem({ value: 'dark' })}>Dark</button>
+            </div>
+          </menu.RadioContext>
+        </div>
+      </menu.Context>,
     )
     await settle()
     let { trigger, content } = parts(container)
@@ -397,15 +406,17 @@ describe('Dropdown Menu in the browser', () => {
     let { container } = mount(
       t,
       <div mix={css({ paddingBlockStart: '150vh', paddingBlockEnd: '150vh' })}>
-        <DropdownMenu>
-          <DropdownMenuTrigger>Theme</DropdownMenuTrigger>
-          <DropdownMenuContent>
-            <DropdownMenuRadioGroup aria-label="Theme" defaultValue="system">
-              <DropdownMenuRadioItem value="light">Light</DropdownMenuRadioItem>
-              <DropdownMenuRadioItem value="system">System</DropdownMenuRadioItem>
-            </DropdownMenuRadioGroup>
-          </DropdownMenuContent>
-        </DropdownMenu>
+        <menu.Context>
+          <button mix={menu.trigger()}>Theme</button>
+          <div mix={menu.content()}>
+            <menu.RadioContext defaultValue="system">
+              <div aria-label="Theme" mix={menu.radioGroup()}>
+                <button mix={menu.radioItem({ value: 'light' })}>Light</button>
+                <button mix={menu.radioItem({ value: 'system' })}>System</button>
+              </div>
+            </menu.RadioContext>
+          </div>
+        </menu.Context>
       </div>,
     )
     t.after(() => window.scrollTo(0, 0))
@@ -428,8 +439,9 @@ describe('Dropdown Menu in the browser', () => {
     assert.equal(frames(), 0, 'a menu waiting for its trigger to show requests no frames')
     assert.equal(document.activeElement, trigger)
 
+    // The browser reports the trigger in view on a frame of its own choosing, after the scroll.
     trigger.scrollIntoView({ block: 'center' })
-    await settle()
+    await frameUntil(() => focused() === 'Light')
     assert.equal(content.hasAttribute('data-anchor-hidden'), false)
     assert.equal(focused(), 'Light')
 
@@ -473,17 +485,19 @@ describe('Dropdown Menu in the browser', () => {
   it('spells one name from letters typed after a press opened it, as focus moves from the menu to a choice', async (t) => {
     let { container } = mount(
       t,
-      <DropdownMenu>
-        <DropdownMenuTrigger mix={at(100, 100)}>Theme</DropdownMenuTrigger>
-        <DropdownMenuContent>
-          <DropdownMenuRadioGroup aria-label="Theme" defaultValue="system">
-            <DropdownMenuRadioItem value="light">Light</DropdownMenuRadioItem>
-            <DropdownMenuRadioItem value="dark">Dark</DropdownMenuRadioItem>
-            <DropdownMenuRadioItem value="dim">Dim</DropdownMenuRadioItem>
-            <DropdownMenuRadioItem value="system">System</DropdownMenuRadioItem>
-          </DropdownMenuRadioGroup>
-        </DropdownMenuContent>
-      </DropdownMenu>,
+      <menu.Context>
+        <button mix={[at(100, 100), menu.trigger()]}>Theme</button>
+        <div mix={menu.content()}>
+          <menu.RadioContext defaultValue="system">
+            <div aria-label="Theme" mix={menu.radioGroup()}>
+              <button mix={menu.radioItem({ value: 'light' })}>Light</button>
+              <button mix={menu.radioItem({ value: 'dark' })}>Dark</button>
+              <button mix={menu.radioItem({ value: 'dim' })}>Dim</button>
+              <button mix={menu.radioItem({ value: 'system' })}>System</button>
+            </div>
+          </menu.RadioContext>
+        </div>
+      </menu.Context>,
     )
     await settle()
     let { trigger, content } = parts(container)
@@ -500,22 +514,23 @@ describe('Dropdown Menu in the browser', () => {
     assert.equal(focused(), 'Dark', 'a pause starts a new name, from the focused choice on')
   })
 
-  it('points its trigger at a menu with an id of its own, which the trigger then opens', async (t) => {
+  it('names its menu by a trigger with an id of its own, which then opens it', async (t) => {
     let { container } = mount(
       t,
-      <DropdownMenu>
-        <DropdownMenuTrigger>Theme</DropdownMenuTrigger>
-        <DropdownMenuContent id="theme-menu">
-          <DropdownMenuItem>Light</DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>,
+      <menu.Context>
+        <button id="theme" mix={menu.trigger()}>
+          Theme
+        </button>
+        <div mix={menu.content()}>
+          <button mix={menu.item()}>Light</button>
+        </div>
+      </menu.Context>,
     )
-    let trigger = container.querySelector<HTMLElement>('[data-slot="dropdown-menu-trigger"]')!
     await settle()
-    let content = document.getElementById('theme-menu')
-    assert.ok(content)
-    assert.equal(content.getAttribute('role'), 'menu')
-    assert.equal(trigger.getAttribute('aria-controls'), 'theme-menu', 'once it runs')
+    let trigger = document.getElementById('theme')!
+    let content = container.querySelector<HTMLElement>('[role="menu"]')!
+    assert.equal(content.getAttribute('aria-labelledby'), 'theme')
+    assert.equal(trigger.getAttribute('aria-controls'), content.id)
     press(trigger)
     await settle()
     assert.equal(isOpen(content), true)
@@ -593,23 +608,28 @@ describe('Dropdown Menu in the browser', () => {
   })
 
   it('sends open changes with their reason, and keeps the state when a listener declines', async (t) => {
-    let reasons: Array<[boolean, DropdownMenuOpenChangeReason]> = []
+    let reasons: Array<[boolean, MenuOpenChangeReason]> = []
     let decline = false
     let { container } = mount(
       t,
-      <DropdownMenu>
-        <DropdownMenuTrigger>Theme</DropdownMenuTrigger>
-        <DropdownMenuContent
-          mix={on(dropdownMenuOpenChangeType, (event) => {
-            reasons.push([event.open, event.reason])
-            if (decline) event.preventDefault()
-          })}
+      <menu.Context>
+        <button mix={menu.trigger()}>Theme</button>
+        <div
+          mix={[
+            menu.content(),
+            onMenuOpenChange((event) => {
+              reasons.push([event.open, event.reason])
+              if (decline) event.preventDefault()
+            }),
+          ]}
         >
-          <DropdownMenuRadioGroup defaultValue="dark">
-            <DropdownMenuRadioItem value="light">Light</DropdownMenuRadioItem>
-          </DropdownMenuRadioGroup>
-        </DropdownMenuContent>
-      </DropdownMenu>,
+          <menu.RadioContext defaultValue="dark">
+            <div mix={menu.radioGroup()}>
+              <button mix={menu.radioItem({ value: 'light' })}>Light</button>
+            </div>
+          </menu.RadioContext>
+        </div>
+      </menu.Context>,
     )
     await settle()
     let { trigger, content } = parts(container)
@@ -765,8 +785,8 @@ describe('Dropdown Menu in the browser', () => {
     await settle()
     assert.deepEqual(log, ['status:true', 'email:false'])
     assert.deepEqual(checkedOptions(content), ['status', 'amount'])
-    assert.ok(menuItem(content, 'status').querySelector('[data-slot="dropdown-menu-checkbox-item-indicator"] svg'))
-    assert.equal(menuItem(content, 'email').querySelector('svg'), null)
+    assert.equal(drawn(menuItem(content, 'status')), true, 'a check on the option that is on')
+    assert.equal(drawn(menuItem(content, 'email')), false)
     assert.equal(isOpen(content), true)
 
     key('Escape')
@@ -790,13 +810,13 @@ describe('Dropdown Menu in the browser', () => {
   it('keeps an uncontrolled option, and closes for one that asks it to', async (t) => {
     let { container } = mount(
       t,
-      <DropdownMenu>
-        <DropdownMenuTrigger>View</DropdownMenuTrigger>
-        <DropdownMenuContent>
-          <DropdownMenuCheckboxItem defaultChecked>Status bar</DropdownMenuCheckboxItem>
-          <DropdownMenuCheckboxItem closeOnClick>Panel</DropdownMenuCheckboxItem>
-        </DropdownMenuContent>
-      </DropdownMenu>,
+      <menu.Context>
+        <button mix={menu.trigger()}>View</button>
+        <div mix={menu.content()}>
+          <button mix={menu.checkboxItem({ defaultChecked: true })}>Status bar</button>
+          <button mix={menu.checkboxItem({ closeOnClick: true })}>Panel</button>
+        </div>
+      </menu.Context>,
     )
     await settle()
     let { trigger, content } = parts(container)
@@ -841,7 +861,7 @@ function subContent(content: Element) {
 }
 
 // A File menu as shadcn's examples write one: groups with labels, shortcuts, a submenu and a link.
-interface FileProps extends DropdownMenuProps {
+interface FileProps extends Omit<MenuContextProps, 'children'> {
   left?: number
   subDelay?: number
   /** Wraps the submenu inside the menu, such as in a fieldset. */
@@ -852,29 +872,33 @@ function File(handle: Handle<FileProps>) {
   return () => {
     let { left = 200, subDelay, wrapSub = (sub) => sub, ...root } = handle.props
     return (
-      <DropdownMenu {...root}>
-        <DropdownMenuTrigger mix={at(left, 100)}>File</DropdownMenuTrigger>
-        <DropdownMenuContent>
-          <DropdownMenuGroup>
-            <DropdownMenuLabel>Document</DropdownMenuLabel>
-            <DropdownMenuItem>
-              New <DropdownMenuShortcut>⌘N</DropdownMenuShortcut>
-            </DropdownMenuItem>
+      <menu.Context {...root}>
+        <button mix={[at(left, 100), menu.trigger()]}>File</button>
+        <div mix={menu.content()}>
+          <div mix={menu.group()}>
+            <div mix={menu.label()}>Document</div>
+            <button mix={menu.item()}>
+              New <span mix={menu.shortcut()}>⌘N</span>
+            </button>
             {wrapSub(
-              <DropdownMenuSub>
-                <DropdownMenuSubTrigger delay={subDelay}>Share</DropdownMenuSubTrigger>
-                <DropdownMenuSubContent>
-                  <DropdownMenuItem>Email</DropdownMenuItem>
-                  <DropdownMenuItem>Message</DropdownMenuItem>
-                </DropdownMenuSubContent>
-              </DropdownMenuSub>,
+              <menu.Context>
+                <button mix={menu.subTrigger({ delay: subDelay })}>Share</button>
+                <div mix={menu.content()}>
+                  <button mix={menu.item()}>Email</button>
+                  <button mix={menu.item()}>Message</button>
+                </div>
+              </menu.Context>,
             )}
-            <DropdownMenuItem disabled>Print</DropdownMenuItem>
-          </DropdownMenuGroup>
-          <DropdownMenuSeparator />
-          <DropdownMenuLinkItem href="#help">Help</DropdownMenuLinkItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+            <button disabled mix={menu.item()}>
+              Print
+            </button>
+          </div>
+          <hr mix={menu.separator()} />
+          <a href="#help" mix={menu.item()}>
+            Help
+          </a>
+        </div>
+      </menu.Context>
     )
   }
 }
@@ -943,11 +967,12 @@ describe('DropdownMenu submenus, groups and links', () => {
     await settle()
     let { trigger, content } = parts(container)
     let sub = subContent(content)
-    let reasons: Array<[string, boolean, DropdownMenuOpenChangeReason]> = []
+    let reasons: Array<[string, boolean, MenuOpenChangeReason]> = []
     let listen = (name: string, menu: Element) =>
-      menu.addEventListener(dropdownMenuOpenChangeType, (event) => {
-        let change = event as DropdownMenuOpenChangeEvent
-        reasons.push([name, change.open, change.reason])
+      menu.addEventListener(MenuOpenChangeEvent.type, (event) => {
+        let change = event as MenuOpenChangeEvent
+        // A submenu's change bubbles through its menu.
+        if (change.target === menu) reasons.push([name, change.open, change.reason])
       })
     listen('menu', content)
     listen('submenu', sub)
@@ -1122,7 +1147,7 @@ describe('DropdownMenu submenus, groups and links', () => {
     let { trigger, content } = parts(container)
     let group = content.querySelector('[role="group"]')!
     assert.equal(document.getElementById(group.getAttribute('aria-labelledby')!)?.textContent, 'Document')
-    assert.equal(content.querySelector('[data-slot="dropdown-menu-separator"]')?.getAttribute('role'), 'separator')
+    assert.equal(content.querySelector('[data-slot="dropdown-menu-separator"]')?.tagName, 'HR')
 
     let followed = 0
     let help = menuItem(content, 'Help')
@@ -1233,13 +1258,13 @@ describe('DropdownMenu submenus, groups and links', () => {
       return () => (
         <div>
           <button type="button">Show actions</button>
-          <DropdownMenu open={open} modal={false}>
-            <DropdownMenuTrigger>Actions</DropdownMenuTrigger>
-            <DropdownMenuContent>
-              <DropdownMenuItem>Duplicate</DropdownMenuItem>
-              <DropdownMenuItem>Archive</DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+          <menu.Context open={open} modal={false}>
+            <button mix={menu.trigger()}>Actions</button>
+            <div mix={menu.content()}>
+              <button mix={menu.item()}>Duplicate</button>
+              <button mix={menu.item()}>Archive</button>
+            </div>
+          </menu.Context>
         </div>
       )
     }
@@ -1272,23 +1297,25 @@ describe('DropdownMenu submenus, groups and links', () => {
     function Removable(handle: Handle) {
       let items = ['Invoice 1', 'Invoice 2', 'Invoice 3']
       return () => (
-        <DropdownMenu>
-          <DropdownMenuTrigger mix={at(100, 100)}>Invoices</DropdownMenuTrigger>
-          <DropdownMenuContent>
+        <menu.Context>
+          <button mix={[at(100, 100), menu.trigger()]}>Invoices</button>
+          <div mix={menu.content()}>
             {items.map((name) => (
-              <DropdownMenuItem
+              <button
                 key={name}
-                closeOnClick={false}
-                mix={on('click', () => {
-                  items = items.filter((other) => other !== name)
-                  void handle.update()
-                })}
+                mix={[
+                  menu.item({ closeOnClick: false }),
+                  on('click', () => {
+                    items = items.filter((other) => other !== name)
+                    void handle.update()
+                  }),
+                ]}
               >
                 {name}
-              </DropdownMenuItem>
+              </button>
             ))}
-          </DropdownMenuContent>
-        </DropdownMenu>
+          </div>
+        </menu.Context>
       )
     }
     let { container } = mount(t, <Removable />)
@@ -1329,7 +1356,11 @@ function mouse(type: string, element: Element, init: PointerEventInit = {}) {
 /** Every open change the menu's content is told about from now on, as `open:reason`. */
 function recordChanges(content: HTMLElement) {
   let changes: string[] = []
-  content.addEventListener(dropdownMenuOpenChangeType, (event) => changes.push(`${event.open}:${event.reason}`))
+  content.addEventListener(MenuOpenChangeEvent.type, (event) => {
+    let change = event as MenuOpenChangeEvent
+    // A submenu's change bubbles through its menu.
+    if (change.target === content) changes.push(`${change.open}:${change.reason}`)
+  })
   return changes
 }
 
@@ -1624,14 +1655,14 @@ describe('Dropdown Menu on a mouse press', () => {
       }
       return () =>
         shown.menu ? (
-          <DropdownMenu>
-            {shown.trigger ? <DropdownMenuTrigger mix={at(100, 100)}>Actions</DropdownMenuTrigger> : null}
-            <DropdownMenuContent
-              mix={on(dropdownMenuOpenChangeType, (event) => void changes.push(`${event.open}:${event.reason}`))}
+          <menu.Context>
+            {shown.trigger ? <button mix={[at(100, 100), menu.trigger()]}>Actions</button> : null}
+            <div
+              mix={[menu.content(), onMenuOpenChange((event) => void changes.push(`${event.open}:${event.reason}`))]}
             >
-              <DropdownMenuItem mix={on('click', () => void log.push('Edit'))}>Edit</DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+              <button mix={[menu.item(), on('click', () => void log.push('Edit'))]}>Edit</button>
+            </div>
+          </menu.Context>
         ) : null
     }
     let { container } = mount(t, <Removable />)
@@ -1688,8 +1719,8 @@ describe('Dropdown Menu on a mouse press', () => {
   })
 })
 
-describe('DropdownMenu through a portal', () => {
-  it('renders its menu into the body with its trigger’s direction and theme, a submenu into its menu, and Escape closes the submenu first', async (t) => {
+describe('Dropdown Menu where its caller renders it', () => {
+  it('stays where its caller put it, in its trigger’s direction and theme, a submenu inside its menu, and Escape closes the submenu first', async (t) => {
     let { container } = mount(
       t,
       <div dir="rtl" data-theme="dark">
@@ -1700,10 +1731,10 @@ describe('DropdownMenu through a portal', () => {
     let { trigger, content } = parts(container)
     let share = menuItem(content, 'Share')
     let sub = subContent(content)
-    assert.equal(content.parentElement, document.body)
-    assert.equal(sub.parentElement, content, 'a submenu stays inside the menu it opens from')
-    assert.equal(content.getAttribute('dir'), 'rtl')
-    assert.equal(content.getAttribute('data-theme'), 'dark')
+    assert.equal(content.parentElement, trigger.parentElement, 'beside its trigger, where the caller wrote it')
+    assert.ok(content.contains(sub), 'a submenu stays inside the menu it opens from')
+    assert.equal(getComputedStyle(content).direction, 'rtl')
+    assert.equal(content.closest('[data-theme]')?.getAttribute('data-theme'), 'dark')
 
     trigger.focus()
     trigger.click()
@@ -1728,18 +1759,18 @@ describe('DropdownMenu through a portal', () => {
     assert.equal(document.activeElement, trigger)
   })
 
-  it('renders a menu in a modal dialog into the dialog, where its items take focus and run', async (t) => {
+  it('works in a modal dialog, where its items take focus and run', async (t) => {
     let log: string[] = []
     let { container } = mount(
       t,
       <dialog>
-        <DropdownMenu>
-          <DropdownMenuTrigger>Actions</DropdownMenuTrigger>
-          <DropdownMenuContent>
-            <DropdownMenuItem mix={on('click', () => void log.push('Edit'))}>Edit</DropdownMenuItem>
-            <DropdownMenuItem>Delete</DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
+        <menu.Context>
+          <button mix={menu.trigger()}>Actions</button>
+          <div mix={menu.content()}>
+            <button mix={[menu.item(), on('click', () => void log.push('Edit'))]}>Edit</button>
+            <button mix={menu.item()}>Delete</button>
+          </div>
+        </menu.Context>
         <button type="button">Close</button>
       </dialog>,
     )
@@ -1748,7 +1779,7 @@ describe('DropdownMenu through a portal', () => {
     t.after(() => dialog.close())
     await settle()
     let { trigger, content } = parts(container)
-    assert.equal(dialog.lastElementChild, content, 'at the end of the dialog')
+    assert.ok(dialog.contains(content), 'inside the dialog')
 
     trigger.focus()
     trigger.click()
@@ -1769,5 +1800,221 @@ describe('DropdownMenu through a portal', () => {
     await settle()
     assert.equal(isOpen(content), false)
     assert.equal(focused(), 'Close')
+  })
+})
+
+/** A menu around one caller's element, for the mixins tested on their own. */
+const inMenu = (element: RemixNode) => (
+  <menu.Context modal={false}>
+    <button mix={[at(100, 100), menu.trigger()]}>Open</button>
+    <div mix={menu.content()}>{element}</div>
+  </menu.Context>
+)
+
+/** Clicks `element` and reports whether the menu left the browser's default action, such as following a link, alone. */
+function clickKeepsDefault(element: HTMLElement) {
+  let kept = false
+  let last = (event: Event) => {
+    kept = !event.defaultPrevented
+    // The test page stays where it is.
+    event.preventDefault()
+  }
+  window.addEventListener('click', last, { once: true })
+  element.click()
+  window.removeEventListener('click', last)
+  return kept
+}
+
+describe('menu mixins on the caller’s elements', () => {
+  it('makes a plain button the trigger, on the server and once it hydrates', async (t) => {
+    let html = await serverHtml(<button mix={menu.trigger()}>Open</button>, (element) => (
+      <menu.Context>
+        {element}
+        <div mix={menu.content()} />
+      </menu.Context>
+    ))
+    assert.match(html, /<button[^>]*aria-haspopup="menu"[^>]*popovertarget="[^"]+"/)
+
+    let mounted = await mountMixins<HTMLButtonElement>(t, <button mix={menu.trigger()}>Open</button>, {
+      server: true,
+      within: (element) => (
+        <menu.Context>
+          {element}
+          <div mix={menu.content()}>
+            <button mix={menu.item()}>Edit</button>
+          </div>
+        </menu.Context>
+      ),
+    })
+    await settle()
+    let trigger = mounted.element
+    let content = document.getElementById(trigger.getAttribute('aria-controls')!)!
+    assert.equal(trigger.type, 'button')
+    assert.equal(trigger.hasAttribute('popovertarget'), false, 'the script opens it from now on')
+    trigger.click()
+    await settle()
+    assert.equal(isOpen(content), true)
+    assert.equal(trigger.getAttribute('aria-expanded'), 'true')
+  })
+
+  it('runs a button item’s action and closes, or stays open when a listener cancels its select', async (t) => {
+    let selected = 0
+    let cancel = true
+    let mounted = await mountMixins<HTMLButtonElement>(
+      t,
+      <button
+        mix={[
+          menu.item(),
+          onMenuSelect((event) => {
+            selected += 1
+            if (cancel) event.preventDefault()
+          }),
+        ]}
+      >
+        Edit
+      </button>,
+      { within: inMenu },
+    )
+    await settle()
+    let content = mounted.element.closest<HTMLElement>('[role="menu"]')!
+    let trigger = document.getElementById(content.getAttribute('aria-labelledby')!)!
+    trigger.click()
+    await settle()
+    mounted.element.click()
+    await settle()
+    assert.equal(selected, 1)
+    assert.equal(isOpen(content), true, 'a canceled select keeps the menu open')
+
+    cancel = false
+    mounted.element.click()
+    await settle()
+    assert.equal(selected, 2)
+    assert.equal(isOpen(content), false)
+    assert.equal(document.activeElement, trigger)
+  })
+
+  it('follows a real link item, and keeps the page where it is when its select is canceled', async (t) => {
+    let cancel = false
+    let mounted = await mountMixins<HTMLAnchorElement>(
+      t,
+      <a href="#billing" mix={[menu.item(), onMenuSelect((event) => void (cancel && event.preventDefault()))]}>
+        Billing
+      </a>,
+      { within: inMenu, server: true },
+    )
+    await settle()
+    let link = mounted.element
+    assert.equal(link.getAttribute('role'), 'menuitem')
+    assert.equal(link.hasAttribute('type'), false)
+    let content = link.closest<HTMLElement>('[role="menu"]')!
+    let trigger = document.getElementById(content.getAttribute('aria-labelledby')!)!
+
+    trigger.click()
+    await settle()
+    cancel = true
+    assert.equal(clickKeepsDefault(link), false, 'a canceled select keeps the link from navigating')
+    await settle()
+    assert.equal(isOpen(content), true)
+
+    cancel = false
+    assert.equal(clickKeepsDefault(link), true, 'the browser follows the link')
+    await settle()
+    assert.equal(isOpen(content), false)
+  })
+
+  it('names the group around a label once it runs, and lets go of it when the label leaves', async (t) => {
+    let mounted = await mountMixins(t, <div mix={menu.label()}>Account</div>, {
+      within: (element) =>
+        inMenu(
+          <div mix={menu.group()}>
+            {element}
+            <button mix={menu.item()}>Profile</button>
+          </div>,
+        ),
+    })
+    await settle()
+    let label = mounted.element
+    let group = label.closest('[role="group"]')!
+    assert.ok(label.id)
+    assert.equal(group.getAttribute('aria-labelledby'), label.id)
+
+    await mounted.unmount()
+    await settle()
+    assert.equal(group.hasAttribute('aria-labelledby'), false)
+  })
+
+  it('leaves a group its caller named alone', async (t) => {
+    let mounted = await mountMixins(t, <div mix={menu.label()}>Account</div>, {
+      within: (element) =>
+        inMenu(
+          <div aria-label="Your account" mix={menu.group()}>
+            {element}
+          </div>,
+        ),
+    })
+    await settle()
+    let group = mounted.element.closest('[role="group"]')!
+    assert.equal(group.hasAttribute('aria-labelledby'), false)
+  })
+
+  it('follows an option’s checked state as its options change', async (t) => {
+    let mounted = await mountMixins<HTMLButtonElement>(
+      t,
+      <button mix={menu.checkboxItem({ checked: true })}>Status</button>,
+      { within: inMenu },
+    )
+    await settle()
+    assert.equal(mounted.element.getAttribute('aria-checked'), 'true')
+    assert.equal(drawn(mounted.element), true)
+    await mounted.update({ element: <button mix={menu.checkboxItem({ checked: false })}>Status</button> })
+    assert.equal(mounted.element.getAttribute('aria-checked'), 'false')
+    assert.equal(drawn(mounted.element), false)
+  })
+
+  it('draws a separator on any element, and leaves an <hr> its own role', async (t) => {
+    let line = await mountMixins(t, <div mix={menu.separator()} />, { within: inMenu })
+    assert.equal(line.element.getAttribute('role'), 'separator')
+    let rule = await mountMixins(t, <hr mix={menu.separator()} />, { within: inMenu })
+    assert.equal(rule.element.hasAttribute('role'), false)
+  })
+})
+
+describe('Dropdown Menu on a trigger with a tooltip', () => {
+  it('describes the trigger with the tooltip, which a press closes as the menu opens', async (t) => {
+    let { container } = mount(
+      t,
+      <menu.Context>
+        <tooltip.Context>
+          <button aria-label="More" mix={[at(100, 100), tooltip.trigger({ delay: 0 }), menu.trigger()]}>
+            …
+          </button>
+          <tooltip.Portal>
+            <div mix={tooltip.content()}>More actions</div>
+          </tooltip.Portal>
+        </tooltip.Context>
+        <div mix={menu.content()}>
+          <button mix={menu.item()}>Archive</button>
+        </div>
+      </menu.Context>,
+    )
+    await settle()
+    let trigger = container.querySelector<HTMLButtonElement>('button[aria-label="More"]')!
+    let content = document.getElementById(trigger.getAttribute('aria-controls')!)!
+    let tip = document.getElementById(trigger.getAttribute('aria-describedby')!)!
+    assert.equal(trigger.getAttribute('aria-haspopup'), 'menu')
+    assert.equal(tip.textContent, 'More actions')
+
+    hover(trigger)
+    await settle(50)
+    assert.equal(isOpen(tip), true, 'the pointer resting on it shows the tooltip')
+    trigger.focus()
+    press(trigger)
+    await settle(200)
+    assert.equal(isOpen(content), true)
+    assert.equal(isOpen(tip), false, 'the press closes the tooltip')
+    key('Escape')
+    await settle()
+    assert.equal(isOpen(content), false)
+    assert.equal(document.activeElement, trigger)
   })
 })

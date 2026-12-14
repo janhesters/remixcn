@@ -56,7 +56,6 @@ describe('ContextMenu on the server', () => {
     for (let slot of [
       'context-menu-item',
       'context-menu-checkbox-item',
-      'context-menu-checkbox-item-indicator',
       'context-menu-separator',
       'context-menu-sub-trigger',
       'context-menu-sub-content',

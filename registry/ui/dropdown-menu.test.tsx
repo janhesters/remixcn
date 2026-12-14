@@ -4,48 +4,32 @@ import { describe, it } from 'remix/test'
 
 import { attributes, slotTag, slots, tags } from '../../test/html.ts'
 import { button } from '#remixcn/ui/button.tsx'
-import {
-  DropdownMenu,
-  DropdownMenuCheckboxItem,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuLinkItem,
-  DropdownMenuPortal,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuSeparator,
-  DropdownMenuShortcut,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
-  DropdownMenuTrigger,
-  dropdownMenuTrigger,
-} from './dropdown-menu.tsx'
+import { menu } from './dropdown-menu.tsx'
 
 function ThemePicker() {
   return () => (
-    <DropdownMenu>
-      <DropdownMenuTrigger mix={button({ variant: 'outline' })}>Theme</DropdownMenuTrigger>
-      <DropdownMenuContent>
-        <DropdownMenuRadioGroup aria-label="Theme" defaultValue="dark">
-          <DropdownMenuRadioItem value="light">Light</DropdownMenuRadioItem>
-          <DropdownMenuRadioItem value="dark">Dark</DropdownMenuRadioItem>
-          <DropdownMenuRadioItem value="system">System</DropdownMenuRadioItem>
-        </DropdownMenuRadioGroup>
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <menu.Context>
+      <button mix={[button({ variant: 'outline' }), menu.trigger()]}>Theme</button>
+      <div mix={menu.content()}>
+        <menu.RadioContext defaultValue="dark">
+          <div aria-label="Theme" mix={menu.radioGroup()}>
+            <button mix={menu.radioItem({ value: 'light' })}>Light</button>
+            <button mix={menu.radioItem({ value: 'dark' })}>Dark</button>
+            <button mix={menu.radioItem({ value: 'system' })}>System</button>
+          </div>
+        </menu.RadioContext>
+      </div>
+    </menu.Context>
   )
 }
 
 describe('Dropdown Menu on the server', () => {
   it('lets the trigger open the menu natively until the browser runs it', async () => {
     let html = await renderToString(<ThemePicker />)
-    let trigger = attributes(html, 'slot:dropdown-menu-trigger')
+    let trigger = attributes(html, 'button')
     let content = attributes(html, 'slot:dropdown-menu-content')
 
-    assert.equal(slotTag(html, 'dropdown-menu-trigger'), 'button')
+    assert.equal(trigger.get('data-slot'), 'button', 'a styled button keeps its own slot')
     assert.equal(trigger.get('type'), 'button')
     assert.equal(trigger.get('aria-haspopup'), 'menu')
     assert.equal(trigger.get('popovertarget'), content.get('id'))
@@ -73,11 +57,7 @@ describe('Dropdown Menu on the server', () => {
       slots(html, 'dropdown-menu-radio-item').map((item) => item.has('data-checked')),
       [false, true, false],
     )
-    let indicators = html.split('data-slot="dropdown-menu-radio-item-indicator"').slice(1)
-    assert.deepEqual(
-      indicators.map((rest) => rest.slice(0, rest.indexOf('</span>')).includes('<svg')),
-      [false, true, false],
-    )
+    assert.ok(!html.includes('<svg'), 'the check is drawn by the item itself, without an icon')
     let group = attributes(html, 'slot:dropdown-menu-radio-group')
     assert.equal(group.get('role'), 'group')
     assert.equal(group.get('aria-label'), 'Theme')
@@ -85,18 +65,18 @@ describe('Dropdown Menu on the server', () => {
 
   it('renders actions and options as buttons that submit no form, with a check on the options that are on', async () => {
     let html = await renderToString(
-      <DropdownMenu>
-        <DropdownMenuTrigger>Row</DropdownMenuTrigger>
-        <DropdownMenuContent>
-          <DropdownMenuItem>Edit</DropdownMenuItem>
-          <DropdownMenuItem disabled>Archive</DropdownMenuItem>
-          <DropdownMenuItem variant="destructive" inset>
-            Delete
-          </DropdownMenuItem>
-          <DropdownMenuCheckboxItem checked>Email</DropdownMenuCheckboxItem>
-          <DropdownMenuCheckboxItem defaultChecked={false}>Amount</DropdownMenuCheckboxItem>
-        </DropdownMenuContent>
-      </DropdownMenu>,
+      <menu.Context>
+        <button mix={menu.trigger()}>Row</button>
+        <div mix={menu.content()}>
+          <button mix={menu.item()}>Edit</button>
+          <button disabled mix={menu.item()}>
+            Archive
+          </button>
+          <button mix={menu.item({ variant: 'destructive', inset: true })}>Delete</button>
+          <button mix={menu.checkboxItem({ checked: true })}>Email</button>
+          <button mix={menu.checkboxItem({ defaultChecked: false })}>Amount</button>
+        </div>
+      </menu.Context>,
     )
     let items = tags(html).filter((tag) => tag.attributes.get('role')?.startsWith('menuitem'))
     assert.deepEqual(
@@ -123,24 +103,25 @@ describe('Dropdown Menu on the server', () => {
         ['destructive', true],
       ],
     )
-    let indicators = html.split('data-slot="dropdown-menu-checkbox-item-indicator"').slice(1)
     assert.deepEqual(
-      indicators.map((rest) => rest.slice(0, rest.indexOf('</span>')).includes('<svg')),
+      slots(html, 'dropdown-menu-checkbox-item').map((item) => item.has('data-checked')),
       [true, false],
     )
   })
 
   it('takes the value of a group you control', async () => {
     let html = await renderToString(
-      <DropdownMenu>
-        <DropdownMenuTrigger>Theme</DropdownMenuTrigger>
-        <DropdownMenuContent>
-          <DropdownMenuRadioGroup value="system">
-            <DropdownMenuRadioItem value="light">Light</DropdownMenuRadioItem>
-            <DropdownMenuRadioItem value="system">System</DropdownMenuRadioItem>
-          </DropdownMenuRadioGroup>
-        </DropdownMenuContent>
-      </DropdownMenu>,
+      <menu.Context>
+        <button mix={menu.trigger()}>Theme</button>
+        <div mix={menu.content()}>
+          <menu.RadioContext value="system">
+            <div mix={menu.radioGroup()}>
+              <button mix={menu.radioItem({ value: 'light' })}>Light</button>
+              <button mix={menu.radioItem({ value: 'system' })}>System</button>
+            </div>
+          </menu.RadioContext>
+        </div>
+      </menu.Context>,
     )
     assert.deepEqual(
       slots(html, 'dropdown-menu-radio-item').map((item) => item.get('aria-checked')),
@@ -150,16 +131,18 @@ describe('Dropdown Menu on the server', () => {
 
   it('makes any element a trigger with the mixin, keeping its own id', async () => {
     let html = await renderToString(
-      <DropdownMenu>
-        <button type="button" id="theme" mix={dropdownMenuTrigger()}>
+      <menu.Context>
+        <button type="button" id="theme" mix={menu.trigger()}>
           Theme
         </button>
-        <DropdownMenuContent>
-          <DropdownMenuRadioGroup>
-            <DropdownMenuRadioItem value="light">Light</DropdownMenuRadioItem>
-          </DropdownMenuRadioGroup>
-        </DropdownMenuContent>
-      </DropdownMenu>,
+        <div mix={menu.content()}>
+          <menu.RadioContext>
+            <div mix={menu.radioGroup()}>
+              <button mix={menu.radioItem({ value: 'light' })}>Light</button>
+            </div>
+          </menu.RadioContext>
+        </div>
+      </menu.Context>,
     )
     let trigger = attributes(html, 'button')
     assert.equal(trigger.get('id'), 'theme')
@@ -167,104 +150,143 @@ describe('Dropdown Menu on the server', () => {
     assert.ok(trigger.get('popovertarget'))
   })
 
-  it('points the trigger at a menu and a submenu with ids of their own, also through a portal', async () => {
+  it('names a menu and a submenu by triggers with ids of their own, which point at their contents', async () => {
     let html = await renderToString(
-      <DropdownMenu>
-        <DropdownMenuTrigger>Theme</DropdownMenuTrigger>
-        <DropdownMenuPortal>
-          <DropdownMenuContent id="theme-menu">
-            <DropdownMenuSub>
-              <DropdownMenuSubTrigger>More</DropdownMenuSubTrigger>
-              <DropdownMenuSubContent id="theme-more">
-                <DropdownMenuItem>Contrast</DropdownMenuItem>
-              </DropdownMenuSubContent>
-            </DropdownMenuSub>
-          </DropdownMenuContent>
-        </DropdownMenuPortal>
-      </DropdownMenu>,
+      <menu.Context>
+        <button id="theme" mix={menu.trigger()}>
+          Theme
+        </button>
+        <div mix={menu.content()}>
+          <menu.Context>
+            <button id="theme-more" mix={menu.subTrigger()}>
+              More
+            </button>
+            <div mix={menu.content()}>
+              <button mix={menu.item()}>Contrast</button>
+            </div>
+          </menu.Context>
+        </div>
+      </menu.Context>,
     )
     let trigger = attributes(html, 'slot:dropdown-menu-trigger')
+    let content = attributes(html, 'slot:dropdown-menu-content')
     let subTrigger = attributes(html, 'slot:dropdown-menu-sub-trigger')
-    assert.equal(attributes(html, 'slot:dropdown-menu-content').get('id'), 'theme-menu')
-    assert.equal(trigger.get('popovertarget'), 'theme-menu')
-    assert.equal(trigger.get('aria-controls'), 'theme-menu')
-    assert.equal(attributes(html, 'slot:dropdown-menu-sub-content').get('id'), 'theme-more')
-    assert.equal(subTrigger.get('aria-controls'), 'theme-more')
+    let subContent = attributes(html, 'slot:dropdown-menu-sub-content')
+    assert.equal(content.get('aria-labelledby'), 'theme')
+    assert.equal(trigger.get('popovertarget'), content.get('id'))
+    assert.equal(subContent.get('aria-labelledby'), 'theme-more')
+    assert.equal(subTrigger.get('aria-controls'), subContent.get('id'))
   })
 
   it('refuses parts outside a menu, and a choice outside a radio group', async () => {
-    await assert.rejects(
-      () => renderToString(<DropdownMenuRadioItem value="light">Light</DropdownMenuRadioItem>),
-      /inside a DropdownMenu/,
+    let errors = await reported(() => renderToString(<button mix={menu.radioItem({ value: 'light' })}>Light</button>))
+    assert.match(errors, /menu\.radioItem\(\) must be inside a menu\.Context/)
+
+    errors = await reported(() =>
+      renderToString(
+        <menu.Context>
+          <button mix={menu.trigger()}>Theme</button>
+          <div mix={menu.content()}>
+            <button mix={menu.radioItem({ value: 'light' })}>Light</button>
+          </div>
+        </menu.Context>,
+      ),
     )
-    await assert.rejects(
-      () =>
-        renderToString(
-          <DropdownMenu>
-            <DropdownMenuTrigger>Theme</DropdownMenuTrigger>
-            <DropdownMenuContent>
-              <DropdownMenuRadioItem value="light">Light</DropdownMenuRadioItem>
-            </DropdownMenuContent>
-          </DropdownMenu>,
-        ),
-      /inside a DropdownMenuRadioGroup/,
-    )
+    assert.match(errors, /menu\.radioItem\(\) must be inside a menu\.RadioContext/)
   })
 })
 
+// The server renders the element without a mixin that throws, and reports the error.
+async function reported(render: () => Promise<string>) {
+  let original = console.error
+  let errors: string[] = []
+  console.error = (error: unknown) => errors.push(String(error))
+  try {
+    await render()
+  } finally {
+    console.error = original
+  }
+  return errors.join('\n')
+}
+
 function Account() {
   return () => (
-    <DropdownMenu>
-      <DropdownMenuTrigger>Account</DropdownMenuTrigger>
-      <DropdownMenuContent>
-        <DropdownMenuGroup>
-          <DropdownMenuLabel>My account</DropdownMenuLabel>
-          <DropdownMenuItem>
+    <menu.Context>
+      <button mix={menu.trigger()}>Account</button>
+      <div mix={menu.content()}>
+        <div aria-labelledby="account-label" mix={menu.group()}>
+          <div id="account-label" mix={menu.label()}>
+            My account
+          </div>
+          <button mix={menu.item()}>
             Profile
-            <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut>
-          </DropdownMenuItem>
-          <DropdownMenuLinkItem href="/settings">Settings</DropdownMenuLinkItem>
-        </DropdownMenuGroup>
-        <DropdownMenuSeparator />
-        <DropdownMenuRadioGroup defaultValue="bottom">
-          <DropdownMenuLabel>Panel position</DropdownMenuLabel>
-          <DropdownMenuRadioItem value="top">Top</DropdownMenuRadioItem>
-          <DropdownMenuRadioItem value="bottom">Bottom</DropdownMenuRadioItem>
-        </DropdownMenuRadioGroup>
-        <DropdownMenuSub>
-          <DropdownMenuSubTrigger>Invite</DropdownMenuSubTrigger>
-          <DropdownMenuPortal>
-            <DropdownMenuSubContent>
-              <DropdownMenuItem>Email</DropdownMenuItem>
-            </DropdownMenuSubContent>
-          </DropdownMenuPortal>
-        </DropdownMenuSub>
-      </DropdownMenuContent>
-    </DropdownMenu>
+            <span mix={menu.shortcut()}>⇧⌘P</span>
+          </button>
+          <a href="/settings" mix={menu.item()}>
+            Settings
+          </a>
+        </div>
+        <hr mix={menu.separator()} />
+        <menu.RadioContext defaultValue="bottom">
+          <div mix={menu.radioGroup()}>
+            <div mix={menu.label()}>Panel position</div>
+            <button mix={menu.radioItem({ value: 'top' })}>Top</button>
+            <button mix={menu.radioItem({ value: 'bottom' })}>Bottom</button>
+          </div>
+        </menu.RadioContext>
+        <menu.Context>
+          <button mix={menu.subTrigger()}>Invite</button>
+
+          <div mix={menu.content()}>
+            <button mix={menu.item()}>Email</button>
+          </div>
+        </menu.Context>
+      </div>
+    </menu.Context>
   )
 }
 
 describe('Dropdown Menu groups, links and submenus on the server', () => {
-  it('names each group by its label and separates groups with a separator', async () => {
+  it('names each group by the label it starts with, also with the ids its caller gives', async () => {
     let html = await renderToString(<Account />)
     let [group] = slots(html, 'dropdown-menu-group')
     let [radioGroup] = slots(html, 'dropdown-menu-radio-group')
     let labels = slots(html, 'dropdown-menu-label')
 
     assert.equal(group?.get('role'), 'group')
-    assert.equal(group?.get('aria-labelledby'), labels[0]?.get('id'))
+    assert.equal(group?.get('aria-labelledby'), 'account-label')
+    assert.equal(labels[0]?.get('id'), 'account-label')
+    assert.equal(radioGroup?.get('role'), 'group')
+    assert.ok(labels[1]?.get('id'))
     assert.equal(radioGroup?.get('aria-labelledby'), labels[1]?.get('id'))
-    assert.notEqual(labels[0]?.get('id'), labels[1]?.get('id'))
-    assert.equal(slots(html, 'dropdown-menu-separator')[0]?.get('role'), 'separator')
+    assert.equal(slotTag(html, 'dropdown-menu-separator'), 'hr', 'an <hr> is a separator already')
     assert.equal(slotTag(html, 'dropdown-menu-shortcut'), 'span')
+  })
+
+  it('gives the labels of two menus on one page ids of their own', async () => {
+    let html = await renderToString(
+      <>
+        <Account />
+        <Account />
+      </>,
+    )
+    let ids = slots(html, 'dropdown-menu-radio-group').map((group) => group.get('aria-labelledby'))
+    let labels = slots(html, 'dropdown-menu-label').map((label) => label.get('id'))
+
+    assert.equal(new Set(ids).size, 2)
+    assert.deepEqual(
+      ids.map((id) => labels.includes(id)),
+      [true, true],
+    )
   })
 
   it('renders a link item as a link that works without JavaScript', async () => {
     let html = await renderToString(<Account />)
-    let [link] = slots(html, 'dropdown-menu-link-item')
+    let link = tags(html).find((tag) => tag.name === 'a')?.attributes
 
-    assert.equal(slotTag(html, 'dropdown-menu-link-item'), 'a')
+    assert.equal(link?.get('data-slot'), 'dropdown-menu-item')
     assert.equal(link?.get('role'), 'menuitem')
+    assert.ok(!link?.has('type'))
     assert.equal(link?.get('href'), '/settings')
   })
 
@@ -286,12 +308,12 @@ describe('Dropdown Menu groups, links and submenus on the server', () => {
 
   it('disables the trigger of a disabled menu, which then opens nothing natively', async () => {
     let html = await renderToString(
-      <DropdownMenu disabled>
-        <DropdownMenuTrigger>More</DropdownMenuTrigger>
-        <DropdownMenuContent>
-          <DropdownMenuItem>Archive</DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>,
+      <menu.Context disabled>
+        <button mix={menu.trigger()}>More</button>
+        <div mix={menu.content()}>
+          <button mix={menu.item()}>Archive</button>
+        </div>
+      </menu.Context>,
     )
     let trigger = attributes(html, 'slot:dropdown-menu-trigger')
 

@@ -53,20 +53,10 @@ import {
 } from '../../../../registry/ui/command.tsx'
 import { dialog, onDialogChange } from '../../../../registry/ui/dialog.tsx'
 import {
-  DropdownMenu,
-  DropdownMenuCheckboxItem,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuSeparator,
-  DropdownMenuShortcut,
-  DropdownMenuTrigger,
-  dropdownMenuCheckedChangeType,
-  dropdownMenuOpenChangeType,
-  dropdownMenuValueChangeType,
+  menu,
+  onMenuCheckedChange,
+  onMenuOpenChange,
+  onMenuValueChange,
 } from '../../../../registry/ui/dropdown-menu.tsx'
 import { describedBy, field, FieldError } from '../../../../registry/ui/field.tsx'
 import { input } from '../../../../registry/ui/input.tsx'
@@ -982,7 +972,7 @@ export const CreateEditor = clientEntry(import.meta.url, function CreateEditor(h
 
   let modKey = (key: string) => (apple ? `⌘${key}` : `Ctrl+${key}`)
   /** A single key's hint, shown only while single-key shortcuts are on. */
-  let characterKey = (key: string) => (characterKeys ? <DropdownMenuShortcut>{key}</DropdownMenuShortcut> : null)
+  let characterKey = (key: string) => (characterKeys ? <span mix={menu.shortcut()}>{key}</span> : null)
 
   function Picker(pickerHandle: Handle<{ spec: PickerSpec }>) {
     return () => {
@@ -1004,65 +994,74 @@ export const CreateEditor = clientEntry(import.meta.url, function CreateEditor(h
 
       return (
         <div data-create-picker={spec.id} mix={styles.picker}>
-          <DropdownMenu disabled={disabled}>
-            <DropdownMenuTrigger mix={styles.trigger}>
+          <menu.Context disabled={disabled}>
+            <button mix={[styles.trigger, menu.trigger()]}>
               <span mix={styles.triggerText}>
                 <span mix={styles.triggerLabel}>{spec.label}</span>
                 <span mix={styles.triggerValue} data-create-value="">
                   {value}
                 </span>
               </span>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent
-              side={mobile ? 'top' : 'inline-end'}
-              align={mobile ? 'center' : 'start'}
-              sideOffset={mobile ? 8 : 20}
+            </button>
+            <div
               aria-label={spec.label}
               mix={[
+                menu.content({
+                  side: mobile ? 'top' : 'inline-end',
+                  align: mobile ? 'center' : 'start',
+                  sideOffset: mobile ? 8 : 20,
+                }),
                 styles.menu,
                 on<HTMLDivElement, 'pointermove'>('pointermove', previewItem),
                 on<HTMLDivElement, 'focusin'>('focusin', previewItem),
                 on('pointerleave', () => clearPreview()),
-                on(dropdownMenuOpenChangeType, (event) => {
+                onMenuOpenChange((event) => {
                   if (!event.open) clearPreview()
                 }),
               ]}
             >
               {sections.map((section, sectionIndex) => (
                 <>
-                  {sectionIndex > 0 ? <DropdownMenuSeparator /> : null}
-                  <DropdownMenuRadioGroup
-                    key={section.name}
-                    value={section.value}
-                    data-create-section={section.name}
-                    aria-label={section.label ? undefined : spec.label}
-                    mix={on(dropdownMenuValueChangeType, (event) => {
-                      if (event.defaultPrevented) return
-                      choose(spec, section.name, event.value)
-                    })}
-                  >
-                    {section.label ? <DropdownMenuLabel>{section.label}</DropdownMenuLabel> : null}
-                    {section.parts.map((part, partIndex) => (
-                      <>
-                        {partIndex > 0 ? <DropdownMenuSeparator /> : null}
-                        {part.label ? <DropdownMenuLabel aria-hidden="true">{part.label}</DropdownMenuLabel> : null}
-                        {part.options.map((option) => (
-                          <DropdownMenuRadioItem
-                            key={option.value}
-                            value={option.value}
-                            disabled={option.disabled}
-                            closeOnClick={mobile}
-                          >
-                            {option.label}
-                          </DropdownMenuRadioItem>
-                        ))}
-                      </>
-                    ))}
-                  </DropdownMenuRadioGroup>
+                  {sectionIndex > 0 ? <hr mix={menu.separator()} /> : null}
+                  <menu.RadioContext value={section.value}>
+                    <div
+                      key={section.name}
+                      data-create-section={section.name}
+                      aria-label={section.label ? undefined : spec.label}
+                      mix={[
+                        menu.radioGroup(),
+                        onMenuValueChange((event) => {
+                          if (event.defaultPrevented) return
+                          choose(spec, section.name, event.value)
+                        }),
+                      ]}
+                    >
+                      {section.label ? <div mix={menu.label()}>{section.label}</div> : null}
+                      {section.parts.map((part, partIndex) => (
+                        <>
+                          {partIndex > 0 ? <hr mix={menu.separator()} /> : null}
+                          {part.label ? (
+                            <div aria-hidden="true" mix={menu.label()}>
+                              {part.label}
+                            </div>
+                          ) : null}
+                          {part.options.map((option) => (
+                            <button
+                              key={option.value}
+                              disabled={option.disabled}
+                              mix={menu.radioItem({ value: option.value, closeOnClick: mobile })}
+                            >
+                              {option.label}
+                            </button>
+                          ))}
+                        </>
+                      ))}
+                    </div>
+                  </menu.RadioContext>
                 </>
               ))}
-            </DropdownMenuContent>
-          </DropdownMenu>
+            </div>
+          </menu.Context>
           {spec.indicator?.(config)}
           <button
             type="button"
@@ -1088,51 +1087,49 @@ export const CreateEditor = clientEntry(import.meta.url, function CreateEditor(h
 
   function MainMenu() {
     return () => (
-      <DropdownMenu>
-        <DropdownMenuTrigger mix={[styles.trigger, styles.menuTrigger]} aria-label="Editor menu" data-create-menu="">
+      <menu.Context>
+        <button aria-label="Editor menu" data-create-menu="" mix={[styles.trigger, styles.menuTrigger, menu.trigger()]}>
           <span>Menu</span>
           <MenuIcon />
-        </DropdownMenuTrigger>
-        <DropdownMenuContent
-          side={mobile ? 'top' : 'inline-end'}
-          align="start"
-          sideOffset={mobile ? 8 : 20}
-          mix={styles.menu}
+        </button>
+        <div
+          mix={[
+            menu.content({ side: mobile ? 'top' : 'inline-end', align: 'start', sideOffset: mobile ? 8 : 20 }),
+            styles.menu,
+          ]}
         >
-          <DropdownMenuGroup>
-            <DropdownMenuItem mix={on('click', () => run('navigate'))}>
-              Navigate… <DropdownMenuShortcut>{modKey('P')}</DropdownMenuShortcut>
-            </DropdownMenuItem>
-            <DropdownMenuItem mix={on('click', () => run('open-preset'))}>
-              Open Preset… {characterKey('O')}
-            </DropdownMenuItem>
-            <DropdownMenuItem mix={on('click', () => run('shuffle'))}>Shuffle {characterKey('R')}</DropdownMenuItem>
-            <DropdownMenuItem mix={on('click', () => run('toggle-theme'))}>
-              Light/Dark {characterKey('D')}
-            </DropdownMenuItem>
-          </DropdownMenuGroup>
-          <DropdownMenuSeparator />
-          <DropdownMenuGroup>
-            <DropdownMenuItem disabled={!canUndo(history)} mix={on('click', () => run('undo'))}>
-              Undo <DropdownMenuShortcut>{modKey('Z')}</DropdownMenuShortcut>
-            </DropdownMenuItem>
-            <DropdownMenuItem disabled={!canRedo(history)} mix={on('click', () => run('redo'))}>
-              Redo <DropdownMenuShortcut>{apple ? '⇧⌘Z' : 'Ctrl+Shift+Z'}</DropdownMenuShortcut>
-            </DropdownMenuItem>
-            <DropdownMenuItem mix={on('click', share)}>Copy Link</DropdownMenuItem>
-          </DropdownMenuGroup>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem mix={on('click', () => run('reset'))}>Reset… {characterKey('⇧R')}</DropdownMenuItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuCheckboxItem
-            checked={characterKeys}
+          <div mix={menu.group()}>
+            <button mix={[menu.item(), on('click', () => run('navigate'))]}>
+              Navigate… <span mix={menu.shortcut()}>{modKey('P')}</span>
+            </button>
+            <button mix={[menu.item(), on('click', () => run('open-preset'))]}>Open Preset… {characterKey('O')}</button>
+            <button mix={[menu.item(), on('click', () => run('shuffle'))]}>Shuffle {characterKey('R')}</button>
+            <button mix={[menu.item(), on('click', () => run('toggle-theme'))]}>Light/Dark {characterKey('D')}</button>
+          </div>
+          <hr mix={menu.separator()} />
+          <div mix={menu.group()}>
+            <button disabled={!canUndo(history)} mix={[menu.item(), on('click', () => run('undo'))]}>
+              Undo <span mix={menu.shortcut()}>{modKey('Z')}</span>
+            </button>
+            <button disabled={!canRedo(history)} mix={[menu.item(), on('click', () => run('redo'))]}>
+              Redo <span mix={menu.shortcut()}>{apple ? '⇧⌘Z' : 'Ctrl+Shift+Z'}</span>
+            </button>
+            <button mix={[menu.item(), on('click', share)]}>Copy Link</button>
+          </div>
+          <hr mix={menu.separator()} />
+          <button mix={[menu.item(), on('click', () => run('reset'))]}>Reset… {characterKey('⇧R')}</button>
+          <hr mix={menu.separator()} />
+          <button
             data-create-character-keys=""
-            mix={on(dropdownMenuCheckedChangeType, (event) => setCharacterKeys(event.checked))}
+            mix={[
+              menu.checkboxItem({ checked: characterKeys }),
+              onMenuCheckedChange((event) => setCharacterKeys(event.checked)),
+            ]}
           >
             Single-key shortcuts
-          </DropdownMenuCheckboxItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+          </button>
+        </div>
+      </menu.Context>
     )
   }
 

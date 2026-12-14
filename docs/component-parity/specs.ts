@@ -965,7 +965,7 @@ export const specs: ComponentSpec[] = [
     name: 'dropdown-menu',
     shadcnPath: '/docs/components/base/dropdown-menu',
     remixcnPath: '/docs/components/dropdown-menu/',
-    root: '[data-slot="dropdown-menu-trigger"]',
+    root: ':is([data-slot="dropdown-menu-trigger"], [aria-haspopup="menu"]:not([role]))',
     parts: { trigger: ':scope', icon: 'svg' },
     examples: [
       { id: 'lead', title: 'Lead preview', shadcn: shadcnPreview(), remixcn: remixcnPreview('DropdownMenuDemo') },

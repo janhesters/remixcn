@@ -628,8 +628,8 @@
       "behavior": "https://base-ui.com/react/components/context-menu.md",
       "dependsOn": [
         "theme",
-        "icons",
         "anchor-position",
+        "portal",
         "dropdown-menu"
       ],
       "upstreamImports": [
@@ -776,16 +776,13 @@
       "dependsOn": [
         "theme",
         "styles",
-        "icons",
         "composite",
-        "layer",
         "focus-scope",
-        "modal",
         "anchor-position",
         "hover-intent",
-        "portal",
-        "button",
-        "top-layer"
+        "popup",
+        "state",
+        "button"
       ],
       "upstreamImports": [
         "@base-ui/react",
@@ -1046,7 +1043,8 @@
         "theme",
         "styles",
         "composite",
-        "dropdown-menu"
+        "dropdown-menu",
+        "context-menu"
       ],
       "upstreamImports": [
         "@base-ui/react",

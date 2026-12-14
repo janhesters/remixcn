@@ -1,7 +1,7 @@
 // The Dropdown Menu theme picker on one synthetic page: open from the start in
-// both themes, the registry example, two pickers, a picker in a form, pickers
-// at the window's edges, right-to-left text, and a menu the server renders
-// outside any client entry. It is a test fixture for browser tests and UI
+// both themes, the registry example, two pickers, an account menu with a link,
+// a picker in a form, pickers at the window's edges, right-to-left text, and
+// menus the server renders outside any client entry. It is a test fixture for browser tests and UI
 // reviews, not the public site.
 import { css } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
@@ -10,14 +10,8 @@ import type { ImportMapData } from 'remix/component/server'
 
 import { DropdownMenuThemePicker } from '../../../registry/examples/dropdown-menu-example.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuTrigger,
-} from '#remixcn/ui/dropdown-menu.tsx'
-import { ThemeMenu } from './open.tsx'
+import { menu } from '#remixcn/ui/dropdown-menu.tsx'
+import { AccountMenu, ThemeMenu } from './open.tsx'
 
 interface ScriptEntry {
   href: string
@@ -252,6 +246,13 @@ export function DropdownMenuExamples(handle: Handle<{ stylesheets: string[]; scr
               <ThemeMenu name="Editor theme" defaultValue="light" />
               <ThemeMenu name="Preview theme" defaultValue="dark" />
             </Example>
+            <Example
+              title="Account"
+              name="account"
+              description="A group its label names, an action, a link to another page and a separator."
+            >
+              <AccountMenu />
+            </Example>
           </div>
         </Section>
 
@@ -307,16 +308,37 @@ export function DropdownMenuExamples(handle: Handle<{ stylesheets: string[]; scr
             name="server-only"
             description="The browser opens it in the middle of the screen. Its choices do nothing."
           >
-            <DropdownMenu>
-              <DropdownMenuTrigger mix={button({ variant: 'outline' })}>Theme</DropdownMenuTrigger>
-              <DropdownMenuContent>
-                <DropdownMenuRadioGroup aria-label="Theme" defaultValue="light">
-                  <DropdownMenuRadioItem value="light">Light</DropdownMenuRadioItem>
-                  <DropdownMenuRadioItem value="dark">Dark</DropdownMenuRadioItem>
-                  <DropdownMenuRadioItem value="system">System</DropdownMenuRadioItem>
-                </DropdownMenuRadioGroup>
-              </DropdownMenuContent>
-            </DropdownMenu>
+            <menu.Context>
+              <button mix={[button({ variant: 'outline' }), menu.trigger()]}>Theme</button>
+              <div mix={menu.content()}>
+                <menu.RadioContext defaultValue="light">
+                  <div aria-label="Theme" mix={menu.radioGroup()}>
+                    <button mix={menu.radioItem({ value: 'light' })}>Light</button>
+                    <button mix={menu.radioItem({ value: 'dark' })}>Dark</button>
+                    <button mix={menu.radioItem({ value: 'system' })}>System</button>
+                  </div>
+                </menu.RadioContext>
+              </div>
+            </menu.Context>
+          </Example>
+          <Example
+            title="Native links"
+            name="server-links"
+            description="Its link follows without JavaScript, and its group is named by the ids the page writes."
+          >
+            <menu.Context>
+              <button mix={[button({ variant: 'outline' }), menu.trigger()]}>Help</button>
+              <div mix={menu.content()}>
+                <div aria-labelledby="help-label" mix={menu.group()}>
+                  <div id="help-label" mix={menu.label()}>
+                    Help
+                  </div>
+                  <a href="/echo?from=help" mix={menu.item()}>
+                    Guides
+                  </a>
+                </div>
+              </div>
+            </menu.Context>
           </Example>
         </Section>
       </main>

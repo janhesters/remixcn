@@ -6,12 +6,7 @@ import { css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { EllipsisIcon } from '#remixcn/lib/icons.tsx'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuLinkItem,
-  dropdownMenuTrigger,
-} from '#remixcn/ui/dropdown-menu.tsx'
+import { menu } from '#remixcn/ui/dropdown-menu.tsx'
 import {
   getSidebarContext,
   SidebarGroup,
@@ -48,26 +43,30 @@ export function NavMain(handle: Handle<{ items: NavMainItem[] }>) {
           <SidebarMenu>
             {handle.props.items.map((item) => (
               <SidebarMenuItem key={item.title}>
-                <DropdownMenu>
-                  <SidebarMenuButton mix={[styles.trigger, dropdownMenuTrigger()]}>
+                <menu.Context>
+                  <SidebarMenuButton mix={[styles.trigger, menu.trigger()]}>
                     {item.title}
                     <EllipsisIcon />
                   </SidebarMenuButton>
                   {item.items?.length ? (
-                    <DropdownMenuContent
-                      side={sidebar.isMobile ? 'bottom' : 'inline-end'}
-                      align={sidebar.isMobile ? 'end' : 'start'}
+                    <div
                       aria-label={item.title}
-                      mix={styles.menu}
+                      mix={[
+                        menu.content({
+                          side: sidebar.isMobile ? 'bottom' : 'inline-end',
+                          align: sidebar.isMobile ? 'end' : 'start',
+                        }),
+                        styles.menu,
+                      ]}
                     >
                       {item.items.map((sub) => (
-                        <DropdownMenuLinkItem key={sub.title} href={sub.url}>
+                        <a key={sub.title} href={sub.url} mix={menu.item()}>
                           {sub.title}
-                        </DropdownMenuLinkItem>
+                        </a>
                       ))}
-                    </DropdownMenuContent>
+                    </div>
                   ) : null}
-                </DropdownMenu>
+                </menu.Context>
               </SidebarMenuItem>
             ))}
           </SidebarMenu>

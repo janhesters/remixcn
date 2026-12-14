@@ -15,15 +15,7 @@ import { buttonGroup } from '../../../../registry/ui/button-group.tsx'
 import { Card, CardContent, CardFooter } from '../../../../registry/ui/card.tsx'
 import { Checkbox } from '../../../../registry/ui/checkbox.tsx'
 import { dialog, onDialogChange } from '../../../../registry/ui/dialog.tsx'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from '../../../../registry/ui/dropdown-menu.tsx'
+import { menu } from '../../../../registry/ui/dropdown-menu.tsx'
 import { field } from '../../../../registry/ui/field.tsx'
 import { input } from '../../../../registry/ui/input.tsx'
 import { inputGroup } from '../../../../registry/ui/input-group.tsx'
@@ -487,30 +479,33 @@ export const UiElements = clientEntry(import.meta.url, function UiElements(handl
               <span mix={styles.groupLabel}>Button Group</span>
               <span mix={styles.groupShort}>Group</span>
             </button>
-            <DropdownMenu>
-              <DropdownMenuTrigger aria-label="Conversation actions" mix={button({ variant: 'outline', size: 'icon' })}>
+            <menu.Context>
+              <button
+                aria-label="Conversation actions"
+                mix={[button({ variant: 'outline', size: 'icon' }), menu.trigger()]}
+              >
                 <ChevronUpIcon />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" side="top">
-                <DropdownMenuGroup>
-                  <DropdownMenuLabel>Quick Actions</DropdownMenuLabel>
-                  <DropdownMenuItem>Mute Conversation</DropdownMenuItem>
-                  <DropdownMenuItem>Mark as Read</DropdownMenuItem>
-                  <DropdownMenuItem>Block User</DropdownMenuItem>
-                </DropdownMenuGroup>
-                <DropdownMenuSeparator />
-                <DropdownMenuGroup>
-                  <DropdownMenuLabel>Conversation</DropdownMenuLabel>
-                  <DropdownMenuItem>Share Conversation</DropdownMenuItem>
-                  <DropdownMenuItem>Copy Conversation</DropdownMenuItem>
-                  <DropdownMenuItem>Report Conversation</DropdownMenuItem>
-                </DropdownMenuGroup>
-                <DropdownMenuSeparator />
-                <DropdownMenuGroup>
-                  <DropdownMenuItem variant="destructive">Delete Conversation</DropdownMenuItem>
-                </DropdownMenuGroup>
-              </DropdownMenuContent>
-            </DropdownMenu>
+              </button>
+              <div mix={menu.content({ align: 'end', side: 'top' })}>
+                <div mix={menu.group()}>
+                  <div mix={menu.label()}>Quick Actions</div>
+                  <button mix={menu.item()}>Mute Conversation</button>
+                  <button mix={menu.item()}>Mark as Read</button>
+                  <button mix={menu.item()}>Block User</button>
+                </div>
+                <hr mix={menu.separator()} />
+                <div mix={menu.group()}>
+                  <div mix={menu.label()}>Conversation</div>
+                  <button mix={menu.item()}>Share Conversation</button>
+                  <button mix={menu.item()}>Copy Conversation</button>
+                  <button mix={menu.item()}>Report Conversation</button>
+                </div>
+                <hr mix={menu.separator()} />
+                <div mix={menu.group()}>
+                  <button mix={menu.item({ variant: 'destructive' })}>Delete Conversation</button>
+                </div>
+              </div>
+            </menu.Context>
           </div>
           <Switch defaultChecked aria-label="Notifications" mix={styles.pushEnd} />
         </div>

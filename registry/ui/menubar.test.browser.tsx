@@ -15,7 +15,7 @@ import {
   MenubarSubContent,
   MenubarSubTrigger,
   MenubarTrigger,
-  dropdownMenuOpenChangeType,
+  MenuOpenChangeEvent,
 } from './menubar.tsx'
 import type { MenubarMenuProps, MenubarProps } from './menubar.tsx'
 
@@ -514,7 +514,7 @@ describe('Menubar in the browser', () => {
     // A listener cancels Edit's event, and the owner would open it: the owner isn't asked.
     mirror = true
     let veto = (event: Event) => event.preventDefault()
-    content('Edit').addEventListener(dropdownMenuOpenChangeType, veto)
+    content('Edit').addEventListener(MenuOpenChangeEvent.type, veto)
     newInvoice.focus()
     key('ArrowRight')
     await settle()
@@ -524,7 +524,7 @@ describe('Menubar in the browser', () => {
     assert.equal(document.activeElement, newInvoice)
 
     // Without the veto, the owner opens Edit, and only then is File asked to close.
-    content('Edit').removeEventListener(dropdownMenuOpenChangeType, veto)
+    content('Edit').removeEventListener(MenuOpenChangeEvent.type, veto)
     key('ArrowRight')
     await settle()
     assert.deepEqual(calls.splice(0), ['edit true list-navigation', 'file false sibling-open'])

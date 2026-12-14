@@ -13,12 +13,7 @@ import type { Handle } from 'remix/component'
 import { CheckIcon, ChevronDownIcon, CircleAlertIcon, CopyIcon, Icon } from '../../../../registry/lib/icons.tsx'
 import { visuallyHidden } from '../../../../registry/lib/styles.ts'
 import { button } from '../../../../registry/ui/button.tsx'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuLinkItem,
-  DropdownMenuTrigger,
-} from '../../../../registry/ui/dropdown-menu.tsx'
+import { menu } from '../../../../registry/ui/dropdown-menu.tsx'
 import { Popover, PopoverContent, PopoverTrigger } from '../../../../registry/ui/popover.tsx'
 
 import { pageActions } from './page-actions.ts'
@@ -186,29 +181,30 @@ export const CopyPage = clientEntry(import.meta.url, function CopyPage(handle: H
           {status}
         </span>
         <span data-docs-copy-page-separator="" aria-hidden="true"></span>
-        <DropdownMenu>
-          <DropdownMenuTrigger
+        <menu.Context>
+          <button
             aria-label="More page options"
             data-docs-copy-page-trigger="menu"
-            mix={button({ variant: 'secondary', size: 'icon-sm' })}
+            mix={[button({ variant: 'secondary', size: 'icon-sm' }), menu.trigger()]}
           >
             <ChevronDownIcon />
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" data-docs-copy-page-menu="">
+          </button>
+          <div data-docs-copy-page-menu="" mix={menu.content({ align: 'end' })}>
             {actions.map((action) => (
-              <DropdownMenuLinkItem
+              <a
                 key={action.id}
                 href={action.href}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-docs-page-action={action.id}
+                mix={menu.item()}
               >
                 <ActionIcon action={action} />
                 {action.label}
-              </DropdownMenuLinkItem>
+              </a>
             ))}
-          </DropdownMenuContent>
-        </DropdownMenu>
+          </div>
+        </menu.Context>
         <Popover>
           <PopoverTrigger
             aria-label="More page options"

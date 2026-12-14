@@ -6,7 +6,7 @@
 // Its icons are drawn by the preset's icon library, and its text in the
 // preset's local fonts, through create-assets.css. Its Read the docs link
 // opens the docs landing page in the editor's window, not inside the frame.
-import { clientEntry, css, on, ref } from 'remix/component'
+import { clientEntry, css, ref } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { defaultPreset, fontOptions, parsePresetCode } from '../../../../packages/cli/src/preset.ts'
@@ -15,18 +15,7 @@ import { resolvePreset } from '../../../../packages/cli/src/preset-theme.ts'
 import { badge } from '../../../../registry/ui/badge.tsx'
 import { button } from '../../../../registry/ui/button.tsx'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '../../../../registry/ui/card.tsx'
-import {
-  DropdownMenu,
-  DropdownMenuCheckboxItem,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuShortcut,
-  DropdownMenuTrigger,
-  dropdownMenuCheckedChangeType,
-} from '../../../../registry/ui/dropdown-menu.tsx'
+import { menu, onMenuCheckedChange } from '../../../../registry/ui/dropdown-menu.tsx'
 import { field } from '../../../../registry/ui/field.tsx'
 import { input } from '../../../../registry/ui/input.tsx'
 import { presetAppliedType } from './create-canvas.tsx'
@@ -155,33 +144,35 @@ export const CreateSample = clientEntry(import.meta.url, function CreateSample(h
                 <SearchIcon data-icon="inline-start" />
                 Preview
               </button>
-              <DropdownMenu>
-                <DropdownMenuTrigger mix={button({ variant: 'outline' })}>
+              <menu.Context>
+                <button mix={[button({ variant: 'outline' }), menu.trigger()]}>
                   <SettingsIcon data-icon="inline-start" />
                   Options
                   <ChevronDownIcon data-icon="inline-end" />
-                </DropdownMenuTrigger>
-                <DropdownMenuContent mix={styles.menu}>
-                  <DropdownMenuGroup>
-                    <DropdownMenuLabel>Project</DropdownMenuLabel>
-                    <DropdownMenuItem>
-                      Rename <DropdownMenuShortcut>F2</DropdownMenuShortcut>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem>Duplicate</DropdownMenuItem>
-                    <DropdownMenuCheckboxItem
-                      checked={notifications}
-                      mix={on(dropdownMenuCheckedChangeType, (event) => {
-                        notifications = event.checked
-                        void handle.update()
-                      })}
+                </button>
+                <div mix={[menu.content(), styles.menu]}>
+                  <div mix={menu.group()}>
+                    <div mix={menu.label()}>Project</div>
+                    <button mix={menu.item()}>
+                      Rename <span mix={menu.shortcut()}>F2</span>
+                    </button>
+                    <button mix={menu.item()}>Duplicate</button>
+                    <button
+                      mix={[
+                        menu.checkboxItem({ checked: notifications }),
+                        onMenuCheckedChange((event) => {
+                          notifications = event.checked
+                          void handle.update()
+                        }),
+                      ]}
                     >
                       Notifications
-                    </DropdownMenuCheckboxItem>
-                  </DropdownMenuGroup>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem variant="destructive">Delete</DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
+                    </button>
+                  </div>
+                  <hr mix={menu.separator()} />
+                  <button mix={menu.item({ variant: 'destructive' })}>Delete</button>
+                </div>
+              </menu.Context>
             </div>
             <div mix={styles.row}>
               <span mix={badge()}>Theme</span>

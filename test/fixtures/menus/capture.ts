@@ -135,7 +135,7 @@ const shots: Shot[] = [
     colorScheme: 'light',
     example: 'dropdown-parts',
     async prepare(page) {
-      await page.locator('[data-example="dropdown-parts"] [data-slot="dropdown-menu-trigger"]').click()
+      await page.locator('[data-example="dropdown-parts"] [aria-haspopup="menu"]:not([role])').click()
       await page.getByRole('menuitem', { name: 'Help center' }).hover()
     },
   },
@@ -160,7 +160,7 @@ const shots: Shot[] = [
       // The button stays down: the menu opened on the press, and the item under the pointer is the one a release runs.
       await pressAndHoldOver(
         page,
-        page.locator('[data-example="dropdown-parts"] [data-slot="dropdown-menu-trigger"]'),
+        page.locator('[data-example="dropdown-parts"] [aria-haspopup="menu"]:not([role])'),
         'Void invoice',
         'left',
       )
@@ -173,7 +173,7 @@ const shots: Shot[] = [
     example: 'dropdown-parts',
     async prepare(page) {
       // A click opens the menu with focus on it; E moves focus to Edit, and X goes on with the same name to Export.
-      await page.locator('[data-example="dropdown-parts"] [data-slot="dropdown-menu-trigger"]').click()
+      await page.locator('[data-example="dropdown-parts"] [aria-haspopup="menu"]:not([role])').click()
       await waitOpen(page, '[data-slot="dropdown-menu-content"]')
       await page.keyboard.type('ex')
       await page.waitForFunction(() => document.activeElement?.textContent?.trim() === 'Export')
