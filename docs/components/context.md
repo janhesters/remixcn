@@ -76,7 +76,7 @@ The header shows the title, the model, "used / limit" (or "used / ?") and a Prog
 | Upstream | RemixCN | Notes |
 | --- | --- | --- |
 | `HoverCard` with `HoverCardTrigger` rendered as an outline `Button`, `delay={10}`, `closeDelay={100}` | `Context` and `ContextTrigger` | `hoverCard.trigger()` replaces `render` |
-| `HoverCardContent` with the used tokens, the limit and `Progress aria-label="Context used"` | `ContextContent` and `ContextContentHeader` | The bar stops at 100; the text says how far past the limit |
+| `HoverCardContent` with the used tokens, the limit and a `progress()` bar with `aria-label="Context used"` | `ContextContent` and `ContextContentHeader` | The bar stops at 100; the text says how far past the limit |
 | The AI SDK Elements parts named in the migration prompt: `ContextContentBody`, `ContextContentFooter` and the usage parts | `ContextContentBody`, `ContextUsageRow`, `ContextContentFooter` | One row part with a `kind` in place of a part per kind |
 | `percent` computed by the caller | `getContextPercent()` | Unknown limits show "Context" and no bar |
 | AI SDK metadata | Not ported | You pass the numbers |
