@@ -8,7 +8,7 @@ import type { Handle } from 'remix/component'
 import { CheckIcon, ChevronDownIcon, CopyIcon, EllipsisIcon, Icon, SearchIcon, XIcon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import { ButtonGroup, ButtonGroupText } from '#remixcn/ui/button-group.tsx'
+import { buttonGroup } from '#remixcn/ui/button-group.tsx'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
 import {
   DropdownMenu,
@@ -1262,21 +1262,21 @@ export const InputGroupTextareas = clientEntry(import.meta.url, function InputGr
   )
 })
 
-/** An input group joined to text in a ButtonGroup. */
+/** An input group joined to text in a button group. */
 export const InputGroupInButtonGroup = clientEntry(import.meta.url, function InputGroupInButtonGroup() {
   return () => (
     <Field>
       <FieldLabel for="input-group-demo-domain">Custom domain</FieldLabel>
-      <ButtonGroup>
-        <ButtonGroupText>https://</ButtonGroupText>
+      <div mix={buttonGroup()}>
+        <div mix={buttonGroup.text()}>https://</div>
         <InputGroup>
           <InputGroupInput id="input-group-demo-domain" placeholder="acme" />
           <InputGroupAddon align="inline-end">
             <InfoIcon />
           </InputGroupAddon>
         </InputGroup>
-        <ButtonGroupText>.com</ButtonGroupText>
-      </ButtonGroup>
+        <div mix={buttonGroup.text()}>.com</div>
+      </div>
     </Field>
   )
 })

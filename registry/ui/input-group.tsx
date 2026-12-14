@@ -71,7 +71,7 @@ const groupRule = css(
       // A caller marks any part invalid, usually the control.
       '&:has([data-slot][aria-invalid="true"])': { borderColor: 'var(--destructive)' },
       [`&:has([data-slot][aria-invalid="true"]):has(${control}:focus-visible)`]: { outlineColor: 'var(--destructive)' },
-      // In a ButtonGroup, the group grows into the room the row gives it, from 8rem so the row
+      // In a button group, the group grows into the room the row gives it, from 8rem so the row
       // wraps only on a narrow screen, and draws its ring above its neighbors.
       ':where([data-slot="button-group"]) > &': { flex: '1 1 8rem', width: 'auto' },
       [`:where([data-slot="button-group"]) > &:has(${control}:focus-visible)`]: { zIndex: 1 },

@@ -8,7 +8,7 @@ import type { Handle, Props } from 'remix/component'
 import { InfoIcon } from '#remixcn/lib/icons.tsx'
 import { badge } from '#remixcn/ui/badge.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import { ButtonGroup } from '#remixcn/ui/button-group.tsx'
+import { buttonGroup } from '#remixcn/ui/button-group.tsx'
 import { Field, FieldDescription, FieldGroup, FieldLabel } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import type { InputType } from '#remixcn/ui/input.tsx'
@@ -254,10 +254,10 @@ export function InputButtonGroup() {
   return () => (
     <Field>
       <FieldLabel for="input-button-group">Search</FieldLabel>
-      <ButtonGroup mix={fullGroupStyles}>
+      <div mix={[buttonGroup(), fullGroupStyles]}>
         <input id="input-button-group" name="q" placeholder="Type to search..." mix={[input(), groupInputStyles]} />
         <button mix={button({ variant: 'outline' })}>Search</button>
-      </ButtonGroup>
+      </div>
     </Field>
   )
 }
