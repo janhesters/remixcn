@@ -1,22 +1,13 @@
 import { css, on } from 'remix/component'
-import type { Handle, RemixNode } from 'remix/component'
+import type { Handle, MixInput, RemixNode } from 'remix/component'
 import { render } from 'remix/component/test'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
-import {
-  NavigationMenu,
-  NavigationMenuContent,
-  NavigationMenuIndicator,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  NavigationMenuTrigger,
-  NavigationMenuValueChangeEvent,
-  navigationMenuValueChangeType,
-} from './navigation-menu.tsx'
-import type { NavigationMenuProps, NavigationMenuValueChangeReason } from './navigation-menu.tsx'
+import { mountMixins, serverHtml } from '../../test/mixin-mount.tsx'
+import { navMenu, NavigationMenuValueChangeEvent, onNavigationMenuValueChange } from './navigation-menu.tsx'
+import type { NavigationMenuContextProps, NavigationMenuValueChangeReason } from './navigation-menu.tsx'
 
 function mount(t: TestContext, node: RemixNode) {
   let result = render(node)
@@ -70,35 +61,72 @@ function focused() {
 
 const at = css({ position: 'fixed', left: '100px', top: '100px', margin: 0 })
 
-function Site(handle: Handle<Partial<NavigationMenuProps>>) {
-  return () => (
-    <div>
-      <NavigationMenu aria-label="Main" {...handle.props} mix={[at, handle.props.mix]}>
-        <NavigationMenuList>
-          <NavigationMenuItem value="invoices">
-            <NavigationMenuTrigger>Invoices</NavigationMenuTrigger>
-            <NavigationMenuContent>
-              <NavigationMenuLink href="#all" active>
-                All invoices
-              </NavigationMenuLink>
-              <NavigationMenuLink href="#drafts">Drafts</NavigationMenuLink>
-            </NavigationMenuContent>
-          </NavigationMenuItem>
-          <NavigationMenuItem value="customers">
-            <NavigationMenuTrigger>Customers</NavigationMenuTrigger>
-            <NavigationMenuContent>
-              <NavigationMenuLink href="#customers">All customers</NavigationMenuLink>
-            </NavigationMenuContent>
-          </NavigationMenuItem>
-          <NavigationMenuItem>
-            <NavigationMenuLink href="#reports">Reports</NavigationMenuLink>
-          </NavigationMenuItem>
-        </NavigationMenuList>
-        <NavigationMenuIndicator />
-      </NavigationMenu>
-      <button type="button">After</button>
-    </div>
-  )
+interface SiteProps extends Omit<NavigationMenuContextProps, 'children'> {
+  'aria-label'?: string
+  'aria-labelledby'?: string
+  /** Whether it renders the shared viewport (defaults to `true`). */
+  viewport?: boolean
+  mix?: MixInput<HTMLElement>
+}
+
+function Site(handle: Handle<SiteProps>) {
+  return () => {
+    let { 'aria-label': label = 'Main', 'aria-labelledby': labelledBy, viewport = true, mix, ...context } = handle.props
+    return (
+      <div>
+        <navMenu.Context {...context}>
+          <nav
+            aria-label={'aria-label' in handle.props ? handle.props['aria-label'] : label}
+            aria-labelledby={labelledBy}
+            mix={[navMenu.root(), at, mix]}
+          >
+            <ul mix={navMenu.list()}>
+              <li>
+                <button mix={navMenu.trigger({ value: 'invoices' })}>Invoices</button>
+                <navMenu.Portal>
+                  <div mix={navMenu.content({ value: 'invoices' })}>
+                    <a href="#all" mix={navMenu.link({ active: true })}>
+                      All invoices
+                    </a>
+                    <a href="#drafts" mix={navMenu.link()}>
+                      Drafts
+                    </a>
+                  </div>
+                </navMenu.Portal>
+              </li>
+              <li>
+                <button mix={navMenu.trigger({ value: 'customers' })}>Customers</button>
+                <navMenu.Portal>
+                  <div mix={navMenu.content({ value: 'customers' })}>
+                    <a href="#customers" mix={navMenu.link()}>
+                      All customers
+                    </a>
+                  </div>
+                </navMenu.Portal>
+              </li>
+              <li>
+                <a href="#reports" mix={navMenu.link()}>
+                  Reports
+                </a>
+              </li>
+            </ul>
+            <div mix={navMenu.indicator()} />
+            {viewport ? <div mix={navMenu.viewport()} /> : null}
+          </nav>
+        </navMenu.Context>
+        <button type="button">After</button>
+      </div>
+    )
+  }
+}
+
+/** The hidden words a panel's made name points at between its button and the menu, such as `in Main`, if it points at any. */
+function spoken(panel: HTMLElement) {
+  let connector = document.getElementById(`${panel.id}-name`)
+  let named = (panel.getAttribute('aria-labelledby') ?? '').split(' ').includes(`${panel.id}-name`)
+  if (!connector || !named) return undefined
+  assert.equal(connector.hidden, true, 'the words stay hidden')
+  return connector.textContent
 }
 
 function parts(container: ParentNode) {
@@ -311,7 +339,7 @@ describe('NavigationMenu in the browser', () => {
     assert.equal(panel.hasAttribute('aria-label'), false)
     assert.equal(panel.getAttribute('aria-labelledby')!.split(' ')[0], trigger('Invoices').id)
     assert.deepEqual(names(panel), ['Invoices', 'in Main'])
-    assert.equal(panel.querySelector('[hidden]')?.textContent, 'in Main', 'the words between them stay hidden')
+    assert.equal(spoken(panel), 'in Main', 'the words between them stay hidden')
     assert.deepEqual(names(content('Customers')), ['Customers', 'in Main'])
     assert.equal(container.querySelector('nav')!.getAttribute('aria-label'), 'Main', 'the menu keeps its own name')
 
@@ -331,40 +359,63 @@ describe('NavigationMenu in the browser', () => {
     await settle()
     let alone = parts(unnamed.container)
     assert.equal(alone.content('Invoices').getAttribute('aria-labelledby'), alone.trigger('Invoices').id)
-    assert.equal(alone.content('Invoices').querySelector('[hidden]'), null)
+    assert.equal(spoken(alone.content('Invoices')), undefined)
 
     let own = mount(
       t,
       <div>
         <span id="drafts-label">Draft invoices</span>
-        <NavigationMenu aria-label="Ledger">
-          <NavigationMenuList>
-            <NavigationMenuItem>
-              <NavigationMenuTrigger aria-label="Help">?</NavigationMenuTrigger>
-              <NavigationMenuContent>
-                <NavigationMenuLink href="#guides">Guides</NavigationMenuLink>
-              </NavigationMenuContent>
-            </NavigationMenuItem>
-            <NavigationMenuItem>
-              <NavigationMenuTrigger aria-labelledby="drafts-label">Drafts</NavigationMenuTrigger>
-              <NavigationMenuContent>
-                <NavigationMenuLink href="#drafts">All drafts</NavigationMenuLink>
-              </NavigationMenuContent>
-            </NavigationMenuItem>
-            <NavigationMenuItem>
-              <NavigationMenuTrigger>Archive</NavigationMenuTrigger>
-              <NavigationMenuContent aria-label="Archived invoices">
-                <NavigationMenuLink href="#archived">Archived</NavigationMenuLink>
-              </NavigationMenuContent>
-            </NavigationMenuItem>
-            <NavigationMenuItem>
-              <NavigationMenuTrigger>Export</NavigationMenuTrigger>
-              <NavigationMenuContent aria-labelledby="drafts-label">
-                <NavigationMenuLink href="#csv">CSV</NavigationMenuLink>
-              </NavigationMenuContent>
-            </NavigationMenuItem>
-          </NavigationMenuList>
-        </NavigationMenu>
+        <navMenu.Context>
+          <nav aria-label="Ledger" mix={navMenu.root()}>
+            <ul mix={navMenu.list()}>
+              <li>
+                <button aria-label="Help" mix={navMenu.trigger({ value: 'item-2' })}>
+                  ?
+                </button>
+                <navMenu.Portal>
+                  <div mix={navMenu.content({ value: 'item-2' })}>
+                    <a href="#guides" mix={navMenu.link()}>
+                      Guides
+                    </a>
+                  </div>
+                </navMenu.Portal>
+              </li>
+              <li>
+                <button aria-labelledby="drafts-label" mix={navMenu.trigger({ value: 'item-3' })}>
+                  Drafts
+                </button>
+                <navMenu.Portal>
+                  <div mix={navMenu.content({ value: 'item-3' })}>
+                    <a href="#drafts" mix={navMenu.link()}>
+                      All drafts
+                    </a>
+                  </div>
+                </navMenu.Portal>
+              </li>
+              <li>
+                <button mix={navMenu.trigger({ value: 'item-4' })}>Archive</button>
+                <navMenu.Portal>
+                  <div aria-label="Archived invoices" mix={navMenu.content({ value: 'item-4' })}>
+                    <a href="#archived" mix={navMenu.link()}>
+                      Archived
+                    </a>
+                  </div>
+                </navMenu.Portal>
+              </li>
+              <li>
+                <button mix={navMenu.trigger({ value: 'item-5' })}>Export</button>
+                <navMenu.Portal>
+                  <div aria-labelledby="drafts-label" mix={navMenu.content({ value: 'item-5' })}>
+                    <a href="#csv" mix={navMenu.link()}>
+                      CSV
+                    </a>
+                  </div>
+                </navMenu.Portal>
+              </li>
+            </ul>
+            <div mix={navMenu.viewport()} />
+          </nav>
+        </navMenu.Context>
       </div>,
     )
     await settle()
@@ -383,7 +434,7 @@ describe('NavigationMenu in the browser', () => {
     assert.deepEqual(names(panels('Drafts')), ['Draft invoices', 'in Ledger'])
     assert.equal(panels('Archive').getAttribute('aria-label'), 'Archived invoices')
     assert.equal(panels('Archive').hasAttribute('aria-labelledby'), false)
-    assert.equal(panels('Archive').querySelector('[hidden]'), null)
+    assert.equal(spoken(panels('Archive')), undefined)
     assert.equal(panels('Export').getAttribute('aria-labelledby'), 'drafts-label')
     assert.equal(panels('Export').hasAttribute('aria-label'), false)
   })
@@ -394,74 +445,126 @@ describe('NavigationMenu in the browser', () => {
       <div>
         <span id="month-word">Monthly</span>
         <span id="totals-word">totals</span>
-        <NavigationMenu aria-label="Ledger">
-          <NavigationMenuList>
-            <NavigationMenuItem>
-              <NavigationMenuTrigger id="reports-button">Reports</NavigationMenuTrigger>
-              <NavigationMenuContent>
-                <NavigationMenuLink href="#revenue">Revenue</NavigationMenuLink>
-              </NavigationMenuContent>
-            </NavigationMenuItem>
-            <NavigationMenuItem>
-              <NavigationMenuTrigger id="  ">Spaced</NavigationMenuTrigger>
-              <NavigationMenuContent>
-                <NavigationMenuLink href="#spaced">Spaced</NavigationMenuLink>
-              </NavigationMenuContent>
-            </NavigationMenuItem>
-            <NavigationMenuItem>
-              <NavigationMenuTrigger aria-labelledby="gone-one gone-two">Drafts</NavigationMenuTrigger>
-              <NavigationMenuContent>
-                <NavigationMenuLink href="#drafts">All drafts</NavigationMenuLink>
-              </NavigationMenuContent>
-            </NavigationMenuItem>
-            <NavigationMenuItem>
-              <NavigationMenuTrigger aria-label="Search" aria-labelledby="gone-one">
-                ⌕
-              </NavigationMenuTrigger>
-              <NavigationMenuContent>
-                <NavigationMenuLink href="#find">Find</NavigationMenuLink>
-              </NavigationMenuContent>
-            </NavigationMenuItem>
-            <NavigationMenuItem>
-              <NavigationMenuTrigger aria-labelledby="gone-one month-word gone-two totals-word">
-                Summary
-              </NavigationMenuTrigger>
-              <NavigationMenuContent>
-                <NavigationMenuLink href="#summary">By month</NavigationMenuLink>
-              </NavigationMenuContent>
-            </NavigationMenuItem>
-            <NavigationMenuItem>
-              <NavigationMenuTrigger>Customers</NavigationMenuTrigger>
-              <NavigationMenuContent aria-label={undefined} aria-labelledby={undefined}>
-                <NavigationMenuLink href="#customers">Customer list</NavigationMenuLink>
-              </NavigationMenuContent>
-            </NavigationMenuItem>
-            <NavigationMenuItem>
-              <NavigationMenuTrigger>Vendors</NavigationMenuTrigger>
-              <NavigationMenuContent aria-label="" aria-labelledby="">
-                <NavigationMenuLink href="#vendors">Vendor list</NavigationMenuLink>
-              </NavigationMenuContent>
-            </NavigationMenuItem>
-            <NavigationMenuItem>
-              <NavigationMenuTrigger>Taxes</NavigationMenuTrigger>
-              <NavigationMenuContent aria-label="  " aria-labelledby={' \t'}>
-                <NavigationMenuLink href="#taxes">Tax rates</NavigationMenuLink>
-              </NavigationMenuContent>
-            </NavigationMenuItem>
-            <NavigationMenuItem>
-              <NavigationMenuTrigger>Refunds</NavigationMenuTrigger>
-              <NavigationMenuContent aria-label="Refund history" aria-labelledby=" ">
-                <NavigationMenuLink href="#refunds">Past refunds</NavigationMenuLink>
-              </NavigationMenuContent>
-            </NavigationMenuItem>
-            <NavigationMenuItem>
-              <NavigationMenuTrigger>Payouts</NavigationMenuTrigger>
-              <NavigationMenuContent aria-label="" aria-labelledby="month-word">
-                <NavigationMenuLink href="#payouts">Payout dates</NavigationMenuLink>
-              </NavigationMenuContent>
-            </NavigationMenuItem>
-          </NavigationMenuList>
-        </NavigationMenu>
+        <navMenu.Context>
+          <nav aria-label="Ledger" mix={navMenu.root()}>
+            <ul mix={navMenu.list()}>
+              <li>
+                <button id="reports-button" mix={navMenu.trigger({ value: 'item-6' })}>
+                  Reports
+                </button>
+                <navMenu.Portal>
+                  <div mix={navMenu.content({ value: 'item-6' })}>
+                    <a href="#revenue" mix={navMenu.link()}>
+                      Revenue
+                    </a>
+                  </div>
+                </navMenu.Portal>
+              </li>
+              <li>
+                <button id="  " mix={navMenu.trigger({ value: 'item-7' })}>
+                  Spaced
+                </button>
+                <navMenu.Portal>
+                  <div mix={navMenu.content({ value: 'item-7' })}>
+                    <a href="#spaced" mix={navMenu.link()}>
+                      Spaced
+                    </a>
+                  </div>
+                </navMenu.Portal>
+              </li>
+              <li>
+                <button aria-labelledby="gone-one gone-two" mix={navMenu.trigger({ value: 'item-8' })}>
+                  Drafts
+                </button>
+                <navMenu.Portal>
+                  <div mix={navMenu.content({ value: 'item-8' })}>
+                    <a href="#drafts" mix={navMenu.link()}>
+                      All drafts
+                    </a>
+                  </div>
+                </navMenu.Portal>
+              </li>
+              <li>
+                <button aria-label="Search" aria-labelledby="gone-one" mix={navMenu.trigger({ value: 'item-9' })}>
+                  ⌕
+                </button>
+                <navMenu.Portal>
+                  <div mix={navMenu.content({ value: 'item-9' })}>
+                    <a href="#find" mix={navMenu.link()}>
+                      Find
+                    </a>
+                  </div>
+                </navMenu.Portal>
+              </li>
+              <li>
+                <button
+                  aria-labelledby="gone-one month-word gone-two totals-word"
+                  mix={navMenu.trigger({ value: 'item-10' })}
+                >
+                  Summary
+                </button>
+                <navMenu.Portal>
+                  <div mix={navMenu.content({ value: 'item-10' })}>
+                    <a href="#summary" mix={navMenu.link()}>
+                      By month
+                    </a>
+                  </div>
+                </navMenu.Portal>
+              </li>
+              <li>
+                <button mix={navMenu.trigger({ value: 'item-11' })}>Customers</button>
+                <navMenu.Portal>
+                  <div aria-label={undefined} aria-labelledby={undefined} mix={navMenu.content({ value: 'item-11' })}>
+                    <a href="#customers" mix={navMenu.link()}>
+                      Customer list
+                    </a>
+                  </div>
+                </navMenu.Portal>
+              </li>
+              <li>
+                <button mix={navMenu.trigger({ value: 'item-12' })}>Vendors</button>
+                <navMenu.Portal>
+                  <div aria-label="" aria-labelledby="" mix={navMenu.content({ value: 'item-12' })}>
+                    <a href="#vendors" mix={navMenu.link()}>
+                      Vendor list
+                    </a>
+                  </div>
+                </navMenu.Portal>
+              </li>
+              <li>
+                <button mix={navMenu.trigger({ value: 'item-13' })}>Taxes</button>
+                <navMenu.Portal>
+                  <div aria-label="  " aria-labelledby={' \t'} mix={navMenu.content({ value: 'item-13' })}>
+                    <a href="#taxes" mix={navMenu.link()}>
+                      Tax rates
+                    </a>
+                  </div>
+                </navMenu.Portal>
+              </li>
+              <li>
+                <button mix={navMenu.trigger({ value: 'item-14' })}>Refunds</button>
+                <navMenu.Portal>
+                  <div aria-label="Refund history" aria-labelledby=" " mix={navMenu.content({ value: 'item-14' })}>
+                    <a href="#refunds" mix={navMenu.link()}>
+                      Past refunds
+                    </a>
+                  </div>
+                </navMenu.Portal>
+              </li>
+              <li>
+                <button mix={navMenu.trigger({ value: 'item-15' })}>Payouts</button>
+                <navMenu.Portal>
+                  <div aria-label="" aria-labelledby="month-word" mix={navMenu.content({ value: 'item-15' })}>
+                    <a href="#payouts" mix={navMenu.link()}>
+                      Payout dates
+                    </a>
+                  </div>
+                </navMenu.Portal>
+              </li>
+            </ul>
+            <div mix={navMenu.viewport()} />
+          </nav>
+        </navMenu.Context>
       </div>,
     )
     await settle()
@@ -491,36 +594,51 @@ describe('NavigationMenu in the browser', () => {
     for (let text of ['Customers', 'Vendors', 'Taxes']) {
       assert.deepEqual(refs(text), [button(text).id, connector(text)], text)
       assert.equal(panel(text).hasAttribute('aria-label'), false, text)
-      assert.equal(panel(text).querySelector('[hidden]')?.textContent, 'in Ledger', text)
+      assert.equal(spoken(panel(text)), 'in Ledger', text)
     }
     assert.equal(panel('Refunds').getAttribute('aria-label'), 'Refund history')
     assert.equal(panel('Refunds').hasAttribute('aria-labelledby'), false)
     assert.equal(panel('Payouts').getAttribute('aria-labelledby'), 'month-word')
     assert.equal(panel('Payouts').hasAttribute('aria-label'), false)
-    assert.equal(panel('Payouts').querySelector('[hidden]'), null)
+    assert.equal(spoken(panel('Payouts')), undefined)
   })
 
   it('follows its button’s label references in the name it makes while its panel is open', async (t) => {
     let { container } = mount(
       t,
       <div>
-        <NavigationMenu aria-label="Ledger">
-          <NavigationMenuList>
-            <NavigationMenuItem>
-              <NavigationMenuTrigger aria-labelledby="unsent-word drafts-word">Drafts</NavigationMenuTrigger>
-              <NavigationMenuContent>
-                <NavigationMenuLink href="#drafts">All drafts</NavigationMenuLink>
-                <NavigationMenuLink href="#sent">Sent</NavigationMenuLink>
-              </NavigationMenuContent>
-            </NavigationMenuItem>
-            <NavigationMenuItem>
-              <NavigationMenuTrigger>Archive</NavigationMenuTrigger>
-              <NavigationMenuContent aria-labelledby="unsent-word">
-                <NavigationMenuLink href="#archived">Archived</NavigationMenuLink>
-              </NavigationMenuContent>
-            </NavigationMenuItem>
-          </NavigationMenuList>
-        </NavigationMenu>
+        <navMenu.Context>
+          <nav aria-label="Ledger" mix={navMenu.root()}>
+            <ul mix={navMenu.list()}>
+              <li>
+                <button aria-labelledby="unsent-word drafts-word" mix={navMenu.trigger({ value: 'item-16' })}>
+                  Drafts
+                </button>
+                <navMenu.Portal>
+                  <div mix={navMenu.content({ value: 'item-16' })}>
+                    <a href="#drafts" mix={navMenu.link()}>
+                      All drafts
+                    </a>
+                    <a href="#sent" mix={navMenu.link()}>
+                      Sent
+                    </a>
+                  </div>
+                </navMenu.Portal>
+              </li>
+              <li>
+                <button mix={navMenu.trigger({ value: 'item-17' })}>Archive</button>
+                <navMenu.Portal>
+                  <div aria-labelledby="unsent-word" mix={navMenu.content({ value: 'item-17' })}>
+                    <a href="#archived" mix={navMenu.link()}>
+                      Archived
+                    </a>
+                  </div>
+                </navMenu.Portal>
+              </li>
+            </ul>
+            <div mix={navMenu.viewport()} />
+          </nav>
+        </navMenu.Context>
       </div>,
     )
     await settle()
@@ -572,7 +690,7 @@ describe('NavigationMenu in the browser', () => {
       return () => (
         <Site
           value={value}
-          mix={on(navigationMenuValueChangeType, (event) => {
+          mix={onNavigationMenuValueChange((event) => {
             assert.ok(event instanceof NavigationMenuValueChangeEvent)
             changes.push([event.value, event.reason])
             if (event.value === 'customers') return
@@ -611,16 +729,23 @@ describe('NavigationMenu in the browser', () => {
           <Site />
         </fieldset>
         <fieldset>
-          <NavigationMenu aria-label="Later" delay={60}>
-            <NavigationMenuList>
-              <NavigationMenuItem>
-                <NavigationMenuTrigger>Billing</NavigationMenuTrigger>
-                <NavigationMenuContent>
-                  <NavigationMenuLink href="#billing">Billing</NavigationMenuLink>
-                </NavigationMenuContent>
-              </NavigationMenuItem>
-            </NavigationMenuList>
-          </NavigationMenu>
+          <navMenu.Context delay={60}>
+            <nav aria-label="Later" mix={navMenu.root()}>
+              <ul mix={navMenu.list()}>
+                <li>
+                  <button mix={navMenu.trigger({ value: 'item-18' })}>Billing</button>
+                  <navMenu.Portal>
+                    <div mix={navMenu.content({ value: 'item-18' })}>
+                      <a href="#billing" mix={navMenu.link()}>
+                        Billing
+                      </a>
+                    </div>
+                  </navMenu.Portal>
+                </li>
+              </ul>
+              <div mix={navMenu.viewport()} />
+            </nav>
+          </navMenu.Context>
         </fieldset>
       </div>,
     )
@@ -652,20 +777,27 @@ describe('NavigationMenu in the browser', () => {
     let { container } = mount(
       t,
       <div mix={on('click', (event) => event.preventDefault())}>
-        <NavigationMenu>
-          <NavigationMenuList>
-            <NavigationMenuItem>
-              <NavigationMenuTrigger>Invoices</NavigationMenuTrigger>
-              <NavigationMenuContent>
-                <NavigationMenuLink href="#all">All invoices</NavigationMenuLink>
-                <NavigationMenuLink href="#drafts" closeOnClick>
-                  Drafts
-                </NavigationMenuLink>
-              </NavigationMenuContent>
-              <NavigationMenuIndicator />
-            </NavigationMenuItem>
-          </NavigationMenuList>
-        </NavigationMenu>
+        <navMenu.Context>
+          <nav mix={navMenu.root()}>
+            <ul mix={navMenu.list()}>
+              <li>
+                <button mix={navMenu.trigger({ value: 'item-19' })}>Invoices</button>
+                <navMenu.Portal>
+                  <div mix={navMenu.content({ value: 'item-19' })}>
+                    <a href="#all" mix={navMenu.link()}>
+                      All invoices
+                    </a>
+                    <a href="#drafts" mix={navMenu.link({ closeOnClick: true })}>
+                      Drafts
+                    </a>
+                  </div>
+                </navMenu.Portal>
+                <div mix={navMenu.indicator({ value: 'item-19' })} />
+              </li>
+            </ul>
+            <div mix={navMenu.viewport()} />
+          </nav>
+        </navMenu.Context>
       </div>,
     )
     await settle()
@@ -688,7 +820,7 @@ describe('NavigationMenu in the browser', () => {
     let { container } = mount(t, <Site />)
     await settle()
     let { trigger, content } = parts(container)
-    let positioners = container.querySelectorAll<HTMLElement>('[data-slot="navigation-menu-positioner"]')
+    let positioners = container.querySelectorAll<HTMLElement>('[data-slot="navigation-menu-viewport"]')
     assert.equal(positioners.length, 1)
     let positioner = positioners[0]!
     assert.equal(positioner.getAttribute('aria-hidden'), 'true')
@@ -724,7 +856,7 @@ describe('NavigationMenu in the browser', () => {
     let { container } = mount(t, <Site viewport={false} />)
     await settle()
     let { trigger, content } = parts(container)
-    assert.equal(container.querySelector('[data-slot="navigation-menu-positioner"]'), null)
+    assert.equal(container.querySelector('[data-slot="navigation-menu-viewport"]'), null)
 
     press(trigger('Invoices'))
     await settle()
@@ -754,7 +886,7 @@ describe('NavigationMenu in the browser', () => {
 
     set(true)
     await settle()
-    let positioner = container.querySelector<HTMLElement>('[data-slot="navigation-menu-positioner"]')!
+    let positioner = container.querySelector<HTMLElement>('[data-slot="navigation-menu-viewport"]')!
     assert.deepEqual(openPanels(container), ['All invoices'])
     assert.ok(invoices.hasAttribute('data-viewport'))
     assert.ok(positioner.matches(':popover-open'), 'the shared surface shows')
@@ -764,7 +896,7 @@ describe('NavigationMenu in the browser', () => {
 
     set(false)
     await settle()
-    assert.equal(container.querySelector('[data-slot="navigation-menu-positioner"]'), null)
+    assert.equal(container.querySelector('[data-slot="navigation-menu-viewport"]'), null)
     assert.deepEqual(openPanels(container), ['All invoices'])
     assert.equal(invoices.hasAttribute('data-viewport'), false, 'the panel draws its own surface again')
     assert.equal(focused(), 'All invoices')
@@ -776,7 +908,7 @@ describe('NavigationMenu in the browser', () => {
     t.after(() => {
       root.style.fontSize = fontSize
     })
-    let { container } = mount(t, <Site mix={css({ width: '260px' })} />)
+    let { container } = mount(t, <Site mix={css({ width: '200px' })} />)
     await settle()
     let { trigger } = parts(container)
     let indicator = container.querySelector<HTMLElement>('[data-slot="navigation-menu-indicator"]')!
@@ -831,7 +963,7 @@ describe('NavigationMenu closing', () => {
     let { container } = mount(t, <Site />)
     await settle()
     let { trigger, content } = parts(container)
-    let surface = container.querySelector<HTMLElement>('[data-slot="navigation-menu-positioner"]')!
+    let surface = container.querySelector<HTMLElement>('[data-slot="navigation-menu-viewport"]')!
 
     press(trigger('Invoices'))
     await settle(250)
@@ -866,7 +998,7 @@ describe('NavigationMenu closing', () => {
     let { container } = mount(t, <Site />)
     await settle()
     let { trigger, content } = parts(container)
-    let surface = container.querySelector<HTMLElement>('[data-slot="navigation-menu-positioner"]')!
+    let surface = container.querySelector<HTMLElement>('[data-slot="navigation-menu-viewport"]')!
 
     press(trigger('Invoices'))
     await settle(250)
@@ -882,5 +1014,222 @@ describe('NavigationMenu closing', () => {
     await wait(250)
     assert.ok(surface.matches(':popover-open'), 'the first fade hid nothing')
     assert.equal(surface.offsetWidth, content('Customers').offsetWidth)
+  })
+})
+
+describe('navMenu.trigger(), navMenu.content() and navMenu.link() on plain elements', () => {
+  let reasons: NavigationMenuValueChangeReason[] = []
+  let menu = (element: RemixNode, { value = 'invoices', panel = true } = {}) => (
+    <navMenu.Context>
+      <nav
+        aria-label="Billing"
+        mix={[navMenu.root(), onNavigationMenuValueChange((event) => void reasons.push(event.reason))]}
+      >
+        <ul mix={navMenu.list()}>
+          <li>
+            {element}
+            {panel ? (
+              <div mix={navMenu.content({ value })}>
+                <a href="#all-invoices" mix={navMenu.link()}>
+                  All invoices
+                </a>
+              </div>
+            ) : null}
+          </li>
+        </ul>
+      </nav>
+    </navMenu.Context>
+  )
+
+  it("hydrates the server's section link as one link, which shows its panel once the script runs", async (t) => {
+    let link = (
+      <a href="#invoices" mix={navMenu.trigger({ value: 'invoices' })}>
+        Invoices
+      </a>
+    )
+    let html = await serverHtml(link, menu)
+    let tag = /<a[^>]*data-slot="navigation-menu-trigger"[^>]*>/.exec(html)?.[0] ?? ''
+    assert.match(tag, /href="#invoices"/)
+    assert.doesNotMatch(tag, /popovertarget|role=|type=|aria-expanded/)
+
+    let mount = await mountMixins<HTMLAnchorElement>(t, link, { within: menu, server: true })
+    await settle()
+    assert.equal(mount.container.querySelectorAll('a[href="#invoices"]').length, 1, 'one link after hydration')
+    assert.equal(mount.element.getAttribute('href'), '#invoices')
+    assert.equal(mount.element.getAttribute('role'), 'button')
+    assert.equal(mount.element.getAttribute('aria-expanded'), 'false')
+
+    let followed: boolean[] = []
+    let watch = (event: Event) => void followed.push(!event.defaultPrevented)
+    document.addEventListener('click', watch)
+    t.after(() => document.removeEventListener('click', watch))
+    press(mount.element)
+    await settle()
+    assert.deepEqual(followed, [false], 'the press stays on the page')
+    assert.deepEqual(openPanels(mount.container), ['All invoices'])
+    assert.equal(mount.element.getAttribute('aria-expanded'), 'true')
+  })
+
+  it('presses a link trigger once, as Space comes up, however long the key is held', async (t) => {
+    let mount = await mountMixins<HTMLAnchorElement>(
+      t,
+      <a href="#invoices" mix={navMenu.trigger({ value: 'invoices' })}>
+        Invoices
+      </a>,
+      { within: menu },
+    )
+    await settle()
+    mount.element.focus()
+    let space = (type: string, repeat = false) =>
+      mount.element.dispatchEvent(new KeyboardEvent(type, { key: ' ', bubbles: true, cancelable: true, repeat }))
+
+    space('keydown')
+    space('keydown', true)
+    space('keydown', true)
+    await settle()
+    assert.deepEqual(openPanels(mount.container), [], 'nothing opens while the key is held')
+    space('keyup')
+    await settle()
+    assert.deepEqual(openPanels(mount.container), ['All invoices'])
+
+    space('keydown')
+    space('keydown', true)
+    space('keyup')
+    await settle()
+    assert.deepEqual(openPanels(mount.container), [], 'the next press closes it')
+    space('keyup')
+    await settle()
+    assert.deepEqual(openPanels(mount.container), [], 'a release without its press does nothing')
+  })
+
+  it('gives a plain button the native popover target until it runs, follows a changed value, and closes once it goes', async (t) => {
+    reasons = []
+    let html = await serverHtml(<button mix={navMenu.trigger({ value: 'invoices' })}>Invoices</button>, menu)
+    let tag = /<button[^>]*data-slot="navigation-menu-trigger"[^>]*>/.exec(html)?.[0] ?? ''
+    assert.match(tag, /type="button"/)
+    assert.match(tag, /popovertarget="[^"]+"/)
+
+    let within = (element: RemixNode) => (
+      <navMenu.Context>
+        <nav
+          aria-label="Billing"
+          mix={[navMenu.root(), onNavigationMenuValueChange((event) => void reasons.push(event.reason))]}
+        >
+          <ul mix={navMenu.list()}>
+            <li>
+              {element}
+              <div mix={navMenu.content({ value: 'invoices' })}>
+                <a href="#all-invoices">All invoices</a>
+              </div>
+              <div mix={navMenu.content({ value: 'customers' })}>
+                <a href="#all-customers">All customers</a>
+              </div>
+            </li>
+          </ul>
+        </nav>
+      </navMenu.Context>
+    )
+    let mount = await mountMixins<HTMLButtonElement>(
+      t,
+      <button mix={navMenu.trigger({ value: 'invoices' })}>Invoices</button>,
+      { within, server: true },
+    )
+    await settle()
+    assert.equal(mount.element.hasAttribute('popovertarget'), false, 'the script opens it once it runs')
+    let invoices = mount.element.getAttribute('aria-controls')!
+
+    await mount.update({ element: <button mix={navMenu.trigger({ value: 'customers' })}>Invoices</button> })
+    await settle()
+    assert.notEqual(mount.element.getAttribute('aria-controls'), invoices)
+    press(mount.element)
+    await settle()
+    assert.deepEqual(openPanels(mount.container), ['All customers'])
+
+    await mount.unmount()
+    await settle()
+    assert.deepEqual(reasons, ['trigger-press', 'trigger-removed'], JSON.stringify(reasons))
+    assert.deepEqual(
+      [...document.querySelectorAll('[data-slot="navigation-menu-content"]:popover-open')].map(
+        (panel) => panel.textContent,
+      ),
+      [],
+    )
+  })
+
+  it('marks a plain link current as its option changes, and closes the menu on a click only when asked', async (t) => {
+    let mount = await mountMixins<HTMLAnchorElement>(
+      t,
+      <a href="#drafts" mix={navMenu.link()}>
+        Drafts
+      </a>,
+      {
+        within: (element) => (
+          <navMenu.Context>
+            <nav aria-label="Billing" mix={navMenu.root()}>
+              <ul mix={navMenu.list()}>
+                <li>
+                  <button mix={navMenu.trigger({ value: 'invoices' })}>Invoices</button>
+                  <div mix={navMenu.content({ value: 'invoices' })}>{element}</div>
+                </li>
+              </ul>
+            </nav>
+          </navMenu.Context>
+        ),
+      },
+    )
+    await settle()
+    assert.equal(mount.element.hasAttribute('aria-current'), false)
+    await mount.update({
+      element: (
+        <a href="#drafts" mix={navMenu.link({ active: true })}>
+          Drafts
+        </a>
+      ),
+    })
+    assert.equal(mount.element.getAttribute('aria-current'), 'page')
+
+    let button = mount.container.querySelector('button')!
+    press(button)
+    await settle()
+    mount.element.addEventListener('click', (event) => event.preventDefault(), { once: true })
+    mount.element.click()
+    await settle()
+    assert.deepEqual(openPanels(mount.container), ['Drafts'], 'a link stays in its open panel by default')
+
+    await mount.update({
+      element: (
+        <a href="#drafts" mix={navMenu.link({ active: true, closeOnClick: true })}>
+          Drafts
+        </a>
+      ),
+    })
+    mount.element.addEventListener('click', (event) => event.preventDefault(), { once: true })
+    mount.element.click()
+    await settle()
+    assert.deepEqual(openPanels(mount.container), [])
+  })
+
+  it('lets a css() mixed in after a panel win over its look', async (t) => {
+    let mount = await mountMixins(
+      t,
+      <div mix={[navMenu.content({ value: 'invoices' }), css({ backgroundColor: 'rgb(0, 120, 0)' })]}>
+        <a href="#all-invoices">All invoices</a>
+      </div>,
+      {
+        within: (element) =>
+          menu(
+            <>
+              <button mix={navMenu.trigger({ value: 'invoices' })}>Invoices</button>
+              {element}
+            </>,
+            { panel: false },
+          ),
+      },
+    )
+    await settle()
+    press(mount.container.querySelector('button')!)
+    await settle()
+    assert.ok(mount.element.matches(':popover-open'))
+    assert.equal(getComputedStyle(mount.element).backgroundColor, 'rgb(0, 120, 0)')
   })
 })

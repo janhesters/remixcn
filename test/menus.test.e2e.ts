@@ -499,7 +499,7 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     // One shared surface lies under the open panel, and follows it to the next.
     await page.waitForFunction(() => {
       let root = document.querySelector('[data-example="navigation-basic"]')!
-      let surfaces = root.querySelectorAll('[data-slot="navigation-menu-positioner"]')
+      let surfaces = root.querySelectorAll('[data-slot="navigation-menu-viewport"]')
       let expanded = root.querySelector('[data-slot="navigation-menu-trigger"][aria-expanded="true"]')
       let open = document.getElementById(expanded?.getAttribute('aria-controls') ?? '')
       if (open?.parentElement !== document.body) return false
@@ -998,6 +998,42 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     assert.equal(new URL(static_.url()).hash, '#help')
   })
 
+  it('follow a navigation trigger on a link to its section without JavaScript, and show its panel once it runs', async (t) => {
+    let { page, newPage } = await open(t)
+    // A page without JavaScript never answers the watchdog's checks.
+    let static_ = await newPage('static', { javaScriptEnabled: false }, { watchdog: false })
+    await static_.goto('/')
+
+    let fallback = example(static_, 'navigation-section-links').getByRole('link', { name: 'Customers' })
+    assert.equal(await fallback.getAttribute('aria-expanded'), null)
+    await fallback.click()
+    assert.equal(new URL(static_.url()).hash, '#section-customers')
+    assert.equal(
+      await static_.locator(':target').textContent(),
+      'Customers: the section the button leads to.',
+      'the reader reaches the section',
+    )
+
+    let sections = example(page, 'navigation-section-links')
+    let customers = sections.getByRole('button', { name: 'Customers' })
+    assert.equal(await customers.getAttribute('href'), '#section-customers', 'it keeps its link for a new tab')
+    await customers.click()
+    let panel = await popupOf(page, customers)
+    await waitOpen(page, panel)
+    assert.equal(new URL(page.url()).hash, '', 'a press shows the panel and stays on the page')
+    assert.equal(await customers.getAttribute('aria-expanded'), 'true')
+    assert.deepEqual(await findAccessibilityViolations(page), [], 'section links')
+
+    await page.keyboard.press('Escape')
+    await waitOpen(page, panel, false)
+    await customers.focus()
+    await page.keyboard.press('Space')
+    await waitOpen(page, panel)
+    await page.keyboard.press('Enter')
+    await waitOpen(page, panel, false)
+    assert.equal(new URL(page.url()).hash, '')
+  })
+
   it('keep the one open menubar menu when it refuses a switch, by pointer and keys, and switch once it lets go', async (t) => {
     let { page } = await open(t)
     let menubar = example(page, 'menubar-controlled')
@@ -1132,9 +1168,7 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     await page.evaluate(() => {
       let samples: Array<{ bottom: number; right: number; left: number; opacity: number }> = []
       ;(window as unknown as { samples: typeof samples }).samples = samples
-      let surface = document.querySelector(
-        '[data-example="navigation-basic"] [data-slot="navigation-menu-positioner"]',
-      )!
+      let surface = document.querySelector('[data-example="navigation-basic"] [data-slot="navigation-menu-viewport"]')!
       // The part of each open panel that shows, past the surface's edges, on every frame.
       let sample = () => {
         let edge = surface.getBoundingClientRect()
