@@ -20,7 +20,7 @@ import { createRequestListener } from 'remix/node-fetch-server'
 import { createStaticSite } from '../apps/docs/preview.ts'
 import { homepage } from '../packages/cli/src/homepage.ts'
 import { configSchemaUrl, defaultRegistryUrl } from '../packages/cli/src/project.ts'
-import { buildMatrix, reportPath } from './conformance.ts'
+import { generateReport, narrativePath, reportFile } from './conformance.ts'
 import {
   checkPackageCredentials,
   checkPackedFiles,
@@ -38,6 +38,7 @@ import { checksumList, listFiles, sha256 } from './site-checksums.ts'
 import { tsc } from './typescript.ts'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
+const repository = 'https://github.com/janhesters/remixcn'
 const cli = join(root, 'packages/cli')
 /** Marks a release build, so the next build replaces it and never another folder. */
 const marker = '.remixcn-release'
@@ -368,11 +369,15 @@ async function release(out: string, allowDirty: boolean) {
   if (versionProblems.length > 0) fail(...versionProblems)
   step(`Source: ${commit}${dirty ? ', with uncommitted changes' : ''}`)
 
-  let conformance = buildMatrix()
-  if (conformance.problems.length > 0) fail(...conformance.problems.map((problem) => `conformance: ${problem}`))
+  let conformance = generateReport(`${repository}/blob/${commit}/docs`)
+  if (conformance.text === undefined) fail(...conformance.problems.map((problem) => `conformance: ${problem}`))
+  let report = conformance.text
   step(`The catalog conformance gate passes for all ${conformance.rows.length} entries`)
 
   prepareOut(out)
+  writeFileSync(join(out, reportFile), report)
+  step(`Wrote the conformance report to ${reportFile}`)
+
   let packed = await packCli(out, pkg)
   let tarball = join(out, packed.filename)
   step(`Packed ${packed.filename}: ${packed.files.length} files, ${packed.size} bytes`)
@@ -396,7 +401,11 @@ async function release(out: string, allowDirty: boolean) {
   let siteSums = checksumList(site)
   writeFileSync(join(out, 'site.SHA256SUMS'), siteSums)
   let tarballSha256 = sha256(readFileSync(tarball))
-  writeFileSync(join(out, 'SHA256SUMS'), `${tarballSha256}  ${packed.filename}\n${sha256(siteSums)}  site.SHA256SUMS\n`)
+  let reportSha256 = sha256(report)
+  writeFileSync(
+    join(out, 'SHA256SUMS'),
+    `${tarballSha256}  ${packed.filename}\n${sha256(siteSums)}  site.SHA256SUMS\n${reportSha256}  ${reportFile}\n`,
+  )
 
   let catalog = readJson(join(root, 'registry/catalog.json'))
   let registry = { items: readRegistryItems(root) }
@@ -408,7 +417,7 @@ async function release(out: string, allowDirty: boolean) {
     version: pkg.version,
     homepage,
     source: {
-      repository: 'https://github.com/janhesters/remixcn',
+      repository,
       commit,
       tree: git('rev-parse', 'HEAD^{tree}'),
       dirty,
@@ -453,7 +462,13 @@ async function release(out: string, allowDirty: boolean) {
       unshipped: [...catalog.entries, ...catalog.helpers, ...catalog.patterns]
         .map((entry: { name: string }) => entry.name)
         .filter((name: string) => !shipped.has(name)),
-      conformance: { report: reportPath, entries: conformance.rows.length, problems: 0 },
+      conformance: {
+        report: reportFile,
+        sha256: reportSha256,
+        narrative: narrativePath,
+        entries: conformance.rows.length,
+        problems: 0,
+      },
     },
     notices: {
       license: { file: 'LICENSE', license: 'MIT', sha256: sha256(readFileSync(join(root, 'LICENSE'))) },
@@ -466,7 +481,9 @@ async function release(out: string, allowDirty: boolean) {
     smoke,
   }
   writeFileSync(join(out, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`)
-  step(`Wrote manifest.json, SHA256SUMS and site.SHA256SUMS into ${relative(process.cwd(), out) || out}`)
+  step(
+    `Wrote manifest.json, SHA256SUMS and site.SHA256SUMS beside the report into ${relative(process.cwd(), out) || out}`,
+  )
   process.stdout.write(`\n  ${tarballSha256}  ${packed.filename}\n  ${sha256(siteSums)}  site.SHA256SUMS\n`)
 }
 
