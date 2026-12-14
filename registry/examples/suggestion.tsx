@@ -12,7 +12,7 @@ import { bubble } from '#remixcn/ui/bubble.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import type { ButtonOptions } from '#remixcn/ui/button.tsx'
 import { inputGroup } from '#remixcn/ui/input-group.tsx'
-import { Message, MessageContent } from '#remixcn/ui/message.tsx'
+import { message } from '#remixcn/ui/message.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 // Room for the 2px focus ring and its 2px offset, which the scrolling row would clip.
@@ -247,18 +247,18 @@ export const SuggestionDemo = clientEntry(import.meta.url, function SuggestionDe
     <div mix={demoStyles}>
       {turn ? (
         <div mix={turnStyles}>
-          <Message align="end">
-            <MessageContent>
+          <div mix={message({ from: 'user' })}>
+            <div mix={message.content()}>
               <div mix={bubble({ align: 'end', variant: 'muted' })}>
                 <div mix={bubble.content()}>{turn.prompt}</div>
               </div>
-            </MessageContent>
-          </Message>
-          <Message>
-            <MessageContent>
+            </div>
+          </div>
+          <div mix={message()}>
+            <div mix={message.content()}>
               <p>{turn.reply}</p>
-            </MessageContent>
-          </Message>
+            </div>
+          </div>
         </div>
       ) : null}
       <div mix={composerStyles}>

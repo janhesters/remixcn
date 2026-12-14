@@ -11,7 +11,7 @@ import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { bubble } from '#remixcn/ui/bubble.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { marker } from '#remixcn/ui/marker.tsx'
-import { Message, MessageContent } from '#remixcn/ui/message.tsx'
+import { message } from '#remixcn/ui/message.tsx'
 
 /** The words of a checkpoint. Translate them, or name the action for your app. */
 export interface CheckpointLabels {
@@ -242,30 +242,30 @@ export const CheckpointDemo = clientEntry(import.meta.url, function CheckpointDe
 
     return (
       <div mix={demoStyles}>
-        {messages.map((message, index) => {
+        {messages.map((turn, index) => {
           let last = index === messages.length - 1
-          let text = last && busy ? message.text.slice(0, streamed) : message.text
+          let text = last && busy ? turn.text.slice(0, streamed) : turn.text
           return [
-            message.from === 'user' ? (
-              <Message key={message.id} align="end">
-                <MessageContent>
+            turn.from === 'user' ? (
+              <div key={turn.id} mix={message({ from: 'user' })}>
+                <div mix={message.content()}>
                   <div mix={bubble({ align: 'end', variant: 'muted' })}>
                     <div mix={bubble.content()}>{text}</div>
                   </div>
-                </MessageContent>
-              </Message>
+                </div>
+              </div>
             ) : (
-              <Message key={message.id}>
-                <MessageContent aria-busy={last && busy ? 'true' : undefined}>
+              <div key={turn.id} mix={message()}>
+                <div aria-busy={last && busy ? 'true' : undefined} mix={message.content()}>
                   <p>{text}</p>
-                </MessageContent>
-              </Message>
+                </div>
+              </div>
             ),
-            message.checkpoint && !(last && busy) ? (
+            turn.checkpoint && !(last && busy) ? (
               <Checkpoint
-                key={`${message.id}-checkpoint`}
-                messageId={message.id}
-                label={message.checkpoint}
+                key={`${turn.id}-checkpoint`}
+                messageId={turn.id}
+                label={turn.checkpoint}
                 canRestore={!last}
                 onRestore={restore}
               />

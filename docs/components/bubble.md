@@ -49,7 +49,7 @@ Each mixin goes on an element you render, usually a `<div>`, and gives it its lo
 
 ## Composition
 
-- **Meaning beyond color.** The variants tell people apart by color. Say who wrote a message in text nearby, such as in a `MessageHeader`, and say a failure in the text of a destructive bubble.
+- **Meaning beyond color.** The variants tell people apart by color. Say who wrote a message in text nearby, such as in `message.header()`, and say a failure in the text of a destructive bubble.
 - **Reactions.** Name a row of emoji once, with `role="img"` and an `aria-label` such as "Reactions: thumbs up and 3 more". Make interactive reactions buttons, each with its own name and `aria-pressed`. The row overlaps the bubble, so leave room above or below it.
 - **Links and buttons.** Use `bubble.content()` on a native element, so the whole bubble is one control named by its text, with the theme's focus ring.
 - **Show more.** As shadcn's, the Show more example shows the first 180 characters and toggles the rest with a button that has `button({ variant: 'link' })`. Collapsible renders no panel there, so the button carries `aria-expanded` and `aria-controls` itself.

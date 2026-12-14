@@ -15,7 +15,7 @@ import { codeBlock, CodeBlockContent, CodeBlockLine } from '#remixcn/ui/code-blo
 import type { CodeBlockLineVariant } from '#remixcn/ui/code-block.tsx'
 import { collapsibleChangeType } from '#remixcn/ui/collapsible.tsx'
 import { dialog } from '#remixcn/ui/dialog.tsx'
-import { Message, MessageContent } from '#remixcn/ui/message.tsx'
+import { message } from '#remixcn/ui/message.tsx'
 import { sheet } from '#remixcn/ui/sheet.tsx'
 import { Spinner } from '#remixcn/ui/spinner.tsx'
 import {
@@ -899,21 +899,21 @@ function CommandRow(
 
 function Question(handle: Handle<{ children: string }>) {
   return () => (
-    <Message align="end">
-      <MessageContent>
+    <div mix={message({ from: 'user' })}>
+      <div mix={message.content()}>
         <div mix={bubble({ align: 'end', variant: 'muted' })}>
           <div mix={bubble.content()}>{handle.props.children}</div>
         </div>
-      </MessageContent>
-    </Message>
+      </div>
+    </div>
   )
 }
 
 function Answer(handle: Handle<{ children?: RemixNode }>) {
   return () => (
-    <Message>
-      <MessageContent>{handle.props.children}</MessageContent>
-    </Message>
+    <div mix={message()}>
+      <div mix={message.content()}>{handle.props.children}</div>
+    </div>
   )
 }
 

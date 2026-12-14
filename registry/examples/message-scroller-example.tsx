@@ -31,7 +31,7 @@ import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '#r
 import { hoverCard } from '#remixcn/ui/hover-card.tsx'
 import { inputGroup } from '#remixcn/ui/input-group.tsx'
 import { marker } from '#remixcn/ui/marker.tsx'
-import { Message, MessageContent, MessageHeader } from '#remixcn/ui/message.tsx'
+import { message } from '#remixcn/ui/message.tsx'
 import {
   getMessageScroller,
   MessageScroller,
@@ -399,25 +399,25 @@ function ChatRow(
   }>,
 ) {
   return () => {
-    let { message, scrollAnchor, entering, userVariant = 'muted', assistantVariant = 'ghost' } = handle.props
-    let user = message.role === 'user'
+    let { message: turn, scrollAnchor, entering, userVariant = 'muted', assistantVariant = 'ghost' } = handle.props
+    let user = turn.role === 'user'
     return (
       <MessageScrollerItem
-        messageId={message.id}
+        messageId={turn.id}
         scrollAnchor={scrollAnchor ?? user}
         mix={entering ? entrances[entering] : undefined}
       >
-        <Message align={user ? 'end' : 'start'}>
-          <MessageContent>
+        <div mix={message({ from: turn.role })}>
+          <div mix={message.content()}>
             <div mix={bubble({ variant: user ? userVariant : assistantVariant })}>
               <div mix={[bubble.content(), styles.paragraphs]}>
-                {paragraphsOf(message.text).map((paragraph, index) => (
+                {paragraphsOf(turn.text).map((paragraph, index) => (
                   <p key={index}>{paragraph}</p>
                 ))}
               </div>
             </div>
-          </MessageContent>
-        </Message>
+          </div>
+        </div>
       </MessageScrollerItem>
     )
   }
@@ -825,14 +825,14 @@ function GroupChatRow(handle: Handle<{ item: GroupChatItem }>) {
     let own = item.sender === currentUser
     return (
       <MessageScrollerItem messageId={item.id} scrollAnchor={item.scrollAnchor}>
-        <Message align={own ? 'end' : 'start'}>
-          <MessageContent>
-            {own ? null : <MessageHeader>{item.sender}</MessageHeader>}
+        <div mix={message({ from: own ? 'user' : 'assistant' })}>
+          <div mix={message.content()}>
+            {own ? null : <div mix={message.header()}>{item.sender}</div>}
             <div mix={bubble({ variant: own ? 'muted' : item.role === 'assistant' ? 'ghost' : 'tinted' })}>
               <div mix={bubble.content()}>{item.text}</div>
             </div>
-          </MessageContent>
-        </Message>
+          </div>
+        </div>
       </MessageScrollerItem>
     )
   }

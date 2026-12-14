@@ -253,6 +253,27 @@ describe('Attachment, Bubble, Marker and Message examples', () => {
     assert.equal(await style(links.locator('button[data-slot="marker"]'), 'border-top-width'), '0px')
   })
 
+  it('serve messages without JavaScript: each sender on its side, its slots and list roles, and the avatar beside a one-line footer', async (t) => {
+    let { newContext } = await open(t, { hydrate: false })
+    let context = await newContext({ javaScriptEnabled: false })
+    let plain = await context.newPage()
+    await plain.goto('/')
+
+    let thread = plain.locator('[data-example="message-plain"]').getByRole('list', { name: 'Invoice 42' })
+    assert.equal(await thread.getAttribute('data-slot'), 'message-group')
+    let [olivia, user] = await thread.getByRole('listitem').all()
+    assert.equal(await olivia.getAttribute('data-from'), 'assistant')
+    assert.equal(await olivia.getAttribute('data-align'), 'start')
+    assert.equal(await olivia.getAttribute('style'), null)
+    assert.equal(await user.getAttribute('data-from'), 'user')
+    assert.equal(await style(user, 'flex-direction'), 'row-reverse')
+    assert.equal(await style(user.locator('[data-slot="message-footer"]'), 'justify-content'), 'flex-end')
+    assert.equal(await olivia.locator('[data-slot="message-header"]').innerText(), 'Olivia')
+    // Without the script, the avatar assumes a footer of one line of buttons: 2rem.
+    assert.notEqual(await style(olivia.locator('[data-slot="message-avatar"]'), 'translate'), 'none')
+    assert.equal(await olivia.getByRole('button', { name: 'Copy' }).getAttribute('type'), 'button')
+  })
+
   it('remove a file and move focus to the next one, then to Restore, and restore every file', async (t) => {
     let { page } = await open(t)
     let files = example(page, 'attachment-files')
@@ -743,18 +764,21 @@ describe('Attachment, Bubble, Marker and Message examples', () => {
     let { page } = await open(t)
     let offsets = () =>
       page.evaluate(() =>
-        [...document.querySelectorAll('[data-slot="message"]')].flatMap((message) => {
-          let avatar = message.querySelector(':scope > [data-slot="message-avatar"]')
-          let footer = message.querySelector(':scope > [data-slot="message-content"] > [data-slot="message-footer"]')
-          let above = footer?.previousElementSibling
-          if (!avatar || !footer || !above) return []
-          return [
-            {
-              label: `${message.textContent?.trim().slice(0, 30)} (${Math.round(footer.getBoundingClientRect().height)}px footer)`,
-              offset: Math.round(above.getBoundingClientRect().bottom - avatar.getBoundingClientRect().bottom),
-            },
-          ]
-        }),
+        [...document.querySelectorAll('[data-slot="message"]')]
+          // Rows the page renders outside a client entry keep the one-line lift, which the no-JavaScript test checks.
+          .filter((message) => !message.closest('[data-example="message-plain"]'))
+          .flatMap((message) => {
+            let avatar = message.querySelector(':scope > [data-slot="message-avatar"]')
+            let footer = message.querySelector(':scope > [data-slot="message-content"] > [data-slot="message-footer"]')
+            let above = footer?.previousElementSibling
+            if (!avatar || !footer || !above) return []
+            return [
+              {
+                label: `${message.textContent?.trim().slice(0, 30)} (${Math.round(footer.getBoundingClientRect().height)}px footer)`,
+                offset: Math.round(above.getBoundingClientRect().bottom - avatar.getBoundingClientRect().bottom),
+              },
+            ]
+          }),
       )
 
     for (let [width, fontSize] of [

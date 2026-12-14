@@ -9,7 +9,7 @@ import { CheckIcon, XIcon } from '#remixcn/lib/icons.tsx'
 import { bubble } from '#remixcn/ui/bubble.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { item } from '#remixcn/ui/item.tsx'
-import { Message, MessageContent } from '#remixcn/ui/message.tsx'
+import { message } from '#remixcn/ui/message.tsx'
 import { Trace } from '#remixcn/ui/trace.tsx'
 import { Tool, ToolIcon } from '#remixcn/components/tool.tsx'
 import type { ToolPart } from '#remixcn/components/tool.tsx'
@@ -293,17 +293,17 @@ export const ConfirmationDemo = clientEntry(import.meta.url, function Confirmati
   return () => (
     <div mix={chatStyles}>
       {phase === 'idle' ? null : (
-        <Message align="end">
-          <MessageContent>
+        <div mix={message({ from: 'user' })}>
+          <div mix={message.content()}>
             <div mix={bubble({ align: 'end', variant: 'muted' })}>
               <div mix={bubble.content()}>{demoQuestion}</div>
             </div>
-          </MessageContent>
-        </Message>
+          </div>
+        </div>
       )}
       {phase === 'idle' ? null : (
-        <Message>
-          <MessageContent mix={answerStyles}>
+        <div mix={message()}>
+          <div mix={[message.content(), answerStyles]}>
             <Confirmation
               approvalId={`approval-${run}`}
               title={`Run ${demoCommand}?`}
@@ -318,8 +318,8 @@ export const ConfirmationDemo = clientEntry(import.meta.url, function Confirmati
             {phase === 'done' ? (
               <p>{decision?.approved ? 'Removed the dist folder.' : 'Okay, I left the dist folder in place.'}</p>
             ) : null}
-          </MessageContent>
-        </Message>
+          </div>
+        </div>
       )}
       <button
         disabled={phase === 'asking' || phase === 'running'}

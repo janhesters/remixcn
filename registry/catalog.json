@@ -1066,7 +1066,8 @@
       "docs": "https://ui.shadcn.com/docs/components/base/message",
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/examples/message-example.tsx",
       "dependsOn": [
-        "theme"
+        "theme",
+        "message-mixins"
       ],
       "upstreamImports": [
         "cn",
@@ -2346,6 +2347,22 @@
       ],
       "target": "registry/lib/bubble-mixin.ts",
       "note": "The looks behind Bubble's bubble() mixin and its content, group and reactions roles: shadcn's seven variants, the alignment and the overlapping reactions row as css() rules, with data-slot, data-variant, data-align and data-side the caller may replace. It ships with Bubble, whose public bubble() delegates to it."
+    },
+    {
+      "name": "message-mixins",
+      "title": "Message mixins",
+      "kind": "helper",
+      "batch": 8,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/message.tsx",
+      "dependsOn": [
+        "theme"
+      ],
+      "upstreamImports": [
+        "cn",
+        "react"
+      ],
+      "target": "registry/lib/message-mixins.ts",
+      "note": "Holds message() and its roles, which Message exposes: the layout, data slots and alignment of a conversation row with an avatar, a header, the message and a footer on the elements you render, and the measurement that lines the avatar up above a footer of any height."
     },
     {
       "name": "marker-mixin",
