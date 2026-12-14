@@ -24,8 +24,8 @@ import {
   MenubarSubContent,
   MenubarSubTrigger,
   MenubarTrigger,
-  dropdownMenuCheckedChangeType,
-  dropdownMenuValueChangeType,
+  onMenuCheckedChange,
+  onMenuValueChange,
 } from '#remixcn/ui/menubar.tsx'
 
 // Each example is a client entry, so its menus run in the browser. Until
@@ -265,7 +265,7 @@ export const MenubarRadio = clientEntry(import.meta.url, function MenubarRadio(h
         <MenubarContent>
           <MenubarRadioGroup
             value={user}
-            mix={on(dropdownMenuValueChangeType, (event) => {
+            mix={onMenuValueChange((event) => {
               user = event.value
               void handle.update()
             })}
@@ -290,7 +290,7 @@ export const MenubarRadio = clientEntry(import.meta.url, function MenubarRadio(h
         <MenubarContent>
           <MenubarRadioGroup
             value={theme}
-            mix={on(dropdownMenuValueChangeType, (event) => {
+            mix={onMenuValueChange((event) => {
               theme = event.value
               void handle.update()
             })}
@@ -600,7 +600,7 @@ export const MenubarBasic = clientEntry(import.meta.url, function MenubarBasic(h
               <MenubarLabel>Currency</MenubarLabel>
               <MenubarRadioGroup
                 value={currency}
-                mix={on(dropdownMenuValueChangeType, (event) => {
+                mix={onMenuValueChange((event) => {
                   currency = event.value
                   void handle.update()
                 })}
@@ -701,7 +701,7 @@ export const MenubarControlled = clientEntry(import.meta.url, function MenubarCo
             <MenubarSeparator />
             <MenubarCheckboxItem
               checked={pinned}
-              mix={on(dropdownMenuCheckedChangeType, (event) => set(() => (pinned = event.checked)))}
+              mix={onMenuCheckedChange((event) => set(() => (pinned = event.checked)))}
             >
               Keep open
             </MenubarCheckboxItem>

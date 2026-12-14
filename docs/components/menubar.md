@@ -61,7 +61,7 @@ Groups one menu: its `MenubarTrigger` and `MenubarContent`. It renders no elemen
 | --- | --- | --- | --- |
 | `open` | `boolean` | | Whether the menu is open, for a menu you control. Update it from `onOpenChange` |
 | `defaultOpen` | `boolean` | `false` | Whether the menu starts open. It takes no focus then |
-| `onOpenChange` | `(open, details) => void` | | Called before the menu opens or closes, after its `DropdownMenuOpenChangeEvent`, with the next state and `details`: `reason`, `cause` and `cancel()`, which keeps the menu as it is. See [Switching menus](#composition) |
+| `onOpenChange` | `(open, details) => void` | | Called before the menu opens or closes, after its `MenuOpenChangeEvent`, with the next state and `details`: `reason`, `cause` and `cancel()`, which keeps the menu as it is. See [Switching menus](#composition) |
 | `disabled` | `boolean` | `false` | Disables its button; the menu closes and stays closed |
 
 ### `MenubarTrigger`
@@ -70,13 +70,13 @@ A native `<button type="button" role="menuitem">` with the menubar's button styl
 
 ### `MenubarContent` and the other parts
 
-`MenubarContent` is `DropdownMenuContent` with the menubar's defaults: below its button with `sideOffset={8}` and `alignOffset={-4}`, or at `'inline-end'` in a vertical menubar, and at least 9rem wide.
+`MenubarContent` is an element with Dropdown Menu's `menu.content()` and the menubar's defaults: below its button with `sideOffset={8}` and `alignOffset={-4}`, or at `'inline-end'` in a vertical menubar, and at least 9rem wide.
 
 `MenubarItem`, `MenubarLinkItem`, `MenubarCheckboxItem`, `MenubarRadioGroup`, `MenubarRadioItem`, `MenubarGroup`, `MenubarLabel`, `MenubarSeparator`, `MenubarShortcut`, `MenubarSub`, `MenubarSubTrigger`, `MenubarSubContent` and `MenubarPortal` are Dropdown Menu's parts under these names. Inside a menubar they render `data-slot="menubar-…"` and take shadcn's menubar styles: checkbox and radio items show their check at the start, and labels are as large as items. See [Dropdown Menu](dropdown-menu.md#api) for their props.
 
 ### Events and also exported
 
-`DropdownMenuOpenChangeEvent`, `DropdownMenuCheckedChangeEvent` and `DropdownMenuValueChangeEvent`, with their type constants, are re-exported. Each menu dispatches `DropdownMenuOpenChangeEvent` on its content before `onOpenChange`. Canceling the event keeps the menu as it is and ends the request, so `onOpenChange` isn't called; `'sibling-close-refused'` is the one notice it gets either way. The arrows that move to the next menu ask with `'list-navigation'`, and the pointer with `'trigger-hover'`. The types `MenubarProps`, `MenubarMenuProps`, `MenubarMenuOpenChangeDetails`, `DropdownMenuOpenChangeReason` and the props of every part under its menubar name are exported too.
+`MenuOpenChangeEvent`, `MenuSelectEvent`, `MenuCheckedChangeEvent` and `MenuValueChangeEvent`, with their `onMenu…()` mixins, are re-exported. Each menu dispatches `MenuOpenChangeEvent` on its content before `onOpenChange`. Canceling the event keeps the menu as it is and ends the request, so `onOpenChange` isn't called; `'sibling-close-refused'` is the one notice it gets either way. The arrows that move to the next menu ask with `'list-navigation'`, and the pointer with `'trigger-hover'`. The types `MenubarProps`, `MenubarMenuProps`, `MenubarMenuOpenChangeDetails`, `MenuOpenChangeReason` and the props of every part under its menubar name are exported too.
 
 ## Composition
 
@@ -93,8 +93,8 @@ A native `<button type="button" role="menuitem">` with the menubar's button styl
 | Upstream | RemixCN | Notes |
 | --- | --- | --- |
 | `Menubar` on Base UI's `Menubar` | `Menubar` | `orientation`, `loopFocus`, `modal`, `disabled` and its data attributes are ported; roving focus comes from `composite.ts` |
-| `MenubarMenu` on `DropdownMenu`, on Base UI's `Menu.Root` | `MenubarMenu` on Dropdown Menu's `MenuRoot` | `open`, `defaultOpen`, `onOpenChange(open, details)` and `disabled` per menu, as in shadcn's Base UI Menubar (R-1191). A refused `'sibling-open'` close keeps the open menu and tells the other `'sibling-close-refused'`, a reason RemixCN adds so a controlled menu can reset its state |
-| `MenubarTrigger` on `DropdownMenuTrigger` | `MenubarTrigger`, a button with role `menuitem` | shadcn's `cn-menubar-trigger` style. A tap on another button switches menus, as Base UI's does; a press on it asks with `'sibling-open'` rather than closing the open menu as a press outside, so a refused switch keeps it open |
+| `MenubarMenu` on shadcn's `DropdownMenu`, on Base UI's `Menu.Root` | `MenubarMenu` on Dropdown Menu's `MenuRoot` | `open`, `defaultOpen`, `onOpenChange(open, details)` and `disabled` per menu, as in shadcn's Base UI Menubar (R-1191). A refused `'sibling-open'` close keeps the open menu and tells the other `'sibling-close-refused'`, a reason RemixCN adds so a controlled menu can reset its state |
+| `MenubarTrigger` on shadcn's `DropdownMenuTrigger` | `MenubarTrigger`, a button with role `menuitem` | shadcn's `cn-menubar-trigger` style. A tap on another button switches menus, as Base UI's does; a press on it asks with `'sibling-open'` rather than closing the open menu as a press outside, so a refused switch keeps it open |
 | `MenubarContent` with `align="start"`, `alignOffset={-4}`, `sideOffset={8}` | Same defaults | A vertical menubar's menus show on `'inline-end'`, as Base UI's do |
 | `MenubarItem`, `CheckboxItem`, `RadioGroup`, `RadioItem`, `Group`, `Label`, `Separator`, `Shortcut`, `Sub`, `SubTrigger`, `SubContent`, `Portal` | Dropdown Menu's parts | shadcn's menubar wraps its dropdown parts with other slots and classes; here the styles key on `data-slot` |
 | — | `MenubarLinkItem` | Dropdown Menu's link item |

@@ -10,13 +10,7 @@ import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { buttonGroup } from '#remixcn/ui/button-group.tsx'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  dropdownMenuTrigger,
-} from '#remixcn/ui/dropdown-menu.tsx'
+import { menu } from '#remixcn/ui/dropdown-menu.tsx'
 import { field, FieldError } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import { inputGroup } from '#remixcn/ui/input-group.tsx'
@@ -609,38 +603,35 @@ export const InputGroupDropdown = clientEntry(import.meta.url, function InputGro
       <div mix={inputGroup()}>
         <input name="file" aria-label="File name" placeholder="Enter file name" mix={inputGroup.control()} />
         <div mix={inputGroup.addon({ align: 'inline-end' })}>
-          <DropdownMenu>
-            <button
-              aria-label="More"
-              mix={[inputGroup.button({ variant: 'ghost', size: 'icon-xs' }), dropdownMenuTrigger()]}
-            >
+          <menu.Context>
+            <button aria-label="More" mix={[inputGroup.button({ variant: 'ghost', size: 'icon-xs' }), menu.trigger()]}>
               <EllipsisIcon />
             </button>
-            <DropdownMenuContent align="end" sideOffset={8} alignOffset={-4}>
-              <DropdownMenuGroup>
-                <DropdownMenuItem>Settings</DropdownMenuItem>
-                <DropdownMenuItem>Copy path</DropdownMenuItem>
-                <DropdownMenuItem>Open location</DropdownMenuItem>
-              </DropdownMenuGroup>
-            </DropdownMenuContent>
-          </DropdownMenu>
+            <div mix={menu.content({ align: 'end', sideOffset: 8, alignOffset: -4 })}>
+              <div mix={menu.group()}>
+                <button mix={menu.item()}>Settings</button>
+                <button mix={menu.item()}>Copy path</button>
+                <button mix={menu.item()}>Open location</button>
+              </div>
+            </div>
+          </menu.Context>
         </div>
       </div>
       <div mix={inputGroup()}>
         <input name="q" aria-label="Search query" placeholder="Enter search query" mix={inputGroup.control()} />
         <div mix={inputGroup.addon({ align: 'inline-end' })}>
-          <DropdownMenu>
-            <button mix={[inputGroup.button({ variant: 'ghost' }), searchInStyles, dropdownMenuTrigger()]}>
+          <menu.Context>
+            <button mix={[inputGroup.button({ variant: 'ghost' }), searchInStyles, menu.trigger()]}>
               Search In... <ChevronDownIcon data-icon="inline-end" />
             </button>
-            <DropdownMenuContent align="end" sideOffset={8} alignOffset={-4}>
-              <DropdownMenuGroup>
-                <DropdownMenuItem>Documentation</DropdownMenuItem>
-                <DropdownMenuItem>Blog Posts</DropdownMenuItem>
-                <DropdownMenuItem>Changelog</DropdownMenuItem>
-              </DropdownMenuGroup>
-            </DropdownMenuContent>
-          </DropdownMenu>
+            <div mix={menu.content({ align: 'end', sideOffset: 8, alignOffset: -4 })}>
+              <div mix={menu.group()}>
+                <button mix={menu.item()}>Documentation</button>
+                <button mix={menu.item()}>Blog Posts</button>
+                <button mix={menu.item()}>Changelog</button>
+              </div>
+            </div>
+          </menu.Context>
         </div>
       </div>
     </div>

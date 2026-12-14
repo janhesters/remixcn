@@ -18,13 +18,7 @@ import {
   CardHeader,
   CardTitle,
 } from '../../../../registry/ui/card.tsx'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from '../../../../registry/ui/dropdown-menu.tsx'
+import { menu } from '../../../../registry/ui/dropdown-menu.tsx'
 import { field } from '../../../../registry/ui/field.tsx'
 import { inputGroup } from '../../../../registry/ui/input-group.tsx'
 import { item } from '../../../../registry/ui/item.tsx'
@@ -278,21 +272,21 @@ export function RecentTransactions() {
                       <span mix={[s.strong, row.income ? styles.income : undefined]}>{row.amount}</span>
                     </td>
                     <td mix={[table.cell(), styles.menuCell]}>
-                      <DropdownMenu>
-                        <DropdownMenuTrigger
+                      <menu.Context>
+                        <button
                           aria-label={`Actions for ${row.name}`}
-                          mix={button({ variant: 'ghost', size: 'icon-sm' })}
+                          mix={[button({ variant: 'ghost', size: 'icon-sm' }), menu.trigger()]}
                         >
                           <EllipsisIcon />
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end">
-                          <DropdownMenuItem>View details</DropdownMenuItem>
-                          <DropdownMenuItem>Add note</DropdownMenuItem>
-                          <DropdownMenuItem>Categorize</DropdownMenuItem>
-                          <DropdownMenuSeparator />
-                          <DropdownMenuItem>Dispute</DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
+                        </button>
+                        <div mix={menu.content({ align: 'end' })}>
+                          <button mix={menu.item()}>View details</button>
+                          <button mix={menu.item()}>Add note</button>
+                          <button mix={menu.item()}>Categorize</button>
+                          <hr mix={menu.separator()} />
+                          <button mix={menu.item()}>Dispute</button>
+                        </div>
+                      </menu.Context>
                     </td>
                   </tr>
                 )

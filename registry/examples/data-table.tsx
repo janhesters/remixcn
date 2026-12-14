@@ -10,15 +10,7 @@ import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
 import { Checkbox } from '#remixcn/ui/checkbox.tsx'
-import {
-  DropdownMenu,
-  DropdownMenuCheckboxItem,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-  dropdownMenuCheckedChangeType,
-  dropdownMenuOpenChangeType,
-} from '#remixcn/ui/dropdown-menu.tsx'
+import { menu, onMenuCheckedChange, onMenuOpenChange } from '#remixcn/ui/dropdown-menu.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import { label } from '#remixcn/ui/label.tsx'
 import { nativeSelect } from '#remixcn/ui/native-select.tsx'
@@ -817,33 +809,35 @@ export function DataTable<Row>(handle: Handle<DataTableProps<Row>>) {
               />
             ) : null}
             {columnsMenu ? (
-              <DropdownMenu>
-                <DropdownMenuTrigger
+              <menu.Context>
+                <button
                   data-columns-menu=""
                   disabled={!running}
-                  mix={[button({ variant: 'outline', size: 'sm' }), styles.columnsTrigger]}
+                  mix={[button({ variant: 'outline', size: 'sm' }), styles.columnsTrigger, menu.trigger()]}
                 >
                   {labels.columns}
                   <ChevronDownIcon data-icon="inline-end" />
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" aria-label={labels.columns} mix={menuWidths[columnsMenuWidth]}>
+                </button>
+                <div aria-label={labels.columns} mix={[menu.content({ align: 'end' }), menuWidths[columnsMenuWidth]]}>
                   {columns
                     .filter((column) => column.hideable !== false)
                     .map((column) => (
-                      <DropdownMenuCheckboxItem
+                      <button
                         key={column.id}
                         data-column={column.id}
-                        checked={!hiddenColumns.has(column.id)}
-                        mix={on(dropdownMenuCheckedChangeType, (event) => {
-                          let next = withDataTableColumnVisible(latest().state, column.id, event.checked)
-                          void change('hiddenColumns', next, event)
-                        })}
+                        mix={[
+                          menu.checkboxItem({ checked: !hiddenColumns.has(column.id) }),
+                          onMenuCheckedChange((event) => {
+                            let next = withDataTableColumnVisible(latest().state, column.id, event.checked)
+                            void change('hiddenColumns', next, event)
+                          }),
+                        ]}
                       >
                         {column.header}
-                      </DropdownMenuCheckboxItem>
+                      </button>
                     ))}
-                </DropdownMenuContent>
-              </DropdownMenu>
+                </div>
+              </menu.Context>
             ) : null}
             {toolbar}
           </div>
@@ -1178,19 +1172,19 @@ export function PaymentActions(handle: Handle<PaymentActionsProps>) {
       on<HTMLButtonElement, 'click'>('click', () => onAction(action, payment.id, 'done'))
 
     return (
-      <DropdownMenu open={open}>
-        <DropdownMenuTrigger
+      <menu.Context open={open}>
+        <button
           aria-label={labels.trigger(payment)}
           disabled={!ready}
-          mix={button({ variant: 'ghost', size: 'icon-xs' })}
+          mix={[button({ variant: 'ghost', size: 'icon-xs' }), menu.trigger()]}
         >
           <EllipsisIcon />
-        </DropdownMenuTrigger>
-        <DropdownMenuContent
-          align="end"
+        </button>
+        <div
           mix={[
+            menu.content({ align: 'end' }),
             menuWidths[width],
-            on(dropdownMenuOpenChangeType, (event) => {
+            onMenuOpenChange((event) => {
               open = event.open
               if (!open) copyError = ''
               void handle.update()
@@ -1202,16 +1196,19 @@ export function PaymentActions(handle: Handle<PaymentActionsProps>) {
             <div id={labelId} mix={menuLabelStyles}>
               {labels.actions}
             </div>
-            <DropdownMenuItem
+            <button
               aria-describedby={copyError ? errorId : undefined}
-              mix={on('click', (event) => {
-                // The menu closes once the clipboard confirms, not on the press.
-                event.preventDefault()
-                void copy(payment.id)
-              })}
+              mix={[
+                menu.item(),
+                on('click', (event) => {
+                  // The menu closes once the clipboard confirms, not on the press.
+                  event.preventDefault()
+                  void copy(payment.id)
+                }),
+              ]}
             >
               {labels.copy}
-            </DropdownMenuItem>
+            </button>
             {copyError ? (
               <div
                 id={errorId}
@@ -1224,15 +1221,13 @@ export function PaymentActions(handle: Handle<PaymentActionsProps>) {
             ) : null}
           </div>
           <hr mix={menuSeparatorStyles} />
-          <DropdownMenuItem mix={run('customer')}>{labels.customer}</DropdownMenuItem>
-          <DropdownMenuItem mix={run('details')}>{labels.details}</DropdownMenuItem>
+          <button mix={[menu.item(), run('customer')]}>{labels.customer}</button>
+          <button mix={[menu.item(), run('details')]}>{labels.details}</button>
           {removable ? (
-            <DropdownMenuItem variant="destructive" mix={run('remove')}>
-              {labels.remove}
-            </DropdownMenuItem>
+            <button mix={[menu.item({ variant: 'destructive' }), run('remove')]}>{labels.remove}</button>
           ) : null}
-        </DropdownMenuContent>
-      </DropdownMenu>
+        </div>
+      </menu.Context>
     )
   }
 }

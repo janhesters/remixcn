@@ -7,14 +7,7 @@ import type { Handle, RemixNode } from 'remix/component'
 
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLinkItem,
-  DropdownMenuSeparator,
-  dropdownMenuTrigger,
-} from '#remixcn/ui/dropdown-menu.tsx'
+import { menu } from '#remixcn/ui/dropdown-menu.tsx'
 import {
   getSidebarContext,
   SidebarGroup,
@@ -62,32 +55,36 @@ export function NavDocuments(handle: Handle<{ items: DocumentLink[] }>) {
                 <item.icon />
                 <span>{item.name}</span>
               </SidebarMenuButton>
-              <DropdownMenu>
-                <SidebarMenuAction showOnHover mix={[styles.action, dropdownMenuTrigger()]}>
+              <menu.Context>
+                <SidebarMenuAction showOnHover mix={[styles.action, menu.trigger()]}>
                   <DotsIcon />
                   <span mix={styles.hidden}>More for {item.name}</span>
                 </SidebarMenuAction>
-                <DropdownMenuContent
-                  side={sidebar.isMobile ? 'bottom' : 'inline-end'}
-                  align={sidebar.isMobile ? 'end' : 'start'}
+                <div
                   aria-label={item.name}
-                  mix={styles.menu}
+                  mix={[
+                    menu.content({
+                      side: sidebar.isMobile ? 'bottom' : 'inline-end',
+                      align: sidebar.isMobile ? 'end' : 'start',
+                    }),
+                    styles.menu,
+                  ]}
                 >
-                  <DropdownMenuLinkItem href={item.url}>
+                  <a href={item.url} mix={menu.item()}>
                     <FolderIcon />
                     <span>Open</span>
-                  </DropdownMenuLinkItem>
-                  <DropdownMenuItem>
+                  </a>
+                  <button mix={menu.item()}>
                     <Share3Icon />
                     <span>Share</span>
-                  </DropdownMenuItem>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem variant="destructive">
+                  </button>
+                  <hr mix={menu.separator()} />
+                  <button mix={menu.item({ variant: 'destructive' })}>
                     <TrashIcon />
                     <span>Delete</span>
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
+                  </button>
+                </div>
+              </menu.Context>
             </SidebarMenuItem>
           ))}
           <SidebarMenuItem>

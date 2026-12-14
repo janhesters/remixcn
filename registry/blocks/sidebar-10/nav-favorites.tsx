@@ -7,15 +7,7 @@ import type { Handle } from 'remix/component'
 
 import { EllipsisIcon } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuLinkItem,
-  DropdownMenuSeparator,
-  dropdownMenuTrigger,
-} from '#remixcn/ui/dropdown-menu.tsx'
+import { menu } from '#remixcn/ui/dropdown-menu.tsx'
 import {
   getSidebarContext,
   SidebarGroup,
@@ -59,41 +51,45 @@ export function NavFavorites(handle: Handle<{ favorites: Favorite[] }>) {
                 <span aria-hidden="true">{item.emoji}</span>
                 <span>{item.name}</span>
               </SidebarMenuButton>
-              <DropdownMenu>
-                <SidebarMenuAction showOnHover mix={[styles.action, dropdownMenuTrigger()]}>
+              <menu.Context>
+                <SidebarMenuAction showOnHover mix={[styles.action, menu.trigger()]}>
                   <EllipsisIcon />
                   <span mix={styles.hidden}>More for {item.name}</span>
                 </SidebarMenuAction>
-                <DropdownMenuContent
-                  side={sidebar.isMobile ? 'bottom' : 'inline-end'}
-                  align={sidebar.isMobile ? 'end' : 'start'}
+                <div
                   aria-label={item.name}
-                  mix={styles.menu}
+                  mix={[
+                    menu.content({
+                      side: sidebar.isMobile ? 'bottom' : 'inline-end',
+                      align: sidebar.isMobile ? 'end' : 'start',
+                    }),
+                    styles.menu,
+                  ]}
                 >
-                  <DropdownMenuGroup>
-                    <DropdownMenuItem>
+                  <div mix={menu.group()}>
+                    <button mix={menu.item()}>
                       <StarOffIcon />
                       <span>Remove from Favorites</span>
-                    </DropdownMenuItem>
-                  </DropdownMenuGroup>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuGroup>
-                    <DropdownMenuItem>
+                    </button>
+                  </div>
+                  <hr mix={menu.separator()} />
+                  <div mix={menu.group()}>
+                    <button mix={menu.item()}>
                       <LinkIcon />
                       <span>Copy Link</span>
-                    </DropdownMenuItem>
-                    <DropdownMenuLinkItem href={item.url} target="_blank" rel="noopener">
+                    </button>
+                    <a href={item.url} target="_blank" rel="noopener" mix={menu.item()}>
                       <ExternalIcon />
                       <span>Open in New Tab</span>
-                    </DropdownMenuLinkItem>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem>
+                    </a>
+                    <hr mix={menu.separator()} />
+                    <button mix={menu.item()}>
                       <TrashIcon />
                       <span>Delete</span>
-                    </DropdownMenuItem>
-                  </DropdownMenuGroup>
-                </DropdownMenuContent>
-              </DropdownMenu>
+                    </button>
+                  </div>
+                </div>
+              </menu.Context>
             </SidebarMenuItem>
           ))}
           <SidebarMenuItem>

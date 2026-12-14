@@ -5,43 +5,42 @@ import { A, Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'dropdown-menu',
   keywords: ['menu', 'actions', 'more', 'overflow', 'theme picker', 'checkbox item', 'radio item', 'submenu'],
-  usage: `import { on } from 'remix/component'
-import { button } from '#remixcn/ui/button.tsx'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuTrigger,
-  dropdownMenuValueChangeType,
-} from '#remixcn/ui/dropdown-menu.tsx'
+  usage: `import { button } from '#remixcn/ui/button.tsx'
+import { menu, onMenuValueChange } from '#remixcn/ui/dropdown-menu.tsx'
 
-<DropdownMenu>
-  <DropdownMenuTrigger aria-label={\`Theme: \${label}\`} mix={button({ variant: 'outline', size: 'icon' })}>
+<menu.Context>
+  <button aria-label={\`Theme: \${label}\`} mix={[button({ variant: 'outline', size: 'icon' }), menu.trigger()]}>
     <SunIcon />
-  </DropdownMenuTrigger>
-  <DropdownMenuContent align="end">
-    <DropdownMenuRadioGroup
-      aria-label="Theme"
-      value={theme}
-      mix={on(dropdownMenuValueChangeType, (event) => {
-        theme = event.value
-        handle.update()
-      })}
-    >
-      <DropdownMenuRadioItem value="light">Light</DropdownMenuRadioItem>
-      <DropdownMenuRadioItem value="dark">Dark</DropdownMenuRadioItem>
-      <DropdownMenuRadioItem value="system">System</DropdownMenuRadioItem>
-    </DropdownMenuRadioGroup>
-  </DropdownMenuContent>
-</DropdownMenu>`,
+  </button>
+  <div mix={menu.content({ align: 'end' })}>
+    <a href="/settings" mix={menu.item()}>Settings</a>
+    <hr mix={menu.separator()} />
+    <menu.RadioContext value={theme}>
+      <div
+        mix={[
+          menu.radioGroup(),
+          onMenuValueChange((event) => {
+            theme = event.value
+            handle.update()
+          }),
+        ]}
+      >
+        <div mix={menu.label()}>Theme</div>
+        <button mix={menu.radioItem({ value: 'light' })}>Light</button>
+        <button mix={menu.radioItem({ value: 'dark' })}>Dark</button>
+        <button mix={menu.radioItem({ value: 'system' })}>System</button>
+      </div>
+    </menu.RadioContext>
+  </div>
+</menu.Context>`,
   usageNotes: () => (
     <P>
-      A menu holds actions, options that turn on and off (<Code>DropdownMenuCheckboxItem</Code>), choices (
-      <Code>DropdownMenuRadioItem</Code>), links (<Code>DropdownMenuLinkItem</Code>) and submenus. You supply the
-      labels, the current values and what a change does. The parts run inside your client entry. The{' '}
-      <A to="docs/components/context-menu/">Context Menu</A> and <A to="docs/components/menubar/">Menubar</A> pages show
-      the groups, shortcuts and submenus they share with it.
+      You render every element and give it its role with a mixin of <Code>menu</Code>: the trigger, the content, actions
+      and links (<Code>menu.item()</Code>), options that turn on and off (<Code>menu.checkboxItem()</Code>), choices (
+      <Code>menu.radioItem()</Code> inside a <Code>menu.RadioContext</Code>) and submenus, a <Code>menu.Context</Code>{' '}
+      with a <Code>menu.subTrigger()</Code> inside the content. You supply the labels, the current values and what a
+      change does. The mixins run inside your client entry. The <A to="docs/components/context-menu/">Context Menu</A>{' '}
+      and <A to="docs/components/menubar/">Menubar</A> pages show the groups, shortcuts and submenus they share with it.
     </P>
   ),
   examples: {
@@ -68,13 +67,16 @@ import {
       <li>
         Name an icon-only trigger with <Code>aria-label</Code> that says the current choice, as the example does.
       </li>
+      <li>
+        A <Code>menu.label()</Code> first in a group names it, in the server's HTML too.
+      </li>
     </List>
   ),
   withoutJavaScript: () => (
     <P>
       Until the menu runs, the trigger opens it natively with <Code>popovertarget</Code>, in the middle of the screen,
-      and Escape or a press elsewhere closes it. Items are <Code>{'<button type="button">'}</Code>, so they submit no
-      form, and only link items act. Rendered outside a client entry, a menu stays this way.
+      and Escape or a press elsewhere closes it. Button items get <Code>{'type="button"'}</Code>, so they submit no
+      form, and only links act. Rendered outside a client entry, a menu stays this way.
     </P>
   ),
 })

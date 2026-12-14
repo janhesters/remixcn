@@ -8,21 +8,7 @@ import type { Handle } from 'remix/component'
 
 import { InfoIcon, SearchIcon } from '#remixcn/lib/icons.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import {
-  DropdownMenu,
-  DropdownMenuCheckboxItem,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuLinkItem,
-  DropdownMenuSeparator,
-  DropdownMenuShortcut,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
-  DropdownMenuTrigger,
-} from '#remixcn/ui/dropdown-menu.tsx'
+import { menu } from '#remixcn/ui/dropdown-menu.tsx'
 import {
   Menubar,
   MenubarContent,
@@ -51,40 +37,42 @@ export const DropdownMenuParts = clientEntry(import.meta.url, function DropdownM
 
   return () => (
     <div mix={stack}>
-      <DropdownMenu>
-        <DropdownMenuTrigger mix={button({ variant: 'outline' })}>Invoice INV-2041</DropdownMenuTrigger>
-        <DropdownMenuContent mix={menuWidth}>
-          <DropdownMenuGroup>
-            <DropdownMenuLabel>Invoice</DropdownMenuLabel>
-            <DropdownMenuItem mix={choose('Edit')}>
+      <menu.Context>
+        <button mix={[button({ variant: 'outline' }), menu.trigger()]}>Invoice INV-2041</button>
+        <div mix={[menu.content(), menuWidth]}>
+          <div mix={menu.group()}>
+            <div mix={menu.label()}>Invoice</div>
+            <button mix={[menu.item(), choose('Edit')]}>
               Edit
-              <DropdownMenuShortcut>⌘E</DropdownMenuShortcut>
-            </DropdownMenuItem>
-            <DropdownMenuItem disabled>Duplicate</DropdownMenuItem>
-            <DropdownMenuSub>
-              <DropdownMenuSubTrigger>Send to</DropdownMenuSubTrigger>
-              <DropdownMenuSubContent>
-                <DropdownMenuItem mix={choose('Send to billing contact')}>Billing contact</DropdownMenuItem>
-                <DropdownMenuItem mix={choose('Send to accounts payable')}>Accounts payable</DropdownMenuItem>
-              </DropdownMenuSubContent>
-            </DropdownMenuSub>
-            <DropdownMenuSub>
-              <DropdownMenuSubTrigger>Export</DropdownMenuSubTrigger>
-              <DropdownMenuSubContent>
-                <DropdownMenuItem mix={choose('Export as PDF')}>PDF</DropdownMenuItem>
-                <DropdownMenuItem mix={choose('Export as CSV')}>CSV</DropdownMenuItem>
-              </DropdownMenuSubContent>
-            </DropdownMenuSub>
-          </DropdownMenuGroup>
-          <DropdownMenuSeparator />
-          <DropdownMenuCheckboxItem defaultChecked>Remind when overdue</DropdownMenuCheckboxItem>
-          <DropdownMenuLinkItem href="#help">Help center</DropdownMenuLinkItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem variant="destructive" mix={choose('Void invoice')}>
-            Void invoice
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+              <span mix={menu.shortcut()}>⌘E</span>
+            </button>
+            <button disabled mix={menu.item()}>
+              Duplicate
+            </button>
+            <menu.Context>
+              <button mix={menu.subTrigger()}>Send to</button>
+              <div mix={menu.content()}>
+                <button mix={[menu.item(), choose('Send to billing contact')]}>Billing contact</button>
+                <button mix={[menu.item(), choose('Send to accounts payable')]}>Accounts payable</button>
+              </div>
+            </menu.Context>
+            <menu.Context>
+              <button mix={menu.subTrigger()}>Export</button>
+              <div mix={menu.content()}>
+                <button mix={[menu.item(), choose('Export as PDF')]}>PDF</button>
+                <button mix={[menu.item(), choose('Export as CSV')]}>CSV</button>
+              </div>
+            </menu.Context>
+          </div>
+          <hr mix={menu.separator()} />
+          <button mix={menu.checkboxItem({ defaultChecked: true })}>Remind when overdue</button>
+          <a href="#help" mix={menu.item()}>
+            Help center
+          </a>
+          <hr mix={menu.separator()} />
+          <button mix={[menu.item({ variant: 'destructive' }), choose('Void invoice')]}>Void invoice</button>
+        </div>
+      </menu.Context>
       <p role="status" mix={status}>
         Last chosen: {chosen}
       </p>
@@ -94,30 +82,32 @@ export const DropdownMenuParts = clientEntry(import.meta.url, function DropdownM
 
 export const OpenDropdownMenu = clientEntry(import.meta.url, function OpenDropdownMenu() {
   return () => (
-    <DropdownMenu defaultOpen modal={false}>
-      <DropdownMenuTrigger mix={button({ variant: 'outline' })}>Invoice INV-2041</DropdownMenuTrigger>
-      <DropdownMenuContent finalFocus={false} mix={menuWidth}>
-        <DropdownMenuGroup>
-          <DropdownMenuLabel>Invoice</DropdownMenuLabel>
-          <DropdownMenuItem>
+    <menu.Context defaultOpen modal={false}>
+      <button mix={[button({ variant: 'outline' }), menu.trigger()]}>Invoice INV-2041</button>
+      <div mix={[menu.content({ finalFocus: false }), menuWidth]}>
+        <div mix={menu.group()}>
+          <div mix={menu.label()}>Invoice</div>
+          <button mix={menu.item()}>
             Edit
-            <DropdownMenuShortcut>⌘E</DropdownMenuShortcut>
-          </DropdownMenuItem>
-          <DropdownMenuItem disabled>Duplicate</DropdownMenuItem>
-          <DropdownMenuSub defaultOpen>
-            <DropdownMenuSubTrigger>Send to</DropdownMenuSubTrigger>
-            <DropdownMenuSubContent>
-              <DropdownMenuItem>Billing contact</DropdownMenuItem>
-              <DropdownMenuItem>Accounts payable</DropdownMenuItem>
-            </DropdownMenuSubContent>
-          </DropdownMenuSub>
-        </DropdownMenuGroup>
-        <DropdownMenuSeparator />
-        <DropdownMenuCheckboxItem defaultChecked>Remind when overdue</DropdownMenuCheckboxItem>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem variant="destructive">Void invoice</DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+            <span mix={menu.shortcut()}>⌘E</span>
+          </button>
+          <button disabled mix={menu.item()}>
+            Duplicate
+          </button>
+          <menu.Context defaultOpen>
+            <button mix={menu.subTrigger()}>Send to</button>
+            <div mix={menu.content()}>
+              <button mix={menu.item()}>Billing contact</button>
+              <button mix={menu.item()}>Accounts payable</button>
+            </div>
+          </menu.Context>
+        </div>
+        <hr mix={menu.separator()} />
+        <button mix={menu.checkboxItem({ defaultChecked: true })}>Remind when overdue</button>
+        <hr mix={menu.separator()} />
+        <button mix={menu.item({ variant: 'destructive' })}>Void invoice</button>
+      </div>
+    </menu.Context>
   )
 })
 

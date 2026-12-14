@@ -30,13 +30,13 @@ interface Shot {
 }
 
 function trigger(page: Page, example: string, index = 0) {
-  return page.locator(`[data-example="${example}"] [data-slot="dropdown-menu-trigger"]`).nth(index)
+  return page.locator(`[data-example="${example}"] [aria-haspopup="menu"]:not([role])`).nth(index)
 }
 
 /** The menus the example's triggers open: they render in the body once their entry runs (#826). */
 async function menus(page: Page, example: string) {
   let ids = await page
-    .locator(`[data-example="${example}"] [data-slot="dropdown-menu-trigger"]`)
+    .locator(`[data-example="${example}"] [aria-haspopup="menu"]:not([role])`)
     .evaluateAll((triggers) => triggers.map((trigger) => trigger.getAttribute('aria-controls')))
   return page.locator(ids.map((id) => `[id="${id}"]`).join(', '))
 }

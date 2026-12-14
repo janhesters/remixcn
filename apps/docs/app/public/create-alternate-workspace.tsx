@@ -16,14 +16,7 @@ import { avatar } from '../../../../registry/ui/avatar.tsx'
 import { badge } from '../../../../registry/ui/badge.tsx'
 import { button } from '../../../../registry/ui/button.tsx'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '../../../../registry/ui/card.tsx'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from '../../../../registry/ui/dropdown-menu.tsx'
+import { menu } from '../../../../registry/ui/dropdown-menu.tsx'
 import {
   Empty,
   EmptyContent,
@@ -327,45 +320,45 @@ export const CodespacesCard = clientEntry(import.meta.url, function CodespacesCa
                       <div mix={tooltip.content({ side: 'bottom' })}>Create a codespace on main</div>
                     </tooltip.Portal>
                   </tooltip.Context>
-                  <DropdownMenu>
-                    <DropdownMenuTrigger
+                  <menu.Context>
+                    <button
                       aria-label="Codespace options"
-                      mix={button({ variant: 'ghost', size: 'icon-sm' })}
+                      mix={[button({ variant: 'ghost', size: 'icon-sm' }), menu.trigger()]}
                     >
                       <MoreIcon />
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" mix={styles.menuWidth}>
-                      <DropdownMenuGroup>
-                        <DropdownMenuItem>
+                    </button>
+                    <div mix={[menu.content({ align: 'end' }), styles.menuWidth]}>
+                      <div mix={menu.group()}>
+                        <button mix={menu.item()}>
                           <PlusIcon />
                           New with options...
-                        </DropdownMenuItem>
-                        <DropdownMenuItem>
+                        </button>
+                        <button mix={menu.item()}>
                           <ContainerIcon />
                           Configure container
-                        </DropdownMenuItem>
-                        <DropdownMenuItem>
+                        </button>
+                        <button mix={menu.item()}>
                           <ZapIcon />
                           Set up prebuilds
-                        </DropdownMenuItem>
-                      </DropdownMenuGroup>
-                      <DropdownMenuSeparator />
-                      <DropdownMenuGroup>
-                        <DropdownMenuItem>
+                        </button>
+                      </div>
+                      <hr mix={menu.separator()} />
+                      <div mix={menu.group()}>
+                        <button mix={menu.item()}>
                           <ServerIcon />
                           Manage codespaces
-                        </DropdownMenuItem>
-                        <DropdownMenuItem>
+                        </button>
+                        <button mix={menu.item()}>
                           <ShareIcon />
                           Share deep link
-                        </DropdownMenuItem>
-                        <DropdownMenuItem>
+                        </button>
+                        <button mix={menu.item()}>
                           <InfoIcon />
                           What are codespaces?
-                        </DropdownMenuItem>
-                      </DropdownMenuGroup>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
+                        </button>
+                      </div>
+                    </div>
+                  </menu.Context>
                 </div>
               </div>
               <div mix={[separator(), styles.bleed]} />

@@ -269,12 +269,12 @@ describe('the component pages', () => {
     let { page } = await open(t, href('docs/components/menubar/'))
 
     await page
-      .getByRole('region', { name: 'Menubar parts from Dropdown Menu' })
-      .getByRole('link', { name: 'DropdownMenuSubTrigger' })
+      .getByRole('region', { name: 'Menubar parts from Context Menu' })
+      .getByRole('link', { name: 'ContextMenuSubTrigger' })
       .click()
-    await waitForText(heading(page), 'Dropdown Menu')
-    assert.equal(new URL(page.url()).hash, '#api-dropdownmenusubtrigger')
-    assert.ok(await page.locator('#api-dropdownmenusubtrigger').isVisible())
+    await waitForText(heading(page), 'Context Menu')
+    assert.equal(new URL(page.url()).hash, '#api-contextmenusubtrigger')
+    assert.ok(await page.locator('#api-contextmenusubtrigger').isVisible())
   })
 
   it('link the manual installation, which shows the configuration the CLI writes', async (t) => {

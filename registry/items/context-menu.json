@@ -3,6 +3,6 @@
   "type": "registry:ui",
   "title": "Context Menu",
   "description": "A menu at the pointer on a right click, at the focused element with Shift+F10 or the Context Menu key, and on a held touch that a scroll cancels. It shares Dropdown Menu's items, submenus and keys.",
-  "registryDependencies": ["@remixcn/anchor-position", "@remixcn/dropdown-menu", "@remixcn/theme"],
+  "registryDependencies": ["@remixcn/anchor-position", "@remixcn/dropdown-menu", "@remixcn/portal", "@remixcn/theme"],
   "files": [{ "path": "registry/ui/context-menu.tsx", "type": "registry:ui", "target": "@ui/context-menu.tsx" }]
 }

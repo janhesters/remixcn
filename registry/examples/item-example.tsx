@@ -11,13 +11,7 @@ import { mirrorInRtl } from '#remixcn/lib/styles.ts'
 import { avatar } from '#remixcn/ui/avatar.tsx'
 import { badge } from '#remixcn/ui/badge.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '#remixcn/ui/dropdown-menu.tsx'
+import { menu } from '#remixcn/ui/dropdown-menu.tsx'
 import { item, itemSizes, itemVariantNames } from '#remixcn/ui/item.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -455,14 +449,14 @@ const menuDescriptionStyles = css({ lineHeight: 1 })
 /** Items as the rows of a menu. The menu runs in the browser, so this example is a client entry. */
 export const ItemDropdown = clientEntry(import.meta.url, function ItemDropdown() {
   return () => (
-    <DropdownMenu>
-      <DropdownMenuTrigger mix={button({ variant: 'outline' })}>
+    <menu.Context>
+      <button mix={[button({ variant: 'outline' }), menu.trigger()]}>
         Select <ChevronDownIcon />
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" mix={menuStyles}>
-        <DropdownMenuGroup>
+      </button>
+      <div mix={[menu.content({ align: 'end' }), menuStyles]}>
+        <div mix={menu.group()}>
           {people.map((person) => (
-            <DropdownMenuItem key={person.username}>
+            <button key={person.username} mix={menu.item()}>
               <div mix={[item({ size: 'xs' }), menuItemStyles]}>
                 <div mix={item.media()}>
                   <span mix={[avatar(), menuAvatarStyles]}>
@@ -475,11 +469,11 @@ export const ItemDropdown = clientEntry(import.meta.url, function ItemDropdown()
                   <p mix={[item.description(), menuDescriptionStyles]}>{person.email}</p>
                 </div>
               </div>
-            </DropdownMenuItem>
+            </button>
           ))}
-        </DropdownMenuGroup>
-      </DropdownMenuContent>
-    </DropdownMenu>
+        </div>
+      </div>
+    </menu.Context>
   )
 })
 

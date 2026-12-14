@@ -2,17 +2,10 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { css, on } from 'remix/component'
+import { css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  dropdownMenuTrigger,
-  dropdownMenuValueChangeType,
-} from '#remixcn/ui/dropdown-menu.tsx'
+import { menu, onMenuValueChange } from '#remixcn/ui/dropdown-menu.tsx'
 import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '#remixcn/ui/sidebar.tsx'
 
 import { GalleryIcon, UpDownIcon } from '#remixcn/components/blocks/sidebar-02/icons.tsx'
@@ -53,8 +46,8 @@ export function VersionSwitcher(handle: Handle<VersionSwitcherProps>) {
   return () => (
     <SidebarMenu>
       <SidebarMenuItem>
-        <DropdownMenu>
-          <SidebarMenuButton size="lg" mix={[styles.trigger, dropdownMenuTrigger()]}>
+        <menu.Context>
+          <SidebarMenuButton size="lg" mix={[styles.trigger, menu.trigger()]}>
             <span mix={styles.logo}>
               <GalleryIcon />
             </span>
@@ -64,23 +57,27 @@ export function VersionSwitcher(handle: Handle<VersionSwitcherProps>) {
             </span>
             <UpDownIcon />
           </SidebarMenuButton>
-          <DropdownMenuContent align="start">
-            <DropdownMenuRadioGroup
-              aria-label="Version"
-              value={selected}
-              mix={on(dropdownMenuValueChangeType, (event) => {
-                selected = event.value
-                void handle.update()
-              })}
-            >
-              {handle.props.versions.map((version) => (
-                <DropdownMenuRadioItem key={version} value={version}>
-                  v{version}
-                </DropdownMenuRadioItem>
-              ))}
-            </DropdownMenuRadioGroup>
-          </DropdownMenuContent>
-        </DropdownMenu>
+          <div mix={menu.content({ align: 'start' })}>
+            <menu.RadioContext value={selected}>
+              <div
+                aria-label="Version"
+                mix={[
+                  menu.radioGroup(),
+                  onMenuValueChange((event) => {
+                    selected = event.value
+                    void handle.update()
+                  }),
+                ]}
+              >
+                {handle.props.versions.map((version) => (
+                  <button key={version} mix={menu.radioItem({ value: version })}>
+                    v{version}
+                  </button>
+                ))}
+              </div>
+            </menu.RadioContext>
+          </div>
+        </menu.Context>
       </SidebarMenuItem>
     </SidebarMenu>
   )

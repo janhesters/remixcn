@@ -324,7 +324,7 @@ describe('the assembled SOURCES.md', () => {
   it('keeps the credits of the entries that migrate next in their own files, each file and example credited once', () => {
     let input = readSourcesInput()
     let { text } = readSources()
-    let migrating = ['alert', 'bubble', 'button-group', 'empty', 'marker', 'skeleton', 'table']
+    let migrating = ['alert', 'bubble', 'button-group', 'dropdown-menu', 'empty', 'marker', 'skeleton', 'table']
 
     assert.deepEqual(
       migrating.filter((name) => input.entryFragments?.[`${name}.md`] === undefined),

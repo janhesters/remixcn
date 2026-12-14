@@ -11,14 +11,7 @@ import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { avatar, onAvatarStatus } from '#remixcn/ui/avatar.tsx'
 import type { ImageStatus } from '#remixcn/ui/avatar.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from '#remixcn/ui/dropdown-menu.tsx'
+import { menu } from '#remixcn/ui/dropdown-menu.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const rowStyles = css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: space(4) })
@@ -202,25 +195,25 @@ export function AvatarSizes() {
  */
 export const AvatarDropdown = clientEntry(import.meta.url, function AvatarDropdown() {
   return () => (
-    <DropdownMenu>
-      <DropdownMenuTrigger mix={[button({ variant: 'ghost', size: 'icon' }), roundStyles]}>
+    <menu.Context>
+      <button mix={[button({ variant: 'ghost', size: 'icon' }), roundStyles, menu.trigger()]}>
         <span mix={avatar()}>
           <img src={clara.photo} alt={clara.name} mix={avatar.image()} />
           <span mix={avatar.fallback()}>{clara.initials}</span>
         </span>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent mix={menuStyles}>
-        <DropdownMenuGroup>
-          <DropdownMenuItem>Profile</DropdownMenuItem>
-          <DropdownMenuItem>Billing</DropdownMenuItem>
-          <DropdownMenuItem>Settings</DropdownMenuItem>
-        </DropdownMenuGroup>
-        <DropdownMenuSeparator />
-        <DropdownMenuGroup>
-          <DropdownMenuItem variant="destructive">Log out</DropdownMenuItem>
-        </DropdownMenuGroup>
-      </DropdownMenuContent>
-    </DropdownMenu>
+      </button>
+      <div mix={[menu.content(), menuStyles]}>
+        <div mix={menu.group()}>
+          <button mix={menu.item()}>Profile</button>
+          <button mix={menu.item()}>Billing</button>
+          <button mix={menu.item()}>Settings</button>
+        </div>
+        <hr mix={menu.separator()} />
+        <div mix={menu.group()}>
+          <button mix={menu.item({ variant: 'destructive' })}>Log out</button>
+        </div>
+      </div>
+    </menu.Context>
   )
 })
 

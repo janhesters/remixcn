@@ -48,17 +48,17 @@ The area renders `data-popup-open` and `data-pressed` while the menu is open, an
 
 ### `ContextMenuContent` and the other parts
 
-`ContextMenuContent` is `DropdownMenuContent` with the context menu's defaults: `side="inline-end"`, `sideOffset={0}`, `align="start"` and `alignOffset={4}`, against the point where it opened, and at least 9rem wide. Without a trigger button, the menu has no `aria-labelledby`; give it an `aria-label` when its items don't explain themselves.
+`ContextMenuContent` is an element with Dropdown Menu's `menu.content()` and the context menu's defaults: `side="inline-end"`, `sideOffset={0}`, `align="start"` and `alignOffset={4}`, against the point where it opened, and at least 9rem wide. Without a trigger button, the menu has no `aria-labelledby`; give it an `aria-label` when its items don't explain themselves.
 
 `ContextMenuItem`, `ContextMenuLinkItem`, `ContextMenuCheckboxItem`, `ContextMenuRadioGroup`, `ContextMenuRadioItem`, `ContextMenuGroup`, `ContextMenuLabel`, `ContextMenuSeparator`, `ContextMenuShortcut`, `ContextMenuSub`, `ContextMenuSubTrigger`, `ContextMenuSubContent` and `ContextMenuPortal` are Dropdown Menu's parts under these names. Inside a context menu they render `data-slot="context-menu-…"`. See [Dropdown Menu](dropdown-menu.md#api) for their props.
 
 ### Events
 
-`DropdownMenuOpenChangeEvent`, `DropdownMenuCheckedChangeEvent` and `DropdownMenuValueChangeEvent`, with their type constants, are re-exported. A right press or click or the keys open the menu with `reason: 'trigger-press'`, and a right press let go outside closes it with `'outside-press'`.
+`MenuOpenChangeEvent`, `MenuSelectEvent`, `MenuCheckedChangeEvent` and `MenuValueChangeEvent`, with their `onMenuOpenChange()`, `onMenuSelect()`, `onMenuCheckedChange()` and `onMenuValueChange()` mixins, are re-exported. A right press or click or the keys open the menu with `reason: 'trigger-press'`, and a right press let go outside closes it with `'outside-press'`.
 
 ### Also exported
 
-The types `ContextMenuProps`, `DropdownMenuOpenChangeReason`, and the props of every part under its context menu name, such as `ContextMenuItemProps`.
+The types `ContextMenuProps`, `MenuOpenChangeReason`, and the props of every part under its context menu name, such as `ContextMenuItemProps`.
 
 ## Composition
 
@@ -73,7 +73,7 @@ The types `ContextMenuProps`, `DropdownMenuOpenChangeReason`, and the props of e
 
 | Upstream | RemixCN | Notes |
 | --- | --- | --- |
-| `ContextMenu` on Base UI's `ContextMenu.Root` | `ContextMenu` on Dropdown Menu's `MenuRoot` | Root props as in [Dropdown Menu](dropdown-menu.md#source-and-behavior-map); `onOpenChange` becomes `DropdownMenuOpenChangeEvent` |
+| `ContextMenu` on Base UI's `ContextMenu.Root` | `ContextMenu` on Dropdown Menu's `MenuRoot` | Root props as in [Dropdown Menu](dropdown-menu.md#source-and-behavior-map); `onOpenChange` becomes `MenuOpenChangeEvent` |
 | `ContextMenuTrigger` on `ContextMenu.Trigger` | `ContextMenuTrigger` and `contextMenuTrigger()` | The mixin replaces `render` |
 | Right click, long press | Same | The long press waits 500ms and gives way to scrolling and moving, as Base UI's does |
 | Right press let go over an item | Same, on every system | Base UI opens on the browser's `contextmenu` event, which Windows sends only after the release; RemixCN opens on the press itself and cancels that event. Select's guard decides a release, as on Dropdown Menu's trigger |

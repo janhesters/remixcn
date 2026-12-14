@@ -10,13 +10,7 @@ import type { IconProps } from '#remixcn/lib/icons.tsx'
 
 import { breadcrumb } from '#remixcn/ui/breadcrumb.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '#remixcn/ui/dropdown-menu.tsx'
+import { menu } from '#remixcn/ui/dropdown-menu.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 
@@ -47,11 +41,11 @@ function MenuItems(handle: Handle<{ labels?: [string, string, string] }>) {
   return () => {
     let [documentation, themes, github] = handle.props.labels ?? ['Documentation', 'Themes', 'GitHub']
     return (
-      <DropdownMenuGroup>
-        <DropdownMenuItem>{documentation}</DropdownMenuItem>
-        <DropdownMenuItem>{themes}</DropdownMenuItem>
-        <DropdownMenuItem>{github}</DropdownMenuItem>
-      </DropdownMenuGroup>
+      <div mix={menu.group()}>
+        <button mix={menu.item()}>{documentation}</button>
+        <button mix={menu.item()}>{themes}</button>
+        <button mix={menu.item()}>{github}</button>
+      </div>
     )
   }
 }
@@ -71,16 +65,16 @@ export const BreadcrumbDemo = clientEntry(import.meta.url, function BreadcrumbDe
         </li>
         <li mix={breadcrumb.separator()} />
         <li>
-          <DropdownMenu>
-            <DropdownMenuTrigger aria-label="Toggle menu" mix={button({ variant: 'ghost', size: 'icon-sm' })}>
+          <menu.Context>
+            <button aria-label="Toggle menu" mix={[button({ variant: 'ghost', size: 'icon-sm' }), menu.trigger()]}>
               <span mix={breadcrumb.ellipsis()}>
                 <EllipsisIcon />
               </span>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="start">
+            </button>
+            <div mix={menu.content({ align: 'start' })}>
               <MenuItems />
-            </DropdownMenuContent>
-          </DropdownMenu>
+            </div>
+          </menu.Context>
         </li>
         <li mix={breadcrumb.separator()} />
         <li>
@@ -171,15 +165,15 @@ export const BreadcrumbDropdown = clientEntry(import.meta.url, function Breadcru
           <DotIcon />
         </li>
         <li>
-          <DropdownMenu>
-            <DropdownMenuTrigger mix={menuTriggerStyles}>
+          <menu.Context>
+            <button mix={[menuTriggerStyles, menu.trigger()]}>
               Components
               <ChevronDownIcon data-icon="inline-end" />
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="start">
+            </button>
+            <div mix={menu.content({ align: 'start' })}>
               <MenuItems />
-            </DropdownMenuContent>
-          </DropdownMenu>
+            </div>
+          </menu.Context>
         </li>
         <li mix={breadcrumb.separator()}>
           <DotIcon />
@@ -320,15 +314,15 @@ export const BreadcrumbRtl = clientEntry(import.meta.url, function BreadcrumbRtl
           <DotIcon />
         </li>
         <li>
-          <DropdownMenu>
-            <DropdownMenuTrigger mix={menuTriggerStyles}>
+          <menu.Context>
+            <button mix={[menuTriggerStyles, menu.trigger()]}>
               المكونات
               <ChevronDownIcon data-icon="inline-end" />
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" dir="rtl" lang="ar">
+            </button>
+            <div dir="rtl" lang="ar" mix={menu.content({ align: 'start' })}>
               <MenuItems labels={['التوثيق', 'السمات', 'جيت هاب']} />
-            </DropdownMenuContent>
-          </DropdownMenu>
+            </div>
+          </menu.Context>
         </li>
         <li mix={breadcrumb.separator()}>
           <DotIcon />

@@ -14,7 +14,7 @@ import { EllipsisIcon } from '#remixcn/lib/icons.tsx'
 import { badge } from '#remixcn/ui/badge.tsx'
 import type { BadgeVariant } from '#remixcn/ui/badge.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '#remixcn/ui/dropdown-menu.tsx'
+import { menu } from '#remixcn/ui/dropdown-menu.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import { nativeSelect } from '#remixcn/ui/native-select.tsx'
 import { table } from '#remixcn/ui/table.tsx'
@@ -462,8 +462,8 @@ export const TableWithActions = clientEntry(import.meta.url, function TableWithA
                 </th>
                 <td mix={table.cell()}>{product.price}</td>
                 <td mix={[table.cell(), actionsCell]}>
-                  <DropdownMenu>
-                    <DropdownMenuTrigger
+                  <menu.Context>
+                    <button
                       aria-label={`Actions for ${product.name}`}
                       disabled={!running}
                       mix={[
@@ -472,23 +472,27 @@ export const TableWithActions = clientEntry(import.meta.url, function TableWithA
                           triggers.set(product.id, element as HTMLElement)
                           signal.addEventListener('abort', () => triggers.delete(product.id))
                         }),
+                        menu.trigger(),
                       ]}
                     >
                       <EllipsisIcon />
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" finalFocus={() => returnFocus(product.id)}>
-                      <DropdownMenuItem disabled={product.archived} mix={on('click', () => act('edit', product.id))}>
+                    </button>
+                    <div mix={menu.content({ align: 'end', finalFocus: () => returnFocus(product.id) })}>
+                      <button
+                        disabled={product.archived}
+                        mix={[menu.item(), on('click', () => act('edit', product.id))]}
+                      >
                         Edit
-                      </DropdownMenuItem>
-                      <DropdownMenuItem mix={on('click', () => act('duplicate', product.id))}>
-                        Duplicate
-                      </DropdownMenuItem>
+                      </button>
+                      <button mix={[menu.item(), on('click', () => act('duplicate', product.id))]}>Duplicate</button>
                       <hr mix={separator} />
-                      <DropdownMenuItem variant="destructive" mix={on('click', () => act('delete', product.id))}>
+                      <button
+                        mix={[menu.item({ variant: 'destructive' }), on('click', () => act('delete', product.id))]}
+                      >
                         Delete
-                      </DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
+                      </button>
+                    </div>
+                  </menu.Context>
                 </td>
               </tr>
             ))}

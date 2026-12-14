@@ -11,19 +11,7 @@ import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { mirrorInRtl } from '#remixcn/lib/styles.ts'
 import { button, buttonSizes, buttonVariantNames } from '#remixcn/ui/button.tsx'
 import { buttonGroup } from '#remixcn/ui/button-group.tsx'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuSeparator,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
-  dropdownMenuTrigger,
-} from '#remixcn/ui/dropdown-menu.tsx'
+import { menu } from '#remixcn/ui/dropdown-menu.tsx'
 import { Spinner } from '#remixcn/ui/spinner.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -379,58 +367,60 @@ export const ButtonInGroup = clientEntry(import.meta.url, function ButtonInGroup
       </div>
       <div mix={buttonGroup()}>
         <button mix={button({ variant: 'outline' })}>Snooze</button>
-        <DropdownMenu>
-          <button aria-label="More Options" mix={[button({ variant: 'outline', size: 'icon' }), dropdownMenuTrigger()]}>
+        <menu.Context>
+          <button aria-label="More Options" mix={[button({ variant: 'outline', size: 'icon' }), menu.trigger()]}>
             <EllipsisIcon />
           </button>
-          <DropdownMenuContent align="end" mix={menuStyles}>
-            <DropdownMenuGroup>
-              <DropdownMenuItem>
+          <div mix={[menu.content({ align: 'end' }), menuStyles]}>
+            <div mix={menu.group()}>
+              <button mix={menu.item()}>
                 <MailCheckIcon />
                 Mark as Read
-              </DropdownMenuItem>
-              <DropdownMenuItem>
+              </button>
+              <button mix={menu.item()}>
                 <ArchiveIcon />
                 Archive
-              </DropdownMenuItem>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-            <DropdownMenuGroup>
-              <DropdownMenuItem>
+              </button>
+            </div>
+            <hr mix={menu.separator()} />
+            <div mix={menu.group()}>
+              <button mix={menu.item()}>
                 <ClockIcon />
                 Snooze
-              </DropdownMenuItem>
-              <DropdownMenuItem>
+              </button>
+              <button mix={menu.item()}>
                 <CalendarPlusIcon />
                 Add to Calendar
-              </DropdownMenuItem>
-              <DropdownMenuItem>
+              </button>
+              <button mix={menu.item()}>
                 <ListFilterIcon />
                 Add to List
-              </DropdownMenuItem>
-              <DropdownMenuSub>
-                <DropdownMenuSubTrigger>
+              </button>
+              <menu.Context>
+                <button mix={menu.subTrigger()}>
                   <TagIcon />
                   Label As...
-                </DropdownMenuSubTrigger>
-                <DropdownMenuSubContent>
-                  <DropdownMenuRadioGroup defaultValue="personal" aria-label="Label">
-                    <DropdownMenuRadioItem value="personal">Personal</DropdownMenuRadioItem>
-                    <DropdownMenuRadioItem value="work">Work</DropdownMenuRadioItem>
-                    <DropdownMenuRadioItem value="other">Other</DropdownMenuRadioItem>
-                  </DropdownMenuRadioGroup>
-                </DropdownMenuSubContent>
-              </DropdownMenuSub>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-            <DropdownMenuGroup>
-              <DropdownMenuItem variant="destructive">
+                </button>
+                <div mix={menu.content()}>
+                  <menu.RadioContext defaultValue="personal">
+                    <div aria-label="Label" mix={menu.radioGroup()}>
+                      <button mix={menu.radioItem({ value: 'personal' })}>Personal</button>
+                      <button mix={menu.radioItem({ value: 'work' })}>Work</button>
+                      <button mix={menu.radioItem({ value: 'other' })}>Other</button>
+                    </div>
+                  </menu.RadioContext>
+                </div>
+              </menu.Context>
+            </div>
+            <hr mix={menu.separator()} />
+            <div mix={menu.group()}>
+              <button mix={menu.item({ variant: 'destructive' })}>
                 <Trash2Icon />
                 Trash
-              </DropdownMenuItem>
-            </DropdownMenuGroup>
-          </DropdownMenuContent>
-        </DropdownMenu>
+              </button>
+            </div>
+          </div>
+        </menu.Context>
       </div>
     </div>
   )

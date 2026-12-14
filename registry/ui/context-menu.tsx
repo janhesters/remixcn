@@ -3,11 +3,21 @@
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn) and Base UI (MIT, Copyright (c) 2019 Material-UI SAS).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { createMixin, css, on, ref } from 'remix/component'
-import type { Handle, MixinDescriptor, Props } from 'remix/component'
+import type { Handle, MixinDescriptor, Props, RemixNode } from 'remix/component'
 
 import type { AnchorPoint } from '#remixcn/lib/anchor-position.ts'
-import { MenuRoot, useMenu } from '#remixcn/ui/dropdown-menu.tsx'
-import type { DropdownMenuProps, MenuApi, MenuFocus } from '#remixcn/ui/dropdown-menu.tsx'
+import { PopupPortal } from '#remixcn/lib/portal.tsx'
+import { getMenu, menu, MenuRoot } from '#remixcn/ui/dropdown-menu.tsx'
+import type {
+  MenuApi,
+  MenuCheckboxItemOptions,
+  MenuContentOptions,
+  MenuContextProps,
+  MenuFocus,
+  MenuItemOptions,
+  MenuRadioItemOptions,
+  MenuSubTriggerOptions,
+} from '#remixcn/ui/dropdown-menu.tsx'
 
 // A context menu opens at the pointer on a right press inside its trigger
 // area, before the button comes up, so letting go over an item runs it, as
@@ -17,49 +27,26 @@ import type { DropdownMenuProps, MenuApi, MenuFocus } from '#remixcn/ui/dropdown
 // On touch, a press held for half a second opens it; a press that moves or
 // scrolls the page doesn't, and a short tap still follows a link. Everything
 // else, from the keys to the submenus, is the Dropdown Menu's engine, so the
-// parts below are Dropdown Menu's parts that name themselves context-menu-….
+// parts below put Dropdown Menu's roles on the elements shadcn renders, and
+// name themselves context-menu-…. Menubar shares them.
 //
 // While it's open, the rest of the page waits, as behind a native context
 // menu: a press elsewhere only closes it, and a right click elsewhere in the
 // area moves it there. Without JavaScript, the browser shows its own menu.
 
 export {
-  DropdownMenuCheckboxItem as ContextMenuCheckboxItem,
-  DropdownMenuContent as ContextMenuContent,
-  DropdownMenuGroup as ContextMenuGroup,
-  DropdownMenuItem as ContextMenuItem,
-  DropdownMenuLabel as ContextMenuLabel,
-  DropdownMenuLinkItem as ContextMenuLinkItem,
-  DropdownMenuPortal as ContextMenuPortal,
-  DropdownMenuRadioGroup as ContextMenuRadioGroup,
-  DropdownMenuRadioItem as ContextMenuRadioItem,
-  DropdownMenuSeparator as ContextMenuSeparator,
-  DropdownMenuShortcut as ContextMenuShortcut,
-  DropdownMenuSub as ContextMenuSub,
-  DropdownMenuSubContent as ContextMenuSubContent,
-  DropdownMenuSubTrigger as ContextMenuSubTrigger,
-  DropdownMenuCheckedChangeEvent,
-  DropdownMenuOpenChangeEvent,
-  DropdownMenuValueChangeEvent,
-  dropdownMenuCheckedChangeType,
-  dropdownMenuOpenChangeType,
-  dropdownMenuValueChangeType,
+  MenuCheckedChangeEvent,
+  MenuOpenChangeEvent,
+  MenuSelectEvent,
+  MenuValueChangeEvent,
+  onMenuCheckedChange,
+  onMenuOpenChange,
+  onMenuSelect,
+  onMenuValueChange,
 } from '#remixcn/ui/dropdown-menu.tsx'
-export type {
-  DropdownMenuCheckboxItemProps as ContextMenuCheckboxItemProps,
-  DropdownMenuContentProps as ContextMenuContentProps,
-  DropdownMenuItemProps as ContextMenuItemProps,
-  DropdownMenuLabelProps as ContextMenuLabelProps,
-  DropdownMenuLinkItemProps as ContextMenuLinkItemProps,
-  DropdownMenuRadioGroupProps as ContextMenuRadioGroupProps,
-  DropdownMenuRadioItemProps as ContextMenuRadioItemProps,
-  DropdownMenuSubContentProps as ContextMenuSubContentProps,
-  DropdownMenuSubProps as ContextMenuSubProps,
-  DropdownMenuSubTriggerProps as ContextMenuSubTriggerProps,
-  DropdownMenuOpenChangeReason,
-} from '#remixcn/ui/dropdown-menu.tsx'
+export type { MenuOpenChangeReason } from '#remixcn/ui/dropdown-menu.tsx'
 
-export type ContextMenuProps = Omit<DropdownMenuProps, 'modal'>
+export type ContextMenuProps = Omit<MenuContextProps, 'modal' | 'closeParentOnEsc'>
 
 /** Groups a context menu's trigger area and content and holds whether it's open. It renders no element. */
 export function ContextMenu(handle: Handle<ContextMenuProps>) {
@@ -218,7 +205,7 @@ const triggerMixin = createMixin<HTMLElement>((handle) => {
   })
 
   return () => {
-    api = useMenu(handle, 'contextMenuTrigger()')
+    api = getMenu(handle, 'contextMenuTrigger()')
     let open = api.open
     handle.queueTask(() => watch(open))
 
@@ -323,5 +310,167 @@ export function ContextMenuTrigger(handle: Handle<Props<'div'>>) {
   return () => {
     let { mix, ...props } = handle.props
     return <div data-slot="context-menu-trigger" {...props} mix={[triggerStyles, mix, contextMenuTrigger()]} />
+  }
+}
+
+export interface ContextMenuContentProps extends Props<'div'>, MenuContentOptions {}
+
+/**
+ * The menu, `menu.content()` on a `<div>`, which moves into a portal at the
+ * end of the page, or of the dialog, popover or form around its trigger, once
+ * it runs. Inside a ContextMenuSub, it's the submenu's content.
+ */
+export function ContextMenuContent(handle: Handle<ContextMenuContentProps>) {
+  return () => {
+    let api = getMenu(handle, 'ContextMenuContent')
+    let {
+      side,
+      sideOffset,
+      align,
+      alignOffset,
+      collisionPadding,
+      collisionBoundary,
+      collisionAvoidance,
+      finalFocus,
+      mix,
+      children,
+      ...props
+    } = handle.props
+    // The menu takes Tab itself, so the portal keeps no place in the Tab order for it.
+    let target = api.popup.portal
+    let placement = { side, sideOffset, align, alignOffset, collisionPadding, collisionBoundary, collisionAvoidance }
+    let defined = Object.fromEntries(Object.entries(placement).filter(([, value]) => value !== undefined))
+
+    return (
+      <PopupPortal target={target}>
+        <div {...target?.inherited} {...props} mix={[menu.content({ ...defined, finalFocus }), mix]}>
+          {children}
+        </div>
+      </PopupPortal>
+    )
+  }
+}
+
+/** The content of a submenu: ContextMenuContent, which places itself beside the submenu's trigger. */
+export const ContextMenuSubContent = ContextMenuContent
+export type ContextMenuSubContentProps = ContextMenuContentProps
+
+/** shadcn's portal part. The content moves into a portal itself, so this renders its children where they are. */
+export function ContextMenuPortal(handle: Handle<{ children?: RemixNode }>) {
+  return () => handle.props.children
+}
+
+export interface ContextMenuItemProps extends Props<'button'>, MenuItemOptions {}
+
+/** An action: `menu.item()` on a `<button>`. */
+export function ContextMenuItem(handle: Handle<ContextMenuItemProps>) {
+  return () => {
+    let { variant, inset, closeOnClick, mix, ...props } = handle.props
+    return <button {...props} mix={[menu.item({ variant, inset, closeOnClick }), mix]} />
+  }
+}
+
+export interface ContextMenuLinkItemProps extends Omit<Props<'a'>, 'role'>, Omit<MenuItemOptions, 'variant'> {}
+
+/** A native link as a menu item: `menu.item()` on an `<a>`. */
+export function ContextMenuLinkItem(handle: Handle<ContextMenuLinkItemProps>) {
+  return () => {
+    let { inset, closeOnClick, mix, ...props } = handle.props
+    return <a {...props} mix={[menu.item({ inset, closeOnClick }), mix]} />
+  }
+}
+
+export interface ContextMenuCheckboxItemProps extends Props<'button'>, MenuCheckboxItemOptions {}
+
+/** An option that turns on and off: `menu.checkboxItem()` on a `<button>`. */
+export function ContextMenuCheckboxItem(handle: Handle<ContextMenuCheckboxItemProps>) {
+  return () => {
+    let { checked, defaultChecked, inset, closeOnClick, mix, ...props } = handle.props
+    return <button {...props} mix={[menu.checkboxItem({ checked, defaultChecked, inset, closeOnClick }), mix]} />
+  }
+}
+
+export interface ContextMenuRadioGroupProps extends Props<'div'> {
+  /** The chosen value, for a group you control. Update it from `MenuValueChangeEvent`. */
+  value?: string
+  /** The value chosen at the start. */
+  defaultValue?: string
+}
+
+/** Holds the menu's choices, of which one at a time is chosen: `menu.radioGroup()` on a `<div>`, which a ContextMenuLabel inside it names. */
+export function ContextMenuRadioGroup(handle: Handle<ContextMenuRadioGroupProps>) {
+  return () => {
+    let { value, defaultValue, mix, children, ...props } = handle.props
+    return (
+      <menu.RadioContext value={value} defaultValue={defaultValue}>
+        <div {...props} mix={[menu.radioGroup(), mix]}>
+          {children}
+        </div>
+      </menu.RadioContext>
+    )
+  }
+}
+
+export interface ContextMenuRadioItemProps extends Omit<Props<'button'>, 'value'>, MenuRadioItemOptions {}
+
+/** One choice: `menu.radioItem()` on a `<button>`. */
+export function ContextMenuRadioItem(handle: Handle<ContextMenuRadioItemProps>) {
+  return () => {
+    let { value, inset, closeOnClick, mix, ...props } = handle.props
+    return <button {...props} mix={[menu.radioItem({ value, inset, closeOnClick }), mix]} />
+  }
+}
+
+/** Groups related items: `menu.group()` on a `<div>`, which a ContextMenuLabel inside it names. */
+export function ContextMenuGroup(handle: Handle<Props<'div'>>) {
+  return () => {
+    let { mix, ...props } = handle.props
+    return <div {...props} mix={[menu.group(), mix]} />
+  }
+}
+
+export interface ContextMenuLabelProps extends Props<'div'> {
+  /** Lines its text up with items that show a mark at the start. */
+  inset?: boolean
+}
+
+/** A heading for the items of a group, which it names: `menu.label()` on a `<div>`. */
+export function ContextMenuLabel(handle: Handle<ContextMenuLabelProps>) {
+  return () => {
+    let { inset, mix, ...props } = handle.props
+    return <div {...props} mix={[menu.label({ inset }), mix]} />
+  }
+}
+
+/** A line between groups of items: `menu.separator()` on a `<div>`. */
+export function ContextMenuSeparator(handle: Handle<Props<'div'>>) {
+  return () => {
+    let { mix, ...props } = handle.props
+    return <div {...props} mix={[menu.separator(), mix]} />
+  }
+}
+
+/** The keys that run an item, shown at its end: `menu.shortcut()` on a `<span>`. */
+export function ContextMenuShortcut(handle: Handle<Props<'span'>>) {
+  return () => {
+    let { mix, ...props } = handle.props
+    return <span {...props} mix={[menu.shortcut(), mix]} />
+  }
+}
+
+export interface ContextMenuSubProps extends Omit<MenuContextProps, 'modal'> {}
+
+/** Groups a submenu's trigger, an item of the outer menu, and its content. It renders no element. */
+export function ContextMenuSub(handle: Handle<ContextMenuSubProps>) {
+  return () => <MenuRoot {...handle.props} nested />
+}
+
+export interface ContextMenuSubTriggerProps extends Props<'button'>, MenuSubTriggerOptions {}
+
+/** The item that opens a submenu: `menu.subTrigger()` on a `<button>`. */
+export function ContextMenuSubTrigger(handle: Handle<ContextMenuSubTriggerProps>) {
+  return () => {
+    let { inset, openOnHover, delay, closeDelay, mix, ...props } = handle.props
+    return <button {...props} mix={[menu.subTrigger({ inset, openOnHover, delay, closeDelay }), mix]} />
   }
 }

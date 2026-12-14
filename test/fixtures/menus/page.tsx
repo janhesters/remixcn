@@ -29,14 +29,7 @@ import {
   NavigationMenuWithIndicator,
 } from '../../../registry/examples/navigation-menu-example.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLinkItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from '#remixcn/ui/dropdown-menu.tsx'
+import { menu } from '#remixcn/ui/dropdown-menu.tsx'
 import { navMenu } from '#remixcn/ui/navigation-menu.tsx'
 import { DropdownMenuParts, NavigationMenuNames, OpenDropdownMenu, OpenMenubar, OpenNavigationMenu } from './open.tsx'
 
@@ -328,15 +321,19 @@ export function MenuExamples(handle: Handle<{ stylesheets: string[]; script: Scr
               name="server-dropdown"
               description="The browser opens it natively, in the middle of the screen, and its links work."
             >
-              <DropdownMenu>
-                <DropdownMenuTrigger mix={button({ variant: 'outline' })}>Help</DropdownMenuTrigger>
-                <DropdownMenuContent>
-                  <DropdownMenuLinkItem href="#guides">Guides</DropdownMenuLinkItem>
-                  <DropdownMenuLinkItem href="#contact">Contact us</DropdownMenuLinkItem>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem>Keyboard shortcuts</DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
+              <menu.Context>
+                <button mix={[button({ variant: 'outline' }), menu.trigger()]}>Help</button>
+                <div mix={menu.content()}>
+                  <a href="#guides" mix={menu.item()}>
+                    Guides
+                  </a>
+                  <a href="#contact" mix={menu.item()}>
+                    Contact us
+                  </a>
+                  <hr mix={menu.separator()} />
+                  <button mix={menu.item()}>Keyboard shortcuts</button>
+                </div>
+              </menu.Context>
             </Example>
             <Example
               title="Navigation Menu"

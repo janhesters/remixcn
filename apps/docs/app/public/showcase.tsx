@@ -22,15 +22,7 @@ import { buttonGroup } from '../../../../registry/ui/button-group.tsx'
 import { Card, CardContent, CardHeader } from '../../../../registry/ui/card.tsx'
 import { Checkbox } from '../../../../registry/ui/checkbox.tsx'
 import { dialog, onDialogChange } from '../../../../registry/ui/dialog.tsx'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from '../../../../registry/ui/dropdown-menu.tsx'
+import { menu } from '../../../../registry/ui/dropdown-menu.tsx'
 import { field } from '../../../../registry/ui/field.tsx'
 import { inputGroup } from '../../../../registry/ui/input-group.tsx'
 import { item } from '../../../../registry/ui/item.tsx'
@@ -232,23 +224,26 @@ export const UiElements = clientEntry(import.meta.url, function UiElements(handl
           </dialog.Context>
           <div mix={[buttonGroup(), styles.pushEnd]}>
             <button mix={button({ variant: 'outline' })}>Button Group</button>
-            <DropdownMenu>
-              <DropdownMenuTrigger aria-label="Open quick actions" mix={button({ variant: 'outline', size: 'icon' })}>
+            <menu.Context>
+              <button
+                aria-label="Open quick actions"
+                mix={[button({ variant: 'outline', size: 'icon' }), menu.trigger()]}
+              >
                 <ArrowUpIcon />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" side="top">
-                <DropdownMenuGroup>
-                  <DropdownMenuLabel>Quick Actions</DropdownMenuLabel>
-                  <DropdownMenuItem>Mute Conversation</DropdownMenuItem>
-                  <DropdownMenuItem>Mark as Read</DropdownMenuItem>
-                  <DropdownMenuItem>Block User</DropdownMenuItem>
-                </DropdownMenuGroup>
-                <DropdownMenuSeparator />
-                <DropdownMenuGroup>
-                  <DropdownMenuItem variant="destructive">Delete Conversation</DropdownMenuItem>
-                </DropdownMenuGroup>
-              </DropdownMenuContent>
-            </DropdownMenu>
+              </button>
+              <div mix={menu.content({ align: 'end', side: 'top' })}>
+                <div mix={menu.group()}>
+                  <div mix={menu.label()}>Quick Actions</div>
+                  <button mix={menu.item()}>Mute Conversation</button>
+                  <button mix={menu.item()}>Mark as Read</button>
+                  <button mix={menu.item()}>Block User</button>
+                </div>
+                <hr mix={menu.separator()} />
+                <div mix={menu.group()}>
+                  <button mix={menu.item({ variant: 'destructive' })}>Delete Conversation</button>
+                </div>
+              </div>
+            </menu.Context>
           </div>
         </div>
       </CardContent>
@@ -421,18 +416,21 @@ export function PaymentsCard(
               </li>
               <li mix={breadcrumb.separator()} />
               <li>
-                <DropdownMenu>
-                  <DropdownMenuTrigger aria-label="Account options" mix={button({ variant: 'ghost', size: 'icon-sm' })}>
+                <menu.Context>
+                  <button
+                    aria-label="Account options"
+                    mix={[button({ variant: 'ghost', size: 'icon-sm' }), menu.trigger()]}
+                  >
                     <MenuIcon />
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent align="start">
-                    <DropdownMenuGroup>
-                      <DropdownMenuItem>Profile</DropdownMenuItem>
-                      <DropdownMenuItem>Statements</DropdownMenuItem>
-                      <DropdownMenuItem>Documents</DropdownMenuItem>
-                    </DropdownMenuGroup>
-                  </DropdownMenuContent>
-                </DropdownMenu>
+                  </button>
+                  <div mix={menu.content({ align: 'start' })}>
+                    <div mix={menu.group()}>
+                      <button mix={menu.item()}>Profile</button>
+                      <button mix={menu.item()}>Statements</button>
+                      <button mix={menu.item()}>Documents</button>
+                    </div>
+                  </div>
+                </menu.Context>
               </li>
               <li mix={breadcrumb.separator()} />
               <li>

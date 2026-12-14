@@ -6,16 +6,7 @@ import { css, on } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 
 import type { IconProps } from '#remixcn/lib/icons.tsx'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuShortcut,
-  dropdownMenuTrigger,
-} from '#remixcn/ui/dropdown-menu.tsx'
+import { menu } from '#remixcn/ui/dropdown-menu.tsx'
 import { getSidebarContext, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '#remixcn/ui/sidebar.tsx'
 
 import { PlusIcon, UpDownIcon } from '#remixcn/components/blocks/sidebar-07/icons.tsx'
@@ -86,8 +77,8 @@ export function TeamSwitcher(handle: Handle<{ teams: Team[] }>) {
     return (
       <SidebarMenu>
         <SidebarMenuItem>
-          <DropdownMenu>
-            <SidebarMenuButton size="lg" mix={[styles.trigger, dropdownMenuTrigger()]}>
+          <menu.Context>
+            <SidebarMenuButton size="lg" mix={[styles.trigger, menu.trigger()]}>
               <span mix={styles.logo}>
                 <team.logo />
               </span>
@@ -97,13 +88,16 @@ export function TeamSwitcher(handle: Handle<{ teams: Team[] }>) {
               </span>
               <UpDownIcon />
             </SidebarMenuButton>
-            <DropdownMenuContent align="start" side={sidebar.isMobile ? 'bottom' : 'inline-end'} sideOffset={4}>
-              <DropdownMenuGroup>
-                <DropdownMenuLabel mix={styles.heading}>Teams</DropdownMenuLabel>
+            <div
+              mix={menu.content({ align: 'start', side: sidebar.isMobile ? 'bottom' : 'inline-end', sideOffset: 4 })}
+            >
+              <div mix={menu.group()}>
+                <div mix={[menu.label(), styles.heading]}>Teams</div>
                 {teams.map((option, index) => (
-                  <DropdownMenuItem
+                  <button
                     key={option.name}
                     mix={[
+                      menu.item(),
                       styles.option,
                       on('click', () => {
                         active = option.name
@@ -115,21 +109,21 @@ export function TeamSwitcher(handle: Handle<{ teams: Team[] }>) {
                       <option.logo />
                     </span>
                     {option.name}
-                    <DropdownMenuShortcut>⌘{index + 1}</DropdownMenuShortcut>
-                  </DropdownMenuItem>
+                    <span mix={menu.shortcut()}>⌘{index + 1}</span>
+                  </button>
                 ))}
-              </DropdownMenuGroup>
-              <DropdownMenuSeparator />
-              <DropdownMenuGroup>
-                <DropdownMenuItem mix={styles.option}>
+              </div>
+              <hr mix={menu.separator()} />
+              <div mix={menu.group()}>
+                <button mix={[menu.item(), styles.option]}>
                   <span mix={styles.mark}>
                     <PlusIcon />
                   </span>
                   <span mix={styles.addText}>Add team</span>
-                </DropdownMenuItem>
-              </DropdownMenuGroup>
-            </DropdownMenuContent>
-          </DropdownMenu>
+                </button>
+              </div>
+            </div>
+          </menu.Context>
         </SidebarMenuItem>
       </SidebarMenu>
     )

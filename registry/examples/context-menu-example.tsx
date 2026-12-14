@@ -23,7 +23,7 @@ import {
   ContextMenuSubTrigger,
   ContextMenuTrigger,
   contextMenuTrigger,
-  dropdownMenuValueChangeType,
+  onMenuValueChange,
 } from '#remixcn/ui/context-menu.tsx'
 
 // Each example is a client entry, so its menu runs in the browser. Without
@@ -436,7 +436,7 @@ export const ContextMenuRadio = clientEntry(import.meta.url, function ContextMen
           <ContextMenuLabel>People</ContextMenuLabel>
           <ContextMenuRadioGroup
             value={user}
-            mix={on(dropdownMenuValueChangeType, (event) => {
+            mix={onMenuValueChange((event) => {
               user = event.value
               void handle.update()
             })}
@@ -454,7 +454,7 @@ export const ContextMenuRadio = clientEntry(import.meta.url, function ContextMen
           <ContextMenuLabel>Theme</ContextMenuLabel>
           <ContextMenuRadioGroup
             value={theme}
-            mix={on(dropdownMenuValueChangeType, (event) => {
+            mix={onMenuValueChange((event) => {
               theme = event.value
               void handle.update()
             })}
@@ -675,7 +675,7 @@ export const ContextMenuWithGroups = clientEntry(import.meta.url, function Conte
           <ContextMenuLabel inset>Sort by</ContextMenuLabel>
           <ContextMenuRadioGroup
             value={sort}
-            mix={on(dropdownMenuValueChangeType, (event) => {
+            mix={onMenuValueChange((event) => {
               sort = event.value
               void handle.update()
             })}

@@ -6,15 +6,7 @@ import { css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { avatar } from '#remixcn/ui/avatar.tsx'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  dropdownMenuTrigger,
-} from '#remixcn/ui/dropdown-menu.tsx'
+import { menu } from '#remixcn/ui/dropdown-menu.tsx'
 import { getSidebarContext, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '#remixcn/ui/sidebar.tsx'
 
 import {
@@ -69,8 +61,8 @@ export function NavUser(handle: Handle<{ user: User }>) {
     return (
       <SidebarMenu>
         <SidebarMenuItem>
-          <DropdownMenu>
-            <SidebarMenuButton size="lg" mix={[styles.trigger, dropdownMenuTrigger()]}>
+          <menu.Context>
+            <SidebarMenuButton size="lg" mix={[styles.trigger, menu.trigger()]}>
               <span mix={avatar()}>
                 <span mix={avatar.fallback()}>{user.initials}</span>
               </span>
@@ -80,9 +72,9 @@ export function NavUser(handle: Handle<{ user: User }>) {
               </span>
               <UpDownIcon />
             </SidebarMenuButton>
-            <DropdownMenuContent side={sidebar.isMobile ? 'bottom' : 'inline-end'} align="end" sideOffset={4}>
-              <DropdownMenuGroup>
-                <DropdownMenuLabel mix={styles.label}>
+            <div mix={menu.content({ side: sidebar.isMobile ? 'bottom' : 'inline-end', align: 'end', sideOffset: 4 })}>
+              <div mix={menu.group()}>
+                <div mix={[menu.label(), styles.label]}>
                   <span mix={avatar()}>
                     <span mix={avatar.fallback()}>{user.initials}</span>
                   </span>
@@ -90,37 +82,37 @@ export function NavUser(handle: Handle<{ user: User }>) {
                     <span>{user.name}</span>
                     <span>{user.email}</span>
                   </span>
-                </DropdownMenuLabel>
-              </DropdownMenuGroup>
-              <DropdownMenuSeparator />
-              <DropdownMenuGroup>
-                <DropdownMenuItem>
+                </div>
+              </div>
+              <hr mix={menu.separator()} />
+              <div mix={menu.group()}>
+                <button mix={menu.item()}>
                   <SparkleIcon />
                   Upgrade to Pro
-                </DropdownMenuItem>
-              </DropdownMenuGroup>
-              <DropdownMenuSeparator />
-              <DropdownMenuGroup>
-                <DropdownMenuItem>
+                </button>
+              </div>
+              <hr mix={menu.separator()} />
+              <div mix={menu.group()}>
+                <button mix={menu.item()}>
                   <BadgeIcon />
                   Account
-                </DropdownMenuItem>
-                <DropdownMenuItem>
+                </button>
+                <button mix={menu.item()}>
                   <CardIcon />
                   Billing
-                </DropdownMenuItem>
-                <DropdownMenuItem>
+                </button>
+                <button mix={menu.item()}>
                   <BellIcon />
                   Notifications
-                </DropdownMenuItem>
-              </DropdownMenuGroup>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem mix={styles.logOut}>
+                </button>
+              </div>
+              <hr mix={menu.separator()} />
+              <button mix={[menu.item(), styles.logOut]}>
                 <LogOutIcon />
                 Log out
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+              </button>
+            </div>
+          </menu.Context>
         </SidebarMenuItem>
       </SidebarMenu>
     )

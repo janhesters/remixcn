@@ -7,8 +7,8 @@ import type { Handle, Props } from 'remix/component'
 
 import { getNextIndex, isDisabledItem, isFocusableItem, rovingFocus } from '#remixcn/lib/composite.ts'
 import { keptRadius } from '#remixcn/lib/styles.ts'
-import { MenuRoot, dropdownMenuTrigger, menuOfTrigger } from '#remixcn/ui/dropdown-menu.tsx'
-import type { DropdownMenuProps, MenuController, MenuGroup, MenuOpenChangeDetails } from '#remixcn/ui/dropdown-menu.tsx'
+import { menu, MenuRoot, menuOfTrigger } from '#remixcn/ui/dropdown-menu.tsx'
+import type { MenuContextProps, MenuController, MenuGroup, MenuOpenChangeDetails } from '#remixcn/ui/dropdown-menu.tsx'
 
 // A menubar is a row of menu buttons, as at the top of a desktop app. The
 // arrow keys move between its buttons, and Arrow Down opens a menu at its
@@ -18,47 +18,51 @@ import type { DropdownMenuProps, MenuController, MenuGroup, MenuOpenChangeDetail
 // whether it's open, as in Base UI: a switch asks the next menu to open, then
 // the open one to close, and when that one refuses, it stays the only open
 // menu and the next one hears `'sibling-close-refused'`. Everything inside a
-// menu is the Dropdown Menu's engine, so the parts below are Dropdown Menu's
-// parts that name themselves menubar-….
+// menu is the Dropdown Menu's engine, and the parts below are Context Menu's,
+// which name themselves menubar-… inside a menubar.
 //
 // Without JavaScript, each button opens its menu natively, as a Dropdown
 // Menu's does.
 
 export {
-  DropdownMenuCheckboxItem as MenubarCheckboxItem,
-  DropdownMenuContent as MenubarContent,
-  DropdownMenuGroup as MenubarGroup,
-  DropdownMenuItem as MenubarItem,
-  DropdownMenuLabel as MenubarLabel,
-  DropdownMenuLinkItem as MenubarLinkItem,
-  DropdownMenuPortal as MenubarPortal,
-  DropdownMenuRadioGroup as MenubarRadioGroup,
-  DropdownMenuRadioItem as MenubarRadioItem,
-  DropdownMenuSeparator as MenubarSeparator,
-  DropdownMenuShortcut as MenubarShortcut,
-  DropdownMenuSub as MenubarSub,
-  DropdownMenuSubContent as MenubarSubContent,
-  DropdownMenuSubTrigger as MenubarSubTrigger,
-  DropdownMenuCheckedChangeEvent,
-  DropdownMenuOpenChangeEvent,
-  DropdownMenuValueChangeEvent,
-  dropdownMenuCheckedChangeType,
-  dropdownMenuOpenChangeType,
-  dropdownMenuValueChangeType,
-} from '#remixcn/ui/dropdown-menu.tsx'
+  ContextMenuCheckboxItem as MenubarCheckboxItem,
+  ContextMenuContent as MenubarContent,
+  ContextMenuGroup as MenubarGroup,
+  ContextMenuItem as MenubarItem,
+  ContextMenuLabel as MenubarLabel,
+  ContextMenuLinkItem as MenubarLinkItem,
+  ContextMenuPortal as MenubarPortal,
+  ContextMenuRadioGroup as MenubarRadioGroup,
+  ContextMenuRadioItem as MenubarRadioItem,
+  ContextMenuSeparator as MenubarSeparator,
+  ContextMenuShortcut as MenubarShortcut,
+  ContextMenuSub as MenubarSub,
+  ContextMenuSubContent as MenubarSubContent,
+  ContextMenuSubTrigger as MenubarSubTrigger,
+} from '#remixcn/ui/context-menu.tsx'
 export type {
-  DropdownMenuCheckboxItemProps as MenubarCheckboxItemProps,
-  DropdownMenuContentProps as MenubarContentProps,
-  DropdownMenuItemProps as MenubarItemProps,
-  DropdownMenuLabelProps as MenubarLabelProps,
-  DropdownMenuLinkItemProps as MenubarLinkItemProps,
-  DropdownMenuRadioGroupProps as MenubarRadioGroupProps,
-  DropdownMenuRadioItemProps as MenubarRadioItemProps,
-  DropdownMenuSubContentProps as MenubarSubContentProps,
-  DropdownMenuSubProps as MenubarSubProps,
-  DropdownMenuSubTriggerProps as MenubarSubTriggerProps,
-  DropdownMenuOpenChangeReason,
+  ContextMenuCheckboxItemProps as MenubarCheckboxItemProps,
+  ContextMenuContentProps as MenubarContentProps,
+  ContextMenuItemProps as MenubarItemProps,
+  ContextMenuLabelProps as MenubarLabelProps,
+  ContextMenuLinkItemProps as MenubarLinkItemProps,
+  ContextMenuRadioGroupProps as MenubarRadioGroupProps,
+  ContextMenuRadioItemProps as MenubarRadioItemProps,
+  ContextMenuSubContentProps as MenubarSubContentProps,
+  ContextMenuSubProps as MenubarSubProps,
+  ContextMenuSubTriggerProps as MenubarSubTriggerProps,
+} from '#remixcn/ui/context-menu.tsx'
+export {
+  MenuCheckedChangeEvent,
+  MenuOpenChangeEvent,
+  MenuSelectEvent,
+  MenuValueChangeEvent,
+  onMenuCheckedChange,
+  onMenuOpenChange,
+  onMenuSelect,
+  onMenuValueChange,
 } from '#remixcn/ui/dropdown-menu.tsx'
+export type { MenuOpenChangeReason } from '#remixcn/ui/dropdown-menu.tsx'
 
 interface MenubarApi extends MenuGroup {
   orientation: 'horizontal' | 'vertical'
@@ -197,7 +201,7 @@ export function Menubar(handle: Handle<MenubarProps, MenubarApi>) {
 /** What a menubar menu's `onOpenChange` learns about a change. */
 export type MenubarMenuOpenChangeDetails = MenuOpenChangeDetails
 
-export interface MenubarMenuProps extends Omit<DropdownMenuProps, 'modal'> {
+export interface MenubarMenuProps extends Omit<MenuContextProps, 'modal' | 'closeParentOnEsc'> {
   /**
    * Called before the menu opens or closes, with the next state and `details`:
    * `reason`, `cause` and `cancel()`, which keeps it as it is. A switch from
@@ -259,7 +263,7 @@ export function MenubarTrigger(handle: Handle<Omit<Props<'button'>, 'role'>>) {
         data-slot="menubar-trigger"
         {...props}
         type={type}
-        mix={[triggerStyles, mix, dropdownMenuTrigger()]}
+        mix={[triggerStyles, mix, menu.trigger()]}
       />
     )
   }

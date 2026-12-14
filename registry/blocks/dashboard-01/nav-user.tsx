@@ -6,15 +6,7 @@ import { css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { avatar } from '#remixcn/ui/avatar.tsx'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  dropdownMenuTrigger,
-} from '#remixcn/ui/dropdown-menu.tsx'
+import { menu } from '#remixcn/ui/dropdown-menu.tsx'
 import { getSidebarContext, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '#remixcn/ui/sidebar.tsx'
 
 import {
@@ -76,8 +68,8 @@ export function NavUser(handle: Handle<{ user: User }>) {
     return (
       <SidebarMenu>
         <SidebarMenuItem>
-          <DropdownMenu>
-            <SidebarMenuButton size="lg" mix={[styles.trigger, dropdownMenuTrigger()]}>
+          <menu.Context>
+            <SidebarMenuButton size="lg" mix={[styles.trigger, menu.trigger()]}>
               <span mix={[avatar(), styles.avatar, styles.gray]}>
                 {user.avatar ? <img src={user.avatar} alt="" mix={avatar.image()} /> : null}
                 <span mix={[avatar.fallback(), styles.fallback]}>{user.initials}</span>
@@ -88,14 +80,14 @@ export function NavUser(handle: Handle<{ user: User }>) {
               </span>
               <DotsVerticalIcon />
             </SidebarMenuButton>
-            <DropdownMenuContent
-              side={sidebar.isMobile ? 'bottom' : 'inline-end'}
-              align="end"
-              sideOffset={4}
-              mix={styles.menu}
+            <div
+              mix={[
+                menu.content({ side: sidebar.isMobile ? 'bottom' : 'inline-end', align: 'end', sideOffset: 4 }),
+                styles.menu,
+              ]}
             >
-              <DropdownMenuGroup>
-                <DropdownMenuLabel mix={styles.label}>
+              <div mix={menu.group()}>
+                <div mix={[menu.label(), styles.label]}>
                   <span mix={[avatar(), styles.avatar]}>
                     {user.avatar ? <img src={user.avatar} alt="" mix={avatar.image()} /> : null}
                     <span mix={[avatar.fallback(), styles.fallback]}>{user.initials}</span>
@@ -104,30 +96,30 @@ export function NavUser(handle: Handle<{ user: User }>) {
                     <span>{user.name}</span>
                     <span>{user.email}</span>
                   </span>
-                </DropdownMenuLabel>
-              </DropdownMenuGroup>
-              <DropdownMenuSeparator />
-              <DropdownMenuGroup>
-                <DropdownMenuItem>
+                </div>
+              </div>
+              <hr mix={menu.separator()} />
+              <div mix={menu.group()}>
+                <button mix={menu.item()}>
                   <UserCircleIcon />
                   Account
-                </DropdownMenuItem>
-                <DropdownMenuItem>
+                </button>
+                <button mix={menu.item()}>
                   <CreditCardIcon />
                   Billing
-                </DropdownMenuItem>
-                <DropdownMenuItem>
+                </button>
+                <button mix={menu.item()}>
                   <NotificationIcon />
                   Notifications
-                </DropdownMenuItem>
-              </DropdownMenuGroup>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem mix={styles.logOut}>
+                </button>
+              </div>
+              <hr mix={menu.separator()} />
+              <button mix={[menu.item(), styles.logOut]}>
                 <LogoutIcon />
                 Log out
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+              </button>
+            </div>
+          </menu.Context>
         </SidebarMenuItem>
       </SidebarMenu>
     )
