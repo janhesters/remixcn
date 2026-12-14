@@ -8,7 +8,7 @@ import type { Handle } from 'remix/component'
 import { CircleAlertIcon, CircleCheckIcon, Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import { collapsibleChangeType } from '#remixcn/ui/collapsible.tsx'
+import { onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
 import { Spinner } from '#remixcn/ui/spinner.tsx'
 import {
   Trace,
@@ -104,7 +104,7 @@ function StatusIcon(handle: Handle<{ status: TaskStatus }>) {
 
 /** Calls back for the row's own change only: a nested row's change event bubbles through it too. */
 function onOwnChange(handler: (open: boolean) => void) {
-  return on<HTMLDivElement, typeof collapsibleChangeType>(collapsibleChangeType, (event) => {
+  return onCollapsibleChange((event) => {
     if (event.target === event.currentTarget) handler(event.open)
   })
 }
@@ -172,7 +172,7 @@ export function Task(handle: Handle<TaskProps>) {
             {status === 'cancelled' ? <TraceDescription>{` ${cancelledLabel}`}</TraceDescription> : null}
           </TraceLine>
         </TraceCollapsibleTrigger>
-        <TraceCollapsibleContent keepMounted>
+        <TraceCollapsibleContent>
           <Trace>
             {task.steps.map((step) => (
               <TaskStepLine key={step.id} step={step} cancelledLabel={cancelledLabel} />

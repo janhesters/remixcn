@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn) and Base UI (MIT, Copyright (c) 2019 Material-UI SAS).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { clientEntry, css, on } from 'remix/component'
+import { clientEntry, css } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 
 import { ChevronDownIcon, ChevronRightIcon, Icon } from '#remixcn/lib/icons.tsx'
@@ -10,7 +10,7 @@ import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { mirrorInRtl, visuallyHidden } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
-import { Collapsible, CollapsibleContent, CollapsibleTrigger, collapsibleChangeType } from '#remixcn/ui/collapsible.tsx'
+import { collapsible, onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
 import { field } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '#remixcn/ui/tabs.tsx'
@@ -138,29 +138,31 @@ function Order(handle: Handle<{ text: OrderText; dir?: 'rtl'; lang?: string }>) 
   return () => {
     let { text, dir, lang } = handle.props
     return (
-      <Collapsible dir={dir} lang={lang} mix={orderStyles}>
-        <div mix={orderHeaderStyles}>
-          <h4 mix={orderTitleStyles}>{text.order}</h4>
-          <CollapsibleTrigger mix={button({ variant: 'ghost', size: 'icon' })}>
-            <ChevronsUpDownIcon />
-            <span mix={hiddenText}>Toggle details</span>
-          </CollapsibleTrigger>
-        </div>
-        <div mix={orderRowStyles}>
-          <span mix={mutedStyles}>{text.status}</span>
-          <span mix={strongStyles}>{text.shipped}</span>
-        </div>
-        <CollapsibleContent mix={orderDetailsStyles}>
-          <div mix={orderBoxStyles}>
-            <p mix={strongStyles}>{text.shippingAddress}</p>
-            <p mix={mutedStyles}>{text.address}</p>
+      <collapsible.Context>
+        <div data-slot="collapsible" dir={dir} lang={lang} mix={orderStyles}>
+          <div mix={orderHeaderStyles}>
+            <h4 mix={orderTitleStyles}>{text.order}</h4>
+            <button mix={[button({ variant: 'ghost', size: 'icon' }), collapsible.trigger()]}>
+              <ChevronsUpDownIcon />
+              <span mix={hiddenText}>Toggle details</span>
+            </button>
           </div>
-          <div mix={orderBoxStyles}>
-            <p mix={strongStyles}>{text.items}</p>
-            <p mix={mutedStyles}>{text.itemsDescription}</p>
+          <div mix={orderRowStyles}>
+            <span mix={mutedStyles}>{text.status}</span>
+            <span mix={strongStyles}>{text.shipped}</span>
           </div>
-        </CollapsibleContent>
-      </Collapsible>
+          <div mix={[orderDetailsStyles, collapsible.panel()]}>
+            <div mix={orderBoxStyles}>
+              <p mix={strongStyles}>{text.shippingAddress}</p>
+              <p mix={mutedStyles}>{text.address}</p>
+            </div>
+            <div mix={orderBoxStyles}>
+              <p mix={strongStyles}>{text.items}</p>
+              <p mix={mutedStyles}>{text.itemsDescription}</p>
+            </div>
+          </div>
+        </div>
+      </collapsible.Context>
     )
   }
 }
@@ -173,7 +175,7 @@ export const CollapsibleDemo = clientEntry(import.meta.url, function Collapsible
 const basicCardStyles = css({ width: '100%', maxWidth: '24rem', marginInline: 'auto' })
 const basicStyles = css({
   borderRadius: 'var(--radius-md)',
-  '&[data-open]': { backgroundColor: 'var(--muted)' },
+  '&:has(> [aria-expanded="true"])': { backgroundColor: 'var(--muted)' },
 })
 const basicTriggerStyles = css({
   width: '100%',
@@ -195,16 +197,18 @@ export const CollapsibleBasic = clientEntry(import.meta.url, function Collapsibl
   return () => (
     <Card mix={basicCardStyles}>
       <CardContent>
-        <Collapsible mix={basicStyles}>
-          <CollapsibleTrigger mix={[button({ variant: 'ghost' }), basicTriggerStyles]}>
-            Product details
-            <ChevronDownIcon />
-          </CollapsibleTrigger>
-          <CollapsibleContent mix={basicPanelStyles}>
-            <div>This panel can be expanded or collapsed to reveal additional content.</div>
-            <button mix={button({ size: 'xs' })}>Learn More</button>
-          </CollapsibleContent>
-        </Collapsible>
+        <collapsible.Context>
+          <div data-slot="collapsible" mix={basicStyles}>
+            <button mix={[button({ variant: 'ghost' }), basicTriggerStyles, collapsible.trigger()]}>
+              Product details
+              <ChevronDownIcon />
+            </button>
+            <div mix={[basicPanelStyles, collapsible.panel()]}>
+              <div>This panel can be expanded or collapsed to reveal additional content.</div>
+              <button mix={button({ size: 'xs' })}>Learn More</button>
+            </div>
+          </div>
+        </collapsible.Context>
       </CardContent>
     </Card>
   )
@@ -253,31 +257,33 @@ export const CollapsibleSettings = clientEntry(import.meta.url, function Collaps
         <CardDescription>Set the corner radius of the element.</CardDescription>
       </CardHeader>
       <CardContent>
-        <Collapsible
-          open={open}
-          mix={[
-            settingsRow,
-            on(collapsibleChangeType, (event) => {
-              open = event.open
-              void handle.update()
-            }),
-          ]}
-        >
-          <div data-slot="field-group" mix={fieldsStyles}>
-            <RadiusField label="Top left radius" name="top-left" />
-            <RadiusField label="Top right radius" name="top-right" />
-            <CollapsibleContent mix={subgridStyles}>
-              <RadiusField label="Bottom left radius" name="bottom-left" />
-              <RadiusField label="Bottom right radius" name="bottom-right" />
-            </CollapsibleContent>
-          </div>
-          <CollapsibleTrigger
-            aria-label={open ? 'Hide the bottom corners' : 'Show the bottom corners'}
-            mix={button({ variant: 'outline', size: 'icon' })}
+        <collapsible.Context open={open}>
+          <div
+            data-slot="collapsible"
+            mix={[
+              settingsRow,
+              onCollapsibleChange((event) => {
+                open = event.open
+                void handle.update()
+              }),
+            ]}
           >
-            {open ? <MinimizeIcon /> : <MaximizeIcon />}
-          </CollapsibleTrigger>
-        </Collapsible>
+            <div data-slot="field-group" mix={fieldsStyles}>
+              <RadiusField label="Top left radius" name="top-left" />
+              <RadiusField label="Top right radius" name="top-right" />
+              <div mix={[subgridStyles, collapsible.panel()]}>
+                <RadiusField label="Bottom left radius" name="bottom-left" />
+                <RadiusField label="Bottom right radius" name="bottom-right" />
+              </div>
+            </div>
+            <button
+              aria-label={open ? 'Hide the bottom corners' : 'Show the bottom corners'}
+              mix={[button({ variant: 'outline', size: 'icon' }), collapsible.trigger()]}
+            >
+              {open ? <MinimizeIcon /> : <MaximizeIcon />}
+            </button>
+          </div>
+        </collapsible.Context>
       </CardContent>
     </Card>
   )
@@ -340,16 +346,18 @@ function FileTree(handle: Handle<{ entries: Entry[] }>) {
     <div mix={treeStyles}>
       {handle.props.entries.map((entry) =>
         'items' in entry ? (
-          <Collapsible key={entry.name}>
-            <CollapsibleTrigger mix={[button({ variant: 'ghost', size: 'sm' }), folderStyles]}>
-              <ChevronRightIcon />
-              <FolderIcon />
-              {entry.name}
-            </CollapsibleTrigger>
-            <CollapsibleContent mix={nestedStyles}>
-              <FileTree entries={entry.items} />
-            </CollapsibleContent>
-          </Collapsible>
+          <collapsible.Context key={entry.name}>
+            <div data-slot="collapsible">
+              <button mix={[button({ variant: 'ghost', size: 'sm' }), folderStyles, collapsible.trigger()]}>
+                <ChevronRightIcon />
+                <FolderIcon />
+                {entry.name}
+              </button>
+              <div mix={[nestedStyles, collapsible.panel()]}>
+                <FileTree entries={entry.items} />
+              </div>
+            </div>
+          </collapsible.Context>
         ) : (
           <a key={entry.name} href={`#${entry.name}`} mix={[button({ variant: 'link', size: 'sm' }), fileStyles]}>
             <FileIcon />
@@ -425,23 +433,28 @@ function Codes(handle: Handle<{ children?: RemixNode }>) {
 }
 
 /**
- * Base UI's recovery keys: a trigger that names what it shows, and a panel
- * kept in the page while it's closed.
+ * Base UI's recovery keys: a panel hidden until found, so find in page opens
+ * it on a key. Give each copy on a page its own stable `id`.
  */
-export const CollapsibleRecoveryKeys = clientEntry(import.meta.url, function CollapsibleRecoveryKeys() {
-  return () => (
-    <Collapsible mix={boxStyles}>
-      <CollapsibleTrigger mix={[button({ variant: 'ghost', size: 'sm' }), keysTriggerStyles]}>
-        <ChevronRightIcon />
-        Recovery keys
-      </CollapsibleTrigger>
-      <CollapsibleContent keepMounted>
-        <Codes>
-          <li>alien-bean-pasta</li>
-          <li>wild-irish-burrito</li>
-          <li>horse-battery-staple</li>
-        </Codes>
-      </CollapsibleContent>
-    </Collapsible>
-  )
-})
+export const CollapsibleRecoveryKeys = clientEntry(
+  import.meta.url,
+  function CollapsibleRecoveryKeys(handle: Handle<{ id?: string }>) {
+    return () => (
+      <collapsible.Context id={handle.props.id ?? 'recovery-keys'}>
+        <div data-slot="collapsible" mix={boxStyles}>
+          <button mix={[button({ variant: 'ghost', size: 'sm' }), keysTriggerStyles, collapsible.trigger()]}>
+            <ChevronRightIcon />
+            Recovery keys
+          </button>
+          <div mix={collapsible.panel({ hiddenUntilFound: true })}>
+            <Codes>
+              <li>alien-bean-pasta</li>
+              <li>wild-irish-burrito</li>
+              <li>horse-battery-staple</li>
+            </Codes>
+          </div>
+        </div>
+      </collapsible.Context>
+    )
+  },
+)

@@ -105,7 +105,7 @@ describe('Sources examples', () => {
 
     await trigger.focus()
     await page.keyboard.press('Enter')
-    await links.first().waitFor({ state: 'detached' })
+    await links.first().waitFor({ state: 'hidden' })
     assert.equal(await trigger.getAttribute('aria-expanded'), 'false')
     await page.keyboard.press(' ')
     await links.first().waitFor()
@@ -268,7 +268,7 @@ describe('File Tree examples', () => {
     assert.equal(await focusedText(page), 'ui')
     await page.keyboard.press('ArrowLeft')
     assert.equal(await ui.getAttribute('aria-expanded'), 'false')
-    await tree.getByRole('button', { name: 'button.tsx' }).waitFor({ state: 'detached' })
+    await tree.getByRole('button', { name: 'button.tsx' }).waitFor({ state: 'hidden' })
     await page.keyboard.press('ArrowLeft')
     assert.equal(await focusedText(page), 'components')
 

@@ -2,7 +2,7 @@ import { renderToString } from 'remix/component/server'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { attributes, slots, tags, text } from '../../test/html.ts'
+import { attributes, shown, slots, tags, text } from '../../test/html.ts'
 
 import {
   isSafeFrameHref,
@@ -173,7 +173,7 @@ describe('StackTrace', () => {
     assert.ok(text(html).includes('formatInvoice in app/lib/billing.ts:42'))
     assert.ok(text(html).includes('app/routes/invoices.tsx:8'))
     assert.ok(text(html).includes('2 framework frames'))
-    assert.ok(!text(html).includes('renderComponent'), 'the framework frames stay closed')
+    assert.ok(!text(shown(html)).includes('renderComponent'), 'the framework frames stay closed')
     assert.equal(tags(html, 'a').length, 0)
   })
 

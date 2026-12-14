@@ -3,6 +3,6 @@
   "type": "registry:ui",
   "title": "Trace",
   "description": "Lines for the steps an agent takes, with running, failed and pending states, rows that expand on Collapsible, link and dialog rows, and an option that announces changes of status.",
-  "registryDependencies": ["@remixcn/collapsible", "@remixcn/icons", "@remixcn/styles", "@remixcn/theme"],
+  "registryDependencies": ["@remixcn/collapsible", "@remixcn/disclosure", "@remixcn/icons", "@remixcn/state", "@remixcn/styles", "@remixcn/theme"],
   "files": [{ "path": "registry/ui/trace.tsx", "type": "registry:ui", "target": "@ui/trace.tsx" }]
 }

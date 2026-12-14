@@ -13,7 +13,7 @@ import { bubble } from '#remixcn/ui/bubble.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { codeBlock, CodeBlockContent, CodeBlockLine } from '#remixcn/ui/code-block.tsx'
 import type { CodeBlockLineVariant } from '#remixcn/ui/code-block.tsx'
-import { collapsibleChangeType } from '#remixcn/ui/collapsible.tsx'
+import { onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
 import { dialog } from '#remixcn/ui/dialog.tsx'
 import { Message, MessageContent } from '#remixcn/ui/message.tsx'
 import { sheet } from '#remixcn/ui/sheet.tsx'
@@ -384,7 +384,7 @@ export const TraceOpen = clientEntry(import.meta.url, function TraceOpen(handle:
           <Output>{'$ node --version\nv24.18.0'}</Output>
         </TraceCollapsibleContent>
       </TraceCollapsible>
-      <TraceCollapsible open={open} mix={on(collapsibleChangeType, (event) => toggle(event.open))}>
+      <TraceCollapsible open={open} mix={onCollapsibleChange((event) => toggle(event.open))}>
         <TraceCollapsibleTrigger>
           <TraceLine>
             <TraceIcon>
@@ -519,7 +519,7 @@ export const TraceSteps = clientEntry(import.meta.url, function TraceSteps() {
           <TraceTitle>Looking into the slow deploy</TraceTitle>
         </TraceLine>
       </TraceCollapsibleTrigger>
-      <TraceCollapsibleContent keepMounted>
+      <TraceCollapsibleContent>
         <Trace>
           <TraceCollapsible>
             <TraceCollapsibleTrigger>
@@ -686,7 +686,7 @@ export const TraceTurn = clientEntry(import.meta.url, function TraceTurn() {
           <TraceTitle>Worked for 2m 4s, 1 command failed</TraceTitle>
         </TraceLine>
       </TraceCollapsibleTrigger>
-      <TraceCollapsibleContent keepMounted mix={turnStyles}>
+      <TraceCollapsibleContent mix={turnStyles}>
         <Trace>
           <TraceCollapsible>
             <TraceCollapsibleTrigger>
@@ -709,7 +709,7 @@ export const TraceTurn = clientEntry(import.meta.url, function TraceTurn() {
                 <TraceTitle>Ran 2 commands, 1 failed</TraceTitle>
               </TraceLine>
             </TraceCollapsibleTrigger>
-            <TraceCollapsibleContent keepMounted>
+            <TraceCollapsibleContent>
               <Trace>
                 <TraceLine>
                   <TraceIcon>
@@ -782,7 +782,7 @@ function createPlayer(handle: Handle) {
 
 /** Calls back for the row's own change only: a nested row's change event bubbles through it too. */
 function onOwnChange(handler: (open: boolean) => void) {
-  return on<HTMLDivElement, typeof collapsibleChangeType>(collapsibleChangeType, (event) => {
+  return onCollapsibleChange((event) => {
     if (event.target === event.currentTarget) handler(event.open)
   })
 }

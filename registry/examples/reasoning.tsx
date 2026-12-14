@@ -7,7 +7,7 @@ import type { Handle, Props, RemixNode } from 'remix/component'
 
 import { CircleCheckIcon } from '#remixcn/lib/icons.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import { collapsibleChangeType } from '#remixcn/ui/collapsible.tsx'
+import { onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
 import { Spinner } from '#remixcn/ui/spinner.tsx'
 import {
   Trace,
@@ -166,7 +166,7 @@ export function Reasoning(handle: Handle<ReasoningProps, ReasoningContext>) {
         mix={[
           // The caller's handlers run first, so they can cancel the change.
           mix,
-          on<HTMLDivElement, typeof collapsibleChangeType>(collapsibleChangeType, (event) => {
+          onCollapsibleChange((event) => {
             // A nested row's change bubbles through this one.
             if (event.target !== event.currentTarget) return
             // Listeners around the row see the change after this one and may

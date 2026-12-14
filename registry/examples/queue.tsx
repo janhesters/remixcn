@@ -8,7 +8,7 @@ import type { Handle } from 'remix/component'
 import { CircleCheckIcon, Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import { collapsibleChangeType } from '#remixcn/ui/collapsible.tsx'
+import { onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
 import {
   Trace,
   TraceCollapsible,
@@ -96,7 +96,7 @@ function ListChecksIcon(handle: Handle<IconProps>) {
 
 /** Calls back for the row's own change only: a todo's change event bubbles through its section too. */
 function onOwnChange(handler: (open: boolean) => void) {
-  return on<HTMLDivElement, typeof collapsibleChangeType>(collapsibleChangeType, (event) => {
+  return onCollapsibleChange((event) => {
     if (event.target === event.currentTarget) handler(event.open)
   })
 }
@@ -242,7 +242,7 @@ export function Queue(handle: Handle<QueueProps>) {
                   <TraceTitle>{section.title(section.todos.length)}</TraceTitle>
                 </TraceLine>
               </TraceCollapsibleTrigger>
-              <TraceCollapsibleContent keepMounted>
+              <TraceCollapsibleContent>
                 <Trace>
                   {section.todos.map((todo) => (
                     <QueueItem

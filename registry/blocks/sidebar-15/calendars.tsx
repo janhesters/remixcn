@@ -6,7 +6,7 @@ import { css, Fragment, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { CheckIcon, ChevronRightIcon } from '#remixcn/lib/icons.tsx'
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '#remixcn/ui/collapsible.tsx'
+import { collapsible } from '#remixcn/ui/collapsible.tsx'
 import {
   SidebarGroup,
   SidebarGroupContent,
@@ -71,34 +71,36 @@ export function Calendars(handle: Handle<{ calendars: CalendarList[] }>) {
       {handle.props.calendars.map((calendar, index) => (
         <Fragment key={calendar.name}>
           <SidebarGroup>
-            <Collapsible defaultOpen={index === 0}>
-              <CollapsibleTrigger mix={[sidebarGroupLabelVariants(), styles.label]}>
-                {calendar.name}
-                <ChevronRightIcon />
-              </CollapsibleTrigger>
-              <CollapsibleContent>
-                <SidebarGroupContent>
-                  <SidebarMenu aria-label={calendar.name}>
-                    {calendar.items.map((item) => (
-                      <SidebarMenuItem key={item}>
-                        <SidebarMenuButton
-                          aria-pressed={shown.has(item) ? 'true' : 'false'}
-                          mix={on('click', () => {
-                            if (!shown.delete(item)) shown.add(item)
-                            handle.update()
-                          })}
-                        >
-                          <span mix={styles.box}>
-                            <CheckIcon />
-                          </span>
-                          <span>{item}</span>
-                        </SidebarMenuButton>
-                      </SidebarMenuItem>
-                    ))}
-                  </SidebarMenu>
-                </SidebarGroupContent>
-              </CollapsibleContent>
-            </Collapsible>
+            <collapsible.Context defaultOpen={index === 0}>
+              <div data-slot="collapsible">
+                <button mix={[sidebarGroupLabelVariants(), styles.label, collapsible.trigger()]}>
+                  {calendar.name}
+                  <ChevronRightIcon />
+                </button>
+                <div mix={collapsible.panel()}>
+                  <SidebarGroupContent>
+                    <SidebarMenu aria-label={calendar.name}>
+                      {calendar.items.map((item) => (
+                        <SidebarMenuItem key={item}>
+                          <SidebarMenuButton
+                            aria-pressed={shown.has(item) ? 'true' : 'false'}
+                            mix={on('click', () => {
+                              if (!shown.delete(item)) shown.add(item)
+                              handle.update()
+                            })}
+                          >
+                            <span mix={styles.box}>
+                              <CheckIcon />
+                            </span>
+                            <span>{item}</span>
+                          </SidebarMenuButton>
+                        </SidebarMenuItem>
+                      ))}
+                    </SidebarMenu>
+                  </SidebarGroupContent>
+                </div>
+              </div>
+            </collapsible.Context>
           </SidebarGroup>
           <SidebarSeparator mix={styles.separator} />
         </Fragment>

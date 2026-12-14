@@ -2,18 +2,13 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn) and Base UI (MIT, Copyright (c) 2019 Material-UI SAS).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { css, on } from 'remix/component'
+import { css, ref } from 'remix/component'
 import type { Handle, Props } from 'remix/component'
 
+import { disclosurePanel, disclosureTrigger } from '#remixcn/lib/disclosure.ts'
+import type { Disclosure, DisclosurePanelOptions } from '#remixcn/lib/disclosure.ts'
 import { ChevronDownIcon } from '#remixcn/lib/icons.tsx'
 import { disabledState, keptRadius, mergeStyles } from '#remixcn/lib/styles.ts'
-import { Collapsible, CollapsibleContent, CollapsibleTrigger, collapsibleChangeType } from '#remixcn/ui/collapsible.tsx'
-import type {
-  CollapsibleContentProps,
-  CollapsibleContext,
-  CollapsibleProps,
-  CollapsibleTriggerProps,
-} from '#remixcn/ui/collapsible.tsx'
 
 export type AccordionHeadingLevel = 1 | 2 | 3 | 4 | 5 | 6
 
@@ -63,32 +58,38 @@ export interface AccordionProps extends Omit<Props<'div'>, 'defaultValue'> {
   orientation?: AccordionOrientation
   /** The level of the headings around the triggers. */
   headingLevel?: AccordionHeadingLevel
-  /** Keeps closed panels in the document, hidden. */
-  keepMounted?: boolean
-  /** Keeps closed panels in the document with hidden="until-found", so find in page opens them. */
+  /** Hides closed panels with hidden="until-found", so find in page opens them. Closed panels stay in the document, hidden, either way. */
   hiddenUntilFound?: boolean
 }
 
-export interface AccordionItemProps extends Omit<CollapsibleProps, 'open' | 'defaultOpen' | 'value'> {
+export interface AccordionItemProps extends Omit<Props<'div'>, 'value'> {
   /** Identifies the item in the accordion's value. Without one, the item gets a generated value. */
   value?: string
+  /** Disables this item's trigger, so its panel keeps its state. */
+  disabled?: boolean
 }
 
-export interface AccordionTriggerProps extends CollapsibleTriggerProps {
+export interface AccordionTriggerProps extends Omit<
+  Props<'button'>,
+  'type' | 'id' | 'aria-expanded' | 'aria-controls'
+> {
   /** The level of this trigger's heading, instead of the accordion's. */
   headingLevel?: AccordionHeadingLevel
 }
 
-export interface AccordionContentProps extends CollapsibleContentProps {}
+export interface AccordionContentProps extends Omit<Props<'div'>, 'id' | 'hidden'>, DisclosurePanelOptions {}
 
 interface AccordionContext {
   value: string[]
   disabled: boolean
   headingLevel: AccordionHeadingLevel
-  keepMounted: boolean
   hiddenUntilFound: boolean
   baseId: string
-  toggle(item: string, open: boolean, target: HTMLElement): void
+  toggle(item: string, open: boolean, target: EventTarget): boolean
+}
+
+interface AccordionItemContext {
+  disclosure: Disclosure
 }
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -110,8 +111,8 @@ export function Accordion(handle: Handle<AccordionProps, AccordionContext>) {
     return handle.props.multiple ? value : value.slice(0, 1)
   }
 
-  function toggle(item: string, open: boolean, target: HTMLElement) {
-    if (handle.props.disabled) return
+  function toggle(item: string, open: boolean, target: EventTarget) {
+    if (handle.props.disabled) return false
 
     let others = currentValue().filter((value) => value !== item)
     let next = handle.props.multiple ? (open ? [...others, item] : others) : open ? [item] : []
@@ -121,6 +122,7 @@ export function Accordion(handle: Handle<AccordionProps, AccordionContext>) {
       uncontrolledValue = next
       void handle.update()
     }
+    return accepted
   }
 
   return () => {
@@ -131,7 +133,6 @@ export function Accordion(handle: Handle<AccordionProps, AccordionContext>) {
       disabled = false,
       orientation = 'vertical',
       headingLevel = 3,
-      keepMounted = false,
       hiddenUntilFound = false,
       mix,
       ...props
@@ -141,7 +142,6 @@ export function Accordion(handle: Handle<AccordionProps, AccordionContext>) {
       value: currentValue(),
       disabled,
       headingLevel,
-      keepMounted,
       hiddenUntilFound,
       baseId: props.id ?? handle.id,
       toggle,
@@ -164,35 +164,47 @@ const itemStyles = css({
 })
 
 /**
- * One item: a Collapsible whose open state belongs to the accordion. Its id,
- * and so its trigger's and panel's, comes from the accordion's id and the
- * item's value, unless you give it one.
+ * One item: a trigger and a panel whose open state belongs to the accordion.
+ * Its id, and so its trigger's and panel's, comes from the accordion's id and
+ * the item's value, unless you give it one.
  */
-export function AccordionItem(handle: Handle<AccordionItemProps>) {
+export function AccordionItem(handle: Handle<AccordionItemProps, AccordionItemContext>) {
+  let node: HTMLElement | undefined
+
+  function setOpen(open: boolean, target: EventTarget) {
+    let accordion = handle.context.get(Accordion) as AccordionContext | undefined
+    let { value = handle.id } = handle.props
+    // The change is announced from the item, so it bubbles to the accordion.
+    return accordion?.toggle(value, open, node ?? target) ?? false
+  }
+
+  let attach = ref<HTMLDivElement>((element, signal) => {
+    node = element
+    signal.addEventListener('abort', () => {
+      if (node === element) node = undefined
+    })
+  })
+
   return () => {
     let accordion = handle.context.get(Accordion) as AccordionContext | undefined
-    let { value = handle.id, disabled = false, mix, ...props } = handle.props
+    let { value = handle.id, disabled: ownDisabled = false, mix, ...props } = handle.props
     let id = props.id ?? `${accordion?.baseId ?? handle.id}-${encodeURIComponent(value)}`
+    let open = accordion?.value.includes(value) ?? false
+    let disabled = (accordion?.disabled ?? false) || ownDisabled
+
+    handle.context.set({
+      disclosure: { open, disabled, triggerId: `${id}-trigger`, panelId: `${id}-panel`, setOpen },
+    })
 
     return (
-      <Collapsible
+      <div
         data-slot="accordion-item"
         {...props}
         id={id}
-        open={accordion?.value.includes(value) ?? false}
-        disabled={accordion?.disabled || disabled}
-        mix={[
-          itemStyles,
-          mix,
-          // The trigger asks this item's Collapsible to change. The accordion decides instead.
-          on(collapsibleChangeType, (event) => {
-            if (event.target !== event.currentTarget) return
-            event.preventDefault()
-            event.stopPropagation()
-            let current = handle.context.get(Accordion) as AccordionContext | undefined
-            current?.toggle(value, event.open, event.currentTarget)
-          }),
-        ]}
+        data-open={open ? '' : undefined}
+        data-closed={open ? undefined : ''}
+        data-disabled={disabled ? '' : undefined}
+        mix={[itemStyles, mix, attach]}
       />
     )
   }
@@ -248,15 +260,21 @@ const triggerStyles = css(
 export function AccordionTrigger(handle: Handle<AccordionTriggerProps>) {
   return () => {
     let accordion = handle.context.get(Accordion) as AccordionContext | undefined
+    let item = getItem(handle, 'AccordionTrigger')
     let { headingLevel, children, mix, ...props } = handle.props
     let Heading = `h${headingLevel ?? accordion?.headingLevel ?? 3}` as 'h3'
 
     return (
       <Heading data-slot="accordion-header" mix={headerStyles}>
-        <CollapsibleTrigger data-slot="accordion-trigger" {...props} mix={[triggerStyles, mix]}>
+        <button
+          data-slot="accordion-trigger"
+          {...props}
+          // The caller's handlers run first, so they can cancel the click.
+          mix={[triggerStyles, mix, disclosureTrigger(item.disclosure)]}
+        >
           {children}
           <ChevronDownIcon />
-        </CollapsibleTrigger>
+        </button>
       </Heading>
     )
   }
@@ -276,28 +294,36 @@ const innerStyles = css({
 })
 
 /**
- * The panel, a region named by its trigger. It closes and opens like
- * CollapsibleContent, and takes keepMounted and hiddenUntilFound from the
- * accordion unless you set them here.
+ * The panel, a region named by its trigger. It closes and opens like a
+ * collapsible's panel: a closed one stays in the document, hidden, and takes
+ * hiddenUntilFound from the accordion unless you set it here.
  */
 export function AccordionContent(handle: Handle<AccordionContentProps>) {
   return () => {
     let accordion = handle.context.get(Accordion) as AccordionContext | undefined
-    let collapsible = handle.context.get(Collapsible) as CollapsibleContext | undefined
-    let { keepMounted, hiddenUntilFound, children, mix, ...props } = handle.props
+    let { disclosure } = getItem(handle, 'AccordionContent')
+    let { hiddenUntilFound, children, mix, ...props } = handle.props
 
     return (
-      <CollapsibleContent
+      <div
         data-slot="accordion-content"
         role="region"
-        aria-labelledby={collapsible?.triggerId}
+        aria-labelledby={disclosure.triggerId}
         {...props}
-        keepMounted={keepMounted ?? accordion?.keepMounted}
-        hiddenUntilFound={hiddenUntilFound ?? accordion?.hiddenUntilFound}
-        mix={[contentStyles, mix]}
+        mix={[
+          contentStyles,
+          disclosurePanel(disclosure, { hiddenUntilFound: hiddenUntilFound ?? accordion?.hiddenUntilFound }),
+          mix,
+        ]}
       >
         <div mix={innerStyles}>{children}</div>
-      </CollapsibleContent>
+      </div>
     )
   }
+}
+
+function getItem(handle: { context: { get(type: any): unknown } }, part: string): AccordionItemContext {
+  let item = handle.context.get(AccordionItem) as AccordionItemContext | undefined
+  if (!item) throw new Error(`${part} must be inside an AccordionItem`)
+  return item
 }

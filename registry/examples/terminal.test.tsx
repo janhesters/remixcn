@@ -3,7 +3,7 @@ import { renderToString } from 'remix/component/server'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { attributes, slots, tags, text } from '../../test/html.ts'
+import { attributes, shown, slots, tags, text } from '../../test/html.ts'
 import { Trace } from '#remixcn/ui/trace.tsx'
 
 import {
@@ -41,7 +41,7 @@ describe('summarizeTerminal', () => {
 })
 
 describe('Terminal', () => {
-  it('renders a finished command as a closed row: a native button with the title and nothing below', async () => {
+  it('renders a finished command as a closed row: a native button with the title and its output hidden below', async () => {
     let html = await renderToString(
       <Trace>
         <Terminal command="pnpm build" exitCode={0} output="Compiled 48 modules" />
@@ -53,7 +53,8 @@ describe('Terminal', () => {
     assert.equal(trigger.get('aria-expanded'), 'false')
     assert.equal(attributes(html, 'slot:trace-collapsible').get('data-terminal'), 'succeeded')
     assert.ok(!attributes(html, 'slot:trace-line').has('data-status'))
-    assert.equal(text(html), 'Ran pnpm build')
+    assert.equal(text(shown(html)), 'Ran pnpm build')
+    assert.ok(text(html).includes('Compiled 48 modules'), 'the closed output stays in the page for find in page')
   })
 
   it('opens on the output of a running command, which says it is busy', async () => {
@@ -99,7 +100,7 @@ describe('Terminal', () => {
   it('names the failed state after an exit code that the title gives as a number', async () => {
     let html = await renderToString(<Terminal command="pnpm lint" exitCode={1} />)
 
-    assert.equal(text(html), 'pnpm lint exited with code 1 (failed)')
+    assert.equal(text(shown(html)), 'pnpm lint exited with code 1 (failed)')
   })
 
   it('renders output as text, never as HTML', async () => {
@@ -119,12 +120,12 @@ describe('the Terminal examples', () => {
 
     let triggers = slots(html, 'trace-collapsible-trigger').map((trigger) => trigger.get('aria-expanded'))
     assert.deepEqual(triggers, ['false', 'false', 'true'])
-    assert.match(text(html), /Ran pnpm lintRan pnpm testRan pnpm build> acme-invoices@0\.1\.0 build/)
-    assert.match(text(html), /Lint and tests pass, and the build wrote all 12 routes\.Replay/)
+    assert.match(text(shown(html)), /Ran pnpm lintRan pnpm testRan pnpm build> acme-invoices@0\.1\.0 build/)
+    assert.match(text(shown(html)), /Lint and tests pass, and the build wrote all 12 routes\.Replay/)
   })
 
   it('show a failed lint open on its output, and each state of a command', async () => {
-    let error = text(await renderToString(<TerminalError />))
+    let error = text(shown(await renderToString(<TerminalError />)))
     assert.match(error, /^Ran pnpm installpnpm lint exited with code 1 \(failed\)> acme-invoices@0\.1\.0 lint/)
     assert.match(error, /Command failed with exit code 1\.\{/)
 

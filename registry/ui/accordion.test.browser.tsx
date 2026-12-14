@@ -13,7 +13,7 @@ import {
   AccordionTrigger,
   accordionChangeType,
 } from './accordion.tsx'
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './collapsible.tsx'
+import { collapsible } from './collapsible.tsx'
 import type { AccordionProps } from './accordion.tsx'
 
 // Without theme.css the panels move in 0s, as with reduced motion.
@@ -69,8 +69,11 @@ function expanded(container: HTMLElement) {
     .map((node) => node.textContent)
 }
 
+/** The text of the panels that show. Closed ones stay in the document, hidden. */
 function panels(container: HTMLElement) {
-  return [...container.querySelectorAll('[data-slot="accordion-content"]')].map((node) => node.textContent)
+  return [...container.querySelectorAll<HTMLElement>('[data-slot="accordion-content"]')]
+    .filter((node) => !node.hidden)
+    .map((node) => node.textContent)
 }
 
 describe('Accordion in the browser', () => {
@@ -248,10 +251,10 @@ describe('Accordion in the browser', () => {
         <AccordionItem value="billing">
           <AccordionTrigger>How does billing work?</AccordionTrigger>
           <AccordionContent>
-            <Collapsible>
-              <CollapsibleTrigger>Show fees</CollapsibleTrigger>
-              <CollapsibleContent>No fees.</CollapsibleContent>
-            </Collapsible>
+            <collapsible.Context>
+              <button mix={collapsible.trigger()}>Show fees</button>
+              <div mix={collapsible.panel()}>No fees.</div>
+            </collapsible.Context>
           </AccordionContent>
         </AccordionItem>
       </Accordion>,

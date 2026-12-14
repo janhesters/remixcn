@@ -4,7 +4,7 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
 import { attributes, tags, text } from '../../test/html.ts'
-import { Collapsible, CollapsibleTrigger } from './collapsible.tsx'
+import { collapsible } from './collapsible.tsx'
 import {
   Sidebar,
   SidebarContent,
@@ -359,12 +359,12 @@ describe('Sidebar on the server', () => {
     assert.equal(button?.attributes.get('data-size'), 'sm')
     assert.ok(button?.attributes.has('data-active'))
 
-    let collapsible = await renderToString(
-      <Collapsible>
-        <CollapsibleTrigger mix={sidebarMenuButtonVariants()}>Settings</CollapsibleTrigger>
-      </Collapsible>,
+    let toggle = await renderToString(
+      <collapsible.Context>
+        <button mix={[sidebarMenuButtonVariants(), collapsible.trigger()]}>Settings</button>
+      </collapsible.Context>,
     )
-    let trigger = attributes(collapsible, 'button')
+    let trigger = attributes(toggle, 'button')
     assert.equal(trigger.get('data-sidebar'), 'menu-button')
     assert.equal(trigger.get('aria-expanded'), 'false')
   })

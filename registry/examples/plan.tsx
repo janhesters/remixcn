@@ -9,7 +9,7 @@ import { CircleCheckIcon, Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
-import { collapsibleChangeType } from '#remixcn/ui/collapsible.tsx'
+import { onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
 import {
   Trace,
   TraceCollapsible,
@@ -189,7 +189,7 @@ export function Plan(handle: Handle<PlanProps, PlanContext>) {
         mix={[
           // The caller's handlers run first, so they can cancel the change.
           mix,
-          on<HTMLDivElement, typeof collapsibleChangeType>(collapsibleChangeType, (event) => {
+          onCollapsibleChange((event) => {
             if (event.target !== event.currentTarget) return
             // Listeners around the row see the change after this one and may
             // still cancel it, so it applies once the dispatch is over.

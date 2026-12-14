@@ -2,7 +2,7 @@ import { renderToString } from 'remix/component/server'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { attributes, tags, text } from '../../test/html.ts'
+import { attributes, shown, tags, text } from '../../test/html.ts'
 
 import {
   Source,
@@ -86,10 +86,11 @@ describe('Sources', () => {
     assert.ok(text(html).includes('example.net (opens in a new tab)'))
   })
 
-  it('renders a closed row without its links, and nothing without sources', async () => {
+  it('renders a closed row with its links hidden, and nothing without sources', async () => {
     let closed = await renderToString(<SourceList sources={[{ url: 'https://example.com' }]} />)
     assert.equal(attributes(closed, 'button').get('aria-expanded'), 'false')
-    assert.equal(tags(closed, 'a').length, 0)
+    assert.equal(tags(closed, 'a').length, 1)
+    assert.equal(tags(shown(closed), 'a').length, 0)
 
     assert.equal(text(await renderToString(<SourceList sources={[]} />)).trim(), '')
   })

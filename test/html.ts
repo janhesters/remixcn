@@ -54,3 +54,48 @@ export function slots(html: string, slot: string): Array<Map<string, string>> {
 export function slotTag(html: string, slot: string): string | undefined {
   return tags(html).find((tag) => tag.attributes.get('data-slot') === slot)?.name
 }
+
+const voidElements = new Set([
+  'area',
+  'base',
+  'br',
+  'col',
+  'embed',
+  'hr',
+  'img',
+  'input',
+  'link',
+  'meta',
+  'source',
+  'track',
+  'wbr',
+])
+
+/**
+ * Returns the HTML without the elements that carry `hidden`, their content
+ * included, such as a closed disclosure's panel, so a test reads what the page
+ * shows before any script runs.
+ */
+export function shown(html: string): string {
+  let source = withoutStyles(html)
+  let out = ''
+  let depth = 0
+  let last = 0
+  for (let match of source.matchAll(/<(\/?)([a-z][\w-]*)(\s[^>]*?)?(\/?)>/g)) {
+    let [token, closing, name, attributes = '', selfClosing] = match
+    if (depth === 0) out += source.slice(last, match.index)
+    last = match.index + token.length
+    let empty = selfClosing === '/' || voidElements.has(name)
+    if (closing) {
+      if (depth > 0) depth--
+      else out += token
+    } else if (depth > 0) {
+      if (!empty) depth++
+    } else if (/(?:^|\s)hidden(?:[\s=]|$)/.test(attributes)) {
+      if (!empty) depth = 1
+    } else {
+      out += token
+    }
+  }
+  return depth === 0 ? out + source.slice(last) : out
+}

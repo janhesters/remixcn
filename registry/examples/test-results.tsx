@@ -9,7 +9,7 @@ import { CheckIcon, Icon, XIcon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { codeBlock, CodeBlockContent } from '#remixcn/ui/code-block.tsx'
-import { collapsibleChangeType } from '#remixcn/ui/collapsible.tsx'
+import { onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
 import {
   Trace,
   TraceCollapsible,
@@ -214,7 +214,7 @@ export function TestSuite(handle: Handle<TestSuiteProps>) {
             </TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
-        <TraceCollapsibleContent keepMounted>
+        <TraceCollapsibleContent>
           <Trace>
             {suite.tests.map((test) => (
               <TestCase key={test.name} test={test} />
@@ -251,7 +251,7 @@ export function summarizeTestResults(run: TestRun): TestRunSummary {
  * and only when nobody cancelled it.
  */
 function onOwnChange(handler: (open: boolean) => void) {
-  return on<HTMLDivElement, typeof collapsibleChangeType>(collapsibleChangeType, (event) => {
+  return onCollapsibleChange((event) => {
     if (event.target !== event.currentTarget) return
     // The event is dispatched from script, so this runs after its last listener.
     queueMicrotask(() => {
@@ -321,7 +321,7 @@ export function TestResults(handle: Handle<TestResultsProps>) {
             <TraceTitle>{title}</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
-        <TraceCollapsibleContent keepMounted>{detail}</TraceCollapsibleContent>
+        <TraceCollapsibleContent>{detail}</TraceCollapsibleContent>
       </TraceCollapsible>
     )
   }

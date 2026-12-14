@@ -7,7 +7,7 @@ import type { Handle } from 'remix/component'
 
 import { ChevronRightIcon } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '#remixcn/ui/collapsible.tsx'
+import { collapsible } from '#remixcn/ui/collapsible.tsx'
 import {
   Sidebar,
   SidebarContent,
@@ -92,20 +92,22 @@ function Tree(handle: Handle<{ item: TreeItem; path: string }>) {
     let folder = `${path}${name}`
     return (
       <SidebarMenuItem>
-        <Collapsible defaultOpen={data.open.includes(folder)}>
-          <CollapsibleTrigger mix={[sidebarMenuButtonVariants(), styles.folder]}>
-            <ChevronRightIcon />
-            <FolderIcon />
-            <span>{name}</span>
-          </CollapsibleTrigger>
-          <CollapsibleContent>
-            <SidebarMenuSub>
-              {items.map((child) => (
-                <Tree key={typeof child === 'string' ? child : child[0]} item={child} path={`${folder}/`} />
-              ))}
-            </SidebarMenuSub>
-          </CollapsibleContent>
-        </Collapsible>
+        <collapsible.Context defaultOpen={data.open.includes(folder)}>
+          <div data-slot="collapsible">
+            <button mix={[sidebarMenuButtonVariants(), styles.folder, collapsible.trigger()]}>
+              <ChevronRightIcon />
+              <FolderIcon />
+              <span>{name}</span>
+            </button>
+            <div mix={collapsible.panel()}>
+              <SidebarMenuSub>
+                {items.map((child) => (
+                  <Tree key={typeof child === 'string' ? child : child[0]} item={child} path={`${folder}/`} />
+                ))}
+              </SidebarMenuSub>
+            </div>
+          </div>
+        </collapsible.Context>
       </SidebarMenuItem>
     )
   }

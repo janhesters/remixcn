@@ -5,7 +5,7 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
-import { collapsibleChangeType } from './collapsible.tsx'
+import { onCollapsibleChange } from './collapsible.tsx'
 import {
   Trace,
   TraceCollapsible,
@@ -104,7 +104,7 @@ describe('Trace in the browser', () => {
     await act(() => trigger.click())
     await settle(act)
     assert.equal(trigger.getAttribute('aria-expanded'), 'false')
-    assert.equal(slot(container, 'trace-collapsible-content'), null)
+    assert.equal(slot(container, 'trace-collapsible-content').hidden, true)
   })
 
   it('lets its owner control a row through the change event, and nested rows report only their own', async (t) => {
@@ -116,7 +116,7 @@ describe('Trace in the browser', () => {
       return () => (
         <TraceCollapsible
           open={open}
-          mix={on(collapsibleChangeType, (event) => {
+          mix={onCollapsibleChange((event) => {
             seen.push(`${(event.target as HTMLElement).dataset.name}:${event.open}`)
             // Nested rows' events bubble here too. Only this row's change is the owner's.
             if (event.target !== event.currentTarget) return
@@ -165,7 +165,7 @@ describe('Trace in the browser', () => {
             <TraceTitle>Worked for 2m 4s</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
-        <TraceCollapsibleContent keepMounted>
+        <TraceCollapsibleContent>
           <Trace>
             <TraceCollapsible defaultOpen>
               <TraceCollapsibleTrigger>
@@ -219,7 +219,9 @@ describe('Trace in the browser', () => {
     assert.equal(button(container, 'Ran node').getAttribute('aria-expanded'), 'false')
     assert.equal(button(container, 'Ran npm').getAttribute('aria-expanded'), 'true')
     assert.notEqual(button(container, 'Ran node').id, button(container, 'Ran npm').id)
-    assert.equal(container.textContent?.includes('node output'), false)
+    let [node, npm] = container.querySelectorAll<HTMLElement>('[data-slot="trace-collapsible-content"]')
+    assert.equal(node.hidden, true)
+    assert.equal(npm.hidden, false)
   })
 
   it('follows a changing status, and announces it only when the list asks to', async (t) => {

@@ -135,7 +135,7 @@ describe('Terminal and Test Results examples', () => {
     assert.equal(await lint.getAttribute('aria-expanded'), 'true')
 
     // The output is the next tab stop. It starts at its last line, and the keyboard scrolls it.
-    let output = await pin(page, '[data-example="Exit code"] [data-slot="code-block-content"]')
+    let output = await pin(page, `[id="${await lint.getAttribute('aria-controls')}"] [data-slot="code-block-content"]`)
     await page.keyboard.press('Tab')
     assert.equal(await output.evaluate((node) => node === document.activeElement), true)
     assert.ok((await distanceFromEnd(output)) <= 1)
@@ -182,7 +182,7 @@ describe('Terminal and Test Results examples', () => {
       let after = await Promise.all(rows.map((row) => row.getAttribute('aria-expanded')))
       let phase = capture ? 'capture' : 'bubble'
       assert.deepEqual(after, before, `aria-expanded after clicks a ${phase} listener cancelled: ${after.join(', ')}`)
-      assert.equal(await example(page, 'Exit code').getByText('Lockfile is up to date').count(), 0, phase)
+      assert.equal(await example(page, 'Exit code').getByText('Lockfile is up to date').isVisible(), false, phase)
       await example(page, 'Suites').getByText('Expected status 200, received 500').waitFor()
     }
   })

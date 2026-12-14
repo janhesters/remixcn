@@ -1,11 +1,10 @@
-import { on } from 'remix/component'
 import type { RemixNode } from 'remix/component'
 import { render } from 'remix/component/test'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
-import { collapsibleChangeType } from '#remixcn/ui/collapsible.tsx'
+import { onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
 import { Trace } from '#remixcn/ui/trace.tsx'
 
 import { ChainOfThought, ChainOfThoughtContent, ChainOfThoughtHeader, ChainOfThoughtStep } from './chain-of-thought.tsx'
@@ -40,7 +39,7 @@ describe('Chain of Thought in the browser', () => {
     let { container, act } = mount(
       t,
       <div
-        mix={on(collapsibleChangeType, (event) => {
+        mix={onCollapsibleChange((event) => {
           if (cancel) event.preventDefault()
         })}
       >

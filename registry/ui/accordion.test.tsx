@@ -61,9 +61,13 @@ describe('Accordion', () => {
     let html = await renderToString(<Faq defaultValue={['refunds']} />)
     let items = slots(html, 'accordion-item')
     let [billing, refunds] = slots(html, 'accordion-trigger')
-    let [panel] = slots(html, 'accordion-content')
+    let panels = slots(html, 'accordion-content')
+    let panel = panels[1]
 
-    assert.equal(slots(html, 'accordion-content').length, 1)
+    assert.deepEqual(
+      panels.map((each) => each.has('hidden')),
+      [true, false, true],
+    )
     assert.ok(items[1].has('data-open'))
     assert.ok(items[0].has('data-closed'))
     assert.equal(billing.get('aria-expanded'), 'false')
@@ -72,17 +76,19 @@ describe('Accordion', () => {
     assert.equal(refunds.get('aria-controls'), panel.get('id'))
     assert.equal(panel.get('role'), 'region')
     assert.equal(panel.get('aria-labelledby'), refunds.get('id'))
-    assert.ok(html.includes('Within 30 days.'))
-    assert.ok(!html.includes('Invoices go out'))
+    // A closed panel stays in the document, hidden, so it reads without JavaScript.
+    assert.ok(html.includes('Within 30 days.') && html.includes('Invoices go out'))
   })
 
   it('opens one item at a time unless it allows multiple', async () => {
     let single = await renderToString(<Faq value={['billing', 'refunds']} />)
     let multiple = await renderToString(<Faq value={['billing', 'refunds']} multiple />)
 
-    assert.equal(slots(single, 'accordion-content').length, 1)
+    let shown = (html: string) => slots(html, 'accordion-content').filter((panel) => !panel.has('hidden')).length
+
+    assert.equal(shown(single), 1)
     assert.equal(attributes(single, 'slot:accordion-trigger').get('aria-expanded'), 'true')
-    assert.equal(slots(multiple, 'accordion-content').length, 2)
+    assert.equal(shown(multiple), 2)
   })
 
   it('marks its orientation, vertical by default, without changing the open items', async () => {
@@ -146,9 +152,9 @@ describe('Accordion', () => {
     )
   })
 
-  it('keeps closed panels, hidden, when the accordion or a panel asks for it', async () => {
+  it('keeps closed panels, hidden, and hidden until found when the accordion or a panel asks for it', async () => {
     let kept = await renderToString(
-      <Accordion keepMounted>
+      <Accordion>
         <AccordionItem value="a">
           <AccordionTrigger>A</AccordionTrigger>
           <AccordionContent>Kept</AccordionContent>
