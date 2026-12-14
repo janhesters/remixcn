@@ -5,24 +5,19 @@ import { Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'accordion',
   keywords: ['faq', 'expand', 'collapse', 'disclosure', 'details', 'sections'],
-  usage: `import { on } from 'remix/component'
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger, accordionChangeType } from '#remixcn/ui/accordion.tsx'
+  usage: `import { accordion, onAccordionChange } from '#remixcn/ui/accordion.tsx'
 
-<Accordion id="faq" defaultValue={['due']} mix={on(accordionChangeType, (event) => remember(event.value))}>
-  <AccordionItem value="due">
-    <AccordionTrigger>When is an invoice due?</AccordionTrigger>
-    <AccordionContent>Thirty days after it goes out.</AccordionContent>
-  </AccordionItem>
-  <AccordionItem value="reminders">
-    <AccordionTrigger>Do customers get reminders?</AccordionTrigger>
-    <AccordionContent>Three days before the due date.</AccordionContent>
-  </AccordionItem>
-</Accordion>`,
+<accordion.Context id="faq" defaultValue={['due']}>
+  <div mix={[accordion.root(), onAccordionChange((event) => save(event.value))]}>
+    <h3><button mix={accordion.trigger({ value: 'due' })}>When is an invoice due?</button></h3>
+    <div mix={accordion.panel({ value: 'due' })}>Thirty days after it goes out.</div>
+  </div>
+</accordion.Context>`,
   usageNotes: () => (
     <P>
-      Render it inside a client entry of your app. Give the accordion an <Code>id</Code> that stays the same on the
-      server and in the browser, since its triggers and panels point at each other. <Code>multiple</Code> lets several
-      items stay open, and <Code>hiddenUntilFound</Code> lets the browser's find in page open a closed one.
+      You render the headings, buttons and panels inside a client entry, and <Code>accordion.Context</Code>, with a
+      stable <Code>id</Code>, holds which items are open. Without a <Code>value</Code>, the trigger and panel style a
+      native <Code>{'<details name>'}</Code>, which opens one at a time without JavaScript.
     </P>
   ),
   // shadcn's examples lead, in its order, and RemixCN's own follow (#235).
@@ -34,8 +29,8 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger, accordion
   accessibility: () => (
     <List>
       <li>
-        Each trigger is a native button in a heading, with <Code>aria-expanded</Code> and <Code>aria-controls</Code>.
-        Each panel is a region named by its trigger.
+        Each trigger is your native button in the heading level you choose, with <Code>aria-expanded</Code> and{' '}
+        <Code>aria-controls</Code>. Each panel is a region named by its trigger.
       </li>
       <li>
         The arrow keys don't move between triggers: the WAI-ARIA Authoring Practices dropped them from accordions, and
@@ -46,8 +41,8 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger, accordion
   ),
   withoutJavaScript: () => (
     <P>
-      Before the browser runs it, the server HTML shows the items that start open, and the triggers do nothing.
-      Hydration keeps that state.
+      The server HTML shows the items that start open, with closed panels hidden in the page, and the triggers do
+      nothing. Native <Code>{'<details>'}</Code> items that share a <Code>name</Code> open and close one at a time.
     </P>
   ),
 })

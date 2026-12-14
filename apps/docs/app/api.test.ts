@@ -990,3 +990,34 @@ describe('readModuleApi on Collapsible', () => {
     assert.ok(!api.functions.some((fn) => fn.name === 'collapsible'))
   })
 })
+
+describe('readModuleApi on Accordion', () => {
+  it("reads its namespace's roles: the Context's props, the root, and the trigger and panel with their options", () => {
+    let api = readModuleApi('registry/ui/accordion.tsx')
+    let [accordion] = api.namespaces
+    assert.equal(accordion?.name, 'accordion')
+    assert.deepEqual(
+      accordion!.roles.map((role) => [role.name, role.part ? 'part' : role.mixin?.host]),
+      [
+        ['Context', 'part'],
+        ['root', 'HTMLElement'],
+        ['trigger', 'HTMLElement'],
+        ['panel', 'HTMLElement'],
+      ],
+    )
+    let [context, root, trigger, panel] = accordion!.roles
+    assert.deepEqual(
+      context!.part!.props.members.map((member) => member.name),
+      ['id', 'value', 'defaultValue', 'multiple', 'disabled', 'orientation', 'children'],
+    )
+    assert.deepEqual(root!.mixin!.args, [])
+    assert.deepEqual(
+      trigger!.mixin!.options?.members.map((member) => member.name),
+      ['value', 'disabled'],
+    )
+    assert.deepEqual(
+      panel!.mixin!.options?.members.map((member) => member.name),
+      ['value', 'hiddenUntilFound'],
+    )
+  })
+})
