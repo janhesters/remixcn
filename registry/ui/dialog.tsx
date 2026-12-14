@@ -63,51 +63,6 @@ export type DialogChangeCompleteEvent = ChangeEventOf<typeof DialogChangeComplet
 /** Listens for DialogChangeCompleteEvent on the element it's mixed into and inside it. */
 export const onDialogChangeComplete = DialogChangeCompleteEvent.on
 
-/** What `onOpenChange` gets from Drawer and Command Dialog. */
-export interface DialogChangeDetails {
-  reason: DialogChangeReason
-  /** The event that asked for the change, if any. */
-  event?: Event
-  /** The trigger that opened it, if a trigger did. */
-  trigger?: HTMLElement
-  /** Keeps the current state. */
-  cancel(): void
-  readonly isCanceled: boolean
-}
-
-export interface DialogCallbacks {
-  /** Called before it opens or closes. Call `details.cancel()` to keep the current state. */
-  onOpenChange?: (open: boolean, details: DialogChangeDetails) => void
-  /** Called once it finished opening or closing, after its transitions. */
-  onOpenChangeComplete?: (open: boolean) => void
-}
-
-/** Calls these for the dialog it's mixed into, not a nested one. */
-export const dialogCallbacks = createMixin<HTMLDialogElement, [callbacks?: DialogCallbacks]>((handle) => (...args) => {
-  let [{ onOpenChange, onOpenChangeComplete }] = optionsAndProps<DialogCallbacks, unknown>(args)
-  return (
-    <handle.element
-      mix={[
-        onDialogChange((event) => {
-          if (event.target !== event.currentTarget) return
-          onOpenChange?.(event.open, {
-            reason: event.reason,
-            event: event.cause,
-            trigger: event.trigger,
-            cancel: () => event.preventDefault(),
-            get isCanceled() {
-              return event.defaultPrevented
-            },
-          })
-        }),
-        onDialogChangeComplete((event) => {
-          if (event.target === event.currentTarget) onOpenChangeComplete?.(event.open)
-        }),
-      ]}
-    />
-  )
-})
-
 /** A dialog's role: `alertdialog` asks for an answer before the user goes on. */
 export type DialogRole = 'dialog' | 'alertdialog'
 
@@ -185,7 +140,7 @@ interface ContextReader {
 /** The state of the nearest dialog.Context. Throws when `part` sits outside one. */
 export function getDialogState(handle: ContextReader, part: string): DialogState {
   let state = handle.context.get(DialogContext) as DialogState | undefined
-  if (!state) throw new Error(`${part} must sit inside dialog.Context or Drawer`)
+  if (!state) throw new Error(`${part} must sit inside dialog.Context or drawer.Context`)
   return state
 }
 

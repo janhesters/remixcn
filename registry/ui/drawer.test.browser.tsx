@@ -1,24 +1,22 @@
 import { css, on } from 'remix/component'
-import type { Handle, RemixNode } from 'remix/component'
+import type { Handle, Props, RemixNode } from 'remix/component'
 import { render } from 'remix/component/test'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { getOpenLayers } from '#remixcn/lib/layer.ts'
-import type { DialogChangeReason } from './dialog.tsx'
-import {
-  Drawer,
-  DrawerClose,
-  DrawerContent,
-  DrawerDescription,
-  DrawerFooter,
-  DrawerHeader,
-  DrawerSnapPointButton,
-  DrawerTitle,
-  DrawerTrigger,
+import { mountMixins, serverHtml } from '../../test/mixin-mount.tsx'
+import { onDialogChange } from './dialog.tsx'
+import type { DialogChangeEvent, DialogChangeReason } from './dialog.tsx'
+import { drawer, onDrawerSnapChange } from './drawer.tsx'
+import type {
+  DrawerContextProps,
+  DrawerSide,
+  DrawerSnapChangeEvent,
+  DrawerSnapChangeReason,
+  DrawerSnapPoint,
 } from './drawer.tsx'
-import type { DrawerProps, DrawerSnapPoint, DrawerSnapPointChangeReason, DrawerSwipeDirection } from './drawer.tsx'
 
 // Browser tests run without theme.css, so the tokens the layout reads are set
 // here. Without --duration-normal, every transition takes 0s, so each read
@@ -31,7 +29,7 @@ const tokens = css({
 })
 
 function mount(t: TestContext, node: RemixNode) {
-  // The tokens' wrapper holds the dialog, which otherwise renders through a portal into the body.
+  // A modal drawer stays where it's rendered, inside the tokens' wrapper.
   let result = render(
     <div mix={tokens} data-portal-container="">
       {node}
@@ -121,28 +119,64 @@ function translation(dialog: HTMLElement) {
 
 const paragraphs = Array.from({ length: 3 }, (_, index) => `Invoice note ${index + 1}: sent, paid on time, archived.`)
 
-function InvoiceDrawer(
-  handle: Handle<DrawerProps & { label?: string; body?: RemixNode; footer?: RemixNode; inner?: RemixNode }>,
-) {
+interface TestDrawerProps extends Omit<DrawerContextProps, 'children'> {
+  label?: string
+  side?: DrawerSide
+  /** Puts drawer.handle() first in the drawer. */
+  withHandle?: boolean
+  style?: Props<'dialog'>['style']
+  /** Hears this drawer's own DialogChangeEvent, not a nested drawer's. */
+  onChange?: (event: DialogChangeEvent) => void
+  /** Hears this drawer's own DrawerSnapChangeEvent, not a nested drawer's. */
+  onSnapChange?: (event: DrawerSnapChangeEvent) => void
+  children?: RemixNode
+}
+
+/** A drawer as a caller writes one: a Context, a native trigger, and a native dialog with a handle and a body. */
+function TestDrawer(handle: Handle<TestDrawerProps>) {
   return () => {
-    let { label = 'Open drawer', body, footer, inner, ...props } = handle.props
+    let { label = 'Open drawer', side, withHandle, style, onChange, onSnapChange, children, ...props } = handle.props
 
     return (
-      <Drawer {...props}>
-        <DrawerTrigger>{label}</DrawerTrigger>
-        <DrawerContent>
-          <DrawerHeader>
-            <DrawerTitle>Invoice INV-0042</DrawerTitle>
-            <DrawerDescription>Everything that happened to it.</DrawerDescription>
-          </DrawerHeader>
-          {body ?? paragraphs.map((text) => <p key={text}>{text}</p>)}
-          {inner}
-          <DrawerFooter>
-            {footer}
-            <DrawerClose>Close</DrawerClose>
-          </DrawerFooter>
-        </DrawerContent>
-      </Drawer>
+      <drawer.Context {...props}>
+        <button mix={drawer.trigger()}>{label}</button>
+        <dialog
+          style={style}
+          mix={[
+            drawer.content({ side }),
+            onDialogChange((event) => {
+              if (event.target === event.currentTarget) onChange?.(event)
+            }),
+            onDrawerSnapChange((event) => {
+              if (event.target === event.currentTarget) onSnapChange?.(event)
+            }),
+          ]}
+        >
+          {withHandle ? <div mix={drawer.handle()} /> : null}
+          <div mix={drawer.body()}>{children}</div>
+        </dialog>
+      </drawer.Context>
+    )
+  }
+}
+
+function InvoiceDrawer(handle: Handle<TestDrawerProps & { body?: RemixNode; footer?: RemixNode; inner?: RemixNode }>) {
+  return () => {
+    let { body, footer, inner, ...props } = handle.props
+
+    return (
+      <TestDrawer {...props}>
+        <div mix={drawer.header()}>
+          <h2 mix={drawer.title()}>Invoice INV-0042</h2>
+          <p mix={drawer.description()}>Everything that happened to it.</p>
+        </div>
+        {body ?? paragraphs.map((text) => <p key={text}>{text}</p>)}
+        {inner}
+        <div mix={drawer.footer()}>
+          {footer}
+          <button mix={drawer.close()}>Close</button>
+        </div>
+      </TestDrawer>
     )
   }
 }
@@ -156,19 +190,166 @@ async function openDrawer(act: (callback: () => void) => Promise<void>, label = 
 }
 
 function swipeHandle(dialog: Element) {
-  let handle = dialog.querySelector(':scope > [data-slot="drawer-swipe-handle"]')
+  let handle = dialog.querySelector(':scope > [data-drawer-handle]')
   assert.ok(handle, 'the drawer shows its swipe handle')
   return handle
 }
 
-const directions: DrawerSwipeDirection[] = ['up', 'right', 'down', 'left']
+const sides: DrawerSide[] = ['top', 'right', 'bottom', 'left']
 // Which way each drawer closes, as a drag.
-const away: Record<DrawerSwipeDirection, [number, number]> = { up: [0, -1], right: [1, 0], down: [0, 1], left: [-1, 0] }
+const away: Record<DrawerSide, [number, number]> = { top: [0, -1], right: [1, 0], bottom: [0, 1], left: [-1, 0] }
+
+describe('Drawer mixins on plain elements', () => {
+  let within = (element: RemixNode) => <drawer.Context>{element}</drawer.Context>
+
+  it('makes a plain dialog the drawer on its side from the server’s HTML, and moves it when the side changes', async (t) => {
+    let html = await serverHtml(
+      <dialog mix={drawer.content({ side: 'bottom' })}>
+        <h2 mix={drawer.title()}>Filters</h2>
+      </dialog>,
+      within,
+    )
+    assert.match(html, /<dialog[^>]*data-swipe-direction="down"/)
+    assert.match(html, /<dialog[^>]*autofocus/, 'the native dialog focuses itself when the browser opens it')
+
+    let mounted = await mountMixins<HTMLDialogElement>(
+      t,
+      <dialog mix={drawer.content({ side: 'bottom' })}>
+        <h2 mix={drawer.title()}>Filters</h2>
+      </dialog>,
+      { within, server: true },
+    )
+    let { element } = mounted
+    assert.equal(element.dataset.slot, 'drawer-popup')
+    assert.equal(element.dataset.side, 'bottom')
+    assert.equal(element.dataset.swipeAxis, 'y')
+    assert.equal(getComputedStyle(element).position, 'fixed')
+    assert.equal(document.getElementById(element.getAttribute('aria-labelledby')!)?.textContent, 'Filters')
+
+    await mounted.update({
+      element: (
+        <dialog mix={drawer.content({ side: 'left' })}>
+          <h2 mix={drawer.title()}>Filters</h2>
+        </dialog>
+      ),
+    })
+    assert.equal(mounted.element.dataset.side, 'left')
+    assert.equal(mounted.element.dataset.swipeDirection, 'left')
+    assert.equal(mounted.element.dataset.swipeAxis, 'x')
+  })
+
+  it('makes plain buttons the trigger and the close button with invoker commands', async (t) => {
+    let trigger = await mountMixins<HTMLButtonElement>(t, <button mix={drawer.trigger()}>Filters</button>, {
+      within: (element) => (
+        <drawer.Context>
+          {element}
+          <dialog mix={drawer.content()} />
+        </drawer.Context>
+      ),
+      server: true,
+    })
+    assert.equal(trigger.element.dataset.slot, 'drawer-trigger')
+    assert.equal(trigger.element.getAttribute('command'), 'show-modal')
+    assert.equal(trigger.element.getAttribute('commandfor'), document.querySelector('dialog')!.id)
+
+    let close = await mountMixins<HTMLButtonElement>(t, <button mix={drawer.close()}>Done</button>, {
+      within,
+      server: true,
+    })
+    assert.equal(close.element.dataset.slot, 'drawer-close')
+    assert.equal(close.element.getAttribute('command'), 'close')
+  })
+
+  it('makes a plain div the decorative handle and another the drawer’s scrolling body', async (t) => {
+    let inDrawer = (element: RemixNode) => (
+      <div mix={tokens}>
+        <drawer.Context>
+          <dialog mix={drawer.content()}>{element}</dialog>
+        </drawer.Context>
+      </div>
+    )
+    let handle = await mountMixins<HTMLDivElement>(t, <div mix={drawer.handle()} />, {
+      within: inDrawer,
+      server: true,
+    })
+    assert.equal(handle.element.getAttribute('aria-hidden'), 'true')
+    assert.ok(handle.element.hasAttribute('data-drawer-handle'))
+    assert.equal(getComputedStyle(handle.element).cursor, 'grab')
+
+    let body = await mountMixins<HTMLDivElement>(t, <div mix={drawer.body()}>Lines</div>, { within: inDrawer })
+    assert.ok(body.element.hasAttribute('data-drawer-body'))
+    assert.equal(body.element.dataset.slot, 'drawer-content')
+    assert.equal(getComputedStyle(body.element).flexDirection, 'column')
+    assert.equal(getComputedStyle(body.element).overflowY, 'auto')
+
+    await body.update({ element: <div>Lines</div> })
+    assert.equal(body.element.hasAttribute('data-drawer-body'), false)
+    assert.equal(getComputedStyle(body.element).overflowY, 'visible')
+  })
+
+  it('renders a snap point button disabled on the server, then moves the drawer from the keyboard once it runs', async (t) => {
+    let proposals: Array<[DrawerSnapPoint | null, DrawerSnapChangeReason]> = []
+    let cancel = false
+    let inDrawer =
+      (side: DrawerSide = 'bottom') =>
+      (element: RemixNode) => (
+        <div mix={tokens}>
+          <drawer.Context snapPoints={['160px', 1]}>
+            <dialog
+              mix={[
+                drawer.content({ side }),
+                onDrawerSnapChange((event) => {
+                  proposals.push([event.snapPoint, event.reason])
+                  if (cancel) event.preventDefault()
+                }),
+              ]}
+            >
+              <div mix={drawer.body()}>{element}</div>
+            </dialog>
+          </drawer.Context>
+        </div>
+      )
+    let html = await serverHtml(<button mix={drawer.snapPoint({ value: 1 })}>Expand</button>, inDrawer())
+    assert.match(html, /<button[^>]*aria-pressed="false"[^>]*>Expand/)
+    assert.match(html, /<button[^>]*disabled[^>]*>Expand/, 'no script moves it yet')
+
+    let mounted = await mountMixins<HTMLButtonElement>(
+      t,
+      <button mix={drawer.snapPoint({ value: 1 })}>Expand</button>,
+      {
+        within: inDrawer(),
+        server: true,
+      },
+    )
+    let { element, act } = mounted
+    assert.equal(element.disabled, false)
+    assert.equal(element.type, 'button')
+
+    cancel = true
+    await act(() => element.click())
+    assert.equal(element.getAttribute('aria-pressed'), 'false', 'a listener kept the current snap point')
+    cancel = false
+    await act(() => element.click())
+    assert.equal(element.getAttribute('aria-pressed'), 'true')
+    assert.deepEqual(proposals, [
+      [1, 'snap-point-press'],
+      [1, 'snap-point-press'],
+    ])
+
+    await mounted.update({ within: inDrawer('right') })
+    await nextFrame()
+    assert.ok(mounted.element.disabled, 'a drawer on a side has no snap points to move to')
+
+    await mounted.update({ element: <button>Expand</button>, within: inDrawer() })
+    assert.equal(mounted.element.hasAttribute('aria-pressed'), false)
+    assert.equal(mounted.element.disabled, false)
+  })
+})
 
 describe('Drawer in the browser', () => {
   it('opens as a modal dialog at the bottom, focuses itself, and closes on Escape with focus back on the trigger', async (t) => {
     let changes: Array<[boolean, DialogChangeReason]> = []
-    let { $, act } = mount(t, <InvoiceDrawer onOpenChange={(open, details) => changes.push([open, details.reason])} />)
+    let { $, act } = mount(t, <InvoiceDrawer onChange={(event) => changes.push([event.open, event.reason])} />)
     let trigger = button('Open drawer')
     trigger.focus()
     let dialog = await openDrawer(act)
@@ -189,24 +370,20 @@ describe('Drawer in the browser', () => {
     ])
   })
 
-  for (let direction of directions) {
-    it(`sits on its edge for swipeDirection ${direction}, and closes when dragged past half its size toward it`, async (t) => {
+  for (let side of sides) {
+    it(`sits on its edge for side ${side}, and closes when dragged past half its size toward it`, async (t) => {
       let reasons: DialogChangeReason[] = []
       let { act } = mount(
         t,
-        <InvoiceDrawer
-          swipeDirection={direction}
-          showSwipeHandle
-          onOpenChange={(open, details) => void (open || reasons.push(details.reason))}
-        />,
+        <InvoiceDrawer side={side} withHandle onChange={(event) => void (event.open || reasons.push(event.reason))} />,
       )
       let dialog = await openDrawer(act)
       let rect = dialog.getBoundingClientRect()
-      let edges = { up: rect.top, left: rect.left, down: innerHeight - rect.bottom, right: innerWidth - rect.right }
-      assert.ok(Math.abs(edges[direction]) < 1, `touches its edge: ${JSON.stringify(edges)}`)
+      let edges = { top: rect.top, left: rect.left, bottom: innerHeight - rect.bottom, right: innerWidth - rect.right }
+      assert.ok(Math.abs(edges[side]) < 1, `touches its edge: ${JSON.stringify(edges)}`)
 
-      let [x, y] = away[direction]
-      let size = direction === 'up' || direction === 'down' ? rect.height : rect.width
+      let [x, y] = away[side]
+      let size = side === 'top' || side === 'bottom' ? rect.height : rect.width
       await act(() => void drag(swipeHandle(dialog), x * size * 0.6, y * size * 0.6))
       await nextFrame()
       assert.equal(dialog.open, false)
@@ -215,7 +392,7 @@ describe('Drawer in the browser', () => {
   }
 
   it('follows a mouse drag on its handle, resists past its open position, and slides back after a short drag', async (t) => {
-    let { act } = mount(t, <InvoiceDrawer showSwipeHandle />)
+    let { act } = mount(t, <InvoiceDrawer withHandle />)
     let dialog = await openDrawer(act)
     let handle = swipeHandle(dialog)
 
@@ -238,7 +415,7 @@ describe('Drawer in the browser', () => {
   })
 
   it('forgets a mouse press that was let go outside the drawer', async (t) => {
-    let { act } = mount(t, <InvoiceDrawer showSwipeHandle />)
+    let { act } = mount(t, <InvoiceDrawer withHandle />)
     let dialog = await openDrawer(act)
     let handle = swipeHandle(dialog)
     let rect = handle.getBoundingClientRect()
@@ -260,7 +437,7 @@ describe('Drawer in the browser', () => {
   })
 
   it('closes on a fast flick toward its edge, even a short one', async (t) => {
-    let { act } = mount(t, <InvoiceDrawer showSwipeHandle />)
+    let { act } = mount(t, <InvoiceDrawer withHandle />)
     let dialog = await openDrawer(act)
 
     await act(() => void drag(swipeHandle(dialog), 0, 40, { duration: 40, steps: 4 }))
@@ -286,7 +463,7 @@ describe('Drawer in the browser', () => {
   })
 
   it('drags with a pen on its handle', async (t) => {
-    let { act } = mount(t, <InvoiceDrawer showSwipeHandle />)
+    let { act } = mount(t, <InvoiceDrawer withHandle />)
     let dialog = await openDrawer(act)
 
     await act(() => void drag(swipeHandle(dialog), 0, dialog.offsetHeight * 0.7, { pointerType: 'pen' }))
@@ -295,7 +472,7 @@ describe('Drawer in the browser', () => {
   })
 
   it('slides back when the browser cancels the pointer or capture is lost, and stays open', async (t) => {
-    let { act } = mount(t, <InvoiceDrawer showSwipeHandle />)
+    let { act } = mount(t, <InvoiceDrawer withHandle />)
     let dialog = await openDrawer(act)
 
     drag(swipeHandle(dialog), 0, dialog.offsetHeight * 0.8, { pointerType: 'touch', end: 'cancel' })
@@ -312,7 +489,7 @@ describe('Drawer in the browser', () => {
   })
 
   it('ends a drag when Escape closes the drawer in the middle of it, and opens again at rest', async (t) => {
-    let { act } = mount(t, <InvoiceDrawer showSwipeHandle />)
+    let { act } = mount(t, <InvoiceDrawer withHandle />)
     let dialog = await openDrawer(act)
 
     drag(swipeHandle(dialog), 0, 90, { end: 'none' })
@@ -369,10 +546,7 @@ describe('Drawer in the browser', () => {
 
   it('keeps a controlled drawer open when its owner says no, and slides it back', async (t) => {
     let asked: boolean[] = []
-    let { act } = mount(
-      t,
-      <InvoiceDrawer showSwipeHandle open onOpenChange={(open, details) => void (asked.push(open), details)} />,
-    )
+    let { act } = mount(t, <InvoiceDrawer withHandle open onChange={(event) => void asked.push(event.open)} />)
     await nextFrame()
     let dialog = document.querySelector('dialog')!
     assert.ok(dialog.open)
@@ -386,8 +560,8 @@ describe('Drawer in the browser', () => {
     assert.equal(dialog.hasAttribute('data-swipe-dismiss'), false)
   })
 
-  it('slides back when onOpenChange cancels a swipe', async (t) => {
-    let { act } = mount(t, <InvoiceDrawer showSwipeHandle onOpenChange={(open, details) => open || details.cancel()} />)
+  it('slides back when a DialogChangeEvent listener cancels a swipe', async (t) => {
+    let { act } = mount(t, <InvoiceDrawer withHandle onChange={(event) => event.open || event.preventDefault()} />)
     let dialog = await openDrawer(act)
 
     await act(() => void drag(swipeHandle(dialog), 0, dialog.offsetHeight * 0.8))
@@ -404,7 +578,7 @@ describe('Drawer in the browser', () => {
         <button type="button" mix={on('click', () => void pressed++)}>
           Behind
         </button>
-        <InvoiceDrawer modal={false} disablePointerDismissal showSwipeHandle swipeDirection="right" />
+        <InvoiceDrawer modal={false} disablePointerDismissal withHandle side="right" />
       </main>,
     )
     let dialog = await openDrawer(act)
@@ -422,7 +596,7 @@ describe('Drawer in the browser', () => {
     let { act } = mount(
       t,
       <div dir="rtl">
-        <InvoiceDrawer swipeDirection="right" />
+        <InvoiceDrawer side="right" />
       </div>,
     )
     let dialog = await openDrawer(act)
@@ -433,8 +607,8 @@ describe('Drawer in the browser', () => {
     let { act } = mount(
       t,
       <main>
-        <InvoiceDrawer label="First" showSwipeHandle />
-        <InvoiceDrawer label="Second" swipeDirection="left" />
+        <InvoiceDrawer label="First" withHandle />
+        <InvoiceDrawer label="Second" side="left" />
       </main>,
     )
     let first = await openDrawer(act, 'First')
@@ -449,33 +623,30 @@ describe('Drawer in the browser', () => {
   })
 })
 
-function ListDrawer(handle: Handle<DrawerProps & { items?: number }>) {
+function ListDrawer(handle: Handle<TestDrawerProps & { items?: number }>) {
   return () => {
     let { items = 20, ...props } = handle.props
 
     return (
-      <Drawer {...props}>
-        <DrawerTrigger>Open drawer</DrawerTrigger>
-        <DrawerContent>
-          <DrawerHeader>
-            <DrawerTitle>Open invoices</DrawerTitle>
-            <DrawerSnapPointButton snapPoint="160px">Peek</DrawerSnapPointButton>
-            <DrawerSnapPointButton snapPoint={1}>Expand</DrawerSnapPointButton>
-          </DrawerHeader>
-          {Array.from({ length: items }, (_, index) => (
-            <button key={index} type="button">
-              Invoice {index + 1}
-            </button>
-          ))}
-        </DrawerContent>
-      </Drawer>
+      <TestDrawer {...props}>
+        <div mix={drawer.header()}>
+          <h2 mix={drawer.title()}>Open invoices</h2>
+          <button mix={drawer.snapPoint({ value: '160px' })}>Peek</button>
+          <button mix={drawer.snapPoint({ value: 1 })}>Expand</button>
+        </div>
+        {Array.from({ length: items }, (_, index) => (
+          <button key={index} type="button">
+            Invoice {index + 1}
+          </button>
+        ))}
+      </TestDrawer>
     )
   }
 }
 
 describe('Drawer snap points in the browser', () => {
   it('opens at the first snap point, showing that much of itself, with all of its content reachable', async (t) => {
-    let { act } = mount(t, <ListDrawer snapPoints={['160px', 1]} showSwipeHandle />)
+    let { act } = mount(t, <ListDrawer snapPoints={['160px', 1]} withHandle />)
     let dialog = await openDrawer(act)
 
     assert.ok(dialog.hasAttribute('data-snap-points'))
@@ -488,13 +659,13 @@ describe('Drawer snap points in the browser', () => {
   })
 
   it('settles on the closest snap point after a drag, and closes from the smallest one', async (t) => {
-    let changes: Array<[DrawerSnapPoint | null, DrawerSnapPointChangeReason]> = []
+    let changes: Array<[DrawerSnapPoint | null, DrawerSnapChangeReason]> = []
     let { act } = mount(
       t,
       <ListDrawer
         snapPoints={['160px', 1]}
-        showSwipeHandle
-        onSnapPointChange={(point, details) => changes.push([point, details.reason])}
+        withHandle
+        onSnapChange={(event) => changes.push([event.snapPoint, event.reason])}
       />,
     )
     let dialog = await openDrawer(act)
@@ -545,8 +716,8 @@ describe('Drawer snap points in the browser', () => {
         <ListDrawer
           snapPoints={['120px', 0.5, 1]}
           snapToSequentialPoints={sequential}
-          showSwipeHandle
-          onSnapPointChange={(point) => snapped.push(point)}
+          withHandle
+          onSnapChange={(event) => snapped.push(event.snapPoint)}
         />,
       )
       let dialog = await openDrawer(act)
@@ -563,11 +734,11 @@ describe('Drawer snap points in the browser', () => {
         <ListDrawer
           snapPoints={['160px', 1]}
           snapPoint={point}
-          showSwipeHandle
+          withHandle
           defaultOpen
-          onSnapPointChange={(next) => {
+          onSnapChange={(event) => {
             if (!handle.props.accept) return
-            point = next
+            point = event.snapPoint
             void handle.update()
           }}
         />
@@ -594,14 +765,10 @@ describe('Drawer snap points in the browser', () => {
     assert.ok(Math.abs(translation(dialog)) < 1)
   })
 
-  it('stays at its snap point when onSnapPointChange cancels a drag to another one', async (t) => {
+  it('stays at its snap point when a DrawerSnapChangeEvent listener cancels a drag to another one', async (t) => {
     let { act } = mount(
       t,
-      <ListDrawer
-        snapPoints={['160px', 1]}
-        showSwipeHandle
-        onSnapPointChange={(_point, details) => details.cancel()}
-      />,
+      <ListDrawer snapPoints={['160px', 1]} withHandle onSnapChange={(event) => event.preventDefault()} />,
     )
     let dialog = await openDrawer(act)
     let peek = translation(dialog)
@@ -635,7 +802,7 @@ describe('Drawer snap points in the browser', () => {
   })
 
   it('keeps its snap point through a change of size, without sliding, and under a dragging pointer', async (t) => {
-    let { act } = mount(t, <ListDrawer snapPoints={['10rem', 1]} showSwipeHandle />)
+    let { act } = mount(t, <ListDrawer snapPoints={['10rem', 1]} withHandle />)
     let dialog = await openDrawer(act)
     assert.ok(Math.abs(innerHeight - dialog.getBoundingClientRect().top - 160) < 1)
 
@@ -656,10 +823,10 @@ describe('Drawer snap points in the browser', () => {
 })
 
 describe('Drawer scrolling in the browser', () => {
-  function Scrolling(handle: Handle<{ direction?: DrawerSwipeDirection }>) {
+  function Scrolling(handle: Handle<{ side?: DrawerSide }>) {
     return () => (
       <InvoiceDrawer
-        swipeDirection={handle.props.direction ?? 'down'}
+        side={handle.props.side ?? 'bottom'}
         body={
           <div data-testid="region" style={{ maxHeight: '120px', overflowY: 'auto' }}>
             {Array.from({ length: 30 }, (_, index) => (
@@ -675,7 +842,7 @@ describe('Drawer scrolling in the browser', () => {
     let { act } = mount(t, <Scrolling />)
     let dialog = await openDrawer(act)
     let region = dialog.querySelector<HTMLElement>('[data-testid="region"]')!
-    let content = dialog.querySelector<HTMLElement>('[data-slot="drawer-content"]')!
+    let content = dialog.querySelector<HTMLElement>('[data-drawer-body]')!
     let directional = CSS.supports('touch-action', 'pan-down')
 
     assert.equal(content.style.touchAction, 'pan-x pinch-zoom', 'the content column itself doesn’t scroll')
@@ -755,17 +922,14 @@ describe('Drawer scroll regions across snap points in the browser', () => {
   // A list that fits at the full height and overflows at the 160px peek.
   function FittingList() {
     return () => (
-      <Drawer snapPoints={['160px', 1]} defaultSnapPoint={1}>
-        <DrawerTrigger>Open drawer</DrawerTrigger>
-        <DrawerContent>
-          <DrawerTitle>Open invoices</DrawerTitle>
-          <DrawerSnapPointButton snapPoint="160px">Peek</DrawerSnapPointButton>
-          <DrawerSnapPointButton snapPoint={1}>Expand</DrawerSnapPointButton>
-          <div data-testid="list" style={{ flex: '1 1 auto', minHeight: 0, overflowY: 'auto' }}>
-            <div style={{ height: `${innerHeight - 96 - 140}px` }} />
-          </div>
-        </DrawerContent>
-      </Drawer>
+      <TestDrawer snapPoints={['160px', 1]} defaultSnapPoint={1}>
+        <h2 mix={drawer.title()}>Open invoices</h2>
+        <button mix={drawer.snapPoint({ value: '160px' })}>Peek</button>
+        <button mix={drawer.snapPoint({ value: 1 })}>Expand</button>
+        <div data-testid="list" style={{ flex: '1 1 auto', minHeight: 0, overflowY: 'auto' }}>
+          <div style={{ height: `${innerHeight - 96 - 140}px` }} />
+        </div>
+      </TestDrawer>
     )
   }
 
@@ -797,7 +961,7 @@ describe('Drawer scroll regions across snap points in the browser', () => {
     )
     let dialog = await openDrawer(act)
     let list = dialog.querySelector<HTMLElement>('[data-testid="list"]')!
-    let content = dialog.querySelector<HTMLElement>('[data-slot="drawer-content"]')!
+    let content = dialog.querySelector<HTMLElement>('[data-drawer-body]')!
     assert.ok(
       getComputedStyle(content).transitionDuration.includes('0.2s'),
       getComputedStyle(content).transitionDuration,
@@ -816,10 +980,10 @@ describe('Nested drawers in the browser', () => {
   function Nested(handle: Handle<{ onOuterChange?: (open: boolean, reason: DialogChangeReason) => void }>) {
     return () => (
       <InvoiceDrawer
-        showSwipeHandle
+        withHandle
         label="Outer"
-        onOpenChange={(open, details) => handle.props.onOuterChange?.(open, details.reason)}
-        inner={<InvoiceDrawer label="Inner" showSwipeHandle body={<p>Nested</p>} />}
+        onChange={(event) => handle.props.onOuterChange?.(event.open, event.reason)}
+        inner={<InvoiceDrawer label="Inner" withHandle body={<p>Nested</p>} />}
       />
     )
   }
@@ -865,12 +1029,12 @@ describe('Nested drawers in the browser', () => {
         <InvoiceDrawer
           label="Outer"
           snapPoints={outerSnaps ? points : undefined}
-          showSwipeHandle
+          withHandle
           inner={
             <InvoiceDrawer
               label="Inner"
               snapPoints={innerSnaps ? points : undefined}
-              body={<DrawerSnapPointButton snapPoint={1}>Expand inner</DrawerSnapPointButton>}
+              body={<button mix={drawer.snapPoint({ value: 1 })}>Expand inner</button>}
             />
           }
         />,
@@ -910,14 +1074,11 @@ describe('Nested drawers in the browser', () => {
       t,
       <InvoiceDrawer
         label="Outer"
-        showSwipeHandle
+        withHandle
         inner={
-          <Drawer snapPoints={['5rem', 1]}>
-            <DrawerTrigger>Inner</DrawerTrigger>
-            <DrawerContent style={{ height: '200px' }}>
-              <DrawerTitle>Payment</DrawerTitle>
-            </DrawerContent>
-          </Drawer>
+          <TestDrawer label="Inner" snapPoints={['5rem', 1]} style={{ height: '200px' }}>
+            <h2 mix={drawer.title()}>Payment</h2>
+          </TestDrawer>
         }
       />,
     )
@@ -956,13 +1117,59 @@ describe('Nested drawers in the browser', () => {
 })
 
 describe('Drawer cleanup in the browser', () => {
+  it('takes back every style and attribute it wrote when drawer.content() leaves a dialog that stays', async (t) => {
+    // A dialog without a style prop of its own, so nothing but the drawer writes its inline styles.
+    function Retained(handle: Handle<{ drawer: boolean }>) {
+      return () => (
+        <drawer.Context snapPoints={['160px', 1]}>
+          <button mix={drawer.trigger()}>Open drawer</button>
+          <dialog mix={handle.props.drawer ? drawer.content() : []}>
+            <div mix={drawer.handle()} />
+            <div mix={drawer.body()}>
+              {Array.from({ length: 12 }, (_, index) => (
+                <p key={index}>{paragraphs[index % 3]}</p>
+              ))}
+            </div>
+          </dialog>
+        </drawer.Context>
+      )
+    }
+    let { act, root } = mount(t, <Retained drawer />)
+    let dialog = await openDrawer(act)
+    let content = dialog.querySelector<HTMLElement>('[data-drawer-body]')!
+    assert.ok(dialog.style.getPropertyValue('--drawer-snap-point-offset'), 'the drawer rests at a snap point')
+    // A resize asks for a frame to end data-resizing, and the drag leaves the drawer mid-swipe.
+    dispatchEvent(new Event('resize'))
+    drag(swipeHandle(dialog), 0, 40, { end: 'none' })
+    assert.ok(dialog.hasAttribute('data-resizing'))
+    assert.ok(dialog.hasAttribute('data-swiping'))
+
+    await act(() =>
+      root.render(
+        <div mix={tokens} data-portal-container="">
+          <Retained drawer={false} />
+        </div>,
+      ),
+    )
+    await nextFrame()
+
+    assert.equal(document.querySelector('dialog'), dialog, 'the same dialog stays')
+    let left = [...dialog.style].filter((name) => name.startsWith('--drawer') || name.startsWith('--nested'))
+    assert.deepEqual(left, [], 'no custom property of the drawer stays on the dialog')
+    for (let name of ['data-resizing', 'data-swiping', 'data-swipe-dismiss', 'data-nested-drawer-swiping']) {
+      assert.equal(dialog.hasAttribute(name), false, `${name} is gone`)
+    }
+    assert.equal(content.style.touchAction, '', 'touch-action is restored')
+    pointer(document.body, 'pointerup', { x: 0, y: 0 }, clock + 3000)
+  })
+
   it('lets go of everything when it unmounts in the middle of a drag', async (t) => {
     function Toggle(handle: Handle<{ shown: boolean }>) {
-      return () => (handle.props.shown ? <InvoiceDrawer showSwipeHandle /> : <p>Gone</p>)
+      return () => (handle.props.shown ? <InvoiceDrawer withHandle /> : <p>Gone</p>)
     }
     let { act, root } = mount(t, <Toggle shown />)
     let dialog = await openDrawer(act)
-    let content = dialog.querySelector<HTMLElement>('[data-slot="drawer-content"]')!
+    let content = dialog.querySelector<HTMLElement>('[data-drawer-body]')!
     assert.notEqual(content.style.touchAction, '')
 
     let frames: number[] = []

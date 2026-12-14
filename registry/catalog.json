@@ -754,7 +754,9 @@
       "dependsOn": [
         "theme",
         "styles",
-        "dialog"
+        "dialog",
+        "gesture",
+        "state"
       ],
       "upstreamImports": [
         "@base-ui/react",
@@ -3884,6 +3886,7 @@
           "checkbox",
           "civil-date",
           "data-table",
+          "dialog",
           "drawer",
           "dropdown-menu",
           "icons",

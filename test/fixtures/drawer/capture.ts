@@ -66,13 +66,13 @@ const shots: Shot[] = [
     prepare: openFrom('Handles', 'Right'),
   },
   { name: 'left-narrow-dark', width: narrow, colorScheme: 'dark', prepare: openFrom('Handles', 'Left') },
-  { name: 'up-desktop-dark', width: desktop, colorScheme: 'dark', prepare: openFrom('Scrollable content', 'Up') },
+  { name: 'up-desktop-dark', width: desktop, colorScheme: 'dark', prepare: openFrom('Scrollable content', 'Top') },
   {
     name: 'dragging-narrow-light',
     width: narrow,
     colorScheme: 'light',
     async prepare(page) {
-      await openFrom('Handles', 'Down')(page)
+      await openFrom('Handles', 'Bottom')(page)
       let handle = await handleCenter(page)
       await page.mouse.move(handle.x, handle.y)
       await page.mouse.down()
@@ -106,7 +106,7 @@ const shots: Shot[] = [
     width: desktop,
     colorScheme: 'dark',
     async prepare(page) {
-      await openFrom('Nested edges', 'Down')(page)
+      await openFrom('Nested edges', 'Bottom')(page)
       await page.locator('dialog[open]').last().getByRole('button', { name: 'Open payment' }).click()
       await page.locator('dialog[open]').last().getByRole('button', { name: 'Open transfer' }).click()
       await page.waitForFunction(() => document.querySelectorAll('dialog[open]').length === 3)
@@ -146,7 +146,7 @@ const shots: Shot[] = [
     colorScheme: 'light',
     forcedColors: 'active',
     async prepare(page) {
-      await openFrom('Handles', 'Down', { keyboard: true })(page)
+      await openFrom('Handles', 'Bottom', { keyboard: true })(page)
       await page.keyboard.press('Tab')
     },
   },

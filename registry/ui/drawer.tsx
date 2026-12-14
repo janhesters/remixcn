@@ -2,35 +2,32 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn) and Base UI (MIT, Copyright (c) 2019 Material-UI SAS).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { createMixin, css, on, ref } from 'remix/component'
-import type { Handle, MixinFactory, Props, RemixNode } from 'remix/component'
+import { attrs, createMixin, css, on, ref } from 'remix/component'
+import type { Handle, MixInput, RemixNode } from 'remix/component'
 
+import { drag, dragCancelType, dragEndType, dragMoveType, dragStartType } from '#remixcn/lib/gesture.ts'
+import type { Drag, DragCancelEvent, DragEndEvent, DragMoveEvent, DragStartEvent } from '#remixcn/lib/gesture.ts'
+import { defineChangeEvent } from '#remixcn/lib/state.ts'
+import type { ChangeEventOf } from '#remixcn/lib/state.ts'
 import { mergeStyles, transition } from '#remixcn/lib/styles.ts'
 import type { Styles } from '#remixcn/lib/styles.ts'
-import { dialog, dialogCallbacks, getDialogState } from '#remixcn/ui/dialog.tsx'
-import type {
-  DialogButtonProps,
-  DialogCallbacks,
-  DialogChangeDetails,
-  DialogChangeReason,
-  DialogContextProps,
-  DialogState,
-  DialogSurfaceOptions,
-} from '#remixcn/ui/dialog.tsx'
+import { dialog, getDialogState, onDialogChange } from '#remixcn/ui/dialog.tsx'
+import type { DialogChangeReason, DialogContextProps, DialogState, DialogSurfaceOptions } from '#remixcn/ui/dialog.tsx'
 
 // A Drawer is a Dialog along one edge of the screen that follows the
 // pointer: drag it toward its edge to close it, or between snap points to
-// resize it. Everything a Dialog does, it does: a native <dialog> in the top
-// layer, modal or not, controlled or not, nested, with the same focus, Escape
-// and outside-press rules. Gestures are optional: its close buttons, Escape,
-// and DrawerSnapPointButton reach every state from the keyboard.
+// resize it. drawer.Context holds a dialog.Context, so everything a Dialog
+// does, it does: a native <dialog> in the top layer, modal or not,
+// controlled or not, nested, with the same focus, Escape and outside-press
+// rules. Gestures are optional: its close buttons, Escape and
+// drawer.snapPoint() reach every state from the keyboard.
 //
-// Drags use Pointer Events and pointer capture. touch-action tells the
-// browser which touch pans are its own: the drawer blocks pans along its
-// axis, so they reach the drag, while every scroll container inside keeps
-// its native scrolling until it reaches the edge the swipe starts from.
-// Mouse and pen drags start only outside DrawerContent's content, such as on
-// the swipe handle, so they can still select text.
+// Drags use the shared drag() helper, with Pointer Events and pointer
+// capture. touch-action tells the browser which touch pans are its own: the
+// drawer blocks pans along its axis, so they reach the drag, while every
+// scroll container inside keeps its native scrolling until it reaches the
+// edge the swipe starts from. Mouse and pen drags start only outside
+// drawer.body(), such as on drawer.handle(), so they can still select text.
 //
 // The server renders a closed <dialog> that opens and closes with invoker
 // commands before any script runs, as a Dialog does. It slides in from its
@@ -312,85 +309,115 @@ export function keyboardInset({
   return Math.max(0, Math.round(layoutHeight - offsetTop - height))
 }
 
-/** Why the snap point changes: a Dialog's change reasons, as the drawer closes, plus `snap-point-press`. */
-export type DrawerSnapPointChangeReason = DialogChangeReason | 'snap-point-press'
+/** The edge of the screen a drawer sits on, and that a swipe toward closes it. Physical, so `right` stays right in right-to-left text. */
+export type DrawerSide = 'top' | 'right' | 'bottom' | 'left'
 
-export interface DrawerSnapPointChangeDetails {
-  reason: DrawerSnapPointChangeReason
-  /** The event that asked for the change, if any. */
-  event?: Event
-  /** Keeps the current snap point. */
-  cancel(): void
-  readonly isCanceled: boolean
+const directionOf: Record<DrawerSide, DrawerSwipeDirection> = {
+  top: 'up',
+  right: 'right',
+  bottom: 'down',
+  left: 'left',
 }
 
-export interface DrawerProps extends DialogContextProps, DialogCallbacks {
-  /** The direction a swipe closes the drawer, which is the edge it sits on (defaults to `down`). Physical, so `right` stays right in right-to-left text. */
-  swipeDirection?: DrawerSwipeDirection
-  /** Heights a vertical drawer settles at, from small to large or in any order. */
+/** Why the snap point changes: a Dialog's change reasons, as the drawer closes, plus `snap-point-press`. */
+export type DrawerSnapChangeReason = DialogChangeReason | 'snap-point-press'
+
+/**
+ * Proposes another snap point, on the drawer's native dialog. It bubbles, and
+ * `preventDefault()` keeps the current one. `snapPoint` is `null` for none.
+ */
+export const DrawerSnapChangeEvent = defineChangeEvent(
+  'remixcn:drawer-snap-change',
+  (snapPoint: DrawerSnapPoint | null, reason: DrawerSnapChangeReason, cause?: Event) => ({ snapPoint, reason, cause }),
+)
+export type DrawerSnapChangeEvent = ChangeEventOf<typeof DrawerSnapChangeEvent>
+
+/** Listens for DrawerSnapChangeEvent on the element it's mixed into and inside it. */
+export const onDrawerSnapChange = DrawerSnapChangeEvent.on
+
+export interface DrawerContextProps extends Omit<DialogContextProps, 'role'> {
+  /** Heights a drawer at the top or bottom settles at, from small to large or in any order. */
   snapPoints?: DrawerSnapPoint[]
-  /** The active snap point, for a drawer you control. Render the new value from onSnapPointChange. */
+  /** The active snap point, for a drawer you control. Render the new value from DrawerSnapChangeEvent. */
   snapPoint?: DrawerSnapPoint | null
   /** The snap point it opens at, for a drawer that keeps its own (defaults to the first snap point). */
   defaultSnapPoint?: DrawerSnapPoint | null
-  /** Called before the snap point changes. Call `details.cancel()` to keep the current one. */
-  onSnapPointChange?: (snapPoint: DrawerSnapPoint | null, details: DrawerSnapPointChangeDetails) => void
   /** Moves one snap point at a time: a fast swipe no longer skips snap points (defaults to `false`). */
   snapToSequentialPoints?: boolean
-  /** Shows the swipe handle at the drawer's inner edge (defaults to `false`). */
-  showSwipeHandle?: boolean
+  children?: RemixNode
 }
 
-interface SnapPointRequest {
-  reason: DrawerSnapPointChangeReason
+export interface DrawerSnapRequest {
+  reason: DrawerSnapChangeReason
+  /** The event that asked for the change, if any. */
   event?: Event
 }
 
-/** What the Drawer root shares with its parts, and with a drawer nested inside it. */
-export interface DrawerContext {
-  readonly swipeDirection: DrawerSwipeDirection
-  readonly snapPoints: readonly DrawerSnapPoint[] | undefined
+/** What drawer.Context shares with its parts, and with a drawer nested inside it. */
+export interface DrawerState {
+  /** The side drawer.content() puts the drawer on, `bottom` until it renders. */
+  readonly side: DrawerSide
+  readonly snapPoints: readonly DrawerSnapPoint[]
   /** The active snap point, or `null`. */
   readonly snapPoint: DrawerSnapPoint | null
   readonly snapToSequentialPoints: boolean
-  readonly showSwipeHandle: boolean
   /** How many drawers are open in front of this one, nested inside it. */
   readonly nestedOpen: number
   /** The height the frontmost drawer nested inside this one shows while it's open, at its snap point, else 0. */
   readonly frontmostHeight: number
   /** The drawer this one is nested in. */
-  readonly parent: DrawerContext | null
-  /** Asks the root to change the snap point. Returns `false` when `onSnapPointChange` canceled it. */
-  setSnapPoint(snapPoint: DrawerSnapPoint | null, request: SnapPointRequest): boolean
-  /** The drawer's popup, once DrawerContent rendered it in the browser. */
-  getPopup(): HTMLElement | null
-  /** DrawerContent tells its root its popup, whether it's open, and the height it shows. */
-  report(popup: HTMLElement | null, open: boolean, height: number): void
-  /** A drawer nested inside this one tells it how deep its open stack is, and its frontmost height. */
-  reportNested(id: string, depth: number, height: number): void
-  /** DrawerContent passes on its dialog's changes. */
-  callbacks: Required<DialogCallbacks>
+  readonly parent: DrawerState | null
+  /** The drawer's native dialog, once drawer.content() runs in the browser. */
+  readonly popup: HTMLDialogElement | null
+  /** Asks to change the snap point with a DrawerSnapChangeEvent. Returns `false` when a listener canceled it. */
+  setSnapPoint(snapPoint: DrawerSnapPoint | null, request: DrawerSnapRequest): boolean
 }
 
-/** The context of the nearest Drawer. Throws when `part` sits outside one. */
-export function getDrawerContext(handle: Handle<any>, part: string): DrawerContext {
-  let context = handle.context.get(Drawer) as DrawerContext | undefined
-  if (!context) throw new Error(`${part} must sit inside Drawer`)
-  return context
+interface DrawerInternals extends DrawerState {
+  /** drawer.content() names its side as it renders. */
+  placeSide(side: DrawerSide): void
+  /** Moves back to the default snap point, once the drawer closed. */
+  resetSnapPoint(request: DrawerSnapRequest): void
+  /** drawer.content() tells its Context its dialog, whether it's open, and the height it shows. */
+  report(popup: HTMLDialogElement | null, open: boolean, height: number): void
+  /** A drawer nested inside this one tells it how deep its open stack is, and its frontmost height. */
+  reportNested(id: string, depth: number, height: number): void
+}
+
+const drawerInternals = new WeakMap<DrawerState, DrawerInternals>()
+
+interface ContextReader {
+  readonly context: { get(component: any): unknown }
+}
+
+/** The state of the nearest drawer.Context. Throws when `part` sits outside one. */
+export function getDrawerState(handle: ContextReader, part: string): DrawerState {
+  let state = handle.context.get(DrawerContext) as DrawerState | undefined
+  if (!state) throw new Error(`${part} must sit inside drawer.Context`)
+  return state
+}
+
+function insideDrawer(handle: ContextReader, part: string) {
+  return drawerInternals.get(getDrawerState(handle, part))!
 }
 
 /**
  * Holds the open state and the snap point of a drawer, and shares them with
- * its parts. It renders no element of its own. Without `open` or
- * `snapPoint`, it keeps its own state.
+ * its parts. It renders no element of its own, only the dialog.Context its
+ * parts open and close. Without `open` or `snapPoint`, it keeps its own state.
  */
-export function Drawer(handle: Handle<DrawerProps, DrawerContext>) {
-  let parent = (handle.context.get(Drawer) as DrawerContext | undefined) ?? null
-  let uncontrolledSnapPoint: DrawerSnapPoint | null | undefined
-  let popup: HTMLElement | null = null
-  let own = { open: false, height: 0 }
+function DrawerContext(handle: Handle<DrawerContextProps, DrawerState>) {
+  let parent = (handle.context.get(DrawerContext) as DrawerState | undefined) ?? null
+  let own: DrawerSnapPoint | null | undefined
+  let popup: HTMLDialogElement | null = null
+  let side: DrawerSide = 'bottom'
+  let shown = { open: false, height: 0 }
   let nested = new Map<string, { depth: number; height: number }>()
   let reported = { depth: 0, height: 0 }
+
+  let update = () => {
+    if (!handle.signal.aborted) void handle.update()
+  }
 
   function defaultSnapPoint() {
     let { defaultSnapPoint, snapPoints } = handle.props
@@ -400,37 +427,12 @@ export function Drawer(handle: Handle<DrawerProps, DrawerContext>) {
   function activeSnapPoint(): DrawerSnapPoint | null {
     let { snapPoint, snapPoints } = handle.props
     if (snapPoint !== undefined) return snapPoint
-    let current = uncontrolledSnapPoint
+    let current = own
     // Snap points that changed under an uncontrolled drawer fall back to the default.
     if (current === undefined || (snapPoints?.length && !snapPoints.some((point) => Object.is(point, current)))) {
       return defaultSnapPoint()
     }
     return current
-  }
-
-  function setSnapPoint(next: DrawerSnapPoint | null, { reason, event }: SnapPointRequest) {
-    if (Object.is(next, activeSnapPoint())) return true
-    let canceled = false
-    let details: DrawerSnapPointChangeDetails = {
-      reason,
-      event,
-      cancel: () => void (canceled = true),
-      get isCanceled() {
-        return canceled
-      },
-    }
-    handle.props.onSnapPointChange?.(next, details)
-    if (canceled) return false
-    if (handle.props.snapPoint === undefined) uncontrolledSnapPoint = next
-    void handle.update()
-    return true
-  }
-
-  function onOpenChange(open: boolean, details: DialogChangeDetails) {
-    handle.props.onOpenChange?.(open, details)
-    // A drawer that closes opens at its default snap point next time.
-    if (details.isCanceled || open || !handle.props.snapPoints?.length) return
-    setSnapPoint(defaultSnapPoint(), { reason: details.reason, event: details.event })
   }
 
   function nestedDepth() {
@@ -446,56 +448,81 @@ export function Drawer(handle: Handle<DrawerProps, DrawerContext>) {
 
   // Tells the drawer around this one how deep the open stack in front of it is.
   function propagate() {
-    let depth = own.open ? 1 + nestedDepth() : 0
-    let height = own.open ? nestedHeight() || own.height : 0
+    let depth = shown.open ? 1 + nestedDepth() : 0
+    let height = shown.open ? nestedHeight() || shown.height : 0
     if (depth === reported.depth && height === reported.height) return
     reported = { depth, height }
-    parent?.reportNested(handle.id, depth, height)
+    if (parent) drawerInternals.get(parent)?.reportNested(handle.id, depth, height)
   }
 
-  handle.signal.addEventListener('abort', () => parent?.reportNested(handle.id, 0, 0))
+  handle.signal.addEventListener('abort', () => {
+    if (parent) drawerInternals.get(parent)?.reportNested(handle.id, 0, 0)
+  })
+
+  let state: DrawerInternals = {
+    get side() {
+      return side
+    },
+    get snapPoints() {
+      return handle.props.snapPoints ?? []
+    },
+    get snapPoint() {
+      return activeSnapPoint()
+    },
+    get snapToSequentialPoints() {
+      return handle.props.snapToSequentialPoints ?? false
+    },
+    get nestedOpen() {
+      return nestedDepth()
+    },
+    get frontmostHeight() {
+      return nestedHeight()
+    },
+    parent,
+    get popup() {
+      return popup
+    },
+    setSnapPoint(next, { reason, event }) {
+      if (Object.is(next, activeSnapPoint())) return true
+      let target: EventTarget = popup ?? new EventTarget()
+      if (!target.dispatchEvent(new DrawerSnapChangeEvent(next, reason, event))) return false
+      if (handle.props.snapPoint === undefined) own = next
+      // A controlled drawer renders again too, so a drag that moved it heads back where its owner keeps it.
+      update()
+      return true
+    },
+    placeSide(next) {
+      if (next === side) return
+      side = next
+      // Snap point buttons read the side as they start; a running drawer that
+      // moves to another side tells them again. The server renders once.
+      if (popup) queueMicrotask(update)
+    },
+    resetSnapPoint(request) {
+      // A drawer that closes opens at its default snap point next time.
+      if (handle.props.snapPoints?.length) state.setSnapPoint(defaultSnapPoint(), request)
+    },
+    report(element, open, height) {
+      popup = element
+      if (shown.open === open && shown.height === height) return
+      shown = { open, height }
+      propagate()
+    },
+    reportNested(id, depth, height) {
+      let before = { depth: nestedDepth(), height: nestedHeight() }
+      if (depth > 0) nested.set(id, { depth, height })
+      else nested.delete(id)
+      if (before.depth === nestedDepth() && before.height === nestedHeight()) return
+      update()
+      propagate()
+    },
+  }
+
+  drawerInternals.set(state, state)
+  handle.context.set(state)
 
   return () => {
-    let {
-      open,
-      defaultOpen,
-      modal,
-      disablePointerDismissal,
-      swipeDirection = 'down',
-      snapPoints,
-      snapToSequentialPoints = false,
-      showSwipeHandle = false,
-      children,
-    } = handle.props
-
-    handle.context.set({
-      swipeDirection,
-      snapPoints,
-      snapPoint: activeSnapPoint(),
-      snapToSequentialPoints,
-      showSwipeHandle,
-      nestedOpen: nestedDepth(),
-      frontmostHeight: nestedHeight(),
-      parent,
-      setSnapPoint,
-      getPopup: () => popup,
-      report(element, isOpen, height) {
-        popup = element
-        if (own.open === isOpen && own.height === height) return
-        own = { open: isOpen, height }
-        propagate()
-      },
-      reportNested(id, depth, height) {
-        let before = { depth: nestedDepth(), height: nestedHeight() }
-        if (depth > 0) nested.set(id, { depth, height })
-        else nested.delete(id)
-        if (before.depth === nestedDepth() && before.height === nestedHeight()) return
-        if (!handle.signal.aborted) void handle.update()
-        propagate()
-      },
-      callbacks: { onOpenChange, onOpenChangeComplete: (isOpen) => handle.props.onOpenChangeComplete?.(isOpen) },
-    })
-
+    let { open, defaultOpen, modal, disablePointerDismissal, children } = handle.props
     return (
       <dialog.Context
         open={open}
@@ -509,29 +536,27 @@ export function Drawer(handle: Handle<DrawerProps, DrawerContext>) {
   }
 }
 
-/** A native button that opens the drawer. Unstyled; give it a look with `button()`. */
-export function DrawerTrigger(handle: Handle<DialogButtonProps>) {
-  return () => {
-    let { mix, ...props } = handle.props
-    return <button data-slot="drawer-trigger" {...props} mix={[mix, dialog.trigger()]} />
-  }
+// A mixin gets its arguments, then the host's props, so a call without options gets only the props.
+function optionsAndProps<Options, Props>(args: readonly unknown[]): [Options, Props] {
+  return (args.length > 1 ? [args[0] ?? {}, args[1]] : [{}, args[0]]) as [Options, Props]
 }
 
-/** A native button that closes the drawer. Unstyled; give it a look with `button()`. */
-export function DrawerClose(handle: Handle<DialogButtonProps>) {
-  return () => {
-    let { mix, ...props } = handle.props
-    return <button data-slot="drawer-close" {...props} mix={[mix, dialog.close()]} />
-  }
+// Each role names its slot by default, so a look mixed in first, such as button(), keeps its own.
+const slot = (name: string) =>
+  createMixin<HTMLElement>((handle) => () => <handle.element mix={attrs({ 'data-slot': name })} />)
+
+const triggerSlot = slot('drawer-trigger')
+
+/** Makes your native button open the drawer, with invoker commands before any script runs. Give it a look with `button()`. */
+function trigger(): MixInput<HTMLButtonElement> {
+  return [triggerSlot(), dialog.trigger()]
 }
 
-/**
- * shadcn's portal. DrawerContent renders through Remix's Portal itself once
- * it runs, as Dialog's does, so this renders its children where they are. It
- * keeps shadcn compositions working.
- */
-export function DrawerPortal(handle: Handle<{ children?: RemixNode }>) {
-  return () => handle.props.children
+const closeSlot = slot('drawer-close')
+
+/** Makes your native button close the drawer, natively too before any script runs. Give it a look with `button()`. */
+function close(): MixInput<HTMLButtonElement> {
+  return [closeSlot(), dialog.close()]
 }
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -545,7 +570,7 @@ const releaseDuration = `calc(${duration} * var(--drawer-swipe-strength, 1))`
  * The overlay, which shadcn renders as DrawerOverlay: a modal drawer's native
  * ::backdrop. It fades as the drawer is swiped toward its edge, down to
  * `--drawer-overlay-min-opacity`, which is 0.5 with snap points. A drawer
- * inside another one draws none. DrawerContent merges it into its own rule.
+ * inside another one draws none. drawer.content() merges it into its own rule.
  */
 export const drawerOverlayStyles: Styles = {
   '&::backdrop': mergeStyles(transition('opacity', 'display', 'overlay'), {
@@ -726,10 +751,10 @@ const popupRules = Object.fromEntries(
   }),
 ) as Record<DrawerSwipeDirection, ReturnType<typeof css>>
 
-// The content scrolls when it is taller than the drawer. At a snap point,
+// drawer.body() scrolls when it is taller than the drawer. At a snap point,
 // padding on the edge that sits off the screen keeps it in the part that
 // shows, so every part of it stays reachable, also with the keyboard.
-const contentRule = css({
+const bodyRule = css({
   display: 'flex',
   flexDirection: 'column',
   flex: '1 1 auto',
@@ -787,21 +812,8 @@ const handleRule = css({
   '@media (forced-colors: active)': { '&::after': { borderColor: 'CanvasText' } },
 })
 
-/**
- * The bar at the drawer's inner edge that shows it can be dragged, which
- * DrawerContent renders when the root has `showSwipeHandle`. It's
- * decorative, hidden from assistive technology, as in shadcn: the close
- * buttons, Escape and DrawerSnapPointButton do what a drag does.
- */
-export function DrawerSwipeHandle(handle: Handle<Props<'div'>>) {
-  return () => {
-    let { mix, ...props } = handle.props
-    return <div data-slot="drawer-swipe-handle" aria-hidden="true" {...props} mix={[handleRule, mix]} />
-  }
-}
-
 // Mouse and pen drags leave controls and text to themselves, as in Base UI.
-const pointerIgnore = 'button, a, input, select, textarea, label, [role="button"], [data-slot="drawer-content"]'
+const pointerIgnore = 'button, a, input, select, textarea, label, [role="button"], [data-drawer-body]'
 // Below these, a press is still a press. A touch waits a little longer, to see which axis it takes.
 const DRAG_SLOP = 3
 const TOUCH_SLOP = 6
@@ -815,12 +827,10 @@ const axisOf = (direction: DrawerSwipeDirection): Axis => (direction === 'left' 
 // +1 when the drawer's edge lies in the positive direction of its axis.
 const signOf = (direction: DrawerSwipeDirection) => (direction === 'down' || direction === 'right' ? 1 : -1)
 
-interface Drag {
+interface Swipe {
   pointerId: number
   pointerType: string
-  start: { x: number; y: number }
   origin: number
-  active: boolean
   attributed: boolean
   startTime: number
   baseOffset: number
@@ -829,10 +839,6 @@ interface Drag {
   stationary: boolean
   velocity: number
   nestedSwiping: boolean
-  /** The scroll container a touch started in, and which ways along the drawer's axis it can still scroll. */
-  scroller: { toward: boolean; away: boolean } | null
-  /** Whether the touch belongs to the browser: a scroll, or a pan along the other axis. */
-  yielded: boolean
   /** The pointer's last position along the drawer's axis. */
   position: number
   /** The drawer's size along its axis as the drag goes on. */
@@ -872,12 +878,26 @@ function scrollRoom(element: Element, axis: Axis) {
 }
 
 interface GestureOptions {
-  open: boolean
-  drawer: DrawerContext
-  setOpen: DialogState['setOpen']
+  side: DrawerSide
   /** Called right after the dialog opened, before the focus scope's first frame. */
   onOpen?: () => void
 }
+
+// The inline styles and attributes the gesture writes on its dialog, also as
+// the drawer behind a nested one.
+const paintedProperties = [
+  '--drawer-swipe-movement-x',
+  '--drawer-swipe-movement-y',
+  '--drawer-swipe-progress',
+  '--drawer-keyboard-inset',
+  '--drawer-snap-point-offset',
+  '--nested-drawers',
+  '--drawer-frontmost-height',
+  '--drawer-height',
+  '--drawer-swipe-strength',
+  '--drawer-nested-swipe-progress',
+]
+const paintedAttributes = ['data-resizing', 'data-swiping', 'data-swipe-dismiss', 'data-nested-drawer-swiping']
 
 /**
  * Runs the drawer's gestures and measures on its native dialog in the
@@ -886,32 +906,36 @@ interface GestureOptions {
  * drawers. It writes CSS variables and data attributes on the dialog, which
  * the drawer's styles read.
  */
-const drawerGesture: MixinFactory<HTMLDialogElement, [options: GestureOptions]> = createMixin<
-  HTMLDialogElement,
-  [options: GestureOptions]
->(
+const gesture = createMixin<HTMLDialogElement, [options: GestureOptions]>(
   (handle) => {
     let host: HTMLDialogElement | null = null
     let options: GestureOptions
+    let drawer: DrawerInternals
+    let state: DialogState
     let controller: AbortController | null = null
+    let tracker: Drag | null = null
     let measures: SnapPointMeasures = { viewportHeight: 0, popupHeight: 0, rootFontSize: 16 }
     let points: ResolvedSnapPoint[] = []
     let activeOffset = 0
     let inset = 0
     let movement = 0
     let progress = 0
-    let drag: Drag | null = null
+    let swipe: Swipe | null = null
+    // The scroll container a touch pressed in, and which ways along the drawer's axis it can still scroll.
+    let pressScroller: { toward: boolean; away: boolean } | null = null
     let wasOpen = false
     let wasNested = false
+    // Why the dialog closed last, which a snap point that resets on close reports.
+    let closing: DrawerSnapRequest = { reason: 'none' }
     let frames = new Set<number>()
     let touchActions = new Map<HTMLElement, string>()
     // A scroll region whose size changes, such as at another snap point, can
     // start or stop overflowing without a scroll or a change to its content.
     let regions: ResizeObserver | null = null
     let directional = false
-    let suppressClick = false
 
-    const direction = () => options.drawer.swipeDirection
+    const open = () => state.open
+    const direction = () => directionOf[options.side]
     const axis = () => axisOf(direction())
     const sign = () => signOf(direction())
     // Snap points move vertical drawers only, as in Base UI.
@@ -959,19 +983,19 @@ const drawerGesture: MixinFactory<HTMLDialogElement, [options: GestureOptions]> 
         : 0
       let rootFontSize = Number.parseFloat(getComputedStyle(document.documentElement).fontSize)
       // A drawer behind a nested one keeps the size it had, so its snap points stay.
-      if (options.drawer.nestedOpen === 0) {
+      if (drawer.nestedOpen === 0) {
         measures = {
           viewportHeight: layoutHeight - inset,
           popupHeight: host.offsetHeight,
           rootFontSize: Number.isFinite(rootFontSize) ? rootFontSize : 16,
         }
       }
-      points = axis() === 'y' ? resolveSnapPoints(options.drawer.snapPoints, measures) : []
-      activeOffset = findSnapPoint(points, options.drawer.snapPoint, measures)?.offset ?? 0
+      points = axis() === 'y' ? resolveSnapPoints(drawer.snapPoints, measures) : []
+      activeOffset = findSnapPoint(points, drawer.snapPoint, measures)?.offset ?? 0
       // Every measurement tells a drawer behind this one what it shows now. A
       // snap point in rem or a fraction of the viewport can show more or less
       // at the same popup size, such as after a text zoom.
-      if (options.open) options.drawer.report(host, true, shownHeight())
+      if (open()) drawer.report(host, true, shownHeight())
     }
 
     function paint() {
@@ -983,11 +1007,11 @@ const drawerGesture: MixinFactory<HTMLDialogElement, [options: GestureOptions]> 
       style.setProperty('--drawer-swipe-progress', String(progress))
       style.setProperty('--drawer-keyboard-inset', `${inset}px`)
       // Behind a nested drawer, it takes the frontmost one's height, so its snap offset no longer applies.
-      if (snapping() && options.drawer.nestedOpen === 0) {
+      if (snapping() && drawer.nestedOpen === 0) {
         style.setProperty('--drawer-snap-point-offset', `${sign() * activeOffset}px`)
       } else style.removeProperty('--drawer-snap-point-offset')
 
-      let { nestedOpen, frontmostHeight } = options.drawer
+      let { nestedOpen, frontmostHeight } = drawer
       if (nestedOpen > 0) {
         style.setProperty('--nested-drawers', String(nestedOpen))
         if (frontmostHeight > 0) style.setProperty('--drawer-frontmost-height', `${frontmostHeight}px`)
@@ -999,6 +1023,13 @@ const drawerGesture: MixinFactory<HTMLDialogElement, [options: GestureOptions]> 
         style.removeProperty('--drawer-height')
       }
       wasNested = nestedOpen > 0
+    }
+
+    // A dialog that stays once drawer.content() leaves it keeps none of what the gesture wrote.
+    function unpaint() {
+      if (!host) return
+      for (let name of paintedProperties) host.style.removeProperty(name)
+      for (let name of paintedAttributes) host.removeAttribute(name)
     }
 
     // Applies a change of size at once, so the drawer stays where it is instead of sliding.
@@ -1029,7 +1060,7 @@ const drawerGesture: MixinFactory<HTMLDialogElement, [options: GestureOptions]> 
 
     // Every scroll container in the drawer, but not in a dialog nested inside it.
     function updateTouchActions() {
-      if (!host || !options.open) return
+      if (!host || !open()) return
       for (let element of host.querySelectorAll<HTMLElement>('*')) {
         let style = getComputedStyle(element)
         if (style.overflowX === 'visible' && style.overflowY === 'visible') continue
@@ -1062,11 +1093,12 @@ const drawerGesture: MixinFactory<HTMLDialogElement, [options: GestureOptions]> 
     // into view then finds it visible.
     function reveal(element: Element) {
       if (!host || !snapping()) return
-      let drawer = host.getBoundingClientRect()
-      let top = Math.max(drawer.top, 0)
-      let bottom = Math.min(drawer.bottom, measures.viewportHeight)
-      let box = element.getBoundingClientRect()
-      let shift = box.top < top ? box.top - top : box.bottom > bottom ? Math.min(box.bottom - bottom, box.top - top) : 0
+      let box = host.getBoundingClientRect()
+      let top = Math.max(box.top, 0)
+      let bottom = Math.min(box.bottom, measures.viewportHeight)
+      let rect = element.getBoundingClientRect()
+      let shift =
+        rect.top < top ? rect.top - top : rect.bottom > bottom ? Math.min(rect.bottom - bottom, rect.top - top) : 0
       if (shift === 0) return
       for (let parent = element.parentElement; parent && parent !== host; parent = parent.parentElement) {
         let { overflowY } = getComputedStyle(parent)
@@ -1077,25 +1109,20 @@ const drawerGesture: MixinFactory<HTMLDialogElement, [options: GestureOptions]> 
       }
     }
 
-    function parentPopup() {
-      return options.drawer.parent?.getPopup() ?? null
-    }
-
     function setNestedSwiping(swiping: boolean, nestedProgress = 0) {
-      let parent = parentPopup()
+      let parent = drawer.parent?.popup
       if (!parent) return
       parent.toggleAttribute('data-nested-drawer-swiping', swiping)
       if (swiping) parent.style.setProperty('--drawer-nested-swipe-progress', String(nestedProgress))
       else parent.style.removeProperty('--drawer-nested-swipe-progress')
     }
 
-    function endDrag() {
-      let current = drag
-      drag = null
-      if (!current?.active || !host) return
+    function endSwipe() {
+      let current = swipe
+      swipe = null
+      if (!current || !host) return
       host.removeAttribute('data-swiping')
       if (current.nestedSwiping) setNestedSwiping(false)
-      if (host.hasPointerCapture?.(current.pointerId)) host.releasePointerCapture(current.pointerId)
     }
 
     function rest() {
@@ -1106,9 +1133,12 @@ const drawerGesture: MixinFactory<HTMLDialogElement, [options: GestureOptions]> 
       paint()
     }
 
+    // Whether a press may start a drag: in this drawer, not in one nested inside it, and not on what keeps its own.
     function canStart(event: PointerEvent) {
       let target = event.target
-      if (!host || !(target instanceof Element) || target.closest('dialog') !== host) return false
+      pressScroller = null
+      if (!host || !open() || event.defaultPrevented || drawer.nestedOpen > 0) return false
+      if (!(target instanceof Element) || target.closest('dialog') !== host) return false
       if (target.closest('input[type="range"]')) return false
       let ignored = target.closest('[data-swipe-ignore]')
       if (ignored && host.contains(ignored)) {
@@ -1118,86 +1148,70 @@ const drawerGesture: MixinFactory<HTMLDialogElement, [options: GestureOptions]> 
       }
       if (event.pointerType === 'touch') {
         let selection = host.ownerDocument.getSelection()
-        return !(selection && !selection.isCollapsed && selection.containsNode(host, true))
+        if (selection && !selection.isCollapsed && selection.containsNode(host, true)) return false
+        pressScroller = scrollerAt(target)
+        return true
       }
       let skipped = target.closest(pointerIgnore)
       return !(skipped && host.contains(skipped))
     }
 
-    function onPointerDown(event: PointerEvent) {
-      if (!host || !options.open || drag || event.defaultPrevented || !event.isPrimary) return
-      if (event.pointerType === 'mouse' && event.button !== 0) return
-      if (options.drawer.nestedOpen > 0 || !canStart(event)) return
-      drag = {
+    function onStart(event: DragStartEvent) {
+      if (!host) return
+      let dx = event.clientX - event.startX
+      let dy = event.clientY - event.startY
+      let along = axis() === 'y' ? dy : dx
+      let across = axis() === 'y' ? dx : dy
+      let scroller = pressScroller
+      pressScroller = null
+      // The browser scrolls content that can still scroll that way, and pans along the other axis.
+      if (
+        event.pointerType === 'touch' &&
+        (Math.abs(across) > Math.abs(along) || scroller?.toward || (scroller && along * sign() < 0))
+      ) {
+        tracker?.cancel()
+        return
+      }
+      let position = axis() === 'y' ? event.clientY : event.clientX
+      swipe = {
         pointerId: event.pointerId,
         pointerType: event.pointerType,
-        start: { x: event.clientX, y: event.clientY },
-        origin: 0,
-        active: false,
+        origin: position,
         attributed: false,
-        startTime: event.timeStamp,
+        startTime: event.pointerEvent?.timeStamp ?? 0,
         baseOffset: activeOffset,
         delta: 0,
         sample: null,
         stationary: false,
         velocity: 0,
         nestedSwiping: false,
-        scroller: event.pointerType === 'touch' && event.target instanceof Element ? scrollerAt(event.target) : null,
-        yielded: false,
-        position: 0,
-        size: 0,
-      }
-    }
-
-    function activate(event: PointerEvent, current: Drag) {
-      if (!host) return
-      current.active = true
-      current.origin = axis() === 'y' ? event.clientY : event.clientX
-      current.startTime = event.timeStamp
-      current.baseOffset = activeOffset
-      current.size = size()
-      try {
-        host.setPointerCapture(current.pointerId)
-      } catch {
-        // A pointer that is gone or synthetic can't be captured; its moves still bubble here.
+        position,
+        size: size(),
       }
       host.toggleAttribute('data-swiping', true)
-      if (current.pointerType !== 'touch') {
+      if (event.pointerType !== 'touch') {
         let selection = host.ownerDocument.getSelection()
         if (selection && !selection.isCollapsed && selection.containsNode(host, true)) selection.removeAllRanges()
       }
+      onMove(event)
     }
 
-    function onPointerMove(event: PointerEvent) {
-      let current = drag
+    function onMove(event: DragStartEvent | DragMoveEvent) {
+      let current = swipe
       if (!host || !current || event.pointerId !== current.pointerId) return
-      // A mouse or pen let go outside the drawer, where its pointerup didn't reach.
-      if (current.pointerType !== 'touch' && (event.buttons & 1) === 0) return cancel(event)
-      let dx = event.clientX - current.start.x
-      let dy = event.clientY - current.start.y
+      // Keeps a mouse drag from selecting text.
+      if (current.pointerType !== 'touch') event.pointerEvent?.preventDefault()
+      let dx = event.clientX - event.startX
+      let dy = event.clientY - event.startY
       let along = axis() === 'y' ? dy : dx
       let across = axis() === 'y' ? dx : dy
-      if (!current.active) {
-        if (current.yielded) return
-        let touch = current.pointerType === 'touch'
-        if (Math.max(Math.abs(dx), Math.abs(dy)) < (touch ? TOUCH_SLOP : DRAG_SLOP)) return
-        // The browser scrolls content that can still scroll that way, and pans along the other axis.
-        let { scroller } = current
-        if (touch && (Math.abs(across) > Math.abs(along) || scroller?.toward || (scroller && along * sign() < 0))) {
-          current.yielded = true
-          return
-        }
-        activate(event, current)
-      }
-      // Keeps a mouse drag from selecting text.
-      if (current.pointerType !== 'touch') event.preventDefault()
 
       if (!current.attributed && Math.abs(along) >= Math.abs(across) && along !== 0) {
         current.attributed = along * sign() > 0 || snapping()
       }
 
       follow(current, axis() === 'y' ? event.clientY : event.clientX)
-      record(current, current.delta, event.timeStamp)
+      record(current, current.delta, event.pointerEvent?.timeStamp ?? current.startTime)
       paint()
 
       if (current.nestedSwiping || Math.abs(current.delta) >= MIN_SWIPE_THRESHOLD) {
@@ -1207,7 +1221,7 @@ const drawerGesture: MixinFactory<HTMLDialogElement, [options: GestureOptions]> 
     }
 
     // Moves the drawer with the pointer at `position` along its axis.
-    function follow(current: Drag, position: number) {
+    function follow(current: Swipe, position: number) {
       let delta = sign() * (position - current.origin)
       current.position = position
       current.delta = delta
@@ -1223,7 +1237,7 @@ const drawerGesture: MixinFactory<HTMLDialogElement, [options: GestureOptions]> 
 
     // Keeps the velocity between the last two moving samples. One stationary
     // move right before release, which some Android devices send, doesn't count.
-    function record(current: Drag, delta: number, time: number) {
+    function record(current: Swipe, delta: number, time: number) {
       let last = current.sample
       if (last && time > last.time) {
         let stationary = Math.abs(delta - last.delta) < 1
@@ -1235,7 +1249,7 @@ const drawerGesture: MixinFactory<HTMLDialogElement, [options: GestureOptions]> 
       current.sample = { delta, time }
     }
 
-    function releaseVelocity(current: Drag, time: number) {
+    function releaseVelocity(current: Swipe, time: number) {
       let last = current.sample
       if (!last || time < last.time) return current.velocity
       let age = time - last.time
@@ -1244,18 +1258,14 @@ const drawerGesture: MixinFactory<HTMLDialogElement, [options: GestureOptions]> 
       return Math.abs(moved) >= 1 ? moved / Math.max(age, MIN_SAMPLE_DURATION) : current.velocity
     }
 
-    function onPointerUp(event: PointerEvent) {
-      let current = drag
+    function onEnd(event: DragEndEvent) {
+      let current = swipe
       if (!host || !current || event.pointerId !== current.pointerId) return
-      endDrag()
-      if (!current.active) return
-      // A drag that ends on a control doesn't press it.
-      suppressClick = true
-      frame(() => (suppressClick = false))
-
-      let elapsed = event.timeStamp - current.startTime
+      endSwipe()
+      let time = event.pointerEvent?.timeStamp ?? current.startTime
+      let elapsed = time - current.startTime
       let velocity = elapsed > 0 ? current.delta / Math.max(elapsed, MIN_VELOCITY_DURATION) : 0
-      let atRelease = releaseVelocity(current, event.timeStamp)
+      let atRelease = releaseVelocity(current, time)
       let decision = decideSwipeRelease({
         delta: current.delta,
         attributed: current.attributed,
@@ -1267,57 +1277,52 @@ const drawerGesture: MixinFactory<HTMLDialogElement, [options: GestureOptions]> 
               points,
               activeOffset: current.baseOffset,
               popupHeight: measures.popupHeight,
-              sequential: options.drawer.snapToSequentialPoints,
+              sequential: drawer.snapToSequentialPoints,
             }
           : undefined,
       })
 
+      let cause = event.pointerEvent ?? undefined
       if (decision.type === 'close') {
-        close(event, current, atRelease || velocity)
+        dismiss(cause, current, atRelease || velocity)
       } else {
         // It heads for the new snap point at once. The next render confirms it, or
         // moves it back for a controlled owner that keeps the old one.
         let { snapPoint } = decision.type === 'snap' ? decision : {}
-        if (snapPoint && options.drawer.setSnapPoint(snapPoint.value, { reason: 'swipe', event })) {
+        if (snapPoint && drawer.setSnapPoint(snapPoint.value, { reason: 'swipe', event: cause })) {
           activeOffset = snapPoint.offset
         }
         rest()
       }
     }
 
-    function close(event: Event, current: Drag, velocity: number) {
+    function dismiss(event: Event | undefined, current: Swipe, velocity: number) {
       if (!host) return
       let travelled = (snapping() ? current.baseOffset : 0) + current.delta
       let strength = swipeReleaseStrength({ size: size(), travelled, velocity })
       if (strength !== null) host.style.setProperty('--drawer-swipe-strength', String(strength))
       host.toggleAttribute('data-swipe-dismiss', true)
       // The drawer slides on from where the drag left it.
-      if (!options.setOpen(false, { reason: 'swipe', event })) return rest()
+      if (!state.setOpen(false, { reason: 'swipe', event })) return rest()
       // A controlled drawer whose owner keeps it open slides back.
       frame(() => {
-        if (options.open) rest()
+        if (open()) rest()
       })
     }
 
-    function cancel(event: PointerEvent) {
-      let current = drag
+    function onCancel(event: DragCancelEvent) {
+      let current = swipe
       if (!current || event.pointerId !== current.pointerId) return
-      endDrag()
-      if (current.active) rest()
-    }
-
-    function onClick(event: MouseEvent) {
-      if (!suppressClick) return
-      suppressClick = false
-      event.preventDefault()
-      event.stopPropagation()
+      endSwipe()
+      // A drawer that closed in the middle of the drag slides closed from where it is.
+      if (event.reason !== 'disabled') rest()
     }
 
     let awaitingShow = false
     function sync() {
       if (!host) return
-      let { open } = options
-      if (open && !wasOpen && !host.open && !awaitingShow) {
+      let isOpen = open()
+      if (isOpen && !wasOpen && !host.open && !awaitingShow) {
         // The dialog's own mixins show it after this task: measure it once it shows, so its first
         // measurement isn't a resize that skips its slide.
         awaitingShow = true
@@ -1327,32 +1332,34 @@ const drawerGesture: MixinFactory<HTMLDialogElement, [options: GestureOptions]> 
         })
         return
       }
-      if (open && !wasOpen) {
+      if (isOpen && !wasOpen) {
         options.onOpen?.()
         directional = CSS.supports('touch-action', 'pan-down')
         measure()
         rest()
         updateTouchActions()
-      } else if (open) {
+      } else if (isOpen) {
         let before = activeOffset
         measure()
-        if (activeOffset !== before && !drag?.active) progress = restingProgress()
+        if (activeOffset !== before && !swipe) progress = restingProgress()
         paint()
       } else if (wasOpen) {
         // Escape or a close button in the middle of a drag: it slides closed from where it is.
-        endDrag()
+        endSwipe()
+        tracker?.cancel()
         restoreTouchActions()
+        drawer.resetSnapPoint(closing)
       }
-      wasOpen = open
-      options.drawer.report(host, open, open ? shownHeight() : 0)
+      wasOpen = isOpen
+      drawer.report(host, isOpen, isOpen ? shownHeight() : 0)
     }
 
     function onResize() {
-      if (!host || !options.open) return
+      if (!host || !open()) return
       let before = activeOffset
       measure()
-      let current = drag
-      if (current?.active) {
+      let current = swipe
+      if (current) {
         // Keeps the edge of the dragged drawer under the pointer, wherever its new size and offset put it.
         current.origin -= sign() * (before - activeOffset + size() - current.size)
         current.baseOffset = activeOffset
@@ -1382,32 +1389,19 @@ const drawerGesture: MixinFactory<HTMLDialogElement, [options: GestureOptions]> 
       let signal = controller.signal
       let view = host.ownerDocument.defaultView!
 
-      host.addEventListener('pointerdown', onPointerDown, { signal })
-      host.addEventListener('pointermove', onPointerMove, { signal })
-      host.addEventListener('pointerup', onPointerUp, { signal })
-      host.addEventListener('pointercancel', cancel, { signal })
-      host.addEventListener(
-        'lostpointercapture',
-        (event) => {
-          // A touched element loses its implicit capture when the drawer takes the pointer; that one bubbles here.
-          if (event.target === host) cancel(event)
-        },
-        { signal },
-      )
-      host.addEventListener('click', onClick, { capture: true, signal })
       host.addEventListener(
         'focusin',
-        (event) => {
-          if (options.open && event.target instanceof Element && event.target.closest('dialog') === host) {
-            reveal(event.target)
+        (focus) => {
+          if (open() && focus.target instanceof Element && focus.target.closest('dialog') === host) {
+            reveal(focus.target)
           }
         },
         { signal },
       )
       host.addEventListener(
         'scroll',
-        (event) => {
-          if (event.target instanceof HTMLElement && options.open) updateTouchAction(event.target)
+        (scroll) => {
+          if (scroll.target instanceof HTMLElement && open()) updateTouchAction(scroll.target)
         },
         { capture: true, passive: true, signal },
       )
@@ -1415,7 +1409,7 @@ const drawerGesture: MixinFactory<HTMLDialogElement, [options: GestureOptions]> 
       view.visualViewport?.addEventListener('resize', onResize, { signal })
 
       let resizes = new ResizeObserver(() => {
-        if (!host || !options.open || drag?.active) return
+        if (!host || !open() || swipe) return
         let before = { offset: activeOffset, height: measures.popupHeight }
         measure()
         if (before.offset !== activeOffset || before.height !== measures.popupHeight) {
@@ -1426,10 +1420,10 @@ const drawerGesture: MixinFactory<HTMLDialogElement, [options: GestureOptions]> 
       })
       resizes.observe(host)
       regions = new ResizeObserver((entries) => {
-        if (!options.open) return
+        if (!open()) return
         for (let { target } of entries) if (target instanceof HTMLElement) updateTouchAction(target)
       })
-      let mutations = new MutationObserver(() => options.open && queueTouchActions())
+      let mutations = new MutationObserver(() => open() && queueTouchActions())
       mutations.observe(host, { childList: true, subtree: true, characterData: true })
       signal.addEventListener('abort', () => {
         resizes.disconnect()
@@ -1442,38 +1436,64 @@ const drawerGesture: MixinFactory<HTMLDialogElement, [options: GestureOptions]> 
     })
 
     handle.addEventListener('remove', () => {
-      endDrag()
+      endSwipe()
       setNestedSwiping(false)
       controller?.abort()
       controller = null
       for (let id of frames) host?.ownerDocument.defaultView?.cancelAnimationFrame(id)
       frames.clear()
       restoreTouchActions()
-      options.drawer.report(null, false, 0)
+      unpaint()
+      drawer.report(null, false, 0)
       host = null
       wasOpen = false
     })
 
     return (nextOptions) => {
       options = nextOptions
+      drawer = insideDrawer(handle, 'drawer.content()')
+      state = getDialogState(handle, 'drawer.content()')
       if (host) handle.queueTask(sync)
-      return handle.element
+      let touch = (press: PointerEvent) => press.pointerType === 'touch'
+
+      return (
+        <handle.element
+          mix={[
+            drag({
+              threshold: (press) => (touch(press) ? TOUCH_SLOP : DRAG_SLOP),
+              canStart,
+              disabled: !state.open,
+              connect: (connected, signal) => {
+                tracker = connected
+                signal.addEventListener('abort', () => {
+                  if (tracker === connected) tracker = null
+                })
+              },
+            }),
+            on<HTMLElement, typeof dragStartType>(dragStartType, onStart),
+            on<HTMLElement, typeof dragMoveType>(dragMoveType, onMove),
+            on<HTMLElement, typeof dragEndType>(dragEndType, onEnd),
+            on<HTMLElement, typeof dragCancelType>(dragCancelType, onCancel),
+            onDialogChange((event) => {
+              if (event.target === event.currentTarget && !event.open) {
+                closing = { reason: event.reason, event: event.cause }
+              }
+            }),
+          ]}
+        />
+      )
     }
   },
   { ssr: false },
 )
 
-export interface DrawerContentProps extends Omit<Props<'dialog'>, 'open' | 'id'>, DialogSurfaceOptions {}
+/** The options of `drawer.content()`: its side and the focus options of `dialog.surface()`. */
+export interface DrawerContentOptions extends DialogSurfaceOptions {
+  /** The edge the drawer sits on, and that a swipe toward closes it (defaults to `bottom`). Physical, so `right` stays right in right-to-left text. */
+  side?: DrawerSide
+}
 
-/**
- * The drawer itself: a native <dialog> along the edge its root's
- * `swipeDirection` names, over a dimmed page, which follows the pointer. Its
- * children sit in a content column that scrolls when it is taller than the
- * drawer. Put DrawerHeader with DrawerTitle and DrawerDescription in it, so
- * the drawer has a name and a description. It focuses itself when it opens,
- * as Base UI's drawer does, so no virtual keyboard opens.
- */
-export function DrawerContent(handle: Handle<DrawerContentProps>) {
+const contentRole = createMixin<HTMLDialogElement, [options?: DrawerContentOptions]>((handle) => {
   let element: HTMLDialogElement | null = null
   // Where opening put focus: the drawer, with its autofocus, or its first
   // control in browsers that skip a dialog's own autofocus.
@@ -1485,94 +1505,121 @@ export function DrawerContent(handle: Handle<DrawerContentProps>) {
     return active && active !== focusAtOpen && element?.contains(active) ? null : element
   }
 
-  return () => {
-    let drawer = getDrawerContext(handle, 'DrawerContent')
-    let state = getDialogState(handle, 'DrawerContent')
-    let { initialFocus, finalFocus, mix, children, ...props } = handle.props
-    let { swipeDirection, snapPoints, snapPoint } = drawer
-    let snaps = (snapPoints?.length ?? 0) > 0
+  return (...args) => {
+    let [options, props] = optionsAndProps<DrawerContentOptions, (typeof args)[1]>(args)
+    let { side = 'bottom', initialFocus, finalFocus } = options
+    let drawer = insideDrawer(handle, 'drawer.content()')
+    drawer.placeSide(side)
+    let direction = directionOf[side]
+    let snaps = drawer.snapPoints.length > 0
 
     return (
-      <dialog.Portal>
-        <dialog
-          data-slot="drawer-popup"
-          data-swipe-direction={swipeDirection}
-          data-swipe-axis={axisOf(swipeDirection)}
-          data-snap-points={snaps ? '' : undefined}
-          data-expanded={snaps && Object.is(snapPoint, 1) ? '' : undefined}
-          data-nested-drawer-open={drawer.nestedOpen > 0 ? '' : undefined}
-          // The dialog's own autofocus makes showModal() focus it, and not its
-          // first control, also before any script runs, where browsers honor it.
-          autofocus={initialFocus === undefined ? true : undefined}
-          {...props}
-          mix={[
-            dialog.surface({ initialFocus: initialFocus ?? focusSelf, finalFocus }),
-            popupRules[swipeDirection],
-            ref((node: HTMLDialogElement) => (element = node)),
-            drawerGesture({
-              open: state.open,
-              drawer,
-              setOpen: state.setOpen,
-              // After the commit that shows the dialog, whichever of its mixins runs first.
-              onOpen: () => queueMicrotask(() => (focusAtOpen = element?.ownerDocument.activeElement ?? null)),
-            }),
-            dialogCallbacks(drawer.callbacks),
-            mix,
-          ]}
-        >
-          {drawer.showSwipeHandle ? <DrawerSwipeHandle /> : null}
-          <div data-slot="drawer-content" mix={contentRule}>
-            {children}
-          </div>
-        </dialog>
-      </dialog.Portal>
-    )
-  }
-}
-
-export interface DrawerSnapPointButtonProps extends Omit<Props<'button'>, 'type'> {
-  /** The snap point the button moves the drawer to. */
-  snapPoint: DrawerSnapPoint
-}
-
-/**
- * A native button that moves the drawer to a snap point, so the keyboard
- * reaches every height a drag does. It renders `aria-pressed` for the
- * active snap point. It stays disabled until the drawer runs in the browser,
- * and in a drawer without snap points. Unstyled; give it a look with
- * `button()`.
- */
-export function DrawerSnapPointButton(handle: Handle<DrawerSnapPointButtonProps>) {
-  let running = false
-  handle.queueTask(() => {
-    running = true
-    void handle.update()
-  })
-
-  return () => {
-    let drawer = getDrawerContext(handle, 'DrawerSnapPointButton')
-    let { snapPoint, disabled, mix, ...props } = handle.props
-    let usable = running && axisOf(drawer.swipeDirection) === 'y' && (drawer.snapPoints?.length ?? 0) > 0
-    let active = Object.is(drawer.snapPoint, snapPoint)
-
-    return (
-      <button
-        data-slot="drawer-snap-point-button"
-        aria-pressed={active ? 'true' : 'false'}
-        {...props}
-        type="button"
-        disabled={Boolean(disabled) || !usable}
+      <handle.element
+        data-side={side}
+        data-swipe-direction={direction}
+        data-swipe-axis={axisOf(direction)}
+        data-snap-points={snaps ? '' : undefined}
+        data-expanded={snaps && Object.is(drawer.snapPoint, 1) ? '' : undefined}
+        data-nested-drawer-open={drawer.nestedOpen > 0 ? '' : undefined}
+        // The dialog's own autofocus makes showModal() focus it, and not its
+        // first control, also before any script runs, where browsers honor it.
+        autofocus={props.autofocus ?? (initialFocus === undefined ? true : undefined)}
         mix={[
-          mix,
-          on('click', (event) => {
-            if (event.defaultPrevented) return
-            drawer.setSnapPoint(snapPoint, { reason: 'snap-point-press', event })
+          attrs({ 'data-slot': 'drawer-popup' }),
+          dialog.surface({ initialFocus: initialFocus ?? focusSelf, finalFocus }),
+          ref((node) => (element = node)),
+          gesture({
+            side,
+            // After the commit that shows the dialog, whichever of its mixins runs first.
+            onOpen: () => queueMicrotask(() => (focusAtOpen = element?.ownerDocument.activeElement ?? null)),
           }),
         ]}
       />
     )
   }
+})
+
+/**
+ * dialog.surface() with Drawer's look and gestures: your native `<dialog>`
+ * along the edge `side` names, over a dimmed page, which follows the
+ * pointer. Put drawer.handle() first in it, if you show one, then
+ * drawer.body() with everything else. It focuses itself when it opens, as
+ * Base UI's drawer does, so no virtual keyboard opens.
+ */
+function content(options?: DrawerContentOptions): MixInput<HTMLDialogElement> {
+  return [popupRules[directionOf[options?.side ?? 'bottom']], contentRole(options)]
 }
+
+const handleRole = createMixin<HTMLElement>((handle) => () => (
+  <handle.element aria-hidden="true" data-drawer-handle="" mix={attrs({ 'data-slot': 'drawer-swipe-handle' })} />
+))
+
+/**
+ * Makes your empty `<div>` the bar at the drawer's inner edge that shows it
+ * can be dragged, as the first child of drawer.content(). Mouse and pen drags
+ * start on it. It's decorative, hidden from assistive technology, as in
+ * shadcn: the close buttons, Escape and drawer.snapPoint() do what a drag does.
+ */
+function swipeHandle(): MixInput<HTMLElement> {
+  return [handleRule, handleRole()]
+}
+
+const bodyRole = createMixin<HTMLElement>((handle) => () => (
+  <handle.element data-drawer-body="" mix={attrs({ 'data-slot': 'drawer-content' })} />
+))
+
+/**
+ * Makes your `<div>` the drawer's content, Base UI's Drawer.Content: a
+ * column that scrolls when it's taller than the drawer, and keeps every part
+ * of it in view at a snap point. A mouse or pen selects its text instead of
+ * dragging the drawer; touch drags it from anywhere.
+ */
+function body(): MixInput<HTMLElement> {
+  return [bodyRule, bodyRole()]
+}
+
+export interface DrawerSnapPointOptions {
+  /** The snap point the button moves the drawer to, one of drawer.Context's `snapPoints`. */
+  value: DrawerSnapPoint
+}
+
+/**
+ * Makes your native button move the drawer to a snap point, so the keyboard
+ * reaches every height a drag does. It renders `aria-pressed` for the active
+ * snap point. It stays disabled until the drawer runs in the browser, and in
+ * a drawer without snap points or on a side. Give it a look with `button()`.
+ */
+const snapPoint = createMixin<HTMLButtonElement, [options: DrawerSnapPointOptions]>((handle) => {
+  let running = false
+  let start = () => {
+    if (running) return
+    running = true
+    void handle.update()
+  }
+  handle.addEventListener('insert', start)
+  handle.addEventListener('reclaimed', start)
+
+  return ({ value }, props) => {
+    let drawer = getDrawerState(handle, 'drawer.snapPoint()')
+    let usable = running && axisOf(directionOf[drawer.side]) === 'y' && drawer.snapPoints.length > 0
+    let active = Object.is(drawer.snapPoint, value)
+
+    return (
+      <handle.element
+        type="button"
+        aria-pressed={active ? 'true' : 'false'}
+        disabled={Boolean(props.disabled) || !usable}
+        mix={[
+          attrs({ 'data-slot': 'drawer-snap-point' }),
+          on('click', (event) => {
+            if (event.defaultPrevented) return
+            getDrawerState(handle, 'drawer.snapPoint()').setSnapPoint(value, { reason: 'snap-point-press', event })
+          }),
+        ]}
+      />
+    )
+  }
+})
 
 const headerRule = css({
   display: 'flex',
@@ -1581,19 +1628,18 @@ const headerRule = css({
   gap: space(0.5),
   padding: space(4),
   paddingBlockEnd: 0,
-  ':where([data-swipe-axis="y"] > [data-slot="drawer-content"]) > &': { textAlign: 'center' },
+  ':where([data-swipe-axis="y"] > [data-drawer-body], [data-swipe-axis="y"]) > &': { textAlign: 'center' },
   '@media (min-width: 48rem)': {
     gap: space(1.5),
-    ':where([data-swipe-axis="y"] > [data-slot="drawer-content"]) > &': { textAlign: 'start' },
+    ':where([data-swipe-axis="y"] > [data-drawer-body], [data-swipe-axis="y"]) > &': { textAlign: 'start' },
   },
 })
 
-/** Groups the title and description at the top of the drawer. Centered in a vertical drawer below 48rem. */
-export function DrawerHeader(handle: Handle<Props<'div'>>) {
-  return () => {
-    let { mix, ...props } = handle.props
-    return <div data-slot="drawer-header" {...props} mix={[headerRule, mix]} />
-  }
+const headerRole = slot('drawer-header')
+
+/** Groups the title and description at the top of the drawer. Centered in a drawer at the top or bottom below 48rem. */
+function header(): MixInput<HTMLElement> {
+  return [headerRule, headerRole()]
 }
 
 const footerRule = css({
@@ -1606,44 +1652,46 @@ const footerRule = css({
   paddingBlockStart: 0,
 })
 
+const footerRole = slot('drawer-footer')
+
 /** Holds the drawer's actions at the bottom of its content. */
-export function DrawerFooter(handle: Handle<Props<'div'>>) {
-  return () => {
-    let { mix, ...props } = handle.props
-    return <div data-slot="drawer-footer" {...props} mix={[footerRule, mix]} />
-  }
+function footer(): MixInput<HTMLElement> {
+  return [footerRule, footerRole()]
 }
 
+// It comes after dialog.title()'s rule, so it wins over that rule's color and line height.
 const titleRule = css({
-  margin: 0,
   color: 'var(--foreground)',
-  fontSize: 'var(--text-base)',
   lineHeight: 'var(--text-base--line-height)',
-  fontWeight: 500,
 })
 
-/** The drawer's name: an <h2> the drawer points to with aria-labelledby. */
-export function DrawerTitle(handle: Handle<Omit<Props<'h2'>, 'id'>>) {
-  return () => {
-    let { ids } = getDialogState(handle, 'DrawerTitle')
-    let { mix, ...props } = handle.props
-    return <h2 data-slot="drawer-title" {...props} id={ids.title} mix={[titleRule, mix]} />
-  }
+const titleSlot = slot('drawer-title')
+
+/** Makes your heading the drawer's name. */
+function title(): MixInput<HTMLElement> {
+  return [titleSlot(), dialog.title(), titleRule]
 }
 
-const descriptionRule = css({
-  margin: 0,
-  color: 'var(--muted-foreground)',
-  fontSize: 'var(--text-sm)',
-  lineHeight: 'var(--text-sm--line-height)',
-  textWrap: 'balance',
-})
+const descriptionRule = css({ textWrap: 'balance' })
 
-/** The drawer's description: a paragraph the drawer points to with aria-describedby. */
-export function DrawerDescription(handle: Handle<Omit<Props<'p'>, 'id'>>) {
-  return () => {
-    let { ids } = getDialogState(handle, 'DrawerDescription')
-    let { mix, ...props } = handle.props
-    return <p data-slot="drawer-description" {...props} id={ids.description} mix={[descriptionRule, mix]} />
-  }
+const descriptionSlot = slot('drawer-description')
+
+/** Makes your paragraph the drawer's description. */
+function description(): MixInput<HTMLElement> {
+  return [descriptionSlot(), dialog.description(), descriptionRule]
+}
+
+/** Drawer's Context and role mixins, on top of Dialog's. */
+export const drawer = {
+  Context: DrawerContext,
+  trigger,
+  close,
+  content,
+  handle: swipeHandle,
+  body,
+  snapPoint,
+  header,
+  footer,
+  title,
+  description,
 }

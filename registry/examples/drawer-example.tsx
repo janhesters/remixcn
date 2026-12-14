@@ -10,29 +10,19 @@ import { disabledState, invalidState, mergeStyles, transition } from '#remixcn/l
 import { watchMobile } from '#remixcn/lib/use-mobile.ts'
 import { badge } from '#remixcn/ui/badge.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import { dialog } from '#remixcn/ui/dialog.tsx'
+import { dialog, onDialogChange } from '#remixcn/ui/dialog.tsx'
 import type { DialogChangeReason } from '#remixcn/ui/dialog.tsx'
-import {
-  Drawer,
-  DrawerClose,
-  DrawerContent,
-  DrawerDescription,
-  DrawerFooter,
-  DrawerHeader,
-  DrawerSnapPointButton,
-  DrawerTitle,
-  DrawerTrigger,
-} from '#remixcn/ui/drawer.tsx'
-import type { DrawerSnapPoint, DrawerSnapPointChangeReason, DrawerSwipeDirection } from '#remixcn/ui/drawer.tsx'
+import { drawer, onDrawerSnapChange } from '#remixcn/ui/drawer.tsx'
+import type { DrawerSide, DrawerSnapChangeReason, DrawerSnapPoint } from '#remixcn/ui/drawer.tsx'
 import { field } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import { label } from '#remixcn/ui/label.tsx'
 import { radio, radioGroup } from '#remixcn/ui/radio-group.tsx'
 import { toast } from '#remixcn/ui/sonner.tsx'
 
-// Every example handles events, so each is a client entry: its drawer parts
-// run in the browser inside it. Before the browser runs them, triggers and
-// close buttons still open and close the native dialog in browsers with
+// Every example handles events, so each is a client entry: its drawer's
+// mixins run in the browser inside it. Before the browser runs them, triggers
+// and close buttons still open and close the native dialog in browsers with
 // invoker commands, and the drawer slides in without gestures.
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -107,16 +97,16 @@ const statusStyles = css({
   fontSize: 'var(--text-sm)',
   lineHeight: 'var(--text-sm--line-height)',
 })
-// Custom sizes: a shorter vertical drawer, and side drawers wider or narrower than 24rem.
-const customSizes: Record<DrawerSwipeDirection, ReturnType<typeof css>> = {
-  down: css({ height: '16rem' }),
-  up: css({ height: '50vh' }),
+// Custom sizes: a shorter drawer at the bottom, and side drawers wider or narrower than 24rem.
+const customSizes: Record<DrawerSide, ReturnType<typeof css>> = {
+  bottom: css({ height: '16rem' }),
+  top: css({ height: '50vh' }),
   left: css({ width: 'min(100%, 36rem)' }),
   right: css({ width: 'min(100%, 20rem)' }),
 }
 
-const directions: DrawerSwipeDirection[] = ['up', 'right', 'down', 'left']
-const directionNames: Record<DrawerSwipeDirection, string> = { up: 'Up', right: 'Right', down: 'Down', left: 'Left' }
+const sides: DrawerSide[] = ['top', 'right', 'bottom', 'left']
+const sideNames: Record<DrawerSide, string> = { top: 'Top', right: 'Right', bottom: 'Bottom', left: 'Left' }
 
 const notes = [
   'INV-0042 was sent on 31 October to billing@acme.example.',
@@ -180,112 +170,121 @@ export const DrawerDemo = clientEntry(import.meta.url, function DrawerDemo(handl
     let id = handle.id
 
     return (
-      <Drawer
-        open={open}
-        onOpenChange={(next) => {
-          open = next
-          void handle.update()
-        }}
-        showSwipeHandle={mobile}
-        swipeDirection={mobile ? 'down' : 'right'}
-      >
-        <DrawerTrigger mix={secondary}>Open Drawer</DrawerTrigger>
-        <DrawerContent>
-          <DrawerHeader>
-            <DrawerTitle>Pick a delivery time</DrawerTitle>
-            <DrawerDescription>We'll prepare your order as soon as possible.</DrawerDescription>
-          </DrawerHeader>
-          <div mix={choicesStyles}>
-            <div
-              role="radiogroup"
-              aria-label="Delivery time"
-              mix={[
-                radioGroup({ value: deliveryTime }),
-                choiceGroupStyles,
-                on('change', (event) => {
-                  let target = event.target as HTMLInputElement
-                  if (target.type !== 'radio') return
-                  deliveryTime = target.value
-                  void handle.update()
-                }),
-              ]}
-            >
-              {deliveryTimes.map((time) => (
-                <label key={time.value} for={`${id}-${time.value}`} mix={field.label()}>
-                  <div mix={field({ orientation: 'horizontal' })}>
-                    <div mix={field.content()}>
-                      <div id={`${id}-${time.value}-title`} mix={[field.title(), choiceTitleStyles]}>
-                        {time.label}
-                        {time.badge ? <span mix={badge({ variant: 'secondary' })}>{time.badge}</span> : null}
+      <drawer.Context open={open}>
+        <button mix={[secondary, drawer.trigger()]}>Open Drawer</button>
+        <dialog
+          mix={[
+            drawer.content({ side: mobile ? 'bottom' : 'right' }),
+            onDialogChange((event) => {
+              if (event.target !== event.currentTarget) return
+              open = event.open
+              void handle.update()
+            }),
+          ]}
+        >
+          {mobile ? <div mix={drawer.handle()} /> : null}
+          <div mix={drawer.body()}>
+            <div mix={drawer.header()}>
+              <h2 mix={drawer.title()}>Pick a delivery time</h2>
+              <p mix={drawer.description()}>We'll prepare your order as soon as possible.</p>
+            </div>
+            <div mix={choicesStyles}>
+              <div
+                role="radiogroup"
+                aria-label="Delivery time"
+                mix={[
+                  radioGroup({ value: deliveryTime }),
+                  choiceGroupStyles,
+                  on('change', (event) => {
+                    let target = event.target as HTMLInputElement
+                    if (target.type !== 'radio') return
+                    deliveryTime = target.value
+                    void handle.update()
+                  }),
+                ]}
+              >
+                {deliveryTimes.map((time) => (
+                  <label key={time.value} for={`${id}-${time.value}`} mix={field.label()}>
+                    <div mix={field({ orientation: 'horizontal' })}>
+                      <div mix={field.content()}>
+                        <div id={`${id}-${time.value}-title`} mix={[field.title(), choiceTitleStyles]}>
+                          {time.label}
+                          {time.badge ? <span mix={badge({ variant: 'secondary' })}>{time.badge}</span> : null}
+                        </div>
+                        <p id={`${id}-${time.value}-hint`} mix={field.description()}>
+                          {time.description}
+                        </p>
                       </div>
-                      <p id={`${id}-${time.value}-hint`} mix={field.description()}>
-                        {time.description}
-                      </p>
+                      <input
+                        type="radio"
+                        name="delivery-time"
+                        value={time.value}
+                        id={`${id}-${time.value}`}
+                        checked={time.value === deliveryTime}
+                        aria-labelledby={`${id}-${time.value}-title`}
+                        aria-describedby={`${id}-${time.value}-hint`}
+                        mix={radio()}
+                      />
                     </div>
-                    <input
-                      type="radio"
-                      name="delivery-time"
-                      value={time.value}
-                      id={`${id}-${time.value}`}
-                      checked={time.value === deliveryTime}
-                      aria-labelledby={`${id}-${time.value}-title`}
-                      aria-describedby={`${id}-${time.value}-hint`}
-                      mix={radio()}
-                    />
-                  </div>
-                </label>
-              ))}
+                  </label>
+                ))}
+              </div>
+            </div>
+            <div mix={drawer.footer()}>
+              <button mix={[button(), on('click', confirm)]}>Confirm Delivery Time</button>
+              <button mix={[outline, drawer.close()]}>Cancel</button>
             </div>
           </div>
-          <DrawerFooter>
-            <button mix={[button(), on('click', confirm)]}>Confirm Delivery Time</button>
-            <DrawerClose mix={outline}>Cancel</DrawerClose>
-          </DrawerFooter>
-        </DrawerContent>
-      </Drawer>
+        </dialog>
+      </drawer.Context>
     )
   }
 })
 
-/** A drawer on the left edge, which a swipe toward the left closes. swipeDirection picks the edge. */
+/** A drawer on the left edge, which a swipe toward the left closes. `side` picks the edge. */
 export const DrawerSides = clientEntry(import.meta.url, function DrawerSides() {
   return () => (
-    <Drawer swipeDirection="left">
-      <DrawerTrigger mix={secondary}>Open Left Drawer</DrawerTrigger>
-      <DrawerContent>
-        <DrawerHeader>
-          <DrawerTitle>Move Goal</DrawerTitle>
-          <DrawerDescription>Set your daily activity goal.</DrawerDescription>
-        </DrawerHeader>
-        <div mix={growStyles}>
-          <div mix={fillStyles} />
+    <drawer.Context>
+      <button mix={[secondary, drawer.trigger()]}>Open Left Drawer</button>
+      <dialog mix={drawer.content({ side: 'left' })}>
+        <div mix={drawer.body()}>
+          <div mix={drawer.header()}>
+            <h2 mix={drawer.title()}>Move Goal</h2>
+            <p mix={drawer.description()}>Set your daily activity goal.</p>
+          </div>
+          <div mix={growStyles}>
+            <div mix={fillStyles} />
+          </div>
+          <div mix={drawer.footer()}>
+            <button mix={[button(), drawer.close()]}>Close</button>
+          </div>
         </div>
-        <DrawerFooter>
-          <DrawerClose mix={button()}>Close</DrawerClose>
-        </DrawerFooter>
-      </DrawerContent>
-    </Drawer>
+      </dialog>
+    </drawer.Context>
   )
 })
 
 /** The swipe handle: the bar a mouse or a pen drags the drawer by. */
 export const DrawerWithSwipeHandle = clientEntry(import.meta.url, function DrawerWithSwipeHandle() {
   return () => (
-    <Drawer showSwipeHandle>
-      <DrawerTrigger mix={secondary}>Open Drawer</DrawerTrigger>
-      <DrawerContent>
-        <DrawerHeader>
-          <DrawerTitle>Drawer</DrawerTitle>
-          <DrawerDescription>Drawer with a swipe handle.</DrawerDescription>
-        </DrawerHeader>
-        <div mix={growStyles}>
-          <div mix={blockStyles} />
+    <drawer.Context>
+      <button mix={[secondary, drawer.trigger()]}>Open Drawer</button>
+      <dialog mix={drawer.content()}>
+        <div mix={drawer.handle()} />
+        <div mix={drawer.body()}>
+          <div mix={drawer.header()}>
+            <h2 mix={drawer.title()}>Drawer</h2>
+            <p mix={drawer.description()}>Drawer with a swipe handle.</p>
+          </div>
+          <div mix={growStyles}>
+            <div mix={blockStyles} />
+          </div>
+          <div mix={drawer.footer()}>
+            <button mix={[button(), drawer.close()]}>Close</button>
+          </div>
         </div>
-        <DrawerFooter>
-          <DrawerClose mix={button()}>Close</DrawerClose>
-        </DrawerFooter>
-      </DrawerContent>
-    </Drawer>
+      </dialog>
+    </drawer.Context>
   )
 })
 
@@ -305,24 +304,27 @@ function NestedLevel(handle: Handle<{ mobile: boolean; depth: number }>) {
     let { mobile, depth } = handle.props
     let level = nestedLevels[depth]!
     return (
-      <DrawerContent>
-        <DrawerHeader>
-          <DrawerTitle>{level.title}</DrawerTitle>
-          <DrawerDescription>{level.description}</DrawerDescription>
-        </DrawerHeader>
-        <div mix={growStyles}>
-          <div mix={nestedBlockStyles} />
+      <dialog mix={drawer.content({ side: mobile ? 'bottom' : 'right' })}>
+        {mobile ? <div mix={drawer.handle()} /> : null}
+        <div mix={drawer.body()}>
+          <div mix={drawer.header()}>
+            <h2 mix={drawer.title()}>{level.title}</h2>
+            <p mix={drawer.description()}>{level.description}</p>
+          </div>
+          <div mix={growStyles}>
+            <div mix={nestedBlockStyles} />
+          </div>
+          <div mix={drawer.footer()}>
+            {level.next ? (
+              <drawer.Context>
+                <button mix={[outline, drawer.trigger()]}>{level.next}</button>
+                <NestedLevel mobile={mobile} depth={depth + 1} />
+              </drawer.Context>
+            ) : null}
+            <button mix={[outline, drawer.close()]}>Close</button>
+          </div>
         </div>
-        <DrawerFooter>
-          {level.next ? (
-            <Drawer showSwipeHandle={mobile} swipeDirection={mobile ? 'down' : 'right'}>
-              <DrawerTrigger mix={outline}>{level.next}</DrawerTrigger>
-              <NestedLevel mobile={mobile} depth={depth + 1} />
-            </Drawer>
-          ) : null}
-          <DrawerClose mix={outline}>Close</DrawerClose>
-        </DrawerFooter>
-      </DrawerContent>
+      </dialog>
     )
   }
 }
@@ -340,34 +342,43 @@ export const DrawerNested = clientEntry(import.meta.url, function DrawerNested(h
   })
 
   return () => (
-    <Drawer showSwipeHandle={mobile} swipeDirection={mobile ? 'down' : 'right'}>
-      <DrawerTrigger mix={secondary}>Open Drawer</DrawerTrigger>
+    <drawer.Context>
+      <button mix={[secondary, drawer.trigger()]}>Open Drawer</button>
       <NestedLevel mobile={mobile} depth={0} />
-    </Drawer>
+    </drawer.Context>
   )
 })
 
-/** A drawer beside the page: the page stays usable, and a press outside doesn't close it. */
+/**
+ * A drawer beside the page: the page stays usable, and a press outside
+ * doesn't close it. dialog.Portal renders it at the end of the page, so no box
+ * around it clips it.
+ */
 export const DrawerNonModal = clientEntry(import.meta.url, function DrawerNonModal() {
   return () => (
-    <Drawer modal={false} disablePointerDismissal swipeDirection="right">
-      <DrawerTrigger mix={outline}>Non Modal</DrawerTrigger>
-      <DrawerContent>
-        <DrawerHeader>
-          <DrawerTitle>Non Modal Drawer</DrawerTitle>
-        </DrawerHeader>
-        <div mix={growStyles}>
-          <div mix={blockStyles} />
-        </div>
-        <DrawerFooter>
-          <DrawerClose mix={button()}>Close</DrawerClose>
-        </DrawerFooter>
-      </DrawerContent>
-    </Drawer>
+    <drawer.Context modal={false} disablePointerDismissal>
+      <button mix={[outline, drawer.trigger()]}>Non Modal</button>
+      <dialog.Portal>
+        <dialog mix={drawer.content({ side: 'right' })}>
+          <div mix={drawer.body()}>
+            <div mix={drawer.header()}>
+              <h2 mix={drawer.title()}>Non Modal Drawer</h2>
+            </div>
+            <div mix={growStyles}>
+              <div mix={blockStyles} />
+            </div>
+            <div mix={drawer.footer()}>
+              <button mix={[button(), drawer.close()]}>Close</button>
+            </div>
+          </div>
+        </dialog>
+      </dialog.Portal>
+    </drawer.Context>
   )
 })
 
 const snapPoints: DrawerSnapPoint[] = ['31rem', 1]
+const small = button({ variant: 'outline', size: 'sm' })
 
 /**
  * Snap points: the drawer opens at a 31rem peek and drags up to its full
@@ -376,31 +387,30 @@ const snapPoints: DrawerSnapPoint[] = ['31rem', 1]
  */
 export const DrawerSnapPoints = clientEntry(import.meta.url, function DrawerSnapPoints() {
   return () => (
-    <Drawer snapPoints={snapPoints} showSwipeHandle>
-      <DrawerTrigger mix={outline}>Open Snap Drawer</DrawerTrigger>
-      <DrawerContent>
-        <DrawerHeader>
-          <DrawerTitle>Snap points</DrawerTitle>
-          <DrawerDescription>
-            Drag the drawer to snap between a compact peek and a near full-height view.
-          </DrawerDescription>
-          <div mix={snapButtonsStyles}>
-            <DrawerSnapPointButton snapPoint="31rem" mix={button({ variant: 'outline', size: 'sm' })}>
-              Peek
-            </DrawerSnapPointButton>
-            <DrawerSnapPointButton snapPoint={1} mix={button({ variant: 'outline', size: 'sm' })}>
-              Full height
-            </DrawerSnapPointButton>
+    <drawer.Context snapPoints={snapPoints}>
+      <button mix={[outline, drawer.trigger()]}>Open Snap Drawer</button>
+      <dialog mix={drawer.content()}>
+        <div mix={drawer.handle()} />
+        <div mix={drawer.body()}>
+          <div mix={drawer.header()}>
+            <h2 mix={drawer.title()}>Snap points</h2>
+            <p mix={drawer.description()}>
+              Drag the drawer to snap between a compact peek and a near full-height view.
+            </p>
+            <div mix={snapButtonsStyles}>
+              <button mix={[small, drawer.snapPoint({ value: '31rem' })]}>Peek</button>
+              <button mix={[small, drawer.snapPoint({ value: 1 })]}>Full height</button>
+            </div>
           </div>
-        </DrawerHeader>
-        <div mix={growStyles}>
-          <div mix={blockStyles} />
+          <div mix={growStyles}>
+            <div mix={blockStyles} />
+          </div>
+          <div mix={drawer.footer()}>
+            <button mix={[button(), drawer.close()]}>Close</button>
+          </div>
         </div>
-        <DrawerFooter>
-          <DrawerClose mix={button()}>Close</DrawerClose>
-        </DrawerFooter>
-      </DrawerContent>
-    </Drawer>
+      </dialog>
+    </drawer.Context>
   )
 })
 
@@ -473,27 +483,29 @@ export const DrawerResponsive = clientEntry(import.meta.url, function DrawerResp
         </dialog>
       </dialog.Context>
     ) : (
-      <Drawer>
-        <DrawerTrigger mix={outline}>Edit Profile</DrawerTrigger>
-        <DrawerContent>
-          <DrawerHeader mix={startHeader}>
-            <DrawerTitle>Edit profile</DrawerTitle>
-            <DrawerDescription>Make changes to your profile here. Click save when you're done.</DrawerDescription>
-          </DrawerHeader>
-          <ProfileForm padded />
-        </DrawerContent>
-      </Drawer>
+      <drawer.Context>
+        <button mix={[outline, drawer.trigger()]}>Edit Profile</button>
+        <dialog mix={drawer.content()}>
+          <div mix={drawer.body()}>
+            <div mix={[drawer.header(), startHeader]}>
+              <h2 mix={drawer.title()}>Edit profile</h2>
+              <p mix={drawer.description()}>Make changes to your profile here. Click save when you're done.</p>
+            </div>
+            <ProfileForm padded />
+          </div>
+        </dialog>
+      </drawer.Context>
     )
 })
 
-function SideDrawer(handle: Handle<{ direction: DrawerSwipeDirection; children?: RemixNode }>) {
+function SideDrawer(handle: Handle<{ side: DrawerSide; children?: RemixNode }>) {
   return () => {
-    let { direction, children } = handle.props
+    let { side, children } = handle.props
     return (
-      <Drawer swipeDirection={direction}>
-        <DrawerTrigger mix={outline}>{directionNames[direction]}</DrawerTrigger>
+      <drawer.Context>
+        <button mix={[outline, drawer.trigger()]}>{sideNames[side]}</button>
         {children}
-      </Drawer>
+      </drawer.Context>
     )
   }
 }
@@ -502,22 +514,24 @@ function SideDrawer(handle: Handle<{ direction: DrawerSwipeDirection; children?:
 export const DrawerScrollableContent = clientEntry(import.meta.url, function DrawerScrollableContent() {
   return () => (
     <div mix={rowStyles}>
-      {directions.map((direction) => (
-        <SideDrawer key={direction} direction={direction}>
-          <DrawerContent>
-            <DrawerHeader>
-              <DrawerTitle>Invoice history</DrawerTitle>
-              <DrawerDescription>Everything that happened to INV-0042.</DrawerDescription>
-            </DrawerHeader>
-            <div mix={scrollStyles} tabIndex={0} role="region" aria-label="History">
-              {[...notes, ...notes].map((note, index) => (
-                <p key={index}>{note}</p>
-              ))}
+      {sides.map((side) => (
+        <SideDrawer key={side} side={side}>
+          <dialog mix={drawer.content({ side })}>
+            <div mix={drawer.body()}>
+              <div mix={drawer.header()}>
+                <h2 mix={drawer.title()}>Invoice history</h2>
+                <p mix={drawer.description()}>Everything that happened to INV-0042.</p>
+              </div>
+              <div mix={scrollStyles} tabIndex={0} role="region" aria-label="History">
+                {[...notes, ...notes].map((note, index) => (
+                  <p key={index}>{note}</p>
+                ))}
+              </div>
+              <div mix={drawer.footer()}>
+                <button mix={[outline, drawer.close()]}>Close</button>
+              </div>
             </div>
-            <DrawerFooter>
-              <DrawerClose mix={outline}>Close</DrawerClose>
-            </DrawerFooter>
-          </DrawerContent>
+          </dialog>
         </SideDrawer>
       ))}
     </div>
@@ -528,24 +542,26 @@ export const DrawerScrollableContent = clientEntry(import.meta.url, function Dra
 export const DrawerCustomSize = clientEntry(import.meta.url, function DrawerCustomSize() {
   return () => (
     <div mix={rowStyles}>
-      {(['down', 'up', 'left', 'right'] as const).map((direction) => (
-        <SideDrawer key={direction} direction={direction}>
-          <DrawerContent mix={customSizes[direction]}>
-            <DrawerHeader>
-              <DrawerTitle>{directionNames[direction]} drawer</DrawerTitle>
-              <DrawerDescription>
-                A drawer with a custom {direction === 'up' || direction === 'down' ? 'height' : 'width'}.
-              </DrawerDescription>
-            </DrawerHeader>
-            <div mix={scrollStyles} tabIndex={0} role="region" aria-label="Notes">
-              {notes.map((note) => (
-                <p key={note}>{note}</p>
-              ))}
+      {(['bottom', 'top', 'left', 'right'] as const).map((side) => (
+        <SideDrawer key={side} side={side}>
+          <dialog mix={[drawer.content({ side }), customSizes[side]]}>
+            <div mix={drawer.body()}>
+              <div mix={drawer.header()}>
+                <h2 mix={drawer.title()}>{sideNames[side]} drawer</h2>
+                <p mix={drawer.description()}>
+                  A drawer with a custom {side === 'top' || side === 'bottom' ? 'height' : 'width'}.
+                </p>
+              </div>
+              <div mix={scrollStyles} tabIndex={0} role="region" aria-label="Notes">
+                {notes.map((note) => (
+                  <p key={note}>{note}</p>
+                ))}
+              </div>
+              <div mix={drawer.footer()}>
+                <button mix={[outline, drawer.close()]}>Close</button>
+              </div>
             </div>
-            <DrawerFooter>
-              <DrawerClose mix={outline}>Close</DrawerClose>
-            </DrawerFooter>
-          </DrawerContent>
+          </dialog>
         </SideDrawer>
       ))}
     </div>
@@ -561,37 +577,39 @@ export const DrawerWithForm = clientEntry(import.meta.url, function DrawerWithFo
 
     return (
       <form action={handle.props.action} method="post">
-        <Drawer>
-          <DrawerTrigger mix={outline}>Edit customer</DrawerTrigger>
-          <DrawerContent>
-            <DrawerHeader>
-              <DrawerTitle>Edit customer</DrawerTitle>
-              <DrawerDescription>Change the billing contact of Acme Labs. Save when you're done.</DrawerDescription>
-            </DrawerHeader>
-            <div mix={fieldsStyles}>
-              <label for={`${id}-name`} mix={fieldStyles}>
-                Name
-                <input id={`${id}-name`} name="name" defaultValue="Acme Labs" mix={inputStyles} />
-              </label>
-              <label for={`${id}-email`} mix={fieldStyles}>
-                Billing email
-                <input
-                  id={`${id}-email`}
-                  name="email"
-                  type="email"
-                  defaultValue="billing@acme.example"
-                  mix={inputStyles}
-                />
-              </label>
+        <drawer.Context>
+          <button mix={[outline, drawer.trigger()]}>Edit customer</button>
+          <dialog mix={drawer.content()}>
+            <div mix={drawer.body()}>
+              <div mix={drawer.header()}>
+                <h2 mix={drawer.title()}>Edit customer</h2>
+                <p mix={drawer.description()}>Change the billing contact of Acme Labs. Save when you're done.</p>
+              </div>
+              <div mix={fieldsStyles}>
+                <label for={`${id}-name`} mix={fieldStyles}>
+                  Name
+                  <input id={`${id}-name`} name="name" defaultValue="Acme Labs" mix={inputStyles} />
+                </label>
+                <label for={`${id}-email`} mix={fieldStyles}>
+                  Billing email
+                  <input
+                    id={`${id}-email`}
+                    name="email"
+                    type="email"
+                    defaultValue="billing@acme.example"
+                    mix={inputStyles}
+                  />
+                </label>
+              </div>
+              <div mix={drawer.footer()}>
+                <button type="submit" mix={button()}>
+                  Save changes
+                </button>
+                <button mix={[outline, drawer.close()]}>Cancel</button>
+              </div>
             </div>
-            <DrawerFooter>
-              <button type="submit" mix={button()}>
-                Save changes
-              </button>
-              <DrawerClose mix={outline}>Cancel</DrawerClose>
-            </DrawerFooter>
-          </DrawerContent>
-        </Drawer>
+          </dialog>
+        </drawer.Context>
       </form>
     )
   }
@@ -599,57 +617,58 @@ export const DrawerWithForm = clientEntry(import.meta.url, function DrawerWithFo
 
 /**
  * A drawer whose owner keeps its open state and snap point, renders the new
- * values from onOpenChange and onSnapPointChange, and shows why they changed.
+ * values from each DialogChangeEvent and DrawerSnapChangeEvent, and shows why
+ * they changed.
  */
 export const DrawerControlled = clientEntry(import.meta.url, function DrawerControlled(handle: Handle) {
   let open = false
   let snapPoint: DrawerSnapPoint | null = '20rem'
-  let reason: DialogChangeReason | DrawerSnapPointChangeReason | 'none yet' = 'none yet'
+  let reason: DialogChangeReason | DrawerSnapChangeReason | 'none yet' = 'none yet'
 
   return () => (
     <div mix={fieldsStyles}>
-      <Drawer
-        open={open}
-        onOpenChange={(next, details) => {
-          open = next
-          reason = details.reason
-          void handle.update()
-        }}
-        snapPoints={controlledSnapPoints}
-        snapPoint={snapPoint}
-        onSnapPointChange={(next, details) => {
-          snapPoint = next
-          reason = details.reason
-          void handle.update()
-        }}
-        showSwipeHandle
-      >
+      <drawer.Context open={open} snapPoints={controlledSnapPoints} snapPoint={snapPoint}>
         <div mix={rowStyles}>
-          <DrawerTrigger mix={outline}>Open controlled drawer</DrawerTrigger>
+          <button mix={[outline, drawer.trigger()]}>Open controlled drawer</button>
         </div>
-        <DrawerContent>
-          <DrawerHeader>
-            <DrawerTitle>Invoice INV-0042</DrawerTitle>
-            <DrawerDescription>CHF 1,250.00, due on 30 November.</DrawerDescription>
-            <div mix={snapButtonsStyles}>
-              <DrawerSnapPointButton snapPoint="20rem" mix={button({ variant: 'outline', size: 'sm' })}>
-                Peek
-              </DrawerSnapPointButton>
-              <DrawerSnapPointButton snapPoint={1} mix={button({ variant: 'outline', size: 'sm' })}>
-                Full height
-              </DrawerSnapPointButton>
+        <dialog
+          mix={[
+            drawer.content(),
+            onDialogChange((event) => {
+              if (event.target !== event.currentTarget) return
+              open = event.open
+              reason = event.reason
+              void handle.update()
+            }),
+            onDrawerSnapChange((event) => {
+              if (event.target !== event.currentTarget) return
+              snapPoint = event.snapPoint
+              reason = event.reason
+              void handle.update()
+            }),
+          ]}
+        >
+          <div mix={drawer.handle()} />
+          <div mix={drawer.body()}>
+            <div mix={drawer.header()}>
+              <h2 mix={drawer.title()}>Invoice INV-0042</h2>
+              <p mix={drawer.description()}>CHF 1,250.00, due on 30 November.</p>
+              <div mix={snapButtonsStyles}>
+                <button mix={[small, drawer.snapPoint({ value: '20rem' })]}>Peek</button>
+                <button mix={[small, drawer.snapPoint({ value: 1 })]}>Full height</button>
+              </div>
             </div>
-          </DrawerHeader>
-          <div mix={scrollStyles} tabIndex={0} role="region" aria-label="History">
-            {notes.map((note) => (
-              <p key={note}>{note}</p>
-            ))}
+            <div mix={scrollStyles} tabIndex={0} role="region" aria-label="History">
+              {notes.map((note) => (
+                <p key={note}>{note}</p>
+              ))}
+            </div>
+            <div mix={drawer.footer()}>
+              <button mix={[outline, drawer.close()]}>Close</button>
+            </div>
           </div>
-          <DrawerFooter>
-            <DrawerClose mix={outline}>Close</DrawerClose>
-          </DrawerFooter>
-        </DrawerContent>
-      </Drawer>
+        </dialog>
+      </drawer.Context>
       <p mix={statusStyles} data-reason={reason} data-snap-point={String(snapPoint)}>
         Last change: {reason}. Snap point: {String(snapPoint)}.
       </p>
@@ -660,17 +679,20 @@ export const DrawerControlled = clientEntry(import.meta.url, function DrawerCont
 /** A drawer that starts open. The server renders it open, so it reads before any script runs. */
 export const DrawerStartsOpen = clientEntry(import.meta.url, function DrawerStartsOpen() {
   return () => (
-    <Drawer defaultOpen showSwipeHandle>
-      <DrawerTrigger mix={outline}>Show notice</DrawerTrigger>
-      <DrawerContent>
-        <DrawerHeader>
-          <DrawerTitle>New payment terms</DrawerTitle>
-          <DrawerDescription>From 1 January, invoices are due 30 days after they are sent.</DrawerDescription>
-        </DrawerHeader>
-        <DrawerFooter>
-          <DrawerClose mix={outline}>Got it</DrawerClose>
-        </DrawerFooter>
-      </DrawerContent>
-    </Drawer>
+    <drawer.Context defaultOpen>
+      <button mix={[outline, drawer.trigger()]}>Show notice</button>
+      <dialog mix={drawer.content()}>
+        <div mix={drawer.handle()} />
+        <div mix={drawer.body()}>
+          <div mix={drawer.header()}>
+            <h2 mix={drawer.title()}>New payment terms</h2>
+            <p mix={drawer.description()}>From 1 January, invoices are due 30 days after they are sent.</p>
+          </div>
+          <div mix={drawer.footer()}>
+            <button mix={[outline, drawer.close()]}>Got it</button>
+          </div>
+        </div>
+      </dialog>
+    </drawer.Context>
   )
 })
