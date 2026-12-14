@@ -19,7 +19,7 @@ bun run preview:site
 
 `bun run preview:site` serves `dist/site` at http://localhost:4441/ as GitHub Pages would.
 
-`bun run release` (`scripts/release.ts`) still builds and checks a whole release folder in `dist/release/`, with the conformance gate, the site and its checksums, and the unpublished package's tarball. The deploy steps below don't need it.
+`bun run release` (`scripts/release.ts`) still builds and checks a whole release folder in `dist/release/`, with the conformance gate and its generated report, `conformance.md`, the site and its checksums, and the unpublished package's tarball. The deploy steps below don't need it.
 
 ## 2. The domain, DNS, GitHub Pages and HTTPS
 
