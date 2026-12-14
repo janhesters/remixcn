@@ -2,14 +2,15 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from Base UI (MIT, Copyright (c) 2019 Material-UI SAS) and Remix (MIT, Copyright (c) 2025 Shopify Inc.).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { attrs, createMixin, on, ref } from 'remix/component'
-import type { Handle, MixinDescriptor } from 'remix/component'
+import { attrs, createMixin, Fragment, on, ref } from 'remix/component'
+import type { Handle, MixinDescriptor, RemixElement } from 'remix/component'
 
 import { anchorPosition } from '#remixcn/lib/anchor-position.ts'
 import type { AnchorTarget, FloatingOptions } from '#remixcn/lib/anchor-position.ts'
 import { focusScope } from '#remixcn/lib/focus-scope.ts'
 import type { FocusScopeOptions } from '#remixcn/lib/focus-scope.ts'
 import { hoverIntent } from '#remixcn/lib/hover-intent.ts'
+import type { HoverIntent } from '#remixcn/lib/hover-intent.ts'
 import { dismissableLayer } from '#remixcn/lib/layer.ts'
 import { modal as modalMixin } from '#remixcn/lib/modal.ts'
 import { isUntouched, portalTarget } from '#remixcn/lib/portal.tsx'
@@ -17,6 +18,7 @@ import type { PortalTarget } from '#remixcn/lib/portal.tsx'
 import { controllable, createRegistry, defineChangeEvent, registerPart } from '#remixcn/lib/state.ts'
 import type { ChangeEventClass, Registry } from '#remixcn/lib/state.ts'
 import { topLayer } from '#remixcn/lib/top-layer.ts'
+import type { PopupExitDecision } from '#remixcn/lib/top-layer.ts'
 
 // The shared state and parts of a popup that shows as a native popover next
 // to its trigger, such as a popover, a hover card, a tooltip or a menu. A
@@ -49,11 +51,15 @@ export type PopupOpenChangeReason =
   | 'focus-out'
   | 'parent-dismissed'
   | 'trigger-removed'
+  | 'none'
 
 /** What a popup's open-change event carries: the next state, what asked for it, and the event that did, if any. */
 export interface PopupOpenChange {
+  /** The state it asks for: `true` to open, `false` to close. */
   open: boolean
+  /** What asked for it, such as `'trigger-hover'` or `'escape-key'`. */
   reason: PopupOpenChangeReason
+  /** The event that asked for it, such as the pointer or key event, if any. */
   cause: Event | undefined
 }
 
@@ -87,8 +93,15 @@ export interface PopupOptions {
   defaultOpen?: boolean
   /** The family's open-change event. */
   event: PopupOpenChangeEventClass
-  /** The surface's id, which the trigger names on the server too. Defaults to one the Context's id makes. */
+  /**
+   * The surface's id, which the trigger names on the server too. Defaults to
+   * the id the caller gives the surface's host, then to one the Context's id makes.
+   */
   id?: () => string | undefined
+  /** The family's components between the Context and the surface, such as its Portal, that the server looks through for the surface's own id. */
+  through?: unknown[]
+  /** The family's own mixins that make their host the surface, such as a content mixin that mixes in popupSurface(), so the server finds the surface's id. */
+  surfaces?: Array<(...args: never[]) => { type: unknown }>
 }
 
 export interface Popup {
@@ -98,6 +111,8 @@ export interface Popup {
   readonly running: boolean
   /** Whether hover or keyboard focus opened it and no press since: it leaves focus where it is and isn't modal. */
   readonly hovered: boolean
+  /** What opened it, while it's open, or `null` when the caller's open state or `defaultOpen` did. */
+  readonly openedBy: PopupOpenChangeReason | null
   /** Whether it's open, or its surface still plays its exit. */
   readonly present: boolean
   /** The surface's id. */
@@ -122,16 +137,30 @@ interface SurfaceSettings {
   closeOnFocusOut: boolean
 }
 
+interface HoverRules {
+  /** Whether it opens from a trigger that is disabled but still focusable. */
+  whenDisabled?: boolean
+  /** Whether hover closes it however it opened, as a trigger that only hovers does. */
+  closesAny?: boolean
+}
+
 interface PopupInternals extends Popup {
   /** The element in the surface that had focus before the script ran, which gets it back. */
   readonly keptFocus: (() => HTMLElement | null) | null
   start(): void
   press(trigger: HTMLElement, cause: Event): void
-  hover(trigger: HTMLElement, open: boolean, reason: PopupOpenChangeReason, cause?: Event): void
+  hover(trigger: HTMLElement, open: boolean, reason: PopupOpenChangeReason, cause?: Event, rules?: HoverRules): void
   focusOut(event: FocusEvent): void
+  /** Closes it on Escape or a press elsewhere, and once it closed, keeps the hover and focus on its triggers from opening it again. */
+  dismiss(reason: PopupOpenChangeReason, cause?: Event, closed?: () => void): void
+  connectIntent(intent: HoverIntent, signal: AbortSignal): void
   attachTrigger(element: HTMLElement, signal: AbortSignal): void
   attachSurface(element: HTMLElement, signal: AbortSignal): void
   configure(settings: SurfaceSettings): void
+  /** The id the family's `id` option gives, which wins over the host's own. */
+  readonly givenId: string | undefined
+  /** Takes the id the surface's host renders with, for a host the Context can't see among its children. */
+  adoptSurfaceId(id: string | undefined): void
   exited(): void
 }
 
@@ -159,6 +188,40 @@ function keepFocus(surface: HTMLElement | null): (() => HTMLElement | null) | nu
   }
 }
 
+function isElement(node: unknown): node is RemixElement {
+  return typeof node === 'object' && node !== null && '$rmx' in node
+}
+
+interface SurfaceSearch {
+  through: unknown[]
+  types: unknown[]
+}
+
+function hasSurface(mix: unknown, types: unknown[]): boolean {
+  if (Array.isArray(mix)) return mix.some((entry) => hasSurface(entry, types))
+  return typeof mix === 'object' && mix !== null && types.includes((mix as { type?: unknown }).type)
+}
+
+/** The id of the first surface host among `node`, through host elements, fragments and the `through` components. */
+function findSurfaceId(node: unknown, search: SurfaceSearch): string | undefined {
+  if (Array.isArray(node)) {
+    for (let child of node) {
+      let found = findSurfaceId(child, search)
+      if (found) return found
+    }
+    return undefined
+  }
+  if (!isElement(node)) return undefined
+  let props = node.props as { id?: unknown; mix?: unknown; children?: unknown }
+  if (typeof node.type === 'string' && hasSurface(props.mix, search.types)) {
+    return typeof props.id === 'string' && props.id !== '' ? props.id : undefined
+  }
+  if (typeof node.type === 'string' || node.type === Fragment || search.through.includes(node.type)) {
+    return findSurfaceId(props.children, search)
+  }
+  return undefined
+}
+
 function isDisabled(element: Element | null) {
   return element?.matches(':disabled, [aria-disabled="true"]') ?? false
 }
@@ -169,7 +232,10 @@ function isDisabled(element: Element | null) {
  * popup through the Context.
  */
 export function createPopup(handle: Handle<any, any>, options: PopupOptions): Popup {
-  let { open: read, defaultOpen = false, event, id } = options
+  let { open: read, defaultOpen = false, event, id, through = [], surfaces = [] } = options
+  // A factory only pairs its arguments with its setup, so calling it without any runs nothing.
+  let search: SurfaceSearch = { through, types: [surfaceType, ...surfaces.map((factory) => factory().type)] }
+  let adoptedId: string | undefined
   let running = false
   let portaled = false
   let exiting = false
@@ -184,6 +250,7 @@ export function createPopup(handle: Handle<any, any>, options: PopupOptions): Po
     cause: undefined,
   }
   let triggers = createRegistry<true>({ signal: handle.signal })
+  let intents = new Set<HoverIntent>()
 
   let update = () => {
     if (!handle.signal.aborted) void handle.update()
@@ -226,11 +293,17 @@ export function createPopup(handle: Handle<any, any>, options: PopupOptions): Po
     get hovered() {
       return isOpen() && (openedBy === 'trigger-hover' || openedBy === 'trigger-focus')
     },
+    get openedBy() {
+      return isOpen() ? openedBy : null
+    },
     get present() {
       return isOpen() || exiting
     },
+    get givenId() {
+      return id?.()
+    },
     get surfaceId() {
-      return id?.() ?? `${handle.id}-popup`
+      return id?.() ?? findSurfaceId(handle.props.children, search) ?? adoptedId ?? `${handle.id}-popup`
     },
     get trigger() {
       return trigger()
@@ -281,8 +354,8 @@ export function createPopup(handle: Handle<any, any>, options: PopupOptions): Po
       openedBy = 'trigger-press'
       update()
     },
-    hover(element, open, reason, cause) {
-      let applies = open ? !isOpen() && !isDisabled(element) : popup.hovered
+    hover(element, open, reason, cause, { whenDisabled = false, closesAny = false } = {}) {
+      let applies = open ? !isOpen() && (whenDisabled || !isDisabled(element)) : closesAny ? isOpen() : popup.hovered
       if (open && applies) active = element
       // A request it turns down renders again, so hover intent learns the state it kept.
       if (!applies || !popup.setOpen(open, reason, cause)) update()
@@ -299,6 +372,16 @@ export function createPopup(handle: Handle<any, any>, options: PopupOptions): Po
       document.defaultView?.setTimeout(() => {
         if (!within(document.activeElement)) popup.setOpen(false, 'focus-out', focusEvent)
       })
+    },
+    dismiss(reason, cause, closed) {
+      // An owner that declines keeps it open, and the hover and focus on it still count.
+      if (!popup.setOpen(false, reason, cause)) return
+      closed?.()
+      for (let intent of intents) intent.dismiss()
+    },
+    connectIntent(intent, signal) {
+      intents.add(intent)
+      signal.addEventListener('abort', () => intents.delete(intent))
     },
     attachTrigger(element, signal) {
       signal.addEventListener('abort', () => {
@@ -318,6 +401,12 @@ export function createPopup(handle: Handle<any, any>, options: PopupOptions): Po
     configure(next) {
       settings = next
     },
+    adoptSurfaceId(next) {
+      if (next === adoptedId || handle.signal.aborted) return
+      adoptedId = next
+      // The triggers rendered with the id before it, so they name this one.
+      update()
+    },
     exited() {
       if (!exiting) return
       exiting = false
@@ -330,12 +419,18 @@ export function createPopup(handle: Handle<any, any>, options: PopupOptions): Po
 }
 
 export interface PopupHoverOptions {
-  /** Milliseconds the pointer rests on the trigger before it opens (defaults to `0`). */
-  delay?: number
+  /** Milliseconds the pointer rests on the trigger before it opens, or a function read as the pointer arrives (defaults to `0`). */
+  delay?: number | (() => number)
   /** Milliseconds before a popup hover opened closes once the pointer has left it and the trigger (defaults to `0`). */
   closeDelay?: number
   /** Whether keyboard focus on the trigger opens it too, and leaving closes it (defaults to `false`). */
   openOnFocus?: boolean
+  /** Whether a click on the trigger closes a popup hover opened, until the pointer or focus comes back (defaults to `false`). */
+  closeOnClick?: boolean
+  /** Whether the pointer may move onto the surface and keep it open (defaults to `true`). */
+  hoverable?: boolean
+  /** Whether hover and focus open it from a trigger that is disabled but still focusable, as a tooltip that says why does (defaults to `false`). */
+  openWhenDisabled?: boolean
 }
 
 export interface PopupTriggerOptions {
@@ -368,8 +463,17 @@ const triggerMixin = createMixin<HTMLElement, [popup: Popup, options: PopupTrigg
     let { haspopup = 'dialog', press = true, hover = false, relation = 'controls' } = options
     if (!state.running) handle.queueTask(() => state.start())
     let hovering = hover !== false
-    let { delay = 0, closeDelay = 0, openOnFocus = false }: PopupHoverOptions = hover || {}
+    let {
+      delay = 0,
+      closeDelay = 0,
+      openOnFocus = false,
+      closeOnClick = false,
+      hoverable = true,
+      openWhenDisabled = false,
+    }: PopupHoverOptions = hover || {}
     let open = state.open
+    // A trigger that only hovers closes it however it opened, also from defaultOpen or the caller's state.
+    let hoverOwned = state.hovered || (open && !press)
 
     // Only the attributes this popup owns, so another popup's trigger mixin on the same host keeps its own.
     let wiring: Record<string, string> = {}
@@ -395,18 +499,24 @@ const triggerMixin = createMixin<HTMLElement, [popup: Popup, options: PopupTrigg
           // Focus that leaves through the trigger leaves the popup too.
           on('focusout', (event) => state.focusOut(event)),
           // Always mixed in, so turning hover off stops its timers; while off it asks nothing.
-          // It sees only a popup hover opened as open, so it never asks to close a pressed one.
+          // With a press too, it sees only a popup hover opened as open, so it never asks to close a pressed one.
           hoverIntent({
-            open: state.hovered,
-            disabled: !hovering || (open && !state.hovered),
+            open: hoverOwned,
+            disabled: !hovering || (open && !hoverOwned),
             delay,
             closeDelay,
             openOnFocus,
+            closeOnClick,
             trackFocus: openOnFocus,
-            popup: () => state.surface,
+            popup: () => (hoverable ? state.surface : null),
             onOpenChange: (next, reason, event) => {
-              if (host) state.hover(host, next, reason === 'trigger-press' ? 'trigger-hover' : reason, event)
+              // A click that closes it keeps its own reason; hover intent opens only on hover or focus.
+              if (host) {
+                let change = next && reason === 'trigger-press' ? 'trigger-hover' : reason
+                state.hover(host, next, change, event, { whenDisabled: openWhenDisabled, closesAny: !press })
+              }
             },
+            connect: (intent, signal) => state.connectIntent(intent, signal),
           }),
         ]}
       />
@@ -446,11 +556,18 @@ export interface PopupSurfaceOptions extends Omit<FloatingOptions, 'strategy'> {
   dismissOnOutsidePress?: boolean
   /** Whether focus that leaves the surface and its triggers closes a non-modal popup (defaults to `true`). */
   closeOnFocusOut?: boolean
+  /** Whether Escape with focus inside puts focus back on the trigger when the surface doesn't take focus itself (defaults to `false`). */
+  returnFocusOnEscape?: boolean
+  /** Decides, as each close starts, whether its exit plays, as topLayer() takes it (defaults to playing it). */
+  exit?: PopupExitDecision
 }
 
 const surfaceMixin = createMixin<HTMLElement, [popup: Popup, options: PopupSurfaceOptions]>(
-  (handle) => (popup, options) => {
+  (handle) => (popup, options, props) => {
     let state = inside(popup)
+    // The caller's own id stays, and the triggers name it, unless the family gives one.
+    let authored = state.givenId === undefined && typeof props.id === 'string' && props.id !== '' ? props.id : undefined
+    handle.queueTask(() => state.adoptSurfaceId(authored))
     let {
       anchor,
       modal = false,
@@ -461,6 +578,8 @@ const surfaceMixin = createMixin<HTMLElement, [popup: Popup, options: PopupSurfa
       dismissOnEscape = true,
       dismissOnOutsidePress = true,
       closeOnFocusOut = true,
+      returnFocusOnEscape = false,
+      exit,
       ...placement
     } = options
     if (!state.running) handle.queueTask(() => state.start())
@@ -470,7 +589,7 @@ const surfaceMixin = createMixin<HTMLElement, [popup: Popup, options: PopupSurfa
 
     return (
       <handle.element
-        id={state.surfaceId}
+        id={authored ?? state.surfaceId}
         popover={state.running ? 'manual' : native}
         data-open={open ? '' : undefined}
         data-closed={open ? undefined : ''}
@@ -479,7 +598,12 @@ const surfaceMixin = createMixin<HTMLElement, [popup: Popup, options: PopupSurfa
           ref((node, signal) => state.attachSurface(node, signal)),
           // Until it runs, the browser may have opened it natively; the popup keeps it open once it runs.
           // Hover alone leaves focus where it is, also with an [autofocus] element inside.
-          topLayer({ open: state.running ? open : null, focus: focus && !hovered, onExited: () => state.exited() }),
+          topLayer({
+            open: state.running ? open : null,
+            focus: focus && !hovered,
+            exit,
+            onExited: () => state.exited(),
+          }),
           anchorPosition({
             ...placement,
             open: open && anchor !== false,
@@ -492,8 +616,14 @@ const surfaceMixin = createMixin<HTMLElement, [popup: Popup, options: PopupSurfa
             dismissOnOutsidePress,
             trigger: () => state.trigger,
             keep: () => state.triggers.entries().map((entry) => entry.node),
-            onDismiss: ({ reason, event }) =>
-              state.setOpen(false, reason === 'close-request' ? 'escape-key' : reason, event),
+            onDismiss: ({ reason, event }) => {
+              let change = reason === 'close-request' ? 'escape-key' : reason
+              let surface = state.surface
+              let hadFocus = surface !== null && surface.contains(surface.ownerDocument.activeElement)
+              // Before the hover and focus on it stop counting, so the trigger's focus doesn't open it again.
+              let returnFocus = returnFocusOnEscape && change === 'escape-key' && hadFocus
+              state.dismiss(change, event, returnFocus ? () => state.trigger?.focus() : undefined)
+            },
           }),
           focusScope({
             open: open && focus && !hovered,
@@ -511,9 +641,11 @@ const surfaceMixin = createMixin<HTMLElement, [popup: Popup, options: PopupSurfa
   },
 )
 
+const surfaceType = surfaceMixin(undefined as never, {}).type
+
 /**
  * Makes its host the surface of `popup`, a native popover with the id its
- * triggers name. Once the script runs, it shows it in the top layer next to
+ * triggers name: the host's own id, or one the popup makes. Once the script runs, it shows it in the top layer next to
  * the trigger while open, plays its exit when it closes, and closes it on
  * Escape, a press elsewhere and focus that leaves. A press brings focus in and
  * a close returns it to the trigger; with `modal`, the rest of the page waits.
