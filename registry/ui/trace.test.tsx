@@ -2,7 +2,7 @@ import { renderToString } from 'remix/component/server'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { attributes, slots, tags, text } from '../../test/html.ts'
+import { attributes, shown, slots, tags, text } from '../../test/html.ts'
 
 import {
   Trace,
@@ -85,7 +85,7 @@ describe('Trace', () => {
     assert.equal(slots(html, 'trace-status').length, 1)
   })
 
-  it('renders a closed row as a native button with a chevron and no detail', async () => {
+  it('renders a closed row as a native button with a chevron and its detail hidden', async () => {
     let html = await renderToString(
       <TraceCollapsible id="node">
         <TraceCollapsibleTrigger>
@@ -104,13 +104,16 @@ describe('Trace', () => {
       'span:trace-line',
       'span:trace-title',
       'span:trace-icon',
+      'div:trace-collapsible-content',
+      'div:trace-collapsible-content-inner',
     ])
     assert.ok(attributes(html, 'slot:trace-collapsible').has('data-closed'))
+    assert.equal(attributes(html, 'slot:trace-collapsible-content').get('hidden'), '')
     assert.equal(trigger.get('type'), 'button')
     assert.equal(trigger.get('id'), 'node-trigger')
     assert.equal(trigger.get('aria-expanded'), 'false')
     assert.equal(attributes(html, 'slot:trace-icon').get('aria-hidden'), 'true')
-    assert.ok(!html.includes('v24.18.0'))
+    assert.ok(!shown(html).includes('v24.18.0'))
   })
 
   it('renders an open row with its detail in an inner wrapper, and lets open win over defaultOpen', async () => {
@@ -145,7 +148,7 @@ describe('Trace', () => {
     ])
     assert.ok(html.includes('v24.18.0'))
     assert.equal(second.get('aria-expanded'), 'false')
-    assert.ok(!html.includes('10.33.4'))
+    assert.ok(!shown(html).includes('10.33.4'))
   })
 
   it("puts the caller's class and mixins on the detail's inner wrapper, and other props on the panel", async () => {
@@ -156,7 +159,7 @@ describe('Trace', () => {
             <TraceTitle>Used 3 sources</TraceTitle>
           </TraceLine>
         </TraceCollapsibleTrigger>
-        <TraceCollapsibleContent keepMounted class="sources" data-test="panel">
+        <TraceCollapsibleContent class="sources" data-test="panel">
           Links
         </TraceCollapsibleContent>
       </TraceCollapsible>,

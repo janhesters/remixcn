@@ -171,7 +171,7 @@ export interface StackTraceDetailProps {
 export interface StackTraceProps extends StackTraceDetailProps {
   /** Whether the frames start open. */
   defaultOpen?: boolean
-  /** Opens or closes the frames from your state. Listen for collapsibleChangeType to follow the reader. */
+  /** Opens or closes the frames from your state. Listen for CollapsibleChangeEvent to follow the reader. */
   open?: boolean
   /** The icon before the error. Defaults to a crossed circle. */
   icon?: RemixNode

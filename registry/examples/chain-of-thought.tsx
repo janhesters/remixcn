@@ -12,7 +12,7 @@ import { badge } from '#remixcn/ui/badge.tsx'
 import type { BadgeOptions } from '#remixcn/ui/badge.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { codeBlock, CodeBlockContent } from '#remixcn/ui/code-block.tsx'
-import { collapsibleChangeType } from '#remixcn/ui/collapsible.tsx'
+import { onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
 import { Spinner } from '#remixcn/ui/spinner.tsx'
 import {
   Trace,
@@ -202,7 +202,7 @@ export function ChainOfThought(handle: Handle<ChainOfThoughtProps, ChainOfThough
         mix={[
           // The caller's handlers run first, so they can cancel the change.
           mix,
-          on<HTMLDivElement, typeof collapsibleChangeType>(collapsibleChangeType, (event) => {
+          onCollapsibleChange((event) => {
             // A step's change bubbles through the summary.
             if (event.target !== event.currentTarget) return
             // Listeners around the row see the change after this one and may
@@ -255,10 +255,10 @@ export function ChainOfThoughtContent(handle: Handle<ChainOfThoughtContentProps>
   return () => {
     let summary = handle.context.get(ChainOfThought) as ChainOfThoughtContext | undefined
     if (summary && !summary.collapsible) return null
-    let { keepMounted = true, children, ...props } = handle.props
+    let { children, ...props } = handle.props
 
     return (
-      <TraceCollapsibleContent data-slot="chain-of-thought-content" keepMounted={keepMounted} {...props}>
+      <TraceCollapsibleContent data-slot="chain-of-thought-content" {...props}>
         <Trace>{children}</Trace>
       </TraceCollapsibleContent>
     )

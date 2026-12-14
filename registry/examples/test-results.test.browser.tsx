@@ -1,11 +1,10 @@
-import { on } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 import { render } from 'remix/component/test'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
-import { collapsibleChangeType } from '#remixcn/ui/collapsible.tsx'
+import { onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
 import { Trace } from '#remixcn/ui/trace.tsx'
 
 import { TestResults, TestResultsDemo } from './test-results.tsx'
@@ -114,9 +113,7 @@ describe('TestResults', () => {
 
   it('stays open or closed when a listener on it or further up cancels the change, and calls back with nothing', async (t) => {
     let changes: string[] = []
-    let cancel = on<HTMLDivElement, typeof collapsibleChangeType>(collapsibleChangeType, (event) =>
-      event.preventDefault(),
-    )
+    let cancel = onCollapsibleChange((event) => event.preventDefault())
     let record = (command: string) => (open: boolean) => changes.push(`${command} ${open}`)
     let { container, act } = mount(
       t,

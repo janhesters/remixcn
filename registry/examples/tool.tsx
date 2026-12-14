@@ -133,7 +133,7 @@ export interface ToolProps extends ToolViewOptions {
   error?: RemixNode
   /** Whether the row's detail starts open. It applies to a row with something to show. */
   defaultOpen?: boolean
-  /** Opens or closes the row's detail from your state. Listen for collapsibleChangeType to follow the reader. */
+  /** Opens or closes the row's detail from your state. Listen for CollapsibleChangeEvent to follow the reader. */
   open?: boolean
   /** Mixins for the row: a TraceCollapsible, or a TraceLine when there's nothing to show. */
   mix?: MixValue

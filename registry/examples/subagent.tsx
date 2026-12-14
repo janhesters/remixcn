@@ -10,7 +10,7 @@ import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { badge } from '#remixcn/ui/badge.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { codeBlock, CodeBlockContent } from '#remixcn/ui/code-block.tsx'
-import { collapsibleChangeType } from '#remixcn/ui/collapsible.tsx'
+import { onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
 import { Spinner } from '#remixcn/ui/spinner.tsx'
 import {
   Trace,
@@ -108,7 +108,7 @@ function StatusIcon(handle: Handle<{ status: SubagentStatus }>) {
 
 /** Calls back for the row's own change only: a nested row's change event bubbles through it too. */
 function onOwnChange(handler: (open: boolean) => void) {
-  return on<HTMLDivElement, typeof collapsibleChangeType>(collapsibleChangeType, (event) => {
+  return onCollapsibleChange((event) => {
     if (event.target === event.currentTarget) handler(event.open)
   })
 }
@@ -267,7 +267,7 @@ export function Subagent(handle: Handle<SubagentProps>) {
         })}
       >
         <TraceCollapsibleTrigger>{line}</TraceCollapsibleTrigger>
-        <TraceCollapsibleContent keepMounted mix={contentStyles}>
+        <TraceCollapsibleContent mix={contentStyles}>
           {details ? (
             <div mix={badgesStyles}>
               {run.model ? <span mix={badge({ variant: 'secondary' })}>{run.model}</span> : null}

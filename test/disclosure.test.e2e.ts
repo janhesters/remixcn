@@ -4,6 +4,8 @@ import type { TestContext } from 'remix/test'
 
 import { contrastRatio } from '../scripts/color.ts'
 import { findAccessibilityViolations } from './accessibility.ts'
+import { createHold } from './held-entry.ts'
+import type { Hold } from './held-entry.ts'
 import { createDisclosureExamples } from './fixtures/disclosure/server.tsx'
 import { phase, probe } from './phases.ts'
 import { serveExamples } from './serve-examples.ts'
@@ -13,12 +15,22 @@ const it = probe('disclosure')
 
 // Pages open with reduced motion, so panels move in 0s and every read sees
 // the final state. The motion test opts back in.
-async function open(t: TestContext, { reducedMotion = 'reduce' as 'reduce' | 'no-preference', hydrate = true } = {}) {
+async function open(
+  t: TestContext,
+  {
+    reducedMotion = 'reduce' as 'reduce' | 'no-preference',
+    path = '/',
+    hydrate = true,
+    hold,
+  }: { reducedMotion?: 'reduce' | 'no-preference'; path?: string; hydrate?: boolean; hold?: Hold } = {},
+) {
   let { page, newPage } = await serveExamples(t, 'disclosure', createDisclosureExamples)
+  if (hold) await hold.attach(page, '**/entry.ts*')
   await page.emulateMedia({ colorScheme: 'light', reducedMotion })
-  await page.goto('/')
+  // A held entry module also holds the load event, so such a page is read once it commits.
+  await page.goto(path, { waitUntil: hold ? 'commit' : 'load' })
   phase(t, 'open: navigated')
-  if (hydrate) {
+  if (hydrate && !hold) {
     await page.locator('html[data-ready]').waitFor({ state: 'attached' })
     phase(t, 'open: hydrated')
   }
@@ -41,7 +53,7 @@ function example(page: Page, title: string) {
 
 function expanded(page: Page, title: string) {
   return example(page, title)
-    .locator('[aria-expanded="true"]')
+    .locator('[aria-expanded="true"]:visible')
     .evaluateAll((nodes) => nodes.map((node) => node.textContent?.trim()))
 }
 
@@ -190,7 +202,7 @@ describe('Accordion, Collapsible, Tabs and Pagination examples', () => {
     assert.deepEqual(await expanded(page, 'File tree'), ['components', 'ui'])
 
     await tree.getByRole('button', { name: 'components' }).click()
-    await tree.getByRole('link', { name: 'dialog.tsx' }).waitFor({ state: 'detached' })
+    await tree.getByRole('link', { name: 'dialog.tsx' }).waitFor({ state: 'hidden' })
     assert.deepEqual(await expanded(page, 'File tree'), [])
   })
 
@@ -202,7 +214,13 @@ describe('Accordion, Collapsible, Tabs and Pagination examples', () => {
     await settings.getByLabel('Bottom right radius').fill('8')
     await settings.getByRole('button', { name: 'Hide the bottom corners' }).click()
 
-    assert.equal(await settings.getByLabel('Bottom right radius').count(), 0)
+    await settings.getByLabel('Bottom right radius').waitFor({ state: 'hidden' })
+    await settings.getByRole('button', { name: 'Show the bottom corners' }).click()
+    assert.equal(
+      await settings.getByLabel('Bottom right radius').inputValue(),
+      '8',
+      'the closed panel keeps what was typed',
+    )
   })
 
   it('move between tabs with the arrows, select with Enter or Space, and enter the list at the selected tab', async (t) => {
@@ -268,6 +286,39 @@ describe('Accordion, Collapsible, Tabs and Pagination examples', () => {
       await example(staticPage, 'Recovery keys').locator('[data-slot="collapsible-content"]').isHidden(),
       true,
     )
+  })
+
+  it('keep Recovery keys open when find in page revealed a key before the page hydrated', async (t) => {
+    let hold = createHold(t, { record: (step) => phase(t, step) })
+    let { page } = await open(t, { hold, path: '/#:~:text=wild%2Dirish%2Dburrito' })
+    let supported = await page.evaluate(() => 'onbeforematch' in HTMLElement.prototype)
+    let engine = page.context().browser()?.browserType().name()
+    phase(t, `hidden="until-found" ${supported ? 'supported' : 'not supported'} in ${engine}`)
+    let panel = page.locator('#recovery-keys-panel')
+    await panel.waitFor({ state: 'attached' })
+
+    // Firefox searches as soon as the page parsed. Chromium waits for the
+    // load event, which the held module holds, so it finds the key once the
+    // page hydrated.
+    if (engine === 'firefox') {
+      await page.locator('#recovery-keys-panel:not([hidden])').waitFor({ state: 'attached' })
+      phase(t, 'revealed before hydration')
+    }
+    hold.release()
+    await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+
+    let trigger = page.locator('#recovery-keys-trigger')
+    if (supported) {
+      await page.locator('#recovery-keys-trigger[aria-expanded="true"]').waitFor({ state: 'attached' })
+      assert.equal(await trigger.getAttribute('aria-controls'), 'recovery-keys-panel')
+      assert.equal(await panel.getAttribute('hidden'), null)
+      assert.equal(await page.getByText('wild-irish-burrito').first().isVisible(), true)
+      await trigger.click()
+      await page.locator('#recovery-keys-panel[hidden="until-found"]').waitFor({ state: 'attached' })
+    } else {
+      assert.equal(await trigger.getAttribute('aria-expanded'), 'false')
+      assert.equal(await panel.isVisible(), false)
+    }
   })
 
   it('keep parts the page renders outside a client entry as the server rendered them', async (t) => {
@@ -457,11 +508,11 @@ describe('Accordion, Collapsible, Tabs and Pagination examples', () => {
     let basic = example(page, 'Basic')
     // The first item starts open, so the first press closes it.
     let trigger = basic.getByRole('button', { name: 'How do I reset my password?' })
-    let panel = basic.locator('[data-slot="accordion-content"]')
+    let panel = basic.locator(`[id="${await trigger.getAttribute('aria-controls')}"]`)
 
     await trigger.click()
     assert.equal(await panel.getAttribute('data-ending-style'), '')
-    await panel.waitFor({ state: 'detached' })
+    await panel.waitFor({ state: 'hidden' })
 
     await trigger.click()
     assert.equal(await panel.evaluate((e) => getComputedStyle(e).transitionDuration), '0.2s')
@@ -469,7 +520,7 @@ describe('Accordion, Collapsible, Tabs and Pagination examples', () => {
 
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await trigger.click()
-    await panel.waitFor({ state: 'detached' })
+    await panel.waitFor({ state: 'hidden' })
     await trigger.click()
     assert.equal(await panel.evaluate((e) => getComputedStyle(e).transitionDuration), '0s')
   })

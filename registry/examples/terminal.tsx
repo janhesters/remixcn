@@ -9,7 +9,7 @@ import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { codeBlock, CodeBlockContent } from '#remixcn/ui/code-block.tsx'
-import { collapsibleChangeType } from '#remixcn/ui/collapsible.tsx'
+import { onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
 import {
   Trace,
   TraceCollapsible,
@@ -208,7 +208,7 @@ export function TerminalOutput(handle: Handle<TerminalOutputProps>) {
  * and only when nobody cancelled it.
  */
 function onOwnChange(handler: (open: boolean) => void) {
-  return on<HTMLDivElement, typeof collapsibleChangeType>(collapsibleChangeType, (event) => {
+  return onCollapsibleChange((event) => {
     if (event.target !== event.currentTarget) return
     // The event is dispatched from script, so this runs after its last listener.
     queueMicrotask(() => {

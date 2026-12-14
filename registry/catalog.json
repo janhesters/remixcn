@@ -179,7 +179,7 @@
         "theme",
         "styles",
         "icons",
-        "collapsible"
+        "disclosure"
       ],
       "upstreamImports": [
         "@base-ui/react",
@@ -546,7 +546,9 @@
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/examples/collapsible-example.tsx",
       "behavior": "https://base-ui.com/react/components/collapsible.md",
       "dependsOn": [
-        "theme"
+        "theme",
+        "disclosure",
+        "state"
       ],
       "upstreamImports": [
         "@base-ui/react"
@@ -1691,6 +1693,8 @@
         "theme",
         "styles",
         "icons",
+        "disclosure",
+        "state",
         "collapsible"
       ],
       "upstreamImports": [
@@ -1965,7 +1969,7 @@
         "react"
       ],
       "target": "registry/lib/disclosure.ts",
-      "note": "Not shipped: it ships with the first entry that imports it. It holds the trigger and panel of disclosure widgets such as Collapsible and Accordion, from Collapsible's behavior: disclosureTrigger() links a native button to its panel with aria-expanded and aria-controls and proposes the other state on click, and disclosurePanel() hides a closed panel, or hides it until found, and grows and shrinks it through --collapsible-panel-height."
+      "note": "Collapsible ships it first (#1202). It holds the trigger and panel of disclosure widgets such as Collapsible and Accordion, from Collapsible's behavior: disclosureTrigger() links a native button to its panel with aria-expanded and aria-controls and proposes the other state on click, and disclosurePanel() hides a closed panel, or hides it until found, and grows and shrinks it through --collapsible-panel-height."
     },
     {
       "name": "scroll-follow",

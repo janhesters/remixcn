@@ -6,7 +6,7 @@ import { css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { ChevronRightIcon } from '#remixcn/lib/icons.tsx'
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '#remixcn/ui/collapsible.tsx'
+import { collapsible } from '#remixcn/ui/collapsible.tsx'
 import {
   Sidebar,
   SidebarContent,
@@ -111,27 +111,29 @@ export function AppSidebar(handle: Handle<SidebarProps>) {
       <SidebarContent mix={styles.content}>
         <nav aria-label="Documentation">
           {data.navMain.map((group) => (
-            <Collapsible key={group.title} defaultOpen>
-              <SidebarGroup>
-                <CollapsibleTrigger mix={[sidebarGroupLabelVariants(), styles.label]}>
-                  {group.title}
-                  <ChevronRightIcon />
-                </CollapsibleTrigger>
-                <CollapsibleContent>
-                  <SidebarGroupContent>
-                    <SidebarMenu aria-label={group.title}>
-                      {group.items.map((item) => (
-                        <SidebarMenuItem key={item.title}>
-                          <SidebarMenuButton href={item.url} isActive={item.isActive}>
-                            {item.title}
-                          </SidebarMenuButton>
-                        </SidebarMenuItem>
-                      ))}
-                    </SidebarMenu>
-                  </SidebarGroupContent>
-                </CollapsibleContent>
-              </SidebarGroup>
-            </Collapsible>
+            <collapsible.Context key={group.title} defaultOpen>
+              <div data-slot="collapsible">
+                <SidebarGroup>
+                  <button mix={[sidebarGroupLabelVariants(), styles.label, collapsible.trigger()]}>
+                    {group.title}
+                    <ChevronRightIcon />
+                  </button>
+                  <div mix={collapsible.panel()}>
+                    <SidebarGroupContent>
+                      <SidebarMenu aria-label={group.title}>
+                        {group.items.map((item) => (
+                          <SidebarMenuItem key={item.title}>
+                            <SidebarMenuButton href={item.url} isActive={item.isActive}>
+                              {item.title}
+                            </SidebarMenuButton>
+                          </SidebarMenuItem>
+                        ))}
+                      </SidebarMenu>
+                    </SidebarGroupContent>
+                  </div>
+                </SidebarGroup>
+              </div>
+            </collapsible.Context>
           ))}
         </nav>
       </SidebarContent>

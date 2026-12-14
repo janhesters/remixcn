@@ -130,7 +130,10 @@ describe('StackTrace in the browser', () => {
     let row = trigger(container, 'Failed: TypeError: x is undefined')
     await act(() => row.click())
     assert.ok(container.textContent?.includes('seedUsers in db/seed.ts:27'))
-    assert.ok(!container.textContent?.includes('Module.load'))
+    let shown = [...container.querySelectorAll('[data-slot="code-block-content"]')].filter(
+      (node) => !node.closest('[hidden]'),
+    )
+    assert.ok(!shown.some((node) => node.textContent?.includes('Module.load')))
 
     await act(() => trigger(container, '1 framework frame').click())
     assert.ok(container.querySelector('[data-slot="code-block-content"]')?.textContent?.includes('at Module.load'))

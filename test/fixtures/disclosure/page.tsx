@@ -188,7 +188,7 @@ function ThemePanel(handle: Handle<{ theme: 'light' | 'dark' }>) {
       <div data-theme={theme} data-panel={theme} mix={themePanelStyles}>
         <h3>{theme === 'light' ? 'Light' : 'Dark'}</h3>
         <AccordionWithDisabled />
-        <CollapsibleRecoveryKeys />
+        <CollapsibleRecoveryKeys id={`recovery-keys-${theme}`} />
         <TabsDemo />
         <TabsLine />
         <PaginationBasic page={1} />

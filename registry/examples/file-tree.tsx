@@ -9,10 +9,10 @@ import { rovingFocus } from '#remixcn/lib/composite.ts'
 import { ChevronRightIcon, Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { mergeStyles, transition } from '#remixcn/lib/styles.ts'
-import { Collapsible, CollapsibleContent, CollapsibleTrigger, collapsibleChangeType } from '#remixcn/ui/collapsible.tsx'
+import { collapsible, onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
 
 // The files an agent changed, as folders that open. A folder is a
-// Collapsible and a file a native button that calls your onSelect with its
+// collapsible and a file a native button that calls your onSelect with its
 // path. The tree is one tab stop: the arrow keys move between the rows you
 // can see, Right opens a folder or enters it, Left closes it or goes to its
 // parent, Home and End jump, and typing a name moves to it.
@@ -98,7 +98,7 @@ function findRow(tree: HTMLElement, target: EventTarget | null) {
 }
 
 function triggerOf(item: Element | null) {
-  return item?.querySelector<HTMLElement>(`:scope > [data-slot="collapsible"] > ${row}`) ?? null
+  return item?.querySelector<HTMLElement>(`:scope > ${row}`) ?? null
 }
 
 /**
@@ -194,7 +194,7 @@ export function FileTree(handle: Handle<FileTreeProps, FileTreeContext>) {
           mix,
           rovingFocus({ items: row, orientation: 'vertical', typeahead: true, loop: false }),
           on<HTMLDivElement, 'keydown'>('keydown', onKeyDown),
-          on(collapsibleChangeType, (event) => {
+          onCollapsibleChange((event) => {
             let path = (event.target as HTMLElement).dataset.path
             if (path !== undefined && !event.defaultPrevented) setExpanded(path, event.open)
           }),
@@ -301,8 +301,13 @@ export function FileTreeFolder(handle: Handle<FileTreeFolderProps>) {
 
     return (
       <li data-slot="file-tree-folder" data-path={path} mix={itemStyles}>
-        <Collapsible open={open} data-path={path}>
-          <CollapsibleTrigger data-slot="file-tree-row" data-kind="folder" data-path={path} mix={rowStyles}>
+        <collapsible.Context open={open}>
+          <button
+            data-slot="file-tree-row"
+            data-kind="folder"
+            data-path={path}
+            mix={[rowStyles, collapsible.trigger()]}
+          >
             <span mix={chevronStyles} aria-hidden="true">
               <ChevronRightIcon />
             </span>
@@ -310,13 +315,13 @@ export function FileTreeFolder(handle: Handle<FileTreeFolderProps>) {
             <span data-slot="file-tree-name" mix={nameStyles}>
               {name}
             </span>
-          </CollapsibleTrigger>
-          <CollapsibleContent>
+          </button>
+          <div data-path={path} mix={collapsible.panel()}>
             <ul role="list" mix={listStyles}>
               {children}
             </ul>
-          </CollapsibleContent>
-        </Collapsible>
+          </div>
+        </collapsible.Context>
       </li>
     )
   }

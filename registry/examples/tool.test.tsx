@@ -2,7 +2,7 @@ import { renderToString } from 'remix/component/server'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { attributes, slots, text } from '../../test/html.ts'
+import { attributes, shown, slots, text } from '../../test/html.ts'
 import { Trace } from '#remixcn/ui/trace.tsx'
 
 import { Tool, ToolDemo, toolStates, toolView } from './tool.tsx'
@@ -64,7 +64,7 @@ describe('Tool', () => {
     let open = await renderToString(<Tool part={part} defaultOpen />)
 
     assert.equal(attributes(closed, 'slot:trace-collapsible-trigger').get('aria-expanded'), 'false')
-    assert.equal(slots(closed, 'code-block').length, 0)
+    assert.equal(slots(shown(closed), 'code-block').length, 0)
     assert.equal(attributes(open, 'slot:trace-collapsible-trigger').get('aria-expanded'), 'true')
     assert.equal(slots(open, 'code-block').length, 1)
     assert.equal(slots(open, 'code-block-header').length, 0)

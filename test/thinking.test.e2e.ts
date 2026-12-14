@@ -193,7 +193,7 @@ describe('Chain of Thought, Reasoning and Plan examples', () => {
     await demo.getByRole('button', { name: 'Run again' }).click()
     await thinking.click()
     assert.equal(await thinking.getAttribute('aria-expanded'), 'false')
-    await demo.locator('[data-slot="reasoning-content"]').waitFor({ state: 'detached' })
+    await demo.locator('[data-slot="reasoning-content"]').waitFor({ state: 'hidden' })
     await thought.waitFor({ timeout: 15_000 })
     assert.equal(await thought.getAttribute('aria-expanded'), 'false')
 

@@ -41,6 +41,13 @@ function rows(html: string) {
     )
 }
 
+/** The paths of the folders whose panels the server hides. */
+function hiddenPanels(html: string) {
+  return tags(html, 'div')
+    .filter((tag) => tag.attributes.has('hidden'))
+    .map((tag) => tag.attributes.get('data-path'))
+}
+
 describe('File Tree helpers', () => {
   it('lists every folder path, nested ones too', () => {
     assert.deepEqual(folderPaths(nodes), ['app', 'app/routes'])
@@ -65,17 +72,19 @@ describe('File Tree', () => {
     assert.equal(tree.get('role'), 'group')
     assert.equal(tree.get('aria-label'), 'Changed files')
     assert.deepEqual(rows(html), ['app true -', 'app/routes false -', 'app/page.tsx - true', 'README.md - -'])
-    assert.equal(tags(html, 'ul').length, 2)
+    assert.equal(tags(html, 'ul').length, 3)
+    assert.deepEqual(hiddenPanels(html), ['app/routes'])
     for (let button of tags(html, 'button')) assert.equal(button.attributes.get('type'), 'button')
   })
 
-  it('leaves a closed folder out, and follows the open folders and selection its owner passes', async () => {
+  it('keeps a closed folder hidden in the page, and follows the open folders and selection its owner passes', async () => {
     let html = await renderToString(
       <FileTree expanded={[]} selectedPath="README.md" defaultSelectedPath="app/page.tsx">
         <FileTreeItems nodes={nodes} />
       </FileTree>,
     )
-    assert.deepEqual(rows(html), ['app false -', 'README.md - true'])
+    assert.deepEqual(rows(html), ['app false -', 'app/routes false -', 'app/page.tsx - -', 'README.md - true'])
+    assert.deepEqual(hiddenPanels(html), ['app', 'app/routes'])
   })
 
   it('selects no file when its owner passes null, not the default path', async () => {

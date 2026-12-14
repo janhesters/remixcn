@@ -5,10 +5,12 @@
 import { css, ref } from 'remix/component'
 import type { Handle, Props } from 'remix/component'
 
+import { disclosurePanel, disclosureTrigger } from '#remixcn/lib/disclosure.ts'
+import type { Disclosure, DisclosurePanelOptions } from '#remixcn/lib/disclosure.ts'
 import { ChevronRightIcon } from '#remixcn/lib/icons.tsx'
+import { controllable } from '#remixcn/lib/state.ts'
 import { disabledState, mergeStyles, shimmer, transition, visuallyHidden } from '#remixcn/lib/styles.ts'
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '#remixcn/ui/collapsible.tsx'
-import type { CollapsibleContentProps, CollapsibleProps, CollapsibleTriggerProps } from '#remixcn/ui/collapsible.tsx'
+import { CollapsibleChangeEvent } from '#remixcn/ui/collapsible.tsx'
 
 export const traceStatuses = ['running', 'error', 'pending'] as const
 
@@ -44,11 +46,25 @@ export interface TraceLineProps extends Props<'span'> {
   statusLabel?: string
 }
 
-export interface TraceCollapsibleProps extends CollapsibleProps {}
+export interface TraceCollapsibleProps extends Props<'div'> {
+  /** Whether the row is open, for a row you control. Update it from `CollapsibleChangeEvent`. */
+  open?: boolean
+  /** Whether the row starts open. */
+  defaultOpen?: boolean
+  /** Disables the trigger, so the row keeps its state. */
+  disabled?: boolean
+}
 
-export interface TraceCollapsibleTriggerProps extends CollapsibleTriggerProps {}
+export interface TraceCollapsibleTriggerProps extends Omit<
+  Props<'button'>,
+  'type' | 'id' | 'aria-expanded' | 'aria-controls'
+> {}
 
-export interface TraceCollapsibleContentProps extends CollapsibleContentProps {}
+export interface TraceCollapsibleContentProps extends Omit<Props<'div'>, 'id' | 'hidden'>, DisclosurePanelOptions {}
+
+interface TraceRowContext {
+  disclosure: Disclosure
+}
 
 interface TraceContext {
   /** Queues words for the nearest announcing list, or is missing when no list announces. */
@@ -299,16 +315,54 @@ export function TraceDescription(handle: Handle<Props<'span'>>) {
 const collapsibleRule = css({ display: 'flex', flexDirection: 'column', width: '100%', minWidth: 0 })
 
 /**
- * A row that expands: RemixCN's Collapsible, with its props and change
- * event. It runs in the browser inside your client entry. Before that, it
- * shows the state it starts in.
+ * A row that expands, as RemixCN's Collapsible does: it announces
+ * `CollapsibleChangeEvent` from the row before it opens or closes, and a
+ * listener on the row may cancel it. It runs in the browser inside your
+ * client entry. Before that, it shows the state it starts in.
  */
-export function TraceCollapsible(handle: Handle<TraceCollapsibleProps>) {
-  return () => {
-    let { mix, ...props } = handle.props
+export function TraceCollapsible(handle: Handle<TraceCollapsibleProps, TraceRowContext>) {
+  let node: HTMLElement | undefined
+  let state = controllable({
+    value: () => handle.props.open,
+    defaultValue: handle.props.defaultOpen ?? false,
+    change: (open: boolean) => new CollapsibleChangeEvent(open),
+    update: () => void handle.update(),
+  })
+  // The change is announced from the row, so a listener on it hears its own row's.
+  let setOpen = (open: boolean, target: EventTarget) => state.set(open, node ?? target)
+  let attach = ref<HTMLDivElement>((element, signal) => {
+    node = element
+    signal.addEventListener('abort', () => {
+      if (node === element) node = undefined
+    })
+  })
 
-    return <Collapsible data-slot="trace-collapsible" {...props} mix={[collapsibleRule, mix]} />
+  return () => {
+    let { open: _open, defaultOpen: _defaultOpen, disabled = false, mix, ...props } = handle.props
+    let open = state.value
+    let id = props.id ?? handle.id
+
+    handle.context.set({
+      disclosure: { open, disabled, triggerId: `${id}-trigger`, panelId: `${id}-panel`, setOpen },
+    })
+
+    return (
+      <div
+        data-slot="trace-collapsible"
+        {...props}
+        data-open={open ? '' : undefined}
+        data-closed={open ? undefined : ''}
+        data-disabled={disabled ? '' : undefined}
+        mix={[collapsibleRule, mix, attach]}
+      />
+    )
   }
+}
+
+function getRow(handle: { context: { get(type: any): unknown } }, part: string): Disclosure {
+  let row = handle.context.get(TraceCollapsible) as TraceRowContext | undefined
+  if (!row) throw new Error(`${part} must be inside a TraceCollapsible`)
+  return row.disclosure
 }
 
 const triggerRule = css(
@@ -361,12 +415,17 @@ export function TraceCollapsibleTrigger(handle: Handle<TraceCollapsibleTriggerPr
     let { children, mix, ...props } = handle.props
 
     return (
-      <CollapsibleTrigger data-slot="trace-collapsible-trigger" {...props} mix={[triggerRule, mix]}>
+      <button
+        data-slot="trace-collapsible-trigger"
+        {...props}
+        // The caller's handlers run first, so they can cancel the click.
+        mix={[triggerRule, mix, disclosureTrigger(getRow(handle, 'TraceCollapsibleTrigger'))]}
+      >
         {children}
         <TraceIcon mix={chevronRule}>
           <ChevronRightIcon />
         </TraceIcon>
-      </CollapsibleTrigger>
+      </button>
     )
   }
 }
@@ -389,20 +448,26 @@ const innerRule = css({
 })
 
 /**
- * The detail of a row, with a line down its start edge. Your class and
+ * The detail of a row, with a line down its start edge. A closed one stays
+ * in the document, hidden, so nested rows keep their state. Your class and
  * mixins style the detail's inner wrapper; other props reach the panel, such
- * as keepMounted, which keeps nested rows' state while the row is closed.
+ * as hiddenUntilFound, which lets find in page open it.
  */
 export function TraceCollapsibleContent(handle: Handle<TraceCollapsibleContentProps>) {
   return () => {
-    let { children, class: className, mix, ...props } = handle.props
+    let { children, class: className, hiddenUntilFound, mix, ...props } = handle.props
+    let row = getRow(handle, 'TraceCollapsibleContent')
 
     return (
-      <CollapsibleContent data-slot="trace-collapsible-content" {...props} mix={contentRule}>
+      <div
+        data-slot="trace-collapsible-content"
+        {...props}
+        mix={[contentRule, disclosurePanel(row, { hiddenUntilFound })]}
+      >
         <div data-slot="trace-collapsible-content-inner" class={className} mix={[innerRule, mix]}>
           {children}
         </div>
-      </CollapsibleContent>
+      </div>
     )
   }
 }

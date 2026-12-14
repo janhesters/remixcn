@@ -129,7 +129,7 @@ describe('Trace examples', () => {
     await demo.getByText('v24.18.0').waitFor()
     await page.keyboard.press(' ')
     assert.equal(await trigger.getAttribute('aria-expanded'), 'false')
-    await demo.getByText('v24.18.0').waitFor({ state: 'detached' })
+    await demo.getByText('v24.18.0').waitFor({ state: 'hidden' })
 
     await trigger.click()
     assert.equal(await trigger.getAttribute('aria-expanded'), 'true')
@@ -240,7 +240,7 @@ describe('Trace examples', () => {
     await page.keyboard.press('Shift+Tab')
     assert.equal(await focusedText(page), await trigger.textContent().then((text) => text?.trim()))
     await page.keyboard.press('Enter')
-    await link.waitFor({ state: 'detached' })
+    await link.waitFor({ state: 'hidden' })
     await page.keyboard.press('Tab')
     assert.notEqual(
       await page.evaluate(() => document.activeElement?.closest('[data-example]')?.getAttribute('data-example')),
