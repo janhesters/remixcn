@@ -21,8 +21,8 @@ import type { MixinFactory } from 'remix/component'
 export type ImageStatus = 'loading' | 'loaded' | 'error'
 
 export interface ImageStatusOptions {
-  /** Runs in the browser each time the image starts loading, loads or fails, never after the mixin is removed. */
-  onStatusChange?: (status: ImageStatus) => void
+  /** Runs in the browser each time the image starts loading, loads or fails, with the image, never after the mixin is removed. */
+  onStatusChange?: (status: ImageStatus, image: HTMLImageElement) => void
 }
 
 /** The attribute that carries the status, on the image and on its marked parent. */
@@ -92,7 +92,7 @@ export const imageStatus: MixinFactory<HTMLImageElement, [options?: ImageStatusO
       }
       if (next === status) return
       status = next
-      options?.onStatusChange?.(next)
+      options?.onStatusChange?.(next, image)
     }
 
     function stop() {
