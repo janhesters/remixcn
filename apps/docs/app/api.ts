@@ -105,6 +105,8 @@ export interface RoleDoc {
 export interface NamespaceDoc {
   name: string
   description: string
+  /** The mixin the namespace itself is, when it's called too, such as `codeBlock(options?)` beside `codeBlock.header()`. */
+  call?: MixinDoc
   roles: RoleDoc[]
 }
 
@@ -498,6 +500,20 @@ function readMixin(declaration: Declaration, types: Map<string, Declaration>): M
   return mixinOf(declaration.name, declaration.description, typeArguments, types)
 }
 
+/** A function that returns mixins, such as `function header(): MixInput<HTMLElement>`, as a mixin with its parameters as arguments. */
+function readFunctionMixin(declaration: Declaration, types: Map<string, Declaration>): MixinDoc | undefined {
+  let text = declaration.lines.join('\n')
+  let head = /^(?:export )?function [\w$]+\(/.exec(text)
+  if (!head) return undefined
+  let params = bracketed(text, head[0].length - 1)
+  let returns = /^\):\s*MixInput<([\w$]+)>/.exec(text.slice(head[0].length + params.length))
+  if (!returns) return undefined
+  let args = splitTopLevel(params.replace(/\s+/g, ' '), ',').map((param) =>
+    param.replace(/^([\w$]+): (.*?) = .*$/, '$1?: $2'),
+  )
+  return mixinOf(declaration.name, declaration.description, `${returns[1]}, [${args.join(', ')}]`, types)
+}
+
 /** A component, such as `function DialogContext(handle: Handle<DialogContextProps>)`, exported or not. */
 function readPart(declaration: Declaration, types: Map<string, Declaration>): PartDoc | undefined {
   let text = declaration.lines.join('\n')
@@ -529,7 +545,7 @@ function readRole(name: string, description: string, value: string, context: Mod
   if (!/^[\w$]+$/.test(value)) return role
   let local = context.declarations.get(value)
   if (local) {
-    let mixin = readMixin(local, context.types)
+    let mixin = readMixin(local, context.types) ?? readFunctionMixin(local, context.types)
     if (mixin) return { ...role, description: description || mixin.description, mixin: { ...mixin, name } }
     let part = readPart(local, context.types)
     if (part) return { ...role, description: description || part.description, part }
@@ -551,9 +567,18 @@ function readRole(name: string, description: string, value: string, context: Mod
   return role
 }
 
-/** An exported object whose members include a mixin, such as `export const dialog = { Context, trigger, … }`. */
+/**
+ * An exported object whose members include a mixin, such as
+ * `export const dialog = { Context, trigger, … }`, or a mixin function with
+ * its roles, such as `export const codeBlock = Object.assign(root, { header, … })`.
+ */
 function readNamespace(declaration: Declaration, context: ModuleContext): NamespaceDoc | undefined {
-  if (!/^export const [\w$]+(?:: [^=]+)? = \{$/.test(declaration.lines[0]!)) return undefined
+  let first = declaration.lines[0]!
+  let assigned = /^export const [\w$]+ = Object\.assign\(([\w$]+), \{$/.exec(first)
+  if (!assigned && !/^export const [\w$]+(?:: [^=]+)? = \{$/.test(first)) return undefined
+  let root = assigned ? context.declarations.get(assigned[1]!) : undefined
+  let call = root ? readFunctionMixin(root, context.types) : undefined
+  if (assigned && !call) return undefined
   let body = declaration.lines.slice(1, -1)
   let roles: RoleDoc[] = []
   for (let index = 0; index < body.length; index++) {
@@ -565,8 +590,9 @@ function readNamespace(declaration: Declaration, context: ModuleContext): Namesp
     }
     roles.push(readRole(match[1]!, docAbove(body, index, '  '), value.replace(/,$/, '').trim(), context))
   }
-  if (!roles.some((role) => role.mixin)) return undefined
-  return { name: declaration.name, description: declaration.description, roles }
+  if (!call && !roles.some((role) => role.mixin)) return undefined
+  let namespace: NamespaceDoc = { name: declaration.name, description: declaration.description, roles }
+  return call ? { ...namespace, call: { ...call, name: declaration.name } } : namespace
 }
 
 /** Reads the source of a registry module from the workspace, such as `registry/lib/button.ts` for `#remixcn/lib/button.ts`. */

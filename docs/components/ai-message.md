@@ -82,7 +82,7 @@ A Button with `variant="ghost"`, `size="icon-sm"`, `aria-label={label}` and a to
 
 ### `AiMessageCopyButton`
 
-Code Block's copy button for text that grows: it takes the same props as `CodeBlockCopyButton` and copies `value` as it is when pressed. Its "Copied" or "Couldn't copy" belongs to that press, so a new `value` doesn't clear it; a new `resetKey` does, as AI Message's Retry passes one for the next reply.
+Code Block's copy button for text that grows: a ghost `<button>` with `button()` and `codeBlock.copy()`, which takes every Button option, `copiedLabel`, `failedLabel` and `resetKey`, and copies `value` as it is when pressed. Its "Copied" or "Couldn't copy" belongs to that press, so a new `value` doesn't clear it; a new `resetKey` does, as AI Message's Retry passes one for the next reply.
 
 ### `AiMessageText` and `splitMessageText()`
 

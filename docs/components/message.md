@@ -46,7 +46,7 @@ Every part takes its native element's props and `mix`.
 
 - **Semantics.** Message is a layout. Give the conversation its own semantics, such as a list (`role="list"` on the group, `role="listitem"` on each Message) or a log, and name each sender in text: an avatar alone isn't a name.
 - **Status in text.** Say a delivery status in words, such as "Delivered" or "Failed to send", with an icon where it helps, not only with a color. The Actions example puts it in a status, so a change is announced.
-- **Actions.** Put Copy, feedback and Retry in the footer, each with a name. Copy uses Code Block's `CodeBlockCopyButton`, which shows Copied only after the clipboard confirms and says when the browser refuses. Feedback buttons are toggles with `aria-pressed`.
+- **Actions.** Put Copy, feedback and Retry in the footer, each with a name. Copy is a `<button>` with Code Block's `codeBlock.copy(text)`, which shows Copied only after the clipboard confirms and says when the browser refuses. Feedback buttons are toggles with `aria-pressed`.
 - **Running replies.** Show a step that runs with a `Marker role="status"`, then the reply, as the Status example does.
 
 ## Source and behavior map
