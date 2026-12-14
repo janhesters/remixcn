@@ -70,7 +70,7 @@ Goes on a native `<button>` that opens the dialog, as many as you need inside th
 
 ### `dialog.content(options)` and `dialog.surface(options)`
 
-Go on your native `<dialog>`. `dialog.surface()` makes it the dialog of its Context without a look: the id its triggers name, `aria-labelledby` and `aria-describedby` for its title and description, `data-open` or `data-closed`, `data-nested` inside another dialog, and the behavior. `dialog.content()` adds Dialog's look, in the middle of the screen, and `data-slot="dialog-content"`. Alert Dialog's `alertDialog.content()`, Sheet's `sheet.content()` and Drawer put their own look on `dialog.surface()`. With the Context's `alertdialog` role, it writes `role="alertdialog"`. `aria-label` or your own `aria-labelledby` replaces the title.
+Go on your native `<dialog>`. `dialog.surface()` makes it the dialog of its Context without a look: the id its triggers name, `aria-labelledby` and `aria-describedby` for its title and description, `data-open` or `data-closed`, `data-nested` inside another dialog, and the behavior. `dialog.content()` adds Dialog's look, in the middle of the screen, and `data-slot="dialog-content"`. Alert Dialog's `alertDialog.content()`, Sheet's `sheet.content()` and Drawer's `drawer.content()` put their own look on `dialog.surface()`. With the Context's `alertdialog` role, it writes `role="alertdialog"`. `aria-label` or your own `aria-labelledby` replaces the title.
 
 | Option | Type | Default | What it does |
 | --- | --- | --- | --- |
@@ -93,8 +93,7 @@ Renders the `<dialog>` inside it at the end of the body once it runs, or in the 
 
 - `dialogOverlayStyles`, `dialogSurfaceStyles`, `centeredDialogStyles` and `dialogFooterBandStyles`: style objects for `css()`, from the backdrop alone to the whole centered surface and the footer's band. `descriptionLinkStyles` underlines the links in a description.
 - `getDialogState(handle, part)` returns the nearest Context's `DialogState`: the open state, ids, trigger, surface and `setOpen()`. Parts you build on Dialog read it.
-- `dialogCallbacks({ onOpenChange, onOpenChangeComplete })` calls Base UI's callbacks, with `DialogChangeDetails`, for the dialog it's mixed into and not a nested one. Drawer takes its callbacks this way.
-- The types `DialogRole`, `DialogContextProps`, `DialogState`, `DialogChangeReason`, `DialogChangeRequest`, `DialogChangeDetails`, `DialogCallbacks`, `DialogButtonProps`, `DialogCloseOptions`, `DialogSurfaceOptions` and `DialogPortalProps`.
+- The types `DialogRole`, `DialogContextProps`, `DialogState`, `DialogChangeReason`, `DialogChangeRequest`, `DialogButtonProps`, `DialogCloseOptions`, `DialogSurfaceOptions` and `DialogPortalProps`.
 
 ## Composition
 
