@@ -4,8 +4,10 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
+import { mountMixins } from '../../test/mixin-mount.tsx'
+
 import { bubble } from './bubble.tsx'
-import { Message, MessageAvatar, MessageContent, MessageFooter, MessageHeader } from './message.tsx'
+import { message } from './message.tsx'
 
 function mount(t: TestContext, node: RemixNode) {
   let result = render(node)
@@ -37,7 +39,7 @@ async function waitFor(condition: () => boolean, message: () => string) {
 
 function Row(handle: {
   props: {
-    align?: 'start' | 'end'
+    from?: 'assistant' | 'user'
     footer?: boolean
     footerHeight?: number
     gap?: string
@@ -45,37 +47,37 @@ function Row(handle: {
   }
 }) {
   return () => {
-    let { align, footer, footerHeight = 24, gap, variant } = handle.props
+    let { from, footer, footerHeight = 24, gap, variant } = handle.props
     return (
-      <Message align={align}>
-        <MessageAvatar>
+      <div mix={message({ from })}>
+        <div mix={message.avatar()}>
           <span style={{ display: 'block', width: '32px', height: '32px' }} />
-        </MessageAvatar>
-        <MessageContent style={gap ? { gap } : undefined}>
-          <MessageHeader>Olivia</MessageHeader>
+        </div>
+        <div style={gap ? { gap } : undefined} mix={message.content()}>
+          <div mix={message.header()}>Olivia</div>
           <div mix={bubble({ variant })}>
             <div mix={bubble.content()}>The retry finished.</div>
           </div>
           {footer ? (
-            <MessageFooter>
+            <div mix={message.footer()}>
               <span style={{ display: 'block', height: `${footerHeight}px` }}>Delivered</span>
-            </MessageFooter>
+            </div>
           ) : null}
-        </MessageContent>
-      </Message>
+        </div>
+      </div>
     )
   }
 }
 
-describe('Message in the browser', () => {
-  it('puts the avatar at the start of a start row and at the end of an end row, mirrored in right-to-left text', async (t) => {
+describe('message() in the browser', () => {
+  it("puts the avatar at the start of another sender's row and at the end of the user's, mirrored in right-to-left text", async (t) => {
     let { container } = mount(
       t,
       <div style={tokens}>
         <Row />
-        <Row align="end" />
+        <Row from="user" />
         <div dir="rtl">
-          <Row align="end" />
+          <Row from="user" />
         </div>
       </div>,
     )
@@ -85,7 +87,7 @@ describe('Message in the browser', () => {
     assert.ok(box(end, 'message-avatar').left >= box(end, 'bubble').right)
     assert.equal(Math.round(box(end, 'message-avatar').right), Math.round(end.getBoundingClientRect().right))
     assert.equal(Math.round(box(rtlEnd, 'message-avatar').left), Math.round(rtlEnd.getBoundingClientRect().left))
-    // Every part of an end row moves to the end: the header and the bubble too.
+    // Every part of the user's row moves to the end: the header and the bubble too.
     assert.equal(Math.round(box(end, 'message-header').right), Math.round(box(end, 'message-content').right))
     assert.equal(Math.round(box(end, 'bubble').right), Math.round(box(end, 'message-content').right))
   })
@@ -112,8 +114,8 @@ describe('Message in the browser', () => {
         <Row footer footerHeight={100} />
       </div>,
     )
-    let message = () => container.querySelector('[data-slot="message"]')!
-    let offset = () => Math.round(box(message(), 'bubble').bottom - box(message(), 'message-avatar').bottom)
+    let row = () => container.querySelector('[data-slot="message"]')!
+    let offset = () => Math.round(box(row(), 'bubble').bottom - box(row(), 'message-avatar').bottom)
     let aligned = (label: string) =>
       waitFor(
         () => Math.abs(offset()) <= 1,
@@ -163,9 +165,9 @@ describe('Message in the browser', () => {
       </div>,
     )
     let wrapper = container.firstElementChild as HTMLElement
-    let message = () => container.querySelector('[data-slot="message"]')!
-    let footer = () => box(message(), 'message-footer').height
-    let offset = () => Math.round(box(message(), 'bubble').bottom - box(message(), 'message-avatar').bottom)
+    let row = () => container.querySelector('[data-slot="message"]')!
+    let footer = () => box(row(), 'message-footer').height
+    let offset = () => Math.round(box(row(), 'bubble').bottom - box(row(), 'message-avatar').bottom)
     let aligned = (label: string) =>
       waitFor(
         () => Math.abs(offset()) <= 1,
@@ -192,11 +194,11 @@ describe('Message in the browser', () => {
     assert.equal(footer(), height)
   })
 
-  it('ends the footer at the end of an end row, and drops the header padding next to a ghost bubble', async (t) => {
+  it("ends the footer at the end of the user's row, and drops the header padding next to a ghost bubble", async (t) => {
     let { container } = mount(
       t,
       <div style={tokens}>
-        <Row align="end" footer />
+        <Row from="user" footer />
         <Row variant="ghost" footer />
       </div>,
     )
@@ -213,23 +215,104 @@ describe('Message in the browser', () => {
     let { container } = mount(
       t,
       <div style={{ ...tokens, width: '320px' }}>
-        <Message>
-          <MessageAvatar />
-          <MessageContent>
-            <MessageHeader>
+        <div mix={message()}>
+          <div mix={message.avatar()} />
+          <div mix={message.content()}>
+            <div mix={message.header()}>
               <span>Workspace-automation-notifier-for-the-billing-team</span>
               <span>12:04</span>
-            </MessageHeader>
+            </div>
             <div mix={bubble()}>
               <div mix={bubble.content()}>{'x'.repeat(200)}</div>
             </div>
-          </MessageContent>
-        </Message>
+          </div>
+        </div>
       </div>,
     )
-    let message = container.querySelector('[data-slot="message"]') as HTMLElement
+    let row = container.querySelector('[data-slot="message"]') as HTMLElement
 
-    assert.ok(message.scrollWidth <= 320, `message is ${message.scrollWidth}px wide`)
-    assert.ok(box(message, 'message-header').height > 16, 'the header wraps')
+    assert.ok(row.scrollWidth <= 320, `message is ${row.scrollWidth}px wide`)
+    assert.ok(box(row, 'message-header').height > 16, 'the header wraps')
+  })
+})
+
+const offsetProperty = '--remixcn-message-footer-offset'
+
+function plainRow({
+  style,
+  footer = true,
+  mixed = true,
+}: { style?: string | Record<string, string>; footer?: boolean; mixed?: boolean } = {}) {
+  return (
+    <article style={style} mix={mixed ? message() : undefined}>
+      <div mix={message.avatar()}>
+        <span style={{ display: 'block', width: '32px', height: '32px' }} />
+      </div>
+      <div mix={message.content()}>
+        <p style={{ margin: 0, height: '40px' }}>The retry finished.</p>
+        {footer ? (
+          <footer mix={message.footer()}>
+            <span style={{ display: 'block', height: '60px' }}>Delivered</span>
+          </footer>
+        ) : null}
+      </div>
+    </article>
+  )
+}
+
+const withTokens = (element: RemixNode) => <div style={tokens}>{element}</div>
+
+describe('message() on a plain element', () => {
+  it('hydrates the server row, which has no offset, then lines the avatar up with the part above the footer', async (t) => {
+    let mounted = await mountMixins(t, plainRow(), { within: withTokens, server: true })
+    let row = mounted.element
+    let offset = () =>
+      Math.round(box(row, 'message-avatar').bottom - row.querySelector('p')!.getBoundingClientRect().bottom)
+
+    assert.equal(row.localName, 'article')
+    assert.equal(row.dataset.slot, 'message')
+    await waitFor(
+      () => row.style.getPropertyValue(offsetProperty) !== '' && Math.abs(offset()) <= 1,
+      () => `the avatar ends ${offset()}px from the text above the footer`,
+    )
+  })
+
+  it('writes its offset before your style, in either form, so your declarations still win', async (t) => {
+    let mounted = await mountMixins(t, plainRow({ style: { color: 'rgb(1, 2, 3)' } }), { within: withTokens })
+    await waitFor(
+      () => mounted.element.style.getPropertyValue(offsetProperty) !== '',
+      () => `style is ${mounted.element.getAttribute('style')}`,
+    )
+    assert.equal(mounted.element.style.color, 'rgb(1, 2, 3)')
+
+    await mounted.update({ element: plainRow({ style: `${offsetProperty}: 7px; color: rgb(4, 5, 6)` }) })
+    assert.equal(mounted.element.style.color, 'rgb(4, 5, 6)')
+    assert.equal(mounted.element.style.getPropertyValue(offsetProperty).trim(), '7px')
+  })
+
+  it('drops its offset when the footer goes, and everything it wrote once it is removed', async (t) => {
+    let mounted = await mountMixins(t, plainRow(), { within: withTokens })
+    let row = mounted.element
+    await waitFor(
+      () => row.style.getPropertyValue(offsetProperty) !== '',
+      () => 'the offset never came',
+    )
+
+    await mounted.update({ element: plainRow({ footer: false }) })
+    await waitFor(
+      () => row.style.getPropertyValue(offsetProperty) === '',
+      () => `the offset stayed at ${row.style.getPropertyValue(offsetProperty)}`,
+    )
+
+    await mounted.update({ element: plainRow() })
+    await waitFor(
+      () => row.style.getPropertyValue(offsetProperty) !== '',
+      () => 'the offset never came back',
+    )
+
+    await mounted.update({ element: plainRow({ mixed: false }) })
+    assert.equal(mounted.element, row)
+    assert.equal(row.hasAttribute('data-slot'), false)
+    assert.equal(row.style.getPropertyValue(offsetProperty), '')
   })
 })

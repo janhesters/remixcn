@@ -1,0 +1,8 @@
+{
+  "name": "message-mixins",
+  "type": "registry:lib",
+  "title": "Message mixins",
+  "description": "The message() mixin and its roles that Message exposes: the layout, slots and alignment of a conversation row with an avatar, a header, the message and a footer on your elements, and the avatar lined up above a footer of any height.",
+  "registryDependencies": ["@remixcn/licenses"],
+  "files": [{ "path": "registry/lib/message-mixins.ts", "type": "registry:lib", "target": "@lib/message-mixins.ts" }]
+}

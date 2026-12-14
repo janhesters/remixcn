@@ -7,29 +7,29 @@ export const page = componentPage({
   keywords: ['chat', 'conversation', 'avatar', 'reply', 'thread', 'row'],
   usage: `import { avatar } from '#remixcn/ui/avatar.tsx'
 import { bubble } from '#remixcn/ui/bubble.tsx'
-import { Message, MessageAvatar, MessageContent, MessageFooter, MessageHeader } from '#remixcn/ui/message.tsx'
+import { message } from '#remixcn/ui/message.tsx'
 
-<Message>
-  <MessageAvatar>
+<div mix={message({ from: 'assistant' })}>
+  <div mix={message.avatar()}>
     <span mix={avatar()}>
       <span mix={avatar.fallback()}>OL</span>
     </span>
-  </MessageAvatar>
-  <MessageContent>
-    <MessageHeader>Olivia</MessageHeader>
+  </div>
+  <div mix={message.content()}>
+    <div mix={message.header()}>Olivia</div>
     <div mix={bubble({ variant: 'secondary' })}>
       <div mix={bubble.content()}>How can I help you today?</div>
     </div>
-    <MessageFooter>Delivered</MessageFooter>
-  </MessageContent>
-</Message>`,
+    <div mix={message.footer()}>Delivered</div>
+  </div>
+</div>`,
   usageNotes: () => (
     <P>
-      A message is one row of a conversation: an avatar beside a header, the message surface, and a footer, at the start
-      or the end with <Code>align</Code>. Group rows by sender with <Code>MessageGroup</Code>. Put a{' '}
-      <A to="docs/components/bubble/">Bubble</A>, an <A to="docs/components/attachment/">Attachment</A> or your own
-      content in <Code>MessageContent</Code>, and scroll a long thread with the{' '}
-      <A to="docs/components/message-scroller/">Message Scroller</A>.
+      A message is one row of a conversation on your own elements: an avatar beside a header, the message surface, and a
+      footer, at the start, or at the end with <Code>{"from: 'user'"}</Code>. Group rows by sender with{' '}
+      <Code>message.group()</Code>. Put a <A to="docs/components/bubble/">Bubble</A>, an{' '}
+      <A to="docs/components/attachment/">Attachment</A> or your own content in <Code>message.content()</Code>, and
+      scroll a long thread with the <A to="docs/components/message-scroller/">Message Scroller</A>.
     </P>
   ),
   examples: { fill: true, module: examples },
@@ -51,7 +51,10 @@ import { Message, MessageAvatar, MessageContent, MessageFooter, MessageHeader } 
     </List>
   ),
   withoutJavaScript: () => (
-    <P>Message only renders: it needs no script. Actions in the footer run once your client entry does.</P>
+    <P>
+      The mixins are markup and styles: no script needed. In a client entry, <Code>message()</Code> also lines the
+      avatar up with a footer that wraps. Actions in the footer run once your client entry does.
+    </P>
   ),
   edgeCases: () => (
     <List>

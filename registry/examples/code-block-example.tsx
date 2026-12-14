@@ -12,7 +12,7 @@ import { bubble } from '#remixcn/ui/bubble.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { codeBlock, CodeBlockContent, CodeBlockLine, splitCodeLines, splitTokenLines } from '#remixcn/ui/code-block.tsx'
 import type { CodeBlockLineVariant, CodeBlockToken } from '#remixcn/ui/code-block.tsx'
-import { Message, MessageContent } from '#remixcn/ui/message.tsx'
+import { message } from '#remixcn/ui/message.tsx'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '#remixcn/ui/tabs.tsx'
 import {
   Trace,
@@ -825,15 +825,15 @@ export const CodeBlockMarkdown = clientEntry(
 
       return (
         <div mix={layout}>
-          <Message align="end">
-            <MessageContent>
+          <div mix={message({ from: 'user' })}>
+            <div mix={message.content()}>
               <div mix={bubble({ align: 'end', variant: 'muted' })}>
                 <div mix={bubble.content()}>How do I debounce a search input?</div>
               </div>
-            </MessageContent>
-          </Message>
-          <Message>
-            <MessageContent mix={answer}>
+            </div>
+          </div>
+          <div mix={message()}>
+            <div mix={[message.content(), answer]}>
               {markdownParts(reply.slice(0, position)).map((part, index) =>
                 part.kind === 'paragraph' ? (
                   <p key={index}>{inline(part.text)}</p>
@@ -857,8 +857,8 @@ export const CodeBlockMarkdown = clientEntry(
                   </div>
                 ),
               )}
-            </MessageContent>
-          </Message>
+            </div>
+          </div>
           <div mix={replayRow}>
             <button disabled={!done} mix={[button({ variant: 'outline', size: 'sm' }), on('click', replay)]}>
               <ReplayIcon data-icon="inline-start" />
@@ -1009,15 +1009,15 @@ const answerStyles = css({ gap: space(3) })
 export const CodeBlockMessage = clientEntry(import.meta.url, function CodeBlockMessage() {
   return () => (
     <div mix={conversationStyles}>
-      <Message align="end">
-        <MessageContent>
+      <div mix={message({ from: 'user' })}>
+        <div mix={message.content()}>
           <div mix={bubble({ align: 'end', variant: 'muted' })}>
             <div mix={bubble.content()}>How do I create an invoice from a form?</div>
           </div>
-        </MessageContent>
-      </Message>
-      <Message>
-        <MessageContent mix={answerStyles}>
+        </div>
+      </div>
+      <div mix={message()}>
+        <div mix={[message.content(), answerStyles]}>
           <p>Add an action to the route that reads the form:</p>
           <div mix={codeBlock()}>
             <div mix={codeBlock.header()}>
@@ -1032,8 +1032,8 @@ export const CodeBlockMessage = clientEntry(import.meta.url, function CodeBlockM
             <CodeBlockContent>{handler}</CodeBlockContent>
           </div>
           <p>The form posts to it, also before any script runs.</p>
-        </MessageContent>
-      </Message>
+        </div>
+      </div>
     </div>
   )
 })

@@ -63,7 +63,9 @@ import {
 import { CheckIcon, Icon, XIcon } from '../../../registry/lib/icons.tsx'
 import { attachment } from '../../../registry/ui/attachment.tsx'
 import { bubble } from '../../../registry/ui/bubble.tsx'
+import { button } from '../../../registry/ui/button.tsx'
 import { marker } from '../../../registry/ui/marker.tsx'
+import { message } from '../../../registry/ui/message.tsx'
 import { Toaster } from '../../../registry/ui/sonner.tsx'
 
 interface ScriptEntry {
@@ -474,6 +476,38 @@ export function ConversationExamples(handle: Handle<{ stylesheets: string[]; scr
             </Example>
             <Example id="message-untrusted" title="Untrusted" description="Markup shows as text and never runs.">
               <MessageUntrusted />
+            </Example>
+            <Example
+              id="message-plain"
+              title="Plain elements"
+              description="The page's own elements, outside any client entry."
+            >
+              <ul aria-label="Invoice 42" mix={message.group()}>
+                <li mix={message({ from: 'assistant' })}>
+                  <div mix={message.avatar()}>
+                    <span>OL</span>
+                  </div>
+                  <div mix={message.content()}>
+                    <div mix={message.header()}>Olivia</div>
+                    <div mix={bubble({ variant: 'secondary' })}>
+                      <p mix={bubble.content()}>Invoice ready.</p>
+                    </div>
+                    <div mix={message.footer()}>
+                      <button type="button" mix={button({ variant: 'ghost', size: 'xs' })}>
+                        Copy
+                      </button>
+                    </div>
+                  </div>
+                </li>
+                <li mix={message({ from: 'user' })}>
+                  <div mix={message.content()}>
+                    <div mix={bubble({ variant: 'muted' })}>
+                      <p mix={bubble.content()}>Thanks, sending it now.</p>
+                    </div>
+                    <div mix={message.footer()}>Delivered</div>
+                  </div>
+                </li>
+              </ul>
             </Example>
           </div>
         </Section>

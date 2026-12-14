@@ -14,7 +14,7 @@ import type { ButtonOptions } from '#remixcn/ui/button.tsx'
 import { codeBlock, CodeBlockContent } from '#remixcn/ui/code-block.tsx'
 import type { CodeBlockCopyOptions } from '#remixcn/ui/code-block.tsx'
 import { inputGroup } from '#remixcn/ui/input-group.tsx'
-import { Message, MessageContent, MessageFooter } from '#remixcn/ui/message.tsx'
+import { message } from '#remixcn/ui/message.tsx'
 import { tooltip } from '#remixcn/ui/tooltip.tsx'
 
 /** Who wrote the message: the person, or the agent that replies. */
@@ -395,14 +395,8 @@ export function AiMessage(handle: Handle<AiMessageProps>) {
     let hasFooter = copy || showRating || showRetry || showEdit || actions !== undefined
 
     return (
-      <Message
-        align={user ? 'end' : 'start'}
-        data-from={from}
-        data-streaming={streaming ? '' : undefined}
-        data-message-id={messageId}
-        mix={mix}
-      >
-        <MessageContent mix={contentStyles}>
+      <div data-streaming={streaming ? '' : undefined} data-message-id={messageId} mix={[message({ from }), mix]}>
+        <div mix={[message.content(), contentStyles]}>
           {user ? (
             <div mix={bubble({ align: 'end', variant: 'muted' })}>
               <div aria-busy={streaming ? 'true' : undefined} mix={[bubble.content(), bubbleTextStyles]}>
@@ -415,7 +409,7 @@ export function AiMessage(handle: Handle<AiMessageProps>) {
             </div>
           )}
           {hasFooter ? (
-            <MessageFooter mix={user ? userFooterStyles : replyFooterStyles}>
+            <div mix={[message.footer(), user ? userFooterStyles : replyFooterStyles]}>
               {copy ? (
                 <tooltip.Context>
                   <AiMessageCopyButton
@@ -474,10 +468,10 @@ export function AiMessage(handle: Handle<AiMessageProps>) {
                 </AiMessageAction>
               ) : null}
               {actions}
-            </MessageFooter>
+            </div>
           ) : null}
-        </MessageContent>
-      </Message>
+        </div>
+      </div>
     )
   }
 }

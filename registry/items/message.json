@@ -2,7 +2,7 @@
   "name": "message",
   "type": "registry:ui",
   "title": "Message",
-  "description": "A conversation row with an avatar, a header, the message and a footer, aligned to either side, and groups of rows.",
-  "registryDependencies": ["@remixcn/theme"],
+  "description": "A message() mixin and its roles that lay out a conversation row with an avatar, a header, the message and a footer on the elements you render, at the start or the end by its sender, and groups of rows.",
+  "registryDependencies": ["@remixcn/message-mixins", "@remixcn/theme"],
   "files": [{ "path": "registry/ui/message.tsx", "type": "registry:ui", "target": "@ui/message.tsx" }]
 }

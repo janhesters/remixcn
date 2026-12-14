@@ -10,7 +10,7 @@ import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { bubble } from '#remixcn/ui/bubble.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { codeBlock, CodeBlockContent } from '#remixcn/ui/code-block.tsx'
-import { Message, MessageContent } from '#remixcn/ui/message.tsx'
+import { message } from '#remixcn/ui/message.tsx'
 import {
   Trace,
   TraceCollapsible,
@@ -385,25 +385,25 @@ export const ToolDemo = clientEntry(import.meta.url, function ToolDemo(handle: H
     return (
       <div mix={chatStyles}>
         {started > 0 ? (
-          <Message align="end">
-            <MessageContent>
+          <div mix={message({ from: 'user' })}>
+            <div mix={message.content()}>
               <div mix={bubble({ align: 'end', variant: 'muted' })}>
                 <div mix={bubble.content()}>{demoQuestion}</div>
               </div>
-            </MessageContent>
-          </Message>
+            </div>
+          </div>
         ) : null}
         {started > 0 ? (
-          <Message>
-            <MessageContent mix={answerStyles}>
+          <div mix={message()}>
+            <div mix={[message.content(), answerStyles]}>
               <Trace announce>
                 {demoCalls.slice(0, started).map((call, index) => (
                   <Tool key={call.id} part={partAt(index)} streaming={busy} />
                 ))}
               </Trace>
               {answered ? <p>{demoAnswer}</p> : null}
-            </MessageContent>
-          </Message>
+            </div>
+          </div>
         ) : null}
         <button
           disabled={busy}
