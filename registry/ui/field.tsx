@@ -8,7 +8,7 @@ import type { Handle, Props, RemixNode } from 'remix/component'
 import { CircleAlertIcon } from '#remixcn/lib/icons.tsx'
 import { fieldRowBasis, focusRing, keptRadius, mergeStyles, transition } from '#remixcn/lib/styles.ts'
 import { label } from '#remixcn/ui/label.tsx'
-import { Separator } from '#remixcn/ui/separator.tsx'
+import { separator } from '#remixcn/ui/separator.tsx'
 
 // Native elements carry the semantics: fieldset and legend group controls,
 // label for names them, and the controls validate, submit and reset
@@ -379,7 +379,7 @@ export function FieldSeparator(handle: Handle<Props<'div'>>) {
 
     return (
       <div data-slot="field-separator" data-content={content ? 'true' : 'false'} {...props} mix={[separatorRule, mix]}>
-        <Separator mix={separatorLineRule} />
+        <div mix={[separator(), separatorLineRule]} />
         {content ? (
           <span data-slot="field-separator-content" mix={separatorContentRule}>
             {children}

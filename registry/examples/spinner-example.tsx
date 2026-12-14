@@ -17,7 +17,7 @@ import {
   InputGroupInput,
   InputGroupTextarea,
 } from '#remixcn/ui/input-group.tsx'
-import { Item, ItemContent, ItemMedia, ItemTitle } from '#remixcn/ui/item.tsx'
+import { item } from '#remixcn/ui/item.tsx'
 import { Spinner } from '#remixcn/ui/spinner.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -74,17 +74,17 @@ function PendingPayment(
 
     return (
       <div dir={dir} lang={lang} mix={paymentStyles}>
-        <Item variant="muted">
-          <ItemMedia>
+        <div mix={item({ variant: 'muted' })}>
+          <div mix={item.media()}>
             <Spinner label={loading} />
-          </ItemMedia>
-          <ItemContent>
-            <ItemTitle mix={clampStyles}>{title}</ItemTitle>
-          </ItemContent>
-          <ItemContent mix={amountContentStyles}>
+          </div>
+          <div mix={item.content()}>
+            <div mix={[item.title(), clampStyles]}>{title}</div>
+          </div>
+          <div mix={[item.content(), amountContentStyles]}>
             <span mix={amountStyles}>{amount}</span>
-          </ItemContent>
-        </Item>
+          </div>
+        </div>
       </div>
     )
   }

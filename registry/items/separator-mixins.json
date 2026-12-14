@@ -1,0 +1,8 @@
+{
+  "name": "separator-mixins",
+  "type": "registry:lib",
+  "title": "Separator mixins",
+  "description": "The separator() mixin that Separator exposes: a horizontal or vertical line on your element, with Base UI's role and orientation, meaningful or decorative.",
+  "registryDependencies": ["@remixcn/licenses"],
+  "files": [{ "path": "registry/lib/separator-mixins.ts", "type": "registry:lib", "target": "@lib/separator-mixins.ts" }]
+}

@@ -62,15 +62,7 @@ import {
 } from '../../../../registry/ui/field.tsx'
 import { input } from '../../../../registry/ui/input.tsx'
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from '../../../../registry/ui/input-group.tsx'
-import {
-  Item,
-  ItemContent,
-  ItemDescription,
-  ItemGroup,
-  ItemMedia,
-  ItemTitle,
-  itemVariants,
-} from '../../../../registry/ui/item.tsx'
+import { item } from '../../../../registry/ui/item.tsx'
 import { label } from '../../../../registry/ui/label.tsx'
 import { Progress } from '../../../../registry/ui/progress.tsx'
 import { RadioGroup, RadioGroupItem } from '../../../../registry/ui/radio-group.tsx'
@@ -82,7 +74,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '../../../../registry/ui/select.tsx'
-import { Separator } from '../../../../registry/ui/separator.tsx'
+import { separator } from '../../../../registry/ui/separator.tsx'
 import { skeleton } from '../../../../registry/ui/skeleton.tsx'
 import { onSliderChange, SliderRoot } from '../../../../registry/ui/slider.tsx'
 import { ToggleGroup, ToggleGroupItem, toggleGroupChangeType } from '../../../../registry/ui/toggle-group.tsx'
@@ -289,14 +281,14 @@ export function AccountAccess() {
           <LockIcon data-icon="inline-start" />
           Update Security
         </button>
-        <a href="#" mix={[itemVariants({ variant: 'muted' }), styles.dangerLink]}>
-          <ItemMedia variant="icon" mix={styles.danger}>
+        <a href="#" mix={[item({ variant: 'muted' }), styles.dangerLink]}>
+          <div mix={[item.media({ variant: 'icon' }), styles.danger]}>
             <AlertIcon />
-          </ItemMedia>
-          <ItemContent>
-            <ItemTitle>Danger Zone</ItemTitle>
-            <ItemDescription mix={s.clamp}>Archive account and remove catalog</ItemDescription>
-          </ItemContent>
+          </div>
+          <div mix={item.content()}>
+            <div mix={item.title()}>Danger Zone</div>
+            <p mix={[item.description(), s.clamp]}>Archive account and remove catalog</p>
+          </div>
           <span mix={s.onward}>
             <ArrowRightIcon />
           </span>
@@ -435,15 +427,15 @@ export function TransferFunds() {
             <FieldLabel for="c01-to-account">To Account</FieldLabel>
             <AccountSelect id="c01-to-account" accounts={toAccounts} defaultValue="savings" />
           </Field>
-          <Item variant="muted" mix={s.stacked}>
-            <ItemContent mix={s.gap3}>
+          <div mix={[item({ variant: 'muted' }), s.stacked]}>
+            <div mix={[item.content(), s.gap3]}>
               <SummaryRow label="Estimated arrival" value="Today, Apr 14" />
-              <Separator role="none" />
+              <div role="none" mix={separator()} />
               <SummaryRow label="Transaction fee" value="$0.00" />
-              <Separator role="none" />
+              <div role="none" mix={separator()} />
               <SummaryRow label="Total amount" value="$1,200.00" strong labelStrong />
-            </ItemContent>
-          </Item>
+            </div>
+          </div>
         </FieldGroup>
       </CardContent>
       <CardFooter>
@@ -463,12 +455,12 @@ export function CoverArt(handle: Handle) {
         <label for="c01-cover-art" mix={[label(), styles.coverLabel]}>
           Cover Art
         </label>
-        <Item variant="outline" mix={styles.dropZone}>
+        <div mix={[item({ variant: 'outline' }), styles.dropZone]}>
           <label for="c01-cover-art" mix={styles.dropLabel}>
             <ImageIcon />
             <span mix={styles.visuallyHidden}>Choose artwork</span>
           </label>
-        </Item>
+        </div>
         <input
           id="c01-cover-art"
           type="file"
@@ -621,7 +613,7 @@ export function PowerUsage(handle: Handle<CanvasCardProps>) {
             <Bar dataKey="usage" radius={barRadius(handle.props.style, 4)} />
           </BarChart>
         </ChartContainer>
-        <Separator role="none" />
+        <div role="none" mix={separator()} />
         <div mix={styles.facts}>
           <div mix={styles.fact}>
             <span mix={s.muted}>Currently Using</span>
@@ -685,7 +677,7 @@ export function UpcomingPayments(handle: Handle<{ today: CivilDate }>) {
         <CardDescription>Select a date to view scheduled payments.</CardDescription>
       </CardHeader>
       <CardContent mix={s.column}>
-        <Item variant="outline" mix={styles.calendarFrame}>
+        <div mix={[item({ variant: 'outline' }), styles.calendarFrame]}>
           <Calendar
             mode="single"
             today={handle.props.today}
@@ -693,18 +685,18 @@ export function UpcomingPayments(handle: Handle<{ today: CivilDate }>) {
             aria-label="Payment calendar"
             mix={styles.calendar}
           />
-        </Item>
-        <ItemGroup mix={s.full}>
+        </div>
+        <div role="list" mix={[item.group(), s.full]}>
           {upcoming.map((payment) => (
-            <Item key={payment.title} variant="muted">
-              <ItemContent>
-                <ItemTitle>{payment.title}</ItemTitle>
-                <ItemDescription>{payment.date}</ItemDescription>
-              </ItemContent>
+            <div key={payment.title} role="listitem" mix={item({ variant: 'muted' })}>
+              <div mix={item.content()}>
+                <div mix={item.title()}>{payment.title}</div>
+                <p mix={item.description()}>{payment.date}</p>
+              </div>
               <span mix={badge({ variant: 'secondary' })}>{payment.amount}</span>
-            </Item>
+            </div>
           ))}
-        </ItemGroup>
+        </div>
       </CardContent>
     </Card>
   )
@@ -859,7 +851,7 @@ export function StockPerformance(handle: Handle<CanvasCardProps>) {
             </Combobox>
           </Field>
         </FieldGroup>
-        {handle.props.style === 'sera' ? null : <Separator role="none" />}
+        {handle.props.style === 'sera' ? null : <div role="none" mix={separator()} />}
         <ChartContainer config={priceConfig} mix={[styles.chart('12.5rem'), styles.trend]}>
           <AreaChart
             data={pricesOf(ticker)}

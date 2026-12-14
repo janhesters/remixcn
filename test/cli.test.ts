@@ -1208,6 +1208,8 @@ describe('the packed remixcn executable', () => {
       try {
         let app = createApp('form', {}, workspace.url)
         await remixcn(['init', '--cwd', app])
+        let themePath = join(app, 'app/ui/public/lib/theme.css')
+        let theme = readFileSync(themePath, 'utf8')
         let added = await remixcn(['add', '@remixcn/form', '--cwd', app])
         let files = [
           'components/form.tsx',
@@ -1216,9 +1218,11 @@ describe('the packed remixcn executable', () => {
           'components/ui/native-select.tsx',
           'components/ui/textarea.tsx',
           'lib/icons.tsx',
+          'lib/separator-mixins.ts',
         ]
         for (let file of files) assert.ok(added.stdout.includes(`app/ui/public/${file}`), added.stdout)
-        assert.match(added.stdout, /✓ Created 12 files:/, 'init installed the theme')
+        assert.match(added.stdout, /✓ Created 13 files:/, 'init installed the theme')
+        assert.equal(readFileSync(themePath, 'utf8'), theme, 'add keeps the theme init installed')
         assert.match(readFileSync(join(app, 'app/ui/public/components/form.tsx'), 'utf8'), /from '\.\/ui\/field\.tsx'/)
 
         mkdirSync(join(app, 'app/actions'), { recursive: true })

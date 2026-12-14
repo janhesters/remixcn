@@ -20,7 +20,7 @@ import {
   PopoverTrigger,
   popoverOpenChangeType,
 } from '../../../../registry/ui/popover.tsx'
-import { Separator } from '../../../../registry/ui/separator.tsx'
+import { separator } from '../../../../registry/ui/separator.tsx'
 import {
   Sidebar,
   SidebarContent,
@@ -415,15 +415,15 @@ export const DocsChrome = clientEntry(import.meta.url, function DocsChrome(handl
           <div data-docs-header-end="">
             {/* The open Menu keeps the rest of the page inert, the search too, so it closes first. */}
             <DocsSearch entries={search} index={searchIndex} onOpen={closeMenuForSearch} />
-            <Separator orientation="vertical" role="none" data-docs-search-separator="" />
+            <div role="none" data-docs-search-separator="" mix={separator({ orientation: 'vertical' })} />
             <a href={repository} mix={button({ variant: 'ghost', size: 'sm' })}>
               GitHub
             </a>
-            <Separator orientation="vertical" role="none" data-docs-theme-separator="" />
+            <div role="none" data-docs-theme-separator="" mix={separator({ orientation: 'vertical' })} />
             <ThemeToggle />
             {action ? (
               <>
-                <Separator orientation="vertical" role="none" data-docs-action-separator="" />
+                <div role="none" data-docs-action-separator="" mix={separator({ orientation: 'vertical' })} />
                 <button aria-haspopup="dialog" data-docs-app-action={action.name} mix={button({ size: 'sm' })}>
                   {action.label}
                 </button>

@@ -1,0 +1,4 @@
+| RemixCN file | Upstream | What changed |
+| --- | --- | --- |
+| `registry/ui/item.tsx` | At the shadcn/ui commit: `apps/v4/registry/bases/base/ui/item.tsx` and its classes in `apps/v4/registry/styles/style-vega.css` | Exposes `item()`, its roles, variants, sizes and option types from `registry/lib/item-mixins.ts`, which holds the port (#1188). |
+| `registry/examples/item-example.tsx` | At the shadcn/ui commit: `apps/v4/registry/bases/base/examples/item-example.tsx` and the examples on `apps/v4/content/docs/components/base/item.mdx` | Rewrites the examples for Remix with invented billing data, inline images and RemixCN's own icons. They show shadcn's docs examples in their order (#241), with invented people and drawn portraits instead of photos, RemixCN's Dropdown Menu where shadcn uses it, and RemixCN's own extra examples after them. |

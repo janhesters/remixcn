@@ -27,7 +27,7 @@ import {
 import { Field, FieldGroup, FieldLabel } from '../../../../registry/ui/field.tsx'
 import { input } from '../../../../registry/ui/input.tsx'
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from '../../../../registry/ui/input-group.tsx'
-import { Item, ItemActions, ItemContent, ItemDescription, ItemTitle } from '../../../../registry/ui/item.tsx'
+import { item } from '../../../../registry/ui/item.tsx'
 import { RadioGroup, RadioGroupItem } from '../../../../registry/ui/radio-group.tsx'
 import {
   Select,
@@ -389,12 +389,12 @@ export const UiElements = clientEntry(import.meta.url, function UiElements(handl
             <button mix={button({ variant: 'outline' })}>Outline</button>
             <button mix={button({ variant: 'ghost' })}>Ghost</button>
           </div>
-          <Item variant="outline">
-            <ItemContent>
-              <ItemTitle>Two-factor authentication</ItemTitle>
-              <ItemDescription>Verify via email or phone number.</ItemDescription>
-            </ItemContent>
-            <ItemActions mix={styles.wideActions}>
+          <div mix={item({ variant: 'outline' })}>
+            <div mix={item.content()}>
+              <div mix={item.title()}>Two-factor authentication</div>
+              <p mix={item.description()}>Verify via email or phone number.</p>
+            </div>
+            <div mix={[item.actions(), styles.wideActions]}>
               <button
                 mix={[
                   button({ variant: 'secondary', size: 'sm' }),
@@ -403,8 +403,8 @@ export const UiElements = clientEntry(import.meta.url, function UiElements(handl
               >
                 Enable
               </button>
-            </ItemActions>
-          </Item>
+            </div>
+          </div>
         </div>
         <Slider aria-label="Slider" defaultValue={500} min={0} max={1000} step={10} />
         <FieldGroup>
