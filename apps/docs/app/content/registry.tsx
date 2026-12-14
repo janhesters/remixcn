@@ -191,7 +191,7 @@ export const page: DocsPage = {
           Remix 3 app. Remix 3.4.0 added <Code>Portal</Code>, which renders part of a component somewhere else in the
           same document while it keeps the context of the parts around it. Popover, Hover Card, Tooltip, Select,
           Combobox, Dropdown Menu, Context Menu, Menubar and Navigation Menu show their popups through it, and Dialog,
-          Sheet, Drawer and Command Dialog their dialogs, with the <Code>@remixcn/portal</Code> helper:
+          Sheet, Drawer and Command's palette their dialogs, with the <Code>@remixcn/portal</Code> helper:
         </P>
         <List>
           <li>
