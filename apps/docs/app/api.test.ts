@@ -901,3 +901,34 @@ describe('splitTopLevel', () => {
     ])
   })
 })
+
+describe('readModuleApi on Collapsible', () => {
+  it("reads its namespace's roles: the Context's props, the trigger and the panel with its option", () => {
+    let api = readModuleApi('registry/ui/collapsible.tsx')
+    let [collapsible] = api.namespaces
+    assert.equal(collapsible?.name, 'collapsible')
+    assert.deepEqual(
+      collapsible!.roles.map((role) => [role.name, role.part ? 'part' : role.mixin?.host]),
+      [
+        ['Context', 'part'],
+        ['trigger', 'HTMLButtonElement'],
+        ['panel', 'HTMLElement'],
+      ],
+    )
+    let [context, trigger, panel] = collapsible!.roles
+    assert.deepEqual(
+      context!.part!.props.members.map((member) => member.name),
+      ['id', 'open', 'defaultOpen', 'disabled', 'children'],
+    )
+    assert.deepEqual(trigger!.mixin!.args, [])
+    assert.deepEqual(
+      panel!.mixin!.args.map((arg) => [arg.name, arg.optional]),
+      [['options', true]],
+    )
+    assert.deepEqual(
+      panel!.mixin!.options?.members.map((member) => member.name),
+      ['hiddenUntilFound'],
+    )
+    assert.ok(!api.functions.some((fn) => fn.name === 'collapsible'))
+  })
+})

@@ -35,7 +35,7 @@ The parts run in the browser inside your client entry, which owns the stream: re
 | --- | --- | --- |
 | `ChainOfThought` | The summary row: a `TraceCollapsible` once it has steps, a plain wrapper before | `status` (`'running' \| 'error' \| 'pending'`, or none when done), `open`, `defaultOpen`, `onOpenChange(open)` |
 | `ChainOfThoughtHeader` | The summary's line, in a `TraceCollapsibleTrigger` once there are steps | children (the title), `icon`, `description` |
-| `ChainOfThoughtContent` | A `TraceCollapsibleContent` with `keepMounted`, and a `Trace` for the steps | `TraceCollapsibleContent`'s props |
+| `ChainOfThoughtContent` | A `TraceCollapsibleContent`, which stays in the document while closed, and a `Trace` for the steps | `TraceCollapsibleContent`'s props |
 | `ChainOfThoughtStep` | A `TraceLine`; a link with `href`; a row that opens with children | `label`, `status`, `description`, `icon`, `href`, `defaultOpen`, children (the detail) |
 | `ChainOfThoughtSearchResults` | A wrapping row for results | `div` props |
 | `ChainOfThoughtSearchResult` | A `<span>` with `badge({ variant: 'secondary' })` | `span` props and `variant` |
@@ -60,7 +60,7 @@ Write each label in the tense of its status: "Searching the web" while it runs, 
 | --- | --- | --- |
 | `ChainOfThought` (AI SDK Elements, a Trace with a TraceCollapsible) | `ChainOfThought` | The open state follows `status` until the reader chooses, as upstream's `open ?? running` |
 | `ChainOfThoughtHeader` | `ChainOfThoughtHeader` | Its icon follows the status unless you pass one |
-| `ChainOfThoughtContent` | `ChainOfThoughtContent` | `keepMounted` by default, as the page asks |
+| `ChainOfThoughtContent` | `ChainOfThoughtContent` | Always kept in the document, as the page's `keepMounted` asks |
 | `ChainOfThoughtStep` with `status` `active`, `pending`, `complete` | `ChainOfThoughtStep` with Trace's `running`, `pending`, or none | The page's mapping; adds `error` and `href` for the page's failed and link steps |
 | `ChainOfThoughtSearchResults`, `ChainOfThoughtSearchResult` | Same | A wrapping row and a `secondary` Badge |
 | `ChainOfThoughtImage` | Same | A `figure` with a `figcaption` |

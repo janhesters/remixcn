@@ -66,7 +66,7 @@ Assistive technology hears the status after the title, such as "Failed to run pn
 | `labels` | `Partial<ToolLabels>` | `toolLabels` | The labels above the input and the result or error |
 | `icon` | `RemixNode` | `<ToolIcon />` | The icon before the title |
 | `error` | `RemixNode` | | Shows in place of the error's Code Block once the call fails, such as `<StackTraceDetail stack={part.errorText} />` from [Stack Trace](stack-trace.md). The row keeps its button, focus and open state |
-| `defaultOpen`, `open` | `boolean` | closed | Open the row, as on [TraceCollapsible](trace.md#tracecollapsible). Listen for `collapsibleChangeType` to follow the reader |
+| `defaultOpen`, `open` | `boolean` | closed | Open the row, as on [TraceCollapsible](trace.md#tracecollapsible). Listen with `onCollapsibleChange()` to follow the reader |
 | `mix` | `MixValue` | | Mixins for the row |
 
 ### `ToolPart`

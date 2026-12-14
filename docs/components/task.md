@@ -47,7 +47,7 @@ Render it inside your client entry, with serializable seed data, and render it a
 
 | Upstream | RemixCN | Notes |
 | --- | --- | --- |
-| `TraceCollapsible` per task, `TraceCollapsibleContent keepMounted` | `Task` | Same composition |
+| `TraceCollapsible` per task, `TraceCollapsibleContent keepMounted` | `Task` | Same composition. RemixCN's closed panels always stay in the document, hidden |
 | `open ?? status === "running"` with `useState` | Component state and Collapsible's change event | |
 | `status: "running" \| "error" \| undefined` | `TaskStatus` adds `cancelled` | A stopped run cancels its running step instead of failing it |
 | `data-task` parts keyed by `id` | `TaskData` keyed by `id` | Plain data, no AI SDK |

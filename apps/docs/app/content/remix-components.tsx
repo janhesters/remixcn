@@ -57,11 +57,10 @@ export const page: DocsPage = {
         </P>
         <P>
           A part may also build on another part and take its props. Its table then lists only the props it adds, and the
-          other part's section lists the ones it inherits. On Accordion's page, for example,{' '}
-          <A to="docs/components/accordion/#api-accordiontrigger">AccordionTrigger</A> says it takes the props of
-          CollapsibleTrigger: its own table lists only what it adds, and{' '}
-          <A to="docs/components/collapsible/#api-collapsibletrigger">CollapsibleTrigger's section</A> lists the props
-          both take, the <Code>{'<button>'}</Code> element's among them.
+          other part's section lists the ones it inherits. On Chain of Thought's page, for example,{' '}
+          <A to="docs/ai-elements/chain-of-thought/#api-chainofthoughtheader">ChainOfThoughtHeader</A> takes the props
+          of TraceCollapsibleTrigger, and <A to="docs/components/trace/#api-tracecollapsibletrigger">its section</A>{' '}
+          lists them, the <Code>{'<button>'}</Code> element's among them.
         </P>
       </Section>
       <Section {...sections.mix}>
