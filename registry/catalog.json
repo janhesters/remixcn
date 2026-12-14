@@ -1131,13 +1131,13 @@
       "dependsOn": [
         "theme",
         "styles",
-        "icons",
         "composite",
         "layer",
         "focus-scope",
         "anchor-position",
         "hover-intent",
         "portal",
+        "state",
         "top-layer"
       ],
       "upstreamImports": [

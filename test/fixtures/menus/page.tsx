@@ -24,6 +24,7 @@ import {
 } from '../../../registry/examples/menubar-example.tsx'
 import {
   NavigationMenuBasic,
+  NavigationMenuSectionLinks,
   NavigationMenuVertical,
   NavigationMenuWithIndicator,
 } from '../../../registry/examples/navigation-menu-example.tsx'
@@ -36,14 +37,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '#remixcn/ui/dropdown-menu.tsx'
-import {
-  NavigationMenu,
-  NavigationMenuContent,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  NavigationMenuTrigger,
-} from '#remixcn/ui/navigation-menu.tsx'
+import { navMenu } from '#remixcn/ui/navigation-menu.tsx'
 import { DropdownMenuParts, NavigationMenuNames, OpenDropdownMenu, OpenMenubar, OpenNavigationMenu } from './open.tsx'
 
 interface ScriptEntry {
@@ -286,6 +280,13 @@ export function MenuExamples(handle: Handle<{ stylesheets: string[]; script: Scr
               <NavigationMenuVertical />
             </Example>
             <Example
+              title="Section links"
+              name="navigation-section-links"
+              description="Each button is a link to its section's page until the script runs."
+            >
+              <NavigationMenuSectionLinks />
+            </Example>
+            <Example
               title="Landmark names"
               name="navigation-names"
               description="An open panel is a landmark named after its button and the menu, unless it has a name of its own."
@@ -342,20 +343,31 @@ export function MenuExamples(handle: Handle<{ stylesheets: string[]; script: Scr
               name="server-navigation"
               description="Its links work, and its button opens the panel natively."
             >
-              <NavigationMenu aria-label="Server only">
-                <NavigationMenuList>
-                  <NavigationMenuItem>
-                    <NavigationMenuTrigger>Reports</NavigationMenuTrigger>
-                    <NavigationMenuContent>
-                      <NavigationMenuLink href="#revenue">Revenue</NavigationMenuLink>
-                      <NavigationMenuLink href="#tax">Tax</NavigationMenuLink>
-                    </NavigationMenuContent>
-                  </NavigationMenuItem>
-                  <NavigationMenuItem>
-                    <NavigationMenuLink href="#settings">Settings</NavigationMenuLink>
-                  </NavigationMenuItem>
-                </NavigationMenuList>
-              </NavigationMenu>
+              <navMenu.Context>
+                <nav aria-label="Server only" mix={navMenu.root()}>
+                  <ul mix={navMenu.list()}>
+                    <li>
+                      <button mix={navMenu.trigger({ value: 'reports' })}>Reports</button>
+                      <navMenu.Portal>
+                        <div mix={navMenu.content({ value: 'reports' })}>
+                          <a href="#revenue" mix={navMenu.link()}>
+                            Revenue
+                          </a>
+                          <a href="#tax" mix={navMenu.link()}>
+                            Tax
+                          </a>
+                        </div>
+                      </navMenu.Portal>
+                    </li>
+                    <li>
+                      <a href="#settings" mix={navMenu.link()}>
+                        Settings
+                      </a>
+                    </li>
+                  </ul>
+                  <div mix={navMenu.viewport()} />
+                </nav>
+              </navMenu.Context>
             </Example>
           </div>
         </Section>

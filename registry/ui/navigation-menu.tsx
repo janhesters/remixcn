@@ -3,40 +3,44 @@
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn) and Base UI (MIT, Copyright (c) 2019 Material-UI SAS).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { attrs, createMixin, css, on, ref } from 'remix/component'
-import type { Handle, MixValue, Props } from 'remix/component'
+import type { Handle, MixInput, RemixNode } from 'remix/component'
 
 import { anchorPosition } from '#remixcn/lib/anchor-position.ts'
 import type { Align, Side } from '#remixcn/lib/anchor-position.ts'
 import { getNextIndex, isFocusableItem } from '#remixcn/lib/composite.ts'
 import { getTabbableElements } from '#remixcn/lib/focus-scope.ts'
 import { hoverIntent } from '#remixcn/lib/hover-intent.ts'
-import { ChevronDownIcon } from '#remixcn/lib/icons.tsx'
 import { dismissableLayer } from '#remixcn/lib/layer.ts'
 import { isUntouched, PopupPortal, portalTarget } from '#remixcn/lib/portal.tsx'
-import { directionOf, keptRadius, mergeStyles, transition } from '#remixcn/lib/styles.ts'
+import type { PortalTarget } from '#remixcn/lib/portal.tsx'
+import { controllable, createRegistry, defineChangeEvent, registerPart } from '#remixcn/lib/state.ts'
+import type { ChangeEventOf, Registry } from '#remixcn/lib/state.ts'
+import { directionOf, indicator, keptRadius, mergeStyles, transition } from '#remixcn/lib/styles.ts'
 import { createPopupExit } from '#remixcn/lib/top-layer.ts'
 
 // A navigation menu is a site's main links: a list of links and of buttons
 // that each show a panel of more links. It is no ARIA menu: the links stay
 // links, in the tab order, and a panel is a disclosure its button controls.
+// You render the <nav>, its <ul>, the buttons, panels and links, and give
+// them navMenu's roles inside a navMenu.Context; a button and its panel
+// share a `value`.
+//
 // Resting the pointer on a button opens its panel, and once one is open the
 // pointer opens the others at once. A click or Enter opens or closes a panel;
 // Arrow Down (Arrow Right when vertical) moves into it. The arrow keys move
 // between the list's buttons and links, and between the links of a panel.
 // Escape, a press elsewhere and focus leaving close it.
 //
-// Each panel is a native popover in the top layer, below its button. Once the
-// menu runs, the panels share one surface, NavigationMenuPositioner: it sits
-// below the open panel, takes its size, and grows, shrinks and moves as
-// another panel opens. Without JavaScript, a button opens its panel natively,
-// in the middle of the screen, with a surface of its own, and every link works.
+// Each panel is a native popover in the top layer, below its button. With
+// navMenu.viewport(), the panels share one surface that takes the open
+// panel's size and moves as another opens. Without JavaScript, every link
+// works, a trigger on a <button> opens its panel natively, and a trigger on
+// an <a href> is a link to its section's page until the script runs.
 //
-// Once it runs, in Remix 3.4.0 and later, each panel moves into a portal at
-// the end of the page, or of the dialog, popover or form around its button:
-// see portal.tsx. Tab still moves from a button into its open panel and on
-// to the next button, as if the panel sat in its item. The list, its links
-// and the shared surface stay where they are, and a panel the browser opened
-// or focused before the menu ran stays in its item.
+// Once it runs, navMenu.Portal moves its panel to the end of the page, or of
+// the dialog, popover or form around its button (see portal.tsx). Tab still
+// moves from a button into its open panel and on to the next button, and a
+// panel the browser opened or focused before the menu ran stays in its item.
 
 export type NavigationMenuValueChangeReason =
   | 'trigger-press'
@@ -48,32 +52,19 @@ export type NavigationMenuValueChangeReason =
   | 'link-press'
   | 'trigger-removed'
 
-export const navigationMenuValueChangeType = 'remixcn:navigation-menu-value-change' as const
-
 /**
- * Dispatched on the navigation menu before another panel opens or the open one
- * closes. `value` is the open item's value, or `null` when every panel closes.
- * Cancel it to keep things as they are. It takes the place of Base UI's
- * `onValueChange`.
+ * Dispatched on the `<nav>` before another panel opens or the open one closes,
+ * with `value` (`null` when every panel closes), `reason` and `cause`, the
+ * event that asked, if any. It bubbles; cancel it to keep things as they are.
  */
-export class NavigationMenuValueChangeEvent extends Event {
-  readonly value: string | null
-  readonly reason: NavigationMenuValueChangeReason
-  readonly cause: Event | undefined
+export const NavigationMenuValueChangeEvent = defineChangeEvent(
+  'remixcn:navigation-menu-value-change',
+  (value: string | null, reason: NavigationMenuValueChangeReason, cause?: Event) => ({ value, reason, cause }),
+)
+export type NavigationMenuValueChangeEvent = ChangeEventOf<typeof NavigationMenuValueChangeEvent>
 
-  constructor(value: string | null, reason: NavigationMenuValueChangeReason, cause?: Event) {
-    super(navigationMenuValueChangeType, { cancelable: true })
-    this.value = value
-    this.reason = reason
-    this.cause = cause
-  }
-}
-
-declare global {
-  interface HTMLElementEventMap {
-    [navigationMenuValueChangeType]: NavigationMenuValueChangeEvent
-  }
-}
+/** Listens for NavigationMenuValueChangeEvent on the element it's mixed into and inside it. */
+export const onNavigationMenuValueChange = NavigationMenuValueChangeEvent.on
 
 type Orientation = 'horizontal' | 'vertical'
 
@@ -84,32 +75,7 @@ interface Placement {
   alignOffset: number
 }
 
-interface RootApi {
-  value: string | null
-  running: boolean
-  orientation: Orientation
-  delay: number
-  closeDelay: number
-  placement: Placement
-  /** Which way the open panel's button lies from the one open before it, for an animation that follows. */
-  direction: 'left' | 'right' | undefined
-  openedBy: 'press' | 'hover' | null
-  element: HTMLElement | null
-  /** The shared surface the open panel shows on, while a NavigationMenuPositioner runs. */
-  positioner: HTMLElement | null
-  /** The `<nav>`'s accessible name, which a panel in a portal adds to its button's, such as Reports in Billing. */
-  name: { 'aria-label'?: string; 'aria-labelledby'?: string }
-  /** Whether a panel renders through a portal: one the browser opened or focused before the menu ran stays in place. */
-  portals(content: HTMLElement | null): boolean
-  /** Registers the NavigationMenuPositioner's element until `signal` aborts. */
-  attachPositioner(node: HTMLElement, signal: AbortSignal): void
-  /** Asks to open the item with `value`, or to close every panel with `null`. Returns whether it changes. */
-  setValue(value: string | null, reason: NavigationMenuValueChangeReason, cause?: Event): boolean
-  /** Keeps a panel the pointer opened open after the pointer leaves, as a click on its button does. */
-  keepOpen(): void
-}
-
-interface ItemApi {
+interface ItemState {
   value: string
   /** The id the button renders: its own `id`, or `generatedTriggerId`. */
   triggerId: string
@@ -121,25 +87,57 @@ interface ItemApi {
   triggerLabelledBy: string | undefined
 }
 
+type Control = { kind: 'trigger'; value: string } | { kind: 'link' }
+
+interface MenuState {
+  /** The open item's value, or `null`: always `null` until the script runs. */
+  readonly value: string | null
+  readonly running: boolean
+  readonly orientation: Orientation
+  readonly delay: number
+  readonly closeDelay: number
+  readonly placement: Placement
+  /** Which way the open panel's button lies from the one open before it, for an animation that follows. */
+  readonly direction: 'left' | 'right' | undefined
+  readonly openedBy: 'press' | 'hover' | null
+  /** The `<nav>` that takes navMenu.root(). */
+  root: HTMLElement | null
+  /** The shared surface the open panel shows on, while a navMenu.viewport() runs. */
+  readonly viewport: HTMLElement | null
+  /** The `<nav>`'s accessible name, which a panel in a portal adds to its button's, such as Reports in Billing. */
+  name: { 'aria-label'?: string; 'aria-labelledby'?: string }
+  /** The list's buttons and links, and the panels' links, in document order. */
+  readonly controls: Registry<Control>
+  /** The state of the item with `value`, which its button and panel share. */
+  item(value: string): ItemState
+  /** Whether a panel renders through a portal: one the browser opened or focused before the menu ran stays in place. */
+  portals(content: HTMLElement | null): boolean
+  /** Starts running the menu, once its parts are in the document. */
+  start(): void
+  /** Registers the viewport's element until `signal` aborts. */
+  attachViewport(node: HTMLElement, signal: AbortSignal): void
+  /** Asks to open the item with `value`, or to close every panel with `null`. Returns whether it changes. */
+  setValue(value: string | null, reason: NavigationMenuValueChangeReason, cause?: Event): boolean
+  /** Keeps a panel the pointer opened open after the pointer leaves, as a click on its button does. */
+  keepOpen(): void
+}
+
 /** A name or id prop with text, or `undefined` for an omitted, empty or whitespace-only one. */
-const nonblank = (value: string | undefined) => (value?.trim() ? value : undefined)
+const nonblank = (value: unknown) => (typeof value === 'string' && value.trim() ? value : undefined)
 
-function useRoot(handle: { context: { get(type: unknown): unknown } }, part: string) {
-  let api = handle.context.get(NavigationMenu) as RootApi | undefined
-  if (!api) throw new Error(`${part} must be inside a NavigationMenu`)
-  return api
+/** A value as a part of an id: letters, digits and hyphens stay, and every other character becomes its code. */
+const idPart = (value: string) => value.replace(/[^A-Za-z0-9-]/g, (char) => `_${char.codePointAt(0)!.toString(16)}`)
+
+function useMenu(handle: { context: { get(type: unknown): unknown } }, part: string) {
+  let menu = handle.context.get(NavigationMenuContext) as MenuState | undefined
+  if (!menu) throw new Error(`${part} must be inside a navMenu.Context`)
+  return menu
 }
 
-function useItem(handle: { context: { get(type: unknown): unknown } }, part: string) {
-  let item = handle.context.get(NavigationMenuItem) as ItemApi | undefined
-  if (!item) throw new Error(`${part} must be inside a NavigationMenuItem`)
-  return item
-}
-
-export interface NavigationMenuProps extends Omit<Props<'nav'>, 'defaultValue'> {
+export interface NavigationMenuContextProps {
   /** The open item's value, or `null` with every panel closed, for a menu you control. Update it from `NavigationMenuValueChangeEvent`. */
   value?: string | null
-  /** The value of the item whose panel starts open. */
+  /** The value of the item whose panel starts open, once the script runs. */
   defaultValue?: string | null
   /** Milliseconds the pointer rests on a button before its panel opens (defaults to `50`). */
   delay?: number
@@ -155,15 +153,228 @@ export interface NavigationMenuProps extends Omit<Props<'nav'>, 'defaultValue'> 
   align?: Align
   /** Shift away from the aligned edge, in pixels (defaults to `0`). */
   alignOffset?: number
-  /**
-   * Whether the menu renders a NavigationMenuPositioner after its children,
-   * the surface every panel shares (defaults to `true`). Turn it off to place
-   * and style your own, or to give each panel its own surface.
-   */
-  viewport?: boolean
+  children?: RemixNode
 }
 
-const rootStyles = css({
+/**
+ * Holds which panel is open, the menu's direction, delays and placement,
+ * which every part shares. It renders no element.
+ */
+function NavigationMenuContext(handle: Handle<NavigationMenuContextProps, MenuState>) {
+  let running = false
+  let direction: 'left' | 'right' | undefined
+  let openedBy: 'press' | 'hover' | null = null
+  let viewport: HTMLElement | null = null
+  let items = new Map<string, ItemState>()
+  // The panels in use when the menu started to run, decided once: moving mounts a panel anew.
+  let kept = new WeakSet<Element>()
+  let request: { reason: NavigationMenuValueChangeReason; cause: Event | undefined } = {
+    reason: 'trigger-press',
+    cause: undefined,
+  }
+  let controls = createRegistry<Control>({ signal: handle.signal })
+
+  let update = () => {
+    if (!handle.signal.aborted) void handle.update()
+  }
+
+  let value = controllable<string | null>({
+    value: () => handle.props.value,
+    defaultValue: handle.props.defaultValue ?? null,
+    change: (next) => new NavigationMenuValueChangeEvent(next, request.reason, request.cause),
+    update,
+  })
+
+  /** Which way the button of `next` lies from the button of `previous`, in the list's order on screen. */
+  function directionBetween(previous: string, next: string) {
+    let triggers = controls.entries().flatMap(({ item }) => (item.kind === 'trigger' ? [item.value] : []))
+    let after = triggers.indexOf(next) > triggers.indexOf(previous)
+    if (menu.root && directionOf(menu.root) === 'rtl') after = !after
+    return after ? ('right' as const) : ('left' as const)
+  }
+
+  let menu: MenuState = {
+    get value() {
+      return running ? value.value : null
+    },
+    get running() {
+      return running
+    },
+    get orientation() {
+      return handle.props.orientation ?? 'horizontal'
+    },
+    get delay() {
+      return handle.props.delay ?? 50
+    },
+    get closeDelay() {
+      return handle.props.closeDelay ?? 50
+    },
+    get placement() {
+      let { side, sideOffset = 8, align = 'start', alignOffset = 0 } = handle.props
+      return {
+        side: side ?? (menu.orientation === 'vertical' ? 'inline-end' : 'bottom'),
+        sideOffset,
+        align,
+        alignOffset,
+      }
+    },
+    get direction() {
+      return menu.value === null ? undefined : direction
+    },
+    get openedBy() {
+      return menu.value === null ? null : openedBy
+    },
+    root: null,
+    get viewport() {
+      return viewport
+    },
+    name: {},
+    controls,
+    item(key) {
+      let item = items.get(key)
+      if (item) return item
+      let id = `${handle.id}-${idPart(key)}`
+      item = {
+        value: key,
+        triggerId: `${id}-trigger`,
+        generatedTriggerId: `${id}-trigger`,
+        contentId: `${id}-content`,
+        trigger: null,
+        content: null,
+        triggerLabelledBy: undefined,
+      }
+      items.set(key, item)
+      return item
+    },
+    portals: (content) => !content || !kept.has(content),
+    start() {
+      if (running || handle.signal.aborted) return
+      // A panel the browser already opened natively stays open, now below its button.
+      let native = [...items.values()].find((item) => item.content?.matches(':popover-open'))?.value
+      for (let item of items.values()) if (item.content && !isUntouched(item.content)) kept.add(item.content)
+      running = true
+      if (native !== undefined) menu.setValue(native, 'trigger-press')
+      update()
+    },
+    attachViewport(node, signal) {
+      viewport = node
+      signal.addEventListener('abort', () => {
+        if (viewport !== node) return
+        viewport = null
+        update()
+      })
+      if (running) update()
+    },
+    setValue(next, reason, cause) {
+      if (handle.signal.aborted || !running) return false
+      let current = value.value
+      if (next === current) return false
+      request = { reason, cause }
+      let target: EventTarget = menu.root ?? menu.item(next ?? current!).trigger ?? new EventTarget()
+      let turn = next !== null && current !== null ? directionBetween(current, next) : undefined
+      if (!value.set(next, target)) return false
+      direction = turn
+      openedBy = next === null ? null : reason === 'trigger-hover' ? 'hover' : 'press'
+      // A controlled menu also renders again, so its parts learn what opened it.
+      update()
+      return true
+    },
+    keepOpen() {
+      if (menu.openedBy !== 'hover' || handle.signal.aborted) return
+      openedBy = 'press'
+      update()
+    },
+  }
+  handle.context.set(menu)
+
+  return () => handle.props.children
+}
+
+/**
+ * Holds the slot a panel inside navMenu.Portal fills with its item, so the
+ * portal knows which panel it moves.
+ */
+interface PortalSlot {
+  value: string | undefined
+}
+
+/**
+ * Moves the panel it holds to the end of the page, or of the dialog, popover
+ * or form around its button, once the script runs. Tab still moves from the
+ * button into the open panel and on to the next button. Out of the `<nav>`,
+ * the panel is a navigation landmark of its own, named after its button and
+ * the menu, such as Reports in Billing.
+ */
+function NavigationMenuPortal(handle: Handle<{ children?: RemixNode }, PortalSlot>) {
+  let slot: PortalSlot = { value: undefined }
+  handle.context.set(slot)
+
+  return () => {
+    let menu = useMenu(handle, 'navMenu.Portal')
+    let item = slot.value === undefined ? null : menu.item(slot.value)
+    let target = item ? panelTarget(menu, item) : null
+    let connector = target && item ? portalConnector(menu, item) : null
+
+    return (
+      <PopupPortal
+        target={target}
+        surface={() => item?.content ?? null}
+        tabOrder={item !== null && menu.value === item.value}
+      >
+        {connector ? (
+          <span id={connector.id} hidden>
+            {connector.text}
+          </span>
+        ) : null}
+        {handle.props.children}
+      </PopupPortal>
+    )
+  }
+}
+
+function panelTarget(menu: MenuState, item: ItemState): PortalTarget | null {
+  return menu.running && menu.portals(item.content) ? portalTarget(item.trigger) : null
+}
+
+const idrefs = (value: string | undefined) => value?.trim().split(/\s+/).filter(Boolean) ?? []
+
+/** The hidden word between a moved panel's button and the menu's name: `in`, or `in Billing` for a menu named by `aria-label`. */
+function portalConnector(menu: MenuState, item: ItemState) {
+  let labelled = idrefs(menu.name['aria-labelledby']).length > 0
+  let label = menu.name['aria-label']?.trim()
+  let text = labelled ? 'in' : label ? `in ${label}` : null
+  return text ? { id: `${item.contentId}-name`, text } : null
+}
+
+/**
+ * The elements the button's `aria-labelledby` names that exist in its
+ * document or shadow root, in their order, or the button itself when none
+ * does, so the name falls back to its `aria-label` or text, as the button's own does.
+ */
+function triggerLabels(item: ItemState) {
+  let tree = item.trigger?.getRootNode() as Document | ShadowRoot | undefined
+  let found = idrefs(item.triggerLabelledBy).filter((id) => tree?.getElementById?.(id))
+  return found.length > 0 ? found : [item.triggerId]
+}
+
+/**
+ * The name of a panel in a portal: its button's, then `in` and the menu's,
+ * such as Reports in Billing, or the button's alone in an unnamed menu. It
+ * points at each element that names them, since a name never follows the
+ * `aria-labelledby` of an element it points at.
+ */
+function portalName(menu: MenuState, item: ItemState) {
+  let connector = portalConnector(menu, item)
+  let buttonLabels = triggerLabels(item)
+  return {
+    labelledBy: [...buttonLabels, ...(connector ? [connector.id] : []), ...idrefs(menu.name['aria-labelledby'])].join(
+      ' ',
+    ),
+    buttonLabels: buttonLabels.join(' '),
+  }
+}
+
+const rootRule = css({
   position: 'relative',
   display: 'flex',
   flex: '1 1 auto',
@@ -173,140 +384,39 @@ const rootStyles = css({
   '&[data-orientation="vertical"]': { flexDirection: 'column', alignItems: 'stretch' },
 })
 
+const rootRole = createMixin<HTMLElement>((handle) => (props) => {
+  let menu = useMenu(handle, 'navMenu.root()')
+  if (!menu.running) handle.queueTask(() => menu.start())
+  menu.name = { 'aria-label': nonblank(props['aria-label']), 'aria-labelledby': nonblank(props['aria-labelledby']) }
+
+  return (
+    <handle.element
+      data-orientation={menu.orientation}
+      data-open={menu.value !== null ? '' : undefined}
+      mix={[
+        attrs({ 'data-slot': 'navigation-menu' }),
+        ref((node, signal) => {
+          menu.root = node
+          signal.addEventListener('abort', () => {
+            if (menu.root === node) menu.root = null
+          })
+        }),
+      ]}
+    />
+  )
+})
+
 /**
- * The navigation: a native `<nav>` landmark around a NavigationMenuList. Give
- * it an `aria-label` when the page has more than one.
+ * Makes the element you render the navigation, such as
+ * `<nav aria-label="Main" mix={navMenu.root()}>`. Give it an `aria-label`
+ * when the page has more than one `<nav>`. It holds the list, and the
+ * viewport and indicator when you render them.
  */
-export function NavigationMenu(handle: Handle<NavigationMenuProps, RootApi>) {
-  let uncontrolled = handle.props.defaultValue ?? null
-  // The panels in use when the menu started to run, decided once: moving mounts a panel anew.
-  let kept = new WeakSet<Element>()
-
-  let api: RootApi = {
-    value: null,
-    running: false,
-    orientation: 'horizontal',
-    delay: 50,
-    closeDelay: 50,
-    placement: { side: 'bottom', sideOffset: 8, align: 'start', alignOffset: 0 },
-    direction: undefined,
-    openedBy: null,
-    element: null,
-    positioner: null,
-    name: {},
-    portals: (content) => !content || !kept.has(content),
-    attachPositioner(node, signal) {
-      api.positioner = node
-      signal.addEventListener('abort', () => {
-        if (api.positioner !== node) return
-        api.positioner = null
-        if (!handle.signal.aborted) void handle.update()
-      })
-      if (api.running) void handle.update()
-    },
-    setValue(value, reason, cause) {
-      if (handle.signal.aborted || !api.running) return false
-      let current = handle.props.value === undefined ? uncontrolled : handle.props.value
-      if (value === current) return false
-      let event = new NavigationMenuValueChangeEvent(value, reason, cause)
-      api.element?.dispatchEvent(event)
-      if (event.defaultPrevented) return false
-      api.direction = value !== null && current !== null ? directionBetween(current, value) : undefined
-      if (value !== null) api.openedBy = reason === 'trigger-hover' ? 'hover' : 'press'
-      if (handle.props.value === undefined) uncontrolled = value
-      void handle.update()
-      return true
-    },
-    keepOpen() {
-      if (api.openedBy !== 'hover' || handle.signal.aborted) return
-      api.openedBy = 'press'
-      void handle.update()
-    },
-  }
-  handle.context.set(api)
-
-  /** This menu's own panels, not those of a navigation menu inside one. */
-  function panels() {
-    let root = api.element
-    return [...(root?.querySelectorAll<HTMLElement>('[data-slot="navigation-menu-content"]') ?? [])].filter(
-      (content) => content.closest('[data-slot="navigation-menu"]') === root,
-    )
-  }
-
-  /** The value of this menu's item whose panel the browser opened natively, before the menu ran. */
-  function nativelyOpen() {
-    let root = api.element
-    let panel = panels().find((content) => content.matches(':popover-open'))
-    if (!panel || !root) return undefined
-    let trigger = [...root.querySelectorAll<HTMLElement>('[data-slot="navigation-menu-trigger"]')].find(
-      (button) => button.getAttribute('aria-controls') === panel.id,
-    )
-    return trigger?.dataset.value
-  }
-
-  /** Which way the button of `next` lies from the button of `previous`, on screen. */
-  function directionBetween(previous: string, next: string) {
-    let triggers = api.element
-      ? [...api.element.querySelectorAll<HTMLElement>('[data-slot="navigation-menu-trigger"]')]
-      : []
-    let index = (value: string) => triggers.findIndex((trigger) => trigger.dataset.value === value)
-    let after = index(next) > index(previous)
-    if (api.element && directionOf(api.element) === 'rtl') after = !after
-    return after ? ('right' as const) : ('left' as const)
-  }
-
-  return () => {
-    let {
-      value,
-      defaultValue: _defaultValue,
-      delay = 50,
-      closeDelay = 50,
-      orientation = 'horizontal',
-      side = orientation === 'vertical' ? 'inline-end' : 'bottom',
-      sideOffset = 8,
-      align = 'start',
-      alignOffset = 0,
-      viewport = true,
-      children,
-      mix,
-      ...props
-    } = handle.props
-    if (!api.running) {
-      handle.queueTask(() => {
-        // A panel the browser already opened natively stays open, now below its button.
-        if (handle.props.value === undefined) uncontrolled = nativelyOpen() ?? uncontrolled
-        for (let content of panels()) if (!isUntouched(content)) kept.add(content)
-        api.running = true
-        void handle.update()
-      })
-    }
-    api.value = api.running ? (value === undefined ? uncontrolled : value) : null
-    if (api.value === null) {
-      api.openedBy = null
-      api.direction = undefined
-    }
-    api.orientation = orientation
-    api.delay = delay
-    api.closeDelay = closeDelay
-    api.placement = { side, sideOffset, align, alignOffset }
-    api.name = { 'aria-label': props['aria-label'], 'aria-labelledby': props['aria-labelledby'] }
-
-    return (
-      <nav
-        data-slot="navigation-menu"
-        data-orientation={orientation}
-        data-open={api.value !== null ? '' : undefined}
-        {...props}
-        mix={[rootStyles, mix, ref((node) => (api.element = node))]}
-      >
-        {children}
-        {viewport ? <NavigationMenuPositioner /> : null}
-      </nav>
-    )
-  }
+function navigationMenuRoot(): MixInput<HTMLElement> {
+  return [rootRule, rootRole()]
 }
 
-const listStyles = css({
+const listRule = css({
   display: 'flex',
   flex: '1 1 auto',
   // Wraps rather than scrolling sideways on a narrow screen.
@@ -317,87 +427,68 @@ const listStyles = css({
   margin: 0,
   padding: 0,
   listStyle: 'none',
-  ':where([data-orientation="vertical"]) > &': { flexDirection: 'column', alignItems: 'stretch' },
+  '&[data-orientation="vertical"]': { flexDirection: 'column', alignItems: 'stretch' },
 })
 
-/** The buttons and links of the list itself, not those inside a panel. */
-function listControls(list: Element) {
-  return [
-    ...list.querySelectorAll<HTMLElement>('[data-slot="navigation-menu-trigger"], [data-slot="navigation-menu-link"]'),
-  ].filter((control) => !control.closest('[data-slot="navigation-menu-content"]') && isFocusableItem(control))
-}
-
-/** The list of items, a native `<ul>`. The arrow keys move between its buttons and links, past any the layout hides. */
-export function NavigationMenuList(handle: Handle<Props<'ul'>>) {
-  return () => {
-    let root = useRoot(handle, 'NavigationMenuList')
-    let { mix, ...props } = handle.props
-
-    return (
-      <ul
-        data-slot="navigation-menu-list"
-        data-orientation={root.orientation}
-        {...props}
-        mix={[
-          listStyles,
-          mix,
-          on('keydown', (event) => {
-            if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return
-            let list = event.currentTarget as HTMLElement
-            let controls = listControls(list)
-            let current = controls.indexOf(event.target as HTMLElement)
-            if (current === -1) return
-            let next = getNextIndex(
-              event.key,
-              current,
-              controls.map((control) => control.matches(':disabled')),
-              { orientation: root.orientation, dir: directionOf(list) },
-            )
-            if (next === undefined) return
-            event.preventDefault()
-            controls[next]?.focus()
-          }),
-        ]}
-      />
+/** The buttons and links of `list` itself, not those inside a panel. */
+function listControls(menu: MenuState, list: Element) {
+  return menu.controls
+    .entries()
+    .map((entry) => entry.node as HTMLElement)
+    .filter(
+      (control) =>
+        list.contains(control) && !control.closest('[data-slot="navigation-menu-content"]') && isFocusableItem(control),
     )
-  }
 }
 
-const itemStyles = css({ position: 'relative' })
+const listRole = createMixin<HTMLElement>((handle) => () => {
+  let menu = useMenu(handle, 'navMenu.list()')
 
-export interface NavigationMenuItemProps extends Props<'li'> {
-  /** Names the item for a menu whose open item you control (defaults to a unique id). */
-  value?: string
-}
+  return (
+    <handle.element
+      data-orientation={menu.orientation}
+      mix={[
+        attrs({ 'data-slot': 'navigation-menu-list' }),
+        on('keydown', (event) => {
+          if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return
+          let list = event.currentTarget as HTMLElement
+          let controls = listControls(menu, list)
+          let current = controls.indexOf(event.target as HTMLElement)
+          if (current === -1) return
+          let next = getNextIndex(
+            event.key,
+            current,
+            controls.map((control) => control.matches(':disabled')),
+            { orientation: menu.orientation, dir: directionOf(list) },
+          )
+          if (next === undefined) return
+          event.preventDefault()
+          controls[next]?.focus()
+        }),
+      ]}
+    />
+  )
+})
 
-/** One entry of the list, a native `<li>`: a link, or a button with its panel. */
-export function NavigationMenuItem(handle: Handle<NavigationMenuItemProps, ItemApi>) {
-  let item: ItemApi = {
-    value: handle.id,
-    triggerId: `${handle.id}-trigger`,
-    generatedTriggerId: `${handle.id}-trigger`,
-    contentId: `${handle.id}-content`,
-    trigger: null,
-    content: null,
-    triggerLabelledBy: undefined,
-  }
-  handle.context.set(item)
-
-  return () => {
-    useRoot(handle, 'NavigationMenuItem')
-    let { value = handle.id, mix, ...props } = handle.props
-    item.value = value
-
-    return <li data-slot="navigation-menu-item" {...props} mix={[itemStyles, mix]} />
-  }
+/**
+ * Makes the element you render the list of items, a native `<ul>` of `<li>`s:
+ * `<ul mix={navMenu.list()}>`. The arrow keys move between its buttons and
+ * links, past any the layout hides.
+ */
+function navigationMenuList(): MixInput<HTMLElement> {
+  return [listRule, listRole()]
 }
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 
+// The chevron's size and its gap to the button's text.
+const chevronSize = '0.75rem'
+
 // Buttons, the links styled like them, and the links in a panel share one
-// rule, so a link that takes navigationMenuTriggerStyle() looks like a button
-// wherever the two rules first render.
-const controlStyles = css(
+// rule, so a link that takes navMenu.triggerStyle() looks like a button
+// wherever the two rules first render. A button draws its chevron in its own
+// ::after, so it needs no icon child.
+const controlRule = css(
   mergeStyles(
     {
       boxSizing: 'border-box',
@@ -422,6 +513,7 @@ const controlStyles = css(
         paddingBlock: space(2),
         fontWeight: 500,
       },
+      '&[data-slot="navigation-menu-trigger"]': { paddingInlineEnd: `calc(${space(5)} + ${chevronSize})` },
       '&[data-popup-open]': { backgroundColor: 'color-mix(in oklab, var(--muted) 50%, transparent)' },
       '&[data-popup-open]:hover': { backgroundColor: 'var(--muted)' },
       '&:disabled': { opacity: 0.5, pointerEvents: 'none' },
@@ -438,139 +530,194 @@ const controlStyles = css(
   ),
 )
 
-/** Makes a link look like the list's buttons, such as a link beside them: `mix={navigationMenuTriggerStyle()}`. */
-export function navigationMenuTriggerStyle(): MixValue {
-  return [controlStyles, attrs({ 'data-trigger-style': '' })]
-}
-
-const chevronStyles = css(
+const chevronRule = css(
   mergeStyles(
-    {
-      display: 'inline-flex',
-      position: 'relative',
-      top: '1px',
-      marginInlineStart: space(-0.5),
-      '& svg': { width: '0.75rem', height: '0.75rem' },
-      ':where([data-popup-open]) > &': { transform: 'rotate(180deg)' },
-    },
-    transition('transform'),
+    indicator('chevron', { size: chevronSize, when: '&[data-popup-open]', place: { inlineEnd: space(4) } }),
+    // A pixel below the middle, as shadcn's chevron sits.
+    { '&::after': { top: '2px' } },
   ),
 )
 
 /**
- * A native button that opens and closes its item's panel, with a chevron that
- * turns while it's open. Until the browser runs it, it opens the panel natively.
+ * Gives a link the look of the list's buttons, such as a link beside them:
+ * `<a href="/docs" mix={[navMenu.link(), navMenu.triggerStyle()]}>`.
  */
-export function NavigationMenuTrigger(handle: Handle<Props<'button'>>) {
+function navigationMenuTriggerStyle(): MixInput<HTMLElement> {
+  return [controlRule, attrs({ 'data-trigger-style': '' })]
+}
+
+export interface NavigationMenuTriggerOptions {
+  /** The item it opens, which its panel's navMenu.content() names too. */
+  value: string
+}
+
+/**
+ * Keeps the element a part renders on the item its options name now, so a
+ * changed `value` moves it to that item. `removed` runs with the item the
+ * element leaves when it goes.
+ */
+function itemElement(key: 'trigger' | 'content', removed?: (item: ItemState) => void) {
+  let host: HTMLElement | null = null
+  let bound: ItemState | null = null
+  return {
+    bind(item: ItemState) {
+      if (bound && bound !== item && bound[key] === host) bound[key] = null
+      bound = item
+      if (host) item[key] = host
+    },
+    attach(node: HTMLElement, signal: AbortSignal) {
+      host = node
+      if (bound) bound[key] = node
+      signal.addEventListener('abort', () => {
+        if (host === node) host = null
+        let item = bound
+        if (!item || item[key] !== node) return
+        item[key] = null
+        removed?.(item)
+      })
+    },
+  }
+}
+
+/** Whether a click on a link should do what the browser does with it, such as open it in a new tab. */
+const opensElsewhere = (event: MouseEvent) =>
+  event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey
+
+const triggerRole = createMixin<HTMLElement, [options: NavigationMenuTriggerOptions]>((handle, type) => {
+  let button = type === 'button'
   // Whether the button was disabled when the pointer arrived, such as by a disabled fieldset around it.
   let disabledOnArrival = false
+  // Whether Space went down on a link trigger, which presses it when it comes up.
+  let spaceDown = false
+  let current: MenuState | undefined
+  let element = itemElement('trigger', (item) =>
+    queueMicrotask(() => {
+      if (!item.trigger && current?.value === item.value) current.setValue(null, 'trigger-removed')
+    }),
+  )
 
-  return () => {
-    let root = useRoot(handle, 'NavigationMenuTrigger')
-    let item = useItem(handle, 'NavigationMenuTrigger')
-    let { id, type = 'button', disabled, children, mix, ...props } = handle.props
-    let open = root.value === item.value
-    item.triggerId = nonblank(id) ?? item.generatedTriggerId
-    item.triggerLabelledBy = props['aria-labelledby']
+  return ({ value }, props) => {
+    let menu = useMenu(handle, 'navMenu.trigger()')
+    current = menu
+    if (!menu.running) handle.queueTask(() => menu.start())
+    let item = menu.item(value)
+    element.bind(item)
+    let open = menu.value === item.value
+    let hoverOwned = open && menu.openedBy !== 'press'
+    let disabled = Boolean(props.disabled)
+    item.triggerId = nonblank(props.id) ?? item.generatedTriggerId
+    item.triggerLabelledBy = nonblank(props['aria-labelledby'])
 
     return (
-      <button
-        data-slot="navigation-menu-trigger"
-        {...props}
+      <handle.element
         id={item.triggerId}
-        type={type}
-        disabled={disabled}
         data-value={item.value}
         aria-controls={item.contentId}
         // Until it runs, the browser reports the state of a popovertarget button itself.
-        aria-expanded={root.running ? (open ? 'true' : 'false') : undefined}
+        aria-expanded={menu.running ? (open ? 'true' : 'false') : undefined}
         data-popup-open={open ? '' : undefined}
-        popovertarget={root.running || disabled ? undefined : item.contentId}
+        // A link to the section's page until it runs, a button that shows its panel once it does.
+        role={!button && menu.running ? 'button' : undefined}
+        popovertarget={button && !menu.running && !disabled ? item.contentId : undefined}
         mix={[
-          controlStyles,
-          mix,
-          ref((node, signal) => {
-            item.trigger = node
-            signal.addEventListener('abort', () => {
-              if (item.trigger !== node) return
-              item.trigger = null
-              queueMicrotask(() => {
-                if (!item.trigger && root.value === item.value) root.setValue(null, 'trigger-removed')
-              })
-            })
-          }),
+          attrs({ 'data-slot': 'navigation-menu-trigger', ...(button ? { type: 'button' } : null) }),
+          registerPart(menu.controls, { kind: 'trigger', value: item.value } as Control),
+          ref(element.attach),
           on('click', (event) => {
-            if (event.defaultPrevented) return
+            if (event.defaultPrevented || !menu.running) return
+            if (!button) {
+              // A link opened in a new tab or window still goes to its section.
+              if (opensElsewhere(event)) return
+              event.preventDefault()
+            }
             // A click on a panel the pointer opened keeps it open.
-            if (open && root.openedBy === 'hover') {
-              root.keepOpen()
+            if (open && menu.openedBy === 'hover') {
+              menu.keepOpen()
               return
             }
-            root.setValue(open ? null : item.value, 'trigger-press', event)
+            menu.setValue(open ? null : item.value, 'trigger-press', event)
           }),
           on('keydown', (event) => {
-            if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return
+            if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || !menu.running) return
+            // A link that acts as a button takes Space as one does: once, on its release.
+            if (!button && event.key === ' ') {
+              event.preventDefault()
+              if (!event.repeat) spaceDown = true
+              return
+            }
             let inward =
-              root.orientation === 'vertical'
+              menu.orientation === 'vertical'
                 ? directionOf(event.currentTarget as Element) === 'rtl'
                   ? 'ArrowLeft'
                   : 'ArrowRight'
                 : 'ArrowDown'
             if (event.key !== inward) return
             event.preventDefault()
-            if (!open) root.setValue(item.value, 'list-navigation', event)
+            if (!open) menu.setValue(item.value, 'list-navigation', event)
             // Once the panel shows, its first link takes focus.
             requestAnimationFrame(() => {
               if (item.content?.matches(':popover-open')) getTabbableElements(item.content)[0]?.focus()
             })
           }),
-          on('focusout', (event) => closeOnFocusOut(root, item, event)),
+          on('keyup', (event) => {
+            if (button || event.key !== ' ' || !spaceDown) return
+            spaceDown = false
+            if (menu.running) (event.currentTarget as HTMLElement).click()
+          }),
+          on('focusout', (event) => {
+            spaceDown = false
+            closeOnFocusOut(menu, item, event)
+          }),
           // A disabled fieldset disables the button without a prop, so hover checks the button itself,
           // when the pointer arrives and again when the delay ends.
           on(
             'pointerenter',
             (event) => {
-              disabledOnArrival = (event.currentTarget as HTMLButtonElement).matches(':disabled')
+              disabledOnArrival = (event.currentTarget as HTMLElement).matches(':disabled')
             },
             true,
           ),
-          // A panel a press opened stays open wherever the pointer goes.
-          disabled || (open && root.openedBy === 'press')
-            ? undefined
-            : hoverIntent({
-                open,
-                // Once a panel is open, the pointer opens the next at once.
-                delay: () => (root.value !== null ? 0 : root.delay),
-                closeDelay: root.closeDelay,
-                openOnFocus: false,
-                popup: () => item.content,
-                onOpenChange: (next, reason, event) => {
-                  // Rendering again tells the hover intent it stays closed, so the next arrival asks anew.
-                  if (next && (disabledOnArrival || item.trigger?.matches(':disabled'))) return void handle.update()
-                  if (next) root.setValue(item.value, 'trigger-hover', event)
-                  else if (root.value === item.value) {
-                    root.setValue(null, reason === 'focus-out' ? 'focus-out' : 'trigger-hover', event)
-                  }
-                },
-              }),
+          hoverIntent({
+            // A panel a press opened stays open wherever the pointer goes, so the hover intent never owns it.
+            open: hoverOwned,
+            disabled: disabled || (open && !hoverOwned),
+            // Once a panel is open, the pointer opens the next at once.
+            delay: () => (menu.value !== null ? 0 : menu.delay),
+            closeDelay: menu.closeDelay,
+            openOnFocus: false,
+            popup: () => item.content,
+            onOpenChange: (next, reason, event) => {
+              // Rendering again tells the hover intent it stays closed, so the next arrival asks anew.
+              if (next && (disabledOnArrival || item.trigger?.matches(':disabled'))) return void handle.update()
+              if (next) menu.setValue(item.value, 'trigger-hover', event)
+              else if (menu.value === item.value) {
+                menu.setValue(null, reason === 'focus-out' ? 'focus-out' : 'trigger-hover', event)
+              }
+            },
+          }),
         ]}
-      >
-        {children}
-        <span aria-hidden="true" mix={chevronStyles}>
-          <ChevronDownIcon />
-        </span>
-      </button>
+      />
     )
   }
+})
+
+/**
+ * Makes the element you render the button that opens and closes the panel of
+ * the same `value`, with a chevron that turns while it's open. Until the
+ * script runs, a `<button>` opens its panel natively and an `<a href>` is a
+ * link to its section; once it runs, the link shows the panel instead.
+ */
+function navigationMenuTrigger(options: NavigationMenuTriggerOptions): MixInput<HTMLElement> {
+  return [controlRule, chevronRule, triggerRole(options)]
 }
 
 /** Closes an item's panel once focus leaves both its button and its panel. */
-function closeOnFocusOut(root: RootApi, item: ItemApi, event: FocusEvent) {
+function closeOnFocusOut(menu: MenuState, item: ItemState, event: FocusEvent) {
   // Without a next element, the window lost focus or a press elsewhere moved it: the layer decides.
   let next = event.relatedTarget
-  if (root.value !== item.value || !(next instanceof Node)) return
+  if (menu.value !== item.value || !(next instanceof Node)) return
   if (item.content?.contains(next) || item.trigger?.contains(next)) return
-  root.setValue(null, 'focus-out', event)
+  menu.setValue(null, 'focus-out', event)
 }
 
 // Shows the host in the top layer while open, and leaves it alone while
@@ -579,7 +726,7 @@ function closeOnFocusOut(root: RootApi, item: ItemApi, event: FocusEvent) {
 // also when the surface arrives while the host is open already. When the
 // whole menu closes, `exits`, the panel finishes its exit first; a panel
 // another one replaces goes at once.
-const topLayer = createMixin<HTMLElement, [open: boolean | null, below: () => HTMLElement | null, exits: boolean]>(
+const panelLayer = createMixin<HTMLElement, [open: boolean | null, below: () => HTMLElement | null, exits: boolean]>(
   (handle) => {
     let exit = createPopupExit()
     handle.signal.addEventListener('abort', () => exit.cancel())
@@ -630,7 +777,7 @@ const surfaceStyles = {
   boxShadow: 'var(--shadow-md)',
 }
 
-const contentStyles = css(
+const contentRule = css(
   mergeStyles(
     {
       boxSizing: 'border-box',
@@ -659,58 +806,23 @@ const contentStyles = css(
   ),
 )
 
-const idrefs = (value: string | undefined) => value?.trim().split(/\s+/).filter(Boolean) ?? []
-
-/**
- * The elements the button's `aria-labelledby` names that exist in its
- * document or shadow root, in their order, or the button itself when none
- * does, so the name falls back to its `aria-label` or text, as the button's own does.
- */
-function triggerLabels(item: ItemApi) {
-  let tree = item.trigger?.getRootNode() as Document | ShadowRoot | undefined
-  let found = idrefs(item.triggerLabelledBy).filter((id) => tree?.getElementById?.(id))
-  return found.length > 0 ? found : [item.triggerId]
+export interface NavigationMenuContentOptions {
+  /** The item it belongs to, which its button's navMenu.trigger() names too. */
+  value: string
 }
 
-/**
- * The name of a panel in a portal: its button's, then `in` and the menu's,
- * such as Reports in Billing, or the button's alone in an unnamed menu. It
- * points at each element that names them, since a name never follows the
- * `aria-labelledby` of an element it points at. `connector` is the text of
- * the hidden part between them.
- */
-function portalName(root: RootApi, item: ItemApi) {
-  let menu = idrefs(root.name['aria-labelledby'])
-  let label = root.name['aria-label']?.trim()
-  let connector = menu.length > 0 ? 'in' : label ? `in ${label}` : null
-  let connectorId = `${item.contentId}-name`
-  let buttonLabels = triggerLabels(item)
-  return {
-    labelledBy: [...buttonLabels, ...(connector ? [connectorId] : []), ...menu].join(' '),
-    buttonLabels: buttonLabels.join(' '),
-    connector,
-    connectorId,
-  }
-}
-
-/**
- * An item's panel: a native popover below its button, with the item's links.
- * It stays in the document while closed, hidden, so its links are in the
- * server HTML for crawlers and the button's aria-controls always resolves.
- * `data-activation-direction` says from which side its button was reached
- * when another panel was open, for an animation that follows.
- */
-export function NavigationMenuContent(handle: Handle<Omit<Props<'div'>, 'id'>>) {
+const contentRole = createMixin<HTMLElement, [options: NavigationMenuContentOptions]>((handle) => {
   let observer: MutationObserver | null = null
   let watched: Node | null = null
   // The button's label references the name it rendered last points at.
   let rendered = ''
+  let element = itemElement('content')
 
   /**
    * Renders again once the button's label references that exist change, as
    * they appear in or leave `tree`, its document or shadow root, until `null`.
    */
-  function follow(item: ItemApi, tree: Node | null) {
+  function follow(item: ItemState, tree: Node | null) {
     if (tree !== watched) {
       observer?.disconnect()
       watched = tree
@@ -723,100 +835,93 @@ export function NavigationMenuContent(handle: Handle<Omit<Props<'div'>, 'id'>>) 
     if (tree) refresh(item)
   }
 
-  function refresh(item: ItemApi) {
-    if (!handle.signal.aborted && triggerLabels(item).join(' ') !== rendered) void handle.update()
+  function refresh(item: ItemState) {
+    if (!signal.aborted && triggerLabels(item).join(' ') !== rendered) void handle.update()
   }
 
-  handle.signal.addEventListener('abort', () => observer?.disconnect())
+  // Readable only during setup and render, so the callbacks keep it.
+  let signal = handle.signal
+  signal.addEventListener('abort', () => observer?.disconnect())
 
-  return () => {
-    let root = useRoot(handle, 'NavigationMenuContent')
-    let item = useItem(handle, 'NavigationMenuContent')
-    let { mix, children, 'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledBy, ...props } = handle.props
-    let open = root.value === item.value
-    let target = root.running && root.portals(item.content) ? portalTarget(item.trigger) : null
+  return ({ value }, props) => {
+    let menu = useMenu(handle, 'navMenu.content()')
+    if (!menu.running) handle.queueTask(() => menu.start())
+    let item = menu.item(value)
+    element.bind(item)
+    let slot = handle.context.get(NavigationMenuPortal) as PortalSlot | undefined
+    if (slot) slot.value = value
+    let open = menu.value === item.value
+    let target = slot ? panelTarget(menu, item) : null
     // A blank name is no name, so the panel keeps the one it makes.
-    let label = nonblank(ariaLabel)
-    let labelledBy = nonblank(ariaLabelledBy)
-    let name = target && !label && !labelledBy ? portalName(root, item) : null
+    let named = Boolean(nonblank(props['aria-label']) || nonblank(props['aria-labelledby']))
+    let name = target && !named ? portalName(menu, item) : null
     rendered = name ? name.buttonLabels : ''
     // While its open panel names itself after the button's label references, it follows them.
     let following = Boolean(open && name && idrefs(item.triggerLabelledBy).length > 0)
     handle.queueTask(() => follow(item, following ? (item.trigger?.getRootNode() ?? null) : null))
 
     return (
-      <PopupPortal target={target} surface={() => item.content} tabOrder={open}>
-        <div
-          data-slot="navigation-menu-content"
-          {...target?.inherited}
-          // Out of the <nav>, its links stay in a landmark, as Base UI's Popup renders a nav, named after its button.
-          {...(target ? { role: 'navigation' } : null)}
-          {...props}
-          aria-label={label}
-          aria-labelledby={name ? name.labelledBy : labelledBy}
-          id={item.contentId}
-          popover={root.running ? 'manual' : 'auto'}
-          data-open={open ? '' : undefined}
-          data-closed={open ? undefined : ''}
-          data-activation-direction={open ? root.direction : undefined}
-          data-viewport={root.running && root.positioner ? '' : undefined}
-          mix={[
-            contentStyles,
-            mix,
-            ref((node, signal) => {
-              item.content = node
-              signal.addEventListener('abort', () => {
-                if (item.content === node) item.content = null
-              })
-            }),
-            topLayer(root.running ? open : null, () => root.positioner, root.value === null),
-            anchorPosition({ open, anchor: () => item.trigger, ...root.placement }),
-            dismissableLayer({
-              open,
-              trigger: () => item.trigger,
-              onDismiss: ({ reason, event }) => {
-                let content = item.content
-                let hadFocus = Boolean(content?.contains(content.ownerDocument.activeElement))
-                if (!root.setValue(null, reason === 'escape-key' ? 'escape-key' : 'outside-press', event)) return
-                if (reason === 'escape-key' && hadFocus) item.trigger?.focus()
-              },
-            }),
-            on('keydown', (event) => {
-              if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return
-              let content = event.currentTarget as HTMLElement
-              let links = getTabbableElements(content)
-              let current = links.indexOf(event.target as HTMLElement)
-              if (current === -1) return
-              let next = getNextIndex(
-                event.key,
-                current,
-                links.map(() => false),
-                {
-                  orientation: 'both',
-                  loop: false,
-                  dir: directionOf(content),
-                },
-              )
-              if (next === undefined) return
-              event.preventDefault()
-              links[next]?.focus()
-            }),
-            on('focusout', (event) => closeOnFocusOut(root, item, event)),
-          ]}
-        >
-          {name?.connector ? (
-            <span id={name.connectorId} hidden>
-              {name.connector}
-            </span>
-          ) : null}
-          {children}
-        </div>
-      </PopupPortal>
+      <handle.element
+        {...target?.inherited}
+        // Out of the <nav>, its links stay in a landmark, as Base UI's Popup renders a nav, named after its button.
+        role={target ? 'navigation' : undefined}
+        aria-label={nonblank(props['aria-label'])}
+        aria-labelledby={name ? name.labelledBy : nonblank(props['aria-labelledby'])}
+        id={item.contentId}
+        popover={menu.running ? 'manual' : 'auto'}
+        data-open={open ? '' : undefined}
+        data-closed={open ? undefined : ''}
+        data-activation-direction={open ? menu.direction : undefined}
+        data-viewport={menu.running && menu.viewport ? '' : undefined}
+        mix={[
+          attrs({ 'data-slot': 'navigation-menu-content' }),
+          ref(element.attach),
+          panelLayer(menu.running ? open : null, () => menu.viewport, menu.value === null),
+          anchorPosition({ open, anchor: () => item.trigger, ...menu.placement }),
+          dismissableLayer({
+            open,
+            trigger: () => item.trigger,
+            onDismiss: ({ reason, event }) => {
+              let content = item.content
+              let hadFocus = Boolean(content?.contains(content.ownerDocument.activeElement))
+              if (!menu.setValue(null, reason === 'escape-key' ? 'escape-key' : 'outside-press', event)) return
+              if (reason === 'escape-key' && hadFocus) item.trigger?.focus()
+            },
+          }),
+          on('keydown', (event) => {
+            if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return
+            let content = event.currentTarget as HTMLElement
+            let links = getTabbableElements(content)
+            let current = links.indexOf(event.target as HTMLElement)
+            if (current === -1) return
+            let next = getNextIndex(
+              event.key,
+              current,
+              links.map(() => false),
+              { orientation: 'both', loop: false, dir: directionOf(content) },
+            )
+            if (next === undefined) return
+            event.preventDefault()
+            links[next]?.focus()
+          }),
+          on('focusout', (event) => closeOnFocusOut(menu, item, event)),
+        ]}
+      />
     )
   }
+})
+
+/**
+ * Makes the element you render the panel of links of the button with the same
+ * `value`: a native popover below it, kept in the document while closed, so
+ * its links are in the server HTML. `data-activation-direction` says from
+ * which side another open panel switched to it.
+ */
+function navigationMenuContent(options: NavigationMenuContentOptions): MixInput<HTMLElement> {
+  return [contentRule, contentRole(options)]
 }
 
-const positionerStyles = css(
+const viewportRule = css(
   mergeStyles(
     {
       boxSizing: 'border-box',
@@ -825,13 +930,12 @@ const positionerStyles = css(
       maxWidth: 'var(--available-width, 100%)',
       margin: 0,
       padding: 0,
-      border: 'none',
-      backgroundColor: 'transparent',
+      ...surfaceStyles,
       overflow: 'visible',
       // The panel above it takes every press; where the surface reaches past it while it resizes,
       // presses reach the page.
       pointerEvents: 'none',
-      // Only while open: the browser hides a closed popover with display: none, which any display here would beat.
+      // Only while open, as on the panel.
       '&:popover-open': { display: 'block' },
       '@starting-style': { opacity: 0 },
       // It fades out with the panel as the menu closes.
@@ -842,13 +946,6 @@ const positionerStyles = css(
     transition('opacity', 'width', 'height'),
   ),
 )
-
-const popupStyles = css({
-  boxSizing: 'border-box',
-  width: '100%',
-  height: '100%',
-  ...surfaceStyles,
-})
 
 /**
  * Clips `panel` to the box of `surface` while the surface resizes to it, as
@@ -882,16 +979,7 @@ function clipToSurface(panel: HTMLElement, surface: HTMLElement): Animation | nu
   return clip
 }
 
-/**
- * The surface the open panel shows on, which every panel of the menu shares.
- * It sits below the open panel's button, takes the panel's size, and resizes
- * and moves as another panel opens. NavigationMenu renders one after its
- * children; with `viewport={false}`, place your own inside it, or none, and
- * each panel draws its own surface. It's decoration only: hidden from
- * assistive technology, it takes no presses, and without JavaScript it never
- * shows.
- */
-export function NavigationMenuPositioner(handle: Handle<Omit<Props<'div'>, 'popover' | 'children'>>) {
+const viewportRole = createMixin<HTMLElement>((handle) => {
   let element: HTMLElement | null = null
   let panel: HTMLElement | null = null
   let observer: ResizeObserver | null = null
@@ -917,11 +1005,11 @@ export function NavigationMenuPositioner(handle: Handle<Omit<Props<'div'>, 'popo
       return
     }
     instant = false
-    let positioner = element
+    let viewport = element
     // Once the browser has drawn the first size, later sizes resize.
     requestAnimationFrame(() =>
       requestAnimationFrame(() => {
-        if (!instant) positioner.removeAttribute('data-instant')
+        if (!instant) viewport.removeAttribute('data-instant')
       }),
     )
   }
@@ -946,18 +1034,11 @@ export function NavigationMenuPositioner(handle: Handle<Omit<Props<'div'>, 'popo
   })
 
   return () => {
-    let root = useRoot(handle, 'NavigationMenuPositioner')
-    let open = root.value !== null
-    let trigger = () =>
-      open && root.element
-        ? root.element.querySelector<HTMLElement>(
-            `[data-slot="navigation-menu-trigger"][data-value="${CSS.escape(root.value!)}"]`,
-          )
-        : null
+    let menu = useMenu(handle, 'navMenu.viewport()')
+    let open = menu.value !== null
+    let trigger = () => (menu.value !== null ? menu.item(menu.value).trigger : null)
     handle.queueTask(() => {
-      let button = trigger()
-      let controls = button?.getAttribute('aria-controls')
-      follow(controls ? button!.ownerDocument.getElementById(controls) : null)
+      follow(menu.value !== null ? menu.item(menu.value).content : null)
       // The open panel shows it; it fades out with the panel once every panel closes, and takes the next
       // one's size at once.
       if (!element) return
@@ -968,67 +1049,76 @@ export function NavigationMenuPositioner(handle: Handle<Omit<Props<'div'>, 'popo
       }
       if (element.matches(':popover-open')) exit.close(element)
     })
-    let { mix, ...props } = handle.props
 
     return (
-      <div
-        data-slot="navigation-menu-positioner"
+      <handle.element
         aria-hidden="true"
         data-open={open ? '' : undefined}
-        data-activation-direction={open ? root.direction : undefined}
-        {...props}
+        data-activation-direction={open ? menu.direction : undefined}
         popover="manual"
         mix={[
-          positionerStyles,
-          mix,
+          attrs({ 'data-slot': 'navigation-menu-viewport' }),
           ref((node, signal) => {
             element = node
             if (instant) node.setAttribute('data-instant', '')
-            root.attachPositioner(node, signal)
+            signal.addEventListener('abort', () => {
+              if (element === node) element = null
+            })
+            menu.attachViewport(node, signal)
           }),
-          anchorPosition({ open, anchor: trigger, ...root.placement }),
+          anchorPosition({ open, anchor: trigger, ...menu.placement }),
         ]}
-      >
-        <div data-slot="navigation-menu-popup" mix={popupStyles} />
-      </div>
+      />
     )
   }
+})
+
+/**
+ * Makes an empty element you render in the `<nav>` the surface every panel
+ * shares: below the open panel's button, at the panel's size, moving as
+ * another opens. Without one, each panel draws its own. It's decoration only,
+ * and without JavaScript it never shows.
+ */
+function navigationMenuViewport(): MixInput<HTMLElement> {
+  return [viewportRule, viewportRole()]
 }
 
-export interface NavigationMenuLinkProps extends Omit<Props<'a'>, 'href' | 'role'> {
-  /** Where the link goes. */
-  href?: string
+export interface NavigationMenuLinkOptions {
   /** Marks the link of the page you're on: `aria-current="page"` and `data-active`. */
   active?: boolean
   /** Whether following the link closes the open panel (defaults to `false`). */
   closeOnClick?: boolean
 }
 
-/** A native link, in the list or in a panel. `active` marks the current page for assistive technology too. */
-export function NavigationMenuLink(handle: Handle<NavigationMenuLinkProps>) {
-  return () => {
-    let root = useRoot(handle, 'NavigationMenuLink')
-    let { active = false, closeOnClick = false, mix, ...props } = handle.props
+const linkRole = createMixin<HTMLElement, [options: NavigationMenuLinkOptions]>((handle) => (options) => {
+  let menu = useMenu(handle, 'navMenu.link()')
+  let { active = false, closeOnClick = false } = options
 
-    return (
-      <a
-        data-slot="navigation-menu-link"
-        aria-current={active ? 'page' : undefined}
-        data-active={active ? '' : undefined}
-        {...props}
-        mix={[
-          controlStyles,
-          mix,
-          on('click', (event) => {
-            if (!event.defaultPrevented && closeOnClick) root.setValue(null, 'link-press', event)
-          }),
-        ]}
-      />
-    )
-  }
+  return (
+    <handle.element
+      aria-current={active ? 'page' : undefined}
+      data-active={active ? '' : undefined}
+      mix={[
+        attrs({ 'data-slot': 'navigation-menu-link' }),
+        registerPart(menu.controls, { kind: 'link' } as Control),
+        on('click', (event) => {
+          if (!event.defaultPrevented && closeOnClick) menu.setValue(null, 'link-press', event)
+        }),
+      ]}
+    />
+  )
+})
+
+/**
+ * Makes a native link of the list or of a panel one of the menu's links:
+ * `<a href="/reports/tax" mix={navMenu.link()}>Tax</a>`. `active` marks the
+ * current page, for assistive technology too.
+ */
+function navigationMenuLink(options: NavigationMenuLinkOptions = {}): MixInput<HTMLElement> {
+  return [controlRule, linkRole(options)]
 }
 
-const indicatorStyles = css({
+const indicatorRule = css({
   position: 'absolute',
   top: 'var(--indicator-top, 100%)',
   zIndex: 1,
@@ -1041,7 +1131,9 @@ const indicatorStyles = css({
   insetInlineStart: 'var(--indicator-start, 0)',
   width: 'var(--indicator-width, 100%)',
   '&:not([data-open])': { visibility: 'hidden' },
-  '& > span': {
+  // The arrow, a square turned on its corner, half of it showing.
+  '&::before': {
+    content: '""',
     position: 'relative',
     top: '60%',
     width: space(2),
@@ -1051,19 +1143,19 @@ const indicatorStyles = css({
     backgroundColor: 'var(--border)',
     boxShadow: 'var(--shadow-md)',
   },
-  '@media (forced-colors: active)': { '& > span': { backgroundColor: 'CanvasText' } },
+  '@media (forced-colors: active)': { '&::before': { backgroundColor: 'CanvasText' } },
 })
 
-/**
- * A small arrow below the open panel's button. Inside an item, it shows while
- * that item's panel is open; beside the list, in the root, it follows
- * whichever button has its panel open. The list holds only items, so it
- * never goes in the list itself.
- */
-export function NavigationMenuIndicator(handle: Handle<Props<'div'>>) {
+export interface NavigationMenuIndicatorOptions {
+  /** The item whose open panel it marks, or leave it out to follow whichever panel is open. */
+  value?: string
+}
+
+const indicatorRole = createMixin<HTMLElement, [options: NavigationMenuIndicatorOptions]>((handle) => {
   let element: HTMLElement | null = null
   let observer: ResizeObserver | null = null
   let watched: Element[] = []
+  let place: () => void = () => {}
 
   /** Places it again whenever one of `targets` changes size, such as when the list wraps, until `[]`. */
   function watch(targets: Element[]) {
@@ -1071,59 +1163,81 @@ export function NavigationMenuIndicator(handle: Handle<Props<'div'>>) {
     observer?.disconnect()
     watched = targets
     if (targets.length === 0) return
-    observer ??= new ResizeObserver(place)
+    observer ??= new ResizeObserver(() => place())
     for (let target of targets) observer.observe(target)
-  }
-
-  // Under the open button, measured against the box the indicator sits in.
-  function place() {
-    let root = handle.context.get(NavigationMenu) as RootApi | undefined
-    if (!element || !root?.element || root.value === null) return watch([])
-    let trigger = root.element.querySelector<HTMLElement>(
-      `[data-slot="navigation-menu-trigger"][data-value="${CSS.escape(root.value)}"]`,
-    )
-    let parent = element.offsetParent as HTMLElement | null
-    if (!trigger || !parent) return watch([])
-    watch([trigger, parent, root.element])
-    let box = trigger.getBoundingClientRect()
-    let frame = parent.getBoundingClientRect()
-    // Measured from the inside of the parent's border, as absolute positioning counts.
-    let start =
-      directionOf(element) === 'rtl'
-        ? frame.right - box.right - (parent.offsetWidth - parent.clientWidth - parent.clientLeft)
-        : box.left - frame.left - parent.clientLeft
-    element.style.setProperty('--indicator-start', `${start}px`)
-    element.style.setProperty('--indicator-top', `${box.bottom - frame.top - parent.clientTop}px`)
-    element.style.setProperty('--indicator-width', `${box.width}px`)
   }
 
   handle.signal.addEventListener('abort', () => watch([]))
 
-  return () => {
-    let root = useRoot(handle, 'NavigationMenuIndicator')
-    let item = handle.context.get(NavigationMenuItem) as ItemApi | undefined
-    let open = item ? root.value === item.value : root.value !== null
-    if (!item) handle.queueTask(() => (open ? place() : watch([])))
-    let { mix, ...props } = handle.props
+  return ({ value }) => {
+    let menu = useMenu(handle, 'navMenu.indicator()')
+    let open = value === undefined ? menu.value !== null : menu.value === value
+
+    // Under the open button, measured against the box the indicator sits in.
+    place = () => {
+      let current = value ?? menu.value
+      let trigger = current !== null && menu.value === current ? menu.item(current).trigger : null
+      let parent = element?.offsetParent as HTMLElement | null | undefined
+      if (!element || !trigger || !parent || !menu.root) return watch([])
+      watch([trigger, parent, menu.root])
+      let box = trigger.getBoundingClientRect()
+      let frame = parent.getBoundingClientRect()
+      // Measured from the inside of the parent's border, as absolute positioning counts.
+      let start =
+        directionOf(element) === 'rtl'
+          ? frame.right - box.right - (parent.offsetWidth - parent.clientWidth - parent.clientLeft)
+          : box.left - frame.left - parent.clientLeft
+      element.style.setProperty('--indicator-start', `${start}px`)
+      element.style.setProperty('--indicator-top', `${box.bottom - frame.top - parent.clientTop}px`)
+      element.style.setProperty('--indicator-width', `${box.width}px`)
+    }
+    handle.queueTask(() => (open ? place() : watch([])))
 
     return (
-      <div
-        data-slot="navigation-menu-indicator"
+      <handle.element
         aria-hidden="true"
         data-open={open ? '' : undefined}
-        {...props}
         mix={[
-          indicatorStyles,
-          mix,
+          attrs({ 'data-slot': 'navigation-menu-indicator' }),
           ref((node, signal) => {
             element = node
+            signal.addEventListener('abort', () => {
+              if (element === node) element = null
+            })
             // The window's size moves the list without resizing what it watches, such as a centered list.
-            node.ownerDocument.defaultView?.addEventListener('resize', place, { signal })
+            node.ownerDocument.defaultView?.addEventListener('resize', () => place(), { signal })
           }),
         ]}
-      >
-        <span />
-      </div>
+      />
     )
   }
+})
+
+/**
+ * Makes an empty element you render a small arrow below the open panel's
+ * button: `<div mix={navMenu.indicator()} />` beside the list, in the
+ * `<nav>`, follows whichever button has its panel open, and with `value` it
+ * shows only while that item's panel is open. The list holds only items, so
+ * it never goes in the list itself.
+ */
+function navigationMenuIndicator(options: NavigationMenuIndicatorOptions = {}): MixInput<HTMLElement> {
+  return [indicatorRule, indicatorRole(options)]
+}
+
+/**
+ * The navigation menu's parts: its Context, the portal that moves a panel,
+ * and the roles of the elements you render: the `<nav>`, its list, a panel's
+ * button and the panel, the links, the shared viewport and the indicator.
+ */
+export const navMenu = {
+  Context: NavigationMenuContext,
+  Portal: NavigationMenuPortal,
+  root: navigationMenuRoot,
+  list: navigationMenuList,
+  trigger: navigationMenuTrigger,
+  triggerStyle: navigationMenuTriggerStyle,
+  content: navigationMenuContent,
+  link: navigationMenuLink,
+  viewport: navigationMenuViewport,
+  indicator: navigationMenuIndicator,
 }

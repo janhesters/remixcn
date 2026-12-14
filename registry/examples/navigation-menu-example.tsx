@@ -7,20 +7,11 @@ import type { Handle, RemixNode } from 'remix/component'
 
 import { CircleAlertIcon, CircleCheckIcon, Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
-import {
-  NavigationMenu,
-  NavigationMenuContent,
-  NavigationMenuIndicator,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  NavigationMenuTrigger,
-  navigationMenuTriggerStyle,
-} from '#remixcn/ui/navigation-menu.tsx'
+import { navMenu } from '#remixcn/ui/navigation-menu.tsx'
 
 // Each example is a client entry, so its panels run in the browser. Until
-// then, and without JavaScript, a button opens its panel natively, and every
-// link works.
+// then, and without JavaScript, a button opens its panel natively, a trigger
+// on a link goes to its section's page, and every link works.
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const listStyles = css({
@@ -44,6 +35,7 @@ const gridStyles = css({
   listStyle: 'none',
 })
 const narrowListStyles = css({ width: '12rem' })
+const sectionLinksStyles = css({ display: 'grid', gap: space(4) })
 const entryStyles = css({
   display: 'grid',
   gap: space(1),
@@ -66,12 +58,12 @@ function ListItem(handle: Handle<{ title: string; href: string; active?: boolean
     let { title, href, active, children } = handle.props
     return (
       <li>
-        <NavigationMenuLink href={href} active={active}>
+        <a href={href} mix={navMenu.link({ active })}>
           <div mix={entryStyles}>
             <strong>{title}</strong>
             <span>{children}</span>
           </div>
-        </NavigationMenuLink>
+        </a>
       </li>
     )
   }
@@ -145,12 +137,12 @@ function ReferenceListItem(handle: Handle<Entry>) {
     let { title, href, description } = handle.props
     return (
       <li>
-        <NavigationMenuLink href={href}>
+        <a href={href} mix={navMenu.link()}>
           <div mix={referenceEntryStyles}>
             <div mix={referenceTitleStyles}>{title}</div>
             <div mix={clampStyles}>{description}</div>
           </div>
-        </NavigationMenuLink>
+        </a>
       </li>
     )
   }
@@ -280,56 +272,65 @@ function ReferenceMenu(handle: Handle<{ labels: Labels }>) {
   return () => {
     let { labels: t } = handle.props
     return (
-      <NavigationMenu aria-label={t.label}>
-        <NavigationMenuList>
-          <NavigationMenuItem>
-            <NavigationMenuTrigger>{t.gettingStarted}</NavigationMenuTrigger>
-            <NavigationMenuContent aria-label={t.panels?.gettingStarted}>
-              <ul mix={referenceListStyles}>
-                {t.guides.map((entry) => (
-                  <ReferenceListItem key={entry.href} {...entry} />
-                ))}
-              </ul>
-            </NavigationMenuContent>
-          </NavigationMenuItem>
-          <NavigationMenuItem mix={wideOnlyStyles}>
-            <NavigationMenuTrigger>{t.components}</NavigationMenuTrigger>
-            <NavigationMenuContent aria-label={t.panels?.components}>
-              <ul mix={componentGridStyles}>
-                {t.componentLinks.map((entry) => (
-                  <ReferenceListItem key={entry.href} {...entry} />
-                ))}
-              </ul>
-            </NavigationMenuContent>
-          </NavigationMenuItem>
-          <NavigationMenuItem>
-            <NavigationMenuTrigger>{t.withIcon}</NavigationMenuTrigger>
-            <NavigationMenuContent aria-label={t.panels?.withIcon}>
-              <ul mix={iconListStyles}>
-                <li>
-                  <NavigationMenuLink href="#backlog" mix={iconLinkStyles}>
-                    <CircleAlertIcon />
-                    {t.backlog}
-                  </NavigationMenuLink>
-                  <NavigationMenuLink href="#to-do" mix={iconLinkStyles}>
-                    <CircleDashedIcon />
-                    {t.toDo}
-                  </NavigationMenuLink>
-                  <NavigationMenuLink href="#done" mix={iconLinkStyles}>
-                    <CircleCheckIcon />
-                    {t.done}
-                  </NavigationMenuLink>
-                </li>
-              </ul>
-            </NavigationMenuContent>
-          </NavigationMenuItem>
-          <NavigationMenuItem>
-            <NavigationMenuLink href="#docs" mix={navigationMenuTriggerStyle()}>
-              {t.docs}
-            </NavigationMenuLink>
-          </NavigationMenuItem>
-        </NavigationMenuList>
-      </NavigationMenu>
+      <navMenu.Context>
+        <nav aria-label={t.label} mix={navMenu.root()}>
+          <ul mix={navMenu.list()}>
+            <li>
+              <button mix={navMenu.trigger({ value: 'getting-started' })}>{t.gettingStarted}</button>
+              <navMenu.Portal>
+                <div aria-label={t.panels?.gettingStarted} mix={navMenu.content({ value: 'getting-started' })}>
+                  <ul mix={referenceListStyles}>
+                    {t.guides.map((entry) => (
+                      <ReferenceListItem key={entry.href} {...entry} />
+                    ))}
+                  </ul>
+                </div>
+              </navMenu.Portal>
+            </li>
+            <li mix={wideOnlyStyles}>
+              <button mix={navMenu.trigger({ value: 'components' })}>{t.components}</button>
+              <navMenu.Portal>
+                <div aria-label={t.panels?.components} mix={navMenu.content({ value: 'components' })}>
+                  <ul mix={componentGridStyles}>
+                    {t.componentLinks.map((entry) => (
+                      <ReferenceListItem key={entry.href} {...entry} />
+                    ))}
+                  </ul>
+                </div>
+              </navMenu.Portal>
+            </li>
+            <li>
+              <button mix={navMenu.trigger({ value: 'with-icon' })}>{t.withIcon}</button>
+              <navMenu.Portal>
+                <div aria-label={t.panels?.withIcon} mix={navMenu.content({ value: 'with-icon' })}>
+                  <ul mix={iconListStyles}>
+                    <li>
+                      <a href="#backlog" mix={[navMenu.link(), iconLinkStyles]}>
+                        <CircleAlertIcon />
+                        {t.backlog}
+                      </a>
+                      <a href="#to-do" mix={[navMenu.link(), iconLinkStyles]}>
+                        <CircleDashedIcon />
+                        {t.toDo}
+                      </a>
+                      <a href="#done" mix={[navMenu.link(), iconLinkStyles]}>
+                        <CircleCheckIcon />
+                        {t.done}
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </navMenu.Portal>
+            </li>
+            <li>
+              <a href="#docs" mix={[navMenu.link(), navMenu.triggerStyle()]}>
+                {t.docs}
+              </a>
+            </li>
+          </ul>
+          <div mix={navMenu.viewport()} />
+        </nav>
+      </navMenu.Context>
     )
   }
 }
@@ -361,122 +362,217 @@ export const NavigationMenuRtl = clientEntry(import.meta.url, function Navigatio
  */
 export const NavigationMenuBasic = clientEntry(import.meta.url, function NavigationMenuBasic() {
   return () => (
-    <NavigationMenu aria-label="Billing">
-      <NavigationMenuList>
-        <NavigationMenuItem>
-          <NavigationMenuTrigger>Getting started</NavigationMenuTrigger>
-          <NavigationMenuContent>
-            <ul mix={listStyles}>
-              <ListItem href="#introduction" title="Introduction" active>
-                How billing works, from the first quote to the paid invoice.
-              </ListItem>
-              <ListItem href="#setup" title="Setup">
-                Add your company, your bank account and your tax numbers.
-              </ListItem>
-              <ListItem href="#first-invoice" title="Your first invoice">
-                Write an invoice and send it in under a minute.
-              </ListItem>
-            </ul>
-          </NavigationMenuContent>
-        </NavigationMenuItem>
-        <NavigationMenuItem>
-          <NavigationMenuTrigger>Reports</NavigationMenuTrigger>
-          <NavigationMenuContent>
-            <ul mix={gridStyles}>
-              {reports.map((report) => (
-                <ListItem key={report.title} title={report.title} href={report.href}>
-                  {report.description}
-                </ListItem>
-              ))}
-            </ul>
-          </NavigationMenuContent>
-        </NavigationMenuItem>
-        <NavigationMenuItem>
-          <NavigationMenuTrigger>With icon</NavigationMenuTrigger>
-          <NavigationMenuContent>
-            <ul mix={[listStyles, narrowListStyles]}>
-              {['Overdue', 'Due this week', 'Disputed'].map((status) => (
-                <li key={status}>
-                  <NavigationMenuLink href={`#${status.toLowerCase().replaceAll(' ', '-')}`}>
-                    <CircleAlertIcon />
-                    {status}
-                  </NavigationMenuLink>
-                </li>
-              ))}
-            </ul>
-          </NavigationMenuContent>
-        </NavigationMenuItem>
-        <NavigationMenuItem>
-          <NavigationMenuLink href="#documentation" mix={navigationMenuTriggerStyle()}>
-            Documentation
-          </NavigationMenuLink>
-        </NavigationMenuItem>
-      </NavigationMenuList>
-    </NavigationMenu>
+    <navMenu.Context>
+      <nav aria-label="Billing" mix={navMenu.root()}>
+        <ul mix={navMenu.list()}>
+          <li>
+            <button mix={navMenu.trigger({ value: 'getting-started' })}>Getting started</button>
+            <navMenu.Portal>
+              <div mix={navMenu.content({ value: 'getting-started' })}>
+                <ul mix={listStyles}>
+                  <ListItem href="#introduction" title="Introduction" active>
+                    How billing works, from the first quote to the paid invoice.
+                  </ListItem>
+                  <ListItem href="#setup" title="Setup">
+                    Add your company, your bank account and your tax numbers.
+                  </ListItem>
+                  <ListItem href="#first-invoice" title="Your first invoice">
+                    Write an invoice and send it in under a minute.
+                  </ListItem>
+                </ul>
+              </div>
+            </navMenu.Portal>
+          </li>
+          <li>
+            <button mix={navMenu.trigger({ value: 'reports' })}>Reports</button>
+            <navMenu.Portal>
+              <div mix={navMenu.content({ value: 'reports' })}>
+                <ul mix={gridStyles}>
+                  {reports.map((report) => (
+                    <ListItem key={report.title} title={report.title} href={report.href}>
+                      {report.description}
+                    </ListItem>
+                  ))}
+                </ul>
+              </div>
+            </navMenu.Portal>
+          </li>
+          <li>
+            <button mix={navMenu.trigger({ value: 'with-icon' })}>With icon</button>
+            <navMenu.Portal>
+              <div mix={navMenu.content({ value: 'with-icon' })}>
+                <ul mix={[listStyles, narrowListStyles]}>
+                  {['Overdue', 'Due this week', 'Disputed'].map((status) => (
+                    <li key={status}>
+                      <a href={`#${status.toLowerCase().replaceAll(' ', '-')}`} mix={navMenu.link()}>
+                        <CircleAlertIcon />
+                        {status}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </navMenu.Portal>
+          </li>
+          <li>
+            <a href="#documentation" mix={[navMenu.link(), navMenu.triggerStyle()]}>
+              Documentation
+            </a>
+          </li>
+        </ul>
+        <div mix={navMenu.viewport()} />
+      </nav>
+    </navMenu.Context>
+  )
+})
+
+/**
+ * Triggers that are links to their sections: until the script runs, and
+ * without JavaScript, a press goes there. Once it runs, a press shows the
+ * section's panel, and a press that opens a new tab still goes there.
+ */
+export const NavigationMenuSectionLinks = clientEntry(import.meta.url, function NavigationMenuSectionLinks() {
+  let sections = [
+    {
+      id: 'section-invoices',
+      title: 'Invoices',
+      links: [
+        ['All invoices', '#section-invoices'],
+        ['Drafts', '#drafts'],
+      ],
+    },
+    {
+      id: 'section-customers',
+      title: 'Customers',
+      links: [
+        ['All customers', '#section-customers'],
+        ['Late payers', '#late-payers'],
+      ],
+    },
+  ]
+  return () => (
+    <div mix={sectionLinksStyles}>
+      <navMenu.Context>
+        <nav aria-label="Sections" mix={navMenu.root()}>
+          <ul mix={navMenu.list()}>
+            {sections.map(({ id, title, links }) => (
+              <li key={id}>
+                <a href={`#${id}`} mix={navMenu.trigger({ value: id })}>
+                  {title}
+                </a>
+                <navMenu.Portal>
+                  <div mix={navMenu.content({ value: id })}>
+                    <ul mix={[listStyles, narrowListStyles]}>
+                      {links.map(([text, href]) => (
+                        <li key={href}>
+                          <a href={href} mix={navMenu.link()}>
+                            {text}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </navMenu.Portal>
+              </li>
+            ))}
+          </ul>
+          <div mix={navMenu.viewport()} />
+        </nav>
+      </navMenu.Context>
+      {sections.map(({ id, title }) => (
+        <p key={id} id={id}>
+          {title}: the section the button leads to.
+        </p>
+      ))}
+    </div>
   )
 })
 
 /** An arrow under the open panel's button, and panels that line up with the end of their button. */
 export const NavigationMenuWithIndicator = clientEntry(import.meta.url, function NavigationMenuWithIndicator() {
   return () => (
-    <NavigationMenu aria-label="Account" align="end">
-      <NavigationMenuList>
-        <NavigationMenuItem>
-          <NavigationMenuTrigger>Account</NavigationMenuTrigger>
-          <NavigationMenuContent>
-            <ul mix={[listStyles, narrowListStyles]}>
-              <li>
-                <NavigationMenuLink href="#profile">Profile</NavigationMenuLink>
-              </li>
-              <li>
-                <NavigationMenuLink href="#plan">Plan and usage</NavigationMenuLink>
-              </li>
-            </ul>
-          </NavigationMenuContent>
-        </NavigationMenuItem>
-        <NavigationMenuItem>
-          <NavigationMenuTrigger>Help</NavigationMenuTrigger>
-          <NavigationMenuContent>
-            <ul mix={[listStyles, narrowListStyles]}>
-              <li>
-                <NavigationMenuLink href="#guides">Guides</NavigationMenuLink>
-              </li>
-              <li>
-                <NavigationMenuLink href="#contact">Contact us</NavigationMenuLink>
-              </li>
-            </ul>
-          </NavigationMenuContent>
-        </NavigationMenuItem>
-      </NavigationMenuList>
-      <NavigationMenuIndicator />
-    </NavigationMenu>
+    <navMenu.Context align="end">
+      <nav aria-label="Account" mix={navMenu.root()}>
+        <ul mix={navMenu.list()}>
+          <li>
+            <button mix={navMenu.trigger({ value: 'account' })}>Account</button>
+            <navMenu.Portal>
+              <div mix={navMenu.content({ value: 'account' })}>
+                <ul mix={[listStyles, narrowListStyles]}>
+                  <li>
+                    <a href="#profile" mix={navMenu.link()}>
+                      Profile
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#plan" mix={navMenu.link()}>
+                      Plan and usage
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </navMenu.Portal>
+          </li>
+          <li>
+            <button mix={navMenu.trigger({ value: 'help' })}>Help</button>
+            <navMenu.Portal>
+              <div mix={navMenu.content({ value: 'help' })}>
+                <ul mix={[listStyles, narrowListStyles]}>
+                  <li>
+                    <a href="#guides" mix={navMenu.link()}>
+                      Guides
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#contact" mix={navMenu.link()}>
+                      Contact us
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </navMenu.Portal>
+          </li>
+        </ul>
+        <div mix={navMenu.indicator()} />
+        <div mix={navMenu.viewport()} />
+      </nav>
+    </navMenu.Context>
   )
 })
 
 /** A vertical list opens its panels beside it. */
 export const NavigationMenuVertical = clientEntry(import.meta.url, function NavigationMenuVertical() {
   return () => (
-    <NavigationMenu aria-label="Settings" orientation="vertical">
-      <NavigationMenuList>
-        <NavigationMenuItem>
-          <NavigationMenuLink href="#general" active>
-            General
-          </NavigationMenuLink>
-        </NavigationMenuItem>
-        <NavigationMenuItem>
-          <NavigationMenuTrigger>Payments</NavigationMenuTrigger>
-          <NavigationMenuContent>
-            <ul mix={[listStyles, narrowListStyles]}>
-              <li>
-                <NavigationMenuLink href="#bank-accounts">Bank accounts</NavigationMenuLink>
-              </li>
-              <li>
-                <NavigationMenuLink href="#reminders">Reminders</NavigationMenuLink>
-              </li>
-            </ul>
-          </NavigationMenuContent>
-        </NavigationMenuItem>
-      </NavigationMenuList>
-    </NavigationMenu>
+    <navMenu.Context orientation="vertical">
+      <nav aria-label="Settings" mix={navMenu.root()}>
+        <ul mix={navMenu.list()}>
+          <li>
+            <a href="#general" mix={navMenu.link({ active: true })}>
+              General
+            </a>
+          </li>
+          <li>
+            <button mix={navMenu.trigger({ value: 'payments' })}>Payments</button>
+            <navMenu.Portal>
+              <div mix={navMenu.content({ value: 'payments' })}>
+                <ul mix={[listStyles, narrowListStyles]}>
+                  <li>
+                    <a href="#bank-accounts" mix={navMenu.link()}>
+                      Bank accounts
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#reminders" mix={navMenu.link()}>
+                      Reminders
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </navMenu.Portal>
+          </li>
+        </ul>
+        <div mix={navMenu.viewport()} />
+      </nav>
+    </navMenu.Context>
   )
 })

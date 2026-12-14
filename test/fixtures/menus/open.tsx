@@ -34,14 +34,7 @@ import {
   MenubarShortcut,
   MenubarTrigger,
 } from '#remixcn/ui/menubar.tsx'
-import {
-  NavigationMenu,
-  NavigationMenuContent,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  NavigationMenuTrigger,
-} from '#remixcn/ui/navigation-menu.tsx'
+import { navMenu } from '#remixcn/ui/navigation-menu.tsx'
 
 const menuWidth = css({ width: '14rem' })
 const stack = css({ display: 'grid', justifyItems: 'start', gap: 'calc(var(--spacing) * 2)' })
@@ -156,23 +149,34 @@ export const OpenMenubar = clientEntry(import.meta.url, function OpenMenubar() {
 
 export const OpenNavigationMenu = clientEntry(import.meta.url, function OpenNavigationMenu() {
   return () => (
-    <NavigationMenu aria-label="Open example" defaultValue="reports">
-      <NavigationMenuList>
-        <NavigationMenuItem value="reports">
-          <NavigationMenuTrigger>Reports</NavigationMenuTrigger>
-          <NavigationMenuContent>
-            <NavigationMenuLink href="#revenue" active>
-              Revenue
-            </NavigationMenuLink>
-            <NavigationMenuLink href="#outstanding">Outstanding</NavigationMenuLink>
-            <NavigationMenuLink href="#tax">Tax</NavigationMenuLink>
-          </NavigationMenuContent>
-        </NavigationMenuItem>
-        <NavigationMenuItem>
-          <NavigationMenuLink href="#settings">Settings</NavigationMenuLink>
-        </NavigationMenuItem>
-      </NavigationMenuList>
-    </NavigationMenu>
+    <navMenu.Context defaultValue="reports">
+      <nav aria-label="Open example" mix={navMenu.root()}>
+        <ul mix={navMenu.list()}>
+          <li>
+            <button mix={navMenu.trigger({ value: 'reports' })}>Reports</button>
+            <navMenu.Portal>
+              <div mix={navMenu.content({ value: 'reports' })}>
+                <a href="#revenue" mix={navMenu.link({ active: true })}>
+                  Revenue
+                </a>
+                <a href="#outstanding" mix={navMenu.link()}>
+                  Outstanding
+                </a>
+                <a href="#tax" mix={navMenu.link()}>
+                  Tax
+                </a>
+              </div>
+            </navMenu.Portal>
+          </li>
+          <li>
+            <a href="#settings" mix={navMenu.link()}>
+              Settings
+            </a>
+          </li>
+        </ul>
+        <div mix={navMenu.viewport()} />
+      </nav>
+    </navMenu.Context>
   )
 })
 
@@ -189,118 +193,195 @@ export const NavigationMenuNames = clientEntry(import.meta.url, function Navigat
       <p id="navigation-names-heading" mix={status}>
         Invoices
       </p>
-      <NavigationMenu aria-labelledby="navigation-names-heading">
-        <NavigationMenuList>
-          <NavigationMenuItem>
-            <NavigationMenuTrigger aria-label="Help">
-              <InfoIcon />
-            </NavigationMenuTrigger>
-            <NavigationMenuContent>
-              <NavigationMenuLink href="#guides">Guides</NavigationMenuLink>
-            </NavigationMenuContent>
-          </NavigationMenuItem>
-          <NavigationMenuItem>
-            <NavigationMenuTrigger>Archive</NavigationMenuTrigger>
-            <NavigationMenuContent aria-label="Archived invoices">
-              <NavigationMenuLink href="#archived">Archived</NavigationMenuLink>
-            </NavigationMenuContent>
-          </NavigationMenuItem>
-          <NavigationMenuItem>
-            <NavigationMenuTrigger>Export</NavigationMenuTrigger>
-            <NavigationMenuContent aria-labelledby="navigation-names-export">
-              <p id="navigation-names-export" mix={status}>
-                Export formats
-              </p>
-              <NavigationMenuLink href="#csv">CSV</NavigationMenuLink>
-            </NavigationMenuContent>
-          </NavigationMenuItem>
-        </NavigationMenuList>
-      </NavigationMenu>
+      <navMenu.Context>
+        <nav aria-labelledby="navigation-names-heading" mix={navMenu.root()}>
+          <ul mix={navMenu.list()}>
+            <li>
+              <button aria-label="Help" mix={navMenu.trigger({ value: 'item-2' })}>
+                <InfoIcon />
+              </button>
+              <navMenu.Portal>
+                <div mix={navMenu.content({ value: 'item-2' })}>
+                  <a href="#guides" mix={navMenu.link()}>
+                    Guides
+                  </a>
+                </div>
+              </navMenu.Portal>
+            </li>
+            <li>
+              <button mix={navMenu.trigger({ value: 'item-3' })}>Archive</button>
+              <navMenu.Portal>
+                <div aria-label="Archived invoices" mix={navMenu.content({ value: 'item-3' })}>
+                  <a href="#archived" mix={navMenu.link()}>
+                    Archived
+                  </a>
+                </div>
+              </navMenu.Portal>
+            </li>
+            <li>
+              <button mix={navMenu.trigger({ value: 'item-4' })}>Export</button>
+              <navMenu.Portal>
+                <div aria-labelledby="navigation-names-export" mix={navMenu.content({ value: 'item-4' })}>
+                  <p id="navigation-names-export" mix={status}>
+                    Export formats
+                  </p>
+                  <a href="#csv" mix={navMenu.link()}>
+                    CSV
+                  </a>
+                </div>
+              </navMenu.Portal>
+            </li>
+          </ul>
+          <div mix={navMenu.viewport()} />
+        </nav>
+      </navMenu.Context>
       <span id="navigation-names-monthly" hidden>
         Monthly
       </span>
-      <NavigationMenu aria-label="Ledger">
-        <NavigationMenuList>
-          <NavigationMenuItem>
-            <NavigationMenuTrigger id="navigation-names-reports">Reports</NavigationMenuTrigger>
-            <NavigationMenuContent>
-              <NavigationMenuLink href="#revenue">Revenue</NavigationMenuLink>
-            </NavigationMenuContent>
-          </NavigationMenuItem>
-          <NavigationMenuItem>
-            <NavigationMenuTrigger aria-labelledby="navigation-names-missing">Drafts</NavigationMenuTrigger>
-            <NavigationMenuContent>
-              <NavigationMenuLink href="#all-drafts">All drafts</NavigationMenuLink>
-            </NavigationMenuContent>
-          </NavigationMenuItem>
-          <NavigationMenuItem>
-            <NavigationMenuTrigger aria-label="Search" aria-labelledby="navigation-names-missing navigation-names-gone">
-              <SearchIcon />
-            </NavigationMenuTrigger>
-            <NavigationMenuContent>
-              <NavigationMenuLink href="#find-invoice">Find an invoice</NavigationMenuLink>
-            </NavigationMenuContent>
-          </NavigationMenuItem>
-          <NavigationMenuItem>
-            <NavigationMenuTrigger
-              id="navigation-names-totals"
-              aria-labelledby="navigation-names-missing navigation-names-monthly navigation-names-totals"
-            >
-              Totals
-            </NavigationMenuTrigger>
-            <NavigationMenuContent>
-              <NavigationMenuLink href="#by-month">By month</NavigationMenuLink>
-            </NavigationMenuContent>
-          </NavigationMenuItem>
-        </NavigationMenuList>
-      </NavigationMenu>
-      <NavigationMenu aria-label="Payments">
-        <NavigationMenuList>
-          <NavigationMenuItem>
-            <NavigationMenuTrigger>Customers</NavigationMenuTrigger>
-            <NavigationMenuContent aria-label={undefined} aria-labelledby={undefined}>
-              <NavigationMenuLink href="#customer-list">Customer list</NavigationMenuLink>
-            </NavigationMenuContent>
-          </NavigationMenuItem>
-          <NavigationMenuItem>
-            <NavigationMenuTrigger>Vendors</NavigationMenuTrigger>
-            <NavigationMenuContent aria-label="" aria-labelledby="">
-              <NavigationMenuLink href="#vendor-list">Vendor list</NavigationMenuLink>
-            </NavigationMenuContent>
-          </NavigationMenuItem>
-          <NavigationMenuItem>
-            <NavigationMenuTrigger>Taxes</NavigationMenuTrigger>
-            <NavigationMenuContent aria-label="  " aria-labelledby=" ">
-              <NavigationMenuLink href="#tax-rates">Tax rates</NavigationMenuLink>
-            </NavigationMenuContent>
-          </NavigationMenuItem>
-          <NavigationMenuItem>
-            <NavigationMenuTrigger>Refunds</NavigationMenuTrigger>
-            <NavigationMenuContent aria-label="Refund history" aria-labelledby=" ">
-              <NavigationMenuLink href="#refunds">Past refunds</NavigationMenuLink>
-            </NavigationMenuContent>
-          </NavigationMenuItem>
-          <NavigationMenuItem>
-            <NavigationMenuTrigger>Payouts</NavigationMenuTrigger>
-            <NavigationMenuContent aria-label="" aria-labelledby="navigation-names-payouts">
-              <p id="navigation-names-payouts" mix={status}>
-                Payout schedule
-              </p>
-              <NavigationMenuLink href="#payout-dates">Payout dates</NavigationMenuLink>
-            </NavigationMenuContent>
-          </NavigationMenuItem>
-        </NavigationMenuList>
-      </NavigationMenu>
-      <NavigationMenu>
-        <NavigationMenuList>
-          <NavigationMenuItem>
-            <NavigationMenuTrigger>Support</NavigationMenuTrigger>
-            <NavigationMenuContent>
-              <NavigationMenuLink href="#contact">Contact</NavigationMenuLink>
-            </NavigationMenuContent>
-          </NavigationMenuItem>
-        </NavigationMenuList>
-      </NavigationMenu>
+      <navMenu.Context>
+        <nav aria-label="Ledger" mix={navMenu.root()}>
+          <ul mix={navMenu.list()}>
+            <li>
+              <button id="navigation-names-reports" mix={navMenu.trigger({ value: 'item-5' })}>
+                Reports
+              </button>
+              <navMenu.Portal>
+                <div mix={navMenu.content({ value: 'item-5' })}>
+                  <a href="#revenue" mix={navMenu.link()}>
+                    Revenue
+                  </a>
+                </div>
+              </navMenu.Portal>
+            </li>
+            <li>
+              <button aria-labelledby="navigation-names-missing" mix={navMenu.trigger({ value: 'item-6' })}>
+                Drafts
+              </button>
+              <navMenu.Portal>
+                <div mix={navMenu.content({ value: 'item-6' })}>
+                  <a href="#all-drafts" mix={navMenu.link()}>
+                    All drafts
+                  </a>
+                </div>
+              </navMenu.Portal>
+            </li>
+            <li>
+              <button
+                aria-label="Search"
+                aria-labelledby="navigation-names-missing navigation-names-gone"
+                mix={navMenu.trigger({ value: 'item-7' })}
+              >
+                <SearchIcon />
+              </button>
+              <navMenu.Portal>
+                <div mix={navMenu.content({ value: 'item-7' })}>
+                  <a href="#find-invoice" mix={navMenu.link()}>
+                    Find an invoice
+                  </a>
+                </div>
+              </navMenu.Portal>
+            </li>
+            <li>
+              <button
+                id="navigation-names-totals"
+                aria-labelledby="navigation-names-missing navigation-names-monthly navigation-names-totals"
+                mix={navMenu.trigger({ value: 'item-8' })}
+              >
+                Totals
+              </button>
+              <navMenu.Portal>
+                <div mix={navMenu.content({ value: 'item-8' })}>
+                  <a href="#by-month" mix={navMenu.link()}>
+                    By month
+                  </a>
+                </div>
+              </navMenu.Portal>
+            </li>
+          </ul>
+          <div mix={navMenu.viewport()} />
+        </nav>
+      </navMenu.Context>
+      <navMenu.Context>
+        <nav aria-label="Payments" mix={navMenu.root()}>
+          <ul mix={navMenu.list()}>
+            <li>
+              <button mix={navMenu.trigger({ value: 'item-9' })}>Customers</button>
+              <navMenu.Portal>
+                <div aria-label={undefined} aria-labelledby={undefined} mix={navMenu.content({ value: 'item-9' })}>
+                  <a href="#customer-list" mix={navMenu.link()}>
+                    Customer list
+                  </a>
+                </div>
+              </navMenu.Portal>
+            </li>
+            <li>
+              <button mix={navMenu.trigger({ value: 'item-10' })}>Vendors</button>
+              <navMenu.Portal>
+                <div aria-label="" aria-labelledby="" mix={navMenu.content({ value: 'item-10' })}>
+                  <a href="#vendor-list" mix={navMenu.link()}>
+                    Vendor list
+                  </a>
+                </div>
+              </navMenu.Portal>
+            </li>
+            <li>
+              <button mix={navMenu.trigger({ value: 'item-11' })}>Taxes</button>
+              <navMenu.Portal>
+                <div aria-label="  " aria-labelledby=" " mix={navMenu.content({ value: 'item-11' })}>
+                  <a href="#tax-rates" mix={navMenu.link()}>
+                    Tax rates
+                  </a>
+                </div>
+              </navMenu.Portal>
+            </li>
+            <li>
+              <button mix={navMenu.trigger({ value: 'item-12' })}>Refunds</button>
+              <navMenu.Portal>
+                <div aria-label="Refund history" aria-labelledby=" " mix={navMenu.content({ value: 'item-12' })}>
+                  <a href="#refunds" mix={navMenu.link()}>
+                    Past refunds
+                  </a>
+                </div>
+              </navMenu.Portal>
+            </li>
+            <li>
+              <button mix={navMenu.trigger({ value: 'item-13' })}>Payouts</button>
+              <navMenu.Portal>
+                <div
+                  aria-label=""
+                  aria-labelledby="navigation-names-payouts"
+                  mix={navMenu.content({ value: 'item-13' })}
+                >
+                  <p id="navigation-names-payouts" mix={status}>
+                    Payout schedule
+                  </p>
+                  <a href="#payout-dates" mix={navMenu.link()}>
+                    Payout dates
+                  </a>
+                </div>
+              </navMenu.Portal>
+            </li>
+          </ul>
+          <div mix={navMenu.viewport()} />
+        </nav>
+      </navMenu.Context>
+      <navMenu.Context>
+        <nav mix={navMenu.root()}>
+          <ul mix={navMenu.list()}>
+            <li>
+              <button mix={navMenu.trigger({ value: 'item-14' })}>Support</button>
+              <navMenu.Portal>
+                <div mix={navMenu.content({ value: 'item-14' })}>
+                  <a href="#contact" mix={navMenu.link()}>
+                    Contact
+                  </a>
+                </div>
+              </navMenu.Portal>
+            </li>
+          </ul>
+          <div mix={navMenu.viewport()} />
+        </nav>
+      </navMenu.Context>
     </div>
   )
 })

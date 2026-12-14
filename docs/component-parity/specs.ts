@@ -1063,7 +1063,7 @@ export const specs: ComponentSpec[] = [
       list: '[data-slot="navigation-menu-list"]',
       trigger: '[data-slot="navigation-menu-trigger"]',
       icon: '[data-slot="navigation-menu-trigger"] svg',
-      link: '[data-slot="navigation-menu-list"] > [data-slot="navigation-menu-item"] > [data-slot="navigation-menu-link"]',
+      link: '[data-slot="navigation-menu-list"] > li > [data-slot="navigation-menu-link"]',
     },
     examples: [
       { id: 'lead', title: 'Lead preview', shadcn: shadcnPreview(), remixcn: remixcnPreview('NavigationMenuDemo') },

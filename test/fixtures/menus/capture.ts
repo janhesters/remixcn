@@ -244,7 +244,7 @@ const shots: Shot[] = [
         let open = [...document.querySelectorAll('[data-slot="navigation-menu-content"]')].find((panel) =>
           panel.matches(':popover-open'),
         )
-        let surface = root.querySelector('[data-slot="navigation-menu-positioner"]')!.getBoundingClientRect()
+        let surface = root.querySelector('[data-slot="navigation-menu-viewport"]')!.getBoundingClientRect()
         let box = open?.getBoundingClientRect()
         return Boolean(
           box &&
