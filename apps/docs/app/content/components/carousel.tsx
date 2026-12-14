@@ -5,34 +5,38 @@ import { Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'carousel',
   keywords: ['slider', 'slides', 'gallery', 'scroll snap', 'autoplay', 'embla', 'swipe'],
-  usage: `import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from '#remixcn/ui/carousel.tsx'
+  usage: `import { ChevronLeftIcon, ChevronRightIcon } from '#remixcn/lib/icons.tsx'
+import { button } from '#remixcn/ui/button.tsx'
+import { carousel } from '#remixcn/ui/carousel.tsx'
 
-<Carousel aria-label="Featured invoices">
-  <CarouselContent>
-    <CarouselItem>…</CarouselItem>
-    <CarouselItem>…</CarouselItem>
-    <CarouselItem>…</CarouselItem>
-  </CarouselContent>
-  <CarouselPrevious />
-  <CarouselNext />
-</Carousel>`,
+<carousel.Context>
+  <div aria-label="Featured invoices" mix={carousel.root()}>
+    <div mix={carousel.content()}>
+      <div mix={carousel.item()}>…</div>
+      <div mix={carousel.item()}>…</div>
+      <div mix={carousel.item()}>…</div>
+    </div>
+    <button mix={[button({ variant: 'outline', size: 'icon-sm' }), carousel.previous()]}>
+      <ChevronLeftIcon />
+    </button>
+    <button mix={[button({ variant: 'outline', size: 'icon-sm' }), carousel.next()]}>
+      <ChevronRightIcon />
+    </button>
+  </div>
+</carousel.Context>`,
   usageNotes: () => (
     <>
       <P>
-        The slides sit in a native scroll container with CSS scroll snapping. In the browser, inside your client entry,
-        Carousel measures the snap positions, turns the buttons on, hides the scrollbar, and adds the keys, the mouse
-        drag, autoplay and the announcements.
+        You render each element and mix in its role. <Code>carousel.content()</Code> makes your list a native scroll
+        container with CSS scroll snapping, so the slides scroll before any script runs. In the browser, inside your
+        client entry, <Code>carousel.Context</Code> measures the snap positions, turns the buttons on, hides the
+        scrollbar, and adds the keys, the mouse drag, autoplay and the announcements.
       </P>
       <P>
         Set <Code>--carousel-slides</Code> for the slides that fit the view, <Code>--carousel-gap</Code> for the space
         between them, or <Code>--carousel-item-size</Code> for one size, in place of shadcn's basis classes and negative
-        margins. A part of yours reads <Code>handle.context.get(Carousel)</Code> in place of <Code>useCarousel()</Code>.
+        margins. A part of yours reads <Code>getCarouselState(handle, part)</Code> in place of{' '}
+        <Code>useCarousel()</Code>, and <Code>onCarouselSelect()</Code> on the root hears each new snap.
       </P>
     </>
   ),
@@ -45,9 +49,12 @@ export const page = componentPage({
   accessibility: () => (
     <List>
       <li>
-        Carousel is a region with <Code>aria-roledescription="carousel"</Code>, and it needs <Code>aria-label</Code> or{' '}
-        <Code>aria-labelledby</Code>; the type asks for one. Each slide is a group named by its position, such as “2 of
-        5”, counted on the server.
+        <Code>carousel.root()</Code> makes a region with <Code>aria-roledescription="carousel"</Code>: name it with{' '}
+        <Code>aria-label</Code> or <Code>aria-labelledby</Code>. Each slide is a group named by its position, such as “2
+        of 5”, counted on the server. Where your own component renders the content, pass it the count, as in{' '}
+        <Code>{'carousel.content({ count: invoices.length })'}</Code>, so the server names them too. The buttons are
+        named “Previous slide”, “Next slide” and “Stop slide rotation” unless you name them, and <Code>messages</Code>{' '}
+        translates every name and announcement.
       </li>
       <li>
         After a change you make, a live region says “Slide 2 of 5” once the scroll stops. Autoplay says nothing, so a
@@ -84,7 +91,7 @@ export const page = componentPage({
   replaces: [
     [
       'embla-carousel-react',
-      'Native scroll snapping, with Carousel’s own keys, drag, autoplay and a typed API through context.',
+      'Native scroll snapping, with Carousel’s own keys, the shared drag mixin, autoplay and a typed API through context.',
     ],
   ],
   related: ['scroll-area', 'button', 'card'],
