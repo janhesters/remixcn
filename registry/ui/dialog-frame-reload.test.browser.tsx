@@ -6,15 +6,7 @@ import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { modal } from '#remixcn/lib/modal.ts'
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogFooter,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from './alert-dialog.tsx'
+import { alertDialog } from './alert-dialog.tsx'
 import { dialog } from './dialog.tsx'
 
 // After Remix UI's dialog-frame-reload.test.tsx (remix-run/remix#12260): a modal stays protected while a Remix
@@ -51,16 +43,22 @@ const App = clientEntry('/js/app.js#App', function App(handle: Handle<{ label: s
 
 const Confirm = clientEntry('/js/app.js#Confirm', function Confirm() {
   return () => (
-    <AlertDialog>
-      <AlertDialogTrigger id="confirm-trigger">Delete invoice</AlertDialogTrigger>
-      <AlertDialogContent>
-        <AlertDialogTitle>Delete INV-0042?</AlertDialogTitle>
-        <AlertDialogFooter>
-          <AlertDialogCancel id="cancel">Cancel</AlertDialogCancel>
-          <AlertDialogAction id="delete">Delete</AlertDialogAction>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
+    <dialog.Context role="alertdialog">
+      <button id="confirm-trigger" mix={dialog.trigger()}>
+        Delete invoice
+      </button>
+      <dialog mix={alertDialog.content()}>
+        <h2 mix={dialog.title()}>Delete INV-0042?</h2>
+        <div mix={alertDialog.footer()}>
+          <button id="cancel" mix={dialog.close()}>
+            Cancel
+          </button>
+          <button id="delete" mix={alertDialog.action()}>
+            Delete
+          </button>
+        </div>
+      </dialog>
+    </dialog.Context>
   )
 })
 

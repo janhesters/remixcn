@@ -2,66 +2,26 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn) and Base UI (MIT, Copyright (c) 2019 Material-UI SAS).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { css, on, ref } from 'remix/component'
-import type { Handle, Props } from 'remix/component'
+import { attrs, createMixin, css, on, ref } from 'remix/component'
+import type { MixInput } from 'remix/component'
 
 import { getTabbableElements } from '#remixcn/lib/focus-scope.ts'
 import { mergeStyles } from '#remixcn/lib/styles.ts'
 import type { Styles } from '#remixcn/lib/styles.ts'
-import { button } from '#remixcn/ui/button.tsx'
-import type { ButtonOptions } from '#remixcn/ui/button.tsx'
-import {
-  centeredDialogStyles,
-  descriptionLinkStyles,
-  dialog,
-  dialogFooterBandStyles,
-  dialogCallbacks,
-  getDialogState,
-} from '#remixcn/ui/dialog.tsx'
-import type {
-  DialogButtonProps,
-  DialogCallbacks,
-  DialogContextProps,
-  DialogSurfaceOptions,
-} from '#remixcn/ui/dialog.tsx'
+import { centeredDialogStyles, dialog, dialogFooterBandStyles } from '#remixcn/ui/dialog.tsx'
+import type { DialogSurfaceOptions } from '#remixcn/ui/dialog.tsx'
 
-// An Alert Dialog is a modal Dialog with the alertdialog role that waits for
-// an answer: no press outside closes it, Escape cancels, and it has no corner
-// close button. AlertDialogCancel closes it, natively too. AlertDialogAction
-// is a plain Button, as in Base UI: your handler confirms, and your owner
+// An Alert Dialog is Dialog's alertdialog look. `<dialog.Context role="alertdialog">`
+// makes it modal, keeps it open on presses outside it and gives the dialog its
+// role; Escape and a dialog.close() button cancel, natively too. The action
+// is a plain button, as in Base UI: your handler confirms, and your owner
 // closes the dialog when the confirmation is done.
 
-export interface AlertDialogProps extends Omit<DialogContextProps, 'modal'>, DialogCallbacks {
-  /** Keeps the alert dialog open on presses outside it (defaults to `true`). */
-  disablePointerDismissal?: boolean
-}
-
-/** Holds the open state of an alert dialog. It's always modal. */
-export function AlertDialog(handle: Handle<AlertDialogProps, () => DialogCallbacks>) {
-  handle.context.set(() => handle.props)
-
-  return () => {
-    let {
-      disablePointerDismissal = true,
-      onOpenChange: _onOpenChange,
-      onOpenChangeComplete: _onOpenChangeComplete,
-      ...props
-    } = handle.props
-    return <dialog.Context {...props} modal disablePointerDismissal={disablePointerDismissal} />
-  }
-}
-
-/** A native button that opens the alert dialog. Unstyled; give it a look with `button()`. */
-export function AlertDialogTrigger(handle: Handle<DialogButtonProps>) {
-  return () => {
-    let { mix, ...props } = handle.props
-    return <button data-slot="alert-dialog-trigger" {...props} mix={[mix, dialog.trigger()]} />
-  }
-}
-
+/** The width of an alert dialog and how its footer lays out its actions. */
 export type AlertDialogSize = 'default' | 'sm'
 
-export interface AlertDialogContentProps extends Omit<Props<'dialog'>, 'open' | 'id' | 'role'>, DialogSurfaceOptions {
+/** The options of `alertDialog.content()`: its size and the focus options of `dialog.surface()`. */
+export interface AlertDialogContentOptions extends DialogSurfaceOptions {
   /** `sm` keeps it narrow at every width and puts the two actions side by side (defaults to `default`). */
   size?: AlertDialogSize
 }
@@ -79,73 +39,85 @@ function under(selector: string, styles: Styles): Styles {
   return nested
 }
 
+// A mixin gets its arguments, then the host's props, so a call without options gets only the props.
+function optionsOf<Options>(args: readonly unknown[]): Options {
+  return (args.length > 1 ? (args[0] ?? {}) : {}) as Options
+}
+
 // shadcn's max-w-xs is 20rem, the whole width of a 320px screen, so it keeps a 1rem margin.
 const contentRule = css(
   mergeStyles(centeredDialogStyles, {
     maxWidth: 'min(20rem, calc(100% - 2rem))',
+    '--dialog-title-line-height': 'var(--text-base--line-height)',
     ...under(sm, { '&[data-size="default"]': { maxWidth: 'min(24rem, calc(100% - 2rem))' } }),
   }),
 )
 
-/**
- * The alert dialog itself, in the middle of the screen over a dimmed page.
- * Focus starts on AlertDialogCancel, the answer that changes nothing.
- */
-export function AlertDialogContent(handle: Handle<AlertDialogContentProps>) {
-  let element: HTMLDialogElement | null = null
-
-  function cancelFirst() {
-    if (!element) return null
-    let cancel = element.querySelector<HTMLElement>('[data-slot="alert-dialog-cancel"]:not(:disabled)')
-    return cancel ?? element.querySelector<HTMLElement>('[autofocus]') ?? getTabbableElements(element)[0] ?? null
-  }
-
-  return () => {
-    let callbacks = handle.context.get(AlertDialog) as (() => DialogCallbacks) | undefined
-    let { size = 'default', initialFocus, finalFocus, mix, ...props } = handle.props
-
-    return (
-      <dialog.Portal>
-        <dialog
-          data-slot="alert-dialog-content"
-          data-size={size}
-          role="alertdialog"
-          {...props}
-          mix={[
-            dialog.surface({ initialFocus: initialFocus ?? cancelFirst, finalFocus }),
-            contentRule,
-            ref((node) => (element = node)),
-            dialogCallbacks(callbacks?.()),
-            mix,
-          ]}
-        />
-      </dialog.Portal>
-    )
-  }
+// The answer that changes nothing: the dialog's own first close button, which a look such as button()
+// may have given another slot, else its first field or button.
+function leastDestructive(element: HTMLDialogElement) {
+  let own = `button[command="close"][commandfor="${CSS.escape(element.id)}"]:not([data-corner], :disabled)`
+  let cancel = element.querySelector<HTMLElement>(own)
+  return cancel ?? element.querySelector<HTMLElement>('[autofocus]') ?? getTabbableElements(element)[0] ?? null
 }
 
+const contentRole = createMixin<HTMLDialogElement, [options?: AlertDialogContentOptions]>((handle) => {
+  let element: HTMLDialogElement | null = null
+  let cancelFirst = () => (element ? leastDestructive(element) : null)
+
+  return (...args) => {
+    let { size = 'default', initialFocus, finalFocus } = optionsOf<AlertDialogContentOptions>(args)
+    return (
+      <handle.element
+        data-size={size}
+        mix={[
+          attrs({ 'data-slot': 'alert-dialog-content' }),
+          ref((node) => (element = node)),
+          dialog.surface({ initialFocus: initialFocus ?? cancelFirst, finalFocus }),
+        ]}
+      />
+    )
+  }
+})
+
+/**
+ * dialog.surface() with Alert Dialog's look, in the middle of the screen over
+ * a dimmed page. Focus starts on its first dialog.close() button, the answer
+ * that changes nothing; give that button `autofocus`, so the browser starts
+ * there too before any script runs. Put it in `<dialog.Context role="alertdialog">`.
+ */
+function content(options?: AlertDialogContentOptions): MixInput<HTMLDialogElement> {
+  return [contentRule, contentRole(options)]
+}
+
+// The title moves beside the media in a wide default alert dialog, and the
+// description balances its lines. Neither is a property their own rules set.
 const headerRule = css({
   display: 'grid',
   gridTemplateRows: 'auto 1fr',
   placeItems: 'center',
   gap: space(1.5),
   textAlign: 'center',
+  '& > [data-slot="dialog-description"]': { textWrap: 'balance', ...under(md, { textWrap: 'pretty' }) },
   ...under(`&${hasMedia}`, { gridTemplateRows: 'auto auto 1fr', columnGap: space(4) }),
   ...under(
     sm,
     mergeStyles(
       under(`${inContent('default')} &`, { placeItems: 'start', textAlign: 'start' }),
       under(`${inContent('default')} &${hasMedia}`, { gridTemplateRows: 'auto 1fr' }),
+      under(`${inContent('default')} &${hasMedia} > [data-slot="dialog-title"]`, { gridColumnStart: '2' }),
     ),
   ),
 })
 
+// Each styled role returns its rule first, so a css() you mix in after it wins.
+const slot = (name: string) =>
+  createMixin<HTMLElement>((handle) => () => <handle.element mix={attrs({ 'data-slot': name })} />)
+const headerRole = slot('alert-dialog-header')
+
 /** Groups the media, title and description. Centered, and aligned to the start in a wide default alert dialog. */
-export function AlertDialogHeader(handle: Handle<Props<'div'>>) {
-  return () => {
-    let { mix, ...props } = handle.props
-    return <div data-slot="alert-dialog-header" {...props} mix={[headerRule, mix]} />
-  }
+function header(): MixInput<HTMLElement> {
+  return [headerRule, headerRole()]
 }
 
 // A column on a narrow screen, with the first action at the bottom. A small
@@ -160,12 +132,11 @@ const footerRule = css(
   }),
 )
 
-/** Holds AlertDialogCancel and AlertDialogAction. */
-export function AlertDialogFooter(handle: Handle<Props<'div'>>) {
-  return () => {
-    let { mix, ...props } = handle.props
-    return <div data-slot="alert-dialog-footer" {...props} mix={[footerRule, mix]} />
-  }
+const footerRole = slot('alert-dialog-footer')
+
+/** Holds the cancel button and the action, in a muted band along the bottom. */
+function footer(): MixInput<HTMLElement> {
+  return [footerRule, footerRole()]
 }
 
 const mediaRule = css({
@@ -181,126 +152,44 @@ const mediaRule = css({
   ...under(sm, under(`${inContent('default')} &`, { gridRow: 'span 2' })),
 })
 
-/** An icon or image above the title, or beside it in a wide default alert dialog. */
-export function AlertDialogMedia(handle: Handle<Props<'div'>>) {
-  return () => {
-    let { mix, ...props } = handle.props
-    return <div data-slot="alert-dialog-media" {...props} mix={[mediaRule, mix]} />
-  }
+const mediaRole = slot('alert-dialog-media')
+
+/** Your icon or image above the title, or beside it in a wide default alert dialog. */
+function media(): MixInput<HTMLElement> {
+  return [mediaRule, mediaRole()]
 }
-
-const titleRule = css({
-  margin: 0,
-  fontSize: 'var(--text-base)',
-  lineHeight: 'var(--text-base--line-height)',
-  fontWeight: 500,
-  ...under(
-    sm,
-    under(`:where([data-slot="alert-dialog-content"][data-size="default"]${hasMedia}) &`, { gridColumnStart: '2' }),
-  ),
-})
-
-/** The alert dialog's name: an <h2> the dialog points to with aria-labelledby. */
-export function AlertDialogTitle(handle: Handle<Omit<Props<'h2'>, 'id'>>) {
-  return () => {
-    let { ids } = getDialogState(handle, 'AlertDialogTitle')
-    let { mix, ...props } = handle.props
-    return <h2 data-slot="alert-dialog-title" {...props} id={ids.title} mix={[titleRule, mix]} />
-  }
-}
-
-const descriptionRule = css(
-  mergeStyles(
-    {
-      margin: 0,
-      color: 'var(--muted-foreground)',
-      fontSize: 'var(--text-sm)',
-      lineHeight: 'var(--text-sm--line-height)',
-      textWrap: 'balance',
-      ...under(md, { textWrap: 'pretty' }),
-    },
-    descriptionLinkStyles,
-  ),
-)
-
-/** What the answer means: a paragraph the dialog points to with aria-describedby. */
-export function AlertDialogDescription(handle: Handle<Omit<Props<'p'>, 'id'>>) {
-  return () => {
-    let { ids } = getDialogState(handle, 'AlertDialogDescription')
-    let { mix, ...props } = handle.props
-    return <p data-slot="alert-dialog-description" {...props} id={ids.description} mix={[descriptionRule, mix]} />
-  }
-}
-
-/** The props of AlertDialogAction and AlertDialogCancel: a native button's, with button()'s options. */
-export interface AlertDialogButtonProps extends Props<'button'>, ButtonOptions {}
 
 /**
- * A Button that confirms, as Base UI's plain Button does: it runs your click
- * handlers and leaves the alert dialog open, so you decide when it closes.
- * Control the dialog with `open` and `onOpenChange`, and set `open` to
- * `false` once the confirmation is done. As a submit button, it posts its
- * form when pressed. Nothing else presses it: neither a key held down before
- * the action had focus, such as the Enter that opened the dialog, nor Enter
- * in a field of its form, also before any script runs.
+ * Makes your button the answer that confirms, as Base UI's plain Button: it
+ * runs your click handlers and leaves the alert dialog open, so you decide
+ * when it closes. A key held down before it had focus, such as the Enter
+ * that opened the dialog, doesn't press it. Give it a look with `button()`.
  */
-export function AlertDialogAction(handle: Handle<AlertDialogButtonProps>) {
+const action = createMixin<HTMLButtonElement>((handle) => {
   // Whether the key that is down was pressed on this button.
   let pressedHere = false
 
-  return () => {
-    getDialogState(handle, 'AlertDialogAction')
-    let { variant, size, focusableWhenDisabled, mix, ...props } = handle.props
-    let action = (
-      <button
-        data-slot="alert-dialog-action"
-        {...props}
-        mix={[
-          button({ variant, size, focusableWhenDisabled }),
-          on('keydown', (event) => {
-            if (event.key !== 'Enter' && event.key !== ' ') return
-            if (!event.repeat) pressedHere = true
-            else if (!pressedHere) event.preventDefault()
-          }),
-          on('keyup', () => void (pressedHere = false)),
-          on('blur', () => void (pressedHere = false)),
-          mix,
-        ]}
-      />
-    )
-    if (props.type !== 'submit') return action
+  return () => (
+    <handle.element
+      mix={[
+        attrs({ 'data-slot': 'alert-dialog-action' }),
+        on('keydown', (event) => {
+          if (event.key !== 'Enter' && event.key !== ' ') return
+          if (!event.repeat) pressedHere = true
+          else if (!pressedHere) event.preventDefault()
+        }),
+        on('keyup', () => void (pressedHere = false)),
+        on('blur', () => void (pressedHere = false)),
+      ]}
+    />
+  )
+})
 
-    // Enter in a field of a form presses the form's default button, its
-    // first submit button, which would confirm. A disabled submit button
-    // right before the action becomes the default button instead, and the
-    // HTML standard has a disabled default button submit nothing. So it
-    // holds in the server's HTML too, before any script runs.
-    return (
-      <>
-        <button type="submit" disabled hidden form={props.form} data-slot="alert-dialog-enter-guard" />
-        {action}
-      </>
-    )
-  }
-}
-
-/**
- * A Button that cancels: it closes the alert dialog with the reason
- * `close-press`, natively too before any script runs. Outline by default.
- */
-export function AlertDialogCancel(
-  handle: Handle<Omit<AlertDialogButtonProps, 'type' | 'command' | 'commandfor' | 'commandFor'>>,
-) {
-  return () => {
-    getDialogState(handle, 'AlertDialogCancel')
-    let { variant = 'outline', size, focusableWhenDisabled, mix, ...props } = handle.props
-
-    return (
-      <button
-        data-slot="alert-dialog-cancel"
-        {...props}
-        mix={[button({ variant, size, focusableWhenDisabled }), mix, dialog.close()]}
-      />
-    )
-  }
+/** Alert Dialog's look mixins, beside Dialog's Context and roles. */
+export const alertDialog = {
+  content,
+  header,
+  footer,
+  media,
+  action,
 }

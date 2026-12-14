@@ -14,23 +14,14 @@ import { clientEntry, css, on, ref } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 
 import { EllipsisIcon, SearchIcon } from '../../../../registry/lib/icons.tsx'
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from '../../../../registry/ui/alert-dialog.tsx'
+import { alertDialog } from '../../../../registry/ui/alert-dialog.tsx'
 import { badge } from '../../../../registry/ui/badge.tsx'
 import { breadcrumb } from '../../../../registry/ui/breadcrumb.tsx'
 import { button } from '../../../../registry/ui/button.tsx'
 import { buttonGroup } from '../../../../registry/ui/button-group.tsx'
 import { Card, CardContent, CardHeader } from '../../../../registry/ui/card.tsx'
 import { Checkbox } from '../../../../registry/ui/checkbox.tsx'
+import { dialog, onDialogChange } from '../../../../registry/ui/dialog.tsx'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -215,21 +206,30 @@ export const UiElements = clientEntry(import.meta.url, function UiElements(handl
           </div>
         </div>
         <div mix={styles.rowWide}>
-          <AlertDialog open={alertOpen} onOpenChange={setAlertOpen}>
-            <AlertDialogTrigger mix={button({ variant: 'outline' })}>Alert Dialog</AlertDialogTrigger>
-            <AlertDialogContent size="sm">
-              <AlertDialogHeader>
-                <AlertDialogTitle>Allow accessory to connect?</AlertDialogTitle>
-                <AlertDialogDescription>
+          <dialog.Context role="alertdialog" open={alertOpen}>
+            <button mix={[button({ variant: 'outline' }), dialog.trigger()]}>Alert Dialog</button>
+            <dialog
+              mix={[
+                alertDialog.content({ size: 'sm' }),
+                onDialogChange((event) => {
+                  if (event.target === event.currentTarget) setAlertOpen(event.open)
+                }),
+              ]}
+            >
+              <div mix={alertDialog.header()}>
+                <h2 mix={dialog.title()}>Allow accessory to connect?</h2>
+                <p mix={dialog.description()}>
                   Do you want to allow the USB accessory to connect to this device and your data?
-                </AlertDialogDescription>
-              </AlertDialogHeader>
-              <AlertDialogFooter>
-                <AlertDialogCancel>Don't allow</AlertDialogCancel>
-                <AlertDialogAction mix={on('click', () => setAlertOpen(false))}>Allow</AlertDialogAction>
-              </AlertDialogFooter>
-            </AlertDialogContent>
-          </AlertDialog>
+                </p>
+              </div>
+              <div mix={alertDialog.footer()}>
+                <button autofocus mix={[button({ variant: 'outline' }), dialog.close()]}>
+                  Don't allow
+                </button>
+                <button mix={[button(), alertDialog.action(), on('click', () => setAlertOpen(false))]}>Allow</button>
+              </div>
+            </dialog>
+          </dialog.Context>
           <div mix={[buttonGroup(), styles.pushEnd]}>
             <button mix={button({ variant: 'outline' })}>Button Group</button>
             <DropdownMenu>

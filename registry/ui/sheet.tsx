@@ -2,61 +2,26 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn) and Base UI (MIT, Copyright (c) 2019 Material-UI SAS).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { css } from 'remix/component'
-import type { Handle, Props } from 'remix/component'
+import { attrs, createMixin, css } from 'remix/component'
+import type { MixInput } from 'remix/component'
 
-import { XIcon } from '#remixcn/lib/icons.tsx'
-import { mergeStyles, visuallyHidden } from '#remixcn/lib/styles.ts'
+import { mergeStyles } from '#remixcn/lib/styles.ts'
 import type { Styles } from '#remixcn/lib/styles.ts'
-import { button } from '#remixcn/ui/button.tsx'
-import { dialog, dialogCallbacks, dialogSurfaceStyles, getDialogState } from '#remixcn/ui/dialog.tsx'
-import type {
-  DialogButtonProps,
-  DialogCallbacks,
-  DialogContextProps,
-  DialogSurfaceOptions,
-} from '#remixcn/ui/dialog.tsx'
+import { dialog, dialogSurfaceStyles } from '#remixcn/ui/dialog.tsx'
+import type { DialogSurfaceOptions } from '#remixcn/ui/dialog.tsx'
 
-// A Sheet is a Dialog that slides in from an edge of the screen, for content
-// that complements the page, such as filters or details. Everything a Dialog
+// A Sheet is Dialog's look along an edge of the screen, for content that
+// complements the page, such as filters or details. Everything a Dialog
 // does, it does: modal or not, controlled or not, nested, with the same
-// focus, Escape and outside-press rules.
+// focus, Escape and outside-press rules, from dialog.Context and its roles.
 
-export interface SheetProps extends DialogContextProps, DialogCallbacks {}
-
-/** Holds the open state of a sheet. It renders no element of its own. */
-export function Sheet(handle: Handle<SheetProps, () => DialogCallbacks>) {
-  handle.context.set(() => handle.props)
-
-  return () => {
-    let { onOpenChange: _onOpenChange, onOpenChangeComplete: _onOpenChangeComplete, ...props } = handle.props
-    return <dialog.Context {...props} />
-  }
-}
-
-/** A native button that opens the sheet. Unstyled; give it a look with `button()`. */
-export function SheetTrigger(handle: Handle<DialogButtonProps>) {
-  return () => {
-    let { mix, ...props } = handle.props
-    return <button data-slot="sheet-trigger" {...props} mix={[mix, dialog.trigger()]} />
-  }
-}
-
-/** A native button that closes the sheet. Unstyled; give it a look with `button()`. */
-export function SheetClose(handle: Handle<DialogButtonProps>) {
-  return () => {
-    let { mix, ...props } = handle.props
-    return <button data-slot="sheet-close" {...props} mix={[mix, dialog.close()]} />
-  }
-}
-
+/** The edge of the screen a sheet slides in from. */
 export type SheetSide = 'top' | 'right' | 'bottom' | 'left'
 
-export interface SheetContentProps extends Omit<Props<'dialog'>, 'open' | 'id'>, DialogSurfaceOptions {
+/** The options of `sheet.content()`: its side and the focus options of `dialog.surface()`. */
+export interface SheetContentOptions extends DialogSurfaceOptions {
   /** The edge the sheet slides in from (defaults to `right`). Physical, so `right` stays right in right-to-left text. */
   side?: SheetSide
-  /** Shows a close button in the corner, named "Close" (defaults to `true`). */
-  showCloseButton?: boolean
 }
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -81,6 +46,7 @@ const panel: Styles = mergeStyles(dialogSurfaceStyles, {
   boxShadow: 'var(--shadow-lg)',
   fontSize: 'var(--text-sm)',
   lineHeight: 'var(--text-sm--line-height)',
+  '--dialog-title-line-height': 'var(--text-base--line-height)',
   '&[open]': { display: 'flex', flexDirection: 'column', gap: space(4), translate: 'none' },
 })
 
@@ -142,17 +108,43 @@ const contentRules = Object.fromEntries(
   ]),
 ) as Record<SheetSide, ReturnType<typeof css>>
 
+// A mixin gets its arguments, then the host's props, so a call without options gets only the props.
+function optionsOf<Options>(args: readonly unknown[]): Options {
+  return (args.length > 1 ? (args[0] ?? {}) : {}) as Options
+}
+
+const contentRole = createMixin<HTMLDialogElement, [options?: SheetContentOptions]>((handle) => (...args) => {
+  let { side = 'right', initialFocus, finalFocus } = optionsOf<SheetContentOptions>(args)
+  return (
+    <handle.element
+      data-side={side}
+      mix={[attrs({ 'data-slot': 'sheet-content' }), dialog.surface({ initialFocus, finalFocus })]}
+    />
+  )
+})
+
+/**
+ * dialog.surface() with Sheet's look: a native <dialog> along one edge of
+ * the screen, over a dimmed page. Put a header with dialog.title() and
+ * dialog.description() in it, so the sheet has a name and a description.
+ */
+function content(options?: SheetContentOptions): MixInput<HTMLDialogElement> {
+  return [contentRules[options?.side ?? 'right'], contentRole(options)]
+}
+
 // The close button comes last, so Tab reaches it after the content, but it
 // shows first in the panel's column and sticks to the top corner while the
 // panel scrolls, on the panel's own background, so text doesn't show through.
 // Its negative margin takes back the room it would push the header down by:
-// its own height, its top margin and the panel's gap.
+// its own height, its top margin and the panel's gap. It comes after
+// dialog.close()'s corner rule, so it wins over that rule's place.
 const closeRule = css({
   backgroundColor: 'var(--popover)',
   '&:hover': { backgroundColor: 'light-dark(var(--muted), color-mix(in oklab, var(--muted) 50%, var(--popover)))' },
   order: -1,
   position: 'sticky',
   insetBlockStart: space(4),
+  insetInlineEnd: 'auto',
   zIndex: 1,
   flexShrink: 0,
   alignSelf: 'flex-end',
@@ -160,41 +152,14 @@ const closeRule = css({
   marginBlockEnd: space(-16),
   marginInlineEnd: space(4),
 })
-const hiddenTextRule = css(visuallyHidden)
 
 /**
- * The sheet itself: a native <dialog> along one edge of the screen, over a
- * dimmed page. Put SheetHeader with SheetTitle and SheetDescription in it,
- * so the sheet has a name and a description.
+ * Makes your button the sheet's close button in its top end corner, natively
+ * too before any script runs. Write it last, with its name, such as
+ * `<XIcon label="Close" />`, and give it a look with `button()`.
  */
-export function SheetContent(handle: Handle<SheetContentProps>) {
-  return () => {
-    let callbacks = handle.context.get(Sheet) as (() => DialogCallbacks) | undefined
-    let { side = 'right', showCloseButton = true, initialFocus, finalFocus, mix, children, ...props } = handle.props
-
-    return (
-      <dialog.Portal>
-        <dialog
-          data-slot="sheet-content"
-          data-side={side}
-          data-close-button={showCloseButton ? '' : undefined}
-          {...props}
-          mix={[dialog.surface({ initialFocus, finalFocus }), contentRules[side], dialogCallbacks(callbacks?.()), mix]}
-        >
-          {children}
-          {showCloseButton ? (
-            <button
-              data-slot="sheet-close"
-              mix={[button({ variant: 'ghost', size: 'icon-sm' }), dialog.close(), closeRule]}
-            >
-              <XIcon />
-              <span mix={hiddenTextRule}>Close</span>
-            </button>
-          ) : null}
-        </dialog>
-      </dialog.Portal>
-    )
-  }
+function close(): MixInput<HTMLButtonElement> {
+  return [dialog.close({ corner: true }), closeRule]
 }
 
 // The close button sits over the header's end, so a long title wraps before it.
@@ -203,15 +168,18 @@ const headerRule = css({
   flexDirection: 'column',
   gap: space(1.5),
   padding: space(4),
-  ':where([data-close-button]) > &': { paddingInlineEnd: space(12) },
+  color: 'var(--foreground)',
+  ':where(:has(> [data-corner])) > &': { paddingInlineEnd: space(12) },
 })
 
+// Each styled role returns its rule first, so a css() you mix in after it wins.
+const slot = (name: string) =>
+  createMixin<HTMLElement>((handle) => () => <handle.element mix={attrs({ 'data-slot': name })} />)
+const headerRole = slot('sheet-header')
+
 /** Groups the title and description at the top of the sheet. */
-export function SheetHeader(handle: Handle<Props<'div'>>) {
-  return () => {
-    let { mix, ...props } = handle.props
-    return <div data-slot="sheet-header" {...props} mix={[headerRule, mix]} />
-  }
+function header(): MixInput<HTMLElement> {
+  return [headerRule, headerRole()]
 }
 
 const footerRule = css({
@@ -222,43 +190,17 @@ const footerRule = css({
   padding: space(4),
 })
 
+const footerRole = slot('sheet-footer')
+
 /** Holds the sheet's actions at the bottom, or after the content when it scrolls. */
-export function SheetFooter(handle: Handle<Props<'div'>>) {
-  return () => {
-    let { mix, ...props } = handle.props
-    return <div data-slot="sheet-footer" {...props} mix={[footerRule, mix]} />
-  }
+function footer(): MixInput<HTMLElement> {
+  return [footerRule, footerRole()]
 }
 
-const titleRule = css({
-  margin: 0,
-  color: 'var(--foreground)',
-  fontSize: 'var(--text-base)',
-  lineHeight: 'var(--text-base--line-height)',
-  fontWeight: 500,
-})
-
-/** The sheet's name: an <h2> the sheet points to with aria-labelledby. */
-export function SheetTitle(handle: Handle<Omit<Props<'h2'>, 'id'>>) {
-  return () => {
-    let { ids } = getDialogState(handle, 'SheetTitle')
-    let { mix, ...props } = handle.props
-    return <h2 data-slot="sheet-title" {...props} id={ids.title} mix={[titleRule, mix]} />
-  }
-}
-
-const descriptionRule = css({
-  margin: 0,
-  color: 'var(--muted-foreground)',
-  fontSize: 'var(--text-sm)',
-  lineHeight: 'var(--text-sm--line-height)',
-})
-
-/** The sheet's description: a paragraph the sheet points to with aria-describedby. */
-export function SheetDescription(handle: Handle<Omit<Props<'p'>, 'id'>>) {
-  return () => {
-    let { ids } = getDialogState(handle, 'SheetDescription')
-    let { mix, ...props } = handle.props
-    return <p data-slot="sheet-description" {...props} id={ids.description} mix={[descriptionRule, mix]} />
-  }
+/** Sheet's look mixins, beside Dialog's Context and roles. */
+export const sheet = {
+  content,
+  header,
+  footer,
+  close,
 }

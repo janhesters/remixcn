@@ -35,6 +35,7 @@ import {
   SheetSides,
   SheetWithForm,
 } from '../../../registry/examples/sheet-example.tsx'
+import { alertDialog } from '#remixcn/ui/alert-dialog.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { dialog } from '#remixcn/ui/dialog.tsx'
 import { XIcon } from '#remixcn/lib/icons.tsx'
@@ -291,6 +292,26 @@ export function DialogExamples(handle: Handle<{ stylesheets: string[]; script: S
             </Example>
             <Example title="With form" description="The action posts the form. Enter in the field doesn't.">
               <AlertDialogWithForm action="/echo" />
+            </Example>
+            <Example
+              title="Server only"
+              description="Rendered by the page, with its action before Cancel, so only the browser opens it."
+            >
+              <dialog.Context role="alertdialog">
+                <button mix={[button({ variant: 'outline' }), dialog.trigger()]}>Remove member</button>
+                <dialog mix={alertDialog.content()}>
+                  <div mix={alertDialog.header()}>
+                    <h2 mix={dialog.title()}>Remove Ada Example?</h2>
+                    <p mix={dialog.description()}>They lose access to every invoice of the workspace.</p>
+                  </div>
+                  <div mix={alertDialog.footer()}>
+                    <button mix={[button({ variant: 'destructive' }), alertDialog.action()]}>Remove</button>
+                    <button autofocus mix={[button({ variant: 'outline' }), dialog.close()]}>
+                      Cancel
+                    </button>
+                  </div>
+                </dialog>
+              </dialog.Context>
             </Example>
           </div>
         </Section>

@@ -16,7 +16,7 @@ import type { CodeBlockLineVariant } from '#remixcn/ui/code-block.tsx'
 import { collapsibleChangeType } from '#remixcn/ui/collapsible.tsx'
 import { dialog } from '#remixcn/ui/dialog.tsx'
 import { Message, MessageContent } from '#remixcn/ui/message.tsx'
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '#remixcn/ui/sheet.tsx'
+import { sheet } from '#remixcn/ui/sheet.tsx'
 import { Spinner } from '#remixcn/ui/spinner.tsx'
 import {
   Trace,
@@ -447,8 +447,8 @@ export const TraceDialog = clientEntry(import.meta.url, function TraceDialog() {
 export const TraceSheet = clientEntry(import.meta.url, function TraceSheet() {
   return () => (
     <Trace mix={widthStyles}>
-      <Sheet>
-        <SheetTrigger>
+      <dialog.Context>
+        <button mix={dialog.trigger()}>
           <TraceLine>
             <TraceIcon>
               <FolderSearchIcon />
@@ -456,20 +456,23 @@ export const TraceSheet = clientEntry(import.meta.url, function TraceSheet() {
             <TraceTitle>Explored 4 files</TraceTitle>
             <OnwardIcon />
           </TraceLine>
-        </SheetTrigger>
-        <SheetContent>
-          <SheetHeader>
-            <SheetTitle>Explored 4 files</SheetTitle>
-            <SheetDescription>Files read while preparing the response.</SheetDescription>
-          </SheetHeader>
+        </button>
+        <dialog mix={sheet.content()}>
+          <div mix={sheet.header()}>
+            <h2 mix={dialog.title()}>Explored 4 files</h2>
+            <p mix={dialog.description()}>Files read while preparing the response.</p>
+          </div>
           <ul mix={sheetListStyles}>
             <li>apps/v4/lib/docs.ts</li>
             <li>apps/v4/lib/components.ts</li>
             <li>apps/v4/next.config.mjs</li>
             <li>apps/v4/package.json</li>
           </ul>
-        </SheetContent>
-      </Sheet>
+          <button mix={[button({ variant: 'ghost', size: 'icon-sm' }), sheet.close()]}>
+            <XIcon label="Close" />
+          </button>
+        </dialog>
+      </dialog.Context>
     </Trace>
   )
 })
@@ -637,8 +640,8 @@ export const TraceCommit = clientEntry(import.meta.url, function TraceCommit() {
         <TraceCollapsibleContent>
           <Trace>
             {changedFiles.map((file) => (
-              <Sheet key={file.path}>
-                <SheetTrigger>
+              <dialog.Context key={file.path}>
+                <button mix={dialog.trigger()}>
                   <TraceLine>
                     <TraceIcon>{file.added ? <FilePlusIcon /> : <FilePenIcon />}</TraceIcon>
                     <TraceTitle>
@@ -649,17 +652,20 @@ export const TraceCommit = clientEntry(import.meta.url, function TraceCommit() {
                     </TraceDescription>
                     <OnwardIcon />
                   </TraceLine>
-                </SheetTrigger>
-                <SheetContent>
-                  <SheetHeader>
-                    <SheetTitle mix={monoStyles}>{file.path}</SheetTitle>
-                    <SheetDescription>
+                </button>
+                <dialog mix={sheet.content()}>
+                  <div mix={sheet.header()}>
+                    <h2 mix={[dialog.title(), monoStyles]}>{file.path}</h2>
+                    <p mix={dialog.description()}>
                       {file.additions} additions, {file.deletions} deletions
-                    </SheetDescription>
-                  </SheetHeader>
+                    </p>
+                  </div>
                   <Diff lines={file.diff} />
-                </SheetContent>
-              </Sheet>
+                  <button mix={[button({ variant: 'ghost', size: 'icon-sm' }), sheet.close()]}>
+                    <XIcon label="Close" />
+                  </button>
+                </dialog>
+              </dialog.Context>
             ))}
           </Trace>
         </TraceCollapsibleContent>
