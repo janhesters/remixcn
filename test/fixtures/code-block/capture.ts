@@ -82,7 +82,7 @@ const shots: Shot[] = [
     clip: '[data-example="Header"]',
     async prepare(page) {
       await copyWithKeyboard(page, 'Header')
-      await example(page, 'Header').getByRole('status').getByText('Copied').waitFor()
+      await example(page, 'Header').locator('[data-slot="code-block-copy-button"][data-copied]').waitFor()
     },
   },
   {
@@ -93,7 +93,9 @@ const shots: Shot[] = [
     clip: '[data-example="Floating actions"]',
     async prepare(page) {
       await copyWithKeyboard(page, 'Floating actions')
-      await example(page, 'Floating actions').getByRole('status').getByText("Couldn't copy").waitFor()
+      await example(page, 'Floating actions')
+        .locator('[data-slot="code-block-copy-button"][data-copy-failed]')
+        .waitFor()
     },
   },
   {
