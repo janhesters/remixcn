@@ -16,7 +16,7 @@ import type { BadgeVariant } from '#remixcn/ui/badge.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '#remixcn/ui/dropdown-menu.tsx'
 import { input } from '#remixcn/ui/input.tsx'
-import { NativeSelect, NativeSelectOption } from '#remixcn/ui/native-select.tsx'
+import { nativeSelect } from '#remixcn/ui/native-select.tsx'
 import { table } from '#remixcn/ui/table.tsx'
 
 const endAligned = css({ textAlign: 'end' })
@@ -256,19 +256,21 @@ export function TableWithSelect() {
             <tr key={item.id} mix={table.row()}>
               <td mix={[table.cell(), strong]}>{item.task}</td>
               <td mix={table.cell()}>
-                <NativeSelect
-                  size="sm"
+                <select
                   name={`assignee-${item.id}`}
                   aria-label={`Assignee of ${item.task}`}
-                  defaultValue={item.assignee}
-                  mix={compactSelect}
+                  mix={[nativeSelect({ size: 'sm' }), compactSelect]}
                 >
                   {people.map((person) => (
-                    <NativeSelectOption key={person.value} value={person.value}>
+                    <option
+                      key={person.value}
+                      value={person.value}
+                      mix={nativeSelect.option({ selected: person.value === item.assignee })}
+                    >
                       {person.label}
-                    </NativeSelectOption>
+                    </option>
                   ))}
-                </NativeSelect>
+                </select>
               </td>
               <td mix={table.cell()}>{item.status}</td>
             </tr>

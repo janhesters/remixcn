@@ -2,7 +2,7 @@
   "name": "native-select",
   "type": "registry:ui",
   "title": "Native Select",
-  "description": "A native select with a chevron, two sizes, option groups, and default or controlled values in the server HTML.",
-  "registryDependencies": ["@remixcn/aria", "@remixcn/icons", "@remixcn/styles", "@remixcn/theme"],
+  "description": "A nativeSelect() mixin that gives your own native select shadcn's look, with its chevron, two sizes and literal ARIA states.",
+  "registryDependencies": ["@remixcn/native-select-mixin", "@remixcn/theme"],
   "files": [{ "path": "registry/ui/native-select.tsx", "type": "registry:ui", "target": "@ui/native-select.tsx" }]
 }

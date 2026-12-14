@@ -10,7 +10,7 @@ import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
 import { dialog, onDialogChange } from '#remixcn/ui/dialog.tsx'
-import { NativeSelect, NativeSelectOption } from '#remixcn/ui/native-select.tsx'
+import { nativeSelect } from '#remixcn/ui/native-select.tsx'
 import {
   Questionnaire,
   QuestionnaireActions,
@@ -333,19 +333,22 @@ export const QuestionnaireShortcuts = clientEntry(import.meta.url, function Ques
   return () => (
     <div mix={exampleStyles}>
       <div mix={shortcutStyles}>
-        <NativeSelect
+        <select
           aria-label="Shortcut style"
           value={shortcuts ?? 'none'}
-          mix={on('change', (event) => {
-            let value = (event.target as HTMLSelectElement).value
-            shortcuts = value === 'letters' || value === 'numbers' ? value : undefined
-            void handle.update()
-          })}
+          mix={[
+            nativeSelect(),
+            on('change', (event) => {
+              let value = event.currentTarget.value
+              shortcuts = value === 'letters' || value === 'numbers' ? value : undefined
+              void handle.update()
+            }),
+          ]}
         >
-          <NativeSelectOption value="none">No shortcuts</NativeSelectOption>
-          <NativeSelectOption value="letters">Letters</NativeSelectOption>
-          <NativeSelectOption value="numbers">Numbers</NativeSelectOption>
-        </NativeSelect>
+          <option value="none">No shortcuts</option>
+          <option value="letters">Letters</option>
+          <option value="numbers">Numbers</option>
+        </select>
       </div>
       <Questionnaire
         aria-label="Next action"

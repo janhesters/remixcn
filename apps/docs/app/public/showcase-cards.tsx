@@ -23,7 +23,7 @@ import {
 import { field, FieldError } from '../../../../registry/ui/field.tsx'
 import { input } from '../../../../registry/ui/input.tsx'
 import { item } from '../../../../registry/ui/item.tsx'
-import { NativeSelect, NativeSelectOption } from '../../../../registry/ui/native-select.tsx'
+import { nativeSelect } from '../../../../registry/ui/native-select.tsx'
 import { Progress } from '../../../../registry/ui/progress.tsx'
 import { separator } from '../../../../registry/ui/separator.tsx'
 import { textarea } from '../../../../registry/ui/textarea.tsx'
@@ -724,21 +724,21 @@ export const PayoutThreshold = clientEntry(import.meta.url, function PayoutThres
               <label for="showcase-currency" mix={field.label()}>
                 Preferred Currency
               </label>
-              <NativeSelect
+              <select
                 id="showcase-currency"
-                defaultValue="usd"
                 mix={[
+                  nativeSelect(),
                   styles.full,
-                  ref((node) => follow(node.querySelector('select'))),
-                  on('change', (event) => follow(event.target as HTMLSelectElement)),
+                  ref((node) => follow(node as HTMLSelectElement)),
+                  on('change', (event) => follow(event.currentTarget)),
                 ]}
               >
                 {Object.entries(payoutCurrencies).map(([value, { name }]) => (
-                  <NativeSelectOption key={value} value={value}>
+                  <option key={value} value={value} mix={nativeSelect.option({ selected: value === 'usd' })}>
                     {name}
-                  </NativeSelectOption>
+                  </option>
                 ))}
-              </NativeSelect>
+              </select>
             </div>
             <div mix={field()}>
               <div mix={styles.baseline}>

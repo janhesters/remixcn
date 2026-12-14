@@ -2,12 +2,11 @@ import * as assert from 'remix/assert'
 import { createTestServer } from 'remix/node-fetch-server/test'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
-import type { BrowserContext } from 'playwright'
+import type { BrowserContext, Locator } from 'playwright'
 
 import { contrastRatio } from '../scripts/color.ts'
 import { findAccessibilityViolations } from './accessibility.ts'
 import { createFieldExamples } from './fixtures/field/server.tsx'
-import { createHold } from './held-entry.ts'
 import { assertNamedByLegend } from './legend.ts'
 import { tags } from './html.ts'
 import { paintColors, toRgba } from './paint.ts'
@@ -62,6 +61,41 @@ function example(page: Page, id: string) {
 
 function invoice(page: Page) {
   return example(page, 'field-invoice')
+}
+
+/**
+ * Where a select paints ink inside its border, in pixels of its screenshot:
+ * the first and last columns of its middle rows that differ from its
+ * background, read at the top of its padding, such as its text and its chevron.
+ */
+async function ink(page: Page, select: Locator) {
+  let png = (await select.screenshot({ animations: 'disabled' })).toString('base64')
+
+  return page.evaluate(async (data) => {
+    let image = new Image()
+    image.src = `data:image/png;base64,${data}`
+    await image.decode()
+    let canvas = document.createElement('canvas')
+    canvas.width = image.width
+    canvas.height = image.height
+    let context = canvas.getContext('2d', { willReadFrequently: true })!
+    context.drawImage(image, 0, 0)
+    let { data: bytes, width, height } = context.getImageData(0, 0, image.width, image.height)
+    let pixel = (x: number, y: number) => [...bytes.subarray((y * width + x) * 4, (y * width + x) * 4 + 3)]
+    let middle = Math.floor(height / 2)
+    let background = pixel(Math.floor(width / 2), 3)
+    let columns: number[] = []
+
+    for (let x = 3; x < width - 3; x++) {
+      for (let y = middle - 4; y <= middle + 4; y++) {
+        if (pixel(x, y).some((channel, index) => Math.abs(channel - background[index]!) > 48)) {
+          columns.push(x)
+          break
+        }
+      }
+    }
+    return { width, left: columns[0] ?? width, right: columns.at(-1) ?? 0 }
+  }, png)
 }
 
 function computed(page: Page, selector: string, property: string) {
@@ -303,28 +337,6 @@ describe('Field examples', () => {
     assert.equal(await form.getByLabel('Note').inputValue(), 'Thanks for the quick payment.')
     // A controlled select shows its owner's value once it runs.
     assert.equal(await example(page, 'native-select-controlled').getByLabel('Currency').inputValue(), 'CHF')
-  })
-
-  it("show a Native Select option's own selected over the owner's value in the server HTML, once it hydrates and after an update", async (t) => {
-    let examples = await createFieldExamples()
-    t.after(() => void examples.close())
-    let page = await t.serve(await createTestServer(examples.fetch))
-    let hold = createHold(t)
-    await hold.attach(page, /entry\.ts/)
-    // A module script holds DOMContentLoaded, so wait for the server's HTML instead.
-    await page.goto('/pinned', { waitUntil: 'commit' })
-    let pinned = page.locator('[data-pinned="currency"]')
-    let currency = pinned.getByLabel('Currency')
-    await currency.waitFor()
-
-    assert.equal(await currency.inputValue(), 'EUR', 'the server HTML')
-    hold.release()
-    await page.locator('html[data-ready]').waitFor({ state: 'attached' })
-    assert.equal(await currency.inputValue(), 'EUR', 'once it hydrates')
-
-    await pinned.getByRole('button', { name: "Set the owner's value to USD" }).click()
-    await pinned.getByText("The owner's value is USD.").waitFor()
-    assert.equal(await currency.inputValue(), 'EUR', "after the owner's update")
   })
 
   it('validate in the browser without JavaScript, and show the server errors in the HTML', async (t) => {
@@ -576,7 +588,7 @@ describe('Field examples', () => {
     ])
   })
 
-  it('follow a controlled select, and keep a native select working with the keyboard', async (t) => {
+  it('follow a controlled select, and change a native select’s choice with the arrow keys', async (t) => {
     let { page } = await open(t)
     let controlled = example(page, 'native-select-controlled')
 
@@ -587,6 +599,13 @@ describe('Field examples', () => {
     await country.focus()
     assert.equal(await country.evaluate((select) => select.matches(':focus-visible')), true)
     assert.equal(await country.inputValue(), 'ch')
+
+    await page.keyboard.press('ArrowUp')
+    assert.equal(await country.inputValue(), 'de')
+    assert.equal(await country.evaluate((select) => select === document.activeElement), true)
+    await page.keyboard.press('ArrowDown')
+    assert.equal(await country.inputValue(), 'ch')
+    assert.equal(await country.evaluate((select) => select === document.activeElement), true)
   })
 })
 
@@ -675,7 +694,8 @@ describe('Field styles', () => {
     let divider = page.locator(`${panel} div[data-slot="field-separator"]`).first()
     assert.equal(await computed(page, `${panel} div[data-slot="field-separator"] > hr`, 'border-top-style'), 'solid')
     assert.equal(await divider.evaluate((element) => getComputedStyle(element, '::after').borderTopStyle), 'solid')
-    assert.notEqual(await computed(page, `${panel} [data-slot="native-select-icon"]`, 'color'), 'rgba(0, 0, 0, 0)')
+    // Forced colors drop the chevron's gradients, so the browser draws its own arrow in the system's colors.
+    assert.equal(await computed(page, `${panel} select[data-slot="native-select"]`, 'appearance'), 'auto')
   })
 
   it('take no time to change colors with reduced motion', async (t) => {
@@ -689,12 +709,15 @@ describe('Field styles', () => {
   it('mirror chevrons, choices, separators and errors in right-to-left text', async (t) => {
     let { page } = await open(t)
     let fields = example(page, 'rtl-fields')
-    let select = (await fields.getByLabel('البلد').boundingBox())!
-    let chevron = (await fields.locator('[data-slot="native-select-icon"]').boundingBox())!
+    let rightToLeft = await ink(page, fields.getByLabel('البلد'))
+    let leftToRight = await ink(page, page.locator('[data-panel="light"]').getByLabel('Currency', { exact: true }))
     let error = (await fields.locator('[data-slot="field-error"]').boundingBox())!
     let icon = (await fields.locator('[data-slot="field-error"] svg').boundingBox())!
 
-    assert.ok(chevron.x - select.x < 24, 'the chevron sits at the left end')
+    // The 1rem chevron sits 0.625rem from the line's end, and the short choice at its start.
+    assert.ok(rightToLeft.left > 10 && rightToLeft.left < 24, `the chevron starts ${rightToLeft.left}px from the left`)
+    let fromEnd = leftToRight.width - leftToRight.right
+    assert.ok(fromEnd > 10 && fromEnd < 24, `the chevron ends ${fromEnd}px from the right`)
     assert.ok(error.x + error.width - (icon.x + icon.width) < 2, 'the error icon starts the line on the right')
 
     let choices = example(page, 'rtl-choices')

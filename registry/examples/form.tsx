@@ -11,7 +11,7 @@ import { button } from '#remixcn/ui/button.tsx'
 import { describedBy, field, FieldError, fieldErrorMessages } from '#remixcn/ui/field.tsx'
 import type { FieldErrorEntry } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
-import { NativeSelect, NativeSelectOption } from '#remixcn/ui/native-select.tsx'
+import { nativeSelect } from '#remixcn/ui/native-select.tsx'
 import { textarea } from '#remixcn/ui/textarea.tsx'
 
 /** The names the form sends. Add a name here when you add a field, and read it in your action. */
@@ -238,11 +238,16 @@ export const InvoiceForm = clientEntry(import.meta.url, function InvoiceForm(han
                 <label for={id('currency')} mix={field.label()}>
                   Currency
                 </label>
-                <NativeSelect {...control('currency')} defaultValue={values.currency ?? invoiceCurrencies[0]}>
+                <select {...control('currency')} mix={nativeSelect()}>
                   {invoiceCurrencies.map((currency) => (
-                    <NativeSelectOption key={currency}>{currency}</NativeSelectOption>
+                    <option
+                      key={currency}
+                      mix={nativeSelect.option({ selected: currency === (values.currency ?? invoiceCurrencies[0]) })}
+                    >
+                      {currency}
+                    </option>
                   ))}
-                </NativeSelect>
+                </select>
                 <FieldError id={id('currency-error')} errors={state.currency.errors} />
               </div>
             </div>

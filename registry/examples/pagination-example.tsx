@@ -9,7 +9,7 @@ import { EllipsisIcon } from '#remixcn/lib/icons.tsx'
 
 import { button } from '#remixcn/ui/button.tsx'
 import { label } from '#remixcn/ui/label.tsx'
-import { NativeSelect, NativeSelectOption } from '#remixcn/ui/native-select.tsx'
+import { nativeSelect } from '#remixcn/ui/native-select.tsx'
 import { pagination } from '#remixcn/ui/pagination.tsx'
 
 // Pagination needs no client entry: its links work as plain HTML. The
@@ -130,13 +130,13 @@ export function PaginationWithRows(handle: Handle<PageProps & { rows?: number }>
           <label for={selectId} mix={label()}>
             Rows per page
           </label>
-          <NativeSelect id={selectId} name="rows" size="sm" defaultValue={String(rows)} mix={selectWidth}>
+          <select id={selectId} name="rows" mix={[nativeSelect({ size: 'sm' }), selectWidth]}>
             {[10, 25, 50, 100].map((count) => (
-              <NativeSelectOption key={count} value={String(count)}>
+              <option key={count} value={String(count)} mix={nativeSelect.option({ selected: count === rows })}>
                 {count}
-              </NativeSelectOption>
+              </option>
             ))}
-          </NativeSelect>
+          </select>
           <button type="submit" mix={button({ variant: 'outline', size: 'sm' })}>
             Show
           </button>

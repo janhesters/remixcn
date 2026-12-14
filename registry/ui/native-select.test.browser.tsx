@@ -1,12 +1,12 @@
 import { css, on } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
-import { renderToString } from 'remix/component/server'
 import { render } from 'remix/component/test'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
-import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from './native-select.tsx'
+import { mountMixins, serverHtml } from '../../test/mixin-mount.tsx'
+import { nativeSelect } from './native-select.tsx'
 
 function mount(t: TestContext, node: RemixNode) {
   let result = render(node)
@@ -14,9 +14,11 @@ function mount(t: TestContext, node: RemixNode) {
   return result
 }
 
+// The browser tests run without theme.css, so the container sets the tokens they measure.
 const tokens = {
   '--input': 'rgb(120, 120, 120)',
   '--destructive': 'rgb(200, 0, 0)',
+  '--muted-foreground': 'rgb(10, 20, 30)',
   '--spacing': '4px',
 }
 
@@ -32,37 +34,56 @@ function choose(element: HTMLSelectElement, value: string) {
   element.dispatchEvent(new Event('change', { bubbles: true }))
 }
 
-function Countries() {
-  return () => [
-    <NativeSelectOption key="ch" value="ch">
-      Switzerland
-    </NativeSelectOption>,
-    <NativeSelectOption key="de" value="de">
-      Germany
-    </NativeSelectOption>,
-    <NativeSelectOption key="at" value="at">
-      Austria
-    </NativeSelectOption>,
-  ]
+/** Picks options of a multiple select as a user would, which fires input and change. */
+function pick(element: HTMLSelectElement, values: string[]) {
+  for (let option of element.options) option.selected = values.includes(option.value)
+  element.dispatchEvent(new Event('input', { bubbles: true }))
+  element.dispatchEvent(new Event('change', { bubbles: true }))
 }
 
-// The owner changes the starting country with a button.
-function DefaultCountry(handle: Handle) {
-  let country = 'de'
+function selectedValues(element: HTMLSelectElement) {
+  return [...element.selectedOptions].map((option) => option.value)
+}
+
+const countries = [
+  <option key="ch" value="ch">
+    Switzerland
+  </option>,
+  <option key="de" value="de">
+    Germany
+  </option>,
+  <option key="at" value="at">
+    Austria
+  </option>,
+]
+
+const names: Record<string, string> = { ch: 'Switzerland', de: 'Germany', at: 'Austria' }
+
+function startingOn(country: string) {
+  return Object.entries(names).map(([value, name]) => (
+    <option key={value} value={value} mix={nativeSelect.option({ selected: value === country })}>
+      {name}
+    </option>
+  ))
+}
+
+// The form starts on Germany until Refuse moves its start to Austria, as a refused form's values would.
+function StartingCountry(handle: Handle) {
+  let start = 'de'
 
   return () => (
     <form>
-      <NativeSelect name="country" defaultValue={country}>
-        <Countries />
-      </NativeSelect>
+      <select name="country" mix={nativeSelect()}>
+        {startingOn(start)}
+      </select>
       <button
         type="button"
         mix={on('click', () => {
-          country = 'at'
+          start = 'at'
           void handle.update()
         })}
       >
-        Austria
+        Refuse
       </button>
     </form>
   )
@@ -74,27 +95,21 @@ function ControlledCountry(handle: Handle) {
 
   return () => (
     <div>
-      <NativeSelect
+      <select
         name="country"
         value={country}
-        mix={on('change', (event) => {
-          let next = (event.target as HTMLSelectElement).value
-          if (next !== 'at') country = next
-          void handle.update()
-        })}
+        mix={[
+          nativeSelect(),
+          on('change', (event) => {
+            let next = event.currentTarget.value
+            if (next !== 'at') country = next
+            void handle.update()
+          }),
+        ]}
       >
-        <Countries />
-      </NativeSelect>
+        {countries}
+      </select>
       <output>{country}</output>
-      <button
-        type="button"
-        mix={on('click', () => {
-          country = 'de'
-          void handle.update()
-        })}
-      >
-        Germany
-      </button>
     </div>
   )
 }
@@ -105,20 +120,23 @@ function Tags(handle: Handle) {
 
   return () => (
     <div>
-      <NativeSelect
+      <select
         name="tags"
         multiple
         value={tags}
-        mix={on('change', (event) => {
-          let picked = [...(event.target as HTMLSelectElement).selectedOptions].map((option) => option.value)
-          if (!picked.includes('paid')) tags = picked
-          void handle.update()
-        })}
+        mix={[
+          nativeSelect(),
+          on('change', (event) => {
+            let picked = selectedValues(event.currentTarget)
+            if (!picked.includes('paid')) tags = picked
+            void handle.update()
+          }),
+        ]}
       >
-        <NativeSelectOption value="urgent">Urgent</NativeSelectOption>
-        <NativeSelectOption value="draft">Draft</NativeSelectOption>
-        <NativeSelectOption value="paid">Paid</NativeSelectOption>
-      </NativeSelect>
+        <option value="urgent">Urgent</option>
+        <option value="draft">Draft</option>
+        <option value="paid">Paid</option>
+      </select>
       <button
         type="button"
         mix={on('click', () => {
@@ -132,161 +150,96 @@ function Tags(handle: Handle) {
   )
 }
 
-// The owner keeps the country, but Austria's own selected disagrees with it.
-function PinnedCountry(handle: Handle<{ austriaFirst?: boolean }>) {
-  let country = 'ch'
-
-  return () => {
-    let austria = (
-      <NativeSelectOption key="at" value="at" selected>
-        Austria
-      </NativeSelectOption>
-    )
-
-    return (
-      <div>
-        <NativeSelect
-          name="country"
-          value={country}
-          mix={on('change', (event) => {
-            country = (event.target as HTMLSelectElement).value
-            void handle.update()
-          })}
-        >
-          {handle.props.austriaFirst && austria}
-          <NativeSelectOption key="ch" value="ch">
-            Switzerland
-          </NativeSelectOption>
-          <NativeSelectOption key="de" value="de">
-            Germany
-          </NativeSelectOption>
-          {!handle.props.austriaFirst && austria}
-        </NativeSelect>
-        <button
-          type="button"
-          mix={on('click', () => {
-            country = 'de'
-            void handle.update()
-          })}
-        >
-          Germany
-        </button>
-      </div>
-    )
-  }
-}
-
-// The owner keeps the tags, but Draft's and Paid's own selected disagree with them.
-function PinnedTags(handle: Handle) {
-  let tags = ['urgent', 'draft']
-
-  return () => (
-    <div>
-      <NativeSelect name="tags" multiple value={tags}>
-        <NativeSelectOption value="urgent">Urgent</NativeSelectOption>
-        <NativeSelectOption value="draft" selected={false}>
-          Draft
-        </NativeSelectOption>
-        <NativeSelectOption value="paid" selected>
-          Paid
-        </NativeSelectOption>
-      </NativeSelect>
-      <button
-        type="button"
-        mix={on('click', () => {
-          tags = ['draft']
-          void handle.update()
-        })}
+describe('nativeSelect() in the browser', () => {
+  it("runs the caller's events and styles on the native select, and follows a changed size", async (t) => {
+    let changes: string[] = []
+    let mounted = await mountMixins<HTMLSelectElement>(
+      t,
+      <select
+        name="country"
+        mix={[
+          nativeSelect({ size: 'sm' }),
+          on('change', (event) => void changes.push(event.currentTarget.value)),
+          css({ width: '15rem' }),
+        ]}
       >
-        Draft only
-      </button>
-    </div>
-  )
-}
+        {countries}
+      </select>,
+    )
 
-// The owner keeps CHF and declines every pick, but CHF's own selected declines it.
-function DecliningCurrency(handle: Handle<{ starting?: boolean; euroDisabled?: boolean }>) {
-  let currency = 'chf'
-  let owner = (value: string) => (
-    <button
-      type="button"
-      mix={on('click', () => {
-        currency = value
-        void handle.update()
-      })}
-    >
-      {value.toUpperCase()}
-    </button>
-  )
+    await mounted.act(() => choose(mounted.element, 'at'))
 
-  return () => (
-    <form>
-      <NativeSelect name="currency" {...(handle.props.starting ? { defaultValue: currency } : { value: currency })}>
-        <NativeSelectOption value="chf" selected={false}>
-          CHF
-        </NativeSelectOption>
-        <NativeSelectOptGroup label="Euro area" disabled={handle.props.euroDisabled}>
-          <NativeSelectOption value="eur">EUR</NativeSelectOption>
-        </NativeSelectOptGroup>
-        <NativeSelectOption value="usd">USD</NativeSelectOption>
-      </NativeSelect>
-      {owner('usd')}
-      {owner('chf')}
-    </form>
-  )
-}
+    assert.deepEqual(changes, ['at'])
+    assert.equal(mounted.element.getBoundingClientRect().width, 240)
+    assert.equal(mounted.element.dataset.size, 'sm')
 
-/** What the select shows and what its form would submit. */
-function shownAndSent(container: HTMLElement) {
-  return [select(container, 'currency').value, new FormData(container.querySelector('form')!).get('currency')]
-}
+    await mounted.update({
+      element: (
+        <select
+          name="country"
+          mix={[
+            nativeSelect(),
+            on('change', (event) => void changes.push(event.currentTarget.value)),
+            css({ width: '15rem' }),
+          ]}
+        >
+          {countries}
+        </select>
+      ),
+    })
+    assert.equal(mounted.element.dataset.size, 'default')
+    assert.equal(mounted.element.value, 'at', 'the choice stays')
+  })
 
-// Renders the server's HTML into the page, as a document would, for a later render to hydrate in place.
-async function serverHtml(t: TestContext, node: RemixNode) {
-  let container = document.createElement('div')
-  container.innerHTML = (await renderToString(node)).replace(/<head>[\s\S]*?<\/head>/, '')
-  document.body.append(container)
-  t.after(() => container.remove())
-  return container
-}
+  it('hydrates the server HTML in place and keeps a choice made before it, and the reset to its starting option', async (t) => {
+    let html = (
+      <form>
+        <select name="country" mix={nativeSelect()}>
+          {startingOn('de')}
+        </select>
+      </form>
+    )
+    // serverHtml() renders in the browser, where nativeSelect.option() writes no attribute, so the
+    // option gets the selected that Node's server writes, as native-select.test.tsx checks.
+    let rendered = await serverHtml(html)
+    assert.match(rendered, /<option value="de">/)
+    let container = document.createElement('div')
+    container.innerHTML = rendered.replace('<option value="de">', '<option value="de" selected>')
+    document.body.append(container)
+    t.after(() => container.remove())
+    let server = select(container, 'country')
+    assert.equal(server.value, 'de', 'the server HTML')
+    server.value = 'at'
 
-function selectedValues(element: HTMLSelectElement) {
-  return [...element.selectedOptions].map((option) => option.value)
-}
+    let { act, cleanup } = render(html, { container })
+    t.after(cleanup)
+    await act(() => {})
 
-/** Picks options of a multiple select as a user would, which fires input and change. */
-function pick(element: HTMLSelectElement, values: string[]) {
-  for (let option of element.options) option.selected = values.includes(option.value)
-  element.dispatchEvent(new Event('input', { bubbles: true }))
-  element.dispatchEvent(new Event('change', { bubbles: true }))
-}
+    assert.equal(select(container, 'country'), server, 'hydration keeps the select')
+    assert.equal(server.value, 'at')
+    assert.equal(server.dataset.slot, 'native-select')
+    await act(() => container.querySelector('form')!.reset())
+    assert.equal(server.value, 'de')
+  })
 
-describe('NativeSelect in the browser', () => {
-  it('starts on defaultValue and a form reset returns to it', async (t) => {
-    let { container, act } = mount(t, <DefaultCountry />)
+  it('starts on the option nativeSelect.option() marks, and a form reset returns to it, also once a render moves it', async (t) => {
+    let { container, act } = mount(t, <StartingCountry />)
     let country = select(container, 'country')
+    let form = container.querySelector('form')!
 
     assert.equal(country.value, 'de')
     await act(() => choose(country, 'ch'))
-    await act(() => container.querySelector('form')!.reset())
+    await act(() => form.reset())
     assert.equal(country.value, 'de')
-  })
-
-  it('moves to a new starting value, which a form reset then returns to', async (t) => {
-    let { container, act } = mount(t, <DefaultCountry />)
-    let country = select(container, 'country')
 
     await act(() => choose(country, 'ch'))
     await act(() => container.querySelector('button')!.click())
+    await act(() => form.reset())
     assert.equal(country.value, 'at')
     assert.deepEqual(
-      [...country.options].filter((option) => option.defaultSelected).map((option) => option.value),
-      ['at'],
+      [...country.options].map((option) => option.defaultSelected),
+      [false, false, true],
     )
-
-    await act(() => choose(country, 'ch'))
-    await act(() => container.querySelector('form')!.reset())
-    assert.equal(country.value, 'at')
   })
 
   it('shows only the controlled value: it follows the owner and returns when the owner declines a change', async (t) => {
@@ -304,124 +257,20 @@ describe('NativeSelect in the browser', () => {
     assert.equal(country.value, 'de')
   })
 
-  it('follows a controlled multiple value', async (t) => {
+  it('follows a controlled multiple value, and returns to it when the owner declines a change', async (t) => {
     let { container, act } = mount(t, <Tags />)
     let tags = select(container, 'tags')
 
     assert.deepEqual(selectedValues(tags), ['urgent'])
-    await act(() => container.querySelector('button')!.click())
-    assert.deepEqual(selectedValues(tags), ['draft', 'paid'])
-  })
-
-  it('returns to a controlled multiple value when the owner declines a change, and follows one it takes', async (t) => {
-    let { container, act } = mount(t, <Tags />)
-    let tags = select(container, 'tags')
-
     await act(() => pick(tags, ['urgent', 'draft']))
     assert.deepEqual(selectedValues(tags), ['urgent', 'draft'])
 
     await act(() => pick(tags, ['urgent', 'draft', 'paid']))
     await act(() => {})
     assert.deepEqual(selectedValues(tags), ['urgent', 'draft'], 'the declined choice is gone')
-  })
-
-  it("shows an option's own selected over a controlled value on the first render, in the server HTML and once it hydrates", async (t) => {
-    for (let austriaFirst of [false, true]) {
-      let node = <PinnedCountry austriaFirst={austriaFirst} />
-      let container = await serverHtml(t, node)
-      let country = select(container, 'country')
-      let where = `Austria ${austriaFirst ? 'first' : 'last'}`
-
-      assert.equal(country.value, 'at', `${where}: the server HTML`)
-      let { act, cleanup } = render(node, { container })
-      t.after(cleanup)
-      await act(() => {})
-      assert.equal(select(container, 'country'), country, `${where}: hydration keeps the select`)
-      assert.equal(country.value, 'at', `${where}: once it runs`)
-    }
-
-    let node = <PinnedTags />
-    let container = await serverHtml(t, node)
-    let tags = select(container, 'tags')
-
-    assert.deepEqual(selectedValues(tags), ['urgent', 'paid'], 'the server HTML')
-    let { act, cleanup } = render(node, { container })
-    t.after(cleanup)
-    await act(() => {})
-    assert.deepEqual(selectedValues(tags), ['urgent', 'paid'], 'once it runs')
-  })
-
-  it("shows an option's own selected over a controlled value when it mounts in the browser", async (t) => {
-    for (let austriaFirst of [false, true]) {
-      let { container } = mount(t, <PinnedCountry austriaFirst={austriaFirst} />)
-
-      assert.equal(select(container, 'country').value, 'at', `Austria ${austriaFirst ? 'first' : 'last'}`)
-    }
-
-    let { container } = mount(t, <PinnedTags />)
-    assert.deepEqual(selectedValues(select(container, 'tags')), ['urgent', 'paid'])
-  })
-
-  it("keeps an option's own selected when the controlled value changes later, or the user picks another", async (t) => {
-    for (let austriaFirst of [false, true]) {
-      let { container, act } = mount(t, <PinnedCountry austriaFirst={austriaFirst} />)
-      let country = select(container, 'country')
-      let where = `Austria ${austriaFirst ? 'first' : 'last'}`
-
-      await act(() => container.querySelector('button')!.click())
-      assert.equal(country.value, 'at', `${where}: the owner's update`)
-      await act(() => choose(country, 'ch'))
-      await act(() => {})
-      assert.equal(country.value, 'at', `${where}: the user's pick`)
-    }
-
-    let { container, act } = mount(t, <PinnedTags />)
-    let tags = select(container, 'tags')
 
     await act(() => container.querySelector('button')!.click())
-    assert.deepEqual(selectedValues(tags), ['paid'])
-  })
-
-  it("shows and submits the first option that accepts when the value's option declines, from the server HTML on", async (t) => {
-    let node = <DecliningCurrency />
-    let container = await serverHtml(t, node)
-
-    assert.deepEqual(shownAndSent(container), ['eur', 'eur'], 'the server HTML')
-    let { act, cleanup } = render(node, { container })
-    t.after(cleanup)
-    await act(() => {})
-    assert.deepEqual(shownAndSent(container), ['eur', 'eur'], 'once it hydrates')
-
-    let fresh = mount(t, <DecliningCurrency />)
-    assert.deepEqual(shownAndSent(fresh.container), ['eur', 'eur'], 'a fresh mount')
-
-    let [toUsd, toChf] = fresh.container.querySelectorAll('button')
-    await fresh.act(() => toUsd!.click())
-    assert.deepEqual(shownAndSent(fresh.container), ['usd', 'usd'], "the owner's USD")
-    await fresh.act(() => toChf!.click())
-    assert.deepEqual(shownAndSent(fresh.container), ['eur', 'eur'], "the owner's CHF again")
-    await fresh.act(() => choose(select(fresh.container, 'currency'), 'usd'))
-    await fresh.act(() => {})
-    assert.deepEqual(shownAndSent(fresh.container), ['eur', 'eur'], 'a pick the owner declines')
-
-    let starting = mount(t, <DecliningCurrency starting />)
-    assert.deepEqual(shownAndSent(starting.container), ['eur', 'eur'], 'a defaultValue')
-  })
-
-  it("skips the options of a disabled group when the value's option declines, before and after it hydrates", async (t) => {
-    let node = <DecliningCurrency euroDisabled />
-    let container = await serverHtml(t, node)
-
-    assert.deepEqual(shownAndSent(container), ['usd', 'usd'], 'the server HTML')
-    let { act, cleanup } = render(node, { container })
-    t.after(cleanup)
-    await act(() => {})
-    assert.deepEqual(shownAndSent(container), ['usd', 'usd'], 'once it hydrates')
-
-    let fresh = mount(t, <DecliningCurrency euroDisabled />)
-    assert.deepEqual(shownAndSent(fresh.container), ['usd', 'usd'], 'a fresh mount')
-    let starting = mount(t, <DecliningCurrency starting euroDisabled />)
-    assert.deepEqual(shownAndSent(starting.container), ['usd', 'usd'], 'a defaultValue')
+    assert.deepEqual(selectedValues(tags), ['draft', 'paid'])
   })
 
   it('submits as a native select, inside groups and from outside its form, but not when disabled', async (t) => {
@@ -429,26 +278,26 @@ describe('NativeSelect in the browser', () => {
       t,
       <div>
         <form id="native-select-test-form">
-          <NativeSelect name="region" defaultValue="fr">
-            <NativeSelectOptGroup label="North America">
-              <NativeSelectOption value="us">United States</NativeSelectOption>
-            </NativeSelectOptGroup>
-            <NativeSelectOptGroup label="Europe">
-              <NativeSelectOption value="fr">France</NativeSelectOption>
-            </NativeSelectOptGroup>
-          </NativeSelect>
-          <NativeSelect name="locked" defaultValue="ch" disabled>
-            <Countries />
-          </NativeSelect>
-          <NativeSelect name="plan" required>
-            <NativeSelectOption value="">Select a plan</NativeSelectOption>
-            <NativeSelectOption value="pro">Pro</NativeSelectOption>
-          </NativeSelect>
+          <select name="region" defaultValue="fr" mix={nativeSelect()}>
+            <optgroup label="North America">
+              <option value="us">United States</option>
+            </optgroup>
+            <optgroup label="Europe">
+              <option value="fr">France</option>
+            </optgroup>
+          </select>
+          <select name="locked" defaultValue="ch" disabled mix={nativeSelect()}>
+            {countries}
+          </select>
+          <select name="plan" required mix={nativeSelect()}>
+            <option value="">Select a plan</option>
+            <option value="pro">Pro</option>
+          </select>
         </form>
-        <NativeSelect name="currency" form="native-select-test-form" defaultValue="EUR">
-          <NativeSelectOption>CHF</NativeSelectOption>
-          <NativeSelectOption>EUR</NativeSelectOption>
-        </NativeSelect>
+        <select name="currency" form="native-select-test-form" defaultValue="EUR" mix={nativeSelect()}>
+          <option>CHF</option>
+          <option>EUR</option>
+        </select>
       </div>,
     )
     let form = container.querySelector('form')!
@@ -461,81 +310,84 @@ describe('NativeSelect in the browser', () => {
     )
   })
 
-  it('dims the whole control when disabled and turns the border red when invalid', async (t) => {
+  it('disables the options of a disabled group natively, so the first enabled option shows', async (t) => {
+    let { container } = mount(
+      t,
+      <form>
+        <select name="currency" mix={nativeSelect()}>
+          <optgroup label="Retired" disabled>
+            <option value="dem">Deutsche Mark</option>
+          </optgroup>
+          <option value="chf">Swiss Franc</option>
+        </select>
+      </form>,
+    )
+    let currency = select(container, 'currency')
+
+    assert.equal(currency.options[0]!.matches(':disabled'), true)
+    assert.equal(currency.value, 'chf')
+    assert.equal(new FormData(container.querySelector('form')!).get('currency'), 'chf')
+  })
+
+  it('dims a disabled select, turns the border red when invalid, and lets your css() win', async (t) => {
     let { container } = mount(
       t,
       <div style={tokens}>
-        <NativeSelect name="country">
-          <Countries />
-        </NativeSelect>
-        <NativeSelect name="locked" disabled>
-          <Countries />
-        </NativeSelect>
-        <NativeSelect name="plan" aria-invalid={true}>
-          <Countries />
-        </NativeSelect>
+        <select name="country" mix={nativeSelect()}>
+          {countries}
+        </select>
+        <select name="locked" disabled mix={nativeSelect()}>
+          {countries}
+        </select>
+        <select name="plan" aria-invalid={true} mix={nativeSelect()}>
+          {countries}
+        </select>
+        <select name="branded" mix={[nativeSelect(), css({ borderColor: 'rgb(0, 128, 0)' })]}>
+          {countries}
+        </select>
       </div>,
     )
-    let wrapper = (name: string) => select(container, name).parentElement!
 
-    assert.equal(getComputedStyle(wrapper('country')).opacity, '1')
-    assert.equal(getComputedStyle(wrapper('locked')).opacity, '0.5')
-    assert.equal(getComputedStyle(select(container, 'locked')).opacity, '1', 'the wrapper alone dims it')
+    assert.equal(getComputedStyle(select(container, 'country')).opacity, '1')
+    assert.equal(getComputedStyle(select(container, 'locked')).opacity, '0.5')
+    assert.equal(getComputedStyle(select(container, 'locked')).cursor, 'not-allowed')
     assert.equal(getComputedStyle(select(container, 'country')).borderTopColor, 'rgb(120, 120, 120)')
     assert.equal(getComputedStyle(select(container, 'plan')).borderTopColor, 'rgb(200, 0, 0)')
+    assert.equal(select(container, 'plan').getAttribute('aria-invalid'), 'true')
+    assert.equal(getComputedStyle(select(container, 'branded')).borderTopColor, 'rgb(0, 128, 0)')
   })
 
-  it("runs the caller's mixins on the wrapper, which hears the select's changes", async (t) => {
-    let changes: string[] = []
-    let { container, act } = mount(
-      t,
-      <NativeSelect
-        name="country"
-        mix={[
-          on('change', (event) => void changes.push((event.target as HTMLSelectElement).value)),
-          css({ width: '15rem' }),
-        ]}
-      >
-        <Countries />
-      </NativeSelect>,
-    )
-    let country = select(container, 'country')
-
-    await act(() => choose(country, 'at'))
-
-    assert.deepEqual(changes, ['at'])
-    assert.equal(country.parentElement!.getBoundingClientRect().width, 240)
-    assert.equal(country.getBoundingClientRect().width, 240)
-  })
-
-  it('keeps the chevron out of the way of clicks, at the end of the line in either direction', async (t) => {
+  it('draws the chevron in the muted token at the end of the line in either direction, and none on a list box', async (t) => {
     let { container } = mount(
       t,
       <div style={tokens}>
-        <NativeSelect name="ltr" mix={css({ width: '12rem' })}>
-          <Countries />
-        </NativeSelect>
+        <select name="ltr" mix={nativeSelect()}>
+          {countries}
+        </select>
         <div dir="rtl">
-          <NativeSelect name="rtl" mix={css({ width: '12rem' })}>
-            <Countries />
-          </NativeSelect>
+          <select name="rtl" mix={nativeSelect()}>
+            {countries}
+          </select>
         </div>
+        <select name="tags" multiple mix={nativeSelect()}>
+          {countries}
+        </select>
+        <select name="list" size={3} mix={nativeSelect()}>
+          {countries}
+        </select>
       </div>,
     )
-    for (let [name, end] of [
-      ['ltr', 'right'],
-      ['rtl', 'left'],
-    ] as const) {
-      let element = select(container, name)
-      let field = element.getBoundingClientRect()
-      let icon = element.parentElement!.querySelector('[data-slot="native-select-icon"]')!.getBoundingClientRect()
+    let style = (name: string) => getComputedStyle(select(container, name))
 
-      assert.equal(document.elementFromPoint(icon.x + icon.width / 2, icon.y + icon.height / 2), element)
-      assert.ok(
-        Math.abs(field[end] - icon[end]) <= 12,
-        `${name}: the icon sits ${Math.abs(field[end] - icon[end])}px from the ${end} edge`,
-      )
-      assert.ok(Math.abs(field.y + field.height / 2 - (icon.y + icon.height / 2)) <= 1, `${name}: the icon is centered`)
+    for (let name of ['ltr', 'rtl']) {
+      let strokes = style(name).backgroundImage.match(/linear-gradient/g) ?? []
+      assert.equal(strokes.length, 2, `${name}: two strokes`)
+      assert.ok(style(name).backgroundImage.includes('rgb(10, 20, 30)'), `${name}: in --muted-foreground`)
     }
+    // The end-to-end tests read where each paints; here the right-to-left select moves its strokes.
+    assert.notEqual(style('rtl').backgroundPositionX, style('ltr').backgroundPositionX)
+    assert.equal(style('tags').backgroundImage, 'none')
+    assert.equal(style('list').backgroundImage, 'none')
+    assert.equal(style('tags').paddingInlineEnd, style('tags').paddingInlineStart)
   })
 })

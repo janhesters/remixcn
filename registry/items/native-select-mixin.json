@@ -1,0 +1,8 @@
+{
+  "name": "native-select-mixin",
+  "type": "registry:lib",
+  "title": "Native Select mixin",
+  "description": "The look behind nativeSelect(): shadcn's native select border, radius, sizes and states, with its chevron, on your own select.",
+  "registryDependencies": ["@remixcn/aria", "@remixcn/styles", "@remixcn/theme"],
+  "files": [{ "path": "registry/lib/native-select-mixin.ts", "type": "registry:lib", "target": "@lib/native-select-mixin.ts" }]
+}

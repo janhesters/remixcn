@@ -7,7 +7,7 @@ import { css } from 'remix/component'
 import { badge } from '#remixcn/ui/badge.tsx'
 import { Checkbox } from '#remixcn/ui/checkbox.tsx'
 import { field, FieldError } from '#remixcn/ui/field.tsx'
-import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from '#remixcn/ui/native-select.tsx'
+import { nativeSelect } from '#remixcn/ui/native-select.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import { RadioGroup, RadioGroupItem } from '#remixcn/ui/radio-group.tsx'
 import { Slider } from '#remixcn/ui/slider.tsx'
@@ -171,17 +171,18 @@ export function FieldNativeSelects() {
         <label for="field-demo-country" mix={field.label()}>
           Country
         </label>
-        <NativeSelect
+        <select
           id="field-demo-country"
           name="country"
           autocomplete="country"
           aria-describedby="field-demo-country-hint"
+          mix={nativeSelect()}
         >
-          <NativeSelectOption value="">Select your country</NativeSelectOption>
-          <NativeSelectOption value="at">Austria</NativeSelectOption>
-          <NativeSelectOption value="de">Germany</NativeSelectOption>
-          <NativeSelectOption value="ch">Switzerland</NativeSelectOption>
-        </NativeSelect>
+          <option value="">Select your country</option>
+          <option value="at">Austria</option>
+          <option value="de">Germany</option>
+          <option value="ch">Switzerland</option>
+        </select>
         <p id="field-demo-country-hint" mix={field.description()}>
           Where the company is registered.
         </p>
@@ -190,42 +191,47 @@ export function FieldNativeSelects() {
         <label for="field-demo-region" mix={field.label()}>
           Sales region
         </label>
-        <NativeSelect id="field-demo-region" name="region" defaultValue="emea">
-          <NativeSelectOptGroup label="Europe">
-            <NativeSelectOption value="emea">Europe, Middle East and Africa</NativeSelectOption>
-            <NativeSelectOption value="dach">Germany, Austria and Switzerland</NativeSelectOption>
-          </NativeSelectOptGroup>
-          <NativeSelectOptGroup label="Americas">
-            <NativeSelectOption value="na">North America</NativeSelectOption>
-            <NativeSelectOption value="latam">Latin America</NativeSelectOption>
-          </NativeSelectOptGroup>
-        </NativeSelect>
+        <select id="field-demo-region" name="region" mix={nativeSelect()}>
+          <optgroup label="Europe">
+            <option value="emea" mix={nativeSelect.option({ selected: true })}>
+              Europe, Middle East and Africa
+            </option>
+            <option value="dach">Germany, Austria and Switzerland</option>
+          </optgroup>
+          <optgroup label="Americas">
+            <option value="na">North America</option>
+            <option value="latam">Latin America</option>
+          </optgroup>
+        </select>
       </div>
       <div mix={field({ invalid: true })}>
         <label for="field-demo-plan" mix={field.label()}>
           Plan
         </label>
-        <NativeSelect
+        <select
           id="field-demo-plan"
           name="plan"
           required
           aria-invalid={true}
           aria-describedby="field-demo-plan-error"
+          mix={nativeSelect()}
         >
-          <NativeSelectOption value="">Select a plan</NativeSelectOption>
-          <NativeSelectOption value="free">Free</NativeSelectOption>
-          <NativeSelectOption value="pro">Pro</NativeSelectOption>
-        </NativeSelect>
+          <option value="">Select a plan</option>
+          <option value="free">Free</option>
+          <option value="pro">Pro</option>
+        </select>
         <FieldError id="field-demo-plan-error" errors={[{ message: 'Choose a plan to continue.' }]} />
       </div>
       <div mix={field({ disabled: true })}>
         <label for="field-demo-locale" mix={field.label()}>
           Language
         </label>
-        <NativeSelect id="field-demo-locale" name="locale" defaultValue="en" disabled>
-          <NativeSelectOption value="en">English</NativeSelectOption>
-          <NativeSelectOption value="de">German</NativeSelectOption>
-        </NativeSelect>
+        <select id="field-demo-locale" name="locale" disabled mix={nativeSelect()}>
+          <option value="en" mix={nativeSelect.option({ selected: true })}>
+            English
+          </option>
+          <option value="de">German</option>
+        </select>
       </div>
     </div>
   )

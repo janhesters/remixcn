@@ -264,7 +264,7 @@ export function SelectExamples(handle: Handle<{ stylesheets: string[]; script: S
             <Example title="With a button">
               <SelectWithButton />
             </Example>
-            <Example title="Inline" description="Beside a search field and a NativeSelect.">
+            <Example title="Inline" description="Beside a search field and a native select.">
               <SelectInline />
             </Example>
             <Example title="Required" description="Sends to /echo; the browser checks the choice.">

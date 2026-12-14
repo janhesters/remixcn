@@ -17,7 +17,7 @@ import { Checkbox } from '#remixcn/ui/checkbox.tsx'
 import { describedBy, field, FieldError, fieldErrorMessages } from '#remixcn/ui/field.tsx'
 import type { FieldErrorEntry } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
-import { NativeSelect, NativeSelectOption } from '#remixcn/ui/native-select.tsx'
+import { nativeSelect } from '#remixcn/ui/native-select.tsx'
 import { RadioGroup, RadioGroupItem } from '#remixcn/ui/radio-group.tsx'
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '#remixcn/ui/select.tsx'
 import { onSliderChange, SliderRoot } from '#remixcn/ui/slider.tsx'
@@ -371,14 +371,19 @@ export function FieldNativeSelects() {
       <label for="field-department" mix={field.label()}>
         Department
       </label>
-      <NativeSelect id="field-department" name="department" aria-describedby="field-department-description">
-        <NativeSelectOption value="">Choose department</NativeSelectOption>
+      <select
+        id="field-department"
+        name="department"
+        aria-describedby="field-department-description"
+        mix={nativeSelect()}
+      >
+        <option value="">Choose department</option>
         {departments.map((department) => (
-          <NativeSelectOption key={department.value} value={department.value}>
+          <option key={department.value} value={department.value}>
             {department.label}
-          </NativeSelectOption>
+          </option>
         ))}
-      </NativeSelect>
+      </select>
       <p id="field-department-description" mix={field.description()}>
         Select your department or area of work.
       </p>
@@ -734,11 +739,16 @@ export function FieldHorizontal() {
             Select your country.
           </p>
         </div>
-        <NativeSelect id="field-demo-h-country" name="country" aria-describedby="field-demo-h-country-hint">
-          <NativeSelectOption value="">Select a country</NativeSelectOption>
-          <NativeSelectOption value="at">Austria</NativeSelectOption>
-          <NativeSelectOption value="ch">Switzerland</NativeSelectOption>
-        </NativeSelect>
+        <select
+          id="field-demo-h-country"
+          name="country"
+          aria-describedby="field-demo-h-country-hint"
+          mix={nativeSelect()}
+        >
+          <option value="">Select a country</option>
+          <option value="at">Austria</option>
+          <option value="ch">Switzerland</option>
+        </select>
       </div>
     </div>
   )
@@ -972,11 +982,16 @@ export const FieldInvoiceForm = clientEntry(
                     <label for="invoice-currency" mix={field.label()}>
                       Currency
                     </label>
-                    <NativeSelect {...control('currency')} defaultValue={values.currency ?? 'CHF'}>
-                      <NativeSelectOption>CHF</NativeSelectOption>
-                      <NativeSelectOption>EUR</NativeSelectOption>
-                      <NativeSelectOption>USD</NativeSelectOption>
-                    </NativeSelect>
+                    <select {...control('currency')} mix={nativeSelect()}>
+                      {['CHF', 'EUR', 'USD'].map((currency) => (
+                        <option
+                          key={currency}
+                          mix={nativeSelect.option({ selected: currency === (values.currency ?? 'CHF') })}
+                        >
+                          {currency}
+                        </option>
+                      ))}
+                    </select>
                     <FieldError id="invoice-currency-error" errors={state.currency.errors} />
                   </div>
                 </div>

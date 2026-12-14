@@ -11,7 +11,7 @@ import { dialog } from '#remixcn/ui/dialog.tsx'
 import { field, FieldError } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import { item } from '#remixcn/ui/item.tsx'
-import { NativeSelect, NativeSelectOption } from '#remixcn/ui/native-select.tsx'
+import { nativeSelect } from '#remixcn/ui/native-select.tsx'
 import {
   Select,
   SelectContent,
@@ -542,7 +542,7 @@ const filters = [
   { label: 'Inactive', value: 'inactive' },
 ]
 
-/** A search field, a Select and a NativeSelect in one row. */
+/** A search field, a Select and a native select in one row. */
 export const SelectInline = clientEntry(import.meta.url, function SelectInline() {
   return () => (
     <div mix={rowStyles}>
@@ -561,12 +561,12 @@ export const SelectInline = clientEntry(import.meta.url, function SelectInline()
           </SelectGroup>
         </SelectContent>
       </Select>
-      <NativeSelect aria-label="Sort by" mix={narrowStyles}>
-        <NativeSelectOption value="">Sort by</NativeSelectOption>
-        <NativeSelectOption value="name">Name</NativeSelectOption>
-        <NativeSelectOption value="date">Date</NativeSelectOption>
-        <NativeSelectOption value="status">Status</NativeSelectOption>
-      </NativeSelect>
+      <select aria-label="Sort by" mix={[nativeSelect(), narrowStyles]}>
+        <option value="">Sort by</option>
+        <option value="name">Name</option>
+        <option value="date">Date</option>
+        <option value="status">Status</option>
+      </select>
     </div>
   )
 })
