@@ -6,17 +6,18 @@ export const page = componentPage({
   name: 'button-group',
   keywords: ['group', 'toolbar', 'split button', 'segmented', 'stepper', 'joined'],
   usage: `import { button } from '#remixcn/ui/button.tsx'
-import { ButtonGroup } from '#remixcn/ui/button-group.tsx'
+import { buttonGroup } from '#remixcn/ui/button-group.tsx'
 
-<ButtonGroup aria-label="Invoice actions">
-  <button mix={button({ variant: 'outline' })}>Archive</button>
-  <button mix={button({ variant: 'outline' })}>Report</button>
-</ButtonGroup>`,
+<div aria-label="Invoice actions" mix={buttonGroup()}>
+  <button mix={button({ variant: 'secondary' })}>Archive</button>
+  <hr mix={buttonGroup.separator()} />
+  <button mix={button({ variant: 'secondary' })}>Report</button>
+</div>`,
   usageNotes: () => (
     <P>
       Use Button Group for buttons that act, and Toggle Group for buttons that switch a state. Only parts with a{' '}
-      <Code>data-slot</Code> join their neighbors, so a hidden input submits its value without breaking the joins. Give
-      a native input <Code>data-slot="input"</Code> and merge <Code>buttonGroupItem</Code> into its styles to join it.
+      <Code>data-slot</Code> join their neighbors, so a hidden input submits its value without breaking the joins. An
+      input with <Code>input()</Code> joins too.
     </P>
   ),
   examples: {
@@ -50,8 +51,8 @@ import { ButtonGroup } from '#remixcn/ui/button-group.tsx'
   accessibility: () => (
     <List>
       <li>
-        The group has the <Code>group</Code> role. Name it with <Code>aria-label</Code> when its purpose isn't clear
-        from around it.
+        On a <Code>{'<div>'}</Code>, the group has the <Code>group</Code> role; a <Code>{'<nav>'}</Code> keeps its
+        landmark. The label is yours: name it with <Code>aria-label</Code> when its purpose isn't clear from around it.
       </li>
       <li>A focused part draws its ring above its neighbors, and the separator stays visible in forced colors.</li>
       <li>Joins mirror in right-to-left text. A wrapped row keeps the corners of one row.</li>
