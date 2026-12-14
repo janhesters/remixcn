@@ -6,22 +6,23 @@ export const page = componentPage({
   name: 'card',
   keywords: ['surface', 'panel', 'container', 'box', 'header', 'footer'],
   usage: `import { button } from '#remixcn/ui/button.tsx'
-import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
+import { card } from '#remixcn/ui/card.tsx'
 
-<Card>
-  <CardHeader>
-    <CardTitle level={3}>INV-0042</CardTitle>
-    <CardDescription>Due 4 November</CardDescription>
-    <CardAction><button mix={button({ variant: 'link' })}>Edit</button></CardAction>
-  </CardHeader>
-  <CardContent>€1,200.00</CardContent>
-  <CardFooter><button mix={button()}>Send</button></CardFooter>
-</Card>`,
+<div mix={card()}>
+  <div mix={card.header()}>
+    <h3 mix={card.title()}>INV-0042</h3>
+    <p mix={card.description()}>Due 4 November</p>
+    <div mix={card.action()}><button mix={button({ variant: 'link' })}>Edit</button></div>
+  </div>
+  <div mix={card.content()}>€1,200.00</div>
+  <div mix={card.footer()}><button mix={button()}>Send</button></div>
+</div>`,
   usageNotes: () => (
     <P>
-      Give the title a <Code>level</Code> that fits the page's outline. The footer is a muted band along the card's
-      bottom edge. An image that starts the card reaches its top and side edges; for content edge to edge, undo its
-      padding with negative margins of <Code>var(--card-spacing)</Code> and use the same spacing inside.
+      You render each element and its role's mixin gives it the look. Render the title as the heading that fits the
+      page's outline. The footer is a muted band along the card's bottom edge. An image that starts the card reaches its
+      top and side edges; for content edge to edge, undo its padding with negative margins of{' '}
+      <Code>var(--card-spacing)</Code> and use the same spacing inside.
     </P>
   ),
   examples: {
@@ -48,5 +49,5 @@ import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader,
     </List>
   ),
   forms: () => <P>A form around a card's parts submits from its footer's submit button, like any native form.</P>,
-  withoutJavaScript: () => <P>Card is markup and styles: it needs no script.</P>,
+  withoutJavaScript: () => <P>Your elements and their styles need no script.</P>,
 })

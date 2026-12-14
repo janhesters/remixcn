@@ -7,15 +7,15 @@ export const page = componentPage({
   keywords: ['ratio', 'image', 'video', '16:9', 'media'],
   usage: `import { css } from 'remix/component'
 
-import { AspectRatio } from '#remixcn/ui/aspect-ratio.tsx'
+import { aspectRatio } from '#remixcn/ui/aspect-ratio.tsx'
 
-<AspectRatio ratio={16 / 9}>
+<div mix={aspectRatio(16 / 9)}>
   <img src="/chart.png" alt="Revenue by month" mix={css({ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' })} />
-</AspectRatio>`,
+</div>`,
   usageNotes: () => (
     <P>
-      The box takes its shape from the native CSS <Code>aspect-ratio</Code> property. Position the content yourself,
-      absolute and filling the box, with <Code>object-fit</Code> for an image.
+      The element you render takes its shape from the native CSS <Code>aspect-ratio</Code> property. Position the
+      content yourself, absolute and filling the box, with <Code>object-fit</Code> for an image.
     </P>
   ),
   examples: { fill: true, module: examples },
@@ -26,6 +26,6 @@ import { AspectRatio } from '#remixcn/ui/aspect-ratio.tsx'
     </List>
   ),
   withoutJavaScript: () => (
-    <P>Aspect Ratio needs no script. The box keeps its shape before the image loads, so nothing moves when it does.</P>
+    <P>It needs no script. The box keeps its shape before the image loads, so nothing moves when it does.</P>
   ),
 })

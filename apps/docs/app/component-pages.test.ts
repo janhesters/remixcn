@@ -124,7 +124,7 @@ describe('the component pages', () => {
     )
     assert.ok(
       firstSentence('aspect-ratio').endsWith(
-        'to Remix V3, as source you copy into your app: it keeps its content at a width-to-height ratio with the native aspect-ratio property.',
+        'to Remix V3, as source you copy into your app: an aspectRatio() mixin that keeps your own element at a width-to-height ratio with the native aspect-ratio property.',
       ),
     )
     assert.ok(firstSentence('sonner').includes("into your app: Sonner's Toaster and toast() names"))
