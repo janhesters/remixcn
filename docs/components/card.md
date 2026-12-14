@@ -2,7 +2,7 @@
 
 A surface that groups a title, a description, an action, content and a footer about one subject.
 
-- Source: `registry/ui/card.tsx`. Needs `registry/lib/theme.css`.
+- Source: `registry/ui/card.tsx`, which delegates to `registry/lib/card-mixin.ts`. Needs `registry/lib/theme.css`.
 - Examples: `registry/examples/card-example.tsx`. Run them with `bun run display-examples`.
 - Upstream: shadcn/ui [`card.tsx`](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/card.tsx) and its [docs](https://ui.shadcn.com/docs/components/base/card).
 
@@ -10,36 +10,38 @@ A surface that groups a title, a description, an action, content and a footer ab
 
 ```tsx
 import { button } from '#remixcn/ui/button.tsx'
-import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
+import { card } from '#remixcn/ui/card.tsx'
 
-<Card>
-  <CardHeader>
-    <CardTitle level={3}>INV-0042</CardTitle>
-    <CardDescription>Due 4 November</CardDescription>
-    <CardAction><button mix={button({ variant: 'link' })}>Edit</button></CardAction>
-  </CardHeader>
-  <CardContent>€1,200.00</CardContent>
-  <CardFooter><button mix={button()}>Send</button></CardFooter>
-</Card>
+<div mix={card()}>
+  <div mix={card.header()}>
+    <h3 mix={card.title()}>INV-0042</h3>
+    <p mix={card.description()}>Due 4 November</p>
+    <div mix={card.action()}><button mix={button({ variant: 'link' })}>Edit</button></div>
+  </div>
+  <div mix={card.content()}>€1,200.00</div>
+  <div mix={card.footer()}><button mix={button()}>Send</button></div>
+</div>
 ```
 
 ## API
 
-| Part | Renders | Props besides the native ones and `mix` |
-| --- | --- | --- |
-| `Card` | `<div>` with `data-size` | `size`: `'default'` (1rem spacing) or `'sm'` (0.75rem) |
-| `CardHeader` | `<div>`, a grid | `border`: a line under it, with the card's spacing |
-| `CardTitle` | `<div>`, or `<h1>`–`<h6>` | `level`: renders a native heading |
-| `CardDescription` | `<div>` | |
-| `CardAction` | `<div>` | Sits in the header's end column, beside the title and description |
-| `CardContent` | `<div>` | |
-| `CardFooter` | `<div data-border>`, a wrapping row on a muted band with a line above it, along the card's bottom edge | `border`: kept for source written before the footer always drew its line; it changes nothing. Every footer carries `data-border`, so styles written for a bordered footer keep matching |
+You render each element, such as a `<div>`, an `<article>`, an `<h3>` or a `<p>`, and give it its role's mixin. Each returns its rule first, so a `css()` mixed in after it wins, and sets shadcn's `data-slot` unless the element names its own.
 
-Every part renders shadcn's `data-slot`. `--card-spacing` on the card sets the padding and gaps of every part.
+| Mixin | Gives the element | Options |
+| --- | --- | --- |
+| `card(options?)` | The surface, with `data-size` | `size`: `'default'` (1rem spacing) or `'sm'` (0.75rem) |
+| `card.header(options?)` | A grid of the title, the description and an action | `border`: a line under it, with the card's spacing |
+| `card.title()` | The title's look, without a margin, on the heading or `<div>` you pick | |
+| `card.description()` | Muted text under the title | |
+| `card.action()` | The header's end column, beside the title and description | |
+| `card.content()` | The card's inline padding | |
+| `card.footer()` | A wrapping row on a muted band with a line above it, along the card's bottom edge, with `data-border` | |
+
+`--card-spacing` on the card sets the padding and gaps of every part.
 
 ## Composition
 
-- **Headings and landmarks.** Give the title a `level` that fits the page's outline. To make a card a landmark, add `role="region"` and `aria-labelledby` pointing at the title, as the form example does.
+- **Headings and landmarks.** Render the title as the heading that fits the page's outline, or as a `<div>` when it shouldn't join it. To make a card a landmark, add `role="region"` and `aria-labelledby` pointing at the title, as the form example does.
 - **Images.** An image that starts the card reaches its top and side edges.
 - **Edge to edge.** Undo the content's padding with negative margins of `var(--card-spacing)` and use the same spacing inside, as the Edge to edge example does. Content that scrolls, such as its terms, is a region a keyboard can reach.
 
@@ -47,13 +49,13 @@ Every part renders shadcn's `data-slot`. `--card-spacing` on the card sets the p
 
 | Upstream | RemixCN | Notes |
 | --- | --- | --- |
-| `Card` with `size` and `--card-spacing` | Same | |
+| `Card` with `size` and `--card-spacing` | `card({ size })` on your element, and `--card-spacing` | Each part is a mixin on the element you render (R-1667) |
 | `ring-1 ring-foreground/10` | A 1px border in `--foreground` at 10% | Stays visible in forced colors |
 | `CardHeader` grid with `has-data-[slot=card-action]` columns and `@container/card-header` | Same, with `container-name: card-header` | |
 | Nova's `[--card-spacing:--spacing(4)]`, `data-[size=sm]:[--card-spacing:--spacing(3)]`, no shadow | Same | |
-| `[.border-b]:pb-(--card-spacing)` on the header | `border` prop | A Tailwind class can't reach a component without Tailwind |
+| `[.border-b]:pb-(--card-spacing)` on the header | `card.header({ border: true })` | A Tailwind class can't reach a component without Tailwind |
 | Nova's footer: `bg-muted/50 border-t p-(--card-spacing)`, and the card's `has-data-[slot=card-footer]:pb-0` | Same | The footer keeps a 0.5rem gap between its parts, the `gap-2` every upstream footer of several parts adds |
-| `CardTitle` `leading-snug`, `CardDescription` | Same, as `<div>` | `CardTitle` adds `level`. Long words break |
+| `CardTitle` `leading-snug`, `CardDescription` | `card.title()`, `card.description()` | You pick the title's element, such as an `<h3>`. Long words break |
 | `CardAction` `col-start-2 row-span-2` | Same | |
 | `CardFooter` `flex items-center` | Also wraps | So buttons never overflow a narrow card |
 | `has-[>img:first-child]:pt-0`, rounded image corners | Same; the card clips its corners | |
