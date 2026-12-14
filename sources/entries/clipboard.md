@@ -1,0 +1,3 @@
+| RemixCN file | Upstream | What changed |
+| --- | --- | --- |
+| `registry/lib/clipboard.tsx` | At the shadcn/ui commit: `CodeBlockCopyButton` in `apps/v4/registry/bases/base/ui/code-block.tsx`, through RemixCN's `registry/ui/code-block.tsx` | Copies no code. Moves Code Block's copy button into the `clipboardCopy()` mixin on a `<button>` the caller renders (#1194): always `type="button"`, disabled until it runs in the browser, `data-copied` for two seconds only after the clipboard confirms, `data-copy-failed` on a refusal, its own labels, and no late answer or timer after removal or new text. One visually hidden live region per body or modal dialog reads each result in the button's language, in place of a swapped status child. |

@@ -25,6 +25,7 @@ import {
   viewCode,
   viewCodeToggle,
   waitForText,
+  codeCopyStatus,
 } from './site.ts'
 import type { Page } from './site.ts'
 
@@ -65,7 +66,7 @@ describe('the examples', () => {
     assert.equal(await page.locator('form').count(), 1, 'the <form> in the source stays text')
 
     await example(page, 'ButtonForm').getByRole('button', { name: 'Copy the ButtonForm source' }).click()
-    await waitForText(example(page, 'ButtonForm').getByRole('status'), 'Copied the ButtonForm source')
+    await waitForText(codeCopyStatus(page), 'Copied the ButtonForm source')
     assert.deepEqual(await page.evaluate(() => (window as unknown as { clipboardWrites: string[] }).clipboardWrites), [
       code,
     ])

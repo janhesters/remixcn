@@ -11,15 +11,8 @@ import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { Bubble, BubbleContent } from '#remixcn/ui/bubble.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import type { ButtonOptions } from '#remixcn/ui/button.tsx'
-import {
-  CodeBlock,
-  CodeBlockActions,
-  CodeBlockContent,
-  CodeBlockCopyButton,
-  CodeBlockHeader,
-  CodeBlockTitle,
-} from '#remixcn/ui/code-block.tsx'
-import type { CodeBlockCopyButtonProps } from '#remixcn/ui/code-block.tsx'
+import { codeBlock, CodeBlockContent } from '#remixcn/ui/code-block.tsx'
+import type { CodeBlockCopyOptions } from '#remixcn/ui/code-block.tsx'
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupTextarea } from '#remixcn/ui/input-group.tsx'
 import { Message, MessageContent, MessageFooter } from '#remixcn/ui/message.tsx'
 import { Tooltip, TooltipContent, tooltipTrigger } from '#remixcn/ui/tooltip.tsx'
@@ -157,16 +150,42 @@ export function splitMessageText(text: string): AiMessageBlock[] {
 
 const textStyles = css({ margin: 0, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' })
 
+export interface AiMessageCopyButtonProps
+  extends
+    Omit<Props<'button'>, 'type' | 'value' | 'children'>,
+    Omit<ButtonOptions, 'focusableWhenDisabled'>,
+    CodeBlockCopyOptions {
+  /** The exact text to copy. */
+  value: string
+}
+
 /**
- * Code Block's copy button for text that grows. It copies value as it is
- * when pressed, and its "Copied" or "Couldn't copy" stays for that press,
- * also when a streaming chunk changes value meanwhile, until resetKey
- * changes. Code Block's own button clears its status whenever value
- * changes, which would erase it before anyone sees or hears it. It's
- * disabled until it runs in the browser.
+ * A ghost icon button with `codeBlock.copy()` for text that grows: its
+ * "Copied" or "Couldn't copy" stays while chunks change value, until
+ * resetKey changes. Its name defaults to "Copy".
  */
-export function AiMessageCopyButton(handle: Handle<CodeBlockCopyButtonProps>) {
-  return () => <CodeBlockCopyButton {...handle.props} resetKey={handle.props.resetKey ?? 0} />
+export function AiMessageCopyButton(handle: Handle<AiMessageCopyButtonProps>) {
+  return () => {
+    let {
+      value,
+      copiedLabel,
+      failedLabel,
+      resetKey = 0,
+      variant = 'ghost',
+      size = 'icon-xs',
+      'aria-label': label = 'Copy',
+      mix,
+      ...props
+    } = handle.props
+
+    return (
+      <button
+        {...props}
+        aria-label={label}
+        mix={[button({ variant, size }), mix, codeBlock.copy(value, { copiedLabel, failedLabel, resetKey })]}
+      />
+    )
+  }
 }
 
 export interface AiMessageTextProps {
@@ -190,20 +209,20 @@ export function AiMessageText(handle: Handle<AiMessageTextProps>) {
           {block.text}
         </p>
       ) : (
-        <CodeBlock key={index} data-slot="ai-message-code" data-language={block.language}>
-          <CodeBlockHeader>
-            <CodeBlockTitle>{block.language ?? words.code}</CodeBlockTitle>
-            <CodeBlockActions>
+        <div key={index} data-slot="ai-message-code" data-language={block.language} mix={codeBlock()}>
+          <div mix={codeBlock.header()}>
+            <span mix={codeBlock.title()}>{block.language ?? words.code}</span>
+            <div mix={codeBlock.actions()}>
               <AiMessageCopyButton
                 value={block.code}
                 aria-label={words.copyCode}
                 copiedLabel={words.copied}
                 failedLabel={words.copyFailed}
               />
-            </CodeBlockActions>
-          </CodeBlockHeader>
+            </div>
+          </div>
           <CodeBlockContent>{block.code}</CodeBlockContent>
-        </CodeBlock>
+        </div>
       ),
     )
   }

@@ -2,7 +2,7 @@ import * as assert from 'remix/assert'
 import { describe } from 'remix/test'
 
 import { href } from '../apps/docs/app/site.ts'
-import { example, open, useSiteBuild, viewCode } from './site.ts'
+import { codeCopyStatus, example, open, useSiteBuild, viewCode } from './site.ts'
 import type { Page } from './site.ts'
 import { probe } from './phases.ts'
 import { paintColors, toRgba } from './paint.ts'
@@ -23,7 +23,7 @@ function preview(page: Page, name: string) {
 // The examples #255's brief names, by export and the fragment their heading
 // links, with what their View Code must show for a reader to copy them whole.
 const named = [
-  ['CodeBlockTabs', 'example-tabs', ['TabsTrigger', 'CodeBlockCopyButton']],
+  ['CodeBlockTabs', 'example-tabs', ['TabsTrigger', 'codeBlock.copy(']],
   ['CodeBlockLanguages', 'example-languages', ["text: '@import '", "title: 'scripts/greet.py'", 'splitTokenLines(']],
   [
     'CodeBlockTerminalOutput',
@@ -160,7 +160,7 @@ describe('Code Block page', () => {
       }
 
       await block.getByRole('button', { name: 'Copy' }).click()
-      await block.getByRole('status').filter({ hasText: 'Copied' }).waitFor()
+      await codeCopyStatus(page).filter({ hasText: 'Copied' }).waitFor()
       let writes = await page.evaluate(() => (window as unknown as { clipboardWrites: string[] }).clipboardWrites)
       assert.deepEqual(writes, [expected.join('\n')])
     })
@@ -201,7 +201,7 @@ describe('Code Block page', () => {
     assert.equal(await reply.locator('[aria-busy]').count(), 0)
     assert.deepEqual(await lineTexts(block), code)
     await copy.click()
-    await block.getByRole('status').filter({ hasText: 'Copied' }).waitFor()
+    await codeCopyStatus(page).filter({ hasText: 'Copied' }).waitFor()
     let writes = await page.evaluate(() => (window as unknown as { clipboardWrites: string[] }).clipboardWrites)
     assert.deepEqual(writes, [code.join('\n')])
   })

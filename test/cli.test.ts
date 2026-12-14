@@ -1061,7 +1061,7 @@ describe('the packed remixcn executable', () => {
         for (let file of ['terminal.tsx', 'test-results.tsx']) {
           let source = readFileSync(join(components, file), 'utf8')
           assert.match(source, /import \{[^}]*Trace[^}]*\} from '\.\/ui\/trace\.tsx'/, file)
-          assert.match(source, /import \{ CodeBlock, CodeBlockContent \} from '\.\/ui\/code-block\.tsx'/, file)
+          assert.match(source, /import \{ codeBlock, CodeBlockContent \} from '\.\/ui\/code-block\.tsx'/, file)
           assert.doesNotMatch(source, /#remixcn\//, file)
         }
 

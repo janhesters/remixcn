@@ -9,7 +9,7 @@ import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { Bubble, BubbleContent } from '#remixcn/ui/bubble.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import { CodeBlock, CodeBlockContent } from '#remixcn/ui/code-block.tsx'
+import { codeBlock, CodeBlockContent } from '#remixcn/ui/code-block.tsx'
 import { Message, MessageContent } from '#remixcn/ui/message.tsx'
 import {
   Trace,
@@ -277,11 +277,11 @@ export function StackTraceDetail(handle: Handle<StackTraceDetailProps>) {
                   </TraceLine>
                 </TraceCollapsibleTrigger>
                 <TraceCollapsibleContent>
-                  <CodeBlock size="sm">
+                  <div mix={codeBlock({ size: 'sm' })}>
                     <CodeBlockContent mix={framesStyles}>
                       {framework.map((frame) => frame.text).join('\n')}
                     </CodeBlockContent>
-                  </CodeBlock>
+                  </div>
                 </TraceCollapsibleContent>
               </TraceCollapsible>
             )}

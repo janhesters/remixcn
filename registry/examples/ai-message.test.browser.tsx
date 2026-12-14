@@ -23,6 +23,11 @@ function button(root: ParentNode, name: string) {
   return found
 }
 
+/** What the Code Block copy buttons last said, from the one live region they share. */
+function copyStatus() {
+  return document.querySelector('[role="status"][data-slot="copy-status"]')?.textContent
+}
+
 function nextFrame() {
   return new Promise((resolve) => requestAnimationFrame(resolve))
 }
@@ -241,7 +246,7 @@ describe('AI Message in the browser', () => {
     assert.deepEqual(calls.edits, [{ messageId: 'q1', text: 'How do I add a dialog?' }])
     assert.deepEqual(written, ['How do I add a dialog?'])
     assert.ok(question.querySelector('[aria-label="Copied"]'))
-    assert.equal(question.querySelector('[role="status"]')?.textContent, 'Copied')
+    assert.equal(copyStatus(), 'Copied')
   })
 
   it("clears a refused copy's feedback when Retry starts the next reply", async (t) => {
@@ -253,12 +258,12 @@ describe('AI Message in the browser', () => {
     let footer = reply().querySelector('[data-slot="message-footer"]') as HTMLElement
     await act(() => button(footer, 'Copy').click())
     await act(() => settle())
-    assert.equal(footer.querySelector('[role="status"]')?.textContent, "Couldn't copy")
+    assert.equal(copyStatus(), "Couldn't copy")
 
     await act(() => button(footer, 'Retry').click())
     await act(() => settle())
 
-    assert.equal(footer.querySelector('[role="status"]')?.textContent, '')
+    assert.equal(copyStatus(), '')
     assert.ok(footer.querySelector('[aria-label="Copy"]'))
     assert.equal(footer.querySelector('[data-copy-failed]'), null)
   })
@@ -279,13 +284,13 @@ describe('AI Message in the browser', () => {
     await act(() => chunk(' dialog'))
 
     assert.deepEqual(written, ['Install\n\n```bash\nremixcn', 'remixcn'])
-    assert.equal(footer.querySelector('[role="status"]')?.textContent, 'Copied')
+    assert.equal(copyStatus(), 'Copied')
     assert.ok(footer.querySelector('[aria-label="Copied"]'))
-    assert.equal(code.querySelector('[role="status"]')?.textContent, 'Copied')
+    assert.ok(code.querySelector('[data-slot="code-block-copy-button"][data-copied]'))
 
     await act(() => button(footer, 'Copied').click())
     await act(() => settle())
     assert.equal(written.at(-1), 'Install\n\n```bash\nremixcn add dialog')
-    assert.equal(footer.querySelector('[role="status"]')?.textContent, 'Copied')
+    assert.equal(copyStatus(), 'Copied')
   })
 })

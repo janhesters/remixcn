@@ -13,7 +13,7 @@ import {
 } from '../apps/docs/app/install.ts'
 import { installedSources } from '../apps/docs/app/reference.ts'
 import { href } from '../apps/docs/app/site.ts'
-import { button, open, useSiteBuild, waitForText } from './site.ts'
+import { button, codeCopyStatus, open, useSiteBuild, waitForText } from './site.ts'
 import type { Page } from './site.ts'
 
 useSiteBuild()
@@ -97,7 +97,7 @@ describe('the installation controls', () => {
     assert.deepEqual(ordered, ['name', 'map', 'url'])
     for (let label of ['the shadcn install command', 'the shadcn install command with URLs']) {
       await command.getByRole('button', { name: `Copy ${label}`, exact: true }).click()
-      await waitForText(command.getByRole('status'), `Copied ${label}`)
+      await waitForText(codeCopyStatus(page), `Copied ${label}`)
     }
     assert.deepEqual(await clipboardWrites(page), [shadcnCommands.namespaced, shadcnCommands.url])
     assert.equal(await command.getByText(/remixcn (init|add)/).count(), 0, 'no remixcn command')
@@ -212,7 +212,7 @@ describe('the installation controls', () => {
     assert.equal(await shadcn.locator('[data-slot="code-block-code"]').textContent(), expected)
     await shadcn.getByRole('button', { name: 'Copy the shadcn install command' }).focus()
     await page.keyboard.press('Enter')
-    await waitForText(shadcn.getByRole('status'), 'Copied the shadcn install command')
+    await waitForText(codeCopyStatus(page), 'Copied the shadcn install command')
     assert.deepEqual(await clipboardWrites(page), [expected])
     assert.deepEqual(problems, [])
   })
@@ -230,7 +230,7 @@ describe('the installation controls', () => {
     let copy = how.getByRole('button', { name: 'Copy the shadcn add command' })
     await copy.focus()
     await page.keyboard.press('Enter')
-    await waitForText(how.getByRole('status'), 'Copied the shadcn add command')
+    await waitForText(codeCopyStatus(page), 'Copied the shadcn add command')
     assert.deepEqual(await clipboardWrites(page), [shadcnCommands.namespaced])
     assert.equal(await page.getByRole('note').filter({ hasText: 'npm release' }).count(), 0)
 
@@ -246,7 +246,7 @@ describe('the installation controls', () => {
     let add = start.getByRole('button', { name: 'Copy the add command', exact: true })
     await add.focus()
     await page.keyboard.press('Enter')
-    await waitForText(start.getByRole('status'), 'Copied the add command')
+    await waitForText(codeCopyStatus(page), 'Copied the add command')
     let commands = page.getByRole('region', { name: 'Commands' })
     for (let label of ['the add command with URLs', 'the search command', 'the view command']) {
       await commands.getByRole('button', { name: `Copy ${label}`, exact: true }).click()
@@ -301,7 +301,7 @@ describe('the installation controls', () => {
     })
     let trouble = page.getByRole('region', { name: 'When something goes wrong' })
     await trouble.getByRole('button', { name: 'Copy the registries entry', exact: true }).click()
-    await waitForText(trouble.getByRole('status'), 'Copied the registries entry')
+    await waitForText(codeCopyStatus(page), 'Copied the registries entry')
     assert.deepEqual(await clipboardWrites(page), [registriesEntry])
     await trouble.getByRole('link', { name: 'add the item by its URL', exact: true }).click()
     await page.waitForURL((url) => url.pathname === installation && url.hash === '#url')
@@ -330,7 +330,7 @@ describe('the installation controls', () => {
       await item.locator('[data-slot="code-block-code"]').waitFor()
       assert.equal(await item.locator('[data-slot="code-block-code"]').textContent(), file.code)
       await item.getByRole('button', { name: `Copy the source of ${file.installsTo}` }).click()
-      await waitForText(item.getByRole('status'), `Copied the source of ${file.installsTo}`)
+      await waitForText(codeCopyStatus(page), `Copied the source of ${file.installsTo}`)
     }
     assert.deepEqual(await clipboardWrites(page), [
       files[0]!.code,
