@@ -4,9 +4,9 @@
 // SOURCES.md pins, built from RemixCN's components with invented names and
 // figures. Menus, tabs, the accordion and the toggles run; links stay on the
 // page through the canvas's guard.
-import { css } from 'remix/component'
+import { Fragment, css } from 'remix/component'
 
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../../../../registry/ui/accordion.tsx'
+import { accordion } from '../../../../registry/ui/accordion.tsx'
 import { badge } from '../../../../registry/ui/badge.tsx'
 import { button } from '../../../../registry/ui/button.tsx'
 import { card } from '../../../../registry/ui/card.tsx'
@@ -426,14 +426,18 @@ export function Faq() {
             </div>
             {questionTabs.map((tab) => (
               <div key={tab.value} mix={tabs.panel({ value: tab.value })}>
-                <Accordion defaultValue={['0']} headingLevel={3}>
-                  {tab.questions.map((item, index) => (
-                    <AccordionItem key={item.q} value={String(index)}>
-                      <AccordionTrigger>{item.q}</AccordionTrigger>
-                      <AccordionContent>{item.a}</AccordionContent>
-                    </AccordionItem>
-                  ))}
-                </Accordion>
+                <accordion.Context defaultValue={['0']}>
+                  <div mix={accordion.root()}>
+                    {tab.questions.map((item, index) => (
+                      <Fragment key={item.q}>
+                        <h3>
+                          <button mix={accordion.trigger({ value: String(index) })}>{item.q}</button>
+                        </h3>
+                        <div mix={accordion.panel({ value: String(index) })}>{item.a}</div>
+                      </Fragment>
+                    ))}
+                  </div>
+                </accordion.Context>
               </div>
             ))}
           </div>

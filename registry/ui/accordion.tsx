@@ -2,215 +2,156 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn) and Base UI (MIT, Copyright (c) 2019 Material-UI SAS).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { css, ref } from 'remix/component'
-import type { Handle, Props } from 'remix/component'
+import { attrs, createMixin, css } from 'remix/component'
+import type { Handle, MixInput, RemixNode } from 'remix/component'
 
 import { disclosurePanel, disclosureTrigger } from '#remixcn/lib/disclosure.ts'
-import type { Disclosure, DisclosurePanelOptions } from '#remixcn/lib/disclosure.ts'
-import { ChevronDownIcon } from '#remixcn/lib/icons.tsx'
-import { disabledState, keptRadius, mergeStyles } from '#remixcn/lib/styles.ts'
-
-export type AccordionHeadingLevel = 1 | 2 | 3 | 4 | 5 | 6
+import type { Disclosure } from '#remixcn/lib/disclosure.ts'
+import { controllable, createRegistry, defineChangeEvent, registerPart } from '#remixcn/lib/state.ts'
+import type { ChangeEventOf, Registry } from '#remixcn/lib/state.ts'
+import { disabledState, indicator, keptRadius, mergeStyles } from '#remixcn/lib/styles.ts'
 
 export type AccordionOrientation = 'vertical' | 'horizontal'
 
-export const accordionChangeType = 'remixcn:accordion-change' as const
-
 /**
- * Dispatched on an item before it opens or closes, and bubbles to the
- * accordion. `value` lists the open items after the change, `item` is the
- * item that changes and `open` its next state. Cancel it with
- * `preventDefault()` to keep the current items open. It takes the place of
- * shadcn's `onValueChange` on the accordion and `onOpenChange` on an item.
+ * Announced from the trigger, or the panel find in page matched, before an
+ * item opens or closes, and bubbles to the root. `value` lists the open items
+ * after it, `item` the one that changes, `open` its next state.
  */
-export class AccordionChangeEvent extends Event {
-  readonly value: string[]
-  readonly item: string
-  readonly open: boolean
+export const AccordionChangeEvent = defineChangeEvent(
+  'remixcn:accordion-change',
+  (value: string[], item: string, open: boolean) => ({ value, item, open }),
+)
+export type AccordionChangeEvent = ChangeEventOf<typeof AccordionChangeEvent>
 
-  constructor(value: string[], item: string, open: boolean) {
-    super(accordionChangeType, { bubbles: true, cancelable: true })
-    this.value = value
-    this.item = item
-    this.open = open
-  }
-}
+/** Listens for `AccordionChangeEvent`, also as it bubbles from a trigger or panel inside. */
+export const onAccordionChange = AccordionChangeEvent.on
 
-declare global {
-  interface HTMLElementEventMap {
-    [accordionChangeType]: AccordionChangeEvent
-  }
-}
-
-export interface AccordionProps extends Omit<Props<'div'>, 'defaultValue'> {
-  /** The values of the open items, for an accordion the caller controls. */
+export interface AccordionContextProps {
+  /** Names the parts' ids, `<id>-<value>-trigger` and `<id>-<value>-panel`. Keep it the same on the server and in the browser. */
+  id?: string
+  /** The values of the open items, for an accordion you control. Update it from `AccordionChangeEvent`. */
   value?: string[]
   /** The values of the items open at first. */
   defaultValue?: string[]
-  /** Lets several items be open at once. Otherwise opening one closes the others. */
+  /** Lets several items be open at once. Otherwise only the first value counts. */
   multiple?: boolean
-  /** Disables every item. */
+  /** Disables every trigger. */
   disabled?: boolean
-  /**
-   * How the items are laid out, which the accordion marks with `data-orientation` (defaults to `vertical`).
-   * It changes no styles or keys: lay out a horizontal accordion with your own styles.
-   */
+  /** Marked on the root as `data-orientation` (defaults to `vertical`). It changes no styles or keys. */
   orientation?: AccordionOrientation
-  /** The level of the headings around the triggers. */
-  headingLevel?: AccordionHeadingLevel
-  /** Hides closed panels with hidden="until-found", so find in page opens them. Closed panels stay in the document, hidden, either way. */
-  hiddenUntilFound?: boolean
+  children?: RemixNode
 }
 
-export interface AccordionItemProps extends Omit<Props<'div'>, 'value'> {
-  /** Identifies the item in the accordion's value. Without one, the item gets a generated value. */
+export interface AccordionTriggerOptions {
+  /** The item this button opens and closes. Leave it out on a native `<summary>`, which the browser opens. */
   value?: string
   /** Disables this item's trigger, so its panel keeps its state. */
   disabled?: boolean
 }
 
-export interface AccordionTriggerProps extends Omit<
-  Props<'button'>,
-  'type' | 'id' | 'aria-expanded' | 'aria-controls'
-> {
-  /** The level of this trigger's heading, instead of the accordion's. */
-  headingLevel?: AccordionHeadingLevel
+export interface AccordionPanelOptions {
+  /** The item this panel belongs to. Leave it out inside a native `<details>`, which the browser opens. */
+  value?: string
+  /** Hides the closed panel with hidden="until-found", so find in page searches and opens it. */
+  hiddenUntilFound?: boolean
 }
 
-export interface AccordionContentProps extends Omit<Props<'div'>, 'id' | 'hidden'>, DisclosurePanelOptions {}
+interface TriggerPart {
+  value: string
+  disabled: boolean
+}
 
-interface AccordionContext {
+interface AccordionState {
   value: string[]
   disabled: boolean
-  headingLevel: AccordionHeadingLevel
-  hiddenUntilFound: boolean
+  orientation: AccordionOrientation
   baseId: string
+  triggers: Registry<TriggerPart>
   toggle(item: string, open: boolean, target: EventTarget): boolean
 }
 
-interface AccordionItemContext {
-  disclosure: Disclosure
+const sameItems = (a: string[], b: string[]) => a.length === b.length && a.every((item, index) => item === b[index])
+
+function AccordionContext(handle: Handle<AccordionContextProps, AccordionState>) {
+  let triggers = createRegistry<TriggerPart>({ signal: handle.signal })
+  let change = { item: '', open: false }
+  let state = controllable<string[]>({
+    value: () => handle.props.value,
+    defaultValue: handle.props.defaultValue ?? [],
+    change: (next) => new AccordionChangeEvent(next, change.item, change.open),
+    update: () => void handle.update(),
+    equal: sameItems,
+  })
+
+  function current() {
+    return handle.props.multiple ? state.value : state.value.slice(0, 1)
+  }
+
+  function itemDisabled(item: string) {
+    return triggers.entries().some((entry) => entry.item.value === item && entry.item.disabled)
+  }
+
+  function toggle(item: string, open: boolean, target: EventTarget) {
+    if (handle.props.disabled || itemDisabled(item)) return false
+    let others = current().filter((value) => value !== item)
+    let next = handle.props.multiple ? (open ? [...others, item] : others) : open ? [item] : []
+    change = { item, open }
+    return state.set(next, target)
+  }
+
+  return () => {
+    let { id = handle.id, disabled = false, orientation = 'vertical', children } = handle.props
+    handle.context.set({ value: current(), disabled, orientation, baseId: id, triggers, toggle })
+    return children
+  }
+}
+
+function getAccordion(handle: { context: { get(type: any): unknown } }, part: string): AccordionState {
+  let accordion = handle.context.get(AccordionContext) as AccordionState | undefined
+  if (!accordion) throw new Error(`accordion.${part}({ value }) must be inside an accordion.Context`)
+  return accordion
+}
+
+function itemDisclosure(accordion: AccordionState, value: string, disabled: boolean): Disclosure {
+  let id = `${accordion.baseId}-${encodeURIComponent(value)}`
+  return {
+    open: accordion.value.includes(value),
+    disabled: accordion.disabled || disabled,
+    triggerId: `${id}-trigger`,
+    panelId: `${id}-panel`,
+    setOpen: (open, target) => accordion.toggle(value, open, target),
+  }
 }
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 
-const accordionStyles = css({ display: 'flex', flexDirection: 'column', width: '100%' })
-
-/**
- * A stack of items, each a heading with a native button that opens a panel.
- * One item opens at a time unless `multiple` allows more. It runs in the
- * browser inside your client entry. Before that, it shows the items that
- * start open.
- */
-export function Accordion(handle: Handle<AccordionProps, AccordionContext>) {
-  let uncontrolledValue = handle.props.defaultValue ?? []
-
-  // Without multiple, only the first value counts, so one item at most is open.
-  function currentValue() {
-    let value = handle.props.value ?? uncontrolledValue
-    return handle.props.multiple ? value : value.slice(0, 1)
-  }
-
-  function toggle(item: string, open: boolean, target: EventTarget) {
-    if (handle.props.disabled) return false
-
-    let others = currentValue().filter((value) => value !== item)
-    let next = handle.props.multiple ? (open ? [...others, item] : others) : open ? [item] : []
-
-    let accepted = target.dispatchEvent(new AccordionChangeEvent(next, item, open))
-    if (accepted && handle.props.value === undefined) {
-      uncontrolledValue = next
-      void handle.update()
-    }
-    return accepted
-  }
-
-  return () => {
-    let {
-      value: _value,
-      defaultValue: _defaultValue,
-      multiple: _multiple,
-      disabled = false,
-      orientation = 'vertical',
-      headingLevel = 3,
-      hiddenUntilFound = false,
-      mix,
-      ...props
-    } = handle.props
-
-    handle.context.set({
-      value: currentValue(),
-      disabled,
-      headingLevel,
-      hiddenUntilFound,
-      baseId: props.id ?? handle.id,
-      toggle,
-    })
-
-    return (
-      <div
-        data-slot="accordion"
-        {...props}
-        data-orientation={orientation}
-        data-disabled={disabled ? '' : undefined}
-        mix={[accordionStyles, mix]}
-      />
-    )
-  }
-}
-
-const itemStyles = css({
-  '&:not(:last-child)': { borderBlockEnd: '1px solid var(--border)' },
+// Your own css() on the items renders later, so it wins.
+const rootStyles = css({
+  display: 'flex',
+  flexDirection: 'column',
+  width: '100%',
+  '& :where(h1, h2, h3, h4, h5, h6):has(> [data-slot="accordion-trigger"])': { display: 'flex', margin: 0 },
+  '& > :where(:not(:first-child, [data-slot="accordion-content"]))': { borderBlockStart: '1px solid var(--border)' },
 })
 
-/**
- * One item: a trigger and a panel whose open state belongs to the accordion.
- * Its id, and so its trigger's and panel's, comes from the accordion's id and
- * the item's value, unless you give it one.
- */
-export function AccordionItem(handle: Handle<AccordionItemProps, AccordionItemContext>) {
-  let node: HTMLElement | undefined
+const rootMixin = createMixin<HTMLElement>((handle) => () => {
+  let accordion = handle.context.get(AccordionContext) as AccordionState | undefined
+  return (
+    <handle.element
+      mix={[
+        rootStyles,
+        attrs({
+          'data-slot': 'accordion',
+          'data-orientation': accordion?.orientation ?? 'vertical',
+          'data-disabled': accordion?.disabled ? '' : undefined,
+        }),
+      ]}
+    />
+  )
+})
 
-  function setOpen(open: boolean, target: EventTarget) {
-    let accordion = handle.context.get(Accordion) as AccordionContext | undefined
-    let { value = handle.id } = handle.props
-    // The change is announced from the item, so it bubbles to the accordion.
-    return accordion?.toggle(value, open, node ?? target) ?? false
-  }
-
-  let attach = ref<HTMLDivElement>((element, signal) => {
-    node = element
-    signal.addEventListener('abort', () => {
-      if (node === element) node = undefined
-    })
-  })
-
-  return () => {
-    let accordion = handle.context.get(Accordion) as AccordionContext | undefined
-    let { value = handle.id, disabled: ownDisabled = false, mix, ...props } = handle.props
-    let id = props.id ?? `${accordion?.baseId ?? handle.id}-${encodeURIComponent(value)}`
-    let open = accordion?.value.includes(value) ?? false
-    let disabled = (accordion?.disabled ?? false) || ownDisabled
-
-    handle.context.set({
-      disclosure: { open, disabled, triggerId: `${id}-trigger`, panelId: `${id}-panel`, setOpen },
-    })
-
-    return (
-      <div
-        data-slot="accordion-item"
-        {...props}
-        id={id}
-        data-open={open ? '' : undefined}
-        data-closed={open ? undefined : ''}
-        data-disabled={disabled ? '' : undefined}
-        mix={[itemStyles, mix, attach]}
-      />
-    )
-  }
-}
-
-const headerStyles = css({ display: 'flex', margin: 0 })
+const chevronSize = '1rem'
 
 const triggerStyles = css(
   mergeStyles(
@@ -219,12 +160,12 @@ const triggerStyles = css(
       display: 'flex',
       flex: '1 1 0%',
       alignItems: 'flex-start',
-      justifyContent: 'space-between',
-      gap: space(4),
+      width: '100%',
       minWidth: 0,
       margin: 0,
       paddingBlock: space(2.5),
-      paddingInline: 0,
+      paddingInlineStart: 0,
+      paddingInlineEnd: `calc(${chevronSize} + ${space(4)})`,
       border: '1px solid transparent',
       borderRadius: keptRadius('md', 'var(--radius-lg)'),
       backgroundColor: 'transparent',
@@ -234,96 +175,95 @@ const triggerStyles = css(
       fontWeight: 500,
       textAlign: 'start',
       overflowWrap: 'anywhere',
+      listStyle: 'none',
       cursor: 'pointer',
       '&:hover:not(:disabled)': { textDecoration: 'underline' },
-      '& > svg': {
-        flexShrink: 0,
-        width: '1rem',
-        height: '1rem',
-        marginInlineStart: 'auto',
-        color: 'var(--muted-foreground)',
-        pointerEvents: 'none',
-        transitionProperty: 'transform',
-        transitionDuration: 'var(--duration-normal)',
-        transitionTimingFunction: 'var(--ease-out)',
-      },
-      '&[aria-expanded="true"] > svg': { transform: 'rotate(180deg)' },
+      '&::-webkit-details-marker': { display: 'none' },
     },
+    indicator('chevron', {
+      when: '&[aria-expanded="true"], :where(details[open]) > &',
+      size: chevronSize,
+      color: 'var(--muted-foreground)',
+      place: { inlineEnd: '0px' },
+    }),
+    // The chevron stays beside the first line of a trigger that wraps.
+    { '&::after': { insetBlockStart: space(2.5), insetBlockEnd: 'auto', marginBlock: 0 } },
     disabledState,
   ),
 )
 
-/**
- * The heading and its native button. Your props, events and mixins reach
- * the button. The chevron turns to point up while the panel is open.
- */
-export function AccordionTrigger(handle: Handle<AccordionTriggerProps>) {
-  return () => {
-    let accordion = handle.context.get(Accordion) as AccordionContext | undefined
-    let item = getItem(handle, 'AccordionTrigger')
-    let { headingLevel, children, mix, ...props } = handle.props
-    let Heading = `h${headingLevel ?? accordion?.headingLevel ?? 3}` as 'h3'
+const triggerMixin = createMixin<HTMLElement, [options: AccordionTriggerOptions]>((handle) => (options) => {
+  let slot = [triggerStyles, attrs({ 'data-slot': 'accordion-trigger' })]
+  if (options.value === undefined) return <handle.element mix={slot} />
 
-    return (
-      <Heading data-slot="accordion-header" mix={headerStyles}>
-        <button
-          data-slot="accordion-trigger"
-          {...props}
-          // The caller's handlers run first, so they can cancel the click.
-          mix={[triggerStyles, mix, disclosureTrigger(item.disclosure)]}
-        >
-          {children}
-          <ChevronDownIcon />
-        </button>
-      </Heading>
-    )
-  }
-}
-
-const contentStyles = css({
-  fontSize: 'var(--text-sm)',
-  lineHeight: 'var(--text-sm--line-height)',
+  let accordion = getAccordion(handle, 'trigger')
+  let disabled = options.disabled ?? false
+  return (
+    <handle.element
+      mix={[
+        ...slot,
+        disclosureTrigger(itemDisclosure(accordion, options.value, disabled)) as MixInput<HTMLElement>,
+        registerPart(accordion.triggers, { value: options.value, disabled }),
+      ]}
+    />
+  )
 })
 
-const innerStyles = css({
-  paddingBlockEnd: space(2.5),
+// The space under the text is a box of its own, so a closed panel shows none.
+const panelStyles = css({
+  fontSize: 'var(--text-sm)',
+  lineHeight: 'var(--text-sm--line-height)',
+  '&::after': { content: '""', display: 'block', height: space(2.5) },
   '& a': { color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '3px' },
   '& a:hover': { color: 'var(--foreground)' },
   '& p': { margin: 0 },
   '& p:not(:last-child)': { marginBlockEnd: space(4) },
 })
 
-/**
- * The panel, a region named by its trigger. It closes and opens like a
- * collapsible's panel: a closed one stays in the document, hidden, and takes
- * hiddenUntilFound from the accordion unless you set it here.
- */
-export function AccordionContent(handle: Handle<AccordionContentProps>) {
-  return () => {
-    let accordion = handle.context.get(Accordion) as AccordionContext | undefined
-    let { disclosure } = getItem(handle, 'AccordionContent')
-    let { hiddenUntilFound, children, mix, ...props } = handle.props
+const panelMixin = createMixin<HTMLElement, [options: AccordionPanelOptions]>((handle) => (options) => {
+  let slot = [panelStyles, attrs({ 'data-slot': 'accordion-content' })]
+  if (options.value === undefined) return <handle.element mix={slot} />
 
-    return (
-      <div
-        data-slot="accordion-content"
-        role="region"
-        aria-labelledby={disclosure.triggerId}
-        {...props}
-        mix={[
-          contentStyles,
-          disclosurePanel(disclosure, { hiddenUntilFound: hiddenUntilFound ?? accordion?.hiddenUntilFound }),
-          mix,
-        ]}
-      >
-        <div mix={innerStyles}>{children}</div>
-      </div>
-    )
-  }
+  let disclosure = itemDisclosure(getAccordion(handle, 'panel'), options.value, false)
+  return (
+    <handle.element
+      mix={[
+        ...slot,
+        attrs({ role: 'region', 'aria-labelledby': disclosure.triggerId }),
+        disclosurePanel(disclosure, { hiddenUntilFound: options.hiddenUntilFound }),
+      ]}
+    />
+  )
+})
+
+function accordionRoot(): MixInput<HTMLElement> {
+  return rootMixin()
 }
 
-function getItem(handle: { context: { get(type: any): unknown } }, part: string): AccordionItemContext {
-  let item = handle.context.get(AccordionItem) as AccordionItemContext | undefined
-  if (!item) throw new Error(`${part} must be inside an AccordionItem`)
-  return item
+function accordionTrigger(options: AccordionTriggerOptions = {}): MixInput<HTMLElement> {
+  return triggerMixin(options)
+}
+
+function accordionPanel(options: AccordionPanelOptions = {}): MixInput<HTMLElement> {
+  return panelMixin(options)
+}
+
+/** Accordion's roles, and the Context they share. */
+export const accordion = {
+  /** Holds which items are open, for the triggers and panels inside. It renders nothing. */
+  Context: AccordionContext,
+  /** Makes your element, such as a `<div>`, a column with a line between items, and renders `data-orientation` and `data-disabled`. */
+  root: accordionRoot,
+  /**
+   * Makes your `<button>`, inside your heading, the trigger of the item `value`
+   * names: `type="button"`, `aria-expanded`, and `aria-controls` while open. A
+   * click proposes the other state. Without a `value`, it styles a `<summary>`.
+   */
+  trigger: accordionTrigger,
+  /**
+   * Makes your element the panel of the item `value` names: a region named by
+   * its trigger, kept in the page while closed. Without a `value`, it styles a
+   * `<details>`'s content.
+   */
+  panel: accordionPanel,
 }

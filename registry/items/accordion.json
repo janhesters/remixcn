@@ -2,7 +2,7 @@
   "name": "accordion",
   "type": "registry:ui",
   "title": "Accordion",
-  "description": "Headings with native buttons that open and close their panels, one at a time or several, with disabled items and a cancelable change event.",
-  "registryDependencies": ["@remixcn/disclosure", "@remixcn/icons", "@remixcn/styles", "@remixcn/theme"],
+  "description": "Mixins that make your headings' native buttons open and close their panels, sharing a Context's open or controlled items, one at a time or several, with disabled items, a cancelable change event, and a native details look without JavaScript.",
+  "registryDependencies": ["@remixcn/disclosure", "@remixcn/state", "@remixcn/styles", "@remixcn/theme"],
   "files": [{ "path": "registry/ui/accordion.tsx", "type": "registry:ui", "target": "@ui/accordion.tsx" }]
 }

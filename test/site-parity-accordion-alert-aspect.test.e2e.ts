@@ -30,6 +30,7 @@ const sequences: [string, string[]][] = [
       'AccordionRichContent',
       'AccordionControlled',
       'AccordionHiddenUntilFound',
+      'AccordionDetails',
     ],
   ],
   [
