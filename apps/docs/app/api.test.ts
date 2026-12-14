@@ -400,6 +400,74 @@ describe('readApi on a mixin entry', () => {
   })
 })
 
+describe('readApi on a function that returns a mixin', () => {
+  let api = readApi(
+    `import { attrs, css } from 'remix/component'
+import type { MixInput } from 'remix/component'
+
+const shapeRule = css({ borderRadius: '4px' })
+
+export interface BadgeOptions {
+  /** Its look. */
+  variant?: 'default' | 'outline'
+}
+
+/** Gives the element you render a placeholder look. */
+export function shape(): MixInput<HTMLElement> {
+  return [shapeRule, attrs({ 'data-slot': 'shape' })]
+}
+
+/** Gives a badge its look. */
+export function badge({ variant = 'default' }: BadgeOptions = {}): MixInput<HTMLSpanElement> {
+  return [shapeRule, attrs({ 'data-variant': variant })]
+}
+
+/** Draws a mark for a size and a callback. */
+export function mark(size: number, onDone?: (event: Event) => void): MixInput {
+  return [shapeRule]
+}
+
+/** Formats a count. */
+export function formatCount(count: number): string {
+  return String(count)
+}
+`,
+    loadLib,
+  )
+
+  it('reads it as a mixin with its host and arguments, and other functions as functions', () => {
+    assert.deepEqual(
+      api.mixins.find((mixin) => mixin.name === 'shape'),
+      {
+        name: 'shape',
+        description: 'Gives the element you render a placeholder look.',
+        host: 'HTMLElement',
+        args: [],
+      },
+    )
+    let badge = api.mixins.find((mixin) => mixin.name === 'badge')!
+    assert.equal(badge.host, 'HTMLSpanElement')
+    assert.deepEqual(badge.args, [{ name: 'options', type: 'BadgeOptions', optional: true, description: '' }])
+    assert.deepEqual(
+      badge.options?.members.map((member) => [member.name, member.type, member.optional]),
+      [['variant', "'default' | 'outline'", true]],
+    )
+    assert.deepEqual(
+      api.mixins.find((mixin) => mixin.name === 'mark')?.args.map((arg) => [arg.name, arg.type, arg.optional]),
+      [
+        ['size', 'number', false],
+        ['onDone', '(event: Event) => void', true],
+      ],
+    )
+    assert.equal(api.mixins.find((mixin) => mixin.name === 'mark')?.host, 'Element')
+    assert.deepEqual(
+      api.functions.map((entry) => entry.name),
+      ['formatCount'],
+    )
+    assert.deepEqual(exportedNames(api), ['formatCount', 'shape', 'badge', 'mark'])
+  })
+})
+
 describe('the API reference of a mixin entry', () => {
   let render = () =>
     renderToString(
