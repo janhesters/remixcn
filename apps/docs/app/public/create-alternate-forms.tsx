@@ -20,15 +20,7 @@ import {
   CardTitle,
 } from '../../../../registry/ui/card.tsx'
 import { Checkbox } from '../../../../registry/ui/checkbox.tsx'
-import {
-  Field,
-  FieldContent,
-  FieldDescription,
-  FieldGroup,
-  FieldLabel,
-  FieldLegend,
-  FieldSet,
-} from '../../../../registry/ui/field.tsx'
+import { field } from '../../../../registry/ui/field.tsx'
 import { input } from '../../../../registry/ui/input.tsx'
 import { NativeSelect, NativeSelectOption } from '../../../../registry/ui/native-select.tsx'
 import {
@@ -216,9 +208,11 @@ export const ShippingAddress = clientEntry(import.meta.url, function ShippingAdd
               }),
             ]}
           >
-            <FieldGroup>
-              <Field>
-                <FieldLabel for={`${id}-street`}>Street address</FieldLabel>
+            <div mix={field.group()}>
+              <div mix={field()}>
+                <label for={`${id}-street`} mix={field.label()}>
+                  Street address
+                </label>
                 <input
                   id={`${id}-street`}
                   name="street"
@@ -226,18 +220,24 @@ export const ShippingAddress = clientEntry(import.meta.url, function ShippingAdd
                   placeholder="123 Main Street"
                   mix={input()}
                 />
-              </Field>
-              <Field>
-                <FieldLabel for={`${id}-apt`}>Apt / Suite</FieldLabel>
+              </div>
+              <div mix={field()}>
+                <label for={`${id}-apt`} mix={field.label()}>
+                  Apt / Suite
+                </label>
                 <input id={`${id}-apt`} name="apt" autocomplete="off" placeholder="Apt 4B" mix={input()} />
-              </Field>
-              <FieldGroup mix={styles.pairGroup}>
-                <Field>
-                  <FieldLabel for={`${id}-city`}>City</FieldLabel>
+              </div>
+              <div mix={[field.group(), styles.pairGroup]}>
+                <div mix={field()}>
+                  <label for={`${id}-city`} mix={field.label()}>
+                    City
+                  </label>
                   <input id={`${id}-city`} name="city" autocomplete="off" placeholder="San Francisco" mix={input()} />
-                </Field>
-                <Field>
-                  <FieldLabel for={`${id}-state`}>State</FieldLabel>
+                </div>
+                <div mix={field()}>
+                  <label for={`${id}-state`} mix={field.label()}>
+                    State
+                  </label>
                   <Select name="state" defaultValue="CA">
                     <SelectTrigger id={`${id}-state`} mix={styles.full}>
                       <SelectValue />
@@ -252,11 +252,13 @@ export const ShippingAddress = clientEntry(import.meta.url, function ShippingAdd
                       </SelectGroup>
                     </SelectContent>
                   </Select>
-                </Field>
-              </FieldGroup>
-              <FieldGroup mix={styles.pairGroup}>
-                <Field>
-                  <FieldLabel for={`${id}-zip`}>ZIP Code</FieldLabel>
+                </div>
+              </div>
+              <div mix={[field.group(), styles.pairGroup]}>
+                <div mix={field()}>
+                  <label for={`${id}-zip`} mix={field.label()}>
+                    ZIP Code
+                  </label>
                   <input
                     id={`${id}-zip`}
                     name="zip"
@@ -265,9 +267,11 @@ export const ShippingAddress = clientEntry(import.meta.url, function ShippingAdd
                     placeholder="94102"
                     mix={input()}
                   />
-                </Field>
-                <Field>
-                  <FieldLabel for={`${id}-country`}>Country</FieldLabel>
+                </div>
+                <div mix={field()}>
+                  <label for={`${id}-country`} mix={field.label()}>
+                    Country
+                  </label>
                   <Select name="country" defaultValue="US">
                     <SelectTrigger id={`${id}-country`} mix={styles.full}>
                       <SelectValue />
@@ -282,15 +286,15 @@ export const ShippingAddress = clientEntry(import.meta.url, function ShippingAdd
                       </SelectGroup>
                     </SelectContent>
                   </Select>
-                </Field>
-              </FieldGroup>
-              <Field orientation="horizontal">
+                </div>
+              </div>
+              <div mix={field({ orientation: 'horizontal' })}>
                 <Checkbox id={`${id}-default`} name="default" defaultChecked />
-                <FieldLabel for={`${id}-default`} mix={styles.normal}>
+                <label for={`${id}-default`} mix={[field.label(), styles.normal]}>
                   Save as default address
-                </FieldLabel>
-              </Field>
-            </FieldGroup>
+                </label>
+              </div>
+            </div>
           </form>
           <Status message={message} />
         </CardContent>
@@ -359,9 +363,11 @@ export const ReportBug = clientEntry(import.meta.url, function ReportBug(handle:
               (text) => void (message = text),
             )}
           >
-            <FieldGroup>
-              <Field>
-                <FieldLabel for={`${id}-title`}>Title</FieldLabel>
+            <div mix={field.group()}>
+              <div mix={field()}>
+                <label for={`${id}-title`} mix={field.label()}>
+                  Title
+                </label>
                 <input
                   id={`${id}-title`}
                   name="title"
@@ -369,10 +375,12 @@ export const ReportBug = clientEntry(import.meta.url, function ReportBug(handle:
                   placeholder="Brief description of the issue"
                   mix={input()}
                 />
-              </Field>
+              </div>
               <div mix={styles.pair}>
-                <Field>
-                  <FieldLabel for={`${id}-severity`}>Severity</FieldLabel>
+                <div mix={field()}>
+                  <label for={`${id}-severity`} mix={field.label()}>
+                    Severity
+                  </label>
                   <Select name="severity" defaultValue="medium">
                     <SelectTrigger id={`${id}-severity`} mix={styles.full}>
                       <SelectValue />
@@ -387,9 +395,11 @@ export const ReportBug = clientEntry(import.meta.url, function ReportBug(handle:
                       </SelectGroup>
                     </SelectContent>
                   </Select>
-                </Field>
-                <Field>
-                  <FieldLabel for={`${id}-component`}>Component</FieldLabel>
+                </div>
+                <div mix={field()}>
+                  <label for={`${id}-component`} mix={field.label()}>
+                    Component
+                  </label>
                   <Select name="component" defaultValue="dashboard">
                     <SelectTrigger id={`${id}-component`} mix={styles.full}>
                       <SelectValue />
@@ -404,18 +414,20 @@ export const ReportBug = clientEntry(import.meta.url, function ReportBug(handle:
                       </SelectGroup>
                     </SelectContent>
                   </Select>
-                </Field>
+                </div>
               </div>
-              <Field>
-                <FieldLabel for={`${id}-steps`}>Steps to reproduce</FieldLabel>
+              <div mix={field()}>
+                <label for={`${id}-steps`} mix={field.label()}>
+                  Steps to reproduce
+                </label>
                 <textarea
                   id={`${id}-steps`}
                   name="steps"
                   placeholder={'1. Go to\n2. Click on\n3. Observe...'}
                   mix={[textarea(), styles.steps]}
                 />
-              </Field>
-            </FieldGroup>
+              </div>
+            </div>
             <input
               type="file"
               multiple
@@ -435,7 +447,7 @@ export const ReportBug = clientEntry(import.meta.url, function ReportBug(handle:
           <Status message={message} />
         </CardContent>
         <CardFooter>
-          <Field orientation="horizontal" mix={styles.bugActions}>
+          <div mix={[field({ orientation: 'horizontal' }), styles.bugActions]}>
             <button
               mix={[button({ variant: 'outline' }), styles.seraGrow, on<HTMLElement>('click', () => picker?.click())]}
             >
@@ -444,7 +456,7 @@ export const ReportBug = clientEntry(import.meta.url, function ReportBug(handle:
             <button type="submit" form={`${id}-form`} mix={[button(), styles.seraGrow]}>
               Submit Bug
             </button>
-          </Field>
+          </div>
         </CardFooter>
       </Card>
     )
@@ -488,9 +500,11 @@ export const FeedbackForm = clientEntry(import.meta.url, function FeedbackForm(h
               (text) => void (message = text),
             )}
           >
-            <FieldGroup>
-              <Field>
-                <FieldLabel for={`${id}-topic`}>Topic</FieldLabel>
+            <div mix={field.group()}>
+              <div mix={field()}>
+                <label for={`${id}-topic`} mix={field.label()}>
+                  Topic
+                </label>
                 <NativeSelect id={`${id}-topic`} name="topic">
                   <NativeSelectOption value="">Select a topic</NativeSelectOption>
                   {topics.map((topic) => (
@@ -499,17 +513,19 @@ export const FeedbackForm = clientEntry(import.meta.url, function FeedbackForm(h
                     </NativeSelectOption>
                   ))}
                 </NativeSelect>
-              </Field>
-              <Field>
-                <FieldLabel for={`${id}-feedback`}>Feedback</FieldLabel>
+              </div>
+              <div mix={field()}>
+                <label for={`${id}-feedback`} mix={field.label()}>
+                  Feedback
+                </label>
                 <textarea
                   id={`${id}-feedback`}
                   name="feedback"
                   placeholder="Your feedback helps us improve..."
                   mix={textarea()}
                 />
-              </Field>
-            </FieldGroup>
+              </div>
+            </div>
           </form>
           <Status message={message} />
         </CardContent>
@@ -539,9 +555,11 @@ export const BookAppointment = clientEntry(import.meta.url, function BookAppoint
           <CardDescription>Dr. Sarah Chen · Cardiology</CardDescription>
         </CardHeader>
         <CardContent mix={styles.stack}>
-          <FieldGroup>
-            <Field>
-              <FieldLabel id={label}>Available on March 18, 2026</FieldLabel>
+          <div mix={field.group()}>
+            <div mix={field()}>
+              <label id={label} mix={field.label()}>
+                Available on March 18, 2026
+              </label>
               <ToggleGroup
                 spacing={2}
                 value={picked}
@@ -557,8 +575,8 @@ export const BookAppointment = clientEntry(import.meta.url, function BookAppoint
                   </ToggleGroupItem>
                 ))}
               </ToggleGroup>
-            </Field>
-          </FieldGroup>
+            </div>
+          </div>
           <Alert>
             <AlertTitle>New patient?</AlertTitle>
             <AlertDescription>Please arrive 15 minutes early.</AlertDescription>
@@ -612,22 +630,26 @@ export const GithubProfile = clientEntry(import.meta.url, function GithubProfile
               (text) => void (message = text),
             )}
           >
-            <FieldGroup>
-              <Field>
-                <FieldLabel for={`${id}-name`}>Name</FieldLabel>
+            <div mix={field.group()}>
+              <div mix={field()}>
+                <label for={`${id}-name`} mix={field.label()}>
+                  Name
+                </label>
                 <input id={`${id}-name`} name="name" autocomplete="off" placeholder="acme" mix={input()} />
-                <FieldDescription>
+                <p mix={field.description()}>
                   Your name may appear around the site where you contribute or are mentioned. You can remove it at any
                   time.
-                </FieldDescription>
-              </Field>
-              <Field>
-                <FieldLabel for={`${id}-email`}>Public Email</FieldLabel>
+                </p>
+              </div>
+              <div mix={field()}>
+                <label for={`${id}-email`} mix={field.label()}>
+                  Public Email
+                </label>
                 <NativeSelect id={`${id}-email`} name="email">
                   <NativeSelectOption value="m@example.com">m@example.com</NativeSelectOption>
                   <NativeSelectOption value="m@example.org">m@example.org</NativeSelectOption>
                 </NativeSelect>
-                <FieldDescription>
+                <p mix={field.description()}>
                   You can manage verified email addresses in your{' '}
                   <a
                     href="#email-settings"
@@ -643,19 +665,21 @@ export const GithubProfile = clientEntry(import.meta.url, function GithubProfile
                     email settings
                   </a>
                   .
-                </FieldDescription>
-              </Field>
-              <Field>
-                <FieldLabel for={`${id}-bio`}>Bio</FieldLabel>
+                </p>
+              </div>
+              <div mix={field()}>
+                <label for={`${id}-bio`} mix={field.label()}>
+                  Bio
+                </label>
                 <textarea
                   id={`${id}-bio`}
                   name="bio"
                   placeholder="Tell us a little bit about yourself"
                   mix={textarea()}
                 />
-                <FieldDescription>You can @mention other users and organizations to link to them.</FieldDescription>
-              </Field>
-            </FieldGroup>
+                <p mix={field.description()}>You can @mention other users and organizations to link to them.</p>
+              </div>
+            </div>
           </form>
           <Status message={message} />
         </CardContent>
@@ -694,23 +718,25 @@ export const ContributionsActivity = clientEntry(import.meta.url, function Contr
               (text) => void (message = text),
             )}
           >
-            <FieldGroup>
-              <FieldSet>
-                <FieldLegend mix={styles.hiddenLegend}>Contributions & activity</FieldLegend>
-                <FieldGroup>
-                  <Field orientation="horizontal">
+            <div mix={field.group()}>
+              <fieldset mix={field.set()}>
+                <legend mix={[field.legend(), styles.hiddenLegend]}>Contributions & activity</legend>
+                <div mix={field.group()}>
+                  <div mix={field({ orientation: 'horizontal' })}>
                     <Checkbox id={`${id}-private`} name="private" />
-                    <FieldContent>
-                      <FieldLabel for={`${id}-private`}>Make profile private and hide activity</FieldLabel>
-                      <FieldDescription>
+                    <div mix={field.content()}>
+                      <label for={`${id}-private`} mix={field.label()}>
+                        Make profile private and hide activity
+                      </label>
+                      <p mix={field.description()}>
                         Enabling this will hide your contributions and activity from your profile and from social
                         features like followers, stars, feeds, leaderboards and releases.
-                      </FieldDescription>
-                    </FieldContent>
-                  </Field>
-                </FieldGroup>
-              </FieldSet>
-            </FieldGroup>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
           </form>
           <Status message={message} />
         </CardContent>

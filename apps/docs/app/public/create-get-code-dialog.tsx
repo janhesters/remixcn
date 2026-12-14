@@ -15,15 +15,7 @@ import { CheckIcon, CopyIcon, XIcon } from '../../../../registry/lib/icons.tsx'
 import { visuallyHidden } from '../../../../registry/lib/styles.ts'
 import { button } from '../../../../registry/ui/button.tsx'
 import { dialog, onDialogChange } from '../../../../registry/ui/dialog.tsx'
-import {
-  Field,
-  FieldContent,
-  FieldDescription,
-  FieldLabel,
-  FieldLegend,
-  FieldSet,
-  FieldTitle,
-} from '../../../../registry/ui/field.tsx'
+import { field } from '../../../../registry/ui/field.tsx'
 import { RadioGroup, RadioGroupItem } from '../../../../registry/ui/radio-group.tsx'
 import { Tabs, TabsContent, TabsList, TabsTrigger, tabsChangeType } from '../../../../registry/ui/tabs.tsx'
 import {
@@ -159,20 +151,24 @@ function ApplyModes(handle: Handle<{ initial: ApplyMode; onChange: (mode: ApplyM
       {applyModes.map((option) => {
         let id = `get-code-apply-${option.value}`
         return (
-          <FieldLabel key={option.value} for={id}>
-            <Field orientation="horizontal">
+          <label key={option.value} for={id} mix={field.label()}>
+            <div mix={field({ orientation: 'horizontal' })}>
               <RadioGroupItem
                 value={option.value}
                 id={id}
                 aria-labelledby={`${id}-title`}
                 aria-describedby={`${id}-hint`}
               />
-              <FieldContent>
-                <FieldTitle id={`${id}-title`}>{option.title}</FieldTitle>
-                <FieldDescription id={`${id}-hint`}>{option.description}</FieldDescription>
-              </FieldContent>
-            </Field>
-          </FieldLabel>
+              <div mix={field.content()}>
+                <div id={`${id}-title`} mix={field.title()}>
+                  {option.title}
+                </div>
+                <p id={`${id}-hint`} mix={field.description()}>
+                  {option.description}
+                </p>
+              </div>
+            </div>
+          </label>
         )
       })}
     </RadioGroup>
@@ -315,10 +311,10 @@ export function GetCodeDialog(handle: Handle<GetCodeDialogProps>) {
     )
 
     let iconsNote = (
-      <FieldDescription data-get-code-icons="">
+      <p data-get-code-icons="" mix={field.description()}>
         @remixcn/{output.icons} draws every component's icons in the preset's library: it replaces icons.tsx. A later
         add of a component asks before it replaces icons.tsx with RemixCN's own icons: answer no to keep the preset's.
-      </FieldDescription>
+      </p>
     )
 
     let status = (
@@ -367,11 +363,11 @@ export function GetCodeDialog(handle: Handle<GetCodeDialogProps>) {
             </TabsList>
 
             <TabsContent value="new-project" tabindex={-1} mix={styles.panel} data-get-code-panel="new-project">
-              <FieldDescription>
+              <p mix={field.description()}>
                 Run these in the folder you keep your projects in. They start a Remix 3 app, set it up for shadcn's CLI
                 as the <a href={setup.guide}>installation guide</a> shows, add the theme and the preset's icons, and
                 write its fonts and theme.
-              </FieldDescription>
+              </p>
               <Tabs
                 value={current.id}
                 mix={[
@@ -416,7 +412,7 @@ export function GetCodeDialog(handle: Handle<GetCodeDialogProps>) {
               <button data-get-code-copy="new-project" mix={[button(), styles.copy, on('click', copyNewProject)]}>
                 {copyLabel('new-project', 'Copy Commands')}
               </button>
-              <FieldDescription>Then link the stylesheets in the app's document, the theme's first:</FieldDescription>
+              <p mix={field.description()}>Then link the stylesheets in the app's document, the theme's first:</p>
               {linksPane('new-project-links', newLinks, copyNewLinks)}
               {iconsNote}
               {status}
@@ -428,31 +424,31 @@ export function GetCodeDialog(handle: Handle<GetCodeDialogProps>) {
               mix={styles.panel}
               data-get-code-panel="existing-project"
             >
-              <FieldSet>
-                <FieldLegend variant="label">Apply Preset</FieldLegend>
-                <FieldDescription>Pick which parts of the preset to apply.</FieldDescription>
+              <fieldset mix={field.set()}>
+                <legend mix={field.legend({ variant: 'label' })}>Apply Preset</legend>
+                <p mix={field.description()}>Pick which parts of the preset to apply.</p>
                 <ApplyModes initial={mode} onChange={(next) => change(() => (mode = next))} />
-              </FieldSet>
-              <FieldDescription>
+              </fieldset>
+              <p mix={field.description()}>
                 Run these in the root of an app set up for shadcn's CLI as the{' '}
                 <a href={setup.guide}>installation guide</a> shows. They write {written.join(' and ')}
                 {mode === 'theme' ? '' : ', with the font files and their licenses under remixcn/presets/'}.
-              </FieldDescription>
-              <FieldDescription data-get-code-keep="">
+              </p>
+              <p data-get-code-keep="" mix={field.description()}>
                 When your app already has one of these files with other content, they ask before replacing it: answer y
                 to take the preset's, or anything else to keep yours.
-              </FieldDescription>
+              </p>
               {mode === 'theme' ? null : (
-                <FieldDescription data-get-code-fonts="">
+                <p data-get-code-fonts="" mix={field.description()}>
                   Once you take its fonts.css, your app loads this preset's faces, also one an earlier preset installed.
                   A face the preset drops stops loading, and its file stays under remixcn/presets/ until you delete it.
-                </FieldDescription>
+                </p>
               )}
               {mode === 'full' ? (
-                <FieldDescription data-get-code-replace="">
+                <p data-get-code-replace="" mix={field.description()}>
                   Your app has its own icons.tsx, so shadcn asks whether to overwrite {output.icons}.tsx, the preset's
                   drawing of it: answer y to take the preset's icons, or n to keep yours.
-                </FieldDescription>
+                </p>
               ) : null}
               <div mix={styles.pane}>
                 <div mix={styles.paneHead}>
@@ -477,23 +473,23 @@ export function GetCodeDialog(handle: Handle<GetCodeDialogProps>) {
               <button data-get-code-copy="existing-project" mix={[button(), styles.copy, on('click', copyApply)]}>
                 {copyLabel('existing-project', 'Copy Commands')}
               </button>
-              <FieldDescription>Then link what they wrote right after the theme's stylesheet:</FieldDescription>
+              <p mix={field.description()}>Then link what they wrote right after the theme's stylesheet:</p>
               {linksPane('existing-project-links', appliedLinks, copyAppliedLinks)}
               {mode === 'full' ? iconsNote : null}
               {status}
             </TabsContent>
 
             <TabsContent value="theme" tabindex={-1} mix={styles.panel} data-get-code-panel="theme">
-              <FieldSet>
-                <FieldLegend variant="label">Theme Tokens</FieldLegend>
-                <FieldDescription>
+              <fieldset mix={field.set()}>
+                <legend mix={field.legend({ variant: 'label' })}>Theme Tokens</legend>
+                <p mix={field.description()}>
                   Copy the CSS variables for this preset into a stylesheet your app links last: after theme.css, and
                   after {presetStyleSheets.theme} and {presetStyleSheets.font} when Get Code wrote them, since the last
                   one wins. They name the preset's fonts in --font-sans and --font-heading but load no font file: where
                   your app doesn't load those faces, as Existing Project's Fonts only commands do, text falls back to
                   the system's fonts unless the device has the font installed.
-                </FieldDescription>
-              </FieldSet>
+                </p>
+              </fieldset>
               <div mix={styles.pane}>
                 <div mix={styles.paneHead}>
                   <span mix={styles.paneTitle}>CSS</span>

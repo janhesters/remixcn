@@ -8,16 +8,7 @@
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import {
-  Field,
-  FieldContent,
-  FieldDescription,
-  FieldError,
-  FieldLabel,
-  FieldLegend,
-  FieldSet,
-  FieldTitle,
-} from '#remixcn/ui/field.tsx'
+import { field, FieldError } from '#remixcn/ui/field.tsx'
 import { label } from '#remixcn/ui/label.tsx'
 import { RadioGroup, RadioGroupItem } from '#remixcn/ui/radio-group.tsx'
 
@@ -70,17 +61,21 @@ export function RadioGroupWithDescriptions() {
   return () => (
     <RadioGroup name="density-described" defaultValue="comfortable" aria-label="Spacing" mix={styles.fit}>
       {densities.map((density, index) => (
-        <Field key={density.value} orientation="horizontal">
+        <div key={density.value} mix={field({ orientation: 'horizontal' })}>
           <RadioGroupItem
             value={density.value}
             id={`desc-r${index + 1}`}
             aria-describedby={`desc-r${index + 1}-description`}
           />
-          <FieldContent>
-            <FieldLabel for={`desc-r${index + 1}`}>{density.label}</FieldLabel>
-            <FieldDescription id={`desc-r${index + 1}-description`}>{density.description}</FieldDescription>
-          </FieldContent>
-        </Field>
+          <div mix={field.content()}>
+            <label for={`desc-r${index + 1}`} mix={field.label()}>
+              {density.label}
+            </label>
+            <p id={`desc-r${index + 1}-description`} mix={field.description()}>
+              {density.description}
+            </p>
+          </div>
+        </div>
       ))}
     </RadioGroup>
   )
@@ -97,20 +92,24 @@ export function RadioGroupChoiceCard() {
   return () => (
     <RadioGroup name="plan" defaultValue="plus" aria-label="Plan" mix={styles.wide}>
       {plans.map((plan) => (
-        <FieldLabel key={plan.value} for={`${plan.value}-plan`}>
-          <Field orientation="horizontal">
-            <FieldContent>
-              <FieldTitle id={`${plan.value}-plan-title`}>{plan.title}</FieldTitle>
-              <FieldDescription id={`${plan.value}-plan-description`}>{plan.description}</FieldDescription>
-            </FieldContent>
+        <label key={plan.value} for={`${plan.value}-plan`} mix={field.label()}>
+          <div mix={field({ orientation: 'horizontal' })}>
+            <div mix={field.content()}>
+              <div id={`${plan.value}-plan-title`} mix={field.title()}>
+                {plan.title}
+              </div>
+              <p id={`${plan.value}-plan-description`} mix={field.description()}>
+                {plan.description}
+              </p>
+            </div>
             <RadioGroupItem
               value={plan.value}
               id={`${plan.value}-plan`}
               aria-labelledby={`${plan.value}-plan-title`}
               aria-describedby={`${plan.value}-plan-description`}
             />
-          </Field>
-        </FieldLabel>
+          </div>
+        </label>
       ))}
     </RadioGroup>
   )
@@ -125,13 +124,13 @@ const billing = [
 /** A group in a fieldset, whose legend names it and whose description it points at. */
 export function RadioGroupWithFieldset() {
   return () => (
-    <FieldSet mix={styles.small}>
-      <FieldLegend id="subscription-plan-legend" variant="label">
+    <fieldset mix={[field.set(), styles.small]}>
+      <legend id="subscription-plan-legend" mix={field.legend({ variant: 'label' })}>
         Subscription Plan
-      </FieldLegend>
-      <FieldDescription id="subscription-plan-description">
+      </legend>
+      <p id="subscription-plan-description" mix={field.description()}>
         Yearly and lifetime plans offer significant savings.
-      </FieldDescription>
+      </p>
       <RadioGroup
         name="subscription"
         defaultValue="monthly"
@@ -139,15 +138,15 @@ export function RadioGroupWithFieldset() {
         aria-describedby="subscription-plan-description"
       >
         {billing.map((option) => (
-          <Field key={option.value} orientation="horizontal">
+          <div key={option.value} mix={field({ orientation: 'horizontal' })}>
             <RadioGroupItem value={option.value} id={`plan-${option.value}`} />
-            <FieldLabel for={`plan-${option.value}`} mix={styles.normalWeight}>
+            <label for={`plan-${option.value}`} mix={[field.label(), styles.normalWeight]}>
               {option.label}
-            </FieldLabel>
-          </Field>
+            </label>
+          </div>
         ))}
       </RadioGroup>
-    </FieldSet>
+    </fieldset>
   )
 }
 
@@ -155,24 +154,24 @@ export function RadioGroupWithFieldset() {
 export function RadioGroupDisabled() {
   return () => (
     <RadioGroup name="disabled-options" defaultValue="option2" aria-label="Options" mix={styles.fit}>
-      <Field orientation="horizontal" disabled>
+      <div mix={field({ orientation: 'horizontal', disabled: true })}>
         <RadioGroupItem value="option1" id="disabled-1" disabled />
-        <FieldLabel for="disabled-1" mix={styles.normalWeight}>
+        <label for="disabled-1" mix={[field.label(), styles.normalWeight]}>
           Disabled
-        </FieldLabel>
-      </Field>
-      <Field orientation="horizontal">
+        </label>
+      </div>
+      <div mix={field({ orientation: 'horizontal' })}>
         <RadioGroupItem value="option2" id="disabled-2" />
-        <FieldLabel for="disabled-2" mix={styles.normalWeight}>
+        <label for="disabled-2" mix={[field.label(), styles.normalWeight]}>
           Option 2
-        </FieldLabel>
-      </Field>
-      <Field orientation="horizontal">
+        </label>
+      </div>
+      <div mix={field({ orientation: 'horizontal' })}>
         <RadioGroupItem value="option3" id="disabled-3" />
-        <FieldLabel for="disabled-3" mix={styles.normalWeight}>
+        <label for="disabled-3" mix={[field.label(), styles.normalWeight]}>
           Option 3
-        </FieldLabel>
-      </Field>
+        </label>
+      </div>
     </RadioGroup>
   )
 }
@@ -186,11 +185,13 @@ const channels = [
 /** An invalid group in invalid fields, with its error message, so color isn't the only sign. */
 export function RadioGroupInvalid() {
   return () => (
-    <FieldSet mix={styles.small}>
-      <FieldLegend id="notify-legend" variant="label">
+    <fieldset mix={[field.set(), styles.small]}>
+      <legend id="notify-legend" mix={field.legend({ variant: 'label' })}>
         Notification Preferences
-      </FieldLegend>
-      <FieldDescription id="notify-description">Choose how you want to receive notifications.</FieldDescription>
+      </legend>
+      <p id="notify-description" mix={field.description()}>
+        Choose how you want to receive notifications.
+      </p>
       <RadioGroup
         name="notify"
         defaultValue="email"
@@ -199,21 +200,21 @@ export function RadioGroupInvalid() {
         aria-describedby="notify-description notify-error"
       >
         {channels.map((channel) => (
-          <Field key={channel.value} orientation="horizontal" invalid>
+          <div key={channel.value} mix={field({ orientation: 'horizontal', invalid: true })}>
             <RadioGroupItem
               value={channel.value}
               id={`invalid-${channel.value}`}
               aria-invalid="true"
               aria-describedby="notify-error"
             />
-            <FieldLabel for={`invalid-${channel.value}`} mix={styles.normalWeight}>
+            <label for={`invalid-${channel.value}`} mix={[field.label(), styles.normalWeight]}>
               {channel.label}
-            </FieldLabel>
-          </Field>
+            </label>
+          </div>
         ))}
       </RadioGroup>
       <FieldError id="notify-error">Email can't reach you yet. Confirm your address or choose SMS.</FieldError>
-    </FieldSet>
+    </fieldset>
   )
 }
 
@@ -228,17 +229,21 @@ export function RadioGroupRtl() {
   return () => (
     <RadioGroup name="density-rtl" defaultValue="comfortable" dir="rtl" lang="ar" aria-label="الكثافة" mix={styles.fit}>
       {densitiesInArabic.map((density, index) => (
-        <Field key={density.value} orientation="horizontal">
+        <div key={density.value} mix={field({ orientation: 'horizontal' })}>
           <RadioGroupItem
             value={density.value}
             id={`r${index + 1}-rtl`}
             aria-describedby={`r${index + 1}-rtl-description`}
           />
-          <FieldContent>
-            <FieldLabel for={`r${index + 1}-rtl`}>{density.label}</FieldLabel>
-            <FieldDescription id={`r${index + 1}-rtl-description`}>{density.description}</FieldDescription>
-          </FieldContent>
-        </Field>
+          <div mix={field.content()}>
+            <label for={`r${index + 1}-rtl`} mix={field.label()}>
+              {density.label}
+            </label>
+            <p id={`r${index + 1}-rtl-description`} mix={field.description()}>
+              {density.description}
+            </p>
+          </div>
+        </div>
       ))}
     </RadioGroup>
   )
@@ -249,12 +254,14 @@ export function RadioGroupGrid() {
   return () => (
     <RadioGroup name="size" defaultValue="medium" aria-label="Size" mix={styles.grid}>
       {['Small', 'Medium', 'Large', 'X-Large'].map((size) => (
-        <FieldLabel key={size}>
-          <Field orientation="horizontal">
+        <label key={size} mix={field.label()}>
+          <div mix={field({ orientation: 'horizontal' })}>
             <RadioGroupItem value={size.toLowerCase()} aria-labelledby={`size-${size.toLowerCase()}-title`} />
-            <FieldTitle id={`size-${size.toLowerCase()}-title`}>{size}</FieldTitle>
-          </Field>
-        </FieldLabel>
+            <div id={`size-${size.toLowerCase()}-title`} mix={field.title()}>
+              {size}
+            </div>
+          </div>
+        </label>
       ))}
     </RadioGroup>
   )
@@ -267,7 +274,7 @@ export const RadioGroupControlled = clientEntry(
     let value = handle.props.initialValue
 
     return () => (
-      <FieldSet>
+      <fieldset mix={field.set()}>
         <RadioGroup
           name="billing"
           value={value}
@@ -277,23 +284,23 @@ export const RadioGroupControlled = clientEntry(
             void handle.update()
           })}
         >
-          <Field orientation="horizontal">
+          <div mix={field({ orientation: 'horizontal' })}>
             <RadioGroupItem value="monthly" id="billing-monthly" />
-            <FieldLabel for="billing-monthly" mix={styles.normalWeight}>
+            <label for="billing-monthly" mix={[field.label(), styles.normalWeight]}>
               Monthly
-            </FieldLabel>
-          </Field>
-          <Field orientation="horizontal">
+            </label>
+          </div>
+          <div mix={field({ orientation: 'horizontal' })}>
             <RadioGroupItem value="yearly" id="billing-yearly" />
-            <FieldLabel for="billing-yearly" mix={styles.normalWeight}>
+            <label for="billing-yearly" mix={[field.label(), styles.normalWeight]}>
               Yearly, two months free
-            </FieldLabel>
-          </Field>
+            </label>
+          </div>
         </RadioGroup>
         <p role="status" mix={styles.status}>
           Billing: {value}
         </p>
-      </FieldSet>
+      </fieldset>
     )
   },
 )

@@ -8,7 +8,7 @@ import type { Handle } from 'remix/component'
 import { XIcon } from '#remixcn/lib/icons.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { dialog } from '#remixcn/ui/dialog.tsx'
-import { Field, FieldGroup, FieldLabel } from '#remixcn/ui/field.tsx'
+import { field } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import { label } from '#remixcn/ui/label.tsx'
 import { sheet } from '#remixcn/ui/sheet.tsx'
@@ -187,16 +187,20 @@ export const SheetRtl = clientEntry(import.meta.url, function SheetRtl(handle: H
               <h2 mix={dialog.title()}>تعديل الملف الشخصي</h2>
               <p mix={dialog.description()}>قم بإجراء تغييرات على ملفك الشخصي هنا. انقر حفظ عند الانتهاء.</p>
             </div>
-            <FieldGroup mix={paddedGroup}>
-              <Field>
-                <FieldLabel for={`${id}-name`}>الاسم</FieldLabel>
+            <div mix={[field.group(), paddedGroup]}>
+              <div mix={field()}>
+                <label for={`${id}-name`} mix={field.label()}>
+                  الاسم
+                </label>
                 <input id={`${id}-name`} name="name" defaultValue="Pedro Duarte" mix={input()} />
-              </Field>
-              <Field>
-                <FieldLabel for={`${id}-username`}>اسم المستخدم</FieldLabel>
+              </div>
+              <div mix={field()}>
+                <label for={`${id}-username`} mix={field.label()}>
+                  اسم المستخدم
+                </label>
                 <input id={`${id}-username`} name="username" defaultValue="peduarte" mix={input()} />
-              </Field>
-            </FieldGroup>
+              </div>
+            </div>
             <div mix={sheet.footer()}>
               <button type="submit" mix={button()}>
                 حفظ التغييرات

@@ -825,10 +825,9 @@
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/examples/field-example.tsx",
       "dependsOn": [
         "theme",
-        "styles",
         "icons",
-        "label",
-        "separator"
+        "field-mixins",
+        "field-wiring"
       ],
       "upstreamImports": [
         "class-variance-authority",
@@ -2262,7 +2261,7 @@
         "react"
       ],
       "target": "registry/lib/field-wiring.tsx",
-      "note": "Not shipped: it ships with the first entry that imports it, such as Field once it moves to mixins (R-1667). FieldContext shares one field's ids, and fieldLabel(), fieldControl(), fieldDescription() and fieldError() link the label, control, descriptions and errors in the server HTML and the browser, as Base UI's Field parts do. Native for, id and aria-describedby need none of it."
+      "note": "Ships with Field, as field.Context and the parts field.label(), field.control(), field.description() and field.error() join (#1189). FieldContext shares one field's ids, and fieldLabel(), fieldControl(), fieldDescription() and fieldError() link the label, control, descriptions and errors in the server HTML and the browser, as Base UI's Field parts do; readsAsFieldPart() lets a component, such as FieldError, say which part it renders. Native for, id and aria-describedby need none of it."
     },
     {
       "name": "skeleton-mixin",
@@ -2385,6 +2384,25 @@
       ],
       "target": "registry/lib/item-mixins.ts",
       "note": "Holds item() and its roles, which Item exposes: the look, variants, sizes and data slots of a row of media, a title, a description and actions on the elements you render, and item.separator() between rows."
+    },
+    {
+      "name": "field-mixins",
+      "title": "Field mixins",
+      "kind": "helper",
+      "batch": 2,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/field.tsx",
+      "dependsOn": [
+        "styles",
+        "label",
+        "field-wiring"
+      ],
+      "upstreamImports": [
+        "class-variance-authority",
+        "cn",
+        "react"
+      ],
+      "target": "registry/lib/field-mixins.ts",
+      "note": "Holds field() and its roles, which Field exposes: the look, orientations and data slots of a fieldset, legend, group, field, label, title, description, separator and error on the native elements you render, field.control() and field.Context for the optional id wiring."
     }
   ],
   "patterns": [

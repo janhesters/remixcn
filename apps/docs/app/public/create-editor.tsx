@@ -68,7 +68,7 @@ import {
   dropdownMenuOpenChangeType,
   dropdownMenuValueChangeType,
 } from '../../../../registry/ui/dropdown-menu.tsx'
-import { Field, FieldError, FieldLabel, describedBy } from '../../../../registry/ui/field.tsx'
+import { describedBy, field, FieldError } from '../../../../registry/ui/field.tsx'
 import { input } from '../../../../registry/ui/input.tsx'
 import {
   acceptsFrameCommand,
@@ -1206,8 +1206,10 @@ export const CreateEditor = clientEntry(import.meta.url, function CreateEditor(h
                 <h2 mix={dialog.title()}>Open Preset</h2>
                 <p mix={dialog.description()}>Paste a preset code to load a saved configuration.</p>
               </div>
-              <Field data-invalid={presetError ? '' : undefined}>
-                <FieldLabel for="create-preset-code">Preset code</FieldLabel>
+              <div mix={field({ invalid: Boolean(presetError) })}>
+                <label for="create-preset-code" mix={field.label()}>
+                  Preset code
+                </label>
                 <input
                   id="create-preset-code"
                   name="preset"
@@ -1229,7 +1231,7 @@ export const CreateEditor = clientEntry(import.meta.url, function CreateEditor(h
                   ]}
                 />
                 <FieldError id={presetErrorId}>{presetError || null}</FieldError>
-              </Field>
+              </div>
               <div mix={dialog.footer()}>
                 <button mix={[button({ variant: 'outline' }), dialog.close()]}>Cancel</button>
                 <button type="submit" mix={button()}>

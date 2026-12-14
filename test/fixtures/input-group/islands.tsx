@@ -5,7 +5,7 @@
 import { clientEntry, css, ref } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '#remixcn/ui/field.tsx'
+import { field, FieldError } from '#remixcn/ui/field.tsx'
 import {
   InputGroup,
   InputGroupAddon,
@@ -71,9 +71,11 @@ export const ThemePanel = clientEntry(
       return (
         <div data-theme={theme} data-panel={theme} mix={panelStyles}>
           <h3>{theme === 'light' ? 'Light' : 'Dark'}</h3>
-          <FieldGroup>
-            <Field>
-              <FieldLabel for={id('website')}>Website</FieldLabel>
+          <div mix={field.group()}>
+            <div mix={field()}>
+              <label for={id('website')} mix={field.label()}>
+                Website
+              </label>
               <InputGroup>
                 <InputGroupAddon>
                   <InputGroupText>https://</InputGroupText>
@@ -83,9 +85,11 @@ export const ThemePanel = clientEntry(
                   <InputGroupButton variant="secondary">Check</InputGroupButton>
                 </InputGroupAddon>
               </InputGroup>
-            </Field>
-            <Field invalid>
-              <FieldLabel for={id('amount')}>Amount</FieldLabel>
+            </div>
+            <div mix={field({ invalid: true })}>
+              <label for={id('amount')} mix={field.label()}>
+                Amount
+              </label>
               <InputGroup>
                 <InputGroupInput
                   id={id('amount')}
@@ -98,9 +102,11 @@ export const ThemePanel = clientEntry(
                 </InputGroupAddon>
               </InputGroup>
               <FieldError id={id('amount-error')} errors={[{ message: 'Enter an amount above zero.' }]} />
-            </Field>
-            <Field>
-              <FieldLabel for={id('note')}>Note</FieldLabel>
+            </div>
+            <div mix={field()}>
+              <label for={id('note')} mix={field.label()}>
+                Note
+              </label>
               <InputGroup>
                 <InputGroupTextarea id={id('note')} placeholder="Thanks for your order." />
                 <InputGroupAddon align="block-end">
@@ -110,24 +116,30 @@ export const ThemePanel = clientEntry(
                   </InputGroupButton>
                 </InputGroupAddon>
               </InputGroup>
-            </Field>
-            <Field disabled>
-              <FieldLabel for={id('loading')}>Company</FieldLabel>
+            </div>
+            <div mix={field({ disabled: true })}>
+              <label for={id('loading')} mix={field.label()}>
+                Company
+              </label>
               <InputGroup data-disabled="true">
                 <InputGroupInput id={id('loading')} defaultValue="Acme Labs" disabled />
                 <InputGroupAddon align="inline-end">
                   <Spinner label="Checking" />
                 </InputGroupAddon>
               </InputGroup>
-            </Field>
-            <Field>
-              <FieldLabel for={id('code')}>Verification code</FieldLabel>
+            </div>
+            <div mix={field()}>
+              <label for={id('code')} mix={field.label()}>
+                Verification code
+              </label>
               <InputOTP id={id('code')} maxLength={6} defaultValue="0427" pattern={REGEXP_ONLY_DIGITS}>
                 <SixDigits />
               </InputOTP>
-            </Field>
-            <Field invalid>
-              <FieldLabel for={id('code-invalid')}>Expired code</FieldLabel>
+            </div>
+            <div mix={field({ invalid: true })}>
+              <label for={id('code-invalid')} mix={field.label()}>
+                Expired code
+              </label>
               <InputOTP
                 id={id('code-invalid')}
                 maxLength={6}
@@ -138,14 +150,16 @@ export const ThemePanel = clientEntry(
                 <SixDigits />
               </InputOTP>
               <FieldError id={id('code-invalid-error')} errors={[{ message: 'That code expired.' }]} />
-            </Field>
-            <Field disabled>
-              <FieldLabel for={id('code-disabled')}>Used code</FieldLabel>
+            </div>
+            <div mix={field({ disabled: true })}>
+              <label for={id('code-disabled')} mix={field.label()}>
+                Used code
+              </label>
               <InputOTP id={id('code-disabled')} maxLength={6} defaultValue="123456" disabled>
                 <SixDigits />
               </InputOTP>
-            </Field>
-          </FieldGroup>
+            </div>
+          </div>
         </div>
       )
     }
@@ -157,9 +171,11 @@ export const RightToLeft = clientEntry(import.meta.url, function RightToLeft() {
   return () => (
     <div dir="rtl" lang="ar" mix={panelStyles}>
       <h3>حقول</h3>
-      <FieldGroup>
-        <Field>
-          <FieldLabel for="rtl-search">بحث</FieldLabel>
+      <div mix={field.group()}>
+        <div mix={field()}>
+          <label for="rtl-search" mix={field.label()}>
+            بحث
+          </label>
           <InputGroup>
             <InputGroupInput id="rtl-search" placeholder="بحث..." />
             <InputGroupAddon>
@@ -167,9 +183,11 @@ export const RightToLeft = clientEntry(import.meta.url, function RightToLeft() {
             </InputGroupAddon>
             <InputGroupAddon align="inline-end">١٢ نتيجة</InputGroupAddon>
           </InputGroup>
-        </Field>
-        <Field>
-          <FieldLabel for="rtl-comment">تعليق</FieldLabel>
+        </div>
+        <div mix={field()}>
+          <label for="rtl-comment" mix={field.label()}>
+            تعليق
+          </label>
           <InputGroup>
             <InputGroupTextarea id="rtl-comment" placeholder="اكتب تعليقًا..." />
             <InputGroupAddon align="block-end">
@@ -179,14 +197,16 @@ export const RightToLeft = clientEntry(import.meta.url, function RightToLeft() {
               </InputGroupButton>
             </InputGroupAddon>
           </InputGroup>
-        </Field>
-        <Field>
-          <FieldLabel for="rtl-code">رمز التحقق</FieldLabel>
+        </div>
+        <div mix={field()}>
+          <label for="rtl-code" mix={field.label()}>
+            رمز التحقق
+          </label>
           <InputOTP id="rtl-code" maxLength={6} defaultValue="123" pattern={REGEXP_ONLY_DIGITS}>
             <SixDigits />
           </InputOTP>
-        </Field>
-      </FieldGroup>
+        </div>
+      </div>
     </div>
   )
 })
@@ -196,26 +216,32 @@ export const Overrides = clientEntry(import.meta.url, function Overrides() {
   return () => (
     <div mix={panelStyles}>
       <h3>Overrides</h3>
-      <FieldGroup class="brand">
-        <Field>
-          <FieldLabel for="override-brand-search">Brand ring</FieldLabel>
+      <div class="brand" mix={field.group()}>
+        <div mix={field()}>
+          <label for="override-brand-search" mix={field.label()}>
+            Brand ring
+          </label>
           <InputGroup>
             <InputGroupInput id="override-brand-search" placeholder="--ring in @layer app" />
             <InputGroupAddon align="inline-end">
               <InputGroupButton variant="default">Go</InputGroupButton>
             </InputGroupAddon>
           </InputGroup>
-        </Field>
-        <Field>
-          <FieldLabel for="override-brand-code">Centered code</FieldLabel>
+        </div>
+        <div mix={field()}>
+          <label for="override-brand-code" mix={field.label()}>
+            Centered code
+          </label>
           <InputOTP id="override-brand-code" maxLength={6} containerClass="centered">
             <SixDigits />
           </InputOTP>
-        </Field>
-      </FieldGroup>
+        </div>
+      </div>
       <div mix={narrowStyles}>
-        <Field>
-          <FieldLabel for="override-narrow">accounts-receivable@example.com</FieldLabel>
+        <div mix={field()}>
+          <label for="override-narrow" mix={field.label()}>
+            accounts-receivable@example.com
+          </label>
           <InputGroup>
             <InputGroupAddon>
               <InputGroupText>Forward to</InputGroupText>
@@ -225,8 +251,10 @@ export const Overrides = clientEntry(import.meta.url, function Overrides() {
               <InputGroupButton variant="secondary">Verify</InputGroupButton>
             </InputGroupAddon>
           </InputGroup>
-          <FieldDescription id="override-narrow-hint">The parts wrap inside 16rem.</FieldDescription>
-        </Field>
+          <p id="override-narrow-hint" mix={field.description()}>
+            The parts wrap inside 16rem.
+          </p>
+        </div>
       </div>
     </div>
   )
@@ -307,23 +335,29 @@ export const PasswordManager = clientEntry(import.meta.url, function PasswordMan
       mix={[panelStyles, ref((node, signal) => simulateBadges(node, signal))]}
     >
       <h3>Password manager</h3>
-      <FieldGroup>
-        <Field>
-          <FieldLabel for="badge-room">Code with room beside it</FieldLabel>
+      <div mix={field.group()}>
+        <div mix={field()}>
+          <label for="badge-room" mix={field.label()}>
+            Code with room beside it
+          </label>
           <InputOTP id="badge-room" name="room" maxLength={6} pattern={REGEXP_ONLY_DIGITS}>
             <SixDigits />
           </InputOTP>
-        </Field>
-        <Field>
-          <FieldLabel for="badge-tight">Code in a tight container</FieldLabel>
+        </div>
+        <div mix={field()}>
+          <label for="badge-tight" mix={field.label()}>
+            Code in a tight container
+          </label>
           <div data-tight="" mix={tightStyles}>
             <InputOTP id="badge-tight" name="tight" maxLength={6} pattern={REGEXP_ONLY_DIGITS}>
               <SixDigits />
             </InputOTP>
           </div>
-        </Field>
-        <Field>
-          <FieldLabel for="badge-off">Code with the strategy off</FieldLabel>
+        </div>
+        <div mix={field()}>
+          <label for="badge-off" mix={field.label()}>
+            Code with the strategy off
+          </label>
           <InputOTP
             id="badge-off"
             name="off"
@@ -333,8 +367,8 @@ export const PasswordManager = clientEntry(import.meta.url, function PasswordMan
           >
             <SixDigits />
           </InputOTP>
-        </Field>
-      </FieldGroup>
+        </div>
+      </div>
       <div>
         <button type="submit" mix={button()}>
           Send codes

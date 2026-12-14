@@ -3,20 +3,7 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
 import { attributes, tags, text } from '../../test/html.ts'
-import {
-  describedBy,
-  Field,
-  FieldContent,
-  FieldDescription,
-  FieldError,
-  fieldErrorMessages,
-  FieldGroup,
-  FieldLabel,
-  FieldLegend,
-  FieldSeparator,
-  FieldSet,
-  FieldTitle,
-} from './field.tsx'
+import { describedBy, field, FieldError, fieldErrorMessages } from './field.tsx'
 
 describe('fieldErrorMessages', () => {
   it('keeps trimmed, nonempty messages once each, in the order they first appear', () => {
@@ -52,148 +39,6 @@ describe('describedBy', () => {
   it('returns undefined without ids, so the attribute goes away', () => {
     assert.equal(describedBy(), undefined)
     assert.equal(describedBy(false, null, undefined, ' '), undefined)
-  })
-})
-
-describe('FieldSet and FieldLegend', () => {
-  it('render a native fieldset whose legend names the group, in the legend or label look', async () => {
-    let html = await renderToString(
-      <FieldSet disabled form="checkout">
-        <FieldLegend>Billing address</FieldLegend>
-        <FieldLegend variant="label">Plan</FieldLegend>
-      </FieldSet>,
-    )
-    let fieldset = attributes(html, 'fieldset')
-    let [legend, label] = tags(html, 'legend')
-
-    assert.equal(fieldset.get('data-slot'), 'field-set')
-    assert.ok(fieldset.has('disabled'))
-    assert.equal(fieldset.get('form'), 'checkout')
-    assert.equal(legend.attributes.get('data-slot'), 'field-legend')
-    assert.equal(legend.attributes.get('data-variant'), 'legend')
-    assert.equal(label.attributes.get('data-variant'), 'label')
-  })
-})
-
-describe('FieldGroup', () => {
-  it('renders a div that stacks fields, and keeps a slot the caller gives it', async () => {
-    assert.equal(attributes(await renderToString(<FieldGroup />), 'div').get('data-slot'), 'field-group')
-    assert.equal(
-      attributes(await renderToString(<FieldGroup data-slot="checkbox-group" />), 'div').get('data-slot'),
-      'checkbox-group',
-    )
-  })
-})
-
-describe('Field', () => {
-  it('renders a vertical group by default, without a form, an id or a state of its own', async () => {
-    let html = await renderToString(
-      <Field>
-        <FieldLabel for="email">Email</FieldLabel>
-        <input id="email" name="email" />
-      </Field>,
-    )
-    let field = attributes(html, 'div')
-
-    assert.equal(field.get('role'), 'group')
-    assert.equal(field.get('data-slot'), 'field')
-    assert.equal(field.get('data-orientation'), 'vertical')
-    assert.equal(field.has('id'), false)
-    assert.equal(field.has('data-invalid'), false)
-    assert.equal(field.has('data-disabled'), false)
-    assert.deepEqual(tags(html, 'form'), [])
-    assert.deepEqual(
-      tags(html).flatMap((tag) => (tag.attributes.has('id') ? [tag.attributes.get('id')] : [])),
-      ['email'],
-    )
-  })
-
-  it('renders each orientation', async () => {
-    for (let orientation of ['vertical', 'horizontal', 'responsive'] as const) {
-      let field = attributes(await renderToString(<Field orientation={orientation} />), 'div')
-      assert.equal(field.get('data-orientation'), orientation)
-    }
-  })
-
-  it('marks the invalid and disabled states the caller gives it with literal strings', async () => {
-    let field = attributes(await renderToString(<Field invalid disabled />), 'div')
-
-    assert.equal(field.get('data-invalid'), 'true')
-    assert.equal(field.get('data-disabled'), 'true')
-  })
-
-  it("reads shadcn's data-invalid and data-disabled too, and leaves false states out", async () => {
-    let marked = attributes(await renderToString(<Field data-invalid data-disabled={true} />), 'div')
-    let cleared = attributes(await renderToString(<Field invalid={false} data-disabled={false} />), 'div')
-
-    assert.equal(marked.get('data-invalid'), 'true')
-    assert.equal(marked.get('data-disabled'), 'true')
-    assert.equal(cleared.has('data-invalid'), false)
-    assert.equal(cleared.has('data-disabled'), false)
-  })
-
-  it('takes a name for its group from the caller', async () => {
-    let field = attributes(await renderToString(<Field aria-labelledby="plan-title" />), 'div')
-
-    assert.equal(field.get('aria-labelledby'), 'plan-title')
-  })
-})
-
-describe('FieldContent, FieldLabel, FieldTitle and FieldDescription', () => {
-  it('render their elements and slots', async () => {
-    let html = await renderToString(
-      <Field orientation="horizontal">
-        <input type="checkbox" id="remind" />
-        <FieldContent>
-          <FieldLabel htmlFor="remind">Remind the customer</FieldLabel>
-          <FieldTitle>Reminders</FieldTitle>
-          <FieldDescription>
-            We send it three days before the due date. <a href="/settings">Settings</a>
-          </FieldDescription>
-        </FieldContent>
-      </Field>,
-    )
-    let slots = tags(html).flatMap((tag) =>
-      tag.attributes.has('data-slot') ? [`${tag.name}:${tag.attributes.get('data-slot')}`] : [],
-    )
-
-    assert.deepEqual(slots, [
-      'div:field',
-      'div:field-content',
-      'label:field-label',
-      'div:field-label',
-      'p:field-description',
-    ])
-    assert.equal(attributes(html, 'label').get('for'), 'remind')
-  })
-})
-
-describe('FieldSeparator', () => {
-  it('draws a separator line and no text by default', async () => {
-    let html = await renderToString(<FieldSeparator />)
-    let wrapper = attributes(html, 'slot:field-separator')
-
-    assert.equal(wrapper.get('data-content'), 'false')
-    assert.equal(attributes(html, 'slot:separator').get('role'), 'separator')
-    assert.equal(
-      tags(html).some((tag) => tag.attributes.get('data-slot') === 'field-separator-content'),
-      false,
-    )
-  })
-
-  it('shows its text between the lines', async () => {
-    let html = await renderToString(<FieldSeparator>Or continue with</FieldSeparator>)
-
-    assert.equal(attributes(html, 'slot:field-separator').get('data-content'), 'true')
-    assert.equal(attributes(html, 'slot:field-separator-content').has('aria-hidden'), false)
-    assert.equal(text(html), 'Or continue with')
-  })
-
-  it('treats empty and blank text as no text', async () => {
-    for (let children of ['', '   ', null, false, [undefined, ' '], <span> </span>]) {
-      let html = await renderToString(<FieldSeparator>{children}</FieldSeparator>)
-      assert.equal(attributes(html, 'slot:field-separator').get('data-content'), 'false')
-    }
   })
 })
 
@@ -314,5 +159,39 @@ describe('FieldError', () => {
 
     assert.equal(tags(html, 'img').length, 0)
     assert.equal(shown, '<img src=x onerror=alert(1)>')
+  })
+
+  it("joins field.Context, which links it to the control in the server's HTML before any script runs", async () => {
+    let html = await renderToString(
+      <field.Context id="email">
+        <div mix={field({ invalid: true })}>
+          <label mix={field.label()}>Billing email</label>
+          <input name="email" type="email" mix={field.control()} />
+          <p mix={field.description()}>We send invoices here.</p>
+          <FieldError errors={[{ message: 'Enter an email address.' }]} />
+        </div>
+      </field.Context>,
+    )
+    let control = attributes(html, 'input')
+    let error = tags(html).find((tag) => tag.attributes.get('data-slot') === 'field-error')!
+
+    assert.equal(attributes(html, 'label').get('for'), 'email')
+    assert.equal(control.get('id'), 'email')
+    assert.equal(control.get('aria-describedby'), `email-description ${error.attributes.get('id')}`)
+    assert.equal(control.get('aria-invalid'), 'true')
+    assert.equal(error.attributes.get('id'), 'email-error')
+  })
+
+  it('leaves the control valid and undescribed by an error inside field.Context that has no message', async () => {
+    let html = await renderToString(
+      <field.Context id="email">
+        <input name="email" mix={field.control()} />
+        <FieldError errors={[{ message: ' ' }]} />
+      </field.Context>,
+    )
+    let control = attributes(html, 'input')
+
+    assert.equal(control.has('aria-describedby'), false)
+    assert.equal(control.has('aria-invalid'), false)
   })
 })

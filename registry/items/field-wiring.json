@@ -1,0 +1,8 @@
+{
+  "name": "field-wiring",
+  "type": "registry:lib",
+  "title": "Field wiring",
+  "description": "FieldContext and its label, control, description and error part mixins, which link one field's parts by id in the server's HTML and the browser.",
+  "registryDependencies": ["@remixcn/state"],
+  "files": [{ "path": "registry/lib/field-wiring.tsx", "type": "registry:lib", "target": "@lib/field-wiring.tsx" }]
+}

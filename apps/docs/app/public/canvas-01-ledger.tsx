@@ -25,7 +25,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '../../../../registry/ui/dropdown-menu.tsx'
-import { Field, FieldDescription, FieldGroup, FieldLabel } from '../../../../registry/ui/field.tsx'
+import { field } from '../../../../registry/ui/field.tsx'
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from '../../../../registry/ui/input-group.tsx'
 import { item } from '../../../../registry/ui/item.tsx'
 import { NativeSelect, NativeSelectOption } from '../../../../registry/ui/native-select.tsx'
@@ -191,30 +191,34 @@ export function SavingsTargets() {
           <CardTitle level={2}>Buy Investment</CardTitle>
         </CardHeader>
         <CardContent mix={styles.growContent}>
-          <FieldGroup mix={styles.grow}>
-            <Field>
-              <FieldLabel for="c01-invest-amount">Amount to Invest</FieldLabel>
+          <div mix={[field.group(), styles.grow]}>
+            <div mix={field()}>
+              <label for="c01-invest-amount" mix={field.label()}>
+                Amount to Invest
+              </label>
               <InputGroup>
                 <InputGroupAddon>
                   <InputGroupText>$</InputGroupText>
                 </InputGroupAddon>
                 <InputGroupInput id="c01-invest-amount" defaultValue="1,000.00" autocomplete="off" />
               </InputGroup>
-            </Field>
-            <Field>
-              <FieldLabel for="c01-invest-type">Order Type</FieldLabel>
+            </div>
+            <div mix={field()}>
+              <label for="c01-invest-type" mix={field.label()}>
+                Order Type
+              </label>
               <NativeSelect id="c01-invest-type" defaultValue="market">
                 <NativeSelectOption value="market">Market Order</NativeSelectOption>
                 <NativeSelectOption value="limit">Limit Order</NativeSelectOption>
                 <NativeSelectOption value="stop">Stop Order</NativeSelectOption>
               </NativeSelect>
-              <FieldDescription>Market orders execute at the current price.</FieldDescription>
-            </Field>
+              <p mix={field.description()}>Market orders execute at the current price.</p>
+            </div>
             <div mix={s.column2}>
               <SummaryRow label="Estimated Shares" value="1.95" strong />
               <SummaryRow label="Buying Power" value="$12,450.00" strong />
             </div>
-          </FieldGroup>
+          </div>
         </CardContent>
         <CardFooter mix={[s.footerStack, s.gap3]}>
           <button mix={[button(), s.full]}>Review Order</button>

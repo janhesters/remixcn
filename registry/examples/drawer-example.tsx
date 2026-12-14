@@ -24,7 +24,7 @@ import {
   DrawerTrigger,
 } from '#remixcn/ui/drawer.tsx'
 import type { DrawerSnapPoint, DrawerSnapPointChangeReason, DrawerSwipeDirection } from '#remixcn/ui/drawer.tsx'
-import { Field, FieldContent, FieldDescription, FieldLabel, FieldTitle } from '#remixcn/ui/field.tsx'
+import { field } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import { label } from '#remixcn/ui/label.tsx'
 import { RadioGroup, RadioGroupItem } from '#remixcn/ui/radio-group.tsx'
@@ -211,23 +211,25 @@ export const DrawerDemo = clientEntry(import.meta.url, function DrawerDemo(handl
               ]}
             >
               {deliveryTimes.map((time) => (
-                <FieldLabel key={time.value} for={`${id}-${time.value}`}>
-                  <Field orientation="horizontal">
-                    <FieldContent>
-                      <FieldTitle id={`${id}-${time.value}-title`} mix={choiceTitleStyles}>
+                <label key={time.value} for={`${id}-${time.value}`} mix={field.label()}>
+                  <div mix={field({ orientation: 'horizontal' })}>
+                    <div mix={field.content()}>
+                      <div id={`${id}-${time.value}-title`} mix={[field.title(), choiceTitleStyles]}>
                         {time.label}
                         {time.badge ? <span mix={badge({ variant: 'secondary' })}>{time.badge}</span> : null}
-                      </FieldTitle>
-                      <FieldDescription id={`${id}-${time.value}-hint`}>{time.description}</FieldDescription>
-                    </FieldContent>
+                      </div>
+                      <p id={`${id}-${time.value}-hint`} mix={field.description()}>
+                        {time.description}
+                      </p>
+                    </div>
                     <RadioGroupItem
                       value={time.value}
                       id={`${id}-${time.value}`}
                       aria-labelledby={`${id}-${time.value}-title`}
                       aria-describedby={`${id}-${time.value}-hint`}
                     />
-                  </Field>
-                </FieldLabel>
+                  </div>
+                </label>
               ))}
             </RadioGroup>
           </div>

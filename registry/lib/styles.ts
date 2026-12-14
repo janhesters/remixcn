@@ -502,7 +502,7 @@ const controlInRow = { width: 'auto', flex: `1 1 ${fieldRowBasis}`, minWidth: 'm
 /**
  * Lays a control out when it sits directly in a Field: full width while the
  * field stacks its parts, and in a row, a horizontal field or a responsive
- * one whose FieldGroup is 28rem wide or more, it shares the row evenly with
+ * one whose field.group() is 28rem wide or more, it shares the row evenly with
  * the label's text, so the controls of several rows line up, and moves to a
  * line of its own before it gets narrower than 8rem. Merge it into the control's own css(), as Input
  * does, so the field never styles its children from outside.

@@ -27,7 +27,7 @@ import {
 } from '#remixcn/ui/combobox.tsx'
 import type { ComboboxInputValueChangeDetails } from '#remixcn/ui/combobox.tsx'
 import { dialog } from '#remixcn/ui/dialog.tsx'
-import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '#remixcn/ui/field.tsx'
+import { field, FieldError } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '#remixcn/ui/input-group.tsx'
 import { item } from '#remixcn/ui/item.tsx'
@@ -433,8 +433,10 @@ export const ComboboxRtl = clientEntry(import.meta.url, function ComboboxRtl(han
 
   return () => (
     <div dir="rtl" lang="ar" mix={rtlStyles}>
-      <Field>
-        <FieldLabel for={id}>الفئات</FieldLabel>
+      <div mix={field()}>
+        <label for={id} mix={field.label()}>
+          الفئات
+        </label>
         <Combobox
           name="categories"
           multiple
@@ -468,7 +470,7 @@ export const ComboboxRtl = clientEntry(import.meta.url, function ComboboxRtl(han
             </ComboboxList>
           </ComboboxContent>
         </Combobox>
-      </Field>
+      </div>
     </div>
   )
 })
@@ -526,9 +528,11 @@ export const ComboboxWithForm = clientEntry(import.meta.url, function ComboboxWi
     <Card size="sm" mix={css({ width: 'min(100%, 24rem)' })}>
       <CardContent>
         <form id={formId} method="get" action="/echo">
-          <FieldGroup>
-            <Field>
-              <FieldLabel for={id}>Framework</FieldLabel>
+          <div mix={field.group()}>
+            <div mix={field()}>
+              <label for={id} mix={field.label()}>
+                Framework
+              </label>
               <Combobox name="framework" items={frameworks} required>
                 <ComboboxInput id={id} placeholder="Select a framework" aria-describedby={`${id}-hint`} />
                 <ComboboxContent>
@@ -536,11 +540,11 @@ export const ComboboxWithForm = clientEntry(import.meta.url, function ComboboxWi
                   <FrameworkList />
                 </ComboboxContent>
               </Combobox>
-              <FieldDescription id={`${id}-hint`}>
+              <p id={`${id}-hint`} mix={field.description()}>
                 The form sends the framework you choose, not the text you type.
-              </FieldDescription>
-            </Field>
-          </FieldGroup>
+              </p>
+            </div>
+          </div>
         </form>
       </CardContent>
       <CardFooter mix={rowStyles}>
@@ -567,8 +571,10 @@ export const ComboboxMultipleInvalid = clientEntry(import.meta.url, function Com
   return () => (
     <div mix={stackStyles}>
       <FrameworkChips label="Frameworks, invalid" defaultValue={[frameworks[0], frameworks[1]]} invalid />
-      <Field data-invalid="true">
-        <FieldLabel for={id}>Frameworks</FieldLabel>
+      <div mix={field({ invalid: true })}>
+        <label for={id} mix={field.label()}>
+          Frameworks
+        </label>
         <FrameworkChips
           label="Frameworks"
           id={id}
@@ -576,9 +582,11 @@ export const ComboboxMultipleInvalid = clientEntry(import.meta.url, function Com
           defaultValue={[frameworks[0], frameworks[1], frameworks[2]]}
           invalid
         />
-        <FieldDescription id={`${id}-description`}>Please select at least one framework.</FieldDescription>
+        <p id={`${id}-description`} mix={field.description()}>
+          Please select at least one framework.
+        </p>
         <FieldError id={`${id}-error`} errors={[{ message: 'This field is required.' }]} />
-      </Field>
+      </div>
     </div>
   )
 })
@@ -606,8 +614,10 @@ export const ComboboxInDialog = clientEntry(import.meta.url, function ComboboxIn
           <h2 mix={dialog.title()}>Select framework</h2>
           <p mix={dialog.description()}>Choose your preferred framework from the list below.</p>
         </div>
-        <Field>
-          <FieldLabel for={id}>Framework</FieldLabel>
+        <div mix={field()}>
+          <label for={id} mix={field.label()}>
+            Framework
+          </label>
           <Combobox items={frameworks}>
             <ComboboxInput id={id} placeholder="Select a framework" />
             <ComboboxContent>
@@ -615,7 +625,7 @@ export const ComboboxInDialog = clientEntry(import.meta.url, function ComboboxIn
               <FrameworkList />
             </ComboboxContent>
           </Combobox>
-        </Field>
+        </div>
         <div mix={dialog.footer()}>
           <button mix={[button({ variant: 'outline' }), dialog.close()]}>Cancel</button>
           <button mix={[button(), dialog.close()]}>Confirm</button>
@@ -786,8 +796,10 @@ export const ComboboxAsync = clientEntry(import.meta.url, function ComboboxAsync
     let items = selected && !results.some((person) => person.id === selected!.id) ? [...results, selected] : results
     let text = status()
     return (
-      <Field mix={fieldWidth}>
-        <FieldLabel for={id}>Assign reviewer</FieldLabel>
+      <div mix={[field(), fieldWidth]}>
+        <label for={id} mix={field.label()}>
+          Assign reviewer
+        </label>
         <Combobox
           name="reviewer"
           items={items}
@@ -820,7 +832,7 @@ export const ComboboxAsync = clientEntry(import.meta.url, function ComboboxAsync
             </ComboboxList>
           </ComboboxContent>
         </Combobox>
-      </Field>
+      </div>
     )
   }
 })

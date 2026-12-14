@@ -7,7 +7,7 @@ import type { Handle } from 'remix/component'
 
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
-import { Field, FieldDescription, FieldGroup, FieldLabel, FieldSeparator } from '#remixcn/ui/field.tsx'
+import { field } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 
 import { GitHubIcon } from '#remixcn/components/blocks/login-02/icons.tsx'
@@ -102,13 +102,15 @@ export function LoginForm(handle: Handle<LoginFormProps>) {
           }),
         ]}
       >
-        <FieldGroup>
+        <div mix={field.group()}>
           <div mix={styles.intro}>
             <h1 mix={styles.title}>Login to your account</h1>
             <p mix={styles.lead}>Enter your email below to login to your account</p>
           </div>
-          <Field>
-            <FieldLabel for="email">Email</FieldLabel>
+          <div mix={field()}>
+            <label for="email" mix={field.label()}>
+              Email
+            </label>
             <input
               id="email"
               name="email"
@@ -118,10 +120,12 @@ export function LoginForm(handle: Handle<LoginFormProps>) {
               required
               mix={input()}
             />
-          </Field>
-          <Field>
+          </div>
+          <div mix={field()}>
             <div mix={styles.labelRow}>
-              <FieldLabel for="password">Password</FieldLabel>
+              <label for="password" mix={field.label()}>
+                Password
+              </label>
               <a href={forgotPasswordHref} mix={styles.recover}>
                 Forgot your password?
               </a>
@@ -134,17 +138,20 @@ export function LoginForm(handle: Handle<LoginFormProps>) {
               required
               mix={input()}
             />
-          </Field>
-          <Field>
+          </div>
+          <div mix={field()}>
             <button type="submit" disabled={!action && !listening} mix={button()}>
               Login
             </button>
             <p role="status" mix={styles.status}>
               {status}
             </p>
-          </Field>
-          <FieldSeparator>Or continue with</FieldSeparator>
-          <Field>
+          </div>
+          <div mix={field.separator()}>
+            <hr />
+            Or continue with
+          </div>
+          <div mix={field()}>
             <button
               type="button"
               mix={[
@@ -155,11 +162,11 @@ export function LoginForm(handle: Handle<LoginFormProps>) {
               <GitHubIcon data-icon="inline-start" />
               Login with GitHub
             </button>
-            <FieldDescription mix={styles.signUp}>
+            <p mix={[field.description(), styles.signUp]}>
               Don't have an account? <a href={signUpHref}>Sign up</a>
-            </FieldDescription>
-          </Field>
-        </FieldGroup>
+            </p>
+          </div>
+        </div>
       </form>
     )
   }

@@ -201,6 +201,27 @@ describe('the Signup blocks', () => {
     })
   }
 
+  it('reads each text divider as a separator and then its text, with and without JavaScript', async (t) => {
+    let found: string[] = []
+    let dividers = 0
+    for (let javaScript of [false, true]) {
+      let { page } = await open(t, `/${blocks[0]!.name}`, { javaScript })
+      for (let block of blocks) {
+        await visit(page, `/${block.name}`, javaScript)
+        for (let divider of await page.locator('div[data-slot="field-separator"]').all()) {
+          dividers++
+          let text = (await divider.textContent())!.trim()
+          let snapshot = await divider.ariaSnapshot()
+          if (snapshot !== `- separator\n- text: ${text}`) {
+            found.push(`${block.name} ${javaScript ? 'with' : 'without'} JavaScript: ${snapshot}`)
+          }
+        }
+      }
+    }
+    assert.ok(dividers > 0, 'some blocks divide their providers from the form')
+    assert.deepEqual(found, [])
+  })
+
   it('fits every block in a 320px window without scrolling sideways, also with text at 200%', async (t) => {
     let { page } = await open(t, `/${blocks[0]!.name}`, { width: 320 })
     let found: string[] = []

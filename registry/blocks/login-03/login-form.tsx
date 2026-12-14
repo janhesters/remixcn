@@ -8,7 +8,7 @@ import type { Handle } from 'remix/component'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
-import { Field, FieldDescription, FieldGroup, FieldLabel, FieldSeparator } from '#remixcn/ui/field.tsx'
+import { field } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 
 import { AppleIcon, GoogleIcon } from '#remixcn/components/blocks/login-03/icons.tsx'
@@ -105,8 +105,8 @@ export function LoginForm(handle: Handle<LoginFormProps>) {
                 say(`Demo: nothing was sent. Your app would sign in ${email} here.`)
               })}
             >
-              <FieldGroup>
-                <Field>
+              <div mix={field.group()}>
+                <div mix={field()}>
                   <button type="button" mix={[button({ variant: 'outline' }), provider('Apple')]}>
                     <AppleIcon data-icon="inline-start" />
                     Login with Apple
@@ -115,10 +115,15 @@ export function LoginForm(handle: Handle<LoginFormProps>) {
                     <GoogleIcon data-icon="inline-start" />
                     Login with Google
                   </button>
-                </Field>
-                <FieldSeparator>Or continue with</FieldSeparator>
-                <Field>
-                  <FieldLabel for="email">Email</FieldLabel>
+                </div>
+                <div mix={field.separator()}>
+                  <hr />
+                  Or continue with
+                </div>
+                <div mix={field()}>
+                  <label for="email" mix={field.label()}>
+                    Email
+                  </label>
                   <input
                     id="email"
                     name="email"
@@ -128,10 +133,12 @@ export function LoginForm(handle: Handle<LoginFormProps>) {
                     required
                     mix={input()}
                   />
-                </Field>
-                <Field>
+                </div>
+                <div mix={field()}>
                   <div mix={styles.labelRow}>
-                    <FieldLabel for="password">Password</FieldLabel>
+                    <label for="password" mix={field.label()}>
+                      Password
+                    </label>
                     <a href={forgotPasswordHref} mix={styles.recover}>
                       Forgot your password?
                     </a>
@@ -144,26 +151,26 @@ export function LoginForm(handle: Handle<LoginFormProps>) {
                     required
                     mix={input()}
                   />
-                </Field>
-                <Field>
+                </div>
+                <div mix={field()}>
                   <button type="submit" disabled={!action && !listening} mix={button()}>
                     Login
                   </button>
                   <p role="status" mix={styles.status}>
                     {status}
                   </p>
-                  <FieldDescription mix={styles.signUp}>
+                  <p mix={[field.description(), styles.signUp]}>
                     Don't have an account? <a href={signUpHref}>Sign up</a>
-                  </FieldDescription>
-                </Field>
-              </FieldGroup>
+                  </p>
+                </div>
+              </div>
             </form>
           </CardContent>
         </Card>
-        <FieldDescription mix={styles.terms}>
+        <p mix={[field.description(), styles.terms]}>
           By clicking continue, you agree to our <a href={termsHref}>Terms of Service</a> and{' '}
           <a href={privacyHref}>Privacy Policy</a>.
-        </FieldDescription>
+        </p>
       </div>
     )
   }

@@ -8,7 +8,7 @@ import type { Handle } from 'remix/component'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
 import { Card, CardContent } from '#remixcn/ui/card.tsx'
-import { Field, FieldDescription, FieldGroup, FieldLabel, FieldSeparator } from '#remixcn/ui/field.tsx'
+import { field } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 
 import { AppleIcon, GoogleIcon, MetaIcon } from '#remixcn/components/blocks/signup-04/icons.tsx'
@@ -166,13 +166,15 @@ export function SignupForm(handle: Handle<SignupFormProps>) {
                 }),
               ]}
             >
-              <FieldGroup>
+              <div mix={field.group()}>
                 <div mix={styles.intro}>
                   <h1 mix={styles.title}>Create your account</h1>
                   <p mix={styles.lead}>Enter your email below to create your account</p>
                 </div>
-                <Field>
-                  <FieldLabel for={id('email')}>Email</FieldLabel>
+                <div mix={field()}>
+                  <label for={id('email')} mix={field.label()}>
+                    Email
+                  </label>
                   <input
                     id={id('email')}
                     name="email"
@@ -183,14 +185,16 @@ export function SignupForm(handle: Handle<SignupFormProps>) {
                     required
                     mix={input()}
                   />
-                  <FieldDescription id={id('email-description')}>
+                  <p id={id('email-description')} mix={field.description()}>
                     We'll use this to contact you. We will not share your email with anyone else.
-                  </FieldDescription>
-                </Field>
-                <Field>
-                  <Field mix={styles.passwords}>
-                    <Field>
-                      <FieldLabel for={id('password')}>Password</FieldLabel>
+                  </p>
+                </div>
+                <div mix={field()}>
+                  <div mix={[field(), styles.passwords]}>
+                    <div mix={field()}>
+                      <label for={id('password')} mix={field.label()}>
+                        Password
+                      </label>
                       <input
                         id={id('password')}
                         name="password"
@@ -201,9 +205,11 @@ export function SignupForm(handle: Handle<SignupFormProps>) {
                         required
                         mix={input()}
                       />
-                    </Field>
-                    <Field>
-                      <FieldLabel for={id('confirm-password')}>Confirm Password</FieldLabel>
+                    </div>
+                    <div mix={field()}>
+                      <label for={id('confirm-password')} mix={field.label()}>
+                        Confirm Password
+                      </label>
                       <input
                         id={id('confirm-password')}
                         name="confirm-password"
@@ -214,22 +220,25 @@ export function SignupForm(handle: Handle<SignupFormProps>) {
                         required
                         mix={input()}
                       />
-                    </Field>
-                  </Field>
-                  <FieldDescription id={id('password-description')}>
+                    </div>
+                  </div>
+                  <p id={id('password-description')} mix={field.description()}>
                     Must be at least 8 characters long.
-                  </FieldDescription>
-                </Field>
-                <Field>
+                  </p>
+                </div>
+                <div mix={field()}>
                   <button type="submit" disabled={!action && !listening} mix={button()}>
                     Create Account
                   </button>
                   <p role="status" mix={styles.status}>
                     {status}
                   </p>
-                </Field>
-                <FieldSeparator>Or continue with</FieldSeparator>
-                <Field mix={styles.providers}>
+                </div>
+                <div mix={field.separator()}>
+                  <hr />
+                  Or continue with
+                </div>
+                <div mix={[field(), styles.providers]}>
                   <button type="button" mix={[button({ variant: 'outline' }), provider('Apple')]}>
                     <AppleIcon />
                     <span mix={styles.label}>Sign up with Apple</span>
@@ -242,21 +251,21 @@ export function SignupForm(handle: Handle<SignupFormProps>) {
                     <MetaIcon />
                     <span mix={styles.label}>Sign up with Meta</span>
                   </button>
-                </Field>
-                <FieldDescription mix={styles.signIn}>
+                </div>
+                <p mix={[field.description(), styles.signIn]}>
                   Already have an account? <a href={signInHref}>Sign in</a>
-                </FieldDescription>
-              </FieldGroup>
+                </p>
+              </div>
             </form>
             <div mix={styles.cover}>
               <img src={placeholder} alt="" mix={styles.coverImage} />
             </div>
           </CardContent>
         </Card>
-        <FieldDescription mix={styles.terms}>
+        <p mix={[field.description(), styles.terms]}>
           By clicking continue, you agree to our <a href={termsHref}>Terms of Service</a> and{' '}
           <a href={privacyHref}>Privacy Policy</a>.
-        </FieldDescription>
+        </p>
       </div>
     )
   }

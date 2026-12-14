@@ -6,7 +6,7 @@ import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { button } from '#remixcn/ui/button.tsx'
-import { Field, FieldDescription, FieldLabel } from '#remixcn/ui/field.tsx'
+import { field } from '#remixcn/ui/field.tsx'
 import {
   InputOTP,
   InputOTPGroup,
@@ -44,7 +44,7 @@ export const ClearableCode = clientEntry(import.meta.url, function ClearableCode
   let value = ''
 
   return () => (
-    <Field>
+    <div mix={field()}>
       <div mix={rowStyles}>
         <InputOTP
           id="input-otp-clearable"
@@ -79,18 +79,20 @@ export const ClearableCode = clientEntry(import.meta.url, function ClearableCode
           Clear
         </button>
       </div>
-      <FieldDescription id="input-otp-clearable-status">
+      <p id="input-otp-clearable-status" mix={field.description()}>
         {value === '' ? 'Enter your one-time password.' : `You entered: ${value}`}
-      </FieldDescription>
-    </Field>
+      </p>
+    </div>
   )
 })
 
 export const AutoSubmitCode = clientEntry(import.meta.url, function AutoSubmitCode(handle: Handle<{ action: string }>) {
   return () => (
     <form action={handle.props.action} method="post">
-      <Field>
-        <FieldLabel for="input-otp-auto-code">Sign-in code</FieldLabel>
+      <div mix={field()}>
+        <label for="input-otp-auto-code" mix={field.label()}>
+          Sign-in code
+        </label>
         <InputOTP
           id="input-otp-auto-code"
           name="code"
@@ -109,7 +111,7 @@ export const AutoSubmitCode = clientEntry(import.meta.url, function AutoSubmitCo
             <InputOTPSlot index={5} />
           </InputOTPGroup>
         </InputOTP>
-      </Field>
+      </div>
     </form>
   )
 })

@@ -32,7 +32,7 @@ import {
   InputOTPSimple,
   InputOTPWithSeparator,
 } from '../../../registry/examples/input-otp-example.tsx'
-import { Field, FieldDescription, FieldGroup, FieldLabel } from '#remixcn/ui/field.tsx'
+import { field } from '#remixcn/ui/field.tsx'
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from '#remixcn/ui/input-group.tsx'
 import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot, REGEXP_ONLY_DIGITS } from '#remixcn/ui/input-otp.tsx'
 import { Overrides, PasswordManager, RightToLeft, ThemePanel } from './islands.tsx'
@@ -204,9 +204,11 @@ function WithoutScript() {
         title="Server-rendered only"
         description="No client entry runs these. The code turns into a plain text box after two seconds, or at once without scripting."
       >
-        <FieldGroup>
-          <Field>
-            <FieldLabel for="server-code">Verification code</FieldLabel>
+        <div mix={field.group()}>
+          <div mix={field()}>
+            <label for="server-code" mix={field.label()}>
+              Verification code
+            </label>
             <InputOTP
               id="server-code"
               name="code"
@@ -226,18 +228,22 @@ function WithoutScript() {
                 <InputOTPSlot index={5} />
               </InputOTPGroup>
             </InputOTP>
-            <FieldDescription id="server-code-hint">Six digits.</FieldDescription>
-          </Field>
-          <Field>
-            <FieldLabel for="server-amount">Amount</FieldLabel>
+            <p id="server-code-hint" mix={field.description()}>
+              Six digits.
+            </p>
+          </div>
+          <div mix={field()}>
+            <label for="server-amount" mix={field.label()}>
+              Amount
+            </label>
             <InputGroup>
               <InputGroupInput id="server-amount" name="amount" inputMode="decimal" />
               <InputGroupAddon>
                 <InputGroupText>CHF</InputGroupText>
               </InputGroupAddon>
             </InputGroup>
-          </Field>
-        </FieldGroup>
+          </div>
+        </div>
       </Example>
     </div>
   )

@@ -8,15 +8,7 @@
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import {
-  Field,
-  FieldContent,
-  FieldDescription,
-  FieldError,
-  FieldGroup,
-  FieldLabel,
-  FieldTitle,
-} from '#remixcn/ui/field.tsx'
+import { field, FieldError } from '#remixcn/ui/field.tsx'
 import { label } from '#remixcn/ui/label.tsx'
 import { Switch } from '#remixcn/ui/switch.tsx'
 
@@ -51,46 +43,52 @@ export function SwitchBasic() {
 /** A label and a description before the switch, which it points at. */
 export function SwitchWithDescription() {
   return () => (
-    <Field orientation="horizontal" mix={styles.wide}>
-      <FieldContent>
-        <FieldLabel for="switch-focus-mode">Share across devices</FieldLabel>
-        <FieldDescription id="switch-focus-mode-description">
+    <div mix={[field({ orientation: 'horizontal' }), styles.wide]}>
+      <div mix={field.content()}>
+        <label for="switch-focus-mode" mix={field.label()}>
+          Share across devices
+        </label>
+        <p id="switch-focus-mode-description" mix={field.description()}>
           Focus is shared across devices, and turns off when you leave the app.
-        </FieldDescription>
-      </FieldContent>
+        </p>
+      </div>
       <Switch id="switch-focus-mode" name="focus" aria-describedby="switch-focus-mode-description" />
-    </Field>
+    </div>
   )
 }
 
 /** Switches in choice cards: the whole card is the label. */
 export function SwitchChoiceCard() {
   return () => (
-    <FieldGroup mix={styles.wide}>
-      <FieldLabel for="switch-share">
-        <Field orientation="horizontal">
-          <FieldContent>
-            <FieldTitle id="switch-share-title">Share across devices</FieldTitle>
-            <FieldDescription id="switch-share-description">
+    <div mix={[field.group(), styles.wide]}>
+      <label for="switch-share" mix={field.label()}>
+        <div mix={field({ orientation: 'horizontal' })}>
+          <div mix={field.content()}>
+            <div id="switch-share-title" mix={field.title()}>
+              Share across devices
+            </div>
+            <p id="switch-share-description" mix={field.description()}>
               Focus is shared across devices, and turns off when you leave the app.
-            </FieldDescription>
-          </FieldContent>
+            </p>
+          </div>
           <Switch
             id="switch-share"
             name="share"
             aria-labelledby="switch-share-title"
             aria-describedby="switch-share-description"
           />
-        </Field>
-      </FieldLabel>
-      <FieldLabel for="switch-notifications">
-        <Field orientation="horizontal">
-          <FieldContent>
-            <FieldTitle id="switch-notifications-title">Enable notifications</FieldTitle>
-            <FieldDescription id="switch-notifications-description">
+        </div>
+      </label>
+      <label for="switch-notifications" mix={field.label()}>
+        <div mix={field({ orientation: 'horizontal' })}>
+          <div mix={field.content()}>
+            <div id="switch-notifications-title" mix={field.title()}>
+              Enable notifications
+            </div>
+            <p id="switch-notifications-description" mix={field.description()}>
               Receive notifications when focus mode is enabled or disabled.
-            </FieldDescription>
-          </FieldContent>
+            </p>
+          </div>
           <Switch
             id="switch-notifications"
             name="notifications"
@@ -98,73 +96,85 @@ export function SwitchChoiceCard() {
             aria-labelledby="switch-notifications-title"
             aria-describedby="switch-notifications-description"
           />
-        </Field>
-      </FieldLabel>
-    </FieldGroup>
+        </div>
+      </label>
+    </div>
   )
 }
 
 /** A disabled switch in a disabled field, which the form leaves out. */
 export function SwitchDisabled() {
   return () => (
-    <Field orientation="horizontal" disabled mix={styles.fit}>
+    <div mix={[field({ orientation: 'horizontal', disabled: true }), styles.fit]}>
       <Switch id="switch-disabled-unchecked" disabled />
-      <FieldLabel for="switch-disabled-unchecked">Disabled</FieldLabel>
-    </Field>
+      <label for="switch-disabled-unchecked" mix={field.label()}>
+        Disabled
+      </label>
+    </div>
   )
 }
 
 /** An invalid switch in an invalid field, with its error message, so color isn't the only sign. */
 export function SwitchInvalid() {
   return () => (
-    <Field orientation="horizontal" invalid mix={styles.wide}>
-      <FieldContent>
-        <FieldLabel for="switch-terms">Accept terms and conditions</FieldLabel>
+    <div mix={[field({ orientation: 'horizontal', invalid: true }), styles.wide]}>
+      <div mix={field.content()}>
+        <label for="switch-terms" mix={field.label()}>
+          Accept terms and conditions
+        </label>
         <FieldError id="switch-terms-error">You must accept the terms and conditions to continue.</FieldError>
-      </FieldContent>
+      </div>
       <Switch id="switch-terms" name="terms" required aria-invalid="true" aria-describedby="switch-terms-error" />
-    </Field>
+    </div>
   )
 }
 
 /** The small and the default size. */
 export function SwitchSizes() {
   return () => (
-    <FieldGroup mix={styles.narrow}>
-      <Field orientation="horizontal">
+    <div mix={[field.group(), styles.narrow]}>
+      <div mix={field({ orientation: 'horizontal' })}>
         <Switch id="switch-size-sm" size="sm" />
-        <FieldLabel for="switch-size-sm">Small</FieldLabel>
-      </Field>
-      <Field orientation="horizontal">
+        <label for="switch-size-sm" mix={field.label()}>
+          Small
+        </label>
+      </div>
+      <div mix={field({ orientation: 'horizontal' })}>
         <Switch id="switch-size-default" size="default" />
-        <FieldLabel for="switch-size-default">Default</FieldLabel>
-      </Field>
-    </FieldGroup>
+        <label for="switch-size-default" mix={field.label()}>
+          Default
+        </label>
+      </div>
+    </div>
   )
 }
 
 /** The described switch in right-to-left text, in Arabic. */
 export function SwitchRtl() {
   return () => (
-    <Field orientation="horizontal" dir="rtl" lang="ar" mix={styles.wide}>
-      <FieldContent>
-        <FieldLabel for="switch-focus-mode-rtl">المشاركة عبر الأجهزة</FieldLabel>
-        <FieldDescription id="switch-focus-mode-rtl-description">
+    <div dir="rtl" lang="ar" mix={[field({ orientation: 'horizontal' }), styles.wide]}>
+      <div mix={field.content()}>
+        <label for="switch-focus-mode-rtl" mix={field.label()}>
+          المشاركة عبر الأجهزة
+        </label>
+        <p id="switch-focus-mode-rtl-description" mix={field.description()}>
           يتم مشاركة التركيز عبر الأجهزة، ويتم إيقاف تشغيله عند مغادرة التطبيق.
-        </FieldDescription>
-      </FieldContent>
+        </p>
+      </div>
       <Switch id="switch-focus-mode-rtl" name="focus" aria-describedby="switch-focus-mode-rtl-description" />
-    </Field>
+    </div>
   )
 }
 
 /** A switch that starts on, before its label. */
 export function SwitchWithLabel() {
   return () => (
-    <Field orientation="horizontal" mix={styles.fit}>
+    <div mix={[field({ orientation: 'horizontal' }), styles.fit]}>
       <Switch id="bluetooth" defaultChecked />
-      <FieldLabel for="bluetooth">Bluetooth</FieldLabel>
-    </Field>
+      <label for="bluetooth" mix={field.label()}>
+        Bluetooth
+      </label>
+    </div>
   )
 }
 
@@ -175,8 +185,8 @@ export const SwitchControlled = clientEntry(
     let enabled = handle.props.initiallyOn
 
     return () => (
-      <FieldGroup mix={styles.wide}>
-        <Field orientation="horizontal">
+      <div mix={[field.group(), styles.wide]}>
+        <div mix={field({ orientation: 'horizontal' })}>
           <Switch
             id="autopay-controlled"
             checked={enabled}
@@ -185,12 +195,14 @@ export const SwitchControlled = clientEntry(
               void handle.update()
             })}
           />
-          <FieldLabel for="autopay-controlled">Pay invoices automatically</FieldLabel>
-        </Field>
+          <label for="autopay-controlled" mix={field.label()}>
+            Pay invoices automatically
+          </label>
+        </div>
         <p role="status" mix={styles.status}>
           Automatic payment is {enabled ? 'on' : 'off'}.
         </p>
-      </FieldGroup>
+      </div>
     )
   },
 )

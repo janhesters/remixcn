@@ -10,7 +10,7 @@ import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
 import { dialog, onDialogChange } from '#remixcn/ui/dialog.tsx'
 import type { DialogChangeReason } from '#remixcn/ui/dialog.tsx'
-import { Field, FieldGroup } from '#remixcn/ui/field.tsx'
+import { field } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import { label } from '#remixcn/ui/label.tsx'
 
@@ -73,20 +73,20 @@ export const DialogWithForm = clientEntry(import.meta.url, function DialogWithFo
               <h2 mix={dialog.title()}>Edit profile</h2>
               <p mix={dialog.description()}>Make changes to your profile here. Click save when you're done.</p>
             </div>
-            <FieldGroup>
-              <Field>
+            <div mix={field.group()}>
+              <div mix={field()}>
                 <label for={`${id}-name`} mix={label()}>
                   Name
                 </label>
                 <input id={`${id}-name`} name="name" defaultValue="Pedro Duarte" mix={input()} />
-              </Field>
-              <Field>
+              </div>
+              <div mix={field()}>
                 <label for={`${id}-username`} mix={label()}>
                   Username
                 </label>
                 <input id={`${id}-username`} name="username" defaultValue="@peduarte" mix={input()} />
-              </Field>
-            </FieldGroup>
+              </div>
+            </div>
             <div mix={dialog.footer()}>
               <button mix={[outline, dialog.close()]}>Cancel</button>
               <button type="submit" mix={button()}>
@@ -219,20 +219,20 @@ export const DialogRtl = clientEntry(import.meta.url, function DialogRtl(handle:
               <h2 mix={dialog.title()}>تعديل الملف الشخصي</h2>
               <p mix={dialog.description()}>قم بإجراء تغييرات على ملفك الشخصي هنا. انقر فوق حفظ عند الانتهاء.</p>
             </div>
-            <FieldGroup>
-              <Field>
+            <div mix={field.group()}>
+              <div mix={field()}>
                 <label for={`${id}-name`} mix={label()}>
                   الاسم
                 </label>
                 <input id={`${id}-name`} name="name" defaultValue="Pedro Duarte" mix={input()} />
-              </Field>
-              <Field>
+              </div>
+              <div mix={field()}>
                 <label for={`${id}-username`} mix={label()}>
                   اسم المستخدم
                 </label>
                 <input id={`${id}-username`} name="username" defaultValue="@peduarte" mix={input()} />
-              </Field>
-            </FieldGroup>
+              </div>
+            </div>
             <div mix={dialog.footer()}>
               <button mix={[outline, dialog.close()]}>إلغاء</button>
               <button type="submit" mix={button()}>

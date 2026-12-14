@@ -24,7 +24,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '../../../../registry/ui/dropdown-menu.tsx'
-import { Field, FieldGroup, FieldLabel } from '../../../../registry/ui/field.tsx'
+import { field } from '../../../../registry/ui/field.tsx'
 import { input } from '../../../../registry/ui/input.tsx'
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from '../../../../registry/ui/input-group.tsx'
 import { item } from '../../../../registry/ui/item.tsx'
@@ -282,14 +282,18 @@ export const TypographySpecimen = clientEntry(import.meta.url, function Typograp
                   <h2 mix={dialog.title()}>Share Feedback</h2>
                   <p mix={dialog.description()}>Let us know how we can improve your experience.</p>
                 </div>
-                <FieldGroup>
+                <div mix={field.group()}>
                   <div mix={styles.pair}>
-                    <Field>
-                      <FieldLabel for={`${id}-name`}>Name</FieldLabel>
+                    <div mix={field()}>
+                      <label for={`${id}-name`} mix={field.label()}>
+                        Name
+                      </label>
                       <input id={`${id}-name`} name="name" autocomplete="off" placeholder="Your name" mix={input()} />
-                    </Field>
-                    <Field>
-                      <FieldLabel for={`${id}-email`}>Email</FieldLabel>
+                    </div>
+                    <div mix={field()}>
+                      <label for={`${id}-email`} mix={field.label()}>
+                        Email
+                      </label>
                       <input
                         id={`${id}-email`}
                         name="email"
@@ -298,10 +302,12 @@ export const TypographySpecimen = clientEntry(import.meta.url, function Typograp
                         placeholder="you@example.com"
                         mix={input()}
                       />
-                    </Field>
+                    </div>
                   </div>
-                  <Field>
-                    <FieldLabel for={`${id}-category`}>Category</FieldLabel>
+                  <div mix={field()}>
+                    <label for={`${id}-category`} mix={field.label()}>
+                      Category
+                    </label>
                     <Select name="category" defaultValue="general">
                       <SelectTrigger id={`${id}-category`} mix={styles.full}>
                         <SelectValue />
@@ -316,17 +322,19 @@ export const TypographySpecimen = clientEntry(import.meta.url, function Typograp
                         </SelectGroup>
                       </SelectContent>
                     </Select>
-                  </Field>
-                  <Field>
-                    <FieldLabel for={`${id}-message`}>Message</FieldLabel>
+                  </div>
+                  <div mix={field()}>
+                    <label for={`${id}-message`} mix={field.label()}>
+                      Message
+                    </label>
                     <textarea
                       id={`${id}-message`}
                       name="message"
                       placeholder="Tell us what's on your mind..."
                       mix={[textarea(), styles.message]}
                     />
-                  </Field>
-                </FieldGroup>
+                  </div>
+                </div>
                 <div mix={dialog.footer()}>
                   <button mix={[button({ variant: 'outline' }), dialog.close()]}>Cancel</button>
                   <button type="submit" mix={button()}>
@@ -407,8 +415,8 @@ export const UiElements = clientEntry(import.meta.url, function UiElements(handl
           </div>
         </div>
         <Slider aria-label="Slider" defaultValue={500} min={0} max={1000} step={10} />
-        <FieldGroup>
-          <Field>
+        <div mix={field.group()}>
+          <div mix={field()}>
             <InputGroup>
               <InputGroupInput aria-label="Name" autocomplete="off" placeholder="Name" />
               <InputGroupAddon align="inline-end">
@@ -417,11 +425,11 @@ export const UiElements = clientEntry(import.meta.url, function UiElements(handl
                 </InputGroupText>
               </InputGroupAddon>
             </InputGroup>
-          </Field>
-          <Field>
+          </div>
+          <div mix={field()}>
             <textarea aria-label="Message" placeholder="Message" mix={[textarea(), styles.noResize]} />
-          </Field>
-        </FieldGroup>
+          </div>
+        </div>
         <div mix={styles.row}>
           <div mix={styles.row}>
             <span mix={badge()}>Badge</span>

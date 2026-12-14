@@ -17,7 +17,7 @@ import {
   DropdownMenuItem,
   dropdownMenuTrigger,
 } from '#remixcn/ui/dropdown-menu.tsx'
-import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '#remixcn/ui/field.tsx'
+import { field, FieldError } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import {
   InputGroup,
@@ -265,8 +265,10 @@ export const InputGroupDemo = clientEntry(import.meta.url, function InputGroupDe
 /** An icon before the input, with align="inline-start". */
 export const InputGroupInlineStart = clientEntry(import.meta.url, function InputGroupInlineStart() {
   return () => (
-    <Field>
-      <FieldLabel for="inline-start-input">Input</FieldLabel>
+    <div mix={field()}>
+      <label for="inline-start-input" mix={field.label()}>
+        Input
+      </label>
       <InputGroup>
         <InputGroupInput
           id="inline-start-input"
@@ -278,16 +280,20 @@ export const InputGroupInlineStart = clientEntry(import.meta.url, function Input
           <SearchIcon />
         </InputGroupAddon>
       </InputGroup>
-      <FieldDescription id="inline-start-input-hint">Icon positioned at the start.</FieldDescription>
-    </Field>
+      <p id="inline-start-input-hint" mix={field.description()}>
+        Icon positioned at the start.
+      </p>
+    </div>
   )
 })
 
 /** An icon after the input, with align="inline-end". */
 export const InputGroupInlineEnd = clientEntry(import.meta.url, function InputGroupInlineEnd() {
   return () => (
-    <Field>
-      <FieldLabel for="inline-end-input">Input</FieldLabel>
+    <div mix={field()}>
+      <label for="inline-end-input" mix={field.label()}>
+        Input
+      </label>
       <InputGroup>
         <InputGroupInput
           id="inline-end-input"
@@ -301,17 +307,21 @@ export const InputGroupInlineEnd = clientEntry(import.meta.url, function InputGr
           <EyeOffIcon />
         </InputGroupAddon>
       </InputGroup>
-      <FieldDescription id="inline-end-input-hint">Icon positioned at the end.</FieldDescription>
-    </Field>
+      <p id="inline-end-input-hint" mix={field.description()}>
+        Icon positioned at the end.
+      </p>
+    </div>
   )
 })
 
 /** A header above an input and above a textarea, with align="block-start". */
 export const InputGroupBlockStart = clientEntry(import.meta.url, function InputGroupBlockStart() {
   return () => (
-    <FieldGroup>
-      <Field>
-        <FieldLabel for="block-start-input">Input</FieldLabel>
+    <div mix={field.group()}>
+      <div mix={field()}>
+        <label for="block-start-input" mix={field.label()}>
+          Input
+        </label>
         <InputGroup>
           <InputGroupInput
             id="block-start-input"
@@ -323,10 +333,14 @@ export const InputGroupBlockStart = clientEntry(import.meta.url, function InputG
             <InputGroupText>Full Name</InputGroupText>
           </InputGroupAddon>
         </InputGroup>
-        <FieldDescription id="block-start-input-hint">Header positioned above the input.</FieldDescription>
-      </Field>
-      <Field>
-        <FieldLabel for="block-start-textarea">Textarea</FieldLabel>
+        <p id="block-start-input-hint" mix={field.description()}>
+          Header positioned above the input.
+        </p>
+      </div>
+      <div mix={field()}>
+        <label for="block-start-textarea" mix={field.label()}>
+          Textarea
+        </label>
         <InputGroup>
           <InputGroupTextarea
             id="block-start-textarea"
@@ -343,18 +357,22 @@ export const InputGroupBlockStart = clientEntry(import.meta.url, function InputG
             </InputGroupButton>
           </InputGroupAddon>
         </InputGroup>
-        <FieldDescription id="block-start-textarea-hint">Header positioned above the textarea.</FieldDescription>
-      </Field>
-    </FieldGroup>
+        <p id="block-start-textarea-hint" mix={field.description()}>
+          Header positioned above the textarea.
+        </p>
+      </div>
+    </div>
   )
 })
 
 /** A footer below an input and below a textarea, with align="block-end". */
 export const InputGroupBlockEnd = clientEntry(import.meta.url, function InputGroupBlockEnd() {
   return () => (
-    <FieldGroup>
-      <Field>
-        <FieldLabel for="block-end-input">Input</FieldLabel>
+    <div mix={field.group()}>
+      <div mix={field()}>
+        <label for="block-end-input" mix={field.label()}>
+          Input
+        </label>
         <InputGroup>
           <InputGroupInput
             id="block-end-input"
@@ -366,10 +384,14 @@ export const InputGroupBlockEnd = clientEntry(import.meta.url, function InputGro
             <InputGroupText>USD</InputGroupText>
           </InputGroupAddon>
         </InputGroup>
-        <FieldDescription id="block-end-input-hint">Footer positioned below the input.</FieldDescription>
-      </Field>
-      <Field>
-        <FieldLabel for="block-end-textarea">Textarea</FieldLabel>
+        <p id="block-end-input-hint" mix={field.description()}>
+          Footer positioned below the input.
+        </p>
+      </div>
+      <div mix={field()}>
+        <label for="block-end-textarea" mix={field.label()}>
+          Textarea
+        </label>
         <InputGroup>
           <InputGroupTextarea
             id="block-end-textarea"
@@ -384,9 +406,11 @@ export const InputGroupBlockEnd = clientEntry(import.meta.url, function InputGro
             </InputGroupButton>
           </InputGroupAddon>
         </InputGroup>
-        <FieldDescription id="block-end-textarea-hint">Footer positioned below the textarea.</FieldDescription>
-      </Field>
-    </FieldGroup>
+        <p id="block-end-textarea-hint" mix={field.description()}>
+          Footer positioned below the textarea.
+        </p>
+      </div>
+    </div>
   )
 })
 
@@ -719,9 +743,11 @@ export const InputGroupRtl = clientEntry(import.meta.url, function InputGroupRtl
           <Spinner decorative />
         </InputGroupAddon>
       </InputGroup>
-      <FieldGroup>
-        <Field>
-          <FieldLabel for="rtl-textarea">منطقة النص</FieldLabel>
+      <div mix={field.group()}>
+        <div mix={field()}>
+          <label for="rtl-textarea" mix={field.label()}>
+            منطقة النص
+          </label>
           <InputGroup>
             <InputGroupTextarea
               id="rtl-textarea"
@@ -736,9 +762,11 @@ export const InputGroupRtl = clientEntry(import.meta.url, function InputGroupRtl
               </InputGroupButton>
             </InputGroupAddon>
           </InputGroup>
-          <FieldDescription id="rtl-textarea-hint">تذييل موضع أسفل منطقة النص.</FieldDescription>
-        </Field>
-      </FieldGroup>
+          <p id="rtl-textarea-hint" mix={field.description()}>
+            تذييل موضع أسفل منطقة النص.
+          </p>
+        </div>
+      </div>
     </div>
   )
 })
@@ -746,28 +774,36 @@ export const InputGroupRtl = clientEntry(import.meta.url, function InputGroupRtl
 /** A plain input beside input groups, and a group that is disabled or invalid. */
 export const InputGroupBasic = clientEntry(import.meta.url, function InputGroupBasic() {
   return () => (
-    <FieldGroup>
-      <Field>
-        <FieldLabel for="input-group-demo-plain">Customer (plain input)</FieldLabel>
+    <div mix={field.group()}>
+      <div mix={field()}>
+        <label for="input-group-demo-plain" mix={field.label()}>
+          Customer (plain input)
+        </label>
         <input id="input-group-demo-plain" placeholder="Acme Labs" mix={input()} />
-      </Field>
-      <Field>
-        <FieldLabel for="input-group-demo-group">Customer (input group)</FieldLabel>
+      </div>
+      <div mix={field()}>
+        <label for="input-group-demo-group" mix={field.label()}>
+          Customer (input group)
+        </label>
         <InputGroup>
           <InputGroupInput id="input-group-demo-group" placeholder="Acme Labs" />
         </InputGroup>
-      </Field>
-      <Field disabled>
-        <FieldLabel for="input-group-demo-disabled">Workspace</FieldLabel>
+      </div>
+      <div mix={field({ disabled: true })}>
+        <label for="input-group-demo-disabled" mix={field.label()}>
+          Workspace
+        </label>
         <InputGroup>
           <InputGroupInput id="input-group-demo-disabled" defaultValue="Acme Labs" disabled />
           <InputGroupAddon align="inline-end">
             <InputGroupText>Locked</InputGroupText>
           </InputGroupAddon>
         </InputGroup>
-      </Field>
-      <Field invalid>
-        <FieldLabel for="input-group-demo-invalid">VAT number</FieldLabel>
+      </div>
+      <div mix={field({ invalid: true })}>
+        <label for="input-group-demo-invalid" mix={field.label()}>
+          VAT number
+        </label>
         <InputGroup>
           <InputGroupInput
             id="input-group-demo-invalid"
@@ -783,35 +819,41 @@ export const InputGroupBasic = clientEntry(import.meta.url, function InputGroupB
           id="input-group-demo-invalid-error"
           errors={[{ message: 'Enter all nine digits, such as 123.456.789.' }]}
         />
-      </Field>
-    </FieldGroup>
+      </div>
+    </div>
   )
 })
 
 /** Icons and text at the start, at the end, above and below the input. */
 export const InputGroupWithAddons = clientEntry(import.meta.url, function InputGroupWithAddons() {
   return () => (
-    <FieldGroup>
-      <Field>
-        <FieldLabel for="input-group-demo-search">Search invoices</FieldLabel>
+    <div mix={field.group()}>
+      <div mix={field()}>
+        <label for="input-group-demo-search" mix={field.label()}>
+          Search invoices
+        </label>
         <InputGroup>
           <InputGroupInput id="input-group-demo-search" type="search" placeholder="Number or customer" />
           <InputGroupAddon>
             <SearchIcon />
           </InputGroupAddon>
         </InputGroup>
-      </Field>
-      <Field>
-        <FieldLabel for="input-group-demo-email">Billing email</FieldLabel>
+      </div>
+      <div mix={field()}>
+        <label for="input-group-demo-email" mix={field.label()}>
+          Billing email
+        </label>
         <InputGroup>
           <InputGroupInput id="input-group-demo-email" type="email" placeholder="billing@acme.example" />
           <InputGroupAddon align="inline-end">
             <MailIcon />
           </InputGroupAddon>
         </InputGroup>
-      </Field>
-      <Field>
-        <FieldLabel for="input-group-demo-amount">Amount</FieldLabel>
+      </div>
+      <div mix={field()}>
+        <label for="input-group-demo-amount" mix={field.label()}>
+          Amount
+        </label>
         <InputGroup>
           <InputGroupInput id="input-group-demo-amount" inputMode="decimal" placeholder="0.00" />
           <InputGroupAddon>
@@ -821,9 +863,11 @@ export const InputGroupWithAddons = clientEntry(import.meta.url, function InputG
             <InputGroupText>incl. VAT</InputGroupText>
           </InputGroupAddon>
         </InputGroup>
-      </Field>
-      <Field>
-        <FieldLabel for="input-group-demo-reference">Reference (block-start)</FieldLabel>
+      </div>
+      <div mix={field()}>
+        <label for="input-group-demo-reference" mix={field.label()}>
+          Reference (block-start)
+        </label>
         <InputGroup>
           <InputGroupInput id="input-group-demo-reference" placeholder="PO-2026-118" />
           <InputGroupAddon align="block-start">
@@ -831,18 +875,22 @@ export const InputGroupWithAddons = clientEntry(import.meta.url, function InputG
             <InfoIcon />
           </InputGroupAddon>
         </InputGroup>
-      </Field>
-      <Field>
-        <FieldLabel for="input-group-demo-memo">Memo (block-end)</FieldLabel>
+      </div>
+      <div mix={field()}>
+        <label for="input-group-demo-memo" mix={field.label()}>
+          Memo (block-end)
+        </label>
         <InputGroup>
           <InputGroupInput id="input-group-demo-memo" placeholder="Shown on the invoice" />
           <InputGroupAddon align="block-end">
             <InputGroupText>Up to 80 characters</InputGroupText>
           </InputGroupAddon>
         </InputGroup>
-      </Field>
-      <Field>
-        <FieldLabel for="input-group-demo-iban">IBAN</FieldLabel>
+      </div>
+      <div mix={field()}>
+        <label for="input-group-demo-iban" mix={field.label()}>
+          IBAN
+        </label>
         <InputGroup>
           <InputGroupInput
             id="input-group-demo-iban"
@@ -853,13 +901,19 @@ export const InputGroupWithAddons = clientEntry(import.meta.url, function InputG
             <InfoIcon />
           </InputGroupAddon>
         </InputGroup>
-        <FieldDescription id="input-group-demo-iban-hint">We pay refunds to this account.</FieldDescription>
-      </Field>
-      <Field>
-        <FieldLabel for="input-group-demo-label">Label inside the group</FieldLabel>
+        <p id="input-group-demo-iban-hint" mix={field.description()}>
+          We pay refunds to this account.
+        </p>
+      </div>
+      <div mix={field()}>
+        <label for="input-group-demo-label" mix={field.label()}>
+          Label inside the group
+        </label>
         <InputGroup>
           <InputGroupAddon>
-            <FieldLabel for="input-group-demo-label">Ref.</FieldLabel>
+            <label for="input-group-demo-label" mix={field.label()}>
+              Ref.
+            </label>
           </InputGroupAddon>
           <InputGroupInput id="input-group-demo-label" placeholder="INV-0042" />
         </InputGroup>
@@ -869,17 +923,19 @@ export const InputGroupWithAddons = clientEntry(import.meta.url, function InputG
             <InputGroupText>(optional)</InputGroupText>
           </InputGroupAddon>
         </InputGroup>
-      </Field>
-    </FieldGroup>
+      </div>
+    </div>
   )
 })
 
 /** Buttons in every variant beside the input. Each keeps type="button", so none submits a form. */
 export const InputGroupWithButtons = clientEntry(import.meta.url, function InputGroupWithButtons() {
   return () => (
-    <FieldGroup>
-      <Field>
-        <FieldLabel for="input-group-demo-button-default">Coupon</FieldLabel>
+    <div mix={field.group()}>
+      <div mix={field()}>
+        <label for="input-group-demo-button-default" mix={field.label()}>
+          Coupon
+        </label>
         <InputGroup>
           <InputGroupInput id="input-group-demo-button-default" placeholder="SPRING26" />
           <InputGroupAddon>
@@ -928,8 +984,8 @@ export const InputGroupWithButtons = clientEntry(import.meta.url, function Input
             </InputGroupButton>
           </InputGroupAddon>
         </InputGroup>
-      </Field>
-    </FieldGroup>
+      </div>
+    </div>
   )
 })
 
@@ -941,8 +997,10 @@ export const InputGroupCopyLink = clientEntry(import.meta.url, function InputGro
   let state: 'idle' | 'copied' | 'failed' = 'idle'
 
   return () => (
-    <Field>
-      <FieldLabel for="input-group-demo-link">Invoice link</FieldLabel>
+    <div mix={field()}>
+      <label for="input-group-demo-link" mix={field.label()}>
+        Invoice link
+      </label>
       <InputGroup>
         <InputGroupInput
           id="input-group-demo-link"
@@ -969,23 +1027,25 @@ export const InputGroupCopyLink = clientEntry(import.meta.url, function InputGro
           </InputGroupButton>
         </InputGroupAddon>
       </InputGroup>
-      <FieldDescription id="input-group-demo-link-status" role="status">
+      <p id="input-group-demo-link-status" role="status" mix={field.description()}>
         {state === 'copied'
           ? 'Copied to the clipboard.'
           : state === 'failed'
             ? 'The browser refused the clipboard. Select the link and copy it yourself.'
             : 'Anyone with the link can pay this invoice.'}
-      </FieldDescription>
-    </Field>
+      </p>
+    </div>
   )
 })
 
 /** Keys, a result count, a status mark, a disabled search and a loading field. */
 export const InputGroupWithKbd = clientEntry(import.meta.url, function InputGroupWithKbd() {
   return () => (
-    <FieldGroup>
-      <Field>
-        <FieldLabel for="input-group-demo-kbd">Command search</FieldLabel>
+    <div mix={field.group()}>
+      <div mix={field()}>
+        <label for="input-group-demo-kbd" mix={field.label()}>
+          Command search
+        </label>
         <InputGroup>
           <InputGroupInput id="input-group-demo-kbd" placeholder="Jump to…" />
           <InputGroupAddon>
@@ -1008,9 +1068,11 @@ export const InputGroupWithKbd = clientEntry(import.meta.url, function InputGrou
             </kbd>
           </InputGroupAddon>
         </InputGroup>
-      </Field>
-      <Field>
-        <FieldLabel for="input-group-demo-handle">Workspace handle</FieldLabel>
+      </div>
+      <div mix={field()}>
+        <label for="input-group-demo-handle" mix={field.label()}>
+          Workspace handle
+        </label>
         <InputGroup>
           <InputGroupInput
             id="input-group-demo-handle"
@@ -1023,10 +1085,10 @@ export const InputGroupWithKbd = clientEntry(import.meta.url, function InputGrou
             </span>
           </InputGroupAddon>
         </InputGroup>
-        <FieldDescription id="input-group-demo-handle-hint" mix={availableTextStyles}>
+        <p id="input-group-demo-handle-hint" mix={[field.description(), availableTextStyles]}>
           This handle is available.
-        </FieldDescription>
-      </Field>
+        </p>
+      </div>
       <InputGroup>
         <InputGroupInput type="search" aria-label="Search the documentation" placeholder="Search the documentation" />
         <InputGroupAddon>
@@ -1042,27 +1104,33 @@ export const InputGroupWithKbd = clientEntry(import.meta.url, function InputGrou
         <InputGroupAddon align="inline-end">Disabled</InputGroupAddon>
       </InputGroup>
       <div mix={columnsStyles}>
-        <Field>
-          <FieldLabel for="input-group-demo-first">First name</FieldLabel>
+        <div mix={field()}>
+          <label for="input-group-demo-first" mix={field.label()}>
+            First name
+          </label>
           <InputGroup>
             <InputGroupInput id="input-group-demo-first" placeholder="Ada" autocomplete="given-name" />
             <InputGroupAddon align="inline-end">
               <InfoIcon />
             </InputGroupAddon>
           </InputGroup>
-        </Field>
-        <Field>
-          <FieldLabel for="input-group-demo-last">Last name</FieldLabel>
+        </div>
+        <div mix={field()}>
+          <label for="input-group-demo-last" mix={field.label()}>
+            Last name
+          </label>
           <InputGroup>
             <InputGroupInput id="input-group-demo-last" placeholder="Lovelace" autocomplete="family-name" />
             <InputGroupAddon align="inline-end">
               <InfoIcon />
             </InputGroupAddon>
           </InputGroup>
-        </Field>
+        </div>
       </div>
-      <Field disabled>
-        <FieldLabel for="input-group-demo-loading">Company (checking the register)</FieldLabel>
+      <div mix={field({ disabled: true })}>
+        <label for="input-group-demo-loading" mix={field.label()}>
+          Company (checking the register)
+        </label>
         <InputGroup data-disabled="true">
           <InputGroupInput
             id="input-group-demo-loading"
@@ -1074,11 +1142,11 @@ export const InputGroupWithKbd = clientEntry(import.meta.url, function InputGrou
             <Spinner label="Checking" />
           </InputGroupAddon>
         </InputGroup>
-        <FieldDescription id="input-group-demo-loading-hint">
+        <p id="input-group-demo-loading-hint" mix={field.description()}>
           The field opens again once the check is done.
-        </FieldDescription>
-      </Field>
-    </FieldGroup>
+        </p>
+      </div>
+    </div>
   )
 })
 
@@ -1094,9 +1162,11 @@ export const InputGroupInCard = clientEntry(
         </CardHeader>
         <CardContent>
           <form id="input-group-demo-card" action={handle.props.action} method="get" mix={formStyles}>
-            <FieldGroup>
-              <Field>
-                <FieldLabel for="input-group-demo-card-email">Email address</FieldLabel>
+            <div mix={field.group()}>
+              <div mix={field()}>
+                <label for="input-group-demo-card-email" mix={field.label()}>
+                  Email address
+                </label>
                 <InputGroup>
                   <InputGroupInput
                     id="input-group-demo-card-email"
@@ -1110,9 +1180,11 @@ export const InputGroupInCard = clientEntry(
                     <MailIcon />
                   </InputGroupAddon>
                 </InputGroup>
-              </Field>
-              <Field>
-                <FieldLabel for="input-group-demo-card-website">Website</FieldLabel>
+              </div>
+              <div mix={field()}>
+                <label for="input-group-demo-card-website" mix={field.label()}>
+                  Website
+                </label>
                 <InputGroup>
                   <InputGroupAddon>
                     <InputGroupText>https://</InputGroupText>
@@ -1127,9 +1199,11 @@ export const InputGroupInCard = clientEntry(
                     <LinkIcon />
                   </InputGroupAddon>
                 </InputGroup>
-              </Field>
-              <Field>
-                <FieldLabel for="input-group-demo-card-notes">Notes for accounts payable</FieldLabel>
+              </div>
+              <div mix={field()}>
+                <label for="input-group-demo-card-notes" mix={field.label()}>
+                  Notes for accounts payable
+                </label>
                 <InputGroup>
                   <InputGroupTextarea
                     id="input-group-demo-card-notes"
@@ -1142,8 +1216,8 @@ export const InputGroupInCard = clientEntry(
                     <InputGroupText id="input-group-demo-card-notes-hint">Up to 500 characters</InputGroupText>
                   </InputGroupAddon>
                 </InputGroup>
-              </Field>
-            </FieldGroup>
+              </div>
+            </div>
           </form>
         </CardContent>
         <CardFooter>
@@ -1162,19 +1236,25 @@ export const InputGroupInCard = clientEntry(
 /** Textareas with addons above and below, buttons and a code editor's frame. */
 export const InputGroupTextareas = clientEntry(import.meta.url, function InputGroupTextareas() {
   return () => (
-    <FieldGroup>
-      <Field>
-        <FieldLabel for="input-group-demo-textarea-plain">Note (plain textarea)</FieldLabel>
+    <div mix={field.group()}>
+      <div mix={field()}>
+        <label for="input-group-demo-textarea-plain" mix={field.label()}>
+          Note (plain textarea)
+        </label>
         <textarea id="input-group-demo-textarea-plain" placeholder="Thanks for your order." mix={textarea()} />
-      </Field>
-      <Field>
-        <FieldLabel for="input-group-demo-textarea">Note (input group)</FieldLabel>
+      </div>
+      <div mix={field()}>
+        <label for="input-group-demo-textarea" mix={field.label()}>
+          Note (input group)
+        </label>
         <InputGroup>
           <InputGroupTextarea id="input-group-demo-textarea" placeholder="Thanks for your order." />
         </InputGroup>
-      </Field>
-      <Field invalid>
-        <FieldLabel for="input-group-demo-textarea-invalid">Dispute reason</FieldLabel>
+      </div>
+      <div mix={field({ invalid: true })}>
+        <label for="input-group-demo-textarea-invalid" mix={field.label()}>
+          Dispute reason
+        </label>
         <InputGroup>
           <InputGroupTextarea
             id="input-group-demo-textarea-invalid"
@@ -1186,9 +1266,11 @@ export const InputGroupTextareas = clientEntry(import.meta.url, function InputGr
           id="input-group-demo-textarea-invalid-error"
           errors={[{ message: 'Tell us what is wrong with the invoice.' }]}
         />
-      </Field>
-      <Field disabled>
-        <FieldLabel for="input-group-demo-textarea-disabled">Archived note</FieldLabel>
+      </div>
+      <div mix={field({ disabled: true })}>
+        <label for="input-group-demo-textarea-disabled" mix={field.label()}>
+          Archived note
+        </label>
         <InputGroup>
           <InputGroupTextarea
             id="input-group-demo-textarea-disabled"
@@ -1196,9 +1278,11 @@ export const InputGroupTextareas = clientEntry(import.meta.url, function InputGr
             disabled
           />
         </InputGroup>
-      </Field>
-      <Field>
-        <FieldLabel for="input-group-demo-prompt">Question (block-start)</FieldLabel>
+      </div>
+      <div mix={field()}>
+        <label for="input-group-demo-prompt" mix={field.label()}>
+          Question (block-start)
+        </label>
         <InputGroup>
           <InputGroupTextarea id="input-group-demo-prompt" />
           <InputGroupAddon align="block-start">
@@ -1206,9 +1290,11 @@ export const InputGroupTextareas = clientEntry(import.meta.url, function InputGr
             <InfoIcon />
           </InputGroupAddon>
         </InputGroup>
-      </Field>
-      <Field>
-        <FieldLabel for="input-group-demo-reply">Reply (block-end)</FieldLabel>
+      </div>
+      <div mix={field()}>
+        <label for="input-group-demo-reply" mix={field.label()}>
+          Reply (block-end)
+        </label>
         <InputGroup>
           <InputGroupTextarea id="input-group-demo-reply" placeholder="Write a reply…" />
           <InputGroupAddon align="block-end">
@@ -1218,9 +1304,11 @@ export const InputGroupTextareas = clientEntry(import.meta.url, function InputGr
             </InputGroupButton>
           </InputGroupAddon>
         </InputGroup>
-      </Field>
-      <Field>
-        <FieldLabel for="input-group-demo-comment">Comment (buttons)</FieldLabel>
+      </div>
+      <div mix={field()}>
+        <label for="input-group-demo-comment" mix={field.label()}>
+          Comment (buttons)
+        </label>
         <InputGroup>
           <InputGroupTextarea id="input-group-demo-comment" placeholder="Share your thoughts…" mix={tallStyles} />
           <InputGroupAddon align="block-end" mix={addonEndStyles}>
@@ -1230,9 +1318,11 @@ export const InputGroupTextareas = clientEntry(import.meta.url, function InputGr
             </InputGroupButton>
           </InputGroupAddon>
         </InputGroup>
-      </Field>
-      <Field>
-        <FieldLabel for="input-group-demo-code">Webhook script</FieldLabel>
+      </div>
+      <div mix={field()}>
+        <label for="input-group-demo-code" mix={field.label()}>
+          Webhook script
+        </label>
         <InputGroup>
           <InputGroupTextarea
             id="input-group-demo-code"
@@ -1257,16 +1347,18 @@ export const InputGroupTextareas = clientEntry(import.meta.url, function InputGr
             <InputGroupText>JavaScript</InputGroupText>
           </InputGroupAddon>
         </InputGroup>
-      </Field>
-    </FieldGroup>
+      </div>
+    </div>
   )
 })
 
 /** An input group joined to text in a button group. */
 export const InputGroupInButtonGroup = clientEntry(import.meta.url, function InputGroupInButtonGroup() {
   return () => (
-    <Field>
-      <FieldLabel for="input-group-demo-domain">Custom domain</FieldLabel>
+    <div mix={field()}>
+      <label for="input-group-demo-domain" mix={field.label()}>
+        Custom domain
+      </label>
       <div mix={buttonGroup()}>
         <div mix={buttonGroup.text()}>https://</div>
         <InputGroup>
@@ -1277,7 +1369,7 @@ export const InputGroupInButtonGroup = clientEntry(import.meta.url, function Inp
         </InputGroup>
         <div mix={buttonGroup.text()}>.com</div>
       </div>
-    </Field>
+    </div>
   )
 })
 
@@ -1328,8 +1420,10 @@ export const InputGroupCounter = clientEntry(import.meta.url, function InputGrou
     let over = length > limit
 
     return (
-      <Field invalid={over}>
-        <FieldLabel for="input-group-demo-counter">Message to the customer</FieldLabel>
+      <div mix={field({ invalid: over })}>
+        <label for="input-group-demo-counter" mix={field.label()}>
+          Message to the customer
+        </label>
         <InputGroup>
           <InputGroupTextarea
             id="input-group-demo-counter"
@@ -1355,7 +1449,7 @@ export const InputGroupCounter = clientEntry(import.meta.url, function InputGrou
             errors={[{ message: `Shorten the message by ${length - limit} characters.` }]}
           />
         ) : null}
-      </Field>
+      </div>
     )
   }
 })
@@ -1366,8 +1460,10 @@ export const InputGroupCounter = clientEntry(import.meta.url, function InputGrou
  */
 export const InputGroupCustomControl = clientEntry(import.meta.url, function InputGroupCustomControl() {
   return () => (
-    <Field>
-      <FieldLabel for="input-group-demo-price">Price</FieldLabel>
+    <div mix={field()}>
+      <label for="input-group-demo-price" mix={field.label()}>
+        Price
+      </label>
       <InputGroup>
         <label for="input-group-demo-currency" mix={visuallyHiddenStyles}>
           Currency
@@ -1379,6 +1475,6 @@ export const InputGroupCustomControl = clientEntry(import.meta.url, function Inp
         </select>
         <InputGroupInput id="input-group-demo-price" name="price" inputMode="decimal" placeholder="0.00" />
       </InputGroup>
-    </Field>
+    </div>
   )
 })

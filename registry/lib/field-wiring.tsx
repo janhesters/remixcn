@@ -152,12 +152,11 @@ function createModel(signal: AbortSignal): FieldModel & {
   function ordered(): Array<{ kind: FieldPartKind; id: string; tag: string }> {
     let parts = mounted()
     if (parts.length > 0) return parts.map(({ item }) => item)
-    return seen.map((part, index) => ({ kind: part.kind, tag: part.tag, id: part.id ?? predictedAt(index) }))
+    return seen.map((part, index) => ({ kind: part.kind, tag: part.tag, id: part.id ?? predictedAt(index, part.kind) }))
   }
 
   // The id the reading predicts for the part at this place among those it saw.
-  function predictedAt(index: number) {
-    let kind = seen[index].kind
+  function predictedAt(index: number, kind: FieldPartKind) {
     let without = seen.slice(0, index + 1).filter((part) => part.kind === kind && part.id === undefined)
     return predicted.get(kind)?.[without.length - 1] ?? generated(kind, 0)
   }
@@ -254,6 +253,21 @@ type PartMixin = MixinFactory<Element, []>
 
 const partTypes = new Map<unknown, FieldPartKind>()
 
+/** What a component renders as a part, from its props, or undefined when it renders none. */
+export type FieldPartReader = (props: Record<string, unknown>) => { kind: FieldPartKind; tag: string } | undefined
+
+const componentParts = new Map<unknown, FieldPartReader>()
+
+/**
+ * Lets a FieldContext read a component written in its children as the part
+ * it renders, such as an error list that renders a part only while it has
+ * messages, so the server's HTML links it too. The component's element must
+ * take the part's mixin.
+ */
+export function readsAsFieldPart(component: unknown, read: FieldPartReader) {
+  componentParts.set(component, read)
+}
+
 function partKinds(mix: unknown, found: FieldPartKind[]) {
   if (Array.isArray(mix)) {
     for (let item of mix) partKinds(item, found)
@@ -267,7 +281,8 @@ function partKinds(mix: unknown, found: FieldPartKind[]) {
 
 // Reads the parts written inline in the children, in the document's order.
 // A component's own output is unknown until it renders, so it isn't read,
-// and neither is a nested FieldContext's, whose parts are its own.
+// unless it says with readsAsFieldPart() which part it renders, and neither
+// is a nested FieldContext's, whose parts are its own.
 function collect(node: RemixNode, seen: Seen[]) {
   if (Array.isArray(node)) {
     for (let child of node) collect(child, seen)
@@ -276,19 +291,26 @@ function collect(node: RemixNode, seen: Seen[]) {
   if (node == null || typeof node !== 'object' || !('type' in node)) return
   let element = node as { type: unknown; props: Record<string, unknown> }
   if (element.type === Fragment) return collect(element.props.children as RemixNode, seen)
-  if (typeof element.type !== 'string') return
+  if (typeof element.type !== 'string') {
+    let part = componentParts.get(element.type)?.(element.props)
+    if (part) seen.push({ kind: part.kind, id: authoredId(element.props.id), tag: part.tag })
+    return
+  }
 
   let kinds: FieldPartKind[] = []
   partKinds(element.props.mix, kinds)
-  if (kinds.length > 0) seen.push({ kind: kinds[0], id: authoredId(element.props.id), tag: element.type })
+  let [kind] = kinds
+  if (kind) seen.push({ kind, id: authoredId(element.props.id), tag: element.type })
   collect(element.props.children as RemixNode, seen)
 }
 
 /**
- * Shares one field's ids with its label, control, description and error
- * parts, which take fieldLabel(), fieldControl(), fieldDescription() and
- * fieldError(). It renders nothing of its own. Without it, those mixins
- * change nothing, and native for, id and aria-describedby link the field.
+ * Shares one field's ids with the label, control, description and error
+ * parts inside it, such as Field's field.label(), field.control(),
+ * field.description() and field.error(), or fieldLabel(), fieldControl(),
+ * fieldDescription() and fieldError() here. It renders nothing of its own.
+ * Without it, those mixins change nothing, and native for, id and
+ * aria-describedby link the field.
  */
 export function FieldContext(handle: Handle<FieldContextProps, FieldModel>) {
   let model = createModel(handle.signal)

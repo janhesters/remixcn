@@ -6,17 +6,7 @@ import { css } from 'remix/component'
 
 import { badge } from '#remixcn/ui/badge.tsx'
 import { Checkbox } from '#remixcn/ui/checkbox.tsx'
-import {
-  Field,
-  FieldContent,
-  FieldDescription,
-  FieldError,
-  FieldGroup,
-  FieldLabel,
-  FieldLegend,
-  FieldSet,
-  FieldTitle,
-} from '#remixcn/ui/field.tsx'
+import { field, FieldError } from '#remixcn/ui/field.tsx'
 import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from '#remixcn/ui/native-select.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import { RadioGroup, RadioGroupItem } from '#remixcn/ui/radio-group.tsx'
@@ -30,19 +20,29 @@ const endStyles = css({ marginInlineStart: 'auto' })
 /** Labels, descriptions before or after the input, required, disabled and invalid inputs. */
 export function FieldInputs() {
   return () => (
-    <FieldGroup>
-      <Field>
-        <FieldLabel for="field-demo-basic">Company name</FieldLabel>
+    <div mix={field.group()}>
+      <div mix={field()}>
+        <label for="field-demo-basic" mix={field.label()}>
+          Company name
+        </label>
         <input id="field-demo-basic" name="company" placeholder="Acme Labs" autocomplete="organization" mix={input()} />
-      </Field>
-      <Field>
-        <FieldLabel for="field-demo-username">Username</FieldLabel>
+      </div>
+      <div mix={field()}>
+        <label for="field-demo-username" mix={field.label()}>
+          Username
+        </label>
         <input id="field-demo-username" name="username" aria-describedby="field-demo-username-hint" mix={input()} />
-        <FieldDescription id="field-demo-username-hint">Your teammates see it on shared invoices.</FieldDescription>
-      </Field>
-      <Field>
-        <FieldLabel for="field-demo-email">Email address</FieldLabel>
-        <FieldDescription id="field-demo-email-hint">We never share your email.</FieldDescription>
+        <p id="field-demo-username-hint" mix={field.description()}>
+          Your teammates see it on shared invoices.
+        </p>
+      </div>
+      <div mix={field()}>
+        <label for="field-demo-email" mix={field.label()}>
+          Email address
+        </label>
+        <p id="field-demo-email-hint" mix={field.description()}>
+          We never share your email.
+        </p>
         <input
           id="field-demo-email"
           name="email"
@@ -51,26 +51,30 @@ export function FieldInputs() {
           aria-describedby="field-demo-email-hint"
           mix={input()}
         />
-      </Field>
-      <Field>
-        <FieldLabel for="field-demo-required">
+      </div>
+      <div mix={field()}>
+        <label for="field-demo-required" mix={field.label()}>
           VAT number
           <span aria-hidden="true" mix={requiredStyles}>
             *
           </span>
-        </FieldLabel>
+        </label>
         <input id="field-demo-required" name="vat" required aria-describedby="field-demo-required-hint" mix={input()} />
-        <FieldDescription id="field-demo-required-hint">Required for invoices to companies.</FieldDescription>
-      </Field>
-      <Field>
-        <FieldLabel for="field-demo-badge">
+        <p id="field-demo-required-hint" mix={field.description()}>
+          Required for invoices to companies.
+        </p>
+      </div>
+      <div mix={field()}>
+        <label for="field-demo-badge" mix={field.label()}>
           Reference
           <span mix={[badge({ variant: 'secondary' }), endStyles]}>Recommended</span>
-        </FieldLabel>
+        </label>
         <input id="field-demo-badge" name="reference" placeholder="PO-1234" mix={input()} />
-      </Field>
-      <Field invalid>
-        <FieldLabel for="field-demo-invalid">IBAN</FieldLabel>
+      </div>
+      <div mix={field({ invalid: true })}>
+        <label for="field-demo-invalid" mix={field.label()}>
+          IBAN
+        </label>
         <input
           id="field-demo-invalid"
           name="iban"
@@ -80,9 +84,11 @@ export function FieldInputs() {
           mix={input()}
         />
         <FieldError id="field-demo-invalid-error" errors={[{ message: 'Enter all 21 characters of a Swiss IBAN.' }]} />
-      </Field>
-      <Field disabled>
-        <FieldLabel for="field-demo-disabled">Workspace</FieldLabel>
+      </div>
+      <div mix={field({ disabled: true })}>
+        <label for="field-demo-disabled" mix={field.label()}>
+          Workspace
+        </label>
         <input
           id="field-demo-disabled"
           name="workspace"
@@ -91,18 +97,22 @@ export function FieldInputs() {
           aria-describedby="field-demo-disabled-hint"
           mix={input()}
         />
-        <FieldDescription id="field-demo-disabled-hint">Your administrator sets the workspace name.</FieldDescription>
-      </Field>
-    </FieldGroup>
+        <p id="field-demo-disabled-hint" mix={field.description()}>
+          Your administrator sets the workspace name.
+        </p>
+      </div>
+    </div>
   )
 }
 
 /** Textareas with a description before or after them, invalid and disabled. */
 export function FieldTextareas() {
   return () => (
-    <FieldGroup>
-      <Field>
-        <FieldLabel for="field-demo-comments">Comments</FieldLabel>
+    <div mix={field.group()}>
+      <div mix={field()}>
+        <label for="field-demo-comments" mix={field.label()}>
+          Comments
+        </label>
         <textarea
           id="field-demo-comments"
           name="comments"
@@ -111,15 +121,23 @@ export function FieldTextareas() {
           aria-describedby="field-demo-comments-hint"
           mix={textarea()}
         />
-        <FieldDescription id="field-demo-comments-hint">Up to 500 characters.</FieldDescription>
-      </Field>
-      <Field>
-        <FieldLabel for="field-demo-bio">About your company</FieldLabel>
-        <FieldDescription id="field-demo-bio-hint">A few sentences for your customers.</FieldDescription>
+        <p id="field-demo-comments-hint" mix={field.description()}>
+          Up to 500 characters.
+        </p>
+      </div>
+      <div mix={field()}>
+        <label for="field-demo-bio" mix={field.label()}>
+          About your company
+        </label>
+        <p id="field-demo-bio-hint" mix={field.description()}>
+          A few sentences for your customers.
+        </p>
         <textarea id="field-demo-bio" name="bio" rows={4} aria-describedby="field-demo-bio-hint" mix={textarea()} />
-      </Field>
-      <Field invalid>
-        <FieldLabel for="field-demo-reason">Reason for the credit note</FieldLabel>
+      </div>
+      <div mix={field({ invalid: true })}>
+        <label for="field-demo-reason" mix={field.label()}>
+          Reason for the credit note
+        </label>
         <textarea
           id="field-demo-reason"
           name="reason"
@@ -128,9 +146,11 @@ export function FieldTextareas() {
           mix={textarea()}
         />
         <FieldError id="field-demo-reason-error" errors={[{ message: 'Say why you credit this invoice.' }]} />
-      </Field>
-      <Field disabled>
-        <FieldLabel for="field-demo-terms-text">Standard terms</FieldLabel>
+      </div>
+      <div mix={field({ disabled: true })}>
+        <label for="field-demo-terms-text" mix={field.label()}>
+          Standard terms
+        </label>
         <textarea
           id="field-demo-terms-text"
           name="terms"
@@ -138,17 +158,19 @@ export function FieldTextareas() {
           disabled
           mix={textarea()}
         />
-      </Field>
-    </FieldGroup>
+      </div>
+    </div>
   )
 }
 
 /** Native selects with descriptions, option groups, an invalid and a disabled one. */
 export function FieldNativeSelects() {
   return () => (
-    <FieldGroup>
-      <Field>
-        <FieldLabel for="field-demo-country">Country</FieldLabel>
+    <div mix={field.group()}>
+      <div mix={field()}>
+        <label for="field-demo-country" mix={field.label()}>
+          Country
+        </label>
         <NativeSelect
           id="field-demo-country"
           name="country"
@@ -160,10 +182,14 @@ export function FieldNativeSelects() {
           <NativeSelectOption value="de">Germany</NativeSelectOption>
           <NativeSelectOption value="ch">Switzerland</NativeSelectOption>
         </NativeSelect>
-        <FieldDescription id="field-demo-country-hint">Where the company is registered.</FieldDescription>
-      </Field>
-      <Field>
-        <FieldLabel for="field-demo-region">Sales region</FieldLabel>
+        <p id="field-demo-country-hint" mix={field.description()}>
+          Where the company is registered.
+        </p>
+      </div>
+      <div mix={field()}>
+        <label for="field-demo-region" mix={field.label()}>
+          Sales region
+        </label>
         <NativeSelect id="field-demo-region" name="region" defaultValue="emea">
           <NativeSelectOptGroup label="Europe">
             <NativeSelectOption value="emea">Europe, Middle East and Africa</NativeSelectOption>
@@ -174,9 +200,11 @@ export function FieldNativeSelects() {
             <NativeSelectOption value="latam">Latin America</NativeSelectOption>
           </NativeSelectOptGroup>
         </NativeSelect>
-      </Field>
-      <Field invalid>
-        <FieldLabel for="field-demo-plan">Plan</FieldLabel>
+      </div>
+      <div mix={field({ invalid: true })}>
+        <label for="field-demo-plan" mix={field.label()}>
+          Plan
+        </label>
         <NativeSelect
           id="field-demo-plan"
           name="plan"
@@ -189,70 +217,84 @@ export function FieldNativeSelects() {
           <NativeSelectOption value="pro">Pro</NativeSelectOption>
         </NativeSelect>
         <FieldError id="field-demo-plan-error" errors={[{ message: 'Choose a plan to continue.' }]} />
-      </Field>
-      <Field disabled>
-        <FieldLabel for="field-demo-locale">Language</FieldLabel>
+      </div>
+      <div mix={field({ disabled: true })}>
+        <label for="field-demo-locale" mix={field.label()}>
+          Language
+        </label>
         <NativeSelect id="field-demo-locale" name="locale" defaultValue="en" disabled>
           <NativeSelectOption value="en">English</NativeSelectOption>
           <NativeSelectOption value="de">German</NativeSelectOption>
         </NativeSelect>
-      </Field>
-    </FieldGroup>
+      </div>
+    </div>
   )
 }
 
 /** Checkboxes: before or after their label, with a description, as a card, in a field set, invalid and disabled. */
 export function FieldCheckboxes() {
   return () => (
-    <FieldGroup>
-      <Field orientation="horizontal">
+    <div mix={field.group()}>
+      <div mix={field({ orientation: 'horizontal' })}>
         <Checkbox id="field-demo-agree" name="agree" defaultChecked />
-        <FieldLabel for="field-demo-agree">I agree to the payment terms</FieldLabel>
-      </Field>
-      <Field orientation="horizontal">
-        <FieldLabel for="field-demo-copy">Send me a copy</FieldLabel>
+        <label for="field-demo-agree" mix={field.label()}>
+          I agree to the payment terms
+        </label>
+      </div>
+      <div mix={field({ orientation: 'horizontal' })}>
+        <label for="field-demo-copy" mix={field.label()}>
+          Send me a copy
+        </label>
         <Checkbox id="field-demo-copy" name="copy" />
-      </Field>
-      <Field orientation="horizontal">
+      </div>
+      <div mix={field({ orientation: 'horizontal' })}>
         <Checkbox id="field-demo-newsletter" name="newsletter" aria-describedby="field-demo-newsletter-hint" />
-        <FieldContent>
-          <FieldLabel for="field-demo-newsletter">Product updates</FieldLabel>
-          <FieldDescription id="field-demo-newsletter-hint">One email a month about new features.</FieldDescription>
-        </FieldContent>
-      </Field>
-      <FieldLabel for="field-demo-autopay">
-        <Field orientation="horizontal">
+        <div mix={field.content()}>
+          <label for="field-demo-newsletter" mix={field.label()}>
+            Product updates
+          </label>
+          <p id="field-demo-newsletter-hint" mix={field.description()}>
+            One email a month about new features.
+          </p>
+        </div>
+      </div>
+      <label for="field-demo-autopay" mix={field.label()}>
+        <div mix={field({ orientation: 'horizontal' })}>
           <Checkbox
             id="field-demo-autopay"
             name="autopay"
             aria-labelledby="field-demo-autopay-title"
             aria-describedby="field-demo-autopay-hint"
           />
-          <FieldContent>
-            <FieldTitle id="field-demo-autopay-title">Pay automatically</FieldTitle>
-            <FieldDescription id="field-demo-autopay-hint">
+          <div mix={field.content()}>
+            <div id="field-demo-autopay-title" mix={field.title()}>
+              Pay automatically
+            </div>
+            <p id="field-demo-autopay-hint" mix={field.description()}>
               We charge the card on file on each due date.
-            </FieldDescription>
-          </FieldContent>
-        </Field>
-      </FieldLabel>
-      <FieldSet>
-        <FieldLegend variant="label">Reminders</FieldLegend>
-        <FieldDescription>Choose when customers hear from you.</FieldDescription>
-        <FieldGroup data-slot="checkbox-group">
+            </p>
+          </div>
+        </div>
+      </label>
+      <fieldset mix={field.set()}>
+        <legend mix={field.legend({ variant: 'label' })}>Reminders</legend>
+        <p mix={field.description()}>Choose when customers hear from you.</p>
+        <div data-slot="checkbox-group" mix={field.group()}>
           {[
             ['before', 'Three days before the due date'],
             ['due', 'On the due date'],
             ['after', 'A week after the due date'],
           ].map(([value, text]) => (
-            <Field key={value} orientation="horizontal">
+            <div key={value} mix={field({ orientation: 'horizontal' })}>
               <Checkbox id={`field-demo-reminder-${value}`} name="reminders" value={value} />
-              <FieldLabel for={`field-demo-reminder-${value}`}>{text}</FieldLabel>
-            </Field>
+              <label for={`field-demo-reminder-${value}`} mix={field.label()}>
+                {text}
+              </label>
+            </div>
           ))}
-        </FieldGroup>
-      </FieldSet>
-      <Field orientation="horizontal" invalid>
+        </div>
+      </fieldset>
+      <div mix={field({ orientation: 'horizontal', invalid: true })}>
         <Checkbox
           id="field-demo-consent"
           name="consent"
@@ -260,16 +302,20 @@ export function FieldCheckboxes() {
           aria-invalid="true"
           aria-describedby="field-demo-consent-error"
         />
-        <FieldContent>
-          <FieldLabel for="field-demo-consent">I may send invoices by email</FieldLabel>
+        <div mix={field.content()}>
+          <label for="field-demo-consent" mix={field.label()}>
+            I may send invoices by email
+          </label>
           <FieldError id="field-demo-consent-error" errors={[{ message: 'Agree to receive invoices by email.' }]} />
-        </FieldContent>
-      </Field>
-      <Field orientation="horizontal" disabled>
+        </div>
+      </div>
+      <div mix={field({ orientation: 'horizontal', disabled: true })}>
         <Checkbox id="field-demo-sms" name="sms" disabled />
-        <FieldLabel for="field-demo-sms">Text message reminders</FieldLabel>
-      </Field>
-    </FieldGroup>
+        <label for="field-demo-sms" mix={field.label()}>
+          Text message reminders
+        </label>
+      </div>
+    </div>
   )
 }
 
@@ -281,111 +327,137 @@ const plans = [
 /** Radio groups in field sets: a plain group, choice cards, an invalid and a disabled group. */
 export function FieldRadios() {
   return () => (
-    <FieldGroup>
-      <FieldSet>
-        <FieldLegend variant="label">Billing cycle</FieldLegend>
+    <div mix={field.group()}>
+      <fieldset mix={field.set()}>
+        <legend mix={field.legend({ variant: 'label' })}>Billing cycle</legend>
         <RadioGroup name="cycle" defaultValue="monthly">
           {['Monthly', 'Yearly'].map((cycle) => (
-            <Field key={cycle} orientation="horizontal">
+            <div key={cycle} mix={field({ orientation: 'horizontal' })}>
               <RadioGroupItem id={`field-demo-cycle-${cycle}`} value={cycle.toLowerCase()} />
-              <FieldLabel for={`field-demo-cycle-${cycle}`}>{cycle}</FieldLabel>
-            </Field>
+              <label for={`field-demo-cycle-${cycle}`} mix={field.label()}>
+                {cycle}
+              </label>
+            </div>
           ))}
         </RadioGroup>
-      </FieldSet>
-      <FieldSet>
-        <FieldLegend variant="label">Plan</FieldLegend>
-        <FieldDescription>You can change it at any time.</FieldDescription>
+      </fieldset>
+      <fieldset mix={field.set()}>
+        <legend mix={field.legend({ variant: 'label' })}>Plan</legend>
+        <p mix={field.description()}>You can change it at any time.</p>
         <RadioGroup name="plan-card" defaultValue="pro">
           {plans.map((plan) => (
-            <FieldLabel key={plan.value} for={`field-demo-plan-${plan.value}`}>
-              <Field orientation="horizontal">
+            <label key={plan.value} for={`field-demo-plan-${plan.value}`} mix={field.label()}>
+              <div mix={field({ orientation: 'horizontal' })}>
                 <RadioGroupItem
                   id={`field-demo-plan-${plan.value}`}
                   value={plan.value}
                   aria-labelledby={`field-demo-plan-${plan.value}-title`}
                   aria-describedby={`field-demo-plan-${plan.value}-hint`}
                 />
-                <FieldContent>
-                  <FieldTitle id={`field-demo-plan-${plan.value}-title`}>{plan.title}</FieldTitle>
-                  <FieldDescription id={`field-demo-plan-${plan.value}-hint`}>{plan.description}</FieldDescription>
-                </FieldContent>
-              </Field>
-            </FieldLabel>
+                <div mix={field.content()}>
+                  <div id={`field-demo-plan-${plan.value}-title`} mix={field.title()}>
+                    {plan.title}
+                  </div>
+                  <p id={`field-demo-plan-${plan.value}-hint`} mix={field.description()}>
+                    {plan.description}
+                  </p>
+                </div>
+              </div>
+            </label>
           ))}
         </RadioGroup>
-      </FieldSet>
-      <FieldSet aria-describedby="field-demo-delivery-error">
-        <FieldLegend variant="label">Delivery</FieldLegend>
+      </fieldset>
+      <fieldset aria-describedby="field-demo-delivery-error" mix={field.set()}>
+        <legend mix={field.legend({ variant: 'label' })}>Delivery</legend>
         <RadioGroup name="delivery" required>
           {['Email', 'Post'].map((way) => (
-            <Field key={way} orientation="horizontal" invalid>
+            <div key={way} mix={field({ orientation: 'horizontal', invalid: true })}>
               <RadioGroupItem id={`field-demo-delivery-${way}`} value={way.toLowerCase()} aria-invalid="true" />
-              <FieldLabel for={`field-demo-delivery-${way}`}>{way}</FieldLabel>
-            </Field>
+              <label for={`field-demo-delivery-${way}`} mix={field.label()}>
+                {way}
+              </label>
+            </div>
           ))}
         </RadioGroup>
         <FieldError id="field-demo-delivery-error" errors={[{ message: 'Choose how invoices reach the customer.' }]} />
-      </FieldSet>
-      <FieldSet>
-        <FieldLegend variant="label">Archive</FieldLegend>
+      </fieldset>
+      <fieldset mix={field.set()}>
+        <legend mix={field.legend({ variant: 'label' })}>Archive</legend>
         <RadioGroup name="archive" defaultValue="year" disabled>
           {[
             ['year', 'After a year'],
             ['never', 'Never'],
           ].map(([value, text]) => (
-            <Field key={value} orientation="horizontal" disabled>
+            <div key={value} mix={field({ orientation: 'horizontal', disabled: true })}>
               <RadioGroupItem id={`field-demo-archive-${value}`} value={value} />
-              <FieldLabel for={`field-demo-archive-${value}`}>{text}</FieldLabel>
-            </Field>
+              <label for={`field-demo-archive-${value}`} mix={field.label()}>
+                {text}
+              </label>
+            </div>
           ))}
         </RadioGroup>
-      </FieldSet>
-    </FieldGroup>
+      </fieldset>
+    </div>
   )
 }
 
 /** Switches: after or before their text, in a field of their own, invalid and disabled. */
 export function FieldSwitches() {
   return () => (
-    <FieldGroup>
-      <Field orientation="horizontal">
-        <FieldContent>
-          <FieldLabel for="field-demo-pause">Pause reminders</FieldLabel>
-          <FieldDescription id="field-demo-pause-hint">
+    <div mix={field.group()}>
+      <div mix={field({ orientation: 'horizontal' })}>
+        <div mix={field.content()}>
+          <label for="field-demo-pause" mix={field.label()}>
+            Pause reminders
+          </label>
+          <p id="field-demo-pause-hint" mix={field.description()}>
             No reminders go out until you turn them back on.
-          </FieldDescription>
-        </FieldContent>
+          </p>
+        </div>
         <Switch id="field-demo-pause" name="pause" aria-describedby="field-demo-pause-hint" />
-      </Field>
-      <Field orientation="horizontal">
-        <FieldLabel for="field-demo-dark">Dark invoices</FieldLabel>
+      </div>
+      <div mix={field({ orientation: 'horizontal' })}>
+        <label for="field-demo-dark" mix={field.label()}>
+          Dark invoices
+        </label>
         <Switch id="field-demo-dark" name="dark" />
-      </Field>
-      <Field orientation="horizontal">
+      </div>
+      <div mix={field({ orientation: 'horizontal' })}>
         <Switch id="field-demo-receipts" name="receipts" defaultChecked aria-describedby="field-demo-receipts-hint" />
-        <FieldContent>
-          <FieldLabel for="field-demo-receipts">Payment receipts</FieldLabel>
-          <FieldDescription id="field-demo-receipts-hint">Email the customer when a payment arrives.</FieldDescription>
-        </FieldContent>
-      </Field>
-      <Field aria-labelledby="field-demo-portal-title">
-        <FieldTitle id="field-demo-portal-title">Customer portal</FieldTitle>
-        <FieldDescription>What customers see when they sign in.</FieldDescription>
-        <Field orientation="horizontal">
+        <div mix={field.content()}>
+          <label for="field-demo-receipts" mix={field.label()}>
+            Payment receipts
+          </label>
+          <p id="field-demo-receipts-hint" mix={field.description()}>
+            Email the customer when a payment arrives.
+          </p>
+        </div>
+      </div>
+      <div aria-labelledby="field-demo-portal-title" mix={field()}>
+        <div id="field-demo-portal-title" mix={field.title()}>
+          Customer portal
+        </div>
+        <p mix={field.description()}>What customers see when they sign in.</p>
+        <div mix={field({ orientation: 'horizontal' })}>
           <Switch id="field-demo-portal-history" name="history" defaultChecked />
-          <FieldLabel for="field-demo-portal-history">Show past invoices</FieldLabel>
-        </Field>
-        <Field orientation="horizontal">
+          <label for="field-demo-portal-history" mix={field.label()}>
+            Show past invoices
+          </label>
+        </div>
+        <div mix={field({ orientation: 'horizontal' })}>
           <Switch id="field-demo-portal-notes" name="notes" />
-          <FieldLabel for="field-demo-portal-notes">Show internal notes</FieldLabel>
-        </Field>
-      </Field>
-      <Field orientation="horizontal" invalid>
-        <FieldContent>
-          <FieldLabel for="field-demo-autocharge">Charge automatically</FieldLabel>
+          <label for="field-demo-portal-notes" mix={field.label()}>
+            Show internal notes
+          </label>
+        </div>
+      </div>
+      <div mix={field({ orientation: 'horizontal', invalid: true })}>
+        <div mix={field.content()}>
+          <label for="field-demo-autocharge" mix={field.label()}>
+            Charge automatically
+          </label>
           <FieldError id="field-demo-autocharge-error" errors={[{ message: 'Add a card before you turn this on.' }]} />
-        </FieldContent>
+        </div>
         <Switch
           id="field-demo-autocharge"
           name="autocharge"
@@ -393,29 +465,39 @@ export function FieldSwitches() {
           aria-invalid="true"
           aria-describedby="field-demo-autocharge-error"
         />
-      </Field>
-      <Field orientation="horizontal" disabled>
-        <FieldContent>
-          <FieldLabel for="field-demo-sso">Single sign-on</FieldLabel>
-          <FieldDescription id="field-demo-sso-hint">Available on the Pro plan.</FieldDescription>
-        </FieldContent>
+      </div>
+      <div mix={field({ orientation: 'horizontal', disabled: true })}>
+        <div mix={field.content()}>
+          <label for="field-demo-sso" mix={field.label()}>
+            Single sign-on
+          </label>
+          <p id="field-demo-sso-hint" mix={field.description()}>
+            Available on the Pro plan.
+          </p>
+        </div>
         <Switch id="field-demo-sso" name="sso" disabled aria-describedby="field-demo-sso-hint" />
-      </Field>
-    </FieldGroup>
+      </div>
+    </div>
   )
 }
 
 /** Sliders that their labels name, with a description, invalid and disabled. */
 export function FieldSliders() {
   return () => (
-    <FieldGroup>
-      <Field>
-        <FieldLabel for="field-demo-volume">Reminder volume</FieldLabel>
+    <div mix={field.group()}>
+      <div mix={field()}>
+        <label for="field-demo-volume" mix={field.label()}>
+          Reminder volume
+        </label>
         <Slider id="field-demo-volume" name="volume" defaultValue={50} max={100} step={1} />
-      </Field>
-      <Field>
-        <FieldLabel for="field-demo-quality">Scan quality</FieldLabel>
-        <FieldDescription id="field-demo-quality-hint">Higher quality makes larger files.</FieldDescription>
+      </div>
+      <div mix={field()}>
+        <label for="field-demo-quality" mix={field.label()}>
+          Scan quality
+        </label>
+        <p id="field-demo-quality-hint" mix={field.description()}>
+          Higher quality makes larger files.
+        </p>
         <Slider
           id="field-demo-quality"
           name="quality"
@@ -425,11 +507,13 @@ export function FieldSliders() {
           max={600}
           step={150}
         />
-      </Field>
-      <Field disabled>
-        <FieldLabel for="field-demo-limit">Credit limit</FieldLabel>
+      </div>
+      <div mix={field({ disabled: true })}>
+        <label for="field-demo-limit" mix={field.label()}>
+          Credit limit
+        </label>
         <Slider id="field-demo-limit" name="limit" defaultValue={40} max={100} disabled />
-      </Field>
-    </FieldGroup>
+      </div>
+    </div>
   )
 }
