@@ -3,6 +3,6 @@
   "type": "registry:ui",
   "title": "Input Group",
   "description": "One box around a native input or textarea with addons, text and buttons, which draws its focus ring and invalid state.",
-  "registryDependencies": ["@remixcn/button", "@remixcn/input", "@remixcn/styles", "@remixcn/textarea", "@remixcn/theme"],
+  "registryDependencies": ["@remixcn/input-group-mixins", "@remixcn/theme"],
   "files": [{ "path": "registry/ui/input-group.tsx", "type": "registry:ui", "target": "@ui/input-group.tsx" }]
 }

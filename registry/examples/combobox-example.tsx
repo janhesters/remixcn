@@ -29,7 +29,7 @@ import type { ComboboxInputValueChangeDetails } from '#remixcn/ui/combobox.tsx'
 import { dialog } from '#remixcn/ui/dialog.tsx'
 import { field, FieldError } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
-import { InputGroup, InputGroupAddon, InputGroupInput } from '#remixcn/ui/input-group.tsx'
+import { inputGroup } from '#remixcn/ui/input-group.tsx'
 import { item } from '#remixcn/ui/item.tsx'
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '#remixcn/ui/select.tsx'
 
@@ -409,14 +409,14 @@ export const ComboboxInPopup = clientEntry(import.meta.url, function ComboboxInP
   )
 })
 
-/** An icon before the text, as an InputGroupAddon in ComboboxInput. */
+/** An icon before the text, as an inputGroup.addon() in ComboboxInput. */
 export const ComboboxInputAddon = clientEntry(import.meta.url, function ComboboxInputAddon() {
   return () => (
     <Combobox items={timezones}>
       <ComboboxInput aria-label="Time zone, with an icon" placeholder="Select a timezone" mix={fieldWidth}>
-        <InputGroupAddon>
+        <div mix={inputGroup.addon()}>
           <GlobeIcon />
-        </InputGroupAddon>
+        </div>
       </ComboboxInput>
       {/* shadcn's list lines up with the input and moves 28px back to the group's start. This one lines up with the group. */}
       <ComboboxContent mix={addonListWidth}>
@@ -643,7 +643,7 @@ const otherItems = [
   ...frameworks.map((framework) => ({ label: framework, value: framework.toLowerCase() })),
 ]
 
-/** A combobox beside a Select, a button, an Input and an InputGroup of the same height. */
+/** A combobox beside a Select, a button, an Input and an input group of the same height. */
 export const ComboboxWithOtherInputs = clientEntry(import.meta.url, function ComboboxWithOtherInputs() {
   return () => (
     <div mix={rowStyles}>
@@ -673,12 +673,12 @@ export const ComboboxWithOtherInputs = clientEntry(import.meta.url, function Com
         <ChevronDownIcon />
       </button>
       <input aria-label="Framework, input" placeholder="Select a framework" mix={[input(), otherWidth]} />
-      <InputGroup mix={otherWidth}>
-        <InputGroupInput aria-label="Framework, input group" placeholder="Select a framework" />
-        <InputGroupAddon align="inline-end">
+      <div mix={[inputGroup(), otherWidth]}>
+        <input aria-label="Framework, input group" placeholder="Select a framework" mix={inputGroup.control()} />
+        <div mix={inputGroup.addon({ align: 'inline-end' })}>
           <ChevronDownIcon />
-        </InputGroupAddon>
-      </InputGroup>
+        </div>
+      </div>
     </div>
   )
 })

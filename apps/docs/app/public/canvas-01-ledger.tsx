@@ -26,7 +26,7 @@ import {
   DropdownMenuTrigger,
 } from '../../../../registry/ui/dropdown-menu.tsx'
 import { field } from '../../../../registry/ui/field.tsx'
-import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from '../../../../registry/ui/input-group.tsx'
+import { inputGroup } from '../../../../registry/ui/input-group.tsx'
 import { item } from '../../../../registry/ui/item.tsx'
 import { nativeSelect } from '../../../../registry/ui/native-select.tsx'
 import { Progress } from '../../../../registry/ui/progress.tsx'
@@ -196,12 +196,12 @@ export function SavingsTargets() {
               <label for="c01-invest-amount" mix={field.label()}>
                 Amount to Invest
               </label>
-              <InputGroup>
-                <InputGroupAddon>
-                  <InputGroupText>$</InputGroupText>
-                </InputGroupAddon>
-                <InputGroupInput id="c01-invest-amount" defaultValue="1,000.00" autocomplete="off" />
-              </InputGroup>
+              <div mix={inputGroup()}>
+                <div mix={inputGroup.addon()}>
+                  <span mix={inputGroup.text()}>$</span>
+                </div>
+                <input id="c01-invest-amount" defaultValue="1,000.00" autocomplete="off" mix={inputGroup.control()} />
+              </div>
             </div>
             <div mix={field()}>
               <label for="c01-invest-type" mix={field.label()}>
@@ -519,12 +519,16 @@ export function ReleaseCatalog() {
     <Card aria-label="Holdings">
       <CardHeader>
         <div mix={styles.toolbar}>
-          <InputGroup mix={styles.search}>
-            <InputGroupAddon>
+          <div mix={[inputGroup(), styles.search]}>
+            <div mix={inputGroup.addon()}>
               <SearchIcon />
-            </InputGroupAddon>
-            <InputGroupInput aria-label="Search holdings" placeholder="Search holdings or tickers..." />
-          </InputGroup>
+            </div>
+            <input
+              aria-label="Search holdings"
+              placeholder="Search holdings or tickers..."
+              mix={inputGroup.control()}
+            />
+          </div>
           <ToggleGroup aria-label="Holding type" defaultValue={['etfs']} variant="outline" spacing={1}>
             <ToggleGroupItem value="stocks">Stocks</ToggleGroupItem>
             <ToggleGroupItem value="etfs">ETFs</ToggleGroupItem>

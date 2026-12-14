@@ -26,7 +26,7 @@ import {
 } from '../../../../registry/ui/dropdown-menu.tsx'
 import { field } from '../../../../registry/ui/field.tsx'
 import { input } from '../../../../registry/ui/input.tsx'
-import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from '../../../../registry/ui/input-group.tsx'
+import { inputGroup } from '../../../../registry/ui/input-group.tsx'
 import { item } from '../../../../registry/ui/item.tsx'
 import { RadioGroup, RadioGroupItem } from '../../../../registry/ui/radio-group.tsx'
 import {
@@ -417,14 +417,14 @@ export const UiElements = clientEntry(import.meta.url, function UiElements(handl
         <Slider aria-label="Slider" defaultValue={500} min={0} max={1000} step={10} />
         <div mix={field.group()}>
           <div mix={field()}>
-            <InputGroup>
-              <InputGroupInput aria-label="Name" autocomplete="off" placeholder="Name" />
-              <InputGroupAddon align="inline-end">
-                <InputGroupText>
+            <div mix={inputGroup()}>
+              <input aria-label="Name" autocomplete="off" placeholder="Name" mix={inputGroup.control()} />
+              <div mix={inputGroup.addon({ align: 'inline-end' })}>
+                <span mix={inputGroup.text()}>
                   <SearchIcon />
-                </InputGroupText>
-              </InputGroupAddon>
-            </InputGroup>
+                </span>
+              </div>
+            </div>
           </div>
           <div mix={field()}>
             <textarea aria-label="Message" placeholder="Message" mix={[textarea(), styles.noResize]} />

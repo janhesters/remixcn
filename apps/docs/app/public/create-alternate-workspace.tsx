@@ -34,7 +34,7 @@ import {
 } from '../../../../registry/ui/empty.tsx'
 import { field } from '../../../../registry/ui/field.tsx'
 import { input } from '../../../../registry/ui/input.tsx'
-import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '../../../../registry/ui/input-group.tsx'
+import { inputGroup } from '../../../../registry/ui/input-group.tsx'
 import { item } from '../../../../registry/ui/item.tsx'
 import { kbd } from '../../../../registry/ui/kbd.tsx'
 import {
@@ -228,26 +228,28 @@ function CopyField(
         <label for={id} mix={[field.label(), hideLabel ? styles.hiddenLabel : undefined]}>
           {label}
         </label>
-        <InputGroup>
-          <InputGroupInput id={id} readOnly defaultValue={value} />
-          <InputGroupAddon align="inline-end">
-            <InputGroupButton
-              size="icon-xs"
+        <div mix={inputGroup()}>
+          <input id={id} readOnly defaultValue={value} mix={inputGroup.control()} />
+          <div mix={inputGroup.addon({ align: 'inline-end' })}>
+            <button
               aria-label={state === 'copied' ? `Copied ${label}` : `Copy ${label}`}
-              mix={on('click', async (_event, signal) => {
-                try {
-                  await navigator.clipboard.writeText(value)
-                  state = 'copied'
-                } catch {
-                  state = 'failed'
-                }
-                if (!signal.aborted) void handle.update()
-              })}
+              mix={[
+                inputGroup.button({ size: 'icon-xs' }),
+                on('click', async (_event, signal) => {
+                  try {
+                    await navigator.clipboard.writeText(value)
+                    state = 'copied'
+                  } catch {
+                    state = 'failed'
+                  }
+                  if (!signal.aborted) void handle.update()
+                }),
+              ]}
             >
               {state === 'copied' ? <CheckIcon /> : <CopyIcon />}
-            </InputGroupButton>
-          </InputGroupAddon>
-        </InputGroup>
+            </button>
+          </div>
+        </div>
         <p role="status" mix={field.description()}>
           {state === 'copied'
             ? 'Copied to the clipboard.'
@@ -1096,20 +1098,21 @@ export const NotFound = clientEntry(import.meta.url, function NotFound(handle: H
                 }),
               ]}
             >
-              <InputGroup>
-                <InputGroupInput
+              <div mix={inputGroup()}>
+                <input
                   name="q"
                   aria-label="Search pages"
                   autocomplete="off"
                   placeholder="Try searching for pages..."
+                  mix={inputGroup.control()}
                 />
-                <InputGroupAddon>
+                <div mix={inputGroup.addon()}>
                   <SearchIcon />
-                </InputGroupAddon>
-                <InputGroupAddon align="inline-end">
+                </div>
+                <div mix={inputGroup.addon({ align: 'inline-end' })}>
                   <kbd mix={kbd()}>/</kbd>
-                </InputGroupAddon>
-              </InputGroup>
+                </div>
+              </div>
             </form>
             <button
               mix={[

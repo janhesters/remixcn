@@ -12,7 +12,7 @@ import { buttonGroup } from '#remixcn/ui/button-group.tsx'
 import { field } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import type { InputType } from '#remixcn/ui/input.tsx'
-import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from '#remixcn/ui/input-group.tsx'
+import { inputGroup } from '#remixcn/ui/input-group.tsx'
 import { nativeSelect } from '#remixcn/ui/native-select.tsx'
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '#remixcn/ui/select.tsx'
 
@@ -270,15 +270,15 @@ export const InputInputGroup = clientEntry(import.meta.url, function InputInputG
       <label for="input-group-url" mix={field.label()}>
         Website URL
       </label>
-      <InputGroup>
-        <InputGroupInput id="input-group-url" name="website" placeholder="example.com" />
-        <InputGroupAddon>
-          <InputGroupText>https://</InputGroupText>
-        </InputGroupAddon>
-        <InputGroupAddon align="inline-end">
+      <div mix={inputGroup()}>
+        <input id="input-group-url" name="website" placeholder="example.com" mix={inputGroup.control()} />
+        <div mix={inputGroup.addon()}>
+          <span mix={inputGroup.text()}>https://</span>
+        </div>
+        <div mix={inputGroup.addon({ align: 'inline-end' })}>
           <InfoIcon />
-        </InputGroupAddon>
-      </InputGroup>
+        </div>
+      </div>
     </div>
   )
 })

@@ -13,7 +13,7 @@ import { Calendar } from '#remixcn/ui/calendar.tsx'
 import type { CalendarLabels, DateRange } from '#remixcn/ui/calendar.tsx'
 import { Card, CardContent, CardFooter } from '#remixcn/ui/card.tsx'
 import { field } from '#remixcn/ui/field.tsx'
-import { InputGroup, InputGroupAddon, InputGroupInput } from '#remixcn/ui/input-group.tsx'
+import { inputGroup } from '#remixcn/ui/input-group.tsx'
 import { Popover, PopoverContent, PopoverTrigger } from '#remixcn/ui/popover.tsx'
 
 // Each example is a client entry, so its calendar runs in the browser. Pass
@@ -194,23 +194,35 @@ export const CalendarWithTime = clientEntry(
               <label for={from} mix={field.label()}>
                 Start Time
               </label>
-              <InputGroup>
-                <InputGroupInput id={from} type="time" step={1} defaultValue="10:30:00" mix={timeInputStyles} />
-                <InputGroupAddon>
+              <div mix={inputGroup()}>
+                <input
+                  id={from}
+                  type="time"
+                  step={1}
+                  defaultValue="10:30:00"
+                  mix={[inputGroup.control(), timeInputStyles]}
+                />
+                <div mix={inputGroup.addon()}>
                   <ClockIcon />
-                </InputGroupAddon>
-              </InputGroup>
+                </div>
+              </div>
             </div>
             <div mix={field()}>
               <label for={to} mix={field.label()}>
                 End Time
               </label>
-              <InputGroup>
-                <InputGroupInput id={to} type="time" step={1} defaultValue="12:30:00" mix={timeInputStyles} />
-                <InputGroupAddon>
+              <div mix={inputGroup()}>
+                <input
+                  id={to}
+                  type="time"
+                  step={1}
+                  defaultValue="12:30:00"
+                  mix={[inputGroup.control(), timeInputStyles]}
+                />
+                <div mix={inputGroup.addon()}>
                   <ClockIcon />
-                </InputGroupAddon>
-              </InputGroup>
+                </div>
+              </div>
             </div>
           </div>
         </CardFooter>

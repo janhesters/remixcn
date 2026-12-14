@@ -10,7 +10,7 @@ import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
 import { buttonGroup } from '#remixcn/ui/button-group.tsx'
-import { InputGroup, InputGroupAddon, InputGroupInput } from '#remixcn/ui/input-group.tsx'
+import { inputGroup } from '#remixcn/ui/input-group.tsx'
 import { kbd } from '#remixcn/ui/kbd.tsx'
 import { tooltip } from '#remixcn/ui/tooltip.tsx'
 
@@ -173,16 +173,16 @@ export const KbdTooltip = clientEntry(import.meta.url, function KbdTooltip() {
 export function KbdInputGroup() {
   return () => (
     <div mix={inputGroupStyles}>
-      <InputGroup>
-        <InputGroupInput type="search" name="q" aria-label="Search" placeholder="Search..." />
-        <InputGroupAddon>
+      <div mix={inputGroup()}>
+        <input type="search" name="q" aria-label="Search" placeholder="Search..." mix={inputGroup.control()} />
+        <div mix={inputGroup.addon()}>
           <SearchIcon />
-        </InputGroupAddon>
-        <InputGroupAddon align="inline-end">
+        </div>
+        <div mix={inputGroup.addon({ align: 'inline-end' })}>
           <Key symbol="⌘" name="Command" />
           <kbd mix={kbd()}>K</kbd>
-        </InputGroupAddon>
-      </InputGroup>
+        </div>
+      </div>
     </div>
   )
 }

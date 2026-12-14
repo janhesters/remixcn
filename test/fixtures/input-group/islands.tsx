@@ -6,14 +6,7 @@ import { clientEntry, css, ref } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { field, FieldError } from '#remixcn/ui/field.tsx'
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupButton,
-  InputGroupInput,
-  InputGroupText,
-  InputGroupTextarea,
-} from '#remixcn/ui/input-group.tsx'
+import { inputGroup } from '#remixcn/ui/input-group.tsx'
 import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot, REGEXP_ONLY_DIGITS } from '#remixcn/ui/input-otp.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { Spinner } from '#remixcn/ui/spinner.tsx'
@@ -76,57 +69,56 @@ export const ThemePanel = clientEntry(
               <label for={id('website')} mix={field.label()}>
                 Website
               </label>
-              <InputGroup>
-                <InputGroupAddon>
-                  <InputGroupText>https://</InputGroupText>
-                </InputGroupAddon>
-                <InputGroupInput id={id('website')} placeholder="acme.example" />
-                <InputGroupAddon align="inline-end">
-                  <InputGroupButton variant="secondary">Check</InputGroupButton>
-                </InputGroupAddon>
-              </InputGroup>
+              <div mix={inputGroup()}>
+                <div mix={inputGroup.addon()}>
+                  <span mix={inputGroup.text()}>https://</span>
+                </div>
+                <input id={id('website')} placeholder="acme.example" mix={inputGroup.control()} />
+                <div mix={inputGroup.addon({ align: 'inline-end' })}>
+                  <button mix={inputGroup.button({ variant: 'secondary' })}>Check</button>
+                </div>
+              </div>
             </div>
             <div mix={field({ invalid: true })}>
               <label for={id('amount')} mix={field.label()}>
                 Amount
               </label>
-              <InputGroup>
-                <InputGroupInput
+              <div mix={inputGroup()}>
+                <input
                   id={id('amount')}
                   defaultValue="-20"
                   aria-invalid={true}
                   aria-describedby={id('amount-error')}
+                  mix={inputGroup.control()}
                 />
-                <InputGroupAddon>
-                  <InputGroupText>CHF</InputGroupText>
-                </InputGroupAddon>
-              </InputGroup>
+                <div mix={inputGroup.addon()}>
+                  <span mix={inputGroup.text()}>CHF</span>
+                </div>
+              </div>
               <FieldError id={id('amount-error')} errors={[{ message: 'Enter an amount above zero.' }]} />
             </div>
             <div mix={field()}>
               <label for={id('note')} mix={field.label()}>
                 Note
               </label>
-              <InputGroup>
-                <InputGroupTextarea id={id('note')} placeholder="Thanks for your order." />
-                <InputGroupAddon align="block-end">
-                  <InputGroupText mix={fillStyles}>0/280</InputGroupText>
-                  <InputGroupButton variant="default" size="sm">
-                    Send
-                  </InputGroupButton>
-                </InputGroupAddon>
-              </InputGroup>
+              <div mix={inputGroup()}>
+                <textarea id={id('note')} placeholder="Thanks for your order." mix={inputGroup.control()} />
+                <div mix={inputGroup.addon({ align: 'block-end' })}>
+                  <span mix={[inputGroup.text(), fillStyles]}>0/280</span>
+                  <button mix={inputGroup.button({ variant: 'default', size: 'sm' })}>Send</button>
+                </div>
+              </div>
             </div>
             <div mix={field({ disabled: true })}>
               <label for={id('loading')} mix={field.label()}>
                 Company
               </label>
-              <InputGroup data-disabled="true">
-                <InputGroupInput id={id('loading')} defaultValue="Acme Labs" disabled />
-                <InputGroupAddon align="inline-end">
+              <div data-disabled="true" mix={inputGroup()}>
+                <input id={id('loading')} defaultValue="Acme Labs" disabled mix={inputGroup.control()} />
+                <div mix={inputGroup.addon({ align: 'inline-end' })}>
                   <Spinner label="Checking" />
-                </InputGroupAddon>
-              </InputGroup>
+                </div>
+              </div>
             </div>
             <div mix={field()}>
               <label for={id('code')} mix={field.label()}>
@@ -176,27 +168,25 @@ export const RightToLeft = clientEntry(import.meta.url, function RightToLeft() {
           <label for="rtl-search" mix={field.label()}>
             بحث
           </label>
-          <InputGroup>
-            <InputGroupInput id="rtl-search" placeholder="بحث..." />
-            <InputGroupAddon>
-              <InputGroupText>الفواتير</InputGroupText>
-            </InputGroupAddon>
-            <InputGroupAddon align="inline-end">١٢ نتيجة</InputGroupAddon>
-          </InputGroup>
+          <div mix={inputGroup()}>
+            <input id="rtl-search" placeholder="بحث..." mix={inputGroup.control()} />
+            <div mix={inputGroup.addon()}>
+              <span mix={inputGroup.text()}>الفواتير</span>
+            </div>
+            <div mix={inputGroup.addon({ align: 'inline-end' })}>١٢ نتيجة</div>
+          </div>
         </div>
         <div mix={field()}>
           <label for="rtl-comment" mix={field.label()}>
             تعليق
           </label>
-          <InputGroup>
-            <InputGroupTextarea id="rtl-comment" placeholder="اكتب تعليقًا..." />
-            <InputGroupAddon align="block-end">
-              <InputGroupText mix={fillStyles}>٠/٢٨٠</InputGroupText>
-              <InputGroupButton variant="default" size="sm">
-                نشر
-              </InputGroupButton>
-            </InputGroupAddon>
-          </InputGroup>
+          <div mix={inputGroup()}>
+            <textarea id="rtl-comment" placeholder="اكتب تعليقًا..." mix={inputGroup.control()} />
+            <div mix={inputGroup.addon({ align: 'block-end' })}>
+              <span mix={[inputGroup.text(), fillStyles]}>٠/٢٨٠</span>
+              <button mix={inputGroup.button({ variant: 'default', size: 'sm' })}>نشر</button>
+            </div>
+          </div>
         </div>
         <div mix={field()}>
           <label for="rtl-code" mix={field.label()}>
@@ -221,12 +211,12 @@ export const Overrides = clientEntry(import.meta.url, function Overrides() {
           <label for="override-brand-search" mix={field.label()}>
             Brand ring
           </label>
-          <InputGroup>
-            <InputGroupInput id="override-brand-search" placeholder="--ring in @layer app" />
-            <InputGroupAddon align="inline-end">
-              <InputGroupButton variant="default">Go</InputGroupButton>
-            </InputGroupAddon>
-          </InputGroup>
+          <div mix={inputGroup()}>
+            <input id="override-brand-search" placeholder="--ring in @layer app" mix={inputGroup.control()} />
+            <div mix={inputGroup.addon({ align: 'inline-end' })}>
+              <button mix={inputGroup.button({ variant: 'default' })}>Go</button>
+            </div>
+          </div>
         </div>
         <div mix={field()}>
           <label for="override-brand-code" mix={field.label()}>
@@ -242,15 +232,15 @@ export const Overrides = clientEntry(import.meta.url, function Overrides() {
           <label for="override-narrow" mix={field.label()}>
             accounts-receivable@example.com
           </label>
-          <InputGroup>
-            <InputGroupAddon>
-              <InputGroupText>Forward to</InputGroupText>
-            </InputGroupAddon>
-            <InputGroupInput id="override-narrow" aria-describedby="override-narrow-hint" />
-            <InputGroupAddon align="inline-end">
-              <InputGroupButton variant="secondary">Verify</InputGroupButton>
-            </InputGroupAddon>
-          </InputGroup>
+          <div mix={inputGroup()}>
+            <div mix={inputGroup.addon()}>
+              <span mix={inputGroup.text()}>Forward to</span>
+            </div>
+            <input id="override-narrow" aria-describedby="override-narrow-hint" mix={inputGroup.control()} />
+            <div mix={inputGroup.addon({ align: 'inline-end' })}>
+              <button mix={inputGroup.button({ variant: 'secondary' })}>Verify</button>
+            </div>
+          </div>
           <p id="override-narrow-hint" mix={field.description()}>
             The parts wrap inside 16rem.
           </p>

@@ -10,19 +10,20 @@ Two menus for a message to an agent: one picks the model it runs, grouped by pro
 
 ```tsx
 import { ModelEffortSelector, ModelSelector } from '#remixcn/components/model-selector.tsx'
+import { inputGroup } from '#remixcn/ui/input-group.tsx'
 
 const providers = [
   { name: 'OpenAI', models: [{ id: 'gpt-5', name: 'GPT-5' }, { id: 'gpt-5-mini', name: 'GPT-5 mini' }] },
   { name: 'Anthropic', models: [{ id: 'claude-sonnet-4-5', name: 'Claude Sonnet 4.5' }] },
 ]
 
-<InputGroupAddon align="block-end">
+<div mix={inputGroup.addon({ align: 'block-end' })}>
   <ModelSelector providers={providers} name="model" />
   <ModelEffortSelector name="effort" defaultValue="medium" />
-  <InputGroupButton type="submit" size="icon-sm" variant="default" aria-label="Send">
+  <button type="submit" aria-label="Send" mix={inputGroup.button({ size: 'icon-sm', variant: 'default' })}>
     <ArrowUpIcon />
-  </InputGroupButton>
-</InputGroupAddon>
+  </button>
+</div>
 ```
 
 You supply the models and the efforts. With a `name`, each menu adds a hidden input to the form around it, so the choice goes with the message. The menus run inside your client entry, as `ModelSelectorExample` does, or inside Prompt Input. Before that, and without JavaScript, the buttons are disabled: they show the starting choices, which the hidden inputs send, since a choice couldn't reach the form yet. A disabled button doesn't open its menu natively either.

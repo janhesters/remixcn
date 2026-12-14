@@ -1,0 +1,8 @@
+{
+  "name": "input-group-mixins",
+  "type": "registry:lib",
+  "title": "Input Group mixins",
+  "description": "The inputGroup() mixin, with inputGroup.control(), inputGroup.addon(), inputGroup.text() and inputGroup.button(), that the Input Group entry exposes: it draws one box around the native input or textarea you render, with its addons, text and buttons, and focuses the control on a press.",
+  "registryDependencies": ["@remixcn/button", "@remixcn/input", "@remixcn/styles", "@remixcn/theme"],
+  "files": [{ "path": "registry/lib/input-group-mixins.ts", "type": "registry:lib", "target": "@lib/input-group-mixins.ts" }]
+}

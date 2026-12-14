@@ -13,7 +13,7 @@ import { button } from '#remixcn/ui/button.tsx'
 import type { ButtonOptions } from '#remixcn/ui/button.tsx'
 import { codeBlock, CodeBlockContent } from '#remixcn/ui/code-block.tsx'
 import type { CodeBlockCopyOptions } from '#remixcn/ui/code-block.tsx'
-import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupTextarea } from '#remixcn/ui/input-group.tsx'
+import { inputGroup } from '#remixcn/ui/input-group.tsx'
 import { Message, MessageContent, MessageFooter } from '#remixcn/ui/message.tsx'
 import { tooltip } from '#remixcn/ui/tooltip.tsx'
 
@@ -604,16 +604,17 @@ export const AiMessageDemo = clientEntry(import.meta.url, function AiMessageDemo
         onRetry={stream}
       />
       <form aria-label="Ask the agent" mix={[formStyles, on<HTMLFormElement, 'submit'>('submit', send)]}>
-        <InputGroup>
+        <div mix={inputGroup()}>
           <label for={promptId} mix={visuallyHiddenStyles}>
             Message
           </label>
-          <InputGroupTextarea
+          <textarea
             id={promptId}
             name="prompt"
             rows={2}
             placeholder="Ask the agent to change your code…"
             mix={[
+              inputGroup.control(),
               promptStyles,
               ref<HTMLTextAreaElement>((node, signal) => {
                 field = node
@@ -634,20 +635,20 @@ export const AiMessageDemo = clientEntry(import.meta.url, function AiMessageDemo
               }),
             ]}
           />
-          <InputGroupAddon align="block-end">
-            <InputGroupButton
+          <div mix={inputGroup.addon({ align: 'block-end' })}>
+            <button
               type="submit"
-              size="icon-sm"
-              variant="default"
               aria-label="Send"
               disabled={!canSend || streaming}
-              focusableWhenDisabled
-              mix={sendStyles}
+              mix={[
+                inputGroup.button({ size: 'icon-sm', variant: 'default', focusableWhenDisabled: true }),
+                sendStyles,
+              ]}
             >
               <ArrowUpIcon />
-            </InputGroupButton>
-          </InputGroupAddon>
-        </InputGroup>
+            </button>
+          </div>
+        </div>
       </form>
     </div>
   )

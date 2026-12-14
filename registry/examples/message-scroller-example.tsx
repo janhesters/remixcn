@@ -29,7 +29,7 @@ import {
 } from '#remixcn/ui/dropdown-menu.tsx'
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '#remixcn/ui/empty.tsx'
 import { hoverCard } from '#remixcn/ui/hover-card.tsx'
-import { InputGroup, InputGroupAddon, InputGroupButton } from '#remixcn/ui/input-group.tsx'
+import { inputGroup } from '#remixcn/ui/input-group.tsx'
 import { marker } from '#remixcn/ui/marker.tsx'
 import { Message, MessageContent, MessageHeader } from '#remixcn/ui/message.tsx'
 import {
@@ -561,11 +561,11 @@ function Composer(handle: Handle<{ chat: Chat; empty: string; children?: RemixNo
           }),
         ]}
       >
-        <InputGroup aria-label="Next message">
+        <div aria-label="Next message" mix={inputGroup()}>
           <div mix={styles.queued}>
             <span data-status={chat.status}>{next ? next.text : <span mix={styles.muted}>{empty}</span>}</span>
           </div>
-          <InputGroupAddon align="block-end" mix={styles.addon}>
+          <div mix={[inputGroup.addon({ align: 'block-end' }), styles.addon]}>
             <DropdownMenu>
               <DropdownMenuTrigger aria-label="Add files" mix={button({ variant: 'outline', size: 'icon-sm' })}>
                 <PlusIcon />
@@ -591,19 +591,19 @@ function Composer(handle: Handle<{ chat: Chat; empty: string; children?: RemixNo
               </DropdownMenuContent>
             </DropdownMenu>
             {children}
-            <InputGroupButton
+            <button
               type="submit"
-              variant="default"
-              size="icon-sm"
               aria-label="Send"
               disabled={!next || chat.busy}
-              focusableWhenDisabled
-              mix={styles.end}
+              mix={[
+                inputGroup.button({ variant: 'default', size: 'icon-sm', focusableWhenDisabled: true }),
+                styles.end,
+              ]}
             >
               <ArrowUpIcon />
-            </InputGroupButton>
-          </InputGroupAddon>
-        </InputGroup>
+            </button>
+          </div>
+        </div>
       </form>
     )
   }

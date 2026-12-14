@@ -52,7 +52,7 @@ import {
 } from '../../../../registry/ui/empty.tsx'
 import { field } from '../../../../registry/ui/field.tsx'
 import { input } from '../../../../registry/ui/input.tsx'
-import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from '../../../../registry/ui/input-group.tsx'
+import { inputGroup } from '../../../../registry/ui/input-group.tsx'
 import { item } from '../../../../registry/ui/item.tsx'
 import { label } from '../../../../registry/ui/label.tsx'
 import { Progress } from '../../../../registry/ui/progress.tsx'
@@ -409,12 +409,12 @@ export function TransferFunds() {
             <label for="c01-transfer-amount" mix={field.label()}>
               Amount to Transfer
             </label>
-            <InputGroup>
-              <InputGroupAddon>
-                <InputGroupText>$</InputGroupText>
-              </InputGroupAddon>
-              <InputGroupInput id="c01-transfer-amount" defaultValue="1,200.00" autocomplete="off" />
-            </InputGroup>
+            <div mix={inputGroup()}>
+              <div mix={inputGroup.addon()}>
+                <span mix={inputGroup.text()}>$</span>
+              </div>
+              <input id="c01-transfer-amount" defaultValue="1,200.00" autocomplete="off" mix={inputGroup.control()} />
+            </div>
           </div>
           <div mix={field()}>
             <label for="c01-from-account" mix={field.label()}>
@@ -928,17 +928,18 @@ export function SocialLinks() {
                 <label for={`c01-social-${social.id}`} mix={field.label()}>
                   {social.label}
                 </label>
-                <InputGroup>
-                  <InputGroupAddon>
+                <div mix={inputGroup()}>
+                  <div mix={inputGroup.addon()}>
                     <FieldIcon />
-                  </InputGroupAddon>
-                  <InputGroupInput
+                  </div>
+                  <input
                     id={`c01-social-${social.id}`}
                     autocomplete="off"
                     defaultValue={social.value}
                     placeholder={social.placeholder}
+                    mix={inputGroup.control()}
                   />
-                </InputGroup>
+                </div>
               </div>
             )
           })}

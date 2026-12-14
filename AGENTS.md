@@ -245,7 +245,7 @@ Inside `rmx`, Remix gives every `css()` rule its own layer, `rmx.<class>`, order
 
 - Compose a component's base styles and states into one `css()` call with `mergeStyles()`. Then `&[aria-invalid="true"]` beats the base border as usual.
 - A caller's `css()` wins when it first renders after the component's own rule, as a style object made for that call site does. For a reliable override, the app writes a rule in `@layer app`, or sets a token.
-- Button makes the rule of a variant and size the first time it renders them, so one rule made earlier for every variant loses to a variant that first renders later. A part that wraps Button and changes its styles, such as InputGroupButton, makes one rule per variant and size too, keyed by the button's `data-variant` and `data-size`, so each renders right after Button's.
+- Button makes the rule of a variant and size the first time it renders them, so one rule made earlier for every variant loses to a variant that first renders later. A mixin that builds on Button and changes its styles, such as `inputGroup.button()`, makes one rule per variant and size too, keyed by the button's `data-variant` and `data-size`, so each renders right after Button's.
 - Don't style a child from a parent selector, such as `'& [data-slot=title]'` in the card's rule: the child's own rule may come later and win. Let the child's own `css()` react instead, to a data attribute on an ancestor (`':where([data-size="sm"]) &'`) or to a custom property the parent sets.
 
 The style reference's Overrides section shows each case, and its browser test checks them.

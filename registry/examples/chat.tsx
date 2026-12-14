@@ -11,7 +11,7 @@ import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { attachment } from '#remixcn/ui/attachment.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '#remixcn/ui/empty.tsx'
-import { InputGroupButton } from '#remixcn/ui/input-group.tsx'
+import { inputGroup } from '#remixcn/ui/input-group.tsx'
 import {
   MessageScroller,
   MessageScrollerButton,
@@ -445,17 +445,20 @@ export function Chat(handle: Handle<ChatProps>) {
           >
             {children}
             {answering && onStop ? (
-              <InputGroupButton
+              <button
                 key="stop"
-                size="icon-sm"
-                variant="outline"
                 aria-label={words.stop}
                 data-slot="chat-stop"
                 disabled={!running}
-                mix={[roundStyles, trackStop, on('click', stop)]}
+                mix={[
+                  inputGroup.button({ size: 'icon-sm', variant: 'outline' }),
+                  roundStyles,
+                  trackStop,
+                  on('click', stop),
+                ]}
               >
                 <StopIcon />
-              </InputGroupButton>
+              </button>
             ) : null}
           </PromptInput>
           <p role="status" data-slot="chat-notice" mix={hiddenStyles}>
