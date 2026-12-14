@@ -2,7 +2,7 @@
   "name": "command",
   "type": "registry:ui",
   "title": "Command",
-  "description": "A command menu: a search field over grouped commands, filtered and sorted as you type, with keyboard and pointer selection, shortcuts as text, and a command dialog.",
-  "registryDependencies": ["@remixcn/button", "@remixcn/composite", "@remixcn/dialog", "@remixcn/icons", "@remixcn/styles", "@remixcn/theme"],
+  "description": "A command menu: a search field over grouped commands, filtered and sorted as you type, with keyboard and pointer selection, shortcuts as text, and a command dialog, as mixins on the elements you render.",
+  "registryDependencies": ["@remixcn/composite", "@remixcn/dialog", "@remixcn/state", "@remixcn/styles", "@remixcn/theme"],
   "files": [{ "path": "registry/ui/command.tsx", "type": "registry:ui", "target": "@ui/command.tsx" }]
 }

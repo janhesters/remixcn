@@ -179,7 +179,7 @@ interface ContextReader {
 /** The state of the nearest dialog.Context. Throws when `part` sits outside one. */
 export function getDialogState(handle: ContextReader, part: string): DialogState {
   let state = handle.context.get(DialogContext) as DialogState | undefined
-  if (!state) throw new Error(`${part} must sit inside dialog.Context, Drawer or Command Dialog`)
+  if (!state) throw new Error(`${part} must sit inside dialog.Context or Drawer`)
   return state
 }
 
@@ -423,7 +423,9 @@ const surface = createMixin<HTMLDialogElement, [options?: DialogSurfaceOptions]>
     if (state.portal === undefined) return state.whenPlaced(start)
     element.removeAttribute(serverMark)
     let active = element.ownerDocument.activeElement
-    keptFocus = element.open && active instanceof HTMLElement && element.contains(active) ? active : null
+    // Focus on the dialog itself is no reader's choice: the dialog's own initial focus takes it.
+    keptFocus =
+      element.open && active instanceof HTMLElement && active !== element && element.contains(active) ? active : null
     if (!element.open || state.open) return run()
     // One the browser opened natively stays open, unless its owner closes it: propose it
     // once the commit bound the owner's listeners on this dialog.

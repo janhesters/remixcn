@@ -6,6 +6,7 @@ import type { TestContext } from 'remix/test'
 import { contrastRatio } from '../scripts/color.ts'
 import { findAccessibilityViolations } from './accessibility.ts'
 import { createCommandExamples } from './fixtures/command/server.tsx'
+import { createHold } from './held-entry.ts'
 import { paintColors, toRgba } from './paint.ts'
 
 // Pages open with reduced motion, so transitions take 0s and every read sees the final style.
@@ -273,7 +274,7 @@ describe('Command examples', () => {
     )
   })
 
-  it('show the commands from the server HTML, with the search and openers off, without JavaScript', async (t) => {
+  it('show the commands from the server HTML with the search off, and open a palette natively, without JavaScript', async (t) => {
     let { page } = await open(t, { javaScriptEnabled: false })
 
     let inputs = page.getByRole('combobox')
@@ -282,12 +283,45 @@ describe('Command examples', () => {
       assert.equal(await input.isDisabled(), true)
       assert.equal(await input.getAttribute('aria-activedescendant'), null)
     }
-    for (let button of await page.locator('section[aria-labelledby="dialog"]').getByRole('button').all()) {
-      assert.equal(await button.isDisabled(), true)
-    }
     assert.equal(await example(page, 'Inline').getByRole('option').count(), 6)
-    assert.equal(await page.locator('[data-slot=command-empty]').count(), 0)
+    for (let empty of await page.locator('[data-slot=command-empty]').all()) {
+      assert.equal(await empty.isHidden(), true)
+    }
     assert.equal(await page.locator('dialog[open]').count(), 0)
+
+    // The trigger is a native invoker, so the browser opens the palette and its commands show.
+    await page.locator('section[aria-labelledby="dialog"] [data-example="Groups"]').getByRole('button').click()
+    await openDialog(page).waitFor()
+    assert.equal(await openDialog(page).getByRole('option').count(), 6)
+    await page.keyboard.press('Escape')
+    await openDialog(page).waitFor({ state: 'detached' })
+  })
+
+  it('move focus from a palette the browser opened before hydration to its search once it turns on', async (t) => {
+    let hold = createHold(t)
+    let examples = await createCommandExamples()
+    t.after(() => void examples.close())
+    let page = await t.serve(await createTestServer(examples.fetch))
+    await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' })
+    await hold.attach(page, (url) => /\.(ts|tsx|js)$/.test(url.pathname))
+    // The module scripts wait, so the page never reaches DOMContentLoaded until they're released.
+    await page.goto('/', { waitUntil: 'commit' })
+    if (!(await page.evaluate(() => 'command' in HTMLButtonElement.prototype))) return hold.release()
+
+    let trigger = page.locator('section[aria-labelledby="dialog"] [data-example="Groups"]').getByRole('button')
+    await trigger.focus()
+    await page.keyboard.press('Enter')
+    await openDialog(page).waitFor()
+    assert.equal(await openDialog(page).getByRole('option').count(), 6)
+    assert.equal(await openDialog(page).getByRole('combobox').isDisabled(), true)
+
+    hold.release()
+    await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+    let search = openDialog(page).getByRole('combobox')
+    await page.waitForFunction(() => document.activeElement?.matches('dialog[open] [role=combobox]:enabled'))
+    await page.keyboard.type('account')
+    assert.equal(await search.inputValue(), 'account')
+    assert.deepEqual(await shown(page, 'dialog[open]'), ['Profile'])
   })
 
   it('keep the server-only command off once the page runs, and its items inert', async (t) => {
@@ -334,7 +368,6 @@ describe('Command examples', () => {
       let samples = [
         ...(await paintColors(page, '[data-example="Inline"] [role=option][data-selected]')),
         ...(await paintColors(page, '[data-example="Inline"] [data-slot=command-shortcut]')),
-        ...(await paintColors(page, '[data-example="Inline"] [data-slot=command-group-heading]')),
       ]
       for (let { label, background, text } of samples) {
         let ratio = contrastRatio(toRgba(text), toRgba(background))
@@ -358,6 +391,23 @@ describe('Command examples', () => {
       }, placeholder.color)
       let ratio = contrastRatio(toRgba(color), toRgba(painted.background))
       assert.ok(ratio >= 4.5, `${colorScheme} placeholder: ${ratio.toFixed(2)}`)
+
+      // The group's heading is drawn by its ::before, on the list's background.
+      let heading = await example(page, 'Inline')
+        .locator('[data-slot=command-group]')
+        .first()
+        .evaluate((group) => getComputedStyle(group, '::before').color)
+      let [list] = await paintColors(page, '[data-example="Inline"] [role=option]:not([data-selected])')
+      let headingColor = await page.evaluate((value) => {
+        let canvas = document.createElement('canvas')
+        canvas.width = canvas.height = 1
+        let context = canvas.getContext('2d')!
+        context.fillStyle = value
+        context.fillRect(0, 0, 1, 1)
+        return [...context.getImageData(0, 0, 1, 1).data]
+      }, heading)
+      let headingRatio = contrastRatio(toRgba(headingColor), toRgba(list.background))
+      assert.ok(headingRatio >= 4.5, `${colorScheme} group heading: ${headingRatio.toFixed(2)}`)
     }
   })
 
@@ -392,7 +442,7 @@ describe('Command examples', () => {
     let { page } = await open(t)
     let figure = example(page, 'أوامر')
 
-    let icon = (await figure.locator('[data-slot=command-input-icon]').boundingBox())!
+    let icon = (await figure.locator('[data-slot=command-input-group] svg').boundingBox())!
     let input = (await figure.getByRole('combobox').boundingBox())!
     assert.ok(icon.x > input.x, 'the icon sits on the right, where the line starts')
 

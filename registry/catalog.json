@@ -603,9 +603,8 @@
       "dependsOn": [
         "theme",
         "styles",
-        "icons",
+        "state",
         "composite",
-        "button",
         "dialog"
       ],
       "upstreamImports": [

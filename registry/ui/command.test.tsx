@@ -1,20 +1,12 @@
+import { css } from 'remix/component'
 import { renderToString } from 'remix/component/server'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
+import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { attributes, tags, text } from '../../test/html.ts'
-import {
-  Command,
-  CommandDialog,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-  CommandSeparator,
-  CommandShortcut,
-  defaultCommandFilter,
-} from './command.tsx'
+import { command, defaultCommandFilter } from './command.tsx'
+import { dialog } from './dialog.tsx'
 
 describe('defaultCommandFilter', () => {
   it('keeps every item for an empty or blank search', () => {
@@ -76,27 +68,29 @@ describe('defaultCommandFilter', () => {
 
 function Palette() {
   return () => (
-    <Command>
-      <CommandInput placeholder="Type a command or search…" />
-      <CommandList>
-        <CommandEmpty>No results found.</CommandEmpty>
-        <CommandGroup heading="Suggestions">
-          <CommandItem>Calendar</CommandItem>
-          <CommandItem disabled>Search emoji</CommandItem>
-        </CommandGroup>
-        <CommandSeparator />
-        <CommandGroup heading="Settings">
-          <CommandItem value="profile" keywords={['account']}>
-            <span>Profile</span>
-            <CommandShortcut>⌘P</CommandShortcut>
-          </CommandItem>
-        </CommandGroup>
-      </CommandList>
-    </Command>
+    <command.Context>
+      <div mix={command.root()}>
+        <input placeholder="Type a command or search…" mix={command.input()} />
+        <div mix={command.list()}>
+          <p mix={command.empty()}>No results found.</p>
+          <div mix={command.group({ heading: 'Suggestions' })}>
+            <div mix={command.item()}>Calendar</div>
+            <div mix={command.item({ disabled: true })}>Search emoji</div>
+          </div>
+          <div mix={command.separator()} />
+          <div mix={command.group({ heading: 'Settings' })}>
+            <div mix={command.item({ value: 'profile', keywords: ['account'] })}>
+              <span>Profile</span>
+              <span mix={command.shortcut()}>⌘P</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </command.Context>
   )
 }
 
-describe('Command on the server', () => {
+describe('command on the server', () => {
   it('renders a disabled combobox input that names and controls its listbox', async () => {
     let html = await renderToString(<Palette />)
     let input = attributes(html, 'input')
@@ -117,7 +111,7 @@ describe('Command on the server', () => {
     assert.equal(input.has('aria-activedescendant'), false, 'nothing is highlighted before the browser runs it')
   })
 
-  it('renders every item as an option, none of them highlighted, and leaves the empty state out', async () => {
+  it('renders every item as an option, none of them highlighted, and hides the empty state', async () => {
     let html = await renderToString(<Palette />)
     let options = tags(html).filter((tag) => tag.attributes.get('role') === 'option')
 
@@ -131,26 +125,29 @@ describe('Command on the server', () => {
     assert.equal(new Set(options.map((option) => option.attributes.get('id'))).size, 3)
     assert.deepEqual(
       options.map((option) => option.attributes.get('data-value')),
-      ['Calendar', 'Search emoji', 'profile'],
+      [undefined, undefined, 'profile'],
+      'an item reads its value from its text once it runs, unless you give one',
     )
-    assert.equal(options[1].attributes.get('aria-disabled'), 'true')
-    assert.ok(options[1].attributes.has('data-disabled'))
-    assert.equal(options[0].attributes.has('aria-disabled'), false)
-    assert.ok(!text(html).includes('No results found.'), html)
+    assert.equal(options[1]!.attributes.get('aria-disabled'), 'true')
+    assert.ok(options[1]!.attributes.has('data-disabled'))
+    assert.equal(options[0]!.attributes.has('aria-disabled'), false)
+    let empty = attributes(html, 'slot:command-empty')
+    assert.ok(empty.has('hidden'), 'the empty state waits for a search without results')
+    assert.equal(empty.get('aria-hidden'), 'true')
   })
 
   it('names each group by its heading and keeps shortcuts as text', async () => {
     let html = await renderToString(<Palette />)
     let groups = tags(html).filter((tag) => tag.attributes.get('role') === 'group')
-    let headings = tags(html).filter((tag) => tag.attributes.get('data-slot') === 'command-group-heading')
 
-    assert.equal(groups.length, 2)
-    assert.equal(headings.length, 2)
-    for (let [index, group] of groups.entries()) {
-      assert.equal(group.attributes.get('aria-labelledby'), headings[index].attributes.get('id'))
-      assert.equal(headings[index].attributes.get('aria-hidden'), 'true')
-    }
-    assert.ok(text(html).includes('Suggestions') && text(html).includes('⌘P'), html)
+    assert.deepEqual(
+      groups.map((group) => [group.attributes.get('aria-label'), group.attributes.get('data-heading')]),
+      [
+        ['Suggestions', 'Suggestions'],
+        ['Settings', 'Settings'],
+      ],
+    )
+    assert.ok(text(html).includes('⌘P'), html)
     assert.equal(attributes(html, 'slot:command-shortcut').get('aria-hidden'), undefined)
   })
 
@@ -162,18 +159,18 @@ describe('Command on the server', () => {
     assert.equal(separator.has('hidden'), false)
   })
 
-  it('takes the name you give it, and an input name of its own wins', async () => {
+  it('takes the name you give it, and names of your own win', async () => {
     let labelled = await renderToString(
-      <Command label="Search invoices">
-        <CommandInput />
-        <CommandList label="Invoices" />
-      </Command>,
+      <command.Context label="Search invoices">
+        <input mix={command.input()} />
+        <div aria-label="Invoices" mix={command.list()} />
+      </command.Context>,
     )
     let own = await renderToString(
-      <Command label="Search invoices">
-        <CommandInput aria-label="Find an invoice" />
-        <CommandList />
-      </Command>,
+      <command.Context label="Search invoices">
+        <input aria-label="Find an invoice" mix={command.input()} />
+        <div mix={command.list()} />
+      </command.Context>,
     )
 
     assert.equal(attributes(labelled, 'input').get('aria-label'), 'Search invoices')
@@ -183,12 +180,12 @@ describe('Command on the server', () => {
 
   it('renders the search a controlled input starts with', async () => {
     let html = await renderToString(
-      <Command>
-        <CommandInput value="cal" />
-        <CommandList>
-          <CommandItem>Calendar</CommandItem>
-        </CommandList>
-      </Command>,
+      <command.Context>
+        <input value="cal" mix={command.input()} />
+        <div mix={command.list()}>
+          <div mix={command.item()}>Calendar</div>
+        </div>
+      </command.Context>,
     )
 
     assert.equal(attributes(html, 'input').get('value'), 'cal')
@@ -207,48 +204,55 @@ describe('Command on the server', () => {
 
     assert.equal(new Set(ids).size, ids.length, ids.join(' '))
     let [first, second] = tags(html, 'input')
-    assert.notEqual(first.attributes.get('aria-controls'), second.attributes.get('aria-controls'))
+    assert.notEqual(first!.attributes.get('aria-controls'), second!.attributes.get('aria-controls'))
   })
 })
 
-describe('CommandDialog on the server', () => {
-  it('renders a closed native dialog named and described by its hidden title and description inside it', async () => {
+describe('command.dialog() on the server', () => {
+  it('renders a closed native dialog that its hidden title names, and the input takes that name', async () => {
     let html = await renderToString(
-      <CommandDialog>
-        <Command>
-          <CommandInput />
-          <CommandList>
-            <CommandItem>Calendar</CommandItem>
-          </CommandList>
-        </Command>
-      </CommandDialog>,
+      <dialog.Context>
+        <dialog mix={command.dialog()}>
+          <div mix={[dialog.header(), css(visuallyHidden)]}>
+            <h2 mix={dialog.title()}>Command Palette</h2>
+            <p mix={dialog.description()}>Search for a command to run...</p>
+          </div>
+          <command.Context>
+            <input mix={command.input()} />
+            <div mix={command.list()}>
+              <div mix={command.item()}>Calendar</div>
+            </div>
+          </command.Context>
+        </dialog>
+      </dialog.Context>,
     )
-    let dialog = attributes(html, 'dialog')
+    let surface = attributes(html, 'dialog')
     let title = attributes(html, 'h2')
     let description = attributes(html, 'p')
-    let inside = html.slice(html.indexOf('<dialog'), html.indexOf('</dialog>'))
+    let input = attributes(html, 'input')
 
-    assert.equal(dialog.has('open'), false)
-    assert.equal(dialog.get('aria-labelledby'), title.get('id'))
-    assert.equal(dialog.get('aria-describedby'), description.get('id'))
-    assert.ok(inside.includes('Command Palette') && inside.includes('Search for a command to run...'), inside)
-    assert.equal(attributes(html, 'input').get('aria-labelledby'), title.get('id'), 'the input takes the dialog title')
-    assert.equal(attributes(html, 'input').has('aria-label'), false)
-    assert.doesNotMatch(html, /<button [^>]*data-slot="dialog-close"/, 'no close button unless asked')
+    assert.equal(surface.has('open'), false)
+    assert.ok(surface.has('data-command-dialog'))
+    assert.equal(surface.get('aria-labelledby'), title.get('id'))
+    assert.equal(surface.get('aria-describedby'), description.get('id'))
+    assert.equal(input.get('aria-labelledby'), title.get('id'), 'the input takes the dialog title')
+    assert.equal(input.has('aria-label'), false)
   })
 
-  it('takes your title, description and close button', async () => {
+  it('lets a name you give the command win over the title', async () => {
     let html = await renderToString(
-      <CommandDialog title="Jump to" description="Find a page or an invoice." showCloseButton>
-        <Command label="Search pages">
-          <CommandInput />
-          <CommandList />
-        </Command>
-      </CommandDialog>,
+      <dialog.Context>
+        <dialog mix={command.dialog()}>
+          <h2 mix={dialog.title()}>Jump to</h2>
+          <command.Context label="Search pages">
+            <input mix={command.input()} />
+            <div mix={command.list()} />
+          </command.Context>
+        </dialog>
+      </dialog.Context>,
     )
 
-    assert.ok(text(html).includes('Jump to') && text(html).includes('Find a page or an invoice.'), html)
-    assert.ok(html.includes('data-corner=""'), 'it draws the corner close button')
-    assert.equal(attributes(html, 'input').get('aria-label'), 'Search pages', 'a label you give wins over the title')
+    assert.equal(attributes(html, 'input').get('aria-label'), 'Search pages')
+    assert.equal(attributes(html, 'input').has('aria-labelledby'), false)
   })
 })

@@ -2,32 +2,34 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { css, Fragment, on, ref } from 'remix/component'
-import type { Handle, Props, RemixNode } from 'remix/component'
+import { attrs, createMixin, css, Fragment, on, ref } from 'remix/component'
+import type { Handle, MixInput, RemixNode } from 'remix/component'
 
 import { activeDescendant, getNextIndex, isFocusableItem } from '#remixcn/lib/composite.ts'
-import { CheckIcon, SearchIcon, XIcon } from '#remixcn/lib/icons.tsx'
-import { focusRing, mergeStyles, visuallyHidden } from '#remixcn/lib/styles.ts'
-import { button } from '#remixcn/ui/button.tsx'
-import { dialog, dialogCallbacks, getDialogState } from '#remixcn/ui/dialog.tsx'
-import type { DialogCallbacks, DialogContextProps, DialogSurfaceOptions } from '#remixcn/ui/dialog.tsx'
+import { controllable, createRegistry, defineChangeEvent, registerPart } from '#remixcn/lib/state.ts'
+import type { ChangeEventOf, Controllable } from '#remixcn/lib/state.ts'
+import { focusRing, indicator, mergeStyles } from '#remixcn/lib/styles.ts'
+import { dialog } from '#remixcn/ui/dialog.tsx'
+import type { DialogState, DialogSurfaceOptions } from '#remixcn/ui/dialog.tsx'
 
 // A command menu: a search field over a list of commands, as cmdk draws it
-// for shadcn/ui, without cmdk. The input is a native text field with the
-// combobox role. Focus stays in it, and the arrow keys move a highlight
-// through the list with aria-activedescendant (composite.ts). Enter runs the
-// highlighted item's onSelect, and nothing else runs a command.
+// for shadcn/ui, without cmdk. You render the elements and give each its
+// role with a mixin, inside command.Context. The input is your native text
+// field with the combobox role. Focus stays in it, and the arrow keys move a
+// highlight through the list with aria-activedescendant (composite.ts).
+// Enter on the highlighted item, or a click on one, dispatches
+// CommandSelectEvent from it, and nothing else runs a command.
 //
-// The parts register with the Command root while they render. The root
+// The items join the Context through its registry (state.ts). The Context
 // scores every item against the search, hides those that don't match, and
 // shows the rest best first: it sets the CSS order of each item in its group
 // and of each group in the list, so the DOM keeps your order and Remix keeps
-// owning it. Equal scores keep your order. The keyboard follows the order
-// on screen.
+// owning it. Equal scores keep your order. The keyboard follows the order on
+// screen.
 //
 // The server renders every item, nothing highlighted, and a disabled input,
 // so a page whose script never runs shows the commands without promising a
-// search. Once the command runs in the browser, inside your client entry,
+// search. Once the Context runs in the browser, inside your client entry,
 // the input turns on and the first item lights up.
 
 /**
@@ -90,59 +92,96 @@ export const defaultCommandFilter: CommandFilter = (value, search, keywords = []
   return best
 }
 
-export interface CommandProps extends Props<'div'> {
-  /** Names the input and the list for assistive technology (defaults to `'Command menu'`, or the title of a CommandDialog). */
+/**
+ * Proposes another highlighted item, from the item that lights up, or from
+ * the list when none does. It bubbles, and `preventDefault()` keeps the
+ * current highlight.
+ */
+export const CommandValueChangeEvent = defineChangeEvent('remixcn:command-value-change', (value: string) => ({
+  value,
+}))
+export type CommandValueChangeEvent = ChangeEventOf<typeof CommandValueChangeEvent>
+
+/** Listens for CommandValueChangeEvent on the element it's mixed into and inside it, such as the list. */
+export const onCommandValueChange = CommandValueChangeEvent.on
+
+/**
+ * Runs a command: dispatched from the item a click or Enter picked, with its
+ * value and the event that picked it. It bubbles, so one listener on the list
+ * or around it hears every item. `preventDefault()` keeps the highlight where
+ * it was.
+ */
+export const CommandSelectEvent = defineChangeEvent(
+  'remixcn:command-select',
+  (value: string, cause: MouseEvent | KeyboardEvent) => ({ value, cause }),
+)
+export type CommandSelectEvent = ChangeEventOf<typeof CommandSelectEvent>
+
+/** Listens for CommandSelectEvent on the element it's mixed into and inside it, such as an item or the list. */
+export const onCommandSelect = CommandSelectEvent.on
+
+export interface CommandContextProps {
+  /** Names the input for assistive technology (defaults to `'Command menu'`, or the title of the dialog around it). */
   label?: string
   /**
-   * Whether Command filters and sorts the items (defaults to `true`). With
-   * `false`, render only the items that match yourself.
+   * Whether the Context filters and sorts the items (defaults to `true`).
+   * With `false`, render only the items that match yourself.
    */
   shouldFilter?: boolean
   /** Scores each item for the search, from 0 to hide it to 1 (defaults to `defaultCommandFilter`). */
   filter?: CommandFilter
-  /** The value of the highlighted item, for a command you control. Render the new value from onValueChange. */
+  /** The value of the highlighted item, for a highlight you control. Render the new value from CommandValueChangeEvent. */
   value?: string
-  /** The value of the item to highlight first, for a command that keeps its own state. */
+  /** The value of the item to highlight first, for a highlight the Context keeps. */
   defaultValue?: string
-  /** Called when another item lights up, through the keyboard, the pointer or a new search. */
-  onValueChange?: (value: string) => void
   /** Whether the arrow keys wrap around at either end (defaults to `false`). */
   loop?: boolean
   /** Keeps the pointer from moving the highlight; a click still selects (defaults to `false`). */
   disablePointerSelection?: boolean
   /** Whether Ctrl+N and Ctrl+J move down and Ctrl+P and Ctrl+K up (defaults to `true`). */
   vimBindings?: boolean
+  children?: RemixNode
 }
 
-/** What the Command root shares with its parts, and with parts you build on it. */
-export interface CommandContext {
+/** What command.Context shares with its parts, and with parts you build on it. */
+export interface CommandState {
   /** The search, as the input holds it. */
   readonly search: string
   /** The value of the highlighted item, or `''`. */
   readonly value: string
   /** How many items match the search. Items with `forceMount` don't count. */
   readonly count: number
-  /** Whether the command runs in the browser and knows its items, so the count holds. */
+  /** Whether the Context runs in the browser and knows its items, so the count holds. */
   readonly ready: boolean
 }
 
-interface GroupRecord {
-  readonly id: string
+interface ItemPart {
+  /** Your value, or the item's text without its shortcut. */
+  value: string
+  /** Whether `value` is yours. */
+  explicit: boolean
+  /** The keywords, one per line, so the registry compares them. */
+  keywords: string
+  disabled: boolean
   forceMount: boolean
-  element: HTMLElement | null
+}
+
+interface GroupPart {
+  forceMount: boolean
 }
 
 interface ItemRecord {
-  readonly id: string
-  value: string
-  /** Whether `value` comes from your prop, rather than the item's text. */
-  explicit: boolean
-  keywords: readonly string[]
-  disabled: boolean
-  forceMount: boolean
-  group: GroupRecord | null
-  element: HTMLElement | null
-  select(event: MouseEvent | KeyboardEvent): void
+  readonly node: HTMLElement
+  readonly value: string
+  readonly keywords: readonly string[]
+  readonly disabled: boolean
+  readonly forceMount: boolean
+  readonly group: Element | null
+}
+
+interface GroupRecord {
+  readonly node: Element
+  readonly forceMount: boolean
 }
 
 interface ItemState {
@@ -161,32 +200,39 @@ interface GroupState {
 }
 
 interface Computed {
-  items: Map<ItemRecord, ItemState>
-  groups: Map<GroupRecord, GroupState>
+  items: Map<Element, ItemState>
+  groups: Map<Element, GroupState>
   /** The visible items, in the order they show. */
   navigation: ItemRecord[]
   highlighted: ItemRecord | null
   count: number
 }
 
-interface CommandInternals extends CommandContext {
+interface CommandInternals extends CommandState {
   readonly ids: { readonly input: string; readonly list: string }
+  /** An id for a new item, the same on the server and once it hydrates, since both set items up in order. */
+  itemId(): string
   readonly label: string | undefined
   readonly running: boolean
   readonly searching: boolean
   readonly loop: boolean
   readonly vimBindings: boolean
   readonly disablePointerSelection: boolean
-  readonly highlightedId: string | undefined
+  /** Whether the input has focus, so the highlighted item carries the focus ring. */
+  readonly inputFocused: boolean
+  readonly highlightedNode: HTMLElement | null
   readonly navigation: readonly ItemRecord[]
+  /** The highlighted item, only while it's in the document, shows and is enabled. */
   readonly highlightedItem: ItemRecord | null
-  item(record: ItemRecord): ItemState
-  group(record: GroupRecord): GroupState
-  register(record: ItemRecord | GroupRecord): void
-  unregister(record: ItemRecord | GroupRecord): void
-  /** Marks a change of a record the parts made while they rendered. */
-  changed(): void
-  /** Renders the root again if a part changed a record. */
+  readonly items: ReturnType<typeof createRegistry<ItemPart>>
+  readonly groups: ReturnType<typeof createRegistry<GroupPart>>
+  readonly empties: ReturnType<typeof createRegistry<true>>
+  item(node: Element | undefined): ItemState
+  group(node: Element | undefined): GroupState
+  record(node: Element): ItemRecord | undefined
+  /** Reads the items again once the current work is done, such as after a part rendered. */
+  schedule(): void
+  /** Renders the Context again if something changed since it last counted. */
   flush(): void
   /** Watches an item for styles that hide or show it. */
   watch(element: HTMLElement, signal: AbortSignal): void
@@ -195,34 +241,28 @@ interface CommandInternals extends CommandContext {
   /** Sets the search of an input that holds its own, or reads the one you control. */
   syncSearch(search: string, controlled: boolean): void
   setSearch(search: string): void
+  setInputFocused(focused: boolean): void
+  attachInput(node: HTMLInputElement, signal: AbortSignal): void
+  attachList(node: HTMLElement, signal: AbortSignal): void
   highlight(record: ItemRecord, options?: { scroll?: boolean }): void
   select(record: ItemRecord, event: MouseEvent | KeyboardEvent): void
 }
 
-function getCommand(handle: Handle<any, any>, part: string): CommandInternals {
-  let context = handle.context.get(Command) as CommandInternals | undefined
-  if (!context) throw new Error(`${part} must sit inside Command`)
-  return context
+const internals = new WeakMap<CommandState, CommandInternals>()
+
+interface ContextReader {
+  readonly context: { get(component: any): unknown }
 }
 
-/** The context of the nearest Command, in place of cmdk's useCommandState(). Throws when `part` sits outside one. */
-export function getCommandContext(handle: Handle<any, any>, part: string): CommandContext {
-  return getCommand(handle, part)
+/** The state of the nearest command.Context, in place of cmdk's useCommandState(). Throws when `part` sits outside one. */
+export function getCommandState(handle: ContextReader, part: string): CommandState {
+  let state = handle.context.get(CommandContext) as CommandState | undefined
+  if (!state) throw new Error(`${part} must sit inside command.Context`)
+  return state
 }
 
-function isItem(record: ItemRecord | GroupRecord): record is ItemRecord {
-  return 'select' in record
-}
-
-/** Sorts records into document order; those not in the document yet keep their place at the end. */
-function byDocumentOrder<T extends { element: HTMLElement | null }>(records: Iterable<T>) {
-  return [...records].sort((a, b) => {
-    if (!a.element || !b.element) return Number(!a.element) - Number(!b.element)
-    let position = a.element.compareDocumentPosition(b.element)
-    if (position & Node.DOCUMENT_POSITION_FOLLOWING) return -1
-    if (position & Node.DOCUMENT_POSITION_PRECEDING) return 1
-    return 0
-  })
+function inside(handle: ContextReader, part: string) {
+  return internals.get(getCommandState(handle, part))!
 }
 
 /** Highest score first; Array.prototype.sort keeps equal scores in their order. */
@@ -230,41 +270,52 @@ function byScore<T>(entries: T[], score: (entry: T) => number) {
   return entries.sort((a, b) => score(b) - score(a))
 }
 
-const space = (steps: number) => `calc(var(--spacing) * ${steps})`
+function sameRecords(a: readonly ItemRecord[], b: readonly ItemRecord[]) {
+  return (
+    a.length === b.length &&
+    a.every((record, index) => {
+      let other = b[index]!
+      return (
+        record.node === other.node &&
+        record.value === other.value &&
+        record.disabled === other.disabled &&
+        record.forceMount === other.forceMount &&
+        record.group === other.group &&
+        record.keywords.join('\n') === other.keywords.join('\n')
+      )
+    })
+  )
+}
 
-const rootRule = css({
-  display: 'flex',
-  flexDirection: 'column',
-  width: '100%',
-  height: '100%',
-  overflow: 'hidden',
-  padding: space(1),
-  borderRadius: 'var(--radius-xl)',
-  backgroundColor: 'var(--popover)',
-  color: 'var(--popover-foreground)',
-  // In a CommandDialog, the command fills the dialog and its list scrolls inside.
-  ':where([data-command-dialog]) > &': { flex: '1 1 auto', minHeight: 0 },
-})
+function sameGroups(a: readonly GroupRecord[], b: readonly GroupRecord[]) {
+  return (
+    a.length === b.length &&
+    a.every((group, index) => group.node === b[index]!.node && group.forceMount === b[index]!.forceMount)
+  )
+}
 
 /**
- * The command menu: holds the search and the highlighted item, and filters
- * and sorts its items. Put a CommandInput and a CommandList in it.
+ * Holds the search, the highlighted item and the items its parts share, and
+ * filters and sorts them. It renders no element. Inside a dialog.Context, it
+ * starts afresh each time the dialog opens, as Base UI renders the popup
+ * again: the search empties and the first item lights up.
  */
-export function Command(handle: Handle<CommandProps, CommandInternals>) {
-  let items = new Set<ItemRecord>()
-  let groups = new Set<GroupRecord>()
+function CommandContext(handle: Handle<CommandContextProps, CommandState>) {
+  let items = createRegistry<ItemPart>({ signal: handle.signal })
+  let groups = createRegistry<GroupPart>({ signal: handle.signal })
+  let empties = createRegistry<true>({ signal: handle.signal })
   let ordered: ItemRecord[] = []
   let orderedGroups: GroupRecord[] = []
   // Items the search shows but the page hides, with your styles or a hidden ancestor.
-  let unseen = new Set<ItemRecord>()
+  let unseen = new Set<Element>()
   let resizeObserver: ResizeObserver | undefined
   let lastFilter: CommandFilter | undefined
   let lastShouldFilter: boolean | undefined
   let uncontrolledSearch: string | undefined
   let controlledSearch: string | undefined
-  let uncontrolledValue = handle.props.defaultValue?.trim() ?? ''
   let running = false
-  // Counts the changes to the items and the search, so the root knows when a render missed one.
+  let inputFocused = false
+  // Counts the changes to the items and the search, so the Context knows when a render missed one.
   let version = 0
   let computedVersion = -1
   let computed: Computed = { items: new Map(), groups: new Map(), navigation: [], highlighted: null, count: 0 }
@@ -272,18 +323,32 @@ export function Command(handle: Handle<CommandProps, CommandInternals>) {
   let pickedSearch = ''
   let pickedVersion = -1
   let pendingScroll = false
-  // The text of the empty state while it shows, for the status that announces it.
-  let announcement = ''
-  let host: HTMLElement | null = null
+  let scheduled = false
+  let list: HTMLElement | null = null
+  let status: HTMLElement | null = null
+  // Counts the openings of the dialog around it, which mount the parts anew.
+  let opened = 0
+  let wasOpen = false
   let ids = { input: `${handle.id}-input`, list: `${handle.id}-list` }
+  let itemCount = 0
   handle.signal.addEventListener('abort', () => resizeObserver?.disconnect())
+
+  let update = () => {
+    if (!handle.signal.aborted) void handle.update()
+  }
+
+  function makeValue(): Controllable<string> {
+    return controllable<string>({
+      value: () => handle.props.value?.trim(),
+      defaultValue: handle.props.defaultValue?.trim() ?? '',
+      change: (next) => new CommandValueChangeEvent(next),
+      update,
+    })
+  }
+  let value = makeValue()
 
   function getSearch() {
     return controlledSearch ?? uncontrolledSearch ?? ''
-  }
-
-  function getValue() {
-    return handle.props.value?.trim() ?? uncontrolledValue
   }
 
   function markChanged() {
@@ -295,16 +360,16 @@ export function Command(handle: Handle<CommandProps, CommandInternals>) {
     let search = getSearch()
     let filtering = handle.props.shouldFilter !== false && search !== ''
     let filter = handle.props.filter ?? defaultCommandFilter
-    let itemStates = new Map<ItemRecord, ItemState>()
-    let groupStates = new Map<GroupRecord, GroupState & { best: number }>()
+    let itemStates = new Map<Element, ItemState>()
+    let groupStates = new Map<Element, GroupState & { best: number }>()
     let count = 0
 
-    for (let group of orderedGroups) groupStates.set(group, { visible: !filtering || group.forceMount, best: 0 })
+    for (let group of orderedGroups) groupStates.set(group.node, { visible: !filtering || group.forceMount, best: 0 })
     for (let record of ordered) {
       let score = !filtering ? 1 : record.value ? filter(record.value, search, record.keywords) : 0
       let visible = !filtering || record.forceMount || score > 0
       if (visible && !record.forceMount) count++
-      itemStates.set(record, { visible, score })
+      itemStates.set(record.node, { visible, score })
       let group = record.group && groupStates.get(record.group)
       if (group && visible) {
         group.visible = true
@@ -312,60 +377,69 @@ export function Command(handle: Handle<CommandProps, CommandInternals>) {
       }
     }
 
+    let state = (record: ItemRecord) => itemStates.get(record.node)!
     let inList = ordered.filter((record) => !record.group || !groupStates.has(record.group))
     let navigation: ItemRecord[]
 
     if (filtering) {
       // As cmdk: items outside a group first, then the groups, each sorted by its best item.
       let visibleIn = (records: ItemRecord[]) =>
-        records.filter((record) => itemStates.get(record)!.visible && !unseen.has(record))
+        records.filter((record) => state(record).visible && !unseen.has(record.node))
       let place = (records: ItemRecord[]) => {
-        let sorted = byScore(records, (record) => itemStates.get(record)!.score)
+        let sorted = byScore(records, (record) => state(record).score)
         let shown = visibleIn(sorted)
-        sorted.forEach((record, index) => (itemStates.get(record)!.order = index + 1))
-        shown.forEach((record, index) =>
-          Object.assign(itemStates.get(record)!, { position: index + 1, size: shown.length }),
-        )
+        sorted.forEach((record, index) => (state(record).order = index + 1))
+        shown.forEach((record, index) => Object.assign(state(record), { position: index + 1, size: shown.length }))
         return shown
       }
       navigation = place(inList)
-      let sortedGroups = byScore([...groupStates.entries()], ([, state]) => state.best)
-      sortedGroups.forEach(([group, state], index) => {
-        state.order = inList.length + index + 1
-        if (state.visible) navigation.push(...place(ordered.filter((record) => record.group === group)))
+      let sortedGroups = byScore([...groupStates.entries()], ([, group]) => group.best)
+      sortedGroups.forEach(([group, groupState], index) => {
+        groupState.order = inList.length + index + 1
+        if (groupState.visible) navigation.push(...place(ordered.filter((record) => record.group === group)))
       })
     } else {
       navigation = ordered.filter(
         (record) =>
-          itemStates.get(record)!.visible &&
-          !unseen.has(record) &&
+          state(record).visible &&
+          !unseen.has(record.node) &&
           (!record.group || groupStates.get(record.group)?.visible !== false),
       )
     }
 
-    let value = getValue()
-    let highlighted = navigation.find((record) => record.value === value && !record.disabled) ?? null
+    let current = value.value
+    let highlighted = navigation.find((record) => record.value === current && !record.disabled) ?? null
     return { items: itemStates, groups: groupStates, navigation, highlighted, count }
   }
 
-  /** Reads what only the document knows: the order of the items and the text of those without a value. */
+  /** The group an item sits in, the nearest registered one around it. */
+  function groupOf(node: Element) {
+    for (let parent = node.parentElement; parent; parent = parent.parentElement) {
+      if (groups.get(parent)) return parent
+    }
+    return null
+  }
+
+  /** Reads the parts the registry holds, in document order, and says whether they changed. */
   function refresh() {
-    let next = byDocumentOrder(items)
-    let nextGroups = byDocumentOrder(groups)
-    let changed =
-      next.some((record, index) => record !== ordered[index]) ||
-      nextGroups.some((record, index) => record !== orderedGroups[index])
+    let nextGroups = groups.entries().map(({ node, item }) => ({ node, forceMount: item.forceMount }))
+    let forced = new Set(nextGroups.filter((group) => group.forceMount).map((group) => group.node))
+    let next = items.entries().map(({ node, item }): ItemRecord => {
+      let group = groupOf(node)
+      return {
+        node: node as HTMLElement,
+        value: item.value,
+        keywords: item.keywords === '' ? [] : item.keywords.split('\n'),
+        disabled: item.disabled,
+        forceMount: item.forceMount || (group !== null && forced.has(group)),
+        group,
+      }
+    })
+    if (sameRecords(next, ordered) && sameGroups(nextGroups, orderedGroups)) return false
     ordered = next
     orderedGroups = nextGroups
-    for (let record of items) {
-      if (record.explicit || !record.element) continue
-      let text = textOf(record.element)
-      if (text !== record.value) {
-        record.value = text
-        changed = true
-      }
-    }
-    if (changed) markChanged()
+    markChanged()
+    return true
   }
 
   /**
@@ -374,13 +448,12 @@ export function Command(handle: Handle<CommandProps, CommandInternals>) {
    * they never light up or run. Says whether that changed.
    */
   function readVisibility() {
-    let next = new Set<ItemRecord>()
+    let next = new Set<Element>()
     for (let record of ordered) {
-      let element = record.element
-      if (!element?.isConnected || computed.items.get(record)?.visible === false) continue
-      if (!isFocusableItem(element)) next.add(record)
+      if (!record.node.isConnected || computed.items.get(record.node)?.visible === false) continue
+      if (!isFocusableItem(record.node)) next.add(record.node)
     }
-    let changed = next.size !== unseen.size || [...next].some((record) => !unseen.has(record))
+    let changed = next.size !== unseen.size || [...next].some((node) => !unseen.has(node))
     unseen = next
     return changed
   }
@@ -389,52 +462,43 @@ export function Command(handle: Handle<CommandProps, CommandInternals>) {
     return computed.navigation.find((record) => !record.disabled) ?? null
   }
 
-  function setValue(value: string, scroll: boolean) {
+  function setValue(next: string, scroll: boolean, target?: Element | null) {
     if (scroll) pendingScroll = true
-    if (value !== getValue()) {
-      handle.props.onValueChange?.(value)
-      // A controlled owner renders the new value, or keeps its own.
-      if (handle.props.value !== undefined) return
-      uncontrolledValue = value
+    if (handle.signal.aborted) return
+    if (next !== value.value) {
+      let from = target?.isConnected ? target : list?.isConnected ? list : null
+      if (from) value.set(next, from)
+      return
     }
-    void handle.update()
+    update()
   }
 
   function scrollHighlightIntoView() {
-    let element = computed.highlighted?.element
-    if (!element) return
-    // The first item of a group brings its heading along.
-    let group = element.closest('[data-slot="command-group"]')
-    let first = computed.navigation.find((record) => record.group === computed.highlighted?.group)
-    let heading = group?.querySelector<HTMLElement>('[data-slot="command-group-heading"]')
-    if (heading && first === computed.highlighted) revealInList(heading)
-    revealInList(element)
+    let record = computed.highlighted
+    if (!record) return
+    // The first item of a group brings the group's heading along.
+    let first = record.group && computed.navigation.find((other) => other.group === record.group)
+    revealInList(record.node, first === record ? record.group : null)
   }
 
-  // Runs in the browser after every render of the root.
+  function announce() {
+    let shown = empties.entries().find(({ node }) => !(node as HTMLElement).hidden)
+    let text = shown?.node.textContent?.trim() ?? ''
+    if (status && status.textContent !== text) status.textContent = text
+  }
+
+  // Runs in the browser after every render of the Context.
   function afterCommit() {
+    if (handle.signal.aborted) return
     refresh()
     if (readVisibility()) markChanged()
     let started = !running
     running = true
     // The parts changed what this render counted on, or the input turns on.
-    if (version !== computedVersion || started) {
-      void handle.update()
-      return
-    }
+    if (version !== computedVersion || started) return update()
 
     // Says the empty state in the status, outside the listbox, which holds only options.
-    let empty = host
-      ? [...host.querySelectorAll('[data-slot="command-empty"]')].find(
-          (element) => element.closest('[data-slot="command"]') === host,
-        )
-      : undefined
-    let text = empty?.textContent?.trim() ?? ''
-    if (text !== announcement) {
-      announcement = text
-      void handle.update()
-      return
-    }
+    announce()
 
     // A new search lights up the first item, as does a list whose highlighted item went away.
     let search = getSearch()
@@ -442,7 +506,7 @@ export function Command(handle: Handle<CommandProps, CommandInternals>) {
       pickedSearch = search
       pickedVersion = version
       let first = firstEnabled()
-      if (first && first.value !== getValue()) return setValue(first.value, true)
+      if (first && first.value !== value.value) return setValue(first.value, true, first.node)
       if (first) pendingScroll = true
     }
 
@@ -452,7 +516,13 @@ export function Command(handle: Handle<CommandProps, CommandInternals>) {
     }
   }
 
-  let internals: CommandInternals = {
+  function onVisibilityChange() {
+    if (!readVisibility()) return
+    markChanged()
+    state.flush()
+  }
+
+  let state: CommandInternals = {
     get search() {
       return getSearch()
     },
@@ -466,6 +536,7 @@ export function Command(handle: Handle<CommandProps, CommandInternals>) {
       return running
     },
     ids,
+    itemId: () => `${ids.list}-${++itemCount}`,
     get label() {
       return handle.props.label
     },
@@ -484,8 +555,11 @@ export function Command(handle: Handle<CommandProps, CommandInternals>) {
     get disablePointerSelection() {
       return handle.props.disablePointerSelection ?? false
     },
-    get highlightedId() {
-      return computed.highlighted?.id
+    get inputFocused() {
+      return inputFocused
+    },
+    get highlightedNode() {
+      return computed.highlighted?.node ?? null
     },
     get navigation() {
       return computed.navigation
@@ -493,40 +567,32 @@ export function Command(handle: Handle<CommandProps, CommandInternals>) {
     get highlightedItem() {
       let record = computed.highlighted
       // Never one that left the document, is hidden or is disabled, so no stale item can run.
-      return record?.element?.isConnected && isFocusableItem(record.element) && !record.disabled ? record : null
+      return record?.node.isConnected && isFocusableItem(record.node) && !record.disabled ? record : null
     },
-    item: (record) => computed.items.get(record) ?? { visible: true, score: 1 },
-    group: (record) => computed.groups.get(record) ?? { visible: true },
-    register(record) {
-      if (isItem(record)) {
-        items.add(record)
-        ordered.push(record)
-      } else {
-        groups.add(record)
-        orderedGroups.push(record)
-      }
-      markChanged()
+    items,
+    groups,
+    empties,
+    item: (node) => (node && computed.items.get(node)) || { visible: true, score: 1 },
+    group: (node) => (node && computed.groups.get(node)) || { visible: true },
+    record: (node) => ordered.find((record) => record.node === node),
+    schedule() {
+      if (scheduled || !running) return
+      scheduled = true
+      queueMicrotask(() => {
+        scheduled = false
+        if (handle.signal.aborted) return
+        refresh()
+        if (readVisibility()) markChanged()
+        state.flush()
+      })
     },
-    unregister(record) {
-      if (isItem(record)) {
-        items.delete(record)
-        ordered = ordered.filter((other) => other !== record)
-      } else {
-        groups.delete(record)
-        orderedGroups = orderedGroups.filter((other) => other !== record)
-      }
-      markChanged()
-      // A part that leaves outside a render, such as with its own update, tells the root now.
-      if (running && !handle.signal.aborted) queueMicrotask(() => internals.flush())
+    flush() {
+      if (version === computedVersion || handle.signal.aborted) return
+      update()
     },
-    changed: markChanged,
     watch(element, signal) {
       // Sees your styles hide or show an item, or a box around it, without a render.
-      resizeObserver ??= new ResizeObserver(() => {
-        if (!readVisibility()) return
-        markChanged()
-        internals.flush()
-      })
+      resizeObserver ??= new ResizeObserver(onVisibilityChange)
       resizeObserver.observe(element)
       signal.addEventListener('abort', () => resizeObserver?.unobserve(element))
     },
@@ -535,11 +601,7 @@ export function Command(handle: Handle<CommandProps, CommandInternals>) {
       if (!readVisibility()) return
       markChanged()
       computed = compute()
-      void handle.update()
-    },
-    flush() {
-      if (version === computedVersion || handle.signal.aborted) return
-      void handle.update()
+      update()
     },
     syncSearch(search, controlled) {
       if (controlled) {
@@ -557,105 +619,109 @@ export function Command(handle: Handle<CommandProps, CommandInternals>) {
       if (controlledSearch !== undefined) return
       uncontrolledSearch = search
       markChanged()
-      void handle.update()
+      update()
+    },
+    setInputFocused(focused) {
+      if (focused === inputFocused) return
+      inputFocused = focused
+      update()
+    },
+    attachInput(_node, signal) {
+      signal.addEventListener('abort', () => {
+        if (inputFocused) inputFocused = false
+      })
+    },
+    attachList(node, signal) {
+      list = node
+      // A status beside the list says the empty state: a listbox holds only options.
+      let region = node.ownerDocument.createElement('div')
+      region.setAttribute('role', 'status')
+      region.setAttribute('data-slot', 'command-status')
+      region.setAttribute(
+        'style',
+        'position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0',
+      )
+      node.after(region)
+      status = region
+      // Attributes that can hide an item without changing its size, such as
+      // visibility: hidden from a class or inert, on the items, the boxes in
+      // the list, and every box around it.
+      let visibility = new MutationObserver(onVisibilityChange)
+      visibility.observe(node, { attributes: true, subtree: true, attributeFilter: visibilityAttributes })
+      for (let parent = node.parentElement; parent; parent = parent.parentElement) {
+        visibility.observe(parent, { attributes: true, attributeFilter: visibilityAttributes })
+      }
+      signal.addEventListener('abort', () => {
+        visibility.disconnect()
+        region.remove()
+        if (list === node) list = null
+        if (status === region) status = null
+      })
     },
     highlight(record, { scroll = true } = {}) {
-      setValue(record.value, scroll)
+      setValue(record.value, scroll, record.node)
     },
     select(record, event) {
-      setValue(record.value, false)
-      record.select(event)
+      if (!record.node.dispatchEvent(new CommandSelectEvent(record.value, event))) return
+      setValue(record.value, false, record.node)
     },
   }
 
-  return () => {
-    let {
-      label: _label,
-      shouldFilter: _shouldFilter,
-      filter: _filter,
-      value: _value,
-      defaultValue: _defaultValue,
-      onValueChange: _onValueChange,
-      loop: _loop,
-      disablePointerSelection: _disablePointerSelection,
-      vimBindings: _vimBindings,
-      mix,
-      children,
-      ...props
-    } = handle.props
+  let watch = () => state.schedule()
+  items.subscribe(watch)
+  groups.subscribe(watch)
+  empties.subscribe(watch)
 
+  internals.set(state, state)
+  handle.context.set(state)
+
+  return () => {
     // Another filter changes the items' scores, as a new search does.
     if (handle.props.filter !== lastFilter || handle.props.shouldFilter !== lastShouldFilter) {
       lastFilter = handle.props.filter
       lastShouldFilter = handle.props.shouldFilter
       markChanged()
     }
-    computed = compute()
-    handle.context.set(internals)
-    handle.queueTask(afterCommit)
 
-    return (
-      <div
-        data-slot="command"
-        {...props}
-        mix={[
-          rootRule,
-          mix,
-          ref((node, signal) => {
-            host = node as HTMLElement
-            // Your own changes to the items, such as a new order, which no part renders for.
-            let observer = new MutationObserver(() => {
-              refresh()
-              internals.flush()
-            })
-            observer.observe(host, { childList: true, subtree: true, characterData: true })
-            // Attributes that can hide an item without changing its size, such
-            // as visibility: hidden from a class or inert, on the items, the
-            // boxes in the command, and every box around it.
-            let visibility = new MutationObserver(() => {
-              if (!readVisibility()) return
-              markChanged()
-              internals.flush()
-            })
-            visibility.observe(host, { attributes: true, subtree: true, attributeFilter: visibilityAttributes })
-            for (let parent = host.parentElement; parent; parent = parent.parentElement) {
-              visibility.observe(parent, { attributes: true, attributeFilter: visibilityAttributes })
-            }
-            signal.addEventListener('abort', () => {
-              observer.disconnect()
-              visibility.disconnect()
-              host = null
-            })
-          }),
-        ]}
-      >
-        {children}
-        <div data-slot="command-status" role="status" mix={statusRule}>
-          {announcement}
-        </div>
-      </div>
-    )
+    // A dialog around it mounts the parts anew each time it opens.
+    let around = handle.context.get(dialog.Context) as DialogState | undefined
+    let open = around?.open ?? false
+    if (open && !wasOpen) {
+      opened++
+      uncontrolledSearch = undefined
+      controlledSearch = undefined
+      pickedSearch = ''
+      pickedVersion = -1
+      value = makeValue()
+      markChanged()
+    }
+    wasOpen = open
+
+    computed = compute()
+    handle.queueTask(afterCommit)
+    // Remix compares a lone child by its type only. In a list, the new key remounts it.
+    return [<Fragment key={String(opened)}>{handle.props.children}</Fragment>]
   }
 }
 
-const statusRule = css(visuallyHidden)
-
-// The attributes that show or hide an element, or take it out of reach, without a render of Command.
+// The attributes that show or hide an element, or take it out of reach, without a render of the Context.
 const visibilityAttributes = ['class', 'style', 'hidden', 'inert', 'open']
 
 /**
- * Scrolls the list, and only the list, until `target` shows inside it, as
- * scrollIntoView({ block: 'nearest' }) would without moving the page.
+ * Scrolls the list, and only the list, until `target` shows inside it, with
+ * the top of `from` too where it fits, as scrollIntoView({ block: 'nearest' })
+ * would without moving the page.
  */
-function revealInList(target: HTMLElement) {
-  let list = target.closest<HTMLElement>('[data-slot="command-list"]')
+function revealInList(target: HTMLElement, from: Element | null) {
+  let list = target.closest<HTMLElement>('[role="listbox"]')
   if (!list) return
   let style = getComputedStyle(list)
   let box = list.getBoundingClientRect()
   let top = box.top + list.clientTop + (parseFloat(style.scrollPaddingBlockStart) || 0)
   let bottom = box.top + list.clientTop + list.clientHeight - (parseFloat(style.scrollPaddingBlockEnd) || 0)
   let rect = target.getBoundingClientRect()
-  if (rect.top < top) list.scrollTop -= top - rect.top
+  let start = from ? Math.max(from.getBoundingClientRect().top, rect.bottom - (bottom - top)) : rect.top
+  if (start < top) list.scrollTop -= top - start
   else if (rect.bottom > bottom) list.scrollTop += rect.bottom - bottom
 }
 
@@ -672,96 +738,134 @@ function textOf(element: HTMLElement) {
   return text.trim()
 }
 
-/** The text of JSX the server can read: strings, numbers, and the children of elements and fragments, without shortcuts. */
-function jsxText(node: RemixNode): string {
-  if (node === null || node === undefined || typeof node === 'boolean') return ''
-  if (typeof node === 'string' || typeof node === 'number') return String(node)
-  if (Array.isArray(node)) return node.map(jsxText).join('')
-  if (typeof node === 'object' && '$rmx' in node) {
-    let element = node as { type: unknown; props: { children?: RemixNode } }
-    if (element.type === CommandShortcut) return ''
-    if (typeof element.type === 'string' || element.type === Fragment) return jsxText(element.props.children)
-  }
-  return ''
+const space = (steps: number) => `calc(var(--spacing) * ${steps})`
+
+// A mixin gets its arguments, then the host's props, so a call without options gets only the props.
+function optionsAndProps<Options, Props>(args: readonly unknown[]): [Options, Props] {
+  return (args.length > 1 ? [args[0] ?? {}, args[1]] : [{}, args[0]]) as [Options, Props]
 }
 
-const wrapperRule = css({ padding: space(1), paddingBlockEnd: 0 })
+const slot = (name: string) =>
+  createMixin<HTMLElement>((handle) => () => <handle.element mix={attrs({ 'data-slot': name })} />)
+
+const rootRule = css({
+  display: 'flex',
+  flexDirection: 'column',
+  width: '100%',
+  height: '100%',
+  overflow: 'hidden',
+  padding: space(1),
+  borderRadius: 'var(--radius-xl)',
+  backgroundColor: 'var(--popover)',
+  color: 'var(--popover-foreground)',
+  // In a command dialog, the command fills the dialog and its list scrolls inside.
+  ':where([data-command-dialog]) > &': { flex: '1 1 auto', minHeight: 0 },
+})
+
+const rootRole = slot('command')
+
+/** Draws the command menu's box around your input and list. */
+function root(): MixInput<HTMLElement> {
+  return [rootRule, rootRole()]
+}
 
 const inputFill = 'light-dark(var(--muted), color-mix(in oklab, var(--input) 30%, transparent))'
 
+// shadcn's bg-input/30. RemixCN's light --input is darker, for the 3:1 of
+// control borders, so the light fill is --muted, the color shadcn's makes.
+const fieldBox = {
+  minHeight: space(8),
+  border: `1px solid ${inputFill}`,
+  borderRadius: 'var(--radius-lg)',
+  backgroundColor: inputFill,
+  margin: space(1),
+  marginBlockEnd: 0,
+}
+
 const inputGroupRule = css(
-  mergeStyles(focusRing('&:has([data-slot="command-input"]:focus-visible)'), {
+  mergeStyles(focusRing('&:has([data-slot="command-input"]:focus-visible)'), fieldBox, {
     display: 'flex',
     alignItems: 'center',
-    width: '100%',
     minWidth: 0,
-    minHeight: space(8),
-    // shadcn's bg-input/30. RemixCN's light --input is darker, for the 3:1 of
-    // control borders, so the light fill is --muted, the color shadcn's makes.
-    border: `1px solid ${inputFill}`,
-    borderRadius: 'var(--radius-lg)',
-    backgroundColor: inputFill,
     color: 'var(--foreground)',
+    cursor: 'text',
+    // Your search icon at the start, as shadcn's input group addon draws it.
+    '& > svg': {
+      flexShrink: 0,
+      width: '1rem',
+      height: '1rem',
+      marginInlineStart: space(2),
+      color: 'var(--muted-foreground)',
+      opacity: 0.5,
+    },
   }),
 )
 
-const searchIconRule = css({
-  display: 'inline-flex',
-  flexShrink: 0,
-  alignSelf: 'stretch',
-  alignItems: 'center',
-  paddingInlineStart: space(2),
-  color: 'var(--muted-foreground)',
-  cursor: 'text',
-  '& svg': { width: '1rem', height: '1rem', opacity: 0.5 },
-})
+const inputGroupRole = createMixin<HTMLElement>((handle) => () => (
+  <handle.element
+    mix={[
+      attrs({ 'data-slot': 'command-input-group' }),
+      on('mousedown', (event) => {
+        // A press on the icon or the box focuses the input, as shadcn's input group addon does.
+        let input = event.currentTarget.querySelector<HTMLInputElement>('[data-slot="command-input"]')
+        if (!input || event.target === input || input.disabled) return
+        event.preventDefault()
+        input.focus()
+      }),
+    ]}
+  />
+))
 
-const inputRule = css({
-  flex: '1 1 auto',
-  minWidth: 0,
-  width: '100%',
-  alignSelf: 'stretch',
-  margin: 0,
-  // The group's 2rem holds the input, as shadcn's h-8 group does, so the row stays 2rem with its border.
-  paddingBlock: 0,
-  paddingInlineStart: space(1.5),
-  paddingInlineEnd: space(2),
-  border: 0,
-  backgroundColor: 'transparent',
-  color: 'inherit',
-  fontSize: 'var(--text-sm)',
-  lineHeight: 'var(--text-sm--line-height)',
-  // The group around the input draws the focus ring.
-  '&:focus-visible': { outline: 'none' },
-  '&::placeholder': { color: 'var(--muted-foreground)', opacity: 1 },
-  '&:disabled': { cursor: 'not-allowed', opacity: 0.5 },
-})
-
-export interface CommandInputProps extends Omit<
-  Props<'input'>,
-  'type' | 'role' | 'value' | 'defaultValue' | 'id' | 'aria-activedescendant'
-> {
-  /** The search, for an input you control. Render the new value from onValueChange. */
-  value?: string
-  /** The first search, for an input that keeps its own. */
-  defaultValue?: string
-  /** Called when the search changes. */
-  onValueChange?: (search: string) => void
+/** Draws the search field's box around your input and the icon before it, such as `<SearchIcon />`. */
+function inputGroup(): MixInput<HTMLElement> {
+  return [inputGroupRule, inputGroupRole()]
 }
 
-/**
- * The search field: a native text input with the combobox role. Focus stays
- * here while the arrow keys, Home, End, Ctrl+N, Ctrl+P and their kin move the
- * highlight, and Enter runs the highlighted item. Typing filters the list.
- * It's disabled until the command runs in the browser.
- */
-export function CommandInput(handle: Handle<CommandInputProps>) {
-  let command = getCommand(handle, 'CommandInput')
+const inputRule = css(
+  mergeStyles(fieldBox, {
+    flex: '1 1 auto',
+    minWidth: 0,
+    alignSelf: 'stretch',
+    paddingBlock: 0,
+    paddingInline: space(2),
+    color: 'inherit',
+    fontSize: 'var(--text-sm)',
+    lineHeight: 'var(--text-sm--line-height)',
+    '&::placeholder': { color: 'var(--muted-foreground)', opacity: 1 },
+    '&:disabled': { cursor: 'not-allowed', opacity: 0.5 },
+    // In command.inputGroup(), the group draws the box and the focus ring.
+    ':where([data-slot="command-input-group"]) > &': {
+      minHeight: 0,
+      margin: 0,
+      border: 0,
+      borderRadius: 0,
+      backgroundColor: 'transparent',
+      paddingInlineStart: space(1.5),
+    },
+    ':where([data-slot="command-input-group"]) > &:focus-visible': { outline: 'none' },
+  }),
+)
+
+const inputRole = createMixin<HTMLInputElement>((handle) => {
   let input: HTMLInputElement | null = null
+  let lastValue: unknown
+
+  // A form reset puts the input back to its default value after the reset
+  // event, so this reads it a task later, and tells the search and your own
+  // input listener with an input event. A search you control stays yours.
+  async function afterReset(signal: AbortSignal) {
+    let state = inside(handle, 'command.input()')
+    if (!input || signal.aborted || input.value === state.search) return
+    input.dispatchEvent(new Event('input', { bubbles: true }))
+    await new Promise((resolve) => setTimeout(resolve))
+    if (!input || signal.aborted || lastValue === undefined) return
+    if (input.value !== String(lastValue)) input.value = String(lastValue)
+  }
 
   function groupJump(event: KeyboardEvent, step: 1 | -1) {
-    let navigation = command.navigation
-    let current = command.highlightedItem
+    let state = inside(handle, 'command.input()')
+    let navigation = state.navigation
+    let current = state.highlightedItem
     let start = current ? navigation.indexOf(current) : -1
     for (let index = start + step; index >= 0 && index < navigation.length; index += step) {
       let record = navigation[index]
@@ -769,28 +873,29 @@ export function CommandInput(handle: Handle<CommandInputProps>) {
       // The first enabled item of that group.
       let target = navigation.find((other) => other.group === record.group && !other.disabled) ?? record
       event.preventDefault()
-      return command.highlight(target)
+      return state.highlight(target)
     }
     // No other group: the next item, as cmdk does.
     let next = getNextIndex(
       step > 0 ? 'ArrowDown' : 'ArrowUp',
       start,
       navigation.map((record) => record.disabled),
-      { orientation: 'vertical', loop: command.loop },
+      { orientation: 'vertical', loop: state.loop },
     )
     event.preventDefault()
     let target = next === undefined || next === start ? undefined : navigation[next]
-    if (target) command.highlight(target)
+    if (target) state.highlight(target)
   }
 
   let keys = on<HTMLInputElement, 'keydown'>('keydown', (event) => {
     if (event.defaultPrevented || event.isComposing || event.keyCode === 229) return
-    command.recheck()
+    let state = inside(handle, 'command.input()')
+    state.recheck()
     if (event.key === 'Enter') {
       // As cmdk: Enter never sends a form around the command.
       event.preventDefault()
-      let record = command.highlightedItem
-      if (record) command.select(record, event)
+      let record = state.highlightedItem
+      if (record) state.select(record, event)
       return
     }
     if (event.altKey && !event.ctrlKey && !event.metaKey && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
@@ -798,112 +903,90 @@ export function CommandInput(handle: Handle<CommandInputProps>) {
     }
   })
 
-  // A form reset puts the input back to its default value after the reset
-  // event, so this reads it a task later. The search follows, and the owner
-  // of a controlled search hears it; one that keeps its search keeps it in
-  // the input too.
-  async function afterReset(signal: AbortSignal) {
-    if (!input || signal.aborted || input.value === command.search) return
-    let search = input.value
-    command.setSearch(search)
-    handle.props.onValueChange?.(search)
-    await handle.update()
-    let { value } = handle.props
-    if (input && value !== undefined && input.value !== value) input.value = value
-  }
-
   function keyAliases(event: KeyboardEvent) {
     if (event.metaKey && !event.ctrlKey && !event.altKey) {
       if (event.key === 'ArrowDown') return 'End'
       if (event.key === 'ArrowUp') return 'Home'
     }
-    if (command.vimBindings && event.ctrlKey && !event.metaKey && !event.altKey) {
+    if (inside(handle, 'command.input()').vimBindings && event.ctrlKey && !event.metaKey && !event.altKey) {
       if (event.key === 'n' || event.key === 'j') return 'ArrowDown'
       if (event.key === 'p' || event.key === 'k') return 'ArrowUp'
     }
   }
 
-  let items = () => command.navigation.flatMap((record) => (record.element ? [record.element] : []))
+  let items = () => inside(handle, 'command.input()').navigation.map((record) => record.node)
+  let current = () => inside(handle, 'command.input()').highlightedItem?.node ?? null
   let highlight = (element: HTMLElement) => {
-    let record = command.navigation.find((candidate) => candidate.element === element)
-    if (record) command.highlight(record)
+    let state = inside(handle, 'command.input()')
+    let record = state.navigation.find((candidate) => candidate.node === element)
+    if (record) state.highlight(record)
   }
 
-  return () => {
-    command = getCommand(handle, 'CommandInput')
-    let { value, defaultValue, onValueChange, disabled, mix, ...props } = handle.props
-    let controlled = value !== undefined
-    command.syncSearch(value ?? defaultValue ?? '', controlled)
-    handle.queueTask(() => command.flush())
+  return (props) => {
+    let state = inside(handle, 'command.input()')
+    let controlled = props.value !== undefined
+    lastValue = props.value
+    state.syncSearch(String(props.value ?? props.defaultValue ?? ''), controlled)
+    handle.queueTask(() => state.flush())
 
-    let dialog = handle.context.get(CommandDialogScope) as CommandDialogScopeContext | undefined
+    let around = handle.context.get(dialog.Context) as DialogState | undefined
     let named = props['aria-label'] !== undefined || props['aria-labelledby'] !== undefined
     let label = named
       ? {}
-      : command.label !== undefined || !dialog
-        ? { 'aria-label': command.label ?? 'Command menu' }
-        : { 'aria-labelledby': dialog.titleId }
+      : state.label !== undefined || !around
+        ? { 'aria-label': state.label ?? 'Command menu' }
+        : { 'aria-labelledby': around.ids.title }
 
     return (
-      <div data-slot="command-input-wrapper" mix={wrapperRule}>
-        <div data-slot="command-input-group" mix={inputGroupRule}>
-          <span
-            data-slot="command-input-icon"
-            aria-hidden="true"
-            mix={[
-              searchIconRule,
-              on('mousedown', (event) => {
-                // A press on the icon focuses the input, as shadcn's input group addon does.
-                event.preventDefault()
-                input?.focus()
-              }),
-            ]}
-          >
-            <SearchIcon />
-          </span>
-          <input
-            data-slot="command-input"
-            autocomplete="off"
-            autocorrect="off"
-            spellcheck="false"
-            {...label}
-            {...props}
-            type="text"
-            role="combobox"
-            aria-autocomplete="list"
-            aria-expanded="true"
-            aria-controls={command.ids.list}
-            aria-activedescendant={command.highlightedId}
-            id={command.ids.input}
-            disabled={disabled || !command.running}
-            {...(controlled ? { value } : defaultValue === undefined ? {} : { defaultValue })}
-            mix={[
-              inputRule,
-              mix,
-              ref((node, signal) => {
-                input = node as HTMLInputElement
-                input.form?.addEventListener('reset', () => setTimeout(() => afterReset(signal)), { signal })
-              }),
-              on('input', (event) => {
-                let search = event.currentTarget.value
-                command.setSearch(search)
-                onValueChange?.(search)
-              }),
-              keys,
-              activeDescendant({
-                items,
-                orientation: 'vertical',
-                loop: command.loop,
-                homeAndEnd: true,
-                keyAliases,
-                highlight,
-              }),
-            ]}
-          />
-        </div>
-      </div>
+      <handle.element
+        {...label}
+        type="text"
+        role="combobox"
+        aria-autocomplete="list"
+        aria-expanded="true"
+        aria-controls={state.ids.list}
+        aria-activedescendant={state.highlightedNode?.id || undefined}
+        id={state.ids.input}
+        disabled={props.disabled || !state.running ? true : undefined}
+        mix={[
+          attrs({ 'data-slot': 'command-input', autocomplete: 'off', autocorrect: 'off', spellcheck: 'false' }),
+          ref((node, signal) => {
+            input = node
+            state.attachInput(node, signal)
+            input.form?.addEventListener('reset', () => setTimeout(() => afterReset(signal)), { signal })
+            signal.addEventListener('abort', () => {
+              if (input === node) input = null
+            })
+          }),
+          on('input', (event) => inside(handle, 'command.input()').setSearch(event.currentTarget.value)),
+          on('focus', () => inside(handle, 'command.input()').setInputFocused(true)),
+          on('blur', () => inside(handle, 'command.input()').setInputFocused(false)),
+          keys,
+          activeDescendant({
+            items,
+            orientation: 'vertical',
+            loop: state.loop,
+            homeAndEnd: true,
+            keyAliases,
+            highlight,
+            current,
+          }),
+        ]}
+      />
     )
   }
+})
+
+/**
+ * Makes your native text input the search field: a combobox that controls
+ * the list. Focus stays here while the arrow keys, Home, End, Ctrl+N, Ctrl+P
+ * and their kin move the highlight, and Enter runs the highlighted item.
+ * Typing filters the list. Pass `value` to control the search, and read it
+ * from your own input listener. It's disabled until the Context runs in the
+ * browser. Alone it draws its own box; in command.inputGroup(), the group does.
+ */
+function input(): MixInput<HTMLInputElement> {
+  return [inputRule, inputRole()]
 }
 
 const listRule = css({
@@ -924,138 +1007,133 @@ const listRule = css({
   scrollbarWidth: 'thin',
 })
 
-export interface CommandListProps extends Omit<Props<'div'>, 'role' | 'id'> {
-  /** Names the list for assistive technology (defaults to `'Suggestions'`, as cmdk). */
-  label?: string
-}
+const listRole = createMixin<HTMLElement>((handle) => () => {
+  let state = inside(handle, 'command.list()')
+  return (
+    <handle.element
+      role="listbox"
+      id={state.ids.list}
+      data-input-focused={state.inputFocused ? '' : undefined}
+      mix={[
+        attrs({ 'data-slot': 'command-list', 'aria-label': 'Suggestions' }),
+        ref((node, signal) => inside(handle, 'command.list()').attachList(node, signal)),
+        // A press in the list keeps focus in the input, so typing still searches.
+        on('mousedown', (event) => event.preventDefault()),
+      ]}
+    />
+  )
+})
 
-/** The listbox of results, which scrolls when it gets taller than 18rem. */
-export function CommandList(handle: Handle<CommandListProps>) {
-  return () => {
-    let command = getCommand(handle, 'CommandList')
-    let { label = 'Suggestions', mix, ...props } = handle.props
-
-    return (
-      <div
-        data-slot="command-list"
-        aria-label={label}
-        {...props}
-        role="listbox"
-        id={command.ids.list}
-        mix={[
-          listRule,
-          mix,
-          // A press in the list keeps focus in the input, so typing still searches.
-          on('mousedown', (event) => event.preventDefault()),
-        ]}
-      />
-    )
-  }
+/**
+ * Makes your element the listbox of results, which scrolls when it gets
+ * taller than 18rem. It's named `'Suggestions'`, as cmdk's is, unless you
+ * write your own `aria-label`.
+ */
+function list(): MixInput<HTMLElement> {
+  return [listRule, listRole()]
 }
 
 const emptyRule = css({
   paddingBlock: space(6),
+  margin: 0,
   textAlign: 'center',
   fontSize: 'var(--text-sm)',
   lineHeight: 'var(--text-sm--line-height)',
+  '&[hidden]': { display: 'none' },
+})
+
+const emptyRole = createMixin<HTMLElement>((handle) => () => {
+  let state = inside(handle, 'command.empty()')
+  let shows = state.ready && state.count === 0
+  return (
+    <handle.element
+      aria-hidden="true"
+      hidden={shows ? undefined : true}
+      mix={[attrs({ 'data-slot': 'command-empty' }), registerPart(state.empties, true as const)]}
+    />
+  )
 })
 
 /**
- * Shows when no item matches the search. A listbox holds only options, so
- * assistive technology hears the text from Command's status instead, which
- * announces it as it appears.
+ * Makes your element the text that shows when no item matches the search.
+ * A listbox holds only options, so assistive technology hears the text from
+ * a status beside the list instead, which announces it as it appears.
  */
-export function CommandEmpty(handle: Handle<Props<'div'>>) {
-  return () => {
-    let command = getCommand(handle, 'CommandEmpty')
-    if (!command.ready || command.count > 0) return null
-    let { mix, ...props } = handle.props
-    return <div data-slot="command-empty" {...props} aria-hidden="true" mix={[emptyRule, mix]} />
-  }
+function empty(): MixInput<HTMLElement> {
+  return [emptyRule, emptyRole()]
 }
 
 const groupRule = css({
+  display: 'grid',
+  gridTemplateColumns: 'minmax(0, 1fr)',
   overflow: 'hidden',
   padding: space(1),
   color: 'var(--foreground)',
   '&[hidden]': { display: 'none' },
+  // The heading, drawn from data-heading. The group's aria-label says it, so
+  // assistive technology skips the drawn text where the engine can.
+  '&[data-heading]::before': {
+    content: 'attr(data-heading)',
+    paddingInline: space(2),
+    paddingBlock: space(1.5),
+    color: 'var(--muted-foreground)',
+    fontSize: 'var(--text-xs)',
+    lineHeight: 'var(--text-xs--line-height)',
+    fontWeight: 500,
+    overflowWrap: 'anywhere',
+  },
+  '@supports (content: "a" / "")': { '&[data-heading]::before': { content: 'attr(data-heading) / ""' } },
 })
-
-const groupHeadingRule = css({
-  paddingInline: space(2),
-  paddingBlock: space(1.5),
-  color: 'var(--muted-foreground)',
-  fontSize: 'var(--text-xs)',
-  lineHeight: 'var(--text-xs--line-height)',
-  fontWeight: 500,
-})
-
-const groupItemsRule = css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)' })
 
 function orderRule(order: number | undefined) {
   return order === undefined ? undefined : css({ order: String(order) })
 }
 
-export interface CommandGroupProps extends Omit<Props<'div'>, 'role'> {
+export interface CommandGroupOptions {
   /** The heading above the group's items, which also names them. */
-  heading?: RemixNode
+  heading?: string
   /** A value for the group, written as `data-value`. */
   value?: string
   /** Keeps the group in view whatever the search. */
   forceMount?: boolean
 }
 
-/** Groups items under a heading. The group hides while none of its items match. */
-export function CommandGroup(handle: Handle<CommandGroupProps, GroupRecord>) {
-  let command = getCommand(handle, 'CommandGroup')
-  let record: GroupRecord = { id: handle.id, forceMount: handle.props.forceMount ?? false, element: null }
-  command.register(record)
-  handle.signal.addEventListener('abort', () => command.unregister(record))
+const groupRole = createMixin<HTMLElement, [options?: CommandGroupOptions]>((handle) => {
+  let node: Element | undefined
+  handle.addEventListener('insert', (event) => void (node = event.node))
+  handle.addEventListener('remove', () => void (node = undefined))
 
-  return () => {
-    command = getCommand(handle, 'CommandGroup')
-    let { heading, value, forceMount = false, mix, children, ...props } = handle.props
-    if (record.forceMount !== forceMount) {
-      record.forceMount = forceMount
-      command.changed()
-    }
-    handle.context.set(record)
-    handle.queueTask(() => command.flush())
-    let state = command.group(record)
-    let headingId = `${handle.id}-heading`
+  return (...args) => {
+    let [{ heading, value, forceMount = false }, props] = optionsAndProps<CommandGroupOptions, Record<string, unknown>>(
+      args,
+    )
+    let state = inside(handle, 'command.group()')
+    let groupState = state.group(node)
+    let named = props['aria-label'] !== undefined || props['aria-labelledby'] !== undefined
 
     return (
-      <div
-        data-slot="command-group"
+      <handle.element
+        role="group"
+        {...(named || heading === undefined ? {} : { 'aria-label': heading })}
+        data-heading={heading}
         data-value={value}
-        {...props}
-        hidden={state.visible ? undefined : true}
+        hidden={groupState.visible ? undefined : true}
         mix={[
-          groupRule,
-          orderRule(state.order),
-          mix,
-          ref((node, signal) => {
-            record.element = node as HTMLElement
-            signal.addEventListener('abort', () => (record.element = null))
-          }),
+          attrs({ 'data-slot': 'command-group' }),
+          orderRule(groupState.order),
+          registerPart(state.groups, { forceMount }),
         ]}
-      >
-        {heading === undefined ? null : (
-          <div data-slot="command-group-heading" id={headingId} aria-hidden="true" mix={groupHeadingRule}>
-            {heading}
-          </div>
-        )}
-        <div
-          data-slot="command-group-items"
-          role="group"
-          aria-labelledby={heading === undefined ? undefined : headingId}
-          mix={groupItemsRule}
-        >
-          {children}
-        </div>
-      </div>
+      />
     )
   }
+})
+
+/**
+ * Makes your element a group of items under a heading, which also names
+ * them. The group hides while none of its items match.
+ */
+function group(options?: CommandGroupOptions): MixInput<HTMLElement> {
+  return [groupRule, groupRole(options)]
 }
 
 // shadcn's -mx-1 reaches into the command's padding, which the list clips anyway.
@@ -1065,82 +1143,80 @@ const separatorRule = css({
   '&[hidden]': { display: 'none' },
 })
 
-export interface CommandSeparatorProps extends Props<'div'> {
+export interface CommandSeparatorOptions {
   /** Keeps the separator while a search filters the list, when it hides otherwise. */
   alwaysRender?: boolean
 }
 
-/**
- * A line between groups, hidden while a search filters the list. A listbox
- * holds only options and groups, so it's hidden from assistive technology.
- */
-export function CommandSeparator(handle: Handle<CommandSeparatorProps>) {
-  return () => {
-    let command = getCommand(handle, 'CommandSeparator')
-    let { alwaysRender = false, mix, ...props } = handle.props
-    let hidden = command.searching && !alwaysRender
+const separatorRole = createMixin<HTMLElement, [options?: CommandSeparatorOptions]>((handle) => (...args) => {
+  let [{ alwaysRender = false }] = optionsAndProps<CommandSeparatorOptions, unknown>(args)
+  let state = inside(handle, 'command.separator()')
+  let hidden = state.searching && !alwaysRender
+  return (
+    <handle.element
+      aria-hidden="true"
+      hidden={hidden ? true : undefined}
+      mix={attrs({ 'data-slot': 'command-separator' })}
+    />
+  )
+})
 
-    return (
-      <div
-        data-slot="command-separator"
-        {...props}
-        aria-hidden="true"
-        hidden={hidden ? true : undefined}
-        mix={[separatorRule, mix]}
-      />
-    )
-  }
+/**
+ * Makes your element a line between groups, hidden while a search filters
+ * the list. A listbox holds only options and groups, so it's hidden from
+ * assistive technology.
+ */
+function separator(options?: CommandSeparatorOptions): MixInput<HTMLElement> {
+  return [separatorRule, separatorRole(options)]
 }
 
-const focusedHighlight = ':where([data-slot="command"]:has([data-slot="command-input"]:focus-visible)) &[data-selected]'
+const focusedHighlight = ':where([data-input-focused]) &[data-selected]'
+const checkEnd = space(2)
 
-const itemRule = css({
-  position: 'relative',
-  display: 'flex',
-  alignItems: 'center',
-  gap: space(2),
-  minWidth: 0,
-  paddingInline: space(2),
-  paddingBlock: space(1.5),
-  borderRadius: 'var(--radius-sm)',
-  fontSize: 'var(--text-sm)',
-  lineHeight: 'var(--text-sm--line-height)',
-  overflowWrap: 'break-word',
-  cursor: 'default',
-  userSelect: 'none',
-  outline: 'none',
-  '&[hidden]': { display: 'none' },
-  '& svg': { flexShrink: 0, width: '1rem', height: '1rem', pointerEvents: 'none' },
-  '&[data-selected]': { backgroundColor: 'var(--muted)', color: 'var(--foreground)' },
-  '&[data-selected] svg': { color: 'var(--foreground)' },
-  // While the input has focus, the item Enter runs carries the focus ring.
-  [focusedHighlight]: { outline: '2px solid var(--ring)', outlineOffset: '-2px' },
-  '&[data-disabled]': { pointerEvents: 'none', opacity: 0.5 },
-  ':where([data-slot="dialog-content"]) &': { borderRadius: 'var(--radius-lg)' },
-  // Forced colors drop the background, so a thin outline marks the highlighted
-  // item, and a thick one while the input has focus.
-  '@media (forced-colors: active)': {
-    '&[data-selected]': { outline: '1px solid CanvasText', outlineOffset: '-1px' },
-    [focusedHighlight]: { outline: '2px solid Highlight', outlineOffset: '-2px' },
-  },
-})
+const itemRule = css(
+  mergeStyles(indicator('check', { when: '&[aria-checked="true"]', place: { inlineEnd: checkEnd } }), {
+    position: 'relative',
+    display: 'flex',
+    alignItems: 'center',
+    gap: space(2),
+    minWidth: 0,
+    paddingInline: space(2),
+    paddingBlock: space(1.5),
+    borderRadius: 'var(--radius-sm)',
+    fontSize: 'var(--text-sm)',
+    lineHeight: 'var(--text-sm--line-height)',
+    overflowWrap: 'break-word',
+    cursor: 'default',
+    userSelect: 'none',
+    outline: 'none',
+    '&[hidden]': { display: 'none' },
+    '& svg': { flexShrink: 0, width: '1rem', height: '1rem', pointerEvents: 'none' },
+    // shadcn keeps an invisible check at the end of every item. Here only an
+    // item that can be checked keeps its room, so a narrow item has room for
+    // its text, and one with a shortcut shows the shortcut there instead.
+    '&[aria-checked]': { paddingInlineEnd: `calc(${checkEnd} + 0.875rem + ${space(2)})` },
+    '&[aria-checked]:has([data-slot="command-shortcut"])': { paddingInlineEnd: space(2) },
+    '&:has([data-slot="command-shortcut"])::after': { display: 'none' },
+    '&[data-selected]': { backgroundColor: 'var(--muted)', color: 'var(--foreground)' },
+    '&[data-selected] svg': { color: 'var(--foreground)' },
+    // While the input has focus, the item Enter runs carries the focus ring.
+    [focusedHighlight]: { outline: '2px solid var(--ring)', outlineOffset: '-2px' },
+    '&[data-disabled]': { pointerEvents: 'none', opacity: 0.5 },
+    ':where([data-slot="dialog-content"]) &': { borderRadius: 'var(--radius-lg)' },
+    // Forced colors drop the background, so a thin outline marks the highlighted
+    // item, and a thick one while the input has focus.
+    '@media (forced-colors: active)': {
+      '&[data-selected]': { outline: '1px solid CanvasText', outlineOffset: '-1px' },
+      [focusedHighlight]: { outline: '2px solid Highlight', outlineOffset: '-2px' },
+    },
+  }),
+)
 
-// shadcn keeps an invisible check at the end of every item. Here only an item
-// that can be checked keeps its place, so a narrow item has room for its text.
-const indicatorRule = css({
-  display: 'inline-flex',
-  marginInlineStart: 'auto',
-  opacity: 0,
-  ':where([data-slot="command-item"]:not([data-checked])) &': { display: 'none' },
-  ':where([data-slot="command-item"][data-checked="true"]) &': { opacity: 1 },
-  ':where([data-slot="command-item"]:has([data-slot="command-shortcut"])) &': { display: 'none' },
-})
-
-export interface CommandItemProps extends Omit<Props<'div'>, 'role' | 'id'> {
+export interface CommandItemOptions {
   /**
-   * The item's value, which the search matches and onSelect receives
-   * (defaults to the item's text, without its shortcut). Give a stable,
-   * unique one when the text changes or repeats.
+   * The item's value, which the search matches and CommandSelectEvent
+   * carries (defaults to the item's text, without its shortcut). Give a
+   * stable, unique one when the text changes or repeats.
    */
   value?: string
   /** Other names the search matches, such as `['account']` for Profile. */
@@ -1148,118 +1224,99 @@ export interface CommandItemProps extends Omit<Props<'div'>, 'role' | 'id'> {
   /** Keeps the item from lighting up and running. It still shows. */
   disabled?: boolean
   /**
-   * Shows a check at the end of the item when `true`, and keeps its place when
+   * Shows a check at the end of the item when `true`, and keeps its room when
    * `false`. Assistive technology hears it through aria-checked.
    */
   checked?: boolean
   /** Keeps the item in view whatever the search. It doesn't count as a result. */
   forceMount?: boolean
-  /** Called when the item is clicked, or highlighted when Enter is pressed. */
-  onSelect?: (value: string, event: MouseEvent | KeyboardEvent) => void
 }
 
-/** One command: an option of the list that lights up under the pointer and the keys, and runs onSelect. */
-export function CommandItem(handle: Handle<CommandItemProps>) {
-  let command = getCommand(handle, 'CommandItem')
-  let record: ItemRecord = {
-    id: handle.id,
-    value: '',
-    explicit: false,
-    keywords: [],
-    disabled: false,
-    forceMount: false,
-    group: null,
-    element: null,
-    select: (event) => handle.props.onSelect?.(record.value, event),
-  }
-  command.register(record)
-  handle.signal.addEventListener('abort', () => command.unregister(record))
+const itemRole = createMixin<HTMLElement, [options?: CommandItemOptions]>((handle) => {
+  let node: HTMLElement | undefined
+  let id: string | undefined
+  // The item's text as the document last showed it, without its shortcut.
+  let text: string | undefined
 
-  function sync() {
-    let { value, keywords = [], disabled = false, forceMount = false, children } = handle.props
-    let group = (handle.context.get(CommandGroup) as GroupRecord | undefined) ?? null
-    let explicit = value !== undefined || typeof children === 'string'
-    let nextValue =
-      value?.trim() ?? (typeof children === 'string' ? children.trim() : record.value || jsxText(children).trim())
-    let nextKeywords = keywords.map((keyword) => keyword.trim())
-    let changed =
-      record.value !== nextValue ||
-      record.explicit !== explicit ||
-      record.disabled !== disabled ||
-      record.forceMount !== (forceMount || group?.forceMount === true) ||
-      record.group !== group ||
-      record.keywords.join('\n') !== nextKeywords.join('\n')
-    Object.assign(record, {
-      value: nextValue,
-      explicit,
-      keywords: nextKeywords,
-      disabled,
-      forceMount: forceMount || group?.forceMount === true,
-      group,
-    })
-    if (changed) command.changed()
+  handle.addEventListener('insert', (event) => void (node = event.node))
+  handle.addEventListener('remove', () => void (node = undefined))
+
+  // Reads the text after each render, and once more when it changed.
+  function readText(element: HTMLElement) {
+    let next = textOf(element)
+    if (next !== text) {
+      text = next
+      void handle.update()
+    }
+    inside(handle, 'command.item()').schedule()
   }
 
-  return () => {
-    command = getCommand(handle, 'CommandItem')
-    sync()
-    handle.queueTask(() => command.flush())
-    let {
-      value: _value,
-      keywords: _keywords,
-      disabled = false,
-      checked,
-      forceMount: _forceMount,
-      onSelect: _onSelect,
-      mix,
-      children,
-      ...props
-    } = handle.props
-    let state = command.item(record)
-    let highlighted = command.highlightedId === record.id
+  let move = on<HTMLElement, 'pointermove'>('pointermove', (event) => {
+    let state = inside(handle, 'command.item()')
+    let record = state.record(event.currentTarget)
+    if (!record || record.disabled || state.disablePointerSelection || state.highlightedNode === record.node) return
+    state.highlight(record, { scroll: false })
+  })
+
+  let press = on<HTMLElement, 'click'>('click', (event) => {
+    if (event.defaultPrevented) return
+    let state = inside(handle, 'command.item()')
+    let record = state.record(event.currentTarget)
+    if (record && !record.disabled) state.select(record, event)
+  })
+
+  return (...args) => {
+    let [options, props] = optionsAndProps<CommandItemOptions, Record<string, unknown>>(args)
+    let { keywords = [], disabled = false, checked, forceMount = false } = options
+    let state = inside(handle, 'command.item()')
+    id ??= state.itemId()
+    let explicit = options.value?.trim()
+    let value = explicit ?? text ?? ''
+    let itemState = state.item(node)
+    let highlighted = node !== undefined && state.highlightedNode === node
+    handle.queueTask((element) => readText(element as HTMLElement))
 
     return (
-      <div
-        data-slot="command-item"
-        data-checked={checked === undefined ? undefined : String(checked)}
-        {...props}
+      <handle.element
         role="option"
-        id={record.id}
-        data-value={record.value}
+        id={(props.id as string | undefined) ?? id}
+        data-value={explicit ?? text}
         aria-selected={highlighted ? 'true' : 'false'}
         aria-disabled={disabled ? 'true' : undefined}
         aria-checked={checked === undefined ? undefined : checked ? 'true' : 'false'}
-        aria-posinset={state.position}
-        aria-setsize={state.size}
+        aria-posinset={itemState.position}
+        aria-setsize={itemState.size}
+        data-checked={checked === undefined ? undefined : String(checked)}
         data-selected={highlighted ? '' : undefined}
         data-disabled={disabled ? '' : undefined}
-        hidden={state.visible ? undefined : true}
+        hidden={itemState.visible ? undefined : true}
         mix={[
-          itemRule,
-          orderRule(state.order),
-          mix,
-          ref((node, signal) => {
-            record.element = node as HTMLElement
-            command.watch(record.element, signal)
-            signal.addEventListener('abort', () => (record.element = null))
+          attrs({ 'data-slot': 'command-item' }),
+          orderRule(itemState.order),
+          registerPart(state.items, {
+            value,
+            explicit: explicit !== undefined,
+            keywords: keywords.map((keyword) => keyword.trim()).join('\n'),
+            disabled,
+            forceMount,
           }),
-          on('pointermove', () => {
-            if (record.disabled || command.disablePointerSelection || command.highlightedId === record.id) return
-            command.highlight(record, { scroll: false })
-          }),
-          on('click', (event) => {
-            if (event.defaultPrevented || record.disabled) return
-            command.select(record, event)
-          }),
+          ref((element, signal) => inside(handle, 'command.item()').watch(element as HTMLElement, signal)),
+          move,
+          press,
         ]}
-      >
-        {children}
-        <span data-slot="command-item-indicator" aria-hidden="true" mix={indicatorRule}>
-          <CheckIcon />
-        </span>
-      </div>
+      />
     )
   }
+})
+
+/**
+ * Makes your element one command: an option of the list that lights up
+ * under the pointer and the keys. A click, or Enter while it's highlighted,
+ * dispatches CommandSelectEvent from it. A click handler of yours that comes
+ * before it in `mix` cancels the click with `preventDefault()`.
+ */
+function item(options?: CommandItemOptions): MixInput<HTMLElement> {
+  return [itemRule, itemRole(options)]
 }
 
 const shortcutRule = css({
@@ -1277,41 +1334,16 @@ const shortcutRule = css({
   ':where([data-slot="command-item"][data-selected]) &': { color: 'var(--foreground)' },
 })
 
-/**
- * The keys of a command, as text at the end of its item. It explains a
- * shortcut you wire yourself; Command adds no key for it.
- */
-export function CommandShortcut(handle: Handle<Props<'span'>>) {
-  return () => {
-    let { mix, ...props } = handle.props
-    return <span data-slot="command-shortcut" {...props} mix={[shortcutRule, mix]} />
-  }
-}
-
-interface CommandDialogScopeContext {
-  readonly titleId: string
-}
+const shortcutRole = slot('command-shortcut')
 
 /**
- * Hands the dialog's title to a Command inside, and mounts the children
- * afresh each time the dialog opens, as Base UI does when it renders the
- * popup again: the search starts empty and the first item lights up.
+ * Makes your element the keys of a command, as text at the end of its item.
+ * It explains a shortcut you wire yourself; Command adds no key for it, and
+ * its text isn't part of the item's value.
  */
-function CommandDialogScope(handle: Handle<{ children?: RemixNode }, CommandDialogScopeContext>) {
-  let opened = 0
-  let wasOpen = false
-
-  return () => {
-    let state = getDialogState(handle, 'CommandDialog')
-    if (state.open && !wasOpen) opened++
-    wasOpen = state.open
-    handle.context.set({ titleId: state.ids.title })
-    // Remix compares a lone child by its type only. In a list, the new key remounts it.
-    return [<Fragment key={String(opened)}>{handle.props.children}</Fragment>]
-  }
+function shortcut(): MixInput<HTMLElement> {
+  return [shortcutRule, shortcutRole()]
 }
-
-const hiddenHeaderRule = css(visuallyHidden)
 
 // The dialog's top sits a third of the way down, as in shadcn, and moves up
 // on a short screen so the whole command fits.
@@ -1326,73 +1358,31 @@ const dialogRule = css({
   '&[open]': { display: 'flex', flexDirection: 'column', gap: 0 },
 })
 
-export interface CommandDialogProps extends Omit<DialogContextProps, 'children'>, DialogCallbacks {
-  /** The dialog's name, hidden on screen (defaults to `'Command Palette'`). It also names the input. */
-  title?: string
-  /** The dialog's description, hidden on screen (defaults to `'Search for a command to run...'`). */
-  description?: string
-  /** Shows a close button in the corner (defaults to `false`). */
-  showCloseButton?: boolean
-  /** Your mixins for the dialog surface. */
-  mix?: Props<'dialog'>['mix']
-  /** What to focus when the dialog opens (defaults to the input). */
-  initialFocus?: DialogSurfaceOptions['initialFocus']
-  /** What to focus when it closes (defaults to the trigger that opened it). */
-  finalFocus?: DialogSurfaceOptions['finalFocus']
-  children?: RemixNode
-}
-
-const hiddenTextRule = css(visuallyHidden)
+const dialogRole = createMixin<HTMLDialogElement>((handle) => () => (
+  <handle.element mix={attrs({ 'data-command-dialog': '' })} />
+))
 
 /**
- * A Command in a modal Dialog, a third of the way down the screen. Put a
- * Command in it. The dialog's title and description are hidden on screen,
- * and the title names the input. Each time it opens, the command starts
- * afresh.
+ * dialog.content() with the command palette's look, a third of the way down
+ * the screen, for your native `<dialog>` inside dialog.Context. Put a
+ * command.Context in it, and hide the dialog's title and description on
+ * screen; the title then names the input.
  */
-export function CommandDialog(handle: Handle<CommandDialogProps>) {
-  return () => {
-    let {
-      title = 'Command Palette',
-      description = 'Search for a command to run...',
-      showCloseButton = false,
-      onOpenChange,
-      onOpenChangeComplete,
-      mix,
-      initialFocus,
-      finalFocus,
-      children,
-      ...props
-    } = handle.props
+function commandDialog(options?: DialogSurfaceOptions): MixInput<HTMLDialogElement> {
+  return [dialog.content(options), dialogRule, dialogRole()]
+}
 
-    let surface = (
-      <dialog
-        data-command-dialog=""
-        mix={[
-          dialog.content({ initialFocus, finalFocus }),
-          dialogRule,
-          dialogCallbacks({ onOpenChange, onOpenChangeComplete }),
-          mix,
-        ]}
-      >
-        <div mix={[dialog.header(), hiddenHeaderRule]}>
-          <h2 mix={dialog.title()}>{title}</h2>
-          <p mix={dialog.description()}>{description}</p>
-        </div>
-        <CommandDialogScope>{children}</CommandDialogScope>
-        {showCloseButton ? (
-          <button mix={[button({ variant: 'ghost', size: 'icon-sm' }), dialog.close({ corner: true })]}>
-            <XIcon />
-            <span mix={hiddenTextRule}>Close</span>
-          </button>
-        ) : null}
-      </dialog>
-    )
-
-    return (
-      <dialog.Context {...props}>
-        {props.modal === false ? <dialog.Portal>{surface}</dialog.Portal> : surface}
-      </dialog.Context>
-    )
-  }
+/** Command's Context and role mixins. */
+export const command = {
+  Context: CommandContext,
+  root,
+  inputGroup,
+  input,
+  list,
+  empty,
+  group,
+  separator,
+  item,
+  shortcut,
+  dialog: commandDialog,
 }

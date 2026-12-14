@@ -18,15 +18,8 @@ import {
   CommandWithShortcuts,
   CommandYourFilter,
 } from '../../../registry/examples/command-example.tsx'
-import {
-  Command,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-  CommandShortcut,
-} from '#remixcn/ui/command.tsx'
+import { SearchIcon } from '#remixcn/lib/icons.tsx'
+import { command } from '#remixcn/ui/command.tsx'
 
 interface ScriptEntry {
   href: string
@@ -218,19 +211,24 @@ export function CommandExamples(handle: Handle<{ stylesheets: string[]; script: 
               title="Server only"
               description="Rendered by the page, outside any client entry: the list shows, and the search stays off."
             >
-              <Command label="Search reports" mix={serverOnlyStyles}>
-                <CommandInput placeholder="Search reports…" />
-                <CommandList>
-                  <CommandEmpty>No reports found.</CommandEmpty>
-                  <CommandGroup heading="Reports">
-                    <CommandItem>Revenue by month</CommandItem>
-                    <CommandItem>
-                      <span>Open invoices</span>
-                      <CommandShortcut>⌘O</CommandShortcut>
-                    </CommandItem>
-                  </CommandGroup>
-                </CommandList>
-              </Command>
+              <command.Context label="Search reports">
+                <div mix={[command.root(), serverOnlyStyles]}>
+                  <div mix={command.inputGroup()}>
+                    <SearchIcon />
+                    <input placeholder="Search reports…" mix={command.input()} />
+                  </div>
+                  <div mix={command.list()}>
+                    <p mix={command.empty()}>No reports found.</p>
+                    <div mix={command.group({ heading: 'Reports' })}>
+                      <div mix={command.item()}>Revenue by month</div>
+                      <div mix={command.item()}>
+                        <span>Open invoices</span>
+                        <span mix={command.shortcut()}>⌘O</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </command.Context>
             </Example>
           </div>
         </Section>

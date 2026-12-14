@@ -5,26 +5,17 @@
 import { clientEntry, css, Fragment, on } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 
-import { CopyIcon, Icon } from '#remixcn/lib/icons.tsx'
+import { CopyIcon, Icon, SearchIcon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
-import {
-  Command,
-  CommandDialog,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-  CommandSeparator,
-  CommandShortcut,
-} from '#remixcn/ui/command.tsx'
+import { command, onCommandSelect } from '#remixcn/ui/command.tsx'
+import { dialog, onDialogChange } from '#remixcn/ui/dialog.tsx'
 import { kbd } from '#remixcn/ui/kbd.tsx'
 
 // Every example runs in its own client entry, so its command runs in the
-// browser. The server renders each list with a disabled input, and each
-// button that opens a palette stays disabled until its script runs.
+// browser. The server renders each list with a disabled input, and a palette's
+// trigger opens its native dialog before the script runs, so its commands show.
 // Selecting an item only reports it here: Command runs nothing itself.
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -36,7 +27,7 @@ const stackStyles = css({
 })
 const inlineStyles = css({ width: '100%', maxWidth: '24rem' })
 const borderedStyles = css({ width: '100%', border: '1px solid var(--border)' })
-const fitStyles = css({ width: 'fit-content' })
+const outline = [button({ variant: 'outline' }), css({ width: 'fit-content' })]
 const customerStyles = css({ display: 'grid', minWidth: 0 })
 const emailStyles = css({
   color: 'var(--muted-foreground)',
@@ -274,97 +265,96 @@ function Selected(handle: Handle<{ value: string }>) {
   )
 }
 
-/** A button that opens a palette, disabled until its script runs. */
-function OpenButton(handle: Handle<{ onOpen: () => void; children?: RemixNode }>) {
-  let running = false
-
-  return () => {
-    if (!running) {
-      handle.queueTask(() => {
-        running = true
-        void handle.update()
-      })
-    }
-
-    return (
-      <button
-        disabled={!running}
-        mix={[button({ variant: 'outline' }), fitStyles, on('click', () => handle.props.onOpen())]}
-      >
-        {handle.props.children}
-      </button>
-    )
-  }
+/** The search field with its icon, as each example's command starts. */
+function SearchField(handle: Handle<{ placeholder: string }>) {
+  return () => (
+    <div mix={command.inputGroup()}>
+      <SearchIcon />
+      <input placeholder={handle.props.placeholder} mix={command.input()} />
+    </div>
+  )
 }
 
-function SuggestionItems(
-  handle: Handle<{ onSelect: (value: string) => void; icons?: boolean; calculatorDisabled?: boolean }>,
-) {
+/** The hidden title and description that name a palette's dialog and its input, as the reference's do. */
+function PaletteTitle() {
+  return () => (
+    <Fragment>
+      <h2 mix={[dialog.title(), hiddenStyles]}>Command Palette</h2>
+      <p mix={[dialog.description(), hiddenStyles]}>Search for a command to run...</p>
+    </Fragment>
+  )
+}
+
+function SuggestionItems(handle: Handle<{ icons?: boolean; calculatorDisabled?: boolean }>) {
   return () => {
-    let { onSelect, icons = true, calculatorDisabled = false } = handle.props
+    let { icons = true, calculatorDisabled = false } = handle.props
     return (
-      <CommandGroup heading="Suggestions">
-        <CommandItem onSelect={onSelect}>
+      <div mix={command.group({ heading: 'Suggestions' })}>
+        <div mix={command.item()}>
           {icons ? <CalendarIcon /> : null}
           <span>Calendar</span>
-        </CommandItem>
-        <CommandItem onSelect={onSelect} keywords={['emoji', 'smiley']}>
+        </div>
+        <div mix={command.item({ keywords: ['emoji', 'smiley'] })}>
           {icons ? <SmileIcon /> : null}
           <span>Search Emoji</span>
-        </CommandItem>
-        <CommandItem onSelect={onSelect} disabled={calculatorDisabled}>
+        </div>
+        <div mix={command.item({ disabled: calculatorDisabled })}>
           {icons ? <CalculatorIcon /> : null}
           <span>Calculator</span>
-        </CommandItem>
-      </CommandGroup>
+        </div>
+      </div>
     )
   }
 }
 
-function SettingsItems(handle: Handle<{ onSelect: (value: string) => void }>) {
-  return () => {
-    let { onSelect } = handle.props
-    return (
-      <CommandGroup heading="Settings">
-        <CommandItem onSelect={onSelect} keywords={['account']}>
-          <UserIcon />
-          <span>Profile</span>
-          <CommandShortcut>⌘P</CommandShortcut>
-        </CommandItem>
-        <CommandItem onSelect={onSelect} keywords={['invoices', 'payment']}>
-          <CreditCardIcon />
-          <span>Billing</span>
-          <CommandShortcut>⌘B</CommandShortcut>
-        </CommandItem>
-        <CommandItem onSelect={onSelect} keywords={['preferences']}>
-          <SettingsIcon />
-          <span>Settings</span>
-          <CommandShortcut>⌘S</CommandShortcut>
-        </CommandItem>
-      </CommandGroup>
-    )
-  }
+function SettingsItems() {
+  return () => (
+    <div mix={command.group({ heading: 'Settings' })}>
+      <div mix={command.item({ keywords: ['account'] })}>
+        <UserIcon />
+        <span>Profile</span>
+        <span mix={command.shortcut()}>⌘P</span>
+      </div>
+      <div mix={command.item({ keywords: ['invoices', 'payment'] })}>
+        <CreditCardIcon />
+        <span>Billing</span>
+        <span mix={command.shortcut()}>⌘B</span>
+      </div>
+      <div mix={command.item({ keywords: ['preferences'] })}>
+        <SettingsIcon />
+        <span>Settings</span>
+        <span mix={command.shortcut()}>⌘S</span>
+      </div>
+    </div>
+  )
 }
 
 /** The command menu in the page, without a dialog. Calculator is disabled. */
 export const CommandInline = clientEntry(import.meta.url, function CommandInline(handle: Handle) {
   let selected = ''
-  let select = (value: string) => {
-    selected = value
-    void handle.update()
-  }
 
   return () => (
     <div mix={[stackStyles, inlineStyles]}>
-      <Command label="Search commands" mix={borderedStyles}>
-        <CommandInput placeholder="Type a command or search..." />
-        <CommandList>
-          <CommandEmpty>No results found.</CommandEmpty>
-          <SuggestionItems onSelect={select} calculatorDisabled />
-          <CommandSeparator />
-          <SettingsItems onSelect={select} />
-        </CommandList>
-      </Command>
+      <command.Context label="Search commands">
+        <div
+          mix={[
+            command.root(),
+            borderedStyles,
+            onCommandSelect((event) => {
+              selected = event.value
+              void handle.update()
+            }),
+          ]}
+        >
+          <SearchField placeholder="Type a command or search..." />
+          <div mix={command.list()}>
+            <p mix={command.empty()}>No results found.</p>
+            <SuggestionItems calculatorDisabled />
+            <div mix={command.separator()} />
+            <SettingsItems />
+          </div>
+        </div>
+      </command.Context>
       <Selected value={selected} />
     </div>
   )
@@ -372,99 +362,99 @@ export const CommandInline = clientEntry(import.meta.url, function CommandInline
 
 /** A few commands in a dialog. A pick leaves it open, as the docs' does, says what ran inside it, and Escape closes it. */
 export const CommandBasic = clientEntry(import.meta.url, function CommandBasic(handle: Handle) {
-  let open = false
   let selected = ''
-  let select = (value: string) => {
-    selected = value
-    void handle.update()
-  }
 
   return () => (
-    <div mix={stackStyles}>
-      <OpenButton onOpen={() => ((open = true), void handle.update())}>Open Menu</OpenButton>
-      <CommandDialog
-        open={open}
-        onOpenChange={(next) => {
-          open = next
-          void handle.update()
-        }}
-      >
-        <Command>
-          <CommandInput placeholder="Type a command or search..." />
-          <CommandList>
-            <CommandEmpty>No results found.</CommandEmpty>
-            <SuggestionItems onSelect={select} icons={false} />
-          </CommandList>
-        </Command>
+    <dialog.Context>
+      <button mix={[outline, dialog.trigger()]}>Open Menu</button>
+      <dialog mix={command.dialog()}>
+        <PaletteTitle />
+        <command.Context>
+          <div
+            mix={[
+              command.root(),
+              onCommandSelect((event) => {
+                selected = event.value
+                void handle.update()
+              }),
+            ]}
+          >
+            <SearchField placeholder="Type a command or search..." />
+            <div mix={command.list()}>
+              <p mix={command.empty()}>No results found.</p>
+              <SuggestionItems icons={false} />
+            </div>
+          </div>
+        </command.Context>
         <Selected value={selected} />
-      </CommandDialog>
-    </div>
+      </dialog>
+    </dialog.Context>
   )
 })
 
 /** Shortcuts at the end of each command, as text: nothing here listens for them. */
 export const CommandWithShortcuts = clientEntry(import.meta.url, function CommandWithShortcuts(handle: Handle) {
-  let open = false
   let selected = ''
-  let select = (value: string) => {
-    selected = value
-    void handle.update()
-  }
 
   return () => (
-    <div mix={stackStyles}>
-      <OpenButton onOpen={() => ((open = true), void handle.update())}>Open Menu</OpenButton>
-      <CommandDialog
-        open={open}
-        onOpenChange={(next) => {
-          open = next
-          void handle.update()
-        }}
-      >
-        <Command>
-          <CommandInput placeholder="Type a command or search..." />
-          <CommandList>
-            <CommandEmpty>No results found.</CommandEmpty>
-            <SettingsItems onSelect={select} />
-          </CommandList>
-        </Command>
+    <dialog.Context>
+      <button mix={[outline, dialog.trigger()]}>Open Menu</button>
+      <dialog mix={command.dialog()}>
+        <PaletteTitle />
+        <command.Context>
+          <div
+            mix={[
+              command.root(),
+              onCommandSelect((event) => {
+                selected = event.value
+                void handle.update()
+              }),
+            ]}
+          >
+            <SearchField placeholder="Type a command or search..." />
+            <div mix={command.list()}>
+              <p mix={command.empty()}>No results found.</p>
+              <SettingsItems />
+            </div>
+          </div>
+        </command.Context>
         <Selected value={selected} />
-      </CommandDialog>
-    </div>
+      </dialog>
+    </dialog.Context>
   )
 })
 
 /** Groups with icons and a separator in a dialog. */
 export const CommandWithGroups = clientEntry(import.meta.url, function CommandWithGroups(handle: Handle) {
-  let open = false
   let selected = ''
-  let select = (value: string) => {
-    selected = value
-    void handle.update()
-  }
 
   return () => (
-    <div mix={stackStyles}>
-      <OpenButton onOpen={() => ((open = true), void handle.update())}>Open Menu</OpenButton>
-      <CommandDialog
-        open={open}
-        onOpenChange={(next) => {
-          open = next
-          void handle.update()
-        }}
-      >
-        <Command>
-          <CommandInput placeholder="Type a command or search..." />
-          <CommandList>
-            <CommandEmpty>No results found.</CommandEmpty>
-            <SuggestionItems onSelect={select} />
-            <CommandSeparator />
-            <SettingsItems onSelect={select} />
-          </CommandList>
-        </Command>
+    <dialog.Context>
+      <button mix={[outline, dialog.trigger()]}>Open Menu</button>
+      <dialog mix={command.dialog()}>
+        <PaletteTitle />
+        <command.Context>
+          <div
+            mix={[
+              command.root(),
+              onCommandSelect((event) => {
+                selected = event.value
+                void handle.update()
+              }),
+            ]}
+          >
+            <SearchField placeholder="Type a command or search..." />
+            <div mix={command.list()}>
+              <p mix={command.empty()}>No results found.</p>
+              <SuggestionItems />
+              <div mix={command.separator()} />
+              <SettingsItems />
+            </div>
+          </div>
+        </command.Context>
         <Selected value={selected} />
-      </CommandDialog>
-    </div>
+      </dialog>
+    </dialog.Context>
   )
 })
 
@@ -524,64 +514,59 @@ const manyGroups: Array<{
 
 /** Many groups in a dialog: the list scrolls, and the highlighted command scrolls into view. */
 export const CommandManyItems = clientEntry(import.meta.url, function CommandManyItems(handle: Handle) {
-  let open = false
   let selected = ''
-  let select = (value: string) => {
-    selected = value
-    void handle.update()
-  }
 
   return () => (
-    <div mix={stackStyles}>
-      <OpenButton onOpen={() => ((open = true), void handle.update())}>Open Menu</OpenButton>
-      <CommandDialog
-        open={open}
-        onOpenChange={(next) => {
-          open = next
-          void handle.update()
-        }}
-      >
-        <Command>
-          <CommandInput placeholder="Type a command or search..." />
-          <CommandList>
-            <CommandEmpty>No results found.</CommandEmpty>
-            {manyGroups.map((group, index) => (
-              <Fragment key={group.heading}>
-                {index > 0 ? <CommandSeparator /> : null}
-                <CommandGroup heading={group.heading}>
-                  {group.items.map(([label, ItemIcon, shortcut]) => (
-                    <CommandItem key={label} value={`${group.heading} ${label}`} onSelect={() => select(label)}>
-                      <ItemIcon />
-                      <span>{label}</span>
-                      {shortcut ? <CommandShortcut>{shortcut}</CommandShortcut> : null}
-                    </CommandItem>
-                  ))}
-                </CommandGroup>
-              </Fragment>
-            ))}
-          </CommandList>
-        </Command>
+    <dialog.Context>
+      <button mix={[outline, dialog.trigger()]}>Open Menu</button>
+      <dialog mix={command.dialog()}>
+        <PaletteTitle />
+        <command.Context>
+          <div
+            mix={[
+              command.root(),
+              onCommandSelect((event) => {
+                selected = event.value.slice(event.value.indexOf(' ') + 1)
+                void handle.update()
+              }),
+            ]}
+          >
+            <SearchField placeholder="Type a command or search..." />
+            <div mix={command.list()}>
+              <p mix={command.empty()}>No results found.</p>
+              {manyGroups.map((group, index) => (
+                <Fragment key={group.heading}>
+                  {index > 0 ? <div mix={command.separator()} /> : null}
+                  <div mix={command.group({ heading: group.heading })}>
+                    {group.items.map(([label, ItemIcon, shortcut]) => (
+                      <div key={label} mix={command.item({ value: `${group.heading} ${label}` })}>
+                        <ItemIcon />
+                        <span>{label}</span>
+                        {shortcut ? <span mix={command.shortcut()}>{shortcut}</span> : null}
+                      </div>
+                    ))}
+                  </div>
+                </Fragment>
+              ))}
+            </div>
+          </div>
+        </command.Context>
         <Selected value={selected} />
-      </CommandDialog>
-    </div>
+      </dialog>
+    </dialog.Context>
   )
 })
 
 /**
  * Ctrl+J, or ⌘J on a Mac, opens the palette. Command adds no shortcut of
  * its own: this example listens for the key on the document, and stops
- * listening when it leaves the page.
+ * listening when it leaves the page. A pick closes the palette.
  */
 export const CommandWithKeyboardShortcut = clientEntry(
   import.meta.url,
   function CommandWithKeyboardShortcut(handle: Handle) {
     let open = false
     let selected = ''
-    let select = (value: string) => {
-      selected = value
-      open = false
-      void handle.update()
-    }
 
     if (typeof document !== 'undefined') {
       document.addEventListener(
@@ -613,23 +598,39 @@ export const CommandWithKeyboardShortcut = clientEntry(
             <kbd mix={kbd()}>J</kbd>
           </kbd>
         </p>
-        <CommandDialog
-          open={open}
-          onOpenChange={(next) => {
-            open = next
-            void handle.update()
-          }}
-        >
-          <Command>
-            <CommandInput placeholder="Type a command or search..." />
-            <CommandList>
-              <CommandEmpty>No results found.</CommandEmpty>
-              <SuggestionItems onSelect={select} />
-              <CommandSeparator />
-              <SettingsItems onSelect={select} />
-            </CommandList>
-          </Command>
-        </CommandDialog>
+        <dialog.Context open={open}>
+          <dialog
+            mix={[
+              command.dialog(),
+              onDialogChange((event) => {
+                open = event.open
+                void handle.update()
+              }),
+            ]}
+          >
+            <PaletteTitle />
+            <command.Context>
+              <div
+                mix={[
+                  command.root(),
+                  onCommandSelect((event) => {
+                    selected = event.value
+                    open = false
+                    void handle.update()
+                  }),
+                ]}
+              >
+                <SearchField placeholder="Type a command or search..." />
+                <div mix={command.list()}>
+                  <p mix={command.empty()}>No results found.</p>
+                  <SuggestionItems />
+                  <div mix={command.separator()} />
+                  <SettingsItems />
+                </div>
+              </div>
+            </command.Context>
+          </dialog>
+        </dialog.Context>
         <Selected value={selected} />
       </div>
     )
@@ -662,34 +663,44 @@ export const CommandYourFilter = clientEntry(import.meta.url, function CommandYo
 
     return (
       <div mix={[stackStyles, inlineStyles]}>
-        <Command label="Search customers" shouldFilter={false} mix={borderedStyles}>
-          <CommandInput
-            placeholder="Search customers…"
-            value={search}
-            onValueChange={(next) => {
-              search = next
-              void handle.update()
-            }}
-          />
-          <CommandList label="Customers">
-            <CommandEmpty>No customer matches “{search}”.</CommandEmpty>
-            {matches.map((customer) => (
-              <CommandItem
-                key={customer.id}
-                value={customer.id}
-                onSelect={() => {
-                  selected = customer.name
-                  void handle.update()
-                }}
-              >
-                <span mix={customerStyles}>
-                  <span>{customer.name}</span>
-                  <span mix={emailStyles}>{customer.email}</span>
-                </span>
-              </CommandItem>
-            ))}
-          </CommandList>
-        </Command>
+        <command.Context label="Search customers" shouldFilter={false}>
+          <div
+            mix={[
+              command.root(),
+              borderedStyles,
+              onCommandSelect((event) => {
+                selected = customers.find((customer) => customer.id === event.value)?.name ?? ''
+                void handle.update()
+              }),
+            ]}
+          >
+            <div mix={command.inputGroup()}>
+              <SearchIcon />
+              <input
+                placeholder="Search customers…"
+                value={search}
+                mix={[
+                  command.input(),
+                  on('input', (event) => {
+                    search = event.currentTarget.value
+                    void handle.update()
+                  }),
+                ]}
+              />
+            </div>
+            <div aria-label="Customers" mix={command.list()}>
+              <p mix={command.empty()}>No customer matches “{search}”.</p>
+              {matches.map((customer) => (
+                <div key={customer.id} mix={command.item({ value: customer.id })}>
+                  <span mix={customerStyles}>
+                    <span>{customer.name}</span>
+                    <span mix={emailStyles}>{customer.email}</span>
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </command.Context>
         <Selected value={selected} />
       </div>
     )
@@ -704,27 +715,33 @@ export const CommandChecked = clientEntry(import.meta.url, function CommandCheck
 
   return () => (
     <div mix={[stackStyles, inlineStyles]}>
-      <Command label="Invoice status" mix={borderedStyles}>
-        <CommandInput placeholder="Change the status…" />
-        <CommandList label="Statuses">
-          <CommandEmpty>No status found.</CommandEmpty>
-          <CommandGroup heading="Status of INV-0042">
-            {statuses.map((option) => (
-              <CommandItem
-                key={option}
-                checked={option === status}
-                disabled={option === 'Void'}
-                onSelect={() => {
-                  status = option
-                  void handle.update()
-                }}
-              >
-                {option}
-              </CommandItem>
-            ))}
-          </CommandGroup>
-        </CommandList>
-      </Command>
+      <command.Context label="Invoice status">
+        <div
+          mix={[
+            command.root(),
+            borderedStyles,
+            onCommandSelect((event) => {
+              status = event.value as (typeof statuses)[number]
+              void handle.update()
+            }),
+          ]}
+        >
+          <SearchField placeholder="Change the status…" />
+          <div aria-label="Statuses" mix={command.list()}>
+            <p mix={command.empty()}>No status found.</p>
+            <div mix={command.group({ heading: 'Status of INV-0042' })}>
+              {statuses.map((option) => (
+                <div
+                  key={option}
+                  mix={command.item({ value: option, checked: option === status, disabled: option === 'Void' })}
+                >
+                  {option}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </command.Context>
       <p role="status" mix={statusStyles}>
         INV-0042 is {status.toLowerCase()}. A void invoice can't change.
       </p>
@@ -735,51 +752,58 @@ export const CommandChecked = clientEntry(import.meta.url, function CommandCheck
 /** Right-to-left: the icon and the shortcuts sit on the mirrored side. */
 export const CommandRtl = clientEntry(import.meta.url, function CommandRtl(handle: Handle) {
   let selected = ''
-  let select = (value: string) => {
-    selected = value
-    void handle.update()
-  }
 
   return () => (
     <div dir="rtl" lang="ar" mix={[stackStyles, inlineStyles]}>
-      <Command label="البحث في الأوامر" mix={borderedStyles}>
-        <CommandInput placeholder="اكتب أمرًا أو ابحث..." />
-        <CommandList label="اقتراحات">
-          <CommandEmpty>لم يتم العثور على نتائج.</CommandEmpty>
-          <CommandGroup heading="اقتراحات">
-            <CommandItem onSelect={select}>
-              <CalendarIcon />
-              <span>التقويم</span>
-            </CommandItem>
-            <CommandItem onSelect={select}>
-              <SmileIcon />
-              <span>البحث عن الرموز التعبيرية</span>
-            </CommandItem>
-            <CommandItem onSelect={select} disabled>
-              <CalculatorIcon />
-              <span>الآلة الحاسبة</span>
-            </CommandItem>
-          </CommandGroup>
-          <CommandSeparator />
-          <CommandGroup heading="الإعدادات">
-            <CommandItem onSelect={select}>
-              <UserIcon />
-              <span>الملف الشخصي</span>
-              <CommandShortcut>⌘P</CommandShortcut>
-            </CommandItem>
-            <CommandItem onSelect={select}>
-              <CreditCardIcon />
-              <span>الفوترة</span>
-              <CommandShortcut>⌘B</CommandShortcut>
-            </CommandItem>
-            <CommandItem onSelect={select}>
-              <SettingsIcon />
-              <span>الإعدادات</span>
-              <CommandShortcut>⌘S</CommandShortcut>
-            </CommandItem>
-          </CommandGroup>
-        </CommandList>
-      </Command>
+      <command.Context label="البحث في الأوامر">
+        <div
+          mix={[
+            command.root(),
+            borderedStyles,
+            onCommandSelect((event) => {
+              selected = event.value
+              void handle.update()
+            }),
+          ]}
+        >
+          <SearchField placeholder="اكتب أمرًا أو ابحث..." />
+          <div aria-label="اقتراحات" mix={command.list()}>
+            <p mix={command.empty()}>لم يتم العثور على نتائج.</p>
+            <div mix={command.group({ heading: 'اقتراحات' })}>
+              <div mix={command.item()}>
+                <CalendarIcon />
+                <span>التقويم</span>
+              </div>
+              <div mix={command.item()}>
+                <SmileIcon />
+                <span>البحث عن الرموز التعبيرية</span>
+              </div>
+              <div mix={command.item({ disabled: true })}>
+                <CalculatorIcon />
+                <span>الآلة الحاسبة</span>
+              </div>
+            </div>
+            <div mix={command.separator()} />
+            <div mix={command.group({ heading: 'الإعدادات' })}>
+              <div mix={command.item()}>
+                <UserIcon />
+                <span>الملف الشخصي</span>
+                <span mix={command.shortcut()}>⌘P</span>
+              </div>
+              <div mix={command.item()}>
+                <CreditCardIcon />
+                <span>الفوترة</span>
+                <span mix={command.shortcut()}>⌘B</span>
+              </div>
+              <div mix={command.item()}>
+                <SettingsIcon />
+                <span>الإعدادات</span>
+                <span mix={command.shortcut()}>⌘S</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </command.Context>
       <Selected value={selected} />
     </div>
   )
