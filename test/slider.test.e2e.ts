@@ -49,7 +49,7 @@ function thumb(page: Page, title: string, name: string) {
  * pixels, and a step of a 0 to 100 slider is under 1.5px.
  */
 async function spot(page: Page, title: string, fraction: number, index = 0) {
-  let control = example(page, title).locator('[data-slot="slider-control"]').nth(index)
+  let control = example(page, title).locator('[data-slot="slider"]').nth(index)
   await control.scrollIntoViewIfNeeded()
   let box = (await control.boundingBox())!
   let point =
@@ -95,7 +95,7 @@ describe('Slider examples', () => {
     let { page } = await open(t)
     // axe sizes each thumb by its input, which spans the whole track, and
     // sees the inputs of a range as overlapping targets. They take no
-    // pointer: the control takes every press. The next test checks the real
+    // pointer: the root takes every press. The next test checks the real
     // targets, and any other element still fails target size.
     let thumbs = { rule: 'target-size', selector: 'input[data-slot="slider-thumb"]' }
 
@@ -104,7 +104,7 @@ describe('Slider examples', () => {
 
   it('gives every thumb a pointer target of at least 24 by 24 pixels', async (t) => {
     let { page } = await open(t)
-    let targets = await page.locator('[data-slot="slider-control"]').evaluateAll((controls) =>
+    let targets = await page.locator('[data-slot="slider"]').evaluateAll((controls) =>
       controls.map((control) => {
         let vertical = control.getAttribute('data-orientation') === 'vertical'
         let band = control.getBoundingClientRect()
@@ -142,7 +142,7 @@ describe('Slider examples', () => {
     }
 
     // A press beside the 12px thumb, on the band's edge, still moves it.
-    let control = example(page, 'Basic').locator('[data-slot="slider-control"]')
+    let control = example(page, 'Basic').locator('[data-slot="slider"]')
     let band = (await control.boundingBox())!
     await page.mouse.click(band.x + 6 + 0.8 * (band.width - 12), band.y + 1)
     assert.equal(await thumb(page, 'Basic', 'Volume').inputValue(), '80')
@@ -410,7 +410,7 @@ describe('Slider examples', () => {
 
   it('shows a focus ring on the thumb that has keyboard focus, also in forced colors', async (t) => {
     let { page } = await open(t)
-    let control = example(page, 'Range').locator('[data-slot="slider-control"]')
+    let control = example(page, 'Range').locator('[data-slot="slider"]')
     let maximum = thumb(page, 'Range', 'Maximum price')
 
     for (let forcedColors of ['none', 'active'] as const) {

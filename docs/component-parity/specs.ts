@@ -2113,7 +2113,8 @@ specs.push(
     root: '[data-slot="slider"]',
     parts: {
       root: ':scope',
-      control: '[data-slot="slider-control"]',
+      // RemixCN's root is its control since #1216, so the root stands in where no control is inside it.
+      control: '[data-slot="slider-control"], :scope',
       track: '[data-slot="slider-track"]',
       range: '[data-slot="slider-range"]',
       thumb: '[data-slot="slider-thumb"]',

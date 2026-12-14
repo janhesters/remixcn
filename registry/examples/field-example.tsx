@@ -20,7 +20,7 @@ import { input } from '#remixcn/ui/input.tsx'
 import { nativeSelect } from '#remixcn/ui/native-select.tsx'
 import { radio, radioGroup } from '#remixcn/ui/radio-group.tsx'
 import { select } from '#remixcn/ui/select.tsx'
-import { onSliderChange, SliderRoot } from '#remixcn/ui/slider.tsx'
+import { onSliderChange, slider } from '#remixcn/ui/slider.tsx'
 import { Switch } from '#remixcn/ui/switch.tsx'
 import { textarea } from '#remixcn/ui/textarea.tsx'
 
@@ -411,24 +411,37 @@ export const FieldSliders = clientEntry(import.meta.url, function FieldSliders(h
         Set your budget range ($<span mix={styles.amount}>{value[0]}</span> -{' '}
         <span mix={styles.amount}>{value[1]}</span>).
       </p>
-      <SliderRoot
-        name="price"
-        value={value}
-        min={0}
-        max={1000}
-        step={10}
-        largeStep={10}
-        aria-labelledby="field-price-title"
-        aria-describedby="field-price-description"
-        thumbLabels={['Minimum price', 'Maximum price']}
-        mix={[
-          styles.sliderSpace,
-          onSliderChange((event) => {
-            value = [...event.values]
-            void handle.update()
-          }),
-        ]}
-      />
+      <slider.Context value={value} min={0} max={1000} step={10} largeStep={10}>
+        <div
+          aria-labelledby="field-price-title"
+          mix={[
+            slider.root(),
+            styles.sliderSpace,
+            onSliderChange((event) => {
+              value = [...event.values]
+              void handle.update()
+            }),
+          ]}
+        >
+          <div mix={slider.track()}>
+            <div mix={slider.range()} />
+          </div>
+          <input
+            type="range"
+            name="price"
+            aria-label="Minimum price"
+            aria-describedby="field-price-description"
+            mix={slider.thumb(0)}
+          />
+          <input
+            type="range"
+            name="price"
+            aria-label="Maximum price"
+            aria-describedby="field-price-description"
+            mix={slider.thumb(1)}
+          />
+        </div>
+      </slider.Context>
     </div>
   )
 })

@@ -37,7 +37,7 @@ import {
 } from '#remixcn/ui/message-scroller.tsx'
 import type { MessageScrollerDefaultScrollPosition } from '#remixcn/ui/message-scroller.tsx'
 import { onSelectChange, select } from '#remixcn/ui/select.tsx'
-import { onSliderChange, SliderRoot } from '#remixcn/ui/slider.tsx'
+import { onSliderChange, slider } from '#remixcn/ui/slider.tsx'
 import { toast } from '#remixcn/ui/sonner.tsx'
 import { Tabs, TabsList, TabsTrigger, tabsChangeType } from '#remixcn/ui/tabs.tsx'
 import { onToggleGroupChange, toggleGroup } from '#remixcn/ui/toggle-group.tsx'
@@ -938,18 +938,22 @@ export const MessageScrollerPreviousContext = clientEntry(
             <Composer chat={chat} empty="No messages queued. Reset the context.">
               <div mix={styles.peek}>
                 <span mix={styles.peekValue}>{peek}px</span>
-                <SliderRoot
-                  aria-label="Previous context peek"
-                  value={peek}
-                  min={64}
-                  max={128}
-                  step={1}
-                  disabled={chat.busy}
-                  mix={onSliderChange((event) => {
-                    peek = event.values[0] ?? defaultPeek
-                    void handle.update()
-                  })}
-                />
+                <slider.Context value={peek} min={64} max={128} step={1} disabled={chat.busy}>
+                  <div
+                    mix={[
+                      slider.root(),
+                      onSliderChange((event) => {
+                        peek = event.values[0] ?? defaultPeek
+                        void handle.update()
+                      }),
+                    ]}
+                  >
+                    <div mix={slider.track()}>
+                      <div mix={slider.range()} />
+                    </div>
+                    <input type="range" aria-label="Previous context peek" mix={slider.thumb()} />
+                  </div>
+                </slider.Context>
               </div>
             </Composer>
           }

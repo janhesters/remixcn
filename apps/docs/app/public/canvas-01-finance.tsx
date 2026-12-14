@@ -33,7 +33,7 @@ import { field } from '../../../../registry/ui/field.tsx'
 import { item } from '../../../../registry/ui/item.tsx'
 import { select } from '../../../../registry/ui/select.tsx'
 import { separator } from '../../../../registry/ui/separator.tsx'
-import { onSliderChange, SliderRoot } from '../../../../registry/ui/slider.tsx'
+import { onSliderChange, slider } from '../../../../registry/ui/slider.tsx'
 import { Spinner } from '../../../../registry/ui/spinner.tsx'
 import { Switch } from '../../../../registry/ui/switch.tsx'
 import { textarea } from '../../../../registry/ui/textarea.tsx'
@@ -483,19 +483,29 @@ export function PayoutThreshold(handle: Handle) {
                 ${amount.toFixed(2)}
               </span>
             </div>
-            <SliderRoot
-              id="c01-min-payout"
+            <slider.Context
               value={amount}
               min={50}
               max={10000}
               step={50}
               format={{ style: 'currency', currency: 'USD' }}
               locale="en-US"
-              mix={onSliderChange((event) => {
-                amount = event.values[0] ?? amount
-                void handle.update()
-              })}
-            />
+            >
+              <div
+                mix={[
+                  slider.root(),
+                  onSliderChange((event) => {
+                    amount = event.values[0] ?? amount
+                    void handle.update()
+                  }),
+                ]}
+              >
+                <div mix={slider.track()}>
+                  <div mix={slider.range()} />
+                </div>
+                <input type="range" id="c01-min-payout" mix={slider.thumb()} />
+              </div>
+            </slider.Context>
             <div mix={s.spread}>
               <p mix={field.description()}>$50 (MIN)</p>
               <p mix={field.description()}>$10,000 (MAX)</p>
@@ -756,19 +766,23 @@ export function KitchenIsland(handle: Handle) {
                   </div>
                 </div>
                 <div mix={[item.actions(), styles.sliderSlot]}>
-                  <SliderRoot
-                    aria-labelledby={`c01-light-${light.key}`}
-                    value={levels[light.key]}
-                    max={100}
-                    disabled={!enabled}
-                    mix={[
-                      s.full,
-                      onSliderChange((event) => {
-                        levels = { ...levels, [light.key]: event.values[0] ?? levels[light.key] }
-                        void handle.update()
-                      }),
-                    ]}
-                  />
+                  <slider.Context value={levels[light.key]} max={100} disabled={!enabled}>
+                    <div
+                      mix={[
+                        slider.root(),
+                        s.full,
+                        onSliderChange((event) => {
+                          levels = { ...levels, [light.key]: event.values[0] ?? levels[light.key] }
+                          void handle.update()
+                        }),
+                      ]}
+                    >
+                      <div mix={slider.track()}>
+                        <div mix={slider.range()} />
+                      </div>
+                      <input type="range" aria-labelledby={`c01-light-${light.key}`} mix={slider.thumb()} />
+                    </div>
+                  </slider.Context>
                 </div>
               </div>
             )

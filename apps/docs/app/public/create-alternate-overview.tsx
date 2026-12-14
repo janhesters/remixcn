@@ -22,7 +22,7 @@ import { inputGroup } from '../../../../registry/ui/input-group.tsx'
 import { item } from '../../../../registry/ui/item.tsx'
 import { radio, radioGroup } from '../../../../registry/ui/radio-group.tsx'
 import { select } from '../../../../registry/ui/select.tsx'
-import { Slider } from '../../../../registry/ui/slider.tsx'
+import { slider } from '../../../../registry/ui/slider.tsx'
 import { Switch } from '../../../../registry/ui/switch.tsx'
 import { textarea } from '../../../../registry/ui/textarea.tsx'
 import { ChevronUpIcon, SearchIcon, previewIcons } from './create-alternate-icons.tsx'
@@ -406,7 +406,14 @@ export const UiElements = clientEntry(import.meta.url, function UiElements(handl
             </div>
           </div>
         </div>
-        <Slider aria-label="Slider" defaultValue={500} min={0} max={1000} step={10} />
+        <slider.Context defaultValue={500} min={0} max={1000} step={10}>
+          <div mix={slider.root()}>
+            <div mix={slider.track()}>
+              <div mix={slider.range()} />
+            </div>
+            <input type="range" aria-label="Slider" mix={slider.thumb()} />
+          </div>
+        </slider.Context>
         <div mix={field.group()}>
           <div mix={field()}>
             <div mix={inputGroup()}>

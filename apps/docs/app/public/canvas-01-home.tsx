@@ -51,7 +51,7 @@ import { radio, radioGroup } from '../../../../registry/ui/radio-group.tsx'
 import { select } from '../../../../registry/ui/select.tsx'
 import { separator } from '../../../../registry/ui/separator.tsx'
 import { skeleton } from '../../../../registry/ui/skeleton.tsx'
-import { onSliderChange, SliderRoot } from '../../../../registry/ui/slider.tsx'
+import { onSliderChange, slider } from '../../../../registry/ui/slider.tsx'
 import { onToggleGroupChange, toggleGroup } from '../../../../registry/ui/toggle-group.tsx'
 import { barRadius, canvasStyles as s, DismissButton, space, SummaryRow, text } from './canvas-01-kit.tsx'
 import type { CanvasCardProps } from './canvas-01-kit.tsx'
@@ -738,18 +738,23 @@ export function RollerShades(handle: Handle) {
           <span aria-hidden="true" mix={s.overline}>
             Open
           </span>
-          <SliderRoot
-            aria-label="Shade position"
-            value={position}
-            max={100}
-            mix={[
-              s.grow,
-              onSliderChange((event) => {
-                position = event.values[0] ?? position
-                void handle.update()
-              }),
-            ]}
-          />
+          <slider.Context value={position} max={100}>
+            <div
+              mix={[
+                slider.root(),
+                s.grow,
+                onSliderChange((event) => {
+                  position = event.values[0] ?? position
+                  void handle.update()
+                }),
+              ]}
+            >
+              <div mix={slider.track()}>
+                <div mix={slider.range()} />
+              </div>
+              <input type="range" aria-label="Shade position" mix={slider.thumb()} />
+            </div>
+          </slider.Context>
           <span aria-hidden="true" mix={s.overline}>
             Close
           </span>

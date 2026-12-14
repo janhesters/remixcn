@@ -98,9 +98,10 @@ async function sliderSteps(page: Page, side: Side, target: Target, shoot: Shoot)
   // shadcn's thumb is the visible circle; RemixCN's is the native input across the track, whose thumb sits at its value.
   let visible = await root.evaluate((element) => {
     let input = element.querySelector('input[type="range"]') as HTMLInputElement
-    let control = element
-      .querySelector('[data-slot="slider-control"], [data-base-ui-slider-control]')!
-      .getBoundingClientRect()
+    // RemixCN's root takes the presses itself since #1216; upstream and earlier baselines have a control inside it.
+    let control = (
+      element.querySelector('[data-slot="slider-control"], [data-base-ui-slider-control]') ?? element
+    ).getBoundingClientRect()
     let fraction = (Number(input.value) - Number(input.min)) / (Number(input.max) - Number(input.min))
     let shown = element.querySelector('[data-slot="slider-thumb"]')!.getBoundingClientRect()
     let size = Math.min(shown.width, shown.height)
@@ -124,10 +125,8 @@ async function sliderSteps(page: Page, side: Side, target: Target, shoot: Shoot)
   })
   steps.thumbBox = { width: round(thumbBox.width), height: round(thumbBox.height) }
 
-  let control = (await root
-    .locator('[data-slot="slider-control"], [data-base-ui-slider-control]')
-    .first()
-    .boundingBox())!
+  let inner = root.locator('[data-slot="slider-control"], [data-base-ui-slider-control]').first()
+  let control = ((await inner.count()) ? await inner.boundingBox() : await root.boundingBox())!
   await page.mouse.click(control.x + control.width * 0.25, control.y + control.height / 2)
   steps.pressAtQuarter = await sliderState(root)
   await page.mouse.move(0, 0)
@@ -174,9 +173,10 @@ async function sliderSteps(page: Page, side: Side, target: Target, shoot: Shoot)
 async function thumbCenter(root: Locator, index: number) {
   return root.evaluate((element, index) => {
     let input = element.querySelectorAll('input[type="range"]')[index] as HTMLInputElement
-    let control = element
-      .querySelector('[data-slot="slider-control"], [data-base-ui-slider-control]')!
-      .getBoundingClientRect()
+    // RemixCN's root takes the presses itself since #1216; upstream and earlier baselines have a control inside it.
+    let control = (
+      element.querySelector('[data-slot="slider-control"], [data-base-ui-slider-control]') ?? element
+    ).getBoundingClientRect()
     let shown = element.querySelectorAll('[data-slot="slider-thumb"]')[index]!.getBoundingClientRect()
     let fraction = (Number(input.value) - Number(input.min)) / (Number(input.max) - Number(input.min))
     let size = Math.min(shown.width, shown.height)
@@ -333,9 +333,15 @@ async function progressControlled(page: Page, side: Side, target: Target, shoot:
   await page.keyboard.press('End')
   steps.End = await read()
   await shoot('end', box, `after five Arrow Right presses and End: ${JSON.stringify(steps.End)}`)
-  // The press lands on the slider's control, or on the plain input where there is none.
+  // The press lands on the slider's control, on RemixCN's slider root, which takes the presses since #1216, or on
+  // the plain input where there is neither.
   let control = box.locator('[data-slot="slider-control"], [data-base-ui-slider-control]').first()
-  let area = (await control.count()) ? await control.boundingBox() : await input.boundingBox()
+  let root = box.locator('[data-slot="slider"]').first()
+  let area = (await control.count())
+    ? await control.boundingBox()
+    : (await root.count())
+      ? await root.boundingBox()
+      : await input.boundingBox()
   if (area) {
     await page.mouse.click(area.x + area.width * 0.25, area.y + area.height / 2)
     steps.pressAtQuarter = await read()

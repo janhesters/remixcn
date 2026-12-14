@@ -17,13 +17,14 @@ const root = fileURLToPath(new URL('../../..', import.meta.url))
 // theme.css comes first, so its @layer statement orders the layers.
 const stylesheets = ['registry/lib/theme.css', 'test/fixtures/slider/app.css']
 const entry = 'test/fixtures/slider/entry.ts'
+const islands = 'test/fixtures/slider/islands.tsx'
 
 export async function createSliderExamples() {
   let assets = createAssetServer({
     rootDir: root,
     basePath: '/assets',
     mounts: { registry: 'registry', fixture: 'test/fixtures/slider', npm: 'node_modules' },
-    allowFiles: [...stylesheets, entry, 'registry/**'],
+    allowFiles: [...stylesheets, entry, islands, 'registry/**'],
     allowPackages: ['remix'],
     denyFiles: ['**/*.test.*'],
     watch: false,

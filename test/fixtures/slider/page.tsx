@@ -16,7 +16,7 @@ import {
   SliderRtl,
   SliderVertical,
 } from '../../../registry/examples/slider-example.tsx'
-import { Slider } from '#remixcn/ui/slider.tsx'
+import { BrandRange, LargeThumbs, NarrowOpacity, RtlPriceRange } from './islands.tsx'
 
 interface ScriptEntry {
   href: string
@@ -240,15 +240,7 @@ export function SliderExamples(handle: Handle<{ stylesheets: string[]; script: S
               <SliderRtl />
             </Example>
             <Example title="نطاق السعر">
-              <div dir="rtl" lang="ar">
-                <Slider
-                  aria-label="نطاق السعر"
-                  thumbLabels={['أدنى سعر', 'أعلى سعر']}
-                  defaultValue={[30, 80]}
-                  max={100}
-                  step={5}
-                />
-              </div>
+              <RtlPriceRange />
             </Example>
           </div>
         </Section>
@@ -260,16 +252,14 @@ export function SliderExamples(handle: Handle<{ stylesheets: string[]; script: S
         >
           <div mix={gridStyles}>
             <Example title="Brand color">
-              <div class="brand">
-                <Slider aria-label="Brand volume" defaultValue={[20, 60]} thumbLabels={['From', 'To']} />
-              </div>
+              <BrandRange />
             </Example>
             <Example title="Large thumbs">
-              <Slider aria-label="Zoom" class="large-thumbs" defaultValue={40} />
+              <LargeThumbs />
             </Example>
             <Example title="Narrow container">
               <div mix={narrowStyles}>
-                <Slider aria-label="Opacity" defaultValue={90} />
+                <NarrowOpacity />
               </div>
             </Example>
           </div>
