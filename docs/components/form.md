@@ -32,6 +32,7 @@ From a checkout of this repository, copy each file below to the same path in you
 | `registry/lib/field-mixins.ts` | `app/ui/public/lib/field-mixins.ts` |
 | `registry/lib/field-wiring.tsx` | `app/ui/public/lib/field-wiring.tsx` |
 | `registry/lib/icons.tsx` | `app/ui/public/lib/icons.tsx` |
+| `registry/lib/native-select-mixin.ts` | `app/ui/public/lib/native-select-mixin.ts` |
 | `registry/lib/state.ts` | `app/ui/public/lib/state.ts` |
 | `registry/lib/styles.ts` | `app/ui/public/lib/styles.ts` |
 | `registry/lib/theme.css` | `app/ui/public/lib/theme.css` |

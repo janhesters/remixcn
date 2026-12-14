@@ -192,6 +192,29 @@ describe('the component pages', () => {
     assert.match(complete, /preventDefault\(\) changes nothing/)
   })
 
+  it('give each role that Object.assign() adds to a mixin, such as pagination.link(), its own entry in the rendered API reference', async () => {
+    for (let page of componentPages) {
+      let { target } = componentReference(page.reference!.name)
+      let source = readFileSync(new URL(target, root), 'utf8')
+      let module: Record<string, unknown> = await import(new URL(target, root).href)
+      let mixinRoot = (name: string) => {
+        let root = new RegExp(`^export const ${name} = Object\\.assign\\(([\\w$]+),`, 'm').exec(source)?.[1]
+        let start = root ? source.indexOf(`function ${root}(`) : -1
+        return start >= 0 && source.slice(start, source.indexOf(' {\n', start)).includes('MixInput')
+      }
+      let namespaces = Object.entries(module).filter(([name, value]) => typeof value === 'function' && mixinRoot(name))
+      if (namespaces.length === 0) continue
+      let html = await renderToString(jsx(page.Content, {}))
+      for (let [name, value] of namespaces) {
+        for (let [role, member] of Object.entries(value as object)) {
+          if (typeof member !== 'function') continue
+          let id = `api-${name.toLowerCase()}-${role.toLowerCase()}`
+          assert.ok(html.includes(`id="${id}"`), `${target}: ${name}.${role} has no entry #${id}`)
+        }
+      }
+    }
+  })
+
   it('show examples that the example file exports as components', async () => {
     for (let page of componentPages) {
       let { examples, exampleFile } = page.reference!

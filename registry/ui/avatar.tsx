@@ -258,4 +258,10 @@ function groupCount(): MixInput<HTMLElement> {
  * Each returns its look's rule first, so a `css()` made for your element and
  * mixed in after it wins, and a data-slot you set yourself stays.
  */
-export const avatar = Object.assign(root, { image, fallback, badge, group, groupCount })
+export const avatar = Object.assign(root, {
+  image,
+  fallback,
+  badge,
+  group,
+  groupCount,
+})
