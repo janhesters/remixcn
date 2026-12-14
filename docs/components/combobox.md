@@ -9,7 +9,7 @@ A text input that filters a list of items to choose from, with one value or seve
 ## Usage
 
 ```tsx
-import { Field, FieldLabel } from '#remixcn/ui/field.tsx'
+import { field } from '#remixcn/ui/field.tsx'
 import {
   Combobox,
   ComboboxContent,
@@ -21,8 +21,8 @@ import {
 
 const frameworks = ['Next.js', 'SvelteKit', 'Nuxt.js', 'Remix', 'Astro']
 
-<Field>
-  <FieldLabel for="framework">Framework</FieldLabel>
+<div mix={field()}>
+  <label for="framework" mix={field.label()}>Framework</label>
   <Combobox name="framework" items={frameworks}>
     <ComboboxInput id="framework" placeholder="Select a framework" />
     <ComboboxContent>
@@ -36,7 +36,7 @@ const frameworks = ['Next.js', 'SvelteKit', 'Nuxt.js', 'Remix', 'Astro']
       </ComboboxList>
     </ComboboxContent>
   </Combobox>
-</Field>
+</div>
 ```
 
 The parts run in the browser inside your client entry: they take your functions and mixins, which can't cross from the server into an entry. Put the combobox in a component you mark with `clientEntry(...)`, as the examples do. A combobox the page renders outside any client entry stays a native select.

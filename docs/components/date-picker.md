@@ -23,8 +23,8 @@ Each picker is a client entry. Pass `today`, worked out on the server in the use
 The pieces:
 
 ```text
-Field
-├── FieldLabel
+field() on a <div>
+├── field.label() on a <label>
 └── Popover
     ├── PopoverTrigger (a Button's look)
     └── PopoverContent (initialFocus: getCalendarFocusTarget)

@@ -9,9 +9,10 @@ A one-time code in one real text input. Slots, groups, separators and a caret dr
 ## Usage
 
 ```tsx
+import { field } from '#remixcn/ui/field.tsx'
 import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot, REGEXP_ONLY_DIGITS } from '#remixcn/ui/input-otp.tsx'
 
-<FieldLabel for="code">Verification code</FieldLabel>
+<label mix={field.label()} for="code">Verification code</label>
 <InputOTP id="code" name="code" maxLength={6} pattern={REGEXP_ONLY_DIGITS} required>
   <InputOTPGroup>
     <InputOTPSlot index={0} />

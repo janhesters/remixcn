@@ -36,8 +36,10 @@ export const snippets = {
   'aria-describedby': describedBy(hint && id(\`\${name}-hint\`), state[name].invalid && id(\`\${name}-error\`)),
 })
 
-<Field invalid={state.email.invalid}>
-  <FieldLabel for={id('email')}>Billing email (required)</FieldLabel>
+<div mix={field({ invalid: state.email.invalid })}>
+  <label for={id('email')} mix={field.label()}>
+    Billing email (required)
+  </label>
   <input
     {...control('email', 'hint')}
     type="email"
@@ -46,9 +48,11 @@ export const snippets = {
     required
     mix={input()}
   />
-  <FieldDescription id={id('email-hint')}>The invoice and its reminders go here.</FieldDescription>
+  <p id={id('email-hint')} mix={field.description()}>
+    The invoice and its reminders go here.
+  </p>
   <FieldError id={id('email-error')} errors={state.email.errors} />
-</Field>`,
+</div>`,
   },
   checks: {
     file: 'app/actions/invoices/invoice.ts',
@@ -359,8 +363,8 @@ export const page: DocsPage = {
         <Snippet title={snippets.field.file} code={snippets.field.code} label="the billing email field" />
         <List>
           <li>
-            <Code>FieldLabel</Code>'s <Code>for</Code> names the control's <Code>id</Code>, so the label names the field
-            and a click on it focuses the control.
+            The label's <Code>for</Code> names the control's <Code>id</Code>, so the label names the field and a click
+            on it focuses the control.
           </li>
           <li>
             An empty field or an address without an <Code>@</Code> stops the submit. Without JavaScript, the browser

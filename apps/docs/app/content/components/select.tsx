@@ -5,7 +5,7 @@ import { A, Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'select',
   keywords: ['dropdown', 'listbox', 'picker', 'choose', 'option', 'multiple'],
-  usage: `import { Field, FieldLabel } from '#remixcn/ui/field.tsx'
+  usage: `import { field } from '#remixcn/ui/field.tsx'
 import {
   Select,
   SelectContent,
@@ -16,8 +16,8 @@ import {
   SelectValue,
 } from '#remixcn/ui/select.tsx'
 
-<Field>
-  <FieldLabel for="fruit">Favorite fruit</FieldLabel>
+<div mix={field()}>
+  <label for="fruit" mix={field.label()}>Favorite fruit</label>
   <Select name="fruit" defaultValue="banana">
     <SelectTrigger id="fruit">
       <SelectValue placeholder="Select a fruit" />
@@ -30,7 +30,7 @@ import {
       </SelectGroup>
     </SelectContent>
   </Select>
-</Field>`,
+</div>`,
   usageNotes: () => (
     <P>
       The parts run in the browser inside your client entry: they take your functions and mixins, which can't cross from
