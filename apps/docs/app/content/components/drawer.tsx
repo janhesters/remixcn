@@ -7,37 +7,42 @@ export const page = componentPage({
   name: 'drawer',
   keywords: ['bottom sheet', 'swipe', 'snap points', 'mobile', 'modal', 'gesture'],
   usage: `import { button } from '#remixcn/ui/button.tsx'
-import {
-  Drawer,
-  DrawerClose,
-  DrawerContent,
-  DrawerDescription,
-  DrawerFooter,
-  DrawerHeader,
-  DrawerTitle,
-  DrawerTrigger,
-} from '#remixcn/ui/drawer.tsx'
+import { drawer } from '#remixcn/ui/drawer.tsx'
 
-<Drawer>
-  <DrawerTrigger mix={button({ variant: 'outline' })}>Pay invoice</DrawerTrigger>
-  <DrawerContent>
-    <DrawerHeader>
-      <DrawerTitle>Pay INV-0042</DrawerTitle>
-      <DrawerDescription>CHF 1,250.00 to Acme Labs, due on 30 November.</DrawerDescription>
-    </DrawerHeader>
-    …
-    <DrawerFooter>
-      <button mix={button()}>Pay now</button>
-      <DrawerClose mix={button({ variant: 'outline' })}>Cancel</DrawerClose>
-    </DrawerFooter>
-  </DrawerContent>
-</Drawer>`,
+<drawer.Context>
+  <button mix={[button({ variant: 'outline' }), drawer.trigger()]}>Pay invoice</button>
+  <dialog mix={drawer.content({ side: 'bottom' })}>
+    <div mix={drawer.handle()} />
+    <div mix={drawer.body()}>
+      <div mix={drawer.header()}>
+        <h2 mix={drawer.title()}>Pay INV-0042</h2>
+        <p mix={drawer.description()}>CHF 1,250.00 to Acme Labs, due on 30 November.</p>
+      </div>
+      …
+      <div mix={drawer.footer()}>
+        <button mix={button()}>Pay now</button>
+        <button mix={[button({ variant: 'outline' }), drawer.close()]}>Cancel</button>
+      </div>
+    </div>
+  </dialog>
+</drawer.Context>`,
   usageNotes: () => (
-    <P>
-      <Code>DrawerContent</Code> renders a native <Code>{'<dialog>'}</Code>, as Dialog does, on an edge you pick with{' '}
-      <Code>swipeDirection</Code>. Inside your client entry it follows the pointer: a swipe closes it, and{' '}
-      <Code>snapPoints</Code> let it settle at several heights.
-    </P>
+    <>
+      <P>
+        <Code>drawer.content()</Code> makes your <Code>{'<dialog>'}</Code> a drawer on the edge its <Code>side</Code>{' '}
+        picks, with Dialog's focus, Escape and scroll lock. <Code>drawer.Context</Code> holds its open state and snap
+        point. Inside your client entry the drawer follows the pointer: a swipe toward its edge closes it, and the
+        Context's <Code>snapPoints</Code> let it settle at several heights.
+      </P>
+      <P>
+        Put <Code>drawer.handle()</Code> first, if you show one, then <Code>drawer.body()</Code> with everything else:
+        the column that scrolls and keeps its content in view at every snap point. A mouse or pen drags from the handle
+        and selects text in the body; touch drags from anywhere. <Code>drawer.snapPoint({'{ value }'})</Code> makes a
+        button move the drawer to a snap point. To control it, pass <Code>open</Code> or <Code>snapPoint</Code> and
+        render what <Code>onDialogChange()</Code> and <Code>onDrawerSnapChange()</Code> propose; call{' '}
+        <Code>preventDefault()</Code> to refuse a change.
+      </P>
+    </>
   ),
   examples: {
     // Base UI's order, for the demos it shows too.
@@ -56,7 +61,7 @@ import {
   keyboard: [
     ['Tab, Shift+Tab', 'Move through the drawer, and wrap inside a modal one.'],
     ['Escape', 'Closes it, and focus returns to its trigger.'],
-    ['Enter, Space', 'Press a snap point button to move the drawer there.'],
+    ['Enter, Space', 'Press a drawer.snapPoint() button to move the drawer there.'],
   ],
   accessibility: () => (
     <List>
@@ -64,8 +69,9 @@ import {
         It has the <Code>dialog</Code> role, named by its title, with Dialog's focus, Escape and scroll lock.
       </li>
       <li>
-        Every gesture has a button: a close button, and snap point buttons for snap points. Scrolling inside stays
-        native until a region reaches the edge a swipe starts from.
+        Every gesture has a button: a close button, and <Code>drawer.snapPoint()</Code> buttons for snap points, which
+        say the active one with <Code>aria-pressed</Code>. The handle is decorative and hidden from assistive
+        technology. Scrolling inside stays native until a region reaches the edge a swipe starts from.
       </li>
       <li>It slides with the motion tokens, so it appears at once for reduced motion.</li>
     </List>

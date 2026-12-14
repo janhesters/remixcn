@@ -120,7 +120,7 @@ A panel (`data-slot="trace-collapsible-content"`), from the same `disclosurePane
 ## Composition
 
 - **Links.** Wrap the line in a native `<a>`. For a link to another site, add an arrow icon after the title and visually hidden " (opens in a new tab)" text inside the title, as `SourceLink` in the examples does.
-- **Dialogs, sheets and drawers.** Wrap the line in a button with `dialog.trigger()`, also for a sheet, or in `DrawerTrigger`. The dialog owns its open state, Escape and the return of focus.
+- **Dialogs, sheets and drawers.** Wrap the line in a button with `dialog.trigger()`, also for a sheet, or with `drawer.trigger()`. The dialog owns its open state, Escape and the return of focus.
 - **Nested rows.** Put a `Trace` inside `TraceCollapsibleContent`. Each row toggles only itself. A row's change event bubbles through the rows around it, so a listener for one row checks `event.target === event.currentTarget`, as `onOwnChange` in the examples does.
 - **Open while streaming.** To open a row while it streams and let the reader's click win, keep the reader's choice and pass `open={choice ?? running}`, as `ThinkingRow` in the examples does. This replaces shadcn's `open ?? running` with `onOpenChange`.
 - **Static or expandable.** A row with nothing to show is a `TraceLine`. Once it has detail, wrap it in a `TraceCollapsible`.
