@@ -6,28 +6,16 @@ import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { getOpenLayers } from '#remixcn/lib/layer.ts'
-import {
-  Sheet,
-  SheetClose,
-  SheetContent,
-  SheetDescription,
-  SheetFooter,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from './sheet.tsx'
+import { mountMixins } from '../../test/mixin-mount.tsx'
+import { dialog } from './dialog.tsx'
+import { sheet } from './sheet.tsx'
 import type { SheetSide } from './sheet.tsx'
 
 // Browser tests run without theme.css, so the tokens the layout reads are set here.
 const tokens = css({ '--spacing': '0.25rem', '--radius-md': '0.25rem', '--text-sm': '0.875rem' })
 
 function mount(t: TestContext, node: RemixNode) {
-  // The tokens' wrapper holds the dialog, which otherwise renders through a portal into the body.
-  let result = render(
-    <div mix={tokens} data-portal-container="">
-      {node}
-    </div>,
-  )
+  let result = render(<div mix={tokens}>{node}</div>)
   t.after(() => {
     result.cleanup()
     for (let layer of getOpenLayers(document)) layer.release()
@@ -49,21 +37,22 @@ const sides: SheetSide[] = ['top', 'right', 'bottom', 'left']
 
 function FiltersSheet(side: SheetSide, paragraphs: number) {
   return (
-    <Sheet>
-      <SheetTrigger>Filters</SheetTrigger>
-      <SheetContent side={side}>
-        <SheetHeader>
-          <SheetTitle>Filter invoices</SheetTitle>
-          <SheetDescription>Show only the invoices you need.</SheetDescription>
-        </SheetHeader>
+    <dialog.Context>
+      <button mix={dialog.trigger()}>Filters</button>
+      <dialog mix={sheet.content({ side })}>
+        <div mix={sheet.header()}>
+          <h2 mix={dialog.title()}>Filter invoices</h2>
+          <p mix={dialog.description()}>Show only the invoices you need.</p>
+        </div>
         {Array.from({ length: paragraphs }, (_, index) => (
           <p key={index}>Invoice note {index + 1}: paid on time, reminder sent once, archived after a year.</p>
         ))}
-        <SheetFooter>
-          <SheetClose>Done</SheetClose>
-        </SheetFooter>
-      </SheetContent>
-    </Sheet>
+        <div mix={sheet.footer()}>
+          <button mix={dialog.close()}>Done</button>
+        </div>
+        <button mix={sheet.close()}>Close</button>
+      </dialog>
+    </dialog.Context>
   )
 }
 
@@ -122,5 +111,77 @@ describe('Sheet in the browser', () => {
     let style = getComputedStyle(dialog)
     assert.ok(style.transitionProperty.includes('translate'), style.transitionProperty)
     assert.ok(style.transitionProperty.includes('opacity'), style.transitionProperty)
+  })
+})
+
+describe('Sheet mixins on plain elements', () => {
+  let within = (element: RemixNode) => <dialog.Context>{element}</dialog.Context>
+
+  it('makes a plain dialog the sheet on its side, and moves it when the side changes', async (t) => {
+    let mounted = await mountMixins<HTMLDialogElement>(
+      t,
+      <dialog mix={sheet.content({ side: 'left' })}>
+        <h2 mix={dialog.title()}>Filters</h2>
+      </dialog>,
+      { within, server: true },
+    )
+    let { element } = mounted
+
+    assert.equal(element.dataset.slot, 'sheet-content')
+    assert.equal(element.dataset.side, 'left')
+    assert.equal(element.hasAttribute('data-server-rendered'), false, 'the browser took it over')
+    assert.equal(getComputedStyle(element).position, 'fixed')
+
+    await mounted.update({
+      element: (
+        <dialog mix={sheet.content({ side: 'bottom' })}>
+          <h2 mix={dialog.title()}>Filters</h2>
+        </dialog>
+      ),
+    })
+    assert.equal(mounted.element.dataset.side, 'bottom')
+    assert.equal(getComputedStyle(mounted.element).insetBlockEnd, '0px')
+  })
+
+  it('makes a plain button the sticky corner close button, and a plain one again once removed', async (t) => {
+    let mounted = await mountMixins<HTMLButtonElement>(t, <button mix={sheet.close()}>Close</button>, {
+      within,
+      server: true,
+    })
+
+    assert.equal(mounted.element.getAttribute('command'), 'close')
+    assert.ok(mounted.element.hasAttribute('data-corner'))
+    assert.equal(getComputedStyle(mounted.element).position, 'sticky')
+
+    await mounted.update({ element: <button>Close</button> })
+    assert.equal(mounted.element.hasAttribute('command'), false)
+    assert.equal(getComputedStyle(mounted.element).position, 'static')
+  })
+
+  it('gives plain elements the header and footer looks, leaving room for the corner close button', async (t) => {
+    let mounted = await mountMixins<HTMLDivElement>(
+      t,
+      <div mix={sheet.header()}>
+        <h2 mix={dialog.title()}>Filters</h2>
+      </div>,
+      {
+        within: (element) => (
+          <div mix={tokens}>
+            <dialog.Context>
+              <dialog mix={sheet.content()}>
+                {element}
+                <div mix={sheet.footer()} />
+                <button mix={sheet.close()}>Close</button>
+              </dialog>
+            </dialog.Context>
+          </div>
+        ),
+      },
+    )
+    let { element } = mounted
+
+    assert.equal(element.dataset.slot, 'sheet-header')
+    assert.equal(getComputedStyle(element).paddingInlineEnd, '48px')
+    assert.equal(getComputedStyle(document.querySelector('[data-slot="sheet-footer"]')!).display, 'flex')
   })
 })

@@ -261,20 +261,27 @@ describe('Dialog examples', () => {
       dir: null,
       lang: null,
     })
-    assert.deepEqual(await placement('alert-dialog', 'dark', 'Delete Chat'), {
-      parent: 'body',
-      beside: false,
-      theme: 'dark',
-      dir: null,
-      lang: null,
-    })
-    assert.deepEqual(await placement('direction', 'تنبيه', 'Share Project'), {
-      parent: 'body',
-      beside: false,
-      theme: null,
-      dir: 'rtl',
-      lang: 'ar',
-    })
+    /** The theme, direction and language a dialog takes from where it sits. */
+    let around = (section: string, title: string, name: string) =>
+      page
+        .locator(`section[aria-labelledby="${section}"] [data-example="${title}"], [data-panel="${title}"]`)
+        .getByRole('button', { name, exact: true })
+        .first()
+        .evaluate((trigger) => {
+          let dialog = document.getElementById(trigger.getAttribute('aria-controls') ?? '')!
+          return {
+            theme: dialog.closest('[data-theme]')?.getAttribute('data-theme') ?? null,
+            dir: getComputedStyle(dialog).direction,
+            lang: dialog.closest('[lang]')?.getAttribute('lang') ?? null,
+          }
+        })
+    // A modal alert dialog stays where it's rendered, as a modal dialog does, so the theme and direction around it
+    // reach it without a copy.
+    let alert = await placement('alert-dialog', 'dark', 'Delete Chat')
+    assert.deepEqual([alert.beside, alert.theme, alert.dir, alert.lang], [true, null, null, null])
+    assert.deepEqual(await around('alert-dialog', 'dark', 'Delete Chat'), { theme: 'dark', dir: 'ltr', lang: 'en' })
+    assert.equal((await placement('direction', 'تنبيه', 'Share Project')).beside, true)
+    assert.deepEqual(await around('direction', 'تنبيه', 'Share Project'), { theme: null, dir: 'rtl', lang: 'ar' })
 
     await openFrom(page, 'alert-dialog', 'In a dialog', 'Open dialog', { slot: 'dialog-content' })
     await openDialog(page).getByRole('button', { name: 'Void invoice' }).click()
@@ -286,7 +293,7 @@ describe('Dialog examples', () => {
         let [outer, inner] = [...document.querySelectorAll('dialog[open]')]
         return {
           outerInExample: Boolean(outer!.closest('[data-example]')),
-          innerInOuter: inner!.parentElement === outer,
+          innerInOuter: outer!.contains(inner!),
         }
       }),
       { outerInExample: true, innerInOuter: true },
@@ -508,6 +515,28 @@ describe('Alert Dialog examples', () => {
     ])
   })
 
+  it('start on Cancel without JavaScript too, from its autofocus, also when the action comes first', async (t) => {
+    let { page, newPage } = await open(t, { hydrate: false })
+    if (!(await hasInvokerCommands(page))) return
+    // A page without JavaScript never answers the watchdog's checks.
+    let static_ = await newPage('static', { javaScriptEnabled: false }, { watchdog: false })
+    await static_.goto('/')
+    assert.equal(await static_.evaluate(() => document.activeElement === document.body), true)
+
+    for (let [title, name] of [
+      ['Destructive', 'Delete Chat'],
+      ['With form', 'Write off invoice'],
+      ['Server only', 'Remove member'],
+    ]) {
+      await example(static_, 'alert-dialog', title!).getByRole('button', { name, exact: true }).focus()
+      await static_.keyboard.press('Enter')
+      assert.equal(await openDialog(static_).evaluate((dialog) => dialog.matches(':modal')), true, title)
+      assert.deepEqual(await focus(static_), { name: 'Cancel', tag: 'button', inside: true }, title)
+      await static_.keyboard.press('Escape')
+      assert.equal(await static_.locator('dialog[open]').count(), 0, title)
+    }
+  })
+
   it('close only the alert dialog on Escape when it opened from a dialog', async (t) => {
     let { page } = await open(t)
     await openFrom(page, 'alert-dialog', 'In a dialog', 'Open dialog', { keyboard: true, slot: 'dialog-content' })
@@ -553,9 +582,7 @@ describe('Sheet examples', () => {
             let rect = element.getBoundingClientRect()
             return rect.top >= 0 && rect.left >= 0 && rect.bottom <= innerHeight && rect.right <= innerWidth
           }
-          let close = [...dialog.querySelectorAll('button')].find(
-            (button) => button.textContent === 'Close' && button.querySelector('svg'),
-          )!
+          let close = dialog.querySelector('button[data-corner]')!
           return {
             side: dialog.dataset.side,
             sheet: inView(dialog),
@@ -575,6 +602,29 @@ describe('Sheet examples', () => {
       }
     })
   }
+
+  it('open, close from the corner and submit their form without JavaScript', async (t) => {
+    let { page, newPage } = await open(t, { hydrate: false })
+    if (!(await hasInvokerCommands(page))) return
+    // A page without JavaScript never answers the watchdog's checks.
+    let static_ = await newPage('static', { javaScriptEnabled: false }, { watchdog: false })
+    await static_.goto('/')
+
+    let trigger = example(static_, 'sheet', 'With form').getByRole('button', { name: 'Open', exact: true })
+    await trigger.focus()
+    await static_.keyboard.press('Enter')
+    assert.equal(await openDialog(static_).getAttribute('data-side'), 'right')
+    assert.equal(await openDialog(static_).evaluate((dialog) => dialog.matches(':modal')), true)
+    await openDialog(static_).locator('button[data-corner]').click()
+    assert.equal(await static_.locator('dialog[open]').count(), 0)
+    assert.equal(new URL(static_.url()).pathname, '/', 'the corner close submitted nothing')
+
+    await trigger.click()
+    await openDialog(static_).getByLabel('Name', { exact: true }).fill('Ada Example')
+    await openDialog(static_).getByRole('button', { name: 'Save changes' }).click()
+    await static_.locator('[data-echo="fields"]').waitFor()
+    assert.deepEqual(await static_.locator('[data-echo="fields"] dd').allInnerTexts(), ['Ada Example', '@peduarte'])
+  })
 
   it('keep the close button in the corner while long content scrolls on a narrow screen', async (t) => {
     let { page } = await open(t)

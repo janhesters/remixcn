@@ -9,25 +9,14 @@ import type { Handle } from 'remix/component'
 import { Icon, XIcon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { disabledState, invalidState, mergeStyles, transition } from '#remixcn/lib/styles.ts'
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogMedia,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from '#remixcn/ui/alert-dialog.tsx'
+import { alertDialog } from '#remixcn/ui/alert-dialog.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import { dialog } from '#remixcn/ui/dialog.tsx'
+import { dialog, onDialogChange } from '#remixcn/ui/dialog.tsx'
 
 // Every example handles events, so each is a client entry. Before the
 // browser runs it, the trigger and the cancel button still open and close
 // the native dialog in browsers with invoker commands. The action is a plain
-// Button, as in Base UI, so each example controls `open` and closes the
+// button, as in Base UI, so each example controls `open` and closes the
 // alert dialog itself once its action ran.
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -106,9 +95,16 @@ function TrashIcon(handle: Handle<IconProps>) {
   )
 }
 
+/** The alert dialog's own changes, not a nested dialog's. */
+function follow(setOpen: (open: boolean) => void) {
+  return onDialogChange((event) => {
+    if (event.target === event.currentTarget) setOpen(event.open)
+  })
+}
+
 /**
  * A title, a description, and the two answers, opened from Show Dialog. The
- * action is a plain Button, as in Base UI, so the example closes the alert
+ * action is a plain button, as in Base UI, so the example closes the alert
  * dialog itself: it controls `open` and sets it to `false` on Continue.
  */
 export const AlertDialogDemo = clientEntry(import.meta.url, function AlertDialogDemo(handle: Handle) {
@@ -116,21 +112,23 @@ export const AlertDialogDemo = clientEntry(import.meta.url, function AlertDialog
   let setOpen = (next: boolean) => void ((open = next), handle.update())
 
   return () => (
-    <AlertDialog open={open} onOpenChange={setOpen}>
-      <AlertDialogTrigger mix={outline}>Show Dialog</AlertDialogTrigger>
-      <AlertDialogContent>
-        <AlertDialogHeader>
-          <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
-          <AlertDialogDescription>
+    <dialog.Context role="alertdialog" open={open}>
+      <button mix={[outline, dialog.trigger()]}>Show Dialog</button>
+      <dialog mix={[alertDialog.content(), follow(setOpen)]}>
+        <div mix={alertDialog.header()}>
+          <h2 mix={dialog.title()}>Are you absolutely sure?</h2>
+          <p mix={dialog.description()}>
             This action cannot be undone. This will permanently delete your account from our servers.
-          </AlertDialogDescription>
-        </AlertDialogHeader>
-        <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
-          <AlertDialogAction mix={on('click', () => setOpen(false))}>Continue</AlertDialogAction>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
+          </p>
+        </div>
+        <div mix={alertDialog.footer()}>
+          <button autofocus mix={[outline, dialog.close()]}>
+            Cancel
+          </button>
+          <button mix={[button(), alertDialog.action(), on('click', () => setOpen(false))]}>Continue</button>
+        </div>
+      </dialog>
+    </dialog.Context>
   )
 })
 
@@ -140,73 +138,75 @@ export const AlertDialogBasic = clientEntry(import.meta.url, function AlertDialo
   let setOpen = (next: boolean) => void ((open = next), handle.update())
 
   return () => (
-    <AlertDialog open={open} onOpenChange={setOpen}>
-      <AlertDialogTrigger mix={outline}>Show Dialog</AlertDialogTrigger>
-      <AlertDialogContent>
-        <AlertDialogHeader>
-          <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
-          <AlertDialogDescription>
+    <dialog.Context role="alertdialog" open={open}>
+      <button mix={[outline, dialog.trigger()]}>Show Dialog</button>
+      <dialog mix={[alertDialog.content(), follow(setOpen)]}>
+        <div mix={alertDialog.header()}>
+          <h2 mix={dialog.title()}>Are you absolutely sure?</h2>
+          <p mix={dialog.description()}>
             This action cannot be undone. This will permanently delete your account and remove your data from our
             servers.
-          </AlertDialogDescription>
-        </AlertDialogHeader>
-        <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
-          <AlertDialogAction mix={on('click', () => setOpen(false))}>Continue</AlertDialogAction>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
+          </p>
+        </div>
+        <div mix={alertDialog.footer()}>
+          <button autofocus mix={[outline, dialog.close()]}>
+            Cancel
+          </button>
+          <button mix={[button(), alertDialog.action(), on('click', () => setOpen(false))]}>Continue</button>
+        </div>
+      </dialog>
+    </dialog.Context>
   )
 })
 
-/** `size="sm"`: narrow at every width, with the answers side by side. */
+/** `size: 'sm'`: narrow at every width, with the answers side by side. */
 export const AlertDialogSmall = clientEntry(import.meta.url, function AlertDialogSmall(handle: Handle) {
   let open = false
   let setOpen = (next: boolean) => void ((open = next), handle.update())
 
   return () => (
-    <AlertDialog open={open} onOpenChange={setOpen}>
-      <AlertDialogTrigger mix={outline}>Show Dialog</AlertDialogTrigger>
-      <AlertDialogContent size="sm">
-        <AlertDialogHeader>
-          <AlertDialogTitle>Allow accessory to connect?</AlertDialogTitle>
-          <AlertDialogDescription>
-            Do you want to allow the USB accessory to connect to this device?
-          </AlertDialogDescription>
-        </AlertDialogHeader>
-        <AlertDialogFooter>
-          <AlertDialogCancel>Don't allow</AlertDialogCancel>
-          <AlertDialogAction mix={on('click', () => setOpen(false))}>Allow</AlertDialogAction>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
+    <dialog.Context role="alertdialog" open={open}>
+      <button mix={[outline, dialog.trigger()]}>Show Dialog</button>
+      <dialog mix={[alertDialog.content({ size: 'sm' }), follow(setOpen)]}>
+        <div mix={alertDialog.header()}>
+          <h2 mix={dialog.title()}>Allow accessory to connect?</h2>
+          <p mix={dialog.description()}>Do you want to allow the USB accessory to connect to this device?</p>
+        </div>
+        <div mix={alertDialog.footer()}>
+          <button autofocus mix={[outline, dialog.close()]}>
+            Don't allow
+          </button>
+          <button mix={[button(), alertDialog.action(), on('click', () => setOpen(false))]}>Allow</button>
+        </div>
+      </dialog>
+    </dialog.Context>
   )
 })
 
-/** An icon in AlertDialogMedia, beside the text in a wide alert dialog. */
+/** An icon in `alertDialog.media()`, beside the text in a wide alert dialog. */
 export const AlertDialogWithMedia = clientEntry(import.meta.url, function AlertDialogWithMedia(handle: Handle) {
   let open = false
   let setOpen = (next: boolean) => void ((open = next), handle.update())
 
   return () => (
-    <AlertDialog open={open} onOpenChange={setOpen}>
-      <AlertDialogTrigger mix={outline}>Share Project</AlertDialogTrigger>
-      <AlertDialogContent>
-        <AlertDialogHeader>
-          <AlertDialogMedia>
+    <dialog.Context role="alertdialog" open={open}>
+      <button mix={[outline, dialog.trigger()]}>Share Project</button>
+      <dialog mix={[alertDialog.content(), follow(setOpen)]}>
+        <div mix={alertDialog.header()}>
+          <div mix={alertDialog.media()}>
             <CircleFadingPlusIcon />
-          </AlertDialogMedia>
-          <AlertDialogTitle>Share this project?</AlertDialogTitle>
-          <AlertDialogDescription>
-            Anyone with the link will be able to view and edit this project.
-          </AlertDialogDescription>
-        </AlertDialogHeader>
-        <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
-          <AlertDialogAction mix={on('click', () => setOpen(false))}>Share</AlertDialogAction>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
+          </div>
+          <h2 mix={dialog.title()}>Share this project?</h2>
+          <p mix={dialog.description()}>Anyone with the link will be able to view and edit this project.</p>
+        </div>
+        <div mix={alertDialog.footer()}>
+          <button autofocus mix={[outline, dialog.close()]}>
+            Cancel
+          </button>
+          <button mix={[button(), alertDialog.action(), on('click', () => setOpen(false))]}>Share</button>
+        </div>
+      </dialog>
+    </dialog.Context>
   )
 })
 
@@ -218,24 +218,24 @@ export const AlertDialogSmallWithMedia = clientEntry(
     let setOpen = (next: boolean) => void ((open = next), handle.update())
 
     return () => (
-      <AlertDialog open={open} onOpenChange={setOpen}>
-        <AlertDialogTrigger mix={outline}>Show Dialog</AlertDialogTrigger>
-        <AlertDialogContent size="sm">
-          <AlertDialogHeader>
-            <AlertDialogMedia>
+      <dialog.Context role="alertdialog" open={open}>
+        <button mix={[outline, dialog.trigger()]}>Show Dialog</button>
+        <dialog mix={[alertDialog.content({ size: 'sm' }), follow(setOpen)]}>
+          <div mix={alertDialog.header()}>
+            <div mix={alertDialog.media()}>
               <BluetoothIcon />
-            </AlertDialogMedia>
-            <AlertDialogTitle>Allow accessory to connect?</AlertDialogTitle>
-            <AlertDialogDescription>
-              Do you want to allow the USB accessory to connect to this device?
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>Don't allow</AlertDialogCancel>
-            <AlertDialogAction mix={on('click', () => setOpen(false))}>Allow</AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+            </div>
+            <h2 mix={dialog.title()}>Allow accessory to connect?</h2>
+            <p mix={dialog.description()}>Do you want to allow the USB accessory to connect to this device?</p>
+          </div>
+          <div mix={alertDialog.footer()}>
+            <button autofocus mix={[outline, dialog.close()]}>
+              Don't allow
+            </button>
+            <button mix={[button(), alertDialog.action(), on('click', () => setOpen(false))]}>Allow</button>
+          </div>
+        </dialog>
+      </dialog.Context>
     )
   },
 )
@@ -251,41 +251,48 @@ export const AlertDialogDestructive = clientEntry(import.meta.url, function Aler
 
   return () => (
     <div mix={stackStyles}>
-      <AlertDialog
-        open={open}
-        onOpenChange={(next) => {
-          open = next
-          if (!next) status = 'The chat was kept.'
-          void handle.update()
-        }}
-      >
-        <AlertDialogTrigger mix={button({ variant: 'destructive' })}>Delete Chat</AlertDialogTrigger>
-        <AlertDialogContent size="sm">
-          <AlertDialogHeader>
-            <AlertDialogMedia mix={destructiveMediaStyles}>
+      <dialog.Context role="alertdialog" open={open}>
+        <button mix={[button({ variant: 'destructive' }), dialog.trigger()]}>Delete Chat</button>
+        <dialog
+          mix={[
+            alertDialog.content({ size: 'sm' }),
+            follow((next) => {
+              open = next
+              if (!next) status = 'The chat was kept.'
+              void handle.update()
+            }),
+          ]}
+        >
+          <div mix={alertDialog.header()}>
+            <div mix={[alertDialog.media(), destructiveMediaStyles]}>
               <TrashIcon />
-            </AlertDialogMedia>
-            <AlertDialogTitle>Delete chat?</AlertDialogTitle>
-            <AlertDialogDescription>
+            </div>
+            <h2 mix={dialog.title()}>Delete chat?</h2>
+            <p mix={dialog.description()}>
               This will permanently delete this chat conversation. View <a href="#settings">Settings</a> delete any
               memories saved during this chat.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel variant="outline">Cancel</AlertDialogCancel>
-            <AlertDialogAction
-              variant="destructive"
-              mix={on('click', () => {
-                open = false
-                status = 'The chat was deleted.'
-                void handle.update()
-              })}
+            </p>
+          </div>
+          <div mix={alertDialog.footer()}>
+            <button autofocus mix={[outline, dialog.close()]}>
+              Cancel
+            </button>
+            <button
+              mix={[
+                button({ variant: 'destructive' }),
+                alertDialog.action(),
+                on('click', () => {
+                  open = false
+                  status = 'The chat was deleted.'
+                  void handle.update()
+                }),
+              ]}
             >
               Delete
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+            </button>
+          </div>
+        </dialog>
+      </dialog.Context>
       <p role="status" mix={statusStyles}>
         {status}
       </p>
@@ -304,45 +311,52 @@ export const AlertDialogRtl = clientEntry(import.meta.url, function AlertDialogR
 
   return () => (
     <div dir="rtl" lang="ar" mix={rowStyles}>
-      <AlertDialog open={open} onOpenChange={setOpen}>
-        <AlertDialogTrigger mix={outline}>إظهار الحوار</AlertDialogTrigger>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>هل أنت متأكد تمامًا؟</AlertDialogTitle>
-            <AlertDialogDescription>
+      <dialog.Context role="alertdialog" open={open}>
+        <button mix={[outline, dialog.trigger()]}>إظهار الحوار</button>
+        <dialog mix={[alertDialog.content(), follow(setOpen)]}>
+          <div mix={alertDialog.header()}>
+            <h2 mix={dialog.title()}>هل أنت متأكد تمامًا؟</h2>
+            <p mix={dialog.description()}>
               لا يمكن التراجع عن هذا الإجراء. سيؤدي هذا إلى حذف حسابك نهائيًا من خوادمنا.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>إلغاء</AlertDialogCancel>
-            <AlertDialogAction mix={on('click', () => setOpen(false))}>متابعة</AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
-      <AlertDialog open={smallOpen} onOpenChange={setSmallOpen}>
-        <AlertDialogTrigger mix={outline}>إظهار الحوار (صغير)</AlertDialogTrigger>
-        <AlertDialogContent size="sm">
-          <AlertDialogHeader>
-            <AlertDialogMedia>
+            </p>
+          </div>
+          <div mix={alertDialog.footer()}>
+            <button autofocus mix={[outline, dialog.close()]}>
+              إلغاء
+            </button>
+            <button mix={[button(), alertDialog.action(), on('click', () => setOpen(false))]}>متابعة</button>
+          </div>
+        </dialog>
+      </dialog.Context>
+      <dialog.Context role="alertdialog" open={smallOpen}>
+        <button mix={[outline, dialog.trigger()]}>إظهار الحوار (صغير)</button>
+        <dialog mix={[alertDialog.content({ size: 'sm' }), follow(setSmallOpen)]}>
+          <div mix={alertDialog.header()}>
+            <div mix={alertDialog.media()}>
               <BluetoothIcon />
-            </AlertDialogMedia>
-            <AlertDialogTitle>السماح للملحق بالاتصال؟</AlertDialogTitle>
-            <AlertDialogDescription>هل تريد السماح لملحق USB بالاتصال بهذا الجهاز؟</AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>عدم السماح</AlertDialogCancel>
-            <AlertDialogAction mix={on('click', () => setSmallOpen(false))}>السماح</AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+            </div>
+            <h2 mix={dialog.title()}>السماح للملحق بالاتصال؟</h2>
+            <p mix={dialog.description()}>هل تريد السماح لملحق USB بالاتصال بهذا الجهاز؟</p>
+          </div>
+          <div mix={alertDialog.footer()}>
+            <button autofocus mix={[outline, dialog.close()]}>
+              عدم السماح
+            </button>
+            <button mix={[button(), alertDialog.action(), on('click', () => setSmallOpen(false))]}>السماح</button>
+          </div>
+        </dialog>
+      </dialog.Context>
     </div>
   )
 })
 
 /**
  * An answer that posts a form: the action is its submit button, and the
- * server receives the reason with it. Enter in the field doesn't confirm;
- * only pressing Write off does, and the form's submit closes the alert dialog.
+ * server receives the reason with it. Enter in the field doesn't confirm: a
+ * hidden, disabled submit button right before the action is the form's
+ * default button, and by the HTML standard it submits nothing, also before
+ * any script runs. Only pressing Write off confirms, and the form's submit
+ * closes the alert dialog.
  */
 export const AlertDialogWithForm = clientEntry(
   import.meta.url,
@@ -355,27 +369,33 @@ export const AlertDialogWithForm = clientEntry(
 
       return (
         <form action={handle.props.action} method="post" mix={on('submit', () => setOpen(false))}>
-          <AlertDialog open={open} onOpenChange={setOpen}>
-            <AlertDialogTrigger mix={outline}>Write off invoice</AlertDialogTrigger>
-            <AlertDialogContent>
-              <AlertDialogHeader>
-                <AlertDialogTitle>Write off INV-0042?</AlertDialogTitle>
-                <AlertDialogDescription>
-                  Acme Labs no longer owes CHF 650.00. Say why, for the audit log.
-                </AlertDialogDescription>
-              </AlertDialogHeader>
+          <dialog.Context role="alertdialog" open={open}>
+            <button mix={[outline, dialog.trigger()]}>Write off invoice</button>
+            <dialog mix={[alertDialog.content(), follow(setOpen)]}>
+              <div mix={alertDialog.header()}>
+                <h2 mix={dialog.title()}>Write off INV-0042?</h2>
+                <p mix={dialog.description()}>Acme Labs no longer owes CHF 650.00. Say why, for the audit log.</p>
+              </div>
               <label for={reason} mix={fieldStyles}>
                 Reason
                 <input id={reason} name="reason" mix={inputStyles} />
               </label>
-              <AlertDialogFooter>
-                <AlertDialogCancel>Cancel</AlertDialogCancel>
-                <AlertDialogAction type="submit" name="intent" value="write-off" variant="destructive">
+              <div mix={alertDialog.footer()}>
+                <button autofocus mix={[outline, dialog.close()]}>
+                  Cancel
+                </button>
+                <button type="submit" disabled hidden />
+                <button
+                  type="submit"
+                  name="intent"
+                  value="write-off"
+                  mix={[button({ variant: 'destructive' }), alertDialog.action()]}
+                >
                   Write off
-                </AlertDialogAction>
-              </AlertDialogFooter>
-            </AlertDialogContent>
-          </AlertDialog>
+                </button>
+              </div>
+            </dialog>
+          </dialog.Context>
         </form>
       )
     }
@@ -396,19 +416,21 @@ export const AlertDialogInDialog = clientEntry(import.meta.url, function AlertDi
           <p mix={dialog.description()}>Void the invoice from here, after you confirm.</p>
         </div>
         <div mix={dialog.footer()}>
-          <AlertDialog open={open} onOpenChange={setOpen}>
-            <AlertDialogTrigger mix={button()}>Void invoice</AlertDialogTrigger>
-            <AlertDialogContent size="sm">
-              <AlertDialogHeader>
-                <AlertDialogTitle>Void INV-0042?</AlertDialogTitle>
-                <AlertDialogDescription>Acme Labs no longer owes this invoice.</AlertDialogDescription>
-              </AlertDialogHeader>
-              <AlertDialogFooter>
-                <AlertDialogCancel>Cancel</AlertDialogCancel>
-                <AlertDialogAction mix={on('click', () => setOpen(false))}>Void</AlertDialogAction>
-              </AlertDialogFooter>
-            </AlertDialogContent>
-          </AlertDialog>
+          <dialog.Context role="alertdialog" open={open}>
+            <button mix={[button(), dialog.trigger()]}>Void invoice</button>
+            <dialog mix={[alertDialog.content({ size: 'sm' }), follow(setOpen)]}>
+              <div mix={alertDialog.header()}>
+                <h2 mix={dialog.title()}>Void INV-0042?</h2>
+                <p mix={dialog.description()}>Acme Labs no longer owes this invoice.</p>
+              </div>
+              <div mix={alertDialog.footer()}>
+                <button autofocus mix={[outline, dialog.close()]}>
+                  Cancel
+                </button>
+                <button mix={[button(), alertDialog.action(), on('click', () => setOpen(false))]}>Void</button>
+              </div>
+            </dialog>
+          </dialog.Context>
         </div>
         <button mix={[button({ variant: 'ghost', size: 'icon-sm' }), dialog.close({ corner: true })]}>
           <XIcon label="Close" />

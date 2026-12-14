@@ -12,13 +12,12 @@ import type { Styles } from '#remixcn/lib/styles.ts'
 import { MOBILE_BREAKPOINT, watchMobile } from '#remixcn/lib/use-mobile.ts'
 import { button } from '#remixcn/ui/button.tsx'
 import type { ButtonOptions } from '#remixcn/ui/button.tsx'
-import { getDialogState } from '#remixcn/ui/dialog.tsx'
+import { dialog, getDialogState, onDialogChange } from '#remixcn/ui/dialog.tsx'
 import type { DialogChangeReason } from '#remixcn/ui/dialog.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import { Separator } from '#remixcn/ui/separator.tsx'
 import type { SeparatorProps } from '#remixcn/ui/separator.tsx'
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '#remixcn/ui/sheet.tsx'
-import type { SheetContentProps } from '#remixcn/ui/sheet.tsx'
+import { sheet } from '#remixcn/ui/sheet.tsx'
 import { skeleton } from '#remixcn/ui/skeleton.tsx'
 import { tooltip as tip } from '#remixcn/ui/tooltip.tsx'
 import type { TooltipContentOptions } from '#remixcn/ui/tooltip.tsx'
@@ -678,46 +677,47 @@ export function Sidebar(handle: Handle<SidebarProps, SidebarPartContext>) {
       // Your props and mixins reach the sheet as they reach the wide column, but its role stays the dialog's.
       let { role: _role, ...sheetProps } = props
       return (
-        <Sheet
-          open={provider.openMobile}
-          onOpenChange={(open, details) => {
-            if (!provider.setOpenMobile(open, { reason: details.reason, event: details.event })) details.cancel()
-          }}
-        >
-          <SheetContent
-            {...(sheetProps as Omit<SheetContentProps, 'mix'>)}
-            side={side}
-            showCloseButton={false}
-            data-sidebar="sidebar"
-            data-slot="sidebar"
-            data-mobile="true"
-            finalFocus={() => provider.returnTarget()}
-            mix={[
-              sheetRule,
-              mix as SheetContentProps['mix'],
-              // A link that navigates in place, as Remix's runtime does, would leave the sheet over the new page.
-              on('click', (event) => {
-                let link = event.target instanceof Element ? event.target.closest('a[href]') : null
-                if (event.defaultPrevented || !(link instanceof HTMLAnchorElement) || !navigatesHere(event, link))
-                  return
-                provider.setOpenMobile(false, { reason: 'link-press', event })
-              }),
-            ]}
-          >
-            <SheetHeader mix={hiddenRule}>
-              <SheetTitle>Sidebar</SheetTitle>
-              <SheetDescription>Displays the mobile sidebar.</SheetDescription>
-            </SheetHeader>
-            <SheetId />
-            <div
-              data-slot="sidebar-inner"
+        <dialog.Context open={provider.openMobile}>
+          <dialog.Portal>
+            <dialog
+              {...(sheetProps as Props<'dialog'>)}
               data-sidebar="sidebar"
-              mix={[sheetInnerRule, ref((node, signal) => provider.registerRegion(node, signal))]}
+              data-slot="sidebar"
+              data-mobile="true"
+              mix={[
+                sheet.content({ side, finalFocus: () => provider.returnTarget() }),
+                sheetRule,
+                mix as Props<'dialog'>['mix'],
+                onDialogChange((event) => {
+                  if (event.target !== event.currentTarget) return
+                  if (!provider.setOpenMobile(event.open, { reason: event.reason, event: event.cause })) {
+                    event.preventDefault()
+                  }
+                }),
+                // A link that navigates in place, as Remix's runtime does, would leave the sheet over the new page.
+                on('click', (event) => {
+                  let link = event.target instanceof Element ? event.target.closest('a[href]') : null
+                  if (event.defaultPrevented || !(link instanceof HTMLAnchorElement) || !navigatesHere(event, link))
+                    return
+                  provider.setOpenMobile(false, { reason: 'link-press', event })
+                }),
+              ]}
             >
-              {parts}
-            </div>
-          </SheetContent>
-        </Sheet>
+              <div mix={[sheet.header(), hiddenRule]}>
+                <h2 mix={dialog.title()}>Sidebar</h2>
+                <p mix={dialog.description()}>Displays the mobile sidebar.</p>
+              </div>
+              <SheetId />
+              <div
+                data-slot="sidebar-inner"
+                data-sidebar="sidebar"
+                mix={[sheetInnerRule, ref((node, signal) => provider.registerRegion(node, signal))]}
+              >
+                {parts}
+              </div>
+            </dialog>
+          </dialog.Portal>
+        </dialog.Context>
       )
     }
 

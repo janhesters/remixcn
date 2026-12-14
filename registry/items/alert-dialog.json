@@ -2,7 +2,7 @@
   "name": "alert-dialog",
   "type": "registry:ui",
   "title": "Alert Dialog",
-  "description": "A modal native dialog with the alertdialog role that waits for an answer: a cancel and a confirming action, no dismissal by outside presses, and Escape to cancel.",
-  "registryDependencies": ["@remixcn/button", "@remixcn/dialog", "@remixcn/focus-scope", "@remixcn/styles", "@remixcn/theme"],
+  "description": "Dialog's alertdialog look: a modal native dialog that waits for an answer, with a cancel button that gets focus first, a confirming action, no dismissal by outside presses, and Escape to cancel.",
+  "registryDependencies": ["@remixcn/dialog", "@remixcn/focus-scope", "@remixcn/styles", "@remixcn/theme"],
   "files": [{ "path": "registry/ui/alert-dialog.tsx", "type": "registry:ui", "target": "@ui/alert-dialog.tsx" }]
 }

@@ -40,16 +40,7 @@ import { Icon, XIcon } from '../../../../registry/lib/icons.tsx'
 import { pageTheme } from '../../../../registry/lib/theme-keeper.ts'
 import { watchMobile } from '../../../../registry/lib/use-mobile.ts'
 import { focusRing, mergeStyles, visuallyHidden } from '../../../../registry/lib/styles.ts'
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from '../../../../registry/ui/alert-dialog.tsx'
+import { alertDialog } from '../../../../registry/ui/alert-dialog.tsx'
 import { button } from '../../../../registry/ui/button.tsx'
 import {
   Command,
@@ -1261,20 +1252,26 @@ export const CreateEditor = clientEntry(import.meta.url, function CreateEditor(h
           returnFocus={() => document.querySelector<HTMLElement>(getCodeSelector)}
         />
 
-        <AlertDialog open={openDialog === 'reset'} onOpenChange={(open) => setDialog(open ? 'reset' : 'none')}>
-          <AlertDialogContent size="sm" data-create-reset="">
-            <AlertDialogHeader>
-              <AlertDialogTitle>Reset to defaults?</AlertDialogTitle>
-              <AlertDialogDescription>
-                This will reset all customization options to their default values.
-              </AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
-              <AlertDialogCancel>Cancel</AlertDialogCancel>
-              <AlertDialogAction mix={on('click', () => run('reset'))}>Reset</AlertDialogAction>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
+        <dialog.Context role="alertdialog" open={openDialog === 'reset'}>
+          <dialog
+            data-create-reset=""
+            mix={[
+              alertDialog.content({ size: 'sm' }),
+              onDialogChange((event) => setDialog(event.open ? 'reset' : 'none')),
+            ]}
+          >
+            <div mix={alertDialog.header()}>
+              <h2 mix={dialog.title()}>Reset to defaults?</h2>
+              <p mix={dialog.description()}>This will reset all customization options to their default values.</p>
+            </div>
+            <div mix={alertDialog.footer()}>
+              <button autofocus mix={[button({ variant: 'outline' }), dialog.close()]}>
+                Cancel
+              </button>
+              <button mix={[button(), alertDialog.action(), on('click', () => run('reset'))]}>Reset</button>
+            </div>
+          </dialog>
+        </dialog.Context>
 
         <CommandDialog
           open={openDialog === 'navigate'}

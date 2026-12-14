@@ -8,17 +8,7 @@ import type { Handle } from 'remix/component'
 
 import { XIcon } from '../../../../registry/lib/icons.tsx'
 import { visuallyHidden } from '../../../../registry/lib/styles.ts'
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from '../../../../registry/ui/alert-dialog.tsx'
+import { alertDialog } from '../../../../registry/ui/alert-dialog.tsx'
 import { badge } from '../../../../registry/ui/badge.tsx'
 import { button } from '../../../../registry/ui/button.tsx'
 import { buttonGroup } from '../../../../registry/ui/button-group.tsx'
@@ -448,31 +438,42 @@ export const UiElements = clientEntry(import.meta.url, function UiElements(handl
           </div>
         </div>
         <div mix={styles.rowWide}>
-          <AlertDialog open={alertOpen} onOpenChange={setAlertOpen}>
-            <AlertDialogTrigger mix={button({ variant: 'outline' })}>
+          <dialog.Context role="alertdialog" open={alertOpen}>
+            <button mix={[button({ variant: 'outline' }), dialog.trigger()]}>
               <span mix={styles.wideLabel}>Alert Dialog</span>
               <span mix={styles.narrowLabel}>Dialog</span>
-            </AlertDialogTrigger>
-            <AlertDialogContent size="sm">
-              <AlertDialogHeader>
-                <AlertDialogTitle>Allow accessory to connect?</AlertDialogTitle>
-                <AlertDialogDescription>
+            </button>
+            <dialog
+              mix={[
+                alertDialog.content({ size: 'sm' }),
+                onDialogChange((event) => {
+                  if (event.target === event.currentTarget) setAlertOpen(event.open)
+                }),
+              ]}
+            >
+              <div mix={alertDialog.header()}>
+                <h2 mix={dialog.title()}>Allow accessory to connect?</h2>
+                <p mix={dialog.description()}>
                   Do you want to allow the USB accessory to connect to this device and your data?
-                </AlertDialogDescription>
-              </AlertDialogHeader>
-              <AlertDialogFooter>
-                <AlertDialogCancel>Don't allow</AlertDialogCancel>
-                <AlertDialogAction
+                </p>
+              </div>
+              <div mix={alertDialog.footer()}>
+                <button autofocus mix={[button({ variant: 'outline' }), dialog.close()]}>
+                  Don't allow
+                </button>
+                <button
                   mix={[
+                    button(),
+                    alertDialog.action(),
                     on('click', say('The accessory may connect. This preview connects nothing.')),
                     on('click', () => setAlertOpen(false)),
                   ]}
                 >
                   Allow
-                </AlertDialogAction>
-              </AlertDialogFooter>
-            </AlertDialogContent>
-          </AlertDialog>
+                </button>
+              </div>
+            </dialog>
+          </dialog.Context>
           <div mix={buttonGroup()}>
             <button mix={button({ variant: 'outline' })}>
               <span mix={styles.groupLabel}>Button Group</span>

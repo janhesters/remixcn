@@ -5,28 +5,23 @@
 import { clientEntry, css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
+import { XIcon } from '#remixcn/lib/icons.tsx'
 import { button } from '#remixcn/ui/button.tsx'
+import { dialog } from '#remixcn/ui/dialog.tsx'
 import { Field, FieldGroup, FieldLabel } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import { label } from '#remixcn/ui/label.tsx'
-import {
-  Sheet,
-  SheetClose,
-  SheetContent,
-  SheetDescription,
-  SheetFooter,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from '#remixcn/ui/sheet.tsx'
+import { sheet } from '#remixcn/ui/sheet.tsx'
 import type { SheetSide } from '#remixcn/ui/sheet.tsx'
 
 // Every example handles events, so each is a client entry. Before the
 // browser runs it, the trigger and the close buttons still open and close
-// the native dialog in browsers with invoker commands.
+// the native dialog in browsers with invoker commands. The close button in
+// the corner comes last, so Tab reaches it after the content.
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const outline = button({ variant: 'outline' })
+const ghostIcon = button({ variant: 'ghost', size: 'icon-sm' })
 // A form around a trigger keeps it centered where its container is wider, as the docs' preview of a field group is.
 const triggerForm = css({ display: 'flex', justifyContent: 'center' })
 const rowStyles = css({ display: 'flex', flexWrap: 'wrap', gap: space(2) })
@@ -84,13 +79,13 @@ export const SheetWithForm = clientEntry(import.meta.url, function SheetWithForm
 
     return (
       <form action={handle.props.action} method="post">
-        <Sheet>
-          <SheetTrigger mix={outline}>Open</SheetTrigger>
-          <SheetContent>
-            <SheetHeader>
-              <SheetTitle>Edit profile</SheetTitle>
-              <SheetDescription>Make changes to your profile here. Click save when you're done.</SheetDescription>
-            </SheetHeader>
+        <dialog.Context>
+          <button mix={[outline, dialog.trigger()]}>Open</button>
+          <dialog mix={sheet.content()}>
+            <div mix={sheet.header()}>
+              <h2 mix={dialog.title()}>Edit profile</h2>
+              <p mix={dialog.description()}>Make changes to your profile here. Click save when you're done.</p>
+            </div>
             <div mix={fieldsStyles}>
               <div mix={fieldStyles}>
                 <label for={`${id}-name`} mix={label()}>
@@ -105,14 +100,17 @@ export const SheetWithForm = clientEntry(import.meta.url, function SheetWithForm
                 <input id={`${id}-username`} name="username" defaultValue="@peduarte" mix={input()} />
               </div>
             </div>
-            <SheetFooter>
+            <div mix={sheet.footer()}>
               <button type="submit" mix={button()}>
                 Save changes
               </button>
-              <SheetClose mix={outline}>Close</SheetClose>
-            </SheetFooter>
-          </SheetContent>
-        </Sheet>
+              <button mix={[outline, dialog.close()]}>Close</button>
+            </div>
+            <button mix={[ghostIcon, sheet.close()]}>
+              <XIcon label="Close" />
+            </button>
+          </dialog>
+        </dialog.Context>
       </form>
     )
   }
@@ -126,26 +124,29 @@ export const SheetSides = clientEntry(import.meta.url, function SheetSides() {
   return () => (
     <div mix={rowStyles}>
       {sides.map((side) => (
-        <Sheet key={side}>
-          <SheetTrigger mix={outline}>{sideNames[side]}</SheetTrigger>
-          <SheetContent side={side} mix={shortSideStyles[side]}>
-            <SheetHeader>
-              <SheetTitle>Edit profile</SheetTitle>
-              <SheetDescription>Make changes to your profile here. Click save when you're done.</SheetDescription>
-            </SheetHeader>
+        <dialog.Context key={side}>
+          <button mix={[outline, dialog.trigger()]}>{sideNames[side]}</button>
+          <dialog mix={[sheet.content({ side }), shortSideStyles[side]]}>
+            <div mix={sheet.header()}>
+              <h2 mix={dialog.title()}>Edit profile</h2>
+              <p mix={dialog.description()}>Make changes to your profile here. Click save when you're done.</p>
+            </div>
             <div mix={scrollStyles} tabIndex={0} role="region" aria-label="Content">
               {paragraphs.map((index) => (
                 <p key={index}>{lorem}</p>
               ))}
             </div>
-            <SheetFooter>
+            <div mix={sheet.footer()}>
               <button type="submit" mix={button()}>
                 Save changes
               </button>
-              <SheetClose mix={outline}>Cancel</SheetClose>
-            </SheetFooter>
-          </SheetContent>
-        </Sheet>
+              <button mix={[outline, dialog.close()]}>Cancel</button>
+            </div>
+            <button mix={[ghostIcon, sheet.close()]}>
+              <XIcon label="Close" />
+            </button>
+          </dialog>
+        </dialog.Context>
       ))}
     </div>
   )
@@ -154,17 +155,17 @@ export const SheetSides = clientEntry(import.meta.url, function SheetSides() {
 /** No close button in the corner: Escape and a press outside close it. */
 export const SheetNoCloseButton = clientEntry(import.meta.url, function SheetNoCloseButton() {
   return () => (
-    <Sheet>
-      <SheetTrigger mix={outline}>Open Sheet</SheetTrigger>
-      <SheetContent showCloseButton={false}>
-        <SheetHeader>
-          <SheetTitle>No Close Button</SheetTitle>
-          <SheetDescription>
+    <dialog.Context>
+      <button mix={[outline, dialog.trigger()]}>Open Sheet</button>
+      <dialog mix={sheet.content()}>
+        <div mix={sheet.header()}>
+          <h2 mix={dialog.title()}>No Close Button</h2>
+          <p mix={dialog.description()}>
             This sheet doesn't have a close button in the top-right corner. Click outside to close.
-          </SheetDescription>
-        </SheetHeader>
-      </SheetContent>
-    </Sheet>
+          </p>
+        </div>
+      </dialog>
+    </dialog.Context>
   )
 })
 
@@ -179,13 +180,13 @@ export const SheetRtl = clientEntry(import.meta.url, function SheetRtl(handle: H
 
     return (
       <form method="post" dir="rtl" lang="ar" mix={triggerForm}>
-        <Sheet>
-          <SheetTrigger mix={outline}>فتح</SheetTrigger>
-          <SheetContent side="left">
-            <SheetHeader>
-              <SheetTitle>تعديل الملف الشخصي</SheetTitle>
-              <SheetDescription>قم بإجراء تغييرات على ملفك الشخصي هنا. انقر حفظ عند الانتهاء.</SheetDescription>
-            </SheetHeader>
+        <dialog.Context>
+          <button mix={[outline, dialog.trigger()]}>فتح</button>
+          <dialog mix={sheet.content({ side: 'left' })}>
+            <div mix={sheet.header()}>
+              <h2 mix={dialog.title()}>تعديل الملف الشخصي</h2>
+              <p mix={dialog.description()}>قم بإجراء تغييرات على ملفك الشخصي هنا. انقر حفظ عند الانتهاء.</p>
+            </div>
             <FieldGroup mix={paddedGroup}>
               <Field>
                 <FieldLabel for={`${id}-name`}>الاسم</FieldLabel>
@@ -196,14 +197,17 @@ export const SheetRtl = clientEntry(import.meta.url, function SheetRtl(handle: H
                 <input id={`${id}-username`} name="username" defaultValue="peduarte" mix={input()} />
               </Field>
             </FieldGroup>
-            <SheetFooter>
+            <div mix={sheet.footer()}>
               <button type="submit" mix={button()}>
                 حفظ التغييرات
               </button>
-              <SheetClose mix={outline}>إغلاق</SheetClose>
-            </SheetFooter>
-          </SheetContent>
-        </Sheet>
+              <button mix={[outline, dialog.close()]}>إغلاق</button>
+            </div>
+            <button mix={[ghostIcon, sheet.close()]}>
+              <XIcon label="Close" />
+            </button>
+          </dialog>
+        </dialog.Context>
       </form>
     )
   }
@@ -212,19 +216,22 @@ export const SheetRtl = clientEntry(import.meta.url, function SheetRtl(handle: H
 /** Content longer than the screen, without a scroll region: the whole sheet scrolls, and its close button stays in the corner. */
 export const SheetLongContent = clientEntry(import.meta.url, function SheetLongContent() {
   return () => (
-    <Sheet>
-      <SheetTrigger mix={outline}>Long content</SheetTrigger>
-      <SheetContent>
-        <SheetHeader>
-          <SheetTitle>All notes</SheetTitle>
-          <SheetDescription>Every note on every invoice of Acme Labs.</SheetDescription>
-        </SheetHeader>
+    <dialog.Context>
+      <button mix={[outline, dialog.trigger()]}>Long content</button>
+      <dialog mix={sheet.content()}>
+        <div mix={sheet.header()}>
+          <h2 mix={dialog.title()}>All notes</h2>
+          <p mix={dialog.description()}>Every note on every invoice of Acme Labs.</p>
+        </div>
         <div mix={notesStyles}>
           {[...notes, ...notes, ...notes].map((note, index) => (
             <p key={index}>{note}</p>
           ))}
         </div>
-      </SheetContent>
-    </Sheet>
+        <button mix={[ghostIcon, sheet.close()]}>
+          <XIcon label="Close" />
+        </button>
+      </dialog>
+    </dialog.Context>
   )
 })
