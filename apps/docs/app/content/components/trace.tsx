@@ -33,8 +33,8 @@ export const page = componentPage({
         A trace lists the steps an agent takes, such as calling a tool, reading a file or thinking. A{' '}
         <Code>TraceLine</Code> holds icons, a title and a description, and is always text. To make a line do something,
         wrap it: in a <Code>TraceCollapsible</Code> to expand it, in an <Code>{'<a href>'}</Code> to link it, or in a{' '}
-        button with <A to="docs/components/dialog/">dialog.trigger()</A>, a SheetTrigger or a DrawerTrigger to open
-        more.
+        button with <A to="docs/components/dialog/">dialog.trigger()</A>, for a dialog or a sheet, or a DrawerTrigger to
+        open more.
       </P>
       <P>
         Use Trace for the steps, <A to="docs/components/message/">Message</A> for the reply, and{' '}

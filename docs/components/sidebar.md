@@ -191,7 +191,7 @@ shadcn's `useIsMobile()` hook as plain functions: `isMobile(view?)` asks once, a
 | `useSidebar()` | `getSidebarContext(handle)` | Plus `running` |
 | `useIsMobile()` | `isMobile()` and `watchMobile()` in `use-mobile.ts` | In rem, matching the CSS |
 | `Sidebar` with `side`, `variant`, `collapsible`, `dir` | Same | `dir` passes to the sheet. The order follows the side, so a left or right sidebar works in either direction |
-| Mobile `Sheet` with a hidden header and no close button | Same, Sheet on a native `<dialog>` | A link that navigates in place closes it (`'link-press'`); leaving the narrow layout closes it (`'viewport-change'`) |
+| Mobile `Sheet` with a hidden header and no close button | Same, `sheet.content()` on a native `<dialog>` in `dialog.Context` | A link that navigates in place closes it (`'link-press'`); leaving the narrow layout closes it (`'viewport-change'`) |
 | `hidden md:block` until hydration | The wide layout on the server, the narrow one once it runs | Without scripting, or two seconds after a script that doesn't run, the links show above the page or expanded |
 | Off-canvas container with `left`/`right` | `translate` | The parts go `inert` and hide once they slid out; focus inside moves to the trigger |
 | `SidebarTrigger` | Same | Adds `aria-expanded`, `aria-controls` and, on a narrow screen, `aria-haspopup`; keeps the ghost look while expanded. Hides without scripting |

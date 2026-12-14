@@ -417,6 +417,51 @@ describe('readApi on a mixin entry', () => {
   })
 })
 
+describe('readApi on a namespace written on one line', () => {
+  let api = readApi(
+    `import { createMixin } from 'remix/component'
+import type { MixInput } from 'remix/component'
+
+interface PanelOptions {
+  /** The edge it slides in from. */
+  side?: 'left' | 'right'
+}
+
+/** The panel itself, on a native dialog. */
+function content(options: PanelOptions = {}): MixInput<HTMLDialogElement> {
+  return []
+}
+
+/** Closes the panel. */
+const close = createMixin<HTMLButtonElement>((handle) => () => handle.element)
+
+/** The panel's roles. */
+export const panel = { content, close }
+
+/** Labels that aren't roles. */
+export const panelLabels = { close: 'Close' }
+`,
+    loadLib,
+  )
+
+  it('reads each member as a role, with its options, as it reads the same object on several lines', () => {
+    let [panel, ...others] = api.namespaces
+    assert.deepEqual(others, [])
+    assert.equal(panel!.name, 'panel')
+    assert.deepEqual(
+      panel!.roles.map((role) => [role.name, role.description]),
+      [
+        ['content', 'The panel itself, on a native dialog.'],
+        ['close', 'Closes the panel.'],
+      ],
+    )
+    assert.deepEqual(
+      panel!.roles[0]!.mixin?.options?.members.map((member) => member.name),
+      ['side'],
+    )
+  })
+})
+
 describe('readApi on a function that returns a mixin', () => {
   let api = readApi(
     `import { attrs, css } from 'remix/component'
