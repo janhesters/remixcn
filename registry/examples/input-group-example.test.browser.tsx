@@ -4,7 +4,8 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
-import { InputGroupButtons, InputGroupDropdown } from './input-group-example.tsx'
+import { serverHtml } from '../../test/mixin-mount.tsx'
+import { InputGroupButtons, InputGroupDropdown, InputGroupTextAddons } from './input-group-example.tsx'
 
 function mount(t: TestContext, node: RemixNode) {
   let container = document.createElement('div')
@@ -32,6 +33,24 @@ function shownPopups(container: HTMLElement) {
 }
 
 describe('Input Group examples', () => {
+  it("hide the Text example's currency, which the amount's name already says, from screen readers in the server's HTML", async (t) => {
+    let container = document.createElement('div')
+    container.innerHTML = await serverHtml(<InputGroupTextAddons />)
+    document.body.append(container)
+    t.after(() => container.remove())
+    let amount = container.querySelector<HTMLInputElement>('input[name="amount"]')!
+    let addons = [...amount.closest('[data-slot="input-group"]')!.querySelectorAll('[data-slot="input-group-addon"]')]
+
+    assert.equal(amount.getAttribute('aria-label'), 'Amount in USD')
+    assert.deepEqual(
+      addons.map((addon) => [addon.textContent, addon.getAttribute('aria-hidden')]),
+      [
+        ['$', 'true'],
+        ['USD', 'true'],
+      ],
+    )
+  })
+
   // Regression: the Button example's notice showed over the page before its trigger opened it; https://github.com/janhesters/remixcn/issues/253
   it('keep the Button example notice closed until its trigger opens it', async (t) => {
     let container = mount(t, <InputGroupButtons />)

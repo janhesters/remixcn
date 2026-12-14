@@ -451,7 +451,7 @@ export const InputGroupTextAddons = clientEntry(import.meta.url, function InputG
   return () => (
     <div mix={stackStyles}>
       <div mix={inputGroup()}>
-        <div mix={inputGroup.addon()}>
+        <div aria-hidden="true" mix={inputGroup.addon()}>
           <span mix={inputGroup.text()}>$</span>
         </div>
         <input
@@ -461,7 +461,7 @@ export const InputGroupTextAddons = clientEntry(import.meta.url, function InputG
           placeholder="0.00"
           mix={inputGroup.control()}
         />
-        <div mix={inputGroup.addon({ align: 'inline-end' })}>
+        <div aria-hidden="true" mix={inputGroup.addon({ align: 'inline-end' })}>
           <span mix={inputGroup.text()}>USD</span>
         </div>
       </div>
