@@ -64,18 +64,7 @@ import {
   TextareaWithDescription,
   TextareaWithLabel,
 } from '../../../registry/examples/textarea-example.tsx'
-import {
-  Field,
-  FieldContent,
-  FieldDescription,
-  FieldError,
-  FieldGroup,
-  FieldLabel,
-  FieldLegend,
-  FieldSeparator,
-  FieldSet,
-  FieldTitle,
-} from '#remixcn/ui/field.tsx'
+import { field, FieldError } from '#remixcn/ui/field.tsx'
 import type { FieldErrorEntry } from '#remixcn/ui/field.tsx'
 import { Checkbox } from '#remixcn/ui/checkbox.tsx'
 import { input } from '#remixcn/ui/input.tsx'
@@ -268,14 +257,20 @@ function ThemePanel(handle: Handle<{ theme: 'light' | 'dark' }>) {
     return (
       <div data-theme={theme} data-panel={theme} mix={themePanelStyles}>
         <h3>{theme === 'light' ? 'Light' : 'Dark'}</h3>
-        <FieldGroup>
-          <Field>
-            <FieldLabel for={id('customer')}>Customer</FieldLabel>
+        <div mix={field.group()}>
+          <div mix={field()}>
+            <label for={id('customer')} mix={field.label()}>
+              Customer
+            </label>
             <input id={id('customer')} placeholder="Acme Labs" aria-describedby={id('customer-hint')} mix={input()} />
-            <FieldDescription id={id('customer-hint')}>As it appears on invoices.</FieldDescription>
-          </Field>
-          <Field invalid>
-            <FieldLabel for={id('email')}>Billing email</FieldLabel>
+            <p id={id('customer-hint')} mix={field.description()}>
+              As it appears on invoices.
+            </p>
+          </div>
+          <div mix={field({ invalid: true })}>
+            <label for={id('email')} mix={field.label()}>
+              Billing email
+            </label>
             <input
               id={id('email')}
               type="email"
@@ -288,42 +283,57 @@ function ThemePanel(handle: Handle<{ theme: 'light' | 'dark' }>) {
               id={id('email-error')}
               errors={[{ message: 'Enter an email address like name@example.com.' }]}
             />
-          </Field>
-          <Field>
-            <FieldLabel for={id('currency')}>Currency</FieldLabel>
+          </div>
+          <div mix={field()}>
+            <label for={id('currency')} mix={field.label()}>
+              Currency
+            </label>
             <NativeSelect id={id('currency')} defaultValue="CHF">
               <NativeSelectOption>CHF</NativeSelectOption>
               <NativeSelectOption>EUR</NativeSelectOption>
             </NativeSelect>
-          </Field>
-          <Field>
-            <FieldLabel for={id('note')}>Note</FieldLabel>
+          </div>
+          <div mix={field()}>
+            <label for={id('note')} mix={field.label()}>
+              Note
+            </label>
             <textarea id={id('note')} placeholder="Thanks for your order." mix={textarea()} />
-          </Field>
-          <Field orientation="horizontal">
+          </div>
+          <div mix={field({ orientation: 'horizontal' })}>
             <Checkbox id={id('remind')} defaultChecked />
-            <FieldLabel for={id('remind')}>Remind the customer</FieldLabel>
-          </Field>
-          <FieldLabel for={id('autopay')}>
-            <Field orientation="horizontal">
+            <label for={id('remind')} mix={field.label()}>
+              Remind the customer
+            </label>
+          </div>
+          <label for={id('autopay')} mix={field.label()}>
+            <div mix={field({ orientation: 'horizontal' })}>
               <Checkbox
                 id={id('autopay')}
                 defaultChecked
                 aria-labelledby={id('autopay-title')}
                 aria-describedby={id('autopay-hint')}
               />
-              <FieldContent>
-                <FieldTitle id={id('autopay-title')}>Pay automatically</FieldTitle>
-                <FieldDescription id={id('autopay-hint')}>On each due date.</FieldDescription>
-              </FieldContent>
-            </Field>
-          </FieldLabel>
-          <FieldSeparator>Or</FieldSeparator>
-          <Field disabled>
-            <FieldLabel for={id('workspace')}>Workspace</FieldLabel>
+              <div mix={field.content()}>
+                <div id={id('autopay-title')} mix={field.title()}>
+                  Pay automatically
+                </div>
+                <p id={id('autopay-hint')} mix={field.description()}>
+                  On each due date.
+                </p>
+              </div>
+            </div>
+          </label>
+          <div mix={field.separator()}>
+            <hr />
+            Or
+          </div>
+          <div mix={field({ disabled: true })}>
+            <label for={id('workspace')} mix={field.label()}>
+              Workspace
+            </label>
             <input id={id('workspace')} defaultValue="Acme Labs" disabled mix={input()} />
-          </Field>
-        </FieldGroup>
+          </div>
+        </div>
       </div>
     )
   }
@@ -333,9 +343,11 @@ function RightToLeft() {
   return () => (
     <div dir="rtl" lang="ar" mix={gridStyles}>
       <Example id="rtl-fields" title="حقول">
-        <FieldGroup>
-          <Field invalid>
-            <FieldLabel for="rtl-email">البريد الإلكتروني</FieldLabel>
+        <div mix={field.group()}>
+          <div mix={field({ invalid: true })}>
+            <label for="rtl-email" mix={field.label()}>
+              البريد الإلكتروني
+            </label>
             <input
               id="rtl-email"
               type="email"
@@ -345,37 +357,50 @@ function RightToLeft() {
               aria-describedby="rtl-email-hint rtl-email-error"
               mix={input()}
             />
-            <FieldDescription id="rtl-email-hint">نرسل الفواتير إلى هذا العنوان.</FieldDescription>
+            <p id="rtl-email-hint" mix={field.description()}>
+              نرسل الفواتير إلى هذا العنوان.
+            </p>
             <FieldError id="rtl-email-error" errors={[{ message: 'أدخل عنوان بريد إلكتروني صالحًا.' }]} />
-          </Field>
-          <Field>
-            <FieldLabel for="rtl-country">البلد</FieldLabel>
+          </div>
+          <div mix={field()}>
+            <label for="rtl-country" mix={field.label()}>
+              البلد
+            </label>
             <NativeSelect id="rtl-country" defaultValue="ch">
               <NativeSelectOption value="ch">سويسرا</NativeSelectOption>
               <NativeSelectOption value="de">ألمانيا</NativeSelectOption>
             </NativeSelect>
-          </Field>
-        </FieldGroup>
+          </div>
+        </div>
       </Example>
       <Example id="rtl-choices" title="اختيارات">
-        <FieldSet>
-          <FieldLegend variant="label">التذكيرات</FieldLegend>
-          <FieldGroup data-slot="checkbox-group">
-            <Field orientation="horizontal">
+        <fieldset mix={field.set()}>
+          <legend mix={field.legend({ variant: 'label' })}>التذكيرات</legend>
+          <div data-slot="checkbox-group" mix={field.group()}>
+            <div mix={field({ orientation: 'horizontal' })}>
               <Checkbox id="rtl-before" defaultChecked />
-              <FieldLabel for="rtl-before">قبل تاريخ الاستحقاق</FieldLabel>
-            </Field>
-            <Field orientation="horizontal">
+              <label for="rtl-before" mix={field.label()}>
+                قبل تاريخ الاستحقاق
+              </label>
+            </div>
+            <div mix={field({ orientation: 'horizontal' })}>
               <Checkbox id="rtl-after" />
-              <FieldLabel for="rtl-after">بعد تاريخ الاستحقاق</FieldLabel>
-            </Field>
-          </FieldGroup>
-        </FieldSet>
-        <FieldSeparator>أو</FieldSeparator>
-        <Field>
-          <FieldLabel for="rtl-note">ملاحظة</FieldLabel>
+              <label for="rtl-after" mix={field.label()}>
+                بعد تاريخ الاستحقاق
+              </label>
+            </div>
+          </div>
+        </fieldset>
+        <div mix={field.separator()}>
+          <hr />
+          أو
+        </div>
+        <div mix={field()}>
+          <label for="rtl-note" mix={field.label()}>
+            ملاحظة
+          </label>
           <textarea id="rtl-note" placeholder="شكرًا لطلبك." mix={textarea()} />
-        </Field>
+        </div>
       </Example>
     </div>
   )
@@ -385,16 +410,20 @@ function Overrides() {
   return () => (
     <div mix={gridStyles}>
       <Example id="override-brand" title="Brand ring" description="--ring and --primary in @layer app.">
-        <FieldGroup class="brand">
-          <Field orientation="horizontal">
+        <div class="brand" mix={field.group()}>
+          <div mix={field({ orientation: 'horizontal' })}>
             <Checkbox id="override-brand-remind" defaultChecked />
-            <FieldLabel for="override-brand-remind">Remind the customer</FieldLabel>
-          </Field>
-          <Field>
-            <FieldLabel for="override-brand-name">Customer</FieldLabel>
+            <label for="override-brand-remind" mix={field.label()}>
+              Remind the customer
+            </label>
+          </div>
+          <div mix={field()}>
+            <label for="override-brand-name" mix={field.label()}>
+              Customer
+            </label>
             <input id="override-brand-name" placeholder="Acme Labs" mix={input()} />
-          </Field>
-        </FieldGroup>
+          </div>
+        </div>
       </Example>
       <Example id="override-width" title="Full-width select" description="A class on the wrapper sizes the select.">
         <NativeSelect class="full-width" aria-label="Currency" defaultValue="CHF">
@@ -404,8 +433,10 @@ function Overrides() {
       </Example>
       <Example id="override-narrow" title="Narrow container" description="Long words break inside 16rem.">
         <div mix={narrowStyles}>
-          <Field invalid>
-            <FieldLabel for="override-narrow-email">accounts-receivable@example.com</FieldLabel>
+          <div mix={field({ invalid: true })}>
+            <label for="override-narrow-email" mix={field.label()}>
+              accounts-receivable@example.com
+            </label>
             <input
               id="override-narrow-email"
               aria-invalid={true}
@@ -416,10 +447,49 @@ function Overrides() {
               id="override-narrow-error"
               errors={[{ message: 'Thisaddresscannotreceiveemailfromoutsideyourorganization.' }]}
             />
-          </Field>
+          </div>
         </div>
       </Example>
     </div>
+  )
+}
+
+// Fields whose field.Context writes the ids, for, aria-describedby and
+// aria-invalid in the server's HTML, one with a server error, one with a label
+// whose own for wins, and a group whose error summary lists several issues.
+function ContextFields() {
+  return () => (
+    <form method="post" action="/echo">
+      <div mix={field.group()}>
+        <field.Context id="context-reference">
+          <div mix={field({ invalid: true })}>
+            <label mix={field.label()}>Purchase order</label>
+            <input name="reference" defaultValue="PO 12" mix={[input(), field.control()]} />
+            <p mix={field.description()}>As it appears on the customer's order.</p>
+            <FieldError errors={[{ message: 'Use the PO- prefix, such as PO-1042.' }]} />
+          </div>
+        </field.Context>
+        <field.Context>
+          <div mix={field()}>
+            <label for="context-note" mix={field.label()}>
+              Note to the customer
+            </label>
+            <input id="context-note" name="note" mix={[input(), field.control()]} />
+            <p mix={field.description()}>Shown under the total.</p>
+          </div>
+        </field.Context>
+        <field.Context id="context-terms">
+          <fieldset mix={field.set()}>
+            <legend mix={field.legend({ variant: 'label' })}>Payment terms</legend>
+            <div mix={field()}>
+              <label mix={field.label()}>Days until due</label>
+              <input name="terms" type="number" defaultValue="0" mix={[input(), field.control()]} />
+            </div>
+            <FieldError errors={[{ message: 'Enter at least 7 days.' }, { message: 'Enter at most 90 days.' }]} />
+          </fieldset>
+        </field.Context>
+      </div>
+    </form>
   )
 }
 
@@ -509,6 +579,13 @@ export function FieldExamples(handle: Handle<{ stylesheets: string[]; script: Sc
               </Example>
               <Example id="field-payment-rtl" title="Payment, right to left" wide>
                 <FieldRtl />
+              </Example>
+              <Example
+                id="field-context"
+                title="Linked by field.Context"
+                description="The server writes the ids and links; one label names its control itself."
+              >
+                <ContextFields />
               </Example>
             </div>
           </Section>

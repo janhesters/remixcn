@@ -8,17 +8,7 @@ import type { Handle } from 'remix/component'
 import { CircleAlertIcon, CircleCheckIcon } from '#remixcn/lib/icons.tsx'
 import { Alert, AlertDescription, AlertTitle } from '#remixcn/ui/alert.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import {
-  describedBy,
-  Field,
-  FieldDescription,
-  FieldError,
-  fieldErrorMessages,
-  FieldGroup,
-  FieldLabel,
-  FieldLegend,
-  FieldSet,
-} from '#remixcn/ui/field.tsx'
+import { describedBy, field, FieldError, fieldErrorMessages } from '#remixcn/ui/field.tsx'
 import type { FieldErrorEntry } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import { NativeSelect, NativeSelectOption } from '#remixcn/ui/native-select.tsx'
@@ -188,12 +178,16 @@ export const InvoiceForm = clientEntry(import.meta.url, function InvoiceForm(han
             <AlertDescription>{formError}</AlertDescription>
           </Alert>
         ) : null}
-        <FieldSet>
-          <FieldLegend id={id('title')}>New invoice</FieldLegend>
-          <FieldDescription>Fields marked required must be filled in.</FieldDescription>
-          <FieldGroup>
-            <Field invalid={state.customer.invalid}>
-              <FieldLabel for={id('customer')}>Customer (required)</FieldLabel>
+        <fieldset mix={field.set()}>
+          <legend id={id('title')} mix={field.legend()}>
+            New invoice
+          </legend>
+          <p mix={field.description()}>Fields marked required must be filled in.</p>
+          <div mix={field.group()}>
+            <div mix={field({ invalid: state.customer.invalid })}>
+              <label for={id('customer')} mix={field.label()}>
+                Customer (required)
+              </label>
               <input
                 {...control('customer')}
                 defaultValue={values.customer}
@@ -202,9 +196,11 @@ export const InvoiceForm = clientEntry(import.meta.url, function InvoiceForm(han
                 mix={input()}
               />
               <FieldError id={id('customer-error')} errors={state.customer.errors} />
-            </Field>
-            <Field invalid={state.email.invalid}>
-              <FieldLabel for={id('email')}>Billing email (required)</FieldLabel>
+            </div>
+            <div mix={field({ invalid: state.email.invalid })}>
+              <label for={id('email')} mix={field.label()}>
+                Billing email (required)
+              </label>
               <input
                 {...control('email', 'hint')}
                 type="email"
@@ -213,12 +209,16 @@ export const InvoiceForm = clientEntry(import.meta.url, function InvoiceForm(han
                 required
                 mix={input()}
               />
-              <FieldDescription id={id('email-hint')}>The invoice and its reminders go here.</FieldDescription>
+              <p id={id('email-hint')} mix={field.description()}>
+                The invoice and its reminders go here.
+              </p>
               <FieldError id={id('email-error')} errors={state.email.errors} />
-            </Field>
+            </div>
             <div mix={columnsStyles}>
-              <Field invalid={state.amount.invalid}>
-                <FieldLabel for={id('amount')}>Amount (required)</FieldLabel>
+              <div mix={field({ invalid: state.amount.invalid })}>
+                <label for={id('amount')} mix={field.label()}>
+                  Amount (required)
+                </label>
                 <input
                   {...control('amount', 'hint')}
                   type="number"
@@ -229,21 +229,27 @@ export const InvoiceForm = clientEntry(import.meta.url, function InvoiceForm(han
                   required
                   mix={input()}
                 />
-                <FieldDescription id={id('amount-hint')}>Up to 10,000 without approval.</FieldDescription>
+                <p id={id('amount-hint')} mix={field.description()}>
+                  Up to 10,000 without approval.
+                </p>
                 <FieldError id={id('amount-error')} errors={state.amount.errors} />
-              </Field>
-              <Field invalid={state.currency.invalid}>
-                <FieldLabel for={id('currency')}>Currency</FieldLabel>
+              </div>
+              <div mix={field({ invalid: state.currency.invalid })}>
+                <label for={id('currency')} mix={field.label()}>
+                  Currency
+                </label>
                 <NativeSelect {...control('currency')} defaultValue={values.currency ?? invoiceCurrencies[0]}>
                   {invoiceCurrencies.map((currency) => (
                     <NativeSelectOption key={currency}>{currency}</NativeSelectOption>
                   ))}
                 </NativeSelect>
                 <FieldError id={id('currency-error')} errors={state.currency.errors} />
-              </Field>
+              </div>
             </div>
-            <Field invalid={state.due.invalid}>
-              <FieldLabel for={id('due')}>Due date (required)</FieldLabel>
+            <div mix={field({ invalid: state.due.invalid })}>
+              <label for={id('due')} mix={field.label()}>
+                Due date (required)
+              </label>
               <input
                 {...control('due')}
                 type="date"
@@ -253,15 +259,19 @@ export const InvoiceForm = clientEntry(import.meta.url, function InvoiceForm(han
                 mix={input()}
               />
               <FieldError id={id('due-error')} errors={state.due.errors} />
-            </Field>
-            <Field invalid={state.note.invalid}>
-              <FieldLabel for={id('note')}>Note</FieldLabel>
+            </div>
+            <div mix={field({ invalid: state.note.invalid })}>
+              <label for={id('note')} mix={field.label()}>
+                Note
+              </label>
               <textarea {...control('note', 'hint')} maxLength={500} defaultValue={values.note} mix={textarea()} />
-              <FieldDescription id={id('note-hint')}>Printed under the total. Up to 500 characters.</FieldDescription>
+              <p id={id('note-hint')} mix={field.description()}>
+                Printed under the total. Up to 500 characters.
+              </p>
               <FieldError id={id('note-error')} errors={state.note.errors} />
-            </Field>
-          </FieldGroup>
-        </FieldSet>
+            </div>
+          </div>
+        </fieldset>
         <div mix={actionsStyles}>
           <button type="submit" mix={button()}>
             Create invoice

@@ -353,6 +353,41 @@ describe('Field examples', () => {
     assert.deepEqual(await checkReferences(page), [])
   })
 
+  it("link field.Context's label, control, description and error summary in the server's HTML, without JavaScript", async (t) => {
+    let { page } = await open(t, { javaScriptEnabled: false })
+    let context = example(page, 'field-context')
+
+    let reference = context.getByLabel('Purchase order', { exact: true })
+    assert.equal(await reference.getAttribute('id'), 'context-reference')
+    assert.equal(await reference.getAttribute('aria-invalid'), 'true')
+    assert.equal(
+      await reference.getAttribute('aria-describedby'),
+      'context-reference-description context-reference-error',
+    )
+    let error = context.locator('#context-reference-error')
+    assert.equal(await error.getAttribute('role'), 'alert')
+    assert.equal(await error.textContent(), 'Use the PO- prefix, such as PO-1042.')
+    let field = context.locator('[data-slot="field"]').first()
+    assert.equal(await field.getAttribute('data-invalid'), 'true')
+    assert.notEqual(
+      await field.evaluate((element) => getComputedStyle(element).color),
+      await computed(page, 'body', 'color'),
+    )
+
+    let note = context.getByLabel('Note to the customer', { exact: true })
+    assert.equal(await note.getAttribute('id'), 'context-note')
+    assert.equal(await note.getAttribute('aria-invalid'), null)
+    assert.match((await note.getAttribute('aria-describedby')) ?? '', /-description$/)
+
+    let terms = context.getByLabel('Days until due', { exact: true })
+    assert.equal(await terms.getAttribute('aria-describedby'), 'context-terms-error')
+    assert.deepEqual(await context.locator('#context-terms-error li').allTextContents(), [
+      'Enter at least 7 days.',
+      'Enter at most 90 days.',
+    ])
+    assert.deepEqual(await checkReferences(page), [])
+  })
+
   // Node 24's server.close() waits for every connection that hasn't finished a request.
   // In CI, the test above stalled in that close while its own context was still open (#140).
   it('close the context without JavaScript before the server, also with a request unanswered', async (t) => {
@@ -566,7 +601,7 @@ describe('Field styles', () => {
         'legend[data-slot="field-legend"]',
         '[data-slot="field-description"]',
         '[data-slot="field-error"]',
-        '[data-slot="field-separator-content"]',
+        'div[data-slot="field-separator"]',
         '[data-slot="input"]',
         '[data-slot="textarea"]',
         'select[data-slot="native-select"]',
@@ -608,6 +643,19 @@ describe('Field styles', () => {
     }
   })
 
+  it('read a text divider as a separator and then its text, with and without JavaScript', async (t) => {
+    for (let javaScriptEnabled of [false, true]) {
+      let { page } = await open(t, { javaScriptEnabled })
+      let dividers = await page.locator('div[data-slot="field-separator"]').all()
+
+      assert.ok(dividers.length >= 2, 'the fixture shows text dividers')
+      for (let divider of dividers) {
+        let text = (await divider.textContent())!.trim()
+        assert.equal(await divider.ariaSnapshot(), `- separator\n- text: ${text}`)
+      }
+    }
+  })
+
   it('keep borders, separators and the chevron visible in forced colors', async (t) => {
     let { page } = await open(t)
     await page.emulateMedia({ colorScheme: 'light', forcedColors: 'active', reducedMotion: 'reduce' })
@@ -624,10 +672,9 @@ describe('Field styles', () => {
       assert.equal(await computed(page, selector, 'border-top-style'), 'solid', selector)
       assert.notEqual(await computed(page, selector, 'border-top-color'), 'rgba(0, 0, 0, 0)', selector)
     }
-    assert.equal(
-      await computed(page, `${panel} [data-slot="field-separator"] [role="separator"]`, 'border-top-style'),
-      'solid',
-    )
+    let divider = page.locator(`${panel} div[data-slot="field-separator"]`).first()
+    assert.equal(await computed(page, `${panel} div[data-slot="field-separator"] > hr`, 'border-top-style'), 'solid')
+    assert.equal(await divider.evaluate((element) => getComputedStyle(element, '::after').borderTopStyle), 'solid')
     assert.notEqual(await computed(page, `${panel} [data-slot="native-select-icon"]`, 'color'), 'rgba(0, 0, 0, 0)')
   })
 

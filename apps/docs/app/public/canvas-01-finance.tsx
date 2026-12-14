@@ -38,14 +38,7 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from '../../../../registry/ui/empty.tsx'
-import {
-  Field,
-  FieldContent,
-  FieldDescription,
-  FieldGroup,
-  FieldLabel,
-  FieldSeparator,
-} from '../../../../registry/ui/field.tsx'
+import { field } from '../../../../registry/ui/field.tsx'
 import { item } from '../../../../registry/ui/item.tsx'
 import {
   Select,
@@ -475,14 +468,18 @@ export function PayoutThreshold(handle: Handle) {
         </CardAction>
       </CardHeader>
       <CardContent>
-        <FieldGroup>
-          <Field>
-            <FieldLabel for="c01-preferred-currency">Preferred Currency</FieldLabel>
+        <div mix={field.group()}>
+          <div mix={field()}>
+            <label for="c01-preferred-currency" mix={field.label()}>
+              Preferred Currency
+            </label>
             <CurrencySelect id="c01-preferred-currency" />
-          </Field>
-          <Field>
+          </div>
+          <div mix={field()}>
             <div mix={s.baseline}>
-              <FieldLabel for="c01-min-payout">Minimum Payout Amount</FieldLabel>
+              <label for="c01-min-payout" mix={field.label()}>
+                Minimum Payout Amount
+              </label>
               <span data-canvas-payout="" mix={styles.figure}>
                 ${amount.toFixed(2)}
               </span>
@@ -501,19 +498,21 @@ export function PayoutThreshold(handle: Handle) {
               })}
             />
             <div mix={s.spread}>
-              <FieldDescription>$50 (MIN)</FieldDescription>
-              <FieldDescription>$10,000 (MAX)</FieldDescription>
+              <p mix={field.description()}>$50 (MIN)</p>
+              <p mix={field.description()}>$10,000 (MAX)</p>
             </div>
-          </Field>
-          <Field>
-            <FieldLabel for="c01-payout-notes">Notes</FieldLabel>
+          </div>
+          <div mix={field()}>
+            <label for="c01-payout-notes" mix={field.label()}>
+              Notes
+            </label>
             <textarea
               id="c01-payout-notes"
               placeholder="Add any notes for this payout configuration..."
               mix={[textarea(), styles.notes]}
             />
-          </Field>
-        </FieldGroup>
+          </div>
+        </div>
       </CardContent>
       <CardFooter>
         <button mix={[button(), s.full]}>Save Threshold</button>
@@ -570,28 +569,34 @@ export function Preferences(handle: Handle<CanvasCardProps>) {
           </CardAction>
         </CardHeader>
         <CardContent>
-          <FieldGroup>
-            <Field>
-              <FieldLabel for="c01-default-currency">Default Currency</FieldLabel>
+          <div mix={field.group()}>
+            <div mix={field()}>
+              <label for="c01-default-currency" mix={field.label()}>
+                Default Currency
+              </label>
               <CurrencySelect id="c01-default-currency" />
-            </Field>
-            {separated ? <FieldSeparator mix={styles.separatorTight} /> : null}
-            <Field orientation="horizontal">
-              <FieldContent>
-                <FieldLabel for="c01-public-statistics">Public Statistics</FieldLabel>
-                <FieldDescription>Allow others to see your total stream count and listening activity</FieldDescription>
-              </FieldContent>
+            </div>
+            {separated ? <hr mix={[field.separator(), styles.separatorTight]} /> : null}
+            <div mix={field({ orientation: 'horizontal' })}>
+              <div mix={field.content()}>
+                <label for="c01-public-statistics" mix={field.label()}>
+                  Public Statistics
+                </label>
+                <p mix={field.description()}>Allow others to see your total stream count and listening activity</p>
+              </div>
               <Switch id="c01-public-statistics" defaultChecked />
-            </Field>
-            {separated ? <FieldSeparator mix={styles.separatorTight} /> : null}
-            <Field orientation="horizontal">
-              <FieldContent>
-                <FieldLabel for="c01-email-notifications">Email Notifications</FieldLabel>
-                <FieldDescription>Monthly royalty reports and distribution updates</FieldDescription>
-              </FieldContent>
+            </div>
+            {separated ? <hr mix={[field.separator(), styles.separatorTight]} /> : null}
+            <div mix={field({ orientation: 'horizontal' })}>
+              <div mix={field.content()}>
+                <label for="c01-email-notifications" mix={field.label()}>
+                  Email Notifications
+                </label>
+                <p mix={field.description()}>Monthly royalty reports and distribution updates</p>
+              </div>
               <Switch id="c01-email-notifications" defaultChecked />
-            </Field>
-          </FieldGroup>
+            </div>
+          </div>
         </CardContent>
         <CardFooter>
           <button mix={button({ variant: 'outline' })}>Reset</button>

@@ -9,7 +9,7 @@ import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
-import { Field, FieldDescription, FieldError, FieldLabel } from '#remixcn/ui/field.tsx'
+import { field, FieldError } from '#remixcn/ui/field.tsx'
 import {
   InputOTP,
   InputOTPGroup,
@@ -74,8 +74,10 @@ export const InputOTPDemo = clientEntry(import.meta.url, function InputOTPDemo()
 /** Digits only: typed and pasted letters and dashes, such as the dash of 123-456, are dropped. */
 export const InputOTPDigitsOnly = clientEntry(import.meta.url, function InputOTPDigitsOnly() {
   return () => (
-    <Field>
-      <FieldLabel for="input-otp-demo-digits">Digits Only</FieldLabel>
+    <div mix={field()}>
+      <label for="input-otp-demo-digits" mix={field.label()}>
+        Digits Only
+      </label>
       <InputOTP id="input-otp-demo-digits" maxLength={6} pattern={REGEXP_ONLY_DIGITS}>
         <InputOTPGroup>
           <InputOTPSlot index={0} />
@@ -86,7 +88,7 @@ export const InputOTPDigitsOnly = clientEntry(import.meta.url, function InputOTP
           <InputOTPSlot index={5} />
         </InputOTPGroup>
       </InputOTP>
-    </Field>
+    </div>
   )
 })
 
@@ -174,7 +176,7 @@ export const InputOTPControlled = clientEntry(import.meta.url, function InputOTP
 /** An invalid code tells assistive technology and names its error, so the state never relies on color alone. */
 export const InputOTPInvalid = clientEntry(import.meta.url, function InputOTPInvalid() {
   return () => (
-    <Field invalid>
+    <div mix={field({ invalid: true })}>
       <InputOTP
         id="input-otp-demo-invalid"
         maxLength={6}
@@ -199,7 +201,7 @@ export const InputOTPInvalid = clientEntry(import.meta.url, function InputOTPInv
         </InputOTPGroup>
       </InputOTP>
       <FieldError id="input-otp-demo-invalid-error" errors={[{ message: 'That code is not valid. Try again.' }]} />
-    </Field>
+    </div>
   )
 })
 
@@ -263,9 +265,11 @@ export const InputOTPForm = clientEntry(import.meta.url, function InputOTPForm(h
       </CardHeader>
       <CardContent>
         <form id="input-otp-demo-form" action={handle.props.action} method="post" mix={formStyles}>
-          <Field>
+          <div mix={field()}>
             <div mix={labelRowStyles}>
-              <FieldLabel for="input-otp-demo-form-code">Verification code</FieldLabel>
+              <label for="input-otp-demo-form-code" mix={field.label()}>
+                Verification code
+              </label>
               <button
                 mix={[
                   button({ variant: 'outline', size: 'xs' }),
@@ -300,11 +304,11 @@ export const InputOTPForm = clientEntry(import.meta.url, function InputOTPForm(h
                 <InputOTPSlot index={5} mix={largeSlotStyles} />
               </InputOTPGroup>
             </InputOTP>
-            <FieldDescription id="input-otp-demo-form-hint">
+            <p id="input-otp-demo-form-hint" mix={field.description()}>
               {resent === 0 ? '' : 'We sent a new code. '}
               <a href="#input-otp-demo-form">I no longer have access to this email address.</a>
-            </FieldDescription>
-          </Field>
+            </p>
+          </div>
         </form>
       </CardContent>
       <CardFooter>
@@ -324,8 +328,10 @@ export const InputOTPForm = clientEntry(import.meta.url, function InputOTPForm(h
 /** A code in Arabic, right to left: the first slot sits on the right. */
 export const InputOTPRtl = clientEntry(import.meta.url, function InputOTPRtl() {
   return () => (
-    <Field dir="rtl" lang="ar">
-      <FieldLabel for="input-otp-rtl">رمز التحقق</FieldLabel>
+    <div dir="rtl" lang="ar" mix={field()}>
+      <label for="input-otp-rtl" mix={field.label()}>
+        رمز التحقق
+      </label>
       <InputOTP id="input-otp-rtl" name="code" maxLength={6} defaultValue="123456">
         <InputOTPGroup>
           <InputOTPSlot index={0} />
@@ -336,15 +342,17 @@ export const InputOTPRtl = clientEntry(import.meta.url, function InputOTPRtl() {
           <InputOTPSlot index={5} />
         </InputOTPGroup>
       </InputOTP>
-    </Field>
+    </div>
   )
 })
 
 /** Six slots with a separator between the halves. */
 export const InputOTPSimple = clientEntry(import.meta.url, function InputOTPSimple() {
   return () => (
-    <Field>
-      <FieldLabel for="input-otp-demo-simple">Verification code</FieldLabel>
+    <div mix={field()}>
+      <label for="input-otp-demo-simple" mix={field.label()}>
+        Verification code
+      </label>
       <InputOTP id="input-otp-demo-simple" name="code" maxLength={6}>
         <InputOTPGroup>
           <InputOTPSlot index={0} />
@@ -358,15 +366,17 @@ export const InputOTPSimple = clientEntry(import.meta.url, function InputOTPSimp
           <InputOTPSlot index={5} />
         </InputOTPGroup>
       </InputOTP>
-    </Field>
+    </div>
   )
 })
 
 /** A masked PIN shows dots and keeps the digits in a password input. */
 export const InputOTPMasked = clientEntry(import.meta.url, function InputOTPMasked() {
   return () => (
-    <Field>
-      <FieldLabel for="input-otp-demo-masked">Approval PIN</FieldLabel>
+    <div mix={field()}>
+      <label for="input-otp-demo-masked" mix={field.label()}>
+        Approval PIN
+      </label>
       <InputOTP id="input-otp-demo-masked" maxLength={4} pattern={REGEXP_ONLY_DIGITS} mask autocomplete="off">
         <InputOTPGroup>
           <InputOTPSlot index={0} />
@@ -375,6 +385,6 @@ export const InputOTPMasked = clientEntry(import.meta.url, function InputOTPMask
           <InputOTPSlot index={3} />
         </InputOTPGroup>
       </InputOTP>
-    </Field>
+    </div>
   )
 })

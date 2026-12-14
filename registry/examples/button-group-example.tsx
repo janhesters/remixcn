@@ -43,7 +43,7 @@ import {
   DropdownMenuSubTrigger,
   dropdownMenuTrigger,
 } from '#remixcn/ui/dropdown-menu.tsx'
-import { Field, FieldDescription, FieldLabel } from '#remixcn/ui/field.tsx'
+import { field } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '#remixcn/ui/input-group.tsx'
 import {
@@ -680,13 +680,13 @@ export const ButtonGroupPopover = clientEntry(import.meta.url, function ButtonGr
               <PopoverTitle>Start a new task with Copilot</PopoverTitle>
               <PopoverDescription>Describe your task in natural language.</PopoverDescription>
             </PopoverHeader>
-            <Field>
-              <FieldLabel for={task} mix={css(visuallyHidden)}>
+            <div mix={field()}>
+              <label for={task} mix={[field.label(), css(visuallyHidden)]}>
                 Task Description
-              </FieldLabel>
+              </label>
               <textarea id={task} placeholder="I need to..." mix={[textarea(), noResizeStyles]} />
-              <FieldDescription>Copilot will open a pull request for review.</FieldDescription>
-            </Field>
+              <p mix={field.description()}>Copilot will open a pull request for review.</p>
+            </div>
           </PopoverContent>
         </Popover>
       </div>

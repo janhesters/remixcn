@@ -27,7 +27,7 @@ import {
   DropdownMenuTrigger,
   dropdownMenuCheckedChangeType,
 } from '../../../../registry/ui/dropdown-menu.tsx'
-import { Field, FieldDescription, FieldLabel } from '../../../../registry/ui/field.tsx'
+import { field } from '../../../../registry/ui/field.tsx'
 import { input } from '../../../../registry/ui/input.tsx'
 import { presetAppliedType } from './create-canvas.tsx'
 import { presetIcon } from './preset-icon.tsx'
@@ -133,8 +133,10 @@ export const CreateSample = clientEntry(import.meta.url, function CreateSample(h
             </CardDescription>
           </CardHeader>
           <CardContent mix={styles.grid}>
-            <Field>
-              <FieldLabel for="create-sample-name">Project name</FieldLabel>
+            <div mix={field()}>
+              <label for="create-sample-name" mix={field.label()}>
+                Project name
+              </label>
               <input
                 id="create-sample-name"
                 name="project"
@@ -142,8 +144,8 @@ export const CreateSample = clientEntry(import.meta.url, function CreateSample(h
                 autocomplete="off"
                 mix={input()}
               />
-              <FieldDescription>The preset applies to every component you add.</FieldDescription>
-            </Field>
+              <p mix={field.description()}>The preset applies to every component you add.</p>
+            </div>
             <div mix={styles.row}>
               <button mix={button()}>
                 <PlusIcon data-icon="inline-start" />

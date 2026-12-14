@@ -12,7 +12,7 @@ import { button } from '#remixcn/ui/button.tsx'
 import { Calendar } from '#remixcn/ui/calendar.tsx'
 import type { CalendarLabels, DateRange } from '#remixcn/ui/calendar.tsx'
 import { Card, CardContent, CardFooter } from '#remixcn/ui/card.tsx'
-import { Field, FieldGroup, FieldLabel } from '#remixcn/ui/field.tsx'
+import { field } from '#remixcn/ui/field.tsx'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '#remixcn/ui/input-group.tsx'
 import { Popover, PopoverContent, PopoverTrigger } from '#remixcn/ui/popover.tsx'
 
@@ -189,26 +189,30 @@ export const CalendarWithTime = clientEntry(
           />
         </CardContent>
         <CardFooter border mix={timeFooterStyles}>
-          <FieldGroup>
-            <Field>
-              <FieldLabel for={from}>Start Time</FieldLabel>
+          <div mix={field.group()}>
+            <div mix={field()}>
+              <label for={from} mix={field.label()}>
+                Start Time
+              </label>
               <InputGroup>
                 <InputGroupInput id={from} type="time" step={1} defaultValue="10:30:00" mix={timeInputStyles} />
                 <InputGroupAddon>
                   <ClockIcon />
                 </InputGroupAddon>
               </InputGroup>
-            </Field>
-            <Field>
-              <FieldLabel for={to}>End Time</FieldLabel>
+            </div>
+            <div mix={field()}>
+              <label for={to} mix={field.label()}>
+                End Time
+              </label>
               <InputGroup>
                 <InputGroupInput id={to} type="time" step={1} defaultValue="12:30:00" mix={timeInputStyles} />
                 <InputGroupAddon>
                   <ClockIcon />
                 </InputGroupAddon>
               </InputGroup>
-            </Field>
-          </FieldGroup>
+            </div>
+          </div>
         </CardFooter>
       </Card>
     )

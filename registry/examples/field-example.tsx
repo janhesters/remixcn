@@ -14,20 +14,7 @@ import { CircleAlertIcon } from '#remixcn/lib/icons.tsx'
 import { Alert, AlertDescription, AlertTitle } from '#remixcn/ui/alert.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { Checkbox } from '#remixcn/ui/checkbox.tsx'
-import {
-  describedBy,
-  Field,
-  FieldContent,
-  FieldDescription,
-  FieldError,
-  fieldErrorMessages,
-  FieldGroup,
-  FieldLabel,
-  FieldLegend,
-  FieldSeparator,
-  FieldSet,
-  FieldTitle,
-} from '#remixcn/ui/field.tsx'
+import { describedBy, field, FieldError, fieldErrorMessages } from '#remixcn/ui/field.tsx'
 import type { FieldErrorEntry } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import { NativeSelect, NativeSelectOption } from '#remixcn/ui/native-select.tsx'
@@ -71,7 +58,7 @@ const columnsStyles = css({
 const rowStyles = css({ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: space(2), width: '100%' })
 const growStyles = css({ flex: '1 1 12rem' })
 const formStyles = css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(6), width: '100%' })
-// Each FieldContent takes this itself: a rule on the group could lose to FieldContent's own.
+// Each field.content() takes this itself: a rule on the group could lose to field.content()'s own.
 const contentWidthStyles = css({ minWidth: 'min(100%, 12rem)' })
 
 interface Choice {
@@ -193,17 +180,21 @@ function PaymentForm(handle: Handle<{ prefix: string; text: PaymentText; monthLa
           void handle.update()
         })}
       >
-        <FieldGroup>
-          <FieldSet>
-            <FieldLegend>{text.paymentMethod}</FieldLegend>
-            <FieldDescription>{text.secureTransactions}</FieldDescription>
-            <FieldGroup>
-              <Field>
-                <FieldLabel for={id('card-name')}>{text.nameOnCard}</FieldLabel>
+        <div mix={field.group()}>
+          <fieldset mix={field.set()}>
+            <legend mix={field.legend()}>{text.paymentMethod}</legend>
+            <p mix={field.description()}>{text.secureTransactions}</p>
+            <div mix={field.group()}>
+              <div mix={field()}>
+                <label for={id('card-name')} mix={field.label()}>
+                  {text.nameOnCard}
+                </label>
                 <input id={id('card-name')} placeholder="Evil Rabbit" required mix={input()} />
-              </Field>
-              <Field>
-                <FieldLabel for={id('card-number')}>{text.cardNumber}</FieldLabel>
+              </div>
+              <div mix={field()}>
+                <label for={id('card-number')} mix={field.label()}>
+                  {text.cardNumber}
+                </label>
                 <input
                   id={id('card-number')}
                   placeholder="1234 5678 9012 3456"
@@ -211,62 +202,72 @@ function PaymentForm(handle: Handle<{ prefix: string; text: PaymentText; monthLa
                   aria-describedby={id('card-number-description')}
                   mix={input()}
                 />
-                <FieldDescription id={id('card-number-description')}>{text.cardNumberDescription}</FieldDescription>
-              </Field>
-              <div mix={styles.threeColumns}>
-                <Field>
-                  <FieldLabel for={id('exp-month')}>{text.month}</FieldLabel>
-                  <PaymentSelect id={id('exp-month')} items={months} optionLabel={monthLabel} />
-                </Field>
-                <Field>
-                  <FieldLabel for={id('exp-year')}>{text.year}</FieldLabel>
-                  <PaymentSelect id={id('exp-year')} items={years} />
-                </Field>
-                <Field>
-                  <FieldLabel for={id('cvv')}>{text.cvv}</FieldLabel>
-                  <input id={id('cvv')} placeholder="123" required mix={input()} />
-                </Field>
+                <p id={id('card-number-description')} mix={field.description()}>
+                  {text.cardNumberDescription}
+                </p>
               </div>
-            </FieldGroup>
-          </FieldSet>
-          <FieldSeparator />
-          <FieldSet>
-            <FieldLegend>{text.billingAddress}</FieldLegend>
-            <FieldDescription>{text.billingAddressDescription}</FieldDescription>
-            <FieldGroup>
-              <Field orientation="horizontal">
+              <div mix={styles.threeColumns}>
+                <div mix={field()}>
+                  <label for={id('exp-month')} mix={field.label()}>
+                    {text.month}
+                  </label>
+                  <PaymentSelect id={id('exp-month')} items={months} optionLabel={monthLabel} />
+                </div>
+                <div mix={field()}>
+                  <label for={id('exp-year')} mix={field.label()}>
+                    {text.year}
+                  </label>
+                  <PaymentSelect id={id('exp-year')} items={years} />
+                </div>
+                <div mix={field()}>
+                  <label for={id('cvv')} mix={field.label()}>
+                    {text.cvv}
+                  </label>
+                  <input id={id('cvv')} placeholder="123" required mix={input()} />
+                </div>
+              </div>
+            </div>
+          </fieldset>
+          <hr mix={field.separator()} />
+          <fieldset mix={field.set()}>
+            <legend mix={field.legend()}>{text.billingAddress}</legend>
+            <p mix={field.description()}>{text.billingAddressDescription}</p>
+            <div mix={field.group()}>
+              <div mix={field({ orientation: 'horizontal' })}>
                 <Checkbox id={id('same-as-shipping')} name="same-as-shipping" defaultChecked />
-                <FieldLabel for={id('same-as-shipping')} mix={styles.normalWeight}>
+                <label for={id('same-as-shipping')} mix={[field.label(), styles.normalWeight]}>
                   {text.sameAsShipping}
-                </FieldLabel>
-              </Field>
-            </FieldGroup>
-          </FieldSet>
-          <FieldSet>
-            <FieldGroup>
-              <Field>
-                <FieldLabel for={id('comments')}>{text.comments}</FieldLabel>
+                </label>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset mix={field.set()}>
+            <div mix={field.group()}>
+              <div mix={field()}>
+                <label for={id('comments')} mix={field.label()}>
+                  {text.comments}
+                </label>
                 <textarea
                   id={id('comments')}
                   name="comments"
                   placeholder={text.commentsPlaceholder}
                   mix={[textarea(), styles.fixedSize]}
                 />
-              </Field>
-            </FieldGroup>
-          </FieldSet>
-          <Field orientation="horizontal">
+              </div>
+            </div>
+          </fieldset>
+          <div mix={field({ orientation: 'horizontal' })}>
             <button type="submit" mix={button()}>
               {text.submit}
             </button>
             <button type="button" mix={button({ variant: 'outline' })}>
               {text.cancel}
             </button>
-          </Field>
+          </div>
           <p role="status" mix={styles.status}>
             {kept ? text.kept : ''}
           </p>
-        </FieldGroup>
+        </div>
       </form>
     )
   }
@@ -287,10 +288,12 @@ export const FieldDemo = clientEntry(import.meta.url, function FieldDemo() {
 /** Inputs with their labels, one description after the input and one before it. */
 export function FieldInputs() {
   return () => (
-    <FieldSet mix={styles.xs}>
-      <FieldGroup>
-        <Field>
-          <FieldLabel for="field-username">Username</FieldLabel>
+    <fieldset mix={[field.set(), styles.xs]}>
+      <div mix={field.group()}>
+        <div mix={field()}>
+          <label for="field-username" mix={field.label()}>
+            Username
+          </label>
           <input
             id="field-username"
             name="username"
@@ -299,13 +302,17 @@ export function FieldInputs() {
             aria-describedby="field-username-description"
             mix={input()}
           />
-          <FieldDescription id="field-username-description">
+          <p id="field-username-description" mix={field.description()}>
             Choose a unique username for your account.
-          </FieldDescription>
-        </Field>
-        <Field>
-          <FieldLabel for="field-password">Password</FieldLabel>
-          <FieldDescription id="field-password-description">Must be at least 8 characters long.</FieldDescription>
+          </p>
+        </div>
+        <div mix={field()}>
+          <label for="field-password" mix={field.label()}>
+            Password
+          </label>
+          <p id="field-password-description" mix={field.description()}>
+            Must be at least 8 characters long.
+          </p>
           <input
             id="field-password"
             name="password"
@@ -314,19 +321,21 @@ export function FieldInputs() {
             aria-describedby="field-password-description"
             mix={input()}
           />
-        </Field>
-      </FieldGroup>
-    </FieldSet>
+        </div>
+      </div>
+    </fieldset>
   )
 }
 
 /** A textarea with its label and description. */
 export function FieldTextareas() {
   return () => (
-    <FieldSet mix={styles.xs}>
-      <FieldGroup>
-        <Field>
-          <FieldLabel for="field-feedback">Feedback</FieldLabel>
+    <fieldset mix={[field.set(), styles.xs]}>
+      <div mix={field.group()}>
+        <div mix={field()}>
+          <label for="field-feedback" mix={field.label()}>
+            Feedback
+          </label>
           <textarea
             id="field-feedback"
             name="feedback"
@@ -335,10 +344,12 @@ export function FieldTextareas() {
             aria-describedby="field-feedback-description"
             mix={textarea()}
           />
-          <FieldDescription id="field-feedback-description">Share your thoughts about our service.</FieldDescription>
-        </Field>
-      </FieldGroup>
-    </FieldSet>
+          <p id="field-feedback-description" mix={field.description()}>
+            Share your thoughts about our service.
+          </p>
+        </div>
+      </div>
+    </fieldset>
   )
 }
 
@@ -356,8 +367,10 @@ const departments = [
 /** A native select with its label and description, which works before any script runs. */
 export function FieldNativeSelects() {
   return () => (
-    <Field mix={styles.xs}>
-      <FieldLabel for="field-department">Department</FieldLabel>
+    <div mix={[field(), styles.xs]}>
+      <label for="field-department" mix={field.label()}>
+        Department
+      </label>
       <NativeSelect id="field-department" name="department" aria-describedby="field-department-description">
         <NativeSelectOption value="">Choose department</NativeSelectOption>
         {departments.map((department) => (
@@ -366,8 +379,10 @@ export function FieldNativeSelects() {
           </NativeSelectOption>
         ))}
       </NativeSelect>
-      <FieldDescription id="field-department-description">Select your department or area of work.</FieldDescription>
-    </Field>
+      <p id="field-department-description" mix={field.description()}>
+        Select your department or area of work.
+      </p>
+    </div>
   )
 }
 
@@ -376,12 +391,14 @@ export const FieldSliders = clientEntry(import.meta.url, function FieldSliders(h
   let value = [200, 800]
 
   return () => (
-    <Field mix={styles.xs}>
-      <FieldTitle id="field-price-title">Price Range</FieldTitle>
-      <FieldDescription id="field-price-description">
+    <div mix={[field(), styles.xs]}>
+      <div id="field-price-title" mix={field.title()}>
+        Price Range
+      </div>
+      <p id="field-price-description" mix={field.description()}>
         Set your budget range ($<span mix={styles.amount}>{value[0]}</span> -{' '}
         <span mix={styles.amount}>{value[1]}</span>).
-      </FieldDescription>
+      </p>
       <SliderRoot
         name="price"
         value={value}
@@ -400,33 +417,39 @@ export const FieldSliders = clientEntry(import.meta.url, function FieldSliders(h
           }),
         ]}
       />
-    </Field>
+    </div>
   )
 })
 
 /** A field set whose legend and description introduce its fields, two of them side by side. */
 export function FieldFieldset() {
   return () => (
-    <FieldSet mix={styles.sm}>
-      <FieldLegend>Address Information</FieldLegend>
-      <FieldDescription>We need your address to deliver your order.</FieldDescription>
-      <FieldGroup>
-        <Field>
-          <FieldLabel for="field-street">Street Address</FieldLabel>
+    <fieldset mix={[field.set(), styles.sm]}>
+      <legend mix={field.legend()}>Address Information</legend>
+      <p mix={field.description()}>We need your address to deliver your order.</p>
+      <div mix={field.group()}>
+        <div mix={field()}>
+          <label for="field-street" mix={field.label()}>
+            Street Address
+          </label>
           <input id="field-street" name="street" type="text" placeholder="123 Main St" mix={input()} />
-        </Field>
-        <div mix={styles.twoColumns}>
-          <Field>
-            <FieldLabel for="field-city">City</FieldLabel>
-            <input id="field-city" name="city" type="text" placeholder="New York" mix={input()} />
-          </Field>
-          <Field>
-            <FieldLabel for="field-zip">Postal Code</FieldLabel>
-            <input id="field-zip" name="zip" type="text" placeholder="90502" mix={input()} />
-          </Field>
         </div>
-      </FieldGroup>
-    </FieldSet>
+        <div mix={styles.twoColumns}>
+          <div mix={field()}>
+            <label for="field-city" mix={field.label()}>
+              City
+            </label>
+            <input id="field-city" name="city" type="text" placeholder="New York" mix={input()} />
+          </div>
+          <div mix={field()}>
+            <label for="field-zip" mix={field.label()}>
+              Postal Code
+            </label>
+            <input id="field-zip" name="zip" type="text" placeholder="90502" mix={input()} />
+          </div>
+        </div>
+      </div>
+    </fieldset>
   )
 }
 
@@ -440,37 +463,39 @@ const desktopItems = [
 /** Checkboxes in a field set, a separator, and a checkbox with a description. */
 export function FieldCheckboxes() {
   return () => (
-    <FieldGroup mix={styles.xs}>
-      <FieldSet>
-        <FieldLegend variant="label">Show these items on the desktop</FieldLegend>
-        <FieldDescription>Select the items you want to show on the desktop.</FieldDescription>
-        <FieldGroup mix={styles.gapSmall}>
+    <div mix={[field.group(), styles.xs]}>
+      <fieldset mix={field.set()}>
+        <legend mix={field.legend({ variant: 'label' })}>Show these items on the desktop</legend>
+        <p mix={field.description()}>Select the items you want to show on the desktop.</p>
+        <div mix={[field.group(), styles.gapSmall]}>
           {desktopItems.map((item) => (
-            <Field key={item.id} orientation="horizontal">
+            <div key={item.id} mix={field({ orientation: 'horizontal' })}>
               <Checkbox id={`field-finder-${item.id}`} name="desktop" value={item.id} />
-              <FieldLabel for={`field-finder-${item.id}`} mix={styles.normalWeight}>
+              <label for={`field-finder-${item.id}`} mix={[field.label(), styles.normalWeight]}>
                 {item.label}
-              </FieldLabel>
-            </Field>
+              </label>
+            </div>
           ))}
-        </FieldGroup>
-      </FieldSet>
-      <FieldSeparator />
-      <Field orientation="horizontal">
+        </div>
+      </fieldset>
+      <hr mix={field.separator()} />
+      <div mix={field({ orientation: 'horizontal' })}>
         <Checkbox
           id="field-finder-sync-folders"
           name="sync-folders"
           defaultChecked
           aria-describedby="field-finder-sync-folders-description"
         />
-        <FieldContent>
-          <FieldLabel for="field-finder-sync-folders">Sync Desktop & Documents folders</FieldLabel>
-          <FieldDescription id="field-finder-sync-folders-description">
+        <div mix={field.content()}>
+          <label for="field-finder-sync-folders" mix={field.label()}>
+            Sync Desktop & Documents folders
+          </label>
+          <p id="field-finder-sync-folders-description" mix={field.description()}>
             Your Desktop & Documents folders are being synced with iCloud Drive. You can access them from other devices.
-          </FieldDescription>
-        </FieldContent>
-      </Field>
-    </FieldGroup>
+          </p>
+        </div>
+      </div>
+    </div>
   )
 }
 
@@ -483,13 +508,13 @@ const billing = [
 /** Radios in a field set, whose legend names the group. */
 export function FieldRadios() {
   return () => (
-    <FieldSet mix={styles.xs}>
-      <FieldLegend id="field-plan-legend" variant="label">
+    <fieldset mix={[field.set(), styles.xs]}>
+      <legend id="field-plan-legend" mix={field.legend({ variant: 'label' })}>
         Subscription Plan
-      </FieldLegend>
-      <FieldDescription id="field-plan-description">
+      </legend>
+      <p id="field-plan-description" mix={field.description()}>
         Yearly and lifetime plans offer significant savings.
-      </FieldDescription>
+      </p>
       <RadioGroup
         name="field-plan"
         defaultValue="monthly"
@@ -497,25 +522,27 @@ export function FieldRadios() {
         aria-describedby="field-plan-description"
       >
         {billing.map((option) => (
-          <Field key={option.value} orientation="horizontal">
+          <div key={option.value} mix={field({ orientation: 'horizontal' })}>
             <RadioGroupItem value={option.value} id={`field-plan-${option.value}`} />
-            <FieldLabel for={`field-plan-${option.value}`} mix={styles.normalWeight}>
+            <label for={`field-plan-${option.value}`} mix={[field.label(), styles.normalWeight]}>
               {option.label}
-            </FieldLabel>
-          </Field>
+            </label>
+          </div>
         ))}
       </RadioGroup>
-    </FieldSet>
+    </fieldset>
   )
 }
 
 /** A label and a switch in a row. */
 export function FieldSwitches() {
   return () => (
-    <Field orientation="horizontal" mix={styles.fit}>
-      <FieldLabel for="field-2fa">Multi-factor authentication</FieldLabel>
+    <div mix={[field({ orientation: 'horizontal' }), styles.fit]}>
+      <label for="field-2fa" mix={field.label()}>
+        Multi-factor authentication
+      </label>
       <Switch id="field-2fa" name="2fa" />
-    </Field>
+    </div>
   )
 }
 
@@ -527,14 +554,14 @@ const environments = [
 /** Radios in choice cards: the whole card is the label. */
 export function FieldChoiceCard() {
   return () => (
-    <FieldGroup mix={styles.xs}>
-      <FieldSet>
-        <FieldLegend id="field-compute-legend" variant="label">
+    <div mix={[field.group(), styles.xs]}>
+      <fieldset mix={field.set()}>
+        <legend id="field-compute-legend" mix={field.legend({ variant: 'label' })}>
           Compute Environment
-        </FieldLegend>
-        <FieldDescription id="field-compute-description">
+        </legend>
+        <p id="field-compute-description" mix={field.description()}>
           Select the compute environment for your cluster.
-        </FieldDescription>
+        </p>
         <RadioGroup
           name="compute"
           defaultValue="kubernetes"
@@ -542,69 +569,71 @@ export function FieldChoiceCard() {
           aria-describedby="field-compute-description"
         >
           {environments.map((environment) => (
-            <FieldLabel key={environment.value} for={`field-compute-${environment.value}`}>
-              <Field orientation="horizontal">
-                <FieldContent>
-                  <FieldTitle id={`field-compute-${environment.value}-title`}>{environment.title}</FieldTitle>
-                  <FieldDescription id={`field-compute-${environment.value}-description`}>
+            <label key={environment.value} for={`field-compute-${environment.value}`} mix={field.label()}>
+              <div mix={field({ orientation: 'horizontal' })}>
+                <div mix={field.content()}>
+                  <div id={`field-compute-${environment.value}-title`} mix={field.title()}>
+                    {environment.title}
+                  </div>
+                  <p id={`field-compute-${environment.value}-description`} mix={field.description()}>
                     {environment.description}
-                  </FieldDescription>
-                </FieldContent>
+                  </p>
+                </div>
                 <RadioGroupItem
                   value={environment.value}
                   id={`field-compute-${environment.value}`}
                   aria-labelledby={`field-compute-${environment.value}-title`}
                   aria-describedby={`field-compute-${environment.value}-description`}
                 />
-              </Field>
-            </FieldLabel>
+              </div>
+            </label>
           ))}
         </RadioGroup>
-      </FieldSet>
-    </FieldGroup>
+      </fieldset>
+    </div>
   )
 }
 
 /** Two field sets of checkboxes between a separator, each named by its legend. */
 export function FieldGroupExample() {
   return () => (
-    <FieldGroup mix={styles.xs}>
-      <FieldSet>
-        <FieldLegend variant="label">Responses</FieldLegend>
-        <FieldDescription>
+    <div mix={[field.group(), styles.xs]}>
+      <fieldset mix={field.set()}>
+        <legend mix={field.legend({ variant: 'label' })}>Responses</legend>
+        <p mix={field.description()}>
           Get notified when ChatGPT responds to requests that take time, like research or image generation.
-        </FieldDescription>
-        <FieldGroup data-slot="checkbox-group">
-          <Field orientation="horizontal" disabled>
+        </p>
+        <div data-slot="checkbox-group" mix={field.group()}>
+          <div mix={field({ orientation: 'horizontal', disabled: true })}>
             <Checkbox id="field-push" name="push" defaultChecked disabled />
-            <FieldLabel for="field-push" mix={styles.normalWeight}>
+            <label for="field-push" mix={[field.label(), styles.normalWeight]}>
               Push notifications
-            </FieldLabel>
-          </Field>
-        </FieldGroup>
-      </FieldSet>
-      <FieldSeparator />
-      <FieldSet>
-        <FieldLegend variant="label">Tasks</FieldLegend>
-        <FieldDescription>
+            </label>
+          </div>
+        </div>
+      </fieldset>
+      <hr mix={field.separator()} />
+      <fieldset mix={field.set()}>
+        <legend mix={field.legend({ variant: 'label' })}>Tasks</legend>
+        <p mix={field.description()}>
           Get notified when tasks you've created have updates. <a href="#">Manage tasks</a>
-        </FieldDescription>
-        <FieldGroup data-slot="checkbox-group">
-          <Field orientation="horizontal">
+        </p>
+        <div data-slot="checkbox-group" mix={field.group()}>
+          <div mix={field({ orientation: 'horizontal' })}>
             <Checkbox id="field-push-tasks" name="push-tasks" />
-            <FieldLabel for="field-push-tasks" mix={styles.normalWeight}>
+            <label for="field-push-tasks" mix={[field.label(), styles.normalWeight]}>
               Push notifications
-            </FieldLabel>
-          </Field>
-          <Field orientation="horizontal">
+            </label>
+          </div>
+          <div mix={field({ orientation: 'horizontal' })}>
             <Checkbox id="field-email-tasks" name="email-tasks" />
-            <FieldLabel for="field-email-tasks" mix={styles.normalWeight}>
+            <label for="field-email-tasks" mix={[field.label(), styles.normalWeight]}>
               Email notifications
-            </FieldLabel>
-          </Field>
-        </FieldGroup>
-      </FieldSet>
-    </FieldGroup>
+            </label>
+          </div>
+        </div>
+      </fieldset>
+    </div>
   )
 }
 
@@ -622,17 +651,19 @@ export function FieldResponsive() {
   return () => (
     <div mix={styles.lg}>
       <form>
-        <FieldSet>
-          <FieldLegend>Profile</FieldLegend>
-          <FieldDescription>Fill in your profile information.</FieldDescription>
-          <FieldGroup>
-            <Field orientation="responsive">
-              <FieldContent>
-                <FieldLabel for="field-profile-name">Name</FieldLabel>
-                <FieldDescription id="field-profile-name-description">
+        <fieldset mix={field.set()}>
+          <legend mix={field.legend()}>Profile</legend>
+          <p mix={field.description()}>Fill in your profile information.</p>
+          <div mix={field.group()}>
+            <div mix={field({ orientation: 'responsive' })}>
+              <div mix={field.content()}>
+                <label for="field-profile-name" mix={field.label()}>
+                  Name
+                </label>
+                <p id="field-profile-name-description" mix={field.description()}>
                   Provide your full name for identification
-                </FieldDescription>
-              </FieldContent>
+                </p>
+              </div>
               <input
                 id="field-profile-name"
                 name="name"
@@ -641,17 +672,17 @@ export function FieldResponsive() {
                 aria-describedby="field-profile-name-description"
                 mix={input()}
               />
-            </Field>
-            <Field orientation="responsive">
+            </div>
+            <div mix={field({ orientation: 'responsive' })}>
               <button type="submit" mix={button()}>
                 Submit
               </button>
               <button type="button" mix={button({ variant: 'outline' })}>
                 Cancel
               </button>
-            </Field>
-          </FieldGroup>
-        </FieldSet>
+            </div>
+          </div>
+        </fieldset>
       </form>
     </div>
   )
@@ -660,40 +691,56 @@ export function FieldResponsive() {
 /** Labels and descriptions beside their controls. */
 export function FieldHorizontal() {
   return () => (
-    <FieldGroup>
-      <Field orientation="horizontal">
-        <FieldContent mix={contentWidthStyles}>
-          <FieldLabel for="field-demo-h-username">Username</FieldLabel>
-          <FieldDescription id="field-demo-h-username-hint">Your name on shared invoices.</FieldDescription>
-        </FieldContent>
+    <div mix={field.group()}>
+      <div mix={field({ orientation: 'horizontal' })}>
+        <div mix={[field.content(), contentWidthStyles]}>
+          <label for="field-demo-h-username" mix={field.label()}>
+            Username
+          </label>
+          <p id="field-demo-h-username-hint" mix={field.description()}>
+            Your name on shared invoices.
+          </p>
+        </div>
         <input id="field-demo-h-username" name="username" aria-describedby="field-demo-h-username-hint" mix={input()} />
-      </Field>
-      <Field orientation="horizontal">
-        <FieldContent mix={contentWidthStyles}>
-          <FieldLabel for="field-demo-h-bio">Bio</FieldLabel>
-          <FieldDescription id="field-demo-h-bio-hint">A short description of yourself.</FieldDescription>
-        </FieldContent>
+      </div>
+      <div mix={field({ orientation: 'horizontal' })}>
+        <div mix={[field.content(), contentWidthStyles]}>
+          <label for="field-demo-h-bio" mix={field.label()}>
+            Bio
+          </label>
+          <p id="field-demo-h-bio-hint" mix={field.description()}>
+            A short description of yourself.
+          </p>
+        </div>
         <textarea id="field-demo-h-bio" name="bio" aria-describedby="field-demo-h-bio-hint" mix={textarea()} />
-      </Field>
-      <Field orientation="horizontal">
-        <FieldContent mix={contentWidthStyles}>
-          <FieldLabel for="field-demo-h-notify">Email notifications</FieldLabel>
-          <FieldDescription id="field-demo-h-notify-hint">Updates about your account.</FieldDescription>
-        </FieldContent>
+      </div>
+      <div mix={field({ orientation: 'horizontal' })}>
+        <div mix={[field.content(), contentWidthStyles]}>
+          <label for="field-demo-h-notify" mix={field.label()}>
+            Email notifications
+          </label>
+          <p id="field-demo-h-notify-hint" mix={field.description()}>
+            Updates about your account.
+          </p>
+        </div>
         <Switch id="field-demo-h-notify" name="notify" aria-describedby="field-demo-h-notify-hint" />
-      </Field>
-      <Field orientation="horizontal">
-        <FieldContent mix={contentWidthStyles}>
-          <FieldLabel for="field-demo-h-country">Country</FieldLabel>
-          <FieldDescription id="field-demo-h-country-hint">Select your country.</FieldDescription>
-        </FieldContent>
+      </div>
+      <div mix={field({ orientation: 'horizontal' })}>
+        <div mix={[field.content(), contentWidthStyles]}>
+          <label for="field-demo-h-country" mix={field.label()}>
+            Country
+          </label>
+          <p id="field-demo-h-country-hint" mix={field.description()}>
+            Select your country.
+          </p>
+        </div>
         <NativeSelect id="field-demo-h-country" name="country" aria-describedby="field-demo-h-country-hint">
           <NativeSelectOption value="">Select a country</NativeSelectOption>
           <NativeSelectOption value="at">Austria</NativeSelectOption>
           <NativeSelectOption value="ch">Switzerland</NativeSelectOption>
         </NativeSelect>
-      </Field>
-    </FieldGroup>
+      </div>
+    </div>
   )
 }
 
@@ -701,9 +748,11 @@ export function FieldHorizontal() {
 export function FieldSignIn(handle: Handle<{ action: string }>) {
   return () => (
     <form action={handle.props.action} method="post" mix={formStyles}>
-      <FieldGroup>
-        <Field>
-          <FieldLabel for="field-demo-sign-in-email">Email</FieldLabel>
+      <div mix={field.group()}>
+        <div mix={field()}>
+          <label for="field-demo-sign-in-email" mix={field.label()}>
+            Email
+          </label>
           <input
             id="field-demo-sign-in-email"
             name="email"
@@ -712,9 +761,11 @@ export function FieldSignIn(handle: Handle<{ action: string }>) {
             required
             mix={input()}
           />
-        </Field>
-        <Field>
-          <FieldLabel for="field-demo-sign-in-password">Password</FieldLabel>
+        </div>
+        <div mix={field()}>
+          <label for="field-demo-sign-in-password" mix={field.label()}>
+            Password
+          </label>
           <input
             id="field-demo-sign-in-password"
             name="password"
@@ -724,15 +775,18 @@ export function FieldSignIn(handle: Handle<{ action: string }>) {
             required
             mix={input()}
           />
-        </Field>
+        </div>
         <button type="submit" mix={button()}>
           Sign in
         </button>
-        <FieldSeparator>Or continue with</FieldSeparator>
+        <div mix={field.separator()}>
+          <hr />
+          Or continue with
+        </div>
         <button type="submit" name="provider" value="sso" formNoValidate mix={button({ variant: 'outline' })}>
           Single sign-on
         </button>
-      </FieldGroup>
+      </div>
     </form>
   )
 }
@@ -858,12 +912,16 @@ export const FieldInvoiceForm = clientEntry(
                 <AlertDescription>{formError}</AlertDescription>
               </Alert>
             ) : null}
-            <FieldSet>
-              <FieldLegend id="invoice-form-title">New invoice</FieldLegend>
-              <FieldDescription>Fields marked required must be filled in.</FieldDescription>
-              <FieldGroup>
-                <Field invalid={state.customer.invalid}>
-                  <FieldLabel for="invoice-customer">Customer (required)</FieldLabel>
+            <fieldset mix={field.set()}>
+              <legend id="invoice-form-title" mix={field.legend()}>
+                New invoice
+              </legend>
+              <p mix={field.description()}>Fields marked required must be filled in.</p>
+              <div mix={field.group()}>
+                <div mix={field({ invalid: state.customer.invalid })}>
+                  <label for="invoice-customer" mix={field.label()}>
+                    Customer (required)
+                  </label>
                   <input
                     {...control('customer')}
                     defaultValue={values.customer}
@@ -872,9 +930,11 @@ export const FieldInvoiceForm = clientEntry(
                     mix={input()}
                   />
                   <FieldError id="invoice-customer-error" errors={state.customer.errors} />
-                </Field>
-                <Field invalid={state.email.invalid}>
-                  <FieldLabel for="invoice-email">Billing email (required)</FieldLabel>
+                </div>
+                <div mix={field({ invalid: state.email.invalid })}>
+                  <label for="invoice-email" mix={field.label()}>
+                    Billing email (required)
+                  </label>
                   <input
                     {...control('email', 'hint')}
                     type="email"
@@ -883,12 +943,16 @@ export const FieldInvoiceForm = clientEntry(
                     required
                     mix={input()}
                   />
-                  <FieldDescription id="invoice-email-hint">The invoice and its reminders go here.</FieldDescription>
+                  <p id="invoice-email-hint" mix={field.description()}>
+                    The invoice and its reminders go here.
+                  </p>
                   <FieldError id="invoice-email-error" errors={state.email.errors} />
-                </Field>
+                </div>
                 <div mix={columnsStyles}>
-                  <Field invalid={state.amount.invalid}>
-                    <FieldLabel for="invoice-amount">Amount (required)</FieldLabel>
+                  <div mix={field({ invalid: state.amount.invalid })}>
+                    <label for="invoice-amount" mix={field.label()}>
+                      Amount (required)
+                    </label>
                     <input
                       {...control('amount', 'hint')}
                       type="number"
@@ -899,22 +963,28 @@ export const FieldInvoiceForm = clientEntry(
                       required
                       mix={input()}
                     />
-                    <FieldDescription id="invoice-amount-hint">Up to 10,000 without approval.</FieldDescription>
+                    <p id="invoice-amount-hint" mix={field.description()}>
+                      Up to 10,000 without approval.
+                    </p>
                     <FieldError id="invoice-amount-error" errors={state.amount.errors} />
-                  </Field>
-                  <Field invalid={state.currency.invalid}>
-                    <FieldLabel for="invoice-currency">Currency</FieldLabel>
+                  </div>
+                  <div mix={field({ invalid: state.currency.invalid })}>
+                    <label for="invoice-currency" mix={field.label()}>
+                      Currency
+                    </label>
                     <NativeSelect {...control('currency')} defaultValue={values.currency ?? 'CHF'}>
                       <NativeSelectOption>CHF</NativeSelectOption>
                       <NativeSelectOption>EUR</NativeSelectOption>
                       <NativeSelectOption>USD</NativeSelectOption>
                     </NativeSelect>
                     <FieldError id="invoice-currency-error" errors={state.currency.errors} />
-                  </Field>
+                  </div>
                 </div>
                 <div mix={columnsStyles}>
-                  <Field invalid={state.due.invalid}>
-                    <FieldLabel for="invoice-due">Due date (required)</FieldLabel>
+                  <div mix={field({ invalid: state.due.invalid })}>
+                    <label for="invoice-due" mix={field.label()}>
+                      Due date (required)
+                    </label>
                     <input
                       {...control('due')}
                       type="date"
@@ -924,9 +994,11 @@ export const FieldInvoiceForm = clientEntry(
                       mix={input()}
                     />
                     <FieldError id="invoice-due-error" errors={state.due.errors} />
-                  </Field>
-                  <Field invalid={state.terms.invalid}>
-                    <FieldLabel for="invoice-terms">Payment terms</FieldLabel>
+                  </div>
+                  <div mix={field({ invalid: state.terms.invalid })}>
+                    <label for="invoice-terms" mix={field.label()}>
+                      Payment terms
+                    </label>
                     <input
                       {...control('terms')}
                       list="invoice-terms-list"
@@ -939,11 +1011,13 @@ export const FieldInvoiceForm = clientEntry(
                       <option value="Net 30" />
                     </datalist>
                     <FieldError id="invoice-terms-error" errors={state.terms.errors} />
-                  </Field>
+                  </div>
                 </div>
                 <div mix={columnsStyles}>
-                  <Field>
-                    <FieldLabel for="invoice-number">Invoice number</FieldLabel>
+                  <div mix={field()}>
+                    <label for="invoice-number" mix={field.label()}>
+                      Invoice number
+                    </label>
                     <input
                       id="invoice-number"
                       name="number"
@@ -952,23 +1026,29 @@ export const FieldInvoiceForm = clientEntry(
                       aria-describedby="invoice-number-hint"
                       mix={input()}
                     />
-                    <FieldDescription id="invoice-number-hint">Numbers are given out in order.</FieldDescription>
-                  </Field>
-                  <Field disabled>
-                    <FieldLabel for="invoice-workspace">Workspace</FieldLabel>
+                    <p id="invoice-number-hint" mix={field.description()}>
+                      Numbers are given out in order.
+                    </p>
+                  </div>
+                  <div mix={field({ disabled: true })}>
+                    <label for="invoice-workspace" mix={field.label()}>
+                      Workspace
+                    </label>
                     <input id="invoice-workspace" name="workspace" defaultValue="Acme Labs" disabled mix={input()} />
-                  </Field>
+                  </div>
                 </div>
-                <Field invalid={state.note.invalid}>
-                  <FieldLabel for="invoice-note">Note</FieldLabel>
+                <div mix={field({ invalid: state.note.invalid })}>
+                  <label for="invoice-note" mix={field.label()}>
+                    Note
+                  </label>
                   <textarea {...control('note', 'hint')} maxLength={500} defaultValue={values.note} mix={textarea()} />
-                  <FieldDescription id="invoice-note-hint">
+                  <p id="invoice-note-hint" mix={field.description()}>
                     Printed under the total. Up to 500 characters.
-                  </FieldDescription>
+                  </p>
                   <FieldError id="invoice-note-error" errors={state.note.errors} />
-                </Field>
-              </FieldGroup>
-            </FieldSet>
+                </div>
+              </div>
+            </fieldset>
             <div mix={rowStyles}>
               <button type="submit" mix={button()}>
                 Create invoice
@@ -978,8 +1058,10 @@ export const FieldInvoiceForm = clientEntry(
               </button>
             </div>
           </form>
-          <Field>
-            <FieldLabel for="invoice-reference">Internal reference</FieldLabel>
+          <div mix={field()}>
+            <label for="invoice-reference" mix={field.label()}>
+              Internal reference
+            </label>
             <input
               id="invoice-reference"
               name="reference"
@@ -988,10 +1070,10 @@ export const FieldInvoiceForm = clientEntry(
               aria-describedby="invoice-reference-hint"
               mix={input()}
             />
-            <FieldDescription id="invoice-reference-hint">
+            <p id="invoice-reference-hint" mix={field.description()}>
               Outside the form, and sent with it through its form attribute.
-            </FieldDescription>
-          </Field>
+            </p>
+          </div>
         </div>
       )
     }
@@ -1050,13 +1132,17 @@ export const FieldRecipients = clientEntry(
     ]
 
     return () => (
-      <FieldSet>
-        <FieldLegend variant="label">Reminder recipients</FieldLegend>
-        <FieldDescription id="recipients-hint">Every address gets each payment reminder.</FieldDescription>
-        <FieldGroup>
+      <fieldset mix={field.set()}>
+        <legend mix={field.legend({ variant: 'label' })}>Reminder recipients</legend>
+        <p id="recipients-hint" mix={field.description()}>
+          Every address gets each payment reminder.
+        </p>
+        <div mix={field.group()}>
           {rows.map((row, index) => (
-            <Field key={row.id} invalid={Boolean(row.error)}>
-              <FieldLabel for={row.id}>Recipient {index + 1}</FieldLabel>
+            <div key={row.id} mix={field({ invalid: Boolean(row.error) })}>
+              <label for={row.id} mix={field.label()}>
+                Recipient {index + 1}
+              </label>
               <div mix={rowStyles}>
                 <input
                   id={row.id}
@@ -1076,9 +1162,9 @@ export const FieldRecipients = clientEntry(
                 </button>
               </div>
               <FieldError id={`${row.id}-error`} errors={[{ message: row.error }]} />
-            </Field>
+            </div>
           ))}
-        </FieldGroup>
+        </div>
         <div>
           <button
             mix={[button({ variant: 'secondary' }), add, ref<HTMLButtonElement>((button) => void (addButton = button))]}
@@ -1086,7 +1172,7 @@ export const FieldRecipients = clientEntry(
             Add recipient
           </button>
         </div>
-      </FieldSet>
+      </fieldset>
     )
   },
 )

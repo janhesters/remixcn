@@ -32,7 +32,7 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from '../../../../registry/ui/empty.tsx'
-import { Field, FieldDescription, FieldLabel } from '../../../../registry/ui/field.tsx'
+import { field } from '../../../../registry/ui/field.tsx'
 import { input } from '../../../../registry/ui/input.tsx'
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '../../../../registry/ui/input-group.tsx'
 import { item } from '../../../../registry/ui/item.tsx'
@@ -224,10 +224,10 @@ function CopyField(
   return () => {
     let { id, label, value, hideLabel, description } = handle.props
     return (
-      <Field mix={hideLabel ? styles.tightField : undefined}>
-        <FieldLabel for={id} mix={hideLabel ? styles.hiddenLabel : undefined}>
+      <div mix={[field(), hideLabel ? styles.tightField : undefined]}>
+        <label for={id} mix={[field.label(), hideLabel ? styles.hiddenLabel : undefined]}>
           {label}
-        </FieldLabel>
+        </label>
         <InputGroup>
           <InputGroupInput id={id} readOnly defaultValue={value} />
           <InputGroupAddon align="inline-end">
@@ -248,14 +248,14 @@ function CopyField(
             </InputGroupButton>
           </InputGroupAddon>
         </InputGroup>
-        <FieldDescription role="status">
+        <p role="status" mix={field.description()}>
           {state === 'copied'
             ? 'Copied to the clipboard.'
             : state === 'failed'
               ? 'The browser refused the clipboard. Select the text and copy it yourself.'
               : description}
-        </FieldDescription>
-      </Field>
+        </p>
+      </div>
     )
   }
 }

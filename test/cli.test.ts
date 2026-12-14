@@ -1218,10 +1218,12 @@ describe('the packed remixcn executable', () => {
           'components/ui/native-select.tsx',
           'components/ui/textarea.tsx',
           'lib/icons.tsx',
-          'lib/separator-mixins.ts',
+          'lib/field-mixins.ts',
+          'lib/field-wiring.tsx',
+          'lib/state.ts',
         ]
         for (let file of files) assert.ok(added.stdout.includes(`app/ui/public/${file}`), added.stdout)
-        assert.match(added.stdout, /✓ Created 13 files:/, 'init installed the theme')
+        assert.match(added.stdout, /✓ Created 14 files:/, 'init installed the theme')
         assert.equal(readFileSync(themePath, 'utf8'), theme, 'add keeps the theme init installed')
         assert.match(readFileSync(join(app, 'app/ui/public/components/form.tsx'), 'utf8'), /from '\.\/ui\/field\.tsx'/)
 
@@ -1249,7 +1251,7 @@ describe('the packed remixcn executable', () => {
         assert.match(rendered.stdout, /id="invoice-form-amount"[^>]*aria-invalid="true"/)
         assert.match(
           rendered.stdout,
-          /<div role="alert" data-slot="field-error" id="invoice-form-amount-error"[^>]*>.*Too much\./,
+          /<div (?=[^>]*role="alert")(?=[^>]*data-slot="field-error")[^>]*id="invoice-form-amount-error"[^>]*>.*Too much\./,
         )
 
         let assets = createAssetServer({
@@ -1620,7 +1622,7 @@ describe('the packed remixcn executable', () => {
         assert.match(amount, /\bautofocus\b/)
         assert.match(
           overLimit.html,
-          /<div role="alert"[^>]*id="invoice-form-amount-error"[^>]*><svg[^>]*aria-hidden="true">.*?<\/svg><span>Invoices over 10,000 need a second approver\.<\/span><\/div>/s,
+          /<div (?=[^>]*role="alert")[^>]*id="invoice-form-amount-error"[^>]*><svg[^>]*aria-hidden="true">.*?<\/svg><span>Invoices over 10,000 need a second approver\.<\/span><\/div>/s,
         )
         assert.match(input(overLimit.html, 'customer'), /value="Fixture Co\."/)
         assert.match(input(overLimit.html, 'email'), /value="billing@example\.com"/)

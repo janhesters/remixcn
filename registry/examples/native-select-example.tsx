@@ -5,7 +5,7 @@
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { Field, FieldDescription, FieldLabel } from '#remixcn/ui/field.tsx'
+import { field } from '#remixcn/ui/field.tsx'
 import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from '#remixcn/ui/native-select.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -106,8 +106,10 @@ export function NativeSelectSizes() {
 /** In a field, the select fills the width and its label and description name it. */
 export function NativeSelectWithField() {
   return () => (
-    <Field>
-      <FieldLabel for="native-select-demo-country">Country</FieldLabel>
+    <div mix={field()}>
+      <label for="native-select-demo-country" mix={field.label()}>
+        Country
+      </label>
       <NativeSelect
         id="native-select-demo-country"
         name="country"
@@ -120,8 +122,10 @@ export function NativeSelectWithField() {
         <NativeSelectOption value="de">Germany</NativeSelectOption>
         <NativeSelectOption value="ch">Switzerland</NativeSelectOption>
       </NativeSelect>
-      <FieldDescription id="native-select-demo-country-hint">Where the company is registered.</FieldDescription>
-    </Field>
+      <p id="native-select-demo-country-hint" mix={field.description()}>
+        Where the company is registered.
+      </p>
+    </div>
   )
 }
 
@@ -135,8 +139,10 @@ export const NativeSelectControlled = clientEntry(import.meta.url, function Nati
   let currency = 'CHF'
 
   return () => (
-    <Field>
-      <FieldLabel for="native-select-demo-currency">Currency</FieldLabel>
+    <div mix={field()}>
+      <label for="native-select-demo-currency" mix={field.label()}>
+        Currency
+      </label>
       <NativeSelect
         id="native-select-demo-currency"
         name="currency"
@@ -153,9 +159,9 @@ export const NativeSelectControlled = clientEntry(import.meta.url, function Nati
           </NativeSelectOption>
         ))}
       </NativeSelect>
-      <FieldDescription id="native-select-demo-currency-hint" data-value="currency">
+      <p id="native-select-demo-currency-hint" data-value="currency" mix={field.description()}>
         Invoices show amounts in {currency}.
-      </FieldDescription>
-    </Field>
+      </p>
+    </div>
   )
 })

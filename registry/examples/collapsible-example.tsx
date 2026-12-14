@@ -11,7 +11,7 @@ import { mirrorInRtl, visuallyHidden } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger, collapsibleChangeType } from '#remixcn/ui/collapsible.tsx'
-import { Field } from '#remixcn/ui/field.tsx'
+import { field } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '#remixcn/ui/tabs.tsx'
 
@@ -221,19 +221,19 @@ const fieldsStyles = css({
 })
 const subgridStyles = css({ gridColumn: '1 / -1', display: 'grid', gridTemplateColumns: 'subgrid', gap: space(2) })
 
-// A native label with FieldLabel's data-slot, not FieldLabel: a caller's
+// A native label with field.label()'s data-slot, not field.label(): a caller's
 // css() beats a part's own rule only when it first renders after it, and a
 // page may render a visually hidden rule first, such as a dialog's hidden title.
 function RadiusField(handle: Handle<{ label: string; name: string }>) {
   return () => {
     let id = `${handle.id}-input`
     return (
-      <Field>
+      <div mix={field()}>
         <label for={id} data-slot="field-label" mix={hiddenText}>
           {handle.props.label}
         </label>
         <input id={id} name={handle.props.name} inputMode="numeric" placeholder="0" defaultValue="0" mix={input()} />
-      </Field>
+      </div>
     )
   }
 }

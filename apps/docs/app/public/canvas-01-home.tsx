@@ -50,16 +50,7 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from '../../../../registry/ui/empty.tsx'
-import {
-  Field,
-  FieldContent,
-  FieldDescription,
-  FieldGroup,
-  FieldLabel,
-  FieldLegend,
-  FieldSet,
-  FieldTitle,
-} from '../../../../registry/ui/field.tsx'
+import { field } from '../../../../registry/ui/field.tsx'
 import { input } from '../../../../registry/ui/input.tsx'
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from '../../../../registry/ui/input-group.tsx'
 import { item } from '../../../../registry/ui/item.tsx'
@@ -248,9 +239,11 @@ export function AccountAccess() {
         <CardDescription>Update your credentials or re-authenticate.</CardDescription>
       </CardHeader>
       <CardContent>
-        <FieldGroup>
-          <Field>
-            <FieldLabel for="c01-email-address">Email Address</FieldLabel>
+        <div mix={field.group()}>
+          <div mix={field()}>
+            <label for="c01-email-address" mix={field.label()}>
+              Email Address
+            </label>
             <input
               id="c01-email-address"
               type="email"
@@ -258,10 +251,12 @@ export function AccountAccess() {
               defaultValue="artist@studio.example"
               mix={input()}
             />
-          </Field>
-          <Field>
+          </div>
+          <div mix={field()}>
             <div mix={s.spread}>
-              <FieldLabel for="c01-current-password">Current Password</FieldLabel>
+              <label for="c01-current-password" mix={field.label()}>
+                Current Password
+              </label>
               <a href="#" mix={styles.forgot}>
                 Forgot?
               </a>
@@ -273,8 +268,8 @@ export function AccountAccess() {
               defaultValue="demo-password"
               mix={input()}
             />
-          </Field>
-        </FieldGroup>
+          </div>
+        </div>
       </CardContent>
       <CardFooter mix={s.footerStackWide}>
         <button mix={[button(), s.full]}>
@@ -409,24 +404,30 @@ export function TransferFunds() {
         </CardAction>
       </CardHeader>
       <CardContent>
-        <FieldGroup>
-          <Field>
-            <FieldLabel for="c01-transfer-amount">Amount to Transfer</FieldLabel>
+        <div mix={field.group()}>
+          <div mix={field()}>
+            <label for="c01-transfer-amount" mix={field.label()}>
+              Amount to Transfer
+            </label>
             <InputGroup>
               <InputGroupAddon>
                 <InputGroupText>$</InputGroupText>
               </InputGroupAddon>
               <InputGroupInput id="c01-transfer-amount" defaultValue="1,200.00" autocomplete="off" />
             </InputGroup>
-          </Field>
-          <Field>
-            <FieldLabel for="c01-from-account">From Account</FieldLabel>
+          </div>
+          <div mix={field()}>
+            <label for="c01-from-account" mix={field.label()}>
+              From Account
+            </label>
             <AccountSelect id="c01-from-account" accounts={fromAccounts} defaultValue="checking" />
-          </Field>
-          <Field>
-            <FieldLabel for="c01-to-account">To Account</FieldLabel>
+          </div>
+          <div mix={field()}>
+            <label for="c01-to-account" mix={field.label()}>
+              To Account
+            </label>
             <AccountSelect id="c01-to-account" accounts={toAccounts} defaultValue="savings" />
-          </Field>
+          </div>
           <div mix={[item({ variant: 'muted' }), s.stacked]}>
             <div mix={[item.content(), s.gap3]}>
               <SummaryRow label="Estimated arrival" value="Today, Apr 14" />
@@ -436,7 +437,7 @@ export function TransferFunds() {
               <SummaryRow label="Total amount" value="$1,200.00" strong labelStrong />
             </div>
           </div>
-        </FieldGroup>
+        </div>
       </CardContent>
       <CardFooter>
         <button mix={[button(), s.full]}>Confirm Transfer</button>
@@ -534,44 +535,50 @@ export function ReceivingMethod() {
         </CardAction>
       </CardHeader>
       <CardContent>
-        <FieldGroup>
-          <Field>
-            <FieldLabel for="c01-account-holder">Account Holder Name</FieldLabel>
+        <div mix={field.group()}>
+          <div mix={field()}>
+            <label for="c01-account-holder" mix={field.label()}>
+              Account Holder Name
+            </label>
             <input
               id="c01-account-holder"
               autocomplete="off"
               defaultValue="Synthetic Horizons Music LLC"
               mix={input()}
             />
-          </Field>
-          <FieldSet>
-            <FieldLegend variant="label">Receiving Method</FieldLegend>
+          </div>
+          <fieldset mix={field.set()}>
+            <legend mix={field.legend({ variant: 'label' })}>Receiving Method</legend>
             <RadioGroup name="c01-receiving-method" defaultValue="bank" mix={styles.methods}>
               {methods.map((method) => (
-                <FieldLabel key={method.value} for={`c01-method-${method.value}`}>
-                  <Field orientation="horizontal" mix={styles.methodField}>
+                <label key={method.value} for={`c01-method-${method.value}`} mix={field.label()}>
+                  <div mix={[field({ orientation: 'horizontal' }), styles.methodField]}>
                     <RadioGroupItem
                       id={`c01-method-${method.value}`}
                       value={method.value}
                       aria-labelledby={`c01-method-${method.value}-title`}
                       aria-describedby={`c01-method-${method.value}-hint`}
                     />
-                    <FieldContent>
-                      <FieldTitle id={`c01-method-${method.value}-title`}>{method.title}</FieldTitle>
-                      <FieldDescription id={`c01-method-${method.value}-hint`} mix={s.clamp}>
+                    <div mix={field.content()}>
+                      <div id={`c01-method-${method.value}-title`} mix={field.title()}>
+                        {method.title}
+                      </div>
+                      <p id={`c01-method-${method.value}-hint`} mix={[field.description(), s.clamp]}>
                         {method.description}
-                      </FieldDescription>
-                    </FieldContent>
-                  </Field>
-                </FieldLabel>
+                      </p>
+                    </div>
+                  </div>
+                </label>
               ))}
             </RadioGroup>
-          </FieldSet>
-          <Field>
-            <FieldLabel for="c01-iban">IBAN / Account Number</FieldLabel>
+          </fieldset>
+          <div mix={field()}>
+            <label for="c01-iban" mix={field.label()}>
+              IBAN / Account Number
+            </label>
             <input id="c01-iban" autocomplete="off" placeholder="DE89 3704 0044 ...." mix={input()} />
-          </Field>
-        </FieldGroup>
+          </div>
+        </div>
       </CardContent>
       <CardFooter>
         <button disabled mix={[button(), s.full]}>
@@ -825,9 +832,11 @@ export function StockPerformance(handle: Handle<CanvasCardProps>) {
         <CardDescription>6-month price history.</CardDescription>
       </CardHeader>
       <CardContent mix={s.column}>
-        <FieldGroup>
-          <Field>
-            <FieldLabel for="c01-ticker-select">Ticker</FieldLabel>
+        <div mix={field.group()}>
+          <div mix={field()}>
+            <label for="c01-ticker-select" mix={field.label()}>
+              Ticker
+            </label>
             <Combobox
               items={tickers}
               value={ticker}
@@ -849,8 +858,8 @@ export function StockPerformance(handle: Handle<CanvasCardProps>) {
                 </ComboboxList>
               </ComboboxContent>
             </Combobox>
-          </Field>
-        </FieldGroup>
+          </div>
+        </div>
         {handle.props.style === 'sera' ? null : <div role="none" mix={separator()} />}
         <ChartContainer config={priceConfig} mix={[styles.chart('12.5rem'), styles.trend]}>
           <AreaChart
@@ -911,27 +920,29 @@ export function SocialLinks() {
         <CardTitle level={2}>Social Links</CardTitle>
       </CardHeader>
       <CardContent>
-        <FieldGroup>
-          {socialFields.map((field) => {
-            let FieldIcon = field.icon
+        <div mix={field.group()}>
+          {socialFields.map((social) => {
+            let FieldIcon = social.icon
             return (
-              <Field key={field.id}>
-                <FieldLabel for={`c01-social-${field.id}`}>{field.label}</FieldLabel>
+              <div key={social.id} mix={field()}>
+                <label for={`c01-social-${social.id}`} mix={field.label()}>
+                  {social.label}
+                </label>
                 <InputGroup>
                   <InputGroupAddon>
                     <FieldIcon />
                   </InputGroupAddon>
                   <InputGroupInput
-                    id={`c01-social-${field.id}`}
+                    id={`c01-social-${social.id}`}
                     autocomplete="off"
-                    defaultValue={field.value}
-                    placeholder={field.placeholder}
+                    defaultValue={social.value}
+                    placeholder={social.placeholder}
                   />
                 </InputGroup>
-              </Field>
+              </div>
             )
           })}
-        </FieldGroup>
+        </div>
       </CardContent>
       <CardFooter mix={styles.footerEnd}>
         <button mix={[button({ variant: 'secondary' }), styles.growInSera]}>Discard</button>
@@ -967,8 +978,8 @@ export function NotificationSettings(handle: Handle) {
           <CardDescription>Choose what you want to be notified about.</CardDescription>
         </CardHeader>
         <CardContent>
-          <FieldGroup>
-            <Field orientation="horizontal">
+          <div mix={field.group()}>
+            <div mix={field({ orientation: 'horizontal' })}>
               <Checkbox
                 id="c01-notify-all"
                 checked={state === 'all'}
@@ -979,12 +990,14 @@ export function NotificationSettings(handle: Handle) {
                   void handle.update()
                 })}
               />
-              <FieldContent>
-                <FieldLabel for="c01-notify-all">Select all</FieldLabel>
-              </FieldContent>
-            </Field>
+              <div mix={field.content()}>
+                <label for="c01-notify-all" mix={field.label()}>
+                  Select all
+                </label>
+              </div>
+            </div>
             {notifications.map((item) => (
-              <Field key={item.id} orientation="horizontal">
+              <div key={item.id} mix={field({ orientation: 'horizontal' })}>
                 <Checkbox
                   id={`c01-notify-${item.id}`}
                   checked={checked[item.id] === true}
@@ -994,13 +1007,17 @@ export function NotificationSettings(handle: Handle) {
                     void handle.update()
                   })}
                 />
-                <FieldContent>
-                  <FieldLabel for={`c01-notify-${item.id}`}>{item.label}</FieldLabel>
-                  <FieldDescription id={`c01-notify-${item.id}-hint`}>{item.description}</FieldDescription>
-                </FieldContent>
-              </Field>
+                <div mix={field.content()}>
+                  <label for={`c01-notify-${item.id}`} mix={field.label()}>
+                    {item.label}
+                  </label>
+                  <p id={`c01-notify-${item.id}-hint`} mix={field.description()}>
+                    {item.description}
+                  </p>
+                </div>
+              </div>
             ))}
-          </FieldGroup>
+          </div>
         </CardContent>
         <CardFooter>
           <button mix={[button(), s.full]}>Save Preferences</button>

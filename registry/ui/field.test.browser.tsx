@@ -5,20 +5,7 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
-import {
-  describedBy,
-  Field,
-  FieldContent,
-  FieldDescription,
-  FieldError,
-  fieldErrorMessages,
-  FieldGroup,
-  FieldLabel,
-  FieldLegend,
-  FieldSeparator,
-  FieldSet,
-  FieldTitle,
-} from './field.tsx'
+import { describedBy, field, FieldError, fieldErrorMessages } from './field.tsx'
 import type { FieldErrorEntry } from './field.tsx'
 import { Checkbox } from './checkbox.tsx'
 import { input } from './input.tsx'
@@ -90,8 +77,10 @@ function EmailField(handle: Handle<{ name: string }>) {
 
     return (
       <div data-owner={name}>
-        <Field invalid={invalid}>
-          <FieldLabel for={`${name}-input`}>Email</FieldLabel>
+        <div mix={field({ invalid })}>
+          <label for={`${name}-input`} mix={field.label()}>
+            Email
+          </label>
           <input
             id={`${name}-input`}
             name={name}
@@ -100,9 +89,11 @@ function EmailField(handle: Handle<{ name: string }>) {
             aria-describedby={describedBy(`${name}-hint`, invalid && `${name}-error`)}
             mix={input()}
           />
-          <FieldDescription id={`${name}-hint`}>We send invoices here.</FieldDescription>
+          <p id={`${name}-hint`} mix={field.description()}>
+            We send invoices here.
+          </p>
           <FieldError id={`${name}-error`} errors={errors} />
-        </Field>
+        </div>
         <button type="button" data-action="one" mix={set([{ message: 'Enter an email address.' }])}>
           One
         </button>
@@ -172,14 +163,16 @@ describe('Field in the browser', () => {
     let { container } = mount(
       t,
       <Frame width="400px">
-        <Field>
-          <FieldLabel for="field-test-name">Name</FieldLabel>
+        <div mix={field()}>
+          <label for="field-test-name" mix={field.label()}>
+            Name
+          </label>
           <input id="field-test-name" mix={input()} />
           <NativeSelect id="field-test-country">
             <NativeSelectOption value="ch">Switzerland</NativeSelectOption>
           </NativeSelect>
-          <FieldDescription>As it appears on invoices.</FieldDescription>
-        </Field>
+          <p mix={field.description()}>As it appears on invoices.</p>
+        </div>
       </Frame>,
     )
     let label = box(find(container, 'label'))
@@ -198,13 +191,15 @@ describe('Field in the browser', () => {
       let { container, act } = mount(
         t,
         <Frame width="400px" dir={dir}>
-          <Field orientation="horizontal">
+          <div mix={field({ orientation: 'horizontal' })}>
             <input type="checkbox" id={`field-test-remind-${dir}`} />
-            <FieldContent>
-              <FieldLabel for={`field-test-remind-${dir}`}>Remind the customer</FieldLabel>
-              <FieldDescription>Three days before the due date.</FieldDescription>
-            </FieldContent>
-          </Field>
+            <div mix={field.content()}>
+              <label for={`field-test-remind-${dir}`} mix={field.label()}>
+                Remind the customer
+              </label>
+              <p mix={field.description()}>Three days before the due date.</p>
+            </div>
+          </div>
         </Frame>,
       )
       let checkbox = find<HTMLInputElement>(container, 'input')
@@ -225,15 +220,17 @@ describe('Field in the browser', () => {
       let { container } = mount(
         t,
         <Frame width={width}>
-          <FieldGroup>
-            <Field orientation="responsive">
-              <FieldLabel for={`field-test-plan-${width}`}>Plan</FieldLabel>
+          <div mix={field.group()}>
+            <div mix={field({ orientation: 'responsive' })}>
+              <label for={`field-test-plan-${width}`} mix={field.label()}>
+                Plan
+              </label>
               <NativeSelect id={`field-test-plan-${width}`}>
                 <NativeSelectOption value="pro">Pro</NativeSelectOption>
               </NativeSelect>
               <input id={`field-test-seats-${width}`} aria-label="Seats" mix={[input(), css({ width: '6rem' })]} />
-            </Field>
-          </FieldGroup>
+            </div>
+          </div>
         </Frame>,
       )
       return {
@@ -257,37 +254,47 @@ describe('Field in the browser', () => {
       let { container } = mount(
         t,
         <Frame width={width}>
-          <Field orientation="horizontal">
-            <FieldContent>
-              <FieldLabel for={`field-test-username-${width}`}>Username</FieldLabel>
-              <FieldDescription>Shown on shared invoices.</FieldDescription>
-            </FieldContent>
+          <div mix={field({ orientation: 'horizontal' })}>
+            <div mix={field.content()}>
+              <label for={`field-test-username-${width}`} mix={field.label()}>
+                Username
+              </label>
+              <p mix={field.description()}>Shown on shared invoices.</p>
+            </div>
             <input id={`field-test-username-${width}`} mix={input()} />
-          </Field>
-          <Field orientation="horizontal">
+          </div>
+          <div mix={field({ orientation: 'horizontal' })}>
             <input type="checkbox" id={`field-test-copy-${width}`} />
-            <FieldLabel for={`field-test-copy-${width}`}>Send me a copy of every reminder</FieldLabel>
-          </Field>
-          <Field orientation="horizontal">
+            <label for={`field-test-copy-${width}`} mix={field.label()}>
+              Send me a copy of every reminder
+            </label>
+          </div>
+          <div mix={field({ orientation: 'horizontal' })}>
             <Checkbox id={`field-test-remind-${width}`} />
-            <FieldLabel for={`field-test-remind-${width}`}>Remind the customer before the due date</FieldLabel>
-          </Field>
-          <Field orientation="horizontal">
+            <label for={`field-test-remind-${width}`} mix={field.label()}>
+              Remind the customer before the due date
+            </label>
+          </div>
+          <div mix={field({ orientation: 'horizontal' })}>
             <Switch id={`field-test-autopay-${width}`} />
-            <FieldLabel for={`field-test-autopay-${width}`}>Charge the card on file automatically</FieldLabel>
-          </Field>
+            <label for={`field-test-autopay-${width}`} mix={field.label()}>
+              Charge the card on file automatically
+            </label>
+          </div>
           <RadioGroup name={`field-test-cycle-${width}`} defaultValue="monthly">
-            <Field orientation="horizontal">
+            <div mix={field({ orientation: 'horizontal' })}>
               <RadioGroupItem id={`field-test-monthly-${width}`} value="monthly" />
-              <FieldLabel for={`field-test-monthly-${width}`}>Bill the customer every month</FieldLabel>
-            </Field>
+              <label for={`field-test-monthly-${width}`} mix={field.label()}>
+                Bill the customer every month
+              </label>
+            </div>
           </RadioGroup>
         </Frame>,
       )
-      let [field, ...choices] = container.querySelectorAll('[data-slot="field"]')
+      let [first, ...choices] = container.querySelectorAll('[data-slot="field"]')
       return {
-        content: box(find(field, '[data-slot="field-content"]')),
-        input: box(find(field, 'input')),
+        content: box(find(first, '[data-slot="field-content"]')),
+        input: box(find(first, 'input')),
         choices: choices.map((choice) => ({ control: box(find(choice, 'input')), label: box(find(choice, 'label')) })),
       }
     }
@@ -309,22 +316,28 @@ describe('Field in the browser', () => {
     let { container } = mount(
       t,
       <Frame width="600px">
-        <FieldGroup>
-          <Field orientation="horizontal">
-            <FieldLabel for="field-test-row-name">Username</FieldLabel>
+        <div mix={field.group()}>
+          <div mix={field({ orientation: 'horizontal' })}>
+            <label for="field-test-row-name" mix={field.label()}>
+              Username
+            </label>
             <input id="field-test-row-name" mix={input()} />
-          </Field>
-          <Field orientation="horizontal">
-            <FieldLabel for="field-test-row-bio">A longer label for the bio</FieldLabel>
+          </div>
+          <div mix={field({ orientation: 'horizontal' })}>
+            <label for="field-test-row-bio" mix={field.label()}>
+              A longer label for the bio
+            </label>
             <textarea id="field-test-row-bio" mix={textarea()} />
-          </Field>
-          <Field orientation="horizontal">
-            <FieldLabel for="field-test-row-country">Country</FieldLabel>
+          </div>
+          <div mix={field({ orientation: 'horizontal' })}>
+            <label for="field-test-row-country" mix={field.label()}>
+              Country
+            </label>
             <NativeSelect id="field-test-row-country">
               <NativeSelectOption value="ch">Switzerland</NativeSelectOption>
             </NativeSelect>
-          </Field>
-        </FieldGroup>
+          </div>
+        </div>
       </Frame>,
     )
     let starts = ['#field-test-row-name', '#field-test-row-bio', '[data-slot="native-select-wrapper"]'].map(
@@ -338,16 +351,20 @@ describe('Field in the browser', () => {
     let { container } = mount(
       t,
       <Frame width="400px">
-        <Field invalid>
-          <FieldLabel for="field-test-email">Email</FieldLabel>
+        <div mix={field({ invalid: true })}>
+          <label for="field-test-email" mix={field.label()}>
+            Email
+          </label>
           <input id="field-test-email" aria-invalid={true} mix={input()} />
-          <FieldDescription>We send invoices here.</FieldDescription>
-        </Field>
-        <Field disabled>
-          <FieldLabel for="field-test-company">Company</FieldLabel>
+          <p mix={field.description()}>We send invoices here.</p>
+        </div>
+        <div mix={field({ disabled: true })}>
+          <label for="field-test-company" mix={field.label()}>
+            Company
+          </label>
           <input id="field-test-company" disabled mix={input()} />
-          <FieldTitle>Set by your workspace</FieldTitle>
-        </Field>
+          <div mix={field.title()}>Set by your workspace</div>
+        </div>
       </Frame>,
     )
     let [invalid, disabled] = container.querySelectorAll('[data-slot="field"]')
@@ -363,25 +380,27 @@ describe('Field in the browser', () => {
     let { container, act } = mount(
       t,
       <Frame width="320px">
-        <FieldLabel for="field-test-touch">
-          <Field orientation="horizontal">
+        <label for="field-test-touch" mix={field.label()}>
+          <div mix={field({ orientation: 'horizontal' })}>
             <input type="checkbox" id="field-test-touch" aria-labelledby="field-test-touch-title" />
-            <FieldContent>
-              <FieldTitle id="field-test-touch-title">Touch ID</FieldTitle>
-              <FieldDescription>Unlock the app with your fingerprint.</FieldDescription>
-            </FieldContent>
-          </Field>
-        </FieldLabel>
+            <div mix={field.content()}>
+              <div id="field-test-touch-title" mix={field.title()}>
+                Touch ID
+              </div>
+              <p mix={field.description()}>Unlock the app with your fingerprint.</p>
+            </div>
+          </div>
+        </label>
       </Frame>,
     )
     let card = find(container, 'label')
-    let field = find(container, '[data-slot="field"]')
+    let inner = find(container, '[data-slot="field"]')
     let checkbox = find<HTMLInputElement>(container, 'input')
     let before = getComputedStyle(card).backgroundColor
 
     assert.equal(box(card).width, 320)
     assert.equal(getComputedStyle(card).borderTopColor, 'rgb(220, 220, 220)')
-    assert.equal(getComputedStyle(field).paddingTop, '12px')
+    assert.equal(getComputedStyle(inner).paddingTop, '12px')
 
     await act(() => find(container, 'p').click())
     assert.equal(checkbox.checked, true)
@@ -393,22 +412,34 @@ describe('Field in the browser', () => {
       let { container } = mount(
         t,
         <Frame width="300px" dir={dir}>
-          <FieldSeparator />
-          <FieldSeparator>Or continue with</FieldSeparator>
+          <hr mix={field.separator()} />
+          <div mix={field.separator()}>
+            <hr />
+            Or continue with
+          </div>
         </Frame>,
       )
       let [plain, labelled] = container.querySelectorAll('[data-slot="field-separator"]')
-      let line = box(find(plain, '[role="separator"]'))
-      let text = find(labelled, '[data-slot="field-separator-content"]')
-      let lead = box(find(labelled, '[role="separator"]'))
+      let line = (element: Element, pseudo: string) => getComputedStyle(element, pseudo)
+      let range = document.createRange()
+      range.selectNodeContents(labelled.lastChild!)
+      let text = range.getBoundingClientRect()
+      let lead = box(labelled.querySelector('hr')!).width
+      let trail = parseFloat(line(labelled, '::after').width)
 
-      assert.equal(line.width, 300)
-      assert.equal(getComputedStyle(text).backgroundColor, 'rgba(0, 0, 0, 0)')
-      assert.ok(lead.width > 40, `the leading line is ${lead.width}px`)
-      let middle = box(text).left + box(text).width / 2
+      assert.equal(box(plain).width, 300)
+      assert.equal(parseFloat(line(plain, '::before').width), 300)
+      assert.equal(line(plain, '::after').content, 'none')
+      assert.equal(line(plain, '::before').borderTopStyle, 'solid')
+      assert.equal(getComputedStyle(labelled).backgroundColor, 'rgba(0, 0, 0, 0)')
+      assert.equal(line(labelled, '::before').content, 'none', 'the <hr> is the leading line')
+      assert.equal(getComputedStyle(labelled.querySelector('hr')!).borderTopStyle, 'solid')
+      assert.ok(lead > 40, `the leading line is ${lead}px`)
+      assert.ok(Math.abs(lead - trail) <= 1, `${dir}: the lines match`)
+      let middle = text.left + text.width / 2
       assert.ok(Math.abs(middle - (box(labelled).left + 150)) <= 1, `${dir}: the text is centered`)
-      if (dir === 'ltr') assert.ok(lead.right <= box(text).left)
-      else assert.ok(lead.left >= box(text).right)
+      if (dir === 'ltr') assert.ok(box(labelled).left + lead <= text.left + 1)
+      else assert.ok(box(labelled).right - lead >= text.right - 1)
     }
   })
 
@@ -494,16 +525,18 @@ describe('Field in the browser', () => {
     let { container } = mount(
       t,
       <form>
-        <FieldSet disabled>
-          <FieldLegend>Billing address</FieldLegend>
-          <FieldDescription>Printed on every invoice.</FieldDescription>
-          <FieldGroup>
-            <Field>
-              <FieldLabel for="field-test-street">Street</FieldLabel>
+        <fieldset disabled mix={field.set()}>
+          <legend mix={field.legend()}>Billing address</legend>
+          <p mix={field.description()}>Printed on every invoice.</p>
+          <div mix={field.group()}>
+            <div mix={field()}>
+              <label for="field-test-street" mix={field.label()}>
+                Street
+              </label>
               <input id="field-test-street" name="street" defaultValue="Bahnhofstrasse 1" mix={input()} />
-            </Field>
-          </FieldGroup>
-        </FieldSet>
+            </div>
+          </div>
+        </fieldset>
       </form>,
     )
     let fieldset = find<HTMLFieldSetElement>(container, 'fieldset')
@@ -517,19 +550,21 @@ describe('Field in the browser', () => {
     let { container } = mount(
       t,
       <Frame width="288px">
-        <FieldSet>
-          <FieldLegend>Notificationpreferencesforeveryworkspace</FieldLegend>
-          <FieldGroup>
-            <Field orientation="horizontal">
+        <fieldset mix={field.set()}>
+          <legend mix={field.legend()}>Notificationpreferencesforeveryworkspace</legend>
+          <div mix={field.group()}>
+            <div mix={field({ orientation: 'horizontal' })}>
               <input type="checkbox" id="field-test-long" />
-              <FieldContent>
-                <FieldLabel for="field-test-long">accounts-receivable-notifications@example.com</FieldLabel>
-                <FieldDescription>Remindersforoverdueinvoicesgotothisaddress.</FieldDescription>
-              </FieldContent>
-            </Field>
+              <div mix={field.content()}>
+                <label for="field-test-long" mix={field.label()}>
+                  accounts-receivable-notifications@example.com
+                </label>
+                <p mix={field.description()}>Remindersforoverdueinvoicesgotothisaddress.</p>
+              </div>
+            </div>
             <FieldError errors={[{ message: 'Thisaddresscannotreceiveemailfromoutsideyourorganization.' }]} />
-          </FieldGroup>
-        </FieldSet>
+          </div>
+        </fieldset>
       </Frame>,
     )
     let frame = find(container, 'div')

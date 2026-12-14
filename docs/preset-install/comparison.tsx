@@ -36,7 +36,7 @@ import {
   DropdownMenuTrigger,
 } from '#remixcn/ui/dropdown-menu.tsx'
 import { item } from '#remixcn/ui/item.tsx'
-import { Field, FieldContent, FieldDescription, FieldGroup, FieldLabel, FieldSeparator } from '#remixcn/ui/field.tsx'
+import { field } from '#remixcn/ui/field.tsx'
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '#remixcn/ui/select.tsx'
 import { Switch } from '#remixcn/ui/switch.tsx'
 import { ChevronDownIcon, XIcon } from '#remixcn/lib/icons.tsx'
@@ -178,9 +178,11 @@ function Preferences(handle: Handle<{ style: string }>) {
           </CardAction>
         </CardHeader>
         <CardContent>
-          <FieldGroup>
-            <Field>
-              <FieldLabel for="default-currency">Default Currency</FieldLabel>
+          <div mix={field.group()}>
+            <div mix={field()}>
+              <label for="default-currency" mix={field.label()}>
+                Default Currency
+              </label>
               <Select items={currencies} defaultValue="usd">
                 <SelectTrigger id="default-currency" mix={styles.full}>
                   <SelectValue />
@@ -195,24 +197,28 @@ function Preferences(handle: Handle<{ style: string }>) {
                   </SelectGroup>
                 </SelectContent>
               </Select>
-            </Field>
-            {separated ? <FieldSeparator mix={styles.separatorTight} /> : null}
-            <Field orientation="horizontal">
-              <FieldContent>
-                <FieldLabel for="public-statistics">Public Statistics</FieldLabel>
-                <FieldDescription>Allow others to see your total stream count and listening activity</FieldDescription>
-              </FieldContent>
+            </div>
+            {separated ? <hr mix={[field.separator(), styles.separatorTight]} /> : null}
+            <div mix={field({ orientation: 'horizontal' })}>
+              <div mix={field.content()}>
+                <label for="public-statistics" mix={field.label()}>
+                  Public Statistics
+                </label>
+                <p mix={field.description()}>Allow others to see your total stream count and listening activity</p>
+              </div>
               <Switch id="public-statistics" defaultChecked />
-            </Field>
-            {separated ? <FieldSeparator mix={styles.separatorTight} /> : null}
-            <Field orientation="horizontal">
-              <FieldContent>
-                <FieldLabel for="email-notifications">Email Notifications</FieldLabel>
-                <FieldDescription>Monthly royalty reports and distribution updates</FieldDescription>
-              </FieldContent>
+            </div>
+            {separated ? <hr mix={[field.separator(), styles.separatorTight]} /> : null}
+            <div mix={field({ orientation: 'horizontal' })}>
+              <div mix={field.content()}>
+                <label for="email-notifications" mix={field.label()}>
+                  Email Notifications
+                </label>
+                <p mix={field.description()}>Monthly royalty reports and distribution updates</p>
+              </div>
               <Switch id="email-notifications" defaultChecked />
-            </Field>
-          </FieldGroup>
+            </div>
+          </div>
         </CardContent>
         <CardFooter>
           <button mix={button({ variant: 'outline' })}>Reset</button>

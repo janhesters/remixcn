@@ -2,7 +2,7 @@
   "name": "field",
   "type": "registry:ui",
   "title": "Field",
-  "description": "Native fieldsets, legends, labels, descriptions, separators and error alerts that lay out a form control in three orientations.",
-  "registryDependencies": ["@remixcn/icons", "@remixcn/label", "@remixcn/separator", "@remixcn/styles", "@remixcn/theme"],
+  "description": "A field() mixin and its roles that lay out native fieldsets, legends, labels, descriptions, separators and errors in three orientations, optional field.Context id wiring, and FieldError for a list of issues.",
+  "registryDependencies": ["@remixcn/field-mixins", "@remixcn/field-wiring", "@remixcn/icons", "@remixcn/theme"],
   "files": [{ "path": "registry/ui/field.tsx", "type": "registry:ui", "target": "@ui/field.tsx" }]
 }

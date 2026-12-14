@@ -5,7 +5,7 @@
 import { css } from 'remix/component'
 
 import { button } from '#remixcn/ui/button.tsx'
-import { Field, FieldDescription, FieldLabel } from '#remixcn/ui/field.tsx'
+import { field } from '#remixcn/ui/field.tsx'
 import { textarea } from '#remixcn/ui/textarea.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -19,9 +19,13 @@ export function TextareaBasic() {
 /** A label, a description and the textarea, as a field lays them out. */
 export function TextareaField() {
   return () => (
-    <Field>
-      <FieldLabel for="textarea-message">Message</FieldLabel>
-      <FieldDescription id="textarea-message-hint">Enter your message below.</FieldDescription>
+    <div mix={field()}>
+      <label for="textarea-message" mix={field.label()}>
+        Message
+      </label>
+      <p id="textarea-message-hint" mix={field.description()}>
+        Enter your message below.
+      </p>
       <textarea
         id="textarea-message"
         name="message"
@@ -29,15 +33,17 @@ export function TextareaField() {
         aria-describedby="textarea-message-hint"
         mix={textarea()}
       />
-    </Field>
+    </div>
   )
 }
 
 /** A disabled textarea is skipped by the keyboard and left out of the form. */
 export function TextareaDisabled() {
   return () => (
-    <Field disabled>
-      <FieldLabel for="textarea-demo-disabled">Message</FieldLabel>
+    <div mix={field({ disabled: true })}>
+      <label for="textarea-demo-disabled" mix={field.label()}>
+        Message
+      </label>
       <textarea
         id="textarea-demo-disabled"
         name="message"
@@ -45,15 +51,17 @@ export function TextareaDisabled() {
         disabled
         mix={textarea()}
       />
-    </Field>
+    </div>
   )
 }
 
 /** An invalid textarea in its invalid field, with a description that says what's wrong. */
 export function TextareaInvalid() {
   return () => (
-    <Field invalid>
-      <FieldLabel for="textarea-invalid">Message</FieldLabel>
+    <div mix={field({ invalid: true })}>
+      <label for="textarea-invalid" mix={field.label()}>
+        Message
+      </label>
       <textarea
         id="textarea-invalid"
         name="message"
@@ -62,8 +70,10 @@ export function TextareaInvalid() {
         aria-describedby="textarea-invalid-hint"
         mix={textarea()}
       />
-      <FieldDescription id="textarea-invalid-hint">Please enter a valid message.</FieldDescription>
-    </Field>
+      <p id="textarea-invalid-hint" mix={field.description()}>
+        Please enter a valid message.
+      </p>
+    </div>
   )
 }
 
@@ -80,8 +90,10 @@ export function TextareaButton() {
 /** A field in Arabic, right to left. */
 export function TextareaRtl() {
   return () => (
-    <Field dir="rtl" lang="ar">
-      <FieldLabel for="textarea-rtl-feedback">التعليقات</FieldLabel>
+    <div dir="rtl" lang="ar" mix={field()}>
+      <label for="textarea-rtl-feedback" mix={field.label()}>
+        التعليقات
+      </label>
       <textarea
         id="textarea-rtl-feedback"
         name="feedback"
@@ -90,16 +102,20 @@ export function TextareaRtl() {
         aria-describedby="textarea-rtl-feedback-hint"
         mix={textarea()}
       />
-      <FieldDescription id="textarea-rtl-feedback-hint">شاركنا أفكارك حول خدمتنا.</FieldDescription>
-    </Field>
+      <p id="textarea-rtl-feedback-hint" mix={field.description()}>
+        شاركنا أفكارك حول خدمتنا.
+      </p>
+    </div>
   )
 }
 
 /** A label above six rows. */
 export function TextareaWithLabel() {
   return () => (
-    <Field>
-      <FieldLabel for="textarea-demo-message">Message</FieldLabel>
+    <div mix={field()}>
+      <label for="textarea-demo-message" mix={field.label()}>
+        Message
+      </label>
       <textarea
         id="textarea-demo-message"
         name="message"
@@ -107,15 +123,17 @@ export function TextareaWithLabel() {
         rows={6}
         mix={textarea()}
       />
-    </Field>
+    </div>
   )
 }
 
 /** A description under the textarea, which its aria-describedby names. */
 export function TextareaWithDescription() {
   return () => (
-    <Field>
-      <FieldLabel for="textarea-demo-note">Note on the invoice</FieldLabel>
+    <div mix={field()}>
+      <label for="textarea-demo-note" mix={field.label()}>
+        Note on the invoice
+      </label>
       <textarea
         id="textarea-demo-note"
         name="note"
@@ -125,7 +143,9 @@ export function TextareaWithDescription() {
         aria-describedby="textarea-demo-note-hint"
         mix={textarea()}
       />
-      <FieldDescription id="textarea-demo-note-hint">Up to 500 characters, printed under the total.</FieldDescription>
-    </Field>
+      <p id="textarea-demo-note-hint" mix={field.description()}>
+        Up to 500 characters, printed under the total.
+      </p>
+    </div>
   )
 }

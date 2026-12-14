@@ -6,7 +6,7 @@ import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { button } from '#remixcn/ui/button.tsx'
-import { Field, FieldGroup, FieldLabel } from '#remixcn/ui/field.tsx'
+import { field } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import { label } from '#remixcn/ui/label.tsx'
 import {
@@ -147,20 +147,20 @@ export const PopoverWithForm = clientEntry(import.meta.url, function PopoverWith
           <PopoverTitle>Dimensions</PopoverTitle>
           <PopoverDescription>Set the dimensions for the layer.</PopoverDescription>
         </PopoverHeader>
-        <FieldGroup mix={formGroupStyles}>
-          <Field orientation="horizontal" mix={oneRowStyles}>
-            <FieldLabel for={`${handle.id}-width`} mix={halfStyles}>
+        <div mix={[field.group(), formGroupStyles]}>
+          <div mix={[field({ orientation: 'horizontal' }), oneRowStyles]}>
+            <label for={`${handle.id}-width`} mix={[field.label(), halfStyles]}>
               Width
-            </FieldLabel>
+            </label>
             <input id={`${handle.id}-width`} mix={[input(), rowInputStyles]} defaultValue="100%" />
-          </Field>
-          <Field orientation="horizontal" mix={oneRowStyles}>
-            <FieldLabel for={`${handle.id}-height`} mix={halfStyles}>
+          </div>
+          <div mix={[field({ orientation: 'horizontal' }), oneRowStyles]}>
+            <label for={`${handle.id}-height`} mix={[field.label(), halfStyles]}>
               Height
-            </FieldLabel>
+            </label>
             <input id={`${handle.id}-height`} mix={[input(), rowInputStyles]} defaultValue="25px" />
-          </Field>
-        </FieldGroup>
+          </div>
+        </div>
       </PopoverContent>
     </Popover>
   )

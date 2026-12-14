@@ -19,7 +19,7 @@ import { CalendarIcon, ChevronDownIcon, XIcon } from '#remixcn/lib/icons.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { Calendar, getCalendarFocusTarget } from '#remixcn/ui/calendar.tsx'
 import type { CalendarLabels, DateRange } from '#remixcn/ui/calendar.tsx'
-import { describedBy, Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '#remixcn/ui/field.tsx'
+import { describedBy, field, FieldError } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '#remixcn/ui/input-group.tsx'
 import { Popover, PopoverContent, popoverOpenChangeType, PopoverTrigger, popoverTrigger } from '#remixcn/ui/popover.tsx'
@@ -62,7 +62,7 @@ const rangeTriggerStyles = css({ paddingInline: space(2.5) })
 const flushPopover = css({ width: 'auto', padding: 0, overflow: 'hidden' })
 // Clearing needs the script; without it, select the text and delete it. The rule beats Button's display.
 const scriptOnly = css({ '@media (scripting: none)': { display: 'none !important' } })
-// A row, where FieldGroup stacks: the day takes the room the time leaves, and both wrap on a narrow screen.
+// A row, where field.group() stacks: the day takes the room the time leaves, and both wrap on a narrow screen.
 // It centers itself, since a field group's preview is wider than the row.
 const rowStyles = css({
   flexDirection: 'row',
@@ -159,10 +159,10 @@ export const DatePickerBasic = clientEntry(import.meta.url, function DatePickerB
   return () => {
     let { today, locale = 'en-US', name } = handle.props
     return (
-      <Field mix={fieldWidth(11)}>
-        <FieldLabel id={id.label} for={id.trigger}>
+      <div mix={[field(), fieldWidth(11)]}>
+        <label id={id.label} for={id.trigger} mix={field.label()}>
           Date
-        </FieldLabel>
+        </label>
         <Popover>
           <PopoverTrigger
             id={id.trigger}
@@ -190,7 +190,7 @@ export const DatePickerBasic = clientEntry(import.meta.url, function DatePickerB
             />
           </PopoverContent>
         </Popover>
-      </Field>
+      </div>
     )
   }
 })
@@ -208,10 +208,10 @@ export const DatePickerRange = clientEntry(import.meta.url, function DatePickerR
       ? formatCivilDateRange(range.from, range.to ?? range.from, locale, { dateStyle: 'medium' })
       : undefined
     return (
-      <Field mix={fieldWidth(15)}>
-        <FieldLabel id={id.label} for={id.trigger}>
+      <div mix={[field(), fieldWidth(15)]}>
+        <label id={id.label} for={id.trigger} mix={field.label()}>
           Date Picker Range
-        </FieldLabel>
+        </label>
         <Popover>
           <PopoverTrigger
             id={id.trigger}
@@ -244,7 +244,7 @@ export const DatePickerRange = clientEntry(import.meta.url, function DatePickerR
             />
           </PopoverContent>
         </Popover>
-      </Field>
+      </div>
     )
   }
 })
@@ -263,10 +263,10 @@ export const DatePickerDateOfBirth = clientEntry(
     return () => {
       let { today, locale = 'en-US', name } = handle.props
       return (
-        <Field mix={fieldWidth(11)}>
-          <FieldLabel id={id.label} for={id.trigger}>
+        <div mix={[field(), fieldWidth(11)]}>
+          <label id={id.label} for={id.trigger} mix={field.label()}>
             Date of birth
-          </FieldLabel>
+          </label>
           <Popover open={open}>
             <PopoverTrigger
               id={id.trigger}
@@ -304,7 +304,7 @@ export const DatePickerDateOfBirth = clientEntry(
               />
             </PopoverContent>
           </Popover>
-        </Field>
+        </div>
       )
     }
   },
@@ -386,8 +386,10 @@ export const DatePickerInput = clientEntry(
           : 'Year, month and day, such as 2026-06-01.'
 
       return (
-        <Field invalid={invalid} mix={fieldWidth(12)}>
-          <FieldLabel for={inputId}>{label}</FieldLabel>
+        <div mix={[field({ invalid }), fieldWidth(12)]}>
+          <label for={inputId} mix={field.label()}>
+            {label}
+          </label>
           <InputGroup>
             <InputGroupInput
               id={inputId}
@@ -467,9 +469,11 @@ export const DatePickerInput = clientEntry(
               </Popover>
             </InputGroupAddon>
           </InputGroup>
-          <FieldDescription id={hintId}>{description}</FieldDescription>
+          <p id={hintId} mix={field.description()}>
+            {description}
+          </p>
           {invalid ? <FieldError id={errorId}>{invalidMessage}</FieldError> : null}
-        </Field>
+        </div>
       )
     }
   },
@@ -485,11 +489,11 @@ export const DatePickerTime = clientEntry(import.meta.url, function DatePickerTi
   return () => {
     let { today, locale = 'en-US', name } = handle.props
     return (
-      <FieldGroup mix={rowStyles}>
-        <Field mix={dayFieldStyles}>
-          <FieldLabel id={id.label} for={id.trigger}>
+      <div mix={[field.group(), rowStyles]}>
+        <div mix={[field(), dayFieldStyles]}>
+          <label id={id.label} for={id.trigger} mix={field.label()}>
             Date
-          </FieldLabel>
+          </label>
           <Popover open={open}>
             <PopoverTrigger
               id={id.trigger}
@@ -528,9 +532,11 @@ export const DatePickerTime = clientEntry(import.meta.url, function DatePickerTi
               />
             </PopoverContent>
           </Popover>
-        </Field>
-        <Field mix={timeFieldStyles}>
-          <FieldLabel for={timeId}>Time</FieldLabel>
+        </div>
+        <div mix={[field(), timeFieldStyles]}>
+          <label for={timeId} mix={field.label()}>
+            Time
+          </label>
           <input
             type="time"
             id={timeId}
@@ -539,8 +545,8 @@ export const DatePickerTime = clientEntry(import.meta.url, function DatePickerTi
             defaultValue="10:30:00"
             mix={[input(), timeInputStyles]}
           />
-        </Field>
-      </FieldGroup>
+        </div>
+      </div>
     )
   }
 })

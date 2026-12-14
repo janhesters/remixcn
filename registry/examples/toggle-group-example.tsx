@@ -13,7 +13,7 @@ import type { Handle } from 'remix/component'
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { mirrorInRtl, mergeStyles } from '#remixcn/lib/styles.ts'
-import { Field, FieldDescription, FieldTitle } from '#remixcn/ui/field.tsx'
+import { field } from '#remixcn/ui/field.tsx'
 import { ToggleGroup, ToggleGroupItem, toggleGroupChangeType } from '#remixcn/ui/toggle-group.tsx'
 
 // Layout for the examples, the way an app would lay out its own forms. The
@@ -210,8 +210,10 @@ export const ToggleGroupCustom = clientEntry(import.meta.url, function ToggleGro
     let description = `${handle.id}-description`
 
     return (
-      <Field mix={weightStyles.field}>
-        <FieldTitle id={title}>Font Weight</FieldTitle>
+      <div mix={[field(), weightStyles.field]}>
+        <div id={title} mix={field.title()}>
+          Font Weight
+        </div>
         <ToggleGroup
           value={[fontWeight]}
           variant="outline"
@@ -233,10 +235,10 @@ export const ToggleGroupCustom = clientEntry(import.meta.url, function ToggleGro
             </ToggleGroupItem>
           ))}
         </ToggleGroup>
-        <FieldDescription id={description}>
+        <p id={description} mix={field.description()}>
           Use <code mix={weightStyles.code}>font-{fontWeight}</code> to set the font weight.
-        </FieldDescription>
-      </Field>
+        </p>
+      </div>
     )
   }
 })

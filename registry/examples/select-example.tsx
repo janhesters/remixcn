@@ -8,7 +8,7 @@ import type { Handle } from 'remix/component'
 import { Icon, XIcon } from '#remixcn/lib/icons.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { dialog } from '#remixcn/ui/dialog.tsx'
-import { Field, FieldContent, FieldDescription, FieldError, FieldGroup, FieldLabel } from '#remixcn/ui/field.tsx'
+import { field, FieldError } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import { item } from '#remixcn/ui/item.tsx'
 import { NativeSelect, NativeSelectOption } from '#remixcn/ui/native-select.tsx'
@@ -98,12 +98,16 @@ export const SelectItemAligned = clientEntry(import.meta.url, function SelectIte
   let alignItemWithTrigger = true
 
   return () => (
-    <FieldGroup mix={alignedStyles}>
-      <Field orientation="horizontal">
-        <FieldContent>
-          <FieldLabel for={id}>Align Item</FieldLabel>
-          <FieldDescription id={`${id}-description`}>Toggle to align the item with the trigger.</FieldDescription>
-        </FieldContent>
+    <div mix={[field.group(), alignedStyles]}>
+      <div mix={field({ orientation: 'horizontal' })}>
+        <div mix={field.content()}>
+          <label for={id} mix={field.label()}>
+            Align Item
+          </label>
+          <p id={`${id}-description`} mix={field.description()}>
+            Toggle to align the item with the trigger.
+          </p>
+        </div>
         <Switch
           id={id}
           checked={alignItemWithTrigger}
@@ -113,8 +117,8 @@ export const SelectItemAligned = clientEntry(import.meta.url, function SelectIte
             void handle.update()
           })}
         />
-      </Field>
-      <Field>
+      </div>
+      <div mix={field()}>
         <Select name="aligned-fruit" defaultValue="banana">
           <SelectTrigger aria-label="Fruit">
             <SelectValue />
@@ -123,8 +127,8 @@ export const SelectItemAligned = clientEntry(import.meta.url, function SelectIte
             <FruitItems />
           </SelectContent>
         </Select>
-      </Field>
-    </FieldGroup>
+      </div>
+    </div>
   )
 })
 
@@ -251,8 +255,10 @@ export const SelectInvalid = clientEntry(import.meta.url, function SelectInvalid
   let id = `${handle.id}-fruit`
 
   return () => (
-    <Field data-invalid="true" mix={fruitWidth}>
-      <FieldLabel for={id}>Fruit</FieldLabel>
+    <div mix={[field({ invalid: true }), fruitWidth]}>
+      <label for={id} mix={field.label()}>
+        Fruit
+      </label>
       <Select>
         <SelectTrigger id={id} aria-invalid="true" aria-describedby={`${id}-error`}>
           <SelectValue />
@@ -269,7 +275,7 @@ export const SelectInvalid = clientEntry(import.meta.url, function SelectInvalid
         </SelectContent>
       </Select>
       <FieldError id={`${id}-error`} errors={[{ message: 'Please select a fruit.' }]} />
-    </Field>
+    </div>
   )
 })
 
@@ -510,8 +516,10 @@ export const SelectWithField = clientEntry(import.meta.url, function SelectWithF
   let id = `${handle.id}-fruit`
 
   return () => (
-    <Field>
-      <FieldLabel for={id}>Favorite fruit</FieldLabel>
+    <div mix={field()}>
+      <label for={id} mix={field.label()}>
+        Favorite fruit
+      </label>
       <Select name="favorite">
         <SelectTrigger id={id} aria-describedby={`${id}-description`}>
           <SelectValue />
@@ -520,8 +528,10 @@ export const SelectWithField = clientEntry(import.meta.url, function SelectWithF
           <FruitItems />
         </SelectContent>
       </Select>
-      <FieldDescription id={`${id}-description`}>Choose your favorite fruit from the list.</FieldDescription>
-    </Field>
+      <p id={`${id}-description`} mix={field.description()}>
+        Choose your favorite fruit from the list.
+      </p>
+    </div>
   )
 })
 
@@ -635,8 +645,10 @@ export const SelectForm = clientEntry(import.meta.url, function SelectForm(handl
 
   return () => (
     <form method="get" action="/echo" mix={stackStyles}>
-      <Field>
-        <FieldLabel for={id}>Billing country</FieldLabel>
+      <div mix={field()}>
+        <label for={id} mix={field.label()}>
+          Billing country
+        </label>
         <Select name="country" required defaultValue={null} autocomplete="country">
           <SelectTrigger id={id} aria-describedby={`${id}-hint`}>
             <SelectValue placeholder="Select a country" />
@@ -656,8 +668,10 @@ export const SelectForm = clientEntry(import.meta.url, function SelectForm(handl
             </SelectGroup>
           </SelectContent>
         </Select>
-        <FieldDescription id={`${id}-hint`}>Invoices show the tax rules of this country.</FieldDescription>
-      </Field>
+        <p id={`${id}-hint`} mix={field.description()}>
+          Invoices show the tax rules of this country.
+        </p>
+      </div>
       <div mix={rowStyles}>
         <button type="submit" mix={button()}>
           Save

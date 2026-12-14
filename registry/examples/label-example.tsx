@@ -10,15 +10,7 @@ import type { Handle } from 'remix/component'
 
 import { button } from '#remixcn/ui/button.tsx'
 import { Checkbox } from '#remixcn/ui/checkbox.tsx'
-import {
-  Field,
-  FieldDescription,
-  FieldGroup,
-  FieldLabel,
-  FieldLegend,
-  FieldSeparator,
-  FieldSet,
-} from '#remixcn/ui/field.tsx'
+import { field } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import { label } from '#remixcn/ui/label.tsx'
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '#remixcn/ui/select.tsx'
@@ -68,7 +60,7 @@ const years = [
 ]
 
 /**
- * Labels in a whole form: FieldLabel names each input, select and textarea, and Label works the same way.
+ * Labels in a whole form: field.label() names each input, select and textarea, and label() works the same way.
  * The form takes its own submit and says that nothing was sent, without repeating a card detail. The card
  * fields have no name, as upstream's, so no submission carries them, also when the script never runs.
  */
@@ -86,17 +78,21 @@ export const LabelInField = clientEntry(import.meta.url, function LabelInField(h
         }),
       ]}
     >
-      <FieldGroup>
-        <FieldSet>
-          <FieldLegend>Payment Method</FieldLegend>
-          <FieldDescription>All transactions are secure and encrypted</FieldDescription>
-          <FieldGroup>
-            <Field>
-              <FieldLabel for="label-checkout-card-name">Name on Card</FieldLabel>
+      <div mix={field.group()}>
+        <fieldset mix={field.set()}>
+          <legend mix={field.legend()}>Payment Method</legend>
+          <p mix={field.description()}>All transactions are secure and encrypted</p>
+          <div mix={field.group()}>
+            <div mix={field()}>
+              <label for="label-checkout-card-name" mix={field.label()}>
+                Name on Card
+              </label>
               <input id="label-checkout-card-name" placeholder="Evil Rabbit" required mix={input()} />
-            </Field>
-            <Field>
-              <FieldLabel for="label-checkout-card-number">Card Number</FieldLabel>
+            </div>
+            <div mix={field()}>
+              <label for="label-checkout-card-number" mix={field.label()}>
+                Card Number
+              </label>
               <input
                 id="label-checkout-card-number"
                 placeholder="1234 5678 9012 3456"
@@ -104,13 +100,15 @@ export const LabelInField = clientEntry(import.meta.url, function LabelInField(h
                 aria-describedby="label-checkout-card-number-description"
                 mix={input()}
               />
-              <FieldDescription id="label-checkout-card-number-description">
+              <p id="label-checkout-card-number-description" mix={field.description()}>
                 Enter your 16-digit card number
-              </FieldDescription>
-            </Field>
+              </p>
+            </div>
             <div mix={styles.expiry}>
-              <Field>
-                <FieldLabel for="label-checkout-exp-month">Month</FieldLabel>
+              <div mix={field()}>
+                <label for="label-checkout-exp-month" mix={field.label()}>
+                  Month
+                </label>
                 <Select items={months}>
                   <SelectTrigger id="label-checkout-exp-month">
                     <SelectValue />
@@ -125,9 +123,11 @@ export const LabelInField = clientEntry(import.meta.url, function LabelInField(h
                     </SelectGroup>
                   </SelectContent>
                 </Select>
-              </Field>
-              <Field>
-                <FieldLabel for="label-checkout-exp-year">Year</FieldLabel>
+              </div>
+              <div mix={field()}>
+                <label for="label-checkout-exp-year" mix={field.label()}>
+                  Year
+                </label>
                 <Select items={years}>
                   <SelectTrigger id="label-checkout-exp-year">
                     <SelectValue />
@@ -142,52 +142,56 @@ export const LabelInField = clientEntry(import.meta.url, function LabelInField(h
                     </SelectGroup>
                   </SelectContent>
                 </Select>
-              </Field>
-              <Field>
-                <FieldLabel for="label-checkout-cvv">CVV</FieldLabel>
+              </div>
+              <div mix={field()}>
+                <label for="label-checkout-cvv" mix={field.label()}>
+                  CVV
+                </label>
                 <input id="label-checkout-cvv" placeholder="123" required mix={input()} />
-              </Field>
+              </div>
             </div>
-          </FieldGroup>
-        </FieldSet>
-        <FieldSeparator />
-        <FieldSet>
-          <FieldLegend>Billing Address</FieldLegend>
-          <FieldDescription>The billing address associated with your payment method</FieldDescription>
-          <FieldGroup>
-            <Field orientation="horizontal">
+          </div>
+        </fieldset>
+        <hr mix={field.separator()} />
+        <fieldset mix={field.set()}>
+          <legend mix={field.legend()}>Billing Address</legend>
+          <p mix={field.description()}>The billing address associated with your payment method</p>
+          <div mix={field.group()}>
+            <div mix={field({ orientation: 'horizontal' })}>
               <Checkbox id="label-checkout-same-as-shipping" name="same-as-shipping" defaultChecked />
-              <FieldLabel for="label-checkout-same-as-shipping" mix={styles.normalWeight}>
+              <label for="label-checkout-same-as-shipping" mix={[field.label(), styles.normalWeight]}>
                 Same as shipping address
-              </FieldLabel>
-            </Field>
-          </FieldGroup>
-        </FieldSet>
-        <FieldSet>
-          <FieldGroup>
-            <Field>
-              <FieldLabel for="label-checkout-comments">Comments</FieldLabel>
+              </label>
+            </div>
+          </div>
+        </fieldset>
+        <fieldset mix={field.set()}>
+          <div mix={field.group()}>
+            <div mix={field()}>
+              <label for="label-checkout-comments" mix={field.label()}>
+                Comments
+              </label>
               <textarea
                 id="label-checkout-comments"
                 name="comments"
                 placeholder="Add any additional comments"
                 mix={[textarea(), styles.fixedSize]}
               />
-            </Field>
-          </FieldGroup>
-        </FieldSet>
-        <Field orientation="horizontal">
+            </div>
+          </div>
+        </fieldset>
+        <div mix={field({ orientation: 'horizontal' })}>
           <button type="submit" mix={button()}>
             Submit
           </button>
           <button type="button" mix={button({ variant: 'outline' })}>
             Cancel
           </button>
-        </Field>
+        </div>
         <p role="status" mix={styles.status}>
           {kept ? 'Nothing was sent. This example keeps the payment details on the page.' : ''}
         </p>
-      </FieldGroup>
+      </div>
     </form>
   )
 })
@@ -207,7 +211,7 @@ export function LabelRtl() {
 /** A label above the input it names. */
 export function LabelWithInput() {
   return () => (
-    <Field>
+    <div mix={field()}>
       <label for="label-demo-username" mix={label()}>
         Username
       </label>
@@ -218,30 +222,30 @@ export function LabelWithInput() {
         autocomplete="username"
         mix={input()}
       />
-    </Field>
+    </div>
   )
 }
 
 /** A disabled field dims its label with the input. */
 export function LabelDisabled() {
   return () => (
-    <Field disabled>
+    <div mix={field({ disabled: true })}>
       <label for="label-demo-disabled" mix={label()}>
         Workspace
       </label>
       <input id="label-demo-disabled" name="workspace" placeholder="Acme Labs" disabled mix={input()} />
-    </Field>
+    </div>
   )
 }
 
 /** A label above a textarea. */
 export function LabelWithTextarea() {
   return () => (
-    <Field>
+    <div mix={field()}>
       <label for="label-demo-message" mix={label()}>
         Message
       </label>
       <textarea id="label-demo-message" name="message" placeholder="Thanks for your order." mix={textarea()} />
-    </Field>
+    </div>
   )
 }

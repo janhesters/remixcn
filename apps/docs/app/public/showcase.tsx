@@ -31,7 +31,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '../../../../registry/ui/dropdown-menu.tsx'
-import { Field, FieldGroup } from '../../../../registry/ui/field.tsx'
+import { field } from '../../../../registry/ui/field.tsx'
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from '../../../../registry/ui/input-group.tsx'
 import { item } from '../../../../registry/ui/item.tsx'
 import { RadioGroup, RadioGroupItem } from '../../../../registry/ui/radio-group.tsx'
@@ -178,8 +178,8 @@ export const UiElements = clientEntry(import.meta.url, function UiElements(handl
           <button mix={button({ variant: 'secondary' })}>Secondary</button>
           <button mix={button({ variant: 'outline' })}>Outline</button>
         </div>
-        <FieldGroup>
-          <Field>
+        <div mix={field.group()}>
+          <div mix={field()}>
             <InputGroup>
               <InputGroupInput aria-label="Name" autocomplete="off" placeholder="Name" />
               <InputGroupAddon align="inline-end">
@@ -188,11 +188,11 @@ export const UiElements = clientEntry(import.meta.url, function UiElements(handl
                 </InputGroupText>
               </InputGroupAddon>
             </InputGroup>
-          </Field>
-          <Field>
+          </div>
+          <div mix={field()}>
             <textarea aria-label="Message" placeholder="Message" mix={[textarea(), styles.noResize]} />
-          </Field>
-        </FieldGroup>
+          </div>
+        </div>
         <div mix={styles.row}>
           <span mix={badge()}>Badge</span>
           <span mix={badge({ variant: 'secondary' })}>Secondary</span>

@@ -6,7 +6,7 @@ import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { button } from '#remixcn/ui/button.tsx'
-import { Field, FieldDescription, FieldLabel } from '#remixcn/ui/field.tsx'
+import { field } from '#remixcn/ui/field.tsx'
 import { NativeSelect, NativeSelectOption } from '#remixcn/ui/native-select.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -17,8 +17,10 @@ export const PinnedCurrency = clientEntry(import.meta.url, function PinnedCurren
 
   return () => (
     <div data-pinned="currency" mix={panelStyles}>
-      <Field>
-        <FieldLabel for="pinned-currency">Currency</FieldLabel>
+      <div mix={field()}>
+        <label for="pinned-currency" mix={field.label()}>
+          Currency
+        </label>
         <NativeSelect
           id="pinned-currency"
           name="currency"
@@ -35,10 +37,10 @@ export const PinnedCurrency = clientEntry(import.meta.url, function PinnedCurren
           </NativeSelectOption>
           <NativeSelectOption value="USD">USD</NativeSelectOption>
         </NativeSelect>
-        <FieldDescription id="pinned-currency-hint" data-value="currency">
+        <p id="pinned-currency-hint" data-value="currency" mix={field.description()}>
           The owner's value is {currency}.
-        </FieldDescription>
-      </Field>
+        </p>
+      </div>
       <button
         type="button"
         mix={[

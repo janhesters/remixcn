@@ -17,7 +17,7 @@ import {
   ComboboxList,
   ComboboxValue,
 } from '#remixcn/ui/combobox.tsx'
-import { Field, FieldGroup, FieldLabel } from '#remixcn/ui/field.tsx'
+import { field } from '#remixcn/ui/field.tsx'
 
 interface Choice {
   value: string
@@ -58,9 +58,11 @@ export const EmptyValueChoices = clientEntry(import.meta.url, function EmptyValu
 
   return () => (
     <form method="get" action="/echo" mix={formStyles}>
-      <FieldGroup>
-        <Field>
-          <FieldLabel for={statusId}>Status</FieldLabel>
+      <div mix={field.group()}>
+        <div mix={field()}>
+          <label for={statusId} mix={field.label()}>
+            Status
+          </label>
           <Combobox name="status" items={statuses} defaultValue={statuses[1]}>
             <ComboboxInput id={statusId} placeholder="Select a status" />
             <ComboboxContent>
@@ -68,9 +70,11 @@ export const EmptyValueChoices = clientEntry(import.meta.url, function EmptyValu
               <ChoiceList />
             </ComboboxContent>
           </Combobox>
-        </Field>
-        <Field>
-          <FieldLabel for={labelsId}>Labels</FieldLabel>
+        </div>
+        <div mix={field()}>
+          <label for={labelsId} mix={field.label()}>
+            Labels
+          </label>
           <Combobox name="labels" multiple items={labels} defaultValue={[labels[1]]}>
             <ComboboxChips>
               <ComboboxValue>
@@ -89,8 +93,8 @@ export const EmptyValueChoices = clientEntry(import.meta.url, function EmptyValu
               <ChoiceList />
             </ComboboxContent>
           </Combobox>
-        </Field>
-      </FieldGroup>
+        </div>
+      </div>
       <div mix={rowStyles}>
         <button type="submit" mix={button()}>
           Submit
@@ -122,9 +126,11 @@ export const ListedEmptyValueChoices = clientEntry(import.meta.url, function Lis
 
   return () => (
     <form method="get" action="/echo" mix={formStyles}>
-      <FieldGroup>
-        <Field>
-          <FieldLabel for={ownerId}>Owner</FieldLabel>
+      <div mix={field.group()}>
+        <div mix={field()}>
+          <label for={ownerId} mix={field.label()}>
+            Owner
+          </label>
           <Combobox name="owner" defaultValue={owners[1]}>
             <ComboboxInput id={ownerId} placeholder="Select an owner" />
             <ComboboxContent>
@@ -137,17 +143,19 @@ export const ListedEmptyValueChoices = clientEntry(import.meta.url, function Lis
               </ComboboxList>
             </ComboboxContent>
           </Combobox>
-        </Field>
-        <Field>
-          <FieldLabel for={dueId}>Due</FieldLabel>
+        </div>
+        <div mix={field()}>
+          <label for={dueId} mix={field.label()}>
+            Due
+          </label>
           <Combobox name="due" filteredItems={dues} defaultValue={dues[1]}>
             <ComboboxInput id={dueId} placeholder="Select a due date" />
             <ComboboxContent>
               <ChoiceList />
             </ComboboxContent>
           </Combobox>
-        </Field>
-      </FieldGroup>
+        </div>
+      </div>
       <div mix={rowStyles}>
         <button type="submit" mix={button()}>
           Submit

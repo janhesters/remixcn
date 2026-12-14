@@ -8,7 +8,7 @@ import type { Handle } from 'remix/component'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
-import { Field, FieldDescription, FieldGroup, FieldLabel } from '#remixcn/ui/field.tsx'
+import { field } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -95,9 +95,11 @@ export function SignupForm(handle: Handle<SignupFormProps>) {
               }),
             ]}
           >
-            <FieldGroup>
-              <Field>
-                <FieldLabel for="name">Full Name</FieldLabel>
+            <div mix={field.group()}>
+              <div mix={field()}>
+                <label for="name" mix={field.label()}>
+                  Full Name
+                </label>
                 <input
                   id="name"
                   name="name"
@@ -107,9 +109,11 @@ export function SignupForm(handle: Handle<SignupFormProps>) {
                   required
                   mix={input()}
                 />
-              </Field>
-              <Field>
-                <FieldLabel for="email">Email</FieldLabel>
+              </div>
+              <div mix={field()}>
+                <label for="email" mix={field.label()}>
+                  Email
+                </label>
                 <input
                   id="email"
                   name="email"
@@ -120,12 +124,14 @@ export function SignupForm(handle: Handle<SignupFormProps>) {
                   required
                   mix={input()}
                 />
-                <FieldDescription id="email-description">
+                <p id="email-description" mix={field.description()}>
                   We'll use this to contact you. We will not share your email with anyone else.
-                </FieldDescription>
-              </Field>
-              <Field>
-                <FieldLabel for="password">Password</FieldLabel>
+                </p>
+              </div>
+              <div mix={field()}>
+                <label for="password" mix={field.label()}>
+                  Password
+                </label>
                 <input
                   id="password"
                   name="password"
@@ -136,10 +142,14 @@ export function SignupForm(handle: Handle<SignupFormProps>) {
                   required
                   mix={input()}
                 />
-                <FieldDescription id="password-description">Must be at least 8 characters long.</FieldDescription>
-              </Field>
-              <Field>
-                <FieldLabel for="confirm-password">Confirm Password</FieldLabel>
+                <p id="password-description" mix={field.description()}>
+                  Must be at least 8 characters long.
+                </p>
+              </div>
+              <div mix={field()}>
+                <label for="confirm-password" mix={field.label()}>
+                  Confirm Password
+                </label>
                 <input
                   id="confirm-password"
                   name="confirm-password"
@@ -150,10 +160,12 @@ export function SignupForm(handle: Handle<SignupFormProps>) {
                   required
                   mix={input()}
                 />
-                <FieldDescription id="confirm-password-description">Please confirm your password.</FieldDescription>
-              </Field>
-              <FieldGroup>
-                <Field>
+                <p id="confirm-password-description" mix={field.description()}>
+                  Please confirm your password.
+                </p>
+              </div>
+              <div mix={field.group()}>
+                <div mix={field()}>
                   <button type="submit" disabled={!action && !listening} mix={button()}>
                     Create Account
                   </button>
@@ -169,12 +181,12 @@ export function SignupForm(handle: Handle<SignupFormProps>) {
                   <p role="status" mix={styles.status}>
                     {status}
                   </p>
-                  <FieldDescription mix={styles.signIn}>
+                  <p mix={[field.description(), styles.signIn]}>
                     Already have an account? <a href={signInHref}>Sign in</a>
-                  </FieldDescription>
-                </Field>
-              </FieldGroup>
-            </FieldGroup>
+                  </p>
+                </div>
+              </div>
+            </div>
           </form>
         </CardContent>
       </Card>

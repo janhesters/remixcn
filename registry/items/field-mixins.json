@@ -1,0 +1,8 @@
+{
+  "name": "field-mixins",
+  "type": "registry:lib",
+  "title": "Field mixins",
+  "description": "The field() mixin and its roles that Field exposes: the look and slots of fieldsets, legends, groups, fields, labels, descriptions, separators and errors on your native elements, with field.Context.",
+  "registryDependencies": ["@remixcn/field-wiring", "@remixcn/label", "@remixcn/styles"],
+  "files": [{ "path": "registry/lib/field-mixins.ts", "type": "registry:lib", "target": "@lib/field-mixins.ts" }]
+}

@@ -8,7 +8,7 @@ import type { Handle } from 'remix/component'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
 import { Card, CardContent } from '#remixcn/ui/card.tsx'
-import { Field, FieldDescription, FieldGroup, FieldLabel, FieldSeparator } from '#remixcn/ui/field.tsx'
+import { field } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 
 import { AppleIcon, CoverImage, GoogleIcon, MetaIcon } from '#remixcn/components/blocks/login-04/icons.tsx'
@@ -128,13 +128,15 @@ export function LoginForm(handle: Handle<LoginFormProps>) {
                 }),
               ]}
             >
-              <FieldGroup>
+              <div mix={field.group()}>
                 <div mix={styles.intro}>
                   <h1 mix={styles.title}>Welcome back</h1>
                   <p mix={styles.lead}>Login to your Acme Inc account</p>
                 </div>
-                <Field>
-                  <FieldLabel for={id('email')}>Email</FieldLabel>
+                <div mix={field()}>
+                  <label for={id('email')} mix={field.label()}>
+                    Email
+                  </label>
                   <input
                     id={id('email')}
                     name="email"
@@ -144,10 +146,12 @@ export function LoginForm(handle: Handle<LoginFormProps>) {
                     required
                     mix={input()}
                   />
-                </Field>
-                <Field>
+                </div>
+                <div mix={field()}>
                   <div mix={styles.labelRow}>
-                    <FieldLabel for={id('password')}>Password</FieldLabel>
+                    <label for={id('password')} mix={field.label()}>
+                      Password
+                    </label>
                     <a href={forgotPasswordHref} mix={styles.recover}>
                       Forgot your password?
                     </a>
@@ -160,17 +164,20 @@ export function LoginForm(handle: Handle<LoginFormProps>) {
                     required
                     mix={input()}
                   />
-                </Field>
-                <Field>
+                </div>
+                <div mix={field()}>
                   <button type="submit" disabled={!action && !listening} mix={button()}>
                     Login
                   </button>
                   <p role="status" mix={styles.status}>
                     {status}
                   </p>
-                </Field>
-                <FieldSeparator>Or continue with</FieldSeparator>
-                <Field mix={styles.providers}>
+                </div>
+                <div mix={field.separator()}>
+                  <hr />
+                  Or continue with
+                </div>
+                <div mix={[field(), styles.providers]}>
                   <button type="button" mix={[button({ variant: 'outline' }), provider('Apple')]}>
                     <AppleIcon />
                     <span mix={styles.label}>Login with Apple</span>
@@ -183,21 +190,21 @@ export function LoginForm(handle: Handle<LoginFormProps>) {
                     <MetaIcon />
                     <span mix={styles.label}>Login with Meta</span>
                   </button>
-                </Field>
-                <FieldDescription mix={styles.signUp}>
+                </div>
+                <p mix={[field.description(), styles.signUp]}>
                   Don't have an account? <a href={signUpHref}>Sign up</a>
-                </FieldDescription>
-              </FieldGroup>
+                </p>
+              </div>
             </form>
             <div aria-hidden="true" mix={styles.cover}>
               <CoverImage />
             </div>
           </CardContent>
         </Card>
-        <FieldDescription mix={styles.terms}>
+        <p mix={[field.description(), styles.terms]}>
           By clicking continue, you agree to our <a href={termsHref}>Terms of Service</a> and{' '}
           <a href={privacyHref}>Privacy Policy</a>.
-        </FieldDescription>
+        </p>
       </div>
     )
   }

@@ -20,7 +20,7 @@ import {
   CardHeader,
   CardTitle,
 } from '../../../../registry/ui/card.tsx'
-import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '../../../../registry/ui/field.tsx'
+import { field, FieldError } from '../../../../registry/ui/field.tsx'
 import { input } from '../../../../registry/ui/input.tsx'
 import { item } from '../../../../registry/ui/item.tsx'
 import { NativeSelect, NativeSelectOption } from '../../../../registry/ui/native-select.tsx'
@@ -615,9 +615,11 @@ export function MilestoneCard(handle: Handle<{ id: string; targetDate: string; l
           <CardDescription>Define your financial target and we'll help you pace your savings.</CardDescription>
         </CardHeader>
         <CardContent>
-          <FieldGroup>
-            <Field invalid={missingName}>
-              <FieldLabel for={`${id}-goal-name`}>Goal Name</FieldLabel>
+          <div mix={field.group()}>
+            <div mix={field({ invalid: missingName })}>
+              <label for={`${id}-goal-name`} mix={field.label()}>
+                Goal Name
+              </label>
               <input
                 id={`${id}-goal-name`}
                 autocomplete="off"
@@ -627,28 +629,32 @@ export function MilestoneCard(handle: Handle<{ id: string; targetDate: string; l
                 mix={[input(), collect(fields, 'name'), typed]}
               />
               {missingName ? <FieldError id={`${id}-goal-name-error`}>Enter a name for the goal.</FieldError> : null}
-            </Field>
+            </div>
             <div mix={styles.half}>
-              <Field>
-                <FieldLabel for={`${id}-target-amount`}>Target Amount</FieldLabel>
+              <div mix={field()}>
+                <label for={`${id}-target-amount`} mix={field.label()}>
+                  Target Amount
+                </label>
                 <input
                   id={`${id}-target-amount`}
                   autocomplete="off"
                   defaultValue="$15,000"
                   mix={[input(), collect(fields, 'amount')]}
                 />
-              </Field>
-              <Field>
-                <FieldLabel for={`${id}-target-date`}>Target Date</FieldLabel>
+              </div>
+              <div mix={field()}>
+                <label for={`${id}-target-date`} mix={field.label()}>
+                  Target Date
+                </label>
                 <input
                   id={`${id}-target-date`}
                   autocomplete="off"
                   defaultValue={targetDate}
                   mix={[input(), collect(fields, 'date')]}
                 />
-              </Field>
+              </div>
             </div>
-          </FieldGroup>
+          </div>
         </CardContent>
         <CardFooter mix={styles.footerStack}>
           <button mix={[button(), styles.full, on('click', create)]}>Create Goal</button>
@@ -713,9 +719,11 @@ export const PayoutThreshold = clientEntry(import.meta.url, function PayoutThres
           <CardAction>{dismiss.Button()}</CardAction>
         </CardHeader>
         <CardContent>
-          <FieldGroup>
-            <Field>
-              <FieldLabel for="showcase-currency">Preferred Currency</FieldLabel>
+          <div mix={field.group()}>
+            <div mix={field()}>
+              <label for="showcase-currency" mix={field.label()}>
+                Preferred Currency
+              </label>
               <NativeSelect
                 id="showcase-currency"
                 defaultValue="usd"
@@ -731,10 +739,12 @@ export const PayoutThreshold = clientEntry(import.meta.url, function PayoutThres
                   </NativeSelectOption>
                 ))}
               </NativeSelect>
-            </Field>
-            <Field>
+            </div>
+            <div mix={field()}>
               <div mix={styles.baseline}>
-                <FieldLabel id="showcase-payout-label">Minimum Payout Amount</FieldLabel>
+                <label id="showcase-payout-label" mix={field.label()}>
+                  Minimum Payout Amount
+                </label>
                 <span mix={css({ ...text('2xl'), fontWeight: 600, fontVariantNumeric: 'tabular-nums' })}>
                   {payoutAmount(currency, 2500)}
                 </span>
@@ -747,19 +757,21 @@ export const PayoutThreshold = clientEntry(import.meta.url, function PayoutThres
                 }
               />
               <div mix={styles.spread}>
-                <FieldDescription>{payoutAmount(currency, 50, false)} (MIN)</FieldDescription>
-                <FieldDescription>{payoutAmount(currency, 10000, false)} (MAX)</FieldDescription>
+                <p mix={field.description()}>{payoutAmount(currency, 50, false)} (MIN)</p>
+                <p mix={field.description()}>{payoutAmount(currency, 10000, false)} (MAX)</p>
               </div>
-            </Field>
-            <Field>
-              <FieldLabel for="showcase-payout-notes">Notes</FieldLabel>
+            </div>
+            <div mix={field()}>
+              <label for="showcase-payout-notes" mix={field.label()}>
+                Notes
+              </label>
               <textarea
                 id="showcase-payout-notes"
                 placeholder="Add any notes for this payout configuration..."
                 mix={[textarea(), styles.notes]}
               />
-            </Field>
-          </FieldGroup>
+            </div>
+          </div>
         </CardContent>
         <CardFooter mix={styles.footerStack}>
           <button mix={[button(), styles.full, on('click', save)]}>Save Threshold</button>
@@ -815,15 +827,17 @@ export const AccountAccess = clientEntry(import.meta.url, function AccountAccess
         <CardDescription>Update your credentials or re-authenticate.</CardDescription>
       </CardHeader>
       <CardContent>
-        <FieldGroup>
+        <div mix={field.group()}>
           {(
             [
               ['email', 'Email Address', 'email', 'artist@studio.example'],
               ['password', 'Sample Password', 'password', '\u2022'.repeat(16)],
             ] as const
           ).map(([name, label, type, placeholder]) => (
-            <Field key={name} invalid={invalid[name] === true}>
-              <FieldLabel for={`showcase-${name}`}>{label}</FieldLabel>
+            <div key={name} mix={field({ invalid: invalid[name] === true })}>
+              <label for={`showcase-${name}`} mix={field.label()}>
+                {label}
+              </label>
               <input
                 {...({ type } as Props<'input'>)}
                 id={`showcase-${name}`}
@@ -833,9 +847,9 @@ export const AccountAccess = clientEntry(import.meta.url, function AccountAccess
                 mix={[input(), collect(fields, name), typed(name)]}
               />
               {invalid[name] ? <FieldError id={`showcase-${name}-error`}>{accessErrors[name]}</FieldError> : null}
-            </Field>
+            </div>
           ))}
-        </FieldGroup>
+        </div>
       </CardContent>
       <CardFooter mix={styles.footerStackWide}>
         <button mix={[button(), styles.full, on('click', update)]}>

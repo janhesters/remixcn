@@ -7,7 +7,7 @@ import type { Handle } from 'remix/component'
 
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
-import { Field, FieldDescription, FieldGroup, FieldLabel, FieldSeparator } from '#remixcn/ui/field.tsx'
+import { field } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 
 import { AppleIcon, GalleryIcon, GoogleIcon } from '#remixcn/components/blocks/signup-05/icons.tsx'
@@ -114,7 +114,7 @@ export function SignupForm(handle: Handle<SignupFormProps>) {
             say(`Demo: nothing was sent. Your app would create an account for ${email} here.`)
           })}
         >
-          <FieldGroup>
+          <div mix={field.group()}>
             <div mix={styles.intro}>
               <a href="#" mix={styles.brand}>
                 <span mix={styles.logo}>
@@ -123,12 +123,14 @@ export function SignupForm(handle: Handle<SignupFormProps>) {
                 <span mix={styles.hidden}>Acme Inc.</span>
               </a>
               <h1 mix={styles.title}>Welcome to Acme Inc.</h1>
-              <FieldDescription mix={styles.signIn}>
+              <p mix={[field.description(), styles.signIn]}>
                 Already have an account? <a href={signInHref}>Sign in</a>
-              </FieldDescription>
+              </p>
             </div>
-            <Field>
-              <FieldLabel for="email">Email</FieldLabel>
+            <div mix={field()}>
+              <label for="email" mix={field.label()}>
+                Email
+              </label>
               <input
                 id="email"
                 name="email"
@@ -138,17 +140,20 @@ export function SignupForm(handle: Handle<SignupFormProps>) {
                 required
                 mix={input()}
               />
-            </Field>
-            <Field>
+            </div>
+            <div mix={field()}>
               <button type="submit" disabled={!action && !listening} mix={button()}>
                 Create Account
               </button>
               <p role="status" mix={styles.status}>
                 {status}
               </p>
-            </Field>
-            <FieldSeparator>Or</FieldSeparator>
-            <Field mix={styles.providers}>
+            </div>
+            <div mix={field.separator()}>
+              <hr />
+              Or
+            </div>
+            <div mix={[field(), styles.providers]}>
               <button type="button" mix={[button({ variant: 'outline' }), provider('Apple')]}>
                 <AppleIcon data-icon="inline-start" />
                 Continue with Apple
@@ -157,13 +162,13 @@ export function SignupForm(handle: Handle<SignupFormProps>) {
                 <GoogleIcon data-icon="inline-start" />
                 Continue with Google
               </button>
-            </Field>
-          </FieldGroup>
+            </div>
+          </div>
         </form>
-        <FieldDescription mix={styles.terms}>
+        <p mix={[field.description(), styles.terms]}>
           By clicking continue, you agree to our <a href={termsHref}>Terms of Service</a> and{' '}
           <a href={privacyHref}>Privacy Policy</a>.
-        </FieldDescription>
+        </p>
       </div>
     )
   }
