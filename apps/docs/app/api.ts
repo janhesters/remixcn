@@ -715,19 +715,25 @@ function takeFromLib(api: ModuleApi, load: ModuleLoader): ModuleApi {
     let rename = <T extends { name: string }>(entries: T[]) =>
       entries.filter((entry) => entry.name === original).map((entry) => ({ ...entry, name }))
     let mixins = rename(lib.mixins).map((mixin) => ({ ...mixin, from: mixin.from ?? from }))
+    // An event comes with its on…() listener, whichever of the two the module passes on first.
+    let matched = [
+      ...rename(lib.events),
+      ...lib.events.filter((event) => event.listener?.name === original && original === name),
+    ]
+    let events = matched.filter((event) => !api.events.some((known) => known.name === event.name))
     let taken = [
       ...mixins,
       ...rename(lib.namespaces),
       ...rename(lib.parts),
-      ...rename(lib.events),
+      ...events,
       ...rename(lib.functions),
       ...rename(lib.values),
     ]
-    if (taken.length === 0) throw new Error(`${from} exports no ${original}`)
+    if (taken.length === 0 && matched.length === 0) throw new Error(`${from} exports no ${original}`)
     api.mixins.push(...mixins)
     api.namespaces.push(...rename(lib.namespaces))
     api.parts.push(...rename(lib.parts))
-    api.events.push(...rename(lib.events))
+    api.events.push(...events)
     api.functions.push(...rename(lib.functions))
     api.values.push(...rename(lib.values))
   }
