@@ -48,6 +48,7 @@ shadcn's CLI asks before it replaces a file whose content differs, such as one t
 
 - Import an installed part through its alias, with its extension, as the docs' usage snippets do: `import { button } from '#remixcn/ui/button.tsx'`. shadcn's CLI keeps these imports, and the `package.json` imports resolve them. If TypeScript reports TS2877, `tsconfig.json` still sets `rewriteRelativeImportExtensions`: delete it.
 - Render your own native element and give it an entry's look and behavior through `mix`, such as `<button type="submit" mix={button({ variant: 'outline' })}>Save</button>` or `<a href="/invoices" mix={button()}>Invoices</a>`, which stays a link.
+- An entry with several parts gives each role as a mixin of its namespace, such as `<div mix={bubble.group()}><div mix={bubble({ align: 'end' })}><p mix={bubble.content()}>Is invoice 42 paid?</p><div role="img" aria-label="Reactions: thumbs up" mix={bubble.reactions()}>👍</div></div></div>` or `<div role="status" mix={marker()}><span mix={marker.icon()}><CheckIcon /></span><span mix={marker.content()}>Invoice 42 paid</span></div>`. https://remixcn.com/docs/components/bubble.md and https://remixcn.com/docs/components/marker.md show every example.
 - A component is a function that takes a `handle` and returns a render function: `function Total(handle: Handle) { return () => <p>…</p> }`.
 - Style with `css()` from `remix/component` and the `mix` prop, never with `className` utilities or Tailwind. Read the theme's tokens, such as `var(--primary)`, `var(--text-sm)` and `calc(var(--spacing) * 4)`.
 - Wrap only a part that handles browser events in `clientEntry(...)`, with props that serialize to JSON.
@@ -59,7 +60,7 @@ shadcn's CLI asks before it replaces a file whose content differs, such as one t
 - Colors keep shadcn's names in kebab case, such as `--background`, `--primary` and `--muted-foreground`. Each value is `light-dark(light, dark)`.
 - Change a token in the app's own stylesheet, linked after the theme, in the same `light-dark()` form.
 - `data-theme="light"` or `data-theme="dark"` on any element fixes the scheme inside it.
-- Override a component's style with a rule in `@layer app`, which beats every component.
+- Override a component's style with a rule in `@layer app`, which beats every component, or the style attribute. A `css()` in `mix` beats a look only when the page first renders it after the look's rule, so a shared one another element rendered first loses.
 
 https://remixcn.com/docs/theming.md has the details.
 
