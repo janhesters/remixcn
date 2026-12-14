@@ -1,0 +1,8 @@
+{
+  "name": "skeleton-mixin",
+  "type": "registry:lib",
+  "title": "Skeleton mixin",
+  "description": "The look behind skeleton(): a muted, rounded shape that pulses while content loads, still for reduced motion and drawn with a border in forced colors.",
+  "registryDependencies": ["@remixcn/licenses"],
+  "files": [{ "path": "registry/lib/skeleton-mixin.ts", "type": "registry:lib", "target": "@lib/skeleton-mixin.ts" }]
+}

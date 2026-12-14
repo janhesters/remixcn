@@ -83,7 +83,7 @@ import {
   SelectValue,
 } from '../../../../registry/ui/select.tsx'
 import { Separator } from '../../../../registry/ui/separator.tsx'
-import { Skeleton } from '../../../../registry/ui/skeleton.tsx'
+import { skeleton } from '../../../../registry/ui/skeleton.tsx'
 import { onSliderChange, SliderRoot } from '../../../../registry/ui/slider.tsx'
 import { ToggleGroup, ToggleGroupItem, toggleGroupChangeType } from '../../../../registry/ui/toggle-group.tsx'
 import { barRadius, canvasStyles as s, DismissButton, space, SummaryRow, text } from './canvas-01-kit.tsx'
@@ -506,19 +506,19 @@ export function LoadingCard() {
   return () => (
     <Card role="status" aria-busy="true" aria-label="Loading">
       <CardHeader>
-        <Skeleton mix={styles.skeletonTitle} />
-        <Skeleton mix={styles.skeletonLine} />
+        <div aria-hidden="true" mix={[skeleton(), styles.skeletonTitle]} />
+        <div aria-hidden="true" mix={[skeleton(), styles.skeletonLine]} />
       </CardHeader>
       <CardContent mix={s.column}>
-        <Skeleton mix={styles.skeletonMedia} />
+        <div aria-hidden="true" mix={[skeleton(), styles.skeletonMedia]} />
         <div mix={s.column2}>
-          <Skeleton mix={styles.skeletonFull} />
-          <Skeleton mix={styles.skeletonThreeQuarters} />
-          <Skeleton mix={styles.skeletonHalf} />
+          <div aria-hidden="true" mix={[skeleton(), styles.skeletonFull]} />
+          <div aria-hidden="true" mix={[skeleton(), styles.skeletonThreeQuarters]} />
+          <div aria-hidden="true" mix={[skeleton(), styles.skeletonHalf]} />
         </div>
         <div mix={styles.skeletonButtons}>
-          <Skeleton mix={styles.skeletonButton} />
-          <Skeleton mix={styles.skeletonButton} />
+          <div aria-hidden="true" mix={[skeleton(), styles.skeletonButton]} />
+          <div aria-hidden="true" mix={[skeleton(), styles.skeletonButton]} />
         </div>
       </CardContent>
     </Card>

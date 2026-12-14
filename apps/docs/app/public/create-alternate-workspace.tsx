@@ -56,7 +56,7 @@ import {
   SelectValue,
 } from '../../../../registry/ui/select.tsx'
 import { Separator } from '../../../../registry/ui/separator.tsx'
-import { Skeleton } from '../../../../registry/ui/skeleton.tsx'
+import { skeleton } from '../../../../registry/ui/skeleton.tsx'
 import { Spinner } from '../../../../registry/ui/spinner.tsx'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../../../registry/ui/tabs.tsx'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../../../registry/ui/tooltip.tsx'
@@ -741,20 +741,20 @@ export function SkeletonLoading() {
       <CardContent mix={styles.stack}>
         <span mix={styles.hidden}>Loading</span>
         <div mix={styles.skeletonHead}>
-          <Skeleton mix={styles.circle} />
+          <div aria-hidden="true" mix={[skeleton(), styles.circle]} />
           <div mix={styles.skeletonLines}>
-            <Skeleton mix={styles.line(4, '75%')} />
-            <Skeleton mix={styles.line(3, '50%')} />
+            <div aria-hidden="true" mix={[skeleton(), styles.line(4, '75%')]} />
+            <div aria-hidden="true" mix={[skeleton(), styles.line(3, '50%')]} />
           </div>
         </div>
         <div mix={styles.stack2}>
-          <Skeleton mix={styles.line(3, '100%')} />
-          <Skeleton mix={styles.line(3, '100%')} />
-          <Skeleton mix={styles.line(3, '80%')} />
+          <div aria-hidden="true" mix={[skeleton(), styles.line(3, '100%')]} />
+          <div aria-hidden="true" mix={[skeleton(), styles.line(3, '100%')]} />
+          <div aria-hidden="true" mix={[skeleton(), styles.line(3, '80%')]} />
         </div>
         <div mix={styles.row}>
-          <Skeleton mix={styles.line(8, space(20))} />
-          <Skeleton mix={styles.line(8, space(20))} />
+          <div aria-hidden="true" mix={[skeleton(), styles.line(8, space(20))]} />
+          <div aria-hidden="true" mix={[skeleton(), styles.line(8, space(20))]} />
         </div>
       </CardContent>
     </Card>

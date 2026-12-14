@@ -1433,7 +1433,8 @@
       "docs": "https://ui.shadcn.com/docs/components/base/skeleton",
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/examples/skeleton-example.tsx",
       "dependsOn": [
-        "theme"
+        "theme",
+        "skeleton-mixin"
       ],
       "upstreamImports": [
         "cn"
@@ -2207,6 +2208,21 @@
       ],
       "target": "registry/lib/field-wiring.tsx",
       "note": "Not shipped: it ships with the first entry that imports it, such as Field once it moves to mixins (R-1667). FieldContext shares one field's ids, and fieldLabel(), fieldControl(), fieldDescription() and fieldError() link the label, control, descriptions and errors in the server HTML and the browser, as Base UI's Field parts do. Native for, id and aria-describedby need none of it."
+    },
+    {
+      "name": "skeleton-mixin",
+      "title": "Skeleton mixin",
+      "kind": "helper",
+      "batch": 1,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/skeleton.tsx",
+      "dependsOn": [
+        "theme"
+      ],
+      "upstreamImports": [
+        "cn"
+      ],
+      "target": "registry/lib/skeleton-mixin.ts",
+      "note": "The look behind Skeleton's skeleton() mixin: shadcn's muted, rounded shape that pulses, still for reduced motion and drawn with a border in forced colors, with data-slot=\"skeleton\". It ships with Skeleton, whose public skeleton() delegates to it."
     }
   ],
   "patterns": [

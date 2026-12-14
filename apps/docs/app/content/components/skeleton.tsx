@@ -5,15 +5,17 @@ import { Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'skeleton',
   keywords: ['loading', 'placeholder', 'shimmer', 'pulse', 'busy'],
-  usage: `import { Skeleton } from '#remixcn/ui/skeleton.tsx'
+  usage: `import { skeleton } from '#remixcn/ui/skeleton.tsx'
 
 <p role="status" mix={css(visuallyHidden)}>Loading the invoice</p>
 <div aria-busy="true">
-  <Skeleton mix={css({ width: '12rem', height: '1rem' })} />
+  <div aria-hidden="true" mix={[skeleton(), css({ width: '12rem', height: '1rem' })]} />
 </div>`,
   usageNotes: () => (
     <P>
-      Size each skeleton with a <Code>css()</Code> in <Code>mix</Code>. Mark the region that loads{' '}
+      Size each shape with a <Code>css()</Code> or a style, and hide it with <Code>aria-hidden="true"</Code>. To change
+      its corners or color for sure, use the style attribute or a rule in <Code>@layer app</Code>: a shared{' '}
+      <Code>css()</Code> that first rendered before the look loses. Mark the region that loads{' '}
       <Code>aria-busy="true"</Code>, and say what loads in a status outside it.
     </P>
   ),
@@ -27,13 +29,12 @@ export const page = componentPage({
   },
   accessibility: () => (
     <List>
-      <li>A skeleton is hidden from assistive technology: it says nothing itself.</li>
       <li>
-        Keep the status outside the busy region: assistive technology may hold back changes inside it, so a status there
-        could be cleared before anyone hears it. The Reload example shows the whole cycle.
+        A shape says nothing: hide it with <Code>aria-hidden="true"</Code> and keep the status outside the busy region,
+        where assistive technology hears it. The Reload example shows the whole cycle.
       </li>
       <li>The pulse stops for reduced motion, and the shape stays visible in forced colors.</li>
     </List>
   ),
-  withoutJavaScript: () => <P>Skeleton is markup and styles: it pulses without a script.</P>,
+  withoutJavaScript: () => <P>It needs no script.</P>,
 })
