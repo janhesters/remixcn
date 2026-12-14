@@ -2,7 +2,7 @@
 
 These five catalog entries port shadcn/ui's Base UI components at the pinned commit to Remix 3 with native HTML. This page is their API reference, their composition notes, and their source and behavior map: what each upstream prop and behavior became, and what RemixCN leaves out and why.
 
-Their sources are `registry/ui/checkbox.tsx`, `radio-group.tsx`, `switch.tsx`, `toggle.tsx` and `toggle-group.tsx`. Each entry's copyable examples live in `registry/examples/<name>-example.tsx`, after shadcn's example of the same name. `bun run controls` serves them all on one page (http://localhost:4403/), and `bun run capture:controls` writes the screenshots in `docs/images/controls/`.
+Their sources are `registry/ui/checkbox.tsx`, `radio-group.tsx`, `switch.tsx`, `toggle.tsx` and `toggle-group.tsx`. Toggle and Toggle Group pass on the mixins of `registry/lib/toggle-mixins.ts` and `registry/lib/toggle-group-mixins.ts`. Each entry's copyable examples live in `registry/examples/<name>-example.tsx`, after shadcn's example of the same name. `bun run controls` serves them all on one page (http://localhost:4403/), and `bun run capture:controls` writes the screenshots in `docs/images/controls/`.
 
 ## How they run
 
@@ -11,15 +11,12 @@ Their sources are `registry/ui/checkbox.tsx`, `radio-group.tsx`, `switch.tsx`, `
 | Checkbox | `<input type="checkbox">` | Yes, except the mixed state and `uncheckedValue`, and a read-only box stays a stand-in |
 | Radio Group | Your `<input type="radio">`s with one name and `radio()`, in your `<div role="radiogroup">` or `<fieldset>` with `radioGroup()` | Yes. A read-only group locks the radios that aren't checked until its script runs, and a controlled group follows its owner once its script runs |
 | Switch | `<input type="checkbox" role="switch">` | Yes, except `uncheckedValue`, and a read-only switch stays a stand-in |
-| Toggle | `<button type="button" aria-pressed="true|false">` | Renders its state, but changes it only in the browser |
-| Toggle Group | `<div role="group">` around toggle buttons | Renders its state, but changes it and moves focus only in the browser |
+| Toggle | Your `<button>` with `toggle()`: `type="button"` and `aria-pressed="true|false"` | Renders its state, but changes it only in the browser |
+| Toggle Group | Your `<div>` with `toggleGroup.root()`, `role="group"`, around buttons with `toggleGroup.item()` | Renders its state, but changes it and moves focus only in the browser |
 
 Checkboxes, radios and switches are native form controls. Labels, Space, the radio arrow keys, `name`, `value`, `form`, `required`, `disabled`, form submission and form reset all come from the browser. Apart from `readOnly`, `uncheckedValue` and a controlled radio group's `value`, they handle no events, so they need no client entry.
 
-Toggle and Toggle Group handle clicks and keys, so they work once the browser runs them: inside a client entry of your app, as the examples are. They aren't client entries themselves, for two reasons found in `remix@3.0.0`:
-
-- A client entry's props must serialize to JSON. Mixins and handlers don't, so an entry couldn't take the caller's `mix`.
-- The server renders the component children of a client entry to static HTML before it serializes them. A Toggle Group entry would hydrate with frozen items. Inside a client entry of the app, the items stay live.
+Toggle and Toggle Group are mixins on the buttons and the group element you render (R-1667). They handle clicks and keys, so they work once the browser runs them: inside a client entry of your app, as the examples are. A mixin is never a client entry, and `toggleGroup.Context` holds live children, which the server would render to static HTML inside an entry, so the client entry is yours.
 
 Before the browser runs them, every toggle shows its server-rendered pressed state and every toggle group item is in the tab order. A toggle never submits a form: its type is always `button`.
 
@@ -33,7 +30,7 @@ A native checkbox submits nothing while it's unchecked, so a form action can't t
 
 ## Composing
 
-Every part takes the props of its element and forwards them, with `mix`, to the native element the user interacts with: the input of a Checkbox or Switch, the button of a Toggle or Toggle Group Item, and the `group` of a Toggle Group. So the caller's `css()`, `on()`, `ref()` and other mixins act on that element.
+Checkbox and Switch take the props of their element and forward them, with `mix`, to the native input the user interacts with. Radio Group, Toggle and Toggle Group need no forwarding: you render the radios, the buttons and the group element, so your own attributes, `css()`, `on()`, `ref()` and other mixins sit on them beside `radio()`, `radioGroup()`, `toggle()`, `toggleGroup.root()` and `toggleGroup.item()`.
 
 Native events replace shadcn's change callbacks:
 
@@ -42,8 +39,8 @@ import { on } from 'remix/component'
 
 import { Checkbox } from './ui/checkbox.tsx'
 import { radio, radioGroup } from './ui/radio-group.tsx'
-import { Toggle, toggleChangeType } from './ui/toggle.tsx'
-import { ToggleGroup, ToggleGroupItem, toggleGroupChangeType } from './ui/toggle-group.tsx'
+import { onToggleChange, toggle } from './ui/toggle.tsx'
+import { onToggleGroupChange, toggleGroup } from './ui/toggle-group.tsx'
 
 <Checkbox mix={on('change', (event) => save(event.currentTarget.checked))} />
 
@@ -56,19 +53,21 @@ import { ToggleGroup, ToggleGroupItem, toggleGroupChangeType } from './ui/toggle
   <label><input type="radio" name="period" value="yearly" mix={radio()} /> Yearly</label>
 </div>
 
-<Toggle mix={on(toggleChangeType, (event) => setBold(event.pressed))} aria-label="Bold" />
+<button aria-label="Bold" mix={[toggle(), onToggleChange((event) => setBold(event.pressed))]} />
 
-<ToggleGroup mix={on(toggleGroupChangeType, (event) => setFilter(event.value))} aria-label="Status">
-  <ToggleGroupItem value="open">Open</ToggleGroupItem>
-  <ToggleGroupItem value="paid">Paid</ToggleGroupItem>
-</ToggleGroup>
+<toggleGroup.Context>
+  <div aria-label="Status" mix={[toggleGroup.root(), onToggleGroupChange((event) => setFilter(event.value))]}>
+    <button mix={toggleGroup.item({ value: 'open' })}>Open</button>
+    <button mix={toggleGroup.item({ value: 'paid' })}>Paid</button>
+  </div>
+</toggleGroup.Context>
 ```
 
-`ToggleChangeEvent` and `ToggleGroupChangeEvent` bubble, so an ancestor can listen too. Both are cancelable: `event.preventDefault()` keeps the current state of an uncontrolled toggle or group. A controlled one (`pressed`, `value`) changes only when its owner renders the new value.
+`ToggleChangeEvent` and `ToggleGroupChangeEvent` bubble, so an ancestor can listen too: `onToggleChange()` and `onToggleGroupChange()` listen on the element they're mixed into. A toggle group's event starts at the pressed item, so `event.target` names it. Both are cancelable: `event.preventDefault()` keeps the current state of an uncontrolled toggle or group, and so does a click handler earlier in the button's `mix` that cancels the press. A controlled one (`pressed`, `value`) changes only when its owner renders the new value.
 
 A controlled checkbox, switch or radio group (`checked`, and for the group also `radioGroup({ value })`) works the same way: its owner reads the `change` event and renders the new value. When the owner keeps the old value, Remix puts a controlled checkbox or switch back, and the radio group checks the radio of its value again. A form reset restores the defaults (`defaultChecked`, `defaultValue`), so a form with controlled controls listens to its `reset` event.
 
-Style a part with `mix={css(...)}`, a `class`, or a rule in `@layer app`, as `AGENTS.md` describes. `toggleStyles({ variant, size })` returns a toggle's style object, so another element can look like a toggle.
+Style a part with `mix={css(...)}`, a `class`, or a rule in `@layer app`, as `AGENTS.md` describes. `toggle()` and `toggleGroup.root()` return their look's rule first, so a `css()` made for your element and mixed in after them wins. `toggleStyles({ variant, size })` returns a toggle's style object, so another element can look like a toggle.
 
 ## API
 
@@ -107,26 +106,28 @@ Each mixin returns its look's rule first, so a `css()` you mix in after it wins.
 
 ### Toggle
 
-`Toggle` takes the props of `<button>` except `type` and `aria-pressed`, plus:
+`toggle(options?)` goes on a native `<button>`. Its options:
 
-| Prop | Type | Default |
+| Option | Type | Default |
 | --- | --- | --- |
 | `pressed` | `boolean` | not set: the toggle keeps its own state |
 | `defaultPressed` | `boolean` | `false` |
 | `variant` | `'default' \| 'outline'` | `'default'` |
 | `size` | `'default' \| 'sm' \| 'lg'` | `'default'` |
 
-It also exports `toggleStyles`, `ToggleChangeEvent` and `toggleChangeType` (`'remixcn:toggle-change'`). It renders `data-slot="toggle"`, `data-state="on|off"`, `data-variant` and `data-size`.
+It renders `type="button"`, `aria-pressed`, `data-slot="toggle"`, `data-state="on|off"`, `data-variant` and `data-size`. The entry also exports `toggleStyles`, `ToggleChangeEvent` (`'remixcn:toggle-change'`, with `pressed`) and `onToggleChange()`. The button's own `disabled` or `aria-disabled="true"` stops it.
+
+Remix UI's `toggle()` makes a switch. RemixCN's follows Base UI's Toggle: a pressed button, not `role="switch"`. For an on and off setting in a form, use Switch.
 
 ### Toggle Group
 
-`ToggleGroup` takes the props of `<div>` except `role`, plus:
+`toggleGroup.Context` holds the state its root and items share and renders nothing. Its props:
 
 | Prop | Type | Default |
 | --- | --- | --- |
+| `type` | `'single' \| 'multiple'` | `'single'` |
 | `value` | `string[]` | not set: the group keeps its own value |
 | `defaultValue` | `string[]` | `[]` |
-| `multiple` | `boolean` | `false` |
 | `disabled` | `boolean` | `false` |
 | `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` |
 | `loopFocus` | `boolean` | `true` |
@@ -134,7 +135,9 @@ It also exports `toggleStyles`, `ToggleChangeEvent` and `toggleChangeType` (`'re
 | `size` | `'default' \| 'sm' \| 'lg'` | not set: each item keeps its own |
 | `spacing` | `number`, in spacing steps | `2`; `0` joins the items into one bar |
 
-`ToggleGroupItem` takes the props of `<button>` except `type`, `aria-pressed` and `value`, plus `value` (required), `variant` and `size`. It also exports `ToggleGroupChangeEvent` and `toggleGroupChangeType` (`'remixcn:toggle-group-change'`).
+`toggleGroup.root()` goes on the element around the items, usually a `<div>`: `role="group"` unless you give it another role, `data-slot="toggle-group"`, `data-orientation`, `data-spacing`, `data-variant`, `data-size`, `data-multiple` and `data-disabled`, and the roving tab stop.
+
+`toggleGroup.item({ value, variant?, size? })` goes on each native `<button>`: `type="button"`, `value`, `aria-pressed`, `data-slot="toggle-group-item"`, `data-state`, `data-variant`, `data-size`, `data-spacing` and `data-orientation`, and `disabled` while the group is. The group's variant and size win over the item's own. The entry also exports `ToggleGroupChangeEvent` (`'remixcn:toggle-group-change'`, with `value`) and `onToggleGroupChange()`.
 
 ## Source and behavior map
 
@@ -191,11 +194,12 @@ Upstream: `apps/v4/registry/bases/base/ui/<name>.tsx`, its example and the `cn-*
 
 | Upstream | RemixCN |
 | --- | --- |
-| `Toggle`, a `<button>` with `aria-pressed` | A `<button type="button">` with a literal `aria-pressed="true"` or `"false"`. Remix renders a boolean `aria-pressed` as an empty attribute, so the component writes the string |
-| `pressed`, `defaultPressed`, `disabled` | The same. `aria-disabled="true"` also stops a toggle |
-| `onPressedChange` | `ToggleChangeEvent`, bubbling and cancelable |
+| `Toggle`, a `<button>` with `aria-pressed` | `toggle()` on the caller's `<button>`: `type="button"` and a literal `aria-pressed="true"` or `"false"`. Remix renders a boolean `aria-pressed` as an empty attribute, so the mixin writes the string |
+| `pressed`, `defaultPressed` | The same options of `toggle()` |
+| `disabled` | The button's own `disabled`. `aria-disabled="true"` also stops a toggle |
+| `onPressedChange` | `ToggleChangeEvent`, bubbling and cancelable, with `onToggleChange()` |
 | `value` | The native `value` of the button. It identifies a toggle and is never submitted |
-| `variant`, `size` and `toggleVariants` | `variant`, `size` and `toggleStyles()` |
+| `variant`, `size` and `toggleVariants` | The `variant` and `size` options, and `toggleStyles()` |
 | `aria-pressed:bg-muted` | The muted background, plus a 2px bar along the bottom edge, so the state doesn't rest on color. In forced colors the bar is a thick highlight border |
 | `has-data-[icon=inline-start]` padding | Not ported: the icon slots belong to Button, which lands with Button's own ticket |
 
@@ -203,10 +207,12 @@ Upstream: `apps/v4/registry/bases/base/ui/<name>.tsx`, its example and the `cn-*
 
 | Upstream | RemixCN |
 | --- | --- |
-| `ToggleGroup`, a `<div role="group">` | The same element, with `data-orientation`, `data-spacing`, `data-variant`, `data-size`, `data-multiple` and `data-disabled` |
-| `value`, `defaultValue`, `multiple`, `disabled`, `orientation`, `loopFocus` | The same. In single mode, pressing the pressed item releases it, as in Base UI |
-| `onValueChange` | `ToggleGroupChangeEvent`, bubbling and cancelable |
-| `variant`, `size`, `spacing` from a React context | The same props, read through Remix's `handle.context`. The group's variant and size win over an item's own |
+| `ToggleGroup`, a `<div role="group">` | `toggleGroup.Context` for the state, and `toggleGroup.root()` on the caller's `<div>`, with `role="group"`, `data-orientation`, `data-spacing`, `data-variant`, `data-size`, `data-multiple` and `data-disabled` |
+| `ToggleGroupItem` | `toggleGroup.item({ value })` on the caller's `<button>` |
+| `value`, `defaultValue`, `disabled`, `orientation`, `loopFocus` | The same props of `toggleGroup.Context`. In single mode, pressing the pressed item releases it, as in Base UI |
+| `multiple` | `type="multiple"`, as R-1667's judged API names it; `type="single"` is the default |
+| `onValueChange` | `ToggleGroupChangeEvent`, bubbling from the pressed item and cancelable, with `onToggleGroupChange()` |
+| `variant`, `size`, `spacing` from a React context | The same props of `toggleGroup.Context`, which the items read through Remix's context. The group's variant and size win over an item's own |
 | Base UI's composite focus | The shared `rovingFocus` helper of `registry/lib/composite.ts`. One tab stop: the last focused item, else the first pressed, else the first one that can take focus. The arrow keys of the orientation move between those items, mirrored in right-to-left text, with Home and End, and wrap unless `loopFocus` is false. Disabled, inert and hidden items are skipped, also when a component below the group changes them. The tab stop is checked again before Tab moves focus, so a style sheet that hides an item can't keep Tab out. Nested groups keep their own focus |
 | Joined items (`spacing={0}`) with `rounded-l-md`, `border-l-0` | Logical corners and borders, so the bar is also right in right-to-left text |
 
