@@ -4,18 +4,27 @@ import { Code, List, P } from '../../ui.tsx'
 
 export const page = componentPage({
   name: 'toggle',
-  keywords: ['pressed', 'toggle button', 'bold', 'formatting', 'aria-pressed', 'toggleStyles'],
-  usage: `import { on } from 'remix/component'
-import { Toggle, toggleChangeType } from '#remixcn/ui/toggle.tsx'
+  keywords: ['pressed', 'toggle button', 'bold', 'formatting', 'aria-pressed', 'toggleStyles', 'onToggleChange'],
+  usage: `import { onToggleChange, toggle } from '#remixcn/ui/toggle.tsx'
 
-<Toggle aria-label="Bold" mix={on(toggleChangeType, (event) => setBold(event.pressed))}>
+<button
+  aria-label="Bold"
+  mix={[toggle({ defaultPressed: true, variant: 'outline' }), onToggleChange((event) => setBold(event.pressed))]}
+>
   <BoldIcon />
-</Toggle>`,
+</button>`,
   usageNotes: () => (
-    <P>
-      Toggle handles presses, so render it inside a client entry of your app. It isn't an entry itself, so it can take
-      your mixins. <Code>pressed</Code> makes it controlled: it changes only when its owner renders the new value.
-    </P>
+    <>
+      <P>
+        <Code>toggle()</Code> makes the button you render a toggle. It handles presses, so render the button inside a
+        client entry of your app. <Code>pressed</Code> makes it controlled: it changes only when its owner renders the
+        new value.
+      </P>
+      <P>
+        Remix UI also has a <Code>toggle()</Code>, which makes a switch. This one is Base UI's Toggle: a button with{' '}
+        <Code>aria-pressed</Code>, not a <Code>role="switch"</Code>. For an on and off setting in a form, use Switch.
+      </P>
+    </>
   ),
   examples: {
     // Base UI's demo leads, then its examples in its order, then RemixCN's own (#242).
@@ -37,7 +46,8 @@ import { Toggle, toggleChangeType } from '#remixcn/ui/toggle.tsx'
   accessibility: () => (
     <List>
       <li>
-        A <Code>{'<button type="button">'}</Code> with <Code>aria-pressed="true"</Code> or <Code>"false"</Code>.
+        Your <Code>{'<button>'}</Code> gets <Code>type="button"</Code> and <Code>aria-pressed="true"</Code> or{' '}
+        <Code>"false"</Code>, also in the server's HTML. Name an icon-only toggle with <Code>aria-label</Code>.
       </li>
       <li>
         A pressed toggle shows a bar along its bottom edge besides the muted background, so the state doesn't rest on

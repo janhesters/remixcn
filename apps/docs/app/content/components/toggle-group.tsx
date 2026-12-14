@@ -4,19 +4,22 @@ import { Code, List, P } from '../../ui.tsx'
 
 export const page = componentPage({
   name: 'toggle-group',
-  keywords: ['segmented control', 'toolbar', 'alignment', 'filter', 'pressed'],
-  usage: `import { on } from 'remix/component'
-import { ToggleGroup, ToggleGroupItem, toggleGroupChangeType } from '#remixcn/ui/toggle-group.tsx'
+  keywords: ['segmented control', 'toolbar', 'alignment', 'filter', 'pressed', 'onToggleGroupChange'],
+  usage: `import { onToggleGroupChange, toggleGroup } from '#remixcn/ui/toggle-group.tsx'
 
-<ToggleGroup aria-label="Status" mix={on(toggleGroupChangeType, (event) => setFilter(event.value))}>
-  <ToggleGroupItem value="open">Open</ToggleGroupItem>
-  <ToggleGroupItem value="paid">Paid</ToggleGroupItem>
-</ToggleGroup>`,
+<toggleGroup.Context type="multiple">
+  <div aria-label="Format" mix={[toggleGroup.root(), onToggleGroupChange((event) => setFormat(event.value))]}>
+    <button mix={toggleGroup.item({ value: 'bold' })}>B</button>
+    <button mix={toggleGroup.item({ value: 'italic' })}>I</button>
+  </div>
+</toggleGroup.Context>`,
   usageNotes: () => (
     <P>
-      Render it inside a client entry of your app, which keeps its items live. In single mode, pressing an item releases
-      the others; <Code>multiple</Code> lets several stay pressed. <Code>spacing={'{0}'}</Code> joins the items into one
-      bar.
+      <Code>toggleGroup.Context</Code> holds the value, the mode and the look its parts share, and renders nothing.{' '}
+      <Code>toggleGroup.root()</Code> makes your element the group, and <Code>toggleGroup.item()</Code> makes each
+      button one of its toggles. Render them inside a client entry of your app, which keeps the items live. In single
+      mode, pressing an item releases the others; <Code>type="multiple"</Code> lets several stay pressed.{' '}
+      <Code>spacing={'{0}'}</Code> joins the items into one bar.
     </P>
   ),
   examples: {
@@ -40,8 +43,8 @@ import { ToggleGroup, ToggleGroupItem, toggleGroupChangeType } from '#remixcn/ui
   accessibility: () => (
     <List>
       <li>
-        The group has the <Code>group</Code> role and each item <Code>aria-pressed</Code>. Name the group with{' '}
-        <Code>aria-label</Code>.
+        The root has the <Code>group</Code> role, unless you give it another, and each item <Code>aria-pressed</Code>,
+        also in the server's HTML. Name the group with <Code>aria-label</Code> or <Code>aria-labelledby</Code>.
       </li>
       <li>Disabled, inert and hidden items are skipped, and nested groups keep their own focus.</li>
     </List>
