@@ -5,16 +5,18 @@ import { Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'avatar',
   keywords: ['profile', 'image', 'picture', 'initials', 'fallback', 'user', 'group'],
-  usage: `import { Avatar, AvatarFallback, AvatarImage } from '#remixcn/ui/avatar.tsx'
+  usage: `import { avatar } from '#remixcn/ui/avatar.tsx'
 
-<Avatar>
-  <AvatarImage src="/avatars/ada.png" alt="Ada Lovelace" />
-  <AvatarFallback>AL</AvatarFallback>
-</Avatar>`,
+<span mix={avatar()}>
+  <img src="/avatars/ada.png" alt="Ada Lovelace" mix={avatar.image()} />
+  <span mix={avatar.fallback()}>AL</span>
+</span>`,
   usageNotes: () => (
     <P>
-      The fallback shows while the image loads and when it fails. <Code>srcset</Code>, <Code>sizes</Code>,{' '}
-      <Code>loading</Code> and <Code>referrerpolicy</Code> reach the image.
+      You render the elements, and the mixins give them the avatar's look. The image's <Code>src</Code>,{' '}
+      <Code>alt</Code>, <Code>srcset</Code>, <Code>sizes</Code> and <Code>loading</Code> stay yours. Once your client
+      entry runs, the image writes <Code>data-image-status</Code> on itself and the avatar, and CSS shows the fallback
+      while it loads and when it fails, with no Context. <Code>onAvatarStatus()</Code> hears each status.
     </P>
   ),
   examples: {
@@ -36,8 +38,8 @@ export const page = componentPage({
   accessibility: () => (
     <List>
       <li>
-        Until the image loads, it's hidden and the fallback names the avatar. A loaded image is named by its{' '}
-        <Code>alt</Code> text, and the fallback leaves.
+        The <Code>alt</Code> text stays yours. A loaded image is named by it, and the fallback hides. Until then, the
+        image is <Code>aria-hidden</Code> and the fallback names the avatar, so each avatar reads one name.
       </li>
       <li>Fallback and count text are 4.5:1 or more in both themes.</li>
       <li>The badge stays visible in forced colors and sits in the end corner in right-to-left text.</li>
@@ -45,8 +47,11 @@ export const page = componentPage({
   ),
   withoutJavaScript: () => (
     <P>
-      The server renders the fallback. Without a script, the fallback names the avatar and the box keeps its size; the
-      browser shows the loaded image once the avatar runs inside your client entry.
+      The server renders the image over the fallback, which names the avatar. A photo that loads covers it, and one that
+      fails shows it. The box keeps its size either way.
     </P>
   ),
+  replaces: [
+    ['@base-ui/react', 'The mixins on your own native elements, with the status in CSS, in place of a Context.'],
+  ],
 })

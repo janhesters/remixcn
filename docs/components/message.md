@@ -9,15 +9,15 @@ One row of a conversation: an avatar beside a header, the message surface, and a
 ## Usage
 
 ```tsx
-import { Avatar, AvatarFallback } from '#remixcn/ui/avatar.tsx'
+import { avatar } from '#remixcn/ui/avatar.tsx'
 import { Bubble, BubbleContent } from '#remixcn/ui/bubble.tsx'
 import { Message, MessageAvatar, MessageContent, MessageFooter, MessageHeader } from '#remixcn/ui/message.tsx'
 
 <Message>
   <MessageAvatar>
-    <Avatar>
-      <AvatarFallback>OL</AvatarFallback>
-    </Avatar>
+    <span mix={avatar()}>
+      <span mix={avatar.fallback()}>OL</span>
+    </span>
   </MessageAvatar>
   <MessageContent>
     <MessageHeader>Olivia</MessageHeader>
