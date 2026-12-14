@@ -506,7 +506,7 @@ const settingsReply = `Install Dialog, then open it from the gear button in site
 npx shadcn@latest add @remixcn/dialog
 \`\`\`
 
-Wrap the button in a <DialogTrigger> and put the settings form in <DialogContent>. Focus moves into the dialog when it opens, and Esc closes it.`
+Mix dialog.trigger() into the gear button, and put the settings form in a <dialog> with dialog.content(). Focus moves into the dialog when it opens, and Esc closes it.`
 const otherReply = `This demo only knows one answer, so here it is again for your question.
 
 ${settingsReply}`

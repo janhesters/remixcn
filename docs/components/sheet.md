@@ -40,11 +40,11 @@ import {
 
 ### `Sheet`, `SheetTrigger`, `SheetClose`
 
-`Dialog`, `DialogTrigger` and `DialogClose`, with the `sheet-trigger` and `sheet-close` slots. A sheet can be modal or not, controlled or not, and nested, exactly as a dialog.
+`Sheet` takes `dialog.Context`'s props, with `onOpenChange` and `onOpenChangeComplete`, which hear the sheet's own `DialogChangeEvent` and `DialogChangeCompleteEvent`. `SheetTrigger` and `SheetClose` are native buttons with `dialog.trigger()` and `dialog.close()`, with the `sheet-trigger` and `sheet-close` slots. A sheet can be modal or not, controlled or not, and nested, exactly as a dialog.
 
 ### `SheetContent`
 
-The sheet along one edge of the screen. Takes the props of `DialogPopup`, and:
+The sheet along one edge of the screen, a native `<dialog>` with `dialog.surface()`, through `dialog.Portal`. It takes every prop of `<dialog>` except `open` and `id`, Dialog's `initialFocus` and `finalFocus`, and:
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |

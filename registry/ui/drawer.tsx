@@ -7,15 +7,15 @@ import type { Handle, MixinFactory, Props, RemixNode } from 'remix/component'
 
 import { mergeStyles, transition } from '#remixcn/lib/styles.ts'
 import type { Styles } from '#remixcn/lib/styles.ts'
-import { Dialog, DialogClose, DialogPopup, DialogTrigger, getDialogContext } from '#remixcn/ui/dialog.tsx'
+import { dialog, dialogCallbacks, getDialogState } from '#remixcn/ui/dialog.tsx'
 import type {
+  DialogButtonProps,
+  DialogCallbacks,
   DialogChangeDetails,
   DialogChangeReason,
-  DialogCloseProps,
-  DialogContext,
-  DialogPopupProps,
-  DialogProps,
-  DialogTriggerProps,
+  DialogContextProps,
+  DialogState,
+  DialogSurfaceOptions,
 } from '#remixcn/ui/dialog.tsx'
 
 // A Drawer is a Dialog along one edge of the screen that follows the
@@ -324,7 +324,7 @@ export interface DrawerSnapPointChangeDetails {
   readonly isCanceled: boolean
 }
 
-export interface DrawerProps extends Omit<DialogProps, 'role'> {
+export interface DrawerProps extends DialogContextProps, DialogCallbacks {
   /** The direction a swipe closes the drawer, which is the edge it sits on (defaults to `down`). Physical, so `right` stays right in right-to-left text. */
   swipeDirection?: DrawerSwipeDirection
   /** Heights a vertical drawer settles at, from small to large or in any order. */
@@ -368,6 +368,8 @@ export interface DrawerContext {
   report(popup: HTMLElement | null, open: boolean, height: number): void
   /** A drawer nested inside this one tells it how deep its open stack is, and its frontmost height. */
   reportNested(id: string, depth: number, height: number): void
+  /** DrawerContent passes on its dialog's changes. */
+  callbacks: Required<DialogCallbacks>
 }
 
 /** The context of the nearest Drawer. Throws when `part` sits outside one. */
@@ -457,7 +459,6 @@ export function Drawer(handle: Handle<DrawerProps, DrawerContext>) {
     let {
       open,
       defaultOpen,
-      onOpenChangeComplete,
       modal,
       disablePointerDismissal,
       swipeDirection = 'down',
@@ -492,31 +493,36 @@ export function Drawer(handle: Handle<DrawerProps, DrawerContext>) {
         if (!handle.signal.aborted) void handle.update()
         propagate()
       },
+      callbacks: { onOpenChange, onOpenChangeComplete: (isOpen) => handle.props.onOpenChangeComplete?.(isOpen) },
     })
 
     return (
-      <Dialog
+      <dialog.Context
         open={open}
         defaultOpen={defaultOpen}
-        onOpenChange={onOpenChange}
-        onOpenChangeComplete={onOpenChangeComplete}
         modal={modal}
         disablePointerDismissal={disablePointerDismissal}
       >
         {children}
-      </Dialog>
+      </dialog.Context>
     )
   }
 }
 
 /** A native button that opens the drawer. Unstyled; give it a look with `button()`. */
-export function DrawerTrigger(handle: Handle<DialogTriggerProps>) {
-  return () => <DialogTrigger data-slot="drawer-trigger" {...handle.props} />
+export function DrawerTrigger(handle: Handle<DialogButtonProps>) {
+  return () => {
+    let { mix, ...props } = handle.props
+    return <button data-slot="drawer-trigger" {...props} mix={[mix, dialog.trigger()]} />
+  }
 }
 
 /** A native button that closes the drawer. Unstyled; give it a look with `button()`. */
-export function DrawerClose(handle: Handle<DialogCloseProps>) {
-  return () => <DialogClose data-slot="drawer-close" {...handle.props} />
+export function DrawerClose(handle: Handle<DialogButtonProps>) {
+  return () => {
+    let { mix, ...props } = handle.props
+    return <button data-slot="drawer-close" {...props} mix={[mix, dialog.close()]} />
+  }
 }
 
 /**
@@ -868,7 +874,7 @@ function scrollRoom(element: Element, axis: Axis) {
 interface GestureOptions {
   open: boolean
   drawer: DrawerContext
-  setOpen: DialogContext['setOpen']
+  setOpen: DialogState['setOpen']
   /** Called right after the dialog opened, before the focus scope's first frame. */
   onOpen?: () => void
 }
@@ -1307,9 +1313,20 @@ const drawerGesture: MixinFactory<HTMLDialogElement, [options: GestureOptions]> 
       event.stopPropagation()
     }
 
+    let awaitingShow = false
     function sync() {
       if (!host) return
       let { open } = options
+      if (open && !wasOpen && !host.open && !awaitingShow) {
+        // The dialog's own mixins show it after this task: measure it once it shows, so its first
+        // measurement isn't a resize that skips its slide.
+        awaitingShow = true
+        queueMicrotask(() => {
+          sync()
+          awaitingShow = false
+        })
+        return
+      }
       if (open && !wasOpen) {
         options.onOpen?.()
         directional = CSS.supports('touch-action', 'pan-down')
@@ -1446,7 +1463,7 @@ const drawerGesture: MixinFactory<HTMLDialogElement, [options: GestureOptions]> 
   { ssr: false },
 )
 
-export interface DrawerContentProps extends DialogPopupProps {}
+export interface DrawerContentProps extends Omit<Props<'dialog'>, 'open' | 'id'>, DialogSurfaceOptions {}
 
 /**
  * The drawer itself: a native <dialog> along the edge its root's
@@ -1470,41 +1487,45 @@ export function DrawerContent(handle: Handle<DrawerContentProps>) {
 
   return () => {
     let drawer = getDrawerContext(handle, 'DrawerContent')
-    let dialog = getDialogContext(handle, 'DrawerContent')
-    let { initialFocus, mix, children, ...props } = handle.props
+    let state = getDialogState(handle, 'DrawerContent')
+    let { initialFocus, finalFocus, mix, children, ...props } = handle.props
     let { swipeDirection, snapPoints, snapPoint } = drawer
     let snaps = (snapPoints?.length ?? 0) > 0
 
     return (
-      <DialogPopup
-        data-slot="drawer-popup"
-        data-swipe-direction={swipeDirection}
-        data-swipe-axis={axisOf(swipeDirection)}
-        data-snap-points={snaps ? '' : undefined}
-        data-expanded={snaps && Object.is(snapPoint, 1) ? '' : undefined}
-        data-nested-drawer-open={drawer.nestedOpen > 0 ? '' : undefined}
-        // The dialog's own autofocus makes showModal() focus it, and not its
-        // first control, also before any script runs, where browsers honor it.
-        autofocus={initialFocus === undefined ? true : undefined}
-        initialFocus={initialFocus ?? focusSelf}
-        {...props}
-        mix={[
-          popupRules[swipeDirection],
-          ref((node: HTMLDialogElement) => (element = node)),
-          drawerGesture({
-            open: dialog.open,
-            drawer,
-            setOpen: dialog.setOpen,
-            onOpen: () => (focusAtOpen = element?.ownerDocument.activeElement ?? null),
-          }),
-          mix,
-        ]}
-      >
-        {drawer.showSwipeHandle ? <DrawerSwipeHandle /> : null}
-        <div data-slot="drawer-content" mix={contentRule}>
-          {children}
-        </div>
-      </DialogPopup>
+      <dialog.Portal>
+        <dialog
+          data-slot="drawer-popup"
+          data-swipe-direction={swipeDirection}
+          data-swipe-axis={axisOf(swipeDirection)}
+          data-snap-points={snaps ? '' : undefined}
+          data-expanded={snaps && Object.is(snapPoint, 1) ? '' : undefined}
+          data-nested-drawer-open={drawer.nestedOpen > 0 ? '' : undefined}
+          // The dialog's own autofocus makes showModal() focus it, and not its
+          // first control, also before any script runs, where browsers honor it.
+          autofocus={initialFocus === undefined ? true : undefined}
+          {...props}
+          mix={[
+            dialog.surface({ initialFocus: initialFocus ?? focusSelf, finalFocus }),
+            popupRules[swipeDirection],
+            ref((node: HTMLDialogElement) => (element = node)),
+            drawerGesture({
+              open: state.open,
+              drawer,
+              setOpen: state.setOpen,
+              // After the commit that shows the dialog, whichever of its mixins runs first.
+              onOpen: () => queueMicrotask(() => (focusAtOpen = element?.ownerDocument.activeElement ?? null)),
+            }),
+            dialogCallbacks(drawer.callbacks),
+            mix,
+          ]}
+        >
+          {drawer.showSwipeHandle ? <DrawerSwipeHandle /> : null}
+          <div data-slot="drawer-content" mix={contentRule}>
+            {children}
+          </div>
+        </dialog>
+      </dialog.Portal>
     )
   }
 }
@@ -1604,9 +1625,9 @@ const titleRule = css({
 /** The drawer's name: an <h2> the drawer points to with aria-labelledby. */
 export function DrawerTitle(handle: Handle<Omit<Props<'h2'>, 'id'>>) {
   return () => {
-    let dialog = getDialogContext(handle, 'DrawerTitle')
+    let { ids } = getDialogState(handle, 'DrawerTitle')
     let { mix, ...props } = handle.props
-    return <h2 data-slot="drawer-title" {...props} id={dialog.ids.title} mix={[titleRule, mix]} />
+    return <h2 data-slot="drawer-title" {...props} id={ids.title} mix={[titleRule, mix]} />
   }
 }
 
@@ -1621,8 +1642,8 @@ const descriptionRule = css({
 /** The drawer's description: a paragraph the drawer points to with aria-describedby. */
 export function DrawerDescription(handle: Handle<Omit<Props<'p'>, 'id'>>) {
   return () => {
-    let dialog = getDialogContext(handle, 'DrawerDescription')
+    let { ids } = getDialogState(handle, 'DrawerDescription')
     let { mix, ...props } = handle.props
-    return <p data-slot="drawer-description" {...props} id={dialog.ids.description} mix={[descriptionRule, mix]} />
+    return <p data-slot="drawer-description" {...props} id={ids.description} mix={[descriptionRule, mix]} />
   }
 }

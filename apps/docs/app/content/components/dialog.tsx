@@ -5,36 +5,31 @@ import { Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'dialog',
   keywords: ['modal', 'popup', 'window', 'overlay', 'lightbox', 'showModal'],
-  usage: `import { button } from '#remixcn/ui/button.tsx'
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from '#remixcn/ui/dialog.tsx'
+  usage: `import { XIcon } from '#remixcn/lib/icons.tsx'
+import { button } from '#remixcn/ui/button.tsx'
+import { dialog } from '#remixcn/ui/dialog.tsx'
 
-<Dialog>
-  <DialogTrigger mix={button({ variant: 'outline' })}>Edit customer</DialogTrigger>
-  <DialogContent>
-    <DialogHeader>
-      <DialogTitle>Edit customer</DialogTitle>
-      <DialogDescription>Change the billing contact of Acme Labs.</DialogDescription>
-    </DialogHeader>
+<dialog.Context>
+  <button mix={[button({ variant: 'outline' }), dialog.trigger()]}>Edit customer</button>
+  <dialog mix={dialog.content()}>
+    <div mix={dialog.header()}>
+      <h2 mix={dialog.title()}>Edit customer</h2>
+      <p mix={dialog.description()}>Change the billing contact of Acme Labs.</p>
+    </div>
     …
-    <DialogFooter>
-      <DialogClose mix={button({ variant: 'outline' })}>Cancel</DialogClose>
-    </DialogFooter>
-  </DialogContent>
-</Dialog>`,
+    <div mix={dialog.footer()}>
+      <button mix={[button({ variant: 'outline' }), dialog.close()]}>Cancel</button>
+    </div>
+    <button mix={[button({ variant: 'ghost', size: 'icon-sm' }), dialog.close({ corner: true })]}>
+      <XIcon label="Close" />
+    </button>
+  </dialog>
+</dialog.Context>`,
   usageNotes: () => (
     <P>
-      <Code>DialogContent</Code> renders a native <Code>{'<dialog>'}</Code> that opens with <Code>showModal()</Code> in
-      the browser's top layer, so it needs no portal. The parts run inside your client entry, where the root owns the
-      open state: <Code>onOpenChange</Code> sees every change, with its reason, and may cancel it.
+      You render each element and mix in its role. <Code>dialog.content()</Code> gives your <Code>{'<dialog>'}</Code>{' '}
+      Dialog's look, and <Code>dialog.surface()</Code> none. Wrap a dialog that isn't modal in{' '}
+      <Code>dialog.Portal</Code>. Name the corner close button and put it last, so focus starts on the first field.
     </P>
   ),
   examples: {

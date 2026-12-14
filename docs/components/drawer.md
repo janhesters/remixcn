@@ -73,11 +73,12 @@ A Drawer inside `DrawerContent` opens in front of it. The drawers behind stay op
 
 ### `Drawer`
 
-Holds the open state and the snap point, and renders no element. It takes Dialog's props, except `role`:
+Holds the open state and the snap point, and renders no element. It takes `dialog.Context`'s props, and:
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `open`, `defaultOpen`, `onOpenChange`, `onOpenChangeComplete` | | | As for Dialog. The reasons add `swipe` |
+| `open`, `defaultOpen` | `boolean` | | As on `dialog.Context` |
+| `onOpenChange`, `onOpenChangeComplete` | `(open, details) => void`, `(open) => void` | | Hear the drawer's own `DialogChangeEvent` and `DialogChangeCompleteEvent`. The reasons add `swipe` |
 | `modal` | `boolean` | `true` | As for Dialog. A drawer that isn't modal leaves the page usable |
 | `disablePointerDismissal` | `boolean` | `false` | As for Dialog |
 | `swipeDirection` | `'up' \| 'right' \| 'down' \| 'left'` | `'down'` | The direction a swipe closes it, which is the edge it sits on. Physical, so `right` stays right in right-to-left text |
@@ -92,11 +93,11 @@ Holds the open state and the snap point, and renders no element. It takes Dialog
 
 ### `DrawerTrigger`, `DrawerClose`
 
-`DialogTrigger` and `DialogClose`, with the `drawer-trigger` and `drawer-close` slots: native, unstyled buttons. Give them a look with `button()`.
+Native buttons with `dialog.trigger()` and `dialog.close()`, with the `drawer-trigger` and `drawer-close` slots, unstyled. Give them a look with `button()`.
 
 ### `DrawerContent`
 
-The drawer itself, a native `<dialog>` with `data-slot="drawer-popup"`. Its children sit in a content column, `data-slot="drawer-content"`, which scrolls when it's taller than the drawer. It takes the props of `DialogPopup`. `initialFocus` defaults to the drawer itself, as in Base UI, so no virtual keyboard opens; `finalFocus` returns to the trigger. For that default it renders `autofocus` on the dialog, so `showModal()` focuses the drawer at once in Firefox and WebKit, also without a script. Chromium focuses the first control there, and the drawer takes focus a frame later, unless Tab already moved it on.
+The drawer itself, a native `<dialog>` with `data-slot="drawer-popup"`. Its children sit in a content column, `data-slot="drawer-content"`, which scrolls when it's taller than the drawer. It takes every prop of `<dialog>` except `open` and `id`, and Dialog's `initialFocus` and `finalFocus`, and renders through `dialog.Portal`. `initialFocus` defaults to the drawer itself, as in Base UI, so no virtual keyboard opens; `finalFocus` returns to the trigger. For that default it renders `autofocus` on the dialog, so `showModal()` focuses the drawer at once in Firefox and WebKit, also without a script. Chromium focuses the first control there, and the drawer takes focus a frame later, unless Tab already moved it on.
 
 Vertical drawers take the screen's width and their content's height, at most `100dvh - 6rem`. Side drawers take the screen's height and 75% of its width, 24rem from 40rem. Change the size with `mix`, such as `mix={css({ height: '50vh' })}`, which wins over the drawer's own rule.
 

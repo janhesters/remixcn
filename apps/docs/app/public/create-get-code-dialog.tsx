@@ -11,10 +11,10 @@ import { css, on, ref } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import type { PresetConfig } from '../../../../packages/cli/src/preset.ts'
-import { CheckIcon, CopyIcon } from '../../../../registry/lib/icons.tsx'
+import { CheckIcon, CopyIcon, XIcon } from '../../../../registry/lib/icons.tsx'
 import { visuallyHidden } from '../../../../registry/lib/styles.ts'
 import { button } from '../../../../registry/ui/button.tsx'
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '../../../../registry/ui/dialog.tsx'
+import { dialog, onDialogChange } from '../../../../registry/ui/dialog.tsx'
 import {
   Field,
   FieldContent,
@@ -60,13 +60,14 @@ const styles = {
     padding: 0,
     gap: 0,
     '&[open]': { gap: 0 },
-    '& > [data-slot="dialog-close"]': { insetBlockStart: space(4) },
+    '& > [data-corner]': { insetBlockStart: space(4) },
   }),
   header: css({
     paddingInline: 'var(--get-code-inset)',
     paddingBlock: space(5),
     borderBlockEnd: '1px solid var(--border)',
   }),
+  hidden: css(visuallyHidden),
   tabs: css({ gap: 0 }),
   tabList: css({
     marginInline: 'var(--get-code-inset)',
@@ -327,20 +328,25 @@ export function GetCodeDialog(handle: Handle<GetCodeDialogProps>) {
     )
 
     return (
-      <Dialog
-        open={open}
-        onOpenChange={(next) => {
-          if (!next) clearCopy()
-          onOpenChange(next)
-        }}
-      >
-        <DialogContent data-get-code="" data-preset={output.code} finalFocus={returnFocus} mix={styles.content}>
-          <DialogHeader mix={styles.header}>
-            <DialogTitle>Get Code</DialogTitle>
-            <DialogDescription>
+      <dialog.Context open={open}>
+        <dialog
+          data-get-code=""
+          data-preset={output.code}
+          mix={[
+            dialog.content({ finalFocus: returnFocus }),
+            styles.content,
+            onDialogChange((event) => {
+              if (!event.open) clearCopy()
+              onOpenChange(event.open)
+            }),
+          ]}
+        >
+          <div mix={[dialog.header(), styles.header]}>
+            <h2 mix={dialog.title()}>Get Code</h2>
+            <p mix={dialog.description()}>
               Start an app with preset {output.code}, apply it to your app, or copy its theme.
-            </DialogDescription>
-          </DialogHeader>
+            </p>
+          </div>
           <Tabs
             value={tab}
             mix={[
@@ -509,8 +515,12 @@ export function GetCodeDialog(handle: Handle<GetCodeDialogProps>) {
               {status}
             </TabsContent>
           </Tabs>
-        </DialogContent>
-      </Dialog>
+          <button mix={[button({ variant: 'ghost', size: 'icon-sm' }), dialog.close({ corner: true })]}>
+            <XIcon />
+            <span mix={styles.hidden}>Close</span>
+          </button>
+        </dialog>
+      </dialog.Context>
     )
   }
 }

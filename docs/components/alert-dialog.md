@@ -70,20 +70,20 @@ export const DeleteInvoice = clientEntry(import.meta.url, function DeleteInvoice
 
 ### `AlertDialog`
 
-Takes the props of `Dialog` except `modal` and `role`: `open`, `defaultOpen`, `onOpenChange`, `onOpenChangeComplete`, and `disablePointerDismissal`, which defaults to `true` here.
+Takes `dialog.Context`'s props except `modal`: `open`, `defaultOpen`, `onOpenChange` and `onOpenChangeComplete`, which hear its own dialog through `dialogCallbacks()`, and `disablePointerDismissal`, which defaults to `true` here.
 
 ### `AlertDialogTrigger`
 
-`DialogTrigger` with `data-slot="alert-dialog-trigger"`: an unstyled native button.
+A native button with `dialog.trigger()` and `data-slot="alert-dialog-trigger"`: unstyled until you mix in `button()`.
 
 ### `AlertDialogContent`
 
-The alert dialog in the middle of the screen. Takes the props of `DialogPopup` and `size`:
+The alert dialog in the middle of the screen, a native `<dialog>` with `dialog.surface()`. It takes every prop of `<dialog>` except `open` and `id`, Dialog's `initialFocus` and `finalFocus`, and `size`:
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | `size` | `'default' \| 'sm'` | `'default'` | `sm` stays 20rem wide and puts the two answers side by side. `default` grows to 24rem from 40rem, where its text and media align to the start |
-| `initialFocus` | as on `DialogContent` | `AlertDialogCancel`, else the first tabbable element | |
+| `initialFocus` | as on `dialog.surface()` | `AlertDialogCancel`, else the first tabbable element | |
 
 ### `AlertDialogAction` and `AlertDialogCancel`
 
@@ -101,7 +101,7 @@ The header is a centered grid that aligns to the start in a wide default alert d
 | --- | --- | --- |
 | `AlertDialog` on Base UI's `AlertDialog.Root` | `AlertDialog`, a modal `Dialog` with `role="alertdialog"` | Same props as Dialog's root, without `modal` |
 | Base UI: no dismissal by outside presses | `disablePointerDismissal` defaults to `true` | It can be turned off, since the brief keeps outside presses off by default |
-| `AlertDialogTrigger` | Same | As `DialogTrigger` |
+| `AlertDialogTrigger` | Same | A native button with `dialog.trigger()` |
 | `AlertDialogPortal`, `AlertDialogOverlay` | The top layer and the native `::backdrop` | As for Dialog |
 | `AlertDialogContent` with `size` | Same | `data-size` on the dialog |
 | `AlertDialogHeader`, `AlertDialogFooter`, `AlertDialogMedia`, `AlertDialogTitle`, `AlertDialogDescription` | Same | |

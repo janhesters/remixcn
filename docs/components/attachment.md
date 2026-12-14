@@ -56,7 +56,7 @@ You render each element; its mixin gives it the look and a `data-slot`. A `data-
 - **Local previews.** `attachment.image({ file })` creates one object URL per file, in the browser only, and releases it when the file changes or the mixin leaves the page. A load or error that arrives later changes nothing. The server writes no source for a file, so put an icon beside it.
 - **Failed images.** Put an icon next to the image. Once the script reads it, a failed image hides, so the icon shows instead of a broken picture. The server writes no status, so the image shows before hydration; without JavaScript, a broken image's alt text is transparent, so it doesn't draw over the icon.
 - **Uploads.** Attachment never uploads, fetches or downloads by itself. Your code sets `state` and the description, and cancels its own work: the Upload example stops its timers with an `AbortController` on Cancel, on Remove, and when it leaves the page. The Composer example uploads nothing until its form is sent, and removes a file from the file input too.
-- **Triggers.** Use `attachment.trigger()` on an `<a>` to open the file, on a `DialogTrigger` with `data-slot="attachment-trigger"` to open a Dialog, as the Triggers example does, or on a plain `<button>` for a click handler of your own.
+- **Triggers.** Use `attachment.trigger()` on an `<a>` to open the file, on a `<button>` with `dialog.trigger()` and `data-slot="attachment-trigger"` to open a Dialog, as the Triggers example does, or on a plain `<button>` for a click handler of your own.
 
 ### URL handling
 
@@ -81,7 +81,7 @@ File names, details and URLs that come from users are data. Remix escapes text, 
 | `left`/`right` positions | Logical insets | Mirrors in right-to-left text |
 | — | `safeAttachmentUrl()` | New: drops URLs that could run script |
 | Docs: the demo, Image, States, Sizes, Group, Trigger, in that order and with the same text | `AttachmentDemo`, `AttachmentImages`, `AttachmentStates`, `AttachmentSizes`, `AttachmentScrollableGroup`, `AttachmentTriggers` (#254) | Plus `AttachmentFiles`, `AttachmentContentOnly`, `AttachmentImagePicker`, `AttachmentUntrusted`, `AttachmentComposer`, `AttachmentUpload` and `AttachmentRtl`. Images are invented inline SVG drawings, not photos. A browser won't open such a data URL in a tab of its own, so each Image card opens its image in a dialog instead of a new tab. Trigger adds a card that opens a file from a link and downloads it, and the group is a named `group`. Group's Remove removes the card, where shadcn's does nothing, and hands focus to the next card, or to the group once it's empty |
-| Example: `DialogTrigger render={<AttachmentTrigger />}` | `<DialogTrigger data-slot="attachment-trigger" mix={attachment.trigger()}>` | The Dialog trigger writes its own `data-slot`, so the example names the attachment's |
+| Example: `DialogTrigger render={<AttachmentTrigger />}` | `<button data-slot="attachment-trigger" mix={[attachment.trigger(), dialog.trigger()]}>` | The Dialog trigger writes its own `data-slot`, so the example names the attachment's |
 
 ## Accessibility checks
 

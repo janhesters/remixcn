@@ -6,6 +6,7 @@
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
+import { XIcon } from '../../../../registry/lib/icons.tsx'
 import { visuallyHidden } from '../../../../registry/lib/styles.ts'
 import {
   AlertDialog,
@@ -23,16 +24,7 @@ import { button } from '../../../../registry/ui/button.tsx'
 import { ButtonGroup } from '../../../../registry/ui/button-group.tsx'
 import { Card, CardContent, CardFooter } from '../../../../registry/ui/card.tsx'
 import { Checkbox } from '../../../../registry/ui/checkbox.tsx'
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from '../../../../registry/ui/dialog.tsx'
+import { dialog, onDialogChange } from '../../../../registry/ui/dialog.tsx'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -120,6 +112,7 @@ const styles = {
     '@media (prefers-color-scheme: dark)': { '&::after': { mixBlendMode: 'lighten' } },
     [underSera]: { borderRadius: 0 },
   }),
+  hidden: css(visuallyHidden),
   swatchName: css({
     ...visuallyHidden,
     '@media (width >= 48rem)': {
@@ -273,15 +266,17 @@ export const TypographySpecimen = clientEntry(import.meta.url, function Typograp
           <Status message={message} />
         </CardContent>
         <CardFooter>
-          <Dialog
-            open={open}
-            onOpenChange={(next) => {
-              open = next
-              void handle.update()
-            }}
-          >
-            <DialogTrigger mix={[button({ variant: 'outline' }), styles.full]}>Share Feedback</DialogTrigger>
-            <DialogContent>
+          <dialog.Context open={open}>
+            <button mix={[button({ variant: 'outline' }), styles.full, dialog.trigger()]}>Share Feedback</button>
+            <dialog
+              mix={[
+                dialog.content(),
+                onDialogChange((event) => {
+                  open = event.open
+                  void handle.update()
+                }),
+              ]}
+            >
               <form
                 method={keptOnCard}
                 mix={on<HTMLFormElement>('submit', (event) => {
@@ -293,10 +288,10 @@ export const TypographySpecimen = clientEntry(import.meta.url, function Typograp
                   void handle.update()
                 })}
               >
-                <DialogHeader>
-                  <DialogTitle>Share Feedback</DialogTitle>
-                  <DialogDescription>Let us know how we can improve your experience.</DialogDescription>
-                </DialogHeader>
+                <div mix={dialog.header()}>
+                  <h2 mix={dialog.title()}>Share Feedback</h2>
+                  <p mix={dialog.description()}>Let us know how we can improve your experience.</p>
+                </div>
                 <FieldGroup>
                   <div mix={styles.pair}>
                     <Field>
@@ -342,15 +337,19 @@ export const TypographySpecimen = clientEntry(import.meta.url, function Typograp
                     />
                   </Field>
                 </FieldGroup>
-                <DialogFooter>
-                  <DialogClose mix={button({ variant: 'outline' })}>Cancel</DialogClose>
+                <div mix={dialog.footer()}>
+                  <button mix={[button({ variant: 'outline' }), dialog.close()]}>Cancel</button>
                   <button type="submit" mix={button()}>
                     Submit
                   </button>
-                </DialogFooter>
+                </div>
               </form>
-            </DialogContent>
-          </Dialog>
+              <button mix={[button({ variant: 'ghost', size: 'icon-sm' }), dialog.close({ corner: true })]}>
+                <XIcon />
+                <span mix={styles.hidden}>Close</span>
+              </button>
+            </dialog>
+          </dialog.Context>
         </CardFooter>
       </Card>
     )

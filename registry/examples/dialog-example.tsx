@@ -5,18 +5,10 @@
 import { clientEntry, css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
+import { XIcon } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from '#remixcn/ui/dialog.tsx'
+import { dialog, onDialogChange } from '#remixcn/ui/dialog.tsx'
 import type { DialogChangeReason } from '#remixcn/ui/dialog.tsx'
 import { Field, FieldGroup } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
@@ -29,6 +21,7 @@ import { label } from '#remixcn/ui/label.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const outline = button({ variant: 'outline' })
+const ghostIcon = button({ variant: 'ghost', size: 'icon-sm' })
 const rowStyles = css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: space(2) })
 const stackStyles = css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(4) })
 // shadcn's sm:max-w-sm and sm:max-w-md on DialogContent.
@@ -73,13 +66,13 @@ export const DialogWithForm = clientEntry(import.meta.url, function DialogWithFo
 
     return (
       <form action={handle.props.action} method="post" mix={triggerForm}>
-        <Dialog>
-          <DialogTrigger mix={outline}>Open Dialog</DialogTrigger>
-          <DialogContent mix={smallDialog}>
-            <DialogHeader>
-              <DialogTitle>Edit profile</DialogTitle>
-              <DialogDescription>Make changes to your profile here. Click save when you're done.</DialogDescription>
-            </DialogHeader>
+        <dialog.Context>
+          <button mix={[outline, dialog.trigger()]}>Open Dialog</button>
+          <dialog mix={[dialog.content(), smallDialog]}>
+            <div mix={dialog.header()}>
+              <h2 mix={dialog.title()}>Edit profile</h2>
+              <p mix={dialog.description()}>Make changes to your profile here. Click save when you're done.</p>
+            </div>
             <FieldGroup>
               <Field>
                 <label for={`${id}-name`} mix={label()}>
@@ -94,14 +87,17 @@ export const DialogWithForm = clientEntry(import.meta.url, function DialogWithFo
                 <input id={`${id}-username`} name="username" defaultValue="@peduarte" mix={input()} />
               </Field>
             </FieldGroup>
-            <DialogFooter>
-              <DialogClose mix={outline}>Cancel</DialogClose>
+            <div mix={dialog.footer()}>
+              <button mix={[outline, dialog.close()]}>Cancel</button>
               <button type="submit" mix={button()}>
                 Save changes
               </button>
-            </DialogFooter>
-          </DialogContent>
-        </Dialog>
+            </div>
+            <button mix={[ghostIcon, dialog.close({ corner: true })]}>
+              <XIcon label="Close" />
+            </button>
+          </dialog>
+        </dialog.Context>
       </form>
     )
   }
@@ -113,13 +109,13 @@ export const DialogCustomCloseButton = clientEntry(import.meta.url, function Dia
     let link = `${handle.id}-link`
 
     return (
-      <Dialog>
-        <DialogTrigger mix={outline}>Share</DialogTrigger>
-        <DialogContent mix={mediumDialog}>
-          <DialogHeader>
-            <DialogTitle>Share link</DialogTitle>
-            <DialogDescription>Anyone who has this link will be able to view this.</DialogDescription>
-          </DialogHeader>
+      <dialog.Context>
+        <button mix={[outline, dialog.trigger()]}>Share</button>
+        <dialog mix={[dialog.content(), mediumDialog]}>
+          <div mix={dialog.header()}>
+            <h2 mix={dialog.title()}>Share link</h2>
+            <p mix={dialog.description()}>Anyone who has this link will be able to view this.</p>
+          </div>
           <div mix={linkRowStyles}>
             <div mix={linkFieldStyles}>
               <label for={link} mix={[label(), hiddenLabel]}>
@@ -128,11 +124,14 @@ export const DialogCustomCloseButton = clientEntry(import.meta.url, function Dia
               <input id={link} defaultValue="https://remixcn.com/docs/installation/" readOnly mix={input()} />
             </div>
           </div>
-          <DialogFooter mix={startFooter}>
-            <DialogClose mix={button()}>Close</DialogClose>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+          <div mix={[dialog.footer(), startFooter]}>
+            <button mix={[button(), dialog.close()]}>Close</button>
+          </div>
+          <button mix={[ghostIcon, dialog.close({ corner: true })]}>
+            <XIcon label="Close" />
+          </button>
+        </dialog>
+      </dialog.Context>
     )
   }
 })
@@ -140,58 +139,66 @@ export const DialogCustomCloseButton = clientEntry(import.meta.url, function Dia
 /** No close button in the corner: Escape and a press outside close it. */
 export const DialogNoCloseButton = clientEntry(import.meta.url, function DialogNoCloseButton() {
   return () => (
-    <Dialog>
-      <DialogTrigger mix={outline}>No Close Button</DialogTrigger>
-      <DialogContent showCloseButton={false}>
-        <DialogHeader>
-          <DialogTitle>No Close Button</DialogTitle>
-          <DialogDescription>This dialog doesn't have a close button in the top-right corner.</DialogDescription>
-        </DialogHeader>
-      </DialogContent>
-    </Dialog>
+    <dialog.Context>
+      <button mix={[outline, dialog.trigger()]}>No Close Button</button>
+      <dialog mix={dialog.content()}>
+        <div mix={dialog.header()}>
+          <h2 mix={dialog.title()}>No Close Button</h2>
+          <p mix={dialog.description()}>This dialog doesn't have a close button in the top-right corner.</p>
+        </div>
+      </dialog>
+    </dialog.Context>
   )
 })
 
 /** Long content with a footer that stays in view while the content scrolls. */
 export const DialogWithStickyFooter = clientEntry(import.meta.url, function DialogWithStickyFooter() {
   return () => (
-    <Dialog>
-      <DialogTrigger mix={outline}>Sticky Footer</DialogTrigger>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>Sticky Footer</DialogTitle>
-          <DialogDescription>
+    <dialog.Context>
+      <button mix={[outline, dialog.trigger()]}>Sticky Footer</button>
+      <dialog mix={dialog.content()}>
+        <div mix={dialog.header()}>
+          <h2 mix={dialog.title()}>Sticky Footer</h2>
+          <p mix={dialog.description()}>
             This dialog has a sticky footer that stays visible while the content scrolls.
-          </DialogDescription>
-        </DialogHeader>
+          </p>
+        </div>
         <div mix={scrollStyles} tabIndex={0} role="region" aria-label="Content">
           {paragraphs.map((index) => (
             <p key={index}>{lorem}</p>
           ))}
         </div>
-        <DialogFooter showCloseButton />
-      </DialogContent>
-    </Dialog>
+        <div mix={dialog.footer()}>
+          <button mix={[outline, dialog.close()]}>Close</button>
+        </div>
+        <button mix={[ghostIcon, dialog.close({ corner: true })]}>
+          <XIcon label="Close" />
+        </button>
+      </dialog>
+    </dialog.Context>
   )
 })
 
 /** Long content in a scroll region of its own, so the title stays in view. */
 export const DialogScrollableContent = clientEntry(import.meta.url, function DialogScrollableContent() {
   return () => (
-    <Dialog>
-      <DialogTrigger mix={outline}>Scrollable Content</DialogTrigger>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>Scrollable Content</DialogTitle>
-          <DialogDescription>This is a dialog with scrollable content.</DialogDescription>
-        </DialogHeader>
+    <dialog.Context>
+      <button mix={[outline, dialog.trigger()]}>Scrollable Content</button>
+      <dialog mix={dialog.content()}>
+        <div mix={dialog.header()}>
+          <h2 mix={dialog.title()}>Scrollable Content</h2>
+          <p mix={dialog.description()}>This is a dialog with scrollable content.</p>
+        </div>
         <div mix={scrollStyles} tabIndex={0} role="region" aria-label="Content">
           {paragraphs.map((index) => (
             <p key={index}>{lorem}</p>
           ))}
         </div>
-      </DialogContent>
-    </Dialog>
+        <button mix={[ghostIcon, dialog.close({ corner: true })]}>
+          <XIcon label="Close" />
+        </button>
+      </dialog>
+    </dialog.Context>
   )
 })
 
@@ -205,13 +212,13 @@ export const DialogRtl = clientEntry(import.meta.url, function DialogRtl(handle:
 
     return (
       <form method="post" dir="rtl" lang="ar" mix={triggerForm}>
-        <Dialog>
-          <DialogTrigger mix={outline}>فتح الحوار</DialogTrigger>
-          <DialogContent mix={smallDialog}>
-            <DialogHeader>
-              <DialogTitle>تعديل الملف الشخصي</DialogTitle>
-              <DialogDescription>قم بإجراء تغييرات على ملفك الشخصي هنا. انقر فوق حفظ عند الانتهاء.</DialogDescription>
-            </DialogHeader>
+        <dialog.Context>
+          <button mix={[outline, dialog.trigger()]}>فتح الحوار</button>
+          <dialog mix={[dialog.content(), smallDialog]}>
+            <div mix={dialog.header()}>
+              <h2 mix={dialog.title()}>تعديل الملف الشخصي</h2>
+              <p mix={dialog.description()}>قم بإجراء تغييرات على ملفك الشخصي هنا. انقر فوق حفظ عند الانتهاء.</p>
+            </div>
             <FieldGroup>
               <Field>
                 <label for={`${id}-name`} mix={label()}>
@@ -226,14 +233,17 @@ export const DialogRtl = clientEntry(import.meta.url, function DialogRtl(handle:
                 <input id={`${id}-username`} name="username" defaultValue="@peduarte" mix={input()} />
               </Field>
             </FieldGroup>
-            <DialogFooter>
-              <DialogClose mix={outline}>إلغاء</DialogClose>
+            <div mix={dialog.footer()}>
+              <button mix={[outline, dialog.close()]}>إلغاء</button>
               <button type="submit" mix={button()}>
                 حفظ التغييرات
               </button>
-            </DialogFooter>
-          </DialogContent>
-        </Dialog>
+            </div>
+            <button mix={[ghostIcon, dialog.close({ corner: true })]}>
+              <XIcon label="Close" />
+            </button>
+          </dialog>
+        </dialog.Context>
       </form>
     )
   }
@@ -262,13 +272,13 @@ const schedules = [
  */
 export const DialogWithChoices = clientEntry(import.meta.url, function DialogWithChoices() {
   return () => (
-    <Dialog>
-      <DialogTrigger mix={outline}>Reminder schedule</DialogTrigger>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>Reminder schedule</DialogTitle>
-          <DialogDescription>How often Acme Labs hears about late invoices.</DialogDescription>
-        </DialogHeader>
+    <dialog.Context>
+      <button mix={[outline, dialog.trigger()]}>Reminder schedule</button>
+      <dialog mix={dialog.content()}>
+        <div mix={dialog.header()}>
+          <h2 mix={dialog.title()}>Reminder schedule</h2>
+          <p mix={dialog.description()}>How often Acme Labs hears about late invoices.</p>
+        </div>
         <fieldset mix={choicesStyles}>
           <legend>Send reminders</legend>
           {schedules.map(({ value, label }) => (
@@ -278,36 +288,46 @@ export const DialogWithChoices = clientEntry(import.meta.url, function DialogWit
             </label>
           ))}
         </fieldset>
-        <DialogFooter>
-          <DialogClose mix={outline}>Cancel</DialogClose>
-          <DialogClose mix={button()}>Save</DialogClose>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+        <div mix={dialog.footer()}>
+          <button mix={[outline, dialog.close()]}>Cancel</button>
+          <button mix={[button(), dialog.close()]}>Save</button>
+        </div>
+        <button mix={[ghostIcon, dialog.close({ corner: true })]}>
+          <XIcon label="Close" />
+        </button>
+      </dialog>
+    </dialog.Context>
   )
 })
 
 /**
  * A dialog that isn't modal: the page stays usable beside it and keeps
  * scrolling, and the dialog closes when focus leaves it or on a press outside.
+ * It shows in the page rather than the top layer, so dialog.Portal renders it
+ * at the end of the page, where no box around it cuts it off.
  */
 export const DialogNonModal = clientEntry(import.meta.url, function DialogNonModal() {
   return () => (
-    <Dialog modal={false}>
-      <DialogTrigger mix={outline}>Keyboard shortcuts</DialogTrigger>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>Keyboard shortcuts</DialogTitle>
-          <DialogDescription>N creates an invoice, R sends a reminder, and / searches.</DialogDescription>
-        </DialogHeader>
-      </DialogContent>
-    </Dialog>
+    <dialog.Context modal={false}>
+      <button mix={[outline, dialog.trigger()]}>Keyboard shortcuts</button>
+      <dialog.Portal>
+        <dialog mix={dialog.content()}>
+          <div mix={dialog.header()}>
+            <h2 mix={dialog.title()}>Keyboard shortcuts</h2>
+            <p mix={dialog.description()}>N creates an invoice, R sends a reminder, and / searches.</p>
+          </div>
+          <button mix={[ghostIcon, dialog.close({ corner: true })]}>
+            <XIcon label="Close" />
+          </button>
+        </dialog>
+      </dialog.Portal>
+    </dialog.Context>
   )
 })
 
 /**
  * A dialog its owner controls, with two triggers. The owner renders the open
- * state from onOpenChange, and shows why it changed.
+ * state from each DialogChangeEvent, and shows why it changed.
  */
 export const DialogControlled = clientEntry(import.meta.url, function DialogControlled(handle: Handle) {
   let open = false
@@ -315,28 +335,33 @@ export const DialogControlled = clientEntry(import.meta.url, function DialogCont
 
   return () => (
     <div mix={stackStyles}>
-      <Dialog
-        open={open}
-        onOpenChange={(next, details) => {
-          open = next
-          reason = details.reason
-          void handle.update()
-        }}
-      >
+      <dialog.Context open={open}>
         <div mix={rowStyles}>
-          <DialogTrigger mix={outline}>Open from the list</DialogTrigger>
-          <DialogTrigger mix={outline}>Open from the toolbar</DialogTrigger>
+          <button mix={[outline, dialog.trigger()]}>Open from the list</button>
+          <button mix={[outline, dialog.trigger()]}>Open from the toolbar</button>
         </div>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>Invoice INV-0042</DialogTitle>
-            <DialogDescription>CHF 1,250.00, due on 30 November.</DialogDescription>
-          </DialogHeader>
-          <DialogFooter>
-            <DialogClose mix={outline}>Close</DialogClose>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+        <dialog
+          mix={[
+            dialog.content(),
+            onDialogChange((event) => {
+              open = event.open
+              reason = event.reason
+              void handle.update()
+            }),
+          ]}
+        >
+          <div mix={dialog.header()}>
+            <h2 mix={dialog.title()}>Invoice INV-0042</h2>
+            <p mix={dialog.description()}>CHF 1,250.00, due on 30 November.</p>
+          </div>
+          <div mix={dialog.footer()}>
+            <button mix={[outline, dialog.close()]}>Close</button>
+          </div>
+          <button mix={[ghostIcon, dialog.close({ corner: true })]}>
+            <XIcon label="Close" />
+          </button>
+        </dialog>
+      </dialog.Context>
       <p mix={statusStyles} data-reason={reason}>
         Last change: {reason}
       </p>
@@ -351,17 +376,20 @@ export const DialogControlled = clientEntry(import.meta.url, function DialogCont
  */
 export const DialogStartsOpen = clientEntry(import.meta.url, function DialogStartsOpen() {
   return () => (
-    <Dialog defaultOpen>
-      <DialogTrigger mix={outline}>Show notice</DialogTrigger>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>New payment terms</DialogTitle>
-          <DialogDescription>From 1 January, invoices are due 30 days after they are sent.</DialogDescription>
-        </DialogHeader>
-        <DialogFooter>
-          <DialogClose mix={outline}>Got it</DialogClose>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+    <dialog.Context defaultOpen>
+      <button mix={[outline, dialog.trigger()]}>Show notice</button>
+      <dialog mix={dialog.content()}>
+        <div mix={dialog.header()}>
+          <h2 mix={dialog.title()}>New payment terms</h2>
+          <p mix={dialog.description()}>From 1 January, invoices are due 30 days after they are sent.</p>
+        </div>
+        <div mix={dialog.footer()}>
+          <button mix={[outline, dialog.close()]}>Got it</button>
+        </div>
+        <button mix={[ghostIcon, dialog.close({ corner: true })]}>
+          <XIcon label="Close" />
+        </button>
+      </dialog>
+    </dialog.Context>
   )
 })

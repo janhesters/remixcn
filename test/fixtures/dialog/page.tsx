@@ -36,16 +36,9 @@ import {
   SheetWithForm,
 } from '../../../registry/examples/sheet-example.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from '#remixcn/ui/dialog.tsx'
+import { dialog } from '#remixcn/ui/dialog.tsx'
+import { XIcon } from '#remixcn/lib/icons.tsx'
+import { visuallyHidden } from '#remixcn/lib/styles.ts'
 
 interface ScriptEntry {
   href: string
@@ -252,18 +245,22 @@ export function DialogExamples(handle: Handle<{ stylesheets: string[]; script: S
               description="Rendered by the page, outside any client entry, so only the browser's invoker commands run it."
               wide
             >
-              <Dialog>
-                <DialogTrigger mix={button({ variant: 'outline' })}>Open native dialog</DialogTrigger>
-                <DialogContent>
-                  <DialogHeader>
-                    <DialogTitle>Native dialog</DialogTitle>
-                    <DialogDescription>No script runs this dialog. The browser opens and closes it.</DialogDescription>
-                  </DialogHeader>
-                  <DialogFooter>
-                    <DialogClose mix={button({ variant: 'outline' })}>Close</DialogClose>
-                  </DialogFooter>
-                </DialogContent>
-              </Dialog>
+              <dialog.Context>
+                <button mix={[button({ variant: 'outline' }), dialog.trigger()]}>Open native dialog</button>
+                <dialog mix={dialog.content()}>
+                  <div mix={dialog.header()}>
+                    <h2 mix={dialog.title()}>Native dialog</h2>
+                    <p mix={dialog.description()}>No script runs this dialog. The browser opens and closes it.</p>
+                  </div>
+                  <div mix={dialog.footer()}>
+                    <button mix={[button({ variant: 'outline' }), dialog.close()]}>Close</button>
+                  </div>
+                  <button mix={[button({ variant: 'ghost', size: 'icon-sm' }), dialog.close({ corner: true })]}>
+                    <XIcon />
+                    <span mix={css(visuallyHidden)}>Close</span>
+                  </button>
+                </dialog>
+              </dialog.Context>
             </Example>
           </div>
         </Section>

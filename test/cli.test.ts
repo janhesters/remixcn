@@ -2090,17 +2090,17 @@ describe('the packed remixcn executable', () => {
           "import { renderToString } from 'remix/component/server'",
           '',
           "import { button } from '../ui/public/components/ui/button.tsx'",
-          "import { Dialog, DialogContent, DialogTitle, DialogTrigger } from '../ui/public/components/ui/dialog.tsx'",
+          "import { dialog } from '../ui/public/components/ui/dialog.tsx'",
           '',
           'process.stdout.write(',
           '  await renderToString(',
-          '    <Dialog>',
-          '      <DialogTrigger>Edit profile</DialogTrigger>',
-          '      <DialogContent>',
-          '        <DialogTitle>Edit profile</DialogTitle>',
+          '    <dialog.Context>',
+          '      <button mix={dialog.trigger()}>Edit profile</button>',
+          '      <dialog mix={dialog.content()}>',
+          '        <h2 mix={dialog.title()}>Edit profile</h2>',
           "        <button mix={button({ variant: 'outline' })}>Save</button>",
-          '      </DialogContent>',
-          '    </Dialog>,',
+          '      </dialog>',
+          '    </dialog.Context>,',
           '  ),',
           ')',
           '',
@@ -2110,7 +2110,8 @@ describe('the packed remixcn executable', () => {
       let rendered = await runNode(['--import', 'remix/node-tsx', 'app/actions/render-dialog.tsx'], app)
       assert.equal(rendered.status, 0, rendered.stderr)
       // The trigger opens the native dialog by invoker command, before any script runs.
-      assert.match(rendered.stdout, /<button [^>]*data-slot="dialog-trigger"[^>]*command="show-modal"/)
+      let trigger = /<button [^>]*data-slot="dialog-trigger"[^>]*>/.exec(rendered.stdout)?.[0] ?? ''
+      assert.match(trigger, /command="show-modal"/)
       assert.match(rendered.stdout, /<dialog [^>]*data-slot="dialog-content"/)
       assert.match(rendered.stdout, /<button [^>]*data-slot="button"[^>]*data-variant="outline"[^>]*>Save/)
 

@@ -6,7 +6,7 @@
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { Icon } from '#remixcn/lib/icons.tsx'
+import { Icon, XIcon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { disabledState, invalidState, mergeStyles, transition } from '#remixcn/lib/styles.ts'
 import {
@@ -22,15 +22,7 @@ import {
   AlertDialogTrigger,
 } from '#remixcn/ui/alert-dialog.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from '#remixcn/ui/dialog.tsx'
+import { dialog } from '#remixcn/ui/dialog.tsx'
 
 // Every example handles events, so each is a client entry. Before the
 // browser runs it, the trigger and the cancel button still open and close
@@ -396,14 +388,14 @@ export const AlertDialogInDialog = clientEntry(import.meta.url, function AlertDi
   let setOpen = (next: boolean) => void ((open = next), handle.update())
 
   return () => (
-    <Dialog>
-      <DialogTrigger mix={outline}>Open dialog</DialogTrigger>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>Invoice INV-0042</DialogTitle>
-          <DialogDescription>Void the invoice from here, after you confirm.</DialogDescription>
-        </DialogHeader>
-        <DialogFooter>
+    <dialog.Context>
+      <button mix={[outline, dialog.trigger()]}>Open dialog</button>
+      <dialog mix={dialog.content()}>
+        <div mix={dialog.header()}>
+          <h2 mix={dialog.title()}>Invoice INV-0042</h2>
+          <p mix={dialog.description()}>Void the invoice from here, after you confirm.</p>
+        </div>
+        <div mix={dialog.footer()}>
           <AlertDialog open={open} onOpenChange={setOpen}>
             <AlertDialogTrigger mix={button()}>Void invoice</AlertDialogTrigger>
             <AlertDialogContent size="sm">
@@ -417,8 +409,11 @@ export const AlertDialogInDialog = clientEntry(import.meta.url, function AlertDi
               </AlertDialogFooter>
             </AlertDialogContent>
           </AlertDialog>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+        </div>
+        <button mix={[button({ variant: 'ghost', size: 'icon-sm' }), dialog.close({ corner: true })]}>
+          <XIcon label="Close" />
+        </button>
+      </dialog>
+    </dialog.Context>
   )
 })

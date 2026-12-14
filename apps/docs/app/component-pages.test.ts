@@ -175,6 +175,23 @@ describe('the component pages', () => {
     }
   })
 
+  it("promise that preventDefault() keeps the state only for Dialog's proposal, not for its completion", async () => {
+    let page = componentPages.find((page) => page.reference!.name === 'dialog')!
+    let html = await renderToString(jsx(page.Content, {}))
+    let text = (event: string) => {
+      let start = html.indexOf(`aria-labelledby="api-${event.toLowerCase()}"`)
+      assert.ok(start >= 0, `the reference has no ${event} section`)
+      return html
+        .slice(start, html.indexOf('</section>', start))
+        .replace(/<[^>]+>/g, '')
+        .replace(/\s+/g, ' ')
+    }
+    assert.match(text('DialogChangeEvent'), /preventDefault\(\) keeps the current state/)
+    let complete = text('DialogChangeCompleteEvent')
+    assert.doesNotMatch(complete, /keeps the current state/)
+    assert.match(complete, /preventDefault\(\) changes nothing/)
+  })
+
   it('show examples that the example file exports as components', async () => {
     for (let page of componentPages) {
       let { examples, exampleFile } = page.reference!
@@ -238,7 +255,7 @@ describe('the component pages', () => {
   it('lead with the example a page names, and refuse one it leaves out', () => {
     let dialog = {
       name: 'dialog',
-      usage: "import { Dialog } from '#remixcn/ui/dialog.tsx'",
+      usage: "import { dialog } from '#remixcn/ui/dialog.tsx'",
       accessibility: () => null,
       withoutJavaScript: () => null,
     }
@@ -413,7 +430,7 @@ describe('the component pages', () => {
       assert.throws(() =>
         componentPage({
           name: 'dialog',
-          usage: "import { Dialog } from '#remixcn/ui/dialog.tsx'",
+          usage: "import { dialog } from '#remixcn/ui/dialog.tsx'",
           accessibility: () => null,
           withoutJavaScript: () => null,
           examples: {

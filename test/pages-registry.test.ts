@@ -62,16 +62,16 @@ const shadcn = join(root, 'node_modules/shadcn/dist/index.js')
 function dialogRender(from: string) {
   return `import { renderToString } from 'remix/component/server'
 
-import { Dialog, DialogContent, DialogTitle, DialogTrigger } from '${from}'
+import { dialog } from '${from}'
 
 process.stdout.write(
   await renderToString(
-    <Dialog>
-      <DialogTrigger>Delete invoice</DialogTrigger>
-      <DialogContent>
-        <DialogTitle>Delete INV-2026-0001?</DialogTitle>
-      </DialogContent>
-    </Dialog>,
+    <dialog.Context>
+      <button mix={dialog.trigger()}>Delete invoice</button>
+      <dialog mix={dialog.content()}>
+        <h2 mix={dialog.title()}>Delete INV-2026-0001?</h2>
+      </dialog>
+    </dialog.Context>,
   ),
 )
 `
@@ -668,11 +668,7 @@ globalThis.fetch = (input, init) => {
         let view = await mcp.callTool(mcpWalkthrough.view.name, mcpWalkthrough.view.arguments)
         assert.match(view, /## dialog\n/)
         assert.match(view, /\*\*Type:\*\* registry:ui\n\*\*Files:\*\* 1 file/)
-        assert.doesNotMatch(
-          view,
-          /export function Dialog\(/,
-          'the guide says the view tool returns details, not source',
-        )
+        assert.doesNotMatch(view, /export const dialog = {/, 'the guide says the view tool returns details, not source')
         shadcnCommand = await mcp.callTool(mcpWalkthrough.add.name, mcpWalkthrough.add.arguments)
       } finally {
         mcp.close()
@@ -683,7 +679,7 @@ globalThis.fetch = (input, init) => {
         other,
       )
       assert.equal(source.status, 0, source.stdout + source.stderr)
-      assert.match(source.stdout, /export function Dialog\(/)
+      assert.match(source.stdout, /export const dialog = {/)
       assert.equal(existsSync(join(other, defaultDirectories.ui)), false, 'reading the source installed files')
       let args = mcpWalkthrough.command.replace(/^npx shadcn@latest /, '').split(' ')
       let installed = await runCli([...servedLocally(), shadcn, ...args, '--yes'], other)
@@ -741,7 +737,7 @@ globalThis.fetch = (input, init) => {
         assert.match(await call('get_project_registries', {}), /- @remixcn\n/)
         let list = await call('list_items_in_registries', { limit: 0 })
         for (let item of source.items) assert.ok(list.includes(`- ${item.name} (${item.type})`), item.name)
-        assert.match(await call('view_items_in_registries', { items: ['dialog'] }), /export function Dialog\(/)
+        assert.match(await call('view_items_in_registries', { items: ['dialog'] }), /export const dialog = {/)
         assert.equal(await call('get_add_command_for_items', { items: ['@remixcn/button'] }), 'npx remixcn add button')
       } finally {
         await client.close()

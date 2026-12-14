@@ -19,6 +19,8 @@ import type { Page } from './site.ts'
 useSiteBuild()
 
 const dialog = href('docs/components/dialog/')
+// Dialog's usage imports XIcon and button(), so its page installs Icons and Button with it.
+const dialogItems = ['dialog', 'icons', 'button']
 const select = href('docs/components/select/')
 const installation = href('docs/installation/')
 const cli = href('docs/cli/')
@@ -310,7 +312,9 @@ describe('the installation controls', () => {
 
   it('shows every file Dialog needs to copy by hand, opens each by keyboard, and copies its source as it shows it', async (t) => {
     let { page, problems } = await open(t, dialog)
-    let files = installedSources(['dialog'])
+    let files = installedSources(dialogItems)
+    assert.equal(shadcnAddCommand(dialogItems), 'npx shadcn@latest add @remixcn/dialog @remixcn/icons @remixcn/button')
+    assert.equal(await panel(page, 'command').getByText(shadcnAddCommand(dialogItems), { exact: true }).count(), 1)
 
     await page.getByRole('tab', { name: 'Manual' }).click()
     let manual = panel(page, 'manual')
@@ -404,7 +408,7 @@ describe('the installation controls', () => {
   it('read both ways to install without JavaScript, every command and every file', async (t) => {
     for (let [path, names] of [
       [button, ['button']],
-      [dialog, ['dialog']],
+      [dialog, dialogItems],
     ] as const) {
       let { page } = await open(t, path, { javaScript: false })
 

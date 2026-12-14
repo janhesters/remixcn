@@ -606,6 +606,7 @@
         "styles",
         "icons",
         "composite",
+        "button",
         "dialog"
       ],
       "upstreamImports": [
@@ -709,13 +710,12 @@
       "dependsOn": [
         "theme",
         "styles",
-        "icons",
+        "state",
         "layer",
         "focus-scope",
         "modal",
-        "top-layer",
-        "portal",
-        "button"
+        "native-dialog",
+        "portal"
       ],
       "upstreamImports": [
         "@base-ui/react",

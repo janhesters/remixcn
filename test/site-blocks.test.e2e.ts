@@ -1036,6 +1036,12 @@ describe('the Blocks gallery', () => {
         [await element.elementHandle(), selector] as const,
         { timeout: 5_000 },
       )
+    // Focus is back on the Open Dialog button itself.
+    let backOnTrigger = async () => {
+      let content = await (await element.elementHandle())!.contentFrame()
+      let opener = await trigger.elementHandle()
+      await content!.waitForFunction((opener) => opener === document.activeElement, opener, { timeout: 5_000 })
+    }
 
     // By keyboard, then by pointer: focus moves into the dialog, and Escape gives it back to the button.
     await trigger.focus()
@@ -1044,14 +1050,14 @@ describe('the Blocks gallery', () => {
     await inFrame('dialog[open] *')
     await page.keyboard.press('Escape')
     await dialog.waitFor({ state: 'hidden' })
-    await inFrame('[data-slot="dialog-trigger"]')
+    await backOnTrigger()
 
     await trigger.click()
     await dialog.waitFor()
     await inFrame('dialog[open] *')
     await page.keyboard.press('Escape')
     await dialog.waitFor({ state: 'hidden' })
-    await inFrame('[data-slot="dialog-trigger"]')
+    await backOnTrigger()
 
     // The toolbar's new tab and a direct visit open the block as it installs, with its settings showing.
     let newTab = block(page, 'sidebar-13').getByRole('link', { name: 'Open Sidebar 13 in a new tab' })

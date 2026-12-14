@@ -18,7 +18,7 @@ import {
   AlertDialogTrigger,
 } from './alert-dialog.tsx'
 import type { AlertDialogProps } from './alert-dialog.tsx'
-import { Dialog, DialogContent, DialogTitle, DialogTrigger } from './dialog.tsx'
+import { dialog } from './dialog.tsx'
 import type { DialogChangeReason } from './dialog.tsx'
 
 function mount(t: TestContext, node: RemixNode) {
@@ -278,13 +278,13 @@ describe('Alert Dialog in the browser', () => {
   it('closes only itself on Escape when it opened from a dialog', async (t) => {
     let { act } = mount(
       t,
-      <Dialog>
-        <DialogTrigger>Invoice</DialogTrigger>
-        <DialogContent>
-          <DialogTitle>Invoice</DialogTitle>
+      <dialog.Context>
+        <button mix={dialog.trigger()}>Invoice</button>
+        <dialog mix={dialog.content()}>
+          <h2 mix={dialog.title()}>Invoice</h2>
           <DeleteInvoice />
-        </DialogContent>
-      </Dialog>,
+        </dialog>
+      </dialog.Context>,
     )
     let [outer, alert] = [...document.querySelectorAll('dialog')]
 

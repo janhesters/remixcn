@@ -116,7 +116,7 @@ describe('the RTL examples', () => {
 
     assert.equal(await popup.evaluate((element) => getComputedStyle(element).direction), 'rtl')
     let content = (await popup.boundingBox())!
-    let close = (await popup.locator('[data-slot="dialog-close"]').first().boundingBox())!
+    let close = (await popup.locator('[data-corner]').first().boundingBox())!
     assert.ok(close.x + close.width / 2 < content.x + content.width / 2, 'the corner close sits on the left')
     let label = (await popup.getByText('الاسم', { exact: true }).boundingBox())!
     let field = (await popup.getByLabel('الاسم', { exact: true }).boundingBox())!

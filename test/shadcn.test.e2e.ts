@@ -424,7 +424,7 @@ router.get('/${name}', (context) => context.render(<${component} />))
     checkInstalled(app, await closure([`${origin}r/dialog.json`]))
     writeFileSync(
       join(app, 'app/render.tsx'),
-      "import { renderToString } from 'remix/component/server'\n\nimport { Dialog, DialogContent, DialogTitle, DialogTrigger } from '#remixcn/ui/dialog.tsx'\n\nprocess.stdout.write(\n  await renderToString(\n    <Dialog>\n      <DialogTrigger>Delete invoice</DialogTrigger>\n      <DialogContent>\n        <DialogTitle>Delete INV-2026-0001?</DialogTitle>\n      </DialogContent>\n    </Dialog>,\n  ),\n)\n",
+      "import { renderToString } from 'remix/component/server'\n\nimport { dialog } from '#remixcn/ui/dialog.tsx'\n\nprocess.stdout.write(\n  await renderToString(\n    <dialog.Context>\n      <button mix={dialog.trigger()}>Delete invoice</button>\n      <dialog mix={dialog.content()}>\n        <h2 mix={dialog.title()}>Delete INV-2026-0001?</h2>\n      </dialog>\n    </dialog.Context>,\n  ),\n)\n",
     )
     typecheck(app)
     let rendered = await runNode(['--import', 'remix/node-tsx', 'app/render.tsx'], app)
@@ -772,15 +772,14 @@ export function InstalledPage() {
 
         let payloads = await closure([form === 'url' ? address! : `${origin}r/dialog.json`])
         assert.deepEqual([...payloads.keys()].sort(), [
-          'aria',
-          'button',
           'dialog',
           'focus-scope',
-          'icons',
           'layer',
           'licenses',
           'modal',
+          'native-dialog',
           'portal',
+          'state',
           'styles',
           'theme',
           'top-layer',
@@ -791,35 +790,23 @@ export function InstalledPage() {
           join(app, 'app/actions/public/edit-invoice.tsx'),
           `import { clientEntry } from 'remix/component'
 
-import { button } from '#remixcn/ui/button.tsx'
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from '#remixcn/ui/dialog.tsx'
+import { dialog } from '#remixcn/ui/dialog.tsx'
 
 export const EditInvoice = clientEntry(import.meta.url, function EditInvoice() {
   return () => (
-    <Dialog>
-      <DialogTrigger>Edit invoice</DialogTrigger>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>Edit invoice</DialogTitle>
-          <DialogDescription>Change the due date of INV-0001 for Fixture Co.</DialogDescription>
-        </DialogHeader>
-        <DialogFooter>
-          <DialogClose>Cancel</DialogClose>
-          <button type="button" mix={button()}>
-            Save
-          </button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+    <dialog.Context>
+      <button mix={dialog.trigger()}>Edit invoice</button>
+      <dialog mix={dialog.content()}>
+        <div mix={dialog.header()}>
+          <h2 mix={dialog.title()}>Edit invoice</h2>
+          <p mix={dialog.description()}>Change the due date of INV-0001 for Fixture Co.</p>
+        </div>
+        <div mix={dialog.footer()}>
+          <button mix={dialog.close()}>Cancel</button>
+          <button type="button">Save</button>
+        </div>
+      </dialog>
+    </dialog.Context>
   )
 })
 `,

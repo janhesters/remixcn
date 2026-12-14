@@ -13,13 +13,17 @@ import type { ButtonOptions } from '#remixcn/ui/button.tsx'
 import {
   centeredDialogStyles,
   descriptionLinkStyles,
-  Dialog,
+  dialog,
   dialogFooterBandStyles,
-  DialogPopup,
-  DialogTrigger,
-  getDialogContext,
+  dialogCallbacks,
+  getDialogState,
 } from '#remixcn/ui/dialog.tsx'
-import type { DialogPopupProps, DialogProps, DialogTriggerProps } from '#remixcn/ui/dialog.tsx'
+import type {
+  DialogButtonProps,
+  DialogCallbacks,
+  DialogContextProps,
+  DialogSurfaceOptions,
+} from '#remixcn/ui/dialog.tsx'
 
 // An Alert Dialog is a modal Dialog with the alertdialog role that waits for
 // an answer: no press outside closes it, Escape cancels, and it has no corner
@@ -27,27 +31,37 @@ import type { DialogPopupProps, DialogProps, DialogTriggerProps } from '#remixcn
 // is a plain Button, as in Base UI: your handler confirms, and your owner
 // closes the dialog when the confirmation is done.
 
-export interface AlertDialogProps extends Omit<DialogProps, 'modal' | 'role'> {
+export interface AlertDialogProps extends Omit<DialogContextProps, 'modal'>, DialogCallbacks {
   /** Keeps the alert dialog open on presses outside it (defaults to `true`). */
   disablePointerDismissal?: boolean
 }
 
 /** Holds the open state of an alert dialog. It's always modal. */
-export function AlertDialog(handle: Handle<AlertDialogProps>) {
+export function AlertDialog(handle: Handle<AlertDialogProps, () => DialogCallbacks>) {
+  handle.context.set(() => handle.props)
+
   return () => {
-    let { disablePointerDismissal = true, ...props } = handle.props
-    return <Dialog {...props} role="alertdialog" modal disablePointerDismissal={disablePointerDismissal} />
+    let {
+      disablePointerDismissal = true,
+      onOpenChange: _onOpenChange,
+      onOpenChangeComplete: _onOpenChangeComplete,
+      ...props
+    } = handle.props
+    return <dialog.Context {...props} modal disablePointerDismissal={disablePointerDismissal} />
   }
 }
 
 /** A native button that opens the alert dialog. Unstyled; give it a look with `button()`. */
-export function AlertDialogTrigger(handle: Handle<DialogTriggerProps>) {
-  return () => <DialogTrigger data-slot="alert-dialog-trigger" {...handle.props} />
+export function AlertDialogTrigger(handle: Handle<DialogButtonProps>) {
+  return () => {
+    let { mix, ...props } = handle.props
+    return <button data-slot="alert-dialog-trigger" {...props} mix={[mix, dialog.trigger()]} />
+  }
 }
 
 export type AlertDialogSize = 'default' | 'sm'
 
-export interface AlertDialogContentProps extends DialogPopupProps {
+export interface AlertDialogContentProps extends Omit<Props<'dialog'>, 'open' | 'id' | 'role'>, DialogSurfaceOptions {
   /** `sm` keeps it narrow at every width and puts the two actions side by side (defaults to `default`). */
   size?: AlertDialogSize
 }
@@ -87,16 +101,25 @@ export function AlertDialogContent(handle: Handle<AlertDialogContentProps>) {
   }
 
   return () => {
-    let { size = 'default', initialFocus, mix, ...props } = handle.props
+    let callbacks = handle.context.get(AlertDialog) as (() => DialogCallbacks) | undefined
+    let { size = 'default', initialFocus, finalFocus, mix, ...props } = handle.props
 
     return (
-      <DialogPopup
-        data-slot="alert-dialog-content"
-        data-size={size}
-        initialFocus={initialFocus ?? cancelFirst}
-        {...props}
-        mix={[contentRule, ref((node) => (element = node as HTMLDialogElement)), mix]}
-      />
+      <dialog.Portal>
+        <dialog
+          data-slot="alert-dialog-content"
+          data-size={size}
+          role="alertdialog"
+          {...props}
+          mix={[
+            dialog.surface({ initialFocus: initialFocus ?? cancelFirst, finalFocus }),
+            contentRule,
+            ref((node) => (element = node)),
+            dialogCallbacks(callbacks?.()),
+            mix,
+          ]}
+        />
+      </dialog.Portal>
     )
   }
 }
@@ -180,9 +203,9 @@ const titleRule = css({
 /** The alert dialog's name: an <h2> the dialog points to with aria-labelledby. */
 export function AlertDialogTitle(handle: Handle<Omit<Props<'h2'>, 'id'>>) {
   return () => {
-    let dialog = getDialogContext(handle, 'AlertDialogTitle')
+    let { ids } = getDialogState(handle, 'AlertDialogTitle')
     let { mix, ...props } = handle.props
-    return <h2 data-slot="alert-dialog-title" {...props} id={dialog.ids.title} mix={[titleRule, mix]} />
+    return <h2 data-slot="alert-dialog-title" {...props} id={ids.title} mix={[titleRule, mix]} />
   }
 }
 
@@ -203,11 +226,9 @@ const descriptionRule = css(
 /** What the answer means: a paragraph the dialog points to with aria-describedby. */
 export function AlertDialogDescription(handle: Handle<Omit<Props<'p'>, 'id'>>) {
   return () => {
-    let dialog = getDialogContext(handle, 'AlertDialogDescription')
+    let { ids } = getDialogState(handle, 'AlertDialogDescription')
     let { mix, ...props } = handle.props
-    return (
-      <p data-slot="alert-dialog-description" {...props} id={dialog.ids.description} mix={[descriptionRule, mix]} />
-    )
+    return <p data-slot="alert-dialog-description" {...props} id={ids.description} mix={[descriptionRule, mix]} />
   }
 }
 
@@ -228,7 +249,7 @@ export function AlertDialogAction(handle: Handle<AlertDialogButtonProps>) {
   let pressedHere = false
 
   return () => {
-    getDialogContext(handle, 'AlertDialogAction')
+    getDialogState(handle, 'AlertDialogAction')
     let { variant, size, focusableWhenDisabled, mix, ...props } = handle.props
     let action = (
       <button
@@ -271,25 +292,14 @@ export function AlertDialogCancel(
   handle: Handle<Omit<AlertDialogButtonProps, 'type' | 'command' | 'commandfor' | 'commandFor'>>,
 ) {
   return () => {
-    let dialog = getDialogContext(handle, 'AlertDialogCancel')
+    getDialogState(handle, 'AlertDialogCancel')
     let { variant = 'outline', size, focusableWhenDisabled, mix, ...props } = handle.props
 
     return (
       <button
         data-slot="alert-dialog-cancel"
         {...props}
-        type="button"
-        commandfor={dialog.ids.popup}
-        command="close"
-        mix={[
-          button({ variant, size, focusableWhenDisabled }),
-          mix,
-          on('click', (event) => {
-            if (event.defaultPrevented) return
-            event.preventDefault()
-            dialog.setOpen(false, { reason: 'close-press', event })
-          }),
-        ]}
+        mix={[button({ variant, size, focusableWhenDisabled }), mix, dialog.close()]}
       />
     )
   }
