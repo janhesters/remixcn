@@ -39,10 +39,12 @@ export const page: DocsPage = {
     <>
       <Section {...sections.model}>
         <P>
-          Every part is a Remix 3 component from <Code>remix/component</Code>: a function that gets a{' '}
-          <Code>handle</Code> and returns a render function. The server renders it to HTML, and in the browser it runs
-          inside the client entry that renders it. <Code>node_modules/remix/guides/04-rendering-ui.md</Code> and{' '}
-          <Code>05-interactivity.md</Code> in your app explain the model.
+          An entry gives you mixins for the elements you render, such as <Code>button()</Code> or <Code>bubble()</Code>,
+          and a Remix 3 component from <Code>remix/component</Code> only where an element can't hold it, such as a
+          Context its parts share: a function that gets a <Code>handle</Code> and returns a render function. The server
+          renders both to HTML, and in the browser they run inside the client entry that renders them.{' '}
+          <Code>node_modules/remix/guides/04-rendering-ui.md</Code> and <Code>05-interactivity.md</Code> in your app
+          explain the model.
         </P>
       </Section>
       <Section {...sections.props}>
@@ -91,6 +93,44 @@ import { button } from '#remixcn/ui/button.tsx'
           An entry with a native look gives it as a mixin, such as <Code>button()</Code>, so you render the element: a
           link keeps its role and navigation while it looks like a button,{' '}
           <Code>{'<a href="/invoices" mix={button()}>'}</Code>. This is where shadcn uses <Code>asChild</Code>.
+        </P>
+        <P>
+          An entry with several parts gives each role as a mixin of its namespace, such as Bubble's and Marker's in a
+          thread: a separator, a group of two bubbles, one with a named reaction, and a status:
+        </P>
+        <Snippet
+          title="TSX"
+          code={`import { CheckIcon } from '#remixcn/lib/icons.tsx'
+import { bubble } from '#remixcn/ui/bubble.tsx'
+import { marker } from '#remixcn/ui/marker.tsx'
+
+<section aria-label="Invoice 42">
+  <div mix={marker({ variant: 'separator' })}>
+    <span mix={marker.content()}>Today</span>
+  </div>
+  <div mix={bubble.group()}>
+    <div mix={bubble({ variant: 'muted', align: 'end' })}>
+      <p mix={bubble.content()}>Is invoice 42 paid?</p>
+    </div>
+    <div mix={bubble({ variant: 'muted', align: 'end' })}>
+      <p mix={bubble.content()}>It was due on Friday.</p>
+      <div role="img" aria-label="Reactions: thumbs up" mix={bubble.reactions()}>
+        <span>👍</span>
+      </div>
+    </div>
+  </div>
+  <div role="status" mix={marker()}>
+    <span mix={marker.icon()}>
+      <CheckIcon />
+    </span>
+    <span mix={marker.content()}>Invoice 42 paid</span>
+  </div>
+</section>`}
+          label="roles on a thread's elements"
+        />
+        <P>
+          The <A to="docs/components/bubble/">Bubble</A> and <A to="docs/components/marker/">Marker</A> pages show every
+          example.
         </P>
         <P>
           The behavior widgets share, such as dismissal, focus and keyboard navigation, comes as{' '}
