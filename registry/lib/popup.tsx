@@ -102,6 +102,8 @@ export interface PopupOptions {
   through?: unknown[]
   /** The family's own mixins that make their host the surface, such as a content mixin that mixes in popupSurface(), so the server finds the surface's id. */
   surfaces?: Array<(...args: never[]) => { type: unknown }>
+  /** The element that opens it while no popupTrigger() joined, such as a context menu's area or a submenu's item. */
+  trigger?: () => HTMLElement | null
 }
 
 export interface Popup {
@@ -232,7 +234,7 @@ function isDisabled(element: Element | null) {
  * popup through the Context.
  */
 export function createPopup(handle: Handle<any, any>, options: PopupOptions): Popup {
-  let { open: read, defaultOpen = false, event, id, through = [], surfaces = [] } = options
+  let { open: read, defaultOpen = false, event, id, through = [], surfaces = [], trigger: fallback } = options
   // A factory only pairs its arguments with its setup, so calling it without any runs nothing.
   let search: SurfaceSearch = { through, types: [surfaceType, ...surfaces.map((factory) => factory().type)] }
   let adoptedId: string | undefined
@@ -280,7 +282,7 @@ export function createPopup(handle: Handle<any, any>, options: PopupOptions): Po
 
   function trigger() {
     if (active?.isConnected && triggers.get(active)) return active
-    return (triggers.entries()[0]?.node as HTMLElement | undefined) ?? null
+    return (triggers.entries()[0]?.node as HTMLElement | undefined) ?? fallback?.() ?? null
   }
 
   let popup: PopupInternals = {
@@ -366,7 +368,12 @@ export function createPopup(handle: Handle<any, any>, options: PopupOptions): Po
       let document = next instanceof Node ? next.ownerDocument : null
       if (!settings.closeOnFocusOut || !isOpen() || !document) return
       let within = (node: Node | null) =>
-        Boolean(node && (surface?.contains(node) || triggers.entries().some((entry) => entry.node.contains(node))))
+        Boolean(
+          node &&
+          (surface?.contains(node) ||
+            trigger()?.contains(node) ||
+            triggers.entries().some((entry) => entry.node.contains(node))),
+        )
       if (within(next as Node)) return
       // Once the browser has moved focus: closing while it moves leaves no focused element.
       document.defaultView?.setTimeout(() => {
@@ -552,8 +559,10 @@ export interface PopupSurfaceOptions extends Omit<FloatingOptions, 'strategy'> {
   finalFocus?: FocusScopeOptions['returnFocus']
   /** Whether Escape closes it (defaults to `true`). */
   dismissOnEscape?: boolean
-  /** Whether a press elsewhere closes it (defaults to `true`). */
-  dismissOnOutsidePress?: boolean
+  /** Whether a press elsewhere closes it, or a function that decides for each pressed element (defaults to `true`). */
+  dismissOnOutsidePress?: boolean | ((target: Element) => boolean)
+  /** Elements besides its triggers that a press counts as inside and a modal popup keeps usable, such as a menubar. */
+  keep?: () => Iterable<Element | null>
   /** Whether focus that leaves the surface and its triggers closes a non-modal popup (defaults to `true`). */
   closeOnFocusOut?: boolean
   /** Whether Escape with focus inside puts focus back on the trigger when the surface doesn't take focus itself (defaults to `false`). */
@@ -580,12 +589,14 @@ const surfaceMixin = createMixin<HTMLElement, [popup: Popup, options: PopupSurfa
       closeOnFocusOut = true,
       returnFocusOnEscape = false,
       exit,
+      keep,
       ...placement
     } = options
     if (!state.running) handle.queueTask(() => state.start())
     let { open, hovered } = state
     let isModal = modal && !hovered
     state.configure({ closeOnFocusOut: closeOnFocusOut && !isModal })
+    let kept = () => [...state.triggers.entries().map((entry) => entry.node), ...(keep?.() ?? [])]
 
     return (
       <handle.element
@@ -615,7 +626,7 @@ const surfaceMixin = createMixin<HTMLElement, [popup: Popup, options: PopupSurfa
             dismissOnEscape,
             dismissOnOutsidePress,
             trigger: () => state.trigger,
-            keep: () => state.triggers.entries().map((entry) => entry.node),
+            keep: kept,
             onDismiss: ({ reason, event }) => {
               let change = reason === 'close-request' ? 'escape-key' : reason
               let surface = state.surface
@@ -632,7 +643,7 @@ const surfaceMixin = createMixin<HTMLElement, [popup: Popup, options: PopupSurfa
             initialFocus: state.keptFocus ?? initialFocus,
             returnFocus: finalFocus ?? (() => state.trigger),
           }),
-          modalMixin({ open: open && isModal, keep: () => state.triggers.entries().map((entry) => entry.node) }),
+          modalMixin({ open: open && isModal, keep: kept }),
           // Tab out of a non-modal popup closes it. Focus inside a nested popup is still inside.
           on('focusout', (event) => state.focusOut(event)),
         ]}
