@@ -9,6 +9,7 @@ import type { ImportMapData } from 'remix/component/server'
 import {
   AccordionBasic,
   AccordionControlled,
+  AccordionDetails,
   AccordionHiddenUntilFound,
   AccordionMultiple,
   AccordionRichContent,
@@ -39,7 +40,7 @@ import {
   TabsVertical,
   TabsWithIcons,
 } from '../../../registry/examples/tabs-example.tsx'
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '#remixcn/ui/accordion.tsx'
+import { accordion } from '#remixcn/ui/accordion.tsx'
 import { tabs } from '#remixcn/ui/tabs.tsx'
 
 import { AccordionHorizontal, TabsLinks } from './islands.tsx'
@@ -201,16 +202,18 @@ function ThemePanel(handle: Handle<{ theme: 'light' | 'dark' }>) {
 function ServerOnly() {
   return () => (
     <div mix={css({ display: 'grid', gridTemplateColumns: shrinkingColumn, gap: space(4) })}>
-      <Accordion defaultValue={['terms']}>
-        <AccordionItem value="terms">
-          <AccordionTrigger>What are the payment terms?</AccordionTrigger>
-          <AccordionContent>Thirty days from the invoice date.</AccordionContent>
-        </AccordionItem>
-        <AccordionItem value="methods">
-          <AccordionTrigger>Which payment methods work?</AccordionTrigger>
-          <AccordionContent>Bank transfer and card.</AccordionContent>
-        </AccordionItem>
-      </Accordion>
+      <accordion.Context id="server-only" defaultValue={['terms']}>
+        <div mix={accordion.root()}>
+          <h3>
+            <button mix={accordion.trigger({ value: 'terms' })}>What are the payment terms?</button>
+          </h3>
+          <div mix={accordion.panel({ value: 'terms' })}>Thirty days from the invoice date.</div>
+          <h3>
+            <button mix={accordion.trigger({ value: 'methods' })}>Which payment methods work?</button>
+          </h3>
+          <div mix={accordion.panel({ value: 'methods' })}>Bank transfer and card.</div>
+        </div>
+      </accordion.Context>
       <tabs.Context defaultValue="summary">
         <div mix={tabs.root()}>
           <div aria-label="Statement" mix={tabs.list()}>
@@ -263,6 +266,9 @@ export function DisclosureExamples(
             </Example>
             <Example title="Hidden until found">
               <AccordionHiddenUntilFound />
+            </Example>
+            <Example title="Details" description="Native details elements that share a name, one open at a time.">
+              <AccordionDetails />
             </Example>
             <Example
               title="Horizontal"

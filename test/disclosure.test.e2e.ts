@@ -176,6 +176,30 @@ describe('Accordion, Collapsible, Tabs and Pagination examples', () => {
     assert.deepEqual(await expanded(page, 'Horizontal'), ['Draft'])
   })
 
+  it('open native details one at a time without JavaScript, with the chevron turned on the open one', async (t) => {
+    let { newPage } = await open(t)
+    let staticPage = await withoutJavaScript(newPage)
+    await staticPage.emulateMedia({ reducedMotion: 'reduce' })
+    let details = example(staticPage, 'Details')
+    let opened = () =>
+      details.locator('details').evaluateAll((nodes) => nodes.map((node) => (node as HTMLDetailsElement).open))
+    let turned = () =>
+      details
+        .locator('summary')
+        .evaluateAll((nodes) => nodes.map((node) => getComputedStyle(node, '::after').rotate !== 'none'))
+
+    assert.deepEqual(await opened(), [true, false, false])
+    assert.deepEqual(await turned(), [true, false, false])
+
+    await details.getByText('Can I change my subscription plan?').click()
+    assert.deepEqual(await opened(), [false, true, false])
+    await details.getByText(/upgrade or downgrade your plan/).waitFor()
+    await details.locator('summary').nth(2).focus()
+    await staticPage.keyboard.press('Enter')
+    assert.deepEqual(await opened(), [false, false, true])
+    assert.deepEqual(await turned(), [false, false, true])
+  })
+
   it('keep one answer open in the controlled example and say so', async (t) => {
     let { page } = await open(t)
     let controlled = example(page, 'Controlled')
@@ -570,9 +594,11 @@ describe('Accordion, Collapsible, Tabs and Pagination examples', () => {
     })
     assert.deepEqual(arrow, { left: '6px', rotate: '90deg' }, 'the onward arrow sits on the left and points left')
 
-    let trigger = rtl.getByRole('button', { name: 'Is my data secure?' })
-    let [chevron, label] = await Promise.all([trigger.locator('svg').boundingBox(), trigger.boundingBox()])
-    assert.ok(chevron && label && chevron.x < label.x + label.width / 2, 'the chevron sits on the left')
+    let chevron = await rtl.getByRole('button', { name: 'Is my data secure?' }).evaluate((trigger) => {
+      let style = getComputedStyle(trigger, '::after')
+      return { left: style.left, right: parseFloat(style.right) > trigger.clientWidth / 2 }
+    })
+    assert.deepEqual(chevron, { left: '0px', right: true }, 'the chevron sits on the left')
 
     let vertical = rtl.locator('[data-orientation="vertical"][role="tab"]').first()
     let side = await vertical.evaluate((e) => {

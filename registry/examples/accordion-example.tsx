@@ -2,16 +2,10 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn) and Base UI (MIT, Copyright (c) 2019 Material-UI SAS).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { clientEntry, css, on } from 'remix/component'
-import type { Handle } from 'remix/component'
+import { Fragment, clientEntry, css } from 'remix/component'
+import type { Handle, RemixNode } from 'remix/component'
 
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-  accordionChangeType,
-} from '#remixcn/ui/accordion.tsx'
+import { accordion, onAccordionChange } from '#remixcn/ui/accordion.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { card } from '#remixcn/ui/card.tsx'
 
@@ -30,17 +24,30 @@ const hintStyles = css({
 interface Question {
   value: string
   question: string
-  answer: string
+  answer: RemixNode
+  disabled?: boolean
 }
 
-function Questions(handle: Handle<{ items: Question[] }>) {
-  return () =>
-    handle.props.items.map((item) => (
-      <AccordionItem key={item.value} value={item.value}>
-        <AccordionTrigger>{item.question}</AccordionTrigger>
-        <AccordionContent>{item.answer}</AccordionContent>
-      </AccordionItem>
+interface QuestionsProps {
+  items: Question[]
+  /** The heading level around each trigger, 3 unless the page's outline needs another. */
+  level?: 3 | 5
+  hiddenUntilFound?: boolean
+}
+
+function Questions(handle: Handle<QuestionsProps>) {
+  return () => {
+    let { items, level = 3, hiddenUntilFound } = handle.props
+    let Heading = `h${level}` as 'h3'
+    return items.map((item) => (
+      <Fragment key={item.value}>
+        <Heading>
+          <button mix={accordion.trigger({ value: item.value, disabled: item.disabled })}>{item.question}</button>
+        </Heading>
+        <div mix={accordion.panel({ value: item.value, hiddenUntilFound })}>{item.answer}</div>
+      </Fragment>
     ))
+  }
 }
 
 const demo: Question[] = [
@@ -66,9 +73,11 @@ const demo: Question[] = [
 /** Three questions, the first one open. Opening another closes it. */
 export const AccordionDemo = clientEntry(import.meta.url, function AccordionDemo() {
   return () => (
-    <Accordion defaultValue={['shipping']} mix={narrowStyles}>
-      <Questions items={demo} />
-    </Accordion>
+    <accordion.Context defaultValue={['shipping']}>
+      <div mix={[accordion.root(), narrowStyles]}>
+        <Questions items={demo} />
+      </div>
+    </accordion.Context>
   )
 })
 
@@ -96,9 +105,11 @@ const basics: Question[] = [
 /** One item open at a time. Opening another closes it, and its own trigger closes it too. */
 export const AccordionBasic = clientEntry(import.meta.url, function AccordionBasic() {
   return () => (
-    <Accordion defaultValue={['item-1']} mix={narrowStyles}>
-      <Questions items={basics} />
-    </Accordion>
+    <accordion.Context defaultValue={['item-1']}>
+      <div mix={[accordion.root(), narrowStyles]}>
+        <Questions items={basics} />
+      </div>
+    </accordion.Context>
   )
 })
 
@@ -126,21 +137,22 @@ export const AccordionMultiple = clientEntry(import.meta.url, function Accordion
   ]
 
   return () => (
-    <Accordion multiple defaultValue={['notifications']} mix={narrowStyles}>
-      <Questions items={items} />
-    </Accordion>
+    <accordion.Context multiple defaultValue={['notifications']}>
+      <div mix={[accordion.root(), narrowStyles]}>
+        <Questions items={items} />
+      </div>
+    </accordion.Context>
   )
 })
 
 /** A disabled item stays closed, and its trigger leaves the tab order. */
 export const AccordionWithDisabled = clientEntry(import.meta.url, function AccordionWithDisabled() {
-  let items = [
+  let items: Question[] = [
     {
       value: 'item-1',
       question: 'Can I access my account history?',
       answer:
         'Yes, you can view your complete account history including all transactions, plan changes, and support tickets in the Account History section of your dashboard.',
-      disabled: false,
     },
     {
       value: 'item-2',
@@ -153,24 +165,23 @@ export const AccordionWithDisabled = clientEntry(import.meta.url, function Accor
       question: 'How do I update my email address?',
       answer:
         "You can update your email address in your account settings. You'll receive a verification email at your new address to confirm the change.",
-      disabled: false,
     },
   ]
 
   return () => (
-    <Accordion mix={narrowStyles}>
-      {items.map((item) => (
-        <AccordionItem key={item.value} value={item.value} disabled={item.disabled}>
-          <AccordionTrigger>{item.question}</AccordionTrigger>
-          <AccordionContent>{item.answer}</AccordionContent>
-        </AccordionItem>
-      ))}
-    </Accordion>
+    <accordion.Context>
+      <div mix={[accordion.root(), narrowStyles]}>
+        <Questions items={items} />
+      </div>
+    </accordion.Context>
   )
 })
 
-const borderedAccordion = css({ border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)' })
-const borderedItem = css({ paddingInline: space(4) })
+const borderedAccordion = css({
+  border: '1px solid var(--border)',
+  borderRadius: 'var(--radius-lg)',
+  paddingInline: space(4),
+})
 
 /** One rounded box around every item, with a line between them. */
 export const AccordionWithBorders = clientEntry(import.meta.url, function AccordionWithBorders() {
@@ -196,14 +207,11 @@ export const AccordionWithBorders = clientEntry(import.meta.url, function Accord
   ]
 
   return () => (
-    <Accordion defaultValue={['billing']} mix={[narrowStyles, borderedAccordion]}>
-      {items.map((item) => (
-        <AccordionItem key={item.value} value={item.value} mix={borderedItem}>
-          <AccordionTrigger>{item.question}</AccordionTrigger>
-          <AccordionContent>{item.answer}</AccordionContent>
-        </AccordionItem>
-      ))}
-    </Accordion>
+    <accordion.Context defaultValue={['billing']}>
+      <div mix={[accordion.root(), narrowStyles, borderedAccordion]}>
+        <Questions items={items} />
+      </div>
+    </accordion.Context>
   )
 })
 
@@ -237,9 +245,11 @@ export const AccordionCard = clientEntry(import.meta.url, function AccordionCard
         <div mix={card.description()}>Common questions about your account, plans, payments and cancellations.</div>
       </div>
       <div mix={card.content()}>
-        <Accordion defaultValue={['plans']}>
-          <Questions items={items} />
-        </Accordion>
+        <accordion.Context defaultValue={['plans']}>
+          <div mix={accordion.root()}>
+            <Questions items={items} />
+          </div>
+        </accordion.Context>
       </div>
     </div>
   )
@@ -268,18 +278,17 @@ export const AccordionRtl = clientEntry(import.meta.url, function AccordionRtl()
   ]
 
   return () => (
-    <Accordion dir="rtl" lang="ar" defaultValue={['item-1']} mix={rtlStyles}>
-      <Questions items={items} />
-    </Accordion>
+    <accordion.Context defaultValue={['item-1']}>
+      <div dir="rtl" lang="ar" mix={[accordion.root(), rtlStyles]}>
+        <Questions items={items} />
+      </div>
+    </accordion.Context>
   )
 })
 
-/**
- * Rich panels with paragraphs, a link and a button, in a Card, in multiple
- * mode with one item open at first.
- */
+/** Paragraphs, a link and a button in each panel, in a Card, with `multiple`. */
 export const AccordionRichContent = clientEntry(import.meta.url, function AccordionRichContent() {
-  let items = [
+  let items: Question[] = [
     {
       value: 'plans',
       question: 'Which plans are there?',
@@ -317,23 +326,17 @@ export const AccordionRichContent = clientEntry(import.meta.url, function Accord
         <div mix={card.description()}>Questions about your plan and payments.</div>
       </div>
       <div mix={card.content()}>
-        <Accordion multiple defaultValue={['plans']} headingLevel={5}>
-          {items.map((item) => (
-            <AccordionItem key={item.value} value={item.value}>
-              <AccordionTrigger>{item.question}</AccordionTrigger>
-              <AccordionContent>{item.answer}</AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
+        <accordion.Context multiple defaultValue={['plans']}>
+          <div mix={accordion.root()}>
+            <Questions items={items} level={5} />
+          </div>
+        </accordion.Context>
       </div>
     </div>
   )
 })
 
-/**
- * A controlled accordion: the owner keeps the open items and renders them.
- * It also keeps the last item open, by cancelling the change that closes it.
- */
+/** Controlled: the owner keeps the open items, and cancels closing the last one. */
 export const AccordionControlled = clientEntry(import.meta.url, function AccordionControlled(handle: Handle) {
   let items: Question[] = [
     {
@@ -357,22 +360,25 @@ export const AccordionControlled = clientEntry(import.meta.url, function Accordi
 
   return () => (
     <div mix={[narrowStyles, stackStyles]}>
-      <Accordion
-        multiple
-        value={value}
-        mix={on(accordionChangeType, (event) => {
-          if (event.value.length === 0) {
-            event.preventDefault()
-            message = 'One answer stays open.'
-          } else {
-            value = event.value
-            message = `Open: ${value.join(', ')}.`
-          }
-          void handle.update()
-        })}
-      >
-        <Questions items={items} />
-      </Accordion>
+      <accordion.Context multiple value={value}>
+        <div
+          mix={[
+            accordion.root(),
+            onAccordionChange((event) => {
+              if (event.value.length === 0) {
+                event.preventDefault()
+                message = 'One answer stays open.'
+              } else {
+                value = event.value
+                message = `Open: ${value.join(', ')}.`
+              }
+              void handle.update()
+            }),
+          ]}
+        >
+          <Questions items={items} />
+        </div>
+      </accordion.Context>
       <p role="status" mix={hintStyles}>
         {message}
       </p>
@@ -394,14 +400,25 @@ export const AccordionHiddenUntilFound = clientEntry(import.meta.url, function A
   return () => (
     <div mix={[narrowStyles, stackStyles]}>
       <p mix={hintStyles}>Search the page for "restocking" to open the second answer.</p>
-      <Accordion hiddenUntilFound>
-        {items.map((item) => (
-          <AccordionItem key={item.value} value={item.value}>
-            <AccordionTrigger>{item.question}</AccordionTrigger>
-            <AccordionContent>{item.answer}</AccordionContent>
-          </AccordionItem>
-        ))}
-      </Accordion>
+      <accordion.Context id="accordion-found">
+        <div mix={accordion.root()}>
+          <Questions items={items} hiddenUntilFound />
+        </div>
+      </accordion.Context>
     </div>
   )
 })
+
+/** Native `<details>` that share a `name` open one at a time without JavaScript. */
+export function AccordionDetails() {
+  return () => (
+    <div mix={[accordion.root(), narrowStyles]}>
+      {basics.map((item, index) => (
+        <details key={item.value} name="accordion-details" open={index === 0}>
+          <summary mix={accordion.trigger()}>{item.question}</summary>
+          <div mix={accordion.panel()}>{item.answer}</div>
+        </details>
+      ))}
+    </div>
+  )
+}

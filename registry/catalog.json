@@ -178,8 +178,8 @@
       "dependsOn": [
         "theme",
         "styles",
-        "icons",
-        "disclosure"
+        "disclosure",
+        "state"
       ],
       "upstreamImports": [
         "@base-ui/react",

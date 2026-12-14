@@ -5,14 +5,20 @@
 import { clientEntry, css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '#remixcn/ui/accordion.tsx'
+import { accordion } from '#remixcn/ui/accordion.tsx'
 import { onTabsChange, tabs } from '#remixcn/ui/tabs.tsx'
 
 const rowStyles = css({
   '&[data-orientation="horizontal"]': { flexDirection: 'row', flexWrap: 'wrap', columnGap: 'calc(var(--spacing) * 6)' },
 })
 
-const itemStyles = css({ flex: '1 1 10rem', minWidth: 0 })
+// The row draws its own lines, under each item but the last, in place of the root's line above each item.
+const itemStyles = css({
+  flex: '1 1 10rem',
+  minWidth: 0,
+  borderBlockStart: 0,
+  '&:not(:last-child)': { borderBlockEnd: '1px solid var(--border)' },
+})
 
 const items = [
   { value: 'draft', question: 'Draft', answer: 'Only you can see the invoice.', disabled: false },
@@ -23,14 +29,18 @@ const items = [
 /** A horizontal accordion: the caller lays the items out in a row, and the keys stay the browser's. */
 export const AccordionHorizontal = clientEntry(import.meta.url, function AccordionHorizontal() {
   return () => (
-    <Accordion orientation="horizontal" defaultValue={['draft']} mix={rowStyles}>
-      {items.map((item) => (
-        <AccordionItem key={item.value} value={item.value} disabled={item.disabled} mix={itemStyles}>
-          <AccordionTrigger>{item.question}</AccordionTrigger>
-          <AccordionContent>{item.answer}</AccordionContent>
-        </AccordionItem>
-      ))}
-    </Accordion>
+    <accordion.Context id="horizontal" orientation="horizontal" defaultValue={['draft']}>
+      <div mix={[accordion.root(), rowStyles]}>
+        {items.map((item) => (
+          <div key={item.value} mix={itemStyles}>
+            <h3>
+              <button mix={accordion.trigger({ value: item.value, disabled: item.disabled })}>{item.question}</button>
+            </h3>
+            <div mix={accordion.panel({ value: item.value })}>{item.answer}</div>
+          </div>
+        ))}
+      </div>
+    </accordion.Context>
   )
 })
 

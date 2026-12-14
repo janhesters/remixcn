@@ -3,47 +3,41 @@ import { renderToString } from 'remix/component/server'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { attributes, slots, slotTag, tags } from '../../test/html.ts'
+import { attributes, slots, tags } from '../../test/html.ts'
 
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from './accordion.tsx'
-import type { AccordionOrientation } from './accordion.tsx'
+import { accordion } from './accordion.tsx'
+import type { AccordionContextProps } from './accordion.tsx'
 
-function Faq(
-  handle: Handle<{
-    defaultValue?: string[]
-    value?: string[]
-    multiple?: boolean
-    disabled?: boolean
-    orientation?: AccordionOrientation
-  }>,
-) {
+const questions = [
+  { value: 'billing', question: 'How does billing work?', answer: 'Invoices go out on the first of the month.' },
+  { value: 'refunds', question: 'Can I get a refund?', answer: 'Within 30 days.' },
+  { value: 'export', question: 'Can I export invoices?', answer: 'As CSV.', disabled: true },
+]
+
+function Faq(handle: Handle<Omit<AccordionContextProps, 'children'>>) {
   return () => (
-    <Accordion {...handle.props}>
-      <AccordionItem value="billing">
-        <AccordionTrigger>How does billing work?</AccordionTrigger>
-        <AccordionContent>Invoices go out on the first of the month.</AccordionContent>
-      </AccordionItem>
-      <AccordionItem value="refunds">
-        <AccordionTrigger>Can I get a refund?</AccordionTrigger>
-        <AccordionContent>Within 30 days.</AccordionContent>
-      </AccordionItem>
-      <AccordionItem value="export" disabled>
-        <AccordionTrigger>Can I export invoices?</AccordionTrigger>
-        <AccordionContent>As CSV.</AccordionContent>
-      </AccordionItem>
-    </Accordion>
+    <accordion.Context id="faq" {...handle.props}>
+      <div mix={accordion.root()}>
+        {questions.map((item) => [
+          <h3 key={`${item.value}-heading`}>
+            <button mix={accordion.trigger({ value: item.value, disabled: item.disabled })}>{item.question}</button>
+          </h3>,
+          <div key={`${item.value}-panel`} mix={accordion.panel({ value: item.value })}>
+            {item.answer}
+          </div>,
+        ])}
+      </div>
+    </accordion.Context>
   )
 }
 
-describe('Accordion', () => {
-  it('renders each trigger as a native button inside a heading', async () => {
+describe('accordion on the server', () => {
+  it("renders the caller's heading around each native button trigger", async () => {
     let html = await renderToString(<Faq />)
-    let headers = slots(html, 'accordion-header')
     let triggers = slots(html, 'accordion-trigger')
+    let names = tags(html)
 
-    assert.equal(slotTag(html, 'accordion'), 'div')
-    assert.equal(slotTag(html, 'accordion-header'), 'h3')
-    assert.equal(headers.length, 3)
+    assert.equal(attributes(html, 'slot:accordion').get('data-orientation'), 'vertical')
     assert.deepEqual(
       triggers.map((trigger) => [trigger.get('type'), trigger.get('aria-expanded')]),
       [
@@ -52,14 +46,12 @@ describe('Accordion', () => {
         ['button', 'false'],
       ],
     )
-    let names = tags(html)
-    let headerIndex = names.findIndex((tag) => tag.attributes.get('data-slot') === 'accordion-header')
-    assert.equal(names[headerIndex + 1].attributes.get('data-slot'), 'accordion-trigger')
+    let first = names.findIndex((tag) => tag.attributes.get('data-slot') === 'accordion-trigger')
+    assert.equal(names[first - 1].name, 'h3')
   })
 
-  it('renders the open items with their panels, labelled by their triggers', async () => {
+  it('renders the open items with their panels, labelled by their triggers, and keeps closed panels hidden', async () => {
     let html = await renderToString(<Faq defaultValue={['refunds']} />)
-    let items = slots(html, 'accordion-item')
     let [billing, refunds] = slots(html, 'accordion-trigger')
     let panels = slots(html, 'accordion-content')
     let panel = panels[1]
@@ -68,15 +60,14 @@ describe('Accordion', () => {
       panels.map((each) => each.has('hidden')),
       [true, false, true],
     )
-    assert.ok(items[1].has('data-open'))
-    assert.ok(items[0].has('data-closed'))
+    assert.ok(panel.has('data-open'))
+    assert.ok(panels[0].has('data-closed'))
     assert.equal(billing.get('aria-expanded'), 'false')
     assert.equal(refunds.get('aria-expanded'), 'true')
     assert.ok(refunds.has('data-panel-open'))
     assert.equal(refunds.get('aria-controls'), panel.get('id'))
     assert.equal(panel.get('role'), 'region')
     assert.equal(panel.get('aria-labelledby'), refunds.get('id'))
-    // A closed panel stays in the document, hidden, so it reads without JavaScript.
     assert.ok(html.includes('Within 30 days.') && html.includes('Invoices go out'))
   })
 
@@ -91,12 +82,11 @@ describe('Accordion', () => {
     assert.equal(shown(multiple), 2)
   })
 
-  it('marks its orientation, vertical by default, without changing the open items', async () => {
+  it('marks its orientation on the root without changing the open items', async () => {
     let vertical = await renderToString(<Faq defaultValue={['refunds']} />)
     let horizontal = await renderToString(<Faq defaultValue={['refunds']} orientation="horizontal" />)
     let open = (html: string) => slots(html, 'accordion-trigger').map((trigger) => trigger.get('aria-expanded'))
 
-    assert.equal(attributes(vertical, 'slot:accordion').get('data-orientation'), 'vertical')
     assert.equal(attributes(horizontal, 'slot:accordion').get('data-orientation'), 'horizontal')
     assert.deepEqual(open(horizontal), open(vertical))
   })
@@ -109,124 +99,113 @@ describe('Accordion', () => {
       slots(html, 'accordion-trigger').map((trigger) => trigger.has('disabled')),
       [false, false, true],
     )
-    assert.ok(slots(html, 'accordion-item')[2].has('data-disabled'))
+    assert.ok(attributes(all, 'slot:accordion').has('data-disabled'))
     assert.ok(slots(all, 'accordion-trigger').every((trigger) => trigger.has('disabled')))
   })
 
-  it('derives stable ids from the accordion id and item values', async () => {
+  it('derives stable ids from the Context id and item values', async () => {
     let html = await renderToString(
-      <Accordion id="faq" defaultValue={['late fees']}>
-        <AccordionItem value="late fees">
-          <AccordionTrigger>Are there late fees?</AccordionTrigger>
-          <AccordionContent>No.</AccordionContent>
-        </AccordionItem>
-      </Accordion>,
+      <accordion.Context id="faq" defaultValue={['late fees']}>
+        <h3>
+          <button mix={accordion.trigger({ value: 'late fees' })}>Are there late fees?</button>
+        </h3>
+        <div mix={accordion.panel({ value: 'late fees' })}>No.</div>
+      </accordion.Context>,
     )
     let trigger = attributes(html, 'slot:accordion-trigger')
     let panel = attributes(html, 'slot:accordion-content')
 
-    assert.equal(attributes(html, 'slot:accordion').get('id'), 'faq')
-    assert.ok(!trigger.get('id')?.includes(' '), 'ids never hold spaces')
-    assert.ok(trigger.get('id')?.startsWith('faq-'))
+    assert.equal(trigger.get('id'), 'faq-late%20fees-trigger')
     assert.equal(trigger.get('aria-controls'), panel.get('id'))
     assert.equal(panel.get('aria-labelledby'), trigger.get('id'))
   })
 
-  it('sets the heading level on the accordion or one trigger', async () => {
+  it('hides a closed panel until found when the panel asks for it', async () => {
     let html = await renderToString(
-      <Accordion headingLevel={2}>
-        <AccordionItem value="a">
-          <AccordionTrigger>Two</AccordionTrigger>
-        </AccordionItem>
-        <AccordionItem value="b">
-          <AccordionTrigger headingLevel={4}>Four</AccordionTrigger>
-        </AccordionItem>
-      </Accordion>,
+      <accordion.Context>
+        <div mix={accordion.panel({ value: 'a' })}>Kept</div>
+        <div mix={accordion.panel({ value: 'b', hiddenUntilFound: true })}>Found</div>
+      </accordion.Context>,
     )
 
     assert.deepEqual(
-      tags(html)
-        .filter((tag) => tag.attributes.get('data-slot') === 'accordion-header')
-        .map((tag) => tag.name),
-      ['h2', 'h4'],
-    )
-  })
-
-  it('keeps closed panels, hidden, and hidden until found when the accordion or a panel asks for it', async () => {
-    let kept = await renderToString(
-      <Accordion>
-        <AccordionItem value="a">
-          <AccordionTrigger>A</AccordionTrigger>
-          <AccordionContent>Kept</AccordionContent>
-        </AccordionItem>
-        <AccordionItem value="b">
-          <AccordionTrigger>B</AccordionTrigger>
-          <AccordionContent hiddenUntilFound>Found</AccordionContent>
-        </AccordionItem>
-      </Accordion>,
-    )
-    let found = await renderToString(
-      <Accordion hiddenUntilFound>
-        <AccordionItem value="a">
-          <AccordionTrigger>A</AccordionTrigger>
-          <AccordionContent>Searchable</AccordionContent>
-        </AccordionItem>
-      </Accordion>,
-    )
-
-    assert.deepEqual(
-      slots(kept, 'accordion-content').map((panel) => panel.get('hidden')),
+      slots(html, 'accordion-content').map((panel) => panel.get('hidden')),
       ['', 'until-found'],
     )
-    assert.equal(attributes(found, 'slot:accordion-content').get('hidden'), 'until-found')
-    assert.ok(found.includes('Searchable'))
+    assert.ok(html.includes('Found'))
   })
 
-  it("passes the caller's attributes to each part", async () => {
+  it("keeps the caller's attributes and inert on each element", async () => {
     let html = await renderToString(
-      <Accordion class="faq" defaultValue={['a']}>
-        <AccordionItem value="a" class="item" data-test="item">
-          <AccordionTrigger class="trigger" data-test="trigger">
-            A
-          </AccordionTrigger>
-          <AccordionContent class="content" data-test="content">
-            Text
-          </AccordionContent>
-        </AccordionItem>
-      </Accordion>,
+      <accordion.Context defaultValue={['a']}>
+        <div class="faq" mix={accordion.root()}>
+          <h3>
+            <button class="trigger" data-test="trigger" mix={accordion.trigger({ value: 'a' })}>
+              A
+            </button>
+          </h3>
+          <div class="content" inert mix={accordion.panel({ value: 'a' })}>
+            <a href="#plans">Plans</a>
+          </div>
+        </div>
+      </accordion.Context>,
     )
 
     assert.ok(attributes(html, 'slot:accordion').get('class')?.split(' ').includes('faq'))
-    for (let [part, name] of [
-      ['accordion-item', 'item'],
-      ['accordion-trigger', 'trigger'],
-      ['accordion-content', 'content'],
-    ]) {
-      let found = attributes(html, `slot:${part}`)
-      assert.ok(found.get('class')?.split(' ').includes(name), part)
-      assert.equal(found.get('data-test'), name)
-    }
-  })
-
-  it("keeps the caller's inert on an open panel", async () => {
-    let html = await renderToString(
-      <Accordion defaultValue={['a']}>
-        <AccordionItem value="a">
-          <AccordionTrigger>A</AccordionTrigger>
-          <AccordionContent inert>
-            <a href="#plans">Plans</a>
-          </AccordionContent>
-        </AccordionItem>
-      </Accordion>,
-    )
-
+    assert.ok(attributes(html, 'slot:accordion-trigger').get('class')?.split(' ').includes('trigger'))
+    assert.equal(attributes(html, 'slot:accordion-trigger').get('data-test'), 'trigger')
+    assert.ok(attributes(html, 'slot:accordion-content').get('class')?.split(' ').includes('content'))
     assert.ok(attributes(html, 'slot:accordion-content').has('inert'))
   })
 
-  it('hides the chevron from assistive technology', async () => {
-    let html = await renderToString(<Faq />)
-    let svg = tags(html).find((tag) => tag.name === 'svg')
+  it('gives native details only the look, which the browser opens with one name', async () => {
+    let html = await renderToString(
+      <div mix={accordion.root()}>
+        <details name="faq" open>
+          <summary mix={accordion.trigger()}>Billing</summary>
+          <div mix={accordion.panel()}>Monthly.</div>
+        </details>
+        <details name="faq">
+          <summary mix={accordion.trigger()}>Refunds</summary>
+          <div mix={accordion.panel()}>Within 30 days.</div>
+        </details>
+      </div>,
+    )
+    let summaries = slots(html, 'accordion-trigger')
+    let panels = slots(html, 'accordion-content')
 
-    assert.equal(svg?.attributes.get('aria-hidden'), 'true')
+    assert.equal(summaries.length, 2)
+    assert.ok(summaries.every((summary) => !summary.has('aria-expanded') && !summary.has('type')))
+    assert.ok(panels.every((panel) => !panel.has('hidden') && !panel.has('role')))
+    assert.deepEqual(
+      tags(html)
+        .filter((tag) => tag.name === 'details')
+        .map((tag) => [tag.attributes.get('name'), tag.attributes.has('open')]),
+      [
+        ['faq', true],
+        ['faq', false],
+      ],
+    )
+  })
+
+  it('refuses a trigger or panel that names an item outside its Context', async () => {
+    let errors = await reported(() => renderToString(<button mix={accordion.trigger({ value: 'a' })}>A</button>))
+    assert.match(errors, /accordion\.trigger\(\{ value \}\) must be inside an accordion\.Context/)
+
+    errors = await reported(() => renderToString(<div mix={accordion.panel({ value: 'a' })}>A</div>))
+    assert.match(errors, /accordion\.panel\(\{ value \}\) must be inside an accordion\.Context/)
   })
 })
+
+// The server renders the element without a mixin that throws, and reports the error.
+async function reported(render: () => Promise<string>) {
+  let original = console.error
+  let errors: string[] = []
+  console.error = (error: unknown) => errors.push(String(error))
+  try {
+    await render()
+  } finally {
+    console.error = original
+  }
+  return errors.join('\n')
+}

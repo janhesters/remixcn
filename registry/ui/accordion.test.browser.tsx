@@ -1,25 +1,21 @@
-import { on, ref } from 'remix/component'
+import { Fragment, on, ref } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 import { render } from 'remix/component/test'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
-import {
-  Accordion,
-  AccordionChangeEvent,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-  accordionChangeType,
-} from './accordion.tsx'
+import { mountMixins } from '../../test/mixin-mount.tsx'
+
+import { AccordionChangeEvent, accordion, onAccordionChange } from './accordion.tsx'
+import type { AccordionContextProps } from './accordion.tsx'
 import { collapsible } from './collapsible.tsx'
-import type { AccordionProps } from './accordion.tsx'
 
 // Without theme.css the panels move in 0s, as with reduced motion.
 function mount(t: TestContext, node: RemixNode) {
   let container = document.createElement('div')
   document.body.append(container)
+  t.after(() => container.remove())
   let result = render(node, { container })
   t.after(result.cleanup)
   return result
@@ -39,21 +35,211 @@ const questions = [
   { value: 'export', question: 'Can I export invoices?', answer: 'As CSV.' },
 ]
 
-function Faq(handle: Handle<AccordionProps & { items?: typeof questions; disabledItem?: string }>) {
+interface FaqProps extends Omit<AccordionContextProps, 'children'> {
+  items?: typeof questions
+  disabledItem?: string
+  hiddenUntilFound?: boolean
+}
+
+function Faq(handle: Handle<FaqProps>) {
   return () => {
-    let { items = questions, disabledItem, ...props } = handle.props
+    let { items = questions, disabledItem, hiddenUntilFound, ...props } = handle.props
     return (
-      <Accordion {...props}>
-        {items.map((item) => (
-          <AccordionItem key={item.value} value={item.value} disabled={item.value === disabledItem}>
-            <AccordionTrigger>{item.question}</AccordionTrigger>
-            <AccordionContent>{item.answer}</AccordionContent>
-          </AccordionItem>
-        ))}
-      </Accordion>
+      <accordion.Context {...props}>
+        <div mix={accordion.root()}>
+          {items.map((item) => (
+            <Fragment key={item.value}>
+              <h3>
+                <button mix={accordion.trigger({ value: item.value, disabled: item.value === disabledItem })}>
+                  {item.question}
+                </button>
+              </h3>
+              <div mix={accordion.panel({ value: item.value, hiddenUntilFound })}>{item.answer}</div>
+            </Fragment>
+          ))}
+        </div>
+      </accordion.Context>
     )
   }
 }
+
+function within(props: Omit<AccordionContextProps, 'children'> = {}) {
+  return (element: RemixNode) => (
+    <accordion.Context id="plain" {...props}>
+      {element}
+    </accordion.Context>
+  )
+}
+
+describe('accordion.trigger() on a plain button', () => {
+  it("links the button to its item's panel and proposes opening the item on click", async (t) => {
+    let seen: Array<{ value: string[]; item: string; open: boolean }> = []
+    let mount = await mountMixins<HTMLButtonElement>(
+      t,
+      <button
+        mix={[
+          accordion.trigger({ value: 'billing' }),
+          onAccordionChange(({ value, item, open }) => void seen.push({ value, item, open })),
+        ]}
+      >
+        Billing
+      </button>,
+      { within: within() },
+    )
+
+    assert.equal(mount.element.type, 'button')
+    assert.equal(mount.element.id, 'plain-billing-trigger')
+    assert.equal(mount.element.dataset.slot, 'accordion-trigger')
+    assert.equal(mount.element.getAttribute('aria-expanded'), 'false')
+
+    await mount.act(() => mount.element.click())
+
+    assert.deepEqual(seen, [{ value: ['billing'], item: 'billing', open: true }])
+    assert.equal(mount.element.getAttribute('aria-expanded'), 'true')
+    assert.equal(mount.element.getAttribute('aria-controls'), 'plain-billing-panel')
+  })
+
+  it("follows its own and the Context's disabled, and a new value", async (t) => {
+    let mount = await mountMixins<HTMLButtonElement>(
+      t,
+      <button mix={accordion.trigger({ value: 'billing', disabled: true })}>Billing</button>,
+      { within: within({ defaultValue: ['refunds'] }) },
+    )
+
+    assert.equal(mount.element.disabled, true)
+    await mount.act(() => mount.element.click())
+    assert.equal(mount.element.getAttribute('aria-expanded'), 'false')
+
+    await mount.update({ element: <button mix={accordion.trigger({ value: 'refunds' })}>Refunds</button> })
+    assert.equal(mount.element.disabled, false)
+    assert.equal(mount.element.id, 'plain-refunds-trigger')
+    assert.equal(mount.element.getAttribute('aria-expanded'), 'true')
+
+    await mount.update({ within: within({ defaultValue: ['refunds'], disabled: true }) })
+    assert.equal(mount.element.disabled, true)
+  })
+
+  it("leaves a caller's click handler that runs first to keep the state", async (t) => {
+    let mount = await mountMixins<HTMLButtonElement>(
+      t,
+      <button mix={[on('click', (event) => event.preventDefault()), accordion.trigger({ value: 'billing' })]}>
+        Billing
+      </button>,
+      { within: within() },
+    )
+
+    await mount.act(() => mount.element.click())
+
+    assert.equal(mount.element.getAttribute('aria-expanded'), 'false')
+  })
+
+  it("hydrates the server's button in place", async (t) => {
+    let mount = await mountMixins<HTMLButtonElement>(
+      t,
+      <button mix={accordion.trigger({ value: 'billing' })}>Billing</button>,
+      { within: within({ defaultValue: ['billing'] }), server: true },
+    )
+    let server = mount.element
+    assert.equal(server.getAttribute('aria-expanded'), 'true')
+
+    await mount.act(() => mount.element.click())
+
+    assert.equal(mount.element, server)
+    assert.equal(mount.element.getAttribute('aria-expanded'), 'false')
+  })
+
+  it('gives a native summary the look without taking its toggle', async (t) => {
+    let mount = await mountMixins(t, <summary mix={accordion.trigger()}>Billing</summary>, {
+      within: (element) => (
+        <details>
+          {element}
+          <div mix={accordion.panel()}>Monthly.</div>
+        </details>
+      ),
+    })
+    let details = mount.element.parentElement as HTMLDetailsElement
+
+    assert.equal(mount.element.dataset.slot, 'accordion-trigger')
+    assert.equal(mount.element.hasAttribute('aria-expanded'), false)
+    assert.equal(mount.element.hasAttribute('type'), false)
+
+    await mount.act(() => mount.element.click())
+    assert.equal(details.open, true)
+  })
+})
+
+describe('accordion.panel() on a plain element', () => {
+  it('is a region named by its trigger, hidden while closed, and drops its motion on unmount', async (t) => {
+    let mount = await mountMixins(
+      t,
+      <section mix={accordion.panel({ value: 'billing', hiddenUntilFound: true })}>Text</section>,
+      {
+        within: within(),
+      },
+    )
+
+    assert.equal(mount.element.id, 'plain-billing-panel')
+    assert.equal(mount.element.dataset.slot, 'accordion-content')
+    assert.equal(mount.element.getAttribute('role'), 'region')
+    assert.equal(mount.element.getAttribute('aria-labelledby'), 'plain-billing-trigger')
+    assert.equal(mount.element.getAttribute('hidden'), 'until-found')
+
+    await mount.update({ within: within({ value: ['billing'] }) })
+    await settle(mount.act)
+
+    assert.equal(mount.element.hasAttribute('hidden'), false)
+    assert.ok(mount.element.hasAttribute('data-open'))
+
+    let node = mount.element
+    await mount.unmount()
+
+    assert.equal(node.isConnected, false)
+    assert.equal(node.style.getPropertyValue('--collapsible-panel-height'), '')
+  })
+
+  it('proposes opening its item from the panel when the browser finds text in it', async (t) => {
+    let seen: Array<{ item: string; target: string }> = []
+    let mount = await mountMixins(
+      t,
+      <div
+        mix={[
+          accordion.panel({ value: 'shipping', hiddenUntilFound: true }),
+          onAccordionChange((event) => void seen.push({ item: event.item, target: (event.target as HTMLElement).id })),
+        ]}
+      >
+        Express delivery takes two days.
+      </div>,
+      { within: within() },
+    )
+
+    await mount.act(() => {
+      mount.element.removeAttribute('hidden')
+      mount.element.dispatchEvent(new Event('beforematch', { bubbles: true }))
+    })
+    await settle(mount.act)
+
+    assert.deepEqual(seen, [{ item: 'shipping', target: 'plain-shipping-panel' }])
+    assert.ok(mount.element.hasAttribute('data-open'))
+  })
+})
+
+describe('accordion.root() on a plain element', () => {
+  it("marks the Context's orientation and disabled state, and works outside a Context", async (t) => {
+    let mount = await mountMixins(t, <div mix={accordion.root()} />, { within: within() })
+
+    assert.equal(mount.element.dataset.slot, 'accordion')
+    assert.equal(mount.element.dataset.orientation, 'vertical')
+    assert.equal(mount.element.hasAttribute('data-disabled'), false)
+
+    await mount.update({ within: within({ orientation: 'horizontal', disabled: true }) })
+
+    assert.equal(mount.element.dataset.orientation, 'horizontal')
+    assert.equal(mount.element.hasAttribute('data-disabled'), true)
+
+    let plain = await mountMixins(t, <div mix={accordion.root()} />)
+    assert.equal(plain.element.dataset.orientation, 'vertical')
+  })
+})
 
 function trigger(container: HTMLElement, name: string) {
   let button = [...container.querySelectorAll<HTMLButtonElement>('[data-slot="accordion-trigger"]')].find((node) =>
@@ -76,7 +262,7 @@ function panels(container: HTMLElement) {
     .map((node) => node.textContent)
 }
 
-describe('Accordion in the browser', () => {
+describe('accordion in the browser', () => {
   it('opens one item at a time, and closes the open item from its trigger', async (t) => {
     let { container, act } = mount(t, <Faq />)
 
@@ -103,13 +289,13 @@ describe('Accordion in the browser', () => {
     assert.deepEqual(expanded(container), ['How does billing work?', 'Can I get a refund?', 'Can I export invoices?'])
   })
 
-  it('announces each change on its item, with the next value, and keeps the value when cancelled', async (t) => {
+  it('announces each change from its trigger, with the next value, and keeps the value when cancelled', async (t) => {
     let seen: Array<{ value: string[]; item: string; open: boolean; on: string | undefined }> = []
     let cancel = false
     let { container, act } = mount(
       t,
       <div
-        mix={on(accordionChangeType, (event) => {
+        mix={onAccordionChange((event) => {
           assert.ok(event instanceof AccordionChangeEvent)
           seen.push({
             value: event.value,
@@ -129,8 +315,8 @@ describe('Accordion in the browser', () => {
     await act(() => trigger(container, 'billing').click())
 
     assert.deepEqual(seen, [
-      { value: ['billing', 'refunds'], item: 'refunds', open: true, on: 'accordion-item' },
-      { value: ['refunds'], item: 'billing', open: false, on: 'accordion-item' },
+      { value: ['billing', 'refunds'], item: 'refunds', open: true, on: 'accordion-trigger' },
+      { value: ['refunds'], item: 'billing', open: false, on: 'accordion-trigger' },
     ])
     assert.deepEqual(expanded(container), ['How does billing work?', 'Can I get a refund?'])
   })
@@ -140,7 +326,13 @@ describe('Accordion in the browser', () => {
       let value: string[] = ['billing']
       let accept = false
       return () => (
-        <div>
+        <div
+          mix={onAccordionChange((event) => {
+            if (!accept) return
+            value = event.value
+            void handle.update()
+          })}
+        >
           <button
             type="button"
             data-action="accept"
@@ -150,14 +342,7 @@ describe('Accordion in the browser', () => {
           >
             Accept
           </button>
-          <Faq
-            value={value}
-            mix={on(accordionChangeType, (event) => {
-              if (!accept) return
-              value = event.value
-              void handle.update()
-            })}
-          />
+          <Faq value={value} />
         </div>
       )
     }
@@ -247,17 +432,17 @@ describe('Accordion in the browser', () => {
   it('leaves a collapsible nested in a panel to itself', async (t) => {
     let { container, act } = mount(
       t,
-      <Accordion defaultValue={['billing']}>
-        <AccordionItem value="billing">
-          <AccordionTrigger>How does billing work?</AccordionTrigger>
-          <AccordionContent>
-            <collapsible.Context>
-              <button mix={collapsible.trigger()}>Show fees</button>
-              <div mix={collapsible.panel()}>No fees.</div>
-            </collapsible.Context>
-          </AccordionContent>
-        </AccordionItem>
-      </Accordion>,
+      <accordion.Context defaultValue={['billing']}>
+        <h3>
+          <button mix={accordion.trigger({ value: 'billing' })}>How does billing work?</button>
+        </h3>
+        <div mix={accordion.panel({ value: 'billing' })}>
+          <collapsible.Context>
+            <button mix={collapsible.trigger()}>Show fees</button>
+            <div mix={collapsible.panel()}>No fees.</div>
+          </collapsible.Context>
+        </div>
+      </accordion.Context>,
     )
     let inner = container.querySelector('[data-slot="collapsible-trigger"]') as HTMLButtonElement
 
@@ -307,23 +492,50 @@ describe('Accordion in the browser', () => {
     assert.equal(panel.hasAttribute('hidden'), false)
   })
 
-  it("runs the caller's refs and events on the item, trigger and panel", async (t) => {
+  it("hides a disabled item's panel again when find in page matches it", async (t) => {
+    let seen: string[] = []
+    let { container, act } = mount(
+      t,
+      <div mix={onAccordionChange((event) => void seen.push(event.item))}>
+        <Faq hiddenUntilFound disabledItem="export" />
+      </div>,
+    )
+    let panel = [...container.querySelectorAll<HTMLElement>('[data-slot="accordion-content"]')].find((node) =>
+      node.textContent?.includes('CSV'),
+    ) as HTMLElement
+
+    await act(() => {
+      panel.removeAttribute('hidden')
+      panel.dispatchEvent(new Event('beforematch', { bubbles: true }))
+    })
+    await settle(act)
+
+    assert.deepEqual(seen, [])
+    assert.deepEqual(expanded(container), [])
+    assert.equal(panel.getAttribute('hidden'), 'until-found')
+  })
+
+  it("runs the caller's refs and events on the root, trigger and panel", async (t) => {
     let slots: string[] = []
     let clicks = 0
     let record = ref((node: HTMLElement) => void slots.push(node.dataset.slot ?? ''))
     let { container, act } = mount(
       t,
-      <Accordion mix={record}>
-        <AccordionItem value="billing" mix={record}>
-          <AccordionTrigger mix={[record, on('click', () => void clicks++)]}>How does billing work?</AccordionTrigger>
-          <AccordionContent mix={record}>Monthly.</AccordionContent>
-        </AccordionItem>
-      </Accordion>,
+      <accordion.Context>
+        <div mix={[accordion.root(), record]}>
+          <h3>
+            <button mix={[record, on('click', () => void clicks++), accordion.trigger({ value: 'billing' })]}>
+              How does billing work?
+            </button>
+          </h3>
+          <div mix={[accordion.panel({ value: 'billing' }), record]}>Monthly.</div>
+        </div>
+      </accordion.Context>,
     )
 
     await act(() => trigger(container, 'billing').click())
 
     assert.equal(clicks, 1)
-    assert.deepEqual(slots.sort(), ['accordion', 'accordion-content', 'accordion-item', 'accordion-trigger'])
+    assert.deepEqual(slots.sort(), ['accordion', 'accordion-content', 'accordion-trigger'])
   })
 })

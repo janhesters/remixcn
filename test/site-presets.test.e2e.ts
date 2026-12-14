@@ -308,23 +308,21 @@ describe('the preset icons', () => {
     assert.deepEqual(problems, [])
   })
 
-  it('draw the components’ own icons, such as Accordion’s chevron, in the preset’s library, as an installed app does', async (t) => {
+  it('draw the components’ own icons, such as Calendar’s chevron, in the preset’s library, as an installed app does', async (t) => {
     let { page, problems } = await open(t, canvas01)
     let frame = page.mainFrame()
     for (let library of libraries) {
       await page.goto(`${canvas01}?preset=${code({ iconLibrary: library })}`)
       await frame.locator('html[data-ready]').waitFor({ state: 'attached', timeout: 30_000 })
       await until(() => frame.locator('html').getAttribute('data-preset-icon-library'), library, library)
-      let chevron = frame
-        .locator('[data-slot="accordion-trigger"] svg[data-preset-component-icon="chevron-down"]')
-        .first()
+      let chevron = frame.locator('[data-slot="calendar-next"] svg[data-preset-component-icon="chevron-right"]').first()
       await chevron.waitFor({ state: 'attached' })
       let painted = await chevron.evaluate((svg) =>
         [...svg.children]
           .filter((child) => getComputedStyle(child).display !== 'none')
           .map((child) => [child.getAttribute('data-preset-icon'), child.getAttribute('data-preset-icon-glyph')]),
       )
-      assert.deepEqual(painted, [[library, presetIconDrawing('chevron-down', library).glyph]], library)
+      assert.deepEqual(painted, [[library, presetIconDrawing('chevron-right', library).glyph]], library)
     }
     assert.deepEqual(problems, [])
   })
