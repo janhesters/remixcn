@@ -1,36 +1,34 @@
 # Collapsible
 
-A native button that shows and hides a panel. Accordion builds its items on it.
+A native button that shows and hides a panel, on elements you render. Accordion, Trace and the AI Elements rows build on the same disclosure mixins.
 
-- Source: `registry/ui/collapsible.tsx`. Needs `registry/lib/theme.css`.
+- Source: `registry/ui/collapsible.tsx`. Needs `registry/lib/theme.css`, `registry/lib/disclosure.ts` and `registry/lib/state.ts`.
 - Examples: `registry/examples/collapsible-example.tsx`. Run them with `bun run disclosure-examples` (http://localhost:4405/).
 - Upstream: shadcn/ui [`collapsible.tsx`](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/collapsible.tsx), its [docs](https://ui.shadcn.com/docs/components/base/collapsible), and [Base UI Collapsible](https://base-ui.com/react/components/collapsible.md).
 
 ## Usage
 
 ```tsx
-import { on } from 'remix/component'
-
 import { button } from '#remixcn/ui/button.tsx'
-import { Collapsible, CollapsibleContent, CollapsibleTrigger, collapsibleChangeType } from '#remixcn/ui/collapsible.tsx'
+import { collapsible, onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
 
-<Collapsible id="filters" mix={on(collapsibleChangeType, (event) => save(event.open))}>
-  <CollapsibleTrigger mix={button({ variant: 'ghost', size: 'sm' })}>Filters</CollapsibleTrigger>
-  <CollapsibleContent>…</CollapsibleContent>
-</Collapsible>
+<collapsible.Context id="filters">
+  <div mix={onCollapsibleChange((event) => save(event.open))}>
+    <button mix={[button({ variant: 'ghost', size: 'sm' }), collapsible.trigger()]}>Filters</button>
+    <div mix={collapsible.panel({ hiddenUntilFound: true })}>…</div>
+  </div>
+</collapsible.Context>
 ```
 
 ## How it runs
 
-The trigger handles clicks, so Collapsible works once the browser runs it: inside a client entry of your app, as the examples are. It isn't a client entry itself. Remix serializes an entry's props to JSON, so an entry couldn't take your `mix`, and it renders an entry's component children to static HTML first.
+You render the button and the panel and give them their roles with `collapsible.trigger()` and `collapsible.panel()`. `collapsible.Context` holds the open state they share and renders nothing. The trigger handles clicks, so the roles work once the browser runs them, inside a client entry of your app, as the examples are. A Context can't be an entry: Remix serializes an entry's props to JSON and renders its component children to static HTML.
 
-Before the browser runs it, and on a page that only renders on the server, the server HTML shows the first state: an open panel is there, a closed one isn't, or is `hidden`. The trigger is a `type="button"` that does nothing, so it never submits a form. Hydration keeps that state.
+Both mixins render on the server. Before the browser runs them, and on a page that only renders on the server, the server HTML shows the first state: the trigger's `aria-expanded`, and the panel in the document, open, or closed and `hidden` or `hidden="until-found"`, so find in page and reading without JavaScript reach its text. The trigger is a `type="button"` that does nothing, so it never submits a form. Hydration keeps that state, also for a panel find in page revealed before it, as long as `collapsible.Context` has an `id` that stays the same on the server and in the browser: Remix gives a component inside a client entry a new id when it hydrates, so without one the panel can't recognize its server node.
 
 ## API
 
-### `Collapsible`
-
-Takes every prop of a `<div>`, and:
+### `collapsible.Context`
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
@@ -39,59 +37,54 @@ Takes every prop of a `<div>`, and:
 | `disabled` | `boolean` | `false` | Disables the trigger natively |
 | `id` | `string` | a generated id | The trigger's and panel's ids derive from it: `<id>-trigger` and `<id>-panel` |
 
-It renders `data-slot="collapsible"`, `data-open` or `data-closed`, and `data-disabled`.
+It renders nothing of its own. A role outside one throws.
 
-### `CollapsibleTrigger`
+### `collapsible.trigger()`
 
-A native `<button>`. Takes every button prop except `type`, `id`, `aria-expanded` and `aria-controls`, which it sets: it's always `type="button"`, `aria-expanded` follows the state, and `aria-controls` names the panel while it's open. It renders `data-slot="collapsible-trigger"` and `data-panel-open`. Your click handlers run first: `event.preventDefault()` keeps the state.
+For a native `<button>`. It sets `type="button"`, the trigger's `id`, `aria-expanded`, and `aria-controls` naming the panel while it's open, with `data-panel-open`, and `disabled` while the Context is. It gives the button `data-slot="collapsible-trigger"` unless you give it a slot of your own. A click proposes the other state. A click handler of yours earlier in `mix` keeps the state with `event.preventDefault()`.
 
-### `CollapsibleContent`
+### `collapsible.panel(options)`
 
-Takes every prop of a `<div>` except `id` and `hidden`, and:
+For any element. It sets the panel's `id`, `data-open` or `data-closed`, and `hidden` while it's closed, and while it moves, `data-starting-style`, `data-ending-style` and `data-animating`. While it closes, it's `inert`; otherwise your own `inert` applies. It gives the element `data-slot="collapsible-content"` unless you give it a slot of your own.
 
-| Prop | Type | Default | What it does |
+| Option | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `keepMounted` | `boolean` | `false` | Keeps a closed panel in the document with `hidden`, instead of removing it. What you typed in it stays |
-| `hiddenUntilFound` | `boolean` | `false` | Keeps a closed panel with `hidden="until-found"`, so the browser's find in page searches it and opens it on a match. It wins over `keepMounted` |
-
-It renders `data-slot="collapsible-content"`, `data-open` or `data-closed`, and while it moves, `data-starting-style`, `data-ending-style` and `data-animating`. While it closes, it's `inert`. Otherwise your own `inert` applies.
+| `hiddenUntilFound` | `boolean` | `false` | Hides a closed panel with `hidden="until-found"`, so the browser's find in page searches it and opens it on a match |
 
 ### Change event
 
-`CollapsibleChangeEvent` (type `collapsibleChangeType`, `'remixcn:collapsible-change'`) fires on the collapsible before it opens or closes, and bubbles. `event.open` is the next state. `event.preventDefault()` keeps the current one. A controlled collapsible (`open`) changes only when you render the new value.
-
-### Also exported
-
-`animationsFinished(element, signal)` resolves once an element's transitions end. `collapsiblePanelHeight` is the name of the custom property the panel moves with, `--collapsible-panel-height`. `CollapsibleContext` is the value parts read from the collapsible, so another part, such as Accordion's, can name its trigger.
+`CollapsibleChangeEvent` (`'remixcn:collapsible-change'`) fires from the trigger, or from the panel find in page matched, before the collapsible opens or closes, and bubbles. Listen with `onCollapsibleChange()` on an element around them. `event.open` is the next state. `event.preventDefault()` keeps the current one. A controlled collapsible (`open`) changes only when you render the new value.
 
 ## Composition
 
-- **Trigger looks.** Give the trigger a button's look with `mix={button(...)}` from `button.tsx`. It stays one native button. This replaces Base UI's `render={<Button />}`.
-- **Placement.** The trigger and the panel may sit anywhere inside the collapsible, in any order, such as a trigger after its panel in a row. They find each other through the collapsible.
+- **Trigger looks.** Give the trigger a button's look with `button(...)` from `button.tsx` in the same `mix`. It stays one native button. This replaces Base UI's `render={<Button />}`.
+- **Placement.** The trigger and the panel may sit anywhere inside the Context, in any order, such as a trigger after its panel in a row. They find each other through the Context.
+- **The open look.** The Context renders no element, so style the element around them with `:has(> [aria-expanded="true"])`, as Basic does, or the trigger and panel themselves.
 - **Icons.** Turn a chevron with a rule on `[aria-expanded="true"]`, as the File tree example does. Mirror one that points onward with `mirrorInRtl`.
 - **Motion.** The panel grows and shrinks its height over `--duration-normal` with `--ease-out`. Reduced motion sets the duration to 0s. Override the transition with your own `css()`, such as `transitionDuration: '0s'`.
 - **Focus.** When a panel closes while focus is inside it, focus moves to its trigger first. While it shrinks, the panel is `inert`, so Tab skips it.
-- **Nesting.** Collapsibles nest. Each listens only to its own trigger.
+- **Nesting.** Collapsibles nest. Each trigger and panel follows its nearest Context. A change event bubbles through the outer ones, so a listener around an outer one checks `event.target` when it holds inner ones.
 
 ## Source and behavior map
 
 | Upstream | RemixCN | Notes |
 | --- | --- | --- |
-| `Collapsible` on Base UI's `Collapsible.Root` | `Collapsible`, a `<div>` | |
-| `open`, `defaultOpen`, `disabled` | Same props | |
-| `onOpenChange(open, details)` | `CollapsibleChangeEvent`, cancelable | Base UI's `details.cancel()` becomes `event.preventDefault()` |
-| `CollapsibleTrigger` on `Collapsible.Trigger` | A native button with `aria-expanded` and `aria-controls` | |
+| `Collapsible` on Base UI's `Collapsible.Root` | `collapsible.Context`, which renders nothing | Render your own element around the parts. Its `data-open` and `data-closed` go with it: the trigger's `aria-expanded` and the panel's attributes say the state |
+| `open`, `defaultOpen`, `disabled` | Same props on `collapsible.Context` | |
+| `onOpenChange(open, details)` | `CollapsibleChangeEvent` with `onCollapsibleChange()`, cancelable | Base UI's `details.cancel()` becomes `event.preventDefault()` |
+| `CollapsibleTrigger` on `Collapsible.Trigger` | `collapsible.trigger()` on your `<button>` | `aria-expanded` and `aria-controls` from `disclosureTrigger()` in `registry/lib/disclosure.ts` |
 | `render`, `nativeButton` | Not ported | `button()` on the trigger gives it a button's look. The trigger is always a native button |
-| `CollapsibleContent` on `Collapsible.Panel` | `CollapsibleContent` | |
-| `keepMounted`, `hiddenUntilFound` | Same props | `beforematch` opens the panel. If a listener cancels the change, or a controlled owner keeps it closed, the panel hides again |
-| `data-open`, `data-closed`, `data-panel-open`, `data-starting-style`, `data-ending-style` | Same attributes | |
+| `CollapsibleContent` on `Collapsible.Panel` | `collapsible.panel()` on your element | From `disclosurePanel()` in `registry/lib/disclosure.ts` |
+| `keepMounted` | Always on | A closed panel stays in the document, `hidden`, so find in page and reading without JavaScript reach it, and what you typed in it stays |
+| `hiddenUntilFound` | The panel's option | `beforematch` opens the panel. If a listener cancels the change, or a controlled owner keeps it closed, the panel hides again. A match found before hydration keeps the panel open when the Context's `id` is stable |
+| `data-open`, `data-closed`, `data-panel-open`, `data-starting-style`, `data-ending-style` | Same attributes on the trigger and panel | |
 | `--collapsible-panel-height` | Same | Set only while the panel moves. Otherwise the panel takes its natural height, so it follows its content |
 | `--collapsible-panel-width` | Not set | Nothing in shadcn animates the width |
 | shadcn's styles | None for the trigger, a height transition for the panel | shadcn's Collapsible has no styles. The ticket asks for reduced-motion transitions, so the panel moves with the motion tokens |
 | Docs: the lead preview, Basic (#248) | `CollapsibleDemo`, `CollapsibleBasic` | The order with its square trigger, and the full-width trigger on a muted background, with shadcn's text |
 | Docs: Settings Panel | `CollapsibleSettings` | A controlled collapsible in a Card, with Field and Input and visually hidden labels. The trigger names its action |
 | Docs: File Tree | `CollapsibleFileTree` | Nested collapsibles under Tabs, in a small Card, with shadcn's files. As in shadcn's, the tabs have no panels |
-| — | `CollapsibleRecoveryKeys` | Base UI's demo, with `keepMounted` |
+| — | `CollapsibleRecoveryKeys` | Base UI's demo, with `hiddenUntilFound` in place of `keepMounted`, and an `id` prop, `recovery-keys` by default, so a key found before hydration keeps it open |
 | Docs: RTL | `CollapsibleRtl` | The order in Arabic |
 
 ### Where it looks different from shadcn
@@ -106,8 +99,9 @@ Automated, in Chromium, Firefox and WebKit (`bun run test`, `test:browser`, `tes
 
 - The trigger is a native button with `aria-expanded`, and `aria-controls` names the panel while it's open.
 - Enter, Space and clicks toggle the panel. A disabled trigger is natively disabled.
-- A closed panel is out of the document or `hidden`, and a closing one is `inert`, so nothing in them takes focus, also with Tab during a slow transition. Focus in a closing panel moves to its trigger.
-- The server renders the first state, and hydration keeps it. Without JavaScript, the trigger does nothing and submits nothing.
+- A closed panel is in the document and `hidden`, and a closing one is `inert`, so nothing in them takes focus, also with Tab during a slow transition. Focus in a closing panel moves to its trigger.
+- The server renders the first state, with closed panels hidden in the HTML, and hydration keeps it. Without JavaScript, the trigger does nothing and submits nothing.
+- Each role runs on a plain element in browser tests: the trigger's ids, ARIA, click proposal and a caller's cancel, the panel's hidden states, its find in page proposal and its cleanup on unmount.
 - A change can be cancelled, and a controlled collapsible changes only when its owner renders it.
 - Separate instances keep separate state and ids. Nested collapsibles toggle only themselves.
 - A panel removed while it moves stops its transition without errors.
@@ -118,6 +112,6 @@ Automated, in Chromium, Firefox and WebKit (`bun run test`, `test:browser`, `tes
 
 Not checked, so not claimed:
 
-- Real find in page (Ctrl+F) can't be driven by Playwright. The test fires `beforematch` itself.
+- Real find in page (Ctrl+F) can't be driven by Playwright. The browser tests fire `beforematch` themselves, and `test/disclosure-mixins.test.e2e.ts` opens the shared panel through a text directive.
 - Screen readers (NVDA, JAWS, VoiceOver, TalkBack) weren't tested. Safari itself wasn't run, only Playwright's WebKit in CI. Forced colors were emulated, not tested in Windows.
 - This isn't an accessibility certification.

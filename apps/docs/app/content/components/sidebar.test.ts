@@ -11,7 +11,7 @@ import { cookieRoute, page, partSnippets, partUsage } from './sidebar.tsx'
 const sources: Array<[RegExp, Record<string, unknown>, string]> = [
   [/^(?:get)?[Ss]idebar/, sidebar, 'registry/ui/sidebar.tsx'],
   [/^[Dd]ropdownMenu/, dropdownMenu, 'registry/ui/dropdown-menu.tsx'],
-  [/^Collapsible/, collapsible, 'registry/ui/collapsible.tsx'],
+  [/^(?:collapsible|onCollapsibleChange|CollapsibleChangeEvent)$/, collapsible, 'registry/ui/collapsible.tsx'],
 ]
 
 /** The components a snippet renders, the functions it calls, and the names it imports. */

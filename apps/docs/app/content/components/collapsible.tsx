@@ -4,20 +4,22 @@ import { Code, List, P } from '../../ui.tsx'
 
 export const page = componentPage({
   name: 'collapsible',
-  keywords: ['expand', 'collapse', 'disclosure', 'show more', 'toggle', 'details'],
-  usage: `import { on } from 'remix/component'
-import { button } from '#remixcn/ui/button.tsx'
-import { Collapsible, CollapsibleContent, CollapsibleTrigger, collapsibleChangeType } from '#remixcn/ui/collapsible.tsx'
+  keywords: ['expand', 'collapse', 'disclosure', 'show more', 'toggle', 'details', 'find in page'],
+  usage: `import { button } from '#remixcn/ui/button.tsx'
+import { collapsible, onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
 
-<Collapsible id="filters" mix={on(collapsibleChangeType, (event) => save(event.open))}>
-  <CollapsibleTrigger mix={button({ variant: 'ghost', size: 'sm' })}>Filters</CollapsibleTrigger>
-  <CollapsibleContent>…</CollapsibleContent>
-</Collapsible>`,
+<collapsible.Context id="filters">
+  <div mix={onCollapsibleChange((event) => save(event.open))}>
+    <button mix={[button({ variant: 'ghost', size: 'sm' }), collapsible.trigger()]}>Filters</button>
+    <div mix={collapsible.panel({ hiddenUntilFound: true })}>…</div>
+  </div>
+</collapsible.Context>`,
   usageNotes: () => (
     <P>
-      The trigger handles clicks, so render Collapsible inside a client entry of your app. Give it an <Code>id</Code>{' '}
-      that stays the same on the server and in the browser. <Code>keepMounted</Code> keeps a closed panel in the
-      document, and <Code>hiddenUntilFound</Code> lets find in page open it.
+      You render the button and the panel, and <Code>collapsible.Context</Code> holds the state they share. The trigger
+      handles clicks, so render them inside a client entry of your app. Give the Context an <Code>id</Code> that stays
+      the same on the server and in the browser. A closed panel stays in the page, hidden, and{' '}
+      <Code>hiddenUntilFound</Code> lets find in page open it.
     </P>
   ),
   examples: { module: examples, alignStart: true },
@@ -28,15 +30,17 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger, collapsibleChangeT
   accessibility: () => (
     <List>
       <li>
-        The trigger is a native button with <Code>aria-expanded</Code> and <Code>aria-controls</Code>.
+        The trigger is your native button, with <Code>aria-expanded</Code> and <Code>aria-controls</Code> from{' '}
+        <Code>collapsible.trigger()</Code>.
       </li>
       <li>The panel moves with the motion tokens, so it jumps for reduced motion.</li>
     </List>
   ),
   withoutJavaScript: () => (
     <P>
-      Before the browser runs it, the server HTML shows the first state: an open panel is there, a closed one isn't, or
-      is hidden. The trigger is a <Code>type="button"</Code> that does nothing, so it never submits a form.
+      The server HTML shows the first state, with a closed panel hidden in the page, so find in page reaches a{' '}
+      <Code>hiddenUntilFound</Code> one, and with a stable <Code>id</Code> it stays open once the script runs. The
+      trigger is a <Code>type="button"</Code> that does nothing, so it never submits a form.
     </P>
   ),
 })

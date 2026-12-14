@@ -29,7 +29,7 @@ The parts run in the browser inside your client entry. Before that, and on a pag
 ```text
 TraceCollapsible: the run (data-test-results: the state)
 ├── TraceCollapsibleTrigger > TraceLine: "Ran 4 tests, 1 failed"
-└── TraceCollapsibleContent (keepMounted)
+└── TraceCollapsibleContent
     └── Trace
         └── TestSuite: TraceCollapsible per file, open when a test failed
             └── Trace
@@ -55,7 +55,7 @@ The run stays one row from its start to its results, so its line stays in place 
 
 | Export | Props | |
 | --- | --- | --- |
-| `TestResults` | `command`, `suites`, `running`, `error`, `open`, `defaultOpen`, `onOpenChange` | The run. Opens by itself when it failed, unless the reader opened or closed it during that run. Other props reach the `TraceCollapsible`. A `collapsibleChangeType` listener that calls `preventDefault()`, in `mix` or on any ancestor, keeps it as it is, without calling `onOpenChange` |
+| `TestResults` | `command`, `suites`, `running`, `error`, `open`, `defaultOpen`, `onOpenChange` | The run. Opens by itself when it failed, unless the reader opened or closed it during that run. Other props reach the `TraceCollapsible`. An `onCollapsibleChange()` listener that calls `preventDefault()`, in `mix` or on any ancestor, keeps it as it is, without calling `onOpenChange` |
 | `TestSuite` | `suite`, `defaultOpen` (whether a test failed) | A file's tests. Keeps its tests' rows while it's closed |
 | `TestCase` | `test`, `defaultOpen` (true) | A test. A failure with an `error` is a row; a skipped test's title starts with "Skipped" |
 | `countTests`, `formatTestCounts` | | "14 tests, 2 failed, 1 skipped", leaving out zeros |
@@ -74,7 +74,7 @@ Types: `TestCaseResult` (`name`, `status`: `passed`, `failed` or `skipped`, `err
 
 | shadcn | RemixCN |
 | --- | --- |
-| A TraceCollapsible for the run and each suite, `defaultOpen` on failures, `keepMounted` contents | `TestResults` and `TestSuite`, the same |
+| A TraceCollapsible for the run and each suite, `defaultOpen` on failures, `keepMounted` contents | `TestResults` and `TestSuite`, the same, with closed contents always kept in the document |
 | `TestRow`: a failed test as a row with its error, a skipped one titled "Skipped …" | `TestCase` |
 | `countTests` and `formatCounts` | `countTests` and `formatTestCounts`, with "1 test" in the singular |
 | While running, a line; after, a new row | One row throughout, so an announcing list reads the change, and a reader's choice holds until the next run |

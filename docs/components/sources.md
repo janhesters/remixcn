@@ -36,7 +36,7 @@ Or compose the parts, as the AI SDK Elements wrapper does:
 | `SourceList` | The whole pattern from data: repeats of a URL show once, and no sources render nothing | `sources`, `title(count)`, and Collapsible's `open`, `defaultOpen` and `disabled` |
 | `Sources` | A Trace with one collapsible row | Collapsible's props |
 | `SourcesTrigger` | The row's native button: a globe and "Used 3 sources", or your children | `count` |
-| `SourcesContent` | The list the row opens | Collapsible content's props, such as `keepMounted` |
+| `SourcesContent` | The list the row opens | `TraceCollapsibleContent`'s props, such as `hiddenUntilFound` |
 | `Source` | One source: a native link that opens a new tab | `href`, `title` (the host name by default), `children` |
 | `SourceItem` | `{ url, title? }`, the shape of a `source-url` part | |
 | `sourceHref`, `sourceHost`, `sourceTitle`, `uniqueSources`, `usedSourcesTitle` | The plain functions behind the parts | |

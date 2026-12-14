@@ -61,22 +61,22 @@ const groupAction = `<SidebarGroup>
   </SidebarGroupContent>
 </SidebarGroup>`
 
-const collapsibleGroup = `import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '#remixcn/ui/collapsible.tsx'
+const collapsibleGroup = `import { collapsible } from '#remixcn/ui/collapsible.tsx'
 import { SidebarGroup, SidebarGroupContent, sidebarGroupLabelVariants, SidebarMenu } from '#remixcn/ui/sidebar.tsx'
 
-<Collapsible defaultOpen>
+<collapsible.Context defaultOpen>
   <SidebarGroup>
-    <CollapsibleTrigger mix={sidebarGroupLabelVariants()}>
+    <button mix={[sidebarGroupLabelVariants(), collapsible.trigger()]}>
       Help
       <ChevronDownIcon />
-    </CollapsibleTrigger>
-    <CollapsibleContent>
+    </button>
+    <div mix={collapsible.panel()}>
       <SidebarGroupContent>
         <SidebarMenu aria-label="Help">…</SidebarMenu>
       </SidebarGroupContent>
-    </CollapsibleContent>
+    </div>
   </SidebarGroup>
-</Collapsible>`
+</collapsible.Context>`
 
 const menuAction = `<SidebarMenuItem>
   <SidebarMenuButton href="/projects/atlas">
@@ -285,11 +285,11 @@ export const partUsage: PartUsage[] = [
         </P>
         <Snippet title="SidebarGroupAction" code={groupAction} label="a group with an action" />
         <P>
-          To open and close a group, wrap it in a <A to="docs/components/collapsible/">Collapsible</A> and give its{' '}
-          <Code>CollapsibleTrigger</Code> the label's look with <Code>sidebarGroupLabelVariants()</Code>. The{' '}
-          <A to="blocks/sidebar/#sidebar-02">Sidebar 02</A> block builds its documentation sections this way. A native{' '}
-          <Code>&lt;details&gt;</Code> whose <Code>&lt;summary&gt;</Code> takes the same mixin works too, also before
-          scripting runs.
+          To open and close a group, wrap it in a <A to="docs/components/collapsible/">collapsible.Context</A> and give
+          the button that takes <Code>collapsible.trigger()</Code> the label's look with{' '}
+          <Code>sidebarGroupLabelVariants()</Code>. The <A to="blocks/sidebar/#sidebar-02">Sidebar 02</A> block builds
+          its documentation sections this way. A native <Code>&lt;details&gt;</Code> whose <Code>&lt;summary&gt;</Code>{' '}
+          takes the same mixin works too, also before scripting runs.
         </P>
         <Snippet title="CollapsibleGroup" code={collapsibleGroup} label="a group that opens and closes" />
       </>
@@ -334,7 +334,7 @@ export const partUsage: PartUsage[] = [
         </P>
         <Snippet title="SidebarMenuSub" code={menuSub} label="a row with a submenu" />
         <P>
-          A <A to="docs/components/collapsible/">Collapsible</A> whose trigger takes{' '}
+          A <A to="docs/components/collapsible/">collapsible</A> whose trigger takes{' '}
           <Code>sidebarMenuButtonVariants()</Code> works too, as the folders of{' '}
           <A to="blocks/sidebar/#sidebar-11">Sidebar 11</A> do, but opens only once its client entry runs, in Sidebar 11
           its <Code>Page</Code>. Until then each folder stays as the server rendered it.

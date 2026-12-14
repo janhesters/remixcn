@@ -2,7 +2,7 @@
 
 A list of lines for the steps an agent takes, such as calling a tool, reading a file or thinking. A line can expand to show more, link to a page, or open a dialog or sheet.
 
-- Source: `registry/ui/trace.tsx`. Needs `registry/lib/theme.css`, `registry/lib/styles.ts`, `registry/lib/icons.tsx` and `registry/ui/collapsible.tsx`.
+- Source: `registry/ui/trace.tsx`. Needs `registry/lib/theme.css`, `registry/lib/styles.ts`, `registry/lib/icons.tsx`, `registry/lib/disclosure.ts`, `registry/lib/state.ts` and `registry/ui/collapsible.tsx`.
 - Examples: `registry/examples/trace-example.tsx`. Run them with `bun run trace-examples` (http://localhost:4429/).
 - Upstream: shadcn/ui [`trace.tsx`](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/trace.tsx), its Trace classes in `apps/v4/registry/styles/style-vega.css`, and its [docs](https://ui.shadcn.com/docs/components/base/trace).
 
@@ -107,15 +107,15 @@ A `<span data-slot="trace-description">` after the title, for a count, a duratio
 
 ### `TraceCollapsible`
 
-A [Collapsible](collapsible.md) (`data-slot="trace-collapsible"`), with all its props: `open`, `defaultOpen`, `disabled` and `id`. Listen for its change with `on(collapsibleChangeType, …)` from `collapsible.tsx`, as with Collapsible. It renders `data-open` or `data-closed`, and `data-disabled`.
+A row that opens and closes as a [collapsible](collapsible.md) does, on a `<div data-slot="trace-collapsible">`: `open`, `defaultOpen`, `disabled` and `id`. It announces `CollapsibleChangeEvent` from the row itself, so listen with `onCollapsibleChange(…)` from `collapsible.tsx` on the row, and `event.target` is the row whose state changes. It renders `data-open` or `data-closed`, and `data-disabled`.
 
 ### `TraceCollapsibleTrigger`
 
-A [CollapsibleTrigger](collapsible.md#collapsibletrigger) (`data-slot="trace-collapsible-trigger"`): a native `type="button"` with `aria-expanded`. Put a `TraceLine` in it. It adds a chevron after the line that turns down while the row is open, and takes the `--destructive` color when its line failed. A disabled row's trigger is natively disabled and dimmed.
+A native `type="button"` (`data-slot="trace-collapsible-trigger"`) with `aria-expanded`, from the same `disclosureTrigger()` as [collapsible.trigger()](collapsible.md#collapsibletrigger). Put a `TraceLine` in it. It adds a chevron after the line that turns down while the row is open, and takes the `--destructive` color when its line failed. A disabled row's trigger is natively disabled and dimmed.
 
 ### `TraceCollapsibleContent`
 
-A [CollapsibleContent](collapsible.md#collapsiblecontent) (`data-slot="trace-collapsible-content"`) around an inner `<div data-slot="trace-collapsible-content-inner">`, which draws a line down its start edge and mutes its text. Your `class` and `mix` style the inner wrapper, as shadcn's `className` does, such as `white-space: pre-wrap` for reasoning or a flex row of badges. Every other prop reaches the panel, such as `keepMounted`, which keeps nested rows and their state while the row is closed, and `hiddenUntilFound`.
+A panel (`data-slot="trace-collapsible-content"`), from the same `disclosurePanel()` as [collapsible.panel()](collapsible.md#collapsiblepaneloptions), around an inner `<div data-slot="trace-collapsible-content-inner">`, which draws a line down its start edge and mutes its text. Your `class` and `mix` style the inner wrapper, as shadcn's `className` does, such as `white-space: pre-wrap` for reasoning or a flex row of badges. Every other prop reaches the panel, such as `hiddenUntilFound`. A closed panel stays in the document, hidden, so nested rows keep their state.
 
 ## Composition
 
@@ -147,7 +147,7 @@ A line is announced when the same line changes. Keep it in place while its statu
 | `TraceIcon` | Same | `[[data-slot=trace-title]~&]:-ml-1` becomes the icon's own rule. One line high instead of `size-4`, so it sits on a wrapped title's first line |
 | `TraceTitle` with `truncate` | Wraps | Truncated text is lost on a narrow screen. A long title keeps the room its icons leave, and a description moves under it |
 | `TraceDescription` with `text-muted-foreground/70` | `--muted-foreground` | 70% of the muted color misses 4.5:1 in light mode. It moves under a long title instead of `shrink-0` |
-| `TraceCollapsible` on Base UI's Collapsible | On RemixCN's Collapsible | `onOpenChange` becomes `collapsibleChangeType`. Upstream's type that requires `onOpenChange` with `open` has no equivalent: a controlled row changes when its owner renders it |
+| `TraceCollapsible` on Base UI's Collapsible | On `disclosureTrigger()` and `disclosurePanel()` from `registry/lib/disclosure.ts`, with Collapsible's change event | `onOpenChange` becomes `CollapsibleChangeEvent`, which `onCollapsibleChange()` listens for. Upstream's type that requires `onOpenChange` with `open` has no equivalent: a controlled row changes when its owner renders it |
 | `TraceCollapsibleTrigger` with a chevron | Same | The chevron is RemixCN's `ChevronRightIcon`, turns over `--duration-normal`, and mirrors in right-to-left text. Its square icon turns, not its line-high box, so it can't stick out sideways |
 | `TraceCollapsibleContent` with `className` on the inner div | `class` and `mix` on the inner div | Height moves with Collapsible's own transition, `--duration-normal` (shadcn's `duration-200`), and is 0s for reduced motion. The detail sets `text-sm` and `leading-relaxed`, so its size doesn't depend on the page |
 | `focus-visible:ring-3 ring-ring/50`, `outline-none` | The theme's 2px outline | Stays visible in forced colors |
