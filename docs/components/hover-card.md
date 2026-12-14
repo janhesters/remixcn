@@ -2,51 +2,51 @@
 
 Previews what's behind a link for sighted pointer and keyboard users. It opens while the pointer rests on the link or the link has keyboard focus, and stays open while the pointer or focus is on the card, so links in it work. The link works as always, also on the first tap: touch never opens the card.
 
-- Source: `registry/ui/hover-card.tsx`. Needs `registry/lib/theme.css`, `styles.ts`, `layer.ts`, `anchor-position.ts`, `hover-intent.ts`, `portal.tsx` and `top-layer.ts`, with `focus-scope.ts`.
+- Source: `registry/ui/hover-card.tsx`, with its roles' behavior in `registry/lib/hover-card-roles.tsx`: `hoverCard.trigger()` and `hoverCard.content()` pass `hoverCard.Context` to its mixins, and add the card's look. Needs `registry/lib/theme.css`, `styles.ts`, `hover-card-roles.tsx`, `popup.tsx`, `portal.tsx` and `state.ts`, and through `popup.tsx` `layer.ts`, `anchor-position.ts`, `hover-intent.ts`, `focus-scope.ts`, `modal.ts` and `top-layer.ts`.
 - Examples: `registry/examples/hover-card-example.tsx`. Run them with `bun run overlays`.
 - Upstream: shadcn/ui [`hover-card.tsx`](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/hover-card.tsx), its [docs](https://ui.shadcn.com/docs/components/base/hover-card), and [Base UI Preview Card](https://base-ui.com/react/components/preview-card.md).
 
 ## Usage
 
 ```tsx
-import { HoverCard, HoverCardContent, HoverCardTrigger } from '#remixcn/ui/hover-card.tsx'
+import { hoverCard } from '#remixcn/ui/hover-card.tsx'
 
-<HoverCard>
-  <HoverCardTrigger href="/customers/acme-labs">Acme Labs</HoverCardTrigger>
-  <HoverCardContent>Lab equipment, billed monthly.</HoverCardContent>
-</HoverCard>
+<hoverCard.Context>
+  <a href="/customers/acme-labs" mix={hoverCard.trigger()}>Acme Labs</a>
+  <hoverCard.Portal>
+    <div mix={hoverCard.content({ side: 'bottom' })}>Lab equipment, billed monthly.</div>
+  </hoverCard.Portal>
+</hoverCard.Context>
 ```
 
-The parts run in the browser inside your client entry, like Button. Until then, and without JavaScript, the link works and no card opens.
+You render the link and the card, and attach the roles with `mix`. The roles run in the browser inside your client entry. Until then, and without JavaScript, the link works and no card opens.
 
 ## API
 
-### `HoverCard`
+### `hoverCard.Context`
 
-Groups the parts and holds whether the card is open. It renders no element. Takes `open`, for a card you control, and `defaultOpen`.
+Holds whether the card is open, which its trigger and content share. It renders no element. Takes `open`, for a card you control, and `defaultOpen`.
 
-### `HoverCardTrigger` and `hoverCardTrigger()`
+### `hoverCard.trigger()`
 
-`HoverCardTrigger` is a native `<a>`: give it an `href`. It takes every link prop, `mix`, and:
+`hoverCard.trigger({ delay, closeDelay })` makes the element you render the trigger, usually a native `<a href>`, or a button with `button()` beside it. It adds no ARIA: the card is extra. The trigger renders `data-popup-open` while the card is open.
 
-| Prop | Type | Default | What it does |
+| Option | Type | Default | What it does |
 | --- | --- | --- | --- |
 | `delay` | `number` | `600` | Milliseconds the pointer rests on the link before the card opens. Keyboard focus opens it at once |
 | `closeDelay` | `number` | `300` | Milliseconds before it closes once the pointer has left the link and the card |
 
-`hoverCardTrigger({ delay, closeDelay })` makes any focusable element the trigger, such as a button with `button()`. The trigger renders `data-popup-open` while the card is open.
+### `hoverCard.content()`
 
-### `HoverCardContent`
+`hoverCard.content({ side, sideOffset, align, alignOffset, collisionPadding, collisionBoundary, collisionAvoidance, anchor })` makes the element you render the card, with its look: a native manual popover in the top layer, positioned, dismissed with Escape or a press outside, and the card the trigger's hover and focus reach. The options are [Popover's placement options](popover.md): `side` (`'bottom'`), `sideOffset` (`4`), `align` (`'center'`), `alignOffset` (`4`, as shadcn sets it), `collisionPadding` (`5`), `collisionBoundary`, `collisionAvoidance` and `anchor`. It renders the same data attributes and CSS variables, never grows wider or taller than the room beside the trigger, and scrolls what doesn't fit. It keeps an `id` you give it. Its look is a rule of its own, so a `css()` you mix in after it wins. Any element works, such as a `<span>` inside a paragraph, as Inline Citation does.
 
-The card, a `<div>` in the top layer. It takes every `div` prop, `mix`, and the placement props of [`PopoverContent`](popover.md#popovercontent): `side` (`'bottom'`), `sideOffset` (`4`), `align` (`'center'`), `alignOffset` (`4`, as shadcn sets it), `collisionPadding`, `collisionBoundary`, `collisionAvoidance` and `anchor`. It renders the same data attributes and CSS variables, never grows wider or taller than the room beside the trigger, and scrolls what doesn't fit.
+### `hoverCard.Portal`
 
-### `hoverCardContent()`
+Moves the card it holds to the end of the page once the script runs, or of the dialog or popover around the trigger, as Base UI's does, and keeps Tab moving from the trigger into the card. Leave it out to keep the card where you put it, right after the trigger.
 
-`hoverCardContent({ side, sideOffset, align, alignOffset, collisionPadding, collisionBoundary, collisionAvoidance, anchor })` makes any element the card, with `HoverCardContent`'s behavior and placement but not its look: a native manual popover, positioned, dismissed with Escape or a press outside, and the card the trigger's hover and focus reach. Use it where a `<div>` can't go, such as a `<span>` inside a paragraph, as Inline Citation does. Place it right after the trigger, so Tab reaches its links next.
+### `HoverCardOpenChangeEvent` and `onHoverCardOpenChange()`
 
-### `HoverCardOpenChangeEvent`
-
-Dispatched on the card before it opens or closes, with `open`, `reason` and `cause`. Cancelable, and it doesn't bubble. `reason` is `'trigger-hover'`, `'trigger-focus'`, `'focus-out'`, `'escape-key'`, `'outside-press'`, `'parent-dismissed'` or `'trigger-removed'`. Also exported: `hoverCardOpenChangeType` and the types.
+Dispatched on the card before it opens or closes, with `open`, `reason` and `cause`. Cancelable, and it bubbles, so compare `event.target` when you listen around several cards. `reason` is `'trigger-hover'`, `'trigger-focus'`, `'focus-out'`, `'escape-key'`, `'outside-press'`, `'parent-dismissed'` or `'trigger-removed'`. `onHoverCardOpenChange(listener)` is its mixin.
 
 ## Composition
 
@@ -60,19 +60,19 @@ Dispatched on the card before it opens or closes, with `open`, `reason` and `cau
 
 | Upstream | RemixCN | Notes |
 | --- | --- | --- |
-| `HoverCard` on Base UI's `PreviewCard.Root` | `HoverCard` | `open` and `defaultOpen` |
+| `HoverCard` on Base UI's `PreviewCard.Root` | `hoverCard.Context` | `open` and `defaultOpen` |
 | Root `onOpenChange` | `HoverCardOpenChangeEvent` on the card | |
 | Root `actionsRef`, `onOpenChangeComplete`, `handle`, `triggerId`, `defaultTriggerId`, Trigger `payload` | Not ported | One trigger per card, no exit animation |
-| `HoverCardTrigger` on `PreviewCard.Trigger` | `HoverCardTrigger`, a native link, and `hoverCardTrigger()` | `hoverCardTrigger()` replaces `render` |
+| `HoverCardTrigger` on `PreviewCard.Trigger` | `hoverCard.trigger()` on the link you render | Replaces `render`; the options are the trigger's props |
 | Trigger `delay`, `closeDelay` | Same, with Base UI's defaults of 600 and 300 | |
 | Hover with Base UI's safe polygon | `hover-intent.ts`: a bridge across the gap the size of both boxes | Simpler than a polygon; diagonal moves rely on the close delay |
 | Focus opens it | Same, on keyboard focus only (`:focus-visible`) | A click that focuses the link doesn't |
-| `HoverCardContent` on `Portal`, `Positioner` and `Popup` | `HoverCardContent`, a native popover rendered through `portal.tsx`, and `hoverCardContent()` | Same placement props and defaults as shadcn. Once its client entry runs, Remix's `Portal` renders it into the body, or the dialog, popover or form around its trigger, or an element marked with `data-portal-container`. `hoverCardContent()` stays where you put it. Without `Portal`, it renders in place |
+| `HoverCardContent` on `Portal`, `Positioner` and `Popup` | `hoverCard.content()` on the element you render, a native popover, inside `hoverCard.Portal` | Same placement options and defaults as shadcn. Once its client entry runs, `hoverCard.Portal` moves it into the body, or the dialog, popover or form around its trigger, or an element marked with `data-portal-container`. Without it, the card stays where you put it |
 | Classes in `style-vega.css` | Same measures and colors | `ring-1` becomes a border, drawn in `CanvasText` in forced colors; `w-64` stays within the room on screen |
 | Fade and zoom | A fade in and out | As in Popover; a hover during the fade out keeps it open |
 | `PreviewCard.Arrow`, `Backdrop`, `Viewport` | Not ported | shadcn's hover card doesn't draw them |
 | Docs: lead preview and Basic (`hover-card-demo`), Sides, RTL | `HoverCardBasic`, `HoverCardSides`, `HoverCardRtl`, in the reference's order and with its text | The demo's trigger is a Button styled as a link, as the reference renders it. The parity comparison is in `docs/component-parity/hover-card.md` (#252) |
-| Docs: Trigger Delays, Positioning | `HoverCardDelays`, and `side` and `align` on `HoverCardContent` | The reference shows these as code only; `HoverCardDelays` runs them |
+| Docs: Trigger Delays, Positioning | `HoverCardDelays`, and `side` and `align` on `hoverCard.content()` | The reference shows these as code only; `HoverCardDelays` runs them |
 | Example: In Dialog | Not yet | Waits for the Dialog port. A hover card inside a popover is tested instead |
 
 ## Accessibility checks

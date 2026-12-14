@@ -53,7 +53,7 @@ import {
 } from '#remixcn/ui/sidebar.tsx'
 import type { SidebarChangeReason } from '#remixcn/ui/sidebar.tsx'
 import { Switch } from '#remixcn/ui/switch.tsx'
-import { Tooltip, TooltipContent, tooltipTrigger } from '#remixcn/ui/tooltip.tsx'
+import { tooltip } from '#remixcn/ui/tooltip.tsx'
 
 // Each example is a whole page: a sidebar beside a <main>. Each is a client
 // entry, so the sidebar runs in the browser. Every link is a native link to
@@ -606,9 +606,9 @@ function DemoNavMain(handle: Handle<{ items: DemoNavItem[] }>) {
         <SidebarMenu aria-labelledby={`${handle.id}-platform`}>
           {handle.props.items.map((item) => (
             <SidebarMenuItem key={item.title}>
-              <Tooltip disabled={!iconsOnly}>
+              <tooltip.Context disabled={!iconsOnly}>
                 <details open={item.isActive} mix={navMainStyles.section}>
-                  <summary mix={[sidebarMenuButtonVariants(), tooltipTrigger({ describe: false })]}>
+                  <summary mix={[sidebarMenuButtonVariants(), tooltip.trigger({ describe: false })]}>
                     <item.icon />
                     <span>{item.title}</span>
                     <ChevronRightIcon />
@@ -623,10 +623,12 @@ function DemoNavMain(handle: Handle<{ items: DemoNavItem[] }>) {
                     ))}
                   </SidebarMenuSub>
                 </details>
-                <TooltipContent side="right" aria-hidden="true">
-                  {item.title}
-                </TooltipContent>
-              </Tooltip>
+                <tooltip.Portal>
+                  <div aria-hidden="true" mix={tooltip.content({ side: 'right' })}>
+                    {item.title}
+                  </div>
+                </tooltip.Portal>
+              </tooltip.Context>
             </SidebarMenuItem>
           ))}
         </SidebarMenu>
@@ -1066,19 +1068,21 @@ function DisclosureItem(handle: Handle<{ title: string; open?: boolean; icon: Re
 
     return (
       <SidebarMenuItem>
-        <Tooltip disabled={!iconsOnly}>
+        <tooltip.Context disabled={!iconsOnly}>
           <details open={open} mix={styles.details}>
-            <summary mix={[sidebarMenuButtonVariants(), tooltipTrigger({ describe: false })]}>
+            <summary mix={[sidebarMenuButtonVariants(), tooltip.trigger({ describe: false })]}>
               {icon}
               <span mix={styles.grow}>{title}</span>
               <ChevronRightIcon />
             </summary>
             {children}
           </details>
-          <TooltipContent side="right" aria-hidden="true">
-            {title}
-          </TooltipContent>
-        </Tooltip>
+          <tooltip.Portal>
+            <div aria-hidden="true" mix={tooltip.content({ side: 'right' })}>
+              {title}
+            </div>
+          </tooltip.Portal>
+        </tooltip.Context>
       </SidebarMenuItem>
     )
   }

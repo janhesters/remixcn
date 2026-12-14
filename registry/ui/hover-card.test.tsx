@@ -1,10 +1,11 @@
 import { renderToString } from 'remix/component/server'
 import * as assert from 'remix/assert'
+import { css } from 'remix/component'
 import { describe, it } from 'remix/test'
 
 import { button } from '#remixcn/ui/button.tsx'
 
-import { HoverCard, HoverCardContent, HoverCardTrigger, hoverCardTrigger } from './hover-card.tsx'
+import { hoverCard } from './hover-card.tsx'
 
 /** Reads the attributes of the first tag that has `marker` among its attributes. */
 function attributes(html: string, marker: string) {
@@ -14,46 +15,56 @@ function attributes(html: string, marker: string) {
 }
 
 describe('Hover Card on the server', () => {
-  it('renders a native link and the hidden card, closed until the browser opens it', async () => {
-    for (let node of [
-      <HoverCard>
-        <HoverCardTrigger href="/customers/acme">Acme Labs</HoverCardTrigger>
-        <HoverCardContent>Customer since 2021</HoverCardContent>
-      </HoverCard>,
-      <HoverCard defaultOpen>
-        <HoverCardTrigger href="/customers/acme">Acme Labs</HoverCardTrigger>
-        <HoverCardContent>Customer since 2021</HoverCardContent>
-      </HoverCard>,
-    ]) {
-      let html = await renderToString(node)
+  it('renders your link as it is and the hidden card, closed until the browser opens it', async () => {
+    for (let defaultOpen of [false, true]) {
+      let html = await renderToString(
+        <hoverCard.Context defaultOpen={defaultOpen}>
+          <a href="/customers/acme" mix={hoverCard.trigger()}>
+            Acme Labs
+          </a>
+          <hoverCard.Portal>
+            <div mix={hoverCard.content()}>Customer since 2021</div>
+          </hoverCard.Portal>
+        </hoverCard.Context>,
+      )
       let trigger = attributes(html, 'data-slot="hover-card-trigger"')
       let content = attributes(html, 'data-slot="hover-card-content"')
 
-      assert.match(html, /<a\s[^>]*href="\/customers\/acme"/)
-      assert.ok(!trigger.has('data-popup-open'))
+      assert.equal(trigger.get('href'), '/customers/acme')
+      for (let name of ['data-popup-open', 'aria-haspopup', 'aria-controls', 'aria-expanded', 'popovertarget']) {
+        assert.ok(!trigger.has(name), `the link carries no ${name}: it navigates, and the card needs the script`)
+      }
       assert.equal(content.get('popover'), 'manual')
       assert.ok(content.has('data-closed'))
+      assert.ok(content.get('id'))
       assert.ok(!content.has('role'), 'a hover card is extra content for sighted users, not a dialog')
       assert.match(html, /Customer since 2021/)
     }
   })
 
-  it("passes the caller's attributes, and makes any element a trigger through hoverCardTrigger()", async () => {
+  it("keeps the caller's attributes and slot, and makes any element a trigger", async () => {
     let html = await renderToString(
-      <HoverCard>
-        <button type="button" mix={[button({ variant: 'outline' }), hoverCardTrigger({ delay: 100 })]}>
+      <hoverCard.Context>
+        <button type="button" mix={[button({ variant: 'outline' }), hoverCard.trigger({ delay: 100 })]}>
           Preview
         </button>
-        <HoverCardContent id="preview-card" class="wide" data-test="card">
+        <span
+          class="wide"
+          data-test="card"
+          data-slot="preview-card"
+          mix={[hoverCard.content(), css({ width: '20rem' })]}
+        >
           Preview
-        </HoverCardContent>
-      </HoverCard>,
+        </span>
+      </hoverCard.Context>,
     )
     let trigger = attributes(html, 'type="button"')
-    let content = attributes(html, 'id="preview-card"')
+    let content = attributes(html, 'data-test="card"')
 
     assert.equal(trigger.get('data-slot'), 'button', "the button's own slot stays")
-    assert.equal(content.get('data-test'), 'card')
+    assert.ok(!trigger.has('popovertarget'), 'a press never opens a hover card')
+    assert.equal(content.get('data-slot'), 'preview-card')
+    assert.equal(content.get('popover'), 'manual')
     assert.ok(content.get('class')?.split(' ').includes('wide'))
   })
 })

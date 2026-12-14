@@ -28,7 +28,7 @@ import {
   DropdownMenuTrigger,
 } from '#remixcn/ui/dropdown-menu.tsx'
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '#remixcn/ui/empty.tsx'
-import { HoverCard, HoverCardContent, hoverCardTrigger } from '#remixcn/ui/hover-card.tsx'
+import { hoverCard } from '#remixcn/ui/hover-card.tsx'
 import { InputGroup, InputGroupAddon, InputGroupButton } from '#remixcn/ui/input-group.tsx'
 import { Marker, MarkerContent } from '#remixcn/ui/marker.tsx'
 import { Message, MessageContent, MessageHeader } from '#remixcn/ui/message.tsx'
@@ -49,7 +49,7 @@ import { onSliderChange, SliderRoot } from '#remixcn/ui/slider.tsx'
 import { toast } from '#remixcn/ui/sonner.tsx'
 import { Tabs, TabsList, TabsTrigger, tabsChangeType } from '#remixcn/ui/tabs.tsx'
 import { ToggleGroup, ToggleGroupItem, toggleGroupChangeType } from '#remixcn/ui/toggle-group.tsx'
-import { Tooltip, TooltipContent, tooltipTrigger } from '#remixcn/ui/tooltip.tsx'
+import { tooltip } from '#remixcn/ui/tooltip.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const text = (size: 'xs' | 'sm') => ({
@@ -469,14 +469,14 @@ function ResetButton(handle: Handle<{ label: string; disabled?: boolean; onReset
   return () => {
     let { label, disabled } = handle.props
     return (
-      <Tooltip>
+      <tooltip.Context>
         <button
           type="button"
           aria-label={label}
           aria-disabled={disabled ? 'true' : undefined}
           mix={[
             button({ variant: 'outline', size: 'icon' }),
-            tooltipTrigger(),
+            tooltip.trigger(),
             on('click', () => {
               if (!handle.props.disabled) handle.props.onReset()
             }),
@@ -484,8 +484,10 @@ function ResetButton(handle: Handle<{ label: string; disabled?: boolean; onReset
         >
           <RotateCwIcon />
         </button>
-        <TooltipContent>Reset</TooltipContent>
-      </Tooltip>
+        <tooltip.Portal>
+          <div mix={tooltip.content()}>Reset</div>
+        </tooltip.Portal>
+      </tooltip.Context>
     )
   }
 }
@@ -1370,32 +1372,36 @@ function TranscriptOutline(handle: Handle) {
     let { currentAnchorId } = watchMessageScrollerVisibility(handle)
     let questions = handoffThread.filter((message) => message.role === 'user')
     return (
-      <HoverCard>
+      <hoverCard.Context>
         <button
           type="button"
           aria-label="Open transcript outline"
-          mix={[styles.outlineTrigger, hoverCardTrigger({ delay: 100 })]}
+          mix={[styles.outlineTrigger, hoverCard.trigger({ delay: 100 })]}
         >
           {questions.map((message) => (
             <span key={message.id} data-current={String(message.id === currentAnchorId)} />
           ))}
         </button>
-        <HoverCardContent side="inline-start" align="center" sideOffset={-28} mix={styles.outlineList}>
-          {questions.map((message) => (
-            <button
-              key={message.id}
-              type="button"
-              aria-current={message.id === currentAnchorId ? 'location' : undefined}
-              mix={[
-                styles.outlineItem,
-                on('click', () => void scroller.scrollToMessage(message.id, { behavior: 'smooth' })),
-              ]}
-            >
-              <span mix={styles.clamp}>{trimmed(message.text)}</span>
-            </button>
-          ))}
-        </HoverCardContent>
-      </HoverCard>
+        <hoverCard.Portal>
+          <div
+            mix={[hoverCard.content({ side: 'inline-start', align: 'center', sideOffset: -28 }), styles.outlineList]}
+          >
+            {questions.map((message) => (
+              <button
+                key={message.id}
+                type="button"
+                aria-current={message.id === currentAnchorId ? 'location' : undefined}
+                mix={[
+                  styles.outlineItem,
+                  on('click', () => void scroller.scrollToMessage(message.id, { behavior: 'smooth' })),
+                ]}
+              >
+                <span mix={styles.clamp}>{trimmed(message.text)}</span>
+              </button>
+            ))}
+          </div>
+        </hoverCard.Portal>
+      </hoverCard.Context>
     )
   }
 }

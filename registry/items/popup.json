@@ -1,0 +1,8 @@
+{
+  "name": "popup",
+  "type": "registry:lib",
+  "title": "Popup",
+  "description": "The shared state and parts of a native popup: a Context's open state, its triggers and surface with a cancelable open-change event, and trigger, surface and close mixins that work natively before the script runs and add placement, dismissal, focus, modality, the top layer and hover once it does.",
+  "registryDependencies": ["@remixcn/anchor-position", "@remixcn/focus-scope", "@remixcn/hover-intent", "@remixcn/layer", "@remixcn/licenses", "@remixcn/modal", "@remixcn/portal", "@remixcn/state", "@remixcn/top-layer"],
+  "files": [{ "path": "registry/lib/popup.tsx", "type": "registry:lib", "target": "@lib/popup.tsx" }]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "tooltip-roles",
+  "type": "registry:lib",
+  "title": "Tooltip roles",
+  "description": "The behavior of a tooltip's trigger and content: mixins that find the tooltip's state through the Context component you pass, describe the trigger, open on hover and keyboard focus with its group's delays, and place the content against the trigger or the pointer as a native popover.",
+  "registryDependencies": ["@remixcn/anchor-position", "@remixcn/licenses", "@remixcn/popup", "@remixcn/top-layer"],
+  "files": [{ "path": "registry/lib/tooltip-roles.tsx", "type": "registry:lib", "target": "@lib/tooltip-roles.tsx" }]
+}

@@ -5,15 +5,19 @@
 import { clientEntry } from 'remix/component'
 
 import { button } from '#remixcn/ui/button.tsx'
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '#remixcn/ui/tooltip.tsx'
+import { tooltip } from '#remixcn/ui/tooltip.tsx'
 
 export const OverlappingTooltip = clientEntry(import.meta.url, function OverlappingTooltip() {
   return () => (
-    <TooltipProvider>
-      <Tooltip>
-        <TooltipTrigger mix={button({ variant: 'outline' })}>Hover</TooltipTrigger>
-        <TooltipContent sideOffset={-35}>Add to library</TooltipContent>
-      </Tooltip>
-    </TooltipProvider>
+    <tooltip.GroupContext>
+      <tooltip.Context>
+        <button type="button" mix={[button({ variant: 'outline' }), tooltip.trigger()]}>
+          Hover
+        </button>
+        <tooltip.Portal>
+          <div mix={tooltip.content({ sideOffset: -35 })}>Add to library</div>
+        </tooltip.Portal>
+      </tooltip.Context>
+    </tooltip.GroupContext>
   )
 })

@@ -5,7 +5,7 @@
 import { clientEntry, css } from 'remix/component'
 
 import { button } from '#remixcn/ui/button.tsx'
-import { HoverCard, HoverCardContent, HoverCardTrigger, hoverCardTrigger } from '#remixcn/ui/hover-card.tsx'
+import { hoverCard } from '#remixcn/ui/hover-card.tsx'
 
 // Each example is a client entry, so its hover cards run in the browser.
 // The links work without it.
@@ -36,18 +36,20 @@ const capitalize = css({ textTransform: 'capitalize' })
 /** A profile that opens 10ms after the pointer rests on the link, and closes 100ms after it leaves. */
 export const HoverCardBasic = clientEntry(import.meta.url, function HoverCardBasic() {
   return () => (
-    <HoverCard>
-      <button type="button" mix={[button({ variant: 'link' }), hoverCardTrigger({ delay: 10, closeDelay: 100 })]}>
+    <hoverCard.Context>
+      <button type="button" mix={[button({ variant: 'link' }), hoverCard.trigger({ delay: 10, closeDelay: 100 })]}>
         Hover Here
       </button>
-      <HoverCardContent>
-        <div mix={stack(0.5)}>
-          <div mix={nameStyles}>@nextjs</div>
-          <div>The React Framework – created and maintained by @vercel.</div>
-          <div mix={[mutedStyles('xs'), joinedStyles]}>Joined December 2021</div>
+      <hoverCard.Portal>
+        <div mix={hoverCard.content()}>
+          <div mix={stack(0.5)}>
+            <div mix={nameStyles}>@nextjs</div>
+            <div>The React Framework – created and maintained by @vercel.</div>
+            <div mix={[mutedStyles('xs'), joinedStyles]}>Joined December 2021</div>
+          </div>
         </div>
-      </HoverCardContent>
-    </HoverCard>
+      </hoverCard.Portal>
+    </hoverCard.Context>
   )
 })
 
@@ -58,20 +60,22 @@ export const HoverCardSides = clientEntry(import.meta.url, function HoverCardSid
   return () => (
     <div mix={centeredRowStyles}>
       {sides.map((side) => (
-        <HoverCard key={side}>
+        <hoverCard.Context key={side}>
           <button
             type="button"
-            mix={[button({ variant: 'outline' }), capitalize, hoverCardTrigger({ delay: 100, closeDelay: 100 })]}
+            mix={[button({ variant: 'outline' }), capitalize, hoverCard.trigger({ delay: 100, closeDelay: 100 })]}
           >
             {side}
           </button>
-          <HoverCardContent side={side}>
-            <div mix={stack(1)}>
-              <h4 mix={headingStyles}>Hover Card</h4>
-              <p mix={textStyles}>This hover card appears on the {side} side of the trigger.</p>
+          <hoverCard.Portal>
+            <div mix={hoverCard.content({ side })}>
+              <div mix={stack(1)}>
+                <h4 mix={headingStyles}>Hover Card</h4>
+                <p mix={textStyles}>This hover card appears on the {side} side of the trigger.</p>
+              </div>
             </div>
-          </HoverCardContent>
-        </HoverCard>
+          </hoverCard.Portal>
+        </hoverCard.Context>
       ))}
     </div>
   )
@@ -100,20 +104,22 @@ export const HoverCardRtl = clientEntry(import.meta.url, function HoverCardRtl()
       {sideRows.map((row) => (
         <div key={row.join()} mix={centeredRowStyles}>
           {row.map((side) => (
-            <HoverCard key={side}>
+            <hoverCard.Context key={side}>
               <button
                 type="button"
-                mix={[button({ variant: 'outline' }), hoverCardTrigger({ delay: 10, closeDelay: 100 })]}
+                mix={[button({ variant: 'outline' }), hoverCard.trigger({ delay: 10, closeDelay: 100 })]}
               >
                 {arabic[side]}
               </button>
-              <HoverCardContent side={side}>
-                <div mix={stack(1)}>
-                  <div mix={nameStyles}>{arabic.name}</div>
-                  <div mix={mutedStyles('sm')}>{arabic.price}</div>
+              <hoverCard.Portal>
+                <div mix={hoverCard.content({ side })}>
+                  <div mix={stack(1)}>
+                    <div mix={nameStyles}>{arabic.name}</div>
+                    <div mix={mutedStyles('sm')}>{arabic.price}</div>
+                  </div>
                 </div>
-              </HoverCardContent>
-            </HoverCard>
+              </hoverCard.Portal>
+            </hoverCard.Context>
           ))}
         </div>
       ))}
@@ -129,24 +135,28 @@ export const HoverCardRtl = clientEntry(import.meta.url, function HoverCardRtl()
 export const HoverCardDelays = clientEntry(import.meta.url, function HoverCardDelays() {
   return () => (
     <div mix={rowStyles}>
-      <HoverCard>
-        <HoverCardTrigger href="#globex" mix={button({ variant: 'link' })}>
+      <hoverCard.Context>
+        <a href="#globex" mix={[button({ variant: 'link' }), hoverCard.trigger()]}>
           Globex (600ms)
-        </HoverCardTrigger>
-        <HoverCardContent>
-          <p mix={nameStyles}>Globex</p>
-          <p mix={textStyles}>Opens after the default delay.</p>
-        </HoverCardContent>
-      </HoverCard>
-      <HoverCard>
-        <HoverCardTrigger href="#initech" delay={0} closeDelay={0} mix={button({ variant: 'link' })}>
+        </a>
+        <hoverCard.Portal>
+          <div mix={hoverCard.content()}>
+            <p mix={nameStyles}>Globex</p>
+            <p mix={textStyles}>Opens after the default delay.</p>
+          </div>
+        </hoverCard.Portal>
+      </hoverCard.Context>
+      <hoverCard.Context>
+        <a href="#initech" mix={[button({ variant: 'link' }), hoverCard.trigger({ delay: 0, closeDelay: 0 })]}>
           Initech (at once)
-        </HoverCardTrigger>
-        <HoverCardContent>
-          <p mix={nameStyles}>Initech</p>
-          <p mix={textStyles}>Opens at once, and stays while the pointer crosses to it.</p>
-        </HoverCardContent>
-      </HoverCard>
+        </a>
+        <hoverCard.Portal>
+          <div mix={hoverCard.content()}>
+            <p mix={nameStyles}>Initech</p>
+            <p mix={textStyles}>Opens at once, and stays while the pointer crosses to it.</p>
+          </div>
+        </hoverCard.Portal>
+      </hoverCard.Context>
     </div>
   )
 })

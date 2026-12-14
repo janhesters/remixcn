@@ -5,8 +5,8 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
-import { HoverCard, HoverCardContent, HoverCardTrigger } from './hover-card.tsx'
-import { Tooltip, TooltipContent, TooltipTrigger } from './tooltip.tsx'
+import { hoverCard } from './hover-card.tsx'
+import { tooltip } from './tooltip.tsx'
 import {
   Popover,
   PopoverClose,
@@ -265,25 +265,29 @@ describe('Popover in the browser', () => {
       <Popover>
         <PopoverTrigger>Filters</PopoverTrigger>
         <PopoverContent>
-          <Tooltip>
-            <TooltipTrigger>Status</TooltipTrigger>
-            <TooltipContent>Paid, open or overdue</TooltipContent>
-          </Tooltip>
+          <tooltip.Context>
+            <button type="button" mix={tooltip.trigger()}>
+              Status
+            </button>
+            <tooltip.Portal>
+              <div mix={tooltip.content()}>Paid, open or overdue</div>
+            </tooltip.Portal>
+          </tooltip.Context>
         </PopoverContent>
       </Popover>,
     )
     await settle()
     let { trigger, content } = parts(container)
-    let tooltip = document.querySelector<HTMLElement>('[data-slot="tooltip-content"]')!
+    let tip = document.querySelector<HTMLElement>('[data-slot="tooltip-content"]')!
 
     trigger.click()
     await settle()
     // Focus moved to the tooltip's trigger, the first tabbable element, and opened the tooltip.
-    assert.equal(isOpen(tooltip), true)
+    assert.equal(isOpen(tip), true)
 
     escape()
     await settle()
-    assert.equal(isOpen(tooltip), false)
+    assert.equal(isOpen(tip), false)
     assert.equal(isOpen(content), true)
 
     escape()
@@ -297,33 +301,37 @@ describe('Popover in the browser', () => {
       <Popover>
         <PopoverTrigger>Filters</PopoverTrigger>
         <PopoverContent>
-          <Tooltip>
-            <TooltipTrigger>Status</TooltipTrigger>
-            <TooltipContent>Paid, open or overdue</TooltipContent>
-          </Tooltip>
+          <tooltip.Context>
+            <button type="button" mix={tooltip.trigger()}>
+              Status
+            </button>
+            <tooltip.Portal>
+              <div mix={tooltip.content()}>Paid, open or overdue</div>
+            </tooltip.Portal>
+          </tooltip.Context>
         </PopoverContent>
       </Popover>,
     )
     await settle()
     let { trigger, content } = parts(container)
-    let tooltip = document.querySelector<HTMLElement>('[data-slot="tooltip-content"]')!
+    let tip = document.querySelector<HTMLElement>('[data-slot="tooltip-content"]')!
     let tooltipTrigger = byText(content, 'Status')
 
     trigger.click()
     await settle()
     tooltipTrigger.dispatchEvent(new PointerEvent('pointerenter', { pointerType: 'mouse', ...center(tooltipTrigger) }))
     await settle()
-    assert.equal(isOpen(tooltip), true)
+    assert.equal(isOpen(tip), true)
 
     escape()
     await settle()
-    assert.equal(isOpen(tooltip), false)
+    assert.equal(isOpen(tip), false)
     assert.equal(isOpen(content), true)
     assert.equal(document.activeElement, tooltipTrigger)
     // The pointer moves off the trigger while focus stays on it: the tooltip stays closed.
     tooltipTrigger.dispatchEvent(new PointerEvent('pointerleave', { pointerType: 'mouse', clientX: 1, clientY: 1 }))
     await settle(50)
-    assert.equal(isOpen(tooltip), false)
+    assert.equal(isOpen(tip), false)
     assert.equal(isOpen(content), true)
 
     escape()
@@ -337,12 +345,16 @@ describe('Popover in the browser', () => {
       <Popover>
         <PopoverTrigger>Customer</PopoverTrigger>
         <PopoverContent>
-          <HoverCard>
-            <HoverCardTrigger href="#acme">Acme Labs</HoverCardTrigger>
-            <HoverCardContent>
-              <p>Customer since 2021</p>
-            </HoverCardContent>
-          </HoverCard>
+          <hoverCard.Context>
+            <a href="#acme" mix={hoverCard.trigger()}>
+              Acme Labs
+            </a>
+            <hoverCard.Portal>
+              <div mix={hoverCard.content()}>
+                <p>Customer since 2021</p>
+              </div>
+            </hoverCard.Portal>
+          </hoverCard.Context>
         </PopoverContent>
       </Popover>,
     )

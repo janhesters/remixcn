@@ -6,8 +6,8 @@ import { clientEntry, css } from 'remix/component'
 import type { Handle, Props, RemixNode } from 'remix/component'
 
 import { button } from '#remixcn/ui/button.tsx'
-import { HoverCard, HoverCardContent, hoverCardTrigger } from '#remixcn/ui/hover-card.tsx'
-import type { HoverCardContentProps } from '#remixcn/ui/hover-card.tsx'
+import { hoverCard } from '#remixcn/ui/hover-card.tsx'
+import type { HoverCardContentOptions } from '#remixcn/ui/hover-card.tsx'
 import { Progress } from '#remixcn/ui/progress.tsx'
 
 // How much of the model's context window the conversation has used: a
@@ -125,7 +125,7 @@ export interface ContextProps {
 }
 
 /**
- * Groups the button and the card around your numbers, on a HoverCard.
+ * Groups the button and the card around your numbers, on a hover card.
  * Without children it renders both, with the header and a row for each
  * kind of tokens you give.
  */
@@ -158,7 +158,7 @@ export function Context(handle: Handle<ContextProps>) {
     }
 
     return (
-      <HoverCard defaultOpen={defaultOpen}>
+      <hoverCard.Context defaultOpen={defaultOpen}>
         <ContextScope api={api}>
           {children ?? [
             <ContextTrigger key="trigger" />,
@@ -168,7 +168,7 @@ export function Context(handle: Handle<ContextProps>) {
             </ContextContent>,
           ]}
         </ContextScope>
-      </HoverCard>
+      </hoverCard.Context>
     )
   }
 }
@@ -198,7 +198,7 @@ export function ContextTrigger(handle: Handle<ContextTriggerProps>) {
         data-over-limit={api.overLimit ? '' : undefined}
         {...props}
         type={type}
-        mix={[button({ variant: 'outline', size: 'sm' }), triggerStyles, mix, hoverCardTrigger({ delay, closeDelay })]}
+        mix={[button({ variant: 'outline', size: 'sm' }), triggerStyles, mix, hoverCard.trigger({ delay, closeDelay })]}
       >
         {children ?? api.labels.trigger(api.percent)}
       </button>
@@ -211,12 +211,39 @@ const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 // Only while open: the browser hides a closed popover with display: none, which any display here would beat.
 const contentStyles = css({ '&:popover-open': { display: 'flex', flexDirection: 'column', gap: space(3) } })
 
-/** The card: a HoverCardContent, 16rem wide, that stacks its parts. */
-export function ContextContent(handle: Handle<HoverCardContentProps>) {
-  return () => {
-    let { mix, ...props } = handle.props
+export interface ContextContentProps extends Props<'div'>, HoverCardContentOptions {}
 
-    return <HoverCardContent data-slot="context-content" {...props} mix={[contentStyles, mix]} />
+/** The card: a hover card's content, 16rem wide, that stacks its parts. */
+export function ContextContent(handle: Handle<ContextContentProps>) {
+  return () => {
+    let {
+      side,
+      sideOffset,
+      align,
+      alignOffset,
+      collisionPadding,
+      collisionBoundary,
+      collisionAvoidance,
+      anchor,
+      mix,
+      ...props
+    } = handle.props
+    let placement = {
+      side,
+      sideOffset,
+      align,
+      alignOffset,
+      collisionPadding,
+      collisionBoundary,
+      collisionAvoidance,
+      anchor,
+    }
+
+    return (
+      <hoverCard.Portal>
+        <div data-slot="context-content" {...props} mix={[hoverCard.content(placement), contentStyles, mix]} />
+      </hoverCard.Portal>
+    )
   }
 }
 

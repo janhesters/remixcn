@@ -9,7 +9,7 @@ import { clientEntry, css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { button } from '#remixcn/ui/button.tsx'
-import { HoverCard, HoverCardContent, HoverCardTrigger } from '#remixcn/ui/hover-card.tsx'
+import { hoverCard } from '#remixcn/ui/hover-card.tsx'
 import {
   Popover,
   PopoverClose,
@@ -19,7 +19,7 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from '#remixcn/ui/popover.tsx'
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '#remixcn/ui/tooltip.tsx'
+import { tooltip } from '#remixcn/ui/tooltip.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const fieldStyles = css({
@@ -71,52 +71,60 @@ export const OpenPopover = clientEntry(import.meta.url, function OpenPopover(han
 // so the card carries its example's name for the tests to find it.
 export const OpenHoverCard = clientEntry(import.meta.url, function OpenHoverCard(handle: Handle<{ card: string }>) {
   return () => (
-    <HoverCard defaultOpen>
-      <HoverCardTrigger href="#acme-labs" mix={button({ variant: 'link' })}>
+    <hoverCard.Context defaultOpen>
+      <a href="#acme-labs" mix={[button({ variant: 'link' }), hoverCard.trigger()]}>
         Acme Labs
-      </HoverCardTrigger>
-      <HoverCardContent align="start" data-card={handle.props.card}>
-        <div mix={cardStyles}>
-          <p>
-            <strong>Acme Labs</strong>
-          </p>
-          <p>Lab equipment, billed monthly.</p>
-          <p mix={mutedStyles}>Customer since March 2021</p>
+      </a>
+      <hoverCard.Portal>
+        <div data-card={handle.props.card} mix={hoverCard.content({ align: 'start' })}>
+          <div mix={cardStyles}>
+            <p>
+              <strong>Acme Labs</strong>
+            </p>
+            <p>Lab equipment, billed monthly.</p>
+            <p mix={mutedStyles}>Customer since March 2021</p>
+          </div>
         </div>
-      </HoverCardContent>
-    </HoverCard>
+      </hoverCard.Portal>
+    </hoverCard.Context>
   )
 })
 
 export const LinkHoverCard = clientEntry(import.meta.url, function LinkHoverCard(handle: Handle<{ card: string }>) {
   return () => (
-    <HoverCard>
-      <HoverCardTrigger href="#acme-labs" delay={100} closeDelay={200} mix={button({ variant: 'link' })}>
+    <hoverCard.Context>
+      <a href="#acme-labs" mix={[button({ variant: 'link' }), hoverCard.trigger({ delay: 100, closeDelay: 200 })]}>
         @acme-labs
-      </HoverCardTrigger>
-      <HoverCardContent data-card={handle.props.card}>
-        <div mix={cardStyles}>
-          <p>
-            <strong>Acme Labs</strong>
-          </p>
-          <p>Lab equipment, billed monthly. Pays within 12 days on average.</p>
-          <p mix={mutedStyles}>Customer since March 2021</p>
-          <a href="#acme-labs-invoices" mix={linkStyles}>
-            Open invoices
-          </a>
+      </a>
+      <hoverCard.Portal>
+        <div data-card={handle.props.card} mix={hoverCard.content()}>
+          <div mix={cardStyles}>
+            <p>
+              <strong>Acme Labs</strong>
+            </p>
+            <p>Lab equipment, billed monthly. Pays within 12 days on average.</p>
+            <p mix={mutedStyles}>Customer since March 2021</p>
+            <a href="#acme-labs-invoices" mix={linkStyles}>
+              Open invoices
+            </a>
+          </div>
         </div>
-      </HoverCardContent>
-    </HoverCard>
+      </hoverCard.Portal>
+    </hoverCard.Context>
   )
 })
 
 export const OpenTooltip = clientEntry(import.meta.url, function OpenTooltip() {
   return () => (
-    <TooltipProvider>
-      <Tooltip defaultOpen>
-        <TooltipTrigger mix={button({ variant: 'outline' })}>Archive</TooltipTrigger>
-        <TooltipContent>Moves the invoice to the archive</TooltipContent>
-      </Tooltip>
-    </TooltipProvider>
+    <tooltip.GroupContext>
+      <tooltip.Context defaultOpen>
+        <button type="button" mix={[button({ variant: 'outline' }), tooltip.trigger()]}>
+          Archive
+        </button>
+        <tooltip.Portal>
+          <div mix={tooltip.content()}>Moves the invoice to the archive</div>
+        </tooltip.Portal>
+      </tooltip.Context>
+    </tooltip.GroupContext>
   )
 })

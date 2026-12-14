@@ -5,16 +5,13 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipOpenChangeEvent,
-  TooltipProvider,
-  TooltipTrigger,
-  tooltipOpenChangeType,
-  tooltipTrigger,
-} from './tooltip.tsx'
-import type { TooltipOpenChangeReason, TooltipTrackCursorAxis } from './tooltip.tsx'
+import { createPopup, definePopupOpenChange, popupSurface, popupTrigger } from '#remixcn/lib/popup.tsx'
+import type { Popup, PopupOpenChangeReason } from '#remixcn/lib/popup.tsx'
+
+import { mountMixins, serverHtml } from '../../test/mixin-mount.tsx'
+
+import { onTooltipOpenChange, tooltip, TooltipOpenChangeEvent } from './tooltip.tsx'
+import type { TooltipTrackCursorAxis } from './tooltip.tsx'
 import { getOpenLayers } from '#remixcn/lib/layer.ts'
 
 function mount(t: TestContext, node: RemixNode) {
@@ -63,6 +60,11 @@ function parts(container: HTMLElement, index = 0) {
   return { trigger, content }
 }
 
+// The arrow is the content's ::before, placed by its center.
+function arrowCenterX(content: HTMLElement) {
+  return content.getBoundingClientRect().left + parseFloat(getComputedStyle(content, '::before').left)
+}
+
 function isOpen(content: HTMLElement) {
   return content.matches(':popover-open')
 }
@@ -74,10 +76,14 @@ describe('Tooltip in the browser', () => {
   it('opens on hover above its trigger in the top layer, and closes as the pointer leaves', async (t) => {
     let { container } = mount(
       t,
-      <Tooltip>
-        <TooltipTrigger mix={fixed(200, 200)}>Archive</TooltipTrigger>
-        <TooltipContent>Moves the invoice to the archive</TooltipContent>
-      </Tooltip>,
+      <tooltip.Context>
+        <button type="button" mix={[fixed(200, 200), tooltip.trigger()]}>
+          Archive
+        </button>
+        <tooltip.Portal>
+          <div mix={tooltip.content()}>Moves the invoice to the archive</div>
+        </tooltip.Portal>
+      </tooltip.Context>,
     )
     await settle()
     let { trigger, content } = parts(container)
@@ -101,10 +107,14 @@ describe('Tooltip in the browser', () => {
   it('opens at once on keyboard focus despite a delay, and Escape closes it with focus kept', async (t) => {
     let { container } = mount(
       t,
-      <Tooltip>
-        <TooltipTrigger delay={1000}>Archive</TooltipTrigger>
-        <TooltipContent>Moves the invoice to the archive</TooltipContent>
-      </Tooltip>,
+      <tooltip.Context>
+        <button type="button" mix={tooltip.trigger({ delay: 1000 })}>
+          Archive
+        </button>
+        <tooltip.Portal>
+          <div mix={tooltip.content()}>Moves the invoice to the archive</div>
+        </tooltip.Portal>
+      </tooltip.Context>,
     )
     await settle()
     let { trigger, content } = parts(container)
@@ -130,12 +140,16 @@ describe('Tooltip in the browser', () => {
   it('stays closed after Escape while the pointer and focus rest on it, until each leaves and comes back', async (t) => {
     let { container } = mount(
       t,
-      <TooltipProvider>
-        <Tooltip>
-          <TooltipTrigger mix={fixed(200, 200)}>Archive</TooltipTrigger>
-          <TooltipContent>Moves the invoice to the archive</TooltipContent>
-        </Tooltip>
-      </TooltipProvider>,
+      <tooltip.GroupContext>
+        <tooltip.Context>
+          <button type="button" mix={[fixed(200, 200), tooltip.trigger()]}>
+            Archive
+          </button>
+          <tooltip.Portal>
+            <div mix={tooltip.content()}>Moves the invoice to the archive</div>
+          </tooltip.Portal>
+        </tooltip.Context>
+      </tooltip.GroupContext>,
     )
     await settle()
     let { trigger, content } = parts(container)
@@ -175,12 +189,16 @@ describe('Tooltip in the browser', () => {
   it('stays closed after Escape when it covered its trigger and the still pointer enters the trigger', async (t) => {
     let { container } = mount(
       t,
-      <TooltipProvider>
-        <Tooltip>
-          <TooltipTrigger mix={fixed(200, 200)}>Archive</TooltipTrigger>
-          <TooltipContent sideOffset={-35}>Moves the invoice to the archive</TooltipContent>
-        </Tooltip>
-      </TooltipProvider>,
+      <tooltip.GroupContext>
+        <tooltip.Context>
+          <button type="button" mix={[fixed(200, 200), tooltip.trigger()]}>
+            Archive
+          </button>
+          <tooltip.Portal>
+            <div mix={tooltip.content({ sideOffset: -35 })}>Moves the invoice to the archive</div>
+          </tooltip.Portal>
+        </tooltip.Context>
+      </tooltip.GroupContext>,
     )
     await settle()
     let { trigger, content } = parts(container)
@@ -209,24 +227,31 @@ describe('Tooltip in the browser', () => {
   })
 
   it('keeps counting the hover when its owner declines Escape, so leaving still closes it', async (t) => {
-    let reasons: Array<[boolean, TooltipOpenChangeReason]> = []
+    let reasons: Array<[boolean, PopupOpenChangeReason]> = []
     let open = false
 
     function Controlled(handle: Handle) {
       return () => (
-        <Tooltip open={open}>
-          <TooltipTrigger mix={fixed(200, 200)}>Archive</TooltipTrigger>
-          <TooltipContent
-            mix={on(tooltipOpenChangeType, (event) => {
-              reasons.push([event.open, event.reason])
-              if (event.reason === 'escape-key') return event.preventDefault()
-              open = event.open
-              void handle.update()
-            })}
-          >
-            Moves the invoice to the archive
-          </TooltipContent>
-        </Tooltip>
+        <tooltip.Context open={open}>
+          <button type="button" mix={[fixed(200, 200), tooltip.trigger()]}>
+            Archive
+          </button>
+          <tooltip.Portal>
+            <div
+              mix={[
+                tooltip.content(),
+                onTooltipOpenChange((event) => {
+                  reasons.push([event.open, event.reason])
+                  if (event.reason === 'escape-key') return event.preventDefault()
+                  open = event.open
+                  void handle.update()
+                }),
+              ]}
+            >
+              Moves the invoice to the archive
+            </div>
+          </tooltip.Portal>
+        </tooltip.Context>
       )
     }
 
@@ -254,12 +279,16 @@ describe('Tooltip in the browser', () => {
     // Its own provider, so no tooltip that just closed in another test opens it at once.
     let { container } = mount(
       t,
-      <TooltipProvider>
-        <Tooltip>
-          <TooltipTrigger delay={80}>Archive</TooltipTrigger>
-          <TooltipContent>Moves the invoice to the archive</TooltipContent>
-        </Tooltip>
-      </TooltipProvider>,
+      <tooltip.GroupContext>
+        <tooltip.Context>
+          <button type="button" mix={tooltip.trigger({ delay: 80 })}>
+            Archive
+          </button>
+          <tooltip.Portal>
+            <div mix={tooltip.content()}>Moves the invoice to the archive</div>
+          </tooltip.Portal>
+        </tooltip.Context>
+      </tooltip.GroupContext>,
     )
     await settle()
     let { trigger, content } = parts(container)
@@ -281,10 +310,14 @@ describe('Tooltip in the browser', () => {
   it('stays open while the pointer crosses to it, unless it is not hoverable', async (t) => {
     for (let hoverable of [true, false]) {
       let { container, cleanup } = render(
-        <Tooltip disableHoverablePopup={!hoverable}>
-          <TooltipTrigger mix={fixed(200, 200)}>Archive</TooltipTrigger>
-          <TooltipContent>Moves the invoice to the archive</TooltipContent>
-        </Tooltip>,
+        <tooltip.Context disableHoverablePopup={!hoverable}>
+          <button type="button" mix={[fixed(200, 200), tooltip.trigger()]}>
+            Archive
+          </button>
+          <tooltip.Portal>
+            <div mix={tooltip.content()}>Moves the invoice to the archive</div>
+          </tooltip.Portal>
+        </tooltip.Context>,
       )
       t.after(cleanup)
       await settle()
@@ -306,10 +339,14 @@ describe('Tooltip in the browser', () => {
     let { container } = mount(
       t,
       <div>
-        <Tooltip>
-          <TooltipTrigger>Archive</TooltipTrigger>
-          <TooltipContent>Moves the invoice to the archive</TooltipContent>
-        </Tooltip>
+        <tooltip.Context>
+          <button type="button" mix={tooltip.trigger()}>
+            Archive
+          </button>
+          <tooltip.Portal>
+            <div mix={tooltip.content()}>Moves the invoice to the archive</div>
+          </tooltip.Portal>
+        </tooltip.Context>
         <p>Elsewhere</p>
       </div>,
     )
@@ -335,24 +372,31 @@ describe('Tooltip in the browser', () => {
   })
 
   it('asks before each change with a cancelable event on the content, and follows its open prop', async (t) => {
-    let reasons: Array<[boolean, TooltipOpenChangeReason]> = []
+    let reasons: Array<[boolean, PopupOpenChangeReason]> = []
     let open = false
 
     function Controlled(handle: Handle) {
       return () => (
-        <Tooltip open={open}>
-          <TooltipTrigger>Archive</TooltipTrigger>
-          <TooltipContent
-            mix={on(tooltipOpenChangeType, (event) => {
-              assert.ok(event instanceof TooltipOpenChangeEvent)
-              reasons.push([event.open, event.reason])
-              open = event.open
-              void handle.update()
-            })}
-          >
-            Moves the invoice to the archive
-          </TooltipContent>
-        </Tooltip>
+        <tooltip.Context open={open}>
+          <button type="button" mix={tooltip.trigger()}>
+            Archive
+          </button>
+          <tooltip.Portal>
+            <div
+              mix={[
+                tooltip.content(),
+                onTooltipOpenChange((event) => {
+                  assert.ok(event instanceof TooltipOpenChangeEvent)
+                  reasons.push([event.open, event.reason])
+                  open = event.open
+                  void handle.update()
+                }),
+              ]}
+            >
+              Moves the invoice to the archive
+            </div>
+          </tooltip.Portal>
+        </tooltip.Context>
       )
     }
 
@@ -375,10 +419,14 @@ describe('Tooltip in the browser', () => {
   it('stays as it is when the change is canceled', async (t) => {
     let { container } = mount(
       t,
-      <Tooltip>
-        <TooltipTrigger>Archive</TooltipTrigger>
-        <TooltipContent mix={on(tooltipOpenChangeType, (event) => event.preventDefault())}>Archive</TooltipContent>
-      </Tooltip>,
+      <tooltip.Context>
+        <button type="button" mix={tooltip.trigger()}>
+          Archive
+        </button>
+        <tooltip.Portal>
+          <div mix={[tooltip.content(), onTooltipOpenChange((event) => event.preventDefault())]}>Archive</div>
+        </tooltip.Portal>
+      </tooltip.Context>,
     )
     await settle()
     let { trigger, content } = parts(container)
@@ -398,10 +446,14 @@ describe('Tooltip in the browser', () => {
         return handle.update()
       }
       return () => (
-        <Tooltip defaultOpen disabled={disabled}>
-          <TooltipTrigger>Archive</TooltipTrigger>
-          <TooltipContent>Archive</TooltipContent>
-        </Tooltip>
+        <tooltip.Context defaultOpen disabled={disabled}>
+          <button type="button" mix={tooltip.trigger()}>
+            Archive
+          </button>
+          <tooltip.Portal>
+            <div mix={tooltip.content()}>Archive</div>
+          </tooltip.Portal>
+        </tooltip.Context>
       )
     }
 
@@ -420,73 +472,27 @@ describe('Tooltip in the browser', () => {
     assert.equal(isOpen(content), false)
   })
 
-  it('updates the description when the content id changes', async (t) => {
-    let id = 'first-tip'
-    let rename: () => Promise<AbortSignal>
-
-    function Renamed(handle: Handle) {
-      rename = () => {
-        id = 'second-tip'
-        return handle.update()
-      }
-      return () => (
-        <Tooltip>
-          <TooltipTrigger>Archive</TooltipTrigger>
-          <TooltipContent id={id}>Archive</TooltipContent>
-        </Tooltip>
-      )
-    }
-
-    let { container } = mount(t, <Renamed />)
-    await settle()
-    assert.equal(parts(container).trigger.getAttribute('aria-describedby'), 'first-tip')
-
-    await rename!()
-    assert.equal(parts(container).trigger.getAttribute('aria-describedby'), 'second-tip')
-    assert.equal(parts(container).content.id, 'second-tip')
-  })
-
-  it('follows the id of content inside another component, also as it changes', async (t) => {
-    let id = 'first-tip'
-    let rename: () => Promise<AbortSignal>
-
-    function Wrapped(handle: Handle) {
-      rename = () => {
-        id = 'second-tip'
-        return handle.update()
-      }
-      return () => <TooltipContent id={id}>Archive</TooltipContent>
-    }
-
-    let { container } = mount(
-      t,
-      <Tooltip>
-        <TooltipTrigger>Archive</TooltipTrigger>
-        <Wrapped />
-      </Tooltip>,
-    )
-    await settle()
-    assert.equal(parts(container).trigger.getAttribute('aria-describedby'), 'first-tip')
-
-    await rename!()
-    await settle()
-    assert.equal(parts(container).content.id, 'second-tip')
-    assert.equal(parts(container).trigger.getAttribute('aria-describedby'), 'second-tip')
-  })
-
   it('opens the next tooltip of a provider at once and closes the one before', async (t) => {
     let { container } = mount(
       t,
-      <TooltipProvider delay={150}>
-        <Tooltip>
-          <TooltipTrigger>Archive</TooltipTrigger>
-          <TooltipContent>Archive</TooltipContent>
-        </Tooltip>
-        <Tooltip>
-          <TooltipTrigger>Delete</TooltipTrigger>
-          <TooltipContent>Delete</TooltipContent>
-        </Tooltip>
-      </TooltipProvider>,
+      <tooltip.GroupContext delay={150}>
+        <tooltip.Context>
+          <button type="button" mix={tooltip.trigger()}>
+            Archive
+          </button>
+          <tooltip.Portal>
+            <div mix={tooltip.content()}>Archive</div>
+          </tooltip.Portal>
+        </tooltip.Context>
+        <tooltip.Context>
+          <button type="button" mix={tooltip.trigger()}>
+            Delete
+          </button>
+          <tooltip.Portal>
+            <div mix={tooltip.content()}>Delete</div>
+          </tooltip.Portal>
+        </tooltip.Context>
+      </tooltip.GroupContext>,
     )
     await settle()
     let first = parts(container, 0)
@@ -520,14 +526,22 @@ describe('Tooltip in the browser', () => {
     let { container } = mount(
       t,
       <div>
-        <Tooltip>
-          <TooltipTrigger>Archive</TooltipTrigger>
-          <TooltipContent>Archive</TooltipContent>
-        </Tooltip>
-        <Tooltip defaultOpen>
-          <TooltipTrigger>Delete</TooltipTrigger>
-          <TooltipContent>Delete</TooltipContent>
-        </Tooltip>
+        <tooltip.Context>
+          <button type="button" mix={tooltip.trigger()}>
+            Archive
+          </button>
+          <tooltip.Portal>
+            <div mix={tooltip.content()}>Archive</div>
+          </tooltip.Portal>
+        </tooltip.Context>
+        <tooltip.Context defaultOpen>
+          <button type="button" mix={tooltip.trigger()}>
+            Delete
+          </button>
+          <tooltip.Portal>
+            <div mix={tooltip.content()}>Delete</div>
+          </tooltip.Portal>
+        </tooltip.Context>
       </div>,
     )
     await settle()
@@ -547,10 +561,14 @@ describe('Tooltip in the browser', () => {
     window.addEventListener('error', onError)
     t.after(() => window.removeEventListener('error', onError))
     let { container, cleanup } = render(
-      <Tooltip>
-        <TooltipTrigger delay={40}>Archive</TooltipTrigger>
-        <TooltipContent>Archive</TooltipContent>
-      </Tooltip>,
+      <tooltip.Context>
+        <button type="button" mix={tooltip.trigger({ delay: 40 })}>
+          Archive
+        </button>
+        <tooltip.Portal>
+          <div mix={tooltip.content()}>Archive</div>
+        </tooltip.Portal>
+      </tooltip.Context>,
     )
     await settle()
 
@@ -564,7 +582,7 @@ describe('Tooltip in the browser', () => {
   it('closes when its trigger is removed', async (t) => {
     let shown = true
     let remove: () => Promise<AbortSignal>
-    let reasons: TooltipOpenChangeReason[] = []
+    let reasons: PopupOpenChangeReason[] = []
 
     function Removable(handle: Handle) {
       remove = () => {
@@ -572,12 +590,18 @@ describe('Tooltip in the browser', () => {
         return handle.update()
       }
       return () => (
-        <Tooltip defaultOpen>
-          {shown ? <TooltipTrigger>Archive</TooltipTrigger> : null}
-          <TooltipContent mix={on(tooltipOpenChangeType, (event) => void reasons.push(event.reason))}>
-            Archive
-          </TooltipContent>
-        </Tooltip>
+        <tooltip.Context defaultOpen>
+          {shown ? (
+            <button type="button" mix={tooltip.trigger()}>
+              Archive
+            </button>
+          ) : null}
+          <tooltip.Portal>
+            <div mix={[tooltip.content(), onTooltipOpenChange((event) => void reasons.push(event.reason))]}>
+              Archive
+            </div>
+          </tooltip.Portal>
+        </tooltip.Context>
       )
     }
 
@@ -595,27 +619,37 @@ describe('Tooltip in the browser', () => {
   it('points its arrow at the trigger when it shifts away from the edge', async (t) => {
     let { container } = mount(
       t,
-      <Tooltip defaultOpen>
-        <TooltipTrigger mix={css({ position: 'fixed', left: '10px', top: '200px', width: '24px', height: '24px' })}>
+      <tooltip.Context defaultOpen>
+        <button
+          type="button"
+          mix={[
+            css({ position: 'fixed', left: '10px', top: '200px', width: '24px', height: '24px' }),
+            tooltip.trigger(),
+          ]}
+        >
           A
-        </TooltipTrigger>
-        <TooltipContent>Archive the invoice and every reminder sent for it</TooltipContent>
-      </Tooltip>,
+        </button>
+        <tooltip.Portal>
+          <div mix={tooltip.content()}>Archive the invoice and every reminder sent for it</div>
+        </tooltip.Portal>
+      </tooltip.Context>,
     )
     await settle()
     let { trigger, content } = parts(container)
-    let arrow = content.querySelector('[data-slot="tooltip-arrow"]')!
+    let arrow = getComputedStyle(content, '::before')
     let triggerBox = trigger.getBoundingClientRect()
-    let arrowBox = arrow.getBoundingClientRect()
+    let contentBox = content.getBoundingClientRect()
+    let arrowX = contentBox.left + parseFloat(arrow.left)
+    let arrowY = contentBox.top + parseFloat(arrow.top)
 
     assert.equal(content.dataset.side, 'top')
-    assert.ok(content.getBoundingClientRect().left >= 5)
+    assert.equal(arrow.display, 'block')
+    assert.ok(contentBox.left >= 5)
     assert.ok(
-      Math.abs(arrowBox.left + arrowBox.width / 2 - (triggerBox.left + triggerBox.width / 2)) <= 1,
-      `arrow at ${arrowBox.left + arrowBox.width / 2}, trigger center at ${triggerBox.left + triggerBox.width / 2}`,
+      Math.abs(arrowX - (triggerBox.left + triggerBox.width / 2)) <= 1,
+      `arrow at ${arrowX}, trigger center at ${triggerBox.left + triggerBox.width / 2}`,
     )
-    // Its center sits 2px inside the edge that faces the trigger.
-    assert.ok(Math.abs(arrowBox.top + arrowBox.height / 2 - (content.getBoundingClientRect().bottom - 2)) <= 1)
+    assert.ok(Math.abs(arrowY - (contentBox.bottom - 2)) <= 1)
   })
 
   it('tightens its end padding around a keyboard key, as shadcn does', async (t) => {
@@ -624,16 +658,24 @@ describe('Tooltip in the browser', () => {
       t,
       // The content renders through a portal, outside this wrapper, so it sets the token itself.
       <div>
-        <Tooltip defaultOpen>
-          <TooltipTrigger>Save</TooltipTrigger>
-          <TooltipContent mix={spacing}>Save changes</TooltipContent>
-        </Tooltip>
-        <Tooltip defaultOpen>
-          <TooltipTrigger>Save draft</TooltipTrigger>
-          <TooltipContent mix={spacing}>
-            Save changes <kbd data-slot="kbd">S</kbd>
-          </TooltipContent>
-        </Tooltip>
+        <tooltip.Context defaultOpen>
+          <button type="button" mix={tooltip.trigger()}>
+            Save
+          </button>
+          <tooltip.Portal>
+            <div mix={[tooltip.content(), spacing]}>Save changes</div>
+          </tooltip.Portal>
+        </tooltip.Context>
+        <tooltip.Context defaultOpen>
+          <button type="button" mix={tooltip.trigger()}>
+            Save draft
+          </button>
+          <tooltip.Portal>
+            <div mix={[tooltip.content(), spacing]}>
+              Save changes <kbd data-slot="kbd">S</kbd>
+            </div>
+          </tooltip.Portal>
+        </tooltip.Context>
       </div>,
     )
     await settle()
@@ -648,10 +690,14 @@ describe('Tooltip in the browser', () => {
     let { container } = mount(
       t,
       <div dir="rtl">
-        <Tooltip defaultOpen>
-          <TooltipTrigger mix={fixed(300, 200)}>أرشفة</TooltipTrigger>
-          <TooltipContent side="inline-start">أرشفة الفاتورة</TooltipContent>
-        </Tooltip>
+        <tooltip.Context defaultOpen>
+          <button type="button" mix={[fixed(300, 200), tooltip.trigger()]}>
+            أرشفة
+          </button>
+          <tooltip.Portal>
+            <div mix={tooltip.content({ side: 'inline-start' })}>أرشفة الفاتورة</div>
+          </tooltip.Portal>
+        </tooltip.Context>
       </div>,
     )
     await settle()
@@ -677,10 +723,14 @@ describe('Tooltip in the browser', () => {
           overflow: 'hidden',
         })}
       >
-        <Tooltip defaultOpen>
-          <TooltipTrigger>Archive</TooltipTrigger>
-          <TooltipContent>Moves the invoice to the archive</TooltipContent>
-        </Tooltip>
+        <tooltip.Context defaultOpen>
+          <button type="button" mix={tooltip.trigger()}>
+            Archive
+          </button>
+          <tooltip.Portal>
+            <div mix={tooltip.content()}>Moves the invoice to the archive</div>
+          </tooltip.Portal>
+        </tooltip.Context>
       </div>,
     )
     await settle()
@@ -696,11 +746,11 @@ describe('Tooltip in the browser', () => {
     let followed = 0
     let { container } = mount(
       t,
-      <Tooltip>
+      <tooltip.Context>
         <a
           href="#terms"
           mix={[
-            tooltipTrigger(),
+            tooltip.trigger(),
             on('click', (event) => {
               event.preventDefault()
               followed++
@@ -709,8 +759,10 @@ describe('Tooltip in the browser', () => {
         >
           Payment terms
         </a>
-        <TooltipContent>Net 30</TooltipContent>
-      </Tooltip>,
+        <tooltip.Portal>
+          <div mix={tooltip.content()}>Net 30</div>
+        </tooltip.Portal>
+      </tooltip.Context>,
     )
     await settle()
     let link = container.querySelector('a')!
@@ -748,12 +800,16 @@ describe('Tooltip following the pointer', () => {
 
   function Tracked(handle: Handle<{ axis?: TooltipTrackCursorAxis; trigger?: ReturnType<typeof css> }>) {
     return () => (
-      <TooltipProvider>
-        <Tooltip trackCursorAxis={handle.props.axis}>
-          <TooltipTrigger mix={handle.props.trigger ?? big}>Due date</TooltipTrigger>
-          <TooltipContent>Due 4 Dec</TooltipContent>
-        </Tooltip>
-      </TooltipProvider>
+      <tooltip.GroupContext>
+        <tooltip.Context trackCursorAxis={handle.props.axis}>
+          <button type="button" mix={[handle.props.trigger ?? big, tooltip.trigger()]}>
+            Due date
+          </button>
+          <tooltip.Portal>
+            <div mix={tooltip.content()}>Due 4 Dec</div>
+          </tooltip.Portal>
+        </tooltip.Context>
+      </tooltip.GroupContext>
     )
   }
 
@@ -788,8 +844,7 @@ describe('Tooltip following the pointer', () => {
       near(second.bottom - first.bottom, followsY ? end.y - start.y : 0, 'vertical move')
 
       // The arrow points at the pointer on a followed axis, and at the trigger's center otherwise.
-      let arrow = content.querySelector('[data-slot="tooltip-arrow"]')!.getBoundingClientRect()
-      near(Math.round(arrow.left + arrow.width / 2), followsX ? end.x : atTrigger.centerX, 'arrow')
+      near(Math.round(arrowCenterX(content)), followsX ? end.x : atTrigger.centerX, 'arrow')
     })
   }
 
@@ -825,8 +880,7 @@ describe('Tooltip following the pointer', () => {
     assert.equal(content.dataset.side, 'bottom')
     near(Math.round(box.top), corner.y + 4, 'top below the pointer')
     near(Math.round(box.right), width - 5, 'right edge inside the padding')
-    let arrow = content.querySelector('[data-slot="tooltip-arrow"]')!.getBoundingClientRect()
-    near(Math.round(arrow.left + arrow.width / 2), corner.x, 'arrow at the pointer')
+    near(Math.round(arrowCenterX(content)), corner.x, 'arrow at the pointer')
 
     // Lower down there is room above it again.
     move(trigger, { x: width - 100, y: 55 })
@@ -924,10 +978,14 @@ describe('Tooltip closing', () => {
   it('fades out where it was, out of reach, and keeps its description and Escape for the next one', async (t) => {
     let { container } = mount(
       t,
-      <Tooltip>
-        <TooltipTrigger mix={fixed(200, 200)}>Archive</TooltipTrigger>
-        <TooltipContent mix={slowExit}>Archive the invoice</TooltipContent>
-      </Tooltip>,
+      <tooltip.Context>
+        <button type="button" mix={[fixed(200, 200), tooltip.trigger()]}>
+          Archive
+        </button>
+        <tooltip.Portal>
+          <div mix={[tooltip.content(), slowExit]}>Archive the invoice</div>
+        </tooltip.Portal>
+      </tooltip.Context>,
     )
     await settle()
     let { trigger, content } = parts(container)
@@ -958,16 +1016,24 @@ describe('Tooltip closing', () => {
   it('ends the fade of the tooltip before when the next one of its group opens at once', async (t) => {
     let { container } = mount(
       t,
-      <TooltipProvider delay={150}>
-        <Tooltip>
-          <TooltipTrigger mix={fixed(100, 200)}>Archive</TooltipTrigger>
-          <TooltipContent mix={slowExit}>Archive</TooltipContent>
-        </Tooltip>
-        <Tooltip>
-          <TooltipTrigger mix={fixed(220, 200)}>Delete</TooltipTrigger>
-          <TooltipContent mix={slowExit}>Delete</TooltipContent>
-        </Tooltip>
-      </TooltipProvider>,
+      <tooltip.GroupContext delay={150}>
+        <tooltip.Context>
+          <button type="button" mix={[fixed(100, 200), tooltip.trigger()]}>
+            Archive
+          </button>
+          <tooltip.Portal>
+            <div mix={[tooltip.content(), slowExit]}>Archive</div>
+          </tooltip.Portal>
+        </tooltip.Context>
+        <tooltip.Context>
+          <button type="button" mix={[fixed(220, 200), tooltip.trigger()]}>
+            Delete
+          </button>
+          <tooltip.Portal>
+            <div mix={[tooltip.content(), slowExit]}>Delete</div>
+          </tooltip.Portal>
+        </tooltip.Context>
+      </tooltip.GroupContext>,
     )
     await settle()
     let first = parts(container, 0)
@@ -993,5 +1059,227 @@ describe('Tooltip closing', () => {
     await settle()
     assert.equal(isOpen(first.content), true)
     assert.equal(isOpen(second.content), false)
+  })
+})
+
+const MenuOpenChange = definePopupOpenChange('remixcn:test-menu-open-change')
+
+/** A stand-in for a menu that hasn't migrated yet: a pressed popup on the shared primitive. */
+function Menu(handle: Handle<{ render: (menu: Popup) => RemixNode }>) {
+  let menu = createPopup(handle, { open: () => undefined, event: MenuOpenChange })
+  return () => handle.props.render(menu)
+}
+
+describe('tooltip.trigger() and tooltip.content() on plain elements', () => {
+  let tip = (element: RemixNode) => (
+    <tooltip.Context>
+      {element}
+      <span id="tip-text" mix={tooltip.content()}>
+        Moves the invoice to the archive
+      </span>
+    </tooltip.Context>
+  )
+
+  it("hydrates the server's trigger with its description, keeping the caller's own and the content's id", async (t) => {
+    let html = await serverHtml(
+      <button type="button" aria-describedby="hint" mix={tooltip.trigger()}>
+        Archive
+      </button>,
+      tip,
+    )
+    let content = /<span[^>]*role="tooltip"[^>]*>/.exec(html)?.[0] ?? ''
+    assert.match(content, /id="tip-text"/)
+    assert.match(content, /popover="manual"/)
+    assert.match(html, /aria-describedby="hint tip-text"/)
+    assert.doesNotMatch(html, /popovertarget|aria-haspopup|aria-expanded/)
+
+    let mount = await mountMixins<HTMLButtonElement>(
+      t,
+      <button type="button" aria-describedby="hint" mix={tooltip.trigger()}>
+        Archive
+      </button>,
+      { within: tip, server: true },
+    )
+    assert.equal(mount.container.querySelectorAll('button').length, 1, 'one button after hydration')
+    let hydrated = mount.container.querySelector<HTMLElement>('[role="tooltip"]')!
+    assert.equal(hydrated.id, 'tip-text')
+    assert.equal(mount.element.getAttribute('aria-describedby'), 'hint tip-text')
+  })
+
+  it("follows the content's id when the Context can't see it, and when it changes", async (t) => {
+    let Wrapped = (handle: Handle<{ id?: string }>) => () => (
+      <span id={handle.props.id} mix={tooltip.content()}>
+        Moves the invoice to the archive
+      </span>
+    )
+    let withId = (id?: string) => (element: RemixNode) => (
+      <tooltip.Context>
+        {element}
+        <Wrapped id={id} />
+      </tooltip.Context>
+    )
+    let mount = await mountMixins<HTMLButtonElement>(
+      t,
+      <button type="button" mix={tooltip.trigger()}>
+        Archive
+      </button>,
+      { within: withId('archive-tip') },
+    )
+    let content = () => mount.container.querySelector<HTMLElement>('[role="tooltip"]')!
+    await settle()
+    assert.equal(content().id, 'archive-tip')
+    assert.equal(mount.element.getAttribute('aria-describedby'), 'archive-tip')
+
+    await mount.update({ within: withId('moved-tip') })
+    await settle()
+    assert.equal(content().id, 'moved-tip')
+    assert.equal(mount.element.getAttribute('aria-describedby'), 'moved-tip')
+
+    await mount.update({ within: withId() })
+    await settle()
+    assert.ok(content().id, 'it falls back to an id of its own')
+    assert.notEqual(content().id, 'moved-tip')
+    assert.equal(mount.element.getAttribute('aria-describedby'), content().id)
+  })
+
+  it('closes a tooltip that starts open on a press of its trigger', async (t) => {
+    let mount = await mountMixins<HTMLButtonElement>(
+      t,
+      <button type="button" mix={tooltip.trigger()}>
+        Archive
+      </button>,
+      {
+        within: (element) => (
+          <tooltip.Context defaultOpen>
+            {element}
+            <span mix={tooltip.content()}>Moves the invoice to the archive</span>
+          </tooltip.Context>
+        ),
+      },
+    )
+    let content = mount.container.querySelector<HTMLElement>('[role="tooltip"]')!
+    await settle()
+    assert.equal(isOpen(content), true)
+
+    await mount.act(() => mount.element.click())
+    await settle()
+    assert.equal(isOpen(content), false)
+  })
+
+  it('opens on hover and focus, follows changed options, and closes once its trigger goes', async (t) => {
+    let reasons: PopupOpenChangeReason[] = []
+    let within = (element: RemixNode) => (
+      <div mix={onTooltipOpenChange((event) => void reasons.push(event.reason))}>{tip(element)}</div>
+    )
+    let mount = await mountMixins<HTMLButtonElement>(
+      t,
+      <button type="button" mix={tooltip.trigger()}>
+        Archive
+      </button>,
+      { within },
+    )
+    let content = document.querySelector<HTMLElement>('[data-slot="tooltip-content"]')!
+    await settle()
+
+    hover(mount.element)
+    await settle()
+    assert.equal(isOpen(content), true)
+    unhover(mount.element)
+    await settle()
+    assert.equal(isOpen(content), false)
+
+    await mount.update({
+      element: (
+        <button type="button" mix={tooltip.trigger({ describe: false, delay: 200 })}>
+          Archive
+        </button>
+      ),
+    })
+    assert.equal(mount.element.hasAttribute('aria-describedby'), false)
+    // Past the group's 400ms, so the next hover waits for its delay rather than opening at once.
+    await wait(450)
+    hover(mount.element)
+    await settle()
+    assert.equal(isOpen(content), false, 'the new delay still runs')
+    unhover(mount.element)
+
+    mount.element.focus()
+    await settle()
+    assert.equal(isOpen(content), true)
+    await mount.unmount()
+    await settle()
+    assert.equal(isOpen(content), false)
+    assert.equal(reasons.at(-1), 'trigger-removed')
+  })
+
+  it('lets a css() mixed in after the content win over its look, and keeps it closed when the change is canceled', async (t) => {
+    let mount = await mountMixins(
+      t,
+      <span
+        mix={[
+          tooltip.content(),
+          css({ backgroundColor: 'rgb(0, 120, 0)' }),
+          onTooltipOpenChange((event) => event.preventDefault()),
+        ]}
+      >
+        Archive invoice
+      </span>,
+      {
+        within: (element) => (
+          <tooltip.Context>
+            <button type="button" mix={tooltip.trigger()}>
+              Archive
+            </button>
+            {element}
+          </tooltip.Context>
+        ),
+      },
+    )
+    await settle()
+    assert.equal(getComputedStyle(mount.element).backgroundColor, 'rgb(0, 120, 0)')
+    assert.equal(mount.element.getAttribute('role'), 'tooltip')
+
+    hover(mount.container.querySelector('button')!)
+    await settle()
+    assert.equal(isOpen(mount.element), false)
+  })
+
+  it('stacks on one button with a menu trigger: hover describes it, a press opens the menu', async (t) => {
+    let { container, act } = mount(
+      t,
+      <Menu
+        render={(menu) => (
+          <tooltip.Context>
+            <button type="button" mix={[fixed(200, 200), popupTrigger(menu, { haspopup: 'menu' }), tooltip.trigger()]}>
+              Actions
+            </button>
+            <div role="menu" aria-label="Actions" mix={popupSurface(menu)}>
+              <button type="button" role="menuitem">
+                Archive
+              </button>
+            </div>
+            <div mix={tooltip.content()}>Invoice actions</div>
+          </tooltip.Context>
+        )}
+      />,
+    )
+    await settle()
+    let { trigger, content } = parts(container)
+    let menu = container.querySelector<HTMLElement>('[role="menu"]')!
+
+    assert.equal(trigger.getAttribute('aria-haspopup'), 'menu')
+    assert.equal(trigger.getAttribute('aria-controls'), menu.id)
+    assert.equal(trigger.getAttribute('aria-describedby'), content.id)
+
+    hover(trigger)
+    await settle()
+    assert.equal(isOpen(content), true)
+    assert.equal(menu.matches(':popover-open'), false)
+
+    await act(() => trigger.click())
+    await settle()
+    assert.equal(menu.matches(':popover-open'), true)
+    assert.equal(trigger.getAttribute('aria-expanded'), 'true')
+    assert.equal(isOpen(content), false, 'the press closes the tooltip')
   })
 })

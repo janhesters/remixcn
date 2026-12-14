@@ -5,9 +5,9 @@
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle, MixValue, Props, RemixNode } from 'remix/component'
 
-import { mergeStyles, transition, visuallyHidden } from '#remixcn/lib/styles.ts'
+import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
-import { HoverCard, hoverCardContent, hoverCardOpenChangeType, hoverCardTrigger } from '#remixcn/ui/hover-card.tsx'
+import { hoverCard, onHoverCardOpenChange } from '#remixcn/ui/hover-card.tsx'
 import type { HoverCardContentOptions } from '#remixcn/ui/hover-card.tsx'
 
 // A source in the sentence it supports: a small chip with the source's host
@@ -106,7 +106,7 @@ export function InlineCitationCard(handle: Handle<InlineCitationCardProps, Citat
   return () => {
     context.open = open
     handle.context.set(context)
-    return <HoverCard open={open}>{handle.props.children}</HoverCard>
+    return <hoverCard.Context open={open}>{handle.props.children}</hoverCard.Context>
   }
 }
 
@@ -147,7 +147,7 @@ export function InlineCitationCardTrigger(handle: Handle<InlineCitationCardTrigg
     let href = first === undefined ? undefined : citationHref(first)
 
     let behavior = [
-      hoverCardTrigger({ delay, closeDelay }),
+      hoverCard.trigger({ delay, closeDelay }),
       on<HTMLElement, 'pointerdown'>('pointerdown', (event) => {
         pointer = event.pointerType
       }),
@@ -200,38 +200,20 @@ export function InlineCitationCardTrigger(handle: Handle<InlineCitationCardTrigg
 
 export interface InlineCitationCardBodyProps extends Props<'span'>, HoverCardContentOptions {}
 
-// The look of a Hover Card's content, on a span. A span keeps the paragraph
-// it sits in whole, since a div would end a <p> in the server's HTML.
-const bodyStyles = css(
-  mergeStyles(
-    {
-      boxSizing: 'border-box',
-      width: '18rem',
-      maxWidth: 'var(--available-width, 100%)',
-      maxHeight: 'var(--available-height, 100%)',
-      overflow: 'auto',
-      padding: space(3),
-      border: '1px solid color-mix(in oklab, var(--foreground) 10%, transparent)',
-      '@media (forced-colors: active)': { borderColor: 'CanvasText' },
-      borderRadius: 'var(--radius-lg)',
-      backgroundColor: 'var(--popover)',
-      color: 'var(--popover-foreground)',
-      boxShadow: 'var(--shadow-md)',
-      fontSize: 'var(--text-sm)',
-      lineHeight: 'var(--text-sm--line-height)',
-      fontStyle: 'normal',
-      fontWeight: 400,
-      textAlign: 'start',
-      textIndent: 0,
-      whiteSpace: 'normal',
-      overflowWrap: 'break-word',
-      // Only while open: a display outside :popover-open would show a closed card.
-      '&:popover-open': { display: 'flex', flexDirection: 'column', gap: space(3) },
-      '@starting-style': { opacity: 0 },
-    },
-    transition('opacity'),
-  ),
-)
+// A hover card's look on a span, wider and tighter, which keeps the paragraph
+// it sits in whole, since a div would end a <p> in the server's HTML. It
+// resets what the sentence around it would pass on.
+const bodyStyles = css({
+  width: '18rem',
+  padding: space(3),
+  fontStyle: 'normal',
+  fontWeight: 400,
+  textAlign: 'start',
+  textIndent: 0,
+  whiteSpace: 'normal',
+  // Only while open: a display outside :popover-open would show a closed card.
+  '&:popover-open': { display: 'flex', flexDirection: 'column', gap: space(3) },
+})
 
 /** The card, right after the chip. Put an InlineCitationSource in it for each source. */
 export function InlineCitationCardBody(handle: Handle<InlineCitationCardBodyProps>) {
@@ -255,9 +237,7 @@ export function InlineCitationCardBody(handle: Handle<InlineCitationCardBodyProp
         data-slot="inline-citation-card-body"
         {...props}
         mix={[
-          bodyStyles,
-          mix,
-          hoverCardContent({
+          hoverCard.content({
             side,
             sideOffset,
             align,
@@ -267,7 +247,9 @@ export function InlineCitationCardBody(handle: Handle<InlineCitationCardBodyProp
             collisionAvoidance,
             anchor,
           }),
-          on(hoverCardOpenChangeType, (event) => {
+          bodyStyles,
+          mix,
+          onHoverCardOpenChange((event) => {
             if (!event.defaultPrevented) card.setOpen(event.open)
           }),
         ]}

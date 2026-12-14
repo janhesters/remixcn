@@ -876,11 +876,10 @@
       "dependsOn": [
         "theme",
         "styles",
-        "layer",
-        "anchor-position",
-        "hover-intent",
+        "hover-card-roles",
+        "popup",
         "portal",
-        "top-layer"
+        "state"
       ],
       "upstreamImports": [
         "@base-ui/react",
@@ -1674,11 +1673,12 @@
       "dependsOn": [
         "theme",
         "styles",
-        "layer",
         "anchor-position",
-        "hover-intent",
+        "popup",
         "portal",
-        "top-layer"
+        "state",
+        "top-layer",
+        "tooltip-roles"
       ],
       "upstreamImports": [
         "@base-ui/react",
@@ -1957,7 +1957,7 @@
         "react"
       ],
       "target": "registry/lib/state.ts",
-      "note": "Not shipped: it ships with the first entry that imports it. It holds the shared contract of stateful widgets: controllable() keeps a Context's value with Base UI's controlled and uncontrolled rules, defineChangeEvent() defines the bubbling, cancelable event that announces a proposed change and its on…() mixin, and createRegistry() with registerPart() lets parts join their Context through Remix's ref()."
+      "note": "Hover Card and Tooltip ship it (#1200). It holds the shared contract of stateful widgets: controllable() keeps a Context's value with Base UI's controlled and uncontrolled rules, defineChangeEvent() defines the bubbling, cancelable event that announces a proposed change and its on…() mixin, and createRegistry() with registerPart() lets parts join their Context through Remix's ref()."
     },
     {
       "name": "disclosure",
@@ -2115,7 +2115,47 @@
         "react"
       ],
       "target": "registry/lib/popup.tsx",
-      "note": "Not shipped: it ships with the first entry that imports it. It holds the shared contract of native popups: createPopup() keeps a Context's open state, its triggers and surface and the open-change event, and popupTrigger(), popupSurface() and popupClose() wire plain elements natively before the script runs and compose placement, dismissal, focus, modality, the top layer and hover intent once it does."
+      "note": "Hover Card and Tooltip ship it (#1200). It holds the shared contract of native popups: createPopup() keeps a Context's open state, its triggers and surface and the open-change event, and popupTrigger(), popupSurface() and popupClose() wire plain elements natively before the script runs and compose placement, dismissal, focus, modality, the top layer and hover intent once it does."
+    },
+    {
+      "name": "hover-card-roles",
+      "title": "Hover card roles",
+      "kind": "helper",
+      "batch": 4,
+      "source": "https://github.com/mui/base-ui/blob/06cf9a0064231a1393cd43d86439bbc52255fa5a/packages/react/src/preview-card/trigger/PreviewCardTrigger.tsx",
+      "adaptedFrom": [
+        "https://github.com/mui/base-ui/blob/06cf9a0064231a1393cd43d86439bbc52255fa5a/packages/react/src/preview-card/popup/PreviewCardPopup.tsx"
+      ],
+      "dependsOn": [
+        "anchor-position",
+        "popup"
+      ],
+      "upstreamImports": [
+        "react"
+      ],
+      "target": "registry/lib/hover-card-roles.tsx",
+      "note": "Hover Card ships it (#1200). It holds the behavior of hoverCard.trigger() and hoverCard.content(): mixins that take the Context component holding the card's popup and wire a plain trigger and card through popupTrigger() and popupSurface(), while hover-card.tsx keeps the Context, the portal and the card's look."
+    },
+    {
+      "name": "tooltip-roles",
+      "title": "Tooltip roles",
+      "kind": "helper",
+      "batch": 4,
+      "source": "https://github.com/mui/base-ui/blob/06cf9a0064231a1393cd43d86439bbc52255fa5a/packages/react/src/tooltip/trigger/TooltipTrigger.tsx",
+      "adaptedFrom": [
+        "https://github.com/mui/base-ui/blob/06cf9a0064231a1393cd43d86439bbc52255fa5a/packages/react/src/tooltip/popup/TooltipPopup.tsx",
+        "https://github.com/remix-run/remix/blob/9681e82041a42e0b455ea6e3611fa39aa5efe85e/packages/ui/src/tooltip.ts"
+      ],
+      "dependsOn": [
+        "anchor-position",
+        "popup",
+        "top-layer"
+      ],
+      "upstreamImports": [
+        "react"
+      ],
+      "target": "registry/lib/tooltip-roles.tsx",
+      "note": "Tooltip ships it (#1200). It holds the behavior of tooltip.trigger() and tooltip.content(): mixins that take the Context component holding the tooltip's state and wire a plain trigger and tooltip through popupTrigger() and popupSurface(), with the trigger's description, its group's delays and the pointer it follows, while tooltip.tsx keeps the Context, its group, the portal and the tooltip's look."
     },
     {
       "name": "top-layer",

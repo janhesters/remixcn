@@ -1,0 +1,8 @@
+{
+  "name": "state",
+  "type": "registry:lib",
+  "title": "State",
+  "description": "The shared contract of stateful widgets: a Context's value the caller may control, a bubbling, cancelable event that announces each proposed change with its on…() mixin, and a registry its parts join through ref().",
+  "registryDependencies": ["@remixcn/licenses"],
+  "files": [{ "path": "registry/lib/state.ts", "type": "registry:lib", "target": "@lib/state.ts" }]
+}

@@ -151,7 +151,7 @@ A row of the menu: a native link with `href`, else a `<button type="button">`. P
 | `isActive` | `boolean` | `false` | Marks the current row with `data-active`, and a link with `aria-current="page"` unless you set your own |
 | `variant` | `'default' \| 'outline'` | `'default'` | A plain row, or one with an outline |
 | `size` | `'default' \| 'sm' \| 'lg'` | `'default'` | 2rem, 1.75rem or 3rem tall, at least |
-| `tooltip` | `string \| TooltipContentProps` | | A tooltip that shows the label while the sidebar is collapsed to icons |
+| `tooltip` | `string \| SidebarMenuButtonTooltipProps` | | A tooltip that shows the label while the sidebar is collapsed to icons: its text, or the props and placement options of the `<div>` it renders with `tooltip.content()` |
 
 The label wraps instead of being cut short, so a narrow screen or large text never hides it. Collapsed to icons, the row, a large one too, is a 2rem square that clips its label, which stays its accessible name; the tooltip only shows it, so it doesn't describe the row a second time. `sidebarMenuButtonVariants({ variant, size, isActive })` gives another element the look and data attributes, such as a PopoverTrigger or a `<summary>`.
 
