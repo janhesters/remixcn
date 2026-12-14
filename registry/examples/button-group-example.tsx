@@ -29,13 +29,7 @@ import {
 } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
 import type { ButtonSize } from '#remixcn/ui/button.tsx'
-import {
-  ButtonGroup,
-  ButtonGroupSeparator,
-  ButtonGroupText,
-  buttonGroupTextVariants,
-  buttonGroupVariants,
-} from '#remixcn/ui/button-group.tsx'
+import { buttonGroup } from '#remixcn/ui/button-group.tsx'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -352,17 +346,17 @@ function MessageActions(handle: Handle<{ labels: MessageActionLabels }>) {
     let { labels: t } = handle.props
 
     return (
-      <ButtonGroup aria-label={t.group}>
-        <ButtonGroup mix={hiddenOnPhoneStyles}>
+      <div aria-label={t.group} mix={buttonGroup()}>
+        <div mix={[buttonGroup(), hiddenOnPhoneStyles]}>
           <button aria-label={t.back} mix={[button({ variant: 'outline', size: 'icon' }), onwardStyles]}>
             <ArrowLeftIcon />
           </button>
-        </ButtonGroup>
-        <ButtonGroup>
+        </div>
+        <div mix={buttonGroup()}>
           <button mix={button({ variant: 'outline' })}>{t.archive}</button>
           <button mix={button({ variant: 'outline' })}>{t.report}</button>
-        </ButtonGroup>
-        <ButtonGroup>
+        </div>
+        <div mix={buttonGroup()}>
           <button mix={button({ variant: 'outline' })}>{t.snooze}</button>
           <DropdownMenu>
             <button aria-label={t.more} mix={[button({ variant: 'outline', size: 'icon' }), dropdownMenuTrigger()]}>
@@ -416,8 +410,8 @@ function MessageActions(handle: Handle<{ labels: MessageActionLabels }>) {
               </DropdownMenuGroup>
             </DropdownMenuContent>
           </DropdownMenu>
-        </ButtonGroup>
-      </ButtonGroup>
+        </div>
+      </div>
     )
   }
 }
@@ -427,17 +421,17 @@ export const ButtonGroupDemo = clientEntry(import.meta.url, function ButtonGroup
   return () => <MessageActions labels={english} />
 })
 
-/** orientation="vertical" stacks the parts and joins them from top to bottom. */
+/** buttonGroup({ orientation: 'vertical' }) stacks the parts and joins them from top to bottom. */
 export function ButtonGroupOrientation() {
   return () => (
-    <ButtonGroup orientation="vertical" aria-label="Media controls" mix={fitStyles}>
+    <div aria-label="Media controls" mix={[buttonGroup({ orientation: 'vertical' }), fitStyles]}>
       <button aria-label="Volume up" mix={button({ variant: 'outline', size: 'icon' })}>
         <PlusIcon />
       </button>
       <button aria-label="Volume down" mix={button({ variant: 'outline', size: 'icon' })}>
         <MinusIcon />
       </button>
-    </ButtonGroup>
+    </div>
   )
 }
 
@@ -452,14 +446,14 @@ export function ButtonGroupSize() {
   return () => (
     <div mix={columnStyles}>
       {sizes.map(([size, iconSize, label]) => (
-        <ButtonGroup key={size}>
+        <div key={size} mix={buttonGroup()}>
           <button mix={button({ variant: 'outline', size })}>{label}</button>
           <button mix={button({ variant: 'outline', size })}>Button</button>
           <button mix={button({ variant: 'outline', size })}>Group</button>
           <button aria-label="Add" mix={button({ variant: 'outline', size: iconSize })}>
             <PlusIcon />
           </button>
-        </ButtonGroup>
+        </div>
       ))}
     </div>
   )
@@ -468,13 +462,13 @@ export function ButtonGroupSize() {
 /** Groups inside a group sit apart: an add button beside a message field, whose icon names voice mode on hover. */
 export const ButtonGroupNested = clientEntry(import.meta.url, function ButtonGroupNested() {
   return () => (
-    <ButtonGroup>
-      <ButtonGroup>
+    <div mix={buttonGroup()}>
+      <div mix={buttonGroup()}>
         <button aria-label="Add" mix={button({ variant: 'outline', size: 'icon' })}>
           <PlusIcon />
         </button>
-      </ButtonGroup>
-      <ButtonGroup>
+      </div>
+      <div mix={buttonGroup()}>
         <InputGroup>
           <InputGroupInput aria-label="Message" placeholder="Send a message..." />
           <tooltip.Context>
@@ -486,32 +480,32 @@ export const ButtonGroupNested = clientEntry(import.meta.url, function ButtonGro
             </tooltip.Portal>
           </tooltip.Context>
         </InputGroup>
-      </ButtonGroup>
-    </ButtonGroup>
+      </div>
+    </div>
   )
 })
 
 /** A separator divides secondary buttons, which have no border of their own. */
 export function ButtonGroupSeparated() {
   return () => (
-    <ButtonGroup>
+    <div mix={buttonGroup()}>
       <button mix={button({ variant: 'secondary', size: 'sm' })}>Copy</button>
-      <ButtonGroupSeparator />
+      <hr mix={buttonGroup.separator()} />
       <button mix={button({ variant: 'secondary', size: 'sm' })}>Paste</button>
-    </ButtonGroup>
+    </div>
   )
 }
 
 /** A split button: secondary buttons have no border, so a separator divides the halves. */
 export function ButtonGroupSplit() {
   return () => (
-    <ButtonGroup>
+    <div mix={buttonGroup()}>
       <button mix={button({ variant: 'secondary' })}>Button</button>
-      <ButtonGroupSeparator />
+      <hr mix={buttonGroup.separator()} />
       <button aria-label="Add" mix={button({ variant: 'secondary', size: 'icon' })}>
         <PlusIcon />
       </button>
-    </ButtonGroup>
+    </div>
   )
 }
 
@@ -522,12 +516,12 @@ export function ButtonGroupSplit() {
 export function ButtonGroupWithInput(handle: Handle<{ action: string }>) {
   return () => (
     <form role="search" action={handle.props.action} method="get" mix={stackStyles}>
-      <ButtonGroup>
+      <div mix={buttonGroup()}>
         <input type="search" name="q" aria-label="Search invoices" placeholder="Search..." mix={input()} />
         <button type="submit" aria-label="Search" mix={button({ variant: 'outline' })}>
           <SearchIcon />
         </button>
-      </ButtonGroup>
+      </div>
     </form>
   )
 }
@@ -537,13 +531,13 @@ export const ButtonGroupInputGroup = clientEntry(import.meta.url, function Butto
   let voiceEnabled = false
 
   return () => (
-    <ButtonGroup mix={roundStyles}>
-      <ButtonGroup>
+    <div mix={[buttonGroup(), roundStyles]}>
+      <div mix={buttonGroup()}>
         <button aria-label="Add" mix={button({ variant: 'outline', size: 'icon' })}>
           <PlusIcon />
         </button>
-      </ButtonGroup>
-      <ButtonGroup>
+      </div>
+      <div mix={buttonGroup()}>
         <InputGroup>
           <InputGroupInput
             aria-label="Message"
@@ -574,15 +568,15 @@ export const ButtonGroupInputGroup = clientEntry(import.meta.url, function Butto
             </tooltip.Context>
           </InputGroupAddon>
         </InputGroup>
-      </ButtonGroup>
-    </ButtonGroup>
+      </div>
+    </div>
   )
 })
 
 /** A split button whose menu holds more actions. */
 export const ButtonGroupDropdown = clientEntry(import.meta.url, function ButtonGroupDropdown() {
   return () => (
-    <ButtonGroup>
+    <div mix={buttonGroup()}>
       <button mix={button({ variant: 'outline' })}>Follow</button>
       <DropdownMenu>
         <button
@@ -627,7 +621,7 @@ export const ButtonGroupDropdown = clientEntry(import.meta.url, function ButtonG
           </DropdownMenuGroup>
         </DropdownMenuContent>
       </DropdownMenu>
-    </ButtonGroup>
+    </div>
   )
 })
 
@@ -640,8 +634,8 @@ const currencies = [
 /** A Select and an Input joined into an amount field, beside a send button. */
 export const ButtonGroupSelect = clientEntry(import.meta.url, function ButtonGroupSelect() {
   return () => (
-    <ButtonGroup>
-      <ButtonGroup>
+    <div mix={buttonGroup()}>
+      <div mix={buttonGroup()}>
         <Select defaultValue="$" items={Object.fromEntries(currencies.map(({ value }) => [value, value]))}>
           <SelectTrigger aria-label="Currency" mix={monoStyles}>
             <SelectValue>{(value: string | null) => value}</SelectValue>
@@ -657,13 +651,13 @@ export const ButtonGroupSelect = clientEntry(import.meta.url, function ButtonGro
           </SelectContent>
         </Select>
         <input aria-label="Amount" placeholder="10.00" pattern="[0-9]*" mix={input()} />
-      </ButtonGroup>
-      <ButtonGroup>
+      </div>
+      <div mix={buttonGroup()}>
         <button aria-label="Send" mix={[button({ variant: 'outline', size: 'icon' }), onwardStyles]}>
           <ArrowRightIcon />
         </button>
-      </ButtonGroup>
-    </ButtonGroup>
+      </div>
+    </div>
   )
 })
 
@@ -673,7 +667,7 @@ export const ButtonGroupPopover = clientEntry(import.meta.url, function ButtonGr
     let task = `${handle.id}-task`
 
     return (
-      <ButtonGroup>
+      <div mix={buttonGroup()}>
         <button mix={button({ variant: 'outline' })}>
           <BotIcon /> Copilot
         </button>
@@ -695,7 +689,7 @@ export const ButtonGroupPopover = clientEntry(import.meta.url, function ButtonGr
             </Field>
           </PopoverContent>
         </Popover>
-      </ButtonGroup>
+      </div>
     )
   }
 })
@@ -712,11 +706,11 @@ export const ButtonGroupRtl = clientEntry(import.meta.url, function ButtonGroupR
 /** Outline buttons joined into one control. Name the group with aria-label. */
 export function ButtonGroupBasic() {
   return () => (
-    <ButtonGroup aria-label="Invoice actions">
+    <div aria-label="Invoice actions" mix={buttonGroup()}>
       <button mix={button({ variant: 'outline' })}>Archive</button>
       <button mix={button({ variant: 'outline' })}>Report</button>
       <button mix={button({ variant: 'outline' })}>Snooze</button>
-    </ButtonGroup>
+    </div>
   )
 }
 
@@ -727,17 +721,17 @@ export function ButtonGroupWithText(handle: Handle) {
 
     return (
       <div mix={stackStyles}>
-        <ButtonGroup aria-label="Due date">
-          <ButtonGroupText>Due in</ButtonGroupText>
+        <div aria-label="Due date" mix={buttonGroup()}>
+          <div mix={buttonGroup.text()}>Due in</div>
           <button mix={button({ variant: 'outline' })}>14 days</button>
           <button mix={button({ variant: 'outline' })}>30 days</button>
-        </ButtonGroup>
-        <ButtonGroup>
-          <label for={amount} mix={buttonGroupTextVariants()}>
+        </div>
+        <div mix={buttonGroup()}>
+          <label for={amount} mix={buttonGroup.text()}>
             CHF
           </label>
           <input id={amount} data-slot="input" name="amount" inputMode="decimal" placeholder="0.00" mix={inputStyles} />
-        </ButtonGroup>
+        </div>
       </div>
     )
   }
@@ -746,7 +740,7 @@ export function ButtonGroupWithText(handle: Handle) {
 /** Icon-only parts, each named with aria-label. */
 export function ButtonGroupWithIcons() {
   return () => (
-    <ButtonGroup aria-label="Share invoice">
+    <div aria-label="Share invoice" mix={buttonGroup()}>
       <button aria-label="Copy link" mix={button({ variant: 'outline', size: 'icon' })}>
         <CopyIcon />
       </button>
@@ -756,32 +750,32 @@ export function ButtonGroupWithIcons() {
       <button aria-label="Delete" mix={button({ variant: 'outline', size: 'icon' })}>
         <TrashIcon />
       </button>
-    </ButtonGroup>
+    </div>
   )
 }
 
 /** A count shown as group text, so it reads as text and not as another button. */
 export function ButtonGroupWithCount() {
   return () => (
-    <ButtonGroup aria-label="Likes">
+    <div aria-label="Likes" mix={buttonGroup()}>
       <button mix={button({ variant: 'outline' })}>
         <HeartIcon data-icon="inline-start" />
         Like
       </button>
-      <ButtonGroupText>1.2K</ButtonGroupText>
-    </ButtonGroup>
+      <div mix={buttonGroup.text()}>1.2K</div>
+    </div>
   )
 }
 
 /**
- * Page links joined into a group. buttonGroupVariants() turns the nav itself
+ * Page links joined into a group. buttonGroup() turns the nav itself
  * into the group, and button() keeps each link a native link.
  */
 export function ButtonGroupPagination() {
   let pages = [1, 2, 3, 4, 5]
 
   return () => (
-    <nav aria-label="Invoice pages" mix={buttonGroupVariants()}>
+    <nav aria-label="Invoice pages" mix={buttonGroup()}>
       <a href="#page-1" mix={[button({ variant: 'outline', size: 'sm' }), onwardStyles]}>
         <ArrowLeftIcon data-icon="inline-start" />
         Previous
@@ -814,11 +808,11 @@ export function ButtonGroupLabelled(handle: Handle) {
         <span id={label} mix={labelStyles}>
           Export as
         </span>
-        <ButtonGroup aria-labelledby={label}>
+        <div aria-labelledby={label} mix={buttonGroup()}>
           <button mix={button({ variant: 'outline', size: 'sm' })}>CSV</button>
           <button mix={button({ variant: 'outline', size: 'sm' })}>PDF</button>
           <button mix={button({ variant: 'outline', size: 'sm' })}>XLSX</button>
-        </ButtonGroup>
+        </div>
       </div>
     )
   }
@@ -828,34 +822,34 @@ export function ButtonGroupLabelled(handle: Handle) {
 export function ButtonGroupVertical() {
   return () => (
     <div mix={rowStyles}>
-      <ButtonGroup orientation="vertical" aria-label="Zoom">
+      <div aria-label="Zoom" mix={buttonGroup({ orientation: 'vertical' })}>
         <button aria-label="Zoom in" mix={button({ variant: 'outline', size: 'icon' })}>
           <PlusIcon />
         </button>
         <button aria-label="Zoom out" mix={button({ variant: 'outline', size: 'icon' })}>
           <MinusIcon />
         </button>
-      </ButtonGroup>
-      <ButtonGroup orientation="vertical" aria-label="Invoice tools">
-        <ButtonGroup orientation="vertical">
+      </div>
+      <div aria-label="Invoice tools" mix={buttonGroup({ orientation: 'vertical' })}>
+        <div mix={buttonGroup({ orientation: 'vertical' })}>
           <button aria-label="Search" mix={button({ variant: 'outline', size: 'icon' })}>
             <SearchIcon />
           </button>
           <button aria-label="Copy" mix={button({ variant: 'outline', size: 'icon' })}>
             <CopyIcon />
           </button>
-        </ButtonGroup>
-        <ButtonGroup orientation="vertical">
+        </div>
+        <div mix={buttonGroup({ orientation: 'vertical' })}>
           <button aria-label="Share" mix={button({ variant: 'outline', size: 'icon' })}>
             <ShareIcon />
           </button>
-        </ButtonGroup>
-      </ButtonGroup>
-      <ButtonGroup orientation="vertical" aria-label="Reminder actions">
+        </div>
+      </div>
+      <div aria-label="Reminder actions" mix={buttonGroup({ orientation: 'vertical' })}>
         <button mix={button({ variant: 'secondary' })}>Send now</button>
-        <ButtonGroupSeparator orientation="horizontal" />
+        <hr mix={buttonGroup.separator({ orientation: 'horizontal' })} />
         <button mix={button({ variant: 'secondary' })}>Send tomorrow</button>
-      </ButtonGroup>
+      </div>
     </div>
   )
 }
@@ -872,13 +866,13 @@ export function ButtonGroupSizes() {
   return () => (
     <div mix={stackStyles}>
       {sizes.map(([size, iconSize]) => (
-        <ButtonGroup key={size} aria-label={`Size ${size}`}>
+        <div key={size} aria-label={`Size ${size}`} mix={buttonGroup()}>
           <button mix={button({ variant: 'outline', size })}>Small print</button>
           <button mix={button({ variant: 'outline', size })}>Reminder</button>
           <button aria-label="Add" mix={button({ variant: 'outline', size: iconSize })}>
             <PlusIcon />
           </button>
-        </ButtonGroup>
+        </div>
       ))}
     </div>
   )
@@ -903,7 +897,7 @@ export const ButtonGroupStepper = clientEntry(
         })
 
       return (
-        <ButtonGroup aria-label={label}>
+        <div aria-label={label} mix={buttonGroup()}>
           <button
             aria-label={`Fewer ${label}`}
             disabled={count <= 1}
@@ -911,7 +905,7 @@ export const ButtonGroupStepper = clientEntry(
           >
             <MinusIcon />
           </button>
-          <output mix={buttonGroupTextVariants()}>{count}</output>
+          <output mix={buttonGroup.text()}>{count}</output>
           <button
             aria-label={`More ${label}`}
             disabled={count >= max}
@@ -920,7 +914,7 @@ export const ButtonGroupStepper = clientEntry(
             <PlusIcon />
           </button>
           <input type="hidden" name={name} value={String(count)} />
-        </ButtonGroup>
+        </div>
       )
     }
   },

@@ -20,7 +20,7 @@ import {
 } from '../../../../registry/ui/alert-dialog.tsx'
 import { badge } from '../../../../registry/ui/badge.tsx'
 import { button } from '../../../../registry/ui/button.tsx'
-import { ButtonGroup } from '../../../../registry/ui/button-group.tsx'
+import { buttonGroup } from '../../../../registry/ui/button-group.tsx'
 import { Card, CardContent, CardFooter } from '../../../../registry/ui/card.tsx'
 import { Checkbox } from '../../../../registry/ui/checkbox.tsx'
 import {
@@ -474,7 +474,7 @@ export const UiElements = clientEntry(import.meta.url, function UiElements(handl
               </AlertDialogFooter>
             </AlertDialogContent>
           </AlertDialog>
-          <ButtonGroup>
+          <div mix={buttonGroup()}>
             <button mix={button({ variant: 'outline' })}>
               <span mix={styles.groupLabel}>Button Group</span>
               <span mix={styles.groupShort}>Group</span>
@@ -503,7 +503,7 @@ export const UiElements = clientEntry(import.meta.url, function UiElements(handl
                 </DropdownMenuGroup>
               </DropdownMenuContent>
             </DropdownMenu>
-          </ButtonGroup>
+          </div>
           <Switch defaultChecked aria-label="Notifications" mix={styles.pushEnd} />
         </div>
         <Status message={message} />

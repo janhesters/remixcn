@@ -9,7 +9,7 @@ import { Icon, SearchIcon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
-import { ButtonGroup } from '#remixcn/ui/button-group.tsx'
+import { buttonGroup } from '#remixcn/ui/button-group.tsx'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '#remixcn/ui/input-group.tsx'
 import { kbd } from '#remixcn/ui/kbd.tsx'
 import { tooltip } from '#remixcn/ui/tooltip.tsx'
@@ -139,7 +139,7 @@ export function KbdButton() {
 export const KbdTooltip = clientEntry(import.meta.url, function KbdTooltip() {
   return () => (
     <div mix={tooltipRowStyles}>
-      <ButtonGroup>
+      <div mix={buttonGroup()}>
         <tooltip.Context>
           <button type="button" mix={[button({ variant: 'outline' }), tooltip.trigger()]}>
             Save
@@ -164,7 +164,7 @@ export const KbdTooltip = clientEntry(import.meta.url, function KbdTooltip() {
             </div>
           </tooltip.Portal>
         </tooltip.Context>
-      </ButtonGroup>
+      </div>
     </div>
   )
 })

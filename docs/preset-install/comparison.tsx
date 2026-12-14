@@ -12,7 +12,7 @@ import { clientEntry, css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { button } from '#remixcn/ui/button.tsx'
-import { ButtonGroup } from '#remixcn/ui/button-group.tsx'
+import { buttonGroup } from '#remixcn/ui/button-group.tsx'
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
 import {
   Bar,
@@ -322,7 +322,7 @@ function MenuCard() {
         </div>
         <div mix={styles.room} />
         <div mix={styles.row}>
-          <ButtonGroup>
+          <div mix={buttonGroup()}>
             <button mix={button({ variant: 'outline' })}>Button Group</button>
             <DropdownMenu>
               <DropdownMenuTrigger aria-label="Conversation actions" mix={button({ variant: 'outline', size: 'icon' })}>
@@ -350,7 +350,7 @@ function MenuCard() {
                 </DropdownMenuGroup>
               </DropdownMenuContent>
             </DropdownMenu>
-          </ButtonGroup>
+          </div>
           <Switch defaultChecked aria-label="Notifications" mix={styles.pushEnd} />
         </div>
       </CardContent>

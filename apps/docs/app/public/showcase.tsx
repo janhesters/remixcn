@@ -28,7 +28,7 @@ import {
 import { badge } from '../../../../registry/ui/badge.tsx'
 import { breadcrumb } from '../../../../registry/ui/breadcrumb.tsx'
 import { button } from '../../../../registry/ui/button.tsx'
-import { ButtonGroup } from '../../../../registry/ui/button-group.tsx'
+import { buttonGroup } from '../../../../registry/ui/button-group.tsx'
 import { Card, CardContent, CardHeader } from '../../../../registry/ui/card.tsx'
 import { Checkbox } from '../../../../registry/ui/checkbox.tsx'
 import {
@@ -230,7 +230,7 @@ export const UiElements = clientEntry(import.meta.url, function UiElements(handl
               </AlertDialogFooter>
             </AlertDialogContent>
           </AlertDialog>
-          <ButtonGroup mix={styles.pushEnd}>
+          <div mix={[buttonGroup(), styles.pushEnd]}>
             <button mix={button({ variant: 'outline' })}>Button Group</button>
             <DropdownMenu>
               <DropdownMenuTrigger aria-label="Open quick actions" mix={button({ variant: 'outline', size: 'icon' })}>
@@ -249,7 +249,7 @@ export const UiElements = clientEntry(import.meta.url, function UiElements(handl
                 </DropdownMenuGroup>
               </DropdownMenuContent>
             </DropdownMenu>
-          </ButtonGroup>
+          </div>
         </div>
       </CardContent>
     </Card>

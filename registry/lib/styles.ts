@@ -521,7 +521,7 @@ const inColumn = ':where([data-slot="button-group"][data-orientation="vertical"]
 const part = '[data-slot]:not([popover])'
 
 /**
- * Joins a control to its neighbors when it sits directly in a ButtonGroup:
+ * Joins a control to its neighbors when it sits directly in a button group:
  * it drops the corners and the leading border it shares with another part,
  * an input grows into the room a wider group gives it and shrinks on a narrow
  * screen, and a focused part draws its ring above its neighbors. Only parts

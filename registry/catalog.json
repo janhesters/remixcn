@@ -391,7 +391,7 @@
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/examples/button-group-example.tsx",
       "dependsOn": [
         "theme",
-        "styles"
+        "button-group-mixins"
       ],
       "upstreamImports": [
         "@base-ui/react",
@@ -2281,6 +2281,27 @@
       ],
       "target": "registry/lib/table-mixins.ts",
       "note": "The looks behind Table's table() mixin and its roles: the table, its scrolling container, caption, header, body, footer, row, head and cell, each with its data-slot. It ships with Table, whose public table() and roles delegate to it."
+    },
+    {
+      "name": "button-group-mixins",
+      "title": "Button Group mixins",
+      "kind": "helper",
+      "batch": 2,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/button-group.tsx",
+      "adaptedFrom": [
+        "https://github.com/mui/base-ui/blob/06cf9a0064231a1393cd43d86439bbc52255fa5a/packages/react/src/separator/Separator.tsx"
+      ],
+      "dependsOn": [
+        "theme",
+        "styles"
+      ],
+      "upstreamImports": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "target": "registry/lib/button-group-mixins.ts",
+      "note": "Button Group's own mixins, which registry/ui/button-group.tsx exposes as buttonGroup: buttonGroup() lays out the element you render as a group in a row or a column, buttonGroup.text() gives an element the group text look, and buttonGroup.separator() divides two parts on an <hr>."
     }
   ],
   "patterns": [

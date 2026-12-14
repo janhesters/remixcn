@@ -441,6 +441,40 @@ describe('Button Group examples', () => {
     )
   })
 
+  it("write the caller's roles, names and separators into the server's HTML without JavaScript", async (t) => {
+    let { newContext } = await open(t, { hydrate: false })
+    let static_ = await (await newContext({ javaScriptEnabled: false })).newPage()
+    await static_.goto('/')
+
+    let basic = example(static_, 'Basic').getByRole('group', { name: 'Invoice actions' })
+    assert.equal(await basic.getAttribute('data-orientation'), 'horizontal')
+    assert.equal(await basic.evaluate((group) => getComputedStyle(group).display), 'flex')
+
+    // A nav with buttonGroup() keeps its landmark, and its links stay links.
+    let pages = example(static_, 'Pagination').getByRole('navigation', { name: 'Invoice pages' })
+    assert.equal(await pages.getAttribute('role'), null)
+    assert.equal(await pages.getAttribute('data-slot'), 'button-group')
+    assert.equal(await pages.getByRole('link').count(), 7)
+
+    let split = example(static_, 'Split').getByRole('separator')
+    assert.deepEqual(
+      await split.evaluate((hr) => [
+        hr.tagName,
+        hr.getAttribute('aria-orientation'),
+        getComputedStyle(hr).borderLeftWidth,
+      ]),
+      ['HR', 'vertical', '1px'],
+    )
+    let column = example(static_, 'Vertical').getByRole('group', { name: 'Reminder actions' })
+    assert.equal(await column.getAttribute('data-orientation'), 'vertical')
+    assert.deepEqual(
+      await column
+        .getByRole('separator')
+        .evaluate((hr) => [hr.getAttribute('aria-orientation'), getComputedStyle(hr).borderTopWidth]),
+      ['horizontal', '1px'],
+    )
+  })
+
   it('submit grouped inputs and steppers with the form around them, each instance with its own value', async (t) => {
     let { page } = await open(t)
     let stepper = example(page, 'Stepper')

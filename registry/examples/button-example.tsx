@@ -10,7 +10,7 @@ import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { mirrorInRtl } from '#remixcn/lib/styles.ts'
 import { button, buttonSizes, buttonVariantNames } from '#remixcn/ui/button.tsx'
-import { ButtonGroup } from '#remixcn/ui/button-group.tsx'
+import { buttonGroup } from '#remixcn/ui/button-group.tsx'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -367,17 +367,17 @@ export function ButtonSpinner() {
  */
 export const ButtonInGroup = clientEntry(import.meta.url, function ButtonInGroup() {
   return () => (
-    <ButtonGroup aria-label="Message actions">
-      <ButtonGroup mix={hiddenOnPhoneStyles}>
+    <div aria-label="Message actions" mix={buttonGroup()}>
+      <div mix={[buttonGroup(), hiddenOnPhoneStyles]}>
         <button aria-label="Go Back" mix={button({ variant: 'outline', size: 'icon' })}>
           <ArrowLeftIcon />
         </button>
-      </ButtonGroup>
-      <ButtonGroup>
+      </div>
+      <div mix={buttonGroup()}>
         <button mix={button({ variant: 'outline' })}>Archive</button>
         <button mix={button({ variant: 'outline' })}>Report</button>
-      </ButtonGroup>
-      <ButtonGroup>
+      </div>
+      <div mix={buttonGroup()}>
         <button mix={button({ variant: 'outline' })}>Snooze</button>
         <DropdownMenu>
           <button aria-label="More Options" mix={[button({ variant: 'outline', size: 'icon' }), dropdownMenuTrigger()]}>
@@ -431,8 +431,8 @@ export const ButtonInGroup = clientEntry(import.meta.url, function ButtonInGroup
             </DropdownMenuGroup>
           </DropdownMenuContent>
         </DropdownMenu>
-      </ButtonGroup>
-    </ButtonGroup>
+      </div>
+    </div>
   )
 })
 

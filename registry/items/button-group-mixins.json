@@ -1,0 +1,8 @@
+{
+  "name": "button-group-mixins",
+  "type": "registry:lib",
+  "title": "Button Group mixins",
+  "description": "The buttonGroup() mixin, with buttonGroup.text() and buttonGroup.separator(), that the Button Group entry exposes: it joins the buttons, inputs, text and separators inside the element you render into one control, in a row or a column.",
+  "registryDependencies": ["@remixcn/styles", "@remixcn/theme"],
+  "files": [{ "path": "registry/lib/button-group-mixins.ts", "type": "registry:lib", "target": "@lib/button-group-mixins.ts" }]
+}
