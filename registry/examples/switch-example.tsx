@@ -10,7 +10,7 @@ import type { Handle } from 'remix/component'
 
 import { field, FieldError } from '#remixcn/ui/field.tsx'
 import { label } from '#remixcn/ui/label.tsx'
-import { Switch } from '#remixcn/ui/switch.tsx'
+import { switchControl } from '#remixcn/ui/switch.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 
@@ -32,7 +32,7 @@ const styles = {
 export function SwitchBasic() {
   return () => (
     <div mix={styles.row}>
-      <Switch id="airplane-mode" name="airplane" />
+      <input type="checkbox" role="switch" id="airplane-mode" name="airplane" mix={switchControl()} />
       <label for="airplane-mode" mix={label()}>
         Airplane Mode
       </label>
@@ -52,7 +52,14 @@ export function SwitchWithDescription() {
           Focus is shared across devices, and turns off when you leave the app.
         </p>
       </div>
-      <Switch id="switch-focus-mode" name="focus" aria-describedby="switch-focus-mode-description" />
+      <input
+        type="checkbox"
+        role="switch"
+        id="switch-focus-mode"
+        name="focus"
+        aria-describedby="switch-focus-mode-description"
+        mix={switchControl()}
+      />
     </div>
   )
 }
@@ -71,11 +78,14 @@ export function SwitchChoiceCard() {
               Focus is shared across devices, and turns off when you leave the app.
             </p>
           </div>
-          <Switch
+          <input
+            type="checkbox"
+            role="switch"
             id="switch-share"
             name="share"
             aria-labelledby="switch-share-title"
             aria-describedby="switch-share-description"
+            mix={switchControl()}
           />
         </div>
       </label>
@@ -89,12 +99,15 @@ export function SwitchChoiceCard() {
               Receive notifications when focus mode is enabled or disabled.
             </p>
           </div>
-          <Switch
+          <input
+            type="checkbox"
+            role="switch"
             id="switch-notifications"
             name="notifications"
             defaultChecked
             aria-labelledby="switch-notifications-title"
             aria-describedby="switch-notifications-description"
+            mix={switchControl()}
           />
         </div>
       </label>
@@ -106,7 +119,7 @@ export function SwitchChoiceCard() {
 export function SwitchDisabled() {
   return () => (
     <div mix={[field({ orientation: 'horizontal', disabled: true }), styles.fit]}>
-      <Switch id="switch-disabled-unchecked" disabled />
+      <input type="checkbox" role="switch" id="switch-disabled-unchecked" disabled mix={switchControl()} />
       <label for="switch-disabled-unchecked" mix={field.label()}>
         Disabled
       </label>
@@ -124,7 +137,16 @@ export function SwitchInvalid() {
         </label>
         <FieldError id="switch-terms-error">You must accept the terms and conditions to continue.</FieldError>
       </div>
-      <Switch id="switch-terms" name="terms" required aria-invalid="true" aria-describedby="switch-terms-error" />
+      <input
+        type="checkbox"
+        role="switch"
+        id="switch-terms"
+        name="terms"
+        required
+        aria-invalid="true"
+        aria-describedby="switch-terms-error"
+        mix={switchControl()}
+      />
     </div>
   )
 }
@@ -134,13 +156,13 @@ export function SwitchSizes() {
   return () => (
     <div mix={[field.group(), styles.narrow]}>
       <div mix={field({ orientation: 'horizontal' })}>
-        <Switch id="switch-size-sm" size="sm" />
+        <input type="checkbox" role="switch" id="switch-size-sm" mix={switchControl({ size: 'sm' })} />
         <label for="switch-size-sm" mix={field.label()}>
           Small
         </label>
       </div>
       <div mix={field({ orientation: 'horizontal' })}>
-        <Switch id="switch-size-default" size="default" />
+        <input type="checkbox" role="switch" id="switch-size-default" mix={switchControl({ size: 'default' })} />
         <label for="switch-size-default" mix={field.label()}>
           Default
         </label>
@@ -161,7 +183,14 @@ export function SwitchRtl() {
           يتم مشاركة التركيز عبر الأجهزة، ويتم إيقاف تشغيله عند مغادرة التطبيق.
         </p>
       </div>
-      <Switch id="switch-focus-mode-rtl" name="focus" aria-describedby="switch-focus-mode-rtl-description" />
+      <input
+        type="checkbox"
+        role="switch"
+        id="switch-focus-mode-rtl"
+        name="focus"
+        aria-describedby="switch-focus-mode-rtl-description"
+        mix={switchControl()}
+      />
     </div>
   )
 }
@@ -170,7 +199,7 @@ export function SwitchRtl() {
 export function SwitchWithLabel() {
   return () => (
     <div mix={[field({ orientation: 'horizontal' }), styles.fit]}>
-      <Switch id="bluetooth" defaultChecked />
+      <input type="checkbox" role="switch" id="bluetooth" defaultChecked mix={switchControl()} />
       <label for="bluetooth" mix={field.label()}>
         Bluetooth
       </label>
@@ -187,13 +216,18 @@ export const SwitchControlled = clientEntry(
     return () => (
       <div mix={[field.group(), styles.wide]}>
         <div mix={field({ orientation: 'horizontal' })}>
-          <Switch
+          <input
+            type="checkbox"
+            role="switch"
             id="autopay-controlled"
             checked={enabled}
-            mix={on('change', (event) => {
-              enabled = event.currentTarget.checked
-              void handle.update()
-            })}
+            mix={[
+              switchControl(),
+              on('change', (event) => {
+                enabled = event.currentTarget.checked
+                void handle.update()
+              }),
+            ]}
           />
           <label for="autopay-controlled" mix={field.label()}>
             Pay invoices automatically

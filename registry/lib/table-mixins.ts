@@ -49,7 +49,7 @@ const rowRule = css(
 
 // A cell that holds only a checkbox drops its end padding, as shadcn's does.
 const checkboxCell = {
-  '&:has(> [data-slot="checkbox-root"], > input[type="checkbox"], > [role="checkbox"])': { paddingInlineEnd: 0 },
+  '&:has(> input[type="checkbox"], > [role="checkbox"])': { paddingInlineEnd: 0 },
 }
 
 const headRule = css(

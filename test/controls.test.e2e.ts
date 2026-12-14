@@ -58,8 +58,8 @@ function computed(locator: ReturnType<Page['locator']>, property: string) {
   return locator.first().evaluate((element, name) => getComputedStyle(element).getPropertyValue(name), property)
 }
 
-// The style of a radio's dot, which radio() draws on the radio's own ::after.
-function dotStyle(locator: ReturnType<Page['locator']>, property: string) {
+// A control's own ::after, where a checkbox draws its check or minus, a radio its dot and a switch its thumb.
+function drawn(locator: ReturnType<Page['locator']>, property: string) {
   return locator
     .first()
     .evaluate((element, name) => getComputedStyle(element, '::after').getPropertyValue(name), property)
@@ -337,9 +337,10 @@ describe('controls', () => {
 
     await table.getByRole('checkbox', { name: 'Select Priya Patel' }).click()
     assert.match(await table.ariaSnapshot(), /checkbox "Select all" \[checked=mixed\]/)
-    assert.equal(
-      await computed(example(page, 'Select all').locator('[data-slot="checkbox-mixed-indicator"]'), 'display'),
-      'grid',
+    assert.notEqual(await drawn(selectAll, 'content'), 'none')
+    assert.match(
+      `${await drawn(selectAll, 'mask-image')} ${await drawn(selectAll, '-webkit-mask-image')}`,
+      /M5(%20| )12h14/,
     )
   })
 
@@ -464,12 +465,10 @@ describe('controls', () => {
     let page = await open(t)
     await page.emulateMedia({ forcedColors: 'active' })
 
+    // The system draws the box and its check, so the box draws none of its own.
     let box = example(page, 'With description').getByRole('checkbox')
     assert.equal(await computed(box, 'appearance'), 'auto')
-    assert.equal(
-      await computed(example(page, 'With description').locator('[data-slot="checkbox-indicator"]'), 'display'),
-      'none',
-    )
+    assert.equal(await drawn(box, 'content'), 'none')
     let density = page.getByRole('radiogroup', { name: 'Density' })
     for (let scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme, forcedColors: 'active' })
@@ -483,11 +482,12 @@ describe('controls', () => {
     }
     await page.emulateMedia({ colorScheme: 'light', forcedColors: 'active' })
 
+    // Forced colors paint backgrounds with the canvas, so the thumb is a disc of borders in the text color.
     let track = page.getByRole('switch', { name: 'Bluetooth' })
-    let thumb = example(page, 'With label').locator('[data-slot="switch-thumb"]')
     assert.equal(await computed(track, 'border-top-style'), 'solid')
     assert.notEqual(await computed(track, 'border-top-color'), 'rgba(0, 0, 0, 0)')
-    assert.equal(await computed(thumb, 'border-top-width'), '1px')
+    assert.equal(await drawn(track, 'border-top-style'), 'solid')
+    assert.equal(await drawn(track, 'border-top-width'), '8px')
     let off = page.getByRole('switch', { name: 'Airplane mode' })
     assert.notEqual(await computed(track, 'border-top-color'), await computed(off, 'border-top-color'))
 
@@ -512,9 +512,9 @@ describe('controls', () => {
     for (let scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme, forcedColors: 'active' })
       let text = await systemColor(page, 'CanvasText')
-      assert.equal(await dotStyle(unchecked, 'content'), 'none', scheme)
-      assert.equal(await dotStyle(checked, 'border-top-width'), '4px', scheme)
-      assert.equal(await dotStyle(checked, 'border-top-color'), text, scheme)
+      assert.equal(await drawn(unchecked, 'content'), 'none', scheme)
+      assert.equal(await drawn(checked, 'border-top-width'), '4px', scheme)
+      assert.equal(await drawn(checked, 'border-top-color'), text, scheme)
       assert.equal(await computed(checked, 'border-top-color'), text, scheme)
       assert.equal(await computed(unchecked, 'border-top-color'), text, scheme)
     }
@@ -522,24 +522,20 @@ describe('controls', () => {
 
   it('animates the switch thumb only without reduced motion', async (t) => {
     let page = await open(t, { reducedMotion: 'no-preference' })
-    let thumb = example(page, 'With label').locator('[data-slot="switch-thumb"]')
+    let track = example(page, 'With label').getByRole('switch')
 
-    assert.equal(await computed(thumb, 'transition-duration'), '0.1s')
+    assert.equal(await drawn(track, 'transition-duration'), '0.1s')
     await page.emulateMedia({ reducedMotion: 'reduce' })
-    assert.equal(await computed(thumb, 'transition-duration'), '0s')
+    assert.equal(await drawn(track, 'transition-duration'), '0s')
   })
 
   it('follows the text direction: thumbs, joined corners and arrow keys mirror', async (t) => {
     let page = await open(t)
     let rtl = page.locator('[data-rtl]')
 
-    let { thumb, track } = await rtl.evaluate((panel) => {
-      let input = panel.querySelector('[role="switch"]') as HTMLElement
-      let knob = panel.querySelector('[data-slot="switch-thumb"]') as HTMLElement
-      return { thumb: knob.getBoundingClientRect(), track: input.getBoundingClientRect() }
-    })
     // A checked switch in right-to-left text has its thumb at the left end.
-    assert.ok(thumb.left - track.left < 3, `thumb ${thumb.left}, track ${track.left}`)
+    let left = parseFloat(await drawn(rtl.getByRole('switch').first(), 'left'))
+    assert.ok(left < 3, `thumb ${left}px from the track's left edge`)
 
     let first = rtl.locator('[data-slot="toggle-group-item"]').first()
     assert.equal(await computed(first, 'border-top-right-radius'), '10px')
@@ -657,7 +653,7 @@ describe('controls', () => {
     assert.equal(await invoice.locator('[data-changes]').innerText(), 'Change events: 0')
   })
 
-  it('submits read-only values, also from outside the form, changes them once allowed, and resets', async (t) => {
+  it('submits read-only values through the hidden inputs beside them, also from outside the form, changes them once allowed, and resets', async (t) => {
     let page = await open(t)
     let invoice = example(page, 'In a client entry')
     let values = () =>
@@ -680,14 +676,26 @@ describe('controls', () => {
     await invoice.getByText('Yearly', { exact: true }).click()
     await invoice.getByText('Paid', { exact: true }).click()
     assert.equal(await invoice.getByRole('radiogroup').getAttribute('aria-readonly'), null)
+    assert.equal(await invoice.getByRole('checkbox', { name: 'Paid' }).getAttribute('aria-readonly'), null)
     assert.equal(await invoice.locator('[data-changes]').innerText(), 'Change events: 3')
+    assert.deepEqual(await values(), ['reminders=yes', 'period=yearly', 'archived=yes'])
 
     await allow.click()
     await invoice.getByText('Monthly', { exact: true }).click()
     await invoice.getByRole('switch', { name: 'Send reminders' }).click()
     assert.deepEqual(await values(), ['reminders=yes', 'period=yearly', 'archived=yes'])
 
+    // A reset while locked puts the boxes back, and the hidden inputs submit what they show.
     await invoice.getByRole('button', { name: 'Reset' }).click()
+    let shown = () =>
+      Promise.all(
+        [
+          invoice.getByRole('checkbox', { name: 'Paid' }),
+          invoice.getByRole('switch', { name: 'Send reminders' }),
+          invoice.getByRole('checkbox', { name: 'Archived, outside the form' }),
+        ].map((control) => control.isChecked()),
+      )
+    assert.deepEqual(await shown(), [true, false, true])
     assert.deepEqual(await values(), ['paid=yes', 'period=quarterly', 'archived=yes'])
 
     await invoice.getByRole('button', { name: 'Send' }).click()
@@ -696,11 +704,12 @@ describe('controls', () => {
     assert.deepEqual(submitted, ['paid=yes', 'period=quarterly', 'archived=yes'])
   })
 
-  it('serves read-only controls as stand-ins that Tab reaches and keep their values, and hands the focus on once the entry runs', async (t) => {
+  it('serves read-only boxes and switches disabled until the entry runs, with their values in hidden inputs, keeps the radios read-only, then enables the boxes and switches read-only', async (t) => {
     let hold = createHold(t)
     let page = await open(t, { hold })
     let invoice = example(page, 'In a client entry')
     let paid = invoice.getByRole('checkbox', { name: 'Paid' })
+    let reminders = invoice.getByRole('switch', { name: 'Send reminders' })
     let values = () =>
       invoice
         .locator('form')
@@ -709,9 +718,10 @@ describe('controls', () => {
 
     let quarterly = invoice.getByRole('radio', { name: 'Quarterly' })
     let monthly = invoice.getByRole('radio', { name: 'Monthly' })
-    await invoice.locator('button#locked-paid').waitFor()
-    await invoice.getByText('Paid', { exact: true }).click()
-    await paid.click()
+    await invoice.locator('input#locked-paid').waitFor()
+    // The box and the switch stay disabled until the script runs, so their labels change nothing.
+    await invoice.getByText('Paid', { exact: true }).click({ force: true })
+    await invoice.getByText('Send reminders', { exact: true }).click({ force: true })
     // The radios that aren't checked stay disabled until the script runs, so
     // neither a label nor the arrow keys can select one. The click skips
     // Playwright's wait for an enabled control, as a person's would.
@@ -719,33 +729,25 @@ describe('controls', () => {
     await quarterly.focus()
     await page.keyboard.press('ArrowDown')
     await page.keyboard.press('ArrowUp')
-    assert.equal(await paid.isChecked(), true)
-    assert.equal(await paid.getAttribute('aria-readonly'), 'true')
+    for (let [control, checked] of [
+      [paid, true],
+      [reminders, false],
+    ] as const) {
+      assert.equal(await control.isChecked(), checked)
+      assert.equal(await control.isDisabled(), true)
+      assert.equal(await control.getAttribute('aria-readonly'), 'true')
+    }
     // The radio group is the caller's own element with native radios, which says it's read-only from the server on.
     assert.equal(await invoice.getByRole('radiogroup').getAttribute('aria-readonly'), 'true')
     assert.equal(await quarterly.isChecked(), true)
     assert.equal(await monthly.isDisabled(), true)
     assert.deepEqual(await values(), ['paid=yes', 'period=quarterly', 'archived=yes'])
 
-    await paid.focus()
-    let order = [await focused()]
-    for (let step = 0; step < 4; step += 1) {
-      await page.keyboard.press('Tab')
-      order.push(await focused())
-    }
-    assert.deepEqual(order, [
-      'button#locked-paid',
-      'button#locked-reminders',
-      'input#locked-quarterly',
-      'button#locked-archived',
-      'button#locked-autopay',
-    ])
-
     await quarterly.focus()
     hold.release()
     await page.locator('html[data-hydrated]').waitFor({ state: 'attached' })
-    assert.equal(await focused(), 'input#locked-quarterly')
-    assert.equal(await invoice.locator('button[data-readonly], input[type="hidden"], input:disabled').count(), 0)
+    await page.waitForFunction(() => document.activeElement?.matches('input#locked-quarterly'))
+    assert.equal(await invoice.locator('input:disabled').count(), 0)
     assert.equal(await quarterly.isChecked(), true)
     assert.deepEqual(await values(), ['paid=yes', 'period=quarterly', 'archived=yes'])
 
@@ -755,20 +757,33 @@ describe('controls', () => {
     await invoice.getByText('Monthly', { exact: true }).click()
     assert.equal(await quarterly.isChecked(), true)
     assert.deepEqual(await values(), ['paid=yes', 'period=quarterly', 'archived=yes'])
+
+    // The box and the switch take presses and Tab now, and stay read-only.
+    for (let control of [paid, reminders]) {
+      assert.equal(await control.isDisabled(), false)
+      assert.equal(await control.getAttribute('aria-readonly'), 'true')
+    }
+    await paid.click()
+    assert.equal(await paid.isChecked(), true)
+    assert.deepEqual(await values(), ['paid=yes', 'period=quarterly', 'archived=yes'])
+
+    await paid.focus()
+    await page.keyboard.press('Tab')
+    assert.equal(await focused(), 'input#locked-reminders')
     assert.deepEqual(page.errors, [])
   })
 
   for (let javaScript of [true, false]) {
-    it(`keeps read-only stand-ins and radios without a client entry, ${javaScript ? 'with' : 'without'} JavaScript, lets Tab reach a disabled plan's other options, and submits their values`, async (t) => {
+    it(`keeps read-only boxes and switches without a client entry disabled and its radios read-only, ${javaScript ? 'with' : 'without'} JavaScript, lets Tab reach a disabled plan's other options, and submits the hidden inputs and radios`, async (t) => {
       let page = await open(t, { javaScript })
       let locked = example(page, 'Without a client entry')
       let paid = locked.getByRole('checkbox', { name: 'Paid' })
+      let reminders = locked.getByRole('switch', { name: 'Send reminders' })
       let yearly = locked.getByRole('radio', { name: 'Yearly' })
       let focused = () => page.evaluate(() => document.activeElement?.id || document.activeElement?.textContent)
 
-      await locked.getByText('Paid', { exact: true }).click()
-      await paid.press('Space')
-      await locked.getByText('Send reminders', { exact: true }).click()
+      await locked.getByText('Paid', { exact: true }).click({ force: true })
+      await locked.getByText('Send reminders', { exact: true }).click({ force: true })
       // A read-only radio that isn't checked stays disabled without its script,
       // so neither its label nor the arrow keys select it. The click skips
       // Playwright's wait for an enabled control, as a person's would.
@@ -778,9 +793,18 @@ describe('controls', () => {
       await page.keyboard.press('ArrowDown')
       assert.equal(await focused(), 'server-yearly')
       assert.equal(await paid.isChecked(), true)
-      assert.equal(await locked.getByRole('switch', { name: 'Send reminders' }).isChecked(), false)
+      assert.equal(await reminders.isChecked(), false)
       assert.equal(await yearly.isChecked(), true)
       assert.equal(await locked.getByRole('radio', { name: 'Monthly' }).isDisabled(), true)
+      for (let control of [
+        paid,
+        reminders,
+        page.getByRole('switch', { name: 'Pay automatically, outside the form' }),
+      ]) {
+        assert.equal(await control.isDisabled(), true)
+        assert.equal(await control.getAttribute('aria-readonly'), 'true')
+        assert.equal(await computed(control, 'opacity'), '1')
+      }
 
       // The checked plan is disabled, so Basic and Pro are the caller's buttons
       // with the radio role: each keeps its name and Tab stop, and no click,
@@ -796,18 +820,10 @@ describe('controls', () => {
       assert.equal(await legacy.isChecked(), true)
       assert.equal(await legacy.isDisabled(), true)
 
-      // The checked radio holds the period's one Tab stop, and each plan button
-      // takes one of its own, as the stand-ins before them did.
-      let forward = [
-        'server-paid',
-        'server-reminders',
-        'server-yearly',
-        'server-basic',
-        'server-pro',
-        'Send',
-        'server-autopay',
-      ]
-      await paid.focus()
+      // The disabled boxes and switches take no Tab stop. The checked radio
+      // holds the period's one, and each plan button takes one of its own.
+      let forward = ['server-yearly', 'server-basic', 'server-pro', 'Send']
+      await yearly.focus()
       let order = [await focused()]
       for (let step = 1; step < forward.length; step += 1) {
         await page.keyboard.press('Tab')
@@ -827,54 +843,6 @@ describe('controls', () => {
       assert.deepEqual(submitted, ['paid=confirmed', 'period=yearly', 'autopay=scheduled'])
       // Without JavaScript the page only logs the scripts it couldn't load.
       if (javaScript) assert.deepEqual(page.errors, [])
-    })
-  }
-
-  for (let { label, name, role, slot } of [
-    { label: 'Paid', name: 'paid', role: 'checkbox', slot: 'checkbox' },
-    { label: 'Send reminders', name: 'reminders', role: 'switch', slot: 'switch' },
-  ] as const) {
-    it(`blocks a required read-only ${role} with an unchecked value without JavaScript, also after Space, and submits it once it is on`, async (t) => {
-      let controls = await createControls()
-      t.after(() => void controls.close())
-      let server = await createTestServer(controls.fetch)
-      let page = await t.serve(server)
-      let context = await page.context().browser()!.newContext({ javaScriptEnabled: false, baseURL: server.baseUrl })
-      t.after(() => context.close())
-      let staticPage = await context.newPage()
-      let submissions: string[] = []
-      staticPage.on('request', (request) => {
-        let url = new URL(request.url())
-        if (url.pathname === '/submitted') submissions.push(url.search)
-      })
-      await staticPage.goto('/required-read-only')
-
-      let off = staticPage.getByRole('form', { name: `${label}, off` })
-      let control = off.getByRole(role, { name: label })
-      let field = off.locator(`[data-slot="${slot}-read-only-required"]`)
-
-      // The browser's own validation handles the refused submit and moves focus.
-      await off.getByRole('button', { name: 'Save' }).click()
-      await off.locator(`[data-slot="${slot}-read-only-required"]:focus`).waitFor()
-      await staticPage.keyboard.press('Space')
-      assert.equal(await control.getAttribute('aria-checked'), 'false')
-      assert.equal(await field.inputValue(), '')
-
-      // WebKit's message would starve a click of frames (see validation.ts), so the next submits come from keys.
-      await staticPage.keyboard.press('Enter')
-      await off.getByRole('button', { name: 'Save' }).press('Enter')
-      assert.equal(await control.getAttribute('aria-checked'), 'false')
-      assert.equal(new URL(staticPage.url()).pathname, '/required-read-only')
-
-      let on = staticPage.getByRole('form', { name: `${label}, on` })
-      await on.getByRole('button', { name: 'Save' }).press('Enter')
-      await staticPage.getByRole('heading', { name: 'Submitted values' }).waitFor()
-      let submitted = await staticPage
-        .getByRole('list', { name: 'Submitted values' })
-        .getByRole('listitem')
-        .allInnerTexts()
-      assert.deepEqual(submitted, ['invoice=42', `${name}=yes`])
-      assert.deepEqual(submissions, [`?invoice=42&${name}=yes`])
     })
   }
 })

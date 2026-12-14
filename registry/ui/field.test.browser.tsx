@@ -7,11 +7,11 @@ import type { TestContext } from 'remix/test'
 
 import { describedBy, field, FieldError, fieldErrorMessages } from './field.tsx'
 import type { FieldErrorEntry } from './field.tsx'
-import { Checkbox } from './checkbox.tsx'
+import { checkbox } from './checkbox.tsx'
 import { input } from './input.tsx'
 import { nativeSelect } from './native-select.tsx'
 import { radio, radioGroup } from './radio-group.tsx'
-import { Switch } from './switch.tsx'
+import { switchControl } from './switch.tsx'
 import { textarea } from './textarea.tsx'
 
 function mount(t: TestContext, node: RemixNode) {
@@ -270,13 +270,13 @@ describe('Field in the browser', () => {
             </label>
           </div>
           <div mix={field({ orientation: 'horizontal' })}>
-            <Checkbox id={`field-test-remind-${width}`} />
+            <input type="checkbox" id={`field-test-remind-${width}`} mix={checkbox()} />
             <label for={`field-test-remind-${width}`} mix={field.label()}>
               Remind the customer before the due date
             </label>
           </div>
           <div mix={field({ orientation: 'horizontal' })}>
-            <Switch id={`field-test-autopay-${width}`} />
+            <input type="checkbox" role="switch" id={`field-test-autopay-${width}`} mix={switchControl()} />
             <label for={`field-test-autopay-${width}`} mix={field.label()}>
               Charge the card on file automatically
             </label>

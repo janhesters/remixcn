@@ -24,7 +24,7 @@ import {
   XAxis,
 } from '../../../../registry/ui/chart.tsx'
 import type { ChartConfig } from '../../../../registry/ui/chart.tsx'
-import { Checkbox } from '../../../../registry/ui/checkbox.tsx'
+import { checkbox } from '../../../../registry/ui/checkbox.tsx'
 import { combobox, onComboboxChange } from '../../../../registry/ui/combobox.tsx'
 import {
   Empty,
@@ -995,15 +995,18 @@ export function NotificationSettings(handle: Handle) {
         <div mix={card.content()}>
           <div mix={field.group()}>
             <div mix={field({ orientation: 'horizontal' })}>
-              <Checkbox
+              <input
+                type="checkbox"
                 id="c01-notify-all"
                 checked={state === 'all'}
-                indeterminate={state === 'some'}
-                mix={on('change', (event) => {
-                  let value = (event.currentTarget as HTMLInputElement).checked
-                  checked = Object.fromEntries(notifications.map((item) => [item.id, value]))
-                  void handle.update()
-                })}
+                mix={[
+                  checkbox({ indeterminate: state === 'some' }),
+                  on('change', (event) => {
+                    let value = (event.currentTarget as HTMLInputElement).checked
+                    checked = Object.fromEntries(notifications.map((item) => [item.id, value]))
+                    void handle.update()
+                  }),
+                ]}
               />
               <div mix={field.content()}>
                 <label for="c01-notify-all" mix={field.label()}>
@@ -1013,14 +1016,18 @@ export function NotificationSettings(handle: Handle) {
             </div>
             {notifications.map((item) => (
               <div key={item.id} mix={field({ orientation: 'horizontal' })}>
-                <Checkbox
+                <input
+                  type="checkbox"
                   id={`c01-notify-${item.id}`}
                   checked={checked[item.id] === true}
                   aria-describedby={`c01-notify-${item.id}-hint`}
-                  mix={on('change', (event) => {
-                    checked = { ...checked, [item.id]: (event.currentTarget as HTMLInputElement).checked }
-                    void handle.update()
-                  })}
+                  mix={[
+                    checkbox(),
+                    on('change', (event) => {
+                      checked = { ...checked, [item.id]: (event.currentTarget as HTMLInputElement).checked }
+                      void handle.update()
+                    }),
+                  ]}
                 />
                 <div mix={field.content()}>
                   <label for={`c01-notify-${item.id}`} mix={field.label()}>

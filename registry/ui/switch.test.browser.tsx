@@ -5,12 +5,12 @@ import { render } from 'remix/component/test'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { Switch } from './switch.tsx'
+import { switchControl } from './switch.tsx'
 
+// Where the thumb, the track's own ::after, sits from the track's left padding edge.
 function thumbOffset(container: Element) {
   let input = container.querySelector('input') as HTMLInputElement
-  let thumb = container.querySelector('[data-slot="switch-thumb"]') as HTMLElement
-  return thumb.getBoundingClientRect().left - input.getBoundingClientRect().left
+  return parseFloat(getComputedStyle(input, '::after').left)
 }
 
 // Renders the server's HTML into the page, as a document would, and later hydrates it in place.
@@ -29,19 +29,6 @@ async function styledServerHtml(t: { after(fn: () => void): void }, node: RemixN
   document.body.append(container)
   t.after(() => container.remove())
   return container
-}
-
-// The theme's rule that lets hidden win over a component's own display.
-function hiddenRule(t: { after(fn: () => void): void }) {
-  let style = document.createElement('style')
-  style.textContent = '[hidden]:where(:not([hidden="until-found"])) { display: none !important; }'
-  document.head.append(style)
-  t.after(() => style.remove())
-}
-
-// Whether the element or any part inside it has a box on the page.
-function paints(element: Element) {
-  return [element, ...element.querySelectorAll('*')].some((part) => part.getClientRects().length > 0)
 }
 
 async function settle() {
@@ -72,11 +59,11 @@ function submitNatively(form: HTMLFormElement) {
   return sent
 }
 
-describe('Switch in the browser', () => {
+describe('switchControl() in the browser', () => {
   it('turns on from its label and moves the thumb to the end', async (t) => {
     let { $, act, container, cleanup } = render(
       <div>
-        <Switch id="airplane" />
+        <input type="checkbox" role="switch" id="airplane" mix={switchControl()} />
         <label for="airplane">Airplane mode</label>
       </div>,
     )
@@ -93,7 +80,7 @@ describe('Switch in the browser', () => {
   it('moves the thumb the other way in right-to-left text', async (t) => {
     let { $, act, container, cleanup } = render(
       <div dir="rtl">
-        <Switch aria-label="Bluetooth" />
+        <input type="checkbox" role="switch" aria-label="Bluetooth" mix={switchControl()} />
       </div>,
     )
     t.after(cleanup)
@@ -107,8 +94,8 @@ describe('Switch in the browser', () => {
   it('draws the small size smaller', async (t) => {
     let { $$, cleanup } = render(
       <div>
-        <Switch aria-label="Small" size="sm" />
-        <Switch aria-label="Default" />
+        <input type="checkbox" role="switch" aria-label="Small" mix={switchControl({ size: 'sm' })} />
+        <input type="checkbox" role="switch" aria-label="Default" mix={switchControl()} />
       </div>,
     )
     t.after(cleanup)
@@ -121,9 +108,9 @@ describe('Switch in the browser', () => {
   it('submits its value while on, ignores clicks while disabled, and resets to its default', async (t) => {
     let { $, act, cleanup } = render(
       <form>
-        <Switch name="wifi" defaultChecked />
-        <Switch name="bluetooth" value="enabled" />
-        <Switch name="nfc" disabled />
+        <input type="checkbox" role="switch" name="wifi" defaultChecked mix={switchControl()} />
+        <input type="checkbox" role="switch" name="bluetooth" value="enabled" mix={switchControl()} />
+        <input type="checkbox" role="switch" name="nfc" disabled mix={switchControl()} />
       </form>,
     )
     t.after(cleanup)
@@ -147,13 +134,18 @@ describe('Switch in the browser', () => {
     function Setting(handle: Handle) {
       let enabled = true
       return () => (
-        <Switch
+        <input
+          type="checkbox"
+          role="switch"
           aria-label="Share across devices"
           checked={enabled}
-          mix={on('change', (event) => {
-            enabled = event.currentTarget.checked
-            handle.update()
-          })}
+          mix={[
+            switchControl(),
+            on('change', (event) => {
+              enabled = event.currentTarget.checked
+              handle.update()
+            }),
+          ]}
         />
       )
     }
@@ -169,11 +161,13 @@ describe('Switch in the browser', () => {
   })
 
   it('updates when its props change', async (t) => {
-    let { $, root, cleanup } = render(<Switch aria-label="Focus" checked={false} />)
+    let { $, root, cleanup } = render(
+      <input type="checkbox" role="switch" aria-label="Focus" checked={false} mix={switchControl()} />,
+    )
     t.after(cleanup)
     let input = $('input') as HTMLInputElement
 
-    root.render(<Switch aria-label="Focus" checked size="sm" />)
+    root.render(<input type="checkbox" role="switch" aria-label="Focus" checked mix={switchControl({ size: 'sm' })} />)
     root.flush()
 
     assert.equal(input.checked, true)
@@ -184,9 +178,9 @@ describe('Switch in the browser', () => {
     let events: string[] = []
     let { $$, act, cleanup } = render(
       <div mix={[on('change', () => void events.push('change')), on('input', () => void events.push('input'))]}>
-        <Switch id="paid" readOnly defaultChecked />
+        <input type="checkbox" role="switch" id="paid" defaultChecked mix={switchControl({ readOnly: true })} />
         <label for="paid">Paid</label>
-        <Switch id="sent" readOnly />
+        <input type="checkbox" role="switch" id="sent" mix={switchControl({ readOnly: true })} />
         <label for="sent">Sent</label>
       </div>,
     )
@@ -216,8 +210,23 @@ describe('Switch in the browser', () => {
     let { $, cleanup } = render(
       <div>
         <form id="invoice"></form>
-        <Switch name="paid" value="yes" form="invoice" readOnly defaultChecked />
-        <Switch name="sent" value="yes" form="invoice" readOnly />
+        <input
+          type="checkbox"
+          role="switch"
+          name="paid"
+          value="yes"
+          form="invoice"
+          defaultChecked
+          mix={switchControl({ readOnly: true })}
+        />
+        <input
+          type="checkbox"
+          role="switch"
+          name="sent"
+          value="yes"
+          form="invoice"
+          mix={switchControl({ readOnly: true })}
+        />
       </div>,
     )
     t.after(cleanup)
@@ -228,11 +237,13 @@ describe('Switch in the browser', () => {
   })
 
   it('follows a controlled checked value while read-only', async (t) => {
-    let { $, root, act, cleanup } = render(<Switch name="paid" checked={false} readOnly />)
+    let { $, root, act, cleanup } = render(
+      <input type="checkbox" role="switch" name="paid" checked={false} mix={switchControl({ readOnly: true })} />,
+    )
     t.after(cleanup)
     let input = $('input') as HTMLInputElement
 
-    root.render(<Switch name="paid" checked readOnly />)
+    root.render(<input type="checkbox" role="switch" name="paid" checked mix={switchControl({ readOnly: true })} />)
     root.flush()
     assert.equal(input.checked, true)
 
@@ -242,7 +253,9 @@ describe('Switch in the browser', () => {
     })
     assert.equal(input.checked, true)
 
-    root.render(<Switch name="paid" checked={false} readOnly />)
+    root.render(
+      <input type="checkbox" role="switch" name="paid" checked={false} mix={switchControl({ readOnly: true })} />,
+    )
     root.flush()
     assert.equal(input.checked, false)
   })
@@ -251,12 +264,16 @@ describe('Switch in the browser', () => {
     let changes: boolean[] = []
     let box = (readOnly: boolean) => (
       <form>
-        <Switch
+        <input
+          type="checkbox"
+          role="switch"
           name="paid"
           value="yes"
           defaultChecked
-          readOnly={readOnly}
-          mix={on('change', (event) => void changes.push(event.currentTarget.checked))}
+          mix={[
+            switchControl({ readOnly: readOnly }),
+            on('change', (event) => void changes.push(event.currentTarget.checked)),
+          ]}
         />
       </form>
     )
@@ -286,7 +303,14 @@ describe('Switch in the browser', () => {
   it('treats a switch that is both disabled and read-only as disabled', async (t) => {
     let { $, cleanup } = render(
       <form>
-        <Switch name="paid" readOnly disabled defaultChecked />
+        <input
+          type="checkbox"
+          role="switch"
+          name="paid"
+          disabled
+          defaultChecked
+          mix={switchControl({ readOnly: true })}
+        />
       </form>,
     )
     t.after(cleanup)
@@ -297,40 +321,61 @@ describe('Switch in the browser', () => {
     assert.deepEqual([...new FormData($('form') as HTMLFormElement)], [])
   })
 
-  it('serves a read-only switch as a focusable stand-in that keeps its value, and hands the focus to the switch once it runs', async (t) => {
+  it('renders a read-only switch disabled until it runs, while the hidden input beside it submits its value, then enables it and keeps its state', async (t) => {
     let node = (
       <form>
-        <Switch id="paid" name="paid" defaultValue="confirmed" readOnly defaultChecked />
-        <label for="paid">Paid</label>
+        <input type="checkbox" role="switch" id="autopay" defaultChecked mix={switchControl({ readOnly: true })} />
+        <label for="autopay">Pay automatically</label>
+        <input type="hidden" name="autopay" value="scheduled" />
       </form>
     )
     let container = await serverHtml(t, node)
     let form = container.querySelector('form') as HTMLFormElement
-    let standIn = container.querySelector('button[role="switch"]') as HTMLButtonElement
+    let input = container.querySelector('input[type="checkbox"]') as HTMLInputElement
+    let label = container.querySelector('label') as HTMLLabelElement
 
-    ;(container.querySelector('label') as HTMLLabelElement).click()
-    standIn.click()
-    assert.equal(standIn.getAttribute('aria-checked'), 'true')
-    assert.equal(standIn.getAttribute('aria-readonly'), 'true')
-    assert.equal(standIn.labels[0]?.textContent, 'Paid')
-    assert.deepEqual([...new FormData(form)], [['paid', 'confirmed']])
-    standIn.focus()
-    assert.equal(document.activeElement, standIn)
+    label.click()
+    input.click()
+    assert.deepEqual([input.checked, input.disabled], [true, true])
+    assert.equal(input.getAttribute('role'), 'switch')
+    assert.equal(input.getAttribute('aria-readonly'), 'true')
+    assert.deepEqual([...new FormData(form)], [['autopay', 'scheduled']])
 
     let { act, cleanup } = render(node, { container })
     t.after(cleanup)
     await act(() => settle())
 
-    let input = container.querySelector('input[type="checkbox"]') as HTMLInputElement
-    assert.equal(document.activeElement, input)
+    assert.equal(container.querySelector('input[type="checkbox"]'), input, 'hydrated in place')
+    assert.equal(input.disabled, false)
+    await act(() => {
+      label.click()
+      input.click()
+    })
     assert.equal(input.checked, true)
-    assert.equal(container.querySelectorAll('button, input[type="hidden"]').length, 0)
-    assert.deepEqual([...new FormData(form)], [['paid', 'confirmed']])
+    input.focus()
+    assert.equal(document.activeElement, input)
+    assert.deepEqual([...new FormData(form)], [['autopay', 'scheduled']])
   })
+
+  it('keeps the enabled look while the server renders a read-only switch disabled, and dims a disabled one', async (t) => {
+    let container = await styledServerHtml(
+      t,
+      <div>
+        <input type="checkbox" role="switch" aria-label="Autopay" mix={switchControl({ readOnly: true })} />
+        <input type="checkbox" role="switch" aria-label="Reminders" disabled mix={switchControl()} />
+      </div>,
+    )
+    let [readOnly, disabled] = [...container.querySelectorAll('input')]
+
+    assert.equal(readOnly.disabled, true)
+    assert.equal(getComputedStyle(readOnly).opacity, '1')
+    assert.equal(getComputedStyle(disabled).opacity, '0.5')
+  })
+
   it('lets a required, unchecked read-only switch without an unchecked value block the form once it runs, and not as a stand-in', async (t) => {
     let node = (
       <form>
-        <Switch name="terms" required readOnly />
+        <input type="checkbox" role="switch" name="terms" required mix={switchControl({ readOnly: true })} />
       </form>
     )
     let container = await serverHtml(t, node)
@@ -347,41 +392,11 @@ describe('Switch in the browser', () => {
     assert.equal(form.checkValidity(), false)
   })
 
-  it('serves a hidden or inert read-only switch as a stand-in that stays unavailable, and still submits its value', async (t) => {
-    hiddenRule(t)
-    let node = (
-      <form>
-        <Switch name="paid" value="yes" defaultChecked readOnly hidden />
-        <Switch name="sent" value="yes" defaultChecked readOnly inert />
-      </form>
-    )
-    let container = await styledServerHtml(t, node)
-    let [hidden, inert] = [...container.querySelectorAll('button')] as HTMLButtonElement[]
-    let [hiddenRoot] = [...container.querySelectorAll('[data-slot="switch-root"]')]
-
-    assert.deepEqual([hidden.hidden, paints(hiddenRoot!)], [true, false])
-    assert.equal(inert.inert, true)
-    inert.focus()
-    assert.notEqual(document.activeElement, inert)
-    assert.deepEqual(
-      [...new FormData(container.querySelector('form') as HTMLFormElement)],
-      [
-        ['paid', 'yes'],
-        ['sent', 'yes'],
-      ],
-    )
-
-    let { act, cleanup } = render(node, { container })
-    t.after(cleanup)
-    await act(() => settle())
-    assert.equal(paints(container.querySelector('[data-slot="switch-root"]')!), false)
-  })
-
   describe('with an unchecked value', () => {
     it('submits it once while unchecked and its value once while checked, natively and through FormData', async (t) => {
       let { $, act, cleanup } = render(
         <form>
-          <Switch name="paid" value="yes" uncheckedValue="no" />
+          <input type="checkbox" role="switch" name="paid" value="yes" mix={switchControl({ uncheckedValue: 'no' })} />
         </form>,
       )
       t.after(cleanup)
@@ -403,8 +418,8 @@ describe('Switch in the browser', () => {
     it('takes an empty string as a value, and submits nothing without one', async (t) => {
       let { $, cleanup } = render(
         <form>
-          <Switch name="paid" uncheckedValue="" />
-          <Switch name="sent" />
+          <input type="checkbox" role="switch" name="paid" mix={switchControl({ uncheckedValue: '' })} />
+          <input type="checkbox" role="switch" name="sent" mix={switchControl()} />
         </form>,
       )
       t.after(cleanup)
@@ -415,11 +430,11 @@ describe('Switch in the browser', () => {
     it('sends nothing for a disabled, unnamed or fieldset-disabled switch', async (t) => {
       let { $, act, cleanup } = render(
         <form>
-          <Switch name="disabled" uncheckedValue="no" disabled />
-          <Switch uncheckedValue="no" />
-          <Switch name="" uncheckedValue="no" />
+          <input type="checkbox" role="switch" name="disabled" disabled mix={switchControl({ uncheckedValue: 'no' })} />
+          <input type="checkbox" role="switch" mix={switchControl({ uncheckedValue: 'no' })} />
+          <input type="checkbox" role="switch" name="" mix={switchControl({ uncheckedValue: 'no' })} />
           <fieldset disabled>
-            <Switch name="fieldset" uncheckedValue="no" />
+            <input type="checkbox" role="switch" name="fieldset" mix={switchControl({ uncheckedValue: 'no' })} />
           </fieldset>
         </form>,
       )
@@ -439,7 +454,13 @@ describe('Switch in the browser', () => {
         <div>
           <form id="invoice"></form>
           <form id="other">
-            <Switch name="paid" uncheckedValue="no" form="invoice" />
+            <input
+              type="checkbox"
+              role="switch"
+              name="paid"
+              form="invoice"
+              mix={switchControl({ uncheckedValue: 'no' })}
+            />
           </form>
         </div>,
       )
@@ -458,7 +479,14 @@ describe('Switch in the browser', () => {
       host.attachShadow({ mode: 'open' }).append(container)
       let { $, act, cleanup } = render(
         <form>
-          <Switch name="paid" value="yes" uncheckedValue="no" defaultChecked />
+          <input
+            type="checkbox"
+            role="switch"
+            name="paid"
+            value="yes"
+            defaultChecked
+            mix={switchControl({ uncheckedValue: 'no' })}
+          />
           <input type="hidden" name="paid" value="always" />
         </form>,
         { container },
@@ -482,7 +510,7 @@ describe('Switch in the browser', () => {
       let detached = document.createElement('div')
       let early = render(
         <form>
-          <Switch name="paid" uncheckedValue="no" />
+          <input type="checkbox" role="switch" name="paid" mix={switchControl({ uncheckedValue: 'no' })} />
         </form>,
         { container: detached },
       )
@@ -491,8 +519,8 @@ describe('Switch in the browser', () => {
 
       let later = render(
         <form>
-          <Switch name="sent" uncheckedValue="no" />
-          <Switch name="seen" uncheckedValue="no" disabled />
+          <input type="checkbox" role="switch" name="sent" mix={switchControl({ uncheckedValue: 'no' })} />
+          <input type="checkbox" role="switch" name="seen" disabled mix={switchControl({ uncheckedValue: 'no' })} />
         </form>,
       )
       t.after(later.cleanup)
@@ -505,7 +533,13 @@ describe('Switch in the browser', () => {
       let { $, cleanup } = render(
         <div>
           <form id="first">
-            <Switch name="paid" uncheckedValue="no" form="later" />
+            <input
+              type="checkbox"
+              role="switch"
+              name="paid"
+              form="later"
+              mix={switchControl({ uncheckedValue: 'no' })}
+            />
           </form>
           <form id="second"></form>
         </div>,
@@ -524,7 +558,7 @@ describe('Switch in the browser', () => {
       ;($('input') as HTMLInputElement).removeAttribute('form')
       assert.deepEqual([...new FormData(later)], [])
       assert.deepEqual([...new FormData(first)], [['paid', 'no']])
-      let root = $('[data-slot="switch-root"]') as HTMLElement
+      let root = $('input') as HTMLElement
       second.append(root)
       assert.deepEqual([...new FormData(second)], [['paid', 'no']])
       assert.deepEqual([...new FormData(first)], [])
@@ -560,7 +594,13 @@ describe('Switch in the browser', () => {
       let read = () => void reads.push(new FormData(form).getAll('paid'))
       let { $, act, cleanup } = render(
         <form mix={on('input', read)}>
-          <Switch name="paid" value="yes" uncheckedValue="no" mix={on('change', read)} />
+          <input
+            type="checkbox"
+            role="switch"
+            name="paid"
+            value="yes"
+            mix={[switchControl({ uncheckedValue: 'no' }), on('change', read)]}
+          />
           <input type="hidden" name="paid" value="always" />
         </form>,
       )
@@ -582,8 +622,21 @@ describe('Switch in the browser', () => {
     it('keeps the entries of other controls with the same name', async (t) => {
       let { $, cleanup } = render(
         <form>
-          <Switch name="days" value="mon" uncheckedValue="none" defaultChecked />
-          <Switch name="days" value="tue" uncheckedValue="none" />
+          <input
+            type="checkbox"
+            role="switch"
+            name="days"
+            value="mon"
+            defaultChecked
+            mix={switchControl({ uncheckedValue: 'none' })}
+          />
+          <input
+            type="checkbox"
+            role="switch"
+            name="days"
+            value="tue"
+            mix={switchControl({ uncheckedValue: 'none' })}
+          />
           <input type="hidden" name="days" value="always" />
         </form>,
       )
@@ -595,8 +648,22 @@ describe('Switch in the browser', () => {
     it('follows a reset, a controlled update and a script that sets checked', async (t) => {
       let control = (checked?: boolean) => (
         <form>
-          <Switch name="paid" value="yes" uncheckedValue="no" defaultChecked />
-          <Switch name="sent" value="yes" uncheckedValue="no" checked={checked} />
+          <input
+            type="checkbox"
+            role="switch"
+            name="paid"
+            value="yes"
+            defaultChecked
+            mix={switchControl({ uncheckedValue: 'no' })}
+          />
+          <input
+            type="checkbox"
+            role="switch"
+            name="sent"
+            value="yes"
+            checked={checked}
+            mix={switchControl({ uncheckedValue: 'no' })}
+          />
         </form>
       )
       let { $, $$, root, act, cleanup } = render(control(false))
@@ -630,7 +697,7 @@ describe('Switch in the browser', () => {
     it('follows a new unchecked value, and stops once it is gone', async (t) => {
       let control = (uncheckedValue?: string) => (
         <form>
-          <Switch name="paid" uncheckedValue={uncheckedValue} />
+          <input type="checkbox" role="switch" name="paid" mix={switchControl({ uncheckedValue: uncheckedValue })} />
         </form>
       )
       let { $, root, cleanup } = render(control('no'))
@@ -649,7 +716,14 @@ describe('Switch in the browser', () => {
     it('lets a required switch block the submission while it is unchecked', async (t) => {
       let { $, act, cleanup } = render(
         <form>
-          <Switch name="terms" value="accepted" uncheckedValue="declined" required />
+          <input
+            type="checkbox"
+            role="switch"
+            name="terms"
+            value="accepted"
+            required
+            mix={switchControl({ uncheckedValue: 'declined' })}
+          />
         </form>,
       )
       t.after(cleanup)
@@ -663,7 +737,13 @@ describe('Switch in the browser', () => {
     it('submits it for a read-only switch, which keeps its state', async (t) => {
       let { $, act, cleanup } = render(
         <form>
-          <Switch name="paid" value="yes" uncheckedValue="no" readOnly />
+          <input
+            type="checkbox"
+            role="switch"
+            name="paid"
+            value="yes"
+            mix={switchControl({ uncheckedValue: 'no', readOnly: true })}
+          />
         </form>,
       )
       t.after(cleanup)
@@ -671,79 +751,6 @@ describe('Switch in the browser', () => {
 
       await act(() => ($('input') as HTMLInputElement).click())
       assert.deepEqual([...new FormData(form)], [['paid', 'no']])
-    })
-
-    it('submits it once from a read-only stand-in, before and after the switch runs', async (t) => {
-      let node = (
-        <form id="invoice">
-          <Switch id="paid" name="paid" value="yes" uncheckedValue="no" form="invoice" readOnly />
-        </form>
-      )
-      let container = await serverHtml(t, node)
-      let form = container.querySelector('form') as HTMLFormElement
-
-      assert.ok(container.querySelector('button[role="switch"]'))
-      assert.deepEqual([...new FormData(form)], [['paid', 'no']])
-
-      let { act, cleanup } = render(node, { container })
-      t.after(cleanup)
-      await act(() => settle())
-
-      assert.equal(container.querySelector('button, input[type="hidden"]'), null)
-      assert.deepEqual([...new FormData(form)], [['paid', 'no']])
-    })
-
-    it('keeps a required read-only stand-in from submitting its unchecked value, before and after the switch runs', async (t) => {
-      let node = (
-        <form>
-          <input type="hidden" name="invoice" value="42" />
-          <Switch name="terms" value="accepted" uncheckedValue="declined" required readOnly />
-        </form>
-      )
-      let container = await serverHtml(t, node)
-      let form = container.querySelector('form') as HTMLFormElement
-
-      assert.equal(submitNatively(form), undefined)
-
-      let { act, cleanup } = render(node, { container })
-      t.after(cleanup)
-      await act(() => settle())
-
-      assert.equal(container.querySelectorAll('input[type="checkbox"]').length, 1)
-      assert.equal(submitNatively(form), undefined)
-    })
-
-    it('lays the required field over the stand-in without changing its size', async (t) => {
-      let container = await styledServerHtml(
-        t,
-        <div>
-          <Switch name="terms" uncheckedValue="declined" required readOnly />
-          <Switch name="terms" uncheckedValue="declined" readOnly />
-        </div>,
-      )
-      let [required, plain] = [...container.querySelectorAll('[data-slot="switch-root"]')].map((root) =>
-        root.getBoundingClientRect(),
-      )
-      let field = container.querySelector('[data-slot="switch-read-only-required"]') as HTMLInputElement
-      let standIn = container.querySelector('button[role="switch"]') as HTMLButtonElement
-
-      assert.deepEqual([required!.width, required!.height], [plain!.width, plain!.height])
-      assert.deepEqual(
-        [field.getBoundingClientRect().width, field.getBoundingClientRect().height],
-        [standIn.getBoundingClientRect().width, standIn.getBoundingClientRect().height],
-      )
-      assert.equal(field.validity.valueMissing, true)
-    })
-
-    it('submits a checked required read-only stand-in as usual', async (t) => {
-      let container = await serverHtml(
-        t,
-        <form>
-          <Switch name="terms" value="accepted" uncheckedValue="declined" required readOnly defaultChecked />
-        </form>,
-      )
-
-      assert.deepEqual(submitNatively(container.querySelector('form') as HTMLFormElement), [['terms', 'accepted']])
     })
   })
 })

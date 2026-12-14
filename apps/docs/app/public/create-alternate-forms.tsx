@@ -11,7 +11,7 @@ import { Alert, AlertDescription, AlertTitle } from '../../../../registry/ui/ale
 import { badge } from '../../../../registry/ui/badge.tsx'
 import { button } from '../../../../registry/ui/button.tsx'
 import { card } from '../../../../registry/ui/card.tsx'
-import { Checkbox } from '../../../../registry/ui/checkbox.tsx'
+import { checkbox } from '../../../../registry/ui/checkbox.tsx'
 import { field } from '../../../../registry/ui/field.tsx'
 import { input } from '../../../../registry/ui/input.tsx'
 import { nativeSelect } from '../../../../registry/ui/native-select.tsx'
@@ -288,7 +288,7 @@ export const ShippingAddress = clientEntry(import.meta.url, function ShippingAdd
                 </div>
               </div>
               <div mix={field({ orientation: 'horizontal' })}>
-                <Checkbox id={`${id}-default`} name="default" defaultChecked />
+                <input type="checkbox" id={`${id}-default`} name="default" defaultChecked mix={checkbox()} />
                 <label for={`${id}-default`} mix={[field.label(), styles.normal]}>
                   Save as default address
                 </label>
@@ -739,7 +739,7 @@ export const ContributionsActivity = clientEntry(import.meta.url, function Contr
                 <legend mix={[field.legend(), styles.hiddenLegend]}>Contributions & activity</legend>
                 <div mix={field.group()}>
                   <div mix={field({ orientation: 'horizontal' })}>
-                    <Checkbox id={`${id}-private`} name="private" />
+                    <input type="checkbox" id={`${id}-private`} name="private" mix={checkbox()} />
                     <div mix={field.content()}>
                       <label for={`${id}-private`} mix={field.label()}>
                         Make profile private and hide activity

@@ -9,7 +9,7 @@ import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { button } from '#remixcn/ui/button.tsx'
-import { Checkbox } from '#remixcn/ui/checkbox.tsx'
+import { checkbox } from '#remixcn/ui/checkbox.tsx'
 import { field } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import { label } from '#remixcn/ui/label.tsx'
@@ -38,7 +38,7 @@ const styles = {
 export function LabelWithCheckbox() {
   return () => (
     <div mix={styles.row}>
-      <Checkbox id="label-demo-terms" name="terms" />
+      <input type="checkbox" id="label-demo-terms" name="terms" mix={checkbox()} />
       <label for="label-demo-terms" mix={label()}>
         Accept terms and conditions
       </label>
@@ -172,7 +172,13 @@ export const LabelInField = clientEntry(import.meta.url, function LabelInField(h
           <p mix={field.description()}>The billing address associated with your payment method</p>
           <div mix={field.group()}>
             <div mix={field({ orientation: 'horizontal' })}>
-              <Checkbox id="label-checkout-same-as-shipping" name="same-as-shipping" defaultChecked />
+              <input
+                type="checkbox"
+                id="label-checkout-same-as-shipping"
+                name="same-as-shipping"
+                defaultChecked
+                mix={checkbox()}
+              />
               <label for="label-checkout-same-as-shipping" mix={[field.label(), styles.normalWeight]}>
                 Same as shipping address
               </label>
@@ -214,7 +220,7 @@ export const LabelInField = clientEntry(import.meta.url, function LabelInField(h
 export function LabelRtl() {
   return () => (
     <div dir="rtl" lang="ar" mix={styles.row}>
-      <Checkbox id="label-demo-terms-rtl" name="terms" />
+      <input type="checkbox" id="label-demo-terms-rtl" name="terms" mix={checkbox()} />
       <label for="label-demo-terms-rtl" mix={label()}>
         قبول الشروط والأحكام
       </label>

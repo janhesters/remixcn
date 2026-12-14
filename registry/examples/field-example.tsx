@@ -13,7 +13,7 @@ import type { Handle } from 'remix/component'
 import { CircleAlertIcon } from '#remixcn/lib/icons.tsx'
 import { Alert, AlertDescription, AlertTitle } from '#remixcn/ui/alert.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import { Checkbox } from '#remixcn/ui/checkbox.tsx'
+import { checkbox } from '#remixcn/ui/checkbox.tsx'
 import { describedBy, field, FieldError, fieldErrorMessages } from '#remixcn/ui/field.tsx'
 import type { FieldErrorEntry } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
@@ -21,7 +21,7 @@ import { nativeSelect } from '#remixcn/ui/native-select.tsx'
 import { radio, radioGroup } from '#remixcn/ui/radio-group.tsx'
 import { select } from '#remixcn/ui/select.tsx'
 import { onSliderChange, slider } from '#remixcn/ui/slider.tsx'
-import { Switch } from '#remixcn/ui/switch.tsx'
+import { switchControl } from '#remixcn/ui/switch.tsx'
 import { textarea } from '#remixcn/ui/textarea.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -241,7 +241,13 @@ function PaymentForm(handle: Handle<{ prefix: string; text: PaymentText; monthLa
             <p mix={field.description()}>{text.billingAddressDescription}</p>
             <div mix={field.group()}>
               <div mix={field({ orientation: 'horizontal' })}>
-                <Checkbox id={id('same-as-shipping')} name="same-as-shipping" defaultChecked />
+                <input
+                  type="checkbox"
+                  id={id('same-as-shipping')}
+                  name="same-as-shipping"
+                  defaultChecked
+                  mix={checkbox()}
+                />
                 <label for={id('same-as-shipping')} mix={[field.label(), styles.normalWeight]}>
                   {text.sameAsShipping}
                 </label>
@@ -495,7 +501,7 @@ export function FieldCheckboxes() {
         <div mix={[field.group(), styles.gapSmall]}>
           {desktopItems.map((item) => (
             <div key={item.id} mix={field({ orientation: 'horizontal' })}>
-              <Checkbox id={`field-finder-${item.id}`} name="desktop" value={item.id} />
+              <input type="checkbox" id={`field-finder-${item.id}`} name="desktop" value={item.id} mix={checkbox()} />
               <label for={`field-finder-${item.id}`} mix={[field.label(), styles.normalWeight]}>
                 {item.label}
               </label>
@@ -505,11 +511,13 @@ export function FieldCheckboxes() {
       </fieldset>
       <hr mix={field.separator()} />
       <div mix={field({ orientation: 'horizontal' })}>
-        <Checkbox
+        <input
+          type="checkbox"
           id="field-finder-sync-folders"
           name="sync-folders"
           defaultChecked
           aria-describedby="field-finder-sync-folders-description"
+          mix={checkbox()}
         />
         <div mix={field.content()}>
           <label for="field-finder-sync-folders" mix={field.label()}>
@@ -573,7 +581,7 @@ export function FieldSwitches() {
       <label for="field-2fa" mix={field.label()}>
         Multi-factor authentication
       </label>
-      <Switch id="field-2fa" name="2fa" />
+      <input type="checkbox" role="switch" id="field-2fa" name="2fa" mix={switchControl()} />
     </div>
   )
 }
@@ -641,7 +649,7 @@ export function FieldGroupExample() {
         </p>
         <div data-slot="checkbox-group" mix={field.group()}>
           <div mix={field({ orientation: 'horizontal', disabled: true })}>
-            <Checkbox id="field-push" name="push" defaultChecked disabled />
+            <input type="checkbox" id="field-push" name="push" defaultChecked disabled mix={checkbox()} />
             <label for="field-push" mix={[field.label(), styles.normalWeight]}>
               Push notifications
             </label>
@@ -656,13 +664,13 @@ export function FieldGroupExample() {
         </p>
         <div data-slot="checkbox-group" mix={field.group()}>
           <div mix={field({ orientation: 'horizontal' })}>
-            <Checkbox id="field-push-tasks" name="push-tasks" />
+            <input type="checkbox" id="field-push-tasks" name="push-tasks" mix={checkbox()} />
             <label for="field-push-tasks" mix={[field.label(), styles.normalWeight]}>
               Push notifications
             </label>
           </div>
           <div mix={field({ orientation: 'horizontal' })}>
-            <Checkbox id="field-email-tasks" name="email-tasks" />
+            <input type="checkbox" id="field-email-tasks" name="email-tasks" mix={checkbox()} />
             <label for="field-email-tasks" mix={[field.label(), styles.normalWeight]}>
               Email notifications
             </label>
@@ -759,7 +767,14 @@ export function FieldHorizontal() {
             Updates about your account.
           </p>
         </div>
-        <Switch id="field-demo-h-notify" name="notify" aria-describedby="field-demo-h-notify-hint" />
+        <input
+          type="checkbox"
+          role="switch"
+          id="field-demo-h-notify"
+          name="notify"
+          aria-describedby="field-demo-h-notify-hint"
+          mix={switchControl()}
+        />
       </div>
       <div mix={field({ orientation: 'horizontal' })}>
         <div mix={[field.content(), contentWidthStyles]}>

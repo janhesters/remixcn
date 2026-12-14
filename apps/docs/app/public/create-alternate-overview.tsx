@@ -13,7 +13,7 @@ import { badge } from '../../../../registry/ui/badge.tsx'
 import { button } from '../../../../registry/ui/button.tsx'
 import { buttonGroup } from '../../../../registry/ui/button-group.tsx'
 import { card } from '../../../../registry/ui/card.tsx'
-import { Checkbox } from '../../../../registry/ui/checkbox.tsx'
+import { checkbox } from '../../../../registry/ui/checkbox.tsx'
 import { dialog, onDialogChange } from '../../../../registry/ui/dialog.tsx'
 import { menu } from '../../../../registry/ui/dropdown-menu.tsx'
 import { field } from '../../../../registry/ui/field.tsx'
@@ -23,7 +23,7 @@ import { item } from '../../../../registry/ui/item.tsx'
 import { radio, radioGroup } from '../../../../registry/ui/radio-group.tsx'
 import { select } from '../../../../registry/ui/select.tsx'
 import { slider } from '../../../../registry/ui/slider.tsx'
-import { Switch } from '../../../../registry/ui/switch.tsx'
+import { switchControl } from '../../../../registry/ui/switch.tsx'
 import { textarea } from '../../../../registry/ui/textarea.tsx'
 import { ChevronUpIcon, SearchIcon, previewIcons } from './create-alternate-icons.tsx'
 import {
@@ -448,8 +448,8 @@ export const UiElements = clientEntry(import.meta.url, function UiElements(handl
             <input type="radio" name="create-alternate-fruit" value="banana" aria-label="Banana" mix={radio()} />
           </div>
           <div mix={styles.row}>
-            <Checkbox defaultChecked aria-label="Email alerts" />
-            <Checkbox aria-label="Text alerts" />
+            <input type="checkbox" defaultChecked aria-label="Email alerts" mix={checkbox()} />
+            <input type="checkbox" aria-label="Text alerts" mix={checkbox()} />
           </div>
         </div>
         <div mix={styles.rowWide}>
@@ -522,7 +522,13 @@ export const UiElements = clientEntry(import.meta.url, function UiElements(handl
               </div>
             </menu.Context>
           </div>
-          <Switch defaultChecked aria-label="Notifications" mix={styles.pushEnd} />
+          <input
+            type="checkbox"
+            role="switch"
+            defaultChecked
+            aria-label="Notifications"
+            mix={[switchControl(), styles.pushEnd]}
+          />
         </div>
         <Status message={message} />
       </div>

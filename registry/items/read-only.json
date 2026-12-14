@@ -1,0 +1,8 @@
+{
+  "name": "read-only",
+  "type": "registry:lib",
+  "title": "Read only",
+  "description": "Keeps a native checkbox or switch read-only: it cancels the click a press, its label and Space send, so the state stays and no change event fires, and renders the input disabled until the browser runs it.",
+  "registryDependencies": ["@remixcn/licenses"],
+  "files": [{ "path": "registry/lib/read-only.tsx", "type": "registry:lib", "target": "@lib/read-only.tsx" }]
+}

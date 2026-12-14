@@ -15,7 +15,7 @@ import { popover } from '#remixcn/ui/popover.tsx'
 import { separator } from '#remixcn/ui/separator.tsx'
 import { getSidebarContext, onSidebarChange, Sidebar, sidebar } from '#remixcn/ui/sidebar.tsx'
 import type { SidebarChangeReason } from '#remixcn/ui/sidebar.tsx'
-import { Switch } from '#remixcn/ui/switch.tsx'
+import { switchControl } from '#remixcn/ui/switch.tsx'
 import { tooltip } from '#remixcn/ui/tooltip.tsx'
 
 // Each example is a whole page: a sidebar beside a <main>. Each is a client
@@ -1441,14 +1441,19 @@ export const SidebarControlled = clientEntry(
             <main mix={sidebar.inset()}>
               <PageHeader title="Controlled">
                 <span mix={styles.status}>
-                  <Switch
+                  <input
+                    type="checkbox"
+                    role="switch"
                     id="sidebar-controlled-switch"
                     checked={open}
-                    mix={on('change', (event) => {
-                      open = event.currentTarget.checked
-                      reason = 'switch'
-                      void handle.update()
-                    })}
+                    mix={[
+                      switchControl(),
+                      on('change', (event) => {
+                        open = event.currentTarget.checked
+                        reason = 'switch'
+                        void handle.update()
+                      }),
+                    ]}
                   />
                   <label for="sidebar-controlled-switch" mix={styles.label}>
                     Show sidebar

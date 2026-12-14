@@ -2,7 +2,7 @@
   "name": "checkbox",
   "type": "registry:ui",
   "title": "Checkbox",
-  "description": "A native checkbox in shadcn's style, with a mixed state for partial selections.",
-  "registryDependencies": ["@remixcn/icons", "@remixcn/styles", "@remixcn/theme", "@remixcn/unchecked-value"],
+  "description": "A checkbox() mixin that draws a native checkbox in shadcn's style, with a mixed state for partial selections.",
+  "registryDependencies": ["@remixcn/read-only", "@remixcn/styles", "@remixcn/theme", "@remixcn/unchecked-value"],
   "files": [{ "path": "registry/ui/checkbox.tsx", "type": "registry:ui", "target": "@ui/checkbox.tsx" }]
 }

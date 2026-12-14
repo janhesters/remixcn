@@ -35,7 +35,7 @@ import { select } from '../../../../registry/ui/select.tsx'
 import { separator } from '../../../../registry/ui/separator.tsx'
 import { onSliderChange, slider } from '../../../../registry/ui/slider.tsx'
 import { Spinner } from '../../../../registry/ui/spinner.tsx'
-import { Switch } from '../../../../registry/ui/switch.tsx'
+import { switchControl } from '../../../../registry/ui/switch.tsx'
 import { textarea } from '../../../../registry/ui/textarea.tsx'
 import { onToggleGroupChange, toggleGroup } from '../../../../registry/ui/toggle-group.tsx'
 import { barRadius, canvasStyles as s, DismissButton, space, SummaryRow, text } from './canvas-01-kit.tsx'
@@ -591,7 +591,7 @@ export function Preferences(handle: Handle<CanvasCardProps>) {
                 </label>
                 <p mix={field.description()}>Allow others to see your total stream count and listening activity</p>
               </div>
-              <Switch id="c01-public-statistics" defaultChecked />
+              <input type="checkbox" role="switch" id="c01-public-statistics" defaultChecked mix={switchControl()} />
             </div>
             {separated ? <hr mix={[field.separator(), styles.separatorTight]} /> : null}
             <div mix={field({ orientation: 'horizontal' })}>
@@ -601,7 +601,7 @@ export function Preferences(handle: Handle<CanvasCardProps>) {
                 </label>
                 <p mix={field.description()}>Monthly royalty reports and distribution updates</p>
               </div>
-              <Switch id="c01-email-notifications" defaultChecked />
+              <input type="checkbox" role="switch" id="c01-email-notifications" defaultChecked mix={switchControl()} />
             </div>
           </div>
         </div>
@@ -710,13 +710,19 @@ export function KitchenIsland(handle: Handle) {
         <h2 mix={card.title()}>Kitchen Island</h2>
         <div mix={card.description()}>Color Ambient</div>
         <div mix={card.action()}>
-          <Switch
+          <input
+            type="checkbox"
+            role="switch"
             aria-label="Kitchen Island lights"
             checked={enabled}
-            mix={on('change', (event) => {
-              enabled = (event.currentTarget as HTMLInputElement).checked
-              void handle.update()
-            })}
+            mix={[
+              switchControl(),
+              switchControl(),
+              on('change', (event) => {
+                enabled = (event.currentTarget as HTMLInputElement).checked
+                void handle.update()
+              }),
+            ]}
           />
         </div>
       </div>

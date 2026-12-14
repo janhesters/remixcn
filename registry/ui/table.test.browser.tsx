@@ -7,7 +7,7 @@ import type { TestContext } from 'remix/test'
 
 import { mountMixins } from '../../test/mixin-mount.tsx'
 import type { Within } from '../../test/mixin-mount.tsx'
-import { Checkbox } from './checkbox.tsx'
+import { checkbox } from './checkbox.tsx'
 import { table } from './table.tsx'
 
 // Browser tests run without theme.css, so the container sets the tokens it measures.
@@ -154,7 +154,7 @@ describe('Table in the browser', () => {
           <tbody mix={table.body()}>
             <tr data-state="selected" mix={table.row()}>
               <td mix={table.cell()}>
-                <Checkbox aria-label="Select INV001" />
+                <input type="checkbox" aria-label="Select INV001" mix={checkbox()} />
               </td>
               <td mix={table.cell()}>INV001</td>
             </tr>

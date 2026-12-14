@@ -2,13 +2,16 @@
 // invoice whose checkbox, switches and radio group are read-only until
 // "Allow changes" is pressed. One box sits outside the form and joins it with
 // `form`, a switch outside it follows the page's own state, and a count shows
-// every change event the controls fire.
+// every change event the controls fire. The page owns each box's state: while
+// it's locked, a box has no name and a hidden input beside it submits its
+// value, as the server renders it before the entry runs. A reset puts the
+// state back to the defaults, so the hidden inputs follow the boxes.
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { Checkbox } from '#remixcn/ui/checkbox.tsx'
+import { checkbox } from '#remixcn/ui/checkbox.tsx'
 import { radio, radioGroup } from '#remixcn/ui/radio-group.tsx'
-import { Switch } from '#remixcn/ui/switch.tsx'
+import { switchControl } from '#remixcn/ui/switch.tsx'
 
 import * as styles from './styles.ts'
 
@@ -31,10 +34,32 @@ const buttonStyles = css({
   },
 })
 
+// The hidden input that submits a read-only box's value while it's checked.
+function mirror(locked: boolean, checked: boolean, name: string, form?: string) {
+  return locked && checked ? <input type="hidden" name={name} value="yes" form={form} /> : null
+}
+
 export const ReadOnlyInvoice = clientEntry(import.meta.url, function ReadOnlyInvoice(handle: Handle) {
   let locked = true
   let autopay = true
+  let paid = true
+  let reminders = false
+  let archived = true
   let changes = 0
+
+  function reset() {
+    paid = true
+    reminders = false
+    archived = true
+    handle.update()
+  }
+
+  function follow(set: (checked: boolean) => void) {
+    return on<HTMLInputElement, 'change'>('change', (event) => {
+      set(event.currentTarget.checked)
+      handle.update()
+    })
+  }
 
   return () => (
     <div
@@ -46,15 +71,38 @@ export const ReadOnlyInvoice = clientEntry(import.meta.url, function ReadOnlyInv
         }),
       ]}
     >
-      <form id="locked-invoice" method="get" action="/submitted" aria-label="Locked invoice" mix={formStyles}>
+      <form
+        id="locked-invoice"
+        method="get"
+        action="/submitted"
+        aria-label="Locked invoice"
+        mix={[formStyles, on('reset', reset)]}
+      >
         <div mix={styles.row}>
-          <Checkbox id="locked-paid" name="paid" value="yes" defaultChecked readOnly={locked} />
+          <input
+            type="checkbox"
+            id="locked-paid"
+            name={locked ? undefined : 'paid'}
+            value="yes"
+            checked={paid}
+            mix={[checkbox({ readOnly: locked }), follow((checked) => (paid = checked))]}
+          />
+          {mirror(locked, paid, 'paid')}
           <label for="locked-paid" mix={styles.label}>
             Paid
           </label>
         </div>
         <div mix={styles.row}>
-          <Switch id="locked-reminders" name="reminders" value="yes" readOnly={locked} />
+          <input
+            type="checkbox"
+            role="switch"
+            id="locked-reminders"
+            name={locked ? undefined : 'reminders'}
+            value="yes"
+            checked={reminders}
+            mix={[switchControl({ readOnly: locked }), follow((checked) => (reminders = checked))]}
+          />
+          {mirror(locked, reminders, 'reminders')}
           <label for="locked-reminders" mix={styles.label}>
             Send reminders
           </label>
@@ -81,27 +129,27 @@ export const ReadOnlyInvoice = clientEntry(import.meta.url, function ReadOnlyInv
         </fieldset>
       </form>
       <div mix={styles.row}>
-        <Checkbox
+        <input
+          type="checkbox"
           id="locked-archived"
-          name="archived"
+          name={locked ? undefined : 'archived'}
           value="yes"
           form="locked-invoice"
-          defaultChecked
-          readOnly={locked}
+          checked={archived}
+          mix={[checkbox({ readOnly: locked }), follow((checked) => (archived = checked))]}
         />
+        {mirror(locked, archived, 'archived', 'locked-invoice')}
         <label for="locked-archived" mix={styles.label}>
           Archived, outside the form
         </label>
       </div>
       <div mix={styles.row}>
-        <Switch
+        <input
+          type="checkbox"
+          role="switch"
           id="locked-autopay"
           checked={autopay}
-          readOnly={locked}
-          mix={on('change', (event) => {
-            autopay = event.currentTarget.checked
-            handle.update()
-          })}
+          mix={[switchControl({ readOnly: locked }), follow((checked) => (autopay = checked))]}
         />
         <label for="locked-autopay" mix={styles.label}>
           Pay automatically

@@ -11,7 +11,7 @@ import { badge } from '#remixcn/ui/badge.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { menu, onMenuCheckedChange } from '#remixcn/ui/dropdown-menu.tsx'
 import { input } from '#remixcn/ui/input.tsx'
-import { Checkbox } from '#remixcn/ui/checkbox.tsx'
+import { checkbox } from '#remixcn/ui/checkbox.tsx'
 import { label } from '#remixcn/ui/label.tsx'
 import { onSelectChange, select } from '#remixcn/ui/select.tsx'
 import { toast } from '#remixcn/ui/sonner.tsx'
@@ -833,16 +833,19 @@ export function DataTable(handle: Handle<{ data: Section[] }>) {
                           ? [
                               <th key="select" scope="col" mix={table.head()}>
                                 <div mix={styles.center}>
-                                  <Checkbox
+                                  <input
+                                    type="checkbox"
                                     data-select-page=""
                                     aria-label="Select all rows on this page"
                                     checked={current.pageSelection === 'all'}
-                                    indeterminate={current.pageSelection === 'some'}
                                     disabled={!running || pageIds.length === 0}
-                                    mix={on('change', (event) => {
-                                      let ids = model().rows.map((row) => row.id)
-                                      void change(withDataTablePageSelected(state, ids, event.currentTarget.checked))
-                                    })}
+                                    mix={[
+                                      checkbox({ indeterminate: current.pageSelection === 'some' }),
+                                      on('change', (event) => {
+                                        let ids = model().rows.map((row) => row.id)
+                                        void change(withDataTablePageSelected(state, ids, event.currentTarget.checked))
+                                      }),
+                                    ]}
                                   />
                                 </div>
                               </th>,
@@ -880,14 +883,18 @@ export function DataTable(handle: Handle<{ data: Section[] }>) {
                               cell,
                               <td key="select" mix={table.cell()}>
                                 <div mix={styles.center}>
-                                  <Checkbox
+                                  <input
+                                    type="checkbox"
                                     data-select-row=""
                                     aria-label={`Select ${row.header}`}
                                     checked={selected}
                                     disabled={!running}
-                                    mix={on('change', (event) => {
-                                      void change(withDataTableRowSelected(state, id, event.currentTarget.checked))
-                                    })}
+                                    mix={[
+                                      checkbox(),
+                                      on('change', (event) => {
+                                        void change(withDataTableRowSelected(state, id, event.currentTarget.checked))
+                                      }),
+                                    ]}
                                   />
                                 </div>
                               </td>,

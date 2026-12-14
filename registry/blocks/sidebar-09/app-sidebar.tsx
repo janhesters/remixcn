@@ -9,7 +9,7 @@ import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { label } from '#remixcn/ui/label.tsx'
 import { getSidebarContext, Sidebar, sidebar } from '#remixcn/ui/sidebar.tsx'
 import type { SidebarProps } from '#remixcn/ui/sidebar.tsx'
-import { Switch } from '#remixcn/ui/switch.tsx'
+import { switchControl } from '#remixcn/ui/switch.tsx'
 import { tooltip } from '#remixcn/ui/tooltip.tsx'
 
 import {
@@ -344,13 +344,18 @@ export function AppSidebar(handle: Handle<SidebarProps>) {
                 </h2>
                 <label mix={[label(), styles.unreads]}>
                   <span>Unreads</span>
-                  <Switch
+                  <input
+                    type="checkbox"
+                    role="switch"
                     name="unread"
                     checked={unreadOnly}
-                    mix={on('change', (event) => {
-                      unreadOnly = event.currentTarget.checked
-                      handle.update()
-                    })}
+                    mix={[
+                      switchControl(),
+                      on('change', (event) => {
+                        unreadOnly = event.currentTarget.checked
+                        handle.update()
+                      }),
+                    ]}
                   />
                 </label>
               </div>
