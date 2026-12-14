@@ -5,7 +5,7 @@ import { A, Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'combobox',
   keywords: ['autocomplete', 'typeahead', 'search', 'filter', 'chips', 'multiple', 'async'],
-  usage: `import { Field, FieldLabel } from '#remixcn/ui/field.tsx'
+  usage: `import { field } from '#remixcn/ui/field.tsx'
 import {
   Combobox,
   ComboboxContent,
@@ -17,8 +17,8 @@ import {
 
 const frameworks = ['Next.js', 'SvelteKit', 'Nuxt.js', 'Remix', 'Astro']
 
-<Field>
-  <FieldLabel for="framework">Framework</FieldLabel>
+<div mix={field()}>
+  <label for="framework" mix={field.label()}>Framework</label>
   <Combobox name="framework" items={frameworks}>
     <ComboboxInput id="framework" placeholder="Select a framework" />
     <ComboboxContent>
@@ -32,7 +32,7 @@ const frameworks = ['Next.js', 'SvelteKit', 'Nuxt.js', 'Remix', 'Astro']
       </ComboboxList>
     </ComboboxContent>
   </Combobox>
-</Field>`,
+</div>`,
   usageNotes: () => (
     <P>
       The input's text is a search, never a value: typing filters <Code>items</Code>, and choosing an item writes its

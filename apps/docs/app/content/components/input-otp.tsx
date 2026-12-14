@@ -7,7 +7,7 @@ export const page = componentPage({
   keywords: ['one-time code', 'otp', 'verification code', 'pin', '2fa', 'slots'],
   usage: `import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot, REGEXP_ONLY_DIGITS } from '#remixcn/ui/input-otp.tsx'
 
-<FieldLabel for="code">Verification code</FieldLabel>
+<label for="code" mix={field.label()}>Verification code</label>
 <InputOTP id="code" name="code" maxLength={6} pattern={REGEXP_ONLY_DIGITS} required>
   <InputOTPGroup>
     <InputOTPSlot index={0} />

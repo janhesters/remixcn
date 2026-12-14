@@ -27,11 +27,12 @@ From a checkout of this repository, copy each file below to the same path in you
 | `registry/ui/input.tsx` | `app/ui/public/components/ui/input.tsx` |
 | `registry/ui/label.tsx` | `app/ui/public/components/ui/label.tsx` |
 | `registry/ui/native-select.tsx` | `app/ui/public/components/ui/native-select.tsx` |
-| `registry/ui/separator.tsx` | `app/ui/public/components/ui/separator.tsx` |
 | `registry/ui/textarea.tsx` | `app/ui/public/components/ui/textarea.tsx` |
 | `registry/lib/aria.ts` | `app/ui/public/lib/aria.ts` |
+| `registry/lib/field-mixins.ts` | `app/ui/public/lib/field-mixins.ts` |
+| `registry/lib/field-wiring.tsx` | `app/ui/public/lib/field-wiring.tsx` |
 | `registry/lib/icons.tsx` | `app/ui/public/lib/icons.tsx` |
-| `registry/lib/separator-mixins.ts` | `app/ui/public/lib/separator-mixins.ts` |
+| `registry/lib/state.ts` | `app/ui/public/lib/state.ts` |
 | `registry/lib/styles.ts` | `app/ui/public/lib/styles.ts` |
 | `registry/lib/theme.css` | `app/ui/public/lib/theme.css` |
 | `LICENSE` | `app/ui/public/lib/remixcn/LICENSE` |
@@ -69,7 +70,7 @@ import { InvoiceForm } from './ui/public/components/form.tsx'
 
 Three places hold the form. Change them together.
 
-1. **Fields** live in `form.tsx`. Each field is a `Field` with a `FieldLabel`, the control and a `FieldError`, and the `control(name, 'hint')` helper gives the control its stable id, `name`, `aria-invalid` and `aria-describedby`. To add a field, add its name to `invoiceFormFields`, render it like its neighbors, and give the browser what it can check: `required`, `type`, `min`, `maxLength` or `pattern`. Ids come from the name, such as `invoice-form-email`, `invoice-form-email-hint` and `invoice-form-email-error`, so they're the same on the server and in the browser.
+1. **Fields** live in `form.tsx`. Each field is a `<div mix={field()}>` with a `<label mix={field.label()}>`, the control and a `FieldError`, and the `control(name, 'hint')` helper gives the control its stable id, `name`, `aria-invalid` and `aria-describedby`. To add a field, add its name to `invoiceFormFields`, render it like its neighbors, and give the browser what it can check: `required`, `type`, `min`, `maxLength` or `pattern`. Ids come from the name, such as `invoice-form-email`, `invoice-form-email-hint` and `invoice-form-email-error`, so they're the same on the server and in the browser.
 2. **Server validation** lives in your app, outside the installed file, as in `test/fixtures/form/invoice.ts`. Check every field again with the browser's own rules, since a request can skip the browser's checks: the fixture also refuses an amount off the field's 0.05 step and a day that doesn't exist, such as 2026-02-30. Then add the rules only the server knows, such as an approval limit. Group the issues by field for `errors`, and keep a failure that isn't one field's fault, such as a closed account, for `formError`.
 3. **Submit handling** lives in your route's action, as in `test/fixtures/form/server.tsx`:
 
@@ -93,7 +94,7 @@ The fixture keeps its invoices in memory and puts the invoice number in the redi
 - **Without JavaScript.** The browser checks the required fields, the email type, the minimum amount, the date and the note's length before it sends the form. The server renders a refused post with the values, `aria-invalid="true"`, the error ids in `aria-describedby`, and `autofocus` on the first field it rejected. Reset returns each field to what the server rendered. A save redirects to the page with its notice and an empty form.
 - **With JavaScript.** Remix's runtime posts the form and renders the action's answer in place, also after the redirect. The form listens for `invalid` in the capture phase and shows the browser's message in the field's `FieldError` instead of the browser's bubble. It focuses the first invalid field, or the first field the server rejected. While you type, a shown message follows the field's current problem, such as an empty email that now lacks its domain, and it clears as soon as the field is valid. Reset drops the browser's messages. After a save, the form empties itself.
 - **Before hydration.** What the user typed or picked stays. Remix replays an `input` event for each field edited before hydration, so the form counts those edits, and a fix typed before the script ran also clears that field's server error. A choice in the currency's Native Select stays too: since Remix 3.3, hydration keeps a select's options as the server rendered them, with the user's choice, so it doesn't jump back to its `defaultValue`.
-- **Errors.** A field error is a `FieldError`, a `role="alert"` with an icon and text, named in the control's `aria-describedby`, and the Field and control are invalid together. An error for the whole form is a destructive Alert named in the form's `aria-describedby`, and no field turns invalid. A saved notice is a `role="status"` Alert.
+- **Errors.** A field error is a `FieldError`, a `role="alert"` with an icon and text, named in the control's `aria-describedby`, and the field and control are invalid together. An error for the whole form is a destructive Alert named in the form's `aria-describedby`, and no field turns invalid. A saved notice is a `role="status"` Alert.
 
 ## Source and behavior map
 
@@ -101,7 +102,7 @@ The fixture keeps its invoices in memory and puts the invoice number in the redi
 | --- | --- | --- |
 | `useForm()` with `zodResolver(formSchema)` | Native constraints in the browser, `remix/data-schema` in the action | The browser checks before a post; the action checks every post again |
 | `<Controller>` and `field.onChange` | Uncontrolled controls with `name` and `defaultValue` | The browser owns the values, so the form submits and resets without a script |
-| `data-invalid={fieldState.invalid}`, `aria-invalid` | `Field invalid` and `aria-invalid` from `fieldErrorMessages()` | Both come from the same messages |
+| `data-invalid={fieldState.invalid}`, `aria-invalid` | `field({ invalid })` and `aria-invalid` from `fieldErrorMessages()` | Both come from the same messages |
 | `<FieldError errors={[fieldState.error]} />` | `FieldError errors={…}`, with `describedBy()` | `aria-describedby` names only errors that are shown |
 | `form.handleSubmit(onSubmit)` and a toast | The action's `303` redirect and a `notice` Alert | Post, redirect, get: a reload doesn't post again |
 | `form.reset()` | A native reset button | The client entry drops its messages on `reset` |

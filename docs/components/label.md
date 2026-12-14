@@ -19,12 +19,12 @@ import { label } from '#remixcn/ui/label.tsx'
 
 ### `label()`
 
-Takes no options and returns the look's rule, then `data-slot="label"`, unless you set your own. The label dims to half opacity right after a disabled control, around one, inside a disabled `<fieldset>`, and inside a `Field` marked `disabled`.
+Takes no options and returns the look's rule, then `data-slot="label"`, unless you set your own. The label dims to half opacity right after a disabled control, around one, inside a disabled `<fieldset>`, and inside a `field({ disabled: true })`.
 
 ## Composition
 
 - Point `for` at the control's id, or put the control inside the label. Either way a click focuses or toggles the control, and the label's text names it.
-- Inside a Field, use [FieldLabel](./field.md), which adds the field's layout and choice cards.
+- Inside a field, use [field.label()](./field.md), which adds the field's layout and choice cards.
 
 ## Source and behavior map
 

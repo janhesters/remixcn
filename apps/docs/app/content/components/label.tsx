@@ -11,8 +11,8 @@ export const page = componentPage({
 <input id="username" name="username" />`,
   usageNotes: () => (
     <P>
-      Point <Code>for</Code> at the control's id, or put the control inside the label. Inside a Field, use{' '}
-      <Code>FieldLabel</Code>, which adds the field's layout.
+      Point <Code>for</Code> at the control's id, or put the control inside the label. Inside a field, use{' '}
+      <Code>field.label()</Code>, which adds the field's layout to <Code>label()</Code>.
     </P>
   ),
   examples: {

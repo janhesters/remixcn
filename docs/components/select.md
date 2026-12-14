@@ -9,7 +9,7 @@ A button that shows the chosen value and opens a list of items to choose from. T
 ## Usage
 
 ```tsx
-import { Field, FieldLabel } from '#remixcn/ui/field.tsx'
+import { field } from '#remixcn/ui/field.tsx'
 import {
   Select,
   SelectContent,
@@ -20,8 +20,8 @@ import {
   SelectValue,
 } from '#remixcn/ui/select.tsx'
 
-<Field>
-  <FieldLabel for="fruit">Favorite fruit</FieldLabel>
+<div mix={field()}>
+  <label for="fruit" mix={field.label()}>Favorite fruit</label>
   <Select name="fruit" defaultValue="banana">
     <SelectTrigger id="fruit">
       <SelectValue placeholder="Select a fruit" />
@@ -34,7 +34,7 @@ import {
       </SelectGroup>
     </SelectContent>
   </Select>
-</Field>
+</div>
 ```
 
 The parts run in the browser inside your client entry: they take your mixins and functions, which can't cross from the server into an entry. Put the select in a component you mark with `clientEntry(...)`, as the examples do. A select the page renders outside any client entry stays a native select.
