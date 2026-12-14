@@ -5,36 +5,36 @@ import { Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'navigation-menu',
   keywords: ['nav', 'site navigation', 'header', 'mega menu', 'links', 'disclosure'],
-  usage: `import {
-  NavigationMenu,
-  NavigationMenuContent,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  NavigationMenuTrigger,
-  navigationMenuTriggerStyle,
-} from '#remixcn/ui/navigation-menu.tsx'
+  usage: `import { navMenu } from '#remixcn/ui/navigation-menu.tsx'
 
-<NavigationMenu aria-label="Main">
-  <NavigationMenuList>
-    <NavigationMenuItem>
-      <NavigationMenuTrigger>Reports</NavigationMenuTrigger>
-      <NavigationMenuContent>
-        <NavigationMenuLink href="/reports/revenue" active>Revenue</NavigationMenuLink>
-        <NavigationMenuLink href="/reports/tax">Tax</NavigationMenuLink>
-      </NavigationMenuContent>
-    </NavigationMenuItem>
-    <NavigationMenuItem>
-      <NavigationMenuLink href="/settings" mix={navigationMenuTriggerStyle()}>
-        Settings
-      </NavigationMenuLink>
-    </NavigationMenuItem>
-  </NavigationMenuList>
-</NavigationMenu>`,
+<navMenu.Context>
+  <nav aria-label="Main" mix={navMenu.root()}>
+    <ul mix={navMenu.list()}>
+      <li>
+        <a href="/reports" mix={navMenu.trigger({ value: 'reports' })}>Reports</a>
+        <navMenu.Portal>
+          <div mix={navMenu.content({ value: 'reports' })}>
+            <a href="/reports/revenue" mix={navMenu.link({ active: true })}>Revenue</a>
+            <a href="/reports/tax" mix={navMenu.link()}>Tax</a>
+          </div>
+        </navMenu.Portal>
+      </li>
+      <li>
+        <a href="/settings" mix={[navMenu.link(), navMenu.triggerStyle()]}>Settings</a>
+      </li>
+    </ul>
+    <div mix={navMenu.viewport()} />
+  </nav>
+</navMenu.Context>`,
   usageNotes: () => (
     <P>
-      It's no ARIA menu: the links stay links in the tab order, and each panel is a disclosure its button controls. Give
-      the link to the current page <Code>active</Code>. Render it inside your client entry for hover and the arrow keys.
+      It's no ARIA menu: the links stay links in the tab order, and each panel is a disclosure its button controls. You
+      render the <Code>{'<nav>'}</Code>, the list, each button and panel, and give them the roles of{' '}
+      <Code>navMenu</Code>; a button and its panel share a <Code>value</Code>. Make the button a link to its section's
+      page, as Reports is here, and it goes there until the script runs, or use a <Code>{'<button>'}</Code>, which opens
+      its panel natively. <Code>navMenu.viewport()</Code> gives the open panels one shared surface that takes each
+      panel's size; leave it out for a surface per panel. Give the link to the current page <Code>active</Code>, and
+      render it inside your client entry for hover and the arrow keys.
     </P>
   ),
   examples: {
@@ -62,8 +62,9 @@ export const page = componentPage({
   ),
   withoutJavaScript: () => (
     <P>
-      Panels stay in the document while closed, so their links are in the server HTML. Without a script, the links work
-      and each button opens its panel natively.
+      Panels stay in the document while closed, so their links are in the server HTML. Without a script, every link
+      works, a button that's a link goes to its section's page, and a <Code>{'<button>'}</Code> opens its panel
+      natively.
     </P>
   ),
 })
