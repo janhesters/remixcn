@@ -12,17 +12,18 @@ const people = [
 export const page = componentPage({
   name: 'checkbox',
   keywords: ['check', 'tick', 'select all', 'indeterminate', 'mixed', 'boolean'],
-  usage: `import { Checkbox } from '#remixcn/ui/checkbox.tsx'
+  usage: `import { checkbox } from '#remixcn/ui/checkbox.tsx'
 
 <label>
-  <Checkbox name="terms" value="yes" required />
-  Accept the terms
-</label>`,
+  <input type="checkbox" name="terms" mix={checkbox({ uncheckedValue: 'no' })} /> Accept terms
+</label>
+<input type="checkbox" aria-label="Select all" mix={checkbox({ indeterminate: true })} />`,
   usageNotes: () => (
     <P>
-      Checkbox is a native <Code>{'<input type="checkbox">'}</Code>. Put it in a <Code>{'<label>'}</Code>, or point a
-      label's <Code>for</Code> at its <Code>id</Code>, and listen to its native <Code>change</Code> event with{' '}
-      <Code>on()</Code>.
+      <Code>checkbox()</Code> goes on the native <Code>{'<input type="checkbox">'}</Code> you render, and draws its
+      check and mixed state on the input itself. Put it in a <Code>{'<label>'}</Code>, or point a label's{' '}
+      <Code>for</Code> at its <Code>id</Code>, and listen to its native <Code>change</Code> event with <Code>on()</Code>{' '}
+      in the same <Code>mix</Code>.
     </P>
   ),
   examples: {
@@ -49,8 +50,8 @@ export const page = componentPage({
     <List>
       <li>The native input carries the checkbox role, its name from the label, and its checked state.</li>
       <li>
-        <Code>indeterminate</Code> sets the input's mixed state, which the browser announces. The form still submits the{' '}
-        <Code>checked</Code> value.
+        The <Code>indeterminate</Code> option sets the input's mixed state, which the browser announces. The form still
+        submits the <Code>checked</Code> value.
       </li>
       <li>
         Mark an invalid box with <Code>aria-invalid="true"</Code> and point <Code>aria-describedby</Code> at its error.
@@ -66,14 +67,16 @@ export const page = componentPage({
       validation are the browser's own. An unchecked box submits nothing, so read a missing name as "off" on the server,
       or set <Code>uncheckedValue</Code>: the form then submits that value under the box's name while it's unchecked,
       from its state when the form builds its data. An empty string is a value too, and a disabled or unnamed box still
-      submits nothing.
+      submits nothing. A <Code>readOnly</Code> box takes no name: render a hidden input beside it with the name and the
+      value it submits.
     </P>
   ),
   withoutJavaScript: () => (
     <P>
-      Everything works before any script runs, apart from the mixed state and <Code>uncheckedValue</Code>. HTML has no
-      attribute for the mixed state, so the box shows its checked value until the browser sets the property, and an
-      unchecked box submits its unchecked value only once the browser runs it, unless it's read-only.
+      Everything works before any script runs, apart from the mixed state, <Code>uncheckedValue</Code> and{' '}
+      <Code>readOnly</Code>. HTML has no attribute for the mixed state, so the box shows its checked value until the
+      browser sets the property, an unchecked box submits its unchecked value only once the browser runs it, and a
+      read-only box stays disabled until then, while the hidden input beside it submits its value.
     </P>
   ),
 })
