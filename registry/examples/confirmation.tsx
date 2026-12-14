@@ -6,7 +6,7 @@ import { clientEntry, css, on, ref } from 'remix/component'
 import type { Handle, MixValue, RemixNode } from 'remix/component'
 
 import { CheckIcon, XIcon } from '#remixcn/lib/icons.tsx'
-import { Bubble, BubbleContent } from '#remixcn/ui/bubble.tsx'
+import { bubble } from '#remixcn/ui/bubble.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from '#remixcn/ui/item.tsx'
 import { Message, MessageContent } from '#remixcn/ui/message.tsx'
@@ -288,9 +288,9 @@ export const ConfirmationDemo = clientEntry(import.meta.url, function Confirmati
       {phase === 'idle' ? null : (
         <Message align="end">
           <MessageContent>
-            <Bubble align="end" variant="muted">
-              <BubbleContent>{demoQuestion}</BubbleContent>
-            </Bubble>
+            <div mix={bubble({ align: 'end', variant: 'muted' })}>
+              <div mix={bubble.content()}>{demoQuestion}</div>
+            </div>
           </MessageContent>
         </Message>
       )}

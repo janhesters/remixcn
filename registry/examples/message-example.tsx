@@ -10,9 +10,9 @@ import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { shimmer, visuallyHidden } from '#remixcn/lib/styles.ts'
 import { attachment } from '#remixcn/ui/attachment.tsx'
 import { avatar } from '#remixcn/ui/avatar.tsx'
-import { Bubble, BubbleContent, BubbleGroup, BubbleReactions } from '#remixcn/ui/bubble.tsx'
+import { bubble } from '#remixcn/ui/bubble.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import { Marker, MarkerContent, MarkerIcon } from '#remixcn/ui/marker.tsx'
+import { marker } from '#remixcn/ui/marker.tsx'
 import {
   Message,
   MessageAvatar,
@@ -141,9 +141,9 @@ export const MessageDemo = clientEntry(import.meta.url, function MessageDemo() {
           </span>
         </MessageAvatar>
         <MessageContent>
-          <Bubble>
-            <BubbleContent>Deploying to prod real quick.</BubbleContent>
-          </Bubble>
+          <div mix={bubble()}>
+            <div mix={bubble.content()}>Deploying to prod real quick.</div>
+          </div>
         </MessageContent>
       </Message>
       <Message>
@@ -154,9 +154,9 @@ export const MessageDemo = clientEntry(import.meta.url, function MessageDemo() {
           </span>
         </MessageAvatar>
         <MessageContent>
-          <Bubble variant="muted">
-            <BubbleContent>It's 4:55 PM. On a Friday.</BubbleContent>
-          </Bubble>
+          <div mix={bubble({ variant: 'muted' })}>
+            <div mix={bubble.content()}>It's 4:55 PM. On a Friday.</div>
+          </div>
         </MessageContent>
       </Message>
       <Message align="end">
@@ -167,9 +167,9 @@ export const MessageDemo = clientEntry(import.meta.url, function MessageDemo() {
           </span>
         </MessageAvatar>
         <MessageContent>
-          <Bubble>
-            <BubbleContent>It's a one-line change.</BubbleContent>
-          </Bubble>
+          <div mix={bubble()}>
+            <div mix={bubble.content()}>It's a one-line change.</div>
+          </div>
           <MessageFooter>Delivered</MessageFooter>
         </MessageContent>
       </Message>
@@ -181,24 +181,24 @@ export const MessageDemo = clientEntry(import.meta.url, function MessageDemo() {
           </span>
         </MessageAvatar>
         <MessageContent>
-          <BubbleGroup>
-            <Bubble variant="muted">
-              <BubbleContent>It's always a one-line change 😭.</BubbleContent>
-            </Bubble>
-            <Bubble variant="muted">
-              <BubbleContent>Alright, let me take a look.</BubbleContent>
-              <BubbleReactions role="img" aria-label="Reactions: thumbs up">
+          <div mix={bubble.group()}>
+            <div mix={bubble({ variant: 'muted' })}>
+              <div mix={bubble.content()}>It's always a one-line change 😭.</div>
+            </div>
+            <div mix={bubble({ variant: 'muted' })}>
+              <div mix={bubble.content()}>Alright, let me take a look.</div>
+              <div role="img" aria-label="Reactions: thumbs up" mix={bubble.reactions()}>
                 <span>👍</span>
-              </BubbleReactions>
-            </Bubble>
-          </BubbleGroup>
+              </div>
+            </div>
+          </div>
         </MessageContent>
       </Message>
-      <Marker role="status">
-        <MarkerContent mix={shimmerStyles}>
+      <div role="status" mix={marker()}>
+        <span mix={[marker.content(), shimmerStyles]}>
           <strong mix={mediumStyles}>Oliver</strong> is typing...
-        </MarkerContent>
-      </Marker>
+        </span>
+      </div>
     </div>
   )
 })
@@ -218,9 +218,9 @@ export const MessageWithAvatar = clientEntry(import.meta.url, function MessageWi
           </span>
         </MessageAvatar>
         <MessageContent>
-          <Bubble variant="muted">
-            <BubbleContent>The build failed during dependency installation.</BubbleContent>
-          </Bubble>
+          <div mix={bubble({ variant: 'muted' })}>
+            <div mix={bubble.content()}>The build failed during dependency installation.</div>
+          </div>
         </MessageContent>
       </Message>
       <Message align="end">
@@ -231,9 +231,9 @@ export const MessageWithAvatar = clientEntry(import.meta.url, function MessageWi
           </span>
         </MessageAvatar>
         <MessageContent>
-          <Bubble>
-            <BubbleContent>Can you share the exact error?</BubbleContent>
-          </Bubble>
+          <div mix={bubble()}>
+            <div mix={bubble.content()}>Can you share the exact error?</div>
+          </div>
         </MessageContent>
       </Message>
       <Message>
@@ -244,17 +244,17 @@ export const MessageWithAvatar = clientEntry(import.meta.url, function MessageWi
           </span>
         </MessageAvatar>
         <MessageContent>
-          <BubbleGroup>
-            <Bubble variant="muted">
-              <BubbleContent>Here's the error from the logs</BubbleContent>
-            </Bubble>
-            <Bubble variant="muted">
-              <BubbleContent>
+          <div mix={bubble.group()}>
+            <div mix={bubble({ variant: 'muted' })}>
+              <div mix={bubble.content()}>Here's the error from the logs</div>
+            </div>
+            <div mix={bubble({ variant: 'muted' })}>
+              <div mix={bubble.content()}>
                 Something went wrong with the build. The libraries are not installed correctly. Try running the build
                 again.
-              </BubbleContent>
-            </Bubble>
-          </BubbleGroup>
+              </div>
+            </div>
+          </div>
         </MessageContent>
       </Message>
     </div>
@@ -269,9 +269,9 @@ export const MessageGroupExample = clientEntry(import.meta.url, function Message
         <Message>
           <MessageAvatar />
           <MessageContent>
-            <Bubble variant="muted">
-              <BubbleContent>I checked the registry addresses.</BubbleContent>
-            </Bubble>
+            <div mix={bubble({ variant: 'muted' })}>
+              <div mix={bubble.content()}>I checked the registry addresses.</div>
+            </div>
           </MessageContent>
         </Message>
         <Message>
@@ -282,9 +282,9 @@ export const MessageGroupExample = clientEntry(import.meta.url, function Message
             </span>
           </MessageAvatar>
           <MessageContent>
-            <Bubble variant="muted">
-              <BubbleContent>The component and example JSON now live under the UI registry.</BubbleContent>
-            </Bubble>
+            <div mix={bubble({ variant: 'muted' })}>
+              <div mix={bubble.content()}>The component and example JSON now live under the UI registry.</div>
+            </div>
           </MessageContent>
         </Message>
       </MessageGroup>
@@ -299,16 +299,16 @@ export function MessageHeaderFooter() {
       <Message>
         <MessageContent>
           <MessageHeader>Olivia</MessageHeader>
-          <Bubble variant="muted">
-            <BubbleContent>I already checked the logs.</BubbleContent>
-          </Bubble>
+          <div mix={bubble({ variant: 'muted' })}>
+            <div mix={bubble.content()}>I already checked the logs.</div>
+          </div>
         </MessageContent>
       </Message>
       <Message align="end">
         <MessageContent>
-          <Bubble>
-            <BubbleContent>Send the report to the team. Ping @shadcn if you need help.</BubbleContent>
-          </Bubble>
+          <div mix={bubble()}>
+            <div mix={bubble.content()}>Send the report to the team. Ping @shadcn if you need help.</div>
+          </div>
           <MessageFooter>
             <div>
               Read <span mix={plainStyles}>Yesterday</span>
@@ -373,9 +373,9 @@ export const MessageActions = clientEntry(import.meta.url, function MessageActio
       <div mix={columnStyles}>
         <Message>
           <MessageContent>
-            <Bubble variant="muted">
-              <BubbleContent>{reply}</BubbleContent>
-            </Bubble>
+            <div mix={bubble({ variant: 'muted' })}>
+              <div mix={bubble.content()}>{reply}</div>
+            </div>
             <MessageFooter>
               <button aria-label={copyLabel} title={copyLabel} mix={[button({ variant: 'ghost', size: 'icon' }), copy]}>
                 {copied === 'copied' ? <CheckIcon /> : <CopyIcon />}
@@ -404,9 +404,9 @@ export const MessageActions = clientEntry(import.meta.url, function MessageActio
         </Message>
         <Message align="end">
           <MessageContent>
-            <Bubble>
-              <BubbleContent>Okay drop me a link. Taking a look...</BubbleContent>
-            </Bubble>
+            <div mix={bubble()}>
+              <div mix={bubble.content()}>Okay drop me a link. Taking a look...</div>
+            </div>
             <MessageFooter mix={gapStyles}>
               <span role="status" mix={delivery === 'failed' ? failedTextStyles : plainStyles}>
                 {delivery === 'failed' ? 'Failed to send' : delivery === 'sending' ? 'Sending…' : 'Delivered'}
@@ -450,16 +450,16 @@ export function MessageAttachment() {
               <img src={workspaceImage} alt="Workspace" mix={attachment.image()} />
             </div>
           </div>
-          <Bubble>
-            <BubbleContent>Here's the image. Can you add it to the PDF? Use it for the cover page.</BubbleContent>
-          </Bubble>
+          <div mix={bubble()}>
+            <div mix={bubble.content()}>Here's the image. Can you add it to the PDF? Use it for the cover page.</div>
+          </div>
         </MessageContent>
       </Message>
       <Message>
         <MessageContent>
-          <Bubble variant="muted">
-            <BubbleContent>Done. Here's the PDF with the image added as the cover page.</BubbleContent>
-          </Bubble>
+          <div mix={bubble({ variant: 'muted' })}>
+            <div mix={bubble.content()}>Done. Here's the PDF with the image added as the cover page.</div>
+          </div>
           <div mix={attachment()}>
             <div mix={attachment.media()}>
               <FileTextIcon />
@@ -482,9 +482,9 @@ export function MessageAttachment() {
       </Message>
       <Message align="end">
         <MessageContent>
-          <Bubble>
-            <BubbleContent>Thanks. Looks good.</BubbleContent>
-          </Bubble>
+          <div mix={bubble()}>
+            <div mix={bubble.content()}>Thanks. Looks good.</div>
+          </div>
         </MessageContent>
       </Message>
     </div>
@@ -497,19 +497,19 @@ export function MessageDefault() {
     <div mix={threadStyles}>
       <Message align="end">
         <MessageContent>
-          <Bubble>
-            <BubbleContent>Can you summarize why the March export missed two invoices?</BubbleContent>
-          </Bubble>
+          <div mix={bubble()}>
+            <div mix={bubble.content()}>Can you summarize why the March export missed two invoices?</div>
+          </div>
         </MessageContent>
       </Message>
       <Message>
         <MessageContent>
-          <Bubble variant="ghost">
-            <BubbleContent>
+          <div mix={bubble({ variant: 'ghost' })}>
+            <div mix={bubble.content()}>
               Both invoices were archived before the export ran, and the export skipped archived invoices. I added them
               to the filter and reran it; the totals match the ledger now.
-            </BubbleContent>
-          </Bubble>
+            </div>
+          </div>
         </MessageContent>
       </Message>
     </div>
@@ -538,9 +538,9 @@ export function MessageGroupChat() {
               <span>{message.sender}</span>
               <time mix={timeStyles}>{message.time}</time>
             </MessageHeader>
-            <Bubble variant={message.align === 'end' ? 'default' : 'secondary'}>
-              <BubbleContent>{message.text}</BubbleContent>
-            </Bubble>
+            <div mix={bubble({ variant: message.align === 'end' ? 'default' : 'secondary' })}>
+              <div mix={bubble.content()}>{message.text}</div>
+            </div>
           </MessageContent>
         </Message>
       ))}
@@ -575,25 +575,25 @@ export const MessageStatus = clientEntry(import.meta.url, function MessageStatus
     <div mix={threadStyles}>
       <Message align="end">
         <MessageContent>
-          <Bubble>
-            <BubbleContent>Why did the last deploy fail?</BubbleContent>
-          </Bubble>
+          <div mix={bubble()}>
+            <div mix={bubble.content()}>Why did the last deploy fail?</div>
+          </div>
         </MessageContent>
       </Message>
       <Message>
         <MessageContent>
-          <Marker role="status">
-            <MarkerIcon>{step === 'checking' ? <Spinner decorative /> : <CheckIcon />}</MarkerIcon>
-            <MarkerContent mix={step === 'checking' ? shimmerStyles : null}>
+          <div role="status" mix={marker()}>
+            <span mix={marker.icon()}>{step === 'checking' ? <Spinner decorative /> : <CheckIcon />}</span>
+            <span mix={[marker.content(), step === 'checking' ? shimmerStyles : null]}>
               {step === 'checking' ? 'Checking the logs…' : 'Checked the logs'}
-            </MarkerContent>
-          </Marker>
+            </span>
+          </div>
           {step === 'replied' ? (
-            <Bubble variant="ghost">
-              <BubbleContent>
+            <div mix={bubble({ variant: 'ghost' })}>
+              <div mix={bubble.content()}>
                 The build ran out of memory while it bundled the docs. A retry with more memory passed.
-              </BubbleContent>
-            </Bubble>
+              </div>
+            </div>
           ) : null}
         </MessageContent>
       </Message>
@@ -615,14 +615,14 @@ export function MessageUntrusted() {
     <Message mix={reactionRoomStyles}>
       <MessageContent>
         <MessageHeader>{'<b onmouseover="alert(1)">Mallory</b>'}</MessageHeader>
-        <Bubble variant="secondary">
-          <BubbleContent mix={preWrapStyles}>
+        <div mix={bubble({ variant: 'secondary' })}>
+          <div mix={[bubble.content(), preWrapStyles]}>
             {'<script>alert("owned")</script>\n<img src=x onerror="alert(1)">'}
-          </BubbleContent>
-          <BubbleReactions role="img" aria-label={'Reactions: <i>1</i>'}>
+          </div>
+          <div role="img" aria-label={'Reactions: <i>1</i>'} mix={bubble.reactions()}>
             <span>{'<i>1</i>'}</span>
-          </BubbleReactions>
-        </Bubble>
+          </div>
+        </div>
       </MessageContent>
     </Message>
   )
@@ -640,16 +640,16 @@ export function MessageRtl() {
         </MessageAvatar>
         <MessageContent>
           <MessageHeader>ليلى</MessageHeader>
-          <Bubble variant="secondary">
-            <BubbleContent>هل انتهى التصدير؟</BubbleContent>
-          </Bubble>
+          <div mix={bubble({ variant: 'secondary' })}>
+            <div mix={bubble.content()}>هل انتهى التصدير؟</div>
+          </div>
         </MessageContent>
       </Message>
       <Message align="end">
         <MessageContent>
-          <Bubble>
-            <BubbleContent>نعم، وأُضيفت الفاتورتان.</BubbleContent>
-          </Bubble>
+          <div mix={bubble()}>
+            <div mix={bubble.content()}>نعم، وأُضيفت الفاتورتان.</div>
+          </div>
           <MessageFooter>تم التسليم</MessageFooter>
         </MessageContent>
       </Message>

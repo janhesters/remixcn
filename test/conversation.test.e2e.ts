@@ -222,6 +222,37 @@ describe('Attachment, Bubble, Marker and Message examples', () => {
     assert.deepEqual(dialogs, [])
   })
 
+  it('serve bubbles and markers without JavaScript, with their looks, names and native links and buttons', async (t) => {
+    let { newContext } = await open(t, { hydrate: false })
+    let context = await newContext({ javaScriptEnabled: false })
+    let plain = await context.newPage()
+    await plain.goto('/')
+
+    let ghost = plain.locator('[data-example="bubble-plain"] [data-slot="bubble"]')
+    assert.equal(await ghost.getAttribute('data-variant'), 'ghost')
+    assert.equal(await ghost.locator('[data-slot="bubble-content"]').innerText(), 'Looks good')
+    assert.equal(await style(ghost.locator('[data-slot="bubble-content"]'), 'padding-left'), '0px')
+    let reactions = plain.locator('[data-example="bubble-demo"]').getByRole('img', { name: 'Reaction: thumbs up' })
+    assert.equal(await reactions.getAttribute('data-slot'), 'bubble-reactions')
+    assert.equal(await style(reactions, 'position'), 'absolute')
+    for (let reply of await plain.locator('[data-example="bubble-links-and-buttons"] button').all()) {
+      assert.equal(await reply.getAttribute('data-slot'), 'bubble-content')
+      assert.equal(await reply.getAttribute('type'), 'button')
+    }
+
+    let restored = plain.locator('[data-example="marker-plain"] [data-slot="marker"]')
+    assert.equal(await restored.getAttribute('data-variant'), 'default')
+    assert.equal(await restored.locator('[data-slot="marker-icon"]').getAttribute('aria-hidden'), 'true')
+    assert.equal(await restored.innerText(), 'Restored')
+    assert.equal(await style(restored, 'display'), 'flex')
+    let status = plain.locator('[data-example="marker-status"]').getByRole('status').first()
+    assert.equal(await status.getAttribute('data-slot'), 'marker')
+    let links = plain.locator('[data-example="marker-links-and-buttons"]')
+    assert.equal(await links.locator('a[data-slot="marker"]').getAttribute('href'), '#example-links-and-buttons')
+    assert.equal(await links.locator('button[data-slot="marker"]').getAttribute('type'), 'button')
+    assert.equal(await style(links.locator('button[data-slot="marker"]'), 'border-top-width'), '0px')
+  })
+
   it('remove a file and move focus to the next one, then to Restore, and restore every file', async (t) => {
     let { page } = await open(t)
     let files = example(page, 'attachment-files')

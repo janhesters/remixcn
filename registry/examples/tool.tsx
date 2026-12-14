@@ -7,7 +7,7 @@ import type { Handle, MixValue, RemixNode } from 'remix/component'
 
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
-import { Bubble, BubbleContent } from '#remixcn/ui/bubble.tsx'
+import { bubble } from '#remixcn/ui/bubble.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { codeBlock, CodeBlockContent } from '#remixcn/ui/code-block.tsx'
 import { Message, MessageContent } from '#remixcn/ui/message.tsx'
@@ -387,9 +387,9 @@ export const ToolDemo = clientEntry(import.meta.url, function ToolDemo(handle: H
         {started > 0 ? (
           <Message align="end">
             <MessageContent>
-              <Bubble align="end" variant="muted">
-                <BubbleContent>{demoQuestion}</BubbleContent>
-              </Bubble>
+              <div mix={bubble({ align: 'end', variant: 'muted' })}>
+                <div mix={bubble.content()}>{demoQuestion}</div>
+              </div>
             </MessageContent>
           </Message>
         ) : null}

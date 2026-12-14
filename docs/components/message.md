@@ -10,7 +10,7 @@ One row of a conversation: an avatar beside a header, the message surface, and a
 
 ```tsx
 import { avatar } from '#remixcn/ui/avatar.tsx'
-import { Bubble, BubbleContent } from '#remixcn/ui/bubble.tsx'
+import { bubble } from '#remixcn/ui/bubble.tsx'
 import { Message, MessageAvatar, MessageContent, MessageFooter, MessageHeader } from '#remixcn/ui/message.tsx'
 
 <Message>
@@ -21,9 +21,9 @@ import { Message, MessageAvatar, MessageContent, MessageFooter, MessageHeader } 
   </MessageAvatar>
   <MessageContent>
     <MessageHeader>Olivia</MessageHeader>
-    <Bubble variant="secondary">
-      <BubbleContent>How can I help you today?</BubbleContent>
-    </Bubble>
+    <div mix={bubble({ variant: 'secondary' })}>
+      <div mix={bubble.content()}>How can I help you today?</div>
+    </div>
     <MessageFooter>Delivered</MessageFooter>
   </MessageContent>
 </Message>

@@ -2,7 +2,7 @@
 
 A line of status, a note, or a labelled divider in a conversation, such as "Explored 4 files" or "Today".
 
-- Source: `registry/ui/marker.tsx`. Needs `registry/lib/theme.css` and `registry/lib/styles.ts`.
+- Source: `registry/ui/marker.tsx`, which delegates to `registry/lib/marker-mixin.ts`. Needs `registry/lib/theme.css` and `registry/lib/styles.ts`.
 - Examples: `registry/examples/marker-example.tsx`. Run them with `bun run conversation-examples`.
 - Upstream: shadcn/ui [`marker.tsx`](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/marker.tsx) and its [docs](https://ui.shadcn.com/docs/components/base/marker).
 
@@ -12,51 +12,58 @@ A line of status, a note, or a labelled divider in a conversation, such as "Expl
 import { css } from 'remix/component'
 
 import { shimmer } from '#remixcn/lib/styles.ts'
-import { Marker, MarkerContent, MarkerIcon, markerVariants } from '#remixcn/ui/marker.tsx'
+import { marker } from '#remixcn/ui/marker.tsx'
 import { Spinner } from '#remixcn/ui/spinner.tsx'
 
 const shimmering = css(shimmer())
 
-<Marker role="status">
-  <MarkerIcon>
+<div role="status" mix={marker()}>
+  <span mix={marker.icon()}>
     <Spinner decorative />
-  </MarkerIcon>
-  <MarkerContent mix={shimmering}>Checking the logs…</MarkerContent>
-</Marker>
+  </span>
+  <span mix={[marker.content(), shimmering]}>Checking the logs…</span>
+</div>
 
-<Marker variant="separator">
-  <MarkerContent>Today</MarkerContent>
-</Marker>
+<div mix={marker({ variant: 'separator' })}>
+  <span mix={marker.content()}>Today</span>
+</div>
 
-<a href="/pulls/42" mix={markerVariants()}>
-  <MarkerContent>View the pull request</MarkerContent>
+<a href="/pulls/42" mix={marker()}>
+  <span mix={marker.content()}>View the pull request</span>
 </a>
 ```
 
 ## API
 
-| Part | Renders | Notes |
-| --- | --- | --- |
-| `Marker` | `<div>` | `variant`: `'default'`, `'border'` or `'separator'`. No role; pass `role="status"` for one that changes while work runs |
-| `markerVariants(options?)` | Mixins | The marker look, `data-slot` and `data-variant` for a native `<a>` or `<button>`, in place of `render` |
-| `MarkerIcon` | `<span aria-hidden="true">` | A decorative icon, 1rem |
-| `MarkerContent` | `<span>` | The text. Long words break. In a separator, it's centered and wraps between the lines |
+Each mixin goes on an element you render and gives it its look's `css()` rule and its data attributes. A `data-slot` you set yourself stays. Remix orders each `css()` rule by where the page first renders it, not by its place in `mix`: a rule made for your element and mixed in after a role first renders after the look's, so it wins, but a rule that another element rendered first, such as a shared `css()` an earlier paragraph uses, loses. For a sure override, use the style attribute, a rule in `@layer app`, or a token such as `--muted-foreground`:
 
-Every part takes its native element's props and `mix`. `markerVariantNames` lists the variants. `shimmer()` in `registry/lib/styles.ts` is shadcn's `shimmer` utility as a style object. Its highlight sits between `--foreground` and `--muted-foreground`, so text on the page or a card keeps 4.5:1 through the sweep; set `--shimmer-color` for text on another surface.
+```tsx
+<div mix={marker()} style={{ color: 'var(--foreground)' }}>
+  <span mix={marker.content()}>Invoice sent</span>
+</div>
+```
+
+| Mixin | Options | Notes |
+| --- | --- | --- |
+| `marker(options?)` | `variant`: `'default'`, `'border'` or `'separator'` | On a `<div>`, or a native `<a>` or `<button>`, which keeps its role. No role; give one that changes while work runs `role="status"` |
+| `marker.icon()` | | A decorative 1rem icon, usually on a `<span>`, with `aria-hidden="true"` |
+| `marker.content()` | | The text, usually on a `<span>`. Long words break. In a separator, it's centered and wraps between the lines |
+
+`markerVariantNames` lists the variants. `shimmer()` in `registry/lib/styles.ts` is shadcn's `shimmer` utility as a style object. Its highlight sits between `--foreground` and `--muted-foreground`, so text on the page or a card keeps 4.5:1 through the sweep; set `--shimmer-color` for text on another surface.
 
 ## Composition
 
 - **Status.** For a step that runs, such as "Thinking…", set `role="status"`, so assistive technology announces each change, and mark the spinner `decorative`, since the text says the same.
 - **Labelled dividers.** Use the separator variant without a role. Its lines are decorative, and its text reads as ordinary content. Don't add `role="separator"`, which would hide the label.
 - **Icon only.** A marker without text needs a name, such as `role="img"` and `aria-label="Synced"`.
-- **Links and buttons.** Use `markerVariants()` on a native element. A link is underlined; a button drops its native box and shows a pointer.
+- **Links and buttons.** Use `marker()` on a native element. A link is underlined; a button drops its native box and shows a pointer.
 
 ## Source and behavior map
 
 | Upstream | RemixCN | Notes |
 | --- | --- | --- |
-| `Marker`, `MarkerIcon`, `MarkerContent`, `markerVariants` | Same names | `markerVariants()` returns mixins instead of class names |
-| `render` | `markerVariants()` | |
+| `Marker`, `MarkerIcon`, `MarkerContent`, `markerVariants` | `marker()`, `marker.icon()`, `marker.content()` on your own elements | Mixins instead of class names |
+| `render` | `marker()` on the native element | |
 | Separator `before:`/`after:` with `bg-border` | Pseudo-elements drawn with a top border | So forced colors keep them. Each keeps 1rem, so a long label wraps between visible lines |
 | Separator content `flex-none` | `flex: 0 1 auto` | So a long label wraps instead of overflowing |
 | Border `border-b pb-2` | Same, with a logical border | |

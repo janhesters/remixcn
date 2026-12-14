@@ -3,17 +3,17 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
 import { attributes, tags, text } from '../../test/html.ts'
-import { Marker, MarkerContent, MarkerIcon, markerVariantNames, markerVariants } from './marker.tsx'
+import { marker, markerVariantNames } from './marker.tsx'
 
-describe('Marker', () => {
-  it('renders a div with its icon and content, in order, and hides the icon from assistive technology', async () => {
+describe('marker()', () => {
+  it('gives the row, icon and content you render their data-slot, and hides the icon from assistive technology', async () => {
     let html = await renderToString(
-      <Marker>
-        <MarkerIcon>
+      <div mix={marker()}>
+        <span mix={marker.icon()}>
           <svg />
-        </MarkerIcon>
-        <MarkerContent>Explored 4 files</MarkerContent>
-      </Marker>,
+        </span>
+        <span mix={marker.content()}>Explored 4 files</span>
+      </div>,
     )
 
     assert.deepEqual(
@@ -28,23 +28,23 @@ describe('Marker', () => {
     assert.equal(text(html), 'Explored 4 files')
   })
 
-  it('renders each variant, and passes a role such as status through', async () => {
+  it('renders each variant, and keeps a role such as status that the caller sets', async () => {
     for (let variant of markerVariantNames) {
-      let marker = attributes(await renderToString(<Marker variant={variant} role="status" />), 'div')
+      let row = attributes(await renderToString(<div role="status" mix={marker({ variant })} />), 'div')
 
-      assert.equal(marker.get('data-variant'), variant)
-      assert.equal(marker.get('role'), 'status')
+      assert.equal(row.get('data-variant'), variant)
+      assert.equal(row.get('role'), 'status')
     }
   })
 
-  it('gives a native link or button the marker look and attributes, in place of render', async () => {
+  it('gives a native link or button the marker look and attributes, keeping its href and type', async () => {
     let html = await renderToString(
       <>
-        <a href="/files" mix={markerVariants()}>
-          <MarkerContent>View the files</MarkerContent>
+        <a href="/files" mix={marker()}>
+          <span mix={marker.content()}>View the files</span>
         </a>
-        <button type="button" mix={markerVariants({ variant: 'border' })}>
-          <MarkerContent>Show the steps</MarkerContent>
+        <button type="button" mix={marker({ variant: 'border' })}>
+          <span mix={marker.content()}>Show the steps</span>
         </button>
       </>,
     )
@@ -60,26 +60,28 @@ describe('Marker', () => {
 
   it('escapes text, so untrusted content never becomes markup', async () => {
     let html = await renderToString(
-      <Marker>
-        <MarkerContent>{'<img src=x onerror="alert(1)">'}</MarkerContent>
-      </Marker>,
+      <div mix={marker()}>
+        <span mix={marker.content()}>{'<img src=x onerror="alert(1)">'}</span>
+      </div>,
     )
 
     assert.equal(tags(html, 'img').length, 0)
     assert.equal(text(html), '<img src=x onerror="alert(1)">')
   })
 
-  it("keeps a caller's data-slot, attributes and mixins", async () => {
+  it("keeps a caller's data-slot, attributes and an icon the caller exposes", async () => {
     let html = await renderToString(
-      <Marker data-slot="checkpoint" id="restore" aria-label="Synced" variant="separator">
-        <MarkerIcon id="icon" />
-      </Marker>,
+      <div data-slot="checkpoint" id="restore" aria-label="Synced" mix={marker({ variant: 'separator' })}>
+        <span id="icon" aria-hidden="false" mix={marker.icon()} />
+      </div>,
     )
 
-    let marker = attributes(html, 'div')
-    assert.equal(marker.get('data-slot'), 'checkpoint')
-    assert.equal(marker.get('id'), 'restore')
-    assert.equal(marker.get('aria-label'), 'Synced')
+    let row = attributes(html, 'div')
+    assert.equal(row.get('data-slot'), 'checkpoint')
+    assert.equal(row.get('data-variant'), 'separator')
+    assert.equal(row.get('id'), 'restore')
+    assert.equal(row.get('aria-label'), 'Synced')
     assert.equal(attributes(html, 'span').get('id'), 'icon')
+    assert.equal(attributes(html, 'span').get('aria-hidden'), 'false')
   })
 })

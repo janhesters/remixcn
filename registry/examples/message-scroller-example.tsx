@@ -14,7 +14,7 @@ import type { Handle, RemixNode } from 'remix/component'
 
 import { ArrowDownIcon, Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
-import { Bubble, BubbleContent } from '#remixcn/ui/bubble.tsx'
+import { bubble } from '#remixcn/ui/bubble.tsx'
 import type { BubbleVariant } from '#remixcn/ui/bubble.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
@@ -30,7 +30,7 @@ import {
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '#remixcn/ui/empty.tsx'
 import { hoverCard } from '#remixcn/ui/hover-card.tsx'
 import { InputGroup, InputGroupAddon, InputGroupButton } from '#remixcn/ui/input-group.tsx'
-import { Marker, MarkerContent } from '#remixcn/ui/marker.tsx'
+import { marker } from '#remixcn/ui/marker.tsx'
 import { Message, MessageContent, MessageHeader } from '#remixcn/ui/message.tsx'
 import {
   getMessageScroller,
@@ -409,13 +409,13 @@ function ChatRow(
       >
         <Message align={user ? 'end' : 'start'}>
           <MessageContent>
-            <Bubble variant={user ? userVariant : assistantVariant}>
-              <BubbleContent mix={styles.paragraphs}>
+            <div mix={bubble({ variant: user ? userVariant : assistantVariant })}>
+              <div mix={[bubble.content(), styles.paragraphs]}>
                 {paragraphsOf(message.text).map((paragraph, index) => (
                   <p key={index}>{paragraph}</p>
                 ))}
-              </BubbleContent>
-            </Bubble>
+              </div>
+            </div>
           </MessageContent>
         </Message>
       </MessageScrollerItem>
@@ -816,9 +816,9 @@ function GroupChatRow(handle: Handle<{ item: GroupChatItem }>) {
     if (item.type === 'event') {
       return (
         <MessageScrollerItem messageId={item.id} scrollAnchor={item.scrollAnchor}>
-          <Marker variant="separator">
-            <MarkerContent>{item.text}</MarkerContent>
-          </Marker>
+          <div mix={marker({ variant: 'separator' })}>
+            <span mix={marker.content()}>{item.text}</span>
+          </div>
         </MessageScrollerItem>
       )
     }
@@ -828,9 +828,9 @@ function GroupChatRow(handle: Handle<{ item: GroupChatItem }>) {
         <Message align={own ? 'end' : 'start'}>
           <MessageContent>
             {own ? null : <MessageHeader>{item.sender}</MessageHeader>}
-            <Bubble variant={own ? 'muted' : item.role === 'assistant' ? 'ghost' : 'tinted'}>
-              <BubbleContent>{item.text}</BubbleContent>
-            </Bubble>
+            <div mix={bubble({ variant: own ? 'muted' : item.role === 'assistant' ? 'ghost' : 'tinted' })}>
+              <div mix={bubble.content()}>{item.text}</div>
+            </div>
           </MessageContent>
         </Message>
       </MessageScrollerItem>
@@ -1157,9 +1157,9 @@ export const MessageScrollerLoadHistory = clientEntry(
                     <ChatRow key={message.id} message={message} scrollAnchor={false} />
                   ))}
                   <MessageScrollerItem key="end" scrollAnchor={false}>
-                    <Marker variant="separator">
-                      <MarkerContent>End of Conversation</MarkerContent>
-                    </Marker>
+                    <div mix={marker({ variant: 'separator' })}>
+                      <span mix={marker.content()}>End of Conversation</span>
+                    </div>
                   </MessageScrollerItem>
                 </MessageScrollerContent>
               </MessageScrollerViewport>

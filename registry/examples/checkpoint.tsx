@@ -8,9 +8,9 @@ import type { Handle, MixValue, RemixNode } from 'remix/component'
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
-import { Bubble, BubbleContent } from '#remixcn/ui/bubble.tsx'
+import { bubble } from '#remixcn/ui/bubble.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import { Marker, MarkerContent, MarkerIcon } from '#remixcn/ui/marker.tsx'
+import { marker } from '#remixcn/ui/marker.tsx'
 import { Message, MessageContent } from '#remixcn/ui/message.tsx'
 
 /** The words of a checkpoint. Translate them, or name the action for your app. */
@@ -85,7 +85,7 @@ export function Checkpoint(handle: Handle<CheckpointProps>) {
   let running = false
   // The message this checkpoint restored last, until something follows it again.
   let restoredId: string | undefined
-  let marker: HTMLElement | undefined
+  let host: HTMLElement | undefined
   let restoreButton: HTMLElement | undefined
 
   function restore() {
@@ -94,7 +94,7 @@ export function Checkpoint(handle: Handle<CheckpointProps>) {
     restoredId = messageId
     onRestore?.(messageId)
     void handle.update().then(() => {
-      if (focused && marker?.isConnected && !restoreButton?.isConnected) marker.focus()
+      if (focused && host?.isConnected && !restoreButton?.isConnected) host.focus()
     })
   }
 
@@ -113,24 +113,24 @@ export function Checkpoint(handle: Handle<CheckpointProps>) {
     }
 
     return (
-      <Marker
-        variant="separator"
+      <div
         data-slot="checkpoint"
         data-message-id={messageId}
         tabIndex={-1}
         mix={[
+          marker({ variant: 'separator' }),
           markerStyles,
           mix,
           ref<HTMLDivElement>((node, signal) => {
-            marker = node
+            host = node
             signal.addEventListener('abort', () => {
-              if (marker === node) marker = undefined
+              if (host === node) host = undefined
             })
           }),
         ]}
       >
-        <MarkerContent mix={contentStyles}>
-          <MarkerIcon>{icon ?? <BookmarkIcon />}</MarkerIcon>
+        <span mix={[marker.content(), contentStyles]}>
+          <span mix={marker.icon()}>{icon ?? <BookmarkIcon />}</span>
           {label}
           {restorable ? (
             <button
@@ -153,8 +153,8 @@ export function Checkpoint(handle: Handle<CheckpointProps>) {
           <span role="status" mix={hiddenStyles}>
             {restoredId === messageId ? words.restored(label) : ''}
           </span>
-        </MarkerContent>
-      </Marker>
+        </span>
+      </div>
     )
   }
 }
@@ -249,9 +249,9 @@ export const CheckpointDemo = clientEntry(import.meta.url, function CheckpointDe
             message.from === 'user' ? (
               <Message key={message.id} align="end">
                 <MessageContent>
-                  <Bubble align="end" variant="muted">
-                    <BubbleContent>{text}</BubbleContent>
-                  </Bubble>
+                  <div mix={bubble({ align: 'end', variant: 'muted' })}>
+                    <div mix={bubble.content()}>{text}</div>
+                  </div>
                 </MessageContent>
               </Message>
             ) : (

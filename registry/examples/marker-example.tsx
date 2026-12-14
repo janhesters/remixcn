@@ -8,7 +8,7 @@ import type { Handle } from 'remix/component'
 import { CheckIcon, Icon, SearchIcon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { shimmer } from '#remixcn/lib/styles.ts'
-import { Marker, MarkerContent, MarkerIcon, markerVariants } from '#remixcn/ui/marker.tsx'
+import { marker } from '#remixcn/ui/marker.tsx'
 import { toast } from '#remixcn/ui/sonner.tsx'
 import { Spinner } from '#remixcn/ui/spinner.tsx'
 
@@ -72,27 +72,27 @@ export function RotateCcwIcon(handle: Handle<IconProps>) {
 export function MarkerDemo() {
   return () => (
     <div mix={columnStyles}>
-      <Marker>
-        <MarkerIcon>
+      <div mix={marker()}>
+        <span mix={marker.icon()}>
           <GitBranchIcon />
-        </MarkerIcon>
-        <MarkerContent>Switched to a new branch</MarkerContent>
-      </Marker>
-      <Marker role="status">
-        <MarkerIcon>
+        </span>
+        <span mix={marker.content()}>Switched to a new branch</span>
+      </div>
+      <div role="status" mix={marker()}>
+        <span mix={marker.icon()}>
           <Spinner decorative />
-        </MarkerIcon>
-        <MarkerContent mix={shimmerStyles}>Thinking...</MarkerContent>
-      </Marker>
-      <Marker variant="separator">
-        <MarkerContent>Conversation compacted</MarkerContent>
-      </Marker>
-      <Marker>
-        <MarkerIcon>
+        </span>
+        <span mix={[marker.content(), shimmerStyles]}>Thinking...</span>
+      </div>
+      <div mix={marker({ variant: 'separator' })}>
+        <span mix={marker.content()}>Conversation compacted</span>
+      </div>
+      <div mix={marker()}>
+        <span mix={marker.icon()}>
           <SearchIcon />
-        </MarkerIcon>
-        <MarkerContent>Explored 4 files</MarkerContent>
-      </Marker>
+        </span>
+        <span mix={marker.content()}>Explored 4 files</span>
+      </div>
     </div>
   )
 }
@@ -101,15 +101,15 @@ export function MarkerDemo() {
 export function MarkerVariants() {
   return () => (
     <div mix={columnStyles}>
-      <Marker>
-        <MarkerContent>A default marker for inline notes.</MarkerContent>
-      </Marker>
-      <Marker variant="separator">
-        <MarkerContent>A separator marker</MarkerContent>
-      </Marker>
-      <Marker variant="border">
-        <MarkerContent>A border marker for row boundaries.</MarkerContent>
-      </Marker>
+      <div mix={marker()}>
+        <span mix={marker.content()}>A default marker for inline notes.</span>
+      </div>
+      <div mix={marker({ variant: 'separator' })}>
+        <span mix={marker.content()}>A separator marker</span>
+      </div>
+      <div mix={marker({ variant: 'border' })}>
+        <span mix={marker.content()}>A border marker for row boundaries.</span>
+      </div>
     </div>
   )
 }
@@ -121,18 +121,18 @@ export function MarkerVariants() {
 export function MarkerStatus() {
   return () => (
     <div mix={columnStyles}>
-      <Marker role="status">
-        <MarkerIcon>
+      <div role="status" mix={marker()}>
+        <span mix={marker.icon()}>
           <Spinner decorative />
-        </MarkerIcon>
-        <MarkerContent>Compacting conversation</MarkerContent>
-      </Marker>
-      <Marker variant="separator" role="status">
-        <MarkerIcon>
+        </span>
+        <span mix={marker.content()}>Compacting conversation</span>
+      </div>
+      <div role="status" mix={marker({ variant: 'separator' })}>
+        <span mix={marker.icon()}>
           <Spinner decorative />
-        </MarkerIcon>
-        <MarkerContent>Running tests</MarkerContent>
-      </Marker>
+        </span>
+        <span mix={marker.content()}>Running tests</span>
+      </div>
     </div>
   )
 }
@@ -141,12 +141,12 @@ export function MarkerStatus() {
 export function MarkerShimmer() {
   return () => (
     <div mix={columnStyles}>
-      <Marker role="status">
-        <MarkerContent mix={shimmerStyles}>Thinking...</MarkerContent>
-      </Marker>
-      <Marker variant="separator" role="status">
-        <MarkerContent mix={shimmerStyles}>Reading 4 files</MarkerContent>
-      </Marker>
+      <div role="status" mix={marker()}>
+        <span mix={[marker.content(), shimmerStyles]}>Thinking...</span>
+      </div>
+      <div role="status" mix={marker({ variant: 'separator' })}>
+        <span mix={[marker.content(), shimmerStyles]}>Reading 4 files</span>
+      </div>
     </div>
   )
 }
@@ -155,15 +155,15 @@ export function MarkerShimmer() {
 export function MarkerSeparator() {
   return () => (
     <div mix={columnStyles}>
-      <Marker variant="separator">
-        <MarkerContent>Today</MarkerContent>
-      </Marker>
-      <Marker variant="separator">
-        <MarkerContent>Worked for 42s</MarkerContent>
-      </Marker>
-      <Marker variant="separator">
-        <MarkerContent>Conversation compacted</MarkerContent>
-      </Marker>
+      <div mix={marker({ variant: 'separator' })}>
+        <span mix={marker.content()}>Today</span>
+      </div>
+      <div mix={marker({ variant: 'separator' })}>
+        <span mix={marker.content()}>Worked for 42s</span>
+      </div>
+      <div mix={marker({ variant: 'separator' })}>
+        <span mix={marker.content()}>Conversation compacted</span>
+      </div>
     </div>
   )
 }
@@ -172,24 +172,24 @@ export function MarkerSeparator() {
 export function MarkerBorder() {
   return () => (
     <div mix={borderColumnStyles}>
-      <Marker variant="border">
-        <MarkerIcon>
+      <div mix={marker({ variant: 'border' })}>
+        <span mix={marker.icon()}>
           <GitBranchIcon />
-        </MarkerIcon>
-        <MarkerContent>Switched to release-candidate</MarkerContent>
-      </Marker>
-      <Marker variant="border">
-        <MarkerIcon>
+        </span>
+        <span mix={marker.content()}>Switched to release-candidate</span>
+      </div>
+      <div mix={marker({ variant: 'border' })}>
+        <span mix={marker.icon()}>
           <SearchIcon />
-        </MarkerIcon>
-        <MarkerContent>Reviewed 8 related files</MarkerContent>
-      </Marker>
-      <Marker variant="border">
-        <MarkerIcon>
+        </span>
+        <span mix={marker.content()}>Reviewed 8 related files</span>
+      </div>
+      <div mix={marker({ variant: 'border' })}>
+        <span mix={marker.icon()}>
           <FileTextIcon />
-        </MarkerIcon>
-        <MarkerContent>Opened implementation notes</MarkerContent>
-      </Marker>
+        </span>
+        <span mix={marker.content()}>Opened implementation notes</span>
+      </div>
     </div>
   )
 }
@@ -198,47 +198,47 @@ export function MarkerBorder() {
 export function MarkerWithIcon() {
   return () => (
     <div mix={iconColumnStyles}>
-      <Marker>
-        <MarkerIcon>
+      <div mix={marker()}>
+        <span mix={marker.icon()}>
           <GitBranchIcon />
-        </MarkerIcon>
-        <MarkerContent>Switched to a new branch</MarkerContent>
-      </Marker>
-      <Marker variant="separator">
-        <MarkerIcon>
+        </span>
+        <span mix={marker.content()}>Switched to a new branch</span>
+      </div>
+      <div mix={marker({ variant: 'separator' })}>
+        <span mix={marker.icon()}>
           <SearchIcon />
-        </MarkerIcon>
-        <MarkerContent>Explored 4 files</MarkerContent>
-      </Marker>
-      <Marker mix={stackedStyles}>
-        <MarkerIcon>
+        </span>
+        <span mix={marker.content()}>Explored 4 files</span>
+      </div>
+      <div mix={[marker(), stackedStyles]}>
+        <span mix={marker.icon()}>
           <BookCheckIcon />
-        </MarkerIcon>
-        <MarkerContent>Syncing completed</MarkerContent>
-      </Marker>
+        </span>
+        <span mix={marker.content()}>Syncing completed</span>
+      </div>
     </div>
   )
 }
 
 /**
- * A marker that is a link or a button, with markerVariants() on the native
+ * A marker that is a link or a button, with marker() on the native
  * element, so its text names it and it shows the focus ring. The button shows
  * a toast in the page's Toaster.
  */
 export const MarkerLinksAndButtons = clientEntry(import.meta.url, function MarkerLinksAndButtons() {
   return () => (
     <div mix={columnStyles}>
-      <a href="#example-links-and-buttons" mix={markerVariants()}>
-        <MarkerIcon>
+      <a href="#example-links-and-buttons" mix={marker()}>
+        <span mix={marker.icon()}>
           <GitBranchIcon />
-        </MarkerIcon>
-        <MarkerContent>View the pull request</MarkerContent>
+        </span>
+        <span mix={marker.content()}>View the pull request</span>
       </a>
-      <button type="button" mix={[markerVariants(), on('click', () => void toast('You clicked the revert button'))]}>
-        <MarkerIcon>
+      <button type="button" mix={[marker(), on('click', () => void toast('You clicked the revert button'))]}>
+        <span mix={marker.icon()}>
           <RotateCcwIcon />
-        </MarkerIcon>
-        <MarkerContent>Revert this change</MarkerContent>
+        </span>
+        <span mix={marker.content()}>Revert this change</span>
       </button>
     </div>
   )
@@ -248,21 +248,21 @@ export const MarkerLinksAndButtons = clientEntry(import.meta.url, function Marke
 export function MarkerRtl() {
   return () => (
     <div dir="rtl" lang="ar" mix={columnStyles}>
-      <Marker>
-        <MarkerIcon>
+      <div mix={marker()}>
+        <span mix={marker.icon()}>
           <CheckIcon />
-        </MarkerIcon>
-        <MarkerContent>تم فحص 4 ملفات</MarkerContent>
-      </Marker>
-      <Marker variant="separator">
-        <MarkerContent>اليوم</MarkerContent>
-      </Marker>
-      <Marker variant="border">
-        <MarkerIcon>
+        </span>
+        <span mix={marker.content()}>تم فحص 4 ملفات</span>
+      </div>
+      <div mix={marker({ variant: 'separator' })}>
+        <span mix={marker.content()}>اليوم</span>
+      </div>
+      <div mix={marker({ variant: 'border' })}>
+        <span mix={marker.icon()}>
           <FileTextIcon />
-        </MarkerIcon>
-        <MarkerContent>فتح ملاحظات التنفيذ</MarkerContent>
-      </Marker>
+        </span>
+        <span mix={marker.content()}>فتح ملاحظات التنفيذ</span>
+      </div>
     </div>
   )
 }

@@ -9,7 +9,7 @@ import { ChevronRightIcon, CircleAlertIcon, CircleCheckIcon, Icon, SearchIcon, X
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { mirrorInRtl, visuallyHidden } from '#remixcn/lib/styles.ts'
 import { badge } from '#remixcn/ui/badge.tsx'
-import { Bubble, BubbleContent } from '#remixcn/ui/bubble.tsx'
+import { bubble } from '#remixcn/ui/bubble.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { codeBlock, CodeBlockContent, CodeBlockLine } from '#remixcn/ui/code-block.tsx'
 import type { CodeBlockLineVariant } from '#remixcn/ui/code-block.tsx'
@@ -895,9 +895,9 @@ function Question(handle: Handle<{ children: string }>) {
   return () => (
     <Message align="end">
       <MessageContent>
-        <Bubble align="end" variant="muted">
-          <BubbleContent>{handle.props.children}</BubbleContent>
-        </Bubble>
+        <div mix={bubble({ align: 'end', variant: 'muted' })}>
+          <div mix={bubble.content()}>{handle.props.children}</div>
+        </div>
       </MessageContent>
     </Message>
   )

@@ -1,0 +1,8 @@
+{
+  "name": "bubble-mixin",
+  "type": "registry:lib",
+  "title": "Bubble mixin",
+  "description": "The looks behind bubble() and its roles: a message surface in seven variants that sizes to its text and aligns to either side, its framed content, a group of bubbles and an overlapping row of reactions.",
+  "registryDependencies": ["@remixcn/licenses", "@remixcn/styles"],
+  "files": [{ "path": "registry/lib/bubble-mixin.ts", "type": "registry:lib", "target": "@lib/bubble-mixin.ts" }]
+}

@@ -346,7 +346,7 @@
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/examples/bubble-example.tsx",
       "dependsOn": [
         "theme",
-        "styles"
+        "bubble-mixin"
       ],
       "upstreamImports": [
         "@base-ui/react",
@@ -1027,7 +1027,7 @@
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/examples/marker-example.tsx",
       "dependsOn": [
         "theme",
-        "styles"
+        "marker-mixin"
       ],
       "upstreamImports": [
         "@base-ui/react",
@@ -2317,6 +2317,40 @@
       ],
       "target": "registry/lib/button-group-mixins.ts",
       "note": "Button Group's own mixins, which registry/ui/button-group.tsx exposes as buttonGroup: buttonGroup() lays out the element you render as a group in a row or a column, buttonGroup.text() gives an element the group text look, and buttonGroup.separator() divides two parts on an <hr>."
+    },
+    {
+      "name": "bubble-mixin",
+      "title": "Bubble mixin",
+      "kind": "helper",
+      "batch": 8,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/bubble.tsx",
+      "dependsOn": [
+        "theme",
+        "styles"
+      ],
+      "upstreamImports": [
+        "class-variance-authority",
+        "cn"
+      ],
+      "target": "registry/lib/bubble-mixin.ts",
+      "note": "The looks behind Bubble's bubble() mixin and its content, group and reactions roles: shadcn's seven variants, the alignment and the overlapping reactions row as css() rules, with data-slot, data-variant, data-align and data-side the caller may replace. It ships with Bubble, whose public bubble() delegates to it."
+    },
+    {
+      "name": "marker-mixin",
+      "title": "Marker mixin",
+      "kind": "helper",
+      "batch": 8,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/marker.tsx",
+      "dependsOn": [
+        "theme",
+        "styles"
+      ],
+      "upstreamImports": [
+        "class-variance-authority",
+        "cn"
+      ],
+      "target": "registry/lib/marker-mixin.ts",
+      "note": "The looks behind Marker's marker() mixin and its icon and content roles: shadcn's default, separator and border variants as css() rules, with data-slot and data-variant the caller may replace, and a decorative icon. It ships with Marker, whose public marker() delegates to it."
     }
   ],
   "patterns": [
