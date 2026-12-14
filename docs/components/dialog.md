@@ -1,6 +1,6 @@
 # Dialog
 
-A window over the page, modal or not, built on the native `<dialog>` element. Alert Dialog and Sheet build on it.
+A window over the page, modal or not, built on the native `<dialog>` element. Alert Dialog and Sheet are its looks: `alertDialog.content()` and `sheet.content()` take the place of `dialog.content()`.
 
 - Source: `registry/ui/dialog.tsx`. Needs `registry/lib/theme.css`, `styles.ts`, `state.ts`, `layer.ts`, `focus-scope.ts`, `modal.ts`, `native-dialog.ts`, `top-layer.ts` and `portal.tsx`. The examples add `registry/ui/button.tsx` and `registry/lib/icons.tsx` for the buttons' look and the close icon.
 - Examples: `registry/examples/dialog-example.tsx`. Run them with `bun run dialog-examples`.
@@ -52,16 +52,17 @@ Holds the open state the parts share and renders no element.
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | `open` | `boolean` | | The open state, for a dialog you control. Render the new value from `DialogChangeEvent` |
+| `role` | `'dialog' \| 'alertdialog'` | `'dialog'` | `alertdialog` gives the dialog that role, keeps it modal whatever `modal` says, and turns `disablePointerDismissal` on by default, as Alert Dialog needs |
 | `defaultOpen` | `boolean` | `false` | The first open state, for a dialog that keeps its own |
 | `modal` | `boolean` | `true` | Whether the page is inert behind the dialog, with Tab kept inside and scrolling stopped. A dialog that isn't modal also closes when focus leaves it |
-| `disablePointerDismissal` | `boolean` | `false` | Keeps it open on presses outside, and, when it isn't modal, when focus leaves it |
+| `disablePointerDismissal` | `boolean` | `false`, `true` for `alertdialog` | Keeps it open on presses outside, and, when it isn't modal, when focus leaves it |
 
 ### Events
 
 - `DialogChangeEvent` proposes that the dialog open or close, before it does. It's dispatched on the dialog, or on the trigger while there's none, bubbles and is cancelable: `preventDefault()` keeps the current state. It holds `open`, the next state, `reason`, the `cause`, the event that asked, and the `trigger` that opened the dialog. `onDialogChange(listener)` listens on the element it's mixed into, such as the dialog, and inside it: compare `event.target` with `event.currentTarget` to skip a nested dialog's.
 - `DialogChangeCompleteEvent` tells that an opening or closing finished, after the transitions of the dialog and its backdrop. `onDialogChangeComplete(listener)` listens for it.
 
-The reasons are Base UI's `trigger-press`, `close-press`, `outside-press`, `escape-key` and `focus-out`, plus `close-request` (a close request that isn't Escape, such as the Android back gesture), `parent-dismissed` (the dialog around it closed), `action-press` (no RemixCN part reports it since `AlertDialogAction` became a plain Button in #909; it stays for owners that compare with it and for parts you build), `swipe` (a Drawer swiped closed) and `none` (the page closed the native dialog itself, such as a form with `method="dialog"`).
+The reasons are Base UI's `trigger-press`, `close-press`, `outside-press`, `escape-key` and `focus-out`, plus `close-request` (a close request that isn't Escape, such as the Android back gesture), `parent-dismissed` (the dialog around it closed), `action-press` (no RemixCN part reports it since Alert Dialog's action became a plain button in #909; it stays for owners that compare with it and for parts you build), `swipe` (a Drawer swiped closed) and `none` (the page closed the native dialog itself, such as a form with `method="dialog"`).
 
 ### `dialog.trigger()`
 
@@ -69,7 +70,7 @@ Goes on a native `<button>` that opens the dialog, as many as you need inside th
 
 ### `dialog.content(options)` and `dialog.surface(options)`
 
-Go on your native `<dialog>`. `dialog.surface()` makes it the dialog of its Context without a look: the id its triggers name, `aria-labelledby` and `aria-describedby` for its title and description, `data-open` or `data-closed`, `data-nested` inside another dialog, and the behavior. `dialog.content()` adds Dialog's look, in the middle of the screen, and `data-slot="dialog-content"`. Alert Dialog, Sheet and Drawer put their own look on `dialog.surface()`. `aria-label` or your own `aria-labelledby` replaces the title.
+Go on your native `<dialog>`. `dialog.surface()` makes it the dialog of its Context without a look: the id its triggers name, `aria-labelledby` and `aria-describedby` for its title and description, `data-open` or `data-closed`, `data-nested` inside another dialog, and the behavior. `dialog.content()` adds Dialog's look, in the middle of the screen, and `data-slot="dialog-content"`. Alert Dialog's `alertDialog.content()`, Sheet's `sheet.content()` and Drawer put their own look on `dialog.surface()`. With the Context's `alertdialog` role, it writes `role="alertdialog"`. `aria-label` or your own `aria-labelledby` replaces the title.
 
 | Option | Type | Default | What it does |
 | --- | --- | --- | --- |
@@ -82,7 +83,7 @@ Goes on a native `<button>` that closes the dialog, with the reason `close-press
 
 ### `dialog.header()`, `dialog.footer()`, `dialog.title()`, `dialog.description()`
 
-A column for the title and description; the actions, in a column on a narrow screen and a row at the end from 40rem, in a muted band; the heading that names the dialog; and the paragraph that describes it. The title and description take their ids from the Context.
+A column for the title and description; the actions, in a column on a narrow screen and a row at the end from 40rem, in a muted band; the heading that names the dialog; and the paragraph that describes it. The title and description take their ids from the Context. The title's line height is `--dialog-title-line-height`, 1 by default, which Alert Dialog and Sheet set on their surface.
 
 ### `dialog.Portal`
 
@@ -92,8 +93,8 @@ Renders the `<dialog>` inside it at the end of the body once it runs, or in the 
 
 - `dialogOverlayStyles`, `dialogSurfaceStyles`, `centeredDialogStyles` and `dialogFooterBandStyles`: style objects for `css()`, from the backdrop alone to the whole centered surface and the footer's band. `descriptionLinkStyles` underlines the links in a description.
 - `getDialogState(handle, part)` returns the nearest Context's `DialogState`: the open state, ids, trigger, surface and `setOpen()`. Parts you build on Dialog read it.
-- `dialogCallbacks({ onOpenChange, onOpenChangeComplete })` calls Base UI's callbacks, with `DialogChangeDetails`, for the dialog it's mixed into and not a nested one. Alert Dialog, Sheet, Drawer and Command Dialog take their callbacks this way.
-- The types `DialogContextProps`, `DialogState`, `DialogChangeReason`, `DialogChangeRequest`, `DialogChangeDetails`, `DialogCallbacks`, `DialogButtonProps`, `DialogCloseOptions`, `DialogSurfaceOptions` and `DialogPortalProps`.
+- `dialogCallbacks({ onOpenChange, onOpenChangeComplete })` calls Base UI's callbacks, with `DialogChangeDetails`, for the dialog it's mixed into and not a nested one. Drawer and Command Dialog take their callbacks this way.
+- The types `DialogRole`, `DialogContextProps`, `DialogState`, `DialogChangeReason`, `DialogChangeRequest`, `DialogChangeDetails`, `DialogCallbacks`, `DialogButtonProps`, `DialogCloseOptions`, `DialogSurfaceOptions` and `DialogPortalProps`.
 
 ## Composition
 

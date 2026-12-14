@@ -63,7 +63,7 @@ export type DialogChangeCompleteEvent = ChangeEventOf<typeof DialogChangeComplet
 /** Listens for DialogChangeCompleteEvent on the element it's mixed into and inside it. */
 export const onDialogChangeComplete = DialogChangeCompleteEvent.on
 
-/** What `onOpenChange` gets from Alert Dialog, Sheet, Drawer and Command Dialog. */
+/** What `onOpenChange` gets from Drawer and Command Dialog. */
 export interface DialogChangeDetails {
   reason: DialogChangeReason
   /** The event that asked for the change, if any. */
@@ -108,14 +108,25 @@ export const dialogCallbacks = createMixin<HTMLDialogElement, [callbacks?: Dialo
   )
 })
 
+/** A dialog's role: `alertdialog` asks for an answer before the user goes on. */
+export type DialogRole = 'dialog' | 'alertdialog'
+
 export interface DialogContextProps {
+  /**
+   * The dialog's role (defaults to `dialog`). An `alertdialog` is always modal
+   * and ignores presses outside it unless `disablePointerDismissal` is `false`.
+   */
+  role?: DialogRole
   /** Whether the dialog is open, for a dialog you control. Render the new value from DialogChangeEvent. */
   open?: boolean
   /** Whether the dialog starts open, for a dialog that keeps its own state (defaults to `false`). */
   defaultOpen?: boolean
   /** Whether the page behind is inert (defaults to `true`). One that isn't modal closes when focus leaves it. */
   modal?: boolean
-  /** Keeps the dialog open on presses outside it, and, when it isn't modal, when focus leaves it. */
+  /**
+   * Keeps the dialog open on presses outside it, and, when it isn't modal, when
+   * focus leaves it (defaults to `false`, and to `true` for an `alertdialog`).
+   */
   disablePointerDismissal?: boolean
   children?: RemixNode
 }
@@ -132,6 +143,7 @@ export interface DialogChangeRequest {
 /** What dialog.Context shares with its parts, and with parts you build on it. */
 export interface DialogState {
   readonly open: boolean
+  readonly role: DialogRole
   readonly modal: boolean
   /** Whether presses outside, and focus leaving a dialog that isn't modal, close it. */
   readonly pointerDismissal: boolean
@@ -167,7 +179,7 @@ interface ContextReader {
 /** The state of the nearest dialog.Context. Throws when `part` sits outside one. */
 export function getDialogState(handle: ContextReader, part: string): DialogState {
   let state = handle.context.get(DialogContext) as DialogState | undefined
-  if (!state) throw new Error(`${part} must sit inside dialog.Context, Alert Dialog, Sheet or Drawer`)
+  if (!state) throw new Error(`${part} must sit inside dialog.Context, Drawer or Command Dialog`)
   return state
 }
 
@@ -201,11 +213,15 @@ function DialogContext(handle: Handle<DialogContextProps, DialogState>) {
     get open() {
       return value.value
     },
+    get role() {
+      return handle.props.role ?? 'dialog'
+    },
     get modal() {
-      return handle.props.modal ?? true
+      return state.role === 'alertdialog' || (handle.props.modal ?? true)
     },
     get pointerDismissal() {
-      return !handle.props.disablePointerDismissal
+      let { disablePointerDismissal = state.role === 'alertdialog' } = handle.props
+      return !disablePointerDismissal
     },
     nested,
     ids,
@@ -462,6 +478,7 @@ const surface = createMixin<HTMLDialogElement, [options?: DialogSurfaceOptions]>
     let open = running && state.open
 
     let wiring: Record<string, string | true> = {}
+    if (state.role === 'alertdialog' && props.role === undefined) wiring.role = 'alertdialog'
     if (props['aria-label'] === undefined && props['aria-labelledby'] === undefined) {
       wiring['aria-labelledby'] = ids.title
     }
@@ -625,6 +642,7 @@ const contentRule = css(
   mergeStyles(centeredDialogStyles, {
     fontSize: 'var(--text-sm)',
     lineHeight: 'var(--text-sm--line-height)',
+    '--dialog-title-line-height': '1',
     '@media (min-width: 40rem)': { maxWidth: '24rem' },
   }),
 )
@@ -684,7 +702,13 @@ function footer(): MixInput<HTMLElement> {
   return [footerRule, footerRole()]
 }
 
-const titleRule = css({ margin: 0, fontSize: 'var(--text-base)', lineHeight: 1, fontWeight: 500 })
+// A look variant, such as Sheet's or Alert Dialog's, sets the title's line height on its surface.
+const titleRule = css({
+  margin: 0,
+  fontSize: 'var(--text-base)',
+  lineHeight: 'var(--dialog-title-line-height, 1)',
+  fontWeight: 500,
+})
 
 const titleRole = createMixin<HTMLElement>((handle) => () => (
   <handle.element
