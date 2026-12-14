@@ -500,7 +500,7 @@
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/examples/checkbox-example.tsx",
       "behavior": "https://base-ui.com/react/components/checkbox.md",
       "dependsOn": [
-        "icons",
+        "read-only",
         "styles",
         "theme",
         "unchecked-value"
@@ -1481,6 +1481,7 @@
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/examples/switch-example.tsx",
       "behavior": "https://base-ui.com/react/components/switch.md",
       "dependsOn": [
+        "read-only",
         "styles",
         "theme",
         "unchecked-value"
@@ -1906,6 +1907,20 @@
       ],
       "target": "registry/lib/unchecked-value.ts",
       "note": "Submits a configured value for an unchecked box or switch, as Base UI's uncheckedValue does with a hidden input. It adds the entry when the form builds its data, so the box's state at that moment decides, also after a reset or a script set checked."
+    },
+    {
+      "name": "read-only",
+      "title": "Read only",
+      "kind": "helper",
+      "batch": 3,
+      "source": "https://github.com/mui/base-ui/blob/06cf9a0064231a1393cd43d86439bbc52255fa5a/packages/react/src/checkbox/root/CheckboxRoot.tsx",
+      "adaptedFrom": [
+        "https://github.com/mui/base-ui/blob/06cf9a0064231a1393cd43d86439bbc52255fa5a/packages/react/src/switch/root/SwitchRoot.tsx"
+      ],
+      "dependsOn": [],
+      "upstreamImports": ["react"],
+      "target": "registry/lib/read-only.tsx",
+      "note": "Keeps a native checkbox or switch read-only with readOnlyCheck(), as Base UI's readOnly does: it cancels the click a press, a label and Space send, so the state stays and no change fires, and renders the input disabled until the browser runs it. Checkbox's and Switch's readOnly option use it."
     },
     {
       "name": "state",

@@ -8,7 +8,7 @@
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { Checkbox } from '#remixcn/ui/checkbox.tsx'
+import { checkbox } from '#remixcn/ui/checkbox.tsx'
 import { field, FieldError } from '#remixcn/ui/field.tsx'
 import { label } from '#remixcn/ui/label.tsx'
 import { table } from '#remixcn/ui/table.tsx'
@@ -30,17 +30,19 @@ export function CheckboxDemo() {
   return () => (
     <div mix={[field.group(), styles.wide]}>
       <div mix={field({ orientation: 'horizontal' })}>
-        <Checkbox id="terms-checkbox" name="terms-checkbox" />
+        <input type="checkbox" id="terms-checkbox" name="terms-checkbox" mix={checkbox()} />
         <label for="terms-checkbox" mix={label()}>
           Accept terms and conditions
         </label>
       </div>
       <div mix={field({ orientation: 'horizontal' })}>
-        <Checkbox
+        <input
+          type="checkbox"
           id="terms-checkbox-2"
           name="terms-checkbox-2"
           defaultChecked
           aria-describedby="terms-checkbox-2-description"
+          mix={checkbox()}
         />
         <div mix={field.content()}>
           <label for="terms-checkbox-2" mix={field.label()}>
@@ -52,18 +54,20 @@ export function CheckboxDemo() {
         </div>
       </div>
       <div mix={field({ orientation: 'horizontal', disabled: true })}>
-        <Checkbox id="toggle-checkbox" name="toggle-checkbox" disabled />
+        <input type="checkbox" id="toggle-checkbox" name="toggle-checkbox" disabled mix={checkbox()} />
         <label for="toggle-checkbox" mix={field.label()}>
           Enable notifications
         </label>
       </div>
       <label mix={field.label()}>
         <div mix={field({ orientation: 'horizontal' })}>
-          <Checkbox
+          <input
+            type="checkbox"
             id="toggle-checkbox-2"
             name="toggle-checkbox-2"
             aria-labelledby="toggle-checkbox-2-title"
             aria-describedby="toggle-checkbox-2-description"
+            mix={checkbox()}
           />
           <div mix={field.content()}>
             <div id="toggle-checkbox-2-title" mix={field.title()}>
@@ -84,12 +88,14 @@ export function CheckboxInvalid() {
   return () => (
     <div mix={[field.group(), styles.narrow]}>
       <div mix={field({ orientation: 'horizontal', invalid: true })}>
-        <Checkbox
+        <input
+          type="checkbox"
           id="terms-checkbox-invalid"
           name="terms-checkbox-invalid"
           required
           aria-invalid="true"
           aria-describedby="terms-checkbox-invalid-error"
+          mix={checkbox()}
         />
         <label for="terms-checkbox-invalid" mix={field.label()}>
           Accept terms and conditions
@@ -105,7 +111,7 @@ export function CheckboxBasic() {
   return () => (
     <div mix={[field.group(), styles.narrow]}>
       <div mix={field({ orientation: 'horizontal' })}>
-        <Checkbox id="terms-checkbox-basic" name="terms-checkbox-basic" />
+        <input type="checkbox" id="terms-checkbox-basic" name="terms-checkbox-basic" mix={checkbox()} />
         <label for="terms-checkbox-basic" mix={field.label()}>
           Accept terms and conditions
         </label>
@@ -119,11 +125,13 @@ export function CheckboxWithDescription() {
   return () => (
     <div mix={[field.group(), styles.medium]}>
       <div mix={field({ orientation: 'horizontal' })}>
-        <Checkbox
+        <input
+          type="checkbox"
           id="terms-checkbox-desc"
           name="terms-checkbox-desc"
           defaultChecked
           aria-describedby="terms-checkbox-desc-description"
+          mix={checkbox()}
         />
         <div mix={field.content()}>
           <label for="terms-checkbox-desc" mix={field.label()}>
@@ -143,7 +151,13 @@ export function CheckboxDisabled() {
   return () => (
     <div mix={[field.group(), styles.narrow]}>
       <div mix={field({ orientation: 'horizontal', disabled: true })}>
-        <Checkbox id="toggle-checkbox-disabled" name="toggle-checkbox-disabled" disabled />
+        <input
+          type="checkbox"
+          id="toggle-checkbox-disabled"
+          name="toggle-checkbox-disabled"
+          disabled
+          mix={checkbox()}
+        />
         <label for="toggle-checkbox-disabled" mix={field.label()}>
           Enable notifications
         </label>
@@ -168,11 +182,13 @@ export function CheckboxGroup() {
       <div mix={[field.group(), styles.gapSmall]}>
         {desktopItems.map((item) => (
           <div key={item.id} mix={field({ orientation: 'horizontal' })}>
-            <Checkbox
+            <input
+              type="checkbox"
               id={`finder-pref-${item.id}`}
               name="desktop"
               value={item.id}
               defaultChecked={item.checked || undefined}
+              mix={checkbox()}
             />
             <label for={`finder-pref-${item.id}`} mix={[field.label(), styles.normalWeight]}>
               {item.label}
@@ -220,18 +236,21 @@ export const CheckboxSelectAll = clientEntry(
             <thead mix={table.header()}>
               <tr mix={table.row()}>
                 <th mix={[table.head(), styles.selectColumn]}>
-                  <Checkbox
+                  <input
+                    type="checkbox"
                     id="select-all-checkbox"
                     name="select-all-checkbox"
                     aria-label="Select all"
                     checked={all}
-                    indeterminate={some}
-                    mix={on('change', (event) =>
-                      select(
-                        people.map((person) => person.id),
-                        event.currentTarget.checked,
+                    mix={[
+                      checkbox({ indeterminate: some }),
+                      on('change', (event) =>
+                        select(
+                          people.map((person) => person.id),
+                          event.currentTarget.checked,
+                        ),
                       ),
-                    )}
+                    ]}
                   />
                 </th>
                 <th mix={table.head()}>Name</th>
@@ -243,13 +262,14 @@ export const CheckboxSelectAll = clientEntry(
               {people.map((person) => (
                 <tr key={person.id} data-state={selected.has(person.id) ? 'selected' : undefined} mix={table.row()}>
                   <td mix={table.cell()}>
-                    <Checkbox
+                    <input
+                      type="checkbox"
                       id={`row-${person.id}-checkbox`}
                       name="people"
                       value={person.id}
                       aria-label={`Select ${person.name}`}
                       checked={selected.has(person.id)}
-                      mix={on('change', (event) => select([person.id], event.currentTarget.checked))}
+                      mix={[checkbox(), on('change', (event) => select([person.id], event.currentTarget.checked))]}
                     />
                   </td>
                   <td mix={[table.cell(), styles.name]}>{person.name}</td>
@@ -270,17 +290,19 @@ export function CheckboxRtl() {
   return () => (
     <div dir="rtl" lang="ar" mix={[field.group(), styles.wide]}>
       <div mix={field({ orientation: 'horizontal' })}>
-        <Checkbox id="terms-checkbox-rtl" name="terms-checkbox" />
+        <input type="checkbox" id="terms-checkbox-rtl" name="terms-checkbox" mix={checkbox()} />
         <label for="terms-checkbox-rtl" mix={label()}>
           قبول الشروط والأحكام
         </label>
       </div>
       <div mix={field({ orientation: 'horizontal' })}>
-        <Checkbox
+        <input
+          type="checkbox"
           id="terms-checkbox-2-rtl"
           name="terms-checkbox-2"
           defaultChecked
           aria-describedby="terms-checkbox-2-rtl-description"
+          mix={checkbox()}
         />
         <div mix={field.content()}>
           <label for="terms-checkbox-2-rtl" mix={field.label()}>
@@ -292,18 +314,20 @@ export function CheckboxRtl() {
         </div>
       </div>
       <div mix={field({ orientation: 'horizontal', disabled: true })}>
-        <Checkbox id="toggle-checkbox-rtl" name="toggle-checkbox" disabled />
+        <input type="checkbox" id="toggle-checkbox-rtl" name="toggle-checkbox" disabled mix={checkbox()} />
         <label for="toggle-checkbox-rtl" mix={field.label()}>
           تفعيل الإشعارات
         </label>
       </div>
       <label mix={field.label()}>
         <div mix={field({ orientation: 'horizontal' })}>
-          <Checkbox
+          <input
+            type="checkbox"
             id="toggle-checkbox-2-rtl"
             name="toggle-checkbox-2"
             aria-labelledby="toggle-checkbox-2-rtl-title"
             aria-describedby="toggle-checkbox-2-rtl-description"
+            mix={checkbox()}
           />
           <div mix={field.content()}>
             <div id="toggle-checkbox-2-rtl-title" mix={field.title()}>
@@ -325,11 +349,13 @@ export function CheckboxWithTitle() {
     <div mix={[field.group(), styles.wide]}>
       <label mix={field.label()}>
         <div mix={field({ orientation: 'horizontal' })}>
-          <Checkbox
+          <input
+            type="checkbox"
             name="notifications-card"
             defaultChecked
             aria-labelledby="notifications-card-title"
             aria-describedby="notifications-card-description"
+            mix={checkbox()}
           />
           <div mix={field.content()}>
             <div id="notifications-card-title" mix={field.title()}>
@@ -343,11 +369,13 @@ export function CheckboxWithTitle() {
       </label>
       <label mix={field.label()}>
         <div mix={field({ orientation: 'horizontal', disabled: true })}>
-          <Checkbox
+          <input
+            type="checkbox"
             name="notifications-card-disabled"
             disabled
             aria-labelledby="notifications-card-disabled-title"
             aria-describedby="notifications-card-disabled-description"
+            mix={checkbox()}
           />
           <div mix={field.content()}>
             <div id="notifications-card-disabled-title" mix={field.title()}>

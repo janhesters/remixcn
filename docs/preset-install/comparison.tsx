@@ -29,7 +29,7 @@ import { menu } from '#remixcn/ui/dropdown-menu.tsx'
 import { item } from '#remixcn/ui/item.tsx'
 import { field } from '#remixcn/ui/field.tsx'
 import { select } from '#remixcn/ui/select.tsx'
-import { Switch } from '#remixcn/ui/switch.tsx'
+import { switchControl } from '#remixcn/ui/switch.tsx'
 import { ChevronDownIcon, XIcon } from '#remixcn/lib/icons.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -204,7 +204,7 @@ function Preferences(handle: Handle<{ style: string }>) {
                 </label>
                 <p mix={field.description()}>Allow others to see your total stream count and listening activity</p>
               </div>
-              <Switch id="public-statistics" defaultChecked />
+              <input type="checkbox" role="switch" id="public-statistics" defaultChecked mix={switchControl()} />
             </div>
             {separated ? <hr mix={[field.separator(), styles.separatorTight]} /> : null}
             <div mix={field({ orientation: 'horizontal' })}>
@@ -214,7 +214,7 @@ function Preferences(handle: Handle<{ style: string }>) {
                 </label>
                 <p mix={field.description()}>Monthly royalty reports and distribution updates</p>
               </div>
-              <Switch id="email-notifications" defaultChecked />
+              <input type="checkbox" role="switch" id="email-notifications" defaultChecked mix={switchControl()} />
             </div>
           </div>
         </div>
@@ -370,7 +370,13 @@ function MenuCard() {
               </div>
             </menu.Context>
           </div>
-          <Switch defaultChecked aria-label="Notifications" mix={styles.pushEnd} />
+          <input
+            type="checkbox"
+            role="switch"
+            defaultChecked
+            aria-label="Notifications"
+            mix={[switchControl(), styles.pushEnd]}
+          />
         </div>
       </div>
     </div>

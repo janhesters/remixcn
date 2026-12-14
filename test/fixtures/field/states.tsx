@@ -5,13 +5,13 @@
 import { clientEntry, css } from 'remix/component'
 
 import { badge } from '#remixcn/ui/badge.tsx'
-import { Checkbox } from '#remixcn/ui/checkbox.tsx'
+import { checkbox } from '#remixcn/ui/checkbox.tsx'
 import { field, FieldError } from '#remixcn/ui/field.tsx'
 import { nativeSelect } from '#remixcn/ui/native-select.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import { radio, radioGroup } from '#remixcn/ui/radio-group.tsx'
 import { slider } from '#remixcn/ui/slider.tsx'
-import { Switch } from '#remixcn/ui/switch.tsx'
+import { switchControl } from '#remixcn/ui/switch.tsx'
 import { textarea } from '#remixcn/ui/textarea.tsx'
 
 const requiredStyles = css({ color: 'var(--destructive)' })
@@ -242,7 +242,7 @@ export function FieldCheckboxes() {
   return () => (
     <div mix={field.group()}>
       <div mix={field({ orientation: 'horizontal' })}>
-        <Checkbox id="field-demo-agree" name="agree" defaultChecked />
+        <input type="checkbox" id="field-demo-agree" name="agree" defaultChecked mix={checkbox()} />
         <label for="field-demo-agree" mix={field.label()}>
           I agree to the payment terms
         </label>
@@ -251,10 +251,16 @@ export function FieldCheckboxes() {
         <label for="field-demo-copy" mix={field.label()}>
           Send me a copy
         </label>
-        <Checkbox id="field-demo-copy" name="copy" />
+        <input type="checkbox" id="field-demo-copy" name="copy" mix={checkbox()} />
       </div>
       <div mix={field({ orientation: 'horizontal' })}>
-        <Checkbox id="field-demo-newsletter" name="newsletter" aria-describedby="field-demo-newsletter-hint" />
+        <input
+          type="checkbox"
+          id="field-demo-newsletter"
+          name="newsletter"
+          aria-describedby="field-demo-newsletter-hint"
+          mix={checkbox()}
+        />
         <div mix={field.content()}>
           <label for="field-demo-newsletter" mix={field.label()}>
             Product updates
@@ -266,11 +272,13 @@ export function FieldCheckboxes() {
       </div>
       <label for="field-demo-autopay" mix={field.label()}>
         <div mix={field({ orientation: 'horizontal' })}>
-          <Checkbox
+          <input
+            type="checkbox"
             id="field-demo-autopay"
             name="autopay"
             aria-labelledby="field-demo-autopay-title"
             aria-describedby="field-demo-autopay-hint"
+            mix={checkbox()}
           />
           <div mix={field.content()}>
             <div id="field-demo-autopay-title" mix={field.title()}>
@@ -292,7 +300,13 @@ export function FieldCheckboxes() {
             ['after', 'A week after the due date'],
           ].map(([value, text]) => (
             <div key={value} mix={field({ orientation: 'horizontal' })}>
-              <Checkbox id={`field-demo-reminder-${value}`} name="reminders" value={value} />
+              <input
+                type="checkbox"
+                id={`field-demo-reminder-${value}`}
+                name="reminders"
+                value={value}
+                mix={checkbox()}
+              />
               <label for={`field-demo-reminder-${value}`} mix={field.label()}>
                 {text}
               </label>
@@ -301,12 +315,14 @@ export function FieldCheckboxes() {
         </div>
       </fieldset>
       <div mix={field({ orientation: 'horizontal', invalid: true })}>
-        <Checkbox
+        <input
+          type="checkbox"
           id="field-demo-consent"
           name="consent"
           required
           aria-invalid="true"
           aria-describedby="field-demo-consent-error"
+          mix={checkbox()}
         />
         <div mix={field.content()}>
           <label for="field-demo-consent" mix={field.label()}>
@@ -316,7 +332,7 @@ export function FieldCheckboxes() {
         </div>
       </div>
       <div mix={field({ orientation: 'horizontal', disabled: true })}>
-        <Checkbox id="field-demo-sms" name="sms" disabled />
+        <input type="checkbox" id="field-demo-sms" name="sms" disabled mix={checkbox()} />
         <label for="field-demo-sms" mix={field.label()}>
           Text message reminders
         </label>
@@ -447,16 +463,31 @@ export function FieldSwitches() {
             No reminders go out until you turn them back on.
           </p>
         </div>
-        <Switch id="field-demo-pause" name="pause" aria-describedby="field-demo-pause-hint" />
+        <input
+          type="checkbox"
+          role="switch"
+          id="field-demo-pause"
+          name="pause"
+          aria-describedby="field-demo-pause-hint"
+          mix={switchControl()}
+        />
       </div>
       <div mix={field({ orientation: 'horizontal' })}>
         <label for="field-demo-dark" mix={field.label()}>
           Dark invoices
         </label>
-        <Switch id="field-demo-dark" name="dark" />
+        <input type="checkbox" role="switch" id="field-demo-dark" name="dark" mix={switchControl()} />
       </div>
       <div mix={field({ orientation: 'horizontal' })}>
-        <Switch id="field-demo-receipts" name="receipts" defaultChecked aria-describedby="field-demo-receipts-hint" />
+        <input
+          type="checkbox"
+          role="switch"
+          id="field-demo-receipts"
+          name="receipts"
+          defaultChecked
+          aria-describedby="field-demo-receipts-hint"
+          mix={switchControl()}
+        />
         <div mix={field.content()}>
           <label for="field-demo-receipts" mix={field.label()}>
             Payment receipts
@@ -472,13 +503,20 @@ export function FieldSwitches() {
         </div>
         <p mix={field.description()}>What customers see when they sign in.</p>
         <div mix={field({ orientation: 'horizontal' })}>
-          <Switch id="field-demo-portal-history" name="history" defaultChecked />
+          <input
+            type="checkbox"
+            role="switch"
+            id="field-demo-portal-history"
+            name="history"
+            defaultChecked
+            mix={switchControl()}
+          />
           <label for="field-demo-portal-history" mix={field.label()}>
             Show past invoices
           </label>
         </div>
         <div mix={field({ orientation: 'horizontal' })}>
-          <Switch id="field-demo-portal-notes" name="notes" />
+          <input type="checkbox" role="switch" id="field-demo-portal-notes" name="notes" mix={switchControl()} />
           <label for="field-demo-portal-notes" mix={field.label()}>
             Show internal notes
           </label>
@@ -491,12 +529,15 @@ export function FieldSwitches() {
           </label>
           <FieldError id="field-demo-autocharge-error" errors={[{ message: 'Add a card before you turn this on.' }]} />
         </div>
-        <Switch
+        <input
+          type="checkbox"
+          role="switch"
           id="field-demo-autocharge"
           name="autocharge"
           defaultChecked
           aria-invalid="true"
           aria-describedby="field-demo-autocharge-error"
+          mix={switchControl()}
         />
       </div>
       <div mix={field({ orientation: 'horizontal', disabled: true })}>
@@ -508,7 +549,15 @@ export function FieldSwitches() {
             Available on the Pro plan.
           </p>
         </div>
-        <Switch id="field-demo-sso" name="sso" disabled aria-describedby="field-demo-sso-hint" />
+        <input
+          type="checkbox"
+          role="switch"
+          id="field-demo-sso"
+          name="sso"
+          disabled
+          aria-describedby="field-demo-sso-hint"
+          mix={switchControl()}
+        />
       </div>
     </div>
   )

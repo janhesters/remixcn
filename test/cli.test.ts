@@ -382,8 +382,8 @@ describe('the packed remixcn executable', () => {
           let code = encodePreset(preset)
           let setUp = await remixcn(['init', '--preset', code, '--cwd', app])
           assert.ok(setUp.stdout.includes("files: { extensions: ['.woff2'] }"), setUp.stdout)
-          await remixcn(['add', 'button', 'select', 'checkbox', 'dialog', '--cwd', app])
-          let again = await remixcn(['add', 'button', 'select', 'checkbox', 'dialog', '--cwd', app])
+          await remixcn(['add', 'button', 'select', 'checkbox', 'dialog', 'icons', '--cwd', app])
+          let again = await remixcn(['add', 'button', 'select', 'checkbox', 'dialog', 'icons', '--cwd', app])
           assert.match(again.stdout, /Nothing to change/, preset.style)
           return { app, code, preset }
         })
@@ -1786,13 +1786,13 @@ describe('the packed remixcn executable', () => {
             "import { renderToString } from 'remix/component/server'",
             '',
             "import { nativeSelect } from '../ui/public/components/ui/native-select.tsx'",
-            "import { Switch } from '../ui/public/components/ui/switch.tsx'",
+            "import { switchControl } from '../ui/public/components/ui/switch.tsx'",
             "import { toggleGroup } from '../ui/public/components/ui/toggle-group.tsx'",
             '',
             'process.stdout.write(',
             '  await renderToString(',
             '    <form action="/settings" method="post">',
-            '      <Switch name="autopay" aria-label="Pay automatically" />',
+            '      <input type="checkbox" role="switch" name="autopay" aria-label="Pay automatically" mix={switchControl()} />',
             '      <select name="plan" aria-label="Plan" mix={nativeSelect()}>',
             '        <option value="solo">Solo</option>',
             '        <option value="team" mix={nativeSelect.option({ selected: true })}>Team</option>',

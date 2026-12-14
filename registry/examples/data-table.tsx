@@ -9,7 +9,7 @@ import { ArrowDownIcon, ChevronDownIcon, CircleAlertIcon, EllipsisIcon, Icon } f
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
-import { Checkbox } from '#remixcn/ui/checkbox.tsx'
+import { checkbox } from '#remixcn/ui/checkbox.tsx'
 import { menu, onMenuCheckedChange, onMenuOpenChange } from '#remixcn/ui/dropdown-menu.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import { label } from '#remixcn/ui/label.tsx'
@@ -747,18 +747,22 @@ export function DataTable<Row>(handle: Handle<DataTableProps<Row>>) {
         <tr key={id} data-row-id={id} data-state={selected ? 'selected' : undefined} mix={table.row()}>
           {selectable ? (
             <td mix={table.cell()}>
-              <Checkbox
+              <input
+                type="checkbox"
                 data-select-row=""
                 aria-label={labels.selectRow(labelOf(row, id))}
                 checked={selected}
                 disabled={!running}
-                mix={on('change', (event) => {
-                  void change(
-                    'selected',
-                    withDataTableRowSelected(latest().state, id, event.currentTarget.checked),
-                    event,
-                  )
-                })}
+                mix={[
+                  checkbox(),
+                  on('change', (event) => {
+                    void change(
+                      'selected',
+                      withDataTableRowSelected(latest().state, id, event.currentTarget.checked),
+                      event,
+                    )
+                  }),
+                ]}
               />
             </td>
           ) : null}
@@ -856,21 +860,24 @@ export function DataTable<Row>(handle: Handle<DataTableProps<Row>>) {
               <tr mix={table.row()}>
                 {selectable ? (
                   <th scope="col" mix={table.head()}>
-                    <Checkbox
+                    <input
+                      type="checkbox"
                       data-select-page=""
                       aria-label={labels.selectPage}
                       checked={model.pageSelection === 'all'}
-                      indeterminate={model.pageSelection === 'some'}
                       disabled={!running || pageIds.length === 0 || status === 'error'}
-                      mix={on('change', (event) => {
-                        let now = latest()
-                        let ids = now.model.rows.map((row) => row.id)
-                        void change(
-                          'selected',
-                          withDataTablePageSelected(now.state, ids, event.currentTarget.checked),
-                          event,
-                        )
-                      })}
+                      mix={[
+                        checkbox({ indeterminate: model.pageSelection === 'some' }),
+                        on('change', (event) => {
+                          let now = latest()
+                          let ids = now.model.rows.map((row) => row.id)
+                          void change(
+                            'selected',
+                            withDataTablePageSelected(now.state, ids, event.currentTarget.checked),
+                            event,
+                          )
+                        }),
+                      ]}
                     />
                   </th>
                 ) : null}

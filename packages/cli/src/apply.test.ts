@@ -143,11 +143,11 @@ async function ok(argv: string[], environment?: Partial<CliEnvironment>) {
   return result
 }
 
-/** An app set up in the vega preset, with Checkbox added. */
+/** An app set up in the vega preset, with Field added. */
 async function vegaApp(settings: Record<string, unknown> = {}) {
   let app = createApp({ registries: { '@remixcn': plain }, ...settings })
   await ok(['init', '--preset', vegaCode, '--cwd', app])
-  await ok(['add', 'checkbox', '--cwd', app])
+  await ok(['add', 'field', '--cwd', app])
   return app
 }
 
@@ -188,13 +188,13 @@ describe('remixcn init --preset', () => {
       let chosen = preset({ style, iconLibrary: 'hugeicons', font: 'outfit', fontHeading: 'inherit' })
       let app = createApp({ registries: { '@remixcn': plain } })
       await ok(['init', '--preset', encodePreset(chosen), '--cwd', app])
-      await ok(['add', 'checkbox', '--cwd', app])
+      await ok(['add', 'field', '--cwd', app])
 
       assert.equal(config(app).preset.code, encodePreset(chosen))
       assertFonts(app, chosen, ['outfit'])
       assert.equal(readdirSync(join(app, lib, 'remixcn/presets/fonts')).join(), 'outfit')
       installed.add(
-        JSON.stringify([`${ui}/checkbox.tsx`, `${lib}/icons.tsx`, `${lib}/styles.ts`].map((path) => read(app, path))),
+        JSON.stringify([`${ui}/field.tsx`, `${lib}/icons.tsx`, `${lib}/styles.ts`].map((path) => read(app, path))),
       )
     }
     assert.equal(installed.size, 1)
@@ -206,7 +206,7 @@ describe('remixcn init --preset', () => {
     })
 
     await ok(['init', '--preset', vegaCode, '--cwd', app])
-    await ok(['add', 'checkbox', '--cwd', app])
+    await ok(['add', 'field', '--cwd', app])
 
     assert.match(config(app).registries['@remixcn'], /\/mirror\/\{style\}\/\{name\}\.json$/)
     assert.equal(read(app, `${lib}/icons.tsx`), payload('icons-tabler', '@lib/icons.tsx'))
@@ -217,14 +217,14 @@ describe('remixcn init --preset', () => {
     let app = createApp({ registries: { '@remixcn': `${queried.url}{name}.json?version=1` } })
 
     await ok(['init', '--preset', vegaCode, '--cwd', app])
-    await ok(['add', 'checkbox', '--cwd', app])
+    await ok(['add', 'field', '--cwd', app])
     await ok(['apply', '--preset', novaCode, '--cwd', app, '--overwrite'])
 
     assert.equal(read(app, `${lib}/icons.tsx`), payload('icons-phosphor', '@lib/icons.tsx'))
     assertFonts(app, nova, ['inter'])
     let received = queried.requests.map((request) => new URL(request, 'http://localhost'))
     for (let path of [
-      '/queried/r/checkbox.json',
+      '/queried/r/field.json',
       '/queried/r/icons-phosphor.json',
       '/queried/r/presets/fonts/inter/LICENSE',
     ])
@@ -242,7 +242,7 @@ describe('remixcn init --preset', () => {
   it('keeps drawing the saved icon library when init runs again without --preset', async () => {
     let app = await vegaApp()
 
-    await ok(['init', 'checkbox', 'select', '--cwd', app, '--yes'])
+    await ok(['init', 'field', 'select', '--cwd', app, '--yes'])
 
     assert.deepEqual(config(app).preset, { code: vegaCode, parts: ['style', 'theme', 'font'] })
     assert.equal(read(app, `${lib}/icons.tsx`), payload('icons-tabler', '@lib/icons.tsx'))
@@ -292,7 +292,7 @@ describe('remixcn init --preset', () => {
   it('keeps the system fonts and RemixCN’s icons without a preset', async () => {
     let app = createApp({ registries: { '@remixcn': plain } })
     await ok(['init', '--cwd', app])
-    await ok(['add', 'checkbox', '--cwd', app])
+    await ok(['add', 'field', '--cwd', app])
 
     assert.ok(!exists(app, `${lib}/preset.css`))
     assert.ok(!exists(app, `${lib}/remixcn/presets`))
@@ -303,7 +303,7 @@ describe('remixcn init --preset', () => {
 describe('remixcn apply', () => {
   it('moves the icons to another library only with --overwrite, then changes nothing on a repeat', async () => {
     let app = await vegaApp()
-    let checkbox = read(app, `${ui}/checkbox.tsx`)
+    let field = read(app, `${ui}/field.tsx`)
     let before = snapshot(app)
 
     let refused = await remixcn(['apply', '--preset', novaCode, '--cwd', app, '--yes'])
@@ -316,7 +316,7 @@ describe('remixcn apply', () => {
     assert.match(switched.stdout, /Overwrote/)
     assert.deepEqual(config(app).preset, { code: novaCode, parts: ['style', 'theme', 'font'] })
     assert.equal(read(app, `${lib}/icons.tsx`), payload('icons-phosphor', '@lib/icons.tsx'))
-    assert.equal(read(app, `${ui}/checkbox.tsx`), checkbox)
+    assert.equal(read(app, `${ui}/field.tsx`), field)
     assert.equal(read(app, `${lib}/preset.css`), presetStyleSheetFile(mergePreset(undefined, nova)))
     assertFonts(app, nova, ['inter'])
 
@@ -368,7 +368,7 @@ describe('remixcn apply', () => {
     writeFileSync(join(app, 'components.json'), JSON.stringify({ ...config(app), registries: { '@remixcn': styled } }))
 
     await ok(['apply', '--preset', vegaCode, '--cwd', app])
-    await ok(['add', 'checkbox', '--cwd', app])
+    await ok(['add', 'field', '--cwd', app])
 
     assert.equal(config(app).registries['@remixcn'], styled)
     assert.equal(read(app, `${lib}/icons.tsx`), payload('icons-tabler', '@lib/icons.tsx'))
@@ -378,7 +378,7 @@ describe('remixcn apply', () => {
   it('takes only the fonts in an app without a preset, which keeps RemixCN’s icons', async () => {
     let app = createApp({ registries: { '@remixcn': plain } })
     await ok(['init', '--cwd', app])
-    await ok(['add', 'checkbox', '--cwd', app])
+    await ok(['add', 'field', '--cwd', app])
     let icons = read(app, `${lib}/icons.tsx`)
 
     let result = await ok(['apply', '--preset', vegaCode, '--only', 'fonts', '--cwd', app, '--yes'])
@@ -422,7 +422,7 @@ describe('remixcn apply', () => {
     let upgraded = async () => {
       let app = createApp({ registries: { '@remixcn': plain } })
       await ok(['init', '--preset', menusCode, '--cwd', app])
-      await ok(['add', 'checkbox', '--cwd', app])
+      await ok(['add', 'field', '--cwd', app])
       writeFileSync(join(app, lib, 'preset.css'), earlier)
       return app
     }

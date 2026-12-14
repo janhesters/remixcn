@@ -5,10 +5,14 @@ import { render } from 'remix/component/test'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { Checkbox } from './checkbox.tsx'
+import { checkbox } from './checkbox.tsx'
 
-function shown(element: Element | null) {
-  return element !== null && getComputedStyle(element).display !== 'none'
+// The mark the box draws in its own ::after: a check, the mixed state's minus, or none.
+function mark(input: Element) {
+  let after = getComputedStyle(input, '::after')
+  if (after.content === 'none' || after.content === 'normal') return 'none'
+  let mask = `${after.maskImage} ${after.getPropertyValue('-webkit-mask-image')}`
+  return mask.includes(encodeURIComponent('M5 12h14')) || mask.includes('M5 12h14') ? 'minus' : 'check'
 }
 
 // Renders the server's HTML into the page, as a document would, and later hydrates it in place.
@@ -27,19 +31,6 @@ async function styledServerHtml(t: { after(fn: () => void): void }, node: RemixN
   document.body.append(container)
   t.after(() => container.remove())
   return container
-}
-
-// The theme's rule that lets hidden win over a component's own display.
-function hiddenRule(t: { after(fn: () => void): void }) {
-  let style = document.createElement('style')
-  style.textContent = '[hidden]:where(:not([hidden="until-found"])) { display: none !important; }'
-  document.head.append(style)
-  t.after(() => style.remove())
-}
-
-// Whether the element or any part inside it has a box on the page.
-function paints(element: Element) {
-  return [element, ...element.querySelectorAll('*')].some((part) => part.getClientRects().length > 0)
 }
 
 async function settle() {
@@ -70,29 +61,28 @@ function submitNatively(form: HTMLFormElement) {
   return sent
 }
 
-describe('Checkbox in the browser', () => {
+describe('checkbox() in the browser', () => {
   it('toggles from its label and shows the check only while checked', async (t) => {
     let { $, act, cleanup } = render(
       <div>
-        <Checkbox id="terms" />
+        <input type="checkbox" id="terms" mix={checkbox()} />
         <label for="terms">Accept the terms</label>
       </div>,
     )
     t.after(cleanup)
     let input = $('input') as HTMLInputElement
 
-    assert.equal(shown($('[data-slot="checkbox-indicator"]')), false)
+    assert.equal(mark(input), 'none')
     await act(() => ($('label') as HTMLLabelElement).click())
 
     assert.equal(input.checked, true)
-    assert.equal(shown($('[data-slot="checkbox-indicator"]')), true)
-    assert.equal(shown($('[data-slot="checkbox-mixed-indicator"]')), false)
+    assert.equal(mark(input), 'check')
   })
 
   it('shows the mixed state without changing what the form submits', async (t) => {
     let { $, cleanup } = render(
       <form>
-        <Checkbox name="all" value="yes" indeterminate />
+        <input type="checkbox" name="all" value="yes" mix={checkbox({ indeterminate: true })} />
       </form>,
     )
     t.after(cleanup)
@@ -100,33 +90,32 @@ describe('Checkbox in the browser', () => {
 
     assert.equal(input.indeterminate, true)
     assert.equal(input.matches(':indeterminate'), true)
-    assert.equal(shown($('[data-slot="checkbox-mixed-indicator"]')), true)
-    assert.equal(shown($('[data-slot="checkbox-indicator"]')), false)
+    assert.equal(mark(input), 'minus')
     assert.equal(new FormData($('form') as HTMLFormElement).has('all'), false)
   })
 
   it('follows changes to checked and indeterminate', async (t) => {
-    let { $, root, cleanup } = render(<Checkbox checked={false} indeterminate />)
+    let { $, root, cleanup } = render(<input type="checkbox" checked={false} mix={checkbox({ indeterminate: true })} />)
     t.after(cleanup)
     let input = $('input') as HTMLInputElement
 
-    root.render(<Checkbox checked indeterminate />)
+    root.render(<input type="checkbox" checked mix={checkbox({ indeterminate: true })} />)
     root.flush()
     assert.deepEqual([input.checked, input.indeterminate], [true, true])
 
-    root.render(<Checkbox checked indeterminate={false} />)
+    root.render(<input type="checkbox" checked mix={checkbox({ indeterminate: false })} />)
     root.flush()
     assert.deepEqual([input.checked, input.indeterminate], [true, false])
-    assert.equal(shown($('[data-slot="checkbox-indicator"]')), true)
+    assert.equal(mark(input), 'check')
   })
 
   it('leaves the mixed state alone when the caller passes none', async (t) => {
-    let { $, root, cleanup } = render(<Checkbox />)
+    let { $, root, cleanup } = render(<input type="checkbox" mix={checkbox()} />)
     t.after(cleanup)
     let input = $('input') as HTMLInputElement
 
     input.indeterminate = true
-    root.render(<Checkbox checked />)
+    root.render(<input type="checkbox" checked mix={checkbox()} />)
     root.flush()
 
     assert.equal(input.indeterminate, true)
@@ -135,7 +124,13 @@ describe('Checkbox in the browser', () => {
   it("tells the caller's change handler the new state, and clears the mixed state on a click", async (t) => {
     let changes: boolean[] = []
     let { $, act, cleanup } = render(
-      <Checkbox indeterminate mix={on('change', (event) => void changes.push(event.currentTarget.checked))} />,
+      <input
+        type="checkbox"
+        mix={[
+          checkbox({ indeterminate: true }),
+          on('change', (event) => void changes.push(event.currentTarget.checked)),
+        ]}
+      />,
     )
     t.after(cleanup)
     let input = $('input') as HTMLInputElement
@@ -150,17 +145,21 @@ describe('Checkbox in the browser', () => {
     function Terms(handle: Handle) {
       let accepted = false
       return () => (
-        <Checkbox
+        <input
+          type="checkbox"
           checked={accepted}
-          mix={on('change', (event) => {
-            accepted = event.currentTarget.checked
-            handle.update()
-          })}
+          mix={[
+            checkbox(),
+            on('change', (event) => {
+              accepted = event.currentTarget.checked
+              handle.update()
+            }),
+          ]}
         />
       )
     }
     function Locked() {
-      return () => <Checkbox checked={false} />
+      return () => <input type="checkbox" checked={false} mix={checkbox()} />
     }
 
     let terms = render(<Terms />)
@@ -181,9 +180,9 @@ describe('Checkbox in the browser', () => {
   it('submits its value only while checked, skips a disabled box, and resets to its default', async (t) => {
     let { $, act, cleanup } = render(
       <form>
-        <Checkbox name="reminders" value="email" defaultChecked />
-        <Checkbox name="reminders" value="sms" />
-        <Checkbox name="reminders" value="fax" defaultChecked disabled />
+        <input type="checkbox" name="reminders" value="email" defaultChecked mix={checkbox()} />
+        <input type="checkbox" name="reminders" value="sms" mix={checkbox()} />
+        <input type="checkbox" name="reminders" value="fax" defaultChecked disabled mix={checkbox()} />
       </form>,
     )
     t.after(cleanup)
@@ -207,7 +206,7 @@ describe('Checkbox in the browser', () => {
   it('blocks a submission while a required box is unchecked', async (t) => {
     let { $, act, cleanup } = render(
       <form>
-        <Checkbox name="terms" required />
+        <input type="checkbox" name="terms" required mix={checkbox()} />
       </form>,
     )
     t.after(cleanup)
@@ -221,9 +220,9 @@ describe('Checkbox in the browser', () => {
   it('works as many independent boxes', async (t) => {
     let { $$, act, cleanup } = render(
       <div>
-        <Checkbox aria-label="One" />
-        <Checkbox aria-label="Two" indeterminate />
-        <Checkbox aria-label="Three" defaultChecked />
+        <input type="checkbox" aria-label="One" mix={checkbox()} />
+        <input type="checkbox" aria-label="Two" mix={checkbox({ indeterminate: true })} />
+        <input type="checkbox" aria-label="Three" defaultChecked mix={checkbox()} />
       </div>,
     )
     t.after(cleanup)
@@ -244,7 +243,7 @@ describe('Checkbox in the browser', () => {
   it("fills the box with the theme's primary color once checked, and lets the caller's css apply", async (t) => {
     let { $, act, cleanup } = render(
       <div style={{ '--primary': 'rgb(0, 128, 0)' }}>
-        <Checkbox mix={css({ width: '1.25rem' })} />
+        <input type="checkbox" mix={[checkbox(), css({ width: '1.25rem' })]} />
       </div>,
     )
     t.after(cleanup)
@@ -262,9 +261,9 @@ describe('Checkbox in the browser', () => {
     let events: string[] = []
     let { $$, act, cleanup } = render(
       <div mix={[on('change', () => void events.push('change')), on('input', () => void events.push('input'))]}>
-        <Checkbox id="paid" readOnly defaultChecked />
+        <input type="checkbox" id="paid" defaultChecked mix={checkbox({ readOnly: true })} />
         <label for="paid">Paid</label>
-        <Checkbox id="sent" readOnly />
+        <input type="checkbox" id="sent" mix={checkbox({ readOnly: true })} />
         <label for="sent">Sent</label>
       </div>,
     )
@@ -294,8 +293,15 @@ describe('Checkbox in the browser', () => {
     let { $, cleanup } = render(
       <div>
         <form id="invoice"></form>
-        <Checkbox name="paid" value="yes" form="invoice" readOnly defaultChecked />
-        <Checkbox name="sent" value="yes" form="invoice" readOnly />
+        <input
+          type="checkbox"
+          name="paid"
+          value="yes"
+          form="invoice"
+          defaultChecked
+          mix={checkbox({ readOnly: true })}
+        />
+        <input type="checkbox" name="sent" value="yes" form="invoice" mix={checkbox({ readOnly: true })} />
       </div>,
     )
     t.after(cleanup)
@@ -306,11 +312,13 @@ describe('Checkbox in the browser', () => {
   })
 
   it('follows a controlled checked value while read-only', async (t) => {
-    let { $, root, act, cleanup } = render(<Checkbox name="paid" checked={false} readOnly />)
+    let { $, root, act, cleanup } = render(
+      <input type="checkbox" name="paid" checked={false} mix={checkbox({ readOnly: true })} />,
+    )
     t.after(cleanup)
     let input = $('input') as HTMLInputElement
 
-    root.render(<Checkbox name="paid" checked readOnly />)
+    root.render(<input type="checkbox" name="paid" checked mix={checkbox({ readOnly: true })} />)
     root.flush()
     assert.equal(input.checked, true)
 
@@ -320,7 +328,7 @@ describe('Checkbox in the browser', () => {
     })
     assert.equal(input.checked, true)
 
-    root.render(<Checkbox name="paid" checked={false} readOnly />)
+    root.render(<input type="checkbox" name="paid" checked={false} mix={checkbox({ readOnly: true })} />)
     root.flush()
     assert.equal(input.checked, false)
   })
@@ -329,12 +337,15 @@ describe('Checkbox in the browser', () => {
     let changes: boolean[] = []
     let box = (readOnly: boolean) => (
       <form>
-        <Checkbox
+        <input
+          type="checkbox"
           name="paid"
           value="yes"
           defaultChecked
-          readOnly={readOnly}
-          mix={on('change', (event) => void changes.push(event.currentTarget.checked))}
+          mix={[
+            checkbox({ readOnly: readOnly }),
+            on('change', (event) => void changes.push(event.currentTarget.checked)),
+          ]}
         />
       </form>
     )
@@ -364,7 +375,7 @@ describe('Checkbox in the browser', () => {
   it('treats a box that is both disabled and read-only as disabled', async (t) => {
     let { $, cleanup } = render(
       <form>
-        <Checkbox name="paid" readOnly disabled defaultChecked />
+        <input type="checkbox" name="paid" disabled defaultChecked mix={checkbox({ readOnly: true })} />
       </form>,
     )
     t.after(cleanup)
@@ -375,41 +386,62 @@ describe('Checkbox in the browser', () => {
     assert.deepEqual([...new FormData($('form') as HTMLFormElement)], [])
   })
 
-  it('serves a read-only box as a focusable stand-in that keeps its value, and hands the focus to the box once it runs', async (t) => {
+  it('renders a read-only box disabled until it runs, while the hidden input beside it submits its value, then enables it and keeps its state', async (t) => {
     let node = (
       <form>
-        <Checkbox id="paid" name="paid" defaultValue="confirmed" readOnly defaultChecked />
+        <input type="checkbox" id="paid" defaultChecked mix={checkbox({ readOnly: true })} />
         <label for="paid">Paid</label>
+        <input type="hidden" name="paid" value="confirmed" />
       </form>
     )
     let container = await serverHtml(t, node)
     let form = container.querySelector('form') as HTMLFormElement
-    let standIn = container.querySelector('button[role="checkbox"]') as HTMLButtonElement
+    let input = container.querySelector('input[type="checkbox"]') as HTMLInputElement
+    let label = container.querySelector('label') as HTMLLabelElement
 
-    ;(container.querySelector('label') as HTMLLabelElement).click()
-    standIn.click()
-    assert.equal(standIn.getAttribute('aria-checked'), 'true')
-    assert.equal(standIn.getAttribute('aria-readonly'), 'true')
-    assert.equal(standIn.labels[0]?.textContent, 'Paid')
+    label.click()
+    input.click()
+    assert.deepEqual([input.checked, input.disabled], [true, true])
+    assert.equal(input.getAttribute('aria-readonly'), 'true')
+    assert.equal(input.labels?.[0]?.textContent, 'Paid')
     assert.deepEqual([...new FormData(form)], [['paid', 'confirmed']])
-    standIn.focus()
-    assert.equal(document.activeElement, standIn)
 
     let { act, cleanup } = render(node, { container })
     t.after(cleanup)
     await act(() => settle())
 
-    let input = container.querySelector('input[type="checkbox"]') as HTMLInputElement
-    assert.equal(document.activeElement, input)
+    assert.equal(container.querySelector('input[type="checkbox"]'), input, 'hydrated in place')
+    assert.equal(input.disabled, false)
+    assert.equal(input.getAttribute('aria-readonly'), 'true')
+    await act(() => {
+      label.click()
+      input.click()
+    })
     assert.equal(input.checked, true)
-    assert.equal(container.querySelectorAll('button, input[type="hidden"]').length, 0)
+    input.focus()
+    assert.equal(document.activeElement, input)
     assert.deepEqual([...new FormData(form)], [['paid', 'confirmed']])
+  })
+
+  it('keeps the enabled look while the server renders a read-only box disabled, and dims a disabled one', async (t) => {
+    let container = await styledServerHtml(
+      t,
+      <div>
+        <input type="checkbox" aria-label="Paid" mix={checkbox({ readOnly: true })} />
+        <input type="checkbox" aria-label="Sent" disabled mix={checkbox()} />
+      </div>,
+    )
+    let [readOnly, disabled] = [...container.querySelectorAll('input')]
+
+    assert.equal(readOnly.disabled, true)
+    assert.equal(getComputedStyle(readOnly).opacity, '1')
+    assert.equal(getComputedStyle(disabled).opacity, '0.5')
   })
 
   it('lets a required, unchecked read-only box without an unchecked value block the form once it runs, and not as a stand-in', async (t) => {
     let node = (
       <form>
-        <Checkbox name="terms" required readOnly />
+        <input type="checkbox" name="terms" required mix={checkbox({ readOnly: true })} />
       </form>
     )
     let container = await serverHtml(t, node)
@@ -426,41 +458,11 @@ describe('Checkbox in the browser', () => {
     assert.equal(form.checkValidity(), false)
   })
 
-  it('serves a hidden or inert read-only box as a stand-in that stays unavailable, and still submits its value', async (t) => {
-    hiddenRule(t)
-    let node = (
-      <form>
-        <Checkbox name="paid" value="yes" defaultChecked readOnly hidden />
-        <Checkbox name="sent" value="yes" defaultChecked readOnly inert />
-      </form>
-    )
-    let container = await styledServerHtml(t, node)
-    let [hidden, inert] = [...container.querySelectorAll('button')] as HTMLButtonElement[]
-    let [hiddenRoot] = [...container.querySelectorAll('[data-slot="checkbox-root"]')]
-
-    assert.deepEqual([hidden.hidden, paints(hiddenRoot!)], [true, false])
-    assert.equal(inert.inert, true)
-    inert.focus()
-    assert.notEqual(document.activeElement, inert)
-    assert.deepEqual(
-      [...new FormData(container.querySelector('form') as HTMLFormElement)],
-      [
-        ['paid', 'yes'],
-        ['sent', 'yes'],
-      ],
-    )
-
-    let { act, cleanup } = render(node, { container })
-    t.after(cleanup)
-    await act(() => settle())
-    assert.equal(paints(container.querySelector('[data-slot="checkbox-root"]')!), false)
-  })
-
   describe('with an unchecked value', () => {
     it('submits it once while unchecked and its value once while checked, natively and through FormData', async (t) => {
       let { $, act, cleanup } = render(
         <form>
-          <Checkbox name="paid" value="yes" uncheckedValue="no" />
+          <input type="checkbox" name="paid" value="yes" mix={checkbox({ uncheckedValue: 'no' })} />
         </form>,
       )
       t.after(cleanup)
@@ -482,8 +484,8 @@ describe('Checkbox in the browser', () => {
     it('takes an empty string as a value, and submits nothing without one', async (t) => {
       let { $, cleanup } = render(
         <form>
-          <Checkbox name="paid" uncheckedValue="" />
-          <Checkbox name="sent" />
+          <input type="checkbox" name="paid" mix={checkbox({ uncheckedValue: '' })} />
+          <input type="checkbox" name="sent" mix={checkbox()} />
         </form>,
       )
       t.after(cleanup)
@@ -494,11 +496,11 @@ describe('Checkbox in the browser', () => {
     it('sends nothing for a disabled, unnamed or fieldset-disabled box', async (t) => {
       let { $, act, cleanup } = render(
         <form>
-          <Checkbox name="disabled" uncheckedValue="no" disabled />
-          <Checkbox uncheckedValue="no" />
-          <Checkbox name="" uncheckedValue="no" />
+          <input type="checkbox" name="disabled" disabled mix={checkbox({ uncheckedValue: 'no' })} />
+          <input type="checkbox" mix={checkbox({ uncheckedValue: 'no' })} />
+          <input type="checkbox" name="" mix={checkbox({ uncheckedValue: 'no' })} />
           <fieldset disabled>
-            <Checkbox name="fieldset" uncheckedValue="no" />
+            <input type="checkbox" name="fieldset" mix={checkbox({ uncheckedValue: 'no' })} />
           </fieldset>
         </form>,
       )
@@ -518,7 +520,7 @@ describe('Checkbox in the browser', () => {
         <div>
           <form id="invoice"></form>
           <form id="other">
-            <Checkbox name="paid" uncheckedValue="no" form="invoice" />
+            <input type="checkbox" name="paid" form="invoice" mix={checkbox({ uncheckedValue: 'no' })} />
           </form>
         </div>,
       )
@@ -537,7 +539,7 @@ describe('Checkbox in the browser', () => {
       host.attachShadow({ mode: 'open' }).append(container)
       let { $, act, cleanup } = render(
         <form>
-          <Checkbox name="paid" value="yes" uncheckedValue="no" defaultChecked />
+          <input type="checkbox" name="paid" value="yes" defaultChecked mix={checkbox({ uncheckedValue: 'no' })} />
           <input type="hidden" name="paid" value="always" />
         </form>,
         { container },
@@ -561,7 +563,7 @@ describe('Checkbox in the browser', () => {
       let detached = document.createElement('div')
       let early = render(
         <form>
-          <Checkbox name="paid" uncheckedValue="no" />
+          <input type="checkbox" name="paid" mix={checkbox({ uncheckedValue: 'no' })} />
         </form>,
         { container: detached },
       )
@@ -570,8 +572,8 @@ describe('Checkbox in the browser', () => {
 
       let later = render(
         <form>
-          <Checkbox name="sent" uncheckedValue="no" />
-          <Checkbox name="seen" uncheckedValue="no" disabled />
+          <input type="checkbox" name="sent" mix={checkbox({ uncheckedValue: 'no' })} />
+          <input type="checkbox" name="seen" disabled mix={checkbox({ uncheckedValue: 'no' })} />
         </form>,
       )
       t.after(later.cleanup)
@@ -584,7 +586,7 @@ describe('Checkbox in the browser', () => {
       let { $, cleanup } = render(
         <div>
           <form id="first">
-            <Checkbox name="paid" uncheckedValue="no" form="later" />
+            <input type="checkbox" name="paid" form="later" mix={checkbox({ uncheckedValue: 'no' })} />
           </form>
           <form id="second"></form>
         </div>,
@@ -603,7 +605,7 @@ describe('Checkbox in the browser', () => {
       ;($('input') as HTMLInputElement).removeAttribute('form')
       assert.deepEqual([...new FormData(later)], [])
       assert.deepEqual([...new FormData(first)], [['paid', 'no']])
-      let root = $('[data-slot="checkbox-root"]') as HTMLElement
+      let root = $('input') as HTMLElement
       second.append(root)
       assert.deepEqual([...new FormData(second)], [['paid', 'no']])
       assert.deepEqual([...new FormData(first)], [])
@@ -639,7 +641,12 @@ describe('Checkbox in the browser', () => {
       let read = () => void reads.push(new FormData(form).getAll('paid'))
       let { $, act, cleanup } = render(
         <form mix={on('input', read)}>
-          <Checkbox name="paid" value="yes" uncheckedValue="no" mix={on('change', read)} />
+          <input
+            type="checkbox"
+            name="paid"
+            value="yes"
+            mix={[checkbox({ uncheckedValue: 'no' }), on('change', read)]}
+          />
           <input type="hidden" name="paid" value="always" />
         </form>,
       )
@@ -661,8 +668,8 @@ describe('Checkbox in the browser', () => {
     it('keeps the entries of other controls with the same name', async (t) => {
       let { $, cleanup } = render(
         <form>
-          <Checkbox name="days" value="mon" uncheckedValue="none" defaultChecked />
-          <Checkbox name="days" value="tue" uncheckedValue="none" />
+          <input type="checkbox" name="days" value="mon" defaultChecked mix={checkbox({ uncheckedValue: 'none' })} />
+          <input type="checkbox" name="days" value="tue" mix={checkbox({ uncheckedValue: 'none' })} />
           <input type="hidden" name="days" value="always" />
         </form>,
       )
@@ -674,8 +681,8 @@ describe('Checkbox in the browser', () => {
     it('follows a reset, a controlled update and a script that sets checked', async (t) => {
       let box = (checked?: boolean) => (
         <form>
-          <Checkbox name="paid" value="yes" uncheckedValue="no" defaultChecked />
-          <Checkbox name="sent" value="yes" uncheckedValue="no" checked={checked} />
+          <input type="checkbox" name="paid" value="yes" defaultChecked mix={checkbox({ uncheckedValue: 'no' })} />
+          <input type="checkbox" name="sent" value="yes" checked={checked} mix={checkbox({ uncheckedValue: 'no' })} />
         </form>
       )
       let { $, $$, root, act, cleanup } = render(box(false))
@@ -709,7 +716,7 @@ describe('Checkbox in the browser', () => {
     it('follows a new unchecked value, and stops once it is gone', async (t) => {
       let box = (uncheckedValue?: string) => (
         <form>
-          <Checkbox name="paid" uncheckedValue={uncheckedValue} />
+          <input type="checkbox" name="paid" mix={checkbox({ uncheckedValue: uncheckedValue })} />
         </form>
       )
       let { $, root, cleanup } = render(box('no'))
@@ -728,7 +735,13 @@ describe('Checkbox in the browser', () => {
     it('lets a required box block the submission while it is unchecked', async (t) => {
       let { $, act, cleanup } = render(
         <form>
-          <Checkbox name="terms" value="accepted" uncheckedValue="declined" required />
+          <input
+            type="checkbox"
+            name="terms"
+            value="accepted"
+            required
+            mix={checkbox({ uncheckedValue: 'declined' })}
+          />
         </form>,
       )
       t.after(cleanup)
@@ -742,7 +755,7 @@ describe('Checkbox in the browser', () => {
     it('submits it for a read-only box, which keeps its state', async (t) => {
       let { $, act, cleanup } = render(
         <form>
-          <Checkbox name="paid" value="yes" uncheckedValue="no" readOnly />
+          <input type="checkbox" name="paid" value="yes" mix={checkbox({ uncheckedValue: 'no', readOnly: true })} />
         </form>,
       )
       t.after(cleanup)
@@ -750,79 +763,6 @@ describe('Checkbox in the browser', () => {
 
       await act(() => ($('input') as HTMLInputElement).click())
       assert.deepEqual([...new FormData(form)], [['paid', 'no']])
-    })
-
-    it('submits it once from a read-only stand-in, before and after the box runs', async (t) => {
-      let node = (
-        <form id="invoice">
-          <Checkbox id="paid" name="paid" value="yes" uncheckedValue="no" form="invoice" readOnly />
-        </form>
-      )
-      let container = await serverHtml(t, node)
-      let form = container.querySelector('form') as HTMLFormElement
-
-      assert.ok(container.querySelector('button[role="checkbox"]'))
-      assert.deepEqual([...new FormData(form)], [['paid', 'no']])
-
-      let { act, cleanup } = render(node, { container })
-      t.after(cleanup)
-      await act(() => settle())
-
-      assert.equal(container.querySelector('button, input[type="hidden"]'), null)
-      assert.deepEqual([...new FormData(form)], [['paid', 'no']])
-    })
-
-    it('keeps a required read-only stand-in from submitting its unchecked value, before and after the box runs', async (t) => {
-      let node = (
-        <form>
-          <input type="hidden" name="invoice" value="42" />
-          <Checkbox name="terms" value="accepted" uncheckedValue="declined" required readOnly />
-        </form>
-      )
-      let container = await serverHtml(t, node)
-      let form = container.querySelector('form') as HTMLFormElement
-
-      assert.equal(submitNatively(form), undefined)
-
-      let { act, cleanup } = render(node, { container })
-      t.after(cleanup)
-      await act(() => settle())
-
-      assert.equal(container.querySelectorAll('input[type="checkbox"]').length, 1)
-      assert.equal(submitNatively(form), undefined)
-    })
-
-    it('lays the required field over the stand-in without changing its size', async (t) => {
-      let container = await styledServerHtml(
-        t,
-        <div>
-          <Checkbox name="terms" uncheckedValue="declined" required readOnly />
-          <Checkbox name="terms" uncheckedValue="declined" readOnly />
-        </div>,
-      )
-      let [required, plain] = [...container.querySelectorAll('[data-slot="checkbox-root"]')].map((root) =>
-        root.getBoundingClientRect(),
-      )
-      let field = container.querySelector('[data-slot="checkbox-read-only-required"]') as HTMLInputElement
-      let standIn = container.querySelector('button[role="checkbox"]') as HTMLButtonElement
-
-      assert.deepEqual([required!.width, required!.height], [plain!.width, plain!.height])
-      assert.deepEqual(
-        [field.getBoundingClientRect().width, field.getBoundingClientRect().height],
-        [standIn.getBoundingClientRect().width, standIn.getBoundingClientRect().height],
-      )
-      assert.equal(field.validity.valueMissing, true)
-    })
-
-    it('submits a checked required read-only stand-in as usual', async (t) => {
-      let container = await serverHtml(
-        t,
-        <form>
-          <Checkbox name="terms" value="accepted" uncheckedValue="declined" required readOnly defaultChecked />
-        </form>,
-      )
-
-      assert.deepEqual(submitNatively(container.querySelector('form') as HTMLFormElement), [['terms', 'accepted']])
     })
   })
 })

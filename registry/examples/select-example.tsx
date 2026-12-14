@@ -13,7 +13,7 @@ import { input } from '#remixcn/ui/input.tsx'
 import { item } from '#remixcn/ui/item.tsx'
 import { nativeSelect } from '#remixcn/ui/native-select.tsx'
 import { onSelectChange, select } from '#remixcn/ui/select.tsx'
-import { Switch } from '#remixcn/ui/switch.tsx'
+import { switchControl } from '#remixcn/ui/switch.tsx'
 
 // Each example is a client entry, so its select runs in the browser. Until
 // then, and without JavaScript, the native select it renders is the control.
@@ -117,14 +117,19 @@ export const SelectItemAligned = clientEntry(import.meta.url, function SelectIte
             Toggle to align the item with the trigger.
           </p>
         </div>
-        <Switch
+        <input
+          type="checkbox"
+          role="switch"
           id={id}
           checked={alignItemWithTrigger}
           aria-describedby={`${id}-description`}
-          mix={on('change', (event) => {
-            alignItemWithTrigger = (event.currentTarget as HTMLInputElement).checked
-            void handle.update()
-          })}
+          mix={[
+            switchControl(),
+            on('change', (event) => {
+              alignItemWithTrigger = (event.currentTarget as HTMLInputElement).checked
+              void handle.update()
+            }),
+          ]}
         />
       </div>
       <div mix={field()}>

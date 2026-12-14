@@ -20,7 +20,7 @@ import { breadcrumb } from '../../../../registry/ui/breadcrumb.tsx'
 import { button } from '../../../../registry/ui/button.tsx'
 import { buttonGroup } from '../../../../registry/ui/button-group.tsx'
 import { card } from '../../../../registry/ui/card.tsx'
-import { Checkbox } from '../../../../registry/ui/checkbox.tsx'
+import { checkbox } from '../../../../registry/ui/checkbox.tsx'
 import { dialog, onDialogChange } from '../../../../registry/ui/dialog.tsx'
 import { menu } from '../../../../registry/ui/dropdown-menu.tsx'
 import { field } from '../../../../registry/ui/field.tsx'
@@ -28,7 +28,7 @@ import { inputGroup } from '../../../../registry/ui/input-group.tsx'
 import { item } from '../../../../registry/ui/item.tsx'
 import { radio, radioGroup } from '../../../../registry/ui/radio-group.tsx'
 import { Sidebar, sidebar } from '../../../../registry/ui/sidebar.tsx'
-import { Switch } from '../../../../registry/ui/switch.tsx'
+import { switchControl } from '../../../../registry/ui/switch.tsx'
 import { textarea } from '../../../../registry/ui/textarea.tsx'
 import { MessageScrollerDemo } from '../../../../registry/examples/message-scroller-example.tsx'
 
@@ -182,8 +182,14 @@ export const UiElements = clientEntry(import.meta.url, function UiElements(handl
               <input type="radio" name="showcase-fruit" value="apple" defaultChecked aria-label="Apple" mix={radio()} />
               <input type="radio" name="showcase-fruit" value="banana" aria-label="Banana" mix={radio()} />
             </div>
-            <Checkbox defaultChecked aria-label="Enable email alerts" />
-            <Switch defaultChecked aria-label="Enable compact notifications" />
+            <input type="checkbox" defaultChecked aria-label="Enable email alerts" mix={checkbox()} />
+            <input
+              type="checkbox"
+              role="switch"
+              defaultChecked
+              aria-label="Enable compact notifications"
+              mix={switchControl()}
+            />
           </div>
         </div>
         <div mix={styles.rowWide}>

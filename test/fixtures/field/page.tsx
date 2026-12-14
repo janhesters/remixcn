@@ -65,7 +65,7 @@ import {
 } from '../../../registry/examples/textarea-example.tsx'
 import { field, FieldError } from '#remixcn/ui/field.tsx'
 import type { FieldErrorEntry } from '#remixcn/ui/field.tsx'
-import { Checkbox } from '#remixcn/ui/checkbox.tsx'
+import { checkbox } from '#remixcn/ui/checkbox.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import { nativeSelect } from '#remixcn/ui/native-select.tsx'
 import { textarea } from '#remixcn/ui/textarea.tsx'
@@ -299,18 +299,20 @@ function ThemePanel(handle: Handle<{ theme: 'light' | 'dark' }>) {
             <textarea id={id('note')} placeholder="Thanks for your order." mix={textarea()} />
           </div>
           <div mix={field({ orientation: 'horizontal' })}>
-            <Checkbox id={id('remind')} defaultChecked />
+            <input type="checkbox" id={id('remind')} defaultChecked mix={checkbox()} />
             <label for={id('remind')} mix={field.label()}>
               Remind the customer
             </label>
           </div>
           <label for={id('autopay')} mix={field.label()}>
             <div mix={field({ orientation: 'horizontal' })}>
-              <Checkbox
+              <input
+                type="checkbox"
                 id={id('autopay')}
                 defaultChecked
                 aria-labelledby={id('autopay-title')}
                 aria-describedby={id('autopay-hint')}
+                mix={checkbox()}
               />
               <div mix={field.content()}>
                 <div id={id('autopay-title')} mix={field.title()}>
@@ -379,13 +381,13 @@ function RightToLeft() {
           <legend mix={field.legend({ variant: 'label' })}>التذكيرات</legend>
           <div data-slot="checkbox-group" mix={field.group()}>
             <div mix={field({ orientation: 'horizontal' })}>
-              <Checkbox id="rtl-before" defaultChecked />
+              <input type="checkbox" id="rtl-before" defaultChecked mix={checkbox()} />
               <label for="rtl-before" mix={field.label()}>
                 قبل تاريخ الاستحقاق
               </label>
             </div>
             <div mix={field({ orientation: 'horizontal' })}>
-              <Checkbox id="rtl-after" />
+              <input type="checkbox" id="rtl-after" mix={checkbox()} />
               <label for="rtl-after" mix={field.label()}>
                 بعد تاريخ الاستحقاق
               </label>
@@ -413,7 +415,7 @@ function Overrides() {
       <Example id="override-brand" title="Brand ring" description="--ring and --primary in @layer app.">
         <div class="brand" mix={field.group()}>
           <div mix={field({ orientation: 'horizontal' })}>
-            <Checkbox id="override-brand-remind" defaultChecked />
+            <input type="checkbox" id="override-brand-remind" defaultChecked mix={checkbox()} />
             <label for="override-brand-remind" mix={field.label()}>
               Remind the customer
             </label>

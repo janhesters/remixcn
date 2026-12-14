@@ -7,11 +7,11 @@ import { css } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 import { ImportMap } from 'remix/component/server'
 
-import { Checkbox } from '#remixcn/ui/checkbox.tsx'
+import { checkbox } from '#remixcn/ui/checkbox.tsx'
 import { radio, radioGroup } from '#remixcn/ui/radio-group.tsx'
-import { Switch } from '#remixcn/ui/switch.tsx'
+import { switchControl } from '#remixcn/ui/switch.tsx'
 
-import * as checkbox from '../../../registry/examples/checkbox-example.tsx'
+import * as checkboxes from '../../../registry/examples/checkbox-example.tsx'
 import * as radioGroupExamples from '../../../registry/examples/radio-group-example.tsx'
 import * as switches from '../../../registry/examples/switch-example.tsx'
 import * as toggleGroup from '../../../registry/examples/toggle-group-example.tsx'
@@ -129,13 +129,13 @@ function NativeForm() {
       <fieldset mix={styles.fieldset}>
         <legend>Reminders</legend>
         <div mix={styles.row}>
-          <Checkbox id="form-email" name="reminders" value="email" defaultChecked />
+          <input type="checkbox" id="form-email" name="reminders" value="email" defaultChecked mix={checkbox()} />
           <label for="form-email" mix={styles.plainLabel}>
             Email
           </label>
         </div>
         <div mix={styles.row}>
-          <Checkbox id="form-sms" name="reminders" value="sms" />
+          <input type="checkbox" id="form-sms" name="reminders" value="sms" mix={checkbox()} />
           <label for="form-sms" mix={styles.plainLabel}>
             SMS
           </label>
@@ -159,13 +159,13 @@ function NativeForm() {
         </div>
       </fieldset>
       <div mix={styles.row}>
-        <Switch id="form-autopay" name="autopay" value="yes" />
+        <input type="checkbox" role="switch" id="form-autopay" name="autopay" value="yes" mix={switchControl()} />
         <label for="form-autopay" mix={styles.label}>
           Pay automatically
         </label>
       </div>
       <div mix={styles.row}>
-        <Checkbox id="form-terms" name="terms" value="accepted" required />
+        <input type="checkbox" id="form-terms" name="terms" value="accepted" required mix={checkbox()} />
         <label for="form-terms" mix={styles.label}>
           I accept the terms
         </label>
@@ -198,13 +198,14 @@ function ServerReadOnly() {
         mix={formStyles}
       >
         <div mix={styles.row}>
-          <Checkbox id="server-paid" name="paid" defaultValue="confirmed" defaultChecked readOnly />
+          <input type="checkbox" id="server-paid" defaultChecked mix={checkbox({ readOnly: true })} />
+          <input type="hidden" name="paid" value="confirmed" />
           <label for="server-paid" mix={styles.label}>
             Paid
           </label>
         </div>
         <div mix={styles.row}>
-          <Switch id="server-reminders" name="reminders" value="yes" readOnly />
+          <input type="checkbox" role="switch" id="server-reminders" mix={switchControl({ readOnly: true })} />
           <label for="server-reminders" mix={styles.label}>
             Send reminders
           </label>
@@ -265,14 +266,14 @@ function ServerReadOnly() {
         </div>
       </form>
       <div mix={styles.row}>
-        <Switch
+        <input
+          type="checkbox"
+          role="switch"
           id="server-autopay"
-          name="autopay"
-          defaultValue="scheduled"
-          form="server-invoice"
           defaultChecked
-          readOnly
+          mix={switchControl({ readOnly: true })}
         />
+        <input type="hidden" name="autopay" value="scheduled" form="server-invoice" />
         <label for="server-autopay" mix={styles.label}>
           Pay automatically, outside the form
         </label>
@@ -295,13 +296,13 @@ function RightToLeft() {
   return () => (
     <div dir="rtl" lang="ar" data-rtl mix={rtlStyles}>
       <div mix={styles.row}>
-        <Checkbox id="rtl-terms" defaultChecked />
+        <input type="checkbox" id="rtl-terms" defaultChecked mix={checkbox()} />
         <label for="rtl-terms" mix={styles.label}>
           أوافق على الشروط
         </label>
       </div>
       <div mix={styles.row}>
-        <Switch id="rtl-wifi" defaultChecked />
+        <input type="checkbox" role="switch" id="rtl-wifi" defaultChecked mix={switchControl()} />
         <label for="rtl-wifi" mix={styles.label}>
           واي فاي
         </label>
@@ -361,31 +362,31 @@ export function ControlsPage(handle: Handle<{ stylesheets: string[]; script: Scr
             >
               <div mix={gridStyles}>
                 <Example title="Demo">
-                  <checkbox.CheckboxDemo />
+                  <checkboxes.CheckboxDemo />
                 </Example>
                 <Example title="Invalid">
-                  <checkbox.CheckboxInvalid />
+                  <checkboxes.CheckboxInvalid />
                 </Example>
                 <Example title="Basic">
-                  <checkbox.CheckboxBasic />
+                  <checkboxes.CheckboxBasic />
                 </Example>
                 <Example title="With description">
-                  <checkbox.CheckboxWithDescription />
+                  <checkboxes.CheckboxWithDescription />
                 </Example>
                 <Example title="Disabled">
-                  <checkbox.CheckboxDisabled />
+                  <checkboxes.CheckboxDisabled />
                 </Example>
                 <Example title="Group">
-                  <checkbox.CheckboxGroup />
+                  <checkboxes.CheckboxGroup />
                 </Example>
                 <Example title="Select all">
-                  <checkbox.CheckboxSelectAll people={people} selected={['1', '3']} />
+                  <checkboxes.CheckboxSelectAll people={people} selected={['1', '3']} />
                 </Example>
                 <Example title="RTL">
-                  <checkbox.CheckboxRtl />
+                  <checkboxes.CheckboxRtl />
                 </Example>
                 <Example title="With title">
-                  <checkbox.CheckboxWithTitle />
+                  <checkboxes.CheckboxWithTitle />
                 </Example>
               </div>
             </Section>
@@ -529,8 +530,8 @@ export function ControlsPage(handle: Handle<{ stylesheets: string[]; script: Scr
                 </Example>
                 <Example title="Without a client entry">
                   <p mix={styles.description}>
-                    No script runs here, so each box and switch stays a stand-in that takes focus and keeps its state,
-                    and hidden inputs submit their values. The radios that aren't checked stay locked.
+                    No script runs here, so the boxes and switches stay disabled, hidden inputs submit their values, and
+                    the radios that aren't checked stay locked.
                   </p>
                   <ServerReadOnly />
                 </Example>
@@ -582,86 +583,6 @@ export function SubmittedPage(handle: Handle<{ stylesheets: string[]; entries: A
             ))}
           </ul>
           <a href="/">Back to the controls</a>
-        </main>
-      </body>
-    </html>
-  )
-}
-
-/** One form with a required, read-only control and an unchecked value, as the server renders it without a script. */
-function RequiredReadOnlyForm(
-  handle: Handle<{ label: string; checked?: boolean; control: (id: string) => RemixNode }>,
-) {
-  return () => {
-    let { label, checked, control } = handle.props
-    let id = `${label.toLowerCase().replace(/\s+/g, '-')}${checked ? '-on' : '-off'}`
-
-    return (
-      <form method="get" action="/submitted" aria-label={`${label}, ${checked ? 'on' : 'off'}`} mix={formStyles}>
-        <input type="hidden" name="invoice" value="42" />
-        <div mix={styles.row}>
-          {control(id)}
-          <label for={id} mix={styles.label}>
-            {label}
-          </label>
-        </div>
-        <button type="submit" mix={buttonStyles}>
-          Save
-        </button>
-      </form>
-    )
-  }
-}
-
-/** Required read-only controls with an unchecked value, off and on, on a page without a script. */
-export function RequiredReadOnlyPage(handle: Handle<{ stylesheets: string[] }>) {
-  return () => (
-    <html lang="en">
-      <head>
-        <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>Required read-only controls</title>
-        {handle.props.stylesheets.map((href) => (
-          <link key={href} rel="stylesheet" href={href} />
-        ))}
-      </head>
-      <body>
-        <main mix={pageStyles}>
-          <h1 mix={titleStyles}>Required read-only controls</h1>
-          {[false, true].flatMap((checked) => [
-            <RequiredReadOnlyForm
-              key={`paid-${checked}`}
-              label="Paid"
-              checked={checked}
-              control={(id) => (
-                <Checkbox
-                  id={id}
-                  name="paid"
-                  value="yes"
-                  uncheckedValue="no"
-                  required
-                  readOnly
-                  defaultChecked={checked}
-                />
-              )}
-            />,
-            <RequiredReadOnlyForm
-              key={`reminders-${checked}`}
-              label="Send reminders"
-              checked={checked}
-              control={(id) => (
-                <Switch
-                  id={id}
-                  name="reminders"
-                  value="yes"
-                  uncheckedValue="no"
-                  required
-                  readOnly
-                  defaultChecked={checked}
-                />
-              )}
-            />,
-          ])}
         </main>
       </body>
     </html>
