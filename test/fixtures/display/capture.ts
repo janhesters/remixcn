@@ -91,6 +91,8 @@ const shots: Shot[] = [
     },
   },
   { name: 'narrow-text-200-light', width: narrow, colorScheme: 'light', fontSize: '32px', clip: '#alert' },
+  { name: 'progress-light', width: desktop, colorScheme: 'light', clip: '#progress' },
+  { name: 'progress-dark', width: desktop, colorScheme: 'dark', clip: '#progress' },
   { name: 'direction-light', width: desktop, colorScheme: 'light', clip: '#direction' },
   {
     name: 'direction-switched-dark',
