@@ -6,8 +6,10 @@ import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { getOpenLayers } from '#remixcn/lib/layer.ts'
-import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from './select.tsx'
-import type { SelectContentProps, SelectProps, SelectValueChangeDetails } from './select.tsx'
+import { mountMixins, serverHtml } from '../../test/mixin-mount.tsx'
+import type { Within } from '../../test/mixin-mount.tsx'
+import { onSelectChange, onSelectOpenChange, select } from './select.tsx'
+import type { SelectChangeEvent, SelectContentOptions, SelectContextProps, SelectOpenChangeEvent } from './select.tsx'
 
 // Browser tests run without theme.css, so the tokens the layout reads are set here.
 const tokens = '--spacing: 0.25rem; --text-sm: 0.875rem; --text-sm--line-height: 1.25rem; --radius-md: 6px;'
@@ -78,8 +80,8 @@ function parts(root: ParentNode = document) {
   let trigger = root.querySelector<HTMLButtonElement>('[data-slot="select-trigger"]')!
   let native = root.querySelector<HTMLSelectElement>('select')!
   let content = root.querySelector<HTMLElement>('[data-slot="select-content"]')!
-  let list = root.querySelector<HTMLElement>('[role="listbox"]')!
-  return { trigger, native, content, list }
+  // The content is the listbox.
+  return { trigger, native, content, list: content }
 }
 
 function isOpen(content: HTMLElement) {
@@ -129,28 +131,74 @@ function valueText(trigger: HTMLElement) {
 
 const fruits = ['Apple', 'Banana', 'Blueberry', 'Grapes', 'Pineapple']
 
-type FruitProps = SelectProps & { content?: SelectContentProps; extra?: RemixNode; triggerId?: string }
+interface Listeners {
+  onChange?: (event: SelectChangeEvent) => void
+  onOpen?: (event: SelectOpenChangeEvent) => void
+}
+
+type PlainProps = Omit<SelectContextProps, 'children'> &
+  Listeners & {
+    label?: string
+    triggerId?: string
+    placeholder?: string
+    content?: SelectContentOptions
+    children?: RemixNode
+  }
+
+/** A select as the docs show it, with the caller's items in its list. */
+function Plain(handle: Handle<PlainProps>) {
+  return () => {
+    let {
+      label,
+      triggerId,
+      placeholder,
+      content = { alignItemWithTrigger: false },
+      onChange,
+      onOpen,
+      children,
+      ...props
+    } = handle.props
+    return (
+      <select.Context {...props}>
+        <button
+          id={triggerId}
+          aria-label={triggerId ? undefined : label}
+          mix={[select.trigger(), ...(onChange ? [onSelectChange(onChange)] : [])]}
+        >
+          <span mix={select.value({ placeholder })} />
+        </button>
+        <select.Portal>
+          <div mix={[select.content(content), ...(onOpen ? [onSelectOpenChange(onOpen)] : [])]}>
+            <div mix={select.scrollButton({ direction: 'up' })} />
+            {children}
+            <div mix={select.scrollButton({ direction: 'down' })} />
+          </div>
+        </select.Portal>
+        <select mix={select.hiddenInput()}>
+          <select.Options />
+        </select>
+      </select.Context>
+    )
+  }
+}
+
+type FruitProps = Omit<PlainProps, 'children' | 'label' | 'placeholder'> & { extra?: RemixNode }
 
 function Fruit(handle: Handle<FruitProps>) {
   return () => {
-    let { content = { alignItemWithTrigger: false }, extra, triggerId, ...props } = handle.props
+    let { extra, ...props } = handle.props
     return (
-      <Select name="fruit" {...props}>
-        <SelectTrigger id={triggerId} aria-label={triggerId ? undefined : 'Fruit'}>
-          <SelectValue placeholder="Select a fruit" />
-        </SelectTrigger>
-        <SelectContent {...content}>
-          <SelectGroup>
-            <SelectLabel>Fruits</SelectLabel>
-            {fruits.map((fruit) => (
-              <SelectItem key={fruit} value={fruit.toLowerCase()} disabled={fruit === 'Grapes'}>
-                {fruit}
-              </SelectItem>
-            ))}
-          </SelectGroup>
-          {extra}
-        </SelectContent>
-      </Select>
+      <Plain name="fruit" label="Fruit" placeholder="Select a fruit" {...props}>
+        <div mix={select.group()}>
+          <div mix={select.label()}>Fruits</div>
+          {fruits.map((fruit) => (
+            <div key={fruit} mix={select.item({ value: fruit.toLowerCase(), disabled: fruit === 'Grapes' })}>
+              {fruit}
+            </div>
+          ))}
+        </div>
+        {extra}
+      </Plain>
     )
   }
 }
@@ -215,7 +263,7 @@ describe('Select', () => {
     let { container } = mount(
       t,
       <form>
-        <Fruit defaultValue="banana" onValueChange={(value, details) => void changes.push([value, details.reason])} />
+        <Fruit defaultValue="banana" onChange={(event) => void changes.push([event.value, event.reason])} />
       </form>,
     )
     await settle()
@@ -248,7 +296,7 @@ describe('Select', () => {
     let { container } = mount(
       t,
       <form>
-        <Fruit defaultValue="banana" onValueChange={(value) => void changes.push(value)} />
+        <Fruit defaultValue="banana" onChange={(event) => void changes.push(event.value)} />
       </form>,
     )
     await settle()
@@ -346,7 +394,7 @@ describe('Select', () => {
       t,
       <div>
         <button type="button">Before</button>
-        <Fruit defaultValue="apple" onValueChange={(value) => void changes.push(value)} />
+        <Fruit defaultValue="apple" onChange={(event) => void changes.push(event.value)} />
         <button type="button">After</button>
       </div>,
     )
@@ -434,10 +482,10 @@ describe('Select', () => {
       t,
       <Fruit
         extra={
-          <SelectGroup disabled>
-            <SelectLabel>Sold out</SelectLabel>
-            <SelectItem value="mango">Mango</SelectItem>
-          </SelectGroup>
+          <div mix={select.group({ disabled: true })}>
+            <div mix={select.label()}>Sold out</div>
+            <div mix={select.item({ value: 'mango' })}>Mango</div>
+          </div>
         }
       />,
     )
@@ -460,16 +508,11 @@ describe('Select', () => {
     let { container } = mount(
       t,
       <form>
-        <Select name="theme">
-          <SelectTrigger aria-label="Theme">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent alignItemWithTrigger={false}>
-            <SelectItem value={null}>Select a theme</SelectItem>
-            <SelectItem value="light">Light</SelectItem>
-            <SelectItem value="dark">Dark</SelectItem>
-          </SelectContent>
-        </Select>
+        <Plain name="theme" label="Theme">
+          <div mix={select.item({ value: null })}>Select a theme</div>
+          <div mix={select.item({ value: 'light' })}>Light</div>
+          <div mix={select.item({ value: 'dark' })}>Dark</div>
+        </Plain>
       </form>,
     )
     await settle()
@@ -494,7 +537,7 @@ describe('Select', () => {
   })
 
   it('asks a controlled owner, and shows only the value it renders, also to the form’s listeners', async (t) => {
-    let calls: Array<[unknown, SelectValueChangeDetails['reason']]> = []
+    let calls: Array<[unknown, SelectChangeEvent['reason']]> = []
     let heard: string[] = []
     let accept = false
     function Controlled(handle: Handle) {
@@ -503,10 +546,10 @@ describe('Select', () => {
         <form>
           <Fruit
             value={value}
-            onValueChange={(next, details) => {
-              calls.push([next, details.reason])
+            onChange={(event) => {
+              calls.push([event.value, event.reason])
               if (!accept) return
-              value = next ?? ''
+              value = event.value ?? ''
               void handle.update()
             }}
           />
@@ -541,8 +584,8 @@ describe('Select', () => {
     ])
   })
 
-  it('cancels a change from onValueChange', async (t) => {
-    let { container } = mount(t, <Fruit defaultValue="apple" onValueChange={(_value, details) => details.cancel()} />)
+  it('cancels a change from its change event', async (t) => {
+    let { container } = mount(t, <Fruit defaultValue="apple" onChange={(event) => event.preventDefault()} />)
     await settle()
     let { trigger, native } = parts(container)
 
@@ -558,7 +601,7 @@ describe('Select', () => {
     let { container } = mount(
       t,
       <form>
-        <Fruit defaultValue="banana" onValueChange={(value, details) => void changes.push([value, details.reason])} />
+        <Fruit defaultValue="banana" onChange={(event) => void changes.push([event.value, event.reason])} />
         <button type="reset">Reset</button>
       </form>,
     )
@@ -589,11 +632,11 @@ describe('Select', () => {
         <Fruit
           defaultValue="mango"
           extra={
-            <SelectGroup disabled>
-              <SelectLabel>Sold out</SelectLabel>
-              <SelectItem value="mango">Mango</SelectItem>
-              <SelectItem value="papaya">Papaya</SelectItem>
-            </SelectGroup>
+            <div mix={select.group({ disabled: true })}>
+              <div mix={select.label()}>Sold out</div>
+              <div mix={select.item({ value: 'mango' })}>Mango</div>
+              <div mix={select.item({ value: 'papaya' })}>Papaya</div>
+            </div>
           }
         />
       </form>,
@@ -659,24 +702,19 @@ describe('Select', () => {
         void handle.update()
       }
       return () => [
-        <SelectItem key="apple" value="apple">
+        <div key="apple" mix={select.item({ value: 'apple' })}>
           Apple
-        </SelectItem>,
-        <SelectItem key="banana" value="banana">
+        </div>,
+        <div key="banana" mix={select.item({ value: 'banana' })}>
           {label}
-        </SelectItem>,
+        </div>,
       ]
     }
     let { container } = mount(
       t,
-      <Select name="fruit" defaultValue="banana">
-        <SelectTrigger aria-label="Fruit">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent alignItemWithTrigger={false}>
-          <Items />
-        </SelectContent>
-      </Select>,
+      <Plain name="fruit" defaultValue="banana" label="Fruit">
+        <Items />
+      </Plain>,
     )
     await settle()
     let { trigger, native } = parts(container)
@@ -698,23 +736,18 @@ describe('Select', () => {
       }
       return () =>
         loaded ? (
-          <SelectGroup>
-            <SelectLabel>Fruits</SelectLabel>
-            <SelectItem value="apple">Apple</SelectItem>
-            <SelectItem value="banana">Banana</SelectItem>
-          </SelectGroup>
+          <div mix={select.group()}>
+            <div mix={select.label()}>Fruits</div>
+            <div mix={select.item({ value: 'apple' })}>Apple</div>
+            <div mix={select.item({ value: 'banana' })}>Banana</div>
+          </div>
         ) : null
     }
     let { container } = mount(
       t,
-      <Select name="fruit" defaultValue="banana">
-        <SelectTrigger aria-label="Fruit">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent alignItemWithTrigger={false}>
-          <LoadedItems />
-        </SelectContent>
-      </Select>,
+      <Plain name="fruit" defaultValue="banana" label="Fruit">
+        <LoadedItems />
+      </Plain>,
     )
     await settle()
     let { trigger, native } = parts(container)
@@ -769,18 +802,13 @@ describe('Select', () => {
         void handle.update()
       }
       return () => (
-        <Select name="fruit" defaultValue="banana">
-          <SelectTrigger aria-label="Fruit">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent alignItemWithTrigger={false}>
-            {names.map((name) => (
-              <SelectItem key={name} value={name.toLowerCase()}>
-                {name}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        <Plain name="fruit" defaultValue="banana" label="Fruit">
+          {names.map((name) => (
+            <div key={name} mix={select.item({ value: name.toLowerCase() })}>
+              {name}
+            </div>
+          ))}
+        </Plain>
       )
     }
     let { container } = mount(t, <Dynamic />)
@@ -814,7 +842,7 @@ describe('Select', () => {
     let changes: unknown[] = []
     let node = (
       <div style={tokens}>
-        <Fruit defaultValue="banana" onValueChange={(value) => void changes.push(value)} />
+        <Fruit defaultValue="banana" onChange={(event) => void changes.push(event.value)} />
       </div>
     )
     let container = document.createElement('div')
@@ -852,7 +880,7 @@ describe('Select', () => {
     await settle()
     assert.equal(document.activeElement, trigger, 'focus goes on to the trigger')
     assert.equal(trigger.getAttribute('aria-invalid'), 'true')
-    let box = native.parentElement!.getBoundingClientRect()
+    let box = native.getBoundingClientRect()
     let target = trigger.getBoundingClientRect()
     assert.ok(
       Math.abs(box.left - target.left) < 1 && Math.abs(box.top - target.top) < 1,
@@ -879,10 +907,10 @@ describe('Select', () => {
             <Fruit
               required
               value={value}
-              onValueChange={(next, details) => {
-                if (state.answer === 'cancel') return details.cancel()
+              onChange={(event) => {
+                if (state.answer === 'cancel') return event.preventDefault()
                 if (state.answer === 'ignore') return
-                value = next as string | null
+                value = event.value
                 void handle.update()
               }}
             />
@@ -977,20 +1005,15 @@ describe('Select', () => {
     let numbers = Array.from({ length: 60 }, (_, index) => `Item ${index}`)
     let { container } = mount(
       t,
-      <Select name="item">
-        <SelectTrigger aria-label="Item">
-          <SelectValue placeholder="Pick an item" />
-        </SelectTrigger>
-        <SelectContent alignItemWithTrigger={false}>
-          <SelectGroup>
-            {numbers.map((name) => (
-              <SelectItem key={name} value={name}>
-                {name}
-              </SelectItem>
-            ))}
-          </SelectGroup>
-        </SelectContent>
-      </Select>,
+      <Plain name="item" label="Item" placeholder="Pick an item">
+        <div mix={select.group()}>
+          {numbers.map((name) => (
+            <div key={name} mix={select.item({ value: name })}>
+              {name}
+            </div>
+          ))}
+        </div>
+      </Plain>,
     )
     await settle()
     let { trigger, list, content } = parts(container)
@@ -1026,11 +1049,13 @@ describe('Select', () => {
 
     await press(trigger)
     assert.equal(content.getAttribute('data-side'), 'none')
-    let text = item(container, 'Blueberry').querySelector('[data-slot="select-item-text"]')!.getBoundingClientRect()
+    let blueberry = item(container, 'Blueberry')
+    let box = blueberry.getBoundingClientRect()
+    let textLeft = box.left + parseFloat(getComputedStyle(blueberry).paddingInlineStart)
     let value = trigger.querySelector('[data-slot="select-value"]')!.getBoundingClientRect()
-    assert.ok(Math.abs(text.left - value.left) <= 1, `text at ${text.left}, value at ${value.left}`)
+    assert.ok(Math.abs(textLeft - value.left) <= 1, `text at ${textLeft}, value at ${value.left}`)
     let triggerBox = trigger.getBoundingClientRect()
-    let middle = (text.top + text.bottom) / 2
+    let middle = (box.top + box.bottom) / 2
     assert.ok(Math.abs(middle - (triggerBox.top + triggerBox.bottom) / 2) <= 1)
     await key(trigger, 'Escape')
 
@@ -1104,6 +1129,24 @@ describe('Select', () => {
     await settle()
     assert.ok(isOpen(content), 'the list stays open after a quick click')
     await key(trigger, 'Escape')
+    await settle()
+
+    // A quick click on a page busy 400ms opening the list, whose release only then happens, leaves it open too.
+    document.addEventListener(
+      'pointerdown',
+      () => {
+        let until = performance.now() + 400
+        while (performance.now() < until);
+      },
+      { once: true },
+    )
+    await pressUntil(async () => {
+      await settle()
+      letGo(new PointerEvent('pointerup', init))
+    })
+    await settle()
+    assert.ok(isOpen(content), 'the list stays open after a quick click on a busy page')
+    await key(trigger, 'Escape')
 
     // A press held 400ms and let go over the lined-up item chooses it.
     await pressUntil(async () => {
@@ -1163,7 +1206,7 @@ describe('Select', () => {
     let reasons: string[] = []
     let { container } = mount(
       t,
-      <Fruit open={false} onOpenChange={(open, details) => void reasons.push(`${open} ${details.reason}`)} />,
+      <Fruit open={false} onOpen={(event) => void reasons.push(`${event.open} ${event.reason}`)} />,
     )
     await settle()
     let { trigger, content } = parts(container)
@@ -1226,21 +1269,16 @@ describe('Select', () => {
 
   it('names a group by a label that a component of yours renders', async (t) => {
     function Heading() {
-      return () => <SelectLabel>Citrus</SelectLabel>
+      return () => <div mix={select.label()}>Citrus</div>
     }
     let { container } = mount(
       t,
-      <Select name="citrus">
-        <SelectTrigger aria-label="Citrus">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectGroup>
-            <Heading />
-            <SelectItem value="lemon">Lemon</SelectItem>
-          </SelectGroup>
-        </SelectContent>
-      </Select>,
+      <Plain name="citrus" label="Citrus" content={{}}>
+        <div mix={select.group()}>
+          <Heading />
+          <div mix={select.item({ value: 'lemon' })}>Lemon</div>
+        </div>
+      </Plain>,
     )
     await settle()
     let group = container.querySelector('[role="group"]')!
@@ -1275,9 +1313,9 @@ describe('Select', () => {
           <Fruit
             triggerId="season-fruit"
             extra={
-              <SelectItem value="kiwi">
+              <div mix={select.item({ value: 'kiwi' })}>
                 <SeasonName />
-              </SelectItem>
+              </div>
             }
           />
         </Season>
@@ -1387,5 +1425,346 @@ describe('Select', () => {
     await settle()
     assert.equal(valueText(trigger), 'Apple')
     assert.deepEqual(formValues(form), ['apple'])
+  })
+})
+
+describe('Select’s mixins on plain elements', () => {
+  /** A Context with a list, a native select and, unless the element is one, a trigger, around the mounted element. */
+  function around(
+    props: Omit<SelectContextProps, 'children'> = {},
+    place: 'list' | 'trigger' | 'native' = 'list',
+    listeners: Listeners = {},
+  ): Within {
+    return (element) => (
+      <div style={tokens} data-portal-container>
+        <select.Context name="pick" {...props}>
+          {place === 'trigger' ? (
+            element
+          ) : (
+            <button
+              aria-label="Pick"
+              mix={[select.trigger(), ...(listeners.onChange ? [onSelectChange(listeners.onChange)] : [])]}
+            >
+              <span mix={select.value({ placeholder: 'None' })} />
+            </button>
+          )}
+          <select.Portal>
+            <div
+              mix={[
+                select.content({ alignItemWithTrigger: false }),
+                ...(listeners.onOpen ? [onSelectOpenChange(listeners.onOpen)] : []),
+              ]}
+            >
+              {place === 'list' ? element : null}
+              <div mix={select.item({ value: 'a' })}>Ay</div>
+            </div>
+          </select.Portal>
+          {place === 'native' ? (
+            element
+          ) : (
+            <select mix={select.hiddenInput()}>
+              <select.Options />
+            </select>
+          )}
+        </select.Context>
+      </div>
+    )
+  }
+
+  function nativeOptions() {
+    return [...document.querySelector<HTMLSelectElement>('select[data-slot="select-native"]')!.options].map(
+      (option) => `${option.value}:${option.textContent}`,
+    )
+  }
+
+  it('makes a plain element an option that follows its options and leaves the native select when removed', async (t) => {
+    let mounted = await mountMixins(t, <li mix={select.item({ value: 'b' })}>Bee</li>, {
+      within: around({ defaultValue: 'b' }),
+    })
+    await settle()
+
+    assert.equal(mounted.element.getAttribute('role'), 'option')
+    assert.equal(mounted.element.getAttribute('aria-selected'), 'true')
+    assert.ok(mounted.element.id)
+    assert.deepEqual(nativeOptions(), [':None', 'b:Bee', 'a:Ay'])
+
+    await mounted.update({ element: <li mix={select.item({ value: 'c', disabled: true })}>See</li> })
+    await settle()
+    assert.equal(mounted.element.getAttribute('aria-selected'), 'false')
+    assert.equal(mounted.element.getAttribute('aria-disabled'), 'true')
+    assert.deepEqual(nativeOptions(), [':None', 'c:See', 'a:Ay', 'b:b'], 'the chosen value stays without its item')
+
+    await mounted.unmount()
+    await settle()
+    assert.equal(document.querySelectorAll('[role="option"]').length, 1)
+    assert.deepEqual(nativeOptions(), [':None', 'a:Ay', 'b:b'])
+  })
+
+  it('renders a trigger on the server that waits, then opens and announces each open change, which a listener can cancel', async (t) => {
+    let opens: string[] = []
+    let cancel = false
+    let within = around({}, 'trigger', {
+      onOpen(event) {
+        opens.push(`${event.open} ${event.reason}`)
+        if (cancel) event.preventDefault()
+      },
+    })
+    let trigger = <button aria-label="Pick" mix={select.trigger({ size: 'sm' })} />
+    let html = await serverHtml(trigger, within)
+    assert.match(html, /data-pending=""/)
+    assert.match(html, /role="combobox"/)
+    assert.match(html, /data-size="sm"/)
+
+    let mounted = await mountMixins<HTMLButtonElement>(t, trigger, { within, server: true })
+    await settle()
+    let button = mounted.element
+    let content = document.querySelector<HTMLElement>('[data-slot="select-content"]')!
+    assert.equal(button.hasAttribute('data-pending'), false)
+    assert.equal(button.type, 'button')
+
+    await press(button)
+    assert.ok(isOpen(content))
+    assert.equal(button.getAttribute('aria-expanded'), 'true')
+    await key(button, 'Escape')
+    assert.equal(isOpen(content), false)
+
+    cancel = true
+    await press(button)
+    assert.equal(isOpen(content), false, 'the canceled open keeps it closed')
+    assert.deepEqual(opens, ['true trigger-press', 'false escape-key', 'true trigger-press'])
+  })
+
+  it('announces a proposed value with a cancelable event that bubbles from the trigger', async (t) => {
+    let heard: Array<[string | null, string]> = []
+    let within = around({ defaultValue: 'a' }, 'list', {
+      onChange(event) {
+        heard.push([event.value, event.reason])
+        if (event.value === 'b') event.preventDefault()
+      },
+    })
+    await mountMixins(t, <div mix={select.item({ value: 'b' })}>Bee</div>, { within })
+    await settle()
+    let trigger = document.querySelector<HTMLButtonElement>('[data-slot="select-trigger"]')!
+
+    await press(trigger)
+    item(document, 'Bee').click()
+    await settle()
+    assert.equal(valueText(trigger), 'Ay', 'the canceled choice changes nothing')
+    assert.deepEqual(heard, [['b', 'item-press']])
+  })
+
+  it('turns a plain native select into the hidden value holder once the select runs', async (t) => {
+    let native = (
+      <select mix={select.hiddenInput()}>
+        <select.Options />
+      </select>
+    )
+    let within = around({ required: true, defaultValue: 'a' }, 'native')
+    let html = await serverHtml(native, within)
+    assert.match(html, /<select[^>]*name="pick"/)
+    assert.match(html, /<select[^>]*required/)
+
+    let mounted = await mountMixins<HTMLSelectElement>(t, native, { within, server: true })
+    await settle()
+    assert.equal(mounted.element.tabIndex, -1)
+    assert.equal(mounted.element.getAttribute('aria-hidden'), 'true')
+    assert.equal(mounted.element.value, 'a')
+    mounted.element.focus()
+    await settle()
+    assert.equal(document.activeElement?.getAttribute('data-slot'), 'select-trigger', 'focus goes on to the trigger')
+  })
+
+  it('shows the chosen item’s content in a plain span, the placeholder without one, and leaves content you render', async (t) => {
+    let mounted = await mountMixins(t, <span mix={select.value({ placeholder: 'Nothing' })} />, {
+      within: (element) => (
+        <select.Context>
+          <button aria-label="Pick" mix={select.trigger()}>
+            {element}
+          </button>
+          <div mix={select.content()}>
+            <div mix={select.item({ value: 'a' })}>
+              <b>Ay</b>
+            </div>
+          </div>
+          <select mix={select.hiddenInput()}>
+            <select.Options />
+          </select>
+        </select.Context>
+      ),
+    })
+    await settle()
+    assert.equal(mounted.element.textContent, 'Nothing')
+    assert.ok(mounted.element.hasAttribute('data-placeholder'))
+
+    await press(document.querySelector('[data-slot="select-trigger"]')!)
+    item(document, 'Ay').click()
+    await settle()
+    assert.equal(mounted.element.innerHTML, '<b>Ay</b>')
+    assert.equal(mounted.element.hasAttribute('data-placeholder'), false)
+
+    await mounted.update({ element: <span mix={select.value()}>Mine</span> })
+    await settle()
+    assert.equal(mounted.element.textContent, 'Mine')
+  })
+
+  /** A Context with a trigger and its native select around the mounted list. */
+  const aroundList: Within = (element) => (
+    <div style={`${tokens} padding-block: 160px;`}>
+      <select.Context name="pick" defaultValue="a">
+        <button aria-label="Pick" mix={select.trigger()}>
+          <span mix={select.value()} />
+        </button>
+        {element}
+        <select mix={select.hiddenInput()}>
+          <select.Options />
+        </select>
+      </select.Context>
+    </div>
+  )
+
+  it('makes a plain list the listbox, a popover the trigger controls, which follows its options and takes its layer along when it leaves', async (t) => {
+    let list = (side: 'top' | 'bottom') => (
+      <ul mix={select.content({ alignItemWithTrigger: false, side })}>
+        <li mix={select.item({ value: 'a' })}>Ay</li>
+      </ul>
+    )
+    let html = await serverHtml(list('bottom'), aroundList)
+    assert.match(html, /<ul[^>]*role="listbox"/)
+    assert.match(html, /<ul[^>]*data-slot="select-content"/)
+
+    let mounted = await mountMixins(t, list('bottom'), { within: aroundList, server: true })
+    await settle()
+    let trigger = document.querySelector<HTMLButtonElement>('[data-slot="select-trigger"]')!
+    assert.equal(trigger.getAttribute('aria-controls'), mounted.element.id)
+    assert.equal(isOpen(mounted.element), false)
+
+    await press(trigger)
+    assert.ok(isOpen(mounted.element))
+    assert.equal(mounted.element.getAttribute('data-side'), 'bottom')
+    assert.ok(mounted.element.getBoundingClientRect().top >= trigger.getBoundingClientRect().bottom)
+    await key(trigger, 'Escape')
+    await finishFade(mounted.element)
+
+    await mounted.update({ element: list('top') })
+    await settle()
+    await press(trigger)
+    assert.equal(mounted.element.getAttribute('data-side'), 'top')
+    assert.ok(mounted.element.getBoundingClientRect().bottom <= trigger.getBoundingClientRect().top)
+
+    await mounted.unmount()
+    await settle()
+    assert.equal(getOpenLayers(document).length, 0, 'a list that leaves takes its layer along')
+    assert.notEqual(getComputedStyle(document.documentElement).overflowY, 'hidden', 'and its scroll lock')
+  })
+
+  it('makes plain elements a group its label names, which follow a changed or removed label', async (t) => {
+    let group = (label?: string, disabled = false) => (
+      <section mix={select.group({ disabled })}>
+        {label ? <h4 mix={select.label()}>{label}</h4> : null}
+        <p mix={select.item({ value: 'b' })}>Bee</p>
+      </section>
+    )
+    let optgroups = () =>
+      [...document.querySelectorAll('select[data-slot="select-native"] optgroup')].map((element) => [
+        element.getAttribute('label'),
+        element.hasAttribute('disabled'),
+        [...element.querySelectorAll('option')].map((option) => option.value),
+      ])
+
+    let mounted = await mountMixins(t, group('Bugs'), { within: around() })
+    await settle()
+    let heading = () => mounted.element.querySelector('h4')
+    assert.equal(mounted.element.getAttribute('role'), 'group')
+    assert.ok(heading()!.id)
+    assert.equal(mounted.element.getAttribute('aria-labelledby'), heading()!.id)
+    assert.equal(heading()!.hasAttribute('aria-hidden'), false)
+    assert.deepEqual(optgroups(), [['Bugs', false, ['b']]])
+
+    await mounted.update({ element: group('Insects') })
+    await settle()
+    assert.equal(mounted.element.getAttribute('aria-labelledby'), heading()!.id)
+    assert.deepEqual(optgroups(), [['Insects', false, ['b']]])
+
+    await mounted.update({ element: group(undefined, true) })
+    await settle()
+    assert.equal(mounted.element.hasAttribute('aria-labelledby'), false)
+    assert.equal(mounted.element.getAttribute('aria-disabled'), 'true')
+    assert.deepEqual(optgroups(), [], 'a group without a label is no optgroup')
+    assert.equal(item(document, 'Bee').getAttribute('aria-disabled'), 'true')
+  })
+
+  it('hides a plain label outside a group from assistive technology, and a plain separator always', async (t) => {
+    let label = await mountMixins(t, <h4 mix={select.label()}>Loose</h4>, { within: around() })
+    await settle()
+    assert.equal(label.element.getAttribute('aria-hidden'), 'true')
+    assert.equal(label.element.getAttribute('data-slot'), 'select-label')
+    await label.unmount()
+
+    let separator = <hr mix={select.separator()} />
+    assert.match(
+      await serverHtml(separator, around()),
+      /<hr[^>]*aria-hidden="true"[^>]*data-slot="select-separator"|<hr[^>]*data-slot="select-separator"[^>]*aria-hidden="true"/,
+    )
+    let line = await mountMixins(t, separator, { within: around() })
+    await settle()
+    assert.equal(line.element.getAttribute('aria-hidden'), 'true')
+    assert.equal(line.element.getAttribute('data-slot'), 'select-separator')
+  })
+
+  it('makes plain elements scroll buttons that show while the list scrolls their way, follow their direction and stop when removed', async (t) => {
+    let within: Within = (element) => (
+      <div style={tokens}>
+        <select.Context name="pick">
+          <button aria-label="Pick" mix={select.trigger()}>
+            <span mix={select.value()} />
+          </button>
+          <div style="max-height: 120px" mix={select.content({ alignItemWithTrigger: false })}>
+            {element}
+            {Array.from({ length: 30 }, (_, index) => (
+              <div key={index} mix={select.item({ value: `v${index}` })}>
+                Value {index}
+              </div>
+            ))}
+          </div>
+          <select mix={select.hiddenInput()}>
+            <select.Options />
+          </select>
+        </select.Context>
+      </div>
+    )
+    let mounted = await mountMixins(t, <span mix={select.scrollButton({ direction: 'down' })} />, { within })
+    await settle()
+    let trigger = document.querySelector<HTMLButtonElement>('[data-slot="select-trigger"]')!
+    let list = document.querySelector<HTMLElement>('[data-slot="select-content"]')!
+    assert.equal(mounted.element.getAttribute('aria-hidden'), 'true')
+    assert.equal(mounted.element.getAttribute('data-slot'), 'select-scroll-down-button')
+
+    await press(trigger)
+    assert.ok(isOpen(list))
+    assert.ok(list.scrollHeight > list.clientHeight, 'the list scrolls')
+    assert.ok(mounted.element.hasAttribute('data-visible'), 'the list can scroll down')
+
+    mounted.element.dispatchEvent(new PointerEvent('pointerenter', { pointerType: 'mouse' }))
+    await wait(160)
+    assert.ok(list.scrollTop > 0, 'resting on it scrolls the list')
+
+    await mounted.update({ element: <span mix={select.scrollButton({ direction: 'up' })} /> })
+    await settle()
+    let stopped = list.scrollTop
+    await wait(160)
+    assert.equal(list.scrollTop, stopped, 'a changed direction stops the scrolling')
+    assert.equal(mounted.element.getAttribute('data-slot'), 'select-scroll-up-button')
+    list.dispatchEvent(new Event('scroll'))
+    await settle()
+    assert.ok(mounted.element.hasAttribute('data-visible'), 'the list can scroll back up')
+
+    mounted.element.dispatchEvent(new PointerEvent('pointerenter', { pointerType: 'mouse' }))
+    await wait(60)
+    await mounted.update({ element: <span /> })
+    await settle()
+    let left = list.scrollTop
+    await wait(160)
+    assert.equal(list.scrollTop, left, 'removing the mixin stops the scrolling')
+    assert.equal(mounted.element.hasAttribute('data-slot'), false)
   })
 })

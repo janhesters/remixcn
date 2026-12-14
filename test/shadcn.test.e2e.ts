@@ -646,7 +646,7 @@ export function InstalledPage() {
         })
         let setup = localSetup()
         let app = createApp('create-existing', 'namespaced')
-        await add(app, 'namespaced', ['button', 'select'])
+        await add(app, 'namespaced', ['button', 'select', 'field'])
         let components = filesUnder(app, 'app/ui/public/components')
         let before = snapshot(app)
 

@@ -1,19 +1,11 @@
 import { renderToString } from 'remix/component/server'
+import type { RemixNode } from 'remix/component'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { attributes, tags, text } from '../../test/html.ts'
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectLabel,
-  SelectSeparator,
-  SelectTrigger,
-  SelectValue,
-} from './select.tsx'
-import type { SelectProps } from './select.tsx'
+import { attributes, slots, tags, text } from '../../test/html.ts'
+import { select } from './select.tsx'
+import type { SelectContextProps } from './select.tsx'
 
 const fruits = [
   { label: 'Apple', value: 'apple' },
@@ -21,32 +13,56 @@ const fruits = [
   { label: 'Blueberry', value: 'blueberry' },
 ]
 
-function Fruit(handle: { props: SelectProps & { triggerId?: string } }) {
+type FruitProps = Omit<SelectContextProps, 'children'> & { triggerId?: string }
+
+function Fruit(handle: { props: FruitProps }) {
   return () => {
     let { triggerId, ...props } = handle.props
     return (
-      <Select name="fruit" {...props}>
-        <SelectTrigger id={triggerId} aria-describedby="fruit-help">
-          <SelectValue placeholder="Select a fruit" />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectGroup>
-            <SelectLabel>Fruits</SelectLabel>
-            {fruits.map((fruit) => (
-              <SelectItem key={fruit.value} value={fruit.value}>
-                {fruit.label}
-              </SelectItem>
-            ))}
-            <SelectItem value="grapes" disabled>
-              Grapes
-            </SelectItem>
-          </SelectGroup>
-          <SelectSeparator />
-          <SelectGroup>
-            <SelectItem value="carrot">Carrot</SelectItem>
-          </SelectGroup>
-        </SelectContent>
-      </Select>
+      <select.Context name="fruit" {...props}>
+        <button id={triggerId} aria-describedby="fruit-help" mix={select.trigger()}>
+          <span mix={select.value({ placeholder: 'Select a fruit' })} />
+        </button>
+        <select.Portal>
+          <div mix={select.content()}>
+            <div mix={select.group()}>
+              <div mix={select.label()}>Fruits</div>
+              {fruits.map((fruit) => (
+                <div key={fruit.value} mix={select.item({ value: fruit.value })}>
+                  {fruit.label}
+                </div>
+              ))}
+              <div mix={select.item({ value: 'grapes', disabled: true })}>Grapes</div>
+            </div>
+            <div mix={select.separator()} />
+            <div mix={select.group()}>
+              <div mix={select.item({ value: 'carrot' })}>Carrot</div>
+            </div>
+          </div>
+        </select.Portal>
+        <select mix={select.hiddenInput()}>
+          <select.Options />
+        </select>
+      </select.Context>
+    )
+  }
+}
+
+function Plain(handle: { props: Omit<SelectContextProps, 'children'> & { label: string; children: RemixNode } }) {
+  return () => {
+    let { label, children, ...props } = handle.props
+    return (
+      <select.Context {...props}>
+        <button aria-label={label} mix={select.trigger()}>
+          <span mix={select.value()} />
+        </button>
+        <select.Portal>
+          <div mix={select.content()}>{children}</div>
+        </select.Portal>
+        <select mix={select.hiddenInput()}>
+          <select.Options />
+        </select>
+      </select.Context>
     )
   }
 }
@@ -65,8 +81,7 @@ describe('Select on the server', () => {
   it('renders a native select that works without JavaScript and a trigger that waits for the script', async () => {
     let html = await renderToString(<Fruit triggerId="fruit" required />)
     let trigger = attributes(html, 'slot:select-trigger')
-    let select = attributes(html, 'select')
-    let list = attributes(html, 'slot:select-list')
+    let native = attributes(html, 'select')
     let content = attributes(html, 'slot:select-content')
 
     // The trigger shows once the browser runs the select; until then the native select is the control.
@@ -75,19 +90,21 @@ describe('Select on the server', () => {
     assert.equal(trigger.get('role'), 'combobox')
     assert.equal(trigger.get('aria-haspopup'), 'listbox')
     assert.equal(trigger.get('aria-expanded'), 'false')
-    assert.equal(trigger.get('aria-controls'), list.get('id'))
-    assert.equal(list.get('role'), 'listbox')
+    assert.equal(trigger.get('aria-controls'), content.get('id'))
+    assert.equal(content.get('role'), 'listbox')
     assert.equal(content.get('popover'), 'manual')
 
     // The native select carries the label's id, the description, the name and validation.
-    assert.equal(select.get('id'), 'fruit')
+    assert.equal(native.get('data-slot'), 'select-native')
+    assert.equal(native.get('id'), 'fruit')
     assert.equal(trigger.get('id') === 'fruit', false)
-    assert.equal(select.get('aria-describedby'), 'fruit-help')
+    assert.equal(native.get('aria-describedby'), 'fruit-help')
     assert.equal(trigger.has('aria-describedby'), false)
-    assert.equal(select.get('name'), 'fruit')
-    assert.ok(select.has('required'))
-    assert.equal(select.has('tabindex'), false)
-    assert.equal(select.has('aria-hidden'), false)
+    assert.equal(native.get('name'), 'fruit')
+    assert.ok(native.has('required'))
+    assert.ok(native.has('data-served'))
+    assert.equal(native.has('tabindex'), false)
+    assert.equal(native.has('aria-hidden'), false)
     assert.equal(trigger.has('name'), false, 'only the native select submits a value')
   })
 
@@ -105,11 +122,10 @@ describe('Select on the server', () => {
     assert.ok(options(html)[4].has('disabled'))
     let groups = tags(html, 'optgroup').map((tag) => tag.attributes.get('label'))
     assert.deepEqual(groups, ['Fruits'])
-    let trigger = attributes(html, 'slot:select-trigger')
-    assert.ok(trigger.has('data-placeholder'))
+    assert.ok(attributes(html, 'slot:select-value').has('data-placeholder'))
   })
 
-  it('selects the default value in the server HTML and shows its label in the trigger', async () => {
+  it('selects the default value in the server HTML and marks its item', async () => {
     let html = await renderToString(<Fruit defaultValue="banana" />)
     let selected = options(html).filter((option) => option.has('selected'))
 
@@ -117,21 +133,14 @@ describe('Select on the server', () => {
       selected.map((option) => option.get('value')),
       ['banana'],
     )
-    let value = html.slice(
-      html.indexOf('data-slot="select-value"'),
-      html.indexOf('</span>', html.indexOf('data-slot="select-value"')),
-    )
-    assert.ok(text(`<span ${value}</span>`).includes('Banana'))
-    let item = tags(html).find(
-      (tag) => tag.attributes.get('data-slot') === 'select-item' && tag.attributes.get('aria-selected') === 'true',
-    )
+    let item = slots(html, 'select-item').find((attributes) => attributes.get('aria-selected') === 'true')
     assert.ok(item)
-    assert.ok(item.attributes.has('data-selected'))
-    assert.equal(attributes(html, 'slot:select-trigger').has('data-placeholder'), false)
+    assert.ok(item.has('data-selected'))
+    assert.equal(attributes(html, 'slot:select-value').has('data-placeholder'), false)
   })
 
   it('selects a controlled value the same way', async () => {
-    let html = await renderToString(<Fruit value="blueberry" onValueChange={() => {}} />)
+    let html = await renderToString(<Fruit value="blueberry" />)
 
     assert.deepEqual(
       options(html)
@@ -141,7 +150,7 @@ describe('Select on the server', () => {
     )
   })
 
-  it('keeps a value without an item, so the form submits what the trigger shows', async () => {
+  it('keeps a value without an item, so the form submits it', async () => {
     let html = await renderToString(<Fruit defaultValue="kiwi" />)
     let kiwi = options(html).find((option) => option.get('value') === 'kiwi')
 
@@ -164,19 +173,14 @@ describe('Select on the server', () => {
 
   it('makes an item without a value the first option, outside its group, so required counts it as no choice', async () => {
     let html = await renderToString(
-      <Select name="theme" required>
-        <SelectTrigger aria-label="Theme">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectGroup>
-            <SelectLabel>Themes</SelectLabel>
-            <SelectItem value={null}>Select a theme</SelectItem>
-            <SelectItem value="light">Light</SelectItem>
-            <SelectItem value="dark">Dark</SelectItem>
-          </SelectGroup>
-        </SelectContent>
-      </Select>,
+      <Plain name="theme" label="Theme" required>
+        <div mix={select.group()}>
+          <div mix={select.label()}>Themes</div>
+          <div mix={select.item({ value: null })}>Select a theme</div>
+          <div mix={select.item({ value: 'light' })}>Light</div>
+          <div mix={select.item({ value: 'dark' })}>Dark</div>
+        </div>
+      </Plain>,
     )
     let source = html.slice(html.indexOf('<select'), html.indexOf('</select>'))
 
@@ -189,30 +193,22 @@ describe('Select on the server', () => {
     assert.ok(first.has('selected'))
     assert.equal(first.has('hidden'), false, 'it is a choice that clears the value')
     assert.deepEqual(optionText(html)[0], 'Select a theme')
-    // The null item's label shows as the placeholder.
-    let value = attributes(html, 'slot:select-value')
-    assert.ok(value.has('data-placeholder'))
-    assert.ok(text(html).includes('Select a theme'))
+    assert.ok(attributes(html, 'slot:select-value').has('data-placeholder'))
   })
 
   it('renders a multiple select without a placeholder, with every chosen option selected', async () => {
     let html = await renderToString(
-      <Select name="fruits" multiple defaultValue={['apple', 'blueberry']}>
-        <SelectTrigger aria-label="Fruits">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          {fruits.map((fruit) => (
-            <SelectItem key={fruit.value} value={fruit.value}>
-              {fruit.label}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>,
+      <Plain name="fruits" label="Fruits" multiple defaultValue={['apple', 'blueberry']}>
+        {fruits.map((fruit) => (
+          <div key={fruit.value} mix={select.item({ value: fruit.value })}>
+            {fruit.label}
+          </div>
+        ))}
+      </Plain>,
     )
 
     assert.ok(attributes(html, 'select').has('multiple'))
-    assert.equal(attributes(html, 'slot:select-list').get('aria-multiselectable'), 'true')
+    assert.equal(attributes(html, 'slot:select-content').get('aria-multiselectable'), 'true')
     assert.deepEqual(
       options(html).map((option) => [option.get('value'), option.has('selected')]),
       [
@@ -221,33 +217,27 @@ describe('Select on the server', () => {
         ['blueberry', true],
       ],
     )
-    assert.ok(text(html).includes('Apple, Blueberry'))
   })
 
-  it('finds items that a component of yours renders, for the native select', async () => {
+  it('finds the items and groups that a component of yours renders, for the native select, by their labels', async () => {
     function Vegetables() {
       return () => (
-        <SelectGroup>
-          <SelectLabel>Vegetables</SelectLabel>
-          <SelectItem value="carrot">Carrot</SelectItem>
-          <SelectItem value="leek" label="Leek">
+        <div mix={select.group({ label: 'Vegetables' })}>
+          <div mix={select.label()}>Vegetables</div>
+          <div mix={select.item({ value: 'carrot', label: 'Carrot' })}>Carrot</div>
+          <div mix={select.item({ value: 'leek', label: 'Leek' })}>
             <strong>Leek</strong>
-          </SelectItem>
-        </SelectGroup>
+          </div>
+        </div>
       )
     }
     let html = await renderToString(
-      <Select name="vegetable" defaultValue="leek">
-        <SelectTrigger aria-label="Vegetable">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          <Vegetables />
-        </SelectContent>
-      </Select>,
+      <Plain name="vegetable" label="Vegetable" defaultValue="leek">
+        <Vegetables />
+      </Plain>,
     )
 
-    assert.deepEqual(optionText(html), ['', 'Carrot', 'Leek'])
+    assert.deepEqual(optionText(html).slice(1), ['Carrot', 'Leek'])
     assert.deepEqual(
       tags(html, 'optgroup').map((tag) => tag.attributes.get('label')),
       ['Vegetables'],
@@ -255,66 +245,108 @@ describe('Select on the server', () => {
     assert.ok(options(html)[2].has('selected'))
   })
 
+  it('ends a group a component of yours renders at a separator, and turns off a disabled one’s items', async () => {
+    function Produce() {
+      return () => (
+        <>
+          <div mix={select.group({ label: 'Fruits', disabled: true })}>
+            <div mix={select.label()}>Fruits</div>
+            <div mix={select.item({ value: 'apple', label: 'Apple' })}>Apple</div>
+          </div>
+          <div mix={select.separator()} />
+          <div mix={select.item({ value: 'carrot', label: 'Carrot' })}>Carrot</div>
+        </>
+      )
+    }
+    let html = await renderToString(
+      <Plain name="produce" label="Produce">
+        <Produce />
+      </Plain>,
+    )
+
+    let groups = tags(html, 'optgroup')
+    assert.deepEqual(
+      groups.map((tag) => [tag.attributes.get('label'), tag.attributes.has('disabled')]),
+      [['Fruits', true]],
+    )
+    assert.deepEqual(optionText(html).slice(1), ['Apple', 'Carrot'])
+    let apple = slots(html, 'select-item').find((item) => item.get('data-label') === 'Apple')
+    assert.equal(apple?.get('aria-disabled'), 'true')
+  })
+
   it('disables a disabled group’s items, as an optgroup does', async () => {
     let html = await renderToString(
-      <Select name="plan">
-        <SelectTrigger aria-label="Plan">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectGroup disabled>
-            <SelectLabel>Legacy</SelectLabel>
-            <SelectItem value="basic">Basic</SelectItem>
-          </SelectGroup>
-          <SelectGroup>
-            <SelectLabel>Current</SelectLabel>
-            <SelectItem value="pro">Pro</SelectItem>
-          </SelectGroup>
-        </SelectContent>
-      </Select>,
+      <Plain name="plan" label="Plan">
+        <div mix={select.group({ disabled: true })}>
+          <div mix={select.label()}>Legacy</div>
+          <div mix={select.item({ value: 'basic' })}>Basic</div>
+        </div>
+        <div mix={select.group()}>
+          <div mix={select.label()}>Current</div>
+          <div mix={select.item({ value: 'pro' })}>Pro</div>
+        </div>
+      </Plain>,
     )
     let [legacy, current] = tags(html, 'optgroup').map((tag) => tag.attributes)
-    let basic = tags(html).find((tag) => tag.attributes.get('data-slot') === 'select-item')!
+    let [basic] = slots(html, 'select-item')
 
     assert.ok(legacy.has('disabled'))
     assert.equal(current.has('disabled'), false)
-    assert.equal(basic.attributes.get('aria-disabled'), 'true')
-    assert.ok(basic.attributes.has('data-disabled'))
+    assert.equal(basic.get('aria-disabled'), 'true')
+    assert.ok(basic.has('data-disabled'))
   })
 
-  it('names each group by its label and hides separators from assistive technology', async () => {
+  it('renders groups and hides separators from assistive technology', async () => {
     let html = await renderToString(<Fruit />)
-    let [fruitsGroup, other] = tags(html).filter((tag) => tag.attributes.get('data-slot') === 'select-group')
-    let label = attributes(html, 'slot:select-label')
+    let [fruitsGroup] = slots(html, 'select-group')
 
-    assert.equal(fruitsGroup.attributes.get('role'), 'group')
-    assert.equal(fruitsGroup.attributes.get('aria-labelledby'), label.get('id'))
-    assert.equal(other.attributes.has('aria-labelledby'), false)
+    assert.equal(fruitsGroup.get('role'), 'group')
     assert.equal(attributes(html, 'slot:select-separator').get('aria-hidden'), 'true')
+  })
+
+  it('gives each item an option role, and the list its options', async () => {
+    let html = await renderToString(<Fruit defaultValue="apple" />)
+    let items = slots(html, 'select-item')
+
+    assert.equal(items.length, 5)
+    for (let item of items) {
+      assert.equal(item.get('role'), 'option')
+      assert.ok(item.get('id'))
+    }
+    assert.deepEqual(
+      items.map((item) => item.get('aria-selected')),
+      ['true', 'false', 'false', 'false', 'false'],
+    )
+    assert.equal(new Set(items.map((item) => item.get('id'))).size, items.length)
   })
 
   it('passes disabled, form, autocomplete and size on', async () => {
     let html = await renderToString(
-      <Select name="country" form="address" autocomplete="country" disabled>
-        <SelectTrigger aria-label="Country" size="sm">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectItem value="ch">Switzerland</SelectItem>
-        </SelectContent>
-      </Select>,
+      <select.Context name="country" form="address" autocomplete="country" disabled>
+        <button aria-label="Country" mix={select.trigger({ size: 'sm' })}>
+          <span mix={select.value()} />
+        </button>
+        <select.Portal>
+          <div mix={select.content()}>
+            <div mix={select.item({ value: 'ch' })}>Switzerland</div>
+          </div>
+        </select.Portal>
+        <select mix={select.hiddenInput()}>
+          <select.Options />
+        </select>
+      </select.Context>,
     )
-    let select = attributes(html, 'select')
+    let native = attributes(html, 'select')
     let trigger = attributes(html, 'slot:select-trigger')
 
-    assert.ok(select.has('disabled'))
-    assert.equal(select.get('form'), 'address')
-    assert.equal(select.get('autocomplete'), 'country')
-    assert.equal(select.get('aria-label'), 'Country')
+    assert.ok(native.has('disabled'))
+    assert.equal(native.get('form'), 'address')
+    assert.equal(native.get('autocomplete'), 'country')
+    assert.equal(native.get('aria-label'), 'Country')
     assert.ok(trigger.has('disabled'))
     assert.ok(trigger.has('data-disabled'))
     assert.equal(trigger.get('data-size'), 'sm')
-    assert.equal(attributes(html, 'slot:select-native').get('data-size'), 'sm')
+    assert.equal(native.get('data-size'), 'sm')
   })
 
   it('offers no other choice in a read-only select', async () => {
@@ -341,44 +373,17 @@ describe('Select on the server', () => {
       .filter(Boolean)
 
     assert.equal(new Set(ids).size, ids.length)
-    let [first, second] = tags(html).filter((tag) => tag.attributes.get('data-slot') === 'select-trigger')
-    assert.notEqual(first.attributes.get('aria-controls'), second.attributes.get('aria-controls'))
+    let [first, second] = slots(html, 'select-trigger')
+    assert.notEqual(first.get('aria-controls'), second.get('aria-controls'))
   })
 
-  it('shows the label of a value from the items prop before the items render', async () => {
-    function Items() {
-      return () => <SelectItem value="pie">Pie</SelectItem>
-    }
+  it('names an option by the items prop when its item renders no text', async () => {
     let html = await renderToString(
-      <Select items={[{ value: 'pie', label: 'Pie chart' }]} defaultValue="pie">
-        <SelectTrigger aria-label="Chart">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          <Items />
-        </SelectContent>
-      </Select>,
+      <Plain label="Chart" items={[{ value: 'pie', label: 'Pie chart' }]} defaultValue="bar">
+        <div mix={select.item({ value: 'pie' })} />
+      </Plain>,
     )
 
-    assert.ok(text(html).includes('Pie chart'))
-  })
-
-  it('renders a value function with the current value', async () => {
-    let html = await renderToString(
-      <Select multiple defaultValue={['apple', 'banana']}>
-        <SelectTrigger aria-label="Fruits">
-          <SelectValue>{(value: string[]) => `${value.length} fruits selected`}</SelectValue>
-        </SelectTrigger>
-        <SelectContent>
-          {fruits.map((fruit) => (
-            <SelectItem key={fruit.value} value={fruit.value}>
-              {fruit.label}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>,
-    )
-
-    assert.ok(text(html).includes('2 fruits selected'))
+    assert.deepEqual(optionText(html).slice(1), ['Pie chart', 'bar'])
   })
 })
