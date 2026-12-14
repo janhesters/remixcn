@@ -20,13 +20,7 @@ import type { IconProps } from '../../../registry/lib/icons.tsx'
 import { transition, visuallyHidden } from '../../../registry/lib/styles.ts'
 import { typography } from '../../../registry/examples/typography.tsx'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../../../registry/ui/table.tsx'
-import {
-  CodeBlock,
-  CodeBlockActions,
-  CodeBlockContent,
-  CodeBlockHeader,
-  CodeBlockTitle,
-} from '../../../registry/ui/code-block.tsx'
+import { codeBlock, CodeBlockContent } from '../../../registry/ui/code-block.tsx'
 import { ExampleGuard } from './public/example-guard.tsx'
 import { isPlain, languageOf, tokenize } from './public/highlight.ts'
 import type { Language } from './public/highlight.ts'
@@ -912,13 +906,13 @@ export function CodePane(handle: Handle<CodePaneProps>) {
     let { title, code, label, language, colorOnOpen = false } = handle.props
     let plain = isPlain(language)
     return (
-      <CodeBlock data-docs-source="" data-language={language}>
-        <CodeBlockHeader>
-          <CodeBlockTitle>{title}</CodeBlockTitle>
-          <CodeBlockActions>
+      <div data-docs-source="" data-language={language} mix={codeBlock()}>
+        <div mix={codeBlock.header()}>
+          <span mix={codeBlock.title()}>{title}</span>
+          <div mix={codeBlock.actions()}>
             <CopyShownCode label={label} />
-          </CodeBlockActions>
-        </CodeBlockHeader>
+          </div>
+        </div>
         <CodeBlockContent
           aria-label={title}
           data-docs-highlight={colorOnOpen && !plain ? language : undefined}
@@ -926,7 +920,7 @@ export function CodePane(handle: Handle<CodePaneProps>) {
         >
           {colorOnOpen || plain ? code : <ToneText tokens={tokenize(code, language)} />}
         </CodeBlockContent>
-      </CodeBlock>
+      </div>
     )
   }
 }

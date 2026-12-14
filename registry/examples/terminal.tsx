@@ -8,7 +8,7 @@ import type { Handle } from 'remix/component'
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import { CodeBlock, CodeBlockContent } from '#remixcn/ui/code-block.tsx'
+import { codeBlock, CodeBlockContent } from '#remixcn/ui/code-block.tsx'
 import { collapsibleChangeType } from '#remixcn/ui/collapsible.tsx'
 import {
   Trace,
@@ -192,11 +192,11 @@ export function TerminalOutput(handle: Handle<TerminalOutputProps>) {
     }
 
     return (
-      <CodeBlock size="sm">
+      <div mix={codeBlock({ size: 'sm' })}>
         <CodeBlockContent wrap aria-busy={running ? 'true' : undefined} mix={[outputRule, follow]}>
           {output}
         </CodeBlockContent>
-      </CodeBlock>
+      </div>
     )
   }
 }

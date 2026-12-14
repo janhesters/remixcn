@@ -39,14 +39,8 @@ import {
   CodeBlockWrap,
   CodeBlockWrapLineNumbers,
 } from '../../../registry/examples/code-block-example.tsx'
-import {
-  CodeBlock,
-  CodeBlockActions,
-  CodeBlockContent,
-  CodeBlockCopyButton,
-  CodeBlockHeader,
-  CodeBlockTitle,
-} from '#remixcn/ui/code-block.tsx'
+import { button } from '#remixcn/ui/button.tsx'
+import { codeBlock, CodeBlockContent } from '#remixcn/ui/code-block.tsx'
 
 interface ScriptEntry {
   href: string
@@ -282,15 +276,18 @@ export function CodeBlockExamples(handle: Handle<{ stylesheets: string[]; script
               title="Server only"
               description="Rendered by the page, outside any client entry, so its copy button stays disabled."
             >
-              <CodeBlock>
-                <CodeBlockHeader>
-                  <CodeBlockTitle>Server only</CodeBlockTitle>
-                  <CodeBlockActions>
-                    <CodeBlockCopyButton value="bun run build" />
-                  </CodeBlockActions>
-                </CodeBlockHeader>
+              <div mix={codeBlock()}>
+                <div mix={codeBlock.header()}>
+                  <span mix={codeBlock.title()}>Server only</span>
+                  <div mix={codeBlock.actions()}>
+                    <button
+                      aria-label="Copy"
+                      mix={[button({ variant: 'ghost', size: 'icon-xs' }), codeBlock.copy('bun run build')]}
+                    />
+                  </div>
+                </div>
                 <CodeBlockContent>bun run build</CodeBlockContent>
-              </CodeBlock>
+              </div>
             </Example>
           </div>
         </Section>

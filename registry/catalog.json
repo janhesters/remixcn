@@ -523,8 +523,7 @@
       "dependsOn": [
         "theme",
         "styles",
-        "icons",
-        "button"
+        "clipboard"
       ],
       "upstreamImports": [
         "class-variance-authority",
@@ -2002,6 +2001,19 @@
       ],
       "target": "registry/lib/announce.tsx",
       "note": "Not shipped: it ships with the first entry that imports it. It reads changes aloud through one live region that liveRegion() renders empty on the server: each update passes its phrases together and goes out as one change of the region's text, each phrase once, every update its own change, and the same words again still change it. It extracts Trace's status announcements, for Trace and any plain live region."
+    },
+    {
+      "name": "clipboard",
+      "title": "Clipboard copy",
+      "kind": "helper",
+      "batch": 8,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/code-block.tsx",
+      "dependsOn": [],
+      "upstreamImports": [
+        "react"
+      ],
+      "target": "registry/lib/clipboard.tsx",
+      "note": "Makes a native button copy its text with clipboardCopy(): disabled until it runs in the browser, data-copied once the clipboard confirms and data-copy-failed on a refusal, each result read by one shared live region in the button's language. It extracts Code Block's copy button, for Code Block and any plain button."
     },
     {
       "name": "navigation",

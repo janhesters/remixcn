@@ -9,7 +9,7 @@ import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { Bubble, BubbleContent } from '#remixcn/ui/bubble.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import { CodeBlock, CodeBlockContent, CodeBlockHeader, CodeBlockTitle } from '#remixcn/ui/code-block.tsx'
+import { codeBlock, CodeBlockContent } from '#remixcn/ui/code-block.tsx'
 import { Message, MessageContent } from '#remixcn/ui/message.tsx'
 import {
   Trace,
@@ -167,16 +167,16 @@ export function ToolCode(handle: Handle<ToolCodeProps>) {
     let { children, label, failed } = handle.props
 
     return (
-      <CodeBlock size="sm" variant={failed ? 'destructive' : 'default'}>
+      <div mix={codeBlock({ variant: failed ? 'destructive' : 'default', size: 'sm' })}>
         {label ? (
-          <CodeBlockHeader>
-            <CodeBlockTitle>{label}</CodeBlockTitle>
-          </CodeBlockHeader>
+          <div mix={codeBlock.header()}>
+            <span mix={codeBlock.title()}>{label}</span>
+          </div>
         ) : null}
         <CodeBlockContent wrap mix={outputStyles}>
           {children}
         </CodeBlockContent>
-      </CodeBlock>
+      </div>
     )
   }
 }

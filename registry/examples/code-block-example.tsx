@@ -10,18 +10,7 @@ import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { transition } from '#remixcn/lib/styles.ts'
 import { Bubble, BubbleContent } from '#remixcn/ui/bubble.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import {
-  CodeBlock,
-  CodeBlockActions,
-  CodeBlockContent,
-  CodeBlockCopyButton,
-  CodeBlockFooter,
-  CodeBlockHeader,
-  CodeBlockLine,
-  CodeBlockTitle,
-  splitCodeLines,
-  splitTokenLines,
-} from '#remixcn/ui/code-block.tsx'
+import { codeBlock, CodeBlockContent, CodeBlockLine, splitCodeLines, splitTokenLines } from '#remixcn/ui/code-block.tsx'
 import type { CodeBlockLineVariant, CodeBlockToken } from '#remixcn/ui/code-block.tsx'
 import { Message, MessageContent } from '#remixcn/ui/message.tsx'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '#remixcn/ui/tabs.tsx'
@@ -213,43 +202,43 @@ function lines(code: string) {
 
 export function CodeBlockPlain() {
   return () => (
-    <CodeBlock>
+    <div mix={codeBlock()}>
       <CodeBlockContent>{build}</CodeBlockContent>
-    </CodeBlock>
+    </div>
   )
 }
 
 export function CodeBlockWrap() {
   return () => (
-    <CodeBlock>
+    <div mix={codeBlock()}>
       <CodeBlockContent wrap>{error}</CodeBlockContent>
-    </CodeBlock>
+    </div>
   )
 }
 
 export function CodeBlockLineNumbers() {
   return () => (
-    <CodeBlock>
+    <div mix={codeBlock()}>
       <CodeBlockContent lineNumbers>{source}</CodeBlockContent>
-    </CodeBlock>
+    </div>
   )
 }
 
 /** A header with a title and a copy button. */
 export const CodeBlockWithHeader = clientEntry(import.meta.url, function CodeBlockWithHeader() {
   return () => (
-    <CodeBlock>
-      <CodeBlockHeader>
-        <CodeBlockTitle>
+    <div mix={codeBlock()}>
+      <div mix={codeBlock.header()}>
+        <span mix={codeBlock.title()}>
           <TerminalIcon />
           Terminal
-        </CodeBlockTitle>
-        <CodeBlockActions>
-          <CodeBlockCopyButton value={install} />
-        </CodeBlockActions>
-      </CodeBlockHeader>
+        </span>
+        <div mix={codeBlock.actions()}>
+          <button aria-label="Copy" mix={[button({ variant: 'ghost', size: 'icon-xs' }), codeBlock.copy(install)]} />
+        </div>
+      </div>
       <CodeBlockContent>{install}</CodeBlockContent>
-    </CodeBlock>
+    </div>
   )
 })
 
@@ -276,13 +265,13 @@ export const CodeBlockDemo = clientEntry(import.meta.url, function CodeBlockDemo
   let wrap = false
 
   return () => (
-    <CodeBlock>
-      <CodeBlockHeader>
-        <CodeBlockTitle>
+    <div mix={codeBlock()}>
+      <div mix={codeBlock.header()}>
+        <span mix={codeBlock.title()}>
           <FileCodeIcon />
           app/routes/invoices.ts
-        </CodeBlockTitle>
-        <CodeBlockActions>
+        </span>
+        <div mix={codeBlock.actions()}>
           <WrapButton wrap={wrap} onToggle={() => ((wrap = !wrap), void handle.update())} />
           <button
             aria-label="Download"
@@ -290,9 +279,9 @@ export const CodeBlockDemo = clientEntry(import.meta.url, function CodeBlockDemo
           >
             <DownloadIcon />
           </button>
-          <CodeBlockCopyButton value={source} />
-        </CodeBlockActions>
-      </CodeBlockHeader>
+          <button aria-label="Copy" mix={[button({ variant: 'ghost', size: 'icon-xs' }), codeBlock.copy(source)]} />
+        </div>
+      </div>
       <CodeBlockContent wrap={wrap} lineNumbers>
         {splitCodeLines(source).map((line, index) => (
           <CodeBlockLine key={index} variant={index >= 4 && index <= 8 ? 'highlighted' : 'default'}>
@@ -300,7 +289,7 @@ export const CodeBlockDemo = clientEntry(import.meta.url, function CodeBlockDemo
           </CodeBlockLine>
         ))}
       </CodeBlockContent>
-    </CodeBlock>
+    </div>
   )
 })
 
@@ -325,13 +314,13 @@ export const CodeBlockWithActions = clientEntry(import.meta.url, function CodeBl
   let wrap = true
 
   return () => (
-    <CodeBlock>
-      <CodeBlockHeader>
-        <CodeBlockTitle>
+    <div mix={codeBlock()}>
+      <div mix={codeBlock.header()}>
+        <span mix={codeBlock.title()}>
           <TerminalIcon />
           Terminal
-        </CodeBlockTitle>
-        <CodeBlockActions>
+        </span>
+        <div mix={codeBlock.actions()}>
           <WrapButton wrap={wrap} onToggle={() => ((wrap = !wrap), void handle.update())} />
           <button
             aria-label="Download"
@@ -339,46 +328,52 @@ export const CodeBlockWithActions = clientEntry(import.meta.url, function CodeBl
           >
             <DownloadIcon />
           </button>
-          <CodeBlockCopyButton value={lint} />
-        </CodeBlockActions>
-      </CodeBlockHeader>
+          <button aria-label="Copy" mix={[button({ variant: 'ghost', size: 'icon-xs' }), codeBlock.copy(lint)]} />
+        </div>
+      </div>
       <CodeBlockContent wrap={wrap}>{lint}</CodeBlockContent>
-    </CodeBlock>
+    </div>
   )
 })
 
 /** Without a header, the actions float at the top end and show on hover and focus. */
 export const CodeBlockFloatingActions = clientEntry(import.meta.url, function CodeBlockFloatingActions() {
   return () => (
-    <CodeBlock>
-      <CodeBlockActions>
-        <CodeBlockCopyButton value="bun add remix@3.0.0" aria-label="Copy install command" />
-      </CodeBlockActions>
+    <div mix={codeBlock()}>
+      <div mix={codeBlock.actions()}>
+        <button
+          aria-label="Copy install command"
+          mix={[button({ variant: 'ghost', size: 'icon-xs' }), codeBlock.copy('bun add remix@3.0.0')]}
+        />
+      </div>
       <CodeBlockContent>bun add remix@3.0.0</CodeBlockContent>
-    </CodeBlock>
+    </div>
   )
 })
 
 export const CodeBlockDestructive = clientEntry(import.meta.url, function CodeBlockDestructive() {
   return () => (
-    <CodeBlock variant="destructive">
-      <CodeBlockHeader>
-        <CodeBlockTitle>Error</CodeBlockTitle>
-        <CodeBlockActions>
-          <CodeBlockCopyButton value={error} aria-label="Copy error" />
-        </CodeBlockActions>
-      </CodeBlockHeader>
+    <div mix={codeBlock({ variant: 'destructive' })}>
+      <div mix={codeBlock.header()}>
+        <span mix={codeBlock.title()}>Error</span>
+        <div mix={codeBlock.actions()}>
+          <button
+            aria-label="Copy error"
+            mix={[button({ variant: 'ghost', size: 'icon-xs' }), codeBlock.copy(error)]}
+          />
+        </div>
+      </div>
       <CodeBlockContent wrap>{error}</CodeBlockContent>
-    </CodeBlock>
+    </div>
   )
 })
 
 export function CodeBlockDiff() {
   return () => (
-    <CodeBlock>
-      <CodeBlockHeader>
-        <CodeBlockTitle>app/invoices/format.ts</CodeBlockTitle>
-      </CodeBlockHeader>
+    <div mix={codeBlock()}>
+      <div mix={codeBlock.header()}>
+        <span mix={codeBlock.title()}>app/invoices/format.ts</span>
+      </div>
       <CodeBlockContent lineNumbers>
         {diff.map((line, index) => (
           <CodeBlockLine key={index} variant={line.variant}>
@@ -386,13 +381,13 @@ export function CodeBlockDiff() {
           </CodeBlockLine>
         ))}
       </CodeBlockContent>
-    </CodeBlock>
+    </div>
   )
 }
 
 export function CodeBlockHighlightedLines() {
   return () => (
-    <CodeBlock>
+    <div mix={codeBlock()}>
       <CodeBlockContent lineNumbers>
         {splitCodeLines(source).map((line, index) => (
           <CodeBlockLine key={index} variant={index >= 6 && index <= 11 ? 'highlighted' : 'default'}>
@@ -400,7 +395,7 @@ export function CodeBlockHighlightedLines() {
           </CodeBlockLine>
         ))}
       </CodeBlockContent>
-    </CodeBlock>
+    </div>
   )
 }
 
@@ -409,15 +404,15 @@ const heightStyles = css({ maxHeight: '12rem' })
 /** A capped height: the content scrolls inside the block. */
 export const CodeBlockHeight = clientEntry(import.meta.url, function CodeBlockHeight() {
   return () => (
-    <CodeBlock>
-      <CodeBlockHeader>
-        <CodeBlockTitle>Logs</CodeBlockTitle>
-        <CodeBlockActions>
-          <CodeBlockCopyButton value={log} aria-label="Copy logs" />
-        </CodeBlockActions>
-      </CodeBlockHeader>
+    <div mix={codeBlock()}>
+      <div mix={codeBlock.header()}>
+        <span mix={codeBlock.title()}>Logs</span>
+        <div mix={codeBlock.actions()}>
+          <button aria-label="Copy logs" mix={[button({ variant: 'ghost', size: 'icon-xs' }), codeBlock.copy(log)]} />
+        </div>
+      </div>
       <CodeBlockContent mix={heightStyles}>{log}</CodeBlockContent>
-    </CodeBlock>
+    </div>
   )
 })
 
@@ -445,13 +440,13 @@ export const CodeBlockShowMore = clientEntry(
       let code = `${source}\n\n${middle}`
 
       return (
-        <CodeBlock>
-          <CodeBlockHeader>
-            <CodeBlockTitle>app/routes/invoices.ts</CodeBlockTitle>
-            <CodeBlockActions>
-              <CodeBlockCopyButton value={code} />
-            </CodeBlockActions>
-          </CodeBlockHeader>
+        <div mix={codeBlock()}>
+          <div mix={codeBlock.header()}>
+            <span mix={codeBlock.title()}>app/routes/invoices.ts</span>
+            <div mix={codeBlock.actions()}>
+              <button aria-label="Copy" mix={[button({ variant: 'ghost', size: 'icon-xs' }), codeBlock.copy(code)]} />
+            </div>
+          </div>
           <CodeBlockContent
             id={content}
             lineNumbers
@@ -459,7 +454,7 @@ export const CodeBlockShowMore = clientEntry(
           >
             {code}
           </CodeBlockContent>
-          <CodeBlockFooter mix={centerStyles}>
+          <div mix={[codeBlock.footer(), centerStyles]}>
             <button
               aria-expanded={expanded ? 'true' : 'false'}
               aria-controls={content}
@@ -475,8 +470,8 @@ export const CodeBlockShowMore = clientEntry(
               <ChevronDownIcon data-icon="inline-start" />
               {expanded ? 'Show less' : 'Show more'}
             </button>
-          </CodeBlockFooter>
-        </CodeBlock>
+          </div>
+        </div>
       )
     }
   },
@@ -497,17 +492,17 @@ export const CodeBlockMaxHeight = clientEntry(import.meta.url, function CodeBloc
     let code = `${source}\n\n${middle}`
 
     return (
-      <CodeBlock>
-        <CodeBlockHeader>
-          <CodeBlockTitle>app/routes/invoices.ts</CodeBlockTitle>
-          <CodeBlockActions>
-            <CodeBlockCopyButton value={code} />
-          </CodeBlockActions>
-        </CodeBlockHeader>
+      <div mix={codeBlock()}>
+        <div mix={codeBlock.header()}>
+          <span mix={codeBlock.title()}>app/routes/invoices.ts</span>
+          <div mix={codeBlock.actions()}>
+            <button aria-label="Copy" mix={[button({ variant: 'ghost', size: 'icon-xs' }), codeBlock.copy(code)]} />
+          </div>
+        </div>
         <CodeBlockContent id={content} lineNumbers mix={expanded ? expandedStyles : collapsedStyles}>
           {code}
         </CodeBlockContent>
-        <CodeBlockFooter mix={centerStyles}>
+        <div mix={[codeBlock.footer(), centerStyles]}>
           <button
             aria-expanded={expanded ? 'true' : 'false'}
             aria-controls={content}
@@ -523,8 +518,8 @@ export const CodeBlockMaxHeight = clientEntry(import.meta.url, function CodeBloc
             <ChevronDownIcon data-icon="inline-start" />
             {expanded ? 'Show less' : 'Show more'}
           </button>
-        </CodeBlockFooter>
-      </CodeBlock>
+        </div>
+      </div>
     )
   }
 })
@@ -532,16 +527,16 @@ export const CodeBlockMaxHeight = clientEntry(import.meta.url, function CodeBloc
 /** Tokens from your own highlighter, split into lines with splitTokenLines(). */
 export function CodeBlockHighlighted() {
   return () => (
-    <CodeBlock>
-      <CodeBlockHeader>
-        <CodeBlockTitle>app/invoices/total.ts</CodeBlockTitle>
-      </CodeBlockHeader>
+    <div mix={codeBlock()}>
+      <div mix={codeBlock.header()}>
+        <span mix={codeBlock.title()}>app/invoices/total.ts</span>
+      </div>
       <CodeBlockContent lineNumbers>
         {splitTokenLines(highlighted).map((line, index) => (
           <CodeBlockLine key={index} tokens={line} />
         ))}
       </CodeBlockContent>
-    </CodeBlock>
+    </div>
   )
 }
 
@@ -596,16 +591,16 @@ export function CodeBlockLanguages() {
   return () => (
     <div mix={stack}>
       {samples.map((sample) => (
-        <CodeBlock key={sample.title}>
-          <CodeBlockHeader>
-            <CodeBlockTitle>{sample.title}</CodeBlockTitle>
-          </CodeBlockHeader>
+        <div key={sample.title} mix={codeBlock()}>
+          <div mix={codeBlock.header()}>
+            <span mix={codeBlock.title()}>{sample.title}</span>
+          </div>
           <CodeBlockContent>
             {splitTokenLines(sample.tokens).map((line, index) => (
               <CodeBlockLine key={index} tokens={line} />
             ))}
           </CodeBlockContent>
-        </CodeBlock>
+        </div>
       ))}
     </div>
   )
@@ -663,22 +658,22 @@ export const CodeBlockTerminalOutput = clientEntry(import.meta.url, function Cod
   let text = lines.map((line) => line.map((piece) => piece.text).join('')).join('\n')
 
   return () => (
-    <CodeBlock>
-      <CodeBlockHeader>
-        <CodeBlockTitle>
+    <div mix={codeBlock()}>
+      <div mix={codeBlock.header()}>
+        <span mix={codeBlock.title()}>
           <TerminalIcon />
           Terminal
-        </CodeBlockTitle>
-        <CodeBlockActions>
-          <CodeBlockCopyButton value={text} />
-        </CodeBlockActions>
-      </CodeBlockHeader>
+        </span>
+        <div mix={codeBlock.actions()}>
+          <button aria-label="Copy" mix={[button({ variant: 'ghost', size: 'icon-xs' }), codeBlock.copy(text)]} />
+        </div>
+      </div>
       <CodeBlockContent wrap>
         {lines.map((line, index) => (
           <CodeBlockLine key={index} tokens={line} />
         ))}
       </CodeBlockContent>
-    </CodeBlock>
+    </div>
   )
 })
 
@@ -843,19 +838,23 @@ export const CodeBlockMarkdown = clientEntry(
                 part.kind === 'paragraph' ? (
                   <p key={index}>{inline(part.text)}</p>
                 ) : (
-                  <CodeBlock key={index}>
-                    <CodeBlockHeader>
-                      <CodeBlockTitle>{part.language || 'text'}</CodeBlockTitle>
-                      <CodeBlockActions>
-                        <CodeBlockCopyButton value={part.code} disabled={!part.complete} />
-                      </CodeBlockActions>
-                    </CodeBlockHeader>
+                  <div key={index} mix={codeBlock()}>
+                    <div mix={codeBlock.header()}>
+                      <span mix={codeBlock.title()}>{part.language || 'text'}</span>
+                      <div mix={codeBlock.actions()}>
+                        <button
+                          aria-label="Copy"
+                          disabled={!part.complete}
+                          mix={[button({ variant: 'ghost', size: 'icon-xs' }), codeBlock.copy(part.code)]}
+                        />
+                      </div>
+                    </div>
                     <CodeBlockContent aria-busy={part.complete ? undefined : 'true'}>
                       {splitTokenLines(tokensUpTo(part.code.length)).map((line, lineIndex) => (
                         <CodeBlockLine key={lineIndex} tokens={line} />
                       ))}
                     </CodeBlockContent>
-                  </CodeBlock>
+                  </div>
                 ),
               )}
             </MessageContent>
@@ -882,18 +881,18 @@ export const CodeBlockSmall = clientEntry(import.meta.url, function CodeBlockSma
   return () => (
     <div mix={stackStyles}>
       {(['default', 'sm'] as const).map((size) => (
-        <CodeBlock key={size} size={size}>
-          <CodeBlockHeader>
-            <CodeBlockTitle>
+        <div key={size} mix={codeBlock({ size: size })}>
+          <div mix={codeBlock.header()}>
+            <span mix={codeBlock.title()}>
               <TerminalIcon />
               Terminal
-            </CodeBlockTitle>
-            <CodeBlockActions>
-              <CodeBlockCopyButton value={added} />
-            </CodeBlockActions>
-          </CodeBlockHeader>
+            </span>
+            <div mix={codeBlock.actions()}>
+              <button aria-label="Copy" mix={[button({ variant: 'ghost', size: 'icon-xs' }), codeBlock.copy(added)]} />
+            </div>
+          </div>
           <CodeBlockContent wrap>{added}</CodeBlockContent>
-        </CodeBlock>
+        </div>
       ))}
     </div>
   )
@@ -920,11 +919,11 @@ export const CodeBlockTrace = clientEntry(import.meta.url, function CodeBlockTra
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent>
-          <CodeBlock size="sm">
+          <div mix={codeBlock({ size: 'sm' })}>
             <CodeBlockContent wrap mix={traceOutputStyles}>
               {traceOutput}
             </CodeBlockContent>
-          </CodeBlock>
+          </div>
         </TraceCollapsibleContent>
       </TraceCollapsible>
       <TraceCollapsible defaultOpen>
@@ -937,11 +936,11 @@ export const CodeBlockTrace = clientEntry(import.meta.url, function CodeBlockTra
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent>
-          <CodeBlock size="sm" variant="destructive">
+          <div mix={codeBlock({ variant: 'destructive', size: 'sm' })}>
             <CodeBlockContent wrap mix={traceOutputStyles}>
               {traceError}
             </CodeBlockContent>
-          </CodeBlock>
+          </div>
         </TraceCollapsibleContent>
       </TraceCollapsible>
     </Trace>
@@ -973,15 +972,18 @@ export const CodeBlockTabs = clientEntry(import.meta.url, function CodeBlockTabs
       </TabsList>
       {files.map((file) => (
         <TabsContent key={file.id} value={file.id}>
-          <CodeBlock>
-            <CodeBlockHeader>
-              <CodeBlockTitle>{file.title}</CodeBlockTitle>
-              <CodeBlockActions>
-                <CodeBlockCopyButton value={file.code} />
-              </CodeBlockActions>
-            </CodeBlockHeader>
+          <div mix={codeBlock()}>
+            <div mix={codeBlock.header()}>
+              <span mix={codeBlock.title()}>{file.title}</span>
+              <div mix={codeBlock.actions()}>
+                <button
+                  aria-label="Copy"
+                  mix={[button({ variant: 'ghost', size: 'icon-xs' }), codeBlock.copy(file.code)]}
+                />
+              </div>
+            </div>
             <CodeBlockContent lineNumbers>{file.code}</CodeBlockContent>
-          </CodeBlock>
+          </div>
         </TabsContent>
       ))}
     </Tabs>
@@ -1017,15 +1019,18 @@ export const CodeBlockMessage = clientEntry(import.meta.url, function CodeBlockM
       <Message>
         <MessageContent mix={answerStyles}>
           <p>Add an action to the route that reads the form:</p>
-          <CodeBlock>
-            <CodeBlockHeader>
-              <CodeBlockTitle>app/routes/invoices.ts</CodeBlockTitle>
-              <CodeBlockActions>
-                <CodeBlockCopyButton value={handler} />
-              </CodeBlockActions>
-            </CodeBlockHeader>
+          <div mix={codeBlock()}>
+            <div mix={codeBlock.header()}>
+              <span mix={codeBlock.title()}>app/routes/invoices.ts</span>
+              <div mix={codeBlock.actions()}>
+                <button
+                  aria-label="Copy"
+                  mix={[button({ variant: 'ghost', size: 'icon-xs' }), codeBlock.copy(handler)]}
+                />
+              </div>
+            </div>
             <CodeBlockContent>{handler}</CodeBlockContent>
-          </CodeBlock>
+          </div>
           <p>The form posts to it, also before any script runs.</p>
         </MessageContent>
       </Message>
@@ -1043,18 +1048,18 @@ export const CodeBlockTypeset = clientEntry(import.meta.url, function CodeBlockT
       <p mix={typography.p}>
         Add an <code mix={typography.inlineCode}>action</code> to the route that reads the form and saves it.
       </p>
-      <CodeBlock>
-        <CodeBlockHeader>
-          <CodeBlockTitle>
+      <div mix={codeBlock()}>
+        <div mix={codeBlock.header()}>
+          <span mix={codeBlock.title()}>
             <FileCodeIcon />
             app/routes/invoices.ts
-          </CodeBlockTitle>
-          <CodeBlockActions>
-            <CodeBlockCopyButton value={handler} />
-          </CodeBlockActions>
-        </CodeBlockHeader>
+          </span>
+          <div mix={codeBlock.actions()}>
+            <button aria-label="Copy" mix={[button({ variant: 'ghost', size: 'icon-xs' }), codeBlock.copy(handler)]} />
+          </div>
+        </div>
         <CodeBlockContent lineNumbers>{handler}</CodeBlockContent>
-      </CodeBlock>
+      </div>
       <p mix={typography.p}>The form posts to it natively, so the invoice is saved before the page's script runs.</p>
     </article>
   )
@@ -1062,14 +1067,14 @@ export const CodeBlockTypeset = clientEntry(import.meta.url, function CodeBlockT
 
 export function CodeBlockStartLine() {
   return () => (
-    <CodeBlock>
-      <CodeBlockHeader>
-        <CodeBlockTitle>app/invoices/reminders.ts</CodeBlockTitle>
-      </CodeBlockHeader>
+    <div mix={codeBlock()}>
+      <div mix={codeBlock.header()}>
+        <span mix={codeBlock.title()}>app/invoices/reminders.ts</span>
+      </div>
       <CodeBlockContent lineNumbers startLine={995}>
         {middle}
       </CodeBlockContent>
-    </CodeBlock>
+    </div>
   )
 }
 
@@ -1078,51 +1083,63 @@ export const CodeBlockRtl = clientEntry(import.meta.url, function CodeBlockRtl()
   return () => (
     <div dir="rtl" lang="ar" mix={stackStyles}>
       <p>أنشئ ملف المسار وأعد قائمة الفواتير.</p>
-      <CodeBlock>
-        <CodeBlockHeader>
-          <CodeBlockTitle>app/routes/invoices.ts</CodeBlockTitle>
-          <CodeBlockActions>
-            <CodeBlockCopyButton value={source} aria-label="نسخ" copiedLabel="تم النسخ" failedLabel="تعذّر النسخ" />
-          </CodeBlockActions>
-        </CodeBlockHeader>
+      <div mix={codeBlock()}>
+        <div mix={codeBlock.header()}>
+          <span mix={codeBlock.title()}>app/routes/invoices.ts</span>
+          <div mix={codeBlock.actions()}>
+            <button
+              aria-label="نسخ"
+              mix={[
+                button({ variant: 'ghost', size: 'icon-xs' }),
+                codeBlock.copy(source, { copiedLabel: 'تم النسخ', failedLabel: 'تعذّر النسخ' }),
+              ]}
+            />
+          </div>
+        </div>
         <CodeBlockContent lineNumbers>{source}</CodeBlockContent>
-      </CodeBlock>
-      <CodeBlock size="sm">
-        <CodeBlockActions>
-          <CodeBlockCopyButton value={install} aria-label="نسخ" copiedLabel="تم النسخ" failedLabel="تعذّر النسخ" />
-        </CodeBlockActions>
+      </div>
+      <div mix={codeBlock({ size: 'sm' })}>
+        <div mix={codeBlock.actions()}>
+          <button
+            aria-label="نسخ"
+            mix={[
+              button({ variant: 'ghost', size: 'icon-xs' }),
+              codeBlock.copy(install, { copiedLabel: 'تم النسخ', failedLabel: 'تعذّر النسخ' }),
+            ]}
+          />
+        </div>
         <CodeBlockContent>{install}</CodeBlockContent>
-      </CodeBlock>
+      </div>
     </div>
   )
 })
 
 export function CodeBlockEmpty() {
   return () => (
-    <CodeBlock>
+    <div mix={codeBlock()}>
       <CodeBlockContent>{''}</CodeBlockContent>
-    </CodeBlock>
+    </div>
   )
 }
 
 export function CodeBlockSmallDestructive() {
   return () => (
-    <CodeBlock size="sm" variant="destructive">
+    <div mix={codeBlock({ variant: 'destructive', size: 'sm' })}>
       <CodeBlockContent wrap>{error}</CodeBlockContent>
-    </CodeBlock>
+    </div>
   )
 }
 
 export function CodeBlockWrapLineNumbers() {
   return () => (
-    <CodeBlock>
-      <CodeBlockHeader>
-        <CodeBlockTitle>app/invoices/reminders.ts</CodeBlockTitle>
-      </CodeBlockHeader>
+    <div mix={codeBlock()}>
+      <div mix={codeBlock.header()}>
+        <span mix={codeBlock.title()}>app/invoices/reminders.ts</span>
+      </div>
       <CodeBlockContent wrap lineNumbers>
         {middle}
       </CodeBlockContent>
-    </CodeBlock>
+    </div>
   )
 }
 
@@ -1154,16 +1171,16 @@ const diffTokens: Array<{ variant: CodeBlockLineVariant; tokens: CodeBlockToken[
 
 export function CodeBlockDiffWrap() {
   return () => (
-    <CodeBlock>
-      <CodeBlockHeader>
-        <CodeBlockTitle>app/invoices/format.ts</CodeBlockTitle>
-      </CodeBlockHeader>
+    <div mix={codeBlock()}>
+      <div mix={codeBlock.header()}>
+        <span mix={codeBlock.title()}>app/invoices/format.ts</span>
+      </div>
       <CodeBlockContent wrap lineNumbers startLine={12}>
         {diffTokens.map((line, index) => (
           <CodeBlockLine key={index} variant={line.variant} tokens={line.tokens} />
         ))}
       </CodeBlockContent>
-    </CodeBlock>
+    </div>
   )
 }
 
@@ -1171,30 +1188,36 @@ export function CodeBlockDiffWrap() {
 export const CodeBlockHeaderEdges = clientEntry(import.meta.url, function CodeBlockHeaderEdges() {
   return () => (
     <div mix={stackStyles}>
-      <CodeBlock>
-        <CodeBlockHeader>
-          <CodeBlockTitle>Title only</CodeBlockTitle>
-        </CodeBlockHeader>
+      <div mix={codeBlock()}>
+        <div mix={codeBlock.header()}>
+          <span mix={codeBlock.title()}>Title only</span>
+        </div>
         <CodeBlockContent>{"console.log('title, no actions')"}</CodeBlockContent>
-      </CodeBlock>
-      <CodeBlock>
-        <CodeBlockActions>
-          <CodeBlockCopyButton value={install} />
-        </CodeBlockActions>
+      </div>
+      <div mix={codeBlock()}>
+        <div mix={codeBlock.actions()}>
+          <button aria-label="Copy" mix={[button({ variant: 'ghost', size: 'icon-xs' }), codeBlock.copy(install)]} />
+        </div>
         <CodeBlockContent>{install}</CodeBlockContent>
-      </CodeBlock>
-      <CodeBlock>
-        <CodeBlockHeader>
-          <CodeBlockTitle>
+      </div>
+      <div mix={codeBlock()}>
+        <div mix={codeBlock.header()}>
+          <span mix={codeBlock.title()}>
             <FileCodeIcon />
             app/routes/(billing)/customers/[customerId]/invoices/[invoiceId]/reminders/schedule.tsx
-          </CodeBlockTitle>
-          <CodeBlockActions>
-            <CodeBlockCopyButton value="export default function Schedule() {}" />
-          </CodeBlockActions>
-        </CodeBlockHeader>
+          </span>
+          <div mix={codeBlock.actions()}>
+            <button
+              aria-label="Copy"
+              mix={[
+                button({ variant: 'ghost', size: 'icon-xs' }),
+                codeBlock.copy('export default function Schedule() {}'),
+              ]}
+            />
+          </div>
+        </div>
         <CodeBlockContent>{'export default function Schedule() {}'}</CodeBlockContent>
-      </CodeBlock>
+      </div>
     </div>
   )
 })
@@ -1202,24 +1225,30 @@ export const CodeBlockHeaderEdges = clientEntry(import.meta.url, function CodeBl
 export const CodeBlockSingleLine = clientEntry(import.meta.url, function CodeBlockSingleLine() {
   return () => (
     <div mix={stackStyles}>
-      <CodeBlock>
-        <CodeBlockHeader>
-          <CodeBlockTitle>Install</CodeBlockTitle>
-          <CodeBlockActions>
-            <CodeBlockCopyButton value="npx shadcn@latest add @remixcn/code-block" />
-          </CodeBlockActions>
-        </CodeBlockHeader>
+      <div mix={codeBlock()}>
+        <div mix={codeBlock.header()}>
+          <span mix={codeBlock.title()}>Install</span>
+          <div mix={codeBlock.actions()}>
+            <button
+              aria-label="Copy"
+              mix={[
+                button({ variant: 'ghost', size: 'icon-xs' }),
+                codeBlock.copy('npx shadcn@latest add @remixcn/code-block'),
+              ]}
+            />
+          </div>
+        </div>
         <CodeBlockContent>npx shadcn@latest add @remixcn/code-block</CodeBlockContent>
-      </CodeBlock>
-      <CodeBlock>
-        <CodeBlockHeader>
-          <CodeBlockTitle>output.log</CodeBlockTitle>
-        </CodeBlockHeader>
+      </div>
+      <div mix={codeBlock()}>
+        <div mix={codeBlock.header()}>
+          <span mix={codeBlock.title()}>output.log</span>
+        </div>
         <CodeBlockContent>{''}</CodeBlockContent>
-      </CodeBlock>
-      <CodeBlock>
+      </div>
+      <div mix={codeBlock()}>
         <CodeBlockContent>bun run dev</CodeBlockContent>
-      </CodeBlock>
+      </div>
     </div>
   )
 })
@@ -1227,13 +1256,19 @@ export const CodeBlockSingleLine = clientEntry(import.meta.url, function CodeBlo
 export const CodeBlockSmallCombinations = clientEntry(import.meta.url, function CodeBlockSmallCombinations() {
   return () => (
     <div mix={stackStyles}>
-      <CodeBlock size="sm">
-        <CodeBlockHeader>
-          <CodeBlockTitle>app/invoices/format.ts</CodeBlockTitle>
-          <CodeBlockActions>
-            <CodeBlockCopyButton value={diff.map((line) => line.text).join('\n')} />
-          </CodeBlockActions>
-        </CodeBlockHeader>
+      <div mix={codeBlock({ size: 'sm' })}>
+        <div mix={codeBlock.header()}>
+          <span mix={codeBlock.title()}>app/invoices/format.ts</span>
+          <div mix={codeBlock.actions()}>
+            <button
+              aria-label="Copy"
+              mix={[
+                button({ variant: 'ghost', size: 'icon-xs' }),
+                codeBlock.copy(diff.map((line) => line.text).join('\n')),
+              ]}
+            />
+          </div>
+        </div>
         <CodeBlockContent lineNumbers>
           {diff.map((line, index) => (
             <CodeBlockLine key={index} variant={line.variant}>
@@ -1241,12 +1276,12 @@ export const CodeBlockSmallCombinations = clientEntry(import.meta.url, function 
             </CodeBlockLine>
           ))}
         </CodeBlockContent>
-      </CodeBlock>
-      <CodeBlock size="sm">
+      </div>
+      <div mix={codeBlock({ size: 'sm' })}>
         <CodeBlockContent lineNumbers startLine={995}>
           {middle}
         </CodeBlockContent>
-      </CodeBlock>
+      </div>
     </div>
   )
 })
@@ -1289,17 +1324,21 @@ export const CodeBlockStreaming = clientEntry(
 
       return (
         <div mix={stackStyles}>
-          <CodeBlock>
-            <CodeBlockHeader>
-              <CodeBlockTitle>app/routes/invoices.ts</CodeBlockTitle>
-              <CodeBlockActions>
-                <CodeBlockCopyButton value={code} disabled={!done} />
-              </CodeBlockActions>
-            </CodeBlockHeader>
+          <div mix={codeBlock()}>
+            <div mix={codeBlock.header()}>
+              <span mix={codeBlock.title()}>app/routes/invoices.ts</span>
+              <div mix={codeBlock.actions()}>
+                <button
+                  aria-label="Copy"
+                  disabled={!done}
+                  mix={[button({ variant: 'ghost', size: 'icon-xs' }), codeBlock.copy(code)]}
+                />
+              </div>
+            </div>
             <CodeBlockContent lineNumbers aria-busy={done ? undefined : 'true'}>
               {lines(code)}
             </CodeBlockContent>
-          </CodeBlock>
+          </div>
           <div mix={rowStyles}>
             <button disabled={!done} mix={[button({ variant: 'outline', size: 'sm' }), on('click', replay)]}>
               <ReplayIcon data-icon="inline-start" />
@@ -1315,17 +1354,17 @@ export const CodeBlockStreaming = clientEntry(
 /** Untrusted output renders as text, and the copy button copies it exactly. */
 export const CodeBlockUntrusted = clientEntry(import.meta.url, function CodeBlockUntrusted() {
   return () => (
-    <CodeBlock>
-      <CodeBlockHeader>
-        <CodeBlockTitle>tool-output.html</CodeBlockTitle>
-        <CodeBlockActions>
-          <CodeBlockCopyButton value={untrusted} />
-        </CodeBlockActions>
-      </CodeBlockHeader>
+    <div mix={codeBlock()}>
+      <div mix={codeBlock.header()}>
+        <span mix={codeBlock.title()}>tool-output.html</span>
+        <div mix={codeBlock.actions()}>
+          <button aria-label="Copy" mix={[button({ variant: 'ghost', size: 'icon-xs' }), codeBlock.copy(untrusted)]} />
+        </div>
+      </div>
       <CodeBlockContent wrap lineNumbers>
         {untrusted}
       </CodeBlockContent>
-    </CodeBlock>
+    </div>
   )
 })
 
@@ -1343,12 +1382,15 @@ export const CodeBlockInForm = clientEntry(
             <label for={email}>Send the setup steps to</label>
             <input id={email} name="email" type="email" required defaultValue="dev@acme.example" mix={inputStyles} />
           </div>
-          <CodeBlock>
-            <CodeBlockActions>
-              <CodeBlockCopyButton value={command} aria-label="Copy setup command" />
-            </CodeBlockActions>
+          <div mix={codeBlock()}>
+            <div mix={codeBlock.actions()}>
+              <button
+                aria-label="Copy setup command"
+                mix={[button({ variant: 'ghost', size: 'icon-xs' }), codeBlock.copy(command)]}
+              />
+            </div>
             <CodeBlockContent>{command}</CodeBlockContent>
-          </CodeBlock>
+          </div>
           <div mix={rowStyles}>
             <button type="submit" name="intent" value="send-steps" mix={button()}>
               Send steps

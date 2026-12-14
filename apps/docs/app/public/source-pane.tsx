@@ -6,15 +6,8 @@
 import { clientEntry, css, ref } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 
-import {
-  CodeBlock,
-  CodeBlockActions,
-  CodeBlockContent,
-  CodeBlockCopyButton,
-  CodeBlockHeader,
-  CodeBlockLine,
-  CodeBlockTitle,
-} from '../../../../registry/ui/code-block.tsx'
+import { button } from '../../../../registry/ui/button.tsx'
+import { codeBlock, CodeBlockContent, CodeBlockLine } from '../../../../registry/ui/code-block.tsx'
 import { highlightColors, tokenize } from './highlight.ts'
 import type { Language, ToneToken } from './highlight.ts'
 
@@ -90,24 +83,25 @@ export const SourcePane = clientEntry(import.meta.url, function SourcePane(handl
     let { title, code, label, language = 'tsx' } = handle.props
 
     return (
-      <CodeBlock data-docs-source="" data-language={language}>
-        <CodeBlockHeader>
-          <CodeBlockTitle>{title}</CodeBlockTitle>
-          <CodeBlockActions>
-            <CodeBlockCopyButton
-              value={code}
+      <div data-docs-source="" data-language={language} mix={codeBlock()}>
+        <div mix={codeBlock.header()}>
+          <span mix={codeBlock.title()}>{title}</span>
+          <div mix={codeBlock.actions()}>
+            <button
               aria-label={`Copy ${label}`}
-              copiedLabel={`Copied ${label}`}
-              failedLabel={`Couldn't copy ${label}`}
+              mix={[
+                button({ variant: 'ghost', size: 'icon-xs' }),
+                codeBlock.copy(code, { copiedLabel: `Copied ${label}`, failedLabel: `Couldn't copy ${label}` }),
+              ]}
             />
-          </CodeBlockActions>
-        </CodeBlockHeader>
+          </div>
+        </div>
         <CodeBlockContent aria-label={title} lineNumbers mix={[contentStyles, toneRule]}>
           {toneLines(code, language).map((line, index) => (
             <CodeBlockLine key={index}>{toneNodes(line)}</CodeBlockLine>
           ))}
         </CodeBlockContent>
-      </CodeBlock>
+      </div>
     )
   }
 })
@@ -129,12 +123,13 @@ export const CopyShownCode = clientEntry(import.meta.url, function CopyShownCode
   return () => {
     let { label } = handle.props
     return (
-      <CodeBlockCopyButton
-        value={value}
+      <button
         aria-label={`Copy ${label}`}
-        copiedLabel={`Copied ${label}`}
-        failedLabel={`Couldn't copy ${label}`}
-        mix={read}
+        mix={[
+          button({ variant: 'ghost', size: 'icon-xs' }),
+          read,
+          codeBlock.copy(value, { copiedLabel: `Copied ${label}`, failedLabel: `Couldn't copy ${label}` }),
+        ]}
       />
     )
   }

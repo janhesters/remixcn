@@ -3,15 +3,13 @@ import { unsafeHTML } from 'remix/component'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
+import { css } from 'remix/component'
+
+import { button } from './button.tsx'
 import {
-  CodeBlock,
-  CodeBlockActions,
+  codeBlock,
   CodeBlockContent,
-  CodeBlockCopyButton,
-  CodeBlockFooter,
-  CodeBlockHeader,
   CodeBlockLine,
-  CodeBlockTitle,
   codeBlockLineVariantNames,
   splitCodeLines,
   splitTokenLines,
@@ -63,27 +61,28 @@ const malicious = `<script>alert("owned")</script>
 <img src=x onerror="alert('owned')">
 &amp; ${'${'}document.cookie}`
 
-describe('CodeBlock', () => {
-  it('renders every part with its data-slot, and the default variant and size', async () => {
+describe('codeBlock', () => {
+  it("gives the caller's elements every part's data-slot, and the default variant and size", async () => {
     let html = await markup(
-      <CodeBlock>
-        <CodeBlockHeader>
-          <CodeBlockTitle>Terminal</CodeBlockTitle>
-          <CodeBlockActions>
-            <CodeBlockCopyButton value="bun install" />
-          </CodeBlockActions>
-        </CodeBlockHeader>
+      <div mix={codeBlock()}>
+        <div mix={codeBlock.header()}>
+          <span mix={codeBlock.title()}>Terminal</span>
+          <div mix={codeBlock.actions()}>
+            <button aria-label="Copy" mix={codeBlock.copy('bun install')} />
+          </div>
+        </div>
         <CodeBlockContent>bun install</CodeBlockContent>
-        <CodeBlockFooter>Done</CodeBlockFooter>
-      </CodeBlock>,
+        <div mix={codeBlock.footer()}>Done</div>
+      </div>,
     )
     let root = slot(html, 'code-block')
 
+    assert.match(html, /^<div\s/)
     assert.equal(root.get('data-variant'), 'default')
     assert.equal(root.get('data-size'), 'default')
+    assert.match(html, /<span\s[^>]*data-slot="code-block-title"[^>]*>Terminal<\/span>/)
     for (let name of [
       'code-block-header',
-      'code-block-title',
       'code-block-actions',
       'code-block-copy-button',
       'code-block-content',
@@ -97,9 +96,9 @@ describe('CodeBlock', () => {
   it('takes the destructive variant and the small size', async () => {
     let root = slot(
       await markup(
-        <CodeBlock variant="destructive" size="sm">
+        <section mix={codeBlock({ variant: 'destructive', size: 'sm' })}>
           <CodeBlockContent>Error</CodeBlockContent>
-        </CodeBlock>,
+        </section>,
       ),
       'code-block',
     )
@@ -108,25 +107,30 @@ describe('CodeBlock', () => {
     assert.equal(root.get('data-size'), 'sm')
   })
 
-  it('passes ids, classes, ARIA and data attributes to each part', async () => {
+  it("keeps the caller's ids, classes, ARIA, data attributes and own css()", async () => {
+    let own = css({ maxWidth: '20rem' })
     let html = await markup(
-      <CodeBlock id="install" class="docs-block" aria-label="Install" data-test="root">
-        <CodeBlockHeader data-test="header">
-          <CodeBlockTitle id="install-title">Terminal</CodeBlockTitle>
-        </CodeBlockHeader>
+      <div id="install" class="docs-block" aria-label="Install" data-test="root" mix={[codeBlock(), own]}>
+        <div data-test="header" mix={codeBlock.header()}>
+          <h3 id="install-title" mix={codeBlock.title()}>
+            Terminal
+          </h3>
+        </div>
         <CodeBlockContent id="install-code" aria-labelledby="install-title">
           bun install
         </CodeBlockContent>
-      </CodeBlock>,
+      </div>,
     )
     let root = slot(html, 'code-block')
     let content = slot(html, 'code-block-content')
 
     assert.equal(root.get('id'), 'install')
     assert.ok(root.get('class')?.split(' ').includes('docs-block'), root.get('class'))
+    assert.equal(root.get('class')?.split(' ').length, 3, root.get('class'))
     assert.equal(root.get('aria-label'), 'Install')
     assert.equal(root.get('data-test'), 'root')
     assert.equal(slot(html, 'code-block-header').get('data-test'), 'header')
+    assert.match(html, /<h3\s[^>]*data-slot="code-block-title"/)
     assert.equal(content.get('id'), 'install-code')
     assert.equal(content.get('aria-labelledby'), 'install-title')
   })
@@ -178,6 +182,27 @@ describe('CodeBlockContent', () => {
 
     assert.ok(slot(html, 'code-block-content').has('data-numbered'))
     assert.deepEqual(lineTexts(html), ['first\n', '\n', '  third\n', '\n'])
+  })
+
+  it('renders highlighter tokens as one line each, the same as CodeBlockLines of splitTokenLines()', async () => {
+    let tokens: CodeBlockToken[] = [
+      { text: 'let ', color: '#cf222e' },
+      { text: 'total = 42\r\nreturn ' },
+      { text: 'total', color: 'url(https://example.com/x)' },
+    ]
+    let html = await markup(<CodeBlockContent tokens={tokens} lineNumbers />)
+    let byHand = await markup(
+      <CodeBlockContent lineNumbers>
+        {splitTokenLines(tokens).map((line, index) => (
+          <CodeBlockLine key={index} tokens={line} />
+        ))}
+      </CodeBlockContent>,
+    )
+
+    assert.equal(html, byHand)
+    assert.deepEqual(lineTexts(html), ['let total = 42\n', 'return total\n'])
+    assert.equal(slots(html, 'code-block-token')[0]?.get('style'), 'color: #cf222e;')
+    assert.equal(html.includes('url('), false, html)
   })
 
   it('shows Windows and old Mac line endings as line breaks', async () => {
@@ -320,45 +345,39 @@ describe('CodeBlockLine', () => {
   })
 })
 
-describe('CodeBlockCopyButton on the server', () => {
-  it('is a disabled ghost icon button named Copy until it runs in the browser', async () => {
-    let html = await markup(<CodeBlockCopyButton value="bun install" />)
-    let button = slot(html, 'code-block-copy-button')
+describe('codeBlock.copy on the server', () => {
+  it("keeps the caller's button disabled until it runs in the browser, with its name and Button look", async () => {
+    let html = await markup(
+      <button
+        aria-label="Copy install command"
+        mix={[button({ variant: 'ghost', size: 'icon-sm' }), codeBlock.copy('bun install')]}
+      />,
+    )
+    let copy = slot(html, 'code-block-copy-button')
 
-    assert.match(html, /^<button\s/)
-    assert.equal(button.get('type'), 'button')
-    assert.ok(button.has('disabled'))
-    assert.equal(button.get('aria-label'), 'Copy')
-    assert.equal(button.get('data-variant'), 'ghost')
-    assert.equal(button.get('data-size'), 'icon-xs')
-    assert.equal(button.has('data-copied'), false)
-    assert.equal(button.has('data-copy-failed'), false)
+    assert.match(html, /^<button\s[^>]*><\/button>$/)
+    assert.equal(copy.get('type'), 'button')
+    assert.ok(copy.has('disabled'))
+    assert.equal(copy.get('aria-label'), 'Copy install command')
+    assert.equal(copy.get('data-variant'), 'ghost')
+    assert.equal(copy.get('data-size'), 'icon-sm')
+    assert.equal(copy.has('data-copied'), false)
+    assert.equal(copy.has('data-copy-failed'), false)
   })
 
-  it('renders an empty status beside the button for the copy result', async () => {
-    let html = await markup(<CodeBlockCopyButton value="bun install" />)
-    let status = slot(html, 'code-block-copy-status')
+  it('renders no status child, and gives no name to a button the caller names with its text', async () => {
+    let html = await markup(<button mix={codeBlock.copy('x')}>Copy code</button>)
 
-    assert.equal(status.get('role'), 'status')
-    assert.match(html, /data-slot="code-block-copy-status"[^>]*><\/span>/)
+    assert.equal(html.includes('role="status"'), false, html)
+    assert.equal(slot(html, 'code-block-copy-button').has('aria-label'), false)
+    assert.match(html, />Copy code<\/button>$/)
   })
 
   it('never becomes a submit or reset button, so it never sends a form', async () => {
-    let props = { type: 'submit' } as object
-    let button = slot(await markup(<CodeBlockCopyButton value="x" {...props} />), 'code-block-copy-button')
-
-    assert.equal(button.get('type'), 'button')
-  })
-
-  it('takes a name for what it copies and the Button look', async () => {
-    let button = slot(
-      await markup(<CodeBlockCopyButton value="x" aria-label="Copy install command" variant="outline" size="sm" />),
-      'code-block-copy-button',
-    )
-
-    assert.equal(button.get('aria-label'), 'Copy install command')
-    assert.equal(button.get('data-variant'), 'outline')
-    assert.equal(button.get('data-size'), 'sm')
+    for (let type of ['submit', 'reset'] as const) {
+      let copy = slot(await markup(<button type={type} mix={codeBlock.copy('x')} />), 'code-block-copy-button')
+      assert.equal(copy.get('type'), 'button')
+    }
   })
 })
 

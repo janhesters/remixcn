@@ -8,7 +8,7 @@ import type { Handle } from 'remix/component'
 import { CheckIcon, Icon, XIcon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import { CodeBlock, CodeBlockContent } from '#remixcn/ui/code-block.tsx'
+import { codeBlock, CodeBlockContent } from '#remixcn/ui/code-block.tsx'
 import { collapsibleChangeType } from '#remixcn/ui/collapsible.tsx'
 import {
   Trace,
@@ -147,11 +147,11 @@ function CircleDashedIcon(handle: Handle<IconProps>) {
 /** A failure's message and stack in a small Code Block that scrolls past 16rem. */
 function TestError(handle: Handle<{ error: string }>) {
   return () => (
-    <CodeBlock size="sm">
+    <div mix={codeBlock({ size: 'sm' })}>
       <CodeBlockContent wrap mix={errorRule}>
         {handle.props.error}
       </CodeBlockContent>
-    </CodeBlock>
+    </div>
   )
 }
 

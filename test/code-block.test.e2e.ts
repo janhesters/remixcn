@@ -54,6 +54,11 @@ function example(page: Page, title: string) {
   return page.locator(`[data-example="${title}"]`).first()
 }
 
+// Every copy button reads its result from one live region at the end of the body.
+function copyStatus(page: Page) {
+  return page.getByRole('status').and(page.locator('[data-slot="copy-status"]'))
+}
+
 function clipboardWrites(page: Page) {
   return page.evaluate(() => (window as unknown as { clipboardWrites: string[] }).clipboardWrites)
 }
@@ -103,7 +108,7 @@ describe('Code Block examples', () => {
 
     await copy.click()
 
-    await header.getByRole('status').getByText('Copied').waitFor()
+    await copyStatus(page).getByText('Copied').waitFor()
     assert.equal(await header.getByRole('button', { name: 'Copied' }).count(), 1)
     assert.deepEqual(await clipboardWrites(page), [install])
   })
@@ -116,7 +121,7 @@ describe('Code Block examples', () => {
     let block = example(page, 'Untrusted output')
 
     await block.getByRole('button', { name: 'Copy' }).click()
-    await block.getByRole('status').getByText('Copied').waitFor()
+    await copyStatus(page).getByText('Copied').waitFor()
 
     assert.equal(await page.evaluate(() => navigator.clipboard.readText()), untrusted)
   })
@@ -140,7 +145,7 @@ describe('Code Block examples', () => {
 
     await focusWithKeyboard(page, copy)
     await page.keyboard.press('Enter')
-    await block.getByRole('status').getByText("Couldn't copy").waitFor()
+    await copyStatus(page).getByText("Couldn't copy").waitFor()
     await page.keyboard.press('Tab')
 
     assert.equal(await block.getByRole('button', { name: "Couldn't copy" }).count(), 1)
@@ -152,11 +157,11 @@ describe('Code Block examples', () => {
     let header = example(page, 'Header')
 
     await header.getByRole('button', { name: 'Copy' }).click()
-    await header.getByRole('status').getByText('Copied').waitFor()
+    await copyStatus(page).getByText('Copied').waitFor()
     await page.clock.runFor(2000)
 
     await header.getByRole('button', { name: 'Copy' }).waitFor()
-    assert.equal(await header.getByRole('status').textContent(), '')
+    assert.equal(await copyStatus(page).textContent(), '')
   })
 
   it('copy with Enter or Space, and reach floating actions with the keyboard', async (t) => {
@@ -173,11 +178,11 @@ describe('Code Block examples', () => {
     await page.keyboard.press('Shift+Tab')
     assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('aria-label')), 'Copy install command')
     await page.keyboard.press(' ')
-    await block.getByRole('status').getByText('Copied').waitFor()
+    await copyStatus(page).getByText('Copied').waitFor()
 
     await focusWithKeyboard(page, example(page, 'Header').getByRole('button', { name: 'Copy' }))
     await page.keyboard.press('Enter')
-    await example(page, 'Header').getByRole('status').getByText('Copied').waitFor()
+    await copyStatus(page).getByText('Copied').waitFor()
 
     assert.deepEqual(await clipboardWrites(page), ['bun add remix@3.0.0', install])
   })
@@ -190,7 +195,7 @@ describe('Code Block examples', () => {
     await block.locator('[data-slot="code-block"]').hover()
     assert.equal(await opacity(actions), '1')
     await block.getByRole('button', { name: 'Copy install command' }).click()
-    await block.getByRole('status').getByText('Copied').waitFor()
+    await copyStatus(page).getByText('Copied').waitFor()
 
     await page.mouse.move(0, 0)
     await page.locator('h1').click()
@@ -226,7 +231,7 @@ describe('Code Block examples', () => {
     await focusWithKeyboard(page, copy)
     await page.keyboard.press('Enter')
     await page.keyboard.press(' ')
-    await form.getByRole('status').getByText('Copied').waitFor()
+    await copyStatus(page).getByText('Copied').waitFor()
     assert.equal(new URL(page.url()).pathname, '/')
     assert.deepEqual(await clipboardWrites(page), Array(3).fill('npx shadcn@latest add @remixcn/code-block'))
 
@@ -269,10 +274,11 @@ describe('Code Block examples', () => {
     let dark = page.locator('[data-theme="dark"]')
 
     await dark.locator('[data-example], [data-slot="code-block"]').first().getByRole('button', { name: 'Copy' }).click()
-    await dark.getByRole('status').getByText('Copied').first().waitFor()
+    await copyStatus(page).getByText('Copied').waitFor()
 
     assert.equal(await light.getByText('Copied').count(), 0)
-    assert.equal(await example(page, 'Header').getByRole('status').textContent(), '')
+    assert.equal(await light.locator('[data-copied]').count(), 0)
+    assert.equal(await example(page, 'Header').getByRole('button', { name: 'Copy' }).count(), 1)
   })
 
   it('stream code line by line and copy it only once it is complete', async (t) => {
@@ -414,7 +420,7 @@ describe('Code Block examples', () => {
     assert.deepEqual(violations, [], violations.join('\n'))
 
     await example(page, 'Header').getByRole('button', { name: 'Copy' }).click()
-    await example(page, 'Header').getByRole('status').getByText('Copied').waitFor()
+    await copyStatus(page).getByText('Copied').waitFor()
     await example(page, 'Show more').getByRole('button', { name: 'Show more' }).click()
     violations = await findAccessibilityViolations(page)
     assert.deepEqual(violations, [], violations.join('\n'))
@@ -569,6 +575,25 @@ describe('Code Block styles', () => {
         return content.x > line.getBoundingClientRect().x + 20
       })
     assert.equal(numbers, true, 'line numbers sit at the left of the code')
+  })
+
+  it('announce a copy and a refused copy in the language of the Arabic button', async (t) => {
+    let language = (page: Page) => copyStatus(page).evaluate((region) => region.closest('[lang]')?.getAttribute('lang'))
+    for (let [clipboard, english, said] of [
+      ['resolve', 'Copied', 'تم النسخ'],
+      ['reject', "Couldn't copy", 'تعذّر النسخ'],
+    ] as const) {
+      let { page } = await open(t, { clipboard })
+      await example(page, 'Header').getByRole('button', { name: 'Copy' }).click()
+      await copyStatus(page).getByText(english).waitFor()
+      assert.equal(await language(page), 'en', `${clipboard}: an English button's result`)
+
+      let rtl = page.locator('[dir="rtl"]').first()
+      await rtl.getByRole('button', { name: 'نسخ' }).first().click()
+      await copyStatus(page).getByText(said).waitFor()
+
+      assert.equal(await language(page), 'ar', `${clipboard}: the Arabic button's result`)
+    }
   })
 
   it('reflow to a 320px wide viewport without scrolling sideways, also with text at 200%', async (t) => {

@@ -11,7 +11,7 @@ import { mirrorInRtl } from '#remixcn/lib/styles.ts'
 import { Badge } from '#remixcn/ui/badge.tsx'
 import type { BadgeProps } from '#remixcn/ui/badge.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import { CodeBlock, CodeBlockContent } from '#remixcn/ui/code-block.tsx'
+import { codeBlock, CodeBlockContent } from '#remixcn/ui/code-block.tsx'
 import { collapsibleChangeType } from '#remixcn/ui/collapsible.tsx'
 import { Spinner } from '#remixcn/ui/spinner.tsx'
 import {
@@ -418,11 +418,11 @@ export interface ChainOfThoughtPreviewProps {
 
 function Output(handle: Handle<{ children: string; failed?: boolean }>) {
   return () => (
-    <CodeBlock size="sm" variant={handle.props.failed ? 'destructive' : 'default'}>
+    <div mix={codeBlock({ variant: handle.props.failed ? 'destructive' : 'default', size: 'sm' })}>
       <CodeBlockContent wrap mix={outputStyles}>
         {handle.props.children}
       </CodeBlockContent>
-    </CodeBlock>
+    </div>
   )
 }
 

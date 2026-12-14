@@ -80,7 +80,7 @@ describe('AI Message, Checkpoint and Suggestion examples', () => {
     assert.notEqual(await body.textContent(), partial)
     assert.equal(await body.getAttribute('aria-busy'), 'true')
     assert.equal(await copied.count(), 1)
-    assert.equal(await reply.locator('[data-slot="message-footer"] [role="status"]').first().textContent(), 'Copied')
+    assert.equal(await page.locator('[role="status"][data-slot="copy-status"]').textContent(), 'Copied')
     for (let index = 0; index < 3; index++) await page.keyboard.press('Tab')
     assert.equal(await focusedLabel(page), 'Retry')
 

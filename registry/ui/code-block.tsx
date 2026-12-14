@@ -1,15 +1,14 @@
 // RemixCN Code Block: https://remixcn.com/
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
+// Icon paths from Lucide 0.474.0 (ISC, Copyright (c) Lucide Contributors 2022).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { css, on } from 'remix/component'
-import type { Handle, Props, RemixNode } from 'remix/component'
+import { attrs, css } from 'remix/component'
+import type { Handle, MixInput, Props, RemixNode } from 'remix/component'
 
-import { CheckIcon, CircleAlertIcon, CopyIcon } from '#remixcn/lib/icons.tsx'
-import { focusRing, mergeStyles, scrollFade, transition, visuallyHidden } from '#remixcn/lib/styles.ts'
+import { clipboardCopiedDuration, clipboardCopy } from '#remixcn/lib/clipboard.tsx'
+import { focusRing, mergeStyles, scrollFade, transition } from '#remixcn/lib/styles.ts'
 import type { Styles } from '#remixcn/lib/styles.ts'
-import { button } from '#remixcn/ui/button.tsx'
-import type { ButtonOptions } from '#remixcn/ui/button.tsx'
 
 export const codeBlockVariantNames = ['default', 'destructive'] as const
 export const codeBlockSizes = ['default', 'sm'] as const
@@ -31,7 +30,7 @@ export interface CodeBlockToken {
   color?: string
 }
 
-export interface CodeBlockProps extends Props<'div'> {
+export interface CodeBlockOptions {
   /** The tone: destructive for errors and failed output. */
   variant?: CodeBlockVariant
   /** sm has tighter padding and smaller text, for tool output. */
@@ -40,8 +39,10 @@ export interface CodeBlockProps extends Props<'div'> {
 
 // innerHTML is left out, so the code can't arrive as raw HTML.
 export interface CodeBlockContentProps extends Omit<Props<'pre'>, 'innerHTML' | 'children'> {
-  /** The code as a string, or CodeBlockLine parts for line variants and tokens. */
+  /** The code as a string, or CodeBlockLine parts for line variants and your own nodes. */
   children?: RemixNode
+  /** Your highlighter's tokens for the whole code, split into lines as splitTokenLines() does. Takes the place of children. */
+  tokens?: CodeBlockToken[]
   /** Wraps long lines instead of scrolling. */
   wrap?: boolean
   /** Numbers each line. A string child is split into lines. */
@@ -57,25 +58,21 @@ export interface CodeBlockLineProps extends Omit<Props<'span'>, 'innerHTML'> {
   tokens?: CodeBlockToken[]
 }
 
-export interface CodeBlockCopyButtonProps
-  extends Omit<Props<'button'>, 'type' | 'value' | 'children'>, Omit<ButtonOptions, 'focusableWhenDisabled'> {
-  /** The exact text to copy, with its line endings and blank lines. */
-  value: string
-  /** The button's name and the status after a copy. Defaults to "Copied". */
+export interface CodeBlockCopyOptions {
+  /** The status, and the name of a button you named, after a copy. Defaults to "Copied". */
   copiedLabel?: string
-  /** The button's name and the status when the browser refuses the copy. Defaults to "Couldn't copy". */
+  /** The status, and the name of a button you named, after a refusal. Defaults to "Couldn't copy". */
   failedLabel?: string
   /**
-   * What a "Copied" or "Couldn't copy" belongs to: it clears when this
-   * changes. Defaults to value, so new text clears it. For text that grows,
-   * such as a streaming reply, pass a key that stays the same while it grows
-   * and changes when the text starts over.
+   * The result clears when this changes. Defaults to the text. For text that
+   * grows, such as a streaming reply, pass a key that changes only when the
+   * text starts over.
    */
   resetKey?: string | number
 }
 
 /** How long the button shows that it copied, in milliseconds. */
-export const codeBlockCopiedDuration = 2000
+export const codeBlockCopiedDuration = clipboardCopiedDuration
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const text = (size: 'xs' | 'sm'): Styles => ({
@@ -299,11 +296,42 @@ const lineRule = css({
 
 const lineContentRule = css({ minWidth: 0 })
 
+// An empty copy button draws Lucide's icon for its state, without a child.
+function iconMask(shapes: string): string {
+  let svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>${shapes}</svg>`
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}") center / contain no-repeat`
+}
+
+const copyIcon = iconMask(
+  "<rect width='14' height='14' x='8' y='8' rx='2' ry='2'/><path d='M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2'/>",
+)
+const checkIcon = iconMask("<path d='M20 6 9 17l-5-5'/>")
+const failedIcon = iconMask(
+  "<circle cx='12' cy='12' r='10'/><line x1='12' x2='12' y1='8' y2='12'/><line x1='12' x2='12.01' y1='16' y2='16'/>",
+)
+
 const copyRule = css({
   '&[data-copy-failed]': { color: destructiveText },
+  '&:empty::after': {
+    content: '""',
+    display: 'block',
+    flexShrink: 0,
+    width: '1rem',
+    height: '1rem',
+    backgroundColor: 'currentColor',
+    mask: copyIcon,
+    pointerEvents: 'none',
+  },
+  '&:empty[data-copied]::after': { mask: checkIcon },
+  '&:empty[data-copy-failed]::after': { mask: failedIcon },
+  // Button's small sizes draw their icons smaller.
+  '&:empty:is([data-size="xs"], [data-size="icon-xs"])::after': { width: '0.75rem', height: '0.75rem' },
+  '&:empty[data-size="sm"]::after': { width: '0.875rem', height: '0.875rem' },
+  '@media (forced-colors: active)': {
+    '&:empty::after': { backgroundColor: 'ButtonText' },
+    '&:empty:disabled::after': { backgroundColor: 'GrayText' },
+  },
 })
-
-const statusRule = css(visuallyHidden)
 
 const singleColor = [
   /^#(?:[\da-f]{3,4}|[\da-f]{6}|[\da-f]{8})$/i,
@@ -404,59 +432,67 @@ function isEmpty(children: unknown) {
   )
 }
 
-/** The surface that holds the header, the content and the footer. */
-export function CodeBlock(handle: Handle<CodeBlockProps>) {
-  return () => {
-    let { variant = 'default', size = 'default', mix, ...props } = handle.props
-
-    return (
-      <div data-slot="code-block" data-variant={variant} data-size={size} {...props} mix={[rootRules[variant], mix]} />
-    )
-  }
+function root(options: CodeBlockOptions = {}): MixInput<HTMLElement> {
+  let { variant = 'default', size = 'default' } = options
+  return [rootRules[variant], attrs({ 'data-slot': 'code-block', 'data-variant': variant, 'data-size': size })]
 }
 
-/** A row above the content for a title and actions. */
-export function CodeBlockHeader(handle: Handle<Props<'div'>>) {
-  return () => {
-    let { mix, ...props } = handle.props
-    return <div data-slot="code-block-header" {...props} mix={[headerRule, mix]} />
-  }
+/** A row above the content for a title and actions, such as a `<div>`. */
+function header(): MixInput<HTMLElement> {
+  return [headerRule, attrs({ 'data-slot': 'code-block-header' })]
 }
 
-/** A file name or a label, with an optional icon. A long title wraps. */
-export function CodeBlockTitle(handle: Handle<Props<'div'>>) {
-  return () => {
-    let { mix, ...props } = handle.props
-    return <div data-slot="code-block-title" {...props} mix={[titleRule, mix]} />
-  }
+/** A file name or a label, with an optional icon, such as a `<span>` or a heading. A long title wraps. */
+function title(): MixInput<HTMLElement> {
+  return [titleRule, attrs({ 'data-slot': 'code-block-title' })]
 }
 
-/** Holds buttons at the end of the header. Directly inside CodeBlock, it floats at the top end. */
-export function CodeBlockActions(handle: Handle<Props<'div'>>) {
-  return () => {
-    let { mix, ...props } = handle.props
-    return <div data-slot="code-block-actions" {...props} mix={[actionsRule, mix]} />
-  }
+/** Holds buttons at the end of the header. Directly inside the block, without a header, it floats at the top end. */
+function actions(): MixInput<HTMLElement> {
+  return [actionsRule, attrs({ 'data-slot': 'code-block-actions' })]
 }
 
 /** A row below the content, such as for a Show more button. */
-export function CodeBlockFooter(handle: Handle<Props<'div'>>) {
-  return () => {
-    let { mix, ...props } = handle.props
-    return <div data-slot="code-block-footer" {...props} mix={[footerRule, mix]} />
-  }
+function footer(): MixInput<HTMLElement> {
+  return [footerRule, attrs({ 'data-slot': 'code-block-footer' })]
 }
 
 /**
- * The pre and code that show the code. A string child renders as one text
- * node, so it stays cheap while output streams; with lineNumbers, it's split
- * into lines. Remix escapes every string, so code renders as text and never
- * runs. It's focusable, so keyboard users can scroll it; pass tabIndex={-1}
- * to remove the tab stop. It always reads left to right.
+ * Makes the `<button>` you render copy `text` exactly, with `clipboardCopy()`
+ * from `clipboard.tsx`: data-copied for two seconds once the browser confirms,
+ * data-copy-failed on a refusal, and a live region that reads each result. An
+ * empty button draws its icon itself.
+ */
+function copy(text: string, options: CodeBlockCopyOptions = {}): MixInput<HTMLButtonElement> {
+  return [copyRule, attrs({ 'data-slot': 'code-block-copy-button' }), clipboardCopy({ ...options, text })]
+}
+
+/**
+ * Gives your element, such as a `<div>`, the Code Block's surface:
+ * `<div mix={codeBlock({ size: 'sm' })}>`. Its roles style the parts inside,
+ * and `codeBlock.copy(text)` makes a `<button>` copy. Each look's rule comes
+ * first, so your own `css()` after it wins.
+ */
+export const codeBlock = Object.assign(root, {
+  header,
+  title,
+  actions,
+  footer,
+  copy,
+})
+
+/**
+ * The pre and code that show the code, inside the element you give
+ * `codeBlock()`. A string child renders as one text node, so it stays cheap
+ * while output streams; with lineNumbers, it's split into lines. Your
+ * highlighter's `tokens` render as one CodeBlockLine per line. Remix escapes
+ * every string, so code renders as text and never runs. It's focusable, so
+ * keyboard users can scroll it; pass tabIndex={-1} to remove the tab stop. It
+ * always reads left to right.
  */
 export function CodeBlockContent(handle: Handle<CodeBlockContentProps>) {
   return () => {
-    let { children, wrap, lineNumbers, startLine = 1, style, mix, ...props } = withoutRawHtml(handle.props)
+    let { children, tokens, wrap, lineNumbers, startLine = 1, style, mix, ...props } = withoutRawHtml(handle.props)
     let firstLine = Number.isFinite(startLine) ? Math.trunc(startLine) : 1
     let counter = lineNumbers ? `line ${firstLine - 1}` : undefined
     let merged =
@@ -466,8 +502,9 @@ export function CodeBlockContent(handle: Handle<CodeBlockContentProps>) {
           ? `counter-reset: ${counter}; ${style}`
           : { counterReset: counter, ...style }
 
-    let code =
-      typeof children !== 'string'
+    let code = tokens
+      ? splitTokenLines(tokens).map((line, index) => <CodeBlockLine key={index} tokens={line} />)
+      : typeof children !== 'string'
         ? children
         : lineNumbers
           ? splitCodeLines(children).map((line, index) => <CodeBlockLine key={index}>{line}</CodeBlockLine>)
@@ -521,125 +558,6 @@ export function CodeBlockLine(handle: Handle<CodeBlockLineProps>) {
           {'\n'}
         </span>
       </span>
-    )
-  }
-}
-
-type CopyState = 'idle' | 'copied' | 'failed'
-
-/**
- * A ghost icon Button that copies value to the clipboard. It shows that it
- * copied only once the browser confirms the write, for two seconds, and says
- * so in a status for screen readers; when the browser refuses, it shows an
- * alert icon and says so too. It's always type="button", so it never sends
- * a surrounding form. Your mixins run first: call preventDefault() in a click
- * handler to cancel the copy. New text clears the feedback, or a new resetKey
- * when you pass one.
- *
- * It copies once it runs in the browser, inside a client entry. Until then,
- * and on a page that only renders on the server, it's disabled.
- */
-export function CodeBlockCopyButton(handle: Handle<CodeBlockCopyButtonProps>) {
-  // Tasks run only in the browser, after the first commit.
-  let running = false
-  let state: CopyState = 'idle'
-  // Each copy and each new reset key gets a number, so a late answer from
-  // the clipboard for an earlier one changes nothing.
-  let attempt = 0
-  let timer: ReturnType<typeof setTimeout> | undefined
-  let shownKey: string | number | undefined
-
-  function reset() {
-    attempt++
-    clearTimeout(timer)
-    timer = undefined
-    state = 'idle'
-  }
-
-  handle.signal.addEventListener('abort', reset)
-
-  let copy = on<HTMLButtonElement, 'click'>('click', (event) => {
-    if (event.defaultPrevented) return
-
-    reset()
-    let current = attempt
-    // Clears the last status first, so the next one is announced again.
-    let cleared = handle.update()
-
-    let write: Promise<void>
-    try {
-      write = navigator.clipboard.writeText(handle.props.value)
-    } catch (error) {
-      write = Promise.reject(error)
-    }
-
-    let settle = async (next: CopyState) => {
-      await cleared
-      if (current !== attempt || handle.signal.aborted) return
-      state = next
-      if (next === 'copied') {
-        timer = setTimeout(() => {
-          state = 'idle'
-          timer = undefined
-          void handle.update()
-        }, codeBlockCopiedDuration)
-      }
-      void handle.update()
-    }
-
-    write.then(
-      () => settle('copied'),
-      () => settle('failed'),
-    )
-  })
-
-  return () => {
-    let {
-      value,
-      copiedLabel = 'Copied',
-      failedLabel = "Couldn't copy",
-      'aria-label': label = 'Copy',
-      variant = 'ghost',
-      size = 'icon-xs',
-      disabled,
-      resetKey = value,
-      mix,
-      ...props
-    } = handle.props
-
-    // A copied or failed state belongs to the text it copied, or to the reset key.
-    if (resetKey !== shownKey) {
-      if (shownKey !== undefined) reset()
-      shownKey = resetKey
-    }
-
-    if (!running) {
-      handle.queueTask(() => {
-        running = true
-        void handle.update()
-      })
-    }
-
-    let status = state === 'copied' ? copiedLabel : state === 'failed' ? failedLabel : ''
-
-    return (
-      <>
-        <button
-          data-slot="code-block-copy-button"
-          data-copied={state === 'copied' ? '' : undefined}
-          data-copy-failed={state === 'failed' ? '' : undefined}
-          {...props}
-          type="button"
-          disabled={disabled || !running}
-          aria-label={status || label}
-          mix={[button({ variant, size }), copyRule, mix, copy]}
-        >
-          {state === 'copied' ? <CheckIcon /> : state === 'failed' ? <CircleAlertIcon /> : <CopyIcon />}
-        </button>
-        <span role="status" data-slot="code-block-copy-status" mix={statusRule}>
-          {status}
-        </span>
-      </>
     )
   }
 }

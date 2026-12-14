@@ -1,0 +1,8 @@
+{
+  "name": "clipboard",
+  "type": "registry:lib",
+  "title": "Clipboard copy",
+  "description": "Makes a native button copy its text with the clipboardCopy() mixin: disabled until it runs in the browser, data-copied once the clipboard confirms and data-copy-failed on a refusal, with each result read by one shared live region in the button's language.",
+  "registryDependencies": ["@remixcn/licenses"],
+  "files": [{ "path": "registry/lib/clipboard.tsx", "type": "registry:lib", "target": "@lib/clipboard.tsx" }]
+}

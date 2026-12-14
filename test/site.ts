@@ -243,6 +243,11 @@ export async function waitForText(locator: ReturnType<Page['locator']>, text: st
   await locator.filter({ hasText: text }).first().waitFor()
 }
 
+/** The one live region where every Code Block copy button on the page says what it copied. */
+export function codeCopyStatus(page: Page) {
+  return page.getByRole('status').and(page.locator('[data-slot="copy-status"]'))
+}
+
 export const button = href('docs/components/button/')
 export const home = href()
 

@@ -11,7 +11,7 @@ import { mirrorInRtl, visuallyHidden } from '#remixcn/lib/styles.ts'
 import { Badge } from '#remixcn/ui/badge.tsx'
 import { Bubble, BubbleContent } from '#remixcn/ui/bubble.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import { CodeBlock, CodeBlockContent, CodeBlockLine } from '#remixcn/ui/code-block.tsx'
+import { codeBlock, CodeBlockContent, CodeBlockLine } from '#remixcn/ui/code-block.tsx'
 import type { CodeBlockLineVariant } from '#remixcn/ui/code-block.tsx'
 import { collapsibleChangeType } from '#remixcn/ui/collapsible.tsx'
 import {
@@ -218,11 +218,11 @@ function VisuallyHidden(handle: Handle<{ children?: RemixNode }>) {
 
 function Output(handle: Handle<{ children: string; failed?: boolean }>) {
   return () => (
-    <CodeBlock size="sm" variant={handle.props.failed ? 'destructive' : 'default'}>
+    <div mix={codeBlock({ variant: handle.props.failed ? 'destructive' : 'default', size: 'sm' })}>
       <CodeBlockContent wrap mix={outputStyles}>
         {handle.props.children}
       </CodeBlockContent>
-    </CodeBlock>
+    </div>
   )
 }
 
@@ -607,7 +607,7 @@ function lineVariant(line: string): CodeBlockLineVariant {
 
 function Diff(handle: Handle<{ lines: string[] }>) {
   return () => (
-    <CodeBlock mix={diffStyles}>
+    <div mix={[codeBlock(), diffStyles]}>
       <CodeBlockContent>
         {handle.props.lines.map((line, index) =>
           line.startsWith('@@') ? (
@@ -621,7 +621,7 @@ function Diff(handle: Handle<{ lines: string[] }>) {
           ),
         )}
       </CodeBlockContent>
-    </CodeBlock>
+    </div>
   )
 }
 

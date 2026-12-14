@@ -24,6 +24,7 @@ import {
   useSiteBuild,
   viewCode,
   waitForText,
+  codeCopyStatus,
 } from './site.ts'
 import type { Page } from './site.ts'
 
@@ -52,7 +53,7 @@ describe('the static site', () => {
     await viewCode(page, 'ButtonForm')
     let copy = example(page, 'ButtonForm').getByRole('button', { name: 'Copy the ButtonForm source' })
     await copy.click()
-    await waitForText(example(page, 'ButtonForm').getByRole('status'), 'Copied the ButtonForm source')
+    await waitForText(codeCopyStatus(page), 'Copied the ButtonForm source')
     await example(page, 'ButtonForm').getByRole('button', { name: 'Send reminder' }).click()
     await waitForText(exampleStatus(page, 'ButtonForm'), 'intent=send')
     assert.equal(new URL(page.url()).pathname, button)
