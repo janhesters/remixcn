@@ -45,7 +45,7 @@ import {
 } from '#remixcn/ui/dropdown-menu.tsx'
 import { field } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
-import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '#remixcn/ui/input-group.tsx'
+import { inputGroup } from '#remixcn/ui/input-group.tsx'
 import {
   Popover,
   PopoverContent,
@@ -469,17 +469,17 @@ export const ButtonGroupNested = clientEntry(import.meta.url, function ButtonGro
         </button>
       </div>
       <div mix={buttonGroup()}>
-        <InputGroup>
-          <InputGroupInput aria-label="Message" placeholder="Send a message..." />
+        <div mix={inputGroup()}>
+          <input aria-label="Message" placeholder="Send a message..." mix={inputGroup.control()} />
           <tooltip.Context>
-            <InputGroupAddon align="inline-end" mix={tooltip.trigger()}>
+            <div mix={[inputGroup.addon({ align: 'inline-end' }), tooltip.trigger()]}>
               <AudioLinesIcon />
-            </InputGroupAddon>
+            </div>
             <tooltip.Portal>
               <div mix={tooltip.content()}>Voice Mode</div>
             </tooltip.Portal>
           </tooltip.Context>
-        </InputGroup>
+        </div>
       </div>
     </div>
   )
@@ -538,20 +538,21 @@ export const ButtonGroupInputGroup = clientEntry(import.meta.url, function Butto
         </button>
       </div>
       <div mix={buttonGroup()}>
-        <InputGroup>
-          <InputGroupInput
+        <div mix={inputGroup()}>
+          <input
             aria-label="Message"
             placeholder={voiceEnabled ? 'Record and send audio...' : 'Send a message...'}
             disabled={voiceEnabled}
+            mix={inputGroup.control()}
           />
-          <InputGroupAddon align="inline-end">
+          <div mix={inputGroup.addon({ align: 'inline-end' })}>
             <tooltip.Context>
-              <InputGroupButton
-                size="icon-xs"
+              <button
                 aria-label="Voice Mode"
                 aria-pressed={voiceEnabled ? 'true' : 'false'}
                 data-active={voiceEnabled ? 'true' : 'false'}
                 mix={[
+                  inputGroup.button({ size: 'icon-xs' }),
                   voiceStyles,
                   tooltip.trigger({ describe: false }),
                   on('click', () => {
@@ -561,13 +562,13 @@ export const ButtonGroupInputGroup = clientEntry(import.meta.url, function Butto
                 ]}
               >
                 <AudioLinesIcon />
-              </InputGroupButton>
+              </button>
               <tooltip.Portal>
                 <div mix={tooltip.content()}>Voice Mode</div>
               </tooltip.Portal>
             </tooltip.Context>
-          </InputGroupAddon>
-        </InputGroup>
+          </div>
+        </div>
       </div>
     </div>
   )

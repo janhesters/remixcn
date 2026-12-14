@@ -21,7 +21,7 @@ import { Calendar, getCalendarFocusTarget } from '#remixcn/ui/calendar.tsx'
 import type { CalendarLabels, DateRange } from '#remixcn/ui/calendar.tsx'
 import { describedBy, field, FieldError } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
-import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '#remixcn/ui/input-group.tsx'
+import { inputGroup } from '#remixcn/ui/input-group.tsx'
 import { Popover, PopoverContent, popoverOpenChangeType, PopoverTrigger, popoverTrigger } from '#remixcn/ui/popover.tsx'
 
 // A date picker is a Popover with a Calendar inside: there is no DatePicker
@@ -390,8 +390,8 @@ export const DatePickerInput = clientEntry(
           <label for={inputId} mix={field.label()}>
             {label}
           </label>
-          <InputGroup>
-            <InputGroupInput
+          <div mix={inputGroup()}>
+            <input
               id={inputId}
               name={name}
               required={required}
@@ -403,6 +403,7 @@ export const DatePickerInput = clientEntry(
               aria-invalid={invalid ? 'true' : undefined}
               aria-describedby={describedBy(hintId, invalid && errorId)}
               mix={[
+                inputGroup.control(),
                 ref((node) => (input = node)),
                 on('input', () => read(false)),
                 on('change', () => read(true)),
@@ -414,13 +415,12 @@ export const DatePickerInput = clientEntry(
                 }),
               ]}
             />
-            <InputGroupAddon align="inline-end">
+            <div mix={inputGroup.addon({ align: 'inline-end' })}>
               {filled ? (
-                <InputGroupButton
-                  size="icon-xs"
-                  variant="ghost"
+                <button
                   aria-label="Clear date"
                   mix={[
+                    inputGroup.button({ size: 'icon-xs', variant: 'ghost' }),
                     scriptOnly,
                     on('click', () => {
                       write(null)
@@ -429,12 +429,15 @@ export const DatePickerInput = clientEntry(
                   ]}
                 >
                   <XIcon />
-                </InputGroupButton>
+                </button>
               ) : null}
               <Popover open={open}>
-                <InputGroupButton size="icon-xs" variant="ghost" aria-label="Choose a date" mix={popoverTrigger()}>
+                <button
+                  aria-label="Choose a date"
+                  mix={[inputGroup.button({ size: 'icon-xs', variant: 'ghost' }), popoverTrigger()]}
+                >
                   <CalendarIcon />
-                </InputGroupButton>
+                </button>
                 <PopoverContent
                   id={contentId}
                   align="end"
@@ -467,8 +470,8 @@ export const DatePickerInput = clientEntry(
                   />
                 </PopoverContent>
               </Popover>
-            </InputGroupAddon>
-          </InputGroup>
+            </div>
+          </div>
           <p id={hintId} mix={field.description()}>
             {description}
           </p>

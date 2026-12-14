@@ -10,7 +10,7 @@ import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { focusRing, mergeStyles, visuallyHidden } from '#remixcn/lib/styles.ts'
 import { attachment } from '#remixcn/ui/attachment.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupTextarea } from '#remixcn/ui/input-group.tsx'
+import { inputGroup } from '#remixcn/ui/input-group.tsx'
 import {
   ArrowUpIcon,
   ModelEffortSelector,
@@ -289,9 +289,9 @@ export function PromptInput(handle: Handle<PromptInputProps>) {
           }),
         ]}
       >
-        <InputGroup data-disabled={disabled ? 'true' : undefined}>
+        <div data-disabled={disabled ? 'true' : undefined} mix={inputGroup()}>
           {picked.length > 0 ? (
-            <InputGroupAddon align="block-start" aria-label={words.files} mix={chipsStyles}>
+            <div aria-label={words.files} mix={[inputGroup.addon({ align: 'block-start' }), chipsStyles]}>
               {picked.map(({ id, file }) => (
                 <div key={id} mix={[attachment({ size: 'sm' }), chipStyles]}>
                   <div mix={attachment.media()}>
@@ -320,9 +320,9 @@ export function PromptInput(handle: Handle<PromptInputProps>) {
                   </div>
                 </div>
               ))}
-            </InputGroupAddon>
+            </div>
           ) : null}
-          <InputGroupTextarea
+          <textarea
             name={name}
             aria-label={words.message}
             placeholder={placeholder}
@@ -331,6 +331,7 @@ export function PromptInput(handle: Handle<PromptInputProps>) {
             required={!running}
             disabled={disabled}
             mix={[
+              inputGroup.control(),
               textareaStyles,
               ref((node) => (textarea = node)),
               on('input', readText),
@@ -347,7 +348,7 @@ export function PromptInput(handle: Handle<PromptInputProps>) {
               }),
             ]}
           />
-          <InputGroupAddon align="block-end">
+          <div mix={inputGroup.addon({ align: 'block-end' })}>
             <input
               id={fileId}
               type="file"
@@ -378,20 +379,18 @@ export function PromptInput(handle: Handle<PromptInputProps>) {
             <div data-slot="prompt-input-tools" mix={toolsStyles}>
               {children}
             </div>
-            <InputGroupButton
+            <button
               type="submit"
-              size="icon-sm"
-              variant="default"
               aria-label={words.send}
               // Without an action, only your onSubmit can send, so Send waits for the script. With one, the browser
               // posts the form until then.
               disabled={disabled || (running ? sendDisabled || !canSend : !action)}
-              mix={roundStyles}
+              mix={[inputGroup.button({ size: 'icon-sm', variant: 'default' }), roundStyles]}
             >
               <ArrowUpIcon />
-            </InputGroupButton>
-          </InputGroupAddon>
-        </InputGroup>
+            </button>
+          </div>
+        </div>
         <p role="status" mix={hiddenStyles}>
           {announcement}
         </p>

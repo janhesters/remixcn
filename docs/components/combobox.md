@@ -121,14 +121,14 @@ The value reasons are `'item-press'`, `'input-clear'`, `'clear-press'`, `'chip-r
 
 ### `ComboboxInput`
 
-An InputGroup around a native `<input role="combobox">` with `aria-autocomplete="list"`, `aria-expanded`, `aria-controls` and, while open, `aria-activedescendant`, and a chevron that opens the list. Your `mix`, `class` and `style` go to the group, as shadcn's `className` does; every other prop goes to the input. It renders `data-slot="combobox-input"` on the group and `data-popup-open` on the input.
+An input group, `inputGroup()`, around a native `<input role="combobox">` with `aria-autocomplete="list"`, `aria-expanded`, `aria-controls` and, while open, `aria-activedescendant`, and a chevron that opens the list. Your `mix`, `class` and `style` go to the group, as shadcn's `className` does; every other prop goes to the input. It renders `data-slot="combobox-input"` on the group and `data-popup-open` on the input.
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | `showTrigger` | `boolean` | `true` | Shows the chevron. It isn't a tab stop, and focus stays in the input |
 | `showClear` | `boolean` | `false` | Shows a button that clears the value and the text while there is either; the chevron gives way to it |
 | `triggerLabel`, `clearLabel` | `string` | `'Show suggestions'`, `'Clear'` | The buttons' names for assistive technology |
-| `children` | `RemixNode` | | Addons, such as an `InputGroupAddon` with an icon |
+| `children` | `RemixNode` | | Addons, such as an element with `inputGroup.addon()` and an icon |
 | `disabled` | `boolean` | | Turns the combobox off, also its native select |
 | `id`, `aria-*`, `required`, `placeholder` | | | Go to whichever control shows, as above |
 
@@ -236,9 +236,9 @@ In place of Base UI's `useFilter()`: `contains`, `startsWith` and `endsWith` wit
 | `Combobox.createItems()` | `itemToStringValue` and `isItemEqualToValue` | Stable ids for object items without a collection type |
 | `useFilter()`, `useFilteredItems()` | `createComboboxFilter()`, the list's function | Plain functions instead of hooks |
 | `useComboboxAnchor()` | `createComboboxAnchor()` | A `ref()` mixin and `current`, made once in setup; ComboboxChips anchors by itself |
-| `ComboboxInput` on `InputGroup`, `InputGroupInput`, `Combobox.Input` | `ComboboxInput` | RemixCN's InputGroup; `showTrigger` and `showClear` as in shadcn; `triggerLabel` and `clearLabel` name the buttons, which shadcn leaves unnamed |
+| `ComboboxInput` on `InputGroup`, `InputGroupInput`, `Combobox.Input` | `ComboboxInput` | RemixCN's `inputGroup()` mixins; `showTrigger` and `showClear` as in shadcn; `triggerLabel` and `clearLabel` name the buttons, which shadcn leaves unnamed |
 | `ComboboxClear` on `Combobox.Clear` | Inside `ComboboxInput` with `showClear` | Not exported, as in shadcn |
-| `ComboboxTrigger` on `Combobox.Trigger` | `ComboboxTrigger` | Looks like a select's trigger, since `render` isn't ported; the chevron inside ComboboxInput is an InputGroupButton |
+| `ComboboxTrigger` on `Combobox.Trigger` | `ComboboxTrigger` | Looks like a select's trigger, since `render` isn't ported; the chevron inside ComboboxInput is a button with `inputGroup.button()` |
 | `ComboboxValue` on `Combobox.Value` | Same | No element of its own; `placeholder` and function children as in Base UI |
 | `ComboboxContent` on `Portal`, `Positioner` and `Popup` | `ComboboxContent`, a native popover, rendered through `portal.tsx` | Once its client entry runs, Remix's `Portal` renders it into the body, or the dialog, popover or form around the control that places it, or an element marked with `data-portal-container`, which stand in for `container`. With the search outside the popup, the input's group or the chips place it, and the search stays where you render it. With the search inside ComboboxContent, as in the In a popup example, the trigger places it, and the search moves with the popup. Server HTML stays in place. Without `Portal`, it renders in place. Same side, offset and align defaults as shadcn |
 | Positioner `collisionBoundary`, `sticky`, `positionMethod`, `disableAnchorTracking`, `arrowPadding`, offset functions | Not ported | Offsets are numbers |

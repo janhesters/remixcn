@@ -11,7 +11,7 @@ import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { bubble } from '#remixcn/ui/bubble.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import type { ButtonOptions } from '#remixcn/ui/button.tsx'
-import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupTextarea } from '#remixcn/ui/input-group.tsx'
+import { inputGroup } from '#remixcn/ui/input-group.tsx'
 import { Message, MessageContent } from '#remixcn/ui/message.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -283,16 +283,17 @@ export const SuggestionDemo = clientEntry(import.meta.url, function SuggestionDe
             }),
           ]}
         >
-          <InputGroup>
+          <div mix={inputGroup()}>
             <label for={promptId} mix={hiddenStyles}>
               Message
             </label>
-            <InputGroupTextarea
+            <textarea
               id={promptId}
               name="prompt"
               rows={2}
               placeholder="Ask the agent to change your code…"
               mix={[
+                inputGroup.control(),
                 promptStyles,
                 on('input', (event) => {
                   let next = event.currentTarget.value.trim() !== ''
@@ -307,20 +308,20 @@ export const SuggestionDemo = clientEntry(import.meta.url, function SuggestionDe
                 }),
               ]}
             />
-            <InputGroupAddon align="block-end">
-              <InputGroupButton
+            <div mix={inputGroup.addon({ align: 'block-end' })}>
+              <button
                 type="submit"
-                size="icon-sm"
-                variant="default"
                 aria-label="Send"
                 disabled={!canSend}
-                focusableWhenDisabled
-                mix={sendStyles}
+                mix={[
+                  inputGroup.button({ size: 'icon-sm', variant: 'default', focusableWhenDisabled: true }),
+                  sendStyles,
+                ]}
               >
                 <ArrowUpIcon />
-              </InputGroupButton>
-            </InputGroupAddon>
-          </InputGroup>
+              </button>
+            </div>
+          </div>
         </form>
       </div>
     </div>

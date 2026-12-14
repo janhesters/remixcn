@@ -33,7 +33,7 @@ import {
   InputOTPWithSeparator,
 } from '../../../registry/examples/input-otp-example.tsx'
 import { field } from '#remixcn/ui/field.tsx'
-import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from '#remixcn/ui/input-group.tsx'
+import { inputGroup } from '#remixcn/ui/input-group.tsx'
 import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot, REGEXP_ONLY_DIGITS } from '#remixcn/ui/input-otp.tsx'
 import { Overrides, PasswordManager, RightToLeft, ThemePanel } from './islands.tsx'
 import { AutoSubmitCode, ClearableCode, FilledPairs } from './otp-states.tsx'
@@ -236,12 +236,12 @@ function WithoutScript() {
             <label for="server-amount" mix={field.label()}>
               Amount
             </label>
-            <InputGroup>
-              <InputGroupInput id="server-amount" name="amount" inputMode="decimal" />
-              <InputGroupAddon>
-                <InputGroupText>CHF</InputGroupText>
-              </InputGroupAddon>
-            </InputGroup>
+            <div mix={inputGroup()}>
+              <input id="server-amount" name="amount" inputMode="decimal" mix={inputGroup.control()} />
+              <div mix={inputGroup.addon()}>
+                <span mix={inputGroup.text()}>CHF</span>
+              </div>
+            </div>
           </div>
         </div>
       </Example>

@@ -5,14 +5,8 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupButton,
-  InputGroupInput,
-  InputGroupText,
-  InputGroupTextarea,
-} from './input-group.tsx'
+import { mountMixins } from '../../test/mixin-mount.tsx'
+import { inputGroup } from './input-group.tsx'
 
 function mount(t: TestContext, node: RemixNode) {
   let result = render(node)
@@ -65,22 +59,25 @@ function AmountWithError(handle: Handle) {
 
     return (
       <div>
-        <InputGroup>
-          <InputGroupInput
+        <div mix={inputGroup()}>
+          <input
             id="input-group-test-amount"
             name="amount"
             inputMode="decimal"
             aria-invalid={invalid}
             aria-describedby={invalid ? 'input-group-test-hint input-group-test-error' : 'input-group-test-hint'}
-            mix={on('input', (event) => {
-              amount = event.currentTarget.value
-              void handle.update()
-            })}
+            mix={[
+              inputGroup.control(),
+              on('input', (event) => {
+                amount = event.currentTarget.value
+                void handle.update()
+              }),
+            ]}
           />
-          <InputGroupAddon>
-            <InputGroupText>CHF</InputGroupText>
-          </InputGroupAddon>
-        </InputGroup>
+          <div mix={inputGroup.addon()}>
+            <span mix={inputGroup.text()}>CHF</span>
+          </div>
+        </div>
         <p id="input-group-test-hint">Without VAT.</p>
         {invalid ? <p id="input-group-test-error">Enter an amount.</p> : null}
       </div>
@@ -96,25 +93,28 @@ function LateLink(handle: Handle) {
 
   return () => (
     <div style={tokens} mix={reset}>
-      <InputGroup>
-        <InputGroupInput aria-label="Reference" />
-        <InputGroupAddon align="inline-end">
-          <InputGroupButton
-            mix={on('click', () => {
-              shown = true
-              void handle.update()
-            })}
+      <div mix={inputGroup()}>
+        <input aria-label="Reference" mix={inputGroup.control()} />
+        <div mix={inputGroup.addon({ align: 'inline-end' })}>
+          <button
+            mix={[
+              inputGroup.button(),
+              on('click', () => {
+                shown = true
+                void handle.update()
+              }),
+            ]}
           >
             More
-          </InputGroupButton>
-          {shown ? <InputGroupButton variant="link">Details</InputGroupButton> : null}
-        </InputGroupAddon>
-      </InputGroup>
+          </button>
+          {shown ? <button mix={inputGroup.button({ variant: 'link' })}>Details</button> : null}
+        </div>
+      </div>
     </div>
   )
 }
 
-describe('InputGroup in the browser', () => {
+describe('inputGroup in the browser', () => {
   it("runs the caller's events, refs and styles on the native input and button", async (t) => {
     let typed: string[] = []
     let pressed: string[] = []
@@ -122,28 +122,30 @@ describe('InputGroup in the browser', () => {
     let buttonNode: HTMLButtonElement | undefined
     let { container, act } = mount(
       t,
-      <InputGroup>
-        <InputGroupInput
+      <div mix={inputGroup()}>
+        <input
           name="q"
           aria-label="Search"
           mix={[
+            inputGroup.control(),
             ref((element) => (inputNode = element)),
             on('input', (event) => void typed.push(event.currentTarget.value)),
             css({ letterSpacing: '3px' }),
           ]}
         />
-        <InputGroupAddon align="inline-end">
-          <InputGroupButton
+        <div mix={inputGroup.addon({ align: 'inline-end' })}>
+          <button
             aria-label="Clear"
             mix={[
+              inputGroup.button(),
               ref((element) => (buttonNode = element)),
               on('click', (event) => void pressed.push(event.currentTarget.type)),
             ]}
           >
             ×
-          </InputGroupButton>
-        </InputGroupAddon>
-      </InputGroup>,
+          </button>
+        </div>
+      </div>,
     )
     let input = find(container, 'input', HTMLInputElement)
     let button = find(container, 'button', HTMLButtonElement)
@@ -165,21 +167,23 @@ describe('InputGroup in the browser', () => {
     let { container, act } = mount(
       t,
       <div>
-        <InputGroup>
-          <InputGroupInput name="first" aria-label="First" />
-          <InputGroupAddon>
+        <div mix={inputGroup()}>
+          <input name="first" aria-label="First" mix={inputGroup.control()} />
+          <div mix={inputGroup.addon()}>
             <svg data-test="icon" width="16" height="16" />
-            <InputGroupText>https://</InputGroupText>
-            <InputGroupButton aria-label="Info">i</InputGroupButton>
+            <span mix={inputGroup.text()}>https://</span>
+            <button aria-label="Info" mix={inputGroup.button()}>
+              i
+            </button>
             <a href="#help">Help</a>
-          </InputGroupAddon>
-        </InputGroup>
-        <InputGroup>
-          <InputGroupTextarea name="second" aria-label="Second" />
-          <InputGroupAddon align="block-end">
-            <InputGroupText>0/280</InputGroupText>
-          </InputGroupAddon>
-        </InputGroup>
+          </div>
+        </div>
+        <div mix={inputGroup()}>
+          <textarea name="second" aria-label="Second" mix={inputGroup.control()} />
+          <div mix={inputGroup.addon({ align: 'block-end' })}>
+            <span mix={inputGroup.text()}>0/280</span>
+          </div>
+        </div>
       </div>,
     )
     let first = find(container, 'input[name="first"]', HTMLInputElement)
@@ -212,12 +216,12 @@ describe('InputGroup in the browser', () => {
   it("leaves focus where it is when the caller's click listener prevents it", async (t) => {
     let { container, act } = mount(
       t,
-      <InputGroup>
-        <InputGroupInput name="q" aria-label="Search" />
-        <InputGroupAddon mix={on('click', (event) => event.preventDefault())}>
-          <InputGroupText>Search</InputGroupText>
-        </InputGroupAddon>
-      </InputGroup>,
+      <div mix={inputGroup()}>
+        <input name="q" aria-label="Search" mix={inputGroup.control()} />
+        <div mix={[inputGroup.addon(), on('click', (event) => event.preventDefault())]}>
+          <span mix={inputGroup.text()}>Search</span>
+        </div>
+      </div>,
     )
 
     await act(() => find(container, '[data-slot="input-group-addon"]', HTMLElement).click())
@@ -229,12 +233,12 @@ describe('InputGroup in the browser', () => {
     let { container, act } = mount(
       t,
       <div style={tokens} mix={reset}>
-        <InputGroup>
-          <InputGroupInput name="valid" aria-label="Valid" />
-        </InputGroup>
-        <InputGroup>
-          <InputGroupInput name="invalid" aria-label="Invalid" aria-invalid={true} />
-        </InputGroup>
+        <div mix={inputGroup()}>
+          <input name="valid" aria-label="Valid" mix={inputGroup.control()} />
+        </div>
+        <div mix={inputGroup()}>
+          <input name="invalid" aria-label="Invalid" aria-invalid={true} mix={inputGroup.control()} />
+        </div>
       </div>,
     )
     let valid = find(container, 'input[name="valid"]', HTMLInputElement)
@@ -259,23 +263,23 @@ describe('InputGroup in the browser', () => {
     let { container } = mount(
       t,
       <div style={tokens} mix={reset}>
-        <InputGroup>
-          <InputGroupInput aria-label="Enabled" />
-          <InputGroupAddon>A</InputGroupAddon>
-        </InputGroup>
-        <InputGroup>
-          <InputGroupInput aria-label="Disabled" disabled />
-          <InputGroupAddon>B</InputGroupAddon>
-        </InputGroup>
-        <InputGroup data-disabled="true">
-          <InputGroupInput aria-label="Loading" />
-          <InputGroupAddon>C</InputGroupAddon>
-        </InputGroup>
+        <div mix={inputGroup()}>
+          <input aria-label="Enabled" mix={inputGroup.control()} />
+          <div mix={inputGroup.addon()}>A</div>
+        </div>
+        <div mix={inputGroup()}>
+          <input aria-label="Disabled" disabled mix={inputGroup.control()} />
+          <div mix={inputGroup.addon()}>B</div>
+        </div>
+        <div data-disabled="true" mix={inputGroup()}>
+          <input aria-label="Loading" mix={inputGroup.control()} />
+          <div mix={inputGroup.addon()}>C</div>
+        </div>
         <fieldset disabled>
-          <InputGroup>
-            <InputGroupInput aria-label="In a disabled fieldset" />
-            <InputGroupAddon>D</InputGroupAddon>
-          </InputGroup>
+          <div mix={inputGroup()}>
+            <input aria-label="In a disabled fieldset" mix={inputGroup.control()} />
+            <div mix={inputGroup.addon()}>D</div>
+          </div>
         </fieldset>
       </div>,
     )
@@ -291,13 +295,13 @@ describe('InputGroup in the browser', () => {
     let { container } = mount(
       t,
       <div style={{ ...tokens, '--foreground': 'rgb(10, 10, 10)' }} mix={reset}>
-        <InputGroup>
-          <InputGroupInput aria-label="Coupon" />
-          <InputGroupAddon>
-            <InputGroupButton variant="outline">Apply</InputGroupButton>
-            <InputGroupButton>Clear</InputGroupButton>
-          </InputGroupAddon>
-        </InputGroup>
+        <div mix={inputGroup()}>
+          <input aria-label="Coupon" mix={inputGroup.control()} />
+          <div mix={inputGroup.addon()}>
+            <button mix={inputGroup.button({ variant: 'outline' })}>Apply</button>
+            <button mix={inputGroup.button()}>Clear</button>
+          </div>
+        </div>
       </div>,
     )
     let [outline, ghost] = container.querySelectorAll('button')
@@ -325,19 +329,19 @@ describe('InputGroup in the browser', () => {
     let { container } = mount(
       t,
       <div style={tokens} mix={reset}>
-        <InputGroup>
-          <InputGroupInput aria-label="Search" />
-          <InputGroupAddon align="inline-end">
-            <InputGroupButton size="xs">Clear</InputGroupButton>
-            <InputGroupButton size="sm">Search</InputGroupButton>
-            <InputGroupButton size="icon-xs" aria-label="Copy">
+        <div mix={inputGroup()}>
+          <input aria-label="Search" mix={inputGroup.control()} />
+          <div mix={inputGroup.addon({ align: 'inline-end' })}>
+            <button mix={inputGroup.button({ size: 'xs' })}>Clear</button>
+            <button mix={inputGroup.button({ size: 'sm' })}>Search</button>
+            <button aria-label="Copy" mix={inputGroup.button({ size: 'icon-xs' })}>
               {icon}
-            </InputGroupButton>
-            <InputGroupButton size="icon-sm" aria-label="Send">
+            </button>
+            <button aria-label="Send" mix={inputGroup.button({ size: 'icon-sm' })}>
               {icon}
-            </InputGroupButton>
-          </InputGroupAddon>
-        </InputGroup>
+            </button>
+          </div>
+        </div>
       </div>,
     )
     let [xs, sm, iconXs, iconSm] = container.querySelectorAll('button')
@@ -359,23 +363,23 @@ describe('InputGroup in the browser', () => {
     let { container } = mount(
       t,
       <div style={tokens} mix={reset}>
-        <InputGroup>
-          <InputGroupInput aria-label="Both" />
-          <InputGroupAddon align="inline-end">End</InputGroupAddon>
-          <InputGroupAddon>Start</InputGroupAddon>
-        </InputGroup>
-        <div dir="rtl">
-          <InputGroup>
-            <InputGroupInput aria-label="Mirrored" />
-            <InputGroupAddon align="inline-end">End</InputGroupAddon>
-            <InputGroupAddon>Start</InputGroupAddon>
-          </InputGroup>
+        <div mix={inputGroup()}>
+          <input aria-label="Both" mix={inputGroup.control()} />
+          <div mix={inputGroup.addon({ align: 'inline-end' })}>End</div>
+          <div mix={inputGroup.addon()}>Start</div>
         </div>
-        <InputGroup>
-          <InputGroupTextarea aria-label="Stacked" />
-          <InputGroupAddon align="block-end">Below</InputGroupAddon>
-          <InputGroupAddon align="block-start">Above</InputGroupAddon>
-        </InputGroup>
+        <div dir="rtl">
+          <div mix={inputGroup()}>
+            <input aria-label="Mirrored" mix={inputGroup.control()} />
+            <div mix={inputGroup.addon({ align: 'inline-end' })}>End</div>
+            <div mix={inputGroup.addon()}>Start</div>
+          </div>
+        </div>
+        <div mix={inputGroup()}>
+          <textarea aria-label="Stacked" mix={inputGroup.control()} />
+          <div mix={inputGroup.addon({ align: 'block-end' })}>Below</div>
+          <div mix={inputGroup.addon({ align: 'block-start' })}>Above</div>
+        </div>
       </div>,
     )
     let parts = (index: number) => {
@@ -404,15 +408,15 @@ describe('InputGroup in the browser', () => {
 
   it('is as tall as a plain input, and wraps its parts inside the box in a narrow container', async (t) => {
     let website = (
-      <InputGroup>
-        <InputGroupInput aria-label="Website" />
-        <InputGroupAddon>
-          <InputGroupText>https://</InputGroupText>
-        </InputGroupAddon>
-        <InputGroupAddon align="inline-end">
-          <InputGroupButton>Copy</InputGroupButton>
-        </InputGroupAddon>
-      </InputGroup>
+      <div mix={inputGroup()}>
+        <input aria-label="Website" mix={inputGroup.control()} />
+        <div mix={inputGroup.addon()}>
+          <span mix={inputGroup.text()}>https://</span>
+        </div>
+        <div mix={inputGroup.addon({ align: 'inline-end' })}>
+          <button mix={inputGroup.button()}>Copy</button>
+        </div>
+      </div>
     )
     let { container } = mount(
       t,
@@ -484,15 +488,17 @@ describe('InputGroup in the browser', () => {
           sent = [...new FormData(event.currentTarget, event.submitter)].map(([name, value]) => `${name}=${value}`)
         })}
       >
-        <InputGroup>
-          <InputGroupInput name="q" aria-label="Search" defaultValue="0042" />
-          <InputGroupAddon align="inline-end">
-            <InputGroupButton type="reset">Clear</InputGroupButton>
-            <InputGroupButton type="submit" name="intent" value="search">
+        <div mix={inputGroup()}>
+          <input name="q" aria-label="Search" defaultValue="0042" mix={inputGroup.control()} />
+          <div mix={inputGroup.addon({ align: 'inline-end' })}>
+            <button type="reset" mix={inputGroup.button()}>
+              Clear
+            </button>
+            <button type="submit" name="intent" value="search" mix={inputGroup.button()}>
               Search
-            </InputGroupButton>
-          </InputGroupAddon>
-        </InputGroup>
+            </button>
+          </div>
+        </div>
       </form>,
     )
     let input = find(container, 'input', HTMLInputElement)
@@ -506,5 +512,99 @@ describe('InputGroup in the browser', () => {
 
     await act(() => reset.click())
     assert.equal(input.value, '0042')
+  })
+})
+
+describe('inputGroup mixins on plain elements', () => {
+  it("hydrates the server's group in place and focuses its control on a press of the group's own box", async (t) => {
+    let mounted = await mountMixins(
+      t,
+      <div aria-label="Amount" mix={inputGroup()}>
+        <input name="amount" aria-label="Amount" mix={inputGroup.control()} />
+      </div>,
+      { server: true },
+    )
+    let control = find(mounted.container, 'input', HTMLInputElement)
+
+    assert.equal(mounted.container.querySelectorAll('[data-slot="input-group"]').length, 1, 'one group after hydration')
+    assert.equal(mounted.element.getAttribute('role'), 'group')
+    assert.equal(control.getAttribute('data-slot'), 'input-group-control')
+
+    await mounted.act(() => mounted.element.click())
+    assert.equal(document.activeElement, control)
+  })
+
+  it('stops focusing the control once the caller takes inputGroup() off the element', async (t) => {
+    let mounted = await mountMixins(
+      t,
+      <div mix={inputGroup()}>
+        <input name="amount" aria-label="Amount" mix={inputGroup.control()} />
+      </div>,
+    )
+    let control = find(mounted.container, 'input', HTMLInputElement)
+
+    await mounted.update({
+      element: (
+        <div>
+          <input name="amount" aria-label="Amount" mix={inputGroup.control()} />
+        </div>
+      ),
+    })
+    await mounted.act(() => mounted.element.click())
+
+    assert.notEqual(document.activeElement, control)
+    assert.equal(mounted.element.hasAttribute('role'), false)
+    assert.equal(mounted.element.hasAttribute('data-slot'), false)
+  })
+
+  it('moves an addon when its alignment changes', async (t) => {
+    let mounted = await mountMixins(t, <div mix={inputGroup.addon()}>$</div>, { server: true })
+
+    assert.equal(mounted.element.getAttribute('data-align'), 'inline-start')
+    await mounted.update({ element: <div mix={inputGroup.addon({ align: 'block-end' })}>$</div> })
+    assert.equal(mounted.element.getAttribute('data-align'), 'block-end')
+    assert.equal(mounted.element.getAttribute('role'), 'group')
+  })
+
+  it('lets a css() mixed in after each mixin change its look', async (t) => {
+    let green = 'rgb(0, 120, 0)'
+    let { container } = mount(
+      t,
+      <div style={tokens} mix={reset}>
+        <div mix={[inputGroup(), css({ borderColor: green })]}>
+          <input aria-label="Amount" mix={[inputGroup.control(), css({ paddingInlineStart: '11px' })]} />
+          <div mix={[inputGroup.addon(), css({ color: green })]}>
+            <span mix={[inputGroup.text(), css({ letterSpacing: '2px' })]}>CHF</span>
+          </div>
+          <div mix={inputGroup.addon({ align: 'inline-end' })}>
+            <button mix={[inputGroup.button(), css({ backgroundColor: green })]}>Copy</button>
+          </div>
+        </div>
+      </div>,
+    )
+
+    assert.equal(getComputedStyle(group(container)).borderTopColor, green)
+    assert.equal(getComputedStyle(find(container, 'input', HTMLInputElement)).paddingInlineStart, '11px')
+    assert.equal(getComputedStyle(find(container, '[data-slot="input-group-addon"]', HTMLElement)).color, green)
+    assert.equal(getComputedStyle(find(container, '[data-slot="input-group-text"]', HTMLElement)).letterSpacing, '2px')
+    assert.equal(getComputedStyle(find(container, 'button', HTMLButtonElement)).backgroundColor, green)
+  })
+
+  it("gives a textarea Textarea's height and padding without its box, and no resize handle", async (t) => {
+    let { container } = mount(
+      t,
+      <div style={tokens} mix={reset}>
+        <div mix={inputGroup()}>
+          <textarea name="comment" aria-label="Comment" mix={inputGroup.control()} />
+        </div>
+      </div>,
+    )
+    let style = getComputedStyle(find(container, 'textarea', HTMLTextAreaElement))
+
+    assert.equal(style.minHeight, '64px')
+    assert.equal(style.paddingTop, '8px')
+    assert.equal(style.resize, 'none')
+    assert.equal(style.borderTopWidth, '0px')
+    assert.equal(style.backgroundColor, 'rgba(0, 0, 0, 0)')
   })
 })

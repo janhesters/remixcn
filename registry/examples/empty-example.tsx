@@ -12,7 +12,7 @@ import { avatar } from '#remixcn/ui/avatar.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { Card } from '#remixcn/ui/card.tsx'
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '#remixcn/ui/empty.tsx'
-import { InputGroup, InputGroupAddon, InputGroupInput } from '#remixcn/ui/input-group.tsx'
+import { inputGroup } from '#remixcn/ui/input-group.tsx'
 import { kbd } from '#remixcn/ui/kbd.tsx'
 import { Spinner } from '#remixcn/ui/spinner.tsx'
 
@@ -276,15 +276,15 @@ export function EmptyInputGroup() {
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
-        <InputGroup mix={searchGroupStyles}>
-          <InputGroupInput placeholder="Try searching for pages..." aria-label="Search pages" />
-          <InputGroupAddon>
+        <div mix={[inputGroup(), searchGroupStyles]}>
+          <input placeholder="Try searching for pages..." aria-label="Search pages" mix={inputGroup.control()} />
+          <div mix={inputGroup.addon()}>
             <SearchIcon />
-          </InputGroupAddon>
-          <InputGroupAddon align="inline-end">
+          </div>
+          <div mix={inputGroup.addon({ align: 'inline-end' })}>
             <kbd mix={kbd()}>/</kbd>
-          </InputGroupAddon>
-        </InputGroup>
+          </div>
+        </div>
         <EmptyDescription>
           Need help? <a href="#">Contact support</a>
         </EmptyDescription>

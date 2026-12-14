@@ -16,7 +16,7 @@ import {
   dropdownMenuTrigger,
   dropdownMenuValueChangeType,
 } from '#remixcn/ui/dropdown-menu.tsx'
-import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupTextarea } from '#remixcn/ui/input-group.tsx'
+import { inputGroup } from '#remixcn/ui/input-group.tsx'
 
 // Two menus for a message to an agent: one picks the model it runs, the
 // other how hard it thinks. Each is a Dropdown Menu of choices on a small
@@ -129,14 +129,12 @@ function SelectorMenu(handle: Handle<SelectorMenuProps>) {
 
     return [
       <DropdownMenu key="menu">
-        <InputGroupButton
-          size="sm"
-          variant="outline"
+        <button
           data-part={`${slot}-trigger`}
           // Until the script runs, a choice would change nothing the form sends, so the button only shows the
           // starting choice, which the hidden input holds. A disabled button doesn't open its menu natively either.
           disabled={disabled || !running}
-          mix={[triggerStyles, mix, dropdownMenuTrigger()]}
+          mix={[inputGroup.button({ size: 'sm', variant: 'outline' }), triggerStyles, mix, dropdownMenuTrigger()]}
         >
           <span>
             {showLabel ? <span mix={labelStyles}>{label}</span> : <span mix={hiddenStyles}>{label}: </span>}
@@ -144,7 +142,7 @@ function SelectorMenu(handle: Handle<SelectorMenuProps>) {
             {current?.name ?? ''}
           </span>
           <ChevronDownIcon data-icon="inline-end" />
-        </InputGroupButton>
+        </button>
         <DropdownMenuContent
           align="start"
           data-part={`${slot}-content`}
@@ -346,31 +344,29 @@ export const ModelSelectorExample = clientEntry(
             }),
           ]}
         >
-          <InputGroup>
-            <InputGroupTextarea
+          <div mix={inputGroup()}>
+            <textarea
               name="text"
               aria-label="Message"
               placeholder="Ask the agent to change your code..."
-              mix={textareaStyles}
+              mix={[inputGroup.control(), textareaStyles]}
             />
-            <InputGroupAddon align="block-end">
+            <div mix={inputGroup.addon({ align: 'block-end' })}>
               <div mix={toolsStyles}>
                 <ModelSelector providers={exampleProviders} name="model" defaultValue={handle.props.model} />
                 <ModelEffortSelector name="effort" defaultValue={handle.props.effort ?? 'medium'} />
               </div>
-              <InputGroupButton
+              <button
                 type="submit"
-                size="icon-sm"
-                variant="default"
                 aria-label="Send"
                 // The form has no server to send to: until the script runs, Send would put the message in the address.
                 disabled={!running}
-                mix={sendStyles}
+                mix={[inputGroup.button({ size: 'icon-sm', variant: 'default' }), sendStyles]}
               >
                 <ArrowUpIcon />
-              </InputGroupButton>
-            </InputGroupAddon>
-          </InputGroup>
+              </button>
+            </div>
+          </div>
           <p role="status" mix={statusStyles}>
             {sent}
           </p>

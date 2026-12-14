@@ -448,6 +448,32 @@ describe('Input Group', () => {
     }
   })
 
+  it("keeps the mixins' roles, slots, names and box in the server's HTML without JavaScript", async (t) => {
+    let { page } = await open(t, { javaScript: 'off' })
+    let amount = page.getByRole('textbox', { name: 'Amount', exact: true }).and(page.locator('#server-amount'))
+
+    let parts = await amount.evaluate((control) => {
+      let group = control.parentElement!
+      let addon = group.querySelector('[data-slot="input-group-addon"]')!
+      let text = addon.querySelector('[data-slot="input-group-text"]')!
+      return {
+        group: [group.getAttribute('role'), group.getAttribute('data-slot')],
+        control: [control.tagName, control.getAttribute('data-slot')],
+        addon: [addon.getAttribute('role'), addon.getAttribute('data-align')],
+        text: text.textContent,
+        borders: [getComputedStyle(group).borderTopWidth, getComputedStyle(control).borderTopWidth],
+      }
+    })
+
+    assert.deepEqual(parts, {
+      group: ['group', 'input-group'],
+      control: ['INPUT', 'input-group-control'],
+      addon: ['group', 'inline-start'],
+      text: 'CHF',
+      borders: ['1px', '0px'],
+    })
+  })
+
   it('works without JavaScript: the form sends its fields', async (t) => {
     let { page } = await open(t, { javaScript: 'off' })
     let form = example(page, 'input-group-search')

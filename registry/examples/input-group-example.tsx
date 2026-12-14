@@ -19,14 +19,7 @@ import {
 } from '#remixcn/ui/dropdown-menu.tsx'
 import { field, FieldError } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupButton,
-  InputGroupInput,
-  InputGroupText,
-  InputGroupTextarea,
-} from '#remixcn/ui/input-group.tsx'
+import { inputGroup } from '#remixcn/ui/input-group.tsx'
 import { kbd } from '#remixcn/ui/kbd.tsx'
 import { Popover, PopoverContent, popoverTrigger } from '#remixcn/ui/popover.tsx'
 import { Spinner } from '#remixcn/ui/spinner.tsx'
@@ -252,13 +245,13 @@ function RefreshIcon(handle: Handle<IconProps>) {
 /** A search with an icon before the input and the number of results after it. */
 export const InputGroupDemo = clientEntry(import.meta.url, function InputGroupDemo() {
   return () => (
-    <InputGroup>
-      <InputGroupInput name="q" aria-label="Search" placeholder="Search..." />
-      <InputGroupAddon>
+    <div mix={inputGroup()}>
+      <input name="q" aria-label="Search" placeholder="Search..." mix={inputGroup.control()} />
+      <div mix={inputGroup.addon()}>
         <SearchIcon />
-      </InputGroupAddon>
-      <InputGroupAddon align="inline-end">12 results</InputGroupAddon>
-    </InputGroup>
+      </div>
+      <div mix={inputGroup.addon({ align: 'inline-end' })}>12 results</div>
+    </div>
   )
 })
 
@@ -269,17 +262,18 @@ export const InputGroupInlineStart = clientEntry(import.meta.url, function Input
       <label for="inline-start-input" mix={field.label()}>
         Input
       </label>
-      <InputGroup>
-        <InputGroupInput
+      <div mix={inputGroup()}>
+        <input
           id="inline-start-input"
           name="q"
           placeholder="Search..."
           aria-describedby="inline-start-input-hint"
+          mix={inputGroup.control()}
         />
-        <InputGroupAddon align="inline-start">
+        <div mix={inputGroup.addon({ align: 'inline-start' })}>
           <SearchIcon />
-        </InputGroupAddon>
-      </InputGroup>
+        </div>
+      </div>
       <p id="inline-start-input-hint" mix={field.description()}>
         Icon positioned at the start.
       </p>
@@ -294,19 +288,20 @@ export const InputGroupInlineEnd = clientEntry(import.meta.url, function InputGr
       <label for="inline-end-input" mix={field.label()}>
         Input
       </label>
-      <InputGroup>
-        <InputGroupInput
+      <div mix={inputGroup()}>
+        <input
           id="inline-end-input"
           name="password"
           type="password"
           placeholder="Enter password"
           autocomplete="off"
           aria-describedby="inline-end-input-hint"
+          mix={inputGroup.control()}
         />
-        <InputGroupAddon align="inline-end">
+        <div mix={inputGroup.addon({ align: 'inline-end' })}>
           <EyeOffIcon />
-        </InputGroupAddon>
-      </InputGroup>
+        </div>
+      </div>
       <p id="inline-end-input-hint" mix={field.description()}>
         Icon positioned at the end.
       </p>
@@ -322,17 +317,18 @@ export const InputGroupBlockStart = clientEntry(import.meta.url, function InputG
         <label for="block-start-input" mix={field.label()}>
           Input
         </label>
-        <InputGroup>
-          <InputGroupInput
+        <div mix={inputGroup()}>
+          <input
             id="block-start-input"
             name="name"
             placeholder="Enter your name"
             aria-describedby="block-start-input-hint"
+            mix={inputGroup.control()}
           />
-          <InputGroupAddon align="block-start">
-            <InputGroupText>Full Name</InputGroupText>
-          </InputGroupAddon>
-        </InputGroup>
+          <div mix={inputGroup.addon({ align: 'block-start' })}>
+            <span mix={inputGroup.text()}>Full Name</span>
+          </div>
+        </div>
         <p id="block-start-input-hint" mix={field.description()}>
           Header positioned above the input.
         </p>
@@ -341,22 +337,22 @@ export const InputGroupBlockStart = clientEntry(import.meta.url, function InputG
         <label for="block-start-textarea" mix={field.label()}>
           Textarea
         </label>
-        <InputGroup>
-          <InputGroupTextarea
+        <div mix={inputGroup()}>
+          <textarea
             id="block-start-textarea"
             name="script"
             placeholder="console.log('Hello, world!');"
             aria-describedby="block-start-textarea-hint"
-            mix={codeTextStyles}
+            mix={[inputGroup.control(), codeTextStyles]}
           />
-          <InputGroupAddon align="block-start">
+          <div mix={inputGroup.addon({ align: 'block-start' })}>
             <FileCodeIcon />
-            <InputGroupText mix={[monoTextStyles, fillStyles]}>script.js</InputGroupText>
-            <InputGroupButton size="icon-xs" aria-label="Copy">
+            <span mix={[inputGroup.text(), monoTextStyles, fillStyles]}>script.js</span>
+            <button aria-label="Copy" mix={inputGroup.button({ size: 'icon-xs' })}>
               <CopyIcon />
-            </InputGroupButton>
-          </InputGroupAddon>
-        </InputGroup>
+            </button>
+          </div>
+        </div>
         <p id="block-start-textarea-hint" mix={field.description()}>
           Header positioned above the textarea.
         </p>
@@ -373,17 +369,18 @@ export const InputGroupBlockEnd = clientEntry(import.meta.url, function InputGro
         <label for="block-end-input" mix={field.label()}>
           Input
         </label>
-        <InputGroup>
-          <InputGroupInput
+        <div mix={inputGroup()}>
+          <input
             id="block-end-input"
             name="amount"
             placeholder="Enter amount"
             aria-describedby="block-end-input-hint"
+            mix={inputGroup.control()}
           />
-          <InputGroupAddon align="block-end">
-            <InputGroupText>USD</InputGroupText>
-          </InputGroupAddon>
-        </InputGroup>
+          <div mix={inputGroup.addon({ align: 'block-end' })}>
+            <span mix={inputGroup.text()}>USD</span>
+          </div>
+        </div>
         <p id="block-end-input-hint" mix={field.description()}>
           Footer positioned below the input.
         </p>
@@ -392,20 +389,19 @@ export const InputGroupBlockEnd = clientEntry(import.meta.url, function InputGro
         <label for="block-end-textarea" mix={field.label()}>
           Textarea
         </label>
-        <InputGroup>
-          <InputGroupTextarea
+        <div mix={inputGroup()}>
+          <textarea
             id="block-end-textarea"
             name="comment"
             placeholder="Write a comment..."
             aria-describedby="block-end-textarea-hint"
+            mix={inputGroup.control()}
           />
-          <InputGroupAddon align="block-end">
-            <InputGroupText mix={fillStyles}>0/280</InputGroupText>
-            <InputGroupButton variant="default" size="sm">
-              Post
-            </InputGroupButton>
-          </InputGroupAddon>
-        </InputGroup>
+          <div mix={inputGroup.addon({ align: 'block-end' })}>
+            <span mix={[inputGroup.text(), fillStyles]}>0/280</span>
+            <button mix={inputGroup.button({ variant: 'default', size: 'sm' })}>Post</button>
+          </div>
+        </div>
         <p id="block-end-textarea-hint" mix={field.description()}>
           Footer positioned below the textarea.
         </p>
@@ -418,34 +414,34 @@ export const InputGroupBlockEnd = clientEntry(import.meta.url, function InputGro
 export const InputGroupIcon = clientEntry(import.meta.url, function InputGroupIcon() {
   return () => (
     <div mix={stackStyles}>
-      <InputGroup>
-        <InputGroupInput name="q" aria-label="Search" placeholder="Search..." />
-        <InputGroupAddon>
+      <div mix={inputGroup()}>
+        <input name="q" aria-label="Search" placeholder="Search..." mix={inputGroup.control()} />
+        <div mix={inputGroup.addon()}>
           <SearchIcon />
-        </InputGroupAddon>
-      </InputGroup>
-      <InputGroup>
-        <InputGroupInput name="email" type="email" aria-label="Email" placeholder="Enter your email" />
-        <InputGroupAddon>
+        </div>
+      </div>
+      <div mix={inputGroup()}>
+        <input name="email" type="email" aria-label="Email" placeholder="Enter your email" mix={inputGroup.control()} />
+        <div mix={inputGroup.addon()}>
           <MailIcon />
-        </InputGroupAddon>
-      </InputGroup>
-      <InputGroup>
-        <InputGroupInput name="card" aria-label="Card number" placeholder="Card number" />
-        <InputGroupAddon>
+        </div>
+      </div>
+      <div mix={inputGroup()}>
+        <input name="card" aria-label="Card number" placeholder="Card number" mix={inputGroup.control()} />
+        <div mix={inputGroup.addon()}>
           <CreditCardIcon />
-        </InputGroupAddon>
-        <InputGroupAddon align="inline-end">
+        </div>
+        <div mix={inputGroup.addon({ align: 'inline-end' })}>
           <CheckIcon />
-        </InputGroupAddon>
-      </InputGroup>
-      <InputGroup>
-        <InputGroupInput name="saved-card" aria-label="Saved card number" placeholder="Card number" />
-        <InputGroupAddon align="inline-end">
+        </div>
+      </div>
+      <div mix={inputGroup()}>
+        <input name="saved-card" aria-label="Saved card number" placeholder="Card number" mix={inputGroup.control()} />
+        <div mix={inputGroup.addon({ align: 'inline-end' })}>
           <StarIcon />
           <InfoIcon />
-        </InputGroupAddon>
-      </InputGroup>
+        </div>
+      </div>
     </div>
   )
 })
@@ -454,36 +450,47 @@ export const InputGroupIcon = clientEntry(import.meta.url, function InputGroupIc
 export const InputGroupTextAddons = clientEntry(import.meta.url, function InputGroupTextAddons() {
   return () => (
     <div mix={stackStyles}>
-      <InputGroup>
-        <InputGroupAddon>
-          <InputGroupText>$</InputGroupText>
-        </InputGroupAddon>
-        <InputGroupInput name="amount" inputMode="decimal" aria-label="Amount in USD" placeholder="0.00" />
-        <InputGroupAddon align="inline-end">
-          <InputGroupText>USD</InputGroupText>
-        </InputGroupAddon>
-      </InputGroup>
-      <InputGroup>
-        <InputGroupAddon>
-          <InputGroupText>https://</InputGroupText>
-        </InputGroupAddon>
-        <InputGroupInput name="domain" aria-label="Domain" placeholder="example.com" mix={tightStartStyles} />
-        <InputGroupAddon align="inline-end">
-          <InputGroupText>.com</InputGroupText>
-        </InputGroupAddon>
-      </InputGroup>
-      <InputGroup>
-        <InputGroupInput name="username" aria-label="Username" placeholder="Enter your username" />
-        <InputGroupAddon align="inline-end">
-          <InputGroupText>@company.com</InputGroupText>
-        </InputGroupAddon>
-      </InputGroup>
-      <InputGroup>
-        <InputGroupTextarea name="message" aria-label="Message" placeholder="Enter your message" />
-        <InputGroupAddon align="block-end">
-          <InputGroupText mix={smallTextStyles}>120 characters left</InputGroupText>
-        </InputGroupAddon>
-      </InputGroup>
+      <div mix={inputGroup()}>
+        <div mix={inputGroup.addon()}>
+          <span mix={inputGroup.text()}>$</span>
+        </div>
+        <input
+          name="amount"
+          inputMode="decimal"
+          aria-label="Amount in USD"
+          placeholder="0.00"
+          mix={inputGroup.control()}
+        />
+        <div mix={inputGroup.addon({ align: 'inline-end' })}>
+          <span mix={inputGroup.text()}>USD</span>
+        </div>
+      </div>
+      <div mix={inputGroup()}>
+        <div mix={inputGroup.addon()}>
+          <span mix={inputGroup.text()}>https://</span>
+        </div>
+        <input
+          name="domain"
+          aria-label="Domain"
+          placeholder="example.com"
+          mix={[inputGroup.control(), tightStartStyles]}
+        />
+        <div mix={inputGroup.addon({ align: 'inline-end' })}>
+          <span mix={inputGroup.text()}>.com</span>
+        </div>
+      </div>
+      <div mix={inputGroup()}>
+        <input name="username" aria-label="Username" placeholder="Enter your username" mix={inputGroup.control()} />
+        <div mix={inputGroup.addon({ align: 'inline-end' })}>
+          <span mix={inputGroup.text()}>@company.com</span>
+        </div>
+      </div>
+      <div mix={inputGroup()}>
+        <textarea name="message" aria-label="Message" placeholder="Enter your message" mix={inputGroup.control()} />
+        <div mix={inputGroup.addon({ align: 'block-end' })}>
+          <span mix={[inputGroup.text(), smallTextStyles]}>120 characters left</span>
+        </div>
+      </div>
     </div>
   )
 })
@@ -501,53 +508,64 @@ export const InputGroupButtons = clientEntry(import.meta.url, function InputGrou
 
   return () => (
     <div mix={stackStyles}>
-      <InputGroup>
-        <InputGroupInput name="profile" aria-label="Profile link" placeholder="https://x.com/shadcn" readOnly />
-        <InputGroupAddon align="inline-end">
-          <InputGroupButton
-            size="icon-xs"
+      <div mix={inputGroup()}>
+        <input
+          name="profile"
+          aria-label="Profile link"
+          placeholder="https://x.com/shadcn"
+          readOnly
+          mix={inputGroup.control()}
+        />
+        <div mix={inputGroup.addon({ align: 'inline-end' })}>
+          <button
             aria-label={copied ? 'Copied' : 'Copy'}
             title="Copy"
-            mix={on('click', async (_event, signal) => {
-              try {
-                await navigator.clipboard.writeText('https://x.com/shadcn')
-              } catch {
-                return
-              }
-              if (signal.aborted) return
-              copied = true
-              clearTimeout(reset)
-              reset = setTimeout(() => {
-                copied = false
+            mix={[
+              inputGroup.button({ size: 'icon-xs' }),
+              on('click', async (_event, signal) => {
+                try {
+                  await navigator.clipboard.writeText('https://x.com/shadcn')
+                } catch {
+                  return
+                }
+                if (signal.aborted) return
+                copied = true
+                clearTimeout(reset)
+                reset = setTimeout(() => {
+                  copied = false
+                  void handle.update()
+                }, 2000)
                 void handle.update()
-              }, 2000)
-              void handle.update()
-            })}
+              }),
+            ]}
           >
             {copied ? <CheckIcon /> : <CopyIcon />}
-          </InputGroupButton>
-        </InputGroupAddon>
-      </InputGroup>
-      <InputGroup mix={roundStyles}>
-        <InputGroupAddon>
+          </button>
+        </div>
+      </div>
+      <div mix={[inputGroup(), roundStyles]}>
+        <div mix={inputGroup.addon()}>
           <Popover>
-            <InputGroupButton variant="secondary" size="icon-xs" aria-label="Connection" mix={popoverTrigger()}>
+            <button
+              aria-label="Connection"
+              mix={[inputGroup.button({ variant: 'secondary', size: 'icon-xs' }), popoverTrigger()]}
+            >
               <InfoIcon />
-            </InputGroupButton>
+            </button>
             <PopoverContent align="start" aria-label="Connection" mix={noticeStyles}>
               <p mix={noticeTitleStyles}>Your connection is not secure.</p>
               <p mix={noticeTextStyles}>You should not enter any sensitive information on this site.</p>
             </PopoverContent>
           </Popover>
-        </InputGroupAddon>
-        <InputGroupAddon mix={prefixStyles}>https://</InputGroupAddon>
-        <InputGroupInput id="input-secure-19" name="site" aria-label="Website" />
-        <InputGroupAddon align="inline-end">
-          <InputGroupButton
-            size="icon-xs"
+        </div>
+        <div mix={[inputGroup.addon(), prefixStyles]}>https://</div>
+        <input id="input-secure-19" name="site" aria-label="Website" mix={inputGroup.control()} />
+        <div mix={inputGroup.addon({ align: 'inline-end' })}>
+          <button
             aria-label="Favorite"
             aria-pressed={favorite ? 'true' : 'false'}
             mix={[
+              inputGroup.button({ size: 'icon-xs' }),
               favoriteStyles,
               on('click', () => {
                 favorite = !favorite
@@ -556,15 +574,15 @@ export const InputGroupButtons = clientEntry(import.meta.url, function InputGrou
             ]}
           >
             <StarIcon />
-          </InputGroupButton>
-        </InputGroupAddon>
-      </InputGroup>
-      <InputGroup>
-        <InputGroupInput name="q" aria-label="Search" placeholder="Type to search..." />
-        <InputGroupAddon align="inline-end">
-          <InputGroupButton variant="secondary">Search</InputGroupButton>
-        </InputGroupAddon>
-      </InputGroup>
+          </button>
+        </div>
+      </div>
+      <div mix={inputGroup()}>
+        <input name="q" aria-label="Search" placeholder="Type to search..." mix={inputGroup.control()} />
+        <div mix={inputGroup.addon({ align: 'inline-end' })}>
+          <button mix={inputGroup.button({ variant: 'secondary' })}>Search</button>
+        </div>
+      </div>
     </div>
   )
 })
@@ -572,15 +590,15 @@ export const InputGroupButtons = clientEntry(import.meta.url, function InputGrou
 /** A search icon before the input and its shortcut after it. */
 export const InputGroupKbd = clientEntry(import.meta.url, function InputGroupKbd() {
   return () => (
-    <InputGroup>
-      <InputGroupInput name="q" aria-label="Search" placeholder="Search..." />
-      <InputGroupAddon>
+    <div mix={inputGroup()}>
+      <input name="q" aria-label="Search" placeholder="Search..." mix={inputGroup.control()} />
+      <div mix={inputGroup.addon()}>
         <SearchIcon />
-      </InputGroupAddon>
-      <InputGroupAddon align="inline-end">
+      </div>
+      <div mix={inputGroup.addon({ align: 'inline-end' })}>
         <kbd mix={kbd()}>⌘K</kbd>
-      </InputGroupAddon>
-    </InputGroup>
+      </div>
+    </div>
   )
 })
 
@@ -588,13 +606,16 @@ export const InputGroupKbd = clientEntry(import.meta.url, function InputGroupKbd
 export const InputGroupDropdown = clientEntry(import.meta.url, function InputGroupDropdown() {
   return () => (
     <div mix={tightStackStyles}>
-      <InputGroup>
-        <InputGroupInput name="file" aria-label="File name" placeholder="Enter file name" />
-        <InputGroupAddon align="inline-end">
+      <div mix={inputGroup()}>
+        <input name="file" aria-label="File name" placeholder="Enter file name" mix={inputGroup.control()} />
+        <div mix={inputGroup.addon({ align: 'inline-end' })}>
           <DropdownMenu>
-            <InputGroupButton variant="ghost" size="icon-xs" aria-label="More" mix={dropdownMenuTrigger()}>
+            <button
+              aria-label="More"
+              mix={[inputGroup.button({ variant: 'ghost', size: 'icon-xs' }), dropdownMenuTrigger()]}
+            >
               <EllipsisIcon />
-            </InputGroupButton>
+            </button>
             <DropdownMenuContent align="end" sideOffset={8} alignOffset={-4}>
               <DropdownMenuGroup>
                 <DropdownMenuItem>Settings</DropdownMenuItem>
@@ -603,15 +624,15 @@ export const InputGroupDropdown = clientEntry(import.meta.url, function InputGro
               </DropdownMenuGroup>
             </DropdownMenuContent>
           </DropdownMenu>
-        </InputGroupAddon>
-      </InputGroup>
-      <InputGroup>
-        <InputGroupInput name="q" aria-label="Search query" placeholder="Enter search query" />
-        <InputGroupAddon align="inline-end">
+        </div>
+      </div>
+      <div mix={inputGroup()}>
+        <input name="q" aria-label="Search query" placeholder="Enter search query" mix={inputGroup.control()} />
+        <div mix={inputGroup.addon({ align: 'inline-end' })}>
           <DropdownMenu>
-            <InputGroupButton variant="ghost" mix={[searchInStyles, dropdownMenuTrigger()]}>
+            <button mix={[inputGroup.button({ variant: 'ghost' }), searchInStyles, dropdownMenuTrigger()]}>
               Search In... <ChevronDownIcon data-icon="inline-end" />
-            </InputGroupButton>
+            </button>
             <DropdownMenuContent align="end" sideOffset={8} alignOffset={-4}>
               <DropdownMenuGroup>
                 <DropdownMenuItem>Documentation</DropdownMenuItem>
@@ -620,8 +641,8 @@ export const InputGroupDropdown = clientEntry(import.meta.url, function InputGro
               </DropdownMenuGroup>
             </DropdownMenuContent>
           </DropdownMenu>
-        </InputGroupAddon>
-      </InputGroup>
+        </div>
+      </div>
     </div>
   )
 })
@@ -630,34 +651,34 @@ export const InputGroupDropdown = clientEntry(import.meta.url, function InputGro
 export const InputGroupSpinner = clientEntry(import.meta.url, function InputGroupSpinner() {
   return () => (
     <div mix={tightStackStyles}>
-      <InputGroup>
-        <InputGroupInput name="q" aria-label="Search" placeholder="Searching..." />
-        <InputGroupAddon align="inline-end">
+      <div mix={inputGroup()}>
+        <input name="q" aria-label="Search" placeholder="Searching..." mix={inputGroup.control()} />
+        <div mix={inputGroup.addon({ align: 'inline-end' })}>
           <Spinner />
-        </InputGroupAddon>
-      </InputGroup>
-      <InputGroup>
-        <InputGroupInput name="job" aria-label="Job" placeholder="Processing..." />
-        <InputGroupAddon>
+        </div>
+      </div>
+      <div mix={inputGroup()}>
+        <input name="job" aria-label="Job" placeholder="Processing..." mix={inputGroup.control()} />
+        <div mix={inputGroup.addon()}>
           <Spinner />
-        </InputGroupAddon>
-      </InputGroup>
-      <InputGroup>
-        <InputGroupInput name="draft" aria-label="Draft" placeholder="Saving changes..." />
-        <InputGroupAddon align="inline-end">
-          <InputGroupText>Saving...</InputGroupText>
+        </div>
+      </div>
+      <div mix={inputGroup()}>
+        <input name="draft" aria-label="Draft" placeholder="Saving changes..." mix={inputGroup.control()} />
+        <div mix={inputGroup.addon({ align: 'inline-end' })}>
+          <span mix={inputGroup.text()}>Saving...</span>
           <Spinner decorative />
-        </InputGroupAddon>
-      </InputGroup>
-      <InputGroup>
-        <InputGroupInput name="data" aria-label="Data" placeholder="Refreshing data..." />
-        <InputGroupAddon>
+        </div>
+      </div>
+      <div mix={inputGroup()}>
+        <input name="data" aria-label="Data" placeholder="Refreshing data..." mix={inputGroup.control()} />
+        <div mix={inputGroup.addon()}>
           <Spinner decorative />
-        </InputGroupAddon>
-        <InputGroupAddon align="inline-end">
-          <InputGroupText>Please wait...</InputGroupText>
-        </InputGroupAddon>
-      </InputGroup>
+        </div>
+        <div mix={inputGroup.addon({ align: 'inline-end' })}>
+          <span mix={inputGroup.text()}>Please wait...</span>
+        </div>
+      </div>
     </div>
   )
 })
@@ -665,33 +686,33 @@ export const InputGroupSpinner = clientEntry(import.meta.url, function InputGrou
 /** A code editor: the file and its buttons above, the cursor's place and Run below. */
 export const InputGroupCodeEditor = clientEntry(import.meta.url, function InputGroupCodeEditor() {
   return () => (
-    <InputGroup>
-      <InputGroupTextarea
+    <div mix={inputGroup()}>
+      <textarea
         id="textarea-code-32"
         name="script"
         aria-label="script.js"
         placeholder="console.log('Hello, world!');"
-        mix={editorStyles}
+        mix={[inputGroup.control(), editorStyles]}
       />
-      <InputGroupAddon align="block-end" mix={ruleAboveStyles}>
-        <InputGroupText mix={fillStyles}>Line 1, Column 1</InputGroupText>
-        <InputGroupButton size="sm" variant="default">
+      <div mix={[inputGroup.addon({ align: 'block-end' }), ruleAboveStyles]}>
+        <span mix={[inputGroup.text(), fillStyles]}>Line 1, Column 1</span>
+        <button mix={inputGroup.button({ size: 'sm', variant: 'default' })}>
           Run <CornerDownLeftIcon data-icon="inline-end" />
-        </InputGroupButton>
-      </InputGroupAddon>
-      <InputGroupAddon align="block-start" mix={ruleBelowStyles}>
-        <InputGroupText mix={[monoStyles, fillStyles]}>
+        </button>
+      </div>
+      <div mix={[inputGroup.addon({ align: 'block-start' }), ruleBelowStyles]}>
+        <span mix={[inputGroup.text(), monoStyles, fillStyles]}>
           <ScriptFileIcon />
           script.js
-        </InputGroupText>
-        <InputGroupButton size="icon-xs" aria-label="Refresh">
+        </span>
+        <button aria-label="Refresh" mix={inputGroup.button({ size: 'icon-xs' })}>
           <RefreshIcon />
-        </InputGroupButton>
-        <InputGroupButton variant="ghost" size="icon-xs" aria-label="Copy">
+        </button>
+        <button aria-label="Copy" mix={inputGroup.button({ variant: 'ghost', size: 'icon-xs' })}>
           <CopyIcon />
-        </InputGroupButton>
-      </InputGroupAddon>
-    </InputGroup>
+        </button>
+      </div>
+    </div>
   )
 })
 
@@ -702,7 +723,7 @@ export const InputGroupCodeEditor = clientEntry(import.meta.url, function InputG
  */
 export const InputGroupCustom = clientEntry(import.meta.url, function InputGroupCustom() {
   return () => (
-    <InputGroup>
+    <div mix={inputGroup()}>
       <textarea
         data-slot="input-group-control"
         name="message"
@@ -710,12 +731,10 @@ export const InputGroupCustom = clientEntry(import.meta.url, function InputGroup
         placeholder="Autoresize textarea..."
         mix={autoresizeStyles}
       />
-      <InputGroupAddon align="block-end" mix={addonEndStyles}>
-        <InputGroupButton size="sm" variant="default">
-          Submit
-        </InputGroupButton>
-      </InputGroupAddon>
-    </InputGroup>
+      <div mix={[inputGroup.addon({ align: 'block-end' }), addonEndStyles]}>
+        <button mix={inputGroup.button({ size: 'sm', variant: 'default' })}>Submit</button>
+      </div>
+    </div>
   )
 })
 
@@ -723,45 +742,44 @@ export const InputGroupCustom = clientEntry(import.meta.url, function InputGroup
 export const InputGroupRtl = clientEntry(import.meta.url, function InputGroupRtl() {
   return () => (
     <div dir="rtl" lang="ar" mix={stackStyles}>
-      <InputGroup mix={narrowStyles}>
-        <InputGroupInput name="q" aria-label="بحث" placeholder="بحث..." />
-        <InputGroupAddon>
+      <div mix={[inputGroup(), narrowStyles]}>
+        <input name="q" aria-label="بحث" placeholder="بحث..." mix={inputGroup.control()} />
+        <div mix={inputGroup.addon()}>
           <SearchIcon />
-        </InputGroupAddon>
-        <InputGroupAddon align="inline-end">١٢ نتيجة</InputGroupAddon>
-      </InputGroup>
-      <InputGroup>
-        <InputGroupInput name="search" aria-label="بحث" placeholder="جاري البحث..." />
-        <InputGroupAddon align="inline-end">
+        </div>
+        <div mix={inputGroup.addon({ align: 'inline-end' })}>١٢ نتيجة</div>
+      </div>
+      <div mix={inputGroup()}>
+        <input name="search" aria-label="بحث" placeholder="جاري البحث..." mix={inputGroup.control()} />
+        <div mix={inputGroup.addon({ align: 'inline-end' })}>
           <Spinner label="جاري التحميل" />
-        </InputGroupAddon>
-      </InputGroup>
-      <InputGroup>
-        <InputGroupInput name="draft" aria-label="مسودة" placeholder="جاري حفظ التغييرات..." />
-        <InputGroupAddon align="inline-end">
-          <InputGroupText>جاري الحفظ...</InputGroupText>
+        </div>
+      </div>
+      <div mix={inputGroup()}>
+        <input name="draft" aria-label="مسودة" placeholder="جاري حفظ التغييرات..." mix={inputGroup.control()} />
+        <div mix={inputGroup.addon({ align: 'inline-end' })}>
+          <span mix={inputGroup.text()}>جاري الحفظ...</span>
           <Spinner decorative />
-        </InputGroupAddon>
-      </InputGroup>
+        </div>
+      </div>
       <div mix={field.group()}>
         <div mix={field()}>
           <label for="rtl-textarea" mix={field.label()}>
             منطقة النص
           </label>
-          <InputGroup>
-            <InputGroupTextarea
+          <div mix={inputGroup()}>
+            <textarea
               id="rtl-textarea"
               name="comment"
               placeholder="اكتب تعليقًا..."
               aria-describedby="rtl-textarea-hint"
+              mix={inputGroup.control()}
             />
-            <InputGroupAddon align="block-end">
-              <InputGroupText mix={fillStyles}>٠/٢٨٠</InputGroupText>
-              <InputGroupButton variant="default" size="sm">
-                نشر
-              </InputGroupButton>
-            </InputGroupAddon>
-          </InputGroup>
+            <div mix={inputGroup.addon({ align: 'block-end' })}>
+              <span mix={[inputGroup.text(), fillStyles]}>٠/٢٨٠</span>
+              <button mix={inputGroup.button({ variant: 'default', size: 'sm' })}>نشر</button>
+            </div>
+          </div>
           <p id="rtl-textarea-hint" mix={field.description()}>
             تذييل موضع أسفل منطقة النص.
           </p>
@@ -785,36 +803,37 @@ export const InputGroupBasic = clientEntry(import.meta.url, function InputGroupB
         <label for="input-group-demo-group" mix={field.label()}>
           Customer (input group)
         </label>
-        <InputGroup>
-          <InputGroupInput id="input-group-demo-group" placeholder="Acme Labs" />
-        </InputGroup>
+        <div mix={inputGroup()}>
+          <input id="input-group-demo-group" placeholder="Acme Labs" mix={inputGroup.control()} />
+        </div>
       </div>
       <div mix={field({ disabled: true })}>
         <label for="input-group-demo-disabled" mix={field.label()}>
           Workspace
         </label>
-        <InputGroup>
-          <InputGroupInput id="input-group-demo-disabled" defaultValue="Acme Labs" disabled />
-          <InputGroupAddon align="inline-end">
-            <InputGroupText>Locked</InputGroupText>
-          </InputGroupAddon>
-        </InputGroup>
+        <div mix={inputGroup()}>
+          <input id="input-group-demo-disabled" defaultValue="Acme Labs" disabled mix={inputGroup.control()} />
+          <div mix={inputGroup.addon({ align: 'inline-end' })}>
+            <span mix={inputGroup.text()}>Locked</span>
+          </div>
+        </div>
       </div>
       <div mix={field({ invalid: true })}>
         <label for="input-group-demo-invalid" mix={field.label()}>
           VAT number
         </label>
-        <InputGroup>
-          <InputGroupInput
+        <div mix={inputGroup()}>
+          <input
             id="input-group-demo-invalid"
             defaultValue="123.456"
             aria-invalid={true}
             aria-describedby="input-group-demo-invalid-error"
+            mix={inputGroup.control()}
           />
-          <InputGroupAddon>
-            <InputGroupText>CHE-</InputGroupText>
-          </InputGroupAddon>
-        </InputGroup>
+          <div mix={inputGroup.addon()}>
+            <span mix={inputGroup.text()}>CHE-</span>
+          </div>
+        </div>
         <FieldError
           id="input-group-demo-invalid-error"
           errors={[{ message: 'Enter all nine digits, such as 123.456.789.' }]}
@@ -832,75 +851,86 @@ export const InputGroupWithAddons = clientEntry(import.meta.url, function InputG
         <label for="input-group-demo-search" mix={field.label()}>
           Search invoices
         </label>
-        <InputGroup>
-          <InputGroupInput id="input-group-demo-search" type="search" placeholder="Number or customer" />
-          <InputGroupAddon>
+        <div mix={inputGroup()}>
+          <input
+            id="input-group-demo-search"
+            type="search"
+            placeholder="Number or customer"
+            mix={inputGroup.control()}
+          />
+          <div mix={inputGroup.addon()}>
             <SearchIcon />
-          </InputGroupAddon>
-        </InputGroup>
+          </div>
+        </div>
       </div>
       <div mix={field()}>
         <label for="input-group-demo-email" mix={field.label()}>
           Billing email
         </label>
-        <InputGroup>
-          <InputGroupInput id="input-group-demo-email" type="email" placeholder="billing@acme.example" />
-          <InputGroupAddon align="inline-end">
+        <div mix={inputGroup()}>
+          <input
+            id="input-group-demo-email"
+            type="email"
+            placeholder="billing@acme.example"
+            mix={inputGroup.control()}
+          />
+          <div mix={inputGroup.addon({ align: 'inline-end' })}>
             <MailIcon />
-          </InputGroupAddon>
-        </InputGroup>
+          </div>
+        </div>
       </div>
       <div mix={field()}>
         <label for="input-group-demo-amount" mix={field.label()}>
           Amount
         </label>
-        <InputGroup>
-          <InputGroupInput id="input-group-demo-amount" inputMode="decimal" placeholder="0.00" />
-          <InputGroupAddon>
-            <InputGroupText>CHF</InputGroupText>
-          </InputGroupAddon>
-          <InputGroupAddon align="inline-end">
-            <InputGroupText>incl. VAT</InputGroupText>
-          </InputGroupAddon>
-        </InputGroup>
+        <div mix={inputGroup()}>
+          <input id="input-group-demo-amount" inputMode="decimal" placeholder="0.00" mix={inputGroup.control()} />
+          <div mix={inputGroup.addon()}>
+            <span mix={inputGroup.text()}>CHF</span>
+          </div>
+          <div mix={inputGroup.addon({ align: 'inline-end' })}>
+            <span mix={inputGroup.text()}>incl. VAT</span>
+          </div>
+        </div>
       </div>
       <div mix={field()}>
         <label for="input-group-demo-reference" mix={field.label()}>
           Reference (block-start)
         </label>
-        <InputGroup>
-          <InputGroupInput id="input-group-demo-reference" placeholder="PO-2026-118" />
-          <InputGroupAddon align="block-start">
-            <InputGroupText>Purchase order</InputGroupText>
+        <div mix={inputGroup()}>
+          <input id="input-group-demo-reference" placeholder="PO-2026-118" mix={inputGroup.control()} />
+          <div mix={inputGroup.addon({ align: 'block-start' })}>
+            <span mix={inputGroup.text()}>Purchase order</span>
             <InfoIcon />
-          </InputGroupAddon>
-        </InputGroup>
+          </div>
+        </div>
       </div>
       <div mix={field()}>
         <label for="input-group-demo-memo" mix={field.label()}>
           Memo (block-end)
         </label>
-        <InputGroup>
-          <InputGroupInput id="input-group-demo-memo" placeholder="Shown on the invoice" />
-          <InputGroupAddon align="block-end">
-            <InputGroupText>Up to 80 characters</InputGroupText>
-          </InputGroupAddon>
-        </InputGroup>
+        <div mix={inputGroup()}>
+          <input id="input-group-demo-memo" placeholder="Shown on the invoice" mix={inputGroup.control()} />
+          <div mix={inputGroup.addon({ align: 'block-end' })}>
+            <span mix={inputGroup.text()}>Up to 80 characters</span>
+          </div>
+        </div>
       </div>
       <div mix={field()}>
         <label for="input-group-demo-iban" mix={field.label()}>
           IBAN
         </label>
-        <InputGroup>
-          <InputGroupInput
+        <div mix={inputGroup()}>
+          <input
             id="input-group-demo-iban"
             placeholder="CH93 0076 2011 6238 5295 7"
             aria-describedby="input-group-demo-iban-hint"
+            mix={inputGroup.control()}
           />
-          <InputGroupAddon align="inline-end">
+          <div mix={inputGroup.addon({ align: 'inline-end' })}>
             <InfoIcon />
-          </InputGroupAddon>
-        </InputGroup>
+          </div>
+        </div>
         <p id="input-group-demo-iban-hint" mix={field.description()}>
           We pay refunds to this account.
         </p>
@@ -909,20 +939,20 @@ export const InputGroupWithAddons = clientEntry(import.meta.url, function InputG
         <label for="input-group-demo-label" mix={field.label()}>
           Label inside the group
         </label>
-        <InputGroup>
-          <InputGroupAddon>
+        <div mix={inputGroup()}>
+          <div mix={inputGroup.addon()}>
             <label for="input-group-demo-label" mix={field.label()}>
               Ref.
             </label>
-          </InputGroupAddon>
-          <InputGroupInput id="input-group-demo-label" placeholder="INV-0042" />
-        </InputGroup>
-        <InputGroup>
-          <InputGroupInput aria-label="Department (optional)" placeholder="Department" />
-          <InputGroupAddon align="inline-end">
-            <InputGroupText>(optional)</InputGroupText>
-          </InputGroupAddon>
-        </InputGroup>
+          </div>
+          <input id="input-group-demo-label" placeholder="INV-0042" mix={inputGroup.control()} />
+        </div>
+        <div mix={inputGroup()}>
+          <input aria-label="Department (optional)" placeholder="Department" mix={inputGroup.control()} />
+          <div mix={inputGroup.addon({ align: 'inline-end' })}>
+            <span mix={inputGroup.text()}>(optional)</span>
+          </div>
+        </div>
       </div>
     </div>
   )
@@ -936,54 +966,52 @@ export const InputGroupWithButtons = clientEntry(import.meta.url, function Input
         <label for="input-group-demo-button-default" mix={field.label()}>
           Coupon
         </label>
-        <InputGroup>
-          <InputGroupInput id="input-group-demo-button-default" placeholder="SPRING26" />
-          <InputGroupAddon>
-            <InputGroupButton>Ghost</InputGroupButton>
-          </InputGroupAddon>
-        </InputGroup>
-        <InputGroup>
-          <InputGroupInput aria-label="Coupon (outline)" />
-          <InputGroupAddon>
-            <InputGroupButton variant="outline">Outline</InputGroupButton>
-          </InputGroupAddon>
-        </InputGroup>
-        <InputGroup>
-          <InputGroupInput aria-label="Coupon (secondary)" />
-          <InputGroupAddon>
-            <InputGroupButton variant="secondary">Secondary</InputGroupButton>
-          </InputGroupAddon>
-        </InputGroup>
-        <InputGroup>
-          <InputGroupInput aria-label="Coupon (at the end)" />
-          <InputGroupAddon align="inline-end">
-            <InputGroupButton variant="secondary">Apply</InputGroupButton>
-          </InputGroupAddon>
-        </InputGroup>
-        <InputGroup>
-          <InputGroupInput aria-label="Attachment name" defaultValue="receipt-0042.pdf" />
-          <InputGroupAddon align="inline-end">
-            <InputGroupButton size="icon-xs" variant="secondary" aria-label="Remove attachment">
+        <div mix={inputGroup()}>
+          <input id="input-group-demo-button-default" placeholder="SPRING26" mix={inputGroup.control()} />
+          <div mix={inputGroup.addon()}>
+            <button mix={inputGroup.button()}>Ghost</button>
+          </div>
+        </div>
+        <div mix={inputGroup()}>
+          <input aria-label="Coupon (outline)" mix={inputGroup.control()} />
+          <div mix={inputGroup.addon()}>
+            <button mix={inputGroup.button({ variant: 'outline' })}>Outline</button>
+          </div>
+        </div>
+        <div mix={inputGroup()}>
+          <input aria-label="Coupon (secondary)" mix={inputGroup.control()} />
+          <div mix={inputGroup.addon()}>
+            <button mix={inputGroup.button({ variant: 'secondary' })}>Secondary</button>
+          </div>
+        </div>
+        <div mix={inputGroup()}>
+          <input aria-label="Coupon (at the end)" mix={inputGroup.control()} />
+          <div mix={inputGroup.addon({ align: 'inline-end' })}>
+            <button mix={inputGroup.button({ variant: 'secondary' })}>Apply</button>
+          </div>
+        </div>
+        <div mix={inputGroup()}>
+          <input aria-label="Attachment name" defaultValue="receipt-0042.pdf" mix={inputGroup.control()} />
+          <div mix={inputGroup.addon({ align: 'inline-end' })}>
+            <button aria-label="Remove attachment" mix={inputGroup.button({ size: 'icon-xs', variant: 'secondary' })}>
               <TrashIcon />
-            </InputGroupButton>
-          </InputGroupAddon>
-        </InputGroup>
-        <InputGroup>
-          <InputGroupInput aria-label="Search with a small button" />
-          <InputGroupAddon align="inline-end">
-            <InputGroupButton size="sm" variant="default">
-              Search
-            </InputGroupButton>
-          </InputGroupAddon>
-        </InputGroup>
-        <InputGroup>
-          <InputGroupInput aria-label="Search with a small icon button" />
-          <InputGroupAddon align="inline-end">
-            <InputGroupButton size="icon-sm" aria-label="Search">
+            </button>
+          </div>
+        </div>
+        <div mix={inputGroup()}>
+          <input aria-label="Search with a small button" mix={inputGroup.control()} />
+          <div mix={inputGroup.addon({ align: 'inline-end' })}>
+            <button mix={inputGroup.button({ size: 'sm', variant: 'default' })}>Search</button>
+          </div>
+        </div>
+        <div mix={inputGroup()}>
+          <input aria-label="Search with a small icon button" mix={inputGroup.control()} />
+          <div mix={inputGroup.addon({ align: 'inline-end' })}>
+            <button aria-label="Search" mix={inputGroup.button({ size: 'icon-sm' })}>
               <SearchIcon />
-            </InputGroupButton>
-          </InputGroupAddon>
-        </InputGroup>
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   )
@@ -1001,32 +1029,35 @@ export const InputGroupCopyLink = clientEntry(import.meta.url, function InputGro
       <label for="input-group-demo-link" mix={field.label()}>
         Invoice link
       </label>
-      <InputGroup>
-        <InputGroupInput
+      <div mix={inputGroup()}>
+        <input
           id="input-group-demo-link"
           readOnly
           defaultValue="https://pay.example/inv/0042"
           aria-describedby="input-group-demo-link-status"
+          mix={inputGroup.control()}
         />
-        <InputGroupAddon align="inline-end">
-          <InputGroupButton
-            size="icon-xs"
+        <div mix={inputGroup.addon({ align: 'inline-end' })}>
+          <button
             aria-label={state === 'copied' ? 'Copied' : 'Copy link'}
-            mix={on('click', async (event, signal) => {
-              let link = event.currentTarget.closest('[data-slot="input-group"]')?.querySelector('input')
-              try {
-                await navigator.clipboard.writeText(link?.value ?? '')
-                state = 'copied'
-              } catch {
-                state = 'failed'
-              }
-              if (!signal.aborted) void handle.update()
-            })}
+            mix={[
+              inputGroup.button({ size: 'icon-xs' }),
+              on('click', async (event, signal) => {
+                let link = event.currentTarget.closest('[data-slot="input-group"]')?.querySelector('input')
+                try {
+                  await navigator.clipboard.writeText(link?.value ?? '')
+                  state = 'copied'
+                } catch {
+                  state = 'failed'
+                }
+                if (!signal.aborted) void handle.update()
+              }),
+            ]}
           >
             {state === 'copied' ? <CheckIcon /> : <CopyIcon />}
-          </InputGroupButton>
-        </InputGroupAddon>
-      </InputGroup>
+          </button>
+        </div>
+      </div>
       <p id="input-group-demo-link-status" role="status" mix={field.description()}>
         {state === 'copied'
           ? 'Copied to the clipboard.'
@@ -1046,102 +1077,120 @@ export const InputGroupWithKbd = clientEntry(import.meta.url, function InputGrou
         <label for="input-group-demo-kbd" mix={field.label()}>
           Command search
         </label>
-        <InputGroup>
-          <InputGroupInput id="input-group-demo-kbd" placeholder="Jump to…" />
-          <InputGroupAddon>
+        <div mix={inputGroup()}>
+          <input id="input-group-demo-kbd" placeholder="Jump to…" mix={inputGroup.control()} />
+          <div mix={inputGroup.addon()}>
             <kbd mix={kbd()}>⌘K</kbd>
-          </InputGroupAddon>
-        </InputGroup>
-        <InputGroup>
-          <InputGroupInput aria-label="Ask the assistant" placeholder="Ask about an invoice…" />
-          <InputGroupAddon align="inline-end">Ask</InputGroupAddon>
-          <InputGroupAddon align="inline-end">
+          </div>
+        </div>
+        <div mix={inputGroup()}>
+          <input aria-label="Ask the assistant" placeholder="Ask about an invoice…" mix={inputGroup.control()} />
+          <div mix={inputGroup.addon({ align: 'inline-end' })}>Ask</div>
+          <div mix={inputGroup.addon({ align: 'inline-end' })}>
             <kbd mix={kbd()}>Tab</kbd>
-          </InputGroupAddon>
-        </InputGroup>
-        <InputGroup>
-          <InputGroupInput aria-label="Copy a reference" placeholder="Reference" />
-          <InputGroupAddon align="inline-end">
+          </div>
+        </div>
+        <div mix={inputGroup()}>
+          <input aria-label="Copy a reference" placeholder="Reference" mix={inputGroup.control()} />
+          <div mix={inputGroup.addon({ align: 'inline-end' })}>
             <kbd mix={kbd.group()}>
               <kbd mix={kbd()}>Ctrl</kbd>
               <kbd mix={kbd()}>C</kbd>
             </kbd>
-          </InputGroupAddon>
-        </InputGroup>
+          </div>
+        </div>
       </div>
       <div mix={field()}>
         <label for="input-group-demo-handle" mix={field.label()}>
           Workspace handle
         </label>
-        <InputGroup>
-          <InputGroupInput
+        <div mix={inputGroup()}>
+          <input
             id="input-group-demo-handle"
             defaultValue="acme-labs"
             aria-describedby="input-group-demo-handle-hint"
+            mix={inputGroup.control()}
           />
-          <InputGroupAddon align="inline-end">
+          <div mix={inputGroup.addon({ align: 'inline-end' })}>
             <span mix={availableStyles}>
               <CheckIcon />
             </span>
-          </InputGroupAddon>
-        </InputGroup>
+          </div>
+        </div>
         <p id="input-group-demo-handle-hint" mix={[field.description(), availableTextStyles]}>
           This handle is available.
         </p>
       </div>
-      <InputGroup>
-        <InputGroupInput type="search" aria-label="Search the documentation" placeholder="Search the documentation" />
-        <InputGroupAddon>
+      <div mix={inputGroup()}>
+        <input
+          type="search"
+          aria-label="Search the documentation"
+          placeholder="Search the documentation"
+          mix={inputGroup.control()}
+        />
+        <div mix={inputGroup.addon()}>
           <SearchIcon />
-        </InputGroupAddon>
-        <InputGroupAddon align="inline-end">12 results</InputGroupAddon>
-      </InputGroup>
-      <InputGroup data-disabled="true">
-        <InputGroupInput type="search" aria-label="Search the archive" placeholder="Search the archive" disabled />
-        <InputGroupAddon>
+        </div>
+        <div mix={inputGroup.addon({ align: 'inline-end' })}>12 results</div>
+      </div>
+      <div data-disabled="true" mix={inputGroup()}>
+        <input
+          type="search"
+          aria-label="Search the archive"
+          placeholder="Search the archive"
+          disabled
+          mix={inputGroup.control()}
+        />
+        <div mix={inputGroup.addon()}>
           <SearchIcon />
-        </InputGroupAddon>
-        <InputGroupAddon align="inline-end">Disabled</InputGroupAddon>
-      </InputGroup>
+        </div>
+        <div mix={inputGroup.addon({ align: 'inline-end' })}>Disabled</div>
+      </div>
       <div mix={columnsStyles}>
         <div mix={field()}>
           <label for="input-group-demo-first" mix={field.label()}>
             First name
           </label>
-          <InputGroup>
-            <InputGroupInput id="input-group-demo-first" placeholder="Ada" autocomplete="given-name" />
-            <InputGroupAddon align="inline-end">
+          <div mix={inputGroup()}>
+            <input id="input-group-demo-first" placeholder="Ada" autocomplete="given-name" mix={inputGroup.control()} />
+            <div mix={inputGroup.addon({ align: 'inline-end' })}>
               <InfoIcon />
-            </InputGroupAddon>
-          </InputGroup>
+            </div>
+          </div>
         </div>
         <div mix={field()}>
           <label for="input-group-demo-last" mix={field.label()}>
             Last name
           </label>
-          <InputGroup>
-            <InputGroupInput id="input-group-demo-last" placeholder="Lovelace" autocomplete="family-name" />
-            <InputGroupAddon align="inline-end">
+          <div mix={inputGroup()}>
+            <input
+              id="input-group-demo-last"
+              placeholder="Lovelace"
+              autocomplete="family-name"
+              mix={inputGroup.control()}
+            />
+            <div mix={inputGroup.addon({ align: 'inline-end' })}>
               <InfoIcon />
-            </InputGroupAddon>
-          </InputGroup>
+            </div>
+          </div>
         </div>
       </div>
       <div mix={field({ disabled: true })}>
         <label for="input-group-demo-loading" mix={field.label()}>
           Company (checking the register)
         </label>
-        <InputGroup data-disabled="true">
-          <InputGroupInput
+        <div data-disabled="true" mix={inputGroup()}>
+          <input
             id="input-group-demo-loading"
             defaultValue="Acme Labs"
             disabled
             aria-describedby="input-group-demo-loading-hint"
+            mix={inputGroup.control()}
           />
-          <InputGroupAddon align="inline-end">
+          <div mix={inputGroup.addon({ align: 'inline-end' })}>
             <Spinner label="Checking" />
-          </InputGroupAddon>
-        </InputGroup>
+          </div>
+        </div>
         <p id="input-group-demo-loading-hint" mix={field.description()}>
           The field opens again once the check is done.
         </p>
@@ -1167,55 +1216,59 @@ export const InputGroupInCard = clientEntry(
                 <label for="input-group-demo-card-email" mix={field.label()}>
                   Email address
                 </label>
-                <InputGroup>
-                  <InputGroupInput
+                <div mix={inputGroup()}>
+                  <input
                     id="input-group-demo-card-email"
                     name="email"
                     type="email"
                     placeholder="billing@acme.example"
                     autocomplete="email"
                     required
+                    mix={inputGroup.control()}
                   />
-                  <InputGroupAddon align="inline-end">
+                  <div mix={inputGroup.addon({ align: 'inline-end' })}>
                     <MailIcon />
-                  </InputGroupAddon>
-                </InputGroup>
+                  </div>
+                </div>
               </div>
               <div mix={field()}>
                 <label for="input-group-demo-card-website" mix={field.label()}>
                   Website
                 </label>
-                <InputGroup>
-                  <InputGroupAddon>
-                    <InputGroupText>https://</InputGroupText>
-                  </InputGroupAddon>
-                  <InputGroupInput
+                <div mix={inputGroup()}>
+                  <div mix={inputGroup.addon()}>
+                    <span mix={inputGroup.text()}>https://</span>
+                  </div>
+                  <input
                     id="input-group-demo-card-website"
                     name="website"
                     placeholder="acme.example"
                     autocomplete="url"
+                    mix={inputGroup.control()}
                   />
-                  <InputGroupAddon align="inline-end">
+                  <div mix={inputGroup.addon({ align: 'inline-end' })}>
                     <LinkIcon />
-                  </InputGroupAddon>
-                </InputGroup>
+                  </div>
+                </div>
               </div>
               <div mix={field()}>
                 <label for="input-group-demo-card-notes" mix={field.label()}>
                   Notes for accounts payable
                 </label>
-                <InputGroup>
-                  <InputGroupTextarea
+                <div mix={inputGroup()}>
+                  <textarea
                     id="input-group-demo-card-notes"
                     name="notes"
                     placeholder="PO numbers, cost centers…"
                     aria-describedby="input-group-demo-card-notes-hint"
-                    mix={tallStyles}
+                    mix={[inputGroup.control(), tallStyles]}
                   />
-                  <InputGroupAddon align="block-end">
-                    <InputGroupText id="input-group-demo-card-notes-hint">Up to 500 characters</InputGroupText>
-                  </InputGroupAddon>
-                </InputGroup>
+                  <div mix={inputGroup.addon({ align: 'block-end' })}>
+                    <span id="input-group-demo-card-notes-hint" mix={inputGroup.text()}>
+                      Up to 500 characters
+                    </span>
+                  </div>
+                </div>
               </div>
             </div>
           </form>
@@ -1247,21 +1300,22 @@ export const InputGroupTextareas = clientEntry(import.meta.url, function InputGr
         <label for="input-group-demo-textarea" mix={field.label()}>
           Note (input group)
         </label>
-        <InputGroup>
-          <InputGroupTextarea id="input-group-demo-textarea" placeholder="Thanks for your order." />
-        </InputGroup>
+        <div mix={inputGroup()}>
+          <textarea id="input-group-demo-textarea" placeholder="Thanks for your order." mix={inputGroup.control()} />
+        </div>
       </div>
       <div mix={field({ invalid: true })}>
         <label for="input-group-demo-textarea-invalid" mix={field.label()}>
           Dispute reason
         </label>
-        <InputGroup>
-          <InputGroupTextarea
+        <div mix={inputGroup()}>
+          <textarea
             id="input-group-demo-textarea-invalid"
             aria-invalid={true}
             aria-describedby="input-group-demo-textarea-invalid-error"
+            mix={inputGroup.control()}
           />
-        </InputGroup>
+        </div>
         <FieldError
           id="input-group-demo-textarea-invalid-error"
           errors={[{ message: 'Tell us what is wrong with the invoice.' }]}
@@ -1271,82 +1325,85 @@ export const InputGroupTextareas = clientEntry(import.meta.url, function InputGr
         <label for="input-group-demo-textarea-disabled" mix={field.label()}>
           Archived note
         </label>
-        <InputGroup>
-          <InputGroupTextarea
+        <div mix={inputGroup()}>
+          <textarea
             id="input-group-demo-textarea-disabled"
             defaultValue="Paid in full on 3 March."
             disabled
+            mix={inputGroup.control()}
           />
-        </InputGroup>
+        </div>
       </div>
       <div mix={field()}>
         <label for="input-group-demo-prompt" mix={field.label()}>
           Question (block-start)
         </label>
-        <InputGroup>
-          <InputGroupTextarea id="input-group-demo-prompt" />
-          <InputGroupAddon align="block-start">
-            <InputGroupText mix={fillStyles}>Ask about this invoice</InputGroupText>
+        <div mix={inputGroup()}>
+          <textarea id="input-group-demo-prompt" mix={inputGroup.control()} />
+          <div mix={inputGroup.addon({ align: 'block-start' })}>
+            <span mix={[inputGroup.text(), fillStyles]}>Ask about this invoice</span>
             <InfoIcon />
-          </InputGroupAddon>
-        </InputGroup>
+          </div>
+        </div>
       </div>
       <div mix={field()}>
         <label for="input-group-demo-reply" mix={field.label()}>
           Reply (block-end)
         </label>
-        <InputGroup>
-          <InputGroupTextarea id="input-group-demo-reply" placeholder="Write a reply…" />
-          <InputGroupAddon align="block-end">
-            <InputGroupText mix={fillStyles}>Replies go to the customer</InputGroupText>
-            <InputGroupButton variant="default" size="icon-xs" aria-label="Send" mix={roundStyles}>
+        <div mix={inputGroup()}>
+          <textarea id="input-group-demo-reply" placeholder="Write a reply…" mix={inputGroup.control()} />
+          <div mix={inputGroup.addon({ align: 'block-end' })}>
+            <span mix={[inputGroup.text(), fillStyles]}>Replies go to the customer</span>
+            <button aria-label="Send" mix={[inputGroup.button({ variant: 'default', size: 'icon-xs' }), roundStyles]}>
               <ArrowUpIcon />
-            </InputGroupButton>
-          </InputGroupAddon>
-        </InputGroup>
+            </button>
+          </div>
+        </div>
       </div>
       <div mix={field()}>
         <label for="input-group-demo-comment" mix={field.label()}>
           Comment (buttons)
         </label>
-        <InputGroup>
-          <InputGroupTextarea id="input-group-demo-comment" placeholder="Share your thoughts…" mix={tallStyles} />
-          <InputGroupAddon align="block-end" mix={addonEndStyles}>
-            <InputGroupButton size="sm">Cancel</InputGroupButton>
-            <InputGroupButton size="sm" variant="default">
-              Post comment
-            </InputGroupButton>
-          </InputGroupAddon>
-        </InputGroup>
+        <div mix={inputGroup()}>
+          <textarea
+            id="input-group-demo-comment"
+            placeholder="Share your thoughts…"
+            mix={[inputGroup.control(), tallStyles]}
+          />
+          <div mix={[inputGroup.addon({ align: 'block-end' }), addonEndStyles]}>
+            <button mix={inputGroup.button({ size: 'sm' })}>Cancel</button>
+            <button mix={inputGroup.button({ size: 'sm', variant: 'default' })}>Post comment</button>
+          </div>
+        </div>
       </div>
       <div mix={field()}>
         <label for="input-group-demo-code" mix={field.label()}>
           Webhook script
         </label>
-        <InputGroup>
-          <InputGroupTextarea
+        <div mix={inputGroup()}>
+          <textarea
             id="input-group-demo-code"
             spellcheck="false"
             placeholder="export default (invoice) => invoice.total"
-            mix={codeStyles}
+            mix={[inputGroup.control(), codeStyles]}
           />
-          <InputGroupAddon align="block-start" mix={ruleBelowStyles}>
-            <InputGroupText mix={[monoStyles, fillStyles]}>
+          <div mix={[inputGroup.addon({ align: 'block-start' }), ruleBelowStyles]}>
+            <span mix={[inputGroup.text(), monoStyles, fillStyles]}>
               <CodeIcon />
               on-paid.js
-            </InputGroupText>
-            <InputGroupButton size="icon-xs" aria-label="Copy the script">
+            </span>
+            <button aria-label="Copy the script" mix={inputGroup.button({ size: 'icon-xs' })}>
               <CopyIcon />
-            </InputGroupButton>
-            <InputGroupButton size="icon-xs" aria-label="Clear the script">
+            </button>
+            <button aria-label="Clear the script" mix={inputGroup.button({ size: 'icon-xs' })}>
               <XIcon />
-            </InputGroupButton>
-          </InputGroupAddon>
-          <InputGroupAddon align="block-end" mix={ruleAboveStyles}>
-            <InputGroupText mix={fillStyles}>Line 1, column 1</InputGroupText>
-            <InputGroupText>JavaScript</InputGroupText>
-          </InputGroupAddon>
-        </InputGroup>
+            </button>
+          </div>
+          <div mix={[inputGroup.addon({ align: 'block-end' }), ruleAboveStyles]}>
+            <span mix={[inputGroup.text(), fillStyles]}>Line 1, column 1</span>
+            <span mix={inputGroup.text()}>JavaScript</span>
+          </div>
+        </div>
       </div>
     </div>
   )
@@ -1361,12 +1418,12 @@ export const InputGroupInButtonGroup = clientEntry(import.meta.url, function Inp
       </label>
       <div mix={buttonGroup()}>
         <div mix={buttonGroup.text()}>https://</div>
-        <InputGroup>
-          <InputGroupInput id="input-group-demo-domain" placeholder="acme" />
-          <InputGroupAddon align="inline-end">
+        <div mix={inputGroup()}>
+          <input id="input-group-demo-domain" placeholder="acme" mix={inputGroup.control()} />
+          <div mix={inputGroup.addon({ align: 'inline-end' })}>
             <InfoIcon />
-          </InputGroupAddon>
-        </InputGroup>
+          </div>
+        </div>
         <div mix={buttonGroup.text()}>.com</div>
       </div>
     </div>
@@ -1382,26 +1439,27 @@ export const InputGroupSearchForm = clientEntry(
   function InputGroupSearchForm(handle: Handle<{ action: string }>) {
     return () => (
       <form role="search" action={handle.props.action} method="get" mix={formStyles}>
-        <InputGroup>
-          <InputGroupInput
+        <div mix={inputGroup()}>
+          <input
             type="search"
             name="q"
             aria-label="Search invoices"
             placeholder="Number or customer"
             required
+            mix={inputGroup.control()}
           />
-          <InputGroupAddon>
+          <div mix={inputGroup.addon()}>
             <SearchIcon />
-          </InputGroupAddon>
-          <InputGroupAddon align="inline-end">
-            <InputGroupButton type="reset" size="icon-xs" aria-label="Clear">
+          </div>
+          <div mix={inputGroup.addon({ align: 'inline-end' })}>
+            <button type="reset" aria-label="Clear" mix={inputGroup.button({ size: 'icon-xs' })}>
               <XIcon />
-            </InputGroupButton>
-            <InputGroupButton type="submit" variant="secondary" name="scope" value="invoices">
+            </button>
+            <button type="submit" name="scope" value="invoices" mix={inputGroup.button({ variant: 'secondary' })}>
               Search
-            </InputGroupButton>
-          </InputGroupAddon>
-        </InputGroup>
+            </button>
+          </div>
+        </div>
       </form>
     )
   },
@@ -1424,25 +1482,28 @@ export const InputGroupCounter = clientEntry(import.meta.url, function InputGrou
         <label for="input-group-demo-counter" mix={field.label()}>
           Message to the customer
         </label>
-        <InputGroup>
-          <InputGroupTextarea
+        <div mix={inputGroup()}>
+          <textarea
             id="input-group-demo-counter"
             name="message"
             aria-invalid={over}
             aria-describedby={
               over ? 'input-group-demo-counter-count input-group-demo-counter-error' : 'input-group-demo-counter-count'
             }
-            mix={on('input', (event) => {
-              length = event.currentTarget.value.length
-              void handle.update()
-            })}
+            mix={[
+              inputGroup.control(),
+              on('input', (event) => {
+                length = event.currentTarget.value.length
+                void handle.update()
+              }),
+            ]}
           />
-          <InputGroupAddon align="block-end">
-            <InputGroupText id="input-group-demo-counter-count">
+          <div mix={inputGroup.addon({ align: 'block-end' })}>
+            <span id="input-group-demo-counter-count" mix={inputGroup.text()}>
               {length}/{limit} characters
-            </InputGroupText>
-          </InputGroupAddon>
-        </InputGroup>
+            </span>
+          </div>
+        </div>
         {over ? (
           <FieldError
             id="input-group-demo-counter-error"
@@ -1464,7 +1525,7 @@ export const InputGroupCustomControl = clientEntry(import.meta.url, function Inp
       <label for="input-group-demo-price" mix={field.label()}>
         Price
       </label>
-      <InputGroup>
+      <div mix={inputGroup()}>
         <label for="input-group-demo-currency" mix={visuallyHiddenStyles}>
           Currency
         </label>
@@ -1473,8 +1534,14 @@ export const InputGroupCustomControl = clientEntry(import.meta.url, function Inp
           <option value="EUR">EUR</option>
           <option value="USD">USD</option>
         </select>
-        <InputGroupInput id="input-group-demo-price" name="price" inputMode="decimal" placeholder="0.00" />
-      </InputGroup>
+        <input
+          id="input-group-demo-price"
+          name="price"
+          inputMode="decimal"
+          placeholder="0.00"
+          mix={inputGroup.control()}
+        />
+      </div>
     </div>
   )
 })

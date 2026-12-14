@@ -32,7 +32,7 @@ import {
   visuallyHidden,
 } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
-import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '#remixcn/ui/input-group.tsx'
+import { inputGroup } from '#remixcn/ui/input-group.tsx'
 
 // A combobox: a text input that filters a list of items to choose from, as
 // Base UI draws it for shadcn/ui, without Base UI.
@@ -1411,7 +1411,7 @@ interface FieldProps extends Omit<
   variant: 'group' | 'chips'
 }
 
-type GroupInputProps = Parameters<typeof InputGroupInput>[0]['props']
+type GroupInputProps = Props<'input'>
 
 const chipsInputRule = css({
   flex: '1 1 4rem',
@@ -1628,7 +1628,8 @@ function ComboboxField(handle: Handle<FieldProps>) {
       readOnly: readOnly || api.readOnly,
       disabled,
       defaultValue: inPopup ? '' : api.initialInput,
-      'data-slot': variant === 'chips' ? 'combobox-chip-input' : 'combobox-input-control',
+      // In the group, inputGroup.control() names the input, so the group draws its ring.
+      'data-slot': variant === 'chips' ? 'combobox-chip-input' : undefined,
       'data-popup-open': open ? '' : undefined,
       'data-pending': running ? undefined : '',
     }
@@ -1680,13 +1681,15 @@ function ComboboxField(handle: Handle<FieldProps>) {
     ]
 
     if (variant === 'group') {
-      return <InputGroupInput {...(attributes as GroupInputProps)} mix={[groupFieldRule, mix, ...behavior]} />
+      return (
+        <input {...(attributes as GroupInputProps)} mix={[inputGroup.control(), groupFieldRule, mix, ...behavior]} />
+      )
     }
     return <input {...(attributes as Props<'input'>)} mix={[chipsInputRule, mix, ...behavior]} />
   }
 }
 
-// The group's slot is combobox-input, so InputGroup's rule for an input beside an addon doesn't
+// The group's slot is combobox-input, so inputGroup.control()'s rule for an input beside an addon doesn't
 // reach this one. It takes the same padding here, as shadcn's group input does.
 const groupFieldRule = css({
   ':where([data-slot="combobox-input"]:has(> [data-align="inline-start"])) > &': { paddingInlineStart: space(1.5) },
@@ -1731,12 +1734,12 @@ export interface ComboboxInputProps extends Omit<
   triggerLabel?: string
   /** The clear button's name (defaults to `'Clear'`). */
   clearLabel?: string
-  /** Addons, such as an InputGroupAddon with an icon. */
+  /** Addons, such as an element with inputGroup.addon() and an icon. */
   children?: RemixNode
 }
 
 /**
- * The text input in an InputGroup, with a chevron that opens the list and an
+ * The text input in an input group, with a chevron that opens the list and an
  * optional clear button. Your `mix`, `class` and `style` go to the group, as
  * shadcn's `className` does, and every other prop to the input. Its id and
  * ARIA props go to the native select until the combobox runs, so a label's
@@ -1760,7 +1763,7 @@ export function ComboboxInput(handle: Handle<ComboboxInputProps>) {
     let inPopup = handle.context.get(ComboboxContent) !== undefined
 
     return (
-      <InputGroup
+      <div
         data-slot="combobox-input"
         data-pending={api.running || inPopup ? undefined : ''}
         data-disabled={disabled ? 'true' : undefined}
@@ -1768,15 +1771,13 @@ export function ComboboxInput(handle: Handle<ComboboxInputProps>) {
         // yours changes, the positioning writes its anchor name on the group again.
         {...(className === undefined ? {} : { class: className })}
         {...(style === undefined ? {} : { style })}
-        mix={[inputGroupRule, mix, ...(inPopup ? [] : [area(api)])]}
+        mix={[inputGroup(), inputGroupRule, mix, ...(inPopup ? [] : [area(api)])]}
       >
         <ComboboxField {...props} variant="group" />
         {showTrigger || showClear ? (
-          <InputGroupAddon align="inline-end">
+          <div mix={inputGroup.addon({ align: 'inline-end' })}>
             {showTrigger ? (
-              <InputGroupButton
-                size="icon-xs"
-                variant="ghost"
+              <button
                 data-slot="combobox-trigger"
                 tabindex={-1}
                 aria-label={triggerLabel}
@@ -1784,16 +1785,20 @@ export function ComboboxInput(handle: Handle<ComboboxInputProps>) {
                 aria-expanded={api.open ? 'true' : 'false'}
                 aria-controls={api.ids.list}
                 disabled={disabled}
-                mix={[triggerButtonRule, triggerPress(api, 'input')]}
+                mix={[
+                  inputGroup.button({ size: 'icon-xs', variant: 'ghost' }),
+                  triggerButtonRule,
+                  triggerPress(api, 'input'),
+                ]}
               >
                 <ChevronDownIcon />
-              </InputGroupButton>
+              </button>
             ) : null}
             {showClear ? <ComboboxClear label={clearLabel} disabled={disabled} /> : null}
-          </InputGroupAddon>
+          </div>
         ) : null}
         {children}
-      </InputGroup>
+      </div>
     )
   }
 }
@@ -1826,15 +1831,14 @@ function ComboboxClear(handle: Handle<{ label: string; disabled: boolean }>) {
     if (!visible) return null
     let { label, disabled } = handle.props
     return (
-      <InputGroupButton
-        size="icon-xs"
-        variant="ghost"
+      <button
         data-slot="combobox-clear"
         data-visible=""
         tabindex={-1}
         aria-label={label}
         disabled={disabled}
         mix={[
+          inputGroup.button({ size: 'icon-xs', variant: 'ghost' }),
           clearRule,
           on<HTMLButtonElement, 'mousedown'>('mousedown', (event) => event.preventDefault()),
           on<HTMLButtonElement, 'click'>('click', (event) => {
@@ -1845,7 +1849,7 @@ function ComboboxClear(handle: Handle<{ label: string; disabled: boolean }>) {
         ]}
       >
         <XIcon />
-      </InputGroupButton>
+      </button>
     )
   }
 }

@@ -10,13 +10,7 @@ import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { badge } from '#remixcn/ui/badge.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '#remixcn/ui/empty.tsx'
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupButton,
-  InputGroupInput,
-  InputGroupTextarea,
-} from '#remixcn/ui/input-group.tsx'
+import { inputGroup } from '#remixcn/ui/input-group.tsx'
 import { item } from '#remixcn/ui/item.tsx'
 import { Spinner } from '#remixcn/ui/spinner.tsx'
 
@@ -209,21 +203,21 @@ const sendStyles = css({ marginInlineStart: 'auto' })
 export function SpinnerInputGroup() {
   return () => (
     <div mix={groupsStyles}>
-      <InputGroup>
-        <InputGroupInput placeholder="Send a message..." aria-label="Message" disabled />
-        <InputGroupAddon align="inline-end">
+      <div mix={inputGroup()}>
+        <input placeholder="Send a message..." aria-label="Message" disabled mix={inputGroup.control()} />
+        <div mix={inputGroup.addon({ align: 'inline-end' })}>
           <Spinner />
-        </InputGroupAddon>
-      </InputGroup>
-      <InputGroup>
-        <InputGroupTextarea placeholder="Send a message..." aria-label="Message" disabled />
-        <InputGroupAddon align="block-end">
+        </div>
+      </div>
+      <div mix={inputGroup()}>
+        <textarea placeholder="Send a message..." aria-label="Message" disabled mix={inputGroup.control()} />
+        <div mix={inputGroup.addon({ align: 'block-end' })}>
           <Spinner decorative /> Validating...
-          <InputGroupButton variant="default" mix={sendStyles}>
+          <button mix={[inputGroup.button({ variant: 'default' }), sendStyles]}>
             <ArrowUpIcon label="Send" />
-          </InputGroupButton>
-        </InputGroupAddon>
-      </InputGroup>
+          </button>
+        </div>
+      </div>
     </div>
   )
 }
