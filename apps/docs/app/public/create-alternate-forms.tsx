@@ -39,7 +39,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '../../../../registry/ui/select.tsx'
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../../../../registry/ui/table.tsx'
+import { table } from '../../../../registry/ui/table.tsx'
 import { textarea } from '../../../../registry/ui/textarea.tsx'
 import { ToggleGroup, ToggleGroupItem, toggleGroupChangeType } from '../../../../registry/ui/toggle-group.tsx'
 import { keptOnCard, underSera } from './create-alternate-preset.ts'
@@ -110,41 +110,40 @@ export const Invoice = clientEntry(import.meta.url, function Invoice(handle: Han
         </CardAction>
       </CardHeader>
       <CardContent>
-        <Table
-          aria-label="Invoice #INV-2847"
-          containerProps={{ role: 'region', 'aria-label': 'Invoice #INV-2847 items', tabIndex: 0 }}
-        >
-          <TableHeader>
-            <TableRow>
-              <TableHead>Item</TableHead>
-              <TableHead mix={styles.numeric}>Qty</TableHead>
-              <TableHead mix={styles.numeric}>Rate</TableHead>
-              <TableHead mix={styles.numeric}>Amount</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {invoiceItems.map((row) => (
-              <TableRow key={row.item}>
-                <TableCell mix={styles.wrap}>{row.item}</TableCell>
-                <TableCell mix={styles.numeric}>{row.qty}</TableCell>
-                <TableCell mix={styles.numeric}>{currency.format(row.unitPrice)}</TableCell>
-                <TableCell mix={styles.numeric}>{currency.format(row.qty * row.unitPrice)}</TableCell>
-              </TableRow>
-            ))}
-            {[
-              { label: 'Subtotal', value: subtotal },
-              { label: 'Tax', value: tax },
-              { label: 'Total Due', value: subtotal + tax },
-            ].map((row) => (
-              <TableRow key={row.label}>
-                <TableHead scope="row" colSpan={3} mix={[styles.numeric, styles.normal]}>
-                  {row.label}
-                </TableHead>
-                <TableCell mix={styles.numeric}>{currency.format(row.value)}</TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+        <div role="region" aria-label="Invoice #INV-2847 items" tabIndex={0} mix={table.container()}>
+          <table aria-label="Invoice #INV-2847" mix={table()}>
+            <thead mix={table.header()}>
+              <tr mix={table.row()}>
+                <th mix={table.head()}>Item</th>
+                <th mix={[table.head(), styles.numeric]}>Qty</th>
+                <th mix={[table.head(), styles.numeric]}>Rate</th>
+                <th mix={[table.head(), styles.numeric]}>Amount</th>
+              </tr>
+            </thead>
+            <tbody mix={table.body()}>
+              {invoiceItems.map((row) => (
+                <tr key={row.item} mix={table.row()}>
+                  <td mix={[table.cell(), styles.wrap]}>{row.item}</td>
+                  <td mix={[table.cell(), styles.numeric]}>{row.qty}</td>
+                  <td mix={[table.cell(), styles.numeric]}>{currency.format(row.unitPrice)}</td>
+                  <td mix={[table.cell(), styles.numeric]}>{currency.format(row.qty * row.unitPrice)}</td>
+                </tr>
+              ))}
+              {[
+                { label: 'Subtotal', value: subtotal },
+                { label: 'Tax', value: tax },
+                { label: 'Total Due', value: subtotal + tax },
+              ].map((row) => (
+                <tr key={row.label} mix={table.row()}>
+                  <th scope="row" colSpan={3} mix={[table.head(), styles.numeric, styles.normal]}>
+                    {row.label}
+                  </th>
+                  <td mix={[table.cell(), styles.numeric]}>{currency.format(row.value)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
         <Status message={message} />
       </CardContent>
       <CardFooter>

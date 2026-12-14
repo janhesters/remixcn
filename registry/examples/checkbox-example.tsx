@@ -21,7 +21,7 @@ import {
   FieldTitle,
 } from '#remixcn/ui/field.tsx'
 import { label } from '#remixcn/ui/label.tsx'
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '#remixcn/ui/table.tsx'
+import { table } from '#remixcn/ui/table.tsx'
 
 // Widths of shadcn's demos, which shrink with a narrow screen.
 const width = (rem: number) => css({ width: `min(100%, ${rem}rem)`, marginInline: 'auto' })
@@ -211,49 +211,51 @@ export const CheckboxSelectAll = clientEntry(
       let some = !all && people.some((person) => selected.has(person.id))
 
       return (
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead mix={styles.selectColumn}>
-                <Checkbox
-                  id="select-all-checkbox"
-                  name="select-all-checkbox"
-                  aria-label="Select all"
-                  checked={all}
-                  indeterminate={some}
-                  mix={on('change', (event) =>
-                    select(
-                      people.map((person) => person.id),
-                      event.currentTarget.checked,
-                    ),
-                  )}
-                />
-              </TableHead>
-              <TableHead>Name</TableHead>
-              <TableHead>Email</TableHead>
-              <TableHead>Role</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {people.map((person) => (
-              <TableRow key={person.id} data-state={selected.has(person.id) ? 'selected' : undefined}>
-                <TableCell>
+        <div mix={table.container()}>
+          <table mix={table()}>
+            <thead mix={table.header()}>
+              <tr mix={table.row()}>
+                <th mix={[table.head(), styles.selectColumn]}>
                   <Checkbox
-                    id={`row-${person.id}-checkbox`}
-                    name="people"
-                    value={person.id}
-                    aria-label={`Select ${person.name}`}
-                    checked={selected.has(person.id)}
-                    mix={on('change', (event) => select([person.id], event.currentTarget.checked))}
+                    id="select-all-checkbox"
+                    name="select-all-checkbox"
+                    aria-label="Select all"
+                    checked={all}
+                    indeterminate={some}
+                    mix={on('change', (event) =>
+                      select(
+                        people.map((person) => person.id),
+                        event.currentTarget.checked,
+                      ),
+                    )}
                   />
-                </TableCell>
-                <TableCell mix={styles.name}>{person.name}</TableCell>
-                <TableCell>{person.email}</TableCell>
-                <TableCell>{person.role}</TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+                </th>
+                <th mix={table.head()}>Name</th>
+                <th mix={table.head()}>Email</th>
+                <th mix={table.head()}>Role</th>
+              </tr>
+            </thead>
+            <tbody mix={table.body()}>
+              {people.map((person) => (
+                <tr key={person.id} data-state={selected.has(person.id) ? 'selected' : undefined} mix={table.row()}>
+                  <td mix={table.cell()}>
+                    <Checkbox
+                      id={`row-${person.id}-checkbox`}
+                      name="people"
+                      value={person.id}
+                      aria-label={`Select ${person.name}`}
+                      checked={selected.has(person.id)}
+                      mix={on('change', (event) => select([person.id], event.currentTarget.checked))}
+                    />
+                  </td>
+                  <td mix={[table.cell(), styles.name]}>{person.name}</td>
+                  <td mix={table.cell()}>{person.email}</td>
+                  <td mix={table.cell()}>{person.role}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )
     }
   },

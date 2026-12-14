@@ -110,6 +110,45 @@ describe('Table and Data Table examples', () => {
     assert.equal(await example(page, 'Paged').locator('[data-page-link="next"]').getAttribute('href'), null)
   })
 
+  it("serve the Table examples' own elements with their slots and names, and scroll a named region from the keyboard, without JavaScript", async (t) => {
+    let { page } = await open(t, { javaScript: 'off', width: 360 })
+    let demo = example(page, 'Demo')
+
+    assert.deepEqual(
+      await demo
+        .locator('[data-slot^="table"]')
+        .evaluateAll((elements) =>
+          [...new Set(elements.map((element) => `${element.localName}:${element.getAttribute('data-slot')}`))].sort(),
+        ),
+      [
+        'caption:table-caption',
+        'div:table-container',
+        'table:table',
+        'tbody:table-body',
+        'td:table-cell',
+        'tfoot:table-footer',
+        'th:table-head',
+        'thead:table-header',
+        'tr:table-row',
+      ],
+    )
+    await demo.getByRole('table', { name: 'A list of your recent invoices.' }).waitFor()
+    assert.equal(await demo.getByRole('rowheader', { name: 'INV001' }).count(), 1)
+
+    let region = example(page, 'Scrolling').getByRole('region', { name: 'Invoices sent per month' })
+    assert.equal(await region.getAttribute('data-slot'), 'table-container')
+    assert.ok(await region.evaluate((element) => element.scrollWidth > element.clientWidth))
+    await region.focus()
+    await page.keyboard.press('ArrowRight')
+    // Without JavaScript the page can't be polled from inside, so read the scroll position a few times.
+    let scrolled = 0
+    for (let read = 0; read < 20 && scrolled === 0; read++) {
+      if (read > 0) await page.waitForTimeout(50)
+      scrolled = await region.evaluate((element) => element.scrollLeft)
+    }
+    assert.ok(scrolled > 0, 'the arrow key scrolls the focused region')
+  })
+
   it('start the controlled and server tables on the page their links name, without JavaScript', async (t) => {
     let { page } = await open(t, { javaScript: 'off' })
     let triggers = await page.locator('[data-columns-menu], [aria-label^="Actions for"]').all()

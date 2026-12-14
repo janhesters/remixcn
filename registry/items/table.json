@@ -2,7 +2,7 @@
   "name": "table",
   "type": "registry:ui",
   "title": "Table",
-  "description": "Native table, caption, header, body, footer, row, head and cell parts in a container that scrolls sideways. No JavaScript needed.",
-  "registryDependencies": ["@remixcn/badge", "@remixcn/button", "@remixcn/dropdown-menu", "@remixcn/icons", "@remixcn/input", "@remixcn/native-select", "@remixcn/styles", "@remixcn/theme"],
+  "description": "Mixins that give the native table, caption, header, body, footer, row, head and cell you render their look, in a container that scrolls sideways. No JavaScript needed.",
+  "registryDependencies": ["@remixcn/badge", "@remixcn/button", "@remixcn/dropdown-menu", "@remixcn/icons", "@remixcn/input", "@remixcn/native-select", "@remixcn/styles", "@remixcn/table-mixins", "@remixcn/theme"],
   "files": [{ "path": "registry/ui/table.tsx", "type": "registry:ui", "target": "@ui/table.tsx" }]
 }

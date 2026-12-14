@@ -38,7 +38,7 @@ import {
 } from '../../../../registry/ui/item.tsx'
 import { NativeSelect, NativeSelectOption } from '../../../../registry/ui/native-select.tsx'
 import { Progress } from '../../../../registry/ui/progress.tsx'
-import { Table, TableBody, TableCell, TableRow } from '../../../../registry/ui/table.tsx'
+import { table } from '../../../../registry/ui/table.tsx'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../../../registry/ui/tabs.tsx'
 import { ToggleGroup, ToggleGroupItem } from '../../../../registry/ui/toggle-group.tsx'
 import { NavCard, PaymentsCard } from './showcase.tsx'
@@ -257,49 +257,51 @@ export function RecentTransactions() {
         </CardAction>
       </CardHeader>
       <CardContent>
-        <Table aria-labelledby="c01-transactions-title">
-          <TableBody>
-            {transactions.map((row) => {
-              let RowIcon = row.icon
-              return (
-                <TableRow key={row.name}>
-                  <TableCell mix={styles.tileCell}>
-                    <div mix={styles.tile}>
-                      <RowIcon />
-                    </div>
-                  </TableCell>
-                  <TableCell>
-                    <div mix={styles.merchant}>
-                      <span mix={styles.merchantName}>{row.name}</span>
-                      <span mix={s.muted}>{row.category}</span>
-                    </div>
-                  </TableCell>
-                  <TableCell mix={styles.when}>{row.when}</TableCell>
-                  <TableCell mix={styles.end}>
-                    <span mix={[s.strong, row.income ? styles.income : undefined]}>{row.amount}</span>
-                  </TableCell>
-                  <TableCell mix={styles.menuCell}>
-                    <DropdownMenu>
-                      <DropdownMenuTrigger
-                        aria-label={`Actions for ${row.name}`}
-                        mix={button({ variant: 'ghost', size: 'icon-sm' })}
-                      >
-                        <EllipsisIcon />
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end">
-                        <DropdownMenuItem>View details</DropdownMenuItem>
-                        <DropdownMenuItem>Add note</DropdownMenuItem>
-                        <DropdownMenuItem>Categorize</DropdownMenuItem>
-                        <DropdownMenuSeparator />
-                        <DropdownMenuItem>Dispute</DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                  </TableCell>
-                </TableRow>
-              )
-            })}
-          </TableBody>
-        </Table>
+        <div mix={table.container()}>
+          <table aria-labelledby="c01-transactions-title" mix={table()}>
+            <tbody mix={table.body()}>
+              {transactions.map((row) => {
+                let RowIcon = row.icon
+                return (
+                  <tr key={row.name} mix={table.row()}>
+                    <td mix={[table.cell(), styles.tileCell]}>
+                      <div mix={styles.tile}>
+                        <RowIcon />
+                      </div>
+                    </td>
+                    <td mix={table.cell()}>
+                      <div mix={styles.merchant}>
+                        <span mix={styles.merchantName}>{row.name}</span>
+                        <span mix={s.muted}>{row.category}</span>
+                      </div>
+                    </td>
+                    <td mix={[table.cell(), styles.when]}>{row.when}</td>
+                    <td mix={[table.cell(), styles.end]}>
+                      <span mix={[s.strong, row.income ? styles.income : undefined]}>{row.amount}</span>
+                    </td>
+                    <td mix={[table.cell(), styles.menuCell]}>
+                      <DropdownMenu>
+                        <DropdownMenuTrigger
+                          aria-label={`Actions for ${row.name}`}
+                          mix={button({ variant: 'ghost', size: 'icon-sm' })}
+                        >
+                          <EllipsisIcon />
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                          <DropdownMenuItem>View details</DropdownMenuItem>
+                          <DropdownMenuItem>Add note</DropdownMenuItem>
+                          <DropdownMenuItem>Categorize</DropdownMenuItem>
+                          <DropdownMenuSeparator />
+                          <DropdownMenuItem>Dispute</DropdownMenuItem>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    </td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
       </CardContent>
     </Card>
   )

@@ -23,7 +23,7 @@ import { Checkbox } from '#remixcn/ui/checkbox.tsx'
 import { label } from '#remixcn/ui/label.tsx'
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '#remixcn/ui/select.tsx'
 import { toast } from '#remixcn/ui/sonner.tsx'
-import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '#remixcn/ui/table.tsx'
+import { table } from '#remixcn/ui/table.tsx'
 import { Tabs, TabsContent, TabsList, TabsTrigger, tabsChangeType } from '#remixcn/ui/tabs.tsx'
 
 import {
@@ -809,90 +809,92 @@ export function DataTable(handle: Handle<{ data: Section[] }>) {
             {announcement}
           </p>
           <div data-slot="data-table" data-running={running ? '' : undefined} mix={styles.frame}>
-            <Table containerProps={{ role: 'region', 'aria-labelledby': captionId, tabIndex: 0 }}>
-              <TableCaption id={captionId} mix={styles.caption}>
-                Document sections
-              </TableCaption>
-              <TableHeader mix={styles.head}>
-                <TableRow>
-                  {current.columns.flatMap((column) => [
-                    <TableHead
-                      key={column.id}
-                      scope="col"
-                      data-column={column.id}
-                      mix={column.align === 'end' ? styles.end : undefined}
-                    >
-                      {column.headerHidden ? <span mix={styles.hidden}>{column.header}</span> : column.header}
-                    </TableHead>,
-                    ...(column.id === 'drag'
-                      ? [
-                          <TableHead key="select" scope="col">
-                            <div mix={styles.center}>
-                              <Checkbox
-                                data-select-page=""
-                                aria-label="Select all rows on this page"
-                                checked={current.pageSelection === 'all'}
-                                indeterminate={current.pageSelection === 'some'}
-                                disabled={!running || pageIds.length === 0}
-                                mix={on('change', (event) => {
-                                  let ids = model().rows.map((row) => row.id)
-                                  void change(withDataTablePageSelected(state, ids, event.currentTarget.checked))
-                                })}
-                              />
-                            </div>
-                          </TableHead>,
-                        ]
-                      : []),
-                  ])}
-                </TableRow>
-              </TableHeader>
-              <TableBody mix={styles.body}>
-                {current.rows.length === 0 ? (
-                  <TableRow>
-                    <TableCell colSpan={current.columns.length + 1} mix={styles.empty}>
-                      No results.
-                    </TableCell>
-                  </TableRow>
-                ) : (
-                  current.rows.map(({ id, row, selected }) => (
-                    <TableRow key={id} data-row-id={id} data-state={selected ? 'selected' : undefined}>
-                      {current.columns.flatMap((column) => {
-                        let content = column.cell
-                          ? column.cell(row, { id, selected, ready: running })
-                          : String(column.value?.(row) ?? '')
-                        let align = column.align === 'end' ? styles.end : undefined
-                        let cell = column.rowHeader ? (
-                          <TableHead key={column.id} scope="row" mix={align}>
-                            {content}
-                          </TableHead>
-                        ) : (
-                          <TableCell key={column.id} mix={align}>
-                            {content}
-                          </TableCell>
-                        )
-                        if (column.id !== 'drag') return [cell]
-                        return [
-                          cell,
-                          <TableCell key="select">
-                            <div mix={styles.center}>
-                              <Checkbox
-                                data-select-row=""
-                                aria-label={`Select ${row.header}`}
-                                checked={selected}
-                                disabled={!running}
-                                mix={on('change', (event) => {
-                                  void change(withDataTableRowSelected(state, id, event.currentTarget.checked))
-                                })}
-                              />
-                            </div>
-                          </TableCell>,
-                        ]
-                      })}
-                    </TableRow>
-                  ))
-                )}
-              </TableBody>
-            </Table>
+            <div role="region" aria-labelledby={captionId} tabIndex={0} mix={table.container()}>
+              <table mix={table()}>
+                <caption id={captionId} mix={[table.caption(), styles.caption]}>
+                  Document sections
+                </caption>
+                <thead mix={[table.header(), styles.head]}>
+                  <tr mix={table.row()}>
+                    {current.columns.flatMap((column) => [
+                      <th
+                        key={column.id}
+                        scope="col"
+                        data-column={column.id}
+                        mix={[table.head(), column.align === 'end' ? styles.end : undefined]}
+                      >
+                        {column.headerHidden ? <span mix={styles.hidden}>{column.header}</span> : column.header}
+                      </th>,
+                      ...(column.id === 'drag'
+                        ? [
+                            <th key="select" scope="col" mix={table.head()}>
+                              <div mix={styles.center}>
+                                <Checkbox
+                                  data-select-page=""
+                                  aria-label="Select all rows on this page"
+                                  checked={current.pageSelection === 'all'}
+                                  indeterminate={current.pageSelection === 'some'}
+                                  disabled={!running || pageIds.length === 0}
+                                  mix={on('change', (event) => {
+                                    let ids = model().rows.map((row) => row.id)
+                                    void change(withDataTablePageSelected(state, ids, event.currentTarget.checked))
+                                  })}
+                                />
+                              </div>
+                            </th>,
+                          ]
+                        : []),
+                    ])}
+                  </tr>
+                </thead>
+                <tbody mix={[table.body(), styles.body]}>
+                  {current.rows.length === 0 ? (
+                    <tr mix={table.row()}>
+                      <td colSpan={current.columns.length + 1} mix={[table.cell(), styles.empty]}>
+                        No results.
+                      </td>
+                    </tr>
+                  ) : (
+                    current.rows.map(({ id, row, selected }) => (
+                      <tr key={id} data-row-id={id} data-state={selected ? 'selected' : undefined} mix={table.row()}>
+                        {current.columns.flatMap((column) => {
+                          let content = column.cell
+                            ? column.cell(row, { id, selected, ready: running })
+                            : String(column.value?.(row) ?? '')
+                          let align = column.align === 'end' ? styles.end : undefined
+                          let cell = column.rowHeader ? (
+                            <th key={column.id} scope="row" mix={[table.head(), align]}>
+                              {content}
+                            </th>
+                          ) : (
+                            <td key={column.id} mix={[table.cell(), align]}>
+                              {content}
+                            </td>
+                          )
+                          if (column.id !== 'drag') return [cell]
+                          return [
+                            cell,
+                            <td key="select" mix={table.cell()}>
+                              <div mix={styles.center}>
+                                <Checkbox
+                                  data-select-row=""
+                                  aria-label={`Select ${row.header}`}
+                                  checked={selected}
+                                  disabled={!running}
+                                  mix={on('change', (event) => {
+                                    void change(withDataTableRowSelected(state, id, event.currentTarget.checked))
+                                  })}
+                                />
+                              </div>
+                            </td>,
+                          ]
+                        })}
+                      </tr>
+                    ))
+                  )}
+                </tbody>
+              </table>
+            </div>
           </div>
           <div data-slot="data-table-footer" mix={styles.footer}>
             <p data-slot="data-table-selection" role="status" mix={styles.summary}>
