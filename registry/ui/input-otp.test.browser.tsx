@@ -1,20 +1,19 @@
 import { css, on, ref } from 'remix/component'
-import type { Handle, RemixNode } from 'remix/component'
+import type { Handle, MixInput, Props, RemixNode } from 'remix/component'
 import { render } from 'remix/component/test'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
+import { mountMixins, serverHtml } from '../../test/mixin-mount.tsx'
 import {
-  InputOTP,
-  InputOTPGroup,
-  InputOTPSeparator,
-  InputOTPSlot,
+  inputOTP,
+  InputOTPChangeEvent,
   onInputOTPChange,
   onInputOTPComplete,
   REGEXP_ONLY_DIGITS,
 } from './input-otp.tsx'
-import type { InputOTPChangeReason, InputOTPProps } from './input-otp.tsx'
+import type { InputOTPChangeReason, InputOTPContextProps, InputOTPInputOptions } from './input-otp.tsx'
 
 function mount(t: TestContext, node: RemixNode) {
   let result = render(node)
@@ -37,21 +36,53 @@ const tokens = {
 // theme.css sizes every box by its border.
 const reset = css({ '&, & *': { boxSizing: 'border-box' } })
 
-function code(props: Omit<InputOTPProps, 'maxLength'> & { maxLength?: number } = {}) {
+/** The Context's props, the input mixin's options and the input's own attributes, in one list. */
+type CodeProps = Partial<Omit<InputOTPContextProps, 'children'>> &
+  InputOTPInputOptions &
+  Omit<Props<'input'>, 'mix' | 'value' | 'defaultValue' | 'placeholder' | 'maxLength'> & {
+    mix?: MixInput<HTMLInputElement>
+  }
+
+/** A six-slot code in two groups, as a caller writes it, with each prop where it belongs. */
+function code({
+  maxLength = 6,
+  value,
+  defaultValue,
+  placeholder,
+  mask,
+  pasteTransformer,
+  tooShortMessage,
+  pushPasswordManagerStrategy,
+  mix,
+  ...input
+}: CodeProps = {}) {
   return (
-    <InputOTP maxLength={6} aria-label="Verification code" {...props}>
-      <InputOTPGroup>
-        <InputOTPSlot index={0} />
-        <InputOTPSlot index={1} />
-        <InputOTPSlot index={2} />
-      </InputOTPGroup>
-      <InputOTPSeparator />
-      <InputOTPGroup>
-        <InputOTPSlot index={3} />
-        <InputOTPSlot index={4} />
-        <InputOTPSlot index={5} />
-      </InputOTPGroup>
-    </InputOTP>
+    <inputOTP.Context
+      maxLength={maxLength}
+      value={value}
+      defaultValue={defaultValue}
+      placeholder={placeholder}
+      mask={mask}
+    >
+      <div mix={inputOTP.root()}>
+        <input
+          aria-label="Verification code"
+          {...(input as Record<string, unknown>)}
+          mix={[inputOTP.input({ pasteTransformer, tooShortMessage, pushPasswordManagerStrategy }), mix]}
+        />
+        <div mix={inputOTP.group()}>
+          <div mix={inputOTP.slot(0)} />
+          <div mix={inputOTP.slot(1)} />
+          <div mix={inputOTP.slot(2)} />
+        </div>
+        <div mix={inputOTP.separator()} />
+        <div mix={inputOTP.group()}>
+          <div mix={inputOTP.slot(3)} />
+          <div mix={inputOTP.slot(4)} />
+          <div mix={inputOTP.slot(5)} />
+        </div>
+      </div>
+    </inputOTP.Context>
   )
 }
 
@@ -67,19 +98,17 @@ function slots(container: Element, index = 0) {
   return [...box.querySelectorAll<HTMLElement>('[data-slot="input-otp-slot"]')]
 }
 
-/** What each slot shows. */
+/** What each slot draws. */
 function shown(container: Element, index = 0) {
   return slots(container, index)
-    .map((slot) => (slot.firstChild?.nodeType === Node.TEXT_NODE ? slot.firstChild.textContent : ''))
+    .map((slot) => slot.dataset.char ?? '')
     .join('|')
 }
 
 /** Which slots are active, and which draws the caret. */
 function marks(container: Element, index = 0) {
   return slots(container, index)
-    .map((slot) =>
-      slot.querySelector('[data-slot="input-otp-caret"]') ? 'caret' : slot.dataset.active === 'true' ? 'on' : '-',
-    )
+    .map((slot) => (slot.hasAttribute('data-caret') ? 'caret' : slot.dataset.active === 'true' ? 'on' : '-'))
     .join(' ')
 }
 
@@ -184,8 +213,8 @@ function ControlledCode(handle: Handle<{ decline?: boolean }>) {
 
 // Changes the code's length, mask, pattern and disabled state from buttons.
 function ChangingCode(handle: Handle) {
-  let props: Omit<InputOTPProps, 'maxLength'> & { maxLength: number } = { maxLength: 6 }
-  let change = (name: string, next: Partial<InputOTPProps>) => (
+  let props: { maxLength: number; mask?: boolean; pattern?: string; disabled?: boolean } = { maxLength: 6 }
+  let change = (name: string, next: Partial<typeof props>) => (
     <button
       type="button"
       data-change={name}
@@ -200,13 +229,16 @@ function ChangingCode(handle: Handle) {
 
   return () => (
     <div>
-      <InputOTP aria-label="Code" {...props}>
-        <InputOTPGroup>
-          {Array.from({ length: props.maxLength }, (_, index) => (
-            <InputOTPSlot key={index} index={index} />
-          ))}
-        </InputOTPGroup>
-      </InputOTP>
+      <inputOTP.Context maxLength={props.maxLength} mask={props.mask}>
+        <div mix={inputOTP.root()}>
+          <input aria-label="Code" pattern={props.pattern} disabled={props.disabled} mix={inputOTP.input()} />
+          <div mix={inputOTP.group()}>
+            {Array.from({ length: props.maxLength }, (_, index) => (
+              <div key={index} mix={inputOTP.slot(index)} />
+            ))}
+          </div>
+        </div>
+      </inputOTP.Context>
       {change('digits', { pattern: REGEXP_ONLY_DIGITS })}
       {change('mask', { mask: true })}
       {change('short', { maxLength: 4 })}
@@ -244,7 +276,7 @@ function SlotRun(handle: Handle<{ from: number; count: number }>) {
   return () => (
     <>
       {Array.from({ length: handle.props.count }, (_, offset) => (
-        <InputOTPSlot key={offset} index={handle.props.from + offset} />
+        <div key={offset} mix={inputOTP.slot(handle.props.from + offset)} />
       ))}
     </>
   )
@@ -256,15 +288,18 @@ function HelperCode(handle: Handle) {
 
   return () => (
     <div>
-      <InputOTP maxLength={count * 2} aria-label="Helper code" defaultValue="12345678">
-        <InputOTPGroup>
-          <SlotRun from={0} count={count} />
-        </InputOTPGroup>
-        <InputOTPSeparator />
-        <InputOTPGroup>
-          <SlotRun from={count} count={count} />
-        </InputOTPGroup>
-      </InputOTP>
+      <inputOTP.Context maxLength={count * 2} defaultValue="12345678">
+        <div mix={inputOTP.root()}>
+          <input aria-label="Helper code" mix={inputOTP.input()} />
+          <div mix={inputOTP.group()}>
+            <SlotRun from={0} count={count} />
+          </div>
+          <div mix={inputOTP.separator()} />
+          <div mix={inputOTP.group()}>
+            <SlotRun from={count} count={count} />
+          </div>
+        </div>
+      </inputOTP.Context>
       <button
         type="button"
         mix={on('click', () => {
@@ -278,7 +313,7 @@ function HelperCode(handle: Handle) {
   )
 }
 
-describe('InputOTP in the browser', () => {
+describe('Input OTP in the browser', () => {
   it('lays one clear input over the slots, which draw its value', async (t) => {
     let { container } = mount(
       t,
@@ -300,7 +335,7 @@ describe('InputOTP in the browser', () => {
       [input.getBoundingClientRect().width, input.getBoundingClientRect().height],
       [box.getBoundingClientRect().width, box.getBoundingClientRect().height],
     )
-    assert.equal(box.hasAttribute('data-pending'), false, 'it runs once the browser renders it')
+    assert.equal(input.hasAttribute('data-pending'), false, 'it runs once the browser renders it')
   })
 
   it('fills the slots as the user types, and marks the slot the caret is in', async (t) => {
@@ -835,22 +870,25 @@ describe('InputOTP in the browser', () => {
 
   it('keeps every slot inside the real input on a narrow screen, wrapping groups only when they cannot shrink further', async (t) => {
     let pairs = (name: string) => (
-      <InputOTP maxLength={6} aria-label={name} defaultValue="123456">
-        <InputOTPGroup>
-          <InputOTPSlot index={0} />
-          <InputOTPSlot index={1} />
-        </InputOTPGroup>
-        <InputOTPSeparator />
-        <InputOTPGroup>
-          <InputOTPSlot index={2} />
-          <InputOTPSlot index={3} />
-        </InputOTPGroup>
-        <InputOTPSeparator />
-        <InputOTPGroup>
-          <InputOTPSlot index={4} />
-          <InputOTPSlot index={5} />
-        </InputOTPGroup>
-      </InputOTP>
+      <inputOTP.Context maxLength={6} defaultValue="123456">
+        <div mix={inputOTP.root()}>
+          <input aria-label={name} mix={inputOTP.input()} />
+          <div mix={inputOTP.group()}>
+            <div mix={inputOTP.slot(0)} />
+            <div mix={inputOTP.slot(1)} />
+          </div>
+          <div mix={inputOTP.separator()} />
+          <div mix={inputOTP.group()}>
+            <div mix={inputOTP.slot(2)} />
+            <div mix={inputOTP.slot(3)} />
+          </div>
+          <div mix={inputOTP.separator()} />
+          <div mix={inputOTP.group()}>
+            <div mix={inputOTP.slot(4)} />
+            <div mix={inputOTP.slot(5)} />
+          </div>
+        </div>
+      </inputOTP.Context>
     )
     let { container } = mount(
       t,
@@ -909,5 +947,150 @@ describe('InputOTP in the browser', () => {
     cleanup()
     assert.ok(signals.every((signal) => signal.aborted))
     await new Promise((resolve) => setTimeout(resolve, 10))
+  })
+})
+
+describe('inputOTP mixins on plain elements', () => {
+  let within = (props: Omit<InputOTPContextProps, 'children'>) => (element: RemixNode) => (
+    <inputOTP.Context {...props}>{element}</inputOTP.Context>
+  )
+
+  it("hydrates the server's input, keeps its value and attributes, and starts running", async (t) => {
+    let element = <input name="code" aria-label="Code" mix={inputOTP.input()} />
+    let html = await serverHtml(element, within({ maxLength: 4, defaultValue: '12' }))
+    assert.match(html, /data-pending="true"/)
+
+    let mounted = await mountMixins<HTMLInputElement>(t, element, {
+      within: within({ maxLength: 4, defaultValue: '12' }),
+      server: true,
+    })
+    await mounted.act(() => {})
+
+    assert.equal(mounted.element.value, '12')
+    assert.equal(mounted.element.maxLength, 4)
+    assert.equal(mounted.element.getAttribute('autocomplete'), 'one-time-code')
+    assert.equal(mounted.element.name, 'code')
+    assert.equal(mounted.element.hasAttribute('data-pending'), false)
+  })
+
+  it('announces each change with a cancelable event, and a canceled change keeps the code', async (t) => {
+    let proposed: string[] = []
+    let mounted = await mountMixins<HTMLInputElement>(
+      t,
+      <input
+        aria-label="Code"
+        mix={[
+          inputOTP.input(),
+          onInputOTPChange((event) => {
+            proposed.push(event.value)
+            assert.ok(event instanceof InputOTPChangeEvent)
+            assert.equal(event.cancelable, true)
+            if (event.value === '19') event.preventDefault()
+          }),
+        ]}
+      />,
+      { within: within({ maxLength: 4 }) },
+    )
+    let input = mounted.element
+
+    await mounted.act(() => {
+      input.focus()
+      typeText(input, '1')
+    })
+    assert.equal(input.value, '1')
+    await mounted.act(() => typeText(input, '9'))
+
+    assert.deepEqual(proposed, ['1', '19'])
+    assert.equal(input.value, '1', 'the input shows the code it kept')
+  })
+
+  it('takes new options without a new setup, and stops its document listeners when it is removed', async (t) => {
+    let signals: AbortSignal[] = []
+    let add = document.addEventListener
+    document.addEventListener = function (
+      this: Document,
+      type: string,
+      listener: EventListenerOrEventListenerObject,
+      options?: boolean | AddEventListenerOptions,
+    ) {
+      if (typeof options === 'object' && options.signal) signals.push(options.signal)
+      return add.call(this, type, listener, options)
+    } as typeof document.addEventListener
+    t.after(() => {
+      document.addEventListener = add
+    })
+
+    let mounted = await mountMixins<HTMLInputElement>(t, <input aria-label="Code" mix={inputOTP.input()} />, {
+      within: within({ maxLength: 6 }),
+    })
+    await mounted.update({
+      element: (
+        <input aria-label="Code" mix={inputOTP.input({ pasteTransformer: (text) => text.replace(/^G-/, '') })} />
+      ),
+    })
+    let input = mounted.element
+    await mounted.act(() => {
+      input.focus()
+      paste(input, 'G-48291')
+    })
+    assert.equal(input.value, '48291')
+    assert.ok(signals.length >= 2)
+
+    await mounted.unmount()
+    assert.ok(signals.every((signal) => signal.aborted))
+  })
+
+  it("draws a slot's character and placeholder from the Context, hidden from assistive technology", async (t) => {
+    let slot = <div mix={inputOTP.slot(1)} />
+    let html = await serverHtml(slot, within({ maxLength: 4, defaultValue: '42' }))
+    assert.match(html, /data-char="2"/)
+    assert.match(html, /aria-hidden="true"/)
+
+    let mounted = await mountMixins(t, slot, { within: within({ maxLength: 4, defaultValue: '42' }), server: true })
+    assert.equal(mounted.element.dataset.char, '2')
+    assert.equal(mounted.element.dataset.index, '1')
+    assert.equal(mounted.element.childNodes.length, 0, 'it draws without children')
+
+    await mounted.update({ element: <div mix={inputOTP.slot(3)} /> })
+    assert.equal(mounted.element.dataset.char, undefined)
+    assert.equal(mounted.element.dataset.index, '3')
+
+    await mounted.update({ within: within({ maxLength: 4, value: '', placeholder: '----' }) })
+    assert.equal(mounted.element.dataset.char, '-')
+    assert.equal(mounted.element.hasAttribute('data-placeholder'), true)
+  })
+
+  it('draws the dash of a separator and the row of a group without children', async (t) => {
+    let inRoot = (element: RemixNode) => <div data-slot="input-otp">{element}</div>
+    let separator = await mountMixins(t, <div mix={inputOTP.separator()} />, { within: inRoot })
+    let group = await mountMixins(t, <div mix={inputOTP.group()} />, { within: inRoot })
+
+    assert.equal(separator.element.getAttribute('aria-hidden'), 'true')
+    assert.equal(getComputedStyle(separator.element, '::after').content, '""')
+    assert.equal(group.element.getAttribute('aria-hidden'), 'true')
+    assert.equal(getComputedStyle(group.element).display, 'grid')
+  })
+
+  it('hides the slots, groups and separators outside a root, where the input stays a plain text box', async (t) => {
+    let { container } = mount(
+      t,
+      <div style={tokens} mix={reset}>
+        <inputOTP.Context maxLength={4} defaultValue="42">
+          <input aria-label="Code" mix={inputOTP.input()} />
+          <div mix={inputOTP.group()}>
+            <div mix={inputOTP.slot(0)} />
+            <div mix={inputOTP.slot(1)} />
+          </div>
+          <div mix={inputOTP.separator()} />
+        </inputOTP.Context>
+      </div>,
+    )
+    let input = otpInput(container)
+
+    assert.equal(getComputedStyle(input).position, 'static')
+    assert.notEqual(getComputedStyle(input).color, 'rgba(0, 0, 0, 0)')
+    for (let part of container.querySelectorAll('[data-slot^="input-otp-"]:not(input)')) {
+      assert.equal(getComputedStyle(part).display, 'none', part.getAttribute('data-slot')!)
+    }
   })
 })

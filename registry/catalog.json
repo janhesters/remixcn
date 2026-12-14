@@ -929,9 +929,7 @@
       "behavior": "https://input-otp.rodz.dev",
       "dependsOn": [
         "theme",
-        "styles",
-        "aria",
-        "icons"
+        "input-otp-mixins"
       ],
       "upstreamImports": [
         "cn",
@@ -2408,6 +2406,18 @@
       ],
       "target": "registry/lib/input-group-mixins.ts",
       "note": "Input Group's own mixins, which registry/ui/input-group.tsx exposes as inputGroup: inputGroup() draws one box around the element you render and focuses its control on a press, and inputGroup.control(), inputGroup.addon(), inputGroup.text() and inputGroup.button() give the input or textarea, the addons, their text and their buttons the group's look."
+    },
+    {
+      "name": "input-otp-mixins",
+      "title": "Input OTP mixins",
+      "kind": "helper",
+      "batch": 6,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/input-otp.tsx",
+      "behavior": "https://input-otp.rodz.dev",
+      "dependsOn": ["styles", "aria", "state"],
+      "upstreamImports": ["cn", "input-otp", "react"],
+      "target": "registry/lib/input-otp-mixins.tsx",
+      "note": "Holds inputOTP and its events, which Input OTP exposes: inputOTP.Context shares the code, its selection and focus, inputOTP.input() makes your native text input the code's one real input, and inputOTP.root(), group(), slot(index) and separator() draw the code on your elements."
     },
     {
       "name": "select-mixins",

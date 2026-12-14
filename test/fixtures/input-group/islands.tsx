@@ -3,11 +3,12 @@
 // ids of their own, and hydrate, so their codes run. The registry examples
 // use fixed ids, so the page can't show them twice.
 import { clientEntry, css, ref } from 'remix/component'
-import type { Handle } from 'remix/component'
+import type { Handle, Props } from 'remix/component'
 
 import { field, FieldError } from '#remixcn/ui/field.tsx'
 import { inputGroup } from '#remixcn/ui/input-group.tsx'
-import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot, REGEXP_ONLY_DIGITS } from '#remixcn/ui/input-otp.tsx'
+import { inputOTP, REGEXP_ONLY_DIGITS } from '#remixcn/ui/input-otp.tsx'
+import type { InputOTPInputOptions } from '#remixcn/ui/input-otp.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { Spinner } from '#remixcn/ui/spinner.tsx'
 
@@ -33,7 +34,7 @@ function SlotRun(handle: Handle<{ from: number; count: number }>) {
   return () => (
     <>
       {Array.from({ length: handle.props.count }, (_, offset) => (
-        <InputOTPSlot key={offset} index={handle.props.from + offset} />
+        <div key={offset} mix={inputOTP.slot(handle.props.from + offset)} />
       ))}
     </>
   )
@@ -42,15 +43,39 @@ function SlotRun(handle: Handle<{ from: number; count: number }>) {
 function SixDigits() {
   return () => (
     <>
-      <InputOTPGroup>
+      <div mix={inputOTP.group()}>
         <SlotRun from={0} count={3} />
-      </InputOTPGroup>
-      <InputOTPSeparator />
-      <InputOTPGroup>
+      </div>
+      <div mix={inputOTP.separator()} />
+      <div mix={inputOTP.group()}>
         <SlotRun from={3} count={3} />
-      </InputOTPGroup>
+      </div>
     </>
   )
+}
+
+interface CodeProps {
+  defaultValue?: string
+  /** The input's own attributes, its id and name among them. */
+  input: Props<'input'>
+  /** A class for the box around the slots. */
+  rootClass?: string
+  options?: InputOTPInputOptions
+}
+
+/** A six-digit code with the input's attributes the caller writes. */
+function Code(handle: Handle<CodeProps>) {
+  return () => {
+    let { defaultValue, input, rootClass, options } = handle.props
+    return (
+      <inputOTP.Context maxLength={6} defaultValue={defaultValue}>
+        <div class={rootClass} mix={inputOTP.root()}>
+          <input {...input} mix={inputOTP.input(options)} />
+          <SixDigits />
+        </div>
+      </inputOTP.Context>
+    )
+  }
 }
 
 /** The same parts in one theme, with ids of their own. */
@@ -124,32 +149,27 @@ export const ThemePanel = clientEntry(
               <label for={id('code')} mix={field.label()}>
                 Verification code
               </label>
-              <InputOTP id={id('code')} maxLength={6} defaultValue="0427" pattern={REGEXP_ONLY_DIGITS}>
-                <SixDigits />
-              </InputOTP>
+              <Code defaultValue="0427" input={{ id: id('code'), pattern: REGEXP_ONLY_DIGITS }} />
             </div>
             <div mix={field({ invalid: true })}>
               <label for={id('code-invalid')} mix={field.label()}>
                 Expired code
               </label>
-              <InputOTP
-                id={id('code-invalid')}
-                maxLength={6}
+              <Code
                 defaultValue="000000"
-                aria-invalid={true}
-                aria-describedby={id('code-invalid-error')}
-              >
-                <SixDigits />
-              </InputOTP>
+                input={{
+                  id: id('code-invalid'),
+                  'aria-invalid': true,
+                  'aria-describedby': id('code-invalid-error'),
+                }}
+              />
               <FieldError id={id('code-invalid-error')} errors={[{ message: 'That code expired.' }]} />
             </div>
             <div mix={field({ disabled: true })}>
               <label for={id('code-disabled')} mix={field.label()}>
                 Used code
               </label>
-              <InputOTP id={id('code-disabled')} maxLength={6} defaultValue="123456" disabled>
-                <SixDigits />
-              </InputOTP>
+              <Code defaultValue="123456" input={{ id: id('code-disabled'), disabled: true }} />
             </div>
           </div>
         </div>
@@ -192,9 +212,7 @@ export const RightToLeft = clientEntry(import.meta.url, function RightToLeft() {
           <label for="rtl-code" mix={field.label()}>
             رمز التحقق
           </label>
-          <InputOTP id="rtl-code" maxLength={6} defaultValue="123" pattern={REGEXP_ONLY_DIGITS}>
-            <SixDigits />
-          </InputOTP>
+          <Code defaultValue="123" input={{ id: 'rtl-code', pattern: REGEXP_ONLY_DIGITS }} />
         </div>
       </div>
     </div>
@@ -222,9 +240,7 @@ export const Overrides = clientEntry(import.meta.url, function Overrides() {
           <label for="override-brand-code" mix={field.label()}>
             Centered code
           </label>
-          <InputOTP id="override-brand-code" maxLength={6} containerClass="centered">
-            <SixDigits />
-          </InputOTP>
+          <Code rootClass="centered" input={{ id: 'override-brand-code' }} />
         </div>
       </div>
       <div mix={narrowStyles}>
@@ -330,38 +346,52 @@ export const PasswordManager = clientEntry(import.meta.url, function PasswordMan
           <label for="badge-room" mix={field.label()}>
             Code with room beside it
           </label>
-          <InputOTP id="badge-room" name="room" maxLength={6} pattern={REGEXP_ONLY_DIGITS}>
-            <SixDigits />
-          </InputOTP>
+          <Code input={{ id: 'badge-room', name: 'room', pattern: REGEXP_ONLY_DIGITS }} />
         </div>
         <div mix={field()}>
           <label for="badge-tight" mix={field.label()}>
             Code in a tight container
           </label>
           <div data-tight="" mix={tightStyles}>
-            <InputOTP id="badge-tight" name="tight" maxLength={6} pattern={REGEXP_ONLY_DIGITS}>
-              <SixDigits />
-            </InputOTP>
+            <Code input={{ id: 'badge-tight', name: 'tight', pattern: REGEXP_ONLY_DIGITS }} />
           </div>
         </div>
         <div mix={field()}>
           <label for="badge-off" mix={field.label()}>
             Code with the strategy off
           </label>
-          <InputOTP
-            id="badge-off"
-            name="off"
-            maxLength={6}
-            pattern={REGEXP_ONLY_DIGITS}
-            pushPasswordManagerStrategy="none"
-          >
-            <SixDigits />
-          </InputOTP>
+          <Code
+            input={{ id: 'badge-off', name: 'off', pattern: REGEXP_ONLY_DIGITS }}
+            options={{ pushPasswordManagerStrategy: 'none' }}
+          />
         </div>
       </div>
       <div>
         <button type="submit" mix={button()}>
           Send codes
+        </button>
+      </div>
+    </form>
+  )
+})
+
+/** The ticket's composition: the input and a group straight inside the Context, without inputOTP.root(). */
+export const WithoutRoot = clientEntry(import.meta.url, function WithoutRoot() {
+  return () => (
+    <form action="/echo" method="post" data-without-root="" mix={panelStyles}>
+      <h3>Without a root</h3>
+      <label for="rootless-code">Verification code</label>
+      <inputOTP.Context maxLength={6}>
+        <input id="rootless-code" name="code" autocomplete="one-time-code" mix={inputOTP.input()} />
+        <div mix={inputOTP.group()}>
+          {[0, 1, 2].map((index) => (
+            <div key={index} mix={inputOTP.slot(index)} />
+          ))}
+        </div>
+      </inputOTP.Context>
+      <div>
+        <button type="submit" mix={button()}>
+          Verify
         </button>
       </div>
     </form>

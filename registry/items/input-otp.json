@@ -3,6 +3,6 @@
   "type": "registry:ui",
   "title": "Input OTP",
   "description": "A one-time code in one native text input, drawn as slots, groups and separators, with pattern filtering, paste and masking.",
-  "registryDependencies": ["@remixcn/aria", "@remixcn/icons", "@remixcn/styles", "@remixcn/theme"],
+  "registryDependencies": ["@remixcn/input-otp-mixins", "@remixcn/theme"],
   "files": [{ "path": "registry/ui/input-otp.tsx", "type": "registry:ui", "target": "@ui/input-otp.tsx" }]
 }

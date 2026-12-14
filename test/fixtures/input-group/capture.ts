@@ -137,6 +137,7 @@ const shots: Shot[] = [
   },
   { name: 'right-to-left-dark', width: desktop, colorScheme: 'dark', clip: '#right-to-left' },
   { name: 'without-script-light', width: desktop, colorScheme: 'light', noScript: true, clip: '#without-script' },
+  { name: 'without-root-light', width: desktop, colorScheme: 'light', noScript: true, clip: '#without-root' },
   {
     name: 'password-manager-badge-light',
     width: desktop,
