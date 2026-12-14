@@ -44,7 +44,8 @@ function example(page: Page, name: string) {
 /**
  * The selector of the popup a trigger opens. Once its client entry runs, a popup renders through a portal into the
  * body (#824), so the trigger names it: a popover by its aria-controls, a tooltip by its aria-describedby, and the
- * fixture's hover cards, whose triggers don't point at them, by the data-card their content carries.
+ * fixture's hover cards, whose triggers don't point at them, by the data-card their content carries, named after
+ * their example.
  */
 async function popupOf(trigger: Locator): Promise<string> {
   let selector = await trigger.evaluate(popupSelector)
@@ -55,12 +56,12 @@ async function popupOf(trigger: Locator): Promise<string> {
 /** The selector of the popup of the example's first trigger of that part. */
 async function popup(page: Page, name: string, part: 'popover' | 'hover-card' | 'tooltip'): Promise<string> {
   let selector = await example(page, name).evaluate((root, part) => {
-    let triggers = [...root.querySelectorAll('[aria-controls], [aria-describedby], [data-slot="hover-card-trigger"]')]
+    if (part === 'hover-card') {
+      let name = root.getAttribute('data-example')
+      return document.querySelector(`[data-card="${name}"]`) ? `[data-card="${name}"]` : null
+    }
+    let triggers = [...root.querySelectorAll('[aria-controls], [aria-describedby]')]
     let selectors = triggers.map((trigger) => {
-      if (part === 'hover-card') {
-        let card = trigger.matches('[data-slot="hover-card-trigger"]') && trigger.closest('[data-example]')
-        return card ? `[data-card="${card.getAttribute('data-example')}"]` : null
-      }
       let ids = (trigger.getAttribute(part === 'popover' ? 'aria-controls' : 'aria-describedby') ?? '').split(' ')
       let id = ids.find((id) => document.getElementById(id)?.matches(`[data-slot="${part}-content"]`))
       return id ? `[id="${id}"]` : null
@@ -72,15 +73,14 @@ async function popup(page: Page, name: string, part: 'popover' | 'hover-card' | 
 }
 
 function popupSelector(element: Element) {
-  if (element.matches('[data-slot="hover-card-trigger"]')) {
-    let card = element.closest('[data-example]')?.getAttribute('data-example')
-    return card ? `[data-card="${card}"]` : null
-  }
   let ids = [element.getAttribute('aria-controls'), element.getAttribute('aria-describedby')].join(' ').split(' ')
   let id = ids.find((id) =>
     document.getElementById(id)?.matches('[data-slot="popover-content"], [data-slot="tooltip-content"]'),
   )
-  return id ? `[id="${id}"]` : null
+  if (id) return `[id="${id}"]`
+  // A hover card's trigger names no card, and may take another role's slot, such as a link styled by button().
+  let card = element.closest('[data-example]')?.getAttribute('data-example')
+  return card && document.querySelector(`[data-card="${card}"]`) ? `[data-card="${card}"]` : null
 }
 
 /** Clicks the example's heading, which closes the popups open on load, then tabs to its first control. */
@@ -198,6 +198,22 @@ describe('Popover, Hover Card and Tooltip examples', () => {
 
       assert.deepEqual(await findAccessibilityViolations(page), [], colorScheme)
     }
+  })
+
+  it('close a hover card that starts open once the pointer leaves its link, and a tooltip that does on a press of its trigger', async (t) => {
+    let { page } = await open(t)
+    let card = await popup(page, 'open-hover-card', 'hover-card')
+    let tooltip = await popup(page, 'open-tooltip', 'tooltip')
+    assert.equal(await isOpen(page, card), true)
+    assert.equal(await isOpen(page, tooltip), true)
+
+    await example(page, 'open-hover-card').getByRole('link', { name: 'Acme Labs' }).hover()
+    assert.equal(await isOpen(page, card), true, 'hovering its link keeps it open')
+    await page.mouse.move(1, 1)
+    await waitOpen(page, card, false)
+
+    await example(page, 'open-tooltip').getByRole('button', { name: 'Archive' }).click()
+    await waitOpen(page, tooltip, false)
   })
 
   it("round a popover with Nova's 10px, and keep an app's --radius-md from before R-1228", async (t) => {
@@ -386,7 +402,7 @@ describe('Popover, Hover Card and Tooltip examples', () => {
     let basic = example(page, 'hover-card-link')
     let content = await popup(page, 'hover-card-link', 'hover-card')
     let link = basic.getByRole('link', { name: '@acme-labs' })
-    let trigger = await box(page, '[data-example="hover-card-link"] [data-slot="hover-card-trigger"]')
+    let trigger = await box(page, '[data-example="hover-card-link"] a[href="#acme-labs"]')
 
     await link.hover()
     await page.locator(`${content}[data-open]`).waitFor()

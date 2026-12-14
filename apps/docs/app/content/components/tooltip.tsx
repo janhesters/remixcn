@@ -4,19 +4,20 @@ import { Code, List, P } from '../../ui.tsx'
 
 export const page = componentPage({
   name: 'tooltip',
-  keywords: ['hint', 'title', 'hover', 'describe', 'help text', 'tooltipTrigger'],
+  keywords: ['hint', 'title', 'hover', 'describe', 'help text', 'tooltip.trigger'],
   usage: `import { button } from '#remixcn/ui/button.tsx'
-import { Tooltip, TooltipContent, TooltipTrigger } from '#remixcn/ui/tooltip.tsx'
+import { tooltip } from '#remixcn/ui/tooltip.tsx'
 
-<Tooltip>
-  <TooltipTrigger mix={button({ variant: 'outline' })}>Archive</TooltipTrigger>
-  <TooltipContent>Moves the invoice to the archive</TooltipContent>
-</Tooltip>`,
+<tooltip.Context>
+  <button type="button" mix={[button({ variant: 'outline' }), tooltip.trigger()]}>Archive</button>
+  <tooltip.Portal><div mix={tooltip.content()}>Moves the invoice to the archive</div></tooltip.Portal>
+</tooltip.Context>`,
   usageNotes: () => (
     <P>
       Keep it to text: a tooltip only describes its trigger, and nothing in it takes focus. Use a Popover for links or
-      buttons. <Code>tooltipTrigger()</Code> makes any focusable element the trigger, such as a link or a button that
-      stays focusable while disabled. A <Code>TooltipProvider</Code> is optional.
+      buttons. <Code>tooltip.trigger()</Code> makes any focusable element the trigger, such as a link or a button that
+      stays focusable while disabled, and stacks with its other mixins. A <Code>tooltip.GroupContext</Code> around
+      several tooltips is optional: it shares their delays and opens the next one at once.
     </P>
   ),
   examples: { module: examples },

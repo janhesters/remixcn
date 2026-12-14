@@ -48,7 +48,7 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from '#remixcn/ui/popover.tsx'
-import { Tooltip, TooltipContent, TooltipTrigger } from '#remixcn/ui/tooltip.tsx'
+import { tooltip } from '#remixcn/ui/tooltip.tsx'
 import { CurrencyPopover } from './dropdown.tsx'
 import { ContainedPopover, InlineFixedPopup } from './contained.tsx'
 import { LinkHoverCard, OpenHoverCard, OpenPopover, OpenTooltip } from './open.tsx'
@@ -411,10 +411,14 @@ export function OverlayExamples(handle: Handle<{ stylesheets: string[]; script: 
               </Popover>
             </Example>
             <Example title="Tooltip" name="server-tooltip" description="Its text still describes the trigger.">
-              <Tooltip>
-                <TooltipTrigger mix={button({ variant: 'outline' })}>Archive</TooltipTrigger>
-                <TooltipContent>Moves the invoice to the archive</TooltipContent>
-              </Tooltip>
+              <tooltip.Context>
+                <button type="button" mix={[button({ variant: 'outline' }), tooltip.trigger()]}>
+                  Archive
+                </button>
+                <tooltip.Portal>
+                  <div mix={tooltip.content()}>Moves the invoice to the archive</div>
+                </tooltip.Portal>
+              </tooltip.Context>
             </Example>
           </div>
         </Section>

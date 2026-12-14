@@ -1,0 +1,8 @@
+{
+  "name": "hover-card-roles",
+  "type": "registry:lib",
+  "title": "Hover card roles",
+  "description": "The behavior of a hover card's trigger and card: mixins that find the card's popup through the Context component you pass, open it on hover and keyboard focus, and place the card against its trigger as a native popover.",
+  "registryDependencies": ["@remixcn/anchor-position", "@remixcn/licenses", "@remixcn/popup"],
+  "files": [{ "path": "registry/lib/hover-card-roles.tsx", "type": "registry:lib", "target": "@lib/hover-card-roles.tsx" }]
+}

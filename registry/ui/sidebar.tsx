@@ -20,8 +20,8 @@ import type { SeparatorProps } from '#remixcn/ui/separator.tsx'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '#remixcn/ui/sheet.tsx'
 import type { SheetContentProps } from '#remixcn/ui/sheet.tsx'
 import { skeleton } from '#remixcn/ui/skeleton.tsx'
-import { Tooltip, TooltipContent, tooltipTrigger } from '#remixcn/ui/tooltip.tsx'
-import type { TooltipContentProps } from '#remixcn/ui/tooltip.tsx'
+import { tooltip as tip } from '#remixcn/ui/tooltip.tsx'
+import type { TooltipContentOptions } from '#remixcn/ui/tooltip.tsx'
 
 // A sidebar is a column of navigation beside the page. SidebarProvider holds
 // two states: whether the sidebar is expanded on a wide screen, and whether
@@ -1234,8 +1234,11 @@ export function sidebarMenuButtonVariants({
   ]
 }
 
-/** The tooltip of a menu button: its text, or the props of TooltipContent with the text as children. */
-export type SidebarMenuButtonTooltip = string | TooltipContentProps
+/** The props of a menu button's tooltip: the tooltip's placement, and its element's props with the text as children. */
+export interface SidebarMenuButtonTooltipProps extends Props<'div'>, TooltipContentOptions {}
+
+/** The tooltip of a menu button: its text, or its props with the text as children. */
+export type SidebarMenuButtonTooltip = string | SidebarMenuButtonTooltipProps
 
 export interface SidebarMenuButtonProps
   extends Omit<Props<'button'>, 'type' | 'role'>, SidebarMenuButtonVariantOptions {
@@ -1271,7 +1274,7 @@ export function SidebarMenuButton(handle: Handle<SidebarMenuButtonProps>) {
       children,
       ...props
     } = handle.props
-    let tip = typeof tooltip === 'string' ? { children: tooltip } : tooltip
+    let shown: SidebarMenuButtonTooltipProps | undefined = typeof tooltip === 'string' ? { children: tooltip } : tooltip
     let shared = {
       'data-slot': 'sidebar-menu-button',
       'data-sidebar': 'menu-button',
@@ -1280,7 +1283,7 @@ export function SidebarMenuButton(handle: Handle<SidebarMenuButtonProps>) {
       'data-active': isActive ? '' : undefined,
     }
     // The label names the row; the tooltip only shows it, so it describes nothing.
-    let showsTip = tip ? tooltipTrigger({ describe: false }) : undefined
+    let showsTip = shown ? tip.trigger({ describe: false }) : undefined
 
     let row =
       href === undefined ? (
@@ -1298,14 +1301,38 @@ export function SidebarMenuButton(handle: Handle<SidebarMenuButtonProps>) {
           {children}
         </a>
       )
-    if (!tip) return row
+    if (!shown) return row
 
     let iconsOnly = provider.state === 'collapsed' && !provider.isMobile && part?.collapsible === 'icon'
+    let {
+      side = part?.side === 'right' ? 'left' : 'right',
+      align = 'center',
+      sideOffset,
+      alignOffset,
+      collisionPadding,
+      collisionBoundary,
+      collisionAvoidance,
+      anchor,
+      mix: tipMix,
+      ...tipProps
+    } = shown
+    let placement = {
+      side,
+      align,
+      sideOffset,
+      alignOffset,
+      collisionPadding,
+      collisionBoundary,
+      collisionAvoidance,
+      anchor,
+    }
     return (
-      <Tooltip disabled={!iconsOnly}>
+      <tip.Context disabled={!iconsOnly}>
         {row}
-        <TooltipContent side={part?.side === 'right' ? 'left' : 'right'} align="center" aria-hidden="true" {...tip} />
-      </Tooltip>
+        <tip.Portal>
+          <div aria-hidden="true" {...tipProps} mix={[tip.content(placement), tipMix]} />
+        </tip.Portal>
+      </tip.Context>
     )
   }
 }

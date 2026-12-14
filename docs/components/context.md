@@ -57,11 +57,11 @@ Context
 
 ### `ContextTrigger`
 
-An outline Button, size `sm`, with `hoverCardTrigger()`: `delay` 10 and `closeDelay` 100, as in shadcn. It shows "8% context", or "Context" without a positive limit, and sets `data-over-limit` once the tokens used pass the limit, also while the share still rounds to 100.
+An outline Button, size `sm`, with `hoverCard.trigger()`: `delay` 10 and `closeDelay` 100, as in shadcn. It shows "8% context", or "Context" without a positive limit, and sets `data-over-limit` once the tokens used pass the limit, also while the share still rounds to 100.
 
 ### `ContextContent`
 
-A `HoverCardContent` that stacks its parts. It takes the Hover Card's placement props.
+A `<div>` with `hoverCard.content()` that stacks its parts, inside `hoverCard.Portal`. It takes the Hover Card's placement options as props.
 
 ### `ContextContentHeader`, `ContextContentBody`, `ContextUsageRow`, `ContextContentFooter`
 
@@ -75,7 +75,7 @@ The header shows the title, the model, "used / limit" (or "used / ?") and a Prog
 
 | Upstream | RemixCN | Notes |
 | --- | --- | --- |
-| `HoverCard` with `HoverCardTrigger` rendered as an outline `Button`, `delay={10}`, `closeDelay={100}` | `Context` and `ContextTrigger` | `hoverCardTrigger()` replaces `render` |
+| `HoverCard` with `HoverCardTrigger` rendered as an outline `Button`, `delay={10}`, `closeDelay={100}` | `Context` and `ContextTrigger` | `hoverCard.trigger()` replaces `render` |
 | `HoverCardContent` with the used tokens, the limit and `Progress aria-label="Context used"` | `ContextContent` and `ContextContentHeader` | The bar stops at 100; the text says how far past the limit |
 | The AI SDK Elements parts named in the migration prompt: `ContextContentBody`, `ContextContentFooter` and the usage parts | `ContextContentBody`, `ContextUsageRow`, `ContextContentFooter` | One row part with a `kind` in place of a part per kind |
 | `percent` computed by the caller | `getContextPercent()` | Unknown limits show "Context" and no bar |

@@ -51,7 +51,7 @@ Or compose the parts:
 
 ## Behavior
 
-- **In a paragraph.** Every part renders phrasing content (`span`, `a`, `button`, `q`), so a citation sits inside a `<p>`. A `<div>`, such as `HoverCardContent`, would end the paragraph in the server's HTML, so the card is a span made a hover card with `hoverCardContent()`.
+- **In a paragraph.** Every part renders phrasing content (`span`, `a`, `button`, `q`), so a citation sits inside a `<p>`. A `<div>` would end the paragraph in the server's HTML, so the card is a span made a hover card with `hoverCard.content()`, left in place without `hoverCard.Portal`.
 - **Pointer and keyboard.** The card opens 10ms after the pointer rests on the chip, or at once on keyboard focus, and stays while the pointer or focus is on it. Tab moves from the chip into the card's links. Escape closes it and returns focus to the chip.
 - **Mouse.** A click on a linked chip follows its link at once, also after Escape closed the card, since resting the pointer on the chip already shows the card.
 - **Touch and pen.** Hover Card never opens on touch, so a tap would only follow the link. Here the first tap or pen press on a linked chip opens the card, without leaving the page, and a second one follows the chip's link, as on many touch screens. A tap elsewhere closes it. The chip tells them apart by the `pointerType` of the press before the click; a click from the keyboard follows the link.
@@ -63,8 +63,8 @@ Or compose the parts:
 | Upstream | RemixCN | Notes |
 | --- | --- | --- |
 | `HoverCard` | `InlineCitationCard` | Holds the open state, so a tap can open it |
-| `HoverCardTrigger render={<Button variant="secondary" size="xs" />}`, `delay={10}`, `closeDelay={100}` | `InlineCitationCardTrigger` with `button()` and `hoverCardTrigger()` | A link, not a button, so it works without JavaScript; the label counts extra sources as AI SDK Elements does |
-| `HoverCardContent className="w-64"` | `InlineCitationCardBody`, a span | Hover Card's look in phrasing content, `18rem` wide within the room on screen |
+| `HoverCardTrigger render={<Button variant="secondary" size="xs" />}`, `delay={10}`, `closeDelay={100}` | `InlineCitationCardTrigger` with `button()` and `hoverCard.trigger()` | A link, not a button, so it works without JavaScript; the label counts extra sources as AI SDK Elements does |
+| `HoverCardContent className="w-64"` | `InlineCitationCardBody`, a span with `hoverCard.content()` | Hover Card's look in phrasing content, `18rem` wide within the room on screen |
 | Title, description and link | `InlineCitationSource` | |
 | AI SDK Elements' `InlineCitationQuote` | `InlineCitationQuote` | A `<q>`, not a `<blockquote>`, for the paragraph |
 | AI SDK Elements' carousel parts | Not ported | The card lists every source instead |

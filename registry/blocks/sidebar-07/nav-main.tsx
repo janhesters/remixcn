@@ -18,7 +18,7 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
 } from '#remixcn/ui/sidebar.tsx'
-import { Tooltip, TooltipContent, tooltipTrigger } from '#remixcn/ui/tooltip.tsx'
+import { tooltip } from '#remixcn/ui/tooltip.tsx'
 
 export interface NavMainItem {
   title: string
@@ -55,9 +55,9 @@ export function NavMain(handle: Handle<{ items: NavMainItem[] }>) {
         <SidebarMenu aria-labelledby="nav-platform">
           {handle.props.items.map((item) => (
             <SidebarMenuItem key={item.title}>
-              <Tooltip disabled={!iconsOnly}>
+              <tooltip.Context disabled={!iconsOnly}>
                 <details open={item.isActive} mix={styles.section}>
-                  <summary mix={[sidebarMenuButtonVariants(), tooltipTrigger({ describe: false })]}>
+                  <summary mix={[sidebarMenuButtonVariants(), tooltip.trigger({ describe: false })]}>
                     <item.icon />
                     <span>{item.title}</span>
                     <ChevronRightIcon />
@@ -72,10 +72,12 @@ export function NavMain(handle: Handle<{ items: NavMainItem[] }>) {
                     ))}
                   </SidebarMenuSub>
                 </details>
-                <TooltipContent side="right" aria-hidden="true">
-                  {item.title}
-                </TooltipContent>
-              </Tooltip>
+                <tooltip.Portal>
+                  <div aria-hidden="true" mix={tooltip.content({ side: 'right' })}>
+                    {item.title}
+                  </div>
+                </tooltip.Portal>
+              </tooltip.Context>
             </SidebarMenuItem>
           ))}
         </SidebarMenu>

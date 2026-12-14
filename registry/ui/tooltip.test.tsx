@@ -2,7 +2,9 @@ import { renderToString } from 'remix/component/server'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger, tooltipTrigger } from './tooltip.tsx'
+import { button } from '#remixcn/ui/button.tsx'
+
+import { tooltip } from './tooltip.tsx'
 
 /** Reads the attributes of every tag that has `marker` among its attributes. */
 function tags(html: string, marker: string) {
@@ -19,38 +21,43 @@ function attributes(html: string, marker: string) {
 }
 
 describe('Tooltip on the server', () => {
-  it('describes its trigger with the hidden content, so the description works before any script', async () => {
+  it('describes your trigger with the hidden content, so the description works before any script', async () => {
     let html = await renderToString(
-      <Tooltip>
-        <TooltipTrigger>Archive</TooltipTrigger>
-        <TooltipContent>Moves the invoice to the archive</TooltipContent>
-      </Tooltip>,
+      <tooltip.Context>
+        <button aria-label="Archive" mix={[button({ variant: 'ghost', size: 'icon' }), tooltip.trigger()]}>
+          A
+        </button>
+        <tooltip.Portal>
+          <div mix={tooltip.content({ side: 'top' })}>Archive invoice</div>
+        </tooltip.Portal>
+      </tooltip.Context>,
     )
-    let trigger = attributes(html, 'data-slot="tooltip-trigger"')
+    let trigger = attributes(html, 'aria-label="Archive"')
     let content = attributes(html, 'data-slot="tooltip-content"')
-    let arrow = attributes(html, 'data-slot="tooltip-arrow"')
 
-    assert.equal(trigger.get('type'), 'button')
+    assert.equal(trigger.get('data-slot'), 'button', "the button's own slot stays")
     assert.ok(content.get('id'))
     assert.equal(trigger.get('aria-describedby'), content.get('id'))
+    for (let name of ['aria-haspopup', 'aria-controls', 'aria-expanded', 'popovertarget']) {
+      assert.ok(!trigger.has(name), `the trigger carries no ${name}: a press never opens a tooltip`)
+    }
     assert.equal(content.get('role'), 'tooltip')
     assert.equal(content.get('popover'), 'manual')
     assert.ok(content.has('data-closed'))
     assert.ok(!content.has('data-open'))
-    assert.equal(arrow.get('aria-hidden'), 'true')
-    assert.match(html, /Moves the invoice to the archive/)
+    assert.match(html, /<div [^>]*>Archive invoice<\/div>/, 'the content holds only your text')
   })
 
   it('renders closed until the browser shows it, also when open or open by default', async () => {
     for (let node of [
-      <Tooltip open>
-        <TooltipTrigger>Archive</TooltipTrigger>
-        <TooltipContent>Archive</TooltipContent>
-      </Tooltip>,
-      <Tooltip defaultOpen>
-        <TooltipTrigger>Archive</TooltipTrigger>
-        <TooltipContent>Archive</TooltipContent>
-      </Tooltip>,
+      <tooltip.Context open>
+        <button mix={tooltip.trigger()}>Archive</button>
+        <div mix={tooltip.content()}>Archive</div>
+      </tooltip.Context>,
+      <tooltip.Context defaultOpen>
+        <button mix={tooltip.trigger()}>Archive</button>
+        <div mix={tooltip.content()}>Archive</div>
+      </tooltip.Context>,
     ]) {
       let html = await renderToString(node)
       assert.ok(!attributes(html, 'tooltip-trigger').has('data-popup-open'))
@@ -58,42 +65,54 @@ describe('Tooltip on the server', () => {
     }
   })
 
-  it("keeps the caller's descriptions and ids, and gives every instance its own", async () => {
+  it("keeps the caller's descriptions, and gives every instance its own", async () => {
     let html = await renderToString(
-      <TooltipProvider delay={200}>
+      <tooltip.GroupContext delay={200}>
         <p id="shortcut">Shortcut: A</p>
-        <Tooltip>
-          <TooltipTrigger aria-describedby="shortcut" id="archive">
-            Archive
-          </TooltipTrigger>
-          <TooltipContent id="archive-tip">Moves the invoice to the archive</TooltipContent>
-        </Tooltip>
-        <Tooltip>
-          <TooltipTrigger>Delete</TooltipTrigger>
-          <TooltipContent>Deletes the draft</TooltipContent>
-        </Tooltip>
-        <Tooltip>
-          <TooltipTrigger>Send</TooltipTrigger>
-          <TooltipContent>Sends the reminder</TooltipContent>
-        </Tooltip>
-      </TooltipProvider>,
+        {['Archive', 'Delete', 'Send'].map((label) => (
+          <tooltip.Context key={label}>
+            <button aria-describedby={label === 'Archive' ? 'shortcut' : undefined} mix={tooltip.trigger()}>
+              {label}
+            </button>
+            <div mix={tooltip.content()}>{label} the invoice</div>
+          </tooltip.Context>
+        ))}
+      </tooltip.GroupContext>,
     )
     let ids = tags(html, 'data-slot="tooltip-trigger"').map((trigger) => trigger.get('aria-describedby'))
+    let contents = tags(html, 'data-slot="tooltip-content"').map((content) => content.get('id'))
 
-    assert.equal(ids[0], 'shortcut archive-tip')
-    assert.ok(html.includes('id="archive-tip"'))
-    assert.equal(new Set(ids).size, 3)
-    for (let id of ids.slice(1)) assert.ok(html.includes(`id="${id}"`), `no content with id ${id}`)
+    assert.equal(ids[0], `shortcut ${contents[0]}`)
+    assert.deepEqual(ids.slice(1), contents.slice(1))
+    assert.equal(new Set(contents).size, 3)
   })
 
-  it('describes a link or any other trigger through tooltipTrigger()', async () => {
+  it("keeps the content's own id, inside the Portal too, and the trigger names it", async () => {
     let html = await renderToString(
-      <Tooltip>
-        <a href="/terms" mix={tooltipTrigger()}>
+      <tooltip.Context>
+        <button aria-describedby="shortcut" mix={tooltip.trigger()}>
+          Archive
+        </button>
+        <tooltip.Portal>
+          <div id="archive-tip" mix={tooltip.content()}>
+            Moves the invoice to the archive
+          </div>
+        </tooltip.Portal>
+      </tooltip.Context>,
+    )
+
+    assert.equal(attributes(html, 'data-slot="tooltip-content"').get('id'), 'archive-tip')
+    assert.equal(attributes(html, 'data-slot="tooltip-trigger"').get('aria-describedby'), 'shortcut archive-tip')
+  })
+
+  it('describes a link or any other trigger', async () => {
+    let html = await renderToString(
+      <tooltip.Context>
+        <a href="/terms" mix={tooltip.trigger()}>
           Payment terms
         </a>
-        <TooltipContent>Net 30 for every customer</TooltipContent>
-      </Tooltip>,
+        <div mix={tooltip.content()}>Net 30 for every customer</div>
+      </tooltip.Context>,
     )
     let link = attributes(html, 'href="/terms"')
 
@@ -105,31 +124,32 @@ describe('Tooltip on the server', () => {
     let html = await renderToString(
       <div>
         <p id="unread">3 unread</p>
-        <Tooltip>
-          <a href="/inbox" aria-describedby="unread" mix={tooltipTrigger({ describe: false })}>
+        <tooltip.Context>
+          <a href="/inbox" aria-describedby="unread" mix={tooltip.trigger({ describe: false })}>
             Inbox
           </a>
-          <TooltipContent>Inbox</TooltipContent>
-        </Tooltip>
-        <Tooltip>
-          <TooltipTrigger describe={false}>Archive</TooltipTrigger>
-          <TooltipContent>Archive</TooltipContent>
-        </Tooltip>
+          <div aria-hidden="true" mix={tooltip.content()}>
+            Inbox
+          </div>
+        </tooltip.Context>
+        <tooltip.Context>
+          <button mix={tooltip.trigger({ describe: false })}>Archive</button>
+          <div mix={tooltip.content()}>Archive</div>
+        </tooltip.Context>
       </div>,
     )
-    let [link, button] = tags(html, 'data-slot="tooltip-trigger"')
+    let [link, archive] = tags(html, 'data-slot="tooltip-trigger"')
 
     assert.equal(link?.get('aria-describedby'), 'unread')
-    assert.ok(!button?.has('aria-describedby'))
-    assert.ok(!button?.has('describe'))
+    assert.ok(!archive?.has('aria-describedby'))
   })
 
   it('marks the trigger of a disabled tooltip', async () => {
     let html = await renderToString(
-      <Tooltip disabled>
-        <TooltipTrigger>Archive</TooltipTrigger>
-        <TooltipContent>Archive</TooltipContent>
-      </Tooltip>,
+      <tooltip.Context disabled>
+        <button mix={tooltip.trigger()}>Archive</button>
+        <div mix={tooltip.content()}>Archive</div>
+      </tooltip.Context>,
     )
 
     assert.ok(attributes(html, 'tooltip-trigger').has('data-trigger-disabled'))

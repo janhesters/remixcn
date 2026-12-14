@@ -12,7 +12,7 @@ import { button } from '#remixcn/ui/button.tsx'
 import { ButtonGroup } from '#remixcn/ui/button-group.tsx'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '#remixcn/ui/input-group.tsx'
 import { kbd } from '#remixcn/ui/kbd.tsx'
-import { Tooltip, TooltipContent, TooltipTrigger } from '#remixcn/ui/tooltip.tsx'
+import { tooltip } from '#remixcn/ui/tooltip.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const rowStyles = css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: space(2) })
@@ -140,22 +140,30 @@ export const KbdTooltip = clientEntry(import.meta.url, function KbdTooltip() {
   return () => (
     <div mix={tooltipRowStyles}>
       <ButtonGroup>
-        <Tooltip>
-          <TooltipTrigger mix={button({ variant: 'outline' })}>Save</TooltipTrigger>
-          <TooltipContent>
-            Save Changes <kbd mix={kbd()}>S</kbd>
-          </TooltipContent>
-        </Tooltip>
-        <Tooltip>
-          <TooltipTrigger mix={button({ variant: 'outline' })}>Print</TooltipTrigger>
-          <TooltipContent>
-            Print Document{' '}
-            <kbd mix={kbd.group()}>
-              <kbd mix={kbd()}>Ctrl</kbd>
-              <kbd mix={kbd()}>P</kbd>
-            </kbd>
-          </TooltipContent>
-        </Tooltip>
+        <tooltip.Context>
+          <button type="button" mix={[button({ variant: 'outline' }), tooltip.trigger()]}>
+            Save
+          </button>
+          <tooltip.Portal>
+            <div mix={tooltip.content()}>
+              Save Changes <kbd mix={kbd()}>S</kbd>
+            </div>
+          </tooltip.Portal>
+        </tooltip.Context>
+        <tooltip.Context>
+          <button type="button" mix={[button({ variant: 'outline' }), tooltip.trigger()]}>
+            Print
+          </button>
+          <tooltip.Portal>
+            <div mix={tooltip.content()}>
+              Print Document{' '}
+              <kbd mix={kbd.group()}>
+                <kbd mix={kbd()}>Ctrl</kbd>
+                <kbd mix={kbd()}>P</kbd>
+              </kbd>
+            </div>
+          </tooltip.Portal>
+        </tooltip.Context>
       </ButtonGroup>
     </div>
   )

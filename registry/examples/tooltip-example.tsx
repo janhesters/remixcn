@@ -9,7 +9,7 @@ import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { kbd } from '#remixcn/ui/kbd.tsx'
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger, tooltipTrigger } from '#remixcn/ui/tooltip.tsx'
+import { tooltip } from '#remixcn/ui/tooltip.tsx'
 
 // Each example is a client entry, so its tooltips run in the browser. Without
 // it, every trigger still has its description.
@@ -65,12 +65,16 @@ function CopyIcon(handle: Handle<IconProps>) {
 /** A tooltip that describes its button. */
 export const TooltipBasic = clientEntry(import.meta.url, function TooltipBasic() {
   return () => (
-    <Tooltip>
-      <TooltipTrigger mix={outline}>Hover</TooltipTrigger>
-      <TooltipContent>
-        <p mix={textStyles}>Add to library</p>
-      </TooltipContent>
-    </Tooltip>
+    <tooltip.Context>
+      <button type="button" mix={[outline, tooltip.trigger()]}>
+        Hover
+      </button>
+      <tooltip.Portal>
+        <div mix={tooltip.content()}>
+          <p mix={textStyles}>Add to library</p>
+        </div>
+      </tooltip.Portal>
+    </tooltip.Context>
   )
 })
 
@@ -79,12 +83,16 @@ export const TooltipSides = clientEntry(import.meta.url, function TooltipSides()
   return () => (
     <div mix={rowStyles}>
       {(['left', 'top', 'bottom', 'right'] as const).map((side) => (
-        <Tooltip key={side}>
-          <TooltipTrigger mix={[outline, fitStyles]}>{side}</TooltipTrigger>
-          <TooltipContent side={side}>
-            <p mix={textStyles}>Add to library</p>
-          </TooltipContent>
-        </Tooltip>
+        <tooltip.Context key={side}>
+          <button type="button" mix={[outline, fitStyles, tooltip.trigger()]}>
+            {side}
+          </button>
+          <tooltip.Portal>
+            <div mix={tooltip.content({ side })}>
+              <p mix={textStyles}>Add to library</p>
+            </div>
+          </tooltip.Portal>
+        </tooltip.Context>
       ))}
     </div>
   )
@@ -93,14 +101,20 @@ export const TooltipSides = clientEntry(import.meta.url, function TooltipSides()
 /** A keyboard shortcut in the tooltip of an icon button, which aria-label names. */
 export const TooltipWithKeyboard = clientEntry(import.meta.url, function TooltipWithKeyboard() {
   return () => (
-    <Tooltip>
-      <TooltipTrigger aria-label="Save" mix={button({ variant: 'outline', size: 'icon-sm' })}>
+    <tooltip.Context>
+      <button
+        type="button"
+        aria-label="Save"
+        mix={[button({ variant: 'outline', size: 'icon-sm' }), tooltip.trigger()]}
+      >
         <SaveIcon />
-      </TooltipTrigger>
-      <TooltipContent>
-        Save Changes <kbd mix={kbd()}>S</kbd>
-      </TooltipContent>
-    </Tooltip>
+      </button>
+      <tooltip.Portal>
+        <div mix={tooltip.content()}>
+          Save Changes <kbd mix={kbd()}>S</kbd>
+        </div>
+      </tooltip.Portal>
+    </tooltip.Context>
   )
 })
 
@@ -110,14 +124,16 @@ export const TooltipWithKeyboard = clientEntry(import.meta.url, function Tooltip
  */
 export const TooltipDisabled = clientEntry(import.meta.url, function TooltipDisabled() {
   return () => (
-    <Tooltip>
-      <button disabled mix={[button({ variant: 'outline', focusableWhenDisabled: true }), tooltipTrigger()]}>
+    <tooltip.Context>
+      <button disabled mix={[button({ variant: 'outline', focusableWhenDisabled: true }), tooltip.trigger()]}>
         Disabled
       </button>
-      <TooltipContent>
-        <p mix={textStyles}>This feature is currently unavailable</p>
-      </TooltipContent>
-    </Tooltip>
+      <tooltip.Portal>
+        <div mix={tooltip.content()}>
+          <p mix={textStyles}>This feature is currently unavailable</p>
+        </div>
+      </tooltip.Portal>
+    </tooltip.Context>
   )
 })
 
@@ -146,10 +162,14 @@ export const TooltipRtl = clientEntry(import.meta.url, function TooltipRtl() {
       {sideRows.map((row) => (
         <div key={row.join()} mix={centeredRowStyles}>
           {row.map((side) => (
-            <Tooltip key={side}>
-              <TooltipTrigger mix={outline}>{arabic[side]}</TooltipTrigger>
-              <TooltipContent side={side}>{arabic.content}</TooltipContent>
-            </Tooltip>
+            <tooltip.Context key={side}>
+              <button type="button" mix={[outline, tooltip.trigger()]}>
+                {arabic[side]}
+              </button>
+              <tooltip.Portal>
+                <div mix={tooltip.content({ side })}>{arabic.content}</div>
+              </tooltip.Portal>
+            </tooltip.Context>
           ))}
         </div>
       ))}
@@ -160,37 +180,49 @@ export const TooltipRtl = clientEntry(import.meta.url, function TooltipRtl() {
 /** An icon button names its action with aria-label; the tooltip describes it. */
 export const TooltipWithIcon = clientEntry(import.meta.url, function TooltipWithIcon() {
   return () => (
-    <Tooltip>
-      <TooltipTrigger aria-label="Payment status" mix={button({ variant: 'ghost', size: 'icon' })}>
+    <tooltip.Context>
+      <button
+        type="button"
+        aria-label="Payment status"
+        mix={[button({ variant: 'ghost', size: 'icon' }), tooltip.trigger()]}
+      >
         <InfoIcon />
-      </TooltipTrigger>
-      <TooltipContent>Paid invoices turn green within a day</TooltipContent>
-    </Tooltip>
+      </button>
+      <tooltip.Portal>
+        <div mix={tooltip.content()}>Paid invoices turn green within a day</div>
+      </tooltip.Portal>
+    </tooltip.Context>
   )
 })
 
 /** Long text wraps at 20rem, and never past the room on screen. */
 export const TooltipLongContent = clientEntry(import.meta.url, function TooltipLongContent() {
   return () => (
-    <Tooltip>
-      <TooltipTrigger mix={outline}>Late fees</TooltipTrigger>
-      <TooltipContent>
-        A late fee of 2% is added to an invoice 14 days after it's due. To waive it, open the invoice and choose Waive
-        fee before you send the next reminder.
-      </TooltipContent>
-    </Tooltip>
+    <tooltip.Context>
+      <button type="button" mix={[outline, tooltip.trigger()]}>
+        Late fees
+      </button>
+      <tooltip.Portal>
+        <div mix={tooltip.content()}>
+          A late fee of 2% is added to an invoice 14 days after it's due. To waive it, open the invoice and choose Waive
+          fee before you send the next reminder.
+        </div>
+      </tooltip.Portal>
+    </tooltip.Context>
   )
 })
 
 /** A native link as the trigger. It navigates as always; touch never opens the tooltip. */
 export const TooltipOnLink = clientEntry(import.meta.url, function TooltipOnLink() {
   return () => (
-    <Tooltip>
-      <a href="#payment-terms" mix={[button({ variant: 'link' }), tooltipTrigger()]}>
+    <tooltip.Context>
+      <a href="#payment-terms" mix={[button({ variant: 'link' }), tooltip.trigger()]}>
         Payment terms
       </a>
-      <TooltipContent>Read the terms every customer agreed to</TooltipContent>
-    </Tooltip>
+      <tooltip.Portal>
+        <div mix={tooltip.content()}>Read the terms every customer agreed to</div>
+      </tooltip.Portal>
+    </tooltip.Context>
   )
 })
 
@@ -201,15 +233,19 @@ const updatedStyles = css({ margin: 0, opacity: 0.8 })
 /** Structured text in the tooltip. It stays text: nothing in a tooltip takes focus. */
 export const TooltipFormatted = clientEntry(import.meta.url, function TooltipFormatted() {
   return () => (
-    <Tooltip>
-      <TooltipTrigger mix={outline}>Status</TooltipTrigger>
-      <TooltipContent>
-        <div mix={formattedStyles}>
-          <p mix={statusStyles}>Paid</p>
-          <p mix={updatedStyles}>Last updated 2 hours ago</p>
+    <tooltip.Context>
+      <button type="button" mix={[outline, tooltip.trigger()]}>
+        Status
+      </button>
+      <tooltip.Portal>
+        <div mix={tooltip.content()}>
+          <div mix={formattedStyles}>
+            <p mix={statusStyles}>Paid</p>
+            <p mix={updatedStyles}>Last updated 2 hours ago</p>
+          </div>
         </div>
-      </TooltipContent>
-    </Tooltip>
+      </tooltip.Portal>
+    </tooltip.Context>
   )
 })
 
@@ -225,18 +261,24 @@ export const TooltipToolbar = clientEntry(import.meta.url, function TooltipToolb
   ] as const
 
   return () => (
-    <TooltipProvider delay={400}>
+    <tooltip.GroupContext delay={400}>
       <div role="group" aria-label="Invoice actions" mix={rowStyles}>
         {actions.map(([label, description, ActionIcon]) => (
-          <Tooltip key={label}>
-            <TooltipTrigger aria-label={label} mix={button({ variant: 'ghost', size: 'icon' })}>
+          <tooltip.Context key={label}>
+            <button
+              type="button"
+              aria-label={label}
+              mix={[button({ variant: 'ghost', size: 'icon' }), tooltip.trigger()]}
+            >
               <ActionIcon />
-            </TooltipTrigger>
-            <TooltipContent side="bottom">{description}</TooltipContent>
-          </Tooltip>
+            </button>
+            <tooltip.Portal>
+              <div mix={tooltip.content({ side: 'bottom' })}>{description}</div>
+            </tooltip.Portal>
+          </tooltip.Context>
         ))}
       </div>
-    </TooltipProvider>
+    </tooltip.GroupContext>
   )
 })
 
@@ -258,10 +300,14 @@ export const TooltipTrackCursor = clientEntry(import.meta.url, function TooltipT
   return () => (
     <div mix={[rowStyles, trackingRowStyles]}>
       {followed.map(([axis, label]) => (
-        <Tooltip key={axis} trackCursorAxis={axis}>
-          <TooltipTrigger mix={[outline, trackingAreaStyles]}>{label}</TooltipTrigger>
-          <TooltipContent>Follows the pointer</TooltipContent>
-        </Tooltip>
+        <tooltip.Context key={axis} trackCursorAxis={axis}>
+          <button type="button" mix={[outline, trackingAreaStyles, tooltip.trigger()]}>
+            {label}
+          </button>
+          <tooltip.Portal>
+            <div mix={tooltip.content()}>Follows the pointer</div>
+          </tooltip.Portal>
+        </tooltip.Context>
       ))}
     </div>
   )

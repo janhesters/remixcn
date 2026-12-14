@@ -59,7 +59,7 @@ import { Separator } from '../../../../registry/ui/separator.tsx'
 import { skeleton } from '../../../../registry/ui/skeleton.tsx'
 import { Spinner } from '../../../../registry/ui/spinner.tsx'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../../../registry/ui/tabs.tsx'
-import { Tooltip, TooltipContent, TooltipTrigger } from '../../../../registry/ui/tooltip.tsx'
+import { tooltip } from '../../../../registry/ui/tooltip.tsx'
 import {
   CheckIcon,
   CircleCheckIcon,
@@ -319,18 +319,22 @@ export const CodespacesCard = clientEntry(import.meta.url, function CodespacesCa
                   <ItemDescription>Your workspaces in the cloud</ItemDescription>
                 </ItemContent>
                 <ItemActions>
-                  <Tooltip>
-                    <TooltipTrigger
+                  <tooltip.Context>
+                    <button
+                      type="button"
                       aria-label="New codespace"
                       mix={[
                         button({ variant: 'ghost', size: 'icon-sm' }),
                         say.on('A codespace on main starts in an app. This preview starts nothing.'),
+                        tooltip.trigger(),
                       ]}
                     >
                       <PlusIcon />
-                    </TooltipTrigger>
-                    <TooltipContent side="bottom">Create a codespace on main</TooltipContent>
-                  </Tooltip>
+                    </button>
+                    <tooltip.Portal>
+                      <div mix={tooltip.content({ side: 'bottom' })}>Create a codespace on main</div>
+                    </tooltip.Portal>
+                  </tooltip.Context>
                   <DropdownMenu>
                     <DropdownMenuTrigger
                       aria-label="Codespace options"

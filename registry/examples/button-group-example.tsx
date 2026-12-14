@@ -62,7 +62,7 @@ import {
 } from '#remixcn/ui/popover.tsx'
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '#remixcn/ui/select.tsx'
 import { textarea } from '#remixcn/ui/textarea.tsx'
-import { Tooltip, TooltipContent, tooltipTrigger } from '#remixcn/ui/tooltip.tsx'
+import { tooltip } from '#remixcn/ui/tooltip.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const stackStyles = css({
@@ -477,12 +477,14 @@ export const ButtonGroupNested = clientEntry(import.meta.url, function ButtonGro
       <ButtonGroup>
         <InputGroup>
           <InputGroupInput aria-label="Message" placeholder="Send a message..." />
-          <Tooltip>
-            <InputGroupAddon align="inline-end" mix={tooltipTrigger()}>
+          <tooltip.Context>
+            <InputGroupAddon align="inline-end" mix={tooltip.trigger()}>
               <AudioLinesIcon />
             </InputGroupAddon>
-            <TooltipContent>Voice Mode</TooltipContent>
-          </Tooltip>
+            <tooltip.Portal>
+              <div mix={tooltip.content()}>Voice Mode</div>
+            </tooltip.Portal>
+          </tooltip.Context>
         </InputGroup>
       </ButtonGroup>
     </ButtonGroup>
@@ -549,7 +551,7 @@ export const ButtonGroupInputGroup = clientEntry(import.meta.url, function Butto
             disabled={voiceEnabled}
           />
           <InputGroupAddon align="inline-end">
-            <Tooltip>
+            <tooltip.Context>
               <InputGroupButton
                 size="icon-xs"
                 aria-label="Voice Mode"
@@ -557,7 +559,7 @@ export const ButtonGroupInputGroup = clientEntry(import.meta.url, function Butto
                 data-active={voiceEnabled ? 'true' : 'false'}
                 mix={[
                   voiceStyles,
-                  tooltipTrigger({ describe: false }),
+                  tooltip.trigger({ describe: false }),
                   on('click', () => {
                     voiceEnabled = !voiceEnabled
                     handle.update()
@@ -566,8 +568,10 @@ export const ButtonGroupInputGroup = clientEntry(import.meta.url, function Butto
               >
                 <AudioLinesIcon />
               </InputGroupButton>
-              <TooltipContent>Voice Mode</TooltipContent>
-            </Tooltip>
+              <tooltip.Portal>
+                <div mix={tooltip.content()}>Voice Mode</div>
+              </tooltip.Portal>
+            </tooltip.Context>
           </InputGroupAddon>
         </InputGroup>
       </ButtonGroup>

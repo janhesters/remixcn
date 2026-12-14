@@ -18,7 +18,7 @@ import {
   PopoverTrigger,
 } from '#remixcn/ui/popover.tsx'
 import { toast } from '#remixcn/ui/sonner.tsx'
-import { Tooltip, TooltipContent, tooltipTrigger } from '#remixcn/ui/tooltip.tsx'
+import { tooltip } from '#remixcn/ui/tooltip.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 // shadcn's frame: a column up to 24rem wide, with room above and below.
@@ -340,16 +340,18 @@ export const BubbleTooltip = clientEntry(import.meta.url, function BubbleTooltip
       <Bubble align="end">
         <BubbleContent>Yes, removed it from the registry.</BubbleContent>
         <BubbleReactions>
-          <Tooltip>
+          <tooltip.Context>
             <button
               type="button"
               aria-label="Read"
-              mix={[button({ variant: 'ghost', size: 'icon-xs' }), tooltipTrigger()]}
+              mix={[button({ variant: 'ghost', size: 'icon-xs' }), tooltip.trigger()]}
             >
               <CheckIcon />
             </button>
-            <TooltipContent>Read on Jan 5, 2026 at 4:32 PM</TooltipContent>
-          </Tooltip>
+            <tooltip.Portal>
+              <div mix={tooltip.content()}>Read on Jan 5, 2026 at 4:32 PM</div>
+            </tooltip.Portal>
+          </tooltip.Context>
         </BubbleReactions>
       </Bubble>
     </div>

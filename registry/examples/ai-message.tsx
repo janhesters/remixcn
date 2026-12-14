@@ -15,7 +15,7 @@ import { codeBlock, CodeBlockContent } from '#remixcn/ui/code-block.tsx'
 import type { CodeBlockCopyOptions } from '#remixcn/ui/code-block.tsx'
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupTextarea } from '#remixcn/ui/input-group.tsx'
 import { Message, MessageContent, MessageFooter } from '#remixcn/ui/message.tsx'
-import { Tooltip, TooltipContent, tooltipTrigger } from '#remixcn/ui/tooltip.tsx'
+import { tooltip } from '#remixcn/ui/tooltip.tsx'
 
 /** Who wrote the message: the person, or the agent that replies. */
 export type AiMessageRole = 'user' | 'assistant'
@@ -281,7 +281,7 @@ export function AiMessageAction(handle: Handle<AiMessageActionProps>) {
     let { label, variant = 'ghost', size = 'icon-sm', focusableWhenDisabled, mix, children, ...props } = handle.props
 
     return (
-      <Tooltip>
+      <tooltip.Context>
         <button
           {...props}
           aria-label={label}
@@ -289,13 +289,15 @@ export function AiMessageAction(handle: Handle<AiMessageActionProps>) {
             button({ variant, size, focusableWhenDisabled }),
             pressedStyles,
             mix,
-            tooltipTrigger({ describe: false }),
+            tooltip.trigger({ describe: false }),
           ]}
         >
           {children}
         </button>
-        <TooltipContent>{label}</TooltipContent>
-      </Tooltip>
+        <tooltip.Portal>
+          <div mix={tooltip.content()}>{label}</div>
+        </tooltip.Portal>
+      </tooltip.Context>
     )
   }
 }
@@ -415,7 +417,7 @@ export function AiMessage(handle: Handle<AiMessageProps>) {
           {hasFooter ? (
             <MessageFooter mix={user ? userFooterStyles : replyFooterStyles}>
               {copy ? (
-                <Tooltip>
+                <tooltip.Context>
                   <AiMessageCopyButton
                     value={text}
                     resetKey={replies}
@@ -423,10 +425,12 @@ export function AiMessage(handle: Handle<AiMessageProps>) {
                     aria-label={words.copy}
                     copiedLabel={words.copied}
                     failedLabel={words.copyFailed}
-                    mix={tooltipTrigger({ describe: false })}
+                    mix={tooltip.trigger({ describe: false })}
                   />
-                  <TooltipContent>{words.copy}</TooltipContent>
-                </Tooltip>
+                  <tooltip.Portal>
+                    <div mix={tooltip.content()}>{words.copy}</div>
+                  </tooltip.Portal>
+                </tooltip.Context>
               ) : null}
               {showEdit ? (
                 <AiMessageAction

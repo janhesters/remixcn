@@ -22,7 +22,7 @@ import {
 } from '#remixcn/ui/sidebar.tsx'
 import type { SidebarProps } from '#remixcn/ui/sidebar.tsx'
 import { Switch } from '#remixcn/ui/switch.tsx'
-import { Tooltip, TooltipContent, tooltipTrigger } from '#remixcn/ui/tooltip.tsx'
+import { tooltip } from '#remixcn/ui/tooltip.tsx'
 
 import {
   ArchiveIcon,
@@ -292,13 +292,13 @@ export function AppSidebar(handle: Handle<SidebarProps>) {
                   <SidebarMenu aria-label="Folders">
                     {data.folders.map((folder) => (
                       <SidebarMenuItem key={folder.title}>
-                        <Tooltip disabled={sidebar.isMobile}>
+                        <tooltip.Context disabled={sidebar.isMobile}>
                           <SidebarMenuButton
                             isActive={folder === active}
                             aria-current={folder === active ? 'true' : undefined}
                             mix={[
                               styles.folder,
-                              tooltipTrigger({ describe: false }),
+                              tooltip.trigger({ describe: false }),
                               on('click', () => {
                                 active = folder
                                 handle.update()
@@ -309,10 +309,12 @@ export function AppSidebar(handle: Handle<SidebarProps>) {
                             <folder.icon />
                             <span>{folder.title}</span>
                           </SidebarMenuButton>
-                          <TooltipContent side="right" align="center" aria-hidden="true">
-                            {folder.title}
-                          </TooltipContent>
-                        </Tooltip>
+                          <tooltip.Portal>
+                            <div aria-hidden="true" mix={tooltip.content({ side: 'right', align: 'center' })}>
+                              {folder.title}
+                            </div>
+                          </tooltip.Portal>
+                        </tooltip.Context>
                       </SidebarMenuItem>
                     ))}
                   </SidebarMenu>
