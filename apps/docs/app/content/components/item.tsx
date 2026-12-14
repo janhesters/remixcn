@@ -4,23 +4,23 @@ import { Code, List, P } from '../../ui.tsx'
 
 export const page = componentPage({
   name: 'item',
-  keywords: ['row', 'list item', 'media', 'list', 'itemVariants'],
+  keywords: ['row', 'list item', 'media', 'list'],
   usage: `import { button } from '#remixcn/ui/button.tsx'
-import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from '#remixcn/ui/item.tsx'
+import { item } from '#remixcn/ui/item.tsx'
 
-<ItemGroup aria-label="Customers">
-  <Item variant="outline">
-    <ItemContent>
-      <ItemTitle>Acme Labs</ItemTitle>
-      <ItemDescription>3 open invoices</ItemDescription>
-    </ItemContent>
-    <ItemActions><button mix={button({ size: 'sm' })}>Remind</button></ItemActions>
-  </Item>
-</ItemGroup>`,
+<div role="list" aria-label="Customers" mix={item.group()}>
+  <div role="listitem" mix={item({ variant: 'outline' })}>
+    <div mix={item.content()}>
+      <div mix={item.title()}>Acme Labs</div>
+      <p mix={item.description()}>3 open invoices</p>
+    </div>
+    <div mix={item.actions()}><button mix={button({ size: 'sm' })}>Remind</button></div>
+  </div>
+</div>`,
   usageNotes: () => (
     <P>
-      For a row that is one link, use <Code>itemVariants()</Code> on a native <Code>{'<a>'}</Code>. In a group, wrap it
-      in an element with <Code>role="listitem"</Code>, since a link can't be a list item itself.
+      For a row that is one link, use <Code>item()</Code> on a native <Code>{'<a>'}</Code>. In a group, wrap it in an
+      element with <Code>role="listitem"</Code>, since a link can't be a list item itself.
     </P>
   ),
   examples: {
@@ -44,7 +44,10 @@ import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle }
   keyboard: [['Tab, Enter', 'Reach and follow a link row, or the actions of a row.']],
   accessibility: () => (
     <List>
-      <li>A group is a list and its items are list items, on the server too.</li>
+      <li>
+        Give a group <Code>role="list"</Code> and each item <Code>role="listitem"</Code> when they form a list. A link
+        row keeps its link role inside an element that has <Code>role="listitem"</Code>.
+      </li>
       <li>
         Give a decorative image <Code>alt=""</Code>: the title says what it is.
       </li>

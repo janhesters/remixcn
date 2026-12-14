@@ -31,6 +31,7 @@ From a checkout of this repository, copy each file below to the same path in you
 | `registry/ui/textarea.tsx` | `app/ui/public/components/ui/textarea.tsx` |
 | `registry/lib/aria.ts` | `app/ui/public/lib/aria.ts` |
 | `registry/lib/icons.tsx` | `app/ui/public/lib/icons.tsx` |
+| `registry/lib/separator-mixins.ts` | `app/ui/public/lib/separator-mixins.ts` |
 | `registry/lib/styles.ts` | `app/ui/public/lib/styles.ts` |
 | `registry/lib/theme.css` | `app/ui/public/lib/theme.css` |
 | `LICENSE` | `app/ui/public/lib/remixcn/LICENSE` |

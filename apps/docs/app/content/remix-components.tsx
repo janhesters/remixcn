@@ -39,10 +39,12 @@ export const page: DocsPage = {
     <>
       <Section {...sections.model}>
         <P>
-          Every part is a Remix 3 component from <Code>remix/component</Code>: a function that gets a{' '}
-          <Code>handle</Code> and returns a render function. The server renders it to HTML, and in the browser it runs
-          inside the client entry that renders it. <Code>node_modules/remix/guides/04-rendering-ui.md</Code> and{' '}
-          <Code>05-interactivity.md</Code> in your app explain the model.
+          Most entries are mixins for the elements you render, such as <Code>{'<hr mix={separator()} />'}</Code>. A part
+          that holds the state its pieces share, or renders several elements, is a Remix 3 component from{' '}
+          <Code>remix/component</Code>: a function that gets a <Code>handle</Code> and returns a render function. The
+          server renders it to HTML, and in the browser it runs inside the client entry that renders it.{' '}
+          <Code>node_modules/remix/guides/04-rendering-ui.md</Code> and <Code>05-interactivity.md</Code> in your app
+          explain the model.
         </P>
       </Section>
       <Section {...sections.props}>
@@ -92,6 +94,25 @@ import { button } from '#remixcn/ui/button.tsx'
           link keeps its role and navigation while it looks like a button,{' '}
           <Code>{'<a href="/invoices" mix={button()}>'}</Code>. This is where shadcn uses <Code>asChild</Code>.
         </P>
+        <P>
+          An entry with several roles gives a mixin for each, such as Item's. The mixins add the look and the slot, and
+          you write the roles and the heading level:
+        </P>
+        <Snippet
+          title="TSX"
+          code={`import { item } from '#remixcn/ui/item.tsx'
+
+<div role="list" mix={item.group()}>
+  <div role="listitem">
+    <a href="/plans/pro" mix={item({ variant: 'outline' })}>
+      <div mix={item.content()}>
+        <h4 mix={item.title()}>Pro</h4>
+      </div>
+    </a>
+  </div>
+</div>`}
+          label="item rows in a list"
+        />
         <P>
           The behavior widgets share, such as dismissal, focus and keyboard navigation, comes as{' '}
           <A to="docs/utils/mixins/">mixins</A> for your own elements too.
