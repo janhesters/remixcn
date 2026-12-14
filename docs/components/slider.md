@@ -1,49 +1,55 @@
 # Slider
 
-One or more thumbs on a shared track. Each thumb is a native `<input type="range">`, so it has the slider role, keyboard focus and its own form value, and it works before hydration and without JavaScript. Once the slider hydrates, a small adapter takes over the pointer and the keys, so thumbs keep their order and the range between them follows.
+One or more thumbs on a shared track. You render the elements: a root, a track with its filled range, and one native `<input type="range">` per thumb, which `slider.Context` and the role mixins wire together. Each thumb is the native input, so it has the slider role, keyboard focus and its own form value, and it works before hydration and without JavaScript. Once your client entry hydrates, the mixins take over the pointer and the keys, so thumbs keep their order and the range between them follows.
 
-- Source: `registry/ui/slider.tsx`. Needs `registry/lib/theme.css` and `registry/lib/styles.ts`.
+- Source: `registry/ui/slider.tsx`. Needs `registry/lib/theme.css`, `registry/lib/styles.ts`, `registry/lib/state.ts` and `registry/lib/gesture.ts`, whose `drag()` mixin follows the pointer.
 - Examples: `registry/examples/slider-example.tsx`. Run them with `bun run slider-examples` (http://localhost:4410/).
 - Upstream: shadcn/ui [`slider.tsx`](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/slider.tsx), its [docs](https://ui.shadcn.com/docs/components/base/slider), and [Base UI Slider](https://base-ui.com/react/components/slider.md).
 
 ## Usage
 
-In server-rendered UI, render `Slider`. It's a client entry, so it hydrates by itself:
+Render `slider.Context` with the values, and your own elements inside it, each with its role's mixin. Mixins run inside a client entry, so render the slider in yours:
 
 ```tsx
-import { Slider } from '#remixcn/ui/slider.tsx'
+import { clientEntry, type Handle } from 'remix/component'
+import { onSliderChange, slider } from '#remixcn/ui/slider.tsx'
 
-<Slider aria-label="Volume" defaultValue={50} />
-<Slider name="price" thumbLabels={['Minimum price', 'Maximum price']} defaultValue={[200, 800]} max={1000} step={10} />
-```
-
-Inside a component that already hydrates, such as your own client entry, render `SliderRoot`. It takes mixins:
-
-```tsx
-import { onSliderChange, SliderRoot } from '#remixcn/ui/slider.tsx'
-
-export const Temperature = clientEntry(import.meta.url, function Temperature(handle: Handle) {
-  let value = [0.3, 0.7]
+export const PriceRange = clientEntry(import.meta.url, function PriceRange(handle: Handle) {
+  let values = [200, 800]
 
   return () => (
-    <SliderRoot
-      aria-label="Temperature"
-      thumbLabels={['Lowest temperature', 'Highest temperature']}
-      value={value}
-      max={1}
-      step={0.1}
-      mix={onSliderChange((event) => {
-        value = [...event.values]
-        handle.update()
-      })}
-    />
+    <slider.Context defaultValue={[200, 800]} max={1000} step={10}>
+      <div
+        aria-label="Price range"
+        mix={[
+          slider.root(),
+          onSliderChange((event) => {
+            values = [...event.values]
+            handle.update()
+          }),
+        ]}
+      >
+        <div mix={slider.track()}>
+          <div mix={slider.range()} />
+        </div>
+        <input type="range" name="price" aria-label="Minimum price" mix={slider.thumb(0)} />
+        <input type="range" name="price" aria-label="Maximum price" mix={slider.thumb(1)} />
+      </div>
+      <p>
+        ${values[0]} to ${values[1]}
+      </p>
+    </slider.Context>
   )
 })
 ```
 
+One thumb needs only `slider.thumb()`, whose index is 0 by default. A controlled slider passes `value` and follows `SliderChangeEvent`.
+
 ## API
 
-### `Slider` and `SliderRoot`
+### `slider.Context`
+
+Holds the values the root, track, range and thumbs share. It renders nothing of its own.
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
@@ -56,25 +62,28 @@ export const Temperature = clientEntry(import.meta.url, function Temperature(han
 | `thumbCollisionBehavior` | `'push' \| 'none'` | `'push'` | What a thumb the pointer presses or drags does at its neighbour: `'push'` moves the neighbours along, `'none'` stops it there. Keys always stop at a neighbour. See [Values, order and reset](#values-order-and-reset) |
 | `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | A vertical slider fills the height of its container, at least 10rem |
 | `disabled` | `boolean` | `false` | Disables every thumb natively, so the form leaves the slider out. A disabled `<fieldset>` around the slider does the same |
-| `name` | `string` | | The form field name. Each thumb submits its own value under it |
-| `form` | `string` | | The id of the form the slider belongs to when it sits outside it |
-| `id` | `string` | | The first thumb's id, so `<label for>` names it |
-| `aria-label`, `aria-labelledby` | `string` | | Name one thumb, or the group of several thumbs and each thumb without its own label |
-| `aria-describedby` | `string` | | Describes every thumb, such as with a hint |
-| `thumbLabels` | `string[]` | | One name per thumb. Several thumbs need them to tell them apart |
 | `format` | `Intl.NumberFormatOptions` | | Turns each value into `aria-valuetext`, such as `{ style: 'currency', currency: 'USD' }` |
 | `locale` | `string` | the runtime's | The locale of `format`. Set it, so the server and the browser render the same text |
-| `class`, `style`, `dir`, `data-*` | | | Reach the root element |
-| `mix` | mixins | | `SliderRoot` only: your `css()`, `on()`, `ref()` or `onSliderChange()` for the root. A client entry's props must serialize, so `Slider` can't take them |
 
-The slider throws a `SliderError` for a range or value it can't use, with a message that names the prop: a value or bound that isn't a finite number, `min` not below `max`, a `step` or `largeStep` of 0 or less, a `minStepsBetweenValues` that isn't a whole number of 0 or more, an empty array, or more thumbs than the range fits with their minimum steps. On the server the render fails. In the browser, the root reports it through its `error` event.
+### The role mixins
+
+| Mixin | On | What it does |
+| --- | --- | --- |
+| `slider.root()` | the element around the track and the thumbs, such as a `<div>` | Lays them out, takes every press and drag of the pointer through `drag()`, moves the nearest thumb, and announces the change and commit events. It writes `data-slot="slider"`, `data-orientation`, `data-disabled`, `data-dragging`, and `--slider-start` and `--slider-end` after your own `style`. Several thumbs that the root names with `aria-label` or `aria-labelledby` make it a `group`, unless it has a role of its own |
+| `slider.track()` | the track, inside the root | Draws the track the thumbs move along |
+| `slider.range()` | the filled range, inside the track | Fills the track from its start to one thumb, or between the first and the last of several |
+| `slider.thumb(index)` | a native `<input type="range">`, inside the root | Makes the input the thumb at `index`, 0 by default: its `type`, `min`, `max`, `step` and starting value, `aria-valuemin` and `aria-valuemax` where its neighbours narrow its bounds, `aria-orientation` for a vertical slider, and `aria-valuetext` from `format`. Your `name`, `form`, `id`, labels and other attributes stay yours |
+
+Each mixin composes with yours on the same element, such as `css()`, `on()`, `ref()` or `onSliderChange()`.
+
+The slider throws a `SliderError` for a range or value it can't use, with a message that names the prop: a value or bound that isn't a finite number, `min` not below `max`, a `step` or `largeStep` of 0 or less, a `minStepsBetweenValues` that isn't a whole number of 0 or more, an empty array, or more thumbs than the range fits with their minimum steps. A role outside `slider.Context` and a `slider.thumb(index)` without a value throw one too.
 
 ### Events
 
 The slider tells its ancestors about changes in two ways:
 
 - **Native events** on the thumb that moved, as a native range input does: `input` for every change, and `change` when the user settles on a value. Forms and listeners that already read range inputs keep working.
-- **`SliderChangeEvent`** (`remixcn:slider-change`) and **`SliderCommitEvent`** (`remixcn:slider-commit`) bubble from the root with every value at once:
+- **`SliderChangeEvent`** (`remixcn:slider-change`) and **`SliderCommitEvent`** (`remixcn:slider-commit`) bubble from the root with every value at once. A change is proposed before the thumbs move: a listener that calls `preventDefault()` keeps the values as they were, and nothing commits:
 
 | Property | What it holds |
 | --- | --- |
@@ -82,7 +91,7 @@ The slider tells its ancestors about changes in two ways:
 | `index` | The thumb that moved, or `-1` for a reset |
 | `reason` | Change: `'keyboard'`, `'track-press'`, `'drag'`, `'cancel'`, `'input'` or `'reset'`. Commit: `'keyboard'`, `'track-press'`, `'drag'` or `'input'` |
 
-Listen with `onSliderChange(handler)` and `onSliderCommit(handler)` on the slider or any ancestor that hydrates. A change fires while a thumb moves; a commit fires after each key, and when a press or drag ends. Neither fires when nothing moved. A canceled drag fires a change back to where it started, within the slider's current range, and commits nothing.
+Listen with `onSliderChange(handler)` and `onSliderCommit(handler)` on the root or any ancestor in your client entry. A change fires while a thumb moves; a commit fires after each key, and when a press or drag ends. Neither fires when nothing moved. A canceled drag fires a change back to where it started, within the slider's current range, and commits nothing.
 
 ### Value helpers
 
@@ -103,7 +112,7 @@ let [minimum, maximum] = normalizeSliderValues(formData.getAll('price').map(Numb
 - **Keys and assistive technology** never push. A focused thumb moves between its neighbours, minus the minimum steps, and Home and End move it to those bounds, so after a push both thumbs can still be reached and moved apart from the keyboard. A value assistive technology sets stays inside the same bounds.
 - **Two thumbs on one value.** A press on them waits for the pointer to move: moving up takes the upper thumb, moving down the lower one, so thumbs at `max` never get stuck.
 - **Changed props.** The slider reads its props on every render. A new controlled `value` shows at once. A new `min`, `max` or `step` clamps and snaps the current values, also of an uncontrolled slider, without firing events. A controlled slider gets or loses thumbs with its value's length; the existing thumbs keep their inputs.
-- **Form values.** Each thumb submits its own value under `name`, so `formData.getAll(name)` lists them from the lowest to the highest, also the values a push set. A disabled slider, also one in a disabled `<fieldset>`, submits nothing and takes no input.
+- **Form values.** Each thumb submits its own value under its `name`. Give the thumbs of a range one name, so `formData.getAll(name)` lists them from the lowest to the highest, also the values a push set. A disabled slider, also one in a disabled `<fieldset>`, submits nothing and takes no input.
 - **Reset.** A form reset returns every thumb to `defaultValue`, also the thumbs a push moved, or, for a controlled slider without one, to the value it first rendered. The slider then fires a change with reason `'reset'`, so a controlled owner can follow. An owner that ignores it keeps its value. A listener that cancels the reset with `preventDefault()` leaves the slider as it is. Without JavaScript the native reset does the same.
 - **Assistive technology** may set a thumb's value and fire native `input` and `change` itself, for example a screen reader's swipe gesture. The slider keeps that value inside the thumb's bounds and reports it with reason `'input'`.
 
@@ -125,51 +134,51 @@ Keys with Alt, Control or Meta stay with the browser. The slider keeps a handled
 
 ## Without JavaScript and before hydration
 
-The server renders one native range input per thumb with its value, range, name and labels. Before hydration and without JavaScript:
+The server renders your native range inputs with their values, range, names and labels. Before hydration and without JavaScript:
 
 - Keyboard, a drag on a thumb, forms and reset work natively.
 - The filled range stays where the server drew it.
 - Thumbs of a range can pass each other. The form still sends one value per thumb, so a server should sort or validate them, for example with `normalizeSliderValues`.
 - A press on the track doesn't move a thumb.
 
-When the slider hydrates, it takes over the values the user set before.
+When your client entry hydrates, the slider takes over the values the user set before.
 
 ## Composition and styling
 
-- **Labels.** Name one thumb with `aria-label`, `aria-labelledby`, or `id` with `<label for>`. Name several thumbs with `thumbLabels`, and the group with `aria-label` or `aria-labelledby`, or put the slider in a `<fieldset>` with a `<legend>`.
+- **Labels.** Each thumb is your input, so name it as you name any input: `aria-label`, `aria-labelledby`, or its `id` with `<label for>`. Give several thumbs names that tell them apart, such as "Minimum price" and "Maximum price", and name the group with `aria-label` or `aria-labelledby` on the root, or put the slider in a `<fieldset>` with a `<legend>`.
 - **Value text.** Show the values next to the slider by listening for `SliderChangeEvent`, as the Controlled and Form examples do. Use `format` so screen readers hear the same text.
-- **Size.** A horizontal slider is as wide as its container. A vertical one is as tall as its container, at least 10rem. Set `--slider-thumb-size` on the root or an ancestor for larger thumbs; the default is 0.75rem. The control takes presses on a band at least 24px across, WCAG 2.2's minimum target size, so a slider takes 24px of height (or width, when vertical) around its 12px thumbs.
+- **Size.** A horizontal slider is as wide as its container. A vertical one is as tall as its container, at least 10rem. Set `--slider-thumb-size` on the root or an ancestor for larger thumbs; the default is 0.75rem. The root takes presses on a band at least 24px across, WCAG 2.2's minimum target size, so a slider takes 24px of height (or width, when vertical) around its 12px thumbs.
 - **Colors.** The track uses `--muted`, the filled range `--primary`, and the thumb's border, its hover halo and its focus ring `--ring`, on a white thumb. A `--primary` on an ancestor reaches the filled range, and a `--ring` the thumb.
-- **Parts.** The root, control, track, range and thumbs carry `data-slot` (`slider`, `slider-control`, `slider-track`, `slider-range`, `slider-thumb`), and `data-orientation`, `data-disabled` and `data-dragging`. A thumb also has `data-index`. The root's `--slider-start` and `--slider-end` hold where the range starts and ends, from 0 to 1. Target them from a rule in `@layer app`.
+- **Parts.** The root, track, range and thumbs carry `data-slot` (`slider`, `slider-track`, `slider-range`, `slider-thumb`), and `data-orientation` and `data-disabled`; the root and the dragged thumb also `data-dragging`. A thumb also has `data-index`. The root's `--slider-start` and `--slider-end` hold where the range starts and ends, from 0 to 1. Your own `css()` on a part composes with its mixin; target them from a rule in `@layer app` for a reliable override.
 
 ## Source and behavior map
 
 | Upstream | RemixCN | Notes |
 | --- | --- | --- |
-| `Slider` on Base UI's `Slider.Root` | `Slider` (client entry) and `SliderRoot` | The same markup and behavior. Only `SliderRoot` takes mixins |
-| `Slider.Control` | `data-slot="slider-control"`, a `<div>` | Owns the pointer adapter |
-| `Slider.Track` | `data-slot="slider-track"` | |
-| `Slider.Indicator` | `data-slot="slider-range"` | From the start of the track to a single thumb, or between the outer thumbs |
-| `Slider.Thumb` with its nested `<input type="range">` | The native `<input type="range">` itself, `data-slot="slider-thumb"` | Base UI hides the input inside a `<div>` thumb. RemixCN draws the input's own thumb, so it works without JavaScript |
+| `Slider` on Base UI's `Slider.Root` | `slider.Context` with its values, and `slider.root()` on your element | The state goes to the Context, the element and its behavior to the mixin (R-1667). No client entry: mixins can't cross into one, so the slider runs inside yours |
+| `Slider.Control` | `slider.root()` | The root takes the pointer through `drag()` from `registry/lib/gesture.ts`, so the separate control `<div>` goes |
+| `Slider.Track` | `slider.track()`, `data-slot="slider-track"` | |
+| `Slider.Indicator` | `slider.range()`, `data-slot="slider-range"` | From the start of the track to a single thumb, or between the outer thumbs |
+| `Slider.Thumb` with its nested `<input type="range">` | `slider.thumb(index)` on your native `<input type="range">`, `data-slot="slider-thumb"` | Base UI hides the input inside a `<div>` thumb. RemixCN draws the input's own thumb, so it works without JavaScript |
 | shadcn's thumb count from `value`, `defaultValue` or `[min, max]` | From `value` or `defaultValue`, else one thumb at `min` | shadcn draws two thumbs for `defaultValue={50}`. Base UI's state has one value there |
-| `value`, `defaultValue`, `min`, `max`, `step`, `largeStep`, `minStepsBetweenValues`, `orientation`, `disabled`, `name`, `form`, `format`, `locale` | Same props | `largeStep` defaults to a tenth of the range, at least one step, instead of 10, which is the same for 0 to 100 |
-| `onValueChange`, `onValueCommitted` | `SliderChangeEvent`, `SliderCommitEvent`, `onSliderChange()`, `onSliderCommit()`, and native `input` and `change` | Remix passes events, not callbacks, and a client entry's props must serialize. Reasons as Base UI's, plus `cancel` and `reset` |
+| `value`, `defaultValue`, `min`, `max`, `step`, `largeStep`, `minStepsBetweenValues`, `orientation`, `disabled`, `format`, `locale` | Same props on `slider.Context`; `name` and `form` on each thumb's input | `largeStep` defaults to a tenth of the range, at least one step, instead of 10, which is the same for 0 to 100 |
+| `onValueChange`, `onValueCommitted` | `SliderChangeEvent`, `SliderCommitEvent`, `onSliderChange()`, `onSliderCommit()`, and native `input` and `change` | Remix passes events, not callbacks. A change is cancelable, as Base UI's `eventDetails.cancel()`. Reasons as Base UI's, plus `cancel` and `reset` |
 | `thumbAlignment="edge"` | Always edge-aligned | A native thumb stays inside its input. `center` isn't ported |
 | `thumbCollisionBehavior` | `'push'` (default) or `'none'`, for the pointer only | Same as Base UI's. `swap` isn't ported; see Values |
-| Thumb `getAriaLabel`, `aria-label` per thumb | `thumbLabels` | Functions don't serialize |
+| Thumb `getAriaLabel`, `aria-label` per thumb | `aria-label` or `aria-labelledby` on each thumb's input | |
 | Thumb `getAriaValueText`, `aria-valuetext` | `format` and `locale` | |
-| Thumb `index`, `inputRef`, `tabIndex`, per-thumb `disabled` | Not ported | shadcn's `Slider` renders the thumbs itself and doesn't expose them |
+| Thumb `index`, `inputRef`, `tabIndex` | `slider.thumb(index)` on your input, with your own `ref()` and attributes | Per-thumb `disabled` isn't ported: the Context disables every thumb |
 | `Slider.Value`, `Slider.Label` | Not ported | shadcn's `Slider` doesn't render them. Use your own text, `aria-labelledby` or a `<fieldset>` |
-| `render`, `className` and `style` functions | Not ported | `class`, `style`, `data-*` and `SliderRoot`'s `mix` |
+| `render`, `className` and `style` functions | Your own elements | You render each part, with its `class`, `style`, `data-*` and `mix` |
 | `Field.Root` states (`data-valid`, `data-touched`, …) | Not ported | Field is ported with its own ticket |
-| `cn-slider`: `data-vertical:min-h-40` | `min-height: calc(var(--spacing) * 40)` on a vertical control | |
+| `cn-slider`: `data-vertical:min-h-40` | `min-height: calc(var(--spacing) * 40)` on a vertical root | |
 | Nova's `cn-slider-track`: `bg-muted rounded-full h-1` / `w-1` | Same | Draws its edge in forced colors |
 | `cn-slider-range`: `bg-primary` | Same | `Highlight` in forced colors |
-| Nova's `cn-slider-thumb`: `size-3 rounded-full border border-ring bg-white`, with `after:-inset-2` for a 28px pointer target | Same, on `::-webkit-slider-thumb` and `::-moz-range-thumb` | The control around them is at least 24px across, so each thumb's pointer target meets WCAG 2.2's 24px |
+| Nova's `cn-slider-thumb`: `size-3 rounded-full border border-ring bg-white`, with `after:-inset-2` for a 28px pointer target | Same, on `::-webkit-slider-thumb` and `::-moz-range-thumb` | The root around them is at least 24px across, so each thumb's pointer target meets WCAG 2.2's 24px |
 | `hover:ring-3 active:ring-3 focus-visible:ring-3 ring-ring/50` | A 3px halo on hover and while dragging, and the theme's 2px outline in `--ring` on keyboard focus, since the halo at 50% falls short of the 3:1 a focus indicator needs | The outline stays visible in forced colors |
-| `data-disabled:opacity-50`, `disabled:pointer-events-none` | Same, on the control | The thumbs dim once, not twice |
+| `data-disabled:opacity-50`, `disabled:pointer-events-none` | Same, on the root, also when a disabled `<fieldset>` disables its thumbs | The thumbs dim once, not twice |
 | `touch-none` on the control | `touch-action: pan-y` (horizontal) or `pan-x` (vertical) | The page still scrolls across the slider. A scroll cancels the drag |
-| Docs: Basic, Range, Multiple Thumbs, Vertical, Controlled, Disabled, RTL | `SliderBasic`, `SliderRange`, `SliderMultiple`, `SliderVertical`, `SliderControlled`, `SliderDisabled`, `SliderRtl` | The docs' values, each centered at most 20rem wide (`mx-auto w-full max-w-xs`). Each slider is named with `aria-label` or `thumbLabels` |
+| Docs: Basic, Range, Multiple Thumbs, Vertical, Controlled, Disabled, RTL | `SliderBasic`, `SliderRange`, `SliderMultiple`, `SliderVertical`, `SliderControlled`, `SliderDisabled`, `SliderRtl` | The docs' values, each centered at most 20rem wide (`mx-auto w-full max-w-xs`). Each example is a client entry, and each thumb is named with `aria-label` |
 | `field-slider` (Price Range) | `SliderPriceForm` | A form with per-thumb values, reset and currency value text. Uses a `<fieldset>` until Field is ported |
 
 ## Accessibility checks
