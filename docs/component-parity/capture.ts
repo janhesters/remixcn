@@ -150,6 +150,8 @@ export function installHelpers() {
   // The first match that shows, or the first match.
   let first = (root: Element, selector: string) => {
     let matches = selector === ':scope' ? [root] : [...root.querySelectorAll(selector)]
+    // A list that names :scope falls back to the root itself, which querySelectorAll never returns.
+    if (matches.length === 0 && selector.includes(':scope') && root.matches(selector)) matches = [root]
     return matches.find((match) => match.checkVisibility()) ?? matches[0] ?? null
   }
   let enabled = (element: Element) =>

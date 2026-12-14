@@ -9,7 +9,7 @@ import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { item } from '#remixcn/ui/item.tsx'
 import { progress } from '#remixcn/ui/progress.tsx'
-import { onSliderChange, SliderRoot } from '#remixcn/ui/slider.tsx'
+import { onSliderChange, slider } from '#remixcn/ui/slider.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const stackStyles = css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(4) })
@@ -103,17 +103,22 @@ export const ProgressControlled = clientEntry(import.meta.url, function Progress
       <div aria-label="Monthly goal" mix={progress({ value })}>
         <div mix={progress.indicator()} />
       </div>
-      <SliderRoot
-        aria-label="Set the progress"
-        value={value}
-        min={0}
-        max={100}
-        step={1}
-        mix={onSliderChange((event) => {
-          value = event.values[0]!
-          void handle.update()
-        })}
-      />
+      <slider.Context value={value} min={0} max={100} step={1}>
+        <div
+          mix={[
+            slider.root(),
+            onSliderChange((event) => {
+              value = event.values[0]!
+              void handle.update()
+            }),
+          ]}
+        >
+          <div mix={slider.track()}>
+            <div mix={slider.range()} />
+          </div>
+          <input type="range" aria-label="Set the progress" mix={slider.thumb()} />
+        </div>
+      </slider.Context>
     </div>
   )
 })

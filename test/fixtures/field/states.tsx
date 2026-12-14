@@ -2,7 +2,7 @@
 // description before or after it, required, invalid and disabled, beside
 // its label, as a choice card and in a field set. They were the Field page's
 // examples until #247 matched those to shadcn's; the tests keep them here.
-import { css } from 'remix/component'
+import { clientEntry, css } from 'remix/component'
 
 import { badge } from '#remixcn/ui/badge.tsx'
 import { Checkbox } from '#remixcn/ui/checkbox.tsx'
@@ -10,7 +10,7 @@ import { field, FieldError } from '#remixcn/ui/field.tsx'
 import { nativeSelect } from '#remixcn/ui/native-select.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import { radio, radioGroup } from '#remixcn/ui/radio-group.tsx'
-import { Slider } from '#remixcn/ui/slider.tsx'
+import { slider } from '#remixcn/ui/slider.tsx'
 import { Switch } from '#remixcn/ui/switch.tsx'
 import { textarea } from '#remixcn/ui/textarea.tsx'
 
@@ -514,15 +514,25 @@ export function FieldSwitches() {
   )
 }
 
-/** Sliders that their labels name, with a description, invalid and disabled. */
-export function FieldSliders() {
+/**
+ * Sliders that their labels name, with a description and disabled. A client
+ * entry, so the slider's parts run inside it.
+ */
+export const FieldSliders = clientEntry(import.meta.url, function FieldSliders() {
   return () => (
     <div mix={field.group()}>
       <div mix={field()}>
         <label for="field-demo-volume" mix={field.label()}>
           Reminder volume
         </label>
-        <Slider id="field-demo-volume" name="volume" defaultValue={50} max={100} step={1} />
+        <slider.Context defaultValue={50} max={100} step={1}>
+          <div mix={slider.root()}>
+            <div mix={slider.track()}>
+              <div mix={slider.range()} />
+            </div>
+            <input type="range" id="field-demo-volume" name="volume" mix={slider.thumb()} />
+          </div>
+        </slider.Context>
       </div>
       <div mix={field()}>
         <label for="field-demo-quality" mix={field.label()}>
@@ -531,22 +541,34 @@ export function FieldSliders() {
         <p id="field-demo-quality-hint" mix={field.description()}>
           Higher quality makes larger files.
         </p>
-        <Slider
-          id="field-demo-quality"
-          name="quality"
-          aria-describedby="field-demo-quality-hint"
-          defaultValue={300}
-          min={150}
-          max={600}
-          step={150}
-        />
+        <slider.Context defaultValue={300} min={150} max={600} step={150}>
+          <div mix={slider.root()}>
+            <div mix={slider.track()}>
+              <div mix={slider.range()} />
+            </div>
+            <input
+              type="range"
+              id="field-demo-quality"
+              name="quality"
+              aria-describedby="field-demo-quality-hint"
+              mix={slider.thumb()}
+            />
+          </div>
+        </slider.Context>
       </div>
       <div mix={field({ disabled: true })}>
         <label for="field-demo-limit" mix={field.label()}>
           Credit limit
         </label>
-        <Slider id="field-demo-limit" name="limit" defaultValue={40} max={100} disabled />
+        <slider.Context defaultValue={40} max={100} disabled>
+          <div mix={slider.root()}>
+            <div mix={slider.track()}>
+              <div mix={slider.range()} />
+            </div>
+            <input type="range" id="field-demo-limit" name="limit" mix={slider.thumb()} />
+          </div>
+        </slider.Context>
       </div>
     </div>
   )
-}
+})

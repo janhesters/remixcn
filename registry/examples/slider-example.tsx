@@ -6,7 +6,11 @@ import { clientEntry, css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { mergeStyles, transition } from '#remixcn/lib/styles.ts'
-import { onSliderChange, Slider, SliderRoot } from '#remixcn/ui/slider.tsx'
+import { onSliderChange, slider } from '#remixcn/ui/slider.tsx'
+
+// Every example is a client entry: the slider's parts run in the browser
+// inside it. Before they run, each thumb is a native range input that moves
+// and submits on its own.
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const smallText = { fontSize: 'var(--text-sm)', lineHeight: 'var(--text-sm--line-height)' }
@@ -57,71 +61,110 @@ const buttonStyles = css(
 )
 
 /** One thumb from 0 to 100. */
-export function SliderBasic() {
+export const SliderBasic = clientEntry(import.meta.url, function SliderBasic() {
   return () => (
     <div mix={narrowStyles}>
-      <Slider aria-label="Volume" defaultValue={75} max={100} step={1} />
+      <slider.Context defaultValue={75} max={100} step={1}>
+        <div mix={slider.root()}>
+          <div mix={slider.track()}>
+            <div mix={slider.range()} />
+          </div>
+          <input type="range" aria-label="Volume" mix={slider.thumb()} />
+        </div>
+      </slider.Context>
     </div>
   )
-}
+})
 
 /** Two thumbs, each with its own name. */
-export function SliderRange() {
+export const SliderRange = clientEntry(import.meta.url, function SliderRange() {
   return () => (
     <div mix={narrowStyles}>
-      <Slider
-        aria-label="Price range"
-        thumbLabels={['Minimum price', 'Maximum price']}
-        defaultValue={[25, 50]}
-        max={100}
-        step={5}
-      />
+      <slider.Context defaultValue={[25, 50]} max={100} step={5}>
+        <div aria-label="Price range" mix={slider.root()}>
+          <div mix={slider.track()}>
+            <div mix={slider.range()} />
+          </div>
+          <input type="range" aria-label="Minimum price" mix={slider.thumb(0)} />
+          <input type="range" aria-label="Maximum price" mix={slider.thumb(1)} />
+        </div>
+      </slider.Context>
     </div>
   )
-}
+})
+
+const deliveries = ['First delivery', 'Second delivery', 'Last delivery']
 
 /** Three thumbs on one track. A thumb dragged into another pushes it along. */
-export function SliderMultiple() {
+export const SliderMultiple = clientEntry(import.meta.url, function SliderMultiple() {
   return () => (
     <div mix={narrowStyles}>
-      <Slider
-        aria-label="Delivery windows"
-        thumbLabels={['First delivery', 'Second delivery', 'Last delivery']}
-        defaultValue={[10, 20, 70]}
-        max={100}
-        step={10}
-      />
+      <slider.Context defaultValue={[10, 20, 70]} max={100} step={10}>
+        <div aria-label="Delivery windows" mix={slider.root()}>
+          <div mix={slider.track()}>
+            <div mix={slider.range()} />
+          </div>
+          {deliveries.map((label, index) => (
+            <input key={label} type="range" aria-label={label} mix={slider.thumb(index)} />
+          ))}
+        </div>
+      </slider.Context>
     </div>
   )
-}
+})
 
 /** Two vertical sliders. Their row sets the height. */
-export function SliderVertical() {
+export const SliderVertical = clientEntry(import.meta.url, function SliderVertical() {
   return () => (
     <div mix={verticalRowStyles}>
-      <Slider aria-label="Bass" defaultValue={[50]} max={100} step={1} orientation="vertical" />
-      <Slider aria-label="Treble" defaultValue={[25]} max={100} step={1} orientation="vertical" />
+      {[
+        { label: 'Bass', value: 50 },
+        { label: 'Treble', value: 25 },
+      ].map(({ label, value }) => (
+        <slider.Context key={label} defaultValue={[value]} max={100} step={1} orientation="vertical">
+          <div mix={slider.root()}>
+            <div mix={slider.track()}>
+              <div mix={slider.range()} />
+            </div>
+            <input type="range" aria-label={label} mix={slider.thumb()} />
+          </div>
+        </slider.Context>
+      ))}
     </div>
   )
-}
+})
 
 /** A disabled slider leaves its form value out. */
-export function SliderDisabled() {
+export const SliderDisabled = clientEntry(import.meta.url, function SliderDisabled() {
   return () => (
     <div mix={narrowStyles}>
-      <Slider aria-label="Volume" defaultValue={[50]} max={100} step={1} disabled />
+      <slider.Context defaultValue={[50]} max={100} step={1} disabled>
+        <div mix={slider.root()}>
+          <div mix={slider.track()}>
+            <div mix={slider.range()} />
+          </div>
+          <input type="range" aria-label="Volume" mix={slider.thumb()} />
+        </div>
+      </slider.Context>
     </div>
   )
-}
+})
 
 /** Right-to-left text puts min on the right. The arrows follow the direction. */
-export function SliderRtl() {
+export const SliderRtl = clientEntry(import.meta.url, function SliderRtl() {
   return () => (
     <div dir="rtl" lang="ar" mix={narrowStyles}>
-      <Slider aria-label="مستوى الصوت" defaultValue={[75]} max={100} step={1} />
+      <slider.Context defaultValue={[75]} max={100} step={1}>
+        <div mix={slider.root()}>
+          <div mix={slider.track()}>
+            <div mix={slider.range()} />
+          </div>
+          <input type="range" aria-label="مستوى الصوت" mix={slider.thumb()} />
+        </div>
+      </slider.Context>
     </div>
   )
-}
+})
 
 /**
  * A controlled range. The client entry keeps the value and renders each
@@ -140,18 +183,24 @@ export const SliderControlled = clientEntry(import.meta.url, function SliderCont
           {value.join(', ')}
         </span>
       </div>
-      <SliderRoot
-        aria-labelledby="slider-demo-temperature"
-        thumbLabels={['Lowest temperature', 'Highest temperature']}
-        value={value}
-        min={0}
-        max={1}
-        step={0.1}
-        mix={onSliderChange((event) => {
-          value = [...event.values]
-          handle.update()
-        })}
-      />
+      <slider.Context value={value} min={0} max={1} step={0.1}>
+        <div
+          aria-labelledby="slider-demo-temperature"
+          mix={[
+            slider.root(),
+            onSliderChange((event) => {
+              value = [...event.values]
+              handle.update()
+            }),
+          ]}
+        >
+          <div mix={slider.track()}>
+            <div mix={slider.range()} />
+          </div>
+          <input type="range" aria-label="Lowest temperature" mix={slider.thumb(0)} />
+          <input type="range" aria-label="Highest temperature" mix={slider.thumb(1)} />
+        </div>
+      </slider.Context>
     </div>
   )
 })
@@ -183,17 +232,34 @@ export const SliderPriceForm = clientEntry(
           <p mix={valueStyles} id="price-range-summary" data-value="price">
             Set your budget range (${range[0]} – ${range[1]}).
           </p>
-          <Slider
-            name="price"
-            aria-describedby="price-range-summary"
-            thumbLabels={['Minimum price', 'Maximum price']}
+          <slider.Context
             defaultValue={handle.props.defaultValue ?? [200, 800]}
             max={1000}
             step={10}
             minStepsBetweenValues={5}
             format={{ style: 'currency', currency: 'USD', maximumFractionDigits: 0 }}
             locale="en-US"
-          />
+          >
+            <div mix={slider.root()}>
+              <div mix={slider.track()}>
+                <div mix={slider.range()} />
+              </div>
+              <input
+                type="range"
+                name="price"
+                aria-label="Minimum price"
+                aria-describedby="price-range-summary"
+                mix={slider.thumb(0)}
+              />
+              <input
+                type="range"
+                name="price"
+                aria-label="Maximum price"
+                aria-describedby="price-range-summary"
+                mix={slider.thumb(1)}
+              />
+            </div>
+          </slider.Context>
         </fieldset>
         <div mix={actionsStyles}>
           <button type="submit" mix={buttonStyles}>

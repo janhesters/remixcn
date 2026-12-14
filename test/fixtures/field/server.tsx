@@ -21,6 +21,7 @@ const root = fileURLToPath(new URL('../../..', import.meta.url))
 // theme.css comes first, so its @layer statement orders the layers.
 const stylesheets = ['registry/lib/theme.css', 'test/fixtures/field/app.css']
 const entry = 'test/fixtures/field/entry.ts'
+const states = 'test/fixtures/field/states.tsx'
 
 /**
  * The server's own rules for an invoice. The browser checks the required
@@ -62,7 +63,7 @@ export async function createFieldExamples() {
     rootDir: root,
     basePath: '/assets',
     mounts: { registry: 'registry', fixture: 'test/fixtures/field', npm: 'node_modules' },
-    allowFiles: [...stylesheets, entry, 'registry/**'],
+    allowFiles: [...stylesheets, entry, states, 'registry/**'],
     allowPackages: ['remix'],
     denyFiles: ['**/*.test.*'],
     watch: false,
