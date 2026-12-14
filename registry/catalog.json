@@ -2160,6 +2160,21 @@
       "note": "Tooltip ships it (#1200). It holds the behavior of tooltip.trigger() and tooltip.content(): mixins that take the Context component holding the tooltip's state and wire a plain trigger and tooltip through popupTrigger() and popupSurface(), with the trigger's description, its group's delays and the pointer it follows, while tooltip.tsx keeps the Context, its group, the portal and the tooltip's look."
     },
     {
+      "name": "native-dialog",
+      "title": "Native dialog",
+      "kind": "helper",
+      "batch": 4,
+      "source": "https://github.com/remix-run/remix/blob/9681e82041a42e0b455ea6e3611fa39aa5efe85e/packages/ui/src/dialog.ts",
+      "dependsOn": [
+        "top-layer"
+      ],
+      "upstreamImports": [
+        "@remix-run/component"
+      ],
+      "target": "registry/lib/native-dialog.ts",
+      "note": "Opens and closes a native <dialog> with nativeDialog(): showModal() or show() as its owner asks, focus kept while it switches between modal and not, a close the browser made on its own reported, the motion of the dialog and its ::backdrop awaited, and a dialog it left open closed when it's removed. It extracts Dialog's native handling, for Dialog and the surfaces that build on it."
+    },
+    {
       "name": "top-layer",
       "title": "Top layer",
       "kind": "helper",
