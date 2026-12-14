@@ -543,9 +543,13 @@ function reexportLinks(reexports: ReexportDoc[]): ReexportLink[] {
     if (!match) throw new Error(`The docs can't link ${reexport.name} from ${reexport.from}`)
     let source = componentReference(match[1]!)
     let api = readModuleApi(source.target)
-    let anchor = [...api.parts, ...api.mixins, ...api.namespaces, ...api.events].some(
-      (entry) => entry.name === reexport.original,
-    )
+    let anchor = [
+      ...api.parts,
+      ...api.mixins,
+      ...api.namespaces,
+      ...api.events,
+      ...api.events.flatMap((event) => (event.listener ? [event.listener] : [])),
+    ].some((entry) => entry.name === reexport.original)
       ? `api-${slug(reexport.original)}`
       : [...api.functions, ...api.values].some((entry) => entry.name === reexport.original)
         ? 'api-functions-and-values'
@@ -641,21 +645,43 @@ export function ApiReference(
         ))}
         {api.events.map((event) => {
           let id = `api-${slug(event.name)}`
-          return (
+          let listener = event.listener
+          let listenerId = listener ? `api-${slug(listener.name)}` : ''
+          return [
             <section key={event.name} aria-labelledby={id} mix={styles.part}>
               <h3 id={id} mix={styles.h3}>
                 <Code>{event.name}</Code>
               </h3>
               {event.description ? <P>{docText(event.description)}</P> : null}
-              <P>
-                Its type is <Code>{event.type}</Code>, exported as <Code>{event.typeConstant}</Code>. Listen with{' '}
-                <Code>{`on(${event.typeConstant}, (event) => …)`}</Code>.
-              </P>
+              {event.listener ? (
+                <P>
+                  Its type is <Code>{event.type}</Code>, as <Code>{event.typeConstant}</Code> holds it. Listen with{' '}
+                  <Code>{`${event.listener.name}((event) => …)`}</Code> in the <Code>mix</Code> of the element or an
+                  ancestor: it bubbles, and <Code>event.preventDefault()</Code> keeps the current state.
+                </P>
+              ) : (
+                <P>
+                  Its type is <Code>{event.type}</Code>, exported as <Code>{event.typeConstant}</Code>. Listen with{' '}
+                  <Code>{`on(${event.typeConstant}, (event) => …)`}</Code>.
+                </P>
+              )}
               {event.fields.length > 0 ? (
                 <MembersTable label={`${event.name} fields`} heading="Field" members={event.fields} />
               ) : null}
-            </section>
-          )
+            </section>,
+            listener ? (
+              <section key={listener.name} aria-labelledby={listenerId} mix={styles.part}>
+                <h3 id={listenerId} mix={styles.h3}>
+                  <Code>{listener.name}</Code>
+                </h3>
+                {listener.description ? <P>{docText(listener.description)}</P> : null}
+                <P>
+                  A mixin: <Code>{`${listener.name}(listener)`}</Code> calls <Code>listener</Code> with each{' '}
+                  <Code>{event.name}</Code> on the element it's mixed into or inside it.
+                </P>
+              </section>
+            ) : null,
+          ]
         })}
         {api.reexports.length > 0 ? <Reexports links={reexportLinks(api.reexports)} title={reference.title} /> : null}
         {others.length > 0 ? (

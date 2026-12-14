@@ -127,7 +127,7 @@ const loadLib = (from: string) => {
 }
 
 const mixinSource = `import { createMixin } from 'remix/component'
-import type { Handle, MixinFactory, RemixNode } from 'remix/component'
+import type { Handle, MixInput, MixinFactory, RemixNode } from 'remix/component'
 
 import { dismiss as dismissLayer } from '#remixcn/lib/sheet-layer.ts'
 
@@ -156,6 +156,13 @@ const sheetClose: MixinFactory<HTMLButtonElement, [value?: string]> = createMixi
   (handle) => () => handle.element,
 )
 
+/** The sheet's handle, with its look as a rule of its own. */
+function sheetHandle(
+  options: SheetSurfaceOptions = {},
+): MixInput<HTMLElement> {
+  return [handleRule, sheetTrigger()]
+}
+
 /** The sheet's roles, and the Context they share. */
 export const sheet = {
   Context: SheetContext,
@@ -167,6 +174,7 @@ export const sheet = {
   /** Closes the sheet, sending its value. */
   close: sheetClose,
   dismiss: dismissLayer,
+  handle: sheetHandle,
   /** The edges a sheet slides in from. */
   sides: ['top', 'right', 'bottom', 'left'],
 }
@@ -351,6 +359,7 @@ describe('readApi on a mixin entry', () => {
         ['surface', 'The sheet itself, on a native dialog.', 'mixin'],
         ['close', 'Closes the sheet, sending its value.', 'mixin'],
         ['dismiss', 'Closes a layer on a press outside it.', 'mixin'],
+        ['handle', "The sheet's handle, with its look as a rule of its own.", 'mixin'],
         ['sides', 'The edges a sheet slides in from.', 'value'],
       ],
     )
@@ -374,6 +383,14 @@ describe('readApi on a mixin entry', () => {
     assert.deepEqual(role('close').mixin!.args, [{ name: 'value', type: 'string', optional: true, description: '' }])
     assert.equal(role('close').mixin!.options, undefined)
     assert.equal(role('dismiss').mixin!.from, '#remixcn/lib/sheet-layer.ts')
+    assert.equal(role('handle').mixin!.host, 'HTMLElement')
+    assert.deepEqual(role('handle').mixin!.args, [
+      { name: 'options', type: 'SheetSurfaceOptions', optional: true, description: '' },
+    ])
+    assert.deepEqual(
+      role('handle').mixin!.options?.members.map((member) => member.name),
+      ['side'],
+    )
     assert.deepEqual(
       role('dismiss').mixin!.options?.members.map((member) => [member.name, member.optional]),
       [['onDismiss', false]],
@@ -511,6 +528,7 @@ describe('the API reference of a mixin entry', () => {
         'sheet.surface(options?)',
         'sheet.close(value?)',
         'sheet.dismiss(options)',
+        'sheet.handle(options?)',
         'sheet.sides',
       ],
     )
@@ -620,6 +638,175 @@ describe('readApi on a namespace that is a mixin too', () => {
     assert.ok(html.includes('aria-label="panel(options?) options"'), html)
     assert.ok(call < html.indexOf('Its members'), html)
     for (let name of ['panel.header()', 'panel.copy(text, options?)']) assert.ok(html.includes(name), html)
+  })
+})
+
+describe('readApi on change events', () => {
+  let libs: Record<string, string> = {
+    '#remixcn/lib/toggle.ts': `import { defineChangeEvent } from '#remixcn/lib/state.ts'
+import type { ChangeEventClass } from '#remixcn/lib/state.ts'
+
+/** What a toggle's change carries. */
+export interface ToggleChange {
+  /** The state it asks for. */
+  pressed: boolean
+  /** The event that asked for it, if any. */
+  cause: Event | undefined
+}
+
+export type ToggleChangeEventClass<Type extends string = string> = ChangeEventClass<
+  Type,
+  [pressed: boolean, cause?: Event],
+  ToggleChange
+>
+
+/** Defines a family's toggle change. */
+export function defineToggleChange<const Type extends string>(type: Type): ToggleChangeEventClass<Type> {
+  return defineChangeEvent(type, (pressed: boolean, cause?: Event) => ({ pressed, cause }))
+}
+`,
+  }
+  let load = (from: string) => {
+    let found = libs[from]
+    if (found === undefined) throw new Error(`no fixture for ${from}`)
+    return found
+  }
+  let source = `import { defineChangeEvent } from '#remixcn/lib/state.ts'
+import { defineToggleChange } from '#remixcn/lib/toggle.ts'
+
+/** Proposes a new page. */
+export const PagerChangeEvent = defineChangeEvent(
+  'remixcn:pager-change',
+  (page: number, cause?: Event) => ({ page, cause }),
+)
+export type PagerChangeEvent = ChangeEventOf<typeof PagerChangeEvent>
+
+/** Listens for PagerChangeEvent on the element it's mixed into and inside it. */
+export const onPagerChange = PagerChangeEvent.on
+
+/** Proposes that the switch flips. */
+export const SwitchChangeEvent = defineToggleChange('remixcn:switch-change')
+
+/** Listens for SwitchChangeEvent on the element it's mixed into and inside it. */
+export const onSwitchChange = SwitchChangeEvent.on
+`
+  let api = readApi(source, load)
+
+  it('reads each event with its type, its listener mixin and its fields, from the detail interface a helper names', () => {
+    assert.deepEqual(api.events, [
+      {
+        name: 'PagerChangeEvent',
+        type: 'remixcn:pager-change',
+        typeConstant: 'PagerChangeEvent.type',
+        description: 'Proposes a new page.',
+        fields: [
+          { name: 'page', type: 'number', optional: false, description: '' },
+          { name: 'cause', type: 'Event', optional: true, description: '' },
+        ],
+        listener: {
+          name: 'onPagerChange',
+          description: "Listens for PagerChangeEvent on the element it's mixed into and inside it.",
+        },
+      },
+      {
+        name: 'SwitchChangeEvent',
+        type: 'remixcn:switch-change',
+        typeConstant: 'SwitchChangeEvent.type',
+        description: 'Proposes that the switch flips.',
+        fields: [
+          { name: 'pressed', type: 'boolean', optional: false, description: 'The state it asks for.' },
+          {
+            name: 'cause',
+            type: 'Event | undefined',
+            optional: false,
+            description: 'The event that asked for it, if any.',
+          },
+        ],
+        listener: {
+          name: 'onSwitchChange',
+          description: "Listens for SwitchChangeEvent on the element it's mixed into and inside it.",
+        },
+      },
+    ])
+    assert.deepEqual(api.values, [])
+    assert.deepEqual(exportedNames(api), ['PagerChangeEvent', 'onPagerChange', 'SwitchChangeEvent', 'onSwitchChange'])
+  })
+
+  it('shows how to listen with the mixin, and the fields, on the page', async () => {
+    let html = await renderToString(
+      jsx(ApiReference, { api, reference: { title: 'Pager', target: 'registry/ui/pager.tsx' } }),
+    )
+    assert.ok(html.includes('onSwitchChange((event) =&gt; …)'), html)
+    assert.ok(html.includes('aria-label="SwitchChangeEvent fields"'), html)
+    assert.ok(/<h3 id="api-onswitchchange"[^>]*><code[^>]*>onSwitchChange<\/code><\/h3>/.test(html), html)
+    assert.ok(html.includes('The state it asks for.'), html)
+  })
+})
+
+describe('readApi on roles whose options come from registry/lib', () => {
+  let libs: Record<string, string> = {
+    '#remixcn/lib/card-roles.tsx': `import { createMixin } from 'remix/component'
+
+export interface CardTriggerOptions {
+  /** Milliseconds before the card opens. */
+  delay?: number
+}
+
+/** Opens the card of \`context\`. */
+export const cardTriggerRole = createMixin<HTMLElement, [context: unknown, options: CardTriggerOptions]>(
+  (handle) => () => <handle.element />,
+)
+`,
+  }
+  let load = (from: string) => {
+    let source = libs[from]
+    if (source === undefined) throw new Error(`No fixture for ${from}`)
+    return source
+  }
+  let source = `import type { MixinDescriptor } from 'remix/component'
+
+import { cardTriggerRole } from '#remixcn/lib/card-roles.tsx'
+import type { CardTriggerOptions as CardOpenOptions } from '#remixcn/lib/card-roles.tsx'
+
+export type { CardTriggerOptions as CardOpenOptions } from '#remixcn/lib/card-roles.tsx'
+
+function CardContext() {
+  return () => null
+}
+
+/** Opens the card. */
+function cardTrigger(
+  options: CardOpenOptions = {},
+): MixinDescriptor<HTMLElement, [context: unknown, options: CardOpenOptions]> {
+  return cardTriggerRole(CardContext, options)
+}
+
+/** The card's roles. */
+export const card = {
+  trigger: cardTrigger,
+}
+`
+  let api = readApi(source, load)
+
+  it("reads a role's options from the type the entry passes on, and lists that type as its own", () => {
+    let trigger = api.namespaces[0]!.roles.find((role) => role.name === 'trigger')!.mixin!
+    assert.deepEqual(trigger.args, [{ name: 'options', type: 'CardOpenOptions', optional: true, description: '' }])
+    assert.deepEqual(
+      trigger.options?.members.map((member) => [member.name, member.description]),
+      [['delay', 'Milliseconds before the card opens.']],
+    )
+    assert.deepEqual(
+      api.types.map((entry) => entry.name),
+      ['CardOpenOptions'],
+    )
+    assert.deepEqual(exportedNames(api), ['card'])
+  })
+
+  it('fails on a type registry/lib lacks', () => {
+    assert.throws(
+      () => readApi(`export type { Missing } from '#remixcn/lib/card-roles.tsx'\n`, load),
+      /#remixcn\/lib\/card-roles\.tsx exports no type Missing/,
+    )
   })
 })
 

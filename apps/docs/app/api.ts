@@ -57,6 +57,8 @@ export interface EventDoc {
   typeConstant: string
   description: string
   fields: MemberDoc[]
+  /** The `on…()` mixin that listens for it, for an event `defineChangeEvent()` defines. */
+  listener?: { name: string; description: string }
 }
 
 /** Another export: a function, a class, a value or a type. */
@@ -426,6 +428,75 @@ function readEvent(declaration: Declaration, declarations: Map<string, Declarati
   return { name: declaration.name, type, typeConstant, description: declaration.description, fields }
 }
 
+/** The parameters a change event's detail is made from, as `defineChangeEvent(type, (open: boolean) => …)` takes them. */
+function detailParams(text: string): MemberDoc[] | undefined {
+  let call = text.indexOf('defineChangeEvent(')
+  if (call === -1) return undefined
+  let make = splitTopLevel(bracketed(text, call + 'defineChangeEvent'.length), ',')[1]
+  if (!make?.startsWith('(')) return undefined
+  return splitTopLevel(bracketed(make, 0), ',').flatMap((param) => {
+    let match = /^([\w$]+)(\?)?: ([\s\S]+)$/.exec(param)
+    return match
+      ? [{ name: match[1]!, type: match[3]!.replace(/\s+/g, ' '), optional: match[2] === '?', description: '' }]
+      : []
+  })
+}
+
+/**
+ * The fields of the events a function such as `definePopupOpenChange()`
+ * defines: the interface its returned class names as its detail, with each
+ * field's doc, or the parameters its detail is made from.
+ */
+function definedFields(name: string, context: ModuleContext): MemberDoc[] | undefined {
+  let declaration = context.declarations.get(name)
+  let types = context.types
+  let imported = context.imports.get(name)
+  if (!declaration && imported) {
+    let all = readDeclarations(context.load(imported.from))
+    declaration = all.find(
+      (entry) => entry.name === imported.original && entry.lines[0]!.startsWith('export function '),
+    )
+    types = new Map(
+      all
+        .filter((entry) => /^(?:export )?(?:interface|type) /.test(entry.lines[0]!))
+        .map((entry) => [entry.name, entry]),
+    )
+  }
+  if (!declaration) return undefined
+  let text = declaration.lines.join('\n')
+  let returned = /\):\s*([\w$]+)/.exec(text)?.[1]
+  let alias = returned ? types.get(returned)?.lines.join('\n') : undefined
+  let at = alias ? /(?<![\w$])ChangeEventClass</.exec(alias) : null
+  if (alias && at) {
+    let detail = splitTopLevel(bracketed(alias, at.index + 'ChangeEventClass'.length), ',')[2]
+    let body = detail ? types.get(detail.trim()) : undefined
+    if (body && /^(?:export )?interface /.test(body.lines[0]!)) return readMembers(body.lines.slice(1, -1))
+  }
+  return detailParams(text)
+}
+
+/** An event class that `defineChangeEvent()`, or a function that calls it, defines: `export const TabsChangeEvent = defineChangeEvent('remixcn:tabs-change', …)`. */
+function readChangeEvent(declaration: Declaration, context: ModuleContext): EventDoc | undefined {
+  let text = declaration.lines.join('\n')
+  let match = /^export const ([\w$]+) = ([\w$]+)\(\s*'([^']+)'/.exec(text)
+  if (!match) return undefined
+  let [, name, define, type] = match
+  let fields = define === 'defineChangeEvent' ? detailParams(text) : definedFields(define!, context)
+  if (!fields) return undefined
+  let found = [...context.declarations.values()].find(
+    (entry) => entry.exported && new RegExp(`^export const ([\\w$]+) = ${name}\\.on\\s*$`).test(entry.lines.join('\n')),
+  )
+  let listener = found ? { name: found.name, description: found.description } : undefined
+  return {
+    name: name!,
+    type: type!,
+    typeConstant: `${name}.type`,
+    description: declaration.description,
+    fields,
+    listener,
+  }
+}
+
 /** The part an exported constant names, such as `DropdownMenuContent` for `export const DropdownMenuSubContent = DropdownMenuContent`. */
 function aliasOf(head: string, parts: PartDoc[]): PartDoc | undefined {
   let match = /^export const [\w$]+ = ([A-Z][\w$]*)\s*$/m.exec(head.split('\n')[0]!)
@@ -515,24 +586,26 @@ function parameterElement(parameter: string): string {
   return `${plain}${optional ? '?' : ''}: ${type}`
 }
 
-/** A function that returns a mixin, such as `export function skeleton(): MixInput<HTMLElement>` or a namespace's `function header(): MixInput<HTMLElement>`, with its parameters as the mixin's arguments. */
+/**
+ * A function that returns mixins, such as `export function skeleton(): MixInput<HTMLElement>`, a namespace's
+ * `function header(): MixInput<HTMLElement>`, or a role that returns the descriptor of a shared mixin:
+ * `function trigger(options: TriggerOptions = {}): MixinDescriptor<HTMLElement, [...]>`. Its parameters are the
+ * mixin's arguments.
+ */
 function readFunctionMixin(declaration: Declaration, types: Map<string, Declaration>): MixinDoc | undefined {
   let text = declaration.lines.join('\n')
-  let head = /^(?:export )?function [\w$]+\(/.exec(text)
-  if (!head || !/\)\s*:\s*MixInput\b/.test(text)) return undefined
+  let head = /^(?:export )?function [\w$]+(?:<[^(]*>)?\(/.exec(text)
+  if (!head || !/\)\s*:\s*(?:MixinDescriptor|MixInput)\b/.test(text)) return undefined
   let parameters = bracketed(text, head[0].length - 1)
-  let returned = /^\s*:\s*MixInput(?:<([^>]*)>)?/.exec(text.slice(head[0].length + parameters.length + 1))
+  let after = text.slice(head[0].length + parameters.length + 1)
+  let returned = /^\s*:\s*(?:MixinDescriptor|MixInput)\b(<)?/.exec(after)
   if (!returned) return undefined
+  let host = returned[1] ? splitTopLevel(bracketed(after, returned[0].length - 1), ',')[0]!.trim() : 'Element'
   let elements = splitTopLevel(parameters.replace(/\s+/g, ' '), ',')
     .map((parameter) => parameter.trim())
     .filter(Boolean)
     .map(parameterElement)
-  return mixinOf(
-    declaration.name,
-    declaration.description,
-    `${returned[1] ?? 'Element'}, [${elements.join(', ')}]`,
-    types,
-  )
+  return mixinOf(declaration.name, declaration.description, `${host}, [${elements.join(', ')}]`, types)
 }
 
 /** A component, such as `function DialogContext(handle: Handle<DialogContextProps>)`, exported or not. */
@@ -659,16 +732,45 @@ function takeFromLib(api: ModuleApi, load: ModuleLoader): ModuleApi {
 }
 
 /**
+ * The types a module passes on from a shared helper with
+ * `export type { … } from '#remixcn/lib/…'`, such as a role's options, as
+ * its own declarations under the names it gives them.
+ */
+function readLibTypes(source: string, load: ModuleLoader): Declaration[] {
+  return [...source.matchAll(/^export type \{([^}]*)\} from '(#remixcn\/lib\/[^']+)'/gm)].flatMap((match) => {
+    let from = match[2]!
+    let lib = new Map(readDeclarations(load(from)).map((declaration) => [declaration.name, declaration]))
+    return splitTopLevel(match[1]!.replace(/\s+/g, ' '), ',')
+      .map((specifier) => specifier.trim())
+      .filter(Boolean)
+      .map((specifier) => {
+        let [original, name = original] = specifier.split(/\s+as\s+/).map((part) => part.trim())
+        let declaration = lib.get(original!)
+        if (!declaration?.exported || !/^export (?:interface|type) /.test(declaration.lines[0]!)) {
+          throw new Error(`${from} exports no type ${original!}`)
+        }
+        return { ...declaration, name: name! }
+      })
+  })
+}
+
+/**
  * Reads the public API of a module's source. `load` reads the registry
  * modules it passes on from `registry/lib` or takes its roles from.
  */
 export function readApi(source: string, load: ModuleLoader = loadRegistryModule): ModuleApi {
-  let all = readDeclarations(source)
+  let own = readDeclarations(source)
+  let all = [...own, ...readLibTypes(source, load).filter((entry) => !own.some((local) => local.name === entry.name))]
   let declarations = new Map(all.map((declaration) => [declaration.name, declaration]))
   let typeDeclarations = new Map(
     all.filter((entry) => /^(?:export )?(?:interface|type) /.test(entry.lines[0]!)).map((entry) => [entry.name, entry]),
   )
   let context: ModuleContext = { declarations, types: typeDeclarations, imports: readImports(source), load }
+  let listeners = new Set(
+    all
+      .flatMap((entry) => (entry.exported ? [readChangeEvent(entry, context)?.listener?.name ?? ''] : []))
+      .filter(Boolean),
+  )
   let api: ModuleApi = {
     parts: [],
     events: [],
@@ -680,9 +782,9 @@ export function readApi(source: string, load: ModuleLoader = loadRegistryModule)
     namespaces: [],
   }
 
-  for (let declaration of all.filter((entry) => entry.exported)) {
+  for (let declaration of all.filter((entry) => entry.exported && !listeners.has(entry.name))) {
     let head = declaration.lines.slice(0, 4).join('\n')
-    let event = readEvent(declaration, declarations)
+    let event = readEvent(declaration, declarations) ?? readChangeEvent(declaration, context)
     let part = event ? undefined : readPart(declaration, typeDeclarations)
     let mixin =
       event || part
@@ -726,7 +828,7 @@ export function readApi(source: string, load: ModuleLoader = loadRegistryModule)
 export function exportedNames(api: ModuleApi): string[] {
   return [
     ...api.parts,
-    ...api.events,
+    ...api.events.flatMap((event) => [event, ...(event.listener ? [event.listener] : [])]),
     ...api.functions,
     ...api.values,
     ...api.mixins,
