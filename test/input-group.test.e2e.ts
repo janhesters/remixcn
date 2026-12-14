@@ -112,11 +112,7 @@ function engine(page: Page) {
 function slots(page: Page, input: string) {
   return page
     .locator(`[data-slot="input-otp"]:has(> input#${input}) [data-slot="input-otp-slot"]`)
-    .evaluateAll((elements) =>
-      elements
-        .map((slot) => (slot.firstChild?.nodeType === Node.TEXT_NODE ? slot.firstChild.textContent : ''))
-        .join('|'),
-    )
+    .evaluateAll((elements) => elements.map((slot) => slot.getAttribute('data-char') ?? '').join('|'))
 }
 
 /** Which slots of a code are active, and which draws the caret. */
@@ -126,11 +122,7 @@ function marks(page: Page, input: string) {
     .evaluateAll((elements) =>
       elements
         .map((slot) =>
-          slot.querySelector('[data-slot="input-otp-caret"]')
-            ? 'caret'
-            : slot.getAttribute('data-active') === 'true'
-              ? 'on'
-              : '-',
+          slot.hasAttribute('data-caret') ? 'caret' : slot.getAttribute('data-active') === 'true' ? 'on' : '-',
         )
         .join(' '),
     )
@@ -142,11 +134,14 @@ function selection(page: Page, input: string) {
     .evaluate((element: HTMLInputElement) => [element.selectionStart, element.selectionEnd])
 }
 
-function computed(page: Page, selector: string, property: string) {
+function computed(page: Page, selector: string, property: string, pseudo?: string) {
   return page
     .locator(selector)
     .first()
-    .evaluate((element, name) => getComputedStyle(element).getPropertyValue(name), property)
+    .evaluate((element, [name, pseudoElement]) => getComputedStyle(element, pseudoElement).getPropertyValue(name), [
+      property,
+      pseudo ?? null,
+    ] as const)
 }
 
 /** Lists duplicate ids and references to missing ids on the page. */
@@ -766,6 +761,47 @@ describe('Input OTP', () => {
     assert.deepEqual(await received(page), ['code=007123'])
   })
 
+  it('keeps a code without inputOTP.root() a plain text box in the flow, whose form Verify sends without JavaScript', async (t) => {
+    let { page } = await open(t, { javaScript: 'off' })
+    let form = page.locator('[data-without-root]')
+    let verify = form.getByRole('button', { name: 'Verify' })
+
+    assert.equal(await computed(page, '#rootless-code', 'position'), 'static')
+    assert.notEqual(await computed(page, '#rootless-code', 'color'), 'rgba(0, 0, 0, 0)')
+    assert.equal(await computed(page, '[data-without-root] [data-slot="input-otp-group"]', 'display'), 'none')
+    assert.ok((await page.locator('#rootless-code').boundingBox())!.height < 60, 'the input keeps a text box height')
+    await verify.scrollIntoViewIfNeeded()
+    assert.equal(
+      await verify.evaluate((button) => {
+        let { left, top, width, height } = button.getBoundingClientRect()
+        let hit = document.elementFromPoint(left + width / 2, top + height / 2)
+        return hit !== null && button.contains(hit)
+      }),
+      true,
+      'nothing covers Verify',
+    )
+
+    await page.locator('#rootless-code').fill('482915')
+    await verify.click()
+    assert.deepEqual(await received(page), ['code=482915'])
+  })
+
+  it('keeps a code without inputOTP.root() a plain text box once it hydrates, and Verify sends what was typed', async (t) => {
+    let { page, errors } = await open(t)
+    let code = page.locator('#rootless-code')
+
+    await code.click()
+    await page.keyboard.type('007123')
+    assert.equal(await code.inputValue(), '007123')
+    assert.equal(await computed(page, '#rootless-code', 'position'), 'static')
+    assert.notEqual(await computed(page, '#rootless-code', 'color'), 'rgba(0, 0, 0, 0)')
+    assert.equal(await computed(page, '[data-without-root] [data-slot="input-otp-slot"]', 'display'), 'none')
+
+    await page.locator('[data-without-root]').getByRole('button', { name: 'Verify' }).click()
+    assert.deepEqual(await received(page), ['code=007123'])
+    assert.deepEqual(errors, [])
+  })
+
   it("shows a plain text box two seconds after the page's scripts failed to load", async (t) => {
     let { page } = await open(t, { javaScript: 'never' })
     let color = () => computed(page, '#server-code', 'color')
@@ -788,16 +824,10 @@ describe('Input OTP', () => {
     await page.locator('#light-code').focus()
     assert.equal(await computed(page, '#light-code', 'outline-style'), 'none')
     assert.equal(await marks(page, 'light-code'), '- - - - caret -')
-    assert.equal(
-      await computed(page, '[data-panel="light"] [data-slot="input-otp-caret"] > div', 'animation-name'),
-      'none',
-    )
+    assert.equal(await computed(page, '[data-panel="light"] [data-caret]', 'animation-name', '::after'), 'none')
 
     await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'no-preference' })
-    assert.notEqual(
-      await computed(page, '[data-panel="light"] [data-slot="input-otp-caret"] > div', 'animation-name'),
-      'none',
-    )
+    assert.notEqual(await computed(page, '[data-panel="light"] [data-caret]', 'animation-name', '::after'), 'none')
     assert.equal(await computed(page, `${slot(1)}`, 'outline-style'), 'none')
     let active = '[data-panel="light"] [data-slot="input-otp"]:has(> #light-code) [data-active="true"]'
     assert.equal(await computed(page, active, 'outline-style'), 'solid')
@@ -814,11 +844,15 @@ describe('Input OTP', () => {
     assert.equal(await computed(page, '#light-code', 'opacity'), '0')
     assert.equal(await computed(page, `${box} [data-slot="input-otp-slot"]`, 'border-top-style'), 'solid')
     assert.equal(await computed(page, `${box} [data-active="true"]`, 'outline-style'), 'solid')
+    assert.equal(await computed(page, `${box} [data-caret]`, 'border-inline-start-style', '::after'), 'solid')
     assert.equal(
-      await computed(page, `${box} [data-slot="input-otp-caret"] > div`, 'border-inline-start-style'),
+      await computed(page, `${box} [data-slot="input-otp-separator"]`, 'border-top-style', '::after'),
       'solid',
     )
-    assert.notEqual(await computed(page, `${box} [data-slot="input-otp-separator"] svg`, 'color'), 'rgba(0, 0, 0, 0)')
+    assert.notEqual(
+      await computed(page, `${box} [data-slot="input-otp-separator"]`, 'border-top-color', '::after'),
+      'rgba(0, 0, 0, 0)',
+    )
   })
 })
 
@@ -1187,7 +1221,7 @@ describe('Input Group and Input OTP styles', () => {
         '[data-slot="input-group-control"]',
         '[data-slot="input-group-addon"]:not(:has(> *))',
         '[data-slot="input-group-text"]',
-        '[data-slot="input-otp-slot"]:not(:empty)',
+        '[data-slot="input-otp-slot"][data-char]',
       ]
         .map((part) => `[data-theme="${theme}"] ${part}:not([data-slot="field"][data-disabled] *)`)
         .join(', ')
@@ -1237,10 +1271,14 @@ describe('Input Group and Input OTP styles', () => {
           .map((box) => box.querySelector('input, textarea')?.id),
       )
 
-    // Every slot stays inside its code's input, where a press reaches the input.
+    // Every slot stays inside its code's input, where a press reaches the input. A code without a root shows no slots.
     let escaped = () =>
       page.evaluate(() =>
-        [...document.querySelectorAll<HTMLInputElement>('input[data-slot="input-otp-input"]')].flatMap((input) =>
+        [
+          ...document.querySelectorAll<HTMLInputElement>(
+            '[data-slot="input-otp"] > input[data-slot="input-otp-input"]',
+          ),
+        ].flatMap((input) =>
           [...input.parentElement!.querySelectorAll('[data-slot="input-otp-slot"]')]
             .filter((slot) => {
               slot.scrollIntoView({ block: 'center' })

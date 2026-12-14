@@ -1,0 +1,8 @@
+{
+  "name": "input-otp-mixins",
+  "type": "registry:lib",
+  "title": "Input OTP mixins",
+  "description": "The inputOTP mixins that Input OTP exposes: a Context that shares a one-time code, its selection and focus, and roles that make your native text input the code's one real input and draw its slots, groups and separators.",
+  "registryDependencies": ["@remixcn/aria", "@remixcn/state", "@remixcn/styles"],
+  "files": [{ "path": "registry/lib/input-otp-mixins.tsx", "type": "registry:lib", "target": "@lib/input-otp-mixins.tsx" }]
+}

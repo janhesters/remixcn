@@ -10,17 +10,9 @@ import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { card } from '#remixcn/ui/card.tsx'
 import { field, FieldError } from '#remixcn/ui/field.tsx'
-import {
-  InputOTP,
-  InputOTPGroup,
-  InputOTPSeparator,
-  InputOTPSlot,
-  onInputOTPChange,
-  REGEXP_ONLY_DIGITS,
-  REGEXP_ONLY_DIGITS_AND_CHARS,
-} from '#remixcn/ui/input-otp.tsx'
+import { inputOTP, onInputOTPChange, REGEXP_ONLY_DIGITS, REGEXP_ONLY_DIGITS_AND_CHARS } from '#remixcn/ui/input-otp.tsx'
 
-// InputOTP runs in the browser inside a client entry, so every example is one.
+// The input's mixin runs in the browser inside a client entry, so every example is one.
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const formStyles = css({ width: '100%', margin: 0 })
@@ -58,16 +50,16 @@ function RefreshIcon(handle: Handle<IconProps>) {
 /** Six slots in one group, starting with a code. Without a visible label, aria-label names it. */
 export const InputOTPDemo = clientEntry(import.meta.url, function InputOTPDemo() {
   return () => (
-    <InputOTP name="code" maxLength={6} defaultValue="123456" aria-label="One-time password">
-      <InputOTPGroup>
-        <InputOTPSlot index={0} />
-        <InputOTPSlot index={1} />
-        <InputOTPSlot index={2} />
-        <InputOTPSlot index={3} />
-        <InputOTPSlot index={4} />
-        <InputOTPSlot index={5} />
-      </InputOTPGroup>
-    </InputOTP>
+    <inputOTP.Context maxLength={6} defaultValue="123456">
+      <div mix={inputOTP.root()}>
+        <input name="code" aria-label="One-time password" mix={inputOTP.input()} />
+        <div mix={inputOTP.group()}>
+          {[0, 1, 2, 3, 4, 5].map((index) => (
+            <div mix={inputOTP.slot(index)} />
+          ))}
+        </div>
+      </div>
+    </inputOTP.Context>
   )
 })
 
@@ -78,16 +70,16 @@ export const InputOTPDigitsOnly = clientEntry(import.meta.url, function InputOTP
       <label for="input-otp-demo-digits" mix={field.label()}>
         Digits Only
       </label>
-      <InputOTP id="input-otp-demo-digits" maxLength={6} pattern={REGEXP_ONLY_DIGITS}>
-        <InputOTPGroup>
-          <InputOTPSlot index={0} />
-          <InputOTPSlot index={1} />
-          <InputOTPSlot index={2} />
-          <InputOTPSlot index={3} />
-          <InputOTPSlot index={4} />
-          <InputOTPSlot index={5} />
-        </InputOTPGroup>
-      </InputOTP>
+      <inputOTP.Context maxLength={6}>
+        <div mix={inputOTP.root()}>
+          <input id="input-otp-demo-digits" pattern={REGEXP_ONLY_DIGITS} mix={inputOTP.input()} />
+          <div mix={inputOTP.group()}>
+            {[0, 1, 2, 3, 4, 5].map((index) => (
+              <div mix={inputOTP.slot(index)} />
+            ))}
+          </div>
+        </div>
+      </inputOTP.Context>
     </div>
   )
 })
@@ -95,48 +87,47 @@ export const InputOTPDigitsOnly = clientEntry(import.meta.url, function InputOTP
 /** Three pairs with separators between them. Without a visible label, aria-label names it. */
 export const InputOTPWithSeparator = clientEntry(import.meta.url, function InputOTPWithSeparator() {
   return () => (
-    <InputOTP id="input-otp-demo-pairs" maxLength={6} aria-label="Backup code">
-      <InputOTPGroup>
-        <InputOTPSlot index={0} />
-        <InputOTPSlot index={1} />
-      </InputOTPGroup>
-      <InputOTPSeparator />
-      <InputOTPGroup>
-        <InputOTPSlot index={2} />
-        <InputOTPSlot index={3} />
-      </InputOTPGroup>
-      <InputOTPSeparator />
-      <InputOTPGroup>
-        <InputOTPSlot index={4} />
-        <InputOTPSlot index={5} />
-      </InputOTPGroup>
-    </InputOTP>
+    <inputOTP.Context maxLength={6}>
+      <div mix={inputOTP.root()}>
+        <input id="input-otp-demo-pairs" aria-label="Backup code" mix={inputOTP.input()} />
+        <div mix={inputOTP.group()}>
+          <div mix={inputOTP.slot(0)} />
+          <div mix={inputOTP.slot(1)} />
+        </div>
+        <div mix={inputOTP.separator()} />
+        <div mix={inputOTP.group()}>
+          <div mix={inputOTP.slot(2)} />
+          <div mix={inputOTP.slot(3)} />
+        </div>
+        <div mix={inputOTP.separator()} />
+        <div mix={inputOTP.group()}>
+          <div mix={inputOTP.slot(4)} />
+          <div mix={inputOTP.slot(5)} />
+        </div>
+      </div>
+    </inputOTP.Context>
   )
 })
 
 /** A disabled code dims, is skipped by the keyboard and sends nothing. */
 export const InputOTPDisabled = clientEntry(import.meta.url, function InputOTPDisabled() {
   return () => (
-    <InputOTP
-      id="input-otp-demo-disabled"
-      name="expired"
-      maxLength={6}
-      defaultValue="123456"
-      disabled
-      aria-label="Expired code"
-    >
-      <InputOTPGroup>
-        <InputOTPSlot index={0} />
-        <InputOTPSlot index={1} />
-        <InputOTPSlot index={2} />
-      </InputOTPGroup>
-      <InputOTPSeparator />
-      <InputOTPGroup>
-        <InputOTPSlot index={3} />
-        <InputOTPSlot index={4} />
-        <InputOTPSlot index={5} />
-      </InputOTPGroup>
-    </InputOTP>
+    <inputOTP.Context maxLength={6} defaultValue="123456">
+      <div mix={inputOTP.root()}>
+        <input id="input-otp-demo-disabled" name="expired" disabled aria-label="Expired code" mix={inputOTP.input()} />
+        <div mix={inputOTP.group()}>
+          <div mix={inputOTP.slot(0)} />
+          <div mix={inputOTP.slot(1)} />
+          <div mix={inputOTP.slot(2)} />
+        </div>
+        <div mix={inputOTP.separator()} />
+        <div mix={inputOTP.group()}>
+          <div mix={inputOTP.slot(3)} />
+          <div mix={inputOTP.slot(4)} />
+          <div mix={inputOTP.slot(5)} />
+        </div>
+      </div>
+    </inputOTP.Context>
   )
 })
 
@@ -146,26 +137,27 @@ export const InputOTPControlled = clientEntry(import.meta.url, function InputOTP
 
   return () => (
     <div mix={stackStyles}>
-      <InputOTP
-        id="input-otp-demo-controlled"
-        maxLength={6}
-        value={value}
-        aria-label="One-time password"
-        aria-describedby="input-otp-demo-controlled-status"
-        mix={onInputOTPChange((event) => {
-          value = event.value
-          void handle.update()
-        })}
-      >
-        <InputOTPGroup>
-          <InputOTPSlot index={0} />
-          <InputOTPSlot index={1} />
-          <InputOTPSlot index={2} />
-          <InputOTPSlot index={3} />
-          <InputOTPSlot index={4} />
-          <InputOTPSlot index={5} />
-        </InputOTPGroup>
-      </InputOTP>
+      <inputOTP.Context maxLength={6} value={value}>
+        <div mix={inputOTP.root()}>
+          <input
+            id="input-otp-demo-controlled"
+            aria-label="One-time password"
+            aria-describedby="input-otp-demo-controlled-status"
+            mix={[
+              inputOTP.input(),
+              onInputOTPChange((event) => {
+                value = event.value
+                void handle.update()
+              }),
+            ]}
+          />
+          <div mix={inputOTP.group()}>
+            {[0, 1, 2, 3, 4, 5].map((index) => (
+              <div mix={inputOTP.slot(index)} />
+            ))}
+          </div>
+        </div>
+      </inputOTP.Context>
       <p id="input-otp-demo-controlled-status" mix={statusStyles}>
         {value === '' ? 'Enter your one-time password.' : `You entered: ${value}`}
       </p>
@@ -177,29 +169,31 @@ export const InputOTPControlled = clientEntry(import.meta.url, function InputOTP
 export const InputOTPInvalid = clientEntry(import.meta.url, function InputOTPInvalid() {
   return () => (
     <div mix={field({ invalid: true })}>
-      <InputOTP
-        id="input-otp-demo-invalid"
-        maxLength={6}
-        defaultValue="000000"
-        aria-label="Verification code"
-        aria-invalid={true}
-        aria-describedby="input-otp-demo-invalid-error"
-      >
-        <InputOTPGroup>
-          <InputOTPSlot index={0} />
-          <InputOTPSlot index={1} />
-        </InputOTPGroup>
-        <InputOTPSeparator />
-        <InputOTPGroup>
-          <InputOTPSlot index={2} />
-          <InputOTPSlot index={3} />
-        </InputOTPGroup>
-        <InputOTPSeparator />
-        <InputOTPGroup>
-          <InputOTPSlot index={4} />
-          <InputOTPSlot index={5} />
-        </InputOTPGroup>
-      </InputOTP>
+      <inputOTP.Context maxLength={6} defaultValue="000000">
+        <div mix={inputOTP.root()}>
+          <input
+            id="input-otp-demo-invalid"
+            aria-label="Verification code"
+            aria-invalid={true}
+            aria-describedby="input-otp-demo-invalid-error"
+            mix={inputOTP.input()}
+          />
+          <div mix={inputOTP.group()}>
+            <div mix={inputOTP.slot(0)} />
+            <div mix={inputOTP.slot(1)} />
+          </div>
+          <div mix={inputOTP.separator()} />
+          <div mix={inputOTP.group()}>
+            <div mix={inputOTP.slot(2)} />
+            <div mix={inputOTP.slot(3)} />
+          </div>
+          <div mix={inputOTP.separator()} />
+          <div mix={inputOTP.group()}>
+            <div mix={inputOTP.slot(4)} />
+            <div mix={inputOTP.slot(5)} />
+          </div>
+        </div>
+      </inputOTP.Context>
       <FieldError id="input-otp-demo-invalid-error" errors={[{ message: 'That code is not valid. Try again.' }]} />
     </div>
   )
@@ -208,39 +202,44 @@ export const InputOTPInvalid = clientEntry(import.meta.url, function InputOTPInv
 /** A four-digit PIN. */
 export const InputOTPFourDigits = clientEntry(import.meta.url, function InputOTPFourDigits() {
   return () => (
-    <InputOTP id="input-otp-demo-pin" maxLength={4} pattern={REGEXP_ONLY_DIGITS} aria-label="PIN">
-      <InputOTPGroup>
-        <InputOTPSlot index={0} />
-        <InputOTPSlot index={1} />
-        <InputOTPSlot index={2} />
-        <InputOTPSlot index={3} />
-      </InputOTPGroup>
-    </InputOTP>
+    <inputOTP.Context maxLength={4}>
+      <div mix={inputOTP.root()}>
+        <input id="input-otp-demo-pin" pattern={REGEXP_ONLY_DIGITS} aria-label="PIN" mix={inputOTP.input()} />
+        <div mix={inputOTP.group()}>
+          {[0, 1, 2, 3].map((index) => (
+            <div mix={inputOTP.slot(index)} />
+          ))}
+        </div>
+      </div>
+    </inputOTP.Context>
   )
 })
 
 /** Letters and digits, with a keyboard for text. */
 export const InputOTPAlphanumeric = clientEntry(import.meta.url, function InputOTPAlphanumeric() {
   return () => (
-    <InputOTP
-      id="input-otp-demo-alphanumeric"
-      maxLength={6}
-      pattern={REGEXP_ONLY_DIGITS_AND_CHARS}
-      autocapitalize="characters"
-      aria-label="Recovery key"
-    >
-      <InputOTPGroup>
-        <InputOTPSlot index={0} />
-        <InputOTPSlot index={1} />
-        <InputOTPSlot index={2} />
-      </InputOTPGroup>
-      <InputOTPSeparator />
-      <InputOTPGroup>
-        <InputOTPSlot index={3} />
-        <InputOTPSlot index={4} />
-        <InputOTPSlot index={5} />
-      </InputOTPGroup>
-    </InputOTP>
+    <inputOTP.Context maxLength={6}>
+      <div mix={inputOTP.root()}>
+        <input
+          id="input-otp-demo-alphanumeric"
+          pattern={REGEXP_ONLY_DIGITS_AND_CHARS}
+          autocapitalize="characters"
+          aria-label="Recovery key"
+          mix={inputOTP.input()}
+        />
+        <div mix={inputOTP.group()}>
+          <div mix={inputOTP.slot(0)} />
+          <div mix={inputOTP.slot(1)} />
+          <div mix={inputOTP.slot(2)} />
+        </div>
+        <div mix={inputOTP.separator()} />
+        <div mix={inputOTP.group()}>
+          <div mix={inputOTP.slot(3)} />
+          <div mix={inputOTP.slot(4)} />
+          <div mix={inputOTP.slot(5)} />
+        </div>
+      </div>
+    </inputOTP.Context>
   )
 })
 
@@ -283,27 +282,30 @@ export const InputOTPForm = clientEntry(import.meta.url, function InputOTPForm(h
                 Resend Code
               </button>
             </div>
-            <InputOTP
-              id="input-otp-demo-form-code"
-              name="code"
-              maxLength={6}
-              minLength={6}
-              pattern={REGEXP_ONLY_DIGITS}
-              required
-              aria-describedby="input-otp-demo-form-hint"
-            >
-              <InputOTPGroup>
-                <InputOTPSlot index={0} mix={largeSlotStyles} />
-                <InputOTPSlot index={1} mix={largeSlotStyles} />
-                <InputOTPSlot index={2} mix={largeSlotStyles} />
-              </InputOTPGroup>
-              <InputOTPSeparator mix={wideSeparatorStyles} />
-              <InputOTPGroup>
-                <InputOTPSlot index={3} mix={largeSlotStyles} />
-                <InputOTPSlot index={4} mix={largeSlotStyles} />
-                <InputOTPSlot index={5} mix={largeSlotStyles} />
-              </InputOTPGroup>
-            </InputOTP>
+            <inputOTP.Context maxLength={6}>
+              <div mix={inputOTP.root()}>
+                <input
+                  id="input-otp-demo-form-code"
+                  name="code"
+                  minLength={6}
+                  pattern={REGEXP_ONLY_DIGITS}
+                  required
+                  aria-describedby="input-otp-demo-form-hint"
+                  mix={inputOTP.input()}
+                />
+                <div mix={inputOTP.group()}>
+                  <div mix={[inputOTP.slot(0), largeSlotStyles]} />
+                  <div mix={[inputOTP.slot(1), largeSlotStyles]} />
+                  <div mix={[inputOTP.slot(2), largeSlotStyles]} />
+                </div>
+                <div mix={[inputOTP.separator(), wideSeparatorStyles]} />
+                <div mix={inputOTP.group()}>
+                  <div mix={[inputOTP.slot(3), largeSlotStyles]} />
+                  <div mix={[inputOTP.slot(4), largeSlotStyles]} />
+                  <div mix={[inputOTP.slot(5), largeSlotStyles]} />
+                </div>
+              </div>
+            </inputOTP.Context>
             <p id="input-otp-demo-form-hint" mix={field.description()}>
               {resent === 0 ? '' : 'We sent a new code. '}
               <a href="#input-otp-demo-form">I no longer have access to this email address.</a>
@@ -332,16 +334,16 @@ export const InputOTPRtl = clientEntry(import.meta.url, function InputOTPRtl() {
       <label for="input-otp-rtl" mix={field.label()}>
         رمز التحقق
       </label>
-      <InputOTP id="input-otp-rtl" name="code" maxLength={6} defaultValue="123456">
-        <InputOTPGroup>
-          <InputOTPSlot index={0} />
-          <InputOTPSlot index={1} />
-          <InputOTPSlot index={2} />
-          <InputOTPSlot index={3} />
-          <InputOTPSlot index={4} />
-          <InputOTPSlot index={5} />
-        </InputOTPGroup>
-      </InputOTP>
+      <inputOTP.Context maxLength={6} defaultValue="123456">
+        <div mix={inputOTP.root()}>
+          <input id="input-otp-rtl" name="code" mix={inputOTP.input()} />
+          <div mix={inputOTP.group()}>
+            {[0, 1, 2, 3, 4, 5].map((index) => (
+              <div mix={inputOTP.slot(index)} />
+            ))}
+          </div>
+        </div>
+      </inputOTP.Context>
     </div>
   )
 })
@@ -353,19 +355,22 @@ export const InputOTPSimple = clientEntry(import.meta.url, function InputOTPSimp
       <label for="input-otp-demo-simple" mix={field.label()}>
         Verification code
       </label>
-      <InputOTP id="input-otp-demo-simple" name="code" maxLength={6}>
-        <InputOTPGroup>
-          <InputOTPSlot index={0} />
-          <InputOTPSlot index={1} />
-          <InputOTPSlot index={2} />
-        </InputOTPGroup>
-        <InputOTPSeparator />
-        <InputOTPGroup>
-          <InputOTPSlot index={3} />
-          <InputOTPSlot index={4} />
-          <InputOTPSlot index={5} />
-        </InputOTPGroup>
-      </InputOTP>
+      <inputOTP.Context maxLength={6}>
+        <div mix={inputOTP.root()}>
+          <input id="input-otp-demo-simple" name="code" mix={inputOTP.input()} />
+          <div mix={inputOTP.group()}>
+            <div mix={inputOTP.slot(0)} />
+            <div mix={inputOTP.slot(1)} />
+            <div mix={inputOTP.slot(2)} />
+          </div>
+          <div mix={inputOTP.separator()} />
+          <div mix={inputOTP.group()}>
+            <div mix={inputOTP.slot(3)} />
+            <div mix={inputOTP.slot(4)} />
+            <div mix={inputOTP.slot(5)} />
+          </div>
+        </div>
+      </inputOTP.Context>
     </div>
   )
 })
@@ -377,14 +382,16 @@ export const InputOTPMasked = clientEntry(import.meta.url, function InputOTPMask
       <label for="input-otp-demo-masked" mix={field.label()}>
         Approval PIN
       </label>
-      <InputOTP id="input-otp-demo-masked" maxLength={4} pattern={REGEXP_ONLY_DIGITS} mask autocomplete="off">
-        <InputOTPGroup>
-          <InputOTPSlot index={0} />
-          <InputOTPSlot index={1} />
-          <InputOTPSlot index={2} />
-          <InputOTPSlot index={3} />
-        </InputOTPGroup>
-      </InputOTP>
+      <inputOTP.Context maxLength={4} mask>
+        <div mix={inputOTP.root()}>
+          <input id="input-otp-demo-masked" pattern={REGEXP_ONLY_DIGITS} autocomplete="off" mix={inputOTP.input()} />
+          <div mix={inputOTP.group()}>
+            {[0, 1, 2, 3].map((index) => (
+              <div mix={inputOTP.slot(index)} />
+            ))}
+          </div>
+        </div>
+      </inputOTP.Context>
     </div>
   )
 })

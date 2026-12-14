@@ -34,8 +34,8 @@ import {
 } from '../../../registry/examples/input-otp-example.tsx'
 import { field } from '#remixcn/ui/field.tsx'
 import { inputGroup } from '#remixcn/ui/input-group.tsx'
-import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot, REGEXP_ONLY_DIGITS } from '#remixcn/ui/input-otp.tsx'
-import { Overrides, PasswordManager, RightToLeft, ThemePanel } from './islands.tsx'
+import { inputOTP, REGEXP_ONLY_DIGITS } from '#remixcn/ui/input-otp.tsx'
+import { Overrides, PasswordManager, RightToLeft, ThemePanel, WithoutRoot } from './islands.tsx'
 import { AutoSubmitCode, ClearableCode, FilledPairs } from './otp-states.tsx'
 
 interface ScriptEntry {
@@ -209,25 +209,28 @@ function WithoutScript() {
             <label for="server-code" mix={field.label()}>
               Verification code
             </label>
-            <InputOTP
-              id="server-code"
-              name="code"
-              maxLength={6}
-              pattern={REGEXP_ONLY_DIGITS}
-              aria-describedby="server-code-hint"
-            >
-              <InputOTPGroup>
-                <InputOTPSlot index={0} />
-                <InputOTPSlot index={1} />
-                <InputOTPSlot index={2} />
-              </InputOTPGroup>
-              <InputOTPSeparator />
-              <InputOTPGroup>
-                <InputOTPSlot index={3} />
-                <InputOTPSlot index={4} />
-                <InputOTPSlot index={5} />
-              </InputOTPGroup>
-            </InputOTP>
+            <inputOTP.Context maxLength={6}>
+              <div mix={inputOTP.root()}>
+                <input
+                  id="server-code"
+                  name="code"
+                  pattern={REGEXP_ONLY_DIGITS}
+                  aria-describedby="server-code-hint"
+                  mix={inputOTP.input()}
+                />
+                <div mix={inputOTP.group()}>
+                  <div mix={inputOTP.slot(0)} />
+                  <div mix={inputOTP.slot(1)} />
+                  <div mix={inputOTP.slot(2)} />
+                </div>
+                <div mix={inputOTP.separator()} />
+                <div mix={inputOTP.group()}>
+                  <div mix={inputOTP.slot(3)} />
+                  <div mix={inputOTP.slot(4)} />
+                  <div mix={inputOTP.slot(5)} />
+                </div>
+              </div>
+            </inputOTP.Context>
             <p id="server-code-hint" mix={field.description()}>
               Six digits.
             </p>
@@ -396,6 +399,14 @@ export function InputGroupExamples(handle: Handle<{ stylesheets: string[]; scrip
             description="A simulated badge joins each code once it takes focus, as a password manager's extension adds one."
           >
             <PasswordManager />
+          </Section>
+
+          <Section
+            id="without-root"
+            title="Without a root"
+            description="The input and a group straight inside the Context: the input stays a plain text box."
+          >
+            <WithoutRoot />
           </Section>
 
           <Section
