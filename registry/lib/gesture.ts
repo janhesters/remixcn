@@ -377,11 +377,20 @@ export function createDrag(host: HTMLElement, initial: DragOptions): Drag {
     if (decision.start) start(session, event, decision.axis)
   }
 
+  function insideView(event: PointerEvent) {
+    return (
+      event.clientX >= 0 && event.clientY >= 0 && event.clientX < view.innerWidth && event.clientY < view.innerHeight
+    )
+  }
+
   function onMove(session: Session, event: PointerEvent) {
     if (tracker.session !== session || event.pointerId !== session.pointerId) return
     if (!host.isConnected) return cancelSession(session, 'lostpointercapture', event)
-    // A mouse or pen let go where its pointerup didn't reach.
+    // A mouse or pen let go where its pointerup didn't reach. Firefox reports a
+    // pointer that leaves the window as a move outside it without buttons,
+    // while the button is still down, so only a move inside the window counts.
     if (session.pointerType !== 'touch' && (event.buttons & 1) === 0) {
+      if (!insideView(event)) return
       return cancelSession(session, 'buttons-released', event)
     }
     sample(session, event.clientX, event.clientY, event.timeStamp)

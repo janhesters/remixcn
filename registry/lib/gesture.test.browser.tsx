@@ -309,6 +309,26 @@ describe('createDrag', () => {
     ])
   })
 
+  it('keeps a mouse drag whose pointer leaves the window, where the move reports no buttons', (t) => {
+    let { host } = setup(t)
+    let { log } = listen(host, ['reason', 'deltaX'])
+    track(t, host, { threshold: 0 })
+
+    press(host, 150, 120)
+    move(host, 120, 140)
+    // Firefox reports the pointer leaving the window as a move outside it without buttons, while the button is down.
+    move(host, 0, -86, { buttons: 0 })
+    move(host, 110, 140)
+    release(host, 110, 140)
+
+    assert.deepEqual(log, [
+      ['start', undefined, 0],
+      ['move', undefined, -30],
+      ['move', undefined, -40],
+      ['end', undefined, -40],
+    ])
+  })
+
   it('lets the owner cancel through connect, and cancels when disabled turns on', (t) => {
     let { host } = setup(t)
     let { log, events } = listen(host, ['reason'])
