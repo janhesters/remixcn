@@ -5,26 +5,32 @@ import { Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'input-otp',
   keywords: ['one-time code', 'otp', 'verification code', 'pin', '2fa', 'slots'],
-  usage: `import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot, REGEXP_ONLY_DIGITS } from '#remixcn/ui/input-otp.tsx'
+  usage: `import { inputOTP, REGEXP_ONLY_DIGITS } from '#remixcn/ui/input-otp.tsx'
 
-<label for="code" mix={field.label()}>Verification code</label>
-<InputOTP id="code" name="code" maxLength={6} pattern={REGEXP_ONLY_DIGITS} required>
-  <InputOTPGroup>
-    <InputOTPSlot index={0} />
-    <InputOTPSlot index={1} />
-    <InputOTPSlot index={2} />
-  </InputOTPGroup>
-  <InputOTPSeparator />
-  <InputOTPGroup>
-    <InputOTPSlot index={3} />
-    <InputOTPSlot index={4} />
-    <InputOTPSlot index={5} />
-  </InputOTPGroup>
-</InputOTP>`,
+<label for="code">Verification code</label>
+<inputOTP.Context maxLength={6}>
+  <div mix={inputOTP.root()}>
+    <input id="code" name="code" pattern={REGEXP_ONLY_DIGITS} required mix={inputOTP.input()} />
+    <div mix={inputOTP.group()}>
+      <div mix={inputOTP.slot(0)} />
+      <div mix={inputOTP.slot(1)} />
+      <div mix={inputOTP.slot(2)} />
+    </div>
+    <div mix={inputOTP.separator()} />
+    <div mix={inputOTP.group()}>
+      <div mix={inputOTP.slot(3)} />
+      <div mix={inputOTP.slot(4)} />
+      <div mix={inputOTP.slot(5)} />
+    </div>
+  </div>
+</inputOTP.Context>`,
   usageNotes: () => (
     <P>
-      InputOTP runs inside your client entry: its slots are live children, so it can't be an entry itself. One native
-      input holds the code; the slots draw it.
+      You render each element and mix in its role. Your native <Code>{'<input>'}</Code> with{' '}
+      <Code>inputOTP.input()</Code> holds the code, its name and its label; the slots only draw it, inside{' '}
+      <Code>inputOTP.root()</Code>, the box the input lies over. Without it, the input stays a plain text box.{' '}
+      <Code>inputOTP.Context</Code> runs inside your client entry: its parts are live children, so it can't be an entry
+      itself.
     </P>
   ),
   examples: {
@@ -65,7 +71,7 @@ export const page = componentPage({
   ),
   forms: () => (
     <P>
-      The input submits the code as text under its <Code>name</Code>, so leading zeroes stay. It resets to{' '}
+      The input submits the code as text under its <Code>name</Code>, so leading zeroes stay. It resets to the Context's{' '}
       <Code>defaultValue</Code> and validates natively: <Code>required</Code>, <Code>minLength</Code> and the pattern.
     </P>
   ),

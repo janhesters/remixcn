@@ -2,76 +2,86 @@
 
 A one-time code in one real text input. Slots, groups, separators and a caret draw its value and selection; the input takes the typing, autofill, paste, validation, submission and reset.
 
-- Source: `registry/ui/input-otp.tsx`. Needs `registry/lib/theme.css`, `registry/lib/styles.ts`, `registry/lib/aria.ts` and `registry/lib/icons.tsx`.
+- Source: `registry/ui/input-otp.tsx`, which exposes the mixins of `registry/lib/input-otp-mixins.tsx`. Needs `registry/lib/theme.css`, `registry/lib/styles.ts`, `registry/lib/aria.ts` and `registry/lib/state.ts`.
 - Examples: `registry/examples/input-otp-example.tsx`. Run them with `bun run input-group-examples`.
 - Upstream: shadcn/ui [`input-otp.tsx`](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/input-otp.tsx) and its [docs](https://ui.shadcn.com/docs/components/base/input-otp), and the behavior of [input-otp](https://input-otp.rodz.dev) 1.4.2, the version shadcn/ui pins. No input-otp code is a dependency.
 
 ## Usage
 
 ```tsx
-import { field } from '#remixcn/ui/field.tsx'
-import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot, REGEXP_ONLY_DIGITS } from '#remixcn/ui/input-otp.tsx'
+import { inputOTP, REGEXP_ONLY_DIGITS } from '#remixcn/ui/input-otp.tsx'
 
-<label mix={field.label()} for="code">Verification code</label>
-<InputOTP id="code" name="code" maxLength={6} pattern={REGEXP_ONLY_DIGITS} required>
-  <InputOTPGroup>
-    <InputOTPSlot index={0} />
-    <InputOTPSlot index={1} />
-    <InputOTPSlot index={2} />
-  </InputOTPGroup>
-  <InputOTPSeparator />
-  <InputOTPGroup>
-    <InputOTPSlot index={3} />
-    <InputOTPSlot index={4} />
-    <InputOTPSlot index={5} />
-  </InputOTPGroup>
-</InputOTP>
+<label for="code">Verification code</label>
+<inputOTP.Context maxLength={6}>
+  <div mix={inputOTP.root()}>
+    <input id="code" name="code" pattern={REGEXP_ONLY_DIGITS} required mix={inputOTP.input()} />
+    <div mix={inputOTP.group()}>
+      <div mix={inputOTP.slot(0)} />
+      <div mix={inputOTP.slot(1)} />
+      <div mix={inputOTP.slot(2)} />
+    </div>
+    <div mix={inputOTP.separator()} />
+    <div mix={inputOTP.group()}>
+      <div mix={inputOTP.slot(3)} />
+      <div mix={inputOTP.slot(4)} />
+      <div mix={inputOTP.slot(5)} />
+    </div>
+  </div>
+</inputOTP.Context>
 ```
 
-InputOTP runs in the browser inside your client entry: render it from a `clientEntry(…)` component, as the examples do. It can't be an entry itself, since its slots are live children.
+The code runs in the browser inside your client entry: render it from a `clientEntry(…)` component, as the examples do. `inputOTP.Context` can't be an entry itself, since its parts are live children.
 
 ## API
 
-### `InputOTP`
+You render each element; its mixin gives it the look, a `data-slot` and its part of the behavior. The input is the one real control: it holds the code, its name and its label, takes the typing, autofill and paste, and submits with its form. The slots, groups and separators only draw it, so they're `aria-hidden`.
 
-A `<div data-slot="input-otp">` around its children and one `<input data-slot="input-otp-input">`, which lies over them with clear text.
+### `inputOTP.Context`
+
+Holds the code, its selection and its focus, which the input and the slots share. It renders no element.
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `maxLength` | `number` | | Required. How many characters the code has. Typing, pasting and autofill stop there |
+| `maxLength` | `number` | | Required. How many characters the code has. Typing, pasting and autofill stop there. The input writes it as `maxlength` |
 | `value` | `string` | | The controlled code. The slots show only this value, and ask for changes with `InputOTPChangeEvent` |
-| `defaultValue` | `string` | | The starting code when the input owns it, and the code a form reset returns to. A controlled code without one resets to its first value |
-| `pattern` | `string` | | A regular expression each character must match on its own, such as `REGEXP_ONLY_DIGITS`. Typed, pasted and composed characters it refuses are dropped. It is also the input's native `pattern` |
+| `defaultValue` | `string` | | The starting code when the Context owns it, and the code a form reset returns to. A controlled code without one resets to its first value |
+| `placeholder` | `string` | | One character per slot while the code is empty, and the input's native placeholder |
+| `mask` | `boolean \| string` | | Shows `•`, or this text, in each filled slot, and makes the input `type="password"` |
+
+A part you build yourself reads `handle.context.get(inputOTP.Context)`, an `InputOTPState` with `maxLength`, `value`, `focused`, `mask`, `placeholder` and `slots`, each an `InputOTPSlotState`: `char`, `placeholderChar`, `isActive` and `hasFakeCaret`. Each part outside the Context throws, naming the Context it needs.
+
+### `inputOTP.root()`
+
+On the `<div>` around the input and the slots. It writes `data-slot="input-otp"`, lays out the groups and separators, wraps them on a narrow screen and dims a disabled code. Without a root, the input stays a plain text box in the page's flow and the slots, groups and separators hide, so the code still works but shows no slots. Put `dir` on it, and on the input, to set the code's direction.
+
+### `inputOTP.input(options?)`
+
+On your native `<input>`, inside the root. Write its `id`, `name`, label, `pattern`, `required`, `minLength`, `disabled`, `readOnly`, `form` and `aria-*` yourself, and your own refs, events and styles in its `mix`. The Context writes `maxlength`, the starting value, the placeholder and, for a mask, `type="password"`. The mixin writes `data-slot="input-otp-input"`, and `autocomplete="one-time-code"`, `spellcheck="false"`, `autocapitalize="off"` and an `inputmode` for the pattern, `numeric` without one or with `REGEXP_ONLY_DIGITS` and `text` otherwise, unless you write your own. Boolean `aria-*` props are written as `"true"` or `"false"`. It lies over the slots with clear text.
+
+| Option | Type | Default | What it does |
+| --- | --- | --- | --- |
 | `pasteTransformer` | `(text: string) => string` | | Changes pasted text before the pattern filters it |
 | `tooShortMessage` | `string` | `'Enter at least <minLength> characters.'` | The message for a code shorter than `minLength` where the browser doesn't check its length itself (see Forms). Translate it into your app's language |
-| `mask` | `boolean \| string` | | Shows `•`, or this text, in each filled slot, and makes the input `type="password"` |
-| `placeholder` | `string` | | One character per slot while the code is empty, and the input's native placeholder |
-| `inputMode` | `string` | `'numeric'` without a pattern or with `REGEXP_ONLY_DIGITS`, `'text'` otherwise | The keyboard phones show |
-| `autocomplete` | `string` | `'one-time-code'` | So browsers and phones offer a code they received |
-| `containerClass` | `string` | | Classes for the box around the slots |
-| `containerMix` | | | Mixins for the box, such as `css()` |
-| `mix` | | | Go to the input: your refs, events and styles reach the real input |
+| `pushPasswordManagerStrategy` | `'increase-width' \| 'none'` | `'increase-width'` | Whether the input makes room beside the last slot for a password manager's badge (see Password manager badges) |
 
-Every other prop goes to the input: `id`, `name`, `form`, `required`, `minLength`, `disabled`, `readOnly`, `dir` (also on the box), `aria-*` and the rest. Boolean `aria-*` props are written as `"true"` or `"false"`. The input also writes `maxlength`, and `spellcheck="false"` and `autocapitalize="off"` unless you pass your own.
+Your `pattern` is a regular expression each character must match on its own, such as `REGEXP_ONLY_DIGITS`. Typed, pasted and composed characters it refuses are dropped, and it stays the input's native `pattern`.
+
+### `inputOTP.group()`, `inputOTP.slot(index)` and `inputOTP.separator()`
+
+`inputOTP.group()` makes a `<div>` a joined row of slots. `inputOTP.slot(index)` makes an empty `<div>` show the character at `index`, or a placeholder character, its selection with `data-active="true"`, and the blinking caret while it's active and empty. It writes the character as `data-char` and draws it, and the caret, with CSS, so it has no children of its own. A press on it selects its character. `aria-invalid` on a slot draws it red, as on shadcn's slot; `aria-invalid` on the input draws every slot red and tells assistive technology too. `inputOTP.separator()` makes an empty `<div>` the dash between groups. All three are `aria-hidden`.
 
 ### Events
 
 | Event | Bubbles from | Has | When |
 | --- | --- | --- | --- |
-| `InputOTPChangeEvent` (`'remixcn:input-otp-change'`) | The input | `value`, `reason`: `'input'`, `'paste'` or `'reset'` | Each time the code changes. It takes the place of input-otp's `onChange` |
+| `InputOTPChangeEvent` (`'remixcn:input-otp-change'`) | The input | `value`, `reason`: `'input'`, `'paste'` or `'reset'` | Before each change of the code. It's cancelable: `preventDefault()` keeps the code as it was. It takes the place of input-otp's `onChange` |
 | `InputOTPCompleteEvent` (`'remixcn:input-otp-complete'`) | The input | `value` | Once the shown code reaches `maxLength` from a shorter one. It takes the place of `onComplete` |
 
-Listen with `mix={onInputOTPChange((event) => …)}` and `onInputOTPComplete`, on InputOTP or any ancestor. Both carry the input's current value. The input's native `input` events fire as usual, also after a paste, and native `change` events when it loses focus after the user changed the code, by typing or pasting.
+Listen with `onInputOTPChange((event) => …)` and `onInputOTPComplete`, in the input's `mix` or on any ancestor. The input's native `input` events fire as usual, also after a paste, and native `change` events when it loses focus after the user changed the code, by typing or pasting.
 
 ### Patterns
 
 `REGEXP_ONLY_DIGITS` (`'^\\d+$'`), `REGEXP_ONLY_CHARS` (`'^[a-zA-Z]+$'`) and `REGEXP_ONLY_DIGITS_AND_CHARS` (`'^[a-zA-Z0-9]+$'`) have input-otp's names and values. `sanitizeOTP(text, { pattern, maxLength })` returns what the input keeps of some text.
-
-### `InputOTPGroup`, `InputOTPSlot`, `InputOTPSeparator`
-
-`InputOTPGroup` is a `<div data-slot="input-otp-group">` that joins its slots into one row. `InputOTPSlot` is a `<div data-slot="input-otp-slot">` that shows the character at its required `index`, a placeholder character, its selection with `data-active="true"`, and the blinking caret while it's active and empty. `aria-invalid` on a slot draws it red, as on shadcn's slot; `aria-invalid` on InputOTP draws every slot red and tells assistive technology too. `InputOTPSeparator` draws a dash. All three are `aria-hidden`: the input holds the code and its name.
-
-A custom slot reads `handle.context.get(InputOTP)`, an `InputOTPContext` with `slots` (each an `InputOTPSlotState`: `char`, `placeholderChar`, `isActive`, `hasFakeCaret`), `isFocused`, `isHovering` and `mask`. It renders `data-slot="input-otp-slot"` and `data-index`, so a press on it selects its character.
 
 ## Behavior
 
@@ -81,40 +91,40 @@ A custom slot reads `handle.context.get(InputOTP)`, an `InputOTPContext` with `s
 - **Refused characters** never reach the input: the component cancels them in `beforeinput`, so what the user types stays the user's own edit.
 - **Input methods.** While an input method composes, the slots show its text as typed. When it commits, the text is normalized with NFKC, so full-width digits become 0 to 9, and filtered once the input method is done: in the `input` event Firefox sends after `compositionend`, or else in the next task, so the edit can't disturb the input method. A full-width digit typed without one becomes a digit at once.
 - **Leading zeroes.** The code is text, so 007123 stays 007123 in the slots, the events and the form.
-- **Forms.** The input submits under its `name`, resets to `defaultValue`, and validates natively: `required`, `minLength` and the pattern of the whole code. Browsers check `minLength` only on text the user typed or pasted. Chromium counts the component's own edits, such as a filtered paste or a committed input method's text, as a script's. So when the browser doesn't report a code shorter than `minLength`, the component does, as a custom validity error with `tooShortMessage`, and clears it once the code is long enough. A form can send itself on `InputOTPCompleteEvent` with `requestSubmit()`, which still validates.
+- **Forms.** The input submits under its `name`, resets to the Context's `defaultValue`, and validates natively: `required`, `minLength` and the pattern of the whole code. Browsers check `minLength` only on text the user typed or pasted. Chromium counts the component's own edits, such as a filtered paste or a committed input method's text, as a script's. So when the browser doesn't report a code shorter than `minLength`, the component does, as a custom validity error with `tooShortMessage`, and clears it once the code is long enough. A form can send itself on `InputOTPCompleteEvent` with `requestSubmit()`, which still validates.
 - **Before its script runs.** The server's slots show the starting code under the clear input, which takes the theme's focus ring. Without scripting, or when the component still doesn't run two seconds later, the input shows itself as a plain text box over the slots, so the code stays visible, editable and valid. A code typed before hydration becomes the component's.
 - **Forced colors.** The running input is hidden with opacity, since forced colors would paint its clear text over the first slot. The slots, their borders, the ring of the active slot and the caret stay visible.
 - **Reduced motion.** The caret stops blinking.
-- **Direction.** Slots follow the text direction: in right-to-left text the first slot is on the right. Set `dir="ltr"` on InputOTP to keep a code left to right.
+- **Direction.** Slots follow the text direction: in right-to-left text the first slot is on the right. Set `dir="ltr"` on the root and the input to keep a code left to right.
 - **Password manager badges.** Password managers can draw a badge at the input's right edge, over the last slot. As in input-otp's `pushPasswordManagerStrategy="increase-width"`, the default, a focus looks for one at once, after 2 and after 5 seconds, and stops after 6. A LastPass, 1Password, Dashlane or Bitwarden badge that names its field, by sitting beside it in the field's parent as LastPass's icon does, counts only when that field is this code's input, so a badge on another field never widens it. Any other badge counts where badges sit: anything but the code itself, or a known badge that names another field, 18px inside the slots' right edge, halfway down. Once it finds one, and 40px past the slots' right edge stay inside the window, the box and every ancestor that clips or scrolls, the input reaches those 40px further and clips them: the manager moves its badge beside the last slot, and the slots, their ring and the layout keep their size, and nothing past the slots takes presses. Each box is measured as if it weren't scrolled sideways, so the wider input's own overflow never counts as room. It checks that room when the window, the slots or a clipping box changes size, before the next paint, and every second for anything else that moves the code. Each check sets or removes the room at once, from one place, so it follows every change, also two in one task. Without the room, such as in a tight container or a narrow window, the input keeps the slots' size, so nothing scrolls sideways, and the badge stays where its manager put it, over the last slot, as in input-otp. The room is always on the physical right, where badges sit, also in right-to-left text. `pushPasswordManagerStrategy="none"` never looks.
-- **Narrow screens.** The slots shrink, down to 0.875rem each. Once they can't shrink further, a group moves to the next line. A group takes its sizes from the slots it renders, also when your own component renders them or their number changes. The input covers every line, so each slot stays inside it and takes presses.
+- **Narrow screens.** The slots shrink, down to 0.875rem each. Once they can't shrink further, a group moves to the next line. A group takes its sizes from the slots inside it, also when your own component renders them or their number changes. The input covers every line, so each slot stays inside it and takes presses.
 
 ## Source and behavior map
 
 | Upstream | RemixCN | Notes |
 | --- | --- | --- |
-| `OTPInput` from input-otp, with `data-slot="input-otp"` on its input | One native `<input data-slot="input-otp-input">` in a `div data-slot="input-otp"` | The box holds the data-slot most parts use; no input-otp package |
-| `containerClassName` | `containerClass` and `containerMix` | |
-| `className` and other props on the input | `mix` and the other props on the input | |
-| `value`, `onChange`, `defaultValue` | `value`, `InputOTPChangeEvent`, `defaultValue` | `defaultValue` is also the native reset value |
+| `OTPInput` from input-otp, with `data-slot="input-otp"` on its input | `inputOTP.Context` with your native `<input mix={inputOTP.input()}>` in your `<div mix={inputOTP.root()}>` | The box holds the data-slot most parts use; no input-otp package |
+| `containerClassName` | Your own `mix` on the root | |
+| `className` and other props on the input | Your props and `mix` on your input | |
+| `value`, `onChange`, `defaultValue` | `value` and `defaultValue` on the Context, `InputOTPChangeEvent` | `defaultValue` is also the native reset value. The change event is cancelable |
 | `onComplete` | `InputOTPCompleteEvent` | Dispatched after the render that shows the full code, so a controlled owner has rendered it |
-| `maxLength`, `placeholder`, `inputMode="numeric"`, `autoComplete="one-time-code"` | Same | Without a pattern or with digits only, the keyboard is numeric; another pattern gets a text keyboard |
+| `maxLength`, `placeholder`, `inputMode="numeric"`, `autoComplete="one-time-code"` | `maxLength` and `placeholder` on the Context; the input's defaults | Without a pattern or with digits only, the keyboard is numeric; another pattern gets a text keyboard |
 | `pattern`: a typed or pasted value that doesn't match as a whole is refused | Characters the pattern refuses on their own are dropped | The ticket asks to ignore invalid pasted characters; a pattern describes one character |
-| `pasteTransformer` | Same | |
+| `pasteTransformer` | `inputOTP.input({ pasteTransformer })` | |
 | A paste inserts at the selection and is cut, through `input.value` on iOS or with a `pasteTransformer` | Text the browser can paste as it is stays its own paste; other text goes in through the browser's editing, and a whole code replaces the code | So `minLength`, the native `change` event and undo keep working |
 | Selection mirroring on `selectionchange`, focus selecting the last character | Same rule | Also synced on `keyup` and `select` |
-| `slots[i]`: `char`, `placeholderChar`, `isActive`, `hasFakeCaret`; `isFocused`, `isHovering` | `InputOTPContext` through `handle.context` | The `render` prop isn't ported; a custom slot reads the context |
+| `slots[i]`: `char`, `placeholderChar`, `isActive`, `hasFakeCaret`; `isFocused`, `isHovering` | `InputOTPState` from `handle.context.get(inputOTP.Context)`, without `isHovering` | The `render` prop isn't ported; a custom part reads the Context |
 | A press anywhere puts the caret at the end | A press on a filled slot selects it | |
 | `noScriptCSSFallback` in a `<noscript>` | `@media (scripting: none)` and a two-second fail-safe | Also covers a page whose script failed |
 | Clear text, `letter-spacing: -.5em`, monospace, transparent selection and autofill, the iOS rules | Same, in `css()` | 16px text keeps phones from zooming in; hidden with opacity in forced colors |
-| `pushPasswordManagerStrategy`: `'increase-width'` (default) or `'none'` | Same | The badge search, its timing and the 40px of room follow input-otp. As in input-otp v1.5.0. A known badge that names another field doesn't count, where input-otp counts one anywhere on the page. A point probe counts only something other than the code itself as a badge, and the room must fit inside every ancestor that clips or scrolls, not only the nearest one |
+| `pushPasswordManagerStrategy`: `'increase-width'` (default) or `'none'` | `inputOTP.input({ pushPasswordManagerStrategy })` | The badge search, its timing and the 40px of room follow input-otp. As in input-otp v1.5.0. A known badge that names another field doesn't count, where input-otp counts one anywhere on the page. A point probe counts only something other than the code itself as a badge, and the room must fit inside every ancestor that clips or scrolls, not only the nearest one |
 | `textAlign` | Not ported | The text is clear, and slot presses place the selection |
 | `syncTimeouts` re-reading the selection and re-firing `input` after autofill | Not ported | The selection syncs on the input's own events |
-| `InputOTPGroup`: `flex items-center rounded-md` (a grid of one column per slot here, so it shrinks with its slots), `has-aria-invalid:border-destructive ring-3 ring-destructive/20` | Same, and also when the input is invalid | The halo is a box shadow; the slots' borders and your error text say it in forced colors |
-| `InputOTPSlot`: `size-9 border-y border-r first:border-l first:rounded-l-md last:rounded-r-md text-sm shadow-xs dark:bg-input/30` | Same, in logical properties | Slots shrink to 0.875rem on narrow screens, then their group wraps |
+| `InputOTPGroup` (`inputOTP.group()`): `flex items-center rounded-md` (a grid of one column per slot here, so it shrinks with its slots), `has-aria-invalid:border-destructive ring-3 ring-destructive/20` | Same, and also when the input is invalid | The halo is a box shadow; the slots' borders and your error text say it in forced colors |
+| `InputOTPSlot` (`inputOTP.slot(index)`), with its character as a child: `size-9 border-y border-r first:border-l first:rounded-l-md last:rounded-r-md text-sm shadow-xs dark:bg-input/30` | Same, in logical properties, with the character in `data-char` drawn by CSS | A mixin renders no children. Slots shrink to 0.875rem on narrow screens, then their group wraps |
 | `data-[active=true]:border-ring ring-3 ring-ring/50 z-10` | Border in `--ring` and a 2px outline | The outline stays in forced colors |
-| Caret: `animate-caret-blink bg-foreground h-4 w-px duration-1000` | A 1px border, blinking for 1s | Still for reduced motion, visible in forced colors |
-| `InputOTPSeparator`: `role="separator"` with an icon library's minus | `aria-hidden` with RemixCN's `MinusIcon` | The code is one value, so its separators are decoration |
+| Caret: a child `div` with `animate-caret-blink bg-foreground h-4 w-px duration-1000` | A 1px border in the slot's `::after`, blinking for 1s | Still for reduced motion, visible in forced colors |
+| `InputOTPSeparator`: `role="separator"` with an icon library's minus | `inputOTP.separator()`, `aria-hidden`, with Lucide's minus drawn by `indicator()` | The code is one value, so its separators are decoration. The minus turns into a border in forced colors |
 | Docs: the demo (#253) | `InputOTPDemo` | Named by `aria-label`, since it has no visible label |
 | Example: Simple; docs: Usage | `InputOTPSimple` | |
 | Example: Digits Only; docs: Pattern | `InputOTPDigitsOnly` | With a placeholder |
