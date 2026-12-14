@@ -26,6 +26,7 @@ import {
   componentReference,
   installedSources,
   installNames,
+  manualItems,
   referenceSummary,
   referencePath,
   repositoryFile,
@@ -713,7 +714,7 @@ function Installation(
     let extra = installs.slice(1)
     let alsoUsed =
       extra.length > 0
-        ? `, and ${extra.map((name) => componentReference(name).title).join(' and ')}, which the usage below uses too,`
+        ? `, and ${extra.map((name) => manualItems.find((item) => item.name === name)?.title ?? name).join(' and ')}, which the usage below uses too,`
         : ''
     return (
       <InstallMethods
