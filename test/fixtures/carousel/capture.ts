@@ -80,7 +80,7 @@ const shots: Shot[] = [
     forcedColors: 'active',
     clip: '[data-example="Orientation"]',
     async prepare(page) {
-      await focusWithKeyboard(page, '[data-example="Orientation"] [data-slot="carousel-next"]')
+      await focusWithKeyboard(page, '[data-example="Orientation"] button[aria-label="Next slide"]')
       await page.keyboard.press('Enter')
       await selected(page, 'Orientation', 1)
     },
