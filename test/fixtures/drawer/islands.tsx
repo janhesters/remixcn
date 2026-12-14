@@ -6,18 +6,8 @@ import { clientEntry, css } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 
 import { button } from '#remixcn/ui/button.tsx'
-import {
-  Drawer,
-  DrawerClose,
-  DrawerContent,
-  DrawerDescription,
-  DrawerFooter,
-  DrawerHeader,
-  DrawerSnapPointButton,
-  DrawerTitle,
-  DrawerTrigger,
-} from '#remixcn/ui/drawer.tsx'
-import type { DrawerSnapPoint, DrawerSwipeDirection } from '#remixcn/ui/drawer.tsx'
+import { drawer } from '#remixcn/ui/drawer.tsx'
+import type { DrawerSide, DrawerSnapPoint } from '#remixcn/ui/drawer.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const outline = button({ variant: 'outline' })
@@ -58,8 +48,9 @@ const listStyles = css({
   },
 })
 const snapButtonsStyles = css({ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: space(2) })
-const directions: DrawerSwipeDirection[] = ['up', 'right', 'down', 'left']
-const directionNames: Record<DrawerSwipeDirection, string> = { up: 'Up', right: 'Right', down: 'Down', left: 'Left' }
+const sides: DrawerSide[] = ['top', 'right', 'bottom', 'left']
+const sideNames: Record<DrawerSide, string> = { top: 'Top', right: 'Right', bottom: 'Bottom', left: 'Left' }
+const small = button({ variant: 'outline', size: 'sm' })
 
 const invoices = Array.from({ length: 16 }, (_, index) => ({
   number: `INV-${String(43 + index).padStart(4, '0')}`,
@@ -72,19 +63,19 @@ function Placeholder() {
 
 function PayHeader() {
   return () => (
-    <DrawerHeader>
-      <DrawerTitle>Pay INV-0042</DrawerTitle>
-      <DrawerDescription>CHF 1,250.00 to Acme Labs, due on 30 November.</DrawerDescription>
-    </DrawerHeader>
+    <div mix={drawer.header()}>
+      <h2 mix={drawer.title()}>Pay INV-0042</h2>
+      <p mix={drawer.description()}>CHF 1,250.00 to Acme Labs, due on 30 November.</p>
+    </div>
   )
 }
 
 function PayFooter() {
   return () => (
-    <DrawerFooter>
+    <div mix={drawer.footer()}>
       <button mix={button()}>Pay now</button>
-      <DrawerClose mix={outline}>Cancel</DrawerClose>
-    </DrawerFooter>
+      <button mix={[outline, drawer.close()]}>Cancel</button>
+    </div>
   )
 }
 
@@ -100,48 +91,54 @@ function PayBody() {
 export const DrawerParts = clientEntry(import.meta.url, function DrawerParts() {
   return () => (
     <div mix={rowStyles}>
-      <Drawer>
-        <DrawerTrigger mix={outline}>Pay invoice</DrawerTrigger>
-        <DrawerContent>
-          <PayHeader />
-          <PayBody />
-          <PayFooter />
-        </DrawerContent>
-      </Drawer>
-      <Drawer>
-        <DrawerTrigger mix={outline}>Header</DrawerTrigger>
-        <DrawerContent>
-          <PayHeader />
-          <PayBody />
-        </DrawerContent>
-      </Drawer>
-      <Drawer>
-        <DrawerTrigger mix={outline}>Footer</DrawerTrigger>
-        <DrawerContent aria-label="Pay INV-0042">
-          <PayBody />
-          <PayFooter />
-        </DrawerContent>
-      </Drawer>
-      <Drawer>
-        <DrawerTrigger mix={outline}>Edge to edge</DrawerTrigger>
-        <DrawerContent aria-label="Invoice preview">
-          <div mix={edgeStyles} />
-        </DrawerContent>
-      </Drawer>
+      <drawer.Context>
+        <button mix={[outline, drawer.trigger()]}>Pay invoice</button>
+        <dialog mix={drawer.content()}>
+          <div mix={drawer.body()}>
+            <PayHeader />
+            <PayBody />
+            <PayFooter />
+          </div>
+        </dialog>
+      </drawer.Context>
+      <drawer.Context>
+        <button mix={[outline, drawer.trigger()]}>Header</button>
+        <dialog mix={drawer.content()}>
+          <div mix={drawer.body()}>
+            <PayHeader />
+            <PayBody />
+          </div>
+        </dialog>
+      </drawer.Context>
+      <drawer.Context>
+        <button mix={[outline, drawer.trigger()]}>Footer</button>
+        <dialog aria-label="Pay INV-0042" mix={drawer.content()}>
+          <div mix={drawer.body()}>
+            <PayBody />
+            <PayFooter />
+          </div>
+        </dialog>
+      </drawer.Context>
+      <drawer.Context>
+        <button mix={[outline, drawer.trigger()]}>Edge to edge</button>
+        <dialog aria-label="Invoice preview" mix={drawer.content()}>
+          <div mix={drawer.body()}>
+            <div mix={edgeStyles} />
+          </div>
+        </dialog>
+      </drawer.Context>
     </div>
   )
 })
 
-function SideDrawer(
-  handle: Handle<{ direction: DrawerSwipeDirection; showSwipeHandle?: boolean; children?: RemixNode }>,
-) {
+function SideDrawer(handle: Handle<{ side: DrawerSide; children?: RemixNode }>) {
   return () => {
-    let { direction, showSwipeHandle, children } = handle.props
+    let { side, children } = handle.props
     return (
-      <Drawer swipeDirection={direction} showSwipeHandle={showSwipeHandle}>
-        <DrawerTrigger mix={outline}>{directionNames[direction]}</DrawerTrigger>
+      <drawer.Context>
+        <button mix={[outline, drawer.trigger()]}>{sideNames[side]}</button>
         {children}
-      </Drawer>
+      </drawer.Context>
     )
   }
 }
@@ -150,21 +147,23 @@ function SideDrawer(
 export const DrawerEdges = clientEntry(import.meta.url, function DrawerEdges() {
   return () => (
     <div mix={rowStyles}>
-      {directions.map((direction) => (
-        <SideDrawer key={direction} direction={direction}>
-          <DrawerContent>
-            <DrawerHeader>
-              <DrawerTitle>Payment goal</DrawerTitle>
-              <DrawerDescription>Set how much you want to collect this month.</DrawerDescription>
-            </DrawerHeader>
-            <div mix={growStyles}>
-              <Placeholder />
+      {sides.map((side) => (
+        <SideDrawer key={side} side={side}>
+          <dialog mix={drawer.content({ side })}>
+            <div mix={drawer.body()}>
+              <div mix={drawer.header()}>
+                <h2 mix={drawer.title()}>Payment goal</h2>
+                <p mix={drawer.description()}>Set how much you want to collect this month.</p>
+              </div>
+              <div mix={growStyles}>
+                <Placeholder />
+              </div>
+              <div mix={drawer.footer()}>
+                <button mix={button()}>Save goal</button>
+                <button mix={[outline, drawer.close()]}>Cancel</button>
+              </div>
             </div>
-            <DrawerFooter>
-              <button mix={button()}>Save goal</button>
-              <DrawerClose mix={outline}>Cancel</DrawerClose>
-            </DrawerFooter>
-          </DrawerContent>
+          </dialog>
         </SideDrawer>
       ))}
     </div>
@@ -175,20 +174,23 @@ export const DrawerEdges = clientEntry(import.meta.url, function DrawerEdges() {
 export const DrawerHandles = clientEntry(import.meta.url, function DrawerHandles() {
   return () => (
     <div mix={rowStyles}>
-      {directions.map((direction) => (
-        <SideDrawer key={direction} direction={direction} showSwipeHandle>
-          <DrawerContent>
-            <DrawerHeader>
-              <DrawerTitle>Drawer</DrawerTitle>
-              <DrawerDescription>Drag it by its handle, or swipe it on a touch screen.</DrawerDescription>
-            </DrawerHeader>
-            <div mix={growStyles}>
-              <Placeholder />
+      {sides.map((side) => (
+        <SideDrawer key={side} side={side}>
+          <dialog mix={drawer.content({ side })}>
+            <div mix={drawer.handle()} />
+            <div mix={drawer.body()}>
+              <div mix={drawer.header()}>
+                <h2 mix={drawer.title()}>Drawer</h2>
+                <p mix={drawer.description()}>Drag it by its handle, or swipe it on a touch screen.</p>
+              </div>
+              <div mix={growStyles}>
+                <Placeholder />
+              </div>
+              <div mix={drawer.footer()}>
+                <button mix={[outline, drawer.close()]}>Close</button>
+              </div>
             </div>
-            <DrawerFooter>
-              <DrawerClose mix={outline}>Close</DrawerClose>
-            </DrawerFooter>
-          </DrawerContent>
+          </dialog>
         </SideDrawer>
       ))}
     </div>
@@ -204,35 +206,34 @@ const snapPoints: DrawerSnapPoint[] = ['20rem', 1]
  */
 export const DrawerInvoices = clientEntry(import.meta.url, function DrawerInvoices() {
   return () => (
-    <Drawer snapPoints={snapPoints} showSwipeHandle>
-      <DrawerTrigger mix={outline}>Open invoices</DrawerTrigger>
-      <DrawerContent>
-        <DrawerHeader>
-          <DrawerTitle>Open invoices</DrawerTitle>
-          <DrawerDescription>Drag the drawer between a peek and its full height.</DrawerDescription>
-          <div mix={snapButtonsStyles}>
-            <DrawerSnapPointButton snapPoint="20rem" mix={button({ variant: 'outline', size: 'sm' })}>
-              Peek
-            </DrawerSnapPointButton>
-            <DrawerSnapPointButton snapPoint={1} mix={button({ variant: 'outline', size: 'sm' })}>
-              Full height
-            </DrawerSnapPointButton>
+    <drawer.Context snapPoints={snapPoints}>
+      <button mix={[outline, drawer.trigger()]}>Open invoices</button>
+      <dialog mix={drawer.content()}>
+        <div mix={drawer.handle()} />
+        <div mix={drawer.body()}>
+          <div mix={drawer.header()}>
+            <h2 mix={drawer.title()}>Open invoices</h2>
+            <p mix={drawer.description()}>Drag the drawer between a peek and its full height.</p>
+            <div mix={snapButtonsStyles}>
+              <button mix={[small, drawer.snapPoint({ value: '20rem' })]}>Peek</button>
+              <button mix={[small, drawer.snapPoint({ value: 1 })]}>Full height</button>
+            </div>
           </div>
-        </DrawerHeader>
-        <ul mix={listStyles}>
-          {invoices.map((invoice) => (
-            <li key={invoice.number}>
-              <a href={`#${invoice.number}`}>{invoice.number}</a>
-              <span>{invoice.amount}</span>
-            </li>
-          ))}
-        </ul>
-      </DrawerContent>
-    </Drawer>
+          <ul mix={listStyles}>
+            {invoices.map((invoice) => (
+              <li key={invoice.number}>
+                <a href={`#${invoice.number}`}>{invoice.number}</a>
+                <span>{invoice.amount}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </dialog>
+    </drawer.Context>
   )
 })
 
-function NestedLevel(handle: Handle<{ direction: DrawerSwipeDirection; depth: number }>) {
+function NestedLevel(handle: Handle<{ side: DrawerSide; depth: number }>) {
   let titles = ['Invoice INV-0042', 'Payment of CHF 600.00', 'Bank transfer']
   let descriptions = [
     'Open the payments made to it.',
@@ -241,26 +242,29 @@ function NestedLevel(handle: Handle<{ direction: DrawerSwipeDirection; depth: nu
   ]
 
   return () => {
-    let { direction, depth } = handle.props
+    let { side, depth } = handle.props
     return (
-      <DrawerContent>
-        <DrawerHeader>
-          <DrawerTitle>{titles[depth]}</DrawerTitle>
-          <DrawerDescription>{descriptions[depth]}</DrawerDescription>
-        </DrawerHeader>
-        <div mix={growStyles}>
-          <Placeholder />
+      <dialog mix={drawer.content({ side })}>
+        <div mix={drawer.handle()} />
+        <div mix={drawer.body()}>
+          <div mix={drawer.header()}>
+            <h2 mix={drawer.title()}>{titles[depth]}</h2>
+            <p mix={drawer.description()}>{descriptions[depth]}</p>
+          </div>
+          <div mix={growStyles}>
+            <Placeholder />
+          </div>
+          <div mix={drawer.footer()}>
+            {depth < 2 ? (
+              <drawer.Context>
+                <button mix={[button(), drawer.trigger()]}>{depth === 0 ? 'Open payment' : 'Open transfer'}</button>
+                <NestedLevel side={side} depth={depth + 1} />
+              </drawer.Context>
+            ) : null}
+            <button mix={[outline, drawer.close()]}>Close</button>
+          </div>
         </div>
-        <DrawerFooter>
-          {depth < 2 ? (
-            <Drawer swipeDirection={direction} showSwipeHandle>
-              <DrawerTrigger mix={button()}>{depth === 0 ? 'Open payment' : 'Open transfer'}</DrawerTrigger>
-              <NestedLevel direction={direction} depth={depth + 1} />
-            </Drawer>
-          ) : null}
-          <DrawerClose mix={outline}>Close</DrawerClose>
-        </DrawerFooter>
-      </DrawerContent>
+      </dialog>
     )
   }
 }
@@ -269,9 +273,9 @@ function NestedLevel(handle: Handle<{ direction: DrawerSwipeDirection; depth: nu
 export const DrawerNestedEdges = clientEntry(import.meta.url, function DrawerNestedEdges() {
   return () => (
     <div mix={rowStyles}>
-      {directions.map((direction) => (
-        <SideDrawer key={direction} direction={direction} showSwipeHandle>
-          <NestedLevel direction={direction} depth={0} />
+      {sides.map((side) => (
+        <SideDrawer key={side} side={side}>
+          <NestedLevel side={side} depth={0} />
         </SideDrawer>
       ))}
     </div>

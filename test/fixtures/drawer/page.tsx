@@ -24,16 +24,7 @@ import {
 import { Toaster } from '../../../registry/ui/sonner.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { DrawerEdges, DrawerHandles, DrawerInvoices, DrawerNestedEdges, DrawerParts } from './islands.tsx'
-import {
-  Drawer,
-  DrawerClose,
-  DrawerContent,
-  DrawerDescription,
-  DrawerFooter,
-  DrawerHeader,
-  DrawerTitle,
-  DrawerTrigger,
-} from '#remixcn/ui/drawer.tsx'
+import { drawer } from '#remixcn/ui/drawer.tsx'
 
 interface ScriptEntry {
   href: string
@@ -271,18 +262,20 @@ export function DrawerExamples(handle: Handle<{ stylesheets: string[]; script: S
               description="Rendered by the page, outside any client entry, so only the browser's invoker commands run it."
               wide
             >
-              <Drawer>
-                <DrawerTrigger mix={button({ variant: 'outline' })}>Open native drawer</DrawerTrigger>
-                <DrawerContent>
-                  <DrawerHeader>
-                    <DrawerTitle>Native drawer</DrawerTitle>
-                    <DrawerDescription>No script runs this drawer. The browser opens and closes it.</DrawerDescription>
-                  </DrawerHeader>
-                  <DrawerFooter>
-                    <DrawerClose mix={button({ variant: 'outline' })}>Close</DrawerClose>
-                  </DrawerFooter>
-                </DrawerContent>
-              </Drawer>
+              <drawer.Context>
+                <button mix={[button({ variant: 'outline' }), drawer.trigger()]}>Open native drawer</button>
+                <dialog mix={drawer.content()}>
+                  <div mix={drawer.body()}>
+                    <div mix={drawer.header()}>
+                      <h2 mix={drawer.title()}>Native drawer</h2>
+                      <p mix={drawer.description()}>No script runs this drawer. The browser opens and closes it.</p>
+                    </div>
+                    <div mix={drawer.footer()}>
+                      <button mix={[button({ variant: 'outline' }), drawer.close()]}>Close</button>
+                    </div>
+                  </div>
+                </dialog>
+              </drawer.Context>
             </Example>
           </div>
         </Section>

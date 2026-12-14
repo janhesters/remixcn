@@ -20,16 +20,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger, tabsChangeType } from '#remix
 
 import { Area, AreaChart, CartesianGrid, chart, ChartTooltipContent, XAxis } from '#remixcn/ui/chart.tsx'
 import type { ChartConfig } from '#remixcn/ui/chart.tsx'
-import {
-  Drawer,
-  DrawerClose,
-  DrawerContent,
-  DrawerDescription,
-  DrawerFooter,
-  DrawerHeader,
-  DrawerTitle,
-  DrawerTrigger,
-} from '#remixcn/ui/drawer.tsx'
+import { dialog, onDialogChange, onDialogChangeComplete } from '#remixcn/ui/dialog.tsx'
+import { drawer } from '#remixcn/ui/drawer.tsx'
 import { separator } from '#remixcn/ui/separator.tsx'
 
 import {
@@ -1099,190 +1091,206 @@ function TableCellViewer(
     let people = item.reviewer === unassigned ? reviewers : [...new Set([item.reviewer, ...reviewers])]
 
     return (
-      <Drawer
-        swipeDirection={mobile ? 'down' : 'right'}
-        onOpenChange={(open) => {
-          if (open && !shown) {
-            shown = true
-            void handle.update()
-          }
-        }}
-        onOpenChangeComplete={(open) => {
-          if (!open) {
-            shown = false
-            void handle.update()
-          }
-        }}
-      >
-        <DrawerTrigger mix={[button({ variant: 'link' }), viewerStyles.trigger]}>{item.header}</DrawerTrigger>
-        <DrawerContent mix={viewerStyles.popup}>
-          <DrawerHeader mix={viewerStyles.header}>
-            <DrawerTitle>{item.header}</DrawerTitle>
-            <DrawerDescription>Showing total visitors for the last 6 months</DrawerDescription>
-          </DrawerHeader>
-          {shown ? (
-            <div mix={viewerStyles.body}>
-              {mobile ? null : (
-                <>
-                  <chart.Context config={monthsConfig}>
-                    <div mix={[chart.container(), viewerStyles.chart]}>
-                      <AreaChart
-                        data={months}
-                        margin={{ left: 0, right: 10 }}
-                        aria-label={`Visitors of ${item.header}`}
-                      >
-                        <CartesianGrid vertical={false} />
-                        <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} hide />
-                        <div mix={chart.tooltip({ cursor: false })}>
-                          <ChartTooltipContent indicator="dot" />
-                        </div>
-                        <Area dataKey="mobile" type="natural" fillOpacity={0.6} stackId="a" />
-                        <Area dataKey="desktop" type="natural" fillOpacity={0.4} stackId="a" />
-                      </AreaChart>
-                    </div>
-                  </chart.Context>
-                  <div mix={separator()} />
-                  <div mix={viewerStyles.summary}>
-                    <p mix={viewerStyles.trend}>
-                      Trending up by 5.2% this month <TrendingUpIcon />
-                    </p>
-                    <p mix={viewerStyles.note}>
-                      Showing total visitors for the last 6 months. This is just some random text to test the layout. It
-                      spans multiple lines and should wrap around.
-                    </p>
-                  </div>
-                  <div mix={separator()} />
-                </>
-              )}
-              <form
-                id={id('form')}
-                mix={[
-                  viewerStyles.form,
-                  on('submit', (event) => {
-                    event.preventDefault()
-                    let fields = ['header', 'type', 'status', 'target', 'limit', 'reviewer'] as const
-                    // Only what changed is saved, so a field's unsaved edit in the table stays as typed.
-                    onSave(item.id, changedFields(item, readChanges(new FormData(event.currentTarget), fields)))
-                  }),
-                ]}
-              >
-                <div mix={viewerStyles.field}>
-                  <label for={id('header')} mix={label()}>
-                    Header
-                  </label>
-                  <input id={id('header')} name="header" defaultValue={item.header} mix={input()} />
-                </div>
-                <div mix={viewerStyles.pair}>
-                  <div mix={viewerStyles.field}>
-                    <label for={id('type')} mix={label()}>
-                      Type
-                    </label>
-                    <select.Context name="type" defaultValue={item.type}>
-                      <button id={id('type')} mix={[select.trigger(), viewerStyles.full]}>
-                        <span mix={select.value({ placeholder: 'Select a type' })} />
-                      </button>
-                      <select.Portal>
-                        <div mix={select.content()}>
-                          <div mix={select.scrollButton({ direction: 'up' })} />
-                          <div mix={select.group()}>
-                            {types.map((type) => (
-                              <div key={type} mix={select.item({ value: type })}>
-                                {type}
-                              </div>
-                            ))}
-                          </div>
-                          <div mix={select.scrollButton({ direction: 'down' })} />
-                        </div>
-                      </select.Portal>
-                      <select mix={select.hiddenInput()}>
-                        <select.Options />
-                      </select>
-                    </select.Context>
-                  </div>
-                  <div mix={viewerStyles.field}>
-                    <label for={id('status')} mix={label()}>
-                      Status
-                    </label>
-                    <select.Context name="status" defaultValue={item.status}>
-                      <button id={id('status')} mix={[select.trigger(), viewerStyles.full]}>
-                        <span mix={select.value({ placeholder: 'Select a status' })} />
-                      </button>
-                      <select.Portal>
-                        <div mix={select.content()}>
-                          <div mix={select.scrollButton({ direction: 'up' })} />
-                          <div mix={select.group()}>
-                            {statuses.map((status) => (
-                              <div key={status} mix={select.item({ value: status })}>
-                                {status}
-                              </div>
-                            ))}
-                          </div>
-                          <div mix={select.scrollButton({ direction: 'down' })} />
-                        </div>
-                      </select.Portal>
-                      <select mix={select.hiddenInput()}>
-                        <select.Options />
-                      </select>
-                    </select.Context>
-                  </div>
-                </div>
-                <div mix={viewerStyles.pair}>
-                  <div mix={viewerStyles.field}>
-                    <label for={id('target')} mix={label()}>
-                      Target
-                    </label>
-                    <input
-                      id={id('target')}
-                      name="target"
-                      inputMode="numeric"
-                      defaultValue={item.target}
-                      mix={input()}
-                    />
-                  </div>
-                  <div mix={viewerStyles.field}>
-                    <label for={id('limit')} mix={label()}>
-                      Limit
-                    </label>
-                    <input id={id('limit')} name="limit" inputMode="numeric" defaultValue={item.limit} mix={input()} />
-                  </div>
-                </div>
-                <div mix={viewerStyles.field}>
-                  <label for={id('reviewer')} mix={label()}>
-                    Reviewer
-                  </label>
-                  <select.Context name="reviewer" defaultValue={item.reviewer === unassigned ? null : item.reviewer}>
-                    <button id={id('reviewer')} mix={[select.trigger(), viewerStyles.full]}>
-                      <span mix={select.value({ placeholder: 'Select a reviewer' })} />
-                    </button>
-                    <select.Portal>
-                      <div mix={select.content()}>
-                        <div mix={select.scrollButton({ direction: 'up' })} />
-                        <div mix={select.group()}>
-                          {people.map((name) => (
-                            <div key={name} mix={select.item({ value: name })}>
-                              {name}
+      <drawer.Context>
+        <button mix={[button({ variant: 'link' }), viewerStyles.trigger, drawer.trigger()]}>{item.header}</button>
+        <dialog.Portal>
+          <dialog
+            mix={[
+              drawer.content({ side: mobile ? 'bottom' : 'right' }),
+              viewerStyles.popup,
+              onDialogChange((event) => {
+                if (event.target === event.currentTarget && event.open && !shown) {
+                  shown = true
+                  void handle.update()
+                }
+              }),
+              onDialogChangeComplete((event) => {
+                if (event.target === event.currentTarget && !event.open) {
+                  shown = false
+                  void handle.update()
+                }
+              }),
+            ]}
+          >
+            <div mix={drawer.body()}>
+              <div mix={[drawer.header(), viewerStyles.header]}>
+                <h2 mix={drawer.title()}>{item.header}</h2>
+                <p mix={drawer.description()}>Showing total visitors for the last 6 months</p>
+              </div>
+              {shown ? (
+                <div mix={viewerStyles.body}>
+                  {mobile ? null : (
+                    <>
+                      <chart.Context config={monthsConfig}>
+                        <div mix={[chart.container(), viewerStyles.chart]}>
+                          <AreaChart
+                            data={months}
+                            margin={{ left: 0, right: 10 }}
+                            aria-label={`Visitors of ${item.header}`}
+                          >
+                            <CartesianGrid vertical={false} />
+                            <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} hide />
+                            <div mix={chart.tooltip({ cursor: false })}>
+                              <ChartTooltipContent indicator="dot" />
                             </div>
-                          ))}
+                            <Area dataKey="mobile" type="natural" fillOpacity={0.6} stackId="a" />
+                            <Area dataKey="desktop" type="natural" fillOpacity={0.4} stackId="a" />
+                          </AreaChart>
                         </div>
-                        <div mix={select.scrollButton({ direction: 'down' })} />
+                      </chart.Context>
+                      <div mix={separator()} />
+                      <div mix={viewerStyles.summary}>
+                        <p mix={viewerStyles.trend}>
+                          Trending up by 5.2% this month <TrendingUpIcon />
+                        </p>
+                        <p mix={viewerStyles.note}>
+                          Showing total visitors for the last 6 months. This is just some random text to test the
+                          layout. It spans multiple lines and should wrap around.
+                        </p>
                       </div>
-                    </select.Portal>
-                    <select mix={select.hiddenInput()}>
-                      <select.Options />
-                    </select>
-                  </select.Context>
+                      <div mix={separator()} />
+                    </>
+                  )}
+                  <form
+                    id={id('form')}
+                    mix={[
+                      viewerStyles.form,
+                      on('submit', (event) => {
+                        event.preventDefault()
+                        let fields = ['header', 'type', 'status', 'target', 'limit', 'reviewer'] as const
+                        // Only what changed is saved, so a field's unsaved edit in the table stays as typed.
+                        onSave(item.id, changedFields(item, readChanges(new FormData(event.currentTarget), fields)))
+                      }),
+                    ]}
+                  >
+                    <div mix={viewerStyles.field}>
+                      <label for={id('header')} mix={label()}>
+                        Header
+                      </label>
+                      <input id={id('header')} name="header" defaultValue={item.header} mix={input()} />
+                    </div>
+                    <div mix={viewerStyles.pair}>
+                      <div mix={viewerStyles.field}>
+                        <label for={id('type')} mix={label()}>
+                          Type
+                        </label>
+                        <select.Context name="type" defaultValue={item.type}>
+                          <button id={id('type')} mix={[select.trigger(), viewerStyles.full]}>
+                            <span mix={select.value({ placeholder: 'Select a type' })} />
+                          </button>
+                          <select.Portal>
+                            <div mix={select.content()}>
+                              <div mix={select.scrollButton({ direction: 'up' })} />
+                              <div mix={select.group()}>
+                                {types.map((type) => (
+                                  <div key={type} mix={select.item({ value: type })}>
+                                    {type}
+                                  </div>
+                                ))}
+                              </div>
+                              <div mix={select.scrollButton({ direction: 'down' })} />
+                            </div>
+                          </select.Portal>
+                          <select mix={select.hiddenInput()}>
+                            <select.Options />
+                          </select>
+                        </select.Context>
+                      </div>
+                      <div mix={viewerStyles.field}>
+                        <label for={id('status')} mix={label()}>
+                          Status
+                        </label>
+                        <select.Context name="status" defaultValue={item.status}>
+                          <button id={id('status')} mix={[select.trigger(), viewerStyles.full]}>
+                            <span mix={select.value({ placeholder: 'Select a status' })} />
+                          </button>
+                          <select.Portal>
+                            <div mix={select.content()}>
+                              <div mix={select.scrollButton({ direction: 'up' })} />
+                              <div mix={select.group()}>
+                                {statuses.map((status) => (
+                                  <div key={status} mix={select.item({ value: status })}>
+                                    {status}
+                                  </div>
+                                ))}
+                              </div>
+                              <div mix={select.scrollButton({ direction: 'down' })} />
+                            </div>
+                          </select.Portal>
+                          <select mix={select.hiddenInput()}>
+                            <select.Options />
+                          </select>
+                        </select.Context>
+                      </div>
+                    </div>
+                    <div mix={viewerStyles.pair}>
+                      <div mix={viewerStyles.field}>
+                        <label for={id('target')} mix={label()}>
+                          Target
+                        </label>
+                        <input
+                          id={id('target')}
+                          name="target"
+                          inputMode="numeric"
+                          defaultValue={item.target}
+                          mix={input()}
+                        />
+                      </div>
+                      <div mix={viewerStyles.field}>
+                        <label for={id('limit')} mix={label()}>
+                          Limit
+                        </label>
+                        <input
+                          id={id('limit')}
+                          name="limit"
+                          inputMode="numeric"
+                          defaultValue={item.limit}
+                          mix={input()}
+                        />
+                      </div>
+                    </div>
+                    <div mix={viewerStyles.field}>
+                      <label for={id('reviewer')} mix={label()}>
+                        Reviewer
+                      </label>
+                      <select.Context
+                        name="reviewer"
+                        defaultValue={item.reviewer === unassigned ? null : item.reviewer}
+                      >
+                        <button id={id('reviewer')} mix={[select.trigger(), viewerStyles.full]}>
+                          <span mix={select.value({ placeholder: 'Select a reviewer' })} />
+                        </button>
+                        <select.Portal>
+                          <div mix={select.content()}>
+                            <div mix={select.scrollButton({ direction: 'up' })} />
+                            <div mix={select.group()}>
+                              {people.map((name) => (
+                                <div key={name} mix={select.item({ value: name })}>
+                                  {name}
+                                </div>
+                              ))}
+                            </div>
+                            <div mix={select.scrollButton({ direction: 'down' })} />
+                          </div>
+                        </select.Portal>
+                        <select mix={select.hiddenInput()}>
+                          <select.Options />
+                        </select>
+                      </select.Context>
+                    </div>
+                  </form>
                 </div>
-              </form>
+              ) : null}
+              <div mix={drawer.footer()}>
+                <button type="submit" form={id('form')} mix={button()}>
+                  Submit
+                </button>
+                <button mix={[button({ variant: 'outline' }), drawer.close()]}>Done</button>
+              </div>
             </div>
-          ) : null}
-          <DrawerFooter>
-            <button type="submit" form={id('form')} mix={button()}>
-              Submit
-            </button>
-            <DrawerClose mix={button({ variant: 'outline' })}>Done</DrawerClose>
-          </DrawerFooter>
-        </DrawerContent>
-      </Drawer>
+          </dialog>
+        </dialog.Portal>
+      </drawer.Context>
     )
   }
 }

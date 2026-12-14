@@ -4,17 +4,7 @@ import { describe, it } from 'remix/test'
 
 import {
   decideSwipeRelease,
-  Drawer,
-  DrawerClose,
-  DrawerContent,
-  DrawerDescription,
-  DrawerFooter,
-  DrawerHeader,
-  DrawerPortal,
-  DrawerSnapPointButton,
-  DrawerSwipeHandle,
-  DrawerTitle,
-  DrawerTrigger,
+  drawer,
   findSnapPoint,
   keyboardInset,
   resolveSnapPoints,
@@ -199,20 +189,20 @@ describe('keyboardInset', () => {
 describe('Drawer on the server', () => {
   it('renders a closed native dialog at the bottom, named and described by its header', async () => {
     let html = await renderToString(
-      <Drawer>
-        <DrawerTrigger>Open</DrawerTrigger>
-        <DrawerPortal>
-          <DrawerContent>
-            <DrawerHeader>
-              <DrawerTitle>Move goal</DrawerTitle>
-              <DrawerDescription>Set your daily invoice goal.</DrawerDescription>
-            </DrawerHeader>
-            <DrawerFooter>
-              <DrawerClose>Cancel</DrawerClose>
-            </DrawerFooter>
-          </DrawerContent>
-        </DrawerPortal>
-      </Drawer>,
+      <drawer.Context>
+        <button mix={drawer.trigger()}>Open</button>
+        <dialog mix={drawer.content()}>
+          <div mix={drawer.body()}>
+            <div mix={drawer.header()}>
+              <h2 mix={drawer.title()}>Move goal</h2>
+              <p mix={drawer.description()}>Set your daily invoice goal.</p>
+            </div>
+            <div mix={drawer.footer()}>
+              <button mix={drawer.close()}>Cancel</button>
+            </div>
+          </div>
+        </dialog>
+      </drawer.Context>,
     )
     let [dialog] = tags(html, 'dialog')
     let [title] = tags(html, 'h2')
@@ -222,6 +212,7 @@ describe('Drawer on the server', () => {
     assert.equal(dialog.has('open'), false)
     assert.equal(dialog.has('autofocus'), true, 'it opens focused itself, also without a script')
     assert.equal(dialog.get('data-slot'), 'drawer-popup')
+    assert.equal(dialog.get('data-side'), 'bottom')
     assert.equal(dialog.get('data-swipe-direction'), 'down')
     assert.equal(dialog.get('data-swipe-axis'), 'y')
     assert.equal(dialog.has('data-snap-points'), false)
@@ -241,38 +232,45 @@ describe('Drawer on the server', () => {
     )
   })
 
-  it('renders each swipe direction on its axis, with a decorative swipe handle on request', async () => {
-    for (let [direction, axis] of [
-      ['up', 'y'],
-      ['right', 'x'],
-      ['down', 'y'],
-      ['left', 'x'],
+  it('renders each side on its swipe direction and axis, with a decorative handle', async () => {
+    for (let [side, direction, axis] of [
+      ['top', 'up', 'y'],
+      ['right', 'right', 'x'],
+      ['bottom', 'down', 'y'],
+      ['left', 'left', 'x'],
     ] as const) {
       let html = await renderToString(
-        <Drawer swipeDirection={direction} showSwipeHandle>
-          <DrawerContent>
-            <DrawerTitle>Filters</DrawerTitle>
-          </DrawerContent>
-        </Drawer>,
+        <drawer.Context>
+          <dialog mix={drawer.content({ side })}>
+            <div mix={drawer.handle()} />
+            <div mix={drawer.body()}>
+              <h2 mix={drawer.title()}>Filters</h2>
+            </div>
+          </dialog>
+        </drawer.Context>,
       )
       let [dialog] = tags(html, 'dialog')
-      let [handle] = tags(html, 'div').filter((div) => div.get('data-slot') === 'drawer-swipe-handle')
+      let [handle] = tags(html, 'div').filter((div) => div.has('data-drawer-handle'))
 
+      assert.equal(dialog.get('data-side'), side)
       assert.equal(dialog.get('data-swipe-direction'), direction)
       assert.equal(dialog.get('data-swipe-axis'), axis)
+      assert.equal(handle.get('data-slot'), 'drawer-swipe-handle')
       assert.equal(handle.get('aria-hidden'), 'true')
     }
   })
 
   it('marks snap points and the full one, and renders its snap buttons disabled until the drawer runs', async () => {
     let html = await renderToString(
-      <Drawer snapPoints={['20rem', 1]} defaultSnapPoint={1} defaultOpen>
-        <DrawerContent>
-          <DrawerTitle>Invoices</DrawerTitle>
-          <DrawerSnapPointButton snapPoint="20rem">Peek</DrawerSnapPointButton>
-          <DrawerSnapPointButton snapPoint={1}>Expand</DrawerSnapPointButton>
-        </DrawerContent>
-      </Drawer>,
+      <drawer.Context snapPoints={['20rem', 1]} defaultSnapPoint={1} defaultOpen>
+        <dialog mix={drawer.content()}>
+          <div mix={drawer.body()}>
+            <h2 mix={drawer.title()}>Invoices</h2>
+            <button mix={drawer.snapPoint({ value: '20rem' })}>Peek</button>
+            <button mix={drawer.snapPoint({ value: 1 })}>Expand</button>
+          </div>
+        </dialog>
+      </drawer.Context>,
     )
     let [dialog] = tags(html, 'dialog')
     let [peek, expand] = tags(html, 'button')
@@ -281,47 +279,43 @@ describe('Drawer on the server', () => {
     assert.equal(dialog.has('data-snap-points'), true)
     assert.equal(dialog.has('data-expanded'), true)
     assert.deepEqual(
-      [peek, expand].map((button) => [button.get('data-slot'), button.get('aria-pressed'), button.has('disabled')]),
+      [peek, expand].map((button) => [
+        button.get('data-slot'),
+        button.get('type'),
+        button.get('aria-pressed'),
+        button.has('disabled'),
+      ]),
       [
-        ['drawer-snap-point-button', 'false', true],
-        ['drawer-snap-point-button', 'true', true],
+        ['drawer-snap-point', 'button', 'false', true],
+        ['drawer-snap-point', 'button', 'true', true],
       ],
     )
   })
 
   it('leaves autofocus to the content when it names its own initial focus', async () => {
     let html = await renderToString(
-      <Drawer>
-        <DrawerContent initialFocus={false}>
-          <DrawerTitle>Filters</DrawerTitle>
-        </DrawerContent>
-      </Drawer>,
+      <drawer.Context>
+        <dialog mix={drawer.content({ initialFocus: false })}>
+          <h2 mix={drawer.title()}>Filters</h2>
+        </dialog>
+      </drawer.Context>,
     )
     assert.equal(tags(html, 'dialog')[0].has('autofocus'), false)
-  })
-
-  it('renders a standalone swipe handle', async () => {
-    let html = await renderToString(
-      <Drawer>
-        <DrawerSwipeHandle />
-      </Drawer>,
-    )
-    assert.match(html, /<div[^>]*data-slot="drawer-swipe-handle"[^>]*aria-hidden="true"/)
   })
 
   it('gives each instance its own ids', async () => {
     let html = await renderToString(
       <div>
-        <Drawer>
-          <DrawerContent>
-            <DrawerTitle>One</DrawerTitle>
-          </DrawerContent>
-        </Drawer>
-        <Drawer>
-          <DrawerContent>
-            <DrawerTitle>Two</DrawerTitle>
-          </DrawerContent>
-        </Drawer>
+        <drawer.Context>
+          <dialog mix={drawer.content()}>
+            <h2 mix={drawer.title()}>One</h2>
+          </dialog>
+        </drawer.Context>
+        <drawer.Context>
+          <dialog mix={drawer.content()}>
+            <h2 mix={drawer.title()}>Two</h2>
+          </dialog>
+        </drawer.Context>
       </div>,
     )
     let ids = tags(html, 'dialog').map((dialog) => dialog.get('id'))

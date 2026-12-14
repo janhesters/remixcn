@@ -104,7 +104,7 @@ async function touchDrag(page: Page, from: { x: number; y: number }, dx: number,
 describe('Drawer examples', () => {
   it('follow a mouse drag of the swipe handle, slide back after a short one, and close after a long one', async (t) => {
     let { page } = await open(t)
-    let trigger = await openFrom(page, 'Handles', 'Down')
+    let trigger = await openFrom(page, 'Handles', 'Bottom')
     let handle = await center(page, '[data-slot="drawer-swipe-handle"]')
 
     await mouseDrag(page, handle, 0, 40, 40)
@@ -115,14 +115,14 @@ describe('Drawer examples', () => {
     let height = await openDrawer(page).evaluate((dialog) => (dialog as HTMLElement).offsetHeight)
     await mouseDrag(page, handle, 0, height * 0.7)
     await closed(page)
-    await page.waitForFunction(() => document.activeElement?.textContent === 'Down')
+    await page.waitForFunction(() => document.activeElement?.textContent === 'Bottom')
     assert.equal(await trigger.getAttribute('aria-expanded'), 'false')
   })
 
   it('close on each edge when dragged toward it', async (t) => {
     let { page } = await open(t)
     for (let [name, dx, dy] of [
-      ['Up', 0, -1],
+      ['Top', 0, -1],
       ['Right', 1, 0],
       ['Left', -1, 0],
     ] as const) {
@@ -141,7 +141,7 @@ describe('Drawer examples', () => {
     let { page } = await open(t)
     if (!isChromium(page)) return // Touch input runs through Chromium's DevTools protocol only.
 
-    await openFrom(page, 'Scrollable content', 'Down')
+    await openFrom(page, 'Scrollable content', 'Bottom')
     let region = openDrawer(page).getByRole('region', { name: 'History' })
     let inRegion = await center(page, '[role="region"]')
 
@@ -170,7 +170,7 @@ describe('Drawer examples', () => {
       await page.keyboard.press('Escape')
     }
 
-    await openFrom(page, 'Scrollable content', 'Down')
+    await openFrom(page, 'Scrollable content', 'Bottom')
     await touchDrag(page, await center(page, '[data-slot="drawer-header"]'), 0, height * 0.7)
     await closed(page)
   })
@@ -301,19 +301,14 @@ describe('Drawer examples', () => {
     // A page without JavaScript never answers the watchdog's checks.
     let static_ = await newPage('static', { javaScriptEnabled: false }, { watchdog: false })
     await static_.goto('/')
-    let buttons = example(static_, 'Snap points').locator('[data-slot="drawer-snap-point-button"]')
+    let buttons = example(static_, 'Snap points').locator('button[aria-pressed]')
     assert.deepEqual(await buttons.evaluateAll((all) => all.map((button) => (button as HTMLButtonElement).disabled)), [
       true,
       true,
     ])
 
     await page.locator('html[data-ready]').waitFor({ state: 'attached' })
-    // Once it runs, the drawer renders through a portal into the body (#825), so its trigger names it.
-    let id = await example(page, 'Snap points')
-      .locator('[data-slot="drawer-trigger"]')
-      .first()
-      .getAttribute('aria-controls')
-    let live = page.locator(`[id="${id}"] [data-slot="drawer-snap-point-button"]`)
+    let live = example(page, 'Snap points').locator('button[aria-pressed]')
     assert.deepEqual(await live.evaluateAll((all) => all.map((button) => (button as HTMLButtonElement).disabled)), [
       false,
       false,
@@ -410,7 +405,7 @@ describe('Drawer examples', () => {
 
   it('stack nested drawers behind the frontmost, and close only the frontmost on Escape', async (t) => {
     let { page } = await open(t)
-    await openFrom(page, 'Nested edges', 'Down')
+    await openFrom(page, 'Nested edges', 'Bottom')
     await openDrawer(page).getByRole('button', { name: 'Open payment' }).click()
     await openDrawer(page).getByRole('button', { name: 'Open transfer' }).waitFor()
     await openDrawer(page).getByRole('button', { name: 'Open transfer' }).click()
@@ -427,14 +422,13 @@ describe('Drawer examples', () => {
       stack.map((drawer) => drawer.nested),
       ['2', '1', ''],
     )
-    // Each renders through the portal: the first at the end of the body, each nested one inside the drawer it opened from (#825).
+    // Each stays where it's rendered, in the top layer: each nested one inside the drawer it opened from.
     assert.deepEqual(
-      await page.evaluate(() =>
-        [...document.querySelectorAll('dialog[open]')].map((dialog) =>
-          dialog.parentElement === document.body ? 'body' : dialog.parentElement!.getAttribute('data-slot'),
-        ),
-      ),
-      ['body', 'drawer-popup', 'drawer-popup'],
+      await page.evaluate(() => {
+        let open = [...document.querySelectorAll('dialog[open]')]
+        return open.map((dialog) => open.indexOf(dialog.parentElement!.closest('dialog')!))
+      }),
+      [-1, 0, 1],
     )
     assert.ok(stack[0].scale < stack[1].scale && stack[1].scale < stack[2].scale, JSON.stringify(stack))
     assert.ok(
@@ -458,7 +452,7 @@ describe('Drawer styles', () => {
         ['Parts', 'Pay invoice'],
         ['Invoices', 'Open invoices'],
         ['Handles', 'Right'],
-        ['Scrollable content', 'Up'],
+        ['Scrollable content', 'Top'],
         ['Parts', 'Footer'],
         ['Demo', 'Open Drawer'],
         ['Snap points', 'Open Snap Drawer'],
@@ -473,7 +467,7 @@ describe('Drawer styles', () => {
 
   it('show the focus ring and the drawer edge, also in forced colors', async (t) => {
     let { page } = await open(t)
-    await openFrom(page, 'Handles', 'Down', { keyboard: true })
+    await openFrom(page, 'Handles', 'Bottom', { keyboard: true })
     let close = openDrawer(page).getByRole('button', { name: 'Close' })
     await close.focus()
     await page.keyboard.press('Shift+Tab')
