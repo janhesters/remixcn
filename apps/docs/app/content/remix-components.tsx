@@ -141,12 +141,17 @@ import { marker } from '#remixcn/ui/marker.tsx'
         </P>
         <Snippet
           title="TSX"
-          code={`<Switch
+          code={`<input
+  type="checkbox"
+  role="switch"
   checked={enabled}
-  mix={on('change', (event) => {
-    enabled = event.currentTarget.checked
-    void handle.update()
-  })}
+  mix={[
+    switchControl(),
+    on('change', (event) => {
+      enabled = event.currentTarget.checked
+      void handle.update()
+    }),
+  ]}
 />`}
           label="a controlled switch"
         />

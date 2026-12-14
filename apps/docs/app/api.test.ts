@@ -944,7 +944,7 @@ describe('readModuleApi', () => {
   })
 
   it('reads registry source only', () => {
-    assert.ok(readModuleApi('registry/ui/checkbox.tsx').parts.some((part) => part.name === 'Checkbox'))
+    assert.ok(readModuleApi('registry/ui/checkbox.tsx').mixins.some((mixin) => mixin.name === 'checkbox'))
     assert.throws(() => readModuleApi('apps/docs/app/site.ts'), /registry source only/)
     assert.throws(() => readModuleApi('registry/ui/../../package.json'), /registry source only/)
   })
