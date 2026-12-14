@@ -17,7 +17,9 @@ import {
   CarouselVertical,
   CarouselWithApi,
 } from '../../../registry/examples/carousel-example.tsx'
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '#remixcn/ui/carousel.tsx'
+import { ChevronLeftIcon, ChevronRightIcon } from '#remixcn/lib/icons.tsx'
+import { button } from '#remixcn/ui/button.tsx'
+import { carousel } from '#remixcn/ui/carousel.tsx'
 
 interface ScriptEntry {
   href: string
@@ -173,17 +175,23 @@ function Document(
 function StaticCarousel() {
   return () => (
     <div mix={staticFrameStyles}>
-      <Carousel aria-label="Numbers without JavaScript" mix={staticCarouselStyles}>
-        <CarouselContent>
-          {[1, 2, 3].map((number) => (
-            <CarouselItem key={number}>
-              <div mix={staticSlideStyles}>{number}</div>
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-        <CarouselPrevious />
-        <CarouselNext />
-      </Carousel>
+      <carousel.Context>
+        <div aria-label="Numbers without JavaScript" mix={[carousel.root(), staticCarouselStyles]}>
+          <div mix={carousel.content()}>
+            {[1, 2, 3].map((number) => (
+              <div key={number} mix={carousel.item()}>
+                <div mix={staticSlideStyles}>{number}</div>
+              </div>
+            ))}
+          </div>
+          <button mix={[button({ variant: 'outline', size: 'icon-sm' }), carousel.previous()]}>
+            <ChevronLeftIcon />
+          </button>
+          <button mix={[button({ variant: 'outline', size: 'icon-sm' }), carousel.next()]}>
+            <ChevronRightIcon />
+          </button>
+        </div>
+      </carousel.Context>
     </div>
   )
 }

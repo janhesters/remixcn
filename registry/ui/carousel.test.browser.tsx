@@ -5,16 +5,8 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
-import {
-  Carousel,
-  CarouselAutoplayToggle,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-  carouselSelectType,
-} from './carousel.tsx'
-import type { CarouselApi, CarouselProps } from './carousel.tsx'
+import { carousel as carouselParts, onCarouselSelect } from './carousel.tsx'
+import type { CarouselApi, CarouselContextProps } from './carousel.tsx'
 
 import { openFrame } from '../../test/frame.ts'
 
@@ -68,42 +60,56 @@ function scrollStart(viewport: HTMLElement) {
 }
 
 /** A carousel of numbered slides with every event recorded and its API kept. */
-function setup(t: TestContext, props: Partial<CarouselProps> = {}, count = 3, extra?: (index: number) => RemixNode) {
+/** The carousel's parts on the elements a caller renders: a region, a list of slides and two buttons. */
+function setup(
+  t: TestContext,
+  options: Partial<CarouselContextProps> & { dir?: 'ltr' | 'rtl' } = {},
+  count = 3,
+  extra?: (index: number) => RemixNode,
+) {
+  let { dir, ...props } = options
   let events: Selection[] = []
   let api: CarouselApi | undefined
   let apiCalls = 0
   let result = mount(
     t,
-    <Carousel
-      aria-label="Invoices"
+    <carouselParts.Context
       {...props}
       setApi={(value) => {
         api = value
         apiCalls++
       }}
-      mix={on(carouselSelectType, (event) => {
-        if (event.target !== event.currentTarget) return
-        events.push({
-          index: event.index,
-          previousIndex: event.previousIndex,
-          snapCount: event.snapCount,
-          reason: event.reason,
-        })
-      })}
     >
-      <CarouselContent>
-        {Array.from({ length: count }, (_, index) => (
-          <CarouselItem key={index}>
-            <div mix={slideBody}>
-              Invoice {index + 1}
-              {extra?.(index)}
+      <div
+        aria-label="Invoices"
+        dir={dir}
+        mix={[
+          carouselParts.root(),
+          onCarouselSelect((event) => {
+            if (event.target !== event.currentTarget) return
+            events.push({
+              index: event.index,
+              previousIndex: event.previousIndex,
+              snapCount: event.snapCount,
+              reason: event.reason,
+            })
+          }),
+        ]}
+      >
+        <div mix={carouselParts.content()}>
+          {Array.from({ length: count }, (_, index) => (
+            <div key={index} mix={carouselParts.item()}>
+              <div mix={slideBody}>
+                Invoice {index + 1}
+                {extra?.(index)}
+              </div>
             </div>
-          </CarouselItem>
-        ))}
-      </CarouselContent>
-      <CarouselPrevious />
-      <CarouselNext />
-    </Carousel>,
+          ))}
+        </div>
+        <button mix={carouselParts.previous()}>‹</button>
+        <button mix={carouselParts.next()}>›</button>
+      </div>
+    </carouselParts.Context>,
   )
   let root = part(result.container, 'carousel')
   let viewport = part(result.container, 'carousel-content')
@@ -251,18 +257,18 @@ describe('Carousel in the browser', () => {
     let api: CarouselApi | undefined
     let { container } = mount(
       t,
-      <Carousel
-        aria-label="Reminders"
-        orientation="vertical"
-        setApi={(value) => (api = value)}
-        mix={on(carouselSelectType, (event) => void events.push(event.index))}
-      >
-        <CarouselContent mix={css({ height: '100px' })}>
-          <CarouselItem>One</CarouselItem>
-          <CarouselItem>Two</CarouselItem>
-          <CarouselItem>Three</CarouselItem>
-        </CarouselContent>
-      </Carousel>,
+      <carouselParts.Context orientation="vertical" setApi={(value) => (api = value)}>
+        <div
+          aria-label="Reminders"
+          mix={[carouselParts.root(), onCarouselSelect((event) => void events.push(event.index))]}
+        >
+          <div mix={[carouselParts.content(), css({ height: '100px' })]}>
+            <div mix={carouselParts.item()}>One</div>
+            <div mix={carouselParts.item()}>Two</div>
+            <div mix={carouselParts.item()}>Three</div>
+          </div>
+        </div>
+      </carouselParts.Context>,
     )
     let viewport = part(container, 'carousel-content')
     await until(() => api !== undefined, 'the carousel never ran')
@@ -311,19 +317,23 @@ describe('Carousel in the browser', () => {
     let outer: CarouselApi | undefined
     let { container } = mount(
       t,
-      <Carousel aria-label="Outer" setApi={(api) => (outer = api)}>
-        <CarouselContent>
-          <CarouselItem>
-            <Carousel aria-label="Inner" setApi={(api) => (inner = api)}>
-              <CarouselContent>
-                <CarouselItem>A</CarouselItem>
-                <CarouselItem>B</CarouselItem>
-              </CarouselContent>
-            </Carousel>
-          </CarouselItem>
-          <CarouselItem>Two</CarouselItem>
-        </CarouselContent>
-      </Carousel>,
+      <carouselParts.Context setApi={(api) => (outer = api)}>
+        <div aria-label="Outer" mix={carouselParts.root()}>
+          <div mix={carouselParts.content()}>
+            <div mix={carouselParts.item()}>
+              <carouselParts.Context setApi={(api) => (inner = api)}>
+                <div aria-label="Inner" mix={carouselParts.root()}>
+                  <div mix={carouselParts.content()}>
+                    <div mix={carouselParts.item()}>A</div>
+                    <div mix={carouselParts.item()}>B</div>
+                  </div>
+                </div>
+              </carouselParts.Context>
+            </div>
+            <div mix={carouselParts.item()}>Two</div>
+          </div>
+        </div>
+      </carouselParts.Context>,
     )
     await until(() => inner !== undefined && outer !== undefined, 'the carousels never ran')
 
@@ -404,13 +414,17 @@ describe('Carousel in the browser', () => {
       let api: CarouselApi | undefined
       let { container, cleanup } = render(
         <div mix={[frame, three]}>
-          <Carousel aria-label="Invoices" align={align} setApi={(value) => (api = value)}>
-            <CarouselContent>
-              {[1, 2, 3, 4, 5].map((number) => (
-                <CarouselItem key={number}>{number}</CarouselItem>
-              ))}
-            </CarouselContent>
-          </Carousel>
+          <carouselParts.Context align={align} setApi={(value) => (api = value)}>
+            <div aria-label="Invoices" mix={carouselParts.root()}>
+              <div mix={carouselParts.content()}>
+                {[1, 2, 3, 4, 5].map((number) => (
+                  <div key={number} mix={carouselParts.item()}>
+                    {number}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </carouselParts.Context>
         </div>,
       )
       t.after(cleanup)
@@ -479,21 +493,22 @@ describe('Carousel in the browser', () => {
     let api: CarouselApi | undefined
     let { container } = mount(
       t,
-      <Carousel
-        aria-label="Invoices"
-        setApi={(value) => (api = value)}
-        mix={css({ '--carousel-item-size': '90px', '--carousel-gap': '0px' })}
-      >
-        <CarouselContent>
-          <CarouselItem>One</CarouselItem>
-          <CarouselItem>Two</CarouselItem>
-          <CarouselItem>
-            {/* Wider than its slide, such as a long word in a wide font: the scroll range grows by 60px. */}
-            <div mix={css({ width: '150px' })}>Three</div>
-          </CarouselItem>
-        </CarouselContent>
-        <CarouselNext />
-      </Carousel>,
+      <carouselParts.Context setApi={(value) => (api = value)}>
+        <div
+          aria-label="Invoices"
+          mix={[carouselParts.root(), css({ '--carousel-item-size': '90px', '--carousel-gap': '0px' })]}
+        >
+          <div mix={carouselParts.content()}>
+            <div mix={carouselParts.item()}>One</div>
+            <div mix={carouselParts.item()}>Two</div>
+            <div mix={carouselParts.item()}>
+              {/* Wider than its slide, such as a long word in a wide font: the scroll range grows by 60px. */}
+              <div mix={css({ width: '150px' })}>Three</div>
+            </div>
+          </div>
+          <button mix={carouselParts.next()}>›</button>
+        </div>
+      </carouselParts.Context>,
     )
     await until(() => api !== undefined, 'the carousel never ran')
     await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
@@ -506,23 +521,24 @@ describe('Carousel in the browser', () => {
     assert.equal(part(container, 'carousel-next').getAttribute('aria-disabled'), 'true')
   })
 
-  it('measures again when only the gap changes, so the controls follow', async (t) => {
+  it('measures again when only the gap changes, also on an element around it, so the controls follow', async (t) => {
     let api: CarouselApi | undefined
     let { container } = mount(
       t,
-      <Carousel
-        aria-label="Invoices"
-        align="start"
-        setApi={(value) => (api = value)}
-        mix={css({ '--carousel-item-size': '90px', '--carousel-gap': '0px' })}
-      >
-        <CarouselContent>
-          {[1, 2, 3].map((number) => (
-            <CarouselItem key={number}>{number}</CarouselItem>
-          ))}
-        </CarouselContent>
-        <CarouselNext />
-      </Carousel>,
+      <div data-test="wrapper" style={{ '--carousel-gap': '0px' }}>
+        <carouselParts.Context align="start" setApi={(value) => (api = value)}>
+          <div aria-label="Invoices" mix={[carouselParts.root(), css({ '--carousel-item-size': '90px' })]}>
+            <div mix={carouselParts.content()}>
+              {[1, 2, 3].map((number) => (
+                <div key={number} mix={carouselParts.item()}>
+                  {number}
+                </div>
+              ))}
+            </div>
+            <button mix={carouselParts.next()}>›</button>
+          </div>
+        </carouselParts.Context>
+      </div>,
     )
     await until(() => api !== undefined, 'the carousel never ran')
     let current = api as CarouselApi
@@ -533,11 +549,18 @@ describe('Carousel in the browser', () => {
     // Let the observers deliver their first measurements.
     await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
 
-    // The slides keep their size and nothing is added or removed: only the scroll range grows.
-    part(container, 'carousel').style.setProperty('--carousel-gap', '30px')
+    // The slides keep their size and nothing is added or removed: only the scroll range grows, from a gap the
+    // carousel inherits.
+    let wrapper = container.querySelector('[data-test="wrapper"]') as HTMLElement
+    wrapper.style.setProperty('--carousel-gap', '30px')
     await until(() => current.snapCount === 2, `snapCount ${current.snapCount}`)
     await until(() => !next.hasAttribute('aria-disabled'), 'Next stayed disabled')
     assert.equal(current.canScrollNext, true)
+
+    // A gap on the carousel's own root counts too.
+    part(container, 'carousel').style.setProperty('--carousel-gap', '0px')
+    await until(() => current.snapCount === 1, `snapCount ${current.snapCount}`)
+    await until(() => next.getAttribute('aria-disabled') === 'true', 'Next stayed enabled')
   })
 
   it('measures again when a style for a narrower window moves the slides without resizing them', async (t) => {
@@ -549,15 +572,14 @@ describe('Carousel in the browser', () => {
     let current = carousel.api() as CarouselApi
     assert.equal(current.snapCount, 1)
 
-    // A track style for narrow windows widens the gap, which the gap probe doesn't see. The frame
-    // stays wider than the 300px carousel, so nothing the carousel observes changes size.
+    // A content style for narrow windows widens the gap, which no style change of the carousel's own shows. The
+    // frame stays wider than the 300px carousel, so nothing the carousel observes changes size.
     frame.element.style.width = '450px'
     let viewport = part(carousel.container, 'carousel-content')
-    let track = part(carousel.container, 'carousel-track')
     await until(
       () => current.snapCount === 2,
       () =>
-        `snapCount ${current.snapCount}, scrollWidth ${viewport.scrollWidth}, gap ${getComputedStyle(track).columnGap}`,
+        `snapCount ${current.snapCount}, scrollWidth ${viewport.scrollWidth}, gap ${getComputedStyle(viewport).columnGap}`,
     )
     await until(() => !part(carousel.container, 'carousel-next').hasAttribute('aria-disabled'), 'Next stayed disabled')
   })
@@ -570,18 +592,20 @@ describe('Carousel in the browser', () => {
     function Numbers(handle: Handle) {
       update = () => handle.update()
       return () => (
-        <Carousel
-          aria-label="Numbers"
-          align={align}
-          setApi={(value) => (api = value)}
-          mix={css({ '--carousel-slides': '3', '--carousel-gap': '10px' })}
-        >
-          <CarouselContent>
-            {[1, 2, 3, 4, 5].map((number) => (
-              <CarouselItem key={number}>{number}</CarouselItem>
-            ))}
-          </CarouselContent>
-        </Carousel>
+        <carouselParts.Context align={align} setApi={(value) => (api = value)}>
+          <div
+            aria-label="Numbers"
+            mix={[carouselParts.root(), css({ '--carousel-slides': '3', '--carousel-gap': '10px' })]}
+          >
+            <div mix={carouselParts.content()}>
+              {[1, 2, 3, 4, 5].map((number) => (
+                <div key={number} mix={carouselParts.item()}>
+                  {number}
+                </div>
+              ))}
+            </div>
+          </div>
+        </carouselParts.Context>
       )
     }
 
@@ -611,19 +635,23 @@ describe('Carousel in the browser', () => {
     function Invoices(handle: Handle) {
       update = () => handle.update()
       return () => (
-        <Carousel
-          aria-label="Invoices"
-          setApi={(value) => (api = value)}
-          mix={on(carouselSelectType, (event) => void events.push([event.index, event.snapCount, event.reason]))}
-        >
-          <CarouselContent>
-            {numbers.map((number) => (
-              <CarouselItem key={number} data-number={number}>
-                Invoice {number}
-              </CarouselItem>
-            ))}
-          </CarouselContent>
-        </Carousel>
+        <carouselParts.Context setApi={(value) => (api = value)}>
+          <div
+            aria-label="Invoices"
+            mix={[
+              carouselParts.root(),
+              onCarouselSelect((event) => void events.push([event.index, event.snapCount, event.reason])),
+            ]}
+          >
+            <div mix={carouselParts.content()}>
+              {numbers.map((number) => (
+                <div key={number} data-number={number} mix={carouselParts.item()}>
+                  Invoice {number}
+                </div>
+              ))}
+            </div>
+          </div>
+        </carouselParts.Context>
       )
     }
 
@@ -677,6 +705,7 @@ describe('Carousel in the browser', () => {
         new PointerEvent(type, {
           pointerId: 7,
           pointerType: 'mouse',
+          isPrimary: true,
           button: 0,
           buttons: type === 'pointerup' ? 0 : 1,
           clientX: x,
@@ -689,18 +718,18 @@ describe('Carousel in the browser', () => {
 
     // A press that barely moves stays a click.
     pointer('pointerdown', box.left + 2)
-    pointer('pointermove', box.left + 5, window)
-    pointer('pointerup', box.left + 5, window)
+    pointer('pointermove', box.left + 5, document)
+    pointer('pointerup', box.left + 5, document)
     link.click()
     assert.equal(clicks, 1)
 
     // A drag past a third of a slide moves on one snap and swallows its click.
     pointer('pointerdown', box.left + 200)
-    for (let x of [190, 160, 120, 100]) pointer('pointermove', box.left + x, window)
+    for (let x of [190, 160, 120, 100]) pointer('pointermove', box.left + x, document)
     assert.equal(carousel.root.getAttribute('data-dragging'), null)
     await carousel.act(() => {})
     assert.ok(carousel.viewport.scrollLeft > 90, `scrollLeft ${carousel.viewport.scrollLeft}`)
-    pointer('pointerup', box.left + 100, window)
+    pointer('pointerup', box.left + 100, document)
     link.click()
     assert.equal(clicks, 1)
     await carousel.settled(snap(1))
@@ -713,6 +742,50 @@ describe('Carousel in the browser', () => {
     assert.equal(clicks, 2)
   })
 
+  it('leaves a press a slide cancels, and moves with the move that starts the drag', async (t) => {
+    let carousel = setup(t, {}, 3, () => (
+      <a href="#invoice" mix={on('pointerdown', (event) => event.preventDefault())}>
+        Open
+      </a>
+    ))
+    await carousel.ready()
+    let link = carousel.root.querySelector('a') as HTMLAnchorElement
+    let box = link.getBoundingClientRect()
+    let pointer = (type: string, x: number, target: EventTarget) =>
+      target.dispatchEvent(
+        new PointerEvent(type, {
+          pointerId: 8,
+          pointerType: 'mouse',
+          isPrimary: true,
+          button: 0,
+          buttons: type === 'pointerup' ? 0 : 1,
+          clientX: x,
+          clientY: box.top + 2,
+          bubbles: true,
+          cancelable: true,
+          view: window,
+        }),
+      )
+
+    // The link canceled its press, so the press is the link's: nothing drags.
+    pointer('pointerdown', box.left + 200, link)
+    for (let x of [190, 160, 120, 80]) pointer('pointermove', box.left + x, document)
+    await carousel.act(() => {})
+    assert.equal(carousel.root.hasAttribute('data-dragging'), false)
+    assert.equal(carousel.viewport.scrollLeft, 0)
+    pointer('pointerup', box.left + 80, document)
+
+    // One move far past the threshold both starts the drag and moves the slides, so the release moves on a snap.
+    let slide = part(carousel.container, 'carousel-item', 0)
+    pointer('pointerdown', box.left + 200, slide)
+    pointer('pointermove', box.left + 80, document)
+    await carousel.act(() => {})
+    assert.ok(carousel.viewport.scrollLeft > 90, `scrollLeft ${carousel.viewport.scrollLeft}`)
+    pointer('pointerup', box.left + 80, document)
+    await carousel.settled(snap(1))
+    assert.equal(carousel.api.selectedIndex, 1)
+  })
+
   it('never starts a drag from a field, or with mouseDrag off', async (t) => {
     let carousel = setup(t, {}, 3, () => <input aria-label="Amount" />)
     await carousel.ready()
@@ -723,7 +796,9 @@ describe('Carousel in the browser', () => {
         new PointerEvent(type, {
           pointerId: 3,
           pointerType: 'mouse',
+          isPrimary: true,
           button: 0,
+          buttons: type === 'pointerup' ? 0 : 1,
           clientX: x,
           clientY: box.top + 2,
           bubbles: true,
@@ -731,8 +806,8 @@ describe('Carousel in the browser', () => {
       )
 
     pointer('pointerdown', box.left + 200, input)
-    pointer('pointermove', box.left + 50, window)
-    pointer('pointerup', box.left + 50, window)
+    pointer('pointermove', box.left + 50, document)
+    pointer('pointerup', box.left + 50, document)
     await carousel.act(() => {})
     assert.equal(carousel.viewport.scrollLeft, 0)
 
@@ -740,8 +815,8 @@ describe('Carousel in the browser', () => {
     await off.ready()
     let item = part(off.root, 'carousel-item')
     pointer('pointerdown', 250, item)
-    pointer('pointermove', 50, window)
-    pointer('pointerup', 50, window)
+    pointer('pointermove', 50, document)
+    pointer('pointerup', 50, document)
     assert.equal(off.viewport.scrollLeft, 0)
   })
 
@@ -796,7 +871,9 @@ describe('Carousel in the browser', () => {
         new PointerEvent(type, {
           pointerId: 9,
           pointerType: 'mouse',
+          isPrimary: true,
           button: 0,
+          buttons: type === 'pointerup' ? 0 : 1,
           clientX: x,
           clientY: box.top + 2,
           bubbles: true,
@@ -805,14 +882,14 @@ describe('Carousel in the browser', () => {
       )
 
     pointer('pointerdown', box.left + 250, item)
-    pointer('pointermove', box.left + 150, window)
+    pointer('pointermove', box.left + 150, document)
     await carousel.act(() => {})
     assert.equal(carousel.root.getAttribute('data-dragging'), 'true')
 
     let api = carousel.api
     carousel.cleanup()
-    pointer('pointermove', box.left + 50, window)
-    pointer('pointerup', box.left + 50, window)
+    pointer('pointermove', box.left + 50, document)
+    pointer('pointerup', box.left + 50, document)
     await new Promise((resolve) => setTimeout(resolve, 250))
     assert.equal(api.connected, false)
     assert.equal(carousel.events.length, 1)
@@ -1072,24 +1149,26 @@ describe('Carousel autoplay in the browser', () => {
     let api: CarouselApi | undefined
     let { container, act } = mount(
       t,
-      <Carousel aria-label="Offers" autoplay={{ delay: 200 }} setApi={(value) => (api = value)}>
-        <CarouselContent>
-          <CarouselItem>One</CarouselItem>
-          <CarouselItem>Two</CarouselItem>
-        </CarouselContent>
-        <CarouselAutoplayToggle />
-      </Carousel>,
+      <carouselParts.Context autoplay={{ delay: 200 }} setApi={(value) => (api = value)}>
+        <div aria-label="Offers" mix={carouselParts.root()}>
+          <div mix={carouselParts.content()}>
+            <div mix={carouselParts.item()}>One</div>
+            <div mix={carouselParts.item()}>Two</div>
+          </div>
+          <button mix={carouselParts.autoplayToggle()} />
+        </div>
+      </carouselParts.Context>,
     )
     await until(() => api !== undefined, 'the carousel never ran')
     let toggle = part(container, 'carousel-autoplay-toggle') as HTMLButtonElement
     let current = api as CarouselApi
 
     assert.equal(toggle.disabled, false)
-    assert.equal(toggle.textContent, 'Stop slide rotation')
+    assert.equal(toggle.getAttribute('aria-label'), 'Stop slide rotation')
     await act(() => toggle.click())
     assert.equal(current.playing, false)
     assert.equal(current.autoplayState, 'stopped')
-    assert.equal(toggle.textContent, 'Start slide rotation')
+    assert.equal(toggle.getAttribute('aria-label'), 'Start slide rotation')
     assert.equal(toggle.getAttribute('data-state'), 'stopped')
 
     // Starting it again rotates at once, although the click left focus on the toggle.
@@ -1108,13 +1187,15 @@ describe('Carousel autoplay in the browser', () => {
     let api: CarouselApi | undefined
     let { container } = mount(
       t,
-      <Carousel aria-label="Offers" setApi={(value) => (api = value)}>
-        <CarouselContent>
-          <CarouselItem>One</CarouselItem>
-          <CarouselItem>Two</CarouselItem>
-        </CarouselContent>
-        <CarouselAutoplayToggle />
-      </Carousel>,
+      <carouselParts.Context setApi={(value) => (api = value)}>
+        <div aria-label="Offers" mix={carouselParts.root()}>
+          <div mix={carouselParts.content()}>
+            <div mix={carouselParts.item()}>One</div>
+            <div mix={carouselParts.item()}>Two</div>
+          </div>
+          <button mix={carouselParts.autoplayToggle()} />
+        </div>
+      </carouselParts.Context>,
     )
     await until(() => api !== undefined, 'the carousel never ran')
 

@@ -7,18 +7,12 @@
 // order, and shadcn's carousel-example.tsx, with invented data. The
 // buttons, keys and autoplay need the browser, so each example is a client
 // entry. Without it, the slides still scroll natively.
-import { clientEntry, css, on } from 'remix/component'
+import { clientEntry, css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import {
-  Carousel,
-  CarouselAutoplayToggle,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-  carouselSelectType,
-} from '#remixcn/ui/carousel.tsx'
+import { ChevronLeftIcon, ChevronRightIcon } from '#remixcn/lib/icons.tsx'
+import { button } from '#remixcn/ui/button.tsx'
+import { carousel, onCarouselSelect } from '#remixcn/ui/carousel.tsx'
 import type { CarouselMessages } from '#remixcn/ui/carousel.tsx'
 import { Card, CardContent } from '#remixcn/ui/card.tsx'
 
@@ -161,22 +155,30 @@ function NumberCard(handle: Handle<{ label: string; size?: NumberSize; square?: 
 }
 
 const five = [1, 2, 3, 4, 5]
+// shadcn's outline icon-sm buttons, round, beside the slides.
+const arrow = button({ variant: 'outline', size: 'icon-sm' })
 
 /** One slide at a time, with buttons outside it. shadcn's lead demo. */
 export const CarouselBasic = clientEntry(import.meta.url, function CarouselBasic() {
   return () => (
     <div mix={styles.frame}>
-      <Carousel aria-label="Numbers" mix={styles.carousel}>
-        <CarouselContent>
-          {five.map((number) => (
-            <CarouselItem key={number}>
-              <NumberCard label={String(number)} />
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-        <CarouselPrevious mix={styles.previous} />
-        <CarouselNext mix={styles.next} />
-      </Carousel>
+      <carousel.Context>
+        <div aria-label="Numbers" mix={[carousel.root(), styles.carousel]}>
+          <div mix={carousel.content()}>
+            {five.map((number) => (
+              <div key={number} mix={carousel.item()}>
+                <NumberCard label={String(number)} />
+              </div>
+            ))}
+          </div>
+          <button mix={[arrow, carousel.previous(), styles.previous]}>
+            <ChevronLeftIcon />
+          </button>
+          <button mix={[arrow, carousel.next(), styles.next]}>
+            <ChevronRightIcon />
+          </button>
+        </div>
+      </carousel.Context>
     </div>
   )
 })
@@ -185,17 +187,23 @@ export const CarouselBasic = clientEntry(import.meta.url, function CarouselBasic
 export const CarouselSizes = clientEntry(import.meta.url, function CarouselSizes() {
   return () => (
     <div mix={styles.frame}>
-      <Carousel aria-label="Numbers, several at a time" align="start" mix={[styles.wide, styles.sizes]}>
-        <CarouselContent>
-          {five.map((number) => (
-            <CarouselItem key={number}>
-              <NumberCard label={String(number)} size="3xl" />
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-        <CarouselPrevious mix={styles.previous} />
-        <CarouselNext mix={styles.next} />
-      </Carousel>
+      <carousel.Context align="start">
+        <div aria-label="Numbers, several at a time" mix={[carousel.root(), styles.wide, styles.sizes]}>
+          <div mix={carousel.content()}>
+            {five.map((number) => (
+              <div key={number} mix={carousel.item()}>
+                <NumberCard label={String(number)} size="3xl" />
+              </div>
+            ))}
+          </div>
+          <button mix={[arrow, carousel.previous(), styles.previous]}>
+            <ChevronLeftIcon />
+          </button>
+          <button mix={[arrow, carousel.next(), styles.next]}>
+            <ChevronRightIcon />
+          </button>
+        </div>
+      </carousel.Context>
     </div>
   )
 })
@@ -204,17 +212,23 @@ export const CarouselSizes = clientEntry(import.meta.url, function CarouselSizes
 export const CarouselSpacing = clientEntry(import.meta.url, function CarouselSpacing() {
   return () => (
     <div mix={styles.frame}>
-      <Carousel aria-label="Numbers, close together" mix={[styles.wide, styles.spacing]}>
-        <CarouselContent>
-          {five.map((number) => (
-            <CarouselItem key={number}>
-              <NumberCard label={String(number)} size="2xl" />
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-        <CarouselPrevious mix={styles.previous} />
-        <CarouselNext mix={styles.next} />
-      </Carousel>
+      <carousel.Context>
+        <div aria-label="Numbers, close together" mix={[carousel.root(), styles.wide, styles.spacing]}>
+          <div mix={carousel.content()}>
+            {five.map((number) => (
+              <div key={number} mix={carousel.item()}>
+                <NumberCard label={String(number)} size="2xl" />
+              </div>
+            ))}
+          </div>
+          <button mix={[arrow, carousel.previous(), styles.previous]}>
+            <ChevronLeftIcon />
+          </button>
+          <button mix={[arrow, carousel.next(), styles.next]}>
+            <ChevronRightIcon />
+          </button>
+        </div>
+      </carousel.Context>
     </div>
   )
 })
@@ -223,17 +237,23 @@ export const CarouselSpacing = clientEntry(import.meta.url, function CarouselSpa
 export const CarouselVertical = clientEntry(import.meta.url, function CarouselVertical() {
   return () => (
     <div mix={styles.column}>
-      <Carousel aria-label="Numbers in a column" orientation="vertical" align="start" mix={styles.columnCarousel}>
-        <CarouselContent mix={styles.vertical}>
-          {five.map((number) => (
-            <CarouselItem key={number}>
-              <NumberCard label={String(number)} size="3xl" square={false} />
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-        <CarouselPrevious />
-        <CarouselNext />
-      </Carousel>
+      <carousel.Context orientation="vertical" align="start">
+        <div aria-label="Numbers in a column" mix={[carousel.root(), styles.columnCarousel]}>
+          <div mix={[carousel.content(), styles.vertical]}>
+            {five.map((number) => (
+              <div key={number} mix={carousel.item()}>
+                <NumberCard label={String(number)} size="3xl" square={false} />
+              </div>
+            ))}
+          </div>
+          <button mix={[arrow, carousel.previous()]}>
+            <ChevronLeftIcon />
+          </button>
+          <button mix={[arrow, carousel.next()]}>
+            <ChevronRightIcon />
+          </button>
+        </div>
+      </carousel.Context>
     </div>
   )
 })
@@ -246,28 +266,35 @@ export const CarouselWithApi = clientEntry(import.meta.url, function CarouselWit
   return () => (
     <div mix={styles.frame}>
       <div mix={styles.apiFrame}>
-        <Carousel
-          aria-label="Numbers with a count"
-          mix={[
-            styles.apiCarousel,
-            on(carouselSelectType, (event) => {
-              if (event.target !== event.currentTarget) return
-              current = event.index
-              count = event.snapCount
-              void handle.update()
-            }),
-          ]}
-        >
-          <CarouselContent>
-            {five.map((number) => (
-              <CarouselItem key={number}>
-                <NumberCard label={String(number)} inset={false} />
-              </CarouselItem>
-            ))}
-          </CarouselContent>
-          <CarouselPrevious mix={styles.previous} />
-          <CarouselNext mix={styles.next} />
-        </Carousel>
+        <carousel.Context>
+          <div
+            aria-label="Numbers with a count"
+            mix={[
+              carousel.root(),
+              styles.apiCarousel,
+              onCarouselSelect((event) => {
+                if (event.target !== event.currentTarget) return
+                current = event.index
+                count = event.snapCount
+                void handle.update()
+              }),
+            ]}
+          >
+            <div mix={carousel.content()}>
+              {five.map((number) => (
+                <div key={number} mix={carousel.item()}>
+                  <NumberCard label={String(number)} inset={false} />
+                </div>
+              ))}
+            </div>
+            <button mix={[arrow, carousel.previous(), styles.previous]}>
+              <ChevronLeftIcon />
+            </button>
+            <button mix={[arrow, carousel.next(), styles.next]}>
+              <ChevronRightIcon />
+            </button>
+          </div>
+        </carousel.Context>
         <p mix={styles.muted} data-carousel-count>
           Slide {current + 1} of {count}
         </p>
@@ -284,20 +311,26 @@ export const CarouselWithApi = clientEntry(import.meta.url, function CarouselWit
 export const CarouselAutoplay = clientEntry(import.meta.url, function CarouselAutoplay() {
   return () => (
     <div mix={styles.frame}>
-      <Carousel aria-label="Numbers that rotate" autoplay={{ delay: 2000 }} mix={styles.narrowCarousel}>
-        <CarouselContent>
-          {five.map((number) => (
-            <CarouselItem key={number}>
-              <NumberCard label={String(number)} />
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-        <CarouselPrevious mix={styles.previous} />
-        <CarouselNext mix={styles.next} />
-        <div mix={styles.toolbar}>
-          <CarouselAutoplayToggle />
+      <carousel.Context autoplay={{ delay: 2000 }}>
+        <div aria-label="Numbers that rotate" mix={[carousel.root(), styles.narrowCarousel]}>
+          <div mix={carousel.content()}>
+            {five.map((number) => (
+              <div key={number} mix={carousel.item()}>
+                <NumberCard label={String(number)} />
+              </div>
+            ))}
+          </div>
+          <button mix={[arrow, carousel.previous(), styles.previous]}>
+            <ChevronLeftIcon />
+          </button>
+          <button mix={[arrow, carousel.next(), styles.next]}>
+            <ChevronRightIcon />
+          </button>
+          <div mix={styles.toolbar}>
+            <button mix={[arrow, carousel.autoplayToggle()]} />
+          </div>
         </div>
-      </Carousel>
+      </carousel.Context>
     </div>
   )
 })
@@ -309,12 +342,14 @@ const arabic = (value: number) =>
     .map((digit) => arabicDigits[Number(digit)])
     .join('')
 
-const arabicMessages: CarouselMessages = {
+const arabicMessages: Partial<CarouselMessages> = {
   slide: (position, count) => `${arabic(position)} من ${arabic(count)}`,
   selected: (first, last, count) =>
     first === last
       ? `الشريحة ${arabic(first)} من ${arabic(count)}`
       : `الشرائح ${arabic(first)} إلى ${arabic(last)} من ${arabic(count)}`,
+  previous: 'الشريحة السابقة',
+  next: 'الشريحة التالية',
 }
 
 /**
@@ -325,17 +360,23 @@ const arabicMessages: CarouselMessages = {
 export const CarouselRightToLeft = clientEntry(import.meta.url, function CarouselRightToLeft() {
   return () => (
     <div dir="rtl" lang="ar" mix={styles.frame}>
-      <Carousel aria-label="أرقام" messages={arabicMessages} mix={styles.carousel}>
-        <CarouselContent>
-          {five.map((number) => (
-            <CarouselItem key={number}>
-              <NumberCard label={arabic(number)} />
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-        <CarouselPrevious label="الشريحة السابقة" mix={styles.previous} />
-        <CarouselNext label="الشريحة التالية" mix={styles.next} />
-      </Carousel>
+      <carousel.Context messages={arabicMessages}>
+        <div aria-label="أرقام" mix={[carousel.root(), styles.carousel]}>
+          <div mix={carousel.content()}>
+            {five.map((number) => (
+              <div key={number} mix={carousel.item()}>
+                <NumberCard label={arabic(number)} />
+              </div>
+            ))}
+          </div>
+          <button mix={[arrow, carousel.previous(), styles.previous]}>
+            <ChevronLeftIcon />
+          </button>
+          <button mix={[arrow, carousel.next(), styles.next]}>
+            <ChevronRightIcon />
+          </button>
+        </div>
+      </carousel.Context>
     </div>
   )
 })
@@ -344,17 +385,23 @@ export const CarouselRightToLeft = clientEntry(import.meta.url, function Carouse
 export const CarouselLoop = clientEntry(import.meta.url, function CarouselLoop() {
   return () => (
     <div mix={styles.frame}>
-      <Carousel aria-label="Numbers in a loop" loop mix={styles.carousel}>
-        <CarouselContent>
-          {five.map((number) => (
-            <CarouselItem key={number}>
-              <NumberCard label={String(number)} />
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-        <CarouselPrevious mix={styles.previous} />
-        <CarouselNext mix={styles.next} />
-      </Carousel>
+      <carousel.Context loop>
+        <div aria-label="Numbers in a loop" mix={[carousel.root(), styles.carousel]}>
+          <div mix={carousel.content()}>
+            {five.map((number) => (
+              <div key={number} mix={carousel.item()}>
+                <NumberCard label={String(number)} />
+              </div>
+            ))}
+          </div>
+          <button mix={[arrow, carousel.previous(), styles.previous]}>
+            <ChevronLeftIcon />
+          </button>
+          <button mix={[arrow, carousel.next(), styles.next]}>
+            <ChevronRightIcon />
+          </button>
+        </div>
+      </carousel.Context>
     </div>
   )
 })
@@ -373,31 +420,37 @@ const invoices = [
 export const CarouselInvoices = clientEntry(import.meta.url, function CarouselInvoices() {
   return () => (
     <div mix={styles.frame}>
-      <Carousel aria-label="Open invoices" align="start" mix={styles.wide}>
-        <CarouselContent>
-          {invoices.map((invoice) => (
-            <CarouselItem key={invoice.number}>
-              <div mix={styles.slide}>
-                <article mix={styles.invoice}>
-                  <h3>
-                    {invoice.number} · {invoice.customer}
-                  </h3>
-                  <p>
-                    {invoice.amount} · {invoice.due}
-                  </p>
-                  <label>
-                    Reminder note
-                    <input name={`note-${invoice.number}`} defaultValue="Friendly reminder" />
-                  </label>
-                  <a href={`#${invoice.number}`}>Open {invoice.number}</a>
-                </article>
+      <carousel.Context align="start">
+        <div aria-label="Open invoices" mix={[carousel.root(), styles.wide]}>
+          <div mix={carousel.content()}>
+            {invoices.map((invoice) => (
+              <div key={invoice.number} mix={carousel.item()}>
+                <div mix={styles.slide}>
+                  <article mix={styles.invoice}>
+                    <h3>
+                      {invoice.number} · {invoice.customer}
+                    </h3>
+                    <p>
+                      {invoice.amount} · {invoice.due}
+                    </p>
+                    <label>
+                      Reminder note
+                      <input name={`note-${invoice.number}`} defaultValue="Friendly reminder" />
+                    </label>
+                    <a href={`#${invoice.number}`}>Open {invoice.number}</a>
+                  </article>
+                </div>
               </div>
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-        <CarouselPrevious mix={styles.previous} />
-        <CarouselNext mix={styles.next} />
-      </Carousel>
+            ))}
+          </div>
+          <button mix={[arrow, carousel.previous(), styles.previous]}>
+            <ChevronLeftIcon />
+          </button>
+          <button mix={[arrow, carousel.next(), styles.next]}>
+            <ChevronRightIcon />
+          </button>
+        </div>
+      </carousel.Context>
     </div>
   )
 })
