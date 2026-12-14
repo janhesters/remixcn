@@ -8,7 +8,7 @@ import type { Handle } from 'remix/component'
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { transition } from '#remixcn/lib/styles.ts'
-import { Bubble, BubbleContent } from '#remixcn/ui/bubble.tsx'
+import { bubble } from '#remixcn/ui/bubble.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { codeBlock, CodeBlockContent, CodeBlockLine, splitCodeLines, splitTokenLines } from '#remixcn/ui/code-block.tsx'
 import type { CodeBlockLineVariant, CodeBlockToken } from '#remixcn/ui/code-block.tsx'
@@ -827,9 +827,9 @@ export const CodeBlockMarkdown = clientEntry(
         <div mix={layout}>
           <Message align="end">
             <MessageContent>
-              <Bubble align="end" variant="muted">
-                <BubbleContent>How do I debounce a search input?</BubbleContent>
-              </Bubble>
+              <div mix={bubble({ align: 'end', variant: 'muted' })}>
+                <div mix={bubble.content()}>How do I debounce a search input?</div>
+              </div>
             </MessageContent>
           </Message>
           <Message>
@@ -1011,9 +1011,9 @@ export const CodeBlockMessage = clientEntry(import.meta.url, function CodeBlockM
     <div mix={conversationStyles}>
       <Message align="end">
         <MessageContent>
-          <Bubble align="end" variant="muted">
-            <BubbleContent>How do I create an invoice from a form?</BubbleContent>
-          </Bubble>
+          <div mix={bubble({ align: 'end', variant: 'muted' })}>
+            <div mix={bubble.content()}>How do I create an invoice from a form?</div>
+          </div>
         </MessageContent>
       </Message>
       <Message>

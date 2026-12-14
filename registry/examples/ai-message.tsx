@@ -8,7 +8,7 @@ import type { Handle, MixValue, Props, RemixNode } from 'remix/component'
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
-import { Bubble, BubbleContent } from '#remixcn/ui/bubble.tsx'
+import { bubble } from '#remixcn/ui/bubble.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import type { ButtonOptions } from '#remixcn/ui/button.tsx'
 import { codeBlock, CodeBlockContent } from '#remixcn/ui/code-block.tsx'
@@ -404,11 +404,11 @@ export function AiMessage(handle: Handle<AiMessageProps>) {
       >
         <MessageContent mix={contentStyles}>
           {user ? (
-            <Bubble align="end" variant="muted">
-              <BubbleContent mix={bubbleTextStyles} aria-busy={streaming ? 'true' : undefined}>
+            <div mix={bubble({ align: 'end', variant: 'muted' })}>
+              <div aria-busy={streaming ? 'true' : undefined} mix={[bubble.content(), bubbleTextStyles]}>
                 {children ?? text}
-              </BubbleContent>
-            </Bubble>
+              </div>
+            </div>
           ) : (
             <div data-slot="ai-message-body" aria-busy={streaming ? 'true' : undefined} mix={bodyStyles}>
               {children ?? <AiMessageText text={text} labels={labels} />}

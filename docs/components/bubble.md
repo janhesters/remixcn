@@ -2,56 +2,66 @@
 
 A message surface that sizes to its text, in seven looks, aligned to the start or the end, with reactions on its edge.
 
-- Source: `registry/ui/bubble.tsx`. Needs `registry/lib/theme.css` and `registry/lib/styles.ts`.
+- Source: `registry/ui/bubble.tsx`, which delegates to `registry/lib/bubble-mixin.ts`. Needs `registry/lib/theme.css` and `registry/lib/styles.ts`.
 - Examples: `registry/examples/bubble-example.tsx`. Run them with `bun run conversation-examples`.
 - Upstream: shadcn/ui [`bubble.tsx`](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/bubble.tsx) and its [docs](https://ui.shadcn.com/docs/components/base/bubble).
 
 ## Usage
 
 ```tsx
-import { Bubble, BubbleContent, BubbleReactions, bubbleContentVariants } from '#remixcn/ui/bubble.tsx'
+import { on } from 'remix/component'
+import { bubble } from '#remixcn/ui/bubble.tsx'
 
-<Bubble variant="secondary">
-  <BubbleContent>I checked the registry output and removed the stale route.</BubbleContent>
-  <BubbleReactions role="img" aria-label="Reactions: thumbs up">
+<div mix={bubble({ variant: 'secondary' })}>
+  <div mix={bubble.content()}>I checked the registry output and removed the stale route.</div>
+  <div role="img" aria-label="Reactions: thumbs up" mix={bubble.reactions()}>
     <span>👍</span>
-  </BubbleReactions>
-</Bubble>
+  </div>
+</div>
 
-<Bubble variant="muted" align="end">
-  <button type="button" mix={[bubbleContentVariants(), on('click', reply)]}>
+<div mix={bubble({ variant: 'muted', align: 'end' })}>
+  <button type="button" mix={[bubble.content(), on('click', reply)]}>
     I forgot my password
   </button>
-</Bubble>
+</div>
 ```
 
 ## API
 
-| Part | Renders | Notes |
-| --- | --- | --- |
-| `Bubble` | `<div>` | `variant`: `'default'`, `'secondary'`, `'muted'`, `'tinted'`, `'outline'`, `'ghost'` or `'destructive'`. `align`: `'start'` (default) or `'end'`. Up to 80% of its column wide; a ghost bubble may span it. In an end `Message`, it moves to the end too |
-| `BubbleContent` | `<div>` | The framed text. Long words break |
-| `bubbleContentVariants()` | Mixins | The content's look and `data-slot` for a native `<a>` or `<button>`, in place of `render` |
-| `BubbleReactions` | `<div>` | `side`: `'bottom'` (default) or `'top'`. `align`: `'end'` (default) or `'start'`. Overlaps that edge, 0.75rem from that end |
-| `BubbleGroup` | `<div>` | Stacks consecutive bubbles from one sender. Set `align` on each Bubble |
+Each mixin goes on an element you render, usually a `<div>`, and gives it its look's `css()` rule and its data attributes. A `data-slot` you set yourself stays. Remix orders each `css()` rule by where the page first renders it, not by its place in `mix`: a rule made for your element and mixed in after a role first renders after the look's, so it wins, but a rule that another element rendered first, such as a shared `css()` an earlier paragraph uses, loses. For a sure override, use the style attribute, a rule in `@layer app`, or a token such as `--primary`:
 
-Every part takes its native element's props and `mix`. `bubbleVariantNames` lists the variants.
+```tsx
+<div mix={bubble({ variant: 'outline' })}>
+  <p mix={bubble.content()} style={{ color: 'var(--destructive)' }}>
+    Payment failed
+  </p>
+</div>
+```
+
+| Mixin | Options | Notes |
+| --- | --- | --- |
+| `bubble(options?)` | `variant`: `'default'`, `'secondary'`, `'muted'`, `'tinted'`, `'outline'`, `'ghost'` or `'destructive'`. `align`: `'start'` (default) or `'end'` | Up to 80% of its column wide; a ghost bubble may span it. In an end `Message`, it moves to the end too |
+| `bubble.content()` | | The framed text. Long words break. On a native `<a>` or `<button>`, the whole bubble is one control |
+| `bubble.reactions(options?)` | `side`: `'bottom'` (default) or `'top'`. `align`: `'end'` (default) or `'start'` | Overlaps that edge, 0.75rem from that end |
+| `bubble.group()` | | Stacks consecutive bubbles from one sender. Give each bubble its own `align` |
+
+`bubbleVariantNames` lists the variants.
 
 ## Composition
 
 - **Meaning beyond color.** The variants tell people apart by color. Say who wrote a message in text nearby, such as in a `MessageHeader`, and say a failure in the text of a destructive bubble.
 - **Reactions.** Name a row of emoji once, with `role="img"` and an `aria-label` such as "Reactions: thumbs up and 3 more". Make interactive reactions buttons, each with its own name and `aria-pressed`. The row overlaps the bubble, so leave room above or below it.
-- **Links and buttons.** Use `bubbleContentVariants()` on a native element, so the whole bubble is one control named by its text, with the theme's focus ring.
+- **Links and buttons.** Use `bubble.content()` on a native element, so the whole bubble is one control named by its text, with the theme's focus ring.
 - **Show more.** As shadcn's, the Show more example shows the first 180 characters and toggles the rest with a button that has `button({ variant: 'link' })`. Collapsible renders no panel there, so the button carries `aria-expanded` and `aria-controls` itself.
 
 ## Source and behavior map
 
 | Upstream | RemixCN | Notes |
 | --- | --- | --- |
-| `BubbleGroup`, `Bubble`, `BubbleContent`, `BubbleReactions` | Same parts and data attributes | |
+| `BubbleGroup`, `Bubble`, `BubbleContent`, `BubbleReactions` | `bubble.group()`, `bubble()`, `bubble.content()`, `bubble.reactions()` on your own elements | Same data attributes |
 | Seven variants on the content from the bubble's class | The content's own rule reacts to its bubble's `data-variant` | So no rule depends on the order Remix renders them in |
 | `max-w-[80%]`, ghost `max-w-full`, `self-end` | Same | |
-| `BubbleContent` with `render` | `bubbleContentVariants()` | |
+| `BubbleContent` with `render` | `bubble.content()` on the native element | |
 | `focus-visible:ring-3` on links and buttons | The theme's 2px outline | Stays visible in forced colors |
 | `border-transparent` | Same; none on a ghost bubble | Forced colors draw each frame, and leave ghost text unframed |
 | Destructive `text-destructive` | Mixed with 25% `--foreground` | Reaches 4.5:1 |

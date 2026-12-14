@@ -1,11 +1,13 @@
-import { on } from 'remix/component'
+import { css, on } from 'remix/component'
 import type { RemixNode } from 'remix/component'
 import { render } from 'remix/component/test'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
-import { Bubble, BubbleContent, BubbleGroup, BubbleReactions, bubbleContentVariants } from './bubble.tsx'
+import { mountMixins } from '../../test/mixin-mount.tsx'
+
+import { bubble } from './bubble.tsx'
 import type { BubbleVariant } from './bubble.tsx'
 
 function mount(t: TestContext, node: RemixNode) {
@@ -38,7 +40,41 @@ function content(container: HTMLElement, index = 0) {
   return container.querySelectorAll<HTMLElement>('[data-slot="bubble-content"]')[index]
 }
 
-describe('Bubble in the browser', () => {
+// Remix orders each css() rule by where the page first renders it, and keeps a
+// rule it adopted from the server's HTML for the whole document, so this runs
+// before any other test renders the look.
+const shared = css({ color: 'rgb(1, 2, 3)' })
+
+describe('bubble() after a shared css() rendered first', () => {
+  it('keeps its look over that rule, and gives way to the style attribute', async (t) => {
+    rootTokens(t)
+    let mounted = await mountMixins(
+      t,
+      <div mix={bubble({ variant: 'outline' })}>
+        <p mix={[bubble.content(), shared]}>Looks good</p>
+      </div>,
+      {
+        within: (element) => (
+          <>
+            <p mix={shared}>Earlier note</p>
+            {element}
+            <div mix={bubble({ variant: 'outline' })}>
+              <p style={{ color: 'rgb(1, 2, 3)' }} mix={bubble.content()}>
+                Payment failed
+              </p>
+            </div>
+          </>
+        ),
+        server: true,
+      },
+    )
+
+    assert.equal(getComputedStyle(content(mounted.container, 0)).color, 'rgb(10, 10, 10)')
+    assert.equal(getComputedStyle(content(mounted.container, 1)).color, 'rgb(1, 2, 3)')
+  })
+})
+
+describe('bubble() in the browser', () => {
   it('colors the content by its bubble variant', async (t) => {
     let expected: Partial<Record<BubbleVariant, [string, string]>> = {
       default: ['rgb(30, 30, 30)', 'rgb(250, 250, 250)'],
@@ -52,9 +88,9 @@ describe('Bubble in the browser', () => {
       t,
       <div style={tokens}>
         {variants.map((variant) => (
-          <Bubble key={variant} variant={variant}>
-            <BubbleContent>{variant}</BubbleContent>
-          </Bubble>
+          <div key={variant} mix={bubble({ variant })}>
+            <div mix={bubble.content()}>{variant}</div>
+          </div>
         ))}
       </div>,
     )
@@ -71,9 +107,9 @@ describe('Bubble in the browser', () => {
     let { container } = mount(
       t,
       <div style={tokens}>
-        <Bubble variant="destructive">
-          <BubbleContent>Failed to send</BubbleContent>
-        </Bubble>
+        <div mix={bubble({ variant: 'destructive' })}>
+          <div mix={bubble.content()}>Failed to send</div>
+        </div>
       </div>,
     )
     let style = getComputedStyle(content(container))
@@ -87,17 +123,17 @@ describe('Bubble in the browser', () => {
     let { container } = mount(
       t,
       <div style={{ ...tokens, width: '320px' }}>
-        <BubbleGroup>
-          <Bubble>
-            <BubbleContent>Hi</BubbleContent>
-          </Bubble>
-          <Bubble>
-            <BubbleContent>{long}</BubbleContent>
-          </Bubble>
-          <Bubble variant="ghost">
-            <BubbleContent>{long}</BubbleContent>
-          </Bubble>
-        </BubbleGroup>
+        <div mix={bubble.group()}>
+          <div mix={bubble()}>
+            <div mix={bubble.content()}>Hi</div>
+          </div>
+          <div mix={bubble()}>
+            <div mix={bubble.content()}>{long}</div>
+          </div>
+          <div mix={bubble({ variant: 'ghost' })}>
+            <div mix={bubble.content()}>{long}</div>
+          </div>
+        </div>
       </div>,
     )
     let bubbles = [...container.querySelectorAll<HTMLElement>('[data-slot="bubble"]')]
@@ -105,52 +141,52 @@ describe('Bubble in the browser', () => {
     assert.ok(bubbles[0].getBoundingClientRect().width < 60)
     assert.equal(Math.round(bubbles[1].getBoundingClientRect().width), 256)
     assert.equal(Math.round(bubbles[2].getBoundingClientRect().width), 320)
-    assert.ok(bubbles.every((bubble) => bubble.scrollWidth <= bubble.clientWidth))
+    assert.ok(bubbles.every((element) => element.scrollWidth <= element.clientWidth))
   })
 
   it('aligns an end bubble to the end of its column, also in right-to-left text', async (t) => {
     let { container } = mount(
       t,
       <div style={tokens}>
-        <BubbleGroup>
-          <Bubble align="end">
-            <BubbleContent>Sent</BubbleContent>
-          </Bubble>
-        </BubbleGroup>
-        <BubbleGroup dir="rtl">
-          <Bubble align="end">
-            <BubbleContent>أرسلت</BubbleContent>
-          </Bubble>
-        </BubbleGroup>
+        <div mix={bubble.group()}>
+          <div mix={bubble({ align: 'end' })}>
+            <div mix={bubble.content()}>Sent</div>
+          </div>
+        </div>
+        <div dir="rtl" mix={bubble.group()}>
+          <div mix={bubble({ align: 'end' })}>
+            <div mix={bubble.content()}>أرسلت</div>
+          </div>
+        </div>
       </div>,
     )
     let [group, rtlGroup] = [...container.querySelectorAll('[data-slot="bubble-group"]')].map((element) =>
       element.getBoundingClientRect(),
     )
-    let [bubble, rtlBubble] = [...container.querySelectorAll('[data-slot="bubble"]')].map((element) =>
+    let [surface, rtlSurface] = [...container.querySelectorAll('[data-slot="bubble"]')].map((element) =>
       element.getBoundingClientRect(),
     )
 
-    assert.equal(Math.round(bubble.right), Math.round(group.right))
-    assert.equal(Math.round(rtlBubble.left), Math.round(rtlGroup.left))
+    assert.equal(Math.round(surface.right), Math.round(group.right))
+    assert.equal(Math.round(rtlSurface.left), Math.round(rtlGroup.left))
   })
 
   it('overlaps the reactions with the chosen edge, mirrored in right-to-left text', async (t) => {
     let { container } = mount(
       t,
       <div style={{ ...tokens, padding: '40px' }}>
-        <Bubble>
-          <BubbleContent>Shipped the fix.</BubbleContent>
-          <BubbleReactions role="img" aria-label="Reactions: thumbs up">
+        <div mix={bubble()}>
+          <div mix={bubble.content()}>Shipped the fix.</div>
+          <div role="img" aria-label="Reactions: thumbs up" mix={bubble.reactions()}>
             <span>👍</span>
-          </BubbleReactions>
-        </Bubble>
-        <Bubble dir="rtl">
-          <BubbleContent>تم الإصلاح.</BubbleContent>
-          <BubbleReactions side="top" align="start">
+          </div>
+        </div>
+        <div dir="rtl" mix={bubble()}>
+          <div mix={bubble.content()}>تم الإصلاح.</div>
+          <div mix={bubble.reactions({ side: 'top', align: 'start' })}>
             <span>👍</span>
-          </BubbleReactions>
-        </Bubble>
+          </div>
+        </div>
       </div>,
     )
     let bubbles = [...container.querySelectorAll('[data-slot="bubble"]')].map((element) =>
@@ -173,11 +209,11 @@ describe('Bubble in the browser', () => {
     let { container } = mount(
       t,
       <div style={tokens}>
-        <Bubble variant="secondary">
-          <button type="button" mix={[bubbleContentVariants(), on('click', () => void clicks++)]}>
+        <div mix={bubble({ variant: 'secondary' })}>
+          <button type="button" mix={[bubble.content(), on('click', () => void clicks++)]}>
             I forgot my password
           </button>
-        </Bubble>
+        </div>
       </div>,
     )
     let button = container.querySelector('button')!
@@ -188,5 +224,93 @@ describe('Bubble in the browser', () => {
     assert.equal(style.cursor, 'pointer')
     assert.equal(style.backgroundColor, 'rgb(240, 240, 240)')
     assert.equal(style.textAlign, 'start')
+  })
+})
+
+// The tokens the mixins read, on the plain elements mountMixins puts in the body.
+function rootTokens(t: TestContext) {
+  let root = document.documentElement.style
+  let names = Object.keys(tokens).filter((name) => name.startsWith('--'))
+  for (let name of names) root.setProperty(name, tokens[name as keyof typeof tokens])
+  t.after(() => {
+    for (let name of names) root.removeProperty(name)
+  })
+}
+
+describe('bubble() on plain elements', () => {
+  it("hydrates the server's bubble in place, with its content colored by the variant", async (t) => {
+    rootTokens(t)
+    let mounted = await mountMixins(
+      t,
+      <div mix={bubble({ variant: 'secondary' })}>
+        <div mix={bubble.content()}>Looks good</div>
+        <div role="img" aria-label="Reaction: thumbs up" mix={bubble.reactions()}>
+          <span>👍</span>
+        </div>
+      </div>,
+      { server: true },
+    )
+    let root = mounted.element
+    let text = content(mounted.container)
+
+    assert.equal(mounted.container.querySelectorAll('[data-slot="bubble"]').length, 1, 'one bubble after hydration')
+    assert.equal(root.dataset.variant, 'secondary')
+    assert.equal(getComputedStyle(root).display, 'flex')
+    assert.equal(getComputedStyle(text).backgroundColor, 'rgb(240, 240, 240)')
+    let reactions = root.querySelector('[data-slot="bubble-reactions"]')!
+    assert.equal(reactions.getAttribute('role'), 'img')
+    assert.equal(reactions.getAttribute('aria-label'), 'Reaction: thumbs up')
+    assert.equal(getComputedStyle(reactions).position, 'absolute')
+  })
+
+  it('follows a changed variant, alignment and reaction side, and drops them when it leaves', async (t) => {
+    rootTokens(t)
+    let mounted = await mountMixins(
+      t,
+      <div mix={bubble({ variant: 'muted' })}>
+        <div mix={bubble.content()}>Looks good</div>
+        <div mix={bubble.reactions()} />
+      </div>,
+    )
+    assert.equal(getComputedStyle(content(mounted.container)).backgroundColor, 'rgb(241, 241, 241)')
+
+    await mounted.update({
+      element: (
+        <div mix={bubble({ variant: 'ghost', align: 'end' })}>
+          <div mix={bubble.content()}>Looks good</div>
+          <div mix={bubble.reactions({ side: 'top', align: 'start' })} />
+        </div>
+      ),
+    })
+    let style = getComputedStyle(content(mounted.container))
+    assert.equal(mounted.element.dataset.variant, 'ghost')
+    assert.equal(mounted.element.dataset.align, 'end')
+    assert.equal(style.backgroundColor, 'rgba(0, 0, 0, 0)')
+    assert.equal(style.paddingLeft, '0px')
+    let reactions = mounted.element.querySelector<HTMLElement>('[data-slot="bubble-reactions"]')!
+    assert.equal(reactions.dataset.side, 'top')
+    assert.equal(reactions.dataset.align, 'start')
+
+    await mounted.unmount()
+    assert.equal(mounted.container.querySelector('[data-slot="bubble"]'), null)
+  })
+
+  it('lets a css() mixed in after the content win, and keeps a native link named by its text', async (t) => {
+    rootTokens(t)
+    let mounted = await mountMixins(
+      t,
+      <div mix={bubble({ variant: 'outline' })}>
+        <a href="#invoice-42" mix={[bubble.content(), css({ color: 'rgb(1, 2, 3)' })]}>
+          Open invoice 42
+        </a>
+      </div>,
+    )
+    let link = mounted.element.querySelector('a')!
+
+    assert.equal(link.dataset.slot, 'bubble-content')
+    assert.equal(link.getAttribute('href'), '#invoice-42')
+    assert.equal(getComputedStyle(link).color, 'rgb(1, 2, 3)')
+    assert.equal(getComputedStyle(link).borderTopColor, 'rgb(220, 220, 220)')
+    assert.equal(getComputedStyle(link).cursor, 'pointer')
   })
 })

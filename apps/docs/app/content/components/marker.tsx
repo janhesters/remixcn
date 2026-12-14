@@ -8,26 +8,25 @@ export const page = componentPage({
   keywords: ['status', 'divider', 'separator', 'note', 'chat', 'thinking', 'shimmer'],
   usage: `import { css } from 'remix/component'
 import { shimmer } from '#remixcn/lib/styles.ts'
-import { Marker, MarkerContent, MarkerIcon } from '#remixcn/ui/marker.tsx'
+import { marker } from '#remixcn/ui/marker.tsx'
 import { Spinner } from '#remixcn/ui/spinner.tsx'
 
 const shimmering = css(shimmer())
 
-<Marker role="status">
-  <MarkerIcon>
+<div role="status" mix={marker()}>
+  <span mix={marker.icon()}>
     <Spinner decorative />
-  </MarkerIcon>
-  <MarkerContent mix={shimmering}>Checking the logs…</MarkerContent>
-</Marker>
+  </span>
+  <span mix={[marker.content(), shimmering]}>Checking the logs…</span>
+</div>
 
-<Marker variant="separator">
-  <MarkerContent>Today</MarkerContent>
-</Marker>`,
+<div mix={marker({ variant: 'separator' })}>
+  <span mix={marker.content()}>Today</span>
+</div>`,
   usageNotes: () => (
     <P>
-      A marker is a line of status, a note, or a labelled divider in a conversation, such as “Explored 4 files” or
-      “Today”. Its variants are <Code>default</Code>, <Code>separator</Code> and <Code>border</Code>. Use{' '}
-      <Code>markerVariants()</Code> on a native link or button for a marker that does something.
+      Its variants are <Code>default</Code>, <Code>separator</Code> and <Code>border</Code>. On a native link or button,{' '}
+      <Code>marker()</Code> keeps the element's role, focus and name.
     </P>
   ),
   examples: { fill: true, module: examples },
@@ -50,13 +49,13 @@ const shimmering = css(shimmer())
   withoutJavaScript: () => <P>Marker only renders: it needs no script.</P>,
   edgeCases: () => (
     <P>
-      The shimmer turns into plain text with reduced motion and in forced colors, and the text still says the state.
-      With <Code>markerVariants()</Code>, a link is underlined and a button drops its native box.
+      The shimmer turns into plain text with reduced motion and in forced colors, and the text still says the state. On
+      a link, <Code>marker()</Code> underlines it; on a button, it drops the native box.
     </P>
   ),
   replaces: [
-    ['@base-ui/react', '`markerVariants()` on your own native element, in place of a `render` prop.'],
-    ['class-variance-authority', 'The `variant` prop and `markerVariants()`, styled with `css()` rules.'],
+    ['@base-ui/react', 'The mixins on your own native element, in place of a `render` prop.'],
+    ['class-variance-authority', 'The `variant` option, styled with `css()` rules.'],
   ],
   related: ['message', 'trace', 'spinner'],
   extras: () => <Toaster position="top-center" />,

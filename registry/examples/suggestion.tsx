@@ -8,7 +8,7 @@ import type { Handle, Props } from 'remix/component'
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
-import { Bubble, BubbleContent } from '#remixcn/ui/bubble.tsx'
+import { bubble } from '#remixcn/ui/bubble.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import type { ButtonOptions } from '#remixcn/ui/button.tsx'
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupTextarea } from '#remixcn/ui/input-group.tsx'
@@ -249,9 +249,9 @@ export const SuggestionDemo = clientEntry(import.meta.url, function SuggestionDe
         <div mix={turnStyles}>
           <Message align="end">
             <MessageContent>
-              <Bubble align="end" variant="muted">
-                <BubbleContent>{turn.prompt}</BubbleContent>
-              </Bubble>
+              <div mix={bubble({ align: 'end', variant: 'muted' })}>
+                <div mix={bubble.content()}>{turn.prompt}</div>
+              </div>
             </MessageContent>
           </Message>
           <Message>

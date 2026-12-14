@@ -7,7 +7,7 @@ import type { Handle } from 'remix/component'
 
 import { CheckIcon, ChevronDownIcon, Icon, InfoIcon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
-import { Bubble, BubbleContent, BubbleGroup, BubbleReactions, bubbleContentVariants } from '#remixcn/ui/bubble.tsx'
+import { bubble } from '#remixcn/ui/bubble.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import {
   Popover,
@@ -85,32 +85,32 @@ export function ArrowRightIcon(handle: Handle<IconProps>) {
 export function BubbleDemo() {
   return () => (
     <div mix={columnStyles}>
-      <Bubble align="end">
-        <BubbleContent>Hey there! what's up?</BubbleContent>
-      </Bubble>
-      <BubbleGroup>
-        <Bubble variant="muted">
-          <BubbleContent>Hey! Want to see chat bubbles?</BubbleContent>
-        </Bubble>
-        <Bubble variant="muted">
-          <BubbleContent>I can group messages, switch sides, and keep the whole thread easy to scan.</BubbleContent>
-          <BubbleReactions role="img" aria-label="Reaction: thumbs up">
+      <div mix={bubble({ align: 'end' })}>
+        <div mix={bubble.content()}>Hey there! what's up?</div>
+      </div>
+      <div mix={bubble.group()}>
+        <div mix={bubble({ variant: 'muted' })}>
+          <div mix={bubble.content()}>Hey! Want to see chat bubbles?</div>
+        </div>
+        <div mix={bubble({ variant: 'muted' })}>
+          <div mix={bubble.content()}>I can group messages, switch sides, and keep the whole thread easy to scan.</div>
+          <div role="img" aria-label="Reaction: thumbs up" mix={bubble.reactions()}>
             <span>👍</span>
-          </BubbleReactions>
-        </Bubble>
-      </BubbleGroup>
-      <Bubble align="end">
-        <BubbleContent>Sure. Hit me with your best demo.</BubbleContent>
-      </Bubble>
-      <Bubble variant="muted">
-        <BubbleContent>Yes. You are reading a demo that is demoing itself. Very meta. Very on-brand.</BubbleContent>
-        <BubbleReactions role="img" aria-label="Reactions: thumbs up, fire, eyes, and 2 more">
+          </div>
+        </div>
+      </div>
+      <div mix={bubble({ align: 'end' })}>
+        <div mix={bubble.content()}>Sure. Hit me with your best demo.</div>
+      </div>
+      <div mix={bubble({ variant: 'muted' })}>
+        <div mix={bubble.content()}>Yes. You are reading a demo that is demoing itself. Very meta. Very on-brand.</div>
+        <div role="img" aria-label="Reactions: thumbs up, fire, eyes, and 2 more" mix={bubble.reactions()}>
           <span>👍</span>
           <span>🔥</span>
           <span>👀</span>
           <span>+2</span>
-        </BubbleReactions>
-      </Bubble>
+        </div>
+      </div>
     </div>
   )
 }
@@ -119,32 +119,32 @@ export function BubbleDemo() {
 export function BubbleVariants() {
   return () => (
     <div mix={roomyColumnStyles}>
-      <Bubble>
-        <BubbleContent>This is the default primary bubble.</BubbleContent>
-      </Bubble>
-      <Bubble variant="secondary" align="end">
-        <BubbleContent>This is the secondary variant.</BubbleContent>
-      </Bubble>
-      <Bubble variant="muted">
-        <BubbleContent>This one is muted. It uses a lower emphasis color for the chat bubble.</BubbleContent>
-        <BubbleReactions role="img" aria-label="Reaction: thumbs up">
+      <div mix={bubble()}>
+        <div mix={bubble.content()}>This is the default primary bubble.</div>
+      </div>
+      <div mix={bubble({ variant: 'secondary', align: 'end' })}>
+        <div mix={bubble.content()}>This is the secondary variant.</div>
+      </div>
+      <div mix={bubble({ variant: 'muted' })}>
+        <div mix={bubble.content()}>This one is muted. It uses a lower emphasis color for the chat bubble.</div>
+        <div role="img" aria-label="Reaction: thumbs up" mix={bubble.reactions()}>
           <span>👍</span>
-        </BubbleReactions>
-      </Bubble>
-      <Bubble variant="tinted" align="end">
-        <BubbleContent>This one is tinted. The tint is a softer color derived from the primary color.</BubbleContent>
-      </Bubble>
-      <Bubble variant="outline">
-        <BubbleContent>We can also use an outlined variant.</BubbleContent>
-      </Bubble>
-      <Bubble variant="destructive" align="end">
-        <BubbleContent>Or a destructive variant with a reaction.</BubbleContent>
-        <BubbleReactions role="img" aria-label="Reaction: fire">
+        </div>
+      </div>
+      <div mix={bubble({ variant: 'tinted', align: 'end' })}>
+        <div mix={bubble.content()}>This one is tinted. The tint is a softer color derived from the primary color.</div>
+      </div>
+      <div mix={bubble({ variant: 'outline' })}>
+        <div mix={bubble.content()}>We can also use an outlined variant.</div>
+      </div>
+      <div mix={bubble({ variant: 'destructive', align: 'end' })}>
+        <div mix={bubble.content()}>Or a destructive variant with a reaction.</div>
+        <div role="img" aria-label="Reaction: fire" mix={bubble.reactions()}>
           <span>🔥</span>
-        </BubbleReactions>
-      </Bubble>
-      <Bubble variant="ghost">
-        <BubbleContent>
+        </div>
+      </div>
+      <div mix={bubble({ variant: 'ghost' })}>
+        <div mix={bubble.content()}>
           <p mix={paragraphStyles}>
             Ghost bubbles work for assistant text, <strong>markdown</strong>, and other content that should not be
             framed.
@@ -154,8 +154,8 @@ export function BubbleVariants() {
             container. You can also render <code mix={codeStyles}>code</code> in it.
           </p>
           <p mix={paragraphStyles}>Ghost bubbles are full width and can take the full width of the container.</p>
-        </BubbleContent>
-      </Bubble>
+        </div>
+      </div>
     </div>
   )
 }
@@ -164,12 +164,12 @@ export function BubbleVariants() {
 export function BubbleAlignment() {
   return () => (
     <div mix={columnStyles}>
-      <Bubble variant="muted">
-        <BubbleContent>This bubble is aligned to the start. This is the default alignment.</BubbleContent>
-      </Bubble>
-      <Bubble align="end">
-        <BubbleContent>This bubble is aligned to the end. Use this for user messages.</BubbleContent>
-      </Bubble>
+      <div mix={bubble({ variant: 'muted' })}>
+        <div mix={bubble.content()}>This bubble is aligned to the start. This is the default alignment.</div>
+      </div>
+      <div mix={bubble({ align: 'end' })}>
+        <div mix={bubble.content()}>This bubble is aligned to the end. Use this for user messages.</div>
+      </div>
     </div>
   )
 }
@@ -178,26 +178,26 @@ export function BubbleAlignment() {
 export function BubbleGrouped() {
   return () => (
     <div mix={columnStyles}>
-      <Bubble variant="muted">
-        <BubbleContent>Can you tell me what's the issue?</BubbleContent>
-      </Bubble>
-      <BubbleGroup>
-        <Bubble align="end">
-          <BubbleContent>You tell me!</BubbleContent>
-        </Bubble>
-        <Bubble align="end">
-          <BubbleContent>It worked yesterday. You broke it!</BubbleContent>
-        </Bubble>
-        <Bubble align="end">
-          <BubbleContent>Find the bug and fix it.</BubbleContent>
-          <BubbleReactions align="start" role="img" aria-label="Reactions: eyes">
+      <div mix={bubble({ variant: 'muted' })}>
+        <div mix={bubble.content()}>Can you tell me what's the issue?</div>
+      </div>
+      <div mix={bubble.group()}>
+        <div mix={bubble({ align: 'end' })}>
+          <div mix={bubble.content()}>You tell me!</div>
+        </div>
+        <div mix={bubble({ align: 'end' })}>
+          <div mix={bubble.content()}>It worked yesterday. You broke it!</div>
+        </div>
+        <div mix={bubble({ align: 'end' })}>
+          <div mix={bubble.content()}>Find the bug and fix it.</div>
+          <div role="img" aria-label="Reactions: eyes" mix={bubble.reactions({ align: 'start' })}>
             <span>👀</span>
-          </BubbleReactions>
-        </Bubble>
-      </BubbleGroup>
-      <Bubble variant="muted">
-        <BubbleContent>Want me to diff yesterday's you against today's you? It's a bit embarrassing.</BubbleContent>
-      </Bubble>
+          </div>
+        </div>
+      </div>
+      <div mix={bubble({ variant: 'muted' })}>
+        <div mix={bubble.content()}>Want me to diff yesterday's you against today's you? It's a bit embarrassing.</div>
+      </div>
     </div>
   )
 }
@@ -209,25 +209,25 @@ const replies = [
 ] as const
 
 /**
- * Bubbles that are buttons, with bubbleContentVariants() on the native
+ * Bubbles that are buttons, with bubble.content() on the native
  * element, so the whole bubble is one control named by its text. Each shows
  * a toast in the page's Toaster.
  */
 export const BubbleLinksAndButtons = clientEntry(import.meta.url, function BubbleLinksAndButtons() {
   return () => (
     <div mix={columnStyles}>
-      <Bubble variant="muted">
-        <BubbleContent>How can I help you today?</BubbleContent>
-      </Bubble>
-      <BubbleGroup>
+      <div mix={bubble({ variant: 'muted' })}>
+        <div mix={bubble.content()}>How can I help you today?</div>
+      </div>
+      <div mix={bubble.group()}>
         {replies.map(([reply, message]) => (
-          <Bubble key={reply} variant="tinted" align="end">
-            <button type="button" mix={[bubbleContentVariants(), on('click', () => void toast(message))]}>
+          <div key={reply} mix={bubble({ variant: 'tinted', align: 'end' })}>
+            <button type="button" mix={[bubble.content(), on('click', () => void toast(message))]}>
               {reply}
             </button>
-          </Bubble>
+          </div>
         ))}
-      </BubbleGroup>
+      </div>
     </div>
   )
 })
@@ -239,31 +239,35 @@ export const BubbleLinksAndButtons = clientEntry(import.meta.url, function Bubbl
 export const BubbleWithReactions = clientEntry(import.meta.url, function BubbleWithReactions() {
   return () => (
     <div mix={roomyColumnStyles}>
-      <Bubble variant="muted" align="end">
-        <BubbleContent>I don't need tests, I know my code works.</BubbleContent>
-        <BubbleReactions align="start" role="img" aria-label="Reactions: thumbs up, surprised">
+      <div mix={bubble({ variant: 'muted', align: 'end' })}>
+        <div mix={bubble.content()}>I don't need tests, I know my code works.</div>
+        <div role="img" aria-label="Reactions: thumbs up, surprised" mix={bubble.reactions({ align: 'start' })}>
           <span>👍</span>
           <span>😮</span>
-        </BubbleReactions>
-      </Bubble>
-      <Bubble variant="muted">
-        <BubbleContent>Bold. Fine I'll add some tests. I'll let you know when they're done.</BubbleContent>
-        <BubbleReactions role="img" aria-label="Reactions: eyes, rocket, and 2 more">
+        </div>
+      </div>
+      <div mix={bubble({ variant: 'muted' })}>
+        <div mix={bubble.content()}>Bold. Fine I'll add some tests. I'll let you know when they're done.</div>
+        <div role="img" aria-label="Reactions: eyes, rocket, and 2 more" mix={bubble.reactions()}>
           <span>👀</span>
           <span>🚀</span>
           <span>+2</span>
-        </BubbleReactions>
-      </Bubble>
-      <Bubble variant="default" align="end">
-        <BubbleContent>Tests passed on the first try. All 142 of them. Looking good!</BubbleContent>
-        <BubbleReactions side="top" align="start" role="img" aria-label="Reactions: party popper, clapping hands">
+        </div>
+      </div>
+      <div mix={bubble({ variant: 'default', align: 'end' })}>
+        <div mix={bubble.content()}>Tests passed on the first try. All 142 of them. Looking good!</div>
+        <div
+          role="img"
+          aria-label="Reactions: party popper, clapping hands"
+          mix={bubble.reactions({ side: 'top', align: 'start' })}
+        >
           <span>🎉</span>
           <span>👏</span>
-        </BubbleReactions>
-      </Bubble>
-      <Bubble variant="destructive">
-        <BubbleContent>Are you sure I can run this command?</BubbleContent>
-        <BubbleReactions>
+        </div>
+      </div>
+      <div mix={bubble({ variant: 'destructive' })}>
+        <div mix={bubble.content()}>Are you sure I can run this command?</div>
+        <div mix={bubble.reactions()}>
           <button
             mix={[
               button({ variant: 'ghost', size: 'xs' }),
@@ -272,8 +276,8 @@ export const BubbleWithReactions = clientEntry(import.meta.url, function BubbleW
           >
             Yes, run it
           </button>
-        </BubbleReactions>
-      </Bubble>
+        </div>
+      </div>
     </div>
   )
 })
@@ -299,11 +303,11 @@ export const BubbleShowMore = clientEntry(import.meta.url, function BubbleShowMo
 
     return (
       <div mix={columnStyles}>
-        <Bubble variant="muted">
-          <BubbleContent>How can I help you today?</BubbleContent>
-        </Bubble>
-        <Bubble variant="muted" align="end">
-          <BubbleContent mix={preLineStyles}>
+        <div mix={bubble({ variant: 'muted' })}>
+          <div mix={bubble.content()}>How can I help you today?</div>
+        </div>
+        <div mix={bubble({ variant: 'muted', align: 'end' })}>
+          <div mix={[bubble.content(), preLineStyles]}>
             <div id={content}>{expanded ? longReply : `${longReply.slice(0, previewLength)}...`}</div>
             <button
               aria-expanded={expanded ? 'true' : 'false'}
@@ -320,8 +324,8 @@ export const BubbleShowMore = clientEntry(import.meta.url, function BubbleShowMo
               {expanded ? 'Show less' : 'Show more'}
               <ChevronDownIcon data-icon="inline-end" />
             </button>
-          </BubbleContent>
-        </Bubble>
+          </div>
+        </div>
       </div>
     )
   }
@@ -334,12 +338,12 @@ export const BubbleShowMore = clientEntry(import.meta.url, function BubbleShowMo
 export const BubbleTooltip = clientEntry(import.meta.url, function BubbleTooltip() {
   return () => (
     <div mix={tightColumnStyles}>
-      <Bubble variant="secondary">
-        <BubbleContent>Did you remove the stale route?</BubbleContent>
-      </Bubble>
-      <Bubble align="end">
-        <BubbleContent>Yes, removed it from the registry.</BubbleContent>
-        <BubbleReactions>
+      <div mix={bubble({ variant: 'secondary' })}>
+        <div mix={bubble.content()}>Did you remove the stale route?</div>
+      </div>
+      <div mix={bubble({ align: 'end' })}>
+        <div mix={bubble.content()}>Yes, removed it from the registry.</div>
+        <div mix={bubble.reactions()}>
           <tooltip.Context>
             <button
               type="button"
@@ -352,8 +356,8 @@ export const BubbleTooltip = clientEntry(import.meta.url, function BubbleTooltip
               <div mix={tooltip.content()}>Read on Jan 5, 2026 at 4:32 PM</div>
             </tooltip.Portal>
           </tooltip.Context>
-        </BubbleReactions>
-      </Bubble>
+        </div>
+      </div>
     </div>
   )
 })
@@ -362,12 +366,12 @@ export const BubbleTooltip = clientEntry(import.meta.url, function BubbleTooltip
 export const BubblePopover = clientEntry(import.meta.url, function BubblePopover() {
   return () => (
     <div mix={tightColumnStyles}>
-      <Bubble align="end">
-        <BubbleContent>Run the build script.</BubbleContent>
-      </Bubble>
-      <Bubble variant="destructive">
-        <BubbleContent>Failed to run the command.</BubbleContent>
-        <BubbleReactions>
+      <div mix={bubble({ align: 'end' })}>
+        <div mix={bubble.content()}>Run the build script.</div>
+      </div>
+      <div mix={bubble({ variant: 'destructive' })}>
+        <div mix={bubble.content()}>Failed to run the command.</div>
+        <div mix={bubble.reactions()}>
           <Popover>
             <PopoverTrigger
               aria-label="Show error details"
@@ -384,8 +388,8 @@ export const BubblePopover = clientEntry(import.meta.url, function BubblePopover
               </PopoverHeader>
             </PopoverContent>
           </Popover>
-        </BubbleReactions>
-      </Bubble>
+        </div>
+      </div>
     </div>
   )
 })
@@ -394,19 +398,19 @@ export const BubblePopover = clientEntry(import.meta.url, function BubblePopover
 export function BubbleSizes() {
   return () => (
     <div mix={columnStyles}>
-      <BubbleGroup>
-        <Bubble variant="secondary">
-          <BubbleContent>Hi!</BubbleContent>
-        </Bubble>
-        <Bubble variant="secondary">
-          <BubbleContent>
+      <div mix={bubble.group()}>
+        <div mix={bubble({ variant: 'secondary' })}>
+          <div mix={bubble.content()}>Hi!</div>
+        </div>
+        <div mix={bubble({ variant: 'secondary' })}>
+          <div mix={bubble.content()}>
             The export finished. Every invoice from March is in the archive, and the totals match the ledger.
-          </BubbleContent>
-        </Bubble>
-        <Bubble variant="secondary" align="end">
-          <BubbleContent>https://example.test/exports/2026-03/invoices-and-credit-notes-final.zip</BubbleContent>
-        </Bubble>
-      </BubbleGroup>
+          </div>
+        </div>
+        <div mix={bubble({ variant: 'secondary', align: 'end' })}>
+          <div mix={bubble.content()}>https://example.test/exports/2026-03/invoices-and-credit-notes-final.zip</div>
+        </div>
+      </div>
     </div>
   )
 }
@@ -417,9 +421,9 @@ export const BubbleReactionButtons = clientEntry(import.meta.url, function Bubbl
 
   return () => (
     <div mix={columnStyles}>
-      <Bubble variant="secondary">
-        <BubbleContent>Shall I merge the fix now?</BubbleContent>
-        <BubbleReactions>
+      <div mix={bubble({ variant: 'secondary' })}>
+        <div mix={bubble.content()}>Shall I merge the fix now?</div>
+        <div mix={bubble.reactions()}>
           <button
             aria-label={liked ? 'Thumbs up, 2 people including you' : 'Thumbs up, 1 person'}
             aria-pressed={liked ? 'true' : 'false'}
@@ -434,8 +438,8 @@ export const BubbleReactionButtons = clientEntry(import.meta.url, function Bubbl
             <ThumbsUpIcon data-icon="inline-start" />
             {liked ? '2' : '1'}
           </button>
-        </BubbleReactions>
-      </Bubble>
+        </div>
+      </div>
     </div>
   )
 })
@@ -444,21 +448,21 @@ export const BubbleReactionButtons = clientEntry(import.meta.url, function Bubbl
 export function BubbleRtl() {
   return () => (
     <div dir="rtl" lang="ar" mix={columnStyles}>
-      <Bubble variant="secondary">
-        <BubbleContent>هل يمكنك مراجعة التصدير؟</BubbleContent>
-      </Bubble>
-      <Bubble align="end">
-        <BubbleContent>بالتأكيد، سأراجعه الآن.</BubbleContent>
-        <BubbleReactions role="img" aria-label="تفاعلات: إعجاب">
+      <div mix={bubble({ variant: 'secondary' })}>
+        <div mix={bubble.content()}>هل يمكنك مراجعة التصدير؟</div>
+      </div>
+      <div mix={bubble({ align: 'end' })}>
+        <div mix={bubble.content()}>بالتأكيد، سأراجعه الآن.</div>
+        <div role="img" aria-label="تفاعلات: إعجاب" mix={bubble.reactions()}>
           <span>👍</span>
-        </BubbleReactions>
-      </Bubble>
-      <Bubble variant="muted">
-        <a href="#example-right-to-left" mix={[bubbleContentVariants(), linkStyles]}>
+        </div>
+      </div>
+      <div mix={bubble({ variant: 'muted' })}>
+        <a href="#example-right-to-left" mix={[bubble.content(), linkStyles]}>
           اقرأ الدليل
           <ArrowRightIcon />
         </a>
-      </Bubble>
+      </div>
     </div>
   )
 }

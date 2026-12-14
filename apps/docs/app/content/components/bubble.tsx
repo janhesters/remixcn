@@ -7,25 +7,24 @@ export const page = componentPage({
   name: 'bubble',
   keywords: ['chat', 'message', 'speech bubble', 'reactions', 'conversation'],
   usage: `import { on } from 'remix/component'
-import { Bubble, BubbleContent, BubbleReactions, bubbleContentVariants } from '#remixcn/ui/bubble.tsx'
+import { bubble } from '#remixcn/ui/bubble.tsx'
 
-<Bubble variant="secondary">
-  <BubbleContent>I checked the registry output and removed the stale route.</BubbleContent>
-  <BubbleReactions role="img" aria-label="Reactions: thumbs up">
+<div mix={bubble({ variant: 'secondary' })}>
+  <div mix={bubble.content()}>I checked the registry output.</div>
+  <div role="img" aria-label="Reactions: thumbs up" mix={bubble.reactions()}>
     <span>👍</span>
-  </BubbleReactions>
-</Bubble>
+  </div>
+</div>
 
-<Bubble variant="muted" align="end">
-  <button type="button" mix={[bubbleContentVariants(), on('click', reply)]}>
+<div mix={bubble({ variant: 'muted', align: 'end' })}>
+  <button type="button" mix={[bubble.content(), on('click', reply)]}>
     I forgot my password
   </button>
-</Bubble>`,
+</div>`,
   usageNotes: () => (
     <P>
-      A bubble sizes to its text, in seven looks, aligned to the start or the end, with reactions on its edge. Stack
-      several with <Code>BubbleGroup</Code>, and put each in a <A to="docs/components/message/">Message</A> row with its
-      sender. Use <Code>bubbleContentVariants()</Code> on a native link or button, so the whole bubble is one control
+      Stack bubbles with <Code>bubble.group()</Code>, and put each in a <A to="docs/components/message/">Message</A> row
+      with its sender. On a native link or button, <Code>bubble.content()</Code> makes the whole bubble one control
       named by its text.
     </P>
   ),
@@ -59,8 +58,8 @@ import { Bubble, BubbleContent, BubbleReactions, bubbleContentVariants } from '#
     </List>
   ),
   replaces: [
-    ['@base-ui/react', '`bubbleContentVariants()` on your own native element, in place of a `render` prop.'],
-    ['class-variance-authority', 'The `variant` and `align` props, read by each part’s own `css()` rule.'],
+    ['@base-ui/react', 'The mixins on your own native element, in place of a `render` prop.'],
+    ['class-variance-authority', 'The `variant` and `align` options, read by each part’s own `css()` rule.'],
   ],
   related: ['message', 'marker', 'attachment'],
   extras: () => <Toaster position="top-center" />,

@@ -4,7 +4,7 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
-import { Bubble, BubbleContent } from './bubble.tsx'
+import { bubble } from './bubble.tsx'
 import { Message, MessageAvatar, MessageContent, MessageFooter, MessageHeader } from './message.tsx'
 
 function mount(t: TestContext, node: RemixNode) {
@@ -53,9 +53,9 @@ function Row(handle: {
         </MessageAvatar>
         <MessageContent style={gap ? { gap } : undefined}>
           <MessageHeader>Olivia</MessageHeader>
-          <Bubble variant={variant}>
-            <BubbleContent>The retry finished.</BubbleContent>
-          </Bubble>
+          <div mix={bubble({ variant })}>
+            <div mix={bubble.content()}>The retry finished.</div>
+          </div>
           {footer ? (
             <MessageFooter>
               <span style={{ display: 'block', height: `${footerHeight}px` }}>Delivered</span>
@@ -220,9 +220,9 @@ describe('Message in the browser', () => {
               <span>Workspace-automation-notifier-for-the-billing-team</span>
               <span>12:04</span>
             </MessageHeader>
-            <Bubble>
-              <BubbleContent>{'x'.repeat(200)}</BubbleContent>
-            </Bubble>
+            <div mix={bubble()}>
+              <div mix={bubble.content()}>{'x'.repeat(200)}</div>
+            </div>
           </MessageContent>
         </Message>
       </div>,

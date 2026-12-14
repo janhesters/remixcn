@@ -1,0 +1,8 @@
+{
+  "name": "marker-mixin",
+  "type": "registry:lib",
+  "title": "Marker mixin",
+  "description": "The looks behind marker() and its roles: a status line, note or labelled divider in three variants, its decorative icon and its text.",
+  "registryDependencies": ["@remixcn/licenses", "@remixcn/styles"],
+  "files": [{ "path": "registry/lib/marker-mixin.ts", "type": "registry:lib", "target": "@lib/marker-mixin.ts" }]
+}

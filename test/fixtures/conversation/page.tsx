@@ -60,8 +60,10 @@ import {
   MessageUntrusted,
   MessageWithAvatar,
 } from '../../../registry/examples/message-example.tsx'
-import { Icon, XIcon } from '../../../registry/lib/icons.tsx'
+import { CheckIcon, Icon, XIcon } from '../../../registry/lib/icons.tsx'
 import { attachment } from '../../../registry/ui/attachment.tsx'
+import { bubble } from '../../../registry/ui/bubble.tsx'
+import { marker } from '../../../registry/ui/marker.tsx'
 import { Toaster } from '../../../registry/ui/sonner.tsx'
 
 interface ScriptEntry {
@@ -388,6 +390,15 @@ export function ConversationExamples(handle: Handle<{ stylesheets: string[]; scr
             <Example id="bubble-popover" title="Popover">
               <BubblePopover />
             </Example>
+            <Example
+              id="bubble-plain"
+              title="Plain elements"
+              description="The page's own elements, outside any client entry."
+            >
+              <div mix={bubble({ variant: 'ghost' })}>
+                <div mix={bubble.content()}>Looks good</div>
+              </div>
+            </Example>
           </div>
         </Section>
 
@@ -416,6 +427,18 @@ export function ConversationExamples(handle: Handle<{ stylesheets: string[]; scr
             </Example>
             <Example id="marker-links-and-buttons" title="Links and buttons">
               <MarkerLinksAndButtons />
+            </Example>
+            <Example
+              id="marker-plain"
+              title="Plain elements"
+              description="The page's own elements, outside any client entry."
+            >
+              <div mix={marker()}>
+                <span mix={marker.icon()}>
+                  <CheckIcon />
+                </span>
+                <span mix={marker.content()}>Restored</span>
+              </div>
             </Example>
           </div>
         </Section>

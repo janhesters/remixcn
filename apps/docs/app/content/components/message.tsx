@@ -6,7 +6,7 @@ export const page = componentPage({
   name: 'message',
   keywords: ['chat', 'conversation', 'avatar', 'reply', 'thread', 'row'],
   usage: `import { avatar } from '#remixcn/ui/avatar.tsx'
-import { Bubble, BubbleContent } from '#remixcn/ui/bubble.tsx'
+import { bubble } from '#remixcn/ui/bubble.tsx'
 import { Message, MessageAvatar, MessageContent, MessageFooter, MessageHeader } from '#remixcn/ui/message.tsx'
 
 <Message>
@@ -17,9 +17,9 @@ import { Message, MessageAvatar, MessageContent, MessageFooter, MessageHeader } 
   </MessageAvatar>
   <MessageContent>
     <MessageHeader>Olivia</MessageHeader>
-    <Bubble variant="secondary">
-      <BubbleContent>How can I help you today?</BubbleContent>
-    </Bubble>
+    <div mix={bubble({ variant: 'secondary' })}>
+      <div mix={bubble.content()}>How can I help you today?</div>
+    </div>
     <MessageFooter>Delivered</MessageFooter>
   </MessageContent>
 </Message>`,
@@ -56,7 +56,8 @@ import { Message, MessageAvatar, MessageContent, MessageFooter, MessageHeader } 
   edgeCases: () => (
     <List>
       <li>
-        Show a step that runs with a <Code>Marker role="status"</Code>, then the reply, as the Status example does.
+        Show a step that runs with a marker that has <Code>role="status"</Code>, then the reply, as the Status example
+        does.
       </li>
       <li>
         Text from other people or a model is data: Remix escapes it, so markup in it shows as text, as the Untrusted
