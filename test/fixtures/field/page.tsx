@@ -27,7 +27,6 @@ import {
   FieldSwitches,
   FieldTextareas,
 } from './states.tsx'
-import { PinnedCurrency } from './pinned.tsx'
 import {
   InputBasic,
   InputDisabled,
@@ -68,7 +67,7 @@ import { field, FieldError } from '#remixcn/ui/field.tsx'
 import type { FieldErrorEntry } from '#remixcn/ui/field.tsx'
 import { Checkbox } from '#remixcn/ui/checkbox.tsx'
 import { input } from '#remixcn/ui/input.tsx'
-import { NativeSelect, NativeSelectOption } from '#remixcn/ui/native-select.tsx'
+import { nativeSelect } from '#remixcn/ui/native-select.tsx'
 import { textarea } from '#remixcn/ui/textarea.tsx'
 
 interface ScriptEntry {
@@ -288,10 +287,10 @@ function ThemePanel(handle: Handle<{ theme: 'light' | 'dark' }>) {
             <label for={id('currency')} mix={field.label()}>
               Currency
             </label>
-            <NativeSelect id={id('currency')} defaultValue="CHF">
-              <NativeSelectOption>CHF</NativeSelectOption>
-              <NativeSelectOption>EUR</NativeSelectOption>
-            </NativeSelect>
+            <select id={id('currency')} mix={nativeSelect()}>
+              <option mix={nativeSelect.option({ selected: true })}>CHF</option>
+              <option>EUR</option>
+            </select>
           </div>
           <div mix={field()}>
             <label for={id('note')} mix={field.label()}>
@@ -366,10 +365,12 @@ function RightToLeft() {
             <label for="rtl-country" mix={field.label()}>
               البلد
             </label>
-            <NativeSelect id="rtl-country" defaultValue="ch">
-              <NativeSelectOption value="ch">سويسرا</NativeSelectOption>
-              <NativeSelectOption value="de">ألمانيا</NativeSelectOption>
-            </NativeSelect>
+            <select id="rtl-country" mix={nativeSelect()}>
+              <option value="ch" mix={nativeSelect.option({ selected: true })}>
+                سويسرا
+              </option>
+              <option value="de">ألمانيا</option>
+            </select>
           </div>
         </div>
       </Example>
@@ -425,11 +426,11 @@ function Overrides() {
           </div>
         </div>
       </Example>
-      <Example id="override-width" title="Full-width select" description="A class on the wrapper sizes the select.">
-        <NativeSelect class="full-width" aria-label="Currency" defaultValue="CHF">
-          <NativeSelectOption>CHF</NativeSelectOption>
-          <NativeSelectOption>EUR</NativeSelectOption>
-        </NativeSelect>
+      <Example id="override-width" title="Full-width select" description="An app class sizes the select.">
+        <select class="full-width" aria-label="Currency" mix={nativeSelect()}>
+          <option mix={nativeSelect.option({ selected: true })}>CHF</option>
+          <option>EUR</option>
+        </select>
       </Example>
       <Example id="override-narrow" title="Narrow container" description="Long words break inside 16rem.">
         <div mix={narrowStyles}>
@@ -736,22 +737,6 @@ export function FieldExamples(handle: Handle<{ stylesheets: string[]; script: Sc
           >
             <Overrides />
           </Section>
-        </main>
-      </Document>
-    )
-  }
-}
-
-/** A controlled Native Select whose option's own selected disagrees with the owner's value, on a page of its own. */
-export function PinnedExamples(handle: Handle<{ stylesheets: string[]; script: ScriptEntry }>) {
-  return () => {
-    let { stylesheets, script } = handle.props
-
-    return (
-      <Document title="Native Select option precedence" stylesheets={stylesheets} script={script}>
-        <main mix={pageStyles}>
-          <h1 mix={titleStyles}>Native Select option precedence</h1>
-          <PinnedCurrency />
         </main>
       </Document>
     )

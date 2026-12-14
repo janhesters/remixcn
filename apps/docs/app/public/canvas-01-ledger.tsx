@@ -28,7 +28,7 @@ import {
 import { field } from '../../../../registry/ui/field.tsx'
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from '../../../../registry/ui/input-group.tsx'
 import { item } from '../../../../registry/ui/item.tsx'
-import { NativeSelect, NativeSelectOption } from '../../../../registry/ui/native-select.tsx'
+import { nativeSelect } from '../../../../registry/ui/native-select.tsx'
 import { Progress } from '../../../../registry/ui/progress.tsx'
 import { table } from '../../../../registry/ui/table.tsx'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../../../registry/ui/tabs.tsx'
@@ -207,11 +207,13 @@ export function SavingsTargets() {
               <label for="c01-invest-type" mix={field.label()}>
                 Order Type
               </label>
-              <NativeSelect id="c01-invest-type" defaultValue="market">
-                <NativeSelectOption value="market">Market Order</NativeSelectOption>
-                <NativeSelectOption value="limit">Limit Order</NativeSelectOption>
-                <NativeSelectOption value="stop">Stop Order</NativeSelectOption>
-              </NativeSelect>
+              <select id="c01-invest-type" mix={nativeSelect()}>
+                <option value="market" mix={nativeSelect.option({ selected: true })}>
+                  Market Order
+                </option>
+                <option value="limit">Limit Order</option>
+                <option value="stop">Stop Order</option>
+              </select>
               <p mix={field.description()}>Market orders execute at the current price.</p>
             </div>
             <div mix={s.column2}>

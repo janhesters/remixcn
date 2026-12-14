@@ -1244,12 +1244,9 @@ export const specs: ComponentSpec[] = [
     name: 'native-select',
     shadcnPath: '/docs/components/base/native-select',
     remixcnPath: '/docs/components/native-select/',
-    root: '[data-slot="native-select-wrapper"]',
-    parts: {
-      wrapper: ':scope',
-      select: '[data-slot="native-select"]',
-      icon: '[data-slot="native-select-icon"]',
-    },
+    // Both sites render select[data-slot="native-select"]; RemixCN's has no wrapper or icon element around it (#1191).
+    root: 'select[data-slot="native-select"]',
+    parts: { select: ':scope' },
     examples: [
       { id: 'lead', title: 'Lead preview', shadcn: shadcnPreview(), remixcn: remixcnPreview('NativeSelectBasic') },
       {

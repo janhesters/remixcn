@@ -348,19 +348,31 @@ describe('Form recipe', () => {
     await submit(page)
     await page.waitForURL(/\/invoices$/, { waitUntil: 'commit' })
     await page.locator('#invoice-form-amount-error').waitFor()
-    await fill(page, { amount: '150', note: 'Typed before the script ran.' })
+    await fill(page, { amount: '150', currency: 'USD', note: 'Typed before the script ran.' })
     release()
     await page.locator('html[data-ready]').waitFor({ state: 'attached' })
 
     assert.equal(await control(page, 'amount').inputValue(), '150')
-    assert.equal(await control(page, 'currency').inputValue(), 'EUR')
+    assert.equal(await control(page, 'currency').inputValue(), 'USD', 'hydration keeps the currency picked before it')
     assert.equal(await control(page, 'note').inputValue(), 'Typed before the script ran.')
     assert.equal(await control(page, 'amount').getAttribute('aria-invalid'), 'false', 'the typed fix answers the error')
     assert.equal(await page.locator('#invoice-form-amount-error').count(), 0)
     assert.deepEqual(await checkReferences(page), [])
 
     await submit(page)
-    await expectSaved(page, 'INV-1001', /Globex AG over EUR 150\.00/)
+    await expectSaved(page, 'INV-1001', /Globex AG over USD 150\.00/)
+  })
+
+  it('resets a refused invoice to the currency the server sent back, not the one the form started on', async (t) => {
+    let { page } = await open(t)
+    await fill(page, { ...valid, amount: '25000', currency: 'EUR' })
+    await submit(page)
+    await expectAmountRejected(page)
+    assert.equal(await control(page, 'currency').inputValue(), 'EUR')
+
+    await fill(page, { currency: 'USD' })
+    await form(page).getByRole('button', { name: 'Reset' }).click()
+    assert.equal(await control(page, 'currency').inputValue(), 'EUR')
   })
 
   it('fits 320px without scrolling sideways, also with an error and text at 200%', async (t) => {

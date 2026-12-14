@@ -1221,9 +1221,10 @@ describe('the packed remixcn executable', () => {
           'lib/field-mixins.ts',
           'lib/field-wiring.tsx',
           'lib/state.ts',
+          'lib/native-select-mixin.ts',
         ]
         for (let file of files) assert.ok(added.stdout.includes(`app/ui/public/${file}`), added.stdout)
-        assert.match(added.stdout, /✓ Created 14 files:/, 'init installed the theme')
+        assert.match(added.stdout, /✓ Created 15 files:/, 'init installed the theme')
         assert.equal(readFileSync(themePath, 'utf8'), theme, 'add keeps the theme init installed')
         assert.match(readFileSync(join(app, 'app/ui/public/components/form.tsx'), 'utf8'), /from '\.\/ui\/field\.tsx'/)
 
@@ -1374,7 +1375,7 @@ describe('the packed remixcn executable', () => {
           [
             "import { renderToString } from 'remix/component/server'",
             '',
-            "import { NativeSelect, NativeSelectOption } from '../ui/public/components/ui/native-select.tsx'",
+            "import { nativeSelect } from '../ui/public/components/ui/native-select.tsx'",
             "import { Switch } from '../ui/public/components/ui/switch.tsx'",
             "import { ToggleGroup, ToggleGroupItem } from '../ui/public/components/ui/toggle-group.tsx'",
             '',
@@ -1382,10 +1383,10 @@ describe('the packed remixcn executable', () => {
             '  await renderToString(',
             '    <form action="/settings" method="post">',
             '      <Switch name="autopay" aria-label="Pay automatically" />',
-            '      <NativeSelect name="plan" aria-label="Plan" defaultValue="team">',
-            '        <NativeSelectOption value="solo">Solo</NativeSelectOption>',
-            '        <NativeSelectOption value="team">Team</NativeSelectOption>',
-            '      </NativeSelect>',
+            '      <select name="plan" aria-label="Plan" mix={nativeSelect()}>',
+            '        <option value="solo">Solo</option>',
+            '        <option value="team" mix={nativeSelect.option({ selected: true })}>Team</option>',
+            '      </select>',
             '      <ToggleGroup aria-label="Alignment" defaultValue={[\'start\']}>',
             '        <ToggleGroupItem value="start">Start</ToggleGroupItem>',
             '        <ToggleGroupItem value="end">End</ToggleGroupItem>',

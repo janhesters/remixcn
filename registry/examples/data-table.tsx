@@ -21,7 +21,7 @@ import {
 } from '#remixcn/ui/dropdown-menu.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import { label } from '#remixcn/ui/label.tsx'
-import { NativeSelect, NativeSelectOption } from '#remixcn/ui/native-select.tsx'
+import { nativeSelect } from '#remixcn/ui/native-select.tsx'
 import { pagination } from '#remixcn/ui/pagination.tsx'
 import { Spinner } from '#remixcn/ui/spinner.tsx'
 import { table } from '#remixcn/ui/table.tsx'
@@ -942,25 +942,25 @@ export function DataTable<Row>(handle: Handle<DataTableProps<Row>>) {
             <label for={pageSizeId} mix={label()}>
               {labels.rowsPerPage}
             </label>
-            <NativeSelect
+            <select
               id={pageSizeId}
-              size="sm"
               value={String(state.pageSize)}
               disabled={!running}
               mix={[
+                nativeSelect({ size: 'sm' }),
                 styles.pageSizeSelect,
                 on('change', (event) => {
-                  let size = Number((event.target as HTMLSelectElement).value)
+                  let size = Number(event.currentTarget.value)
                   void change('pageSize', withDataTablePageSize(latest().state, size), event)
                 }),
               ]}
             >
               {choices.map((size) => (
-                <NativeSelectOption key={size} value={String(size)}>
+                <option key={size} value={String(size)}>
                   {size}
-                </NativeSelectOption>
+                </option>
               ))}
-            </NativeSelect>
+            </select>
           </div>
           {status === 'loading' && model.rows.length > 0 ? (
             <span data-slot="data-table-busy" mix={styles.busy}>

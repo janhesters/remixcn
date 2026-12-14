@@ -6,7 +6,7 @@ import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { field } from '#remixcn/ui/field.tsx'
-import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from '#remixcn/ui/native-select.tsx'
+import { nativeSelect } from '#remixcn/ui/native-select.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const stackStyles = css({ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: space(4) })
@@ -14,61 +14,61 @@ const stackStyles = css({ display: 'flex', flexDirection: 'column', alignItems: 
 /** Statuses, after an empty option that names the choice. */
 export function NativeSelectBasic() {
   return () => (
-    <NativeSelect name="status" aria-label="Status">
-      <NativeSelectOption value="">Select status</NativeSelectOption>
-      <NativeSelectOption value="todo">Todo</NativeSelectOption>
-      <NativeSelectOption value="in-progress">In Progress</NativeSelectOption>
-      <NativeSelectOption value="done">Done</NativeSelectOption>
-      <NativeSelectOption value="cancelled">Cancelled</NativeSelectOption>
-    </NativeSelect>
+    <select name="status" aria-label="Status" mix={nativeSelect()}>
+      <option value="">Select status</option>
+      <option value="todo">Todo</option>
+      <option value="in-progress">In Progress</option>
+      <option value="done">Done</option>
+      <option value="cancelled">Cancelled</option>
+    </select>
   )
 }
 
 /** Departments in labelled groups. */
 export function NativeSelectWithGroups() {
   return () => (
-    <NativeSelect name="department" aria-label="Department">
-      <NativeSelectOption value="">Select department</NativeSelectOption>
-      <NativeSelectOptGroup label="Engineering">
-        <NativeSelectOption value="frontend">Frontend</NativeSelectOption>
-        <NativeSelectOption value="backend">Backend</NativeSelectOption>
-        <NativeSelectOption value="devops">DevOps</NativeSelectOption>
-      </NativeSelectOptGroup>
-      <NativeSelectOptGroup label="Sales">
-        <NativeSelectOption value="sales-rep">Sales Rep</NativeSelectOption>
-        <NativeSelectOption value="account-manager">Account Manager</NativeSelectOption>
-        <NativeSelectOption value="sales-director">Sales Director</NativeSelectOption>
-      </NativeSelectOptGroup>
-      <NativeSelectOptGroup label="Operations">
-        <NativeSelectOption value="support">Customer Support</NativeSelectOption>
-        <NativeSelectOption value="product-manager">Product Manager</NativeSelectOption>
-        <NativeSelectOption value="ops-manager">Operations Manager</NativeSelectOption>
-      </NativeSelectOptGroup>
-    </NativeSelect>
+    <select name="department" aria-label="Department" mix={nativeSelect()}>
+      <option value="">Select department</option>
+      <optgroup label="Engineering">
+        <option value="frontend">Frontend</option>
+        <option value="backend">Backend</option>
+        <option value="devops">DevOps</option>
+      </optgroup>
+      <optgroup label="Sales">
+        <option value="sales-rep">Sales Rep</option>
+        <option value="account-manager">Account Manager</option>
+        <option value="sales-director">Sales Director</option>
+      </optgroup>
+      <optgroup label="Operations">
+        <option value="support">Customer Support</option>
+        <option value="product-manager">Product Manager</option>
+        <option value="ops-manager">Operations Manager</option>
+      </optgroup>
+    </select>
   )
 }
 
 /** A disabled select dims and sends nothing. */
 export function NativeSelectDisabled() {
   return () => (
-    <NativeSelect name="fruit" aria-label="Fruit, disabled" disabled>
-      <NativeSelectOption value="">Disabled</NativeSelectOption>
-      <NativeSelectOption value="apple">Apple</NativeSelectOption>
-      <NativeSelectOption value="banana">Banana</NativeSelectOption>
-      <NativeSelectOption value="blueberry">Blueberry</NativeSelectOption>
-    </NativeSelect>
+    <select name="fruit" aria-label="Fruit, disabled" disabled mix={nativeSelect()}>
+      <option value="">Disabled</option>
+      <option value="apple">Apple</option>
+      <option value="banana">Banana</option>
+      <option value="blueberry">Blueberry</option>
+    </select>
   )
 }
 
 /** An invalid select shows the error state. Name the message with `aria-describedby`, as the field example does. */
 export function NativeSelectInvalid() {
   return () => (
-    <NativeSelect name="fruit" aria-label="Fruit, invalid" aria-invalid="true">
-      <NativeSelectOption value="">Error state</NativeSelectOption>
-      <NativeSelectOption value="apple">Apple</NativeSelectOption>
-      <NativeSelectOption value="banana">Banana</NativeSelectOption>
-      <NativeSelectOption value="blueberry">Blueberry</NativeSelectOption>
-    </NativeSelect>
+    <select name="fruit" aria-label="Fruit, invalid" aria-invalid="true" mix={nativeSelect()}>
+      <option value="">Error state</option>
+      <option value="apple">Apple</option>
+      <option value="banana">Banana</option>
+      <option value="blueberry">Blueberry</option>
+    </select>
   )
 }
 
@@ -76,13 +76,13 @@ export function NativeSelectInvalid() {
 export function NativeSelectRtl() {
   return () => (
     <div dir="rtl" lang="ar">
-      <NativeSelect name="status" aria-label="الحالة">
-        <NativeSelectOption value="">اختر الحالة</NativeSelectOption>
-        <NativeSelectOption value="todo">مهام</NativeSelectOption>
-        <NativeSelectOption value="in-progress">قيد التنفيذ</NativeSelectOption>
-        <NativeSelectOption value="done">منجز</NativeSelectOption>
-        <NativeSelectOption value="cancelled">ملغي</NativeSelectOption>
-      </NativeSelect>
+      <select name="status" aria-label="الحالة" mix={nativeSelect()}>
+        <option value="">اختر الحالة</option>
+        <option value="todo">مهام</option>
+        <option value="in-progress">قيد التنفيذ</option>
+        <option value="done">منجز</option>
+        <option value="cancelled">ملغي</option>
+      </select>
     </div>
   )
 }
@@ -91,14 +91,18 @@ export function NativeSelectRtl() {
 export function NativeSelectSizes() {
   return () => (
     <div mix={stackStyles}>
-      <NativeSelect size="sm" name="small" aria-label="Small" defaultValue="apple">
-        <NativeSelectOption value="apple">Apple</NativeSelectOption>
-        <NativeSelectOption value="banana">Banana</NativeSelectOption>
-      </NativeSelect>
-      <NativeSelect name="default" aria-label="Default" defaultValue="apple">
-        <NativeSelectOption value="apple">Apple</NativeSelectOption>
-        <NativeSelectOption value="banana">Banana</NativeSelectOption>
-      </NativeSelect>
+      <select name="small" aria-label="Small" mix={nativeSelect({ size: 'sm' })}>
+        <option value="apple" mix={nativeSelect.option({ selected: true })}>
+          Apple
+        </option>
+        <option value="banana">Banana</option>
+      </select>
+      <select name="default" aria-label="Default" mix={nativeSelect()}>
+        <option value="apple" mix={nativeSelect.option({ selected: true })}>
+          Apple
+        </option>
+        <option value="banana">Banana</option>
+      </select>
     </div>
   )
 }
@@ -110,18 +114,20 @@ export function NativeSelectWithField() {
       <label for="native-select-demo-country" mix={field.label()}>
         Country
       </label>
-      <NativeSelect
+      <select
         id="native-select-demo-country"
         name="country"
         autocomplete="country"
-        defaultValue="ch"
         aria-describedby="native-select-demo-country-hint"
+        mix={nativeSelect()}
       >
-        <NativeSelectOption value="">Select a country</NativeSelectOption>
-        <NativeSelectOption value="at">Austria</NativeSelectOption>
-        <NativeSelectOption value="de">Germany</NativeSelectOption>
-        <NativeSelectOption value="ch">Switzerland</NativeSelectOption>
-      </NativeSelect>
+        <option value="">Select a country</option>
+        <option value="at">Austria</option>
+        <option value="de">Germany</option>
+        <option value="ch" mix={nativeSelect.option({ selected: true })}>
+          Switzerland
+        </option>
+      </select>
       <p id="native-select-demo-country-hint" mix={field.description()}>
         Where the company is registered.
       </p>
@@ -143,22 +149,25 @@ export const NativeSelectControlled = clientEntry(import.meta.url, function Nati
       <label for="native-select-demo-currency" mix={field.label()}>
         Currency
       </label>
-      <NativeSelect
+      <select
         id="native-select-demo-currency"
         name="currency"
         value={currency}
         aria-describedby="native-select-demo-currency-hint"
-        mix={on('change', (event) => {
-          currency = (event.target as HTMLSelectElement).value
-          void handle.update()
-        })}
+        mix={[
+          nativeSelect(),
+          on('change', (event) => {
+            currency = event.currentTarget.value
+            void handle.update()
+          }),
+        ]}
       >
         {currencies.map((code) => (
-          <NativeSelectOption key={code} value={code}>
+          <option key={code} value={code}>
             {code}
-          </NativeSelectOption>
+          </option>
         ))}
-      </NativeSelect>
+      </select>
       <p id="native-select-demo-currency-hint" data-value="currency" mix={field.description()}>
         Invoices show amounts in {currency}.
       </p>

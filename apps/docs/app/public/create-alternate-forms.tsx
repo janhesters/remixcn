@@ -22,7 +22,7 @@ import {
 import { Checkbox } from '../../../../registry/ui/checkbox.tsx'
 import { field } from '../../../../registry/ui/field.tsx'
 import { input } from '../../../../registry/ui/input.tsx'
-import { NativeSelect, NativeSelectOption } from '../../../../registry/ui/native-select.tsx'
+import { nativeSelect } from '../../../../registry/ui/native-select.tsx'
 import {
   Select,
   SelectContent,
@@ -505,14 +505,14 @@ export const FeedbackForm = clientEntry(import.meta.url, function FeedbackForm(h
                 <label for={`${id}-topic`} mix={field.label()}>
                   Topic
                 </label>
-                <NativeSelect id={`${id}-topic`} name="topic">
-                  <NativeSelectOption value="">Select a topic</NativeSelectOption>
+                <select id={`${id}-topic`} name="topic" mix={nativeSelect()}>
+                  <option value="">Select a topic</option>
                   {topics.map((topic) => (
-                    <NativeSelectOption key={topic.value} value={topic.value}>
+                    <option key={topic.value} value={topic.value}>
                       {topic.label}
-                    </NativeSelectOption>
+                    </option>
                   ))}
-                </NativeSelect>
+                </select>
               </div>
               <div mix={field()}>
                 <label for={`${id}-feedback`} mix={field.label()}>
@@ -645,10 +645,10 @@ export const GithubProfile = clientEntry(import.meta.url, function GithubProfile
                 <label for={`${id}-email`} mix={field.label()}>
                   Public Email
                 </label>
-                <NativeSelect id={`${id}-email`} name="email">
-                  <NativeSelectOption value="m@example.com">m@example.com</NativeSelectOption>
-                  <NativeSelectOption value="m@example.org">m@example.org</NativeSelectOption>
-                </NativeSelect>
+                <select id={`${id}-email`} name="email" mix={nativeSelect()}>
+                  <option value="m@example.com">m@example.com</option>
+                  <option value="m@example.org">m@example.org</option>
+                </select>
                 <p mix={field.description()}>
                   You can manage verified email addresses in your{' '}
                   <a

@@ -9,7 +9,7 @@ import { describedBy, field, FieldError, fieldErrorMessages } from './field.tsx'
 import type { FieldErrorEntry } from './field.tsx'
 import { Checkbox } from './checkbox.tsx'
 import { input } from './input.tsx'
-import { NativeSelect, NativeSelectOption } from './native-select.tsx'
+import { nativeSelect } from './native-select.tsx'
 import { RadioGroup, RadioGroupItem } from './radio-group.tsx'
 import { Switch } from './switch.tsx'
 import { textarea } from './textarea.tsx'
@@ -168,16 +168,16 @@ describe('Field in the browser', () => {
             Name
           </label>
           <input id="field-test-name" mix={input()} />
-          <NativeSelect id="field-test-country">
-            <NativeSelectOption value="ch">Switzerland</NativeSelectOption>
-          </NativeSelect>
+          <select id="field-test-country" mix={nativeSelect()}>
+            <option value="ch">Switzerland</option>
+          </select>
           <p mix={field.description()}>As it appears on invoices.</p>
         </div>
       </Frame>,
     )
     let label = box(find(container, 'label'))
     let control = box(find(container, 'input'))
-    let select = box(find(container, '[data-slot="native-select-wrapper"]'))
+    let select = box(find(container, 'select[data-slot="native-select"]'))
     let description = box(find(container, 'p'))
 
     assert.ok(label.bottom <= control.top && control.bottom <= select.top && select.bottom <= description.top)
@@ -225,9 +225,9 @@ describe('Field in the browser', () => {
               <label for={`field-test-plan-${width}`} mix={field.label()}>
                 Plan
               </label>
-              <NativeSelect id={`field-test-plan-${width}`}>
-                <NativeSelectOption value="pro">Pro</NativeSelectOption>
-              </NativeSelect>
+              <select id={`field-test-plan-${width}`} mix={nativeSelect()}>
+                <option value="pro">Pro</option>
+              </select>
               <input id={`field-test-seats-${width}`} aria-label="Seats" mix={[input(), css({ width: '6rem' })]} />
             </div>
           </div>
@@ -235,7 +235,7 @@ describe('Field in the browser', () => {
       )
       return {
         label: box(find(container, 'label')),
-        select: box(find(container, '[data-slot="native-select-wrapper"]')),
+        select: box(find(container, 'select[data-slot="native-select"]')),
       }
     }
 
@@ -333,15 +333,15 @@ describe('Field in the browser', () => {
             <label for="field-test-row-country" mix={field.label()}>
               Country
             </label>
-            <NativeSelect id="field-test-row-country">
-              <NativeSelectOption value="ch">Switzerland</NativeSelectOption>
-            </NativeSelect>
+            <select id="field-test-row-country" mix={nativeSelect()}>
+              <option value="ch">Switzerland</option>
+            </select>
           </div>
         </div>
       </Frame>,
     )
-    let starts = ['#field-test-row-name', '#field-test-row-bio', '[data-slot="native-select-wrapper"]'].map(
-      (selector) => Math.round(box(find(container, selector)).left),
+    let starts = ['#field-test-row-name', '#field-test-row-bio', 'select[data-slot="native-select"]'].map((selector) =>
+      Math.round(box(find(container, selector)).left),
     )
 
     assert.deepEqual(starts, [starts[0], starts[0], starts[0]])

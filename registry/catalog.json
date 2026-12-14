@@ -1112,9 +1112,7 @@
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/examples/native-select-example.tsx",
       "dependsOn": [
         "theme",
-        "styles",
-        "aria",
-        "icons"
+        "native-select-mixin"
       ],
       "upstreamImports": [
         "cn",
@@ -2403,6 +2401,24 @@
       ],
       "target": "registry/lib/field-mixins.ts",
       "note": "Holds field() and its roles, which Field exposes: the look, orientations and data slots of a fieldset, legend, group, field, label, title, description, separator and error on the native elements you render, field.control() and field.Context for the optional id wiring."
+    },
+    {
+      "name": "native-select-mixin",
+      "title": "Native Select mixin",
+      "kind": "helper",
+      "batch": 1,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/native-select.tsx",
+      "dependsOn": [
+        "theme",
+        "styles",
+        "aria"
+      ],
+      "upstreamImports": [
+        "cn",
+        "icon-placeholder"
+      ],
+      "target": "registry/lib/native-select-mixin.ts",
+      "note": "The look behind Native Select's nativeSelect() mixin: shadcn's border, radius, sizes and states on the caller's own select, with its chevron drawn as two gradient strokes on the select's background, the browser's arrow in forced colors, data-slot=\"native-select\", data-size and literal ARIA states. It ships with Native Select, whose public nativeSelect() delegates to it."
     }
   ],
   "patterns": [

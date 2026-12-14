@@ -7,7 +7,7 @@ import type { Handle } from 'remix/component'
 
 import { button } from '#remixcn/ui/button.tsx'
 import { label } from '#remixcn/ui/label.tsx'
-import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from '#remixcn/ui/native-select.tsx'
+import { nativeSelect } from '#remixcn/ui/native-select.tsx'
 import {
   Popover,
   PopoverClose,
@@ -40,19 +40,19 @@ export const CurrencyPopover = clientEntry(
               <label for={currency} mix={label()}>
                 Currency
               </label>
-              <NativeSelect id={currency} name="currency">
-                <NativeSelectOption value="" disabled>
+              <select id={currency} name="currency" mix={nativeSelect()}>
+                <option value="" disabled>
                   Choose a currency
-                </NativeSelectOption>
-                <NativeSelectOptGroup label="Retired" disabled>
-                  <NativeSelectOption value="dem">Deutsche Mark</NativeSelectOption>
-                </NativeSelectOptGroup>
-                <NativeSelectOptGroup label="Current">
-                  <NativeSelectOption value="eur">Euro</NativeSelectOption>
-                  <NativeSelectOption value="usd">US Dollar</NativeSelectOption>
-                  <NativeSelectOption value="chf">Swiss Franc</NativeSelectOption>
-                </NativeSelectOptGroup>
-              </NativeSelect>
+                </option>
+                <optgroup label="Retired" disabled>
+                  <option value="dem">Deutsche Mark</option>
+                </optgroup>
+                <optgroup label="Current">
+                  <option value="eur">Euro</option>
+                  <option value="usd">US Dollar</option>
+                  <option value="chf">Swiss Franc</option>
+                </optgroup>
+              </select>
             </div>
             <div mix={actionsStyles}>
               <PopoverClose mix={button({ size: 'sm' })}>Done</PopoverClose>

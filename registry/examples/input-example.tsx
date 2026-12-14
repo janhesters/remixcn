@@ -13,7 +13,7 @@ import { field } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import type { InputType } from '#remixcn/ui/input.tsx'
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from '#remixcn/ui/input-group.tsx'
-import { NativeSelect, NativeSelectOption } from '#remixcn/ui/native-select.tsx'
+import { nativeSelect } from '#remixcn/ui/native-select.tsx'
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '#remixcn/ui/select.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -555,11 +555,13 @@ export function InputWithButton() {
 export function InputWithNativeSelect() {
   return () => (
     <div mix={rowStyles}>
-      <NativeSelect name="dial-code" aria-label="Country code" defaultValue="+41">
-        <NativeSelectOption value="+41">+41</NativeSelectOption>
-        <NativeSelectOption value="+44">+44</NativeSelectOption>
-        <NativeSelectOption value="+49">+49</NativeSelectOption>
-      </NativeSelect>
+      <select name="dial-code" aria-label="Country code" mix={nativeSelect()}>
+        <option value="+41" mix={nativeSelect.option({ selected: true })}>
+          +41
+        </option>
+        <option value="+44">+44</option>
+        <option value="+49">+49</option>
+      </select>
       <input type="tel" name="phone" aria-label="Phone number" placeholder="44 123 45 67" mix={[input(), growStyles]} />
     </div>
   )
