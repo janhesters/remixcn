@@ -1,0 +1,8 @@
+{
+  "name": "native-dialog",
+  "type": "registry:lib",
+  "title": "Native dialog",
+  "description": "Opens and closes a native dialog with the nativeDialog() mixin, modal or not, keeps focus inside while it switches, reports a close the browser made on its own, waits for its motion, and closes a dialog it left open when it's removed.",
+  "registryDependencies": ["@remixcn/licenses", "@remixcn/top-layer"],
+  "files": [{ "path": "registry/lib/native-dialog.ts", "type": "registry:lib", "target": "@lib/native-dialog.ts" }]
+}
