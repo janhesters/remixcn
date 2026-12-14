@@ -1,0 +1,8 @@
+{
+  "name": "table-mixins",
+  "type": "registry:lib",
+  "title": "Table mixins",
+  "description": "The looks behind table() and its roles: a native table, its scrolling container, caption, header, body, footer, row, head and cell, each with its data slot.",
+  "registryDependencies": ["@remixcn/licenses", "@remixcn/styles"],
+  "files": [{ "path": "registry/lib/table-mixins.ts", "type": "registry:lib", "target": "@lib/table-mixins.ts" }]
+}

@@ -6,7 +6,7 @@
 import { css } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../../../registry/ui/table.tsx'
+import { table } from '../../../registry/ui/table.tsx'
 import { exportedNames, readModuleApi } from './api.ts'
 import type {
   BaseDoc,
@@ -273,30 +273,38 @@ function MembersTable(handle: Handle<{ label: string; members: MemberDoc[]; head
   return () => {
     let { label, members, heading } = handle.props
     return (
-      <Table containerProps={{ role: 'region', 'aria-label': label, tabIndex: 0 }}>
-        <TableHeader>
-          <TableRow>
-            <TableHead scope="col">{heading}</TableHead>
-            <TableHead scope="col">Type</TableHead>
-            <TableHead scope="col">Description</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {members.map((member) => (
-            <TableRow key={member.name}>
-              <TableCell mix={styles.cell}>
-                <Code>{`${member.name}${member.optional ? '?' : ''}`}</Code>
-              </TableCell>
-              <TableCell mix={styles.cell}>
-                <Code>{member.type}</Code>
-              </TableCell>
-              <TableCell mix={styles.cell}>
-                {docText(member.description || (member.optional ? 'Optional.' : 'Required.'))}
-              </TableCell>
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
+      <div role="region" aria-label={label} tabIndex={0} mix={table.container()}>
+        <table mix={table()}>
+          <thead mix={table.header()}>
+            <tr mix={table.row()}>
+              <th scope="col" mix={table.head()}>
+                {heading}
+              </th>
+              <th scope="col" mix={table.head()}>
+                Type
+              </th>
+              <th scope="col" mix={table.head()}>
+                Description
+              </th>
+            </tr>
+          </thead>
+          <tbody mix={table.body()}>
+            {members.map((member) => (
+              <tr key={member.name} mix={table.row()}>
+                <td mix={[table.cell(), styles.cell]}>
+                  <Code>{`${member.name}${member.optional ? '?' : ''}`}</Code>
+                </td>
+                <td mix={[table.cell(), styles.cell]}>
+                  <Code>{member.type}</Code>
+                </td>
+                <td mix={[table.cell(), styles.cell]}>
+                  {docText(member.description || (member.optional ? 'Optional.' : 'Required.'))}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     )
   }
 }
@@ -511,24 +519,30 @@ function NamesTable(
   handle: Handle<{ label: string; heading: string; rows: Array<{ name: string; description: string }> }>,
 ) {
   return () => (
-    <Table containerProps={{ role: 'region', 'aria-label': handle.props.label, tabIndex: 0 }}>
-      <TableHeader>
-        <TableRow>
-          <TableHead scope="col">{handle.props.heading}</TableHead>
-          <TableHead scope="col">Description</TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        {handle.props.rows.map((row) => (
-          <TableRow key={row.name}>
-            <TableCell mix={styles.cell}>
-              <Code>{row.name}</Code>
-            </TableCell>
-            <TableCell mix={styles.cell}>{docText(row.description || '—')}</TableCell>
-          </TableRow>
-        ))}
-      </TableBody>
-    </Table>
+    <div role="region" aria-label={handle.props.label} tabIndex={0} mix={table.container()}>
+      <table mix={table()}>
+        <thead mix={table.header()}>
+          <tr mix={table.row()}>
+            <th scope="col" mix={table.head()}>
+              {handle.props.heading}
+            </th>
+            <th scope="col" mix={table.head()}>
+              Description
+            </th>
+          </tr>
+        </thead>
+        <tbody mix={table.body()}>
+          {handle.props.rows.map((row) => (
+            <tr key={row.name} mix={table.row()}>
+              <td mix={[table.cell(), styles.cell]}>
+                <Code>{row.name}</Code>
+              </td>
+              <td mix={[table.cell(), styles.cell]}>{docText(row.description || '—')}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   )
 }
 
@@ -576,28 +590,34 @@ function Reexports(handle: Handle<{ links: ReexportLink[]; title: string }>) {
               <P>
                 {title} passes these on from {source}. They take the same props and dispatch the same events.
               </P>
-              <Table containerProps={{ role: 'region', 'aria-label': `${title} parts from ${source}`, tabIndex: 0 }}>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead scope="col">Export</TableHead>
-                    <TableHead scope="col">Documented as</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {links
-                    .filter((link) => link.title === source)
-                    .map((link) => (
-                      <TableRow key={link.name}>
-                        <TableCell mix={styles.cell}>
-                          <Code>{link.name}</Code>
-                        </TableCell>
-                        <TableCell mix={styles.cell}>
-                          <A to={link.to}>{link.original}</A>
-                        </TableCell>
-                      </TableRow>
-                    ))}
-                </TableBody>
-              </Table>
+              <div role="region" aria-label={`${title} parts from ${source}`} tabIndex={0} mix={table.container()}>
+                <table mix={table()}>
+                  <thead mix={table.header()}>
+                    <tr mix={table.row()}>
+                      <th scope="col" mix={table.head()}>
+                        Export
+                      </th>
+                      <th scope="col" mix={table.head()}>
+                        Documented as
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody mix={table.body()}>
+                    {links
+                      .filter((link) => link.title === source)
+                      .map((link) => (
+                        <tr key={link.name} mix={table.row()}>
+                          <td mix={[table.cell(), styles.cell]}>
+                            <Code>{link.name}</Code>
+                          </td>
+                          <td mix={[table.cell(), styles.cell]}>
+                            <A to={link.to}>{link.original}</A>
+                          </td>
+                        </tr>
+                      ))}
+                  </tbody>
+                </table>
+              </div>
             </section>
           )
         })}
@@ -631,8 +651,8 @@ export function ApiReference(
         {api.mixins.length > 0 || api.namespaces.length > 0 ? (
           <P>
             Pass a mixin to the <Code>mix</Code> prop of an element you render, beside your own{' '}
-            <A to="docs/remix-components/#mixins">mixins</A>. A namespace groups a widget's role mixins with the Context
-            part whose state they share.
+            <A to="docs/remix-components/#mixins">mixins</A>. A namespace groups a widget's role mixins, and the Context
+            part where they share state.
           </P>
         ) : null}
         {api.parts.map((part) => (
@@ -1197,22 +1217,28 @@ export function componentPage(content: ComponentPageContent): DocsPage {
         </Section>
         <Section {...s.accessibility}>
           {content.keyboard && content.keyboard.length > 0 ? (
-            <Table containerProps={{ role: 'region', 'aria-label': `${reference.title} keys`, tabIndex: 0 }}>
-              <TableHeader>
-                <TableRow>
-                  <TableHead scope="col">Key</TableHead>
-                  <TableHead scope="col">What it does</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {content.keyboard.map(([keys, action]) => (
-                  <TableRow key={keys}>
-                    <TableCell mix={styles.cell}>{keys}</TableCell>
-                    <TableCell mix={styles.cell}>{action}</TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
+            <div role="region" aria-label={`${reference.title} keys`} tabIndex={0} mix={table.container()}>
+              <table mix={table()}>
+                <thead mix={table.header()}>
+                  <tr mix={table.row()}>
+                    <th scope="col" mix={table.head()}>
+                      Key
+                    </th>
+                    <th scope="col" mix={table.head()}>
+                      What it does
+                    </th>
+                  </tr>
+                </thead>
+                <tbody mix={table.body()}>
+                  {content.keyboard.map(([keys, action]) => (
+                    <tr key={keys} mix={table.row()}>
+                      <td mix={[table.cell(), styles.cell]}>{keys}</td>
+                      <td mix={[table.cell(), styles.cell]}>{action}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           ) : null}
           {content.accessibility()}
         </Section>

@@ -17,16 +17,7 @@ import { button } from '#remixcn/ui/button.tsx'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '#remixcn/ui/dropdown-menu.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import { NativeSelect, NativeSelectOption } from '#remixcn/ui/native-select.tsx'
-import {
-  Table,
-  TableBody,
-  TableCaption,
-  TableCell,
-  TableFooter,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '#remixcn/ui/table.tsx'
+import { table } from '#remixcn/ui/table.tsx'
 
 const endAligned = css({ textAlign: 'end' })
 const strong = css({ fontWeight: 500 })
@@ -50,48 +41,52 @@ type Invoice = (typeof invoices)[number]
 // shadcn's demos print $2,500.00 under every list of invoices. These totals add up.
 function InvoiceFooter(handle: Handle<{ total: string }>) {
   return () => (
-    <TableFooter>
-      <TableRow>
-        <TableHead scope="row" colSpan={3}>
+    <tfoot mix={table.footer()}>
+      <tr mix={table.row()}>
+        <th scope="row" colSpan={3} mix={table.head()}>
           Total
-        </TableHead>
-        <TableCell mix={numeric}>{handle.props.total}</TableCell>
-      </TableRow>
-    </TableFooter>
+        </th>
+        <td mix={[table.cell(), numeric]}>{handle.props.total}</td>
+      </tr>
+    </tfoot>
   )
 }
 
 function InvoiceHeader() {
   return () => (
-    <TableHeader>
-      <TableRow>
-        <TableHead scope="col" mix={firstColumn}>
+    <thead mix={table.header()}>
+      <tr mix={table.row()}>
+        <th scope="col" mix={[table.head(), firstColumn]}>
           Invoice
-        </TableHead>
-        <TableHead scope="col">Status</TableHead>
-        <TableHead scope="col">Method</TableHead>
-        <TableHead scope="col" mix={endAligned}>
+        </th>
+        <th scope="col" mix={table.head()}>
+          Status
+        </th>
+        <th scope="col" mix={table.head()}>
+          Method
+        </th>
+        <th scope="col" mix={[table.head(), endAligned]}>
           Amount
-        </TableHead>
-      </TableRow>
-    </TableHeader>
+        </th>
+      </tr>
+    </thead>
   )
 }
 
 function InvoiceRows(handle: Handle<{ rows: readonly Invoice[] }>) {
   return () => (
-    <TableBody>
+    <tbody mix={table.body()}>
       {handle.props.rows.map((invoice) => (
-        <TableRow key={invoice.invoice}>
-          <TableHead scope="row" mix={[strong, firstColumn]}>
+        <tr key={invoice.invoice} mix={table.row()}>
+          <th scope="row" mix={[table.head(), strong, firstColumn]}>
             {invoice.invoice}
-          </TableHead>
-          <TableCell>{invoice.status}</TableCell>
-          <TableCell>{invoice.method}</TableCell>
-          <TableCell mix={numeric}>{invoice.amount}</TableCell>
-        </TableRow>
+          </th>
+          <td mix={table.cell()}>{invoice.status}</td>
+          <td mix={table.cell()}>{invoice.method}</td>
+          <td mix={[table.cell(), numeric]}>{invoice.amount}</td>
+        </tr>
       ))}
-    </TableBody>
+    </tbody>
   )
 }
 
@@ -105,12 +100,16 @@ export function TableDemo(handle: Handle) {
   return () => {
     let caption = `${handle.id}-caption`
     return (
-      <Table containerProps={{ role: 'region', 'aria-labelledby': caption, tabIndex: 0 }}>
-        <TableCaption id={caption}>A list of your recent invoices.</TableCaption>
-        <InvoiceHeader />
-        <InvoiceRows rows={invoices} />
-        <InvoiceFooter total="$2,250.00" />
-      </Table>
+      <div role="region" aria-labelledby={caption} tabIndex={0} mix={table.container()}>
+        <table mix={table()}>
+          <caption id={caption} mix={table.caption()}>
+            A list of your recent invoices.
+          </caption>
+          <InvoiceHeader />
+          <InvoiceRows rows={invoices} />
+          <InvoiceFooter total="$2,250.00" />
+        </table>
+      </div>
     )
   }
 }
@@ -122,12 +121,16 @@ export function TableWithFooter(handle: Handle) {
   return () => {
     let caption = `${handle.id}-caption`
     return (
-      <Table containerProps={{ role: 'region', 'aria-labelledby': caption, tabIndex: 0 }}>
-        <TableCaption id={caption}>A list of your recent invoices.</TableCaption>
-        <InvoiceHeader />
-        <InvoiceRows rows={firstThree} />
-        <InvoiceFooter total="$750.00" />
-      </Table>
+      <div role="region" aria-labelledby={caption} tabIndex={0} mix={table.container()}>
+        <table mix={table()}>
+          <caption id={caption} mix={table.caption()}>
+            A list of your recent invoices.
+          </caption>
+          <InvoiceHeader />
+          <InvoiceRows rows={firstThree} />
+          <InvoiceFooter total="$750.00" />
+        </table>
+      </div>
     )
   }
 }
@@ -139,30 +142,36 @@ export function TableWithFooter(handle: Handle) {
  */
 export function TableSimple() {
   return () => (
-    <Table aria-label="Team members" containerProps={{ role: 'region', 'aria-label': 'Team members', tabIndex: 0 }}>
-      <TableHeader>
-        <TableRow>
-          <TableHead scope="col">Name</TableHead>
-          <TableHead scope="col">Email</TableHead>
-          <TableHead scope="col" mix={endAligned}>
-            Role
-          </TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        {[
-          ['Sarah Chen', 'sarah.chen@example.com', 'Admin'],
-          ['Marc Rodriguez', 'marc.rodriguez@example.com', 'User'],
-          ['Emily Watson', 'emily.watson@example.com', 'User'],
-        ].map(([name, email, role]) => (
-          <TableRow key={email}>
-            <TableCell mix={strong}>{name}</TableCell>
-            <TableCell>{email}</TableCell>
-            <TableCell mix={endAligned}>{role}</TableCell>
-          </TableRow>
-        ))}
-      </TableBody>
-    </Table>
+    <div role="region" aria-label="Team members" tabIndex={0} mix={table.container()}>
+      <table aria-label="Team members" mix={table()}>
+        <thead mix={table.header()}>
+          <tr mix={table.row()}>
+            <th scope="col" mix={table.head()}>
+              Name
+            </th>
+            <th scope="col" mix={table.head()}>
+              Email
+            </th>
+            <th scope="col" mix={[table.head(), endAligned]}>
+              Role
+            </th>
+          </tr>
+        </thead>
+        <tbody mix={table.body()}>
+          {[
+            ['Sarah Chen', 'sarah.chen@example.com', 'Admin'],
+            ['Marc Rodriguez', 'marc.rodriguez@example.com', 'User'],
+            ['Emily Watson', 'emily.watson@example.com', 'User'],
+          ].map(([name, email, role]) => (
+            <tr key={email} mix={table.row()}>
+              <td mix={[table.cell(), strong]}>{name}</td>
+              <td mix={table.cell()}>{email}</td>
+              <td mix={[table.cell(), endAligned]}>{role}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   )
 }
 
@@ -171,36 +180,42 @@ const statusBadges: Record<string, BadgeVariant> = { Paid: 'secondary', Pending:
 /** Statuses as badges. The text of each badge says the status, so color is never the only cue. */
 export function TableWithBadges() {
   return () => (
-    <Table aria-label="Invoice statuses">
-      <TableHeader>
-        <TableRow>
-          <TableHead scope="col">Invoice</TableHead>
-          <TableHead scope="col">Status</TableHead>
-          <TableHead scope="col" mix={endAligned}>
-            Priority
-          </TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        {(
-          [
-            ['INV101', 'Paid', 'Low'],
-            ['INV102', 'Pending', 'Medium'],
-            ['INV103', 'Overdue', 'High'],
-          ] as const
-        ).map(([invoice, status, priority]) => (
-          <TableRow key={invoice}>
-            <TableCell mix={strong}>{invoice}</TableCell>
-            <TableCell>
-              <span mix={badge({ variant: statusBadges[status] })}>{status}</span>
-            </TableCell>
-            <TableCell mix={endAligned}>
-              <span mix={badge({ variant: 'outline' })}>{priority}</span>
-            </TableCell>
-          </TableRow>
-        ))}
-      </TableBody>
-    </Table>
+    <div mix={table.container()}>
+      <table aria-label="Invoice statuses" mix={table()}>
+        <thead mix={table.header()}>
+          <tr mix={table.row()}>
+            <th scope="col" mix={table.head()}>
+              Invoice
+            </th>
+            <th scope="col" mix={table.head()}>
+              Status
+            </th>
+            <th scope="col" mix={[table.head(), endAligned]}>
+              Priority
+            </th>
+          </tr>
+        </thead>
+        <tbody mix={table.body()}>
+          {(
+            [
+              ['INV101', 'Paid', 'Low'],
+              ['INV102', 'Pending', 'Medium'],
+              ['INV103', 'Overdue', 'High'],
+            ] as const
+          ).map(([invoice, status, priority]) => (
+            <tr key={invoice} mix={table.row()}>
+              <td mix={[table.cell(), strong]}>{invoice}</td>
+              <td mix={table.cell()}>
+                <span mix={badge({ variant: statusBadges[status] })}>{status}</span>
+              </td>
+              <td mix={[table.cell(), endAligned]}>
+                <span mix={badge({ variant: 'outline' })}>{priority}</span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   )
 }
 
@@ -217,81 +232,95 @@ const people = [
  */
 export function TableWithSelect() {
   return () => (
-    <Table aria-label="Task assignments">
-      <TableHeader>
-        <TableRow>
-          <TableHead scope="col">Task</TableHead>
-          <TableHead scope="col">Assignee</TableHead>
-          <TableHead scope="col">Status</TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        {[
-          { id: 'homepage', task: 'Design the invoice page', assignee: 'sarah', status: 'In progress' },
-          { id: 'api', task: 'Build the payments API', assignee: 'marc', status: 'Pending' },
-          { id: 'tests', task: 'Write the tests', assignee: 'emily', status: 'Not started' },
-        ].map((item) => (
-          <TableRow key={item.id}>
-            <TableCell mix={strong}>{item.task}</TableCell>
-            <TableCell>
-              <NativeSelect
-                size="sm"
-                name={`assignee-${item.id}`}
-                aria-label={`Assignee of ${item.task}`}
-                defaultValue={item.assignee}
-                mix={compactSelect}
-              >
-                {people.map((person) => (
-                  <NativeSelectOption key={person.value} value={person.value}>
-                    {person.label}
-                  </NativeSelectOption>
-                ))}
-              </NativeSelect>
-            </TableCell>
-            <TableCell>{item.status}</TableCell>
-          </TableRow>
-        ))}
-      </TableBody>
-    </Table>
+    <div mix={table.container()}>
+      <table aria-label="Task assignments" mix={table()}>
+        <thead mix={table.header()}>
+          <tr mix={table.row()}>
+            <th scope="col" mix={table.head()}>
+              Task
+            </th>
+            <th scope="col" mix={table.head()}>
+              Assignee
+            </th>
+            <th scope="col" mix={table.head()}>
+              Status
+            </th>
+          </tr>
+        </thead>
+        <tbody mix={table.body()}>
+          {[
+            { id: 'homepage', task: 'Design the invoice page', assignee: 'sarah', status: 'In progress' },
+            { id: 'api', task: 'Build the payments API', assignee: 'marc', status: 'Pending' },
+            { id: 'tests', task: 'Write the tests', assignee: 'emily', status: 'Not started' },
+          ].map((item) => (
+            <tr key={item.id} mix={table.row()}>
+              <td mix={[table.cell(), strong]}>{item.task}</td>
+              <td mix={table.cell()}>
+                <NativeSelect
+                  size="sm"
+                  name={`assignee-${item.id}`}
+                  aria-label={`Assignee of ${item.task}`}
+                  defaultValue={item.assignee}
+                  mix={compactSelect}
+                >
+                  {people.map((person) => (
+                    <NativeSelectOption key={person.value} value={person.value}>
+                      {person.label}
+                    </NativeSelectOption>
+                  ))}
+                </NativeSelect>
+              </td>
+              <td mix={table.cell()}>{item.status}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   )
 }
 
 /** A number field in each row, named by its row, that sends `quantity-<product>` with a form. */
 export function TableWithInput() {
   return () => (
-    <Table aria-label="Order quantities">
-      <TableHeader>
-        <TableRow>
-          <TableHead scope="col">Product</TableHead>
-          <TableHead scope="col">Quantity</TableHead>
-          <TableHead scope="col" mix={endAligned}>
-            Price
-          </TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        {[
-          { id: 'mouse', product: 'Wireless mouse', quantity: '1', price: '$29.99' },
-          { id: 'keyboard', product: 'Mechanical keyboard', quantity: '2', price: '$129.99' },
-          { id: 'hub', product: 'USB-C hub', quantity: '1', price: '$49.99' },
-        ].map((item) => (
-          <TableRow key={item.id}>
-            <TableCell mix={strong}>{item.product}</TableCell>
-            <TableCell>
-              <input
-                type="number"
-                name={`quantity-${item.id}`}
-                aria-label={`Quantity of ${item.product}`}
-                defaultValue={item.quantity}
-                min="0"
-                mix={[input(), compactInput]}
-              />
-            </TableCell>
-            <TableCell mix={numeric}>{item.price}</TableCell>
-          </TableRow>
-        ))}
-      </TableBody>
-    </Table>
+    <div mix={table.container()}>
+      <table aria-label="Order quantities" mix={table()}>
+        <thead mix={table.header()}>
+          <tr mix={table.row()}>
+            <th scope="col" mix={table.head()}>
+              Product
+            </th>
+            <th scope="col" mix={table.head()}>
+              Quantity
+            </th>
+            <th scope="col" mix={[table.head(), endAligned]}>
+              Price
+            </th>
+          </tr>
+        </thead>
+        <tbody mix={table.body()}>
+          {[
+            { id: 'mouse', product: 'Wireless mouse', quantity: '1', price: '$29.99' },
+            { id: 'keyboard', product: 'Mechanical keyboard', quantity: '2', price: '$129.99' },
+            { id: 'hub', product: 'USB-C hub', quantity: '1', price: '$49.99' },
+          ].map((item) => (
+            <tr key={item.id} mix={table.row()}>
+              <td mix={[table.cell(), strong]}>{item.product}</td>
+              <td mix={table.cell()}>
+                <input
+                  type="number"
+                  name={`quantity-${item.id}`}
+                  aria-label={`Quantity of ${item.product}`}
+                  defaultValue={item.quantity}
+                  min="0"
+                  mix={[input(), compactInput]}
+                />
+              </td>
+              <td mix={[table.cell(), numeric]}>{item.price}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   )
 }
 
@@ -390,71 +419,80 @@ export const TableWithActions = clientEntry(import.meta.url, function TableWithA
 
   return () => (
     <div mix={stack}>
-      <Table aria-label="Products">
-        <TableHeader>
-          <TableRow>
-            <TableHead scope="col">Product</TableHead>
-            <TableHead scope="col">Price</TableHead>
-            <TableHead scope="col" mix={endAligned}>
-              Actions
-            </TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {rows.length === 0 ? (
-            <TableRow data-slot="table-actions-empty">
-              <TableCell
-                colSpan={3}
-                tabIndex={-1}
-                mix={[
-                  emptyCell,
-                  ref((element, signal) => {
-                    empty = element as HTMLElement
-                    signal.addEventListener('abort', () => (empty = undefined))
-                  }),
-                ]}
-              >
-                No products.
-              </TableCell>
-            </TableRow>
-          ) : null}
-          {rows.map((product) => (
-            <TableRow key={product.id} data-row-id={product.id}>
-              <TableHead scope="row" mix={strong}>
-                {product.name}
-              </TableHead>
-              <TableCell>{product.price}</TableCell>
-              <TableCell mix={actionsCell}>
-                <DropdownMenu>
-                  <DropdownMenuTrigger
-                    aria-label={`Actions for ${product.name}`}
-                    disabled={!running}
-                    mix={[
-                      button({ variant: 'ghost', size: 'icon' }),
-                      ref((element, signal) => {
-                        triggers.set(product.id, element as HTMLElement)
-                        signal.addEventListener('abort', () => triggers.delete(product.id))
-                      }),
-                    ]}
-                  >
-                    <EllipsisIcon />
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" finalFocus={() => returnFocus(product.id)}>
-                    <DropdownMenuItem disabled={product.archived} mix={on('click', () => act('edit', product.id))}>
-                      Edit
-                    </DropdownMenuItem>
-                    <DropdownMenuItem mix={on('click', () => act('duplicate', product.id))}>Duplicate</DropdownMenuItem>
-                    <hr mix={separator} />
-                    <DropdownMenuItem variant="destructive" mix={on('click', () => act('delete', product.id))}>
-                      Delete
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              </TableCell>
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
+      <div mix={table.container()}>
+        <table aria-label="Products" mix={table()}>
+          <thead mix={table.header()}>
+            <tr mix={table.row()}>
+              <th scope="col" mix={table.head()}>
+                Product
+              </th>
+              <th scope="col" mix={table.head()}>
+                Price
+              </th>
+              <th scope="col" mix={[table.head(), endAligned]}>
+                Actions
+              </th>
+            </tr>
+          </thead>
+          <tbody mix={table.body()}>
+            {rows.length === 0 ? (
+              <tr data-slot="table-actions-empty" mix={table.row()}>
+                <td
+                  colSpan={3}
+                  tabIndex={-1}
+                  mix={[
+                    table.cell(),
+                    emptyCell,
+                    ref((element, signal) => {
+                      empty = element as HTMLElement
+                      signal.addEventListener('abort', () => (empty = undefined))
+                    }),
+                  ]}
+                >
+                  No products.
+                </td>
+              </tr>
+            ) : null}
+            {rows.map((product) => (
+              <tr key={product.id} data-row-id={product.id} mix={table.row()}>
+                <th scope="row" mix={[table.head(), strong]}>
+                  {product.name}
+                </th>
+                <td mix={table.cell()}>{product.price}</td>
+                <td mix={[table.cell(), actionsCell]}>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger
+                      aria-label={`Actions for ${product.name}`}
+                      disabled={!running}
+                      mix={[
+                        button({ variant: 'ghost', size: 'icon' }),
+                        ref((element, signal) => {
+                          triggers.set(product.id, element as HTMLElement)
+                          signal.addEventListener('abort', () => triggers.delete(product.id))
+                        }),
+                      ]}
+                    >
+                      <EllipsisIcon />
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end" finalFocus={() => returnFocus(product.id)}>
+                      <DropdownMenuItem disabled={product.archived} mix={on('click', () => act('edit', product.id))}>
+                        Edit
+                      </DropdownMenuItem>
+                      <DropdownMenuItem mix={on('click', () => act('duplicate', product.id))}>
+                        Duplicate
+                      </DropdownMenuItem>
+                      <hr mix={separator} />
+                      <DropdownMenuItem variant="destructive" mix={on('click', () => act('delete', product.id))}>
+                        Delete
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       {running ? null : <p mix={pendingNote}>The actions start once the page’s script runs.</p>}
       <p role="status" data-slot="table-actions-status" mix={statusText}>
         {message}
@@ -474,36 +512,42 @@ export function TableScrolling(handle: Handle) {
     let months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
     return (
-      <Table containerProps={{ role: 'region', 'aria-labelledby': caption, tabIndex: 0 }}>
-        <TableCaption id={caption}>Invoices sent per month</TableCaption>
-        <TableHeader>
-          <TableRow>
-            <TableHead scope="col">Customer</TableHead>
-            {months.map((month) => (
-              <TableHead key={month} scope="col" mix={endAligned}>
-                {month}
-              </TableHead>
-            ))}
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {[
-            ['Acme Labs', [4, 3, 5, 4, 6, 5, 4, 3, 5, 6, 4, 5]],
-            ['Globex', [2, 2, 3, 1, 2, 4, 3, 2, 2, 3, 2, 1]],
-          ].map(([customer, counts]) => (
-            <TableRow key={String(customer)}>
-              <TableHead scope="row" mix={strong}>
-                {customer}
-              </TableHead>
-              {(counts as number[]).map((count, index) => (
-                <TableCell key={months[index]} mix={numeric}>
-                  {count}
-                </TableCell>
+      <div role="region" aria-labelledby={caption} tabIndex={0} mix={table.container()}>
+        <table mix={table()}>
+          <caption id={caption} mix={table.caption()}>
+            Invoices sent per month
+          </caption>
+          <thead mix={table.header()}>
+            <tr mix={table.row()}>
+              <th scope="col" mix={table.head()}>
+                Customer
+              </th>
+              {months.map((month) => (
+                <th key={month} scope="col" mix={[table.head(), endAligned]}>
+                  {month}
+                </th>
               ))}
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
+            </tr>
+          </thead>
+          <tbody mix={table.body()}>
+            {[
+              ['Acme Labs', [4, 3, 5, 4, 6, 5, 4, 3, 5, 6, 4, 5]],
+              ['Globex', [2, 2, 3, 1, 2, 4, 3, 2, 2, 3, 2, 1]],
+            ].map(([customer, counts]) => (
+              <tr key={String(customer)} mix={table.row()}>
+                <th scope="row" mix={[table.head(), strong]}>
+                  {customer}
+                </th>
+                {(counts as number[]).map((count, index) => (
+                  <td key={months[index]} mix={[table.cell(), numeric]}>
+                    {count}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     )
   }
 }
@@ -526,41 +570,49 @@ export function TableRtl(handle: Handle) {
   return () => {
     let caption = `${handle.id}-caption`
     return (
-      <Table containerProps={{ dir: 'rtl', lang: 'ar', role: 'region', 'aria-labelledby': caption, tabIndex: 0 }}>
-        <TableCaption id={caption}>قائمة بفواتيرك الأخيرة.</TableCaption>
-        <TableHeader>
-          <TableRow>
-            <TableHead scope="col" mix={firstColumn}>
-              الفاتورة
-            </TableHead>
-            <TableHead scope="col">الحالة</TableHead>
-            <TableHead scope="col">الطريقة</TableHead>
-            <TableHead scope="col" mix={endAligned}>
-              المبلغ
-            </TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {invoices.map((invoice) => (
-            <TableRow key={invoice.invoice}>
-              <TableHead scope="row" mix={[strong, firstColumn]}>
-                {invoice.invoice}
-              </TableHead>
-              <TableCell>{arabic[invoice.status]}</TableCell>
-              <TableCell>{arabic[invoice.method]}</TableCell>
-              <TableCell mix={numeric}>{invoice.amount}</TableCell>
-            </TableRow>
-          ))}
-        </TableBody>
-        <TableFooter>
-          <TableRow>
-            <TableHead scope="row" colSpan={3}>
-              المجموع
-            </TableHead>
-            <TableCell mix={numeric}>$2,250.00</TableCell>
-          </TableRow>
-        </TableFooter>
-      </Table>
+      <div dir="rtl" lang="ar" role="region" aria-labelledby={caption} tabIndex={0} mix={table.container()}>
+        <table mix={table()}>
+          <caption id={caption} mix={table.caption()}>
+            قائمة بفواتيرك الأخيرة.
+          </caption>
+          <thead mix={table.header()}>
+            <tr mix={table.row()}>
+              <th scope="col" mix={[table.head(), firstColumn]}>
+                الفاتورة
+              </th>
+              <th scope="col" mix={table.head()}>
+                الحالة
+              </th>
+              <th scope="col" mix={table.head()}>
+                الطريقة
+              </th>
+              <th scope="col" mix={[table.head(), endAligned]}>
+                المبلغ
+              </th>
+            </tr>
+          </thead>
+          <tbody mix={table.body()}>
+            {invoices.map((invoice) => (
+              <tr key={invoice.invoice} mix={table.row()}>
+                <th scope="row" mix={[table.head(), strong, firstColumn]}>
+                  {invoice.invoice}
+                </th>
+                <td mix={table.cell()}>{arabic[invoice.status]}</td>
+                <td mix={table.cell()}>{arabic[invoice.method]}</td>
+                <td mix={[table.cell(), numeric]}>{invoice.amount}</td>
+              </tr>
+            ))}
+          </tbody>
+          <tfoot mix={table.footer()}>
+            <tr mix={table.row()}>
+              <th scope="row" colSpan={3} mix={table.head()}>
+                المجموع
+              </th>
+              <td mix={[table.cell(), numeric]}>$2,250.00</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
     )
   }
 }

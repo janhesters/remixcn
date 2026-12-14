@@ -1533,7 +1533,7 @@
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/examples/table-example.tsx",
       "dependsOn": [
         "theme",
-        "styles"
+        "table-mixins"
       ],
       "upstreamImports": [
         "cn",
@@ -2261,6 +2261,22 @@
       ],
       "target": "registry/lib/skeleton-mixin.ts",
       "note": "The look behind Skeleton's skeleton() mixin: shadcn's muted, rounded shape that pulses, still for reduced motion and drawn with a border in forced colors, with data-slot=\"skeleton\". It ships with Skeleton, whose public skeleton() delegates to it."
+    },
+    {
+      "name": "table-mixins",
+      "title": "Table mixins",
+      "kind": "helper",
+      "batch": 1,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/table.tsx",
+      "dependsOn": [
+        "theme",
+        "styles"
+      ],
+      "upstreamImports": [
+        "cn"
+      ],
+      "target": "registry/lib/table-mixins.ts",
+      "note": "The looks behind Table's table() mixin and its roles: the table, its scrolling container, caption, header, body, footer, row, head and cell, each with its data-slot. It ships with Table, whose public table() and roles delegate to it."
     }
   ],
   "patterns": [

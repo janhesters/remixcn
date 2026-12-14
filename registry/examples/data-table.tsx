@@ -24,7 +24,7 @@ import { label } from '#remixcn/ui/label.tsx'
 import { NativeSelect, NativeSelectOption } from '#remixcn/ui/native-select.tsx'
 import { pagination } from '#remixcn/ui/pagination.tsx'
 import { Spinner } from '#remixcn/ui/spinner.tsx'
-import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '#remixcn/ui/table.tsx'
+import { table } from '#remixcn/ui/table.tsx'
 
 // shadcn's Data Table is a guide to building a table on TanStack Table. Here
 // the same table runs on plain TypeScript: pure functions sort, filter, page
@@ -726,19 +726,19 @@ export function DataTable<Row>(handle: Handle<DataTableProps<Row>>) {
     let body: RemixNode
     if (status === 'error') {
       body = (
-        <TableRow data-slot="data-table-error">
-          <TableCell colSpan={columnCount} mix={styles.stateCell}>
+        <tr data-slot="data-table-error" mix={table.row()}>
+          <td colSpan={columnCount} mix={[table.cell(), styles.stateCell]}>
             <span role="alert" mix={styles.errorText}>
               <CircleAlertIcon />
               {error ?? labels.error}
             </span>
-          </TableCell>
-        </TableRow>
+          </td>
+        </tr>
       )
     } else if (model.rows.length === 0) {
       body = (
-        <TableRow data-slot={status === 'loading' ? 'data-table-loading' : 'data-table-empty'}>
-          <TableCell colSpan={columnCount} mix={styles.stateCell}>
+        <tr data-slot={status === 'loading' ? 'data-table-loading' : 'data-table-empty'} mix={table.row()}>
+          <td colSpan={columnCount} mix={[table.cell(), styles.stateCell]}>
             {status === 'loading' ? (
               <span>
                 <Spinner decorative />
@@ -747,14 +747,14 @@ export function DataTable<Row>(handle: Handle<DataTableProps<Row>>) {
             ) : (
               labels.noResults
             )}
-          </TableCell>
-        </TableRow>
+          </td>
+        </tr>
       )
     } else {
       body = model.rows.map(({ id, row, selected }) => (
-        <TableRow key={id} data-row-id={id} data-state={selected ? 'selected' : undefined}>
+        <tr key={id} data-row-id={id} data-state={selected ? 'selected' : undefined} mix={table.row()}>
           {selectable ? (
-            <TableCell>
+            <td mix={table.cell()}>
               <Checkbox
                 data-select-row=""
                 aria-label={labels.selectRow(labelOf(row, id))}
@@ -768,7 +768,7 @@ export function DataTable<Row>(handle: Handle<DataTableProps<Row>>) {
                   )
                 })}
               />
-            </TableCell>
+            </td>
           ) : null}
           {model.columns.map((column) => {
             let content = column.cell
@@ -776,16 +776,16 @@ export function DataTable<Row>(handle: Handle<DataTableProps<Row>>) {
               : String(column.value?.(row) ?? '')
             let align = column.align === 'end' ? styles.endAligned : undefined
             return column.rowHeader ? (
-              <TableHead key={column.id} scope="row" mix={align}>
+              <th key={column.id} scope="row" mix={[table.head(), align]}>
                 {content}
-              </TableHead>
+              </th>
             ) : (
-              <TableCell key={column.id} mix={align}>
+              <td key={column.id} mix={[table.cell(), align]}>
                 {content}
-              </TableCell>
+              </td>
             )
           })}
-        </TableRow>
+        </tr>
       ))
     }
 
@@ -853,82 +853,80 @@ export function DataTable<Row>(handle: Handle<DataTableProps<Row>>) {
             {labels.pending}
           </p>
         )}
-        <Table
-          id={`${handle.id}-table`}
-          aria-busy={status === 'loading' ? 'true' : undefined}
-          containerProps={{ role: 'region', 'aria-labelledby': captionId, tabIndex: 0, mix: [styles.container] }}
-        >
-          <TableCaption id={captionId} mix={styles.caption}>
-            {caption}
-          </TableCaption>
-          <TableHeader>
-            <TableRow>
-              {selectable ? (
-                <TableHead scope="col">
-                  <Checkbox
-                    data-select-page=""
-                    aria-label={labels.selectPage}
-                    checked={model.pageSelection === 'all'}
-                    indeterminate={model.pageSelection === 'some'}
-                    disabled={!running || pageIds.length === 0 || status === 'error'}
-                    mix={on('change', (event) => {
-                      let now = latest()
-                      let ids = now.model.rows.map((row) => row.id)
-                      void change(
-                        'selected',
-                        withDataTablePageSelected(now.state, ids, event.currentTarget.checked),
-                        event,
-                      )
-                    })}
-                  />
-                </TableHead>
-              ) : null}
-              {model.columns.map((column) => {
-                let sortable = column.sortable ?? Boolean(column.value || column.compare)
-                let sorted = state.sort?.column === column.id ? state.sort.direction : undefined
-                let align = column.align === 'end' ? styles.endAligned : undefined
-                return (
-                  <TableHead
-                    key={column.id}
-                    scope="col"
-                    aria-sort={sortable && sorted ? sorted : undefined}
-                    data-column={column.id}
-                    mix={align}
-                  >
-                    {sortable ? (
-                      <button
-                        disabled={!running}
-                        data-sort={column.id}
-                        mix={[
-                          button({ variant: 'ghost', size: 'sm' }),
-                          styles.sortButton,
-                          on('click', (event) => {
-                            let now = latest().state
-                            void change('sort', { ...now, sort: nextDataTableSort(now.sort, column.id) }, event)
-                          }),
-                        ]}
-                      >
-                        {column.header}
-                        {sorted === 'ascending' ? (
-                          <ArrowUpIcon data-icon="inline-end" />
-                        ) : sorted === 'descending' ? (
-                          <ArrowDownIcon data-icon="inline-end" />
-                        ) : (
-                          <ArrowUpDownIcon data-icon="inline-end" />
-                        )}
-                      </button>
-                    ) : column.headerHidden ? (
-                      <span mix={styles.hiddenHeader}>{column.header}</span>
-                    ) : (
-                      column.header
-                    )}
-                  </TableHead>
-                )
-              })}
-            </TableRow>
-          </TableHeader>
-          <TableBody>{body}</TableBody>
-        </Table>
+        <div role="region" aria-labelledby={captionId} tabIndex={0} mix={[table.container(), styles.container]}>
+          <table id={`${handle.id}-table`} aria-busy={status === 'loading' ? 'true' : undefined} mix={table()}>
+            <caption id={captionId} mix={[table.caption(), styles.caption]}>
+              {caption}
+            </caption>
+            <thead mix={table.header()}>
+              <tr mix={table.row()}>
+                {selectable ? (
+                  <th scope="col" mix={table.head()}>
+                    <Checkbox
+                      data-select-page=""
+                      aria-label={labels.selectPage}
+                      checked={model.pageSelection === 'all'}
+                      indeterminate={model.pageSelection === 'some'}
+                      disabled={!running || pageIds.length === 0 || status === 'error'}
+                      mix={on('change', (event) => {
+                        let now = latest()
+                        let ids = now.model.rows.map((row) => row.id)
+                        void change(
+                          'selected',
+                          withDataTablePageSelected(now.state, ids, event.currentTarget.checked),
+                          event,
+                        )
+                      })}
+                    />
+                  </th>
+                ) : null}
+                {model.columns.map((column) => {
+                  let sortable = column.sortable ?? Boolean(column.value || column.compare)
+                  let sorted = state.sort?.column === column.id ? state.sort.direction : undefined
+                  let align = column.align === 'end' ? styles.endAligned : undefined
+                  return (
+                    <th
+                      key={column.id}
+                      scope="col"
+                      aria-sort={sortable && sorted ? sorted : undefined}
+                      data-column={column.id}
+                      mix={[table.head(), align]}
+                    >
+                      {sortable ? (
+                        <button
+                          disabled={!running}
+                          data-sort={column.id}
+                          mix={[
+                            button({ variant: 'ghost', size: 'sm' }),
+                            styles.sortButton,
+                            on('click', (event) => {
+                              let now = latest().state
+                              void change('sort', { ...now, sort: nextDataTableSort(now.sort, column.id) }, event)
+                            }),
+                          ]}
+                        >
+                          {column.header}
+                          {sorted === 'ascending' ? (
+                            <ArrowUpIcon data-icon="inline-end" />
+                          ) : sorted === 'descending' ? (
+                            <ArrowDownIcon data-icon="inline-end" />
+                          ) : (
+                            <ArrowUpDownIcon data-icon="inline-end" />
+                          )}
+                        </button>
+                      ) : column.headerHidden ? (
+                        <span mix={styles.hiddenHeader}>{column.header}</span>
+                      ) : (
+                        column.header
+                      )}
+                    </th>
+                  )
+                })}
+              </tr>
+            </thead>
+            <tbody mix={table.body()}>{body}</tbody>
+          </table>
+        </div>
         <div data-slot="data-table-footer" mix={styles.footer}>
           <p data-slot="data-table-selection" role="status" mix={styles.summary}>
             {selectable ? (

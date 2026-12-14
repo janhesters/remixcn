@@ -1,11 +1,14 @@
+import { css } from 'remix/component'
 import type { RemixNode } from 'remix/component'
 import { render } from 'remix/component/test'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
+import { mountMixins } from '../../test/mixin-mount.tsx'
+import type { Within } from '../../test/mixin-mount.tsx'
 import { Checkbox } from './checkbox.tsx'
-import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from './table.tsx'
+import { table } from './table.tsx'
 
 // Browser tests run without theme.css, so the container sets the tokens it measures.
 const tokens = {
@@ -24,24 +27,28 @@ function mount(t: TestContext, node: RemixNode, width = '320px') {
 
 function WideTable() {
   return () => (
-    <Table aria-label="Monthly invoices">
-      <TableHeader>
-        <TableRow>
-          {Array.from({ length: 12 }, (_, index) => (
-            <TableHead key={index} scope="col">
-              Month {index + 1}
-            </TableHead>
-          ))}
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        <TableRow data-state="selected">
-          {Array.from({ length: 12 }, (_, index) => (
-            <TableCell key={index}>Invoice count {index}</TableCell>
-          ))}
-        </TableRow>
-      </TableBody>
-    </Table>
+    <div mix={table.container()}>
+      <table aria-label="Monthly invoices" mix={table()}>
+        <thead mix={table.header()}>
+          <tr mix={table.row()}>
+            {Array.from({ length: 12 }, (_, index) => (
+              <th key={index} scope="col" mix={table.head()}>
+                Month {index + 1}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody mix={table.body()}>
+          <tr data-state="selected" mix={table.row()}>
+            {Array.from({ length: 12 }, (_, index) => (
+              <td key={index} mix={table.cell()}>
+                Invoice count {index}
+              </td>
+            ))}
+          </tr>
+        </tbody>
+      </table>
+    </div>
   )
 }
 
@@ -60,34 +67,44 @@ describe('Table in the browser', () => {
   it('keeps a row with a row header as tall as a row of cells, as in shadcn, and shorter than the header row', async (t) => {
     let { container } = mount(
       t,
-      <Table aria-label="Invoices">
-        <TableHeader>
-          <TableRow>
-            <TableHead scope="col">Invoice</TableHead>
-            <TableHead scope="col">Amount</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          <TableRow data-row="header">
-            <TableHead scope="row">INV001</TableHead>
-            <TableCell>$250.00</TableCell>
-          </TableRow>
-          <TableRow data-row="cells">
-            <TableCell>INV002</TableCell>
-            <TableCell>$150.00</TableCell>
-          </TableRow>
-          <TableRow>
-            <TableCell>INV003</TableCell>
-            <TableCell>$350.00</TableCell>
-          </TableRow>
-        </TableBody>
-        <TableFooter>
-          <TableRow data-row="total">
-            <TableHead scope="row">Total</TableHead>
-            <TableCell>$400.00</TableCell>
-          </TableRow>
-        </TableFooter>
-      </Table>,
+      <div mix={table.container()}>
+        <table aria-label="Invoices" mix={table()}>
+          <thead mix={table.header()}>
+            <tr mix={table.row()}>
+              <th scope="col" mix={table.head()}>
+                Invoice
+              </th>
+              <th scope="col" mix={table.head()}>
+                Amount
+              </th>
+            </tr>
+          </thead>
+          <tbody mix={table.body()}>
+            <tr data-row="header" mix={table.row()}>
+              <th scope="row" mix={table.head()}>
+                INV001
+              </th>
+              <td mix={table.cell()}>$250.00</td>
+            </tr>
+            <tr data-row="cells" mix={table.row()}>
+              <td mix={table.cell()}>INV002</td>
+              <td mix={table.cell()}>$150.00</td>
+            </tr>
+            <tr mix={table.row()}>
+              <td mix={table.cell()}>INV003</td>
+              <td mix={table.cell()}>$350.00</td>
+            </tr>
+          </tbody>
+          <tfoot mix={table.footer()}>
+            <tr data-row="total" mix={table.row()}>
+              <th scope="row" mix={table.head()}>
+                Total
+              </th>
+              <td mix={table.cell()}>$400.00</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>,
       '600px',
     )
     let height = (selector: string) => container.querySelector(selector)!.getBoundingClientRect().height
@@ -104,14 +121,20 @@ describe('Table in the browser', () => {
     let { container } = mount(
       t,
       <div dir="rtl">
-        <Table aria-label="Invoices">
-          <TableHeader>
-            <TableRow>
-              <TableHead scope="col">Invoice</TableHead>
-              <TableHead scope="col">Amount</TableHead>
-            </TableRow>
-          </TableHeader>
-        </Table>
+        <div mix={table.container()}>
+          <table aria-label="Invoices" mix={table()}>
+            <thead mix={table.header()}>
+              <tr mix={table.row()}>
+                <th scope="col" mix={table.head()}>
+                  Invoice
+                </th>
+                <th scope="col" mix={table.head()}>
+                  Amount
+                </th>
+              </tr>
+            </thead>
+          </table>
+        </div>
       </div>,
       '600px',
     )
@@ -126,20 +149,22 @@ describe('Table in the browser', () => {
   it('draws a selected row on the muted color and drops the end padding of a checkbox cell', async (t) => {
     let { container } = mount(
       t,
-      <Table aria-label="Payments">
-        <TableBody>
-          <TableRow data-state="selected">
-            <TableCell>
-              <Checkbox aria-label="Select INV001" />
-            </TableCell>
-            <TableCell>INV001</TableCell>
-          </TableRow>
-          <TableRow>
-            <TableCell>INV002</TableCell>
-            <TableCell>INV002</TableCell>
-          </TableRow>
-        </TableBody>
-      </Table>,
+      <div mix={table.container()}>
+        <table aria-label="Payments" mix={table()}>
+          <tbody mix={table.body()}>
+            <tr data-state="selected" mix={table.row()}>
+              <td mix={table.cell()}>
+                <Checkbox aria-label="Select INV001" />
+              </td>
+              <td mix={table.cell()}>INV001</td>
+            </tr>
+            <tr mix={table.row()}>
+              <td mix={table.cell()}>INV002</td>
+              <td mix={table.cell()}>INV002</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>,
     )
     let [selected, plain] = [...container.querySelectorAll('tr')]
     let [checkboxCell, cell] = [...selected.querySelectorAll('td')]
@@ -151,5 +176,117 @@ describe('Table in the browser', () => {
     // The body's last row draws no bottom border; the others do.
     assert.equal(getComputedStyle(selected).borderBottomWidth, '1px')
     assert.equal(getComputedStyle(plain).borderBottomWidth, '0px')
+  })
+
+  it('styles each plain element from the server HTML on, and drops its slot and look when the mixin goes', async (t) => {
+    let inTable: Within = (element) => (
+      <div style={tokens}>
+        <table>{element}</table>
+      </div>
+    )
+    let inBody: Within = (element) => inTable(<tbody>{element}</tbody>)
+    let inRow: Within = (element) => inBody(<tr>{element}</tr>)
+    let cases = [
+      {
+        slot: 'table-container',
+        element: <div mix={table.container()} />,
+        plain: <div />,
+        within: undefined,
+        property: 'overflow-x',
+        styled: 'auto',
+      },
+      {
+        slot: 'table',
+        element: <table mix={table()} />,
+        plain: <table />,
+        within: undefined,
+        property: 'border-collapse',
+        styled: 'collapse',
+      },
+      {
+        slot: 'table-caption',
+        element: <caption mix={table.caption()} />,
+        plain: <caption />,
+        within: inTable,
+        property: 'margin-top',
+        styled: '16px',
+      },
+      {
+        slot: 'table-header',
+        element: <thead mix={table.header()} />,
+        plain: <thead />,
+        within: inTable,
+        property: undefined,
+        styled: undefined,
+      },
+      {
+        slot: 'table-body',
+        element: <tbody mix={table.body()} />,
+        plain: <tbody />,
+        within: inTable,
+        property: undefined,
+        styled: undefined,
+      },
+      {
+        slot: 'table-footer',
+        element: <tfoot mix={table.footer()} />,
+        plain: <tfoot />,
+        within: inTable,
+        property: 'font-weight',
+        styled: '500',
+      },
+      {
+        slot: 'table-row',
+        element: <tr mix={table.row()} />,
+        plain: <tr />,
+        within: inBody,
+        property: 'border-bottom-style',
+        styled: 'solid',
+      },
+      {
+        slot: 'table-head',
+        element: <th mix={table.head()} />,
+        plain: <th />,
+        within: inRow,
+        property: 'padding-inline-start',
+        styled: '8px',
+      },
+      {
+        slot: 'table-cell',
+        element: <td mix={table.cell()} />,
+        plain: <td />,
+        within: inRow,
+        property: 'padding-top',
+        styled: '8px',
+      },
+    ]
+
+    for (let { slot, element, plain, within, property, styled } of cases) {
+      let mounted = await mountMixins(t, element, {
+        within: within ?? ((node) => <div style={tokens}>{node}</div>),
+        server: true,
+      })
+      assert.equal(mounted.element.getAttribute('data-slot'), slot)
+      if (property) assert.equal(getComputedStyle(mounted.element).getPropertyValue(property), styled, slot)
+
+      await mounted.update({ element: plain })
+      assert.equal(mounted.element.hasAttribute('data-slot'), false, slot)
+      if (property) assert.notEqual(getComputedStyle(mounted.element).getPropertyValue(property), styled, slot)
+      await mounted.unmount()
+    }
+  })
+
+  it("lets a css() mixed in after a part's mixin win over its look", async (t) => {
+    let { element } = await mountMixins(t, <td mix={[table.cell(), css({ paddingTop: '20px' })]} />, {
+      within: (node) => (
+        <table style={tokens}>
+          <tbody>
+            <tr>{node}</tr>
+          </tbody>
+        </table>
+      ),
+    })
+
+    assert.equal(getComputedStyle(element).paddingTop, '20px')
   })
 })

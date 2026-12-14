@@ -12,7 +12,7 @@ import { ChevronDownIcon, Icon } from '../../../registry/lib/icons.tsx'
 import type { IconProps } from '../../../registry/lib/icons.tsx'
 import { transition, visuallyHidden } from '../../../registry/lib/styles.ts'
 import { typography } from '../../../registry/examples/typography.tsx'
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../../../registry/ui/table.tsx'
+import { table } from '../../../registry/ui/table.tsx'
 import { codeBlock, CodeBlockContent } from '../../../registry/ui/code-block.tsx'
 import { ExampleGuard } from './public/example-guard.tsx'
 import { isPlain, languageOf, tokenize } from './public/highlight.ts'
@@ -533,28 +533,30 @@ export function ReferenceTable(handle: Handle<{ label: string; columns: string[]
   return () => {
     let { label, columns, rows } = handle.props
     return (
-      <Table containerProps={{ role: 'region', 'aria-label': label, tabIndex: 0 }}>
-        <TableHeader>
-          <TableRow>
-            {columns.map((column) => (
-              <TableHead key={column} scope="col">
-                {column}
-              </TableHead>
-            ))}
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {rows.map((row, index) => (
-            <TableRow key={index}>
-              {row.map((value, column) => (
-                <TableCell key={column} mix={cell}>
-                  {value}
-                </TableCell>
+      <div role="region" aria-label={label} tabIndex={0} mix={table.container()}>
+        <table mix={table()}>
+          <thead mix={table.header()}>
+            <tr mix={table.row()}>
+              {columns.map((column) => (
+                <th key={column} scope="col" mix={table.head()}>
+                  {column}
+                </th>
               ))}
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
+            </tr>
+          </thead>
+          <tbody mix={table.body()}>
+            {rows.map((row, index) => (
+              <tr key={index} mix={table.row()}>
+                {row.map((value, column) => (
+                  <td key={column} mix={[table.cell(), cell]}>
+                    {value}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     )
   }
 }
