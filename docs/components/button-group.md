@@ -2,7 +2,7 @@
 
 Joins related buttons, inputs and text into one control, in a row or a column.
 
-- Source: `registry/ui/button-group.tsx`. Needs `registry/lib/theme.css` and `registry/lib/styles.ts`.
+- Source: `registry/ui/button-group.tsx`, which passes on the mixins of `registry/lib/button-group-mixins.ts`. Needs `registry/lib/theme.css` and `registry/lib/styles.ts`.
 - Examples: `registry/examples/button-group-example.tsx`. Run them with `bun run button-examples`.
 - Upstream: shadcn/ui [`button-group.tsx`](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/button-group.tsx) and its [docs](https://ui.shadcn.com/docs/components/base/button-group).
 
@@ -10,68 +10,59 @@ Joins related buttons, inputs and text into one control, in a row or a column.
 
 ```tsx
 import { button } from '#remixcn/ui/button.tsx'
-import { ButtonGroup, ButtonGroupSeparator, ButtonGroupText } from '#remixcn/ui/button-group.tsx'
+import { buttonGroup } from '#remixcn/ui/button-group.tsx'
 
-<ButtonGroup aria-label="Invoice actions">
-  <button mix={button({ variant: 'outline' })}>Archive</button>
-  <button mix={button({ variant: 'outline' })}>Report</button>
-</ButtonGroup>
+<div aria-label="Text style" mix={buttonGroup({ orientation: 'vertical' })}>
+  <button mix={button({ variant: 'secondary' })}>Bold</button>
+  <hr mix={buttonGroup.separator({ orientation: 'horizontal' })} />
+  <button mix={button({ variant: 'secondary' })}>Italic</button>
+</div>
 ```
 
-Use Button Group for buttons that act. Use Toggle Group, a later batch, for buttons that switch a state.
+You render each element, and the mixins give it its look and the attributes the parts join on. Use Button Group for buttons that act. Use Toggle Group for buttons that switch a state.
 
 ## API
 
-### `ButtonGroup`
+### `buttonGroup(options?)`
 
-A `<div role="group">` that takes every native `<div>` prop, `mix`, and:
+Makes the element you render a group. `orientation` is `'horizontal'`, the default, or `'vertical'`. It adds `data-slot="button-group"` and `data-orientation`, and on a `<div>` or `<span>` defaults to `role="group"`; another element, such as a `<nav>` of page links, keeps its own role. The label is yours: name it with `aria-label` or `aria-labelledby`. It adds no tab stop and no form: Tab moves from part to part, and each part keeps its own form owner. A row wraps when it can't fit, so a narrow screen or large text never scrolls sideways. Groups inside a group sit apart.
 
-| Prop | Type | Default |
-| --- | --- | --- |
-| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` |
+### `buttonGroup.separator(options?)`
 
-It renders `data-slot="button-group"` and `data-orientation`. It adds no tab stop and no form: Tab moves from part to part, and each part keeps its own form owner. Name it with `aria-label` or `aria-labelledby`. A row wraps when it can't fit, so a narrow screen or large text never scrolls sideways. Groups inside a group sit apart.
+Makes an `<hr>` a separator between two parts, with `role="separator"`, `aria-orientation` and `data-slot="button-group-separator"`. `orientation` is `'vertical'` by default, to divide a row; use `'horizontal'` in a column. It draws a border, so it stays visible in forced colors.
 
-### `ButtonGroupSeparator`
+### `buttonGroup.text()`
 
-A `<div role="separator">` with `aria-orientation`. `orientation` is `'vertical'` by default, to divide a row; use `'horizontal'` in a column. It draws a border, so it stays visible in forced colors.
-
-### `ButtonGroupText`
-
-A `<div>` for text that belongs to the group, such as a unit or a count.
-
-### `buttonGroupVariants(options?)` and `buttonGroupTextVariants()`
-
-Return the mixins that give another element the group or group text look and its data attributes, such as a `<nav>` of page links or a native `<label>` for a grouped input. Add a role or a label yourself where the element needs one.
+Gives an element the group text look and `data-slot="button-group-text"`, such as a `<div>` with a unit or a count, an `<output>`, or a native `<label for="amount">` that keeps naming its field.
 
 ### `buttonGroupItem`, in `styles.ts`
 
-The style object that joins a control to its neighbors. Merge it into a control's own `css()`. Button and the group text already do; a native input, or a later Input or Select, merges it to join and grow too.
+The style object that joins a control to its neighbors. Merge it into a control's own `css()`. `button()`, `input()` and the group text already do.
+
+Each mixin returns its look's rule first, so a `css()` made for your element and mixed in after it wins.
 
 ## Composition
 
 ```text
-ButtonGroup
-├── Button, a native input, or an element with button()
-├── ButtonGroupSeparator
-├── ButtonGroupText, or a label with buttonGroupTextVariants()
-└── ButtonGroup, nested
+<div mix={buttonGroup()}>
+├── <button mix={button()}>, or <input mix={input()}>
+├── <hr mix={buttonGroup.separator()}>
+├── <div mix={buttonGroup.text()}>, or <label mix={buttonGroup.text()}>
+└── <div mix={buttonGroup()}>, nested
 ```
 
 - **Joining.** Only parts with a `data-slot` attribute count as neighbors. So a hidden input, which has none, submits its value without breaking the joins.
-- **Inputs.** Give a native input `data-slot="input"` and merge `buttonGroupItem` into its styles. It then joins its neighbors and grows into the room the group has.
-- **Labels.** `<label for="amount" mix={buttonGroupTextVariants()}>` keeps naming its field.
 - **Separators.** Outline buttons have their own borders. Add a separator between secondary or ghost buttons, as in a split button.
-- **Links.** A `<nav mix={buttonGroupVariants()}>` with `button()` links joins them and keeps them native links.
+- **Links.** A `<nav mix={buttonGroup()}>` with `button()` links joins them, keeps its landmark and keeps them native links.
 
 ## Source and behavior map
 
 | Upstream | RemixCN | Notes |
 | --- | --- | --- |
-| `ButtonGroup` | `ButtonGroup` | Same role, data attributes and default orientation |
-| `buttonGroupVariants` (cva) | `buttonGroupVariants()`, returning mixins | Also sets the data attributes the parts join on |
-| `ButtonGroupText` with `render` | `ButtonGroupText`, and `buttonGroupTextVariants()` for another element | Base UI's `useRender` has no Remix equivalent; a mixin on the native element replaces it |
-| `ButtonGroupSeparator` on shadcn's `Separator` | `ButtonGroupSeparator`, its own native separator | Base UI's Separator renders the same `role` and `aria-orientation`. So Button Group doesn't wait for the Separator entry, and the catalog no longer lists it as a dependency |
+| `ButtonGroup` | `buttonGroup()` on your element | Same role on a `<div>`, data attributes and default orientation. The wrapper is gone (R-1667) |
+| `buttonGroupVariants` (cva) | `buttonGroup()` | Also sets the data attributes the parts join on |
+| `ButtonGroupText` with `render` | `buttonGroup.text()` on your element | A mixin on the native element replaces Base UI's `useRender` |
+| `ButtonGroupSeparator` on shadcn's `Separator` | `buttonGroup.separator()` on an `<hr>` | Base UI's Separator renders the same `role` and `aria-orientation`. So Button Group doesn't wait for the Separator entry, and the catalog no longer lists it as a dependency |
 | `bg-input` separator line | A border in `--input` | A background disappears in forced colors |
 | The group styles its children: `*:data-slot:rounded-r-none`, `[&>[data-slot]~[data-slot]]:rounded-l-none border-l-0`, the vega last-child corners | `buttonGroupItem`, merged into each part's own rule | Remix orders `css()` rules by first render, so a parent rule could lose to its child's. Logical corners and borders mirror in right-to-left text |
 | `*:focus-visible:relative *:focus-visible:z-10` | Same, in `buttonGroupItem` | |

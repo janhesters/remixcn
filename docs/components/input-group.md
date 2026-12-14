@@ -65,7 +65,7 @@ A native input and textarea with [input()](./input.md) and [textarea()](./textar
 - **Disabled.** Disable the control, or put the group in a disabled fieldset; the addons dim with it. `data-disabled="true"` on the group dims them while the control stays enabled, such as during a check.
 - **Custom controls.** Add `data-slot="input-group-control"` to your own control, such as a native `<select>`, so the group draws its ring and a press on an addon focuses it.
 - **Buttons at the end of a line.** In an addon above or below the control, let the text before the buttons grow with `css({ flexGrow: 1 })`, or set `justifyContent: 'flex-end'` on the addon. A margin on an InputGroupButton can lose to the button's own `margin: 0` (see [Layers and overrides](../../AGENTS.md#layers-and-overrides)).
-- **Groups and fields.** In a ButtonGroup, the group joins its neighbors and grows from 8rem. In a Field, it fills a stacked field and shares a row like an Input.
+- **Groups and fields.** In a Button Group, the group joins its neighbors and grows from 8rem. In a Field, it fills a stacked field and shares a row like an Input.
 - **Narrow screens.** The group grows with its text. When the addons and an input of 4rem don't fit on one line, the parts wrap inside the box, so the page never scrolls sideways.
 
 ## Source and behavior map

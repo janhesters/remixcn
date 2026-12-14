@@ -101,7 +101,7 @@ The same steps ran on both sites for each of the 15 shared previews in all four 
 
 At 390 the reference's preview leaves 260px for the example and RemixCN's 308px, because the preview's own padding differs. The docs renderer owns that, not this batch.
 
-Input itself fills its container, so in a ButtonGroup that shrinks to its content, it wraps below its neighbors. This page's Button Group example works around it at the call site. A fix in Input or ButtonGroup belongs to the shared styles, and the sweep in #410 checks it.
+Input itself fills its container, so in a Button Group that shrinks to its content, it wraps below its neighbors. This page's Button Group example works around it at the call site. A fix in Input or Button Group belongs to the shared styles, and the sweep in #410 checks it.
 
 ## Form companion page
 

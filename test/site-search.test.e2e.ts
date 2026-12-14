@@ -466,8 +466,8 @@ describe('the search', () => {
     await install.waitFor({ state: 'detached' })
 
     await page.keyboard.press('Control+a')
-    await page.keyboard.type('ButtonGroup')
-    let section = search.locator('[data-docs-search-result]').filter({ hasText: 'ButtonGroup' }).first()
+    await page.keyboard.type('buttonGroup')
+    let section = search.locator('[data-docs-search-result]').filter({ hasText: 'buttonGroup' }).first()
     await section.waitFor()
     // The page titled Button Group comes first, so the arrow keys move the highlight to the section.
     let above = await section.evaluate((option) => {
@@ -476,9 +476,9 @@ describe('the search', () => {
     })
     for (let step = 0; step < above; step++) await page.keyboard.press('ArrowDown')
     let selected = search.getByRole('option', { selected: true })
-    await waitForText(selected, 'ButtonGroup')
+    await waitForText(selected, 'buttonGroup')
     assert.equal(await selected.getAttribute('data-docs-search-result'), '')
-    assert.equal(await selected.locator('mark').first().textContent(), 'ButtonGroup')
+    assert.equal(await selected.locator('mark').first().textContent(), 'buttonGroup')
     let command = await searchInstall(search, 'npx shadcn@latest add @remixcn/button-group @remixcn/button')
 
     await page.keyboard.press('Enter')

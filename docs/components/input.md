@@ -25,7 +25,7 @@ Takes no options and returns the mixins for your `<input>`: the look's rule firs
 - **Labels.** Give it an id and a `FieldLabel for`, or an `aria-label` when no visible text names it.
 - **Starting values.** Use `defaultValue` in server-rendered forms. It is the value a form reset returns to, and hydration keeps what the user typed, or the browser filled in, before it. `value` makes the input controlled: Remix puts it back on every change you don't render.
 - **Errors.** Set `aria-invalid` and name the error in `aria-describedby`. See [Field](./field.md).
-- **Groups.** In a ButtonGroup, an input joins its neighbors and grows; in a Field, it fills a stacked field and takes the room a row leaves.
+- **Groups.** In a Button Group, an input joins its neighbors and grows; in a Field, it fills a stacked field and takes the room a row leaves.
 
 ## Source and behavior map
 
