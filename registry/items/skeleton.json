@@ -2,7 +2,7 @@
   "name": "skeleton",
   "type": "registry:ui",
   "title": "Skeleton",
-  "description": "A placeholder shape that pulses while content loads, hidden from assistive technology.",
-  "registryDependencies": ["@remixcn/theme"],
+  "description": "A skeleton() mixin that gives your own element shadcn's placeholder look, pulsing while content loads.",
+  "registryDependencies": ["@remixcn/skeleton-mixin", "@remixcn/theme"],
   "files": [{ "path": "registry/ui/skeleton.tsx", "type": "registry:ui", "target": "@ui/skeleton.tsx" }]
 }

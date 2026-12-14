@@ -9,7 +9,7 @@ import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { Avatar, AvatarFallback } from '#remixcn/ui/avatar.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { Card, CardContent, CardHeader } from '#remixcn/ui/card.tsx'
-import { Skeleton } from '#remixcn/ui/skeleton.tsx'
+import { skeleton } from '#remixcn/ui/skeleton.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const stackStyles = css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(4) })
@@ -66,10 +66,10 @@ const columnStyles = (gap: number) => css({ display: 'flex', flexDirection: 'col
 function ProfileSkeleton(handle: Handle<{ dir?: 'ltr' | 'rtl' }>) {
   return () => (
     <div dir={handle.props.dir} mix={profileRowStyles(12, '250px')}>
-      <Skeleton mix={circle(12)} />
+      <div aria-hidden="true" mix={[skeleton(), circle(12)]} />
       <div mix={profileLinesStyles}>
-        <Skeleton mix={line('100%')} />
-        <Skeleton mix={line('80%')} />
+        <div aria-hidden="true" mix={[skeleton(), line('100%')]} />
+        <div aria-hidden="true" mix={[skeleton(), line('80%')]} />
       </div>
     </div>
   )
@@ -89,10 +89,10 @@ export function SkeletonAvatar() {
   return () => (
     <Loading label="Loading the account owner">
       <div mix={profileRowStyles(10, '150px')}>
-        <Skeleton mix={circle(10)} />
+        <div aria-hidden="true" mix={[skeleton(), circle(10)]} />
         <div mix={profileLinesStyles}>
-          <Skeleton mix={line('100%')} />
-          <Skeleton mix={line('66.667%')} />
+          <div aria-hidden="true" mix={[skeleton(), line('100%')]} />
+          <div aria-hidden="true" mix={[skeleton(), line('66.667%')]} />
         </div>
       </div>
     </Loading>
@@ -107,11 +107,11 @@ export function SkeletonCard() {
     <Loading label="Loading the card">
       <Card mix={narrowStyles('20rem')}>
         <CardHeader>
-          <Skeleton mix={line('66.667%')} />
-          <Skeleton mix={line('50%')} />
+          <div aria-hidden="true" mix={[skeleton(), line('66.667%')]} />
+          <div aria-hidden="true" mix={[skeleton(), line('50%')]} />
         </CardHeader>
         <CardContent>
-          <Skeleton mix={coverStyles} />
+          <div aria-hidden="true" mix={[skeleton(), coverStyles]} />
         </CardContent>
       </Card>
     </Loading>
@@ -123,9 +123,9 @@ export function SkeletonText() {
   return () => (
     <Loading label="Loading the notes">
       <div mix={[columnStyles(2), narrowStyles('20rem')]}>
-        <Skeleton mix={line('100%')} />
-        <Skeleton mix={line('100%')} />
-        <Skeleton mix={line('75%')} />
+        <div aria-hidden="true" mix={[skeleton(), line('100%')]} />
+        <div aria-hidden="true" mix={[skeleton(), line('100%')]} />
+        <div aria-hidden="true" mix={[skeleton(), line('75%')]} />
       </div>
     </Loading>
   )
@@ -137,14 +137,14 @@ export function SkeletonForm() {
     <Loading label="Loading the form">
       <div mix={[columnStyles(7), narrowStyles('20rem')]}>
         <div mix={columnStyles(3)}>
-          <Skeleton mix={line(space(20))} />
-          <Skeleton mix={line('100%', space(8))} />
+          <div aria-hidden="true" mix={[skeleton(), line(space(20))]} />
+          <div aria-hidden="true" mix={[skeleton(), line('100%', space(8))]} />
         </div>
         <div mix={columnStyles(3)}>
-          <Skeleton mix={line(space(24))} />
-          <Skeleton mix={line('100%', space(8))} />
+          <div aria-hidden="true" mix={[skeleton(), line(space(24))]} />
+          <div aria-hidden="true" mix={[skeleton(), line('100%', space(8))]} />
         </div>
-        <Skeleton mix={line(space(24), space(8))} />
+        <div aria-hidden="true" mix={[skeleton(), line(space(24), space(8))]} />
       </div>
     </Loading>
   )
@@ -160,9 +160,9 @@ export function SkeletonTable() {
       <div mix={[columnStyles(2), narrowStyles('24rem')]}>
         {[0, 1, 2, 3, 4].map((row) => (
           <div key={row} mix={tableRowStyles}>
-            <Skeleton mix={growStyles} />
-            <Skeleton mix={line(space(24))} />
-            <Skeleton mix={line(space(20))} />
+            <div aria-hidden="true" mix={[skeleton(), growStyles]} />
+            <div aria-hidden="true" mix={[skeleton(), line(space(24))]} />
+            <div aria-hidden="true" mix={[skeleton(), line(space(20))]} />
           </div>
         ))}
       </div>
@@ -195,10 +195,10 @@ export const SkeletonReload = clientEntry(
         <Loading label="Loading the account owner" done={reloaded ? 'Account owner loaded' : ''} busy={loading}>
           {loading ? (
             <div mix={rowStyles}>
-              <Skeleton mix={circle(10)} />
+              <div aria-hidden="true" mix={[skeleton(), circle(10)]} />
               <div mix={linesStyles}>
-                <Skeleton mix={line('min(100%, 9rem)')} />
-                <Skeleton mix={line('min(100%, 6rem)')} />
+                <div aria-hidden="true" mix={[skeleton(), line('min(100%, 9rem)')]} />
+                <div aria-hidden="true" mix={[skeleton(), line('min(100%, 6rem)')]} />
               </div>
             </div>
           ) : (

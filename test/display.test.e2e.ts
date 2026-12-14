@@ -291,6 +291,31 @@ describe('Display and feedback examples', () => {
     assert.equal(await status.innerText(), 'Account owner loaded')
   })
 
+  it("hide every skeleton shape from assistive technology and pulse it from the server's HTML, without JavaScript", async (t) => {
+    let { newPage } = await open(t, { hydrate: false })
+    // A page without JavaScript never answers the watchdog's checks.
+    let static_ = await newPage('static', { javaScriptEnabled: false }, { watchdog: false })
+    await static_.emulateMedia({ reducedMotion: 'no-preference' })
+    await static_.goto('/')
+
+    let shapes = await static_.locator('#skeleton [data-slot="skeleton"]').evaluateAll((elements) =>
+      elements.map((element) => {
+        let box = element.getBoundingClientRect()
+        return {
+          hidden: element.closest('[aria-hidden="true"]') !== null,
+          animation: getComputedStyle(element).animationName,
+          drawn: box.width > 0 && box.height > 0,
+        }
+      }),
+    )
+
+    assert.ok(shapes.length > 20, `only ${shapes.length} shapes`)
+    assert.deepEqual(
+      shapes.filter((shape) => !shape.hidden || shape.animation !== 'remixcn-skeleton-pulse' || !shape.drawn),
+      [],
+    )
+  })
+
   it('keep every loading status outside its busy region, so assistive technology may announce it at once', async (t) => {
     let { page } = await open(t)
     let statuses = page.locator('#skeleton [role="status"]')

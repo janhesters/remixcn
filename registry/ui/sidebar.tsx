@@ -19,7 +19,7 @@ import { Separator } from '#remixcn/ui/separator.tsx'
 import type { SeparatorProps } from '#remixcn/ui/separator.tsx'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '#remixcn/ui/sheet.tsx'
 import type { SheetContentProps } from '#remixcn/ui/sheet.tsx'
-import { Skeleton } from '#remixcn/ui/skeleton.tsx'
+import { skeleton } from '#remixcn/ui/skeleton.tsx'
 import { Tooltip, TooltipContent, tooltipTrigger } from '#remixcn/ui/tooltip.tsx'
 import type { TooltipContentProps } from '#remixcn/ui/tooltip.tsx'
 
@@ -1448,8 +1448,8 @@ export function SidebarMenuSkeleton(handle: Handle<SidebarMenuSkeletonProps>) {
         {...props}
         mix={[menuSkeletonRule, mix]}
       >
-        {showIcon ? <Skeleton data-sidebar="menu-skeleton-icon" mix={skeletonIconRule} /> : null}
-        <Skeleton data-sidebar="menu-skeleton-text" mix={skeletonTextRule} />
+        {showIcon ? <div data-sidebar="menu-skeleton-icon" mix={[skeleton(), skeletonIconRule]} /> : null}
+        <div data-sidebar="menu-skeleton-text" mix={[skeleton(), skeletonTextRule]} />
       </div>
     )
   }
