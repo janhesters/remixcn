@@ -5,15 +5,15 @@ import { Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'separator',
   keywords: ['divider', 'line', 'hr', 'rule'],
-  usage: `import { Separator } from '#remixcn/ui/separator.tsx'
+  usage: `import { separator } from '#remixcn/ui/separator.tsx'
 
-<Separator />
-<Separator orientation="vertical" />`,
+<hr mix={separator()} />
+<div mix={separator({ orientation: 'vertical' })} />`,
   usageNotes: () => (
     <P>
-      It renders the <Code>separator</Code> role with its orientation, as Base UI does. Pass <Code>role="none"</Code> to
-      hide a line that only draws from assistive technology. The <Code>decorative</Code> prop of earlier versions still
-      does the same, so blocks you copied before keep working.
+      An <Code>{'<hr>'}</Code> is a separator already. On another element, it adds the <Code>separator</Code> role with
+      its orientation, as Base UI does. Pass <Code>decorative: true</Code> for a line that only draws: it renders{' '}
+      <Code>aria-hidden="true"</Code> instead.
     </P>
   ),
   examples: {
@@ -27,12 +27,12 @@ export const page = componentPage({
   accessibility: () => (
     <List>
       <li>
-        A separator has the <Code>separator</Code> role and its orientation. One you give <Code>role="none"</Code> is
-        hidden, without an orientation.
+        A separator has the <Code>separator</Code> role and its orientation. A decorative one, or one you give{' '}
+        <Code>role="none"</Code>, has neither.
       </li>
       <li>
         A list may hold only its items, so put separators between lists, not in them, or use Item's{' '}
-        <Code>ItemSeparator</Code>.
+        <Code>item.separator()</Code>.
       </li>
       <li>The line stays visible in forced colors.</li>
     </List>
