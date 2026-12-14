@@ -1,17 +1,12 @@
 import { Fragment } from 'remix/component'
-import type { Handle } from 'remix/component'
+import type { Handle, RemixNode } from 'remix/component'
 import { renderToString } from 'remix/component/server'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
 import {
-  Carousel,
-  CarouselAutoplayToggle,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
   autoplayRuns,
+  carousel,
   carouselKeyStep,
   carouselSnaps,
   defaultCarouselMessages,
@@ -42,18 +37,6 @@ function only(html: string, slot: string) {
   let found = slots(html, slot)
   assert.equal(found.length, 1, `expected one ${slot}`)
   return found[0] as Attributes
-}
-
-/** The visible and hidden text of the element that starts with this data-slot, up to its closing tag. */
-function textOf(html: string, slot: string, tag = 'button') {
-  let start = html.indexOf(`data-slot="${slot}"`)
-  assert.ok(start >= 0, `no ${slot}`)
-  let end = html.indexOf(`</${tag}>`, start)
-  return html
-    .slice(start, end)
-    .replace(/^[^>]*>/, '')
-    .replace(/<[^>]+>/g, '')
-    .trim()
 }
 
 const slide = (start: number, size: number) => ({ start, size })
@@ -192,21 +175,23 @@ describe('defaultCarouselMessages', () => {
 })
 
 function Invoice(handle: Handle<{ number: number }>) {
-  return () => <CarouselItem>Invoice {handle.props.number}</CarouselItem>
+  return () => <div mix={carousel.item()}>Invoice {handle.props.number}</div>
 }
 
-describe('Carousel on the server', () => {
+describe('carousel on the server', () => {
   it('renders a named region of slides with their positions, and controls that wait for the browser', async () => {
     let html = await renderToString(
-      <Carousel aria-label="Invoices">
-        <CarouselContent>
-          <CarouselItem>One</CarouselItem>
-          <CarouselItem>Two</CarouselItem>
-          <CarouselItem>Three</CarouselItem>
-        </CarouselContent>
-        <CarouselPrevious />
-        <CarouselNext />
-      </Carousel>,
+      <carousel.Context>
+        <div aria-label="Invoices" mix={carousel.root()}>
+          <div mix={carousel.content()}>
+            <div mix={carousel.item()}>One</div>
+            <div mix={carousel.item()}>Two</div>
+            <div mix={carousel.item()}>Three</div>
+          </div>
+          <button mix={carousel.previous()} />
+          <button mix={carousel.next()} />
+        </div>
+      </carousel.Context>,
     )
 
     let root = only(html, 'carousel')
@@ -216,10 +201,10 @@ describe('Carousel on the server', () => {
     assert.equal(root.get('data-orientation'), 'horizontal')
     assert.equal(root.has('data-ready'), false)
 
-    // The viewport scrolls natively and takes keyboard focus, so it works before the script runs.
-    let viewport = only(html, 'carousel-content')
-    assert.equal(viewport.get('tabindex'), '0')
-    assert.equal(viewport.get('data-orientation'), 'horizontal')
+    // The content scrolls natively and takes keyboard focus, so it works before the script runs.
+    let content = only(html, 'carousel-content')
+    assert.equal(content.get('tabindex'), '0')
+    assert.equal(content.get('data-orientation'), 'horizontal')
 
     let items = slots(html, 'carousel-item')
     assert.deepEqual(
@@ -236,31 +221,32 @@ describe('Carousel on the server', () => {
     assert.ok(previous.has('disabled'))
     assert.ok(next.has('disabled'))
     assert.equal(previous.get('type'), 'button')
-    assert.equal(textOf(html, 'carousel-previous'), 'Previous slide')
-    assert.equal(textOf(html, 'carousel-next'), 'Next slide')
+    assert.equal(previous.get('aria-label'), 'Previous slide')
+    assert.equal(next.get('aria-label'), 'Next slide')
 
-    // A hidden probe as wide as the gap lets the browser report a new gap.
-    assert.equal(only(html, 'carousel-gap').get('aria-hidden'), 'true')
-
-    let status = only(html, 'carousel-status')
-    assert.equal(status.get('aria-live'), 'polite')
-    assert.equal(status.get('aria-atomic'), 'true')
-    assert.equal(textOf(html, 'carousel-status', 'div'), '')
+    // The live region joins the root once it runs: the server's page has nothing to announce.
+    assert.equal(slots(html, 'carousel-status').length, 0)
   })
 
   it('counts slides from arrays, fragments and components that render an item', async () => {
     let html = await renderToString(
-      <Carousel aria-labelledby="heading">
-        <CarouselContent>
-          {[1, 2].map((number) => (
-            <CarouselItem key={number}>Invoice {number}</CarouselItem>
-          ))}
-          <Fragment>
-            <Invoice number={3} />
-          </Fragment>
-          <CarouselItem aria-label="Summary">All invoices</CarouselItem>
-        </CarouselContent>
-      </Carousel>,
+      <carousel.Context>
+        <div aria-labelledby="heading" mix={carousel.root()}>
+          <div mix={carousel.content()}>
+            {[1, 2].map((number) => (
+              <div key={number} mix={carousel.item()}>
+                Invoice {number}
+              </div>
+            ))}
+            <Fragment>
+              <Invoice number={3} />
+            </Fragment>
+            <div aria-label="Summary" mix={carousel.item()}>
+              All invoices
+            </div>
+          </div>
+        </div>
+      </carousel.Context>,
     )
 
     assert.equal(only(html, 'carousel').get('aria-labelledby'), 'heading')
@@ -270,40 +256,99 @@ describe('Carousel on the server', () => {
     )
   })
 
-  it('takes the messages for slide names and button labels', async () => {
+  it('names the slides of content your own component renders, from the count you give it', async () => {
+    function SlideList(handle: Handle<{ count?: number }>) {
+      return () => (
+        <div mix={carousel.content({ count: handle.props.count })}>
+          <div mix={carousel.item()}>One</div>
+          <div mix={carousel.item()}>Two</div>
+        </div>
+      )
+    }
+    let names = async (list: RemixNode) =>
+      slots(
+        await renderToString(
+          <carousel.Context>
+            <div aria-label="Invoices" mix={carousel.root()}>
+              {list}
+            </div>
+          </carousel.Context>,
+        ),
+        'carousel-item',
+      ).map((item) => item.get('aria-label'))
+
+    assert.deepEqual(await names(<SlideList count={2} />), ['1 of 2', '2 of 2'])
+    // The Context can't see inside a component, so without a count the names wait for the browser.
+    assert.deepEqual(await names(<SlideList />), [undefined, undefined])
+  })
+
+  it('keeps the counts of nested carousels apart', async () => {
     let html = await renderToString(
-      <Carousel
-        aria-label="Rechnungen"
-        messages={{ slide: (position, count) => `${position} von ${count}` }}
-        dir="ltr"
-        lang="de"
+      <carousel.Context>
+        <div aria-label="Outer" mix={carousel.root()}>
+          <div mix={carousel.content()}>
+            <div mix={carousel.item()}>
+              <carousel.Context>
+                <div aria-label="Inner" mix={carousel.root()}>
+                  <div mix={carousel.content()}>
+                    <div mix={carousel.item()}>A</div>
+                    <div mix={carousel.item()}>B</div>
+                    <div mix={carousel.item()}>C</div>
+                  </div>
+                </div>
+              </carousel.Context>
+            </div>
+            <div mix={carousel.item()}>Two</div>
+          </div>
+        </div>
+      </carousel.Context>,
+    )
+
+    assert.deepEqual(
+      slots(html, 'carousel-item').map((item) => item.get('aria-label')),
+      ['1 of 2', '1 of 3', '2 of 3', '3 of 3', '2 of 2'],
+    )
+  })
+
+  it('takes the messages for slide names and button names, and leaves a name you give', async () => {
+    let html = await renderToString(
+      <carousel.Context
+        messages={{
+          slide: (position, count) => `${position} von ${count}`,
+          previous: 'Vorherige Folie',
+          next: 'Nächste Folie',
+        }}
       >
-        <CarouselContent>
-          <CarouselItem>Eins</CarouselItem>
-          <CarouselItem>Zwei</CarouselItem>
-        </CarouselContent>
-        <CarouselPrevious label="Vorherige Folie" />
-        <CarouselNext label="Nächste Folie" />
-      </Carousel>,
+        <div aria-label="Rechnungen" dir="ltr" lang="de" mix={carousel.root()}>
+          <div mix={carousel.content()}>
+            <div mix={carousel.item()}>Eins</div>
+            <div mix={carousel.item()}>Zwei</div>
+          </div>
+          <button mix={carousel.previous()} />
+          <button aria-label="Weiter" mix={carousel.next()} />
+        </div>
+      </carousel.Context>,
     )
 
     assert.deepEqual(
       slots(html, 'carousel-item').map((item) => item.get('aria-label')),
       ['1 von 2', '2 von 2'],
     )
-    assert.equal(textOf(html, 'carousel-previous'), 'Vorherige Folie')
-    assert.equal(textOf(html, 'carousel-next'), 'Nächste Folie')
+    assert.equal(only(html, 'carousel-previous').get('aria-label'), 'Vorherige Folie')
+    assert.equal(only(html, 'carousel-next').get('aria-label'), 'Weiter')
   })
 
   it('marks every part with the orientation and each slide with its alignment', async () => {
     let html = await renderToString(
-      <Carousel aria-label="Reminders" orientation="vertical" align="start">
-        <CarouselContent>
-          <CarouselItem>One</CarouselItem>
-        </CarouselContent>
-        <CarouselPrevious />
-        <CarouselNext />
-      </Carousel>,
+      <carousel.Context orientation="vertical" align="start">
+        <div aria-label="Reminders" mix={carousel.root()}>
+          <div mix={carousel.content()}>
+            <div mix={carousel.item()}>One</div>
+          </div>
+          <button mix={carousel.previous()} />
+          <button mix={carousel.next()} />
+        </div>
+      </carousel.Context>,
     )
 
     for (let slot of ['carousel', 'carousel-content', 'carousel-item', 'carousel-previous', 'carousel-next']) {
@@ -314,25 +359,29 @@ describe('Carousel on the server', () => {
 
   it('aligns slides in the center by default, as Embla does', async () => {
     let html = await renderToString(
-      <Carousel aria-label="Reminders">
-        <CarouselContent>
-          <CarouselItem>One</CarouselItem>
-        </CarouselContent>
-      </Carousel>,
+      <carousel.Context>
+        <div aria-label="Reminders" mix={carousel.root()}>
+          <div mix={carousel.content()}>
+            <div mix={carousel.item()}>One</div>
+          </div>
+        </div>
+      </carousel.Context>,
     )
 
     assert.equal(only(html, 'carousel-item').get('data-align'), 'center')
   })
 
-  it("passes the caller's attributes to the root, the track and the slides", async () => {
+  it("keeps the caller's own attributes on the elements it renders", async () => {
     let html = await renderToString(
-      <Carousel aria-label="Invoices" id="invoices" class="wide" data-test="root">
-        <CarouselContent class="track" data-test="track">
-          <CarouselItem id="first" data-test="item">
-            One
-          </CarouselItem>
-        </CarouselContent>
-      </Carousel>,
+      <carousel.Context>
+        <section id="invoices" aria-label="Invoices" class="wide" data-test="root" mix={carousel.root()}>
+          <div class="track" data-test="content" mix={carousel.content()}>
+            <div id="first" data-test="item" mix={carousel.item()}>
+              One
+            </div>
+          </div>
+        </section>
+      </carousel.Context>,
     )
 
     let root = only(html, 'carousel')
@@ -340,38 +389,44 @@ describe('Carousel on the server', () => {
     assert.equal(root.get('data-test'), 'root')
     assert.ok(root.get('class')?.split(' ').includes('wide'))
 
-    let track = tags(html).find((tag) => tag.attributes.get('data-test') === 'track')?.attributes
-    assert.ok(track, 'no track')
-    assert.equal(track.get('data-slot'), 'carousel-track')
-    assert.ok(track.get('class')?.split(' ').includes('track'))
+    let content = only(html, 'carousel-content')
+    assert.equal(content.get('data-test'), 'content')
+    assert.ok(content.get('class')?.split(' ').includes('track'))
+    assert.ok(html.includes('<div'))
 
     let item = only(html, 'carousel-item')
     assert.equal(item.get('id'), 'first')
     assert.equal(item.get('data-test'), 'item')
   })
 
-  it('renders the autoplay toggle disabled until the browser runs it', async () => {
+  it('renders the autoplay toggle disabled and named until the browser runs it', async () => {
     let html = await renderToString(
-      <Carousel aria-label="Offers" autoplay>
-        <CarouselContent>
-          <CarouselItem>One</CarouselItem>
-          <CarouselItem>Two</CarouselItem>
-        </CarouselContent>
-        <CarouselAutoplayToggle />
-      </Carousel>,
+      <carousel.Context autoplay>
+        <div aria-label="Offers" mix={carousel.root()}>
+          <div mix={carousel.content()}>
+            <div mix={carousel.item()}>One</div>
+            <div mix={carousel.item()}>Two</div>
+          </div>
+          <button mix={carousel.autoplayToggle()} />
+        </div>
+      </carousel.Context>,
     )
 
     let toggle = only(html, 'carousel-autoplay-toggle')
     assert.ok(toggle.has('disabled'))
-    assert.equal(textOf(html, 'carousel-autoplay-toggle'), 'Stop slide rotation')
+    assert.equal(toggle.get('type'), 'button')
+    assert.equal(toggle.get('aria-label'), 'Stop slide rotation')
+    assert.equal(toggle.get('data-state'), 'playing')
     assert.equal(only(html, 'carousel').has('data-autoplay'), false)
   })
 
   it('renders no slides or snaps for empty content', async () => {
     let html = await renderToString(
-      <Carousel aria-label="Nothing yet">
-        <CarouselContent>{null}</CarouselContent>
-      </Carousel>,
+      <carousel.Context>
+        <div aria-label="Nothing yet" mix={carousel.root()}>
+          <div mix={carousel.content()}>{null}</div>
+        </div>
+      </carousel.Context>,
     )
 
     assert.equal(slots(html, 'carousel-item').length, 0)

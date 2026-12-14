@@ -1,0 +1,8 @@
+{
+  "name": "gesture",
+  "type": "registry:lib",
+  "title": "Pointer drag",
+  "description": "A mixin that tracks one pointer drag on its host and reports it as start, move, end and cancel events, with a threshold, an axis lock, velocity and nested hosts.",
+  "registryDependencies": ["@remixcn/licenses"],
+  "files": [{ "path": "registry/lib/gesture.ts", "type": "registry:lib", "target": "@lib/gesture.ts" }]
+}

@@ -2,6 +2,8 @@ import * as assert from 'remix/assert'
 import { describe } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
+import type { CarouselSelectEvent } from '#remixcn/ui/carousel.tsx'
+
 import { findAccessibilityViolations } from './accessibility.ts'
 import { createCarouselExamples } from './fixtures/carousel/server.tsx'
 import { probe } from './phases.ts'
@@ -92,7 +94,8 @@ function record(carousel: ReturnType<typeof carouselIn>) {
     let recording: Recording = { selections: [], announcements: [], scrollEnds: [], wheels: [], touches: [] }
     root.recording = recording
     root.addEventListener('remixcn:carousel-select', (event) => {
-      if (event.target === root) recording.selections.push([event.index, event.reason])
+      let { index, reason } = event as CarouselSelectEvent
+      if (event.target === root) recording.selections.push([index, reason])
     })
     new MutationObserver(() => {
       if (status.textContent) recording.announcements.push(status.textContent)

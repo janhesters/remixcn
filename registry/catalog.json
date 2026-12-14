@@ -454,8 +454,8 @@
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/examples/carousel-example.tsx",
       "behavior": "https://www.embla-carousel.com/get-started/react",
       "dependsOn": [
-        "button",
-        "icons",
+        "gesture",
+        "state",
         "styles",
         "theme"
       ],
@@ -2232,7 +2232,7 @@
         "react"
       ],
       "target": "registry/lib/gesture.ts",
-      "note": "Not shipped: it ships with its first consuming entry, such as Drawer or Slider, whose registry item then lists it, so each install change lands with its consumer (#1172). One pointer drag on a host element as typed start, move, end and cancel events: pointer capture, a threshold, an axis lock, velocity, cancellation and cleanup. Snapping, reordering, resizing and keys stay with each widget. Nested hosts hand a press to the innermost one that takes it."
+      "note": "Ships with Carousel, its first consuming entry (#1172, #1219). One pointer drag on a host element as typed start, move, end and cancel events: pointer capture, a threshold, an axis lock, velocity, cancellation and cleanup. Snapping, reordering, resizing and keys stay with each widget. Nested hosts hand a press to the innermost one that takes it."
     },
     {
       "name": "civil-date",

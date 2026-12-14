@@ -2,20 +2,21 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { css, Fragment, on, ref } from 'remix/component'
-import type { Handle, Props, RemixElement, RemixNode } from 'remix/component'
+import { attrs, createMixin, css, Fragment, on, ref } from 'remix/component'
+import type { Handle, MixInput, RemixElement, RemixNode } from 'remix/component'
 
-import { ChevronLeftIcon, ChevronRightIcon, Icon } from '#remixcn/lib/icons.tsx'
-import type { IconProps } from '#remixcn/lib/icons.tsx'
-import { mirrorInRtl, visuallyHidden } from '#remixcn/lib/styles.ts'
-import { button } from '#remixcn/ui/button.tsx'
-import type { ButtonOptions } from '#remixcn/ui/button.tsx'
+import { drag, dragCancelType, dragEndType, dragMoveType, dragStartType } from '#remixcn/lib/gesture.ts'
+import type { PointerDragEvent } from '#remixcn/lib/gesture.ts'
+import { createRegistry, defineChangeEvent, registerPart } from '#remixcn/lib/state.ts'
+import type { ChangeEventOf, Registry } from '#remixcn/lib/state.ts'
+import { mergeStyles, mirrorInRtl } from '#remixcn/lib/styles.ts'
 
 // A carousel is a native scroll container with CSS scroll snapping, so it
 // scrolls by touch, trackpad and keyboard before any script runs. In the
-// browser, a small controller in Carousel measures the snap positions,
-// tracks the selected one, and adds the buttons, keys, mouse drag, autoplay
-// and announcements. It replaces Embla, which moves slides with transforms.
+// browser, carousel.Context measures the snap positions, tracks the selected
+// one, and adds the buttons, keys, mouse drag, autoplay and announcements to
+// the elements you render with its role mixins. It replaces Embla, which
+// moves slides with transforms.
 
 export type CarouselOrientation = 'horizontal' | 'vertical'
 export type CarouselAlign = 'start' | 'center' | 'end'
@@ -37,34 +38,26 @@ export type CarouselSelectReason = 'init' | 'user' | 'api' | 'autoplay' | 'layou
  */
 export type CarouselAutoplayState = 'running' | 'paused' | 'stopped'
 
-export const carouselSelectType = 'remixcn:carousel-select' as const
-
 /**
- * Dispatched on the carousel when the selected snap or the number of snaps
- * changes, and once when it starts running in the browser. It bubbles, so
- * check `event.target` when you listen above a nested carousel. It takes the
- * place of Embla's `select`, `init` and `reInit` events.
+ * Tells, from the element with carousel.root(), that the selected snap or
+ * the number of snaps changed, and once that the carousel runs in the
+ * browser. It bubbles, so check `event.target` when you listen above a nested
+ * carousel. The scroll moved already, so `preventDefault()` changes nothing.
+ * It takes the place of Embla's `select`, `init` and `reInit` events.
  */
-export class CarouselSelectEvent extends Event {
-  readonly index: number
-  readonly previousIndex: number
-  readonly snapCount: number
-  readonly reason: CarouselSelectReason
+export const CarouselSelectEvent = defineChangeEvent(
+  'remixcn:carousel-select',
+  (index: number, previousIndex: number, snapCount: number, reason: CarouselSelectReason) => ({
+    index,
+    previousIndex,
+    snapCount,
+    reason,
+  }),
+)
+export type CarouselSelectEvent = ChangeEventOf<typeof CarouselSelectEvent>
 
-  constructor(index: number, previousIndex: number, snapCount: number, reason: CarouselSelectReason) {
-    super(carouselSelectType, { bubbles: true })
-    this.index = index
-    this.previousIndex = previousIndex
-    this.snapCount = snapCount
-    this.reason = reason
-  }
-}
-
-declare global {
-  interface HTMLElementEventMap {
-    [carouselSelectType]: CarouselSelectEvent
-  }
-}
+/** Listens for CarouselSelectEvent on the element it's mixed into and inside it. */
+export const onCarouselSelect = CarouselSelectEvent.on
 
 /** The texts the carousel writes itself. Pass your own to translate them. */
 export interface CarouselMessages {
@@ -72,12 +65,34 @@ export interface CarouselMessages {
   slide(position: number, count: number): string
   /** What the carousel announces after a change that isn't automatic, such as "Slide 2 of 5". */
   selected(first: number, last: number, count: number): string
+  /** The previous button's name when you give it no aria-label. */
+  previous: string
+  /** The next button's name when you give it no aria-label. */
+  next: string
+  /** The autoplay toggle's name while autoplay rotates. */
+  stopRotation: string
+  /** The autoplay toggle's name while autoplay is stopped. */
+  startRotation: string
 }
 
 export const defaultCarouselMessages: CarouselMessages = {
   slide: (position, count) => `${position} of ${count}`,
   selected: (first, last, count) =>
     first === last ? `Slide ${first} of ${count}` : `Slides ${first} to ${last} of ${count}`,
+  previous: 'Previous slide',
+  next: 'Next slide',
+  stopRotation: 'Stop slide rotation',
+  startRotation: 'Start slide rotation',
+}
+
+export interface CarouselContentOptions {
+  /**
+   * The number of slides in the content, for their names on the server, such
+   * as "2 of 5". carousel.Context counts the slides you pass it itself; give
+   * the count where your own component renders the content, since a mixin
+   * never sees its element's children.
+   */
+  count?: number
 }
 
 export interface CarouselAutoplayOptions {
@@ -96,7 +111,7 @@ export interface CarouselScrollOptions {
  * methods do nothing, and no more events fire.
  */
 export interface CarouselApi {
-  /** The carousel element, which dispatches CarouselSelectEvent. */
+  /** The element with carousel.root(), which dispatches CarouselSelectEvent. */
   readonly root: HTMLElement
   readonly connected: boolean
   /** The selected snap, from 0. */
@@ -124,10 +139,10 @@ export interface CarouselApi {
   pause(): void
 }
 
-interface CarouselOptions {
+export interface CarouselContextProps {
   /** Scrolls sideways, or up and down. Up and Down then take the place of Left and Right. */
   orientation?: CarouselOrientation
-  /** Where a snap lines a slide up in the view: its start, its center or its end. */
+  /** Where a snap lines a slide up in the view: its start, its center or its end (defaults to `'center'`, as Embla). */
   align?: CarouselAlign
   /** Lets the buttons, keys, API and autoplay go from the last snap to the first, and back. */
   loop?: boolean
@@ -139,44 +154,85 @@ interface CarouselOptions {
   mouseDrag?: boolean
   /** Receives the API once the carousel runs in the browser. */
   setApi?: (api: CarouselApi) => void
-  /** Translates the slide names and announcements. */
+  /** Translates the slide names, the button names and the announcements. */
   messages?: Partial<CarouselMessages>
+  children?: RemixNode
 }
 
-/** A carousel needs a name: give it aria-label or aria-labelledby. */
-export type CarouselProps = Props<'div'> & CarouselOptions & ({ 'aria-label': string } | { 'aria-labelledby': string })
-
 /**
- * What Carousel gives the parts inside it. A custom part reads it with
- * handle.context.get(Carousel) while it renders, in place of shadcn's
- * useCarousel(). It renders again on every change.
+ * What carousel.Context shares with its parts, and with parts you build on
+ * it, in place of shadcn's useCarousel(). Read it with getCarouselState()
+ * while a part renders: the parts render again on every change.
  */
-export interface CarouselContext {
-  orientation: CarouselOrientation
-  align: CarouselAlign
-  loop: boolean
+export interface CarouselState {
+  readonly orientation: CarouselOrientation
+  readonly align: CarouselAlign
+  readonly loop: boolean
   /** Whether the carousel runs in the browser yet. Until then, its controls are disabled. */
-  ready: boolean
-  selectedIndex: number
-  snapCount: number
+  readonly ready: boolean
+  readonly selectedIndex: number
+  readonly snapCount: number
   /** The slides of the selected snap, by index. */
-  selectedSlides: readonly number[]
-  canScrollPrevious: boolean
-  canScrollNext: boolean
+  readonly selectedSlides: readonly number[]
+  readonly canScrollPrevious: boolean
+  readonly canScrollNext: boolean
   /** Whether the carousel has autoplay. */
-  autoplay: boolean
-  playing: boolean
-  autoplayState: CarouselAutoplayState | undefined
-  messages: CarouselMessages
+  readonly autoplay: boolean
+  readonly playing: boolean
+  readonly autoplayState: CarouselAutoplayState | undefined
+  /** Whether a mouse drags the slides now. */
+  readonly dragging: boolean
+  readonly messages: CarouselMessages
   /** The API, once the carousel runs in the browser. */
-  api: CarouselApi | undefined
+  readonly api: CarouselApi | undefined
   scrollTo(index: number): void
   scrollPrevious(): void
   scrollNext(): void
   play(): void
   pause(): void
-  /** Connects CarouselContent's scroll container. Parts other than CarouselContent don't call it. */
-  connect(viewport: HTMLElement, track: HTMLElement, signal: AbortSignal): void
+}
+
+interface SlidePosition {
+  position: number
+  count: number
+}
+
+interface CarouselInternals extends CarouselState {
+  readonly slides: Registry<true>
+  attachRoot(element: HTMLElement, signal: AbortSignal): void
+  attachContent(element: HTMLElement, signal: AbortSignal): void
+  /** Starts counting the slides of the content's render, for their names before they're in the document. */
+  countSlides(count: number | undefined): void
+  /** The position of a slide: its place among the registered slides, its place in this render, or undefined while unknown. */
+  slidePosition(node: Element | undefined): SlidePosition | undefined
+  /** The drag events of carousel.content(). */
+  dragStart(event: PointerDragEvent): void
+  dragMove(event: PointerDragEvent): void
+  dragEnd(cancelled: boolean): void
+  canDrag(press: PointerEvent): boolean
+  /** Whether a mouse press that may drag is down, so a link's or an image's native drag stays out. */
+  readonly pressed: boolean
+  keyDown(event: KeyboardEvent): void
+  hover(hovered: boolean): void
+  focusEntered(): void
+  focusLeft(): void
+}
+
+const internals = new WeakMap<CarouselState, CarouselInternals>()
+
+interface ContextReader {
+  readonly context: { get(component: any): unknown }
+}
+
+/** The state of the nearest carousel.Context. Throws when `part` sits outside one. */
+export function getCarouselState(handle: ContextReader, part: string): CarouselState {
+  let state = handle.context.get(CarouselContext) as CarouselState | undefined
+  if (!state) throw new Error(`${part} must sit inside carousel.Context`)
+  return state
+}
+
+function inside(handle: ContextReader, part: string) {
+  return internals.get(getCarouselState(handle, part))!
 }
 
 /** A slide's place, measured along the scroll axis from the start of the scrolled content. */
@@ -277,7 +333,7 @@ export function autoplayRuns(conditions: AutoplayConditions): boolean {
 }
 
 const defaultDelay = 4000
-// A mouse moves this far along the axis before a press becomes a drag, so clicks stay clicks.
+// A mouse moves this far before a press becomes a drag, so clicks stay clicks.
 const dragThreshold = 8
 // A drag this long moves on one snap, even when it ends nearer the snap it started from.
 const flickDistance = 24
@@ -302,133 +358,64 @@ const arrowKeyOwners = [
 // A mouse press on these never starts a drag, so fields keep their own pointer behavior.
 const dragExcluded = 'input, textarea, select, option, [contenteditable]:not([contenteditable="false"])'
 
-// A pointerdown in a nested carousel is the inner one's to drag.
-const claimedPresses = new WeakSet<Event>()
+// The status region the root adds once it runs, hidden but read aloud.
+const statusStyle =
+  'position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0'
 
 function clamp(value: number, min: number, max: number) {
   return Math.min(Math.max(value, min), max)
 }
 
-function delayOf(autoplay: CarouselOptions['autoplay']) {
+function delayOf(autoplay: CarouselContextProps['autoplay']) {
   let delay = typeof autoplay === 'object' ? autoplay.delay : undefined
   return delay !== undefined && Number.isFinite(delay) && delay > 0 ? delay : defaultDelay
-}
-
-const space = (steps: number) => `calc(var(--spacing) * ${steps})`
-// Custom properties a caller sets on the carousel, the content, or anywhere above the slides.
-const gap = `var(--carousel-gap, ${space(4)})`
-const perView = 'var(--carousel-slides, 1)'
-
-const rootStyles = css({
-  position: 'relative',
-  '&[data-dragging]': { userSelect: 'none', cursor: 'grabbing' },
-})
-
-const viewportStyles = css({
-  overflow: 'hidden',
-  '&[data-orientation="horizontal"]': {
-    overflowX: 'auto',
-    scrollSnapType: 'x mandatory',
-    // A swipe past the ends doesn't go back in history or scroll the page sideways.
-    overscrollBehaviorX: 'contain',
-  },
-  '&[data-orientation="vertical"]': { overflowY: 'auto', scrollSnapType: 'y mandatory' },
-  // Until the controls run, the scrollbar shows, so a mouse can still scroll.
-  '&[data-ready]': { scrollbarWidth: 'none', '&::-webkit-scrollbar': { display: 'none' } },
-})
-
-const trackStyles = css({
-  display: 'flex',
-  gap,
-  '&[data-orientation="vertical"]': { flexDirection: 'column' },
-})
-
-const itemStyles = css({
-  minWidth: 0,
-  minHeight: 0,
-  flexGrow: 0,
-  flexShrink: 0,
-  // One slide fills the view by default; --carousel-slides fits more, with --carousel-gap between them.
-  flexBasis: `var(--carousel-item-size, calc((100% - (${perView} - 1) * ${gap}) / ${perView}))`,
-  scrollSnapStop: 'always',
-  '&[data-align="start"]': { scrollSnapAlign: 'start' },
-  '&[data-align="center"]': { scrollSnapAlign: 'center' },
-  '&[data-align="end"]': { scrollSnapAlign: 'end' },
-})
-
-const hiddenText = css(visuallyHidden)
-
-// Measures the gap for the carousel's ResizeObserver. It takes no room and adds no gap.
-const gapProbeStyles = css({
-  position: 'absolute',
-  insetBlockStart: 0,
-  insetInlineStart: 0,
-  inlineSize: gap,
-  blockSize: 0,
-  visibility: 'hidden',
-  pointerEvents: 'none',
-})
-
-// The buttons sit outside the slides, before and after them, as in shadcn.
-// They use translate and rotate, so Button's pressed transform still works.
-function navigationStyles(side: 'previous' | 'next') {
-  let inline = side === 'previous' ? 'insetInlineStart' : 'insetInlineEnd'
-  let block = side === 'previous' ? 'top' : 'bottom'
-  return css({
-    position: 'absolute',
-    touchAction: 'manipulation',
-    // Round, as shadcn's cn-carousel-previous and cn-carousel-next.
-    borderRadius: '9999px',
-    '&[data-orientation="horizontal"]': { [inline]: space(-12), insetBlockStart: '50%', translate: '0 -50%' },
-    '&[data-orientation="vertical"]': { [block]: space(-12), left: '50%', translate: '-50% 0', rotate: '90deg' },
-    // The chevrons point the way the slides move. In a column they turn with the button instead.
-    '&[data-orientation="horizontal"] svg': mirrorInRtl,
-  })
-}
-
-const previousStyles = navigationStyles('previous')
-const nextStyles = navigationStyles('next')
-
-interface SlideSlot {
-  position: number
-  count: number
-}
-
-// Hands each direct child of CarouselContent its position, also through a component that renders the item.
-function CarouselSlot(handle: Handle<{ value: SlideSlot; children?: RemixNode }, SlideSlot>) {
-  return () => {
-    handle.context.set(handle.props.value)
-    return handle.props.children
-  }
 }
 
 function isElement(node: unknown): node is RemixElement {
   return typeof node === 'object' && node !== null && '$rmx' in node
 }
 
-// CarouselContent's children in order, with arrays and fragments flattened.
-function childNodes(children: RemixNode): RemixNode[] {
-  let nodes: RemixNode[] = []
-  let visit = (node: unknown) => {
-    if (Array.isArray(node)) return node.forEach(visit)
-    if (node === null || node === undefined || typeof node === 'boolean') return
-    if (isElement(node) && node.type === Fragment) return visit(node.props.children)
-    nodes.push(node as RemixNode)
+// How many elements the content holds, with arrays and fragments flattened: one slide each.
+function countElements(children: unknown): number {
+  if (Array.isArray(children)) return children.reduce((sum: number, child) => sum + countElements(child), 0)
+  if (!isElement(children)) return 0
+  return children.type === Fragment ? countElements(children.props.children) : 1
+}
+
+// The descriptors carousel.content() made, so the Context finds its content among the elements you pass it.
+const contentDescriptors = new WeakSet<object>()
+
+function hasContent(mix: unknown): boolean {
+  if (Array.isArray(mix)) return mix.some(hasContent)
+  return typeof mix === 'object' && mix !== null && contentDescriptors.has(mix)
+}
+
+// The slides of the content in the elements you pass carousel.Context, so the
+// server names them with their count before they're in any document. A
+// content another component renders, or a nested carousel's, isn't in them.
+function slideCount(children: unknown): number | undefined {
+  if (Array.isArray(children)) {
+    for (let child of children) {
+      let count = slideCount(child)
+      if (count !== undefined) return count
+    }
+    return undefined
   }
-  visit(children)
-  return nodes
+  if (!isElement(children) || children.type === CarouselContext) return undefined
+  if (typeof children.type === 'string' && hasContent(children.props.mix)) return countElements(children.props.children)
+  return slideCount(children.props.children)
 }
 
 /**
- * A carousel of slides that scroll natively, with snap points. Name it with
- * aria-label or aria-labelledby. It runs in the browser inside your client
- * entry. Before that, the slides scroll with the system's scrollbar, touch
- * and keys, and the buttons are disabled.
+ * Holds the state the parts of one carousel share: the snaps, the selected
+ * one, autoplay and the API. It renders no element. Its parts run in the
+ * browser inside your client entry. Before that, the slides scroll with the
+ * system's scrollbar, touch and keys, and the buttons are disabled.
  */
-export function Carousel(handle: Handle<CarouselProps, CarouselContext>) {
+function CarouselContext(handle: Handle<CarouselContextProps, CarouselState>) {
   let root: HTMLElement | undefined
   let viewport: HTMLElement | undefined
-  let track: HTMLElement | undefined
+  let status: HTMLElement | undefined
   let ready = false
   let snaps: CarouselSnap[] = []
   let slideList: HTMLElement[] = []
@@ -444,14 +431,16 @@ export function Carousel(handle: Handle<CarouselProps, CarouselContext>) {
   // Whether the engine sends scrollend events.
   let scrollEnds = false
   let announce = false
-  let status = ''
   let settleTimer: ReturnType<typeof setTimeout> | undefined
   let measured: { orientation: CarouselOrientation; align: CarouselAlign; size: string; slides: number } | undefined
 
-  let drag:
-    | { pointerId: number; x: number; y: number; scroll: number; index: number; moved: boolean; stop: AbortController }
-    | undefined
+  // The slides of one render, counted before they're in the document, so the server names them.
+  let renderCount: number | undefined
+  let renderPosition = 0
+
+  let dragFrom: { scroll: number; index: number } | undefined
   let dragging = false
+  let pressed = false
   let restoreSnapping = false
   // Where a finger touched down, until its first moves show which way it scrolls.
   let touchStart: { x: number; y: number } | undefined
@@ -470,6 +459,11 @@ export function Carousel(handle: Handle<CarouselProps, CarouselContext>) {
   let renderedAutoplay: CarouselAutoplayState | undefined
 
   let api: CarouselApi | undefined
+  let slides = createRegistry<true>({ signal: handle.signal })
+
+  let update = () => {
+    if (!handle.signal.aborted) void handle.update()
+  }
 
   let orientation = () => handle.props.orientation ?? 'horizontal'
   let align = () => handle.props.align ?? 'center'
@@ -492,10 +486,10 @@ export function Carousel(handle: Handle<CarouselProps, CarouselContext>) {
   }
 
   function slideElements() {
-    if (!track) return []
-    return [...track.children].filter(
-      (child): child is HTMLElement => child.getAttribute('data-slot') === 'carousel-item',
-    )
+    return slides
+      .entries()
+      .map((entry) => entry.node)
+      .filter((node): node is HTMLElement => node instanceof HTMLElement && node.isConnected)
   }
 
   function measure() {
@@ -546,7 +540,7 @@ export function Carousel(handle: Handle<CarouselProps, CarouselContext>) {
       syncAutoplay(true)
     }
     dispatch(reason)
-    void handle.update()
+    update()
   }
 
   function canScroll(step: -1 | 1) {
@@ -602,11 +596,10 @@ export function Carousel(handle: Handle<CarouselProps, CarouselContext>) {
     select(nearestSnap(snaps, scrollPosition()), reason)
     if (announce) {
       announce = false
-      let slides = snaps[selected]?.slides ?? []
-      let first = (slides[0] ?? 0) + 1
-      let last = (slides[slides.length - 1] ?? 0) + 1
-      status = messages().selected(first, last, slideList.length)
-      void handle.update()
+      let shown = snaps[selected]?.slides ?? []
+      let first = (shown[0] ?? 0) + 1
+      let last = (shown[shown.length - 1] ?? 0) + 1
+      if (status) status.textContent = messages().selected(first, last, slideList.length)
     }
   }
 
@@ -671,11 +664,11 @@ export function Carousel(handle: Handle<CarouselProps, CarouselContext>) {
     if (reason === 'init' || count !== snaps.length || index !== before) {
       dispatch(reason)
       syncAutoplay()
-      void handle.update()
+      update()
     } else if (!sameSnaps(old, snaps)) {
       // Snaps that moved or regrouped their slides, such as after a new
       // alignment, change what the parts show, though no event fires.
-      void handle.update()
+      update()
     }
   }
 
@@ -771,146 +764,139 @@ export function Carousel(handle: Handle<CarouselProps, CarouselContext>) {
     }
   }
 
-  // Layout changes arrive in a ResizeObserver or MutationObserver callback,
+  // Layout changes arrive in a ResizeObserver callback,
   // before the scroll events that the browser's re-snapping sends. Measuring
   // right away keeps those events from meeting the old snaps.
   let measureLayout = () => remeasure('layout')
 
-  function connect(element: HTMLElement, content: HTMLElement, signal: AbortSignal) {
+  let observeSlides: (() => void) | undefined
+  slides.subscribe(() => {
+    observeSlides?.()
+    if (ready && viewport) measureLayout()
+    else update()
+  })
+
+  function attachContent(element: HTMLElement, signal: AbortSignal) {
     viewport = element
-    track = content
     scrollEnds = 'onscrollend' in element
+    let probe = element.ownerDocument.createElement('div')
+    probe.setAttribute('data-slot', 'carousel-gap')
+    probe.setAttribute('aria-hidden', 'true')
+    probe.setAttribute('style', gapProbeStyle)
+    element.append(probe)
     let resizes = new ResizeObserver(measureLayout)
     let watch = () => {
       resizes.disconnect()
       resizes.observe(element)
+      resizes.observe(probe)
       for (let slide of slideElements()) resizes.observe(slide)
-      // A new gap moves the slides without resizing any of them. The probe is as wide as the gap.
-      let probe = content.querySelector(':scope > [data-slot="carousel-gap"]')
-      if (probe) resizes.observe(probe)
     }
-    let mutations = new MutationObserver(() => {
-      watch()
-      measureLayout()
-    })
+    observeSlides = watch
     watch()
-    mutations.observe(content, { childList: true })
 
     element.addEventListener('scroll', onScroll, { passive: true, signal })
     element.addEventListener('scrollend', onScrollEnd, { signal })
     element.addEventListener('wheel', onWheel, { passive: true, signal })
     element.addEventListener('touchstart', onTouchStart, { passive: true, signal })
     element.addEventListener('touchmove', onTouchMove, { passive: true, signal })
-    element.addEventListener('pointerdown', onPointerDown, { signal })
-    element.addEventListener('dragstart', (event) => drag && event.preventDefault(), { signal })
 
     signal.addEventListener('abort', () => {
       resizes.disconnect()
-      mutations.disconnect()
+      probe.remove()
       if (viewport !== element) return
       viewport = undefined
-      track = undefined
+      observeSlides = undefined
       snaps = []
       slideList = []
       pending = undefined
       restoreSnapping = false
+      pressed = false
+      dragFrom = undefined
+      dragging = false
       clearTimeout(settleTimer)
-      endDrag(true)
-      if (!handle.signal.aborted && ready) void handle.update()
+      if (ready) update()
     })
     if (ready) measureLayout()
   }
 
-  function onPointerDown(event: PointerEvent) {
-    if (!live() || handle.props.mouseDrag === false || claimedPresses.has(event)) return
-    if (event.pointerType !== 'mouse' || event.button !== 0 || event.defaultPrevented) return
-    if (event.target instanceof Element && event.target.closest(dragExcluded)) return
-    if (snaps.length < 2) return
-    claimedPresses.add(event)
-
-    endDrag(true)
-    let stop = new AbortController()
-    drag = {
-      pointerId: event.pointerId,
-      x: event.clientX,
-      y: event.clientY,
-      scroll: scrollPosition(),
-      index: selected,
-      moved: false,
-      stop,
-    }
-    let view = event.view ?? window
-    let options = { signal: stop.signal }
-    view.addEventListener('pointermove', onPointerMove, options)
-    view.addEventListener('pointerup', (up) => up.pointerId === drag?.pointerId && endDrag(false), options)
-    view.addEventListener('pointercancel', (cancel) => cancel.pointerId === drag?.pointerId && endDrag(true), options)
-    handle.signal.addEventListener('abort', () => stop.abort(), options)
+  function attachRoot(element: HTMLElement, signal: AbortSignal) {
+    root = element
+    // The live region joins the root once it runs: a mixin adds no child, and the server's page has nothing to say.
+    let region = element.ownerDocument.createElement('div')
+    region.setAttribute('data-slot', 'carousel-status')
+    region.setAttribute('aria-live', 'polite')
+    region.setAttribute('aria-atomic', 'true')
+    region.setAttribute('style', statusStyle)
+    element.append(region)
+    status = region
+    signal.addEventListener('abort', () => {
+      region.remove()
+      if (status === region) status = undefined
+      if (root === element) root = undefined
+    })
   }
 
-  function onPointerMove(event: PointerEvent) {
-    if (!drag || event.pointerId !== drag.pointerId || !viewport) return
-    let along = horizontal() ? event.clientX - drag.x : event.clientY - drag.y
-    let across = horizontal() ? event.clientY - drag.y : event.clientX - drag.x
-
-    if (!drag.moved) {
-      if (Math.abs(along) < dragThreshold) return
-      // A press that moves across the carousel selects text or scrolls the page instead.
-      if (Math.abs(across) > Math.abs(along)) return endDrag(true)
-      drag.moved = true
-      dragging = true
-      pending = undefined
-      clearTimeout(settleTimer)
-      // Snapping would pull every scroll position back to a snap while the mouse moves.
-      viewport.style.setProperty('scroll-snap-type', 'none')
-      restoreSnapping = true
-      viewport.ownerDocument.getSelection()?.removeAllRanges()
-      try {
-        viewport.setPointerCapture(event.pointerId)
-      } catch {
-        // A script's synthetic pointer can't be captured. The window listeners still follow it.
-      }
-      void handle.update()
+  function canDrag(press: PointerEvent) {
+    if (!live() || handle.props.mouseDrag === false || press.pointerType !== 'mouse') return false
+    // A part in a slide that cancels its press keeps it.
+    if (press.defaultPrevented) return false
+    if (press.target instanceof Element && press.target.closest(dragExcluded)) return false
+    if (snaps.length < 2) return false
+    pressed = true
+    let view = press.view ?? window
+    let release = new AbortController()
+    let lift = () => {
+      pressed = false
+      release.abort()
     }
+    view.addEventListener('pointerup', lift, { capture: true, signal: release.signal })
+    view.addEventListener('pointercancel', lift, { capture: true, signal: release.signal })
+    return true
+  }
 
-    event.preventDefault()
+  function dragStart(event: PointerDragEvent) {
+    if (!viewport || !live()) return
+    dragFrom = { scroll: scrollPosition(), index: selected }
+    dragging = true
+    pending = undefined
+    clearTimeout(settleTimer)
+    // Snapping would pull every scroll position back to a snap while the mouse moves.
+    viewport.style.setProperty('scroll-snap-type', 'none')
+    restoreSnapping = true
+    viewport.ownerDocument.getSelection()?.removeAllRanges()
+    // The move that crosses the threshold starts the drag, and it moves the slides too.
+    dragMove(event)
+    update()
+  }
+
+  function dragMove(event: PointerDragEvent) {
+    if (!dragFrom || !viewport) return
+    event.pointerEvent?.preventDefault()
+    let along = horizontal() ? event.deltaX : event.deltaY
     let sign = horizontal() && direction() === 'rtl' ? -1 : 1
-    scrollViewport(drag.scroll - along * sign, 'instant')
+    scrollViewport(dragFrom.scroll - along * sign, 'instant')
   }
 
-  function endDrag(cancelled: boolean) {
-    let ended = drag
-    drag = undefined
-    if (!ended) return
-    ended.stop.abort()
-    if (!ended.moved) return
+  function dragEnd(cancelled: boolean) {
+    pressed = false
+    let from = dragFrom
+    dragFrom = undefined
+    if (!from) return
     dragging = false
     // Removed in the middle of a drag: there's nothing left to snap.
     if (!live() || !viewport) return
 
-    // The click that ends a drag doesn't follow a link or press a button in a slide.
-    let swallow = new AbortController()
-    viewport.addEventListener(
-      'click',
-      (event) => {
-        event.preventDefault()
-        event.stopPropagation()
-        swallow.abort()
-      },
-      { capture: true, signal: swallow.signal },
-    )
-    setTimeout(() => swallow.abort(), 0)
-
     let position = scrollPosition()
-    let moved = position - ended.scroll
+    let moved = position - from.scroll
     let index = nearestSnap(snaps, position)
-    if (!cancelled && index === ended.index && Math.abs(moved) > flickDistance) {
-      index = clamp(ended.index + Math.sign(moved), 0, snaps.length - 1)
+    if (!cancelled && index === from.index && Math.abs(moved) > flickDistance) {
+      index = clamp(from.index + Math.sign(moved), 0, snaps.length - 1)
     }
     scrollToSnap(index, 'user')
-    void handle.update()
+    update()
   }
 
-  function onKeyDown(event: KeyboardEvent) {
+  function keyDown(event: KeyboardEvent) {
     if (!live() || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
     let delta = carouselKeyStep(event.key, orientation(), direction())
     if (!delta) return
@@ -947,7 +933,7 @@ export function Carousel(handle: Handle<CarouselProps, CarouselContext>) {
       clearTimeout(timer)
       timer = setTimeout(advance, delayOf(handle.props.autoplay))
     }
-    if (state !== renderedAutoplay && ready && !handle.signal.aborted) void handle.update()
+    if (state !== renderedAutoplay && ready) update()
   }
 
   // Autoplay moves on one snap, and back to the first after the last, as
@@ -973,37 +959,6 @@ export function Carousel(handle: Handle<CarouselProps, CarouselContext>) {
     playing = false
     syncAutoplay()
   }
-
-  let rootEvents = [
-    on<HTMLDivElement, 'keydown'>('keydown', onKeyDown),
-    on<HTMLDivElement, 'pointerenter'>('pointerenter', (event) => {
-      if (event.pointerType === 'touch') return
-      hovered = true
-      syncAutoplay()
-    }),
-    on<HTMLDivElement, 'pointerleave'>('pointerleave', () => {
-      hovered = false
-      syncAutoplay()
-    }),
-    on<HTMLDivElement, 'focusin'>('focusin', () => {
-      focused = true
-      syncAutoplay()
-    }),
-    // Focus may move inside the carousel, or the focused element may be removed. Decide once it settles.
-    on<HTMLDivElement, 'focusout'>('focusout', () => {
-      queueMicrotask(() => {
-        let element = root
-        focused = Boolean(element && element.contains(element.ownerDocument.activeElement))
-        syncAutoplay()
-      })
-    }),
-    ref<HTMLDivElement>((node, signal) => {
-      root = node
-      signal.addEventListener('abort', () => {
-        if (root === node) root = undefined
-      })
-    }),
-  ]
 
   function createApi(element: HTMLElement): CarouselApi {
     return {
@@ -1079,34 +1034,113 @@ export function Carousel(handle: Handle<CarouselProps, CarouselContext>) {
     handle.signal.addEventListener('abort', () => {
       clearTimeout(timer)
       clearTimeout(settleTimer)
-      endDrag(true)
     })
 
     remeasure('init')
     api = createApi(element)
     handle.props.setApi?.(api)
     syncAutoplay()
-    void handle.update()
+    update()
   }
 
-  return () => {
-    let {
-      orientation: _orientation,
-      align: _align,
-      loop = false,
-      startIndex: _startIndex,
-      autoplay,
-      mouseDrag: _mouseDrag,
-      setApi: _setApi,
-      messages: _messages,
-      children,
-      mix,
-      ...props
-    } = handle.props
+  let state: CarouselInternals = {
+    get orientation() {
+      return orientation()
+    },
+    get align() {
+      return align()
+    },
+    get loop() {
+      return Boolean(handle.props.loop)
+    },
+    get ready() {
+      return ready
+    },
+    get selectedIndex() {
+      return selected
+    },
+    get snapCount() {
+      return snaps.length
+    },
+    get selectedSlides() {
+      return snaps[selected]?.slides ?? []
+    },
+    get canScrollPrevious() {
+      return canScroll(-1)
+    },
+    get canScrollNext() {
+      return canScroll(1)
+    },
+    get autoplay() {
+      return autoplayEnabled
+    },
+    get playing() {
+      return playing
+    },
+    get autoplayState() {
+      return autoplayState()
+    },
+    get dragging() {
+      return dragging
+    },
+    get messages() {
+      return messages()
+    },
+    get api() {
+      return api
+    },
+    get pressed() {
+      return pressed
+    },
+    slides,
+    scrollTo: (index) => scrollToSnap(index, 'user'),
+    scrollPrevious: () => step(-1, 'user'),
+    scrollNext: () => step(1, 'user'),
+    play,
+    pause,
+    attachRoot,
+    attachContent,
+    countSlides(count) {
+      renderPosition = 0
+      if (count !== undefined) renderCount = count
+    },
+    slidePosition(node) {
+      renderPosition++
+      let entries = slides.entries()
+      let index = node ? entries.findIndex((entry) => entry.node === node) : -1
+      if (index >= 0) return { position: index + 1, count: entries.length }
+      if (renderCount === undefined || renderPosition > renderCount) return undefined
+      return { position: renderPosition, count: renderCount }
+    },
+    canDrag,
+    dragStart,
+    dragMove,
+    dragEnd,
+    keyDown,
+    hover(next) {
+      hovered = next
+      syncAutoplay()
+    },
+    focusEntered() {
+      focused = true
+      syncAutoplay()
+    },
+    focusLeft() {
+      // Focus may move inside the carousel, or the focused element may be removed. Decide once it settles.
+      queueMicrotask(() => {
+        let element = root
+        focused = Boolean(element && element.contains(element.ownerDocument.activeElement))
+        syncAutoplay()
+      })
+    },
+  }
+  internals.set(state, state)
+  handle.context.set(state)
 
+  return () => {
     // Turning autoplay on later starts it, as it starts on the first render.
-    if (Boolean(autoplay) !== autoplayEnabled) {
-      autoplayEnabled = Boolean(autoplay)
+    if (Boolean(handle.props.autoplay) !== autoplayEnabled) {
+      autoplayEnabled = Boolean(handle.props.autoplay)
       playing = autoplayEnabled
       handle.queueTask(() => syncAutoplay(true))
     }
@@ -1115,245 +1149,331 @@ export function Carousel(handle: Handle<CarouselProps, CarouselContext>) {
       handle.queueTask(() => remeasure('layout'))
     }
     if (!ready) handle.queueTask(init)
-
-    let state = autoplayState()
-    renderedAutoplay = state
-    let context: CarouselContext = {
-      orientation: orientation(),
-      align: align(),
-      loop,
-      ready,
-      selectedIndex: selected,
-      snapCount: snaps.length,
-      selectedSlides: snaps[selected]?.slides ?? [],
-      canScrollPrevious: canScroll(-1),
-      canScrollNext: canScroll(1),
-      autoplay: autoplayEnabled,
-      playing,
-      autoplayState: state,
-      messages: messages(),
-      api,
-      scrollTo: (index) => scrollToSnap(index, 'user'),
-      scrollPrevious: () => step(-1, 'user'),
-      scrollNext: () => step(1, 'user'),
-      play,
-      pause,
-      connect,
-    }
-    handle.context.set(context)
-
-    return (
-      <div
-        role="region"
-        aria-roledescription="carousel"
-        data-slot="carousel"
-        {...props}
-        data-orientation={orientation()}
-        data-ready={ready ? 'true' : undefined}
-        data-autoplay={state}
-        data-dragging={dragging ? 'true' : undefined}
-        mix={[rootStyles, mix, rootEvents]}
-      >
-        {children}
-        <div data-slot="carousel-status" aria-live="polite" aria-atomic="true" mix={hiddenText}>
-          {status}
-        </div>
-      </div>
-    )
+    renderedAutoplay = autoplayState()
+    renderCount = slideCount(handle.props.children)
+    return handle.props.children
   }
 }
 
+const space = (steps: number) => `calc(var(--spacing) * ${steps})`
+// Custom properties a caller sets on the carousel, the content, or anywhere above the slides.
+const gap = `var(--carousel-gap, ${space(4)})`
+
+// The gap probe the content adds once it runs: as wide as the gap the slides
+// get, wherever it's set, so its ResizeObserver sees a new gap that moves the
+// slides without resizing any of them. It takes no room and adds no gap.
+const gapProbeStyle = `position:absolute;inset-block-start:0;inset-inline-start:0;inline-size:${gap};block-size:0;visibility:hidden;pointer-events:none`
+const perView = 'var(--carousel-slides, 1)'
+
+const rootRule = css({
+  position: 'relative',
+  '&[data-dragging]': { userSelect: 'none', cursor: 'grabbing' },
+})
+
+const rootRole = createMixin<HTMLElement>((handle) => () => {
+  let state = inside(handle, 'carousel.root()')
+  return (
+    <handle.element
+      role="region"
+      aria-roledescription="carousel"
+      data-orientation={state.orientation}
+      data-ready={state.ready ? 'true' : undefined}
+      data-autoplay={state.autoplayState}
+      data-dragging={state.dragging ? 'true' : undefined}
+      mix={[
+        attrs({ 'data-slot': 'carousel' }),
+        on('keydown', (event) => inside(handle, 'carousel.root()').keyDown(event)),
+        on('pointerenter', (event) => {
+          if (event.pointerType !== 'touch') inside(handle, 'carousel.root()').hover(true)
+        }),
+        on('pointerleave', () => inside(handle, 'carousel.root()').hover(false)),
+        on('focusin', () => inside(handle, 'carousel.root()').focusEntered()),
+        on('focusout', () => inside(handle, 'carousel.root()').focusLeft()),
+        ref((node, signal) => inside(handle, 'carousel.root()').attachRoot(node, signal)),
+      ]}
+    />
+  )
+})
+
 /**
- * The scroll container and the row or column of slides inside it. Its props
- * go to the row, as in shadcn: give a vertical carousel's content a height.
- * The scroll container takes keyboard focus, so the arrows reach it.
+ * Makes your element the carousel: a region with
+ * `aria-roledescription="carousel"`, which takes the arrow keys and holds
+ * the buttons beside the slides. Name it with aria-label or aria-labelledby.
+ * Once it runs, it adds a live region that announces the slides a change
+ * you made shows.
  */
-export function CarouselContent(handle: Handle<Props<'div'>>) {
-  let viewportRef = ref<HTMLDivElement>((node, signal) => {
-    let content = node.firstElementChild
-    let carousel = handle.context.get(Carousel) as CarouselContext | undefined
-    if (carousel && content instanceof HTMLElement) carousel.connect(node, content, signal)
-  })
-
-  return () => {
-    let carousel = handle.context.get(Carousel) as CarouselContext | undefined
-    let { children, mix, ...props } = handle.props
-    let orientation = carousel?.orientation ?? 'horizontal'
-    let nodes = childNodes(children)
-    let count = nodes.filter(isElement).length
-    let position = 0
-
-    return (
-      <div
-        data-slot="carousel-content"
-        data-orientation={orientation}
-        data-ready={carousel?.ready ? 'true' : undefined}
-        tabIndex={0}
-        mix={[viewportStyles, viewportRef]}
-      >
-        <div data-slot="carousel-track" data-orientation={orientation} {...props} mix={[trackStyles, mix]}>
-          {nodes.map((node) => {
-            if (!isElement(node)) return node
-            position++
-            let key = node.key === undefined || node.key === null ? `#${position}` : String(node.key)
-            return (
-              <CarouselSlot key={key} value={{ position, count }}>
-                {node}
-              </CarouselSlot>
-            )
-          })}
-          <div data-slot="carousel-gap" aria-hidden="true" mix={gapProbeStyles} />
-        </div>
-      </div>
-    )
-  }
+function root(): MixInput<HTMLElement> {
+  return [rootRule, rootRole()]
 }
 
+const contentRule = css({
+  display: 'flex',
+  gap,
+  overflow: 'hidden',
+  '&[data-orientation="horizontal"]': {
+    overflowX: 'auto',
+    scrollSnapType: 'x mandatory',
+    // A swipe past the ends doesn't go back in history or scroll the page sideways.
+    overscrollBehaviorX: 'contain',
+  },
+  '&[data-orientation="vertical"]': { flexDirection: 'column', overflowY: 'auto', scrollSnapType: 'y mandatory' },
+  // Until the controls run, the scrollbar shows, so a mouse can still scroll.
+  '&[data-ready]': { scrollbarWidth: 'none', '&::-webkit-scrollbar': { display: 'none' } },
+})
+
+const contentRole = createMixin<HTMLElement, [options: CarouselContentOptions]>((handle) => (options) => {
+  let state = inside(handle, 'carousel.content()')
+  state.countSlides(options.count)
+  return (
+    <handle.element
+      tabIndex={0}
+      data-orientation={state.orientation}
+      data-ready={state.ready ? 'true' : undefined}
+      mix={[
+        attrs({ 'data-slot': 'carousel-content' }),
+        ref((node, signal) => inside(handle, 'carousel.content()').attachContent(node, signal)),
+        drag({
+          axis: state.orientation === 'horizontal' ? 'x' : 'y',
+          threshold: dragThreshold,
+          canStart: (press) => inside(handle, 'carousel.content()').canDrag(press),
+        }),
+        on(dragStartType, (event) => inside(handle, 'carousel.content()').dragStart(event)),
+        on(dragMoveType, (event) => inside(handle, 'carousel.content()').dragMove(event)),
+        on(dragEndType, () => inside(handle, 'carousel.content()').dragEnd(false)),
+        on(dragCancelType, () => inside(handle, 'carousel.content()').dragEnd(true)),
+        // A link or an image a mouse press waits on doesn't start the browser's own drag.
+        on('dragstart', (event) => {
+          if (inside(handle, 'carousel.content()').pressed) event.preventDefault()
+        }),
+      ]}
+    />
+  )
+})
+
 /**
- * One slide: a group named by its position, such as "2 of 5", unless you
- * give it an aria-label. Put one in each child of CarouselContent.
- * `data-selected` marks the slides of the selected snap.
+ * Makes your element, such as a `<div>`, the scroll container and the row or
+ * column of slides: give a vertical carousel's content a height. It takes
+ * keyboard focus, so the arrows and the browser's own scroll keys reach it.
+ * Where your own component renders it, give it the slides' `count`.
  */
-export function CarouselItem(handle: Handle<Props<'div'>>) {
+function content(options: CarouselContentOptions = {}): MixInput<HTMLElement> {
+  let role = contentRole(options)
+  contentDescriptors.add(role)
+  return [contentRule, role]
+}
+
+const itemRule = css({
+  minWidth: 0,
+  minHeight: 0,
+  flexGrow: 0,
+  flexShrink: 0,
+  // One slide fills the view by default; --carousel-slides fits more, with --carousel-gap between them.
+  flexBasis: `var(--carousel-item-size, calc((100% - (${perView} - 1) * ${gap}) / ${perView}))`,
+  scrollSnapStop: 'always',
+  '&[data-align="start"]': { scrollSnapAlign: 'start' },
+  '&[data-align="center"]': { scrollSnapAlign: 'center' },
+  '&[data-align="end"]': { scrollSnapAlign: 'end' },
+})
+
+const itemRole = createMixin<HTMLElement>((handle) => {
+  let node: HTMLElement | undefined
+  handle.addEventListener('insert', (event) => (node = event.node))
+  handle.addEventListener('remove', () => (node = undefined))
+
   return () => {
-    let carousel = handle.context.get(Carousel) as CarouselContext | undefined
-    let slot = handle.context.get(CarouselSlot) as SlideSlot | undefined
-    let { mix, ...props } = handle.props
-    let messages = carousel?.messages ?? defaultCarouselMessages
-    let selected = Boolean(slot && carousel?.ready && carousel.selectedSlides.includes(slot.position - 1))
+    let state = inside(handle, 'carousel.item()')
+    let place = state.slidePosition(node)
+    let selected = place !== undefined && state.ready && state.selectedSlides.includes(place.position - 1)
 
     return (
-      <div
+      <handle.element
         role="group"
         aria-roledescription="slide"
-        aria-label={slot ? messages.slide(slot.position, slot.count) : undefined}
-        data-slot="carousel-item"
-        data-orientation={carousel?.orientation ?? 'horizontal'}
-        data-align={carousel?.align ?? 'center'}
+        data-orientation={state.orientation}
+        data-align={state.align}
         data-selected={selected ? 'true' : undefined}
-        {...props}
-        mix={[itemStyles, mix]}
+        mix={[
+          attrs({
+            'data-slot': 'carousel-item',
+            'aria-label': place ? state.messages.slide(place.position, place.count) : undefined,
+          }),
+          registerPart(state.slides, true),
+        ]}
       />
     )
   }
+})
+
+/**
+ * Makes your element, such as a `<div>`, one slide: a group named by its
+ * position, such as "2 of 5", unless you give it an aria-label. Put each one
+ * straight in the content. `data-selected` marks the slides of the selected
+ * snap.
+ */
+function item(): MixInput<HTMLElement> {
+  return [itemRule, itemRole()]
 }
 
-export interface CarouselButtonProps extends Props<'button'>, Omit<ButtonOptions, 'focusableWhenDisabled'> {
-  /** The button's name, hidden but read aloud. Your children replace the icon and the name. */
-  label?: string
+// The buttons sit outside the slides, before and after them, as in shadcn.
+// They use translate and rotate, so Button's pressed transform still works.
+function navigationRule(side: 'previous' | 'next') {
+  let inline = side === 'previous' ? 'insetInlineStart' : 'insetInlineEnd'
+  let block = side === 'previous' ? 'top' : 'bottom'
+  return css({
+    position: 'absolute',
+    touchAction: 'manipulation',
+    // Round, as shadcn's cn-carousel-previous and cn-carousel-next.
+    borderRadius: '9999px',
+    '&[data-orientation="horizontal"]': { [inline]: space(-12), insetBlockStart: '50%', translate: '0 -50%' },
+    '&[data-orientation="vertical"]': { [block]: space(-12), left: '50%', translate: '-50% 0', rotate: '90deg' },
+    // The chevrons point the way the slides move. In a column they turn with the button instead.
+    '&[data-orientation="horizontal"] svg': mirrorInRtl,
+  })
 }
 
-function navigationButton(side: 'previous' | 'next') {
-  let slot = side === 'previous' ? 'carousel-previous' : 'carousel-next'
-  let defaultLabel = side === 'previous' ? 'Previous slide' : 'Next slide'
-  let styles = side === 'previous' ? previousStyles : nextStyles
-  let Chevron = side === 'previous' ? ChevronLeftIcon : ChevronRightIcon
+function navigationRole(side: 'previous' | 'next') {
+  let part = side === 'previous' ? 'carousel.previous()' : 'carousel.next()'
+  return createMixin<HTMLButtonElement>((handle) => (props) => {
+    let state = inside(handle, part)
+    let enabled = state.ready && (side === 'previous' ? state.canScrollPrevious : state.canScrollNext)
+    // At an end the button stays focusable, so focus doesn't drop to the page.
+    let atEnd = state.ready && !enabled
 
-  return function CarouselNavigation(handle: Handle<CarouselButtonProps>) {
-    let carousel: CarouselContext | undefined
-    let click = on<HTMLButtonElement, 'click'>('click', () =>
-      side === 'previous' ? carousel?.scrollPrevious() : carousel?.scrollNext(),
+    return (
+      <handle.element
+        disabled={Boolean(props.disabled) || !state.ready}
+        aria-disabled={atEnd ? 'true' : props['aria-disabled']}
+        data-orientation={state.orientation}
+        mix={[
+          attrs({
+            type: 'button',
+            'data-slot': `carousel-${side}`,
+            'aria-label': side === 'previous' ? state.messages.previous : state.messages.next,
+          }),
+          on('click', (event) => {
+            if (event.defaultPrevented || event.currentTarget.getAttribute('aria-disabled') === 'true') return
+            let current = inside(handle, part)
+            if (side === 'previous') current.scrollPrevious()
+            else current.scrollNext()
+          }),
+        ]}
+      />
     )
-
-    return () => {
-      carousel = handle.context.get(Carousel) as CarouselContext | undefined
-      let {
-        label = defaultLabel,
-        variant = 'outline',
-        size = 'icon-sm',
-        disabled,
-        children,
-        mix,
-        ...props
-      } = handle.props
-      let enabled = Boolean(
-        carousel?.ready && (side === 'previous' ? carousel.canScrollPrevious : carousel.canScrollNext),
-      )
-
-      return (
-        <button
-          data-slot={slot}
-          data-orientation={carousel?.orientation ?? 'horizontal'}
-          {...props}
-          // At an end the button stays focusable, so focus doesn't drop to the page.
-          disabled={disabled || !enabled}
-          mix={[button({ variant, size, focusableWhenDisabled: true }), styles, mix, click]}
-        >
-          {children ?? [
-            <Chevron key="icon" />,
-            <span key="label" mix={hiddenText}>
-              {label}
-            </span>,
-          ]}
-        </button>
-      )
-    }
-  }
+  })
 }
 
-/** Scrolls to the previous snap. It sits before the slides, outside them, and is disabled at the first snap unless the carousel loops. */
-export const CarouselPrevious = navigationButton('previous')
+const previousRule = navigationRule('previous')
+const nextRule = navigationRule('next')
+const previousRole = navigationRole('previous')
+const nextRole = navigationRole('next')
 
-/** Scrolls to the next snap. It sits after the slides, outside them, and is disabled at the last snap unless the carousel loops. */
-export const CarouselNext = navigationButton('next')
-
-function PauseIcon(handle: Handle<IconProps>) {
-  return () => (
-    <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
-      <path d="M8.5 5.5v13M15.5 5.5v13" />
-    </Icon>
-  )
-}
-
-function PlayIcon(handle: Handle<IconProps>) {
-  return () => (
-    <Icon label={handle.props.label} data-icon={handle.props['data-icon']}>
-      <path d="M7.5 5v14l11-7Z" />
-    </Icon>
-  )
-}
-
-export interface CarouselAutoplayToggleProps extends Props<'button'>, ButtonOptions {
-  /** The name while autoplay rotates. */
-  stopLabel?: string
-  /** The name while autoplay is stopped. */
-  startLabel?: string
+/**
+ * Makes your native button scroll to the previous snap. It sits before the
+ * slides, outside them, and is aria-disabled at the first snap unless the
+ * carousel loops. It's named "Previous slide" unless you give it an
+ * aria-label: put the chevron in it.
+ */
+function previous(): MixInput<HTMLButtonElement> {
+  return [previousRule, previousRole()]
 }
 
 /**
- * Stops and starts autoplay: the rotation control that WCAG's Pause, Stop,
- * Hide asks for. Place it where you like inside the carousel. It's disabled
- * without autoplay, and until the carousel runs in the browser.
+ * Makes your native button scroll to the next snap. It sits after the
+ * slides, outside them, and is aria-disabled at the last snap unless the
+ * carousel loops. It's named "Next slide" unless you give it an aria-label:
+ * put the chevron in it.
  */
-export function CarouselAutoplayToggle(handle: Handle<CarouselAutoplayToggleProps>) {
-  let carousel: CarouselContext | undefined
-  let click = on<HTMLButtonElement, 'click'>('click', () => (carousel?.playing ? carousel.pause() : carousel?.play()))
+function next(): MixInput<HTMLButtonElement> {
+  return [nextRule, nextRole()]
+}
 
-  return () => {
-    carousel = handle.context.get(Carousel) as CarouselContext | undefined
-    let {
-      stopLabel = 'Stop slide rotation',
-      startLabel = 'Start slide rotation',
-      variant = 'outline',
-      size = 'icon-sm',
-      focusableWhenDisabled,
-      disabled,
-      mix,
-      ...props
-    } = handle.props
-    let playing = carousel?.playing ?? false
+// The pause and play marks, Lucide-style strokes as a CSS mask, so the toggle needs no icon child.
+function strokeMask(path: string): string {
+  let svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='${path}'/></svg>`
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}") center / contain no-repeat`
+}
 
-    return (
-      <button
-        data-slot="carousel-autoplay-toggle"
-        data-state={playing ? 'playing' : 'stopped'}
-        {...props}
-        disabled={disabled || !carousel?.ready || !carousel.autoplay}
-        mix={[button({ variant, size, focusableWhenDisabled }), mix, click]}
-      >
-        {playing ? <PauseIcon /> : <PlayIcon />}
-        <span mix={hiddenText}>{playing ? stopLabel : startLabel}</span>
-      </button>
-    )
-  }
+const pauseMark = strokeMask('M8.5 5.5v13M15.5 5.5v13')
+const playMark = strokeMask('M7.5 5v14l11-7Z')
+
+const toggleRule = css(
+  mergeStyles({
+    '&::before': {
+      content: '""',
+      display: 'block',
+      flexShrink: 0,
+      boxSizing: 'border-box',
+      width: '1rem',
+      height: '1rem',
+      backgroundColor: 'currentColor',
+      mask: playMark,
+    },
+    '&[data-state="playing"]::before': { mask: pauseMark },
+    // Forced colors paint backgrounds with the canvas, so the marks draw with borders in the text color there:
+    // pause as two bars, and play as a chevron toward the right.
+    '@media (forced-colors: active)': {
+      '&::before': {
+        mask: 'none',
+        backgroundColor: 'transparent',
+        width: '0.5rem',
+        height: '0.5rem',
+        borderStyle: 'solid',
+        borderColor: 'CanvasText',
+        borderWidth: '2px 2px 0 0',
+        rotate: '45deg',
+        translate: '-0.125rem 0',
+      },
+      '&[data-state="playing"]::before': {
+        width: '0.625rem',
+        height: '0.875rem',
+        borderWidth: '0 2px',
+        rotate: '0deg',
+        translate: 'none',
+      },
+    },
+  }),
+)
+
+const toggleRole = createMixin<HTMLButtonElement>((handle) => (props) => {
+  let state = inside(handle, 'carousel.autoplayToggle()')
+  let playing = state.playing
+
+  return (
+    <handle.element
+      aria-label={playing ? state.messages.stopRotation : state.messages.startRotation}
+      data-state={playing ? 'playing' : 'stopped'}
+      disabled={Boolean(props.disabled) || !state.ready || !state.autoplay}
+      mix={[
+        attrs({ type: 'button', 'data-slot': 'carousel-autoplay-toggle' }),
+        on('click', (event) => {
+          if (event.defaultPrevented || event.currentTarget.getAttribute('aria-disabled') === 'true') return
+          let current = inside(handle, 'carousel.autoplayToggle()')
+          if (current.playing) current.pause()
+          else current.play()
+        }),
+      ]}
+    />
+  )
+})
+
+/**
+ * Makes your native button stop and start autoplay: the rotation control
+ * that WCAG's Pause, Stop, Hide asks for. It draws its own pause or play
+ * mark and names itself, so leave it empty. Place it anywhere inside the
+ * carousel. It's disabled without autoplay, and until the carousel runs in
+ * the browser.
+ */
+function autoplayToggle(): MixInput<HTMLButtonElement> {
+  return [toggleRule, toggleRole()]
+}
+
+/** Carousel's Context and role mixins. */
+export const carousel = {
+  Context: CarouselContext,
+  root,
+  content,
+  item,
+  previous,
+  next,
+  autoplayToggle,
 }
