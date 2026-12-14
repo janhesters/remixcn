@@ -297,7 +297,7 @@ describe('the component pages', () => {
 
     for (let name of ['Installation', 'Usage', 'API reference', 'Keyboard and focus', 'Forms', 'Source and credits'])
       assert.ok(await page.getByRole('heading', { level: 2, name }).isVisible(), name)
-    assert.ok(await page.getByRole('heading', { level: 3, name: 'SelectTrigger' }).isVisible())
+    assert.ok(await page.getByRole('heading', { level: 3, name: 'SelectChangeEvent' }).isVisible())
     assert.ok(await page.getByText('npx shadcn@latest add @remixcn/select @remixcn/field').first().isVisible())
 
     let examples = pages.find((candidate) => candidate.reference?.name === 'select')!.reference!.examples

@@ -308,14 +308,16 @@ describe('the preset icons', () => {
     assert.deepEqual(problems, [])
   })
 
-  it('draw the components’ own icons, such as Select’s chevron, in the preset’s library, as an installed app does', async (t) => {
+  it('draw the components’ own icons, such as Combobox’s chevron, in the preset’s library, as an installed app does', async (t) => {
     let { page, problems } = await open(t, canvas01)
     let frame = page.mainFrame()
     for (let library of libraries) {
       await page.goto(`${canvas01}?preset=${code({ iconLibrary: library })}`)
       await frame.locator('html[data-ready]').waitFor({ state: 'attached', timeout: 30_000 })
       await until(() => frame.locator('html').getAttribute('data-preset-icon-library'), library, library)
-      let chevron = frame.locator('[data-slot="select-icon"] svg[data-preset-component-icon="chevron-down"]').first()
+      let chevron = frame
+        .locator('[data-slot="combobox-trigger"] svg[data-preset-component-icon="chevron-down"]')
+        .first()
       await chevron.waitFor({ state: 'attached' })
       let painted = await chevron.evaluate((svg) =>
         [...svg.children]

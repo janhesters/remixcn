@@ -29,7 +29,9 @@ describe('the charts gallery’s add commands', () => {
 
   it('names an item once, without one that another named item installs', () => {
     assert.deepEqual(
-      chartInstalls(["import { Select } from '#remixcn/ui/select.tsx'\nimport { Icon } from '#remixcn/lib/icons.tsx'"]),
+      chartInstalls([
+        "import { select } from '#remixcn/ui/select.tsx'\nimport { indicator } from '#remixcn/lib/styles.ts'",
+      ]),
       ['select'],
     )
     assert.deepEqual(

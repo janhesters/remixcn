@@ -1,4 +1,4 @@
-import type { Page as BrowserPage } from 'playwright'
+import type { Locator, Page as BrowserPage } from 'playwright'
 import * as assert from 'remix/assert'
 import { describe } from 'remix/test'
 import type { TestContext } from 'remix/test'
@@ -77,14 +77,38 @@ function value(page: Page, title: string, index = 0) {
  */
 function content(page: Page, title: string, index = 0) {
   let control = `(//*[@data-example="${title}"]//*[@data-slot="select-trigger"])[${index + 1}]/@aria-controls`
-  return page.locator(`xpath=//*[@data-slot="select-content"][*[@data-slot="select-list"]/@id = ${control}]`)
+  return page.locator(`xpath=//*[@data-slot="select-content"][@id = ${control}]`)
 }
 
 /** A CSS selector of the list `content()` finds, for the helpers that take one. */
 async function contentSelector(page: Page, title: string, index = 0) {
   let id = await trigger(page, title, index).getAttribute('aria-controls')
   assert.ok(id, `${title} names no list`)
-  return `[data-slot="select-content"]:has(> [id="${id}"])`
+  return `[data-slot="select-content"][id="${id}"]`
+}
+
+/** Where the text inside an element shows, such as an option's label. */
+function textBox(element: Locator) {
+  return element.evaluate((node) => {
+    let range = node.ownerDocument.createRange()
+    range.selectNodeContents(node)
+    let { x, y, width, height } = range.getBoundingClientRect()
+    return { x, y, width, height }
+  })
+}
+
+/** Where the mark an element draws in its ::after shows, such as the trigger's chevron or an option's check. */
+function markBox(element: Locator) {
+  return element.evaluate((node) => {
+    let box = node.getBoundingClientRect()
+    let mark = getComputedStyle(node, '::after')
+    return {
+      x: box.left + parseFloat(mark.left),
+      y: box.top + parseFloat(mark.top),
+      width: parseFloat(mark.width),
+      height: parseFloat(mark.height),
+    }
+  })
 }
 
 function isOpen(page: Page, title: string, index = 0) {
@@ -141,6 +165,15 @@ describe('Select examples', () => {
     assert.deepEqual(
       await country.locator('optgroup').evaluateAll((groups) => groups.map((group) => group.getAttribute('label'))),
       ['Europe', 'Elsewhere'],
+    )
+    assert.deepEqual(
+      await example(page, 'Basic')
+        .locator('select optgroup')
+        .evaluateAll((groups) =>
+          groups.map((group) => [group.getAttribute('label'), group.querySelectorAll('option').length]),
+        ),
+      [['Fruits', 5]],
+      'the items and group a component renders keep their optgroup',
     )
 
     await form.getByRole('button', { name: 'Save' }).click()
@@ -363,10 +396,7 @@ describe('Select examples', () => {
     await trigger(page, 'Item aligned').click()
     await waitOpen(page, 'Item aligned')
     assert.equal(await content(page, 'Item aligned').getAttribute('data-side'), 'none')
-    let text = (await content(page, 'Item aligned')
-      .getByRole('option', { name: 'Banana' })
-      .locator('[data-slot="select-item-text"]')
-      .boundingBox())!
+    let text = await textBox(content(page, 'Item aligned').getByRole('option', { name: 'Banana' }))
     let shown = (await trigger(page, 'Item aligned').locator('[data-slot="select-value"]').boundingBox())!
     assert.ok(Math.abs(text.x - shown.x) <= 1, `text at ${text.x}, value at ${shown.x}`)
     assert.ok(Math.abs(text.y + text.height / 2 - (shown.y + shown.height / 2)) <= 1.5)
@@ -461,11 +491,10 @@ describe('Select examples', () => {
     // Once it runs, the dialog renders through a portal into the body (#825), so its trigger names the list it opens.
     let listId = await inside.getAttribute('aria-controls')
     assert.ok(listId, 'the select in the dialog names no list')
-    let list = page.locator(`[data-slot="select-content"]:has(> [id="${listId}"])`)
+    let list = page.locator(`[data-slot="select-content"][id="${listId}"]`)
     let listOpen = (open: boolean) =>
       page.waitForFunction(
-        ([id, open]) =>
-          document.getElementById(id)?.closest('[data-slot="select-content"]')?.matches(':popover-open') === open,
+        ([id, open]) => document.getElementById(id)?.matches(':popover-open') === open,
         [listId, open] as const,
         { timeout: 5000 },
       )
@@ -606,9 +635,9 @@ describe('Select examples', () => {
     let rtl = 'الفواكه'
     let button = trigger(page, rtl)
 
-    let chevron = (await button.locator('[data-slot="select-icon"]').boundingBox())!
+    let chevron = await markBox(button)
     let shown = (await button.locator('[data-slot="select-value"]').boundingBox())!
-    assert.ok(chevron.x < shown.x, 'the chevron sits on the left, at the end')
+    assert.ok(chevron.x + chevron.width <= shown.x, 'the chevron sits on the left, at the end')
 
     await button.click()
     await waitOpen(page, rtl)
@@ -617,9 +646,9 @@ describe('Select examples', () => {
     await button.click()
     await waitOpen(page, rtl)
     let option = content(page, rtl).getByRole('option', { name: 'موز' })
-    let check = (await option.locator('[data-slot="select-item-indicator"]').boundingBox())!
-    let text = (await option.locator('[data-slot="select-item-text"]').boundingBox())!
-    assert.ok(check.x < text.x, 'the check sits on the left')
+    let check = await markBox(option)
+    let text = await textBox(option)
+    assert.ok(check.x + check.width <= text.x, 'the check sits on the left')
     let value = (await button.locator('[data-slot="select-value"]').boundingBox())!
     assert.ok(Math.abs(text.x + text.width - (value.x + value.width)) <= 1.5, 'the text lines up on the right')
   })
@@ -639,10 +668,9 @@ describe('Select examples', () => {
     await waitOpen(page, 'Plan')
     let fits = await content(page, 'Plan').evaluate((list) => {
       let box = list.getBoundingClientRect()
-      let scroller = list.querySelector('[role=listbox]')!
       return {
         inside: box.left >= 0 && box.right <= innerWidth && box.top >= 0 && box.bottom <= innerHeight,
-        sideways: scroller.scrollWidth - scroller.clientWidth,
+        sideways: list.scrollWidth - list.clientWidth,
       }
     })
     assert.deepEqual(fits, { inside: true, sideways: 0 })

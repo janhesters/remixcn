@@ -621,7 +621,7 @@ describe('the component pages', () => {
     let menubar = searchEntries.find((entry) => entry.href === href('docs/components/menubar/'))
     assert.ok(menubar?.keywords.includes('MenubarItem'))
     let select = searchEntries.find((entry) => entry.href === href('docs/components/select/'))
-    assert.ok(select?.keywords.includes('SelectTrigger'))
+    assert.ok(select?.keywords.includes('onSelectChange'))
     let dataTable = searchEntries.find((entry) => entry.href === href('docs/components/data-table/'))
     assert.ok(dataTable?.keywords.includes('sortDataTableRows'))
     let sonner = searchEntries.find((entry) => entry.href === href('docs/components/sonner/'))

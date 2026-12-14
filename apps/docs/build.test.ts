@@ -1038,8 +1038,7 @@ describe('the site build', () => {
     let prop = (name: string) => new RegExp(`<code[^>]*>${name}\\??</code>`)
 
     let select = section(read('docs/components/select/index.html'), 'api-select')
-    for (let name of ['onOpenChange', 'open', 'items', 'name', 'multiple', 'onValueChange'])
-      assert.match(select, prop(name))
+    for (let name of ['open', 'defaultOpen', 'items', 'name', 'multiple', 'value']) assert.match(select, prop(name))
     assert.doesNotMatch(select, /SelectBase|to its element/)
 
     let combobox = section(read('docs/components/combobox/index.html'), 'api-combobox')
@@ -1047,8 +1046,8 @@ describe('the site build', () => {
       assert.match(combobox, prop(name))
     assert.doesNotMatch(combobox, /ComboboxBase|to its element/)
 
-    let trigger = section(read('docs/components/select/index.html'), 'api-selecttrigger')
-    assert.match(trigger, /to its element/)
+    let content = section(read('docs/components/combobox/index.html'), 'api-comboboxcontent')
+    assert.match(content, /to its element/)
   })
 
   it('documents a component alias as a part, where the pages that pass it on link it', () => {

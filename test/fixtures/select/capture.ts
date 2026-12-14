@@ -40,7 +40,7 @@ function trigger(page: Page, example: string, index = 0) {
 /** The list of the example's nth trigger, which names it: it renders in the body once its entry runs (#827). */
 function list(page: Page, example: string, index = 0) {
   let control = `(//*[@data-example="${example}"]//*[@data-slot="select-trigger"])[${index + 1}]/@aria-controls`
-  return page.locator(`xpath=//*[@data-slot="select-content"][*[@data-slot="select-list"]/@id = ${control}]`)
+  return page.locator(`xpath=//*[@data-slot="select-content"][@id = ${control}]`)
 }
 
 async function waitOpen(page: Page, example: string) {
