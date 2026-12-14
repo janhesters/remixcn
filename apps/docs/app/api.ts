@@ -500,18 +500,39 @@ function readMixin(declaration: Declaration, types: Map<string, Declaration>): M
   return mixinOf(declaration.name, declaration.description, typeArguments, types)
 }
 
-/** A function that returns mixins, such as `function header(): MixInput<HTMLElement>`, as a mixin with its parameters as arguments. */
+/** One parameter of a function, such as `options?: Options`, `size = 'sm'` or `{ variant }: ButtonOptions = {}`, as a tuple element. */
+function parameterElement(parameter: string): string {
+  let arrow = '\u0000'
+  let [binding = '', initializer] = splitTopLevel(parameter.replaceAll('=>', arrow), '=').map((part) =>
+    part.replaceAll(arrow, '=>'),
+  )
+  let defaulted = initializer !== undefined
+  let typed = splitTopLevel(binding, ':')
+  let name = typed[0]!.trim()
+  let type = typed.slice(1).join(':').trim() || 'unknown'
+  let optional = defaulted || name.endsWith('?')
+  let plain = /^[\w$]+\??$/.test(name) ? name.replace(/\?$/, '') : 'options'
+  return `${plain}${optional ? '?' : ''}: ${type}`
+}
+
+/** A function that returns a mixin, such as `export function skeleton(): MixInput<HTMLElement>` or a namespace's `function header(): MixInput<HTMLElement>`, with its parameters as the mixin's arguments. */
 function readFunctionMixin(declaration: Declaration, types: Map<string, Declaration>): MixinDoc | undefined {
   let text = declaration.lines.join('\n')
   let head = /^(?:export )?function [\w$]+\(/.exec(text)
-  if (!head) return undefined
-  let params = bracketed(text, head[0].length - 1)
-  let returns = /^\):\s*MixInput<([\w$]+)>/.exec(text.slice(head[0].length + params.length))
-  if (!returns) return undefined
-  let args = splitTopLevel(params.replace(/\s+/g, ' '), ',').map((param) =>
-    param.replace(/^([\w$]+): (.*?) = .*$/, '$1?: $2'),
+  if (!head || !/\)\s*:\s*MixInput\b/.test(text)) return undefined
+  let parameters = bracketed(text, head[0].length - 1)
+  let returned = /^\s*:\s*MixInput(?:<([^>]*)>)?/.exec(text.slice(head[0].length + parameters.length + 1))
+  if (!returned) return undefined
+  let elements = splitTopLevel(parameters.replace(/\s+/g, ' '), ',')
+    .map((parameter) => parameter.trim())
+    .filter(Boolean)
+    .map(parameterElement)
+  return mixinOf(
+    declaration.name,
+    declaration.description,
+    `${returned[1] ?? 'Element'}, [${elements.join(', ')}]`,
+    types,
   )
-  return mixinOf(declaration.name, declaration.description, `${returns[1]}, [${args.join(', ')}]`, types)
 }
 
 /** A component, such as `function DialogContext(handle: Handle<DialogContextProps>)`, exported or not. */
@@ -663,7 +684,10 @@ export function readApi(source: string, load: ModuleLoader = loadRegistryModule)
     let head = declaration.lines.slice(0, 4).join('\n')
     let event = readEvent(declaration, declarations)
     let part = event ? undefined : readPart(declaration, typeDeclarations)
-    let mixin = event || part ? undefined : readMixin(declaration, typeDeclarations)
+    let mixin =
+      event || part
+        ? undefined
+        : (readMixin(declaration, typeDeclarations) ?? readFunctionMixin(declaration, typeDeclarations))
     let namespace = event || part || mixin ? undefined : readNamespace(declaration, context)
     let { name, description } = declaration
 
@@ -671,6 +695,8 @@ export function readApi(source: string, load: ModuleLoader = loadRegistryModule)
       api.events.push(event)
     } else if (part) {
       api.parts.push(part)
+    } else if (mixin && head.startsWith('export function ')) {
+      api.mixins.push(mixin)
     } else if (/^export (?:async )?function /.test(head)) {
       api.functions.push({ name, kind: 'function', description })
     } else if (head.startsWith('export class ')) {
