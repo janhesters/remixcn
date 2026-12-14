@@ -160,7 +160,7 @@ import { marker } from '#remixcn/ui/marker.tsx'
           <Code>toggleGroupChangeType</Code>. Listen with <Code>on(toggleGroupChangeType, (event) =&gt; …)</Code> and
           read <Code>event.value</Code>. Most are cancelable: <Code>event.preventDefault()</Code> keeps the current
           state. They take the place of shadcn's <Code>onValueChange</Code>. Parts that run only inside your client
-          entry, such as Select, Combobox, Sheet and Menubar, may also take Base UI's callbacks, such as{' '}
+          entry, such as Select, Combobox, Drawer and Menubar, may also take Base UI's callbacks, such as{' '}
           <Code>onValueChange</Code> and <Code>onOpenChange</Code>. Each component page lists its events, callbacks and
           their fields.
         </P>

@@ -5,35 +5,33 @@ import { Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'sheet',
   keywords: ['side panel', 'slide over', 'off-canvas', 'drawer', 'modal', 'side'],
-  usage: `import { button } from '#remixcn/ui/button.tsx'
-import {
-  Sheet,
-  SheetClose,
-  SheetContent,
-  SheetDescription,
-  SheetFooter,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from '#remixcn/ui/sheet.tsx'
+  usage: `import { XIcon } from '#remixcn/lib/icons.tsx'
+import { button } from '#remixcn/ui/button.tsx'
+import { dialog } from '#remixcn/ui/dialog.tsx'
+import { sheet } from '#remixcn/ui/sheet.tsx'
 
-<Sheet>
-  <SheetTrigger mix={button({ variant: 'outline' })}>Filters</SheetTrigger>
-  <SheetContent side="left">
-    <SheetHeader>
-      <SheetTitle>Filter invoices</SheetTitle>
-      <SheetDescription>Show only the invoices you need.</SheetDescription>
-    </SheetHeader>
+<dialog.Context>
+  <button mix={[button({ variant: 'outline' }), dialog.trigger()]}>Filters</button>
+  <dialog mix={sheet.content({ side: 'left' })}>
+    <div mix={sheet.header()}>
+      <h2 mix={dialog.title()}>Filter invoices</h2>
+      <p mix={dialog.description()}>Show only the invoices you need.</p>
+    </div>
     …
-    <SheetFooter>
-      <SheetClose mix={button({ variant: 'outline' })}>Done</SheetClose>
-    </SheetFooter>
-  </SheetContent>
-</Sheet>`,
+    <div mix={sheet.footer()}>
+      <button mix={[button({ variant: 'outline' }), dialog.close()]}>Done</button>
+    </div>
+    <button mix={[button({ variant: 'ghost', size: 'icon-sm' }), sheet.close()]}>
+      <XIcon label="Close" />
+    </button>
+  </dialog>
+</dialog.Context>`,
   usageNotes: () => (
     <P>
-      A sheet is a Dialog that slides in from an edge: <Code>side</Code> picks top, right, bottom or left. It has
-      Dialog's parts, state and events, and runs inside your client entry.
+      A sheet is Dialog's look along an edge: <Code>sheet.content()</Code> gives your <Code>{'<dialog>'}</Code> the
+      panel, and its <Code>side</Code> picks top, right, bottom or left. Dialog's Context, trigger, close, title and
+      description do the rest. <Code>sheet.close()</Code> puts your close button in the top corner, where it stays while
+      the sheet scrolls; name it and put it last.
     </P>
   ),
   examples: {

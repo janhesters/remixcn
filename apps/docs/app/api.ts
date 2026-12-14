@@ -668,12 +668,15 @@ function readRole(name: string, description: string, value: string, context: Mod
  */
 function readNamespace(declaration: Declaration, context: ModuleContext): NamespaceDoc | undefined {
   let first = declaration.lines[0]!
+  let oneLine = /^export const [\w$]+(?:: [^=]+)? = \{ (.+) \}$/.exec(first)
   let assigned = /^export const [\w$]+ = Object\.assign\(([\w$]+), \{$/.exec(first)
-  if (!assigned && !/^export const [\w$]+(?:: [^=]+)? = \{$/.test(first)) return undefined
+  if (!oneLine && !assigned && !/^export const [\w$]+(?:: [^=]+)? = \{$/.test(first)) return undefined
   let root = assigned ? context.declarations.get(assigned[1]!) : undefined
   let call = root ? readFunctionMixin(root, context.types) : undefined
   if (assigned && !call) return undefined
-  let body = declaration.lines.slice(1, -1)
+  let body = oneLine
+    ? splitTopLevel(oneLine[1]!, ',').map((member) => `  ${member.trim()},`)
+    : declaration.lines.slice(1, -1)
   let roles: RoleDoc[] = []
   for (let index = 0; index < body.length; index++) {
     let match = /^ {2}([A-Za-z_$][\w$]*)(?:: (.*?))?,?$/.exec(body[index]!)
