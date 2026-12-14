@@ -34,7 +34,7 @@ TraceCollapsible (data-terminal: the state)
 ├── TraceCollapsibleTrigger
 │   └── TraceLine (status) > TraceIcon, TraceTitle
 └── TraceCollapsibleContent
-    └── TerminalOutput: a small CodeBlock, or plain text when there's no output
+    └── TerminalOutput: a small code block, `codeBlock({ size: 'sm' })`, or plain text when there's no output
 ```
 
 ## States
@@ -96,7 +96,7 @@ The output wraps and scrolls past 16rem. It starts at its newest line and follow
 | The AI SDK's data part with the tool call's id | Your entry passes the output it holds; the demo replays it with timers tied to `handle.signal` |
 | lucide's TerminalIcon | An icon drawn on RemixCN's 24 by 24 grid |
 
-AI SDK Elements' copy and clear buttons aren't ported, as shadcn's page leaves them out; a `CodeBlockCopyButton` can sit next to the trigger.
+AI SDK Elements' copy and clear buttons aren't ported, as shadcn's page leaves them out; a `<button>` with `codeBlock.copy(text)` can sit next to the trigger.
 
 ## Accessibility checks
 

@@ -462,6 +462,17 @@ function Namespace(handle: Handle<{ namespace: NamespaceDoc }>) {
           <Code>{namespace.name}</Code>
         </h3>
         {namespace.description ? <P>{docText(namespace.description)}</P> : null}
+        {namespace.call ? (
+          <P>
+            Call it as <Code>{mixinCall(namespace.call, namespace.name)}</Code> for the element it styles.
+          </P>
+        ) : null}
+        {namespace.call ? (
+          <MixinDetails
+            mixin={{ ...namespace.call, description: '' }}
+            call={mixinCall(namespace.call, namespace.name)}
+          />
+        ) : null}
         <P>
           Its members:{' '}
           {namespace.roles.flatMap((role, index) => [

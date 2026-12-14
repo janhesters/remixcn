@@ -5,35 +5,33 @@ import { Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'code-block',
   keywords: ['code', 'pre', 'terminal', 'log', 'diff', 'syntax highlighting', 'copy', 'line numbers'],
-  usage: `import {
-  CodeBlock,
-  CodeBlockActions,
-  CodeBlockContent,
-  CodeBlockCopyButton,
-  CodeBlockHeader,
-  CodeBlockTitle,
-} from '#remixcn/ui/code-block.tsx'
+  usage: `import { button } from '#remixcn/ui/button.tsx'
+import { codeBlock, CodeBlockContent } from '#remixcn/ui/code-block.tsx'
 
-<CodeBlock>
-  <CodeBlockHeader>
-    <CodeBlockTitle>Terminal</CodeBlockTitle>
-    <CodeBlockActions>
-      <CodeBlockCopyButton value={output} />
-    </CodeBlockActions>
-  </CodeBlockHeader>
+<div mix={codeBlock()}>
+  <div mix={codeBlock.header()}>
+    <span mix={codeBlock.title()}>Terminal</span>
+    <div mix={codeBlock.actions()}>
+      <button
+        aria-label="Copy"
+        mix={[button({ variant: 'ghost', size: 'icon-xs' }), codeBlock.copy(output)]}
+      />
+    </div>
+  </div>
   <CodeBlockContent>{output}</CodeBlockContent>
-</CodeBlock>`,
+</div>`,
   usageNotes: () => (
     <>
       <P>
-        Code, terminal output, logs and diffs sit in a native <Code>{'<pre>'}</Code> and <Code>{'<code>'}</Code>.
-        Anatomy: <Code>CodeBlock</Code> holds an optional <Code>CodeBlockHeader</Code> with a title and actions, the{' '}
-        <Code>CodeBlockContent</Code> with a string or <Code>CodeBlockLine</Code>s, and an optional{' '}
-        <Code>CodeBlockFooter</Code>. Without a header, <Code>CodeBlockActions</Code> floats at the top end.
+        Code, terminal output, logs and diffs sit in a native <Code>{'<pre>'}</Code> and <Code>{'<code>'}</Code>. You
+        render the frame: <Code>codeBlock()</Code> on the surface, <Code>codeBlock.header()</Code> with a{' '}
+        <Code>codeBlock.title()</Code> and <Code>codeBlock.actions()</Code>, and an optional{' '}
+        <Code>codeBlock.footer()</Code>. Without a header, the actions float at the top end.{' '}
+        <Code>CodeBlockContent</Code> renders the code from a string, your tokens or <Code>CodeBlockLine</Code>s.
       </P>
       <P>
         RemixCN adds no highlighter. Run the one you like, such as on the server or at build time, and pass its tokens
-        to <Code>CodeBlockLine</Code>; <Code>splitTokenLines()</Code> splits a flat token list into lines.
+        to <Code>CodeBlockContent</Code>, or per line to <Code>CodeBlockLine</Code> with <Code>splitTokenLines()</Code>.
       </P>
     </>
   ),
@@ -80,11 +78,11 @@ export const page = componentPage({
       CodeBlockPlain: 'Code alone, in a block that scrolls sideways.',
       CodeBlockWrap: 'Long lines wrap, `wrap`.',
       CodeBlockLineNumbers: 'Line numbers that a selection leaves out, `lineNumbers`.',
-      CodeBlockDestructive: 'An error, `variant="destructive"`, with its own copy button.',
+      CodeBlockDestructive: "An error, `codeBlock({ variant: 'destructive' })`, with its own copy button.",
       CodeBlockDiff: 'Added and removed lines, each a `CodeBlockLine` with its variant.',
       CodeBlockHighlightedLines: 'Lines picked out with the highlighted variant.',
       CodeBlockEmpty: 'An empty block keeps its height.',
-      CodeBlockSmall: 'The default size and the small one, `size="sm"`, for tool output.',
+      CodeBlockSmall: "The default size and the small one, `codeBlock({ size: 'sm' })`, for tool output.",
       CodeBlockSmallDestructive: 'A small error.',
       CodeBlockWrapLineNumbers: 'Wrapped lines keep one number each.',
       CodeBlockStartLine: 'Numbers that start where an excerpt starts, `startLine`.',
@@ -101,8 +99,8 @@ export const page = componentPage({
   accessibility: () => (
     <List>
       <li>
-        The copy button says Copied in a status only after the clipboard confirms, and says so when the browser refuses.
-        Name it by what it copies when a page has several, such as “Copy error”.
+        <Code>codeBlock.copy()</Code> says Copied in a status only after the clipboard confirms, and says so when the
+        browser refuses. Name the button by what it copies when a page has several, such as “Copy error”.
       </li>
       <li>
         Added and removed lines show a + or − marker as well as a tint, so a diff never relies on color alone. The
@@ -116,22 +114,22 @@ export const page = componentPage({
   ),
   forms: () => (
     <P>
-      The copy button is <Code>type="button"</Code>: in a form it copies without sending it, as the In a form example
-      shows.
+      <Code>codeBlock.copy()</Code> makes its button <Code>type="button"</Code>: in a form it copies without sending it,
+      as the In a form example shows.
     </P>
   ),
   withoutJavaScript: () => (
     <P>
       Every part but the copy button is static HTML: the code, the line numbers, the variants and the scrolling all
-      work. The copy button is disabled until it runs inside your client entry, so it never looks ready while a click
-      would do nothing.
+      work. A button with <Code>codeBlock.copy()</Code> is disabled until it runs inside your client entry, so it never
+      looks ready while a click would do nothing.
     </P>
   ),
   edgeCases: () => (
     <List>
       <li>
         Remix escapes every string, so markup in the code renders as text, and <Code>CodeBlockContent</Code> takes no{' '}
-        <Code>innerHTML</Code>. The copy button copies its <Code>value</Code> exactly, line endings included.
+        <Code>innerHTML</Code>. <Code>codeBlock.copy(text)</Code> copies its text exactly, line endings included.
       </li>
       <li>
         While code streams in, render each new value, disable the copy button, and set <Code>aria-busy="true"</Code> on
@@ -146,7 +144,7 @@ export const page = componentPage({
   replaces: [
     [
       'class-variance-authority',
-      'The `variant`, `size` and line `variant` props, read by each part’s own `css()` rule.',
+      "`codeBlock()`'s `variant` and `size` and the line `variant`, read by each part’s own `css()` rule.",
     ],
   ],
   related: ['message', 'trace', 'button'],

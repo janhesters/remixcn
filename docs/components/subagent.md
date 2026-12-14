@@ -42,7 +42,7 @@ A run's `steps` hold its tool calls, `{ type: 'tool', id, title, status, output?
 | Upstream | RemixCN | Notes |
 | --- | --- | --- |
 | `SubagentRow`: a line, then `TraceCollapsible defaultOpen` | `Subagent` | Nested runs render as `Subagent` again |
-| `StepRow` with `CodeBlock size="sm"` | `SubagentToolCallLine` | Failed output uses the destructive Code Block |
+| `StepRow` with `CodeBlock size="sm"` | `SubagentToolCallLine` | Failed output uses `codeBlock({ variant: 'destructive', size: 'sm' })` |
 | `subagent-details`: Badges, task, `TraceDescription` duration | `model`, `tools`, `task`, `duration` | |
 | Tool part states, `preliminary` | `SubagentStatus` | A stopped run is `cancelled`; map `output-error` to `error` |
 | `subagent-demo` with `useChat` | `SubagentDemo` with timers | Starts with the finished run |

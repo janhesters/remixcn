@@ -2,71 +2,65 @@
 
 Code, terminal output, logs and diffs in a native `<pre>` and `<code>`, with an optional header, line numbers, line variants, tokens from your own highlighter, and a copy button.
 
-- Source: `registry/ui/code-block.tsx`. Needs `registry/ui/button.tsx`, `registry/lib/icons.tsx`, `registry/lib/styles.ts` and `registry/lib/theme.css`.
+- Source: `registry/ui/code-block.tsx`. Needs `registry/lib/styles.ts` and `registry/lib/theme.css`. A copy button usually takes `button()` from `registry/ui/button.tsx` for its look.
 - Examples: `registry/examples/code-block-example.tsx`. Run them with `bun run code-block-examples`.
 - Upstream: shadcn/ui [`code-block.tsx`](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/code-block.tsx), its [docs](https://ui.shadcn.com/docs/components/base/code-block), and its [examples](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/examples/code-block-example.tsx).
 
 ## Usage
 
 ```tsx
-import {
-  CodeBlock,
-  CodeBlockActions,
-  CodeBlockContent,
-  CodeBlockCopyButton,
-  CodeBlockHeader,
-  CodeBlockTitle,
-} from '#remixcn/ui/code-block.tsx'
+import { button } from '#remixcn/ui/button.tsx'
+import { codeBlock, CodeBlockContent } from '#remixcn/ui/code-block.tsx'
 
-<CodeBlock>
-  <CodeBlockHeader>
-    <CodeBlockTitle>Terminal</CodeBlockTitle>
-    <CodeBlockActions>
-      <CodeBlockCopyButton value={output} />
-    </CodeBlockActions>
-  </CodeBlockHeader>
+<div mix={codeBlock()}>
+  <div mix={codeBlock.header()}>
+    <span mix={codeBlock.title()}>Terminal</span>
+    <div mix={codeBlock.actions()}>
+      <button aria-label="Copy" mix={[button({ variant: 'ghost', size: 'icon-xs' }), codeBlock.copy(output)]} />
+    </div>
+  </div>
   <CodeBlockContent>{output}</CodeBlockContent>
-</CodeBlock>
+</div>
 ```
 
 ## How it runs
 
-Every part but the copy button is static HTML: the code, the line numbers, the variants and the scrolling all work without JavaScript.
+You render the frame's elements and give them their look with mixins (R-1667): `codeBlock()` on the surface, and `codeBlock.header()`, `codeBlock.title()`, `codeBlock.actions()` and `codeBlock.footer()` on its parts. `CodeBlockContent` and `CodeBlockLine` stay components, since they render the `<pre>`, the `<code>` and the lines from your code or tokens. Every part but the copy button is static HTML: the code, the line numbers, the variants and the scrolling all work without JavaScript.
 
-`CodeBlockCopyButton` handles clicks, so it works once the browser runs it: inside a client entry of your app, as the examples are. It isn't a client entry itself, because it takes your mixins, which can't cross from the server to the browser. Until it runs, and on a page that only renders on the server, it's disabled. So it never looks ready while a click would do nothing.
+`codeBlock.copy(text)` handles clicks on the `<button>` you render, so it works once the browser runs it: inside a client entry of your app, as the examples are. Until it runs, and on a page that only renders on the server, the button is disabled. So it never looks ready while a click would do nothing.
 
 ## Composition
 
 ```text
-CodeBlock
-├── CodeBlockHeader
-│   ├── CodeBlockTitle
-│   └── CodeBlockActions
-│       └── CodeBlockCopyButton
-├── CodeBlockActions (floating, when there is no header)
+codeBlock()
+├── codeBlock.header()
+│   ├── codeBlock.title()
+│   └── codeBlock.actions()
+│       └── <button> with codeBlock.copy(text)
+├── codeBlock.actions() (floating, when there is no header)
 ├── CodeBlockContent
 │   └── CodeBlockLine
-└── CodeBlockFooter
+└── codeBlock.footer()
 ```
 
-- **Content.** `CodeBlockContent` takes a string or `CodeBlockLine` parts. A string renders as one text node, so it stays cheap while code streams in. With `lineNumbers`, a string is split into lines. Use `CodeBlockLine` for line variants and tokens.
+- **Content.** `CodeBlockContent` takes a string, your highlighter's `tokens`, or `CodeBlockLine` parts. A string renders as one text node, so it stays cheap while code streams in. With `lineNumbers`, a string is split into lines. Use `CodeBlockLine` for line variants.
 - **Text, never HTML.** Remix escapes every string, so markup in the code renders as text and never runs. `CodeBlockContent` and `CodeBlockLine` leave out `innerHTML`, so code can't arrive as raw HTML through them.
-- **Copying.** `CodeBlockCopyButton` copies its `value` exactly, line endings and blank lines included. Pass the same text you render.
+- **Copying.** `codeBlock.copy(text)` copies its text exactly, line endings and blank lines included. Pass the same text you render.
 - **Selections.** Line numbers and diff markers are generated content, so a selection leaves them out. Every line ends with a newline, which renders nothing, so a copied selection keeps its line breaks and blank lines. Firefox puts no break between the lines' boxes without it.
-- **Floating actions.** Without a header, put `CodeBlockActions` directly inside `CodeBlock`. It floats at the top end, on its own surface, and shows while the pointer is over the block, while focus is inside it, on touch screens, and after a refused copy.
-- **Actions.** `CodeBlockActions` holds any buttons. For a wrap toggle, keep the state yourself, pass it to `wrap`, and say it with `aria-pressed="true"` or `"false"`, as the Actions example does.
-- **Show more.** Cap the content with a `css()` you pass in `mix`, such as `{ maxHeight: '10rem', overflowY: 'hidden' }`, and put a native button with `button()`, `aria-expanded` and `aria-controls` in `CodeBlockFooter`. The Show more example shows it.
-- **Height.** Cap the height with `mix={css({ maxHeight: '12rem' })}`. The content scrolls inside the block.
+- **Floating actions.** Without a header, put the `codeBlock.actions()` element directly inside the `codeBlock()` one. It floats at the top end, on its own surface, and shows while the pointer is over the block, while focus is inside it, on touch screens, and after a refused copy.
+- **Actions.** `codeBlock.actions()` holds any buttons. For a wrap toggle, keep the state yourself, pass it to `wrap`, and say it with `aria-pressed="true"` or `"false"`, as the Actions example does.
+- **Show more.** Cap the content with a `css()` you pass in `mix`, such as `{ maxHeight: '10rem', overflowY: 'hidden' }`, and put a native button with `button()`, `aria-expanded` and `aria-controls` in the `codeBlock.footer()` element. The Show more example shows it.
+- **Height.** Cap the height with `mix={css({ maxHeight: '12rem' })}` on `CodeBlockContent`. The content scrolls inside the block.
 - **Streaming.** Render each new value as it arrives. Disable the copy button until the code is complete, and set `aria-busy="true"` on the content meanwhile, as the Streaming example does.
-- **Title links.** To link the title to a file, wrap `CodeBlockTitle` in an `<a href>`. The header lets it shrink.
-- **Overrides.** Each part renders `data-slot`, and the block `data-variant` and `data-size`, so an app rule in `@layer app` can target them. A `css()` you pass with `mix` renders after the part's own rule.
+- **Title links.** To link the title to a file, wrap the `codeBlock.title()` element in an `<a href>`. The header lets it shrink.
+- **Overrides.** Each part renders `data-slot`, and the block `data-variant` and `data-size`, so an app rule in `@layer app` can target them. Each mixin returns its rule first, so a `css()` you mix in after it wins.
 
 ## Highlighting
 
-RemixCN adds no highlighter. Run any highlighter you like, such as on the server or at build time, and pass its tokens to `CodeBlockLine`:
+RemixCN adds no highlighter. Run any highlighter you like, such as on the server or at build time, and pass its tokens to `CodeBlockContent`:
 
 ```tsx
-import { CodeBlockContent, CodeBlockLine, splitTokenLines } from '#remixcn/ui/code-block.tsx'
+import { CodeBlockContent } from '#remixcn/ui/code-block.tsx'
 import type { CodeBlockToken } from '#remixcn/ui/code-block.tsx'
 
 // From your highlighter: one flat list, newlines included.
@@ -77,35 +71,33 @@ let tokens: CodeBlockToken[] = [
   { text: '\n' },
 ]
 
-<CodeBlockContent lineNumbers>
-  {splitTokenLines(tokens).map((line, index) => (
-    <CodeBlockLine key={index} tokens={line} />
-  ))}
-</CodeBlockContent>
+<CodeBlockContent lineNumbers tokens={tokens} />
 ```
+
+For line variants, split them yourself with `splitTokenLines()` and pass each line's tokens to a `CodeBlockLine` with its `variant`.
 
 - A token's text always renders as text.
 - A token's `color` may be a hex color, a CSS color function such as `rgb()` or `oklch()`, a named color, `var(--token)`, or `light-dark()` of two of those. `light-dark()` follows the color scheme and `data-theme`. Any other value is dropped and the text keeps the block's color, so a token can't add other styles, end the style attribute, or load a URL.
-- `splitTokenLines()` splits a flat list at newlines, keeps each piece in its color, and drops one trailing newline. It reads `\r\n` and `\r` too, also when a highlighter splits `\r\n` across two tokens, so the lines match the same code as a string. `splitCodeLines()` does the same for a string.
+- `tokens` and `splitTokenLines()` split a flat list at newlines, keeps each piece in its color, and drops one trailing newline. It reads `\r\n` and `\r` too, also when a highlighter splits `\r\n` across two tokens, so the lines match the same code as a string. `splitCodeLines()` does the same for a string.
 - Check your colors: on a removed or highlighted line they must still reach 4.5:1. The examples darken GitHub's light keyword red for that.
 - You can also pass your own nodes as `CodeBlockLine` children. Remix escapes their text too.
 
 ## API
 
-### `CodeBlock`
+### `codeBlock(options?)`
 
-Takes every prop of a `<div>`, and:
+Mixins for the element that holds the block, such as a `<div>`. Its options:
 
-| Prop | Type | Default | What it does |
+| Option | Type | Default | What it does |
 | --- | --- | --- | --- |
 | `variant` | `'default' \| 'destructive'` | `'default'` | The tone: destructive for errors and failed output |
 | `size` | `'default' \| 'sm'` | `'default'` | `sm` has tighter padding and smaller text, for tool output |
 
 Renders `data-slot="code-block"`, `data-variant` and `data-size`.
 
-### `CodeBlockHeader`, `CodeBlockTitle`, `CodeBlockActions`, `CodeBlockFooter`
+### `codeBlock.header()`, `codeBlock.title()`, `codeBlock.actions()`, `codeBlock.footer()`
 
-Each takes every prop of a `<div>` and renders its `data-slot`: `code-block-header`, `code-block-title`, `code-block-actions` and `code-block-footer`. A title's icon sits inline before its text; a long title wraps.
+Mixins for any element, which render its `data-slot` as a default: `code-block-header`, `code-block-title`, `code-block-actions` and `code-block-footer`. A title's icon sits inline before its text; a long title wraps.
 
 ### `CodeBlockContent`
 
@@ -114,6 +106,7 @@ Takes every prop of a `<pre>` but `innerHTML`, and:
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | `children` | string or `CodeBlockLine` parts | | The code |
+| `tokens` | `CodeBlockToken[]` | | Your highlighter's tokens for the whole code, one `CodeBlockLine` per line. Takes the place of children |
 | `wrap` | `boolean` | `false` | Wraps long lines instead of scrolling |
 | `lineNumbers` | `boolean` | `false` | Numbers each line. A string is split into lines |
 | `startLine` | `number` | `1` | The number of the first line. A fraction is cut to a whole number; `NaN` and infinity count as `1` |
@@ -133,47 +126,46 @@ Takes every prop of a `<span>` but `innerHTML`, and:
 
 Renders `data-slot="code-block-line"` and `data-variant`, with the text in `code-block-line-content` and each token in `code-block-token`.
 
-### `CodeBlockCopyButton`
+### `codeBlock.copy(text, options?)`
 
-Takes every prop of a native `<button>` but `type`, `value` and `children`, `button()`'s `variant` and `size`, and:
+Mixins for the native `<button>` you render, after your own, such as `button()` for its look. The behavior is `clipboardCopy()` from `registry/lib/clipboard.tsx`, which installs with Code Block and works on any button:
 
-| Prop | Type | Default | What it does |
+| Argument or option | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `value` | `string` | required | The exact text to copy |
-| `aria-label` | `string` | `'Copy'` | Its name while it waits for a click, such as `'Copy install command'` |
-| `copiedLabel` | `string` | `'Copied'` | Its name and the status after a copy |
-| `failedLabel` | `string` | `"Couldn't copy"` | Its name and the status when the browser refuses the copy |
-| `resetKey` | `string \| number` | `value` | What the feedback belongs to: a change clears it. Keep it the same for text that grows, as AI Message does while a reply streams |
-| `variant`, `size` | Button's | `'ghost'`, `'icon-xs'` | Its look |
-| `disabled` | `boolean` | `false` | Such as while the code still streams |
-| `mix` | mixins | | Your mixins. They run before the copy, so `event.preventDefault()` in a click handler cancels it |
+| `text` | `string` | required | The exact text to copy |
+| `copiedLabel` | `string` | `'Copied'` | The status after a copy, and the name of a button you named with `aria-label` |
+| `failedLabel` | `string` | `"Couldn't copy"` | The status when the browser refuses the copy, and the name of a button you named with `aria-label` |
+| `resetKey` | `string \| number` | `text` | What the feedback belongs to: a change clears it. Keep it the same for text that grows, as AI Message does while a reply streams |
 
-- It's always `type="button"`, so it never submits or resets a form.
-- It shows the copied state, a check icon and `data-copied`, only once the clipboard confirms the write, and for two seconds (`codeBlockCopiedDuration`).
-- When the browser refuses, or the page has no clipboard, such as on plain http, it shows an alert icon and `data-copy-failed` until the next copy or a new value.
-- A status beside it, `data-slot="code-block-copy-status"` with `role="status"`, says "Copied" or "Couldn't copy". Each copy clears it first, so a second copy is announced again.
-- A new `value` drops the copied or failed state and its timer. An answer from the clipboard for an earlier click or an earlier value, and a timer after removal, change nothing.
+- It makes the button `type="button"`, so it never submits or resets a form, and `data-slot="code-block-copy-button"`.
+- Name the button with `aria-label`, such as `'Copy install command'`, or with its own text.
+- An empty button draws the copy icon in CSS, a check while copied and an alert after a refused copy, with a system color in forced colors. A button with content of its own draws nothing.
+- It shows the copied state, `data-copied`, only once the clipboard confirms the write, and for two seconds (`codeBlockCopiedDuration`).
+- When the browser refuses, or the page has no clipboard, such as on plain http, it shows `data-copy-failed` until the next copy or new text.
+- One visually hidden live region, `data-slot="copy-status"` with `role="status"`, `aria-live="polite"` and `aria-atomic="true"`, at the end of the body, or of the modal dialog around the button, since a modal dialog makes the rest of the page inert, says "Copied" or "Couldn't copy" for every copy button, in the language the button's `lang` ancestor names, so a button needs no status child. Each copy clears it first, so a second copy is announced again. It's there while a copy button is, and goes with the last one.
+- Your mixins before it run first, so `event.preventDefault()` in a click handler cancels the copy. A disabled button copies nothing.
+- New text drops the copied or failed state and its timer. An answer from the clipboard for an earlier click or earlier text, and a timer after removal, change nothing.
 
 ### Also exported
 
-`splitCodeLines()`, `splitTokenLines()`, `codeBlockCopiedDuration`, and the lists `codeBlockVariantNames`, `codeBlockSizes` and `codeBlockLineVariantNames`. The types are `CodeBlockToken`, `CodeBlockProps`, `CodeBlockContentProps`, `CodeBlockLineProps`, `CodeBlockCopyButtonProps`, `CodeBlockVariant`, `CodeBlockSize` and `CodeBlockLineVariant`.
+`splitCodeLines()`, `splitTokenLines()`, `codeBlockCopiedDuration`, and the lists `codeBlockVariantNames`, `codeBlockSizes` and `codeBlockLineVariantNames`. The types are `CodeBlockToken`, `CodeBlockOptions`, `CodeBlockContentProps`, `CodeBlockLineProps`, `CodeBlockCopyOptions`, `CodeBlockVariant`, `CodeBlockSize` and `CodeBlockLineVariant`.
 
 ## Source and behavior map
 
 | Upstream | RemixCN | Notes |
 | --- | --- | --- |
-| `CodeBlock` with `variant` and `size` | Same | `dark:bg-input/30` becomes 15% of `--input`; see below |
-| `CodeBlockHeader`, `CodeBlockTitle`, `CodeBlockActions`, `CodeBlockFooter` | Same parts and data attributes | The title wraps instead of truncating |
+| `CodeBlock` with `variant` and `size` | `codeBlock({ variant, size })` on your element | `dark:bg-input/30` becomes 15% of `--input`; see below |
+| `CodeBlockHeader`, `CodeBlockTitle`, `CodeBlockActions`, `CodeBlockFooter` | `codeBlock.header()`, `.title()`, `.actions()` and `.footer()` on your elements, with the same data attributes | The title wraps instead of truncating |
 | `CodeBlockContent` with `wrap`, `lineNumbers`, `startLine`, `tabIndex={0}`, `dir="ltr"` | Same props and defaults | Drops `innerHTML`. Reads `\r\n` and `\r` as line breaks. A `startLine` that isn't a whole number can't write a style |
 | `CodeBlockLine` with `added`, `removed`, `highlighted` | Same variants and markers | Every line ends with a newline. Upstream puts one only in empty lines, so Firefox selections join the lines |
-| `CodeBlockCopyButton`, a ghost `icon-xs` Button | Same look, on RemixCN's Button | See the copy rows below |
+| `CodeBlockCopyButton`, a ghost `icon-xs` Button | `codeBlock.copy(text)` on your `<button>`, with `button()` for the look | See the copy rows below. The icon is drawn in CSS, so the copied state swaps no child |
 | `navigator.clipboard.writeText(value)`, then `setCopied(true)` | Same write; the copied state waits for it | |
 | `.catch(() => {})` | A visible alert icon, the name and status "Couldn't copy", and floating actions that stay visible | New: the brief asks to report a refused copy |
-| `aria-label={copied ? "Copied" : "Copy"}` and a polite live region | Same, with `role="status"`, your own labels, and a cleared status before each copy | |
+| `aria-label={copied ? "Copied" : "Copy"}` and a polite live region | The same name change on a button you named with `aria-label`, and one shared `role="status"` region in the body or the modal dialog around the button, with your own labels and a cleared status before each copy | |
 | The 2-second `setTimeout` in a `useEffect` | A timer in setup scope, cleared on removal (`handle.signal`) and on a new value | Late clipboard answers are dropped too |
-| `onClick` and `...props` on the Button | `mix` and every other Button prop | Your click handler can cancel the copy. `type` is always `button` |
+| `onClick` and `...props` on the Button | Your own `<button>` and mixins | Your click handler can cancel the copy. `type` is always `button` |
 | — | Disabled until it runs in the browser | New: a server-only page shows it disabled rather than dead |
-| `useHighlightedCode(code, language)` and `lib/highlighter.tsx` (Shiki) | `CodeBlockLine`'s `tokens` with `splitTokenLines()` | Not ported: Shiki is a package. Bring any highlighter's tokens. The catalog's `highlighter` and `use-highlighted-code` helpers are marked not shipped |
+| `useHighlightedCode(code, language)` and `lib/highlighter.tsx` (Shiki) | `CodeBlockContent`'s `tokens`, or `CodeBlockLine`'s with `splitTokenLines()` | Not ported: Shiki is a package. Bring any highlighter's tokens. The catalog's `highlighter` and `use-highlighted-code` helpers are marked not shipped |
 | `highlightCode()` on the server | Run your highlighter on the server and pass its tokens | Tokens serialize to JSON, so a client entry can take them as props |
 | ANSI colors (`"ansi"`) | The Terminal Output example reads the escape codes into tokens itself | Not a part: bring your highlighter's ANSI support, or read the codes as the example does. Colors don't carry from one line to the next, as in the reference |
 | `scroll-fade-x`, `data-wrap:scroll-fade-y` | `scrollFade('x')`, and `scrollFade('y')` while wrapped, from `styles.ts` (#443) | An edge fades only while more code lies beyond it. Where a browser has no scroll-driven animations, such as Firefox, nothing fades, where shadcn fades both edges at rest. Code also shows whole while it has keyboard focus, and in forced colors |

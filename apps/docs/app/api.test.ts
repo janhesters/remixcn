@@ -485,6 +485,76 @@ describe('the API reference of a mixin entry', () => {
   })
 })
 
+const callableSource = `import { attrs, css } from 'remix/component'
+import type { MixInput } from 'remix/component'
+
+export interface PanelOptions {
+  /** How tight the panel's padding is. */
+  size?: 'default' | 'sm'
+}
+
+function root(options: PanelOptions = {}): MixInput<HTMLElement> {
+  return [css({}), attrs({ 'data-size': options.size })]
+}
+
+/** A row above the panel's body. */
+function header(): MixInput<HTMLElement> {
+  return [css({})]
+}
+
+function copy(text: string, options: { label?: string } = {}): MixInput<HTMLButtonElement> {
+  return [css({})]
+}
+
+/** The panel's surface, and the roles of its parts. */
+export const panel = Object.assign(root, {
+  header,
+  /** Copies the text when its button is pressed. */
+  copy,
+})
+`
+
+describe('readApi on a namespace that is a mixin too', () => {
+  let api = readApi(callableSource)
+
+  it('reads the call with its options, and its roles from functions that return mixins', () => {
+    assert.deepEqual(exportedNames(api), ['panel'])
+    let [panel] = api.namespaces
+    assert.equal(panel!.description, "The panel's surface, and the roles of its parts.")
+    assert.equal(panel!.call?.name, 'panel')
+    assert.equal(panel!.call?.host, 'HTMLElement')
+    assert.deepEqual(
+      panel!.call?.options?.members.map((member) => [member.name, member.description]),
+      [['size', "How tight the panel's padding is."]],
+    )
+    assert.deepEqual(
+      panel!.roles.map((role) => [role.name, role.description, role.mixin?.host]),
+      [
+        ['header', "A row above the panel's body.", 'HTMLElement'],
+        ['copy', 'Copies the text when its button is pressed.', 'HTMLButtonElement'],
+      ],
+    )
+    assert.deepEqual(
+      panel!.roles[1]!.mixin!.args.map((arg) => [arg.name, arg.optional]),
+      [
+        ['text', false],
+        ['options', true],
+      ],
+    )
+  })
+
+  it('shows how to call it before its members, on the page', async () => {
+    let html = await renderToString(
+      jsx(ApiReference, { api, reference: { title: 'Panel', target: 'registry/ui/panel.tsx' } }),
+    )
+    let call = html.indexOf('Call it as <code')
+    assert.ok(call !== -1, html)
+    assert.ok(html.includes('aria-label="panel(options?) options"'), html)
+    assert.ok(call < html.indexOf('Its members'), html)
+    for (let name of ['panel.header()', 'panel.copy(text, options?)']) assert.ok(html.includes(name), html)
+  })
+})
+
 describe('readModuleApi', () => {
   it("reads the shared mixins of registry/lib with their options, such as composite's roving focus", () => {
     let roving = readModuleApi('registry/lib/composite.ts').mixins.find((mixin) => mixin.name === 'rovingFocus')!
