@@ -1,0 +1,16 @@
+{
+  "name": "toggle-group-mixins",
+  "type": "registry:lib",
+  "title": "Toggle Group mixins",
+  "description": "The toggleGroup Context and its root() and item() mixins that the Toggle Group entry exposes: native buttons with one value in single or multiple mode, as one tab stop with arrow-key focus, horizontal or vertical.",
+  "registryDependencies": [
+    "@remixcn/composite",
+    "@remixcn/state",
+    "@remixcn/styles",
+    "@remixcn/theme",
+    "@remixcn/toggle-mixins"
+  ],
+  "files": [
+    { "path": "registry/lib/toggle-group-mixins.ts", "type": "registry:lib", "target": "@lib/toggle-group-mixins.ts" }
+  ]
+}

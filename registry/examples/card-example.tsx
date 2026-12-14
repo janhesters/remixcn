@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { clientEntry, css, on } from 'remix/component'
+import { clientEntry, css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { Icon } from '#remixcn/lib/icons.tsx'
@@ -12,7 +12,7 @@ import { button } from '#remixcn/ui/button.tsx'
 import { card } from '#remixcn/ui/card.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import { label } from '#remixcn/ui/label.tsx'
-import { ToggleGroup, ToggleGroupItem, toggleGroupChangeType } from '#remixcn/ui/toggle-group.tsx'
+import { onToggleGroupChange, toggleGroup } from '#remixcn/ui/toggle-group.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const stackStyles = css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(4) })
@@ -222,26 +222,26 @@ export const CardSpacing = clientEntry(import.meta.url, function CardSpacing(han
 
   return () => (
     <div mix={spacingStyles}>
-      <ToggleGroup
-        variant="outline"
-        size="sm"
-        value={[spacing]}
-        aria-label="Card spacing"
-        mix={[
-          centeredStyles,
-          on(toggleGroupChangeType, (event) => {
-            if (!event.value[0]) return
-            spacing = event.value[0]
-            void handle.update()
-          }),
-        ]}
-      >
-        {spacingOptions.map((option) => (
-          <ToggleGroupItem key={option.value} value={option.value}>
-            {option.label}
-          </ToggleGroupItem>
-        ))}
-      </ToggleGroup>
+      <toggleGroup.Context variant="outline" size="sm" value={[spacing]}>
+        <div
+          aria-label="Card spacing"
+          mix={[
+            toggleGroup.root(),
+            centeredStyles,
+            onToggleGroupChange((event) => {
+              if (!event.value[0]) return
+              spacing = event.value[0]
+              void handle.update()
+            }),
+          ]}
+        >
+          {spacingOptions.map((option) => (
+            <button key={option.value} mix={toggleGroup.item({ value: option.value })}>
+              {option.label}
+            </button>
+          ))}
+        </div>
+      </toggleGroup.Context>
       <LoginCard action={handle.props.action} text={loginText} spacing={space(Number(spacing))} />
     </div>
   )

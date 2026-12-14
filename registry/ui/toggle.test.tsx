@@ -1,18 +1,19 @@
 import { css } from 'remix/component'
-import { renderToString } from 'remix/component/server'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { Toggle, toggleStyles } from './toggle.tsx'
+import { serverHtml } from '../../test/mixin-mount.tsx'
+
+import { toggle, toggleStyles } from './toggle.tsx'
 
 function buttonTag(html: string) {
   return /<button[^>]*>/.exec(html)?.[0] ?? ''
 }
 
-describe('Toggle on the server', () => {
-  it('renders a native button that never submits, with a literal aria-pressed', async () => {
-    let off = buttonTag(await renderToString(<Toggle aria-label="Bold">B</Toggle>))
-    let on = buttonTag(await renderToString(<Toggle aria-label="Italic" defaultPressed />))
+describe('toggle() on the server', () => {
+  it('makes the native button a toggle that never submits, with a literal aria-pressed', async () => {
+    let off = buttonTag(await serverHtml(<button aria-label="Bold" mix={toggle()} />))
+    let on = buttonTag(await serverHtml(<button aria-label="Italic" mix={toggle({ defaultPressed: true })} />))
 
     for (let attribute of [
       'type="button"',
@@ -26,29 +27,28 @@ describe('Toggle on the server', () => {
     assert.ok(on.includes('aria-pressed="true"') && on.includes('data-state="on"'), on)
   })
 
-  it('keeps the type a button', async () => {
-    // @ts-expect-error The type isn't a prop: a toggle never submits a form.
-    assert.ok(buttonTag(await renderToString(<Toggle type="submit" />)).includes('type="button"'))
+  it('keeps the type a button, so a press never submits a form', async () => {
+    assert.ok(buttonTag(await serverHtml(<button type="submit" mix={toggle()} />)).includes('type="button"'))
   })
 
-  it('lets a controlled pressed prop win over the default', async () => {
-    let tag = buttonTag(await renderToString(<Toggle pressed={false} defaultPressed />))
+  it('lets a controlled pressed option win over the default', async () => {
+    let tag = buttonTag(await serverHtml(<button mix={toggle({ pressed: false, defaultPressed: true })} />))
 
     assert.ok(tag.includes('aria-pressed="false"'), tag)
   })
 
   it('names its variant and size, defaulting to the default ones', async () => {
-    let plain = buttonTag(await renderToString(<Toggle />))
-    let outline = buttonTag(await renderToString(<Toggle variant="outline" size="lg" />))
+    let plain = buttonTag(await serverHtml(<button mix={toggle()} />))
+    let outline = buttonTag(await serverHtml(<button mix={toggle({ variant: 'outline', size: 'lg' })} />))
 
     assert.ok(plain.includes('data-variant="default"') && plain.includes('data-size="default"'), plain)
     assert.ok(outline.includes('data-variant="outline"') && outline.includes('data-size="lg"'), outline)
   })
 
-  it("puts the caller's mixins on the button, and renders disabled toggles disabled", async () => {
-    let tag = buttonTag(await renderToString(<Toggle disabled mix={css({ minWidth: '6rem' })} />))
+  it("keeps the button's own attributes and the caller's mixins beside its look", async () => {
+    let tag = buttonTag(await serverHtml(<button disabled id="bold" mix={[toggle(), css({ minWidth: '6rem' })]} />))
 
-    assert.ok(/\sdisabled[\s/>]/.test(tag), tag)
+    assert.ok(/\sdisabled[\s/>]/.test(tag) && tag.includes('id="bold"'), tag)
     assert.equal(/class="([^"]*)"/.exec(tag)?.[1].split(' ').length, 2, tag)
   })
 })

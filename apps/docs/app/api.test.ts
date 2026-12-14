@@ -808,6 +808,16 @@ export const onSwitchChange = SwitchChangeEvent.on
     assert.ok(/<h3 id="api-onswitchchange"[^>]*><code[^>]*>onSwitchChange<\/code><\/h3>/.test(html), html)
     assert.ok(html.includes('The state it asks for.'), html)
   })
+
+  it('takes a change event and its listener that an entry passes on from registry/lib as its own, once', () => {
+    let lib = (from: string) => (from === '#remixcn/lib/pager.ts' ? source : load(from))
+    for (let names of ['onPagerChange, PagerChangeEvent', 'PagerChangeEvent, onPagerChange']) {
+      let passed = readApi(`export { ${names} } from '#remixcn/lib/pager.ts'\n`, lib)
+
+      assert.deepEqual(exportedNames(passed), ['PagerChangeEvent', 'onPagerChange'])
+      assert.equal(passed.events[0]!.listener!.name, 'onPagerChange')
+    }
+  })
 })
 
 describe('readApi on roles whose options come from registry/lib', () => {

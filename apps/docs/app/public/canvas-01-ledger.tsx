@@ -18,7 +18,7 @@ import { nativeSelect } from '../../../../registry/ui/native-select.tsx'
 import { progress } from '../../../../registry/ui/progress.tsx'
 import { table } from '../../../../registry/ui/table.tsx'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../../../registry/ui/tabs.tsx'
-import { ToggleGroup, ToggleGroupItem } from '../../../../registry/ui/toggle-group.tsx'
+import { toggleGroup } from '../../../../registry/ui/toggle-group.tsx'
 import { NavCard, PaymentsCard } from './showcase.tsx'
 import type { NavSection, PaymentAction } from './showcase.tsx'
 import { canvasStyles as s, space, SummaryRow, text } from './canvas-01-kit.tsx'
@@ -517,11 +517,13 @@ export function ReleaseCatalog() {
               mix={inputGroup.control()}
             />
           </div>
-          <ToggleGroup aria-label="Holding type" defaultValue={['etfs']} variant="outline" spacing={1}>
-            <ToggleGroupItem value="stocks">Stocks</ToggleGroupItem>
-            <ToggleGroupItem value="etfs">ETFs</ToggleGroupItem>
-            <ToggleGroupItem value="reits">REITs</ToggleGroupItem>
-          </ToggleGroup>
+          <toggleGroup.Context defaultValue={['etfs']} variant="outline" spacing={1}>
+            <div aria-label="Holding type" mix={toggleGroup.root()}>
+              <button mix={toggleGroup.item({ value: 'stocks' })}>Stocks</button>
+              <button mix={toggleGroup.item({ value: 'etfs' })}>ETFs</button>
+              <button mix={toggleGroup.item({ value: 'reits' })}>REITs</button>
+            </div>
+          </toggleGroup.Context>
         </div>
       </div>
       <div mix={card.content()}>

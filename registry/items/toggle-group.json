@@ -2,7 +2,7 @@
   "name": "toggle-group",
   "type": "registry:ui",
   "title": "Toggle Group",
-  "description": "Toggles with one value in single or multiple mode, as one tab stop with arrow-key focus, horizontal or vertical.",
-  "registryDependencies": ["@remixcn/composite", "@remixcn/styles", "@remixcn/theme", "@remixcn/toggle"],
+  "description": "Native buttons you render with one value in single or multiple mode, as one tab stop with arrow-key focus, horizontal or vertical.",
+  "registryDependencies": ["@remixcn/theme", "@remixcn/toggle-group-mixins"],
   "files": [{ "path": "registry/ui/toggle-group.tsx", "type": "registry:ui", "target": "@ui/toggle-group.tsx" }]
 }

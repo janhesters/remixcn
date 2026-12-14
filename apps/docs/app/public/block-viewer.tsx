@@ -23,7 +23,7 @@ import { button } from '../../../../registry/ui/button.tsx'
 import { onResizableLayoutChange, resizable } from '../../../../registry/ui/resizable.tsx'
 import { separator } from '../../../../registry/ui/separator.tsx'
 import { Tabs, TabsList, TabsTrigger, tabsChangeType } from '../../../../registry/ui/tabs.tsx'
-import { ToggleGroup, ToggleGroupItem, toggleGroupChangeType } from '../../../../registry/ui/toggle-group.tsx'
+import { onToggleGroupChange, toggleGroup } from '../../../../registry/ui/toggle-group.tsx'
 
 import { highlightShown, repaintSelection } from './highlight-on-open.ts'
 
@@ -161,7 +161,7 @@ export const BlockViewer = clientEntry(import.meta.url, function BlockViewer(han
     })
   })
 
-  let pickWidth = on<HTMLDivElement, typeof toggleGroupChangeType>(toggleGroupChangeType, (event) => {
+  let pickWidth = onToggleGroupChange((event) => {
     // One width is always chosen: pressing the chosen one again gives the frame that width back, after a drag.
     let next = event.value[0] ?? width
     if (!(next in previewWidths)) return
@@ -252,25 +252,23 @@ export const BlockViewer = clientEntry(import.meta.url, function BlockViewer(han
           </a>
           <div data-docs-block-tools="">
             <div data-docs-block-frame-tools="">
-              <ToggleGroup
-                variant="default"
-                size="sm"
-                spacing={1}
-                value={[width]}
-                aria-label={`Preview width of ${title}`}
-                inert={waiting}
-                data-docs-block-widths=""
-                mix={pickWidth}
-              >
-                {widthOrder.map((key) => {
-                  let { label, Icon } = previewWidths[key]
-                  return (
-                    <ToggleGroupItem key={key} value={key} aria-label={label} title={label}>
-                      <Icon />
-                    </ToggleGroupItem>
-                  )
-                })}
-              </ToggleGroup>
+              <toggleGroup.Context variant="default" size="sm" spacing={1} value={[width]}>
+                <div
+                  aria-label={`Preview width of ${title}`}
+                  inert={waiting}
+                  data-docs-block-widths=""
+                  mix={[toggleGroup.root(), pickWidth]}
+                >
+                  {widthOrder.map((key) => {
+                    let { label, Icon } = previewWidths[key]
+                    return (
+                      <button key={key} aria-label={label} title={label} mix={toggleGroup.item({ value: key })}>
+                        <Icon />
+                      </button>
+                    )
+                  })}
+                </div>
+              </toggleGroup.Context>
               <div role="none" data-docs-block-separator="widths" mix={separator({ orientation: 'vertical' })} />
               <a
                 href={src}

@@ -40,7 +40,7 @@ import { onSelectChange, select } from '#remixcn/ui/select.tsx'
 import { onSliderChange, SliderRoot } from '#remixcn/ui/slider.tsx'
 import { toast } from '#remixcn/ui/sonner.tsx'
 import { Tabs, TabsList, TabsTrigger, tabsChangeType } from '#remixcn/ui/tabs.tsx'
-import { ToggleGroup, ToggleGroupItem, toggleGroupChangeType } from '#remixcn/ui/toggle-group.tsx'
+import { onToggleGroupChange, toggleGroup } from '#remixcn/ui/toggle-group.tsx'
 import { tooltip } from '#remixcn/ui/tooltip.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -694,26 +694,33 @@ export const MessageScrollerAnchoring = clientEntry(import.meta.url, function Me
         action={<ResetButton label="Reset anchored turns" disabled={messages.length === 0} onReset={reset} />}
         footer={
           <>
-            <ToggleGroup
-              aria-label="Select scroll anchor role"
-              value={[anchor]}
-              mix={on(toggleGroupChangeType, (event) => {
-                let value = event.value[0]
-                if (value !== 'user' && value !== 'assistant') {
-                  event.preventDefault()
-                  return
-                }
-                anchor = value
-                reset()
-              })}
-            >
-              <ToggleGroupItem value="user" aria-label="Anchor user messages" mix={styles.roleItem}>
-                User
-              </ToggleGroupItem>
-              <ToggleGroupItem value="assistant" aria-label="Anchor assistant messages" mix={styles.roleItem}>
-                Assistant
-              </ToggleGroupItem>
-            </ToggleGroup>
+            <toggleGroup.Context value={[anchor]}>
+              <div
+                aria-label="Select scroll anchor role"
+                mix={[
+                  toggleGroup.root(),
+                  onToggleGroupChange((event) => {
+                    let value = event.value[0]
+                    if (value !== 'user' && value !== 'assistant') {
+                      event.preventDefault()
+                      return
+                    }
+                    anchor = value
+                    reset()
+                  }),
+                ]}
+              >
+                <button aria-label="Anchor user messages" mix={[toggleGroup.item({ value: 'user' }), styles.roleItem]}>
+                  User
+                </button>
+                <button
+                  aria-label="Anchor assistant messages"
+                  mix={[toggleGroup.item({ value: 'assistant' }), styles.roleItem]}
+                >
+                  Assistant
+                </button>
+              </div>
+            </toggleGroup.Context>
             <button
               aria-label="Send Message"
               disabled={!next}

@@ -7,14 +7,14 @@
 // Toggle Group examples, after shadcn's toggle-group-example.tsx. A group
 // needs the browser to change state and to move focus with the arrow keys,
 // so each example is a client entry.
-import { clientEntry, css, on } from 'remix/component'
+import { clientEntry, css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { mirrorInRtl, mergeStyles } from '#remixcn/lib/styles.ts'
 import { field } from '#remixcn/ui/field.tsx'
-import { ToggleGroup, ToggleGroupItem, toggleGroupChangeType } from '#remixcn/ui/toggle-group.tsx'
+import { onToggleGroupChange, toggleGroup } from '#remixcn/ui/toggle-group.tsx'
 
 // Layout for the examples, the way an app would lay out its own forms. The
 // controls bring their own look; these rules only place labels and text.
@@ -71,30 +71,34 @@ function UnderlineIcon(handle: Handle<IconProps>) {
 /** Outline icon toggles for bold, italic and underline, several of which can be pressed at once. */
 export const ToggleGroupDemo = clientEntry(import.meta.url, function ToggleGroupDemo() {
   return () => (
-    <ToggleGroup variant="outline" multiple aria-label="Formatting">
-      <ToggleGroupItem value="bold" aria-label="Toggle bold">
-        <BoldIcon />
-      </ToggleGroupItem>
-      <ToggleGroupItem value="italic" aria-label="Toggle italic">
-        <ItalicIcon />
-      </ToggleGroupItem>
-      <ToggleGroupItem value="underline" aria-label="Toggle underline">
-        <UnderlineIcon />
-      </ToggleGroupItem>
-    </ToggleGroup>
+    <toggleGroup.Context type="multiple" variant="outline">
+      <div aria-label="Formatting" mix={toggleGroup.root()}>
+        <button aria-label="Toggle bold" mix={toggleGroup.item({ value: 'bold' })}>
+          <BoldIcon />
+        </button>
+        <button aria-label="Toggle italic" mix={toggleGroup.item({ value: 'italic' })}>
+          <ItalicIcon />
+        </button>
+        <button aria-label="Toggle underline" mix={toggleGroup.item({ value: 'underline' })}>
+          <UnderlineIcon />
+        </button>
+      </div>
+    </toggleGroup.Context>
   )
 })
 
 export const ToggleGroupOutline = clientEntry(import.meta.url, function ToggleGroupOutline() {
   return () => (
-    <ToggleGroup variant="outline" defaultValue={['all']} aria-label="Calls">
-      <ToggleGroupItem value="all" aria-label="Toggle all">
-        All
-      </ToggleGroupItem>
-      <ToggleGroupItem value="missed" aria-label="Toggle missed">
-        Missed
-      </ToggleGroupItem>
-    </ToggleGroup>
+    <toggleGroup.Context variant="outline" defaultValue={['all']}>
+      <div aria-label="Calls" mix={toggleGroup.root()}>
+        <button aria-label="Toggle all" mix={toggleGroup.item({ value: 'all' })}>
+          All
+        </button>
+        <button aria-label="Toggle missed" mix={toggleGroup.item({ value: 'missed' })}>
+          Missed
+        </button>
+      </div>
+    </toggleGroup.Context>
   )
 })
 
@@ -104,19 +108,19 @@ export const ToggleGroupSizes = clientEntry(import.meta.url, function ToggleGrou
   return () => (
     <div mix={styles.sizes}>
       {(['sm', 'default'] as const).map((size) => (
-        <ToggleGroup
-          key={size}
-          size={size}
-          variant="outline"
-          defaultValue={['top']}
-          aria-label={`Position, ${size} size`}
-        >
-          {sides.map((side) => (
-            <ToggleGroupItem key={side} value={side.toLowerCase()} aria-label={`Toggle ${side.toLowerCase()}`}>
-              {side}
-            </ToggleGroupItem>
-          ))}
-        </ToggleGroup>
+        <toggleGroup.Context key={size} size={size} variant="outline" defaultValue={['top']}>
+          <div aria-label={`Position, ${size} size`} mix={toggleGroup.root()}>
+            {sides.map((side) => (
+              <button
+                key={side}
+                aria-label={`Toggle ${side.toLowerCase()}`}
+                mix={toggleGroup.item({ value: side.toLowerCase() })}
+              >
+                {side}
+              </button>
+            ))}
+          </div>
+        </toggleGroup.Context>
       ))}
     </div>
   )
@@ -125,47 +129,57 @@ export const ToggleGroupSizes = clientEntry(import.meta.url, function ToggleGrou
 /** Spacing sets the gap between the items, in spacing steps. */
 export const ToggleGroupSpacing = clientEntry(import.meta.url, function ToggleGroupSpacing() {
   return () => (
-    <ToggleGroup size="sm" defaultValue={['top']} variant="outline" spacing={2} aria-label="Position">
-      {sides.map((side) => (
-        <ToggleGroupItem key={side} value={side.toLowerCase()} aria-label={`Toggle ${side.toLowerCase()}`}>
-          {side}
-        </ToggleGroupItem>
-      ))}
-    </ToggleGroup>
+    <toggleGroup.Context size="sm" defaultValue={['top']} variant="outline" spacing={2}>
+      <div aria-label="Position" mix={toggleGroup.root()}>
+        {sides.map((side) => (
+          <button
+            key={side}
+            aria-label={`Toggle ${side.toLowerCase()}`}
+            mix={toggleGroup.item({ value: side.toLowerCase() })}
+          >
+            {side}
+          </button>
+        ))}
+      </div>
+    </toggleGroup.Context>
   )
 })
 
 /** A column of icon toggles, where the up and down arrows move. */
 export const ToggleGroupVertical = clientEntry(import.meta.url, function ToggleGroupVertical() {
   return () => (
-    <ToggleGroup multiple orientation="vertical" spacing={1} defaultValue={['bold', 'italic']} aria-label="Text style">
-      <ToggleGroupItem value="bold" aria-label="Toggle bold">
-        <BoldIcon />
-      </ToggleGroupItem>
-      <ToggleGroupItem value="italic" aria-label="Toggle italic">
-        <ItalicIcon />
-      </ToggleGroupItem>
-      <ToggleGroupItem value="underline" aria-label="Toggle underline">
-        <UnderlineIcon />
-      </ToggleGroupItem>
-    </ToggleGroup>
+    <toggleGroup.Context type="multiple" orientation="vertical" spacing={1} defaultValue={['bold', 'italic']}>
+      <div aria-label="Text style" mix={toggleGroup.root()}>
+        <button aria-label="Toggle bold" mix={toggleGroup.item({ value: 'bold' })}>
+          <BoldIcon />
+        </button>
+        <button aria-label="Toggle italic" mix={toggleGroup.item({ value: 'italic' })}>
+          <ItalicIcon />
+        </button>
+        <button aria-label="Toggle underline" mix={toggleGroup.item({ value: 'underline' })}>
+          <UnderlineIcon />
+        </button>
+      </div>
+    </toggleGroup.Context>
   )
 })
 
 /** A disabled group: no item takes focus or a press. */
 export const ToggleGroupDisabled = clientEntry(import.meta.url, function ToggleGroupDisabled() {
   return () => (
-    <ToggleGroup disabled aria-label="Disabled formatting">
-      <ToggleGroupItem value="bold" aria-label="Toggle bold">
-        <BoldIcon />
-      </ToggleGroupItem>
-      <ToggleGroupItem value="italic" aria-label="Toggle italic">
-        <ItalicIcon />
-      </ToggleGroupItem>
-      <ToggleGroupItem value="underline" aria-label="Toggle underline">
-        <UnderlineIcon />
-      </ToggleGroupItem>
-    </ToggleGroup>
+    <toggleGroup.Context disabled>
+      <div aria-label="Disabled formatting" mix={toggleGroup.root()}>
+        <button aria-label="Toggle bold" mix={toggleGroup.item({ value: 'bold' })}>
+          <BoldIcon />
+        </button>
+        <button aria-label="Toggle italic" mix={toggleGroup.item({ value: 'italic' })}>
+          <ItalicIcon />
+        </button>
+        <button aria-label="Toggle underline" mix={toggleGroup.item({ value: 'underline' })}>
+          <UnderlineIcon />
+        </button>
+      </div>
+    </toggleGroup.Context>
   )
 })
 
@@ -214,27 +228,33 @@ export const ToggleGroupCustom = clientEntry(import.meta.url, function ToggleGro
         <div id={title} mix={field.title()}>
           Font Weight
         </div>
-        <ToggleGroup
-          value={[fontWeight]}
-          variant="outline"
-          spacing={2}
-          size="lg"
-          aria-labelledby={title}
-          aria-describedby={description}
-          mix={on(toggleGroupChangeType, (event) => {
-            // Releasing the pressed weight would leave none, so it stays pressed.
-            if (event.value.length === 0) return event.preventDefault()
-            fontWeight = event.value[0]
-            void handle.update()
-          })}
-        >
-          {weights.map((weight) => (
-            <ToggleGroupItem key={weight.value} value={weight.value} aria-label={weight.label} mix={weightStyles.item}>
-              <span mix={[weightStyles.sample, css({ fontWeight: weight.weight })]}>Aa</span>
-              <span mix={weightStyles.name}>{weight.label}</span>
-            </ToggleGroupItem>
-          ))}
-        </ToggleGroup>
+        <toggleGroup.Context value={[fontWeight]} variant="outline" spacing={2} size="lg">
+          <div
+            aria-labelledby={title}
+            aria-describedby={description}
+            mix={[
+              toggleGroup.root(),
+              onToggleGroupChange((event) => {
+                // Releasing the pressed weight would leave none, so it stays pressed.
+                let [next] = event.value
+                if (next === undefined) return event.preventDefault()
+                fontWeight = next
+                void handle.update()
+              }),
+            ]}
+          >
+            {weights.map((weight) => (
+              <button
+                key={weight.value}
+                aria-label={weight.label}
+                mix={[toggleGroup.item({ value: weight.value }), weightStyles.item]}
+              >
+                <span mix={[weightStyles.sample, css({ fontWeight: weight.weight })]}>Aa</span>
+                <span mix={weightStyles.name}>{weight.label}</span>
+              </button>
+            ))}
+          </div>
+        </toggleGroup.Context>
         <p id={description} mix={field.description()}>
           Use <code mix={weightStyles.code}>font-{fontWeight}</code> to set the font weight.
         </p>
@@ -246,27 +266,31 @@ export const ToggleGroupCustom = clientEntry(import.meta.url, function ToggleGro
 /** Outline toggles in right-to-left text, labelled in Arabic. */
 export const ToggleGroupRtl = clientEntry(import.meta.url, function ToggleGroupRtl() {
   return () => (
-    <ToggleGroup variant="outline" defaultValue={['list']} dir="rtl" lang="ar" aria-label="العرض">
-      <ToggleGroupItem value="list">قائمة</ToggleGroupItem>
-      <ToggleGroupItem value="grid">شبكة</ToggleGroupItem>
-      <ToggleGroupItem value="cards">بطاقات</ToggleGroupItem>
-    </ToggleGroup>
+    <toggleGroup.Context variant="outline" defaultValue={['list']}>
+      <div dir="rtl" lang="ar" aria-label="العرض" mix={toggleGroup.root()}>
+        <button mix={toggleGroup.item({ value: 'list' })}>قائمة</button>
+        <button mix={toggleGroup.item({ value: 'grid' })}>شبكة</button>
+        <button mix={toggleGroup.item({ value: 'cards' })}>بطاقات</button>
+      </div>
+    </toggleGroup.Context>
   )
 })
 
 export const ToggleGroupBasic = clientEntry(import.meta.url, function ToggleGroupBasic() {
   return () => (
-    <ToggleGroup multiple spacing={1} defaultValue={['bold']} aria-label="Text formatting">
-      <ToggleGroupItem value="bold" aria-label="Bold">
-        <BoldIcon />
-      </ToggleGroupItem>
-      <ToggleGroupItem value="italic" aria-label="Italic">
-        <ItalicIcon />
-      </ToggleGroupItem>
-      <ToggleGroupItem value="underline" aria-label="Underline">
-        <UnderlineIcon />
-      </ToggleGroupItem>
-    </ToggleGroup>
+    <toggleGroup.Context type="multiple" spacing={1} defaultValue={['bold']}>
+      <div aria-label="Text formatting" mix={toggleGroup.root()}>
+        <button aria-label="Bold" mix={toggleGroup.item({ value: 'bold' })}>
+          <BoldIcon />
+        </button>
+        <button aria-label="Italic" mix={toggleGroup.item({ value: 'italic' })}>
+          <ItalicIcon />
+        </button>
+        <button aria-label="Underline" mix={toggleGroup.item({ value: 'underline' })}>
+          <UnderlineIcon />
+        </button>
+      </div>
+    </toggleGroup.Context>
   )
 })
 
@@ -278,21 +302,23 @@ export const ToggleGroupJoined = clientEntry(
   import.meta.url,
   function ToggleGroupJoined(handle: Handle<{ label: string }>) {
     return () => (
-      <ToggleGroup variant="outline" spacing={0} defaultValue={['start']} aria-label={handle.props.label}>
-        <ToggleGroupItem value="start" aria-label="Align to the start">
-          <span mix={mirrored}>
-            <AlignIcon side="start" />
-          </span>
-        </ToggleGroupItem>
-        <ToggleGroupItem value="center" aria-label="Align to the center">
-          <AlignIcon side="center" />
-        </ToggleGroupItem>
-        <ToggleGroupItem value="end" aria-label="Align to the end">
-          <span mix={mirrored}>
-            <AlignIcon side="end" />
-          </span>
-        </ToggleGroupItem>
-      </ToggleGroup>
+      <toggleGroup.Context variant="outline" spacing={0} defaultValue={['start']}>
+        <div aria-label={handle.props.label} mix={toggleGroup.root()}>
+          <button aria-label="Align to the start" mix={toggleGroup.item({ value: 'start' })}>
+            <span mix={mirrored}>
+              <AlignIcon side="start" />
+            </span>
+          </button>
+          <button aria-label="Align to the center" mix={toggleGroup.item({ value: 'center' })}>
+            <AlignIcon side="center" />
+          </button>
+          <button aria-label="Align to the end" mix={toggleGroup.item({ value: 'end' })}>
+            <span mix={mirrored}>
+              <AlignIcon side="end" />
+            </span>
+          </button>
+        </div>
+      </toggleGroup.Context>
     )
   },
 )
@@ -315,23 +341,25 @@ export const ToggleGroupFilter = clientEntry(import.meta.url, function ToggleGro
 
     return (
       <div mix={styles.stack}>
-        <ToggleGroup
-          variant="outline"
-          size="sm"
-          value={[filter]}
-          aria-label="Invoice status"
-          aria-controls="invoice-list"
-          mix={on(toggleGroupChangeType, (event) => {
-            // A filter always has a value: releasing the pressed item shows all again.
-            filter = (event.value[0] as Filter | undefined) ?? 'all'
-            void handle.update()
-          })}
-        >
-          <ToggleGroupItem value="all">All</ToggleGroupItem>
-          <ToggleGroupItem value="open">Open</ToggleGroupItem>
-          <ToggleGroupItem value="paid">Paid</ToggleGroupItem>
-          <ToggleGroupItem value="overdue">Overdue</ToggleGroupItem>
-        </ToggleGroup>
+        <toggleGroup.Context variant="outline" size="sm" value={[filter]}>
+          <div
+            aria-label="Invoice status"
+            aria-controls="invoice-list"
+            mix={[
+              toggleGroup.root(),
+              onToggleGroupChange((event) => {
+                // A filter always has a value: releasing the pressed item shows all again.
+                filter = (event.value[0] as Filter | undefined) ?? 'all'
+                void handle.update()
+              }),
+            ]}
+          >
+            <button mix={toggleGroup.item({ value: 'all' })}>All</button>
+            <button mix={toggleGroup.item({ value: 'open' })}>Open</button>
+            <button mix={toggleGroup.item({ value: 'paid' })}>Paid</button>
+            <button mix={toggleGroup.item({ value: 'overdue' })}>Overdue</button>
+          </div>
+        </toggleGroup.Context>
         <ul id="invoice-list" mix={styles.list}>
           {shown.map((invoice) => (
             <li key={invoice.number}>

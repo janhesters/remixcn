@@ -18,7 +18,7 @@ import { nativeSelect } from '../../../../registry/ui/native-select.tsx'
 import { select } from '../../../../registry/ui/select.tsx'
 import { table } from '../../../../registry/ui/table.tsx'
 import { textarea } from '../../../../registry/ui/textarea.tsx'
-import { ToggleGroup, ToggleGroupItem, toggleGroupChangeType } from '../../../../registry/ui/toggle-group.tsx'
+import { onToggleGroupChange, toggleGroup } from '../../../../registry/ui/toggle-group.tsx'
 import { keptOnCard, underSera } from './create-alternate-preset.ts'
 import { Status } from './showcase-cards.tsx'
 
@@ -573,21 +573,24 @@ export const BookAppointment = clientEntry(import.meta.url, function BookAppoint
               <label id={label} mix={field.label()}>
                 Available on March 18, 2026
               </label>
-              <ToggleGroup
-                spacing={2}
-                value={picked}
-                aria-labelledby={label}
-                mix={on(toggleGroupChangeType, (event) => {
-                  picked = event.value
-                  void handle.update()
-                })}
-              >
-                {times.map((time, index) => (
-                  <ToggleGroupItem key={time} value={`slot-${index}`}>
-                    {time}
-                  </ToggleGroupItem>
-                ))}
-              </ToggleGroup>
+              <toggleGroup.Context spacing={2} value={picked}>
+                <div
+                  aria-labelledby={label}
+                  mix={[
+                    toggleGroup.root(),
+                    onToggleGroupChange((event) => {
+                      picked = event.value
+                      void handle.update()
+                    }),
+                  ]}
+                >
+                  {times.map((time, index) => (
+                    <button key={time} mix={toggleGroup.item({ value: `slot-${index}` })}>
+                      {time}
+                    </button>
+                  ))}
+                </div>
+              </toggleGroup.Context>
             </div>
           </div>
           <Alert>

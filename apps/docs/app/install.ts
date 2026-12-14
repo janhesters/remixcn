@@ -171,8 +171,8 @@ export function InvoiceActions() {
 /** How a copied file's alias import becomes relative: Toggle Group's import of the shared styles. */
 export const relativeImportExample = {
   file: `${defaultDirectories.ui}/toggle-group.tsx`,
-  from: "'#remixcn/lib/styles.ts'",
-  to: "'../../lib/styles.ts'",
+  from: "'#remixcn/lib/toggle-group-mixins.ts'",
+  to: "'../../lib/toggle-group-mixins.ts'",
 }
 
 /** The command that takes `rewriteRelativeImportExtensions` out of a `remix new` app's tsconfig.json. */

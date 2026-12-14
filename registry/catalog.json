@@ -1614,8 +1614,8 @@
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/examples/toggle-example.tsx",
       "behavior": "https://base-ui.com/react/components/toggle.md",
       "dependsOn": [
-        "styles",
-        "theme"
+        "theme",
+        "toggle-mixins"
       ],
       "upstreamImports": [
         "@base-ui/react",
@@ -1635,10 +1635,8 @@
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/examples/toggle-group-example.tsx",
       "behavior": "https://base-ui.com/react/components/toggle-group.md",
       "dependsOn": [
-        "composite",
-        "styles",
         "theme",
-        "toggle"
+        "toggle-group-mixins"
       ],
       "upstreamImports": [
         "@base-ui/react",
@@ -2363,6 +2361,47 @@
       ],
       "target": "registry/lib/button-group-mixins.ts",
       "note": "Button Group's own mixins, which registry/ui/button-group.tsx exposes as buttonGroup: buttonGroup() lays out the element you render as a group in a row or a column, buttonGroup.text() gives an element the group text look, and buttonGroup.separator() divides two parts on an <hr>."
+    },
+    {
+      "name": "toggle-mixins",
+      "title": "Toggle mixins",
+      "kind": "helper",
+      "batch": 3,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/toggle.tsx",
+      "dependsOn": [
+        "theme",
+        "styles",
+        "state"
+      ],
+      "upstreamImports": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "target": "registry/lib/toggle-mixins.ts",
+      "note": "Toggle's own mixin, which registry/ui/toggle.tsx exposes: toggle() makes the native button you render a toggle with aria-pressed, its look in shadcn's variants and sizes, and ToggleChangeEvent with onToggleChange(); toggleStyles() gives the look to other elements."
+    },
+    {
+      "name": "toggle-group-mixins",
+      "title": "Toggle Group mixins",
+      "kind": "helper",
+      "batch": 3,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/toggle-group.tsx",
+      "dependsOn": [
+        "theme",
+        "styles",
+        "state",
+        "composite",
+        "toggle-mixins"
+      ],
+      "upstreamImports": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn",
+        "react"
+      ],
+      "target": "registry/lib/toggle-group-mixins.ts",
+      "note": "Toggle Group's own Context and mixins, which registry/ui/toggle-group.tsx exposes as toggleGroup: toggleGroup.Context holds the value, mode and look, toggleGroup.root() makes the element you render the group with one roving tab stop, and toggleGroup.item() makes each native button one of its toggles, with ToggleGroupChangeEvent and onToggleGroupChange()."
     },
     {
       "name": "input-group-mixins",
