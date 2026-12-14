@@ -6,37 +6,45 @@ export const page = componentPage({
   name: 'select',
   keywords: ['dropdown', 'listbox', 'picker', 'choose', 'option', 'multiple'],
   usage: `import { field } from '#remixcn/ui/field.tsx'
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectLabel,
-  SelectTrigger,
-  SelectValue,
-} from '#remixcn/ui/select.tsx'
+import { onSelectChange, select } from '#remixcn/ui/select.tsx'
 
 <div mix={field()}>
   <label for="fruit" mix={field.label()}>Favorite fruit</label>
-  <Select name="fruit" defaultValue="banana">
-    <SelectTrigger id="fruit">
-      <SelectValue placeholder="Select a fruit" />
-    </SelectTrigger>
-    <SelectContent>
-      <SelectGroup>
-        <SelectLabel>Fruits</SelectLabel>
-        <SelectItem value="apple">Apple</SelectItem>
-        <SelectItem value="banana">Banana</SelectItem>
-      </SelectGroup>
-    </SelectContent>
-  </Select>
+  <select.Context name="fruit" defaultValue="banana">
+    <button
+      id="fruit"
+      mix={[select.trigger(), onSelectChange((event) => console.log(event.value))]}
+    >
+      <span mix={select.value({ placeholder: 'Select a fruit' })} />
+    </button>
+    <select.Portal>
+      <div mix={select.content()}>
+        <div mix={select.scrollButton({ direction: 'up' })} />
+        <div mix={select.group()}>
+          <div mix={select.label()}>Fruits</div>
+          <div mix={select.item({ value: 'apple' })}>Apple</div>
+          <div mix={select.item({ value: 'banana' })}>Banana</div>
+        </div>
+        <div mix={select.scrollButton({ direction: 'down' })} />
+      </div>
+    </select.Portal>
+    <select mix={select.hiddenInput()}>
+      <select.Options />
+    </select>
+  </select.Context>
 </div>`,
   usageNotes: () => (
     <P>
-      The parts run in the browser inside your client entry: they take your functions and mixins, which can't cross from
-      the server into an entry. Put the select in a component you mark with <Code>clientEntry(...)</Code>, as the
-      examples do. For a select that never needs a script, use <A to="docs/components/native-select/">Native Select</A>;
-      to type and filter, use <A to="docs/components/combobox/">Combobox</A>.
+      You render every element and give it its role with a mixin: <Code>select.trigger()</Code> on a button,{' '}
+      <Code>select.value()</Code> on an empty span inside it, <Code>select.content()</Code> on the list, and{' '}
+      <Code>select.item()</Code> on each item. <Code>select.Context</Code> holds the value and the open state, and
+      renders nothing. Render the native <Code>{'<select>'}</Code> with <Code>select.hiddenInput()</Code> and{' '}
+      <Code>{'<select.Options />'}</Code> last: it holds the form value, and is the control until the script runs.{' '}
+      <Code>onSelectChange()</Code> on the trigger, or an element around it, hears each proposed value, and{' '}
+      <Code>onSelectOpenChange()</Code> on the list each open change; both can cancel it. The behavior runs inside your
+      client entry, so put the select in a component you mark with <Code>clientEntry(...)</Code>, as the examples do.
+      For a select that never needs a script, use <A to="docs/components/native-select/">Native Select</A>; to type and
+      filter, use <A to="docs/components/combobox/">Combobox</A>.
     </P>
   ),
   examples: {
@@ -80,18 +88,21 @@ import {
   ),
   forms: () => (
     <P>
-      Give <Code>Select</Code> a <Code>name</Code>, and the form gets its value from a native select that keeps that
-      name. A required select without a choice blocks the form, before and after the script runs, and the browser's
-      message points at the trigger. A choice dispatches <Code>input</Code> and <Code>change</Code>, so{' '}
-      <Code>new FormData(form)</Code> sees it, and a form reset returns the select to its default value.
+      Give <Code>select.Context</Code> a <Code>name</Code>, and the form gets its value from the native select that{' '}
+      <Code>select.hiddenInput()</Code> gives that name. A required select without a choice blocks the form, before and
+      after the script runs, and the browser's message points at the trigger. A choice dispatches <Code>input</Code> and{' '}
+      <Code>change</Code>, so <Code>new FormData(form)</Code> sees it, and a form reset returns the select to its
+      default value.
     </P>
   ),
   withoutJavaScript: () => (
     <P>
-      The server renders a native <Code>{'<select>'}</Code> after your parts, with an option for every item and an
-      optgroup for every labelled group, and the trigger waits hidden. Without JavaScript, and while the script loads,
-      that select is the control: the browser draws its list, checks it, submits and resets it. A choice made in it
-      before the script runs becomes the select's value. Rendered outside a client entry, a select stays native.
+      The server renders your native <Code>{'<select>'}</Code> with an option for every item and an optgroup for every
+      labelled group, through <Code>{'<select.Options />'}</Code>, and the trigger waits hidden. An item or group that a
+      component of yours renders names its option or optgroup with <Code>label</Code>, since the server reads only the
+      text it can see. Without JavaScript, and while the script loads, that select is the control: the browser draws its
+      list, checks it, submits and resets it. A choice made in it before the script runs becomes the select's value.
+      Rendered outside a client entry, a select stays native.
     </P>
   ),
 })
