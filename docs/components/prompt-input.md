@@ -70,7 +70,7 @@ The attach button's and the chips' icons.
 | --- | --- | --- |
 | `<form onSubmit>` around `InputGroup` and `InputGroupTextarea` | `PromptInput` | A native form, also without JavaScript |
 | Attach `InputGroupButton` that clicks a hidden file input | A `<label>` styled as the button, for a visually hidden file input | Opens the picker without a script; the input keeps keyboard focus and draws its ring on the label |
-| Attachment chips in a `block-start` addon, each with a remove button | The same, with `Attachment size="sm"` | Fixed-width chips, so they line up. Attachment keeps a short name's remove button beside it at its natural width too |
+| Attachment chips in a `block-start` addon, each with a remove button | The same, with `attachment({ size: 'sm' })` | Fixed-width chips, so they line up. Attachment keeps a short name's remove button beside it at its natural width too |
 | Enter versus Shift+Enter with `requestSubmit()` | The same, through `isSendKey()` | Adds the input method checks |
 | `disabled={!canSend}` on send | The same, once the script runs | Before that, `required` on the textarea, and Send disabled without an `action` |
 | Model and effort menus before the send button | `children` | Model Selector's menus fit there |

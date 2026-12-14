@@ -5,15 +5,15 @@ import { A, Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'message',
   keywords: ['chat', 'conversation', 'avatar', 'reply', 'thread', 'row'],
-  usage: `import { Avatar, AvatarFallback } from '#remixcn/ui/avatar.tsx'
+  usage: `import { avatar } from '#remixcn/ui/avatar.tsx'
 import { Bubble, BubbleContent } from '#remixcn/ui/bubble.tsx'
 import { Message, MessageAvatar, MessageContent, MessageFooter, MessageHeader } from '#remixcn/ui/message.tsx'
 
 <Message>
   <MessageAvatar>
-    <Avatar>
-      <AvatarFallback>OL</AvatarFallback>
-    </Avatar>
+    <span mix={avatar()}>
+      <span mix={avatar.fallback()}>OL</span>
+    </span>
   </MessageAvatar>
   <MessageContent>
     <MessageHeader>Olivia</MessageHeader>
