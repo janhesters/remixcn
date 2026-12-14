@@ -13,11 +13,21 @@ import { directionOf } from '#remixcn/ui/direction.tsx'
 import type { Direction } from '#remixcn/ui/direction.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import { label } from '#remixcn/ui/label.tsx'
-import { Progress, ProgressLabel, ProgressValue } from '#remixcn/ui/progress.tsx'
+import { progress } from '#remixcn/ui/progress.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const stackStyles = css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(4) })
 const rowStyles = css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: space(2) })
+// The progress bar's label at the start, its value at the end, and the bar on its own line below them.
+const labeledStyles = css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: space(3), minWidth: 0 })
+const labelStyles = css({ fontSize: 'var(--text-sm)', lineHeight: 'var(--text-sm--line-height)', fontWeight: 500 })
+const valueStyles = css({
+  marginInlineStart: 'auto',
+  color: 'var(--muted-foreground)',
+  fontSize: 'var(--text-sm)',
+  lineHeight: 'var(--text-sm--line-height)',
+  fontVariantNumeric: 'tabular-nums',
+})
 
 const loginCardStyles = css({ width: '24rem', maxWidth: '100%' })
 const loginFieldsStyles = css({ display: 'flex', flexDirection: 'column', gap: space(6) })
@@ -147,6 +157,8 @@ const directions: Record<Locale, Direction> = { en: 'ltr', ar: 'rtl' }
  * breadcrumb's chevrons and the progress bar follow the dir around it.
  */
 function InvoiceSummary(handle: Handle<{ locale: Locale }>) {
+  let labelId = `${handle.id}-sent`
+
   return () => {
     let words = copy[handle.props.locale]
 
@@ -178,10 +190,17 @@ function InvoiceSummary(handle: Handle<{ locale: Locale }>) {
               </li>
             </ol>
           </nav>
-          <Progress value={60}>
-            <ProgressLabel>{words.sent}</ProgressLabel>
-            <ProgressValue />
-          </Progress>
+          <div mix={labeledStyles}>
+            <span id={labelId} mix={labelStyles}>
+              {words.sent}
+            </span>
+            <span aria-hidden="true" mix={valueStyles}>
+              60%
+            </span>
+            <div aria-labelledby={labelId} mix={progress({ value: 60 })}>
+              <div mix={progress.indicator()} />
+            </div>
+          </div>
           <div mix={rowStyles}>
             <span mix={badge({ variant: 'secondary' })}>{words.sent}</span>
           </div>

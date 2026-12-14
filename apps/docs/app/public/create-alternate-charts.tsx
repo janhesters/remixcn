@@ -34,7 +34,7 @@ import {
   XAxis,
 } from '../../../../registry/ui/chart.tsx'
 import type { ChartConfig } from '../../../../registry/ui/chart.tsx'
-import { Progress } from '../../../../registry/ui/progress.tsx'
+import { progress } from '../../../../registry/ui/progress.tsx'
 import { barRadius } from './canvas-01-kit.tsx'
 import { followPreset } from './create-alternate-preset.ts'
 import { Status } from './showcase-cards.tsx'
@@ -258,7 +258,13 @@ export const PieChartCard = clientEntry(import.meta.url, function PieChartCard(h
             <span mix={styles.shareName}>{topLabel}</span>
             <span mix={styles.shareValue}>{topShare}%</span>
           </div>
-          <Progress value={topShare} aria-label={`${topLabel} share`} style={{ '--primary': 'var(--chart-3)' }} />
+          <div
+            aria-label={`${topLabel} share`}
+            style={{ '--primary': 'var(--chart-3)' }}
+            mix={progress({ value: topShare })}
+          >
+            <div mix={progress.indicator()} />
+          </div>
         </CardFooter>
       </Card>
     )

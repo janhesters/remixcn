@@ -5,25 +5,27 @@ import { Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'progress',
   keywords: ['progress bar', 'loading', 'upload', 'meter', 'indeterminate', 'percent'],
-  usage: `import { Progress, ProgressLabel, ProgressValue } from '#remixcn/ui/progress.tsx'
+  usage: `import { progress } from '#remixcn/ui/progress.tsx'
 
-<Progress value={56}>
-  <ProgressLabel>Upload progress</ProgressLabel>
-  <ProgressValue />
-</Progress>
-<Progress value={null} aria-label="Preparing the export" />`,
+<div aria-label="Upload" mix={progress({ value: 40 })}>
+  <div mix={progress.indicator()} />
+</div>
+<div aria-label="Preparing the export" mix={progress({ value: null })}>
+  <div mix={progress.indicator()} />
+</div>`,
   usageNotes: () => (
     <P>
       With a value the bar is determinate; with <Code>null</Code> it's indeterminate and a short bar slides along the
-      track. <Code>format</Code> and <Code>getAriaValueText</Code> change the text it shows and announces.
+      track. Name it with <Code>aria-label</Code>, or <Code>aria-labelledby</Code> on a visible label. A value you show
+      is your own text: hide it with <Code>aria-hidden="true"</Code>, since <Code>aria-valuetext</Code> says the same.
     </P>
   ),
   examples: { fill: true, module: examples },
   accessibility: () => (
     <List>
       <li>
-        The bar has the <Code>progressbar</Code> role, its range and value, and the text <Code>ProgressValue</Code>{' '}
-        shows. Its label names it.
+        The bar has the <Code>progressbar</Code> role, its range, its value and a text: the percentage, the{' '}
+        <Code>format</Code> you give, or an <Code>aria-valuetext</Code> you write.
       </li>
       <li>
         The fill animates with the motion tokens, so it jumps for reduced motion, and the sliding bar stands still.

@@ -55,7 +55,7 @@ import { input } from '../../../../registry/ui/input.tsx'
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from '../../../../registry/ui/input-group.tsx'
 import { item } from '../../../../registry/ui/item.tsx'
 import { label } from '../../../../registry/ui/label.tsx'
-import { Progress } from '../../../../registry/ui/progress.tsx'
+import { progress } from '../../../../registry/ui/progress.tsx'
 import { RadioGroup, RadioGroupItem } from '../../../../registry/ui/radio-group.tsx'
 import {
   Select,
@@ -637,7 +637,9 @@ export function PowerUsage(handle: Handle<CanvasCardProps>) {
           Battery Level
         </span>
         <div mix={styles.batteryRow}>
-          <Progress value={85} aria-labelledby="c01-battery" mix={s.grow} />
+          <div aria-labelledby="c01-battery" mix={[progress({ value: 85 }), s.grow]}>
+            <div mix={progress.indicator()} />
+          </div>
           <span mix={s.amount}>85%</span>
         </div>
       </CardFooter>
