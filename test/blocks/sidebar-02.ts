@@ -1,6 +1,8 @@
 // Sidebar 02's parameters and own cases, which test/blocks.test.e2e.ts runs.
+import type { Locator } from 'playwright'
 import * as assert from 'remix/assert'
 
+import { findAccessibilityViolations } from '../accessibility.ts'
 import type { SidebarBlockTests } from '../block-tests.ts'
 
 export default {
@@ -65,5 +67,61 @@ export default {
         assert.ok(Math.abs(height - 32) <= 0.5, `the field is ${height}px tall with text`)
       },
     },
+    {
+      title:
+        "chooses Sidebar 02's version by pointer and keyboard, names it on the switcher and gives focus back to it",
+      async run(t, { open, waitForFocus }) {
+        let page = await open(t, '/sidebar-02')
+        let menu = page.getByRole('menu')
+        let versions = menu.getByRole('group', { name: 'Version' }).getByRole('menuitemradio')
+
+        await page.getByRole('button', { name: 'Documentation v1.0.1' }).click()
+        await menu.waitFor()
+        assert.deepEqual(await checked(versions), ['true', 'false', 'false'])
+        assert.deepEqual(await findAccessibilityViolations(page), [])
+        await versions.nth(2).click()
+        await menu.waitFor({ state: 'hidden' })
+        let beta = page.getByRole('button', { name: 'Documentation v2.0.0-beta1' })
+        await waitForFocus(beta)
+
+        // From the keyboard: End and Home reach the last and first versions, and Space chooses one.
+        await page.keyboard.press('Enter')
+        await menu.waitFor()
+        assert.deepEqual(await checked(versions), ['false', 'false', 'true'])
+        await waitForFocus(versions.nth(0))
+        await page.keyboard.press('End')
+        await waitForFocus(versions.nth(2))
+        await page.keyboard.press('Home')
+        await waitForFocus(versions.nth(0))
+        await page.keyboard.press('Space')
+        await menu.waitFor({ state: 'hidden' })
+        await waitForFocus(page.getByRole('button', { name: 'Documentation v1.0.1' }))
+      },
+    },
+    {
+      title: "renders Sidebar 02's open sections, chosen version and its menu without JavaScript",
+      async run(t, { open }) {
+        let page = await open(t, '/sidebar-02', { javaScript: false })
+        // Every section starts open, so its pages show before any script runs.
+        let sections = page.locator('[data-slot="sidebar-content"] button[aria-expanded]')
+        assert.deepEqual(
+          await sections.evaluateAll((buttons) => buttons.map((button) => button.getAttribute('aria-expanded'))),
+          ['true', 'true', 'true', 'true', 'true'],
+        )
+        assert.ok(await page.getByRole('link', { name: 'Contribution Guide' }).isVisible())
+
+        let switcher = page.getByRole('button', { name: 'Documentation v1.0.1' })
+        await switcher.click()
+        let versions = page.getByRole('menu').getByRole('menuitemradio')
+        await versions.first().waitFor()
+        assert.deepEqual(await versions.allTextContents(), ['v1.0.1', 'v1.1.0-alpha', 'v2.0.0-beta1'])
+        assert.deepEqual(await checked(versions), ['true', 'false', 'false'])
+      },
+    },
   ],
 } satisfies SidebarBlockTests
+
+/** Each radio item's aria-checked, in order. */
+function checked(items: Locator) {
+  return items.evaluateAll((elements) => elements.map((element) => element.getAttribute('aria-checked')))
+}
