@@ -2223,7 +2223,7 @@
         "react"
       ],
       "target": "registry/lib/gesture.ts",
-      "note": "Ships with Carousel, its first consuming entry, and Resizable (#1172, #1219, #1217). One pointer drag on a host element as typed start, move, end and cancel events: pointer capture, a threshold, an axis lock, velocity, cancellation and cleanup. Snapping, reordering, resizing and keys stay with each widget. Nested hosts hand a press to the innermost one that takes it."
+      "note": "Ships with Carousel, its first consuming entry, Resizable and Dashboard 01 (#1172, #1219, #1217, #1232). One pointer drag on a host element as typed start, move, end and cancel events: pointer capture, a threshold, an axis lock, velocity, cancellation and cleanup. Snapping, reordering, resizing and keys stay with each widget. Nested hosts hand a press to the innermost one that takes it."
     },
     {
       "name": "civil-date",
@@ -4398,6 +4398,7 @@
           "dialog",
           "drawer",
           "dropdown-menu",
+          "gesture",
           "icons",
           "input",
           "label",

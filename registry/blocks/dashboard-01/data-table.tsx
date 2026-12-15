@@ -5,6 +5,8 @@
 import { css, on, ref } from 'remix/component'
 import type { Handle } from 'remix/component'
 
+import { drag, dragCancelType, dragEndType, dragMoveType, dragStartType } from '#remixcn/lib/gesture.ts'
+import type { PointerDragEvent } from '#remixcn/lib/gesture.ts'
 import { mirrorInRtl, transition, visuallyHidden } from '#remixcn/lib/styles.ts'
 import { watchMobile } from '#remixcn/lib/use-mobile.ts'
 import { badge } from '#remixcn/ui/badge.tsx'
@@ -55,8 +57,9 @@ import type { Section } from '#remixcn/components/blocks/dashboard-01/data.tsx'
 // Columns menu turns off, and the block renders shadcn's table around it: the
 // handle before the checkbox, and its own footer with the rows per page and
 // four page buttons. The rows' order is the block's own, so a row's handle
-// moves it with the pointer, or with the keyboard: Space picks it up, the
-// arrow keys move it, Space drops it and Escape puts it back.
+// moves it: drag() reports the pointer, and the block moves the rows with it.
+// From the keyboard, Space picks a row up, the arrow keys move it, Space drops
+// it and Escape puts it back.
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const large = '@media (width >= 64rem)'
@@ -79,7 +82,6 @@ const pageSizes = [10, 20, 30, 40, 50]
 const menuLabel = (id: string) => id.charAt(0).toUpperCase() + id.slice(1)
 const unassigned = 'Assign reviewer'
 
-/** Moves the row with `id` to the place of the row with `to`, before it when it moves up and after it when it moves down. */
 /** The rows with one row's fields changed, as a form saved them. */
 export function updateRow(rows: readonly Section[], id: number, changes: Partial<Omit<Section, 'id'>>): Section[] {
   return rows.map((row) => (row.id === id ? { ...row, ...changes } : row))
@@ -106,6 +108,7 @@ function draftKey(id: number, field: 'target' | 'limit') {
   return `${id}:${field}`
 }
 
+/** Moves the row with `id` to the place of the row with `to`, before it when it moves up and after it when it moves down. */
 export function moveRow(rows: readonly Section[], id: number, to: number): Section[] {
   let from = rows.findIndex((row) => row.id === id)
   let target = rows.findIndex((row) => row.id === to)
@@ -232,8 +235,6 @@ const styles = {
     '@media (forced-colors: active)': { borderColor: 'CanvasText' },
   }),
   handle: css({
-    width: space(7),
-    height: space(7),
     color: 'var(--muted-foreground)',
     touchAction: 'none',
     cursor: 'grab',
@@ -273,17 +274,15 @@ function announceSave(header: string) {
 
 type PagerButton = 'first' | 'previous' | 'next' | 'last'
 
-interface Drag {
+/** The row a pointer drags, and where it would land. */
+interface RowDrag {
   id: number
   row: HTMLTableRowElement
-  pointer: number
-  startY: number
   /** The rows' middles when the drag started, the dragged one's included, in the page's order. */
   middles: number[]
   height: number
   from: number
   to: number
-  moved: boolean
 }
 
 /** The document's sections in tabs: the outline as a table whose rows you select, reorder and edit, and the other views. */
@@ -298,7 +297,7 @@ export function DataTable(handle: Handle<{ data: Section[] }>) {
   let announcement = ''
   // The row the keyboard picked up, and the order to go back to on Escape.
   let lifted: { id: number; order: Section[] } | null = null
-  let drag: Drag | null = null
+  let dragged: RowDrag | null = null
   // While a row moves, its handle loses focus for a moment: that's no drop.
   let moving = false
 
@@ -439,7 +438,7 @@ export function DataTable(handle: Handle<{ data: Section[] }>) {
   }
 
   // Moves the other rows out of the dragged row's way, as they'll sit once it drops.
-  function shift(current: Drag) {
+  function shift(current: RowDrag) {
     for (let [index, row] of pageRows().entries()) {
       if (row === current.row) continue
       let offset =
@@ -459,42 +458,35 @@ export function DataTable(handle: Handle<{ data: Section[] }>) {
       row.removeAttribute('data-shifting')
       row.style.translate = ''
     }
-    drag = null
+    dragged = null
   }
 
-  function onPointerDown(event: PointerEvent, id: number) {
-    if (event.button !== 0 || lifted) return
-    let button = event.currentTarget as HTMLElement
-    let row = button.closest('tr')
+  function startDrag(event: PointerDragEvent, id: number) {
+    let row = (event.currentTarget as HTMLElement).closest('tr')
     if (!row) return
     let page = pageRows()
     let rects = page.map((element) => element.getBoundingClientRect())
     let from = page.indexOf(row)
-    button.setPointerCapture(event.pointerId)
-    drag = {
+    dragged = {
       id,
       row,
-      pointer: event.pointerId,
-      startY: event.clientY,
       middles: rects.map((rect) => rect.top + rect.height / 2),
       height: rects[from]!.height,
       from,
       to: from,
-      moved: false,
     }
+    row.setAttribute('data-dragging', '')
+    followDrag(event)
   }
 
-  function onPointerMove(event: PointerEvent) {
-    let current = drag
-    if (!current || event.pointerId !== current.pointer) return
-    let first = current.middles[0]! - current.middles[current.from]!
-    let last = current.middles[current.middles.length - 1]! - current.middles[current.from]!
-    let dy = Math.min(Math.max(event.clientY - current.startY, first), last)
-    if (!current.moved && Math.abs(dy) < 4) return
-    current.moved = true
-    current.row.setAttribute('data-dragging', '')
+  function followDrag(event: PointerDragEvent) {
+    let current = dragged
+    if (!current) return
+    let start = current.middles[current.from]!
+    // The row stays between the page's first and last places.
+    let dy = Math.min(Math.max(event.deltaY, current.middles[0]! - start), current.middles.at(-1)! - start)
     current.row.style.translate = `0 ${dy}px`
-    let middle = current.middles[current.from]! + dy
+    let middle = start + dy
     // Dragged down, a row passes another once its middle reaches the other's, so the last slot is reachable too.
     let to = current.middles.filter(
       (value, index) => index !== current.from && (dy > 0 ? value <= middle : value < middle),
@@ -505,13 +497,13 @@ export function DataTable(handle: Handle<{ data: Section[] }>) {
     }
   }
 
-  async function onPointerUp(event: PointerEvent) {
-    let current = drag
-    if (!current || event.pointerId !== current.pointer) return
-    let page = pageRows()
-    let target = page[current.to]?.getAttribute('data-row-id')
+  async function endDrag(event: PointerDragEvent) {
+    followDrag(event)
+    let current = dragged
+    if (!current) return
+    let target = pageRows()[current.to]?.getAttribute('data-row-id')
     clearDrag()
-    if (!current.moved || current.to === current.from || !target) return
+    if (current.to === current.from || !target) return
     await reorder(moveRow(rows, current.id, Number(target)), current.id)
     let place = placeOf(current.id)
     await say(`Dropped ${headerOf(current.id)} in row ${place.index} of ${place.count}.`)
@@ -568,17 +560,18 @@ export function DataTable(handle: Handle<{ data: Section[] }>) {
           aria-pressed={lifted?.id === row.id ? 'true' : 'false'}
           disabled={!running}
           mix={[
-            button({ variant: 'ghost', size: 'icon' }),
+            button({ variant: 'ghost', size: 'icon-sm' }),
             styles.handle,
             on('keydown', (event) => onHandleKey(event, row.id)),
             on('blur', () => {
               if (lifted?.id === row.id && !moving) void drop(row.id)
             }),
-            on('pointerdown', (event) => onPointerDown(event, row.id)),
-            on('pointermove', (event) => onPointerMove(event)),
-            on('pointerup', (event) => void onPointerUp(event)),
-            on('pointercancel', () => clearDrag()),
-            on('lostpointercapture', () => clearDrag()),
+            // A row the keyboard picked up stays with the keyboard.
+            drag({ canStart: () => !lifted }),
+            on(dragStartType, (event) => startDrag(event, row.id)),
+            on(dragMoveType, (event) => followDrag(event)),
+            on(dragEndType, (event) => void endDrag(event)),
+            on(dragCancelType, () => clearDrag()),
           ]}
         >
           <GripVerticalIcon />

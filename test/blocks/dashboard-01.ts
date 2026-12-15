@@ -21,6 +21,12 @@ function announced(page: Page) {
   return page.locator('[data-slot="tabs-content"] > p[role="status"]')
 }
 
+/** The middle of an element, in the window. */
+async function centerOf(locator: Locator) {
+  let box = (await locator.boundingBox())!
+  return { x: box.x + box.width / 2, y: box.y + box.height / 2 }
+}
+
 /** The first and last date the chart's table lists. */
 async function firstAndLastDay(card: Locator) {
   let days = await card.locator('[data-slot="chart-table"] tbody th').allInnerTexts()
@@ -431,6 +437,84 @@ export default {
         await page.mouse.up()
         await waitForText(announced(page), `Dropped ${ninth} in row 10 of 10.`)
         assert.deepEqual((await order(page)).slice(8), [last, ninth])
+      },
+    },
+    {
+      title: 'puts a dragged row back when the pointer is lost, and leaves the order alone without a vertical drag',
+      async run(t, { open }) {
+        let { page } = await open(t, path)
+        let before = await order(page)
+        let handle = table(page).getByRole('button', { name: 'Reorder Cover page' })
+        await handle.scrollIntoViewIfNeeded()
+        let { x, y } = await centerOf(handle)
+        let moved = table(page).locator('tbody tr[data-dragging], tbody tr[style*="translate"]')
+
+        await page.mouse.move(x, y)
+        await page.mouse.down()
+        await page.mouse.move(x + 1, y + 1)
+        assert.equal(await moved.count(), 0, 'a press that wobbles starts no drag')
+        await page.mouse.move(x + 60, y)
+        await page.mouse.up()
+        assert.equal(await moved.count(), 0)
+
+        await handle.evaluate((element) => {
+          element.addEventListener('gotpointercapture', (event) => {
+            element.dataset.pointer = String((event as PointerEvent).pointerId)
+          })
+        })
+        await page.mouse.move(x, y)
+        await page.mouse.down()
+        for (let step = 1; step <= 5; step++) await page.mouse.move(x, y + 30 * step)
+        assert.equal(await table(page).locator('tbody tr[data-dragging]').count(), 1)
+        await handle.evaluate((element) => element.releasePointerCapture(Number(element.dataset.pointer)))
+        // The browser reports the lost capture with the pointer's next event.
+        await page.mouse.move(x, y + 160)
+        await table(page).locator('tbody tr[data-dragging]').waitFor({ state: 'detached', timeout: 5_000 })
+        assert.equal(await moved.count(), 0)
+        await page.mouse.up()
+        assert.deepEqual(await order(page), before)
+        assert.equal((await announced(page).innerText()).trim(), '')
+      },
+    },
+    {
+      title: 'keeps a row the keyboard picked up out of the reach of a drag',
+      async run(t, { open }) {
+        let { page } = await open(t, path)
+        let before = await order(page)
+        let handle = table(page).getByRole('button', { name: 'Reorder Cover page' })
+        await handle.focus()
+        await page.keyboard.press('Space')
+        await handle.and(page.locator('[aria-pressed="true"]')).waitFor()
+        let { x, y } = await centerOf(handle)
+        await page.mouse.move(x, y)
+        await page.mouse.down()
+        for (let step = 1; step <= 5; step++) await page.mouse.move(x, y + 30 * step)
+        assert.equal(await table(page).locator('tbody tr[data-dragging]').count(), 0)
+        await page.mouse.up()
+        assert.deepEqual(await order(page), before)
+      },
+    },
+    {
+      title: 'reorders a row by touch, without scrolling the page',
+      async run(t, { open }) {
+        let { page } = await open(t, path)
+        // Only Chromium's protocol sends a touch that moves.
+        if (page.context().browser()?.browserType().name() !== 'chromium') return
+        let handle = table(page).getByRole('button', { name: 'Reorder Cover page' })
+        await handle.scrollIntoViewIfNeeded()
+        let from = await centerOf(handle)
+        let to = await centerOf(table(page).getByRole('button', { name: 'Reorder Executive summary' }))
+        let scrolled = await page.evaluate(() => window.scrollY)
+        let cdp = await page.context().newCDPSession(page)
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [from] })
+        for (let step = 1; step <= 6; step++) {
+          let point = { x: from.x, y: from.y + ((to.y + 4 - from.y) * step) / 6 }
+          await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [point] })
+        }
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+        await waitForText(announced(page), 'Dropped Cover page in row 3 of 10.')
+        assert.deepEqual((await order(page)).slice(0, 3), ['Table of contents', 'Executive summary', 'Cover page'])
+        assert.equal(await page.evaluate(() => window.scrollY), scrolled)
       },
     },
     {
