@@ -1390,16 +1390,11 @@
       "dependsOn": [
         "theme",
         "styles",
-        "icons",
-        "focus-scope",
+        "state",
         "use-mobile",
-        "button",
+        "sidebar-mixins",
         "dialog",
-        "input",
-        "separator",
-        "sheet",
-        "skeleton",
-        "tooltip"
+        "sheet"
       ],
       "upstreamImports": [
         "@base-ui/react",
@@ -2478,6 +2473,34 @@
       "note": "The looks behind Bubble's bubble() mixin and its content, group and reactions roles: shadcn's seven variants, the alignment and the overlapping reactions row as css() rules, with data-slot, data-variant, data-align and data-side the caller may replace. It ships with Bubble, whose public bubble() delegates to it."
     },
     {
+      "name": "sidebar-mixins",
+      "title": "Sidebar mixins",
+      "kind": "helper",
+      "batch": 5,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/sidebar.tsx",
+      "dependsOn": [
+        "theme",
+        "styles",
+        "state",
+        "focus-scope",
+        "use-mobile",
+        "separator-mixins",
+        "skeleton-mixin",
+        "dialog",
+        "input",
+        "tooltip"
+      ],
+      "upstreamImports": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn",
+        "icon-placeholder",
+        "react"
+      ],
+      "target": "registry/lib/sidebar-mixins.tsx",
+      "note": "Holds sidebar.Context and the roles Sidebar exposes: the wide state, the narrow sheet's state, the cookie and the keyboard shortcut, and the looks, data slots and behavior of the wrapper, trigger, rail, inset, groups, menus and rows on the elements you render."
+    },
+    {
       "name": "message-mixins",
       "title": "Message mixins",
       "kind": "helper",
@@ -3258,7 +3281,8 @@
           "label",
           "separator",
           "sidebar",
-          "styles"
+          "styles",
+          "button"
         ],
         "upstreamImports": [
           "icon-placeholder",
@@ -3287,7 +3311,8 @@
           "label",
           "separator",
           "sidebar",
-          "styles"
+          "styles",
+          "button"
         ],
         "upstreamImports": [
           "icon-placeholder",
@@ -3312,7 +3337,8 @@
           "breadcrumb",
           "icons",
           "separator",
-          "sidebar"
+          "sidebar",
+          "button"
         ],
         "upstreamImports": [
           "icon-placeholder",
@@ -3335,7 +3361,8 @@
           "breadcrumb",
           "icons",
           "separator",
-          "sidebar"
+          "sidebar",
+          "button"
         ],
         "upstreamImports": [
           "icon-placeholder",
@@ -3360,7 +3387,8 @@
           "label",
           "separator",
           "sidebar",
-          "styles"
+          "styles",
+          "button"
         ],
         "upstreamImports": [
           "icon-placeholder",
@@ -3417,7 +3445,8 @@
           "separator",
           "sidebar",
           "styles",
-          "tooltip"
+          "tooltip",
+          "button"
         ],
         "upstreamImports": [
           "icon-placeholder",
@@ -3447,7 +3476,9 @@
           "icons",
           "separator",
           "sidebar",
-          "styles"
+          "styles",
+          "button",
+          "tooltip"
         ],
         "upstreamImports": [
           "icon-placeholder",
@@ -3479,7 +3510,8 @@
           "separator",
           "sidebar",
           "switch",
-          "tooltip"
+          "tooltip",
+          "button"
         ],
         "upstreamImports": [
           "icon-placeholder",
@@ -3538,7 +3570,8 @@
           "icons",
           "separator",
           "sidebar",
-          "styles"
+          "styles",
+          "button"
         ],
         "upstreamImports": [
           "icon-placeholder",
@@ -3565,7 +3598,8 @@
           "dropdown-menu",
           "icons",
           "separator",
-          "sidebar"
+          "sidebar",
+          "button"
         ],
         "upstreamImports": [
           "icon-placeholder",
@@ -3616,7 +3650,8 @@
           "breadcrumb",
           "icons",
           "sidebar",
-          "styles"
+          "styles",
+          "button"
         ],
         "upstreamImports": [
           "react"
@@ -3643,7 +3678,8 @@
           "icons",
           "separator",
           "sidebar",
-          "styles"
+          "styles",
+          "button"
         ],
         "upstreamImports": [
           "icon-placeholder",
@@ -3679,7 +3715,9 @@
           "label",
           "separator",
           "sidebar",
-          "styles"
+          "styles",
+          "button",
+          "tooltip"
         ],
         "upstreamImports": [
           "icon-placeholder",
@@ -3963,7 +4001,8 @@
           "table",
           "tabs",
           "toggle-group",
-          "use-mobile"
+          "use-mobile",
+          "tooltip"
         ],
         "upstreamImports": [
           "@dnd-kit/core",

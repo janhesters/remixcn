@@ -5,15 +5,7 @@
 import { css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarFooter,
-  SidebarHeader,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-} from '#remixcn/ui/sidebar.tsx'
+import { Sidebar, sidebar } from '#remixcn/ui/sidebar.tsx'
 import type { SidebarProps } from '#remixcn/ui/sidebar.tsx'
 
 import {
@@ -86,26 +78,26 @@ const styles = {
 export function AppSidebar(handle: Handle<SidebarProps>) {
   return () => (
     <Sidebar collapsible="offcanvas" {...handle.props}>
-      <SidebarHeader>
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton href="#" mix={styles.company}>
+      <div mix={sidebar.header()}>
+        <ul mix={sidebar.menu()}>
+          <li mix={sidebar.menuItem()}>
+            <a href="#" mix={[sidebar.menuButton(), styles.company]}>
               <InnerShadowTopIcon />
               <span>Acme Inc.</span>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
-      </SidebarHeader>
-      <SidebarContent>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div mix={sidebar.content()}>
         <nav aria-label="Main" mix={styles.nav}>
           <NavMain items={data.navMain} />
           <NavDocuments items={data.documents} />
           <NavSecondary items={data.navSecondary} mix={styles.foot} />
         </nav>
-      </SidebarContent>
-      <SidebarFooter>
+      </div>
+      <div mix={sidebar.footer()}>
         <NavUser user={data.user} />
-      </SidebarFooter>
+      </div>
     </Sidebar>
   )
 }

@@ -9,36 +9,11 @@ import { CheckIcon, ChevronRightIcon, EllipsisIcon, Icon, SearchIcon } from '#re
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { avatar } from '#remixcn/ui/avatar.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { menu, onMenuValueChange } from '#remixcn/ui/dropdown-menu.tsx'
 import { Popover, PopoverContent, popoverTrigger } from '#remixcn/ui/popover.tsx'
 import { separator } from '#remixcn/ui/separator.tsx'
-import {
-  getSidebarContext,
-  Sidebar,
-  SidebarContent,
-  SidebarFooter,
-  SidebarGroup,
-  SidebarGroupAction,
-  SidebarGroupContent,
-  SidebarGroupLabel,
-  SidebarHeader,
-  SidebarInput,
-  SidebarInset,
-  SidebarMenu,
-  SidebarMenuAction,
-  SidebarMenuBadge,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  SidebarMenuSkeleton,
-  SidebarMenuSub,
-  SidebarMenuSubButton,
-  SidebarMenuSubItem,
-  SidebarProvider,
-  SidebarRail,
-  SidebarSeparator,
-  SidebarTrigger,
-  sidebarMenuButtonVariants,
-} from '#remixcn/ui/sidebar.tsx'
+import { getSidebarContext, onSidebarChange, Sidebar, sidebar } from '#remixcn/ui/sidebar.tsx'
 import type { SidebarChangeReason } from '#remixcn/ui/sidebar.tsx'
 import { Switch } from '#remixcn/ui/switch.tsx'
 import { tooltip } from '#remixcn/ui/tooltip.tsx'
@@ -233,7 +208,7 @@ function UpDownIcon(handle: Handle<IconProps>) {
 function PageHeader(handle: Handle<{ title: string; children?: RemixNode }>) {
   return () => (
     <header mix={styles.header}>
-      <SidebarTrigger />
+      <button mix={[button({ variant: 'ghost', size: 'icon-sm' }), sidebar.trigger()]} />
       <div mix={[separator({ orientation: 'vertical' }), styles.separator]} />
       <h1 mix={styles.title}>{handle.props.title}</h1>
       {handle.props.children}
@@ -502,16 +477,16 @@ function DemoTeamSwitcher(handle: Handle<{ teams: DemoTeam[] }>) {
   let active = handle.props.teams[0]?.name
 
   return () => {
-    let sidebar = getSidebarContext(handle)
+    let state = getSidebarContext(handle)
     let { teams } = handle.props
     let team = teams.find(({ name }) => name === active)
     if (!team) return null
 
     return (
-      <SidebarMenu>
-        <SidebarMenuItem>
+      <ul mix={sidebar.menu()}>
+        <li mix={sidebar.menuItem()}>
           <menu.Context>
-            <SidebarMenuButton size="lg" mix={[teamStyles.trigger, menu.trigger()]}>
+            <button mix={[sidebar.menuButton({ size: 'lg' }), teamStyles.trigger, menu.trigger()]}>
               <span mix={teamStyles.logo}>
                 <team.logo />
               </span>
@@ -520,10 +495,10 @@ function DemoTeamSwitcher(handle: Handle<{ teams: DemoTeam[] }>) {
                 <span>{team.plan}</span>
               </span>
               <DemoUpDownIcon />
-            </SidebarMenuButton>
+            </button>
             <div
               mix={[
-                menu.content({ align: 'start', side: sidebar.isMobile ? 'bottom' : 'inline-end', sideOffset: 4 }),
+                menu.content({ align: 'start', side: state.isMobile ? 'bottom' : 'inline-end', sideOffset: 4 }),
                 fittedMenu,
               ]}
             >
@@ -557,8 +532,8 @@ function DemoTeamSwitcher(handle: Handle<{ teams: DemoTeam[] }>) {
               </button>
             </div>
           </menu.Context>
-        </SidebarMenuItem>
-      </SidebarMenu>
+        </li>
+      </ul>
     )
   }
 }
@@ -589,42 +564,39 @@ const navMainStyles = {
  */
 function DemoNavMain(handle: Handle<{ items: DemoNavItem[] }>) {
   return () => {
-    let sidebar = getSidebarContext(handle)
-    let iconsOnly = sidebar.state === 'collapsed' && !sidebar.isMobile
-
     return (
-      <SidebarGroup>
-        <SidebarGroupLabel id={`${handle.id}-platform`}>Platform</SidebarGroupLabel>
-        <SidebarMenu aria-labelledby={`${handle.id}-platform`}>
+      <div mix={sidebar.group()}>
+        <div id={`${handle.id}-platform`} mix={sidebar.groupLabel()}>
+          Platform
+        </div>
+        <ul aria-labelledby={`${handle.id}-platform`} mix={sidebar.menu()}>
           {handle.props.items.map((item) => (
-            <SidebarMenuItem key={item.title}>
-              <tooltip.Context disabled={!iconsOnly}>
+            <li key={item.title} mix={sidebar.menuItem()}>
+              <sidebar.TooltipContext>
                 <details open={item.isActive} mix={navMainStyles.section}>
-                  <summary mix={[sidebarMenuButtonVariants(), tooltip.trigger({ describe: false })]}>
+                  <summary mix={[sidebar.menuButton(), tooltip.trigger({ describe: false })]}>
                     <item.icon />
                     <span>{item.title}</span>
                     <ChevronRightIcon />
                   </summary>
-                  <SidebarMenuSub>
+                  <ul mix={sidebar.menuSub()}>
                     {item.items.map((sub) => (
-                      <SidebarMenuSubItem key={sub.title}>
-                        <SidebarMenuSubButton href={sub.url}>
+                      <li key={sub.title} mix={sidebar.menuSubItem()}>
+                        <a href={sub.url} mix={sidebar.menuSubButton()}>
                           <span>{sub.title}</span>
-                        </SidebarMenuSubButton>
-                      </SidebarMenuSubItem>
+                        </a>
+                      </li>
                     ))}
-                  </SidebarMenuSub>
+                  </ul>
                 </details>
                 <tooltip.Portal>
-                  <div aria-hidden="true" mix={tooltip.content({ side: 'right' })}>
-                    {item.title}
-                  </div>
+                  <div mix={sidebar.tooltip()}>{item.title}</div>
                 </tooltip.Portal>
-              </tooltip.Context>
-            </SidebarMenuItem>
+              </sidebar.TooltipContext>
+            </li>
           ))}
-        </SidebarMenu>
-      </SidebarGroup>
+        </ul>
+      </div>
     )
   }
 }
@@ -652,29 +624,31 @@ const projectStyles = {
 /** The projects, each with a menu of actions beside it. */
 function DemoNavProjects(handle: Handle<{ projects: DemoProject[] }>) {
   return () => {
-    let sidebar = getSidebarContext(handle)
+    let state = getSidebarContext(handle)
 
     return (
-      <SidebarGroup mix={projectStyles.group}>
-        <SidebarGroupLabel id={`${handle.id}-projects`}>Projects</SidebarGroupLabel>
-        <SidebarMenu aria-labelledby={`${handle.id}-projects`}>
+      <div mix={[sidebar.group(), projectStyles.group]}>
+        <div id={`${handle.id}-projects`} mix={sidebar.groupLabel()}>
+          Projects
+        </div>
+        <ul aria-labelledby={`${handle.id}-projects`} mix={sidebar.menu()}>
           {handle.props.projects.map((project) => (
-            <SidebarMenuItem key={project.name}>
-              <SidebarMenuButton href={project.url}>
+            <li key={project.name} mix={sidebar.menuItem()}>
+              <a href={project.url} mix={sidebar.menuButton()}>
                 <project.icon />
                 <span>{project.name}</span>
-              </SidebarMenuButton>
+              </a>
               <menu.Context>
-                <SidebarMenuAction showOnHover mix={[projectStyles.action, menu.trigger()]}>
+                <button mix={[sidebar.menuAction({ showOnHover: true }), projectStyles.action, menu.trigger()]}>
                   <EllipsisIcon />
                   <span mix={hidden}>More for {project.name}</span>
-                </SidebarMenuAction>
+                </button>
                 <div
                   aria-label={project.name}
                   mix={[
                     menu.content({
-                      side: sidebar.isMobile ? 'bottom' : 'inline-end',
-                      align: sidebar.isMobile ? 'end' : 'start',
+                      side: state.isMobile ? 'bottom' : 'inline-end',
+                      align: state.isMobile ? 'end' : 'start',
                     }),
                     projectStyles.menu,
                   ]}
@@ -694,16 +668,16 @@ function DemoNavProjects(handle: Handle<{ projects: DemoProject[] }>) {
                   </button>
                 </div>
               </menu.Context>
-            </SidebarMenuItem>
+            </li>
           ))}
-          <SidebarMenuItem>
-            <SidebarMenuButton mix={projectStyles.more}>
+          <li mix={sidebar.menuItem()}>
+            <button mix={[sidebar.menuButton(), projectStyles.more]}>
               <EllipsisIcon />
               <span>More</span>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
-      </SidebarGroup>
+            </button>
+          </li>
+        </ul>
+      </div>
     )
   }
 }
@@ -746,14 +720,14 @@ const userStyles = {
 /** The person signed in, as a button that opens a menu of their account. */
 function DemoNavUser(handle: Handle<{ user: DemoUser }>) {
   return () => {
-    let sidebar = getSidebarContext(handle)
+    let state = getSidebarContext(handle)
     let { user } = handle.props
 
     return (
-      <SidebarMenu>
-        <SidebarMenuItem>
+      <ul mix={sidebar.menu()}>
+        <li mix={sidebar.menuItem()}>
           <menu.Context>
-            <SidebarMenuButton size="lg" mix={[userStyles.trigger, menu.trigger()]}>
+            <button mix={[sidebar.menuButton({ size: 'lg' }), userStyles.trigger, menu.trigger()]}>
               <span mix={[avatar(), userStyles.avatar]}>
                 <span mix={avatar.fallback()}>{user.initials}</span>
               </span>
@@ -762,10 +736,10 @@ function DemoNavUser(handle: Handle<{ user: DemoUser }>) {
                 <span>{user.email}</span>
               </span>
               <DemoUpDownIcon />
-            </SidebarMenuButton>
+            </button>
             <div
               mix={[
-                menu.content({ side: sidebar.isMobile ? 'bottom' : 'inline-end', align: 'end', sideOffset: 4 }),
+                menu.content({ side: state.isMobile ? 'bottom' : 'inline-end', align: 'end', sideOffset: 4 }),
                 fittedMenu,
               ]}
             >
@@ -809,8 +783,8 @@ function DemoNavUser(handle: Handle<{ user: DemoUser }>) {
               </button>
             </div>
           </menu.Context>
-        </SidebarMenuItem>
-      </SidebarMenu>
+        </li>
+      </ul>
     )
   }
 }
@@ -894,28 +868,30 @@ const demoStyles = {
  */
 export const SidebarDemo = clientEntry(import.meta.url, function SidebarDemo() {
   return () => (
-    <SidebarProvider>
-      <Sidebar collapsible="icon">
-        <SidebarHeader>
-          <DemoTeamSwitcher teams={demoData.teams} />
-        </SidebarHeader>
-        <SidebarContent>
-          <nav aria-label="Main">
-            <DemoNavMain items={demoData.navMain} />
-            <DemoNavProjects projects={demoData.projects} />
-          </nav>
-        </SidebarContent>
-        <SidebarFooter>
-          <DemoNavUser user={demoData.user} />
-        </SidebarFooter>
-        <SidebarRail />
-      </Sidebar>
-      <SidebarInset>
-        <header mix={demoStyles.header}>
-          <SidebarTrigger mix={demoStyles.trigger} />
-        </header>
-      </SidebarInset>
-    </SidebarProvider>
+    <sidebar.Context>
+      <div mix={sidebar.wrapper()}>
+        <Sidebar collapsible="icon">
+          <div mix={sidebar.header()}>
+            <DemoTeamSwitcher teams={demoData.teams} />
+          </div>
+          <div mix={sidebar.content()}>
+            <nav aria-label="Main">
+              <DemoNavMain items={demoData.navMain} />
+              <DemoNavProjects projects={demoData.projects} />
+            </nav>
+          </div>
+          <div mix={sidebar.footer()}>
+            <DemoNavUser user={demoData.user} />
+          </div>
+          <button mix={sidebar.rail()} />
+        </Sidebar>
+        <main mix={sidebar.inset()}>
+          <header mix={demoStyles.header}>
+            <button mix={[button({ variant: 'ghost', size: 'icon-sm' }), sidebar.trigger(), demoStyles.trigger]} />
+          </header>
+        </main>
+      </div>
+    </sidebar.Context>
   )
 })
 
@@ -967,78 +943,86 @@ export const SidebarDocs = clientEntry(import.meta.url, function SidebarDocs(han
     let withVersion = (page: string, next = version) => `${pageHref(page)}&version=${encodeURIComponent(next)}`
 
     return (
-      <SidebarProvider defaultOpen={defaultOpen}>
-        <Sidebar>
-          <SidebarHeader>
-            <SidebarMenu>
-              <SidebarMenuItem>
-                <Popover>
-                  <button type="button" mix={[sidebarMenuButtonVariants({ size: 'lg' }), popoverTrigger()]}>
-                    <span mix={styles.menuButtonText}>
-                      <span>Documentation</span>
-                      <span mix={styles.muted}>v{version}</span>
-                    </span>
-                    <UpDownIcon />
-                  </button>
-                  <PopoverContent align="start" aria-label="Versions" mix={styles.versions}>
-                    {versions.map((option) => (
-                      <a
-                        href={withVersion(current, option)}
-                        aria-current={option === version ? 'true' : undefined}
-                        mix={styles.version}
-                      >
-                        v{option}
-                        {option === version ? <CheckIcon /> : null}
-                      </a>
-                    ))}
-                  </PopoverContent>
-                </Popover>
-              </SidebarMenuItem>
-            </SidebarMenu>
-            <form role="search" mix={styles.search}>
-              <input type="hidden" name="page" value={current} />
-              <SidebarInput
-                type="search"
-                name="q"
-                aria-label="Search the docs"
-                placeholder="Search the docs…"
-                mix={styles.searchInput}
-              />
-              <SearchIcon />
-            </form>
-          </SidebarHeader>
-          <SidebarContent>
-            <nav aria-label="Documentation">
-              {docs.map((group) => (
-                <SidebarGroup key={group.title}>
-                  <SidebarGroupLabel id={`docs-${slug(group.title)}`}>{group.title}</SidebarGroupLabel>
-                  <SidebarGroupContent>
-                    <SidebarMenu aria-labelledby={`docs-${slug(group.title)}`}>
-                      {group.items.map((item) => (
-                        <SidebarMenuItem key={item}>
-                          <SidebarMenuButton href={withVersion(slug(item))} isActive={slug(item) === current}>
-                            {item}
-                          </SidebarMenuButton>
-                        </SidebarMenuItem>
+      <sidebar.Context defaultOpen={defaultOpen}>
+        <div mix={sidebar.wrapper()}>
+          <Sidebar>
+            <div mix={sidebar.header()}>
+              <ul mix={sidebar.menu()}>
+                <li mix={sidebar.menuItem()}>
+                  <Popover>
+                    <button type="button" mix={[sidebar.menuButton({ size: 'lg' }), popoverTrigger()]}>
+                      <span mix={styles.menuButtonText}>
+                        <span>Documentation</span>
+                        <span mix={styles.muted}>v{version}</span>
+                      </span>
+                      <UpDownIcon />
+                    </button>
+                    <PopoverContent align="start" aria-label="Versions" mix={styles.versions}>
+                      {versions.map((option) => (
+                        <a
+                          href={withVersion(current, option)}
+                          aria-current={option === version ? 'true' : undefined}
+                          mix={styles.version}
+                        >
+                          v{option}
+                          {option === version ? <CheckIcon /> : null}
+                        </a>
                       ))}
-                    </SidebarMenu>
-                  </SidebarGroupContent>
-                </SidebarGroup>
-              ))}
-            </nav>
-          </SidebarContent>
-          <SidebarRail />
-        </Sidebar>
-        <SidebarInset>
-          <PageHeader title={title} />
-          <PageBody>
-            <p>
-              Version {version}. Show or hide the sidebar with the button above, a click on its edge, or Ctrl+B (⌘B on a
-              Mac).
-            </p>
-          </PageBody>
-        </SidebarInset>
-      </SidebarProvider>
+                    </PopoverContent>
+                  </Popover>
+                </li>
+              </ul>
+              <form role="search" mix={styles.search}>
+                <input type="hidden" name="page" value={current} />
+                <input
+                  type="search"
+                  name="q"
+                  aria-label="Search the docs"
+                  placeholder="Search the docs…"
+                  mix={[sidebar.input(), styles.searchInput]}
+                />
+                <SearchIcon />
+              </form>
+            </div>
+            <div mix={sidebar.content()}>
+              <nav aria-label="Documentation">
+                {docs.map((group) => (
+                  <div key={group.title} mix={sidebar.group()}>
+                    <div id={`docs-${slug(group.title)}`} mix={sidebar.groupLabel()}>
+                      {group.title}
+                    </div>
+                    <div mix={sidebar.groupContent()}>
+                      <ul aria-labelledby={`docs-${slug(group.title)}`} mix={sidebar.menu()}>
+                        {group.items.map((item) => (
+                          <li key={item} mix={sidebar.menuItem()}>
+                            <a
+                              href={withVersion(slug(item))}
+                              data-rmx-prefetch="intent"
+                              mix={sidebar.menuButton({ isActive: slug(item) === current })}
+                            >
+                              {item}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                ))}
+              </nav>
+            </div>
+            <button mix={sidebar.rail()} />
+          </Sidebar>
+          <main mix={sidebar.inset()}>
+            <PageHeader title={title} />
+            <PageBody>
+              <p>
+                Version {version}. Show or hide the sidebar with the button above, a click on its edge, or Ctrl+B (⌘B on
+                a Mac).
+              </p>
+            </PageBody>
+          </main>
+        </div>
+      </sidebar.Context>
     )
   }
 })
@@ -1054,19 +1038,17 @@ const settingsPages = ['General', 'Team', 'Billing', 'Limits']
 /**
  * A native disclosure as a menu item: the <summary> takes the menu button's
  * look, and its label shows in a tooltip while the sidebar is collapsed to
- * icons, as SidebarMenuButton's does.
+ * icons, as the menu's other rows' labels do.
  */
 function DisclosureItem(handle: Handle<{ title: string; open?: boolean; icon: RemixNode; children?: RemixNode }>) {
   return () => {
-    let sidebar = getSidebarContext(handle)
-    let iconsOnly = sidebar.state === 'collapsed' && !sidebar.isMobile
     let { title, open = false, icon, children } = handle.props
 
     return (
-      <SidebarMenuItem>
-        <tooltip.Context disabled={!iconsOnly}>
+      <li mix={sidebar.menuItem()}>
+        <sidebar.TooltipContext>
           <details open={open} mix={styles.details}>
-            <summary mix={[sidebarMenuButtonVariants(), tooltip.trigger({ describe: false })]}>
+            <summary mix={[sidebar.menuButton(), tooltip.trigger({ describe: false })]}>
               {icon}
               <span mix={styles.grow}>{title}</span>
               <ChevronRightIcon />
@@ -1074,12 +1056,10 @@ function DisclosureItem(handle: Handle<{ title: string; open?: boolean; icon: Re
             {children}
           </details>
           <tooltip.Portal>
-            <div aria-hidden="true" mix={tooltip.content({ side: 'right' })}>
-              {title}
-            </div>
+            <div mix={sidebar.tooltip()}>{title}</div>
           </tooltip.Portal>
-        </tooltip.Context>
-      </SidebarMenuItem>
+        </sidebar.TooltipContext>
+      </li>
     )
   }
 }
@@ -1137,116 +1117,164 @@ export const SidebarIcons = clientEntry(import.meta.url, function SidebarIcons(h
       'Inbox'
 
     return (
-      <SidebarProvider defaultOpen={defaultOpen}>
-        <Sidebar collapsible="icon">
-          <SidebarHeader>
-            <SidebarMenu>
-              <SidebarMenuItem>
-                <SidebarMenuButton href={pageHref('inbox')} size="lg" tooltip="Northwind Billing">
-                  <span mix={avatar()}>
-                    <span mix={avatar.fallback()}>NB</span>
-                  </span>
-                  <span mix={styles.menuButtonText}>
-                    <span>Northwind Billing</span>
-                    <span mix={styles.muted}>Team plan</span>
-                  </span>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            </SidebarMenu>
-          </SidebarHeader>
-          <SidebarContent>
-            <nav aria-label="Main">
-              <SidebarGroup>
-                <SidebarGroupLabel id="northwind-platform">Platform</SidebarGroupLabel>
-                <SidebarMenu aria-labelledby="northwind-platform">
-                  {mainNav.map((item) => (
-                    <SidebarMenuItem key={item.page}>
-                      <SidebarMenuButton
-                        href={pageHref(item.page)}
-                        isActive={item.page === current}
-                        tooltip={item.title}
-                      >
-                        <item.icon />
-                        <span>{item.title}</span>
-                      </SidebarMenuButton>
-                      {item.badge ? (
-                        <SidebarMenuBadge>
-                          {item.badge}
-                          <span mix={hidden}> unread</span>
-                        </SidebarMenuBadge>
-                      ) : null}
-                    </SidebarMenuItem>
-                  ))}
-                  <DisclosureItem title="Settings" icon={<SettingsIcon />} open={current.startsWith('settings/')}>
-                    <SidebarMenuSub>
-                      {settingsPages.map((page) => (
-                        <SidebarMenuSubItem key={page}>
-                          <SidebarMenuSubButton
-                            href={pageHref(`settings/${slug(page)}`)}
-                            isActive={current === `settings/${slug(page)}`}
+      <sidebar.Context defaultOpen={defaultOpen}>
+        <div mix={sidebar.wrapper()}>
+          <Sidebar collapsible="icon">
+            <div mix={sidebar.header()}>
+              <ul mix={sidebar.menu()}>
+                <li mix={sidebar.menuItem()}>
+                  <sidebar.TooltipContext>
+                    <a
+                      href={pageHref('inbox')}
+                      data-rmx-prefetch="intent"
+                      mix={[sidebar.menuButton({ size: 'lg' }), tooltip.trigger({ describe: false })]}
+                    >
+                      <span mix={avatar()}>
+                        <span mix={avatar.fallback()}>NB</span>
+                      </span>
+                      <span mix={styles.menuButtonText}>
+                        <span>Northwind Billing</span>
+                        <span mix={styles.muted}>Team plan</span>
+                      </span>
+                    </a>
+                    <tooltip.Portal>
+                      <div mix={sidebar.tooltip()}>Northwind Billing</div>
+                    </tooltip.Portal>
+                  </sidebar.TooltipContext>
+                </li>
+              </ul>
+            </div>
+            <div mix={sidebar.content()}>
+              <nav aria-label="Main">
+                <div mix={sidebar.group()}>
+                  <div id="northwind-platform" mix={sidebar.groupLabel()}>
+                    Platform
+                  </div>
+                  <ul aria-labelledby="northwind-platform" mix={sidebar.menu()}>
+                    {mainNav.map((item) => (
+                      <li key={item.page} mix={sidebar.menuItem()}>
+                        <sidebar.TooltipContext>
+                          <a
+                            href={pageHref(item.page)}
+                            data-rmx-prefetch="intent"
+                            mix={[
+                              sidebar.menuButton({ isActive: item.page === current }),
+                              tooltip.trigger({ describe: false }),
+                            ]}
                           >
-                            {page}
-                          </SidebarMenuSubButton>
-                        </SidebarMenuSubItem>
-                      ))}
-                    </SidebarMenuSub>
-                  </DisclosureItem>
-                </SidebarMenu>
-              </SidebarGroup>
-              <SidebarGroup>
-                <SidebarGroupLabel id="northwind-projects">Projects</SidebarGroupLabel>
-                <SidebarGroupAction mix={on('click', () => void addProject())}>
-                  <PlusIcon />
-                  <span mix={hidden}>Add project</span>
-                </SidebarGroupAction>
-                <SidebarMenu aria-labelledby="northwind-projects" mix={ref((node) => (list = node))}>
-                  {projects.map((project, index) => (
-                    <SidebarMenuItem key={project}>
-                      <SidebarMenuButton
-                        href={pageHref(`projects/${slug(project)}`)}
-                        isActive={current === `projects/${slug(project)}`}
-                        tooltip={project}
-                      >
-                        <FolderIcon />
-                        <span>{project}</span>
-                      </SidebarMenuButton>
-                      <SidebarMenuAction showOnHover mix={on('click', () => void removeProject(index))}>
-                        <EllipsisIcon />
-                        <span mix={hidden}>Remove {project}</span>
-                      </SidebarMenuAction>
-                    </SidebarMenuItem>
-                  ))}
-                </SidebarMenu>
-              </SidebarGroup>
-            </nav>
-            <p role="status" mix={hidden}>
-              {status}
-            </p>
-          </SidebarContent>
-          <SidebarFooter>
-            <SidebarMenu>
-              <SidebarMenuItem>
-                <SidebarMenuButton href={pageHref('account')} size="lg" tooltip="Mia Chen">
-                  <span mix={avatar()}>
-                    <span mix={avatar.fallback()}>MC</span>
-                  </span>
-                  <span mix={styles.menuButtonText}>
-                    <span>Mia Chen</span>
-                    <span mix={styles.muted}>mia.chen@northwind.example</span>
-                  </span>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            </SidebarMenu>
-          </SidebarFooter>
-          <SidebarRail />
-        </Sidebar>
-        <SidebarInset>
-          <PageHeader title={title} />
-          <PageBody>
-            <p>Collapse the sidebar to icons with the button or Ctrl+B. Each icon then shows its label in a tooltip.</p>
-          </PageBody>
-        </SidebarInset>
-      </SidebarProvider>
+                            <item.icon />
+                            <span>{item.title}</span>
+                          </a>
+                          <tooltip.Portal>
+                            <div mix={sidebar.tooltip()}>{item.title}</div>
+                          </tooltip.Portal>
+                        </sidebar.TooltipContext>
+                        {item.badge ? (
+                          <div mix={sidebar.menuBadge()}>
+                            {item.badge}
+                            <span mix={hidden}> unread</span>
+                          </div>
+                        ) : null}
+                      </li>
+                    ))}
+                    <DisclosureItem title="Settings" icon={<SettingsIcon />} open={current.startsWith('settings/')}>
+                      <ul mix={sidebar.menuSub()}>
+                        {settingsPages.map((page) => (
+                          <li key={page} mix={sidebar.menuSubItem()}>
+                            <a
+                              href={pageHref(`settings/${slug(page)}`)}
+                              data-rmx-prefetch="intent"
+                              mix={sidebar.menuSubButton({ isActive: current === `settings/${slug(page)}` })}
+                            >
+                              {page}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </DisclosureItem>
+                  </ul>
+                </div>
+                <div mix={sidebar.group()}>
+                  <div id="northwind-projects" mix={sidebar.groupLabel()}>
+                    Projects
+                  </div>
+                  <button mix={[sidebar.groupAction(), on('click', () => void addProject())]}>
+                    <PlusIcon />
+                    <span mix={hidden}>Add project</span>
+                  </button>
+                  <ul aria-labelledby="northwind-projects" mix={[sidebar.menu(), ref((node) => (list = node))]}>
+                    {projects.map((project, index) => (
+                      <li key={project} mix={sidebar.menuItem()}>
+                        <sidebar.TooltipContext>
+                          <a
+                            href={pageHref(`projects/${slug(project)}`)}
+                            data-rmx-prefetch="intent"
+                            mix={[
+                              sidebar.menuButton({ isActive: current === `projects/${slug(project)}` }),
+                              tooltip.trigger({ describe: false }),
+                            ]}
+                          >
+                            <FolderIcon />
+                            <span>{project}</span>
+                          </a>
+                          <tooltip.Portal>
+                            <div mix={sidebar.tooltip()}>{project}</div>
+                          </tooltip.Portal>
+                        </sidebar.TooltipContext>
+                        <button
+                          mix={[
+                            sidebar.menuAction({ showOnHover: true }),
+                            on('click', () => void removeProject(index)),
+                          ]}
+                        >
+                          <EllipsisIcon />
+                          <span mix={hidden}>Remove {project}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </nav>
+              <p role="status" mix={hidden}>
+                {status}
+              </p>
+            </div>
+            <div mix={sidebar.footer()}>
+              <ul mix={sidebar.menu()}>
+                <li mix={sidebar.menuItem()}>
+                  <sidebar.TooltipContext>
+                    <a
+                      href={pageHref('account')}
+                      data-rmx-prefetch="intent"
+                      mix={[sidebar.menuButton({ size: 'lg' }), tooltip.trigger({ describe: false })]}
+                    >
+                      <span mix={avatar()}>
+                        <span mix={avatar.fallback()}>MC</span>
+                      </span>
+                      <span mix={styles.menuButtonText}>
+                        <span>Mia Chen</span>
+                        <span mix={styles.muted}>mia.chen@northwind.example</span>
+                      </span>
+                    </a>
+                    <tooltip.Portal>
+                      <div mix={sidebar.tooltip()}>Mia Chen</div>
+                    </tooltip.Portal>
+                  </sidebar.TooltipContext>
+                </li>
+              </ul>
+            </div>
+            <button mix={sidebar.rail()} />
+          </Sidebar>
+          <main mix={sidebar.inset()}>
+            <PageHeader title={title} />
+            <PageBody>
+              <p>
+                Collapse the sidebar to icons with the button or Ctrl+B. Each icon then shows its label in a tooltip.
+              </p>
+            </PageBody>
+          </main>
+        </div>
+      </sidebar.Context>
     )
   }
 })
@@ -1254,25 +1282,33 @@ export const SidebarIcons = clientEntry(import.meta.url, function SidebarIcons(h
 /** A short menu for the variant examples. */
 function ShortMenu(handle: Handle<{ current: string; label: string }>) {
   return () => (
-    <SidebarGroup>
-      <SidebarGroupLabel>{handle.props.label}</SidebarGroupLabel>
-      <SidebarGroupContent>
-        <SidebarMenu>
+    <div mix={sidebar.group()}>
+      <div mix={sidebar.groupLabel()}>{handle.props.label}</div>
+      <div mix={sidebar.groupContent()}>
+        <ul mix={sidebar.menu()}>
           {mainNav.map((item) => (
-            <SidebarMenuItem key={item.page}>
-              <SidebarMenuButton
-                href={pageHref(item.page)}
-                isActive={item.page === handle.props.current}
-                tooltip={item.title}
-              >
-                <item.icon />
-                <span>{item.title}</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
+            <li key={item.page} mix={sidebar.menuItem()}>
+              <sidebar.TooltipContext>
+                <a
+                  href={pageHref(item.page)}
+                  data-rmx-prefetch="intent"
+                  mix={[
+                    sidebar.menuButton({ isActive: item.page === handle.props.current }),
+                    tooltip.trigger({ describe: false }),
+                  ]}
+                >
+                  <item.icon />
+                  <span>{item.title}</span>
+                </a>
+                <tooltip.Portal>
+                  <div mix={sidebar.tooltip()}>{item.title}</div>
+                </tooltip.Portal>
+              </sidebar.TooltipContext>
+            </li>
           ))}
-        </SidebarMenu>
-      </SidebarGroupContent>
-    </SidebarGroup>
+        </ul>
+      </div>
+    </div>
   )
 }
 
@@ -1283,25 +1319,27 @@ export const SidebarFloatingRight = clientEntry(
     return () => {
       let { current = 'inbox' } = handle.props
       return (
-        <SidebarProvider>
-          <SidebarInset>
-            <PageHeader title="Floating on the right" />
-            <PageBody>
-              <p>
-                The sidebar floats on the right edge and collapses to icons. On a narrow screen its sheet opens from the
-                right.
-              </p>
-            </PageBody>
-          </SidebarInset>
-          <Sidebar side="right" variant="floating" collapsible="icon">
-            <SidebarContent>
-              <nav aria-label="Main">
-                <ShortMenu current={current} label="Billing" />
-              </nav>
-            </SidebarContent>
-            <SidebarRail />
-          </Sidebar>
-        </SidebarProvider>
+        <sidebar.Context>
+          <div mix={sidebar.wrapper()}>
+            <main mix={sidebar.inset()}>
+              <PageHeader title="Floating on the right" />
+              <PageBody>
+                <p>
+                  The sidebar floats on the right edge and collapses to icons. On a narrow screen its sheet opens from
+                  the right.
+                </p>
+              </PageBody>
+            </main>
+            <Sidebar side="right" variant="floating" collapsible="icon">
+              <div mix={sidebar.content()}>
+                <nav aria-label="Main">
+                  <ShortMenu current={current} label="Billing" />
+                </nav>
+              </div>
+              <button mix={sidebar.rail()} />
+            </Sidebar>
+          </div>
+        </sidebar.Context>
       )
     }
   },
@@ -1314,42 +1352,50 @@ export const SidebarInsetLayout = clientEntry(
     return () => {
       let { current = 'invoices' } = handle.props
       return (
-        <SidebarProvider>
-          <Sidebar variant="inset">
-            <SidebarHeader>
-              <SidebarMenu>
-                <SidebarMenuItem>
-                  <SidebarMenuButton href={pageHref('inbox')} size="lg">
-                    <PanelIcon />
-                    <span>Northwind Billing</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              </SidebarMenu>
-            </SidebarHeader>
-            <SidebarContent>
-              <nav aria-label="Main">
-                <ShortMenu current={current} label="Billing" />
-              </nav>
-            </SidebarContent>
-            <SidebarSeparator />
-            <SidebarFooter>
-              <SidebarMenu>
-                <SidebarMenuItem>
-                  <SidebarMenuButton href={pageHref('settings/general')} size="sm">
-                    <SettingsIcon />
-                    <span>Settings</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              </SidebarMenu>
-            </SidebarFooter>
-          </Sidebar>
-          <SidebarInset>
-            <PageHeader title="Inset" />
-            <PageBody>
-              <p>The page sits in a rounded panel. Collapsed, the sidebar slides away and the panel takes the room.</p>
-            </PageBody>
-          </SidebarInset>
-        </SidebarProvider>
+        <sidebar.Context>
+          <div mix={sidebar.wrapper()}>
+            <Sidebar variant="inset">
+              <div mix={sidebar.header()}>
+                <ul mix={sidebar.menu()}>
+                  <li mix={sidebar.menuItem()}>
+                    <a href={pageHref('inbox')} data-rmx-prefetch="intent" mix={sidebar.menuButton({ size: 'lg' })}>
+                      <PanelIcon />
+                      <span>Northwind Billing</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+              <div mix={sidebar.content()}>
+                <nav aria-label="Main">
+                  <ShortMenu current={current} label="Billing" />
+                </nav>
+              </div>
+              <hr mix={sidebar.separator()} />
+              <div mix={sidebar.footer()}>
+                <ul mix={sidebar.menu()}>
+                  <li mix={sidebar.menuItem()}>
+                    <a
+                      href={pageHref('settings/general')}
+                      data-rmx-prefetch="intent"
+                      mix={sidebar.menuButton({ size: 'sm' })}
+                    >
+                      <SettingsIcon />
+                      <span>Settings</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </Sidebar>
+            <main mix={sidebar.inset()}>
+              <PageHeader title="Inset" />
+              <PageBody>
+                <p>
+                  The page sits in a rounded panel. Collapsed, the sidebar slides away and the panel takes the room.
+                </p>
+              </PageBody>
+            </main>
+          </div>
+        </sidebar.Context>
       )
     }
   },
@@ -1358,7 +1404,7 @@ export const SidebarInsetLayout = clientEntry(
 /**
  * A sidebar you control: a switch in the page shows and hides it, the
  * page says what changed it last, and the keyboard shortcut is off. It's
- * 20rem wide. The provider saves the state in its cookie once the page renders
+ * 20rem wide. The Context saves the state in its cookie once the page renders
  * a change it asked for, never one the switch makes.
  */
 export const SidebarControlled = clientEntry(
@@ -1370,49 +1416,52 @@ export const SidebarControlled = clientEntry(
     return () => {
       let { current = 'reports' } = handle.props
       return (
-        <SidebarProvider
-          open={open}
-          keyboardShortcut={false}
-          style={{ '--sidebar-width': '20rem' }}
-          onOpenChange={(next, details) => {
-            open = next
-            reason = details.reason
-            void handle.update()
-          }}
-        >
-          <Sidebar>
-            <SidebarContent>
-              <nav aria-label="Main">
-                <ShortMenu current={current} label="Billing" />
-              </nav>
-            </SidebarContent>
-            <SidebarRail />
-          </Sidebar>
-          <SidebarInset>
-            <PageHeader title="Controlled">
-              <span mix={styles.status}>
-                <Switch
-                  id="sidebar-controlled-switch"
-                  checked={open}
-                  mix={on('change', (event) => {
-                    open = event.currentTarget.checked
-                    reason = 'switch'
-                    void handle.update()
-                  })}
-                />
-                <label for="sidebar-controlled-switch" mix={styles.label}>
-                  Show sidebar
-                </label>
-              </span>
-            </PageHeader>
-            <PageBody>
-              <p role="status">
-                The sidebar is {open ? 'expanded' : 'collapsed'}
-                {reason ? `, changed by ${reason}` : ''}. Ctrl+B does nothing here: the shortcut is off.
-              </p>
-            </PageBody>
-          </SidebarInset>
-        </SidebarProvider>
+        <sidebar.Context open={open} keyboardShortcut={false}>
+          <div
+            style={{ '--sidebar-width': '20rem' }}
+            mix={[
+              sidebar.wrapper(),
+              onSidebarChange((event) => {
+                open = event.open
+                reason = event.reason
+                void handle.update()
+              }),
+            ]}
+          >
+            <Sidebar>
+              <div mix={sidebar.content()}>
+                <nav aria-label="Main">
+                  <ShortMenu current={current} label="Billing" />
+                </nav>
+              </div>
+              <button mix={sidebar.rail()} />
+            </Sidebar>
+            <main mix={sidebar.inset()}>
+              <PageHeader title="Controlled">
+                <span mix={styles.status}>
+                  <Switch
+                    id="sidebar-controlled-switch"
+                    checked={open}
+                    mix={on('change', (event) => {
+                      open = event.currentTarget.checked
+                      reason = 'switch'
+                      void handle.update()
+                    })}
+                  />
+                  <label for="sidebar-controlled-switch" mix={styles.label}>
+                    Show sidebar
+                  </label>
+                </span>
+              </PageHeader>
+              <PageBody>
+                <p role="status">
+                  The sidebar is {open ? 'expanded' : 'collapsed'}
+                  {reason ? `, changed by ${reason}` : ''}. Ctrl+B does nothing here: the shortcut is off.
+                </p>
+              </PageBody>
+            </main>
+          </div>
+        </sidebar.Context>
       )
     }
   },
@@ -1431,44 +1480,55 @@ export const SidebarSettings = clientEntry(
       let { current = 'profile' } = handle.props
       let title = settingsNav.find((item) => slug(item) === current) ?? 'Profile'
       return (
-        <SidebarProvider>
-          <div mix={styles.card}>
-            <Sidebar collapsible="none" aria-label="Settings">
-              <SidebarContent>
-                <SidebarGroup>
-                  <SidebarGroupLabel>Account</SidebarGroupLabel>
-                  <SidebarMenu>
-                    {settingsNav.map((item) => (
-                      <SidebarMenuItem key={item}>
-                        <SidebarMenuButton href={pageHref(slug(item))} isActive={slug(item) === current}>
-                          {item}
-                        </SidebarMenuButton>
-                      </SidebarMenuItem>
-                    ))}
-                  </SidebarMenu>
-                </SidebarGroup>
-                <SidebarGroup>
-                  <SidebarGroupLabel id="settings-teams">Teams</SidebarGroupLabel>
-                  <SidebarMenu aria-labelledby="settings-teams" aria-busy="true">
-                    {[0, 1, 2].map((index) => (
-                      <SidebarMenuItem key={index}>
-                        <SidebarMenuSkeleton showIcon />
-                      </SidebarMenuItem>
-                    ))}
-                  </SidebarMenu>
-                  <p mix={hidden}>Loading teams</p>
-                </SidebarGroup>
-              </SidebarContent>
-            </Sidebar>
-            <div mix={styles.cardBody}>
-              <h1 mix={styles.title}>{title}</h1>
-              <p>
-                A sidebar that never collapses keeps its width, also on a narrow screen, so it sits beside the content
-                until the card wraps.
-              </p>
+        <sidebar.Context>
+          <div mix={sidebar.wrapper()}>
+            <div mix={styles.card}>
+              <Sidebar collapsible="none" aria-label="Settings">
+                <div mix={sidebar.content()}>
+                  <div mix={sidebar.group()}>
+                    <div mix={sidebar.groupLabel()}>Account</div>
+                    <ul mix={sidebar.menu()}>
+                      {settingsNav.map((item) => (
+                        <li key={item} mix={sidebar.menuItem()}>
+                          <a
+                            href={pageHref(slug(item))}
+                            data-rmx-prefetch="intent"
+                            mix={sidebar.menuButton({ isActive: slug(item) === current })}
+                          >
+                            {item}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div mix={sidebar.group()}>
+                    <div id="settings-teams" mix={sidebar.groupLabel()}>
+                      Teams
+                    </div>
+                    <ul aria-labelledby="settings-teams" aria-busy="true" mix={sidebar.menu()}>
+                      {[0, 1, 2].map((index) => (
+                        <li key={index} mix={sidebar.menuItem()}>
+                          <div mix={sidebar.menuSkeleton()}>
+                            <div mix={sidebar.menuSkeletonIcon()} />
+                            <div mix={sidebar.menuSkeletonText()} />
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                    <p mix={hidden}>Loading teams</p>
+                  </div>
+                </div>
+              </Sidebar>
+              <div mix={styles.cardBody}>
+                <h1 mix={styles.title}>{title}</h1>
+                <p>
+                  A sidebar that never collapses keeps its width, also on a narrow screen, so it sits beside the content
+                  until the card wraps.
+                </p>
+              </div>
             </div>
           </div>
-        </SidebarProvider>
+        </sidebar.Context>
       )
     }
   },

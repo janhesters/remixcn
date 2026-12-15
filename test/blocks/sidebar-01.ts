@@ -25,7 +25,7 @@ export default {
           ['Installation', 'Project Structure'],
         )
         assert.equal(await docs.locator('[aria-current="page"]').textContent(), 'Data Fetching')
-        // The sections keep SidebarContent's 8px gap between them inside the landmark, as shadcn's do.
+        // The sections keep the content's 8px gap between them inside the landmark, as shadcn's do.
         let [first, second] = await docs
           .locator('[data-slot="sidebar-group"]')
           .evaluateAll((groups) => groups.slice(0, 2).map((group) => group.getBoundingClientRect()))

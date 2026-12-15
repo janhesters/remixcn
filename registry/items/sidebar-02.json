@@ -3,7 +3,7 @@
   "type": "registry:block",
   "title": "Sidebar 02",
   "description": "A sidebar with collapsible sections.",
-  "registryDependencies": ["@remixcn/breadcrumb", "@remixcn/collapsible", "@remixcn/dropdown-menu", "@remixcn/icons", "@remixcn/label", "@remixcn/separator", "@remixcn/sidebar", "@remixcn/styles"],
+  "registryDependencies": ["@remixcn/breadcrumb", "@remixcn/button", "@remixcn/collapsible", "@remixcn/dropdown-menu", "@remixcn/icons", "@remixcn/label", "@remixcn/separator", "@remixcn/sidebar", "@remixcn/styles"],
   "files": [
     { "path": "registry/blocks/sidebar-02/page.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-02/page.tsx" },
     { "path": "registry/blocks/sidebar-02/app-sidebar.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-02/app-sidebar.tsx" },

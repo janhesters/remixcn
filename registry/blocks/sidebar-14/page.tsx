@@ -9,7 +9,8 @@ import { Icon } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 
 import { breadcrumb } from '#remixcn/ui/breadcrumb.tsx'
-import { SidebarInset, SidebarProvider, SidebarTrigger } from '#remixcn/ui/sidebar.tsx'
+import { button } from '#remixcn/ui/button.tsx'
+import { sidebar } from '#remixcn/ui/sidebar.tsx'
 
 import { AppSidebar } from '#remixcn/components/blocks/sidebar-14/app-sidebar.tsx'
 
@@ -67,39 +68,41 @@ function PanelLeftIcon() {
 /** Sidebar 14: a sidebar on the right. */
 export const Page = clientEntry(import.meta.url, function Page() {
   return () => (
-    <SidebarProvider>
-      <SidebarInset>
-        <header mix={styles.header}>
-          <nav aria-label="breadcrumb">
-            <ol mix={breadcrumb()}>
-              <li mix={styles.wideOnly}>
-                <a href="#" mix={breadcrumb.link()}>
-                  Build Your Application
-                </a>
-              </li>
-              <li mix={[breadcrumb.separator(), styles.wideSeparator]} />
-              <li>
-                <span aria-current="page" mix={breadcrumb.page()}>
-                  Data Fetching
-                </span>
-              </li>
-            </ol>
-          </nav>
-          <SidebarTrigger mix={styles.trigger}>
-            <PanelLeftIcon />
-            <span mix={styles.hidden}>Toggle Sidebar</span>
-          </SidebarTrigger>
-        </header>
-        <div mix={styles.body}>
-          <div mix={styles.tiles}>
-            <div mix={styles.tile} />
-            <div mix={styles.tile} />
-            <div mix={styles.tile} />
+    <sidebar.Context>
+      <div mix={sidebar.wrapper()}>
+        <main mix={sidebar.inset()}>
+          <header mix={styles.header}>
+            <nav aria-label="breadcrumb">
+              <ol mix={breadcrumb()}>
+                <li mix={styles.wideOnly}>
+                  <a href="#" mix={breadcrumb.link()}>
+                    Build Your Application
+                  </a>
+                </li>
+                <li mix={[breadcrumb.separator(), styles.wideSeparator]} />
+                <li>
+                  <span aria-current="page" mix={breadcrumb.page()}>
+                    Data Fetching
+                  </span>
+                </li>
+              </ol>
+            </nav>
+            <button mix={[button({ variant: 'ghost', size: 'icon-sm' }), sidebar.trigger(), styles.trigger]}>
+              <PanelLeftIcon />
+              <span mix={styles.hidden}>Toggle Sidebar</span>
+            </button>
+          </header>
+          <div mix={styles.body}>
+            <div mix={styles.tiles}>
+              <div mix={styles.tile} />
+              <div mix={styles.tile} />
+              <div mix={styles.tile} />
+            </div>
+            <div mix={styles.panel} />
           </div>
-          <div mix={styles.panel} />
-        </div>
-      </SidebarInset>
-      <AppSidebar side="right" />
-    </SidebarProvider>
+        </main>
+        <AppSidebar side="right" />
+      </div>
+    </sidebar.Context>
   )
 })

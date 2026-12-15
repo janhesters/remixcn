@@ -8,8 +8,9 @@ import type { Handle } from 'remix/component'
 import type { CivilDate } from '#remixcn/lib/civil-date.ts'
 
 import { breadcrumb } from '#remixcn/ui/breadcrumb.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { separator } from '#remixcn/ui/separator.tsx'
-import { SidebarInset, SidebarProvider, SidebarTrigger } from '#remixcn/ui/sidebar.tsx'
+import { sidebar } from '#remixcn/ui/sidebar.tsx'
 
 import { SidebarLeft } from '#remixcn/components/blocks/sidebar-15/sidebar-left.tsx'
 import { SidebarRight } from '#remixcn/components/blocks/sidebar-15/sidebar-right.tsx'
@@ -71,30 +72,32 @@ const styles = {
 /** Sidebar 15: a left and right sidebar. Pass `today` as the server works it out for the user. */
 export const Page = clientEntry(import.meta.url, function Page(handle: Handle<{ today?: CivilDate }>) {
   return () => (
-    <SidebarProvider>
-      <SidebarLeft />
-      <SidebarInset>
-        <header mix={styles.header}>
-          <div mix={styles.start}>
-            <SidebarTrigger />
-            <div mix={[separator({ orientation: 'vertical' }), styles.separator]} />
-            <nav aria-label="breadcrumb">
-              <ol mix={breadcrumb()}>
-                <li>
-                  <span aria-current="page" mix={[breadcrumb.page(), styles.title]}>
-                    Project Management & Task Tracking
-                  </span>
-                </li>
-              </ol>
-            </nav>
+    <sidebar.Context>
+      <div mix={sidebar.wrapper()}>
+        <SidebarLeft />
+        <main mix={sidebar.inset()}>
+          <header mix={styles.header}>
+            <div mix={styles.start}>
+              <button mix={[button({ variant: 'ghost', size: 'icon-sm' }), sidebar.trigger()]} />
+              <div mix={[separator({ orientation: 'vertical' }), styles.separator]} />
+              <nav aria-label="breadcrumb">
+                <ol mix={breadcrumb()}>
+                  <li>
+                    <span aria-current="page" mix={[breadcrumb.page(), styles.title]}>
+                      Project Management & Task Tracking
+                    </span>
+                  </li>
+                </ol>
+              </nav>
+            </div>
+          </header>
+          <div mix={styles.body}>
+            <div mix={styles.intro} />
+            <div mix={styles.text} />
           </div>
-        </header>
-        <div mix={styles.body}>
-          <div mix={styles.intro} />
-          <div mix={styles.text} />
-        </div>
-      </SidebarInset>
-      <SidebarRight today={handle.props.today} />
-    </SidebarProvider>
+        </main>
+        <SidebarRight today={handle.props.today} />
+      </div>
+    </sidebar.Context>
   )
 })

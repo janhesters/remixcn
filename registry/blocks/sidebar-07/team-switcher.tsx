@@ -7,7 +7,7 @@ import type { Handle, RemixNode } from 'remix/component'
 
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { menu } from '#remixcn/ui/dropdown-menu.tsx'
-import { getSidebarContext, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '#remixcn/ui/sidebar.tsx'
+import { getSidebarContext, sidebar } from '#remixcn/ui/sidebar.tsx'
 
 import { PlusIcon, UpDownIcon } from '#remixcn/components/blocks/sidebar-07/icons.tsx'
 
@@ -69,16 +69,16 @@ export function TeamSwitcher(handle: Handle<{ teams: Team[] }>) {
   let active = handle.props.teams[0]?.name
 
   return () => {
-    let sidebar = getSidebarContext(handle)
+    let state = getSidebarContext(handle)
     let { teams } = handle.props
     let team = teams.find(({ name }) => name === active)
     if (!team) return null
 
     return (
-      <SidebarMenu>
-        <SidebarMenuItem>
+      <ul mix={sidebar.menu()}>
+        <li mix={sidebar.menuItem()}>
           <menu.Context>
-            <SidebarMenuButton size="lg" mix={[styles.trigger, menu.trigger()]}>
+            <button mix={[sidebar.menuButton({ size: 'lg' }), styles.trigger, menu.trigger()]}>
               <span mix={styles.logo}>
                 <team.logo />
               </span>
@@ -87,10 +87,8 @@ export function TeamSwitcher(handle: Handle<{ teams: Team[] }>) {
                 <span>{team.plan}</span>
               </span>
               <UpDownIcon />
-            </SidebarMenuButton>
-            <div
-              mix={menu.content({ align: 'start', side: sidebar.isMobile ? 'bottom' : 'inline-end', sideOffset: 4 })}
-            >
+            </button>
+            <div mix={menu.content({ align: 'start', side: state.isMobile ? 'bottom' : 'inline-end', sideOffset: 4 })}>
               <div mix={menu.group()}>
                 <div mix={[menu.label(), styles.heading]}>Teams</div>
                 {teams.map((option, index) => (
@@ -124,8 +122,8 @@ export function TeamSwitcher(handle: Handle<{ teams: Team[] }>) {
               </div>
             </div>
           </menu.Context>
-        </SidebarMenuItem>
-      </SidebarMenu>
+        </li>
+      </ul>
     )
   }
 }

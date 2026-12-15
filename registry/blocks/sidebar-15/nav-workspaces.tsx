@@ -8,19 +8,7 @@ import type { Handle } from 'remix/component'
 import { ChevronRightIcon, EllipsisIcon } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { collapsible } from '#remixcn/ui/collapsible.tsx'
-import {
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarGroupLabel,
-  SidebarMenu,
-  SidebarMenuAction,
-  sidebarMenuActionVariants,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  SidebarMenuSub,
-  SidebarMenuSubButton,
-  SidebarMenuSubItem,
-} from '#remixcn/ui/sidebar.tsx'
+import { sidebar } from '#remixcn/ui/sidebar.tsx'
 
 import { PlusIcon } from '#remixcn/components/blocks/sidebar-15/icons.tsx'
 
@@ -62,52 +50,52 @@ const styles = {
 /** Workspaces whose pages open under them, each with a button that adds a page. */
 export function NavWorkspaces(handle: Handle<{ workspaces: Workspace[] }>) {
   return () => (
-    <SidebarGroup>
-      <SidebarGroupLabel id="nav-workspaces">Workspaces</SidebarGroupLabel>
-      <SidebarGroupContent>
-        <SidebarMenu aria-labelledby="nav-workspaces">
+    <div mix={sidebar.group()}>
+      <div id="nav-workspaces" mix={sidebar.groupLabel()}>
+        Workspaces
+      </div>
+      <div mix={sidebar.groupContent()}>
+        <ul aria-labelledby="nav-workspaces" mix={sidebar.menu()}>
           {handle.props.workspaces.map((workspace) => (
-            <SidebarMenuItem key={workspace.name}>
+            <li key={workspace.name} mix={sidebar.menuItem()}>
               <collapsible.Context>
                 <div data-slot="collapsible">
-                  <SidebarMenuButton href="#" mix={styles.row}>
+                  <a href="#" mix={[sidebar.menuButton(), styles.row]}>
                     <span aria-hidden="true">{workspace.emoji}</span>
                     <span>{workspace.name}</span>
-                  </SidebarMenuButton>
-                  <button
-                    mix={[sidebarMenuActionVariants({ showOnHover: true }), styles.toggle, collapsible.trigger()]}
-                  >
+                  </a>
+                  <button mix={[sidebar.menuAction({ showOnHover: true }), styles.toggle, collapsible.trigger()]}>
                     <ChevronRightIcon />
                     <span mix={styles.hidden}>{workspace.name} pages</span>
                   </button>
-                  <SidebarMenuAction showOnHover mix={styles.add}>
+                  <button mix={[sidebar.menuAction({ showOnHover: true }), styles.add]}>
                     <PlusIcon />
                     <span mix={styles.hidden}>Add a page to {workspace.name}</span>
-                  </SidebarMenuAction>
+                  </button>
                   <div mix={collapsible.panel()}>
-                    <SidebarMenuSub>
+                    <ul mix={sidebar.menuSub()}>
                       {workspace.pages.map((page) => (
-                        <SidebarMenuSubItem key={page.name}>
-                          <SidebarMenuSubButton href="#">
+                        <li key={page.name} mix={sidebar.menuSubItem()}>
+                          <a href="#" mix={sidebar.menuSubButton()}>
                             <span aria-hidden="true">{page.emoji}</span>
                             <span>{page.name}</span>
-                          </SidebarMenuSubButton>
-                        </SidebarMenuSubItem>
+                          </a>
+                        </li>
                       ))}
-                    </SidebarMenuSub>
+                    </ul>
                   </div>
                 </div>
               </collapsible.Context>
-            </SidebarMenuItem>
+            </li>
           ))}
-          <SidebarMenuItem>
-            <SidebarMenuButton mix={styles.more}>
+          <li mix={sidebar.menuItem()}>
+            <button mix={[sidebar.menuButton(), styles.more]}>
               <EllipsisIcon />
               <span>More</span>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
-      </SidebarGroupContent>
-    </SidebarGroup>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
   )
 }

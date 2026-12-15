@@ -5,7 +5,7 @@
 import type { Handle, RemixNode } from 'remix/component'
 
 import type { IconProps } from '#remixcn/lib/icons.tsx'
-import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '#remixcn/ui/sidebar.tsx'
+import { sidebar } from '#remixcn/ui/sidebar.tsx'
 
 export interface NavItem {
   title: string
@@ -20,15 +20,15 @@ export interface NavItem {
 /** The app's main places, such as Search, Home and Inbox. */
 export function NavMain(handle: Handle<{ items: NavItem[] }>) {
   return () => (
-    <SidebarMenu aria-label="Main">
+    <ul aria-label="Main" mix={sidebar.menu()}>
       {handle.props.items.map((item) => (
-        <SidebarMenuItem key={item.title}>
-          <SidebarMenuButton href={item.url} isActive={item.isActive}>
+        <li key={item.title} mix={sidebar.menuItem()}>
+          <a href={item.url} mix={sidebar.menuButton({ isActive: item.isActive })}>
             <item.icon />
             <span>{item.title}</span>
-          </SidebarMenuButton>
-        </SidebarMenuItem>
+          </a>
+        </li>
       ))}
-    </SidebarMenu>
+    </ul>
   )
 }

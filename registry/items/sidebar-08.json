@@ -3,7 +3,7 @@
   "type": "registry:block",
   "title": "Sidebar 08",
   "description": "An inset sidebar with secondary navigation.",
-  "registryDependencies": ["@remixcn/avatar", "@remixcn/breadcrumb", "@remixcn/dropdown-menu", "@remixcn/icons", "@remixcn/separator", "@remixcn/sidebar", "@remixcn/styles"],
+  "registryDependencies": ["@remixcn/avatar", "@remixcn/breadcrumb", "@remixcn/button", "@remixcn/dropdown-menu", "@remixcn/icons", "@remixcn/separator", "@remixcn/sidebar", "@remixcn/styles", "@remixcn/tooltip"],
   "files": [
     { "path": "registry/blocks/sidebar-08/page.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-08/page.tsx" },
     { "path": "registry/blocks/sidebar-08/app-sidebar.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-08/app-sidebar.tsx" },

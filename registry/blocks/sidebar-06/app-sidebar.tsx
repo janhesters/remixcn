@@ -5,16 +5,7 @@
 import { css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarFooter,
-  SidebarHeader,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  SidebarRail,
-} from '#remixcn/ui/sidebar.tsx'
+import { Sidebar, sidebar } from '#remixcn/ui/sidebar.tsx'
 import type { SidebarProps } from '#remixcn/ui/sidebar.tsx'
 
 import { GalleryIcon } from '#remixcn/components/blocks/sidebar-06/icons.tsx'
@@ -98,10 +89,10 @@ const styles = {
 export function AppSidebar(handle: Handle<SidebarProps>) {
   return () => (
     <Sidebar {...handle.props}>
-      <SidebarHeader>
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton size="lg" href="#">
+      <div mix={sidebar.header()}>
+        <ul mix={sidebar.menu()}>
+          <li mix={sidebar.menuItem()}>
+            <a href="#" mix={sidebar.menuButton({ size: 'lg' })}>
               <div mix={styles.logo}>
                 <GalleryIcon />
               </div>
@@ -109,19 +100,19 @@ export function AppSidebar(handle: Handle<SidebarProps>) {
                 <span mix={styles.strong}>Documentation</span>
                 <span>v1.0.0</span>
               </div>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
-      </SidebarHeader>
-      <SidebarContent>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div mix={sidebar.content()}>
         <NavMain items={data.navMain} />
-      </SidebarContent>
-      <SidebarFooter>
+      </div>
+      <div mix={sidebar.footer()}>
         <div mix={styles.footer}>
           <SidebarOptInForm />
         </div>
-      </SidebarFooter>
-      <SidebarRail />
+      </div>
+      <button mix={sidebar.rail()} />
     </Sidebar>
   )
 }

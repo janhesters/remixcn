@@ -8,7 +8,7 @@ import type { Handle } from 'remix/component'
 import { dateParts, todayIn, toCivilDate } from '#remixcn/lib/civil-date.ts'
 import type { CivilDate } from '#remixcn/lib/civil-date.ts'
 import { Calendar } from '#remixcn/ui/calendar.tsx'
-import { SidebarGroup, SidebarGroupContent } from '#remixcn/ui/sidebar.tsx'
+import { sidebar } from '#remixcn/ui/sidebar.tsx'
 
 const styles = {
   group: css({ paddingInline: 0 }),
@@ -25,10 +25,10 @@ export function DatePicker(handle: Handle<{ today?: CivilDate }>) {
   let picked: CivilDate = toCivilDate({ year, month, day: 12 })
 
   return () => (
-    <SidebarGroup mix={styles.group}>
-      <SidebarGroupContent>
+    <div mix={[sidebar.group(), styles.group]}>
+      <div mix={sidebar.groupContent()}>
         <Calendar mode="single" today={today} defaultValue={picked} captionLayout="dropdown" mix={styles.calendar} />
-      </SidebarGroupContent>
-    </SidebarGroup>
+      </div>
+    </div>
   )
 }

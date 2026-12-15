@@ -11,16 +11,7 @@ import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { breadcrumb } from '#remixcn/ui/breadcrumb.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { dialog } from '#remixcn/ui/dialog.tsx'
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  SidebarProvider,
-} from '#remixcn/ui/sidebar.tsx'
+import { Sidebar, sidebar } from '#remixcn/ui/sidebar.tsx'
 
 import {
   BellIcon,
@@ -68,9 +59,9 @@ const styles = {
     '@media (width >= 64rem)': { maxWidth: '50rem' },
   }),
   hidden: css(visuallyHidden),
-  // The provider keeps the window's height, so the sidebar reaches the dialog's
+  // The wrapper keeps the window's height, so the sidebar reaches the dialog's
   // bottom edge, and stays a row on a narrow window, where only the settings show.
-  provider: css({ flexDirection: 'row', alignItems: 'flex-start' }),
+  wrapper: css({ flexDirection: 'row', alignItems: 'flex-start' }),
   // The list of sections shows beside the settings from 48rem.
   sidebar: css({ display: 'none', [wide]: { display: 'flex' } }),
   main: css({
@@ -121,52 +112,54 @@ export function SettingsDialog(handle: Handle<{ defaultOpen?: boolean }>) {
       <dialog mix={[dialog.content(), styles.dialog]}>
         <h2 mix={[dialog.title(), styles.hidden]}>Settings</h2>
         <p mix={[dialog.description(), styles.hidden]}>Customize your settings here.</p>
-        <SidebarProvider mix={styles.provider}>
-          <Sidebar collapsible="none" mix={styles.sidebar}>
-            <SidebarContent>
-              <SidebarGroup>
-                <SidebarGroupContent>
-                  <SidebarMenu aria-label="Settings">
-                    {sections.map((section) => (
-                      <SidebarMenuItem key={section.name}>
-                        <SidebarMenuButton href="#" isActive={section.name === current}>
-                          <section.icon />
-                          <span>{section.name}</span>
-                        </SidebarMenuButton>
-                      </SidebarMenuItem>
-                    ))}
-                  </SidebarMenu>
-                </SidebarGroupContent>
-              </SidebarGroup>
-            </SidebarContent>
-          </Sidebar>
-          <main mix={styles.main}>
-            <header mix={styles.header}>
-              <div mix={styles.trail}>
-                <nav aria-label="breadcrumb">
-                  <ol mix={breadcrumb()}>
-                    <li mix={styles.wideOnly}>
-                      <a href="#" mix={breadcrumb.link()}>
-                        Settings
-                      </a>
-                    </li>
-                    <li mix={[breadcrumb.separator(), styles.wideSeparator]} />
-                    <li>
-                      <span aria-current="page" mix={breadcrumb.page()}>
-                        {current}
-                      </span>
-                    </li>
-                  </ol>
-                </nav>
+        <sidebar.Context>
+          <div mix={[sidebar.wrapper(), styles.wrapper]}>
+            <Sidebar collapsible="none" mix={styles.sidebar}>
+              <div mix={sidebar.content()}>
+                <div mix={sidebar.group()}>
+                  <div mix={sidebar.groupContent()}>
+                    <ul aria-label="Settings" mix={sidebar.menu()}>
+                      {sections.map((section) => (
+                        <li key={section.name} mix={sidebar.menuItem()}>
+                          <a href="#" mix={sidebar.menuButton({ isActive: section.name === current })}>
+                            <section.icon />
+                            <span>{section.name}</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
               </div>
-            </header>
-            <div mix={styles.body}>
-              {rows.map((index) => (
-                <div key={index} mix={styles.row} />
-              ))}
-            </div>
-          </main>
-        </SidebarProvider>
+            </Sidebar>
+            <main mix={styles.main}>
+              <header mix={styles.header}>
+                <div mix={styles.trail}>
+                  <nav aria-label="breadcrumb">
+                    <ol mix={breadcrumb()}>
+                      <li mix={styles.wideOnly}>
+                        <a href="#" mix={breadcrumb.link()}>
+                          Settings
+                        </a>
+                      </li>
+                      <li mix={[breadcrumb.separator(), styles.wideSeparator]} />
+                      <li>
+                        <span aria-current="page" mix={breadcrumb.page()}>
+                          {current}
+                        </span>
+                      </li>
+                    </ol>
+                  </nav>
+                </div>
+              </header>
+              <div mix={styles.body}>
+                {rows.map((index) => (
+                  <div key={index} mix={styles.row} />
+                ))}
+              </div>
+            </main>
+          </div>
+        </sidebar.Context>
         <button mix={[button({ variant: 'ghost', size: 'icon-sm' }), dialog.close({ corner: true })]}>
           <XIcon label="Close" />
         </button>

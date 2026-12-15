@@ -4,35 +4,11 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
 import { attributes, tags, text } from '../../test/html.ts'
+import { button } from './button.tsx'
 import { collapsible } from './collapsible.tsx'
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarFooter,
-  SidebarGroup,
-  SidebarGroupAction,
-  SidebarGroupContent,
-  SidebarGroupLabel,
-  SidebarHeader,
-  SidebarInput,
-  SidebarInset,
-  SidebarMenu,
-  SidebarMenuAction,
-  SidebarMenuBadge,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  SidebarMenuSkeleton,
-  SidebarMenuSub,
-  SidebarMenuSubButton,
-  SidebarMenuSubItem,
-  SidebarProvider,
-  SidebarRail,
-  SidebarSeparator,
-  SidebarTrigger,
-  sidebarGroupLabelVariants,
-  sidebarMenuButtonVariants,
-} from './sidebar.tsx'
-import type { SidebarProps, SidebarProviderProps } from './sidebar.tsx'
+import { Sidebar, sidebar } from './sidebar.tsx'
+import type { SidebarContextProps, SidebarProps } from './sidebar.tsx'
+import { tooltip } from './tooltip.tsx'
 
 /** The data-slot of the element that directly holds the first element with this slot. */
 function parentSlot(html: string, slot: string) {
@@ -54,37 +30,48 @@ function bySlot(html: string, slot: string) {
   return tags(html).filter((tag) => tag.attributes.get('data-slot') === slot)
 }
 
+/** The attributes of the element with this sidebar role, whatever other mixins named its slot. */
+function byPart(html: string, name: string) {
+  let tag = tags(html).find((candidate) => candidate.attributes.get('data-sidebar') === name)
+  assert.ok(tag, `no ${name}`)
+  return tag.attributes
+}
+
 function page(
-  provider: Omit<SidebarProviderProps, 'children'> = {},
-  sidebar: Omit<SidebarProps, 'children'> = {},
+  state: Omit<SidebarContextProps, 'children'> = {},
+  layout: Omit<SidebarProps, 'children'> = {},
   menu?: RemixNode,
 ) {
   return renderToString(
-    <SidebarProvider {...provider}>
-      <Sidebar {...sidebar}>
-        <SidebarHeader>Acme</SidebarHeader>
-        <SidebarContent>
-          <SidebarGroup>
-            <SidebarGroupLabel>Billing</SidebarGroupLabel>
-            <SidebarGroupContent>
-              <SidebarMenu>
-                {menu ?? (
-                  <SidebarMenuItem>
-                    <SidebarMenuButton href="/invoices">Invoices</SidebarMenuButton>
-                  </SidebarMenuItem>
-                )}
-              </SidebarMenu>
-            </SidebarGroupContent>
-          </SidebarGroup>
-        </SidebarContent>
-        <SidebarFooter>Signed in</SidebarFooter>
-        <SidebarRail />
-      </Sidebar>
-      <SidebarInset>
-        <SidebarTrigger />
-        <h1>Invoices</h1>
-      </SidebarInset>
-    </SidebarProvider>,
+    <sidebar.Context {...state}>
+      <div mix={sidebar.wrapper()}>
+        <Sidebar {...layout}>
+          <div mix={sidebar.header()}>Acme</div>
+          <div mix={sidebar.content()}>
+            <div mix={sidebar.group()}>
+              <div mix={sidebar.groupLabel()}>Billing</div>
+              <div mix={sidebar.groupContent()}>
+                <ul mix={sidebar.menu()}>
+                  {menu ?? (
+                    <li mix={sidebar.menuItem()}>
+                      <a href="/invoices" mix={sidebar.menuButton()}>
+                        Invoices
+                      </a>
+                    </li>
+                  )}
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div mix={sidebar.footer()}>Signed in</div>
+          <button mix={sidebar.rail()} />
+        </Sidebar>
+        <main mix={sidebar.inset()}>
+          <button mix={[button({ variant: 'ghost', size: 'icon-sm' }), sidebar.trigger()]} />
+          <h1>Invoices</h1>
+        </main>
+      </div>
+    </sidebar.Context>,
   )
 }
 
@@ -152,7 +139,7 @@ describe('Sidebar on the server', () => {
 
   it('renders a ghost icon trigger named Toggle Sidebar, without a state before it runs', async () => {
     let html = await page()
-    let trigger = attributes(html, 'slot:sidebar-trigger')
+    let trigger = byPart(html, 'trigger')
 
     assert.equal(trigger.get('type'), 'button')
     assert.equal(trigger.get('data-variant'), 'ghost')
@@ -160,19 +147,23 @@ describe('Sidebar on the server', () => {
     assert.equal(trigger.get('data-sidebar'), 'trigger')
     assert.ok(!trigger.has('aria-expanded'))
     assert.ok(!trigger.has('aria-controls'))
-    assert.match(text(html), /Toggle Sidebar/)
-    assert.equal(attributes(html, 'svg').get('aria-hidden'), 'true')
+    assert.equal(trigger.get('aria-label'), 'Toggle Sidebar')
   })
 
-  it("lets a trigger's children replace its icon and name", async () => {
+  it("keeps the caller's name for a trigger, from an aria-label or an element", async () => {
     let html = await renderToString(
-      <SidebarProvider>
-        <SidebarTrigger variant="outline">Menu</SidebarTrigger>
-      </SidebarProvider>,
+      <sidebar.Context>
+        <div mix={sidebar.wrapper()}>
+          <button aria-label="Menu" mix={sidebar.trigger()} />
+          <h2 id="nav">Navigation</h2>
+          <button aria-labelledby="nav" mix={sidebar.trigger()} />
+        </div>
+      </sidebar.Context>,
     )
 
-    assert.equal(attributes(html, 'slot:sidebar-trigger').get('data-variant'), 'outline')
-    assert.equal(text(html), 'Menu')
+    let [named, labelled] = tags(html, 'button')
+    assert.equal(named?.attributes.get('aria-label'), 'Menu')
+    assert.ok(!labelled?.attributes.has('aria-label'))
   })
 
   it('marks the current page on links and the active state on buttons', async () => {
@@ -180,23 +171,21 @@ describe('Sidebar on the server', () => {
       {},
       {},
       <>
-        <SidebarMenuItem>
-          <SidebarMenuButton href="/invoices" isActive>
+        <li mix={sidebar.menuItem()}>
+          <a href="/invoices" mix={sidebar.menuButton({ isActive: true })}>
             Invoices
-          </SidebarMenuButton>
-          <SidebarMenuSub>
-            <SidebarMenuSubItem>
-              <SidebarMenuSubButton href="/invoices/open" isActive size="sm">
+          </a>
+          <ul mix={sidebar.menuSub()}>
+            <li mix={sidebar.menuSubItem()}>
+              <a href="/invoices/open" mix={sidebar.menuSubButton({ isActive: true, size: 'sm' })}>
                 Open
-              </SidebarMenuSubButton>
-            </SidebarMenuSubItem>
-          </SidebarMenuSub>
-        </SidebarMenuItem>
-        <SidebarMenuItem>
-          <SidebarMenuButton isActive variant="outline" size="lg">
-            Reports
-          </SidebarMenuButton>
-        </SidebarMenuItem>
+              </a>
+            </li>
+          </ul>
+        </li>
+        <li mix={sidebar.menuItem()}>
+          <button mix={sidebar.menuButton({ isActive: true, variant: 'outline', size: 'lg' })}>Reports</button>
+        </li>
       </>,
     )
     let [link, button] = bySlot(html, 'sidebar-menu-button').map((tag) => tag)
@@ -222,14 +211,16 @@ describe('Sidebar on the server', () => {
       {},
       {},
       <>
-        <SidebarMenuItem>
-          <SidebarMenuButton href="/2026" isActive aria-current="date">
+        <li mix={sidebar.menuItem()}>
+          <a href="/2026" aria-current="date" mix={sidebar.menuButton({ isActive: true })}>
             2026
-          </SidebarMenuButton>
-        </SidebarMenuItem>
-        <SidebarMenuItem>
-          <SidebarMenuButton href="/2025">2025</SidebarMenuButton>
-        </SidebarMenuItem>
+          </a>
+        </li>
+        <li mix={sidebar.menuItem()}>
+          <a href="/2025" mix={sidebar.menuButton()}>
+            2025
+          </a>
+        </li>
       </>,
     )
     let [current, other] = bySlot(html, 'sidebar-menu-button')
@@ -243,11 +234,16 @@ describe('Sidebar on the server', () => {
     let html = await page(
       { defaultOpen: false },
       { collapsible: 'icon' },
-      <SidebarMenuItem>
-        <SidebarMenuButton href="/invoices" tooltip="Invoices">
-          <span>Invoices</span>
-        </SidebarMenuButton>
-      </SidebarMenuItem>,
+      <li mix={sidebar.menuItem()}>
+        <sidebar.TooltipContext>
+          <a href="/invoices" mix={[sidebar.menuButton(), tooltip.trigger({ describe: false })]}>
+            <span>Invoices</span>
+          </a>
+          <tooltip.Portal>
+            <div mix={sidebar.tooltip()}>Invoices</div>
+          </tooltip.Portal>
+        </sidebar.TooltipContext>
+      </li>,
     )
     let row = attributes(html, 'slot:sidebar-menu-button')
     let tip = attributes(html, 'slot:tooltip-content')
@@ -263,13 +259,15 @@ describe('Sidebar on the server', () => {
     let html = await page(
       {},
       {},
-      <SidebarMenuItem>
-        <SidebarMenuButton href="/projects/atlas">Atlas</SidebarMenuButton>
-        <SidebarMenuAction showOnHover>
+      <li mix={sidebar.menuItem()}>
+        <a href="/projects/atlas" mix={sidebar.menuButton()}>
+          Atlas
+        </a>
+        <button mix={sidebar.menuAction({ showOnHover: true })}>
           <span>More for Atlas</span>
-        </SidebarMenuAction>
-        <SidebarMenuBadge>12</SidebarMenuBadge>
-      </SidebarMenuItem>,
+        </button>
+        <div mix={sidebar.menuBadge()}>12</div>
+      </li>,
     )
     let action = attributes(html, 'slot:sidebar-menu-action')
 
@@ -285,40 +283,46 @@ describe('Sidebar on the server', () => {
 
   it('renders every part with its slot and native element', async () => {
     let html = await renderToString(
-      <SidebarProvider>
-        <Sidebar>
-          <SidebarHeader>
-            <SidebarInput aria-label="Search" />
-          </SidebarHeader>
-          <SidebarSeparator />
-          <SidebarContent>
-            <SidebarGroup>
-              <SidebarGroupLabel>Projects</SidebarGroupLabel>
-              <SidebarGroupAction>
-                <span>Add project</span>
-              </SidebarGroupAction>
-              <SidebarGroupContent>
-                <SidebarMenu aria-busy="true">
-                  <SidebarMenuItem>
-                    <SidebarMenuSkeleton showIcon />
-                  </SidebarMenuItem>
-                </SidebarMenu>
-              </SidebarGroupContent>
-            </SidebarGroup>
-          </SidebarContent>
-        </Sidebar>
-      </SidebarProvider>,
+      <sidebar.Context>
+        <div mix={sidebar.wrapper()}>
+          <Sidebar>
+            <div mix={sidebar.header()}>
+              <input aria-label="Search" mix={sidebar.input()} />
+            </div>
+            <hr mix={sidebar.separator()} />
+            <div mix={sidebar.content()}>
+              <div mix={sidebar.group()}>
+                <div mix={sidebar.groupLabel()}>Projects</div>
+                <button mix={sidebar.groupAction()}>
+                  <span>Add project</span>
+                </button>
+                <div mix={sidebar.groupContent()}>
+                  <ul aria-busy="true" mix={sidebar.menu()}>
+                    <li mix={sidebar.menuItem()}>
+                      <div mix={sidebar.menuSkeleton()}>
+                        <div mix={sidebar.menuSkeletonIcon()} />
+                        <div mix={sidebar.menuSkeletonText()} />
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </Sidebar>
+        </div>
+      </sidebar.Context>,
     )
 
     assert.equal(attributes(html, 'slot:sidebar-input').get('data-sidebar'), 'input')
     assert.equal(attributes(html, 'input').get('aria-label'), 'Search')
-    assert.equal(attributes(html, 'slot:sidebar-separator').get('role'), 'separator')
+    assert.equal(tags(html, 'hr')[0]?.attributes.get('data-slot'), 'sidebar-separator')
     assert.equal(attributes(html, 'slot:sidebar-group-action').get('type'), 'button')
     assert.equal(tags(html, 'ul')[0]?.attributes.get('data-slot'), 'sidebar-menu')
     assert.equal(tags(html, 'li')[0]?.attributes.get('data-slot'), 'sidebar-menu-item')
     let skeleton = attributes(html, 'slot:sidebar-menu-skeleton')
     assert.equal(skeleton.get('aria-hidden'), 'true')
-    assert.equal(bySlot(html, 'skeleton').length, 2)
+    assert.equal(bySlot(html, 'sidebar-menu-skeleton-icon').length, 1)
+    assert.equal(bySlot(html, 'sidebar-menu-skeleton-text').length, 1)
     for (let slot of [
       'sidebar-header',
       'sidebar-content',
@@ -332,11 +336,13 @@ describe('Sidebar on the server', () => {
 
   it('renders a sidebar that never collapses as a plain column', async () => {
     let html = await renderToString(
-      <SidebarProvider>
-        <Sidebar collapsible="none" aria-label="Settings">
-          <SidebarContent>Profile</SidebarContent>
-        </Sidebar>
-      </SidebarProvider>,
+      <sidebar.Context>
+        <div mix={sidebar.wrapper()}>
+          <Sidebar collapsible="none" aria-label="Settings">
+            <div mix={sidebar.content()}>Profile</div>
+          </Sidebar>
+        </div>
+      </sidebar.Context>,
     )
     let root = attributes(html, 'slot:sidebar')
 
@@ -348,8 +354,8 @@ describe('Sidebar on the server', () => {
   it("lets other elements take the parts' looks, such as a summary that opens a group", async () => {
     let html = await renderToString(
       <details>
-        <summary mix={sidebarGroupLabelVariants()}>Help</summary>
-        <summary mix={sidebarMenuButtonVariants({ size: 'sm', isActive: true })}>Projects</summary>
+        <summary mix={sidebar.groupLabel()}>Help</summary>
+        <summary mix={sidebar.menuButton({ size: 'sm', isActive: true })}>Projects</summary>
       </details>,
     )
     let [label, button] = tags(html, 'summary')
@@ -361,7 +367,7 @@ describe('Sidebar on the server', () => {
 
     let toggle = await renderToString(
       <collapsible.Context>
-        <button mix={[sidebarMenuButtonVariants(), collapsible.trigger()]}>Settings</button>
+        <button mix={[sidebar.menuButton(), collapsible.trigger()]}>Settings</button>
       </collapsible.Context>,
     )
     let trigger = attributes(toggle, 'button')
@@ -369,15 +375,19 @@ describe('Sidebar on the server', () => {
     assert.equal(trigger.get('aria-expanded'), 'false')
   })
 
-  it('gives every provider its own sidebar id', async () => {
+  it('gives every Context its own sidebar id', async () => {
     let html = await renderToString(
       <>
-        <SidebarProvider>
-          <Sidebar>Mail</Sidebar>
-        </SidebarProvider>
-        <SidebarProvider>
-          <Sidebar>Calendar</Sidebar>
-        </SidebarProvider>
+        <sidebar.Context>
+          <div mix={sidebar.wrapper()}>
+            <Sidebar>Mail</Sidebar>
+          </div>
+        </sidebar.Context>
+        <sidebar.Context>
+          <div mix={sidebar.wrapper()}>
+            <Sidebar>Calendar</Sidebar>
+          </div>
+        </sidebar.Context>
       </>,
     )
     let ids = bySlot(html, 'sidebar-container').map((tag) => tag.attributes.get('id'))
@@ -386,8 +396,11 @@ describe('Sidebar on the server', () => {
     assert.notEqual(ids[0], ids[1])
   })
 
-  it('says where a part belongs when it sits outside a provider', async () => {
-    await assert.rejects(() => renderToString(<SidebarTrigger />), /SidebarTrigger must sit inside SidebarProvider/)
-    await assert.rejects(() => renderToString(<Sidebar>Mail</Sidebar>), /Sidebar must sit inside SidebarProvider/)
+  it('says where a part belongs when it sits outside a Context', async (t) => {
+    // The server logs a mixin's error and renders the element without it.
+    let log = t.mock.method(console, 'error', () => {})
+    await renderToString(<button mix={sidebar.trigger()} />)
+    assert.match(String(log.mock.calls[0]?.arguments[0]), /sidebar\.trigger\(\) must sit inside sidebar\.Context/)
+    await assert.rejects(() => renderToString(<Sidebar>Mail</Sidebar>), /Sidebar must sit inside sidebar\.Context/)
   })
 })

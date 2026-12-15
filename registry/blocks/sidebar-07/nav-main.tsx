@@ -7,17 +7,7 @@ import type { Handle, RemixNode } from 'remix/component'
 
 import { ChevronRightIcon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
-import {
-  getSidebarContext,
-  SidebarGroup,
-  SidebarGroupLabel,
-  SidebarMenu,
-  sidebarMenuButtonVariants,
-  SidebarMenuItem,
-  SidebarMenuSub,
-  SidebarMenuSubButton,
-  SidebarMenuSubItem,
-} from '#remixcn/ui/sidebar.tsx'
+import { sidebar } from '#remixcn/ui/sidebar.tsx'
 import { tooltip } from '#remixcn/ui/tooltip.tsx'
 
 export interface NavMainItem {
@@ -46,42 +36,39 @@ const styles = {
  */
 export function NavMain(handle: Handle<{ items: NavMainItem[] }>) {
   return () => {
-    let sidebar = getSidebarContext(handle)
-    let iconsOnly = sidebar.state === 'collapsed' && !sidebar.isMobile
-
     return (
-      <SidebarGroup>
-        <SidebarGroupLabel id="nav-platform">Platform</SidebarGroupLabel>
-        <SidebarMenu aria-labelledby="nav-platform">
+      <div mix={sidebar.group()}>
+        <div id="nav-platform" mix={sidebar.groupLabel()}>
+          Platform
+        </div>
+        <ul aria-labelledby="nav-platform" mix={sidebar.menu()}>
           {handle.props.items.map((item) => (
-            <SidebarMenuItem key={item.title}>
-              <tooltip.Context disabled={!iconsOnly}>
+            <li key={item.title} mix={sidebar.menuItem()}>
+              <sidebar.TooltipContext>
                 <details open={item.isActive} mix={styles.section}>
-                  <summary mix={[sidebarMenuButtonVariants(), tooltip.trigger({ describe: false })]}>
+                  <summary mix={[sidebar.menuButton(), tooltip.trigger({ describe: false })]}>
                     <item.icon />
                     <span>{item.title}</span>
                     <ChevronRightIcon />
                   </summary>
-                  <SidebarMenuSub>
+                  <ul mix={sidebar.menuSub()}>
                     {item.items.map((sub) => (
-                      <SidebarMenuSubItem key={sub.title}>
-                        <SidebarMenuSubButton href={sub.url}>
+                      <li key={sub.title} mix={sidebar.menuSubItem()}>
+                        <a href={sub.url} mix={sidebar.menuSubButton()}>
                           <span>{sub.title}</span>
-                        </SidebarMenuSubButton>
-                      </SidebarMenuSubItem>
+                        </a>
+                      </li>
                     ))}
-                  </SidebarMenuSub>
+                  </ul>
                 </details>
                 <tooltip.Portal>
-                  <div aria-hidden="true" mix={tooltip.content({ side: 'right' })}>
-                    {item.title}
-                  </div>
+                  <div mix={sidebar.tooltip()}>{item.title}</div>
                 </tooltip.Portal>
-              </tooltip.Context>
-            </SidebarMenuItem>
+              </sidebar.TooltipContext>
+            </li>
           ))}
-        </SidebarMenu>
-      </SidebarGroup>
+        </ul>
+      </div>
     )
   }
 }

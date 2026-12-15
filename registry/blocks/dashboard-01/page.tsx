@@ -4,7 +4,7 @@
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { clientEntry, css } from 'remix/component'
 
-import { SidebarInset, SidebarProvider } from '#remixcn/ui/sidebar.tsx'
+import { sidebar } from '#remixcn/ui/sidebar.tsx'
 import { Toaster } from '#remixcn/ui/sonner.tsx'
 
 import { AppSidebar } from '#remixcn/components/blocks/dashboard-01/app-sidebar.tsx'
@@ -24,7 +24,7 @@ const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const wide = '@media (width >= 48rem)'
 
 const styles = {
-  provider: css({ '--sidebar-width': space(72), '--header-height': space(12) }),
+  wrapper: css({ '--sidebar-width': space(72), '--header-height': space(12) }),
   main: css({
     display: 'flex',
     flex: '1 1 auto',
@@ -46,22 +46,24 @@ const styles = {
 /** Dashboard 01: a dashboard with a sidebar, charts and a data table. */
 export const Page = clientEntry(import.meta.url, function Page() {
   return () => (
-    <SidebarProvider mix={styles.provider}>
-      <AppSidebar variant="inset" />
-      <SidebarInset>
-        <SiteHeader />
-        <div mix={styles.main}>
-          <div mix={styles.sections}>
-            <SectionCards />
-            <div mix={styles.chart}>
-              <ChartAreaInteractive />
+    <sidebar.Context>
+      <div mix={[sidebar.wrapper(), styles.wrapper]}>
+        <AppSidebar variant="inset" />
+        <main mix={sidebar.inset()}>
+          <SiteHeader />
+          <div mix={styles.main}>
+            <div mix={styles.sections}>
+              <SectionCards />
+              <div mix={styles.chart}>
+                <ChartAreaInteractive />
+              </div>
+              <DataTable data={sections} />
             </div>
-            <DataTable data={sections} />
           </div>
-        </div>
-      </SidebarInset>
-      {/* The save notices show at the top, where they never cover the table's pager. */}
-      <Toaster position="top-center" />
-    </SidebarProvider>
+        </main>
+        {/* The save notices show at the top, where they never cover the table's pager. */}
+        <Toaster position="top-center" />
+      </div>
+    </sidebar.Context>
   )
 })

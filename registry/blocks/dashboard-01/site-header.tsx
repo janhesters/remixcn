@@ -6,7 +6,7 @@ import { css } from 'remix/component'
 
 import { button } from '#remixcn/ui/button.tsx'
 import { separator } from '#remixcn/ui/separator.tsx'
-import { SidebarTrigger } from '#remixcn/ui/sidebar.tsx'
+import { sidebar } from '#remixcn/ui/sidebar.tsx'
 
 /** The block's source, which the header links as shadcn's links its own. Point it at your app's repository. */
 const sourceUrl = 'https://github.com/janhesters/remixcn/tree/main/registry/blocks/dashboard-01'
@@ -48,7 +48,7 @@ export function SiteHeader() {
   return () => (
     <header mix={styles.header}>
       <div mix={styles.bar}>
-        <SidebarTrigger mix={styles.trigger} />
+        <button mix={[button({ variant: 'ghost', size: 'icon-sm' }), sidebar.trigger(), styles.trigger]} />
         <div mix={[separator({ orientation: 'vertical' }), styles.separator]} />
         <h1 mix={styles.title}>Documents</h1>
         <div mix={styles.actions}>

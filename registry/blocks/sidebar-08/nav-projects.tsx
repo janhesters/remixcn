@@ -9,15 +9,7 @@ import { EllipsisIcon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { menu } from '#remixcn/ui/dropdown-menu.tsx'
-import {
-  getSidebarContext,
-  SidebarGroup,
-  SidebarGroupLabel,
-  SidebarMenu,
-  SidebarMenuAction,
-  SidebarMenuButton,
-  SidebarMenuItem,
-} from '#remixcn/ui/sidebar.tsx'
+import { getSidebarContext, sidebar } from '#remixcn/ui/sidebar.tsx'
 
 import { FolderIcon, ShareIcon, TrashIcon } from '#remixcn/components/blocks/sidebar-08/icons.tsx'
 
@@ -42,29 +34,31 @@ const styles = {
 /** The projects, each with a menu of actions beside it. */
 export function NavProjects(handle: Handle<{ projects: Project[] }>) {
   return () => {
-    let sidebar = getSidebarContext(handle)
+    let state = getSidebarContext(handle)
 
     return (
-      <SidebarGroup mix={styles.group}>
-        <SidebarGroupLabel id="nav-projects">Projects</SidebarGroupLabel>
-        <SidebarMenu aria-labelledby="nav-projects">
+      <div mix={[sidebar.group(), styles.group]}>
+        <div id="nav-projects" mix={sidebar.groupLabel()}>
+          Projects
+        </div>
+        <ul aria-labelledby="nav-projects" mix={sidebar.menu()}>
           {handle.props.projects.map((project) => (
-            <SidebarMenuItem key={project.name}>
-              <SidebarMenuButton href={project.url}>
+            <li key={project.name} mix={sidebar.menuItem()}>
+              <a href={project.url} mix={sidebar.menuButton()}>
                 <project.icon />
                 <span>{project.name}</span>
-              </SidebarMenuButton>
+              </a>
               <menu.Context>
-                <SidebarMenuAction showOnHover mix={[styles.action, menu.trigger()]}>
+                <button mix={[sidebar.menuAction({ showOnHover: true }), styles.action, menu.trigger()]}>
                   <EllipsisIcon />
                   <span mix={styles.hidden}>More for {project.name}</span>
-                </SidebarMenuAction>
+                </button>
                 <div
                   aria-label={project.name}
                   mix={[
                     menu.content({
-                      side: sidebar.isMobile ? 'bottom' : 'inline-end',
-                      align: sidebar.isMobile ? 'end' : 'start',
+                      side: state.isMobile ? 'bottom' : 'inline-end',
+                      align: state.isMobile ? 'end' : 'start',
                     }),
                     styles.menu,
                   ]}
@@ -84,16 +78,16 @@ export function NavProjects(handle: Handle<{ projects: Project[] }>) {
                   </button>
                 </div>
               </menu.Context>
-            </SidebarMenuItem>
+            </li>
           ))}
-          <SidebarMenuItem>
-            <SidebarMenuButton>
+          <li mix={sidebar.menuItem()}>
+            <button mix={sidebar.menuButton()}>
               <EllipsisIcon />
               <span>More</span>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
-      </SidebarGroup>
+            </button>
+          </li>
+        </ul>
+      </div>
     )
   }
 }

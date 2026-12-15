@@ -21,17 +21,7 @@ import {
   popoverOpenChangeType,
 } from '../../../../registry/ui/popover.tsx'
 import { separator } from '../../../../registry/ui/separator.tsx'
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarGroupLabel,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  SidebarProvider,
-} from '../../../../registry/ui/sidebar.tsx'
+import { Sidebar, sidebar } from '../../../../registry/ui/sidebar.tsx'
 
 import { brandMark } from './brand-mark.ts'
 import { currentStates } from './nav-current.ts'
@@ -335,31 +325,33 @@ function DocsSidebar(handle: Handle<Pick<DocsChromeProps, 'current' | 'navigatio
 
     return (
       <Sidebar collapsible="none" data-docs-sidebar="">
-        <SidebarContent data-docs-sidebar-content="" mix={ref((node) => (container = node))}>
+        <div data-docs-sidebar-content="" mix={[sidebar.content(), ref((node) => (container = node))]}>
           <nav id="docs-navigation" aria-label="Docs" tabIndex={-1}>
             {withStates(navigation, current).groups.map((group, index) => (
-              <SidebarGroup key={group.title}>
-                <SidebarGroupLabel id={`docs-nav-${index}`}>{group.title}</SidebarGroupLabel>
-                <SidebarGroupContent>
-                  <SidebarMenu aria-labelledby={`docs-nav-${index}`}>
+              <div key={group.title} mix={sidebar.group()}>
+                <div id={`docs-nav-${index}`} mix={sidebar.groupLabel()}>
+                  {group.title}
+                </div>
+                <div mix={sidebar.groupContent()}>
+                  <ul aria-labelledby={`docs-nav-${index}`} mix={sidebar.menu()}>
                     {group.items.map((item) => (
-                      <SidebarMenuItem key={item.href}>
-                        <SidebarMenuButton
+                      <li key={item.href} mix={sidebar.menuItem()}>
+                        <a
                           href={item.href}
-                          isActive={item.state !== undefined}
                           aria-current={item.state}
                           data-rmx-document={item.document ? '' : undefined}
+                          mix={sidebar.menuButton({ isActive: item.state !== undefined })}
                         >
                           {item.title}
-                        </SidebarMenuButton>
-                      </SidebarMenuItem>
+                        </a>
+                      </li>
                     ))}
-                  </SidebarMenu>
-                </SidebarGroupContent>
-              </SidebarGroup>
+                  </ul>
+                </div>
+              </div>
             ))}
           </nav>
-        </SidebarContent>
+        </div>
       </Sidebar>
     )
   }
@@ -383,56 +375,68 @@ export const DocsChrome = clientEntry(import.meta.url, function DocsChrome(handl
   }
 
   return () => {
-    let { current, navigation, links, brand, repository, search, searchIndex, sidebar = true, action } = handle.props
+    let {
+      current,
+      navigation,
+      links,
+      brand,
+      repository,
+      search,
+      searchIndex,
+      sidebar: hasSidebar = true,
+      action,
+    } = handle.props
 
     return (
-      <SidebarProvider data-docs-chrome="" keyboardShortcut={false}>
-        <header data-docs-header="" mix={ref((node) => (header = node))}>
-          <DocsMenu
-            current={current}
-            navigation={navigation}
-            links={links}
-            header={() => header}
-            open={menuOpen}
-            onOpenChange={setMenuOpen}
-          />
-          <a href={brand.href} data-docs-brand="" mix={button({ variant: 'ghost', size: 'sm' })}>
-            <BrandMark />
-            <span data-docs-brand-name="">{brand.name}</span>
-          </a>
-          <nav aria-label="Main" data-docs-main-nav="">
-            {links.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                aria-current={link.href === current ? 'page' : undefined}
-                mix={button({ variant: 'ghost', size: 'sm' })}
-              >
-                {link.title}
-              </a>
-            ))}
-          </nav>
-          <div data-docs-header-end="">
-            {/* The open Menu keeps the rest of the page inert, the search too, so it closes first. */}
-            <DocsSearch entries={search} index={searchIndex} onOpen={closeMenuForSearch} />
-            <div role="none" data-docs-search-separator="" mix={separator({ orientation: 'vertical' })} />
-            <a href={repository} mix={button({ variant: 'ghost', size: 'sm' })}>
-              GitHub
+      <sidebar.Context keyboardShortcut={false}>
+        <div data-docs-chrome="" mix={sidebar.wrapper()}>
+          <header data-docs-header="" mix={ref((node) => (header = node))}>
+            <DocsMenu
+              current={current}
+              navigation={navigation}
+              links={links}
+              header={() => header}
+              open={menuOpen}
+              onOpenChange={setMenuOpen}
+            />
+            <a href={brand.href} data-docs-brand="" mix={button({ variant: 'ghost', size: 'sm' })}>
+              <BrandMark />
+              <span data-docs-brand-name="">{brand.name}</span>
             </a>
-            <div role="none" data-docs-theme-separator="" mix={separator({ orientation: 'vertical' })} />
-            <ThemeToggle />
-            {action ? (
-              <>
-                <div role="none" data-docs-action-separator="" mix={separator({ orientation: 'vertical' })} />
-                <button aria-haspopup="dialog" data-docs-app-action={action.name} mix={button({ size: 'sm' })}>
-                  {action.label}
-                </button>
-              </>
-            ) : null}
-          </div>
-        </header>
-        {sidebar ? <DocsSidebar current={current} navigation={navigation} /> : null}
-      </SidebarProvider>
+            <nav aria-label="Main" data-docs-main-nav="">
+              {links.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  aria-current={link.href === current ? 'page' : undefined}
+                  mix={button({ variant: 'ghost', size: 'sm' })}
+                >
+                  {link.title}
+                </a>
+              ))}
+            </nav>
+            <div data-docs-header-end="">
+              {/* The open Menu keeps the rest of the page inert, the search too, so it closes first. */}
+              <DocsSearch entries={search} index={searchIndex} onOpen={closeMenuForSearch} />
+              <div role="none" data-docs-search-separator="" mix={separator({ orientation: 'vertical' })} />
+              <a href={repository} mix={button({ variant: 'ghost', size: 'sm' })}>
+                GitHub
+              </a>
+              <div role="none" data-docs-theme-separator="" mix={separator({ orientation: 'vertical' })} />
+              <ThemeToggle />
+              {action ? (
+                <>
+                  <div role="none" data-docs-action-separator="" mix={separator({ orientation: 'vertical' })} />
+                  <button aria-haspopup="dialog" data-docs-app-action={action.name} mix={button({ size: 'sm' })}>
+                    {action.label}
+                  </button>
+                </>
+              ) : null}
+            </div>
+          </header>
+          {hasSidebar ? <DocsSidebar current={current} navigation={navigation} /> : null}
+        </div>
+      </sidebar.Context>
     )
   }
 })

@@ -5,7 +5,7 @@
 import { css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarRail } from '#remixcn/ui/sidebar.tsx'
+import { Sidebar, sidebar } from '#remixcn/ui/sidebar.tsx'
 import type { SidebarProps } from '#remixcn/ui/sidebar.tsx'
 
 import {
@@ -90,19 +90,19 @@ const styles = {
 export function AppSidebar(handle: Handle<SidebarProps>) {
   return () => (
     <Sidebar collapsible="icon" {...handle.props}>
-      <SidebarHeader>
+      <div mix={sidebar.header()}>
         <TeamSwitcher teams={data.teams} />
-      </SidebarHeader>
-      <SidebarContent>
+      </div>
+      <div mix={sidebar.content()}>
         <nav aria-label="Main" mix={styles.nav}>
           <NavMain items={data.navMain} />
           <NavProjects projects={data.projects} />
         </nav>
-      </SidebarContent>
-      <SidebarFooter>
+      </div>
+      <div mix={sidebar.footer()}>
         <NavUser user={data.user} />
-      </SidebarFooter>
-      <SidebarRail />
+      </div>
+      <button mix={sidebar.rail()} />
     </Sidebar>
   )
 }

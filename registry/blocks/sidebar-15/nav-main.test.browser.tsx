@@ -4,7 +4,7 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
-import { Sidebar, SidebarContent, SidebarProvider, sidebarCookieName } from '#remixcn/ui/sidebar.tsx'
+import { Sidebar, sidebar, sidebarCookieName } from '#remixcn/ui/sidebar.tsx'
 
 import { HomeIcon, InboxIcon, SparkleIcon } from './icons.tsx'
 import { NavMain } from './nav-main.tsx'
@@ -31,13 +31,15 @@ function mount(t: TestContext) {
   forgetState()
   let result = render(
     <div mix={tokens}>
-      <SidebarProvider>
-        <Sidebar collapsible="none">
-          <SidebarContent>
-            <NavMain items={items} />
-          </SidebarContent>
-        </Sidebar>
-      </SidebarProvider>
+      <sidebar.Context>
+        <div mix={sidebar.wrapper()}>
+          <Sidebar collapsible="none">
+            <div mix={sidebar.content()}>
+              <NavMain items={items} />
+            </div>
+          </Sidebar>
+        </div>
+      </sidebar.Context>
     </div>,
   )
   t.after(() => {

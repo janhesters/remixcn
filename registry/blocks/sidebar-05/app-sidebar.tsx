@@ -6,20 +6,7 @@ import { css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { MinusIcon } from '#remixcn/lib/icons.tsx'
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarGroup,
-  SidebarHeader,
-  SidebarMenu,
-  SidebarMenuButton,
-  sidebarMenuButtonVariants,
-  SidebarMenuItem,
-  SidebarMenuSub,
-  SidebarMenuSubButton,
-  SidebarMenuSubItem,
-  SidebarRail,
-} from '#remixcn/ui/sidebar.tsx'
+import { Sidebar, sidebar } from '#remixcn/ui/sidebar.tsx'
 import type { SidebarProps } from '#remixcn/ui/sidebar.tsx'
 
 import { GalleryIcon, PlusIcon } from '#remixcn/components/blocks/sidebar-05/icons.tsx'
@@ -113,10 +100,10 @@ const styles = {
 export function AppSidebar(handle: Handle<SidebarProps>) {
   return () => (
     <Sidebar {...handle.props}>
-      <SidebarHeader>
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton size="lg" href="#">
+      <div mix={sidebar.header()}>
+        <ul mix={sidebar.menu()}>
+          <li mix={sidebar.menuItem()}>
+            <a href="#" mix={sidebar.menuButton({ size: 'lg' })}>
               <span mix={styles.logo}>
                 <GalleryIcon />
               </span>
@@ -124,40 +111,40 @@ export function AppSidebar(handle: Handle<SidebarProps>) {
                 <span mix={styles.strong}>Documentation</span>
                 <span>v1.0.0</span>
               </span>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
+            </a>
+          </li>
+        </ul>
         <SearchForm />
-      </SidebarHeader>
-      <SidebarContent>
-        <SidebarGroup>
+      </div>
+      <div mix={sidebar.content()}>
+        <div mix={sidebar.group()}>
           <nav aria-label="Documentation">
-            <SidebarMenu>
+            <ul mix={sidebar.menu()}>
               {data.navMain.map((item, index) => (
-                <SidebarMenuItem key={item.title}>
+                <li key={item.title} mix={sidebar.menuItem()}>
                   <details open={index === 1} mix={styles.section}>
-                    <summary mix={sidebarMenuButtonVariants()}>
+                    <summary mix={sidebar.menuButton()}>
                       {item.title}
                       <PlusIcon />
                       <MinusIcon />
                     </summary>
-                    <SidebarMenuSub>
+                    <ul mix={sidebar.menuSub()}>
                       {item.items.map((sub) => (
-                        <SidebarMenuSubItem key={sub.title}>
-                          <SidebarMenuSubButton href={sub.url} isActive={sub.isActive}>
+                        <li key={sub.title} mix={sidebar.menuSubItem()}>
+                          <a href={sub.url} mix={sidebar.menuSubButton({ isActive: sub.isActive })}>
                             {sub.title}
-                          </SidebarMenuSubButton>
-                        </SidebarMenuSubItem>
+                          </a>
+                        </li>
                       ))}
-                    </SidebarMenuSub>
+                    </ul>
                   </details>
-                </SidebarMenuItem>
+                </li>
               ))}
-            </SidebarMenu>
+            </ul>
           </nav>
-        </SidebarGroup>
-      </SidebarContent>
-      <SidebarRail />
+        </div>
+      </div>
+      <button mix={sidebar.rail()} />
     </Sidebar>
   )
 }

@@ -66,7 +66,7 @@ const sidebar = '[data-slot="sidebar"]'
 
 /** The trigger the page shows, in its header or its inset. */
 function trigger(page: Page) {
-  return page.locator('[data-slot="sidebar-trigger"]:visible').first()
+  return page.locator('[data-sidebar="trigger"]:visible').first()
 }
 
 /** The collapsible sidebar's state: the first sidebar that has one. */

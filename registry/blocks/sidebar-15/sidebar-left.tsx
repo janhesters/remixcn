@@ -6,7 +6,7 @@ import { css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { CalendarIcon, SearchIcon } from '#remixcn/lib/icons.tsx'
-import { Sidebar, SidebarContent, SidebarHeader, SidebarRail } from '#remixcn/ui/sidebar.tsx'
+import { Sidebar, sidebar } from '#remixcn/ui/sidebar.tsx'
 import type { SidebarProps } from '#remixcn/ui/sidebar.tsx'
 
 import {
@@ -116,18 +116,18 @@ const styles = {
 export function SidebarLeft(handle: Handle<SidebarProps>) {
   return () => (
     <Sidebar {...handle.props}>
-      <SidebarHeader>
+      <div mix={sidebar.header()}>
         <TeamSwitcher teams={data.teams} />
         <NavMain items={data.navMain} />
-      </SidebarHeader>
-      <SidebarContent>
+      </div>
+      <div mix={sidebar.content()}>
         <nav aria-label="Pages" mix={styles.nav}>
           <NavFavorites favorites={data.favorites} />
           <NavWorkspaces workspaces={data.workspaces} />
           <NavSecondary items={data.navSecondary} mix={styles.foot} />
         </nav>
-      </SidebarContent>
-      <SidebarRail />
+      </div>
+      <button mix={sidebar.rail()} />
     </Sidebar>
   )
 }

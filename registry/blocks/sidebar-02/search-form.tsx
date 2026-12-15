@@ -8,7 +8,7 @@ import type { Handle, Props } from 'remix/component'
 import { SearchIcon } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { label } from '#remixcn/ui/label.tsx'
-import { SidebarGroup, SidebarGroupContent, SidebarInput } from '#remixcn/ui/sidebar.tsx'
+import { sidebar } from '#remixcn/ui/sidebar.tsx'
 
 const styles = {
   group: css({ paddingBlock: 0 }),
@@ -34,15 +34,15 @@ const styles = {
 export function SearchForm(handle: Handle<Props<'form'>>) {
   return () => (
     <form role="search" {...handle.props}>
-      <SidebarGroup mix={styles.group}>
-        <SidebarGroupContent mix={styles.field}>
+      <div mix={[sidebar.group(), styles.group]}>
+        <div mix={[sidebar.groupContent(), styles.field]}>
           <label for="docs-search" mix={[label(), styles.label]}>
             Search
           </label>
-          <SidebarInput id="docs-search" name="q" placeholder="Search the docs…" mix={styles.input} />
+          <input id="docs-search" name="q" placeholder="Search the docs…" mix={[sidebar.input(), styles.input]} />
           <SearchIcon />
-        </SidebarGroupContent>
-      </SidebarGroup>
+        </div>
+      </div>
     </form>
   )
 }

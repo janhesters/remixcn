@@ -27,18 +27,7 @@ import { field } from '../../../../registry/ui/field.tsx'
 import { inputGroup } from '../../../../registry/ui/input-group.tsx'
 import { item } from '../../../../registry/ui/item.tsx'
 import { radio, radioGroup } from '../../../../registry/ui/radio-group.tsx'
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarGroupLabel,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  SidebarProvider,
-  SidebarSeparator,
-} from '../../../../registry/ui/sidebar.tsx'
+import { Sidebar, sidebar } from '../../../../registry/ui/sidebar.tsx'
 import { Switch } from '../../../../registry/ui/switch.tsx'
 import { textarea } from '../../../../registry/ui/textarea.tsx'
 import { MessageScrollerDemo } from '../../../../registry/examples/message-scroller-example.tsx'
@@ -318,46 +307,54 @@ export function NavCard(handle: Handle<{ id: string; sections: NavSection[] }>) 
     let { id, sections } = handle.props
     return (
       <div mix={[card(), styles.sidebarCard]}>
-        <SidebarProvider keyboardShortcut={false} mix={styles.sidebarWrapper}>
-          <Sidebar collapsible="none" mix={styles.sidebar}>
-            <SidebarContent mix={styles.sidebarContent}>
-              {sections.map((section, index) => {
-                let labelId = sections.length === 1 ? id : `${id}-${index}`
-                let shown = current[section.label] ?? section.current
-                let spacing = sections.length === 1 ? undefined : index === 0 ? styles.groupTop : styles.groupBottom
-                return [
-                  index > 0 ? <SidebarSeparator key={`${section.label}-separator`} mix={styles.navSeparator} /> : null,
-                  <SidebarGroup key={section.label} mix={spacing}>
-                    <SidebarGroupLabel id={labelId}>{section.label}</SidebarGroupLabel>
-                    <SidebarGroupContent>
-                      <SidebarMenu aria-labelledby={labelId} mix={styles.sidebarMenu}>
-                        {section.items.map((item) => {
-                          let ItemIcon = item.icon
-                          let pressed = shown === item.title
-                          return (
-                            <SidebarMenuItem key={item.title}>
-                              <SidebarMenuButton
-                                isActive={pressed}
-                                aria-pressed={pressed ? 'true' : 'false'}
-                                mix={on('click', () => {
-                                  current = { ...current, [section.label]: item.title }
-                                  void handle.update()
-                                })}
-                              >
-                                <ItemIcon />
-                                <span>{item.title}</span>
-                              </SidebarMenuButton>
-                            </SidebarMenuItem>
-                          )
-                        })}
-                      </SidebarMenu>
-                    </SidebarGroupContent>
-                  </SidebarGroup>,
-                ]
-              })}
-            </SidebarContent>
-          </Sidebar>
-        </SidebarProvider>
+        <sidebar.Context keyboardShortcut={false}>
+          <div mix={[sidebar.wrapper(), styles.sidebarWrapper]}>
+            <Sidebar collapsible="none" mix={styles.sidebar}>
+              <div mix={[sidebar.content(), styles.sidebarContent]}>
+                {sections.map((section, index) => {
+                  let labelId = sections.length === 1 ? id : `${id}-${index}`
+                  let shown = current[section.label] ?? section.current
+                  let spacing = sections.length === 1 ? undefined : index === 0 ? styles.groupTop : styles.groupBottom
+                  return [
+                    index > 0 ? (
+                      <hr key={`${section.label}-separator`} mix={[sidebar.separator(), styles.navSeparator]} />
+                    ) : null,
+                    <div key={section.label} mix={[sidebar.group(), spacing]}>
+                      <div id={labelId} mix={sidebar.groupLabel()}>
+                        {section.label}
+                      </div>
+                      <div mix={sidebar.groupContent()}>
+                        <ul aria-labelledby={labelId} mix={[sidebar.menu(), styles.sidebarMenu]}>
+                          {section.items.map((item) => {
+                            let ItemIcon = item.icon
+                            let pressed = shown === item.title
+                            return (
+                              <li key={item.title} mix={sidebar.menuItem()}>
+                                <button
+                                  aria-pressed={pressed ? 'true' : 'false'}
+                                  mix={[
+                                    sidebar.menuButton({ isActive: pressed }),
+                                    on('click', () => {
+                                      current = { ...current, [section.label]: item.title }
+                                      void handle.update()
+                                    }),
+                                  ]}
+                                >
+                                  <ItemIcon />
+                                  <span>{item.title}</span>
+                                </button>
+                              </li>
+                            )
+                          })}
+                        </ul>
+                      </div>
+                    </div>,
+                  ]
+                })}
+              </div>
+            </Sidebar>
+          </div>
+        </sidebar.Context>
       </div>
     )
   }

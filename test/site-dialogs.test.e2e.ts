@@ -190,7 +190,7 @@ describe("Sidebar's demo", () => {
     await page.keyboard.press('Escape')
     await teams.waitFor({ state: 'hidden' })
 
-    let trigger = demo.locator('[data-slot="sidebar-trigger"]')
+    let trigger = demo.locator('[data-sidebar="trigger"]')
     await trigger.click()
     await page.waitForFunction(
       (element) => element?.getAttribute('data-state') === 'collapsed',

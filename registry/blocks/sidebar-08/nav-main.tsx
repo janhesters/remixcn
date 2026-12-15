@@ -8,17 +8,8 @@ import type { Handle, RemixNode } from 'remix/component'
 import { ChevronRightIcon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
-import {
-  SidebarGroup,
-  SidebarGroupLabel,
-  SidebarMenu,
-  sidebarMenuActionVariants,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  SidebarMenuSub,
-  SidebarMenuSubButton,
-  SidebarMenuSubItem,
-} from '#remixcn/ui/sidebar.tsx'
+import { sidebar } from '#remixcn/ui/sidebar.tsx'
+import { tooltip } from '#remixcn/ui/tooltip.tsx'
 
 export interface NavMainItem {
   title: string
@@ -49,35 +40,42 @@ const styles = {
  */
 export function NavMain(handle: Handle<{ items: NavMainItem[] }>) {
   return () => (
-    <SidebarGroup>
-      <SidebarGroupLabel id="nav-platform">Platform</SidebarGroupLabel>
-      <SidebarMenu aria-labelledby="nav-platform">
+    <div mix={sidebar.group()}>
+      <div id="nav-platform" mix={sidebar.groupLabel()}>
+        Platform
+      </div>
+      <ul aria-labelledby="nav-platform" mix={sidebar.menu()}>
         {handle.props.items.map((item) => (
-          <SidebarMenuItem key={item.title}>
-            <SidebarMenuButton href={item.url} tooltip={item.title}>
-              <item.icon />
-              <span>{item.title}</span>
-            </SidebarMenuButton>
+          <li key={item.title} mix={sidebar.menuItem()}>
+            <sidebar.TooltipContext>
+              <a href={item.url} mix={[sidebar.menuButton(), tooltip.trigger({ describe: false })]}>
+                <item.icon />
+                <span>{item.title}</span>
+              </a>
+              <tooltip.Portal>
+                <div mix={sidebar.tooltip()}>{item.title}</div>
+              </tooltip.Portal>
+            </sidebar.TooltipContext>
             {item.items?.length ? (
               <details open={item.isActive} mix={styles.section}>
-                <summary mix={sidebarMenuActionVariants()}>
+                <summary mix={sidebar.menuAction()}>
                   <ChevronRightIcon />
                   <span mix={styles.hidden}>{item.title} pages</span>
                 </summary>
-                <SidebarMenuSub>
+                <ul mix={sidebar.menuSub()}>
                   {item.items.map((sub) => (
-                    <SidebarMenuSubItem key={sub.title}>
-                      <SidebarMenuSubButton href={sub.url}>
+                    <li key={sub.title} mix={sidebar.menuSubItem()}>
+                      <a href={sub.url} mix={sidebar.menuSubButton()}>
                         <span>{sub.title}</span>
-                      </SidebarMenuSubButton>
-                    </SidebarMenuSubItem>
+                      </a>
+                    </li>
                   ))}
-                </SidebarMenuSub>
+                </ul>
               </details>
             ) : null}
-          </SidebarMenuItem>
+          </li>
         ))}
-      </SidebarMenu>
-    </SidebarGroup>
+      </ul>
+    </div>
   )
 }

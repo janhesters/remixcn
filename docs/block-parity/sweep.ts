@@ -130,7 +130,9 @@ function measure(input: { slots: string[]; properties: string[] }): Sample {
   }
   let result: Record<string, Measure> = {}
   for (let slot of input.slots) {
-    let parts = [...document.querySelectorAll(`[data-slot="${slot}"]`)].filter(visible)
+    // RemixCN's trigger is a button() first, whose data-slot it keeps, so both sites' trigger is found by data-sidebar.
+    let selector = slot === 'sidebar-trigger' ? '[data-sidebar="trigger"]' : `[data-slot="${slot}"]`
+    let parts = [...document.querySelectorAll(selector)].filter(visible)
     let first = parts[0]
     let computed = first ? getComputedStyle(first) : null
     result[slot] = {

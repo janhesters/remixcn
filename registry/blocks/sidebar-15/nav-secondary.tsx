@@ -4,14 +4,7 @@
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import type { Handle } from 'remix/component'
 
-import {
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarMenu,
-  SidebarMenuBadge,
-  SidebarMenuButton,
-  SidebarMenuItem,
-} from '#remixcn/ui/sidebar.tsx'
+import { sidebar } from '#remixcn/ui/sidebar.tsx'
 import type { SidebarProps } from '#remixcn/ui/sidebar.tsx'
 
 import type { NavItem } from '#remixcn/components/blocks/sidebar-15/nav-main.tsx'
@@ -19,20 +12,20 @@ import type { NavItem } from '#remixcn/components/blocks/sidebar-15/nav-main.tsx
 /** Links to the rest of the app, such as Calendar and Settings. Pass `mix` to place the group, such as at the sidebar's foot. */
 export function NavSecondary(handle: Handle<{ items: NavItem[]; mix?: SidebarProps['mix'] }>) {
   return () => (
-    <SidebarGroup mix={handle.props.mix}>
-      <SidebarGroupContent>
-        <SidebarMenu aria-label="More">
+    <div mix={[sidebar.group(), handle.props.mix]}>
+      <div mix={sidebar.groupContent()}>
+        <ul aria-label="More" mix={sidebar.menu()}>
           {handle.props.items.map((item) => (
-            <SidebarMenuItem key={item.title}>
-              <SidebarMenuButton href={item.url}>
+            <li key={item.title} mix={sidebar.menuItem()}>
+              <a href={item.url} mix={sidebar.menuButton()}>
                 <item.icon />
                 <span>{item.title}</span>
-              </SidebarMenuButton>
-              {item.badge ? <SidebarMenuBadge>{item.badge}</SidebarMenuBadge> : null}
-            </SidebarMenuItem>
+              </a>
+              {item.badge ? <div mix={sidebar.menuBadge()}>{item.badge}</div> : null}
+            </li>
           ))}
-        </SidebarMenu>
-      </SidebarGroupContent>
-    </SidebarGroup>
+        </ul>
+      </div>
+    </div>
   )
 }

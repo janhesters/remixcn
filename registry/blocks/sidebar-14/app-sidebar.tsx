@@ -5,20 +5,7 @@
 import { css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarGroupLabel,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  SidebarMenuSub,
-  SidebarMenuSubButton,
-  SidebarMenuSubItem,
-  SidebarRail,
-} from '#remixcn/ui/sidebar.tsx'
+import { Sidebar, sidebar } from '#remixcn/ui/sidebar.tsx'
 import type { SidebarProps } from '#remixcn/ui/sidebar.tsx'
 
 // Sample data: put your own pages and their URLs here.
@@ -90,34 +77,36 @@ const styles = {
 export function AppSidebar(handle: Handle<SidebarProps>) {
   return () => (
     <Sidebar {...handle.props}>
-      <SidebarContent>
-        <SidebarGroup>
-          <SidebarGroupLabel id="table-of-contents">Table of Contents</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu aria-labelledby="table-of-contents">
+      <div mix={sidebar.content()}>
+        <div mix={sidebar.group()}>
+          <div id="table-of-contents" mix={sidebar.groupLabel()}>
+            Table of Contents
+          </div>
+          <div mix={sidebar.groupContent()}>
+            <ul aria-labelledby="table-of-contents" mix={sidebar.menu()}>
               {data.navMain.map((item) => (
-                <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton href={item.url} mix={styles.section}>
+                <li key={item.title} mix={sidebar.menuItem()}>
+                  <a href={item.url} mix={[sidebar.menuButton(), styles.section]}>
                     {item.title}
-                  </SidebarMenuButton>
+                  </a>
                   {item.items.length > 0 ? (
-                    <SidebarMenuSub>
+                    <ul mix={sidebar.menuSub()}>
                       {item.items.map((sub) => (
-                        <SidebarMenuSubItem key={sub.title}>
-                          <SidebarMenuSubButton href={sub.url} isActive={sub.isActive}>
+                        <li key={sub.title} mix={sidebar.menuSubItem()}>
+                          <a href={sub.url} mix={sidebar.menuSubButton({ isActive: sub.isActive })}>
                             {sub.title}
-                          </SidebarMenuSubButton>
-                        </SidebarMenuSubItem>
+                          </a>
+                        </li>
                       ))}
-                    </SidebarMenuSub>
+                    </ul>
                   ) : null}
-                </SidebarMenuItem>
+                </li>
               ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-      </SidebarContent>
-      <SidebarRail />
+            </ul>
+          </div>
+        </div>
+      </div>
+      <button mix={sidebar.rail()} />
     </Sidebar>
   )
 }

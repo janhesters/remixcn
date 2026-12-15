@@ -424,7 +424,7 @@ describe('the Blocks gallery', () => {
     let trigger = frame.getByRole('main').getByRole('button', { name: 'Toggle Sidebar' })
     await frame
       .getByRole('main')
-      .locator('[data-slot="sidebar-trigger"][aria-haspopup="dialog"]')
+      .locator('[data-sidebar="trigger"][aria-haspopup="dialog"]')
       .waitFor({ state: 'attached', timeout: 30_000 })
     await trigger.focus()
     await trigger.press('Enter')
@@ -434,7 +434,7 @@ describe('the Blocks gallery', () => {
     await sheet.waitFor({ state: 'hidden' })
     await page.waitForFunction(
       (frame) =>
-        (frame as HTMLIFrameElement).contentDocument?.activeElement?.getAttribute('data-slot') === 'sidebar-trigger',
+        (frame as HTMLIFrameElement).contentDocument?.activeElement?.getAttribute('data-sidebar') === 'trigger',
       await element.elementHandle(),
     )
     assert.deepEqual(problems, [])

@@ -3,7 +3,7 @@
   "type": "registry:block",
   "title": "Sidebar 04",
   "description": "A floating sidebar with submenus.",
-  "registryDependencies": ["@remixcn/breadcrumb", "@remixcn/icons", "@remixcn/separator", "@remixcn/sidebar"],
+  "registryDependencies": ["@remixcn/breadcrumb", "@remixcn/button", "@remixcn/icons", "@remixcn/separator", "@remixcn/sidebar"],
   "files": [
     { "path": "registry/blocks/sidebar-04/page.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-04/page.tsx" },
     { "path": "registry/blocks/sidebar-04/app-sidebar.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-04/app-sidebar.tsx" },

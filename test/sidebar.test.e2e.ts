@@ -122,7 +122,7 @@ describe('Sidebar examples', () => {
     let { page } = await open(t, '/docs', { javaScript: 'off', width: 320 })
 
     assert.ok(await onScreen(page, '[data-slot="sidebar-container"]'))
-    assert.ok(!(await onScreen(page, '[data-slot="sidebar-trigger"]')), 'the trigger shows, but nothing runs it')
+    assert.ok(!(await onScreen(page, '[data-sidebar="trigger"]')), 'the trigger shows, but nothing runs it')
     let nav = await box(page, '[data-slot="sidebar-container"]')
     let main = await box(page, 'main')
     assert.ok(nav.bottom <= main.top, 'the sidebar sits above the page')
@@ -158,7 +158,7 @@ describe('Sidebar examples', () => {
 
   it('toggle on a wide screen with the trigger, the rail and Ctrl+B, and keep Tab out of a sidebar off the screen', async (t) => {
     let { page } = await open(t, '/docs')
-    let trigger = page.locator('[data-slot="sidebar-trigger"]')
+    let trigger = page.locator('[data-sidebar="trigger"]')
 
     assert.equal(await trigger.getAttribute('aria-expanded'), 'true')
     await trigger.click()
@@ -306,9 +306,26 @@ describe('Sidebar examples', () => {
     await page.getByRole('heading', { name: 'Caching' }).waitFor()
     await page.locator(`${sheet}:not([open])`).waitFor({ state: 'attached' })
     assert.ok(await page.evaluate(() => !document.querySelector('[inert]')))
-    await page.locator('[data-slot="sidebar-trigger"]').click()
+    await page.locator('[data-sidebar="trigger"]').click()
     await page.locator(`${sheet}[open]`).waitFor()
     assert.equal(await page.getByRole('link', { name: 'Caching' }).getAttribute('aria-current'), 'page')
+  })
+
+  it("fetch a page's link ahead on hover, as its data-rmx-prefetch asks, without leaving the page", async (t) => {
+    let { page } = await open(t, '/icons')
+    let link = page.getByRole('link', { name: 'Customers' })
+    assert.equal(await link.getAttribute('data-rmx-prefetch'), 'intent')
+
+    let fetched = page.waitForRequest((request) => new URL(request.url()).search === '?page=customers', {
+      timeout: 5000,
+    })
+    await link.hover()
+    await fetched
+    assert.equal(new URL(page.url()).search, '')
+
+    await link.click()
+    await page.waitForURL('**/icons?page=customers')
+    await page.locator('[data-sidebar="menu-button"][aria-current="page"]', { hasText: 'Customers' }).waitFor()
   })
 
   it('move between the column and the sheet as the window resizes, keeping focus on the trigger', async (t) => {
@@ -360,7 +377,9 @@ describe('Sidebar examples', () => {
     assert.ok(main.right <= right.left, 'the page runs under a right sidebar')
     // The panel in the trigger's icon sits on the right too.
     assert.match(
-      await page.locator('[data-slot="sidebar-trigger"] svg').evaluate((svg) => getComputedStyle(svg).transform),
+      await page
+        .locator('[data-sidebar="trigger"]')
+        .evaluate((trigger) => getComputedStyle(trigger, '::before').transform),
       /matrix\(-1/,
     )
 
@@ -406,7 +425,7 @@ describe('Sidebar examples', () => {
     await page.getByLabel('Show sidebar').click()
     await waitState(page, 'collapsed')
     assert.match((await status.textContent()) ?? '', /collapsed, changed by switch/)
-    await page.locator('[data-slot="sidebar-trigger"]').click()
+    await page.locator('[data-sidebar="trigger"]').click()
     await waitState(page, 'expanded')
     assert.match((await status.textContent()) ?? '', /expanded, changed by trigger-press/)
     assert.ok(await page.getByLabel('Show sidebar').isChecked())
@@ -414,7 +433,7 @@ describe('Sidebar examples', () => {
 
   it("remember the wide state across reloads in shadcn's sidebar_state cookie, for seven days on the whole site", async (t) => {
     let { page } = await open(t, '/docs')
-    let trigger = page.locator('[data-slot="sidebar-trigger"]')
+    let trigger = page.locator('[data-sidebar="trigger"]')
 
     assert.deepEqual(await stored(page), [])
     await trigger.click()
@@ -491,7 +510,7 @@ describe('Sidebar examples', () => {
       Object.defineProperty(document, 'cookie', { configurable: true, get: blocked, set: blocked })
     })
     await visit(page, '/docs')
-    let trigger = page.locator('[data-slot="sidebar-trigger"]')
+    let trigger = page.locator('[data-sidebar="trigger"]')
     await trigger.click()
     await waitState(page, 'collapsed')
     await page.keyboard.press('ControlOrMeta+b')
@@ -510,7 +529,7 @@ describe('Sidebar examples', () => {
     await waitState(page, 'collapsed')
     assert.deepEqual(await stored(page), [], 'the page’s own switch saved the state')
 
-    await page.locator('[data-slot="sidebar-trigger"]').click()
+    await page.locator('[data-sidebar="trigger"]').click()
     await waitState(page, 'expanded')
     assert.equal((await stored(page))[0]?.value, 'true')
 
@@ -518,7 +537,7 @@ describe('Sidebar examples', () => {
     await page.context().addCookies([{ name: 'sidebar_state', value: 'false', url: server.baseUrl }])
     await visit(page, '/controlled')
     // The trigger says aria-expanded once the provider runs, after it read the cookie.
-    await page.locator('[data-slot="sidebar-trigger"][aria-expanded="true"]').waitFor({ state: 'attached' })
+    await page.locator('[data-sidebar="trigger"][aria-expanded="true"]').waitFor({ state: 'attached' })
     assert.equal(await state(page), 'expanded')
   })
 
@@ -527,17 +546,17 @@ describe('Sidebar examples', () => {
     await page.context().addCookies([{ name: 'sidebar_state', value: 'false', url: server.baseUrl }])
     await visit(page, '/docs')
 
-    await page.locator('[data-slot="sidebar-trigger"]').click()
+    await page.locator('[data-sidebar="trigger"]').click()
     await page.locator(`${sheet}[open]`).waitFor()
     await page.keyboard.press('Escape')
     await page.locator(`${sheet}:not([open])`).waitFor({ state: 'attached' })
-    await page.locator('[data-slot="sidebar-trigger"]').click()
+    await page.locator('[data-sidebar="trigger"]').click()
     await page.locator(`${sheet}[open]`).waitFor()
 
     await visit(page, '/docs')
     await page.locator(sheet).waitFor({ state: 'attached' })
     assert.ok(!(await page.locator(sheet).evaluate((dialog: HTMLDialogElement) => dialog.open)), 'the sheet reopened')
-    assert.equal(await page.locator('[data-slot="sidebar-trigger"]').getAttribute('aria-expanded'), 'false')
+    assert.equal(await page.locator('[data-sidebar="trigger"]').getAttribute('aria-expanded'), 'false')
     assert.equal((await stored(page))[0]?.value, 'false')
 
     await page.setViewportSize({ width: 1280, height: 720 })
@@ -585,7 +604,7 @@ describe('Sidebar examples', () => {
 
       for (let fontSize of ['', '32px']) {
         await page.evaluate((size) => (document.documentElement.style.fontSize = size), fontSize)
-        let trigger = page.locator('[data-slot="sidebar-trigger"]')
+        let trigger = page.locator('[data-sidebar="trigger"]')
         if ((await trigger.count()) > 0) {
           await trigger.click()
           await page.locator(`${sheet}[open]`).waitFor()
@@ -628,7 +647,7 @@ describe('Sidebar examples', () => {
 
       await page.setViewportSize({ width: 390, height: 720 })
       await page.locator(sheet).waitFor({ state: 'attached' })
-      await page.locator('[data-slot="sidebar-trigger"]').click()
+      await page.locator('[data-sidebar="trigger"]').click()
       await page.locator(`${sheet}[open]`).waitFor()
       await check('the sheet')
     })

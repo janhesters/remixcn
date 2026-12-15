@@ -7,15 +7,7 @@ import type { Handle } from 'remix/component'
 
 import { CheckIcon, ChevronRightIcon } from '#remixcn/lib/icons.tsx'
 import { collapsible } from '#remixcn/ui/collapsible.tsx'
-import {
-  SidebarGroup,
-  SidebarGroupContent,
-  sidebarGroupLabelVariants,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  SidebarSeparator,
-} from '#remixcn/ui/sidebar.tsx'
+import { sidebar } from '#remixcn/ui/sidebar.tsx'
 
 export interface CalendarList {
   name: string
@@ -70,39 +62,42 @@ export function Calendars(handle: Handle<{ calendars: CalendarList[] }>) {
     <>
       {handle.props.calendars.map((calendar, index) => (
         <Fragment key={calendar.name}>
-          <SidebarGroup>
+          <div mix={sidebar.group()}>
             <collapsible.Context defaultOpen={index === 0}>
               <div data-slot="collapsible">
-                <button mix={[sidebarGroupLabelVariants(), styles.label, collapsible.trigger()]}>
+                <button mix={[sidebar.groupLabel(), styles.label, collapsible.trigger()]}>
                   {calendar.name}
                   <ChevronRightIcon />
                 </button>
                 <div mix={collapsible.panel()}>
-                  <SidebarGroupContent>
-                    <SidebarMenu aria-label={calendar.name}>
+                  <div mix={sidebar.groupContent()}>
+                    <ul aria-label={calendar.name} mix={sidebar.menu()}>
                       {calendar.items.map((item) => (
-                        <SidebarMenuItem key={item}>
-                          <SidebarMenuButton
+                        <li key={item} mix={sidebar.menuItem()}>
+                          <button
                             aria-pressed={shown.has(item) ? 'true' : 'false'}
-                            mix={on('click', () => {
-                              if (!shown.delete(item)) shown.add(item)
-                              handle.update()
-                            })}
+                            mix={[
+                              sidebar.menuButton(),
+                              on('click', () => {
+                                if (!shown.delete(item)) shown.add(item)
+                                handle.update()
+                              }),
+                            ]}
                           >
                             <span mix={styles.box}>
                               <CheckIcon />
                             </span>
                             <span>{item}</span>
-                          </SidebarMenuButton>
-                        </SidebarMenuItem>
+                          </button>
+                        </li>
                       ))}
-                    </SidebarMenu>
-                  </SidebarGroupContent>
+                    </ul>
+                  </div>
                 </div>
               </div>
             </collapsible.Context>
-          </SidebarGroup>
-          <SidebarSeparator mix={styles.separator} />
+          </div>
+          <hr mix={[sidebar.separator(), styles.separator]} />
         </Fragment>
       ))}
     </>

@@ -51,6 +51,8 @@ const slot = (frame: Frame, name: string) => frame.locator(`[data-slot="${name}"
 // shadcn's menu triggers take the dropdown trigger's data-slot, so its sidebar parts are found by data-sidebar too.
 const menuButtons = '[data-slot="sidebar-menu-button"]:visible, [data-sidebar="menu-button"]:visible'
 const sidebarButton = (frame: Frame, text: string) => frame.locator(menuButtons).filter({ hasText: text }).first()
+// The trigger is a button() too on RemixCN, whose data-slot comes first, so both sites' are found by data-sidebar.
+const sidebarTrigger = '[data-sidebar="trigger"]:visible'
 const footerButton = (frame: Frame) => frame.locator('[data-slot="sidebar-footer"]').locator(menuButtons).first()
 const menuAction = (frame: Frame) =>
   frame.locator('[data-slot="sidebar-menu-action"]:visible, [data-sidebar="menu-action"]:visible').first()
@@ -173,7 +175,7 @@ export const dashboard01: BlockSpec = {
     { name: 'avatar', find: (f) => f.locator('[data-slot="sidebar-footer"] [data-slot="avatar"]:visible').first() },
     { name: 'inset', find: (f) => slot(f, 'sidebar-inset').first() },
     { name: 'header', find: (f) => f.locator('header:visible').first() },
-    { name: 'sidebar-trigger', find: (f) => slot(f, 'sidebar-trigger').first() },
+    { name: 'sidebar-trigger', find: (f) => f.locator(sidebarTrigger).first() },
     { name: 'page-title', find: (f) => f.locator('h1:visible').first() },
     { name: 'github-link', find: (f) => f.getByRole('link', { name: 'GitHub' }).filter({ visible: true }).first() },
     { name: 'card', find: (f) => cards(f).first() },
@@ -240,7 +242,7 @@ export const dashboard01: BlockSpec = {
       viewports: ['desktop', 'tablet', 'phone'],
       views: ['standalone', 'gallery'],
       async open(f) {
-        if (!(await footerButton(f).isVisible())) await slot(f, 'sidebar-trigger').first().click()
+        if (!(await footerButton(f).isVisible())) await f.locator(sidebarTrigger).first().click()
         await openMenu(f, footerButton(f))
       },
       read: menuItems,
@@ -297,12 +299,12 @@ export const dashboard01: BlockSpec = {
     {
       name: 'sidebar-collapsed',
       viewports: ['desktop'],
-      open: async (f) => slot(f, 'sidebar-trigger').first().click(),
+      open: async (f) => f.locator(sidebarTrigger).first().click(),
     },
     {
       name: 'sidebar-sheet',
       viewports: ['tablet', 'phone'],
-      open: async (f) => slot(f, 'sidebar-trigger').first().click(),
+      open: async (f) => f.locator(sidebarTrigger).first().click(),
     },
     {
       name: 'range-30-days',

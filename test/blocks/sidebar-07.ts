@@ -69,8 +69,8 @@ export default {
         )
       },
     },
-    // A block renders SidebarProvider with no props, as an app that installed it does, so this checks that the
-    // registry's provider remembers the state itself, not only the docs examples (#435).
+    // A block renders sidebar.Context with no props, as an app that installed it does, so this checks that the
+    // registry's Context remembers the state itself, not only the docs examples (#435).
     {
       title: "remembers Sidebar 07's wide state across reloads in the sidebar_state cookie, as an installed app would",
       async run(t, { open, visit, sidebar }) {

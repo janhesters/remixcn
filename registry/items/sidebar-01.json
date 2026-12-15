@@ -3,7 +3,7 @@
   "type": "registry:block",
   "title": "Sidebar 01",
   "description": "A simple sidebar with navigation grouped by section.",
-  "registryDependencies": ["@remixcn/breadcrumb", "@remixcn/dropdown-menu", "@remixcn/icons", "@remixcn/label", "@remixcn/separator", "@remixcn/sidebar", "@remixcn/styles"],
+  "registryDependencies": ["@remixcn/breadcrumb", "@remixcn/button", "@remixcn/dropdown-menu", "@remixcn/icons", "@remixcn/label", "@remixcn/separator", "@remixcn/sidebar", "@remixcn/styles"],
   "files": [
     { "path": "registry/blocks/sidebar-01/page.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-01/page.tsx" },
     { "path": "registry/blocks/sidebar-01/app-sidebar.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-01/app-sidebar.tsx" },

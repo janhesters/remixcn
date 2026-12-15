@@ -5,8 +5,9 @@
 import { clientEntry, css } from 'remix/component'
 
 import { breadcrumb } from '#remixcn/ui/breadcrumb.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { separator } from '#remixcn/ui/separator.tsx'
-import { SidebarInset, SidebarProvider, SidebarTrigger } from '#remixcn/ui/sidebar.tsx'
+import { sidebar } from '#remixcn/ui/sidebar.tsx'
 
 import { AppSidebar } from '#remixcn/components/blocks/sidebar-10/app-sidebar.tsx'
 import { NavActions } from '#remixcn/components/blocks/sidebar-10/nav-actions.tsx'
@@ -62,32 +63,34 @@ const styles = {
 /** Sidebar 10: a sidebar in a popover. */
 export const Page = clientEntry(import.meta.url, function Page() {
   return () => (
-    <SidebarProvider>
-      <AppSidebar />
-      <SidebarInset>
-        <header mix={styles.header}>
-          <div mix={styles.start}>
-            <SidebarTrigger />
-            <div mix={[separator({ orientation: 'vertical' }), styles.separator]} />
-            <nav aria-label="breadcrumb">
-              <ol mix={breadcrumb()}>
-                <li>
-                  <span aria-current="page" mix={[breadcrumb.page(), styles.title]}>
-                    Project Management & Task Tracking
-                  </span>
-                </li>
-              </ol>
-            </nav>
+    <sidebar.Context>
+      <div mix={sidebar.wrapper()}>
+        <AppSidebar />
+        <main mix={sidebar.inset()}>
+          <header mix={styles.header}>
+            <div mix={styles.start}>
+              <button mix={[button({ variant: 'ghost', size: 'icon-sm' }), sidebar.trigger()]} />
+              <div mix={[separator({ orientation: 'vertical' }), styles.separator]} />
+              <nav aria-label="breadcrumb">
+                <ol mix={breadcrumb()}>
+                  <li>
+                    <span aria-current="page" mix={[breadcrumb.page(), styles.title]}>
+                      Project Management & Task Tracking
+                    </span>
+                  </li>
+                </ol>
+              </nav>
+            </div>
+            <div mix={styles.end}>
+              <NavActions />
+            </div>
+          </header>
+          <div mix={styles.body}>
+            <div mix={styles.intro} />
+            <div mix={styles.text} />
           </div>
-          <div mix={styles.end}>
-            <NavActions />
-          </div>
-        </header>
-        <div mix={styles.body}>
-          <div mix={styles.intro} />
-          <div mix={styles.text} />
-        </div>
-      </SidebarInset>
-    </SidebarProvider>
+        </main>
+      </div>
+    </sidebar.Context>
   )
 })
