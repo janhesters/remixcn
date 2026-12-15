@@ -26,7 +26,7 @@ The reference has a lead preview and two examples, Types and Promise. Its Action
 | Lead preview | Basic: "Invoice sent" | Basic: Show Toast, "Event created" with Undo | [first](evidence/toast/interaction-pairs/lead-desktop-light-first.webp) | [hover](evidence/toast/interaction-pairs/lead-desktop-light-hover.webp) | [first](evidence/toast/interaction-pairs/lead-mobile-dark-first.webp) |
 | Types | Types: Success, Info, Warning, Error, Loading | Types: Default, Success, Info, Warning, Error | [first](evidence/toast/interaction-pairs/types-desktop-light-first.webp), [stack](evidence/toast/interaction-pairs/types-desktop-light-stack.webp) | [hover](evidence/toast/interaction-pairs/types-desktop-light-hover.webp) | [stack](evidence/toast/interaction-pairs/types-mobile-dark-stack.webp) |
 | Promise | With action third, Promise fourth: "Send invoice" | Promise third: Create Event, "Creating event…", then "Event created." | [loading](evidence/toast/interaction-pairs/promise-desktop-light-loading.webp), [settled](evidence/toast/interaction-pairs/promise-desktop-light-settled.webp) | [hover](evidence/toast/interaction-pairs/promise-desktop-light-hover.webp) | [loading](evidence/toast/interaction-pairs/promise-mobile-dark-loading.webp), [settled](evidence/toast/interaction-pairs/promise-mobile-dark-settled.webp) |
-| None | With action, Persistent, Deduplicated, Close all, Own provider, Right to left (RemixCN only) | the same, after the reference's | n/a | | |
+| None | With action, Persistent, Deduplicated, Close all, Own viewport, Right to left (RemixCN only) | the same, after the reference's | n/a | | |
 
 The before pairs are in [`baseline/interaction-pairs/`](evidence/toast/baseline/interaction-pairs/), and the buttons at rest in [`baseline/pairs/`](evidence/toast/baseline/pairs/) and [`pairs/`](evidence/toast/pairs/).
 
@@ -56,7 +56,7 @@ This batch changed no Sonner file.
 
 ## Checks that don't apply
 
-- With action, Persistent, Deduplicated, Close all, Own provider and Right to left have no reference counterpart, so they're measured on RemixCN only, in its own browser tests.
+- With action, Persistent, Deduplicated, Close all, Own viewport and Right to left have no reference counterpart, so they're measured on RemixCN only, in its own browser tests.
 - Swipe needs touch, which the script doesn't emulate. `test/toast.test.e2e.ts` covers it.
 
 ## What completes this row
