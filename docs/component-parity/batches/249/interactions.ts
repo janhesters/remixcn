@@ -64,7 +64,7 @@ const kinds = {
     openKey: 'ArrowDown',
   },
   combobox: {
-    opener: '[data-slot="combobox-chip-input"], input[role="combobox"]',
+    opener: 'input[role="combobox"]',
     popup: '[data-slot="combobox-content"]',
     item: '[data-slot="combobox-item"]',
     highlighted: '[data-slot="combobox-item"][data-highlighted]',
@@ -229,7 +229,8 @@ const styleProperties = [
 const openParts: Record<string, string> = {
   popup: ':scope',
   list: '[data-slot$="-list"], [role="listbox"]',
-  input: '[data-slot="combobox-input"] input, [data-slot="input-group-control"], [data-slot="command-input"]',
+  input:
+    'input[data-slot="combobox-input"], [data-slot="combobox-input"] input, [data-slot="input-group-control"], [data-slot="command-input"]',
   label: '[data-slot$="-label"], [data-slot="command-group-heading"], [cmdk-group-heading]',
   item: `[data-slot$="-item"]${enabled}:not([data-highlighted]):not([data-slot="command-item"][data-selected]:not([data-selected="false"])):not([aria-selected="true"])`,
   highlightedItem:

@@ -1077,11 +1077,11 @@ export const specs: ComponentSpec[] = [
     name: 'combobox',
     shadcnPath: '/docs/components/base/combobox',
     remixcnPath: '/docs/components/combobox/',
-    root: '[data-slot="input-group"], [data-slot="combobox-input"], [data-slot="combobox-chips"], [data-slot="combobox-trigger"]',
+    root: '[data-slot="input-group"], div[data-slot="combobox-input"], [data-slot="combobox-chips"], [data-slot="combobox-trigger"]',
     parts: {
       root: ':scope',
       input: 'input',
-      trigger: '[data-slot="input-group-button"], [data-slot="combobox-trigger"]',
+      trigger: '[data-slot="input-group-button"], [data-slot="combobox-toggle"], [data-slot="combobox-trigger"]',
       icon: 'svg',
       clear: '[data-slot="combobox-clear"]',
       chip: '[data-slot="combobox-chip"]',

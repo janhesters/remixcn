@@ -6,23 +6,24 @@ import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { getOpenLayers } from '#remixcn/lib/layer.ts'
+import { XIcon } from '#remixcn/lib/icons.tsx'
+import { mountMixins, serverHtml } from '../../test/mixin-mount.tsx'
+import type { Within } from '../../test/mixin-mount.tsx'
 import {
-  Combobox,
-  ComboboxChip,
-  ComboboxChips,
-  ComboboxChipsInput,
-  ComboboxCollection,
-  ComboboxContent,
-  ComboboxEmpty,
-  ComboboxGroup,
-  ComboboxInput,
-  ComboboxItem,
-  ComboboxLabel,
-  ComboboxList,
-  ComboboxTrigger,
-  ComboboxValue,
+  combobox,
+  onComboboxChange,
+  onComboboxHighlight,
+  onComboboxInputChange,
+  onComboboxOpenChange,
 } from './combobox.tsx'
-import type { ComboboxInputValueChangeDetails, ComboboxMultipleProps, ComboboxSingleProps } from './combobox.tsx'
+import type {
+  ComboboxChangeEvent,
+  ComboboxContextProps,
+  ComboboxInputChangeEvent,
+  ComboboxMultipleProps,
+  ComboboxSingleProps,
+} from './combobox.tsx'
+import { inputGroup } from './input-group.tsx'
 
 // Browser tests run without theme.css, so the tokens the layout reads are set here.
 const tokens = '--spacing: 0.25rem; --text-sm: 0.875rem; --text-sm--line-height: 1.25rem; --radius-md: 6px;'
@@ -151,7 +152,9 @@ function highlighted(input: HTMLElement) {
 }
 
 function shownItems(root: ParentNode) {
-  return [...root.querySelectorAll<HTMLElement>('[role="option"]')].map((option) => option.textContent?.trim())
+  return [...root.querySelectorAll<HTMLElement>('[role="option"]:not([hidden])')].map((option) =>
+    option.textContent?.trim(),
+  )
 }
 
 function item(root: ParentNode, text: string) {
@@ -164,70 +167,155 @@ function item(root: ParentNode, text: string) {
 
 const frameworks = ['Next.js', 'SvelteKit', 'Nuxt.js', 'Remix', 'Astro']
 
-type FrameworkProps = Partial<ComboboxSingleProps<string>> & {
-  class?: string
-  style?: string
-  inputId?: string
-  disabledItems?: string[]
-  showClear?: boolean
-  extra?: RemixNode
+/** Puts your listeners on the element the combobox announces its changes on. */
+interface Listeners {
+  onChange?: (event: ComboboxChangeEvent) => void
+  onText?: (event: ComboboxInputChangeEvent) => void
 }
+
+function listen({ onChange, onText }: Listeners) {
+  return [onChange && onComboboxChange(onChange), onText && onComboboxInputChange(onText)]
+}
+
+type FrameworkProps = Partial<ComboboxSingleProps<string>> &
+  Listeners & {
+    class?: string
+    style?: string
+    inputId?: string
+    disabledItems?: string[]
+    showClear?: boolean
+  }
 
 function Framework(handle: Handle<FrameworkProps>) {
   return () => {
-    let { inputId, disabledItems = [], showClear, extra, class: className, style, ...props } = handle.props
+    let {
+      inputId,
+      disabledItems = [],
+      showClear,
+      class: className,
+      style,
+      onChange,
+      onText,
+      items = frameworks,
+      ...props
+    } = handle.props
     return (
-      <Combobox name="framework" items={frameworks} {...props}>
-        <ComboboxInput
+      <combobox.Context name="framework" items={items} {...props}>
+        <div
           {...(className === undefined ? {} : { class: className })}
           {...(style === undefined ? {} : { style })}
-          id={inputId}
-          aria-label={inputId ? undefined : 'Framework'}
-          placeholder="Select a framework"
-          showClear={showClear}
-        />
-        <ComboboxContent>
-          <ComboboxEmpty>No items found.</ComboboxEmpty>
-          <ComboboxList>
-            {(entry: string) => (
-              <ComboboxItem key={entry} value={entry} disabled={disabledItems.includes(entry)}>
-                {entry}
-              </ComboboxItem>
-            )}
-          </ComboboxList>
-        </ComboboxContent>
-        {extra}
-      </Combobox>
+          mix={[inputGroup(), combobox.box()]}
+        >
+          <input
+            id={inputId}
+            aria-label={inputId ? undefined : 'Framework'}
+            placeholder="Select a framework"
+            mix={[inputGroup.control(), combobox.input(), listen({ onChange, onText })]}
+          />
+          <div mix={inputGroup.addon({ align: 'inline-end' })}>
+            {showClear ? (
+              <button aria-label="Clear" mix={combobox.clear()}>
+                <XIcon />
+              </button>
+            ) : null}
+            <button aria-label="Show suggestions" mix={combobox.toggle()} />
+          </div>
+        </div>
+        <combobox.Portal>
+          <div mix={combobox.content()}>
+            <div mix={combobox.empty()}>No items found.</div>
+            <div mix={combobox.list()}>
+              {(items as string[]).map((entry) => (
+                <div key={entry} mix={combobox.item(entry, { disabled: disabledItems.includes(entry) })}>
+                  {entry}
+                </div>
+              ))}
+            </div>
+            <div mix={combobox.status()} />
+          </div>
+        </combobox.Portal>
+        <select mix={combobox.hiddenInput()}>
+          <combobox.Options />
+        </select>
+      </combobox.Context>
     )
   }
 }
 
-function MultipleFrameworks(handle: Handle<Partial<Omit<ComboboxMultipleProps<string>, 'multiple'>>>) {
-  return () => (
-    <Combobox name="frameworks" items={frameworks} {...handle.props} multiple>
-      <ComboboxChips>
-        <ComboboxValue>
-          {(values: string[]) => (
-            <>
-              {values.map((value) => (
-                <ComboboxChip key={value}>{value}</ComboboxChip>
+type MultipleFrameworksProps = Partial<Omit<ComboboxMultipleProps<string>, 'multiple'>> & Listeners
+
+function MultipleFrameworks(handle: Handle<MultipleFrameworksProps>) {
+  return () => {
+    let { onChange, onText, ...props } = handle.props
+    return (
+      <combobox.Context name="frameworks" items={frameworks} {...props} multiple>
+        <div mix={combobox.chips()}>
+          <combobox.Values>
+            {(values: string[]) => (
+              <>
+                {values.map((value) => (
+                  <span key={value} mix={combobox.chip(value)}>
+                    {value}
+                    <button mix={combobox.chipRemove(value)}>
+                      <XIcon />
+                    </button>
+                  </span>
+                ))}
+                <input
+                  aria-label="Frameworks"
+                  placeholder="Add framework"
+                  mix={[combobox.input(), listen({ onChange, onText })]}
+                />
+              </>
+            )}
+          </combobox.Values>
+        </div>
+        <combobox.Portal>
+          <div mix={combobox.content()}>
+            <div mix={combobox.empty()}>No items found.</div>
+            <div mix={combobox.list()}>
+              {frameworks.map((entry) => (
+                <div key={entry} mix={combobox.item(entry)}>
+                  {entry}
+                </div>
               ))}
-              <ComboboxChipsInput aria-label="Frameworks" placeholder="Add framework" />
-            </>
-          )}
-        </ComboboxValue>
-      </ComboboxChips>
-      <ComboboxContent>
-        <ComboboxEmpty>No items found.</ComboboxEmpty>
-        <ComboboxList>
-          {(entry: string) => (
-            <ComboboxItem key={entry} value={entry}>
-              {entry}
-            </ComboboxItem>
-          )}
-        </ComboboxList>
-      </ComboboxContent>
-    </Combobox>
+            </div>
+          </div>
+        </combobox.Portal>
+        <select mix={combobox.hiddenInput()}>
+          <combobox.Options />
+        </select>
+      </combobox.Context>
+    )
+  }
+}
+
+/** A combobox whose trigger opens a popup with the search in it. */
+function SearchInPopup(handle: Handle<Partial<ComboboxSingleProps<string>>>) {
+  return () => (
+    <combobox.Context name="framework" items={frameworks} {...handle.props}>
+      <button aria-label="Framework" mix={combobox.trigger()}>
+        <span mix={combobox.value({ placeholder: 'Select a framework' })} />
+      </button>
+      <combobox.Portal>
+        <div mix={combobox.content()}>
+          <div mix={[inputGroup(), combobox.box()]}>
+            <input placeholder="Search" aria-label="Search frameworks" mix={[inputGroup.control(), combobox.input()]} />
+          </div>
+          <div mix={combobox.empty()}>No items found.</div>
+          <div mix={combobox.list()}>
+            {frameworks.map((entry) => (
+              <div key={entry} mix={combobox.item(entry)}>
+                {entry}
+              </div>
+            ))}
+          </div>
+        </div>
+      </combobox.Portal>
+      <select mix={combobox.hiddenInput()}>
+        <combobox.Options />
+      </select>
+    </combobox.Context>
   )
 }
 
@@ -251,18 +339,7 @@ async function openWithHiddenAnchor(t: TestContext) {
         </button>
         <div data-scroller style="block-size: 3rem; overflow: auto;">
           <div style="block-size: 12rem;" />
-          {shown ? (
-            <Combobox name="framework" items={frameworks}>
-              <ComboboxTrigger aria-label="Framework">
-                <ComboboxValue placeholder="Select a framework" />
-              </ComboboxTrigger>
-              <ComboboxContent>
-                <ComboboxInput showTrigger={false} placeholder="Search" aria-label="Search frameworks" />
-                <ComboboxEmpty>No items found.</ComboboxEmpty>
-                <ComboboxList>{(entry: string) => <ComboboxItem value={entry}>{entry}</ComboboxItem>}</ComboboxList>
-              </ComboboxContent>
-            </Combobox>
-          ) : null}
+          {shown ? <SearchInPopup /> : null}
           <div style="block-size: 12rem;" />
         </div>
       </>
@@ -350,7 +427,7 @@ describe('Combobox', () => {
     )
     await settle()
     let { input, native, list } = parts(container)
-    let group = container.querySelector<HTMLElement>('[data-slot="combobox-input"]')!
+    let group = container.querySelector<HTMLElement>('[data-slot="input-group"]')!
 
     assert.equal(group.hasAttribute('data-pending'), false)
     assert.ok(input.getClientRects().length > 0)
@@ -366,10 +443,7 @@ describe('Combobox', () => {
 
   it('filters while you type, opens, and says how many items match once the search settles', async (t) => {
     let inputs: Array<[string, string]> = []
-    let { container } = mount(
-      t,
-      <Framework onInputValueChange={(text, details) => void inputs.push([text, details.reason])} />,
-    )
+    let { container } = mount(t, <Framework onText={({ text, reason }) => void inputs.push([text, reason])} />)
     await settle()
     let { input, content, list, status } = parts(container)
     input.focus()
@@ -395,7 +469,7 @@ describe('Combobox', () => {
     assert.equal(empty.textContent, 'No items found.')
     assert.ok(empty.getClientRects().length > 0)
     await wait(800)
-    assert.equal(status.textContent, '', 'ComboboxEmpty speaks for zero results')
+    assert.equal(status.textContent, 'No items found.', 'the status reads the empty text')
     assert.deepEqual(inputs.at(0), ['x', 'input-change'])
   })
 
@@ -404,10 +478,7 @@ describe('Combobox', () => {
     let { container } = mount(
       t,
       <form>
-        <Framework
-          disabledItems={['Nuxt.js']}
-          onValueChange={(value, details) => void changes.push([value, details.reason])}
-        />
+        <Framework disabledItems={['Nuxt.js']} onChange={({ value, reason }) => void changes.push([value, reason])} />
       </form>,
     )
     await settle()
@@ -449,7 +520,7 @@ describe('Combobox', () => {
   it('takes keys pressed while the list opens, before it renders', async (t) => {
     let { container } = mount(t, <MultipleFrameworks />)
     await settle()
-    let input = container.querySelector<HTMLInputElement>('[data-slot="combobox-chip-input"]')!
+    let input = container.querySelector<HTMLInputElement>('[data-slot="combobox-chips"] input')!
     input.focus()
 
     let press = (name: string) =>
@@ -493,7 +564,7 @@ describe('Combobox', () => {
     )
     await settle()
     for (let index of [0, 1]) {
-      let group = container.querySelectorAll<HTMLElement>('[data-slot="combobox-input"]')[index]
+      let group = container.querySelectorAll<HTMLElement>('[data-slot="input-group"]')[index]
       let input = group.querySelector<HTMLInputElement>('input')!
       let content = container.querySelectorAll<HTMLElement>('[data-slot="combobox-content"]')[index]
       input.focus()
@@ -515,7 +586,7 @@ describe('Combobox', () => {
       )
       await key(input, 'Escape')
     }
-    let yours = container.querySelectorAll<HTMLElement>('[data-slot="combobox-input"]')[1]
+    let yours = container.querySelectorAll<HTMLElement>('[data-slot="input-group"]')[1]
     assert.ok(yours.classList.contains('from-you'), 'your class stays on the group')
     assert.equal(yours.style.getPropertyValue('--from-you'), '1', 'your style stays on the group')
   })
@@ -537,7 +608,7 @@ describe('Combobox', () => {
       </div>,
     )
     await settle()
-    let group = container.querySelector<HTMLElement>('[data-slot="combobox-input"]')!
+    let group = container.querySelector<HTMLElement>('[data-slot="input-group"]')!
     let input = group.querySelector<HTMLInputElement>('input')!
     let content = container.querySelector<HTMLElement>('[data-slot="combobox-content"]')!
     let besideInput = (when: string) => {
@@ -588,7 +659,7 @@ describe('Combobox', () => {
     let changes: unknown[] = []
     let { container } = mount(
       t,
-      <Framework disabledItems={['Remix']} onValueChange={(value) => void changes.push(value)} />,
+      <Framework disabledItems={['Remix']} onChange={({ value }) => void changes.push(value)} />,
     )
     await settle()
     let { input, content } = parts(container)
@@ -634,10 +705,7 @@ describe('Combobox', () => {
     let { container } = mount(
       t,
       <form>
-        <Framework
-          defaultValue="Astro"
-          onValueChange={(value, details) => void changes.push([value, details.reason])}
-        />
+        <Framework defaultValue="Astro" onChange={({ value, reason }) => void changes.push([value, reason])} />
       </form>,
     )
     await settle()
@@ -712,8 +780,8 @@ describe('Combobox', () => {
       t,
       <Framework
         autoHighlight
-        onValueChange={(value) => void changes.push(value)}
-        onInputValueChange={(text) => void texts.push(text)}
+        onChange={({ value }) => void changes.push(value)}
+        onText={({ text }) => void texts.push(text)}
       />,
     )
     await settle()
@@ -758,7 +826,7 @@ describe('Combobox', () => {
     let { container } = mount(
       t,
       <form>
-        <Framework onValueChange={(value) => void changes.push(value)} />
+        <Framework onChange={({ value }) => void changes.push(value)} />
       </form>,
     )
     await settle()
@@ -819,7 +887,7 @@ describe('Combobox', () => {
     let { container } = mount(
       t,
       <form>
-        <Framework onValueChange={(value) => void changes.push(value)} />
+        <Framework onChange={({ value }) => void changes.push(value)} />
       </form>,
     )
     await settle()
@@ -913,7 +981,7 @@ describe('Combobox', () => {
       return () => (
         <Framework
           value={value}
-          onValueChange={(next) => {
+          onChange={({ value: next }) => {
             if (!accept) return
             value = next ?? ''
             void handle.update()
@@ -930,26 +998,33 @@ describe('Combobox', () => {
           <Controlled />
         </div>
         <div data-case="canceled">
-          <Framework name="canceled" defaultValue="Astro" onValueChange={(_value, details) => details.cancel()} />
+          <Framework name="canceled" defaultValue="Astro" onChange={(event) => event.preventDefault()} />
         </div>
         <div data-case="equal">
-          <Combobox
+          <combobox.Context
             name="equal"
             items={entries}
             defaultValue={{ value: 'remix', label: 'Remix' }}
             isItemEqualToValue={(entry: Entry, value: Entry) => entry.value === value.value}
           >
-            <ComboboxInput aria-label="Equal" />
-            <ComboboxContent>
-              <ComboboxList>
-                {(entry: Entry) => (
-                  <ComboboxItem key={entry.value} value={entry}>
-                    {entry.label}
-                  </ComboboxItem>
-                )}
-              </ComboboxList>
-            </ComboboxContent>
-          </Combobox>
+            <div mix={[inputGroup(), combobox.box()]}>
+              <input aria-label="Equal" mix={[inputGroup.control(), combobox.input()]} />
+            </div>
+            <combobox.Portal>
+              <div mix={combobox.content()}>
+                <div mix={combobox.list()}>
+                  {entries.map((entry) => (
+                    <div key={entry.value} mix={combobox.item(entry)}>
+                      {entry.label}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </combobox.Portal>
+            <select mix={combobox.hiddenInput()}>
+              <combobox.Options />
+            </select>
+          </combobox.Context>
         </div>
         <div data-case="multiple">
           <MultipleFrameworks defaultValue={['Astro']} />
@@ -1011,12 +1086,12 @@ describe('Combobox', () => {
       <form>
         <MultipleFrameworks
           defaultValue={['Next.js', 'Remix', 'Astro']}
-          onValueChange={(value, details) => void changes.push([value, details.reason])}
+          onChange={({ value, reason }) => void changes.push([value, reason])}
         />
       </form>,
     )
     await settle()
-    let input = container.querySelector<HTMLInputElement>('[data-slot="combobox-chip-input"]')!
+    let input = container.querySelector<HTMLInputElement>('[data-slot="combobox-chips"] input')!
     let form = container.querySelector('form')!
     input.focus()
 
@@ -1047,7 +1122,7 @@ describe('Combobox', () => {
     await press(remove)
     await wait(10)
     assert.deepEqual(chips(container), [])
-    let replaced = container.querySelector<HTMLInputElement>('[data-slot="combobox-chip-input"]')!
+    let replaced = container.querySelector<HTMLInputElement>('[data-slot="combobox-chips"] input')!
     assert.equal(document.activeElement, replaced, 'the remove button hands focus to the input')
     assert.deepEqual(formValues(form, 'frameworks'), [])
     assert.deepEqual(
@@ -1078,12 +1153,12 @@ describe('Combobox', () => {
   it('keeps focus in the input when Backspace removes the last chip and your JSX renders it anew', async (t) => {
     let { container } = mount(t, <MultipleFrameworks defaultValue={['Remix']} />)
     await settle()
-    let input = container.querySelector<HTMLInputElement>('[data-slot="combobox-chip-input"]')!
+    let input = container.querySelector<HTMLInputElement>('[data-slot="combobox-chips"] input')!
     input.focus()
 
     await key(input, 'Backspace')
     await wait(10)
-    let current = container.querySelector<HTMLInputElement>('[data-slot="combobox-chip-input"]')!
+    let current = container.querySelector<HTMLInputElement>('[data-slot="combobox-chips"] input')!
     assert.deepEqual(chips(container), [])
     assert.equal(document.activeElement, current)
     await type(current, 'a')
@@ -1093,7 +1168,7 @@ describe('Combobox', () => {
   it('toggles items in a multiple combobox and keeps the list open until a search', async (t) => {
     let { container } = mount(t, <MultipleFrameworks />)
     await settle()
-    let input = container.querySelector<HTMLInputElement>('[data-slot="combobox-chip-input"]')!
+    let input = container.querySelector<HTMLInputElement>('[data-slot="combobox-chips"] input')!
     let { content } = parts(container)
     input.focus()
 
@@ -1172,18 +1247,25 @@ describe('Combobox', () => {
     let { container } = mount(
       t,
       <form>
-        <Combobox name="status" items={statuses} defaultValue={statuses[0]}>
-          <ComboboxInput aria-label="Status" placeholder="Select a status" />
-          <ComboboxContent>
-            <ComboboxList>
-              {(status: (typeof statuses)[number]) => (
-                <ComboboxItem key={status.label} value={status}>
-                  {status.label}
-                </ComboboxItem>
-              )}
-            </ComboboxList>
-          </ComboboxContent>
-        </Combobox>
+        <combobox.Context name="status" items={statuses} defaultValue={statuses[0]}>
+          <div mix={[inputGroup(), combobox.box()]}>
+            <input aria-label="Status" placeholder="Select a status" mix={[inputGroup.control(), combobox.input()]} />
+          </div>
+          <combobox.Portal>
+            <div mix={combobox.content()}>
+              <div mix={combobox.list()}>
+                {statuses.map((status) => (
+                  <div key={status.label} mix={combobox.item(status)}>
+                    {status.label}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </combobox.Portal>
+          <select mix={combobox.hiddenInput()}>
+            <combobox.Options />
+          </select>
+        </combobox.Context>
       </form>,
     )
     await settle()
@@ -1280,13 +1362,13 @@ describe('Combobox', () => {
     await settle()
     let { input } = parts(container)
     let clear = container.querySelector<HTMLButtonElement>('[data-slot="combobox-clear"]')!
-    let trigger = container.querySelector<HTMLButtonElement>('[data-slot="combobox-trigger"]')!
+    let trigger = container.querySelector<HTMLButtonElement>('[data-slot="combobox-toggle"]')!
 
     assert.equal(clear.getAttribute('aria-label'), 'Clear')
     assert.equal(trigger.getClientRects().length, 0, 'the chevron gives way to the clear button')
     await press(clear)
     assert.equal(input.value, '')
-    assert.equal(container.querySelector('[data-slot="combobox-clear"]'), null)
+    assert.equal(clear.hidden, true)
     assert.ok(trigger.getClientRects().length > 0)
     assert.equal(document.activeElement, input)
   })
@@ -1295,7 +1377,7 @@ describe('Combobox', () => {
     let { container } = mount(t, <Framework />)
     await settle()
     let { input, content } = parts(container)
-    let trigger = container.querySelector<HTMLButtonElement>('[data-slot="combobox-trigger"]')!
+    let trigger = container.querySelector<HTMLButtonElement>('[data-slot="combobox-toggle"]')!
 
     assert.equal(trigger.tabIndex, -1)
     await press(trigger)
@@ -1310,7 +1392,7 @@ describe('Combobox', () => {
     let { container } = mount(
       t,
       <form>
-        <Framework value="Remix" onValueChange={() => {}} />
+        <Framework value="Remix" />
       </form>,
     )
     await settle()
@@ -1343,7 +1425,7 @@ describe('Combobox', () => {
     let { container } = mount(
       t,
       <form>
-        <Framework value="Remix" onValueChange={() => {}} showClear />
+        <Framework value="Remix" showClear />
         <button type="button">Elsewhere</button>
       </form>,
     )
@@ -1368,7 +1450,7 @@ describe('Combobox', () => {
     let { container } = mount(
       t,
       <form>
-        <Framework value="Remix" onValueChange={() => {}} />
+        <Framework value="Remix" />
         <button type="button">Elsewhere</button>
       </form>,
     )
@@ -1406,10 +1488,10 @@ describe('Combobox', () => {
           {shown ? (
             <Framework
               value="Remix"
-              onValueChange={() => {}}
-              onInputValueChange={(text, details) => {
+
+              onText={({ text, signal }) => {
                 calls.push([text, shown])
-                signals.push(details.signal)
+                signals.push(signal)
               }}
             />
           ) : null}
@@ -1446,12 +1528,12 @@ describe('Combobox', () => {
           <Framework
             value={value}
             inputValue={text}
-            onValueChange={(next) => {
+            onChange={({ value: next }) => {
               if (next !== 'Astro') return
               value = next
               void handle.update()
             }}
-            onInputValueChange={(next) => {
+            onText={({ text: next }) => {
               if (next.includes('!')) return
               text = next
               void handle.update()
@@ -1557,6 +1639,33 @@ describe('Combobox', () => {
     assert.deepEqual(formValues(form), ['Astro'])
   })
 
+  it('hides a list its owner keeps open while it is disabled, and shows it again after', async (t) => {
+    let set = (_disabled: boolean) => {}
+    function Kept(handle: Handle) {
+      let disabled = false
+      set = (next) => {
+        disabled = next
+        void handle.update()
+      }
+      return () => <Framework open disabled={disabled} />
+    }
+    let { container } = mount(t, <Kept />)
+    await settle()
+    let { content } = parts(container)
+    assert.ok(isOpen(content))
+
+    set(true)
+    await settle()
+    await wait(300)
+    assert.equal(isOpen(content), false)
+    assert.equal(content.matches(':popover-open'), false)
+    assert.equal(getOpenLayers(document).length, 0)
+
+    set(false)
+    await settle()
+    assert.ok(isOpen(content))
+  })
+
   it('aborts the signal of an older search, so its results can be dropped', async (t) => {
     let signals: AbortSignal[] = []
     function Async(handle: Handle) {
@@ -1565,12 +1674,12 @@ describe('Combobox', () => {
         <Framework
           items={results}
           filter={null}
-          onInputValueChange={(text, details: ComboboxInputValueChangeDetails) => {
-            signals.push(details.signal)
+          onText={({ text, signal }) => {
+            signals.push(signal)
             // An answer that arrives late, after a newer search started.
             let delay = text === 'r' ? 60 : 10
             setTimeout(() => {
-              if (details.signal.aborted) return
+              if (signal.aborted) return
               results = frameworks.filter((entry) => entry.toLowerCase().includes(text.toLowerCase()))
               void handle.update()
             }, delay)
@@ -1593,19 +1702,7 @@ describe('Combobox', () => {
   })
 
   it('opens a popup with a search from its trigger, moves focus there and back', async (t) => {
-    let { container } = mount(
-      t,
-      <Combobox name="framework" items={frameworks} defaultValue="Astro">
-        <ComboboxTrigger aria-label="Framework">
-          <ComboboxValue placeholder="Select a framework" />
-        </ComboboxTrigger>
-        <ComboboxContent>
-          <ComboboxInput showTrigger={false} placeholder="Search" aria-label="Search frameworks" />
-          <ComboboxEmpty>No items found.</ComboboxEmpty>
-          <ComboboxList>{(entry: string) => <ComboboxItem value={entry}>{entry}</ComboboxItem>}</ComboboxList>
-        </ComboboxContent>
-      </Combobox>,
-    )
+    let { container } = mount(t, <SearchInPopup defaultValue="Astro" />)
     await settle()
     let trigger = container.querySelector<HTMLButtonElement>('[data-slot="combobox-trigger"]')!
     let { input, content } = parts(container)
@@ -1675,32 +1772,37 @@ describe('Combobox', () => {
     assert.equal(document.activeElement, opened.other)
   })
 
-  it('renders groups through a collection and names each by its label', async (t) => {
+  it('names each group by its label, and hides a group without a match', async (t) => {
     let zones = [
       { value: 'Americas', items: ['New York', 'Chicago'] },
       { value: 'Europe', items: ['London', 'Paris'] },
     ]
     let { container } = mount(
       t,
-      <Combobox items={zones}>
-        <ComboboxInput aria-label="Time zone" />
-        <ComboboxContent>
-          <ComboboxList>
-            {(group: (typeof zones)[number]) => (
-              <ComboboxGroup key={group.value} items={group.items}>
-                <ComboboxLabel>{group.value}</ComboboxLabel>
-                <ComboboxCollection>
-                  {(entry: string) => (
-                    <ComboboxItem key={entry} value={entry}>
+      <combobox.Context items={zones}>
+        <div mix={[inputGroup(), combobox.box()]}>
+          <input aria-label="Time zone" mix={[inputGroup.control(), combobox.input()]} />
+        </div>
+        <combobox.Portal>
+          <div mix={combobox.content()}>
+            <div mix={combobox.list()}>
+              {zones.map((group) => (
+                <div key={group.value} mix={combobox.group()}>
+                  <div mix={combobox.label()}>{group.value}</div>
+                  {group.items.map((entry) => (
+                    <div key={entry} mix={combobox.item(entry)}>
                       {entry}
-                    </ComboboxItem>
-                  )}
-                </ComboboxCollection>
-              </ComboboxGroup>
-            )}
-          </ComboboxList>
-        </ComboboxContent>
-      </Combobox>,
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        </combobox.Portal>
+        <select mix={combobox.hiddenInput()}>
+          <combobox.Options />
+        </select>
+      </combobox.Context>,
     )
     await settle()
     let { input, list } = parts(container)
@@ -1714,14 +1816,18 @@ describe('Combobox', () => {
       ['Americas', 'Europe'],
     )
     await replaceText(input, 'par')
-    assert.equal(list.querySelectorAll('[role="group"]').length, 1, 'a group without matches leaves')
+    assert.deepEqual(
+      groups.map((group) => group.getClientRects().length > 0),
+      [false, true],
+      'a group without matches hides with its label',
+    )
   })
 
   it('opens the list but chooses nothing when read-only', async (t) => {
     let changes: unknown[] = []
     let { container } = mount(
       t,
-      <Framework readOnly defaultValue="Remix" onValueChange={(value) => void changes.push(value)} />,
+      <Framework readOnly defaultValue="Remix" onChange={({ value }) => void changes.push(value)} />,
     )
     await settle()
     let { input, content } = parts(container)
@@ -1811,20 +1917,31 @@ describe('Combobox', () => {
       <div>
         <label for="badge-framework">Framework</label>
         <Badge>
-          <Combobox name="framework" items={frameworks}>
-            <ComboboxInput id="badge-framework" placeholder="Select a framework" />
-            <ComboboxContent>
-              <ComboboxEmpty>No items found.</ComboboxEmpty>
-              <ComboboxList>
-                {(entry: string) => (
-                  <ComboboxItem key={entry} value={entry}>
-                    {entry}
-                    <BadgeMark />
-                  </ComboboxItem>
-                )}
-              </ComboboxList>
-            </ComboboxContent>
-          </Combobox>
+          <combobox.Context name="framework" items={frameworks}>
+            <div mix={[inputGroup(), combobox.box()]}>
+              <input
+                id="badge-framework"
+                placeholder="Select a framework"
+                mix={[inputGroup.control(), combobox.input()]}
+              />
+            </div>
+            <combobox.Portal>
+              <div mix={combobox.content()}>
+                <div mix={combobox.empty()}>No items found.</div>
+                <div mix={combobox.list()}>
+                  {frameworks.map((entry) => (
+                    <div key={entry} mix={combobox.item(entry)}>
+                      {entry}
+                      <BadgeMark />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </combobox.Portal>
+            <select mix={combobox.hiddenInput()}>
+              <combobox.Options />
+            </select>
+          </combobox.Context>
         </Badge>
       </div>,
     )
@@ -1908,15 +2025,7 @@ describe('Combobox', () => {
       t,
       <form>
         <button type="button">Before</button>
-        <Combobox name="framework" items={frameworks} defaultValue="Astro">
-          <ComboboxTrigger aria-label="Framework">
-            <ComboboxValue placeholder="Select a framework" />
-          </ComboboxTrigger>
-          <ComboboxContent>
-            <ComboboxInput showTrigger={false} placeholder="Search" aria-label="Search frameworks" />
-            <ComboboxList>{(entry: string) => <ComboboxItem value={entry}>{entry}</ComboboxItem>}</ComboboxList>
-          </ComboboxContent>
-        </Combobox>
+        <SearchInPopup defaultValue="Astro" />
         <button type="button">After</button>
       </form>,
     )
@@ -1945,5 +2054,299 @@ describe('Combobox', () => {
     await wait(10)
     assert.equal(document.activeElement, trigger, 'back to the trigger')
     assert.deepEqual(formValues(form), ['Astro'])
+  })
+})
+
+describe('Combobox’s mixins on plain elements', () => {
+  type Place = 'control' | 'content' | 'list' | 'native' | 'chips'
+
+  /** A Context with an input, a list of two items and a native select, around the element mounted in one of their places. */
+  function around(props: Partial<ComboboxContextProps<string>> = {}, place: Place = 'list'): Within {
+    return (element) => (
+      <div style={tokens} data-portal-container>
+        <combobox.Context name="pick" {...(props as ComboboxSingleProps<string>)}>
+          {place === 'chips' ? <div mix={combobox.chips()}>{element}</div> : null}
+          {place === 'control' ? element : <input aria-label="Pick" mix={combobox.input()} />}
+          <combobox.Portal>
+            <div mix={combobox.content()}>
+              {place === 'content' ? element : null}
+              <div mix={combobox.list()}>
+                {place === 'list' ? element : null}
+                <div mix={combobox.item('Ant')}>Ant</div>
+                <div mix={combobox.item('Bee')}>Bee</div>
+              </div>
+            </div>
+          </combobox.Portal>
+          {place === 'native' ? (
+            element
+          ) : (
+            <select mix={combobox.hiddenInput()}>
+              <combobox.Options />
+            </select>
+          )}
+        </combobox.Context>
+      </div>
+    )
+  }
+
+  it('makes a plain input the combobox, hidden in the server HTML, whose events a listener can cancel', async (t) => {
+    let keep = { open: false, text: false, value: false }
+    let seen: string[] = []
+    let within: Within = (element) => (
+      <div
+        mix={[
+          onComboboxOpenChange((event) => {
+            seen.push(`open ${event.open} ${event.reason}`)
+            if (keep.open) event.preventDefault()
+          }),
+          onComboboxInputChange((event) => {
+            seen.push(`text ${event.text} ${event.reason}`)
+            if (keep.text) event.preventDefault()
+          }),
+          onComboboxHighlight((event) => void seen.push(`highlight ${event.item} ${event.reason}`)),
+          onComboboxChange((event) => {
+            seen.push(`value ${event.value} ${event.reason}`)
+            if (keep.value) event.preventDefault()
+          }),
+        ]}
+      >
+        {around({ items: ['Ant', 'Bee'] }, 'control')(element)}
+      </div>
+    )
+    let field = <input id="plain" aria-label="Pick" placeholder="Pick one" mix={combobox.input()} />
+    let html = await serverHtml(field, within)
+    assert.match(html, /<input[^>]*data-pending/)
+    assert.match(html, /<select[^>]*id="plain"/, 'the native select takes the id until the combobox runs')
+
+    let mounted = await mountMixins<HTMLInputElement>(t, field, { within, server: true })
+    await settle()
+    let input = mounted.element
+    let { content, native } = parts(document)
+    assert.equal(input.hasAttribute('data-pending'), false)
+    assert.equal(input.id, 'plain')
+    input.focus()
+
+    keep.open = true
+    await key(input, 'ArrowDown')
+    assert.equal(isOpen(content), false, 'a canceled open keeps it closed')
+    keep.open = false
+    keep.text = true
+    await type(input, 'b')
+    assert.equal(input.value, '', 'a canceled text change puts the text back')
+    keep.text = false
+    seen.length = 0
+    await type(input, 'b')
+    await key(input, 'ArrowDown')
+    assert.deepEqual(shownItems(content), ['Bee'])
+    keep.value = true
+    await key(input, 'Enter')
+    assert.equal(native.value, '', 'a canceled choice keeps the value')
+    keep.value = false
+    await key(input, 'Enter')
+    assert.equal(native.value, 'Bee')
+    assert.equal(input.value, 'Bee')
+    assert.deepEqual(seen, [
+      'text b input-change',
+      'open true input-change',
+      'highlight Bee keyboard',
+      'value Bee item-press',
+      'value Bee item-press',
+      'text Bee item-press',
+      'open false item-press',
+      'highlight undefined none',
+    ])
+
+    await mounted.unmount()
+    await settle()
+    assert.equal(getOpenLayers(document).length, 0)
+  })
+
+  it('makes a plain element an option that follows its arguments and leaves the native select when removed', async (t) => {
+    let names = () => [...parts(document).native.options].map((option) => option.textContent)
+    let mounted = await mountMixins(t, <li mix={combobox.item('Cat')}>Cat</li>, {
+      within: around({ defaultValue: 'Cat' }),
+    })
+    await settle()
+    let { input } = parts(document)
+
+    assert.equal(mounted.element.getAttribute('role'), 'option')
+    assert.equal(mounted.element.getAttribute('aria-selected'), 'true')
+    assert.ok(mounted.element.id)
+    assert.ok(names().includes('Cat'))
+
+    await mounted.update({ element: <li mix={combobox.item('Dog', { disabled: true })}>Dog</li> })
+    await settle()
+    assert.equal(mounted.element.getAttribute('aria-selected'), 'false')
+    assert.equal(mounted.element.getAttribute('aria-disabled'), 'true')
+    input.focus()
+    await key(input, 'ArrowDown')
+    assert.equal(highlighted(input), 'Ant', 'the keys skip it')
+
+    await mounted.unmount()
+    await settle()
+    assert.deepEqual(shownItems(document), ['Ant', 'Bee'])
+  })
+
+  it('makes plain elements a labelled group that hides with its items, and a separator that goes with the groups after it', async (t) => {
+    let group = (
+      <section mix={combobox.group()}>
+        <h4 mix={combobox.label()}>Cats</h4>
+        <p mix={combobox.item('Lion')}>Lion</p>
+        <hr mix={combobox.separator()} />
+      </section>
+    )
+    let mounted = await mountMixins(t, group, { within: around({ items: ['Lion', 'Ant', 'Bee'] }) })
+    await settle()
+    let { input } = parts(document)
+    let shows = (selector: string) => document.querySelector(selector)!.getClientRects().length > 0
+    input.focus()
+    await key(input, 'ArrowDown')
+
+    let heading = mounted.element.querySelector('h4')!
+    assert.equal(mounted.element.getAttribute('role'), 'group')
+    assert.equal(mounted.element.getAttribute('aria-labelledby'), heading.id)
+    assert.ok(shows('h4') && shows('hr'))
+    await replaceText(input, 'lion')
+    assert.ok(shows('h4'))
+    assert.equal(shows('hr'), false, 'no item shows after the separator')
+    await replaceText(input, 'ant')
+    assert.equal(shows('section'), false, 'no item of the group shows')
+  })
+
+  it('makes a plain button the trigger of a popup that has the search, and a plain span its value', async (t) => {
+    let trigger = (
+      <button aria-label="Pick" mix={combobox.trigger()}>
+        <span mix={combobox.value({ placeholder: 'None', format: (value) => (value ? `The ${value}` : 'None') })} />
+      </button>
+    )
+    let within: Within = (element) => (
+      <div style={tokens} data-portal-container>
+        <combobox.Context name="pick" items={['Ant', 'Bee']}>
+          {element}
+          <combobox.Portal>
+            <div mix={combobox.content()}>
+              <input aria-label="Search" mix={combobox.input()} />
+              <div mix={combobox.list()}>
+                <div mix={combobox.item('Ant')}>Ant</div>
+                <div mix={combobox.item('Bee')}>Bee</div>
+              </div>
+            </div>
+          </combobox.Portal>
+          <select mix={combobox.hiddenInput()}>
+            <combobox.Options />
+          </select>
+        </combobox.Context>
+      </div>
+    )
+    assert.match(await serverHtml(trigger, within), /<button[^>]*data-pending/)
+    let mounted = await mountMixins<HTMLButtonElement>(t, trigger, { within, server: true })
+    await settle()
+    let button = mounted.element
+    let { content, input, native } = parts(document)
+    assert.equal(button.textContent, 'None')
+    assert.equal(button.getAttribute('aria-haspopup'), 'dialog')
+
+    button.focus()
+    await key(button, 'b')
+    assert.equal(native.value, 'Bee', 'typing on the closed trigger chooses a match')
+    assert.equal(button.textContent, 'The Bee')
+    await press(button)
+    assert.ok(isOpen(content))
+    assert.equal(document.activeElement, input)
+
+    await mounted.unmount()
+    await settle()
+    assert.equal(isOpen(content), false, 'a popup without its trigger closes')
+  })
+
+  it('makes a plain button the chevron or the clear button, beside an input of its own', async (t) => {
+    let mounted = await mountMixins<HTMLButtonElement>(t, <button aria-label="Show" mix={combobox.toggle()} />, {
+      within: around({ defaultValue: 'Ant', items: ['Ant', 'Bee'] }, 'content'),
+    })
+    await settle()
+    let { input, content, native } = parts(document)
+    assert.equal(mounted.element.type, 'button')
+    mounted.element.click()
+    await settle()
+    assert.ok(isOpen(content))
+    assert.equal(document.activeElement, input)
+
+    await mounted.update({ element: <button aria-label="Clear" mix={combobox.clear()} /> })
+    await settle()
+    assert.equal(mounted.element.hidden, false)
+    await press(mounted.element)
+    assert.equal(native.value, '')
+    assert.equal(input.value, '')
+    assert.equal(mounted.element.hidden, true, 'nothing is left to clear')
+  })
+
+  it('makes plain elements a chip and its remove button, which follow a new item and leave the keys when removed', async (t) => {
+    let chip = (name: string) => (
+      <b mix={combobox.chip(name)}>
+        {name}
+        <button mix={combobox.chipRemove(name)} />
+      </b>
+    )
+    let mounted = await mountMixins(t, chip('Ant'), {
+      within: around(
+        { multiple: true, defaultValue: ['Ant', 'Bee'] } as Partial<ComboboxContextProps<string>>,
+        'chips',
+      ),
+    })
+    await settle()
+    let values = () => [...parts(document).native.selectedOptions].map((option) => option.value)
+    assert.equal(mounted.element.querySelector('button')!.getAttribute('aria-label'), 'Remove Ant')
+
+    await mounted.update({ element: chip('Bee') })
+    await settle()
+    assert.equal(mounted.element.querySelector('button')!.getAttribute('aria-label'), 'Remove Bee')
+    mounted.element.focus()
+    await key(mounted.element, 'Delete')
+    assert.deepEqual(values(), ['Ant'])
+    await mounted.unmount()
+    await settle()
+    assert.deepEqual(values(), ['Ant'])
+  })
+
+  it('makes a plain element the status, which reads each settled count in your words and stops when removed', async (t) => {
+    let status = <p mix={combobox.status({ label: (count) => `${count} found` })} />
+    let mounted = await mountMixins(t, status, { within: around({ items: ['Ant', 'Bee'] }, 'content') })
+    await settle()
+    let { input } = parts(document)
+    let element = mounted.element
+    assert.equal(element.getAttribute('role'), 'status')
+    input.focus()
+
+    await key(input, 'ArrowDown')
+    await wait(700)
+    assert.equal(element.textContent, '', 'opening without a search says nothing')
+    await type(input, 'b')
+    await wait(700)
+    assert.equal(element.textContent, '1 found')
+    await replaceText(input, 'zz')
+    await mounted.unmount()
+    await wait(700)
+    assert.equal(element.textContent, '1 found', 'a removed status says nothing more')
+  })
+
+  it('turns a plain native select into the hidden value holder once the combobox runs', async (t) => {
+    let native = (
+      <select mix={combobox.hiddenInput()}>
+        <combobox.Options />
+      </select>
+    )
+    let within = around({ items: ['Ant', 'Bee'], required: true }, 'native')
+    let html = await serverHtml(native, within)
+    assert.match(html, /<select[^>]*aria-label="Pick"/)
+    assert.equal(/<select[^>]*aria-hidden/.test(html), false)
+
+    let mounted = await mountMixins<HTMLSelectElement>(t, native, { within, server: true })
+    await settle()
+    assert.equal(mounted.element.name, 'pick')
+    assert.equal(mounted.element.required, true)
+    assert.equal(mounted.element.getAttribute('aria-hidden'), 'true')
+    assert.equal(mounted.element.tabIndex, -1)
+    mounted.element.focus()
+    assert.equal(document.activeElement, parts(document).input, 'focus goes on to the input')
   })
 })

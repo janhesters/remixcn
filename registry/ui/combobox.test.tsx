@@ -3,45 +3,49 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
 import { attributes, slots, tags, text } from '../../test/html.ts'
-import {
-  Combobox,
-  ComboboxChip,
-  ComboboxChips,
-  ComboboxChipsInput,
-  ComboboxCollection,
-  ComboboxContent,
-  ComboboxEmpty,
-  ComboboxGroup,
-  ComboboxInput,
-  ComboboxItem,
-  ComboboxLabel,
-  ComboboxList,
-  ComboboxSeparator,
-  ComboboxTrigger,
-  ComboboxValue,
-  createComboboxFilter,
-} from './combobox.tsx'
-import type { ComboboxProps } from './combobox.tsx'
+import { XIcon } from '#remixcn/lib/icons.tsx'
+import { combobox, createComboboxFilter } from './combobox.tsx'
+import type { ComboboxSingleProps } from './combobox.tsx'
+import { inputGroup } from './input-group.tsx'
 
 const frameworks = ['Next.js', 'SvelteKit', 'Nuxt.js', 'Remix', 'Astro']
 
-function Framework(handle: { props: ComboboxProps<string> & { inputId?: string; disabledItem?: string } }) {
+function Framework(handle: {
+  props: Partial<ComboboxSingleProps<string>> & { inputId?: string; inputDisabled?: boolean; disabledItem?: string }
+}) {
   return () => {
-    let { inputId, disabledItem, ...props } = handle.props
+    let { inputId, inputDisabled, disabledItem, items = frameworks, ...props } = handle.props
     return (
-      <Combobox name="framework" items={frameworks} {...(props as ComboboxProps<string>)}>
-        <ComboboxInput id={inputId} aria-describedby="framework-help" placeholder="Select a framework" />
-        <ComboboxContent>
-          <ComboboxEmpty>No items found.</ComboboxEmpty>
-          <ComboboxList>
-            {(item: string) => (
-              <ComboboxItem key={item} value={item} disabled={item === disabledItem}>
-                {item}
-              </ComboboxItem>
-            )}
-          </ComboboxList>
-        </ComboboxContent>
-      </Combobox>
+      <combobox.Context name="framework" items={items} {...props}>
+        <div mix={[inputGroup(), combobox.box()]}>
+          <input
+            id={inputId}
+            aria-describedby="framework-help"
+            placeholder="Select a framework"
+            disabled={inputDisabled}
+            mix={[inputGroup.control(), combobox.input()]}
+          />
+          <div mix={inputGroup.addon({ align: 'inline-end' })}>
+            <button aria-label="Show suggestions" mix={combobox.toggle()} />
+          </div>
+        </div>
+        <combobox.Portal>
+          <div mix={combobox.content()}>
+            <div mix={combobox.empty()}>No items found.</div>
+            <div mix={combobox.list()}>
+              {(items as string[]).map((item) => (
+                <div key={item} mix={combobox.item(item, { disabled: item === disabledItem })}>
+                  {item}
+                </div>
+              ))}
+            </div>
+            <div mix={combobox.status()} />
+          </div>
+        </combobox.Portal>
+        <select mix={combobox.hiddenInput()}>
+          <combobox.Options />
+        </select>
+      </combobox.Context>
     )
   }
 }
@@ -56,17 +60,17 @@ function optionText(html: string) {
   return [...source.matchAll(/<option[^>]*>([^<]*)<\/option>/g)].map((match) => match[1])
 }
 
+/** The items that show: one that doesn't match the search has the hidden attribute. */
 function itemTexts(html: string) {
-  let list = html.slice(html.indexOf('role="listbox"'), html.indexOf('<select'))
-  return [...list.matchAll(/data-slot="combobox-item"[^>]*>([\s\S]*?)<span data-slot="combobox-item-indicator"/g)].map(
-    (match) => text(match[1]).trim(),
-  )
+  return [...html.matchAll(/<div([^>]*data-slot="combobox-item"[^>]*)>([\s\S]*?)<\/div>/g)]
+    .filter((match) => !/ hidden\b/.test(match[1]))
+    .map((match) => text(match[2]).trim())
 }
 
 describe('Combobox on the server', () => {
   it('renders a native select that works without JavaScript and an input that waits for the script', async () => {
     let html = await renderToString(<Framework inputId="framework" required />)
-    let group = attributes(html, 'slot:combobox-input')
+    let group = attributes(html, 'slot:input-group')
     let input = attributes(html, 'input')
     let select = attributes(html, 'select')
     let list = attributes(html, 'slot:combobox-list')
@@ -146,24 +150,31 @@ describe('Combobox on the server', () => {
       { code: 'de', name: 'Germany' },
     ]
     let html = await renderToString(
-      <Combobox
+      <combobox.Context
         name="country"
         items={countries}
         defaultValue={countries[1]}
         itemToStringLabel={(country) => country.name}
         itemToStringValue={(country) => country.code}
       >
-        <ComboboxInput aria-label="Country" />
-        <ComboboxContent>
-          <ComboboxList>
-            {(country: (typeof countries)[number]) => (
-              <ComboboxItem key={country.code} value={country}>
-                {country.name}
-              </ComboboxItem>
-            )}
-          </ComboboxList>
-        </ComboboxContent>
-      </Combobox>,
+        <div mix={[inputGroup(), combobox.box()]}>
+          <input aria-label="Country" mix={[inputGroup.control(), combobox.input()]} />
+        </div>
+        <combobox.Portal>
+          <div mix={combobox.content()}>
+            <div mix={combobox.list()}>
+              {countries.map((country) => (
+                <div key={country.code} mix={combobox.item(country)}>
+                  {country.name}
+                </div>
+              ))}
+            </div>
+          </div>
+        </combobox.Portal>
+        <select mix={combobox.hiddenInput()}>
+          <combobox.Options />
+        </select>
+      </combobox.Context>,
     )
 
     assert.deepEqual(
@@ -185,18 +196,25 @@ describe('Combobox on the server', () => {
       { value: 'pro', label: 'Pro' },
     ]
     let html = await renderToString(
-      <Combobox name="plan" items={plans} defaultValue={plans[1]}>
-        <ComboboxInput aria-label="Plan" />
-        <ComboboxContent>
-          <ComboboxList>
-            {(plan: (typeof plans)[number]) => (
-              <ComboboxItem key={plan.value} value={plan}>
-                {plan.label}
-              </ComboboxItem>
-            )}
-          </ComboboxList>
-        </ComboboxContent>
-      </Combobox>,
+      <combobox.Context name="plan" items={plans} defaultValue={plans[1]}>
+        <div mix={[inputGroup(), combobox.box()]}>
+          <input aria-label="Plan" mix={[inputGroup.control(), combobox.input()]} />
+        </div>
+        <combobox.Portal>
+          <div mix={combobox.content()}>
+            <div mix={combobox.list()}>
+              {plans.map((plan) => (
+                <div key={plan.value} mix={combobox.item(plan)}>
+                  {plan.label}
+                </div>
+              ))}
+            </div>
+          </div>
+        </combobox.Portal>
+        <select mix={combobox.hiddenInput()}>
+          <combobox.Options />
+        </select>
+      </combobox.Context>,
     )
 
     assert.deepEqual(
@@ -222,26 +240,31 @@ describe('Combobox on the server', () => {
       { value: 'Europe', items: ['London', 'Paris'] },
     ]
     let html = await renderToString(
-      <Combobox name="zone" items={zones}>
-        <ComboboxInput aria-label="Time zone" />
-        <ComboboxContent>
-          <ComboboxList>
-            {(group: (typeof zones)[number]) => (
-              <ComboboxGroup key={group.value} items={group.items}>
-                <ComboboxLabel>{group.value}</ComboboxLabel>
-                <ComboboxCollection>
-                  {(item: string) => (
-                    <ComboboxItem key={item} value={item}>
+      <combobox.Context name="zone" items={zones}>
+        <div mix={[inputGroup(), combobox.box()]}>
+          <input aria-label="Time zone" mix={[inputGroup.control(), combobox.input()]} />
+        </div>
+        <combobox.Portal>
+          <div mix={combobox.content()}>
+            <div mix={combobox.list()}>
+              {zones.map((group) => (
+                <div key={group.value} mix={combobox.group()}>
+                  <div mix={combobox.label()}>{group.value}</div>
+                  {group.items.map((item) => (
+                    <div key={item} mix={combobox.item(item)}>
                       {item}
-                    </ComboboxItem>
-                  )}
-                </ComboboxCollection>
-                <ComboboxSeparator />
-              </ComboboxGroup>
-            )}
-          </ComboboxList>
-        </ComboboxContent>
-      </Combobox>,
+                    </div>
+                  ))}
+                  <div mix={combobox.separator()} />
+                </div>
+              ))}
+            </div>
+          </div>
+        </combobox.Portal>
+        <select mix={combobox.hiddenInput()}>
+          <combobox.Options />
+        </select>
+      </combobox.Context>,
     )
 
     let groups = slots(html, 'combobox-group')
@@ -259,29 +282,39 @@ describe('Combobox on the server', () => {
 
   it('renders a multiple combobox with chips and every chosen option selected', async () => {
     let html = await renderToString(
-      <Combobox name="frameworks" multiple items={frameworks} defaultValue={['Remix', 'Astro']}>
-        <ComboboxChips>
-          <ComboboxValue>
+      <combobox.Context name="frameworks" multiple items={frameworks} defaultValue={['Remix', 'Astro']}>
+        <div mix={combobox.chips()}>
+          <combobox.Values>
             {(values: string[]) => (
               <>
                 {values.map((value) => (
-                  <ComboboxChip key={value}>{value}</ComboboxChip>
+                  <span key={value} mix={combobox.chip(value)}>
+                    {value}
+                    <button mix={combobox.chipRemove(value)}>
+                      <XIcon />
+                    </button>
+                  </span>
                 ))}
-                <ComboboxChipsInput aria-label="Frameworks" placeholder="Add framework" />
+                <input aria-label="Frameworks" placeholder="Add framework" mix={combobox.input()} />
               </>
             )}
-          </ComboboxValue>
-        </ComboboxChips>
-        <ComboboxContent>
-          <ComboboxList>
-            {(item: string) => (
-              <ComboboxItem key={item} value={item}>
-                {item}
-              </ComboboxItem>
-            )}
-          </ComboboxList>
-        </ComboboxContent>
-      </Combobox>,
+          </combobox.Values>
+        </div>
+        <combobox.Portal>
+          <div mix={combobox.content()}>
+            <div mix={combobox.list()}>
+              {frameworks.map((item) => (
+                <div key={item} mix={combobox.item(item)}>
+                  {item}
+                </div>
+              ))}
+            </div>
+          </div>
+        </combobox.Portal>
+        <select mix={combobox.hiddenInput()}>
+          <combobox.Options />
+        </select>
+      </combobox.Context>,
     )
 
     let select = attributes(html, 'select')
@@ -303,7 +336,7 @@ describe('Combobox on the server', () => {
       removes.map((remove) => remove.get('aria-label')),
       ['Remove Remix', 'Remove Astro'],
     )
-    assert.equal(attributes(html, 'slot:combobox-chip-input').get('value'), '')
+    assert.equal(attributes(html, 'input').get('value'), '')
   })
 
   it('turns everything off for a disabled combobox, and leaves the form without its value', async () => {
@@ -311,34 +344,26 @@ describe('Combobox on the server', () => {
 
     assert.ok(attributes(html, 'select').has('disabled'))
     assert.ok(attributes(html, 'input').has('disabled'))
-    assert.ok(attributes(html, 'slot:combobox-trigger').has('disabled'))
+    assert.ok(attributes(html, 'slot:combobox-toggle').has('disabled'))
   })
 
   it('passes a disabled input on to the native select', async () => {
-    let html = await renderToString(
-      <Combobox name="framework" items={frameworks}>
-        <ComboboxInput aria-label="Framework" disabled />
-        <ComboboxContent>
-          <ComboboxList>{(item: string) => <ComboboxItem value={item}>{item}</ComboboxItem>}</ComboboxList>
-        </ComboboxContent>
-      </Combobox>,
-    )
+    let html = await renderToString(<Framework inputDisabled />)
 
     assert.ok(attributes(html, 'select').has('disabled'))
     assert.ok(attributes(html, 'input').has('disabled'))
   })
 
-  it('shows the empty state as a status while no item matches', async () => {
+  it('marks a popup without items as empty, and keeps one live region for its status', async () => {
     let none = await renderToString(<Framework items={[]} />)
     let some = await renderToString(<Framework />)
 
-    let empty = attributes(none, 'slot:combobox-empty')
-    assert.equal(empty.get('role'), 'status')
-    assert.equal(empty.get('aria-live'), 'polite')
-    assert.ok(text(none).includes('No items found.'))
     assert.ok(attributes(none, 'slot:combobox-content').has('data-empty'))
-    assert.equal(text(some).includes('No items found.'), false)
-    assert.ok(attributes(some, 'slot:combobox-empty'), 'the live region stays in the document')
+    assert.equal(attributes(some, 'slot:combobox-content').has('data-empty'), false)
+    let status = attributes(some, 'slot:combobox-status')
+    assert.equal(status.get('role'), 'status')
+    assert.equal(status.get('aria-live'), 'polite')
+    assert.equal(attributes(some, 'slot:combobox-empty').has('role'), false, 'the status reads its text')
   })
 
   it('shows at most `limit` items, and the items you pass in filteredItems', async () => {
@@ -356,47 +381,68 @@ describe('Combobox on the server', () => {
     assert.deepEqual(itemTexts(limited), ['Next.js', 'SvelteKit'])
     assert.deepEqual(itemTexts(none), [])
     assert.ok(attributes(none, 'slot:combobox-content').has('data-empty'))
-    assert.ok(text(none).includes('No items found.'))
 
     let zones = [
       { value: 'Americas', items: ['New York', 'Chicago'] },
       { value: 'Europe', items: ['London', 'Paris'] },
     ]
     let grouped = await renderToString(
-      <Combobox items={zones} filteredItems={zones} limit={3}>
-        <ComboboxInput aria-label="Time zone" />
-        <ComboboxContent>
-          <ComboboxList>
-            {(group: (typeof zones)[number]) => (
-              <ComboboxGroup key={group.value} items={group.items}>
-                <ComboboxLabel>{group.value}</ComboboxLabel>
-                <ComboboxCollection>
-                  {(item: string) => (
-                    <ComboboxItem key={item} value={item}>
+      <combobox.Context items={zones} filteredItems={zones} limit={3}>
+        <div mix={[inputGroup(), combobox.box()]}>
+          <input aria-label="Time zone" mix={[inputGroup.control(), combobox.input()]} />
+        </div>
+        <combobox.Portal>
+          <div mix={combobox.content()}>
+            <div mix={combobox.list()}>
+              {zones.map((group) => (
+                <div key={group.value} mix={combobox.group()}>
+                  <div mix={combobox.label()}>{group.value}</div>
+                  {group.items.map((item) => (
+                    <div key={item} mix={combobox.item(item)}>
                       {item}
-                    </ComboboxItem>
-                  )}
-                </ComboboxCollection>
-              </ComboboxGroup>
-            )}
-          </ComboboxList>
-        </ComboboxContent>
-      </Combobox>,
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        </combobox.Portal>
+        <select mix={combobox.hiddenInput()}>
+          <combobox.Options />
+        </select>
+      </combobox.Context>,
     )
     assert.deepEqual(itemTexts(grouped), ['New York', 'Chicago', 'London'])
   })
 
   it('renders the trigger of a combobox whose input sits in the popup with the chosen label', async () => {
     let html = await renderToString(
-      <Combobox name="framework" items={frameworks} defaultValue="Astro">
-        <ComboboxTrigger aria-label="Framework">
-          <ComboboxValue placeholder="Select a framework" />
-        </ComboboxTrigger>
-        <ComboboxContent>
-          <ComboboxInput showTrigger={false} placeholder="Search" aria-label="Search frameworks" />
-          <ComboboxList>{(item: string) => <ComboboxItem value={item}>{item}</ComboboxItem>}</ComboboxList>
-        </ComboboxContent>
-      </Combobox>,
+      <combobox.Context name="framework" items={frameworks} defaultValue="Astro">
+        <button aria-label="Framework" mix={combobox.trigger()}>
+          <span mix={combobox.value({ placeholder: 'Select a framework' })} />
+        </button>
+        <combobox.Portal>
+          <div mix={combobox.content()}>
+            <div mix={[inputGroup(), combobox.box()]}>
+              <input
+                placeholder="Search"
+                aria-label="Search frameworks"
+                mix={[inputGroup.control(), combobox.input()]}
+              />
+            </div>
+            <div mix={combobox.list()}>
+              {frameworks.map((item) => (
+                <div key={item} mix={combobox.item(item)}>
+                  {item}
+                </div>
+              ))}
+            </div>
+          </div>
+        </combobox.Portal>
+        <select mix={combobox.hiddenInput()}>
+          <combobox.Options />
+        </select>
+      </combobox.Context>,
     )
     let trigger = attributes(html, 'slot:combobox-trigger')
 
@@ -407,6 +453,42 @@ describe('Combobox on the server', () => {
     assert.ok(text(html).includes('Astro'))
     // The input in the popup isn't the form control, so its label stays with it.
     assert.equal(attributes(html, 'input').get('aria-label'), 'Search frameworks')
+  })
+
+  it('finds the items and groups that a component of yours renders, for the native select', async () => {
+    function Zones() {
+      return () => (
+        <div mix={combobox.list()}>
+          <div mix={combobox.group({ label: 'Europe' })}>
+            <div mix={combobox.label()}>Europe</div>
+            <div mix={combobox.item('London', { disabled: true })}>London</div>
+          </div>
+        </div>
+      )
+    }
+    let html = await renderToString(
+      <combobox.Context name="zone">
+        <input aria-label="Time zone" mix={combobox.input()} />
+        <div mix={combobox.content()}>
+          <Zones />
+        </div>
+        <select mix={combobox.hiddenInput()}>
+          <combobox.Options />
+        </select>
+      </combobox.Context>,
+    )
+
+    assert.deepEqual(
+      tags(html, 'optgroup').map((tag) => tag.attributes.get('label')),
+      ['Europe'],
+    )
+    assert.deepEqual(
+      nativeOptions(html).map((option) => [option.get('value'), option.has('disabled')]),
+      [
+        ['', false],
+        ['London', true],
+      ],
+    )
   })
 
   it('gives every combobox its own ids', async () => {
