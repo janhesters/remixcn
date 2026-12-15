@@ -1,0 +1,3 @@
+| RemixCN file | Upstream | What changed |
+| --- | --- | --- |
+| `registry/lib/sources-mixins.ts` | At the shadcn/ui commit: `apps/v4/examples/base/sources-demo.tsx` and `apps/v4/content/docs/ai-elements/base/sources.mdx` | The demo's composition of Trace as mixins on the elements you render, beside Collapsible's roles (#1243): `sources.trigger()` is Trace's trigger with room for an icon, and hides while its count is 0; `sources.content()` is Trace's detail on a `<ul>`; and `sources.source()` gives a link the look of a Trace line with an arrow that mirrors in right-to-left text. `sourceHref()` refuses URLs that aren't http or https, `sourceHost()` drops `www.` and never throws, and `uniqueSources()` removes repeats as the page's AI SDK section does. |

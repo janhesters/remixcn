@@ -2,7 +2,7 @@
   "name": "sources",
   "type": "registry:component",
   "title": "Sources",
-  "description": "The links an agent used for a reply, on Trace: a row that says how many there are and opens into a new-tab link for each unique URL. Only http and https URLs become links.",
-  "registryDependencies": ["@remixcn/button", "@remixcn/collapsible", "@remixcn/icons", "@remixcn/styles", "@remixcn/trace"],
+  "description": "The links an agent used for a reply: sources mixins beside Collapsible's for a button that says how many there are and opens a list of new-tab links, on the elements you render. Only http and https URLs become links.",
+  "registryDependencies": ["@remixcn/button", "@remixcn/collapsible", "@remixcn/icons", "@remixcn/sources-mixins", "@remixcn/styles"],
   "files": [{ "path": "registry/examples/sources.tsx", "type": "registry:component", "target": "@components/sources.tsx" }]
 }

@@ -8,7 +8,8 @@ import type { ImportMapData } from 'remix/component/server'
 
 import { FileTreeExample, FileTreeItems, fileTree } from '../../../registry/examples/file-tree.tsx'
 import { InlineCitationExample, inlineCitation } from '../../../registry/examples/inline-citation.tsx'
-import { SourceList, SourcesDemo, SourcesExample } from '../../../registry/examples/sources.tsx'
+import { SourcesDemo, SourcesExample, sources } from '../../../registry/examples/sources.tsx'
+import { collapsible } from '../../../registry/ui/collapsible.tsx'
 import { hoverCard } from '../../../registry/ui/hover-card.tsx'
 import {
   ButtonCitation,
@@ -190,7 +191,30 @@ const serverFiles = [
 function ServerOnly() {
   return () => (
     <div data-server-only mix={serverStyles}>
-      <SourceList defaultOpen sources={[{ url: 'https://docs.example.com/install', title: 'Install the starter' }]} />
+      <collapsible.Context defaultOpen>
+        <div>
+          <button mix={[sources.trigger({ count: 1 }), collapsible.trigger()]}>Used 1 source</button>
+          <ul mix={[sources.content(), collapsible.panel()]}>
+            <li>
+              <a href="https://docs.example.com/install" mix={sources.source()}>
+                Install the starter
+              </a>
+            </li>
+          </ul>
+        </div>
+      </collapsible.Context>
+      <collapsible.Context>
+        <div>
+          <button mix={[sources.trigger({ count: 1 }), collapsible.trigger()]}>Used 1 more source</button>
+          <ul mix={[sources.content(), collapsible.panel()]}>
+            <li>
+              <a href="https://docs.example.com/closed" mix={sources.source()}>
+                Kept in the page
+              </a>
+            </li>
+          </ul>
+        </div>
+      </collapsible.Context>
       <p mix={textStyles}>
         The server streams a page in parts.{' '}
         <hoverCard.Context>

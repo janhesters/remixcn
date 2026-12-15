@@ -1,0 +1,3 @@
+| RemixCN file | Upstream | What changed |
+| --- | --- | --- |
+| `registry/examples/sources.tsx` | At the shadcn/ui commit: `apps/v4/content/docs/ai-elements/base/sources.mdx` and `apps/v4/examples/base/sources-demo.tsx` | Exposes `sources`, its roles and the URL helpers from `registry/lib/sources-mixins.ts`, which holds the port (#1243). The examples compose them with Collapsible's roles on a button and a `<ul>` of links, with repeats removed, as the page composes Trace. Only http and https URLs become links. Icons drawn for RemixCN replace lucide's, and timers replace the AI SDK's `useChat` and scripted transport in the demo, which keeps its Replay button and leaves out Message and Bubble. The example sources are invented. |

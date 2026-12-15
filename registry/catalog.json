@@ -2787,6 +2787,20 @@
       "note": "Holds tabs and its roles, which Tabs exposes: tabs.Context keeps the selected tab, and tabs.root(), tabs.list(), tabs.tab() and tabs.panel() put the look, ARIA and keys on the elements you render. Tabs and panels join the Context through state.ts, and the list's keys come from rovingFocus()."
     },
     {
+      "name": "sources-mixins",
+      "title": "Sources mixins",
+      "kind": "helper",
+      "batch": 8,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/sources-demo.tsx",
+      "dependsOn": [
+        "styles",
+        "trace-mixins"
+      ],
+      "upstreamImports": [],
+      "target": "registry/lib/sources-mixins.ts",
+      "note": "Holds sources and its roles, which Sources exposes: the row's trigger and its list on Trace's mixins beside collapsible.trigger() and collapsible.panel(), and the look of each link, with sourceHref(), sourceHost(), sourceTitle(), uniqueSources() and usedSourcesTitle()."
+    },
+    {
       "name": "scroll-area-mixins",
       "title": "Scroll Area mixins",
       "kind": "helper",
@@ -3124,7 +3138,7 @@
       "docs": "https://ui.shadcn.com/docs/ai-elements/base/sources",
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/sources-demo.tsx",
       "dependsOn": [
-        "trace",
+        "sources-mixins",
         "collapsible",
         "button",
         "icons",
