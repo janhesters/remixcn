@@ -1320,16 +1320,7 @@
       ],
       "dependsOn": [
         "theme",
-        "styles",
-        "aria",
-        "icons",
-        "composite",
-        "layer",
-        "focus-scope",
-        "modal",
-        "anchor-position",
-        "portal",
-        "top-layer"
+        "select-mixins"
       ],
       "upstreamImports": [
         "@base-ui/react",
@@ -2327,6 +2318,32 @@
       ],
       "target": "registry/lib/input-group-mixins.ts",
       "note": "Input Group's own mixins, which registry/ui/input-group.tsx exposes as inputGroup: inputGroup() draws one box around the element you render and focuses its control on a press, and inputGroup.control(), inputGroup.addon(), inputGroup.text() and inputGroup.button() give the input or textarea, the addons, their text and their buttons the group's look."
+    },
+    {
+      "name": "select-mixins",
+      "title": "Select mixins",
+      "kind": "helper",
+      "batch": 6,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/select.tsx",
+      "dependsOn": [
+        "theme",
+        "styles",
+        "aria",
+        "state",
+        "composite",
+        "focus-scope",
+        "anchor-position",
+        "portal",
+        "popup"
+      ],
+      "upstreamImports": [
+        "@base-ui/react",
+        "cn",
+        "icon-placeholder",
+        "react"
+      ],
+      "target": "registry/lib/select-mixins.tsx",
+      "note": "Select's own mixins and its Context, which registry/ui/select.tsx exposes as select: select.Context holds the value, the open state and the form props, and select.trigger(), select.value(), select.content(), select.group(), select.label(), select.item(), select.separator(), select.scrollButton() and select.hiddenInput() give the elements you render their roles, with SelectChangeEvent and SelectOpenChangeEvent."
     },
     {
       "name": "bubble-mixin",

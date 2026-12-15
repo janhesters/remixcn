@@ -13,7 +13,7 @@ import { menu, onMenuCheckedChange } from '#remixcn/ui/dropdown-menu.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import { Checkbox } from '#remixcn/ui/checkbox.tsx'
 import { label } from '#remixcn/ui/label.tsx'
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '#remixcn/ui/select.tsx'
+import { onSelectChange, select } from '#remixcn/ui/select.tsx'
 import { toast } from '#remixcn/ui/sonner.tsx'
 import { table } from '#remixcn/ui/table.tsx'
 import { Tabs, TabsContent, TabsList, TabsTrigger, tabsChangeType } from '#remixcn/ui/tabs.tsx'
@@ -648,26 +648,39 @@ export function DataTable(handle: Handle<{ data: Section[] }>) {
             <label for={`${handle.id}-${row.id}-reviewer`} mix={[label(), styles.hidden]}>
               Reviewer of {row.header}
             </label>
-            <Select
+            <select.Context
               items={reviewers.map((name) => ({ value: name, label: name }))}
               value={row.reviewer === unassigned ? null : row.reviewer}
-              onValueChange={(value) => {
-                if (value !== null && value !== row.reviewer) save(row.id, { reviewer: value })
-              }}
             >
-              <SelectTrigger id={`${handle.id}-${row.id}-reviewer`} size="sm" mix={styles.reviewer}>
-                <SelectValue placeholder={unassigned} />
-              </SelectTrigger>
-              <SelectContent align="end">
-                <SelectGroup>
-                  {reviewers.map((name) => (
-                    <SelectItem key={name} value={name}>
-                      {name}
-                    </SelectItem>
-                  ))}
-                </SelectGroup>
-              </SelectContent>
-            </Select>
+              <button
+                id={`${handle.id}-${row.id}-reviewer`}
+                mix={[
+                  select.trigger({ size: 'sm' }),
+                  styles.reviewer,
+                  onSelectChange(({ value }) => {
+                    if (value !== null && value !== row.reviewer) save(row.id, { reviewer: value })
+                  }),
+                ]}
+              >
+                <span mix={select.value({ placeholder: unassigned })} />
+              </button>
+              <select.Portal>
+                <div mix={select.content({ align: 'end' })}>
+                  <div mix={select.scrollButton({ direction: 'up' })} />
+                  <div mix={select.group()}>
+                    {reviewers.map((name) => (
+                      <div key={name} mix={select.item({ value: name })}>
+                        {name}
+                      </div>
+                    ))}
+                  </div>
+                  <div mix={select.scrollButton({ direction: 'down' })} />
+                </div>
+              </select.Portal>
+              <select mix={select.hiddenInput()}>
+                <select.Options />
+              </select>
+            </select.Context>
           </>
         ),
     },
@@ -732,28 +745,38 @@ export function DataTable(handle: Handle<{ data: Section[] }>) {
           <label for={`${handle.id}-view`} mix={[label(), styles.hidden]}>
             View
           </label>
-          <Select
-            value={view}
-            items={viewLabels}
-            onValueChange={(value) => {
-              if (value === null) return
-              view = value
-              void handle.update()
-            }}
-          >
-            <SelectTrigger id={`${handle.id}-view`} size="sm" mix={styles.viewSelect}>
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectGroup>
-                {views.map((entry) => (
-                  <SelectItem key={entry.value} value={entry.value}>
-                    {entry.label}
-                  </SelectItem>
-                ))}
-              </SelectGroup>
-            </SelectContent>
-          </Select>
+          <select.Context value={view} items={viewLabels}>
+            <button
+              id={`${handle.id}-view`}
+              mix={[
+                select.trigger({ size: 'sm' }),
+                styles.viewSelect,
+                onSelectChange(({ value }) => {
+                  if (value === null) return
+                  view = value
+                  void handle.update()
+                }),
+              ]}
+            >
+              <span mix={select.value()} />
+            </button>
+            <select.Portal>
+              <div mix={select.content()}>
+                <div mix={select.scrollButton({ direction: 'up' })} />
+                <div mix={select.group()}>
+                  {views.map((entry) => (
+                    <div key={entry.value} mix={select.item({ value: entry.value })}>
+                      {entry.label}
+                    </div>
+                  ))}
+                </div>
+                <div mix={select.scrollButton({ direction: 'down' })} />
+              </div>
+            </select.Portal>
+            <select mix={select.hiddenInput()}>
+              <select.Options />
+            </select>
+          </select.Context>
           <TabsList mix={styles.viewTabs}>
             {views.map((entry) => (
               <TabsTrigger key={entry.value} value={entry.value}>
@@ -899,26 +922,40 @@ export function DataTable(handle: Handle<{ data: Section[] }>) {
                 <label for={pageSizeId} mix={[label(), styles.pageSizeLabel]}>
                   Rows per page
                 </label>
-                <Select
+                <select.Context
                   value={String(state.pageSize)}
                   items={Object.fromEntries(pageSizes.map((size) => [String(size), String(size)]))}
-                  onValueChange={(value) => {
-                    if (value !== null) void change(withDataTablePageSize(state, Number(value)))
-                  }}
                 >
-                  <SelectTrigger id={pageSizeId} size="sm" disabled={!running} mix={styles.pageSizeSelect}>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent side="top">
-                    <SelectGroup>
-                      {pageSizes.map((size) => (
-                        <SelectItem key={size} value={String(size)}>
-                          {size}
-                        </SelectItem>
-                      ))}
-                    </SelectGroup>
-                  </SelectContent>
-                </Select>
+                  <button
+                    id={pageSizeId}
+                    disabled={!running}
+                    mix={[
+                      select.trigger({ size: 'sm' }),
+                      styles.pageSizeSelect,
+                      onSelectChange(({ value }) => {
+                        if (value !== null) void change(withDataTablePageSize(state, Number(value)))
+                      }),
+                    ]}
+                  >
+                    <span mix={select.value()} />
+                  </button>
+                  <select.Portal>
+                    <div mix={select.content({ side: 'top' })}>
+                      <div mix={select.scrollButton({ direction: 'up' })} />
+                      <div mix={select.group()}>
+                        {pageSizes.map((size) => (
+                          <div key={size} mix={select.item({ value: String(size) })}>
+                            {size}
+                          </div>
+                        ))}
+                      </div>
+                      <div mix={select.scrollButton({ direction: 'down' })} />
+                    </div>
+                  </select.Portal>
+                  <select mix={select.hiddenInput()}>
+                    <select.Options />
+                  </select>
+                </select.Context>
               </div>
               <p data-slot="data-table-page" role="status" mix={styles.pageText}>
                 Page {current.page + 1} of {current.pageCount}
@@ -1140,39 +1177,53 @@ function TableCellViewer(
                     <label for={id('type')} mix={label()}>
                       Type
                     </label>
-                    <Select name="type" defaultValue={item.type}>
-                      <SelectTrigger id={id('type')} mix={viewerStyles.full}>
-                        <SelectValue placeholder="Select a type" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectGroup>
-                          {types.map((type) => (
-                            <SelectItem key={type} value={type}>
-                              {type}
-                            </SelectItem>
-                          ))}
-                        </SelectGroup>
-                      </SelectContent>
-                    </Select>
+                    <select.Context name="type" defaultValue={item.type}>
+                      <button id={id('type')} mix={[select.trigger(), viewerStyles.full]}>
+                        <span mix={select.value({ placeholder: 'Select a type' })} />
+                      </button>
+                      <select.Portal>
+                        <div mix={select.content()}>
+                          <div mix={select.scrollButton({ direction: 'up' })} />
+                          <div mix={select.group()}>
+                            {types.map((type) => (
+                              <div key={type} mix={select.item({ value: type })}>
+                                {type}
+                              </div>
+                            ))}
+                          </div>
+                          <div mix={select.scrollButton({ direction: 'down' })} />
+                        </div>
+                      </select.Portal>
+                      <select mix={select.hiddenInput()}>
+                        <select.Options />
+                      </select>
+                    </select.Context>
                   </div>
                   <div mix={viewerStyles.field}>
                     <label for={id('status')} mix={label()}>
                       Status
                     </label>
-                    <Select name="status" defaultValue={item.status}>
-                      <SelectTrigger id={id('status')} mix={viewerStyles.full}>
-                        <SelectValue placeholder="Select a status" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectGroup>
-                          {statuses.map((status) => (
-                            <SelectItem key={status} value={status}>
-                              {status}
-                            </SelectItem>
-                          ))}
-                        </SelectGroup>
-                      </SelectContent>
-                    </Select>
+                    <select.Context name="status" defaultValue={item.status}>
+                      <button id={id('status')} mix={[select.trigger(), viewerStyles.full]}>
+                        <span mix={select.value({ placeholder: 'Select a status' })} />
+                      </button>
+                      <select.Portal>
+                        <div mix={select.content()}>
+                          <div mix={select.scrollButton({ direction: 'up' })} />
+                          <div mix={select.group()}>
+                            {statuses.map((status) => (
+                              <div key={status} mix={select.item({ value: status })}>
+                                {status}
+                              </div>
+                            ))}
+                          </div>
+                          <div mix={select.scrollButton({ direction: 'down' })} />
+                        </div>
+                      </select.Portal>
+                      <select mix={select.hiddenInput()}>
+                        <select.Options />
+                      </select>
+                    </select.Context>
                   </div>
                 </div>
                 <div mix={viewerStyles.pair}>
@@ -1199,20 +1250,27 @@ function TableCellViewer(
                   <label for={id('reviewer')} mix={label()}>
                     Reviewer
                   </label>
-                  <Select name="reviewer" defaultValue={item.reviewer === unassigned ? null : item.reviewer}>
-                    <SelectTrigger id={id('reviewer')} mix={viewerStyles.full}>
-                      <SelectValue placeholder="Select a reviewer" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectGroup>
-                        {people.map((name) => (
-                          <SelectItem key={name} value={name}>
-                            {name}
-                          </SelectItem>
-                        ))}
-                      </SelectGroup>
-                    </SelectContent>
-                  </Select>
+                  <select.Context name="reviewer" defaultValue={item.reviewer === unassigned ? null : item.reviewer}>
+                    <button id={id('reviewer')} mix={[select.trigger(), viewerStyles.full]}>
+                      <span mix={select.value({ placeholder: 'Select a reviewer' })} />
+                    </button>
+                    <select.Portal>
+                      <div mix={select.content()}>
+                        <div mix={select.scrollButton({ direction: 'up' })} />
+                        <div mix={select.group()}>
+                          {people.map((name) => (
+                            <div key={name} mix={select.item({ value: name })}>
+                              {name}
+                            </div>
+                          ))}
+                        </div>
+                        <div mix={select.scrollButton({ direction: 'down' })} />
+                      </div>
+                    </select.Portal>
+                    <select mix={select.hiddenInput()}>
+                      <select.Options />
+                    </select>
+                  </select.Context>
                 </div>
               </form>
             </div>

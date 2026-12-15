@@ -42,7 +42,7 @@ import {
   PopoverTitle,
   popoverTrigger,
 } from '#remixcn/ui/popover.tsx'
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '#remixcn/ui/select.tsx'
+import { select } from '#remixcn/ui/select.tsx'
 import { textarea } from '#remixcn/ui/textarea.tsx'
 import { tooltip } from '#remixcn/ui/tooltip.tsx'
 
@@ -624,20 +624,27 @@ export const ButtonGroupSelect = clientEntry(import.meta.url, function ButtonGro
   return () => (
     <div mix={buttonGroup()}>
       <div mix={buttonGroup()}>
-        <Select defaultValue="$" items={Object.fromEntries(currencies.map(({ value }) => [value, value]))}>
-          <SelectTrigger aria-label="Currency" mix={monoStyles}>
-            <SelectValue>{(value: string | null) => value}</SelectValue>
-          </SelectTrigger>
-          <SelectContent alignItemWithTrigger={false} align="start">
-            <SelectGroup>
-              {currencies.map((item) => (
-                <SelectItem key={item.value} value={item.value} label={`${item.value} ${item.label}`}>
-                  {item.value} <span mix={mutedTextStyles}>{item.label}</span>
-                </SelectItem>
-              ))}
-            </SelectGroup>
-          </SelectContent>
-        </Select>
+        <select.Context defaultValue="$" items={Object.fromEntries(currencies.map(({ value }) => [value, value]))}>
+          <button aria-label="Currency" mix={[select.trigger(), monoStyles]}>
+            <span mix={select.value({ format: (value: string | null) => value ?? '' })} />
+          </button>
+          <select.Portal>
+            <div mix={select.content({ alignItemWithTrigger: false, align: 'start' })}>
+              <div mix={select.scrollButton({ direction: 'up' })} />
+              <div mix={select.group()}>
+                {currencies.map((item) => (
+                  <div key={item.value} mix={select.item({ value: item.value, label: `${item.value} ${item.label}` })}>
+                    {item.value} <span mix={mutedTextStyles}>{item.label}</span>
+                  </div>
+                ))}
+              </div>
+              <div mix={select.scrollButton({ direction: 'down' })} />
+            </div>
+          </select.Portal>
+          <select mix={select.hiddenInput()}>
+            <select.Options />
+          </select>
+        </select.Context>
         <input aria-label="Amount" placeholder="10.00" pattern="[0-9]*" mix={input()} />
       </div>
       <div mix={buttonGroup()}>

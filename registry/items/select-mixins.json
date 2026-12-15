@@ -1,0 +1,8 @@
+{
+  "name": "select-mixins",
+  "type": "registry:lib",
+  "title": "Select mixins",
+  "description": "select.Context and the select.trigger(), select.value(), select.content(), select.item() and other role mixins that the Select entry exposes: a button that opens a list of items on the elements you render, with a native select that holds the form value.",
+  "registryDependencies": ["@remixcn/anchor-position", "@remixcn/aria", "@remixcn/composite", "@remixcn/focus-scope", "@remixcn/popup", "@remixcn/portal", "@remixcn/state", "@remixcn/styles", "@remixcn/theme"],
+  "files": [{ "path": "registry/lib/select-mixins.tsx", "type": "registry:lib", "target": "@lib/select-mixins.tsx" }]
+}

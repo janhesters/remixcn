@@ -14,7 +14,7 @@ import { input } from '#remixcn/ui/input.tsx'
 import type { InputType } from '#remixcn/ui/input.tsx'
 import { inputGroup } from '#remixcn/ui/input-group.tsx'
 import { nativeSelect } from '#remixcn/ui/native-select.tsx'
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '#remixcn/ui/select.tsx'
+import { select } from '#remixcn/ui/select.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const rowStyles = css({ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: space(2), width: '100%' })
@@ -358,20 +358,27 @@ export const InputForm = clientEntry(import.meta.url, function InputForm(handle:
             <label for="form-country" mix={field.label()}>
               Country
             </label>
-            <Select name="country" items={countries} defaultValue="us" autocomplete="country">
-              <SelectTrigger id="form-country">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectGroup>
-                  {countries.map((country) => (
-                    <SelectItem key={country.value} value={country.value}>
-                      {country.label}
-                    </SelectItem>
-                  ))}
-                </SelectGroup>
-              </SelectContent>
-            </Select>
+            <select.Context name="country" items={countries} defaultValue="us" autocomplete="country">
+              <button id="form-country" mix={select.trigger()}>
+                <span mix={select.value()} />
+              </button>
+              <select.Portal>
+                <div mix={select.content()}>
+                  <div mix={select.scrollButton({ direction: 'up' })} />
+                  <div mix={select.group()}>
+                    {countries.map((country) => (
+                      <div key={country.value} mix={select.item({ value: country.value })}>
+                        {country.label}
+                      </div>
+                    ))}
+                  </div>
+                  <div mix={select.scrollButton({ direction: 'down' })} />
+                </div>
+              </select.Portal>
+              <select mix={select.hiddenInput()}>
+                <select.Options />
+              </select>
+            </select.Context>
           </div>
         </div>
         <div mix={field()}>

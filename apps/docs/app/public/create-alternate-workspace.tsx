@@ -30,14 +30,7 @@ import { input } from '../../../../registry/ui/input.tsx'
 import { inputGroup } from '../../../../registry/ui/input-group.tsx'
 import { item } from '../../../../registry/ui/item.tsx'
 import { kbd } from '../../../../registry/ui/kbd.tsx'
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '../../../../registry/ui/select.tsx'
+import { select } from '../../../../registry/ui/select.tsx'
 import { separator } from '../../../../registry/ui/separator.tsx'
 import { skeleton } from '../../../../registry/ui/skeleton.tsx'
 import { Spinner } from '../../../../registry/ui/spinner.tsx'
@@ -547,20 +540,27 @@ export const InviteTeam = clientEntry(import.meta.url, function InviteTeam(handl
                   placeholder="name@example.com"
                   mix={[input(), styles.grow, ref((node) => void fields.set(invite.key, node as HTMLInputElement))]}
                 />
-                <Select defaultValue={invite.role}>
-                  <SelectTrigger aria-label={`Role ${index + 1}`} mix={styles.role}>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent alignItemWithTrigger={false} align="end">
-                    <SelectGroup>
-                      {roles.map((role) => (
-                        <SelectItem key={role.value} value={role.value}>
-                          {role.label}
-                        </SelectItem>
-                      ))}
-                    </SelectGroup>
-                  </SelectContent>
-                </Select>
+                <select.Context defaultValue={invite.role}>
+                  <button aria-label={`Role ${index + 1}`} mix={[select.trigger(), styles.role]}>
+                    <span mix={select.value()} />
+                  </button>
+                  <select.Portal>
+                    <div mix={select.content({ alignItemWithTrigger: false, align: 'end' })}>
+                      <div mix={select.scrollButton({ direction: 'up' })} />
+                      <div mix={select.group()}>
+                        {roles.map((role) => (
+                          <div key={role.value} mix={select.item({ value: role.value })}>
+                            {role.label}
+                          </div>
+                        ))}
+                      </div>
+                      <div mix={select.scrollButton({ direction: 'down' })} />
+                    </div>
+                  </select.Portal>
+                  <select mix={select.hiddenInput()}>
+                    <select.Options />
+                  </select>
+                </select.Context>
               </div>
             ))}
           </div>

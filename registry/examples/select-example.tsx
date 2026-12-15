@@ -12,16 +12,7 @@ import { field, FieldError } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import { item } from '#remixcn/ui/item.tsx'
 import { nativeSelect } from '#remixcn/ui/native-select.tsx'
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectLabel,
-  SelectSeparator,
-  SelectTrigger,
-  SelectValue,
-} from '#remixcn/ui/select.tsx'
+import { onSelectChange, select } from '#remixcn/ui/select.tsx'
 import { Switch } from '#remixcn/ui/switch.tsx'
 
 // Each example is a client entry, so its select runs in the browser. Until
@@ -60,32 +51,50 @@ const fruits = [
   { label: 'Pineapple', value: 'pineapple' },
 ]
 
-/** The fruits, after an item without a value that shows as the placeholder and clears the choice. */
+/**
+ * The fruits, after an item without a value that shows as the placeholder and
+ * clears the choice. Items and groups inside a component of yours name their
+ * label, so the server's native select shows them.
+ */
 function FruitItems(handle: Handle<{ disabled?: string; label?: string }>) {
   return () => (
-    <SelectGroup>
-      {handle.props.label ? <SelectLabel>{handle.props.label}</SelectLabel> : null}
-      <SelectItem value={null}>Select a fruit</SelectItem>
+    <div mix={select.group({ label: handle.props.label })}>
+      {handle.props.label ? <div mix={select.label()}>{handle.props.label}</div> : null}
+      <div mix={select.item({ value: null, label: 'Select a fruit' })}>Select a fruit</div>
       {fruits.map((fruit) => (
-        <SelectItem key={fruit.value} value={fruit.value} disabled={fruit.value === handle.props.disabled}>
+        <div
+          key={fruit.value}
+          mix={select.item({
+            value: fruit.value,
+            label: fruit.label,
+            disabled: fruit.value === handle.props.disabled,
+          })}
+        >
           {fruit.label}
-        </SelectItem>
+        </div>
       ))}
-    </SelectGroup>
+    </div>
   )
 }
 
 /** Fruits under a label, after an item without a value that shows as the placeholder and clears the choice. */
 export const SelectBasic = clientEntry(import.meta.url, function SelectBasic() {
   return () => (
-    <Select name="fruit">
-      <SelectTrigger aria-label="Fruit" mix={fruitWidth}>
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent>
-        <FruitItems label="Fruits" />
-      </SelectContent>
-    </Select>
+    <select.Context name="fruit">
+      <button aria-label="Fruit" mix={[select.trigger(), fruitWidth]}>
+        <span mix={select.value()} />
+      </button>
+      <select.Portal>
+        <div mix={select.content()}>
+          <div mix={select.scrollButton({ direction: 'up' })} />
+          <FruitItems label="Fruits" />
+          <div mix={select.scrollButton({ direction: 'down' })} />
+        </div>
+      </select.Portal>
+      <select mix={select.hiddenInput()}>
+        <select.Options />
+      </select>
+    </select.Context>
   )
 })
 
@@ -119,14 +128,21 @@ export const SelectItemAligned = clientEntry(import.meta.url, function SelectIte
         />
       </div>
       <div mix={field()}>
-        <Select name="aligned-fruit" defaultValue="banana">
-          <SelectTrigger aria-label="Fruit">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent alignItemWithTrigger={alignItemWithTrigger}>
-            <FruitItems />
-          </SelectContent>
-        </Select>
+        <select.Context name="aligned-fruit" defaultValue="banana">
+          <button aria-label="Fruit" mix={select.trigger()}>
+            <span mix={select.value()} />
+          </button>
+          <select.Portal>
+            <div mix={select.content({ alignItemWithTrigger })}>
+              <div mix={select.scrollButton({ direction: 'up' })} />
+              <FruitItems />
+              <div mix={select.scrollButton({ direction: 'down' })} />
+            </div>
+          </select.Portal>
+          <select mix={select.hiddenInput()}>
+            <select.Options />
+          </select>
+        </select.Context>
       </div>
     </div>
   )
@@ -135,26 +151,33 @@ export const SelectItemAligned = clientEntry(import.meta.url, function SelectIte
 /** Labelled groups with a separator between them. */
 export const SelectWithGroups = clientEntry(import.meta.url, function SelectWithGroups() {
   return () => (
-    <Select>
-      <SelectTrigger aria-label="Produce" mix={fruitWidth}>
-        <SelectValue placeholder="Select a fruit" />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectGroup>
-          <SelectLabel>Fruits</SelectLabel>
-          <SelectItem value="apple">Apple</SelectItem>
-          <SelectItem value="banana">Banana</SelectItem>
-          <SelectItem value="blueberry">Blueberry</SelectItem>
-        </SelectGroup>
-        <SelectSeparator />
-        <SelectGroup>
-          <SelectLabel>Vegetables</SelectLabel>
-          <SelectItem value="carrot">Carrot</SelectItem>
-          <SelectItem value="broccoli">Broccoli</SelectItem>
-          <SelectItem value="spinach">Spinach</SelectItem>
-        </SelectGroup>
-      </SelectContent>
-    </Select>
+    <select.Context>
+      <button aria-label="Produce" mix={[select.trigger(), fruitWidth]}>
+        <span mix={select.value({ placeholder: 'Select a fruit' })} />
+      </button>
+      <select.Portal>
+        <div mix={select.content()}>
+          <div mix={select.scrollButton({ direction: 'up' })} />
+          <div mix={select.group()}>
+            <div mix={select.label()}>Fruits</div>
+            <div mix={select.item({ value: 'apple' })}>Apple</div>
+            <div mix={select.item({ value: 'banana' })}>Banana</div>
+            <div mix={select.item({ value: 'blueberry' })}>Blueberry</div>
+          </div>
+          <div mix={select.separator()} />
+          <div mix={select.group()}>
+            <div mix={select.label()}>Vegetables</div>
+            <div mix={select.item({ value: 'carrot' })}>Carrot</div>
+            <div mix={select.item({ value: 'broccoli' })}>Broccoli</div>
+            <div mix={select.item({ value: 'spinach' })}>Spinach</div>
+          </div>
+          <div mix={select.scrollButton({ direction: 'down' })} />
+        </div>
+      </select.Portal>
+      <select mix={select.hiddenInput()}>
+        <select.Options />
+      </select>
+    </select.Context>
   )
 })
 
@@ -216,37 +239,51 @@ const timezoneGroups = [
 /** Time zones in five groups: the list scrolls, with buttons that scroll it on hover. */
 export const SelectLargeList = clientEntry(import.meta.url, function SelectLargeList() {
   return () => (
-    <Select name="timezone">
-      <SelectTrigger aria-label="Time zone" mix={timezoneWidth}>
-        <SelectValue placeholder="Select a timezone" />
-      </SelectTrigger>
-      <SelectContent>
-        {timezoneGroups.map((group) => (
-          <SelectGroup key={group.label}>
-            <SelectLabel>{group.label}</SelectLabel>
-            {group.items.map((zone) => (
-              <SelectItem key={zone.value} value={zone.value}>
-                {zone.label}
-              </SelectItem>
-            ))}
-          </SelectGroup>
-        ))}
-      </SelectContent>
-    </Select>
+    <select.Context name="timezone">
+      <button aria-label="Time zone" mix={[select.trigger(), timezoneWidth]}>
+        <span mix={select.value({ placeholder: 'Select a timezone' })} />
+      </button>
+      <select.Portal>
+        <div mix={select.content()}>
+          <div mix={select.scrollButton({ direction: 'up' })} />
+          {timezoneGroups.map((group) => (
+            <div key={group.label} mix={select.group()}>
+              <div mix={select.label()}>{group.label}</div>
+              {group.items.map((zone) => (
+                <div key={zone.value} mix={select.item({ value: zone.value })}>
+                  {zone.label}
+                </div>
+              ))}
+            </div>
+          ))}
+          <div mix={select.scrollButton({ direction: 'down' })} />
+        </div>
+      </select.Portal>
+      <select mix={select.hiddenInput()}>
+        <select.Options />
+      </select>
+    </select.Context>
   )
 })
 
 /** A disabled select, which leaves the form. Grapes is off too. */
 export const SelectDisabled = clientEntry(import.meta.url, function SelectDisabled() {
   return () => (
-    <Select name="disabled-fruit" disabled>
-      <SelectTrigger aria-label="Fruit, disabled" mix={fruitWidth}>
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent>
-        <FruitItems disabled="grapes" />
-      </SelectContent>
-    </Select>
+    <select.Context name="disabled-fruit" disabled>
+      <button aria-label="Fruit, disabled" mix={[select.trigger(), fruitWidth]}>
+        <span mix={select.value()} />
+      </button>
+      <select.Portal>
+        <div mix={select.content()}>
+          <div mix={select.scrollButton({ direction: 'up' })} />
+          <FruitItems disabled="grapes" />
+          <div mix={select.scrollButton({ direction: 'down' })} />
+        </div>
+      </select.Portal>
+      <select mix={select.hiddenInput()}>
+        <select.Options />
+      </select>
+    </select.Context>
   )
 })
 
@@ -259,21 +296,28 @@ export const SelectInvalid = clientEntry(import.meta.url, function SelectInvalid
       <label for={id} mix={field.label()}>
         Fruit
       </label>
-      <Select>
-        <SelectTrigger id={id} aria-invalid="true" aria-describedby={`${id}-error`}>
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectGroup>
-            <SelectItem value={null}>Select a fruit</SelectItem>
-            {fruits.slice(0, 3).map((fruit) => (
-              <SelectItem key={fruit.value} value={fruit.value}>
-                {fruit.label}
-              </SelectItem>
-            ))}
-          </SelectGroup>
-        </SelectContent>
-      </Select>
+      <select.Context>
+        <button id={id} aria-invalid="true" aria-describedby={`${id}-error`} mix={select.trigger()}>
+          <span mix={select.value()} />
+        </button>
+        <select.Portal>
+          <div mix={select.content()}>
+            <div mix={select.scrollButton({ direction: 'up' })} />
+            <div mix={select.group()}>
+              <div mix={select.item({ value: null })}>Select a fruit</div>
+              {fruits.slice(0, 3).map((fruit) => (
+                <div key={fruit.value} mix={select.item({ value: fruit.value })}>
+                  {fruit.label}
+                </div>
+              ))}
+            </div>
+            <div mix={select.scrollButton({ direction: 'down' })} />
+          </div>
+        </select.Portal>
+        <select mix={select.hiddenInput()}>
+          <select.Options />
+        </select>
+      </select.Context>
       <FieldError id={`${id}-error`} errors={[{ message: 'Please select a fruit.' }]} />
     </div>
   )
@@ -283,28 +327,35 @@ export const SelectInvalid = clientEntry(import.meta.url, function SelectInvalid
 export const SelectRtl = clientEntry(import.meta.url, function SelectRtl() {
   return () => (
     <div dir="rtl" lang="ar">
-      <Select>
-        <SelectTrigger aria-label="الفاكهة" mix={rtlWidth}>
-          <SelectValue placeholder="اختر فاكهة" />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectGroup>
-            <SelectLabel>الفواكه</SelectLabel>
-            <SelectItem value="apple">تفاح</SelectItem>
-            <SelectItem value="banana">موز</SelectItem>
-            <SelectItem value="blueberry">توت أزرق</SelectItem>
-            <SelectItem value="grapes">عنب</SelectItem>
-            <SelectItem value="pineapple">أناناس</SelectItem>
-          </SelectGroup>
-          <SelectSeparator />
-          <SelectGroup>
-            <SelectLabel>الخضروات</SelectLabel>
-            <SelectItem value="carrot">جزر</SelectItem>
-            <SelectItem value="broccoli">بروكلي</SelectItem>
-            <SelectItem value="spinach">سبانخ</SelectItem>
-          </SelectGroup>
-        </SelectContent>
-      </Select>
+      <select.Context>
+        <button aria-label="الفاكهة" mix={[select.trigger(), rtlWidth]}>
+          <span mix={select.value({ placeholder: 'اختر فاكهة' })} />
+        </button>
+        <select.Portal>
+          <div mix={select.content()}>
+            <div mix={select.scrollButton({ direction: 'up' })} />
+            <div mix={select.group()}>
+              <div mix={select.label()}>الفواكه</div>
+              <div mix={select.item({ value: 'apple' })}>تفاح</div>
+              <div mix={select.item({ value: 'banana' })}>موز</div>
+              <div mix={select.item({ value: 'blueberry' })}>توت أزرق</div>
+              <div mix={select.item({ value: 'grapes' })}>عنب</div>
+              <div mix={select.item({ value: 'pineapple' })}>أناناس</div>
+            </div>
+            <div mix={select.separator()} />
+            <div mix={select.group()}>
+              <div mix={select.label()}>الخضروات</div>
+              <div mix={select.item({ value: 'carrot' })}>جزر</div>
+              <div mix={select.item({ value: 'broccoli' })}>بروكلي</div>
+              <div mix={select.item({ value: 'spinach' })}>سبانخ</div>
+            </div>
+            <div mix={select.scrollButton({ direction: 'down' })} />
+          </div>
+        </select.Portal>
+        <select mix={select.hiddenInput()}>
+          <select.Options />
+        </select>
+      </select.Context>
     </div>
   )
 })
@@ -316,20 +367,27 @@ export const SelectSides = clientEntry(import.meta.url, function SelectSides() {
   return () => (
     <div mix={rowStyles}>
       {sides.map((side) => (
-        <Select key={side}>
-          <SelectTrigger aria-label={`Fruit, list on ${side.replace('-', ' ')}`} mix={sideStyles}>
-            <SelectValue placeholder={side.replace('-', ' ')} />
-          </SelectTrigger>
-          <SelectContent side={side} alignItemWithTrigger={false}>
-            <SelectGroup>
-              {fruits.slice(0, 3).map((fruit) => (
-                <SelectItem key={fruit.value} value={fruit.value}>
-                  {fruit.label}
-                </SelectItem>
-              ))}
-            </SelectGroup>
-          </SelectContent>
-        </Select>
+        <select.Context key={side}>
+          <button aria-label={`Fruit, list on ${side.replace('-', ' ')}`} mix={[select.trigger(), sideStyles]}>
+            <span mix={select.value({ placeholder: side.replace('-', ' ') })} />
+          </button>
+          <select.Portal>
+            <div mix={select.content({ side, alignItemWithTrigger: false })}>
+              <div mix={select.scrollButton({ direction: 'up' })} />
+              <div mix={select.group()}>
+                {fruits.slice(0, 3).map((fruit) => (
+                  <div key={fruit.value} mix={select.item({ value: fruit.value })}>
+                    {fruit.label}
+                  </div>
+                ))}
+              </div>
+              <div mix={select.scrollButton({ direction: 'down' })} />
+            </div>
+          </select.Portal>
+          <select mix={select.hiddenInput()}>
+            <select.Options />
+          </select>
+        </select.Context>
       ))}
     </div>
   )
@@ -370,21 +428,28 @@ const charts = [
 
 function ChartSelect(handle: Handle<{ size: 'sm' | 'default' }>) {
   return () => (
-    <Select defaultValue="line">
-      <SelectTrigger aria-label={`Chart type, ${handle.props.size} size`} size={handle.props.size}>
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectGroup>
-          {charts.map((chart) => (
-            <SelectItem key={chart.value} value={chart.value} label={chart.label}>
-              <chart.icon />
-              {chart.label}
-            </SelectItem>
-          ))}
-        </SelectGroup>
-      </SelectContent>
-    </Select>
+    <select.Context defaultValue="line">
+      <button aria-label={`Chart type, ${handle.props.size} size`} mix={select.trigger({ size: handle.props.size })}>
+        <span mix={select.value()} />
+      </button>
+      <select.Portal>
+        <div mix={select.content()}>
+          <div mix={select.scrollButton({ direction: 'up' })} />
+          <div mix={select.group()}>
+            {charts.map((chart) => (
+              <div key={chart.value} mix={select.item({ value: chart.value, label: chart.label })}>
+                <chart.icon />
+                {chart.label}
+              </div>
+            ))}
+          </div>
+          <div mix={select.scrollButton({ direction: 'down' })} />
+        </div>
+      </select.Portal>
+      <select mix={select.hiddenInput()}>
+        <select.Options />
+      </select>
+    </select.Context>
   )
 }
 
@@ -403,41 +468,56 @@ export const SelectMultiple = clientEntry(import.meta.url, function SelectMultip
   let labels = new Map(fruits.map((fruit) => [fruit.value, fruit.label]))
 
   return () => (
-    <Select name="fruits" multiple defaultValue={[]}>
-      <SelectTrigger aria-label="Fruits" mix={multipleStyles}>
-        <SelectValue>
-          {(value: string[]) =>
-            value.length === 0
-              ? 'Select fruits'
-              : value.length === 1
-                ? labels.get(value[0])
-                : `${value.length} fruits selected`
-          }
-        </SelectValue>
-      </SelectTrigger>
-      <SelectContent>
-        <SelectGroup>
-          {fruits.map((fruit) => (
-            <SelectItem key={fruit.value} value={fruit.value}>
-              {fruit.label}
-            </SelectItem>
-          ))}
-        </SelectGroup>
-      </SelectContent>
-    </Select>
+    <select.Context name="fruits" multiple defaultValue={[]}>
+      <button aria-label="Fruits" mix={[select.trigger(), multipleStyles]}>
+        <span
+          mix={select.value({
+            format: (value: string[]) =>
+              value.length === 0
+                ? 'Select fruits'
+                : value.length === 1
+                  ? (labels.get(value[0]) ?? value[0])
+                  : `${value.length} fruits selected`,
+          })}
+        />
+      </button>
+      <select.Portal>
+        <div mix={select.content()}>
+          <div mix={select.scrollButton({ direction: 'up' })} />
+          <div mix={select.group()}>
+            {fruits.map((fruit) => (
+              <div key={fruit.value} mix={select.item({ value: fruit.value })}>
+                {fruit.label}
+              </div>
+            ))}
+          </div>
+          <div mix={select.scrollButton({ direction: 'down' })} />
+        </div>
+      </select.Portal>
+      <select mix={select.hiddenInput()}>
+        <select.Options />
+      </select>
+    </select.Context>
   )
 })
 
 function SizedFruit(handle: Handle<{ size: 'sm' | 'default' }>) {
   return () => (
-    <Select>
-      <SelectTrigger aria-label={`Fruit, ${handle.props.size} size`} size={handle.props.size}>
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent>
-        <FruitItems />
-      </SelectContent>
-    </Select>
+    <select.Context>
+      <button aria-label={`Fruit, ${handle.props.size} size`} mix={select.trigger({ size: handle.props.size })}>
+        <span mix={select.value()} />
+      </button>
+      <select.Portal>
+        <div mix={select.content()}>
+          <div mix={select.scrollButton({ direction: 'up' })} />
+          <FruitItems />
+          <div mix={select.scrollButton({ direction: 'down' })} />
+        </div>
+      </select.Portal>
+      <select mix={select.hiddenInput()}>
+        <select.Options />
+      </select>
+    </select.Context>
   )
 }
 
@@ -474,24 +554,31 @@ function PlanItem(handle: Handle<{ value: string | null }>) {
 /**
  * Items with a title and a description, in the list and in the trigger.
  * Base UI takes objects as values; here the value is the plan's key, and
- * SelectValue looks the plan up.
+ * select.value() shows the chosen item's content.
  */
 export const SelectPlan = clientEntry(import.meta.url, function SelectPlan() {
   return () => (
-    <Select name="plan" defaultValue="starter">
-      <SelectTrigger aria-label="Subscription plan" mix={planStyles}>
-        <SelectValue>{(value: string | null) => <PlanItem value={value} />}</SelectValue>
-      </SelectTrigger>
-      <SelectContent>
-        <SelectGroup>
-          {plans.map((plan) => (
-            <SelectItem key={plan.value} value={plan.value} label={plan.name}>
-              <PlanItem value={plan.value} />
-            </SelectItem>
-          ))}
-        </SelectGroup>
-      </SelectContent>
-    </Select>
+    <select.Context name="plan" defaultValue="starter">
+      <button aria-label="Subscription plan" mix={[select.trigger(), planStyles]}>
+        <span mix={select.value()} />
+      </button>
+      <select.Portal>
+        <div mix={select.content()}>
+          <div mix={select.scrollButton({ direction: 'up' })} />
+          <div mix={select.group()}>
+            {plans.map((plan) => (
+              <div key={plan.value} mix={select.item({ value: plan.value, label: plan.name })}>
+                <PlanItem value={plan.value} />
+              </div>
+            ))}
+          </div>
+          <div mix={select.scrollButton({ direction: 'down' })} />
+        </div>
+      </select.Portal>
+      <select mix={select.hiddenInput()}>
+        <select.Options />
+      </select>
+    </select.Context>
   )
 })
 
@@ -520,14 +607,21 @@ export const SelectWithField = clientEntry(import.meta.url, function SelectWithF
       <label for={id} mix={field.label()}>
         Favorite fruit
       </label>
-      <Select name="favorite">
-        <SelectTrigger id={id} aria-describedby={`${id}-description`}>
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          <FruitItems />
-        </SelectContent>
-      </Select>
+      <select.Context name="favorite">
+        <button id={id} aria-describedby={`${id}-description`} mix={select.trigger()}>
+          <span mix={select.value()} />
+        </button>
+        <select.Portal>
+          <div mix={select.content()}>
+            <div mix={select.scrollButton({ direction: 'up' })} />
+            <FruitItems />
+            <div mix={select.scrollButton({ direction: 'down' })} />
+          </div>
+        </select.Portal>
+        <select mix={select.hiddenInput()}>
+          <select.Options />
+        </select>
+      </select.Context>
       <p id={`${id}-description`} mix={field.description()}>
         Choose your favorite fruit from the list.
       </p>
@@ -547,20 +641,27 @@ export const SelectInline = clientEntry(import.meta.url, function SelectInline()
   return () => (
     <div mix={rowStyles}>
       <input aria-label="Search" placeholder="Search..." mix={[input(), growStyles]} />
-      <Select>
-        <SelectTrigger aria-label="Filter" mix={narrowStyles}>
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectGroup>
-            {filters.map((filter) => (
-              <SelectItem key={filter.label} value={filter.value}>
-                {filter.label}
-              </SelectItem>
-            ))}
-          </SelectGroup>
-        </SelectContent>
-      </Select>
+      <select.Context>
+        <button aria-label="Filter" mix={[select.trigger(), narrowStyles]}>
+          <span mix={select.value()} />
+        </button>
+        <select.Portal>
+          <div mix={select.content()}>
+            <div mix={select.scrollButton({ direction: 'up' })} />
+            <div mix={select.group()}>
+              {filters.map((filter) => (
+                <div key={filter.label} mix={select.item({ value: filter.value })}>
+                  {filter.label}
+                </div>
+              ))}
+            </div>
+            <div mix={select.scrollButton({ direction: 'down' })} />
+          </div>
+        </select.Portal>
+        <select mix={select.hiddenInput()}>
+          <select.Options />
+        </select>
+      </select.Context>
       <select aria-label="Sort by" mix={[nativeSelect(), narrowStyles]}>
         <option value="">Sort by</option>
         <option value="name">Name</option>
@@ -581,14 +682,21 @@ export const SelectInDialog = clientEntry(import.meta.url, function SelectInDial
           <h2 mix={dialog.title()}>Select example</h2>
           <p mix={dialog.description()}>Use the select below to choose a fruit.</p>
         </div>
-        <Select>
-          <SelectTrigger aria-label="Fruit in the dialog">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            <FruitItems />
-          </SelectContent>
-        </Select>
+        <select.Context>
+          <button aria-label="Fruit in the dialog" mix={select.trigger()}>
+            <span mix={select.value()} />
+          </button>
+          <select.Portal>
+            <div mix={select.content()}>
+              <div mix={select.scrollButton({ direction: 'up' })} />
+              <FruitItems />
+              <div mix={select.scrollButton({ direction: 'down' })} />
+            </div>
+          </select.Portal>
+          <select mix={select.hiddenInput()}>
+            <select.Options />
+          </select>
+        </select.Context>
         <button mix={[button({ variant: 'ghost', size: 'icon-sm' }), dialog.close({ corner: true })]}>
           <XIcon label="Close" />
         </button>
@@ -614,20 +722,27 @@ export const SelectControlled = clientEntry(import.meta.url, function SelectCont
   return () => (
     <div mix={stackStyles}>
       <div mix={rowStyles}>
-        <Select value={value} onValueChange={set} items={sortings}>
-          <SelectTrigger aria-label="Sort invoices by">
-            <SelectValue placeholder="Sort by" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectGroup>
-              {sortings.map((sorting) => (
-                <SelectItem key={sorting.value} value={sorting.value}>
-                  {sorting.label}
-                </SelectItem>
-              ))}
-            </SelectGroup>
-          </SelectContent>
-        </Select>
+        <select.Context value={value} items={sortings}>
+          <button aria-label="Sort invoices by" mix={[select.trigger(), onSelectChange(({ value }) => set(value))]}>
+            <span mix={select.value({ placeholder: 'Sort by' })} />
+          </button>
+          <select.Portal>
+            <div mix={select.content()}>
+              <div mix={select.scrollButton({ direction: 'up' })} />
+              <div mix={select.group()}>
+                {sortings.map((sorting) => (
+                  <div key={sorting.value} mix={select.item({ value: sorting.value })}>
+                    {sorting.label}
+                  </div>
+                ))}
+              </div>
+              <div mix={select.scrollButton({ direction: 'down' })} />
+            </div>
+          </select.Portal>
+          <select mix={select.hiddenInput()}>
+            <select.Options />
+          </select>
+        </select.Context>
         <button mix={[button({ variant: 'outline' }), on('click', () => set(null))]}>Clear</button>
       </div>
       <p role="status" mix={statusStyles}>
@@ -649,25 +764,32 @@ export const SelectForm = clientEntry(import.meta.url, function SelectForm(handl
         <label for={id} mix={field.label()}>
           Billing country
         </label>
-        <Select name="country" required defaultValue={null} autocomplete="country">
-          <SelectTrigger id={id} aria-describedby={`${id}-hint`}>
-            <SelectValue placeholder="Select a country" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectGroup>
-              <SelectLabel>Europe</SelectLabel>
-              <SelectItem value="AT">Austria</SelectItem>
-              <SelectItem value="DE">Germany</SelectItem>
-              <SelectItem value="CH">Switzerland</SelectItem>
-            </SelectGroup>
-            <SelectSeparator />
-            <SelectGroup>
-              <SelectLabel>Elsewhere</SelectLabel>
-              <SelectItem value="CA">Canada</SelectItem>
-              <SelectItem value="JP">Japan</SelectItem>
-            </SelectGroup>
-          </SelectContent>
-        </Select>
+        <select.Context name="country" required defaultValue={null} autocomplete="country">
+          <button id={id} aria-describedby={`${id}-hint`} mix={select.trigger()}>
+            <span mix={select.value({ placeholder: 'Select a country' })} />
+          </button>
+          <select.Portal>
+            <div mix={select.content()}>
+              <div mix={select.scrollButton({ direction: 'up' })} />
+              <div mix={select.group()}>
+                <div mix={select.label()}>Europe</div>
+                <div mix={select.item({ value: 'AT' })}>Austria</div>
+                <div mix={select.item({ value: 'DE' })}>Germany</div>
+                <div mix={select.item({ value: 'CH' })}>Switzerland</div>
+              </div>
+              <div mix={select.separator()} />
+              <div mix={select.group()}>
+                <div mix={select.label()}>Elsewhere</div>
+                <div mix={select.item({ value: 'CA' })}>Canada</div>
+                <div mix={select.item({ value: 'JP' })}>Japan</div>
+              </div>
+              <div mix={select.scrollButton({ direction: 'down' })} />
+            </div>
+          </select.Portal>
+          <select mix={select.hiddenInput()}>
+            <select.Options />
+          </select>
+        </select.Context>
         <p id={`${id}-hint`} mix={field.description()}>
           Invoices show the tax rules of this country.
         </p>

@@ -36,7 +36,7 @@ import {
   watchMessageScrollerVisibility,
 } from '#remixcn/ui/message-scroller.tsx'
 import type { MessageScrollerDefaultScrollPosition } from '#remixcn/ui/message-scroller.tsx'
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '#remixcn/ui/select.tsx'
+import { onSelectChange, select } from '#remixcn/ui/select.tsx'
 import { onSliderChange, SliderRoot } from '#remixcn/ui/slider.tsx'
 import { toast } from '#remixcn/ui/sonner.tsx'
 import { Tabs, TabsList, TabsTrigger, tabsChangeType } from '#remixcn/ui/tabs.tsx'
@@ -1202,27 +1202,37 @@ export const MessageScrollerAnimation = clientEntry(import.meta.url, function Me
       footerBorder
       footer={
         <>
-          <Select<AnimationId>
-            value={animation}
-            onValueChange={(value) => {
-              if (!value) return
-              animation = value
-              void handle.update()
-            }}
-          >
-            <SelectTrigger aria-label="Animation preset">
-              <SelectValue>{animations[animation].name}</SelectValue>
-            </SelectTrigger>
-            <SelectContent align="start" side="top">
-              <SelectGroup>
-                {(Object.keys(animations) as AnimationId[]).map((id) => (
-                  <SelectItem key={id} value={id}>
-                    {animations[id].name}
-                  </SelectItem>
-                ))}
-              </SelectGroup>
-            </SelectContent>
-          </Select>
+          <select.Context value={animation}>
+            <button
+              aria-label="Animation preset"
+              mix={[
+                select.trigger(),
+                onSelectChange(({ value }) => {
+                  if (!value || !(value in animations)) return
+                  animation = value as AnimationId
+                  void handle.update()
+                }),
+              ]}
+            >
+              <span mix={select.value()} />
+            </button>
+            <select.Portal>
+              <div mix={select.content({ align: 'start', side: 'top' })}>
+                <div mix={select.scrollButton({ direction: 'up' })} />
+                <div mix={select.group()}>
+                  {(Object.keys(animations) as AnimationId[]).map((id) => (
+                    <div key={id} mix={select.item({ value: id })}>
+                      {animations[id].name}
+                    </div>
+                  ))}
+                </div>
+                <div mix={select.scrollButton({ direction: 'down' })} />
+              </div>
+            </select.Portal>
+            <select mix={select.hiddenInput()}>
+              <select.Options />
+            </select>
+          </select.Context>
           <button
             aria-label="Send Message"
             disabled={!chat.next || chat.busy}

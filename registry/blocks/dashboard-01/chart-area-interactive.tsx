@@ -19,7 +19,7 @@ import {
   XAxis,
 } from '#remixcn/ui/chart.tsx'
 import type { ChartConfig } from '#remixcn/ui/chart.tsx'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '#remixcn/ui/select.tsx'
+import { onSelectChange, select } from '#remixcn/ui/select.tsx'
 import { ToggleGroup, ToggleGroupItem, toggleGroupChangeType } from '#remixcn/ui/toggle-group.tsx'
 
 // Sample data: the visitors of each day. Load your own in your route instead.
@@ -252,24 +252,34 @@ export function ChartAreaInteractive(handle: Handle) {
                 </ToggleGroupItem>
               ))}
             </ToggleGroup>
-            <Select
-              value={timeRange}
-              items={rangeLabels}
-              onValueChange={(value) => {
-                if (isRange(value)) choose(value)
-              }}
-            >
-              <SelectTrigger size="sm" aria-label="Time range" mix={styles.select}>
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {ranges.map((range) => (
-                  <SelectItem key={range.value} value={range.value}>
-                    {range.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            <select.Context value={timeRange} items={rangeLabels}>
+              <button
+                aria-label="Time range"
+                mix={[
+                  select.trigger({ size: 'sm' }),
+                  styles.select,
+                  onSelectChange(({ value }) => {
+                    if (isRange(value)) choose(value)
+                  }),
+                ]}
+              >
+                <span mix={select.value()} />
+              </button>
+              <select.Portal>
+                <div mix={select.content()}>
+                  <div mix={select.scrollButton({ direction: 'up' })} />
+                  {ranges.map((range) => (
+                    <div key={range.value} mix={select.item({ value: range.value })}>
+                      {range.label}
+                    </div>
+                  ))}
+                  <div mix={select.scrollButton({ direction: 'down' })} />
+                </div>
+              </select.Portal>
+              <select mix={select.hiddenInput()}>
+                <select.Options />
+              </select>
+            </select.Context>
           </CardAction>
         </CardHeader>
         <CardContent mix={styles.content}>
