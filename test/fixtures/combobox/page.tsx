@@ -31,14 +31,8 @@ import {
   ComboboxWithGroups,
   ComboboxWithOtherInputs,
 } from '../../../registry/examples/combobox-example.tsx'
-import {
-  Combobox,
-  ComboboxContent,
-  ComboboxEmpty,
-  ComboboxInput,
-  ComboboxItem,
-  ComboboxList,
-} from '#remixcn/ui/combobox.tsx'
+import { combobox } from '#remixcn/ui/combobox.tsx'
+import { inputGroup } from '#remixcn/ui/input-group.tsx'
 
 import { EmptyValueChoices, ListedEmptyValueChoices } from './islands.tsx'
 
@@ -310,19 +304,34 @@ export function ComboboxExamples(handle: Handle<{ stylesheets: string[]; script:
               title="Server only"
               description="Rendered by the page, outside any client entry: the native select stays the control."
             >
-              <Combobox name="status" items={statuses} defaultValue="Open">
-                <ComboboxInput aria-label="Invoice status" placeholder="Select a status" />
-                <ComboboxContent>
-                  <ComboboxEmpty>No statuses found.</ComboboxEmpty>
-                  <ComboboxList>
-                    {(status: string) => (
-                      <ComboboxItem key={status} value={status}>
-                        {status}
-                      </ComboboxItem>
-                    )}
-                  </ComboboxList>
-                </ComboboxContent>
-              </Combobox>
+              <combobox.Context name="status" items={statuses} defaultValue="Open">
+                <div mix={[inputGroup(), combobox.box()]}>
+                  <input
+                    aria-label="Invoice status"
+                    placeholder="Select a status"
+                    mix={[inputGroup.control(), combobox.input()]}
+                  />
+                  <div mix={inputGroup.addon({ align: 'inline-end' })}>
+                    <button aria-label="Show suggestions" mix={combobox.toggle()} />
+                  </div>
+                </div>
+                <combobox.Portal>
+                  <div mix={combobox.content()}>
+                    <div mix={combobox.empty()}>No statuses found.</div>
+                    <div mix={combobox.list()}>
+                      {statuses.map((status) => (
+                        <div key={status} mix={combobox.item(status)}>
+                          {status}
+                        </div>
+                      ))}
+                    </div>
+                    <div mix={combobox.status()} />
+                  </div>
+                </combobox.Portal>
+                <select mix={combobox.hiddenInput()}>
+                  <combobox.Options />
+                </select>
+              </combobox.Context>
             </Example>
             <Example
               title="Empty values"

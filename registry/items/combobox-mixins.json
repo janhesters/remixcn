@@ -1,0 +1,8 @@
+{
+  "name": "combobox-mixins",
+  "type": "registry:lib",
+  "title": "Combobox mixins",
+  "description": "combobox.Context and the combobox.input(), combobox.content(), combobox.item(), combobox.chip() and other role mixins that the Combobox entry exposes: a text input that filters a list of items on the elements you render, with one value or several, and a native select that holds the form value.",
+  "registryDependencies": ["@remixcn/anchor-position", "@remixcn/announce", "@remixcn/aria", "@remixcn/button", "@remixcn/composite", "@remixcn/focus-scope", "@remixcn/input-group-mixins", "@remixcn/popup", "@remixcn/portal", "@remixcn/select-mixins", "@remixcn/state", "@remixcn/styles", "@remixcn/theme"],
+  "files": [{ "path": "registry/lib/combobox-mixins.tsx", "type": "registry:lib", "target": "@lib/combobox-mixins.tsx" }]
+}
