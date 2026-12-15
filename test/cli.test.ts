@@ -37,6 +37,7 @@ import { usage as citationUsage } from '../apps/docs/app/content/ai-elements/inl
 import { usage as modelSelectorUsage } from '../apps/docs/app/content/ai-elements/model-selector.tsx'
 import { usage as promptInputUsage } from '../apps/docs/app/content/ai-elements/prompt-input.tsx'
 import { usage as queueUsage } from '../apps/docs/app/content/ai-elements/queue.tsx'
+import { usage as reasoningUsage } from '../apps/docs/app/content/ai-elements/reasoning.tsx'
 import { usage as sourcesUsage } from '../apps/docs/app/content/ai-elements/sources.tsx'
 import { usage as stackTraceUsage } from '../apps/docs/app/content/ai-elements/stack-trace.tsx'
 import { usage as suggestionUsage } from '../apps/docs/app/content/ai-elements/suggestion.tsx'
@@ -1220,12 +1221,33 @@ describe('the packed remixcn executable', () => {
             '',
           ].join('\n'),
         )
+        assert.equal(guideUsage('reasoning'), withoutInstallNote(reasoningUsage))
+        writeFileSync(join(app, 'app/ui/public/thinking.tsx'), installedUsage(reasoningUsage))
+        writeFileSync(
+          join(app, 'app/actions/render-reasoning.tsx'),
+          [
+            "import { renderToString } from 'remix/component/server'",
+            '',
+            "import { Thinking } from '../ui/public/thinking.tsx'",
+            '',
+            'process.stdout.write(await renderToString(<Thinking text="Install takes 38s." streaming={false} seconds={12} />) + \'<!-- next -->\')',
+            'process.stdout.write(await renderToString(<Thinking text="" streaming />))',
+            '',
+          ].join('\n'),
+        )
         typecheck(app)
 
         let research = await runNode(['--import', 'remix/node-tsx', 'app/actions/render-research.tsx'], app)
         assert.equal(research.status, 0, research.stderr)
         assert.match(research.stdout, /<button [^>]*aria-expanded="true"[^>]*>Researching</)
         assert.match(research.stdout, /<li [^>]*data-status="running"[^>]*>.*Reading the build log.*\(in progress\)/)
+        let thought = await runNode(['--import', 'remix/node-tsx', 'app/actions/render-reasoning.tsx'], app)
+        assert.equal(thought.status, 0, thought.stderr)
+        let [done, empty] = thought.stdout.split('<!-- next -->')
+        assert.match(done, /<button [^>]*aria-expanded="false"[^>]*>.*Thought.*12s/)
+        assert.match(done, /<div [^>]*hidden[^>]*>Install takes 38s\.<\/div>/)
+        assert.doesNotMatch(empty, /<button/)
+        assert.match(empty, /data-status="running".*Thinking.*\(in progress\)/)
 
         let rendered = await runNode(['--import', 'remix/node-tsx', 'app/actions/render-thinking.tsx'], app)
         assert.equal(rendered.status, 0, rendered.stderr)
