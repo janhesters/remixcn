@@ -2,6 +2,7 @@
 import type { Page } from 'playwright'
 import * as assert from 'remix/assert'
 
+import { findAccessibilityViolations } from '../accessibility.ts'
 import type { SidebarBlockTests } from '../block-tests.ts'
 
 /**
@@ -53,6 +54,67 @@ export default {
         await page.getByRole('switch', { name: 'Unreads' }).click()
         await page.waitForFunction((count) => document.querySelectorAll('[role="region"] a').length < count, all)
         assert.ok((await inbox.count()) > 0)
+      },
+    },
+    {
+      title:
+        'marks the mail a click or Enter chooses in Sidebar 09 as the current one, on the page and without an accessibility violation',
+      async run(t, { open }) {
+        let page = await open(t, '/sidebar-09')
+        let mails = page.getByRole('region', { name: 'Inbox' }).getByRole('link')
+        let meeting = mails.filter({ hasText: 'Meeting Tomorrow' })
+        let update = mails.filter({ hasText: 'Re: Project Update' })
+        assert.equal(await meeting.getAttribute('href'), '?mail=meeting-tomorrow')
+        assert.equal(await meeting.getAttribute('data-slot'), 'sidebar-menu-button')
+        assert.equal(await page.locator('[role="region"] [aria-current]').count(), 0)
+        let url = page.url()
+
+        await meeting.click()
+        await page.waitForFunction(() => document.querySelector('[role="region"] a[aria-current="page"]'))
+        assert.equal(page.url(), url, 'the click keeps the page where it is')
+        assert.equal(await meeting.getAttribute('aria-current'), 'page')
+        assert.equal(await meeting.getAttribute('data-active'), '')
+        assert.equal((await meeting.boundingBox())!.height, 116, 'the current mail keeps its row')
+
+        await update.focus()
+        await page.keyboard.press('Enter')
+        await page.waitForFunction(() =>
+          document.querySelector('[role="region"] a[aria-current="page"]')?.textContent?.includes('Project Update'),
+        )
+        assert.equal(await meeting.getAttribute('aria-current'), null)
+        assert.equal(await page.locator('[role="region"] [aria-current]').count(), 1)
+        assert.equal(page.url(), url)
+
+        await page.getByRole('button', { name: 'Drafts' }).click()
+        let draft = page.getByRole('region', { name: 'Drafts' }).getByRole('link', { name: /Project Update/ })
+        assert.equal(
+          await draft.getAttribute('aria-current'),
+          'page',
+          'the current mail stays current in another folder',
+        )
+
+        let found: string[] = []
+        for (let theme of ['light', 'dark']) {
+          await page.evaluate((value) => document.documentElement.setAttribute('data-theme', value), theme)
+          for (let violation of await findAccessibilityViolations(page)) found.push(`${theme}: ${violation}`)
+        }
+        assert.deepEqual(found, [])
+      },
+    },
+    {
+      title: "renders Sidebar 09's mails as links to ?mail=<id> that open without JavaScript",
+      async run(t, { open }) {
+        let page = await open(t, '/sidebar-09', { javaScript: false })
+        let mails = page.getByRole('region', { name: 'Inbox' }).getByRole('link')
+        assert.equal(await mails.count(), 10)
+        assert.deepEqual(
+          await mails.evaluateAll((links) => [
+            ...new Set(links.map((link) => `${link.getAttribute('data-slot')} ${link.hasAttribute('aria-current')}`)),
+          ]),
+          ['sidebar-menu-button false'],
+        )
+        await mails.filter({ hasText: 'Weekend Plans' }).click()
+        await page.waitForURL((url) => url.search === '?mail=weekend-plans')
       },
     },
     {
