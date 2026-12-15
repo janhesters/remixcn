@@ -1175,13 +1175,11 @@
       "dependsOn": [
         "theme",
         "styles",
-        "layer",
-        "focus-scope",
-        "modal",
         "anchor-position",
-        "hover-intent",
+        "focus-scope",
+        "popup",
         "portal",
-        "top-layer"
+        "state"
       ],
       "upstreamImports": [
         "@base-ui/react",

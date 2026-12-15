@@ -6,7 +6,7 @@ import { render } from 'remix/component/test'
 import type { RenderResult } from 'remix/component/test'
 import type { TestContext } from 'remix/test'
 
-/** Puts the element in a Context or another parent, such as `(element) => <Popover open>{element}</Popover>`. */
+/** Puts the element in a Context or another parent, such as `(element) => <popover.Context open>{element}</popover.Context>`. */
 export type Within = (element: RemixNode) => RemixNode
 
 export interface MixinMount<Node extends HTMLElement> extends RenderResult {

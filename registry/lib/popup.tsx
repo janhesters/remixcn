@@ -577,6 +577,8 @@ export interface PopupSurfaceOptions extends Omit<FloatingOptions, 'strategy'> {
   returnFocusOnEscape?: boolean
   /** Decides, as each close starts, whether its exit plays, as topLayer() takes it (defaults to playing it). */
   exit?: PopupExitDecision
+  /** Whether a modal popup keeps Tab and Shift+Tab inside it (defaults to `true`). With `false`, Tab also reaches its triggers, which stay usable. */
+  trapFocus?: boolean
 }
 
 const surfaceMixin = createMixin<HTMLElement, [popup: Popup, options: PopupSurfaceOptions]>(
@@ -598,6 +600,7 @@ const surfaceMixin = createMixin<HTMLElement, [popup: Popup, options: PopupSurfa
       returnFocusOnEscape = false,
       exit,
       keep,
+      trapFocus = true,
       ...placement
     } = options
     if (!state.running) handle.queueTask(() => state.start())
@@ -647,7 +650,7 @@ const surfaceMixin = createMixin<HTMLElement, [popup: Popup, options: PopupSurfa
           focusScope({
             open: open && focus && !hovered,
             // A modal popup keeps Tab and Shift+Tab inside it, as Base UI's modal popover does.
-            trapFocus: isModal,
+            trapFocus: isModal && trapFocus,
             initialFocus: state.keptFocus ?? initialFocus,
             returnFocus: finalFocus ?? (() => state.trigger),
           }),

@@ -2,308 +2,128 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn), Base UI (MIT, Copyright (c) 2019 Material-UI SAS) and Remix (MIT, Copyright (c) 2025 Shopify Inc.).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { attrs, createMixin, css, Fragment, on, ref } from 'remix/component'
-import type { Handle, MixinDescriptor, Props, RemixElement, RemixNode } from 'remix/component'
+import { attrs, createElement, createMixin, css } from 'remix/component'
+import type { Handle, MixInput, RemixNode } from 'remix/component'
 
-import { anchorPosition } from '#remixcn/lib/anchor-position.ts'
 import type { Align, AnchorTarget, Side } from '#remixcn/lib/anchor-position.ts'
-import { focusScope } from '#remixcn/lib/focus-scope.ts'
 import type { FocusScopeOptions } from '#remixcn/lib/focus-scope.ts'
-import { hoverIntent } from '#remixcn/lib/hover-intent.ts'
-import { dismissableLayer } from '#remixcn/lib/layer.ts'
-import { modal as modalMixin } from '#remixcn/lib/modal.ts'
-import { isUntouched, PopupPortal, portalTarget } from '#remixcn/lib/portal.tsx'
+import { createPopup, definePopupOpenChange, popupClose, popupSurface, popupTrigger } from '#remixcn/lib/popup.tsx'
+import type { Popup, PopupOpenChangeReason } from '#remixcn/lib/popup.tsx'
+import { PopupPortal } from '#remixcn/lib/portal.tsx'
+import { createRegistry, registerPart } from '#remixcn/lib/state.ts'
+import type { ChangeEventOf, Registry } from '#remixcn/lib/state.ts'
 import { keptRadius, mergeStyles, transition } from '#remixcn/lib/styles.ts'
-import { topLayer } from '#remixcn/lib/top-layer.ts'
 
-// A popover is a non-modal dialog next to its trigger. A click on the
-// trigger opens it and moves focus inside; Escape, a press elsewhere, Tab
-// out of it and its close button close it and return focus to the trigger.
-// The content is a native popover in the top layer, above everything and
-// outside any box that clips its overflow.
+// A popover is a non-modal dialog next to its trigger. You render its
+// elements and give each its role through `mix`: popover.trigger() on the
+// button that opens it, popover.content() on the dialog, and popover.title(),
+// popover.description() and popover.close() inside it. popover.Context holds
+// the open state they share, and popover.Portal moves the content to the end
+// of the page once the script runs, as Base UI's does.
 //
-// Until the browser runs it, and on a page without JavaScript, the trigger
-// opens the popover natively with popovertarget: the browser shows it in the
-// middle of the screen, and Escape or a click elsewhere closes it. Once it
-// runs, it places the popover next to the trigger and handles focus. The
-// parts run in the browser inside your client entry, like Button, so they
-// take your mixins.
+// A press on the trigger opens it and moves focus inside; Escape, a press
+// elsewhere, Tab out of it and its close button close it and return focus to
+// the trigger. The content is a native popover in the top layer, above
+// everything and outside any box that clips its overflow.
 //
-// Once it runs, in Remix 3.4.0 and later, the content moves into a portal at
-// the end of the page, as Base UI's does, or of the dialog or popover around
-// the trigger: see portal.tsx. Content the browser opened, focused or took
-// input in before it ran stays where it is, with what it holds.
+// On the server, until the script runs, and on a page without JavaScript, the
+// trigger opens the content natively with popovertarget: the browser shows it
+// in the middle of the screen, and Escape or a press elsewhere closes it. Once
+// it runs, it places the content next to the trigger and handles focus. The
+// roles run in the browser inside your client entry, so they take your other
+// mixins. Content the browser opened, focused or took input in before the
+// script ran stays where it is, with what it holds.
 //
 // A trigger with openOnHover also opens it when the pointer rests on it, and
 // a popover opened that way stays open while the pointer is on the trigger,
-// the popover or the way between them. It leaves focus where it is and isn't
-// modal; a click or Enter on the trigger keeps it open as if pressed.
+// the content or the way between them. It leaves focus where it is and isn't
+// modal; a press on the trigger keeps it open as if pressed.
 
-export type PopoverOpenChangeReason =
-  | 'trigger-press'
-  | 'trigger-hover'
-  | 'close-press'
-  | 'escape-key'
-  | 'outside-press'
-  | 'focus-out'
-  | 'parent-dismissed'
-  | 'trigger-removed'
-
-export const popoverOpenChangeType = 'remixcn:popover-open-change' as const
+export type PopoverOpenChangeReason = PopupOpenChangeReason
 
 /**
- * Dispatched on the popover's content before it opens or closes. It doesn't
- * bubble, so a listener on the content hears only its own popover, not one
- * nested inside it. `open` is the next state and `reason` says what asked for
- * it. Cancel it with `preventDefault()` to keep the current state. It takes
- * the place of Base UI's `onOpenChange`.
+ * Dispatched on the popover's content before it opens or closes, with `open`,
+ * the next state, `reason`, what asked for it, and `cause`, the event that
+ * did, if any. It bubbles, so a listener around a nested popover hears that
+ * one's too: compare `event.target` when that matters. Cancel it with
+ * `preventDefault()` to keep the current state. It takes the place of Base
+ * UI's `onOpenChange`.
  */
-export class PopoverOpenChangeEvent extends Event {
-  readonly open: boolean
-  readonly reason: PopoverOpenChangeReason
-  /** The event that asked for the change, if any. */
-  readonly cause: Event | undefined
+export const PopoverOpenChangeEvent = definePopupOpenChange('remixcn:popover-open-change')
+export type PopoverOpenChangeEvent = ChangeEventOf<typeof PopoverOpenChangeEvent>
 
-  constructor(open: boolean, reason: PopoverOpenChangeReason, cause?: Event) {
-    super(popoverOpenChangeType, { cancelable: true })
-    this.open = open
-    this.reason = reason
-    this.cause = cause
-  }
+/** Listens for `PopoverOpenChangeEvent` on its host, also as it bubbles from a popover's content inside it. */
+export const onPopoverOpenChange = PopoverOpenChangeEvent.on
+
+interface PopoverState {
+  popup: Popup
+  /** Whether the rest of the page waits while it's open; hover alone never makes it wait. */
+  modal(): boolean
+  titles: Registry<string>
+  descriptions: Registry<string>
 }
 
-declare global {
-  interface HTMLElementEventMap {
-    [popoverOpenChangeType]: PopoverOpenChangeEvent
-  }
+function usePopover(handle: { context: { get(type: unknown): unknown } }, role: string) {
+  let state = handle.context.get(PopoverContext) as PopoverState | undefined
+  if (!state) throw new Error(`${role} must be inside popover.Context`)
+  return state
 }
 
-type Label = 'title' | 'description'
-
-interface PopoverApi {
-  open: boolean
-  /** Whether the content renders through a portal: decided once, when it starts to run. */
-  portaled: boolean
-  /** Whether hover opened it and nothing pressed it since: it closes when the pointer leaves, keeps focus where it is and isn't modal. */
-  hovered: boolean
-  running: boolean
-  modal: boolean
-  contentId: string
-  titleId: string
-  descriptionId: string
-  /** Label ids found in the browser, for parts the render couldn't see. */
-  labels: Partial<Record<Label, string>>
-  /** Whether the content's render found each label part. */
-  rendered: Record<Label, boolean>
-  trigger: HTMLElement | null
-  content: HTMLElement | null
-  /** The element that held focus in content the browser opened before it ran, which gets it back once it runs. */
-  keptFocus: (() => HTMLElement | null) | null
-  /** Asks to open or close it, and says whether the state changes. */
-  setOpen(open: boolean, reason: PopoverOpenChangeReason, cause?: Event): boolean
-  /** Hover intent's request: it opens a closed popover and closes only one hover opened. */
-  hover(open: boolean, cause?: Event): void
-  /** A press on the trigger: it opens or closes the popover, and keeps one hover opened. */
-  press(cause: Event): void
-  /** Closes a non-modal popover once focus leaves both the trigger and the content. */
-  focusOut(event: FocusEvent): void
-  attachTrigger(element: HTMLElement, signal: AbortSignal): void
-  attachContent(element: HTMLElement, signal: AbortSignal): void
-  /** Takes the id the content renders, for content the root's render can't see. */
-  adoptContentId(id: string): void
-  /** Takes the id a title or description renders, for one the content's render can't see. */
-  adoptLabel(label: Label, id: string): void
-  attachLabel(label: Label, element: HTMLElement, signal: AbortSignal): void
-}
-
-function isElement(node: unknown): node is RemixElement {
-  return typeof node === 'object' && node !== null && '$rmx' in node
-}
-
-/**
- * The props of the first `type` element among `node`, through host elements,
- * fragments and the components in `through`, but not other components.
- */
-function findProps<P>(node: unknown, type: unknown, through: unknown[] = []): P | undefined {
-  if (Array.isArray(node)) {
-    for (let child of node) {
-      let found = findProps<P>(child, type, through)
-      if (found) return found
-    }
-    return undefined
-  }
-  if (!isElement(node)) return undefined
-  if (node.type === type) return node.props as P
-  if (typeof node.type === 'string' || node.type === Fragment || through.includes(node.type)) {
-    return findProps<P>(node.props.children, type, through)
-  }
-  return undefined
-}
-
-/** Gives focus back to the element in `content` that has it now, with a text field's selection. */
-function keepFocus(content: HTMLElement | null): (() => HTMLElement | null) | null {
-  let active = content?.ownerDocument.activeElement
-  if (!content || !(active instanceof HTMLElement) || !content.contains(active)) return null
-  let field = active instanceof HTMLInputElement || active instanceof HTMLTextAreaElement ? active : null
-  let start = field?.selectionStart ?? null
-  let end = field?.selectionEnd ?? null
-  let direction = field?.selectionDirection ?? undefined
-  return () => {
-    if (!active.isConnected) return null
-    active.focus()
-    if (field && start !== null && end !== null) field.setSelectionRange(start, end, direction)
-    return active
-  }
-}
-
-function usePopover(handle: { context: { get(type: unknown): unknown } }, part: string) {
-  let api = handle.context.get(Popover) as PopoverApi | undefined
-  if (!api) throw new Error(`${part} must be inside a Popover`)
-  return api
-}
-
-export interface PopoverProps {
+export interface PopoverContextProps {
   /** Whether the popover is open, for a popover you control. Update it from `PopoverOpenChangeEvent`. */
   open?: boolean
-  /** Whether the popover starts open. */
+  /** Whether the popover starts open, once the script runs. */
   defaultOpen?: boolean
   /**
    * Whether the rest of the page waits while it's open: it can't be scrolled
    * or used, and focus stays in the popover and its trigger. Defaults to `false`.
    */
   modal?: boolean
+  /** The content's id, which the trigger names on the server too. Defaults to one the Context makes. */
+  id?: string
   children?: RemixNode
 }
 
-/** Groups a popover's trigger and content and holds whether it's open. It renders no element. */
-export function Popover(handle: Handle<PopoverProps, PopoverApi>) {
-  let uncontrolledOpen = handle.props.defaultOpen ?? false
-  let foundContentId: string | undefined
-  // What opened it last, until it renders closed.
-  let openedBy: PopoverOpenChangeReason | null = null
-
-  let api: PopoverApi = {
-    open: false,
-    portaled: false,
-    hovered: false,
-    running: false,
-    modal: false,
-    contentId: `${handle.id}-content`,
-    titleId: `${handle.id}-title`,
-    descriptionId: `${handle.id}-description`,
-    labels: {},
-    rendered: { title: false, description: false },
-    trigger: null,
-    content: null,
-    keptFocus: null,
-    setOpen(open, reason, cause) {
-      if (handle.signal.aborted || !api.running) return false
-      if (open === (handle.props.open ?? uncontrolledOpen)) return false
-      let event = new PopoverOpenChangeEvent(open, reason, cause)
-      api.content?.dispatchEvent(event)
-      if (event.defaultPrevented) return false
-      if (handle.props.open === undefined) uncontrolledOpen = open
-      // A close request keeps what opened it until it renders closed: an owner may keep it open.
-      if (open) openedBy = reason
-      void handle.update()
-      return true
-    },
-    hover(open, cause) {
-      // The trigger's state in the page, such as a disabled fieldset around it.
-      let disabled = api.trigger?.matches(':disabled, [aria-disabled="true"]') ?? false
-      let applies = open ? !api.open && !disabled : api.hovered
-      // A request it turns down renders again, so hover intent learns the state it kept.
-      if (!applies || !api.setOpen(open, 'trigger-hover', cause)) void handle.update()
-    },
-    press(cause) {
-      if (!api.hovered) {
-        api.setOpen(!api.open, 'trigger-press', cause)
-        return
-      }
-      // As Base UI's stickIfOpen: the press keeps it open, now as a pressed popover with focus inside.
-      openedBy = 'trigger-press'
-      void handle.update()
-    },
-    focusOut(event) {
-      // Without a next element, the window lost focus or a press elsewhere moved it: the layer decides.
-      let next = event.relatedTarget
-      let document = next instanceof Node ? next.ownerDocument : null
-      if (api.modal || !api.open || !document) return
-      let inside = (node: Node | null) => Boolean(node && (api.content?.contains(node) || api.trigger?.contains(node)))
-      if (inside(next as Node)) return
-      // Once the browser has moved focus: closing while it moves leaves no focused element,
-      // and the focus scope would put focus back on the trigger.
-      document.defaultView?.setTimeout(() => {
-        if (!inside(document.activeElement)) api.setOpen(false, 'focus-out', event)
-      })
-    },
-    attachTrigger(element, signal) {
-      api.trigger = element
-      signal.addEventListener('abort', () => {
-        if (api.trigger !== element) return
-        api.trigger = null
-        // A keyed trigger that is replaced comes back before this runs; one that is gone closes the popover.
-        queueMicrotask(() => {
-          if (!api.trigger && api.open) api.setOpen(false, 'trigger-removed')
-        })
-      })
-    },
-    attachContent(element, signal) {
-      api.content = element
-      signal.addEventListener('abort', () => {
-        if (api.content === element) api.content = null
-      })
-    },
-    adoptContentId(id) {
-      if (foundContentId === id || handle.signal.aborted) return
-      foundContentId = id
-      void handle.update()
-    },
-    adoptLabel(label, id) {
-      if (api.labels[label] === id || handle.signal.aborted) return
-      api.labels[label] = id
-      if (!api.rendered[label]) void handle.update()
-    },
-    attachLabel(label, element, signal) {
-      signal.addEventListener('abort', () => {
-        if (api.labels[label] !== element.id) return
-        delete api.labels[label]
-        // After the commit that removed it, which may have removed the popover too.
-        queueMicrotask(() => {
-          if (!api.rendered[label] && !handle.signal.aborted) void handle.update()
-        })
-      })
-    },
+/**
+ * Holds whether the popover is open and the ids its trigger, content, title
+ * and description share. It renders no element.
+ */
+function PopoverContext(handle: Handle<PopoverContextProps, PopoverState>) {
+  let popup = createPopup(handle, {
+    open: () => handle.props.open,
+    defaultOpen: handle.props.defaultOpen,
+    event: PopoverOpenChangeEvent,
+    id: () => handle.props.id,
+    through: [PopoverPortal],
+    surfaces: [contentMixin],
+  })
+  let titles = createRegistry<string>({ signal: handle.signal })
+  let descriptions = createRegistry<string>({ signal: handle.signal })
+  // The content names the title and description that joined, so it renders again when they change.
+  let relabel = () => {
+    if (!handle.signal.aborted) void handle.update()
   }
-  handle.context.set(api)
+  titles.subscribe(relabel, handle.signal)
+  descriptions.subscribe(relabel, handle.signal)
 
+  handle.context.set({ popup, modal: () => (handle.props.modal ?? false) && !popup.hovered, titles, descriptions })
+
+  return () => handle.props.children
+}
+
+/**
+ * Renders the content at the end of the page once the script runs, or of the
+ * dialog, popover or form around the trigger, as Base UI's portal does. On
+ * the server and for content the browser already opened, it renders in place.
+ */
+function PopoverPortal(handle: Handle<{ children?: RemixNode }>) {
   return () => {
-    let { open, modal = false, children } = handle.props
-    // Tasks run only in the browser, after the first commit. Until then the popover renders closed.
-    if (!api.running) {
-      handle.queueTask(() => {
-        // One the browser already opened natively stays open, now next to its trigger.
-        if (handle.props.open === undefined && api.content?.matches(':popover-open')) uncontrolledOpen = true
-        // Turning it into a manual popover hides it for a moment, and the browser returns focus to the
-        // trigger: the field that had it gets it back, with its selection.
-        api.keptFocus = keepFocus(api.content)
-        // Moving mounts the content anew, so content in use keeps its place.
-        api.portaled = isUntouched(api.content)
-        api.running = true
-        void handle.update()
-      })
-    }
-
-    api.contentId = findProps<{ id?: string }>(children, PopoverContent)?.id ?? foundContentId ?? `${handle.id}-content`
-    api.open = api.running && (open ?? uncontrolledOpen)
-    if (!api.open) {
-      openedBy = null
-      api.keptFocus = null
-    }
-    api.hovered = api.open && openedBy === 'trigger-hover'
-    // Hover alone never makes the page wait.
-    api.modal = modal && !api.hovered
-    return children
+    let { popup, modal } = usePopover(handle, 'popover.Portal')
+    return (
+      <PopupPortal target={popup.portal} surface={() => popup.surface} tabOrder={popup.open && !modal()}>
+        {handle.props.children}
+      </PopupPortal>
+    )
   }
 }
 
@@ -316,81 +136,30 @@ export interface PopoverTriggerOptions {
   closeDelay?: number
 }
 
-function isDisabled(props: Record<string, unknown>) {
-  return props.disabled === true || props['aria-disabled'] === true || props['aria-disabled'] === 'true'
-}
-
 const triggerMixin = createMixin<HTMLElement, [options: PopoverTriggerOptions]>((handle, type) => {
-  // Only a button can open a popover natively.
-  let native = type === 'button'
+  let defaults = type === 'button' ? { type: 'button' } : null
 
-  return (options, props) => {
-    let api = usePopover(handle, 'popoverTrigger()')
-    let { openOnHover = false, delay = 300, closeDelay = 0 } = options
+  return ({ openOnHover = false, delay = 300, closeDelay = 0 }) => {
+    let { popup } = usePopover(handle, 'popover.trigger()')
 
-    return (
-      <handle.element
-        aria-haspopup="dialog"
-        aria-controls={api.contentId}
-        // Until it runs, the browser reports the state of a popovertarget button itself.
-        aria-expanded={api.running ? String(api.open) : undefined}
-        data-popup-open={api.open ? '' : undefined}
-        popovertarget={native && !api.running ? api.contentId : undefined}
-        mix={[
-          attrs({ 'data-slot': 'popover-trigger' }),
-          ref((node, signal) => api.attachTrigger(node, signal)),
-          on('click', (event) => {
-            if (!event.defaultPrevented) api.press(event)
-          }),
-          // Focus that leaves through the trigger leaves the popover too.
-          on('focusout', (event) => api.focusOut(event)),
-          // Always mixed in, so turning hover off stops its timers; while off it asks nothing.
-          // It sees only a popover hover opened as open, so it never asks to close a pressed one.
-          hoverIntent({
-            open: api.hovered,
-            // Also while a press keeps it open, so a delay that ran stops and Escape's close holds.
-            disabled: !openOnHover || isDisabled(props) || (api.open && !api.hovered),
-            delay,
-            closeDelay,
-            openOnFocus: false,
-            trackFocus: false,
-            popup: () => api.content,
-            onOpenChange: (open, _reason, event) => api.hover(open, event),
-          }),
-        ]}
-      />
-    )
+    return createElement(handle.element, {
+      mix: [
+        attrs({ ...defaults, 'data-slot': 'popover-trigger' }),
+        popupTrigger(popup, { haspopup: 'dialog', hover: openOnHover ? { delay, closeDelay } : false }),
+      ],
+    })
   }
 })
 
 /**
- * Makes any element the popover's trigger, such as a styled button:
- * `<button type="button" mix={[button({ variant: 'outline' }), popoverTrigger()]}>`.
- * On a native button, it opens the popover before the browser runs it too.
- * `popoverTrigger({ openOnHover: true })` also opens it on hover.
+ * Makes the element you render the popover's trigger, such as a styled
+ * button: `<button mix={[button({ variant: 'outline' }), popover.trigger()]}>`.
+ * On a native button, it opens the content with popovertarget before the
+ * script runs too, and defaults to type="button". With `openOnHover`, resting
+ * the pointer on it opens the popover as well.
  */
-export function popoverTrigger(
-  options: PopoverTriggerOptions = {},
-): MixinDescriptor<HTMLElement, [options: PopoverTriggerOptions]> {
+function popoverTrigger(options: PopoverTriggerOptions = {}): MixInput<HTMLElement> {
   return triggerMixin(options)
-}
-
-export type PopoverTriggerProps = Props<'button'> & PopoverTriggerOptions
-
-/** A native button that opens and closes the popover, and with `openOnHover` opens it on hover. Give it `button()` for the look of a button. */
-export function PopoverTrigger(handle: Handle<PopoverTriggerProps>) {
-  return () => {
-    let { openOnHover, delay, closeDelay, type = 'button', mix, ...props } = handle.props
-
-    return (
-      <button
-        data-slot="popover-trigger"
-        {...props}
-        type={type}
-        mix={[mix, popoverTrigger({ openOnHover, delay, closeDelay })]}
-      />
-    )
-  }
 }
 
 export interface CollisionAvoidance {
@@ -400,7 +169,7 @@ export interface CollisionAvoidance {
   align?: 'shift' | 'none'
 }
 
-export interface PopoverContentProps extends Props<'div'> {
+export interface PopoverContentOptions {
   /** The side of the trigger to show on (defaults to `'bottom'`). `'inline-start'` and `'inline-end'` follow the text direction. */
   side?: Side
   /** The gap to the trigger, in pixels (defaults to `4`). */
@@ -462,173 +231,145 @@ const contentStyles = css(
   ),
 )
 
-/**
- * The popover: a dialog its title and description name and describe. It stays
- * in the document while closed, hidden, so the trigger's aria-controls always
- * points at it and what you type in it stays.
- */
-export function PopoverContent(handle: Handle<PopoverContentProps>) {
-  return () => {
-    let api = usePopover(handle, 'PopoverContent')
-    let {
-      side = 'bottom',
-      sideOffset = 4,
-      align = 'center',
-      alignOffset = 0,
-      collisionPadding = 5,
-      collisionBoundary = null,
-      collisionAvoidance = {},
-      anchor,
-      initialFocus,
-      finalFocus,
-      id,
-      children,
-      mix,
-      ...props
-    } = handle.props
-    let { open, modal, hovered } = api
-    let title = findProps<{ id?: string }>(children, PopoverTitle, [PopoverHeader])
-    let description = findProps<{ id?: string }>(children, PopoverDescription, [PopoverHeader])
-    api.rendered = { title: title !== undefined, description: description !== undefined }
-    let contentId = id ?? api.contentId
-    // The root can't see content inside another component, so it learns the id from each render.
-    if (contentId !== api.contentId) handle.queueTask(() => api.adoptContentId(contentId))
-    let target = api.running && api.portaled ? portalTarget(api.trigger) : null
+const titleId = (popup: Popup) => `${popup.surfaceId}-title`
+const descriptionId = (popup: Popup) => `${popup.surfaceId}-description`
 
-    return (
-      <PopupPortal target={target} surface={() => api.content} tabOrder={open && !modal}>
-        <div
-          role="dialog"
-          data-slot="popover-content"
-          aria-labelledby={title ? (title.id ?? api.titleId) : api.labels.title}
-          aria-describedby={description ? (description.id ?? api.descriptionId) : api.labels.description}
-          {...target?.inherited}
-          {...props}
-          id={contentId}
-          popover={api.running ? 'manual' : 'auto'}
-          data-open={open ? '' : undefined}
-          data-closed={open ? undefined : ''}
-          mix={[
-            contentStyles,
-            mix,
-            ref((node, signal) => api.attachContent(node, signal)),
-            // Until it runs, the browser may have opened it natively; the root keeps it open once it runs.
-            // Hover alone leaves focus where it is, also with an [autofocus] element inside.
-            topLayer({ open: api.running ? open : null, focus: !hovered }),
-            anchorPosition({
-              open,
-              anchor: anchor ?? (() => api.trigger),
-              side,
-              sideOffset,
-              align,
-              alignOffset,
-              collisionPadding,
-              boundary: collisionBoundary,
-              flip: collisionAvoidance.side !== 'none',
-              shift: collisionAvoidance.align !== 'none',
-            }),
-            dismissableLayer({
-              open,
-              modal,
-              trigger: () => api.trigger,
-              onDismiss: ({ reason, event }) =>
-                api.setOpen(false, reason === 'close-request' ? 'escape-key' : reason, event),
-            }),
-            // Hover alone leaves focus where it is; a press on the trigger brings it inside.
-            focusScope({
-              open: open && !hovered,
-              initialFocus: api.keptFocus ?? initialFocus,
-              returnFocus: finalFocus ?? (() => api.trigger),
-            }),
-            modalMixin({ open: open && modal, keep: () => [api.trigger] }),
-            // Tab out of a non-modal popover closes it. Focus inside a nested popover is still inside.
-            on('focusout', (event) => api.focusOut(event)),
-          ]}
-        >
-          {children}
-        </div>
-      </PopupPortal>
-    )
-  }
+/** The ids of a registry's parts, or `undefined` while it has none. */
+function idsOf(registry: Registry<string>) {
+  let ids = registry.entries().map((entry) => entry.item)
+  return ids.length > 0 ? ids.join(' ') : undefined
+}
+
+const contentMixin = createMixin<HTMLElement, [options: PopoverContentOptions]>((handle) => (options, props) => {
+  let { popup, modal, titles, descriptions } = usePopover(handle, 'popover.content()')
+  let {
+    side = 'bottom',
+    sideOffset = 4,
+    align = 'center',
+    alignOffset = 0,
+    collisionPadding = 5,
+    collisionBoundary = null,
+    collisionAvoidance = {},
+    anchor,
+    initialFocus,
+    finalFocus,
+  } = options
+  // A label of the caller's own takes the place of the title's or description's.
+  let labels: Record<string, string> = {}
+  let labelledBy = popup.running ? idsOf(titles) : titleId(popup)
+  let describedBy = popup.running ? idsOf(descriptions) : descriptionId(popup)
+  let ownLabel = props['aria-label'] !== undefined || props['aria-labelledby'] !== undefined
+  if (!ownLabel && labelledBy) labels['aria-labelledby'] = labelledBy
+  if (props['aria-describedby'] === undefined && describedBy) labels['aria-describedby'] = describedBy
+
+  return createElement(handle.element, {
+    ...labels,
+    mix: [
+      attrs({ role: 'dialog', 'data-slot': 'popover-content' }),
+      popupSurface(popup, {
+        side,
+        sideOffset,
+        align,
+        alignOffset,
+        collisionPadding,
+        boundary: collisionBoundary,
+        flip: collisionAvoidance.side !== 'none',
+        shift: collisionAvoidance.align !== 'none',
+        anchor,
+        modal: modal(),
+        trapFocus: false,
+        initialFocus,
+        finalFocus,
+      }),
+    ],
+  })
+})
+
+/**
+ * Makes the element you render the popover itself, a dialog with the id its
+ * trigger names, in the top layer next to the trigger. It stays in the
+ * document while closed, hidden, so what you type in it stays. Its title and
+ * description name and describe it: until the script runs, it names the ids
+ * the Context gives them, and once it runs, the ones that joined. A label of
+ * your own, such as `aria-label`, takes their place. Give a title or
+ * description an id of its own, and name it here with `aria-labelledby` or
+ * `aria-describedby`, so the link also holds before the script runs. Render
+ * it inside popover.Portal. Its look comes first, so a `css()` you mix in
+ * after it wins.
+ */
+function popoverContent(options: PopoverContentOptions = {}): MixInput<HTMLElement> {
+  return [contentStyles, contentMixin(options)]
 }
 
 const headerStyles = css({ ...textSm, display: 'flex', flexDirection: 'column', gap: space(1) })
 const titleStyles = css({ margin: 0, fontSize: 'inherit', lineHeight: 'inherit', fontWeight: 500 })
 const descriptionStyles = css({ margin: 0, color: 'var(--muted-foreground)' })
 
-// The content can't see a title or description inside another component, so
-// the label tells it its id from each render.
-function useLabelId(handle: Handle<Props<'h2'>> | Handle<Props<'p'>>, api: PopoverApi, label: Label, id: string) {
-  if (api.labels[label] !== id) handle.queueTask(() => api.adoptLabel(label, id))
-  return id
+/** Stacks the title and description, on the element you render around them. */
+function popoverHeader(): MixInput<HTMLElement> {
+  return [headerStyles, attrs({ 'data-slot': 'popover-header' })]
 }
 
-/** Stacks the title and description. */
-export function PopoverHeader(handle: Handle<Props<'div'>>) {
-  return () => {
-    let { mix, ...props } = handle.props
-    return <div data-slot="popover-header" {...props} mix={[headerStyles, mix]} />
-  }
-}
+const labelMixin = createMixin<HTMLElement, [label: 'title' | 'description']>((handle) => (label, props) => {
+  let state = usePopover(handle, `popover.${label}()`)
+  // The caller's own id stays, so a reference to it keeps naming the dialog.
+  let own = typeof props.id === 'string' && props.id !== '' ? props.id : undefined
+  let id = own ?? (label === 'title' ? titleId(state.popup) : descriptionId(state.popup))
+  return createElement(handle.element, {
+    id,
+    mix: [
+      attrs({ 'data-slot': `popover-${label}` }),
+      registerPart(label === 'title' ? state.titles : state.descriptions, id),
+    ],
+  })
+})
 
-/** The popover's heading, which names the dialog. */
-export function PopoverTitle(handle: Handle<Props<'h2'>>) {
-  return () => {
-    let api = usePopover(handle, 'PopoverTitle')
-    let { id, mix, ...props } = handle.props
-    let labelId = useLabelId(handle, api, 'title', id ?? api.titleId)
-    return (
-      <h2
-        data-slot="popover-title"
-        {...props}
-        id={labelId}
-        mix={[titleStyles, mix, ref((node, signal) => api.attachLabel('title', node, signal))]}
-      />
-    )
-  }
-}
-
-/** A sentence that describes the dialog. */
-export function PopoverDescription(handle: Handle<Props<'p'>>) {
-  return () => {
-    let api = usePopover(handle, 'PopoverDescription')
-    let { id, mix, ...props } = handle.props
-    let labelId = useLabelId(handle, api, 'description', id ?? api.descriptionId)
-    return (
-      <p
-        data-slot="popover-description"
-        {...props}
-        id={labelId}
-        mix={[descriptionStyles, mix, ref((node, signal) => api.attachLabel('description', node, signal))]}
-      />
-    )
-  }
+/**
+ * Makes the element you render, such as an `<h2>`, the popover's heading,
+ * which names it. It keeps its own id, or takes the one the Context gives it,
+ * and joins the content as it mounts.
+ */
+function popoverTitle(): MixInput<HTMLElement> {
+  return [titleStyles, labelMixin('title')]
 }
 
 /**
- * A native button that closes the popover and returns focus to the trigger.
- * Until the browser runs it, it closes the popover natively.
+ * Makes the element you render, such as a `<p>`, a sentence that describes
+ * the popover. It keeps its own id, or takes the one the Context gives it,
+ * and joins the content as it mounts.
  */
-export function PopoverClose(handle: Handle<Props<'button'>>) {
-  return () => {
-    let api = usePopover(handle, 'PopoverClose')
-    let { type = 'button', mix, ...props } = handle.props
-    let native = !api.running
+function popoverDescription(): MixInput<HTMLElement> {
+  return [descriptionStyles, labelMixin('description')]
+}
 
-    return (
-      <button
-        data-slot="popover-close"
-        {...props}
-        type={type}
-        popovertarget={native ? api.contentId : undefined}
-        popovertargetaction={native ? 'hide' : undefined}
-        mix={[
-          mix,
-          on('click', (event) => {
-            if (!event.defaultPrevented) api.setOpen(false, 'close-press', event)
-          }),
-        ]}
-      />
-    )
+const closeMixin = createMixin<HTMLElement>((handle, type) => {
+  let defaults = type === 'button' ? { type: 'button' } : null
+
+  return () => {
+    let { popup } = usePopover(handle, 'popover.close()')
+    return createElement(handle.element, {
+      mix: [attrs({ ...defaults, 'data-slot': 'popover-close' }), popupClose(popup)],
+    })
   }
+})
+
+/**
+ * Makes the element you render close the popover and return focus to its
+ * trigger. On a native button, it closes the content with popovertarget
+ * before the script runs too, and defaults to type="button".
+ */
+function popoverClose(): MixInput<HTMLElement> {
+  return closeMixin()
+}
+
+/** The popover's roles, and the Context and Portal they share. */
+export const popover = {
+  Context: PopoverContext,
+  Portal: PopoverPortal,
+  trigger: popoverTrigger,
+  content: popoverContent,
+  header: popoverHeader,
+  title: popoverTitle,
+  description: popoverDescription,
+  close: popoverClose,
 }
