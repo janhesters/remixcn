@@ -9,9 +9,11 @@ import { attributes, slots, tags, text } from '../../test/html.ts'
 import {
   clampDataTablePage,
   compareDataTableValues,
+  dataTableHref,
   dataTableModel,
   dataTablePageCount,
   dataTablePageSelection,
+  dataTableSearch,
   DataTable,
   defaultDataTableState,
   filterDataTableRows,
@@ -19,6 +21,7 @@ import {
   paymentColumns,
   payments,
   queryPayments,
+  readDataTableSearch,
   sortDataTableRows,
   withDataTableColumnVisible,
   withDataTableFilter,
@@ -311,6 +314,52 @@ describe('Data Table state', () => {
       direction: 'ascending',
     })
   })
+
+  it('reads the sort, the filter, the page and the rows per page from a URL', () => {
+    let read = (search: string, options = { filterColumn: 'customer', pageSizes: [2, 5] }) =>
+      readDataTableSearch(new URLSearchParams(search), columns, options)
+
+    assert.deepEqual(read('q=acme&sort=-amount&page=3&size=5'), {
+      sort: { column: 'amount', direction: 'descending' },
+      filters: { customer: 'acme' },
+      page: 2,
+      pageSize: 5,
+    })
+    assert.deepEqual(read('sort=customer'), {
+      sort: { column: 'customer', direction: 'ascending' },
+      filters: {},
+      page: 0,
+      pageSize: 2,
+    })
+    // What the table can't ask for falls back: a column that doesn't sort, a page that isn't a whole
+    // number from 1, and rows per page that aren't a choice.
+    for (let search of ['sort=note&page=0&size=3', 'sort=-gone&page=1.5&size=abc', 'sort=&page=-2&size=1e9']) {
+      assert.deepEqual(read(search), { sort: null, filters: {}, page: 0, pageSize: 2 }, search)
+    }
+    // Without a filter column, the URL holds no filter; without choices, the table's own.
+    assert.deepEqual(read('q=acme&size=50', {} as never), { sort: null, filters: {}, page: 0, pageSize: 50 })
+  })
+
+  it('writes the state as search params without what a bare URL shows, and reads it back the same', () => {
+    let options = { filterColumn: 'customer', pageSizes: [2, 5] }
+    let full = {
+      sort: { column: 'amount', direction: 'descending' as const },
+      filters: { customer: 'a&b', amount: 'ignored' },
+      page: 1,
+      pageSize: 5,
+    }
+
+    assert.equal(dataTableSearch(full, options).toString(), 'q=a%26b&sort=-amount&page=2&size=5')
+    assert.deepEqual(readDataTableSearch(dataTableSearch(full, options), columns, options), {
+      ...full,
+      filters: { customer: 'a&b' },
+    })
+    assert.equal(dataTableSearch(state({ pageSize: 2 }), options).toString(), '')
+    assert.equal(dataTableHref('/invoices', state({ pageSize: 2 }), options), '/invoices')
+    assert.equal(dataTableHref('/invoices', state({ pageSize: 2, page: 2 }), options), '/invoices?page=3')
+    // An empty path keeps the current page's, so an empty search still clears it.
+    assert.equal(dataTableHref('', state({ pageSize: 2 }), options), '?')
+  })
 })
 
 function paymentsTable(overrides: Record<string, unknown> = {}) {
@@ -509,6 +558,89 @@ describe('Data Table on the server', () => {
 
     assert.ok(text(html).includes('2 row(s) selected.'))
     assert.ok(!text(html).includes('of 1 row(s) selected.'))
+  })
+})
+
+describe('Data Table with its state in the URL, on the server', () => {
+  let render = (start: Record<string, unknown> = {}, overrides: Record<string, unknown> = {}) =>
+    renderToString(
+      paymentsTable({
+        pageSizes: [2, 5],
+        state: { sort: null, filters: {}, page: 0, pageSize: 2, ...start },
+        url: { action: '/payments', target: 'payments' },
+        ...overrides,
+      }),
+    )
+
+  it('renders the filter, the sort buttons and the rows per page as GET forms that work before the script runs', async () => {
+    let html = await render({ sort: { column: 'amount', direction: 'descending' }, filters: { email: 'e' }, page: 1 })
+    let forms = tags(html, 'form').map((form) => form.attributes)
+
+    assert.equal(forms.length, 4, 'the filter, two sort buttons and the rows per page')
+    for (let form of forms) {
+      assert.equal(form.get('method'), 'get')
+      assert.equal(form.get('action'), '/payments')
+      assert.equal(form.get('data-rmx-target'), 'payments')
+      assert.equal(form.get('data-rmx-reset-focus'), 'manual')
+    }
+    assert.ok(
+      !tags(html, 'input').some(
+        (input) => input.attributes.get('type') !== 'checkbox' && input.attributes.has('disabled'),
+      ),
+    )
+    assert.ok(
+      !tags(html, 'button').some(
+        (button) => button.attributes.get('type') === 'submit' && button.attributes.has('disabled'),
+      ),
+    )
+    assert.ok(!tags(html, 'select').some((select) => select.attributes.has('disabled')))
+
+    let fields = (form: string) =>
+      [...form.matchAll(/<(?:input|select|button)\s[^>]*name="([^"]+)"(?:[^>]*value="([^"]*)")?/g)].map(
+        ([, name, value]) => `${name}=${value ?? ''}`,
+      )
+    let [filter, email, amount, size] = [...html.matchAll(/<form[\s\S]*?<\/form>/g)].map(([form]) => fields(form))
+    assert.deepEqual(filter, ['q=e', 'sort=-amount'], 'a new filter starts on the first page')
+    assert.deepEqual(email, ['q=e', 'page=2', 'sort=email'])
+    assert.deepEqual(amount, ['q=e', 'page=2', 'sort=amount'], 'a sorted column turns around')
+    assert.deepEqual(size, ['q=e', 'sort=-amount', 'size='], 'new rows per page start on the first page')
+    assert.ok(text(html).includes('Show'), 'Show sends the rows per page without JavaScript')
+  })
+
+  it('links each page with the whole state, for its frame', async () => {
+    let html = await render({ filters: { email: 'e' }, page: 1 })
+    let links = tags(html, 'a').map((link) => link.attributes)
+
+    assert.deepEqual(
+      links.map((link) => [link.get('data-page-link'), link.get('href'), link.get('data-rmx-target')]),
+      [
+        ['previous', '/payments?q=e', 'payments'],
+        ['next', '/payments?q=e&amp;page=3', 'payments'],
+      ],
+    )
+  })
+
+  it('stays on the page it is on without an action, and loads it whole without a target', async () => {
+    let html = await render({ page: 1 }, { url: { action: '' } })
+
+    for (let form of tags(html, 'form').map((form) => form.attributes)) {
+      assert.equal(form.has('action'), false, 'a form without an action sends to its own page')
+      assert.equal(form.has('data-rmx-target'), false)
+    }
+    assert.deepEqual(
+      tags(html, 'a').map((link) => [link.attributes.get('href'), link.attributes.has('data-rmx-target')]),
+      [
+        ['?', false],
+        ['?page=3', false],
+      ],
+    )
+  })
+
+  it('says only selection and the Columns menu wait for the script, and says nothing when nothing waits', async () => {
+    let html = await render()
+    assert.ok(text(html).includes('Selecting rows and choosing columns start once the page’s script runs.'))
+    assert.ok(!text(html).includes('Sorting, filtering'))
+    assert.deepEqual(slots(await render({}, { selectable: false }), 'data-table-pending'), [])
   })
 })
 

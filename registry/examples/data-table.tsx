@@ -3,10 +3,11 @@
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { clientEntry, css, on, ref } from 'remix/component'
-import type { Handle, MixValue, RemixNode } from 'remix/component'
+import type { Handle, MixValue, NavigationEvent, RemixNode } from 'remix/component'
 
 import { ArrowDownIcon, ChevronDownIcon, CircleAlertIcon, EllipsisIcon, Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
+import { pending } from '#remixcn/lib/navigation.ts'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
 import { checkbox } from '#remixcn/ui/checkbox.tsx'
@@ -33,6 +34,11 @@ import { table } from '#remixcn/ui/table.tsx'
 // hold functions, which can't cross from the server into an entry. The
 // server still renders the whole table: its rows, headers and page links.
 // Until the script runs, the controls that need it are turned off.
+//
+// With `url`, the sort, the filter, the rows per page and the page live in
+// the URL instead: native GET forms and links, which work without JavaScript
+// and can be shared, and which reload a named <Frame> once Remix runs. Your
+// route reads them with readDataTableSearch() and answers with the rows.
 
 // ---------------------------------------------------------------------------
 // State
@@ -353,6 +359,88 @@ export function dataTableModel<Row>(
   }
 }
 
+/** Whether a column's header sorts the rows: its own `sortable`, else whether it has a value or a compare. */
+export function isDataTableColumnSortable<Row>(column: DataTableColumn<Row>): boolean {
+  return column.sortable ?? Boolean(column.value || column.compare)
+}
+
+// ---------------------------------------------------------------------------
+// The URL
+
+/** The search params that hold the state in the URL, such as `?q=ken&sort=-amount&page=2&size=20`. */
+export const dataTableSearchParams = { filter: 'q', sort: 'sort', page: 'page', pageSize: 'size' } as const
+
+/** The rows-per-page choices a table offers unless you pass others. */
+export const defaultDataTablePageSizes: readonly number[] = [10, 20, 30, 40, 50]
+
+/** The parts of the state the URL holds. Selection and hidden columns stay in the page. */
+export type DataTableSearchState = Pick<DataTableState, 'sort' | 'filters' | 'page' | 'pageSize'>
+
+export interface DataTableSearchOptions {
+  /** The column `q` filters, as the table's `filterColumn`. Without it, the URL holds no filter. */
+  filterColumn?: string
+  /** The rows-per-page choices, as the table's `pageSizes`. A URL may ask only for one of them; without `size`, it shows the first. */
+  pageSizes?: readonly number[]
+}
+
+/**
+ * Reads the sort, the filter, the page and the rows per page from a URL's
+ * search params, for your route to answer and to pass to the table as
+ * `state`. Anything the table couldn't ask for falls back: a sort by a
+ * column that doesn't sort, a page that isn't a whole number from 1, or rows
+ * per page that aren't one of the choices.
+ */
+export function readDataTableSearch<Row>(
+  search: URLSearchParams,
+  columns: ReadonlyArray<DataTableColumn<Row>>,
+  options: DataTableSearchOptions = {},
+): DataTableSearchState {
+  let { filterColumn, pageSizes = defaultDataTablePageSizes } = options
+  let sort = search.get(dataTableSearchParams.sort) ?? ''
+  let descending = sort.startsWith('-')
+  let sortColumn = descending ? sort.slice(1) : sort
+  let sorts = columns.some((column) => column.id === sortColumn && isDataTableColumnSortable(column))
+  let query = filterColumn ? (search.get(dataTableSearchParams.filter) ?? '') : ''
+  let page = Number(search.get(dataTableSearchParams.page))
+  let pageSize = Number(search.get(dataTableSearchParams.pageSize))
+
+  return {
+    sort: sorts ? { column: sortColumn, direction: descending ? 'descending' : 'ascending' } : null,
+    filters: filterColumn && query !== '' ? { [filterColumn]: query } : {},
+    page: Number.isSafeInteger(page) && page > 1 ? page - 1 : 0,
+    pageSize: pageSizes.includes(pageSize) ? pageSize : (pageSizes[0] ?? defaultDataTableState.pageSize),
+  }
+}
+
+/**
+ * Writes the sort, the filter, the page and the rows per page as search
+ * params, leaving out what a URL without them shows already, so
+ * readDataTableSearch() reads the same state back.
+ */
+export function dataTableSearch(state: DataTableSearchState, options: DataTableSearchOptions = {}): URLSearchParams {
+  let { filterColumn, pageSizes = defaultDataTablePageSizes } = options
+  let params = new URLSearchParams()
+  let query = filterColumn ? (state.filters[filterColumn] ?? '') : ''
+  if (query !== '') params.set(dataTableSearchParams.filter, query)
+  if (state.sort) {
+    params.set(dataTableSearchParams.sort, `${state.sort.direction === 'descending' ? '-' : ''}${state.sort.column}`)
+  }
+  if (state.page > 0) params.set(dataTableSearchParams.page, String(state.page + 1))
+  if (state.pageSize !== pageSizes[0]) params.set(dataTableSearchParams.pageSize, String(state.pageSize))
+  return params
+}
+
+/** A URL of the table's state: the path, then its search params, if any. */
+export function dataTableHref(
+  action: string,
+  state: DataTableSearchState,
+  options: DataTableSearchOptions = {},
+): string {
+  let search = dataTableSearch(state, options).toString()
+  // An empty path keeps the current page's, so it still needs its `?` to clear the search.
+  return search === '' && action !== '' ? action : `${action}?${search}`
+}
+
 // ---------------------------------------------------------------------------
 // The change event
 
@@ -419,6 +507,10 @@ export interface DataTableLabels {
   next: string
   /** Says the controls start once the script runs, shown without JavaScript or when the script is late. */
   pending: string
+  /** The same note with `url`, where only selecting and the Columns menu wait for the script. */
+  pendingWithUrl: string
+  /** With `url`, the button that shows the rows per page you chose, there only until the script runs. */
+  apply: string
 }
 
 export const defaultDataTableLabels: DataTableLabels = {
@@ -439,6 +531,20 @@ export const defaultDataTableLabels: DataTableLabels = {
   previous: 'Previous',
   next: 'Next',
   pending: 'Sorting, filtering and selecting start once the page’s script runs.',
+  pendingWithUrl: 'Selecting rows and choosing columns start once the page’s script runs.',
+  apply: 'Show',
+}
+
+export interface DataTableUrl {
+  /**
+   * The path of the page whose URL holds the state, such as '/payments', or
+   * '' for the page the table is on. The filter and the rows per page are GET
+   * forms to it, and the sort buttons and page links carry the state in its
+   * search params.
+   */
+  action: string
+  /** The name of the `<Frame>` the forms and links reload once Remix runs, such as 'payments'. Without it, they reload the whole page. */
+  target?: string
 }
 
 export interface DataTableProps<Row> {
@@ -473,8 +579,15 @@ export interface DataTableProps<Row> {
   filterColumn?: string
   /** The choices of rows per page. */
   pageSizes?: readonly number[]
-  /** The URL of a page, from 0, for the Previous and Next links before the script runs, asked only for a page that exists. Defaults to `?page=<n + 1>`. */
+  /** The URL of a page, from 0, for the Previous and Next links before the script runs, asked only for a page that exists. Defaults to `?page=<n + 1>`. With `url`, the links name the whole state instead. */
   pageHref?: (page: number) => string
+  /**
+   * Keeps the sort, the filter, the rows per page and the page in the URL:
+   * each changes through a native GET form or link, with or without
+   * JavaScript, and reloads the named frame once Remix runs. Pass what
+   * readDataTableSearch() read from the URL as `state`.
+   */
+  url?: DataTableUrl
   /** The locale text is sorted and matched in. Defaults to 'en-US'. */
   locale?: string
   labels?: Partial<DataTableLabels>
@@ -495,6 +608,16 @@ const styles = {
   root: css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(4), width: '100%' }),
   toolbar: css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: space(2) }),
   filter: css({ flex: '1 1 12rem', maxWidth: '24rem' }),
+  // With `url`, the filter's form takes the field's place in the toolbar.
+  filterForm: css({
+    display: 'flex',
+    flex: '1 1 12rem',
+    maxWidth: '24rem',
+    margin: 0,
+    '& > input': { flex: '1 1 auto' },
+  }),
+  // A sort button's form sits in its header cell like the button alone.
+  sortForm: css({ display: 'contents' }),
   // The Columns menu's button sits at the end of the toolbar, as in shadcn.
   columnsTrigger: css({ marginInlineStart: 'auto' }),
   container: css({
@@ -523,7 +646,7 @@ const styles = {
     color: 'var(--muted-foreground)',
     '& > span': { display: 'block' },
   }),
-  pageSize: css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: space(2), ...smallText }),
+  pageSize: css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: space(2), margin: 0, ...smallText }),
   // The select keeps room for its value; the label wraps first.
   pageSizeSelect: css({ flexShrink: 0 }),
   busy: css({
@@ -586,6 +709,13 @@ function definedState(state: Partial<DataTableState> | undefined): Partial<DataT
 const plainClick = (event: MouseEvent) =>
   event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey
 
+/** The state a form carries along as hidden fields, without the ones its own controls send. */
+function searchFields(params: URLSearchParams, ...sent: string[]) {
+  return [...params]
+    .filter(([name]) => !sent.includes(name))
+    .map(([name, value]) => <input key={name} type="hidden" name={name} value={value} />)
+}
+
 /**
  * A data table: a toolbar with a text filter, a Table with sortable headers
  * and selectable rows, and a footer with the selection, the rows per page and
@@ -596,9 +726,23 @@ export function DataTable<Row>(handle: Handle<DataTableProps<Row>>) {
   let root: HTMLElement | undefined
   let running = false
   let notifiedPage = ''
+  // With `url`: the newest navigation one of the table's forms or links started, while it runs.
+  let navigating: NavigationEvent | undefined
+  // With `url`: the filter text typed until the server's state shows it, so an older answer can't replace it.
+  let typed: string | undefined
 
   handle.queueTask(() => {
     running = true
+    // Back and Forward go to a URL that doesn't hold the text typed since, and its request no longer counts.
+    window.addEventListener(
+      'popstate',
+      () => {
+        if (typed === undefined) return
+        typed = undefined
+        void handle.update()
+      },
+      { signal: handle.signal },
+    )
     void handle.update()
   })
 
@@ -630,6 +774,35 @@ export function DataTable<Row>(handle: Handle<DataTableProps<Row>>) {
     }
   }
 
+  // A page link turned off has no href and can't keep focus, so focus moves to the other one.
+  function keepPageLinkFocus(direction: string) {
+    let link = root?.querySelector<HTMLElement>(`[data-page-link="${direction}"]`)
+    let other = root?.querySelector<HTMLElement>(`[data-page-link="${direction === 'next' ? 'previous' : 'next'}"]`)
+    if (
+      link &&
+      !link.hasAttribute('href') &&
+      (document.activeElement === link || document.activeElement === document.body)
+    ) {
+      other?.focus()
+    }
+  }
+
+  // Marks the table busy while a navigation of its own reloads it, and keeps
+  // focus on the page links once the new page renders.
+  async function follow(event: NavigationEvent) {
+    navigating = event
+    void handle.update()
+    let finished = await event.finished.then(
+      (signal) => !signal.aborted,
+      () => false,
+    )
+    if (navigating !== event || handle.signal.aborted) return
+    navigating = undefined
+    await handle.update()
+    let direction = finished ? event.element?.getAttribute('data-page-link') : null
+    if (direction) keepPageLinkFocus(direction)
+  }
+
   async function change(kind: DataTableChange, next: DataTableState, cause?: Event) {
     let event = new DataTableChangeEvent(kind, next, cause)
     root?.dispatchEvent(event)
@@ -656,8 +829,9 @@ export function DataTable<Row>(handle: Handle<DataTableProps<Row>>) {
       error,
       selectable = false,
       filterColumn,
-      pageSizes = [10, 20, 30, 40, 50],
+      pageSizes = defaultDataTablePageSizes,
       pageHref = (page: number) => `?page=${page + 1}`,
+      url,
       locale = 'en-US',
       columnsMenu = false,
       columnsMenuWidth = '11rem',
@@ -673,7 +847,7 @@ export function DataTable<Row>(handle: Handle<DataTableProps<Row>>) {
     if (!('selected' in controlled)) local.selected = model.selected
     // A page you control that runs past the pages is reported once, and again
     // after it was back in range, so a second removal asks again.
-    if ('page' in controlled && running) {
+    if ('page' in controlled && running && !url) {
       if (controlled.page === model.page) notifiedPage = ''
       else {
         let key = `${controlled.page}>${model.page}`
@@ -692,27 +866,33 @@ export function DataTable<Row>(handle: Handle<DataTableProps<Row>>) {
     let pageSizeId = `${handle.id}-page-size`
     let columnCount = model.columns.length + (selectable ? 1 : 0)
     let pageIds = model.rows.map((row) => row.id)
-    let filterValue = filterColumn ? (state.filters[filterColumn] ?? '') : ''
+    if (filterColumn && typed === (state.filters[filterColumn] ?? '')) typed = undefined
+    let shown = url && filterColumn && typed !== undefined ? withDataTableFilter(state, filterColumn, typed) : state
+    let filterValue = filterColumn ? (shown.filters[filterColumn] ?? '') : ''
     let canPrevious = model.page > 0
     let canNext = model.page < model.pageCount - 1
     let choices = pageSizes.includes(state.pageSize) ? pageSizes : [...pageSizes, state.pageSize].sort((a, b) => a - b)
+    let busy = status === 'loading' || navigating !== undefined
+    let searchOptions = { filterColumn, pageSizes }
+    let search = dataTableSearch({ ...shown, page: shown === state ? model.page : 0 }, searchOptions)
+    let hrefOf = (page: number) => (url ? dataTableHref(url.action, { ...shown, page }, searchOptions) : pageHref(page))
+    // A form or link of the table reloads its frame, and leaves focus and the scroll where they are.
+    let navigation = url
+      ? {
+          'data-rmx-target': url.target,
+          'data-rmx-reset-focus': 'manual' as const,
+          'data-rmx-reset-scroll': 'manual' as const,
+        }
+      : {}
 
     async function goTo(event: MouseEvent, direction: 'previous' | 'next') {
-      if (!running || !plainClick(event)) return
+      // With `url`, the link itself goes to the page.
+      if (url || !running || !plainClick(event)) return
       event.preventDefault()
       let now = latest()
       let page = clampDataTablePage(now.model.page + (direction === 'next' ? 1 : -1), now.model.pageCount)
       await change('page', { ...now.state, page }, event)
-      let link = root?.querySelector<HTMLElement>(`[data-page-link="${direction}"]`)
-      let other = root?.querySelector<HTMLElement>(`[data-page-link="${direction === 'next' ? 'previous' : 'next'}"]`)
-      // A link turned off has no href and can't keep focus, so focus moves to the other one.
-      if (
-        link &&
-        !link.hasAttribute('href') &&
-        (document.activeElement === link || document.activeElement === document.body)
-      ) {
-        other?.focus()
-      }
+      keepPageLinkFocus(direction)
     }
 
     let body: RemixNode
@@ -790,11 +970,43 @@ export function DataTable<Row>(handle: Handle<DataTableProps<Row>>) {
         data-slot="data-table"
         data-status={status}
         data-running={running ? '' : undefined}
-        mix={[mix, styles.root, ref((element) => (root = element as HTMLElement))]}
+        mix={[
+          mix,
+          styles.root,
+          ref((element) => (root = element as HTMLElement)),
+          url ? on<HTMLDivElement, 'rmx:navigation'>('rmx:navigation', (event) => void follow(event)) : null,
+        ]}
       >
         {filterColumn || columnsMenu || toolbar ? (
           <div data-slot="data-table-toolbar" mix={styles.toolbar}>
-            {filterColumn ? (
+            {filterColumn && url ? (
+              // Enter sends the filter without JavaScript; once Remix runs, each change does, in place of the last.
+              <form
+                method="get"
+                action={url.action || undefined}
+                data-rmx-history="replace"
+                {...navigation}
+                mix={[styles.filterForm, pending()]}
+              >
+                <input
+                  type="search"
+                  name={dataTableSearchParams.filter}
+                  aria-label={labels.filter}
+                  placeholder={labels.filterPlaceholder}
+                  aria-controls={`${handle.id}-table`}
+                  value={filterValue}
+                  mix={[
+                    input(),
+                    on('input', (event) => {
+                      typed = event.currentTarget.value
+                      event.currentTarget.form?.requestSubmit()
+                      void handle.update()
+                    }),
+                  ]}
+                />
+                {searchFields(search, dataTableSearchParams.filter, dataTableSearchParams.page)}
+              </form>
+            ) : filterColumn ? (
               <input
                 type="search"
                 aria-label={labels.filter}
@@ -846,13 +1058,13 @@ export function DataTable<Row>(handle: Handle<DataTableProps<Row>>) {
             {toolbar}
           </div>
         ) : null}
-        {running ? null : (
+        {running || (url && !selectable && !columnsMenu) ? null : (
           <p data-slot="data-table-pending" mix={styles.pending}>
-            {labels.pending}
+            {url ? labels.pendingWithUrl : labels.pending}
           </p>
         )}
         <div role="region" aria-labelledby={captionId} tabIndex={0} mix={[table.container(), styles.container]}>
-          <table id={`${handle.id}-table`} aria-busy={status === 'loading' ? 'true' : undefined} mix={table()}>
+          <table id={`${handle.id}-table`} aria-busy={busy ? 'true' : undefined} mix={table()}>
             <caption id={captionId} mix={[table.caption(), styles.caption]}>
               {caption}
             </caption>
@@ -882,9 +1094,21 @@ export function DataTable<Row>(handle: Handle<DataTableProps<Row>>) {
                   </th>
                 ) : null}
                 {model.columns.map((column) => {
-                  let sortable = column.sortable ?? Boolean(column.value || column.compare)
+                  let sortable = isDataTableColumnSortable(column)
                   let sorted = state.sort?.column === column.id ? state.sort.direction : undefined
                   let align = column.align === 'end' ? styles.endAligned : undefined
+                  let icon =
+                    sorted === 'ascending' ? (
+                      <ArrowUpIcon data-icon="inline-end" />
+                    ) : sorted === 'descending' ? (
+                      <ArrowDownIcon data-icon="inline-end" />
+                    ) : (
+                      <ArrowUpDownIcon data-icon="inline-end" />
+                    )
+                  let nextSort = dataTableSearch(
+                    { ...state, page: model.page, sort: nextDataTableSort(state.sort, column.id) },
+                    searchOptions,
+                  ).get(dataTableSearchParams.sort)!
                   return (
                     <th
                       key={column.id}
@@ -893,7 +1117,26 @@ export function DataTable<Row>(handle: Handle<DataTableProps<Row>>) {
                       data-column={column.id}
                       mix={[table.head(), align]}
                     >
-                      {sortable ? (
+                      {sortable && url ? (
+                        <form
+                          method="get"
+                          action={url.action || undefined}
+                          {...navigation}
+                          mix={[styles.sortForm, pending()]}
+                        >
+                          {searchFields(search, dataTableSearchParams.sort)}
+                          <button
+                            type="submit"
+                            name={dataTableSearchParams.sort}
+                            value={nextSort}
+                            data-sort={column.id}
+                            mix={[button({ variant: 'ghost', size: 'sm' }), styles.sortButton]}
+                          >
+                            {column.header}
+                            {icon}
+                          </button>
+                        </form>
+                      ) : sortable ? (
                         <button
                           disabled={!running}
                           data-sort={column.id}
@@ -907,13 +1150,7 @@ export function DataTable<Row>(handle: Handle<DataTableProps<Row>>) {
                           ]}
                         >
                           {column.header}
-                          {sorted === 'ascending' ? (
-                            <ArrowUpIcon data-icon="inline-end" />
-                          ) : sorted === 'descending' ? (
-                            <ArrowDownIcon data-icon="inline-end" />
-                          ) : (
-                            <ArrowUpDownIcon data-icon="inline-end" />
-                          )}
+                          {icon}
                         </button>
                       ) : column.headerHidden ? (
                         <span mix={styles.hiddenHeader}>{column.header}</span>
@@ -939,31 +1176,68 @@ export function DataTable<Row>(handle: Handle<DataTableProps<Row>>) {
             ) : null}
             {selectable && model.selectedHidden ? <span>{labels.selectedHidden(model.selectedHidden)}</span> : null}
           </p>
-          <div data-slot="data-table-page-size" mix={styles.pageSize}>
-            <label for={pageSizeId} mix={label()}>
-              {labels.rowsPerPage}
-            </label>
-            <select
-              id={pageSizeId}
-              value={String(state.pageSize)}
-              disabled={!running}
-              mix={[
-                nativeSelect({ size: 'sm' }),
-                styles.pageSizeSelect,
-                on('change', (event) => {
-                  let size = Number(event.currentTarget.value)
-                  void change('pageSize', withDataTablePageSize(latest().state, size), event)
-                }),
-              ]}
+          {url ? (
+            // A new number of rows per page starts on the first page. Without JavaScript, Show sends it.
+            <form
+              method="get"
+              action={url.action || undefined}
+              data-slot="data-table-page-size"
+              {...navigation}
+              mix={[styles.pageSize, pending()]}
             >
-              {choices.map((size) => (
-                <option key={size} value={String(size)}>
-                  {size}
-                </option>
-              ))}
-            </select>
-          </div>
-          {status === 'loading' && model.rows.length > 0 ? (
+              {searchFields(search, dataTableSearchParams.pageSize, dataTableSearchParams.page)}
+              <label for={pageSizeId} mix={label()}>
+                {labels.rowsPerPage}
+              </label>
+              <select
+                id={pageSizeId}
+                name={dataTableSearchParams.pageSize}
+                value={String(state.pageSize)}
+                mix={[
+                  nativeSelect({ size: 'sm' }),
+                  styles.pageSizeSelect,
+                  on('change', (event) => event.currentTarget.form?.requestSubmit()),
+                ]}
+              >
+                {choices.map((size) => (
+                  <option key={size} value={String(size)}>
+                    {size}
+                  </option>
+                ))}
+              </select>
+              {running ? null : (
+                <button type="submit" mix={button({ variant: 'outline', size: 'sm' })}>
+                  {labels.apply}
+                </button>
+              )}
+            </form>
+          ) : (
+            <div data-slot="data-table-page-size" mix={styles.pageSize}>
+              <label for={pageSizeId} mix={label()}>
+                {labels.rowsPerPage}
+              </label>
+              <select
+                id={pageSizeId}
+                value={String(state.pageSize)}
+                disabled={!running}
+                mix={[
+                  nativeSelect({ size: 'sm' }),
+                  styles.pageSizeSelect,
+                  on('change', (event) => {
+                    let size = Number(event.currentTarget.value)
+                    void change('pageSize', withDataTablePageSize(latest().state, size), event)
+                  }),
+                ]}
+              >
+                {choices.map((size) => (
+                  <option key={size} value={String(size)}>
+                    {size}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
+          {busy && model.rows.length > 0 ? (
             <span data-slot="data-table-busy" mix={styles.busy}>
               <Spinner decorative />
               {labels.loading}
@@ -977,7 +1251,9 @@ export function DataTable<Row>(handle: Handle<DataTableProps<Row>>) {
               <li>
                 <a
                   data-page-link="previous"
-                  {...(canPrevious ? { href: pageHref(model.page - 1) } : { role: 'link', 'aria-disabled': 'true' })}
+                  {...(canPrevious
+                    ? { href: hrefOf(model.page - 1), ...navigation }
+                    : { role: 'link', 'aria-disabled': 'true' })}
                   mix={[pagination.previous(), on('click', (event) => void goTo(event, 'previous'))]}
                 >
                   {labels.previous}
@@ -986,7 +1262,9 @@ export function DataTable<Row>(handle: Handle<DataTableProps<Row>>) {
               <li>
                 <a
                   data-page-link="next"
-                  {...(canNext ? { href: pageHref(model.page + 1) } : { role: 'link', 'aria-disabled': 'true' })}
+                  {...(canNext
+                    ? { href: hrefOf(model.page + 1), ...navigation }
+                    : { role: 'link', 'aria-disabled': 'true' })}
                   mix={[pagination.next(), on('click', (event) => void goTo(event, 'next'))]}
                 >
                   {labels.next}
@@ -1538,6 +1816,65 @@ export const DataTableServer = clientEntry(
         })}
       />
     )
+  },
+)
+
+/** The rows-per-page choices of the examples that page in twos. */
+export const paymentPageSizes: readonly number[] = [2, 5, 10]
+
+export interface DataTableInTheUrlProps {
+  /** The page of rows your route answered with. Defaults to shadcn's five payments, which the table pages itself. */
+  rows?: Payment[]
+  /** How many payments match the URL's filter, as your route counted them, when `rows` is that one page. */
+  rowCount?: number
+  /** What your route read from the URL with readDataTableSearch(). */
+  state?: DataTableSearchState
+  /** The path of the page whose URL holds the state, such as '/payments'. Defaults to the page it's on. */
+  action?: string
+  /** The name of the `<Frame>` the table renders in, such as 'payments'. Without it, each change loads the page. */
+  target?: string
+}
+
+/**
+ * The sort, the email filter, the rows per page and the page in the URL, as
+ * Remix apps keep them. Your route reads them with readDataTableSearch(),
+ * answers with queryPayments() or your own query, and renders this table in
+ * a `<Frame name="payments">`. Every sort, filter and page is then a native
+ * GET form or link to that page: it works without JavaScript, the URL can
+ * be shared, and once Remix runs it reloads only the frame. Selection and
+ * the Columns menu stay in the page.
+ */
+export const DataTableInTheUrl = clientEntry(
+  import.meta.url,
+  function DataTableInTheUrl(handle: Handle<DataTableInTheUrlProps>) {
+    let columns = paymentColumns()
+
+    return () => {
+      let { rows = payments, rowCount, action = '', target } = handle.props
+      let state =
+        handle.props.state ??
+        readDataTableSearch(new URLSearchParams(), columns, {
+          filterColumn: 'email',
+          pageSizes: paymentPageSizes,
+        })
+
+      return (
+        <DataTable
+          caption="Payments in the URL"
+          rows={rows}
+          rowCount={rowCount}
+          columns={columns}
+          getRowId={(payment) => payment.id}
+          selectable
+          filterColumn="email"
+          columnsMenu
+          pageSizes={paymentPageSizes}
+          state={state}
+          url={{ action, target }}
+          labels={{ filter: 'Filter emails', filterPlaceholder: 'Filter emails…' }}
+        />
+      )
+    }
   },
 )
 

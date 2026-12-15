@@ -18,8 +18,9 @@ import {
   paymentActionsColumn,
   paymentColumns,
   payments,
+  readDataTableSearch,
 } from './data-table.tsx'
-import type { DataTableChange, DataTableState, Payment } from './data-table.tsx'
+import type { DataTableChange, DataTableSearchState, DataTableState, Payment } from './data-table.tsx'
 
 const tokens = { '--spacing': '4px' }
 
@@ -885,5 +886,190 @@ describe('Data Table in the browser', () => {
     assert.equal(server.pending(), 0, 'the removed table drops the answer it waited for')
     await frames()
     assert.deepEqual(errors, [])
+  })
+})
+
+const urlOptions = { filterColumn: 'email', pageSizes: [2, 5, 10] }
+
+// The table with its state in the URL, as a route renders it from what it read.
+function InUrl(handle: Handle<{ state?: Partial<DataTableSearchState> }>) {
+  let columns = paymentColumns()
+  return () => (
+    <DataTable
+      caption="Payments in the URL"
+      rows={many}
+      columns={columns}
+      getRowId={(row) => row.id}
+      selectable
+      filterColumn="email"
+      pageSizes={urlOptions.pageSizes}
+      columnsMenu
+      state={{ ...readDataTableSearch(new URLSearchParams(), columns, urlOptions), ...handle.props.state }}
+      url={{ action: '/payments', target: 'payments' }}
+    />
+  )
+}
+
+const inUrl = (state?: Partial<DataTableSearchState>) => (
+  <div style={tokens}>
+    <InUrl state={state} />
+  </div>
+)
+
+/** Keeps every form submit on the test page, and records where each would go, as `action?query`. */
+function catchSubmits(t: TestContext) {
+  let sent: string[] = []
+  let guard = (event: SubmitEvent) => {
+    event.preventDefault()
+    let form = event.target as HTMLFormElement
+    let data = new FormData(form, event.submitter)
+    let query = new URLSearchParams([...data].map(([name, value]) => [name, String(value)]))
+    sent.push(`${form.getAttribute('action')}?${query}`)
+  }
+  document.addEventListener('submit', guard)
+  t.after(() => document.removeEventListener('submit', guard))
+  return sent
+}
+
+/**
+ * Starts a navigation from a link or a submit button, as Remix's runtime
+ * dispatches it, and lets the test end it.
+ */
+function startNavigation(target: HTMLElement) {
+  let resolve!: (signal: AbortSignal) => void
+  let finished = new Promise<AbortSignal>((done) => (resolve = done))
+  let submitter = target instanceof HTMLButtonElement ? target : undefined
+  let element = submitter ? submitter.form : target
+  target.dispatchEvent(
+    Object.assign(new Event('rmx:navigation', { bubbles: true, composed: true }), { finished, element, submitter }),
+  )
+  return { succeed: () => resolve(new AbortController().signal) }
+}
+
+describe('Data Table with its state in the URL', () => {
+  it('runs every control at once, and leaves the page links to the browser', async (t) => {
+    let { container, unhandled } = mount(t, <InUrl state={{ pageSize: 5 }} />)
+    await frames()
+
+    assert.equal(container.querySelectorAll('button:disabled, input:disabled, select:disabled').length, 0)
+    assert.ok(
+      ![...container.querySelectorAll('button')].some((button) => button.textContent === 'Show'),
+      'Show is gone once the select sends itself',
+    )
+    let next = container.querySelector<HTMLAnchorElement>('[data-page-link="next"]')!
+    assert.equal(next.getAttribute('href'), '/payments?page=2&size=5')
+    assert.equal(next.getAttribute('data-rmx-target'), 'payments')
+
+    next.click()
+    await frames()
+    assert.deepEqual(unhandled, ['/payments?page=2&size=5'], 'the link goes to its page itself')
+    assert.deepEqual(rowIds(container), ['p1', 'p2', 'p3', 'p4', 'p5'], 'the rows wait for the new URL')
+  })
+
+  it('sends the filter as you type, with the sort and the rows per page, from the first page', async (t) => {
+    let sent = catchSubmits(t)
+    let { container } = mount(
+      t,
+      <InUrl state={{ sort: { column: 'amount', direction: 'descending' }, page: 1, pageSize: 5 }} />,
+    )
+    await frames()
+    let filter = container.querySelector<HTMLInputElement>('input[type="search"]')!
+
+    type(filter, 'user1')
+    await frames()
+    assert.deepEqual(sent, ['/payments?q=user1&sort=-amount&size=5'])
+    assert.equal(filter.form?.getAttribute('data-rmx-history'), 'replace', 'typing replaces its history entry')
+    assert.equal(document.activeElement, filter)
+  })
+
+  it('keeps what you typed while an older answer renders, and shows the URL’s filter once it caught up', async (t) => {
+    let sent = catchSubmits(t)
+    let { container, root } = mount(t, <InUrl />)
+    await frames()
+    let filter = container.querySelector<HTMLInputElement>('input[type="search"]')!
+
+    type(filter, 'u')
+    type(filter, 'user1')
+    // The frame renders the answer for the first key while the second is on its way.
+    root.render(inUrl({ filters: { email: 'u' } }))
+    root.flush()
+    assert.equal(filter.value, 'user1')
+    container.querySelector<HTMLButtonElement>('button[data-sort="amount"]')!.click()
+    await frames()
+    assert.equal(sent.at(-1), '/payments?q=user1&sort=amount', 'the other forms send what the field shows')
+
+    root.render(inUrl({ filters: { email: 'user1' } }))
+    root.flush()
+    // Back goes to an earlier URL, whose filter the field shows again.
+    root.render(inUrl({ filters: { email: 'user' } }))
+    root.flush()
+    assert.equal(filter.value, 'user')
+  })
+
+  it('drops what you typed when Back or Forward goes to another URL before its answer comes', async (t) => {
+    catchSubmits(t)
+    let { container } = mount(t, <InUrl state={{ page: 1 }} />)
+    await frames()
+    let filter = container.querySelector<HTMLInputElement>('input[type="search"]')!
+    let next = () => container.querySelector('[data-page-link="next"]')!.getAttribute('href')
+
+    type(filter, 'user1')
+    await frames()
+    assert.equal(next(), '/payments?q=user1&page=3')
+    window.dispatchEvent(new PopStateEvent('popstate'))
+    await frames()
+    assert.equal(filter.value, '')
+    assert.equal(next(), '/payments?page=3')
+  })
+
+  it('sorts and changes the rows per page through their own forms, carrying the rest of the state', async (t) => {
+    let sent = catchSubmits(t)
+    let { container } = mount(
+      t,
+      <InUrl state={{ filters: { email: 'user' }, sort: { column: 'amount', direction: 'ascending' }, page: 1 }} />,
+    )
+    await frames()
+
+    container.querySelector<HTMLButtonElement>('button[data-sort="amount"]')!.click()
+    container.querySelector<HTMLButtonElement>('button[data-sort="email"]')!.click()
+    let select = container.querySelector<HTMLSelectElement>('select')!
+    select.value = '10'
+    select.dispatchEvent(new Event('change', { bubbles: true }))
+    await frames()
+
+    assert.deepEqual(sent, [
+      '/payments?q=user&page=2&sort=-amount',
+      '/payments?q=user&page=2&sort=email',
+      '/payments?q=user&sort=amount&size=10',
+    ])
+  })
+
+  it('marks its form and the table busy while its navigation runs, then hands focus over at the last page', async (t) => {
+    let { container, root } = mount(t, <InUrl state={{ pageSize: 5, page: 1 }} />)
+    await frames()
+    let table = container.querySelector('table')!
+    let amount = container.querySelector<HTMLButtonElement>('button[data-sort="amount"]')!
+
+    let sort = startNavigation(amount)
+    await frames()
+    assert.equal(amount.form!.getAttribute('aria-busy'), 'true')
+    assert.equal(amount.form!.hasAttribute('data-pending'), true)
+    assert.equal(table.getAttribute('aria-busy'), 'true')
+    assert.ok(container.querySelector('[data-slot="data-table-busy"]'), 'the footer says it’s loading')
+    sort.succeed()
+    await until(() => !table.hasAttribute('aria-busy'), 'the table stops being busy')
+    assert.equal(amount.form!.hasAttribute('aria-busy'), false)
+
+    let next = container.querySelector<HTMLAnchorElement>('[data-page-link="next"]')!
+    let previous = container.querySelector<HTMLAnchorElement>('[data-page-link="previous"]')!
+    next.focus()
+    let paging = startNavigation(next)
+    // The frame renders the last page, then the navigation finishes.
+    root.render(inUrl({ pageSize: 5, page: 2 }))
+    root.flush()
+    assert.deepEqual(rowIds(container), ['p11', 'p12'])
+    paging.succeed()
+    await until(() => document.activeElement === previous, 'focus moves to Previous')
+    assert.equal(next.hasAttribute('href'), false)
   })
 })
