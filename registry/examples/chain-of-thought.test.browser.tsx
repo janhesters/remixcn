@@ -1,107 +1,87 @@
-import type { RemixNode } from 'remix/component'
 import { render } from 'remix/component/test'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
-import { trace } from '#remixcn/ui/trace.tsx'
 
-import { ChainOfThought, ChainOfThoughtContent, ChainOfThoughtHeader, ChainOfThoughtStep } from './chain-of-thought.tsx'
+import { ChainOfThoughtPreview } from './chain-of-thought.tsx'
+import type { ChainOfThoughtPreviewProps } from './chain-of-thought.tsx'
 
-// Without theme.css the panels move in 0s, as with reduced motion.
-function mount(t: TestContext, node: RemixNode) {
+function mount(t: TestContext, props: ChainOfThoughtPreviewProps) {
   let container = document.createElement('div')
   document.body.append(container)
-  let result = render(node, { container })
+  let result = render(<ChainOfThoughtPreview {...props} />, { container })
   t.after(result.cleanup)
-  return result
+  return {
+    ...result,
+    show: (next: ChainOfThoughtPreviewProps) =>
+      result.act(() => result.root.render(<ChainOfThoughtPreview {...next} />)),
+    button: () => container.querySelector<HTMLButtonElement>('[data-slot="chain-of-thought-header"]'),
+  }
 }
 
-function nextFrame() {
-  return new Promise((resolve) => requestAnimationFrame(resolve))
-}
+const read = { id: 'log', label: 'Read the build log' }
+const running = { title: 'Researching', status: 'running' as const }
+const done = { title: 'Researched in 1 step', steps: [read] }
 
-async function settle(act: (fn: () => unknown) => Promise<void>) {
-  for (let i = 0; i < 3; i++) await act(() => nextFrame())
-}
+describe('Chain of Thought from data', () => {
+  it('is a plain line until the first step arrives, then opens while it runs and closes when it ends', async (t) => {
+    let { container, button, show } = mount(t, { ...running, steps: [] })
+    assert.equal(button(), null)
+    assert.match(container.textContent ?? '', /Researching \(in progress\)/)
 
-function summary(container: HTMLElement) {
-  let button = container.querySelector<HTMLButtonElement>('[data-slot="chain-of-thought-header"]')
-  if (!button) throw new Error('No summary trigger')
-  return button
-}
+    await show({ ...running, steps: [read] })
+    assert.equal(button()?.getAttribute('aria-expanded'), 'true')
+    await show(done)
+    assert.equal(button()?.getAttribute('aria-expanded'), 'false')
+  })
 
-describe('Chain of Thought in the browser', () => {
-  it('stays open when a surrounding listener cancels closing, and closes once nothing cancels it', async (t) => {
+  it("keeps the reader's choice through new steps and the run's end, until the next run starts", async (t) => {
+    let { act, button, show } = mount(t, { ...running, steps: [read] })
+    await act(() => button()?.click())
+    assert.equal(button()?.getAttribute('aria-expanded'), 'false')
+
+    await show({ ...running, steps: [read, { id: 'web', label: 'Search the web', status: 'pending' }] })
+    assert.equal(button()?.getAttribute('aria-expanded'), 'false')
+    await show(done)
+    await act(() => button()?.click())
+    assert.equal(button()?.getAttribute('aria-expanded'), 'true')
+
+    await show({ ...running, steps: [read] })
+    await show(done)
+    assert.equal(button()?.getAttribute('aria-expanded'), 'false')
+  })
+
+  // Regression: a listener around the summary canceled its close, and it closed anyway; https://github.com/janhesters/remixcn/pull/1350#pullrequestreview-6345891879
+  it('stays open with its steps shown when a listener around it cancels the close, and closes once nothing does', async (t) => {
     let cancel = true
-    let changes: boolean[] = []
-    let { container, act } = mount(
-      t,
+    let container = document.createElement('div')
+    document.body.append(container)
+    let { act, cleanup } = render(
       <div
         mix={onCollapsibleChange((event) => {
           if (cancel) event.preventDefault()
         })}
       >
-        <div mix={trace()}>
-          <ChainOfThought defaultOpen onOpenChange={(open) => changes.push(open)}>
-            <ChainOfThoughtHeader>Researched in 1 step</ChainOfThoughtHeader>
-            <ChainOfThoughtContent>
-              <ChainOfThoughtStep label="Read the build log" />
-            </ChainOfThoughtContent>
-          </ChainOfThought>
-        </div>
+        <ChainOfThoughtPreview {...done} defaultOpen />
       </div>,
+      { container },
     )
+    t.after(cleanup)
+    let button = container.querySelector<HTMLButtonElement>('[data-slot="chain-of-thought-header"]')!
+    let steps = container.querySelector<HTMLElement>('ol')!
+    let settle = () => act(() => new Promise((resolve) => setTimeout(resolve, 50)))
 
-    await act(() => summary(container).click())
-    await settle(act)
-    assert.equal(summary(container).getAttribute('aria-expanded'), 'true')
-    assert.deepEqual(changes, [])
+    await act(() => button.click())
+    await settle()
+    assert.equal(button.getAttribute('aria-expanded'), 'true')
+    assert.ok(steps.checkVisibility(), 'the steps stay visible')
 
     cancel = false
-    await act(() => summary(container).click())
-    await settle(act)
-    assert.equal(summary(container).getAttribute('aria-expanded'), 'false')
-    assert.deepEqual(changes, [false])
-  })
-
-  it("counts a bare image as a step's detail, so the step opens to show it", async (t) => {
-    let { container } = mount(
-      t,
-      <div mix={trace()}>
-        <ChainOfThought defaultOpen>
-          <ChainOfThoughtHeader>Researched in 1 step</ChainOfThoughtHeader>
-          <ChainOfThoughtContent>
-            <ChainOfThoughtStep label="Charted the last five deploys" defaultOpen>
-              <img alt="Deploy time per phase" width="16" height="16" />
-            </ChainOfThoughtStep>
-          </ChainOfThoughtContent>
-        </ChainOfThought>
-      </div>,
-    )
-
-    assert.equal(summary(container).getAttribute('aria-expanded'), 'true')
-    let step = container.querySelector('[data-slot="chain-of-thought-step-row"]')
-    assert.ok(step, 'the step with an image is a row that opens')
-    assert.equal(step.querySelector('button')?.getAttribute('aria-expanded'), 'true')
-    assert.ok(step.querySelector('img[alt="Deploy time per phase"]'))
-  })
-
-  it('counts a bare image in the summary alone as content', async (t) => {
-    let { container } = mount(
-      t,
-      <div mix={trace()}>
-        <ChainOfThought defaultOpen>
-          <ChainOfThoughtHeader>Researched in 1 step</ChainOfThoughtHeader>
-          <ChainOfThoughtContent>
-            <img alt="The deploy phases as a chart" width="16" height="16" />
-          </ChainOfThoughtContent>
-        </ChainOfThought>
-      </div>,
-    )
-
-    assert.equal(summary(container).getAttribute('aria-expanded'), 'true')
-    assert.ok(container.querySelector('[data-slot="chain-of-thought-content"] img'))
+    await act(() => button.click())
+    await settle()
+    assert.equal(button.getAttribute('aria-expanded'), 'false')
+    assert.ok(!steps.checkVisibility())
   })
 })
