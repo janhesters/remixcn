@@ -2,33 +2,69 @@ import * as examples from '../../../../../registry/examples/chain-of-thought.tsx
 import { componentPage } from '../../component-page.tsx'
 import { A, Code, List, P } from '../../ui.tsx'
 
+/** A complete client entry, which test/cli.test.ts compiles and renders in a clean app. */
+export const usage = `// npx shadcn@latest add @remixcn/chain-of-thought installs it in your components directory.
+import { clientEntry } from 'remix/component'
+import type { Handle } from 'remix/component'
+
+import { chainOfThought, chainOfThoughtStatusWords } from '#remixcn/components/chain-of-thought.tsx'
+import type { ChainOfThoughtStatus } from '#remixcn/components/chain-of-thought.tsx'
+import { collapsible, onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
+import { trace } from '#remixcn/ui/trace.tsx'
+
+interface ResearchProps {
+  running: boolean
+  steps: { id: string; label: string; status: ChainOfThoughtStatus }[]
+}
+
+export const Research = clientEntry(import.meta.url, function Research(handle: Handle<ResearchProps>) {
+  // The reader's choice. Until they make one, the summary is open while it runs.
+  let choice: boolean | undefined
+  let onChoice = onCollapsibleChange((event) => {
+    // Listeners around the summary hear the event next and may still cancel it.
+    queueMicrotask(() => {
+      if (event.defaultPrevented) return
+      choice = event.open
+      void handle.update()
+    })
+  })
+
+  return () => {
+    let { running, steps } = handle.props
+
+    return (
+      <collapsible.Context open={choice ?? running}>
+        <div mix={chainOfThought({ status: running ? 'running' : 'done', announce: true })}>
+          <button mix={[chainOfThought.header(), collapsible.trigger(), onChoice]}>
+            {running ? 'Researching' : \`Researched in \${steps.length} steps\`}
+          </button>
+          <ol mix={[chainOfThought.content(), collapsible.panel()]}>
+            {steps.map(({ id, label, status }) => (
+              <li key={id} mix={chainOfThought.step({ status })}>
+                <span mix={trace.line()}>
+                  <span mix={trace.title()}>{label}</span>
+                  <span mix={trace.status()}>{chainOfThoughtStatusWords(status)}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </collapsible.Context>
+    )
+  }
+})`
+
 export const page = componentPage({
   name: 'chain-of-thought',
   keywords: ['agent', 'steps', 'research', 'search results', 'thinking', 'trace', 'ai'],
-  usage: `// npx shadcn@latest add @remixcn/chain-of-thought installs it in your components directory.
-import {
-  ChainOfThought,
-  ChainOfThoughtContent,
-  ChainOfThoughtHeader,
-  ChainOfThoughtStep,
-} from '#remixcn/components/chain-of-thought.tsx'
-import { trace } from '#remixcn/ui/trace.tsx'
-
-<div mix={trace()}>
-  <ChainOfThought status={running ? 'running' : undefined}>
-    <ChainOfThoughtHeader>{running ? 'Researching' : \`Researched in \${steps.length} steps\`}</ChainOfThoughtHeader>
-    <ChainOfThoughtContent>
-      {steps.map((step) => (
-        <ChainOfThoughtStep key={step.id} label={step.label} status={step.status} />
-      ))}
-    </ChainOfThoughtContent>
-  </ChainOfThought>
-</div>`,
+  usage,
   usageNotes: () => (
     <P>
-      A summary row that opens into the steps an agent took, built on <A to="docs/components/trace/">Trace</A>. The
-      parts run inside your client entry, which owns the stream: render them again as each step arrives. Write each
-      label in the tense of its status, such as “Searching the web” while it runs and “Searched the web” once it's done.
+      A summary that opens into the steps an agent took. You render the elements: <Code>chainOfThought</Code>'s mixins
+      give them their look and status, <A to="docs/components/collapsible/">Collapsible</A>'s open and close them, and{' '}
+      <A to="docs/components/trace/">Trace</A>'s style a step's line, or a row with detail. Each open and close is an{' '}
+      <Code>onCollapsibleChange()</Code> event that bubbles, and that you may cancel. Write each label in the tense of
+      its status, such as “Searching the web” while it runs and “Searched the web” once it's done.
     </P>
   ),
   examples: {
@@ -62,9 +98,11 @@ import { trace } from '#remixcn/ui/trace.tsx'
         native link.
       </li>
       <li>
-        A status adds color, motion and hidden words to its line, such as “(in progress)” or “(failed)”. Wrap it in{' '}
-        <Code>{'<div mix={trace({ announce: true })}>'}</Code> to read each change of status through a polite live
-        region.
+        A status adds color and motion to its line. Say it in words too, with <Code>trace.status()</Code> and{' '}
+        <Code>chainOfThoughtStatusWords()</Code>, such as “(in progress)” or “(failed)”.
+      </li>
+      <li>
+        <Code>{'chainOfThought({ announce: true })'}</Code> reads each change of status through a polite live region.
       </li>
     </List>
   ),
@@ -77,13 +115,13 @@ import { trace } from '#remixcn/ui/trace.tsx'
   edgeCases: () => (
     <List>
       <li>
-        The summary opens while its status is <Code>running</Code> and closes when the run ends. Once the reader opens
-        or closes it, their choice wins until the next run starts.
+        Your entry owns the open state. The examples open the summary while it runs and close it when the run ends,
+        unless the reader chose, and forget that choice when the next run starts. Apply a change once its event has
+        finished, as the usage does, so a listener around the summary can still cancel it.
       </li>
-      <li>While it has no steps, the summary is a plain line, not a button.</li>
-      <li>
-        The steps stay in the document while the summary is closed, so a step the reader opened is still open later.
-      </li>
+      <li>A step's change bubbles through the summary too, so listen on the summary's button to hear only its own.</li>
+      <li>While there are no steps, render the summary's line without a button, since there is nothing to open.</li>
+      <li>The steps stay in the document while the summary is closed, so a step the reader opened stays open.</li>
     </List>
   ),
   replaces: [
@@ -91,5 +129,5 @@ import { trace } from '#remixcn/ui/trace.tsx'
     ['@ai-sdk/react', 'Your client entry, which renders the parts again as the stream arrives.'],
     ['lucide-react', 'The icons RemixCN draws itself in `registry/lib/icons.tsx`, and Spinner.'],
   ],
-  related: ['trace', 'reasoning', 'plan', 'badge'],
+  related: ['trace', 'collapsible', 'reasoning', 'plan', 'badge'],
 })
