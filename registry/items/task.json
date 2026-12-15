@@ -2,7 +2,7 @@
   "name": "task",
   "type": "registry:component",
   "title": "Task",
-  "description": "The steps an agent takes on a piece of work, as it takes them, on Trace: tasks and steps keyed by your IDs, with running, done, failed and cancelled states, and a task that stays open while it runs.",
-  "registryDependencies": ["@remixcn/button", "@remixcn/collapsible", "@remixcn/icons", "@remixcn/spinner", "@remixcn/trace"],
+  "description": "The steps an agent takes on a piece of work, as it takes them, on Trace: tasks and steps keyed by your IDs, with running, done, failed and cancelled states, and a task that stays open while it runs, with task mixins for the elements you render.",
+  "registryDependencies": ["@remixcn/button", "@remixcn/collapsible", "@remixcn/icons", "@remixcn/spinner", "@remixcn/task-mixins", "@remixcn/trace"],
   "files": [{ "path": "registry/examples/task.tsx", "type": "registry:component", "target": "@components/task.tsx" }]
 }

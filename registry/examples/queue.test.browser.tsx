@@ -4,7 +4,8 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
-import { Queue } from './queue.tsx'
+import { onCollapsibleChange } from '../ui/collapsible.tsx'
+import { queue, QueueSections } from './queue.tsx'
 import type { QueueTodo } from './queue.tsx'
 
 function mount(t: TestContext, node: RemixNode) {
@@ -46,6 +47,7 @@ const guide: QueueTodo = { id: 'guide', title: 'Write the guide', status: 'compl
 function setup(t: TestContext, first: QueueTodo[]) {
   let show: (todos: QueueTodo[], running?: boolean) => void = () => {}
   let changes: string[] = []
+  let vetoed = false
 
   function Owner(handle: Handle) {
     let todos = first
@@ -55,8 +57,18 @@ function setup(t: TestContext, first: QueueTodo[]) {
       running = nextRunning
       void handle.update()
     }
+    let listen = onCollapsibleChange((event) => {
+      let target = event.target as Element
+      let name = target.closest('[data-todo-id]')?.getAttribute('data-todo-id')
+      changes.push(
+        `${name ?? target.closest('[data-queue-section]')?.getAttribute('data-queue-section')}:${event.open}`,
+      )
+      if (vetoed) event.preventDefault()
+    })
     return () => (
-      <Queue todos={todos} running={running} onOpenChange={(open, section) => changes.push(`${section}:${open}`)} />
+      <div mix={[queue(), listen]}>
+        <QueueSections todos={todos} running={running} />
+      </div>
     )
   }
 
@@ -65,10 +77,11 @@ function setup(t: TestContext, first: QueueTodo[]) {
     ...result,
     show: (todos: QueueTodo[], running?: boolean) => result.act(() => show(todos, running)),
     changes,
+    veto: (next: boolean) => void (vetoed = next),
   }
 }
 
-describe('Queue in the browser', () => {
+describe('QueueSections in the browser', () => {
   it("keeps a todo's open description and a closed section while the list updates and reorders", async (t) => {
     let { container, act, show, changes } = setup(t, [focus, tests, guide])
 
@@ -95,14 +108,14 @@ describe('Queue in the browser', () => {
       ),
       ['2 to do', 'Add tests', 'Fix the focus ring'],
     )
-    assert.deepEqual(changes, ['completed:false'])
+    assert.deepEqual(changes, ['focus:true', 'completed:false'])
   })
 
   it('moves a finished todo to the completed section and drops the section once nothing is left', async (t) => {
     let { container, show } = setup(t, [{ ...focus, status: 'in_progress' }, guide])
 
     assert.equal(
-      trigger(container, 'Fix the focus ring').querySelector('[data-status]')?.getAttribute('data-status'),
+      trigger(container, 'Fix the focus ring').closest('[data-todo-id]')?.getAttribute('data-status'),
       'running',
     )
 
@@ -143,5 +156,18 @@ describe('Queue in the browser', () => {
 
     assert.equal(document.activeElement, trigger(container, '2 completed'))
     assert.equal(expanded(container, '2 completed'), 'false')
+  })
+  it('keeps a description as it is when a listener around the list cancels the change', async (t) => {
+    let { container, act, veto } = setup(t, [focus, guide])
+
+    veto(true)
+    await act(() => trigger(container, 'Fix the focus ring').click())
+    await settle(act)
+    assert.equal(expanded(container, 'Fix the focus ring'), 'false')
+
+    veto(false)
+    await act(() => trigger(container, 'Fix the focus ring').click())
+    await settle(act)
+    assert.equal(expanded(container, 'Fix the focus ring'), 'true')
   })
 })

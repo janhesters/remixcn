@@ -1,0 +1,3 @@
+| RemixCN file | Upstream | What changed |
+| --- | --- | --- |
+| `registry/examples/task.tsx` | At the shadcn/ui commit: `apps/v4/content/docs/ai-elements/base/task.mdx` and `apps/v4/examples/base/task-demo.tsx` | Exposes `task()`, its roles and `taskStatusWords()` from `registry/lib/task-mixins.tsx` (#1247). Adds `TaskItems`, which renders tasks and steps from plain data keyed by their IDs, `TaskLine`, a line with its icon, title and status words, and `getTaskStatus()`. Collapsible's bubbling change event replaces `onOpenChange`. RemixCN's Spinner and icons replace lucide's. Timers that stop when the demo stops or leaves replace the AI SDK's `useChat` and scripted transport, and the demo starts with its finished run. The example states are new and invented. |

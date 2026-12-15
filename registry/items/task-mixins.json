@@ -1,0 +1,8 @@
+{
+  "name": "task-mixins",
+  "type": "registry:lib",
+  "title": "Task mixins",
+  "description": "The task() mixin and its roles that Task exposes: a task's row, its trigger, its list of steps and each step on your elements, with the status their lines take and an announcing list reads.",
+  "registryDependencies": ["@remixcn/announce", "@remixcn/trace-mixins"],
+  "files": [{ "path": "registry/lib/task-mixins.tsx", "type": "registry:lib", "target": "@lib/task-mixins.tsx" }]
+}

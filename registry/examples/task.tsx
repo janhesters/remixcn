@@ -3,26 +3,26 @@
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { clientEntry, css, on } from 'remix/component'
-import type { Handle, Props } from 'remix/component'
+import type { Handle, RemixNode } from 'remix/component'
 
 import { CircleAlertIcon, CircleCheckIcon, Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
+import { task, taskStatusWords } from '#remixcn/lib/task-mixins.tsx'
+import type { TaskStatus } from '#remixcn/lib/task-mixins.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { collapsible, onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
 import { Spinner } from '#remixcn/ui/spinner.tsx'
-import { trace, traceStatusWords } from '#remixcn/ui/trace.tsx'
-import type { TraceOptions, TraceStatus } from '#remixcn/ui/trace.tsx'
+import { trace } from '#remixcn/ui/trace.tsx'
+
+export { task, taskStatuses, taskStatusWords } from '#remixcn/lib/task-mixins.tsx'
+export type { TaskOptions, TaskStatus, TaskStepOptions, TaskTriggerOptions } from '#remixcn/lib/task-mixins.tsx'
 
 // A task is a piece of work the agent is doing, with the steps it took so
-// far. Task and TaskList take plain data keyed by your IDs, so a task or step
-// keeps its place, and a task its open state, when the data updates or
-// reorders. They run in the browser inside your client entry, as TaskDemo
-// does. Before that, each task shows the state it starts in.
-
-export const taskStatuses = ['running', 'done', 'error', 'cancelled'] as const
-
-/** Where the work stands: still running, done, failed, or stopped before it finished. */
-export type TaskStatus = (typeof taskStatuses)[number]
+// far. You render its row, its button and its list of steps inside a
+// collapsible.Context, and give them their task and collapsible roles, or let
+// TaskItems render the rows from data. Render them in your client entry, as
+// TaskDemo does. Before it runs, and without JavaScript, each task shows the
+// state it starts in, and a closed one's steps stay in the page, hidden.
 
 export interface TaskStep {
   /** Your ID for the step, unique within its task. */
@@ -59,11 +59,6 @@ export function getTaskStatus(task: Pick<TaskData, 'steps' | 'status'>): TaskSta
   return 'done'
 }
 
-/** The Trace status a line shows. Done and cancelled work shows none: its title and words say it. */
-function traceStatus(status: TaskStatus): TraceStatus | undefined {
-  return status === 'running' || status === 'error' ? status : undefined
-}
-
 function CircleSlashIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
@@ -76,197 +71,179 @@ function CircleSlashIcon(handle: Handle<IconProps>) {
 function StatusIcon(handle: Handle<{ status: TaskStatus }>) {
   return () => {
     let { status } = handle.props
+    if (status === 'running') return <Spinner decorative />
+    if (status === 'error') return <CircleAlertIcon />
+    if (status === 'cancelled') return <CircleSlashIcon />
+    return <CircleCheckIcon />
+  }
+}
+
+export interface TaskLineProps {
+  status: TaskStatus
+  /** Shows the status as an icon before the title, as a task's own line does. */
+  icon?: boolean
+  /** The words after a cancelled title. Defaults to "Cancelled". */
+  cancelledLabel?: string
+  /** The title. */
+  children?: RemixNode
+}
+
+/**
+ * A task's or step's line: its icon, its title, and its status in words. The
+ * `task({ status })` or `task.step({ status })` around it gives it its color
+ * and shimmer.
+ */
+export function TaskLine(handle: Handle<TaskLineProps>) {
+  return () => {
+    let { status, icon = false, cancelledLabel = 'Cancelled', children } = handle.props
 
     return (
-      <span mix={trace.icon()}>
-        {status === 'running' ? (
-          <Spinner decorative />
-        ) : status === 'error' ? (
-          <CircleAlertIcon />
-        ) : status === 'cancelled' ? (
-          <CircleSlashIcon />
-        ) : (
-          <CircleCheckIcon />
-        )}
+      <span mix={trace.line()}>
+        {icon ? (
+          <span mix={trace.icon()}>
+            <StatusIcon status={status} />
+          </span>
+        ) : null}
+        <span mix={trace.title()}>{children}</span>
+        {status === 'cancelled' ? <span mix={trace.description()}>{` ${cancelledLabel}`}</span> : null}
+        <span mix={trace.status()}>{taskStatusWords(status)}</span>
       </span>
     )
   }
 }
 
-/**
- * Calls back for the row's own change only, which its trigger or its panel
- * announces: a nested row's change bubbles through the row too.
- */
-function onOwnChange(handler: (open: boolean) => void) {
-  return onCollapsibleChange((event) => {
-    if ((event.target as Node).parentNode === event.currentTarget) handler(event.open)
-  })
-}
-
-export interface TaskStepLineProps {
-  step: TaskStep
-  /** The words after a cancelled step's title. Defaults to "Cancelled". */
-  cancelledLabel?: string
-}
-
-/** One step: a line with its title, or a link when it has an href. */
-export function TaskStepLine(handle: Handle<TaskStepLineProps>) {
-  return () => {
-    let { step, cancelledLabel = 'Cancelled' } = handle.props
-    let line = (
-      <span data-step-status={step.status} mix={trace.line({ status: traceStatus(step.status) })}>
-        <span mix={trace.title()}>{step.title}</span>
-        {step.status === 'cancelled' ? <span mix={trace.description()}>{` ${cancelledLabel}`}</span> : null}
-        <span mix={trace.status()}>{traceStatusWords(traceStatus(step.status))}</span>
-      </span>
-    )
-
-    return step.href ? <a href={step.href}>{line}</a> : line
-  }
-}
-
-export interface TaskProps {
-  task: TaskData
-  /** Whether the task is open, for a task you control. */
-  open?: boolean
-  /** Whether the task starts open. Leave it out to keep it open while it runs, until the reader opens or closes it. */
-  defaultOpen?: boolean
-  /** Called when the reader opens or closes the task. */
-  onOpenChange?: (open: boolean, id: string) => void
-  /** The words after a cancelled task's or step's title. Defaults to "Cancelled". */
-  cancelledLabel?: string
-}
-
-/**
- * A row for one task, inside a Trace: a status icon and the title, which
- * opens the steps. The steps stay in the document while it's closed.
- */
-export function Task(handle: Handle<TaskProps>) {
+/** One task's row from its data. */
+function TaskItem(handle: Handle<{ item: TaskData; cancelledLabel?: string }>) {
   // The reader's own choice, which wins over the status once they made it.
-  let chosen: boolean | undefined
+  let choice: boolean | undefined
+
+  let onChoice = onCollapsibleChange((event) => {
+    // Listeners around the list hear the event next and may still cancel it.
+    queueMicrotask(() => {
+      if (event.defaultPrevented || handle.signal.aborted) return
+      choice = event.open
+      void handle.update()
+    })
+  })
 
   return () => {
-    let { task, open, defaultOpen, onOpenChange, cancelledLabel = 'Cancelled' } = handle.props
-    let status = getTaskStatus(task)
+    let { item, cancelledLabel } = handle.props
+    let status = getTaskStatus(item)
 
     return (
-      <collapsible.Context open={open ?? chosen ?? defaultOpen ?? status === 'running'}>
-        <div
-          data-task-status={status}
-          mix={onOwnChange((next) => {
-            onOpenChange?.(next, task.id)
-            if (handle.props.open !== undefined) return
-            chosen = next
-            void handle.update()
-          })}
-        >
-          <button mix={[trace.trigger(), collapsible.trigger()]}>
-            <span mix={trace.line({ status: traceStatus(status) })}>
-              <StatusIcon status={status} />
-              <span mix={trace.title()}>{task.title}</span>
-              {status === 'cancelled' ? <span mix={trace.description()}>{` ${cancelledLabel}`}</span> : null}
-              <span mix={trace.status()}>{traceStatusWords(traceStatus(status))}</span>
-            </span>
+      <collapsible.Context open={choice ?? status === 'running'}>
+        <div mix={[task({ id: item.id, status }), onChoice]}>
+          <button mix={[task.trigger(), collapsible.trigger()]}>
+            <TaskLine icon status={status} cancelledLabel={cancelledLabel}>
+              {item.title}
+            </TaskLine>
           </button>
-          <div mix={[trace.content(), collapsible.panel()]}>
-            <div mix={trace()}>
-              {task.steps.map((step) => (
-                <TaskStepLine key={step.id} step={step} cancelledLabel={cancelledLabel} />
-              ))}
-            </div>
-          </div>
+          <ul mix={[task.content(), collapsible.panel()]}>
+            {item.steps.map((step) => {
+              let line = (
+                <TaskLine status={step.status} cancelledLabel={cancelledLabel}>
+                  {step.title}
+                </TaskLine>
+              )
+              return (
+                <li key={step.id} mix={task.step({ status: step.status })}>
+                  {step.href ? <a href={step.href}>{line}</a> : line}
+                </li>
+              )
+            })}
+          </ul>
         </div>
       </collapsible.Context>
     )
   }
 }
 
-export interface TaskListProps extends Omit<Props<'div'>, 'children'>, TraceOptions {
-  tasks: TaskData[]
-  /** Called when the reader opens or closes a task, with the task's ID. */
-  onOpenChange?: (open: boolean, id: string) => void
+export interface TaskItemsProps {
+  tasks: readonly TaskData[]
   /** The words after a cancelled task's or step's title. Defaults to "Cancelled". */
   cancelledLabel?: string
 }
 
 /**
- * The tasks of a reply, in one Trace, keyed by their IDs. Set announce to
- * have screen readers hear each change of status.
+ * The rows of plain data, keyed by your IDs. Render it inside your list, an
+ * element with `trace()`. A task stays open while it runs and closes once
+ * it's done, until the reader opens or closes it.
  */
-export function TaskList(handle: Handle<TaskListProps>) {
-  return () => {
-    let { tasks, onOpenChange, cancelledLabel, announce, mix, ...props } = handle.props
-
-    return (
-      <div {...props} mix={[trace({ announce }), mix]}>
-        {tasks.map((task) => (
-          <Task key={task.id} task={task} onOpenChange={onOpenChange} cancelledLabel={cancelledLabel} />
-        ))}
-      </div>
-    )
-  }
+export function TaskItems(handle: Handle<TaskItemsProps>) {
+  return () =>
+    handle.props.tasks.map((item) => (
+      <TaskItem key={item.id} item={item} cancelledLabel={handle.props.cancelledLabel} />
+    ))
 }
 
-const space = (steps: number) => `calc(var(--spacing) * ${steps})`
-const widthStyles = css({ width: '100%', maxWidth: '24rem' })
-const demoStyles = css({
-  display: 'flex',
-  flexDirection: 'column',
-  alignItems: 'flex-start',
-  gap: space(4),
-  width: '100%',
-  maxWidth: '24rem',
-})
-
-const exampleTasks: TaskData[] = [
-  {
-    id: 'find',
-    title: 'Found the project files',
-    steps: [
-      { id: 'search', title: 'Searched for generateMetadata', status: 'done' },
-      { id: 'layout', title: 'Read app/layout.tsx', status: 'done', href: '#app-layout' },
-      { id: 'page', title: 'Read app/page.tsx', status: 'done', href: '#app-page' },
-    ],
-  },
-  {
-    id: 'update',
-    title: 'Failed to update the page metadata',
-    steps: [
-      { id: 'layout', title: 'Edited app/layout.tsx', status: 'done' },
-      { id: 'page', title: 'Failed to edit app/page.tsx', status: 'error' },
-    ],
-  },
-  {
-    id: 'images',
-    title: 'Optimizing the Open Graph image',
-    steps: [{ id: 'resize', title: 'Resizing public/og.png', status: 'cancelled' }],
-  },
-  {
-    id: 'tests',
-    title: 'Running the metadata tests',
-    steps: [
-      { id: 'unit', title: 'Ran the unit tests', status: 'done' },
-      { id: 'e2e', title: 'Running the end-to-end tests', status: 'running' },
-    ],
-  },
-]
-
 /**
- * Tasks in each status: done, failed, cancelled and running. The running
- * one starts open. Pass your own tasks as plain data.
+ * Tasks in each status: done, failed, cancelled and running, with each
+ * element and its roles written out. The running one starts open.
  */
-export const TaskExample = clientEntry(
-  import.meta.url,
-  function TaskExample(handle: Handle<{ tasks?: TaskData[]; cancelledLabel?: string }>) {
-    return () => (
-      <TaskList
-        tasks={handle.props.tasks ?? exampleTasks}
-        cancelledLabel={handle.props.cancelledLabel}
-        mix={widthStyles}
-      />
-    )
-  },
-)
+export const TaskExample = clientEntry(import.meta.url, function TaskExample() {
+  let tasks: TaskData[] = [
+    {
+      id: 'find',
+      title: 'Found the project files',
+      steps: [
+        { id: 'search', title: 'Searched for generateMetadata', status: 'done' },
+        { id: 'layout', title: 'Read app/layout.tsx', status: 'done', href: '#app-layout' },
+        { id: 'page', title: 'Read app/page.tsx', status: 'done', href: '#app-page' },
+      ],
+    },
+    {
+      id: 'update',
+      title: 'Failed to update the page metadata',
+      steps: [
+        { id: 'layout', title: 'Edited app/layout.tsx', status: 'done' },
+        { id: 'page', title: 'Failed to edit app/page.tsx', status: 'error' },
+      ],
+    },
+    {
+      id: 'images',
+      title: 'Optimizing the Open Graph image',
+      steps: [{ id: 'resize', title: 'Resizing public/og.png', status: 'cancelled' }],
+    },
+    {
+      id: 'tests',
+      title: 'Running the metadata tests',
+      steps: [
+        { id: 'unit', title: 'Ran the unit tests', status: 'done' },
+        { id: 'e2e', title: 'Running the end-to-end tests', status: 'running' },
+      ],
+    },
+  ]
+
+  return () => (
+    <div mix={[trace(), css({ maxWidth: '24rem' })]}>
+      {tasks.map(({ id, title, steps }) => {
+        let status = getTaskStatus({ steps })
+
+        return (
+          <collapsible.Context key={id} defaultOpen={status === 'running'}>
+            <div mix={task({ id, status })}>
+              <button mix={[task.trigger(), collapsible.trigger()]}>
+                <TaskLine icon status={status}>
+                  {title}
+                </TaskLine>
+              </button>
+              <ul mix={[task.content(), collapsible.panel()]}>
+                {steps.map((step) => {
+                  let line = <TaskLine status={step.status}>{step.title}</TaskLine>
+                  return (
+                    <li key={step.id} mix={task.step({ status: step.status })}>
+                      {step.href ? <a href={step.href}>{line}</a> : line}
+                    </li>
+                  )
+                })}
+              </ul>
+            </div>
+          </collapsible.Context>
+        )
+      })}
+    </div>
+  )
+})
 
 interface ScriptedTask {
   id: string
@@ -343,6 +320,15 @@ function createTicker(signal: AbortSignal, onTick: () => void) {
   }
 }
 
+const demoStyles = css({
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'flex-start',
+  gap: 'calc(var(--spacing) * 4)',
+  width: '100%',
+  maxWidth: '24rem',
+})
+
 /**
  * Tasks that update as the agent works, played from a script. A running
  * task opens and closes once it's done, until you open or close it
@@ -386,12 +372,9 @@ export const TaskDemo = clientEntry(
     return () => (
       <div mix={demoStyles}>
         {[
-          <TaskList
-            key={run}
-            tasks={scriptedTasks(ticks, stopped)}
-            cancelledLabel={handle.props.cancelledLabel}
-            announce
-          />,
+          <div key={run} mix={trace({ announce: true })}>
+            <TaskItems tasks={scriptedTasks(ticks, stopped)} cancelledLabel={handle.props.cancelledLabel} />
+          </div>,
         ]}
         <button mix={[button({ variant: 'outline', size: 'sm' }), on('click', () => (running ? stop() : start()))]}>
           {running ? 'Stop' : 'Run again'}

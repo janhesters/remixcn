@@ -2,7 +2,7 @@
   "name": "queue",
   "type": "registry:component",
   "title": "Queue",
-  "description": "An agent's todo list on Trace, split into what is left and what is done: todos keyed by your IDs, pending, in progress and completed, with descriptions that open.",
-  "registryDependencies": ["@remixcn/button", "@remixcn/collapsible", "@remixcn/icons", "@remixcn/trace"],
+  "description": "An agent's todo list on Trace, split into what is left and what is done: todos keyed by your IDs, pending, in progress and completed, with descriptions that open and queue mixins for the elements you render.",
+  "registryDependencies": ["@remixcn/button", "@remixcn/collapsible", "@remixcn/icons", "@remixcn/queue-mixins", "@remixcn/trace"],
   "files": [{ "path": "registry/examples/queue.tsx", "type": "registry:component", "target": "@components/queue.tsx" }]
 }

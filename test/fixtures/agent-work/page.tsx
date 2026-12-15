@@ -7,11 +7,14 @@ import type { Handle, RemixNode } from 'remix/component'
 import { ImportMap } from 'remix/component/server'
 import type { ImportMapData } from 'remix/component/server'
 
-import { Queue, QueueDemo, QueueExample } from '../../../registry/examples/queue.tsx'
+import { QueueDemo, QueueExample, QueueSections, queue } from '../../../registry/examples/queue.tsx'
 import { SubagentDemo, SubagentExample, SubagentList } from '../../../registry/examples/subagent.tsx'
 import type { SubagentRun } from '../../../registry/examples/subagent.tsx'
-import { TaskDemo, TaskExample, TaskList } from '../../../registry/examples/task.tsx'
+import { task, TaskDemo, TaskExample, TaskItems, TaskLine } from '../../../registry/examples/task.tsx'
 import type { TaskData } from '../../../registry/examples/task.tsx'
+import { collapsible } from '../../../registry/ui/collapsible.tsx'
+import { trace } from '../../../registry/ui/trace.tsx'
+import { TranslatedTasks } from './islands.tsx'
 
 interface ScriptEntry {
   href: string
@@ -262,14 +265,26 @@ function ThemePanel(handle: Handle<{ theme: 'light' | 'dark' }>) {
 function ServerOnly() {
   return () => (
     <>
-      <TaskList tasks={serverTasks} />
-      <Queue
-        todos={[
-          { id: 'a', title: 'Add the sitemap', status: 'in_progress' },
-          { id: 'b', title: 'Write the changelog', status: 'completed', description: 'Two fixes and a feature.' },
-        ]}
-        running
-      />
+      <div mix={trace()}>
+        <TaskItems tasks={serverTasks} />
+        <collapsible.Context>
+          <button mix={[task.trigger({ status: 'error' }), collapsible.trigger()]}>Read the build log</button>
+          <ul mix={[task.content(), collapsible.panel()]}>
+            <li mix={task.step({ status: 'error' })}>
+              <TaskLine status="error">Failed to read build.log</TaskLine>
+            </li>
+          </ul>
+        </collapsible.Context>
+      </div>
+      <div mix={queue()}>
+        <QueueSections
+          todos={[
+            { id: 'a', title: 'Add the sitemap', status: 'in_progress' },
+            { id: 'b', title: 'Write the changelog', status: 'completed', description: 'Two fixes and a feature.' },
+          ]}
+          running
+        />
+      </div>
       <SubagentList runs={serverRuns} />
     </>
   )
@@ -363,7 +378,7 @@ export function AgentWorkExamples(handle: Handle<{ stylesheets: string[]; script
         >
           <div dir="rtl" lang="ar" mix={gridStyles}>
             <Example title="مهام">
-              <TaskExample tasks={arabicTasks} cancelledLabel="أُلغيت" />
+              <TranslatedTasks tasks={arabicTasks} cancelledLabel="أُلغيت" />
             </Example>
             <Example title="وكيل فرعي">
               <SubagentExample runs={arabicRuns} cancelledLabel="أُلغي" />
