@@ -5,18 +5,15 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
+import { mountMixins, serverHtml } from '../../test/mixin-mount.tsx'
 import {
   getMessageScroller,
-  MessageScroller,
-  MessageScrollerButton,
-  MessageScrollerContent,
-  MessageScrollerItem,
-  MessageScrollerProvider,
-  MessageScrollerViewport,
+  messageScroller,
+  onScrollFollowChange,
   watchMessageScrollerScrollable,
   watchMessageScrollerVisibility,
 } from './message-scroller.tsx'
-import type { MessageScrollerApi, MessageScrollerProviderProps } from './message-scroller.tsx'
+import type { MessageScrollerApi, MessageScrollerContextProps } from './message-scroller.tsx'
 
 // Browser tests run without theme.css, so the frame sets the tokens the parts read.
 const frame = '--spacing: 0.25rem; font-size: 16px; line-height: 1;'
@@ -31,7 +28,7 @@ interface Row {
   children?: RemixNode
 }
 
-interface ChatProps extends Omit<MessageScrollerProviderProps, 'children'> {
+interface ChatProps extends Omit<MessageScrollerContextProps, 'children'> {
   rows: Row[]
   height?: number
   // Turns the browser's own scroll anchoring off, so only the scroller keeps the place.
@@ -57,32 +54,31 @@ function Chat(handle: Handle<ChatProps>) {
     } = handle.props
     let rowStyle = (row: Row) => (row.height === -1 ? undefined : `height: ${row.height ?? 80}px; overflow: hidden`)
     return (
-      <MessageScrollerProvider {...options}>
+      <messageScroller.Context {...options}>
         <div data-frame style={`height: ${height}px; width: 320px`}>
-          <MessageScroller>
-            <MessageScrollerViewport
-              preserveScrollOnPrepend={preserveScrollOnPrepend}
+          <div mix={messageScroller.root()}>
+            <div
               style={noNativeAnchoring ? 'overflow-anchor: none' : undefined}
+              mix={messageScroller.viewport({ preserveScrollOnPrepend })}
             >
-              <MessageScrollerContent style={`gap: ${gap}`}>
+              <div style={`gap: ${gap}`} mix={messageScroller.content()}>
                 {rows.map((row) => (
-                  <MessageScrollerItem
+                  <div
                     key={row.id}
-                    messageId={row.plain ? undefined : row.id}
-                    scrollAnchor={row.anchor}
                     style={rowStyle(row)}
+                    mix={messageScroller.item({ messageId: row.plain ? undefined : row.id, scrollAnchor: row.anchor })}
                   >
                     {row.children ?? row.text ?? row.id}
-                  </MessageScrollerItem>
+                  </div>
                 ))}
-              </MessageScrollerContent>
-            </MessageScrollerViewport>
-            <MessageScrollerButton />
-            <MessageScrollerButton direction="start" />
-          </MessageScroller>
+              </div>
+            </div>
+            <button mix={messageScroller.toBottom()}>↓</button>
+            <button mix={messageScroller.toTop()}>↑</button>
+          </div>
         </div>
         {outside}
-      </MessageScrollerProvider>
+      </messageScroller.Context>
     )
   }
 }
@@ -114,7 +110,16 @@ function mount(t: TestContext, node: RemixNode) {
     root: () => $('[data-slot="message-scroller"]'),
     viewport: () => $('[data-slot="message-scroller-viewport"]'),
     content: () => $('[data-slot="message-scroller-content"]'),
-    spacer: () => $('[data-slot="message-scroller-spacer"]'),
+    // The room below a new turn: the content's ::after, shown while the content carries data-spacer.
+    spacer: () => {
+      let content = $('[data-slot="message-scroller-content"]')
+      let after = getComputedStyle(content, '::after')
+      return {
+        shown: content.hasAttribute('data-spacer') && after.display !== 'none',
+        height: Number.parseFloat(after.height),
+        marginBlockStart: after.marginBlockStart,
+      }
+    },
     row: (id: string) => $(`[data-message-id="${id}"]`),
     end: () => $<HTMLButtonElement>('[data-slot="message-scroller-button"][data-direction="end"]'),
     start: () => $<HTMLButtonElement>('[data-slot="message-scroller-button"][data-direction="start"]'),
@@ -318,7 +323,10 @@ describe('Message Scroller in the browser', () => {
       assert.ok(api)
       await chat.update(<Chat autoScroll rows={rows(7)} outside={outside} />)
 
+      // From above the end, so this scroll moves and marks itself: the opening scroll's mark may have ended by now.
+      await scrollTo(chat.viewport(), chat.max() - 100)
       api.scrollToEnd()
+      assert.equal(chat.viewport().scrollTop, chat.max(), name)
       assert.equal(chat.viewport().hasAttribute('data-autoscrolling'), true, name)
       gesture(chat.viewport())
       await scrollTo(chat.viewport(), 100)
@@ -401,8 +409,8 @@ describe('Message Scroller in the browser', () => {
 
     await chat.update(<Chat autoScroll rows={[...history, { id: 'q3', anchor: true, height: 40 }]} />)
     assert.equal(chat.top('q3'), 64)
-    assert.equal(chat.spacer().hidden, false)
-    assert.equal(chat.spacer().getBoundingClientRect().height, 96)
+    assert.equal(chat.spacer().shown, true)
+    assert.equal(chat.spacer().height, 96)
     // The spacer is room to scroll, not content below.
     assert.equal(chat.end().getAttribute('data-active'), 'false')
 
@@ -420,7 +428,7 @@ describe('Message Scroller in the browser', () => {
     await chat.update(
       <Chat autoScroll rows={[...history, { id: 'q3', anchor: true, height: 40 }, { id: 'a3', height: 220 }]} />,
     )
-    assert.equal(chat.spacer().hidden, true)
+    assert.equal(chat.spacer().shown, false)
     assert.equal(chat.viewport().scrollTop, chat.max())
     await chat.update(
       <Chat autoScroll rows={[...history, { id: 'q3', anchor: true, height: 40 }, { id: 'a3', height: 400 }]} />,
@@ -444,7 +452,7 @@ describe('Message Scroller in the browser', () => {
 
     await chat.update(<Chat gap="32px" rows={[...rows(3), { id: 'q', anchor: true, height: 40 }]} />)
     assert.equal(chat.top('q'), 64)
-    assert.equal(chat.spacer().style.marginBlockStart, '-32px')
+    assert.equal(chat.spacer().marginBlockStart, '-32px')
     assert.equal(
       Math.round(chat.content().getBoundingClientRect().bottom - chat.row('q').getBoundingClientRect().bottom),
       96,
@@ -719,20 +727,27 @@ describe('Message Scroller in the browser', () => {
   it("lets the caller's click handler cancel the scroll", async (t) => {
     let chat = mount(
       t,
-      <MessageScrollerProvider defaultScrollPosition="start">
+      <messageScroller.Context defaultScrollPosition="start">
         <div style="height: 200px">
-          <MessageScroller>
-            <MessageScrollerViewport>
-              <MessageScrollerContent>
+          <div mix={messageScroller.root()}>
+            <div mix={messageScroller.viewport()}>
+              <div mix={messageScroller.content()}>
                 {rows(5).map((row) => (
-                  <MessageScrollerItem key={row.id} messageId={row.id} style="height: 80px" />
+                  <div key={row.id} style="height: 80px" mix={messageScroller.item({ messageId: row.id })} />
                 ))}
-              </MessageScrollerContent>
-            </MessageScrollerViewport>
-            <MessageScrollerButton mix={on<HTMLButtonElement, 'click'>('click', (event) => event.preventDefault())} />
-          </MessageScroller>
+              </div>
+            </div>
+            <button
+              mix={[
+                on<HTMLButtonElement, 'click'>('click', (event) => event.preventDefault()),
+                messageScroller.toBottom(),
+              ]}
+            >
+              ↓
+            </button>
+          </div>
         </div>
-      </MessageScrollerProvider>,
+      </messageScroller.Context>,
     )
     await chat.settle()
     assert.equal(chat.end().getAttribute('data-active'), 'true')
@@ -775,6 +790,30 @@ describe('Message Scroller in the browser', () => {
       />,
     )
     assert.equal(document.activeElement, anchor)
+  })
+
+  it('follows a short transcript that opens at the start once it grows, and leaves a long one there', async (t) => {
+    let short = mount(t, <Chat autoScroll defaultScrollPosition="start" rows={rows(1)} />)
+    await short.settle()
+    await short.update(<Chat autoScroll defaultScrollPosition="start" rows={rows(5)} />)
+    assert.equal(short.max(), 200)
+    assert.equal(short.viewport().scrollTop, 200)
+
+    // Rows that leave until the rest fits put the reader back at the live edge.
+    await wheelTo(short, 0)
+    await short.update(<Chat autoScroll defaultScrollPosition="start" rows={rows(2)} />)
+    await short.update(<Chat autoScroll defaultScrollPosition="start" rows={rows(6)} />)
+    assert.equal(short.viewport().scrollTop, short.max())
+
+    let long = mount(t, <Chat autoScroll defaultScrollPosition="start" rows={rows(5)} />)
+    await long.settle()
+    await long.update(<Chat autoScroll defaultScrollPosition="start" rows={rows(6)} />)
+    assert.equal(long.viewport().scrollTop, 0)
+
+    let still = mount(t, <Chat defaultScrollPosition="start" rows={rows(1)} />)
+    await still.settle()
+    await still.update(<Chat defaultScrollPosition="start" rows={rows(5)} />)
+    assert.equal(still.viewport().scrollTop, 0)
   })
 
   it('moves focus from a jump button to the viewport, since the button goes away', async (t) => {
@@ -968,5 +1007,364 @@ describe('Message Scroller in the browser', () => {
     assert.equal(live.size, 0)
     assert.equal(pending.frames.size, 0)
     assert.equal(pending.timers.size, 0)
+  })
+
+  // Each mixin on a plain element
+  describe('mixins on plain elements', () => {
+    let tall = (count: number, from = 1) =>
+      rows(count, from).map((row) => (
+        <div key={row.id} style="height: 80px" mix={messageScroller.item({ messageId: row.id })}>
+          {row.id}
+        </div>
+      ))
+    let transcript =
+      (count: number, props: Omit<MessageScrollerContextProps, 'children'> = {}, outside?: RemixNode) =>
+      (element: RemixNode) => (
+        <div style={`${frame} height: 200px; width: 320px`}>
+          <messageScroller.Context {...props}>
+            <div mix={messageScroller.root()}>
+              {element}
+              <button mix={messageScroller.toBottom()}>↓</button>
+            </div>
+            {outside}
+          </messageScroller.Context>
+        </div>
+      )
+    let viewportOf = (count: number) => (
+      <div mix={messageScroller.viewport()}>
+        <div mix={messageScroller.content()}>{tall(count)}</div>
+      </div>
+    )
+
+    it('makes a plain div the viewport: a named, focusable region on the server, opened at the end once it hydrates', async (t) => {
+      let html = await serverHtml(viewportOf(5), transcript(5))
+      let template = document.createElement('template')
+      template.innerHTML = html
+      let served = template.content.querySelector('[data-slot="message-scroller-viewport"]') as HTMLElement
+      assert.equal(served.getAttribute('role'), 'region')
+      assert.equal(served.getAttribute('aria-label'), 'Messages')
+      assert.equal(served.getAttribute('tabindex'), '0')
+      assert.equal(served.hasAttribute('data-pending-scroll'), true)
+
+      let mounted = await mountMixins(t, viewportOf(5), { within: transcript(5), server: true })
+      await frames(3)
+      assert.equal(mounted.element.scrollTop, mounted.element.scrollHeight - mounted.element.clientHeight)
+      assert.ok(mounted.element.scrollTop > 0)
+      assert.equal(mounted.element.hasAttribute('data-pending-scroll'), false)
+      assert.equal(mounted.element.getAttribute('data-scrollable'), 'start')
+    })
+
+    it('stops scrolling a viewport that leaves, and lets commands report it', async (t) => {
+      let api: MessageScrollerApi | undefined
+      let outside = <Commands onApi={(value) => (api = value)} />
+      let mounted = await mountMixins(t, viewportOf(5), { within: transcript(5, {}, outside) })
+      await frames(3)
+      assert.ok(api)
+      assert.equal(api.scrollToStart(), true)
+
+      await mounted.unmount()
+      assert.equal(api.scrollToEnd(), false)
+      assert.equal(api.scrollToStart(), false)
+    })
+
+    it('registers a plain row by its messageId, follows a changed id, and forgets a row that leaves', async (t) => {
+      let api: MessageScrollerApi | undefined
+      let row = (messageId: string) => (
+        <div style="height: 80px" mix={messageScroller.item({ messageId, scrollAnchor: true })}>
+          Reply
+        </div>
+      )
+      let within = (element: RemixNode) =>
+        transcript(
+          0,
+          { defaultScrollPosition: 'start' },
+          <Commands onApi={(value) => (api = value)} />,
+        )(
+          <div mix={messageScroller.viewport()}>
+            <div mix={messageScroller.content()}>
+              {tall(4)}
+              {element}
+              {tall(4, 10)}
+            </div>
+          </div>,
+        )
+      let mounted = await mountMixins(t, row('r1'), { within })
+      await frames(3)
+      assert.ok(api)
+      assert.equal(mounted.element.dataset.slot, 'message-scroller-item')
+      assert.equal(mounted.element.dataset.scrollAnchor, 'true')
+      assert.equal(api.scrollToMessage('r1'), true)
+
+      await mounted.update({ element: row('r2') })
+      assert.equal(mounted.element.dataset.messageId, 'r2')
+      assert.equal(api.scrollToMessage('r1'), false)
+      assert.equal(api.scrollToMessage('r2'), true)
+
+      await mounted.unmount()
+      await frames(2)
+      assert.equal(api.scrollToMessage('r2'), false)
+    })
+
+    it('makes a plain button a jump: inert on the server, a scroll once there is somewhere to go, its behavior an option', async (t) => {
+      let jump = (behavior: ScrollBehavior) => <button mix={messageScroller.toBottom({ behavior })}>↓</button>
+      let within = (element: RemixNode) => (
+        <div style={`${frame} height: 200px; width: 320px`}>
+          <messageScroller.Context defaultScrollPosition="start">
+            <div mix={messageScroller.root()}>
+              <div mix={messageScroller.viewport()}>
+                <div mix={messageScroller.content()}>{tall(20)}</div>
+              </div>
+              {element}
+            </div>
+          </messageScroller.Context>
+        </div>
+      )
+      let html = await serverHtml(jump('smooth'), within)
+      assert.match(html, /<button[^>]*inert[^>]*>/)
+      assert.match(html, /aria-label="Scroll to end"/)
+      assert.match(html, /data-active="false"/)
+
+      let mounted = await mountMixins<HTMLButtonElement>(t, jump('smooth'), { within, server: true })
+      await frames(3)
+      let viewport = mounted.container.querySelector('[data-slot="message-scroller-viewport"]') as HTMLElement
+      let max = () => viewport.scrollHeight - viewport.clientHeight
+      assert.equal(mounted.element.dataset.active, 'true')
+      assert.equal(mounted.element.inert, false)
+
+      mounted.element.click()
+      assert.ok(viewport.scrollTop < max(), 'a smooth scroll takes a moment')
+      await until(() => viewport.scrollTop === max(), 'the button reaches the end')
+      await frames(2)
+      assert.equal(mounted.element.dataset.active, 'false')
+
+      await scrollTo(viewport, 0)
+      await frames(2)
+      await mounted.update({ element: jump('instant') })
+      mounted.element.click()
+      assert.equal(viewport.scrollTop, max())
+    })
+
+    it('announces each change of following on the viewport, and lets a listener keep following', async (t) => {
+      let changes: string[] = []
+      let keep = false
+      let watched = (count: number) => (
+        <div
+          mix={[
+            messageScroller.viewport(),
+            onScrollFollowChange((event) => {
+              changes.push(`${event.following} ${event.cause}`)
+              if (keep && !event.following) event.preventDefault()
+            }),
+          ]}
+        >
+          <div mix={messageScroller.content()}>{tall(count)}</div>
+        </div>
+      )
+      let mounted = await mountMixins(t, watched(6), { within: transcript(6, { autoScroll: true }) })
+      await frames(3)
+      await wait(200)
+      let viewport = mounted.element
+      // Opening at the end with autoScroll starts following.
+      assert.deepEqual(changes, ['true command'], JSON.stringify(changes))
+      changes.length = 0
+
+      viewport.dispatchEvent(new WheelEvent('wheel', { deltaY: -100, bubbles: true }))
+      await scrollTo(viewport, 100)
+      await frames(2)
+      assert.deepEqual(changes, ['false reader'], JSON.stringify(changes))
+      await mounted.update({ element: watched(8) })
+      await frames(2)
+      assert.equal(viewport.scrollTop, 100)
+
+      await scrollTo(viewport, viewport.scrollHeight - viewport.clientHeight)
+      await frames(2)
+      assert.deepEqual(changes, ['false reader', 'true reader'], JSON.stringify(changes))
+
+      keep = true
+      viewport.dispatchEvent(new WheelEvent('wheel', { deltaY: -100, bubbles: true }))
+      await frames(2)
+      await mounted.update({ element: watched(10) })
+      await frames(3)
+      assert.equal(viewport.scrollTop, viewport.scrollHeight - viewport.clientHeight)
+    })
+
+    it('adds nothing to the log but the rows: no spacer node for a new turn, and nothing on a render that changes no row', async (t) => {
+      let log = (extra: RemixNode, label: string) => (
+        <div mix={messageScroller.viewport()}>
+          <div aria-label={label} mix={messageScroller.content()}>
+            {tall(3)}
+            {extra}
+          </div>
+        </div>
+      )
+      let mounted = await mountMixins(t, log(null, 'first'), { within: transcript(3, { autoScroll: true }) })
+      await frames(3)
+      let content = mounted.element.querySelector('[data-slot="message-scroller-content"]') as HTMLElement
+      let added: string[] = []
+      let observer = new MutationObserver((records) => {
+        for (let record of records) {
+          for (let node of record.addedNodes)
+            added.push(node instanceof HTMLElement ? (node.dataset.messageId ?? node.tagName) : '#text')
+        }
+      })
+      observer.observe(content, { childList: true, subtree: true, characterData: true })
+      t.after(() => observer.disconnect())
+
+      await mounted.update({ element: log(null, 'second') })
+      await frames(3)
+      assert.deepEqual(added, [])
+
+      let question = (
+        <div key="q" style="height: 40px" mix={messageScroller.item({ messageId: 'q', scrollAnchor: true })}>
+          q
+        </div>
+      )
+      await mounted.update({ element: log(question, 'second') })
+      await frames(3)
+      assert.equal(content.hasAttribute('data-spacer'), true)
+      assert.deepEqual(added, ['q'])
+    })
+
+    it('reads each new row once, a whole reply once it is done, a retried reply once more, and nothing on a render that changes no row', async (t) => {
+      let log = (added: RemixNode, { label = 'first', busy = false, older = 0 } = {}) => (
+        <div mix={messageScroller.viewport()}>
+          <div aria-label={label} aria-busy={busy ? 'true' : undefined} mix={messageScroller.content()}>
+            {tall(older, 100)}
+            {tall(3)}
+            {added}
+          </div>
+        </div>
+      )
+      let said = (key: string, children: RemixNode) => (
+        <div key={key} mix={messageScroller.item({ messageId: key })}>
+          {children}
+        </div>
+      )
+      let mounted = await mountMixins(t, log(null), { within: transcript(3, { autoScroll: true }), server: true })
+      await frames(3)
+      let viewport = mounted.element
+      let content = viewport.querySelector('[data-slot="message-scroller-content"]') as HTMLElement
+      assert.equal(content.getAttribute('role'), 'log')
+      assert.equal(content.getAttribute('aria-live'), 'off')
+      let regions = viewport.querySelectorAll('[aria-live="polite"]')
+      assert.equal(regions.length, 1)
+      let region = regions[0]!
+      assert.equal(region.getAttribute('aria-atomic'), 'true')
+      assert.equal(region.textContent, '')
+
+      let read: string[] = []
+      let observer = new MutationObserver((records) => {
+        for (let record of records) for (let node of record.addedNodes) read.push(node.textContent ?? '')
+      })
+      observer.observe(region, { childList: true, characterData: true, subtree: true })
+      t.after(() => observer.disconnect())
+      let heard = async (element: ReturnType<typeof log>) => {
+        read.length = 0
+        await mounted.update({ element })
+        await frames(2)
+        await wait(20)
+        return [...read]
+      }
+
+      let question = said('q', [
+        <p>Ada</p>,
+        <p>
+          Did the <b>export</b> finish?
+        </p>,
+        <p aria-hidden="true">Sent</p>,
+        <img alt="A chart of rows" />,
+      ])
+      assert.deepEqual(await heard(log(question)), ['Ada Did the export finish? A chart of rows'])
+      assert.deepEqual(await heard(log(question, { label: 'second' })), [])
+
+      // A typing row with its own status, then the reply in chunks while the log is busy.
+      let typing = (
+        <div key="typing" mix={messageScroller.item()}>
+          <p role="status">Thinking</p>
+        </div>
+      )
+      assert.deepEqual(await heard(log([question, typing])), [])
+      assert.deepEqual(await heard(log([question, said('a', 'It')], { busy: true })), [])
+      assert.deepEqual(await heard(log([question, said('a', 'It wrote 40 rows.')], { busy: true })), [])
+      let answered = [question, said('a', 'It wrote 40 rows.')]
+      assert.deepEqual(await heard(log(answered)), ['It wrote 40 rows.'])
+      assert.deepEqual(await heard(log(answered, { label: 'third' })), [])
+
+      // A retry writes the kept reply again: it's read once the log is done, and an edit outside a reply isn't.
+      assert.deepEqual(await heard(log([question, said('a', 'It wrote 41 rows.')], { busy: true })), [])
+      let retried = [question, said('a', 'It wrote 41 rows.')]
+      assert.deepEqual(await heard(log(retried)), ['It wrote 41 rows.'])
+      assert.deepEqual(await heard(log([question, said('a', 'It wrote 41 rows. Rated')])), [])
+      assert.deepEqual(await heard(log(answered, { busy: true })), [])
+      assert.deepEqual(await heard(log(answered)), ['It wrote 40 rows.'])
+      assert.deepEqual(await heard(log(answered, { busy: true })), [])
+      assert.deepEqual(await heard(log(answered)), [])
+
+      // Older messages above, then two rows that arrive together.
+      assert.deepEqual(await heard(log(answered, { older: 4 })), [])
+      assert.deepEqual(await heard(log([...answered, said('b', 'Thanks'), said('c', 'Bye')], { older: 4 })), [
+        'Thanks. Bye',
+      ])
+    })
+
+    it('reads the first message of an empty transcript, and leaves a log with its own aria-live to the caller', async (t) => {
+      let log = (text?: string, live?: 'polite') => (
+        <div mix={messageScroller.viewport()}>
+          <div aria-live={live} mix={messageScroller.content()}>
+            {text ? <div mix={messageScroller.item()}>{text}</div> : null}
+          </div>
+        </div>
+      )
+      for (let live of [undefined, 'polite'] as const) {
+        let mounted = await mountMixins(t, log(undefined, live), { within: transcript(0) })
+        await frames(2)
+        await mounted.update({ element: log('Hello', live) })
+        await frames(2)
+        await wait(20)
+        let content = mounted.element.querySelector('[data-slot="message-scroller-content"]') as HTMLElement
+        let region = mounted.element.querySelector('[data-slot="message-scroller-status"]') as HTMLElement
+        assert.equal(content.getAttribute('aria-live'), live ?? 'off')
+        assert.equal(region.textContent, live ? '' : 'Hello')
+      }
+    })
+
+    it('names a plain button by the words it shows, and by its direction without any', async (t) => {
+      let within = (element: RemixNode) => (
+        <messageScroller.Context>
+          <div mix={messageScroller.root()}>{element}</div>
+        </messageScroller.Context>
+      )
+      let cases: [RemixNode, string | null][] = [
+        ['Jump to latest', null],
+        [<span>Neueste</span>, null],
+        ['↓', 'Scroll to end'],
+        [<svg aria-hidden="true" />, 'Scroll to end'],
+        [<svg role="img" aria-label="Newest" />, null],
+      ]
+      for (let [children, label] of cases) {
+        let mounted = await mountMixins(t, <button mix={messageScroller.toBottom()}>{children}</button>, {
+          within,
+          server: true,
+        })
+        await frames(1)
+        assert.equal(mounted.element.getAttribute('aria-label'), label)
+      }
+
+      let mounted = await mountMixins(t, <button mix={messageScroller.toTop()}>First</button>, { within })
+      await frames(1)
+      assert.equal(mounted.element.getAttribute('aria-label'), null)
+      await mounted.update({ element: <button mix={messageScroller.toTop()}>↑</button> })
+      await frames(1)
+      assert.equal(mounted.element.getAttribute('aria-label'), 'Scroll to start')
+      await mounted.update({
+        element: (
+          <button aria-label="Oldest" mix={messageScroller.toTop()}>
+            First
+          </button>
+        ),
+      })
+      await frames(1)
+      assert.equal(mounted.element.getAttribute('aria-label'), 'Oldest')
+    })
   })
 })

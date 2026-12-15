@@ -13,14 +13,7 @@ import { bubble } from '#remixcn/ui/bubble.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '#remixcn/ui/empty.tsx'
 import { inputGroup } from '#remixcn/ui/input-group.tsx'
-import {
-  MessageScroller,
-  MessageScrollerButton,
-  MessageScrollerContent,
-  MessageScrollerItem,
-  MessageScrollerProvider,
-  MessageScrollerViewport,
-} from '#remixcn/ui/message-scroller.tsx'
+import { messageScroller } from '#remixcn/ui/message-scroller.tsx'
 import type { MessageScrollerDefaultScrollPosition } from '#remixcn/ui/message-scroller.tsx'
 import { message as messageRow } from '#remixcn/ui/message.tsx'
 import { Spinner } from '#remixcn/ui/spinner.tsx'
@@ -561,15 +554,18 @@ export function Chat(handle: Handle<ChatProps>) {
               </EmptyHeader>
             </Empty>
           ) : (
-            <MessageScrollerProvider autoScroll defaultScrollPosition={defaultScrollPosition}>
-              <MessageScroller>
-                <MessageScrollerViewport aria-label={words.messages}>
-                  <MessageScrollerContent aria-busy={status === 'streaming' ? 'true' : undefined} mix={contentStyles}>
+            <messageScroller.Context autoScroll defaultScrollPosition={defaultScrollPosition}>
+              <div mix={messageScroller.root()}>
+                <div aria-label={words.messages} mix={messageScroller.viewport()}>
+                  <div
+                    aria-busy={status === 'streaming' ? 'true' : undefined}
+                    mix={[messageScroller.content(), contentStyles]}
+                  >
                     {messages.map((message) => {
                       let user = message.role === 'user'
                       let streaming = status === 'streaming' && !user && message === last
                       return (
-                        <MessageScrollerItem key={message.id} messageId={message.id} scrollAnchor={user}>
+                        <div key={message.id} mix={messageScroller.item({ messageId: message.id, scrollAnchor: user })}>
                           {user && message.files && message.files.length > 0 ? (
                             <ChatFiles files={message.files} label={words.files} />
                           ) : null}
@@ -586,24 +582,27 @@ export function Chat(handle: Handle<ChatProps>) {
                               {words.stopped}
                             </p>
                           ) : null}
-                        </MessageScrollerItem>
+                        </div>
                       )
                     })}
                     {status === 'submitted' && last?.role !== 'assistant' ? (
-                      <MessageScrollerItem key="chat-pending">
+                      <div key="chat-pending" mix={messageScroller.item()}>
                         <p role="status" data-slot="chat-pending" mix={pendingStyles}>
                           <Spinner decorative />
                           {words.pending}
                         </p>
-                      </MessageScrollerItem>
+                      </div>
                     ) : null}
-                  </MessageScrollerContent>
-                </MessageScrollerViewport>
-                <MessageScrollerButton aria-label={words.latest}>
+                  </div>
+                </div>
+                <button
+                  aria-label={words.latest}
+                  mix={[button({ variant: 'secondary', size: 'icon-sm' }), messageScroller.toBottom()]}
+                >
                   <ArrowDownIcon />
-                </MessageScrollerButton>
-              </MessageScroller>
-            </MessageScrollerProvider>
+                </button>
+              </div>
+            </messageScroller.Context>
           )}
         </div>
         <div data-slot="chat-composer" mix={composerStyles}>
@@ -808,6 +807,8 @@ export const ChatDemo = clientEntry(import.meta.url, function ChatDemo(handle: H
   let messages: ChatMessage[] = [...(handle.props.messages ?? [])]
   let status: ChatStatus = 'ready'
   let turn = 0
+  // Reset shows the saved thread again as a new one, so it opens as it did and nothing cancelled is read aloud.
+  let thread = 0
   let timer: ReturnType<typeof setTimeout> | undefined
   let titleId = `${handle.id}-title`
 
@@ -898,6 +899,7 @@ export const ChatDemo = clientEntry(import.meta.url, function ChatDemo(handle: H
     halt()
     messages = [...(handle.props.messages ?? [])]
     status = 'ready'
+    thread++
     void handle.update()
   }
 
@@ -919,6 +921,7 @@ export const ChatDemo = clientEntry(import.meta.url, function ChatDemo(handle: H
         </header>
         <div mix={bodyStyles}>
           <Chat
+            key={thread}
             messages={messages}
             status={status}
             suggestions={suggestions}

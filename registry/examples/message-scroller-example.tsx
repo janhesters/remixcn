@@ -26,12 +26,7 @@ import { marker } from '#remixcn/ui/marker.tsx'
 import { message } from '#remixcn/ui/message.tsx'
 import {
   getMessageScroller,
-  MessageScroller,
-  MessageScrollerButton,
-  MessageScrollerContent,
-  MessageScrollerItem,
-  MessageScrollerProvider,
-  MessageScrollerViewport,
+  messageScroller,
   watchMessageScrollerScrollable,
   watchMessageScrollerVisibility,
 } from '#remixcn/ui/message-scroller.tsx'
@@ -394,10 +389,11 @@ function ChatRow(
     let { message: turn, scrollAnchor, entering, userVariant = 'muted', assistantVariant = 'ghost' } = handle.props
     let user = turn.role === 'user'
     return (
-      <MessageScrollerItem
-        messageId={turn.id}
-        scrollAnchor={scrollAnchor ?? user}
-        mix={entering ? entrances[entering] : undefined}
+      <div
+        mix={[
+          messageScroller.item({ messageId: turn.id, scrollAnchor: scrollAnchor ?? user }),
+          entering ? entrances[entering] : undefined,
+        ]}
       >
         <div mix={message({ from: turn.role })}>
           <div mix={message.content()}>
@@ -410,7 +406,7 @@ function ChatRow(
             </div>
           </div>
         </div>
-      </MessageScrollerItem>
+      </div>
     )
   }
 }
@@ -510,9 +506,9 @@ function ChatTranscript(
   return () => {
     let { messages, sent, busy, label, anchor = 'user' } = handle.props
     return (
-      <MessageScroller>
-        <MessageScrollerViewport aria-label={label}>
-          <MessageScrollerContent aria-busy={busy ? 'true' : undefined} mix={styles.transcript}>
+      <div mix={messageScroller.root()}>
+        <div aria-label={label} mix={messageScroller.viewport()}>
+          <div aria-busy={busy ? 'true' : undefined} mix={[messageScroller.content(), styles.transcript]}>
             {messages.map((message) => (
               <ChatRow
                 key={message.id}
@@ -521,10 +517,12 @@ function ChatTranscript(
                 entering={sent.get(message.id)}
               />
             ))}
-          </MessageScrollerContent>
-        </MessageScrollerViewport>
-        <MessageScrollerButton />
-      </MessageScroller>
+          </div>
+        </div>
+        <button mix={[button({ variant: 'secondary', size: 'icon-sm' }), messageScroller.toBottom()]}>
+          <ArrowDownIcon />
+        </button>
+      </div>
     )
   }
 }
@@ -599,19 +597,19 @@ function Composer(handle: Handle<{ chat: Chat; empty: string; children?: RemixNo
 const assistantScript = script('chat', [
   [
     "I'm building a chat for our app and the scroll behavior is driving me nuts. Every time the AI streams a reply, the whole thread jumps around.",
-    "That's the classic streaming scroll problem. Wrap your message list in `MessageScroller` and turn on `autoScroll` — the viewport pins to the bottom as tokens arrive, so users always see the latest text land in place.\n\nThe important part: it only auto-scrolls while the reader is already at the bottom. The moment they scroll up to read something earlier, auto-scroll backs off and their position is preserved. You get smooth streaming without fighting the user's intent.",
+    "That's the classic streaming scroll problem. Put your message list in `messageScroller.viewport()` and turn on `autoScroll` — the viewport pins to the bottom as tokens arrive, so users always see the latest text land in place.\n\nThe important part: it only auto-scrolls while the reader is already at the bottom. The moment they scroll up to read something earlier, auto-scroll backs off and their position is preserved. You get smooth streaming without fighting the user's intent.",
   ],
   [
     'Okay, but when someone sends a new message the view still feels jarring — like the whole conversation reloads from the top.',
-    "MessageScrollerItem fixes that with turn anchoring. Set `scrollAnchor` on the turn that should settle near the top instead of blindly snapping to the document bottom.\n\nIt also leaves a small peek of the previous exchange visible above the anchor, so context isn't lost. The reply starts in view without that disorienting jump you get from a plain overflow container.",
+    "`messageScroller.item()` fixes that with turn anchoring. Set `scrollAnchor` on the turn that should settle near the top instead of blindly snapping to the document bottom.\n\nIt also leaves a small peek of the previous exchange visible above the anchor, so context isn't lost. The reply starts in view without that disorienting jump you get from a plain overflow container.",
   ],
   [
     "And if they've scrolled up to re-read an older answer? I don't want to yank them back down.",
-    "You won't. Auto-scroll only runs when the viewport is already pinned to the bottom, so scrolling up is a deliberate opt-out — their place in the thread stays put even as new tokens keep arriving below.\n\nWhen there is content they haven't seen yet, `MessageScrollerButton` appears at the bottom of the viewport. One tap jumps them back to the newest message and re-engages auto-scroll. Same pattern as Slack or iMessage: quiet when you're caught up, helpful when you're not.",
+    "You won't. Auto-scroll only runs when the viewport is already pinned to the bottom, so scrolling up is a deliberate opt-out — their place in the thread stays put even as new tokens keep arriving below.\n\nWhen there is content they haven't seen yet, the `messageScroller.toBottom()` button appears at the bottom of the viewport. One tap jumps them back to the newest message and re-engages auto-scroll. Same pattern as Slack or iMessage: quiet when you're caught up, helpful when you're not.",
   ],
   [
     'Last one — does this work with assistive tech?',
-    '`MessageScrollerContent` sets `role="log"` and `aria-relevant="additions"` by default, so screen readers announce new messages as they stream in.\n\nThe scroll button is a real `<button>` with a visually hidden label, and it\'s removed from the tab order when you\'re already at the bottom — no ghost focus stops.',
+    '`messageScroller.content()` sets `role="log"` and `aria-relevant="additions"` by default, so screen readers announce new messages as they stream in.\n\nThe scroll button is a real `<button>` with a visually hidden label, and it\'s removed from the tab order when you\'re already at the bottom — no ghost focus stops.',
   ],
 ])
 
@@ -623,7 +621,7 @@ const assistantScript = script('chat', [
 export const MessageScrollerDemo = clientEntry(import.meta.url, function MessageScrollerDemo(handle: Handle) {
   let chat = scriptedChat(handle, assistantScript)
   return () => (
-    <MessageScrollerProvider>
+    <messageScroller.Context>
       <ChatCard
         title="New Chat"
         description="How can I help you today?"
@@ -640,7 +638,7 @@ export const MessageScrollerDemo = clientEntry(import.meta.url, function Message
           <ChatTranscript messages={chat.messages} sent={chat.sent} busy={chat.busy} label="New chat messages" />
         )}
       </ChatCard>
-    </MessageScrollerProvider>
+    </messageScroller.Context>
   )
 })
 
@@ -659,7 +657,7 @@ const anchoringScript: ChatMessage[] = [
   {
     id: 'anchor-2-assistant',
     role: 'assistant',
-    text: 'Now each assistant response is the item `MessageScroller` keeps in view. This is useful when the reply is the moment you want readers to land on after each turn.',
+    text: 'Now each assistant response is the item the scroller keeps in view. This is useful when the reply is the moment you want readers to land on after each turn.',
   },
   { id: 'anchor-3-user', role: 'user', text: 'Can I switch roles and keep adding turns?' },
   {
@@ -748,9 +746,9 @@ export const MessageScrollerAnchoring = clientEntry(import.meta.url, function Me
             description="Send the first message to see the selected role anchor."
           />
         ) : (
-          <MessageScrollerProvider>
+          <messageScroller.Context>
             <ChatTranscript messages={messages} sent={sent} label="Anchoring turns messages" anchor={anchor} />
-          </MessageScrollerProvider>
+          </messageScroller.Context>
         )}
       </ChatCard>
     )
@@ -809,16 +807,16 @@ function GroupChatRow(handle: Handle<{ item: GroupChatItem }>) {
     let { item } = handle.props
     if (item.type === 'event') {
       return (
-        <MessageScrollerItem messageId={item.id} scrollAnchor={item.scrollAnchor}>
+        <div mix={messageScroller.item({ messageId: item.id, scrollAnchor: item.scrollAnchor })}>
           <div mix={marker({ variant: 'separator' })}>
             <span mix={marker.content()}>{item.text}</span>
           </div>
-        </MessageScrollerItem>
+        </div>
       )
     }
     let own = item.sender === currentUser
     return (
-      <MessageScrollerItem messageId={item.id} scrollAnchor={item.scrollAnchor}>
+      <div mix={messageScroller.item({ messageId: item.id, scrollAnchor: item.scrollAnchor })}>
         <div mix={message({ from: own ? 'user' : 'assistant' })}>
           <div mix={message.content()}>
             {own ? null : <div mix={message.header()}>{item.sender}</div>}
@@ -827,7 +825,7 @@ function GroupChatRow(handle: Handle<{ item: GroupChatItem }>) {
             </div>
           </div>
         </div>
-      </MessageScrollerItem>
+      </div>
     )
   }
 }
@@ -888,18 +886,20 @@ export const MessageScrollerGroupChat = clientEntry(import.meta.url, function Me
         }
         caption="When a user joins, a marker is created. scrollAnchor on the marker marks it as the next turn"
       >
-        <MessageScrollerProvider key={round}>
-          <MessageScroller>
-            <MessageScrollerViewport aria-label="Group chat messages">
-              <MessageScrollerContent mix={styles.transcript}>
+        <messageScroller.Context key={round}>
+          <div mix={messageScroller.root()}>
+            <div aria-label="Group chat messages" mix={messageScroller.viewport()}>
+              <div mix={[messageScroller.content(), styles.transcript]}>
                 {items.map((item) => (
                   <GroupChatRow key={item.id} item={item} />
                 ))}
-              </MessageScrollerContent>
-            </MessageScrollerViewport>
-            <MessageScrollerButton />
-          </MessageScroller>
-        </MessageScrollerProvider>
+              </div>
+            </div>
+            <button mix={[button({ variant: 'secondary', size: 'icon-sm' }), messageScroller.toBottom()]}>
+              <ArrowDownIcon />
+            </button>
+          </div>
+        </messageScroller.Context>
       </ChatCard>
     )
   }
@@ -919,7 +919,7 @@ export const MessageScrollerPreviousContext = clientEntry(
     let round = 0
 
     return () => (
-      <MessageScrollerProvider key={round} scrollMargin={24} scrollPreviousItemPeek={peek}>
+      <messageScroller.Context key={round} scrollMargin={24} scrollPreviousItemPeek={peek}>
         <ChatCard
           title="Keeping Context Visible"
           description="New turns keep part of the previous reply in view."
@@ -966,7 +966,7 @@ export const MessageScrollerPreviousContext = clientEntry(
             label="Keeping context visible messages"
           />
         </ChatCard>
-      </MessageScrollerProvider>
+      </messageScroller.Context>
     )
   },
 )
@@ -979,7 +979,7 @@ export const MessageScrollerPreviousContext = clientEntry(
 export const MessageScrollerStreaming = clientEntry(import.meta.url, function MessageScrollerStreaming(handle: Handle) {
   let chat = scriptedChat(handle, assistantScript)
   return () => (
-    <MessageScrollerProvider autoScroll>
+    <messageScroller.Context autoScroll>
       <ChatCard
         title="Streaming Messages"
         description="Auto-scroll follows the live edge of the conversation."
@@ -995,7 +995,7 @@ export const MessageScrollerStreaming = clientEntry(import.meta.url, function Me
           <ChatTranscript messages={chat.messages} sent={chat.sent} busy={chat.busy} label="Streaming messages" />
         )}
       </ChatCard>
-    </MessageScrollerProvider>
+    </messageScroller.Context>
   )
 })
 
@@ -1054,18 +1054,20 @@ export const MessageScrollerOpeningPosition = clientEntry(
         }
         caption="Toggle the defaultScrollPosition to see where the transcript starts when you open the thread"
       >
-        <MessageScrollerProvider key={position} defaultScrollPosition={position}>
-          <MessageScroller>
-            <MessageScrollerViewport aria-label="Saved thread messages">
-              <MessageScrollerContent mix={styles.transcript}>
+        <messageScroller.Context key={position} defaultScrollPosition={position}>
+          <div mix={messageScroller.root()}>
+            <div aria-label="Saved thread messages" mix={messageScroller.viewport()}>
+              <div mix={[messageScroller.content(), styles.transcript]}>
                 {savedThread.map((message) => (
                   <ChatRow key={message.id} message={message} />
                 ))}
-              </MessageScrollerContent>
-            </MessageScrollerViewport>
-            <MessageScrollerButton />
-          </MessageScroller>
-        </MessageScrollerProvider>
+              </div>
+            </div>
+            <button mix={[button({ variant: 'secondary', size: 'icon-sm' }), messageScroller.toBottom()]}>
+              <ArrowDownIcon />
+            </button>
+          </div>
+        </messageScroller.Context>
       </ChatCard>
     )
   },
@@ -1146,23 +1148,25 @@ export const MessageScrollerLoadHistory = clientEntry(
           }
           caption="Click Load History to load the entire conversation"
         >
-          <MessageScrollerProvider key={round}>
-            <MessageScroller>
-              <MessageScrollerViewport aria-label="Incident channel messages">
-                <MessageScrollerContent mix={styles.transcript}>
+          <messageScroller.Context key={round}>
+            <div mix={messageScroller.root()}>
+              <div aria-label="Incident channel messages" mix={messageScroller.viewport()}>
+                <div mix={[messageScroller.content(), styles.transcript]}>
                   {incidentHistory.slice(-visible).map((message) => (
                     <ChatRow key={message.id} message={message} scrollAnchor={false} />
                   ))}
-                  <MessageScrollerItem key="end" scrollAnchor={false}>
+                  <div key="end" mix={messageScroller.item()}>
                     <div mix={marker({ variant: 'separator' })}>
                       <span mix={marker.content()}>End of Conversation</span>
                     </div>
-                  </MessageScrollerItem>
-                </MessageScrollerContent>
-              </MessageScrollerViewport>
-              <MessageScrollerButton />
-            </MessageScroller>
-          </MessageScrollerProvider>
+                  </div>
+                </div>
+              </div>
+              <button mix={[button({ variant: 'secondary', size: 'icon-sm' }), messageScroller.toBottom()]}>
+                <ArrowDownIcon />
+              </button>
+            </div>
+          </messageScroller.Context>
         </ChatCard>
       )
     }
@@ -1255,9 +1259,9 @@ export const MessageScrollerAnimation = clientEntry(import.meta.url, function Me
       {chat.messages.length === 0 ? (
         <EmptyChat title="No Messages Yet" description="Click the button below to send the first message." />
       ) : (
-        <MessageScrollerProvider>
+        <messageScroller.Context>
           <ChatTranscript messages={chat.messages} sent={chat.sent} busy={chat.busy} label="Animated messages" />
-        </MessageScrollerProvider>
+        </messageScroller.Context>
       )}
     </ChatCard>
   )
@@ -1325,25 +1329,27 @@ function CommandMenu(handle: Handle) {
  */
 export const MessageScrollerCommands = clientEntry(import.meta.url, function MessageScrollerCommands() {
   return () => (
-    <MessageScrollerProvider defaultScrollPosition="end">
+    <messageScroller.Context defaultScrollPosition="end">
       <ChatCard
         title="Commands"
         description="Drive the transcript from outside."
         action={<CommandMenu />}
         caption="Use the controls to jump to any message in the conversation."
       >
-        <MessageScroller>
-          <MessageScrollerViewport aria-label="Onboarding messages">
-            <MessageScrollerContent mix={styles.transcript}>
+        <div mix={messageScroller.root()}>
+          <div aria-label="Onboarding messages" mix={messageScroller.viewport()}>
+            <div mix={[messageScroller.content(), styles.transcript]}>
               {onboardingThread.map((message) => (
                 <ChatRow key={message.id} message={message} />
               ))}
-            </MessageScrollerContent>
-          </MessageScrollerViewport>
-          <MessageScrollerButton />
-        </MessageScroller>
+            </div>
+          </div>
+          <button mix={[button({ variant: 'secondary', size: 'icon-sm' }), messageScroller.toBottom()]}>
+            <ArrowDownIcon />
+          </button>
+        </div>
       </ChatCard>
-    </MessageScrollerProvider>
+    </messageScroller.Context>
   )
 })
 
@@ -1421,7 +1427,7 @@ function TranscriptOutline(handle: Handle) {
  */
 export const MessageScrollerVisibility = clientEntry(import.meta.url, function MessageScrollerVisibility() {
   return () => (
-    <MessageScrollerProvider scrollMargin={12}>
+    <messageScroller.Context scrollMargin={12}>
       <ChatCard
         title="Transcript Outline"
         description="Track the current anchored turn."
@@ -1432,18 +1438,20 @@ export const MessageScrollerVisibility = clientEntry(import.meta.url, function M
           </div>
         }
       >
-        <MessageScroller>
-          <MessageScrollerViewport aria-label="Incident handoff messages">
-            <MessageScrollerContent mix={styles.transcript}>
+        <div mix={messageScroller.root()}>
+          <div aria-label="Incident handoff messages" mix={messageScroller.viewport()}>
+            <div mix={[messageScroller.content(), styles.transcript]}>
               {handoffThread.map((message) => (
                 <ChatRow key={message.id} message={message} />
               ))}
-            </MessageScrollerContent>
-          </MessageScrollerViewport>
-          <MessageScrollerButton />
-        </MessageScroller>
+            </div>
+          </div>
+          <button mix={[button({ variant: 'secondary', size: 'icon-sm' }), messageScroller.toBottom()]}>
+            <ArrowDownIcon />
+          </button>
+        </div>
       </ChatCard>
-    </MessageScrollerProvider>
+    </messageScroller.Context>
   )
 })
 
@@ -1480,7 +1488,7 @@ function ScrollStatus(handle: Handle) {
  */
 export const MessageScrollerScrollable = clientEntry(import.meta.url, function MessageScrollerScrollable() {
   return () => (
-    <MessageScrollerProvider defaultScrollPosition="start">
+    <messageScroller.Context defaultScrollPosition="start">
       <ChatCard
         title="Scroll Status"
         description="Where the reader can go scroll to based on current scroll position."
@@ -1488,18 +1496,20 @@ export const MessageScrollerScrollable = clientEntry(import.meta.url, function M
         footer={<ScrollStatus />}
         caption="Scroll the transcript to see the footer update."
       >
-        <MessageScroller>
-          <MessageScrollerViewport aria-label="Checkpoint messages">
-            <MessageScrollerContent mix={styles.tightTranscript}>
+        <div mix={messageScroller.root()}>
+          <div aria-label="Checkpoint messages" mix={messageScroller.viewport()}>
+            <div mix={[messageScroller.content(), styles.tightTranscript]}>
               {checkpoints.map((message) => (
                 <ChatRow key={message.id} message={message} />
               ))}
-            </MessageScrollerContent>
-          </MessageScrollerViewport>
-          <MessageScrollerButton />
-        </MessageScroller>
+            </div>
+          </div>
+          <button mix={[button({ variant: 'secondary', size: 'icon-sm' }), messageScroller.toBottom()]}>
+            <ArrowDownIcon />
+          </button>
+        </div>
       </ChatCard>
-    </MessageScrollerProvider>
+    </messageScroller.Context>
   )
 })
 
@@ -1522,22 +1532,25 @@ const arabic: ChatMessage[] = [
 export const MessageScrollerRightToLeft = clientEntry(import.meta.url, function MessageScrollerRightToLeft() {
   return () => (
     <div dir="rtl" lang="ar">
-      <MessageScrollerProvider defaultScrollPosition="start">
+      <messageScroller.Context defaultScrollPosition="start">
         <ChatCard title="الفواتير" description="مساعد الفوترة" caption="مرّر الرسائل، ثم عُد إلى آخرها بالزر.">
-          <MessageScroller>
-            <MessageScrollerViewport aria-label="الرسائل">
-              <MessageScrollerContent mix={styles.transcript}>
+          <div mix={messageScroller.root()}>
+            <div aria-label="الرسائل" mix={messageScroller.viewport()}>
+              <div mix={[messageScroller.content(), styles.transcript]}>
                 {arabic.map((message) => (
                   <ChatRow key={message.id} message={message} />
                 ))}
-              </MessageScrollerContent>
-            </MessageScrollerViewport>
-            <MessageScrollerButton aria-label="انتقل إلى آخر رسالة">
+              </div>
+            </div>
+            <button
+              aria-label="انتقل إلى آخر رسالة"
+              mix={[button({ variant: 'secondary', size: 'icon-sm' }), messageScroller.toBottom()]}
+            >
               <ArrowDownIcon />
-            </MessageScrollerButton>
-          </MessageScroller>
+            </button>
+          </div>
         </ChatCard>
-      </MessageScrollerProvider>
+      </messageScroller.Context>
     </div>
   )
 })

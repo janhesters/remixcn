@@ -4,18 +4,14 @@ import { renderToString } from 'remix/component/server'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
+import { button } from './button.tsx'
 import {
   getMessageScroller,
-  MessageScroller,
-  MessageScrollerButton,
-  MessageScrollerContent,
-  MessageScrollerItem,
-  MessageScrollerProvider,
-  MessageScrollerViewport,
+  messageScroller,
   watchMessageScrollerScrollable,
   watchMessageScrollerVisibility,
 } from './message-scroller.tsx'
-import type { MessageScrollerDefaultScrollPosition, MessageScrollerViewportProps } from './message-scroller.tsx'
+import type { MessageScrollerDefaultScrollPosition } from './message-scroller.tsx'
 
 interface Tag {
   name: string
@@ -50,28 +46,34 @@ const messages = [
 ]
 
 function Transcript(
-  handle: Handle<{ position?: MessageScrollerDefaultScrollPosition; viewport?: MessageScrollerViewportProps }>,
+  handle: Handle<{
+    position?: MessageScrollerDefaultScrollPosition
+    viewport?: { tabIndex?: number; role?: 'region' | 'group' }
+  }>,
 ) {
   return () => (
-    <MessageScrollerProvider defaultScrollPosition={handle.props.position}>
-      <MessageScroller class="chat">
-        <MessageScrollerViewport {...handle.props.viewport}>
-          <MessageScrollerContent>
+    <messageScroller.Context defaultScrollPosition={handle.props.position}>
+      <div class="chat" mix={messageScroller.root()}>
+        <div {...handle.props.viewport} mix={messageScroller.viewport()}>
+          <div mix={messageScroller.content()}>
             {messages.map((message) => (
-              <MessageScrollerItem key={message.id} messageId={message.id} scrollAnchor={message.role === 'user'}>
+              <div
+                key={message.id}
+                mix={messageScroller.item({ messageId: message.id, scrollAnchor: message.role === 'user' })}
+              >
                 {message.text}
-              </MessageScrollerItem>
+              </div>
             ))}
-          </MessageScrollerContent>
-        </MessageScrollerViewport>
-        <MessageScrollerButton />
-        <MessageScrollerButton direction="start" />
-      </MessageScroller>
-    </MessageScrollerProvider>
+          </div>
+        </div>
+        <button mix={[button({ variant: 'secondary', size: 'icon-sm' }), messageScroller.toBottom()]}>↓</button>
+        <button mix={[button({ variant: 'secondary', size: 'icon-sm' }), messageScroller.toTop()]}>↑</button>
+      </div>
+    </messageScroller.Context>
   )
 }
 
-describe('MessageScroller on the server', () => {
+describe('messageScroller on the server', () => {
   it('renders every row inside a labelled, focusable region and a log', async () => {
     let html = await renderToString(<Transcript />)
 
@@ -98,14 +100,14 @@ describe('MessageScroller on the server', () => {
     for (let message of messages) assert.ok(html.includes(message.text))
   })
 
-  it('ends the rows with a hidden spacer that assistive technology skips', async () => {
+  it("adds no spacer node to the log: the room below a new turn is the content's ::after", async () => {
     let html = await renderToString(<Transcript />)
 
-    let spacer = one(html, 'message-scroller-spacer')
-    let items = slots(html, 'message-scroller-item')
-    assert.ok(spacer.index > (items.at(-1)?.index ?? Infinity))
-    assert.equal(spacer.attributes.has('hidden'), true)
-    assert.equal(spacer.attributes.get('aria-hidden'), 'true')
+    let content = one(html, 'message-scroller-content')
+    assert.equal(content.attributes.has('data-spacer'), false)
+    assert.equal(slots(html, 'message-scroller-spacer').length, 0)
+    assert.equal(tags(html).filter((tag) => tag.index > content.index && tag.attributes.has('aria-hidden')).length, 0)
+    assert.match(html, /::after/)
   })
 
   it('hides the viewport until the browser opens it at the end or the last turn, but not at the start', async () => {
@@ -128,13 +130,17 @@ describe('MessageScroller on the server', () => {
     assert.match(html, /animation: remixcn-message-scroller-reveal 0s 2s forwards/)
   })
 
-  it('renders the jump buttons hidden, inert and out of the tab order until the browser measures', async () => {
+  it('renders the jump buttons hidden, inert, named and out of the tab order until the browser measures', async () => {
     let html = await renderToString(<Transcript />)
 
     let buttons = slots(html, 'message-scroller-button')
     assert.deepEqual(
       buttons.map((button) => button.attributes.get('data-direction')),
       ['end', 'start'],
+    )
+    assert.deepEqual(
+      buttons.map((button) => button.attributes.get('aria-label')),
+      ['Scroll to end', 'Scroll to start'],
     )
     for (let button of buttons) {
       assert.equal(button.name, 'button')
@@ -145,28 +151,28 @@ describe('MessageScroller on the server', () => {
       assert.equal(button.attributes.get('data-variant'), 'secondary')
       assert.equal(button.attributes.get('data-size'), 'icon-sm')
     }
-    assert.match(html, />Scroll to end</)
-    assert.match(html, />Scroll to start</)
-    assert.equal(
-      tags(html).filter((tag) => tag.name === 'svg' && tag.attributes.get('aria-hidden') === 'true').length,
-      2,
-    )
   })
 
-  it('lets the caller rename the viewport and the log, and pass attributes and mixins to every part', async () => {
+  it('lets the caller name the viewport, the log and the button, and add attributes and mixins to every element', async () => {
     let html = await renderToString(
-      <MessageScrollerProvider>
-        <MessageScroller data-testid="frame" mix={css({ height: '30rem' })}>
-          <MessageScrollerViewport aria-labelledby="chat-title" id="messages">
-            <MessageScrollerContent role="feed" aria-relevant="additions text" aria-busy="true">
-              <MessageScrollerItem data-testid="row">Row</MessageScrollerItem>
-            </MessageScrollerContent>
-          </MessageScrollerViewport>
-          <MessageScrollerButton variant="outline" size="icon" aria-label="Newest messages">
+      <messageScroller.Context>
+        <div data-testid="frame" mix={[messageScroller.root(), css({ height: '30rem' })]}>
+          <div aria-labelledby="chat-title" id="messages" mix={messageScroller.viewport()}>
+            <div role="feed" aria-relevant="additions text" aria-busy="true" mix={messageScroller.content()}>
+              <div data-testid="row" mix={messageScroller.item()}>
+                Row
+              </div>
+            </div>
+          </div>
+          <button
+            type="submit"
+            aria-label="Newest messages"
+            mix={[button({ variant: 'outline', size: 'icon' }), messageScroller.toBottom()]}
+          >
             New
-          </MessageScrollerButton>
-        </MessageScroller>
-      </MessageScrollerProvider>,
+          </button>
+        </div>
+      </messageScroller.Context>,
     )
 
     assert.equal(one(html, 'message-scroller').attributes.get('data-testid'), 'frame')
@@ -183,10 +189,10 @@ describe('MessageScroller on the server', () => {
     assert.equal(item.attributes.get('data-testid'), 'row')
     assert.equal(item.attributes.get('data-scroll-anchor'), 'false')
     assert.equal(item.attributes.has('data-message-id'), false)
-    let button = one(html, 'message-scroller-button')
-    assert.equal(button.attributes.get('data-variant'), 'outline')
-    assert.equal(button.attributes.get('aria-label'), 'Newest messages')
-    assert.doesNotMatch(html, /Scroll to end/)
+    let jump = one(html, 'message-scroller-button')
+    assert.equal(jump.attributes.get('data-variant'), 'outline')
+    assert.equal(jump.attributes.get('aria-label'), 'Newest messages')
+    assert.equal(jump.attributes.get('type'), 'submit')
   })
 
   it('keeps the viewport out of the tab order only when the caller asks', async () => {
@@ -212,30 +218,21 @@ describe('MessageScroller on the server', () => {
     }
 
     let html = await renderToString(
-      <MessageScrollerProvider>
+      <messageScroller.Context>
         <Status />
-      </MessageScrollerProvider>,
+      </messageScroller.Context>,
     )
 
     assert.match(html, /<output>false false null 0 function<\/output>/)
   })
 
-  it('fails the render when a part or a helper is outside a provider', async () => {
-    await assert.rejects(
-      renderToString(<MessageScroller />),
-      /MessageScroller must be inside a MessageScrollerProvider/,
-    )
-    await assert.rejects(
-      renderToString(<MessageScrollerItem />),
-      /MessageScrollerItem must be inside a MessageScrollerProvider/,
-    )
-
+  it('fails the render when a helper is outside messageScroller.Context', async () => {
     function Orphan(handle: Handle) {
       return () => {
         getMessageScroller(handle)
         return null
       }
     }
-    await assert.rejects(renderToString(<Orphan />), /getMessageScroller must be inside a MessageScrollerProvider/)
+    await assert.rejects(renderToString(<Orphan />), /getMessageScroller must sit inside messageScroller.Context/)
   })
 })

@@ -1,0 +1,8 @@
+{
+  "name": "message-scroller-mixins",
+  "type": "registry:lib",
+  "title": "Message Scroller mixins",
+  "description": "The messageScroller Context, roles and helpers that Message Scroller exposes: the opening position, following, held turns, kept places, jumps and announcements of a chat transcript on the elements you render.",
+  "registryDependencies": ["@remixcn/announce", "@remixcn/scroll-follow", "@remixcn/state", "@remixcn/styles"],
+  "files": [{ "path": "registry/lib/message-scroller-mixins.tsx", "type": "registry:lib", "target": "@lib/message-scroller-mixins.tsx" }]
+}

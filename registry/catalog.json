@@ -1073,9 +1073,8 @@
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/examples/message-scroller-example.tsx",
       "behavior": "https://github.com/shadcn-ui/ui/tree/96da9cc7f1aa10580a3741664e2a77c721206c00/packages/react/src/message-scroller",
       "dependsOn": [
-        "button",
-        "icons",
-        "styles",
+        "message-scroller-mixins",
+        "scroll-follow",
         "theme"
       ],
       "upstreamImports": [
@@ -1970,7 +1969,7 @@
         "react"
       ],
       "target": "registry/lib/announce.tsx",
-      "note": "Toast ships it (#1221), for spokenText(). It reads changes aloud through one live region that liveRegion() renders empty on the server: each update passes its phrases together and goes out as one change of the region's text, each phrase once, every update its own change, and the same words again still change it. It extracts Trace's status announcements, for Trace and any plain live region."
+      "note": "Toast ships it (#1221), for spokenText(), and Message Scroller (#1223), for its new rows. It reads changes aloud through one live region that liveRegion() renders empty on the server: each update passes its phrases together and goes out as one change of the region's text, each phrase once, every update its own change, and the same words again still change it. It extracts Trace's status announcements, for Trace and any plain live region."
     },
     {
       "name": "clipboard",
@@ -2558,6 +2557,27 @@
       ],
       "target": "registry/lib/message-mixins.ts",
       "note": "Holds message() and its roles, which Message exposes: the layout, data slots and alignment of a conversation row with an avatar, a header, the message and a footer on the elements you render, and the measurement that lines the avatar up above a footer of any height."
+    },
+    {
+      "name": "message-scroller-mixins",
+      "title": "Message Scroller mixins",
+      "kind": "helper",
+      "batch": 8,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/message-scroller.tsx",
+      "dependsOn": [
+        "announce",
+        "scroll-follow",
+        "state",
+        "styles",
+        "theme"
+      ],
+      "upstreamImports": [
+        "@shadcn/react",
+        "cn",
+        "react"
+      ],
+      "target": "registry/lib/message-scroller-mixins.tsx",
+      "note": "Holds messageScroller.Context, its roles and the getMessageScroller() and watch…() helpers, which Message Scroller exposes: one transcript's opening position, following, held turns, kept places and jumps on the elements you render, and one live region that reads each new row once."
     },
     {
       "name": "marker-mixin",
