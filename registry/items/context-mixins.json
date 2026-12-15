@@ -1,0 +1,8 @@
+{
+  "name": "context-mixins",
+  "type": "registry:lib",
+  "title": "Context mixins",
+  "description": "The contextMeter mixins that Context exposes: an outline button that opens a Hover Card, and the card's header, rows and footer on your elements, with helpers that format token counts and the share of the limit used.",
+  "registryDependencies": ["@remixcn/button", "@remixcn/hover-card"],
+  "files": [{ "path": "registry/lib/context-mixins.ts", "type": "registry:lib", "target": "@lib/context-mixins.ts" }]
+}

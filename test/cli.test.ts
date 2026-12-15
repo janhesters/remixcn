@@ -828,6 +828,7 @@ describe('the packed remixcn executable', () => {
           'components/ui/hover-card.tsx',
           'components/ui/collapsible.tsx',
           'lib/composite.ts',
+          'lib/inline-citation-mixins.ts',
         ]) {
           assert.ok(added.stdout.includes(`app/ui/public/${file}`), added.stdout)
         }
@@ -985,6 +986,7 @@ describe('the packed remixcn executable', () => {
           'components/ui/hover-card.tsx',
           'components/ui/input-group.tsx',
           'components/ui/progress.tsx',
+          'lib/context-mixins.ts',
         ]) {
           assert.ok(added.stdout.includes(`app/ui/public/${file}`), added.stdout)
         }

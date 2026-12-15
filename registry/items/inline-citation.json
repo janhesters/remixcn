@@ -2,7 +2,7 @@
   "name": "inline-citation",
   "type": "registry:component",
   "title": "Inline Citation",
-  "description": "A source in the sentence it supports: a chip with its host name that opens a Hover Card with the source's title, description, quote and link, on hover, keyboard focus or a tap.",
-  "registryDependencies": ["@remixcn/button", "@remixcn/hover-card", "@remixcn/styles"],
+  "description": "A source in the sentence it supports: inlineCitation mixins for a chip with its host name beside a Hover Card trigger, and a card with the source's title, description, quote and link that opens on hover, keyboard focus or a tap.",
+  "registryDependencies": ["@remixcn/hover-card", "@remixcn/inline-citation-mixins", "@remixcn/styles"],
   "files": [{ "path": "registry/examples/inline-citation.tsx", "type": "registry:component", "target": "@components/inline-citation.tsx" }]
 }

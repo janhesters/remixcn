@@ -7,8 +7,9 @@ import { ImportMap } from 'remix/component/server'
 import type { ImportMapData } from 'remix/component/server'
 
 import { FileTree, FileTreeItems, FileTreeExample } from '../../../registry/examples/file-tree.tsx'
-import { Citation, InlineCitationExample } from '../../../registry/examples/inline-citation.tsx'
+import { InlineCitationExample, inlineCitation } from '../../../registry/examples/inline-citation.tsx'
 import { SourceList, SourcesDemo, SourcesExample } from '../../../registry/examples/sources.tsx'
+import { hoverCard } from '../../../registry/ui/hover-card.tsx'
 import {
   ButtonCitation,
   ChangingFileTree,
@@ -192,7 +193,21 @@ function ServerOnly() {
       <SourceList defaultOpen sources={[{ url: 'https://docs.example.com/install', title: 'Install the starter' }]} />
       <p mix={textStyles}>
         The server streams a page in parts.{' '}
-        <Citation sources={[{ url: 'https://docs.example.com/guides/streaming', title: 'Streaming responses' }]} />
+        <hoverCard.Context>
+          <a
+            href="https://docs.example.com/guides/streaming"
+            target="_blank"
+            rel="noreferrer"
+            mix={[inlineCitation.trigger(), hoverCard.trigger()]}
+          >
+            docs.example.com
+          </a>
+          <span mix={[inlineCitation.card(), hoverCard.content()]}>
+            <span mix={inlineCitation.source()}>
+              <span mix={inlineCitation.title()}>Streaming responses</span>
+            </span>
+          </span>
+        </hoverCard.Context>
       </p>
       <FileTree aria-label="Server files" defaultExpanded={['app']} defaultSelectedPath="app/page.tsx">
         <FileTreeItems nodes={serverFiles} />

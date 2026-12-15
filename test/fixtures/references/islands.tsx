@@ -14,17 +14,11 @@ import {
   folderPaths,
 } from '../../../registry/examples/file-tree.tsx'
 import type { FileTreeNode } from '../../../registry/examples/file-tree.tsx'
-import {
-  InlineCitation,
-  InlineCitationCard,
-  InlineCitationCardBody,
-  InlineCitationCardTrigger,
-  InlineCitationQuote,
-  InlineCitationSource,
-  InlineCitationText,
-} from '../../../registry/examples/inline-citation.tsx'
+import { inlineCitation } from '../../../registry/examples/inline-citation.tsx'
 import { SourceList } from '../../../registry/examples/sources.tsx'
+import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
+import { hoverCard } from '#remixcn/ui/hover-card.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const stackStyles = css({ display: 'grid', gap: space(3), width: '100%', maxWidth: '20rem' })
@@ -217,25 +211,40 @@ export const UnsafeSources = clientEntry(import.meta.url, function UnsafeSources
   )
 })
 
+const hiddenStyles = css(visuallyHidden)
+
 /** A citation whose card starts open, once the script runs, for the screenshots. */
 export const OpenCitation = clientEntry(import.meta.url, function OpenCitation() {
   return () => (
     <p mix={textStyles}>
-      <InlineCitation>
-        <InlineCitationText>The finished HTML streams into the same response.</InlineCitationText>{' '}
-        <InlineCitationCard defaultOpen>
-          <InlineCitationCardTrigger sources={['https://docs.example.com/reference/frame']} />
-          <InlineCitationCardBody>
-            <InlineCitationSource
-              url="https://docs.example.com/reference/frame"
-              title="Frame"
-              description="Shows a fallback until the content inside it has loaded."
+      The finished HTML streams into the same response.{' '}
+      <hoverCard.Context defaultOpen>
+        <a
+          href="https://docs.example.com/reference/frame"
+          target="_blank"
+          rel="noreferrer"
+          mix={[inlineCitation.trigger(), hoverCard.trigger({ delay: 10, closeDelay: 100 })]}
+        >
+          docs.example.com
+          <span mix={hiddenStyles}> (opens in a new tab)</span>
+        </a>
+        <span mix={[inlineCitation.card(), hoverCard.content()]}>
+          <span mix={inlineCitation.source()}>
+            <span mix={inlineCitation.title()}>Frame</span>
+            <span mix={inlineCitation.description()}>Shows a fallback until the content inside it has loaded.</span>
+            <a
+              href="https://docs.example.com/reference/frame"
+              target="_blank"
+              rel="noreferrer"
+              mix={inlineCitation.link()}
             >
-              <InlineCitationQuote>The finished HTML replaces the fallback in the same response.</InlineCitationQuote>
-            </InlineCitationSource>
-          </InlineCitationCardBody>
-        </InlineCitationCard>
-      </InlineCitation>
+              docs.example.com
+              <span mix={hiddenStyles}> (opens in a new tab)</span>
+            </a>
+            <q mix={inlineCitation.quote()}>The finished HTML replaces the fallback in the same response.</q>
+          </span>
+        </span>
+      </hoverCard.Context>
     </p>
   )
 })
@@ -245,12 +254,18 @@ export const ButtonCitation = clientEntry(import.meta.url, function ButtonCitati
   return () => (
     <p mix={textStyles}>
       Notes from a meeting.{' '}
-      <InlineCitationCard>
-        <InlineCitationCardTrigger sources={['javascript:alert(1)']} />
-        <InlineCitationCardBody>
-          <InlineCitationSource url="javascript:alert(1)" title="Meeting notes" description="Kept as text." />
-        </InlineCitationCardBody>
-      </InlineCitationCard>
+      <hoverCard.Context>
+        <button mix={[inlineCitation.trigger(), hoverCard.trigger({ delay: 10, closeDelay: 100 })]}>
+          javascript:alert(1)
+        </button>
+        <span mix={[inlineCitation.card(), hoverCard.content()]}>
+          <span mix={inlineCitation.source()}>
+            <span mix={inlineCitation.title()}>Meeting notes</span>
+            <span mix={inlineCitation.description()}>Kept as text.</span>
+            <span mix={inlineCitation.description()}>javascript:alert(1)</span>
+          </span>
+        </span>
+      </hoverCard.Context>
     </p>
   )
 })

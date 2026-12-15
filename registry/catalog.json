@@ -2509,6 +2509,35 @@
       ],
       "target": "registry/lib/radio-group-mixins.ts",
       "note": "Radio Group's own mixins, which registry/ui/radio-group.tsx exposes: radio() gives a native radio shadcn's look with its dot drawn by indicator(), and radioGroup() lays out the element around the radios, restores a controlled value and keeps a read-only selection."
+    },
+    {
+      "name": "context-mixins",
+      "title": "Context mixins",
+      "kind": "helper",
+      "batch": 4,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/context-demo.tsx",
+      "dependsOn": [
+        "button",
+        "hover-card"
+      ],
+      "upstreamImports": [],
+      "target": "registry/lib/context-mixins.ts",
+      "note": "Holds contextMeter and its roles, which Context exposes: the outline button that opens a Hover Card, the card that stacks the header, bar, rows and footer, and their looks on the elements you render, with formatTokens(), getContextPercent() and isContextOverLimit()."
+    },
+    {
+      "name": "inline-citation-mixins",
+      "title": "Inline Citation mixins",
+      "kind": "helper",
+      "batch": 4,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/inline-citation-demo.tsx",
+      "dependsOn": [
+        "button",
+        "hover-card",
+        "popup"
+      ],
+      "upstreamImports": [],
+      "target": "registry/lib/inline-citation-mixins.ts",
+      "note": "Holds inlineCitation and its roles, which Inline Citation exposes: a secondary chip beside hoverCard.trigger() that a tap opens, a card that stays phrasing content beside hoverCard.content(), and the source's title, description, link and quote, with citationHref(), citationHost() and citationLabel()."
     }
   ],
   "patterns": [
@@ -2797,8 +2826,8 @@
       "docs": "https://ui.shadcn.com/docs/ai-elements/base/inline-citation",
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/inline-citation-demo.tsx",
       "dependsOn": [
+        "inline-citation-mixins",
         "hover-card",
-        "button",
         "styles"
       ],
       "upstreamImports": [],
@@ -2833,9 +2862,9 @@
       "docs": "https://ui.shadcn.com/docs/ai-elements/base/context",
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/context-demo.tsx",
       "dependsOn": [
+        "context-mixins",
         "hover-card",
-        "progress",
-        "button"
+        "progress"
       ],
       "upstreamImports": [],
       "target": "registry/examples/context.tsx"
