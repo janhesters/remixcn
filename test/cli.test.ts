@@ -29,12 +29,14 @@ import { after, before, describe, it } from 'remix/test'
 import { chartCategories } from '../apps/docs/app/charts.ts'
 import { categoryCommand, chartPath, copiedChart } from '../apps/docs/app/content/charts.tsx'
 import { usage as messageUsage } from '../apps/docs/app/content/ai-elements/ai-message.tsx'
+import { usage as confirmationUsage } from '../apps/docs/app/content/ai-elements/confirmation.tsx'
 import { usage as contextUsage } from '../apps/docs/app/content/ai-elements/context.tsx'
 import { usage as citationUsage } from '../apps/docs/app/content/ai-elements/inline-citation.tsx'
 import { usage as modelSelectorUsage } from '../apps/docs/app/content/ai-elements/model-selector.tsx'
 import { usage as promptInputUsage } from '../apps/docs/app/content/ai-elements/prompt-input.tsx'
 import { usage as queueUsage } from '../apps/docs/app/content/ai-elements/queue.tsx'
 import { usage as sourcesUsage } from '../apps/docs/app/content/ai-elements/sources.tsx'
+import { usage as stackTraceUsage } from '../apps/docs/app/content/ai-elements/stack-trace.tsx'
 import { usage as taskUsage } from '../apps/docs/app/content/ai-elements/task.tsx'
 import { usage as toolUsage } from '../apps/docs/app/content/ai-elements/tool.tsx'
 import { usage as formUsage } from '../apps/docs/app/content/components/form.tsx'
@@ -708,7 +710,9 @@ describe('the packed remixcn executable', () => {
         for (let pattern of ['tool', 'confirmation', 'stack-trace']) {
           assert.ok(files.includes(`components/${pattern}.tsx`), files.join('\n'))
         }
-        assert.ok(files.includes('lib/tool-mixins.ts'), files.join('\n'))
+        for (let mixins of ['tool-mixins.ts', 'confirmation-mixins.tsx', 'stack-trace-mixins.ts']) {
+          assert.ok(files.includes(`lib/${mixins}`), files.join('\n'))
+        }
         // Each installed file imports only Remix's component package and other installed files.
         assert.deepEqual(foreignImports(installed, files), [])
         assert.match(
@@ -750,6 +754,28 @@ describe('the packed remixcn executable', () => {
             '',
           ].join('\n'),
         )
+        // A question that waits, one its owner answered, and a failed call, from the other two pages' usage.
+        assert.equal(guideUsage('confirmation'), withoutInstallNote(confirmationUsage))
+        writeFileSync(join(app, 'app/ui/public/approval.tsx'), installedUsage(confirmationUsage))
+        assert.equal(guideUsage('stack-trace'), withoutInstallNote(stackTraceUsage))
+        writeFileSync(join(app, 'app/ui/public/failed-call.tsx'), installedUsage(stackTraceUsage))
+        writeFileSync(
+          join(app, 'app/actions/render-answers.tsx'),
+          [
+            "import { renderToString } from 'remix/component/server'",
+            '',
+            "import { Approval } from '../ui/public/approval.tsx'",
+            "import { FailedCall } from '../ui/public/failed-call.tsx'",
+            '',
+            "let stack = 'TypeError: x is undefined\\n    at seed (db/seed.ts:27:34)'",
+            'for (let node of [',
+            '  <Approval approvalId="a" command="rm -rf dist" />,',
+            '  <Approval approvalId="b" command="bun install" approved />,',
+            '  <FailedCall stack={stack} root="app" />,',
+            "]) process.stdout.write((await renderToString(node)) + '\\n')",
+            '',
+          ].join('\n'),
+        )
         typecheck(app)
 
         let calls = await runNode(['--import', 'remix/node-tsx', 'app/actions/render-tool.tsx'], app)
@@ -763,6 +789,13 @@ describe('the packed remixcn executable', () => {
         assert.match(calls.stdout, /Failed to run pnpm -v/)
         assert.match(calls.stdout, /data-variant="destructive"/)
         assert.equal(calls.stdout.match(/aria-expanded="false"/g)?.length, 2)
+
+        let answers = await runNode(['--import', 'remix/node-tsx', 'app/actions/render-answers.tsx'], app)
+        assert.equal(answers.status, 0, answers.stderr)
+        assert.match(answers.stdout, /role="group"[^>]*data-confirmation="pending"/)
+        assert.match(answers.stdout, /role="group"[^>]*data-confirmation="approved"/)
+        assert.match(answers.stdout, /Failed: TypeError: x is undefined/)
+        assert.match(answers.stdout, /href="vscode:\/\/file\/app\/db\/seed\.ts:27"/)
 
         let rendered = await runNode(['--import', 'remix/node-tsx', 'app/actions/render.tsx'], app)
         assert.equal(rendered.status, 0, rendered.stderr)

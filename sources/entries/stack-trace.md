@@ -1,0 +1,3 @@
+| RemixCN file | Upstream | What changed |
+| --- | --- | --- |
+| `registry/examples/stack-trace.tsx` | At the shadcn/ui commit: `apps/v4/content/docs/ai-elements/base/stack-trace.mdx` and its demos `stack-trace-demo.tsx` and `stack-trace-frames.tsx` in `apps/v4/examples/base/` | Exposes `stackTrace`'s roles, `parseStack()` and its helpers from `registry/lib/stack-trace-mixins.ts`, which holds the port (#1246). Adds `StackTraceDetail`, which draws a stack's error, its frames, as links from a caller's `frameHref` that never render a script URL, and the framework frames in a small Code Block, and RemixCN's own icons. The demo plays from timers instead of `useChat`. `docs/components/stack-trace.md` maps every part. |
