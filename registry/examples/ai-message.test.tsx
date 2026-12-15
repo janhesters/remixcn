@@ -4,7 +4,7 @@ import { describe, it } from 'remix/test'
 
 import { attributes, slots, tags, text } from '../../test/html.ts'
 
-import { AiMessage, AiMessageCustomContent, AiMessageDemo, splitMessageText } from './ai-message.tsx'
+import { AiMessageCustomContent, AiMessageDemo, AiMessageText, splitMessageText } from './ai-message.tsx'
 
 const withoutScripts = (html: string) => html.replace(/<script[\s\S]*?<\/script>/g, '')
 const buttonNames = (html: string) => tags(html, 'button').map((button) => button.attributes.get('aria-label'))
@@ -33,94 +33,49 @@ describe('AI Message', () => {
     assert.deepEqual(splitMessageText(''), [])
   })
 
-  it("renders the person's message as an end Bubble with Copy and Edit, and its text as escaped text", async () => {
+  it('renders text escaped and fenced code in a Code Block named by its language', async () => {
     let html = await renderToString(
-      <AiMessage messageId="m1" from="user" text={'Why does <script>alert(1)</script> show?'} onEdit={() => {}} />,
-    )
-    let message = attributes(html, 'slot:message')
-
-    assert.equal(message.get('data-align'), 'end')
-    assert.equal(message.get('data-from'), 'user')
-    assert.equal(attributes(html, 'slot:bubble').get('data-align'), 'end')
-    assert.ok(html.includes('Why does &lt;script&gt;alert(1)&lt;/script&gt; show?'))
-    assert.equal(tags(html, 'script').length, 0)
-    assert.deepEqual(buttonNames(html), ['Copy', 'Edit'])
-  })
-
-  it("renders a reply's text with its fenced code in a Code Block, and shows only the actions it has callbacks for", async () => {
-    let reply = 'Install Dialog.\n\n```bash\nremixcn add dialog\n```'
-    let bare = await renderToString(<AiMessage messageId="r1" from="assistant" text={reply} copy={false} />)
-    let full = await renderToString(
-      <AiMessage messageId="r1" from="assistant" text={reply} onRate={() => {}} onRetry={() => {}} />,
-    )
-
-    assert.equal(attributes(bare, 'slot:message').get('data-align'), 'start')
-    assert.equal(slots(bare, 'ai-message-text').length, 1)
-    assert.equal(attributes(bare, 'slot:ai-message-code').get('data-language'), 'bash')
-    assert.equal(text(withoutScripts(bare)), 'Install Dialog.bashremixcn add dialog')
-    assert.deepEqual(buttonNames(bare), ['Copy code'])
-    assert.equal(slots(bare, 'message-footer').length, 0)
-    assert.deepEqual(buttonNames(full), ['Copy code', 'Copy', 'Good response', 'Bad response', 'Retry'])
-    assert.deepEqual(
-      tags(full, 'button').map((button) => button.attributes.get('aria-pressed')),
-      [undefined, undefined, 'false', 'false', undefined],
-    )
-  })
-
-  it('renders your own content in place of the text, and marks a streaming reply busy with its actions waiting', async () => {
-    let html = await renderToString(
-      <AiMessage
-        messageId="r1"
-        from="assistant"
-        text="Plain"
-        streaming
-        rating="up"
-        onRate={() => {}}
-        onRetry={() => {}}
-      >
-        <p>
-          <strong>Rich</strong> reply
-        </p>
-      </AiMessage>,
-    )
-    let body = attributes(html, 'slot:ai-message-body')
-
-    assert.equal(body.get('aria-busy'), 'true')
-    assert.equal(attributes(html, 'slot:message').get('data-streaming'), '')
-    assert.equal(slots(html, 'ai-message-text').length, 0)
-    assert.ok(text(withoutScripts(html)).startsWith('Rich reply'))
-    // Buttons run in the browser: until then each is disabled natively.
-    assert.deepEqual(
-      tags(html, 'button').map((button) => [button.attributes.get('aria-label'), button.attributes.has('disabled')]),
-      [
-        ['Copy', true],
-        ['Good response', true],
-        ['Bad response', true],
-        ['Retry', true],
-      ],
-    )
-    assert.equal(tags(html, 'button')[1]?.attributes.get('aria-pressed'), 'true')
-  })
-
-  it('shows no ratings to press for a rating without onRate, as AI Elements renders an action only with its handler', async () => {
-    let html = await renderToString(<AiMessage messageId="r1" from="assistant" text="Done." rating="up" />)
-
-    assert.deepEqual(buttonNames(html), ['Copy'])
-    assert.equal(html.includes('aria-pressed'), false)
-  })
-
-  it('takes translated labels', async () => {
-    let html = await renderToString(
-      <AiMessage
-        messageId="r1"
-        from="assistant"
-        text="Hallo"
-        onRetry={() => {}}
-        labels={{ copy: 'Kopieren', retry: 'Erneut versuchen' }}
+      <AiMessageText
+        text={'Why does <script>alert(1)</script> show?\n\n```bash\nremixcn add dialog\n```\n\n```\nplain\n```'}
+        labels={{ code: 'Quelltext', copyCode: 'Code kopieren' }}
       />,
     )
 
-    assert.deepEqual(buttonNames(html), ['Kopieren', 'Erneut versuchen'])
+    assert.equal(tags(html, 'script').length, 0)
+    assert.ok(html.includes('Why does &lt;script&gt;alert(1)&lt;/script&gt; show?'))
+    assert.equal(slots(html, 'ai-message-text').length, 1)
+    assert.deepEqual(
+      slots(html, 'ai-message-code').map((block) => block.get('data-language')),
+      ['bash', undefined],
+    )
+    assert.equal(
+      text(withoutScripts(html)),
+      'Why does <script>alert(1)</script> show?bashremixcn add dialogQuelltextplain',
+    )
+    assert.deepEqual(buttonNames(html), ['Code kopieren', 'Code kopieren'])
+  })
+
+  it("renders the person's message as an end Bubble and the reply at the start, each with its named actions", async () => {
+    let html = await renderToString(<AiMessageDemo />)
+
+    assert.deepEqual(
+      slots(html, 'message').map((turn) => [turn.get('data-from'), turn.get('data-align')]),
+      [
+        ['user', 'end'],
+        ['assistant', 'start'],
+      ],
+    )
+    assert.equal(attributes(html, 'slot:bubble').get('data-align'), 'end')
+    assert.deepEqual(buttonNames(html), [
+      'Copy',
+      'Edit',
+      'Copy code',
+      'Copy',
+      'Good response',
+      'Bad response',
+      'Retry',
+      'Send',
+    ])
   })
 
   it('renders the examples as readable HTML before the browser runs them', async () => {

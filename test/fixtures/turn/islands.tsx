@@ -5,7 +5,16 @@ import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { button } from '#remixcn/ui/button.tsx'
-import { AiMessage } from '#remixcn/components/ai-message.tsx'
+import { message } from '#remixcn/ui/message.tsx'
+import {
+  aiMessage,
+  AiMessageText,
+  onAiMessageRate,
+  onAiMessageRetry,
+  RetryIcon,
+  ThumbsDownIcon,
+  ThumbsUpIcon,
+} from '#remixcn/components/ai-message.tsx'
 import { Suggestion, Suggestions } from '#remixcn/components/suggestion.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -64,20 +73,42 @@ export const StreamingReply = clientEntry(import.meta.url, function StreamingRep
 
   return () => {
     let streaming = sent < chunks.length
+    let text = chunks.slice(0, sent).join('')
+    let action = button({ variant: 'ghost', size: 'icon-sm' })
 
     return (
-      <div mix={[logStyles, wideStyles]}>
-        <AiMessage
-          messageId="export"
-          from="assistant"
-          text={chunks.slice(0, sent).join('')}
-          streaming={streaming}
-          onRate={(rating) => write(`rate ${rating ?? 'none'}`)}
-          onRetry={(id) => {
+      <div
+        mix={[
+          logStyles,
+          wideStyles,
+          onAiMessageRate((event) => write(`rate ${event.rating ?? 'none'}`)),
+          onAiMessageRetry((event) => {
             sent = 1
-            write(`retry ${id}`)
-          }}
-        />
+            write(`retry ${event.messageId}`)
+          }),
+        ]}
+      >
+        <aiMessage.Context messageId="export" text={text} streaming={streaming}>
+          <div data-message-id="export" mix={message({ from: 'assistant' })}>
+            <div mix={aiMessage.content()}>
+              <div mix={aiMessage.body()}>
+                <AiMessageText text={text} />
+              </div>
+              <div mix={aiMessage.actions()}>
+                <button aria-label="Copy" mix={[action, aiMessage.copy()]} />
+                <button aria-label="Good response" mix={[action, aiMessage.rate('up')]}>
+                  <ThumbsUpIcon />
+                </button>
+                <button aria-label="Bad response" mix={[action, aiMessage.rate('down')]}>
+                  <ThumbsDownIcon />
+                </button>
+                <button aria-label="Retry" mix={[action, aiMessage.retry()]}>
+                  <RetryIcon />
+                </button>
+              </div>
+            </div>
+          </div>
+        </aiMessage.Context>
         <button
           disabled={!streaming}
           mix={[

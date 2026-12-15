@@ -4,8 +4,10 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
-import { AiMessage } from './ai-message.tsx'
-import type { AiMessageEdit, AiMessageRating } from './ai-message.tsx'
+import { button as buttonLook } from '../ui/button.tsx'
+import { message } from '../ui/message.tsx'
+import { aiMessage, AiMessageText, onAiMessageRate, onAiMessageRetry } from './ai-message.tsx'
+import type { AiMessageRating } from './ai-message.tsx'
 
 function mount(t: TestContext, node: RemixNode) {
   let container = document.createElement('div')
@@ -35,8 +37,9 @@ function nextFrame() {
 interface Calls {
   ratings: Array<AiMessageRating | null>
   retries: string[]
-  edits: AiMessageEdit[]
 }
+
+const action = buttonLook({ variant: 'ghost', size: 'icon-sm' })
 
 /** An owner that streams a reply into one message from the test, as a chat does from its transport. */
 function Owner(
@@ -56,32 +59,38 @@ function Owner(
   })
 
   return () => (
-    <div>
-      <AiMessage
-        messageId="q1"
-        from="user"
-        text="How do I add a dialog?"
-        onEdit={(edit) => handle.props.calls.edits.push(edit)}
-      />
-      <AiMessage
-        messageId="r1"
-        from="assistant"
-        text={text}
-        streaming={streaming}
-        onRate={(rating) => handle.props.calls.ratings.push(rating)}
-        onRetry={(id) => {
-          handle.props.calls.retries.push(id)
+    <div
+      mix={[
+        onAiMessageRate((event) => void handle.props.calls.ratings.push(event.rating)),
+        onAiMessageRetry((event) => {
+          handle.props.calls.retries.push(event.messageId)
           text = ''
           streaming = true
           void handle.update()
-        }}
-      />
+        }),
+      ]}
+    >
+      <aiMessage.Context messageId="r1" text={text} streaming={streaming}>
+        <div data-message-id="r1" mix={message({ from: 'assistant' })}>
+          <div mix={aiMessage.content()}>
+            <div mix={aiMessage.body()}>
+              <AiMessageText text={text} />
+            </div>
+            <div mix={aiMessage.actions()}>
+              <button aria-label="Copy" mix={[action, aiMessage.copy()]} />
+              <button aria-label="Good response" mix={[action, aiMessage.rate('up')]} />
+              <button aria-label="Bad response" mix={[action, aiMessage.rate('down')]} />
+              <button aria-label="Retry" mix={[action, aiMessage.retry()]} />
+            </div>
+          </div>
+        </div>
+      </aiMessage.Context>
     </div>
   )
 }
 
 function setup(t: TestContext) {
-  let calls: Calls = { ratings: [], retries: [], edits: [] }
+  let calls: Calls = { ratings: [], retries: [] }
   let api: { chunk: (text: string) => void; end: () => void } = { chunk: () => {}, end: () => {} }
   let result = mount(
     t,
@@ -128,7 +137,7 @@ function settle() {
 
 describe('AI Message in the browser', () => {
   it('keeps the reply, its actions and the focus in place while chunks stream in, with ratings and Retry waiting', async (t) => {
-    let { container, act, calls, reply, chunk } = setup(t)
+    let { act, calls, reply, chunk } = setup(t)
     await act(() => nextFrame())
 
     let message = reply()
@@ -150,8 +159,7 @@ describe('AI Message in the browser', () => {
     assert.equal(document.activeElement, retry)
     assert.equal(message.querySelector('[data-slot="ai-message-text"]')?.textContent, 'Install Dialog, then open it.')
     assert.equal(message.querySelector('[data-slot="ai-message-code"] pre')?.textContent?.trim(), 'remixcn add')
-    assert.deepEqual(calls, { ratings: [], retries: [], edits: [] })
-    assert.equal(container.querySelectorAll('[data-message-id]').length, 2)
+    assert.deepEqual(calls, { ratings: [], retries: [] })
   })
 
   it('rates a finished reply as a toggle, keeps the rating through later renders, and clears it for a retried reply', async (t) => {
@@ -180,73 +188,6 @@ describe('AI Message in the browser', () => {
     assert.deepEqual(calls.retries, ['r1'])
     assert.equal(good.getAttribute('aria-pressed'), 'false')
     assert.equal(button(reply(), 'Retry').getAttribute('aria-disabled'), 'true')
-  })
-
-  it('holds Retry, focusable, with retryDisabled, and keeps the ratings', async (t) => {
-    let retries: string[] = []
-    let ratings: Array<AiMessageRating | null> = []
-    let { container, act } = mount(
-      t,
-      <AiMessage
-        messageId="r1"
-        from="assistant"
-        text="Done."
-        retryDisabled
-        onRetry={(id) => void retries.push(id)}
-        onRate={(rating) => void ratings.push(rating)}
-      />,
-    )
-    await act(() => nextFrame())
-
-    let retry = button(container, 'Retry')
-    retry.focus()
-    await act(() => retry.click())
-    await act(() => button(container, 'Good response').click())
-
-    assert.equal(retry.getAttribute('aria-disabled'), 'true')
-    assert.equal(document.activeElement, retry)
-    assert.deepEqual(retries, [])
-    assert.deepEqual(ratings, ['up'])
-  })
-
-  it('follows a rating its owner holds', async (t) => {
-    let set: (rating: AiMessageRating | null) => void = () => {}
-    function Held(handle: Handle) {
-      let rating: AiMessageRating | null = 'down'
-      set = (next) => {
-        rating = next
-        void handle.update()
-      }
-      return () => <AiMessage messageId="r1" from="assistant" text="Done." rating={rating} onRate={() => {}} />
-    }
-    let { container, act } = mount(t, <Held />)
-    await act(() => nextFrame())
-
-    let good = button(container, 'Good response')
-    let bad = button(container, 'Bad response')
-    assert.equal(bad.getAttribute('aria-pressed'), 'true')
-    // The owner decides: a press it ignores changes nothing.
-    await act(() => good.click())
-    assert.equal(good.getAttribute('aria-pressed'), 'false')
-    await act(() => set('up'))
-    assert.equal(good.getAttribute('aria-pressed'), 'true')
-    assert.equal(bad.getAttribute('aria-pressed'), 'false')
-  })
-
-  it("hands the person's message to Edit, and copies the text with feedback", async (t) => {
-    let written = stubClipboard(t)
-    let { container, act, calls } = setup(t)
-    await act(() => nextFrame())
-    let question = container.querySelector('[data-message-id="q1"]') as HTMLElement
-
-    await act(() => button(question, 'Edit').click())
-    await act(() => button(question, 'Copy').click())
-    await act(() => settle())
-
-    assert.deepEqual(calls.edits, [{ messageId: 'q1', text: 'How do I add a dialog?' }])
-    assert.deepEqual(written, ['How do I add a dialog?'])
-    assert.ok(question.querySelector('[aria-label="Copied"]'))
-    assert.equal(copyStatus(), 'Copied')
   })
 
   it("clears a refused copy's feedback when Retry starts the next reply", async (t) => {
