@@ -104,6 +104,11 @@ function nativeScrollbarWidth(page: Page) {
   return page.evaluate(() => getComputedStyle(document.body).scrollbarWidth)
 }
 
+// The width of thin scrollbars, where the engine reports one.
+async function thinScrollbarWidth(page: Page) {
+  return (await nativeScrollbarWidth(page)) === 'none' ? 'none' : 'thin'
+}
+
 const scrollAreas = ['scroll-area-vertical', 'scroll-area-horizontal', 'scroll-area-both', 'rtl-scroll-area']
 
 describe('Resizable and Scroll Area examples', () => {
@@ -134,6 +139,17 @@ describe('Resizable and Scroll Area examples', () => {
       async () => (await viewport(page, 'scroll-area-vertical').evaluate((v) => v.scrollTop)) > 0,
       'the keyboard scrolls without JavaScript',
     )
+
+    // scrollArea() alone scrolls itself with thin system scrollbars, and needs no script.
+    let native = page.getByRole('region', { name: 'Versions' })
+    assert.equal(await computed(native, 'scrollbar-width'), await thinScrollbarWidth(page))
+    await native.focus()
+    await page.keyboard.press('End')
+    await until(
+      page,
+      () => native.evaluate((element) => element.scrollTop >= element.scrollHeight - element.clientHeight - 1),
+      'the keyboard scrolls scrollArea() alone without JavaScript',
+    )
   })
 
   it('hydrates with the layouts the server rendered and turns on the handles and scrollbars, without errors', async (t) => {
@@ -150,6 +166,9 @@ describe('Resizable and Scroll Area examples', () => {
       )
       assert.equal(await computed(viewport(page, name), 'scrollbar-width'), 'none', name)
     }
+    let native = page.getByRole('region', { name: 'Versions' })
+    assert.equal(await native.getAttribute('data-scrollbars'), null)
+    assert.equal(await computed(native, 'scrollbar-width'), await thinScrollbarWidth(page))
     assert.deepEqual(page.errors, [])
   })
 

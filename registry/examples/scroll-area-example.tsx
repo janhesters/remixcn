@@ -4,12 +4,12 @@
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 
 // Scroll Area examples, after the demos on shadcn's Scroll Area page, in its
-// order, and shadcn's scroll-area-example.tsx, with invented data. The
+// order, and shadcn's scroll-area-example.tsx, with invented data. The thin
 // scrollbars need the browser, so each example is a client entry. Without
 // it, the content still scrolls with the system's scrollbars.
 import { clientEntry, css, Fragment } from 'remix/component'
 
-import { ScrollArea, ScrollBar } from '#remixcn/ui/scroll-area.tsx'
+import { scrollArea } from '#remixcn/ui/scroll-area.tsx'
 
 // Layout for the examples, the way an app would size and fill its own panels
 // and scroll areas. The components bring their own look.
@@ -80,19 +80,34 @@ const styles = {
 
 const tags = Array.from({ length: 50 }, (_, index) => `v1.2.0-beta.${50 - index}`)
 
+function TagList() {
+  return () => (
+    <>
+      <h4 mix={styles.tagsTitle}>Tags</h4>
+      {tags.map((tag) => (
+        <Fragment key={tag}>
+          <div>{tag}</div>
+          <hr mix={styles.divider} />
+        </Fragment>
+      ))}
+    </>
+  )
+}
+
 export const ScrollAreaVertical = clientEntry(import.meta.url, function ScrollAreaVertical() {
   return () => (
-    <ScrollArea aria-label="Tags" mix={styles.tagsArea}>
-      <div mix={styles.tags}>
-        <h4 mix={styles.tagsTitle}>Tags</h4>
-        {tags.map((tag) => (
-          <Fragment key={tag}>
-            <div>{tag}</div>
-            <hr mix={styles.divider} />
-          </Fragment>
-        ))}
+    <scrollArea.Context>
+      <div mix={[scrollArea(), styles.tagsArea]}>
+        <div aria-label="Tags" mix={scrollArea.viewport()}>
+          <div mix={[scrollArea.content(), styles.tags]}>
+            <TagList />
+          </div>
+        </div>
+        <div mix={scrollArea.scrollbar()}>
+          <div mix={scrollArea.thumb()} />
+        </div>
       </div>
-    </ScrollArea>
+    </scrollArea.Context>
   )
 })
 
@@ -100,19 +115,25 @@ const works = ['Mira Okafor', 'Jonas Lindqvist', 'Amara Reyes']
 
 export const ScrollAreaHorizontal = clientEntry(import.meta.url, function ScrollAreaHorizontal() {
   return () => (
-    <ScrollArea aria-label="Photos" mix={styles.photosArea}>
-      <div mix={styles.photoStrip}>
-        {works.map((artist) => (
-          <figure key={artist} mix={styles.figure}>
-            <div role="img" aria-label={`Photo by ${artist}`} mix={styles.photo} />
-            <figcaption mix={styles.caption}>
-              Photo by <b>{artist}</b>
-            </figcaption>
-          </figure>
-        ))}
+    <scrollArea.Context>
+      <div mix={[scrollArea(), styles.photosArea]}>
+        <div aria-label="Photos" mix={scrollArea.viewport()}>
+          <div mix={[scrollArea.content(), styles.photoStrip]}>
+            {works.map((artist) => (
+              <figure key={artist} mix={styles.figure}>
+                <div role="img" aria-label={`Photo by ${artist}`} mix={styles.photo} />
+                <figcaption mix={styles.caption}>
+                  Photo by <b>{artist}</b>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+        <div mix={scrollArea.scrollbar('horizontal')}>
+          <div mix={scrollArea.thumb()} />
+        </div>
       </div>
-      <ScrollBar orientation="horizontal" />
-    </ScrollArea>
+    </scrollArea.Context>
   )
 })
 
@@ -120,17 +141,24 @@ export const ScrollAreaHorizontal = clientEntry(import.meta.url, function Scroll
 export const ScrollAreaRightToLeft = clientEntry(import.meta.url, function ScrollAreaRightToLeft() {
   return () => (
     <div dir="rtl" lang="ar">
-      <ScrollArea aria-label="العلامات" mix={styles.tagsArea}>
-        <div mix={styles.tags}>
-          <h4 mix={styles.tagsTitle}>العلامات</h4>
-          {tags.map((tag) => (
-            <Fragment key={tag}>
-              <div>{tag}</div>
-              <hr mix={styles.divider} />
-            </Fragment>
-          ))}
+      <scrollArea.Context>
+        <div mix={[scrollArea(), styles.tagsArea]}>
+          <div aria-label="العلامات" mix={scrollArea.viewport()}>
+            <div mix={[scrollArea.content(), styles.tags]}>
+              <h4 mix={styles.tagsTitle}>العلامات</h4>
+              {tags.map((tag) => (
+                <Fragment key={tag}>
+                  <div>{tag}</div>
+                  <hr mix={styles.divider} />
+                </Fragment>
+              ))}
+            </div>
+          </div>
+          <div mix={scrollArea.scrollbar()}>
+            <div mix={scrollArea.thumb()} />
+          </div>
         </div>
-      </ScrollArea>
+      </scrollArea.Context>
     </div>
   )
 })
@@ -147,34 +175,57 @@ const invoices = Array.from({ length: 18 }, (_, index) => ({
 /** A table wider and taller than its area, with both scrollbars and the corner between them. */
 export const ScrollAreaBothAxes = clientEntry(import.meta.url, function ScrollAreaBothAxes() {
   return () => (
-    <ScrollArea aria-label="Invoices" mix={styles.tableArea}>
-      <table mix={styles.table}>
-        <thead>
-          <tr>
-            <th scope="col">Invoice</th>
-            <th scope="col">Customer</th>
-            <th scope="col">Issued</th>
-            <th scope="col">Status</th>
-            <th scope="col">Amount</th>
-            <th scope="col">Reference</th>
-          </tr>
-        </thead>
-        <tbody>
-          {invoices.map((invoice) => (
-            <tr key={invoice.number}>
-              <td>
-                <a href={`#${invoice.number}`}>{invoice.number}</a>
-              </td>
-              <td>{invoice.customer}</td>
-              <td>{invoice.issued}</td>
-              <td>{invoice.status}</td>
-              <td>{invoice.amount}</td>
-              <td>Project retainer, {invoice.customer}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <ScrollBar orientation="horizontal" />
-    </ScrollArea>
+    <scrollArea.Context>
+      <div mix={[scrollArea(), styles.tableArea]}>
+        <div aria-label="Invoices" mix={scrollArea.viewport()}>
+          <table mix={[scrollArea.content(), styles.table]}>
+            <thead>
+              <tr>
+                <th scope="col">Invoice</th>
+                <th scope="col">Customer</th>
+                <th scope="col">Issued</th>
+                <th scope="col">Status</th>
+                <th scope="col">Amount</th>
+                <th scope="col">Reference</th>
+              </tr>
+            </thead>
+            <tbody>
+              {invoices.map((invoice) => (
+                <tr key={invoice.number}>
+                  <td>
+                    <a href={`#${invoice.number}`}>{invoice.number}</a>
+                  </td>
+                  <td>{invoice.customer}</td>
+                  <td>{invoice.issued}</td>
+                  <td>{invoice.status}</td>
+                  <td>{invoice.amount}</td>
+                  <td>Project retainer, {invoice.customer}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div mix={scrollArea.scrollbar()}>
+          <div mix={scrollArea.thumb()} />
+        </div>
+        <div mix={scrollArea.scrollbar('horizontal')}>
+          <div mix={scrollArea.thumb()} />
+        </div>
+        <div mix={scrollArea.corner()} />
+      </div>
+    </scrollArea.Context>
+  )
+})
+
+/**
+ * The simple path: `scrollArea()` alone on the element that scrolls, with
+ * thin system scrollbars and no script. Give it a name, a region role and
+ * `tabIndex={0}`, so a keyboard reaches it.
+ */
+export const ScrollAreaNative = clientEntry(import.meta.url, function ScrollAreaNative() {
+  return () => (
+    <div tabIndex={0} role="region" aria-label="Versions" mix={[scrollArea(), styles.tagsArea, styles.tags]}>
+      <TagList />
+    </div>
   )
 })

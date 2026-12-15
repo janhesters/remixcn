@@ -5,7 +5,8 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
-import { ScrollArea, ScrollBar } from './scroll-area.tsx'
+import { mountMixins } from '../../test/mixin-mount.tsx'
+import { scrollArea } from './scroll-area.tsx'
 
 // Browser tests run without theme.css, so the frame sets the spacing token the scrollbars use.
 const frame = '--spacing: 0.25rem; font-size: 16px;'
@@ -57,6 +58,7 @@ function pointer(target: EventTarget, type: string, x: number, y: number) {
     new PointerEvent(type, {
       pointerId: 1,
       pointerType: 'mouse',
+      isPrimary: true,
       button: 0,
       buttons: 1,
       clientX: x,
@@ -67,31 +69,54 @@ function pointer(target: EventTarget, type: string, x: number, y: number) {
   )
 }
 
+function Bar(handle: Handle<{ orientation?: 'vertical' | 'horizontal' }>) {
+  return () => (
+    <div mix={scrollArea.scrollbar(handle.props.orientation)}>
+      <div mix={scrollArea.thumb()} />
+    </div>
+  )
+}
+
 function Tall(handle: Handle<{ rows?: number; children?: RemixNode }>) {
   return () => (
-    <ScrollArea style={box} aria-label="Tags">
-      {Array.from({ length: handle.props.rows ?? 50 }, (_, index) => (
-        <div key={index} style="height: 20px; line-height: 20px; overflow: hidden">
-          Tag {index + 1}
+    <scrollArea.Context>
+      <div style={box} mix={scrollArea()}>
+        <div aria-label="Tags" mix={scrollArea.viewport()}>
+          <div mix={scrollArea.content()}>
+            {Array.from({ length: handle.props.rows ?? 50 }, (_, index) => (
+              <div key={index} style="height: 20px; line-height: 20px; overflow: hidden">
+                Tag {index + 1}
+              </div>
+            ))}
+            {handle.props.children}
+          </div>
         </div>
-      ))}
-      {handle.props.children}
-    </ScrollArea>
+        <Bar />
+      </div>
+    </scrollArea.Context>
   )
 }
 
 function Wide(handle: Handle<{ horizontal?: boolean; tall?: boolean }>) {
   return () => (
-    <ScrollArea style={box}>
-      <div style={`display: flex; gap: 8px; height: ${handle.props.tall ? 600 : 120}px`}>
-        {Array.from({ length: 6 }, (_, index) => (
-          <figure key={index} style="flex: 0 0 150px; margin: 0">
-            Photo {index + 1}
-          </figure>
-        ))}
+    <scrollArea.Context>
+      <div style={box} mix={scrollArea()}>
+        <div mix={scrollArea.viewport()}>
+          <div mix={scrollArea.content()}>
+            <div style={`display: flex; gap: 8px; height: ${handle.props.tall ? 600 : 120}px`}>
+              {Array.from({ length: 6 }, (_, index) => (
+                <figure key={index} style="flex: 0 0 150px; margin: 0">
+                  Photo {index + 1}
+                </figure>
+              ))}
+            </div>
+          </div>
+        </div>
+        <Bar />
+        {handle.props.horizontal ? <Bar orientation="horizontal" /> : null}
+        <div mix={scrollArea.corner()} />
       </div>
-      {handle.props.horizontal ? <ScrollBar orientation="horizontal" /> : null}
-    </ScrollArea>
+    </scrollArea.Context>
   )
 }
 
@@ -153,10 +178,16 @@ describe('Scroll Area in the browser', () => {
     let { act, container } = mount(
       t,
       <div data-testid="page" style="width: 600px; overflow: auto">
-        <ScrollArea style="width: 100%; height: 160px">
-          <div style="width: 1200px; height: 120px">Invoices</div>
-          <ScrollBar orientation="horizontal" />
-        </ScrollArea>
+        <scrollArea.Context>
+          <div style="width: 100%; height: 160px" mix={scrollArea()}>
+            <div mix={scrollArea.viewport()}>
+              <div mix={scrollArea.content()}>
+                <div style="width: 1200px; height: 120px">Invoices</div>
+              </div>
+            </div>
+            <Bar orientation="horizontal" />
+          </div>
+        </scrollArea.Context>
       </div>,
     )
     await settle(act)
@@ -315,7 +346,108 @@ describe('Scroll Area in the browser', () => {
     assert.equal(getComputedStyle(bar('vertical')).display, 'flex')
   })
 
-  it('switches to its own scrollbars once a horizontal ScrollBar joins', async (t) => {
+  // Regression: the brief's composition, without scrollArea.content(), stayed out of the tab order with hidden scrollbars once its child grew; https://github.com/janhesters/remixcn/pull/1326#pullrequestreview-6341641823
+  it('notices a direct child of the viewport that grows, or joins, without scrollArea.content()', async (t) => {
+    let joins = new EventTarget()
+    function Rows(handle: Handle) {
+      let joined = false
+      joins.addEventListener(
+        'join',
+        () => {
+          joined = true
+          void handle.update()
+        },
+        { signal: handle.signal },
+      )
+      return () => (
+        <>
+          <div data-testid="first" style="height: 50px">
+            Tags
+          </div>
+          {joined ? <div style="height: 400px">More tags</div> : null}
+        </>
+      )
+    }
+
+    // Overlay scrollbars, as on phones and macOS, take no room, so the viewport's own box never changes.
+    for (let change of ['grows', 'joins']) {
+      let { act, container } = mount(
+        t,
+        <scrollArea.Context>
+          <div style="width: 200px; height: 100px" mix={scrollArea()}>
+            <div aria-label="Tags" style="scrollbar-width: none" mix={scrollArea.viewport()}>
+              <Rows />
+            </div>
+            <Bar />
+          </div>
+        </scrollArea.Context>,
+      )
+      await settle(act)
+      await frames()
+      let { root, viewport, bar } = parts(container)
+      assert.equal(viewport.tabIndex, -1, change)
+      assert.equal(getComputedStyle(bar('vertical')).display, 'none', change)
+
+      if (change === 'grows') {
+        let first = container.querySelector('[data-testid="first"]') as HTMLElement
+        first.style.height = '400px'
+      } else {
+        await act(() => joins.dispatchEvent(new Event('join')))
+      }
+      await frames()
+      await settle(act)
+      assert.ok(viewport.scrollHeight > viewport.clientHeight, change)
+      assert.equal(viewport.tabIndex, 0, change)
+      assert.equal(root.getAttribute('data-scrollbars'), 'custom', change)
+      assert.equal(getComputedStyle(viewport).scrollbarWidth, 'none', change)
+      assert.equal(getComputedStyle(bar('vertical')).display, 'flex', change)
+    }
+  })
+
+  // Regression: text directly inside the viewport grew in place, in the same text node, and left the viewport out of the tab order with hidden scrollbars; https://github.com/janhesters/remixcn/pull/1326#pullrequestreview-6342185202
+  it('notices text directly inside the viewport that grows in place', async (t) => {
+    let grows = new EventTarget()
+    function Log(handle: Handle) {
+      let text = 'Build started.'
+      grows.addEventListener(
+        'grow',
+        () => {
+          text = 'Compiled the module graph and wrote every chunk to the output folder. '.repeat(40)
+          void handle.update()
+        },
+        { signal: handle.signal },
+      )
+      return () => (
+        <scrollArea.Context>
+          <div style="width: 200px; height: 100px" mix={scrollArea()}>
+            <div aria-label="Build log" style="scrollbar-width: none" mix={scrollArea.viewport()}>
+              {text}
+            </div>
+            <Bar />
+          </div>
+        </scrollArea.Context>
+      )
+    }
+
+    let { act, container } = mount(t, <Log />)
+    await settle(act)
+    await frames()
+    let { root, viewport, bar } = parts(container)
+    let node = viewport.firstChild
+    assert.equal(viewport.tabIndex, -1)
+    assert.equal(getComputedStyle(bar('vertical')).display, 'none')
+
+    await act(() => grows.dispatchEvent(new Event('grow')))
+    await frames()
+    await settle(act)
+    assert.equal(viewport.firstChild, node)
+    assert.ok(viewport.scrollHeight > viewport.clientHeight)
+    assert.equal(viewport.tabIndex, 0)
+    assert.equal(root.getAttribute('data-scrollbars'), 'custom')
+    assert.equal(getComputedStyle(bar('vertical')).display, 'flex')
+  })
+
+  it('switches to its own scrollbars once a horizontal scrollbar joins, and back once it leaves', async (t) => {
     function Toggled(handle: Handle) {
       let horizontal = false
       return () => (
@@ -386,13 +518,27 @@ describe('Scroll Area in the browser', () => {
   it('keeps nested scroll areas apart', async (t) => {
     let { act, container } = mount(
       t,
-      <ScrollArea style="width: 300px; height: 300px" data-testid="outer">
-        <div style="height: 200px">Intro</div>
-        <ScrollArea style="width: 200px; height: 100px" data-testid="inner">
-          <div style="height: 500px">Inner content</div>
-        </ScrollArea>
-        <div style="height: 400px">More</div>
-      </ScrollArea>,
+      <scrollArea.Context>
+        <div style="width: 300px; height: 300px" data-testid="outer" mix={scrollArea()}>
+          <div mix={scrollArea.viewport()}>
+            <div mix={scrollArea.content()}>
+              <div style="height: 200px">Intro</div>
+              <scrollArea.Context>
+                <div style="width: 200px; height: 100px" data-testid="inner" mix={scrollArea()}>
+                  <div mix={scrollArea.viewport()}>
+                    <div mix={scrollArea.content()}>
+                      <div style="height: 500px">Inner content</div>
+                    </div>
+                  </div>
+                  <Bar />
+                </div>
+              </scrollArea.Context>
+              <div style="height: 400px">More</div>
+            </div>
+          </div>
+          <Bar />
+        </div>
+      </scrollArea.Context>,
     )
     await settle(act)
     let outer = container.querySelector('[data-testid="outer"]') as HTMLElement
@@ -453,5 +599,97 @@ describe('Scroll Area in the browser', () => {
     assert.equal(viewport.scrollTop, 0)
     assert.equal(observers.observed, 2)
     assert.equal(observers.disconnected, 1)
+  })
+
+  it("hydrates the server's parts in place and turns on its own scrollbars", async (t) => {
+    let mounted = await mountMixins(
+      t,
+      <div style={`${frame} ${box}`} mix={scrollArea()}>
+        <div aria-label="Tags" mix={scrollArea.viewport()}>
+          <div mix={scrollArea.content()}>
+            <div style="height: 1000px">Tags</div>
+          </div>
+        </div>
+        <div mix={scrollArea.scrollbar()}>
+          <div mix={scrollArea.thumb()} />
+        </div>
+      </div>,
+      { server: true, within: (element) => <scrollArea.Context>{element}</scrollArea.Context> },
+    )
+    await settle(mounted.act)
+    let { root, viewport, bar, thumb } = parts(mounted.container)
+
+    assert.equal(mounted.container.querySelectorAll('[data-slot="scroll-area"]').length, 1)
+    assert.equal(mounted.element, root)
+    assert.equal(viewport.getAttribute('role'), 'region')
+    assert.equal(root.getAttribute('data-scrollbars'), 'custom')
+    assert.equal(getComputedStyle(viewport).scrollbarWidth, 'none')
+    assert.equal(getComputedStyle(bar('vertical')).display, 'flex')
+    assert.ok(thumb('vertical').getBoundingClientRect().height > 0)
+  })
+
+  it('scrolls by itself with thin system scrollbars when it holds no viewport', async (t) => {
+    let { element } = await mountMixins(
+      t,
+      <div tabIndex={0} role="region" aria-label="Tags" style={`${frame} ${box}`} mix={scrollArea()}>
+        <div style="height: 1000px">Tags</div>
+      </div>,
+    )
+    let style = getComputedStyle(element)
+
+    assert.equal(style.overflowY, 'auto')
+    // Playwright's Firefox reports none for every element, as for an unstyled one.
+    let unstyled = getComputedStyle(document.body).scrollbarWidth
+    assert.equal(style.scrollbarWidth, unstyled === 'none' ? 'none' : 'thin')
+    assert.ok(element.scrollHeight > element.clientHeight)
+    assert.equal(element.hasAttribute('data-scrollbars'), false)
+  })
+
+  it('leaves the scrolling to its viewport once it holds one', async (t) => {
+    let { act, container } = mount(t, <Tall />)
+    await settle(act)
+    let { root } = parts(container)
+
+    assert.equal(getComputedStyle(root).overflowY, 'visible')
+    assert.equal(root.scrollHeight, root.clientHeight)
+  })
+
+  it('follows a scrollbar whose orientation changes', async (t) => {
+    function Turning(handle: Handle) {
+      let orientation: 'vertical' | 'horizontal' = 'vertical'
+      return () => (
+        <div>
+          <button
+            type="button"
+            mix={on('click', () => {
+              orientation = 'horizontal'
+              void handle.update()
+            })}
+          >
+            Turn
+          </button>
+          <scrollArea.Context>
+            <div style={box} mix={scrollArea()}>
+              <div mix={scrollArea.viewport()}>
+                <div mix={scrollArea.content()}>
+                  <div style="width: 900px; height: 120px">Photos</div>
+                </div>
+              </div>
+              <Bar orientation={orientation} />
+            </div>
+          </scrollArea.Context>
+        </div>
+      )
+    }
+
+    let { act, container } = mount(t, <Turning />)
+    await settle(act)
+    let { root, thumb } = parts(container)
+    assert.equal(root.getAttribute('data-scrollbars'), 'native')
+
+    await act(() => (container.querySelector('button') as HTMLButtonElement).click())
+    await settle(act)
+    assert.equal(root.getAttribute('data-scrollbars'), 'custom')
+    assert.ok(thumb('horizontal').getBoundingClientRect().width > 0)
   })
 })

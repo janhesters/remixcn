@@ -1,0 +1,10 @@
+{
+  "name": "scroll-area-mixins",
+  "type": "registry:lib",
+  "title": "Scroll Area mixins",
+  "description": "The roles that Scroll Area's scrollArea() exposes, on your own elements: a native viewport with thin scrollbars that follow it, thumb drags and track presses on drag(), and Base UI's state attributes.",
+  "registryDependencies": ["@remixcn/gesture", "@remixcn/licenses", "@remixcn/state", "@remixcn/styles", "@remixcn/theme"],
+  "files": [
+    { "path": "registry/lib/scroll-area-mixins.tsx", "type": "registry:lib", "target": "@lib/scroll-area-mixins.tsx" }
+  ]
+}
