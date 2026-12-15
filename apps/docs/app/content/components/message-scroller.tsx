@@ -7,30 +7,30 @@ export const page = componentPage({
   name: 'message-scroller',
   keywords: ['chat', 'transcript', 'thread', 'scroll', 'streaming', 'auto scroll', 'conversation', 'log'],
   usage: `import { css } from 'remix/component'
-import {
-  MessageScroller,
-  MessageScrollerButton,
-  MessageScrollerContent,
-  MessageScrollerItem,
-  MessageScrollerProvider,
-  MessageScrollerViewport,
-} from '#remixcn/ui/message-scroller.tsx'
+import { ArrowDownIcon } from '#remixcn/lib/icons.tsx'
+import { button } from '#remixcn/ui/button.tsx'
+import { messageScroller } from '#remixcn/ui/message-scroller.tsx'
 
 <div mix={css({ height: '32rem' })}>
-  <MessageScrollerProvider autoScroll>
-    <MessageScroller>
-      <MessageScrollerViewport>
-        <MessageScrollerContent>
+  <messageScroller.Context autoScroll>
+    <div mix={messageScroller.root()}>
+      <div mix={messageScroller.viewport()}>
+        <div mix={messageScroller.content()}>
           {messages.map((message) => (
-            <MessageScrollerItem key={message.id} messageId={message.id} scrollAnchor={message.role === 'user'}>
+            <div
+              key={message.id}
+              mix={messageScroller.item({ messageId: message.id, scrollAnchor: message.role === 'user' })}
+            >
               <YourMessage message={message} />
-            </MessageScrollerItem>
+            </div>
           ))}
-        </MessageScrollerContent>
-      </MessageScrollerViewport>
-      <MessageScrollerButton />
-    </MessageScroller>
-  </MessageScrollerProvider>
+        </div>
+      </div>
+      <button mix={[button({ variant: 'secondary', size: 'icon-sm' }), messageScroller.toBottom()]}>
+        <ArrowDownIcon />
+      </button>
+    </div>
+  </messageScroller.Context>
 </div>`,
   usageNotes: () => (
     <>
@@ -41,10 +41,17 @@ import {
         the scroller fetches nothing and connects to no AI.
       </P>
       <P>
-        The frame fills its parent, so give the parent a height. Wrap every row in a <Code>MessageScrollerItem</Code>,
-        and mark the row that starts a turn, usually your own message, with <Code>scrollAnchor</Code>. Upstream's hooks
-        become <Code>getMessageScroller(handle)</Code>, <Code>watchMessageScrollerScrollable(handle)</Code> and{' '}
-        <Code>watchMessageScrollerVisibility(handle)</Code>, for any component inside the provider.
+        You render each element and mix in its role. <Code>messageScroller.Context</Code> holds the scroll state the
+        parts share and renders nothing of its own. <Code>messageScroller.viewport()</Code> makes your element the
+        native scroll container, <Code>messageScroller.content()</Code> the log of rows, and{' '}
+        <Code>messageScroller.item()</Code> each row; mark the row that starts a turn, usually your own message, with{' '}
+        <Code>scrollAnchor</Code>. <Code>messageScroller.toBottom()</Code> and <Code>messageScroller.toTop()</Code> turn
+        your button into a jump that shows only while there's somewhere to go. The root fills its parent, so give the
+        parent a height. Without a root, give the element around the viewport a height and{' '}
+        <Code>position: relative</Code>. Following uses the shared <Code>scroll-follow.ts</Code> helper, so{' '}
+        <Code>onScrollFollowChange()</Code> on the viewport hears each change and may cancel it. Upstream's hooks become{' '}
+        <Code>getMessageScroller(handle)</Code>, <Code>watchMessageScrollerScrollable(handle)</Code> and{' '}
+        <Code>watchMessageScrollerVisibility(handle)</Code>, for any component inside the Context.
       </P>
     </>
   ),
@@ -52,16 +59,19 @@ import {
   extras: () => <Toaster position="top-center" />,
   keyboard: [
     ['Tab', 'Reaches the viewport, a labelled region with a focus ring, and the jump button when it shows.'],
-    ['Arrow keys, Page Up, Page Down, Home, End', 'Scroll the focused viewport natively, and pause following.'],
+    ['Arrow keys, Page Up, Page Down, Home, End', 'Scroll the focused viewport natively.'],
+    ['Arrow Up, Page Up, Home', 'Pause following, since they scroll toward older messages.'],
     ['Enter on the jump button', 'Scrolls to the end, resumes following, and moves focus to the viewport.'],
   ],
   accessibility: () => (
     <List>
       <li>
-        The content is a <Code>log</Code> that announces new rows, not every streamed word. Pass{' '}
-        <Code>aria-busy="true"</Code> on the content while a reply streams if announcements should wait for the whole
-        message.
+        The content is a <Code>log</Code>. In the browser, one live region reads each new row once, not every streamed
+        word. Set <Code>aria-busy="true"</Code> on the content while a reply streams, and it's read once it's whole,
+        also when a retry writes it into the same row again. Your own <Code>aria-live</Code> on the content turns that
+        off.
       </li>
+      <li>Words in a jump button name it. With only an arrow, it's named “Scroll to end” or “Scroll to start”.</li>
       <li>
         The scroller never moves focus while it scrolls, so following never takes focus from a composer. A jump button
         moves focus to the viewport, since the button goes away once it arrives.
@@ -78,8 +88,9 @@ import {
   edgeCases: () => (
     <List>
       <li>
-        With <Code>autoScroll</Code>, the wheel, touch, the scroll keys and the scrollbar pause following, also while a
-        reply streams. The end button, or <Code>scrollToEnd()</Code>, resumes it.
+        With <Code>autoScroll</Code>, scrolling toward older messages with the wheel, touch, the keys or the scrollbar
+        pauses following, also while a reply streams. Reaching the end again, the end button, or{' '}
+        <Code>scrollToEnd()</Code> resumes it.
       </li>
       <li>
         Rows added above the first message, such as from a “load earlier” row, keep the message you're reading in place,
@@ -94,7 +105,7 @@ import {
   replaces: [
     [
       '@shadcn/react',
-      'The scroller’s own parts, with the primitive’s rules and numbers, and helpers that take your `handle` in place of its hooks.',
+      'Mixins for your own elements, with the primitive’s rules and numbers, and helpers that take your `handle` in place of its hooks.',
     ],
   ],
   related: ['message', 'scroll-area', 'marker'],

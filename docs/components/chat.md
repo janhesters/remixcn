@@ -55,7 +55,7 @@ Chat runs inside your client entry, as `ChatDemo` does. It isn't one itself: an 
 
 ### `ChatDemo`
 
-A client entry with a scripted agent: three questions, each answered in streamed chunks, a fallback answer for anything else, and Reset. A reply stopped before its first chunk still gets its row, empty and marked Stopped, so Retry answers the same turn. `messages` seeds the thread, `title` names it.
+A client entry with a scripted agent: three questions, each answered in streamed chunks, a fallback answer for anything else, and Reset. A reply stopped before its first chunk still gets its row, empty and marked Stopped, so Retry answers the same turn, and its finished answer is read once. Reset shows the seeded thread again under a new `key`, so it opens at its usual position and a cancelled reply is never read. `messages` seeds the thread, `title` names it.
 
 ### `StopIcon`, `ChatEmptyIcon`
 
@@ -74,8 +74,8 @@ Stop's square and the empty conversation's dashed bubble.
 
 | Upstream | RemixCN | Notes |
 | --- | --- | --- |
-| `MessageScrollerProvider autoScroll`, `MessageScroller`, `Viewport`, `Content`, `Button` | The same parts | The viewport is the scroll area named Messages, and the content its log, `aria-busy` while a reply streams |
-| `MessageScrollerItem messageId scrollAnchor` on the person's turn | The same | Each message keeps its `id` |
+| `MessageScrollerProvider autoScroll`, `MessageScroller`, `Viewport`, `Content`, `Button` | `messageScroller.Context autoScroll` and the `root()`, `viewport()`, `content()` and `toBottom()` mixins on Chat's own elements | The viewport is the scroll area named Messages, and the content its log, `aria-busy` while a reply streams |
+| `MessageScrollerItem messageId scrollAnchor` on the person's turn | `messageScroller.item({ messageId, scrollAnchor })` on each turn's row | Each message keeps its `id` |
 | `Message` and `Bubble` per turn, `Markdown` for the reply | `message()`, `bubble()` and `aiMessage`'s roles | Escaped text with Code Blocks instead of a Markdown runtime, and AI Message's actions |
 | Reasoning and tool rows in a `Trace` | Not shipped | Compose Trace, Reasoning or Tool in your own rows |
 | `motion` entry animations | Not shipped | The scroller's own scroll behavior, which reduced motion respects |
