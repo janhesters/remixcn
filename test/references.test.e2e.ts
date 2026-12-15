@@ -88,7 +88,7 @@ function isOpen(card: ReturnType<Page['locator']>) {
 /** What the server renders for each row, which hydration must keep. */
 function states(page: Page) {
   return page
-    .locator('[role="treeitem"], [data-slot="trace-trigger"], [data-slot="inline-citation-card-trigger"], a')
+    .locator('[role="treeitem"], [data-slot="sources-trigger"], [data-slot="inline-citation-card-trigger"], a')
     .evaluateAll((nodes) =>
       nodes.map((node) =>
         [
@@ -161,6 +161,50 @@ describe('Sources examples', () => {
     )
     assert.equal(await unsafe.locator('img, b').count(), 0)
     for (let name of ['A script link', 'A data link', 'not a url']) await unsafe.getByText(name).waitFor()
+  })
+
+  it('hide the row while the demo has no source yet, and keep a row opened during the reply open', async (t) => {
+    let { page } = await open(t)
+    let demo = example(page, 'Sources demo')
+    let row = demo.locator('[data-slot="sources-trigger"]')
+    await demo.getByRole('button', { name: 'Replay' }).click()
+    await row.waitFor({ state: 'hidden' })
+
+    await demo.getByRole('button', { name: 'Used 1 source' }).click()
+    await demo.getByRole('button', { name: 'Used 3 sources' }).waitFor({ timeout: 10_000 })
+    assert.equal(await row.getAttribute('aria-expanded'), 'true')
+    assert.equal(await demo.getByRole('link').count(), 3)
+  })
+
+  it('without JavaScript, show working links in an open row and keep a closed one in the page', async (t) => {
+    let { newPage } = await open(t, { hydrate: false })
+    let still = await newPage({ javaScriptEnabled: false })
+    let server = still.locator('[data-server-only]')
+
+    let link = server.getByRole('link', { name: 'Install the starter' })
+    assert.equal(await link.isVisible(), true)
+    assert.equal(await link.getAttribute('href'), 'https://docs.example.com/install')
+
+    let closed = server.locator('a', { hasText: 'Kept in the page' })
+    assert.equal(await closed.count(), 1)
+    assert.equal(await closed.isVisible(), false)
+    let trigger = server.getByRole('button', { name: 'Used 1 more source' })
+    assert.equal(await trigger.getAttribute('aria-expanded'), 'false')
+  })
+
+  it('in right-to-left text, put the globe right of the title and mirror the arrow left of a link', async (t) => {
+    let { page } = await open(t)
+    let trigger = page.getByRole('button', { name: 'المصادر المستخدمة: 2' })
+    let box = (await trigger.boundingBox())!
+    let globe = (await trigger.locator('svg').boundingBox())!
+    assert.ok(globe.x + globe.width / 2 > box.x + box.width / 2, 'the globe starts the row, on the right')
+
+    let link = page.getByRole('link', { name: 'تثبيت المشروع' })
+    let line = (await link.boundingBox())!
+    let arrow = link.locator('svg')
+    let end = (await arrow.boundingBox())!
+    assert.ok(end.x + end.width / 2 < line.x + line.width / 2, 'the arrow ends the link, on the left')
+    assert.equal(await arrow.evaluate((node) => getComputedStyle(node).transform), 'matrix(-1, 0, 0, 1, 0, 0)')
   })
 })
 

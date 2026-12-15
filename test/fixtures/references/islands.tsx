@@ -17,9 +17,10 @@ import {
 } from '../../../registry/examples/file-tree.tsx'
 import type { FileTreeNode } from '../../../registry/examples/file-tree.tsx'
 import { inlineCitation } from '../../../registry/examples/inline-citation.tsx'
-import { SourceList } from '../../../registry/examples/sources.tsx'
+import { ArrowUpRightIcon, GlobeIcon, SourcesExample, sources } from '../../../registry/examples/sources.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
+import { collapsible } from '#remixcn/ui/collapsible.tsx'
 import { hoverCard } from '#remixcn/ui/hover-card.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -225,8 +226,7 @@ export const ControlledFileTree = clientEntry(import.meta.url, function Controll
 /** Sources whose URLs come from anywhere: only http and https become links, and markup stays text. */
 export const UnsafeSources = clientEntry(import.meta.url, function UnsafeSources() {
   return () => (
-    <SourceList
-      defaultOpen
+    <SourcesExample
       sources={[
         { url: 'javascript:alert(document.domain)', title: 'A script link' },
         { url: 'data:text/html,<b>hi</b>', title: 'A data link' },
@@ -323,14 +323,30 @@ export const RightToLeft = clientEntry(import.meta.url, function RightToLeft() {
           <FileTreeItems nodes={arabicFiles} />
         </ul>
       </fileTree.Context>
-      <SourceList
-        defaultOpen
-        title={(count) => `المصادر المستخدمة: ${count}`}
-        sources={[
-          { url: 'https://docs.example.com/ar/install', title: 'تثبيت المشروع' },
-          { url: 'https://www.example.net/ar/cli' },
-        ]}
-      />
+      <collapsible.Context defaultOpen>
+        <div>
+          <button mix={[sources.trigger({ count: 2 }), collapsible.trigger()]}>
+            <GlobeIcon />
+            المصادر المستخدمة: 2
+          </button>
+          <ul mix={[sources.content(), collapsible.panel()]}>
+            <li>
+              <a href="https://docs.example.com/ar/install" target="_blank" rel="noreferrer" mix={sources.source()}>
+                تثبيت المشروع
+                <span mix={hiddenStyles}> (يفتح في علامة تبويب جديدة)</span>
+                <ArrowUpRightIcon />
+              </a>
+            </li>
+            <li>
+              <a href="https://www.example.net/ar/cli" target="_blank" rel="noreferrer" mix={sources.source()}>
+                example.net
+                <span mix={hiddenStyles}> (يفتح في علامة تبويب جديدة)</span>
+                <ArrowUpRightIcon />
+              </a>
+            </li>
+          </ul>
+        </div>
+      </collapsible.Context>
     </div>
   )
 })

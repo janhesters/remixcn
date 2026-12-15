@@ -1,0 +1,8 @@
+{
+  "name": "sources-mixins",
+  "type": "registry:lib",
+  "title": "Sources mixins",
+  "description": "The sources mixins that Sources exposes: a row's trigger and its list of links on Trace, beside Collapsible's roles, and the look of each link, with safe URL helpers.",
+  "registryDependencies": ["@remixcn/styles", "@remixcn/trace-mixins"],
+  "files": [{ "path": "registry/lib/sources-mixins.ts", "type": "registry:lib", "target": "@lib/sources-mixins.ts" }]
+}
