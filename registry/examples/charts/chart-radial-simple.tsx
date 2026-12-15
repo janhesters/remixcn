@@ -9,7 +9,7 @@ import type { Handle } from 'remix/component'
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
-import { ChartContainer, ChartTooltip, ChartTooltipContent, RadialBar, RadialBarChart } from '#remixcn/ui/chart.tsx'
+import { chart, ChartTooltipContent, RadialBar, RadialBarChart } from '#remixcn/ui/chart.tsx'
 import type { ChartConfig } from '#remixcn/ui/chart.tsx'
 
 const chartData = [
@@ -82,12 +82,16 @@ export const ChartRadialSimple = clientEntry(import.meta.url, function ChartRadi
         <CardDescription>January - June 2024</CardDescription>
       </CardHeader>
       <CardContent mix={contentStyles}>
-        <ChartContainer config={chartConfig} mix={containerStyles}>
-          <RadialBarChart data={chartData} innerRadius={30} outerRadius={110} aria-labelledby={`${handle.id}-title`}>
-            <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel nameKey="browser" />} />
-            <RadialBar dataKey="visitors" nameKey="browser" background />
-          </RadialBarChart>
-        </ChartContainer>
+        <chart.Context config={chartConfig}>
+          <div mix={[chart.container(), containerStyles]}>
+            <RadialBarChart data={chartData} innerRadius={30} outerRadius={110} aria-labelledby={`${handle.id}-title`}>
+              <div mix={chart.tooltip({ cursor: false })}>
+                <ChartTooltipContent hideLabel nameKey="browser" />
+              </div>
+              <RadialBar dataKey="visitors" nameKey="browser" background />
+            </RadialBarChart>
+          </div>
+        </chart.Context>
       </CardContent>
       <CardFooter mix={footerStyles}>
         <div mix={trendStyles}>

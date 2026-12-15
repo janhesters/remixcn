@@ -1,4 +1,5 @@
 import { renderToString } from 'remix/component/server'
+import { css } from 'remix/component'
 import type { RemixNode } from 'remix/component'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
@@ -12,11 +13,10 @@ import {
   CartesianGrid,
   Cell,
   ChartCenterLabel,
-  ChartContainer,
   ChartError,
   ChartLegend,
   ChartLegendContent,
-  ChartTooltip,
+  chart,
   ChartTooltipContent,
   chartStyle,
   curvePath,
@@ -59,8 +59,12 @@ const config = {
   mobile: { label: 'Mobile', theme: { light: '#2563eb', dark: 'oklch(0.7 0.1 250)' } },
 } satisfies ChartConfig
 
-function chart(node: RemixNode, chartConfig: ChartConfig = config) {
-  return renderToString(<ChartContainer config={chartConfig}>{node}</ChartContainer>)
+function renderChart(node: RemixNode, chartConfig: ChartConfig = config) {
+  return renderToString(
+    <chart.Context config={chartConfig}>
+      <div mix={chart.container()}>{node}</div>
+    </chart.Context>,
+  )
 }
 
 /** Reads the numbers of an SVG path. */
@@ -300,14 +304,16 @@ describe('chart colors and styles', () => {
   })
 })
 
-describe('ChartContainer on the server', () => {
+describe('chart.Context and chart.container() on the server', () => {
   it('sets the colors as CSS variables on its box, keeps a caller id and style, and names the chart for its styles', async () => {
     let html = await renderToString(
-      <ChartContainer config={config} id="visits" style={{ maxHeight: '250px' }}>
-        <BarChart data={visits}>
-          <Bar dataKey="desktop" />
-        </BarChart>
-      </ChartContainer>,
+      <chart.Context config={config}>
+        <div id="visits" style={{ maxHeight: '250px' }} mix={chart.container()}>
+          <BarChart data={visits}>
+            <Bar dataKey="desktop" />
+          </BarChart>
+        </div>
+      </chart.Context>,
     )
     let box = attributes(html, 'slot:chart')
     assert.equal(box.get('data-chart'), 'chart-visits')
@@ -317,9 +323,31 @@ describe('ChartContainer on the server', () => {
     assert.match(box.get('style') ?? '', /max-height: 250px/)
   })
 
+  // Regression: the mixins' own rules ranked after the caller's, so a square chart drew at 16 by 9;
+  // https://github.com/janhesters/remixcn/pull/1340#pullrequestreview-6343422484
+  it('ranks its box and the tooltip’s before the styles that follow them in the caller’s mix', async () => {
+    let html = await renderToString(
+      <chart.Context config={config}>
+        <div mix={[chart.container(), css({ aspectRatio: '1' })]}>
+          <BarChart data={visits}>
+            <Bar dataKey="desktop" />
+            <div mix={[chart.tooltip(), css({ maxWidth: '12rem' })]} />
+          </BarChart>
+        </div>
+      </chart.Context>,
+    )
+    let ranked = (first: RegExp, second: RegExp) => {
+      assert.match(html, first)
+      assert.match(html, second)
+      assert.ok(html.search(first) < html.search(second), `${first} must come before ${second}`)
+    }
+    ranked(/aspect-ratio: 16 \/ 9/, /aspect-ratio: 1;/)
+    ranked(/max-width: 100%;[^}]*translate/, /max-width: 12rem/)
+  })
+
   it('fails with a ChartError for a color that could inject CSS, before anything renders', async () => {
     await rejectsWith(
-      chart(
+      renderChart(
         <BarChart data={visits}>
           <Bar dataKey="desktop" />
         </BarChart>,
@@ -343,13 +371,15 @@ describe('BarChart on the server', () => {
       />
       <Bar dataKey="desktop" radius={4} />
       <Bar dataKey="mobile" radius={4} />
-      <ChartTooltip content={<ChartTooltipContent indicator="dashed" />} />
+      <div mix={chart.tooltip()}>
+        <ChartTooltipContent indicator="dashed" />
+      </div>
       <ChartLegend content={<ChartLegendContent />} />
     </BarChart>
   )
 
   it('draws every bar at the initial dimension, scaled to fit, before it measures', async () => {
-    let html = await chart(barChart)
+    let html = await renderChart(barChart)
     let svg = attributes(html, 'svg')
     assert.equal(svg.get('viewBox'), '0 0 320 200')
     assert.equal(svg.get('width'), '100%')
@@ -375,7 +405,7 @@ describe('BarChart on the server', () => {
   })
 
   it('labels the categories with the formatter and draws the grid lines at the value ticks', async () => {
-    let html = await chart(barChart)
+    let html = await renderChart(barChart)
     let axis = html.slice(html.indexOf('data-slot="chart-x-axis"'))
     assert.deepEqual(tags(axis.slice(0, axis.indexOf('</g></g>') + 8), 'text').length, 6)
     assert.match(text(html), /JanFebMarAprMayJun/)
@@ -387,7 +417,7 @@ describe('BarChart on the server', () => {
   })
 
   it('describes the data in a summary and a table for assistive technology, and names the chart', async () => {
-    let html = await chart(barChart)
+    let html = await renderChart(barChart)
     let surface = attributes(html, 'slot:chart-surface')
     assert.equal(surface.get('role'), 'img')
     assert.equal(surface.get('aria-label'), 'Bar chart')
@@ -409,12 +439,14 @@ describe('BarChart on the server', () => {
 
   it('takes the caller’s name, summary and number format', async () => {
     let html = await renderToString(
-      <ChartContainer config={config} locale="de-CH">
-        <BarChart data={[{ month: 'Januar', desktop: 12486 }]} aria-label="Besuche" summary="Besuche im Januar.">
-          <XAxis dataKey="month" />
-          <Bar dataKey="desktop" />
-        </BarChart>
-      </ChartContainer>,
+      <chart.Context config={config} locale="de-CH">
+        <div mix={chart.container()}>
+          <BarChart data={[{ month: 'Januar', desktop: 12486 }]} aria-label="Besuche" summary="Besuche im Januar.">
+            <XAxis dataKey="month" />
+            <Bar dataKey="desktop" />
+          </BarChart>
+        </div>
+      </chart.Context>,
     )
     assert.equal(attributes(html, 'slot:chart-surface').get('aria-label'), 'Besuche')
     assert.match(text(html), /Besuche im Januar\./)
@@ -422,7 +454,7 @@ describe('BarChart on the server', () => {
   })
 
   it('lists the legend’s labels from the config, with a swatch for each series', async () => {
-    let html = await chart(barChart)
+    let html = await renderChart(barChart)
     let legend = html.slice(html.indexOf('<div data-slot="chart-legend"'))
     assert.match(text(legend.slice(0, legend.indexOf('</ul>'))), /^DesktopMobile$/)
     let swatches = tags(legend, 'span').filter((tag) => tag.attributes.get('data-slot') === 'chart-legend-swatch')
@@ -431,13 +463,17 @@ describe('BarChart on the server', () => {
     assert.equal(swatches[0].attributes.get('aria-hidden'), 'true')
   })
 
-  it('renders no tooltip on the server', async () => {
-    let html = await chart(barChart)
-    assert.ok(!html.includes('chart-tooltip'))
+  it('renders the tooltip host closed, hidden and empty on the server', async () => {
+    let html = await renderChart(barChart)
+    let tooltip = attributes(html, 'slot:chart-tooltip')
+    assert.equal(tooltip.get('aria-hidden'), 'true')
+    assert.ok(tooltip.has('data-closed'))
+    assert.ok(!tooltip.has('data-open'))
+    assert.ok(!html.includes('chart-tooltip-content'))
   })
 
   it('stacks bars that share a stack id, with negative values below zero', async () => {
-    let html = await chart(
+    let html = await renderChart(
       <BarChart
         data={[
           { month: 'January', desktop: 100, mobile: 50 },
@@ -458,7 +494,7 @@ describe('BarChart on the server', () => {
   })
 
   it('prints each value at the end of its bar, beyond zero on either side, or inside it', async () => {
-    let html = await chart(
+    let html = await renderChart(
       <BarChart data={[{ desktop: 120 }, { desktop: -80 }]} valueFormatter={(value) => `${value} k`}>
         <Bar dataKey="desktop" label />
       </BarChart>,
@@ -472,7 +508,7 @@ describe('BarChart on the server', () => {
     assert.equal(labels[1].attributes.get('dominant-baseline'), 'hanging')
     assert.match(text(html), /120 k-80 k/, 'as the tooltip reads them')
 
-    let inside = await chart(
+    let inside = await renderChart(
       <BarChart data={[{ desktop: 120 }]}>
         <Bar dataKey="desktop" label={{ position: 'inside', formatter: (value) => `${value}!` }} />
       </BarChart>,
@@ -484,7 +520,7 @@ describe('BarChart on the server', () => {
   })
 
   it('draws nothing for zeros and missing values, and still lists them', async () => {
-    let html = await chart(
+    let html = await renderChart(
       <BarChart data={[{ month: 'January', desktop: 0 }, { month: 'February', desktop: null }, { month: 'March' }]}>
         <XAxis dataKey="month" />
         <YAxis />
@@ -498,7 +534,7 @@ describe('BarChart on the server', () => {
   })
 
   it('says when there is no data, and offers no table', async () => {
-    let html = await chart(
+    let html = await renderChart(
       <BarChart data={[]} emptyLabel="Keine Daten">
         <XAxis dataKey="month" />
         <Bar dataKey="desktop" />
@@ -511,7 +547,7 @@ describe('BarChart on the server', () => {
   })
 
   it('reverses the categories for right-to-left text', async () => {
-    let html = await chart(
+    let html = await renderChart(
       <BarChart data={visits}>
         <XAxis dataKey="month" reversed />
         <Bar dataKey="desktop" />
@@ -522,7 +558,7 @@ describe('BarChart on the server', () => {
   })
 
   it('keeps the series in their order within each category along a reversed axis, as Recharts does', async () => {
-    let html = await chart(
+    let html = await renderChart(
       <BarChart data={visits}>
         <XAxis dataKey="month" reversed />
         <Bar dataKey="desktop" />
@@ -536,7 +572,7 @@ describe('BarChart on the server', () => {
 
   it('skips category labels that would overlap, keeping the last', async () => {
     let months = Array.from({ length: 24 }, (_, index) => ({ month: `Month number ${index + 1}`, desktop: index }))
-    let html = await chart(
+    let html = await renderChart(
       <BarChart data={months}>
         <XAxis dataKey="month" />
         <Bar dataKey="desktop" />
@@ -550,7 +586,7 @@ describe('BarChart on the server', () => {
 
   it('moves the last label inside the chart, as Recharts does, and leaves out a label that would cross its start', async () => {
     let days = Array.from({ length: 30 }, (_, index) => ({ day: `Day ${index + 1}`, desktop: index }))
-    let html = await chart(
+    let html = await renderChart(
       <AreaChart data={days}>
         <XAxis dataKey="day" />
         <Area dataKey="desktop" />
@@ -573,7 +609,7 @@ describe('BarChart on the server', () => {
     let labelsOf = async (gap?: number) =>
       textTags(
         fromSlot(
-          await chart(
+          await renderChart(
             <BarChart data={days}>
               <XAxis dataKey="day" tickLine={false} minTickGap={gap} />
               <Bar dataKey="desktop" />
@@ -602,7 +638,7 @@ describe('BarChart on the server', () => {
     let labelsOf = async (interval: 'preserveEnd' | 'preserveStart', reversed: boolean) =>
       textTags(
         fromSlot(
-          await chart(
+          await renderChart(
             <AreaChart data={days}>
               <XAxis dataKey="day" interval={interval} minTickGap={12} reversed={reversed} />
               <Area dataKey="desktop" />
@@ -644,16 +680,20 @@ describe('BarChart on the server', () => {
   it('gives each chart its own ids, so several on a page keep their descriptions apart', async () => {
     let html = await renderToString(
       <>
-        <ChartContainer config={config}>
-          <BarChart data={visits}>
-            <Bar dataKey="desktop" />
-          </BarChart>
-        </ChartContainer>
-        <ChartContainer config={config}>
-          <LineChart data={visits}>
-            <Line dataKey="desktop" />
-          </LineChart>
-        </ChartContainer>
+        <chart.Context config={config}>
+          <div mix={chart.container()}>
+            <BarChart data={visits}>
+              <Bar dataKey="desktop" />
+            </BarChart>
+          </div>
+        </chart.Context>
+        <chart.Context config={config}>
+          <div mix={chart.container()}>
+            <LineChart data={visits}>
+              <Line dataKey="desktop" />
+            </LineChart>
+          </div>
+        </chart.Context>
       </>,
     )
     let ids = tags(html, 'p').map((tag) => tag.attributes.get('id'))
@@ -664,7 +704,7 @@ describe('BarChart on the server', () => {
   })
 
   it('writes labels from the data and config as text, never as markup', async () => {
-    let html = await chart(
+    let html = await renderChart(
       <BarChart data={[{ month: '<img src=x onerror=alert(1)>', desktop: 1 }]}>
         <XAxis dataKey="month" />
         <Bar dataKey="desktop" />
@@ -681,7 +721,7 @@ describe('chart data checks', () => {
   it('throws a ChartError for values whose range overflows, instead of hanging the render', async () => {
     let started = performance.now()
     await rejectsWith(
-      chart(
+      renderChart(
         <BarChart data={[{ desktop: -1e308 }, { desktop: 1e308 }]}>
           <Bar dataKey="desktop" />
         </BarChart>,
@@ -689,7 +729,7 @@ describe('chart data checks', () => {
       /can't divide/,
     )
     await rejectsWith(
-      chart(
+      renderChart(
         <BarChart data={[{ desktop: 1e308, mobile: 1e308 }]}>
           <Bar dataKey="desktop" stackId="a" />
           <Bar dataKey="mobile" stackId="a" />
@@ -698,7 +738,7 @@ describe('chart data checks', () => {
       /finite/,
     )
     await rejectsWith(
-      chart(
+      renderChart(
         <BarChart data={visits}>
           <YAxis domain={[-1e308, 1e308]} />
           <Bar dataKey="desktop" />
@@ -717,19 +757,19 @@ describe('chart data checks', () => {
 
   it('throws a ChartError naming the row for a value that is not a finite number', async () => {
     await rejectsWith(
-      chart(barOf([{ desktop: 1 }, { desktop: Number.NaN }])),
+      renderChart(barOf([{ desktop: 1 }, { desktop: Number.NaN }])),
       /"desktop" in row 2 must be a finite number/,
     )
-    await rejectsWith(chart(barOf([{ desktop: Infinity }])), /row 1/)
-    await rejectsWith(chart(barOf([{ desktop: '186' }])), /not "186"/)
+    await rejectsWith(renderChart(barOf([{ desktop: Infinity }])), /row 1/)
+    await rejectsWith(renderChart(barOf([{ desktop: '186' }])), /not "186"/)
   })
 
   it('throws for data that is not rows, keys it could not name and series that share a key', async () => {
-    await rejectsWith(chart(barOf('rows')), /needs data as an array of rows/)
-    await rejectsWith(chart(barOf([1, 2])), /Row 1 of the chart data must be an object/)
-    await rejectsWith(chart(barOf([{ 'desk top': 1 }], 'desk top')), /only letters, digits/)
+    await rejectsWith(renderChart(barOf('rows')), /needs data as an array of rows/)
+    await rejectsWith(renderChart(barOf([1, 2])), /Row 1 of the chart data must be an object/)
+    await rejectsWith(renderChart(barOf([{ 'desk top': 1 }], 'desk top')), /only letters, digits/)
     await rejectsWith(
-      chart(
+      renderChart(
         <BarChart data={visits}>
           <Bar dataKey="desktop" />
           <Line dataKey="desktop" />
@@ -741,7 +781,7 @@ describe('chart data checks', () => {
 
   it('refuses negative values where the chart draws from zero up', async () => {
     await rejectsWith(
-      chart(
+      renderChart(
         <PieChart>
           <Pie
             data={[
@@ -755,7 +795,7 @@ describe('chart data checks', () => {
       /A pie chart draws values from 0 up, so "value" in row 2 can't be -1/,
     )
     await rejectsWith(
-      chart(
+      renderChart(
         <RadarChart data={[{ month: 'a', desktop: -2 }]}>
           <Radar dataKey="desktop" />
         </RadarChart>,
@@ -763,7 +803,7 @@ describe('chart data checks', () => {
       /A radar chart/,
     )
     await rejectsWith(
-      chart(
+      renderChart(
         <RadialBarChart data={[{ name: 'a', visitors: -2 }]}>
           <RadialBar dataKey="visitors" />
         </RadialBarChart>,
@@ -774,7 +814,7 @@ describe('chart data checks', () => {
 
   it('throws for a color in the data or a prop that it could not write safely', async () => {
     await rejectsWith(
-      chart(
+      renderChart(
         <PieChart>
           <Pie data={[{ name: 'a', value: 3, fill: 'url(https://example.com/a)' }]} dataKey="value" />
         </PieChart>,
@@ -782,7 +822,7 @@ describe('chart data checks', () => {
       /must be a CSS color/,
     )
     await rejectsWith(
-      chart(
+      renderChart(
         <BarChart data={visits}>
           <Bar dataKey="desktop" fill="red;}" />
         </BarChart>,
@@ -794,7 +834,7 @@ describe('chart data checks', () => {
 
 describe('LineChart and AreaChart on the server', () => {
   it('runs a line from edge to edge through every value, and breaks it at a missing one', async () => {
-    let html = await chart(
+    let html = await renderChart(
       <LineChart
         data={[{ desktop: 1 }, { desktop: 3 }, { desktop: null }, { desktop: 2 }, { desktop: 4 }]}
         margin={{ left: 12, right: 12 }}
@@ -813,7 +853,7 @@ describe('LineChart and AreaChart on the server', () => {
   })
 
   it('draws a dot at each value unless told otherwise', async () => {
-    let html = await chart(
+    let html = await renderChart(
       <LineChart data={visits}>
         <Line dataKey="desktop" />
         <Line dataKey="mobile" dot={false} />
@@ -823,7 +863,7 @@ describe('LineChart and AreaChart on the server', () => {
   })
 
   it('stacks areas on the series below, closing each down to its base', async () => {
-    let html = await chart(
+    let html = await renderChart(
       <AreaChart data={visits}>
         <XAxis dataKey="month" />
         <Area dataKey="mobile" stackId="a" type="natural" />
@@ -841,7 +881,7 @@ describe('LineChart and AreaChart on the server', () => {
   })
 
   it('reaches below zero for negative values, with the area closed at zero', async () => {
-    let html = await chart(
+    let html = await renderChart(
       <AreaChart data={[{ desktop: -20 }, { desktop: 40 }]}>
         <YAxis />
         <Area dataKey="desktop" />
@@ -867,7 +907,7 @@ describe('PieChart on the server', () => {
   } satisfies ChartConfig
 
   it('draws a slice per row, sized by its share, with the center label', async () => {
-    let html = await chart(
+    let html = await renderChart(
       <PieChart>
         <Pie data={browsers} dataKey="visitors" nameKey="browser" innerRadius={60} />
         <ChartCenterLabel value="762" caption="Visitors" />
@@ -888,7 +928,7 @@ describe('PieChart on the server', () => {
   })
 
   it('shares out values whose sum a number can’t hold', async () => {
-    let html = await chart(
+    let html = await renderChart(
       <PieChart>
         <Pie
           data={[
@@ -909,7 +949,7 @@ describe('PieChart on the server', () => {
   })
 
   it('draws an empty track when every slice is zero', async () => {
-    let html = await chart(
+    let html = await renderChart(
       <PieChart>
         <Pie data={browsers.map((row) => ({ ...row, visitors: 0 }))} dataKey="visitors" nameKey="browser" />
       </PieChart>,
@@ -922,7 +962,7 @@ describe('PieChart on the server', () => {
 
 describe('RadarChart and RadialBarChart on the server', () => {
   it('draws a polygon per series through the spokes, with rings at the value ticks', async () => {
-    let html = await chart(
+    let html = await renderChart(
       <RadarChart data={visits}>
         <PolarAngleAxis dataKey="month" />
         <PolarGrid />
@@ -939,7 +979,7 @@ describe('RadarChart and RadialBarChart on the server', () => {
   })
 
   it('draws a ring per row along its value’s angle, the largest to the end angle, over a track', async () => {
-    let html = await chart(
+    let html = await renderChart(
       <RadialBarChart
         data={[
           { browser: 'safari', visitors: 1260 },
@@ -997,7 +1037,7 @@ describe('ChartTooltipContent and ChartLegendContent on the server', () => {
   }))
 
   it('takes the label and names from the config through labelKey and nameKey, as shadcn documents', async () => {
-    let html = await chart(
+    let html = await renderChart(
       <ChartTooltipContent active payload={items} labelKey="visitors" nameKey="browser" />,
       browserConfig,
     )
@@ -1006,10 +1046,13 @@ describe('ChartTooltipContent and ChartLegendContent on the server', () => {
 
   it('reads a category label from the config, formats it and the values, or hides the label', async () => {
     let row = [{ dataKey: 'desktop', name: 'desktop', value: 1234.5, color: 'red', payload: {} }]
-    assert.equal(text(await chart(<ChartTooltipContent active label="month" payload={row} />)), 'MonthDesktop1,234.5')
+    assert.equal(
+      text(await renderChart(<ChartTooltipContent active label="month" payload={row} />)),
+      'MonthDesktop1,234.5',
+    )
     assert.equal(
       text(
-        await chart(
+        await renderChart(
           <ChartTooltipContent
             active
             label="January"
@@ -1022,32 +1065,32 @@ describe('ChartTooltipContent and ChartLegendContent on the server', () => {
       'In Januarydesktop=1234.5',
     )
     assert.equal(
-      text(await chart(<ChartTooltipContent active hideLabel label="January" payload={row} />)),
+      text(await renderChart(<ChartTooltipContent active hideLabel label="January" payload={row} />)),
       'Desktop1,234.5',
     )
-    assert.equal(await chart(<ChartTooltipContent active={false} label="January" payload={row} />).then(text), '')
+    assert.equal(await renderChart(<ChartTooltipContent active={false} label="January" payload={row} />).then(text), '')
   })
 
   it('draws each indicator, nests the label beside one value, and hides the indicator on request', async () => {
     let row = [{ dataKey: 'desktop', name: 'desktop', value: 1, color: 'red', payload: {} }]
     for (let indicator of ['dot', 'line', 'dashed'] as const) {
-      let html = await chart(<ChartTooltipContent active label="January" payload={row} indicator={indicator} />)
+      let html = await renderChart(<ChartTooltipContent active label="January" payload={row} indicator={indicator} />)
       let swatch = attributes(html, 'slot:chart-tooltip-indicator')
       assert.equal(swatch.get('data-indicator'), indicator)
       assert.equal(swatch.has('data-nested'), indicator !== 'dot', indicator)
       assert.match(swatch.get('style') ?? '', /--color-bg: red/)
     }
-    let hidden = await chart(<ChartTooltipContent active hideIndicator label="January" payload={row} />)
+    let hidden = await renderChart(<ChartTooltipContent active hideIndicator label="January" payload={row} />)
     assert.ok(!hidden.includes('chart-tooltip-indicator'))
-    let one = await chart(<ChartTooltipContent active color="var(--chart-5)" label="January" payload={row} />)
+    let one = await renderChart(<ChartTooltipContent active color="var(--chart-5)" label="January" payload={row} />)
     assert.match(attributes(one, 'slot:chart-tooltip-indicator').get('style') ?? '', /--color-bg: var\(--chart-5\)/)
-    await rejectsWith(chart(<ChartTooltipContent active color="red;" payload={row} />), /tooltip color/)
+    await rejectsWith(renderChart(<ChartTooltipContent active color="red;" payload={row} />), /tooltip color/)
     let injected = [{ ...row[0], color: 'red; background: url(https://example.com/x)' }]
     await rejectsWith(
-      chart(<ChartTooltipContent active payload={injected} />),
+      renderChart(<ChartTooltipContent active payload={injected} />),
       /color of "desktop" must be a CSS color/,
     )
-    await rejectsWith(chart(<ChartLegendContent payload={injected} />), /color of "desktop" must be a CSS color/)
+    await rejectsWith(renderChart(<ChartLegendContent payload={injected} />), /color of "desktop" must be a CSS color/)
   })
 
   it('shows a config icon in place of the swatch, unless the legend hides it', async () => {
@@ -1056,13 +1099,18 @@ describe('ChartTooltipContent and ChartLegendContent on the server', () => {
     }
     let iconConfig = { desktop: { label: 'Desktop', icon: MonitorIcon, color: 'red' } } satisfies ChartConfig
     let row = [{ dataKey: 'desktop', name: 'desktop', value: 1, color: 'red', payload: {} }]
-    assert.match(await chart(<ChartTooltipContent active payload={row} />, iconConfig), /data-icon-test="monitor"/)
-    assert.match(await chart(<ChartLegendContent payload={row} />, iconConfig), /data-icon-test="monitor"/)
-    assert.ok(!(await chart(<ChartLegendContent hideIcon payload={row} />, iconConfig)).includes('data-icon-test'))
+    assert.match(
+      await renderChart(<ChartTooltipContent active payload={row} />, iconConfig),
+      /data-icon-test="monitor"/,
+    )
+    assert.match(await renderChart(<ChartLegendContent payload={row} />, iconConfig), /data-icon-test="monitor"/)
+    assert.ok(
+      !(await renderChart(<ChartLegendContent hideIcon payload={row} />, iconConfig)).includes('data-icon-test'),
+    )
   })
 
   it('names pie legend items from the config by the slice names', async () => {
-    let html = await chart(
+    let html = await renderChart(
       <PieChart>
         <Pie data={browsers} dataKey="visitors" nameKey="browser" />
         <ChartLegend content={<ChartLegendContent nameKey="browser" />} />
@@ -1076,7 +1124,7 @@ describe('ChartTooltipContent and ChartLegendContent on the server', () => {
 
 describe('chart text and sizes on the server', () => {
   it('formats the table and summary with valueFormatter', async () => {
-    let html = await chart(
+    let html = await renderChart(
       <BarChart data={visits.slice(0, 2)} valueFormatter={(value, key) => `${key}:${value.toFixed(1)}`}>
         <XAxis dataKey="month" />
         <Bar dataKey="desktop" />
@@ -1089,11 +1137,13 @@ describe('chart text and sizes on the server', () => {
 
   it('shrinks radii in pixels that don’t fit, keeping a ring for a donut', async () => {
     let html = await renderToString(
-      <ChartContainer config={{}} initialDimension={{ width: 100, height: 100 }}>
-        <PieChart>
-          <Pie data={[{ name: 'a', value: 1 }]} dataKey="value" innerRadius={60} outerRadius={120} />
-        </PieChart>
-      </ChartContainer>,
+      <chart.Context config={{}} initialDimension={{ width: 100, height: 100 }}>
+        <div mix={chart.container()}>
+          <PieChart>
+            <Pie data={[{ name: 'a', value: 1 }]} dataKey="value" innerRadius={60} outerRadius={120} />
+          </PieChart>
+        </div>
+      </chart.Context>,
     )
     let slice = tags(html, 'path').find((tag) => tag.attributes.has('data-index'))!
     let points = vertices(slice.attributes.get('d') ?? '')
@@ -1105,11 +1155,13 @@ describe('chart text and sizes on the server', () => {
     )
 
     let tight = await renderToString(
-      <ChartContainer config={{}} initialDimension={{ width: 100, height: 100 }}>
-        <PieChart>
-          <Pie data={[{ name: 'a', value: 1 }]} dataKey="value" innerRadius={60} />
-        </PieChart>
-      </ChartContainer>,
+      <chart.Context config={{}} initialDimension={{ width: 100, height: 100 }}>
+        <div mix={chart.container()}>
+          <PieChart>
+            <Pie data={[{ name: 'a', value: 1 }]} dataKey="value" innerRadius={60} />
+          </PieChart>
+        </div>
+      </chart.Context>,
     )
     let ring = tags(tight, 'path').find((tag) => tag.attributes.has('data-index'))!
     let ringRadii = vertices(ring.attributes.get('d') ?? '').map(([x, y]) => Math.round(Math.hypot(x - 50, y - 50)))
@@ -1123,7 +1175,7 @@ describe('chart text and sizes on the server', () => {
 
 describe('opt-in chart layouts and parts on the server', () => {
   it('lays bars along a value axis across and the categories down the side in a vertical layout', async () => {
-    let html = await chart(
+    let html = await renderChart(
       <BarChart data={visits} layout="vertical">
         <YAxis dataKey="month" tickFormatter={(value) => String(value).slice(0, 3)} />
         <Bar dataKey="desktop" radius={5} />
@@ -1144,7 +1196,7 @@ describe('opt-in chart layouts and parts on the server', () => {
       { month: 'January', visitors: 186 },
       { month: 'February', visitors: -205 },
     ]
-    let html = await chart(
+    let html = await renderChart(
       <BarChart data={rows}>
         <Bar dataKey="visitors">
           {rows.map((row) => (
@@ -1159,7 +1211,7 @@ describe('opt-in chart layouts and parts on the server', () => {
       ['var(--chart-1)', 'var(--chart-2)'],
     )
 
-    let fills = await chart(
+    let fills = await renderChart(
       <BarChart
         data={[
           { browser: 'chrome', visitors: 275, fill: 'var(--color-chrome)' },
@@ -1175,7 +1227,7 @@ describe('opt-in chart layouts and parts on the server', () => {
       ['var(--color-chrome)', 'var(--color-visitors)'],
     )
     await rejectsWith(
-      chart(
+      renderChart(
         <BarChart data={[{ month: 'January', visitors: 1 }]}>
           <Bar dataKey="visitors">
             <Cell fill="red;background:url(x)" />
@@ -1187,7 +1239,7 @@ describe('opt-in chart layouts and parts on the server', () => {
   })
 
   it('draws each month’s shares in an expanded stack, so the top series always reaches the top', async () => {
-    let html = await chart(
+    let html = await renderChart(
       <AreaChart data={visits} stackOffset="expand">
         <Area dataKey="mobile" stackId="a" type="linear" />
         <Area dataKey="desktop" stackId="a" type="linear" />
@@ -1217,8 +1269,12 @@ describe('opt-in chart layouts and parts on the server', () => {
     )
     let html = await renderToString(
       <>
-        <ChartContainer config={config}>{gradientChart}</ChartContainer>
-        <ChartContainer config={config}>{gradientChart}</ChartContainer>
+        <chart.Context config={config}>
+          <div mix={chart.container()}>{gradientChart}</div>
+        </chart.Context>
+        <chart.Context config={config}>
+          <div mix={chart.container()}>{gradientChart}</div>
+        </chart.Context>
       </>,
     )
     let ids = tags(html, 'linearGradient').map((tag) => tag.attributes.get('id') ?? '')
@@ -1242,7 +1298,7 @@ describe('opt-in chart layouts and parts on the server', () => {
 
   it('throws a ChartError for a gradient it doesn’t have, or a stop color it couldn’t write safely', async () => {
     await rejectsWith(
-      chart(
+      renderChart(
         <AreaChart data={visits}>
           <Area dataKey="desktop" fill="url(#missing)" />
         </AreaChart>,
@@ -1250,7 +1306,7 @@ describe('opt-in chart layouts and parts on the server', () => {
       /missing/,
     )
     await rejectsWith(
-      chart(
+      renderChart(
         <AreaChart data={visits}>
           <Area dataKey="desktop" fill="url(https://example.com/x.svg#a)" />
         </AreaChart>,
@@ -1258,7 +1314,7 @@ describe('opt-in chart layouts and parts on the server', () => {
       /must be a CSS color/,
     )
     await rejectsWith(
-      chart(
+      renderChart(
         <AreaChart data={visits}>
           <LinearGradient id="fill" stops={[{ offset: 0, color: 'red;}body{color:red' }]} />
           <Area dataKey="desktop" fill="url(#fill)" />
@@ -1269,7 +1325,7 @@ describe('opt-in chart layouts and parts on the server', () => {
   })
 
   it('prints a label list at each bar, inside or beyond its end, and below a bar under zero', async () => {
-    let html = await chart(
+    let html = await renderChart(
       <BarChart data={visits} layout="vertical" margin={{ right: 40 }}>
         <YAxis dataKey="month" hide />
         <Bar dataKey="desktop">
@@ -1293,7 +1349,7 @@ describe('opt-in chart layouts and parts on the server', () => {
     })
     assert.match(lists[1], /--chart-label: var\(--foreground\)/)
 
-    let negative = await chart(
+    let negative = await renderChart(
       <BarChart
         data={[
           { month: 'January', visitors: 186 },
@@ -1317,9 +1373,9 @@ describe('opt-in chart layouts and parts on the server', () => {
     let width = (label: string) => label.length * 12 * 0.6
     let narrow = (node: RemixNode, size = { width: 120, height: 120 }) =>
       renderToString(
-        <ChartContainer config={config} initialDimension={size}>
-          {node}
-        </ChartContainer>,
+        <chart.Context config={config} initialDimension={size}>
+          <div mix={chart.container()}>{node}</div>
+        </chart.Context>,
       )
     let firstList = (html: string) => {
       let list = fromSlot(html, 'chart-label-list')
@@ -1327,7 +1383,7 @@ describe('opt-in chart layouts and parts on the server', () => {
     }
 
     // A value past the longest bar moves back onto the surface; the others stay beyond their bars.
-    let edge = await chart(
+    let edge = await renderChart(
       <BarChart data={visits} layout="vertical">
         <YAxis dataKey="month" hide />
         <Bar dataKey="desktop">
@@ -1344,7 +1400,7 @@ describe('opt-in chart layouts and parts on the server', () => {
     // the chart's start, hides.
     let ticks = textTags(
       fromSlot(
-        await chart(
+        await renderChart(
           <LineChart data={visits}>
             <XAxis dataKey="month" tickFormatter={(value) => String(value).slice(0, 3)} />
             <Line dataKey="desktop" />
@@ -1360,7 +1416,7 @@ describe('opt-in chart layouts and parts on the server', () => {
     assert.ok(Math.abs(Number(ticks.at(-1)!.attributes.get('x')) - (320 - width('Jun') / 2)) < 0.01)
 
     // Beside a Y axis, the ticks keep to the plot, clear of the Y axis's labels.
-    let withValues = await chart(
+    let withValues = await renderChart(
       <LineChart data={visits}>
         <XAxis dataKey="month" tickFormatter={(value) => String(value).slice(0, 3)} />
         <YAxis />
@@ -1417,13 +1473,15 @@ describe('opt-in chart layouts and parts on the server', () => {
       )
     let radar = (axis: RemixNode) =>
       renderToString(
-        <ChartContainer config={config} initialDimension={{ width: 200, height: 200 }}>
-          <RadarChart data={visits}>
-            <PolarGrid />
-            {axis}
-            <Radar dataKey="desktop" />
-          </RadarChart>
-        </ChartContainer>,
+        <chart.Context config={config} initialDimension={{ width: 200, height: 200 }}>
+          <div mix={chart.container()}>
+            <RadarChart data={visits}>
+              <PolarGrid />
+              {axis}
+              <Radar dataKey="desktop" />
+            </RadarChart>
+          </div>
+        </chart.Context>,
       )
     let alone = Math.max(...spokes(await radar(null)))
     let labeled = await radar(<PolarAngleAxis dataKey="month" />)
@@ -1440,12 +1498,14 @@ describe('opt-in chart layouts and parts on the server', () => {
     }
 
     let small = await renderToString(
-      <ChartContainer config={config} initialDimension={{ width: 100, height: 100 }}>
-        <RadarChart data={visits}>
-          <PolarRadiusAxis angle={90} />
-          <Radar dataKey="desktop" />
-        </RadarChart>
-      </ChartContainer>,
+      <chart.Context config={config} initialDimension={{ width: 100, height: 100 }}>
+        <div mix={chart.container()}>
+          <RadarChart data={visits}>
+            <PolarRadiusAxis angle={90} />
+            <Radar dataKey="desktop" />
+          </RadarChart>
+        </div>
+      </chart.Context>,
     )
     let ys = tags(fromSlot(small, 'chart-polar-radius-axis'), 'text').map((tag) => Number(tag.attributes.get('y')))
     assert.ok(ys.length >= 2 && ys.length < 5, String(ys))
@@ -1453,7 +1513,7 @@ describe('opt-in chart layouts and parts on the server', () => {
   })
 
   it('draws custom dots and a label above each point of a line', async () => {
-    let html = await chart(
+    let html = await renderChart(
       <LineChart data={visits} margin={{ top: 20, left: 12, right: 12 }}>
         <Line
           dataKey="desktop"
@@ -1479,7 +1539,7 @@ describe('opt-in chart layouts and parts on the server', () => {
       { browser: 'chrome', visitors: 275, fill: 'var(--color-chrome)' },
       { browser: 'safari', visitors: 200, fill: 'var(--color-safari)' },
     ]
-    let html = await chart(
+    let html = await renderChart(
       <PieChart>
         <Pie data={rows} dataKey="visitors" nameKey="browser" label />
       </PieChart>,
@@ -1488,7 +1548,7 @@ describe('opt-in chart layouts and parts on the server', () => {
     assert.match(text(fromSlot(html, 'chart-pie-label')), /^275200/)
 
     let seen: PieLabelProps[] = []
-    let custom = await chart(
+    let custom = await renderChart(
       <PieChart>
         <Pie
           data={rows}
@@ -1514,7 +1574,7 @@ describe('opt-in chart layouts and parts on the server', () => {
   })
 
   it('draws two pies as rings of their own radii, and lists both in the table', async () => {
-    let html = await chart(
+    let html = await renderChart(
       <PieChart>
         <Pie
           data={[
@@ -1549,7 +1609,7 @@ describe('opt-in chart layouts and parts on the server', () => {
   })
 
   it('prints the value ticks along the radius axis’s spoke', async () => {
-    let html = await chart(
+    let html = await renderChart(
       <RadarChart data={visits}>
         <PolarGrid />
         <Radar dataKey="desktop" />
@@ -1574,7 +1634,7 @@ describe('opt-in chart layouts and parts on the server', () => {
   })
 
   it('stacks radial bars that share a stack id end to end, with rounded corners', async () => {
-    let html = await chart(
+    let html = await renderChart(
       <RadialBarChart
         data={[{ month: 'january', desktop: 1260, mobile: 570 }]}
         endAngle={180}
@@ -1604,7 +1664,7 @@ describe('opt-in chart layouts and parts on the server', () => {
 
   it('draws a bar or slice through the caller’s shape, with Rectangle and Sector at hand', async () => {
     let barProps: BarShapeProps[] = []
-    let html = await chart(
+    let html = await renderChart(
       <BarChart data={visits}>
         <Bar
           dataKey="desktop"
@@ -1630,7 +1690,7 @@ describe('opt-in chart layouts and parts on the server', () => {
     assert.equal(shaped[0].attributes.get('stroke-dasharray'), undefined)
 
     let sectors: SectorShapeProps[] = []
-    let pie = await chart(
+    let pie = await renderChart(
       <PieChart>
         <Pie
           data={[

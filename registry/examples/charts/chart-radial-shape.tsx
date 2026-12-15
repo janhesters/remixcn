@@ -9,7 +9,7 @@ import type { Handle } from 'remix/component'
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
-import { ChartCenterLabel, ChartContainer, PolarGrid, RadialBar, RadialBarChart } from '#remixcn/ui/chart.tsx'
+import { chart, ChartCenterLabel, PolarGrid, RadialBar, RadialBarChart } from '#remixcn/ui/chart.tsx'
 import type { ChartConfig } from '#remixcn/ui/chart.tsx'
 
 const chartData = [{ browser: 'safari', visitors: 1260, fill: 'var(--color-safari)' }]
@@ -60,25 +60,27 @@ export const ChartRadialShape = clientEntry(import.meta.url, function ChartRadia
         <CardDescription>January - June 2024</CardDescription>
       </CardHeader>
       <CardContent mix={contentStyles}>
-        <ChartContainer config={chartConfig} mix={containerStyles}>
-          <RadialBarChart
-            data={chartData}
-            endAngle={100}
-            innerRadius={65}
-            outerRadius={95}
-            aria-labelledby={`${handle.id}-title`}
-          >
-            <PolarGrid
-              gridType="circle"
-              radialLines={false}
-              stroke="none"
-              polarRadius={[86, 74]}
-              fill={['var(--muted)', 'var(--background)']}
-            />
-            <RadialBar dataKey="visitors" nameKey="browser" background />
-            <ChartCenterLabel value={chartData[0]!.visitors.toLocaleString('en-US')} caption="Visitors" size="lg" />
-          </RadialBarChart>
-        </ChartContainer>
+        <chart.Context config={chartConfig}>
+          <div mix={[chart.container(), containerStyles]}>
+            <RadialBarChart
+              data={chartData}
+              endAngle={100}
+              innerRadius={65}
+              outerRadius={95}
+              aria-labelledby={`${handle.id}-title`}
+            >
+              <PolarGrid
+                gridType="circle"
+                radialLines={false}
+                stroke="none"
+                polarRadius={[86, 74]}
+                fill={['var(--muted)', 'var(--background)']}
+              />
+              <RadialBar dataKey="visitors" nameKey="browser" background />
+              <ChartCenterLabel value={chartData[0]!.visitors.toLocaleString('en-US')} caption="Visitors" size="lg" />
+            </RadialBarChart>
+          </div>
+        </chart.Context>
       </CardContent>
       <CardFooter mix={footerStyles}>
         <div mix={trendStyles}>

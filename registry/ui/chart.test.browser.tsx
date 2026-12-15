@@ -6,15 +6,17 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
+import { mountMixins } from '../../test/mixin-mount.tsx'
+
 import {
   Bar,
   BarChart,
   CartesianGrid,
   ChartCenterLabel,
-  ChartContainer,
   ChartLegend,
-  ChartTooltip,
+  chart,
   ChartTooltipContent,
+  getChartTooltip,
   Line,
   LineChart,
   Pie,
@@ -151,16 +153,145 @@ function barRects(container: HTMLElement, key: string) {
 }
 
 const barChart = (
-  <ChartContainer config={config}>
-    <BarChart data={visits}>
-      <CartesianGrid vertical={false} />
-      <XAxis dataKey="month" tickFormatter={(value) => String(value).slice(0, 3)} />
-      <ChartTooltip content={<ChartTooltipContent indicator="dashed" />} />
-      <Bar dataKey="desktop" radius={4} />
-      <Bar dataKey="mobile" radius={4} />
-    </BarChart>
-  </ChartContainer>
+  <chart.Context config={config}>
+    <div mix={chart.container()}>
+      <BarChart data={visits}>
+        <CartesianGrid vertical={false} />
+        <XAxis dataKey="month" tickFormatter={(value) => String(value).slice(0, 3)} />
+        <div mix={chart.tooltip()}>
+          <ChartTooltipContent indicator="dashed" />
+        </div>
+        <Bar dataKey="desktop" radius={4} />
+        <Bar dataKey="mobile" radius={4} />
+      </BarChart>
+    </div>
+  </chart.Context>
 )
+
+/** Your own tooltip content, which reads the row from the chart. */
+function RowName(handle: Handle) {
+  return () => {
+    let { active, label } = getChartTooltip(handle)
+    return active ? <strong data-row-name="">{String(label)}</strong> : null
+  }
+}
+
+const inBarChart = (element: RemixNode, chartConfig: ChartConfig = config) => (
+  <Box>
+    <chart.Context config={chartConfig}>
+      <div mix={chart.container()}>
+        <BarChart data={visits}>
+          <XAxis dataKey="month" />
+          {element}
+          <Bar dataKey="desktop" />
+        </BarChart>
+      </div>
+    </chart.Context>
+  </Box>
+)
+
+describe('chart.container() on a plain element', () => {
+  let ownRule = css({ outlineWidth: '3px' })
+
+  it('hydrates the server’s colors, slot and name on the caller’s element, with its own id, style and mixins', async (t) => {
+    let mounted = await mountMixins(
+      t,
+      <section id="sales" style={{ maxHeight: '250px' }} mix={[chart.container(), ownRule]}>
+        <span>Sales</span>
+      </section>,
+      { within: (element) => <chart.Context config={config}>{element}</chart.Context>, server: true },
+    )
+    let { element } = mounted
+    assert.equal(element.tagName, 'SECTION')
+    assert.equal(element.dataset.slot, 'chart')
+    assert.equal(element.dataset.chart, 'chart-sales')
+    assert.equal(element.id, 'sales')
+    assert.equal(element.style.getPropertyValue('--color-desktop'), 'rgb(10, 20, 30)')
+    assert.equal(element.style.maxHeight, '250px')
+    assert.equal(getComputedStyle(element).aspectRatio, '16 / 9')
+    assert.equal(getComputedStyle(element).outlineWidth, '3px')
+    assert.equal(element.textContent, 'Sales')
+  })
+
+  it('takes a new config from its Context, and keeps a slot the caller gave', async (t) => {
+    let mounted = await mountMixins(t, <div data-slot="sales-chart" mix={chart.container()} />, {
+      within: (element) => <chart.Context config={config}>{element}</chart.Context>,
+    })
+    assert.equal(mounted.element.dataset.slot, 'sales-chart')
+    await mounted.update({
+      within: (element) => <chart.Context config={{ desktop: { color: 'rgb(1, 2, 3)' } }}>{element}</chart.Context>,
+    })
+    assert.equal(mounted.element.style.getPropertyValue('--color-desktop'), 'rgb(1, 2, 3)')
+    assert.equal(mounted.element.style.getPropertyValue('--color-mobile'), '')
+  })
+})
+
+describe('chart.tooltip() on a plain element', () => {
+  it('opens over the chart with the caller’s own content, attributes and options, and closes as the pointer leaves', async (t) => {
+    let mounted = await mountMixins(
+      t,
+      <aside id="sales-tooltip" class="sales" mix={chart.tooltip({ cursor: false })}>
+        <RowName />
+      </aside>,
+      { within: (element) => inBarChart(element), server: true },
+    )
+    let { element, container } = mounted
+    await settle()
+    assert.equal(element.tagName, 'ASIDE')
+    assert.equal(element.dataset.slot, 'chart-tooltip')
+    assert.equal(element.getAttribute('aria-hidden'), 'true')
+    assert.ok(element.hasAttribute('data-closed'))
+    assert.equal(element.parentElement, surfaceOf(container))
+    assert.equal(element.closest('svg'), null)
+
+    pointAt(surfaceOf(container), 0.6, 0.5)
+    await settle()
+    assert.ok(element.hasAttribute('data-open'))
+    assert.equal(element.id, 'sales-tooltip')
+    assert.equal(element.className.split(' ').includes('sales'), true)
+    assert.equal(element.textContent, 'March')
+    assert.notEqual(element.style.translate, '')
+    // cursor: false leaves the pointer's row unmarked.
+    assert.equal(container.querySelector('[data-slot="chart-cursor"]'), null)
+
+    pointAt(surfaceOf(container), 0.6, 0.5, 'pointerleave')
+    await settle()
+    assert.ok(element.hasAttribute('data-closed'))
+    assert.equal(element.textContent, '')
+  })
+
+  it('reads new options without a new setup, and leaves the chart working once it is gone', async (t) => {
+    let mounted = await mountMixins(
+      t,
+      <div mix={chart.tooltip({ cursor: false })}>
+        <ChartTooltipContent />
+      </div>,
+      { within: (element) => inBarChart(element) },
+    )
+    let { container } = mounted
+    await settle()
+    let host = mounted.element
+    pointAt(surfaceOf(container), 0.1, 0.5)
+    await settle()
+    assert.equal(tooltipText(container), 'JanuaryDesktop186')
+    assert.equal(container.querySelector('[data-slot="chart-cursor"]'), null)
+
+    await mounted.update({ element: <div mix={chart.tooltip()}>{<ChartTooltipContent />}</div> })
+    await settle()
+    assert.equal(mounted.element, host)
+    assert.ok(container.querySelector('[data-slot="chart-cursor"]'))
+
+    await mounted.unmount()
+    await settle()
+    assert.equal(container.querySelector('[data-slot="chart-tooltip"]'), null)
+    pointAt(surfaceOf(container), 0.9, 0.5)
+    await settle()
+    surfaceOf(container).focus()
+    press(surfaceOf(container), 'End')
+    await settle()
+    assert.match(statusText(container), /April/)
+  })
+})
 
 describe('Chart in the browser', () => {
   it('measures its box and draws at that size, then again when the box resizes', async (t) => {
@@ -352,20 +483,24 @@ describe('Chart in the browser', () => {
   it('keeps a slice while the pointer crosses the donut’s hole to its tooltip', async (t) => {
     let { container } = mount(
       t,
-      <ChartContainer config={{}}>
-        <PieChart>
-          <ChartTooltip />
-          <Pie
-            data={[
-              { name: 'a', value: 1 },
-              { name: 'b', value: 1 },
-              { name: 'c', value: 2 },
-            ]}
-            dataKey="value"
-            innerRadius="60%"
-          />
-        </PieChart>
-      </ChartContainer>,
+      <chart.Context config={{}}>
+        <div mix={chart.container()}>
+          <PieChart>
+            <div mix={chart.tooltip()}>
+              <ChartTooltipContent />
+            </div>
+            <Pie
+              data={[
+                { name: 'a', value: 1 },
+                { name: 'b', value: 1 },
+                { name: 'c', value: 2 },
+              ]}
+              dataKey="value"
+              innerRadius="60%"
+            />
+          </PieChart>
+        </div>
+      </chart.Context>,
       500,
     )
     await settle()
@@ -450,12 +585,16 @@ describe('Chart in the browser', () => {
   it('marks the keyboard’s row even when the pointer’s cursor is off', async (t) => {
     let { container } = mount(
       t,
-      <ChartContainer config={config}>
-        <LineChart data={visits}>
-          <ChartTooltip cursor={false} />
-          <Line dataKey="desktop" dot={false} />
-        </LineChart>
-      </ChartContainer>,
+      <chart.Context config={config}>
+        <div mix={chart.container()}>
+          <LineChart data={visits}>
+            <div mix={chart.tooltip({ cursor: false })}>
+              <ChartTooltipContent />
+            </div>
+            <Line dataKey="desktop" dot={false} />
+          </LineChart>
+        </div>
+      </chart.Context>,
     )
     await settle()
     let surface = surfaceOf(container)
@@ -471,12 +610,14 @@ describe('Chart in the browser', () => {
   it('swaps the arrows along a reversed axis, so each moves to the row on its side', async (t) => {
     let { container } = mount(
       t,
-      <ChartContainer config={config}>
-        <BarChart data={visits}>
-          <XAxis dataKey="month" reversed />
-          <Bar dataKey="desktop" />
-        </BarChart>
-      </ChartContainer>,
+      <chart.Context config={config}>
+        <div mix={chart.container()}>
+          <BarChart data={visits}>
+            <XAxis dataKey="month" reversed />
+            <Bar dataKey="desktop" />
+          </BarChart>
+        </div>
+      </chart.Context>,
     )
     await settle()
     let surface = surfaceOf(container)
@@ -502,13 +643,17 @@ describe('Chart in the browser', () => {
           >
             Change
           </button>
-          <ChartContainer config={config}>
-            <BarChart data={rows} emptyLabel="Nothing yet">
-              <XAxis dataKey="month" />
-              <ChartTooltip />
-              <Bar dataKey="desktop" />
-            </BarChart>
-          </ChartContainer>
+          <chart.Context config={config}>
+            <div mix={chart.container()}>
+              <BarChart data={rows} emptyLabel="Nothing yet">
+                <XAxis dataKey="month" />
+                <div mix={chart.tooltip()}>
+                  <ChartTooltipContent />
+                </div>
+                <Bar dataKey="desktop" />
+              </BarChart>
+            </div>
+          </chart.Context>
         </div>
       )
     }
@@ -594,13 +739,17 @@ describe('Chart in the browser', () => {
   it('shows a row from the start with defaultIndex', async (t) => {
     let { container } = mount(
       t,
-      <ChartContainer config={config}>
-        <BarChart data={visits}>
-          <XAxis dataKey="month" />
-          <ChartTooltip defaultIndex={2} />
-          <Bar dataKey="desktop" />
-        </BarChart>
-      </ChartContainer>,
+      <chart.Context config={config}>
+        <div mix={chart.container()}>
+          <BarChart data={visits}>
+            <XAxis dataKey="month" />
+            <div mix={chart.tooltip({ defaultIndex: 2 })}>
+              <ChartTooltipContent />
+            </div>
+            <Bar dataKey="desktop" />
+          </BarChart>
+        </div>
+      </chart.Context>,
     )
     await settle()
     assert.equal(tooltipText(container), 'MarchDesktop237')
@@ -626,32 +775,44 @@ describe('Chart in the browser', () => {
     let { container } = mount(
       t,
       <>
-        <ChartContainer config={{}}>
-          <PieChart>
-            <ChartTooltip />
-            <Pie
-              data={[
-                { name: 'a', value: 1 },
-                { name: 'b', value: 1 },
-              ]}
-              dataKey="value"
-              innerRadius="50%"
-            />
-          </PieChart>
-        </ChartContainer>
-        <ChartContainer config={{}}>
-          <RadialBarChart data={[{ name: 'only', value: 5 }]} startAngle={0} endAngle={180}>
-            <ChartTooltip />
-            <RadialBar dataKey="value" />
-          </RadialBarChart>
-        </ChartContainer>
-        <ChartContainer config={{}}>
-          <RadarChart data={visits}>
-            <ChartTooltip />
-            <PolarAngleAxis dataKey="month" />
-            <Radar dataKey="desktop" />
-          </RadarChart>
-        </ChartContainer>
+        <chart.Context config={{}}>
+          <div mix={chart.container()}>
+            <PieChart>
+              <div mix={chart.tooltip()}>
+                <ChartTooltipContent />
+              </div>
+              <Pie
+                data={[
+                  { name: 'a', value: 1 },
+                  { name: 'b', value: 1 },
+                ]}
+                dataKey="value"
+                innerRadius="50%"
+              />
+            </PieChart>
+          </div>
+        </chart.Context>
+        <chart.Context config={{}}>
+          <div mix={chart.container()}>
+            <RadialBarChart data={[{ name: 'only', value: 5 }]} startAngle={0} endAngle={180}>
+              <div mix={chart.tooltip()}>
+                <ChartTooltipContent />
+              </div>
+              <RadialBar dataKey="value" />
+            </RadialBarChart>
+          </div>
+        </chart.Context>
+        <chart.Context config={{}}>
+          <div mix={chart.container()}>
+            <RadarChart data={visits}>
+              <div mix={chart.tooltip()}>
+                <ChartTooltipContent />
+              </div>
+              <PolarAngleAxis dataKey="month" />
+              <Radar dataKey="desktop" />
+            </RadarChart>
+          </div>
+        </chart.Context>
       </>,
     )
     await settle()
@@ -689,13 +850,17 @@ describe('Chart in the browser', () => {
   it('reads the rows of a vertical layout from top to bottom, by pointer and by keyboard', async (t) => {
     let { container } = mount(
       t,
-      <ChartContainer config={config}>
-        <BarChart data={visits} layout="vertical">
-          <YAxis dataKey="month" />
-          <ChartTooltip content={<ChartTooltipContent hideLabel />} />
-          <Bar dataKey="desktop" shape={(props) => <Rectangle {...props} fillOpacity={props.active ? 0.5 : 1} />} />
-        </BarChart>
-      </ChartContainer>,
+      <chart.Context config={config}>
+        <div mix={chart.container()}>
+          <BarChart data={visits} layout="vertical">
+            <YAxis dataKey="month" />
+            <div mix={chart.tooltip()}>
+              <ChartTooltipContent hideLabel />
+            </div>
+            <Bar dataKey="desktop" shape={(props) => <Rectangle {...props} fillOpacity={props.active ? 0.5 : 1} />} />
+          </BarChart>
+        </div>
+      </chart.Context>,
     )
     await settle()
     let surface = surfaceOf(container)
@@ -734,41 +899,49 @@ describe('Chart in the browser', () => {
     let { container } = mount(
       t,
       <>
-        <ChartContainer config={{}}>
-          <PieChart>
-            <ChartTooltip content={<ChartTooltipContent hideLabel nameKey="month" />} />
-            <Pie
-              data={[
-                { month: 'a', desktop: 1 },
-                { month: 'b', desktop: 1 },
-              ]}
-              dataKey="desktop"
-              nameKey="month"
-              outerRadius="40%"
-            />
-            <Pie
-              data={[
-                { month: 'a', mobile: 3 },
-                { month: 'b', mobile: 1 },
-              ]}
-              dataKey="mobile"
-              nameKey="month"
-              innerRadius="60%"
-            />
-          </PieChart>
-        </ChartContainer>
-        <ChartContainer
+        <chart.Context config={{}}>
+          <div mix={chart.container()}>
+            <PieChart>
+              <div mix={chart.tooltip()}>
+                <ChartTooltipContent hideLabel nameKey="month" />
+              </div>
+              <Pie
+                data={[
+                  { month: 'a', desktop: 1 },
+                  { month: 'b', desktop: 1 },
+                ]}
+                dataKey="desktop"
+                nameKey="month"
+                outerRadius="40%"
+              />
+              <Pie
+                data={[
+                  { month: 'a', mobile: 3 },
+                  { month: 'b', mobile: 1 },
+                ]}
+                dataKey="mobile"
+                nameKey="month"
+                innerRadius="60%"
+              />
+            </PieChart>
+          </div>
+        </chart.Context>
+        <chart.Context
           config={{
             mobile: { label: 'Mobile', color: 'rgb(1, 1, 1)' },
             desktop: { label: 'Desktop', color: 'rgb(2, 2, 2)' },
           }}
         >
-          <RadialBarChart data={[{ month: 'january', desktop: 3, mobile: 1 }]} endAngle={180} innerRadius="50%">
-            <ChartTooltip content={<ChartTooltipContent hideLabel />} />
-            <RadialBar dataKey="mobile" stackId="a" cornerRadius={4} />
-            <RadialBar dataKey="desktop" stackId="a" cornerRadius={4} />
-          </RadialBarChart>
-        </ChartContainer>
+          <div mix={chart.container()}>
+            <RadialBarChart data={[{ month: 'january', desktop: 3, mobile: 1 }]} endAngle={180} innerRadius="50%">
+              <div mix={chart.tooltip()}>
+                <ChartTooltipContent hideLabel />
+              </div>
+              <RadialBar dataKey="mobile" stackId="a" cornerRadius={4} />
+              <RadialBar dataKey="desktop" stackId="a" cornerRadius={4} />
+            </RadialBarChart>
+          </div>
+        </chart.Context>
       </>,
     )
     await settle()
@@ -812,23 +985,27 @@ describe('Chart in the browser', () => {
   it('reads a slice where its shape draws it past its radius, and nothing beside the drawing, also while a touch holds another', async (t) => {
     let { container } = mount(
       t,
-      <ChartContainer config={{}}>
-        <PieChart>
-          <ChartTooltip content={<ChartTooltipContent hideLabel nameKey="month" />} />
-          <Pie
-            data={[
-              { month: 'a', desktop: 3 },
-              { month: 'b', desktop: 1 },
-            ]}
-            dataKey="desktop"
-            nameKey="month"
-            outerRadius="60%"
-            shape={(props) => (
-              <Sector {...props} outerRadius={props.index === 0 ? props.outerRadius + 10 : props.outerRadius} />
-            )}
-          />
-        </PieChart>
-      </ChartContainer>,
+      <chart.Context config={{}}>
+        <div mix={chart.container()}>
+          <PieChart>
+            <div mix={chart.tooltip()}>
+              <ChartTooltipContent hideLabel nameKey="month" />
+            </div>
+            <Pie
+              data={[
+                { month: 'a', desktop: 3 },
+                { month: 'b', desktop: 1 },
+              ]}
+              dataKey="desktop"
+              nameKey="month"
+              outerRadius="60%"
+              shape={(props) => (
+                <Sector {...props} outerRadius={props.index === 0 ? props.outerRadius + 10 : props.outerRadius} />
+              )}
+            />
+          </PieChart>
+        </div>
+      </chart.Context>,
     )
     await settle()
     let rect = surfaceOf(container).getBoundingClientRect()
@@ -866,12 +1043,14 @@ describe('Chart in the browser', () => {
     // Component tests run without theme.css, so the container sets the token the label reads.
     let donut = (value: string) => (
       <div style={{ '--text-4xl': '36px' }}>
-        <ChartContainer config={{}}>
-          <PieChart>
-            <Pie data={[{ name: 'a', value: 1 }]} dataKey="value" nameKey="name" innerRadius="60%" />
-            <ChartCenterLabel value={value} caption="Visitors" size="lg" />
-          </PieChart>
-        </ChartContainer>
+        <chart.Context config={{}}>
+          <div mix={chart.container()}>
+            <PieChart>
+              <Pie data={[{ name: 'a', value: 1 }]} dataKey="value" nameKey="name" innerRadius="60%" />
+              <ChartCenterLabel value={value} caption="Visitors" size="lg" />
+            </PieChart>
+          </div>
+        </chart.Context>
       </div>
     )
     let valueSize = (container: HTMLElement) =>
@@ -891,12 +1070,14 @@ describe('Chart in the browser', () => {
 
   it('lets an edge label reach into the room its parent leaves around the chart, and leaves it out without', async (t) => {
     let line = (
-      <ChartContainer config={config}>
-        <LineChart data={visits}>
-          <XAxis dataKey="month" tickFormatter={(value) => String(value).slice(0, 3)} />
-          <Line dataKey="desktop" />
-        </LineChart>
-      </ChartContainer>
+      <chart.Context config={config}>
+        <div mix={chart.container()}>
+          <LineChart data={visits}>
+            <XAxis dataKey="month" tickFormatter={(value) => String(value).slice(0, 3)} />
+            <Line dataKey="desktop" />
+          </LineChart>
+        </div>
+      </chart.Context>
     )
     let { container } = mount(
       t,
@@ -919,12 +1100,14 @@ describe('Chart in the browser', () => {
   it('draws the category labels of a narrow chart whole and apart, along a forward or a reversed axis', async (t) => {
     let days = Array.from({ length: 30 }, (_, index) => ({ day: `Apr ${index + 1}`, desktop: index }))
     let line = (interval: 'preserveEnd' | 'preserveStart', reversed: boolean) => (
-      <ChartContainer config={config}>
-        <LineChart data={days}>
-          <XAxis dataKey="day" interval={interval} reversed={reversed} />
-          <Line dataKey="desktop" />
-        </LineChart>
-      </ChartContainer>
+      <chart.Context config={config}>
+        <div mix={chart.container()}>
+          <LineChart data={days}>
+            <XAxis dataKey="day" interval={interval} reversed={reversed} />
+            <Line dataKey="desktop" />
+          </LineChart>
+        </div>
+      </chart.Context>
     )
     let cases = [
       ['preserveEnd', false],
@@ -965,14 +1148,18 @@ describe('Chart in the browser', () => {
     }
     let { container } = mount(
       t,
-      <ChartContainer config={long}>
-        <BarChart data={visits}>
-          <XAxis dataKey="month" />
-          <ChartTooltip />
-          <ChartLegend />
-          <Bar dataKey="desktop" />
-        </BarChart>
-      </ChartContainer>,
+      <chart.Context config={long}>
+        <div mix={chart.container()}>
+          <BarChart data={visits}>
+            <XAxis dataKey="month" />
+            <div mix={chart.tooltip()}>
+              <ChartTooltipContent />
+            </div>
+            <ChartLegend />
+            <Bar dataKey="desktop" />
+          </BarChart>
+        </div>
+      </chart.Context>,
       240,
     )
     await settle()

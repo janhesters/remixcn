@@ -9,16 +9,7 @@ import type { Handle } from 'remix/component'
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  Rectangle,
-  XAxis,
-} from '#remixcn/ui/chart.tsx'
+import { Bar, BarChart, CartesianGrid, chart, ChartTooltipContent, Rectangle, XAxis } from '#remixcn/ui/chart.tsx'
 import type { BarShapeProps, ChartConfig } from '#remixcn/ui/chart.tsx'
 
 const chartData = [
@@ -101,14 +92,18 @@ export const ChartBarActive = clientEntry(import.meta.url, function ChartBarActi
         <CardDescription>January - June 2024</CardDescription>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={chartConfig}>
-          <BarChart data={chartData} aria-labelledby={`${handle.id}-title`}>
-            <CartesianGrid vertical={false} />
-            <XAxis dataKey="browser" tickLine={false} tickMargin={10} axisLine={false} tickFormatter={browserLabel} />
-            <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} />
-            <Bar dataKey="visitors" strokeWidth={2} radius={8} shape={activeBar} />
-          </BarChart>
-        </ChartContainer>
+        <chart.Context config={chartConfig}>
+          <div mix={chart.container()}>
+            <BarChart data={chartData} aria-labelledby={`${handle.id}-title`}>
+              <CartesianGrid vertical={false} />
+              <XAxis dataKey="browser" tickLine={false} tickMargin={10} axisLine={false} tickFormatter={browserLabel} />
+              <div mix={chart.tooltip({ cursor: false })}>
+                <ChartTooltipContent hideLabel />
+              </div>
+              <Bar dataKey="visitors" strokeWidth={2} radius={8} shape={activeBar} />
+            </BarChart>
+          </div>
+        </chart.Context>
       </CardContent>
       <CardFooter mix={footerStyles}>
         <div mix={trendStyles}>

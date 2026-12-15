@@ -1,0 +1,8 @@
+{
+  "name": "chart-mixins",
+  "type": "registry:lib",
+  "title": "Chart mixins",
+  "description": "chart.Context and the chart.container() and chart.tooltip() mixins that the Chart entry exposes: the config's labels, checked colors and number format for the charts inside it, a 16 by 9 box and a tooltip placed beside the row you inspect, on the elements you render.",
+  "registryDependencies": ["@remixcn/anchor-position", "@remixcn/styles", "@remixcn/theme"],
+  "files": [{ "path": "registry/lib/chart-mixins.tsx", "type": "registry:lib", "target": "@lib/chart-mixins.tsx" }]
+}

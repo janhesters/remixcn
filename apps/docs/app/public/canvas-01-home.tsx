@@ -27,8 +27,7 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
-  ChartContainer,
-  ChartTooltip,
+  chart,
   ChartTooltipContent,
   XAxis,
 } from '../../../../registry/ui/chart.tsx'
@@ -333,23 +332,27 @@ export function CardOverview() {
             <CardDescription id="c01-activity-title">Yearly Activity</CardDescription>
             <span mix={badge({ variant: 'secondary' })}>+US$0.25 Daily Rewards</span>
           </div>
-          <ChartContainer config={activityConfig} mix={[styles.chart('5rem'), styles.activityAxis]}>
-            <BarChart
-              data={activity}
-              margin={{ top: 4, right: 0, bottom: 0, left: 0 }}
-              aria-labelledby="c01-activity-title"
-            >
-              <XAxis
-                dataKey="month"
-                tickLine={false}
-                tickMargin={4}
-                axisLine={false}
-                tickFormatter={(value) => String(value).slice(0, 1)}
-              />
-              <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} />
-              <Bar dataKey="amount" radius={[3, 3, 0, 0]} />
-            </BarChart>
-          </ChartContainer>
+          <chart.Context config={activityConfig}>
+            <div mix={[chart.container(), styles.chart('5rem'), styles.activityAxis]}>
+              <BarChart
+                data={activity}
+                margin={{ top: 4, right: 0, bottom: 0, left: 0 }}
+                aria-labelledby="c01-activity-title"
+              >
+                <XAxis
+                  dataKey="month"
+                  tickLine={false}
+                  tickMargin={4}
+                  axisLine={false}
+                  tickFormatter={(value) => String(value).slice(0, 1)}
+                />
+                <div mix={chart.tooltip({ cursor: false })}>
+                  <ChartTooltipContent hideLabel />
+                </div>
+                <Bar dataKey="amount" radius={[3, 3, 0, 0]} />
+              </BarChart>
+            </div>
+          </chart.Context>
         </CardContent>
       </Card>
     </div>
@@ -613,13 +616,17 @@ export function PowerUsage(handle: Handle<CanvasCardProps>) {
         <CardDescription>Whole Home</CardDescription>
       </CardHeader>
       <CardContent mix={s.column}>
-        <ChartContainer config={usageConfig} mix={styles.chart('8.75rem')}>
-          <BarChart data={usage} margin={{ left: 0, right: 0, top: 4, bottom: 0 }} aria-labelledby="c01-power-title">
-            <XAxis dataKey="hour" tickLine={false} tickMargin={6} axisLine={false} />
-            <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} />
-            <Bar dataKey="usage" radius={barRadius(handle.props.style, 4)} />
-          </BarChart>
-        </ChartContainer>
+        <chart.Context config={usageConfig}>
+          <div mix={[chart.container(), styles.chart('8.75rem')]}>
+            <BarChart data={usage} margin={{ left: 0, right: 0, top: 4, bottom: 0 }} aria-labelledby="c01-power-title">
+              <XAxis dataKey="hour" tickLine={false} tickMargin={6} axisLine={false} />
+              <div mix={chart.tooltip({ cursor: false })}>
+                <ChartTooltipContent hideLabel />
+              </div>
+              <Bar dataKey="usage" radius={barRadius(handle.props.style, 4)} />
+            </BarChart>
+          </div>
+        </chart.Context>
         <div role="none" mix={separator()} />
         <div mix={styles.facts}>
           <div mix={styles.fact}>
@@ -863,18 +870,22 @@ export function StockPerformance(handle: Handle<CanvasCardProps>) {
           </div>
         </div>
         {handle.props.style === 'sera' ? null : <div role="none" mix={separator()} />}
-        <ChartContainer config={priceConfig} mix={[styles.chart('12.5rem'), styles.trend]}>
-          <AreaChart
-            data={pricesOf(ticker)}
-            margin={{ left: 0, right: 0, top: 8, bottom: 0 }}
-            aria-label={`${ticker} price for the last 6 months`}
-          >
-            <CartesianGrid vertical={false} strokeDasharray="3 3" />
-            <XAxis dataKey="month" hide />
-            <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} />
-            <Area dataKey="price" type="monotone" strokeWidth={2} fillOpacity={0.15} />
-          </AreaChart>
-        </ChartContainer>
+        <chart.Context config={priceConfig}>
+          <div mix={[chart.container(), styles.chart('12.5rem'), styles.trend]}>
+            <AreaChart
+              data={pricesOf(ticker)}
+              margin={{ left: 0, right: 0, top: 8, bottom: 0 }}
+              aria-label={`${ticker} price for the last 6 months`}
+            >
+              <CartesianGrid vertical={false} strokeDasharray="3 3" />
+              <XAxis dataKey="month" hide />
+              <div mix={chart.tooltip({ cursor: false })}>
+                <ChartTooltipContent hideLabel />
+              </div>
+              <Area dataKey="price" type="monotone" strokeWidth={2} fillOpacity={0.15} />
+            </AreaChart>
+          </div>
+        </chart.Context>
       </CardContent>
     </Card>
   )

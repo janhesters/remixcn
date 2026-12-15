@@ -179,6 +179,8 @@ describe('Chart examples', () => {
     await pointAt(page, 'bar', 0.25, 0.5)
     await tooltip(page, 'bar').filter({ hasText: 'February' }).waitFor()
     assert.equal(await status(page, 'bar').textContent(), '', 'the pointer stays quiet')
+    // The example's chart.tooltip({ cursor: false }) leaves the mouse's row unmarked.
+    assert.equal(await example(page, 'bar').locator('[data-slot="chart-cursor"]').count(), 0)
     await page.mouse.move(0, 0)
     await tooltip(page, 'bar').waitFor({ state: 'detached' })
 
@@ -366,6 +368,21 @@ describe('Chart examples', () => {
     }
     let shown = await surface(plain, 'bar').locator('svg').boundingBox()
     assert.ok(shown && shown.width > 200 && shown.height > 100, 'scaled into its box')
+
+    // chart.Context gives the server the config's labels, and chart.tooltip()'s host is written closed and hidden.
+    let table = example(plain, 'bar').getByRole('table', { name: 'Bar Chart - Multiple', includeHidden: true })
+    assert.deepEqual(await table.locator('thead th').allTextContents(), ['Month', 'Desktop', 'Mobile'])
+    assert.match(
+      (await example(plain, 'bar').locator('[data-slot="chart-summary"]').textContent()) ?? '',
+      /^Bar chart of Desktop and Mobile/,
+    )
+    let host = example(plain, 'bar').locator('[data-slot="chart-tooltip"]')
+    assert.equal(await host.count(), 1)
+    assert.equal(await host.getAttribute('aria-hidden'), 'true')
+    assert.equal(await host.getAttribute('data-closed'), '')
+    assert.equal(await host.isVisible(), false)
+    let box = example(plain, 'bar').locator('[data-slot="chart"]')
+    assert.match((await box.getAttribute('style')) ?? '', /--color-desktop: var\(--chart-1\)/)
   })
 
   it('pass axe before the script runs', async (t) => {

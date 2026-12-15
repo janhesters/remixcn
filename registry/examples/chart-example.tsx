@@ -15,11 +15,10 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
+  chart,
   ChartCenterLabel,
-  ChartContainer,
   ChartLegend,
   ChartLegendContent,
-  ChartTooltip,
   ChartTooltipContent,
   Line,
   LineChart,
@@ -115,72 +114,86 @@ const firstChartName = 'Desktop and mobile visitors, January to June 2024'
 /** Your first chart: two series of bars from the data and a config with their labels and colors. A hidden axis names the months for the summary and table. */
 export const ChartStepBars = clientEntry(import.meta.url, function ChartStepBars() {
   return () => (
-    <ChartContainer config={firstChartConfig} mix={firstChartStyles}>
-      <BarChart data={months} aria-label={firstChartName}>
-        <XAxis dataKey="month" hide />
-        <Bar dataKey="desktop" radius={4} />
-        <Bar dataKey="mobile" radius={4} />
-      </BarChart>
-    </ChartContainer>
+    <chart.Context config={firstChartConfig}>
+      <div mix={[chart.container(), firstChartStyles]}>
+        <BarChart data={months} aria-label={firstChartName}>
+          <XAxis dataKey="month" hide />
+          <Bar dataKey="desktop" radius={4} />
+          <Bar dataKey="mobile" radius={4} />
+        </BarChart>
+      </div>
+    </chart.Context>
   )
 })
 
 /** Add a grid: horizontal lines behind the bars. */
 export const ChartStepGrid = clientEntry(import.meta.url, function ChartStepGrid() {
   return () => (
-    <ChartContainer config={firstChartConfig} mix={firstChartStyles}>
-      <BarChart data={months} aria-label={firstChartName}>
-        <CartesianGrid vertical={false} />
-        <XAxis dataKey="month" hide />
-        <Bar dataKey="desktop" radius={4} />
-        <Bar dataKey="mobile" radius={4} />
-      </BarChart>
-    </ChartContainer>
+    <chart.Context config={firstChartConfig}>
+      <div mix={[chart.container(), firstChartStyles]}>
+        <BarChart data={months} aria-label={firstChartName}>
+          <CartesianGrid vertical={false} />
+          <XAxis dataKey="month" hide />
+          <Bar dataKey="desktop" radius={4} />
+          <Bar dataKey="mobile" radius={4} />
+        </BarChart>
+      </div>
+    </chart.Context>
   )
 })
 
 /** Add an axis: the months under the bars, cut to three letters. */
 export const ChartStepAxis = clientEntry(import.meta.url, function ChartStepAxis() {
   return () => (
-    <ChartContainer config={firstChartConfig} mix={firstChartStyles}>
-      <BarChart data={months} aria-label={firstChartName}>
-        <CartesianGrid vertical={false} />
-        <XAxis dataKey="month" tickLine={false} tickMargin={10} axisLine={false} tickFormatter={shortMonth} />
-        <Bar dataKey="desktop" radius={4} />
-        <Bar dataKey="mobile" radius={4} />
-      </BarChart>
-    </ChartContainer>
+    <chart.Context config={firstChartConfig}>
+      <div mix={[chart.container(), firstChartStyles]}>
+        <BarChart data={months} aria-label={firstChartName}>
+          <CartesianGrid vertical={false} />
+          <XAxis dataKey="month" tickLine={false} tickMargin={10} axisLine={false} tickFormatter={shortMonth} />
+          <Bar dataKey="desktop" radius={4} />
+          <Bar dataKey="mobile" radius={4} />
+        </BarChart>
+      </div>
+    </chart.Context>
   )
 })
 
 /** Add a tooltip: the pointer or the arrow keys show each month's values. */
 export const ChartStepTooltip = clientEntry(import.meta.url, function ChartStepTooltip() {
   return () => (
-    <ChartContainer config={firstChartConfig} mix={firstChartStyles}>
-      <BarChart data={months} aria-label={firstChartName}>
-        <CartesianGrid vertical={false} />
-        <XAxis dataKey="month" tickLine={false} tickMargin={10} axisLine={false} tickFormatter={shortMonth} />
-        <ChartTooltip content={<ChartTooltipContent />} />
-        <Bar dataKey="desktop" radius={4} />
-        <Bar dataKey="mobile" radius={4} />
-      </BarChart>
-    </ChartContainer>
+    <chart.Context config={firstChartConfig}>
+      <div mix={[chart.container(), firstChartStyles]}>
+        <BarChart data={months} aria-label={firstChartName}>
+          <CartesianGrid vertical={false} />
+          <XAxis dataKey="month" tickLine={false} tickMargin={10} axisLine={false} tickFormatter={shortMonth} />
+          <div mix={chart.tooltip()}>
+            <ChartTooltipContent />
+          </div>
+          <Bar dataKey="desktop" radius={4} />
+          <Bar dataKey="mobile" radius={4} />
+        </BarChart>
+      </div>
+    </chart.Context>
   )
 })
 
 /** Add a legend: the config's labels and colors under the chart. */
 export const ChartStepLegend = clientEntry(import.meta.url, function ChartStepLegend() {
   return () => (
-    <ChartContainer config={firstChartConfig} mix={firstChartStyles}>
-      <BarChart data={months} aria-label={firstChartName}>
-        <CartesianGrid vertical={false} />
-        <XAxis dataKey="month" tickLine={false} tickMargin={10} axisLine={false} tickFormatter={shortMonth} />
-        <ChartTooltip content={<ChartTooltipContent />} />
-        <ChartLegend content={<ChartLegendContent />} />
-        <Bar dataKey="desktop" radius={4} />
-        <Bar dataKey="mobile" radius={4} />
-      </BarChart>
-    </ChartContainer>
+    <chart.Context config={firstChartConfig}>
+      <div mix={[chart.container(), firstChartStyles]}>
+        <BarChart data={months} aria-label={firstChartName}>
+          <CartesianGrid vertical={false} />
+          <XAxis dataKey="month" tickLine={false} tickMargin={10} axisLine={false} tickFormatter={shortMonth} />
+          <div mix={chart.tooltip()}>
+            <ChartTooltipContent />
+          </div>
+          <ChartLegend content={<ChartLegendContent />} />
+          <Bar dataKey="desktop" radius={4} />
+          <Bar dataKey="mobile" radius={4} />
+        </BarChart>
+      </div>
+    </chart.Context>
   )
 })
 
@@ -339,29 +352,29 @@ export const ChartBarInteractiveExample = clientEntry(
           </div>
         </CardHeader>
         <CardContent mix={interactiveContentStyles}>
-          <ChartContainer config={daysConfig} mix={tallStyles}>
-            <BarChart data={days} margin={{ left: 12, right: 12 }} aria-labelledby={`${handle.id}-title`}>
-              <CartesianGrid vertical={false} />
-              <XAxis
-                dataKey="date"
-                tickLine={false}
-                axisLine={false}
-                tickMargin={8}
-                minTickGap={32}
-                tickFormatter={(value) => dayLabel(value)}
-              />
-              <ChartTooltip
-                content={
+          <chart.Context config={daysConfig}>
+            <div mix={[chart.container(), tallStyles]}>
+              <BarChart data={days} margin={{ left: 12, right: 12 }} aria-labelledby={`${handle.id}-title`}>
+                <CartesianGrid vertical={false} />
+                <XAxis
+                  dataKey="date"
+                  tickLine={false}
+                  axisLine={false}
+                  tickMargin={8}
+                  minTickGap={32}
+                  tickFormatter={(value) => dayLabel(value)}
+                />
+                <div mix={chart.tooltip()}>
                   <ChartTooltipContent
                     nameKey="views"
                     labelFormatter={(label) => dayLabel(label, { year: 'numeric' })}
                     mix={interactiveTooltipStyles}
                   />
-                }
-              />
-              <Bar dataKey={shown} />
-            </BarChart>
-          </ChartContainer>
+                </div>
+                <Bar dataKey={shown} />
+              </BarChart>
+            </div>
+          </chart.Context>
         </CardContent>
       </Card>
     )
@@ -394,28 +407,32 @@ const arabicLabel = (value: unknown) => arabicConfig[value as keyof typeof arabi
 export const ChartRtlExample = clientEntry(import.meta.url, function ChartRtlExample() {
   return () => (
     <div dir="rtl" lang="ar" mix={cardStyles}>
-      <ChartContainer config={arabicConfig} locale="ar-EG-u-nu-latn" mix={firstChartStyles}>
-        <BarChart
-          data={arabicMonths}
-          aria-label="مخطط شريطي - متعدد"
-          summary="زيارات سطح المكتب والجوال لستة أشهر، من يناير إلى يونيو."
-          keyboardHint="استخدم مفاتيح الأسهم لقراءة كل قيمة."
-        >
-          <CartesianGrid vertical={false} />
-          <XAxis
-            dataKey="month"
-            tickLine={false}
-            tickMargin={10}
-            axisLine={false}
-            reversed
-            tickFormatter={(value) => arabicLabel(value).slice(0, 3)}
-          />
-          <ChartTooltip content={<ChartTooltipContent />} />
-          <ChartLegend content={<ChartLegendContent />} />
-          <Bar dataKey="desktop" radius={4} />
-          <Bar dataKey="mobile" radius={4} />
-        </BarChart>
-      </ChartContainer>
+      <chart.Context config={arabicConfig} locale="ar-EG-u-nu-latn">
+        <div mix={[chart.container(), firstChartStyles]}>
+          <BarChart
+            data={arabicMonths}
+            aria-label="مخطط شريطي - متعدد"
+            summary="زيارات سطح المكتب والجوال لستة أشهر، من يناير إلى يونيو."
+            keyboardHint="استخدم مفاتيح الأسهم لقراءة كل قيمة."
+          >
+            <CartesianGrid vertical={false} />
+            <XAxis
+              dataKey="month"
+              tickLine={false}
+              tickMargin={10}
+              axisLine={false}
+              reversed
+              tickFormatter={(value) => arabicLabel(value).slice(0, 3)}
+            />
+            <div mix={chart.tooltip()}>
+              <ChartTooltipContent />
+            </div>
+            <ChartLegend content={<ChartLegendContent />} />
+            <Bar dataKey="desktop" radius={4} />
+            <Bar dataKey="mobile" radius={4} />
+          </BarChart>
+        </div>
+      </chart.Context>
     </div>
   )
 })
@@ -487,80 +504,82 @@ function TooltipArrow(handle: Handle<{ viewBox: string; width: number; height: n
  */
 export const ChartTooltipExample = clientEntry(import.meta.url, function ChartTooltipExample() {
   return () => (
-    <ChartContainer config={{}} mix={tooltipPartsStyles}>
-      <div mix={tooltipGridStyles}>
-        <div mix={tooltipCellStyles}>
-          <div style="top: 45px; left: -35px" mix={tooltipNoteStyles}>
-            Label
+    <chart.Context config={{}}>
+      <div mix={[chart.container(), tooltipPartsStyles]}>
+        <div mix={tooltipGridStyles}>
+          <div mix={tooltipCellStyles}>
+            <div style="top: 45px; left: -35px" mix={tooltipNoteStyles}>
+              Label
+            </div>
+            <TooltipArrow
+              viewBox="0 0 193 40"
+              width={50}
+              height={12}
+              style="top: 50px; left: 5px"
+              d="M173.928 21.13C115.811 44.938 58.751 45.773 0 26.141c4.227-4.386 7.82-2.715 10.567-1.88 21.133 5.64 42.9 6.266 64.457 7.101 31.066 1.253 60.441-5.848 89.183-17.335 1.268-.418 2.325-1.253 4.861-2.924-14.582-2.924-29.165 2.089-41.845-3.76.212-.835.212-1.879.423-2.714 9.51-.627 19.231-1.253 28.742-2.089 9.51-.835 18.808-1.88 28.318-2.506 6.974-.418 9.933 2.924 7.397 9.19-3.17 8.145-7.608 15.664-11.623 23.391-.423.836-1.057 1.88-1.902 2.298-2.325.835-4.65 1.044-7.186 1.67-.422-2.088-1.479-4.386-1.268-6.265.423-2.506 1.902-4.595 3.804-9.19Z"
+            />
+            <ChartTooltipContent
+              active
+              label="Page Views"
+              mix={narrowTooltip}
+              payload={tooltipPayload([
+                ['Desktop', 186, 'var(--chart-1)'],
+                ['Mobile', 80, 'var(--chart-2)'],
+              ])}
+            />
           </div>
-          <TooltipArrow
-            viewBox="0 0 193 40"
-            width={50}
-            height={12}
-            style="top: 50px; left: 5px"
-            d="M173.928 21.13C115.811 44.938 58.751 45.773 0 26.141c4.227-4.386 7.82-2.715 10.567-1.88 21.133 5.64 42.9 6.266 64.457 7.101 31.066 1.253 60.441-5.848 89.183-17.335 1.268-.418 2.325-1.253 4.861-2.924-14.582-2.924-29.165 2.089-41.845-3.76.212-.835.212-1.879.423-2.714 9.51-.627 19.231-1.253 28.742-2.089 9.51-.835 18.808-1.88 28.318-2.506 6.974-.418 9.933 2.924 7.397 9.19-3.17 8.145-7.608 15.664-11.623 23.391-.423.836-1.057 1.88-1.902 2.298-2.325.835-4.65 1.044-7.186 1.67-.422-2.088-1.479-4.386-1.268-6.265.423-2.506 1.902-4.595 3.804-9.19Z"
-          />
-          <ChartTooltipContent
-            active
-            label="Page Views"
-            mix={narrowTooltip}
-            payload={tooltipPayload([
-              ['Desktop', 186, 'var(--chart-1)'],
-              ['Mobile', 80, 'var(--chart-2)'],
-            ])}
-          />
-        </div>
-        <div mix={tooltipCellStyles}>
-          <div style="top: 0; left: 122px" mix={tooltipNoteStyles}>
-            Name
+          <div mix={tooltipCellStyles}>
+            <div style="top: 0; left: 122px" mix={tooltipNoteStyles}>
+              Name
+            </div>
+            <TooltipArrow
+              viewBox="0 0 122 148"
+              width={35}
+              height={42}
+              style="top: 10px; left: 85px; transform: scaleX(-1)"
+              d="M0 2.65c6.15-4.024 12.299-2.753 17.812-.847a115.56 115.56 0 0 1 21.84 10.59C70.4 32.727 88.849 61.744 96.483 97.54c1.908 9.108 2.544 18.639 3.817 29.017 8.481-4.871 12.934-14.402 21.416-19.909 1.061 4.236-1.06 6.989-2.756 9.319-6.998 9.531-14.207 19.062-21.63 28.382-3.604 4.448-6.36 4.871-10.177 1.059-8.058-7.837-12.935-17.368-14.42-28.382 0-.424.636-1.059 1.485-2.118 9.118 2.33 6.997 13.979 14.843 18.215 3.393-14.614.848-28.593-2.969-42.149-4.029-14.19-9.33-27.746-17.812-39.82-8.27-11.86-18.66-21.392-30.11-30.287C26.93 11.758 14.207 6.039 0 2.65Z"
+            />
+            <ChartTooltipContent
+              active
+              hideLabel
+              indicator="dashed"
+              mix={narrowTooltip}
+              payload={tooltipPayload([
+                ['Chrome', 1286, 'var(--chart-3)'],
+                ['Firefox', 1000, 'var(--chart-4)'],
+              ])}
+            />
           </div>
-          <TooltipArrow
-            viewBox="0 0 122 148"
-            width={35}
-            height={42}
-            style="top: 10px; left: 85px; transform: scaleX(-1)"
-            d="M0 2.65c6.15-4.024 12.299-2.753 17.812-.847a115.56 115.56 0 0 1 21.84 10.59C70.4 32.727 88.849 61.744 96.483 97.54c1.908 9.108 2.544 18.639 3.817 29.017 8.481-4.871 12.934-14.402 21.416-19.909 1.061 4.236-1.06 6.989-2.756 9.319-6.998 9.531-14.207 19.062-21.63 28.382-3.604 4.448-6.36 4.871-10.177 1.059-8.058-7.837-12.935-17.368-14.42-28.382 0-.424.636-1.059 1.485-2.118 9.118 2.33 6.997 13.979 14.843 18.215 3.393-14.614.848-28.593-2.969-42.149-4.029-14.19-9.33-27.746-17.812-39.82-8.27-11.86-18.66-21.392-30.11-30.287C26.93 11.758 14.207 6.039 0 2.65Z"
-          />
-          <ChartTooltipContent
-            active
-            hideLabel
-            indicator="dashed"
-            mix={narrowTooltip}
-            payload={tooltipPayload([
-              ['Chrome', 1286, 'var(--chart-3)'],
-              ['Firefox', 1000, 'var(--chart-4)'],
-            ])}
-          />
-        </div>
-        <div data-wide-only mix={tooltipCellStyles}>
-          <ChartTooltipContent
-            active
-            label="Page Views"
-            indicator="line"
-            mix={wideTooltip}
-            payload={tooltipPayload([['Desktop', 12486, 'var(--chart-3)']])}
-          />
-        </div>
-        <div data-place="start" mix={tooltipCellStyles}>
-          <div style="top: 60px; left: 50px" mix={tooltipNoteStyles}>
-            Indicator
+          <div data-wide-only mix={tooltipCellStyles}>
+            <ChartTooltipContent
+              active
+              label="Page Views"
+              indicator="line"
+              mix={wideTooltip}
+              payload={tooltipPayload([['Desktop', 12486, 'var(--chart-3)']])}
+            />
           </div>
-          <ChartTooltipContent
-            active
-            hideLabel
-            mix={narrowTooltip}
-            payload={tooltipPayload([['Chrome', 1286, 'var(--chart-1)']])}
-          />
-          <TooltipArrow
-            viewBox="0 0 75 175"
-            width={15}
-            height={34}
-            style="top: 38px; left: 30px; transform: rotate(-40deg)"
-            d="M20.187 175c-4.439-2.109-7.186-2.531-8.032-4.008-3.17-5.484-6.763-10.968-8.454-17.084-5.073-16.242-4.439-32.694-1.057-49.146 5.707-28.053 18.388-52.942 34.24-76.565 1.692-2.531 3.171-5.063 4.862-7.805 0-.21-.211-.632-.634-1.265-4.65 1.265-9.511 2.53-14.161 3.585-2.537.422-5.496.422-8.032-.421-1.48-.422-3.593-2.742-3.593-4.219 0-1.898 1.48-4.218 2.747-5.906 1.057-1.054 2.96-1.265 4.65-1.687C35.406 7.315 48.088 3.729 60.98.776c10.99-2.53 14.584 1.055 13.95 11.812-.634 11.18-.846 22.358-1.268 33.326-.212 3.375-.846 6.96-1.268 10.757-8.878-4.007-8.878-4.007-12.048-38.177C47.03 33.259 38.153 49.289 29.91 65.741 21.667 82.193 16.17 99.49 13.212 117.84c-2.959 18.984.634 36.912 6.975 57.161Z"
-          />
+          <div data-place="start" mix={tooltipCellStyles}>
+            <div style="top: 60px; left: 50px" mix={tooltipNoteStyles}>
+              Indicator
+            </div>
+            <ChartTooltipContent
+              active
+              hideLabel
+              mix={narrowTooltip}
+              payload={tooltipPayload([['Chrome', 1286, 'var(--chart-1)']])}
+            />
+            <TooltipArrow
+              viewBox="0 0 75 175"
+              width={15}
+              height={34}
+              style="top: 38px; left: 30px; transform: rotate(-40deg)"
+              d="M20.187 175c-4.439-2.109-7.186-2.531-8.032-4.008-3.17-5.484-6.763-10.968-8.454-17.084-5.073-16.242-4.439-32.694-1.057-49.146 5.707-28.053 18.388-52.942 34.24-76.565 1.692-2.531 3.171-5.063 4.862-7.805 0-.21-.211-.632-.634-1.265-4.65 1.265-9.511 2.53-14.161 3.585-2.537.422-5.496.422-8.032-.421-1.48-.422-3.593-2.742-3.593-4.219 0-1.898 1.48-4.218 2.747-5.906 1.057-1.054 2.96-1.265 4.65-1.687C35.406 7.315 48.088 3.729 60.98.776c10.99-2.53 14.584 1.055 13.95 11.812-.634 11.18-.846 22.358-1.268 33.326-.212 3.375-.846 6.96-1.268 10.757-8.878-4.007-8.878-4.007-12.048-38.177C47.03 33.259 38.153 49.289 29.91 65.741 21.667 82.193 16.17 99.49 13.212 117.84c-2.959 18.984.634 36.912 6.975 57.161Z"
+            />
+          </div>
         </div>
       </div>
-    </ChartContainer>
+    </chart.Context>
   )
 })
 
@@ -575,14 +594,18 @@ export const ChartAreaExample = clientEntry(import.meta.url, function ChartAreaE
         <CardDescription>Showing total visitors for the last 6 months</CardDescription>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={visitsConfig}>
-          <AreaChart data={months} margin={{ left: 12, right: 12 }} aria-labelledby={`${handle.id}-title`}>
-            <CartesianGrid vertical={false} />
-            <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} tickFormatter={shortMonth} />
-            <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="line" />} />
-            <Area dataKey="desktop" type="natural" fillOpacity={0.4} />
-          </AreaChart>
-        </ChartContainer>
+        <chart.Context config={visitsConfig}>
+          <div mix={chart.container()}>
+            <AreaChart data={months} margin={{ left: 12, right: 12 }} aria-labelledby={`${handle.id}-title`}>
+              <CartesianGrid vertical={false} />
+              <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} tickFormatter={shortMonth} />
+              <div mix={chart.tooltip({ cursor: false })}>
+                <ChartTooltipContent indicator="line" />
+              </div>
+              <Area dataKey="desktop" type="natural" fillOpacity={0.4} />
+            </AreaChart>
+          </div>
+        </chart.Context>
       </CardContent>
       <CardFooter>
         <Trend>January - June 2024</Trend>
@@ -602,15 +625,19 @@ export const ChartBarExample = clientEntry(import.meta.url, function ChartBarExa
         <CardDescription>January - June 2024</CardDescription>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={visitsConfig}>
-          <BarChart data={months} aria-labelledby={`${handle.id}-title`}>
-            <CartesianGrid vertical={false} />
-            <XAxis dataKey="month" tickLine={false} tickMargin={10} axisLine={false} tickFormatter={shortMonth} />
-            <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dashed" />} />
-            <Bar dataKey="desktop" radius={4} />
-            <Bar dataKey="mobile" radius={4} />
-          </BarChart>
-        </ChartContainer>
+        <chart.Context config={visitsConfig}>
+          <div mix={chart.container()}>
+            <BarChart data={months} aria-labelledby={`${handle.id}-title`}>
+              <CartesianGrid vertical={false} />
+              <XAxis dataKey="month" tickLine={false} tickMargin={10} axisLine={false} tickFormatter={shortMonth} />
+              <div mix={chart.tooltip({ cursor: false })}>
+                <ChartTooltipContent indicator="dashed" />
+              </div>
+              <Bar dataKey="desktop" radius={4} />
+              <Bar dataKey="mobile" radius={4} />
+            </BarChart>
+          </div>
+        </chart.Context>
       </CardContent>
       <CardFooter>
         <Trend>Showing total visitors for the last 6 months</Trend>
@@ -630,16 +657,20 @@ export const ChartBarStackedExample = clientEntry(import.meta.url, function Char
         <CardDescription>January - June 2024</CardDescription>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={visitsConfig}>
-          <BarChart data={months} aria-labelledby={`${handle.id}-title`}>
-            <CartesianGrid vertical={false} />
-            <XAxis dataKey="month" tickLine={false} tickMargin={10} axisLine={false} tickFormatter={shortMonth} />
-            <ChartTooltip content={<ChartTooltipContent hideLabel />} />
-            <ChartLegend content={<ChartLegendContent />} />
-            <Bar dataKey="desktop" stackId="a" radius={[0, 0, 4, 4]} />
-            <Bar dataKey="mobile" stackId="a" radius={[4, 4, 0, 0]} />
-          </BarChart>
-        </ChartContainer>
+        <chart.Context config={visitsConfig}>
+          <div mix={chart.container()}>
+            <BarChart data={months} aria-labelledby={`${handle.id}-title`}>
+              <CartesianGrid vertical={false} />
+              <XAxis dataKey="month" tickLine={false} tickMargin={10} axisLine={false} tickFormatter={shortMonth} />
+              <div mix={chart.tooltip()}>
+                <ChartTooltipContent hideLabel />
+              </div>
+              <ChartLegend content={<ChartLegendContent />} />
+              <Bar dataKey="desktop" stackId="a" radius={[0, 0, 4, 4]} />
+              <Bar dataKey="mobile" stackId="a" radius={[4, 4, 0, 0]} />
+            </BarChart>
+          </div>
+        </chart.Context>
       </CardContent>
       <CardFooter>
         <Trend>Showing total visitors for the last 6 months</Trend>
@@ -673,14 +704,18 @@ export const ChartBarNegativeExample = clientEntry(import.meta.url, function Cha
         <CardDescription>January - June 2024</CardDescription>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={profitConfig}>
-          <BarChart data={profits} margin={{ top: 20, bottom: 20 }} aria-labelledby={`${handle.id}-title`}>
-            <CartesianGrid vertical={false} />
-            <YAxis tickLine={false} axisLine={false} tickCount={5} />
-            <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel hideIndicator />} />
-            <Bar dataKey="profit" radius={4} label />
-          </BarChart>
-        </ChartContainer>
+        <chart.Context config={profitConfig}>
+          <div mix={chart.container()}>
+            <BarChart data={profits} margin={{ top: 20, bottom: 20 }} aria-labelledby={`${handle.id}-title`}>
+              <CartesianGrid vertical={false} />
+              <YAxis tickLine={false} axisLine={false} tickCount={5} />
+              <div mix={chart.tooltip({ cursor: false })}>
+                <ChartTooltipContent hideLabel hideIndicator />
+              </div>
+              <Bar dataKey="profit" radius={4} label />
+            </BarChart>
+          </div>
+        </chart.Context>
       </CardContent>
       <CardFooter>
         <Trend>Profit in thousands of francs</Trend>
@@ -700,15 +735,19 @@ export const ChartLineExample = clientEntry(import.meta.url, function ChartLineE
         <CardDescription>January - June 2024</CardDescription>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={visitsConfig}>
-          <LineChart data={months} margin={{ left: 12, right: 12 }} aria-labelledby={`${handle.id}-title`}>
-            <CartesianGrid vertical={false} />
-            <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} tickFormatter={shortMonth} />
-            <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
-            <Line dataKey="desktop" type="monotone" strokeWidth={2} dot={false} />
-            <Line dataKey="mobile" type="monotone" strokeWidth={2} dot={false} />
-          </LineChart>
-        </ChartContainer>
+        <chart.Context config={visitsConfig}>
+          <div mix={chart.container()}>
+            <LineChart data={months} margin={{ left: 12, right: 12 }} aria-labelledby={`${handle.id}-title`}>
+              <CartesianGrid vertical={false} />
+              <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} tickFormatter={shortMonth} />
+              <div mix={chart.tooltip({ cursor: false })}>
+                <ChartTooltipContent />
+              </div>
+              <Line dataKey="desktop" type="monotone" strokeWidth={2} dot={false} />
+              <Line dataKey="mobile" type="monotone" strokeWidth={2} dot={false} />
+            </LineChart>
+          </div>
+        </chart.Context>
       </CardContent>
       <CardFooter>
         <Trend>Showing total visitors for the last 6 months</Trend>
@@ -728,17 +767,21 @@ export const ChartAreaStackedExample = clientEntry(import.meta.url, function Cha
         <CardDescription>Showing total visitors for the last 6 months</CardDescription>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={visitsConfig}>
-          <AreaChart data={months} margin={{ left: 0, right: 12 }} aria-labelledby={`${handle.id}-title`}>
-            <CartesianGrid vertical={false} />
-            <YAxis tickLine={false} axisLine={false} tickCount={4} />
-            <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} tickFormatter={shortMonth} />
-            <ChartTooltip content={<ChartTooltipContent indicator="dot" />} />
-            <ChartLegend verticalAlign="top" content={<ChartLegendContent />} />
-            <Area dataKey="mobile" type="natural" stackId="a" fillOpacity={0.4} />
-            <Area dataKey="desktop" type="natural" stackId="a" fillOpacity={0.4} />
-          </AreaChart>
-        </ChartContainer>
+        <chart.Context config={visitsConfig}>
+          <div mix={chart.container()}>
+            <AreaChart data={months} margin={{ left: 0, right: 12 }} aria-labelledby={`${handle.id}-title`}>
+              <CartesianGrid vertical={false} />
+              <YAxis tickLine={false} axisLine={false} tickCount={4} />
+              <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} tickFormatter={shortMonth} />
+              <div mix={chart.tooltip()}>
+                <ChartTooltipContent indicator="dot" />
+              </div>
+              <ChartLegend verticalAlign="top" content={<ChartLegendContent />} />
+              <Area dataKey="mobile" type="natural" stackId="a" fillOpacity={0.4} />
+              <Area dataKey="desktop" type="natural" stackId="a" fillOpacity={0.4} />
+            </AreaChart>
+          </div>
+        </chart.Context>
       </CardContent>
       <CardFooter>
         <Trend>January - June 2024</Trend>
@@ -779,14 +822,18 @@ export const ChartPieExample = clientEntry(import.meta.url, function ChartPieExa
           <CardDescription>January - June 2024</CardDescription>
         </CardHeader>
         <CardContent>
-          <ChartContainer config={browserConfig} mix={square('17.5rem')}>
-            <PieChart aria-labelledby={`${handle.id}-title`}>
-              <ChartTooltip content={<ChartTooltipContent hideLabel />} />
-              <Pie data={browsers} dataKey="visitors" nameKey="browser" innerRadius={60} />
-              <ChartCenterLabel value={total.toLocaleString('en-US')} caption="Visitors" />
-              <ChartLegend content={<ChartLegendContent nameKey="browser" />} />
-            </PieChart>
-          </ChartContainer>
+          <chart.Context config={browserConfig}>
+            <div mix={[chart.container(), square('17.5rem')]}>
+              <PieChart aria-labelledby={`${handle.id}-title`}>
+                <div mix={chart.tooltip()}>
+                  <ChartTooltipContent hideLabel />
+                </div>
+                <Pie data={browsers} dataKey="visitors" nameKey="browser" innerRadius={60} />
+                <ChartCenterLabel value={total.toLocaleString('en-US')} caption="Visitors" />
+                <ChartLegend content={<ChartLegendContent nameKey="browser" />} />
+              </PieChart>
+            </div>
+          </chart.Context>
         </CardContent>
         <CardFooter>
           <Trend centered>Showing total visitors for the last 6 months</Trend>
@@ -815,26 +862,30 @@ export const ChartRadialExample = clientEntry(import.meta.url, function ChartRad
         <CardDescription>January - June 2024</CardDescription>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={radialConfig} mix={square('13.125rem')}>
-          <RadialBarChart
-            data={safari}
-            endAngle={100}
-            innerRadius={64}
-            outerRadius={94}
-            aria-labelledby={`${handle.id}-title`}
-          >
-            <PolarGrid
-              gridType="circle"
-              radialLines={false}
-              stroke="none"
-              polarRadius={[86, 74]}
-              fill={['var(--muted)', 'var(--card)']}
-            />
-            <ChartTooltip content={<ChartTooltipContent hideLabel nameKey="browser" />} />
-            <RadialBar dataKey="visitors" nameKey="browser" />
-            <ChartCenterLabel value={safari[0].visitors.toLocaleString('en-US')} caption="Visitors" size="lg" />
-          </RadialBarChart>
-        </ChartContainer>
+        <chart.Context config={radialConfig}>
+          <div mix={[chart.container(), square('13.125rem')]}>
+            <RadialBarChart
+              data={safari}
+              endAngle={100}
+              innerRadius={64}
+              outerRadius={94}
+              aria-labelledby={`${handle.id}-title`}
+            >
+              <PolarGrid
+                gridType="circle"
+                radialLines={false}
+                stroke="none"
+                polarRadius={[86, 74]}
+                fill={['var(--muted)', 'var(--card)']}
+              />
+              <div mix={chart.tooltip()}>
+                <ChartTooltipContent hideLabel nameKey="browser" />
+              </div>
+              <RadialBar dataKey="visitors" nameKey="browser" />
+              <ChartCenterLabel value={safari[0].visitors.toLocaleString('en-US')} caption="Visitors" size="lg" />
+            </RadialBarChart>
+          </div>
+        </chart.Context>
       </CardContent>
       <CardFooter>
         <Trend centered>Showing total visitors for the last 6 months</Trend>
@@ -854,15 +905,19 @@ export const ChartRadarExample = clientEntry(import.meta.url, function ChartRada
         <CardDescription>Showing total visitors for the last 6 months</CardDescription>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={visitsConfig} mix={square('15.625rem')}>
-          <RadarChart data={months} aria-labelledby={`${handle.id}-title`}>
-            <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="line" />} />
-            <PolarAngleAxis dataKey="month" />
-            <PolarGrid />
-            <Radar dataKey="desktop" fillOpacity={0.6} />
-            <Radar dataKey="mobile" />
-          </RadarChart>
-        </ChartContainer>
+        <chart.Context config={visitsConfig}>
+          <div mix={[chart.container(), square('15.625rem')]}>
+            <RadarChart data={months} aria-labelledby={`${handle.id}-title`}>
+              <div mix={chart.tooltip({ cursor: false })}>
+                <ChartTooltipContent indicator="line" />
+              </div>
+              <PolarAngleAxis dataKey="month" />
+              <PolarGrid />
+              <Radar dataKey="desktop" fillOpacity={0.6} />
+              <Radar dataKey="mobile" />
+            </RadarChart>
+          </div>
+        </chart.Context>
       </CardContent>
       <CardFooter>
         <Trend centered>January - June 2024</Trend>

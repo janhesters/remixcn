@@ -23,11 +23,10 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
+  chart,
   ChartCenterLabel,
-  ChartContainer,
   ChartLegend,
   ChartLegendContent,
-  ChartTooltip,
   ChartTooltipContent,
   Pie,
   PieChart,
@@ -176,16 +175,20 @@ export const BarChartCard = clientEntry(import.meta.url, function BarChartCard(h
           </CardDescription>
         </CardHeader>
         <CardContent mix={styles.stack}>
-          <ChartContainer config={trafficConfig} locale="en-US" mix={styles.chart('180px')}>
-            <BarChart data={traffic} margin={{ left: 0, right: 0, top: 8, bottom: 0 }} aria-labelledby={title}>
-              <CartesianGrid vertical={false} strokeDasharray="3 3" />
-              <XAxis dataKey="month" tickLine={false} tickMargin={8} axisLine={false} tickFormatter={shortMonth} />
-              <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dashed" />} />
-              <ChartLegend content={<ChartLegendContent />} />
-              <Bar dataKey="desktop" radius={radius} />
-              <Bar dataKey="mobile" radius={radius} />
-            </BarChart>
-          </ChartContainer>
+          <chart.Context config={trafficConfig} locale="en-US">
+            <div mix={[chart.container(), styles.chart('180px')]}>
+              <BarChart data={traffic} margin={{ left: 0, right: 0, top: 8, bottom: 0 }} aria-labelledby={title}>
+                <CartesianGrid vertical={false} strokeDasharray="3 3" />
+                <XAxis dataKey="month" tickLine={false} tickMargin={8} axisLine={false} tickFormatter={shortMonth} />
+                <div mix={chart.tooltip({ cursor: false })}>
+                  <ChartTooltipContent indicator="dashed" />
+                </div>
+                <ChartLegend content={<ChartLegendContent />} />
+                <Bar dataKey="desktop" radius={radius} />
+                <Bar dataKey="mobile" radius={radius} />
+              </BarChart>
+            </div>
+          </chart.Context>
           <dl mix={styles.totals}>
             {[
               { label: 'Desktop', value: desktopTotal.toLocaleString('en-US') },
@@ -244,14 +247,18 @@ export const PieChartCard = clientEntry(import.meta.url, function PieChartCard(h
           </CardAction>
         </CardHeader>
         <CardContent mix={styles.pieContent}>
-          <ChartContainer config={browserConfig} locale="en-US" mix={styles.pie}>
-            <PieChart aria-labelledby={title}>
-              <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} />
-              <Pie data={browsers} dataKey="visitors" nameKey="browser" innerRadius={50} strokeWidth={5} />
-              <ChartCenterLabel value={totalVisitors.toLocaleString('en-US')} caption="Visitors" />
-              <ChartLegend content={<ChartLegendContent nameKey="browser" />} />
-            </PieChart>
-          </ChartContainer>
+          <chart.Context config={browserConfig} locale="en-US">
+            <div mix={[chart.container(), styles.pie]}>
+              <PieChart aria-labelledby={title}>
+                <div mix={chart.tooltip({ cursor: false })}>
+                  <ChartTooltipContent hideLabel />
+                </div>
+                <Pie data={browsers} dataKey="visitors" nameKey="browser" innerRadius={50} strokeWidth={5} />
+                <ChartCenterLabel value={totalVisitors.toLocaleString('en-US')} caption="Visitors" />
+                <ChartLegend content={<ChartLegendContent nameKey="browser" />} />
+              </PieChart>
+            </div>
+          </chart.Context>
         </CardContent>
         <CardFooter mix={styles.pieFooter}>
           <div mix={styles.share}>
@@ -313,19 +320,21 @@ export const SleepReport = clientEntry(import.meta.url, function SleepReport(han
           <CardDescription>Last night · 7h 24m</CardDescription>
         </CardHeader>
         <CardContent mix={styles.stack3}>
-          <ChartContainer config={sleepConfig} locale="en-US" mix={styles.chart(space(32))}>
-            <BarChart
-              data={sleep}
-              margin={{ left: 0, right: 0, top: 0, bottom: 0 }}
-              barCategoryGap="25%"
-              aria-labelledby={title}
-            >
-              <XAxis dataKey="hour" hide />
-              <Bar dataKey="deep" stackId="a" radius={0} />
-              <Bar dataKey="light" stackId="a" radius={0} />
-              <Bar dataKey="rem" stackId="a" radius={[2, 2, 0, 0]} />
-            </BarChart>
-          </ChartContainer>
+          <chart.Context config={sleepConfig} locale="en-US">
+            <div mix={[chart.container(), styles.chart(space(32))]}>
+              <BarChart
+                data={sleep}
+                margin={{ left: 0, right: 0, top: 0, bottom: 0 }}
+                barCategoryGap="25%"
+                aria-labelledby={title}
+              >
+                <XAxis dataKey="hour" hide />
+                <Bar dataKey="deep" stackId="a" radius={0} />
+                <Bar dataKey="light" stackId="a" radius={0} />
+                <Bar dataKey="rem" stackId="a" radius={[2, 2, 0, 0]} />
+              </BarChart>
+            </div>
+          </chart.Context>
           <dl mix={styles.stats}>
             {sleepStats.map((stat) => (
               <div key={stat.label} mix={styles.stat}>
@@ -440,13 +449,17 @@ export const AnalyticsCard = clientEntry(import.meta.url, function AnalyticsCard
         <CardContent>
           <Status message={analytics.message()} />
         </CardContent>
-        <ChartContainer config={visitsConfig} locale="en-US" mix={styles.analyticsChart}>
-          <AreaChart data={visits} margin={{ left: 0, right: 0 }} aria-labelledby={title}>
-            <XAxis dataKey="month" hide tickFormatter={shortMonth} />
-            <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="line" hideLabel />} />
-            <Area dataKey="visitors" type="linear" fillOpacity={0.4} />
-          </AreaChart>
-        </ChartContainer>
+        <chart.Context config={visitsConfig} locale="en-US">
+          <div mix={[chart.container(), styles.analyticsChart]}>
+            <AreaChart data={visits} margin={{ left: 0, right: 0 }} aria-labelledby={title}>
+              <XAxis dataKey="month" hide tickFormatter={shortMonth} />
+              <div mix={chart.tooltip({ cursor: false })}>
+                <ChartTooltipContent indicator="line" hideLabel />
+              </div>
+              <Area dataKey="visitors" type="linear" fillOpacity={0.4} />
+            </AreaChart>
+          </div>
+        </chart.Context>
       </Card>
     )
   }
@@ -484,13 +497,24 @@ export const Visitors = clientEntry(import.meta.url, function Visitors(handle: H
           </CardAction>
         </CardHeader>
         <CardContent mix={styles.flush}>
-          <ChartContainer config={desktopConfig} locale="en-US" mix={styles.chart(space(48))}>
-            <AreaChart data={desktopVisits} margin={{ left: 0, right: 0, top: 6, bottom: 0 }} aria-labelledby={title}>
-              <XAxis dataKey="month" hide tickLine={false} axisLine={false} tickMargin={6} tickFormatter={shortMonth} />
-              <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="line" />} />
-              <Area dataKey="desktop" type="natural" fillOpacity={0.15} strokeWidth={2} />
-            </AreaChart>
-          </ChartContainer>
+          <chart.Context config={desktopConfig} locale="en-US">
+            <div mix={[chart.container(), styles.chart(space(48))]}>
+              <AreaChart data={desktopVisits} margin={{ left: 0, right: 0, top: 6, bottom: 0 }} aria-labelledby={title}>
+                <XAxis
+                  dataKey="month"
+                  hide
+                  tickLine={false}
+                  axisLine={false}
+                  tickMargin={6}
+                  tickFormatter={shortMonth}
+                />
+                <div mix={chart.tooltip({ cursor: false })}>
+                  <ChartTooltipContent indicator="line" />
+                </div>
+                <Area dataKey="desktop" type="natural" fillOpacity={0.15} strokeWidth={2} />
+              </AreaChart>
+            </div>
+          </chart.Context>
         </CardContent>
       </Card>
     )

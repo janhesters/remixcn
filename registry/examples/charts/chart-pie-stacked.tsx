@@ -9,7 +9,7 @@ import type { Handle } from 'remix/component'
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
-import { ChartContainer, ChartTooltip, ChartTooltipContent, Pie, PieChart } from '#remixcn/ui/chart.tsx'
+import { chart, ChartTooltipContent, Pie, PieChart } from '#remixcn/ui/chart.tsx'
 import type { ChartConfig, ChartPayloadItem } from '#remixcn/ui/chart.tsx'
 
 const desktopData = [
@@ -100,22 +100,22 @@ export const ChartPieStacked = clientEntry(import.meta.url, function ChartPieSta
         <CardDescription>January - June 2024</CardDescription>
       </CardHeader>
       <CardContent mix={contentStyles}>
-        <ChartContainer config={chartConfig} mix={containerStyles}>
-          <PieChart aria-labelledby={`${handle.id}-title`}>
-            <ChartTooltip
-              content={
+        <chart.Context config={chartConfig}>
+          <div mix={[chart.container(), containerStyles]}>
+            <PieChart aria-labelledby={`${handle.id}-title`}>
+              <div mix={chart.tooltip()}>
                 <ChartTooltipContent
                   labelKey="visitors"
                   nameKey="month"
                   indicator="line"
                   labelFormatter={seriesLabel}
                 />
-              }
-            />
-            <Pie data={desktopData} dataKey="desktop" nameKey="month" outerRadius={60} />
-            <Pie data={mobileData} dataKey="mobile" nameKey="month" innerRadius={70} outerRadius={90} />
-          </PieChart>
-        </ChartContainer>
+              </div>
+              <Pie data={desktopData} dataKey="desktop" nameKey="month" outerRadius={60} />
+              <Pie data={mobileData} dataKey="mobile" nameKey="month" innerRadius={70} outerRadius={90} />
+            </PieChart>
+          </div>
+        </chart.Context>
       </CardContent>
       <CardFooter mix={footerStyles}>
         <div mix={trendStyles}>

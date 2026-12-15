@@ -9,15 +9,7 @@ import type { Handle } from 'remix/component'
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
-import {
-  Area,
-  AreaChart,
-  CartesianGrid,
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  XAxis,
-} from '#remixcn/ui/chart.tsx'
+import { Area, AreaChart, CartesianGrid, chart, ChartTooltipContent, XAxis } from '#remixcn/ui/chart.tsx'
 import type { ChartConfig } from '#remixcn/ui/chart.tsx'
 
 const chartData = [
@@ -71,14 +63,18 @@ export const ChartAreaLinear = clientEntry(import.meta.url, function ChartAreaLi
         <CardDescription>Showing total visitors for the last 6 months</CardDescription>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={chartConfig}>
-          <AreaChart data={chartData} margin={{ left: 12, right: 12 }} aria-labelledby={`${handle.id}-title`}>
-            <CartesianGrid vertical={false} />
-            <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} tickFormatter={shortMonth} />
-            <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dot" hideLabel />} />
-            <Area dataKey="desktop" type="linear" fillOpacity={0.4} />
-          </AreaChart>
-        </ChartContainer>
+        <chart.Context config={chartConfig}>
+          <div mix={chart.container()}>
+            <AreaChart data={chartData} margin={{ left: 12, right: 12 }} aria-labelledby={`${handle.id}-title`}>
+              <CartesianGrid vertical={false} />
+              <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} tickFormatter={shortMonth} />
+              <div mix={chart.tooltip({ cursor: false })}>
+                <ChartTooltipContent indicator="dot" hideLabel />
+              </div>
+              <Area dataKey="desktop" type="linear" fillOpacity={0.4} />
+            </AreaChart>
+          </div>
+        </chart.Context>
       </CardContent>
       <CardFooter mix={footerStyles}>
         <div mix={trendStyles}>

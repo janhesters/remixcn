@@ -476,13 +476,7 @@
       "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/chart.tsx",
       "docs": "https://ui.shadcn.com/docs/components/base/chart",
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/examples/chart-example.tsx",
-      "dependsOn": [
-        "theme",
-        "styles",
-        "composite",
-        "anchor-position",
-        "layer"
-      ],
+      "dependsOn": ["theme", "styles", "composite", "layer", "chart-mixins"],
       "upstreamImports": [
         "cn",
         "react",
@@ -2348,6 +2342,17 @@
       ],
       "target": "registry/lib/select-mixins.tsx",
       "note": "Select's own mixins and its Context, which registry/ui/select.tsx exposes as select: select.Context holds the value, the open state and the form props, and select.trigger(), select.value(), select.content(), select.group(), select.label(), select.item(), select.separator(), select.scrollButton() and select.hiddenInput() give the elements you render their roles, with SelectChangeEvent and SelectOpenChangeEvent."
+    },
+    {
+      "name": "chart-mixins",
+      "title": "Chart mixins",
+      "kind": "helper",
+      "batch": 7,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/chart.tsx",
+      "dependsOn": ["theme", "styles", "anchor-position"],
+      "upstreamImports": ["cn", "react", "recharts"],
+      "target": "registry/lib/chart-mixins.tsx",
+      "note": "Chart's own mixins and its Context, which registry/ui/chart.tsx exposes as chart: chart.Context holds the config, the locale and the initial dimension, chart.container() gives the element you render the config's colors and a 16 by 9 box, and chart.tooltip() places yours beside the row the chart inspects. It also holds the config's types and the checks of its keys and colors."
     },
     {
       "name": "bubble-mixin",

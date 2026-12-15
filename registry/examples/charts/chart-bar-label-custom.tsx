@@ -9,16 +9,7 @@ import type { Handle } from 'remix/component'
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  LabelList,
-  YAxis,
-} from '#remixcn/ui/chart.tsx'
+import { Bar, BarChart, CartesianGrid, chart, ChartTooltipContent, LabelList, YAxis } from '#remixcn/ui/chart.tsx'
 import type { ChartConfig } from '#remixcn/ui/chart.tsx'
 
 const chartData = [
@@ -77,17 +68,21 @@ export const ChartBarLabelCustom = clientEntry(import.meta.url, function ChartBa
         <CardDescription>January - June 2024</CardDescription>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={chartConfig}>
-          <BarChart data={chartData} layout="vertical" margin={{ right: 16 }} aria-labelledby={`${handle.id}-title`}>
-            <CartesianGrid horizontal={false} />
-            <YAxis dataKey="month" hide />
-            <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="line" />} />
-            <Bar dataKey="desktop" fill="var(--color-desktop)" radius={4}>
-              <LabelList dataKey="month" position="insideLeft" offset={8} fill="var(--color-label)" fontSize={12} />
-              <LabelList dataKey="desktop" position="right" offset={8} fill="var(--foreground)" fontSize={12} />
-            </Bar>
-          </BarChart>
-        </ChartContainer>
+        <chart.Context config={chartConfig}>
+          <div mix={chart.container()}>
+            <BarChart data={chartData} layout="vertical" margin={{ right: 16 }} aria-labelledby={`${handle.id}-title`}>
+              <CartesianGrid horizontal={false} />
+              <YAxis dataKey="month" hide />
+              <div mix={chart.tooltip({ cursor: false })}>
+                <ChartTooltipContent indicator="line" />
+              </div>
+              <Bar dataKey="desktop" fill="var(--color-desktop)" radius={4}>
+                <LabelList dataKey="month" position="insideLeft" offset={8} fill="var(--color-label)" fontSize={12} />
+                <LabelList dataKey="desktop" position="right" offset={8} fill="var(--foreground)" fontSize={12} />
+              </Bar>
+            </BarChart>
+          </div>
+        </chart.Context>
       </CardContent>
       <CardFooter mix={footerStyles}>
         <div mix={trendStyles}>

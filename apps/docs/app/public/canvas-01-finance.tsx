@@ -21,9 +21,8 @@ import {
 import {
   Bar,
   BarChart,
+  chart,
   ChartCenterLabel,
-  ChartContainer,
-  ChartTooltip,
   ChartTooltipContent,
   Pie,
   PieChart,
@@ -154,17 +153,21 @@ export function ContributionHistory(handle: Handle<CanvasCardProps>) {
         <CardDescription>Last 6 months of activity</CardDescription>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={contributionConfig} mix={styles.chart('12.5rem')}>
-          <BarChart
-            data={contributions}
-            margin={{ left: 0, right: 0, top: 8, bottom: 0 }}
-            aria-labelledby="c01-contribution-title"
-          >
-            <XAxis dataKey="month" tickLine={false} tickMargin={8} axisLine={false} />
-            <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel mix={styles.tooltipWide} />} />
-            <Bar dataKey="amount" radius={barRadius(handle.props.style, 6)} />
-          </BarChart>
-        </ChartContainer>
+        <chart.Context config={contributionConfig}>
+          <div mix={[chart.container(), styles.chart('12.5rem')]}>
+            <BarChart
+              data={contributions}
+              margin={{ left: 0, right: 0, top: 8, bottom: 0 }}
+              aria-labelledby="c01-contribution-title"
+            >
+              <XAxis dataKey="month" tickLine={false} tickMargin={8} axisLine={false} />
+              <div mix={chart.tooltip({ cursor: false })}>
+                <ChartTooltipContent hideLabel mix={styles.tooltipWide} />
+              </div>
+              <Bar dataKey="amount" radius={barRadius(handle.props.style, 6)} />
+            </BarChart>
+          </div>
+        </chart.Context>
       </CardContent>
       <CardContent>
         <div mix={styles.pairWide}>
@@ -354,17 +357,21 @@ export function DividendIncome(handle: Handle<CanvasCardProps>) {
                 <div mix={item.title()}>{holding.name}</div>
                 <p mix={item.description()}>{holding.shares}</p>
               </div>
-              <ChartContainer config={dividendConfig} mix={styles.miniChart}>
-                <BarChart
-                  data={holding.data}
-                  margin={{ top: 0, right: 0, bottom: 0, left: 0 }}
-                  aria-label={`${holding.name} dividends by quarter`}
-                >
-                  <XAxis dataKey="q" hide />
-                  <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} />
-                  <Bar dataKey="value" radius={barRadius(handle.props.style, 3)} />
-                </BarChart>
-              </ChartContainer>
+              <chart.Context config={dividendConfig}>
+                <div mix={[chart.container(), styles.miniChart]}>
+                  <BarChart
+                    data={holding.data}
+                    margin={{ top: 0, right: 0, bottom: 0, left: 0 }}
+                    aria-label={`${holding.name} dividends by quarter`}
+                  >
+                    <XAxis dataKey="q" hide />
+                    <div mix={chart.tooltip({ cursor: false })}>
+                      <ChartTooltipContent hideLabel />
+                    </div>
+                    <Bar dataKey="value" radius={barRadius(handle.props.style, 3)} />
+                  </BarChart>
+                </div>
+              </chart.Context>
               <span mix={styles.miniAmount}>{holding.amount}</span>
             </div>
           ))}
@@ -622,22 +629,26 @@ export function SavingsProgress() {
   return () => (
     <Card>
       <CardContent>
-        <ChartContainer config={savingsConfig} mix={styles.donut}>
-          <PieChart aria-label="Savings progress: $24,000 saved of $30,000">
-            <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} />
-            <Pie
-              data={savings}
-              dataKey="value"
-              nameKey="name"
-              innerRadius={70}
-              outerRadius={95}
-              strokeWidth={0}
-              startAngle={90}
-              endAngle={-270}
-            />
-            <ChartCenterLabel value="$24,000" caption="80% of $30,000" />
-          </PieChart>
-        </ChartContainer>
+        <chart.Context config={savingsConfig}>
+          <div mix={[chart.container(), styles.donut]}>
+            <PieChart aria-label="Savings progress: $24,000 saved of $30,000">
+              <div mix={chart.tooltip({ cursor: false })}>
+                <ChartTooltipContent hideLabel />
+              </div>
+              <Pie
+                data={savings}
+                dataKey="value"
+                nameKey="name"
+                innerRadius={70}
+                outerRadius={95}
+                strokeWidth={0}
+                startAngle={90}
+                endAngle={-270}
+              />
+              <ChartCenterLabel value="$24,000" caption="80% of $30,000" />
+            </PieChart>
+          </div>
+        </chart.Context>
       </CardContent>
       <CardFooter mix={styles.facts}>
         <div mix={styles.fact}>

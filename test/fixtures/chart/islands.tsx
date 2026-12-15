@@ -10,10 +10,9 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
-  ChartContainer,
+  chart,
   ChartLegend,
   ChartLegendContent,
-  ChartTooltip,
   ChartTooltipContent,
   Line,
   LineChart,
@@ -50,23 +49,27 @@ const germanMonths = [
 /** German labels far longer than the English ones, in the legend, the tooltip, the axes and the table. */
 export const LongLabels = clientEntry(import.meta.url, function LongLabels() {
   return () => (
-    <ChartContainer config={germanConfig} locale="de-CH">
-      <BarChart
-        data={germanMonths}
-        aria-label="Besuche nach Gerät und Monat"
-        summary="Besuche nach Gerät für jeden Monat des Jahres."
-        keyboardHint="Die Pfeiltasten lesen jeden Wert vor."
-        emptyLabel="Keine Daten"
-      >
-        <CartesianGrid vertical={false} />
-        <YAxis tickLine={false} axisLine={false} />
-        <XAxis dataKey="monat" tickLine={false} axisLine={false} tickMargin={8} />
-        <ChartTooltip content={<ChartTooltipContent />} />
-        <ChartLegend content={<ChartLegendContent />} />
-        <Bar dataKey="arbeitsplatz" radius={2} />
-        <Bar dataKey="mobil" radius={2} />
-      </BarChart>
-    </ChartContainer>
+    <chart.Context config={germanConfig} locale="de-CH">
+      <div mix={chart.container()}>
+        <BarChart
+          data={germanMonths}
+          aria-label="Besuche nach Gerät und Monat"
+          summary="Besuche nach Gerät für jeden Monat des Jahres."
+          keyboardHint="Die Pfeiltasten lesen jeden Wert vor."
+          emptyLabel="Keine Daten"
+        >
+          <CartesianGrid vertical={false} />
+          <YAxis tickLine={false} axisLine={false} />
+          <XAxis dataKey="monat" tickLine={false} axisLine={false} tickMargin={8} />
+          <div mix={chart.tooltip()}>
+            <ChartTooltipContent />
+          </div>
+          <ChartLegend content={<ChartLegendContent />} />
+          <Bar dataKey="arbeitsplatz" radius={2} />
+          <Bar dataKey="mobil" radius={2} />
+        </BarChart>
+      </div>
+    </chart.Context>
   )
 })
 
@@ -83,14 +86,18 @@ const aprilDays = Array.from({ length: 30 }, (_, index) => ({
 /** Thirty days along a reversed axis, so the labels it keeps make room from the left edge, where Apr 30 sits. */
 export const ReversedDays = clientEntry(import.meta.url, function ReversedDays() {
   return () => (
-    <ChartContainer config={daysConfig}>
-      <LineChart data={aprilDays} aria-label="Visitors each day in April">
-        <CartesianGrid vertical={false} />
-        <XAxis dataKey="day" tickLine={false} axisLine={false} tickMargin={8} minTickGap={32} reversed />
-        <ChartTooltip content={<ChartTooltipContent />} />
-        <Line dataKey="visitors" dot={false} strokeWidth={2} />
-      </LineChart>
-    </ChartContainer>
+    <chart.Context config={daysConfig}>
+      <div mix={chart.container()}>
+        <LineChart data={aprilDays} aria-label="Visitors each day in April">
+          <CartesianGrid vertical={false} />
+          <XAxis dataKey="day" tickLine={false} axisLine={false} tickMargin={8} minTickGap={32} reversed />
+          <div mix={chart.tooltip()}>
+            <ChartTooltipContent />
+          </div>
+          <Line dataKey="visitors" dot={false} strokeWidth={2} />
+        </LineChart>
+      </div>
+    </chart.Context>
   )
 })
 
@@ -152,16 +159,20 @@ export const ChangingData = clientEntry(import.meta.url, function ChangingData(h
           </button>
         ))}
       </div>
-      <ChartContainer config={lineConfig}>
-        <LineChart data={datasets[shown]} margin={{ left: 12, right: 12 }} aria-label="Invoices per day">
-          <CartesianGrid vertical={false} />
-          <YAxis tickLine={false} axisLine={false} />
-          <XAxis dataKey="day" tickLine={false} axisLine={false} tickMargin={8} />
-          <ChartTooltip content={<ChartTooltipContent />} />
-          <Line dataKey="paid" strokeWidth={2} />
-          <Line dataKey="open" strokeWidth={2} />
-        </LineChart>
-      </ChartContainer>
+      <chart.Context config={lineConfig}>
+        <div mix={chart.container()}>
+          <LineChart data={datasets[shown]} margin={{ left: 12, right: 12 }} aria-label="Invoices per day">
+            <CartesianGrid vertical={false} />
+            <YAxis tickLine={false} axisLine={false} />
+            <XAxis dataKey="day" tickLine={false} axisLine={false} tickMargin={8} />
+            <div mix={chart.tooltip()}>
+              <ChartTooltipContent />
+            </div>
+            <Line dataKey="paid" strokeWidth={2} />
+            <Line dataKey="open" strokeWidth={2} />
+          </LineChart>
+        </div>
+      </chart.Context>
     </div>
   )
 })

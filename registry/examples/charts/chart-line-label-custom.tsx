@@ -9,16 +9,7 @@ import type { Handle } from 'remix/component'
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
-import {
-  CartesianGrid,
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  LabelList,
-  Line,
-  LineChart,
-  XAxis,
-} from '#remixcn/ui/chart.tsx'
+import { CartesianGrid, chart, ChartTooltipContent, LabelList, Line, LineChart, XAxis } from '#remixcn/ui/chart.tsx'
 import type { ChartConfig } from '#remixcn/ui/chart.tsx'
 
 const chartData = [
@@ -91,33 +82,38 @@ export const ChartLineLabelCustom = clientEntry(import.meta.url, function ChartL
         <CardDescription>January - June 2024</CardDescription>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={chartConfig}>
-          <LineChart data={chartData} margin={{ top: 24, left: 24, right: 24 }} aria-labelledby={`${handle.id}-title`}>
-            <CartesianGrid vertical={false} />
-            <XAxis dataKey="browser" hide />
-            <ChartTooltip
-              cursor={false}
-              content={<ChartTooltipContent indicator="line" nameKey="visitors" hideLabel />}
-            />
-            <Line
-              dataKey="visitors"
-              type="natural"
-              stroke="var(--color-visitors)"
-              strokeWidth={2}
-              dot={{ fill: 'var(--color-visitors)' }}
-              activeDot={{ r: 6 }}
+        <chart.Context config={chartConfig}>
+          <div mix={chart.container()}>
+            <LineChart
+              data={chartData}
+              margin={{ top: 24, left: 24, right: 24 }}
+              aria-labelledby={`${handle.id}-title`}
             >
-              <LabelList
-                position="top"
-                offset={12}
-                fill="var(--foreground)"
-                fontSize={12}
-                dataKey="browser"
-                formatter={browserLabel}
-              />
-            </Line>
-          </LineChart>
-        </ChartContainer>
+              <CartesianGrid vertical={false} />
+              <XAxis dataKey="browser" hide />
+              <div mix={chart.tooltip({ cursor: false })}>
+                <ChartTooltipContent indicator="line" nameKey="visitors" hideLabel />
+              </div>
+              <Line
+                dataKey="visitors"
+                type="natural"
+                stroke="var(--color-visitors)"
+                strokeWidth={2}
+                dot={{ fill: 'var(--color-visitors)' }}
+                activeDot={{ r: 6 }}
+              >
+                <LabelList
+                  position="top"
+                  offset={12}
+                  fill="var(--foreground)"
+                  fontSize={12}
+                  dataKey="browser"
+                  formatter={browserLabel}
+                />
+              </Line>
+            </LineChart>
+          </div>
+        </chart.Context>
       </CardContent>
       <CardFooter mix={footerStyles}>
         <div mix={trendStyles}>

@@ -18,15 +18,7 @@ import { toast } from '#remixcn/ui/sonner.tsx'
 import { table } from '#remixcn/ui/table.tsx'
 import { Tabs, TabsContent, TabsList, TabsTrigger, tabsChangeType } from '#remixcn/ui/tabs.tsx'
 
-import {
-  Area,
-  AreaChart,
-  CartesianGrid,
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  XAxis,
-} from '#remixcn/ui/chart.tsx'
+import { Area, AreaChart, CartesianGrid, chart, ChartTooltipContent, XAxis } from '#remixcn/ui/chart.tsx'
 import type { ChartConfig } from '#remixcn/ui/chart.tsx'
 import {
   Drawer,
@@ -1132,15 +1124,23 @@ function TableCellViewer(
             <div mix={viewerStyles.body}>
               {mobile ? null : (
                 <>
-                  <ChartContainer config={monthsConfig} mix={viewerStyles.chart}>
-                    <AreaChart data={months} margin={{ left: 0, right: 10 }} aria-label={`Visitors of ${item.header}`}>
-                      <CartesianGrid vertical={false} />
-                      <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} hide />
-                      <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dot" />} />
-                      <Area dataKey="mobile" type="natural" fillOpacity={0.6} stackId="a" />
-                      <Area dataKey="desktop" type="natural" fillOpacity={0.4} stackId="a" />
-                    </AreaChart>
-                  </ChartContainer>
+                  <chart.Context config={monthsConfig}>
+                    <div mix={[chart.container(), viewerStyles.chart]}>
+                      <AreaChart
+                        data={months}
+                        margin={{ left: 0, right: 10 }}
+                        aria-label={`Visitors of ${item.header}`}
+                      >
+                        <CartesianGrid vertical={false} />
+                        <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} hide />
+                        <div mix={chart.tooltip({ cursor: false })}>
+                          <ChartTooltipContent indicator="dot" />
+                        </div>
+                        <Area dataKey="mobile" type="natural" fillOpacity={0.6} stackId="a" />
+                        <Area dataKey="desktop" type="natural" fillOpacity={0.4} stackId="a" />
+                      </AreaChart>
+                    </div>
+                  </chart.Context>
                   <div mix={separator()} />
                   <div mix={viewerStyles.summary}>
                     <p mix={viewerStyles.trend}>

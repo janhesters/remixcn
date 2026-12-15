@@ -265,7 +265,7 @@ export default {
         let chart = page.locator('[data-slot="chart-area-interactive"] [data-slot="chart-surface"]')
         await chart.focus()
         await page.keyboard.press('End')
-        let tooltip = page.locator('[data-slot="chart-area-interactive"] [data-slot="chart-tooltip"]')
+        let tooltip = page.locator('[data-slot="chart-area-interactive"] [data-slot="chart-tooltip"][data-open]')
         await tooltip.waitFor()
         assert.match(await tooltip.innerText(), /Jun 30/)
         assert.match(await tooltip.innerText(), /Desktop\s+446/)

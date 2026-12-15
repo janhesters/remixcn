@@ -261,6 +261,21 @@ describe('charts gallery', () => {
     assert.deepEqual(problems, [])
   })
 
+  // Regression: chart.container()'s own 16 by 9 box beat the square one a pie's styles ask for;
+  // https://github.com/janhesters/remixcn/pull/1340#pullrequestreview-6343422484
+  it('keeps the square box each pie’s own styles ask for, as the server drew it and once it runs', async (t) => {
+    for (let javaScript of [false, true]) {
+      let { page } = await open(t, galleryPage('pie'), { javaScript })
+      let ratios = await page
+        .locator('[data-docs-chart] [data-slot="chart"]')
+        .evaluateAll((all) => all.map((node) => getComputedStyle(node).aspectRatio))
+      assert.equal(ratios.length, chartCategories.find((category) => category.name === 'pie')!.charts.length)
+      assert.deepEqual([...new Set(ratios)], ['1 / 1'], `JavaScript ${javaScript}: ${ratios.join(', ')}`)
+      let box = (await chart(page, 'chart-pie-simple').locator('[data-slot="chart"]').boundingBox())!
+      assert.deepEqual([Math.round(box.width), Math.round(box.height)], [250, 250], `JavaScript ${javaScript}`)
+    }
+  })
+
   it('reads the slice under a finger that slides from one slice onto the next without lifting', async (t) => {
     let { page, problems } = await open(t, galleryPage('pie'), { width: 390, touch: true })
     if (!isChromium(page)) return // Touch input runs through Chromium's DevTools protocol only.

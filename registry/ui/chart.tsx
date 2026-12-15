@@ -5,7 +5,17 @@
 import { css, Fragment, on, ref } from 'remix/component'
 import type { Handle, Props, RemixElement, RemixNode } from 'remix/component'
 
-import { computePosition } from '#remixcn/lib/anchor-position.ts'
+import {
+  chartTooltipOptions,
+  checkChartColor,
+  checkChartKey,
+  ChartError,
+  ChartInspection,
+  describeValue,
+  isChartKey,
+  readChartContext,
+} from '#remixcn/lib/chart-mixins.tsx'
+import type { ChartConfig } from '#remixcn/lib/chart-mixins.tsx'
 import { getNextIndex } from '#remixcn/lib/composite.ts'
 import { dismissableLayer } from '#remixcn/lib/layer.ts'
 import type { DismissRequest } from '#remixcn/lib/layer.ts'
@@ -13,13 +23,14 @@ import { mergeStyles, transition, visuallyHidden } from '#remixcn/lib/styles.ts'
 import type { Styles } from '#remixcn/lib/styles.ts'
 
 // Charts drawn as native SVG, in place of Recharts. A chart is a root, such as
-// BarChart, inside a ChartContainer, with parts as its children, as in shadcn:
-// grids, axes and series inside the SVG, and the tooltip and legend as HTML.
+// BarChart, in an element with chart.container() inside chart.Context, with
+// parts as its children, as in shadcn: grids, axes and series inside the SVG,
+// and the tooltip and legend as HTML.
 // The root reads its children's props during render, so the server draws the
 // whole chart, and the parts read the layout from the root.
 //
 // On the server and until the chart runs in the browser, it draws at the
-// container's initial dimension, scaled to fit, and offers its data as a text
+// Context's initial dimension, scaled to fit, and offers its data as a text
 // summary and a table that only assistive technology reads. In the browser it
 // measures its box and draws at that size, and the pointer or the arrow keys
 // inspect each value, as the tooltip shows and a status message says.
@@ -27,129 +38,22 @@ import type { Styles } from '#remixcn/lib/styles.ts'
 // The parts run in the browser inside your client entry, like Button. A chart
 // outside any client entry stays as the server drew it.
 
-export type ChartTheme = { light: string; dark: string }
-
-/** An icon for a config entry: a component that renders an SVG, such as one drawn with Icon. */
-export type ChartIcon = (handle: Handle<any>) => () => RemixNode
-
-export type ChartConfigItem = {
-  /** The name people read for the series or category, in the tooltip, the legend and the text alternatives. */
-  label?: string
-  /** Shows in place of the color swatch in the tooltip and legend. */
-  icon?: ChartIcon
-} & ({ color?: string; theme?: never } | { color?: never; theme: ChartTheme })
-
-/**
- * The labels, icons and colors of a chart's series and categories, by key.
- * Each color becomes the CSS variable `--color-<key>` on the container. A
- * theme color has a light and a dark value, which `light-dark()` picks by the
- * color scheme, so `data-theme` on any ancestor switches it.
- */
-export type ChartConfig = Record<string, ChartConfigItem>
+export { chart, ChartError, chartStyle, isChartColor, isChartKey } from '#remixcn/lib/chart-mixins.tsx'
+export type {
+  ChartConfig,
+  ChartConfigItem,
+  ChartContextProps,
+  ChartIcon,
+  ChartTheme,
+  ChartTooltipOptions,
+} from '#remixcn/lib/chart-mixins.tsx'
 
 /** The rows a chart draws: one object per category, slice or ring, with a number for each series key. */
 export type ChartData = readonly object[]
 
-/** Thrown while rendering a chart whose data or config it can't draw, with what to fix. */
-export class ChartError extends Error {
-  constructor(message: string) {
-    super(message)
-    this.name = 'ChartError'
-  }
-}
-
-function describe(value: unknown) {
-  if (typeof value === 'number') return String(value)
-  if (typeof value === 'string') return JSON.stringify(value.length > 40 ? `${value.slice(0, 40)}…` : value)
-  if (value === null || value === undefined) return String(value)
-  return Array.isArray(value) ? 'an array' : `a ${typeof value}`
-}
-
-const keyPattern = /^[\w-]+$/
-
-/** Whether a key may name a series or config entry: letters, digits, `-` and `_`, as a CSS variable name allows. */
-export function isChartKey(key: string): boolean {
-  return keyPattern.test(key)
-}
-
-function checkKey(key: unknown, what: string): string {
-  if (typeof key !== 'string' || !isChartKey(key)) {
-    throw new ChartError(`${what} ${describe(key)} may hold only letters, digits, "-" and "_".`)
-  }
-  return key
-}
-
-const colorFunctions = new Set([
-  'rgb',
-  'rgba',
-  'hsl',
-  'hsla',
-  'hwb',
-  'lab',
-  'lch',
-  'oklab',
-  'oklch',
-  'color',
-  'color-mix',
-  'light-dark',
-  'var',
-  'calc',
-])
-
-/**
- * Whether a value is a CSS color the chart may write into a style or an SVG
- * attribute: a hex color, a named color, or a color function, `var()`,
- * `color-mix()` or `light-dark()`. Quotes, semicolons, braces, colons and any
- * other function, such as `url()`, are refused, so a value can't end its
- * declaration or load anything.
- */
-export function isChartColor(value: string): boolean {
-  let color = value.trim()
-  if (color === '' || !/^[\w\s#%(),./+*-]+$/.test(color)) return false
-  let depth = 0
-  for (let [token, name] of color.matchAll(/([\w-]*)\(|\)/g)) {
-    if (token === ')') {
-      depth--
-      if (depth < 0) return false
-    } else if (name !== undefined && colorFunctions.has(name.toLowerCase())) depth++
-    else return false
-  }
-  return depth === 0
-}
-
-function checkColor(value: unknown, what: string): string {
-  if (typeof value !== 'string' || !isChartColor(value)) {
-    throw new ChartError(
-      `${what} must be a CSS color, such as #2563eb, oklch(0.6 0.2 250) or var(--chart-1), not ${describe(value)}.`,
-    )
-  }
-  return value.trim()
-}
-
-/**
- * The CSS variables of a config's colors, `--color-<key>`, for a `style`
- * prop. ChartContainer sets them; use it for your own container. It takes the
- * place of shadcn's ChartStyle, which wrote a style element, and checks every
- * key and color first.
- */
-export function chartStyle(config: ChartConfig): Record<string, string> {
-  let style: Record<string, string> = {}
-  for (let [key, item] of Object.entries(config)) {
-    checkKey(key, 'The chart config key')
-    if (item.theme) {
-      let light = checkColor(item.theme.light, `The light color of "${key}"`)
-      let dark = checkColor(item.theme.dark, `The dark color of "${key}"`)
-      style[`--color-${key}`] = `light-dark(${light}, ${dark})`
-    } else if (item.color !== undefined) {
-      style[`--color-${key}`] = checkColor(item.color, `The color of "${key}"`)
-    }
-  }
-  return style
-}
-
 /** The color of a series or category: its own color, the config's `--color-<key>`, or a chart token by position. */
 function seriesColor(key: string | undefined, index: number, own?: string) {
-  if (own !== undefined) return checkColor(own, `The color of "${key ?? index}"`)
+  if (own !== undefined) return checkChartColor(own, `The color of "${key ?? index}"`)
   let token = `var(--chart-${(index % 5) + 1})`
   return key !== undefined && isChartKey(key) ? `var(--color-${key}, ${token})` : token
 }
@@ -638,17 +542,17 @@ function readValue(row: object, key: string, index: number): number | null {
   if (value === null || value === undefined) return null
   if (typeof value !== 'number' || !Number.isFinite(value)) {
     throw new ChartError(
-      `"${key}" in row ${index + 1} must be a finite number, null or missing, not ${describe(value)}.`,
+      `"${key}" in row ${index + 1} must be a finite number, null or missing, not ${describeValue(value)}.`,
     )
   }
   return value
 }
 
 function checkData(data: unknown, what: string): ChartData {
-  if (!Array.isArray(data)) throw new ChartError(`${what} needs data as an array of rows, not ${describe(data)}.`)
+  if (!Array.isArray(data)) throw new ChartError(`${what} needs data as an array of rows, not ${describeValue(data)}.`)
   data.forEach((row, index) => {
     if (typeof row !== 'object' || row === null || Array.isArray(row)) {
-      throw new ChartError(`Row ${index + 1} of the chart data must be an object, not ${describe(row)}.`)
+      throw new ChartError(`Row ${index + 1} of the chart data must be an object, not ${describeValue(row)}.`)
     }
   })
   return data
@@ -706,85 +610,6 @@ function categoryText(config: ChartConfig, value: unknown) {
 
 function itemLabel(config: ChartConfig, item: ChartPayloadItem, nameKey?: string) {
   return configFor(config, item, nameKey ?? item.name ?? item.dataKey)?.label ?? item.name
-}
-
-// ---------------------------------------------------------------------------
-// Container.
-
-export interface ChartContainerProps extends Props<'div'> {
-  config: ChartConfig
-  /** The size the chart draws at on the server and until it measures its box (defaults to 320 by 200). */
-  initialDimension?: { width: number; height: number }
-  /** The locale of the default number format, in the tooltip, the axes and the text alternatives (defaults to `en-US`). */
-  locale?: string
-}
-
-interface ContainerState {
-  config: ChartConfig
-  initialDimension: { width: number; height: number }
-  format: (value: number) => string
-  /** Joins the values of a row in the locale's way, such as "Desktop 305, Mobile 200". */
-  list: (items: string[]) => string
-}
-
-// A block, not shadcn's flex box: its aspect ratio then grows to fit a plot
-// and legend taller than the ratio, which a flex box doesn't.
-const containerRule = css({
-  aspectRatio: '16 / 9',
-  minWidth: 0,
-  fontSize: 'var(--text-xs)',
-  lineHeight: 'var(--text-xs--line-height)',
-})
-
-function withStyle(own: Record<string, string>, style: unknown) {
-  if (typeof style === 'string') {
-    let declarations = Object.entries(own).map(([name, value]) => `${name}: ${value};`)
-    return [...declarations, style].join(' ')
-  }
-  return { ...own, ...(typeof style === 'object' && style !== null ? style : {}) }
-}
-
-/**
- * Holds a chart: its config, the CSS variables of its colors, and a box that
- * keeps a 16 by 9 aspect ratio unless your styles give it another size. Give
- * it a height, a minimum height or an aspect ratio, as shadcn asks, so the
- * chart has room to measure.
- */
-export function ChartContainer(handle: Handle<ChartContainerProps, ContainerState>) {
-  let state: ContainerState = {
-    config: {},
-    initialDimension: { width: 320, height: 200 },
-    format: String,
-    list: (items) => items.join(', '),
-  }
-  let formats = new Map<string, [Intl.NumberFormat, Intl.ListFormat]>()
-  handle.context.set(state)
-
-  return () => {
-    let { config, initialDimension, locale = 'en-US', id, style, mix, children, ...props } = handle.props
-    let [numbers, lists] = formats.get(locale) ?? [
-      new Intl.NumberFormat(locale),
-      new Intl.ListFormat(locale, { type: 'unit', style: 'short' }),
-    ]
-    formats.set(locale, [numbers, lists])
-    state.config = config
-    state.initialDimension = initialDimension ?? { width: 320, height: 200 }
-    state.format = (value) => numbers.format(Object.is(value, -0) ? 0 : value)
-    state.list = (items) => lists.format(items)
-
-    return (
-      <div
-        data-slot="chart"
-        data-chart={`chart-${id ?? handle.id}`}
-        id={id}
-        style={withStyle(chartStyle(config), style)}
-        {...props}
-        mix={[containerRule, mix]}
-      >
-        {children}
-      </div>
-    )
-  }
 }
 
 // ---------------------------------------------------------------------------
@@ -1141,15 +966,6 @@ export interface ChartCenterLabelProps {
   content?: (viewBox: ChartCenterLabelViewBox) => RemixNode
 }
 
-export interface ChartTooltipProps {
-  /** What the tooltip shows (defaults to `<ChartTooltipContent />`). It reads the row inspected from the chart. */
-  content?: RemixNode
-  /** Whether to mark the row inspected with the pointer: a band behind bars, or a line (defaults to `true`). The keyboard always marks it. */
-  cursor?: boolean
-  /** A row to inspect from the start, until the pointer or keyboard inspects another. */
-  defaultIndex?: number
-}
-
 export interface ChartLegendProps {
   /** What the legend shows (defaults to `<ChartLegendContent />`). */
   content?: RemixNode
@@ -1353,13 +1169,13 @@ function frameOf(handle: Handle<any, any>): FrameState {
 /** A CSS color, or a local paint such as `url(#<id>)`, which can't load anything. */
 function checkPaint(value: unknown, what: string): string {
   if (typeof value === 'string' && /^url\(#[\w-]+\)$/.test(value.trim())) return value.trim()
-  return checkColor(value, what)
+  return checkChartColor(value, what)
 }
 
 /** A fill: a CSS color, or `url(#<id>)` naming one of the chart's LinearGradient parts, by its own id. */
 function paintOf(frame: FrameState, value: string, what: string): string {
   let gradient = gradientOf(value)
-  if (gradient === undefined) return checkColor(value, what)
+  if (gradient === undefined) return checkChartColor(value, what)
   if (!frame.gradients.has(gradient)) {
     throw new ChartError(
       `${what} names url(#${gradient}), but the chart has no LinearGradient with the id "${gradient}".`,
@@ -1370,8 +1186,8 @@ function paintOf(frame: FrameState, value: string, what: string): string {
 
 function dotStyle(style: ChartDotStyle, color: string, what: string) {
   return {
-    fill: style.fill === undefined ? undefined : checkColor(style.fill, `The dot fill of "${what}"`),
-    stroke: style.stroke === undefined ? color : checkColor(style.stroke, `The dot stroke of "${what}"`),
+    fill: style.fill === undefined ? undefined : checkChartColor(style.fill, `The dot fill of "${what}"`),
+    stroke: style.stroke === undefined ? color : checkChartColor(style.stroke, `The dot stroke of "${what}"`),
   }
 }
 
@@ -1462,7 +1278,7 @@ export function Area(handle: Handle<AreaProps>) {
       stroke,
     } = handle.props
     let fillColor = fill === undefined ? series.color : paintOf(frame, fill, `The fill of "${series.key}"`)
-    let strokeColor = stroke === undefined ? series.color : checkColor(stroke, `The stroke of "${series.key}"`)
+    let strokeColor = stroke === undefined ? series.color : checkChartColor(stroke, `The stroke of "${series.key}"`)
     let active = model.activeIndex >= 0 ? series.points[model.activeIndex] : null
 
     return (
@@ -1563,7 +1379,7 @@ export function Bar(handle: Handle<BarProps>) {
     let { radius, label, shape, fill, stroke, strokeWidth, children } = handle.props
     let labelOptions = typeof label === 'object' ? label : {}
     let paint = fill === undefined ? series.color : paintOf(frame, fill, `The fill of "${series.key}"`)
-    let strokeColor = stroke === undefined ? undefined : checkColor(stroke, `The stroke of "${series.key}"`)
+    let strokeColor = stroke === undefined ? undefined : checkChartColor(stroke, `The stroke of "${series.key}"`)
     let { vertical } = model
 
     // A value label that would cover an earlier one stays out.
@@ -1687,7 +1503,7 @@ export function Pie(handle: Handle<PieProps>) {
     if (!model) return null
     let frame = frameOf(handle)
     let { dataKey, stroke = 'none', strokeWidth, label, labelLine, shape, children } = handle.props
-    let strokeColor = stroke === 'none' ? 'none' : checkColor(stroke, 'The stroke of the pie')
+    let strokeColor = stroke === 'none' ? 'none' : checkChartColor(stroke, 'The stroke of the pie')
     let sectors = model.sectors.filter((sector) => sector.dataKey === dataKey)
     let first = model.keys[0] === dataKey
     let line = labelLine ?? true
@@ -1785,8 +1601,8 @@ export function Radar(handle: Handle<RadarProps>) {
     let series = model?.series.find((candidate) => candidate.key === handle.props.dataKey)
     if (!model || !series) return null
     let { fillOpacity = 1, strokeWidth = 1, dot = false, fill, stroke } = handle.props
-    let fillColor = fill === undefined ? series.color : checkColor(fill, `The fill of "${series.key}"`)
-    let strokeColor = stroke === undefined ? 'none' : checkColor(stroke, `The stroke of "${series.key}"`)
+    let fillColor = fill === undefined ? series.color : checkChartColor(fill, `The fill of "${series.key}"`)
+    let strokeColor = stroke === undefined ? 'none' : checkChartColor(stroke, `The stroke of "${series.key}"`)
     let points = series.points.map((point) => [point.x, point.y] as const)
     let active = model.activeIndex >= 0 ? series.points[model.activeIndex] : undefined
 
@@ -1871,9 +1687,10 @@ export function PolarGrid(handle: Handle<PolarGridProps>) {
     let gridType = handle.props.gridType ?? (model.type === 'radial' ? 'circle' : 'polygon')
     let radii = polarRadius ? polarRadius.map((radius) => radius * model.radiusScale) : model.gridRadii
     let fills = (Array.isArray(fill) ? fill : fill === undefined ? [] : [fill]).map((color) =>
-      checkColor(color, 'A polar grid fill'),
+      checkChartColor(color, 'A polar grid fill'),
     )
-    let strokeColor = stroke === undefined || stroke === 'none' ? stroke : checkColor(stroke, 'The polar grid stroke')
+    let strokeColor =
+      stroke === undefined || stroke === 'none' ? stroke : checkChartColor(stroke, 'The polar grid stroke')
     let angles = model.spokes.map((spoke) => spoke.angle)
     let ring = (radius: number) =>
       gridType === 'circle' || angles.length < 3
@@ -1949,9 +1766,9 @@ export function PolarRadiusAxis(handle: Handle<PolarRadiusAxisProps>) {
   return () => {
     let model = polarOf(handle, 'PolarRadiusAxis')
     if (!model) return null
-    let format = handle.context.get(ChartContainer)?.format ?? String
+    let format = readChartContext(handle)?.format ?? String
     let { angle = 0, orientation = 'right', axisLine = true, tick = true, tickFormatter, stroke } = handle.props
-    let color = stroke === undefined ? undefined : checkColor(stroke, 'The polar radius axis stroke')
+    let color = stroke === undefined ? undefined : checkChartColor(stroke, 'The polar radius axis stroke')
     let anchor = orientation === 'middle' ? 'middle' : orientation === 'left' ? 'end' : 'start'
     let [x1, y1] = polarToCartesian(model.cx, model.cy, model.innerRadius, angle)
     let [x2, y2] = polarToCartesian(model.cx, model.cy, model.outerRadius, angle)
@@ -2015,7 +1832,7 @@ export function LinearGradient(handle: Handle<LinearGradientProps>) {
   return () => {
     let frame = frameOf(handle)
     let { id, x1 = 0, y1 = 0, x2 = 0, y2 = 1, stops } = handle.props
-    checkKey(id, 'The gradient id')
+    checkChartKey(id, 'The gradient id')
     return (
       <defs>
         <linearGradient id={`${frame.id}-${id}`} x1={x1} y1={y1} x2={x2} y2={y2}>
@@ -2023,7 +1840,7 @@ export function LinearGradient(handle: Handle<LinearGradientProps>) {
             <stop
               key={index}
               offset={typeof stop.offset === 'number' ? stop.offset : `${Number.parseFloat(stop.offset)}%`}
-              stop-color={checkColor(stop.color, `The color of stop ${index + 1} of "${id}"`)}
+              stop-color={checkChartColor(stop.color, `The color of stop ${index + 1} of "${id}"`)}
               stop-opacity={stop.opacity ?? 1}
             />
           ))}
@@ -2046,7 +1863,9 @@ function labelText(frame: FrameState, list: LabelListProps, payload: object, val
 }
 
 function labelStyle(list: LabelListProps) {
-  return list.fill === undefined ? undefined : { '--chart-label': checkColor(list.fill, 'The fill of a label list') }
+  return list.fill === undefined
+    ? undefined
+    : { '--chart-label': checkChartColor(list.fill, 'The fill of a label list') }
 }
 
 type Box = { x: number; y: number; width: number; height: number }
@@ -2259,66 +2078,6 @@ export function ChartCenterLabel(handle: Handle<ChartCenterLabelProps>) {
 // ---------------------------------------------------------------------------
 // Tooltip and legend.
 
-/**
- * Shows the row the pointer or keyboard inspects, next to it inside the
- * chart. Put it among the chart's parts. Its content reads the row from the
- * chart, so `content` can be any part of yours that calls
- * `getChartTooltip(handle)`.
- */
-export function ChartTooltip(handle: Handle<ChartTooltipProps>) {
-  let box: HTMLElement | null = null
-  let placed = false
-
-  function place(frame: FrameState) {
-    if (!box || !frame.anchor) return
-    let surface = box.offsetParent
-    if (!(surface instanceof HTMLElement)) return
-    let scale = frame.size.width > 0 ? surface.clientWidth / frame.size.width : 1
-    let [width, height] = [box.offsetWidth, box.offsetHeight]
-    let position = computePosition(
-      { x: frame.anchor.x * scale, y: frame.anchor.y * scale, width: 0, height: 0 },
-      { width, height },
-      { x: 0, y: 0, width: surface.clientWidth, height: surface.clientHeight },
-      { side: 'inline-end', align: 'start', sideOffset: 10, alignOffset: 10, collisionPadding: 0, dir: frame.dir },
-    )
-    // Too wide for either side of the row, it still stays inside the chart, over the row.
-    let x = Math.max(0, Math.min(position.x, surface.clientWidth - width))
-    let y = Math.max(0, Math.min(position.y, surface.clientHeight - height))
-    let translate = `${Math.round(x)}px ${Math.round(y)}px`
-    if (placed) {
-      box.style.setProperty('translate', translate)
-      return
-    }
-    // It opens where it points, rather than gliding there from where it closed.
-    box.style.setProperty('transition', 'none')
-    box.style.setProperty('translate', translate)
-    void box.offsetWidth
-    box.style.removeProperty('transition')
-    placed = true
-  }
-
-  return () => {
-    let frame = handle.context.get(ChartFrame)
-    if (!frame) throw new ChartError('ChartTooltip must be inside a chart, such as a BarChart.')
-    let { tooltip, running } = frame
-    if (!running) return null
-    if (tooltip.active) handle.queueTask(() => place(frame))
-    else placed = false
-
-    return (
-      <div
-        data-slot="chart-tooltip"
-        aria-hidden="true"
-        data-open={tooltip.active ? '' : undefined}
-        data-closed={tooltip.active ? undefined : ''}
-        mix={[tooltipBoxRule, ref((node) => (box = node))]}
-      >
-        {tooltip.payload.length > 0 ? (handle.props.content ?? <ChartTooltipContent />) : null}
-      </div>
-    )
-  }
-}
-
 export interface ChartTooltipContentProps extends Props<'div'> {
   /** Whether it shows; defaults to whether the chart inspects a row. */
   active?: boolean
@@ -2353,14 +2112,10 @@ export function getChartTooltip(handle: Handle<any, any>): ChartTooltipState {
   return handle.context.get(ChartFrame)?.tooltip ?? { active: false, index: -1, label: undefined, payload: [] }
 }
 
-function configOf(handle: Handle<any, any>): ContainerState | undefined {
-  return handle.context.get(ChartContainer)
-}
-
 /** The tooltip's box: the category, then a swatch, a name and a value for each series. */
 export function ChartTooltipContent(handle: Handle<ChartTooltipContentProps>) {
   return () => {
-    let container = configOf(handle)
+    let container = readChartContext(handle)
     let config = container?.config ?? {}
     let format = handle.context.get(ChartFrame)?.format ?? container?.format ?? String
     let state = getChartTooltip(handle)
@@ -2381,7 +2136,7 @@ export function ChartTooltipContent(handle: Handle<ChartTooltipContentProps>) {
     } = handle.props
     let [first] = payload
     if (!active || first === undefined) return null
-    let swatchColor = color === undefined ? undefined : checkColor(color, 'The tooltip color')
+    let swatchColor = color === undefined ? undefined : checkChartColor(color, 'The tooltip color')
 
     let key = labelKey ?? first.dataKey ?? first.name ?? 'value'
     let labelText =
@@ -2409,7 +2164,7 @@ export function ChartTooltipContent(handle: Handle<ChartTooltipContentProps>) {
             let rowFill = field(item.payload, 'fill')
             let indicatorColor =
               swatchColor ??
-              checkColor(typeof rowFill === 'string' ? rowFill : item.color, `The color of "${item.name}"`)
+              checkChartColor(typeof rowFill === 'string' ? rowFill : item.color, `The color of "${item.name}"`)
             return (
               <div
                 key={`${item.dataKey}-${item.name}`}
@@ -2481,7 +2236,7 @@ export interface ChartLegendContentProps extends Props<'div'> {
 /** The legend's list: a swatch or icon and a label for each series, slice or ring. */
 export function ChartLegendContent(handle: Handle<ChartLegendContentProps>) {
   return () => {
-    let config = configOf(handle)?.config ?? {}
+    let config = readChartContext(handle)?.config ?? {}
     let frame = handle.context.get(ChartFrame)
     let {
       payload = frame?.legend ?? [],
@@ -2507,7 +2262,7 @@ export function ChartLegendContent(handle: Handle<ChartLegendContentProps>) {
                   <span
                     data-slot="chart-legend-swatch"
                     aria-hidden="true"
-                    style={{ '--color-bg': checkColor(item.color, `The color of "${item.name}"`) }}
+                    style={{ '--color-bg': checkChartColor(item.color, `The color of "${item.name}"`) }}
                     mix={swatchRule}
                   />
                 )}
@@ -2550,7 +2305,7 @@ interface ChartRootProps {
   keyboardHint?: string
   /** Shows where the data has no rows (defaults to "No data"). */
   emptyLabel?: string
-  /** Turns a value into text for the table, the summary and the tooltip (defaults to the container's number format). */
+  /** Turns a value into text for the table, the summary and the tooltip (defaults to the Context's number format). */
   valueFormatter?: (value: number, dataKey: string) => string
   children?: RemixNode
 }
@@ -2718,7 +2473,7 @@ interface Inspected {
 
 interface FrameState {
   model: ChartModel
-  /** Turns a value into text, by the chart's valueFormatter or the container's locale. */
+  /** Turns a value into text, by the chart's valueFormatter or the Context's locale. */
   format: (value: number, dataKey: string) => string
   size: Size
   running: boolean
@@ -2784,7 +2539,7 @@ interface LayoutInput {
 function checkSeriesKeys(keys: string[]) {
   let seen = new Set<string>()
   for (let key of keys) {
-    checkKey(key, 'The series dataKey')
+    checkChartKey(key, 'The series dataKey')
     if (seen.has(key)) throw new ChartError(`Two series share the dataKey "${key}". Give each series its own key.`)
     seen.add(key)
   }
@@ -2798,7 +2553,7 @@ function gradientOf(fill: unknown): string | undefined {
 /** A row's own color, from its `fill` field, as Recharts reads it for the row's bar, slice or ring. */
 function rowColor(row: object | undefined, what: string): string | undefined {
   let fill = row === undefined ? undefined : field(row, 'fill')
-  return fill === undefined ? undefined : checkColor(fill, what)
+  return fill === undefined ? undefined : checkChartColor(fill, what)
 }
 
 function layoutCartesian({ type, props, parts, config, format, size, activeIndex }: LayoutInput): CartesianModel {
@@ -2948,7 +2703,7 @@ function layoutCartesian({ type, props, parts, config, format, size, activeIndex
         let cell = cells[index]?.fill
         let own =
           cell !== undefined
-            ? checkColor(cell, `The cell color of row ${index + 1}`)
+            ? checkChartColor(cell, `The cell color of row ${index + 1}`)
             : rowColor(data[index], `The fill of row ${index + 1}`)
         let length = Math.abs(end - base)
         let look = { negative: range[1] < range[0], color: own ?? color, own: own !== undefined }
@@ -3023,7 +2778,7 @@ function layoutPolar({ type, props, parts, config, size, activeIndex }: LayoutIn
     let total = 0
     let rings = pies.map((pie, pieIndex) => {
       let data = checkData(pie.data ?? props.data ?? [], 'Pie')
-      let dataKey = checkKey(pie.dataKey, 'The pie dataKey')
+      let dataKey = checkChartKey(pie.dataKey, 'The pie dataKey')
       let nameKey = pie.nameKey ?? 'name'
       let [rawInner = 0, rawOuter = 0] = radii[pieIndex] ?? []
       let outerRadius = rawOuter * radiusScale
@@ -3158,7 +2913,7 @@ function layoutPolar({ type, props, parts, config, size, activeIndex }: LayoutIn
   let [innerRadius, outerRadius, radiusScale] = ringRadii(props.innerRadius, props.outerRadius, maxRadius, [0.3, 1])
   let { startAngle = 0, endAngle = 360 } = props
   if (bars.length === 0) return { ...base, innerRadius, outerRadius, radiusScale, startAngle, endAngle }
-  bars.forEach((bar) => checkKey(bar.dataKey, 'The radial bar dataKey'))
+  bars.forEach((bar) => checkChartKey(bar.dataKey, 'The radial bar dataKey'))
   if (bars.length > 1) checkSeriesKeys(bars.map((bar) => bar.dataKey))
   let nameKey = bars[0]?.nameKey ?? 'name'
   let columns = bars.map((bar) =>
@@ -3612,7 +3367,7 @@ function ChartFrame(handle: Handle<FrameProps, FrameState>) {
   }
 
   return () => {
-    let container = handle.context.get(ChartContainer)
+    let container = readChartContext(handle)
     let config = container?.config ?? {}
     let format = container?.format ?? String
     let { type, children, summary, keyboardHint = defaultHint, emptyLabel = 'No data', valueFormatter } = handle.props
@@ -3622,9 +3377,9 @@ function ChartFrame(handle: Handle<FrameProps, FrameState>) {
       room: noRoom,
     }
     let parts = partsOf(children)
-    let [tooltipPart] = parts.filter((part) => part.type === ChartTooltip)
+    let tooltipPart = parts.find((part) => chartTooltipOptions(part) !== undefined)
     let [legendPart] = parts.filter((part) => part.type === ChartLegend)
-    let tooltipProps = (tooltipPart?.props ?? {}) as ChartTooltipProps
+    let tooltipProps = (tooltipPart && chartTooltipOptions(tooltipPart)) ?? {}
     let legendProps = (legendPart?.props ?? {}) as ChartLegendProps
     let svgParts = parts.filter((part) => part !== tooltipPart && part !== legendPart)
 
@@ -3801,7 +3556,7 @@ function ChartFrame(handle: Handle<FrameProps, FrameState>) {
             {showCursor && <ChartCursor />}
             {svgParts}
           </svg>
-          {tooltipPart ?? null}
+          {tooltipPart && <ChartInspection state={state}>{tooltipPart}</ChartInspection>}
           {rows === 0 && (
             <div data-slot="chart-empty" aria-hidden="true" mix={emptyRule}>
               {emptyLabel}
@@ -4070,18 +3825,6 @@ const emptyRule = css({
   color: 'var(--muted-foreground)',
   fontSize: 'var(--text-sm)',
   textAlign: 'center',
-})
-
-const tooltipBoxRule = css({
-  position: 'absolute',
-  top: 0,
-  left: 0,
-  zIndex: 1,
-  maxWidth: '100%',
-  ...transition('opacity', 'translate', 'visibility'),
-  // Open, the pointer can rest on it; closed, it lets presses through.
-  '&[data-closed]': { opacity: 0, visibility: 'hidden', pointerEvents: 'none' },
-  '&[data-open]': { '@starting-style': { opacity: 0 } },
 })
 
 const tooltipContentRule = css({

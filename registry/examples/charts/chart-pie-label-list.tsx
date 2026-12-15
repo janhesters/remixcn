@@ -9,7 +9,7 @@ import type { Handle } from 'remix/component'
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
-import { ChartContainer, ChartTooltip, ChartTooltipContent, LabelList, Pie, PieChart } from '#remixcn/ui/chart.tsx'
+import { chart, ChartTooltipContent, LabelList, Pie, PieChart } from '#remixcn/ui/chart.tsx'
 import type { ChartConfig } from '#remixcn/ui/chart.tsx'
 
 const chartData = [
@@ -84,14 +84,18 @@ export const ChartPieLabelList = clientEntry(import.meta.url, function ChartPieL
         <CardDescription>January - June 2024</CardDescription>
       </CardHeader>
       <CardContent mix={contentStyles}>
-        <ChartContainer config={chartConfig} mix={containerStyles}>
-          <PieChart aria-labelledby={`${handle.id}-title`}>
-            <ChartTooltip content={<ChartTooltipContent nameKey="visitors" hideLabel />} />
-            <Pie data={chartData} dataKey="visitors" nameKey="browser">
-              <LabelList dataKey="browser" fill="var(--background)" fontSize={12} formatter={browserLabel} />
-            </Pie>
-          </PieChart>
-        </ChartContainer>
+        <chart.Context config={chartConfig}>
+          <div mix={[chart.container(), containerStyles]}>
+            <PieChart aria-labelledby={`${handle.id}-title`}>
+              <div mix={chart.tooltip()}>
+                <ChartTooltipContent nameKey="visitors" hideLabel />
+              </div>
+              <Pie data={chartData} dataKey="visitors" nameKey="browser">
+                <LabelList dataKey="browser" fill="var(--background)" fontSize={12} formatter={browserLabel} />
+              </Pie>
+            </PieChart>
+          </div>
+        </chart.Context>
       </CardContent>
       <CardFooter mix={footerStyles}>
         <div mix={trendStyles}>

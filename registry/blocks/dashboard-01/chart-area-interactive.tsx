@@ -9,15 +9,7 @@ import { addDays, compareDates, formatCivilDate } from '#remixcn/lib/civil-date.
 import type { CivilDate } from '#remixcn/lib/civil-date.ts'
 import { watchMobile } from '#remixcn/lib/use-mobile.ts'
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
-import {
-  Area,
-  AreaChart,
-  CartesianGrid,
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  XAxis,
-} from '#remixcn/ui/chart.tsx'
+import { Area, AreaChart, CartesianGrid, chart, ChartTooltipContent, XAxis } from '#remixcn/ui/chart.tsx'
 import type { ChartConfig } from '#remixcn/ui/chart.tsx'
 import { onSelectChange, select } from '#remixcn/ui/select.tsx'
 import { ToggleGroup, ToggleGroupItem, toggleGroupChangeType } from '#remixcn/ui/toggle-group.tsx'
@@ -284,33 +276,32 @@ export function ChartAreaInteractive(handle: Handle) {
         </CardHeader>
         <CardContent mix={styles.content}>
           <Gradients id={fillId} />
-          <ChartContainer
-            config={chartConfig}
-            initialDimension={{ width: 800, height: 250 }}
-            style={{
-              '--dashboard-fill-desktop': `url(#${fillId}-desktop)`,
-              '--dashboard-fill-mobile': `url(#${fillId}-mobile)`,
-            }}
-            mix={styles.chart}
-          >
-            <AreaChart data={daysInRange(timeRange)} aria-labelledby={titleId}>
-              <CartesianGrid vertical={false} />
-              <XAxis
-                dataKey="date"
-                tickLine={false}
-                axisLine={false}
-                tickMargin={8}
-                minTickGap={32}
-                tickFormatter={shortDate}
-              />
-              <ChartTooltip
-                cursor={false}
-                content={<ChartTooltipContent indicator="dot" labelFormatter={(label) => shortDate(label)} />}
-              />
-              <Area dataKey="mobile" type="natural" stackId="a" />
-              <Area dataKey="desktop" type="natural" stackId="a" />
-            </AreaChart>
-          </ChartContainer>
+          <chart.Context config={chartConfig} initialDimension={{ width: 800, height: 250 }}>
+            <div
+              style={{
+                '--dashboard-fill-desktop': `url(#${fillId}-desktop)`,
+                '--dashboard-fill-mobile': `url(#${fillId}-mobile)`,
+              }}
+              mix={[chart.container(), styles.chart]}
+            >
+              <AreaChart data={daysInRange(timeRange)} aria-labelledby={titleId}>
+                <CartesianGrid vertical={false} />
+                <XAxis
+                  dataKey="date"
+                  tickLine={false}
+                  axisLine={false}
+                  tickMargin={8}
+                  minTickGap={32}
+                  tickFormatter={shortDate}
+                />
+                <div mix={chart.tooltip({ cursor: false })}>
+                  <ChartTooltipContent indicator="dot" labelFormatter={(label) => shortDate(label)} />
+                </div>
+                <Area dataKey="mobile" type="natural" stackId="a" />
+                <Area dataKey="desktop" type="natural" stackId="a" />
+              </AreaChart>
+            </div>
+          </chart.Context>
         </CardContent>
       </Card>
     )
