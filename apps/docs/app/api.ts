@@ -428,12 +428,19 @@ function readEvent(declaration: Declaration, declarations: Map<string, Declarati
   return { name: declaration.name, type, typeConstant, description: declaration.description, fields }
 }
 
-/** The parameters a change event's detail is made from, as `defineChangeEvent(type, (open: boolean) => …)` takes them. */
-function detailParams(text: string): MemberDoc[] | undefined {
+/**
+ * The fields of the interface a change event's detail is declared to return,
+ * as `defineChangeEvent(type, (open: boolean): OpenChange => …)` names it, or
+ * the parameters the detail is made from.
+ */
+function detailFields(text: string, types: ModuleContext['types']): MemberDoc[] | undefined {
   let call = text.indexOf('defineChangeEvent(')
   if (call === -1) return undefined
   let make = splitTopLevel(bracketed(text, call + 'defineChangeEvent'.length), ',')[1]
   if (!make?.startsWith('(')) return undefined
+  let returned = /^\): ([\w$]+) =>/.exec(make.slice(1 + bracketed(make, 0).length))?.[1]
+  let detail = returned ? types.get(returned) : undefined
+  if (detail && /^(?:export )?interface /.test(detail.lines[0]!)) return readMembers(detail.lines.slice(1, -1))
   return splitTopLevel(bracketed(make, 0), ',').flatMap((param) => {
     let match = /^([\w$]+)(\?)?: ([\s\S]+)$/.exec(param)
     return match
@@ -472,7 +479,7 @@ function definedFields(name: string, context: ModuleContext): MemberDoc[] | unde
     let body = detail ? types.get(detail.trim()) : undefined
     if (body && /^(?:export )?interface /.test(body.lines[0]!)) return readMembers(body.lines.slice(1, -1))
   }
-  return detailParams(text)
+  return detailFields(text, types)
 }
 
 /** An event class that `defineChangeEvent()`, or a function that calls it, defines: `export const TabsChangeEvent = defineChangeEvent('remixcn:tabs-change', …)`. */
@@ -481,7 +488,7 @@ function readChangeEvent(declaration: Declaration, context: ModuleContext): Even
   let match = /^export const ([\w$]+) = ([\w$]+)\(\s*'([^']+)'/.exec(text)
   if (!match) return undefined
   let [, name, define, type] = match
-  let fields = define === 'defineChangeEvent' ? detailParams(text) : definedFields(define!, context)
+  let fields = define === 'defineChangeEvent' ? detailFields(text, context.types) : definedFields(define!, context)
   if (!fields) return undefined
   let found = [...context.declarations.values()].find(
     (entry) => entry.exported && new RegExp(`^export const ([\\w$]+) = ${name}\\.on\\s*$`).test(entry.lines.join('\n')),
