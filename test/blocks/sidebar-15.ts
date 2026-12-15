@@ -58,10 +58,10 @@ export default {
           ['true', 'false', 'false'],
         )
         await lists.filter({ hasText: 'Favorites' }).click()
-        await right.getByRole('button', { name: 'Holidays' }).waitFor()
+        await right.getByRole('checkbox', { name: 'Holidays', exact: true }).waitFor()
         await lists.filter({ hasText: 'Other' }).focus()
         await page.keyboard.press('Enter')
-        await right.getByRole('button', { name: 'Travel' }).waitFor()
+        await right.getByRole('checkbox', { name: 'Travel', exact: true }).waitFor()
 
         // Plain menu items with shadcn's shortcuts, and no unread count on Inbox, as shadcn's block shows none.
         assert.equal(await row('Inbox').locator('[data-slot="sidebar-menu-badge"]').count(), 0)
@@ -70,6 +70,43 @@ export default {
         assert.deepEqual(await teams.allTextContents(), ['Acme Inc⌘1', 'Acme Corp.⌘2', 'Evil Corp.⌘3', 'Add team'])
         await teams.filter({ hasText: 'Evil Corp.' }).click()
         await left.getByRole('button', { name: 'Evil Corp.' }).waitFor()
+      },
+    },
+    {
+      title:
+        "shows and hides Sidebar 15's calendars as native check boxes by pointer and keyboard, also without JavaScript",
+      async run(t, { open, sidebar }) {
+        for (let javaScript of [true, false]) {
+          let page = await open(t, '/sidebar-15', { javaScript })
+          let right = page.locator(sidebar).filter({ hasText: 'New Calendar' })
+          let calendar = (name: string) => right.getByRole('checkbox', { name, exact: true })
+          let checked = (names: string[]) => Promise.all(names.map((name) => calendar(name).isChecked()))
+
+          // The first two of each list start on, in the server's HTML too.
+          assert.deepEqual(await checked(['Personal', 'Work', 'Family']), [true, true, false])
+          let row = right.locator('[data-slot="sidebar-menu-button"]', {
+            has: page.getByRole('checkbox', { name: 'Family', exact: true }),
+          })
+          assert.equal(await row.evaluate((node) => node.localName), 'label')
+
+          // A click on the row's name turns it on, and Space from the keyboard turns it off again.
+          await row.getByText('Family', { exact: true }).click()
+          assert.equal(await calendar('Family').isChecked(), true)
+          await calendar('Work').focus()
+          await page.keyboard.press('Tab')
+          assert.ok(await calendar('Family').evaluate((box) => box === document.activeElement))
+          await page.keyboard.press('Space')
+          assert.equal(await calendar('Family').isChecked(), false)
+          await page.keyboard.press('Shift+Tab')
+          await page.keyboard.press('Space')
+          assert.equal(await calendar('Work').isChecked(), false)
+
+          // A list the script opens keeps its own boxes.
+          if (javaScript) {
+            await right.getByRole('button', { name: 'Favorites' }).click()
+            assert.deepEqual(await checked(['Holidays', 'Birthdays']), [true, true])
+          }
+        }
       },
     },
   ],

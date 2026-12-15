@@ -2,10 +2,11 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { css, Fragment, on } from 'remix/component'
+import { css, Fragment } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { CheckIcon, ChevronRightIcon } from '#remixcn/lib/icons.tsx'
+import { ChevronRightIcon } from '#remixcn/lib/icons.tsx'
+import { indicator, mergeStyles } from '#remixcn/lib/styles.ts'
 import { collapsible } from '#remixcn/ui/collapsible.tsx'
 import { sidebar } from '#remixcn/ui/sidebar.tsx'
 
@@ -33,31 +34,32 @@ const styles = {
     '&[aria-expanded="true"] > svg:dir(rtl)': { rotate: '-90deg' },
   }),
   separator: css({ marginInline: 0 }),
-  // A box that fills and shows a check while the calendar shows.
-  box: css({
-    display: 'flex',
-    flexShrink: 0,
-    alignItems: 'center',
-    justifyContent: 'center',
-    width: '1rem',
-    aspectRatio: '1',
-    border: '1px solid var(--sidebar-border)',
-    borderRadius: 'var(--radius-xs)',
-    color: 'var(--sidebar-primary-foreground)',
-    '& > svg': { visibility: 'hidden', width: '0.75rem', height: '0.75rem' },
-    ':where([aria-pressed="true"]) > &': {
-      borderColor: 'var(--sidebar-primary)',
-      backgroundColor: 'var(--sidebar-primary)',
-      '& > svg': { visibility: 'visible' },
-    },
-  }),
+  // A native check box, so a calendar shows or hides also before the script
+  // runs. It fills and shows a check while the calendar shows.
+  box: css(
+    mergeStyles(
+      {
+        appearance: 'none',
+        flexShrink: 0,
+        boxSizing: 'border-box',
+        width: '1rem',
+        height: '1rem',
+        margin: 0,
+        border: '1px solid var(--sidebar-border)',
+        borderRadius: 'var(--radius-xs)',
+        backgroundColor: 'transparent',
+        color: 'var(--sidebar-primary-foreground)',
+        cursor: 'inherit',
+        '&:checked': { borderColor: 'var(--sidebar-primary)', backgroundColor: 'var(--sidebar-primary)' },
+        '&:focus-visible': { outlineColor: 'var(--sidebar-ring)' },
+      },
+      indicator('check', { when: '&:checked', size: '0.75rem' }),
+    ),
+  ),
 }
 
-/** Lists of calendars that open and close, each calendar a toggle that shows or hides it. */
+/** Lists of calendars that open and close, each calendar a check box that shows or hides it. */
 export function Calendars(handle: Handle<{ calendars: CalendarList[] }>) {
-  // The first two of each list show from the start.
-  let shown = new Set(handle.props.calendars.flatMap(({ items }) => items.slice(0, 2)))
-
   return () => (
     <>
       {handle.props.calendars.map((calendar, index) => (
@@ -72,23 +74,13 @@ export function Calendars(handle: Handle<{ calendars: CalendarList[] }>) {
                 <div mix={collapsible.panel()}>
                   <div mix={sidebar.groupContent()}>
                     <ul aria-label={calendar.name} mix={sidebar.menu()}>
-                      {calendar.items.map((item) => (
+                      {calendar.items.map((item, position) => (
                         <li key={item} mix={sidebar.menuItem()}>
-                          <button
-                            aria-pressed={shown.has(item) ? 'true' : 'false'}
-                            mix={[
-                              sidebar.menuButton(),
-                              on('click', () => {
-                                if (!shown.delete(item)) shown.add(item)
-                                handle.update()
-                              }),
-                            ]}
-                          >
-                            <span mix={styles.box}>
-                              <CheckIcon />
-                            </span>
+                          <label mix={sidebar.menuButton()}>
+                            {/* The first two of each list show from the start. */}
+                            <input type="checkbox" defaultChecked={position < 2} mix={styles.box} />
                             <span>{item}</span>
-                          </button>
+                          </label>
                         </li>
                       ))}
                     </ul>
