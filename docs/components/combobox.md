@@ -2,55 +2,58 @@
 
 A text input that filters a list of items to choose from, with one value or several shown as chips. The chosen value lives in a native `<select>`, which is also the control until the script runs and on a page without JavaScript.
 
-- Source: `registry/ui/combobox.tsx`. Needs `registry/lib/theme.css`, `styles.ts`, `aria.ts`, `icons.tsx`, `composite.ts`, `layer.ts`, `focus-scope.ts`, `modal.ts`, `anchor-position.ts`, `portal.tsx` and `top-layer.ts`, and `registry/ui/button.tsx` and `input-group.tsx`.
+- Source: `registry/ui/combobox.tsx`, which passes on the mixins and Context of `registry/lib/combobox-mixins.tsx`. Needs `registry/lib/theme.css`, `styles.ts`, `aria.ts`, `announce.tsx`, `state.ts`, `composite.ts`, `focus-scope.ts`, `anchor-position.ts`, `portal.tsx`, `popup.tsx`, which brings the layer, modal and top-layer helpers, `input-group-mixins.ts` and `select-mixins.tsx`, and `registry/ui/button.tsx`.
 - Examples: `registry/examples/combobox-example.tsx`. Run them with `bun run combobox-examples`.
 - Upstream: shadcn/ui [`combobox.tsx`](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/combobox.tsx), its [examples](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/examples/combobox-example.tsx) and [docs](https://ui.shadcn.com/docs/components/base/combobox), and [Base UI Combobox](https://base-ui.com/react/components/combobox.md).
 
 ## Usage
 
 ```tsx
+import { combobox, onComboboxChange } from '#remixcn/ui/combobox.tsx'
 import { field } from '#remixcn/ui/field.tsx'
-import {
-  Combobox,
-  ComboboxContent,
-  ComboboxEmpty,
-  ComboboxInput,
-  ComboboxItem,
-  ComboboxList,
-} from '#remixcn/ui/combobox.tsx'
+import { inputGroup } from '#remixcn/ui/input-group.tsx'
 
 const frameworks = ['Next.js', 'SvelteKit', 'Nuxt.js', 'Remix', 'Astro']
 
 <div mix={field()}>
   <label for="framework" mix={field.label()}>Framework</label>
-  <Combobox name="framework" items={frameworks}>
-    <ComboboxInput id="framework" placeholder="Select a framework" />
-    <ComboboxContent>
-      <ComboboxEmpty>No items found.</ComboboxEmpty>
-      <ComboboxList>
-        {(item: string) => (
-          <ComboboxItem key={item} value={item}>
-            {item}
-          </ComboboxItem>
-        )}
-      </ComboboxList>
-    </ComboboxContent>
-  </Combobox>
+  <combobox.Context name="framework" items={frameworks}>
+    <div mix={[inputGroup(), combobox.box(), onComboboxChange((event) => console.log(event.value))]}>
+      <input id="framework" placeholder="Select a framework" mix={[inputGroup.control(), combobox.input()]} />
+      <div mix={inputGroup.addon({ align: 'inline-end' })}>
+        <button aria-label="Show suggestions" mix={combobox.toggle()} />
+      </div>
+    </div>
+    <combobox.Portal>
+      <div mix={combobox.content()}>
+        <div mix={combobox.empty()}>No items found.</div>
+        <div mix={combobox.list()}>
+          {frameworks.map((framework) => (
+            <div key={framework} mix={combobox.item(framework)}>{framework}</div>
+          ))}
+        </div>
+        <div mix={combobox.status()} />
+      </div>
+    </combobox.Portal>
+    <select mix={combobox.hiddenInput()}>
+      <combobox.Options />
+    </select>
+  </combobox.Context>
 </div>
 ```
 
-The parts run in the browser inside your client entry: they take your functions and mixins, which can't cross from the server into an entry. Put the combobox in a component you mark with `clientEntry(...)`, as the examples do. A combobox the page renders outside any client entry stays a native select.
+You render every element and give it its role with a mixin from the `combobox` namespace (R-1667). `combobox.Context` holds the items, the value, the input's text, the open state and the form props, and renders nothing of its own. Render every item: those that don't match the search hide. Render the input before the popup or inside it, and the native `<select>` last: it holds the form value. The behavior runs inside your client entry, so put the combobox in a component you mark with `clientEntry(...)`, as the examples do. A combobox the page renders outside any client entry stays a native select.
 
 ## How it runs
 
-- **Server and no JavaScript.** The server renders a native `<select>` after your parts, with an option for every item of `items`, an optgroup for every labelled group, and the chosen options selected. A multiple combobox renders a `<select multiple>`. The input, the chips and the trigger wait hidden. Without JavaScript, and while the script loads, that select is the control: the browser draws its list, checks `required`, submits and resets it.
+- **Server and no JavaScript.** The server renders your native `<select>`, through `<combobox.Options />`, with an option for every item of `items`, an optgroup for every labelled group, and the chosen options selected. In a multiple combobox it is a `<select multiple>`. The input, the chips and the trigger wait hidden. Without JavaScript, and while the script loads, that select is the control: the browser draws its list, checks `required`, submits and resets it.
 - **Once it runs.** The input shows, and the native select moves out of sight: it loses its tab stop, hides from assistive technology, and gives focus on to the input, also focus it held when the script started. It keeps its name, so the form gets the chosen values from one control, in the order they were chosen. A choice made in it before the script ran, or that the browser restored, becomes the value.
-- **Text and value.** The input's text is a search, never a value, as in Base UI. Typing filters the list; choosing an item writes its label into the input; when the list closes, the text goes back to the chosen item's label, or empties in a multiple combobox and in a popup's search. Text you edit while the list stays closed goes back once focus leaves the combobox. Emptying the input of a single combobox clears its value. A `name` on ComboboxInput sends the text too, but only once the script runs, so a page without it never sends a text the native select doesn't match. Prefer `name` on Combobox.
-- **Ids and ARIA.** The control's `id`, `aria-label`, `aria-labelledby`, `aria-describedby`, `aria-invalid`, `aria-errormessage`, `aria-details` and `aria-description` go to whichever control shows: the native select before the script runs, then the input, or the trigger when the search sits in the popup. So a `<label for>`, a description and an error name and describe both. Its `disabled`, `required` and `placeholder` go to the native select too.
+- **Text and value.** The input's text is a search, never a value, as in Base UI. Typing filters the list; choosing an item writes its label into the input; when the list closes, the text goes back to the chosen item's label, or empties in a multiple combobox and in a popup's search. Text you edit while the list stays closed goes back once focus leaves the combobox. Emptying the input of a single combobox clears its value. A `name` on your input sends the text too, but only once the script runs, so a page without it never sends a text the native select doesn't match. Prefer `name` on `combobox.Context`.
+- **Ids and ARIA.** The control's `id`, `aria-label`, `aria-labelledby`, `aria-describedby`, `aria-invalid`, `aria-errormessage`, `aria-details` and `aria-description` go to whichever control shows: the native select before the script runs, then the input, or the trigger when the search sits in the popup. So a `<label for>`, a description and an error name and describe both. Your input's `disabled`, `required` and `placeholder` go to the native select too.
 - **Validation.** A required combobox without a choice blocks the form, before and after the script runs. Once it runs, the browser's check moves the native select over the input, so its message points there, and focus goes on to the input, which turns `aria-invalid` until a valid choice.
-- **Events.** A choice dispatches `input` and `change` from the native select, so a form's change listener and `new FormData(form)` see the new value. They fire with the render that commits the value your owner keeps, while the list may still fade out, and the input reads the item's label by then. Choosing the chosen item again, a choice `details.cancel()` stops and one a controlled owner declines change nothing and fire nothing, and neither does a reset, as with a native select.
+- **Events.** Each proposed value first goes out as `ComboboxChangeEvent`, each new text as `ComboboxInputChangeEvent`, both from the input, and each proposed open change as `ComboboxOpenChangeEvent` from the popup. All bubble, and a listener cancels one with `preventDefault()`. A choice then dispatches `input` and `change` from the native select, so a form's change listener and `new FormData(form)` see the new value. They fire with the render that commits the value your owner keeps, while the list may still fade out, and the input reads the item's label by then. Choosing the chosen item again, a choice a listener cancels and one a controlled owner declines change nothing and fire nothing, and neither does a reset, as with a native select.
 - **Reset.** A form reset returns to the default value, and the input to its label. A reset that a listener cancels changes nothing.
-- **Results.** The list's status says how many items match once a search rests for 600ms, such as "3 results available.", and ComboboxEmpty, a live region, says when none does.
+- **Results.** `combobox.status()` is the one live region: it says how many items match once a search rests for 600ms, such as "3 results available.", or reads the text of `combobox.empty()` when none does.
 
 ## Keys
 
@@ -86,116 +89,120 @@ With the search in a popup, the trigger opens the list with Enter, Space, ArrowD
 
 ## API
 
-### `Combobox`
+### `combobox.Context`
 
-Groups the parts and holds the value, the input's text and whether the list is open. It renders no element of its own, only the native select after your parts.
+Holds the items, the value, the input's text, whether the list is open and the form props, which its parts share. It renders no element of its own.
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `items` | `Item[]`, or groups `{ items: Item[] }` | | The items. The list renders those that match the search; the native select offers all of them |
-| `filteredItems` | Same shape | | Shows these in place of the ones Combobox filters, such as results you load. Keep the chosen items in `items` |
+| `items` | `Item[]`, or groups `{ items: Item[] }` | | The items. Render all of them in the list: those that don't match the search hide. The native select offers all of them |
+| `filteredItems` | Same shape | | Shows these in place of the ones the combobox filters, such as results you load. Render these, and keep the chosen items in `items` |
 | `filter` | `(item, query, itemToString) => boolean`, or `null` | `contains` of `createComboboxFilter()` | Decides which items match; `null` shows every item |
 | `limit` | `number` | `-1` | Shows at most this many items, also of `filteredItems` |
 | `locale` | `string \| string[]` | | The locale of the default filter |
 | `itemToStringLabel` | `(item) => string` | the item's `label`, or the item | The text in the input, in chips and for the default filter |
 | `itemToStringValue` | `(item) => string` | the item's `value`, or its label | The text the form submits |
 | `isItemEqualToValue` | `(item, value) => boolean` | `Object.is` | Whether an item stands for a value, for items that aren't the same object |
-| `value` | `Item \| null`, or `Item[]` when `multiple` | | The chosen value, for a combobox you control. Render the new value from `onValueChange` |
+| `value` | `Item \| null`, or `Item[]` when `multiple` | | The chosen value, for a combobox you control. Render the new value from `onComboboxChange()` |
 | `defaultValue` | `Item \| null`, or `Item[]` | `null` or `[]` | The value chosen at first. The server selects its options, and a form reset returns to it |
-| `onValueChange` | `(value, details) => void` | | Called before the value changes, with `details.reason`, `details.event` and `details.cancel()` |
 | `multiple` | `boolean` | `false` | Lets the user choose several items, in the order chosen |
 | `inputValue`, `defaultInputValue` | `string` | the chosen item's label | The input's text, for an input you control, or at first |
-| `onInputValueChange` | `(text, details) => void` | | Called before the text changes. `details.signal` aborts once the text changes again or the combobox goes away; `details.isItemPress` marks a clear after a choice in a multiple combobox |
 | `open`, `defaultOpen` | `boolean` | `false` | Whether the list is open, for a list you control, or once the combobox runs |
-| `onOpenChange` | `(open, details) => void` | | Called before the list opens or closes, with a reason and `details.cancel()` |
 | `autoHighlight` | `boolean \| 'always'` | `false` | Highlights the first match while you type, or whenever the list shows items |
 | `highlightItemOnHover` | `boolean` | `true` | Whether the pointer moves the highlight |
 | `openOnInputClick` | `boolean` | `true` | Whether a press on the input opens the list |
 | `loopFocus` | `boolean` | `true` | Whether the arrow keys pass through the input between the last and the first item |
 | `modal` | `boolean` | `false` | Whether the page stays still while the list is open: no scrolling, and the rest of the page is inert |
-| `onItemHighlighted` | `(item \| undefined, details) => void` | | Called when another item lights up, with `'keyboard'`, `'pointer'` or `'none'` |
 | `name`, `form`, `autocomplete`, `required`, `disabled` | | | Go to the native select. A disabled combobox leaves the form, as a native select does |
 | `readOnly` | `boolean` | `false` | The list opens, but no other value can be chosen |
 
-The value reasons are `'item-press'`, `'input-clear'`, `'clear-press'`, `'chip-remove-press'`, `'escape-key'`, `'native-change'`, `'reset'` and `'none'` (Backspace or Delete on a chip, typing on a closed trigger). The text reasons are `'input-change'`, `'input-clear'`, `'item-press'`, `'clear-press'`, `'escape-key'`, `'reset'` and `'none'`. The open reasons follow Base UI: `'trigger-press'`, `'input-press'`, `'input-change'`, `'input-clear'`, `'item-press'`, `'clear-press'`, `'escape-key'`, `'outside-press'`, `'focus-out'`, `'list-navigation'`, `'disabled'`, `'trigger-removed'` and `'none'`.
+### Events
 
-### `ComboboxInput`
-
-An input group, `inputGroup()`, around a native `<input role="combobox">` with `aria-autocomplete="list"`, `aria-expanded`, `aria-controls` and, while open, `aria-activedescendant`, and a chevron that opens the list. Your `mix`, `class` and `style` go to the group, as shadcn's `className` does; every other prop goes to the input. It renders `data-slot="combobox-input"` on the group and `data-popup-open` on the input.
-
-| Prop | Type | Default | What it does |
+| Event | Mixin | Fields | Dispatched from |
 | --- | --- | --- | --- |
-| `showTrigger` | `boolean` | `true` | Shows the chevron. It isn't a tab stop, and focus stays in the input |
-| `showClear` | `boolean` | `false` | Shows a button that clears the value and the text while there is either; the chevron gives way to it |
-| `triggerLabel`, `clearLabel` | `string` | `'Show suggestions'`, `'Clear'` | The buttons' names for assistive technology |
-| `children` | `RemixNode` | | Addons, such as an element with `inputGroup.addon()` and an icon |
-| `disabled` | `boolean` | | Turns the combobox off, also its native select |
-| `id`, `aria-*`, `required`, `placeholder` | | | Go to whichever control shows, as above |
+| `ComboboxChangeEvent` (`remixcn:combobox-change`) | `onComboboxChange(handler)` | `value` (the chosen item or `null`), `values` (every chosen item, in the order chosen), `reason`, `cause` | The input, or the trigger when the search sits in the popup, before the value changes; `preventDefault()` keeps the current value |
+| `ComboboxInputChangeEvent` (`remixcn:combobox-input-change`) | `onComboboxInputChange(handler)` | `text`, `reason`, `cause`, `signal`, which aborts once the text changes again or the combobox goes away, and `isItemPress`, which marks a clear after a choice in a multiple combobox | The input, before the text changes; `preventDefault()` keeps the current text |
+| `ComboboxOpenChangeEvent` (`remixcn:combobox-open-change`) | `onComboboxOpenChange(handler)` | `open`, `reason`, `cause` | The popup, before it opens or closes; `preventDefault()` keeps it as it is |
+| `ComboboxHighlightEvent` (`remixcn:combobox-highlight`) | `onComboboxHighlight(handler)` | `item`, or `undefined` for none, `reason`, `cause` | The input, once another item lit up; canceling it changes nothing |
 
-Put a ComboboxInput in ComboboxContent for a search in the popup: it takes focus while the popup is open and empties when it closes.
+They bubble, so a mixin on an element around the input hears them too. The popup renders at the end of the page once the combobox runs, so put `onComboboxOpenChange()` on the popup itself. Typing only searches, so it fires `ComboboxInputChangeEvent` alone; a value that commits fires `ComboboxChangeEvent`, and then the native select's `input` and `change`.
 
-### `ComboboxTrigger`
+The value reasons are `'item-press'`, `'input-clear'`, `'clear-press'`, `'chip-remove-press'`, `'escape-key'`, `'native-change'`, `'reset'` and `'none'` (Backspace or Delete on a chip, typing on a closed trigger). The text reasons are `'input-change'`, `'input-clear'`, `'item-press'`, `'clear-press'`, `'escape-key'`, `'reset'` and `'none'`. The open reasons follow Base UI: `'trigger-press'`, `'input-press'`, `'input-change'`, `'input-clear'`, `'item-press'`, `'escape-key'`, `'outside-press'`, `'focus-out'`, `'list-navigation'`, `'parent-dismissed'`, `'disabled'`, `'trigger-removed'` and `'none'`. The highlight reasons are `'keyboard'`, `'pointer'` and `'none'`.
 
-A `<button type="button">` with your children and a chevron, styled like a select's trigger. With the search in ComboboxContent, it is the control, as in shadcn's "Combobox in Popup": `role="combobox"`, `aria-haspopup="dialog"`, a tab stop, and the id and ARIA props that go to the native select until the combobox runs. Beside an input outside the popup, it is a button without a tab stop. It renders `data-popup-open`, `data-placeholder` and `data-disabled`.
+### `combobox.input()`
 
-### `ComboboxValue`
+On your native `<input>`: `role="combobox"` with `aria-autocomplete="list"`, `aria-expanded`, `aria-controls` and, while open, `aria-activedescendant`. It renders `data-popup-open`, and `data-pending` until the combobox runs, which hides it. Its `id`, ARIA props, `required` and `placeholder` go to whichever control shows, as above, and `disabled` turns the whole combobox off. Give it its look with `inputGroup.control()` inside a box, with `input()` on its own, or put it in `combobox.chips()`, which needs neither.
 
-The chosen value, without an element of its own: the item's label, the labels with commas in a multiple combobox, or `placeholder` while nothing is chosen.
+Inside `combobox.content()` it is the popup's search: it takes focus while the popup is open and empties when it closes.
 
-| Prop | Type | What it does |
+### `combobox.box()`
+
+On the element around the input, such as one with `inputGroup()`: the list lines up with it, a press in it never closes the list, and it waits hidden until the combobox runs. Around a search in the popup, it takes the popup's quieter look.
+
+### `combobox.toggle()`, `combobox.clear()`
+
+On native buttons beside the input, in an `inputGroup.addon()`. The toggle is the chevron that opens and closes the list; it draws its own mark, so leave the button empty. The clear button clears the value and the text, and shows only while there is either; the toggle beside it gives way to it. Put an icon in it. Neither is a tab stop, and focus stays in the input. Name both with `aria-label`, such as "Show suggestions" and "Clear".
+
+### `combobox.trigger()`
+
+On your native `<button>`, for a combobox whose search sits in the popup, as in shadcn's "Combobox in Popup": `role="combobox"`, `aria-haspopup="dialog"`, a tab stop, a chevron of its own, and the id and ARIA props that go to the native select until the combobox runs. It renders `data-popup-open`, `data-placeholder` and `data-disabled`. Beside an input outside the popup, use `combobox.toggle()`.
+
+### `combobox.value(options)`
+
+On an empty `<span>` inside the trigger: the chosen item's label, or the labels with commas in a multiple combobox. Content you render in it yourself stays.
+
+| Option | Type | What it does |
 | --- | --- | --- |
-| `placeholder` | `RemixNode` | What shows while nothing is chosen. Its text is also the native select's empty option |
-| `children` | `RemixNode \| (value) => RemixNode` | What shows instead; a function gets the item or `null`, or the list of items in a multiple combobox, such as chips |
+| `placeholder` | `string` | What shows while nothing is chosen. It is also the native select's empty option |
+| `format` | `(value) => string` | The text to show instead; it gets the item or `null`, or the list of items in a multiple combobox |
 
-### `ComboboxContent`
+### `combobox.content(options)`
 
-The popup: a native `popover` in the top layer, kept in the document while closed. It holds a status that says the results, and with a search inside it is a `role="dialog"` named like the trigger. It renders `data-open`, `data-closed`, `data-empty`, `data-side` and `data-align`.
+On your popup element: a native `popover` in the top layer, kept in the document while closed. With a search inside, it is a `role="dialog"` named like the trigger. It renders `data-open`, `data-closed`, `data-empty`, `data-side` and `data-align`. Wrap it in `combobox.Portal`.
 
-| Prop | Type | Default | What it does |
+| Option | Type | Default | What it does |
 | --- | --- | --- | --- |
 | `side` | `'top' \| 'bottom' \| 'left' \| 'right' \| 'inline-start' \| 'inline-end'` | `'bottom'` | The side of the input |
 | `sideOffset`, `align`, `alignOffset` | `number`, `'start' \| 'center' \| 'end'`, `number` | `6`, `'start'`, `0` | Gap and alignment |
-| `anchor` | `Element`, `ComboboxAnchor` or `() => Element \| null` | the chips, the input's group, or the trigger | What to line up with |
+| `anchor` | `Element` or `() => Element \| null` | the chips, the box, the input or the trigger | What to line up with |
 | `collisionPadding` | `number` | `5` | Space to keep from the viewport's edges |
 | `collisionAvoidance` | `{ side?: 'flip' \| 'none'; align?: 'shift' \| 'none' }` | flip and shift | How to stay in view |
-| `resultsLabel` | `(count) => string` | `'N results available.'` | What the status says once a search rests |
 
 The popup is as wide as what it lines up with, and at most as wide as the viewport: long items wrap. It is at most 18rem tall, and the list scrolls.
 
-### `ComboboxList`
+### `combobox.list()`
 
-A `role="listbox"`, with `aria-multiselectable` in a multiple combobox, named by the control's label. Give it a function, and it calls it with each matching item, or each group that has a match, with only its matching items. It renders `data-empty`.
+On your list element: a `role="listbox"`, with `aria-multiselectable` in a multiple combobox, named by the control's label. It renders `data-empty`.
 
-### `ComboboxGroup`, `ComboboxLabel`, `ComboboxCollection`
+### `combobox.item(item, options)`
 
-A `role="group"` that its ComboboxLabel names, and in the native select an optgroup with the label's text. Pass the group's `items` from the list's function; ComboboxCollection inside calls its function with each of them. A group without a match leaves the list.
-
-### `ComboboxItem`
-
-A `role="option"` with `aria-selected`, and a check while chosen. It renders `data-selected`, `data-highlighted` and `data-disabled`.
-
-| Prop | Type | What it does |
-| --- | --- | --- |
-| `value` | `Item` | The item it stands for |
-| `disabled` | `boolean` | Keeps it from being chosen; it still shows |
+On each item: a `role="option"` with `aria-selected`, and a check in its own `::after` while chosen. `item` is one of `items`, or a value of your own. It hides with `hidden` while it doesn't match the search, and renders `data-selected`, `data-highlighted` and `data-disabled`. `{ disabled: true }` keeps it from being chosen; it still shows.
 
 Enter on the highlighted item clicks it, so your click listeners hear the keyboard too. A link in an item handles its own click.
 
-### `ComboboxEmpty`
+### `combobox.group(options)`, `combobox.label()`, `combobox.separator()`
 
-A `role="status"` live region, outside the listbox, that shows its children while no item matches. It stays in the document, empty, while items match, so assistive technology hears the text as it appears.
+A `role="group"` that its `combobox.label()` names, and in the native select an optgroup with the label's text. It hides while none of its items match. `{ label }` names the optgroup of a group inside a component of yours, whose label the server can't read. A separator is a line at the end of a group or between two. It hides while no item shows after it, and assistive technology skips it, as it does a label outside a group.
 
-### `ComboboxSeparator`
+### `combobox.empty()`, `combobox.status(options)`
 
-A line between items or groups, hidden from assistive technology.
+`combobox.empty()` shows your element, outside the listbox, while no item matches. `combobox.status()` makes an empty element in the popup the live region that says how many items match once a search rests, or reads the empty text. It is visually hidden. `{ label: (count) => string }` says it in another language; the default is `'N results available.'`.
 
-### `ComboboxChips`, `ComboboxChip`, `ComboboxChipsInput`
+### `combobox.chips()`, `combobox.chip(item)`, `combobox.chipRemove(item)`
 
-ComboboxChips is the box of a multiple combobox, a `role="toolbar"` while it holds chips. The list lines up with it, and a press on its empty space focuses the input. ComboboxChip is a chosen item, in the order of the values, focusable with the keys above; `showRemove` (default `true`) adds a remove button named `removeLabel`, by default "Remove" and the chip's text. ComboboxChipsInput is the text input after the chips, with the props of ComboboxInput's input.
+`combobox.chips()` is the box of a multiple combobox, a `role="toolbar"` while it holds chips. The list lines up with it, and a press on its empty space focuses the input. `combobox.chip(item)` marks a chosen item, focusable with the keys above. `combobox.chipRemove(item)`, on a native button inside it, removes it; put an icon in it. Its name is "Remove" and the item's label, unless you give it an `aria-label`.
 
-### `createComboboxAnchor()`
+### `combobox.Values`
 
-In place of shadcn's `useComboboxAnchor()`: call it once in your component's setup, put its `mix` on the element to line up with, and pass it to ComboboxContent's `anchor`. Its `current` is the element once it is in the document. ComboboxChips anchors the list by itself.
+Calls its function with the chosen items, in the order they were chosen, and renders the result, such as a chip for each one. Use it when the combobox keeps its own value; with a value you control, map that instead.
+
+### `combobox.hiddenInput()`, `combobox.Options`
+
+On your native `<select>`, with `<combobox.Options />` inside it: the options of every item, optgroups for labelled groups, and an empty option for the placeholder. It takes the Context's `name`, `form`, `autocomplete`, `required`, `disabled` and `multiple`. Until the combobox runs, it is the control; then it moves out of sight. Render it after the input and the items.
+
+### `combobox.Portal`
+
+Renders the popup at the end of the body once the combobox runs, as described under Composition.
 
 ### `createComboboxFilter(options)`
 
@@ -203,51 +210,53 @@ In place of Base UI's `useFilter()`: `contains`, `startsWith` and `endsWith` wit
 
 ### Also exported
 
-`ComboboxProps`, `ComboboxSingleProps`, `ComboboxMultipleProps`, `ComboboxInputProps`, `ComboboxTriggerProps`, `ComboboxValueProps`, `ComboboxContentProps`, `ComboboxListProps`, `ComboboxGroupProps`, `ComboboxLabelProps`, `ComboboxCollectionProps`, `ComboboxItemProps`, `ComboboxChipProps`, `ComboboxChipsInputProps`, `ComboboxItems`, `ComboboxItemGroup`, `ComboboxFilter`, `ComboboxFilters`, `ComboboxFilterOptions`, `ComboboxAnchor`, `CollisionAvoidance`, the reason types and the details types.
+`ComboboxContextProps`, `ComboboxSingleProps`, `ComboboxMultipleProps`, `ComboboxValuesProps`, `ComboboxValueOptions`, `ComboboxContentOptions`, `ComboboxGroupOptions`, `ComboboxItemOptions`, `ComboboxStatusOptions`, `ComboboxItems`, `ComboboxItemGroup`, `ComboboxFilter`, `ComboboxFilters`, `ComboboxFilterOptions`, `ComboboxChange`, `ComboboxInputChange`, `ComboboxChangeReason`, `ComboboxInputChangeReason`, `ComboboxOpenChangeReason` and `ComboboxHighlightReason`.
 
 ## Composition
 
-- **Results you load.** Combobox sends no request. Load results in `onInputValueChange`, pass `details.signal` to your request, and drop an answer that arrives after it aborted: it belongs to an older search. Show the results with `filter={null}` and `items`, or with `filteredItems`, and keep the chosen item in `items` so its label stays known. The Async results example does this with a made-up directory.
-- **An item with an empty value.** An item whose form value is empty, such as the Popup example's Select country, is a value like any other, as in Base UI: the trigger shows its label, and the server marks its option, not the empty placeholder option, as selected, so the browser keeps the choice when the script starts (#249). The placeholder option carries `data-slot="combobox-native-placeholder"`, so choosing that item in the native select before the script runs keeps it, in a multiple combobox too, whether `items`, hand-written ComboboxItems or `filteredItems` give it, while the placeholder clears the choice, though both send an empty value (#631).
+- **Results you load.** Combobox sends no request. Load results in `onComboboxInputChange()`, pass the event's `signal` to your request, and drop an answer that arrives after it aborted: it belongs to an older search. Show the results with `filter={null}` and `items`, or with `filteredItems`, and keep the chosen item in `items` so its label stays known. The Async results example does this with a made-up directory.
+- **An item with an empty value.** An item whose form value is empty, such as the Popup example's Select country, is a value like any other, as in Base UI: the trigger shows its label, and the server marks its option, not the empty placeholder option, as selected, so the browser keeps the choice when the script starts (#249). The placeholder option carries `data-slot="combobox-native-placeholder"`, so choosing that item in the native select before the script runs keeps it, in a multiple combobox too, whether `items`, hand-written items or `filteredItems` give it, while the placeholder clears the choice, though both send an empty value (#631).
 - **Changing items.** Items may come and go, also while the list is open. An item that stays keeps its id and its highlight; when the highlighted item goes, nothing is highlighted, or the first match with `autoHighlight`. `aria-activedescendant` never points at an item that left.
 - **Values that have no item.** A value without an item stays the value: the input shows its label, and the native select keeps it in a hidden option, so the form submits it. A default without an item stays there too, for a form reset.
 - **A disabled item that is chosen.** It stays chosen and submits. Before the script runs, the native select hides its option instead of disabling it, since a disabled option leaves the form.
 - **Changing defaults.** A new `defaultValue` doesn't change the current choice; it changes what a form reset returns to.
 - **A change the owner declines.** When you control `value` and keep the old one after a choice, the clear button or Escape, the input goes back to the label of the value you keep, so it shows what the form submits. After you empty the input yourself, it stays empty while you edit and shows that label once focus leaves.
-- **Chips in your JSX.** ComboboxValue's function renders the chips and the input after them, as in shadcn. When the last chip goes, Remix renders that input anew; the combobox gives focus to the new one.
-- **Static items.** Without `items`, hand-written ComboboxItems show and can be chosen, but nothing filters them, as Base UI's Empty and filtering need `items`.
+- **Chips in your JSX.** Render a chip for each chosen item inside `combobox.Values`, with the input after it, in your own JSX. When the last chip goes and Remix renders the input anew, the combobox gives focus to the new one.
+- **Where the parts run.** The native select reads what your parts rendered, so `combobox.hiddenInput()` goes after them, also in a page without items.
+- **Static items.** Without `items`, the items you render by hand show and can be chosen, but nothing filters them, as Base UI's Empty and filtering need `items`.
 - **Several comboboxes.** Each has its own ids, layer and value. Focus leaving one closes its list.
 - **In a dialog.** The list opens above the dialog in the top layer, and Escape closes only the list.
-- **Where it renders.** Once its client entry runs, the popup renders through Remix's `Portal` into the body, or into the dialog, popover or form around the input, or the trigger when the search sits in the popup, or an element marked with `data-portal-container`. So it stays usable in a modal dialog, its items still read the context of the parts around the combobox, and a search with a `name` still submits with the form around it. The native select, the trigger and a search outside the popup stay where you render them, with their labels and their form, and focus stays in the input while the highlight moves. A search inside `ComboboxContent`, as in the In a popup example, is part of the popup, so it moves with the popup wherever the popup renders. The popup keeps the `dir`, `lang` and `data-theme` it had beside its input, and Tab moves between a popup that isn't modal and the page as if it sat where you render it. A listener or theme token on a wrapper around the combobox reaches the popup only once you mark that wrapper with `data-portal-container`, or set the token on the root or on the popup with `mix`. Server HTML keeps the popup in place, closed. Without `Portal`, as in an app locked to a `remix/component` from before Remix 3.4.0, it renders in place.
-- **Overrides.** A `css()` you pass with `mix` renders after the part's own rule, so it wins.
+- **Where it renders.** Once its client entry runs, the popup inside `combobox.Portal` renders through Remix's `Portal` into the body, or into the dialog, popover or form around the input, or the trigger when the search sits in the popup, or an element marked with `data-portal-container`. So it stays usable in a modal dialog, its items still read the context of the parts around the combobox, and a search with a `name` still submits with the form around it. The native select, the trigger and a search outside the popup stay where you render them, with their labels and their form, and focus stays in the input while the highlight moves. A search inside `combobox.content()`, as in the In a popup example, is part of the popup, so it moves with the popup wherever the popup renders. The popup keeps the `dir`, `lang` and `data-theme` it had beside its input, and Tab moves between a popup that isn't modal and the page as if it sat where you render it. A listener or theme token on a wrapper around the combobox reaches the popup only once you mark that wrapper with `data-portal-container`, or set the token on the root or on the popup with `mix`. Server HTML keeps the popup in place, closed. Without `Portal`, as in an app locked to a `remix/component` from before Remix 3.4.0, it renders in place.
+- **Overrides.** A `css()` you mix in after the part's own mixin renders after its rule, so it wins.
 
 ## Source and behavior map
 
 | Upstream | RemixCN | Notes |
 | --- | --- | --- |
-| `Combobox` on Base UI's `Combobox.Root` | `Combobox` | Renders the native select that holds the value in place of Base UI's hidden input |
-| Root `items`, `filteredItems`, `filter`, `limit`, `locale` | Same | Items registered from `items`; without it, hand-written items don't filter |
+| `Combobox` on Base UI's `Combobox.Root` | `combobox.Context` | Renders nothing; your native select with `combobox.hiddenInput()` and `combobox.Options` holds the value in place of Base UI's hidden input |
+| Root `items`, `filteredItems`, `filter`, `limit`, `locale` | Same | You render every item, and those that don't match hide; without `items`, nothing filters |
 | Root `itemToStringLabel`, `itemToStringValue`, `isItemEqualToValue` | Same | `{ value, label }` items need neither function, as in Base UI |
-| Root `value`, `defaultValue`, `onValueChange`, `multiple` | Same | Multiple values keep the order they were chosen in |
-| Root `inputValue`, `defaultInputValue`, `onInputValueChange` | Same | `details.signal` is new: it aborts with the next text, for results you load |
-| Root `open`, `defaultOpen`, `onOpenChange`, `autoHighlight`, `highlightItemOnHover`, `openOnInputClick`, `loopFocus`, `modal`, `onItemHighlighted` | Same | `autoHighlight` takes `true` or `'always'` |
+| Root `value`, `defaultValue`, `multiple` | Same | Multiple values keep the order they were chosen in |
+| Root `onValueChange`, `onInputValueChange`, `onOpenChange`, `onItemHighlighted` | `ComboboxChangeEvent`, `ComboboxInputChangeEvent`, `ComboboxOpenChangeEvent` and `ComboboxHighlightEvent`, with their `on…()` mixins | Bubbling, and cancelable but for the highlight, through `state.ts` (R-1667). The text event's `signal` is new: it aborts with the next text, for results you load |
+| Root `inputValue`, `defaultInputValue`, `open`, `defaultOpen`, `autoHighlight`, `highlightItemOnHover`, `openOnInputClick`, `loopFocus`, `modal` | Same | `autoHighlight` takes `true` or `'always'` |
 | Root `name`, `form`, `autoComplete`, `required`, `disabled`, `readOnly` | `name`, `form`, `autocomplete`, `required`, `disabled`, `readOnly` | On the native select |
-| Root `actionsRef`, `onOpenChangeComplete`, `inputRef`, `id`, `inline`, `grid`, `virtualized`, `Combobox.Row` | Not ported | The value commits before the exit ends, so nothing waits for it; find the native select by `[data-slot="combobox-native-select"]` |
+| Root `actionsRef`, `onOpenChangeComplete`, `inputRef`, `id`, `inline`, `grid`, `virtualized`, `Combobox.Row` | Not ported | The value commits before the exit ends, so nothing waits for it; the native select is your own element |
 | `Combobox.createItems()` | `itemToStringValue` and `isItemEqualToValue` | Stable ids for object items without a collection type |
-| `useFilter()`, `useFilteredItems()` | `createComboboxFilter()`, the list's function | Plain functions instead of hooks |
-| `useComboboxAnchor()` | `createComboboxAnchor()` | A `ref()` mixin and `current`, made once in setup; ComboboxChips anchors by itself |
-| `ComboboxInput` on `InputGroup`, `InputGroupInput`, `Combobox.Input` | `ComboboxInput` | RemixCN's `inputGroup()` mixins; `showTrigger` and `showClear` as in shadcn; `triggerLabel` and `clearLabel` name the buttons, which shadcn leaves unnamed |
-| `ComboboxClear` on `Combobox.Clear` | Inside `ComboboxInput` with `showClear` | Not exported, as in shadcn |
-| `ComboboxTrigger` on `Combobox.Trigger` | `ComboboxTrigger` | Looks like a select's trigger, since `render` isn't ported; the chevron inside ComboboxInput is a button with `inputGroup.button()` |
-| `ComboboxValue` on `Combobox.Value` | Same | No element of its own; `placeholder` and function children as in Base UI |
-| `ComboboxContent` on `Portal`, `Positioner` and `Popup` | `ComboboxContent`, a native popover, rendered through `portal.tsx` | Once its client entry runs, Remix's `Portal` renders it into the body, or the dialog, popover or form around the control that places it, or an element marked with `data-portal-container`, which stand in for `container`. With the search outside the popup, the input's group or the chips place it, and the search stays where you render it. With the search inside ComboboxContent, as in the In a popup example, the trigger places it, and the search moves with the popup. Server HTML stays in place. Without `Portal`, it renders in place. Same side, offset and align defaults as shadcn |
+| `useFilter()`, `useFilteredItems()` | `createComboboxFilter()`, and items that hide | Plain functions instead of hooks |
+| `useComboboxAnchor()` | `anchor` of `combobox.content()` | An element or a function that returns one; `combobox.chips()` anchors by itself |
+| `ComboboxInput` on `InputGroup`, `InputGroupInput`, `Combobox.Input` | `combobox.box()` beside `inputGroup()`, and `combobox.input()` beside `inputGroup.control()`, on your elements | `showTrigger` and `showClear` become the buttons you render |
+| `ComboboxClear` on `Combobox.Clear` | `combobox.clear()` on your button | Named with your `aria-label`, which shadcn's lacks |
+| `ComboboxTrigger` on `Combobox.Trigger` | `combobox.trigger()` for a search in the popup, `combobox.toggle()` beside the input | The trigger looks like a select's; the toggle is a button with `inputGroup.button()`'s look. Both draw the chevron as an `indicator()` mark, which a preset's icon library doesn't redraw |
+| `ComboboxValue` on `Combobox.Value` | `combobox.value()` on your span, `combobox.Values` for chips | `placeholder` as in Base UI; `format` in place of function children, since a mixin renders no children |
+| `ComboboxContent` on `Portal`, `Positioner` and `Popup` | `combobox.content()` on your popup, a native popover, in `combobox.Portal` | Once its client entry runs, Remix's `Portal` renders it into the body, or the dialog, popover or form around the control that places it, or an element marked with `data-portal-container`, which stand in for `container`. Server HTML stays in place. Without `Portal`, it renders in place. Same side, offset and align defaults as shadcn |
 | Positioner `collisionBoundary`, `sticky`, `positionMethod`, `disableAnchorTracking`, `arrowPadding`, offset functions | Not ported | Offsets are numbers |
-| `Combobox.Status` | A status inside ComboboxContent | Says the results once a search rests, with `resultsLabel` |
-| `ComboboxList`, `ComboboxCollection`, `ComboboxGroup`, `ComboboxLabel` on `List`, `Collection`, `Group`, `GroupLabel` | Same | A labelled group is an optgroup in the native select |
-| `ComboboxItem` on `Item` and `ItemIndicator` | `ComboboxItem` | `value` and `disabled` as in Base UI; Enter clicks the item |
-| `ComboboxEmpty` on `Empty` | Same | A live region outside the listbox |
-| `ComboboxSeparator` on `Separator` | Same | Hidden from assistive technology, since a listbox holds only options and groups |
-| `ComboboxChips`, `ComboboxChip`, `ComboboxChipsInput` on `Chips`, `Chip`, `ChipRemove`, `Input` | Same | The remove button is a native button with `button()`, named "Remove" and the chip's text |
+| `Combobox.Status` | `combobox.status()` on your element | Says the results once a search rests, with `label`, or the empty text |
+| `ComboboxList`, `ComboboxGroup`, `ComboboxLabel` on `List`, `Group`, `GroupLabel` | `combobox.list()`, `combobox.group()`, `combobox.label()` | A labelled group is an optgroup in the native select |
+| `ComboboxCollection` on `Collection` | Not ported | You map the items of a group yourself |
+| `ComboboxItem` on `Item` and `ItemIndicator` | `combobox.item()`, with the check as an `indicator()` mark | `disabled` as in Base UI; Enter clicks the item |
+| `ComboboxEmpty` on `Empty` | `combobox.empty()` | Outside the listbox. `combobox.status()` reads it, so one live region speaks |
+| `ComboboxSeparator` on `Separator` | `combobox.separator()` | Hidden from assistive technology, since a listbox holds only options and groups |
+| `ComboboxChips`, `ComboboxChip`, `ComboboxChipsInput` on `Chips`, `Chip`, `ChipRemove`, `Input` | `combobox.chips()`, `combobox.chip()`, `combobox.chipRemove()`, `combobox.input()` | The remove button is your native button, named "Remove" and the item's label; leave it out in place of `showRemove={false}` |
 | `Combobox.Label`, `Combobox.Icon`, `Combobox.InputGroup`, `Arrow`, `Backdrop` | Not ported | shadcn doesn't use them; label the control with Field or `aria-label` |
 | Input and trigger `data-popup-open`, item `data-selected`, `data-highlighted`, `data-disabled`, popup `data-empty` | Same | `data-popup-side`, `data-list-empty`, `data-pressed` and the Field states aren't ported |
 | Base UI's Escape on a closed combobox | Same | Clears the value and the text, and keeps the key from a dialog only when it cleared something |
@@ -256,7 +265,7 @@ In place of Base UI's `useFilter()`: `contains`, `startsWith` and `endsWith` wit
 | `w-(--anchor-width)` and `min-w-[calc(var(--anchor-width)+--spacing(7))]` | As wide as the input's group, the chips or the trigger | Base UI anchors to the input inside shadcn's group, so shadcn widens the popup by the chevron; RemixCN anchors to the group |
 | Fade and zoom in and out | A fade in and out | A transform would move the box the positioning measures. The closing list stays shown, inert, until its fade ends (`top-layer.ts`), while the choice, the input's label and the form value commit at once, as Remix UI #12262 does. The fading list keeps the results it showed, since the chosen label would match other items, and the next open filters again |
 | Docs: Basic, Multiple, Clear Button, Groups, Custom Items, Invalid, Disabled, Auto Highlight, Popup, Input Group, RTL | `ComboboxBasic`, `ComboboxMultiple`, `ComboboxWithClear`, `ComboboxWithGroups`, `ComboboxWithCustomItems`, `ComboboxInvalid`, `ComboboxDisabled`, `ComboboxAutoHighlight`, `ComboboxInPopup`, `ComboboxInputAddon`, `ComboboxRtl` | In the docs' order, with their data, widths and separators (#249). Icons drawn for RemixCN; Clear Button starts with a value; Custom Items' titles may wrap, where the docs keep them on one line, so the list fits 320px with text at 200%; the RTL example shows its Arabic text only, with `name` and an Arabic results count |
-| Examples: Sides, Large List, With Form, Multiple Disabled, Multiple Invalid, Multiple No Remove, In Dialog, With Other Inputs, Disabled Items | `ComboboxSides`, `ComboboxLargeList`, `ComboboxWithForm`, `ComboboxMultipleDisabled`, `ComboboxMultipleInvalid`, `ComboboxMultipleNoRemove`, `ComboboxInDialog`, `ComboboxWithOtherInputs`, `ComboboxDisabledItems` | From shadcn's example file, after the docs' examples. The form sends to `/echo` with `name` on Combobox, instead of showing a toast with the input's text; the dialog's buttons close it |
+| Examples: Sides, Large List, With Form, Multiple Disabled, Multiple Invalid, Multiple No Remove, In Dialog, With Other Inputs, Disabled Items | `ComboboxSides`, `ComboboxLargeList`, `ComboboxWithForm`, `ComboboxMultipleDisabled`, `ComboboxMultipleInvalid`, `ComboboxMultipleNoRemove`, `ComboboxInDialog`, `ComboboxWithOtherInputs`, `ComboboxDisabledItems` | From shadcn's example file, after the docs' examples. The form sends to `/echo` with `name` on the Context, instead of showing a toast with the input's text; the dialog's buttons close it |
 | — | `ComboboxControlled`, `ComboboxAsync` | A value you control, and results loaded for each search |
 
 ## Accessibility checks
@@ -274,7 +283,7 @@ Automated, in Chromium, Firefox and WebKit (`bun run test`, `test:browser`, `tes
 - The search in a popup takes focus, and a choice gives it back to the trigger; in a dialog, Escape closes only the list.
 - A choice by keyboard or pointer shows its label and gives the form its value while the list still fades out, with the results it showed, and a change listener reads it from `FormData`; a repeated, canceled or declined choice, an equal item and a reset fire no change.
 - Changing items, a controlled value and text the owner declines, a combobox that turns off, a new default, a form reset and required validation behave as described; unmounting releases its layer.
-- The status says how many items match once a search rests, and ComboboxEmpty says when none does.
+- The status says how many items match once a search rests, and reads the empty text when none does.
 - axe-core finds no WCAG 2.2 A or AA violation before hydration, after it, with a list open, with no results, and in the dark theme.
 - The text, the chips, the items, the group labels, the empty state and the highlighted item keep 4.5:1 in both themes.
 - The focus ring, the highlighted item, the chips and the edges stay visible in forced colors.
