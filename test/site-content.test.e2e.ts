@@ -257,24 +257,24 @@ describe('the component pages', () => {
 
     await page.keyboard.press('Control+k')
     let search = await searchReady(page)
-    await page.keyboard.type('MenubarSubTrigger')
-    await waitForText(search.getByRole('option', { selected: true }), 'Menubar')
+    await page.keyboard.type('onCommandValueChange')
+    await waitForText(search.getByRole('option', { selected: true }), 'Command')
     await page.keyboard.press('Enter')
 
-    await waitForText(heading(page), 'Menubar')
-    assert.equal(new URL(page.url()).pathname, href('docs/components/menubar/'))
+    await waitForText(heading(page), 'Command')
+    assert.equal(new URL(page.url()).pathname, href('docs/components/command/'))
   })
 
   it('link a part another component passes on to the page that documents it', async (t) => {
     let { page } = await open(t, href('docs/components/menubar/'))
 
     await page
-      .getByRole('region', { name: 'Menubar parts from Context Menu' })
-      .getByRole('link', { name: 'ContextMenuSubTrigger' })
+      .getByRole('region', { name: 'Menubar parts from Dropdown Menu' })
+      .getByRole('link', { name: 'menu', exact: true })
       .click()
-    await waitForText(heading(page), 'Context Menu')
-    assert.equal(new URL(page.url()).hash, '#api-contextmenusubtrigger')
-    assert.ok(await page.locator('#api-contextmenusubtrigger').isVisible())
+    await waitForText(heading(page), 'Dropdown Menu')
+    assert.equal(new URL(page.url()).hash, '#api-menu')
+    assert.ok(await page.locator('#api-menu').isVisible())
   })
 
   it('link the manual installation, which shows the configuration the CLI writes', async (t) => {

@@ -1046,12 +1046,11 @@ describe('the site build', () => {
     assert.doesNotMatch(combobox, /ComboboxBase|to its element/)
   })
 
-  it('documents a component alias as a part, where the pages that pass it on link it', () => {
-    let contextMenu = read('docs/components/context-menu/index.html')
-    assert.match(contextMenu, /<h3 id="api-contextmenusubcontent"/)
-    assert.match(contextMenu, /The same part as <a href="#api-contextmenucontent"/)
+  it('links the roles a page passes on to the page that documents them', () => {
+    let dropdownMenu = read('docs/components/dropdown-menu/index.html')
+    assert.match(dropdownMenu, /id="api-menu"/)
     let menubar = read('docs/components/menubar/index.html')
-    assert.ok(menubar.includes(`href="${href('docs/components/context-menu/#api-contextmenusubcontent')}"`))
+    assert.ok(menubar.includes(`href="${href('docs/components/dropdown-menu/#api-menu')}"`))
   })
 
   it(

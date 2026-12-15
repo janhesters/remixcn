@@ -132,16 +132,6 @@ export interface MenuOpenOptions {
   anchor?: AnchorTarget
 }
 
-/** What a menu's `onOpenChange` learns about a change. */
-export interface MenuOpenChangeDetails {
-  /** What asked for the change. */
-  reason: MenuOpenChangeReason
-  /** The event that asked for the change, if any. */
-  cause: Event | undefined
-  /** Keeps the menu as it is. */
-  cancel(): void
-}
-
 /** What a group of menus, such as a menubar, can ask of one of its menus. */
 export interface MenuController {
   readonly open: boolean
@@ -161,10 +151,14 @@ export interface MenuController {
   refuse(cause?: Event): void
 }
 
-/** Ties sibling menus together, as a menubar does. `MenuRoot` takes it as `group`. */
+/** Ties sibling menus together, as a menubar does. A trigger role joins its menu to it with `join()`. */
 export interface MenuGroup {
   /** The arrow keys that move along the group. A horizontal group opens its menus with Arrow Down. */
   readonly orientation: 'horizontal' | 'vertical'
+  /** Whether the rest of the page waits while one of its menus is open. */
+  readonly modal: boolean
+  /** Whether every menu of the group stays closed. */
+  readonly disabled: boolean
   /** Called before one of its menus opens: `true` lets it, `false` refuses, `'wait'` holds it until `release` or `refuse`. */
   beforeOpen(menu: MenuController, cause?: Event): boolean | 'wait'
   /** Called after one of its menus opened. */
@@ -179,7 +173,7 @@ export interface MenuGroup {
   keep(): Iterable<Element | null>
 }
 
-/** The state a menu's parts share. Context Menu and Menubar read it to build their own parts. */
+/** The state a menu's parts share. Context Menu's and Menubar's roles read it to build on the menu. */
 export interface MenuApi extends MenuController {
   family: MenuFamily
   /** The menu this one is a submenu of. */
@@ -196,6 +190,13 @@ export interface MenuApi extends MenuController {
   contentId: string
   triggerId: string
   trigger: HTMLElement | null
+  /**
+   * Whether a menu.trigger() button renders in its Context. A context menu
+   * then takes its name from it, as a dropdown menu does.
+   */
+  hasButton: boolean
+  /** That button, once it's in the page, where a menu the browser opened from it is placed. */
+  button: HTMLElement | null
   content: HTMLElement | null
   /** What the menu is placed against while open, when not its trigger. */
   anchor: AnchorTarget
@@ -207,6 +208,14 @@ export interface MenuApi extends MenuController {
   focusItem(which: 'first' | 'last'): void
   /** Makes it the submenu of the menu around its Context, as its subTrigger() does. */
   claimSubmenu(): void
+  /**
+   * Makes it a menu of another family, and of `group` when one is given, as
+   * `menu.contextTrigger()` and `menubar.trigger()` do while they render. A
+   * part rendered after it takes that family's data-slot and placement.
+   */
+  join(family: MenuFamily, group?: MenuGroup): void
+  /** Records the menu.trigger() button that renders in its Context, as it renders and joins the page. */
+  attachButton(element: HTMLElement | null, signal?: AbortSignal): void
   /** Moves an open menu to another anchor, as a right click elsewhere in a context menu's area does. */
   reposition(anchor: AnchorTarget): void
   /** Answers a change the shared popup asks for. */
@@ -286,8 +295,8 @@ export function menuOfTrigger(trigger: Element): MenuController | undefined {
 
 /** The menu a part's component or mixin is in, from its handle. */
 export function getMenu(handle: { context: { get(type: any): unknown } }, part: string): MenuApi {
-  let api = handle.context.get(MenuRoot) as MenuApi | undefined
-  if (!api) throw new Error(`${part} must be inside a menu.Context, ContextMenu or MenubarMenu`)
+  let api = handle.context.get(MenuContext) as MenuApi | undefined
+  if (!api) throw new Error(`${part} must be inside a menu.Context`)
   return api
 }
 
@@ -299,6 +308,7 @@ export interface MenuContextProps {
   /**
    * Whether the rest of the page waits while it's open: it can't be scrolled
    * or used, and a press outside only closes the menu. Defaults to `true`.
+   * A context menu is always modal, and a menubar's menus take the bar's.
    */
   modal?: boolean
   /** Whether the menu is disabled: its trigger is, and the menu closes and stays closed. */
@@ -308,27 +318,20 @@ export interface MenuContextProps {
   children?: RemixNode
 }
 
-export interface MenuRootProps extends MenuContextProps {
-  /** The family the parts' data-slots name (defaults to the outer menu's, or `'dropdown-menu'`). */
-  family?: MenuFamily
-  /** Whether this is a submenu of the menu it's in, also before a subTrigger() claims it. */
-  nested?: boolean
-  /** Sibling menus this one belongs to, such as a menubar's. */
-  group?: MenuGroup
-  /** Called before the menu opens or closes, after its `MenuOpenChangeEvent` went through. */
-  onOpenChange?: (open: boolean, details: MenuOpenChangeDetails) => void
-}
-
 /**
- * The menu engine Dropdown Menu, Context Menu and Menubar share: it holds
- * whether a menu is open and what its parts need. It renders no element. Use
- * `menu.Context`, `ContextMenu` or `MenubarMenu` instead.
+ * Holds whether a menu is open and what its trigger, content and items share.
+ * It renders no element. Inside another menu's content, with a
+ * `menu.subTrigger()`, it's a submenu of that menu. This is the menu engine
+ * Dropdown Menu, Context Menu and Menubar share: `menu.contextTrigger()` and
+ * `menubar.trigger()` join it to their family.
  */
-export function MenuRoot(handle: Handle<MenuRootProps, MenuApi>) {
+function MenuContext(handle: Handle<MenuContextProps, MenuApi>) {
   let uncontrolledOpen = handle.props.defaultOpen ?? false
   let ownTriggerId: string | undefined
   let outer: MenuApi | null = null
   let claimed = false
+  let joined: { family: MenuFamily; group: MenuGroup | null } | null = null
+  let rendered = false
   let notified = false
   let waiting = false
   let refused = false
@@ -361,15 +364,11 @@ export function MenuRoot(handle: Handle<MenuRootProps, MenuApi>) {
     if (item && content.contains(item) && !isDisabledItem(item) && !triggerMenus.has(item)) activateItem(item, up)
   }
 
-  /** Tells the content's listeners and the owner about a change, and returns whether they let it happen. */
-  function notify(open: boolean, reason: MenuOpenChangeReason, cause?: Event, { always = false } = {}) {
+  /** Tells the content's listeners about a change, and returns whether they let it happen. */
+  function notify(open: boolean, reason: MenuOpenChangeReason, cause?: Event) {
     let event = new MenuOpenChangeEvent(open, reason, cause)
     ;(api.content ?? api.trigger)?.dispatchEvent(event)
-    // A canceled event ends the request, so the owner never hears of it, unless it must learn what happened.
-    if (event.defaultPrevented && !always) return false
-    let canceled = false
-    handle.props.onOpenChange?.(open, { reason, cause, cancel: () => (canceled = true) })
-    return !canceled
+    return !event.defaultPrevented
   }
 
   /** Asks the group to close its open menu for this one, and opens, waits or stays closed as it answers. */
@@ -409,6 +408,8 @@ export function MenuRoot(handle: Handle<MenuRootProps, MenuApi>) {
     contentId: `${handle.id}-content`,
     triggerId: `${handle.id}-trigger`,
     trigger: null,
+    hasButton: false,
+    button: null,
     content: null,
     anchor: null,
     // A menu open from the start takes no focus: several of them on one page would take it from each other.
@@ -455,7 +456,7 @@ export function MenuRoot(handle: Handle<MenuRootProps, MenuApi>) {
       // Its owner may take the opening in a render still to come, so a controlled menu stays held until it renders closed.
       refused = handle.props.open !== undefined
       api.focus = 'none'
-      notify(false, 'sibling-close-refused', cause, { always: true })
+      notify(false, 'sibling-close-refused', cause)
       update()
     },
     claimSubmenu() {
@@ -463,6 +464,32 @@ export function MenuRoot(handle: Handle<MenuRootProps, MenuApi>) {
       if (!outer) throw new Error('menu.subTrigger() must be inside a menu.Context that is inside another menu')
       claimed = true
       derive()
+    },
+    attachButton(element, signal) {
+      let had = api.hasButton
+      api.hasButton = true
+      if (element) {
+        api.button = element
+        signal?.addEventListener('abort', () => {
+          if (api.button !== element) return
+          api.button = null
+          // A keyed button that is replaced comes back before this runs; one that is gone leaves the menu unnamed.
+          queueMicrotask(() => {
+            if (api.button || handle.signal.aborted) return
+            api.hasButton = false
+            update()
+          })
+        })
+      }
+      // Content written before its button learns its name on the next render.
+      if (!had && rendered) update()
+    },
+    join(family, group) {
+      if (joined?.family === family && joined.group === (group ?? null)) return
+      joined = { family, group: group ?? null }
+      derive()
+      // A part rendered before its trigger, such as content written first, takes the family on the next render.
+      if (rendered) update()
     },
     closeAll(reason, cause) {
       let top: MenuApi = api
@@ -484,7 +511,14 @@ export function MenuRoot(handle: Handle<MenuRootProps, MenuApi>) {
       // The trigger's presses are the menu's own, which open it on the press and tell keys from pointers. Only
       // the popup's start asks without a cause: the browser opened the menu natively before it ran.
       if (reason === 'trigger-press') {
-        if (open && !cause && handle.props.open === undefined) uncontrolledOpen = true
+        if (open && !cause && handle.props.open === undefined) {
+          uncontrolledOpen = true
+          // Only a menu.trigger() button opens a menu natively, so the menu stays placed against it.
+          if (api.button && !api.anchor) {
+            api.anchor = api.button
+            update()
+          }
+        }
         return
       }
       if (open) return
@@ -558,23 +592,23 @@ export function MenuRoot(handle: Handle<MenuRootProps, MenuApi>) {
     if (notified) api.group?.closed(api)
   })
 
-  /** What the menu takes from its props and the menu around it, also once a subTrigger() claims it. */
+  /** What the menu takes from its props, the menu around it and the family it joined, also once a role claims it. */
   function derive() {
-    let { modal = true, disabled = false, closeParentOnEsc = false, family, nested = false, group } = handle.props
-    let parent = nested || claimed ? outer : null
-    if (nested && !parent) throw new Error('A submenu must be inside a menu.Context, ContextMenu or MenubarMenu')
+    let { modal = true, disabled = false, closeParentOnEsc = false } = handle.props
+    let parent = claimed ? outer : null
+    let group = parent ? null : (joined?.group ?? null)
     api.parent = parent
-    api.family = parent?.family ?? family ?? 'dropdown-menu'
-    api.group = parent ? null : (group ?? null)
-    api.disabled = disabled || (parent?.disabled ?? false)
+    api.family = parent?.family ?? joined?.family ?? 'dropdown-menu'
+    api.group = group
+    api.disabled = disabled || (parent?.disabled ?? false) || (group?.disabled ?? false)
     if (api.disabled) uncontrolledOpen = false
     api.closeParentOnEsc = closeParentOnEsc
-    api.modal = modal && !parent
+    api.modal = (group ? group.modal : api.family === 'context-menu' || modal) && !parent
   }
 
   return () => {
     let { open } = handle.props
-    outer = (handle.context.get(MenuRoot) as MenuApi | undefined) ?? null
+    outer = (handle.context.get(MenuContext) as MenuApi | undefined) ?? null
 
     derive()
     api.contentId = `${handle.id}-content`
@@ -590,17 +624,9 @@ export function MenuRoot(handle: Handle<MenuRootProps, MenuApi>) {
       if (!now) endPress()
       handle.queueTask(() => (now ? api.group?.opened(api) : api.group?.closed(api)))
     }
+    if (!rendered) handle.queueTask(() => (rendered = true))
     return handle.props.children
   }
-}
-
-/**
- * Holds whether a menu is open and what its trigger, content and items share.
- * It renders no element. Inside another menu's content, with a
- * `menu.subTrigger()`, it's a submenu of that menu.
- */
-function MenuContext(handle: Handle<MenuContextProps>) {
-  return () => <MenuRoot {...handle.props} family="dropdown-menu" />
 }
 
 /** The item a key on a trigger opens the menu at, or `undefined` when the key doesn't open it. */
@@ -696,12 +722,13 @@ const menuTrigger = createMixin<HTMLElement>((handle, type) => {
       return
     }
     openedByHover = false
-    if (!api.open && !api.setOpen(true, 'trigger-press', { cause: event, focus: 'menu' })) return
+    if (!api.open && !api.setOpen(true, 'trigger-press', { cause: event, focus: 'menu', anchor: trigger })) return
     api.trackPress(event, () => api.trigger)
   }
 
   return (hostProps: { id?: string }) => {
     let api = getMenu(handle, 'menu.trigger()')
+    api.attachButton(null)
     if (!api.open) openedByHover = false
     let id = hostProps.id ?? api.triggerId
     if (id !== api.triggerId) {
@@ -718,7 +745,10 @@ const menuTrigger = createMixin<HTMLElement>((handle, type) => {
         {...(api.disabled ? (type === 'button' ? { disabled: true } : { 'aria-disabled': 'true' }) : {})}
         mix={[
           attrs({ ...defaults, 'data-slot': `${api.family}-trigger` }),
-          ref((node, signal) => api.attachTrigger(node, signal)),
+          ref((node, signal) => {
+            api.attachTrigger(node, signal)
+            api.attachButton(node, signal)
+          }),
           popupTrigger(api.popup, { haspopup: 'menu', press: !api.disabled }),
           on('pointerdown', (event) => onPointerDown(api, event)),
           on('click', (event) => {
@@ -731,7 +761,11 @@ const menuTrigger = createMixin<HTMLElement>((handle, type) => {
               openedByHover = false
               return
             }
-            api.setOpen(!api.open, 'trigger-press', { cause: event, focus: event.detail === 0 ? 'first' : 'menu' })
+            api.setOpen(!api.open, 'trigger-press', {
+              cause: event,
+              focus: event.detail === 0 ? 'first' : 'menu',
+              anchor: event.currentTarget as HTMLElement,
+            })
           }),
           on('keydown', (event) => {
             if (event.defaultPrevented || blocked(event) || event.altKey || event.ctrlKey || event.metaKey) return
@@ -739,11 +773,20 @@ const menuTrigger = createMixin<HTMLElement>((handle, type) => {
             if (!which) return
             event.preventDefault()
             if (api.open) api.focusItem(which)
-            else api.setOpen(true, 'list-navigation', { cause: event, focus: which })
+            else
+              api.setOpen(true, 'list-navigation', {
+                cause: event,
+                focus: which,
+                anchor: event.currentTarget as HTMLElement,
+              })
           }),
           on('pointerenter', (event) => {
             if (event.pointerType === 'touch' || api.open || blocked(event) || !api.group?.hasOpenMenu()) return
-            openedByHover = api.setOpen(true, 'trigger-hover', { cause: event, focus: 'menu' })
+            openedByHover = api.setOpen(true, 'trigger-hover', {
+              cause: event,
+              focus: 'menu',
+              anchor: event.currentTarget as HTMLElement,
+            })
           }),
         ]}
       />
@@ -792,11 +835,19 @@ interface Placement {
   alignOffset: number
 }
 
+/** Whether a menu opened against an element, such as its menu button, rather than a point. False on the server. */
+function anchoredToElement(api: MenuApi): api is MenuApi & { anchor: HTMLElement } {
+  return typeof HTMLElement !== 'undefined' && api.anchor instanceof HTMLElement
+}
+
 function defaultPlacement(api: MenuApi): Placement {
   if (api.parent) {
     return { side: 'inline-end', sideOffset: 0, align: 'start', alignOffset: api.family === 'context-menu' ? 4 : -3 }
   }
-  if (api.family === 'context-menu') return { side: 'inline-end', sideOffset: 0, align: 'start', alignOffset: 4 }
+  // A context menu opens at the pointer, unless its menu.trigger() button opened it, which it drops below.
+  if (api.family === 'context-menu' && !anchoredToElement(api)) {
+    return { side: 'inline-end', sideOffset: 0, align: 'start', alignOffset: 4 }
+  }
   if (api.family === 'menubar') {
     let side: Side = api.group?.orientation === 'vertical' ? 'inline-end' : 'bottom'
     return { side, sideOffset: 8, align: 'start', alignOffset: -4 }
@@ -1068,8 +1119,12 @@ const contentBehavior = createMixin<HTMLElement, [options?: MenuContentOptions]>
     let { family } = api
     let nested = api.parent !== null
     let byArea = family === 'context-menu' && !nested
-    if (byArea && api.open && !wasOpen)
-      opened = (api.content?.ownerDocument.activeElement as HTMLElement | null) ?? null
+    // Focus goes back to where it was when the area opened the menu, or to the menu button that opened it.
+    if (byArea && api.open && !wasOpen) {
+      opened = anchoredToElement(api)
+        ? api.anchor
+        : ((api.content?.ownerDocument.activeElement as HTMLElement | null) ?? null)
+    }
     wasOpen = api.open
     let returnFocus = finalFocus ?? (byArea ? () => opened : () => api.trigger)
 
@@ -1078,7 +1133,8 @@ const contentBehavior = createMixin<HTMLElement, [options?: MenuContentOptions]>
         role="menu"
         mix={[
           attrs({
-            'aria-labelledby': byArea ? undefined : api.triggerId,
+            // A context menu opened from its area alone has no button to take its name from.
+            'aria-labelledby': byArea && !api.hasButton ? undefined : api.triggerId,
             'aria-orientation': 'vertical',
             tabIndex: -1,
             'data-slot': `${family}-${nested ? 'sub-content' : 'content'}`,

@@ -617,9 +617,8 @@
       "behavior": "https://base-ui.com/react/components/context-menu.md",
       "dependsOn": [
         "theme",
-        "anchor-position",
-        "portal",
-        "dropdown-menu"
+        "dropdown-menu",
+        "context-menu-mixins"
       ],
       "upstreamImports": [
         "@base-ui/react",
@@ -1030,10 +1029,8 @@
       "behavior": "https://base-ui.com/react/components/menubar.md",
       "dependsOn": [
         "theme",
-        "styles",
-        "composite",
         "dropdown-menu",
-        "context-menu"
+        "menubar-mixins"
       ],
       "upstreamImports": [
         "@base-ui/react",
@@ -2378,6 +2375,44 @@
       ],
       "target": "registry/lib/toggle-group-mixins.ts",
       "note": "Toggle Group's own Context and mixins, which registry/ui/toggle-group.tsx exposes as toggleGroup: toggleGroup.Context holds the value, mode and look, toggleGroup.root() makes the element you render the group with one roving tab stop, and toggleGroup.item() makes each native button one of its toggles, with ToggleGroupChangeEvent and onToggleGroupChange()."
+    },
+    {
+      "name": "context-menu-mixins",
+      "title": "Context Menu mixins",
+      "kind": "helper",
+      "batch": 5,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/context-menu.tsx",
+      "dependsOn": [
+        "anchor-position",
+        "dropdown-menu"
+      ],
+      "upstreamImports": [
+        "@base-ui/react",
+        "cn",
+        "react"
+      ],
+      "target": "registry/lib/context-menu-mixins.tsx",
+      "note": "Context Menu's own mixin, which registry/ui/context-menu.tsx exposes in menu beside Dropdown Menu's roles: menu.contextTrigger() makes the element you render the area whose right press, held touch, Context Menu key or Shift+F10 opens the menu of the menu.Context around it."
+    },
+    {
+      "name": "menubar-mixins",
+      "title": "Menubar mixins",
+      "kind": "helper",
+      "batch": 5,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/menubar.tsx",
+      "dependsOn": [
+        "theme",
+        "styles",
+        "composite",
+        "dropdown-menu"
+      ],
+      "upstreamImports": [
+        "@base-ui/react",
+        "cn",
+        "react"
+      ],
+      "target": "registry/lib/menubar-mixins.tsx",
+      "note": "Menubar's own mixins and Context, which registry/ui/menubar.tsx exposes as menubar: menubar.Context holds the bar's settings and which menu is open, menubar.root() makes the element you render the bar with roving focus, and menubar.trigger() joins each Dropdown Menu to it."
     },
     {
       "name": "input-group-mixins",

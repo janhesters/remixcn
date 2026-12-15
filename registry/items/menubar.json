@@ -2,7 +2,7 @@
   "name": "menubar",
   "type": "registry:ui",
   "title": "Menubar",
-  "description": "A row of menu buttons, as at the top of a desktop app: the arrow keys move between them and from menu to menu, and once one is open the pointer opens the others. It shares Context Menu's parts and Dropdown Menu's engine.",
-  "registryDependencies": ["@remixcn/composite", "@remixcn/context-menu", "@remixcn/dropdown-menu", "@remixcn/styles", "@remixcn/theme"],
+  "description": "Mixins that make the elements you render a row of menu buttons, as at the top of a desktop app: the arrow keys move between them and from menu to menu, and once one is open the pointer opens the others. Each menu is Dropdown Menu's.",
+  "registryDependencies": ["@remixcn/dropdown-menu", "@remixcn/menubar-mixins", "@remixcn/theme"],
   "files": [{ "path": "registry/ui/menubar.tsx", "type": "registry:ui", "target": "@ui/menubar.tsx" }]
 }

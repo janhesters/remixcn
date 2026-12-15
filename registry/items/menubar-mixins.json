@@ -1,0 +1,8 @@
+{
+  "name": "menubar-mixins",
+  "type": "registry:lib",
+  "title": "Menubar mixins",
+  "description": "The menubar.Context, menubar.root() and menubar.trigger() that the Menubar entry exposes: a row of Dropdown Menu buttons on the elements you render, with one tab stop, arrow keys between the buttons and from menu to menu, and the pointer switching menus once one is open.",
+  "registryDependencies": ["@remixcn/composite", "@remixcn/dropdown-menu", "@remixcn/styles", "@remixcn/theme"],
+  "files": [{ "path": "registry/lib/menubar-mixins.tsx", "type": "registry:lib", "target": "@lib/menubar-mixins.tsx" }]
+}

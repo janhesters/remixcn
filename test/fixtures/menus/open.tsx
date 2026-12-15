@@ -9,17 +9,7 @@ import type { Handle } from 'remix/component'
 import { InfoIcon, SearchIcon } from '#remixcn/lib/icons.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { menu } from '#remixcn/ui/dropdown-menu.tsx'
-import {
-  Menubar,
-  MenubarContent,
-  MenubarItem,
-  MenubarMenu,
-  MenubarRadioGroup,
-  MenubarRadioItem,
-  MenubarSeparator,
-  MenubarShortcut,
-  MenubarTrigger,
-} from '#remixcn/ui/menubar.tsx'
+import { menubar } from '#remixcn/ui/menubar.tsx'
 import { navMenu } from '#remixcn/ui/navigation-menu.tsx'
 
 const menuWidth = css({ width: '14rem' })
@@ -113,27 +103,31 @@ export const OpenDropdownMenu = clientEntry(import.meta.url, function OpenDropdo
 
 export const OpenMenubar = clientEntry(import.meta.url, function OpenMenubar() {
   return () => (
-    <Menubar modal={false}>
-      <MenubarMenu defaultOpen>
-        <MenubarTrigger>View</MenubarTrigger>
-        <MenubarContent finalFocus={false}>
-          <MenubarRadioGroup defaultValue="month">
-            <MenubarRadioItem value="week">By week</MenubarRadioItem>
-            <MenubarRadioItem value="month">By month</MenubarRadioItem>
-          </MenubarRadioGroup>
-          <MenubarSeparator />
-          <MenubarItem>
-            Refresh <MenubarShortcut>⌘R</MenubarShortcut>
-          </MenubarItem>
-        </MenubarContent>
-      </MenubarMenu>
-      <MenubarMenu>
-        <MenubarTrigger>Help</MenubarTrigger>
-        <MenubarContent>
-          <MenubarItem>Guides</MenubarItem>
-        </MenubarContent>
-      </MenubarMenu>
-    </Menubar>
+    <menubar.Context modal={false}>
+      <div mix={menubar.root()}>
+        <menu.Context defaultOpen>
+          <button mix={menubar.trigger()}>View</button>
+          <div mix={menu.content({ finalFocus: false })}>
+            <menu.RadioContext defaultValue="month">
+              <div mix={menu.radioGroup()}>
+                <button mix={menu.radioItem({ value: 'week' })}>By week</button>
+                <button mix={menu.radioItem({ value: 'month' })}>By month</button>
+              </div>
+            </menu.RadioContext>
+            <hr mix={menu.separator()} />
+            <button mix={menu.item()}>
+              Refresh <span mix={menu.shortcut()}>⌘R</span>
+            </button>
+          </div>
+        </menu.Context>
+        <menu.Context>
+          <button mix={menubar.trigger()}>Help</button>
+          <div mix={menu.content()}>
+            <button mix={menu.item()}>Guides</button>
+          </div>
+        </menu.Context>
+      </div>
+    </menubar.Context>
   )
 })
 
