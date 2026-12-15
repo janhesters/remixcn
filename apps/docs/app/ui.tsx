@@ -11,7 +11,6 @@ import { button } from '../../../registry/ui/button.tsx'
 import { ChevronDownIcon, Icon } from '../../../registry/lib/icons.tsx'
 import type { IconProps } from '../../../registry/lib/icons.tsx'
 import { transition, visuallyHidden } from '../../../registry/lib/styles.ts'
-import { typography } from '../../../registry/examples/typography.tsx'
 import { table } from '../../../registry/ui/table.tsx'
 import { codeBlock, CodeBlockContent } from '../../../registry/ui/code-block.tsx'
 import { ExampleGuard } from './public/example-guard.tsx'
@@ -107,7 +106,13 @@ const styles = {
     fontWeight: 400,
     overflowWrap: 'break-word',
   }),
-  link: css({ '&:hover': { textDecorationThickness: '2px' } }),
+  link: css({
+    color: 'var(--primary)',
+    fontWeight: 500,
+    textDecoration: 'underline',
+    textUnderlineOffset: '4px',
+    '&:hover': { textDecorationThickness: '2px' },
+  }),
   example: css({
     display: 'grid',
     gridTemplateColumns: 'minmax(0, 1fr)',
@@ -695,7 +700,7 @@ export function A(handle: Handle<{ to?: string; href?: string; document?: boolea
     <a
       href={handle.props.to === undefined ? handle.props.href : href(handle.props.to)}
       data-rmx-document={handle.props.document ? '' : undefined}
-      mix={[typography.link, styles.link]}
+      mix={styles.link}
     >
       {handle.props.children}
     </a>

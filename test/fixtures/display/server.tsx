@@ -2,7 +2,7 @@
 // page through the render middleware, which resolves client entries, and the
 // stylesheet and browser modules through Remix's asset server. Forms post to
 // /echo, which shows what the server received, and /typography?order=alone,
-// after-p or before-p shows the Typography article with the plain paragraph
+// after-text or before-text shows the Typography article with the text styles
 // example in that order. Run `bun run display-examples`.
 import * as http from 'node:http'
 import { fileURLToPath } from 'node:url'

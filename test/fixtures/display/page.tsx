@@ -94,7 +94,7 @@ import {
   SpinnerInField,
   SpinnerSizes,
 } from '../../../registry/examples/spinner-example.tsx'
-import { TypographyDemo, TypographyP } from '../../../registry/examples/typography.tsx'
+import { TypographyDemo, TypographyHeadings, TypographyText } from '../../../registry/examples/typography.tsx'
 
 interface ScriptEntry {
   href: string
@@ -611,6 +611,12 @@ export function DisplayExamples(handle: Handle<{ stylesheets: string[]; script: 
           <Example id="typography-demo" title="Article" wide>
             <TypographyDemo />
           </Example>
+          <Example id="typography-headings" title="Headings">
+            <TypographyHeadings />
+          </Example>
+          <Example id="typography-text" title="Text styles">
+            <TypographyText />
+          </Example>
         </Section>
 
         <Section id="themes" title="Themes" description="data-theme overrides the system preference inside it.">
@@ -676,19 +682,19 @@ export function Echo(handle: Handle<{ stylesheets: string[]; fields: Array<[stri
   }
 }
 
-export const typographyOrders = ['alone', 'after-p', 'before-p'] as const
+export const typographyOrders = ['alone', 'after-text', 'before-text'] as const
 export type TypographyOrder = (typeof typographyOrders)[number]
 
 /**
- * The Typography article alone, after the plain paragraph example or before it, without a script. Remix orders
- * each css() rule by where it first renders, so a rule the two share can change with the order (#225).
+ * The Typography article alone, after the text styles example or before it, without a script. Remix orders
+ * each css() rule by where it first renders, so the page's order mustn't change the article's styles (#225).
  */
 export function TypographyOrderPage(handle: Handle<{ stylesheets: string[]; order: TypographyOrder }>) {
   return () => {
     let { stylesheets, order } = handle.props
-    let paragraph = (
-      <div key="paragraph" data-typography="paragraph">
-        <TypographyP />
+    let text = (
+      <div key="text" data-typography="text">
+        <TypographyText />
       </div>
     )
     let article = (
@@ -700,9 +706,9 @@ export function TypographyOrderPage(handle: Handle<{ stylesheets: string[]; orde
     return (
       <Document title={`Typography: ${order}`} stylesheets={stylesheets}>
         <main mix={pageStyles}>
-          {order === 'after-p' ? paragraph : null}
+          {order === 'after-text' ? text : null}
           {article}
-          {order === 'before-p' ? paragraph : null}
+          {order === 'before-text' ? text : null}
         </main>
       </Document>
     )

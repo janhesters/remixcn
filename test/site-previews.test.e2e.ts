@@ -180,7 +180,7 @@ describe('the examples', () => {
   })
 
   it('keep a long outline inside a short window, where the keyboard and the wheel reach every link and then the article', async (t) => {
-    let { page } = await open(t, href('docs/components/typography/'), { width: 1280, height: 600 })
+    let { page } = await open(t, href('docs/components/button/'), { width: 1280, height: 600 })
     let outline = page.getByRole('navigation', { name: 'On this page' })
     let links = outline.getByRole('link')
     let count = await links.count()
@@ -202,7 +202,7 @@ describe('the examples', () => {
     let box = (await outline.boundingBox())!
     assert.ok(box.y + box.height <= 600, `the outline ends inside the window, at ${box.y + box.height}`)
     let start = await scroller()
-    assert.ok(start.height > start.client, 'Typography’s outline is longer than the room it has')
+    assert.ok(start.height > start.client, 'Button’s outline is longer than the room it has')
 
     await links.first().focus()
     for (let index = 0; index < count; index++) {

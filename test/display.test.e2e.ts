@@ -648,13 +648,13 @@ describe('Display and feedback styles', () => {
     assert.equal(Math.round(track.x + track.width), Math.round(fill.x + fill.width))
   })
 
-  it('keep the Typography lead 24px below the title wherever the plain paragraph example renders', async (t) => {
+  it('keep the Typography lead 24px below the title wherever the text styles example renders', async (t) => {
     let { newPage } = await open(t, { hydrate: false })
     // A page without JavaScript never answers the watchdog's checks.
     let static_ = await newPage('static', { javaScriptEnabled: false }, { watchdog: false })
     await static_.emulateMedia({ colorScheme: 'light' })
 
-    for (let order of ['alone', 'after-p', 'before-p']) {
+    for (let order of ['alone', 'after-text', 'before-text']) {
       await static_.goto(`/typography?order=${order}`)
       let styles = await static_.locator('[data-typography="article"] article').evaluate((article) => {
         let style = (element: Element | null) => getComputedStyle(element!)
@@ -682,9 +682,49 @@ describe('Display and feedback styles', () => {
       )
       assert.equal(leadColor, mutedColor, `${order}: the lead isn't muted`)
       if (order !== 'alone') {
-        let plain = static_.locator('[data-typography="paragraph"] p')
-        assert.equal(await plain.evaluate((p) => getComputedStyle(p).marginBlockStart), '0px', order)
+        let first = static_.locator('[data-typography="text"] p').first()
+        assert.equal(await first.evaluate((p) => getComputedStyle(p).marginBlockStart), '0px', order)
       }
+    }
+  })
+
+  it("style the Typography examples' native elements from their scope without JavaScript, readable in both schemes", async (t) => {
+    let { newPage } = await open(t, { hydrate: false })
+    // A page without JavaScript never answers the watchdog's checks.
+    let static_ = await newPage('static', { javaScriptEnabled: false }, { watchdog: false })
+    await static_.goto('/')
+
+    for (let colorScheme of ['light', 'dark'] as const) {
+      await static_.emulateMedia({ colorScheme })
+      let found = await static_.locator('#typography').evaluate((section) => {
+        let scopes = [...section.querySelectorAll('[data-slot="typography"]')]
+        let probe = scopes[0]!.appendChild(document.createElement('span'))
+        probe.style.color = 'var(--muted-foreground)'
+        let muted = getComputedStyle(probe).color
+        probe.remove()
+        let color = (selector: string) => getComputedStyle(section.querySelector(selector)!).color
+        return {
+          scopes: scopes.map((scope) => scope.localName),
+          classed: scopes.flatMap((scope) =>
+            [...scope.querySelectorAll('[class]')].map((element) => element.localName),
+          ),
+          headings: [...section.querySelectorAll('article :is(h1, h2, h3, h4)')].map((heading) => heading.localName),
+          levels: [
+            ...section.querySelectorAll('[data-example="typography-headings"] [data-slot="typography"] > *'),
+          ].map((heading) => `${heading.localName} ${getComputedStyle(heading).fontSize}`),
+          lead: color('[data-variant="lead"]') === muted,
+          muted: color('[data-variant="muted"]') === muted,
+          inlineCode: getComputedStyle(section.querySelector('[data-example="typography-text"] code')!).fontWeight,
+        }
+      })
+
+      assert.deepEqual(found.scopes, ['article', 'div', 'div'], colorScheme)
+      assert.deepEqual(found.classed, [], `${colorScheme}: an element inside a scope takes a style of its own`)
+      assert.deepEqual(found.headings, ['h1', 'h2', 'h3', 'h3', 'h3'], colorScheme)
+      assert.deepEqual(found.levels, ['h1 36px', 'h2 30px', 'h3 24px', 'h4 20px'], colorScheme)
+      assert.ok(found.lead, `${colorScheme}: the lead isn't muted`)
+      assert.ok(found.muted, `${colorScheme}: the muted text isn't muted`)
+      assert.equal(found.inlineCode, '600', colorScheme)
     }
   })
 

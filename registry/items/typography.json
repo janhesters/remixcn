@@ -2,7 +2,7 @@
   "name": "typography",
   "type": "registry:component",
   "title": "Typography",
-  "description": "Styles for headings, paragraphs, quotes, lists, inline code, links and tables, as mixins for native elements.",
-  "registryDependencies": ["@remixcn/theme"],
+  "description": "A typography() mixin that styles the native headings, paragraphs, quotes, lists, inline code, links and tables inside your own element.",
+  "registryDependencies": ["@remixcn/theme", "@remixcn/typography-mixin"],
   "files": [{ "path": "registry/examples/typography.tsx", "type": "registry:component", "target": "@components/typography.tsx" }]
 }

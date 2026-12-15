@@ -1704,7 +1704,8 @@
       "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/components/base/typography.mdx",
       "docs": "https://ui.shadcn.com/docs/components/base/typography",
       "dependsOn": [
-        "theme"
+        "theme",
+        "typography-mixin"
       ],
       "upstreamImports": [],
       "target": "registry/examples/typography.tsx"
@@ -2265,6 +2266,19 @@
       ],
       "target": "registry/lib/skeleton-mixin.ts",
       "note": "The look behind Skeleton's skeleton() mixin: shadcn's muted, rounded shape that pulses, still for reduced motion and drawn with a border in forced colors, with data-slot=\"skeleton\". It ships with Skeleton, whose public skeleton() delegates to it."
+    },
+    {
+      "name": "typography-mixin",
+      "title": "Typography mixin",
+      "kind": "helper",
+      "batch": 1,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/components/base/typography.mdx",
+      "dependsOn": [
+        "theme"
+      ],
+      "upstreamImports": [],
+      "target": "registry/lib/typography-mixin.ts",
+      "note": "The scope behind the Typography recipe's typography() mixin: shadcn's Typography styles for the native headings, paragraphs, links, quotes, lists, inline code, small text and tables inside the caller's element, skipping every element with data-slot and what it holds, with data-slot=\"typography\". It ships with Typography, whose public typography() delegates to it."
     },
     {
       "name": "table-mixins",

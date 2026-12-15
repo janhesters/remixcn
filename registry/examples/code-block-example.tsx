@@ -1043,10 +1043,10 @@ const articleStyles = css({ width: '100%', '& > [data-slot="code-block"]': { mar
 /** A block in an article, between the Typography recipe's heading and paragraphs. */
 export const CodeBlockTypeset = clientEntry(import.meta.url, function CodeBlockTypeset() {
   return () => (
-    <article mix={articleStyles}>
-      <h3 mix={typography.h3}>Create an invoice</h3>
-      <p mix={typography.p}>
-        Add an <code mix={typography.inlineCode}>action</code> to the route that reads the form and saves it.
+    <article mix={[typography(), articleStyles]}>
+      <h3>Create an invoice</h3>
+      <p>
+        Add an <code>action</code> to the route that reads the form and saves it.
       </p>
       <div mix={codeBlock()}>
         <div mix={codeBlock.header()}>
@@ -1060,7 +1060,7 @@ export const CodeBlockTypeset = clientEntry(import.meta.url, function CodeBlockT
         </div>
         <CodeBlockContent lineNumbers>{handler}</CodeBlockContent>
       </div>
-      <p mix={typography.p}>The form posts to it natively, so the invoice is saved before the page's script runs.</p>
+      <p>The form posts to it natively, so the invoice is saved before the page's script runs.</p>
     </article>
   )
 })
