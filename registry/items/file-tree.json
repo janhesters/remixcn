@@ -2,7 +2,14 @@
   "name": "file-tree",
   "type": "registry:component",
   "title": "File Tree",
-  "description": "The files an agent changed, as folders that open: Collapsible folders and file buttons keyed by path, one tab stop with arrow keys and typeahead, and selection through your callbacks.",
-  "registryDependencies": ["@remixcn/collapsible", "@remixcn/composite", "@remixcn/icons", "@remixcn/styles"],
+  "description": "Mixins that make your <ul> and <li> elements a tree of folders and files kept by path: one tab stop with arrow keys and typeahead, folders that open as a Collapsible's panel does, and cancelable events for opening and selecting.",
+  "registryDependencies": [
+    "@remixcn/composite",
+    "@remixcn/disclosure",
+    "@remixcn/icons",
+    "@remixcn/state",
+    "@remixcn/styles",
+    "@remixcn/theme"
+  ],
   "files": [{ "path": "registry/examples/file-tree.tsx", "type": "registry:component", "target": "@components/file-tree.tsx" }]
 }

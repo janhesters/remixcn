@@ -45,6 +45,7 @@ async function open(t: TestContext, { hydrate = true } = {}) {
 }
 
 type Page = Awaited<ReturnType<typeof open>>['page']
+type Locator = ReturnType<Page['locator']>
 
 function example(page: Page, title: string) {
   return page.locator(`[data-example="${title}"]`).first()
@@ -52,6 +53,32 @@ function example(page: Page, title: string) {
 
 function focusedText(page: Page) {
   return page.evaluate(() => document.activeElement?.textContent?.trim())
+}
+
+/** The text of the focused element, or of its row for a tree item, without its branch. */
+function focusedItem(page: Page) {
+  return page.evaluate(() => {
+    let item = document.activeElement
+    return (item?.querySelector(':scope > [data-slot="file-tree-row"]') ?? item)?.textContent?.trim()
+  })
+}
+
+/** Each tree item's row text, then its aria-expanded or other attribute. */
+function treeItems(tree: Locator, attribute = 'aria-expanded') {
+  return tree
+    .locator('[role="treeitem"]')
+    .evaluateAll(
+      (nodes, name) =>
+        nodes.map((node) =>
+          `${node.querySelector(':scope > [data-slot="file-tree-row"]')?.textContent} ${node.getAttribute(name) ?? ''}`.trim(),
+        ),
+      attribute,
+    )
+}
+
+/** The row of the tree item with this name, where a press lands. */
+function rowOf(tree: Locator, name: string) {
+  return tree.getByRole('treeitem', { name, exact: true }).locator(':scope > [data-slot="file-tree-row"]')
 }
 
 function isOpen(card: ReturnType<Page['locator']>) {
@@ -62,7 +89,7 @@ function isOpen(card: ReturnType<Page['locator']>) {
 function states(page: Page) {
   return page
     .locator(
-      '[data-slot="file-tree-row"], [data-slot="trace-collapsible-trigger"], [data-slot="inline-citation-card-trigger"], a',
+      '[role="treeitem"], [data-slot="trace-collapsible-trigger"], [data-slot="inline-citation-card-trigger"], a',
     )
     .evaluateAll((nodes) =>
       nodes.map((node) =>
@@ -70,8 +97,9 @@ function states(page: Page) {
           node.localName,
           node.getAttribute('aria-expanded'),
           node.getAttribute('aria-current'),
+          node.getAttribute('aria-selected'),
           node.getAttribute('href'),
-          node.textContent?.trim().slice(0, 30),
+          (node.querySelector(':scope > [data-slot="file-tree-row"]') ?? node).textContent?.trim().slice(0, 30),
         ].join(' '),
       ),
     )
@@ -228,62 +256,73 @@ describe('Inline Citation examples', () => {
 })
 
 describe('File Tree examples', () => {
-  it('keep one tab stop on the selected file, and move between visible rows with the arrow keys', async (t) => {
+  it('keep one tab stop on the selected file, and move between visible items with the arrow keys', async (t) => {
     let { page } = await open(t)
     let tree = example(page, 'File tree')
-    let rows = tree.locator('[data-slot="file-tree-row"]')
-    assert.deepEqual(await rows.evaluateAll((nodes) => nodes.map((node) => node.getAttribute('tabindex'))), [
-      '-1',
-      '-1',
-      '-1',
-      '-1',
-      '-1',
-      '0',
-      '-1',
+    assert.equal(await tree.getByRole('tree', { name: 'Changed files' }).count(), 1)
+    assert.deepEqual(await treeItems(tree, 'tabindex'), [
+      'app -1',
+      'layout.tsx -1',
+      'page.tsx -1',
+      'components -1',
+      'ui -1',
+      'button.tsx 0',
+      'login-form.tsx -1',
     ])
 
     await page.locator('[data-example="File tree"] h3').click()
     await page.keyboard.press('Tab')
-    assert.equal(await focusedText(page), 'button.tsx')
+    assert.equal(await focusedItem(page), 'button.tsx')
 
     await page.keyboard.press('ArrowDown')
-    assert.equal(await focusedText(page), 'login-form.tsx')
+    assert.equal(await focusedItem(page), 'login-form.tsx')
     await page.keyboard.press('ArrowDown')
-    assert.equal(await focusedText(page), 'login-form.tsx')
+    assert.equal(await focusedItem(page), 'login-form.tsx')
     await page.keyboard.press('Home')
-    assert.equal(await focusedText(page), 'app')
+    assert.equal(await focusedItem(page), 'app')
     await page.keyboard.press('End')
-    assert.equal(await focusedText(page), 'login-form.tsx')
+    assert.equal(await focusedItem(page), 'login-form.tsx')
     await page.keyboard.press('p')
-    assert.equal(await focusedText(page), 'page.tsx')
+    assert.equal(await focusedItem(page), 'page.tsx')
   })
 
   it('open, enter, close and leave folders with Right and Left', async (t) => {
     let { page } = await open(t)
     let tree = example(page, 'File tree')
-    let ui = tree.getByRole('button', { name: 'ui', exact: true })
+    let ui = tree.getByRole('treeitem', { name: 'ui', exact: true })
 
-    await tree.getByRole('button', { name: 'button.tsx' }).focus()
+    await tree.getByRole('treeitem', { name: 'button.tsx' }).focus()
     await page.keyboard.press('ArrowLeft')
-    assert.equal(await focusedText(page), 'ui')
+    assert.equal(await focusedItem(page), 'ui')
     await page.keyboard.press('ArrowLeft')
     assert.equal(await ui.getAttribute('aria-expanded'), 'false')
-    await tree.getByRole('button', { name: 'button.tsx' }).waitFor({ state: 'hidden' })
+    await tree.getByRole('treeitem', { name: 'button.tsx' }).waitFor({ state: 'hidden' })
     await page.keyboard.press('ArrowLeft')
-    assert.equal(await focusedText(page), 'components')
+    assert.equal(await focusedItem(page), 'components')
 
     await page.keyboard.press('ArrowRight')
-    assert.equal(await focusedText(page), 'ui')
+    assert.equal(await focusedItem(page), 'ui')
     await page.keyboard.press('ArrowRight')
     assert.equal(await ui.getAttribute('aria-expanded'), 'true')
     await page.keyboard.press('ArrowRight')
-    assert.equal(await focusedText(page), 'button.tsx')
+    assert.equal(await focusedItem(page), 'button.tsx')
+  })
+
+  it('give focus back to a folder that closes around the focused file', async (t) => {
+    let { page } = await open(t)
+    let tree = example(page, 'File tree')
+
+    await tree.getByRole('treeitem', { name: 'button.tsx' }).focus()
+    await rowOf(tree, 'components').click()
+    await tree.getByRole('treeitem', { name: 'button.tsx' }).waitFor({ state: 'hidden' })
+    assert.equal(await tree.getByRole('treeitem', { name: 'components' }).getAttribute('aria-expanded'), 'false')
+    assert.equal(await focusedItem(page), 'components')
   })
 
   it('swap Left and Right in right-to-left text', async (t) => {
     let { page } = await open(t)
     let tree = example(page, 'شجرة الملفات والمصادر')
-    let routes = tree.getByRole('button', { name: 'routes' })
+    let routes = tree.getByRole('treeitem', { name: 'routes' })
 
     await routes.focus()
     await page.keyboard.press('ArrowRight')
@@ -292,17 +331,16 @@ describe('File Tree examples', () => {
     assert.equal(await routes.getAttribute('aria-expanded'), 'true')
   })
 
-  it('select a file with Enter, Space or the pointer, and call back with its path', async (t) => {
+  it('select a file with Enter, Space or the pointer, and announce its path', async (t) => {
     let { page } = await open(t)
     let tree = example(page, 'File tree')
 
-    let layout = tree.getByRole('button', { name: 'layout.tsx' })
-    await layout.click()
+    let layout = tree.getByRole('treeitem', { name: 'layout.tsx' })
+    await rowOf(tree, 'layout.tsx').click()
     await tree.getByText('Selected: app/layout.tsx').waitFor()
-    assert.equal(await layout.getAttribute('aria-current'), 'true')
-    assert.equal(await tree.locator('[aria-current]').count(), 1)
+    assert.equal(await layout.getAttribute('aria-selected'), 'true')
+    assert.equal(await tree.locator('[aria-selected="true"]').count(), 1)
 
-    // WebKit doesn't focus a button on click.
     await layout.focus()
     await page.keyboard.press('ArrowDown')
     await page.keyboard.press('Enter')
@@ -310,93 +348,110 @@ describe('File Tree examples', () => {
     await page.keyboard.press('ArrowUp')
     await page.keyboard.press(' ')
     await tree.getByText('Selected: app/layout.tsx').waitFor()
-    assert.equal(await tree.locator('[aria-current="true"]').textContent(), 'layout.tsx')
+    assert.deepEqual(
+      (await treeItems(tree, 'aria-selected')).filter((item) => item.endsWith(' true')),
+      ['layout.tsx true'],
+    )
   })
 
-  it('keep the open folders and the focused row by path while the entries change', async (t) => {
+  it('keep the open folders and the focused item by path while the entries change', async (t) => {
     let { page } = await open(t)
     let changing = example(page, 'Changing entries')
     let log = changing.locator('[data-log]')
 
-    await changing.getByRole('button', { name: 'lib' }).click()
+    await rowOf(changing, 'lib').click()
     await log.getByText('open app, docs, lib').waitFor()
-    let session = changing.getByRole('button', { name: 'session.ts' })
+    let session = changing.getByRole('treeitem', { name: 'session.ts' })
     await session.focus()
     let before = await session.elementHandle()
 
     // The change comes from elsewhere, so focus stays where the reader left it.
     await changing.getByRole('button', { name: 'Apply the change' }).dispatchEvent('click')
-    await changing.getByRole('button', { name: 'cookies.ts' }).waitFor()
+    await changing.getByRole('treeitem', { name: 'cookies.ts' }).waitFor()
 
-    assert.deepEqual(
-      await changing
-        .locator('[data-slot="file-tree-row"]')
-        .evaluateAll((nodes) =>
-          nodes.map((node) => `${node.textContent} ${node.getAttribute('aria-expanded') ?? ''}`.trim()),
-        ),
-      [
-        'docs true',
-        'setup.md',
-        'lib true',
-        'cookies.ts',
-        'format.ts',
-        'session.ts',
-        'app true',
-        'layout.tsx',
-        'page.tsx',
-      ],
-    )
+    assert.deepEqual(await treeItems(changing), [
+      'docs true',
+      'setup.md',
+      'lib true',
+      'cookies.ts',
+      'format.ts',
+      'session.ts',
+      'app true',
+      'layout.tsx',
+      'page.tsx',
+    ])
     assert.ok(await page.evaluate((node) => node === document.activeElement, before))
     await page.keyboard.press('ArrowUp')
-    assert.equal(await focusedText(page), 'format.ts')
+    assert.equal(await focusedItem(page), 'format.ts')
     await page.keyboard.press('Enter')
     await log.getByText('selected lib/format.ts').waitFor()
   })
 
-  it('leave the open folders to an owner that keeps them, and keep a file action out of the row', async (t) => {
+  it('announce the selected file again on each press and Enter, so it can open again', async (t) => {
+    let { page } = await open(t)
+    let changing = example(page, 'Changing entries')
+    let log = changing.locator('[data-log]')
+
+    await rowOf(changing, 'layout.tsx').click()
+    await rowOf(changing, 'layout.tsx').click()
+    await page.keyboard.press('Enter')
+    await log.getByText('selected app/layout.tsx; selected app/layout.tsx; selected app/layout.tsx').waitFor()
+    assert.equal(await changing.getByRole('treeitem', { name: 'layout.tsx' }).getAttribute('aria-selected'), 'true')
+  })
+
+  it('leave the open folders to an owner that keeps them, and keep a file action out of the item', async (t) => {
     let { page } = await open(t)
     let controlled = example(page, 'Controlled')
-    let src = controlled.getByRole('button', { name: 'src' })
+    let src = controlled.getByRole('treeitem', { name: 'src' })
 
-    await src.click()
+    await rowOf(controlled, 'src').click()
     await controlled.getByText('Open: none').waitFor()
     assert.equal(await src.getAttribute('aria-expanded'), 'false')
-    await src.click()
+    await rowOf(controlled, 'src').click()
     await controlled.getByText('Open: src').waitFor()
 
-    await controlled.getByRole('button', { name: 'Diff' }).click()
+    assert.equal(await controlled.locator('[data-slot="file-tree-row"]').getByRole('button').count(), 0)
+    assert.equal(await controlled.getByRole('treeitem', { name: 'index.ts', exact: true }).count(), 1)
+    let diff = controlled.getByRole('button', { name: 'Diff' })
+    await diff.click()
     await controlled.getByText('diff of src/index.ts').waitFor()
-    assert.equal(await controlled.locator('[aria-current]').count(), 0)
+    assert.equal(await controlled.locator('[aria-selected="true"]').count(), 0)
+
+    // The button keeps its own keys: none of them moves the tree's focus.
+    for (let key of ['ArrowDown', 'ArrowUp', 'End', 'Home', 'r', 'ArrowLeft']) {
+      await page.keyboard.press(key)
+      assert.ok(await diff.evaluate((node) => node === document.activeElement), `${key} keeps focus on Diff`)
+    }
+    assert.equal(await src.getAttribute('aria-expanded'), 'true')
+    assert.equal(await controlled.locator('[aria-selected="true"]').count(), 0)
   })
 
   it('clear the selection when its owner passes null after the selected file is removed', async (t) => {
     let { page, errors } = await open(t)
     let controlled = example(page, 'Controlled')
     let log = controlled.locator('[data-log]')
-    let readme = controlled.getByRole('button', { name: 'README.md', exact: true })
+    let readme = controlled.getByRole('treeitem', { name: 'README.md', exact: true })
 
     await readme.focus()
     await page.keyboard.press('Enter')
     await log.getByText('selected: README.md').waitFor()
-    assert.equal(await readme.getAttribute('aria-current'), 'true')
+    assert.equal(await readme.getAttribute('aria-selected'), 'true')
 
-    // From elsewhere, as when the agent drops the file, so focus stays on its row until it goes.
+    // From elsewhere, as when the agent drops the file, so focus stays on its item until it goes.
     await controlled.getByRole('button', { name: 'Remove README.md' }).dispatchEvent('click')
     await readme.waitFor({ state: 'detached' })
     await log.getByText('selected: none').waitFor()
-    assert.equal(await controlled.locator('[aria-current]').count(), 0)
-    assert.equal(await focusedText(page), 'src')
-    assert.deepEqual(
-      await controlled
-        .locator('[data-slot="file-tree-row"]')
-        .evaluateAll((nodes) => nodes.map((node) => `${node.textContent} ${node.getAttribute('tabindex')}`)),
-      ['src 0', 'index.ts -1'],
-    )
+    assert.equal(await controlled.locator('[aria-selected="true"]').count(), 0)
+    assert.equal(await focusedItem(page), 'src')
+    assert.deepEqual(await treeItems(controlled, 'tabindex'), ['src 0', 'index.ts -1'])
 
     await page.keyboard.press('ArrowDown')
     await page.keyboard.press('Enter')
     await log.getByText('selected: src/index.ts').waitFor()
-    assert.equal(await controlled.locator('[aria-current="true"]').textContent(), 'index.ts')
+    assert.deepEqual(
+      (await treeItems(controlled, 'aria-selected')).filter((item) => item.endsWith(' true')),
+      ['index.ts true'],
+    )
     assert.deepEqual(errors, [])
   })
 
@@ -404,11 +459,17 @@ describe('File Tree examples', () => {
     let { newPage } = await open(t, { hydrate: false })
     let still = await newPage({ javaScriptEnabled: false })
     let tree = example(still, 'File tree')
-    let ui = tree.getByRole('button', { name: 'ui', exact: true })
+    let ui = tree.getByRole('treeitem', { name: 'ui', exact: true })
 
-    await ui.click()
+    assert.equal(await tree.getByRole('tree', { name: 'Changed files' }).count(), 1)
+    await rowOf(tree, 'ui').click()
     assert.equal(await ui.getAttribute('aria-expanded'), 'true')
-    assert.equal(await tree.locator('[aria-current="true"]').textContent(), 'button.tsx')
+    assert.deepEqual(
+      (await treeItems(tree, 'aria-selected')).filter((item) => item.endsWith(' true')),
+      ['button.tsx true'],
+    )
+    let server = still.locator('[data-server-only]')
+    assert.equal(await server.getByRole('treeitem', { name: 'page.tsx' }).isVisible(), true)
   })
 })
 

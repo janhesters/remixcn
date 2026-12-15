@@ -68,11 +68,11 @@ const shots: Shot[] = [
     clip: '[data-example="File tree"]',
     async prepare(page) {
       let tree = example(page, 'File tree')
-      await tree.getByRole('button', { name: 'page.tsx' }).focus()
+      await tree.getByRole('treeitem', { name: 'page.tsx' }).focus()
       await page.keyboard.press('Enter')
       await page.keyboard.press('ArrowDown')
       await page.keyboard.press('ArrowLeft')
-      await tree.getByRole('button', { name: 'login-form.tsx' }).waitFor({ state: 'detached' })
+      await tree.getByRole('treeitem', { name: 'login-form.tsx' }).waitFor({ state: 'hidden' })
     },
   },
   {
@@ -82,7 +82,10 @@ const shots: Shot[] = [
     clip: '[data-example="Controlled"]',
     async prepare(page) {
       let controlled = example(page, 'Controlled')
-      await controlled.getByRole('button', { name: 'README.md', exact: true }).click()
+      await controlled
+        .getByRole('treeitem', { name: 'README.md', exact: true })
+        .locator(':scope > [data-slot="file-tree-row"]')
+        .click()
       await controlled.getByText('selected: README.md').waitFor()
       await controlled.getByRole('button', { name: 'Remove README.md' }).click()
       await controlled.getByText('selected: none').waitFor()
