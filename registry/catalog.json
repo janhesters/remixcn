@@ -2611,6 +2611,19 @@
       "note": "Holds stackTrace's roles, which Stack Trace exposes: a failed row's trigger, detail, error and framework frames on the elements you render, with parseStack(), stackFrameLabel(), isSafeFrameHref(), stackTraceError() and stackTraceTitle()."
     },
     {
+      "name": "plan-mixins",
+      "title": "Plan mixins",
+      "kind": "helper",
+      "batch": 8,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/plan-demo.tsx",
+      "dependsOn": [
+        "trace-mixins"
+      ],
+      "upstreamImports": [],
+      "target": "registry/lib/plan-mixins.ts",
+      "note": "Holds plan() and its roles, which Plan exposes: the look of a plan's row, header, trigger, action, steps and footer on the elements you render, beside Collapsible's and Trace's roles, with planProgress() and planStepWords()."
+    },
+    {
       "name": "message-mixins",
       "title": "Message mixins",
       "kind": "helper",
@@ -2967,11 +2980,11 @@
       "docs": "https://ui.shadcn.com/docs/ai-elements/base/plan",
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/plan-demo.tsx",
       "dependsOn": [
+        "plan-mixins",
         "trace",
         "collapsible",
         "button",
-        "icons",
-        "styles"
+        "icons"
       ],
       "upstreamImports": [
         "ai",

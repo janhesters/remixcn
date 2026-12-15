@@ -2,7 +2,7 @@
   "name": "plan",
   "type": "registry:component",
   "title": "Plan",
-  "description": "A plan on Trace: a title and progress such as 2 of 4 done, steps that are done, running or not started, actions beside it and a footer under it. It runs while it streams and stays as open as the reader left it.",
-  "registryDependencies": ["@remixcn/button", "@remixcn/collapsible", "@remixcn/icons", "@remixcn/styles", "@remixcn/trace"],
+  "description": "A plan on Trace: plan() mixins for a row with a title and progress such as 2 of 4 done that opens its steps, each done, active or not started, with actions beside it and a footer under it. It stays as open as the reader left it while it streams.",
+  "registryDependencies": ["@remixcn/button", "@remixcn/collapsible", "@remixcn/icons", "@remixcn/plan-mixins", "@remixcn/trace"],
   "files": [{ "path": "registry/examples/plan.tsx", "type": "registry:component", "target": "@components/plan.tsx" }]
 }
