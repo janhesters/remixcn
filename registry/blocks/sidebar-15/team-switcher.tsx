@@ -8,7 +8,7 @@ import type { Handle, RemixNode } from 'remix/component'
 import { ChevronDownIcon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { menu } from '#remixcn/ui/dropdown-menu.tsx'
-import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '#remixcn/ui/sidebar.tsx'
+import { sidebar } from '#remixcn/ui/sidebar.tsx'
 
 import { PlusIcon } from '#remixcn/components/blocks/sidebar-15/icons.tsx'
 
@@ -74,16 +74,16 @@ export function TeamSwitcher(handle: Handle<{ teams: Team[] }>) {
     if (!team) return null
 
     return (
-      <SidebarMenu>
-        <SidebarMenuItem>
+      <ul mix={sidebar.menu()}>
+        <li mix={sidebar.menuItem()}>
           <menu.Context>
-            <SidebarMenuButton mix={[styles.trigger, menu.trigger()]}>
+            <button mix={[sidebar.menuButton(), styles.trigger, menu.trigger()]}>
               <span mix={styles.logo}>
                 <team.logo />
               </span>
               <span mix={styles.team}>{team.name}</span>
               <ChevronDownIcon />
-            </SidebarMenuButton>
+            </button>
             <div mix={[menu.content({ align: 'start', side: 'bottom', sideOffset: 4 }), styles.menu]}>
               <div mix={menu.group()}>
                 <div mix={[menu.label(), styles.heading]}>Teams</div>
@@ -118,8 +118,8 @@ export function TeamSwitcher(handle: Handle<{ teams: Team[] }>) {
               </div>
             </div>
           </menu.Context>
-        </SidebarMenuItem>
-      </SidebarMenu>
+        </li>
+      </ul>
     )
   }
 }

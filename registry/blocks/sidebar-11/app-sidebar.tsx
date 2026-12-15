@@ -8,20 +8,7 @@ import type { Handle } from 'remix/component'
 import { ChevronRightIcon } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { collapsible } from '#remixcn/ui/collapsible.tsx'
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarGroupLabel,
-  SidebarMenu,
-  SidebarMenuBadge,
-  SidebarMenuButton,
-  sidebarMenuButtonVariants,
-  SidebarMenuItem,
-  SidebarMenuSub,
-  SidebarRail,
-} from '#remixcn/ui/sidebar.tsx'
+import { Sidebar, sidebar } from '#remixcn/ui/sidebar.tsx'
 import type { SidebarProps } from '#remixcn/ui/sidebar.tsx'
 
 import { FileIcon, FolderIcon } from '#remixcn/components/blocks/sidebar-11/icons.tsx'
@@ -75,40 +62,39 @@ function Tree(handle: Handle<{ item: TreeItem; path: string }>) {
     if (typeof item === 'string') {
       let file = `${path}${item}`
       return (
-        <SidebarMenuItem>
-          <SidebarMenuButton
-            isActive={file === data.current}
+        <li mix={sidebar.menuItem()}>
+          <button
             aria-current={file === data.current ? 'true' : undefined}
-            mix={styles.file}
+            mix={[sidebar.menuButton({ isActive: file === data.current }), styles.file]}
           >
             <FileIcon />
             <span>{item}</span>
-          </SidebarMenuButton>
-        </SidebarMenuItem>
+          </button>
+        </li>
       )
     }
 
     let [name, ...items] = item
     let folder = `${path}${name}`
     return (
-      <SidebarMenuItem>
+      <li mix={sidebar.menuItem()}>
         <collapsible.Context defaultOpen={data.open.includes(folder)}>
           <div data-slot="collapsible">
-            <button mix={[sidebarMenuButtonVariants(), styles.folder, collapsible.trigger()]}>
+            <button mix={[sidebar.menuButton(), styles.folder, collapsible.trigger()]}>
               <ChevronRightIcon />
               <FolderIcon />
               <span>{name}</span>
             </button>
             <div mix={collapsible.panel()}>
-              <SidebarMenuSub>
+              <ul mix={sidebar.menuSub()}>
                 {items.map((child) => (
                   <Tree key={typeof child === 'string' ? child : child[0]} item={child} path={`${folder}/`} />
                 ))}
-              </SidebarMenuSub>
+              </ul>
             </div>
           </div>
         </collapsible.Context>
-      </SidebarMenuItem>
+      </li>
     )
   }
 }
@@ -117,38 +103,42 @@ function Tree(handle: Handle<{ item: TreeItem; path: string }>) {
 export function AppSidebar(handle: Handle<SidebarProps>) {
   return () => (
     <Sidebar {...handle.props}>
-      <SidebarContent>
-        <SidebarGroup>
-          <SidebarGroupLabel id="changes">Changes</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu aria-labelledby="changes">
+      <div mix={sidebar.content()}>
+        <div mix={sidebar.group()}>
+          <div id="changes" mix={sidebar.groupLabel()}>
+            Changes
+          </div>
+          <div mix={sidebar.groupContent()}>
+            <ul aria-labelledby="changes" mix={sidebar.menu()}>
               {data.changes.map((item) => (
-                <SidebarMenuItem key={item.file}>
-                  <SidebarMenuButton>
+                <li key={item.file} mix={sidebar.menuItem()}>
+                  <button mix={sidebar.menuButton()}>
                     <FileIcon />
                     <span>{item.file}</span>
-                  </SidebarMenuButton>
-                  <SidebarMenuBadge>
+                  </button>
+                  <div mix={sidebar.menuBadge()}>
                     <span aria-hidden="true">{item.state}</span>
                     <span mix={styles.hidden}>{item.meaning}</span>
-                  </SidebarMenuBadge>
-                </SidebarMenuItem>
+                  </div>
+                </li>
               ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-        <SidebarGroup>
-          <SidebarGroupLabel id="files">Files</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu aria-labelledby="files">
+            </ul>
+          </div>
+        </div>
+        <div mix={sidebar.group()}>
+          <div id="files" mix={sidebar.groupLabel()}>
+            Files
+          </div>
+          <div mix={sidebar.groupContent()}>
+            <ul aria-labelledby="files" mix={sidebar.menu()}>
               {data.tree.map((item) => (
                 <Tree key={typeof item === 'string' ? item : item[0]} item={item} path="" />
               ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-      </SidebarContent>
-      <SidebarRail />
+            </ul>
+          </div>
+        </div>
+      </div>
+      <button mix={sidebar.rail()} />
     </Sidebar>
   )
 }

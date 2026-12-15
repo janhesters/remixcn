@@ -5,13 +5,7 @@
 import type { Handle, RemixNode } from 'remix/component'
 
 import type { IconProps } from '#remixcn/lib/icons.tsx'
-import {
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-} from '#remixcn/ui/sidebar.tsx'
+import { sidebar } from '#remixcn/ui/sidebar.tsx'
 import type { SidebarProps } from '#remixcn/ui/sidebar.tsx'
 
 export interface NavSecondaryItem {
@@ -23,19 +17,19 @@ export interface NavSecondaryItem {
 /** Links to settings, help and search. Pass `mix` to place the group, such as at the sidebar's foot. */
 export function NavSecondary(handle: Handle<{ items: NavSecondaryItem[]; mix?: SidebarProps['mix'] }>) {
   return () => (
-    <SidebarGroup mix={handle.props.mix}>
-      <SidebarGroupContent>
-        <SidebarMenu aria-label="Help">
+    <div mix={[sidebar.group(), handle.props.mix]}>
+      <div mix={sidebar.groupContent()}>
+        <ul aria-label="Help" mix={sidebar.menu()}>
           {handle.props.items.map((item) => (
-            <SidebarMenuItem key={item.title}>
-              <SidebarMenuButton href={item.url}>
+            <li key={item.title} mix={sidebar.menuItem()}>
+              <a href={item.url} mix={sidebar.menuButton()}>
                 <item.icon />
                 <span>{item.title}</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
+              </a>
+            </li>
           ))}
-        </SidebarMenu>
-      </SidebarGroupContent>
-    </SidebarGroup>
+        </ul>
+      </div>
+    </div>
   )
 }

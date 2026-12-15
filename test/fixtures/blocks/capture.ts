@@ -27,7 +27,7 @@ const desktop = 1280
 const narrow = 390
 
 async function openSheet(page: Page) {
-  await page.locator('[data-slot="sidebar-trigger"]:visible').first().click()
+  await page.locator('[data-sidebar="trigger"]:visible').first().click()
   await page.locator('dialog[data-slot="sidebar"][open]').waitFor()
 }
 

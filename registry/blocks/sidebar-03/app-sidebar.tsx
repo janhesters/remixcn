@@ -5,19 +5,7 @@
 import { css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarGroup,
-  SidebarHeader,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  SidebarMenuSub,
-  SidebarMenuSubButton,
-  SidebarMenuSubItem,
-  SidebarRail,
-} from '#remixcn/ui/sidebar.tsx'
+import { Sidebar, sidebar } from '#remixcn/ui/sidebar.tsx'
 import type { SidebarProps } from '#remixcn/ui/sidebar.tsx'
 
 import { GalleryIcon } from '#remixcn/components/blocks/sidebar-03/icons.tsx'
@@ -105,10 +93,10 @@ const styles = {
 export function AppSidebar(handle: Handle<SidebarProps>) {
   return () => (
     <Sidebar {...handle.props}>
-      <SidebarHeader>
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton size="lg" href="#">
+      <div mix={sidebar.header()}>
+        <ul mix={sidebar.menu()}>
+          <li mix={sidebar.menuItem()}>
+            <a href="#" mix={sidebar.menuButton({ size: 'lg' })}>
               <span mix={styles.logo}>
                 <GalleryIcon />
               </span>
@@ -116,37 +104,37 @@ export function AppSidebar(handle: Handle<SidebarProps>) {
                 <span mix={styles.strong}>Documentation</span>
                 <span>v1.0.0</span>
               </span>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
-      </SidebarHeader>
-      <SidebarContent>
-        <SidebarGroup>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div mix={sidebar.content()}>
+        <div mix={sidebar.group()}>
           <nav aria-label="Documentation">
-            <SidebarMenu>
+            <ul mix={sidebar.menu()}>
               {data.navMain.map((item) => (
-                <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton href={item.url} mix={styles.section}>
+                <li key={item.title} mix={sidebar.menuItem()}>
+                  <a href={item.url} mix={[sidebar.menuButton(), styles.section]}>
                     {item.title}
-                  </SidebarMenuButton>
+                  </a>
                   {item.items.length > 0 ? (
-                    <SidebarMenuSub>
+                    <ul mix={sidebar.menuSub()}>
                       {item.items.map((sub) => (
-                        <SidebarMenuSubItem key={sub.title}>
-                          <SidebarMenuSubButton href={sub.url} isActive={sub.isActive}>
+                        <li key={sub.title} mix={sidebar.menuSubItem()}>
+                          <a href={sub.url} mix={sidebar.menuSubButton({ isActive: sub.isActive })}>
                             {sub.title}
-                          </SidebarMenuSubButton>
-                        </SidebarMenuSubItem>
+                          </a>
+                        </li>
                       ))}
-                    </SidebarMenuSub>
+                    </ul>
                   ) : null}
-                </SidebarMenuItem>
+                </li>
               ))}
-            </SidebarMenu>
+            </ul>
           </nav>
-        </SidebarGroup>
-      </SidebarContent>
-      <SidebarRail />
+        </div>
+      </div>
+      <button mix={sidebar.rail()} />
     </Sidebar>
   )
 }

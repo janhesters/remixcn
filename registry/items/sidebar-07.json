@@ -3,7 +3,7 @@
   "type": "registry:block",
   "title": "Sidebar 07",
   "description": "A sidebar that collapses to icons.",
-  "registryDependencies": ["@remixcn/avatar", "@remixcn/breadcrumb", "@remixcn/dropdown-menu", "@remixcn/icons", "@remixcn/separator", "@remixcn/sidebar", "@remixcn/styles", "@remixcn/tooltip"],
+  "registryDependencies": ["@remixcn/avatar", "@remixcn/breadcrumb", "@remixcn/button", "@remixcn/dropdown-menu", "@remixcn/icons", "@remixcn/separator", "@remixcn/sidebar", "@remixcn/styles", "@remixcn/tooltip"],
   "files": [
     { "path": "registry/blocks/sidebar-07/page.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-07/page.tsx" },
     { "path": "registry/blocks/sidebar-07/app-sidebar.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-07/app-sidebar.tsx" },

@@ -5,8 +5,9 @@
 import { clientEntry, css } from 'remix/component'
 
 import { breadcrumb } from '#remixcn/ui/breadcrumb.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { separator } from '#remixcn/ui/separator.tsx'
-import { SidebarInset, SidebarProvider, SidebarTrigger } from '#remixcn/ui/sidebar.tsx'
+import { sidebar } from '#remixcn/ui/sidebar.tsx'
 
 import { AppSidebar } from '#remixcn/components/blocks/sidebar-03/app-sidebar.tsx'
 
@@ -53,39 +54,41 @@ const styles = {
 /** Sidebar 03: a sidebar with submenus. */
 export const Page = clientEntry(import.meta.url, function Page() {
   return () => (
-    <SidebarProvider>
-      <AppSidebar />
-      <SidebarInset>
-        <header mix={styles.header}>
-          <div mix={styles.bar}>
-            <SidebarTrigger />
-            <div mix={[separator({ orientation: 'vertical' }), styles.separator]} />
-            <nav aria-label="breadcrumb">
-              <ol mix={breadcrumb()}>
-                <li mix={styles.wideOnly}>
-                  <a href="#" mix={breadcrumb.link()}>
-                    Build Your Application
-                  </a>
-                </li>
-                <li mix={[breadcrumb.separator(), styles.wideSeparator]} />
-                <li>
-                  <span aria-current="page" mix={breadcrumb.page()}>
-                    Data Fetching
-                  </span>
-                </li>
-              </ol>
-            </nav>
+    <sidebar.Context>
+      <div mix={sidebar.wrapper()}>
+        <AppSidebar />
+        <main mix={sidebar.inset()}>
+          <header mix={styles.header}>
+            <div mix={styles.bar}>
+              <button mix={[button({ variant: 'ghost', size: 'icon-sm' }), sidebar.trigger()]} />
+              <div mix={[separator({ orientation: 'vertical' }), styles.separator]} />
+              <nav aria-label="breadcrumb">
+                <ol mix={breadcrumb()}>
+                  <li mix={styles.wideOnly}>
+                    <a href="#" mix={breadcrumb.link()}>
+                      Build Your Application
+                    </a>
+                  </li>
+                  <li mix={[breadcrumb.separator(), styles.wideSeparator]} />
+                  <li>
+                    <span aria-current="page" mix={breadcrumb.page()}>
+                      Data Fetching
+                    </span>
+                  </li>
+                </ol>
+              </nav>
+            </div>
+          </header>
+          <div mix={styles.body}>
+            <div mix={styles.tiles}>
+              <div mix={styles.tile} />
+              <div mix={styles.tile} />
+              <div mix={styles.tile} />
+            </div>
+            <div mix={styles.panel} />
           </div>
-        </header>
-        <div mix={styles.body}>
-          <div mix={styles.tiles}>
-            <div mix={styles.tile} />
-            <div mix={styles.tile} />
-            <div mix={styles.tile} />
-          </div>
-          <div mix={styles.panel} />
-        </div>
-      </SidebarInset>
-    </SidebarProvider>
+        </main>
+      </div>
+    </sidebar.Context>
   )
 })

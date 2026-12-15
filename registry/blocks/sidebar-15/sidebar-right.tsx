@@ -6,16 +6,7 @@ import { css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import type { CivilDate } from '#remixcn/lib/civil-date.ts'
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarFooter,
-  SidebarHeader,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  SidebarSeparator,
-} from '#remixcn/ui/sidebar.tsx'
+import { Sidebar, sidebar } from '#remixcn/ui/sidebar.tsx'
 import type { SidebarProps } from '#remixcn/ui/sidebar.tsx'
 
 import { Calendars } from '#remixcn/components/blocks/sidebar-15/calendars.tsx'
@@ -58,24 +49,24 @@ export function SidebarRight(handle: Handle<SidebarProps & { today?: CivilDate }
 
     return (
       <Sidebar collapsible="none" {...props} mix={[styles.sidebar, mix]}>
-        <SidebarHeader mix={styles.header}>
+        <div mix={[sidebar.header(), styles.header]}>
           <NavUser user={data.user} />
-        </SidebarHeader>
-        <SidebarContent>
+        </div>
+        <div mix={sidebar.content()}>
           <DatePicker today={today} />
-          <SidebarSeparator mix={styles.separator} />
+          <hr mix={[sidebar.separator(), styles.separator]} />
           <Calendars calendars={data.calendars} />
-        </SidebarContent>
-        <SidebarFooter>
-          <SidebarMenu>
-            <SidebarMenuItem>
-              <SidebarMenuButton>
+        </div>
+        <div mix={sidebar.footer()}>
+          <ul mix={sidebar.menu()}>
+            <li mix={sidebar.menuItem()}>
+              <button mix={sidebar.menuButton()}>
                 <PlusIcon />
                 <span>New Calendar</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          </SidebarMenu>
-        </SidebarFooter>
+              </button>
+            </li>
+          </ul>
+        </div>
       </Sidebar>
     )
   }

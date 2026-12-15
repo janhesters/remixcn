@@ -7,18 +7,7 @@ import type { Handle } from 'remix/component'
 
 import { ChevronRightIcon } from '#remixcn/lib/icons.tsx'
 import { collapsible } from '#remixcn/ui/collapsible.tsx'
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarGroup,
-  SidebarGroupContent,
-  sidebarGroupLabelVariants,
-  SidebarHeader,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  SidebarRail,
-} from '#remixcn/ui/sidebar.tsx'
+import { Sidebar, sidebar } from '#remixcn/ui/sidebar.tsx'
 import type { SidebarProps } from '#remixcn/ui/sidebar.tsx'
 
 import { SearchForm } from '#remixcn/components/blocks/sidebar-02/search-form.tsx'
@@ -104,40 +93,40 @@ const styles = {
 export function AppSidebar(handle: Handle<SidebarProps>) {
   return () => (
     <Sidebar {...handle.props}>
-      <SidebarHeader>
+      <div mix={sidebar.header()}>
         <VersionSwitcher versions={data.versions} defaultVersion={data.versions[0]!} />
         <SearchForm />
-      </SidebarHeader>
-      <SidebarContent mix={styles.content}>
+      </div>
+      <div mix={[sidebar.content(), styles.content]}>
         <nav aria-label="Documentation">
           {data.navMain.map((group) => (
             <collapsible.Context key={group.title} defaultOpen>
               <div data-slot="collapsible">
-                <SidebarGroup>
-                  <button mix={[sidebarGroupLabelVariants(), styles.label, collapsible.trigger()]}>
+                <div mix={sidebar.group()}>
+                  <button mix={[sidebar.groupLabel(), styles.label, collapsible.trigger()]}>
                     {group.title}
                     <ChevronRightIcon />
                   </button>
                   <div mix={collapsible.panel()}>
-                    <SidebarGroupContent>
-                      <SidebarMenu aria-label={group.title}>
+                    <div mix={sidebar.groupContent()}>
+                      <ul aria-label={group.title} mix={sidebar.menu()}>
                         {group.items.map((item) => (
-                          <SidebarMenuItem key={item.title}>
-                            <SidebarMenuButton href={item.url} isActive={item.isActive}>
+                          <li key={item.title} mix={sidebar.menuItem()}>
+                            <a href={item.url} mix={sidebar.menuButton({ isActive: item.isActive })}>
                               {item.title}
-                            </SidebarMenuButton>
-                          </SidebarMenuItem>
+                            </a>
+                          </li>
                         ))}
-                      </SidebarMenu>
-                    </SidebarGroupContent>
+                      </ul>
+                    </div>
                   </div>
-                </SidebarGroup>
+                </div>
               </div>
             </collapsible.Context>
           ))}
         </nav>
-      </SidebarContent>
-      <SidebarRail />
+      </div>
+      <button mix={sidebar.rail()} />
     </Sidebar>
   )
 }

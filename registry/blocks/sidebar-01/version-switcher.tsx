@@ -6,7 +6,7 @@ import { css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { menu, onMenuValueChange } from '#remixcn/ui/dropdown-menu.tsx'
-import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '#remixcn/ui/sidebar.tsx'
+import { sidebar } from '#remixcn/ui/sidebar.tsx'
 
 import { GalleryIcon, UpDownIcon } from '#remixcn/components/blocks/sidebar-01/icons.tsx'
 
@@ -44,10 +44,10 @@ export function VersionSwitcher(handle: Handle<VersionSwitcherProps>) {
   let selected = handle.props.defaultVersion
 
   return () => (
-    <SidebarMenu>
-      <SidebarMenuItem>
+    <ul mix={sidebar.menu()}>
+      <li mix={sidebar.menuItem()}>
         <menu.Context>
-          <SidebarMenuButton size="lg" mix={[styles.trigger, menu.trigger()]}>
+          <button mix={[sidebar.menuButton({ size: 'lg' }), styles.trigger, menu.trigger()]}>
             <span mix={styles.logo}>
               <GalleryIcon />
             </span>
@@ -56,7 +56,7 @@ export function VersionSwitcher(handle: Handle<VersionSwitcherProps>) {
               <span>v{selected}</span>
             </span>
             <UpDownIcon />
-          </SidebarMenuButton>
+          </button>
           <div mix={menu.content({ align: 'start' })}>
             <menu.RadioContext value={selected}>
               <div
@@ -78,7 +78,7 @@ export function VersionSwitcher(handle: Handle<VersionSwitcherProps>) {
             </menu.RadioContext>
           </div>
         </menu.Context>
-      </SidebarMenuItem>
-    </SidebarMenu>
+      </li>
+    </ul>
   )
 }

@@ -3,7 +3,7 @@
   "type": "registry:block",
   "title": "Sidebar 12",
   "description": "A sidebar with a calendar.",
-  "registryDependencies": ["@remixcn/avatar", "@remixcn/breadcrumb", "@remixcn/calendar", "@remixcn/civil-date", "@remixcn/dropdown-menu", "@remixcn/icons", "@remixcn/separator", "@remixcn/sidebar"],
+  "registryDependencies": ["@remixcn/avatar", "@remixcn/breadcrumb", "@remixcn/button", "@remixcn/calendar", "@remixcn/civil-date", "@remixcn/dropdown-menu", "@remixcn/icons", "@remixcn/separator", "@remixcn/sidebar"],
   "files": [
     { "path": "registry/blocks/sidebar-12/page.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-12/page.tsx" },
     { "path": "registry/blocks/sidebar-12/app-sidebar.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-12/app-sidebar.tsx" },

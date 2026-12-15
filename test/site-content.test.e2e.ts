@@ -203,7 +203,7 @@ describe('the component pages', () => {
   it("open a Sidebar example's narrow sheet as a modal across the window, outside its preview", async (t) => {
     let { page, problems } = await open(t, href('docs/components/sidebar/'), { width: 390, height: 700 })
     let docs = example(page, 'SidebarDocs')
-    let trigger = docs.locator('[data-slot="sidebar-trigger"]')
+    let trigger = docs.locator('[data-sidebar="trigger"]')
     await trigger.click()
     let sheet = docs.locator('[data-slot="sidebar"][data-mobile="true"]')
     await sheet.waitFor()

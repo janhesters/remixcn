@@ -3,7 +3,7 @@
   "type": "registry:block",
   "title": "Sidebar 09",
   "description": "Collapsible nested sidebars.",
-  "registryDependencies": ["@remixcn/avatar", "@remixcn/breadcrumb", "@remixcn/dropdown-menu", "@remixcn/icons", "@remixcn/label", "@remixcn/separator", "@remixcn/sidebar", "@remixcn/switch", "@remixcn/tooltip"],
+  "registryDependencies": ["@remixcn/avatar", "@remixcn/breadcrumb", "@remixcn/button", "@remixcn/dropdown-menu", "@remixcn/icons", "@remixcn/label", "@remixcn/separator", "@remixcn/sidebar", "@remixcn/switch", "@remixcn/tooltip"],
   "files": [
     { "path": "registry/blocks/sidebar-09/page.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-09/page.tsx" },
     { "path": "registry/blocks/sidebar-09/app-sidebar.tsx", "type": "registry:component", "target": "@components/blocks/sidebar-09/app-sidebar.tsx" },

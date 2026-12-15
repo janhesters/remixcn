@@ -7,7 +7,7 @@ import type { Handle } from 'remix/component'
 
 import { avatar } from '#remixcn/ui/avatar.tsx'
 import { menu } from '#remixcn/ui/dropdown-menu.tsx'
-import { getSidebarContext, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '#remixcn/ui/sidebar.tsx'
+import { getSidebarContext, sidebar } from '#remixcn/ui/sidebar.tsx'
 
 import {
   CreditCardIcon,
@@ -62,14 +62,14 @@ const styles = {
 /** The person signed in, as a button that opens a menu of their account. */
 export function NavUser(handle: Handle<{ user: User }>) {
   return () => {
-    let sidebar = getSidebarContext(handle)
+    let state = getSidebarContext(handle)
     let { user } = handle.props
 
     return (
-      <SidebarMenu>
-        <SidebarMenuItem>
+      <ul mix={sidebar.menu()}>
+        <li mix={sidebar.menuItem()}>
           <menu.Context>
-            <SidebarMenuButton size="lg" mix={[styles.trigger, menu.trigger()]}>
+            <button mix={[sidebar.menuButton({ size: 'lg' }), styles.trigger, menu.trigger()]}>
               <span mix={[avatar(), styles.avatar, styles.gray]}>
                 {user.avatar ? <img src={user.avatar} alt="" mix={avatar.image()} /> : null}
                 <span mix={[avatar.fallback(), styles.fallback]}>{user.initials}</span>
@@ -79,10 +79,10 @@ export function NavUser(handle: Handle<{ user: User }>) {
                 <span>{user.email}</span>
               </span>
               <DotsVerticalIcon />
-            </SidebarMenuButton>
+            </button>
             <div
               mix={[
-                menu.content({ side: sidebar.isMobile ? 'bottom' : 'inline-end', align: 'end', sideOffset: 4 }),
+                menu.content({ side: state.isMobile ? 'bottom' : 'inline-end', align: 'end', sideOffset: 4 }),
                 styles.menu,
               ]}
             >
@@ -120,8 +120,8 @@ export function NavUser(handle: Handle<{ user: User }>) {
               </button>
             </div>
           </menu.Context>
-        </SidebarMenuItem>
-      </SidebarMenu>
+        </li>
+      </ul>
     )
   }
 }

@@ -1,0 +1,8 @@
+{
+  "name": "sidebar-mixins",
+  "type": "registry:lib",
+  "title": "Sidebar mixins",
+  "description": "The sidebar Context and role mixins that Sidebar exposes: its wide and narrow states, the cookie that remembers the wide one, the keyboard shortcut, and the looks and behavior of the wrapper, trigger, rail, groups, menus and their rows on your elements.",
+  "registryDependencies": ["@remixcn/dialog", "@remixcn/focus-scope", "@remixcn/input", "@remixcn/licenses", "@remixcn/separator-mixins", "@remixcn/skeleton-mixin", "@remixcn/state", "@remixcn/styles", "@remixcn/theme", "@remixcn/tooltip", "@remixcn/use-mobile"],
+  "files": [{ "path": "registry/lib/sidebar-mixins.tsx", "type": "registry:lib", "target": "@lib/sidebar-mixins.tsx" }]
+}

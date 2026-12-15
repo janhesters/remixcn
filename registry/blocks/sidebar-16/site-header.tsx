@@ -6,8 +6,9 @@ import { css } from 'remix/component'
 
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { breadcrumb } from '#remixcn/ui/breadcrumb.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { separator } from '#remixcn/ui/separator.tsx'
-import { SidebarTrigger } from '#remixcn/ui/sidebar.tsx'
+import { sidebar } from '#remixcn/ui/sidebar.tsx'
 
 import { PanelLeftIcon } from '#remixcn/components/blocks/sidebar-16/icons.tsx'
 import { SearchForm } from '#remixcn/components/blocks/sidebar-16/search-form.tsx'
@@ -46,10 +47,10 @@ export function SiteHeader() {
     <header mix={styles.header}>
       <div mix={styles.bar}>
         {/* The block's own Lucide PanelLeft, as its header button draws it, with the trigger's name. */}
-        <SidebarTrigger size="icon">
+        <button mix={[button({ variant: 'ghost', size: 'icon' }), sidebar.trigger()]}>
           <PanelLeftIcon />
           <span mix={styles.hidden}>Toggle Sidebar</span>
-        </SidebarTrigger>
+        </button>
         <div mix={[separator({ orientation: 'vertical' }), styles.separator]} />
         <nav aria-label="breadcrumb" mix={styles.breadcrumb}>
           <ol mix={breadcrumb()}>

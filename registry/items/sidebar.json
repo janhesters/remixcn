@@ -2,7 +2,7 @@
   "name": "sidebar",
   "type": "registry:ui",
   "title": "Sidebar",
-  "description": "A responsive app sidebar that collapses off the screen or to icons, with a sheet on narrow screens, tooltips for collapsed labels and a keyboard shortcut. Its links work before any script runs.",
-  "registryDependencies": ["@remixcn/button", "@remixcn/dialog", "@remixcn/focus-scope", "@remixcn/icons", "@remixcn/input", "@remixcn/separator", "@remixcn/sheet", "@remixcn/skeleton", "@remixcn/styles", "@remixcn/theme", "@remixcn/tooltip", "@remixcn/use-mobile"],
+  "description": "A responsive app sidebar that collapses off the screen or to icons, with a sheet on narrow screens, and a Context and role mixins for the elements you render around and inside it: rows, tooltips for collapsed labels, a trigger and a keyboard shortcut. Its links work before any script runs.",
+  "registryDependencies": ["@remixcn/dialog", "@remixcn/sheet", "@remixcn/sidebar-mixins", "@remixcn/state", "@remixcn/styles", "@remixcn/theme", "@remixcn/use-mobile"],
   "files": [{ "path": "registry/ui/sidebar.tsx", "type": "registry:ui", "target": "@ui/sidebar.tsx" }]
 }

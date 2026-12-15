@@ -7,19 +7,7 @@ import type { Handle, RemixNode } from 'remix/component'
 
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { label } from '#remixcn/ui/label.tsx'
-import {
-  getSidebarContext,
-  Sidebar,
-  SidebarContent,
-  SidebarFooter,
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarHeader,
-  SidebarInput,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-} from '#remixcn/ui/sidebar.tsx'
+import { getSidebarContext, Sidebar, sidebar } from '#remixcn/ui/sidebar.tsx'
 import type { SidebarProps } from '#remixcn/ui/sidebar.tsx'
 import { Switch } from '#remixcn/ui/switch.tsx'
 import { tooltip } from '#remixcn/ui/tooltip.tsx'
@@ -260,7 +248,7 @@ export function AppSidebar(handle: Handle<SidebarProps>) {
   let unreadOnly = false
 
   return () => {
-    let sidebar = getSidebarContext(handle)
+    let state = getSidebarContext(handle)
     let words = query.trim().toLowerCase()
     let mails = active.mails
       .flatMap((index) => data.mails[index] ?? [])
@@ -271,10 +259,10 @@ export function AppSidebar(handle: Handle<SidebarProps>) {
       <Sidebar collapsible="icon" {...handle.props}>
         <div mix={styles.pair}>
           <Sidebar collapsible="none" mix={styles.icons}>
-            <SidebarHeader>
-              <SidebarMenu>
-                <SidebarMenuItem>
-                  <SidebarMenuButton size="lg" href="#" mix={styles.logo}>
+            <div mix={sidebar.header()}>
+              <ul mix={sidebar.menu()}>
+                <li mix={sidebar.menuItem()}>
+                  <a href="#" mix={[sidebar.menuButton({ size: 'lg' }), styles.logo]}>
                     <span mix={styles.mark}>
                       <TerminalIcon />
                     </span>
@@ -282,53 +270,53 @@ export function AppSidebar(handle: Handle<SidebarProps>) {
                       <span>Acme Inc</span>
                       <span>Enterprise</span>
                     </span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              </SidebarMenu>
-            </SidebarHeader>
-            <SidebarContent>
-              <SidebarGroup>
-                <SidebarGroupContent mix={styles.folders}>
-                  <SidebarMenu aria-label="Folders">
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <div mix={sidebar.content()}>
+              <div mix={sidebar.group()}>
+                <div mix={[sidebar.groupContent(), styles.folders]}>
+                  <ul aria-label="Folders" mix={sidebar.menu()}>
                     {data.folders.map((folder) => (
-                      <SidebarMenuItem key={folder.title}>
-                        <tooltip.Context disabled={sidebar.isMobile}>
-                          <SidebarMenuButton
-                            isActive={folder === active}
+                      <li key={folder.title} mix={sidebar.menuItem()}>
+                        <tooltip.Context disabled={state.isMobile}>
+                          <button
                             aria-current={folder === active ? 'true' : undefined}
                             mix={[
+                              sidebar.menuButton({ isActive: folder === active }),
                               styles.folder,
                               tooltip.trigger({ describe: false }),
                               on('click', () => {
                                 active = folder
                                 handle.update()
-                                sidebar.setOpen(true)
+                                state.setOpen(true)
                               }),
                             ]}
                           >
                             <folder.icon />
                             <span>{folder.title}</span>
-                          </SidebarMenuButton>
+                          </button>
                           <tooltip.Portal>
                             <div aria-hidden="true" mix={tooltip.content({ side: 'right', align: 'center' })}>
                               {folder.title}
                             </div>
                           </tooltip.Portal>
                         </tooltip.Context>
-                      </SidebarMenuItem>
+                      </li>
                     ))}
-                  </SidebarMenu>
-                </SidebarGroupContent>
-              </SidebarGroup>
-            </SidebarContent>
-            <SidebarFooter>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div mix={sidebar.footer()}>
               <NavUser user={data.user} />
-            </SidebarFooter>
+            </div>
           </Sidebar>
 
           {/* Collapsed, the messages are out of view, so Tab skips them rather than scrolling them into the column of icons. */}
-          <Sidebar collapsible="none" inert={sidebar.state === 'collapsed' ? true : undefined} mix={styles.list}>
-            <SidebarHeader mix={styles.listHeader}>
+          <Sidebar collapsible="none" inert={state.state === 'collapsed' ? true : undefined} mix={styles.list}>
+            <div mix={[sidebar.header(), styles.listHeader]}>
               <div mix={styles.titleRow}>
                 <h2 id="mail-folder" mix={styles.title}>
                   {active.title}
@@ -346,22 +334,25 @@ export function AppSidebar(handle: Handle<SidebarProps>) {
                 </label>
               </div>
               <form role="search" mix={on('submit', (event) => event.preventDefault())}>
-                <SidebarInput
+                <input
                   type="search"
                   name="q"
                   aria-label={`Search ${active.title}`}
                   placeholder="Type to search..."
                   value={query}
-                  mix={on('input', (event) => {
-                    query = event.currentTarget.value
-                    handle.update()
-                  })}
+                  mix={[
+                    sidebar.input(),
+                    on('input', (event) => {
+                      query = event.currentTarget.value
+                      handle.update()
+                    }),
+                  ]}
                 />
               </form>
-            </SidebarHeader>
-            <SidebarContent>
-              <SidebarGroup mix={styles.mails}>
-                <SidebarGroupContent aria-labelledby="mail-folder" role="region">
+            </div>
+            <div mix={sidebar.content()}>
+              <div mix={[sidebar.group(), styles.mails]}>
+                <div aria-labelledby="mail-folder" role="region" mix={sidebar.groupContent()}>
                   {mails.length ? (
                     mails.map((mail) => (
                       <a key={mail.email} href="#" mix={styles.mail}>
@@ -376,9 +367,9 @@ export function AppSidebar(handle: Handle<SidebarProps>) {
                   ) : (
                     <p mix={styles.empty}>No messages match.</p>
                   )}
-                </SidebarGroupContent>
-              </SidebarGroup>
-            </SidebarContent>
+                </div>
+              </div>
+            </div>
           </Sidebar>
         </div>
       </Sidebar>

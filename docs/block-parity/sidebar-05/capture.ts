@@ -725,7 +725,7 @@ export async function capture(options: {
 
             // Collapse with the trigger, and watch the sidebar move.
             await reposition()
-            let trigger = frame.locator('[data-slot=sidebar-trigger]')
+            let trigger = frame.locator('[data-sidebar=trigger]')
             await trigger.hover()
             record.collapseMotion = await watchMotion(frame, collapseParts, () => trigger.click())
             await settle(frame)
@@ -753,7 +753,7 @@ export async function capture(options: {
           } else {
             // The drawer, opened with the trigger while the motion is watched.
             await reposition()
-            let trigger = frame.locator('[data-slot=sidebar-trigger]')
+            let trigger = frame.locator('[data-sidebar=trigger]')
             await trigger.hover()
             record.drawerOpenMotion = await watchMotion(frame, drawerParts, async () => {
               await trigger.click()

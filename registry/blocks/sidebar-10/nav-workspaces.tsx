@@ -7,19 +7,7 @@ import type { Handle } from 'remix/component'
 
 import { ChevronRightIcon, EllipsisIcon } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
-import {
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarGroupLabel,
-  SidebarMenu,
-  SidebarMenuAction,
-  sidebarMenuActionVariants,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  SidebarMenuSub,
-  SidebarMenuSubButton,
-  SidebarMenuSubItem,
-} from '#remixcn/ui/sidebar.tsx'
+import { sidebar } from '#remixcn/ui/sidebar.tsx'
 
 import { PlusIcon } from '#remixcn/components/blocks/sidebar-10/icons.tsx'
 
@@ -61,46 +49,48 @@ const styles = {
 /** Workspaces whose pages open under them, each with a button that adds a page. */
 export function NavWorkspaces(handle: Handle<{ workspaces: Workspace[] }>) {
   return () => (
-    <SidebarGroup>
-      <SidebarGroupLabel id="nav-workspaces">Workspaces</SidebarGroupLabel>
-      <SidebarGroupContent>
-        <SidebarMenu aria-labelledby="nav-workspaces">
+    <div mix={sidebar.group()}>
+      <div id="nav-workspaces" mix={sidebar.groupLabel()}>
+        Workspaces
+      </div>
+      <div mix={sidebar.groupContent()}>
+        <ul aria-labelledby="nav-workspaces" mix={sidebar.menu()}>
           {handle.props.workspaces.map((workspace) => (
-            <SidebarMenuItem key={workspace.name}>
-              <SidebarMenuButton href="#">
+            <li key={workspace.name} mix={sidebar.menuItem()}>
+              <a href="#" mix={sidebar.menuButton()}>
                 <span aria-hidden="true">{workspace.emoji}</span>
                 <span>{workspace.name}</span>
-              </SidebarMenuButton>
-              <SidebarMenuAction showOnHover>
+              </a>
+              <button mix={sidebar.menuAction({ showOnHover: true })}>
                 <PlusIcon />
                 <span mix={styles.hidden}>Add a page to {workspace.name}</span>
-              </SidebarMenuAction>
+              </button>
               <details mix={styles.section}>
-                <summary mix={sidebarMenuActionVariants()}>
+                <summary mix={sidebar.menuAction()}>
                   <ChevronRightIcon />
                   <span mix={styles.hidden}>{workspace.name} pages</span>
                 </summary>
-                <SidebarMenuSub>
+                <ul mix={sidebar.menuSub()}>
                   {workspace.pages.map((page) => (
-                    <SidebarMenuSubItem key={page.name}>
-                      <SidebarMenuSubButton href="#" title={page.name} mix={styles.page}>
+                    <li key={page.name} mix={sidebar.menuSubItem()}>
+                      <a href="#" title={page.name} mix={[sidebar.menuSubButton(), styles.page]}>
                         <span aria-hidden="true">{page.emoji}</span>
                         <span>{page.name}</span>
-                      </SidebarMenuSubButton>
-                    </SidebarMenuSubItem>
+                      </a>
+                    </li>
                   ))}
-                </SidebarMenuSub>
+                </ul>
               </details>
-            </SidebarMenuItem>
+            </li>
           ))}
-          <SidebarMenuItem>
-            <SidebarMenuButton mix={styles.more}>
+          <li mix={sidebar.menuItem()}>
+            <button mix={[sidebar.menuButton(), styles.more]}>
               <EllipsisIcon />
               <span>More</span>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
-      </SidebarGroupContent>
-    </SidebarGroup>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
   )
 }

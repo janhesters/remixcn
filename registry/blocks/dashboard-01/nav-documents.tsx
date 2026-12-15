@@ -8,15 +8,7 @@ import type { Handle, RemixNode } from 'remix/component'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { menu } from '#remixcn/ui/dropdown-menu.tsx'
-import {
-  getSidebarContext,
-  SidebarGroup,
-  SidebarGroupLabel,
-  SidebarMenu,
-  SidebarMenuAction,
-  SidebarMenuButton,
-  SidebarMenuItem,
-} from '#remixcn/ui/sidebar.tsx'
+import { getSidebarContext, sidebar } from '#remixcn/ui/sidebar.tsx'
 
 import { DotsIcon, FolderIcon, Share3Icon, TrashIcon } from '#remixcn/components/blocks/dashboard-01/icons.tsx'
 
@@ -42,30 +34,32 @@ const styles = {
 /** The documents, each with a menu of actions beside it. */
 export function NavDocuments(handle: Handle<{ items: DocumentLink[] }>) {
   return () => {
-    let sidebar = getSidebarContext(handle)
+    let state = getSidebarContext(handle)
     let labelId = `${handle.id}-label`
 
     return (
-      <SidebarGroup mix={styles.group}>
-        <SidebarGroupLabel id={labelId}>Documents</SidebarGroupLabel>
-        <SidebarMenu aria-labelledby={labelId}>
+      <div mix={[sidebar.group(), styles.group]}>
+        <div id={labelId} mix={sidebar.groupLabel()}>
+          Documents
+        </div>
+        <ul aria-labelledby={labelId} mix={sidebar.menu()}>
           {handle.props.items.map((item) => (
-            <SidebarMenuItem key={item.name}>
-              <SidebarMenuButton href={item.url}>
+            <li key={item.name} mix={sidebar.menuItem()}>
+              <a href={item.url} mix={sidebar.menuButton()}>
                 <item.icon />
                 <span>{item.name}</span>
-              </SidebarMenuButton>
+              </a>
               <menu.Context>
-                <SidebarMenuAction showOnHover mix={[styles.action, menu.trigger()]}>
+                <button mix={[sidebar.menuAction({ showOnHover: true }), styles.action, menu.trigger()]}>
                   <DotsIcon />
                   <span mix={styles.hidden}>More for {item.name}</span>
-                </SidebarMenuAction>
+                </button>
                 <div
                   aria-label={item.name}
                   mix={[
                     menu.content({
-                      side: sidebar.isMobile ? 'bottom' : 'inline-end',
-                      align: sidebar.isMobile ? 'end' : 'start',
+                      side: state.isMobile ? 'bottom' : 'inline-end',
+                      align: state.isMobile ? 'end' : 'start',
                     }),
                     styles.menu,
                   ]}
@@ -85,16 +79,16 @@ export function NavDocuments(handle: Handle<{ items: DocumentLink[] }>) {
                   </button>
                 </div>
               </menu.Context>
-            </SidebarMenuItem>
+            </li>
           ))}
-          <SidebarMenuItem>
-            <SidebarMenuButton mix={styles.more}>
+          <li mix={sidebar.menuItem()}>
+            <button mix={[sidebar.menuButton(), styles.more]}>
               <DotsIcon />
               <span>More</span>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
-      </SidebarGroup>
+            </button>
+          </li>
+        </ul>
+      </div>
     )
   }
 }

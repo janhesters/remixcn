@@ -9,15 +9,7 @@ import { ArrowDownIcon, CopyIcon, EllipsisIcon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { Popover, PopoverContent, popoverOpenChangeType, popoverTrigger } from '#remixcn/ui/popover.tsx'
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-} from '#remixcn/ui/sidebar.tsx'
+import { Sidebar, sidebar } from '#remixcn/ui/sidebar.tsx'
 
 import {
   ArrowUpIcon,
@@ -122,24 +114,24 @@ export function NavActions(handle: Handle) {
           ]}
         >
           <Sidebar collapsible="none" mix={styles.list}>
-            <SidebarContent>
+            <div mix={sidebar.content()}>
               {groups.map((group, index) => (
-                <SidebarGroup key={index} mix={styles.group}>
-                  <SidebarGroupContent>
-                    <SidebarMenu>
+                <div key={index} mix={[sidebar.group(), styles.group]}>
+                  <div mix={sidebar.groupContent()}>
+                    <ul mix={sidebar.menu()}>
                       {group.map((action) => (
-                        <SidebarMenuItem key={action.label}>
-                          <SidebarMenuButton>
+                        <li key={action.label} mix={sidebar.menuItem()}>
+                          <button mix={sidebar.menuButton()}>
                             <action.icon />
                             <span>{action.label}</span>
-                          </SidebarMenuButton>
-                        </SidebarMenuItem>
+                          </button>
+                        </li>
                       ))}
-                    </SidebarMenu>
-                  </SidebarGroupContent>
-                </SidebarGroup>
+                    </ul>
+                  </div>
+                </div>
               ))}
-            </SidebarContent>
+            </div>
           </Sidebar>
         </PopoverContent>
       </Popover>

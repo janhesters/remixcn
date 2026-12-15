@@ -5,15 +5,7 @@
 import { css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarFooter,
-  SidebarHeader,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-} from '#remixcn/ui/sidebar.tsx'
+import { Sidebar, sidebar } from '#remixcn/ui/sidebar.tsx'
 import type { SidebarProps } from '#remixcn/ui/sidebar.tsx'
 
 import {
@@ -124,10 +116,10 @@ const styles = {
 export function AppSidebar(handle: Handle<SidebarProps>) {
   return () => (
     <Sidebar variant="inset" {...handle.props}>
-      <SidebarHeader>
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton size="lg" href="#">
+      <div mix={sidebar.header()}>
+        <ul mix={sidebar.menu()}>
+          <li mix={sidebar.menuItem()}>
+            <a href="#" mix={sidebar.menuButton({ size: 'lg' })}>
               <span mix={styles.logo}>
                 <TerminalIcon />
               </span>
@@ -135,20 +127,20 @@ export function AppSidebar(handle: Handle<SidebarProps>) {
                 <span>Acme Inc</span>
                 <span>Enterprise</span>
               </span>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
-      </SidebarHeader>
-      <SidebarContent>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div mix={sidebar.content()}>
         <nav aria-label="Main" mix={styles.nav}>
           <NavMain items={data.navMain} />
           <NavProjects projects={data.projects} />
           <NavSecondary items={data.navSecondary} mix={styles.foot} />
         </nav>
-      </SidebarContent>
-      <SidebarFooter>
+      </div>
+      <div mix={sidebar.footer()}>
         <NavUser user={data.user} />
-      </SidebarFooter>
+      </div>
     </Sidebar>
   )
 }

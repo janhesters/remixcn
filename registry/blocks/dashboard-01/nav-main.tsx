@@ -8,13 +8,8 @@ import type { Handle, RemixNode } from 'remix/component'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
-import {
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-} from '#remixcn/ui/sidebar.tsx'
+import { sidebar } from '#remixcn/ui/sidebar.tsx'
+import { tooltip } from '#remixcn/ui/tooltip.tsx'
 
 import { CirclePlusFilledIcon, MailIcon } from '#remixcn/components/blocks/dashboard-01/icons.tsx'
 
@@ -47,29 +42,39 @@ const styles = {
 /** The app's quick actions, Quick Create and the inbox, above its main pages. */
 export function NavMain(handle: Handle<{ items: NavMainItem[] }>) {
   return () => (
-    <SidebarGroup>
-      <SidebarGroupContent mix={styles.content}>
+    <div mix={sidebar.group()}>
+      <div mix={[sidebar.groupContent(), styles.content]}>
         <div mix={styles.actions}>
-          <SidebarMenuButton tooltip="Quick Create" mix={styles.create}>
-            <CirclePlusFilledIcon />
-            <span>Quick Create</span>
-          </SidebarMenuButton>
+          <sidebar.TooltipContext>
+            <button mix={[sidebar.menuButton(), styles.create, tooltip.trigger({ describe: false })]}>
+              <CirclePlusFilledIcon />
+              <span>Quick Create</span>
+            </button>
+            <tooltip.Portal>
+              <div mix={sidebar.tooltip()}>Quick Create</div>
+            </tooltip.Portal>
+          </sidebar.TooltipContext>
           <button mix={[button({ variant: 'outline', size: 'icon' }), styles.inbox]}>
             <MailIcon />
             <span mix={styles.hidden}>Inbox</span>
           </button>
         </div>
-        <SidebarMenu aria-label="Pages">
+        <ul aria-label="Pages" mix={sidebar.menu()}>
           {handle.props.items.map((item) => (
-            <SidebarMenuItem key={item.title}>
-              <SidebarMenuButton tooltip={item.title} href={item.url}>
-                <item.icon />
-                <span>{item.title}</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
+            <li key={item.title} mix={sidebar.menuItem()}>
+              <sidebar.TooltipContext>
+                <a href={item.url} mix={[sidebar.menuButton(), tooltip.trigger({ describe: false })]}>
+                  <item.icon />
+                  <span>{item.title}</span>
+                </a>
+                <tooltip.Portal>
+                  <div mix={sidebar.tooltip()}>{item.title}</div>
+                </tooltip.Portal>
+              </sidebar.TooltipContext>
+            </li>
           ))}
-        </SidebarMenu>
-      </SidebarGroupContent>
-    </SidebarGroup>
+        </ul>
+      </div>
+    </div>
   )
 }

@@ -5,8 +5,9 @@
 import { clientEntry, css } from 'remix/component'
 
 import { breadcrumb } from '#remixcn/ui/breadcrumb.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { separator } from '#remixcn/ui/separator.tsx'
-import { SidebarInset, SidebarProvider, SidebarTrigger } from '#remixcn/ui/sidebar.tsx'
+import { sidebar } from '#remixcn/ui/sidebar.tsx'
 
 import { AppSidebar } from '#remixcn/components/blocks/sidebar-09/app-sidebar.tsx'
 
@@ -46,34 +47,36 @@ const rows = Array.from({ length: 24 }, (_, index) => index)
 /** Sidebar 09: collapsible nested sidebars. */
 export const Page = clientEntry(import.meta.url, function Page() {
   return () => (
-    <SidebarProvider style={{ '--sidebar-width': '21.875rem' }}>
-      <AppSidebar />
-      <SidebarInset>
-        <header mix={styles.header}>
-          <SidebarTrigger mix={styles.trigger} />
-          <div mix={[separator({ orientation: 'vertical' }), styles.separator]} />
-          <nav aria-label="breadcrumb">
-            <ol mix={breadcrumb()}>
-              <li mix={styles.wideOnly}>
-                <a href="#" mix={breadcrumb.link()}>
-                  All Inboxes
-                </a>
-              </li>
-              <li mix={[breadcrumb.separator(), styles.wideSeparator]} />
-              <li>
-                <span aria-current="page" mix={breadcrumb.page()}>
-                  Inbox
-                </span>
-              </li>
-            </ol>
-          </nav>
-        </header>
-        <div mix={styles.body}>
-          {rows.map((index) => (
-            <div key={index} mix={styles.row} />
-          ))}
-        </div>
-      </SidebarInset>
-    </SidebarProvider>
+    <sidebar.Context>
+      <div style={{ '--sidebar-width': '21.875rem' }} mix={sidebar.wrapper()}>
+        <AppSidebar />
+        <main mix={sidebar.inset()}>
+          <header mix={styles.header}>
+            <button mix={[button({ variant: 'ghost', size: 'icon-sm' }), sidebar.trigger(), styles.trigger]} />
+            <div mix={[separator({ orientation: 'vertical' }), styles.separator]} />
+            <nav aria-label="breadcrumb">
+              <ol mix={breadcrumb()}>
+                <li mix={styles.wideOnly}>
+                  <a href="#" mix={breadcrumb.link()}>
+                    All Inboxes
+                  </a>
+                </li>
+                <li mix={[breadcrumb.separator(), styles.wideSeparator]} />
+                <li>
+                  <span aria-current="page" mix={breadcrumb.page()}>
+                    Inbox
+                  </span>
+                </li>
+              </ol>
+            </nav>
+          </header>
+          <div mix={styles.body}>
+            {rows.map((index) => (
+              <div key={index} mix={styles.row} />
+            ))}
+          </div>
+        </main>
+      </div>
+    </sidebar.Context>
   )
 })

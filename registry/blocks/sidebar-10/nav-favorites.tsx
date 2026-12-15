@@ -8,15 +8,7 @@ import type { Handle } from 'remix/component'
 import { EllipsisIcon } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { menu } from '#remixcn/ui/dropdown-menu.tsx'
-import {
-  getSidebarContext,
-  SidebarGroup,
-  SidebarGroupLabel,
-  SidebarMenu,
-  SidebarMenuAction,
-  SidebarMenuButton,
-  SidebarMenuItem,
-} from '#remixcn/ui/sidebar.tsx'
+import { getSidebarContext, sidebar } from '#remixcn/ui/sidebar.tsx'
 
 import { ExternalIcon, LinkIcon, StarOffIcon, TrashIcon } from '#remixcn/components/blocks/sidebar-10/icons.tsx'
 
@@ -39,29 +31,31 @@ const styles = {
 /** The pages you marked, each with a menu of actions. */
 export function NavFavorites(handle: Handle<{ favorites: Favorite[] }>) {
   return () => {
-    let sidebar = getSidebarContext(handle)
+    let state = getSidebarContext(handle)
 
     return (
-      <SidebarGroup>
-        <SidebarGroupLabel id="nav-favorites">Favorites</SidebarGroupLabel>
-        <SidebarMenu aria-labelledby="nav-favorites">
+      <div mix={sidebar.group()}>
+        <div id="nav-favorites" mix={sidebar.groupLabel()}>
+          Favorites
+        </div>
+        <ul aria-labelledby="nav-favorites" mix={sidebar.menu()}>
           {handle.props.favorites.map((item) => (
-            <SidebarMenuItem key={item.name}>
-              <SidebarMenuButton href={item.url} title={item.name} mix={styles.link}>
+            <li key={item.name} mix={sidebar.menuItem()}>
+              <a href={item.url} title={item.name} mix={[sidebar.menuButton(), styles.link]}>
                 <span aria-hidden="true">{item.emoji}</span>
                 <span>{item.name}</span>
-              </SidebarMenuButton>
+              </a>
               <menu.Context>
-                <SidebarMenuAction showOnHover mix={[styles.action, menu.trigger()]}>
+                <button mix={[sidebar.menuAction({ showOnHover: true }), styles.action, menu.trigger()]}>
                   <EllipsisIcon />
                   <span mix={styles.hidden}>More for {item.name}</span>
-                </SidebarMenuAction>
+                </button>
                 <div
                   aria-label={item.name}
                   mix={[
                     menu.content({
-                      side: sidebar.isMobile ? 'bottom' : 'inline-end',
-                      align: sidebar.isMobile ? 'end' : 'start',
+                      side: state.isMobile ? 'bottom' : 'inline-end',
+                      align: state.isMobile ? 'end' : 'start',
                     }),
                     styles.menu,
                   ]}
@@ -90,16 +84,16 @@ export function NavFavorites(handle: Handle<{ favorites: Favorite[] }>) {
                   </div>
                 </div>
               </menu.Context>
-            </SidebarMenuItem>
+            </li>
           ))}
-          <SidebarMenuItem>
-            <SidebarMenuButton mix={styles.more}>
+          <li mix={sidebar.menuItem()}>
+            <button mix={[sidebar.menuButton(), styles.more]}>
               <EllipsisIcon />
               <span>More</span>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
-      </SidebarGroup>
+            </button>
+          </li>
+        </ul>
+      </div>
     )
   }
 }

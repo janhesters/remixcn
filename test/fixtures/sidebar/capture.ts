@@ -33,7 +33,7 @@ interface Shot {
 }
 
 async function openSheet(page: Page) {
-  await page.locator('[data-slot="sidebar-trigger"]').click()
+  await page.locator('[data-sidebar="trigger"]').click()
   await page.locator('dialog[data-slot="sidebar"][open]').waitFor()
 }
 

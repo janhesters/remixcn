@@ -7,13 +7,7 @@ import type { Handle } from 'remix/component'
 
 import { EllipsisIcon } from '#remixcn/lib/icons.tsx'
 import { menu } from '#remixcn/ui/dropdown-menu.tsx'
-import {
-  getSidebarContext,
-  SidebarGroup,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-} from '#remixcn/ui/sidebar.tsx'
+import { getSidebarContext, sidebar } from '#remixcn/ui/sidebar.tsx'
 
 export interface NavMainItem {
   title: string
@@ -35,26 +29,26 @@ const styles = {
  */
 export function NavMain(handle: Handle<{ items: NavMainItem[] }>) {
   return () => {
-    let sidebar = getSidebarContext(handle)
+    let state = getSidebarContext(handle)
 
     return (
-      <SidebarGroup>
+      <div mix={sidebar.group()}>
         <nav aria-label="Documentation">
-          <SidebarMenu>
+          <ul mix={sidebar.menu()}>
             {handle.props.items.map((item) => (
-              <SidebarMenuItem key={item.title}>
+              <li key={item.title} mix={sidebar.menuItem()}>
                 <menu.Context>
-                  <SidebarMenuButton mix={[styles.trigger, menu.trigger()]}>
+                  <button mix={[sidebar.menuButton(), styles.trigger, menu.trigger()]}>
                     {item.title}
                     <EllipsisIcon />
-                  </SidebarMenuButton>
+                  </button>
                   {item.items?.length ? (
                     <div
                       aria-label={item.title}
                       mix={[
                         menu.content({
-                          side: sidebar.isMobile ? 'bottom' : 'inline-end',
-                          align: sidebar.isMobile ? 'end' : 'start',
+                          side: state.isMobile ? 'bottom' : 'inline-end',
+                          align: state.isMobile ? 'end' : 'start',
                         }),
                         styles.menu,
                       ]}
@@ -67,11 +61,11 @@ export function NavMain(handle: Handle<{ items: NavMainItem[] }>) {
                     </div>
                   ) : null}
                 </menu.Context>
-              </SidebarMenuItem>
+              </li>
             ))}
-          </SidebarMenu>
+          </ul>
         </nav>
-      </SidebarGroup>
+      </div>
     )
   }
 }

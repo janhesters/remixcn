@@ -8,7 +8,7 @@ import type { Handle } from 'remix/component'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
 import { card } from '#remixcn/ui/card.tsx'
-import { SidebarInput } from '#remixcn/ui/sidebar.tsx'
+import { sidebar } from '#remixcn/ui/sidebar.tsx'
 
 const styles = {
   // A small card sets its padding to 4 steps and its title in small text; its parts keep closer together.
@@ -67,13 +67,13 @@ export function SidebarOptInForm(handle: Handle) {
             <label for="newsletter-email" mix={styles.label}>
               Email
             </label>
-            <SidebarInput
+            <input
               id="newsletter-email"
               type="email"
               name="email"
               required
               placeholder="Email"
-              mix={styles.input}
+              mix={[sidebar.input(), styles.input]}
             />
             <button type="submit" disabled={!listening} mix={[button(), styles.submit]}>
               Subscribe

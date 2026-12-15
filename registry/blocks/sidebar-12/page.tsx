@@ -9,8 +9,9 @@ import { formatCivilDate, todayIn } from '#remixcn/lib/civil-date.ts'
 import type { CivilDate } from '#remixcn/lib/civil-date.ts'
 
 import { breadcrumb } from '#remixcn/ui/breadcrumb.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { separator } from '#remixcn/ui/separator.tsx'
-import { SidebarInset, SidebarProvider, SidebarTrigger } from '#remixcn/ui/sidebar.tsx'
+import { sidebar } from '#remixcn/ui/sidebar.tsx'
 
 import { AppSidebar } from '#remixcn/components/blocks/sidebar-12/app-sidebar.tsx'
 
@@ -57,31 +58,33 @@ export const Page = clientEntry(import.meta.url, function Page(handle: Handle<{ 
     let today = handle.props.today ?? todayIn()
 
     return (
-      <SidebarProvider>
-        <AppSidebar today={today} />
-        <SidebarInset>
-          <header mix={styles.header}>
-            <SidebarTrigger mix={styles.trigger} />
-            <div mix={[separator({ orientation: 'vertical' }), styles.separator]} />
-            <nav aria-label="breadcrumb">
-              <ol mix={breadcrumb()}>
-                <li>
-                  <span aria-current="page" mix={breadcrumb.page()}>
-                    {formatCivilDate(today, 'en-US', { month: 'long', year: 'numeric' })}
-                  </span>
-                </li>
-              </ol>
-            </nav>
-          </header>
-          <div mix={styles.body}>
-            <div mix={styles.days}>
-              {days.map((index) => (
-                <div key={index} mix={styles.day} />
-              ))}
+      <sidebar.Context>
+        <div mix={sidebar.wrapper()}>
+          <AppSidebar today={today} />
+          <main mix={sidebar.inset()}>
+            <header mix={styles.header}>
+              <button mix={[button({ variant: 'ghost', size: 'icon-sm' }), sidebar.trigger(), styles.trigger]} />
+              <div mix={[separator({ orientation: 'vertical' }), styles.separator]} />
+              <nav aria-label="breadcrumb">
+                <ol mix={breadcrumb()}>
+                  <li>
+                    <span aria-current="page" mix={breadcrumb.page()}>
+                      {formatCivilDate(today, 'en-US', { month: 'long', year: 'numeric' })}
+                    </span>
+                  </li>
+                </ol>
+              </nav>
+            </header>
+            <div mix={styles.body}>
+              <div mix={styles.days}>
+                {days.map((index) => (
+                  <div key={index} mix={styles.day} />
+                ))}
+              </div>
             </div>
-          </div>
-        </SidebarInset>
-      </SidebarProvider>
+          </main>
+        </div>
+      </sidebar.Context>
     )
   }
 })

@@ -5,18 +5,7 @@
 import { css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarGroupLabel,
-  SidebarHeader,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  SidebarRail,
-} from '#remixcn/ui/sidebar.tsx'
+import { Sidebar, sidebar } from '#remixcn/ui/sidebar.tsx'
 import type { SidebarProps } from '#remixcn/ui/sidebar.tsx'
 
 import { SearchForm } from '#remixcn/components/blocks/sidebar-01/search-form.tsx'
@@ -75,7 +64,7 @@ const data = {
 }
 
 const styles = {
-  // The landmark sits between SidebarContent and its groups, so it spaces them
+  // The landmark sits between the content and its groups, so it spaces them
   // with the content's own gap, as they'd be without it.
   nav: css({ display: 'flex', flexDirection: 'column', gap: 'inherit' }),
 }
@@ -86,31 +75,33 @@ const slug = (title: string) => title.toLowerCase().replaceAll(/[^a-z0-9]+/g, '-
 export function AppSidebar(handle: Handle<SidebarProps>) {
   return () => (
     <Sidebar {...handle.props}>
-      <SidebarHeader>
+      <div mix={sidebar.header()}>
         <VersionSwitcher versions={data.versions} defaultVersion={data.versions[0]!} />
         <SearchForm />
-      </SidebarHeader>
-      <SidebarContent>
+      </div>
+      <div mix={sidebar.content()}>
         <nav aria-label="Documentation" mix={styles.nav}>
           {data.navMain.map((group) => (
-            <SidebarGroup key={group.title}>
-              <SidebarGroupLabel id={`nav-${slug(group.title)}`}>{group.title}</SidebarGroupLabel>
-              <SidebarGroupContent>
-                <SidebarMenu aria-labelledby={`nav-${slug(group.title)}`}>
+            <div key={group.title} mix={sidebar.group()}>
+              <div id={`nav-${slug(group.title)}`} mix={sidebar.groupLabel()}>
+                {group.title}
+              </div>
+              <div mix={sidebar.groupContent()}>
+                <ul aria-labelledby={`nav-${slug(group.title)}`} mix={sidebar.menu()}>
                   {group.items.map((item) => (
-                    <SidebarMenuItem key={item.title}>
-                      <SidebarMenuButton href={item.url} isActive={item.isActive}>
+                    <li key={item.title} mix={sidebar.menuItem()}>
+                      <a href={item.url} mix={sidebar.menuButton({ isActive: item.isActive })}>
                         {item.title}
-                      </SidebarMenuButton>
-                    </SidebarMenuItem>
+                      </a>
+                    </li>
                   ))}
-                </SidebarMenu>
-              </SidebarGroupContent>
-            </SidebarGroup>
+                </ul>
+              </div>
+            </div>
           ))}
         </nav>
-      </SidebarContent>
-      <SidebarRail />
+      </div>
+      <button mix={sidebar.rail()} />
     </Sidebar>
   )
 }
