@@ -1042,11 +1042,10 @@ describe('the site build', () => {
     assert.doesNotMatch(select, /SelectBase|to its element/)
 
     let combobox = section(read('docs/components/combobox/index.html'), 'api-combobox')
-    for (let name of ['items', 'filter', 'onInputValueChange', 'filteredItems', 'multiple'])
-      assert.match(combobox, prop(name))
+    for (let name of ['items', 'filter', 'filteredItems', 'multiple']) assert.match(combobox, prop(name))
     assert.doesNotMatch(combobox, /ComboboxBase|to its element/)
 
-    let content = section(read('docs/components/combobox/index.html'), 'api-comboboxcontent')
+    let content = section(read('docs/components/sidebar/index.html'), 'api-sidebarcontent')
     assert.match(content, /to its element/)
   })
 

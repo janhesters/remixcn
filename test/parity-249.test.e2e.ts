@@ -53,7 +53,7 @@ describe('Batch #249 opening highlights', () => {
 
   it("highlight a multiple combobox's last chosen item when a press opens it", async (t) => {
     let page = await open(t, createComboboxExamples)
-    let input = page.locator('[data-example="Multiple"] [data-slot="combobox-chip-input"]')
+    let input = page.locator('[data-example="Multiple"] input[role="combobox"]')
     await input.click()
     assert.equal(await highlighted(page), 'Next.js')
     await page.getByRole('option', { name: 'Remix' }).click()

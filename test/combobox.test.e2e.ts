@@ -113,7 +113,9 @@ function waitItems(page: Page, title: string, texts: readonly string[] | 'any', 
       let control = document.querySelectorAll(`[data-example="${title}"] [role="combobox"]`)[index]
       let target = document.getElementById(control?.getAttribute('aria-controls') ?? '')
       let popup = target?.closest('[data-slot="combobox-content"]')
-      let shown = [...(popup?.querySelectorAll('[role="option"]') ?? [])].map((option) => option.textContent?.trim())
+      let shown = [...(popup?.querySelectorAll('[role="option"]:not([hidden])') ?? [])].map((option) =>
+        option.textContent?.trim(),
+      )
       return texts === 'any' ? shown.length > 0 : JSON.stringify(shown) === JSON.stringify(texts)
     },
     [title, texts, index] as const,
@@ -144,7 +146,7 @@ function waitHighlighted(page: Page, title: string, text: string | null, index =
 
 function shownItems(page: Page, title: string, index = 0) {
   return content(page, title, index)
-    .locator('[role="option"]')
+    .locator('[role="option"]:not([hidden])')
     .evaluateAll((options) => options.map((option) => option.textContent?.trim()))
 }
 
@@ -161,6 +163,15 @@ function chipTexts(page: Page, title: string) {
   return example(page, title)
     .locator('[data-slot="combobox-chip"]')
     .evaluateAll((chips) => chips.map((chip) => chip.textContent?.trim()))
+}
+
+/** Where the mark an element draws in its ::after shows, such as a chosen item's check. */
+function markBox(element: ReturnType<Page['locator']>) {
+  return element.evaluate((node) => {
+    let box = node.getBoundingClientRect()
+    let mark = getComputedStyle(node, '::after')
+    return { x: box.left + parseFloat(mark.left), width: parseFloat(mark.width) }
+  })
 }
 
 function isFocused(locator: ReturnType<Page['locator']>) {
@@ -183,7 +194,7 @@ describe('Combobox examples', () => {
     let form = example(page, 'Required')
     let framework = form.getByLabel('Framework')
 
-    assert.equal(await form.locator('[data-slot="combobox-input"]').isVisible(), false)
+    assert.equal(await form.locator('input[role="combobox"]').isVisible(), false)
     assert.equal(await framework.evaluate((element) => element.tagName), 'SELECT')
     assert.equal(
       await framework.getAttribute('aria-describedby'),
@@ -210,7 +221,7 @@ describe('Combobox examples', () => {
     assert.equal(await native.evaluate((element) => element.tagName), 'SELECT')
     await native.selectOption('Remix')
     assert.equal(await native.inputValue(), 'Remix')
-    assert.equal(await basic.locator('[data-slot="combobox-input"]').isVisible(), false)
+    assert.equal(await basic.locator('input[role="combobox"]').isVisible(), false)
 
     let multiple = example(page, 'Multiple').getByRole('listbox', { name: 'Frameworks' })
     assert.equal(await multiple.evaluate((element) => element.tagName), 'SELECT')
@@ -437,7 +448,7 @@ describe('Combobox examples', () => {
 
     let popup = await content(page, 'Groups').elementHandle()
     let boxes = await example(page, 'Groups').evaluate((figure, popup) => {
-      let group = figure.querySelector('[data-slot="combobox-input"]')!.getBoundingClientRect()
+      let group = figure.querySelector('[data-slot="input-group"]')!.getBoundingClientRect()
       return { side: popup!.getAttribute('data-side'), group, list: popup!.getBoundingClientRect() }
     }, popup)
     assert.equal(boxes.side, 'top')
@@ -545,6 +556,37 @@ describe('Combobox examples', () => {
     await page.keyboard.press('Enter')
     await waitOpen(page, 'Basic', false)
     assert.equal(await field.inputValue(), 'Next.js')
+  })
+
+  it('say how many items match once a search rests, and the empty text when none does', async (t) => {
+    let { page } = await open(t)
+    let status = content(page, 'Basic').getByRole('status')
+    await input(page, 'Basic').click()
+    await waitOpen(page, 'Basic')
+
+    await page.keyboard.type('t')
+    await status.filter({ hasText: /^4 results available\.$/ }).waitFor()
+    await page.keyboard.type('x')
+    await status.filter({ hasText: /^No items found\.$/ }).waitFor()
+  })
+
+  it('clear the value and the text with a button that shows while there is something to clear', async (t) => {
+    let { page, errors } = await open(t)
+    let field = input(page, 'Clear button')
+    let box = example(page, 'Clear button')
+    let clear = box.getByRole('button', { name: 'Clear', exact: true })
+    let toggle = box.getByRole('button', { name: 'Show suggestions' })
+
+    assert.equal(await field.inputValue(), 'Next.js')
+    assert.ok(await clear.isVisible())
+    assert.equal(await toggle.isVisible(), false, 'the chevron gives way')
+    await clear.click()
+    await toggle.waitFor()
+    assert.equal(await clear.isVisible(), false)
+    assert.equal(await field.inputValue(), '')
+    assert.equal(await box.locator('select').inputValue(), '')
+    await waitFocused(page, field)
+    assert.deepEqual(errors, [])
   })
 
   it('drop the answer to an older search that arrives late', async (t) => {
@@ -831,7 +873,7 @@ describe('Combobox examples', () => {
     let single = 'Basic, right to left'
     let field = input(page, single)
 
-    let chevron = (await example(page, single).locator('[data-slot="combobox-trigger"]').first().boundingBox())!
+    let chevron = (await example(page, single).locator('[data-slot="combobox-toggle"]').first().boundingBox())!
     let box = (await field.boundingBox())!
     assert.ok(chevron.x < box.x, 'the chevron sits on the left, at the end')
 
@@ -842,9 +884,10 @@ describe('Combobox examples', () => {
     await field.click()
     await waitOpen(page, single)
     let option = content(page, single).getByRole('option', { name: 'Remix' })
-    let check = (await option.locator('[data-slot="combobox-item-indicator"]').boundingBox())!
-    let text = (await option.boundingBox())!
-    assert.ok(check.x < text.x + text.width / 2, 'the check sits on the left')
+    let check = await markBox(option)
+    let row = (await option.boundingBox())!
+    assert.ok(check.width > 0, 'the chosen item draws its check')
+    assert.ok(check.x < row.x + row.width / 2, 'the check sits on the left')
     await page.keyboard.press('Escape')
     await waitOpen(page, single, false)
 
