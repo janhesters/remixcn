@@ -4,17 +4,8 @@ import { describe, it } from 'remix/test'
 
 import { attributes, tags, text } from '../../test/html.ts'
 
-import {
-  FileTree,
-  FileTreeActions,
-  FileTreeExample,
-  FileTreeFile,
-  FileTreeFolder,
-  FileTreeItems,
-  folderPaths,
-  toggleExpanded,
-} from './file-tree.tsx'
-import type { FileTreeNode } from './file-tree.tsx'
+import { FileTreeExample, FileTreeItems, fileTree, folderPaths, toggleExpanded } from './file-tree.tsx'
+import type { FileTreeContextProps, FileTreeNode } from './file-tree.tsx'
 
 const nodes: FileTreeNode[] = [
   {
@@ -29,22 +20,40 @@ const nodes: FileTreeNode[] = [
   { type: 'file', name: 'README.md', path: 'README.md' },
 ]
 
-function rows(html: string) {
+function tree(props: Omit<FileTreeContextProps, 'children'>, items: FileTreeNode[] = nodes) {
+  return renderToString(
+    <fileTree.Context id="files" {...props}>
+      <ul aria-label="Changed files" mix={fileTree.root()}>
+        <FileTreeItems nodes={items} />
+      </ul>
+    </fileTree.Context>,
+  )
+}
+
+/** Each item's path, `aria-expanded` and `aria-selected`, in document order. */
+function items(html: string) {
   return tags(html)
-    .filter((tag) => tag.attributes.get('data-slot') === 'file-tree-row')
+    .filter((tag) => tag.attributes.get('role') === 'treeitem')
     .map((tag) =>
       [
         tag.attributes.get('data-path'),
         tag.attributes.get('aria-expanded') ?? '-',
-        tag.attributes.get('aria-current') ?? '-',
+        tag.attributes.get('aria-selected') ?? '-',
       ].join(' '),
     )
 }
 
-/** The paths of the folders whose panels the server hides. */
-function hiddenPanels(html: string) {
-  return tags(html, 'div')
-    .filter((tag) => tag.attributes.has('hidden'))
+/** The attributes of the tag with this id. */
+function byId(html: string, id: string) {
+  let found = tags(html).find((tag) => tag.attributes.get('id') === id)
+  if (!found) throw new Error(`No #${id} in ${html}`)
+  return found.attributes
+}
+
+/** The paths of the folders whose groups the server hides. */
+function hiddenGroups(html: string) {
+  return tags(html, 'ul')
+    .filter((tag) => tag.attributes.get('role') === 'group' && tag.attributes.has('hidden'))
     .map((tag) => tag.attributes.get('data-path'))
 }
 
@@ -60,79 +69,95 @@ describe('File Tree helpers', () => {
   })
 })
 
-describe('File Tree', () => {
-  it('renders folders open by path, their entries in nested lists, and the selected file as current', async () => {
-    let html = await renderToString(
-      <FileTree aria-label="Changed files" defaultExpanded={['app']} defaultSelectedPath="app/page.tsx">
-        <FileTreeItems nodes={nodes} />
-      </FileTree>,
-    )
+describe('File Tree on the server', () => {
+  it('renders a tree of treeitems, open folders by path, groups in the page and the selected file', async () => {
+    let html = await tree({ defaultExpanded: ['app'], defaultSelected: 'app/page.tsx' })
 
-    let tree = attributes(html, 'slot:file-tree')
-    assert.equal(tree.get('role'), 'group')
-    assert.equal(tree.get('aria-label'), 'Changed files')
-    assert.deepEqual(rows(html), ['app true -', 'app/routes false -', 'app/page.tsx - true', 'README.md - -'])
-    assert.equal(tags(html, 'ul').length, 3)
-    assert.deepEqual(hiddenPanels(html), ['app/routes'])
-    for (let button of tags(html, 'button')) assert.equal(button.attributes.get('type'), 'button')
+    let root = attributes(html, 'slot:file-tree')
+    assert.equal(root.get('role'), 'tree')
+    assert.equal(root.get('aria-label'), 'Changed files')
+    assert.deepEqual(items(html), ['app true -', 'app/routes false -', 'app/page.tsx - true', 'README.md - false'])
+    assert.deepEqual(
+      tags(html, 'ul').map((tag) => tag.attributes.get('role')),
+      ['tree', 'group', 'group'],
+    )
+    assert.deepEqual(hiddenGroups(html), ['app/routes'])
   })
 
-  it('keeps a closed folder hidden in the page, and follows the open folders and selection its owner passes', async () => {
-    let html = await renderToString(
-      <FileTree expanded={[]} selectedPath="README.md" defaultSelectedPath="app/page.tsx">
-        <FileTreeItems nodes={nodes} />
-      </FileTree>,
-    )
-    assert.deepEqual(rows(html), ['app false -', 'app/routes false -', 'app/page.tsx - -', 'README.md - true'])
-    assert.deepEqual(hiddenPanels(html), ['app', 'app/routes'])
+  it("gives each item and folder group an id from the Context's id and the path", async () => {
+    let html = await tree({})
+    assert.equal(attributes(html, 'slot:file-tree-folder').get('id'), 'files-app')
+    assert.equal(byId(html, 'files-app-group').get('role'), 'group')
+    // A path with spaces still makes one id, with no whitespace in it.
+    let odd = await tree({}, [{ type: 'file', name: 'a b.ts', path: 'src/a b.ts' }])
+    assert.equal(attributes(odd, 'slot:file-tree-file').get('id'), 'files-src%2Fa%20b.ts')
+  })
+
+  it('keeps every closed folder hidden in the page, and follows the open folders and selection its owner passes', async () => {
+    let html = await tree({ expanded: [], selected: 'README.md', defaultSelected: 'app/page.tsx' })
+    assert.deepEqual(items(html), ['app false -', 'app/routes false -', 'app/page.tsx - false', 'README.md - true'])
+    assert.deepEqual(hiddenGroups(html), ['app', 'app/routes'])
   })
 
   it('selects no file when its owner passes null, not the default path', async () => {
-    let html = await renderToString(
-      <FileTree defaultExpanded={['app']} selectedPath={null} defaultSelectedPath="app/page.tsx">
-        <FileTreeItems nodes={nodes} />
-      </FileTree>,
-    )
-    assert.deepEqual(rows(html), ['app true -', 'app/routes false -', 'app/page.tsx - -', 'README.md - -'])
+    let html = await tree({ defaultExpanded: ['app'], selected: null, defaultSelected: 'app/page.tsx' })
+    assert.deepEqual(items(html), ['app true -', 'app/routes false -', 'app/page.tsx - false', 'README.md - false'])
   })
 
-  it('renders names as text and puts actions beside the row, not in it', async () => {
+  it('renders names as text, hides the chevron, and puts actions after the row', async () => {
     let html = await renderToString(
-      <FileTree>
-        <FileTreeFolder path="<b>" name="<b>bold</b>" />
-        <FileTreeFile path="a.ts" name="a.ts">
-          <FileTreeActions>
-            <button type="button">Diff</button>
-          </FileTreeActions>
-        </FileTreeFile>
-      </FileTree>,
+      <fileTree.Context>
+        <ul mix={fileTree.root()}>
+          <FileTreeItems nodes={[{ type: 'folder', name: '<b>bold</b>', path: '<b>', children: [] }]} />
+          <li mix={fileTree.file({ path: 'a.ts' })}>
+            <span mix={fileTree.row()}>a.ts</span>
+            <span mix={fileTree.actions()}>
+              <button type="button">Diff</button>
+            </span>
+          </li>
+        </ul>
+      </fileTree.Context>,
     )
     assert.equal(tags(html, 'b').length, 0)
     assert.ok(text(html).includes('<b>bold</b>'))
+    assert.equal(attributes(html, 'slot:file-tree-chevron').get('aria-hidden'), 'true')
     let order = tags(html)
-      .filter((tag) => tag.name === 'button' || tag.attributes.get('data-slot') === 'file-tree-actions')
       .map((tag) => tag.attributes.get('data-slot') ?? tag.name)
-    assert.deepEqual(order, ['file-tree-row', 'file-tree-row', 'file-tree-actions', 'button'])
+      .filter((slot) => ['file-tree-file', 'file-tree-row', 'file-tree-actions', 'button'].includes(slot))
+    assert.deepEqual(order, ['file-tree-row', 'file-tree-file', 'file-tree-row', 'file-tree-actions', 'button'])
   })
 
-  it('refuses a folder or file outside a tree', async () => {
-    await assert.rejects(renderToString(<FileTreeFile path="a" name="a" />), /FileTreeFile must be inside a FileTree/)
-    await assert.rejects(
-      renderToString(<FileTreeFolder path="a" name="a" />),
-      /FileTreeFolder must be inside a FileTree/,
-    )
+  it('refuses a role outside a fileTree.Context', async () => {
+    let errors = await reported(() => renderToString(<li mix={fileTree.file({ path: 'a' })}>a</li>))
+    assert.match(errors, /fileTree\.file\(\) must be inside a fileTree\.Context/)
+
+    errors = await reported(() => renderToString(<ul mix={fileTree.group({ path: 'a' })} />))
+    assert.match(errors, /fileTree\.group\(\) must be inside a fileTree\.Context/)
   })
 
   it('renders the example with every folder open and its file selected before any script runs', async () => {
     let html = await renderToString(<FileTreeExample />)
-    assert.deepEqual(rows(html), [
+    assert.deepEqual(items(html), [
       'app true -',
-      'app/layout.tsx - -',
-      'app/page.tsx - -',
+      'app/layout.tsx - false',
+      'app/page.tsx - false',
       'components true -',
       'components/ui true -',
       'components/ui/button.tsx - true',
-      'components/login-form.tsx - -',
+      'components/login-form.tsx - false',
     ])
   })
 })
+
+// The server renders the element without a mixin that throws, and reports the error.
+async function reported(render: () => Promise<string>) {
+  let original = console.error
+  let errors: string[] = []
+  console.error = (error: unknown) => errors.push(String(error))
+  try {
+    await render()
+  } finally {
+    console.error = original
+  }
+  return errors.join('\n')
+}

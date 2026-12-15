@@ -150,6 +150,21 @@ function getLabel(item: HTMLElement) {
   return item.dataset.label ?? item.textContent ?? ''
 }
 
+/**
+ * The item's label for typeahead: its data-label, or its own text, without
+ * the text of the items it holds, such as a tree folder's entries.
+ */
+function getOwnLabel(item: HTMLElement, items: readonly HTMLElement[]) {
+  let nested = items.filter((other) => other !== item && item.contains(other))
+  if (item.dataset.label !== undefined || nested.length === 0) return getLabel(item)
+  let text = ''
+  let walker = item.ownerDocument.createTreeWalker(item, NodeFilter.SHOW_TEXT)
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    if (!nested.some((other) => other.contains(node))) text += node.textContent
+  }
+  return text
+}
+
 function resolveDirection(host: HTMLElement, dir: Direction | undefined): Direction {
   return dir ?? (getComputedStyle(host).direction === 'rtl' ? 'rtl' : 'ltr')
 }
@@ -258,8 +273,9 @@ export interface RovingFocusOptions extends NavigationOptions {
  * Tab enters the group at the active item and the arrow keys, Home and End move
  * focus inside it. The active item starts as the selected, checked, pressed or
  * current item, or the first enabled one. Hidden and inert items never take
- * focus, and the items of a nested roving group belong to that group. In grid
- * mode, the owner picks the item each key moves to. The tab
+ * focus, and the items of a nested roving group belong to that group. Keys
+ * move focus only from a focused item, so a control inside one keeps them. In
+ * grid mode, the owner picks the item each key moves to. The tab
  * stop follows changes to the items, and is checked again before Tab moves
  * focus, so a style sheet that hides the active item can't trap it. When the
  * focused item is removed or disabled, focus moves to the new active item, so
@@ -331,8 +347,14 @@ export const rovingFocus: MixinFactory<HTMLElement, [options: RovingFocusOptions
       ) {
         let current = focusedItem.ownerDocument.activeElement
         let lost = current === null || current === focusedItem || current === focusedItem.ownerDocument.body
+        let gone = focusedItem
         focusedItem = null
-        if (lost && active) active.focus()
+        // The innermost item that holds it, such as a tree's folder that closed around it, takes focus first.
+        let holder = gone.isConnected
+          ? items.findLast((item) => item !== gone && item.contains(gone) && !isSkipped(item))
+          : undefined
+        if (lost && holder) activate(holder, true)
+        else if (lost && active) active.focus()
       }
     }
 
@@ -349,7 +371,9 @@ export const rovingFocus: MixinFactory<HTMLElement, [options: RovingFocusOptions
       if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || !host) return
 
       let items = getItems()
-      let current = items.findIndex((item) => item.contains(event.target as Node))
+      // Only a focused item moves focus: a control inside an item, such as a
+      // tree file's button, keeps its own keys, and so does a nested group's item.
+      let current = items.indexOf(event.target as HTMLElement)
       if (current === -1) return
 
       let from = items[current]
@@ -368,7 +392,12 @@ export const rovingFocus: MixinFactory<HTMLElement, [options: RovingFocusOptions
       if (next === undefined && options.typeahead) {
         let query = typeahead.type(event)
         if (query === undefined) return
-        next = findTypeaheadMatch(items.map(getLabel), query, current, disabled)
+        next = findTypeaheadMatch(
+          items.map((item) => getOwnLabel(item, items)),
+          query,
+          current,
+          disabled,
+        )
         if (next === -1) return
       }
       let item = next === undefined ? undefined : items[next]

@@ -275,6 +275,26 @@ describe('rovingFocus', () => {
     assert.equal(stop('today'), 'Two', 'aria-current counts only by default')
   })
 
+  it('matches typed text on the text of an item without the items it holds', async (t) => {
+    let { $$, cleanup } = render(
+      <ul role="tree" mix={rovingFocus({ items: '[role=treeitem]', orientation: 'vertical', typeahead: true })}>
+        <li role="treeitem" aria-expanded="true">
+          app
+          <ul role="group">
+            <li role="treeitem">layout.tsx</li>
+          </ul>
+        </li>
+        <li role="treeitem">apply.ts</li>
+      </ul>,
+    )
+    t.after(cleanup)
+    let items = $$('[role=treeitem]') as NodeListOf<HTMLElement>
+
+    items[1].focus()
+    for (let key of 'appl') press(document.activeElement!, key)
+    assert.equal(document.activeElement, items[2], 'the folder holds "layout.tsx", but its own text is "app"')
+  })
+
   it('makes a focused item active and starts at the selected item', async (t) => {
     let { $$, cleanup } = render(
       <div role="tablist" mix={rovingFocus({ items: '[role=tab]', orientation: 'horizontal' })}>
@@ -499,6 +519,53 @@ describe('rovingFocus', () => {
     await new Promise((resolve) => setTimeout(resolve))
     assert.equal(focused(), '⇤')
     assert.equal(buttons[4].getAttribute('tabindex'), '0')
+  })
+
+  it('moves focus to the item that holds a focused item that turns inert, and from a key acts on the innermost item', async (t) => {
+    let { $$, cleanup } = render(
+      <ul role="tree" mix={rovingFocus({ items: '[role=treeitem]', orientation: 'vertical' })}>
+        <li role="treeitem">README.md</li>
+        <li role="treeitem" aria-expanded="true">
+          app
+          <ul role="group">
+            <li role="treeitem">page.tsx</li>
+            <li role="treeitem">layout.tsx</li>
+          </ul>
+        </li>
+      </ul>,
+    )
+    t.after(cleanup)
+    let items = $$('[role=treeitem]') as NodeListOf<HTMLElement>
+
+    items[3].focus()
+    press(items[3], 'ArrowUp')
+    assert.equal(document.activeElement, items[2], 'moves from layout.tsx, not from the folder that holds it')
+
+    items[1].querySelector('[role=group]')!.setAttribute('inert', '')
+    await new Promise((resolve) => setTimeout(resolve))
+    assert.equal(document.activeElement, items[1], 'the folder, not the first item')
+    assert.equal(items[1].getAttribute('tabindex'), '0')
+  })
+
+  it('leaves the keys of a control inside an item to that control', async (t) => {
+    let { $$, cleanup } = render(
+      <ul role="tree" mix={rovingFocus({ items: '[role=treeitem]', orientation: 'vertical', typeahead: true })}>
+        <li role="treeitem">
+          index.ts
+          <button type="button">Diff</button>
+        </li>
+        <li role="treeitem">README.md</li>
+      </ul>,
+    )
+    t.after(cleanup)
+    let diff = $$('button')[0] as HTMLButtonElement
+
+    diff.focus()
+    for (let key of ['ArrowDown', 'End', 'Home', 'r']) {
+      let event = press(diff, key)
+      assert.equal(document.activeElement, diff, `${key} stays on the button`)
+      assert.equal(event.defaultPrevented, false, `${key} keeps its default action`)
+    }
   })
 
   it('leaves focus alone when it left the group before an item changes', async (t) => {

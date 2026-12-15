@@ -5,13 +5,15 @@
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
+import { ChevronRightIcon } from '#remixcn/lib/icons.tsx'
 import {
-  FileTree,
-  FileTreeActions,
-  FileTreeFile,
-  FileTreeFolder,
+  FileIcon,
   FileTreeItems,
+  FolderIcon,
+  fileTree,
   folderPaths,
+  onFileTreeExpandedChange,
+  onFileTreeSelect,
 } from '../../../registry/examples/file-tree.tsx'
 import type { FileTreeNode } from '../../../registry/examples/file-tree.tsx'
 import { inlineCitation } from '../../../registry/examples/inline-citation.tsx'
@@ -85,28 +87,31 @@ const after: FileTreeNode[] = [
 
 /**
  * A tree the agent changes: the button swaps in the next set of entries.
- * Folders start open but `lib`; the log lists every callback.
+ * Folders start open but `lib`; the log lists every event the tree announced.
  */
 export const ChangingFileTree = clientEntry(import.meta.url, function ChangingFileTree(handle: Handle) {
   let changed = false
   let log: string[] = []
 
   return () => (
-    <div mix={stackStyles}>
-      <FileTree
-        aria-label="Files the agent changes"
-        defaultExpanded={['app', 'docs']}
-        onSelect={(path) => {
-          log = [...log, `selected ${path}`]
+    <div
+      mix={[
+        stackStyles,
+        onFileTreeSelect((event) => {
+          log = [...log, `selected ${event.path}`]
           void handle.update()
-        }}
-        onExpandedChange={(expanded) => {
-          log = [...log, `open ${expanded.join(', ') || 'none'}`]
+        }),
+        onFileTreeExpandedChange((event) => {
+          log = [...log, `open ${event.expanded.join(', ') || 'none'}`]
           void handle.update()
-        }}
-      >
-        <FileTreeItems nodes={changed ? after : before} />
-      </FileTree>
+        }),
+      ]}
+    >
+      <fileTree.Context defaultExpanded={['app', 'docs']}>
+        <ul aria-label="Files the agent changes" mix={fileTree.root()}>
+          <FileTreeItems nodes={changed ? after : before} />
+        </ul>
+      </fileTree.Context>
       <div mix={rowStyles}>
         <button
           mix={[
@@ -128,50 +133,72 @@ export const ChangingFileTree = clientEntry(import.meta.url, function ChangingFi
 })
 
 /**
- * A tree whose open folders and selection its owner keeps, with an action
- * beside a file. Removing README.md clears the selection when it was the
- * selected file, with `null`.
+ * A tree written by hand, whose open folders and selection its owner keeps,
+ * with an action beside a file. Removing README.md clears the selection when
+ * it was the selected file, with `null`.
  */
 export const ControlledFileTree = clientEntry(import.meta.url, function ControlledFileTree(handle: Handle) {
-  let expanded: string[] = ['src']
+  let expanded: readonly string[] = ['src']
   let selected: string | null = null
   let readme = true
   let opened = ''
 
   return () => (
-    <div mix={stackStyles}>
-      <FileTree
-        aria-label="Files with actions"
-        expanded={expanded}
-        onExpandedChange={(next) => {
-          expanded = next
+    <div
+      mix={[
+        stackStyles,
+        onFileTreeExpandedChange((event) => {
+          expanded = event.expanded
           void handle.update()
-        }}
-        selectedPath={selected}
-        onSelect={(path) => {
-          selected = path
+        }),
+        onFileTreeSelect((event) => {
+          selected = event.path
           void handle.update()
-        }}
-      >
-        <FileTreeFolder path="src" name="src">
-          <FileTreeFile path="src/index.ts" name="index.ts">
-            <FileTreeActions>
-              <button
-                mix={[
-                  button({ variant: 'ghost', size: 'xs' }),
-                  on('click', () => {
-                    opened = 'src/index.ts'
-                    void handle.update()
-                  }),
-                ]}
-              >
-                Diff
-              </button>
-            </FileTreeActions>
-          </FileTreeFile>
-        </FileTreeFolder>
-        {readme ? <FileTreeFile path="README.md" name="README.md" /> : null}
-      </FileTree>
+        }),
+      ]}
+    >
+      <fileTree.Context id="controlled-tree" expanded={expanded} selected={selected}>
+        <ul aria-label="Files with actions" mix={fileTree.root()}>
+          <li mix={fileTree.folder({ path: 'src' })}>
+            <span mix={fileTree.row()}>
+              <span mix={fileTree.chevron()}>
+                <ChevronRightIcon />
+              </span>
+              <FolderIcon />
+              src
+            </span>
+            <ul mix={fileTree.group({ path: 'src' })}>
+              <li mix={fileTree.file({ path: 'src/index.ts' })}>
+                <span mix={fileTree.row()}>
+                  <FileIcon />
+                  index.ts
+                </span>
+                <span mix={fileTree.actions()}>
+                  <button
+                    mix={[
+                      button({ variant: 'ghost', size: 'xs' }),
+                      on('click', () => {
+                        opened = 'src/index.ts'
+                        void handle.update()
+                      }),
+                    ]}
+                  >
+                    Diff
+                  </button>
+                </span>
+              </li>
+            </ul>
+          </li>
+          {readme ? (
+            <li mix={fileTree.file({ path: 'README.md' })}>
+              <span mix={fileTree.row()}>
+                <FileIcon />
+                README.md
+              </span>
+            </li>
+          ) : null}
+        </ul>
+      </fileTree.Context>
       <div mix={rowStyles}>
         <button
           disabled={!readme}
@@ -291,13 +318,11 @@ const arabicFiles: FileTreeNode[] = [
 export const RightToLeft = clientEntry(import.meta.url, function RightToLeft() {
   return () => (
     <div mix={stackStyles}>
-      <FileTree
-        aria-label="الملفات المعدلة"
-        defaultExpanded={folderPaths(arabicFiles)}
-        defaultSelectedPath="app/root.tsx"
-      >
-        <FileTreeItems nodes={arabicFiles} />
-      </FileTree>
+      <fileTree.Context defaultExpanded={folderPaths(arabicFiles)} defaultSelected="app/root.tsx">
+        <ul aria-label="الملفات المعدلة" mix={fileTree.root()}>
+          <FileTreeItems nodes={arabicFiles} />
+        </ul>
+      </fileTree.Context>
       <SourceList
         defaultOpen
         title={(count) => `المصادر المستخدمة: ${count}`}

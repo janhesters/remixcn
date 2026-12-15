@@ -847,6 +847,8 @@ describe('the packed remixcn executable', () => {
           'components/ui/collapsible.tsx',
           'lib/composite.ts',
           'lib/inline-citation-mixins.ts',
+          'lib/disclosure.ts',
+          'lib/state.ts',
         ]) {
           assert.ok(added.stdout.includes(`app/ui/public/${file}`), added.stdout)
         }

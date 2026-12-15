@@ -319,9 +319,14 @@ describe('the AI Elements section', () => {
   it('moves through the File Tree with the arrow keys, Home and End, and selects a file with Enter', async (t) => {
     let { page } = await open(t, href('docs/ai-elements/file-tree/'))
     let tree = example(page, 'FileTreeExample')
-    let focused = () => page.evaluate(() => document.activeElement?.textContent?.trim() ?? '')
+    // A folder's item holds its branch too, so read its row.
+    let focused = () =>
+      page.evaluate(() => {
+        let item = document.activeElement
+        return (item?.querySelector(':scope > [data-slot="file-tree-row"]') ?? item)?.textContent?.trim() ?? ''
+      })
 
-    await tree.locator('[aria-current="true"]').focus()
+    await tree.locator('[aria-selected="true"]').focus()
     assert.equal(await focused(), 'button.tsx')
     await page.keyboard.press('Home')
     assert.equal(await focused(), 'app')
@@ -331,7 +336,7 @@ describe('the AI Elements section', () => {
     assert.equal(await focused(), 'login-form.tsx')
     await page.keyboard.press('Enter')
     await waitForText(tree.locator('p'), 'Selected: components/login-form.tsx')
-    assert.equal(await tree.locator('[aria-current="true"]').textContent(), 'login-form.tsx')
+    assert.equal(await tree.getByRole('treeitem', { name: 'login-form.tsx', selected: true }).count(), 1)
   })
 })
 

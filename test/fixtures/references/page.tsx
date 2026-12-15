@@ -6,7 +6,7 @@ import type { Handle, RemixNode } from 'remix/component'
 import { ImportMap } from 'remix/component/server'
 import type { ImportMapData } from 'remix/component/server'
 
-import { FileTree, FileTreeItems, FileTreeExample } from '../../../registry/examples/file-tree.tsx'
+import { FileTreeExample, FileTreeItems, fileTree } from '../../../registry/examples/file-tree.tsx'
 import { InlineCitationExample, inlineCitation } from '../../../registry/examples/inline-citation.tsx'
 import { SourceList, SourcesDemo, SourcesExample } from '../../../registry/examples/sources.tsx'
 import { hoverCard } from '../../../registry/ui/hover-card.tsx'
@@ -209,9 +209,11 @@ function ServerOnly() {
           </span>
         </hoverCard.Context>
       </p>
-      <FileTree aria-label="Server files" defaultExpanded={['app']} defaultSelectedPath="app/page.tsx">
-        <FileTreeItems nodes={serverFiles} />
-      </FileTree>
+      <fileTree.Context id="server-tree" defaultExpanded={['app']} defaultSelected="app/page.tsx">
+        <ul aria-label="Server files" mix={fileTree.root()}>
+          <FileTreeItems nodes={serverFiles} />
+        </ul>
+      </fileTree.Context>
     </div>
   )
 }

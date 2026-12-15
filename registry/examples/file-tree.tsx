@@ -2,26 +2,29 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { clientEntry, css, on } from 'remix/component'
-import type { Handle, Props, RemixNode } from 'remix/component'
+import { attrs, clientEntry, createMixin, css, on } from 'remix/component'
+import type { Handle, MixInput, RemixNode } from 'remix/component'
 
 import { rovingFocus } from '#remixcn/lib/composite.ts'
+import { disclosurePanel } from '#remixcn/lib/disclosure.ts'
 import { ChevronRightIcon, Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
+import { controllable, defineChangeEvent } from '#remixcn/lib/state.ts'
+import type { ChangeEventOf } from '#remixcn/lib/state.ts'
 import { mergeStyles, transition } from '#remixcn/lib/styles.ts'
-import { collapsible, onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
 
-// The files an agent changed, as folders that open. A folder is a
-// collapsible and a file a native button that calls your onSelect with its
-// path. The tree is one tab stop: the arrow keys move between the rows you
-// can see, Right opens a folder or enters it, Left closes it or goes to its
-// parent, Home and End jump, and typing a name moves to it.
+// The files an agent changed, as a tree of folders that open. Render the
+// <ul> and <li> elements yourself, or let FileTreeItems render them from
+// data, and give them the fileTree roles inside a fileTree.Context. The tree
+// is one tab stop: the arrow keys move between the rows you can see, Right
+// opens a folder or enters it, Left closes it or goes to its parent, Home and
+// End jump, typing a name moves to it, and Enter or Space opens a folder or
+// selects a file.
 //
 // Which folders are open and which file is selected is kept by path, so a
 // tree whose entries change, move or get renamed keeps the right folders
-// open and the right row focused. The parts run in the browser inside your
-// client entry, as FileTreeExample does. Before that, the tree shows the
-// folders it starts with open.
+// open and the right row focused. The roles run in the browser inside your
+// client entry. Before that, the tree shows the folders it starts with open.
 
 /** A file or folder, by its path from the tree's root, such as `app/routes/home.tsx`. */
 export type FileTreeNode =
@@ -39,47 +42,116 @@ export function toggleExpanded(expanded: readonly string[], path: string, open: 
   return open ? [...rest, path] : rest
 }
 
-export interface FileTreeProps extends Omit<Props<'div'>, 'onSelect'> {
-  /** The paths of the open folders, for a tree whose owner keeps them. Update it from `onExpandedChange`. */
+/**
+ * Announced from a folder before it opens or closes. It bubbles: `expanded`
+ * is the open folders' paths after the change, `path` the folder's and `open`
+ * its next state. Cancel it with `preventDefault()` to keep the folder as it
+ * is. It takes the place of AI SDK Elements' `onExpandedChange`.
+ */
+export const FileTreeExpandedChangeEvent = defineChangeEvent(
+  'remixcn:file-tree-expanded-change',
+  (expanded: readonly string[], path: string, open: boolean) => ({ expanded, path, open }),
+)
+export type FileTreeExpandedChangeEvent = ChangeEventOf<typeof FileTreeExpandedChangeEvent>
+
+/** Listens for `FileTreeExpandedChangeEvent` on the element it's mixed into, also as it bubbles from a folder inside. */
+export const onFileTreeExpandedChange = FileTreeExpandedChangeEvent.on
+
+/**
+ * Announced from a file each time it's opened by a press, Enter or Space,
+ * with its `path`, also when it's the selected one already, so a reader can
+ * open it again. It bubbles, and `preventDefault()` keeps the current
+ * selection. It takes the place of AI SDK Elements' `onSelect`.
+ */
+export const FileTreeSelectEvent = defineChangeEvent('remixcn:file-tree-select', (path: string) => ({ path }))
+export type FileTreeSelectEvent = ChangeEventOf<typeof FileTreeSelectEvent>
+
+/** Listens for `FileTreeSelectEvent` on the element it's mixed into, also as it bubbles from a file inside. */
+export const onFileTreeSelect = FileTreeSelectEvent.on
+
+export interface FileTreeContextProps {
+  /** Names the ids of the tree's parts. Give one that stays the same on the server and in the browser. */
+  id?: string
+  /** The paths of the open folders, for a tree you control. Update it from `FileTreeExpandedChangeEvent`. */
   expanded?: readonly string[]
   /** The paths of the folders that start open. */
   defaultExpanded?: readonly string[]
-  /** Called with the open folders' paths after the reader opens or closes one. */
-  onExpandedChange?: (expanded: string[]) => void
-  /** The selected file's path, or `null` for none, for a tree whose owner keeps it. Update it from `onSelect`. */
-  selectedPath?: string | null
+  /** The selected file's path, or `null` for none, for a tree you control. Update it from `FileTreeSelectEvent`. */
+  selected?: string | null
   /** The path of the file selected at the start. */
-  defaultSelectedPath?: string
-  /** Called with a file's path when the reader picks it. */
-  onSelect?: (path: string) => void
+  defaultSelected?: string
+  children?: RemixNode
 }
 
-interface FileTreeContext {
+export interface FileTreeItemOptions {
+  /** The folder's or file's path, which keeps its state across changes and names its ids. */
+  path: string
+}
+
+interface FileTreeState {
   isExpanded(path: string): boolean
   isSelected(path: string): boolean
-  select(path: string): void
+  /** The id of the item at `path`, which its group's extends. */
+  itemId(path: string): string
+  /** Proposes the folder at `path` open or closed, announced from `target`. */
+  toggle(path: string, open: boolean, target: EventTarget): boolean
+  /** Proposes the file at `path` as the selected one, announced from `target`. */
+  select(path: string, target: EventTarget): boolean
 }
 
-function useTree(handle: { context: { get(type: unknown): unknown } }, part: string) {
-  let tree = handle.context.get(FileTree) as FileTreeContext | undefined
-  if (!tree) throw new Error(`${part} must be inside a FileTree`)
+function sameList(a: readonly string[], b: readonly string[]) {
+  return a.length === b.length && a.every((item, index) => item === b[index])
+}
+
+function FileTreeContext(handle: Handle<FileTreeContextProps, FileTreeState>) {
+  // The folder a proposed change opens or closes, which its event names.
+  let proposal = { path: '', open: false }
+
+  let expanded = controllable<readonly string[]>({
+    value: () => handle.props.expanded,
+    defaultValue: [...(handle.props.defaultExpanded ?? [])],
+    change: (next) => new FileTreeExpandedChangeEvent(next, proposal.path, proposal.open),
+    update: () => void handle.update(),
+    equal: sameList,
+  })
+
+  let selected = controllable<string | null>({
+    value: () => handle.props.selected,
+    defaultValue: handle.props.defaultSelected ?? null,
+    change: (path) => new FileTreeSelectEvent(path ?? ''),
+    update: () => void handle.update(),
+  })
+
+  return () => {
+    let { id = handle.id, children } = handle.props
+    handle.context.set({
+      isExpanded: (path) => expanded.value.includes(path),
+      isSelected: (path) => selected.value === path,
+      itemId: (path) => `${id}-${encodeURIComponent(path)}`,
+      toggle(path, open, target) {
+        if (expanded.value.includes(path) === open) return false
+        proposal = { path, open }
+        return expanded.set(toggleExpanded(expanded.value, path, open), target)
+      },
+      select(path, target) {
+        if (selected.value !== path) return selected.set(path, target)
+        return target.dispatchEvent(new FileTreeSelectEvent(path))
+      },
+    })
+    return children
+  }
+}
+
+function getTree(handle: { context: { get(type: any): unknown } }, part: string): FileTreeState {
+  let tree = handle.context.get(FileTreeContext) as FileTreeState | undefined
+  if (!tree) throw new Error(`fileTree.${part}() must be inside a fileTree.Context`)
   return tree
 }
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
-const row = '[data-slot="file-tree-row"]'
-const folder = '[data-slot="file-tree-folder"]'
+const item = '[role="treeitem"]'
 
-const treeStyles = css({
-  display: 'flex',
-  flexDirection: 'column',
-  width: '100%',
-  minWidth: 0,
-  fontSize: 'var(--text-sm)',
-  lineHeight: 'var(--text-sm--line-height)',
-})
-
-const listStyles = css({
+const listStyles = {
   display: 'flex',
   flexDirection: 'column',
   gap: '1px',
@@ -87,59 +159,50 @@ const listStyles = css({
   margin: 0,
   padding: 0,
   listStyle: 'none',
-  // A folder's entries sit a step in, under its folder icon.
-  '& &': { paddingInlineStart: space(4) },
-})
+} as const
 
-/** The row the key acts on, the folder it opens, and the rows of the tree around it. */
-function findRow(tree: HTMLElement, target: EventTarget | null) {
-  let item = target instanceof HTMLElement ? target.closest<HTMLElement>(row) : null
-  return item && tree.contains(item) ? item : null
+const rootStyles = css(
+  mergeStyles(listStyles, {
+    width: '100%',
+    fontSize: 'var(--text-sm)',
+    lineHeight: 'var(--text-sm--line-height)',
+  }),
+)
+
+/** Whether `node` is one of this tree's items, not one of a tree inside it. */
+function isItemOf(tree: HTMLElement, node: Element | null | undefined): node is HTMLElement {
+  return !!node && node.matches(item) && node.closest('[role="tree"]') === tree
 }
 
-function triggerOf(item: Element | null) {
-  return item?.querySelector<HTMLElement>(`:scope > ${row}`) ?? null
+/** The item a press landed on, unless it landed in the item's group, such as its padding, or on a control or actions inside it. */
+function pressedItem(tree: HTMLElement, target: EventTarget | null) {
+  if (!(target instanceof Element)) return null
+  let owner = target.closest(item)
+  if (!isItemOf(tree, owner)) return null
+  let inner = target.closest(`a[href], button, input, select, textarea, summary, [role="group"], ${item}`)
+  return inner === owner ? owner : null
 }
 
-/**
- * The tree. Put FileTreeFolder and FileTreeFile parts in it, or a
- * FileTreeItems with your data. Give it a name, such as
- * `aria-label="Changed files"`.
- */
-export function FileTree(handle: Handle<FileTreeProps, FileTreeContext>) {
-  let uncontrolledExpanded = [...(handle.props.defaultExpanded ?? [])]
-  let uncontrolledSelected = handle.props.defaultSelectedPath
-
-  let expanded = () => handle.props.expanded ?? uncontrolledExpanded
-  let selected = () => (handle.props.selectedPath === undefined ? uncontrolledSelected : handle.props.selectedPath)
-
-  function setExpanded(path: string, open: boolean) {
-    if (expanded().includes(path) === open) return
-    let next = toggleExpanded(expanded(), path, open)
-    if (handle.props.expanded === undefined) {
-      uncontrolledExpanded = next
-      void handle.update()
-    }
-    handle.props.onExpandedChange?.(next)
+const rootMixin = createMixin<HTMLElement>((handle) => {
+  // Enter, Space and a press open a folder or select a file; Right and Left open, enter, close and leave folders.
+  function activate(row: HTMLElement) {
+    let tree = getTree(handle, 'root')
+    let path = row.dataset.path ?? ''
+    if (row.hasAttribute('aria-expanded')) tree.toggle(path, row.getAttribute('aria-expanded') !== 'true', row)
+    else tree.select(path, row)
   }
 
-  handle.context.set({
-    isExpanded: (path) => expanded().includes(path),
-    isSelected: (path) => selected() === path,
-    select(path) {
-      if (handle.props.selectedPath === undefined && uncontrolledSelected !== path) {
-        uncontrolledSelected = path
-        void handle.update()
-      }
-      handle.props.onSelect?.(path)
-    },
-  })
-
-  function onKeyDown(event: KeyboardEvent) {
+  let keys = on<HTMLElement, 'keydown'>('keydown', (event) => {
     if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return
-    let tree = event.currentTarget as HTMLElement
-    let item = findRow(tree, event.target)
-    if (!item) return
+    let tree = event.currentTarget
+    let row = event.target as Element
+    if (!isItemOf(tree, row)) return
+
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault()
+      activate(row)
+      return
+    }
 
     let rtl = getComputedStyle(tree).direction === 'rtl'
     let inward = rtl ? 'ArrowLeft' : 'ArrowRight'
@@ -147,83 +210,91 @@ export function FileTree(handle: Handle<FileTreeProps, FileTreeContext>) {
     if (event.key !== inward && event.key !== outward) return
     event.preventDefault()
 
-    let path = item.dataset.path ?? ''
-    let isFolder = item.dataset.kind === 'folder'
-    let open = isFolder && item.getAttribute('aria-expanded') === 'true'
-
+    let isFolder = row.hasAttribute('aria-expanded')
+    let open = row.getAttribute('aria-expanded') === 'true'
     if (event.key === inward) {
       if (!isFolder) return
-      if (!open) {
-        item.click()
-        return
-      }
-      item.closest(folder)?.querySelector<HTMLElement>(`:scope [data-slot="collapsible-content"] ${row}`)?.focus()
+      if (!open) activate(row)
+      else row.querySelector<HTMLElement>(`:scope > [role="group"] > ${item}`)?.focus()
       return
     }
 
     if (open) {
-      item.click()
+      activate(row)
       return
     }
-    let parent = item.closest(folder)
-    if (isFolder) parent = parent?.parentElement?.closest(folder) ?? null
-    let target = triggerOf(parent)
-    if (target && tree.contains(target) && target.dataset.path !== path) target.focus()
-  }
+    let parent = row.parentElement?.closest<HTMLElement>(item)
+    if (parent && tree.contains(parent)) parent.focus()
+  })
 
-  return () => {
-    let {
-      expanded: _expanded,
-      defaultExpanded: _defaultExpanded,
-      onExpandedChange: _onExpandedChange,
-      selectedPath: _selectedPath,
-      defaultSelectedPath: _defaultSelectedPath,
-      onSelect: _onSelect,
-      children,
-      mix,
-      ...props
-    } = handle.props
+  let press = on<HTMLElement, 'click'>('click', (event) => {
+    if (event.defaultPrevented) return
+    let row = pressedItem(event.currentTarget, event.target)
+    if (row) activate(row)
+  })
 
-    return (
-      <div
-        data-slot="file-tree"
-        role="group"
-        {...props}
-        mix={[
-          treeStyles,
-          mix,
-          rovingFocus({ items: row, orientation: 'vertical', typeahead: true, loop: false }),
-          on<HTMLDivElement, 'keydown'>('keydown', onKeyDown),
-          onCollapsibleChange((event) => {
-            let path = (event.target as HTMLElement).dataset.path
-            if (path !== undefined && !event.defaultPrevented) setExpanded(path, event.open)
-          }),
-        ]}
-      >
-        <ul role="list" mix={listStyles}>
-          {children}
-        </ul>
-      </div>
-    )
-  }
-}
-
-function FolderIcon(handle: Handle<IconProps>) {
   return () => (
-    <Icon {...handle.props}>
-      <path d="M4 19.5h16a1.5 1.5 0 0 0 1.5-1.5V8.5A1.5 1.5 0 0 0 20 7h-7.5l-2-2.5H4A1.5 1.5 0 0 0 2.5 6v12A1.5 1.5 0 0 0 4 19.5Z" />
-    </Icon>
+    <handle.element
+      role="tree"
+      mix={[
+        attrs({ 'data-slot': 'file-tree' }),
+        rootStyles,
+        rovingFocus({ items: item, orientation: 'vertical', typeahead: true, loop: false }),
+        keys,
+        press,
+      ]}
+    />
   )
-}
+})
 
-function FileIcon(handle: Handle<IconProps>) {
-  return () => (
-    <Icon {...handle.props}>
-      <path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5L14 3.5Z" />
-      <path d="M14 3.5v5h5" />
-    </Icon>
+// An item with a row lets the row draw the focus ring that would otherwise
+// surround its whole branch. An item without one keeps the theme's ring.
+const rowDrawsRing = { '&:focus-visible:has(> [data-slot="file-tree-row"])': { outline: 'none' } }
+
+const folderStyles = css({
+  display: 'flex',
+  flexDirection: 'column',
+  minWidth: 0,
+  ...rowDrawsRing,
+})
+
+// A file's actions wrap below its row before the row gets narrower than 8rem.
+const fileStyles = css({
+  display: 'flex',
+  flexWrap: 'wrap',
+  alignItems: 'flex-start',
+  gap: space(1),
+  minWidth: 0,
+  ...rowDrawsRing,
+})
+
+const folderMixin = createMixin<HTMLElement, [options: FileTreeItemOptions]>((handle) => ({ path }) => {
+  let tree = getTree(handle, 'folder')
+  let id = tree.itemId(path)
+
+  return (
+    <handle.element
+      role="treeitem"
+      id={id}
+      aria-expanded={tree.isExpanded(path) ? 'true' : 'false'}
+      mix={[attrs({ 'data-slot': 'file-tree-folder', 'data-path': path }), folderStyles]}
+    />
   )
-}
+})
+
+const fileMixin = createMixin<HTMLElement, [options: FileTreeItemOptions]>((handle) => ({ path }) => {
+  let tree = getTree(handle, 'file')
+  let id = tree.itemId(path)
+
+  return (
+    <handle.element
+      role="treeitem"
+      id={id}
+      aria-selected={tree.isSelected(path) ? 'true' : 'false'}
+      mix={[attrs({ 'data-slot': 'file-tree-file', 'data-path': path }), fileStyles]}
+    />
+  )
+})
 
 const rowStyles = css(
   mergeStyles(
@@ -235,38 +306,67 @@ const rowStyles = css(
       width: '100%',
       minWidth: 0,
       minHeight: space(8),
-      margin: 0,
       paddingBlock: space(1.5),
       paddingInline: space(2),
-      border: 0,
       borderRadius: 'var(--radius-md)',
-      backgroundColor: 'transparent',
       color: 'var(--foreground)',
-      font: 'inherit',
-      textAlign: 'start',
+      overflowWrap: 'anywhere',
       cursor: 'pointer',
       '& svg': { flexShrink: 0, width: '1rem', height: '1lh', pointerEvents: 'none' },
       '&:hover': {
         backgroundColor: 'light-dark(var(--muted), color-mix(in oklab, var(--muted) 50%, transparent))',
       },
+      // A file's row lines its icon up under a folder's, past the chevron.
+      [`:where(${item}:not([aria-expanded])) > &`]: {
+        flex: '1 1 8rem',
+        width: 'auto',
+        paddingInlineStart: `calc(${space(2)} + 1rem + ${space(1.5)})`,
+      },
       // The selected file says so with weight and a fill, and with an outline that forced colors draws.
-      '&[aria-current="true"]': {
+      ':where([aria-selected="true"]) > &': {
         backgroundColor: 'var(--accent)',
         color: 'var(--accent-foreground)',
         fontWeight: 500,
         outline: '1px solid transparent',
         outlineOffset: '-1px',
       },
-      // The theme's focus ring, which the selected file's outline would otherwise replace.
-      '&:focus-visible': { outline: '2px solid var(--ring)', outlineOffset: '2px' },
+      // The theme's focus ring, for the item that has focus.
+      [`:where(${item}:focus-visible) > &`]: { outline: '2px solid var(--ring)', outlineOffset: '2px' },
     },
     transition('background-color', 'color'),
   ),
 )
 
-const nameStyles = css({ minWidth: 0, overflowWrap: 'anywhere' })
+const rowMixin = createMixin<HTMLElement>((handle) => () => (
+  <handle.element mix={[attrs({ 'data-slot': 'file-tree-row' }), rowStyles]} />
+))
 
-// The chevron points onward, mirrors in right-to-left text, and turns down while the folder is open.
+// A folder's entries sit a step in, under its folder icon. Its display
+// would show a closed group, so the hidden one takes none.
+const groupStyles = css(mergeStyles(listStyles, { paddingInlineStart: space(4), '&[hidden]': { display: 'none' } }))
+
+const groupMixin = createMixin<HTMLElement, [options: FileTreeItemOptions]>((handle) => ({ path }) => {
+  let tree = getTree(handle, 'group')
+  let id = tree.itemId(path)
+
+  return (
+    <handle.element
+      role="group"
+      mix={[
+        attrs({ 'data-slot': 'file-tree-group', 'data-path': path }),
+        groupStyles,
+        disclosurePanel({
+          open: tree.isExpanded(path),
+          triggerId: id,
+          panelId: `${id}-group`,
+          setOpen: (open, target) => tree.toggle(path, open, target),
+        }),
+      ]}
+    />
+  )
+})
+
+// The chevron points onward, mirrors in right-to-left text, and turns down while its folder is open.
 const chevronStyles = css({
   display: 'inline-flex',
   '& > svg': {
@@ -274,119 +374,14 @@ const chevronStyles = css({
     transitionDuration: 'var(--duration-normal)',
     transitionTimingFunction: 'var(--ease-out)',
   },
-  ':where([aria-expanded="true"]) > & > svg': { transform: 'rotate(90deg)' },
+  ':where([aria-expanded="true"] > *) > & > svg': { transform: 'rotate(90deg)' },
   '&:dir(rtl) > svg': { transform: 'scaleX(-1)' },
-  ':where([aria-expanded="true"]) > &:dir(rtl) > svg': { transform: 'scaleX(-1) rotate(90deg)' },
+  ':where([aria-expanded="true"] > *) > &:dir(rtl) > svg': { transform: 'scaleX(-1) rotate(90deg)' },
 })
 
-const itemStyles = css({ display: 'flex', flexDirection: 'column', minWidth: 0 })
-
-export interface FileTreeFolderProps {
-  /** The folder's path, which keeps its open state across changes. */
-  path: string
-  /** The name the row shows. */
-  name: string
-  /** The icon before the name. Defaults to a folder. */
-  icon?: RemixNode
-  /** The folder's files and folders. */
-  children?: RemixNode
-}
-
-/** A folder: a row that opens and closes the entries inside it. */
-export function FileTreeFolder(handle: Handle<FileTreeFolderProps>) {
-  return () => {
-    let tree = useTree(handle, 'FileTreeFolder')
-    let { path, name, icon, children } = handle.props
-    let open = tree.isExpanded(path)
-
-    return (
-      <li data-slot="file-tree-folder" data-path={path} mix={itemStyles}>
-        <collapsible.Context open={open}>
-          <button
-            data-slot="file-tree-row"
-            data-kind="folder"
-            data-path={path}
-            mix={[rowStyles, collapsible.trigger()]}
-          >
-            <span mix={chevronStyles} aria-hidden="true">
-              <ChevronRightIcon />
-            </span>
-            {icon ?? <FolderIcon />}
-            <span data-slot="file-tree-name" mix={nameStyles}>
-              {name}
-            </span>
-          </button>
-          <div data-path={path} mix={collapsible.panel()}>
-            <ul role="list" mix={listStyles}>
-              {children}
-            </ul>
-          </div>
-        </collapsible.Context>
-      </li>
-    )
-  }
-}
-
-const fileRowStyles = css({
-  display: 'flex',
-  flexWrap: 'wrap',
-  alignItems: 'flex-start',
-  gap: space(1),
-  minWidth: 0,
-})
-// Under the folder's chevron, so file and folder icons line up. The actions
-// wrap below the name before it gets narrower than 8rem.
-const fileButtonStyles = css({
-  flex: '1 1 8rem',
-  paddingInlineStart: `calc(${space(2)} + 1rem + ${space(1.5)})`,
-})
-
-export interface FileTreeFileProps {
-  /** The file's path, which onSelect gets and which keeps its selection across changes. */
-  path: string
-  /** The name the row shows. */
-  name: string
-  /** The icon before the name. Defaults to a file. */
-  icon?: RemixNode
-  /** Controls beside the row, such as a FileTreeActions. They stay out of the row's button. */
-  children?: RemixNode
-}
-
-/** A file: a native button that selects it, marked `aria-current` while it's the selected one. */
-export function FileTreeFile(handle: Handle<FileTreeFileProps>) {
-  return () => {
-    let tree = useTree(handle, 'FileTreeFile')
-    let { path, name, icon, children } = handle.props
-    let selected = tree.isSelected(path)
-
-    return (
-      <li data-slot="file-tree-file" data-path={path} mix={fileRowStyles}>
-        <button
-          type="button"
-          data-slot="file-tree-row"
-          data-kind="file"
-          data-path={path}
-          aria-current={selected ? 'true' : undefined}
-          mix={[
-            rowStyles,
-            fileButtonStyles,
-            on('click', () => {
-              // The path as it renders now, so a renamed file reports its new path.
-              let { path: current } = handle.props
-              useTree(handle, 'FileTreeFile').select(current)
-            }),
-          ]}
-        >
-          {icon ?? <FileIcon />}
-          <span data-slot="file-tree-name" mix={nameStyles}>
-            {name}
-          </span>
-        </button>
-        {children}
-      </li>
-    )
-  }
-}
+const chevronMixin = createMixin<HTMLElement>((handle) => () => (
+  <handle.element aria-hidden="true" mix={[attrs({ 'data-slot': 'file-tree-chevron' }), chevronStyles]} />
+))
 
 const actionsStyles = css({
   display: 'flex',
@@ -396,25 +391,120 @@ const actionsStyles = css({
   marginInlineStart: 'auto',
 })
 
-/** Controls for a file, beside its row, such as a Button that opens its diff. They keep their own tab stops. */
-export function FileTreeActions(handle: Handle<Props<'span'>>) {
-  return () => {
-    let { mix, ...props } = handle.props
+// A group of its own keeps its controls' names out of the file's name.
+const actionsMixin = createMixin<HTMLElement>((handle) => () => (
+  <handle.element role="group" mix={[attrs({ 'data-slot': 'file-tree-actions' }), actionsStyles]} />
+))
 
-    return <span data-slot="file-tree-actions" {...props} mix={[actionsStyles, mix]} />
-  }
+/** File Tree's roles, and the Context they share. */
+export const fileTree = {
+  /**
+   * Holds which folders are open and which file is selected, by path, for
+   * the parts inside it. It renders nothing: put it around the tree you
+   * render.
+   */
+  Context: FileTreeContext,
+  /**
+   * Makes the `<ul>` you render the tree: `role="tree"`, one tab stop with
+   * the arrow keys, Home, End and typeahead between the rows you can see,
+   * Right and Left for folders, and Enter, Space or a press on an item to
+   * open a folder or select a file. A control inside an item keeps its own
+   * keys and presses. Give it a name, such as `aria-label`.
+   */
+  root(): MixInput<HTMLElement> {
+    return rootMixin()
+  },
+  /**
+   * Makes the `<li>` you render a folder: a `treeitem` with `aria-expanded`.
+   * Put its row and its group in it: browsers name it by its row's text,
+   * without its group's.
+   */
+  folder(options: FileTreeItemOptions): MixInput<HTMLElement> {
+    return folderMixin(options)
+  },
+  /**
+   * Makes the `<li>` you render a file: a `treeitem` with `aria-selected`.
+   * Put its row in it, and its actions after the row.
+   */
+  file(options: FileTreeItemOptions): MixInput<HTMLElement> {
+    return fileMixin(options)
+  },
+  /**
+   * Makes the element you render a folder's or file's row, which holds its
+   * icons and name. It draws the hover, the selected file's fill and the
+   * focus ring of the item that has focus.
+   */
+  row(): MixInput<HTMLElement> {
+    return rowMixin()
+  },
+  /**
+   * Makes the `<ul>` you render inside a folder its group, with the folder's
+   * `path`. It stays in the document while closed, hidden, and grows and
+   * shrinks with the motion tokens, as a collapsible's panel does.
+   */
+  group(options: FileTreeItemOptions): MixInput<HTMLElement> {
+    return groupMixin(options)
+  },
+  /** Makes the element around a folder's chevron icon turn it while the folder is open. It's hidden from assistive technology. */
+  chevron(): MixInput<HTMLElement> {
+    return chevronMixin()
+  },
+  /**
+   * Makes the element you render after a file's row a `group` that holds its
+   * controls, such as a button that opens its diff. They keep their own tab
+   * stops, keys and presses, and stay out of the file's name.
+   */
+  actions(): MixInput<HTMLElement> {
+    return actionsMixin()
+  },
 }
 
-/** Folders and files from plain data, keyed by their paths. */
+/** A folder, drawn for File Tree. */
+export function FolderIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <path d="M4 19.5h16a1.5 1.5 0 0 0 1.5-1.5V8.5A1.5 1.5 0 0 0 20 7h-7.5l-2-2.5H4A1.5 1.5 0 0 0 2.5 6v12A1.5 1.5 0 0 0 4 19.5Z" />
+    </Icon>
+  )
+}
+
+/** A file, drawn for File Tree. */
+export function FileIcon(handle: Handle<IconProps>) {
+  return () => (
+    <Icon {...handle.props}>
+      <path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5L14 3.5Z" />
+      <path d="M14 3.5v5h5" />
+    </Icon>
+  )
+}
+
+/**
+ * The folders and files of plain data, as `<li>` elements with their roles,
+ * keyed by their paths. Render it inside your tree's `<ul>`.
+ */
 export function FileTreeItems(handle: Handle<{ nodes: readonly FileTreeNode[] }>) {
   return () =>
     handle.props.nodes.map((node) =>
       node.type === 'folder' ? (
-        <FileTreeFolder key={node.path} path={node.path} name={node.name}>
-          <FileTreeItems nodes={node.children} />
-        </FileTreeFolder>
+        <li key={node.path} mix={fileTree.folder({ path: node.path })}>
+          <span mix={fileTree.row()}>
+            <span mix={fileTree.chevron()}>
+              <ChevronRightIcon />
+            </span>
+            <FolderIcon />
+            {node.name}
+          </span>
+          <ul mix={fileTree.group({ path: node.path })}>
+            <FileTreeItems nodes={node.children} />
+          </ul>
+        </li>
       ) : (
-        <FileTreeFile key={node.path} path={node.path} name={node.name} />
+        <li key={node.path} mix={fileTree.file({ path: node.path })}>
+          <span mix={fileTree.row()}>
+            <FileIcon />
+            {node.name}
+          </span>
+        </li>
       ),
     )
 }
@@ -468,18 +558,20 @@ export const FileTreeExample = clientEntry(
       let files = handle.props.files ?? exampleFiles
 
       return (
-        <div mix={widthStyles}>
-          <FileTree
-            aria-label="Changed files"
-            defaultExpanded={folderPaths(files)}
-            selectedPath={selected}
-            onSelect={(path) => {
-              selected = path
+        <div
+          mix={[
+            widthStyles,
+            onFileTreeSelect((event) => {
+              selected = event.path
               void handle.update()
-            }}
-          >
-            <FileTreeItems nodes={files} />
-          </FileTree>
+            }),
+          ]}
+        >
+          <fileTree.Context defaultExpanded={folderPaths(files)} selected={selected}>
+            <ul aria-label="Changed files" mix={fileTree.root()}>
+              <FileTreeItems nodes={files} />
+            </ul>
+          </fileTree.Context>
           <p mix={selectionStyles} aria-live="polite">
             Selected: {selected}
           </p>

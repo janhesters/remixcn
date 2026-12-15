@@ -2935,10 +2935,12 @@
       "docs": "https://ui.shadcn.com/docs/ai-elements/base/file-tree",
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/file-tree-demo.tsx",
       "dependsOn": [
-        "collapsible",
         "composite",
+        "disclosure",
         "icons",
-        "styles"
+        "state",
+        "styles",
+        "theme"
       ],
       "upstreamImports": [
         "lucide-react",

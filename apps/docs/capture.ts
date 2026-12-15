@@ -1548,7 +1548,7 @@ const shots: Shot[] = [
     colorScheme: 'light',
     async prepare(page) {
       let tree = page.locator('[data-docs-example="FileTreeExample"]')
-      await tree.locator('[aria-current="true"]').focus()
+      await tree.locator('[aria-selected="true"]').focus()
       await page.keyboard.press('End')
       await page.keyboard.press('Enter')
       await tree.locator('p').filter({ hasText: 'Selected: components/login-form.tsx' }).waitFor()
