@@ -1,0 +1,12 @@
+{
+  "name": "calendar-day-mixin",
+  "type": "registry:lib",
+  "title": "Calendar day mixin",
+  "description": "The look behind calendar.day(): shadcn's day button on your element, with the data attributes of a day's states, aria-current on today and disabled on a disabled day.",
+  "registryDependencies": [
+    "@remixcn/civil-date",
+    "@remixcn/styles",
+    "@remixcn/theme"
+  ],
+  "files": [{ "path": "registry/lib/calendar-day-mixin.ts", "type": "registry:lib", "target": "@lib/calendar-day-mixin.ts" }]
+}

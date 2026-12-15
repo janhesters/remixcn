@@ -2,7 +2,7 @@
 
 A month grid to pick one day, several days, or a range. It counts days as `YYYY-MM-DD` civil dates, so no time zone moves a picked day, and takes its labels, weekday order, and digits from `Intl` in the locale you pass. It ports shadcn's Calendar without react-day-picker or date-fns.
 
-- Source: `registry/ui/calendar.tsx`. Needs `registry/lib/theme.css`, `styles.ts`, `icons.tsx`, `civil-date.ts`, and `registry/ui/button.tsx`.
+- Source: `registry/ui/calendar.tsx`. Needs `registry/lib/theme.css`, `styles.ts`, `icons.tsx`, `civil-date.ts`, `calendar-day-mixin.ts`, `composite.ts`, `state.ts`, and `registry/ui/button.tsx`.
 - Examples: `registry/examples/calendar-example.tsx`. Run them with `bun run calendar-examples`.
 - Upstream: shadcn/ui [`calendar.tsx`](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/calendar.tsx), its [examples](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/examples/calendar-example.tsx), its [docs](https://ui.shadcn.com/docs/components/base/calendar), and [React DayPicker](https://react-day-picker.js.org) for the behavior.
 
@@ -13,7 +13,7 @@ import { clientEntry } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import type { CivilDate } from '#remixcn/lib/civil-date.ts'
-import { Calendar } from '#remixcn/ui/calendar.tsx'
+import { Calendar, onCalendarChange } from '#remixcn/ui/calendar.tsx'
 
 export const DueDate = clientEntry(import.meta.url, function DueDate(handle: Handle<{ today: CivilDate }>) {
   let date: CivilDate | null = null
@@ -23,10 +23,10 @@ export const DueDate = clientEntry(import.meta.url, function DueDate(handle: Han
       today={handle.props.today}
       locale="en-US"
       value={date}
-      onValueChange={(next) => {
-        date = next
+      mix={onCalendarChange((event) => {
+        date = event.value as CivilDate | null
         void handle.update()
-      }}
+      })}
     />
   )
 })
@@ -40,7 +40,7 @@ import { todayIn } from '#remixcn/lib/civil-date.ts'
 <DueDate today={todayIn(user.timeZone)} />
 ```
 
-The calendar runs in the browser inside your client entry, like Button, so it takes your functions and mixins. The server HTML and the browser match as long as both get the same `today` and `locale`. Without `today`, each works out today on its own clock, and they can disagree around midnight.
+Calendar stays a component, since it builds its grid from data. It runs in the browser inside your client entry, so it takes your functions and mixins, and tells you about each change with an event on its root rather than a callback. The server HTML and the browser match as long as both get the same `today` and `locale`. Without `today`, each works out today on its own clock, and they can disagree around midnight.
 
 ## Dates
 
@@ -66,13 +66,13 @@ Node's ICU and the browsers' disagree about some spaces: Node puts thin spaces a
 
 A `<div data-slot="calendar">` with the previous and next buttons, a caption and a grid per month, and hidden inputs for the form. It takes every `div` prop and `mix`. `mode` picks the value's shape:
 
-| Mode | `value`, `defaultValue` | `onValueChange(value, details)` | Form entries under `name` |
+| Mode | `value`, `defaultValue` | `CalendarChangeEvent`'s `value` | Form entries under `name` |
 | --- | --- | --- | --- |
 | `'single'` (default) | `CivilDate \| null` | the day, or `null` once it's unpicked | one, `''` when empty |
 | `'multiple'` | `CivilDate[]`, sorted | the sorted days | one per day |
 | `'range'` | `{ from, to? } \| null` | the range, `to` missing while it's being picked | two: from and to, `''` for a missing end |
 
-`details` is `{ date, reason }`: the day pressed, by pointer or keyboard (`'day-press'`), or `undefined` for a form reset (`'reset'`). A calendar with `value` shows only that value. Without it, the calendar keeps its own, starting from `defaultValue`.
+A calendar with `value` shows only that value. Without it, the calendar keeps its own, starting from `defaultValue`.
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
@@ -80,8 +80,7 @@ A `<div data-slot="calendar">` with the previous and next buttons, a caption and
 | `dir` | `'ltr' \| 'rtl'` | inherited | The direction. It mirrors the layout and the left and right arrow keys |
 | `today` | `CivilDate` | today in `timeZone` | The day it marks and opens on |
 | `timeZone` | `string` | the host's | The zone of today when you pass no `today` |
-| `month`, `defaultMonth` | `CivilDate` | the first picked day's month, else today's | Any day of the first month shown. Update `month` from `onMonthChange` |
-| `onMonthChange` | `(month) => void` | | Called with the first day of the new first month |
+| `month`, `defaultMonth` | `CivilDate` | the first picked day's month, else today's | Any day of the first month shown. Update `month` from `CalendarMonthChangeEvent` |
 | `numberOfMonths` | `number` | `1` | Months side by side, stacked below 48rem |
 | `pagedNavigation` | `boolean` | `false` | Whether previous and next move by every shown month |
 | `reverseMonths` | `boolean` | `false` | Whether the latest month comes first |
@@ -117,13 +116,24 @@ Each day is a `CalendarDay`: its `date`, the `month` of its grid, and `outside`,
 
 The root renders `data-mode` and `data-disabled`. Each month is a `<table role="grid">` named by its month, with `aria-multiselectable` in multiple and range mode. Each day's cell is a `gridcell` with `data-day`, `aria-selected`, and `data-outside`, `data-today`, `data-selected`, `data-disabled`, `data-hidden`, `data-range-start`, `data-range-middle`, and `data-range-end`. The CSS variables `--cell-size` and `--cell-radius` size the cells. Set them on the calendar or an ancestor.
 
-### `CalendarDayButton`
+### Events
 
-The `<button>` of one day, which the calendar renders in each cell. It takes a `day` and every button prop. It renders `data-day`, `data-today`, `data-outside`, `data-selected-single`, `data-range-start`, `data-range-middle`, `data-range-end`, `aria-current="date"` for today, and `disabled`. Use it for days outside a calendar that should look the same.
+Both are cancelable and bubble from the calendar's root, so you listen with their mixin in the calendar's `mix` or on an ancestor. `preventDefault()` keeps what the calendar shows.
+
+| Event | Mixin | Fields | When |
+| --- | --- | --- | --- |
+| `CalendarChangeEvent` (`remixcn:calendar-change`) | `onCalendarChange()` | `value`, in the mode's shape; `reason`, `'day-press'` or `'reset'`; `date`, the day pressed, or `undefined` for a reset | A press on a day, by pointer or keyboard, or a form reset, proposes a new value |
+| `CalendarMonthChangeEvent` (`remixcn:calendar-month-change`) | `onCalendarMonthChange()` | `month`, the first day of the new first month | The previous and next buttons, the dropdowns, the keyboard or a form reset propose other months |
+
+`value` is typed `CalendarValue`, the union of every mode's shape, so read it as your mode's type, such as `event.value as DateRange | null`.
+
+### `calendar.day(state?)`
+
+The day look on an element you render, the same the calendar gives its own day buttons: `<button mix={calendar.day({ date, today: true })}>30</button>`. It takes a `CalendarDay` or only the states your cell has, `date`, `today`, `outside`, `selected`, `disabled`, `rangeStart`, `rangeEnd` and `rangeMiddle`, and renders `data-slot="calendar-day-button"`, `data-day`, `data-today`, `data-outside`, `data-selected-single`, `data-range-start`, `data-range-middle`, `data-range-end`, `aria-current="date"` for today, and `disabled`. On a native `<button>` it defaults to `type="button"`. Your own attributes win. Use it for days outside a calendar that should look the same, such as a strip of upcoming days. Without JavaScript, only the calendar's own days look disabled, since your button or link may work without a script.
 
 ### `getCalendarFocusTarget(root)`
 
-Returns the day button that is in the tab order inside `root`: the focused, a picked, today's, or the first available day. Pass it to a popover's `initialFocus`, as the Date Picker does.
+Returns the day button that takes focus inside `root`: the one in the tab order, else a picked, today's, or the first available day. Pass it to a popover's `initialFocus`, as the Date Picker does.
 
 ### `addToRange(date, range, options)`
 
@@ -131,17 +141,17 @@ The range after a press on `date`, as the calendar picks it. Exported for your o
 
 ### Also exported
 
-The types `CalendarProps`, `CalendarSingleProps`, `CalendarMultipleProps`, `CalendarRangeProps`, `CalendarMode`, `DateRange`, `CalendarMatcher`, `CalendarDay`, `CalendarCaptionLayout`, `CalendarLabels`, `CalendarFormatters`, `CalendarChangeDetails`, `CalendarChangeReason`, `CalendarDayButtonProps`, and `RangeOptions`.
+The types `CalendarProps`, `CalendarSingleProps`, `CalendarMultipleProps`, `CalendarRangeProps`, `CalendarMode`, `CalendarValue`, `DateRange`, `CalendarMatcher`, `CalendarDay`, `CalendarDayState`, `CalendarCaptionLayout`, `CalendarLabels`, `CalendarFormatters`, `CalendarChangeReason`, and `RangeOptions`.
 
 ## Behavior
 
-- **Keyboard.** One day is in the tab order. Arrow keys move a day or a week, Home and End to the edges of the week, Page Up and Page Down a month, and with Shift a year. Enter and Space pick. Focus follows into the next month and stops at the months navigation reaches. Moves skip disabled and hidden days; Home and End take the nearest available day in the week. In right-to-left text, the left arrow moves forward.
+- **Keyboard.** One day is in the tab order, through `rovingFocus`'s grid mode from `registry/lib/composite.ts`, which keeps the tab stop while the calendar picks each key's day by date. Arrow keys move a day or a week, Home and End to the edges of the week, Page Up and Page Down a month, and with Shift a year. Enter and Space pick. Focus follows into the next month, straight to the day the key asked for, and stops at the months navigation reaches. Outside days stay out of the tab order, but the arrow keys move by date from one the pointer focused. When focus leaves the days, such as for the Next button, the tab stop goes back to the picked day, today or the month's first day. Moves skip disabled and hidden days; Home and End take the nearest available day in the week. In right-to-left text, the left arrow moves forward.
 - **Tab stop.** Once focus leaves the grid, the tab stop returns to the first picked day, else today, else the first available day of the first month.
 - **Ranges.** The first press starts a range of one day, or an open one with `minDays` over 1. A later day ends it; an earlier one moves its start; a day inside it moves its end; its start or end makes it one day long; a press on a one-day range clears it, unless it's `required`. This follows react-day-picker 9's `addToRange`.
-- **Controlled month.** A calendar with `month` shows only that month. If you keep it when the keyboard asks for another, focus stays on its day.
+- **Controlled month.** A calendar with `month` shows only that month. If you keep it, or cancel the `CalendarMonthChangeEvent`, when the keyboard asks for another, focus stays on its day, and a dropdown goes back to the month still shown.
 - **Dropdowns.** The month and year are native selects over a label. Picking one moves the grid and keeps focus on the select. In a later month, the first month moves so that grid shows the pick, and each grid offers only the months it can show within the bounds.
 - **Changing the mode.** A calendar that keeps its own value converts it when `mode` changes, and so does the value a form reset returns to: one day becomes a list of one or a one-day range, a list keeps its first day or spans its days, and a range keeps its start or lists its ends. A `value` in another mode's shape is read the same way.
-- **Forms.** With `name`, hidden inputs hold the value, and `form` names a form outside it. A form reset returns the calendar to `defaultValue`, or the value a controlled calendar first rendered, after any listener could cancel it, and calls `onValueChange` with `reason: 'reset'`. `disabled={true}` disables the inputs, so the form leaves the value out.
+- **Forms.** With `name`, hidden inputs hold the value, and `form` names a form outside it. A form reset, after any listener could cancel it, proposes the first month again and then `defaultValue`, or the value a controlled calendar first rendered, with a `CalendarChangeEvent` whose `reason` is `'reset'`. `disabled={true}` disables the inputs, so the form leaves the value out.
 - **Without JavaScript.** The server renders the months, today, and the picked days, and the form submits the default value. Days can't be picked, so under `@media (scripting: none)` the buttons and selects look disabled and take no pointer. Use the Date Picker's text field for a form that must work without JavaScript.
 - **Locales.** `Intl` writes the labels, digits, and weekday names. Where the short weekday names are whole words, such as in Arabic, Hebrew, and Persian, the headings use the narrow ones, so they fit a cell. The grid is always Gregorian.
 - **Custom content.** A day's button is named by its full date. When `renderDay` adds visible text, add it to the name with `formatters.dayLabel`, so the name holds what the button shows, as the Custom days example does.
@@ -155,12 +165,12 @@ The types `CalendarProps`, `CalendarSingleProps`, `CalendarMultipleProps`, `Cale
 | `Calendar` on react-day-picker's `DayPicker` | `Calendar` | A Remix component; no react-day-picker or date-fns |
 | `Date` values | `CivilDate` strings | `YYYY-MM-DD`, so no time zone shifts a day |
 | `mode` `'single'`, `'multiple'`, `'range'` | Same | |
-| `selected`, `onSelect` | `value`, `defaultValue`, `onValueChange` | `details` replaces the event and modifiers arguments |
+| `selected`, `onSelect` | `value`, `defaultValue`, `CalendarChangeEvent` | A cancelable event on the root, with `onCalendarChange()`, replaces the callback. Its `reason` and `date` replace the event and modifiers arguments |
 | `required` | Same | |
 | `min`, `max` for multiple | `minSelected`, `maxSelected` | Unpicked days are disabled at the maximum |
 | `min`, `max` for range | `minDays`, `maxDays` | Count days, both ends included, instead of nights |
 | `excludeDisabled` | Same | |
-| `month`, `defaultMonth`, `onMonthChange` | Same | The default month is the first picked day's, else today's |
+| `month`, `defaultMonth`, `onMonthChange` | `month`, `defaultMonth`, `CalendarMonthChangeEvent` | A cancelable event with `onCalendarMonthChange()`. The default month is the first picked day's, else today's |
 | `startMonth`, `endMonth` | Same, plus `min` and `max` | `fromYear`, `toYear`, and the other deprecated bounds aren't ported |
 | `numberOfMonths`, `pagedNavigation`, `reverseMonths` | Same | |
 | `disabled`, `hidden`, `modifiers` | Same | Matchers take civil dates |
@@ -175,11 +185,11 @@ The types `CalendarProps`, `CalendarSingleProps`, `CalendarMultipleProps`, `Cale
 | `labels` | `labels` | Plain strings for the previous and next buttons, dropdowns, and week numbers. The day name comes from `formatters.dayLabel` |
 | `formatters` | `formatters` | `caption`, `monthDropdown`, `yearDropdown`, `weekday`, `day`, `dayLabel`, `weekNumber`. shadcn's short month dropdown stays the default |
 | `footer` | Same | A polite live region |
-| `components` (`DayButton`, `Chevron`, `WeekNumber`, and the rest) | `renderDay`, `CalendarDayButton`, `formatters` | Content and look are props; the parts aren't replaceable components |
-| `CalendarDayButton` | Same | Takes a `CalendarDay` instead of `day` and `modifiers` |
+| `components` (`DayButton`, `Chevron`, `WeekNumber`, and the rest) | `renderDay`, `calendar.day()`, `formatters` | Content and look are props and a mixin; the parts aren't replaceable components |
+| `CalendarDayButton` | `calendar.day()` | A mixin on the button you render. Takes a `CalendarDay` or its states instead of `day` and `modifiers` |
 | `buttonVariant` | Same | |
 | `autoFocus` | `getCalendarFocusTarget()` | Pass it to a popover's `initialFocus` |
-| `onDayClick`, `onDayFocus`, `onDayKeyDown`, `onNextClick`, `onPrevClick`, and the other day handlers | Not ported | Use `onValueChange`, `onMonthChange`, or your own `mix` on the root |
+| `onDayClick`, `onDayFocus`, `onDayKeyDown`, `onNextClick`, `onPrevClick`, and the other day handlers | Not ported | Use `onCalendarChange()`, `onCalendarMonthChange()`, or your own `mix` on the root |
 | `numerals`, `broadcastCalendar`, `useAdditionalWeekYearTokens`, `useAdditionalDayOfYearTokens` | Not ported | The locale's `-u-nu-` extension picks the digits |
 | Persian, Hijri, and Jalali calendars (`react-day-picker/persian`) | Not ported | The grid is Gregorian. Other calendars need their own arithmetic |
 | `data-day` on the button, a locale date string | `data-day`, `YYYY-MM-DD` | The same on server and browser |
@@ -202,6 +212,7 @@ Automated, in Chromium, Firefox, and WebKit (`bun run test`, `test:browser`, `te
 - Arrow keys, Home, End, Page Up, Page Down, and Shift with them move focus as described, across month, year, and leap-day boundaries; focus follows into the next month; disabled and hidden days are skipped; bounds stop it; right-to-left text mirrors the arrows.
 - A press picks and unpicks in each mode; a controlled calendar shows only its value; changed props (value, locale, week start, month, disabled days, months shown) render at once.
 - Forms submit the value under `name`, and a form reset returns to the default unless a listener cancels it.
+- A canceled `CalendarChangeEvent` or `CalendarMonthChangeEvent` keeps the value, the months and focus; both bubble to an ancestor. `calendar.day()` on a plain button renders its states on the server and in the browser, and drops a state it no longer gets.
 - Server HTML hydrates in place without a changed attribute or text; a browser in UTC+14 or UTC−11 keeps today and every picked day, and submits the day it shows.
 - axe-core finds no WCAG 2.2 A or AA violation on the examples, in both themes and before hydration.
 - Text keeps 4.5:1 for picked, today, range, outside, and weekday text in both themes.

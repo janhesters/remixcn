@@ -17,7 +17,7 @@ import {
 import type { CivilDate } from '#remixcn/lib/civil-date.ts'
 import { CalendarIcon, ChevronDownIcon, XIcon } from '#remixcn/lib/icons.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import { Calendar, getCalendarFocusTarget } from '#remixcn/ui/calendar.tsx'
+import { Calendar, getCalendarFocusTarget, onCalendarChange, onCalendarMonthChange } from '#remixcn/ui/calendar.tsx'
 import type { CalendarLabels, DateRange } from '#remixcn/ui/calendar.tsx'
 import { describedBy, field, FieldError } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
@@ -140,10 +140,10 @@ export const DatePickerDemo = clientEntry(import.meta.url, function DatePickerDe
             name={name}
             value={date}
             defaultMonth={date ?? undefined}
-            onValueChange={(next) => {
-              date = next
+            mix={onCalendarChange((event) => {
+              date = event.value as CivilDate | null
               void handle.update()
-            }}
+            })}
           />
         </PopoverContent>
       </Popover>
@@ -183,10 +183,10 @@ export const DatePickerBasic = clientEntry(import.meta.url, function DatePickerB
               locale={locale}
               name={name}
               value={date}
-              onValueChange={(next) => {
-                date = next
+              mix={onCalendarChange((event) => {
+                date = event.value as CivilDate | null
                 void handle.update()
-              }}
+              })}
             />
           </PopoverContent>
         </Popover>
@@ -236,11 +236,11 @@ export const DatePickerRange = clientEntry(import.meta.url, function DatePickerR
               mode="range"
               defaultMonth={from}
               value={range}
-              onValueChange={(next) => {
-                range = next
-                void handle.update()
-              }}
               numberOfMonths={2}
+              mix={onCalendarChange((event) => {
+                range = event.value as DateRange | null
+                void handle.update()
+              })}
             />
           </PopoverContent>
         </Popover>
@@ -296,11 +296,11 @@ export const DatePickerDateOfBirth = clientEntry(
                 defaultMonth={date ?? undefined}
                 max={today}
                 captionLayout="dropdown"
-                onValueChange={(next) => {
-                  date = next
+                mix={onCalendarChange((event) => {
+                  date = event.value as CivilDate | null
                   open = false
                   void handle.update()
-                }}
+                })}
               />
             </PopoverContent>
           </Popover>
@@ -459,14 +459,16 @@ export const DatePickerInput = clientEntry(
                     locale={locale}
                     value={date}
                     month={month}
-                    onMonthChange={(next) => {
-                      month = next
-                      void handle.update()
-                    }}
-                    onValueChange={(next) => {
-                      open = false
-                      write(next)
-                    }}
+                    mix={[
+                      onCalendarChange((event) => {
+                        open = false
+                        write(event.value as CivilDate | null)
+                      }),
+                      onCalendarMonthChange((event) => {
+                        month = event.month
+                        void handle.update()
+                      }),
+                    ]}
                   />
                 </PopoverContent>
               </Popover>
@@ -527,11 +529,11 @@ export const DatePickerTime = clientEntry(import.meta.url, function DatePickerTi
                 defaultMonth={date ?? undefined}
                 captionLayout="dropdown"
                 endMonth={today && toCivilDate({ year: dateParts(today).year + 5, month: 12, day: 1 })}
-                onValueChange={(next) => {
-                  date = next
+                mix={onCalendarChange((event) => {
+                  date = event.value as CivilDate | null
                   open = false
                   void handle.update()
-                }}
+                })}
               />
             </PopoverContent>
           </Popover>
@@ -610,10 +612,10 @@ export const DatePickerRtl = clientEntry(
               name={name}
               value={date}
               defaultMonth={date ?? undefined}
-              onValueChange={(next) => {
-                date = next
+              mix={onCalendarChange((event) => {
+                date = event.value as CivilDate | null
                 void handle.update()
-              }}
+              })}
             />
           </PopoverContent>
         </Popover>

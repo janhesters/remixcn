@@ -158,10 +158,11 @@ import { marker } from '#remixcn/ui/marker.tsx'
           event that bubbles, such as <Code>ToggleGroupChangeEvent</Code> with the type{' '}
           <Code>toggleGroupChangeType</Code>. Listen with <Code>on(toggleGroupChangeType, (event) =&gt; …)</Code> and
           read <Code>event.value</Code>. Most are cancelable: <Code>event.preventDefault()</Code> keeps the current
-          state. They take the place of shadcn's <Code>onValueChange</Code>. Parts that run only inside your client
-          entry, such as Select, Combobox, Drawer and Menubar, may also take Base UI's callbacks, such as{' '}
-          <Code>onValueChange</Code> and <Code>onOpenChange</Code>. Each component page lists its events, callbacks and
-          their fields.
+          state. They take the place of shadcn's <Code>onValueChange</Code>. A component that builds its elements from
+          data, such as Calendar, dispatches them from its root, so you listen in its <Code>mix</Code> with{' '}
+          <Code>onCalendarChange()</Code>. Parts that run only inside your client entry, such as Select, Combobox,
+          Drawer and Menubar, may also take Base UI's callbacks, such as <Code>onValueChange</Code> and{' '}
+          <Code>onOpenChange</Code>. Each component page lists its events, callbacks and their fields.
         </P>
         <P>
           Without a value prop, a part keeps its own state from <Code>defaultValue</Code>, <Code>defaultChecked</Code>{' '}

@@ -3,7 +3,7 @@
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { css, on, ref } from 'remix/component'
-import type { Handle, MixValue, Props, RemixNode } from 'remix/component'
+import type { Handle, MixInput, MixValue, Props, RemixNode } from 'remix/component'
 
 import {
   addDays,
@@ -25,8 +25,14 @@ import {
   weekStartOf,
 } from '#remixcn/lib/civil-date.ts'
 import type { CivilDate, Weekday } from '#remixcn/lib/civil-date.ts'
+import { calendarDayMixin } from '#remixcn/lib/calendar-day-mixin.ts'
+import type { CalendarDayState } from '#remixcn/lib/calendar-day-mixin.ts'
+export type { CalendarDayState } from '#remixcn/lib/calendar-day-mixin.ts'
+import { rovingFocus } from '#remixcn/lib/composite.ts'
 import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon } from '#remixcn/lib/icons.tsx'
-import { disabledState, mergeStyles, transition } from '#remixcn/lib/styles.ts'
+import { controllable, defineChangeEvent } from '#remixcn/lib/state.ts'
+import type { ChangeEventOf } from '#remixcn/lib/state.ts'
+import { mergeStyles } from '#remixcn/lib/styles.ts'
 import type { Styles } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
 import type { ButtonVariant } from '#remixcn/ui/button.tsx'
@@ -37,12 +43,13 @@ import type { ButtonVariant } from '#remixcn/ui/button.tsx'
 // server renders the same grid the browser does, as long as both get the
 // same locale and today.
 //
-// The days are buttons in an ARIA grid with one tab stop: arrow keys move a
-// day or a week, Home and End to the start or end of the week, Page Up and
-// Page Down a month, with Shift a year, and focus follows into the next
-// month. A name puts the value in hidden inputs, which a form submits and a
-// form reset returns to the default. The calendar runs in the browser inside
-// your client entry, like Button, so it takes your functions and mixins.
+// The days are buttons in an ARIA grid with one tab stop, through
+// rovingFocus's grid mode: arrow keys move a day or a week, Home and End to
+// the start or end of the week, Page Up and Page Down a month, with Shift a
+// year, and focus follows into the next month. Each proposed value or month
+// is a cancelable event on the root. A name puts the value in hidden inputs,
+// which a form submits and a form reset returns to the default. The calendar
+// runs inside your client entry, so it takes your functions and mixins.
 // Without JavaScript it shows its months and submits its default value, and
 // its buttons look disabled.
 
@@ -190,11 +197,34 @@ export interface CalendarFormatters {
 /** Why the value changed: a press on a day, by pointer or keyboard, or a form reset. */
 export type CalendarChangeReason = 'day-press' | 'reset'
 
-export interface CalendarChangeDetails {
-  /** The day pressed, or `undefined` for a reset. */
-  date: CivilDate | undefined
-  reason: CalendarChangeReason
-}
+/** A value in any mode: a day or `null`, a sorted list of days, or a range or `null`. */
+export type CalendarValue = CivilDate | null | CivilDate[] | DateRange
+
+/**
+ * Proposes a new value, in the calendar's mode, on its root: `date` is the
+ * day pressed, or `undefined` for a reset. It bubbles, and `preventDefault()`
+ * keeps the current value.
+ */
+export const CalendarChangeEvent = defineChangeEvent(
+  'remixcn:calendar-change',
+  (value: CalendarValue, reason: CalendarChangeReason, date?: CivilDate) => ({ value, reason, date }),
+)
+export type CalendarChangeEvent = ChangeEventOf<typeof CalendarChangeEvent>
+
+/** Listens for CalendarChangeEvent on the element it's mixed into and inside it, such as the Calendar. */
+export const onCalendarChange = CalendarChangeEvent.on
+
+/**
+ * Proposes another first month, the first day of it, on the calendar's root.
+ * It bubbles, and `preventDefault()` keeps the months shown.
+ */
+export const CalendarMonthChangeEvent = defineChangeEvent('remixcn:calendar-month-change', (month: CivilDate) => ({
+  month,
+}))
+export type CalendarMonthChangeEvent = ChangeEventOf<typeof CalendarMonthChangeEvent>
+
+/** Listens for CalendarMonthChangeEvent on the element it's mixed into and inside it. */
+export const onCalendarMonthChange = CalendarMonthChangeEvent.on
 
 interface CalendarCommonProps extends Omit<Props<'div'>, 'children' | 'dir' | 'hidden' | 'defaultValue'> {
   /** The BCP 47 locale of the labels, weekday order and digits, such as 'de-CH'. Defaults to 'en-US' on the server and in the browser alike. */
@@ -209,12 +239,10 @@ interface CalendarCommonProps extends Omit<Props<'div'>, 'children' | 'dir' | 'h
   today?: CivilDate
   /** The time zone today is in when you don't pass `today`, such as 'Europe/Zurich'. Defaults to the host's. */
   timeZone?: string
-  /** Any day of the first month shown, for a calendar whose month you control. Update it from `onMonthChange`. */
+  /** Any day of the first month shown, for a calendar whose month you control. Update it from `CalendarMonthChangeEvent`. */
   month?: CivilDate
   /** Any day of the first month shown at first. Defaults to the first selected day's month, else today's. */
   defaultMonth?: CivilDate
-  /** Called with the first day of the new first month when the shown months change. */
-  onMonthChange?: (month: CivilDate) => void
   /** How many months show side by side (defaults to 1). */
   numberOfMonths?: number
   /** Whether next and previous move by all the shown months instead of one. */
@@ -278,21 +306,19 @@ interface CalendarCommonProps extends Omit<Props<'div'>, 'children' | 'dir' | 'h
 export interface CalendarSingleProps extends CalendarCommonProps {
   /** One day (the default). */
   mode?: 'single'
-  /** The picked day, for a calendar you control: `null` for none. Update it from `onValueChange`. */
+  /** The picked day, for a calendar you control: `null` for none. Update it from `CalendarChangeEvent`. */
   value?: CivilDate | null
   /** The day picked at first, and again after a form reset. */
   defaultValue?: CivilDate | null
-  onValueChange?: (value: CivilDate | null, details: CalendarChangeDetails) => void
 }
 
 export interface CalendarMultipleProps extends CalendarCommonProps {
   /** Any number of days. */
   mode: 'multiple'
-  /** The picked days, for a calendar you control. Update them from `onValueChange`. */
+  /** The picked days, for a calendar you control. Update them from `CalendarChangeEvent`. */
   value?: readonly CivilDate[]
   /** The days picked at first, and again after a form reset. */
   defaultValue?: readonly CivilDate[]
-  onValueChange?: (value: CivilDate[], details: CalendarChangeDetails) => void
   /** The fewest days that stay picked: a press won't unpick below it. */
   minSelected?: number
   /** The most days that can be picked. Once reached, the other days are disabled. */
@@ -302,11 +328,10 @@ export interface CalendarMultipleProps extends CalendarCommonProps {
 export interface CalendarRangeProps extends CalendarCommonProps {
   /** A range of days. */
   mode: 'range'
-  /** The picked range, for a calendar you control: `null` for none. Update it from `onValueChange`. */
+  /** The picked range, for a calendar you control: `null` for none. Update it from `CalendarChangeEvent`. */
   value?: DateRange | null
   /** The range picked at first, and again after a form reset. */
   defaultValue?: DateRange | null
-  onValueChange?: (value: DateRange | null, details: CalendarChangeDetails) => void
   /** The fewest days a range spans, both ends included. */
   minDays?: number
   /** The most days a range spans, both ends included. */
@@ -317,14 +342,11 @@ export interface CalendarRangeProps extends CalendarCommonProps {
 
 export type CalendarProps = CalendarSingleProps | CalendarMultipleProps | CalendarRangeProps
 
-type CalendarValue = CivilDate | null | CivilDate[] | DateRange
-
 // Every mode's props in one shape, for reading them without narrowing.
 type AnyCalendarProps = CalendarCommonProps & {
   mode?: CalendarMode
   value?: unknown
   defaultValue?: unknown
-  onValueChange?: (value: never, details: CalendarChangeDetails) => void
   minSelected?: number
   maxSelected?: number
   minDays?: number
@@ -514,9 +536,20 @@ function nextFocusDate(
   return undefined
 }
 
-/** The day button that takes focus when keyboard focus enters the calendar: the focused, a picked, today's or the first available day. */
+// The day buttons that can take focus, outside days too, so the arrow keys
+// work from one a pointer focused, and the in-month ones the tab stop starts on.
+const dayItems = '[data-slot="calendar-day-button"]'
+const preferredDays = [
+  ':is([data-selected-single], [data-range-start], [data-range-middle], [data-range-end]):not([data-outside])',
+  '[data-today]:not([data-outside])',
+  ':not([data-outside])',
+]
+
+/** The day button that takes focus when keyboard focus enters the calendar: the tab stop, else a picked, today's or the first available day. */
 export function getCalendarFocusTarget(root: ParentNode): HTMLElement | null {
-  return root.querySelector<HTMLElement>('[data-slot="calendar-day-button"][tabindex="0"]')
+  let days = [...root.querySelectorAll<HTMLElement>(dayItems)].filter((day) => !day.matches(':disabled'))
+  let preferred = preferredDays.map((selector) => days.find((day) => day.matches(selector)))
+  return days.find((day) => day.getAttribute('tabindex') === '0') ?? preferred.find(Boolean) ?? null
 }
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -528,7 +561,6 @@ const small: Styles = { fontSize: '0.8rem', fontWeight: 400, color: 'var(--muted
 const inertWithoutScript: Styles = {
   '@media (scripting: none)': { cursor: 'not-allowed', opacity: 0.5, pointerEvents: 'none' },
 }
-const hoverFill = 'light-dark(var(--muted), color-mix(in oklab, var(--muted) 50%, transparent))'
 
 const rootStyles = css({
   ...textSm,
@@ -697,103 +729,26 @@ const dayStyles = css({
   '&[data-hidden]': { visibility: 'hidden' },
 })
 
-const dayButtonStyles = css(
-  mergeStyles(
-    {
-      ...textSm,
-      position: 'relative',
-      isolation: 'isolate',
-      zIndex: 1,
-      boxSizing: 'border-box',
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      justifyContent: 'center',
-      gap: space(1),
-      width: '100%',
-      minWidth: cell,
-      aspectRatio: '1 / 1',
-      margin: 0,
-      padding: 0,
-      // No edge, also in forced colors, which paints transparent borders. Picked days get one there.
-      border: 'none',
-      borderRadius: cellRadius,
-      backgroundColor: 'transparent',
-      color: 'inherit',
-      font: 'inherit',
-      fontWeight: 400,
-      lineHeight: 1,
-      cursor: 'pointer',
-      '& > span': { fontSize: 'var(--text-xs)', opacity: 0.7 },
-      '&:hover:not(:disabled)': { backgroundColor: hoverFill, color: 'var(--foreground)' },
-      '&:focus-visible': { zIndex: 2 },
-      // Today also stands out in weight, not only in fill.
-      '&[data-today]': { backgroundColor: 'var(--muted)', color: 'var(--foreground)', fontWeight: 600 },
-      '&[data-outside]': { color: 'var(--muted-foreground)' },
-      '&[data-range-middle]': { borderRadius: 0, backgroundColor: 'var(--muted)', color: 'var(--foreground)' },
-      '&[data-selected-single], &[data-range-start], &[data-range-end]': {
-        backgroundColor: 'var(--primary)',
-        color: 'var(--primary-foreground)',
-      },
-      '&[data-selected-single]:hover:not(:disabled), &[data-range-start]:hover:not(:disabled), &[data-range-end]:hover:not(:disabled)':
-        { backgroundColor: 'var(--primary)', color: 'var(--primary-foreground)' },
-      '&:disabled': { color: 'var(--muted-foreground)' },
-      '@media (forced-colors: active)': {
-        '&[data-selected-single], &[data-range-start], &[data-range-end]': { border: '2px solid Highlight' },
-        '&[data-range-middle]': { border: '1px dashed Highlight' },
-        '&[data-today]': { textDecoration: 'underline' },
-      },
-    },
-    transition('background-color', 'color'),
-    disabledState,
-    inertWithoutScript,
-  ),
-)
+// Only the Calendar's own days need its script to pick; a caller's day may be a link or a submit button.
+const ownDayStyles = css(inertWithoutScript)
 const footerStyles = css({ ...textSm, marginTop: space(3) })
 
-export interface CalendarDayButtonProps extends Omit<Props<'button'>, 'children'> {
-  /** The day the button picks, with its states. */
-  day: CalendarDay
-  children?: RemixNode
-}
-
 /**
- * The button of one day, which the Calendar renders in each cell: shadcn's
- * day button, with its data attributes. Use it for days outside a Calendar
- * that should look the same, such as a strip of upcoming days.
+ * The roles of a calendar's parts on elements you render. `calendar.day()`
+ * gives a button shadcn's day look, with the data attributes of the states
+ * you pass, such as a `CalendarDay` or `{ today: true }`: the Calendar draws
+ * its own days with it, and you can draw days outside one, such as a strip
+ * of upcoming days. On a native `<button>`, it defaults to type="button".
+ * Your own attributes win.
  */
-export function CalendarDayButton(handle: Handle<CalendarDayButtonProps>) {
-  return () => {
-    let { day, type = 'button', mix, children, ...props } = handle.props
-    let single = day.selected && !day.rangeStart && !day.rangeEnd && !day.rangeMiddle
-
-    return (
-      <button
-        data-slot="calendar-day-button"
-        data-day={day.date}
-        data-today={day.today ? '' : undefined}
-        data-outside={day.outside ? '' : undefined}
-        data-selected-single={single ? '' : undefined}
-        data-range-start={day.rangeStart ? '' : undefined}
-        data-range-end={day.rangeEnd ? '' : undefined}
-        data-range-middle={day.rangeMiddle ? '' : undefined}
-        disabled={day.disabled}
-        aria-current={day.today ? 'date' : undefined}
-        {...props}
-        type={type}
-        mix={[dayButtonStyles, mix]}
-      >
-        {children}
-      </button>
-    )
-  }
+export const calendar = {
+  day: (state: CalendarDayState = {}): MixInput<HTMLElement> => calendarDayMixin(state),
 }
 
 const calendarPropNames = new Set<string>([
   'mode',
   'value',
   'defaultValue',
-  'onValueChange',
   'minSelected',
   'maxSelected',
   'minDays',
@@ -805,7 +760,6 @@ const calendarPropNames = new Set<string>([
   'timeZone',
   'month',
   'defaultMonth',
-  'onMonthChange',
   'numberOfMonths',
   'pagedNavigation',
   'reverseMonths',
@@ -847,13 +801,44 @@ function withoutCalendarProps(props: AnyCalendarProps): Props<'div'> {
 interface View {
   mode: CalendarMode
   value: CalendarValue
-  months: CivilDate[]
   first: CivilDate
   count: number
   weekStartsOn: Weekday
   focusBounds: { start?: CivilDate; end?: CivilDate }
   unavailable: (date: CivilDate) => boolean
   dir: 'ltr' | 'rtl' | undefined
+}
+
+const onServer = typeof document === 'undefined'
+
+function todayOf(props: AnyCalendarProps) {
+  return validDate(props.today) ?? todayIn(props.timeZone)
+}
+
+function monthCount(props: AnyCalendarProps) {
+  return Math.max(1, Math.floor(props.numberOfMonths ?? 1))
+}
+
+// The months navigation can reach, and the first month clamped into them. Year dropdowns need an end on both sides.
+function navigationOf(props: AnyCalendarProps, today: CivilDate) {
+  let count = monthCount(props)
+  let { year } = dateParts(today)
+  let start = validDate(props.startMonth) ?? validDate(props.min)
+  let end = validDate(props.endMonth) ?? validDate(props.max)
+  if ((props.captionLayout ?? 'label') !== 'label') {
+    start ??= toCivilDate({ year: Math.max(1, year - 100), month: 1, day: 1 })
+    end ??= toCivilDate({ year, month: 12, day: 1 })
+  }
+  start = start && startOfMonth(start)
+  end = end && startOfMonth(end)
+  let lastFirst = end && addMonths(end, 1 - count)
+  let clamp = (month: CivilDate) => {
+    let first = startOfMonth(month)
+    if (lastFirst && first > lastFirst) first = lastFirst
+    if (start && first < start) first = start
+    return first
+  }
+  return { start, end, lastFirst, clamp }
 }
 
 /**
@@ -863,35 +848,45 @@ interface View {
  */
 export function Calendar(handle: Handle<CalendarProps>) {
   let props = () => handle.props as AnyCalendarProps
-  let started = false
-  // The mode the calendar's own value and reset value are in.
-  let stateMode: CalendarMode = 'single'
-  let uncontrolledValue: CalendarValue = null
-  let resetValue: CalendarValue = null
-  let uncontrolledMonth: CivilDate | undefined
-  let initialMonth: CivilDate | undefined
-  // The day with keyboard focus, and the grid it is in, while focus is on a day.
-  let focused: { date: CivilDate; month: CivilDate } | null = null
+  let mode = () => props().mode ?? 'single'
   let root: HTMLElement | null = null
   let view: View
+  let initial = props()
+  // A controlled calendar resets to the value it first rendered. Values in another mode's shape are read in the current one.
+  let resetValue: unknown = initial.value !== undefined ? initial.value : initial.defaultValue
+  // The reason and day of the change being proposed, for its event.
+  let proposal: { reason: CalendarChangeReason; date?: CivilDate } = { reason: 'day-press' }
 
-  function isControlled() {
-    return props().value !== undefined
+  let valueState = controllable<unknown>({
+    value: () => props().value,
+    defaultValue: initial.defaultValue ?? null,
+    change: (next) => new CalendarChangeEvent(next as CalendarValue, proposal.reason, proposal.date),
+    update: () => void handle.update(),
+    equal: (a, b) => sameValue(normalizeValue(mode(), a), normalizeValue(mode(), b)),
+  })
+
+  let today = todayOf(initial)
+  let initialMonth = navigationOf(initial, today).clamp(
+    validDate(initial.defaultMonth) ?? firstSelected(normalizeValue(mode(), valueState.value)) ?? today,
+  )
+  let monthState = controllable<CivilDate>({
+    value: () => validDate(props().month),
+    defaultValue: initialMonth,
+    change: (next) => new CalendarMonthChangeEvent(next),
+    update: () => void handle.update(),
+  })
+
+  function setValue(next: CalendarValue, reason: CalendarChangeReason, date?: CivilDate) {
+    if (!root || sameValue(next, view.value)) return
+    proposal = { reason, date }
+    valueState.set(next, root)
   }
 
-  function setValue(next: CalendarValue, details: CalendarChangeDetails) {
-    if (sameValue(next, view.value)) return
-    if (!isControlled()) uncontrolledValue = next
-    props().onValueChange?.(next as never, details)
-    void handle.update()
-  }
-
-  function setMonth(month: CivilDate) {
-    let next = startOfMonth(month)
-    if (next === view.first) return
-    if (props().month === undefined) uncontrolledMonth = next
-    props().onMonthChange?.(next)
-    void handle.update()
+  // Proposes `next`'s month as the first one shown, and returns whether it was accepted.
+  function setMonth(next: CivilDate) {
+    let first = startOfMonth(next)
+    if (!root || first === view.first) return false
+    return monthState.set(first, root)
   }
 
   function press(day: CalendarDay) {
@@ -922,7 +917,7 @@ export function Calendar(handle: Handle<CalendarProps>) {
     } else {
       next = value === day.date ? (required ? value : null) : day.date
     }
-    setValue(next, { date: day.date, reason: 'day-press' })
+    setValue(next, 'day-press', day.date)
   }
 
   function findDayButton(date: CivilDate) {
@@ -931,44 +926,23 @@ export function Calendar(handle: Handle<CalendarProps>) {
     )
   }
 
-  async function moveFocus(event: KeyboardEvent, day: CalendarDay) {
-    let rtl = (view.dir ?? (root && getComputedStyle(root).direction)) === 'rtl'
+  // rovingFocus's grid mode: the day a key moves to, by date, into the months not shown too.
+  function moveFrom(item: HTMLElement, event: KeyboardEvent) {
+    let date = item.dataset.day
+    if (!isCivilDate(date)) return undefined
+    let rtl = (view.dir ?? getComputedStyle(item).direction) === 'rtl'
     let move = moveFor(event, rtl)
-    if (!move) return
-    event.preventDefault()
-    let next = nextFocusDate(day.date, move, view.weekStartsOn, view.focusBounds, view.unavailable)
-    if (!next) return
+    if (!move) return undefined
+    let next = nextFocusDate(date, move, view.weekStartsOn, view.focusBounds, view.unavailable)
+    if (!next) return null
+    let shown = findDayButton(next)
+    if (shown) return shown
 
-    let month = startOfMonth(next)
-    let last = addMonths(view.first, view.count - 1)
-    if (month < view.first) setMonth(month)
-    else if (month > last) setMonth(addMonths(month, 1 - view.count))
-    let previous = focused
-    focused = { date: next, month }
-    await handle.update()
-    let button = findDayButton(next)
-    if (button) button.focus()
+    let first = startOfMonth(next)
+    if (first > view.first) first = addMonths(first, 1 - view.count)
     // An owner that keeps its month leaves the day out of view: focus stays.
-    else focused = previous
-  }
-
-  function focusIn(day: CalendarDay) {
-    if (focused?.date === day.date && focused.month === day.month) return
-    focused = { date: day.date, month: day.month }
-    void handle.update()
-  }
-
-  function focusOut(event: FocusEvent) {
-    let next = event.relatedTarget
-    if (next instanceof Element && next.closest('[data-slot="calendar-day-button"]') && root?.contains(next)) return
-    // Decide once the browser moved focus: a day that a new month removes blurs on its way out.
-    queueMicrotask(() => {
-      let active = root?.ownerDocument.activeElement
-      if (active?.closest('[data-slot="calendar-day-button"]') && root?.contains(active)) return
-      if (!focused) return
-      focused = null
-      void handle.update()
-    })
+    if (!setMonth(first)) return null
+    return handle.update().then(() => findDayButton(next))
   }
 
   // The form its value belongs to: the one `form` names, else the one around it.
@@ -981,15 +955,14 @@ export function Calendar(handle: Handle<CalendarProps>) {
 
   // A form reset returns the hidden inputs' form to its defaults. The
   // calendar follows once the reset has finished, since a listener may still
-  // cancel it, and tells an owner that controls the value.
+  // cancel it, and proposes its first month and value again.
   function onReset(event: Event) {
     let form = ownForm()
     if (!form || event.target !== form) return
     let timer = setTimeout(() => {
       if (handle.signal.aborted || event.defaultPrevented) return
-      if (props().month === undefined && initialMonth) uncontrolledMonth = initialMonth
-      if (sameValue(resetValue, view.value)) return void handle.update()
-      setValue(resetValue, { date: undefined, reason: 'reset' })
+      setMonth(initialMonth)
+      setValue(normalizeValue(view.mode, resetValue), 'reset')
     })
     handle.signal.addEventListener('abort', () => clearTimeout(timer), { once: true })
   }
@@ -1001,20 +974,11 @@ export function Calendar(handle: Handle<CalendarProps>) {
   return () => {
     let {
       mode = 'single',
-      value: valueProp,
-      defaultValue,
       maxSelected = 0,
       locale: localeProp,
       dir,
-      today: todayProp,
-      timeZone,
-      month: monthProp,
-      defaultMonth,
-      numberOfMonths = 1,
       pagedNavigation = false,
       reverseMonths = false,
-      startMonth,
-      endMonth,
       min,
       max,
       disabled,
@@ -1045,52 +1009,23 @@ export function Calendar(handle: Handle<CalendarProps>) {
     let locale = validLocale(localeProp)
     let labels = { ...defaultLabels, ...labelsProp }
     let format = { ...defaultFormatters, ...formattersProp }
-    let count = Math.max(1, Math.floor(numberOfMonths))
-    let today = validDate(todayProp) ?? todayIn(timeZone)
+    let count = monthCount(handle.props as AnyCalendarProps)
+    let today = todayOf(handle.props as AnyCalendarProps)
     let allDisabled = disabled === true
-
-    if (started && mode !== stateMode) {
-      uncontrolledValue = normalizeValue(mode, uncontrolledValue)
-      resetValue = normalizeValue(mode, resetValue)
-    }
-    stateMode = mode
-
-    let value: CalendarValue
-    if (valueProp !== undefined) {
-      value = normalizeValue(mode, valueProp)
-      if (!started) resetValue = value
-    } else {
-      if (!started) uncontrolledValue = resetValue = normalizeValue(mode, defaultValue)
-      value = uncontrolledValue
-    }
+    let value = normalizeValue(mode, valueState.value)
 
     let weekStartsOn: Weekday = ISOWeek ? 1 : (weekStartsOnProp ?? weekStartOf(locale))
     let firstWeekContainsDate = ISOWeek ? 4 : (firstWeekProp ?? (weekStartsOn === 1 ? 4 : 1))
 
-    // The months navigation can reach. Year dropdowns need an end on both sides.
     let dropdown = captionLayout !== 'label'
     let { year } = dateParts(today)
-    let navStart = validDate(startMonth) ?? validDate(min)
-    let navEnd = validDate(endMonth) ?? validDate(max)
-    if (dropdown) {
-      navStart ??= toCivilDate({ year: Math.max(1, year - 100), month: 1, day: 1 })
-      navEnd ??= toCivilDate({ year, month: 12, day: 1 })
-    }
-    navStart = navStart && startOfMonth(navStart)
-    navEnd = navEnd && startOfMonth(navEnd)
-    let lastFirst = navEnd && addMonths(navEnd, 1 - count)
-    let clampMonth = (month: CivilDate) => {
-      let first = startOfMonth(month)
-      if (lastFirst && first > lastFirst) first = lastFirst
-      if (navStart && first < navStart) first = navStart
-      return first
-    }
-
-    if (!started) {
-      initialMonth = clampMonth(validDate(defaultMonth) ?? firstSelected(value) ?? today)
-      uncontrolledMonth = initialMonth
-    }
-    let first = clampMonth(validDate(monthProp) ?? uncontrolledMonth ?? today)
+    let {
+      start: navStart,
+      end: navEnd,
+      lastFirst,
+      clamp: clampMonth,
+    } = navigationOf(handle.props as AnyCalendarProps, today)
+    let first = clampMonth(monthState.value)
     let months = Array.from({ length: count }, (_, index) => addMonths(first, index))
     let last = addMonths(first, count - 1)
     let canGoBack = !disableNavigation && !allDisabled && (!navStart || first > navStart)
@@ -1146,18 +1081,14 @@ export function Calendar(handle: Handle<CalendarProps>) {
         days: weekDates(start).map((date) => dayOf(date, month)),
       })),
     }))
+    // The server writes the tab stop rovingFocus starts on: a picked day, today, or the first available.
     let reachable = (day: CalendarDay) => !day.outside && !day.hidden && !day.disabled
     let inView = grids.flatMap((grid) => grid.weeks.flatMap((week) => week.days).filter(reachable))
-    // One day is in the tab order: the focused one, else a picked one, today, or the first available.
-    let target =
-      (focused && grids.some((grid) => grid.month === focused!.month) && !unavailable(focused.date) && focused) ||
-      [inView.find((day) => day.selected), inView.find((day) => day.today), inView[0]].find(Boolean)
-    if (focused && target !== focused) focused = null
+    let target = [inView.find((day) => day.selected), inView.find((day) => day.today), inView[0]].find(Boolean)
 
     view = {
       mode,
       value,
-      months,
       first,
       count,
       weekStartsOn,
@@ -1167,7 +1098,6 @@ export function Calendar(handle: Handle<CalendarProps>) {
         ? { start: first, end: endOfMonth(last) }
         : { start: navStart, end: navEnd && endOfMonth(navEnd) },
     }
-    started = true
 
     // The months grid `index` can show: the first grid's bounds, moved by its place.
     let gridBounds = (index: number) => ({
@@ -1196,7 +1126,10 @@ export function Calendar(handle: Handle<CalendarProps>) {
     // Each dropdown marks its option selected, so an older Remix 3 server
     // writes the choice into the HTML, and takes the grid's month as its value,
     // so Remix 3.3 shows it after hydrating a pick made before the script ran.
-    let pick = (index: number, next: CivilDate) => setMonth(clampMonth(addMonths(next, -index)))
+    // A canceled change leaves the dropdown on the month still shown.
+    let pick = (select: HTMLSelectElement, shown: string, index: number, next: CivilDate) => {
+      if (!setMonth(clampMonth(addMonths(next, -index)))) select.value = shown
+    }
 
     let caption = (month: CivilDate, index: number) => {
       let text = format.caption(month, locale)
@@ -1218,9 +1151,10 @@ export function Calendar(handle: Handle<CalendarProps>) {
               disabled={allDisabled || disableNavigation}
               mix={[
                 dropdownStyles,
-                on('change', (event) =>
-                  pick(index, toCivilDate({ year: shownYear, month: Number(event.currentTarget.value), day: 1 })),
-                ),
+                on('change', (event) => {
+                  let next = toCivilDate({ year: shownYear, month: Number(event.currentTarget.value), day: 1 })
+                  pick(event.currentTarget, String(shownMonth), index, next)
+                }),
               ]}
             >
               {monthOptions(month, index).map(({ option, outOfBounds }) => (
@@ -1255,7 +1189,7 @@ export function Calendar(handle: Handle<CalendarProps>) {
                 on('change', (event) => {
                   let nextYear = Number(event.currentTarget.value)
                   let next = toCivilDate({ year: nextYear, month: shownMonth, day: 1 })
-                  pick(index, next)
+                  pick(event.currentTarget, String(shownYear), index, next)
                 }),
               ]}
             >
@@ -1303,7 +1237,12 @@ export function Calendar(handle: Handle<CalendarProps>) {
         dir={dir}
         lang={lang ?? locale}
         {...rootProps}
-        mix={[rootStyles, mix, ref((node) => (root = node))]}
+        mix={[
+          rootStyles,
+          rovingFocus({ items: dayItems, preferred: preferredDays, resetOnLeave: 'items', grid: moveFrom }),
+          mix,
+          ref((node) => (root = node)),
+        ]}
       >
         <div data-slot="calendar-months" mix={monthsStyles}>
           {hideNavigation ? null : (
@@ -1389,8 +1328,7 @@ export function Calendar(handle: Handle<CalendarProps>) {
                             </th>
                           ) : null}
                           {week.days.map((day) => {
-                            let tabbable =
-                              target !== undefined && day.date === target.date && day.month === target.month
+                            let tabbable = day.date === target?.date && day.month === target.month
                             return (
                               <td
                                 key={day.date}
@@ -1410,20 +1348,18 @@ export function Calendar(handle: Handle<CalendarProps>) {
                                 mix={dayStyles}
                               >
                                 {day.hidden ? null : (
-                                  <CalendarDayButton
-                                    day={day}
-                                    tabIndex={tabbable ? 0 : -1}
+                                  <button
+                                    {...(onServer ? { tabIndex: tabbable ? 0 : -1 } : {})}
                                     aria-label={format.dayLabel(day, locale)}
                                     mix={[
+                                      calendar.day(day),
+                                      ownDayStyles,
                                       day.modifiers.map((key) => modifierStyles[key]),
                                       on('click', () => press(day)),
-                                      on('keydown', (event) => void moveFocus(event, day)),
-                                      on('focus', () => focusIn(day)),
-                                      on('focusout', (event) => focusOut(event)),
                                     ]}
                                   >
                                     {renderDay ? renderDay(day) : format.day(day.date, locale)}
-                                  </CalendarDayButton>
+                                  </button>
                                 )}
                               </td>
                             )

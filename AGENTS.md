@@ -460,7 +460,7 @@ Components that take dates use `registry/lib/civil-date.ts`. A day is a `CivilDa
 - Never parse a date string with `Date`, and never read the host's clock or time zone while rendering. Take `today` and `locale` as props, so the server HTML and hydration agree, and fall back to `todayIn()` and `'en-US'` only when they're missing.
 - Format with `formatCivilDate` and `formatCivilDateRange`. They format in UTC and the Gregorian calendar, and write plain spaces where Node's ICU and the browsers' disagree, such as around a range's dash.
 - Typed dates are `YYYY-MM-DD` only, through `parseCivilDate`. A numeric date such as `03/04/2026` means different days in different countries, so it's refused, not guessed.
-- A calendar grid moves focus by date, into months it hasn't rendered yet, which `composite.ts` can't do. `calendar.tsx` keeps its own date-keyed tab stop.
+- A calendar grid moves focus by date, into months it hasn't rendered yet. `calendar.tsx` keeps its tab stop with `rovingFocus`'s grid mode and picks each key's day by date itself.
 
 ## The installer
 
