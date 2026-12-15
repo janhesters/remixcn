@@ -88,6 +88,18 @@ const shots: Shot[] = [
       await demo.getByRole('button', { name: 'Run again' }).click()
       await demo.getByRole('button', { name: /^Ran sed/ }).waitFor({ timeout: 10_000 })
       await demo.getByRole('button', { name: /^Ran grep/ }).click()
+      // The panel's opening ends. The shimmer, the spinner and the scroll fade never do.
+      await demo.evaluate((element) =>
+        Promise.all(
+          element
+            .getAnimations({ subtree: true })
+            .filter(
+              (animation) =>
+                animation.timeline === document.timeline && animation.effect?.getComputedTiming().endTime !== Infinity,
+            )
+            .map((animation) => animation.finished),
+        ).then(() => undefined),
+      )
     },
   },
   {
