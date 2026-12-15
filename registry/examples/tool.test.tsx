@@ -3,7 +3,7 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
 import { attributes, shown, slots, text } from '../../test/html.ts'
-import { Trace } from '#remixcn/ui/trace.tsx'
+import { trace } from '#remixcn/ui/trace.tsx'
 
 import { Tool, ToolDemo, toolStates, toolView } from './tool.tsx'
 import type { ToolPart } from './tool.tsx'
@@ -38,7 +38,7 @@ describe('Tool', () => {
     let html = await renderToString(<Tool part={{ id: 'a', state: 'output-denied', action: 'rm -rf dist' }} />)
 
     assert.equal(text(html), 'Denied rm -rf dist')
-    assert.equal(slots(html, 'trace-collapsible-trigger').length, 0)
+    assert.equal(slots(html, 'trace-trigger').length, 0)
     assert.equal(attributes(html, 'slot:trace-line').get('data-tool-state'), 'output-denied')
     assert.ok(!attributes(html, 'slot:trace-line').has('data-status'))
   })
@@ -63,9 +63,9 @@ describe('Tool', () => {
     let closed = await renderToString(<Tool part={part} />)
     let open = await renderToString(<Tool part={part} defaultOpen />)
 
-    assert.equal(attributes(closed, 'slot:trace-collapsible-trigger').get('aria-expanded'), 'false')
+    assert.equal(attributes(closed, 'slot:trace-trigger').get('aria-expanded'), 'false')
     assert.equal(slots(shown(closed), 'code-block').length, 0)
-    assert.equal(attributes(open, 'slot:trace-collapsible-trigger').get('aria-expanded'), 'true')
+    assert.equal(attributes(open, 'slot:trace-trigger').get('aria-expanded'), 'true')
     assert.equal(slots(open, 'code-block').length, 1)
     assert.equal(slots(open, 'code-block-header').length, 0)
     assert.ok(text(open).endsWith('v24.18.0'))
@@ -128,12 +128,12 @@ describe('Tool', () => {
 
   it('keeps the row of a call that gave its input from running to done, so an announcing Trace reads the change', async () => {
     let running = await renderToString(
-      <Trace announce>
+      <div mix={trace({ announce: true })}>
         <Tool part={{ id: 'a', state: 'input-available', action: 'ls', input: 'ls' }} streaming />
-      </Trace>,
+      </div>,
     )
 
-    assert.equal(slots(running, 'trace-collapsible-trigger').length, 1)
+    assert.equal(slots(running, 'trace-trigger').length, 1)
     assert.equal(attributes(running, 'slot:trace-line').get('data-status'), 'running')
   })
 

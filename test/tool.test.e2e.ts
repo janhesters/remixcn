@@ -64,9 +64,7 @@ function focusedText(page: Page) {
 /** The states the server renders, which hydration must keep: each row, each button, and each question. */
 function states(page: Page) {
   return page
-    .locator(
-      '[data-slot="trace-line"], [data-slot="trace-collapsible-trigger"], [data-slot="trace-collapsible-content"], [data-confirmation]',
-    )
+    .locator('[data-slot="trace-line"], [data-slot="trace-trigger"], [data-slot="trace-content"], [data-confirmation]')
     .evaluateAll((nodes) =>
       nodes.map((node) =>
         [

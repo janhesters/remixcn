@@ -14,15 +14,8 @@ import { codeBlock, CodeBlockContent, CodeBlockLine, splitCodeLines, splitTokenL
 import type { CodeBlockLineVariant, CodeBlockToken } from '#remixcn/ui/code-block.tsx'
 import { message } from '#remixcn/ui/message.tsx'
 import { tabs } from '#remixcn/ui/tabs.tsx'
-import {
-  Trace,
-  TraceCollapsible,
-  TraceCollapsibleContent,
-  TraceCollapsibleTrigger,
-  TraceIcon,
-  TraceLine,
-  TraceTitle,
-} from '#remixcn/ui/trace.tsx'
+import { collapsible } from '#remixcn/ui/collapsible.tsx'
+import { trace, traceStatusWords } from '#remixcn/ui/trace.tsx'
 import { typography } from '#remixcn/components/typography.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -908,42 +901,47 @@ const traceOutputStyles = css({ maxHeight: '16rem' })
 /** Small blocks inside a trace: a command's output, and a failed one's error. */
 export const CodeBlockTrace = clientEntry(import.meta.url, function CodeBlockTrace() {
   return () => (
-    <Trace>
-      <TraceCollapsible defaultOpen>
-        <TraceCollapsibleTrigger>
-          <TraceLine>
-            <TraceIcon>
-              <TerminalIcon />
-            </TraceIcon>
-            <TraceTitle>Ran node --version</TraceTitle>
-          </TraceLine>
-        </TraceCollapsibleTrigger>
-        <TraceCollapsibleContent>
-          <div mix={codeBlock({ size: 'sm' })}>
-            <CodeBlockContent wrap mix={traceOutputStyles}>
-              {traceOutput}
-            </CodeBlockContent>
+    <div mix={trace()}>
+      <collapsible.Context defaultOpen>
+        <div>
+          <button mix={[trace.trigger(), collapsible.trigger()]}>
+            <span mix={trace.line()}>
+              <span mix={trace.icon()}>
+                <TerminalIcon />
+              </span>
+              <span mix={trace.title()}>Ran node --version</span>
+            </span>
+          </button>
+          <div mix={[trace.content(), collapsible.panel()]}>
+            <div mix={codeBlock({ size: 'sm' })}>
+              <CodeBlockContent wrap mix={traceOutputStyles}>
+                {traceOutput}
+              </CodeBlockContent>
+            </div>
           </div>
-        </TraceCollapsibleContent>
-      </TraceCollapsible>
-      <TraceCollapsible defaultOpen>
-        <TraceCollapsibleTrigger>
-          <TraceLine status="error">
-            <TraceIcon>
-              <TerminalIcon />
-            </TraceIcon>
-            <TraceTitle>Failed to run bun run dev</TraceTitle>
-          </TraceLine>
-        </TraceCollapsibleTrigger>
-        <TraceCollapsibleContent>
-          <div mix={codeBlock({ variant: 'destructive', size: 'sm' })}>
-            <CodeBlockContent wrap mix={traceOutputStyles}>
-              {traceError}
-            </CodeBlockContent>
+        </div>
+      </collapsible.Context>
+      <collapsible.Context defaultOpen>
+        <div>
+          <button mix={[trace.trigger(), collapsible.trigger()]}>
+            <span mix={trace.line({ status: 'error' })}>
+              <span mix={trace.icon()}>
+                <TerminalIcon />
+              </span>
+              <span mix={trace.title()}>Failed to run bun run dev</span>
+              <span mix={trace.status()}>{traceStatusWords('error')}</span>
+            </span>
+          </button>
+          <div mix={[trace.content(), collapsible.panel()]}>
+            <div mix={codeBlock({ variant: 'destructive', size: 'sm' })}>
+              <CodeBlockContent wrap mix={traceOutputStyles}>
+                {traceError}
+              </CodeBlockContent>
+            </div>
           </div>
-        </TraceCollapsibleContent>
-      </TraceCollapsible>
-    </Trace>
+        </div>
+      </collapsible.Context>
+    </div>
   )
 })
 

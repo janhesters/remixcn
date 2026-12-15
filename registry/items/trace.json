@@ -2,7 +2,7 @@
   "name": "trace",
   "type": "registry:ui",
   "title": "Trace",
-  "description": "Lines for the steps an agent takes, with running, failed and pending states, rows that expand on Collapsible, link and dialog rows, and an option that announces changes of status.",
-  "registryDependencies": ["@remixcn/collapsible", "@remixcn/disclosure", "@remixcn/icons", "@remixcn/state", "@remixcn/styles", "@remixcn/theme"],
+  "description": "Mixins for the steps an agent takes: a list, lines with running, failed and pending states, and a row trigger and detail that expand on Collapsible, with an option that announces changes of status.",
+  "registryDependencies": ["@remixcn/theme", "@remixcn/trace-mixins"],
   "files": [{ "path": "registry/ui/trace.tsx", "type": "registry:ui", "target": "@ui/trace.tsx" }]
 }

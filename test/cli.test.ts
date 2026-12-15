@@ -811,6 +811,9 @@ describe('the packed remixcn executable', () => {
           'components/queue.tsx',
           'components/subagent.tsx',
           'components/ui/trace.tsx',
+          'components/ui/collapsible.tsx',
+          'lib/announce.tsx',
+          'lib/trace-mixins.tsx',
         ]) {
           assert.ok(added.stdout.includes(`app/ui/public/${file}`), added.stdout)
         }
@@ -1218,7 +1221,7 @@ describe('the packed remixcn executable', () => {
         let components = join(app, 'app/ui/public/components')
         for (let file of ['terminal.tsx', 'test-results.tsx']) {
           let source = readFileSync(join(components, file), 'utf8')
-          assert.match(source, /import \{[^}]*Trace[^}]*\} from '\.\/ui\/trace\.tsx'/, file)
+          assert.match(source, /import \{ trace\b[^}]*\} from '\.\/ui\/trace\.tsx'/, file)
           assert.match(source, /import \{ codeBlock, CodeBlockContent \} from '\.\/ui\/code-block\.tsx'/, file)
           assert.doesNotMatch(source, /#remixcn\//, file)
         }

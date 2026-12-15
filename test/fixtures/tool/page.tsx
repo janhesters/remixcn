@@ -10,7 +10,7 @@ import { Confirmation, ConfirmationDemo, ConfirmationStates } from '../../../reg
 import { StackTrace, StackTraceDemo, StackTraceFrames } from '../../../registry/examples/stack-trace.tsx'
 import { Tool, ToolDemo, ToolInputOutput, ToolStates } from '../../../registry/examples/tool.tsx'
 import { DecisionLog, StackTraceLong } from './islands.tsx'
-import { Trace } from '#remixcn/ui/trace.tsx'
+import { trace } from '#remixcn/ui/trace.tsx'
 
 interface ScriptEntry {
   href: string
@@ -174,14 +174,14 @@ function ThemePanel(handle: Handle<{ theme: 'light' | 'dark' }>) {
 function ServerOnly() {
   return () => (
     <div mix={serverOnlyStyles}>
-      <Trace>
+      <div mix={trace()}>
         <Tool part={{ id: 'build', state: 'input-available', action: 'bun run build' }} streaming />
         <Tool
           defaultOpen
           part={{ id: 'node', state: 'output-available', action: 'node --version', output: 'v24.18.0' }}
         />
         <StackTrace stack={'TypeError: total is undefined\n    at formatInvoice (app/lib/billing.ts:42:31)'} />
-      </Trace>
+      </div>
       <Confirmation approvalId="server-only" title="Run rm -rf dist?" />
     </div>
   )

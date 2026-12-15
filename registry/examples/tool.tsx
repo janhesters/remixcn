@@ -10,16 +10,9 @@ import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { bubble } from '#remixcn/ui/bubble.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { codeBlock, CodeBlockContent } from '#remixcn/ui/code-block.tsx'
+import { collapsible } from '#remixcn/ui/collapsible.tsx'
 import { message } from '#remixcn/ui/message.tsx'
-import {
-  Trace,
-  TraceCollapsible,
-  TraceCollapsibleContent,
-  TraceCollapsibleTrigger,
-  TraceIcon,
-  TraceLine,
-  TraceTitle,
-} from '#remixcn/ui/trace.tsx'
+import { trace, traceStatusWords } from '#remixcn/ui/trace.tsx'
 import type { TraceStatus } from '#remixcn/ui/trace.tsx'
 
 /** The states of a tool call, with the AI SDK's names for its tool parts. */
@@ -135,7 +128,7 @@ export interface ToolProps extends ToolViewOptions {
   defaultOpen?: boolean
   /** Opens or closes the row's detail from your state. Listen for CollapsibleChangeEvent to follow the reader. */
   open?: boolean
-  /** Mixins for the row: a TraceCollapsible, or a TraceLine when there's nothing to show. */
+  /** Mixins for the row's element, or its line when there's nothing to show. */
   mix?: MixValue
 }
 
@@ -211,12 +204,13 @@ export function Tool(handle: Handle<ToolProps>) {
 
     let plain = input === undefined && result === undefined && shown === undefined
     let line = (
-      <TraceLine data-tool-state={part.state} status={view.status} mix={plain ? mix : undefined}>
-        <TraceIcon>{icon ?? <ToolIcon />}</TraceIcon>
-        <TraceTitle>
+      <span data-tool-state={part.state} mix={[trace.line({ status: view.status }), plain ? mix : undefined]}>
+        <span mix={trace.icon()}>{icon ?? <ToolIcon />}</span>
+        <span mix={trace.title()}>
           {words[view.verb]} {part.action}
-        </TraceTitle>
-      </TraceLine>
+        </span>
+        <span mix={trace.status()}>{traceStatusWords(view.status)}</span>
+      </span>
     )
     if (plain) return line
 
@@ -224,23 +218,21 @@ export function Tool(handle: Handle<ToolProps>) {
     let failed = view.result === 'error'
 
     return (
-      <TraceCollapsible
-        {...(open === undefined ? {} : { open })}
-        {...(defaultOpen === undefined ? {} : { defaultOpen })}
-        mix={mix}
-      >
-        <TraceCollapsibleTrigger>{line}</TraceCollapsibleTrigger>
-        <TraceCollapsibleContent mix={detailStyles}>
-          {input === undefined ? null : <ToolCode label={both ? names.input : undefined}>{input}</ToolCode>}
-          {shown !== undefined ? (
-            shown
-          ) : result === undefined ? null : (
-            <ToolCode label={both ? (failed ? names.error : names.output) : undefined} failed={failed}>
-              {result}
-            </ToolCode>
-          )}
-        </TraceCollapsibleContent>
-      </TraceCollapsible>
+      <collapsible.Context open={open} defaultOpen={defaultOpen}>
+        <div mix={mix}>
+          <button mix={[trace.trigger(), collapsible.trigger()]}>{line}</button>
+          <div mix={[trace.content(), detailStyles, collapsible.panel()]}>
+            {input === undefined ? null : <ToolCode label={both ? names.input : undefined}>{input}</ToolCode>}
+            {shown !== undefined ? (
+              shown
+            ) : result === undefined ? null : (
+              <ToolCode label={both ? (failed ? names.error : names.output) : undefined} failed={failed}>
+                {result}
+              </ToolCode>
+            )}
+          </div>
+        </div>
+      </collapsible.Context>
     )
   }
 }
@@ -266,7 +258,7 @@ const replayStyles = css({ marginBlockStart: 'auto', alignSelf: 'flex-start' })
 /** Every state of a call, side by side, with invented commands. */
 export const ToolStates = clientEntry(import.meta.url, function ToolStates() {
   return () => (
-    <Trace mix={widthStyles}>
+    <div mix={[trace(), widthStyles]}>
       <Tool
         part={{
           id: 'status',
@@ -287,14 +279,14 @@ export const ToolStates = clientEntry(import.meta.url, function ToolStates() {
       <Tool part={{ id: 'test', state: 'input-available', action: 'bun run test' }} streaming />
       <Tool part={{ id: 'deploy', state: 'approval-requested', action: 'bun run deploy:preview' }} />
       <Tool part={{ id: 'format', state: 'input-available', action: 'bun run format' }} waiting />
-    </Trace>
+    </div>
   )
 })
 
 /** A call with its input and result in one row, open from the start. */
 export const ToolInputOutput = clientEntry(import.meta.url, function ToolInputOutput() {
   return () => (
-    <Trace mix={widthStyles}>
+    <div mix={[trace(), widthStyles]}>
       <Tool
         defaultOpen
         part={{
@@ -306,7 +298,7 @@ export const ToolInputOutput = clientEntry(import.meta.url, function ToolInputOu
         }}
         verbs={{ done: 'Called' }}
       />
-    </Trace>
+    </div>
   )
 })
 
@@ -396,11 +388,11 @@ export const ToolDemo = clientEntry(import.meta.url, function ToolDemo(handle: H
         {started > 0 ? (
           <div mix={message()}>
             <div mix={[message.content(), answerStyles]}>
-              <Trace announce>
+              <div mix={trace({ announce: true })}>
                 {demoCalls.slice(0, started).map((call, index) => (
                   <Tool key={call.id} part={partAt(index)} streaming={busy} />
                 ))}
-              </Trace>
+              </div>
               {answered ? <p>{demoAnswer}</p> : null}
             </div>
           </div>

@@ -3,26 +3,17 @@
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { clientEntry, css, on, ref } from 'remix/component'
-import type { Handle } from 'remix/component'
+import type { Handle, Props } from 'remix/component'
 
 import { CircleAlertIcon, CircleCheckIcon, Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { badge } from '#remixcn/ui/badge.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { codeBlock, CodeBlockContent } from '#remixcn/ui/code-block.tsx'
-import { onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
+import { collapsible, onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
 import { Spinner } from '#remixcn/ui/spinner.tsx'
-import {
-  Trace,
-  TraceCollapsible,
-  TraceCollapsibleContent,
-  TraceCollapsibleTrigger,
-  TraceDescription,
-  TraceIcon,
-  TraceLine,
-  TraceTitle,
-} from '#remixcn/ui/trace.tsx'
-import type { TraceLineProps, TraceProps, TraceStatus } from '#remixcn/ui/trace.tsx'
+import { announceTrace, trace, traceStatusWords } from '#remixcn/ui/trace.tsx'
+import type { TraceOptions, TraceStatus } from '#remixcn/ui/trace.tsx'
 
 // A subagent run: work the agent hands to another agent, with the tool
 // calls it made, the runs it handed on in turn, and what it found.
@@ -91,7 +82,7 @@ function StatusIcon(handle: Handle<{ status: SubagentStatus }>) {
     let { status } = handle.props
 
     return (
-      <TraceIcon>
+      <span mix={trace.icon()}>
         {status === 'running' ? (
           <Spinner decorative />
         ) : status === 'error' ? (
@@ -101,15 +92,18 @@ function StatusIcon(handle: Handle<{ status: SubagentStatus }>) {
         ) : (
           <CircleCheckIcon />
         )}
-      </TraceIcon>
+      </span>
     )
   }
 }
 
-/** Calls back for the row's own change only: a nested row's change event bubbles through it too. */
+/**
+ * Calls back for the row's own change only, which its trigger or its panel
+ * announces: a nested row's change bubbles through the row too.
+ */
 function onOwnChange(handler: (open: boolean) => void) {
   return onCollapsibleChange((event) => {
-    if (event.target === event.currentTarget) handler(event.open)
+    if ((event.target as Node).parentNode === event.currentTarget) handler(event.open)
   })
 }
 
@@ -151,8 +145,7 @@ function createLineAnnouncer<props>(handle: Handle<props>) {
   function rendered(status: SubagentStatus, row: boolean) {
     let replaced = last !== undefined && last.row !== row && last.status !== status
     last = { status, row }
-    let announce = replaced ? handle.context.get(Trace)?.announce : undefined
-    if (announce) handle.queueTask(() => line && announce(spokenText(line)))
+    if (replaced) handle.queueTask(() => line && announceTrace(line, spokenText(line)))
   }
 
   return { lineRef, rendered }
@@ -163,7 +156,7 @@ interface StatusLineProps {
   status: SubagentStatus
   description?: string
   cancelledLabel: string
-  mix?: TraceLineProps['mix']
+  mix?: Props<'span'>['mix']
 }
 
 function StatusLine(handle: Handle<StatusLineProps>) {
@@ -171,12 +164,13 @@ function StatusLine(handle: Handle<StatusLineProps>) {
     let { title, status, description, cancelledLabel, mix } = handle.props
 
     return (
-      <TraceLine status={traceStatus(status)} data-subagent-status={status} mix={mix}>
+      <span data-subagent-status={status} mix={[trace.line({ status: traceStatus(status) }), mix]}>
         <StatusIcon status={status} />
-        <TraceTitle>{title}</TraceTitle>
-        {status === 'cancelled' ? <TraceDescription>{` ${cancelledLabel}`}</TraceDescription> : null}
-        {description ? <TraceDescription>{` ${description}`}</TraceDescription> : null}
-      </TraceLine>
+        <span mix={trace.title()}>{title}</span>
+        {status === 'cancelled' ? <span mix={trace.description()}>{` ${cancelledLabel}`}</span> : null}
+        {description ? <span mix={trace.description()}>{` ${description}`}</span> : null}
+        <span mix={trace.status()}>{traceStatusWords(traceStatus(status))}</span>
+      </span>
     )
   }
 }
@@ -201,16 +195,18 @@ export function SubagentToolCallLine(handle: Handle<SubagentToolCallLineProps>) 
     if (call.output === undefined) return line
 
     return (
-      <TraceCollapsible>
-        <TraceCollapsibleTrigger>{line}</TraceCollapsibleTrigger>
-        <TraceCollapsibleContent>
-          <div mix={codeBlock({ variant: call.status === 'error' ? 'destructive' : 'default', size: 'sm' })}>
-            <CodeBlockContent wrap mix={outputStyles}>
-              {call.output}
-            </CodeBlockContent>
+      <collapsible.Context>
+        <div>
+          <button mix={[trace.trigger(), collapsible.trigger()]}>{line}</button>
+          <div mix={[trace.content(), collapsible.panel()]}>
+            <div mix={codeBlock({ variant: call.status === 'error' ? 'destructive' : 'default', size: 'sm' })}>
+              <CodeBlockContent wrap mix={outputStyles}>
+                {call.output}
+              </CodeBlockContent>
+            </div>
           </div>
-        </TraceCollapsibleContent>
-      </TraceCollapsible>
+        </div>
+      </collapsible.Context>
     )
   }
 }
@@ -256,48 +252,49 @@ export function Subagent(handle: Handle<SubagentProps>) {
     if (!row) return line
 
     return (
-      <TraceCollapsible
-        data-subagent={run.id}
-        open={open ?? chosen ?? defaultOpen}
-        mix={onOwnChange((next) => {
-          onOpenChange?.(next, run.id)
-          if (handle.props.open !== undefined) return
-          chosen = next
-          void handle.update()
-        })}
-      >
-        <TraceCollapsibleTrigger>{line}</TraceCollapsibleTrigger>
-        <TraceCollapsibleContent mix={contentStyles}>
-          {details ? (
-            <div mix={badgesStyles}>
-              {run.model ? <span mix={badge({ variant: 'secondary' })}>{run.model}</span> : null}
-              {(run.tools ?? []).map((tool) => (
-                <span key={tool} mix={[badge({ variant: 'outline' }), toolBadgeStyles]}>
-                  {tool}
-                </span>
-              ))}
-            </div>
-          ) : null}
-          {run.task ? <p>{run.task}</p> : null}
-          {steps.length > 0 ? (
-            <Trace>
-              {steps.map((step) =>
-                step.type === 'subagent' ? (
-                  <Subagent key={step.id} run={step} onOpenChange={onOpenChange} cancelledLabel={cancelledLabel} />
-                ) : (
-                  <SubagentToolCallLine key={step.id} call={step} cancelledLabel={cancelledLabel} />
-                ),
-              )}
-            </Trace>
-          ) : null}
-          {run.result ? <p>{run.result}</p> : null}
-        </TraceCollapsibleContent>
-      </TraceCollapsible>
+      <collapsible.Context open={open ?? chosen ?? defaultOpen}>
+        <div
+          data-subagent={run.id}
+          mix={onOwnChange((next) => {
+            onOpenChange?.(next, run.id)
+            if (handle.props.open !== undefined) return
+            chosen = next
+            void handle.update()
+          })}
+        >
+          <button mix={[trace.trigger(), collapsible.trigger()]}>{line}</button>
+          <div mix={[trace.content(), contentStyles, collapsible.panel()]}>
+            {details ? (
+              <div mix={badgesStyles}>
+                {run.model ? <span mix={badge({ variant: 'secondary' })}>{run.model}</span> : null}
+                {(run.tools ?? []).map((tool) => (
+                  <span key={tool} mix={[badge({ variant: 'outline' }), toolBadgeStyles]}>
+                    {tool}
+                  </span>
+                ))}
+              </div>
+            ) : null}
+            {run.task ? <p>{run.task}</p> : null}
+            {steps.length > 0 ? (
+              <div mix={trace()}>
+                {steps.map((step) =>
+                  step.type === 'subagent' ? (
+                    <Subagent key={step.id} run={step} onOpenChange={onOpenChange} cancelledLabel={cancelledLabel} />
+                  ) : (
+                    <SubagentToolCallLine key={step.id} call={step} cancelledLabel={cancelledLabel} />
+                  ),
+                )}
+              </div>
+            ) : null}
+            {run.result ? <p>{run.result}</p> : null}
+          </div>
+        </div>
+      </collapsible.Context>
     )
   }
 }
 
-export interface SubagentListProps extends Omit<TraceProps, 'children'> {
+export interface SubagentListProps extends Omit<Props<'div'>, 'children'>, TraceOptions {
   runs: SubagentRun[]
   /** Called when the reader opens or closes a run, nested ones too, with the run's ID. */
   onOpenChange?: (open: boolean, id: string) => void
@@ -311,14 +308,14 @@ export interface SubagentListProps extends Omit<TraceProps, 'children'> {
  */
 export function SubagentList(handle: Handle<SubagentListProps>) {
   return () => {
-    let { runs, onOpenChange, cancelledLabel, ...props } = handle.props
+    let { runs, onOpenChange, cancelledLabel, announce, mix, ...props } = handle.props
 
     return (
-      <Trace {...props}>
+      <div {...props} mix={[trace({ announce }), mix]}>
         {runs.map((run) => (
           <Subagent key={run.id} run={run} onOpenChange={onOpenChange} cancelledLabel={cancelledLabel} />
         ))}
-      </Trace>
+      </div>
     )
   }
 }

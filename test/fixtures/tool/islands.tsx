@@ -5,7 +5,7 @@ import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { button } from '#remixcn/ui/button.tsx'
-import { Trace } from '#remixcn/ui/trace.tsx'
+import { trace } from '#remixcn/ui/trace.tsx'
 import { Confirmation } from '#remixcn/components/confirmation.tsx'
 import type { ConfirmationDecision } from '#remixcn/components/confirmation.tsx'
 import { StackTrace } from '#remixcn/components/stack-trace.tsx'
@@ -68,8 +68,8 @@ const longStack = `RangeError: The invoice export for customer-account-with-an-e
 /** A stack whose message, function names and paths are all long. */
 export const StackTraceLong = clientEntry(import.meta.url, function StackTraceLong() {
   return () => (
-    <Trace mix={widthStyles}>
+    <div mix={[trace(), widthStyles]}>
       <StackTrace stack={longStack} defaultOpen frameHref={(frame) => (frame.file ? `#${frame.file}` : undefined)} />
-    </Trace>
+    </div>
   )
 })

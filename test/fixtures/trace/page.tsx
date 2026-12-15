@@ -25,14 +25,8 @@ import {
   TraceTurn,
 } from '../../../registry/examples/trace-example.tsx'
 import { TraceLongContent } from './islands.tsx'
-import {
-  Trace,
-  TraceCollapsible,
-  TraceCollapsibleContent,
-  TraceCollapsibleTrigger,
-  TraceLine,
-  TraceTitle,
-} from '#remixcn/ui/trace.tsx'
+import { collapsible } from '#remixcn/ui/collapsible.tsx'
+import { trace, traceStatusWords } from '#remixcn/ui/trace.tsx'
 
 interface ScriptEntry {
   href: string
@@ -196,27 +190,33 @@ function ThemePanel(handle: Handle<{ theme: 'light' | 'dark' }>) {
 /** Rows the page renders outside any client entry, so no code of theirs runs in the browser. */
 function ServerOnly() {
   return () => (
-    <Trace>
-      <TraceLine status="running">
-        <TraceTitle>Running pnpm build</TraceTitle>
-      </TraceLine>
-      <TraceCollapsible defaultOpen>
-        <TraceCollapsibleTrigger>
-          <TraceLine>
-            <TraceTitle>Ran node --version</TraceTitle>
-          </TraceLine>
-        </TraceCollapsibleTrigger>
-        <TraceCollapsibleContent>v24.18.0</TraceCollapsibleContent>
-      </TraceCollapsible>
-      <TraceCollapsible>
-        <TraceCollapsibleTrigger>
-          <TraceLine status="error">
-            <TraceTitle>Failed to run pnpm --version</TraceTitle>
-          </TraceLine>
-        </TraceCollapsibleTrigger>
-        <TraceCollapsibleContent>command not found: pnpm</TraceCollapsibleContent>
-      </TraceCollapsible>
-    </Trace>
+    <div mix={trace()}>
+      <span mix={trace.line({ status: 'running' })}>
+        <span mix={trace.title()}>Running pnpm build</span>
+        <span mix={trace.status()}>{traceStatusWords('running')}</span>
+      </span>
+      <collapsible.Context defaultOpen>
+        <div>
+          <button mix={[trace.trigger(), collapsible.trigger()]}>
+            <span mix={trace.line()}>
+              <span mix={trace.title()}>Ran node --version</span>
+            </span>
+          </button>
+          <div mix={[trace.content(), collapsible.panel()]}>v24.18.0</div>
+        </div>
+      </collapsible.Context>
+      <collapsible.Context>
+        <div>
+          <button mix={[trace.trigger(), collapsible.trigger()]}>
+            <span mix={trace.line({ status: 'error' })}>
+              <span mix={trace.title()}>Failed to run pnpm --version</span>
+              <span mix={trace.status()}>{traceStatusWords('error')}</span>
+            </span>
+          </button>
+          <div mix={[trace.content(), collapsible.panel()]}>command not found: pnpm</div>
+        </div>
+      </collapsible.Context>
+    </div>
   )
 }
 

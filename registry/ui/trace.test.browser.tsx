@@ -5,29 +5,26 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
-import { onCollapsibleChange } from './collapsible.tsx'
-import {
-  Trace,
-  TraceCollapsible,
-  TraceCollapsibleContent,
-  TraceCollapsibleTrigger,
-  TraceDescription,
-  TraceIcon,
-  TraceLine,
-  TraceTitle,
-} from './trace.tsx'
+import { mountMixins, serverHtml } from '../../test/mixin-mount.tsx'
+
+import { collapsible, onCollapsibleChange } from './collapsible.tsx'
+import { announceTrace, trace, traceStatusWords } from './trace.tsx'
 import type { TraceStatus } from './trace.tsx'
 
 // Browser tests run without theme.css, so the container sets the tokens the
 // tests measure. Without --duration-normal, panels move in 0s, as with
 // reduced motion.
+const tokens = {
+  '--muted-foreground': 'rgb(100, 100, 100)',
+  '--foreground': 'rgb(0, 0, 0)',
+  '--destructive': 'rgb(200, 0, 0)',
+  '--border': 'rgb(220, 220, 220)',
+  '--spacing': '0.25rem',
+}
+
 function mount(t: TestContext, node: RemixNode) {
   let container = document.createElement('div')
-  container.style.setProperty('--muted-foreground', 'rgb(100, 100, 100)')
-  container.style.setProperty('--foreground', 'rgb(0, 0, 0)')
-  container.style.setProperty('--destructive', 'rgb(200, 0, 0)')
-  container.style.setProperty('--border', 'rgb(220, 220, 220)')
-  container.style.setProperty('--spacing', '0.25rem')
+  for (let [name, value] of Object.entries(tokens)) container.style.setProperty(name, value)
   document.body.append(container)
 
   let result = render(node, { container })
@@ -46,16 +43,15 @@ async function settle(act: (fn: () => unknown) => Promise<void>) {
   }
 }
 
-function slot(root: ParentNode, name: string) {
-  return root.querySelector(`[data-slot="${name}"]`) as HTMLElement
+/** Waits for the list's live region: the changes of a render gather in a microtask, then the announcer writes in a task. */
+async function spoken(act: (fn: () => unknown) => Promise<void>) {
+  for (let i = 0; i < 2; i++) {
+    await act(() => new Promise((resolve) => setTimeout(resolve)))
+  }
 }
 
-/** The angle of an element's rotation in whole degrees, from its computed transform. */
-function rotation(element: Element) {
-  let transform = getComputedStyle(element).transform
-  if (transform === 'none') return 0
-  let matrix = new DOMMatrix(transform)
-  return Math.round((Math.atan2(matrix.b, matrix.a) * 180) / Math.PI)
+function slot(root: ParentNode, name: string) {
+  return root.querySelector(`[data-slot="${name}"]`) as HTMLElement
 }
 
 function button(root: ParentNode, name: string) {
@@ -64,47 +60,320 @@ function button(root: ParentNode, name: string) {
   return found
 }
 
-/** A step whose status its owner changes, the way a streaming tool call does. */
-function Step(handle: Handle<{ status?: TraceStatus; title: string }>) {
-  return () => (
-    <TraceLine status={handle.props.status}>
-      <TraceIcon>
-        <svg />
-      </TraceIcon>
-      <TraceTitle>{handle.props.title}</TraceTitle>
-    </TraceLine>
-  )
+/** The chevron's turn, in whole degrees, from the trigger's ::after. */
+function chevronTurn(trigger: Element) {
+  let rotate = getComputedStyle(trigger, '::after').rotate
+  return rotate === 'none' ? 0 : Math.round(parseFloat(rotate))
 }
 
-describe('Trace in the browser', () => {
-  it('opens and closes a row from its trigger, and turns its chevron', async (t) => {
+/** A step whose status its owner changes, the way a streaming tool call does. */
+function Step(handle: Handle<{ status?: TraceStatus; title: string; statusLabel?: string }>) {
+  return () => {
+    let { status, title, statusLabel } = handle.props
+    return (
+      <span mix={trace.line({ status })}>
+        <span mix={trace.icon()}>
+          <svg />
+        </span>
+        <span mix={trace.title()}>{title}</span>
+        <span mix={trace.status()}>{traceStatusWords(status, statusLabel)}</span>
+      </span>
+    )
+  }
+}
+
+/** A row that expands, as the caller writes it: a Context around its trigger and its detail. */
+function Row(
+  handle: Handle<{ title: string; children?: RemixNode; defaultOpen?: boolean; open?: boolean; name?: string }>,
+) {
+  return () => {
+    let { title, children, defaultOpen, open, name } = handle.props
+    return (
+      <collapsible.Context defaultOpen={defaultOpen} open={open}>
+        <div data-name={name}>
+          <button mix={[trace.trigger(), collapsible.trigger()]}>
+            <span mix={trace.line()}>
+              <span mix={trace.title()}>{title}</span>
+            </span>
+          </button>
+          <div mix={[trace.content(), collapsible.panel()]}>{children}</div>
+        </div>
+      </collapsible.Context>
+    )
+  }
+}
+
+describe('trace() on plain elements', () => {
+  it('hydrates the server HTML of a list and a line as it is, and adds a live region only to a list that announces', async (t) => {
+    let element = (
+      <div mix={trace({ announce: true })}>
+        <span mix={trace.line({ status: 'running' })}>
+          <span mix={trace.title()}>Running pnpm build</span>
+          <span mix={trace.status()}>{traceStatusWords('running')}</span>
+        </span>
+      </div>
+    )
+    let html = await serverHtml(element)
+    let mount = await mountMixins(t, element, { server: true })
+    let region = slot(mount.element, 'trace-announcer')
+
+    assert.ok(!html.includes('trace-announcer'), 'the server writes no region')
+    assert.equal(mount.element.dataset.slot, 'trace')
+    assert.equal(slot(mount.element, 'trace-line').dataset.status, 'running')
+    assert.equal(region.getAttribute('role'), 'status')
+    assert.equal(region.getAttribute('aria-live'), 'polite')
+    assert.equal(region.getAttribute('aria-atomic'), 'true')
+    assert.equal(region.textContent, '', 'nothing is read when the page loads')
+    assert.equal(getComputedStyle(region).position, 'absolute')
+    assert.ok(region.getBoundingClientRect().width <= 1)
+  })
+
+  it('takes its region away when announce turns off or the list goes, and adds it back when it turns on', async (t) => {
+    let line = (
+      <span mix={trace.line()}>
+        <span mix={trace.title()}>Ran pnpm install</span>
+      </span>
+    )
+    let mount = await mountMixins(t, <div mix={trace({ announce: true })}>{line}</div>)
+    let list = mount.element
+
+    await mount.update({ element: <div mix={trace({ announce: false })}>{line}</div> })
+    assert.equal(slot(list, 'trace-announcer'), null)
+
+    await mount.update({ element: <div mix={trace({ announce: true })}>{line}</div> })
+    let region = slot(list, 'trace-announcer')
+    assert.ok(region)
+
+    await mount.unmount()
+    assert.equal(region.isConnected, false)
+  })
+
+  it('reads a line that changes its status once it renders, and never its first status', async (t) => {
+    let heard: string[] = []
+    let list = (status?: TraceStatus) => (
+      <div mix={trace({ announce: true })}>
+        <span mix={trace.line({ status })}>
+          <span mix={trace.title()}>pnpm lint</span>
+          <span mix={trace.status()}>{traceStatusWords(status)}</span>
+        </span>
+      </div>
+    )
+    let hear = (event: Event) => heard.push(event.type)
+    document.addEventListener('remixcn:trace-status', hear)
+    t.after(() => document.removeEventListener('remixcn:trace-status', hear))
+    let mount = await mountMixins(t, list('running'))
+    let region = slot(mount.element, 'trace-announcer')
+
+    await spoken(mount.act)
+    assert.equal(region.textContent, '')
+
+    await mount.update({ element: list('error') })
+    await spoken(mount.act)
+    assert.equal(region.textContent, 'pnpm lint (failed)')
+    assert.deepEqual(heard, [], 'the list that announces keeps the change to itself')
+
+    region.textContent = ''
+    await mount.update({ element: list('error') })
+    await spoken(mount.act)
+    assert.equal(region.textContent, '', 'the same status renders again without a change')
+  })
+
+  it('gives a row its status with trace({ status }), for its lines that set none, and reads its changes', async (t) => {
+    let row = (status?: TraceStatus) => (
+      <div mix={trace({ status })}>
+        <collapsible.Context id="search" defaultOpen>
+          <button mix={[trace.trigger(), collapsible.trigger()]}>
+            <span mix={trace.line()}>
+              <span mix={trace.icon()}>
+                <svg />
+              </span>
+              <span mix={trace.title()}>Searching the web</span>
+              <span mix={trace.status()}>{traceStatusWords(status)}</span>
+            </span>
+          </button>
+          <div mix={[trace.content(), collapsible.panel()]}>
+            <div mix={trace()}>
+              <span mix={trace.line()}>
+                <span mix={trace.title()}>Read example.com</span>
+              </span>
+            </div>
+          </div>
+        </collapsible.Context>
+      </div>
+    )
+    let mount = await mountMixins(t, row('running'), {
+      within: (element) => (
+        <div style={tokens}>
+          <div mix={trace({ announce: true })}>{element}</div>
+        </div>
+      ),
+      server: true,
+    })
+    let element = mount.element
+    let [own, nested] = [...element.querySelectorAll('[data-slot="trace-line"]')] as HTMLElement[]
+    let trigger = slot(element, 'trace-trigger')
+    let panel = slot(element, 'trace-content')
+    let region = slot(element.parentElement!, 'trace-announcer')
+    let shimmering = (line: HTMLElement) => getComputedStyle(slot(line, 'trace-title')).animationName !== 'none'
+
+    assert.equal(element.dataset.slot, 'trace')
+    assert.equal(element.dataset.status, 'running')
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      assert.ok(shimmering(own), "the row's line runs")
+    }
+    assert.ok(!shimmering(nested), 'a line of the list in its detail keeps its own state')
+    assert.equal(getComputedStyle(panel).marginTop, '0px')
+    assert.equal(
+      Math.round(panel.getBoundingClientRect().top - trigger.getBoundingClientRect().bottom),
+      8,
+      "the row's gap stands in for the detail's top margin",
+    )
+    await spoken(mount.act)
+    assert.equal(region.textContent, '', 'its first status is never read')
+
+    await mount.update({ element: row('error') })
+    await spoken(mount.act)
+    assert.equal(region.textContent, 'Searching the web (failed)')
+    assert.notEqual(getComputedStyle(own).color, 'rgb(100, 100, 100)')
+    assert.notEqual(getComputedStyle(trigger).color, 'rgb(100, 100, 100)')
+    assert.equal(getComputedStyle(nested).color, 'rgb(100, 100, 100)')
+
+    await mount.update({ element: row('pending') })
+    assert.equal(getComputedStyle(slot(own, 'trace-icon')).opacity, '0.6')
+
+    await mount.update({ element: row() })
+    await spoken(mount.act)
+    assert.equal(region.textContent, 'Searching the web')
+    assert.ok(!('status' in element.dataset))
+  })
+
+  it("reads a row's status change from a trigger that holds only its text, as the ticket's markup writes it", async (t) => {
+    let row = (status: TraceStatus) => (
+      <div mix={trace({ status })}>
+        <collapsible.Context>
+          <button mix={[trace.trigger(), collapsible.trigger()]}>Searching the web</button>
+          <div mix={[trace.content(), collapsible.panel()]}>Read example.com</div>
+        </collapsible.Context>
+      </div>
+    )
+    let mount = await mountMixins(t, row('running'), {
+      within: (element) => (
+        <div style={tokens}>
+          <div mix={trace({ announce: true })}>{element}</div>
+        </div>
+      ),
+      server: true,
+    })
+    let region = slot(mount.element.parentElement!, 'trace-announcer')
+
+    await spoken(mount.act)
+    assert.equal(region.textContent, '')
+
+    await mount.update({ element: row('error') })
+    await spoken(mount.act)
+    assert.equal(region.textContent, 'Searching the web (failed)')
+    assert.notEqual(getComputedStyle(slot(mount.element, 'trace-trigger')).color, 'rgb(100, 100, 100)')
+  })
+
+  it('lets a line announce through the list around it with announceTrace, and says nothing without one', async (t) => {
+    let mount = await mountMixins(
+      t,
+      <div mix={trace({ announce: true })}>
+        <span mix={trace.line()}>
+          <span mix={trace.title()}>Ran the tests</span>
+        </span>
+      </div>,
+    )
+    let lone = document.createElement('span')
+    document.body.append(lone)
+    t.after(() => lone.remove())
+
+    announceTrace(slot(mount.element, 'trace-line'), 'Ran the tests (passed)')
+    announceTrace(lone, 'Nobody hears this')
+    await spoken(mount.act)
+
+    assert.equal(slot(mount.element, 'trace-announcer').textContent, 'Ran the tests (passed)')
+  })
+
+  it('makes a plain button a row trigger beside collapsible.trigger(), and turns its chevron down while open', async (t) => {
+    let mount = await mountMixins<HTMLButtonElement>(
+      t,
+      <button mix={[trace.trigger(), collapsible.trigger()]}>
+        <span mix={trace.line()}>
+          <span mix={trace.title()}>Ran node --version</span>
+        </span>
+      </button>,
+      { within: (element) => <collapsible.Context id="node">{element}</collapsible.Context>, server: true },
+    )
+    let trigger = mount.element
+
+    assert.equal(trigger.dataset.slot, 'trace-trigger')
+    assert.equal(trigger.type, 'button')
+    assert.equal(getComputedStyle(trigger, '::after').width, '16px')
+    assert.equal(chevronTurn(trigger), -90)
+
+    await mount.act(() => trigger.click())
+    assert.equal(trigger.getAttribute('aria-expanded'), 'true')
+    assert.equal(chevronTurn(trigger), 0)
+  })
+
+  it('keeps a row closed when a click handler of the caller before collapsible.trigger() cancels it', async (t) => {
+    let mount = await mountMixins<HTMLButtonElement>(
+      t,
+      <button mix={[trace.trigger(), on('click', (event) => event.preventDefault()), collapsible.trigger()]}>
+        Ran node --version
+      </button>,
+      { within: (element) => <collapsible.Context>{element}</collapsible.Context> },
+    )
+
+    await mount.act(() => mount.element.click())
+    assert.equal(mount.element.getAttribute('aria-expanded'), 'false')
+  })
+
+  it('makes a plain element the detail beside collapsible.panel(), whose margins close with it', async (t) => {
+    let spaced = (open: boolean) => (element: RemixNode) => (
+      <div style={{ '--spacing': '0.25rem', '--border': 'rgb(200, 200, 200)' }}>
+        <collapsible.Context open={open}>{element}</collapsible.Context>
+      </div>
+    )
+    let mount = await mountMixins(t, <div mix={[trace.content(), collapsible.panel()]}>v24.18.0</div>, {
+      within: spaced(true),
+      server: true,
+    })
+    let panel = mount.element
+    let style = getComputedStyle(panel)
+
+    assert.equal(panel.dataset.slot, 'trace-content')
+    assert.equal(style.marginTop, '8px')
+    assert.equal(style.borderInlineStartWidth, '1px')
+    assert.match(style.transitionProperty, /margin/)
+
+    await mount.update({ within: spaced(false) })
+    await settle(mount.act)
+    assert.equal(panel.hidden, true)
+    assert.equal(getComputedStyle(panel).marginTop, '0px')
+  })
+})
+
+describe('Trace rows in the browser', () => {
+  it('opens and closes a row from its trigger', async (t) => {
     let { container, act } = mount(
       t,
-      <Trace>
-        <TraceCollapsible>
-          <TraceCollapsibleTrigger>
-            <TraceLine>
-              <TraceTitle>Ran node --version</TraceTitle>
-            </TraceLine>
-          </TraceCollapsibleTrigger>
-          <TraceCollapsibleContent>v24.18.0</TraceCollapsibleContent>
-        </TraceCollapsible>
-      </Trace>,
+      <div mix={trace()}>
+        <Row title="Ran node --version">v24.18.0</Row>
+      </div>,
     )
-    let trigger = slot(container, 'trace-collapsible-trigger') as HTMLButtonElement
-    let chevron = trigger.lastElementChild!.querySelector('svg')!
+    let trigger = slot(container, 'trace-trigger') as HTMLButtonElement
 
-    assert.equal(rotation(chevron), 0)
     await act(() => trigger.click())
-
     assert.equal(trigger.getAttribute('aria-expanded'), 'true')
-    assert.equal(slot(container, 'trace-collapsible-content-inner').textContent, 'v24.18.0')
-    assert.equal(rotation(chevron), 90)
+    assert.equal(slot(container, 'trace-content').textContent, 'v24.18.0')
+    assert.equal(slot(container, 'trace-content').hidden, false)
 
     await act(() => trigger.click())
     await settle(act)
     assert.equal(trigger.getAttribute('aria-expanded'), 'false')
-    assert.equal(slot(container, 'trace-collapsible-content').hidden, true)
+    assert.equal(slot(container, 'trace-content').hidden, true)
   })
 
   it('lets its owner control a row through the change event, and nested rows report only their own', async (t) => {
@@ -114,35 +383,32 @@ describe('Trace in the browser', () => {
       let open = false
 
       return () => (
-        <TraceCollapsible
-          open={open}
-          mix={onCollapsibleChange((event) => {
-            seen.push(`${(event.target as HTMLElement).dataset.name}:${event.open}`)
-            // Nested rows' events bubble here too. Only this row's change is the owner's.
-            if (event.target !== event.currentTarget) return
-            open = event.open
-            void handle.update()
-          })}
-          data-name="outer"
-        >
-          <TraceCollapsibleTrigger>
-            <TraceLine>
-              <TraceTitle>Looking into the slow deploy</TraceTitle>
-            </TraceLine>
-          </TraceCollapsibleTrigger>
-          <TraceCollapsibleContent>
-            <Trace>
-              <TraceCollapsible data-name="inner">
-                <TraceCollapsibleTrigger>
-                  <TraceLine>
-                    <TraceTitle>Read the build log</TraceTitle>
-                  </TraceLine>
-                </TraceCollapsibleTrigger>
-                <TraceCollapsibleContent>Image optimization takes four minutes.</TraceCollapsibleContent>
-              </TraceCollapsible>
-            </Trace>
-          </TraceCollapsibleContent>
-        </TraceCollapsible>
+        <collapsible.Context open={open}>
+          <div
+            data-name="outer"
+            mix={onCollapsibleChange((event) => {
+              let row = (event.target as HTMLElement).parentElement!
+              seen.push(`${row.dataset.name}:${event.open}`)
+              // Nested rows' events bubble here too. Only this row's own trigger or panel speaks for it.
+              if (row !== event.currentTarget) return
+              open = event.open
+              void handle.update()
+            })}
+          >
+            <button mix={[trace.trigger(), collapsible.trigger()]}>
+              <span mix={trace.line()}>
+                <span mix={trace.title()}>Looking into the slow deploy</span>
+              </span>
+            </button>
+            <div mix={[trace.content(), collapsible.panel()]}>
+              <div mix={trace()}>
+                <Row name="inner" title="Read the build log">
+                  Image optimization takes four minutes.
+                </Row>
+              </div>
+            </div>
+          </div>
+        </collapsible.Context>
       )
     }
     let { container, act } = mount(t, <Controlled />)
@@ -159,27 +425,13 @@ describe('Trace in the browser', () => {
   it('moves focus out of a row that closes, also from a nested row, and leaves nothing hidden to focus', async (t) => {
     let { container, act } = mount(
       t,
-      <TraceCollapsible defaultOpen>
-        <TraceCollapsibleTrigger>
-          <TraceLine>
-            <TraceTitle>Worked for 2m 4s</TraceTitle>
-          </TraceLine>
-        </TraceCollapsibleTrigger>
-        <TraceCollapsibleContent>
-          <Trace>
-            <TraceCollapsible defaultOpen>
-              <TraceCollapsibleTrigger>
-                <TraceLine>
-                  <TraceTitle>Ran 2 commands</TraceTitle>
-                </TraceLine>
-              </TraceCollapsibleTrigger>
-              <TraceCollapsibleContent>
-                <a href="#log">Open the log</a>
-              </TraceCollapsibleContent>
-            </TraceCollapsible>
-          </Trace>
-        </TraceCollapsibleContent>
-      </TraceCollapsible>,
+      <Row title="Worked for 2m 4s" defaultOpen>
+        <div mix={trace()}>
+          <Row title="Ran 2 commands" defaultOpen>
+            <a href="#log">Open the log</a>
+          </Row>
+        </div>
+      </Row>,
     )
     let outer = button(container, 'Worked for')
 
@@ -188,8 +440,7 @@ describe('Trace in the browser', () => {
     await settle(act)
 
     assert.equal(document.activeElement, outer)
-    let panel = slot(container, 'trace-collapsible-content')
-    assert.equal(panel.hidden, true)
+    assert.equal(slot(container, 'trace-content').hidden, true)
     assert.ok(container.querySelector('a'), 'the kept panel keeps the nested row and its link')
 
     // Opening it again shows the nested row as it was.
@@ -200,18 +451,13 @@ describe('Trace in the browser', () => {
   it('keeps separate state in separate rows', async (t) => {
     let { container, act } = mount(
       t,
-      <Trace>
+      <div mix={trace()}>
         {['node', 'npm'].map((name) => (
-          <TraceCollapsible key={name}>
-            <TraceCollapsibleTrigger>
-              <TraceLine>
-                <TraceTitle>Ran {name} --version</TraceTitle>
-              </TraceLine>
-            </TraceCollapsibleTrigger>
-            <TraceCollapsibleContent>{name} output</TraceCollapsibleContent>
-          </TraceCollapsible>
+          <Row key={name} title={`Ran ${name} --version`}>
+            {name} output
+          </Row>
         ))}
-      </Trace>,
+      </div>,
     )
 
     await act(() => button(container, 'Ran npm').click())
@@ -219,11 +465,13 @@ describe('Trace in the browser', () => {
     assert.equal(button(container, 'Ran node').getAttribute('aria-expanded'), 'false')
     assert.equal(button(container, 'Ran npm').getAttribute('aria-expanded'), 'true')
     assert.notEqual(button(container, 'Ran node').id, button(container, 'Ran npm').id)
-    let [node, npm] = container.querySelectorAll<HTMLElement>('[data-slot="trace-collapsible-content"]')
+    let [node, npm] = container.querySelectorAll<HTMLElement>('[data-slot="trace-content"]')
     assert.equal(node.hidden, true)
     assert.equal(npm.hidden, false)
   })
+})
 
+describe('Trace announcements in the browser', () => {
   it('follows a changing status, and announces it only when the list asks to', async (t) => {
     function Run(handle: Handle<{ announce?: boolean }>) {
       let status: TraceStatus | undefined = 'running'
@@ -239,17 +487,16 @@ describe('Trace in the browser', () => {
           >
             Advance
           </button>
-          <Trace announce={handle.props.announce}>
+          <div mix={trace({ announce: handle.props.announce })}>
             <Step status={status} title={status === 'error' ? 'Failed to run pnpm lint' : 'Running pnpm lint'} />
-          </Trace>
+          </div>
         </div>
       )
     }
 
     let quiet = mount(t, <Run />)
     await quiet.act(() => button(quiet.container, 'Advance').click())
-    let line = slot(quiet.container, 'trace-line')
-    assert.equal(line.dataset.status, 'error')
+    assert.equal(slot(quiet.container, 'trace-line').dataset.status, 'error')
     assert.equal(slot(quiet.container, 'trace-status').textContent, ' (failed)')
     assert.equal(slot(quiet.container, 'trace-announcer'), null)
 
@@ -259,11 +506,11 @@ describe('Trace in the browser', () => {
     assert.equal(region.textContent, '', 'nothing is announced on the first render')
 
     await loud.act(() => button(loud.container, 'Advance').click())
-    await loud.act(() => Promise.resolve())
+    await spoken(loud.act)
     assert.equal(region.textContent, 'Failed to run pnpm lint (failed)')
 
     await loud.act(() => button(loud.container, 'Advance').click())
-    await loud.act(() => Promise.resolve())
+    await spoken(loud.act)
     assert.equal(region.textContent, 'Running pnpm lint (in progress)')
   })
 
@@ -282,15 +529,15 @@ describe('Trace in the browser', () => {
           >
             Finish
           </button>
-          <Trace announce>
+          <div mix={trace({ announce: true })}>
             <Step status={done ? undefined : 'running'} title={done ? 'Ran pnpm install' : 'Running pnpm install'} />
-            <Trace>
+            <div mix={trace()}>
               <Step status={done ? 'pending' : undefined} title="Run pnpm test" />
-            </Trace>
-            <Trace announce={false}>
+            </div>
+            <div mix={trace({ announce: false })}>
               <Step status={done ? 'error' : undefined} title="Failed to deploy" />
-            </Trace>
-          </Trace>
+            </div>
+          </div>
         </div>
       )
     }
@@ -298,10 +545,50 @@ describe('Trace in the browser', () => {
     let region = slot(container, 'trace-announcer')
 
     await act(() => button(container, 'Finish').click())
-    await act(() => Promise.resolve())
+    await spoken(act)
 
     assert.equal(region.textContent, 'Ran pnpm install. Run pnpm test (not started)')
     assert.equal(container.querySelectorAll('[data-slot="trace-announcer"]').length, 1)
+  })
+
+  it('keeps its region while lines come, go and move, and still announces', async (t) => {
+    function Run(handle: Handle) {
+      let steps = ['a', 'b']
+      let status: TraceStatus = 'running'
+
+      return () => (
+        <div>
+          <button
+            type="button"
+            mix={on('click', () => {
+              steps = ['c', 'b', 'd']
+              status = 'error'
+              void handle.update()
+            })}
+          >
+            Shuffle
+          </button>
+          <div mix={trace({ announce: true })}>
+            {steps.map((step) => (
+              <Step key={step} status={step === 'b' ? status : undefined} title={`Step ${step}`} />
+            ))}
+          </div>
+        </div>
+      )
+    }
+    let { container, act } = mount(t, <Run />)
+    let region = slot(container, 'trace-announcer')
+
+    await act(() => button(container, 'Shuffle').click())
+    await spoken(act)
+
+    let list = slot(container, 'trace')
+    assert.ok(region.isConnected && list.contains(region))
+    assert.deepEqual(
+      [...list.querySelectorAll('[data-slot="trace-title"]')].map((title) => title.textContent),
+      ['Step c', 'Step b', 'Step d'],
+    )
+    assert.equal(region.textContent, 'Step b (failed)')
   })
 
   it('changes the region when the same words come again, so they are read again', async (t) => {
@@ -319,11 +606,9 @@ describe('Trace in the browser', () => {
           >
             Retry
           </button>
-          <Trace announce>
-            <TraceLine status={status} statusLabel="">
-              <TraceTitle>pnpm build</TraceTitle>
-            </TraceLine>
-          </Trace>
+          <div mix={trace({ announce: true })}>
+            <Step status={status} statusLabel="" title="pnpm build" />
+          </div>
         </div>
       )
     }
@@ -331,28 +616,30 @@ describe('Trace in the browser', () => {
     let region = slot(container, 'trace-announcer')
 
     await act(() => button(container, 'Retry').click())
-    await act(() => Promise.resolve())
+    await spoken(act)
     let first = region.textContent
     await act(() => button(container, 'Retry').click())
-    await act(() => Promise.resolve())
+    await spoken(act)
 
     assert.equal(first, 'pnpm build')
     assert.equal(region.textContent?.trim(), 'pnpm build')
     assert.notEqual(region.textContent, first)
   })
+})
 
+describe('Trace look in the browser', () => {
   it('colors lines by status with text that keeps its color on hover, and dims only the icons of a pending one', async (t) => {
     let { container } = mount(
       t,
-      <Trace>
+      <div mix={trace()}>
         <Step title="Ran pnpm install" />
         <Step status="error" title="Failed to run pnpm lint" />
         <Step status="pending" title="Run pnpm test" />
-        <TraceLine>
-          <TraceTitle>Ran pnpm test</TraceTitle>
-          <TraceDescription>14s</TraceDescription>
-        </TraceLine>
-      </Trace>,
+        <span mix={trace.line()}>
+          <span mix={trace.title()}>Ran pnpm test</span>
+          <span mix={trace.description()}>14s</span>
+        </span>
+      </div>,
     )
     let [done, failed, pending, timed] = [...container.querySelectorAll('[data-slot="trace-line"]')] as HTMLElement[]
     let icon = (line: HTMLElement) => getComputedStyle(line.querySelector('[data-slot="trace-icon"]')!)
@@ -366,6 +653,7 @@ describe('Trace in the browser', () => {
     assert.equal(icon(done).opacity, '1')
     assert.equal(getComputedStyle(slot(timed, 'trace-description')).color, 'rgb(100, 100, 100)')
     assert.equal(getComputedStyle(slot(timed, 'trace-description')).fontVariantNumeric, 'tabular-nums')
+    assert.equal(getComputedStyle(slot(failed, 'trace-status')).position, 'absolute', 'the status words are hidden')
   })
 
   it('shimmers the title of a running line, and stops once it is done', async (t) => {
@@ -401,18 +689,18 @@ describe('Trace in the browser', () => {
   it('drops the native look of a button or link that wraps a line in a list', async (t) => {
     let { container } = mount(
       t,
-      <Trace>
+      <div mix={trace()}>
         <a href="#docs">
-          <TraceLine>
-            <TraceTitle>Read apps/v4/lib/docs.ts</TraceTitle>
-          </TraceLine>
+          <span mix={trace.line()}>
+            <span mix={trace.title()}>Read apps/v4/lib/docs.ts</span>
+          </span>
         </a>
         <button type="button">
-          <TraceLine>
-            <TraceTitle>Explored 4 files</TraceTitle>
-          </TraceLine>
+          <span mix={trace.line()}>
+            <span mix={trace.title()}>Explored 4 files</span>
+          </span>
         </button>
-      </Trace>,
+      </div>,
     )
     let link = getComputedStyle(container.querySelector('a')!)
     let trigger = getComputedStyle(container.querySelector('button')!)
@@ -430,24 +718,24 @@ describe('Trace in the browser', () => {
     let { container } = mount(
       t,
       <div style={{ width: '12rem' }}>
-        <Trace>
+        <div mix={trace()}>
           <a href="#diff">
-            <TraceLine>
-              <TraceIcon>
+            <span mix={trace.line()}>
+              <span mix={trace.icon()}>
                 <svg />
-              </TraceIcon>
-              <TraceTitle>Edited app/login/page.tsx</TraceTitle>
-              <TraceDescription>+2 −2 lines</TraceDescription>
-              <TraceIcon>
+              </span>
+              <span mix={trace.title()}>Edited app/login/page.tsx</span>
+              <span mix={trace.description()}>+2 −2 lines</span>
+              <span mix={trace.icon()}>
                 <svg />
-              </TraceIcon>
-            </TraceLine>
+              </span>
+            </span>
           </a>
-          <TraceLine>
-            <TraceTitle>Ran pnpm test</TraceTitle>
-            <TraceDescription>14s</TraceDescription>
-          </TraceLine>
-        </Trace>
+          <span mix={trace.line()}>
+            <span mix={trace.title()}>Ran pnpm test</span>
+            <span mix={trace.description()}>14s</span>
+          </span>
+        </div>
       </div>,
     )
     let [long, short] = [...container.querySelectorAll('[data-slot="trace-line"]')] as HTMLElement[]
@@ -466,7 +754,7 @@ describe('Trace in the browser', () => {
     assert.ok(box(short, 'trace-description').left - box(short, 'trace-title').right < 12)
   })
 
-  it('keeps the leading icon beside a long title at any text size and width', async (t) => {
+  it('keeps the leading icon and the chevron on the first line of a long title at any text size and width', async (t) => {
     let root = document.documentElement
     let fontSize = root.style.fontSize
     t.after(() => void (root.style.fontSize = fontSize))
@@ -475,29 +763,31 @@ describe('Trace in the browser', () => {
       <div>
         {['9.3rem', '9.7rem', '10.1rem', '11.45rem', '12rem'].map((width) => (
           <div key={width} style={{ width, '--spacing': '0.25rem' }}>
-            <Trace>
-              <TraceCollapsible>
-                <TraceCollapsibleTrigger>
-                  <TraceLine>
-                    <TraceIcon>
-                      <svg />
-                    </TraceIcon>
-                    <TraceTitle>Searched for the checkout build log</TraceTitle>
-                  </TraceLine>
-                </TraceCollapsibleTrigger>
-              </TraceCollapsible>
+            <div mix={trace()}>
+              <collapsible.Context>
+                <div>
+                  <button mix={[trace.trigger(), collapsible.trigger()]}>
+                    <span mix={trace.line()}>
+                      <span mix={trace.icon()}>
+                        <svg />
+                      </span>
+                      <span mix={trace.title()}>Searched for the checkout build log</span>
+                    </span>
+                  </button>
+                </div>
+              </collapsible.Context>
               <a href="#deploys">
-                <TraceLine>
-                  <TraceIcon>
+                <span mix={trace.line()}>
+                  <span mix={trace.icon()}>
                     <svg />
-                  </TraceIcon>
-                  <TraceTitle>Read the last twelve deploys</TraceTitle>
-                  <TraceIcon>
+                  </span>
+                  <span mix={trace.title()}>Read the last twelve deploys</span>
+                  <span mix={trace.icon()}>
                     <svg />
-                  </TraceIcon>
-                </TraceLine>
+                  </span>
+                </span>
               </a>
-            </Trace>
+            </div>
           </div>
         ))}
       </div>,
@@ -511,6 +801,15 @@ describe('Trace in the browser', () => {
         let label = `${size}, ${line.closest<HTMLElement>('[style]')?.style.width}: ${slot(line, 'trace-title').textContent}`
         assert.ok(Math.abs(icon.top - title.top) < 1, `${label}: the icon sits on the title's first line`)
       }
+      for (let trigger of container.querySelectorAll<HTMLElement>('[data-slot="trace-trigger"]')) {
+        let icon = slot(trigger, 'trace-icon').getBoundingClientRect()
+        let chevron = getComputedStyle(trigger, '::after')
+        let middle = trigger.getBoundingClientRect().top + parseFloat(chevron.top) + parseFloat(chevron.height) / 2
+        assert.ok(
+          Math.abs(middle - (icon.top + icon.height / 2)) < 1,
+          `${size}: the chevron sits on the title's first line`,
+        )
+      }
     }
   })
 
@@ -519,20 +818,22 @@ describe('Trace in the browser', () => {
     let { container } = mount(
       t,
       <div style={{ width: '12rem' }}>
-        <Trace>
-          <TraceCollapsible defaultOpen>
-            <TraceCollapsibleTrigger>
-              <TraceLine>
-                <TraceIcon>
-                  <svg />
-                </TraceIcon>
-                <TraceTitle>Edited {path}</TraceTitle>
-                <TraceDescription>+48 −12</TraceDescription>
-              </TraceLine>
-            </TraceCollapsibleTrigger>
-            <TraceCollapsibleContent>{path.repeat(3)}</TraceCollapsibleContent>
-          </TraceCollapsible>
-        </Trace>
+        <div mix={trace()}>
+          <collapsible.Context defaultOpen>
+            <div>
+              <button mix={[trace.trigger(), collapsible.trigger()]}>
+                <span mix={trace.line()}>
+                  <span mix={trace.icon()}>
+                    <svg />
+                  </span>
+                  <span mix={trace.title()}>Edited {path}</span>
+                  <span mix={trace.description()}>+48 −12</span>
+                </span>
+              </button>
+              <div mix={[trace.content(), collapsible.panel()]}>{path.repeat(3)}</div>
+            </div>
+          </collapsible.Context>
+        </div>
       </div>,
     )
     let list = slot(container, 'trace')
@@ -541,6 +842,10 @@ describe('Trace in the browser', () => {
       .map((node) => node.getAttribute('data-slot') ?? node.localName)
 
     assert.deepEqual(wide, [], wide.join(', '))
+    assert.ok(
+      slot(container, 'trace-trigger').getBoundingClientRect().right <= list.getBoundingClientRect().right + 0.5,
+      'the chevron stays inside',
+    )
     assert.ok(slot(container, 'trace-title').getBoundingClientRect().height > 30, 'the title wraps')
   })
 })

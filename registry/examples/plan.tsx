@@ -9,18 +9,9 @@ import { CircleCheckIcon, Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
-import { onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
-import {
-  Trace,
-  TraceCollapsible,
-  TraceCollapsibleContent,
-  TraceCollapsibleTrigger,
-  TraceDescription,
-  TraceIcon,
-  TraceLine,
-  TraceTitle,
-} from '#remixcn/ui/trace.tsx'
-import type { TraceCollapsibleContentProps, TraceCollapsibleTriggerProps } from '#remixcn/ui/trace.tsx'
+import { collapsible, onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
+import type { CollapsiblePanelOptions } from '#remixcn/ui/collapsible.tsx'
+import { trace, traceStatusWords } from '#remixcn/ui/trace.tsx'
 
 // Plan is a row of a Trace that opens into the steps an agent plans to take,
 // such as "Plan: migrate to Base UI, 2 of 4 done". Its line runs while the
@@ -44,12 +35,12 @@ export interface PlanProps extends Props<'div'> {
   onOpenChange?: (open: boolean) => void
 }
 
-export interface PlanHeaderProps extends TraceCollapsibleTriggerProps {
+export interface PlanHeaderProps extends Omit<Props<'button'>, 'type' | 'id' | 'aria-expanded' | 'aria-controls'> {
   /** The icon before the title. Defaults to a route. */
   icon?: RemixNode
 }
 
-export interface PlanContentProps extends TraceCollapsibleContentProps {}
+export interface PlanContentProps extends Omit<Props<'div'>, 'id' | 'hidden'>, CollapsiblePanelOptions {}
 
 export interface PlanStepProps extends Props<'span'> {
   status: PlanStepStatus
@@ -59,6 +50,8 @@ interface PlanContext {
   streaming: boolean
   /** False while the plan has no steps, so there's nothing to open yet. */
   collapsible: boolean
+  /** Hears the plan's own change, from its trigger or its content, and leaves nested rows' changes to them. */
+  onOwnChange: ReturnType<typeof onCollapsibleChange>
 }
 
 type PartElement = { type: unknown; props: { children?: RemixNode } }
@@ -157,6 +150,17 @@ export function Plan(handle: Handle<PlanProps, PlanContext>) {
     void handle.update()
   }
 
+  // The trigger and the content announce the plan's change. A nested row's
+  // change bubbles through the content too, so only the part's own counts.
+  // Listeners around the row see the change after this one and may still
+  // cancel it, so it applies once the dispatch is over.
+  let onOwnChange = onCollapsibleChange((event) => {
+    if (event.target !== event.currentTarget) return
+    queueMicrotask(() => {
+      if (!event.defaultPrevented) change(event.open)
+    })
+  })
+
   return () => {
     let {
       streaming = false,
@@ -169,39 +173,17 @@ export function Plan(handle: Handle<PlanProps, PlanContext>) {
     } = handle.props
     let { matching } = splitChildren(children, PlanContent)
     let content = matching[0]
-    let collapsible = content === undefined || hasContent(content.props.children)
-    handle.context.set({ streaming, collapsible })
+    let opens = content === undefined || hasContent(content.props.children)
+    handle.context.set({ streaming, collapsible: opens, onOwnChange })
 
-    if (!collapsible) {
-      return (
-        <div data-slot="plan" {...props} data-streaming={streaming ? '' : undefined} mix={[rowRule, mix]}>
-          {children}
-        </div>
-      )
-    }
-
-    return (
-      <TraceCollapsible
-        data-slot="plan"
-        {...props}
-        data-streaming={streaming ? '' : undefined}
-        open={open ?? choice}
-        mix={[
-          // The caller's handlers run first, so they can cancel the change.
-          mix,
-          onCollapsibleChange((event) => {
-            if (event.target !== event.currentTarget) return
-            // Listeners around the row see the change after this one and may
-            // still cancel it, so it applies once the dispatch is over.
-            queueMicrotask(() => {
-              if (!event.defaultPrevented) change(event.open)
-            })
-          }),
-        ]}
-      >
+    let row = (
+      <div data-slot="plan" {...props} data-streaming={streaming ? '' : undefined} mix={[rowRule, mix]}>
         {children}
-      </TraceCollapsible>
+      </div>
     )
+    if (!opens) return row
+
+    return <collapsible.Context open={open ?? choice}>{row}</collapsible.Context>
   }
 }
 
@@ -229,11 +211,13 @@ export function PlanHeader(handle: Handle<PlanHeaderProps>) {
     let { icon, children, mix, ...props } = handle.props
     let { matching: actions, rest } = splitChildren(children, PlanAction)
 
+    let status = plan?.streaming ? ('running' as const) : undefined
     let line = (
-      <TraceLine status={plan?.streaming ? 'running' : undefined}>
-        <TraceIcon>{icon ?? <RouteIcon />}</TraceIcon>
+      <span mix={trace.line({ status })}>
+        <span mix={trace.icon()}>{icon ?? <RouteIcon />}</span>
         {rest}
-      </TraceLine>
+        <span mix={trace.status()}>{traceStatusWords(status)}</span>
+      </span>
     )
 
     return (
@@ -241,9 +225,14 @@ export function PlanHeader(handle: Handle<PlanHeaderProps>) {
         {plan && !plan.collapsible ? (
           line
         ) : (
-          <TraceCollapsibleTrigger data-slot="plan-trigger" {...props} mix={[headerTriggerRule, mix]}>
+          <button
+            data-slot="plan-trigger"
+            {...props}
+            // The caller's handlers run first, so they can cancel the click.
+            mix={[trace.trigger(), headerTriggerRule, mix, collapsible.trigger(), plan?.onOwnChange]}
+          >
             {line}
-          </TraceCollapsibleTrigger>
+          </button>
         )}
         {actions as RemixNode[]}
       </div>
@@ -253,12 +242,18 @@ export function PlanHeader(handle: Handle<PlanHeaderProps>) {
 
 /** The plan's name, such as "Plan: migrate to Base UI". Put it in PlanHeader. */
 export function PlanTitle(handle: Handle<Props<'span'>>) {
-  return () => <TraceTitle {...handle.props} />
+  return () => {
+    let { mix, ...props } = handle.props
+    return <span {...props} mix={[trace.title(), mix]} />
+  }
 }
 
 /** Secondary text after the title, such as "2 of 4 done". Put it in PlanHeader. */
 export function PlanDescription(handle: Handle<Props<'span'>>) {
-  return () => <TraceDescription {...handle.props} />
+  return () => {
+    let { mix, ...props } = handle.props
+    return <span {...props} mix={[trace.description(), mix]} />
+  }
 }
 
 /** Renders its children only: the whole header opens the plan, so there's no trigger of its own. */
@@ -298,12 +293,16 @@ export function PlanContent(handle: Handle<PlanContentProps>) {
   return () => {
     let plan = handle.context.get(Plan) as PlanContext | undefined
     if (plan && !plan.collapsible) return null
-    let { children, mix, ...props } = handle.props
+    let { children, hiddenUntilFound, mix, ...props } = handle.props
 
     return (
-      <TraceCollapsibleContent data-slot="plan-content" {...props} mix={[detailRule, mix]}>
-        <Trace>{children}</Trace>
-      </TraceCollapsibleContent>
+      <div
+        data-slot="plan-content"
+        {...props}
+        mix={[trace.content(), detailRule, mix, collapsible.panel({ hiddenUntilFound }), plan?.onOwnChange]}
+      >
+        <div mix={trace()}>{children}</div>
+      </div>
     )
   }
 }
@@ -318,24 +317,27 @@ const hiddenRule = css(visuallyHidden)
 export function PlanStep(handle: Handle<PlanStepProps>) {
   return () => {
     let plan = handle.context.get(Plan) as PlanContext | undefined
-    let { status, children, ...props } = handle.props
+    let { status, children, mix, ...props } = handle.props
     let running = status === 'running' && (plan?.streaming ?? true)
     let stopped = status === 'running' && !running
 
     return (
-      <TraceLine
+      <span
         {...props}
         data-plan-step={status}
-        status={status === 'pending' ? 'pending' : running ? 'running' : undefined}
+        mix={[trace.line({ status: status === 'pending' ? 'pending' : running ? 'running' : undefined }), mix]}
       >
-        <TraceIcon>
+        <span mix={trace.icon()}>
           {status === 'done' ? <CircleCheckIcon /> : status === 'running' ? <CircleDotIcon /> : <CircleIcon />}
-        </TraceIcon>
-        <TraceTitle>
+        </span>
+        <span mix={trace.title()}>
           {children}
           {stopped ? <span mix={hiddenRule}> (not finished)</span> : null}
-        </TraceTitle>
-      </TraceLine>
+        </span>
+        <span mix={trace.status()}>
+          {traceStatusWords(status === 'pending' ? 'pending' : running ? 'running' : undefined)}
+        </span>
+      </span>
     )
   }
 }
@@ -428,9 +430,9 @@ function PlanFromSeed(handle: Handle<PlanPreviewProps & { children?: RemixNode }
 /** One plan in a Trace, from plain seed props. */
 export const PlanPreview = clientEntry(import.meta.url, function PlanPreview(handle: Handle<PlanPreviewProps>) {
   return () => (
-    <Trace mix={widthStyles}>
+    <div mix={[trace(), widthStyles]}>
       <PlanFromSeed {...handle.props} />
-    </Trace>
+    </div>
   )
 })
 
@@ -490,7 +492,7 @@ export const PlanWithActions = clientEntry(import.meta.url, function PlanWithAct
   }
 
   return () => (
-    <Trace mix={widthStyles}>
+    <div mix={[trace(), widthStyles]}>
       <Plan defaultOpen>
         <PlanHeader>
           <PlanTitle>{planTitle}</PlanTitle>
@@ -517,7 +519,7 @@ export const PlanWithActions = clientEntry(import.meta.url, function PlanWithAct
           <p>{approved ? 'The agent starts with the first step.' : 'Nothing runs until you approve the plan.'}</p>
         </PlanFooter>
       </Plan>
-    </Trace>
+    </div>
   )
 })
 
@@ -556,14 +558,14 @@ export const PlanDemo = clientEntry(import.meta.url, function PlanDemo(handle: H
     <div mix={demoStyles}>
       {sent ? <p mix={questionStyles}>{demoQuestion}</p> : null}
       {sent ? (
-        <Trace mix={widthStyles}>
+        <div mix={[trace(), widthStyles]}>
           <PlanFromSeed
             title={current < 0 ? 'Planning' : planTitle}
             steps={current < 0 ? [] : stepsAt(current)}
             streaming={!answered}
             defaultOpen
           />
-        </Trace>
+        </div>
       ) : null}
       {answered ? <p>{demoAnswer}</p> : null}
       <button

@@ -42,7 +42,7 @@ import {
   ReasoningInProgress,
   ReasoningTrigger,
 } from '../../../registry/examples/reasoning.tsx'
-import { Trace } from '#remixcn/ui/trace.tsx'
+import { trace } from '#remixcn/ui/trace.tsx'
 
 interface ScriptEntry {
   href: string
@@ -204,7 +204,7 @@ function ThemePanel(handle: Handle<{ theme: 'light' | 'dark' }>) {
 /** Patterns the page renders outside any client entry, so no code of theirs runs in the browser. */
 function ServerOnly() {
   return () => (
-    <Trace>
+    <div mix={trace()}>
       <ChainOfThought defaultOpen>
         <ChainOfThoughtHeader>Researched in 2 steps</ChainOfThoughtHeader>
         <ChainOfThoughtContent>
@@ -226,7 +226,7 @@ function ServerOnly() {
           <PlanStep status="pending">Key it on the image directory</PlanStep>
         </PlanContent>
       </Plan>
-    </Trace>
+    </div>
   )
 }
 

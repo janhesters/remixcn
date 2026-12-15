@@ -79,6 +79,11 @@ function setup(t: TestContext, first: SubagentRun[], announce = false) {
   return { ...result, show: (runs: SubagentRun[]) => result.act(() => show(runs)), changes }
 }
 
+/** Waits for a list's announcement: its lines batch in a microtask, and the live region writes in a task. */
+function spoken() {
+  return new Promise((resolve) => setTimeout(() => setTimeout(resolve)))
+}
+
 describe('Subagent in the browser', () => {
   it('keeps the open state of runs and nested runs, by ID, while calls arrive and runs reorder', async (t) => {
     let { container, act, show, changes } = setup(t, [
@@ -153,7 +158,7 @@ describe('Subagent in the browser', () => {
         { ...lint, title: 'Ran the lint agent', status: 'done', result: 'No problems.' },
       ]),
     ])
-    await act(() => Promise.resolve())
+    await act(() => spoken())
 
     assert.ok(trigger(container, 'Ran grep'))
     assert.ok(trigger(container, 'Ran the lint agent'))

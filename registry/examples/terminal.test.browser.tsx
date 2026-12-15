@@ -5,7 +5,7 @@ import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
-import { Trace } from '#remixcn/ui/trace.tsx'
+import { trace } from '#remixcn/ui/trace.tsx'
 
 import { Terminal, TerminalDemo, TerminalOutput } from './terminal.tsx'
 import type { TerminalProps } from './terminal.tsx'
@@ -57,7 +57,7 @@ function nextFrame() {
 }
 
 function trigger(root: ParentNode) {
-  return root.querySelector('[data-slot="trace-collapsible-trigger"]') as HTMLButtonElement
+  return root.querySelector('[data-slot="trace-trigger"]') as HTMLButtonElement
 }
 
 function output(root: ParentNode) {
@@ -82,9 +82,9 @@ async function scrollTo(node: HTMLElement, top: number) {
 describe('Terminal', () => {
   it('opens once a running command prints, stays open after it ends, and starts again closed', async (t) => {
     let run = controlled<TerminalProps>({ command: 'pnpm build', running: true }, (props) => (
-      <Trace>
+      <div mix={trace()}>
         <Terminal {...props} />
-      </Trace>
+      </div>
     ))
     let { container, act } = mount(t, run.node)
     assert.equal(trigger(container).getAttribute('aria-expanded'), 'false')
@@ -129,17 +129,17 @@ describe('Terminal', () => {
     let { container, act } = mount(
       t,
       <div>
-        <Trace>
+        <div mix={trace()}>
           <Terminal command="ls" exitCode={0} output="a" onOpenChange={record('ls')} mix={cancel} />
           <Terminal command="pwd" exitCode={0} output="/app" defaultOpen onOpenChange={record('pwd')} mix={cancel} />
-        </Trace>
-        <Trace mix={cancel}>
+        </div>
+        <div mix={[trace(), cancel]}>
           <Terminal command="whoami" exitCode={0} output="ada" onOpenChange={record('whoami')} />
           <Terminal command="date" exitCode={0} output="Tue" defaultOpen onOpenChange={record('date')} />
-        </Trace>
+        </div>
       </div>,
     )
-    let triggers = [...container.querySelectorAll<HTMLButtonElement>('[data-slot="trace-collapsible-trigger"]')]
+    let triggers = [...container.querySelectorAll<HTMLButtonElement>('[data-slot="trace-trigger"]')]
 
     for (let trigger of triggers) await act(() => trigger.click())
     for (let i = 0; i < 3; i++) await act(() => nextFrame())
@@ -348,13 +348,15 @@ describe('TerminalDemo', () => {
 
     for (let i = 0; i < 3; i++) await act(() => nextFrame())
     await act(() => replay.click())
-    assert.equal(container.querySelectorAll('[data-slot="trace-collapsible"]').length, 0)
+    assert.equal(container.querySelectorAll('[data-terminal]').length, 0)
     assert.equal(replay.getAttribute('aria-disabled'), 'true')
 
     let deadline = Date.now() + 5000
     while (replay.getAttribute('aria-disabled') === 'true' && Date.now() < deadline) {
       await act(() => new Promise((resolve) => setTimeout(resolve, 20)))
     }
+    // The last line's change batches in a microtask, and the region writes it in a task of its own.
+    await act(() => new Promise((resolve) => setTimeout(() => setTimeout(resolve))))
 
     let titles = [...container.querySelectorAll('[data-slot="trace-title"]')].map((title) => title.textContent)
     assert.deepEqual(titles, ['Ran pnpm lint', 'Ran pnpm test', 'Ran pnpm build'])

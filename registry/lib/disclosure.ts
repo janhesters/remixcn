@@ -44,7 +44,7 @@ export const disclosurePanelHeight = '--collapsible-panel-height'
 // its natural height, so it works without JavaScript and follows its content.
 const panelStyles = css({
   height: `var(${disclosurePanelHeight}, auto)`,
-  transitionProperty: 'height',
+  transitionProperty: 'height, margin-block',
   transitionDuration: 'var(--duration-normal)',
   transitionTimingFunction: 'var(--ease-out)',
   '&[data-starting-style], &[data-ending-style]': { height: 0 },

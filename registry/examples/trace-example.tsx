@@ -13,21 +13,12 @@ import { bubble } from '#remixcn/ui/bubble.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { codeBlock, CodeBlockContent, CodeBlockLine } from '#remixcn/ui/code-block.tsx'
 import type { CodeBlockLineVariant } from '#remixcn/ui/code-block.tsx'
-import { onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
+import { collapsible, onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
 import { dialog } from '#remixcn/ui/dialog.tsx'
 import { message } from '#remixcn/ui/message.tsx'
 import { sheet } from '#remixcn/ui/sheet.tsx'
 import { Spinner } from '#remixcn/ui/spinner.tsx'
-import {
-  Trace,
-  TraceCollapsible,
-  TraceCollapsibleContent,
-  TraceCollapsibleTrigger,
-  TraceDescription,
-  TraceIcon,
-  TraceLine,
-  TraceTitle,
-} from '#remixcn/ui/trace.tsx'
+import { trace, traceStatusWords } from '#remixcn/ui/trace.tsx'
 import type { TraceStatus } from '#remixcn/ui/trace.tsx'
 
 // Examples without a collapsible, dialog or simulated run render on the
@@ -45,11 +36,11 @@ const visuallyHiddenStyles = css(visuallyHidden)
 const openStyles = css({
   display: 'flex',
   flexDirection: 'column',
-  alignItems: 'flex-start',
   gap: space(4),
   width: '100%',
   maxWidth: '24rem',
 })
+const openButtonStyles = css({ alignSelf: 'flex-start' })
 const turnStyles = css({ display: 'flex', flexDirection: 'column', gap: space(2), '& > p': { margin: 0 } })
 const sheetListStyles = css({
   display: 'grid',
@@ -179,9 +170,9 @@ function GitCommitIcon(handle: Handle<IconProps>) {
 /** A chevron after the title, for a row that opens something elsewhere. It mirrors in right-to-left text. */
 function OnwardIcon() {
   return () => (
-    <TraceIcon mix={onwardStyles}>
+    <span mix={[trace.icon(), onwardStyles]}>
       <ChevronRightIcon />
-    </TraceIcon>
+    </span>
   )
 }
 
@@ -189,18 +180,18 @@ function OnwardIcon() {
 function SourceLink(handle: Handle<{ href: string; title: string }>) {
   return () => (
     <a href={handle.props.href} target="_blank" rel="noreferrer">
-      <TraceLine>
-        <TraceIcon>
+      <span mix={trace.line()}>
+        <span mix={trace.icon()}>
           <GlobeIcon />
-        </TraceIcon>
-        <TraceTitle>
+        </span>
+        <span mix={trace.title()}>
           {handle.props.title}
           <VisuallyHidden> (opens in a new tab)</VisuallyHidden>
-        </TraceTitle>
-        <TraceIcon mix={onwardStyles}>
+        </span>
+        <span mix={[trace.icon(), onwardStyles]}>
           <ArrowUpRightIcon />
-        </TraceIcon>
-      </TraceLine>
+        </span>
+      </span>
     </a>
   )
 }
@@ -222,138 +213,143 @@ function Output(handle: Handle<{ children: string; failed?: boolean }>) {
 /** One line on its own: plain text, not a tab stop. */
 export function TraceStatic() {
   return () => (
-    <Trace mix={widthStyles}>
-      <TraceLine>
-        <TraceIcon>
+    <div mix={[trace(), widthStyles]}>
+      <span mix={trace.line()}>
+        <span mix={trace.icon()}>
           <GitBranchIcon />
-        </TraceIcon>
-        <TraceTitle>Created branch fix/frozen-lockfile</TraceTitle>
-      </TraceLine>
-    </Trace>
+        </span>
+        <span mix={trace.title()}>Created branch fix/frozen-lockfile</span>
+      </span>
+    </div>
   )
 }
 
 /** Done, failed, running and not started. Each title says its state, and the icons differ by shape. */
 export function TraceStatus() {
   return () => (
-    <Trace mix={widthStyles}>
-      <TraceLine>
-        <TraceIcon>
+    <div mix={[trace(), widthStyles]}>
+      <span mix={trace.line()}>
+        <span mix={trace.icon()}>
           <CircleCheckIcon />
-        </TraceIcon>
-        <TraceTitle>Ran pnpm install</TraceTitle>
-      </TraceLine>
-      <TraceLine status="error">
-        <TraceIcon>
+        </span>
+        <span mix={trace.title()}>Ran pnpm install</span>
+      </span>
+      <span mix={trace.line({ status: 'error' })}>
+        <span mix={trace.icon()}>
           <CircleAlertIcon />
-        </TraceIcon>
-        <TraceTitle>Failed to run pnpm lint</TraceTitle>
-      </TraceLine>
-      <TraceLine status="running">
-        <TraceIcon>
+        </span>
+        <span mix={trace.title()}>Failed to run pnpm lint</span>
+        <span mix={trace.status()}>{traceStatusWords('error')}</span>
+      </span>
+      <span mix={trace.line({ status: 'running' })}>
+        <span mix={trace.icon()}>
           <Spinner decorative />
-        </TraceIcon>
-        <TraceTitle>Running pnpm build</TraceTitle>
-      </TraceLine>
-      <TraceLine status="pending">
-        <TraceIcon>
+        </span>
+        <span mix={trace.title()}>Running pnpm build</span>
+        <span mix={trace.status()}>{traceStatusWords('running')}</span>
+      </span>
+      <span mix={trace.line({ status: 'pending' })}>
+        <span mix={trace.icon()}>
           <CircleIcon />
-        </TraceIcon>
-        <TraceTitle>Run pnpm test</TraceTitle>
-      </TraceLine>
-    </Trace>
+        </span>
+        <span mix={trace.title()}>Run pnpm test</span>
+        <span mix={trace.status()}>{traceStatusWords('pending')}</span>
+      </span>
+    </div>
   )
 }
 
 /** A diff stat, a duration and a count after the titles. A long title wraps. */
 export function TraceDescriptionDemo() {
   return () => (
-    <Trace mix={widthStyles}>
-      <TraceLine>
-        <TraceIcon>
+    <div mix={[trace(), widthStyles]}>
+      <span mix={trace.line()}>
+        <span mix={trace.icon()}>
           <FilePenIcon />
-        </TraceIcon>
-        <TraceTitle>Edited components/settings/notification-preferences-form.tsx</TraceTitle>
-        <TraceDescription mix={monoStyles}>+48 −12</TraceDescription>
-      </TraceLine>
-      <TraceLine>
-        <TraceIcon>
+        </span>
+        <span mix={trace.title()}>Edited components/settings/notification-preferences-form.tsx</span>
+        <span mix={[trace.description(), monoStyles]}>+48 −12</span>
+      </span>
+      <span mix={trace.line()}>
+        <span mix={trace.icon()}>
           <TerminalIcon />
-        </TraceIcon>
-        <TraceTitle>Ran pnpm test</TraceTitle>
-        <TraceDescription>14s</TraceDescription>
-      </TraceLine>
-      <TraceLine>
-        <TraceIcon>
+        </span>
+        <span mix={trace.title()}>Ran pnpm test</span>
+        <span mix={trace.description()}>14s</span>
+      </span>
+      <span mix={trace.line()}>
+        <span mix={trace.icon()}>
           <SearchIcon />
-        </TraceIcon>
-        <TraceTitle>Searched for useChat</TraceTitle>
-        <TraceDescription>8 results</TraceDescription>
-      </TraceLine>
-    </Trace>
+        </span>
+        <span mix={trace.title()}>Searched for useChat</span>
+        <span mix={trace.description()}>8 results</span>
+      </span>
+    </div>
   )
 }
 
 /** Rows next to each other in one list. */
 export function TraceGroupDemo() {
   return () => (
-    <Trace mix={widthStyles}>
-      <TraceLine>
-        <TraceIcon>
+    <div mix={[trace(), widthStyles]}>
+      <span mix={trace.line()}>
+        <span mix={trace.icon()}>
           <SearchIcon />
-        </TraceIcon>
-        <TraceTitle>Searched for minimumReleaseAge</TraceTitle>
-      </TraceLine>
-      <TraceLine>
-        <TraceIcon>
+        </span>
+        <span mix={trace.title()}>Searched for minimumReleaseAge</span>
+      </span>
+      <span mix={trace.line()}>
+        <span mix={trace.icon()}>
           <FileTextIcon />
-        </TraceIcon>
-        <TraceTitle>Read pnpm-workspace.yaml</TraceTitle>
-      </TraceLine>
-      <TraceLine>
-        <TraceIcon>
+        </span>
+        <span mix={trace.title()}>Read pnpm-workspace.yaml</span>
+      </span>
+      <span mix={trace.line()}>
+        <span mix={trace.icon()}>
           <TerminalIcon />
-        </TraceIcon>
-        <TraceTitle>Ran pnpm install</TraceTitle>
-      </TraceLine>
-    </Trace>
+        </span>
+        <span mix={trace.title()}>Ran pnpm install</span>
+      </span>
+    </div>
   )
 }
 
 /** Native links: one to this page, one to another site in a new tab. */
 export function TraceLink() {
   return () => (
-    <Trace mix={widthStyles}>
+    <div mix={[trace(), widthStyles]}>
       <a href="#trace-link">
-        <TraceLine>
-          <TraceIcon>
+        <span mix={trace.line()}>
+          <span mix={trace.icon()}>
             <FileTextIcon />
-          </TraceIcon>
-          <TraceTitle>Read apps/v4/lib/docs.ts</TraceTitle>
+          </span>
+          <span mix={trace.title()}>Read apps/v4/lib/docs.ts</span>
           <OnwardIcon />
-        </TraceLine>
+        </span>
       </a>
       <SourceLink href="https://example.com/docs/install" title="Install the CLI | example.com" />
-    </Trace>
+    </div>
   )
 }
 
 /** A row that expands to show a command's output. */
 export const TraceCollapsibleDemo = clientEntry(import.meta.url, function TraceCollapsibleDemo() {
   return () => (
-    <TraceCollapsible mix={widthStyles}>
-      <TraceCollapsibleTrigger>
-        <TraceLine>
-          <TraceIcon>
-            <TerminalIcon />
-          </TraceIcon>
-          <TraceTitle>Ran node --version</TraceTitle>
-        </TraceLine>
-      </TraceCollapsibleTrigger>
-      <TraceCollapsibleContent>
-        <Output>{'$ node --version\nv24.18.0'}</Output>
-      </TraceCollapsibleContent>
-    </TraceCollapsible>
+    <collapsible.Context>
+      <div mix={widthStyles}>
+        <button mix={[trace.trigger(), collapsible.trigger()]}>
+          <span mix={trace.line()}>
+            <span mix={trace.icon()}>
+              <TerminalIcon />
+            </span>
+            <span mix={trace.title()}>Ran node --version</span>
+          </span>
+        </button>
+        <div mix={[trace.content(), collapsible.panel()]}>
+          <Output>{'$ node --version\nv24.18.0'}</Output>
+        </div>
+      </div>
+    </collapsible.Context>
   )
 })
 
@@ -371,33 +367,37 @@ export const TraceOpen = clientEntry(import.meta.url, function TraceOpen(handle:
 
   return () => (
     <div mix={openStyles}>
-      <TraceCollapsible defaultOpen>
-        <TraceCollapsibleTrigger>
-          <TraceLine>
-            <TraceIcon>
-              <TerminalIcon />
-            </TraceIcon>
-            <TraceTitle>Ran node --version</TraceTitle>
-          </TraceLine>
-        </TraceCollapsibleTrigger>
-        <TraceCollapsibleContent>
-          <Output>{'$ node --version\nv24.18.0'}</Output>
-        </TraceCollapsibleContent>
-      </TraceCollapsible>
-      <TraceCollapsible open={open} mix={onCollapsibleChange((event) => toggle(event.open))}>
-        <TraceCollapsibleTrigger>
-          <TraceLine>
-            <TraceIcon>
-              <TerminalIcon />
-            </TraceIcon>
-            <TraceTitle>Ran pnpm --version</TraceTitle>
-          </TraceLine>
-        </TraceCollapsibleTrigger>
-        <TraceCollapsibleContent>
-          <Output>{'$ pnpm --version\n10.33.4'}</Output>
-        </TraceCollapsibleContent>
-      </TraceCollapsible>
-      <button mix={[button({ variant: 'outline', size: 'sm' }), on('click', () => toggle(!open))]}>
+      <collapsible.Context defaultOpen>
+        <div>
+          <button mix={[trace.trigger(), collapsible.trigger()]}>
+            <span mix={trace.line()}>
+              <span mix={trace.icon()}>
+                <TerminalIcon />
+              </span>
+              <span mix={trace.title()}>Ran node --version</span>
+            </span>
+          </button>
+          <div mix={[trace.content(), collapsible.panel()]}>
+            <Output>{'$ node --version\nv24.18.0'}</Output>
+          </div>
+        </div>
+      </collapsible.Context>
+      <collapsible.Context open={open}>
+        <div mix={onCollapsibleChange((event) => toggle(event.open))}>
+          <button mix={[trace.trigger(), collapsible.trigger()]}>
+            <span mix={trace.line()}>
+              <span mix={trace.icon()}>
+                <TerminalIcon />
+              </span>
+              <span mix={trace.title()}>Ran pnpm --version</span>
+            </span>
+          </button>
+          <div mix={[trace.content(), collapsible.panel()]}>
+            <Output>{'$ pnpm --version\n10.33.4'}</Output>
+          </div>
+        </div>
+      </collapsible.Context>
+      <button mix={[button({ variant: 'outline', size: 'sm' }), openButtonStyles, on('click', () => toggle(!open))]}>
         {open ? 'Hide' : 'Show'} the pnpm output
       </button>
     </div>
@@ -413,49 +413,49 @@ const searchResults = [
 /** A row that opens a dialog. The dialog owns its open state, Escape and the return of focus. */
 export const TraceDialog = clientEntry(import.meta.url, function TraceDialog() {
   return () => (
-    <Trace mix={widthStyles}>
+    <div mix={[trace(), widthStyles]}>
       <dialog.Context>
         <button mix={dialog.trigger()}>
-          <TraceLine>
-            <TraceIcon>
+          <span mix={trace.line()}>
+            <span mix={trace.icon()}>
               <GlobeIcon />
-            </TraceIcon>
-            <TraceTitle>Searched the web for cache keys</TraceTitle>
+            </span>
+            <span mix={trace.title()}>Searched the web for cache keys</span>
             <OnwardIcon />
-          </TraceLine>
+          </span>
         </button>
         <dialog mix={dialog.content()}>
           <div mix={dialog.header()}>
             <h2 mix={dialog.title()}>Searched the web for cache keys</h2>
             <p mix={dialog.description()}>Three results were used in the response.</p>
           </div>
-          <Trace>
+          <div mix={trace()}>
             {searchResults.map((result) => (
               <SourceLink key={result.href} href={result.href} title={result.title} />
             ))}
-          </Trace>
+          </div>
           <button mix={[button({ variant: 'ghost', size: 'icon-sm' }), dialog.close({ corner: true })]}>
             <XIcon label="Close" />
           </button>
         </dialog>
       </dialog.Context>
-    </Trace>
+    </div>
   )
 })
 
 /** A row that opens a sheet with the files it read. Drawer and Popover work the same way. */
 export const TraceSheet = clientEntry(import.meta.url, function TraceSheet() {
   return () => (
-    <Trace mix={widthStyles}>
+    <div mix={[trace(), widthStyles]}>
       <dialog.Context>
         <button mix={dialog.trigger()}>
-          <TraceLine>
-            <TraceIcon>
+          <span mix={trace.line()}>
+            <span mix={trace.icon()}>
               <FolderSearchIcon />
-            </TraceIcon>
-            <TraceTitle>Explored 4 files</TraceTitle>
+            </span>
+            <span mix={trace.title()}>Explored 4 files</span>
             <OnwardIcon />
-          </TraceLine>
+          </span>
         </button>
         <dialog mix={sheet.content()}>
           <div mix={sheet.header()}>
@@ -473,7 +473,7 @@ export const TraceSheet = clientEntry(import.meta.url, function TraceSheet() {
           </button>
         </dialog>
       </dialog.Context>
-    </Trace>
+    </div>
   )
 })
 
@@ -486,23 +486,25 @@ const sources = [
 /** A row whose detail is a list of link rows. */
 export const TraceSources = clientEntry(import.meta.url, function TraceSources() {
   return () => (
-    <TraceCollapsible defaultOpen mix={widthStyles}>
-      <TraceCollapsibleTrigger>
-        <TraceLine>
-          <TraceIcon>
-            <GlobeIcon />
-          </TraceIcon>
-          <TraceTitle>Used {sources.length} sources</TraceTitle>
-        </TraceLine>
-      </TraceCollapsibleTrigger>
-      <TraceCollapsibleContent>
-        <Trace>
-          {sources.map((source) => (
-            <SourceLink key={source.href} href={source.href} title={source.title} />
-          ))}
-        </Trace>
-      </TraceCollapsibleContent>
-    </TraceCollapsible>
+    <collapsible.Context defaultOpen>
+      <div mix={widthStyles}>
+        <button mix={[trace.trigger(), collapsible.trigger()]}>
+          <span mix={trace.line()}>
+            <span mix={trace.icon()}>
+              <GlobeIcon />
+            </span>
+            <span mix={trace.title()}>Used {sources.length} sources</span>
+          </span>
+        </button>
+        <div mix={[trace.content(), collapsible.panel()]}>
+          <div mix={trace()}>
+            {sources.map((source) => (
+              <SourceLink key={source.href} href={source.href} title={source.title} />
+            ))}
+          </div>
+        </div>
+      </div>
+    </collapsible.Context>
   )
 })
 
@@ -513,53 +515,61 @@ export const TraceSources = clientEntry(import.meta.url, function TraceSources()
  */
 export const TraceSteps = clientEntry(import.meta.url, function TraceSteps() {
   return () => (
-    <TraceCollapsible defaultOpen mix={widthStyles}>
-      <TraceCollapsibleTrigger>
-        <TraceLine status="running">
-          <TraceTitle>Looking into the slow deploy</TraceTitle>
-        </TraceLine>
-      </TraceCollapsibleTrigger>
-      <TraceCollapsibleContent>
-        <Trace>
-          <TraceCollapsible>
-            <TraceCollapsibleTrigger>
-              <TraceLine>
-                <TraceIcon>
-                  <SearchIcon />
-                </TraceIcon>
-                <TraceTitle>Searched for the checkout build log</TraceTitle>
-              </TraceLine>
-            </TraceCollapsibleTrigger>
-            <TraceCollapsibleContent mix={badgesStyles}>
-              <span mix={badge({ variant: 'secondary' })}>docs.example.com</span>
-              <span mix={badge({ variant: 'secondary' })}>status.example.com</span>
-            </TraceCollapsibleContent>
-          </TraceCollapsible>
-          <a href="#trace-steps">
-            <TraceLine>
-              <TraceIcon>
-                <FileTextIcon />
-              </TraceIcon>
-              <TraceTitle>Read the last twelve deploys</TraceTitle>
-              <OnwardIcon />
-            </TraceLine>
-          </a>
-          <TraceCollapsible>
-            <TraceCollapsibleTrigger>
-              <TraceLine status="running">
-                <TraceIcon>
-                  <SearchIcon />
-                </TraceIcon>
-                <TraceTitle>Searching for the cache key</TraceTitle>
-              </TraceLine>
-            </TraceCollapsibleTrigger>
-            <TraceCollapsibleContent>
-              <Output>cache key image optimization</Output>
-            </TraceCollapsibleContent>
-          </TraceCollapsible>
-        </Trace>
-      </TraceCollapsibleContent>
-    </TraceCollapsible>
+    <collapsible.Context defaultOpen>
+      <div mix={widthStyles}>
+        <button mix={[trace.trigger(), collapsible.trigger()]}>
+          <span mix={trace.line({ status: 'running' })}>
+            <span mix={trace.title()}>Looking into the slow deploy</span>
+            <span mix={trace.status()}>{traceStatusWords('running')}</span>
+          </span>
+        </button>
+        <div mix={[trace.content(), collapsible.panel()]}>
+          <div mix={trace()}>
+            <collapsible.Context>
+              <div>
+                <button mix={[trace.trigger(), collapsible.trigger()]}>
+                  <span mix={trace.line()}>
+                    <span mix={trace.icon()}>
+                      <SearchIcon />
+                    </span>
+                    <span mix={trace.title()}>Searched for the checkout build log</span>
+                  </span>
+                </button>
+                <div mix={[trace.content(), badgesStyles, collapsible.panel()]}>
+                  <span mix={badge({ variant: 'secondary' })}>docs.example.com</span>
+                  <span mix={badge({ variant: 'secondary' })}>status.example.com</span>
+                </div>
+              </div>
+            </collapsible.Context>
+            <a href="#trace-steps">
+              <span mix={trace.line()}>
+                <span mix={trace.icon()}>
+                  <FileTextIcon />
+                </span>
+                <span mix={trace.title()}>Read the last twelve deploys</span>
+                <OnwardIcon />
+              </span>
+            </a>
+            <collapsible.Context>
+              <div>
+                <button mix={[trace.trigger(), collapsible.trigger()]}>
+                  <span mix={trace.line({ status: 'running' })}>
+                    <span mix={trace.icon()}>
+                      <SearchIcon />
+                    </span>
+                    <span mix={trace.title()}>Searching for the cache key</span>
+                    <span mix={trace.status()}>{traceStatusWords('running')}</span>
+                  </span>
+                </button>
+                <div mix={[trace.content(), collapsible.panel()]}>
+                  <Output>cache key image optimization</Output>
+                </div>
+              </div>
+            </collapsible.Context>
+          </div>
+        </div>
+      </div>
+    </collapsible.Context>
   )
 })
 
@@ -627,50 +637,52 @@ function Diff(handle: Handle<{ lines: string[] }>) {
 /** A commit: a row for each changed file, with its line counts, that opens its diff in a sheet. */
 export const TraceCommit = clientEntry(import.meta.url, function TraceCommit() {
   return () => (
-    <Trace mix={widthStyles}>
-      <TraceCollapsible defaultOpen>
-        <TraceCollapsibleTrigger>
-          <TraceLine>
-            <TraceIcon>
-              <GitCommitIcon />
-            </TraceIcon>
-            <TraceTitle>Committed a1b2c3: Fix the login redirect</TraceTitle>
-          </TraceLine>
-        </TraceCollapsibleTrigger>
-        <TraceCollapsibleContent>
-          <Trace>
-            {changedFiles.map((file) => (
-              <dialog.Context key={file.path}>
-                <button mix={dialog.trigger()}>
-                  <TraceLine>
-                    <TraceIcon>{file.added ? <FilePlusIcon /> : <FilePenIcon />}</TraceIcon>
-                    <TraceTitle>
-                      {file.added ? 'Added' : 'Edited'} {file.path}
-                    </TraceTitle>
-                    <TraceDescription mix={monoStyles}>
-                      +{file.additions} −{file.deletions}
-                    </TraceDescription>
-                    <OnwardIcon />
-                  </TraceLine>
-                </button>
-                <dialog mix={sheet.content()}>
-                  <div mix={sheet.header()}>
-                    <h2 mix={[dialog.title(), monoStyles]}>{file.path}</h2>
-                    <p mix={dialog.description()}>
-                      {file.additions} additions, {file.deletions} deletions
-                    </p>
-                  </div>
-                  <Diff lines={file.diff} />
-                  <button mix={[button({ variant: 'ghost', size: 'icon-sm' }), sheet.close()]}>
-                    <XIcon label="Close" />
+    <div mix={[trace(), widthStyles]}>
+      <collapsible.Context defaultOpen>
+        <div>
+          <button mix={[trace.trigger(), collapsible.trigger()]}>
+            <span mix={trace.line()}>
+              <span mix={trace.icon()}>
+                <GitCommitIcon />
+              </span>
+              <span mix={trace.title()}>Committed a1b2c3: Fix the login redirect</span>
+            </span>
+          </button>
+          <div mix={[trace.content(), collapsible.panel()]}>
+            <div mix={trace()}>
+              {changedFiles.map((file) => (
+                <dialog.Context key={file.path}>
+                  <button mix={dialog.trigger()}>
+                    <span mix={trace.line()}>
+                      <span mix={trace.icon()}>{file.added ? <FilePlusIcon /> : <FilePenIcon />}</span>
+                      <span mix={trace.title()}>
+                        {file.added ? 'Added' : 'Edited'} {file.path}
+                      </span>
+                      <span mix={[trace.description(), monoStyles]}>
+                        +{file.additions} −{file.deletions}
+                      </span>
+                      <OnwardIcon />
+                    </span>
                   </button>
-                </dialog>
-              </dialog.Context>
-            ))}
-          </Trace>
-        </TraceCollapsibleContent>
-      </TraceCollapsible>
-    </Trace>
+                  <dialog mix={sheet.content()}>
+                    <div mix={sheet.header()}>
+                      <h2 mix={[dialog.title(), monoStyles]}>{file.path}</h2>
+                      <p mix={dialog.description()}>
+                        {file.additions} additions, {file.deletions} deletions
+                      </p>
+                    </div>
+                    <Diff lines={file.diff} />
+                    <button mix={[button({ variant: 'ghost', size: 'icon-sm' }), sheet.close()]}>
+                      <XIcon label="Close" />
+                    </button>
+                  </dialog>
+                </dialog.Context>
+              ))}
+            </div>
+          </div>
+        </div>
+      </collapsible.Context>
+    </div>
   )
 })
 
@@ -680,74 +692,85 @@ const reasoning =
 /** A whole turn on three levels: the turn, a summary, and the rows. Text between steps sits between two lists. */
 export const TraceTurn = clientEntry(import.meta.url, function TraceTurn() {
   return () => (
-    <TraceCollapsible defaultOpen mix={widthStyles}>
-      <TraceCollapsibleTrigger>
-        <TraceLine status="error">
-          <TraceTitle>Worked for 2m 4s, 1 command failed</TraceTitle>
-        </TraceLine>
-      </TraceCollapsibleTrigger>
-      <TraceCollapsibleContent mix={turnStyles}>
-        <Trace>
-          <TraceCollapsible>
-            <TraceCollapsibleTrigger>
-              <TraceLine>
-                <TraceIcon>
-                  <IdeaIcon />
-                </TraceIcon>
-                <TraceTitle>Thought</TraceTitle>
-                <TraceDescription>12s</TraceDescription>
-              </TraceLine>
-            </TraceCollapsibleTrigger>
-            <TraceCollapsibleContent mix={preWrapStyles}>{reasoning}</TraceCollapsibleContent>
-          </TraceCollapsible>
-          <TraceCollapsible defaultOpen>
-            <TraceCollapsibleTrigger>
-              <TraceLine status="error">
-                <TraceIcon>
-                  <TerminalIcon />
-                </TraceIcon>
-                <TraceTitle>Ran 2 commands, 1 failed</TraceTitle>
-              </TraceLine>
-            </TraceCollapsibleTrigger>
-            <TraceCollapsibleContent>
-              <Trace>
-                <TraceLine>
-                  <TraceIcon>
-                    <TerminalIcon />
-                  </TraceIcon>
-                  <TraceTitle>Ran node --version</TraceTitle>
-                </TraceLine>
-                <TraceCollapsible>
-                  <TraceCollapsibleTrigger>
-                    <TraceLine status="error">
-                      <TraceIcon>
+    <collapsible.Context defaultOpen>
+      <div mix={widthStyles}>
+        <button mix={[trace.trigger(), collapsible.trigger()]}>
+          <span mix={trace.line({ status: 'error' })}>
+            <span mix={trace.title()}>Worked for 2m 4s, 1 command failed</span>
+            <span mix={trace.status()}>{traceStatusWords('error')}</span>
+          </span>
+        </button>
+        <div mix={[trace.content(), turnStyles, collapsible.panel()]}>
+          <div mix={trace()}>
+            <collapsible.Context>
+              <div>
+                <button mix={[trace.trigger(), collapsible.trigger()]}>
+                  <span mix={trace.line()}>
+                    <span mix={trace.icon()}>
+                      <IdeaIcon />
+                    </span>
+                    <span mix={trace.title()}>Thought</span>
+                    <span mix={trace.description()}>12s</span>
+                  </span>
+                </button>
+                <div mix={[trace.content(), preWrapStyles, collapsible.panel()]}>{reasoning}</div>
+              </div>
+            </collapsible.Context>
+            <collapsible.Context defaultOpen>
+              <div>
+                <button mix={[trace.trigger(), collapsible.trigger()]}>
+                  <span mix={trace.line({ status: 'error' })}>
+                    <span mix={trace.icon()}>
+                      <TerminalIcon />
+                    </span>
+                    <span mix={trace.title()}>Ran 2 commands, 1 failed</span>
+                    <span mix={trace.status()}>{traceStatusWords('error')}</span>
+                  </span>
+                </button>
+                <div mix={[trace.content(), collapsible.panel()]}>
+                  <div mix={trace()}>
+                    <span mix={trace.line()}>
+                      <span mix={trace.icon()}>
                         <TerminalIcon />
-                      </TraceIcon>
-                      <TraceTitle>Failed to run pnpm --version</TraceTitle>
-                    </TraceLine>
-                  </TraceCollapsibleTrigger>
-                  <TraceCollapsibleContent>
-                    <Output failed>command not found: pnpm</Output>
-                  </TraceCollapsibleContent>
-                </TraceCollapsible>
-              </Trace>
-            </TraceCollapsibleContent>
-          </TraceCollapsible>
-        </Trace>
-        <p>Node is installed and pnpm is not. Reading the docs config.</p>
-        <Trace>
-          <a href="#trace-turn">
-            <TraceLine>
-              <TraceIcon>
-                <FileTextIcon />
-              </TraceIcon>
-              <TraceTitle>Read apps/v4/lib/docs.ts</TraceTitle>
-              <OnwardIcon />
-            </TraceLine>
-          </a>
-        </Trace>
-      </TraceCollapsibleContent>
-    </TraceCollapsible>
+                      </span>
+                      <span mix={trace.title()}>Ran node --version</span>
+                    </span>
+                    <collapsible.Context>
+                      <div>
+                        <button mix={[trace.trigger(), collapsible.trigger()]}>
+                          <span mix={trace.line({ status: 'error' })}>
+                            <span mix={trace.icon()}>
+                              <TerminalIcon />
+                            </span>
+                            <span mix={trace.title()}>Failed to run pnpm --version</span>
+                            <span mix={trace.status()}>{traceStatusWords('error')}</span>
+                          </span>
+                        </button>
+                        <div mix={[trace.content(), collapsible.panel()]}>
+                          <Output failed>command not found: pnpm</Output>
+                        </div>
+                      </div>
+                    </collapsible.Context>
+                  </div>
+                </div>
+              </div>
+            </collapsible.Context>
+          </div>
+          <p>Node is installed and pnpm is not. Reading the docs config.</p>
+          <div mix={trace()}>
+            <a href="#trace-turn">
+              <span mix={trace.line()}>
+                <span mix={trace.icon()}>
+                  <FileTextIcon />
+                </span>
+                <span mix={trace.title()}>Read apps/v4/lib/docs.ts</span>
+                <OnwardIcon />
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </collapsible.Context>
   )
 })
 
@@ -780,10 +803,13 @@ function createPlayer(handle: Handle) {
   }
 }
 
-/** Calls back for the row's own change only: a nested row's change event bubbles through it too. */
+/**
+ * Calls back for the row's own change only, which its trigger or its panel
+ * announces: a nested row's change bubbles through the row too.
+ */
 function onOwnChange(handler: (open: boolean) => void) {
   return onCollapsibleChange((event) => {
-    if (event.target === event.currentTarget) handler(event.open)
+    if ((event.target as Node).parentNode === event.currentTarget) handler(event.open)
   })
 }
 
@@ -802,24 +828,28 @@ function ThinkingRow(handle: Handle<{ text: string; running: boolean; title?: st
     running = handle.props.running
 
     let line = (
-      <TraceLine status={running ? 'running' : undefined}>
-        <TraceIcon>{statusIcons ? <StatusIcon status={running ? 'running' : undefined} /> : <IdeaIcon />}</TraceIcon>
-        <TraceTitle>{running ? 'Thinking' : title}</TraceTitle>
-      </TraceLine>
+      <span mix={trace.line({ status: running ? 'running' : undefined })}>
+        <span mix={trace.icon()}>
+          {statusIcons ? <StatusIcon status={running ? 'running' : undefined} /> : <IdeaIcon />}
+        </span>
+        <span mix={trace.title()}>{running ? 'Thinking' : title}</span>
+        <span mix={trace.status()}>{traceStatusWords(running ? 'running' : undefined)}</span>
+      </span>
     )
     if (!text) return line
 
     return (
-      <TraceCollapsible
-        open={open ?? running}
-        mix={onOwnChange((next) => {
-          open = next
-          void handle.update()
-        })}
-      >
-        <TraceCollapsibleTrigger>{line}</TraceCollapsibleTrigger>
-        <TraceCollapsibleContent mix={preWrapStyles}>{text}</TraceCollapsibleContent>
-      </TraceCollapsible>
+      <collapsible.Context open={open ?? running}>
+        <div
+          mix={onOwnChange((next) => {
+            open = next
+            void handle.update()
+          })}
+        >
+          <button mix={[trace.trigger(), collapsible.trigger()]}>{line}</button>
+          <div mix={[trace.content(), preWrapStyles, collapsible.panel()]}>{text}</div>
+        </div>
+      </collapsible.Context>
     )
   }
 }
@@ -874,25 +904,27 @@ function CommandRow(
     let output = state === 'running' ? `$ ${command.command}` : outputOnly ? result : `$ ${command.command}\n${result}`
 
     return (
-      <TraceCollapsible
-        open={open ?? (openWhenDone === true && state === 'done')}
-        mix={onOwnChange((next) => {
-          open = next
-          void handle.update()
-        })}
-      >
-        <TraceCollapsibleTrigger>
-          <TraceLine status={status}>
-            <TraceIcon>{statusIcons ? <StatusIcon status={status} /> : <TerminalIcon />}</TraceIcon>
-            <TraceTitle>
-              {title} {command.command}
-            </TraceTitle>
-          </TraceLine>
-        </TraceCollapsibleTrigger>
-        <TraceCollapsibleContent>
-          <Output failed={failed}>{output}</Output>
-        </TraceCollapsibleContent>
-      </TraceCollapsible>
+      <collapsible.Context open={open ?? (openWhenDone === true && state === 'done')}>
+        <div
+          mix={onOwnChange((next) => {
+            open = next
+            void handle.update()
+          })}
+        >
+          <button mix={[trace.trigger(), collapsible.trigger()]}>
+            <span mix={trace.line({ status })}>
+              <span mix={trace.icon()}>{statusIcons ? <StatusIcon status={status} /> : <TerminalIcon />}</span>
+              <span mix={trace.title()}>
+                {title} {command.command}
+              </span>
+              <span mix={trace.status()}>{traceStatusWords(status)}</span>
+            </span>
+          </button>
+          <div mix={[trace.content(), collapsible.panel()]}>
+            <Output failed={failed}>{output}</Output>
+          </div>
+        </div>
+      </collapsible.Context>
     )
   }
 }
@@ -971,9 +1003,9 @@ export const TraceThinking = clientEntry(import.meta.url, function TraceThinking
       {phase === 'idle' ? null : <Question>{thinkingQuestion}</Question>}
       {phase === 'idle' ? null : (
         <Answer>
-          <Trace>
+          <div mix={trace()}>
             <ThinkingRow text={words.slice(0, shown).join(' ')} running={phase === 'thinking'} />
-          </Trace>
+          </div>
           {phase === 'answered' ? <p>{thinkingAnswer}</p> : null}
         </Answer>
       )}
@@ -1027,11 +1059,11 @@ export const TraceToolCalls = clientEntry(import.meta.url, function TraceToolCal
       {sent ? <Question>{toolQuestion}</Question> : null}
       {sent ? (
         <Answer>
-          <Trace announce>
+          <div mix={trace({ announce: true })}>
             {toolCommands.slice(0, started).map((command, index) => (
               <CommandRow key={command.command} command={command} state={index < finished ? 'done' : 'running'} />
             ))}
-          </Trace>
+          </div>
           {answered ? <p>{toolAnswer}</p> : null}
         </Answer>
       ) : null}
@@ -1100,7 +1132,7 @@ export const TraceDemo = clientEntry(import.meta.url, function TraceDemo(handle:
     <div mix={chatStyles}>
       <Question>{demoQuestion}</Question>
       <Answer>
-        <Trace announce key={run}>
+        <div key={run} mix={trace({ announce: true })}>
           <ThinkingRow text={words.slice(0, shown).join(' ')} running={thinking} title="Thought for 5s" statusIcons />
           {demoCommands.slice(0, started).map((command, index) => (
             <CommandRow
@@ -1113,25 +1145,27 @@ export const TraceDemo = clientEntry(import.meta.url, function TraceDemo(handle:
             />
           ))}
           {answered ? (
-            <TraceCollapsible>
-              <TraceCollapsibleTrigger>
-                <TraceLine>
-                  <TraceIcon>
-                    <GlobeIcon />
-                  </TraceIcon>
-                  <TraceTitle>Used {demoSources.length} sources</TraceTitle>
-                </TraceLine>
-              </TraceCollapsibleTrigger>
-              <TraceCollapsibleContent>
-                <Trace>
-                  {demoSources.map((source) => (
-                    <SourceLink key={source.href} href={source.href} title={source.title} />
-                  ))}
-                </Trace>
-              </TraceCollapsibleContent>
-            </TraceCollapsible>
+            <collapsible.Context>
+              <div>
+                <button mix={[trace.trigger(), collapsible.trigger()]}>
+                  <span mix={trace.line()}>
+                    <span mix={trace.icon()}>
+                      <GlobeIcon />
+                    </span>
+                    <span mix={trace.title()}>Used {demoSources.length} sources</span>
+                  </span>
+                </button>
+                <div mix={[trace.content(), collapsible.panel()]}>
+                  <div mix={trace()}>
+                    {demoSources.map((source) => (
+                      <SourceLink key={source.href} href={source.href} title={source.title} />
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </collapsible.Context>
           ) : null}
-        </Trace>
+        </div>
         {answered ? <p>{demoAnswer}</p> : null}
       </Answer>
       <button

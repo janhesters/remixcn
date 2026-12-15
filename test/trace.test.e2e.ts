@@ -96,9 +96,7 @@ function style(page: Page, selector: string, property: string) {
 /** The states the server renders, which hydration must keep. */
 function states(page: Page) {
   return page
-    .locator(
-      '[data-slot="trace-line"], [data-slot="trace-collapsible-trigger"], [data-slot="trace-collapsible-content"]',
-    )
+    .locator('[data-slot="trace-line"], [data-slot="trace-trigger"], [data-slot="trace-content"]')
     .evaluateAll((nodes) => {
       let describe = (node: Element) =>
         [
@@ -372,6 +370,13 @@ describe('Trace examples', () => {
     await trigger.click()
     assert.equal(await trigger.getAttribute('aria-expanded'), 'true')
     assert.equal(staticPage.url(), `${server.baseUrl}/`)
+    let kept = staticPage.locator('[data-slot="trace-content"][hidden]').first()
+    assert.ok((await kept.textContent())?.trim(), "a closed row's detail is in the server's HTML")
+    assert.equal(
+      await staticPage.locator('[data-slot="trace-announcer"]').count(),
+      0,
+      'the live region joins once the script runs',
+    )
 
     let serverOnly = page.locator('[data-example="Server only"]')
     let closed = serverOnly.getByRole('button', { name: /^Failed to run pnpm --version/ })
@@ -402,7 +407,7 @@ describe('Trace examples', () => {
     let failures: string[] = []
 
     for (let theme of ['light', 'dark']) {
-      let selector = `[data-theme="${theme}"] :is([data-slot="trace-title"], [data-slot="trace-description"], [data-slot="trace-collapsible-content-inner"])`
+      let selector = `[data-theme="${theme}"] :is([data-slot="trace-title"], [data-slot="trace-description"], [data-slot="trace-content"])`
       let results = await paintColors(page, selector)
       assert.ok(results.length > 10, `${theme}: ${results.length} parts`)
       for (let { label, background, text } of results) {
@@ -495,11 +500,12 @@ describe('Trace examples', () => {
   it('shimmer a running title and turn chevrons only without reduced motion, and keep text plain in forced colors', async (t) => {
     let { page } = await open(t, { reducedMotion: 'no-preference' })
     let running = '[data-example="Status"] [data-status="running"] [data-slot="trace-title"]'
-    let chevron = '[data-example="Collapsible"] [data-slot="trace-collapsible-trigger"] > [data-slot="trace-icon"] svg'
+    let chevron = page.locator('[data-example="Collapsible"] [data-slot="trace-trigger"]').first()
+    let turning = () => chevron.evaluate((e) => getComputedStyle(e, '::after').transitionDuration)
 
     assert.match(await style(page, running, 'animation-name'), /remixcn-shimmer/)
     assert.equal(await style(page, running, '-webkit-text-fill-color'), 'rgba(0, 0, 0, 0)')
-    assert.equal(await style(page, chevron, 'transition-duration'), '0.2s')
+    assert.equal(await turning(), '0.2s')
 
     await page.emulateMedia({ forcedColors: 'active' })
     assert.equal(await style(page, running, 'animation-name'), 'none')
@@ -508,13 +514,13 @@ describe('Trace examples', () => {
     await page.emulateMedia({ forcedColors: 'none', reducedMotion: 'reduce' })
     assert.equal(await style(page, running, 'animation-name'), 'none')
     assert.notEqual(await style(page, running, '-webkit-text-fill-color'), 'rgba(0, 0, 0, 0)')
-    assert.equal(await style(page, chevron, 'transition-duration'), '0s')
+    assert.equal(await turning(), '0s')
   })
 
   it('show a focus ring on row triggers, link rows and dialog rows, also in forced colors', async (t) => {
     let { page } = await open(t)
     let parts = [
-      '[data-example="Collapsible"] [data-slot="trace-collapsible-trigger"]',
+      '[data-example="Collapsible"] [data-slot="trace-trigger"]',
       '[data-example="Link"] a',
       '[data-example="Dialog"] [data-slot="dialog-trigger"]',
     ]
@@ -573,18 +579,19 @@ describe('Trace examples', () => {
     let rtl = page.locator('[aria-labelledby="direction"]')
 
     let trigger = rtl.getByRole('button', { name: /^Used 3 sources/ })
-    let [chevron, title] = await Promise.all([
-      trigger.locator('> [data-slot="trace-icon"]').boundingBox(),
-      trigger.locator('[data-slot="trace-title"]').boundingBox(),
-    ])
-    assert.ok(chevron && title && chevron.x < title.x, 'the chevron sits on the left')
-    // Open, it points down: mirrored, then turned.
-    let matrix = await trigger
-      .locator('> [data-slot="trace-icon"] svg')
-      .evaluate((e) => new DOMMatrix(getComputedStyle(e).transform))
-    assert.deepEqual(
-      [Math.round(matrix.a), Math.round(matrix.b), Math.round(matrix.c), Math.round(matrix.d)],
-      [0, 1, 1, 0],
+    // The row's trigger draws its chevron in its own ::after.
+    let chevron = await trigger.evaluate((e) => {
+      let after = getComputedStyle(e, '::after')
+      return { x: e.getBoundingClientRect().x + parseFloat(after.left), rotate: after.rotate }
+    })
+    let title = await trigger.locator('[data-slot="trace-title"]').boundingBox()
+    assert.ok(title && chevron.x < title.x, 'the chevron sits on the left')
+    assert.equal(chevron.rotate, '0deg', 'open, it points down')
+    await trigger.click()
+    assert.equal(
+      await trigger.evaluate((e) => getComputedStyle(e, '::after').rotate),
+      '90deg',
+      'closed, it points to the inline end, the left',
     )
 
     let onward = rtl

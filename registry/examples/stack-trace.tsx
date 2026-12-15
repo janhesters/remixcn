@@ -10,16 +10,9 @@ import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { bubble } from '#remixcn/ui/bubble.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { codeBlock, CodeBlockContent } from '#remixcn/ui/code-block.tsx'
+import { collapsible } from '#remixcn/ui/collapsible.tsx'
 import { message } from '#remixcn/ui/message.tsx'
-import {
-  Trace,
-  TraceCollapsible,
-  TraceCollapsibleContent,
-  TraceCollapsibleTrigger,
-  TraceIcon,
-  TraceLine,
-  TraceTitle,
-} from '#remixcn/ui/trace.tsx'
+import { trace } from '#remixcn/ui/trace.tsx'
 import { Tool } from '#remixcn/components/tool.tsx'
 import type { ToolPart } from '#remixcn/components/tool.tsx'
 
@@ -175,7 +168,7 @@ export interface StackTraceProps extends StackTraceDetailProps {
   open?: boolean
   /** The icon before the error. Defaults to a crossed circle. */
   icon?: RemixNode
-  /** Mixins for the row, a TraceCollapsible. */
+  /** Mixins for the row's element. */
   mix?: MixValue
 }
 
@@ -221,12 +214,12 @@ function LayersIcon(handle: Handle<IconProps>) {
 
 function FrameLine(handle: Handle<{ frame: StackFrame }>) {
   return () => (
-    <TraceLine>
-      <TraceIcon>
+    <span mix={trace.line()}>
+      <span mix={trace.icon()}>
         <FileCodeIcon />
-      </TraceIcon>
-      <TraceTitle>{stackFrameLabel(handle.props.frame)}</TraceTitle>
-    </TraceLine>
+      </span>
+      <span mix={trace.title()}>{stackFrameLabel(handle.props.frame)}</span>
+    </span>
   )
 }
 
@@ -255,7 +248,7 @@ export function StackTraceDetail(handle: Handle<StackTraceDetailProps>) {
       <>
         {message === '' ? null : <p mix={errorStyles}>{message}</p>}
         {frames.length === 0 ? null : (
-          <Trace>
+          <div mix={trace()}>
             {own.map((frame, index) => {
               let href = frameHref?.(frame)
               return href !== undefined && isSafeFrameHref(href) ? (
@@ -267,25 +260,27 @@ export function StackTraceDetail(handle: Handle<StackTraceDetailProps>) {
               )
             })}
             {framework.length === 0 ? null : (
-              <TraceCollapsible>
-                <TraceCollapsibleTrigger>
-                  <TraceLine>
-                    <TraceIcon>
-                      <LayersIcon />
-                    </TraceIcon>
-                    <TraceTitle>{words.frameworkFrames(framework.length)}</TraceTitle>
-                  </TraceLine>
-                </TraceCollapsibleTrigger>
-                <TraceCollapsibleContent>
-                  <div mix={codeBlock({ size: 'sm' })}>
-                    <CodeBlockContent mix={framesStyles}>
-                      {framework.map((frame) => frame.text).join('\n')}
-                    </CodeBlockContent>
+              <collapsible.Context>
+                <div>
+                  <button mix={[trace.trigger(), collapsible.trigger()]}>
+                    <span mix={trace.line()}>
+                      <span mix={trace.icon()}>
+                        <LayersIcon />
+                      </span>
+                      <span mix={trace.title()}>{words.frameworkFrames(framework.length)}</span>
+                    </span>
+                  </button>
+                  <div mix={[trace.content(), collapsible.panel()]}>
+                    <div mix={codeBlock({ size: 'sm' })}>
+                      <CodeBlockContent mix={framesStyles}>
+                        {framework.map((frame) => frame.text).join('\n')}
+                      </CodeBlockContent>
+                    </div>
                   </div>
-                </TraceCollapsibleContent>
-              </TraceCollapsible>
+                </div>
+              </collapsible.Context>
             )}
-          </Trace>
+          </div>
         )}
       </>
     )
@@ -306,21 +301,19 @@ export function StackTrace(handle: Handle<StackTraceProps>) {
     let headline = message.split('\n')[0] ?? ''
 
     return (
-      <TraceCollapsible
-        {...(open === undefined ? {} : { open })}
-        {...(defaultOpen === undefined ? {} : { defaultOpen })}
-        mix={mix}
-      >
-        <TraceCollapsibleTrigger>
-          <TraceLine status="error" statusLabel="">
-            <TraceIcon>{icon ?? <CircleXIcon />}</TraceIcon>
-            <TraceTitle>{headline === '' ? words.failed : `${words.failed}: ${headline}`}</TraceTitle>
-          </TraceLine>
-        </TraceCollapsibleTrigger>
-        <TraceCollapsibleContent mix={contentStyles}>
-          <StackTraceDetail stack={stack} error={message} frameHref={frameHref} labels={labels} />
-        </TraceCollapsibleContent>
-      </TraceCollapsible>
+      <collapsible.Context open={open} defaultOpen={defaultOpen}>
+        <div mix={mix}>
+          <button mix={[trace.trigger(), collapsible.trigger()]}>
+            <span mix={trace.line({ status: 'error' })}>
+              <span mix={trace.icon()}>{icon ?? <CircleXIcon />}</span>
+              <span mix={trace.title()}>{headline === '' ? words.failed : `${words.failed}: ${headline}`}</span>
+            </span>
+          </button>
+          <div mix={[trace.content(), contentStyles, collapsible.panel()]}>
+            <StackTraceDetail stack={stack} error={message} frameHref={frameHref} labels={labels} />
+          </div>
+        </div>
+      </collapsible.Context>
     )
   }
 }
@@ -340,13 +333,13 @@ const invoiceStack = `TypeError: Cannot read properties of undefined (reading 't
 /** Your frames link to the file at their line; the framework frames fold away. */
 export const StackTraceFrames = clientEntry(import.meta.url, function StackTraceFrames() {
   return () => (
-    <Trace mix={widthStyles}>
+    <div mix={[trace(), widthStyles]}>
       <StackTrace
         stack={invoiceStack}
         defaultOpen
         frameHref={(frame) => (frame.file ? `#${frame.file}:${frame.line}` : undefined)}
       />
-    </Trace>
+    </div>
   )
 })
 
@@ -455,7 +448,7 @@ export const StackTraceDemo = clientEntry(import.meta.url, function StackTraceDe
         {started > 0 ? (
           <div mix={message()}>
             <div mix={[message.content(), answerStyles]}>
-              <Trace>{demoCalls.slice(0, started).map((call, index) => row(call, index, busy))}</Trace>
+              <div mix={trace()}>{demoCalls.slice(0, started).map((call, index) => row(call, index, busy))}</div>
               {answered ? <p>{demoAnswer}</p> : null}
             </div>
           </div>

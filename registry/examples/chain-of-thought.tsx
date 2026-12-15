@@ -12,24 +12,11 @@ import { badge } from '#remixcn/ui/badge.tsx'
 import type { BadgeOptions } from '#remixcn/ui/badge.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { codeBlock, CodeBlockContent } from '#remixcn/ui/code-block.tsx'
-import { onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
+import { collapsible, onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
+import type { CollapsiblePanelOptions } from '#remixcn/ui/collapsible.tsx'
 import { Spinner } from '#remixcn/ui/spinner.tsx'
-import {
-  Trace,
-  TraceCollapsible,
-  TraceCollapsibleContent,
-  TraceCollapsibleTrigger,
-  TraceDescription,
-  TraceIcon,
-  TraceLine,
-  TraceTitle,
-} from '#remixcn/ui/trace.tsx'
-import type {
-  TraceCollapsibleContentProps,
-  TraceCollapsibleTriggerProps,
-  TraceLineProps,
-  TraceStatus,
-} from '#remixcn/ui/trace.tsx'
+import { trace, traceStatusWords } from '#remixcn/ui/trace.tsx'
+import type { TraceStatus } from '#remixcn/ui/trace.tsx'
 
 // Chain of Thought is a summary row of a Trace, such as "Researched in 3
 // steps", that opens into the steps an agent took. Each step is a line, or a
@@ -53,16 +40,21 @@ export interface ChainOfThoughtProps extends Props<'div'> {
   onOpenChange?: (open: boolean) => void
 }
 
-export interface ChainOfThoughtHeaderProps extends TraceCollapsibleTriggerProps {
+export interface ChainOfThoughtHeaderProps extends Omit<
+  Props<'button'>,
+  'type' | 'id' | 'aria-expanded' | 'aria-controls'
+> {
   /** The icon before the title. Defaults to the summary's status icon. */
   icon?: RemixNode
   /** Secondary text after the title, such as a duration. */
   description?: RemixNode
 }
 
-export interface ChainOfThoughtContentProps extends TraceCollapsibleContentProps {}
+export interface ChainOfThoughtContentProps extends Omit<Props<'div'>, 'id' | 'hidden'>, CollapsiblePanelOptions {}
 
-export interface ChainOfThoughtStepProps extends Omit<TraceLineProps, 'children'> {
+export interface ChainOfThoughtStepProps extends Omit<Props<'span'>, 'children'> {
+  /** The state of the step. Leave it out for a step that is done. */
+  status?: TraceStatus
   /** The step, in the tense of its status, such as "Searching the web" or "Searched the web". */
   label: RemixNode
   /** Secondary text after the label, such as a count. */
@@ -86,6 +78,8 @@ interface ChainOfThoughtContext {
   status?: TraceStatus
   /** False while there are no steps, so there's nothing to open yet. */
   collapsible: boolean
+  /** Hears the summary's own change, from its header or its content, and leaves the steps' changes to them. */
+  onOwnChange: ReturnType<typeof onCollapsibleChange>
 }
 
 type PartElement = { type: unknown; props: { children?: RemixNode } }
@@ -176,6 +170,17 @@ export function ChainOfThought(handle: Handle<ChainOfThoughtProps, ChainOfThough
     void handle.update()
   }
 
+  // The header and the content announce the summary's change. A step's
+  // change bubbles through the content too, so only the part's own counts.
+  // Listeners around the summary see the change after this one and may
+  // still cancel it, so it applies once the dispatch is over.
+  let onOwnChange = onCollapsibleChange((event) => {
+    if (event.target !== event.currentTarget) return
+    queueMicrotask(() => {
+      if (!event.defaultPrevented) change(event.open)
+    })
+  })
+
   return () => {
     let { status, open, defaultOpen: _defaultOpen, onOpenChange: _onOpenChange, children, mix, ...props } = handle.props
     // A new run starts with the summary following it again.
@@ -183,39 +188,17 @@ export function ChainOfThought(handle: Handle<ChainOfThoughtProps, ChainOfThough
     running = status === 'running'
 
     let content = findContent(children)
-    let collapsible = content === undefined || hasContent(content.props.children)
-    handle.context.set({ status, collapsible })
+    let opens = content === undefined || hasContent(content.props.children)
+    handle.context.set({ status, collapsible: opens, onOwnChange })
 
-    if (!collapsible) {
-      return (
-        <div data-slot="chain-of-thought" {...props} mix={[rowRule, mix]}>
-          {children}
-        </div>
-      )
-    }
-
-    return (
-      <TraceCollapsible
-        data-slot="chain-of-thought"
-        {...props}
-        open={open ?? choice ?? running}
-        mix={[
-          // The caller's handlers run first, so they can cancel the change.
-          mix,
-          onCollapsibleChange((event) => {
-            // A step's change bubbles through the summary.
-            if (event.target !== event.currentTarget) return
-            // Listeners around the row see the change after this one and may
-            // still cancel it, so it applies once the dispatch is over.
-            queueMicrotask(() => {
-              if (!event.defaultPrevented) change(event.open)
-            })
-          }),
-        ]}
-      >
+    let row = (
+      <div data-slot="chain-of-thought" {...props} mix={[rowRule, mix]}>
         {children}
-      </TraceCollapsible>
+      </div>
     )
+    if (!opens) return row
+
+    return <collapsible.Context open={open ?? choice ?? running}>{row}</collapsible.Context>
   }
 }
 
@@ -227,21 +210,27 @@ export function ChainOfThoughtHeader(handle: Handle<ChainOfThoughtHeaderProps>) 
   return () => {
     let summary = handle.context.get(ChainOfThought) as ChainOfThoughtContext | undefined
     let status = summary?.status
-    let { icon, description, children, ...props } = handle.props
+    let { icon, description, children, mix, ...props } = handle.props
 
     let line = (
-      <TraceLine status={status}>
-        <TraceIcon>{icon ?? <ChainOfThoughtStatusIcon status={status} />}</TraceIcon>
-        <TraceTitle>{children}</TraceTitle>
-        {description === undefined ? null : <TraceDescription>{description}</TraceDescription>}
-      </TraceLine>
+      <span mix={trace.line({ status })}>
+        <span mix={trace.icon()}>{icon ?? <ChainOfThoughtStatusIcon status={status} />}</span>
+        <span mix={trace.title()}>{children}</span>
+        {description === undefined ? null : <span mix={trace.description()}>{description}</span>}
+        <span mix={trace.status()}>{traceStatusWords(status)}</span>
+      </span>
     )
     if (summary && !summary.collapsible) return line
 
     return (
-      <TraceCollapsibleTrigger data-slot="chain-of-thought-header" {...props}>
+      <button
+        data-slot="chain-of-thought-header"
+        {...props}
+        // The caller's handlers run first, so they can cancel the click.
+        mix={[trace.trigger(), mix, collapsible.trigger(), summary?.onOwnChange]}
+      >
         {line}
-      </TraceCollapsibleTrigger>
+      </button>
     )
   }
 }
@@ -255,12 +244,16 @@ export function ChainOfThoughtContent(handle: Handle<ChainOfThoughtContentProps>
   return () => {
     let summary = handle.context.get(ChainOfThought) as ChainOfThoughtContext | undefined
     if (summary && !summary.collapsible) return null
-    let { children, ...props } = handle.props
+    let { children, hiddenUntilFound, mix, ...props } = handle.props
 
     return (
-      <TraceCollapsibleContent data-slot="chain-of-thought-content" {...props}>
-        <Trace>{children}</Trace>
-      </TraceCollapsibleContent>
+      <div
+        data-slot="chain-of-thought-content"
+        {...props}
+        mix={[trace.content(), mix, collapsible.panel({ hiddenUntilFound }), summary?.onOwnChange]}
+      >
+        <div mix={trace()}>{children}</div>
+      </div>
     )
   }
 }
@@ -273,27 +266,30 @@ const onwardRule = css(mirrorInRtl)
  */
 export function ChainOfThoughtStep(handle: Handle<ChainOfThoughtStepProps>) {
   return () => {
-    let { label, description, icon, href, defaultOpen, children, status, ...props } = handle.props
+    let { label, description, icon, href, defaultOpen, children, status, mix, ...props } = handle.props
 
     let line = (
-      <TraceLine {...props} status={status}>
-        <TraceIcon>{icon ?? <ChainOfThoughtStatusIcon status={status} />}</TraceIcon>
-        <TraceTitle>{label}</TraceTitle>
-        {description === undefined ? null : <TraceDescription>{description}</TraceDescription>}
+      <span {...props} mix={[trace.line({ status }), mix]}>
+        <span mix={trace.icon()}>{icon ?? <ChainOfThoughtStatusIcon status={status} />}</span>
+        <span mix={trace.title()}>{label}</span>
+        {description === undefined ? null : <span mix={trace.description()}>{description}</span>}
         {href !== undefined && !hasContent(children) ? (
-          <TraceIcon mix={onwardRule}>
+          <span mix={[trace.icon(), onwardRule]}>
             <ChevronRightIcon />
-          </TraceIcon>
+          </span>
         ) : null}
-      </TraceLine>
+        <span mix={trace.status()}>{traceStatusWords(status)}</span>
+      </span>
     )
 
     if (hasContent(children)) {
       return (
-        <TraceCollapsible data-slot="chain-of-thought-step-row" defaultOpen={defaultOpen}>
-          <TraceCollapsibleTrigger>{line}</TraceCollapsibleTrigger>
-          <TraceCollapsibleContent>{children}</TraceCollapsibleContent>
-        </TraceCollapsible>
+        <collapsible.Context defaultOpen={defaultOpen}>
+          <div data-slot="chain-of-thought-step-row" mix={rowRule}>
+            <button mix={[trace.trigger(), collapsible.trigger()]}>{line}</button>
+            <div mix={[trace.content(), collapsible.panel()]}>{children}</div>
+          </div>
+        </collapsible.Context>
       )
     }
     if (href !== undefined) {
@@ -524,9 +520,9 @@ export const ChainOfThoughtPreview = clientEntry(
   import.meta.url,
   function ChainOfThoughtPreview(handle: Handle<ChainOfThoughtPreviewProps>) {
     return () => (
-      <Trace mix={widthStyles}>
+      <div mix={[trace(), widthStyles]}>
         <Summary {...handle.props} />
-      </Trace>
+      </div>
     )
   },
 )
@@ -673,13 +669,13 @@ export const ChainOfThoughtDemo = clientEntry(import.meta.url, function ChainOfT
     <div mix={demoStyles}>
       {sent ? <p mix={questionStyles}>{demoQuestion}</p> : null}
       {sent ? (
-        <Trace mix={widthStyles}>
+        <div mix={[trace(), widthStyles]}>
           <Summary
             title={answered ? `Researched in ${demoSteps.length} steps` : 'Researching'}
             status={answered ? undefined : 'running'}
             steps={seeds()}
           />
-        </Trace>
+        </div>
       ) : null}
       {answered ? <p>{demoAnswer}</p> : null}
       <button

@@ -3,22 +3,14 @@
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { clientEntry, css, on, ref } from 'remix/component'
-import type { Handle } from 'remix/component'
+import type { Handle, Props } from 'remix/component'
 
 import { CircleCheckIcon, Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import { onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
-import {
-  Trace,
-  TraceCollapsible,
-  TraceCollapsibleContent,
-  TraceCollapsibleTrigger,
-  TraceIcon,
-  TraceLine,
-  TraceTitle,
-} from '#remixcn/ui/trace.tsx'
-import type { TraceProps } from '#remixcn/ui/trace.tsx'
+import { collapsible, onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
+import { trace, traceStatusWords } from '#remixcn/ui/trace.tsx'
+import type { TraceOptions } from '#remixcn/ui/trace.tsx'
 
 // The agent's todo list, in two sections: what is left and what is done.
 // Queue takes plain data keyed by your IDs, so a todo keeps its place, and
@@ -43,7 +35,7 @@ export interface QueueTodo {
 
 export type QueueSection = 'pending' | 'completed'
 
-export interface QueueProps extends Omit<TraceProps, 'children'> {
+export interface QueueProps extends Omit<Props<'div'>, 'children'>, TraceOptions {
   todos: QueueTodo[]
   /**
    * Whether the agent still works on the list. The todo in progress
@@ -94,10 +86,10 @@ function ListChecksIcon(handle: Handle<IconProps>) {
   )
 }
 
-/** Calls back for the row's own change only: a todo's change event bubbles through its section too. */
+/** Calls back for the row's own change, which its trigger or panel announces: a todo's change event bubbles through its section too. */
 function onOwnChange(handler: (open: boolean) => void) {
   return onCollapsibleChange((event) => {
-    if (event.target === event.currentTarget) handler(event.open)
+    if ((event.target as Node).parentNode === event.currentTarget) handler(event.open)
   })
 }
 
@@ -116,11 +108,11 @@ export function QueueItem(handle: Handle<QueueItemProps>) {
   return () => {
     let { todo, running = false, open } = handle.props
     let line = (
-      <TraceLine
-        status={running && todo.status === 'in_progress' ? 'running' : undefined}
+      <span
         data-todo-status={todo.status}
+        mix={trace.line({ status: running && todo.status === 'in_progress' ? 'running' : undefined })}
       >
-        <TraceIcon>
+        <span mix={trace.icon()}>
           {todo.status === 'completed' ? (
             <CircleCheckIcon />
           ) : todo.status === 'in_progress' ? (
@@ -128,27 +120,31 @@ export function QueueItem(handle: Handle<QueueItemProps>) {
           ) : (
             <CircleIcon />
           )}
-        </TraceIcon>
-        <TraceTitle>{todo.title}</TraceTitle>
-      </TraceLine>
+        </span>
+        <span mix={trace.title()}>{todo.title}</span>
+        <span mix={trace.status()}>
+          {traceStatusWords(running && todo.status === 'in_progress' ? 'running' : undefined)}
+        </span>
+      </span>
     )
 
     if (!todo.description) return line
 
     return (
-      <TraceCollapsible
-        data-todo-id={todo.id}
-        open={open}
-        mix={onOwnChange((next) => handle.props.onOpenChange?.(next, handle.props.todo.id))}
-      >
-        <TraceCollapsibleTrigger>{line}</TraceCollapsibleTrigger>
-        <TraceCollapsibleContent>{todo.description}</TraceCollapsibleContent>
-      </TraceCollapsible>
+      <collapsible.Context open={open}>
+        <div
+          data-todo-id={todo.id}
+          mix={onOwnChange((next) => handle.props.onOpenChange?.(next, handle.props.todo.id))}
+        >
+          <button mix={[trace.trigger(), collapsible.trigger()]}>{line}</button>
+          <div mix={[trace.content(), collapsible.panel()]}>{todo.description}</div>
+        </div>
+      </collapsible.Context>
     )
   }
 }
 
-const triggerSlot = '[data-slot="trace-collapsible-trigger"]'
+const triggerSlot = '[data-slot="trace-trigger"]'
 
 /**
  * The todo list: a section of todos left and one of todos done, each a row
@@ -204,6 +200,7 @@ export function Queue(handle: Handle<QueueProps>) {
       onOpenChange,
       pendingTitle = (count) => `${count} to do`,
       completedTitle = (count) => `${count} completed`,
+      announce,
       mix,
       ...props
     } = handle.props
@@ -227,38 +224,35 @@ export function Queue(handle: Handle<QueueProps>) {
     ]
 
     return (
-      <Trace {...props} mix={[rootRef, mix]}>
+      <div {...props} mix={[trace({ announce }), rootRef, mix]}>
         {sections.map((section) =>
           section.todos.length === 0 ? null : (
-            <TraceCollapsible
-              key={section.key}
-              data-queue-section={section.key}
-              defaultOpen={defaultOpen.includes(section.key)}
-              mix={onOwnChange((open) => onOpenChange?.(open, section.key))}
-            >
-              <TraceCollapsibleTrigger>
-                <TraceLine>
-                  <TraceIcon>{section.icon}</TraceIcon>
-                  <TraceTitle>{section.title(section.todos.length)}</TraceTitle>
-                </TraceLine>
-              </TraceCollapsibleTrigger>
-              <TraceCollapsibleContent>
-                <Trace>
-                  {section.todos.map((todo) => (
-                    <QueueItem
-                      key={todo.id}
-                      todo={todo}
-                      running={running}
-                      open={opened.has(todo.id)}
-                      onOpenChange={setTodoOpen}
-                    />
-                  ))}
-                </Trace>
-              </TraceCollapsibleContent>
-            </TraceCollapsible>
+            <collapsible.Context key={section.key} defaultOpen={defaultOpen.includes(section.key)}>
+              <div data-queue-section={section.key} mix={onOwnChange((open) => onOpenChange?.(open, section.key))}>
+                <button mix={[trace.trigger(), collapsible.trigger()]}>
+                  <span mix={trace.line()}>
+                    <span mix={trace.icon()}>{section.icon}</span>
+                    <span mix={trace.title()}>{section.title(section.todos.length)}</span>
+                  </span>
+                </button>
+                <div mix={[trace.content(), collapsible.panel()]}>
+                  <div mix={trace()}>
+                    {section.todos.map((todo) => (
+                      <QueueItem
+                        key={todo.id}
+                        todo={todo}
+                        running={running}
+                        open={opened.has(todo.id)}
+                        onOpenChange={setTodoOpen}
+                      />
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </collapsible.Context>
           ),
         )}
-      </Trace>
+      </div>
     )
   }
 }

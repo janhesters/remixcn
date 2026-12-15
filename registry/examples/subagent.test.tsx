@@ -30,9 +30,7 @@ describe('Subagent', () => {
       { expanded: 'true', name: 'Running the docs agent Cancelled' },
     ])
     assert.deepEqual(
-      slots(html, 'trace-collapsible')
-        .map((row) => row.get('data-subagent'))
-        .filter(Boolean),
+      tags(html).flatMap((tag) => tag.attributes.get('data-subagent') ?? []),
       ['research', 'history', 'benchmark', 'docs'],
     )
   })

@@ -34,9 +34,7 @@ function example(page: Page, title: string) {
 /** The states the server renders, which hydration must keep. */
 function states(page: Page) {
   return page
-    .locator(
-      '[data-slot="trace-line"], [data-slot="trace-collapsible-trigger"], [data-slot="trace-collapsible-content"]',
-    )
+    .locator('[data-slot="trace-line"], [data-slot="trace-trigger"], [data-slot="trace-content"]')
     .evaluateAll((nodes) =>
       nodes.map((node) =>
         [
