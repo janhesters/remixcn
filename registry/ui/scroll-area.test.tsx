@@ -3,135 +3,141 @@ import { renderToString } from 'remix/component/server'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { ScrollArea, ScrollBar } from './scroll-area.tsx'
+import { tags } from '../../test/html.ts'
+import { scrollArea } from './scroll-area.tsx'
 
-interface Tag {
-  name: string
-  attributes: Map<string, string>
-  index: number
-}
-
-function tags(html: string): Tag[] {
-  return [...html.matchAll(/<([a-z][a-z0-9-]*)((?:\s+[^\s=>]+(?:="[^"]*")?)*)\s*\/?>/g)].map((match) => ({
-    name: match[1] ?? '',
-    index: match.index,
-    attributes: new Map(
-      [...(match[2] ?? '').matchAll(/\s+([^\s=>]+)(?:="([^"]*)")?/g)].map(([, key, value]) => [key ?? '', value ?? '']),
-    ),
-  }))
-}
-
-function slots(html: string, slot: string) {
-  return tags(html).filter((tag) => tag.attributes.get('data-slot') === slot)
+function slots(html: string, slot: string, all = tags(html)) {
+  return all.filter((tag) => tag.attributes.get('data-slot') === slot)
 }
 
 const tagNames = Array.from({ length: 20 }, (_, index) => `v1.2.0-beta.${20 - index}`)
 
-describe('ScrollArea on the server', () => {
-  it('renders a native, focusable viewport around the content, with a vertical scrollbar and a corner beside it', async () => {
+describe('scrollArea() on the server', () => {
+  it('renders the parts on the elements the caller wrote, with a focusable viewport and decorative scrollbars', async () => {
     let html = await renderToString(
-      <ScrollArea>
-        <h4>Tags</h4>
-        {tagNames.map((name) => (
-          <p key={name}>{name}</p>
-        ))}
-      </ScrollArea>,
+      <scrollArea.Context>
+        <section mix={scrollArea()}>
+          <div mix={scrollArea.viewport()}>
+            <ul mix={scrollArea.content()}>
+              {tagNames.map((name) => (
+                <li key={name}>{name}</li>
+              ))}
+            </ul>
+          </div>
+          <div mix={scrollArea.scrollbar()}>
+            <div mix={scrollArea.thumb()} />
+          </div>
+          <div mix={scrollArea.scrollbar('horizontal')}>
+            <div mix={scrollArea.thumb()} />
+          </div>
+          <div mix={scrollArea.corner()} />
+        </section>
+        ,
+      </scrollArea.Context>,
     )
 
-    let [root] = slots(html, 'scroll-area')
-    let [viewport] = slots(html, 'scroll-area-viewport')
-    let [content] = slots(html, 'scroll-area-content')
-    let scrollbars = slots(html, 'scroll-area-scrollbar')
-    let [corner] = slots(html, 'scroll-area-corner')
+    let order = tags(html)
+    let [root] = slots(html, 'scroll-area', order)
+    let [viewport] = slots(html, 'scroll-area-viewport', order)
+    let [content] = slots(html, 'scroll-area-content', order)
+    let scrollbars = slots(html, 'scroll-area-scrollbar', order)
+    let [corner] = slots(html, 'scroll-area-corner', order)
 
+    assert.equal(root?.name, 'section')
+    assert.equal(content?.name, 'ul')
     assert.ok(root && viewport && content && corner)
     assert.equal(viewport.attributes.get('tabindex'), '0')
-    assert.ok(root.index < viewport.index && viewport.index < content.index)
-    assert.ok(html.indexOf('v1.2.0-beta.1<') > content.index)
-    assert.deepEqual(
-      scrollbars.map((scrollbar) => scrollbar.attributes.get('data-orientation')),
-      ['vertical'],
-    )
-    assert.ok(html.indexOf('v1.2.0-beta.1<') < (scrollbars[0]?.index ?? 0), 'the scrollbar sits after the viewport')
-    for (let part of [...scrollbars, corner]) assert.equal(part.attributes.get('aria-hidden'), 'true')
-    assert.equal(slots(html, 'scroll-area-thumb')[0]?.attributes.get('data-orientation'), 'vertical')
-  })
-
-  it('leaves the scrollbars to the browser until it runs the scroll area', async () => {
-    let html = await renderToString(<ScrollArea>Long content</ScrollArea>)
-
-    assert.equal(slots(html, 'scroll-area')[0]?.attributes.has('data-scrollbars'), false)
-  })
-
-  it('lifts a horizontal ScrollBar out of the content, beside the default vertical one', async () => {
-    let html = await renderToString(
-      <ScrollArea>
-        <figure>Photo</figure>
-        <ScrollBar orientation="horizontal" />
-      </ScrollArea>,
-    )
-
-    let [content] = slots(html, 'scroll-area-content')
-    let scrollbars = slots(html, 'scroll-area-scrollbar')
+    assert.equal(viewport.attributes.has('role'), false)
+    assert.ok(order.indexOf(root) < order.indexOf(viewport) && order.indexOf(viewport) < order.indexOf(content))
     assert.deepEqual(
       scrollbars.map((scrollbar) => scrollbar.attributes.get('data-orientation')),
       ['vertical', 'horizontal'],
     )
-    assert.ok(scrollbars.every((scrollbar) => scrollbar.index > html.indexOf('</figure>')))
-    assert.ok((content?.index ?? 0) < html.indexOf('<figure'))
+    for (let part of [...scrollbars, corner]) assert.equal(part.attributes.get('aria-hidden'), 'true')
+    assert.equal(slots(html, 'scroll-area-thumb').length, 2)
   })
 
-  it("uses the caller's vertical ScrollBar in place of the default", async () => {
+  it('leaves the scrollbars to the browser until it runs the scroll area', async () => {
     let html = await renderToString(
-      <ScrollArea>
-        Content
-        <ScrollBar class="slim" />
-      </ScrollArea>,
+      <scrollArea.Context>
+        <div mix={scrollArea()}>
+          <div mix={scrollArea.viewport()}>Long content</div>
+        </div>
+      </scrollArea.Context>,
     )
 
-    let scrollbars = slots(html, 'scroll-area-scrollbar')
-    assert.equal(scrollbars.length, 1)
-    assert.match(scrollbars[0]?.attributes.get('class') ?? '', /slim/)
+    assert.equal(slots(html, 'scroll-area')[0]?.attributes.has('data-scrollbars'), false)
   })
 
-  it('names the viewport as a region when the caller labels the scroll area', async () => {
-    let labelled = await renderToString(<ScrollArea aria-label="Release tags">Content</ScrollArea>)
-    let [root] = slots(labelled, 'scroll-area')
-    let [viewport] = slots(labelled, 'scroll-area-viewport')
+  it('makes a named viewport a region, and keeps the role and tab stop the caller gives', async () => {
+    let labelled = await renderToString(
+      <scrollArea.Context>
+        <div aria-label="Release tags" mix={scrollArea.viewport()} />
+      </scrollArea.Context>,
+    )
+    assert.equal(slots(labelled, 'scroll-area-viewport')[0]?.attributes.get('role'), 'region')
 
-    assert.equal(root?.attributes.has('aria-label'), false)
-    assert.equal(viewport?.attributes.get('aria-label'), 'Release tags')
-    assert.equal(viewport?.attributes.get('role'), 'region')
+    let labelledBy = await renderToString(
+      <scrollArea.Context>
+        <div aria-labelledby="tags-title" mix={scrollArea.viewport()} />
+      </scrollArea.Context>,
+    )
+    assert.equal(slots(labelledBy, 'scroll-area-viewport')[0]?.attributes.get('role'), 'region')
 
-    let unlabelled = await renderToString(<ScrollArea>Content</ScrollArea>)
-    assert.equal(slots(unlabelled, 'scroll-area-viewport')[0]?.attributes.has('role'), false)
+    let own = await renderToString(
+      <scrollArea.Context>
+        <div role="log" tabIndex={-1} aria-label="Build log" mix={scrollArea.viewport()} />
+      </scrollArea.Context>,
+    )
+    let [viewport] = slots(own, 'scroll-area-viewport')
+    assert.equal(viewport?.attributes.get('role'), 'log')
+    assert.equal(viewport?.attributes.get('tabindex'), '-1')
   })
 
-  it("passes the caller's attributes and mixins to the root and the scrollbar", async () => {
+  it("keeps the caller's attributes, and a css() mixed in after the role", async () => {
     let html = await renderToString(
-      <ScrollArea class="tags" data-testid="tags" mix={css({ height: '18rem' })}>
-        Content
-        <ScrollBar orientation="horizontal" data-testid="bar" />
-      </ScrollArea>,
+      <scrollArea.Context>
+        <div class="tags" data-testid="tags" mix={[scrollArea(), css({ height: '18rem' })]}>
+          <div mix={scrollArea.scrollbar('horizontal')} data-testid="bar" />
+        </div>
+      </scrollArea.Context>,
     )
 
     assert.match(slots(html, 'scroll-area')[0]?.attributes.get('class') ?? '', /tags/)
     assert.equal(slots(html, 'scroll-area')[0]?.attributes.get('data-testid'), 'tags')
-    assert.equal(slots(html, 'scroll-area-scrollbar')[1]?.attributes.get('data-testid'), 'bar')
+    assert.equal(slots(html, 'scroll-area-scrollbar')[0]?.attributes.get('data-testid'), 'bar')
     assert.match(html, /height: 18rem/)
   })
 
-  it('fails the render when a ScrollBar is not a direct child of a ScrollArea', async () => {
-    await assert.rejects(renderToString(<ScrollBar />), /ScrollBar must be a direct child of a ScrollArea/)
-    await assert.rejects(
-      renderToString(
-        <ScrollArea>
-          <div>
-            <ScrollBar orientation="horizontal" />
-          </div>
-        </ScrollArea>,
-      ),
-      /ScrollBar must be a direct child of a ScrollArea/,
+  it('renders scrollArea() alone without a Context, and reports a part outside one', async () => {
+    let alone = await renderToString(
+      <div tabIndex={0} mix={scrollArea()}>
+        Tags
+      </div>,
+    )
+    assert.equal(slots(alone, 'scroll-area').length, 1)
+
+    let reported: unknown[] = []
+    let report = console.error
+    console.error = (error: unknown) => reported.push(error)
+    try {
+      let orphans = await renderToString(
+        <div>
+          <div mix={scrollArea.viewport()} />
+          <div mix={scrollArea.scrollbar()} />
+        </div>,
+      )
+      assert.equal(slots(orphans, 'scroll-area-viewport').length, 0)
+      assert.equal(slots(orphans, 'scroll-area-scrollbar').length, 0)
+    } finally {
+      console.error = report
+    }
+    assert.deepEqual(
+      reported.map((error) => String(error)),
+      [
+        'Error: scrollArea.viewport() must be inside a scrollArea.Context',
+        'Error: scrollArea.scrollbar() must be inside a scrollArea.Context',
+      ],
     )
   })
 })

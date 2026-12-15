@@ -167,6 +167,9 @@ export function LayoutPage(handle: Handle<{ stylesheets: string[]; script: Scrip
                 <Example name="scroll-area-both" title="Both axes">
                   <scrollArea.ScrollAreaBothAxes />
                 </Example>
+                <Example name="scroll-area-native" title="Native scrollbars">
+                  <scrollArea.ScrollAreaNative />
+                </Example>
               </div>
             </Section>
 

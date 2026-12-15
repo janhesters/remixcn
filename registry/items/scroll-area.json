@@ -2,7 +2,7 @@
   "name": "scroll-area",
   "type": "registry:ui",
   "title": "Scroll Area",
-  "description": "A native scroll container with thin scrollbars that follow it. The system's scrollbars stay without JavaScript and in forced colors.",
-  "registryDependencies": ["@remixcn/styles", "@remixcn/theme"],
+  "description": "A scrollArea() mixin and its roles on your own elements: a native scroll container with thin scrollbars that follow it, or alone with thin system scrollbars. The system's scrollbars stay without JavaScript and in forced colors.",
+  "registryDependencies": ["@remixcn/scroll-area-mixins", "@remixcn/theme"],
   "files": [{ "path": "registry/ui/scroll-area.tsx", "type": "registry:ui", "target": "@ui/scroll-area.tsx" }]
 }

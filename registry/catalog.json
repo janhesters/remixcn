@@ -1295,7 +1295,7 @@
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/examples/scroll-area-example.tsx",
       "behavior": "https://base-ui.com/react/components/scroll-area.md",
       "dependsOn": [
-        "styles",
+        "scroll-area-mixins",
         "theme"
       ],
       "upstreamImports": [
@@ -2576,6 +2576,27 @@
       "upstreamImports": [],
       "target": "registry/lib/inline-citation-mixins.ts",
       "note": "Holds inlineCitation and its roles, which Inline Citation exposes: a secondary chip beside hoverCard.trigger() that a tap opens, a card that stays phrasing content beside hoverCard.content(), and the source's title, description, link and quote, with citationHref(), citationHost() and citationLabel()."
+    },
+    {
+      "name": "scroll-area-mixins",
+      "title": "Scroll Area mixins",
+      "kind": "helper",
+      "batch": 3,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/scroll-area.tsx",
+      "behavior": "https://base-ui.com/react/components/scroll-area.md",
+      "dependsOn": [
+        "gesture",
+        "state",
+        "styles",
+        "theme"
+      ],
+      "upstreamImports": [
+        "@base-ui/react",
+        "cn",
+        "react"
+      ],
+      "target": "registry/lib/scroll-area-mixins.tsx",
+      "note": "The roles behind Scroll Area's scrollArea() namespace on the caller's own elements, with the Context their parts share: the root, a native viewport, its content, thin scrollbars with their thumbs, and the corner, with Base UI's state attributes and CSS variables written on scroll. Thumb drags and track presses run on drag(). The root alone is a native scroll container with thin system scrollbars. It ships with Scroll Area, whose scrollArea() delegates to it."
     }
   ],
   "patterns": [
