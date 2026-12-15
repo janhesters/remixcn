@@ -9,7 +9,7 @@ export const page = componentPage({
 import type { Handle } from 'remix/component'
 
 import type { CivilDate } from '#remixcn/lib/civil-date.ts'
-import { Calendar } from '#remixcn/ui/calendar.tsx'
+import { Calendar, onCalendarChange } from '#remixcn/ui/calendar.tsx'
 
 export const DueDate = clientEntry(import.meta.url, function DueDate(handle: Handle<{ today: CivilDate }>) {
   let date: CivilDate | null = null
@@ -20,10 +20,10 @@ export const DueDate = clientEntry(import.meta.url, function DueDate(handle: Han
       locale="en-US"
       name="due"
       value={date}
-      onValueChange={(next) => {
-        date = next
+      mix={onCalendarChange((event) => {
+        date = event.value as CivilDate | null
         void handle.update()
-      }}
+      })}
     />
   )
 })`,
@@ -36,7 +36,11 @@ export const DueDate = clientEntry(import.meta.url, function DueDate(handle: Han
         range, and <Code>Intl</Code> writes the labels, weekdays and digits.
       </P>
       <P>
-        The calendar runs inside your client entry, like Button. To open it from a field, use the{' '}
+        Calendar stays a component, since it builds its grid from data, and runs inside your client entry. Each picked
+        value is a cancelable <Code>CalendarChangeEvent</Code>, and each new month a{' '}
+        <Code>CalendarMonthChangeEvent</Code>, which you listen for with <Code>onCalendarChange()</Code> and{' '}
+        <Code>onCalendarMonthChange()</Code> in its <Code>mix</Code>. To draw a day outside it, such as a strip of
+        upcoming days, give your own button <Code>calendar.day()</Code>. To open it from a field, use the{' '}
         <A to="docs/components/date-picker/">Date Picker</A> recipe.
       </P>
     </>
@@ -82,8 +86,9 @@ export const DueDate = clientEntry(import.meta.url, function DueDate(handle: Han
   forms: () => (
     <P>
       With <Code>name</Code>, hidden inputs hold the value: one day, each day of a list, or both ends of a range, and{' '}
-      <Code>form</Code> names a form outside it. A form reset returns the calendar to <Code>defaultValue</Code> and
-      calls <Code>onValueChange</Code> with <Code>reason: 'reset'</Code>. A disabled calendar leaves its value out.
+      <Code>form</Code> names a form outside it. A form reset proposes <Code>defaultValue</Code> again with a{' '}
+      <Code>CalendarChangeEvent</Code> whose <Code>reason</Code> is <Code>'reset'</Code>. A disabled calendar leaves its
+      value out.
     </P>
   ),
   withoutJavaScript: () => (

@@ -9,7 +9,7 @@ import { addDays, dateParts, dayOfWeek, formatCivilDate, todayIn, toCivilDate } 
 import type { CivilDate } from '#remixcn/lib/civil-date.ts'
 import { CalendarIcon, ClockIcon } from '#remixcn/lib/icons.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import { Calendar } from '#remixcn/ui/calendar.tsx'
+import { Calendar, onCalendarChange, onCalendarMonthChange } from '#remixcn/ui/calendar.tsx'
 import type { CalendarLabels, DateRange } from '#remixcn/ui/calendar.tsx'
 import { Card, CardContent, CardFooter } from '#remixcn/ui/card.tsx'
 import { field } from '#remixcn/ui/field.tsx'
@@ -63,12 +63,14 @@ export const CalendarDemo = clientEntry(import.meta.url, function CalendarDemo(h
     <Calendar
       today={handle.props.today ?? today}
       value={date}
-      onValueChange={(next) => {
-        date = next
-        void handle.update()
-      }}
       captionLayout="dropdown"
-      mix={bordered}
+      mix={[
+        bordered,
+        onCalendarChange((event) => {
+          date = event.value as CivilDate | null
+          void handle.update()
+        }),
+      ]}
     />
   )
 })
@@ -90,12 +92,14 @@ export const CalendarRange = clientEntry(import.meta.url, function CalendarRange
       mode="range"
       defaultMonth={from}
       value={range}
-      onValueChange={(next) => {
-        range = next
-        void handle.update()
-      }}
       numberOfMonths={2}
-      mix={bordered}
+      mix={[
+        bordered,
+        onCalendarChange((event) => {
+          range = event.value as DateRange | null
+          void handle.update()
+        }),
+      ]}
     />
   )
 })
@@ -130,17 +134,19 @@ export const CalendarWithPresets = clientEntry(
           <Calendar
             today={handle.props.today ?? today}
             value={date}
-            onValueChange={(next) => {
-              date = next
-              void handle.update()
-            }}
             month={month}
-            onMonthChange={(next) => {
-              month = next
-              void handle.update()
-            }}
             fixedWeeks
-            mix={css({ padding: 0, '--cell-size': space(9.5) })}
+            mix={[
+              css({ padding: 0, '--cell-size': space(9.5) }),
+              onCalendarChange((event) => {
+                date = event.value as CivilDate | null
+                void handle.update()
+              }),
+              onCalendarMonthChange((event) => {
+                month = event.month
+                void handle.update()
+              }),
+            ]}
           />
         </CardContent>
         <CardFooter border mix={presetsStyles}>
@@ -181,11 +187,13 @@ export const CalendarWithTime = clientEntry(
           <Calendar
             today={handle.props.today ?? today}
             value={date}
-            onValueChange={(next) => {
-              date = next
-              void handle.update()
-            }}
-            mix={css({ padding: 0 })}
+            mix={[
+              css({ padding: 0 }),
+              onCalendarChange((event) => {
+                date = event.value as CivilDate | null
+                void handle.update()
+              }),
+            ]}
           />
         </CardContent>
         <CardFooter border mix={timeFooterStyles}>
@@ -248,13 +256,13 @@ export const CalendarBookedDates = clientEntry(
             today={handle.props.today ?? today}
             defaultMonth={date ?? undefined}
             value={date}
-            onValueChange={(next) => {
-              date = next
-              void handle.update()
-            }}
             disabled={bookedDates}
             modifiers={{ booked: bookedDates }}
             modifierStyles={{ booked }}
+            mix={onCalendarChange((event) => {
+              date = event.value as CivilDate | null
+              void handle.update()
+            })}
           />
         </CardContent>
       </Card>
@@ -281,10 +289,6 @@ export const CalendarCustomDays = clientEntry(
             mode="range"
             defaultMonth={from}
             value={range}
-            onValueChange={(next) => {
-              range = next
-              void handle.update()
-            }}
             captionLayout="dropdown"
             endMonth={toCivilDate({ year: year(today) + 1, month: 12, day: 1 })}
             formatters={{
@@ -300,7 +304,13 @@ export const CalendarCustomDays = clientEntry(
                 {dayNumber(day.date)} {day.outside ? null : <span>{price(day.date)}</span>}
               </>
             )}
-            mix={largeCells}
+            mix={[
+              largeCells,
+              onCalendarChange((event) => {
+                range = event.value as DateRange | null
+                void handle.update()
+              }),
+            ]}
           />
         </CardContent>
       </Card>
@@ -322,11 +332,11 @@ export const CalendarWeekNumbers = clientEntry(
             today={handle.props.today ?? today}
             defaultMonth={date ?? undefined}
             value={date}
-            onValueChange={(next) => {
-              date = next
-              void handle.update()
-            }}
             showWeekNumber
+            mix={onCalendarChange((event) => {
+              date = event.value as CivilDate | null
+              void handle.update()
+            })}
           />
         </CardContent>
       </Card>
@@ -366,15 +376,18 @@ export const CalendarRtl = clientEntry(
         <Calendar
           today={handle.props.today ?? today}
           value={date}
-          onValueChange={(next) => {
-            date = next
-            void handle.update()
-          }}
           locale={language === 'ar' ? 'ar-SA-u-nu-latn' : 'he-IL'}
           labels={rtlLabels[language]}
           dir="rtl"
           captionLayout="dropdown"
-          mix={[bordered, css({ '--cell-size': space(9) })]}
+          mix={[
+            bordered,
+            css({ '--cell-size': space(9) }),
+            onCalendarChange((event) => {
+              date = event.value as CivilDate | null
+              void handle.update()
+            }),
+          ]}
         />
       )
     }
@@ -394,11 +407,11 @@ export const CalendarSingle = clientEntry(
           <Calendar
             today={handle.props.today ?? today}
             value={date}
-            onValueChange={(next) => {
-              date = next
-              void handle.update()
-            }}
             captionLayout="dropdown"
+            mix={onCalendarChange((event) => {
+              date = event.value as CivilDate | null
+              void handle.update()
+            })}
           />
         </CardContent>
       </Card>
@@ -445,14 +458,14 @@ export const CalendarRangeMultipleMonths = clientEntry(
             mode="range"
             defaultMonth={from}
             value={range}
-            onValueChange={(next) => {
-              range = next
-              void handle.update()
-            }}
             numberOfMonths={3}
             locale="es"
             labels={spanishLabels}
             fixedWeeks
+            mix={onCalendarChange((event) => {
+              range = event.value as DateRange | null
+              void handle.update()
+            })}
           />
         </CardContent>
       </Card>

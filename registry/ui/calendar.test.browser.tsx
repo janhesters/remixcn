@@ -6,8 +6,8 @@ import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import type { CivilDate } from '#remixcn/lib/civil-date.ts'
-import { Calendar, getCalendarFocusTarget } from './calendar.tsx'
-import type { CalendarChangeDetails, CalendarSingleProps, DateRange } from './calendar.tsx'
+import { Calendar, calendar, getCalendarFocusTarget, onCalendarChange, onCalendarMonthChange } from './calendar.tsx'
+import type { CalendarChangeEvent, CalendarSingleProps, DateRange } from './calendar.tsx'
 
 const today = '2026-10-30'
 const frame = 'font-size: 16px; --spacing: 0.25rem; --text-sm: 0.875rem; --text-xs: 0.75rem'
@@ -67,24 +67,31 @@ function hiddenValues(container: HTMLElement) {
 
 interface Change {
   value: unknown
-  details: CalendarChangeDetails
+  date: CivilDate | undefined
+  reason: string
+}
+
+function record(changes: Change[]) {
+  return onCalendarChange((event) => void changes.push({ value: event.value, date: event.date, reason: event.reason }))
+}
+
+function recordMonths(months: CivilDate[]) {
+  return onCalendarMonthChange((event) => void months.push(event.month))
 }
 
 describe('Calendar in the browser', () => {
   it('picks a day with a press and unpicks it with another, telling the owner', async (t) => {
     let changes: Change[] = []
-    let { container, act } = mount(
-      t,
-      <Calendar today={today} onValueChange={(value, details) => changes.push({ value, details })} />,
-    )
+    let { container, act } = mount(t, <Calendar today={today} mix={record(changes)} />)
 
     await act(() => day(container, '2026-10-12').click())
     assert.deepEqual(selected(container), ['2026-10-12'])
-    assert.deepEqual(changes, [{ value: '2026-10-12', details: { date: '2026-10-12', reason: 'day-press' } }])
+    assert.deepEqual(changes, [{ value: '2026-10-12', date: '2026-10-12', reason: 'day-press' }])
     assert.equal(day(container, '2026-10-12').hasAttribute('data-selected-single'), true)
 
     await act(() => day(container, '2026-10-12').click())
     assert.deepEqual(selected(container), [])
+    assert.equal(day(container, '2026-10-12').hasAttribute('data-selected-single'), false)
     assert.equal(changes.at(-1)?.value, null)
   })
 
@@ -92,6 +99,42 @@ describe('Calendar in the browser', () => {
     let { container, act } = mount(t, <Calendar today={today} required defaultValue="2026-10-12" />)
     await act(() => day(container, '2026-10-12').click())
     assert.deepEqual(selected(container), ['2026-10-12'])
+  })
+
+  it('keeps its value when a listener cancels the change', async (t) => {
+    let changes: Change[] = []
+    let { container, act } = mount(
+      t,
+      <Calendar
+        today={today}
+        defaultValue="2026-10-05"
+        mix={[record(changes), onCalendarChange((event) => event.preventDefault())]}
+      />,
+    )
+    await act(() => day(container, '2026-10-12').click())
+    assert.deepEqual(selected(container), ['2026-10-05'])
+    assert.equal(changes.at(-1)?.value, '2026-10-12', 'it was proposed')
+  })
+
+  it('bubbles its change events to an ancestor', async (t) => {
+    let events: Array<[string, boolean, boolean]> = []
+    let { container, act } = mount(
+      t,
+      <div
+        mix={[
+          onCalendarChange((event) => void events.push([event.type, event.bubbles, event.cancelable])),
+          onCalendarMonthChange((event) => void events.push([event.type, event.bubbles, event.cancelable])),
+        ]}
+      >
+        <Calendar today={today} />
+      </div>,
+    )
+    await act(() => day(container, '2026-10-12').click())
+    await act(() => container.querySelector<HTMLButtonElement>('[data-slot="calendar-next"]')!.click())
+    assert.deepEqual(events, [
+      ['remixcn:calendar-change', true, true],
+      ['remixcn:calendar-month-change', true, true],
+    ])
   })
 
   it('shows only the value a controlling owner renders', async (t) => {
@@ -102,12 +145,14 @@ describe('Calendar in the browser', () => {
         <Calendar
           today={today}
           value={value}
-          onValueChange={(next, details) => {
-            changes.push({ value: next, details })
-            if (!handle.props.accept) return
-            value = next
-            void handle.update()
-          }}
+          mix={[
+            record(changes),
+            onCalendarChange((event) => {
+              if (!handle.props.accept) return
+              value = event.value as CivilDate | null
+              void handle.update()
+            }),
+          ]}
         />
       )
     }
@@ -168,7 +213,7 @@ describe('Calendar in the browser', () => {
         mode="range"
         disabled="2026-10-14"
         excludeDisabled
-        onValueChange={(value) => ranges.push(value)}
+        mix={onCalendarChange((event) => void ranges.push(event.value as DateRange | null))}
       />,
     )
     await act(() => day(container, '2026-10-05').click())
@@ -182,10 +227,7 @@ describe('Calendar in the browser', () => {
 
   it('moves focus by day, week, week edge, month and year, into new months', async (t) => {
     let months: CivilDate[] = []
-    let { container, act } = mount(
-      t,
-      <Calendar today={today} defaultValue="2026-10-30" onMonthChange={(month) => months.push(month)} />,
-    )
+    let { container, act } = mount(t, <Calendar today={today} defaultValue="2026-10-30" mix={recordMonths(months)} />)
     day(container, '2026-10-30').focus()
 
     await press(act, 'ArrowRight')
@@ -307,6 +349,31 @@ describe('Calendar in the browser', () => {
     assert.deepEqual(grids(container), ['October 2026'])
   })
 
+  it('keeps its months and focus when a listener cancels the month change', async (t) => {
+    let { container, act } = mount(
+      t,
+      <Calendar
+        today={today}
+        captionLayout="dropdown"
+        defaultValue="2026-10-31"
+        mix={onCalendarMonthChange((event) => event.preventDefault())}
+      />,
+    )
+    day(container, '2026-10-31').focus()
+    await press(act, 'ArrowRight')
+    assert.equal(focusedDay(), '2026-10-31')
+    await act(() => container.querySelector<HTMLButtonElement>('[data-slot="calendar-next"]')!.click())
+    assert.deepEqual(grids(container), ['October 2026'])
+
+    let [month] = [...container.querySelectorAll<HTMLSelectElement>('select')]
+    await act(() => {
+      month.value = '3'
+      month.dispatchEvent(new Event('change', { bubbles: true }))
+    })
+    assert.deepEqual(grids(container), ['October 2026'])
+    assert.equal(month.value, '10', 'the dropdown shows the month still shown')
+  })
+
   it('moves the tab stop with focus and back to the picked day once focus leaves', async (t) => {
     let { container, act } = mount(
       t,
@@ -351,10 +418,7 @@ describe('Calendar in the browser', () => {
 
   it('moves to the month and year picked in its dropdowns', async (t) => {
     let months: CivilDate[] = []
-    let { container, act } = mount(
-      t,
-      <Calendar today={today} captionLayout="dropdown" onMonthChange={(month) => months.push(month)} />,
-    )
+    let { container, act } = mount(t, <Calendar today={today} captionLayout="dropdown" mix={recordMonths(months)} />)
     let [month, year] = [...container.querySelectorAll<HTMLSelectElement>('select')]
     await act(() => {
       month.value = '3'
@@ -378,12 +442,7 @@ describe('Calendar in the browser', () => {
     let { container, act } = mount(
       t,
       <form>
-        <Calendar
-          today={today}
-          name="due"
-          defaultValue="2026-10-05"
-          onValueChange={(value, details) => changes.push({ value, details })}
-        />
+        <Calendar today={today} name="due" defaultValue="2026-10-05" mix={record(changes)} />
         <button type="reset">Reset</button>
       </form>,
     )
@@ -396,7 +455,7 @@ describe('Calendar in the browser', () => {
     await act(() => {})
     assert.equal(new FormData(form).get('due'), '2026-10-05')
     assert.deepEqual(selected(container), ['2026-10-05'])
-    assert.deepEqual(changes.at(-1), { value: '2026-10-05', details: { date: undefined, reason: 'reset' } })
+    assert.deepEqual(changes.at(-1), { value: '2026-10-05', date: undefined, reason: 'reset' })
   })
 
   it('returns to its default days on a reset after every day was unpicked', async (t) => {
@@ -477,7 +536,7 @@ describe('Calendar in the browser', () => {
         captionLayout="dropdown"
         defaultMonth="2025-11-01"
         endMonth="2026-12-01"
-        onMonthChange={(month) => months.push(month)}
+        mix={recordMonths(months)}
       />,
     )
     let selects = () => [...container.querySelectorAll<HTMLSelectElement>('select')]
@@ -511,11 +570,10 @@ describe('Calendar in the browser', () => {
 
   it('keeps its own value through a change of mode, then picks and resets in the new one', async (t) => {
     let changes: Change[] = []
-    let onValueChange = (value: unknown, details: CalendarChangeDetails) => changes.push({ value, details })
     let { container, act, root } = mount(
       t,
       <form>
-        <Calendar today={today} name="due" defaultValue="2026-10-05" onValueChange={onValueChange} />
+        <Calendar today={today} name="due" defaultValue="2026-10-05" mix={record(changes)} />
       </form>,
     )
     let form = container.querySelector('form')!
@@ -524,7 +582,7 @@ describe('Calendar in the browser', () => {
         root.render(
           <div style={frame}>
             <form>
-              <Calendar today={today} name="due" onValueChange={onValueChange} {...(props as object)} />
+              <Calendar today={today} name="due" mix={record(changes)} {...(props as object)} />
             </form>
           </div>,
         ),
@@ -554,7 +612,7 @@ describe('Calendar in the browser', () => {
     await new Promise((resolve) => setTimeout(resolve, 10))
     await act(() => {})
     assert.deepEqual(new FormData(form).getAll('due'), ['2026-10-05'])
-    assert.deepEqual(changes.at(-1), { value: ['2026-10-05'], details: { date: undefined, reason: 'reset' } })
+    assert.deepEqual(changes.at(-1), { value: ['2026-10-05'], date: undefined, reason: 'reset' })
   })
 
   it('keeps several calendars apart', async (t) => {
@@ -580,15 +638,9 @@ describe('Calendar in the browser', () => {
     let form = document.createElement('form')
     document.body.append(form)
     t.after(() => form.remove())
-    let result = render(
-      <Calendar
-        today={today}
-        name="due"
-        defaultValue="2026-10-05"
-        onValueChange={(value, details) => changes.push({ value, details })}
-      />,
-      { container: form },
-    )
+    let result = render(<Calendar today={today} name="due" defaultValue="2026-10-05" mix={record(changes)} />, {
+      container: form,
+    })
     await result.act(() => day(form, '2026-10-12').click())
     result.cleanup()
     form.reset()
@@ -610,7 +662,9 @@ describe('Calendar in the browser', () => {
     document.body.append(container)
     t.after(() => container.remove())
     container.innerHTML = (await renderToString(node)).replace(/<head>[\s\S]*?<\/head>/, '')
-    let before = container.querySelector('[data-slot="calendar"]')!.outerHTML.replace(/ class="[^"]*"/g, '')
+    let markup = () =>
+      container.querySelector('[data-slot="calendar"]')!.outerHTML.replace(/ (class|tabindex)="[^"]*"/g, '')
+    let before = markup()
     let button = day(container, '2026-10-20')
 
     let mutations: MutationRecord[] = []
@@ -628,20 +682,94 @@ describe('Calendar in the browser', () => {
     observer.disconnect()
 
     assert.equal(day(container, '2026-10-20'), button, 'hydrated in place')
-    // Hydration writes every attribute again; only a new value counts.
+    // Hydration writes every attribute again; only a new value counts. rovingFocus writes the tab stops.
     let changed = mutations.filter(
       (record) =>
         record.type !== 'attributes' ||
-        (record.target as Element).getAttribute(record.attributeName!) !== record.oldValue,
+        (record.attributeName !== 'tabindex' &&
+          (record.target as Element).getAttribute(record.attributeName!) !== record.oldValue),
     )
     let summary = changed.map(
       (record) =>
         `${record.type} ${record.attributeName ?? ''} ${(record.target as Element).outerHTML?.slice(0, 80) ?? record.target.textContent} ${record.oldValue ?? ''} added:${[...record.addedNodes].map((node) => node.nodeName)} removed:${[...record.removedNodes].map((node) => node.nodeName)}`,
     )
     assert.deepEqual(summary, [], summary.slice(0, 5).join('\n'))
-    assert.equal(container.querySelector('[data-slot="calendar"]')!.outerHTML.replace(/ class="[^"]*"/g, ''), before)
+    assert.equal(markup(), before)
+    assert.equal(day(container, '2026-10-12').getAttribute('tabindex'), '0', 'the tab stop starts on the range')
 
     await result.act(() => day(container, '2026-10-20').click())
     assert.deepEqual(hiddenValues(container), ['2026-10-12', '2026-10-20'])
+  })
+
+  it('reads a CalendarChangeEvent with the value in the mode', async (t) => {
+    let events: CalendarChangeEvent[] = []
+    let { container, act } = mount(
+      t,
+      <Calendar today={today} mode="multiple" mix={onCalendarChange((event) => void events.push(event))} />,
+    )
+    await act(() => day(container, '2026-10-09').click())
+    await act(() => day(container, '2026-10-02').click())
+    assert.deepEqual(
+      events.map((event) => event.value),
+      [['2026-10-09'], ['2026-10-02', '2026-10-09']],
+    )
+  })
+})
+
+describe('calendar.day() on a plain button', () => {
+  it('gives a button the day look and the attributes of its states', async (t) => {
+    let { container, act, root } = mount(
+      t,
+      <button mix={calendar.day({ date: '2026-10-12', today: true, selected: true })}>12</button>,
+    )
+    let button = container.querySelector('button')!
+    assert.equal(button.type, 'button')
+    assert.equal(button.getAttribute('data-slot'), 'calendar-day-button')
+    assert.equal(button.getAttribute('data-day'), '2026-10-12')
+    assert.equal(button.getAttribute('aria-current'), 'date')
+    assert.equal(button.hasAttribute('data-today'), true)
+    assert.equal(button.hasAttribute('data-selected-single'), true)
+    assert.equal(getComputedStyle(button).aspectRatio, '1 / 1')
+
+    await act(() =>
+      root.render(
+        <div style={frame}>
+          <button mix={calendar.day({ rangeStart: true, selected: true, disabled: true })}>12</button>
+        </div>,
+      ),
+    )
+    assert.equal(container.querySelector('button'), button, 'the same button')
+    assert.equal(button.hasAttribute('data-today'), false, 'a state it no longer has goes')
+    assert.equal(button.hasAttribute('data-selected-single'), false)
+    assert.equal(button.hasAttribute('data-range-start'), true)
+    assert.equal(button.disabled, true)
+  })
+
+  it('keeps the attributes you write and the type of a submit button', async (t) => {
+    let { container } = mount(
+      t,
+      <form>
+        <button type="submit" data-slot="own-day" mix={calendar.day()}>
+          5
+        </button>
+        <a href="#day" mix={calendar.day({ outside: true })}>
+          6
+        </a>
+      </form>,
+    )
+    let button = container.querySelector('button')!
+    assert.equal(button.type, 'submit')
+    assert.equal(button.getAttribute('data-slot'), 'own-day')
+    let link = container.querySelector('a')!
+    assert.equal(link.hasAttribute('type'), false, 'only a native button gets a type')
+    assert.equal(link.hasAttribute('data-outside'), true)
+  })
+
+  it('writes its attributes into the server HTML', async () => {
+    let html = await renderToString(<button mix={calendar.day({ date: '2026-10-30', today: true })}>30</button>)
+    assert.match(html, /type="button"/)
+    assert.match(html, /data-slot="calendar-day-button"/)
+    assert.match(html, /data-day="2026-10-30"/)
+    assert.match(html, /aria-current="date"/)
   })
 })
