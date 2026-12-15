@@ -4,7 +4,19 @@ import { A, Code, List, P } from '../../ui.tsx'
 
 export const page = componentPage({
   name: 'data-table',
-  keywords: ['table', 'sort', 'filter', 'pagination', 'selection', 'columns', 'tanstack', 'server', 'recipe'],
+  keywords: [
+    'table',
+    'sort',
+    'filter',
+    'pagination',
+    'selection',
+    'columns',
+    'tanstack',
+    'server',
+    'url',
+    'frame',
+    'recipe',
+  ],
   usage: `// npx shadcn@latest add @remixcn/data-table installs it in your components directory.
 import { clientEntry } from 'remix/component'
 import type { Handle } from 'remix/component'
@@ -50,6 +62,13 @@ export const Invoices = clientEntry(
         <Code>DataTable</Code> takes your functions, so it runs inside a client entry of yours. Read <Code>?page=</Code>{' '}
         on the server and pass it on, so the page links work before the script runs.
       </P>
+      <P>
+        With <Code>url</Code>, the sort, the filter, the rows per page and the page live in the URL instead, as in{' '}
+        <Code>/invoices?q=ken&amp;sort=-amount&amp;page=2</Code>: GET forms and links that work without JavaScript, can
+        be shared, and reload only a named <Code>&lt;Frame&gt;</Code> once Remix runs. Your route reads them with{' '}
+        <Code>readDataTableSearch</Code>, answers with the page of rows, and passes what it read as <Code>state</Code>,
+        as <Code>DataTableInTheUrl</Code> shows.
+      </P>
     </>
   ),
   examples: {
@@ -64,6 +83,7 @@ export const Invoices = clientEntry(
   keyboard: [
     ['Tab', 'Moves through the filter, the sort buttons, the checkboxes, the menus and the page controls.'],
     ['Enter, Space on a header', 'Sorts by that column, then the other way.'],
+    ['Enter in the filter', 'With url, sends the filter without JavaScript; with it, typing sends it.'],
     ['Space on a checkbox', 'Selects the row, or every row on the page.'],
     ['Arrow keys, Escape in a menu', 'Work as in Dropdown Menu, and Escape returns focus to the menu’s button.'],
   ],
@@ -85,9 +105,12 @@ export const Invoices = clientEntry(
   ),
   forms: () => (
     <P>
-      The table sends nothing by itself. Listen for <Code>DataTableChangeEvent</Code>, which bubbles from its root
-      before any part of the state changes, and call <Code>preventDefault()</Code> to keep the current state. The
-      selection is a list of row ids, so it stays with its rows across sorts, filters and pages.
+      Without <Code>url</Code>, the table sends nothing by itself. Listen for <Code>DataTableChangeEvent</Code>, which
+      bubbles from its root before any part of the state changes, and call <Code>preventDefault()</Code> to keep the
+      current state. With <Code>url</Code>, the event announces only the selection and the hidden columns: the sort, the
+      filter, the rows per page and the page are native GET submits and links, which you stop by canceling their{' '}
+      <Code>submit</Code> or <Code>click</Code> event. The selection is a list of row ids, so it stays with its rows
+      across sorts, filters and pages.
     </P>
   ),
   withoutJavaScript: () => (
@@ -95,7 +118,9 @@ export const Invoices = clientEntry(
       The server renders the current page of rows, sorted and filtered by the starting state, the selection summary, and
       Previous and Next as real links to <Code>?page=N</Code>, or <Code>pageHref</Code>. The filter, the sort buttons,
       the checkboxes and the menus' buttons render turned off, with a note that they start once the script runs. Once it
-      runs, Previous and Next change the page in place.
+      runs, Previous and Next change the page in place. With <Code>url</Code>, the filter, the sort buttons and the rows
+      per page work before the script too, as GET forms, with a Show button for the rows per page; only selection and
+      the Columns menu wait.
     </P>
   ),
   edgeCases: () => (
