@@ -12,9 +12,9 @@ import {
   ChainOfThoughtHeader,
   ChainOfThoughtStep,
 } from '#remixcn/components/chain-of-thought.tsx'
-import { Trace } from '#remixcn/ui/trace.tsx'
+import { trace } from '#remixcn/ui/trace.tsx'
 
-<Trace>
+<div mix={trace()}>
   <ChainOfThought status={running ? 'running' : undefined}>
     <ChainOfThoughtHeader>{running ? 'Researching' : \`Researched in \${steps.length} steps\`}</ChainOfThoughtHeader>
     <ChainOfThoughtContent>
@@ -23,7 +23,7 @@ import { Trace } from '#remixcn/ui/trace.tsx'
       ))}
     </ChainOfThoughtContent>
   </ChainOfThought>
-</Trace>`,
+</div>`,
   usageNotes: () => (
     <P>
       A summary row that opens into the steps an agent took, built on <A to="docs/components/trace/">Trace</A>. The
@@ -63,7 +63,8 @@ import { Trace } from '#remixcn/ui/trace.tsx'
       </li>
       <li>
         A status adds color, motion and hidden words to its line, such as “(in progress)” or “(failed)”. Wrap it in{' '}
-        <Code>{'<Trace announce>'}</Code> to read each change of status through a polite live region.
+        <Code>{'<div mix={trace({ announce: true })}>'}</Code> to read each change of status through a polite live
+        region.
       </li>
     </List>
   ),

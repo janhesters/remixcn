@@ -15,9 +15,9 @@ import {
   PlanStep,
   PlanTitle,
 } from '#remixcn/components/plan.tsx'
-import { Trace } from '#remixcn/ui/trace.tsx'
+import { trace } from '#remixcn/ui/trace.tsx'
 
-<Trace>
+<div mix={trace()}>
   <Plan streaming={streaming} defaultOpen>
     <PlanHeader>
       <PlanTitle>{plan.title}</PlanTitle>
@@ -31,7 +31,7 @@ import { Trace } from '#remixcn/ui/trace.tsx'
       ))}
     </PlanContent>
   </Plan>
-</Trace>`,
+</div>`,
   usageNotes: () => (
     <P>
       The steps an agent plans to take, as a row of a <A to="docs/components/trace/">Trace</A> such as “Plan: migrate to

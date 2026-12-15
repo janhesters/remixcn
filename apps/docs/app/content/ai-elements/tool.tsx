@@ -7,13 +7,13 @@ export const page = componentPage({
   keywords: ['tool call', 'command', 'input', 'output', 'approval', 'agent', 'trace', 'ai'],
   usage: `// npx shadcn@latest add @remixcn/tool installs it in your components directory.
 import { Tool } from '#remixcn/components/tool.tsx'
-import { Trace } from '#remixcn/ui/trace.tsx'
+import { trace } from '#remixcn/ui/trace.tsx'
 
-<Trace announce>
+<div mix={trace({ announce: true })}>
   {calls.map((part) => (
     <Tool key={part.id} part={part} streaming={streaming} />
   ))}
-</Trace>`,
+</div>`,
   usageNotes: () => (
     <>
       <P>
@@ -44,8 +44,8 @@ import { Trace } from '#remixcn/ui/trace.tsx'
         pnpm --version (failed)”. A plain line is text, not a tab stop.
       </li>
       <li>
-        <Code>{'<Trace announce>'}</Code> reads each finished call once. Give the input from the start, so the row keeps
-        its shape while it runs.
+        <Code>{'<div mix={trace({ announce: true })}>'}</Code> reads each finished call once. Give the input from the
+        start, so the row keeps its shape while it runs.
       </li>
     </List>
   ),

@@ -10,7 +10,7 @@ A test run an agent starts, as a Trace row. The line counts what passed and fail
 
 ```tsx
 // npx shadcn@latest add @remixcn/test-results installs it in your components directory.
-import { Trace } from './ui/trace.tsx'
+import { trace } from './ui/trace.tsx'
 import { TestResults } from './test-results.tsx'
 import type { TestSuiteResult } from './test-results.tsx'
 
@@ -19,22 +19,22 @@ let suites: TestSuiteResult[] = [
   { name: 'payment.test.ts', tests: [{ name: 'retries a declined card', status: 'failed', error: 'Expected 2 charge attempts, received 1' }] },
 ]
 
-<Trace announce>
+<div mix={trace({ announce: true })}>
   <TestResults command="pnpm test checkout" running={running} suites={running ? undefined : suites} />
-</Trace>
+</div>
 ```
 
 The parts run in the browser inside your client entry. Before that, and on a page that renders only on the server, they show their first state as text.
 
 ```text
-TraceCollapsible: the run (data-test-results: the state)
-├── TraceCollapsibleTrigger > TraceLine: "Ran 4 tests, 1 failed"
-└── TraceCollapsibleContent
-    └── Trace
-        └── TestSuite: TraceCollapsible per file, open when a test failed
-            └── Trace
-                ├── TestCase: TraceLine for a passed or skipped test
-                └── TestCase: TraceCollapsible for a failure, with its error in a CodeBlock
+collapsible.Context > <div>: the run (data-test-results: the state)
+├── trace.trigger() > trace.line(): "Ran 4 tests, 1 failed"
+└── trace.content()
+    └── trace()
+        └── TestSuite: a row per file, open when a test failed
+            └── trace()
+                ├── TestCase: trace.line() for a passed or skipped test
+                └── TestCase: a row for a failure, with its error in a CodeBlock
 ```
 
 ## States
@@ -55,7 +55,7 @@ The run stays one row from its start to its results, so its line stays in place 
 
 | Export | Props | |
 | --- | --- | --- |
-| `TestResults` | `command`, `suites`, `running`, `error`, `open`, `defaultOpen`, `onOpenChange` | The run. Opens by itself when it failed, unless the reader opened or closed it during that run. Other props reach the `TraceCollapsible`. An `onCollapsibleChange()` listener that calls `preventDefault()`, in `mix` or on any ancestor, keeps it as it is, without calling `onOpenChange` |
+| `TestResults` | `command`, `suites`, `running`, `error`, `open`, `defaultOpen`, `onOpenChange` | The run. Opens by itself when it failed, unless the reader opened or closed it during that run. `id` and `disabled` reach the row's `collapsible.Context`, and other props its `<div>`. An `onCollapsibleChange()` listener that calls `preventDefault()`, in `mix` or on any ancestor, keeps it as it is, without calling `onOpenChange` |
 | `TestSuite` | `suite`, `defaultOpen` (whether a test failed) | A file's tests. Keeps its tests' rows while it's closed |
 | `TestCase` | `test`, `defaultOpen` (true) | A test. A failure with an `error` is a row; a skipped test's title starts with "Skipped" |
 | `countTests`, `formatTestCounts` | | "14 tests, 2 failed, 1 skipped", leaving out zeros |

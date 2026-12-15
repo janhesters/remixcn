@@ -11,27 +11,27 @@ The model's thinking as one row: "Thinking" while it streams, then "Thought" wit
 ```tsx
 // npx shadcn@latest add @remixcn/reasoning installs it in your components directory.
 import { Reasoning, ReasoningContent, ReasoningTrigger } from './reasoning.tsx'
-import { Trace } from './ui/trace.tsx'
+import { trace } from './ui/trace.tsx'
 
-<Trace>
+<div mix={trace()}>
   {parts.map((part, index) => (
     <Reasoning key={index} streaming={part.streaming} duration={part.seconds}>
       <ReasoningTrigger />
       <ReasoningContent>{part.text}</ReasoningContent>
     </Reasoning>
   ))}
-</Trace>
+</div>
 ```
 
-Some models send several reasoning parts in one message: give each its own `Reasoning` in the same `Trace`. The parts run in the browser inside your client entry, which owns the stream. Before the script runs, and on a page that only renders on the server, they show the state they start in.
+Some models send several reasoning parts in one message: give each its own `Reasoning` in the same list with `trace()`. The parts run in the browser inside your client entry, which owns the stream. Before the script runs, and on a page that only renders on the server, they show the state they start in.
 
 ## Parts
 
 | Part | Renders | Props |
 | --- | --- | --- |
-| `Reasoning` | The row: a `TraceCollapsible` once there's text, a plain wrapper before | `streaming`, `duration` (seconds), `open`, `defaultOpen`, `onOpenChange(open)` |
-| `ReasoningTrigger` | A `TraceLine` with a spinner and "Thinking", or a check, "Thought" and the duration; a `TraceCollapsibleTrigger` around it once there's text | children replace the title; `TraceCollapsibleTrigger`'s props |
-| `ReasoningContent` | A `TraceCollapsibleContent` that keeps line breaks; nothing before there's text | `TraceCollapsibleContent`'s props, children (the text) |
+| `Reasoning` | The row: a Trace row in a `collapsible.Context` once there's text, a plain wrapper before | `streaming`, `duration` (seconds), `open`, `defaultOpen`, `onOpenChange(open)` |
+| `ReasoningTrigger` | A `trace.line()` with a spinner and "Thinking", or a check, "Thought" and the duration; a button with `trace.trigger()` around it once there's text | children replace the title; `button` props |
+| `ReasoningContent` | A panel with `trace.content()` that keeps line breaks; nothing before there's text | `div` props, `collapsible.panel()`'s options, children (the text) |
 | `formatReasoningDuration` | "5s" or "1m 4s" | seconds |
 
 ## Behavior
@@ -48,7 +48,7 @@ Some models send several reasoning parts in one message: give each its own `Reas
 | Upstream | RemixCN | Notes |
 | --- | --- | --- |
 | `Reasoning` with `isStreaming`, `open`, `defaultOpen`, `onOpenChange`, `duration` | `Reasoning` with `streaming`, `open`, `defaultOpen`, `onOpenChange`, `duration` | A row for your `Trace`, so several parts share one |
-| `ReasoningTrigger` with the Shimmer | `ReasoningTrigger` | Trace's running status shimmers the title; the duration is a `TraceDescription`, as the page's Duration section shows |
+| `ReasoningTrigger` with the Shimmer | `ReasoningTrigger` | Trace's running status shimmers the title; the duration is a `trace.description()`, as the page's Duration section shows |
 | `ReasoningContent` with Streamdown | `ReasoningContent` | Plain text with its line breaks; render Markdown yourself if you need it |
 | The page's `ReasoningLine`: a line until text arrives, `open ?? running` | Built in | |
 | `useReasoning` context | Remix context inside the parts | Not exported |
