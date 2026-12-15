@@ -8,7 +8,9 @@ import type { Handle, RemixNode } from 'remix/component'
 import { ImportMap } from 'remix/component/server'
 import type { ImportMapData } from 'remix/component/server'
 
-import { Context, ContextExample, ContextLimits } from '../../../registry/examples/context.tsx'
+import { ContextExample, ContextLimits, contextMeter } from '../../../registry/examples/context.tsx'
+import { hoverCard } from '../../../registry/ui/hover-card.tsx'
+import { progress } from '../../../registry/ui/progress.tsx'
 import {
   ModelEffortSelector,
   ModelSelector,
@@ -271,11 +273,20 @@ export function ComposerExamples(handle: Handle<{ stylesheets: string[]; script:
           <div mix={gridStyles}>
             <Example id="server-only-context" title="Context">
               <div>
-                <Context
-                  usedTokens={10_660}
-                  maxTokens={128_000}
-                  usage={{ input: 8420, output: 1260, reasoning: 980 }}
-                />
+                <hoverCard.Context>
+                  <button mix={contextMeter.trigger()}>8% context</button>
+                  <hoverCard.Portal>
+                    <div mix={contextMeter.content()}>
+                      <div mix={contextMeter.header()}>
+                        <span mix={contextMeter.title()}>Context</span>
+                        <span mix={contextMeter.used()}>10.7k / 128k</span>
+                      </div>
+                      <div aria-label="Context used" mix={progress({ value: 8 })}>
+                        <div mix={progress.indicator()} />
+                      </div>
+                    </div>
+                  </hoverCard.Portal>
+                </hoverCard.Context>
               </div>
             </Example>
             <Example id="server-only-prompt-input" title="Prompt Input" wide>

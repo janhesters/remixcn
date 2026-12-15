@@ -3,10 +3,12 @@
 // Input whose menus a test controls by their hidden inputs.
 import { clientEntry, css } from 'remix/component'
 
-import { Context } from '#remixcn/components/context.tsx'
+import { contextMeter, formatTokens } from '#remixcn/components/context.tsx'
 import { ModelEffortSelector, ModelSelector } from '#remixcn/components/model-selector.tsx'
 import type { ModelSelectorProvider } from '#remixcn/components/model-selector.tsx'
 import { PromptInput } from '#remixcn/components/prompt-input.tsx'
+import { hoverCard } from '#remixcn/ui/hover-card.tsx'
+import { progress } from '#remixcn/ui/progress.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const stackStyles = css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: space(4) })
@@ -22,6 +24,12 @@ const providers: ModelSelectorProvider[] = [
   { name: 'أنثروبيك', models: [{ id: 'claude-sonnet-4-5', name: 'كلود سونيت ٤٫٥' }] },
 ]
 
+const usage: [string, number][] = [
+  ['المدخلات', 8420],
+  ['المخرجات', 1260],
+  ['الاستدلال', 980],
+]
+
 const efforts = [
   { id: 'low', name: 'منخفض' },
   { id: 'medium', name: 'متوسط' },
@@ -33,17 +41,30 @@ export const ComposerRtl = clientEntry(import.meta.url, function ComposerRtl() {
   return () => (
     <div dir="rtl" lang="ar" mix={stackStyles}>
       <div>
-        <Context
-          usedTokens={10_660}
-          maxTokens={128_000}
-          usage={{ input: 8420, output: 1260, reasoning: 980 }}
-          labels={{
-            title: 'السياق',
-            trigger: (percent) => `السياق ${percent ?? '؟'}٪`,
-            progress: 'السياق المستخدم',
-            usage: { input: 'المدخلات', output: 'المخرجات', reasoning: 'الاستدلال' },
-          }}
-        />
+        <hoverCard.Context>
+          <button mix={contextMeter.trigger()}>السياق 8٪</button>
+          <hoverCard.Portal>
+            <div mix={contextMeter.content()}>
+              <div mix={contextMeter.header()}>
+                <span mix={contextMeter.title()}>السياق</span>
+                <span mix={contextMeter.used()}>
+                  {formatTokens(10_660)} / {formatTokens(128_000)}
+                </span>
+              </div>
+              <div aria-label="السياق المستخدم" mix={progress({ value: 8 })}>
+                <div mix={progress.indicator()} />
+              </div>
+              <dl mix={contextMeter.body()}>
+                {usage.map(([name, tokens]) => (
+                  <div key={name} mix={contextMeter.row()}>
+                    <dt>{name}</dt>
+                    <dd>{formatTokens(tokens)}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </hoverCard.Portal>
+        </hoverCard.Context>
       </div>
       <PromptInput
         placeholder="اطلب من الوكيل تعديل الشيفرة..."

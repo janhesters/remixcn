@@ -345,6 +345,27 @@ describe('Context, Model Selector and Prompt Input examples', () => {
     assert.deepEqual([...fields].sort(), ['files=notes.txt (13 bytes)', 'model=gpt-5', 'text=No script'])
   })
 
+  it('without JavaScript, read the share used on each Context button, with every card hidden', async (t) => {
+    let { page } = await open(t, { javaScript: false })
+
+    assert.equal(await example(page, 'context-example').getByRole('button', { name: '8% context' }).count(), 1)
+    assert.deepEqual(await example(page, 'context-limits').getByRole('button').allInnerTexts(), [
+      '2% context',
+      '91% context',
+      '106% context',
+      'Context',
+    ])
+    let server = example(page, 'server-only-context').getByRole('button', { name: '8% context' })
+    assert.equal(await server.getAttribute('data-slot'), 'context-trigger')
+    await server.hover()
+    await server.focus()
+    let shown = await page
+      .locator('[data-slot="context-content"]')
+      .evaluateAll((elements) => elements.filter((element) => element.checkVisibility()).length)
+    assert.equal(shown, 0)
+    assert.ok((await page.locator('[data-slot="context-content"]').count()) >= 6, 'each card is in the HTML')
+  })
+
   it('without JavaScript, send the model the button shows, and send nothing where only a script could', async (t) => {
     let { page } = await open(t, { javaScript: false })
     let started = navigations(page)

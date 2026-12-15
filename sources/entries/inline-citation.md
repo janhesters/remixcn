@@ -1,0 +1,3 @@
+| RemixCN file | Upstream | What changed |
+| --- | --- | --- |
+| `registry/examples/inline-citation.tsx` | At the shadcn/ui commit: `apps/v4/content/docs/ai-elements/base/inline-citation.mdx` and `apps/v4/examples/base/inline-citation-demo.tsx` | Exposes `inlineCitation`, its roles, `citationHref()`, `citationHost()` and `citationLabel()` from `registry/lib/inline-citation-mixins.ts`, which holds the port (#1242). The example composes them as the demo composes Hover Card on a Button, inside `hoverCard.Context` with the demo's 10 and 100 ms delays, and lists every source of a citation in its card. Only http and https URLs become links, and a chip for another URL is a button. The example text and sources are invented. |

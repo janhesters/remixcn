@@ -1,0 +1,3 @@
+| RemixCN file | Upstream | What changed |
+| --- | --- | --- |
+| `registry/examples/context.tsx` | At the shadcn/ui commit: `apps/v4/content/docs/ai-elements/base/context.mdx` and `apps/v4/examples/base/context-demo.tsx` | Exposes `contextMeter`, its roles and the token helpers from `registry/lib/context-mixins.ts`, which holds the port (#1242). The examples compose them as the demo composes Hover Card, Button and Progress: inside `hoverCard.Context`, with the Progress bar named “Context used”, a row per kind of tokens, a limit you don't know and a bar that stops at 100 past the limit. The numbers in the examples are invented. `docs/components/context.md` maps every part. |

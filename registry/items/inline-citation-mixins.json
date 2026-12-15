@@ -1,0 +1,8 @@
+{
+  "name": "inline-citation-mixins",
+  "type": "registry:lib",
+  "title": "Inline Citation mixins",
+  "description": "The inlineCitation mixins that Inline Citation exposes: a chip beside a Hover Card trigger that a tap opens, a card that stays in its paragraph, and each source's title, description, link and quote, with safe URL helpers.",
+  "registryDependencies": ["@remixcn/button", "@remixcn/hover-card", "@remixcn/popup"],
+  "files": [{ "path": "registry/lib/inline-citation-mixins.ts", "type": "registry:lib", "target": "@lib/inline-citation-mixins.ts" }]
+}

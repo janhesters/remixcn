@@ -1,0 +1,3 @@
+| RemixCN file | Upstream | What changed |
+| --- | --- | --- |
+| `registry/lib/context-mixins.ts` | At the shadcn/ui commit: `apps/v4/examples/base/context-demo.tsx` and `apps/v4/content/docs/ai-elements/base/context.mdx` | The demo's composition as mixins on the elements you render (#1242): `contextMeter.trigger()` is the outline Button with `hoverCard.trigger()` and the demo's 10 and 100 ms delays in place of `render`, `contextMeter.content()` the Hover Card's content that stacks its parts, and the header, title, model, used, body, row and footer roles carry the demo's looks. Adds `formatTokens()` for millions, `getContextPercent()` for a limit you don't know, `isContextOverLimit()` with `data-over-limit`, and a description list for the rows. |
