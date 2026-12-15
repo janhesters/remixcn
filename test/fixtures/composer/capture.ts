@@ -83,7 +83,9 @@ const shots: Shot[] = [
       await page.keyboard.press('ArrowDown')
       await page.locator('[role="menuitemradio"]:focus').waitFor()
       await page.keyboard.press('ArrowDown')
-      await page.locator('[role="menuitemradio"][data-value="gpt-5-mini"]:focus').waitFor()
+      await page.locator('[role="menuitemradio"][value="gpt-5-mini"]:focus').waitFor()
+      // Its focus ring and highlight paint a frame later; one run caught the menu before.
+      await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))))
     },
   },
   {
