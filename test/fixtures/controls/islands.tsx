@@ -7,7 +7,7 @@ import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { Checkbox } from '#remixcn/ui/checkbox.tsx'
-import { RadioGroup, RadioGroupItem } from '#remixcn/ui/radio-group.tsx'
+import { radio, radioGroup } from '#remixcn/ui/radio-group.tsx'
 import { Switch } from '#remixcn/ui/switch.tsx'
 
 import * as styles from './styles.ts'
@@ -61,16 +61,23 @@ export const ReadOnlyInvoice = clientEntry(import.meta.url, function ReadOnlyInv
         </div>
         <fieldset mix={styles.fieldset}>
           <legend id="locked-period">Billing period</legend>
-          <RadioGroup name="period" defaultValue="quarterly" readOnly={locked} aria-labelledby="locked-period">
+          <div role="radiogroup" aria-labelledby="locked-period" mix={radioGroup({ readOnly: locked })}>
             {['monthly', 'quarterly', 'yearly'].map((period) => (
               <div key={period} mix={styles.row}>
-                <RadioGroupItem id={`locked-${period}`} value={period} />
+                <input
+                  type="radio"
+                  name="period"
+                  id={`locked-${period}`}
+                  value={period}
+                  defaultChecked={period === 'quarterly'}
+                  mix={radio({ readOnly: locked })}
+                />
                 <label for={`locked-${period}`} mix={styles.plainLabel}>
                   {period[0].toUpperCase() + period.slice(1)}
                 </label>
               </div>
             ))}
-          </RadioGroup>
+          </div>
         </fieldset>
       </form>
       <div mix={styles.row}>

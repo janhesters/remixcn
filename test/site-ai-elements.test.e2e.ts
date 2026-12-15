@@ -235,7 +235,7 @@ describe('the AI Elements section', () => {
     await demo.locator('[data-slot="chat"][data-status="streaming"]').waitFor({ state: 'attached', timeout: 10_000 })
     await demo.locator('[data-slot="chat"][data-status="ready"]').waitFor({ state: 'attached', timeout: 15_000 })
     let reply = demo.locator('[data-message-id="turn-1-reply"] [data-slot="ai-message-body"]')
-    assert.ok((await reply.locator('[data-slot="ai-message-code"] pre').textContent())?.includes('<RadioGroup'))
+    assert.ok((await reply.locator('[data-slot="ai-message-code"] pre').textContent())?.includes('mix={radioGroup()}'))
     assert.equal(new URL(page.url()).pathname, href('docs/ai-elements/chat/'))
     assert.deepEqual(departures, [])
     assert.deepEqual(problems, [])
@@ -258,7 +258,7 @@ describe('the AI Elements section', () => {
     let reply = demo.locator(
       '[data-slot="message-scroller-item"][data-message-id="turn-1-reply"] [data-slot="ai-message-body"]',
     )
-    assert.ok((await reply.locator('[data-slot="ai-message-code"] pre').textContent())?.includes('<RadioGroup'))
+    assert.ok((await reply.locator('[data-slot="ai-message-code"] pre').textContent())?.includes('mix={radioGroup()}'))
     assert.equal(await exampleStatus(page, 'ChatDemo').textContent(), '')
     assert.equal(new URL(page.url()).pathname, href('docs/ai-elements/chat/'))
     assert.deepEqual(departures, [])

@@ -1437,7 +1437,6 @@ specs.push(
       root: ':scope',
       group: '[data-slot="radio-group"]',
       control: '[data-slot="radio-group-item"]',
-      indicator: '[data-slot="radio-group-indicator"]',
       ...fieldParts,
     },
     examples: [

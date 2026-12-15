@@ -18,7 +18,7 @@ import { describedBy, field, FieldError, fieldErrorMessages } from '#remixcn/ui/
 import type { FieldErrorEntry } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import { nativeSelect } from '#remixcn/ui/native-select.tsx'
-import { RadioGroup, RadioGroupItem } from '#remixcn/ui/radio-group.tsx'
+import { radio, radioGroup } from '#remixcn/ui/radio-group.tsx'
 import { select } from '#remixcn/ui/select.tsx'
 import { onSliderChange, SliderRoot } from '#remixcn/ui/slider.tsx'
 import { Switch } from '#remixcn/ui/switch.tsx'
@@ -527,21 +527,28 @@ export function FieldRadios() {
       <p id="field-plan-description" mix={field.description()}>
         Yearly and lifetime plans offer significant savings.
       </p>
-      <RadioGroup
-        name="field-plan"
-        defaultValue="monthly"
+      <div
+        role="radiogroup"
         aria-labelledby="field-plan-legend"
         aria-describedby="field-plan-description"
+        mix={radioGroup()}
       >
         {billing.map((option) => (
           <div key={option.value} mix={field({ orientation: 'horizontal' })}>
-            <RadioGroupItem value={option.value} id={`field-plan-${option.value}`} />
+            <input
+              type="radio"
+              name="field-plan"
+              value={option.value}
+              id={`field-plan-${option.value}`}
+              defaultChecked={option.value === 'monthly'}
+              mix={radio()}
+            />
             <label for={`field-plan-${option.value}`} mix={[field.label(), styles.normalWeight]}>
               {option.label}
             </label>
           </div>
         ))}
-      </RadioGroup>
+      </div>
     </fieldset>
   )
 }
@@ -574,11 +581,11 @@ export function FieldChoiceCard() {
         <p id="field-compute-description" mix={field.description()}>
           Select the compute environment for your cluster.
         </p>
-        <RadioGroup
-          name="compute"
-          defaultValue="kubernetes"
+        <div
+          role="radiogroup"
           aria-labelledby="field-compute-legend"
           aria-describedby="field-compute-description"
+          mix={radioGroup()}
         >
           {environments.map((environment) => (
             <label key={environment.value} for={`field-compute-${environment.value}`} mix={field.label()}>
@@ -591,16 +598,20 @@ export function FieldChoiceCard() {
                     {environment.description}
                   </p>
                 </div>
-                <RadioGroupItem
+                <input
+                  type="radio"
+                  name="compute"
                   value={environment.value}
                   id={`field-compute-${environment.value}`}
+                  defaultChecked={environment.value === 'kubernetes'}
                   aria-labelledby={`field-compute-${environment.value}-title`}
                   aria-describedby={`field-compute-${environment.value}-description`}
+                  mix={radio()}
                 />
               </div>
             </label>
           ))}
-        </RadioGroup>
+        </div>
       </fieldset>
     </div>
   )

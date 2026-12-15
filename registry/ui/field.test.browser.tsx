@@ -10,7 +10,7 @@ import type { FieldErrorEntry } from './field.tsx'
 import { Checkbox } from './checkbox.tsx'
 import { input } from './input.tsx'
 import { nativeSelect } from './native-select.tsx'
-import { RadioGroup, RadioGroupItem } from './radio-group.tsx'
+import { radio, radioGroup } from './radio-group.tsx'
 import { Switch } from './switch.tsx'
 import { textarea } from './textarea.tsx'
 
@@ -281,14 +281,21 @@ describe('Field in the browser', () => {
               Charge the card on file automatically
             </label>
           </div>
-          <RadioGroup name={`field-test-cycle-${width}`} defaultValue="monthly">
+          <div role="radiogroup" mix={radioGroup()}>
             <div mix={field({ orientation: 'horizontal' })}>
-              <RadioGroupItem id={`field-test-monthly-${width}`} value="monthly" />
+              <input
+                type="radio"
+                name={`field-test-cycle-${width}`}
+                id={`field-test-monthly-${width}`}
+                value="monthly"
+                defaultChecked
+                mix={radio()}
+              />
               <label for={`field-test-monthly-${width}`} mix={field.label()}>
                 Bill the customer every month
               </label>
             </div>
-          </RadioGroup>
+          </div>
         </Frame>,
       )
       let [first, ...choices] = container.querySelectorAll('[data-slot="field"]')

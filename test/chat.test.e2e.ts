@@ -188,7 +188,7 @@ describe('Chat examples', () => {
     assert.equal(await demo.locator('[data-slot="chat-pending"]').count(), 0)
     await status(demo, 'ready')
     assert.equal(await reply.getAttribute('aria-busy'), null)
-    assert.ok((await reply.locator('[data-slot="ai-message-code"] pre').textContent())?.includes('<RadioGroup'))
+    assert.ok((await reply.locator('[data-slot="ai-message-code"] pre').textContent())?.includes('mix={radioGroup()}'))
     assert.equal(await demo.getByRole('button', { name: first }).count(), 0)
 
     await demo.getByRole('button', { name: second }).click()

@@ -2,7 +2,7 @@
   "name": "radio-group",
   "type": "registry:ui",
   "title": "Radio Group",
-  "description": "A group of native radios with one name, so the browser moves the selection with the arrow keys.",
-  "registryDependencies": ["@remixcn/styles", "@remixcn/theme"],
+  "description": "Mixins for the native radios and the group you render, so the browser moves the selection with the arrow keys and forms submit it without JavaScript.",
+  "registryDependencies": ["@remixcn/radio-group-mixins", "@remixcn/theme"],
   "files": [{ "path": "registry/ui/radio-group.tsx", "type": "registry:ui", "target": "@ui/radio-group.tsx" }]
 }

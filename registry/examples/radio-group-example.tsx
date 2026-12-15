@@ -3,14 +3,15 @@
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 
-// Radio Group examples, after shadcn's Base UI radio group demos. They need
-// no JavaScript except the controlled group, which shows its owner's value.
+// Radio Group examples, after shadcn's Base UI radio group demos: native
+// radios with radio() in an element with radioGroup(). They need no
+// JavaScript except the controlled group, which shows its owner's value.
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { field, FieldError } from '#remixcn/ui/field.tsx'
 import { label } from '#remixcn/ui/label.tsx'
-import { RadioGroup, RadioGroupItem } from '#remixcn/ui/radio-group.tsx'
+import { radio, radioGroup } from '#remixcn/ui/radio-group.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 
@@ -43,29 +44,40 @@ const densities = [
 /** Three radios with their labels, one selected from the start. */
 export function RadioGroupBasic() {
   return () => (
-    <RadioGroup name="density" defaultValue="comfortable" aria-label="Density" mix={styles.fit}>
+    <div role="radiogroup" aria-label="Density" mix={[radioGroup(), styles.fit]}>
       {densities.map((density, index) => (
         <div key={density.value} mix={styles.row}>
-          <RadioGroupItem value={density.value} id={`r${index + 1}`} />
+          <input
+            type="radio"
+            name="density"
+            value={density.value}
+            id={`r${index + 1}`}
+            defaultChecked={density.value === 'comfortable'}
+            mix={radio()}
+          />
           <label for={`r${index + 1}`} mix={label()}>
             {density.label}
           </label>
         </div>
       ))}
-    </RadioGroup>
+    </div>
   )
 }
 
 /** Radios with a description each, which the radio points at. */
 export function RadioGroupWithDescriptions() {
   return () => (
-    <RadioGroup name="density-described" defaultValue="comfortable" aria-label="Spacing" mix={styles.fit}>
+    <div role="radiogroup" aria-label="Spacing" mix={[radioGroup(), styles.fit]}>
       {densities.map((density, index) => (
         <div key={density.value} mix={field({ orientation: 'horizontal' })}>
-          <RadioGroupItem
+          <input
+            type="radio"
+            name="density-described"
             value={density.value}
             id={`desc-r${index + 1}`}
+            defaultChecked={density.value === 'comfortable'}
             aria-describedby={`desc-r${index + 1}-description`}
+            mix={radio()}
           />
           <div mix={field.content()}>
             <label for={`desc-r${index + 1}`} mix={field.label()}>
@@ -77,7 +89,7 @@ export function RadioGroupWithDescriptions() {
           </div>
         </div>
       ))}
-    </RadioGroup>
+    </div>
   )
 }
 
@@ -90,7 +102,7 @@ const plans = [
 /** Radios in choice cards: the whole card is the label. */
 export function RadioGroupChoiceCard() {
   return () => (
-    <RadioGroup name="plan" defaultValue="plus" aria-label="Plan" mix={styles.wide}>
+    <div role="radiogroup" aria-label="Plan" mix={[radioGroup(), styles.wide]}>
       {plans.map((plan) => (
         <label key={plan.value} for={`${plan.value}-plan`} mix={field.label()}>
           <div mix={field({ orientation: 'horizontal' })}>
@@ -102,16 +114,20 @@ export function RadioGroupChoiceCard() {
                 {plan.description}
               </p>
             </div>
-            <RadioGroupItem
+            <input
+              type="radio"
+              name="plan"
               value={plan.value}
               id={`${plan.value}-plan`}
+              defaultChecked={plan.value === 'plus'}
               aria-labelledby={`${plan.value}-plan-title`}
               aria-describedby={`${plan.value}-plan-description`}
+              mix={radio()}
             />
           </div>
         </label>
       ))}
-    </RadioGroup>
+    </div>
   )
 }
 
@@ -131,21 +147,28 @@ export function RadioGroupWithFieldset() {
       <p id="subscription-plan-description" mix={field.description()}>
         Yearly and lifetime plans offer significant savings.
       </p>
-      <RadioGroup
-        name="subscription"
-        defaultValue="monthly"
+      <div
+        role="radiogroup"
         aria-labelledby="subscription-plan-legend"
         aria-describedby="subscription-plan-description"
+        mix={radioGroup()}
       >
         {billing.map((option) => (
           <div key={option.value} mix={field({ orientation: 'horizontal' })}>
-            <RadioGroupItem value={option.value} id={`plan-${option.value}`} />
+            <input
+              type="radio"
+              name="subscription"
+              value={option.value}
+              id={`plan-${option.value}`}
+              defaultChecked={option.value === 'monthly'}
+              mix={radio()}
+            />
             <label for={`plan-${option.value}`} mix={[field.label(), styles.normalWeight]}>
               {option.label}
             </label>
           </div>
         ))}
-      </RadioGroup>
+      </div>
     </fieldset>
   )
 }
@@ -153,26 +176,26 @@ export function RadioGroupWithFieldset() {
 /** A group with one disabled radio, which the keyboard and the pointer skip. */
 export function RadioGroupDisabled() {
   return () => (
-    <RadioGroup name="disabled-options" defaultValue="option2" aria-label="Options" mix={styles.fit}>
+    <div role="radiogroup" aria-label="Options" mix={[radioGroup(), styles.fit]}>
       <div mix={field({ orientation: 'horizontal', disabled: true })}>
-        <RadioGroupItem value="option1" id="disabled-1" disabled />
+        <input type="radio" name="disabled-options" value="option1" id="disabled-1" disabled mix={radio()} />
         <label for="disabled-1" mix={[field.label(), styles.normalWeight]}>
           Disabled
         </label>
       </div>
       <div mix={field({ orientation: 'horizontal' })}>
-        <RadioGroupItem value="option2" id="disabled-2" />
+        <input type="radio" name="disabled-options" value="option2" id="disabled-2" defaultChecked mix={radio()} />
         <label for="disabled-2" mix={[field.label(), styles.normalWeight]}>
           Option 2
         </label>
       </div>
       <div mix={field({ orientation: 'horizontal' })}>
-        <RadioGroupItem value="option3" id="disabled-3" />
+        <input type="radio" name="disabled-options" value="option3" id="disabled-3" mix={radio()} />
         <label for="disabled-3" mix={[field.label(), styles.normalWeight]}>
           Option 3
         </label>
       </div>
-    </RadioGroup>
+    </div>
   )
 }
 
@@ -192,27 +215,32 @@ export function RadioGroupInvalid() {
       <p id="notify-description" mix={field.description()}>
         Choose how you want to receive notifications.
       </p>
-      <RadioGroup
-        name="notify"
-        defaultValue="email"
-        required
+      <div
+        role="radiogroup"
+        aria-required="true"
         aria-labelledby="notify-legend"
         aria-describedby="notify-description notify-error"
+        mix={radioGroup()}
       >
         {channels.map((channel) => (
           <div key={channel.value} mix={field({ orientation: 'horizontal', invalid: true })}>
-            <RadioGroupItem
+            <input
+              type="radio"
+              name="notify"
               value={channel.value}
               id={`invalid-${channel.value}`}
+              defaultChecked={channel.value === 'email'}
+              required
               aria-invalid="true"
               aria-describedby="notify-error"
+              mix={radio()}
             />
             <label for={`invalid-${channel.value}`} mix={[field.label(), styles.normalWeight]}>
               {channel.label}
             </label>
           </div>
         ))}
-      </RadioGroup>
+      </div>
       <FieldError id="notify-error">Email can't reach you yet. Confirm your address or choose SMS.</FieldError>
     </fieldset>
   )
@@ -227,13 +255,17 @@ const densitiesInArabic = [
 /** The described radios in right-to-left text, in Arabic. */
 export function RadioGroupRtl() {
   return () => (
-    <RadioGroup name="density-rtl" defaultValue="comfortable" dir="rtl" lang="ar" aria-label="الكثافة" mix={styles.fit}>
+    <div role="radiogroup" dir="rtl" lang="ar" aria-label="الكثافة" mix={[radioGroup(), styles.fit]}>
       {densitiesInArabic.map((density, index) => (
         <div key={density.value} mix={field({ orientation: 'horizontal' })}>
-          <RadioGroupItem
+          <input
+            type="radio"
+            name="density-rtl"
             value={density.value}
             id={`r${index + 1}-rtl`}
+            defaultChecked={density.value === 'comfortable'}
             aria-describedby={`r${index + 1}-rtl-description`}
+            mix={radio()}
           />
           <div mix={field.content()}>
             <label for={`r${index + 1}-rtl`} mix={field.label()}>
@@ -245,25 +277,32 @@ export function RadioGroupRtl() {
           </div>
         </div>
       ))}
-    </RadioGroup>
+    </div>
   )
 }
 
 /** Radios in a grid of choice cards: the whole card is the label. */
 export function RadioGroupGrid() {
   return () => (
-    <RadioGroup name="size" defaultValue="medium" aria-label="Size" mix={styles.grid}>
+    <div role="radiogroup" aria-label="Size" mix={[radioGroup(), styles.grid]}>
       {['Small', 'Medium', 'Large', 'X-Large'].map((size) => (
         <label key={size} mix={field.label()}>
           <div mix={field({ orientation: 'horizontal' })}>
-            <RadioGroupItem value={size.toLowerCase()} aria-labelledby={`size-${size.toLowerCase()}-title`} />
+            <input
+              type="radio"
+              name="size"
+              value={size.toLowerCase()}
+              defaultChecked={size === 'Medium'}
+              aria-labelledby={`size-${size.toLowerCase()}-title`}
+              mix={radio()}
+            />
             <div id={`size-${size.toLowerCase()}-title`} mix={field.title()}>
               {size}
             </div>
           </div>
         </label>
       ))}
-    </RadioGroup>
+    </div>
   )
 }
 
@@ -275,28 +314,44 @@ export const RadioGroupControlled = clientEntry(
 
     return () => (
       <fieldset mix={field.set()}>
-        <RadioGroup
-          name="billing"
-          value={value}
+        <div
+          role="radiogroup"
           aria-label="Billing period"
-          mix={on('change', (event) => {
-            value = (event.target as HTMLInputElement).value
-            void handle.update()
-          })}
+          mix={[
+            radioGroup({ value }),
+            on('change', (event) => {
+              value = (event.target as HTMLInputElement).value
+              void handle.update()
+            }),
+          ]}
         >
           <div mix={field({ orientation: 'horizontal' })}>
-            <RadioGroupItem value="monthly" id="billing-monthly" />
+            <input
+              type="radio"
+              name="billing"
+              value="monthly"
+              id="billing-monthly"
+              checked={value === 'monthly'}
+              mix={radio()}
+            />
             <label for="billing-monthly" mix={[field.label(), styles.normalWeight]}>
               Monthly
             </label>
           </div>
           <div mix={field({ orientation: 'horizontal' })}>
-            <RadioGroupItem value="yearly" id="billing-yearly" />
+            <input
+              type="radio"
+              name="billing"
+              value="yearly"
+              id="billing-yearly"
+              checked={value === 'yearly'}
+              mix={radio()}
+            />
             <label for="billing-yearly" mix={[field.label(), styles.normalWeight]}>
               Yearly, two months free
             </label>
           </div>
-        </RadioGroup>
+        </div>
         <p role="status" mix={styles.status}>
           Billing: {value}
         </p>

@@ -1,0 +1,8 @@
+{
+  "name": "radio-group-mixins",
+  "type": "registry:lib",
+  "title": "Radio Group mixins",
+  "description": "The radio() and radioGroup() mixins that the Radio Group entry exposes: shadcn's radio look with its dot on a native radio, and a group that lays its radios out, keeps a controlled value and holds a read-only selection.",
+  "registryDependencies": ["@remixcn/styles", "@remixcn/theme"],
+  "files": [{ "path": "registry/lib/radio-group-mixins.ts", "type": "registry:lib", "target": "@lib/radio-group-mixins.ts" }]
+}

@@ -16,7 +16,7 @@ import { visuallyHidden } from '../../../../registry/lib/styles.ts'
 import { button } from '../../../../registry/ui/button.tsx'
 import { dialog, onDialogChange } from '../../../../registry/ui/dialog.tsx'
 import { field } from '../../../../registry/ui/field.tsx'
-import { RadioGroup, RadioGroupItem } from '../../../../registry/ui/radio-group.tsx'
+import { radio, radioGroup } from '../../../../registry/ui/radio-group.tsx'
 import { Tabs, TabsContent, TabsList, TabsTrigger, tabsChangeType } from '../../../../registry/ui/tabs.tsx'
 import {
   applyModes,
@@ -134,30 +134,37 @@ const styles = {
 function ApplyModes(handle: Handle<{ initial: ApplyMode; onChange: (mode: ApplyMode) => void }>) {
   let value = handle.props.initial
   return () => (
-    <RadioGroup
-      value={value}
+    <div
+      role="radiogroup"
       aria-label="Apply"
-      mix={on('change', (event) => {
-        // A radio's change means it was chosen. Its checked state reads the group's value again by now.
-        let target = event.target
-        if (!(target instanceof HTMLInputElement)) return
-        let next = applyModes.find((option) => option.value === target.value)?.value
-        if (!next) return
-        value = next
-        void handle.update()
-        handle.props.onChange(next)
-      })}
+      mix={[
+        radioGroup({ value }),
+        on('change', (event) => {
+          // A radio's change means it was chosen. Its checked state reads the group's value again by now.
+          let target = event.target
+          if (!(target instanceof HTMLInputElement)) return
+          let next = applyModes.find((option) => option.value === target.value)?.value
+          if (!next) return
+          value = next
+          void handle.update()
+          handle.props.onChange(next)
+        }),
+      ]}
     >
       {applyModes.map((option) => {
         let id = `get-code-apply-${option.value}`
         return (
           <label key={option.value} for={id} mix={field.label()}>
             <div mix={field({ orientation: 'horizontal' })}>
-              <RadioGroupItem
+              <input
+                type="radio"
+                name="get-code-apply"
                 value={option.value}
                 id={id}
+                checked={option.value === value}
                 aria-labelledby={`${id}-title`}
                 aria-describedby={`${id}-hint`}
+                mix={radio()}
               />
               <div mix={field.content()}>
                 <div id={`${id}-title`} mix={field.title()}>
@@ -171,7 +178,7 @@ function ApplyModes(handle: Handle<{ initial: ApplyMode; onChange: (mode: ApplyM
           </label>
         )
       })}
-    </RadioGroup>
+    </div>
   )
 }
 

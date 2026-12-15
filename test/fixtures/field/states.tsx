@@ -9,7 +9,7 @@ import { Checkbox } from '#remixcn/ui/checkbox.tsx'
 import { field, FieldError } from '#remixcn/ui/field.tsx'
 import { nativeSelect } from '#remixcn/ui/native-select.tsx'
 import { input } from '#remixcn/ui/input.tsx'
-import { RadioGroup, RadioGroupItem } from '#remixcn/ui/radio-group.tsx'
+import { radio, radioGroup } from '#remixcn/ui/radio-group.tsx'
 import { Slider } from '#remixcn/ui/slider.tsx'
 import { Switch } from '#remixcn/ui/switch.tsx'
 import { textarea } from '#remixcn/ui/textarea.tsx'
@@ -336,29 +336,40 @@ export function FieldRadios() {
     <div mix={field.group()}>
       <fieldset mix={field.set()}>
         <legend mix={field.legend({ variant: 'label' })}>Billing cycle</legend>
-        <RadioGroup name="cycle" defaultValue="monthly">
+        <div role="radiogroup" mix={radioGroup()}>
           {['Monthly', 'Yearly'].map((cycle) => (
             <div key={cycle} mix={field({ orientation: 'horizontal' })}>
-              <RadioGroupItem id={`field-demo-cycle-${cycle}`} value={cycle.toLowerCase()} />
+              <input
+                type="radio"
+                name="cycle"
+                id={`field-demo-cycle-${cycle}`}
+                value={cycle.toLowerCase()}
+                defaultChecked={cycle === 'Monthly'}
+                mix={radio()}
+              />
               <label for={`field-demo-cycle-${cycle}`} mix={field.label()}>
                 {cycle}
               </label>
             </div>
           ))}
-        </RadioGroup>
+        </div>
       </fieldset>
       <fieldset mix={field.set()}>
         <legend mix={field.legend({ variant: 'label' })}>Plan</legend>
         <p mix={field.description()}>You can change it at any time.</p>
-        <RadioGroup name="plan-card" defaultValue="pro">
+        <div role="radiogroup" mix={radioGroup()}>
           {plans.map((plan) => (
             <label key={plan.value} for={`field-demo-plan-${plan.value}`} mix={field.label()}>
               <div mix={field({ orientation: 'horizontal' })}>
-                <RadioGroupItem
+                <input
+                  type="radio"
+                  name="plan-card"
                   id={`field-demo-plan-${plan.value}`}
                   value={plan.value}
+                  defaultChecked={plan.value === 'pro'}
                   aria-labelledby={`field-demo-plan-${plan.value}-title`}
                   aria-describedby={`field-demo-plan-${plan.value}-hint`}
+                  mix={radio()}
                 />
                 <div mix={field.content()}>
                   <div id={`field-demo-plan-${plan.value}-title`} mix={field.title()}>
@@ -371,37 +382,53 @@ export function FieldRadios() {
               </div>
             </label>
           ))}
-        </RadioGroup>
+        </div>
       </fieldset>
       <fieldset aria-describedby="field-demo-delivery-error" mix={field.set()}>
         <legend mix={field.legend({ variant: 'label' })}>Delivery</legend>
-        <RadioGroup name="delivery" required>
+        <div role="radiogroup" aria-required="true" mix={radioGroup()}>
           {['Email', 'Post'].map((way) => (
             <div key={way} mix={field({ orientation: 'horizontal', invalid: true })}>
-              <RadioGroupItem id={`field-demo-delivery-${way}`} value={way.toLowerCase()} aria-invalid="true" />
+              <input
+                type="radio"
+                name="delivery"
+                id={`field-demo-delivery-${way}`}
+                value={way.toLowerCase()}
+                required
+                aria-invalid="true"
+                mix={radio()}
+              />
               <label for={`field-demo-delivery-${way}`} mix={field.label()}>
                 {way}
               </label>
             </div>
           ))}
-        </RadioGroup>
+        </div>
         <FieldError id="field-demo-delivery-error" errors={[{ message: 'Choose how invoices reach the customer.' }]} />
       </fieldset>
       <fieldset mix={field.set()}>
         <legend mix={field.legend({ variant: 'label' })}>Archive</legend>
-        <RadioGroup name="archive" defaultValue="year" disabled>
+        <div role="radiogroup" mix={radioGroup()}>
           {[
             ['year', 'After a year'],
             ['never', 'Never'],
           ].map(([value, text]) => (
             <div key={value} mix={field({ orientation: 'horizontal', disabled: true })}>
-              <RadioGroupItem id={`field-demo-archive-${value}`} value={value} />
+              <input
+                type="radio"
+                name="archive"
+                id={`field-demo-archive-${value}`}
+                value={value}
+                defaultChecked={value === 'year'}
+                disabled
+                mix={radio()}
+              />
               <label for={`field-demo-archive-${value}`} mix={field.label()}>
                 {text}
               </label>
             </div>
           ))}
-        </RadioGroup>
+        </div>
       </fieldset>
     </div>
   )

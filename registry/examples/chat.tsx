@@ -486,11 +486,11 @@ const script: ScriptedTurn[] = [
 I added a Theme field to app/settings/page.tsx with three choices, Light, Dark and System:
 
 \`\`\`tsx
-<RadioGroup name="theme" defaultValue={theme}>
-  <RadioGroupItem value="light" /> Light
-  <RadioGroupItem value="dark" /> Dark
-  <RadioGroupItem value="system" /> System
-</RadioGroup>
+<div role="radiogroup" aria-label="Theme" mix={radioGroup()}>
+  <label><input type="radio" name="theme" value="light" defaultChecked={theme === 'light'} mix={radio()} /> Light</label>
+  <label><input type="radio" name="theme" value="dark" defaultChecked={theme === 'dark'} mix={radio()} /> Dark</label>
+  <label><input type="radio" name="theme" value="system" defaultChecked={theme === 'system'} mix={radio()} /> System</label>
+</div>
 \`\`\`
 
 Choosing one updates the page at once and keeps the choice for the next visit. System follows the device and changes with it.`,
