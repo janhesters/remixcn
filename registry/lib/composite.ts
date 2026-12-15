@@ -203,6 +203,10 @@ export function isFocusableItem(item: Element): boolean {
 // nested in it alone, and a nested group that starts tells its outer groups.
 const rovingHosts = new WeakMap<Element, () => void>()
 
+function isPromiseLike<T>(value: T | PromiseLike<T>): value is PromiseLike<T> {
+  return typeof (value as PromiseLike<T> | null)?.then === 'function'
+}
+
 function isOwnItem(host: Element, item: Element) {
   for (let node = item.parentElement; node && node !== host; node = node.parentElement) {
     if (rovingHosts.has(node)) return false
@@ -220,11 +224,33 @@ export interface RovingFocusOptions extends NavigationOptions {
   /**
    * Whether the tab stop stays on the selected item while focus is outside the
    * group, and goes back to it when focus leaves (defaults to `false`), so Tab
-   * enters a tab list at its selected tab.
+   * enters a tab list at its selected tab. `'items'` resets it whenever focus
+   * leaves the items, also for another control inside the host, such as a
+   * calendar's Next button.
    */
-  resetOnLeave?: boolean
+  resetOnLeave?: boolean | 'items'
   /** Called when another item becomes the active one, through the keyboard or focus. */
   onActiveChange?: (item: HTMLElement) => void
+  /**
+   * Selectors of the items the tab stop starts on, tried in order before the
+   * first enabled item (defaults to the selected, checked, pressed or current
+   * item), such as a calendar's picked day, then today.
+   */
+  preferred?: readonly string[]
+  /**
+   * Grid mode, for items laid out in two dimensions that only the owner knows,
+   * such as a calendar's days by date. It gets the item with focus and the
+   * keydown, and returns the item to focus, `null` to keep focus while it
+   * handles the key, such as at the grid's edge or while it shows the item,
+   * or `undefined` for a key it leaves alone. It may also return a promise of
+   * the item, such as one a new month renders: until it settles, focus stays
+   * where the owner's render leaves it, and then moves only to that item. It
+   * replaces `orientation`, `loop`, Home, End and typeahead.
+   */
+  grid?: (
+    item: HTMLElement,
+    event: KeyboardEvent,
+  ) => HTMLElement | null | undefined | PromiseLike<HTMLElement | null | undefined>
 }
 
 /**
@@ -232,7 +258,8 @@ export interface RovingFocusOptions extends NavigationOptions {
  * Tab enters the group at the active item and the arrow keys, Home and End move
  * focus inside it. The active item starts as the selected, checked, pressed or
  * current item, or the first enabled one. Hidden and inert items never take
- * focus, and the items of a nested roving group belong to that group. The tab
+ * focus, and the items of a nested roving group belong to that group. In grid
+ * mode, the owner picks the item each key moves to. The tab
  * stop follows changes to the items, and is checked again before Tab moves
  * focus, so a style sheet that hides the active item can't trap it. When the
  * focused item is removed or disabled, focus moves to the new active item, so
@@ -252,6 +279,8 @@ export const rovingFocus: MixinFactory<HTMLElement, [options: RovingFocusOptions
     let observer: MutationObserver | undefined
     // The item that has focus, kept while it loses focus by leaving or being disabled.
     let focusedItem: HTMLElement | null = null
+    // The grid move whose item is still coming, which keeps sync from moving focus meanwhile.
+    let pendingMove: object | null = null
 
     function getItems() {
       let current = host
@@ -275,20 +304,31 @@ export const rovingFocus: MixinFactory<HTMLElement, [options: RovingFocusOptions
       if (item.getAttribute('tabindex') !== value) item.setAttribute('tabindex', value)
     }
 
+    // Whether focus is where resetOnLeave keeps the tab stop: in the host, or on an item for 'items'.
+    function holdsFocus(items: HTMLElement[], target: Node | null | undefined = host?.ownerDocument.activeElement) {
+      if (!host || !(target instanceof Node)) return false
+      return options.resetOnLeave === 'items' ? items.some((item) => item.contains(target)) : host.contains(target)
+    }
+
     function sync() {
       let items = getItems()
       // While focus is outside, the tab stop follows the selection, such as
       // when a controlled tab list selects another tab.
-      if (options.resetOnLeave && host && !host.contains(host.ownerDocument.activeElement)) active = null
+      if (options.resetOnLeave && host && !pendingMove && !holdsFocus(items)) active = null
       if (!active || !items.includes(active) || isSkipped(active)) {
-        active =
-          items.find((item) => item.matches(selectedItem) && !isSkipped(item)) ??
-          items.find((item) => !isSkipped(item)) ??
-          null
+        let preferred = (options.preferred ?? [selectedItem]).map((selector) =>
+          items.find((item) => item.matches(selector) && !isSkipped(item)),
+        )
+        active = preferred.find(Boolean) ?? items.find((item) => !isSkipped(item)) ?? null
       }
       for (let item of items) setTabIndex(item, item === active ? '0' : '-1')
 
-      if (focusedItem && focusedItem !== active && (!focusedItem.isConnected || isSkipped(focusedItem))) {
+      if (
+        !pendingMove &&
+        focusedItem &&
+        focusedItem !== active &&
+        (!focusedItem.isConnected || isSkipped(focusedItem))
+      ) {
         let current = focusedItem.ownerDocument.activeElement
         let lost = current === null || current === focusedItem || current === focusedItem.ownerDocument.body
         focusedItem = null
@@ -299,8 +339,9 @@ export const rovingFocus: MixinFactory<HTMLElement, [options: RovingFocusOptions
     function activate(item: HTMLElement, focus: boolean) {
       let changed = item !== active
       active = item
-      sync()
+      // Focus first, so a sync that finds focus off the items, such as after a grid's new page, keeps this item.
       if (focus) item.focus()
+      sync()
       if (changed) options.onActiveChange?.(item)
     }
 
@@ -310,6 +351,16 @@ export const rovingFocus: MixinFactory<HTMLElement, [options: RovingFocusOptions
       let items = getItems()
       let current = items.findIndex((item) => item.contains(event.target as Node))
       if (current === -1) return
+
+      let from = items[current]
+      if (options.grid && from) {
+        let target = options.grid(from, event)
+        if (target === undefined) return
+        event.preventDefault()
+        if (isPromiseLike(target)) awaitMove(target)
+        else if (target) activate(target, true)
+        return
+      }
 
       let disabled = items.map(isSkipped)
       let next = getNextIndex(event.key, current, disabled, { ...options, dir: resolveDirection(host, options.dir) })
@@ -327,7 +378,25 @@ export const rovingFocus: MixinFactory<HTMLElement, [options: RovingFocusOptions
       activate(item, true)
     }
 
+    function awaitMove(target: PromiseLike<HTMLElement | null | undefined>) {
+      let move = {}
+      pendingMove = move
+      Promise.resolve(target).then(
+        (item) => settle(move, item),
+        () => settle(move, null),
+      )
+    }
+
+    function settle(move: object, item: HTMLElement | null | undefined) {
+      if (pendingMove !== move) return
+      pendingMove = null
+      if (!host) return
+      if (item && getItems().includes(item) && !isSkipped(item)) activate(item, true)
+      else sync()
+    }
+
     function onFocusIn(event: FocusEvent) {
+      pendingMove = null
       let item = getItems().find((candidate) => candidate === event.target)
       focusedItem = item ?? null
       if (item && !isSkipped(item)) activate(item, false)
@@ -335,9 +404,10 @@ export const rovingFocus: MixinFactory<HTMLElement, [options: RovingFocusOptions
 
     function onFocusOut(event: FocusEvent) {
       let next = event.relatedTarget as Node | null
-      if (next && host?.contains(next)) return
+      if (next && (options.resetOnLeave === 'items' ? holdsFocus(getItems(), next) : host?.contains(next))) return
       if (next) {
         focusedItem = null
+        pendingMove = null
         if (options.resetOnLeave) {
           active = null
           sync()
@@ -383,6 +453,7 @@ export const rovingFocus: MixinFactory<HTMLElement, [options: RovingFocusOptions
         host.removeEventListener('focusout', onFocusOut)
       }
       focusedItem = null
+      pendingMove = null
       for (let [item, value] of originalTabIndex) {
         if (value === null) item.removeAttribute('tabindex')
         else item.setAttribute('tabindex', value)

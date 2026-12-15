@@ -111,6 +111,170 @@ describe('rovingFocus', () => {
     assert.equal(focused(), '⇤', 'skips the aria-disabled Underline')
   })
 
+  it('moves focus to the item a grid owner picks, and keeps it at the edge', async (t) => {
+    // Three columns: down moves by three, right by one; other keys stay the browser's.
+    let grid = (item: HTMLElement, event: KeyboardEvent) => {
+      let index = Number(item.textContent)
+      let step = ({ ArrowDown: 3, ArrowRight: 1 } as Record<string, number>)[event.key]
+      if (step === undefined) return undefined
+      return item.parentElement!.querySelectorAll<HTMLElement>('button')[index + step] ?? null
+    }
+    let { $$, cleanup } = render(
+      <div role="grid" mix={rovingFocus({ items: 'button', grid })}>
+        {[0, 1, 2, 3, 4, 5].map((index) => (
+          <button type="button">{index}</button>
+        ))}
+      </div>,
+    )
+    t.after(cleanup)
+    let buttons = $$('button') as NodeListOf<HTMLButtonElement>
+
+    buttons[1].focus()
+    assert.ok(press(buttons[1], 'ArrowDown').defaultPrevented)
+    assert.equal(focused(), '4')
+    assert.equal(buttons[4].getAttribute('tabindex'), '0')
+    assert.equal(buttons[1].getAttribute('tabindex'), '-1')
+    assert.ok(press(buttons[4], 'ArrowDown').defaultPrevented, 'the grid handles its edge')
+    assert.equal(focused(), '4')
+    assert.ok(press(buttons[4], 'ArrowRight').defaultPrevented)
+    assert.equal(focused(), '5')
+    assert.equal(press(buttons[5], 'Home').defaultPrevented, false, 'a key the grid leaves alone')
+    assert.equal(focused(), '5')
+  })
+
+  it('moves focus once, to the item a grid owner renders later, even when the focused item leaves', async (t) => {
+    // A new page of items replaces the old one, as a calendar's next month does.
+    let page = 0
+    let focusIns: string[] = []
+    let grid = (item: HTMLElement, event: KeyboardEvent) => {
+      if (event.key !== 'ArrowDown') return undefined
+      let host = item.parentElement!
+      page += 1
+      host.replaceChildren(
+        ...['a', 'b', 'c'].map((name) => {
+          let button = document.createElement('button')
+          button.type = 'button'
+          button.textContent = `${page}${name}`
+          return button
+        }),
+      )
+      return new Promise<HTMLElement | null>((resolve) =>
+        setTimeout(() => resolve(host.querySelectorAll<HTMLElement>('button')[2] ?? null)),
+      )
+    }
+    let { $$, cleanup } = render(
+      <div role="grid" mix={rovingFocus({ items: 'button', grid })}>
+        <button type="button">0a</button>
+        <button type="button">0b</button>
+      </div>,
+    )
+    t.after(cleanup)
+    let host = $$('[role=grid]')[0] as HTMLElement
+    host.addEventListener('focusin', (event) => focusIns.push((event.target as HTMLElement).textContent ?? ''))
+
+    let from = $$('button')[1] as HTMLButtonElement
+    from.focus()
+    focusIns.length = 0
+    assert.ok(press(from, 'ArrowDown').defaultPrevented)
+    await new Promise((resolve) => setTimeout(resolve, 20))
+    assert.deepEqual(focusIns, ['1c'], 'focus skips the first new item')
+    assert.equal(focused(), '1c')
+    assert.deepEqual(
+      [...host.querySelectorAll('button')].map((button) => button.getAttribute('tabindex')),
+      ['-1', '-1', '0'],
+    )
+  })
+
+  it('keeps focus in the group when a later grid item never comes', async (t) => {
+    let grid = (item: HTMLElement) => {
+      item.remove()
+      return Promise.resolve(null)
+    }
+    let { $$, cleanup } = render(
+      <div role="grid" mix={rovingFocus({ items: 'button', grid })}>
+        <button type="button">One</button>
+        <button type="button">Two</button>
+      </div>,
+    )
+    t.after(cleanup)
+    let buttons = $$('button') as NodeListOf<HTMLButtonElement>
+
+    buttons[1].focus()
+    press(buttons[1], 'ArrowDown')
+    await new Promise((resolve) => setTimeout(resolve, 20))
+    assert.equal(focused(), 'One')
+  })
+
+  it("moves the tab stop back when focus leaves the items for the host's other controls, with resetOnLeave 'items'", async (t) => {
+    let { $$, cleanup } = render(
+      <div mix={rovingFocus({ items: '[data-item]', preferred: ['[data-picked]'], resetOnLeave: 'items' })}>
+        <button type="button" data-control>
+          Next
+        </button>
+        <button type="button" data-item>
+          One
+        </button>
+        <button type="button" data-item data-picked>
+          Two
+        </button>
+        <button type="button" data-item>
+          Three
+        </button>
+      </div>,
+    )
+    t.after(cleanup)
+    let items = $$('[data-item]') as NodeListOf<HTMLButtonElement>
+    let control = $$('[data-control]')[0] as HTMLButtonElement
+    await new Promise((resolve) => setTimeout(resolve))
+
+    items[2].focus()
+    assert.equal(items[2].getAttribute('tabindex'), '0')
+    control.focus()
+    assert.deepEqual(
+      [...items].map((item) => item.getAttribute('tabindex')),
+      ['-1', '0', '-1'],
+    )
+
+    // A click that leaves focus on the body, as Safari's does on a button, resets it before Tab moves on.
+    items[0].focus()
+    items[0].blur()
+    press(document.body, 'Tab')
+    assert.equal(items[1].getAttribute('tabindex'), '0')
+  })
+
+  it('starts the tab stop on the first preferred item it finds, in order', async (t) => {
+    let preferred = ['[data-picked]', '[data-today]']
+    let { $$, cleanup } = render(
+      <div>
+        <div id="both" mix={rovingFocus({ items: 'button', preferred })}>
+          <button type="button">One</button>
+          <button type="button" data-today>
+            Two
+          </button>
+          <button type="button" data-picked>
+            Three
+          </button>
+        </div>
+        <div id="today" mix={rovingFocus({ items: 'button', preferred })}>
+          <button type="button" aria-current="date">
+            One
+          </button>
+          <button type="button" data-today>
+            Two
+          </button>
+        </div>
+      </div>,
+    )
+    t.after(cleanup)
+    let stop = (id: string) =>
+      [...($$(`#${id} button`) as NodeListOf<HTMLButtonElement>)].find(
+        (button) => button.getAttribute('tabindex') === '0',
+      )?.textContent
+    await new Promise((resolve) => setTimeout(resolve))
+    assert.equal(stop('both'), 'Three')
+    assert.equal(stop('today'), 'Two', 'aria-current counts only by default')
+  })
+
   it('makes a focused item active and starts at the selected item', async (t) => {
     let { $$, cleanup } = render(
       <div role="tablist" mix={rovingFocus({ items: '[role=tab]', orientation: 'horizontal' })}>
