@@ -17,7 +17,7 @@ import { createDisplayExamples } from './server.tsx'
 
 interface Shot {
   name: string
-  // A page other than the examples, such as /typography?order=after-p, which runs no script.
+  // A page other than the examples, such as /typography?order=after-text, which runs no script.
   path?: string
   width: number
   colorScheme: 'light' | 'dark'
@@ -113,8 +113,8 @@ const shots: Shot[] = [
     clip: 'main',
   },
   {
-    name: 'typography-after-p-light',
-    path: '/typography?order=after-p',
+    name: 'typography-after-text-light',
+    path: '/typography?order=after-text',
     width: desktop,
     colorScheme: 'light',
     clip: 'main',
