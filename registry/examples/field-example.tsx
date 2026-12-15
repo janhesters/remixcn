@@ -19,7 +19,7 @@ import type { FieldErrorEntry } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import { nativeSelect } from '#remixcn/ui/native-select.tsx'
 import { RadioGroup, RadioGroupItem } from '#remixcn/ui/radio-group.tsx'
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '#remixcn/ui/select.tsx'
+import { select } from '#remixcn/ui/select.tsx'
 import { onSliderChange, SliderRoot } from '#remixcn/ui/slider.tsx'
 import { Switch } from '#remixcn/ui/switch.tsx'
 import { textarea } from '#remixcn/ui/textarea.tsx'
@@ -144,20 +144,27 @@ function PaymentSelect(handle: Handle<{ id: string; items: Choice[]; optionLabel
   return () => {
     let { id, items, optionLabel = (item) => item.label } = handle.props
     return (
-      <Select items={items}>
-        <SelectTrigger id={id}>
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectGroup>
-            {items.map((item) => (
-              <SelectItem key={item.label} value={item.value}>
-                {optionLabel(item)}
-              </SelectItem>
-            ))}
-          </SelectGroup>
-        </SelectContent>
-      </Select>
+      <select.Context items={items}>
+        <button id={id} mix={select.trigger()}>
+          <span mix={select.value()} />
+        </button>
+        <select.Portal>
+          <div mix={select.content()}>
+            <div mix={select.scrollButton({ direction: 'up' })} />
+            <div mix={select.group()}>
+              {items.map((item) => (
+                <div key={item.label} mix={select.item({ value: item.value })}>
+                  {optionLabel(item)}
+                </div>
+              ))}
+            </div>
+            <div mix={select.scrollButton({ direction: 'down' })} />
+          </div>
+        </select.Portal>
+        <select mix={select.hiddenInput()}>
+          <select.Options />
+        </select>
+      </select.Context>
     )
   }
 }

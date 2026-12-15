@@ -21,14 +21,7 @@ import { input } from '../../../../registry/ui/input.tsx'
 import { inputGroup } from '../../../../registry/ui/input-group.tsx'
 import { item } from '../../../../registry/ui/item.tsx'
 import { RadioGroup, RadioGroupItem } from '../../../../registry/ui/radio-group.tsx'
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '../../../../registry/ui/select.tsx'
+import { select } from '../../../../registry/ui/select.tsx'
 import { Slider } from '../../../../registry/ui/slider.tsx'
 import { Switch } from '../../../../registry/ui/switch.tsx'
 import { textarea } from '../../../../registry/ui/textarea.tsx'
@@ -300,20 +293,27 @@ export const TypographySpecimen = clientEntry(import.meta.url, function Typograp
                     <label for={`${id}-category`} mix={field.label()}>
                       Category
                     </label>
-                    <Select name="category" defaultValue="general">
-                      <SelectTrigger id={`${id}-category`} mix={styles.full}>
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectGroup>
-                          {categories.map((entry) => (
-                            <SelectItem key={entry.value} value={entry.value}>
-                              {entry.label}
-                            </SelectItem>
-                          ))}
-                        </SelectGroup>
-                      </SelectContent>
-                    </Select>
+                    <select.Context name="category" defaultValue="general">
+                      <button id={`${id}-category`} mix={[select.trigger(), styles.full]}>
+                        <span mix={select.value()} />
+                      </button>
+                      <select.Portal>
+                        <div mix={select.content()}>
+                          <div mix={select.scrollButton({ direction: 'up' })} />
+                          <div mix={select.group()}>
+                            {categories.map((entry) => (
+                              <div key={entry.value} mix={select.item({ value: entry.value })}>
+                                {entry.label}
+                              </div>
+                            ))}
+                          </div>
+                          <div mix={select.scrollButton({ direction: 'down' })} />
+                        </div>
+                      </select.Portal>
+                      <select mix={select.hiddenInput()}>
+                        <select.Options />
+                      </select>
+                    </select.Context>
                   </div>
                   <div mix={field()}>
                     <label for={`${id}-message`} mix={field.label()}>

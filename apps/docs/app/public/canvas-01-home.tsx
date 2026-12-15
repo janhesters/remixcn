@@ -57,14 +57,7 @@ import { item } from '../../../../registry/ui/item.tsx'
 import { label } from '../../../../registry/ui/label.tsx'
 import { progress } from '../../../../registry/ui/progress.tsx'
 import { RadioGroup, RadioGroupItem } from '../../../../registry/ui/radio-group.tsx'
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '../../../../registry/ui/select.tsx'
+import { select } from '../../../../registry/ui/select.tsx'
 import { separator } from '../../../../registry/ui/separator.tsx'
 import { skeleton } from '../../../../registry/ui/skeleton.tsx'
 import { onSliderChange, SliderRoot } from '../../../../registry/ui/slider.tsx'
@@ -375,20 +368,27 @@ const toAccounts = [
 
 function AccountSelect(handle: Handle<{ id: string; accounts: typeof fromAccounts; defaultValue: string }>) {
   return () => (
-    <Select items={handle.props.accounts} defaultValue={handle.props.defaultValue}>
-      <SelectTrigger id={handle.props.id} mix={s.full}>
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectGroup>
-          {handle.props.accounts.map((item) => (
-            <SelectItem key={item.value} value={item.value}>
-              {item.label}
-            </SelectItem>
-          ))}
-        </SelectGroup>
-      </SelectContent>
-    </Select>
+    <select.Context items={handle.props.accounts} defaultValue={handle.props.defaultValue}>
+      <button id={handle.props.id} mix={[select.trigger(), s.full]}>
+        <span mix={select.value()} />
+      </button>
+      <select.Portal>
+        <div mix={select.content()}>
+          <div mix={select.scrollButton({ direction: 'up' })} />
+          <div mix={select.group()}>
+            {handle.props.accounts.map((item) => (
+              <div key={item.value} mix={select.item({ value: item.value })}>
+                {item.label}
+              </div>
+            ))}
+          </div>
+          <div mix={select.scrollButton({ direction: 'down' })} />
+        </div>
+      </select.Portal>
+      <select mix={select.hiddenInput()}>
+        <select.Options />
+      </select>
+    </select.Context>
   )
 }
 

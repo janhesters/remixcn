@@ -23,14 +23,7 @@ import { Checkbox } from '../../../../registry/ui/checkbox.tsx'
 import { field } from '../../../../registry/ui/field.tsx'
 import { input } from '../../../../registry/ui/input.tsx'
 import { nativeSelect } from '../../../../registry/ui/native-select.tsx'
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '../../../../registry/ui/select.tsx'
+import { select } from '../../../../registry/ui/select.tsx'
 import { table } from '../../../../registry/ui/table.tsx'
 import { textarea } from '../../../../registry/ui/textarea.tsx'
 import { ToggleGroup, ToggleGroupItem, toggleGroupChangeType } from '../../../../registry/ui/toggle-group.tsx'
@@ -238,20 +231,27 @@ export const ShippingAddress = clientEntry(import.meta.url, function ShippingAdd
                   <label for={`${id}-state`} mix={field.label()}>
                     State
                   </label>
-                  <Select name="state" defaultValue="CA">
-                    <SelectTrigger id={`${id}-state`} mix={styles.full}>
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectGroup>
-                        {states.map((entry) => (
-                          <SelectItem key={entry.value} value={entry.value}>
-                            {entry.label}
-                          </SelectItem>
-                        ))}
-                      </SelectGroup>
-                    </SelectContent>
-                  </Select>
+                  <select.Context name="state" defaultValue="CA">
+                    <button id={`${id}-state`} mix={[select.trigger(), styles.full]}>
+                      <span mix={select.value()} />
+                    </button>
+                    <select.Portal>
+                      <div mix={select.content()}>
+                        <div mix={select.scrollButton({ direction: 'up' })} />
+                        <div mix={select.group()}>
+                          {states.map((entry) => (
+                            <div key={entry.value} mix={select.item({ value: entry.value })}>
+                              {entry.label}
+                            </div>
+                          ))}
+                        </div>
+                        <div mix={select.scrollButton({ direction: 'down' })} />
+                      </div>
+                    </select.Portal>
+                    <select mix={select.hiddenInput()}>
+                      <select.Options />
+                    </select>
+                  </select.Context>
                 </div>
               </div>
               <div mix={[field.group(), styles.pairGroup]}>
@@ -272,20 +272,27 @@ export const ShippingAddress = clientEntry(import.meta.url, function ShippingAdd
                   <label for={`${id}-country`} mix={field.label()}>
                     Country
                   </label>
-                  <Select name="country" defaultValue="US">
-                    <SelectTrigger id={`${id}-country`} mix={styles.full}>
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectGroup>
-                        {countries.map((entry) => (
-                          <SelectItem key={entry.value} value={entry.value}>
-                            {entry.label}
-                          </SelectItem>
-                        ))}
-                      </SelectGroup>
-                    </SelectContent>
-                  </Select>
+                  <select.Context name="country" defaultValue="US">
+                    <button id={`${id}-country`} mix={[select.trigger(), styles.full]}>
+                      <span mix={select.value()} />
+                    </button>
+                    <select.Portal>
+                      <div mix={select.content()}>
+                        <div mix={select.scrollButton({ direction: 'up' })} />
+                        <div mix={select.group()}>
+                          {countries.map((entry) => (
+                            <div key={entry.value} mix={select.item({ value: entry.value })}>
+                              {entry.label}
+                            </div>
+                          ))}
+                        </div>
+                        <div mix={select.scrollButton({ direction: 'down' })} />
+                      </div>
+                    </select.Portal>
+                    <select mix={select.hiddenInput()}>
+                      <select.Options />
+                    </select>
+                  </select.Context>
                 </div>
               </div>
               <div mix={field({ orientation: 'horizontal' })}>
@@ -381,39 +388,53 @@ export const ReportBug = clientEntry(import.meta.url, function ReportBug(handle:
                   <label for={`${id}-severity`} mix={field.label()}>
                     Severity
                   </label>
-                  <Select name="severity" defaultValue="medium">
-                    <SelectTrigger id={`${id}-severity`} mix={styles.full}>
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectGroup>
-                        {severities.map((entry) => (
-                          <SelectItem key={entry.value} value={entry.value}>
-                            {entry.label}
-                          </SelectItem>
-                        ))}
-                      </SelectGroup>
-                    </SelectContent>
-                  </Select>
+                  <select.Context name="severity" defaultValue="medium">
+                    <button id={`${id}-severity`} mix={[select.trigger(), styles.full]}>
+                      <span mix={select.value()} />
+                    </button>
+                    <select.Portal>
+                      <div mix={select.content()}>
+                        <div mix={select.scrollButton({ direction: 'up' })} />
+                        <div mix={select.group()}>
+                          {severities.map((entry) => (
+                            <div key={entry.value} mix={select.item({ value: entry.value })}>
+                              {entry.label}
+                            </div>
+                          ))}
+                        </div>
+                        <div mix={select.scrollButton({ direction: 'down' })} />
+                      </div>
+                    </select.Portal>
+                    <select mix={select.hiddenInput()}>
+                      <select.Options />
+                    </select>
+                  </select.Context>
                 </div>
                 <div mix={field()}>
                   <label for={`${id}-component`} mix={field.label()}>
                     Component
                   </label>
-                  <Select name="component" defaultValue="dashboard">
-                    <SelectTrigger id={`${id}-component`} mix={styles.full}>
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectGroup>
-                        {areas.map((entry) => (
-                          <SelectItem key={entry.value} value={entry.value}>
-                            {entry.label}
-                          </SelectItem>
-                        ))}
-                      </SelectGroup>
-                    </SelectContent>
-                  </Select>
+                  <select.Context name="component" defaultValue="dashboard">
+                    <button id={`${id}-component`} mix={[select.trigger(), styles.full]}>
+                      <span mix={select.value()} />
+                    </button>
+                    <select.Portal>
+                      <div mix={select.content()}>
+                        <div mix={select.scrollButton({ direction: 'up' })} />
+                        <div mix={select.group()}>
+                          {areas.map((entry) => (
+                            <div key={entry.value} mix={select.item({ value: entry.value })}>
+                              {entry.label}
+                            </div>
+                          ))}
+                        </div>
+                        <div mix={select.scrollButton({ direction: 'down' })} />
+                      </div>
+                    </select.Portal>
+                    <select mix={select.hiddenInput()}>
+                      <select.Options />
+                    </select>
+                  </select.Context>
                 </div>
               </div>
               <div mix={field()}>

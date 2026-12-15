@@ -27,7 +27,7 @@ import {
   SelectWithGroups,
   SelectWithIcons,
 } from '../../../registry/examples/select-example.tsx'
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '#remixcn/ui/select.tsx'
+import { select } from '#remixcn/ui/select.tsx'
 
 interface ScriptEntry {
   href: string
@@ -274,18 +274,25 @@ export function SelectExamples(handle: Handle<{ stylesheets: string[]; script: S
               title="Server only"
               description="Rendered by the page, outside any client entry: the native select stays the control."
             >
-              <Select name="status" defaultValue="open">
-                <SelectTrigger aria-label="Invoice status">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectGroup>
-                    <SelectItem value="draft">Draft</SelectItem>
-                    <SelectItem value="open">Open</SelectItem>
-                    <SelectItem value="paid">Paid</SelectItem>
-                  </SelectGroup>
-                </SelectContent>
-              </Select>
+              <select.Context name="status" defaultValue="open">
+                <button aria-label="Invoice status" mix={select.trigger()}>
+                  <span mix={select.value()} />
+                </button>
+                <select.Portal>
+                  <div mix={select.content()}>
+                    <div mix={select.scrollButton({ direction: 'up' })} />
+                    <div mix={select.group()}>
+                      <div mix={select.item({ value: 'draft' })}>Draft</div>
+                      <div mix={select.item({ value: 'open' })}>Open</div>
+                      <div mix={select.item({ value: 'paid' })}>Paid</div>
+                    </div>
+                    <div mix={select.scrollButton({ direction: 'down' })} />
+                  </div>
+                </select.Portal>
+                <select mix={select.hiddenInput()}>
+                  <select.Options />
+                </select>
+              </select.Context>
             </Example>
           </div>
         </Section>

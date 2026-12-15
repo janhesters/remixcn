@@ -29,7 +29,7 @@ import type { ChartConfig } from '#remixcn/ui/chart.tsx'
 import { menu } from '#remixcn/ui/dropdown-menu.tsx'
 import { item } from '#remixcn/ui/item.tsx'
 import { field } from '#remixcn/ui/field.tsx'
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '#remixcn/ui/select.tsx'
+import { select } from '#remixcn/ui/select.tsx'
 import { Switch } from '#remixcn/ui/switch.tsx'
 import { ChevronDownIcon, XIcon } from '#remixcn/lib/icons.tsx'
 
@@ -175,20 +175,27 @@ function Preferences(handle: Handle<{ style: string }>) {
               <label for="default-currency" mix={field.label()}>
                 Default Currency
               </label>
-              <Select items={currencies} defaultValue="usd">
-                <SelectTrigger id="default-currency" mix={styles.full}>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectGroup>
-                    {currencies.map((item) => (
-                      <SelectItem key={item.value} value={item.value}>
-                        {item.label}
-                      </SelectItem>
-                    ))}
-                  </SelectGroup>
-                </SelectContent>
-              </Select>
+              <select.Context items={currencies} defaultValue="usd">
+                <button id="default-currency" mix={[select.trigger(), styles.full]}>
+                  <span mix={select.value()} />
+                </button>
+                <select.Portal>
+                  <div mix={select.content()}>
+                    <div mix={select.scrollButton({ direction: 'up' })} />
+                    <div mix={select.group()}>
+                      {currencies.map((item) => (
+                        <div key={item.value} mix={select.item({ value: item.value })}>
+                          {item.label}
+                        </div>
+                      ))}
+                    </div>
+                    <div mix={select.scrollButton({ direction: 'down' })} />
+                  </div>
+                </select.Portal>
+                <select mix={select.hiddenInput()}>
+                  <select.Options />
+                </select>
+              </select.Context>
             </div>
             {separated ? <hr mix={[field.separator(), styles.separatorTight]} /> : null}
             <div mix={field({ orientation: 'horizontal' })}>

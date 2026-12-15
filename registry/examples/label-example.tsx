@@ -13,7 +13,7 @@ import { Checkbox } from '#remixcn/ui/checkbox.tsx'
 import { field } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import { label } from '#remixcn/ui/label.tsx'
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '#remixcn/ui/select.tsx'
+import { select } from '#remixcn/ui/select.tsx'
 import { textarea } from '#remixcn/ui/textarea.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -109,39 +109,53 @@ export const LabelInField = clientEntry(import.meta.url, function LabelInField(h
                 <label for="label-checkout-exp-month" mix={field.label()}>
                   Month
                 </label>
-                <Select items={months}>
-                  <SelectTrigger id="label-checkout-exp-month">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectGroup>
-                      {months.map((item) => (
-                        <SelectItem key={item.label} value={item.value}>
-                          {item.label}
-                        </SelectItem>
-                      ))}
-                    </SelectGroup>
-                  </SelectContent>
-                </Select>
+                <select.Context items={months}>
+                  <button id="label-checkout-exp-month" mix={select.trigger()}>
+                    <span mix={select.value()} />
+                  </button>
+                  <select.Portal>
+                    <div mix={select.content()}>
+                      <div mix={select.scrollButton({ direction: 'up' })} />
+                      <div mix={select.group()}>
+                        {months.map((item) => (
+                          <div key={item.label} mix={select.item({ value: item.value })}>
+                            {item.label}
+                          </div>
+                        ))}
+                      </div>
+                      <div mix={select.scrollButton({ direction: 'down' })} />
+                    </div>
+                  </select.Portal>
+                  <select mix={select.hiddenInput()}>
+                    <select.Options />
+                  </select>
+                </select.Context>
               </div>
               <div mix={field()}>
                 <label for="label-checkout-exp-year" mix={field.label()}>
                   Year
                 </label>
-                <Select items={years}>
-                  <SelectTrigger id="label-checkout-exp-year">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectGroup>
-                      {years.map((item) => (
-                        <SelectItem key={item.label} value={item.value}>
-                          {item.label}
-                        </SelectItem>
-                      ))}
-                    </SelectGroup>
-                  </SelectContent>
-                </Select>
+                <select.Context items={years}>
+                  <button id="label-checkout-exp-year" mix={select.trigger()}>
+                    <span mix={select.value()} />
+                  </button>
+                  <select.Portal>
+                    <div mix={select.content()}>
+                      <div mix={select.scrollButton({ direction: 'up' })} />
+                      <div mix={select.group()}>
+                        {years.map((item) => (
+                          <div key={item.label} mix={select.item({ value: item.value })}>
+                            {item.label}
+                          </div>
+                        ))}
+                      </div>
+                      <div mix={select.scrollButton({ direction: 'down' })} />
+                    </div>
+                  </select.Portal>
+                  <select mix={select.hiddenInput()}>
+                    <select.Options />
+                  </select>
+                </select.Context>
               </div>
               <div mix={field()}>
                 <label for="label-checkout-cvv" mix={field.label()}>

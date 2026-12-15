@@ -31,7 +31,7 @@ import { field, FieldError } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import { inputGroup } from '#remixcn/ui/input-group.tsx'
 import { item } from '#remixcn/ui/item.tsx'
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '#remixcn/ui/select.tsx'
+import { select } from '#remixcn/ui/select.tsx'
 
 // Each example is a client entry, so its combobox runs in the browser. Until
 // then, and without JavaScript, the native select it renders is the control.
@@ -654,20 +654,27 @@ export const ComboboxWithOtherInputs = clientEntry(import.meta.url, function Com
           <FrameworkList />
         </ComboboxContent>
       </Combobox>
-      <Select>
-        <SelectTrigger aria-label="Framework, select" mix={otherWidth}>
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectGroup>
-            {otherItems.map((item) => (
-              <SelectItem key={item.label} value={item.value}>
-                {item.label}
-              </SelectItem>
-            ))}
-          </SelectGroup>
-        </SelectContent>
-      </Select>
+      <select.Context>
+        <button aria-label="Framework, select" mix={[select.trigger(), otherWidth]}>
+          <span mix={select.value()} />
+        </button>
+        <select.Portal>
+          <div mix={select.content()}>
+            <div mix={select.scrollButton({ direction: 'up' })} />
+            <div mix={select.group()}>
+              {otherItems.map((item) => (
+                <div key={item.label} mix={select.item({ value: item.value })}>
+                  {item.label}
+                </div>
+              ))}
+            </div>
+            <div mix={select.scrollButton({ direction: 'down' })} />
+          </div>
+        </select.Portal>
+        <select mix={select.hiddenInput()}>
+          <select.Options />
+        </select>
+      </select.Context>
       <button mix={[button({ variant: 'outline' }), fakeTriggerStyles]}>
         Select a framework
         <ChevronDownIcon />

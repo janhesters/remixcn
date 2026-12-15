@@ -40,14 +40,7 @@ import {
 } from '../../../../registry/ui/empty.tsx'
 import { field } from '../../../../registry/ui/field.tsx'
 import { item } from '../../../../registry/ui/item.tsx'
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '../../../../registry/ui/select.tsx'
+import { select } from '../../../../registry/ui/select.tsx'
 import { separator } from '../../../../registry/ui/separator.tsx'
 import { onSliderChange, SliderRoot } from '../../../../registry/ui/slider.tsx'
 import { Spinner } from '../../../../registry/ui/spinner.tsx'
@@ -437,20 +430,27 @@ const currencies = [
 /** A Select of the currencies, as the payout and preference cards offer them. */
 function CurrencySelect(handle: Handle<{ id: string }>) {
   return () => (
-    <Select items={currencies} defaultValue="usd">
-      <SelectTrigger id={handle.props.id} mix={s.full}>
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectGroup>
-          {currencies.map((item) => (
-            <SelectItem key={item.value} value={item.value}>
-              {item.label}
-            </SelectItem>
-          ))}
-        </SelectGroup>
-      </SelectContent>
-    </Select>
+    <select.Context items={currencies} defaultValue="usd">
+      <button id={handle.props.id} mix={[select.trigger(), s.full]}>
+        <span mix={select.value()} />
+      </button>
+      <select.Portal>
+        <div mix={select.content()}>
+          <div mix={select.scrollButton({ direction: 'up' })} />
+          <div mix={select.group()}>
+            {currencies.map((item) => (
+              <div key={item.value} mix={select.item({ value: item.value })}>
+                {item.label}
+              </div>
+            ))}
+          </div>
+          <div mix={select.scrollButton({ direction: 'down' })} />
+        </div>
+      </select.Portal>
+      <select mix={select.hiddenInput()}>
+        <select.Options />
+      </select>
+    </select.Context>
   )
 }
 

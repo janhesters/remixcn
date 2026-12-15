@@ -17,7 +17,7 @@ import {
   chartStyle,
 } from '#remixcn/ui/chart.tsx'
 import type { ChartConfig, SectorShapeProps } from '#remixcn/ui/chart.tsx'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '#remixcn/ui/select.tsx'
+import { onSelectChange, select } from '#remixcn/ui/select.tsx'
 
 const desktopData = [
   { month: 'january', desktop: 186, fill: 'var(--color-january)' },
@@ -116,29 +116,39 @@ export const ChartPieInteractive = clientEntry(import.meta.url, function ChartPi
             </CardTitle>
             <CardDescription>January - June 2024</CardDescription>
           </div>
-          <Select
-            value={activeMonth}
-            items={monthLabels}
-            onValueChange={(value) => {
-              if (typeof value !== 'string' || !months.includes(value)) return
-              activeMonth = value
-              void handle.update()
-            }}
-          >
-            <SelectTrigger size="sm" aria-label="Select a value" mix={selectStyles}>
-              <SelectValue placeholder="Select month" />
-            </SelectTrigger>
-            <SelectContent>
-              {months.map((month) => (
-                <SelectItem key={month} value={month}>
-                  <span mix={itemStyles}>
-                    <span mix={swatchStyles} style={{ backgroundColor: `var(--color-${month})` }} />
-                    {monthLabels[month]}
-                  </span>
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          <select.Context value={activeMonth} items={monthLabels}>
+            <button
+              aria-label="Select a value"
+              mix={[
+                select.trigger({ size: 'sm' }),
+                selectStyles,
+                onSelectChange(({ value }) => {
+                  if (typeof value !== 'string' || !months.includes(value)) return
+                  activeMonth = value
+                  void handle.update()
+                }),
+              ]}
+            >
+              <span mix={select.value({ placeholder: 'Select month' })} />
+            </button>
+            <select.Portal>
+              <div mix={select.content()}>
+                <div mix={select.scrollButton({ direction: 'up' })} />
+                {months.map((month) => (
+                  <div key={month} mix={select.item({ value: month })}>
+                    <span mix={itemStyles}>
+                      <span mix={swatchStyles} style={{ backgroundColor: `var(--color-${month})` }} />
+                      {monthLabels[month]}
+                    </span>
+                  </div>
+                ))}
+                <div mix={select.scrollButton({ direction: 'down' })} />
+              </div>
+            </select.Portal>
+            <select mix={select.hiddenInput()}>
+              <select.Options />
+            </select>
+          </select.Context>
         </CardHeader>
         <CardContent mix={contentStyles}>
           <ChartContainer config={chartConfig} mix={containerStyles}>
