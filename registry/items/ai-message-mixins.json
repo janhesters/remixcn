@@ -1,0 +1,8 @@
+{
+  "name": "ai-message-mixins",
+  "type": "registry:lib",
+  "title": "AI Message mixins",
+  "description": "aiMessage.Context and the aiMessage.body(), aiMessage.copy(), aiMessage.edit(), aiMessage.rate(), aiMessage.retry() and other role mixins that AI Message exposes: one turn's look and actions on the elements you render, with bubbling events for Edit, ratings and Retry.",
+  "registryDependencies": ["@remixcn/aria", "@remixcn/code-block", "@remixcn/message-mixins", "@remixcn/state"],
+  "files": [{ "path": "registry/lib/ai-message-mixins.tsx", "type": "registry:lib", "target": "@lib/ai-message-mixins.tsx" }]
+}

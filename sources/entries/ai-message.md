@@ -1,0 +1,3 @@
+| RemixCN file | Upstream | What changed |
+| --- | --- | --- |
+| `registry/examples/ai-message.tsx` | At the shadcn/ui commit: `apps/v4/content/docs/ai-elements/base/message.mdx` and its preview `apps/v4/examples/base/message-pattern.tsx` | Exposes `aiMessage`, its roles and its events from `registry/lib/ai-message-mixins.tsx`, which holds the port (#1234), and composes them in the examples as the page composes Message, Bubble, Button and Tooltip. Instead of Streamdown, `AiMessageText` renders the text escaped, with fenced code in a Code Block (`splitMessageText()`), or the caller renders its own elements. The demo streams from timers instead of `useChat`, with RemixCN's own icons. `docs/components/ai-message.md` maps every part. |

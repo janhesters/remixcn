@@ -2631,6 +2631,24 @@
       ],
       "target": "registry/lib/scroll-area-mixins.tsx",
       "note": "The roles behind Scroll Area's scrollArea() namespace on the caller's own elements, with the Context their parts share: the root, a native viewport, its content, thin scrollbars with their thumbs, and the corner, with Base UI's state attributes and CSS variables written on scroll. Thumb drags and track presses run on drag(). The root alone is a native scroll container with thin system scrollbars. It ships with Scroll Area, whose scrollArea() delegates to it."
+    },
+    {
+      "name": "ai-message-mixins",
+      "title": "AI Message mixins",
+      "kind": "helper",
+      "batch": 8,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/message.mdx",
+      "dependsOn": [
+        "message-mixins",
+        "code-block",
+        "aria",
+        "state"
+      ],
+      "upstreamImports": [
+        "react"
+      ],
+      "target": "registry/lib/ai-message-mixins.tsx",
+      "note": "Holds aiMessage and its roles, which AI Message exposes: aiMessage.Context shares one message's id, text, streaming state and rating, aiMessage.content(), aiMessage.body(), aiMessage.text() and aiMessage.actions() give a turn its look, and aiMessage.copy(), aiMessage.edit(), aiMessage.rate() and aiMessage.retry() make the buttons you render its actions, with AiMessageEditEvent, AiMessageRateEvent and AiMessageRetryEvent."
     }
   ],
   "patterns": [
@@ -3013,6 +3031,7 @@
       "docs": "https://ui.shadcn.com/docs/ai-elements/base/message",
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/message-demo.tsx",
       "dependsOn": [
+        "ai-message-mixins",
         "message",
         "bubble",
         "tooltip",
@@ -3084,10 +3103,13 @@
       "dependsOn": [
         "message-scroller",
         "attachment",
+        "bubble",
         "button",
         "empty",
         "input-group",
+        "message",
         "spinner",
+        "tooltip",
         "ai-message",
         "prompt-input",
         "suggestion",

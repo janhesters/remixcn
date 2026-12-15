@@ -6,9 +6,17 @@ import type { Handle, RemixNode } from 'remix/component'
 import { ImportMap } from 'remix/component/server'
 import type { ImportMapData } from 'remix/component/server'
 
-import { AiMessage, AiMessageCustomContent, AiMessageDemo } from '../../../registry/examples/ai-message.tsx'
+import {
+  aiMessage,
+  AiMessageCustomContent,
+  AiMessageDemo,
+  AiMessageText,
+  RetryIcon,
+} from '../../../registry/examples/ai-message.tsx'
 import { Checkpoint, CheckpointDemo } from '../../../registry/examples/checkpoint.tsx'
 import { Suggestion, SuggestionDemo, Suggestions } from '../../../registry/examples/suggestion.tsx'
+import { button } from '../../../registry/ui/button.tsx'
+import { message } from '../../../registry/ui/message.tsx'
 import { StreamingReply, SuggestionLog } from './islands.tsx'
 
 interface ScriptEntry {
@@ -178,16 +186,27 @@ const serverOnlyStyles = css({
   minWidth: 0,
 })
 
+const escapedReply = 'Escaped: <img src=x onerror="alert(1)">\n\n```html\n<script>alert(1)</script>\n```'
+
 /** Parts the page renders outside any client entry, so no code of theirs runs in the browser. */
 function ServerOnly() {
   return () => (
     <div mix={serverOnlyStyles}>
-      <AiMessage
-        messageId="server-only"
-        from="assistant"
-        text={'Escaped: <img src=x onerror="alert(1)">\n\n```html\n<script>alert(1)</script>\n```'}
-        onRetry={() => {}}
-      />
+      <aiMessage.Context messageId="server-only" text={escapedReply}>
+        <div data-message-id="server-only" mix={message({ from: 'assistant' })}>
+          <div mix={aiMessage.content()}>
+            <div mix={aiMessage.body()}>
+              <AiMessageText text={escapedReply} />
+            </div>
+            <div mix={aiMessage.actions()}>
+              <button aria-label="Copy" mix={[button({ variant: 'ghost', size: 'icon-sm' }), aiMessage.copy()]} />
+              <button aria-label="Retry" mix={[button({ variant: 'ghost', size: 'icon-sm' }), aiMessage.retry()]}>
+                <RetryIcon />
+              </button>
+            </div>
+          </div>
+        </div>
+      </aiMessage.Context>
       <Checkpoint messageId="server-only" label="Draft saved" onRestore={() => {}} />
       <form action="/echo" method="get">
         <Suggestions aria-label="Suggestions sent with the form">

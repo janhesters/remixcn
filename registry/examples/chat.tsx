@@ -9,6 +9,7 @@ import { ArrowDownIcon, Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { attachment } from '#remixcn/ui/attachment.tsx'
+import { bubble } from '#remixcn/ui/bubble.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '#remixcn/ui/empty.tsx'
 import { inputGroup } from '#remixcn/ui/input-group.tsx'
@@ -21,9 +22,22 @@ import {
   MessageScrollerViewport,
 } from '#remixcn/ui/message-scroller.tsx'
 import type { MessageScrollerDefaultScrollPosition } from '#remixcn/ui/message-scroller.tsx'
+import { message as messageRow } from '#remixcn/ui/message.tsx'
 import { Spinner } from '#remixcn/ui/spinner.tsx'
-import { AiMessage, RetryIcon } from '#remixcn/components/ai-message.tsx'
-import type { AiMessageEdit, AiMessageLabels, AiMessageRating } from '#remixcn/components/ai-message.tsx'
+import { tooltip } from '#remixcn/ui/tooltip.tsx'
+import {
+  aiMessage,
+  AiMessageText,
+  aiMessageTextLabels,
+  onAiMessageEdit,
+  onAiMessageRate,
+  onAiMessageRetry,
+  PencilIcon,
+  RetryIcon,
+  ThumbsDownIcon,
+  ThumbsUpIcon,
+} from '#remixcn/components/ai-message.tsx'
+import type { AiMessageRating, AiMessageTextLabels } from '#remixcn/components/ai-message.tsx'
 import { FileTextIcon, PromptInput } from '#remixcn/components/prompt-input.tsx'
 import type { PromptInputLabels, PromptInputMessage } from '#remixcn/components/prompt-input.tsx'
 import { Suggestion, Suggestions } from '#remixcn/components/suggestion.tsx'
@@ -99,6 +113,30 @@ export const chatLabels: ChatLabels = {
   files: 'Attached files',
 }
 
+/** The words of each message's actions and code blocks. Translate them, or name them for your app. */
+export interface ChatMessageLabels extends AiMessageTextLabels {
+  copy: string
+  edit: string
+  retry: string
+  goodResponse: string
+  badResponse: string
+}
+
+export const chatMessageLabels: ChatMessageLabels = {
+  ...aiMessageTextLabels,
+  copy: 'Copy',
+  edit: 'Edit',
+  retry: 'Retry',
+  goodResponse: 'Good response',
+  badResponse: 'Bad response',
+}
+
+/** The message someone edits: its id and its text, which Chat put back in the field. */
+export interface ChatEdit {
+  messageId: string
+  text: string
+}
+
 export interface ChatProps {
   messages: ChatMessage[]
   /** Defaults to ready. */
@@ -116,7 +154,7 @@ export interface ChatProps {
   /** Shows Good response and Bad response on each reply that has text. */
   onRate?: (rating: AiMessageRating | null, messageId: string) => void
   /** Called after Edit put a message's text back in the field. */
-  onEdit?: (edit: AiMessageEdit) => void
+  onEdit?: (edit: ChatEdit) => void
   /** Prompts the person sends in one press, above the field. */
   suggestions?: string[]
   /** Where the field posts without onSend, or before the script runs, as Prompt Input's action. */
@@ -129,7 +167,7 @@ export interface ChatProps {
   /** Where the transcript opens, as Message Scroller's defaultScrollPosition. Defaults to the end. */
   defaultScrollPosition?: MessageScrollerDefaultScrollPosition
   labels?: Partial<ChatLabels>
-  messageLabels?: Partial<AiMessageLabels>
+  messageLabels?: Partial<ChatMessageLabels>
   promptLabels?: PromptInputLabels
   /** Your controls in the field, such as the Model Selector menus. */
   children?: RemixNode
@@ -224,6 +262,104 @@ function ChatFiles(handle: Handle<{ files: ChatFile[]; label: string }>) {
   )
 }
 
+/** An action's button with a tooltip that shows its name. */
+function ChatAction(handle: Handle<{ label: string; children: RemixNode }>) {
+  return () => (
+    <tooltip.Context>
+      {handle.props.children}
+      <tooltip.Portal>
+        <div mix={tooltip.content()}>{handle.props.label}</div>
+      </tooltip.Portal>
+    </tooltip.Context>
+  )
+}
+
+interface ChatTurnProps {
+  message: ChatMessage
+  streaming: boolean
+  /** Whether the reply can be rated, and answered again. */
+  canRate: boolean
+  canRetry: boolean
+  /** Holds Retry, focusable, while the agent answers. */
+  answering: boolean
+  labels?: Partial<ChatMessageLabels>
+}
+
+/** One message with its actions, whose events Chat hears on its root. */
+function ChatTurn(handle: Handle<ChatTurnProps>) {
+  return () => {
+    let { message, streaming, canRate, canRetry, answering, labels } = handle.props
+    let words = { ...chatMessageLabels, ...labels }
+    let user = message.role === 'user'
+    // A reply without text, such as one stopped before its first chunk, has nothing to copy or rate.
+    let empty = !user && message.text.trim() === ''
+    let action = [button({ variant: 'ghost', size: 'icon-sm' }), tooltip.trigger({ describe: false })]
+
+    return (
+      <aiMessage.Context
+        messageId={message.id}
+        text={message.text}
+        streaming={streaming}
+        rating={empty ? undefined : message.rating}
+      >
+        <div data-message-id={message.id} mix={messageRow({ from: message.role })}>
+          <div mix={aiMessage.content()}>
+            {user ? (
+              <div mix={bubble({ align: 'end', variant: 'muted' })}>
+                <div mix={[bubble.content(), aiMessage.text()]}>{message.text}</div>
+              </div>
+            ) : (
+              <div mix={aiMessage.body()}>
+                <AiMessageText text={message.text} labels={labels} />
+              </div>
+            )}
+            {!empty || canRetry ? (
+              <div mix={aiMessage.actions()}>
+                {empty ? null : (
+                  <ChatAction label={words.copy}>
+                    <button
+                      aria-label={words.copy}
+                      mix={[action, aiMessage.copy({ copiedLabel: words.copied, failedLabel: words.copyFailed })]}
+                    />
+                  </ChatAction>
+                )}
+                {user ? (
+                  <ChatAction label={words.edit}>
+                    <button aria-label={words.edit} mix={[action, aiMessage.edit()]}>
+                      <PencilIcon />
+                    </button>
+                  </ChatAction>
+                ) : null}
+                {canRate && !empty ? (
+                  <ChatAction label={words.goodResponse}>
+                    <button aria-label={words.goodResponse} mix={[action, aiMessage.rate('up')]}>
+                      <ThumbsUpIcon />
+                    </button>
+                  </ChatAction>
+                ) : null}
+                {canRate && !empty ? (
+                  <ChatAction label={words.badResponse}>
+                    <button aria-label={words.badResponse} mix={[action, aiMessage.rate('down')]}>
+                      <ThumbsDownIcon />
+                    </button>
+                  </ChatAction>
+                ) : null}
+                {canRetry ? (
+                  <ChatAction label={words.retry}>
+                    <button aria-label={words.retry} disabled={answering} mix={[action, aiMessage.retry()]}>
+                      <RetryIcon />
+                    </button>
+                  </ChatAction>
+                ) : null}
+              </div>
+            ) : null}
+          </div>
+        </div>
+      </aiMessage.Context>
+    )
+  }
+}
+
 /**
  * A conversation with an agent: the transcript in a Message Scroller, each
  * message an AI Message, and Suggestions and a Prompt Input below. It runs
@@ -247,7 +383,7 @@ export function Chat(handle: Handle<ChatProps>) {
     element.focus()
   }
 
-  function edit(change: AiMessageEdit) {
+  function edit(change: ChatEdit) {
     let element = field()
     if (element) {
       element.value = change.text
@@ -353,6 +489,9 @@ export function Chat(handle: Handle<ChatProps>) {
           ref<HTMLDivElement>((node) => {
             root = node
           }),
+          onAiMessageEdit(({ messageId, text }) => edit({ messageId, text })),
+          onAiMessageRate((event) => handle.props.onRate?.(event.rating, event.messageId)),
+          onAiMessageRetry((event) => handle.props.onRetry?.(event.messageId)),
           mix,
         ]}
       >
@@ -375,25 +514,18 @@ export function Chat(handle: Handle<ChatProps>) {
                     {messages.map((message) => {
                       let user = message.role === 'user'
                       let streaming = status === 'streaming' && !user && message === last
-                      // A reply without text, such as one stopped before its first chunk, has nothing to copy or rate.
-                      let empty = !user && message.text.trim() === ''
                       return (
                         <MessageScrollerItem key={message.id} messageId={message.id} scrollAnchor={user}>
                           {user && message.files && message.files.length > 0 ? (
                             <ChatFiles files={message.files} label={words.files} />
                           ) : null}
-                          <AiMessage
-                            messageId={message.id}
-                            from={message.role}
-                            text={message.text}
+                          <ChatTurn
+                            message={message}
                             streaming={streaming}
-                            rating={empty ? undefined : message.rating}
+                            canRate={!user && onRate !== undefined}
+                            canRetry={!user && onRetry !== undefined}
+                            answering={answering}
                             labels={messageLabels}
-                            copy={!empty}
-                            onRate={user || empty ? undefined : onRate}
-                            onRetry={user ? undefined : onRetry}
-                            retryDisabled={answering}
-                            onEdit={user ? edit : undefined}
                           />
                           {!user && message.stopped ? (
                             <p data-slot="chat-stopped" mix={stoppedStyles}>

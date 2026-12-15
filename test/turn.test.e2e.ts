@@ -5,6 +5,8 @@ import type { TestContext } from 'remix/test'
 import { findAccessibilityViolations } from './accessibility.ts'
 import { createTurnExamples } from './fixtures/turn/server.tsx'
 import { shots } from './fixtures/turn/shots.ts'
+import { createHold } from './held-entry.ts'
+import type { Hold } from './held-entry.ts'
 import { phase, probe } from './phases.ts'
 import { serveExamples } from './serve-examples.ts'
 
@@ -14,7 +16,10 @@ const it = probe('turn')
 // Pages open with reduced motion. The clipboard records what it was asked to
 // write, and the page records any dialog, which a script that ran from
 // untrusted text would open. With clock, page timers run only inside runFor.
-async function open(t: TestContext, { clock = false, hydrate = true } = {}) {
+async function open(
+  t: TestContext,
+  { clock = false, hydrate = true, hold }: { clock?: boolean; hydrate?: boolean; hold?: Hold } = {},
+) {
   let { page, newPage } = await serveExamples(t, 'turn', createTurnExamples)
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' })
   await page.addInitScript(() => {
@@ -31,9 +36,10 @@ async function open(t: TestContext, { clock = false, hydrate = true } = {}) {
     await page.clock.install()
     await page.clock.pauseAt(Date.now() + 1000)
   }
-  await page.goto('/', { waitUntil: 'domcontentloaded' })
+  await hold?.attach(page, '**/entry.ts*')
+  await page.goto('/', { waitUntil: hold ? 'commit' : 'domcontentloaded' })
   phase(t, 'open: navigated')
-  if (hydrate) {
+  if (hydrate && !hold) {
     await page.locator('html[data-ready]').waitFor({ state: 'attached', timeout: 30_000 })
     phase(t, 'open: hydrated')
   }
@@ -165,6 +171,21 @@ describe('AI Message, Checkpoint and Suggestion examples', () => {
     ])
   })
 
+  it('keep their actions off in the server HTML while the script is late, then turn the same buttons on', async (t) => {
+    let hold = createHold(t, { record: (step) => phase(t, step) })
+    let { page } = await open(t, { hold })
+    let good = example(page, 'AI Message demo').getByRole('button', { name: 'Good response' })
+    let node = await good.elementHandle()
+
+    assert.equal(await good.isDisabled(), true)
+    hold.release()
+    await page.locator('html[data-ready]').waitFor({ state: 'attached', timeout: 30_000 })
+
+    await good.click()
+    assert.equal(await good.getAttribute('aria-pressed'), 'true')
+    assert.equal(await good.evaluate((element, before) => element === before, node), true)
+  })
+
   it('restore a checkpoint from the keyboard, keep the focus on it, and continue from there', async (t) => {
     let { page } = await open(t, { clock: true })
     let demo = example(page, 'Checkpoint demo')
@@ -272,7 +293,13 @@ describe('AI Message, Checkpoint and Suggestion examples', () => {
 
     let demo = example(plain, 'AI Message demo')
     assert.ok((await demo.textContent())?.includes('Mix dialog.trigger() into the gear button'))
-    assert.equal(await demo.getByRole('button', { name: 'Retry' }).isDisabled(), true)
+    let actions = demo.locator('[data-from] [data-slot="message-footer"] button')
+    assert.deepEqual(
+      await actions.evaluateAll((buttons) =>
+        buttons.map((button) => [button.getAttribute('aria-label'), (button as HTMLButtonElement).disabled]),
+      ),
+      ['Copy', 'Edit', 'Copy', 'Good response', 'Bad response', 'Retry'].map((name) => [name, true]),
+    )
     assert.equal(
       await example(plain, 'Checkpoint demo').getByRole('button', { name: 'Restore to Button renamed' }).isDisabled(),
       true,

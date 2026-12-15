@@ -3,94 +3,52 @@
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { clientEntry, css, on, ref } from 'remix/component'
-import type { Handle, MixValue, Props, RemixNode } from 'remix/component'
+import type { Handle } from 'remix/component'
 
+import { aiMessage, onAiMessageEdit, onAiMessageRate, onAiMessageRetry } from '#remixcn/lib/ai-message-mixins.tsx'
+import type { AiMessageRating } from '#remixcn/lib/ai-message-mixins.tsx'
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { bubble } from '#remixcn/ui/bubble.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import type { ButtonOptions } from '#remixcn/ui/button.tsx'
 import { codeBlock, CodeBlockContent } from '#remixcn/ui/code-block.tsx'
-import type { CodeBlockCopyOptions } from '#remixcn/ui/code-block.tsx'
 import { inputGroup } from '#remixcn/ui/input-group.tsx'
 import { message } from '#remixcn/ui/message.tsx'
 import { tooltip } from '#remixcn/ui/tooltip.tsx'
 
-/** Who wrote the message: the person, or the agent that replies. */
-export type AiMessageRole = 'user' | 'assistant'
+export {
+  aiMessage,
+  AiMessageEditEvent,
+  AiMessageRateEvent,
+  AiMessageRetryEvent,
+  onAiMessageEdit,
+  onAiMessageRate,
+  onAiMessageRetry,
+} from '#remixcn/lib/ai-message-mixins.tsx'
+export type { AiMessageContextProps, AiMessageCopyOptions, AiMessageRating } from '#remixcn/lib/ai-message-mixins.tsx'
 
-/** The person's rating of a reply. */
-export type AiMessageRating = 'up' | 'down'
-
-/** The words of the actions. Translate them, or name them for your app. */
-export interface AiMessageLabels {
-  copy: string
-  copied: string
-  copyFailed: string
-  edit: string
-  retry: string
-  goodResponse: string
-  badResponse: string
-  /** The title of a fenced code block in the text that names no language. */
-  code: string
-  copyCode: string
-}
-
-export const aiMessageLabels: AiMessageLabels = {
-  copy: 'Copy',
-  copied: 'Copied',
-  copyFailed: "Couldn't copy",
-  edit: 'Edit',
-  retry: 'Retry',
-  goodResponse: 'Good response',
-  badResponse: 'Bad response',
-  code: 'Code',
-  copyCode: 'Copy code',
-}
-
-/** What the edit callback gets: the message and its text, to put back in your field. */
-export interface AiMessageEdit {
-  messageId: string
-  text: string
-}
-
-export interface AiMessageProps {
-  /** The message's id, such as the AI SDK's message.id. Callbacks get it back. Key each message by it. */
-  messageId: string
-  /** The person's message renders as a Bubble at the end, the agent's reply as text at the start. */
-  from: AiMessageRole
-  /**
-   * The message as plain text. Copy copies it, and without children it is
-   * what shows: as escaped text, with fenced code in a Code Block.
-   */
-  text: string
-  /** Content you render yourself, such as Markdown. It takes the place of the text. */
-  children?: RemixNode
-  /** Whether the reply is still arriving. Its body is aria-busy, and rating and retry wait until it ends. */
-  streaming?: boolean
-  /**
-   * The reply's rating, for a rating you hold, which the rating buttons
-   * show while you pass onRate. Leave it out and the message keeps the
-   * person's rating itself; null means none.
-   */
-  rating?: AiMessageRating | null
-  /** Shows Good response and Bad response on a reply. Called with the new rating, or null when one is pressed again. */
-  onRate?: (rating: AiMessageRating | null, messageId: string) => void
-  /** Shows Retry on a reply. Called with the message's id, such as for the AI SDK's regenerate. */
-  onRetry?: (messageId: string) => void
-  /** Holds Retry, focusable, such as while another reply of the thread streams. */
-  retryDisabled?: boolean
-  /** Shows Edit on the person's message. Called with its id and text, to put back in your field. */
-  onEdit?: (edit: AiMessageEdit) => void
-  /** Whether to show Copy. Defaults to true. */
-  copy?: boolean
-  /** More actions after the built-in ones, such as AiMessageAction buttons. */
-  actions?: RemixNode
-  labels?: Partial<AiMessageLabels>
-  /** Mixins for the Message. */
-  mix?: MixValue
-}
+// One turn of a conversation. You render the message, its bubble or body and
+// its buttons, and give them message(), bubble() and the aiMessage roles
+// inside an aiMessage.Context, as AiMessageDemo does:
+//
+//   <aiMessage.Context messageId={reply.id} text={reply.text} streaming={streaming}>
+//     <div mix={message({ from: 'assistant' })}>
+//       <div mix={aiMessage.content()}>
+//         <div mix={aiMessage.body()}>
+//           <AiMessageText text={reply.text} />
+//         </div>
+//         <div mix={aiMessage.actions()}>
+//           <button aria-label="Retry" mix={[button({ variant: 'ghost', size: 'icon-sm' }), aiMessage.retry()]}>
+//             <RetryIcon />
+//           </button>
+//         </div>
+//       </div>
+//     </div>
+//   </aiMessage.Context>
+//
+// The buttons announce bubbling events, so onAiMessageRate(),
+// onAiMessageRetry() and onAiMessageEdit() on the thread hear every message.
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 
@@ -148,64 +106,41 @@ export function splitMessageText(text: string): AiMessageBlock[] {
   return blocks
 }
 
-const textStyles = css({ margin: 0, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' })
-
-export interface AiMessageCopyButtonProps
-  extends
-    Omit<Props<'button'>, 'type' | 'value' | 'children'>,
-    Omit<ButtonOptions, 'focusableWhenDisabled'>,
-    CodeBlockCopyOptions {
-  /** The exact text to copy. */
-  value: string
+/** The words of a message's fenced code. Translate them, or name them for your app. */
+export interface AiMessageTextLabels {
+  /** The title of a block that names no language. */
+  code: string
+  copyCode: string
+  copied: string
+  copyFailed: string
 }
 
-/**
- * A ghost icon button with `codeBlock.copy()` for text that grows: its
- * "Copied" or "Couldn't copy" stays while chunks change value, until
- * resetKey changes. Its name defaults to "Copy".
- */
-export function AiMessageCopyButton(handle: Handle<AiMessageCopyButtonProps>) {
-  return () => {
-    let {
-      value,
-      copiedLabel,
-      failedLabel,
-      resetKey = 0,
-      variant = 'ghost',
-      size = 'icon-xs',
-      'aria-label': label = 'Copy',
-      mix,
-      ...props
-    } = handle.props
-
-    return (
-      <button
-        {...props}
-        aria-label={label}
-        mix={[button({ variant, size }), mix, codeBlock.copy(value, { copiedLabel, failedLabel, resetKey })]}
-      />
-    )
-  }
+export const aiMessageTextLabels: AiMessageTextLabels = {
+  code: 'Code',
+  copyCode: 'Copy code',
+  copied: 'Copied',
+  copyFailed: "Couldn't copy",
 }
 
 export interface AiMessageTextProps {
   text: string
-  labels?: Partial<AiMessageLabels>
+  labels?: Partial<AiMessageTextLabels>
 }
 
 /**
  * Renders plain text as paragraphs and fenced code in Code Blocks with a
  * copy button. Every character renders as text, so HTML in the text shows
  * as it was written. Each block keeps its place while the text grows, so a
- * streaming reply doesn't replace what is already on the screen.
+ * streaming reply doesn't replace what is already on the screen, and a copy's
+ * result stays.
  */
 export function AiMessageText(handle: Handle<AiMessageTextProps>) {
   return () => {
-    let words = { ...aiMessageLabels, ...handle.props.labels }
+    let words = { ...aiMessageTextLabels, ...handle.props.labels }
 
     return splitMessageText(handle.props.text).map((block, index) =>
       block.kind === 'text' ? (
-        <p key={index} data-slot="ai-message-text" mix={textStyles}>
+        <p key={index} mix={aiMessage.text()}>
           {block.text}
         </p>
       ) : (
@@ -213,11 +148,16 @@ export function AiMessageText(handle: Handle<AiMessageTextProps>) {
           <div mix={codeBlock.header()}>
             <span mix={codeBlock.title()}>{block.language ?? words.code}</span>
             <div mix={codeBlock.actions()}>
-              <AiMessageCopyButton
-                value={block.code}
+              <button
                 aria-label={words.copyCode}
-                copiedLabel={words.copied}
-                failedLabel={words.copyFailed}
+                mix={[
+                  button({ variant: 'ghost', size: 'icon-xs' }),
+                  codeBlock.copy(block.code, {
+                    copiedLabel: words.copied,
+                    failedLabel: words.copyFailed,
+                    resetKey: index,
+                  }),
+                ]}
               />
             </div>
           </div>
@@ -265,220 +205,14 @@ export function ThumbsDownIcon(handle: Handle<IconProps>) {
   )
 }
 
-export interface AiMessageActionProps extends Omit<Props<'button'>, 'aria-label'>, ButtonOptions {
-  /** The action's name. The button reads it, and the tooltip shows it. */
-  label: string
-}
-
-const pressedStyles = css({ '&[aria-pressed="true"] svg': { fill: 'currentColor' } })
-
-/**
- * An action under a message: a ghost icon button named by its label, with
- * a tooltip that shows the label on hover and keyboard focus.
- */
-export function AiMessageAction(handle: Handle<AiMessageActionProps>) {
-  return () => {
-    let { label, variant = 'ghost', size = 'icon-sm', focusableWhenDisabled, mix, children, ...props } = handle.props
-
-    return (
-      <tooltip.Context>
-        <button
-          {...props}
-          aria-label={label}
-          mix={[
-            button({ variant, size, focusableWhenDisabled }),
-            pressedStyles,
-            mix,
-            tooltip.trigger({ describe: false }),
-          ]}
-        >
-          {children}
-        </button>
-        <tooltip.Portal>
-          <div mix={tooltip.content()}>{label}</div>
-        </tooltip.Portal>
-      </tooltip.Context>
-    )
-  }
-}
-
-const bodyStyles = css({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: space(3),
-  minWidth: 0,
-  fontSize: 'var(--text-sm)',
-  lineHeight: 'var(--text-sm--line-height)',
-  '& > :where(p, ul, ol)': { margin: 0 },
-})
-const bubbleTextStyles = css({ whiteSpace: 'pre-wrap' })
-const contentStyles = css({ gap: space(2) })
-const replyFooterStyles = css({ paddingInline: 0, gap: space(0.5) })
-const userFooterStyles = css({ gap: space(0.5) })
-
-/**
- * One turn of a conversation. The person's message is a muted Bubble at the
- * end, the agent's reply is text at the start, and the actions sit under
- * each: Copy, Edit on the person's message, and Good response, Bad
- * response and Retry on a reply. An action shows when you pass its callback.
- *
- * It reads its props on every render, so a new streaming chunk keeps the
- * message, its rating and the focus on its actions. Render it inside your
- * client entry, where it can call you back.
- */
-export function AiMessage(handle: Handle<AiMessageProps>) {
-  // The rating given here, while its owner holds none.
-  let ownRating: AiMessageRating | null = null
-  let ratedId: string | undefined
-  // Counts the retries, so Copy's feedback belongs to one reply.
-  let replies = 0
-  // Tasks run only in the browser, after the first commit.
-  let running = false
-
-  function currentRating() {
-    let { rating, messageId } = handle.props
-    if (rating !== undefined) return rating
-    return ratedId === messageId ? ownRating : null
-  }
-
-  function rate(value: AiMessageRating) {
-    let { messageId, streaming, onRate } = handle.props
-    if (streaming) return
-    let next = currentRating() === value ? null : value
-    ownRating = next
-    ratedId = messageId
-    onRate?.(next, messageId)
-    void handle.update()
-  }
-
-  function retry() {
-    let { messageId, streaming, retryDisabled, onRetry } = handle.props
-    if (streaming || retryDisabled) return
-    // A new reply starts without a rating, or feedback from copying the last one.
-    ownRating = null
-    replies++
-    onRetry?.(messageId)
-    void handle.update()
-  }
-
-  return () => {
-    let {
-      messageId,
-      from,
-      text,
-      children,
-      streaming = false,
-      onRate,
-      onRetry,
-      retryDisabled = false,
-      onEdit,
-      copy = true,
-      actions,
-      labels,
-      mix,
-    } = handle.props
-    let words = { ...aiMessageLabels, ...labels }
-    let user = from === 'user'
-    // Until it runs in the browser, an action can't call you back: it's disabled natively.
-    let waiting = streaming || !running
-
-    if (!running) {
-      handle.queueTask(() => {
-        running = true
-        void handle.update()
-      })
-    }
-    let rated = currentRating()
-    let showRating = !user && onRate !== undefined
-    let showRetry = !user && onRetry !== undefined
-    let showEdit = user && onEdit !== undefined
-    let hasFooter = copy || showRating || showRetry || showEdit || actions !== undefined
-
-    return (
-      <div data-streaming={streaming ? '' : undefined} data-message-id={messageId} mix={[message({ from }), mix]}>
-        <div mix={[message.content(), contentStyles]}>
-          {user ? (
-            <div mix={bubble({ align: 'end', variant: 'muted' })}>
-              <div aria-busy={streaming ? 'true' : undefined} mix={[bubble.content(), bubbleTextStyles]}>
-                {children ?? text}
-              </div>
-            </div>
-          ) : (
-            <div data-slot="ai-message-body" aria-busy={streaming ? 'true' : undefined} mix={bodyStyles}>
-              {children ?? <AiMessageText text={text} labels={labels} />}
-            </div>
-          )}
-          {hasFooter ? (
-            <div mix={[message.footer(), user ? userFooterStyles : replyFooterStyles]}>
-              {copy ? (
-                <tooltip.Context>
-                  <AiMessageCopyButton
-                    value={text}
-                    resetKey={replies}
-                    size="icon-sm"
-                    aria-label={words.copy}
-                    copiedLabel={words.copied}
-                    failedLabel={words.copyFailed}
-                    mix={tooltip.trigger({ describe: false })}
-                  />
-                  <tooltip.Portal>
-                    <div mix={tooltip.content()}>{words.copy}</div>
-                  </tooltip.Portal>
-                </tooltip.Context>
-              ) : null}
-              {showEdit ? (
-                <AiMessageAction
-                  label={words.edit}
-                  disabled={!running}
-                  mix={on('click', () => onEdit?.({ messageId, text }))}
-                >
-                  <PencilIcon />
-                </AiMessageAction>
-              ) : null}
-              {showRating ? (
-                <AiMessageAction
-                  label={words.goodResponse}
-                  aria-pressed={rated === 'up' ? 'true' : 'false'}
-                  disabled={waiting}
-                  focusableWhenDisabled
-                  mix={on('click', () => rate('up'))}
-                >
-                  <ThumbsUpIcon />
-                </AiMessageAction>
-              ) : null}
-              {showRating ? (
-                <AiMessageAction
-                  label={words.badResponse}
-                  aria-pressed={rated === 'down' ? 'true' : 'false'}
-                  disabled={waiting}
-                  focusableWhenDisabled
-                  mix={on('click', () => rate('down'))}
-                >
-                  <ThumbsDownIcon />
-                </AiMessageAction>
-              ) : null}
-              {showRetry ? (
-                <AiMessageAction
-                  label={words.retry}
-                  disabled={waiting || retryDisabled}
-                  focusableWhenDisabled
-                  mix={on('click', retry)}
-                >
-                  <RetryIcon />
-                </AiMessageAction>
-              ) : null}
-              {actions}
-            </div>
-          ) : null}
-        </div>
-      </div>
-    )
-  }
-}
-
 // The examples handle events, so each is a client entry with no props. The
-// demo keeps every message, action and reply in its own state and passes
-// them down, as an app does with the AI SDK's useChat.
+// demo keeps every message and reply in its own state and hears the actions on
+// its thread, as an app does with the AI SDK's useChat.
+
+const ratings = [
+  { value: 'up', label: 'Good response', RatingIcon: ThumbsUpIcon },
+  { value: 'down', label: 'Bad response', RatingIcon: ThumbsDownIcon },
+] as const
 
 const threadStyles = css({
   display: 'flex',
@@ -569,34 +303,125 @@ export const AiMessageDemo = clientEntry(import.meta.url, function AiMessageDemo
   }
 
   return () => (
-    <div mix={threadStyles}>
-      <AiMessage
-        key={`question-${turn}`}
-        messageId={`question-${turn}`}
-        from="user"
-        text={question}
-        onEdit={({ text }) => {
+    <div
+      mix={[
+        threadStyles,
+        onAiMessageEdit(({ text }) => {
           if (!field) return
           field.value = text
           canSend = true
           void handle.update()
           field.focus()
           field.setSelectionRange(text.length, text.length)
-        }}
-      />
-      <AiMessage
+        }),
+        onAiMessageRate((event) => {
+          rating = event.rating
+          void handle.update()
+        }),
+        onAiMessageRetry(stream),
+      ]}
+    >
+      <aiMessage.Context key={`question-${turn}`} messageId={`question-${turn}`} text={question}>
+        <div data-message-id={`question-${turn}`} mix={message({ from: 'user' })}>
+          <div mix={aiMessage.content()}>
+            <div mix={bubble({ align: 'end', variant: 'muted' })}>
+              <div mix={[bubble.content(), aiMessage.text()]}>{question}</div>
+            </div>
+            <div mix={aiMessage.actions()}>
+              <tooltip.Context>
+                <button
+                  aria-label="Copy"
+                  mix={[
+                    button({ variant: 'ghost', size: 'icon-sm' }),
+                    tooltip.trigger({ describe: false }),
+                    aiMessage.copy(),
+                  ]}
+                />
+                <tooltip.Portal>
+                  <div mix={tooltip.content()}>Copy</div>
+                </tooltip.Portal>
+              </tooltip.Context>
+              <tooltip.Context>
+                <button
+                  aria-label="Edit"
+                  mix={[
+                    button({ variant: 'ghost', size: 'icon-sm' }),
+                    tooltip.trigger({ describe: false }),
+                    aiMessage.edit(),
+                  ]}
+                >
+                  <PencilIcon />
+                </button>
+                <tooltip.Portal>
+                  <div mix={tooltip.content()}>Edit</div>
+                </tooltip.Portal>
+              </tooltip.Context>
+            </div>
+          </div>
+        </div>
+      </aiMessage.Context>
+      <aiMessage.Context
         key={`reply-${turn}`}
         messageId={`reply-${turn}`}
-        from="assistant"
         text={reply}
         streaming={streaming}
         rating={rating}
-        onRate={(next) => {
-          rating = next
-          void handle.update()
-        }}
-        onRetry={stream}
-      />
+      >
+        <div data-message-id={`reply-${turn}`} mix={message({ from: 'assistant' })}>
+          <div mix={aiMessage.content()}>
+            <div mix={aiMessage.body()}>
+              <AiMessageText text={reply} />
+            </div>
+            <div mix={aiMessage.actions()}>
+              <tooltip.Context>
+                <button
+                  aria-label="Copy"
+                  mix={[
+                    button({ variant: 'ghost', size: 'icon-sm' }),
+                    tooltip.trigger({ describe: false }),
+                    aiMessage.copy(),
+                  ]}
+                />
+                <tooltip.Portal>
+                  <div mix={tooltip.content()}>Copy</div>
+                </tooltip.Portal>
+              </tooltip.Context>
+              {ratings.map(({ value, label, RatingIcon }) => (
+                <tooltip.Context key={value}>
+                  <button
+                    aria-label={label}
+                    mix={[
+                      button({ variant: 'ghost', size: 'icon-sm' }),
+                      tooltip.trigger({ describe: false }),
+                      aiMessage.rate(value),
+                    ]}
+                  >
+                    <RatingIcon />
+                  </button>
+                  <tooltip.Portal>
+                    <div mix={tooltip.content()}>{label}</div>
+                  </tooltip.Portal>
+                </tooltip.Context>
+              ))}
+              <tooltip.Context>
+                <button
+                  aria-label="Retry"
+                  mix={[
+                    button({ variant: 'ghost', size: 'icon-sm' }),
+                    tooltip.trigger({ describe: false }),
+                    aiMessage.retry(),
+                  ]}
+                >
+                  <RetryIcon />
+                </button>
+                <tooltip.Portal>
+                  <div mix={tooltip.content()}>Retry</div>
+                </tooltip.Portal>
+              </tooltip.Context>
+            </div>
+          </div>
+        </div>
+      </aiMessage.Context>
       <form aria-label="Ask the agent" mix={[formStyles, on<HTMLFormElement, 'submit'>('submit', send)]}>
         <div mix={inputGroup()}>
           <label for={promptId} mix={visuallyHiddenStyles}>
@@ -669,38 +494,97 @@ const releaseReply = `Release 2.4 adds three things:
 Run bun run migrate before you deploy it.`
 
 /**
- * A reply you render yourself, such as from Markdown: the children take the
- * place of the text, and Copy still copies the plain text.
+ * A reply you render yourself, such as from Markdown: your elements take the
+ * place of AiMessageText, and Copy still copies the plain text.
  */
 export const AiMessageCustomContent = clientEntry(import.meta.url, function AiMessageCustomContent(handle: Handle) {
   let rating: AiMessageRating | null = 'up'
 
   return () => (
-    <div mix={threadStyles}>
-      <AiMessage messageId="release-question" from="user" text={releaseQuestion} />
-      <AiMessage
-        messageId="release-reply"
-        from="assistant"
-        text={releaseReply}
-        rating={rating}
-        onRate={(next) => {
-          rating = next
+    <div
+      mix={[
+        threadStyles,
+        onAiMessageRate((event) => {
+          rating = event.rating
           void handle.update()
-        }}
-        mix={customStyles}
-      >
-        <p>
-          Release <strong>2.4</strong> adds three things:
-        </p>
-        <ul>
-          <li>Invoices can be paid in parts.</li>
-          <li>The export runs in the background.</li>
-          <li>Reminders go out at 09:00 in the customer's time zone.</li>
-        </ul>
-        <p>
-          Run <code>bun run migrate</code> before you deploy it.
-        </p>
-      </AiMessage>
+        }),
+      ]}
+    >
+      <aiMessage.Context messageId="release-question" text={releaseQuestion}>
+        <div data-message-id="release-question" mix={message({ from: 'user' })}>
+          <div mix={aiMessage.content()}>
+            <div mix={bubble({ align: 'end', variant: 'muted' })}>
+              <div mix={[bubble.content(), aiMessage.text()]}>{releaseQuestion}</div>
+            </div>
+            <div mix={aiMessage.actions()}>
+              <tooltip.Context>
+                <button
+                  aria-label="Copy"
+                  mix={[
+                    button({ variant: 'ghost', size: 'icon-sm' }),
+                    tooltip.trigger({ describe: false }),
+                    aiMessage.copy(),
+                  ]}
+                />
+                <tooltip.Portal>
+                  <div mix={tooltip.content()}>Copy</div>
+                </tooltip.Portal>
+              </tooltip.Context>
+            </div>
+          </div>
+        </div>
+      </aiMessage.Context>
+      <aiMessage.Context messageId="release-reply" text={releaseReply} rating={rating}>
+        <div data-message-id="release-reply" mix={[message({ from: 'assistant' }), customStyles]}>
+          <div mix={aiMessage.content()}>
+            <div mix={aiMessage.body()}>
+              <p>
+                Release <strong>2.4</strong> adds three things:
+              </p>
+              <ul>
+                <li>Invoices can be paid in parts.</li>
+                <li>The export runs in the background.</li>
+                <li>Reminders go out at 09:00 in the customer's time zone.</li>
+              </ul>
+              <p>
+                Run <code>bun run migrate</code> before you deploy it.
+              </p>
+            </div>
+            <div mix={aiMessage.actions()}>
+              <tooltip.Context>
+                <button
+                  aria-label="Copy"
+                  mix={[
+                    button({ variant: 'ghost', size: 'icon-sm' }),
+                    tooltip.trigger({ describe: false }),
+                    aiMessage.copy(),
+                  ]}
+                />
+                <tooltip.Portal>
+                  <div mix={tooltip.content()}>Copy</div>
+                </tooltip.Portal>
+              </tooltip.Context>
+              {ratings.map(({ value, label, RatingIcon }) => (
+                <tooltip.Context key={value}>
+                  <button
+                    aria-label={label}
+                    mix={[
+                      button({ variant: 'ghost', size: 'icon-sm' }),
+                      tooltip.trigger({ describe: false }),
+                      aiMessage.rate(value),
+                    ]}
+                  >
+                    <RatingIcon />
+                  </button>
+                  <tooltip.Portal>
+                    <div mix={tooltip.content()}>{label}</div>
+                  </tooltip.Portal>
+                </tooltip.Context>
+              ))}
+            </div>
+          </div>
+        </div>
+      </aiMessage.Context>
     </div>
   )
 })
