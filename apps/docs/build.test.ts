@@ -1029,7 +1029,7 @@ describe('the site build', () => {
     assert.ok(message.includes(`href="${href('docs/components/message/')}"`), 'AI Message links the base Message')
   })
 
-  it('lists the props a root shares with every shape, and says only of a part with an element that it forwards mix there', () => {
+  it('lists the props a root shares with every shape, and says of no root without an element that it forwards mix', () => {
     let section = (html: string, id: string) => {
       let start = html.indexOf(`aria-labelledby="${id}"`)
       assert.notEqual(start, -1, id)
@@ -1044,9 +1044,6 @@ describe('the site build', () => {
     let combobox = section(read('docs/components/combobox/index.html'), 'api-combobox')
     for (let name of ['items', 'filter', 'filteredItems', 'multiple']) assert.match(combobox, prop(name))
     assert.doesNotMatch(combobox, /ComboboxBase|to its element/)
-
-    let content = section(read('docs/components/sidebar/index.html'), 'api-sidebarcontent')
-    assert.match(content, /to its element/)
   })
 
   it('documents a component alias as a part, where the pages that pass it on link it', () => {

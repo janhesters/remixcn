@@ -638,6 +638,28 @@ describe('the API reference of a mixin entry', () => {
   })
 })
 
+describe('the API reference of a part', () => {
+  let render = () =>
+    renderToString(
+      jsx(ApiReference, { api: readApi(source), reference: { title: 'Meter', target: 'registry/ui/meter.tsx' } }),
+    )
+  let section = (html: string, id: string) => {
+    let start = html.indexOf(`aria-labelledby="${id}"`)
+    assert.notEqual(start, -1, id)
+    return html.slice(start, html.indexOf('</section>', start))
+  }
+
+  it('says of a part whose props come from an element that it forwards them, with mix, to that element', async () => {
+    let meter = section(await render(), 'api-meter')
+    assert.match(meter, /<code[^>]*>&lt;div&gt;<\/code>/)
+    assert.match(meter, /forwards them, with <code[^>]*>mix<\/code>, to its element/)
+  })
+
+  it('says it of no part without an element', async () => {
+    assert.doesNotMatch(section(await render(), 'api-counter'), /to its element/)
+  })
+})
+
 const callableSource = `import { attrs, css } from 'remix/component'
 import type { MixInput } from 'remix/component'
 
