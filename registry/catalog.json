@@ -2659,6 +2659,19 @@
       "note": "Holds plan() and its roles, which Plan exposes: the look of a plan's row, header, trigger, action, steps and footer on the elements you render, beside Collapsible's and Trace's roles, with planProgress() and planStepWords()."
     },
     {
+      "name": "reasoning-mixins",
+      "title": "Reasoning mixins",
+      "kind": "helper",
+      "batch": 8,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/reasoning.mdx",
+      "dependsOn": [
+        "trace-mixins"
+      ],
+      "upstreamImports": [],
+      "target": "registry/lib/reasoning-mixins.ts",
+      "note": "Holds reasoning and its roles, which Reasoning exposes: the row on Trace's mixins with its streaming status, its trigger and its text beside collapsible.trigger() and collapsible.panel(), with reasoningStatusWords() and formatReasoningDuration()."
+    },
+    {
       "name": "message-mixins",
       "title": "Message mixins",
       "kind": "helper",
@@ -3038,6 +3051,7 @@
       "docs": "https://ui.shadcn.com/docs/ai-elements/base/reasoning",
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/reasoning-demo.tsx",
       "dependsOn": [
+        "reasoning-mixins",
         "trace",
         "collapsible",
         "button",

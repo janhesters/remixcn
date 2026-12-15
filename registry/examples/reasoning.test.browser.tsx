@@ -5,25 +5,25 @@ import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
-import { trace } from '#remixcn/ui/trace.tsx'
 
-import { Reasoning, ReasoningContent, ReasoningTrigger } from './reasoning.tsx'
+import { ReasoningPreview } from './reasoning.tsx'
+import type { ReasoningPreviewProps } from './reasoning.tsx'
 
 // Without theme.css the panels move in 0s, as with reduced motion.
-function mount(t: TestContext, node: RemixNode) {
+function mount(t: TestContext, props: ReasoningPreviewProps, around: (node: RemixNode) => RemixNode = (node) => node) {
   let container = document.createElement('div')
   document.body.append(container)
-  let result = render(node, { container })
+  let result = render(around(<ReasoningPreview {...props} />), { container })
   t.after(result.cleanup)
-  return result
-}
-
-function nextFrame() {
-  return new Promise((resolve) => requestAnimationFrame(resolve))
+  return {
+    ...result,
+    rerender: (next: ReasoningPreviewProps) =>
+      result.act(() => result.root.render(around(<ReasoningPreview {...next} />))),
+  }
 }
 
 async function settle(act: (fn: () => unknown) => Promise<void>) {
-  for (let i = 0; i < 3; i++) await act(() => nextFrame())
+  for (let i = 0; i < 3; i++) await act(() => new Promise((resolve) => requestAnimationFrame(resolve)))
 }
 
 function trigger(container: HTMLElement) {
@@ -32,52 +32,72 @@ function trigger(container: HTMLElement) {
   return button
 }
 
+/** The line's parts' text, one space apart. */
+const said = (container: HTMLElement) =>
+  [...(container.querySelector('[data-slot="trace-line"]')?.children ?? [])]
+    .map((part) => part.textContent?.trim())
+    .filter(Boolean)
+    .join(' ')
+
 describe('Reasoning in the browser', () => {
+  it('is a line with nothing to open until text arrives, then opens while it streams and closes when it ends', async (t) => {
+    let { container, act, rerender } = mount(t, { text: '', streaming: true })
+    assert.equal(container.querySelector('button'), null)
+    assert.equal(said(container), 'Thinking (in progress)')
+
+    await rerender({ text: 'Install takes', streaming: true })
+    assert.equal(trigger(container).getAttribute('aria-expanded'), 'true')
+
+    await rerender({ text: 'Install takes 38s.', seconds: 5 })
+    await settle(act)
+    assert.equal(trigger(container).getAttribute('aria-expanded'), 'false')
+    assert.equal(said(container), 'Thought 5s')
+  })
+
+  it("keeps the reader's choice while text arrives and when it ends, and follows the next stream again", async (t) => {
+    let { container, act, rerender } = mount(t, { text: 'Install', streaming: true })
+
+    await act(() => trigger(container).click())
+    await settle(act)
+    await rerender({ text: 'Install takes 38s.', streaming: true })
+    assert.equal(trigger(container).getAttribute('aria-expanded'), 'false')
+
+    await rerender({ text: 'Install takes 38s.', seconds: 5 })
+    await act(() => trigger(container).click())
+    await settle(act)
+    await rerender({ text: 'Install takes 38s.', seconds: 5 })
+    assert.equal(trigger(container).getAttribute('aria-expanded'), 'true', 'opened once done, it stays open')
+
+    await rerender({ text: 'Compile', streaming: true })
+    assert.equal(trigger(container).getAttribute('aria-expanded'), 'true', 'a new stream opens it again')
+    await rerender({ text: 'Compile takes 52s.', seconds: 6 })
+    await settle(act)
+    assert.equal(trigger(container).getAttribute('aria-expanded'), 'false', 'the new stream closed it as it ended')
+  })
+
   it('stays open when a surrounding listener cancels closing, and closes once nothing cancels it', async (t) => {
     let cancel = true
-    let changes: boolean[] = []
     let { container, act } = mount(
       t,
-      <div
-        mix={onCollapsibleChange((event) => {
-          if (cancel) event.preventDefault()
-        })}
-      >
-        <div mix={trace()}>
-          <Reasoning defaultOpen duration={4} onOpenChange={(open) => changes.push(open)}>
-            <ReasoningTrigger />
-            <ReasoningContent>The cache key includes the commit hash.</ReasoningContent>
-          </Reasoning>
+      { text: 'The cache key includes the commit hash.', seconds: 4, defaultOpen: true },
+      (node) => (
+        <div
+          mix={onCollapsibleChange((event) => {
+            if (cancel) event.preventDefault()
+          })}
+        >
+          {node}
         </div>
-      </div>,
+      ),
     )
 
     await act(() => trigger(container).click())
     await settle(act)
     assert.equal(trigger(container).getAttribute('aria-expanded'), 'true')
-    assert.deepEqual(changes, [])
 
     cancel = false
     await act(() => trigger(container).click())
     await settle(act)
     assert.equal(trigger(container).getAttribute('aria-expanded'), 'false')
-    assert.deepEqual(changes, [false])
-  })
-
-  it('counts a bare image as reasoning content, so the row opens to show it', async (t) => {
-    let { container } = mount(
-      t,
-      <div mix={trace()}>
-        <Reasoning defaultOpen duration={4}>
-          <ReasoningTrigger />
-          <ReasoningContent>
-            <img alt="The deploy phases as a chart" width="16" height="16" />
-          </ReasoningContent>
-        </Reasoning>
-      </div>,
-    )
-
-    assert.equal(trigger(container).getAttribute('aria-expanded'), 'true')
-    assert.ok(container.querySelector('[data-slot="reasoning-content"] img[alt="The deploy phases as a chart"]'))
   })
 })

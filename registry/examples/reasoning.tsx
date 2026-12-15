@@ -2,223 +2,61 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { clientEntry, css, Fragment, on } from 'remix/component'
-import type { Handle, Props, RemixNode } from 'remix/component'
+import { clientEntry, css, on } from 'remix/component'
+import type { Handle, RemixNode } from 'remix/component'
 
 import { CircleCheckIcon } from '#remixcn/lib/icons.tsx'
+import { formatReasoningDuration, reasoning, reasoningStatusWords } from '#remixcn/lib/reasoning-mixins.ts'
 import { button } from '#remixcn/ui/button.tsx'
 import { collapsible, onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
-import type { CollapsiblePanelOptions } from '#remixcn/ui/collapsible.tsx'
 import { Spinner } from '#remixcn/ui/spinner.tsx'
-import { trace, traceStatusWords } from '#remixcn/ui/trace.tsx'
+import { trace } from '#remixcn/ui/trace.tsx'
 
-// Reasoning is one row of a Trace: the model's thinking, which opens while
-// it streams and closes once it's done. Put one Reasoning in a Trace for
-// each reasoning part of a message. The parts run in the browser inside your
-// client entry; before that, and on a page that only renders on the server,
-// the row shows the state it starts in.
+export {
+  formatReasoningDuration,
+  reasoning,
+  reasoningStatus,
+  reasoningStatusWords,
+} from '#remixcn/lib/reasoning-mixins.ts'
+export type { ReasoningOptions, ReasoningTriggerOptions } from '#remixcn/lib/reasoning-mixins.ts'
 
-export interface ReasoningProps extends Props<'div'> {
-  /** Whether the model is still thinking. The row opens while it is, unless the reader chose otherwise. */
+// The model's thinking as one row: "Thinking" while it streams, then
+// "Thought" with the time it took. You render the elements inside a
+// collapsible.Context and give them their reasoning and collapsible roles.
+// Until there's text, the row is its line alone, with nothing to open.
+//
+// Render the parts in your client entry, as ReasoningPreview does. Before it
+// runs, and without JavaScript, they show the state they start in, and the
+// text of a closed row stays in the page, hidden.
+
+export interface ReasoningLineProps {
+  /** Whether the model is still thinking: a spinner and "Thinking", or a check, "Thought" and the duration. */
   streaming?: boolean
-  /** Whether the row is open, for a row the caller controls. It wins over the stream and the reader. */
-  open?: boolean
-  /** Whether the row starts open. Left out, it follows the stream until the reader opens or closes it. */
-  defaultOpen?: boolean
-  /** Called with the next state when the reader opens or closes the row. */
-  onOpenChange?: (open: boolean) => void
-  /** How long the model thought, in seconds, shown after the title once it's done. */
-  duration?: number
-}
-
-export interface ReasoningTriggerProps extends Omit<
-  Props<'button'>,
-  'type' | 'id' | 'aria-expanded' | 'aria-controls'
-> {}
-
-export interface ReasoningContentProps extends Omit<Props<'div'>, 'id' | 'hidden'>, CollapsiblePanelOptions {}
-
-interface ReasoningContext {
-  streaming: boolean
-  duration?: number
-  /** False until there's text, so there's nothing to open before the model has written anything. */
-  collapsible: boolean
-  /** Hears the row's own change, from its trigger or its content, and leaves nested rows' changes to them. */
-  onOwnChange: ReturnType<typeof onCollapsibleChange>
-}
-
-type PartElement = { type: unknown; props: { children?: RemixNode } }
-
-function isElement(node: RemixNode): node is RemixNode & PartElement {
-  return typeof node === 'object' && node !== null && !Array.isArray(node) && 'type' in node
-}
-
-// Elements that show something of their own without children, such as an image.
-const shownWithoutChildren = new Set([
-  'img',
-  'svg',
-  'video',
-  'audio',
-  'canvas',
-  'iframe',
-  'embed',
-  'object',
-  'input',
-  'select',
-  'textarea',
-  'hr',
-])
-
-// Text counts as content, and so does an element that shows something of its
-// own, such as a bare image, and a component, whose text is unknown until it
-// renders. Empty strings, arrays, fragments and empty wrappers don't.
-function hasContent(node: RemixNode): boolean {
-  if (Array.isArray(node)) return node.some(hasContent)
-  if (typeof node === 'string') return node.trim() !== ''
-  if (typeof node === 'number') return true
-  if (node == null || typeof node === 'boolean') return false
-  if (isElement(node) && typeof node.type === 'string' && shownWithoutChildren.has(node.type)) return true
-  if (isElement(node) && (typeof node.type === 'string' || node.type === Fragment)) {
-    return hasContent(node.props.children)
-  }
-  return true
-}
-
-// The ReasoningContent among the row's children, also inside arrays and fragments.
-function findContent(node: RemixNode): PartElement | undefined {
-  if (Array.isArray(node)) {
-    for (let child of node) {
-      let found = findContent(child)
-      if (found) return found
-    }
-    return undefined
-  }
-  if (!isElement(node)) return undefined
-  if (node.type === ReasoningContent) return node
-  return node.type === Fragment ? findContent(node.props.children) : undefined
-}
-
-/** Formats seconds as "5s" or "1m 4s". */
-export function formatReasoningDuration(seconds: number): string {
-  let whole = Math.max(0, Math.round(seconds))
-  let minutes = Math.floor(whole / 60)
-  return minutes > 0 ? `${minutes}m ${whole % 60}s` : `${whole}s`
-}
-
-const rowRule = css({ display: 'flex', flexDirection: 'column', width: '100%', minWidth: 0 })
-const textRule = css({ whiteSpace: 'pre-wrap' })
-
-/**
- * The row. It's a plain line until its content has text, then a
- * collapsible row. It opens while it streams and closes when the stream
- * ends. Once the reader opens or closes it, their choice wins until the
- * next stream starts, so new text never undoes it.
- */
-export function Reasoning(handle: Handle<ReasoningProps, ReasoningContext>) {
-  // The reader's choice, or the caller's default, over the stream's.
-  let choice = handle.props.defaultOpen
-  let streaming = handle.props.streaming ?? false
-
-  function change(next: boolean) {
-    handle.props.onOpenChange?.(next)
-    if (handle.props.open !== undefined) return
-    choice = next
-    void handle.update()
-  }
-
-  // The trigger and the content announce the row's change. A nested row's
-  // change bubbles through the content too, so only the part's own counts.
-  // Listeners around the row see the change after this one and may still
-  // cancel it, so it applies once the dispatch is over.
-  let onOwnChange = onCollapsibleChange((event) => {
-    if (event.target !== event.currentTarget) return
-    queueMicrotask(() => {
-      if (!event.defaultPrevented) change(event.open)
-    })
-  })
-
-  return () => {
-    let {
-      streaming: nowStreaming = false,
-      open,
-      defaultOpen: _defaultOpen,
-      onOpenChange: _onOpenChange,
-      duration,
-      children,
-      mix,
-      ...props
-    } = handle.props
-    // A new stream starts with the row following it again.
-    if (nowStreaming && !streaming) choice = undefined
-    streaming = nowStreaming
-
-    let content = findContent(children)
-    let opens = content === undefined || hasContent(content.props.children)
-    handle.context.set({ streaming, duration, collapsible: opens, onOwnChange })
-
-    let row = (
-      <div data-slot="reasoning" {...props} data-streaming={streaming ? '' : undefined} mix={[rowRule, mix]}>
-        {children}
-      </div>
-    )
-    if (!opens) return row
-
-    return <collapsible.Context open={open ?? choice ?? streaming}>{row}</collapsible.Context>
-  }
+  /** How long the model thought, shown after the title once it's done. */
+  seconds?: number
+  /** Replaces the title. */
+  children?: RemixNode
 }
 
 /**
- * The row's line: "Thinking" with a spinner while it streams, then
- * "Thought" with the duration. Children replace the title. It's the
- * button that opens the row once there is text.
+ * The row's line, inside its trigger or alone: a spinner and "Thinking"
+ * while it streams, then a check, "Thought" and the duration, with the
+ * hidden status words. The row's `reasoning({ streaming })` gives it its
+ * shimmer.
  */
-export function ReasoningTrigger(handle: Handle<ReasoningTriggerProps>) {
+export function ReasoningLine(handle: Handle<ReasoningLineProps>) {
   return () => {
-    let reasoning = handle.context.get(Reasoning) as ReasoningContext | undefined
-    let streaming = reasoning?.streaming ?? false
-    let duration = reasoning?.duration
-    let { children, mix, ...props } = handle.props
-    let title = children ?? (streaming ? 'Thinking' : 'Thought')
-    let status = streaming ? ('running' as const) : undefined
+    let { streaming = false, seconds, children } = handle.props
 
-    let line = (
-      <span mix={trace.line({ status })}>
+    return (
+      <span mix={trace.line()}>
         <span mix={trace.icon()}>{streaming ? <Spinner decorative /> : <CircleCheckIcon />}</span>
-        <span mix={trace.title()}>{title}</span>
-        {!streaming && duration !== undefined ? (
-          <span mix={trace.description()}>{formatReasoningDuration(duration)}</span>
+        <span mix={trace.title()}>{children ?? (streaming ? 'Thinking' : 'Thought')}</span>
+        {!streaming && seconds !== undefined ? (
+          <span mix={trace.description()}>{formatReasoningDuration(seconds)}</span>
         ) : null}
-        <span mix={trace.status()}>{traceStatusWords(status)}</span>
+        <span mix={trace.status()}>{reasoningStatusWords(streaming)}</span>
       </span>
-    )
-    if (reasoning && !reasoning.collapsible) return line
-
-    return (
-      <button
-        data-slot="reasoning-trigger"
-        {...props}
-        // The caller's handlers run first, so they can cancel the click.
-        mix={[trace.trigger(), mix, collapsible.trigger(), reasoning?.onOwnChange]}
-      >
-        {line}
-      </button>
-    )
-  }
-}
-
-/** The text, as it streams in. Line breaks stay. It renders nothing until there's text. */
-export function ReasoningContent(handle: Handle<ReasoningContentProps>) {
-  return () => {
-    let reasoning = handle.context.get(Reasoning) as ReasoningContext | undefined
-    if (reasoning && !reasoning.collapsible) return null
-    let { hiddenUntilFound, mix, ...props } = handle.props
-
-    return (
-      <div
-        data-slot="reasoning-content"
-        {...props}
-        mix={[trace.content(), textRule, mix, collapsible.panel({ hiddenUntilFound }), reasoning?.onOwnChange]}
-      />
     )
   }
 }
@@ -245,26 +83,57 @@ export interface ReasoningPreviewProps {
   /** The reasoning text so far. */
   text: string
   streaming?: boolean
-  duration?: number
+  /** How long the model thought, in seconds. */
+  seconds?: number
   defaultOpen?: boolean
 }
 
-/** One reasoning row in a Trace, from plain seed props. */
+/**
+ * The row from plain seed props. It's a line until the text arrives. It
+ * opens while it streams and closes when the stream ends, unless the reader
+ * opened or closed it since the stream started.
+ */
+function Row(handle: Handle<ReasoningPreviewProps>) {
+  let choice = handle.props.defaultOpen
+  let streaming = handle.props.streaming ?? false
+
+  // The row's own trigger and text announce its change; a listener around
+  // the row sees it after this one and may still cancel it, so the choice
+  // counts once the dispatch is over.
+  let onChoice = onCollapsibleChange((event) => {
+    if ((event.target as Node).parentNode !== event.currentTarget) return
+    queueMicrotask(() => {
+      if (event.defaultPrevented) return
+      choice = event.open
+      void handle.update()
+    })
+  })
+
+  return () => {
+    let { text, seconds } = handle.props
+    // A new stream starts with the row following it again.
+    if (handle.props.streaming && !streaming) choice = undefined
+    streaming = handle.props.streaming ?? false
+
+    let line = <ReasoningLine streaming={streaming} seconds={seconds} />
+    if (text.trim() === '') return <div mix={[reasoning({ streaming }), widthStyles]}>{line}</div>
+
+    return (
+      <collapsible.Context open={choice ?? streaming}>
+        <div mix={[reasoning({ streaming }), widthStyles, onChoice]}>
+          <button mix={[reasoning.trigger({ streaming, seconds }), collapsible.trigger()]}>{line}</button>
+          <div mix={[reasoning.content(), collapsible.panel()]}>{text}</div>
+        </div>
+      </collapsible.Context>
+    )
+  }
+}
+
+/** One reasoning row, from plain seed props. */
 export const ReasoningPreview = clientEntry(
   import.meta.url,
   function ReasoningPreview(handle: Handle<ReasoningPreviewProps>) {
-    return () => {
-      let { text, streaming, duration, defaultOpen } = handle.props
-
-      return (
-        <div mix={[trace(), widthStyles]}>
-          <Reasoning streaming={streaming} duration={duration} defaultOpen={defaultOpen}>
-            <ReasoningTrigger />
-            <ReasoningContent>{text}</ReasoningContent>
-          </Reasoning>
-        </div>
-      )
-    }
+    return () => <Row {...handle.props} />
   },
 )
 
@@ -273,12 +142,12 @@ const finishedText =
 
 /** Finished and open: the reader can close it. */
 export function ReasoningFinished() {
-  return () => <ReasoningPreview text={finishedText} duration={12} defaultOpen />
+  return () => <ReasoningPreview text={finishedText} seconds={12} defaultOpen />
 }
 
-/** Finished and closed, as a row is once its stream ends. */
+/** Finished and closed, as a row is once its stream ends. Its text stays in the page, hidden. */
 export function ReasoningCollapsed() {
-  return () => <ReasoningPreview text={finishedText} duration={12} />
+  return () => <ReasoningPreview text={finishedText} seconds={12} />
 }
 
 /** Still thinking: open while the text streams in. */
@@ -327,12 +196,11 @@ export const ReasoningDemo = clientEntry(import.meta.url, function ReasoningDemo
     <div mix={demoStyles}>
       {phase === 'idle' ? null : <p mix={questionStyles}>{demoQuestion}</p>}
       {phase === 'idle' ? null : (
-        <div mix={[trace(), widthStyles]}>
-          <Reasoning streaming={phase === 'thinking'} duration={phase === 'answered' ? 5 : undefined}>
-            <ReasoningTrigger />
-            <ReasoningContent>{words.slice(0, shown).join('')}</ReasoningContent>
-          </Reasoning>
-        </div>
+        <Row
+          text={words.slice(0, shown).join('')}
+          streaming={phase === 'thinking'}
+          seconds={phase === 'answered' ? 5 : undefined}
+        />
       )}
       {phase === 'answered' ? <p>{demoAnswer}</p> : null}
       <button

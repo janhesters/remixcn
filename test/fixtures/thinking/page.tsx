@@ -28,14 +28,13 @@ import {
   planStepWords,
 } from '../../../registry/examples/plan.tsx'
 import {
-  Reasoning,
+  reasoning,
   ReasoningCollapsed,
-  ReasoningContent,
   ReasoningDemo,
   ReasoningEmpty,
   ReasoningFinished,
   ReasoningInProgress,
-  ReasoningTrigger,
+  ReasoningLine,
 } from '../../../registry/examples/reasoning.tsx'
 import { collapsible } from '#remixcn/ui/collapsible.tsx'
 import { trace } from '#remixcn/ui/trace.tsx'
@@ -219,10 +218,14 @@ function ServerOnly() {
           </ol>
         </div>
       </collapsible.Context>
-      <Reasoning duration={4}>
-        <ReasoningTrigger />
-        <ReasoningContent>The cache key includes the commit hash.</ReasoningContent>
-      </Reasoning>
+      <collapsible.Context>
+        <div mix={reasoning()}>
+          <button mix={[reasoning.trigger({ seconds: 4 }), collapsible.trigger()]}>
+            <ReasoningLine seconds={4} />
+          </button>
+          <div mix={[reasoning.content(), collapsible.panel()]}>The cache key includes the commit hash.</div>
+        </div>
+      </collapsible.Context>
       <collapsible.Context defaultOpen>
         <div mix={plan()}>
           <button mix={[plan.trigger(), collapsible.trigger()]}>

@@ -1,0 +1,8 @@
+{
+  "name": "reasoning-mixins",
+  "type": "registry:lib",
+  "title": "Reasoning mixins",
+  "description": "The reasoning mixins that Reasoning exposes: a row on Trace that shimmers while the model thinks, its trigger and its text beside Collapsible's roles on the elements you render, and its status words and duration.",
+  "registryDependencies": ["@remixcn/trace-mixins"],
+  "files": [{ "path": "registry/lib/reasoning-mixins.ts", "type": "registry:lib", "target": "@lib/reasoning-mixins.ts" }]
+}

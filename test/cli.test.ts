@@ -1167,6 +1167,7 @@ describe('the packed remixcn executable', () => {
           'components/ui/trace.tsx',
           'lib/chain-of-thought-mixins.ts',
           'lib/plan-mixins.ts',
+          'lib/reasoning-mixins.ts',
           'lib/trace-mixins.tsx',
         ]
         for (let file of files) assert.ok(added.stdout.includes(`app/ui/public/${file}`), added.stdout)
