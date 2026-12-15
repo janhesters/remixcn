@@ -27,6 +27,15 @@ interface Shot {
   prepare?: (page: Page) => Promise<void>
 }
 
+/** A date picker's popover, which renders in the body once its client entry runs (#824). */
+async function popoverOf(page: Page, example: string) {
+  let id = await page
+    .locator(`[data-example="${example}"] [data-slot="popover-trigger"]`)
+    .first()
+    .getAttribute('aria-controls')
+  return page.locator(`[id="${id}"]`)
+}
+
 /** Tabs from the example's heading to its first control. */
 async function tabInto(page: Page, example: string) {
   await page.locator(`[data-example="${example}"] h3`).click()
@@ -49,7 +58,8 @@ const shots: Shot[] = [
       // Enter opens it with focus on today; the arrows move it.
       await tabInto(page, 'date-picker-basic')
       await page.keyboard.press('Enter')
-      await page.locator('[data-example="date-picker-basic"] [data-day="2026-10-30"]:focus').waitFor()
+      let popover = await popoverOf(page, 'date-picker-basic')
+      await popover.locator('[data-day="2026-10-30"]:focus').waitFor()
       await page.keyboard.press('ArrowLeft')
       await page.keyboard.press('ArrowUp')
     },
@@ -60,10 +70,10 @@ const shots: Shot[] = [
     colorScheme: 'dark',
     example: 'date-picker-range',
     async prepare(page) {
-      let example = page.locator('[data-example="date-picker-range"]')
-      await example.locator('[data-slot="popover-trigger"]').click()
-      await example.locator('[data-slot="calendar-day"][data-day="2026-01-27"]:not([data-outside]) button').click()
-      await example.locator('[data-slot="calendar-day"][data-day="2026-02-03"]:not([data-outside]) button').click()
+      await page.locator('[data-example="date-picker-range"] [data-slot="popover-trigger"]').click()
+      let popover = await popoverOf(page, 'date-picker-range')
+      await popover.locator('[data-slot="calendar-day"][data-day="2026-01-27"]:not([data-outside]) button').click()
+      await popover.locator('[data-slot="calendar-day"][data-day="2026-02-03"]:not([data-outside]) button').click()
     },
   },
   {
@@ -88,6 +98,27 @@ const shots: Shot[] = [
     example: 'calendar-single',
   },
   { name: 'without-javascript-light', width: desktop, colorScheme: 'light', javaScript: false, section: 'form' },
+  {
+    name: 'events-light',
+    width: desktop,
+    colorScheme: 'light',
+    section: 'events',
+    async prepare(page) {
+      // The range's events reach the status line; the locked calendar refuses a pick.
+      let day = (example: string, date: string) =>
+        page.locator(`[data-example="${example}"] [data-day="${date}"]:not([data-outside]) button`)
+      await day('events-range', '2026-10-12').click()
+      await day('events-range', '2026-10-16').click()
+      await day('events-locked', '2026-10-20').click()
+    },
+  },
+  {
+    name: 'server-only-without-javascript-dark',
+    width: desktop,
+    colorScheme: 'dark',
+    javaScript: false,
+    section: 'server-only',
+  },
 ]
 
 const output = fileURLToPath(new URL('../../../docs/images/calendar/', import.meta.url))

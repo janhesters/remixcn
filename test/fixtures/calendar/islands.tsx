@@ -1,10 +1,12 @@
 // Client entries of the fixture, not examples to copy: a range calendar for
-// the form, and calendars in other locales and week numberings.
+// the form, calendars in other locales and week numberings, a range whose
+// events a parent reads, and a calendar that cancels every change.
 import { clientEntry, css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import type { CivilDate } from '#remixcn/lib/civil-date.ts'
-import { Calendar } from '#remixcn/ui/calendar.tsx'
+import { Calendar, onCalendarChange, onCalendarMonthChange } from '#remixcn/ui/calendar.tsx'
+import type { DateRange } from '#remixcn/ui/calendar.tsx'
 
 const bordered = css({ border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)' })
 
@@ -55,5 +57,81 @@ export const LocaleCalendar = clientEntry(
         />
       )
     }
+  },
+)
+
+const statusStyles = css({ margin: 0, minHeight: '1.5em', overflowWrap: 'anywhere' })
+// One column that may shrink below the calendar, so the calendar scrolls inside it at 320px.
+const stackStyles = css({
+  display: 'grid',
+  gridTemplateColumns: 'minmax(0, 1fr)',
+  justifyItems: 'start',
+  gap: '0.5rem',
+  width: '100%',
+  minWidth: 0,
+})
+
+/** A range calendar whose events a parent reads as they bubble, shown in a status line. */
+export const EventRange = clientEntry(import.meta.url, function EventRange(handle: Handle<{ today: CivilDate }>) {
+  let status = 'Nothing picked yet.'
+  let month = ''
+
+  return () => (
+    <div
+      mix={[
+        stackStyles,
+        onCalendarChange((event) => {
+          let range = event.value as DateRange | null
+          status = `${event.reason}: ${range?.from ?? 'none'} to ${range?.to ?? 'none'}`
+          handle.update()
+        }),
+        onCalendarMonthChange((event) => {
+          month = event.month
+          handle.update()
+        }),
+      ]}
+    >
+      <Calendar today={handle.props.today} mode="range" aria-label="Trip" mix={bordered} />
+      <p role="status" data-status="range" mix={statusStyles}>
+        {status}
+      </p>
+      <p data-status="month" mix={statusStyles}>
+        {month ? `Showing ${month}` : 'Showing the first month'}
+      </p>
+    </div>
+  )
+})
+
+/** A calendar that cancels every change, so its day and month stay put. */
+export const LockedCalendar = clientEntry(
+  import.meta.url,
+  function LockedCalendar(handle: Handle<{ today: CivilDate }>) {
+    let refused = 0
+
+    return () => (
+      <div mix={stackStyles}>
+        <Calendar
+          today={handle.props.today}
+          defaultValue="2026-10-12"
+          aria-label="Locked"
+          mix={[
+            bordered,
+            onCalendarChange((event) => {
+              event.preventDefault()
+              refused++
+              handle.update()
+            }),
+            onCalendarMonthChange((event) => {
+              event.preventDefault()
+              refused++
+              handle.update()
+            }),
+          ]}
+        />
+        <p role="status" data-status="locked" mix={statusStyles}>
+          {refused === 0 ? 'Nothing refused yet.' : `Refused ${refused}`}
+        </p>
+      </div>
+    )
   },
 )

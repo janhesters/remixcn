@@ -1,6 +1,8 @@
 // The Calendar and Date Picker examples on one synthetic page, with a form
 // that sends to /echo, other locales, both themes side by side, right-to-left
-// text and a calendar the server renders outside any client entry. It is a
+// text, calendars whose events the page reads or cancels, and a calendar and
+// days drawn with calendar.day() that the server renders outside any client
+// entry. It is a
 // test fixture for browser tests and UI reviews, not the public site.
 import { css } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
@@ -31,10 +33,11 @@ import {
   DatePickerRtl,
   DatePickerTime,
 } from '../../../registry/examples/date-picker.tsx'
+import { addDays, formatCivilDate } from '#remixcn/lib/civil-date.ts'
 import type { CivilDate } from '#remixcn/lib/civil-date.ts'
 import { button } from '#remixcn/ui/button.tsx'
-import { Calendar } from '#remixcn/ui/calendar.tsx'
-import { FormRange, LocaleCalendar } from './islands.tsx'
+import { Calendar, calendar } from '#remixcn/ui/calendar.tsx'
+import { EventRange, FormRange, LocaleCalendar, LockedCalendar } from './islands.tsx'
 
 interface ScriptEntry {
   href: string
@@ -144,6 +147,34 @@ const echoListStyles = css({
   '& dd': { margin: 0, overflowWrap: 'anywhere' },
 })
 const bordered = css({ border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)' })
+const stripStyles = css({
+  display: 'grid',
+  gridTemplateColumns: 'repeat(auto-fill, 2.25rem)',
+  gap: space(1),
+  width: '100%',
+})
+
+/** A week of plain buttons with the day look, from today, the third one picked. */
+function DayStrip(handle: Handle<{ today: CivilDate }>) {
+  return () => {
+    let { today } = handle.props
+    let days = Array.from({ length: 7 }, (_, index) => addDays(today, index - 1))
+
+    return (
+      <div role="group" aria-label="Next days" mix={stripStyles} data-strip="days">
+        {days.map((date, index) => (
+          <button
+            key={date}
+            aria-label={formatCivilDate(date, 'en-US', { weekday: 'long', month: 'long', day: 'numeric' })}
+            mix={calendar.day({ date, today: date === today, selected: index === 2, disabled: index === 0 })}
+          >
+            {Number(date.slice(8))}
+          </button>
+        ))}
+      </div>
+    )
+  }
+}
 
 function Section(handle: Handle<{ id: string; title: string; description: string; children?: RemixNode }>) {
   return () => {
@@ -359,6 +390,21 @@ export function CalendarExamples(handle: Handle<{ stylesheets: string[]; script:
             </div>
           </Section>
 
+          <Section
+            id="events"
+            title="Events"
+            description="A parent reads each change as it bubbles, and a listener that cancels keeps the day and month."
+          >
+            <div mix={gridStyles}>
+              <Example title="Range events" name="events-range">
+                <EventRange today={today} />
+              </Example>
+              <Example title="Canceled changes" name="events-locked">
+                <LockedCalendar today={today} />
+              </Example>
+            </div>
+          </Section>
+
           <Section id="themes" title="Themes" description="data-theme overrides the system preference inside it.">
             <div mix={themesStyles}>
               <ThemePanel theme="light" today={today} />
@@ -396,6 +442,13 @@ export function CalendarExamples(handle: Handle<{ stylesheets: string[]; script:
                 description="It shows its month and picked day, and its buttons look disabled without JavaScript."
               >
                 <Calendar today={today} defaultValue="2026-10-12" mix={bordered} />
+              </Example>
+              <Example
+                title="Day look"
+                name="server-days"
+                description="Plain buttons with calendar.day(): yesterday disabled, today marked, one picked."
+              >
+                <DayStrip today={today} />
               </Example>
             </div>
           </Section>

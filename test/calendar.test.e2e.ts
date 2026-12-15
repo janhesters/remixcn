@@ -129,7 +129,10 @@ function calendarState(page: Page) {
         selected: [...calendar.querySelectorAll('[data-slot="calendar-day"][aria-selected="true"]')].map((cell) =>
           cell.getAttribute('data-day'),
         ),
-        tabStop: calendar.querySelector('[data-slot="calendar-day-button"][tabindex="0"]')?.getAttribute('data-day'),
+        // A calendar in a closed popover takes no focus, so only a calendar that shows has a tab stop to compare.
+        tabStop: calendar.checkVisibility()
+          ? calendar.querySelector('[data-slot="calendar-day-button"][tabindex="0"]')?.getAttribute('data-day')
+          : undefined,
         inputs: [...calendar.querySelectorAll<HTMLInputElement>('input[type="hidden"]')].map((input) => input.value),
       }))
   })
@@ -282,6 +285,13 @@ describe('Calendar and Date Picker examples', () => {
 
     await page.keyboard.press('ArrowLeft')
     assert.equal(await focusedDay(page), '2026-10-29')
+    assert.deepEqual(
+      await page
+        .locator(`${content} [data-slot="calendar-day-button"][tabindex="0"]`)
+        .evaluateAll((buttons) => buttons.map((button) => button.getAttribute('data-day'))),
+      ['2026-10-29'],
+      'the open calendar keeps one tab stop, on the focused day',
+    )
     await page.keyboard.press('ArrowDown')
     await waitFocusedDay(page, '2026-11-05')
     assert.equal(
@@ -531,6 +541,178 @@ describe('Calendar and Date Picker examples', () => {
     let firstWeekday = await page.locator(`${scope} [data-slot="calendar-weekday"]`).first().boundingBox()
     let lastWeekday = await page.locator(`${scope} [data-slot="calendar-weekday"]`).last().boundingBox()
     assert.ok(firstWeekday && lastWeekday && firstWeekday.x > lastWeekday.x, 'the week runs from the right')
+  })
+
+  it('tell a parent each day and month a calendar proposes, and keep both when a listener cancels them', async (t) => {
+    let { page, errors } = await open(t)
+    let events = example(page, 'events-range')
+    let status = events.locator('[data-status="range"]')
+    await dayIn(page, '[data-example="events-range"]', '2026-10-12').click()
+    await dayIn(page, '[data-example="events-range"]', '2026-10-16').click()
+    assert.equal(await status.textContent(), 'day-press: 2026-10-12 to 2026-10-16')
+    assert.deepEqual(
+      await events
+        .locator('[data-slot="calendar-day"][aria-selected="true"]')
+        .evaluateAll((cells) => cells.map((cell) => cell.getAttribute('data-day'))),
+      ['2026-10-12', '2026-10-13', '2026-10-14', '2026-10-15', '2026-10-16'],
+    )
+    await events.locator('[data-slot="calendar-next"]').click()
+    assert.equal(await events.locator('[data-status="month"]').textContent(), 'Showing 2026-11-01')
+
+    let locked = example(page, 'events-locked')
+    let scope = '[data-example="events-locked"]'
+    let grid = locked.locator('[data-slot="calendar-grid"]')
+    let month = await grid.getAttribute('aria-label')
+    await dayIn(page, scope, '2026-10-14').click()
+    assert.equal(await locked.locator('[data-status="locked"]').textContent(), 'Refused 1')
+    assert.equal(
+      await dayIn(page, scope, '2026-10-12').evaluate((button) => button.parentElement!.ariaSelected === 'true'),
+      true,
+    )
+    assert.equal(
+      await dayIn(page, scope, '2026-10-14').evaluate((button) => button.parentElement!.ariaSelected === 'true'),
+      false,
+    )
+
+    // A canceled month change keeps the grid, and a key that would leave it keeps focus on its day.
+    await locked.locator('[data-slot="calendar-next"]').click()
+    assert.equal(await grid.getAttribute('aria-label'), month)
+    await dayIn(page, scope, '2026-10-31').focus()
+    await page.keyboard.press('ArrowDown')
+    assert.equal(await locked.locator('[data-status="locked"]').textContent(), 'Refused 3')
+    assert.equal(await grid.getAttribute('aria-label'), month)
+    assert.equal(await focusedDay(page), '2026-10-31')
+    assert.deepEqual(errors, [], errors.join('\n'))
+  })
+
+  it('keep outside days out of Tab, move focus once across months, and give Tab back the picked day after Shift+Tab', async (t) => {
+    let { page, errors } = await open(t)
+    // Every element that takes focus from here on, by its day or its slot.
+    let recordFocus = () =>
+      page.evaluate(() => {
+        let seen: string[] = []
+        ;(window as unknown as { focusSeen: string[] }).focusSeen = seen
+        document.addEventListener(
+          'focusin',
+          (event) => {
+            let target = event.target as Element
+            seen.push(target.getAttribute('data-day') ?? target.getAttribute('data-slot') ?? target.tagName)
+          },
+          true,
+        )
+      })
+    let focusSeen = () => page.evaluate(() => (window as unknown as { focusSeen: string[] }).focusSeen.splice(0))
+    let isOutsideDay = () =>
+      page.evaluate(() => document.activeElement?.closest('[data-slot="calendar-day"]')?.hasAttribute('data-outside'))
+
+    // The date picker: ArrowDown from the month's last week shows November and focuses only the day it asked for.
+    let content = await pickerOf(page, 'date-picker-basic')
+    await example(page, 'date-picker-basic').locator('h3').click()
+    await page.keyboard.press('Tab')
+    await page.keyboard.press('Enter')
+    await waitFocusedDay(page, fixtureToday)
+    await recordFocus()
+    await page.keyboard.press('ArrowDown')
+    await waitFocusedDay(page, '2026-11-06')
+    assert.equal(
+      await page.locator(`${content} [data-slot="calendar-grid"]`).getAttribute('aria-label'),
+      'November 2026',
+    )
+    assert.deepEqual(await focusSeen(), ['2026-11-06'], 'focus moves once, to the day the key asked for')
+    await page.keyboard.press('Escape')
+    await page.waitForFunction((selector) => !document.querySelector(selector)?.matches(':popover-open'), content)
+
+    // An inline range: Shift+Tab to Next, then Tab back lands on the picked range's first day, not the last one focused.
+    let scope = '[data-example="events-range"]'
+    let events = example(page, 'events-range')
+    let next = events.locator('[data-slot="calendar-next"]')
+    await dayIn(page, scope, '2026-10-12').click()
+    await dayIn(page, scope, '2026-10-16').click()
+    await dayIn(page, scope, '2026-10-16').focus()
+    await page.keyboard.press('ArrowRight')
+    assert.equal(await focusedDay(page), '2026-10-17')
+    await page.keyboard.press('Shift+Tab')
+    assert.equal(await next.evaluate((button) => button === document.activeElement), true)
+    await page.keyboard.press('Tab')
+    assert.equal(await focusedDay(page), '2026-10-12')
+
+    // After Next shows November, Tab enters at its first day and leaves the grid without stopping on December's.
+    await next.click()
+    assert.equal(await events.locator('[data-slot="calendar-grid"]').getAttribute('aria-label'), 'November 2026')
+    await next.focus()
+    await focusSeen()
+    await page.keyboard.press('Tab')
+    assert.equal(await focusedDay(page), '2026-11-01')
+    assert.equal(await isOutsideDay(), false)
+    await page.keyboard.press('Tab')
+    assert.equal(
+      await events.locator('[data-slot="calendar-grid"]').evaluate((grid) => grid.contains(document.activeElement)),
+      false,
+      'the next stop is past the grid',
+    )
+    await page.keyboard.press('Shift+Tab')
+    assert.equal(await focusedDay(page), '2026-11-01')
+
+    // An outside day that the pointer focused still moves by date: back into November, and on into December.
+    let outside = (date: string) =>
+      events.locator(`[data-slot="calendar-day"][data-day="${date}"][data-outside] > button`)
+    await outside('2026-12-01').focus()
+    await page.keyboard.press('ArrowLeft')
+    assert.equal(await focusedDay(page), '2026-11-30')
+    assert.equal(await isOutsideDay(), false)
+    await outside('2026-12-01').focus()
+    await focusSeen()
+    await page.keyboard.press('ArrowRight')
+    await waitFocusedDay(page, '2026-12-02')
+    assert.equal(await events.locator('[data-slot="calendar-grid"]').getAttribute('aria-label'), 'December 2026')
+    assert.equal(await isOutsideDay(), false)
+    assert.deepEqual(await focusSeen(), ['2026-12-02'])
+    assert.deepEqual(errors, [], errors.join('\n'))
+  })
+
+  it('draw the day look on plain buttons the server renders, and keep one tab stop in a calendar without JavaScript', async (t) => {
+    let { page } = await open(t, { javaScriptEnabled: false })
+    let days = await example(page, 'server-days')
+      .locator('button')
+      .evaluateAll((buttons) =>
+        buttons.map((button) => ({
+          day: button.getAttribute('data-day'),
+          type: button.getAttribute('type'),
+          slot: button.getAttribute('data-slot'),
+          today: button.hasAttribute('data-today'),
+          current: button.getAttribute('aria-current'),
+          picked: button.hasAttribute('data-selected-single'),
+          disabled: (button as HTMLButtonElement).disabled,
+        })),
+      )
+    assert.equal(days.length, 7)
+    assert.ok(days.every((day) => day.type === 'button' && day.slot === 'calendar-day-button'))
+    assert.deepEqual(
+      days.map(({ day, today, current, picked, disabled }) => ({ day, today, current, picked, disabled })).slice(0, 3),
+      [
+        { day: '2026-10-29', today: false, current: null, picked: false, disabled: true },
+        { day: fixtureToday, today: true, current: 'date', picked: false, disabled: false },
+        { day: '2026-10-31', today: false, current: null, picked: true, disabled: false },
+      ],
+    )
+    let picked = example(page, 'server-days').locator('[data-selected-single]')
+    let fill = await picked.evaluate((button) => getComputedStyle(button).backgroundColor)
+    assert.notEqual(fill, 'rgba(0, 0, 0, 0)', 'the picked day is filled')
+    // The caller's own buttons work without JavaScript, so only the Calendar's days look disabled.
+    let opacity = (selector: string) =>
+      page
+        .locator(selector)
+        .first()
+        .evaluate((day) => getComputedStyle(day).opacity)
+    assert.equal(await opacity('[data-example="server-days"] [data-today]'), '1')
+    assert.equal(await opacity('[data-example="server-calendar"] [data-slot="calendar-day-button"]'), '0.5')
+
+    let stops = await example(page, 'server-calendar')
+      .locator('[data-slot="calendar-day-button"]')
+      .evaluateAll((buttons) =>
+        buttons.filter((button) => button.getAttribute('tabindex') === '0').map((button) => button.dataset.day),
+      )
+    assert.deepEqual(stops, ['2026-10-12'])
   })
 
   it('fit 320px without scrolling the page sideways, also with text at 200%', async (t) => {
