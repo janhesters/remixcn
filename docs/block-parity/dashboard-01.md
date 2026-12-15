@@ -124,7 +124,7 @@ Each is measured in [`summary.md`](evidence/dashboard-01/summary.md).
 
 **Tokens and fonts (R-1228).**
 - RemixCN loads no font. Its stack names Inter first and falls back to the system's, where shadcn loads Geist, so text widths differ by a few pixels, such as the page title, 81px against 86px.
-- Cards, the inset and the sidebar's links take shadcn's radii. Controls drawn with `--radius-md`'s Nova step, such as Inbox, the handles, the row's title button, Target and the page buttons, have 10px corners against 8px, and the row checkboxes 8px against 4px.
+- Cards, the inset and the sidebar's links take shadcn's radii. Controls drawn with `--radius-md`'s Nova step, such as Inbox, the row's title button, Target and the page buttons, have 10px corners against 8px, and the row checkboxes 8px against 4px.
 - Foreground and border colors come from RemixCN's tokens. Control borders, such as the range buttons' and the selects', are darker, so they reach 3:1 contrast (WCAG 2.2 AA, `registry/lib/theme.test.ts`).
 - Card and table text inherits 14px where shadcn's inherits 16px. Every visible text sets its own size, so it renders the same.
 
@@ -158,7 +158,7 @@ The block doesn't override them, so it stays in step with RemixCN's other compon
 - A drawer save changes only the fields the drawer changed, so an unsaved edit in the row's table field stays as typed.
 - Unsaved Target and Limit text stays through paging: the table keeps each field's draft in memory by row and field, apart from the saved rows, so a recreated field shows its draft, an empty one too, and paging saves nothing. Enter, or a drawer save of that field, replaces the draft with the saved value. The reference's table recreates the fields with the data's values, so the typed text is gone.
 - The chart's description follows the range shown, such as "Total for the last 30 days" after picking it, and "Last 7 days" on a phone. The reference's keeps saying "Last 3 months" whatever the range.
-- Rows reorder by dragging the handle or from the keyboard (Space, the arrow keys, Space or Escape) with a spoken status, without dnd-kit.
+- Rows reorder by dragging the handle, which runs on RemixCN's `drag()` mixin, or from the keyboard (Space, the arrow keys, Space or Escape) with a spoken status, without dnd-kit.
 - The invented account is Alex Morgan. Every link but GitHub points at `#`.
 - On its own page at 1280, the reference sometimes starts on the last 7 days, as its mobile check races its first render: its toggle group then marks Last 7 days checked while Last 3 months keeps `data-state="on"`. RemixCN started on 3 months at that width in every run of the capture. The capture brings every site to the same range before it compares them, and records where each started.
 - The date labels land a day or a few apart from the reference's, and a phone's 30 days shows four labels where the reference's shows five, since the system font's labels are wider and the 32px gap counts from them. The days, values and tooltips are the same.

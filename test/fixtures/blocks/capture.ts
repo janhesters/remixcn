@@ -182,6 +182,23 @@ const states: Record<string, State | State[]> = {
   'signup-05': signedUp(narrow),
   'dashboard-01': [
     {
+      // Cover page dragged past the next two rows and still held, which move out of its way.
+      name: 'row-dragged',
+      width: desktop,
+      async prepare(page) {
+        let table = page.getByRole('table', { name: 'Document sections' })
+        let handle = table.getByRole('button', { name: 'Reorder Cover page' })
+        await handle.evaluate((element) => element.scrollIntoView({ block: 'center' }))
+        let from = (await handle.boundingBox())!
+        let to = (await table.getByRole('button', { name: 'Reorder Executive summary' }).boundingBox())!
+        let x = from.x + from.width / 2
+        await page.mouse.move(x, from.y + from.height / 2)
+        await page.mouse.down()
+        await page.mouse.move(x, to.y + to.height / 2 + 4, { steps: 8 })
+        await table.locator('tbody tr[data-dragging]').waitFor()
+      },
+    },
+    {
       name: 'row-drawer',
       width: desktop,
       async prepare(page) {
@@ -235,15 +252,12 @@ const states: Record<string, State | State[]> = {
       name: 'avatar-fallback',
       width: desktop,
       async prepare(page) {
-        await page.addInitScript(() => {
-          let source = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src')!
-          Object.defineProperty(HTMLImageElement.prototype, 'src', {
-            get() {
-              return source.get!.call(this)
-            },
-            set(value: string) {
-              source.set!.call(this, value.startsWith('data:image/svg') ? 'data:,broken' : value)
-            },
+        // The picture is a data URL in the server's HTML, so the page's own policy refuses every image.
+        await page.route(page.url(), async (route) => {
+          let response = await route.fetch()
+          await route.fulfill({
+            response,
+            headers: { ...response.headers(), 'content-security-policy': "img-src 'none'" },
           })
         })
         await page.reload()
