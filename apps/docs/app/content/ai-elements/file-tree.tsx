@@ -4,26 +4,24 @@ import { Code, List, P } from '../../ui.tsx'
 
 export const page = componentPage({
   name: 'file-tree',
-  keywords: ['files', 'folders', 'tree', 'explorer', 'changes', 'diff', 'treeview', 'ai'],
+  keywords: ['files', 'folders', 'tree', 'explorer', 'changes', 'diff', 'treeview', 'treeitem', 'ai'],
   usage: `// npx shadcn@latest add @remixcn/file-tree installs it in your components directory.
-import { FileTree, FileTreeItems, folderPaths } from '#remixcn/components/file-tree.tsx'
+import { FileTreeItems, fileTree, folderPaths, onFileTreeSelect } from '#remixcn/components/file-tree.tsx'
 
 // Inside your client entry:
-<FileTree
-  aria-label="Changed files"
-  defaultExpanded={folderPaths(files)}
-  selectedPath={selected}
-  onSelect={(path) => {
-    selected = path
-    void handle.update()
-  }}
->
-  <FileTreeItems nodes={files} />
-</FileTree>`,
+<div mix={onFileTreeSelect((event) => open(event.path))}>
+  <fileTree.Context id="changes" defaultExpanded={folderPaths(files)}>
+    <ul aria-label="Changed files" mix={fileTree.root()}>
+      <FileTreeItems nodes={files} />
+    </ul>
+  </fileTree.Context>
+</div>`,
   usageNotes: () => (
     <P>
-      The files an agent touched, as folders that open and files you can select. <Code>FileTreeItems</Code> renders them
-      from data, or write <Code>FileTreeFolder</Code> and <Code>FileTreeFile</Code> yourself. Name the tree with{' '}
+      You render the <Code>{'<ul>'}</Code> and give it <Code>fileTree.root()</Code>, and <Code>fileTree.Context</Code>{' '}
+      holds the open folders and the selected file by path. <Code>FileTreeItems</Code> renders the folders and files
+      from data, or write each <Code>{'<li>'}</Code> with <Code>fileTree.folder()</Code> or <Code>fileTree.file()</Code>
+      , its <Code>fileTree.row()</Code> and a folder's <Code>fileTree.group()</Code>. Name the tree with{' '}
       <Code>aria-label</Code>.
     </P>
   ),
@@ -45,18 +43,20 @@ import { FileTree, FileTreeItems, folderPaths } from '#remixcn/components/file-t
   accessibility: () => (
     <List>
       <li>
-        Rows are native buttons. The selected file says so with <Code>aria-current="true"</Code>, a fill, a heavier
-        weight, and an outline forced colors draw.
+        The list is a <Code>tree</Code> of <Code>treeitem</Code>s, each named by its row, with{' '}
+        <Code>aria-expanded</Code> on folders and <Code>aria-selected</Code> on files. The selected file also shows a
+        fill, a heavier weight, and an outline forced colors draw.
       </li>
       <li>
-        <Code>FileTreeActions</Code> sit beside a file's row, not inside its button, and keep their own tab stops.
+        <Code>fileTree.actions()</Code> is a <Code>group</Code> after a file's row, out of its name. Its controls keep
+        their own tab stops and keys.
       </li>
     </List>
   ),
   withoutJavaScript: () => (
     <P>
-      The server renders the folders in their first state, and the rows are native buttons that do nothing until your
-      entry runs.
+      The server renders the folders in their first state, with closed folders' entries hidden in the page, and the rows
+      do nothing until your entry runs.
     </P>
   ),
   edgeCases: () => (
@@ -66,9 +66,11 @@ import { FileTree, FileTreeItems, folderPaths } from '#remixcn/components/file-t
         same folders stay open and a focused row keeps focus.
       </li>
       <li>
-        Pass <Code>expanded</Code> with <Code>onExpandedChange</Code>, or <Code>selectedPath</Code> with{' '}
-        <Code>onSelect</Code>, to keep the state yourself. <Code>selectedPath={'{null}'}</Code> selects no file.
+        Pass <Code>expanded</Code> or <Code>selected</Code> to keep the state yourself, and update it from{' '}
+        <Code>onFileTreeExpandedChange()</Code> or <Code>onFileTreeSelect()</Code>. <Code>selected={'{null}'}</Code>{' '}
+        selects no file.
       </li>
+      <li>Opening the selected file again announces it again, so your app can open it once more.</li>
     </List>
   ),
   replaces: [['lucide-react', 'RemixCN’s chevron and icons drawn for it, which mirror in right-to-left text.']],
