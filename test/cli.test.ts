@@ -40,6 +40,7 @@ import { usage as queueUsage } from '../apps/docs/app/content/ai-elements/queue.
 import { usage as reasoningUsage } from '../apps/docs/app/content/ai-elements/reasoning.tsx'
 import { usage as sourcesUsage } from '../apps/docs/app/content/ai-elements/sources.tsx'
 import { usage as stackTraceUsage } from '../apps/docs/app/content/ai-elements/stack-trace.tsx'
+import { usage as subagentUsage } from '../apps/docs/app/content/ai-elements/subagent.tsx'
 import { usage as suggestionUsage } from '../apps/docs/app/content/ai-elements/suggestion.tsx'
 import { usage as taskUsage } from '../apps/docs/app/content/ai-elements/task.tsx'
 import { usage as toolUsage } from '../apps/docs/app/content/ai-elements/tool.tsx'
@@ -923,6 +924,7 @@ describe('the packed remixcn executable', () => {
           'components/ui/collapsible.tsx',
           'lib/announce.tsx',
           'lib/queue-mixins.tsx',
+          'lib/subagent-mixins.tsx',
           'lib/task-mixins.tsx',
           'lib/trace-mixins.tsx',
         ]) {
@@ -944,6 +946,7 @@ describe('the packed remixcn executable', () => {
             "import { QueueDemo, QueueExample } from '../ui/public/components/queue.tsx'",
             "import { SubagentDemo, SubagentExample } from '../ui/public/components/subagent.tsx'",
             "import { TaskDemo, TaskExample } from '../ui/public/components/task.tsx'",
+            "import { Runs } from '../ui/public/runs.tsx'",
             "import { Tasks } from '../ui/public/tasks.tsx'",
             "import { Todos } from '../ui/public/todos.tsx'",
             "import * as copied from './copied-agent-work.tsx'",
@@ -954,19 +957,24 @@ describe('the packed remixcn executable', () => {
             "process.stdout.write('<!-- copied -->')",
             'process.stdout.write(await renderToString(<copied.TaskExample />))',
             'process.stdout.write(await renderToString(<copied.QueueExample />))',
+            'process.stdout.write(await renderToString(<copied.SubagentDetails />))',
             "process.stdout.write('<!-- usage -->')",
             "let steps = [{ id: 'log', title: 'Reading the build log', status: 'running' as const }]",
             "process.stdout.write(await renderToString(<Tasks tasks={[{ id: 'build', title: 'Checking the build', steps }]} />))",
             "let todos = [{ id: 'sitemap', title: 'Add the sitemap', status: 'in_progress' as const }]",
             'process.stdout.write(await renderToString(<Todos todos={todos} running />))',
+            "let runs = [{ type: 'subagent' as const, id: 'lint', title: 'Ran the lint agent', status: 'done' as const, result: 'No problems.' }]",
+            'process.stdout.write(await renderToString(<Runs runs={runs} />))',
             '',
           ].join('\n'),
         )
         // The usage each page copies, and each guide shows, as a file of the app.
         assert.equal(guideUsage('task'), withoutInstallNote(taskUsage))
         assert.equal(guideUsage('queue'), withoutInstallNote(queueUsage))
+        assert.equal(guideUsage('subagent'), withoutInstallNote(subagentUsage))
         writeFileSync(join(app, 'app/ui/public/tasks.tsx'), installedUsage(taskUsage))
         writeFileSync(join(app, 'app/ui/public/todos.tsx'), installedUsage(queueUsage))
+        writeFileSync(join(app, 'app/ui/public/runs.tsx'), installedUsage(subagentUsage))
         // The code each page copies for its written-out example needs only its imports.
         writeFileSync(
           join(app, 'app/actions/copied-agent-work.tsx'),
@@ -975,14 +983,18 @@ describe('the packed remixcn executable', () => {
             '',
             "import { queue, QueueLine, QueueSectionLine } from '../ui/public/components/queue.tsx'",
             "import type { QueueTodo } from '../ui/public/components/queue.tsx'",
+            "import { subagent, SubagentItems, SubagentLine } from '../ui/public/components/subagent.tsx'",
             "import { getTaskStatus, task, TaskLine } from '../ui/public/components/task.tsx'",
             "import type { TaskData } from '../ui/public/components/task.tsx'",
+            "import { badge } from '../ui/public/components/ui/badge.tsx'",
             "import { collapsible } from '../ui/public/components/ui/collapsible.tsx'",
             "import { trace } from '../ui/public/components/ui/trace.tsx'",
             '',
             readExample('registry/examples/task.tsx', 'TaskExample'),
             '',
             readExample('registry/examples/queue.tsx', 'QueueExample'),
+            '',
+            readExample('registry/examples/subagent.tsx', 'SubagentDetails'),
             '',
           ].join('\n'),
         )
@@ -997,6 +1009,8 @@ describe('the packed remixcn executable', () => {
           '4 completed',
           'Failed to run the benchmark agent',
           'Ran the research agent',
+          'Ran the review agent',
+          'Ran the lint agent',
         ]) {
           assert.ok(rendered.stdout.includes(text), text)
         }

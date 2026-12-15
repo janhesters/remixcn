@@ -2672,6 +2672,21 @@
       "note": "Holds reasoning and its roles, which Reasoning exposes: the row on Trace's mixins with its streaming status, its trigger and its text beside collapsible.trigger() and collapsible.panel(), with reasoningStatusWords() and formatReasoningDuration()."
     },
     {
+      "name": "subagent-mixins",
+      "title": "Subagent mixins",
+      "kind": "helper",
+      "batch": 8,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/subagent.mdx",
+      "dependsOn": [
+        "trace-mixins",
+        "announce",
+        "badge"
+      ],
+      "upstreamImports": [],
+      "target": "registry/lib/subagent-mixins.tsx",
+      "note": "Holds subagent() and its roles, which Subagent exposes: the row of a run or tool call with the status its line takes, its trigger, its detail, the badges of a run's model and tools and a call's scrolling output on the elements you render, with subagentStatusWords()."
+    },
+    {
       "name": "message-mixins",
       "title": "Message mixins",
       "kind": "helper",
@@ -3141,6 +3156,7 @@
       "docs": "https://ui.shadcn.com/docs/ai-elements/base/subagent",
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/subagent-demo.tsx",
       "dependsOn": [
+        "subagent-mixins",
         "trace",
         "collapsible",
         "code-block",

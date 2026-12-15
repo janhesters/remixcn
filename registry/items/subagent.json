@@ -2,7 +2,7 @@
   "name": "subagent",
   "type": "registry:component",
   "title": "Subagent",
-  "description": "A subagent run on Trace, with its task, model and tools, its tool calls and nested runs keyed by your IDs, and its result, in running, done, failed and cancelled states.",
-  "registryDependencies": ["@remixcn/badge", "@remixcn/button", "@remixcn/code-block", "@remixcn/collapsible", "@remixcn/icons", "@remixcn/spinner", "@remixcn/trace"],
+  "description": "A subagent run on Trace, with its task, model and tools, its tool calls and nested runs keyed by your IDs, and its result, in running, done, failed and cancelled states, with subagent mixins for the elements you render.",
+  "registryDependencies": ["@remixcn/badge", "@remixcn/button", "@remixcn/code-block", "@remixcn/collapsible", "@remixcn/icons", "@remixcn/spinner", "@remixcn/subagent-mixins", "@remixcn/trace"],
   "files": [{ "path": "registry/examples/subagent.tsx", "type": "registry:component", "target": "@components/subagent.tsx" }]
 }

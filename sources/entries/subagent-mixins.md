@@ -1,0 +1,3 @@
+| RemixCN file | Upstream | What changed |
+| --- | --- | --- |
+| `registry/lib/subagent-mixins.tsx` | At the shadcn/ui commit: `apps/v4/content/docs/ai-elements/base/subagent.mdx`, with its demos `subagent-running.tsx` and `subagent-details.tsx` in `apps/v4/examples/base/` | The page's row as mixins on the elements you render (#1248): `subagent({ status })` is a `trace()` row whose line takes the status, so a line that becomes a trigger still has its change read; `subagent.trigger()` and `subagent.content()` go beside `collapsible.trigger()` and `collapsible.panel()`; `subagent.details()`, `subagent.tool()` and `subagent.output()` hold the badges and the scrolling output of the page's details. Adds a cancelled status and `subagentStatusWords()`. |
