@@ -5,17 +5,18 @@
 import { clientEntry, css, on, ref } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 
-import { Icon, XIcon } from '#remixcn/lib/icons.tsx'
+import { ChevronDownIcon, Icon, XIcon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { focusRing, mergeStyles, visuallyHidden } from '#remixcn/lib/styles.ts'
 import { attachment } from '#remixcn/ui/attachment.tsx'
 import { button } from '#remixcn/ui/button.tsx'
+import { menu, onMenuValueChange } from '#remixcn/ui/dropdown-menu.tsx'
 import { inputGroup } from '#remixcn/ui/input-group.tsx'
 import {
   ArrowUpIcon,
-  ModelEffortSelector,
-  ModelSelector,
   exampleProviders,
+  modelSelector,
+  modelSelectorChoice,
   modelSelectorEfforts,
 } from '#remixcn/components/model-selector.tsx'
 
@@ -440,6 +441,8 @@ export const PromptInputExample = clientEntry(import.meta.url, function PromptIn
   let sent: Sent[] = []
   let nextId = 0
   let models = exampleProviders.flatMap((provider) => provider.models)
+  let model = models[0]?.id
+  let effort = 'medium'
 
   function send({ text, files, formData }: PromptInputMessage) {
     let model = models.find((item) => item.id === formData.get('model'))?.name ?? ''
@@ -449,24 +452,96 @@ export const PromptInputExample = clientEntry(import.meta.url, function PromptIn
     void handle.update()
   }
 
-  return () => (
-    <div mix={exampleStyles}>
-      <PromptInput onSubmit={send}>
-        <ModelSelector providers={exampleProviders} name="model" />
-        <ModelEffortSelector name="effort" defaultValue="medium" />
-      </PromptInput>
-      {sent.length > 0 ? (
-        <ul aria-label="Sent messages" mix={sentStyles}>
-          {sent.map((message) => (
-            <li key={message.id}>
-              {message.text}
-              <span mix={detailStyles}>{message.details}</span>
-            </li>
-          ))}
-        </ul>
-      ) : null}
-    </div>
-  )
+  return () => {
+    let currentModel = modelSelectorChoice(models, model)!
+    let currentEffort = modelSelectorChoice(modelSelectorEfforts, effort)!
+
+    return (
+      <div mix={exampleStyles}>
+        <PromptInput onSubmit={send}>
+          <menu.Context>
+            <button mix={modelSelector.trigger()}>
+              <span mix={modelSelector.value()}>
+                <span mix={modelSelector.label({ hidden: true })}>Model: </span>
+                {currentModel.name}
+              </span>
+              <ChevronDownIcon data-icon="inline-end" />
+            </button>
+            <div
+              mix={[
+                menu.content(),
+                onMenuValueChange((event) => {
+                  // A listener further out can still cancel the change, so take it once the event is over.
+                  queueMicrotask(() => {
+                    if (event.defaultPrevented) return
+                    model = event.value
+                    void handle.update()
+                  })
+                }),
+              ]}
+            >
+              {exampleProviders.map((provider, index) => [
+                index > 0 ? <div key={`separator-${provider.name}`} role="separator" mix={menu.separator()} /> : null,
+                <menu.RadioContext key={provider.name} value={currentModel.id}>
+                  <div mix={menu.radioGroup()}>
+                    <div mix={menu.label()}>{provider.name}</div>
+                    {provider.models.map((item) => (
+                      <button key={item.id} mix={menu.radioItem({ value: item.id })}>
+                        {item.name}
+                      </button>
+                    ))}
+                  </div>
+                </menu.RadioContext>,
+              ])}
+            </div>
+          </menu.Context>
+          <input type="hidden" name="model" value={currentModel.id} />
+          <menu.Context>
+            <button mix={modelSelector.trigger()}>
+              <span mix={modelSelector.value()}>
+                <span mix={modelSelector.label()}>Effort</span> {currentEffort.name}
+              </span>
+              <ChevronDownIcon data-icon="inline-end" />
+            </button>
+            <div
+              mix={[
+                menu.content(),
+                onMenuValueChange((event) => {
+                  queueMicrotask(() => {
+                    if (event.defaultPrevented) return
+                    effort = event.value
+                    void handle.update()
+                  })
+                }),
+              ]}
+            >
+              <menu.RadioContext value={currentEffort.id}>
+                <div mix={menu.radioGroup()}>
+                  <div mix={menu.label()}>Effort</div>
+                  {modelSelectorEfforts.map((item) => (
+                    <button key={item.id} mix={menu.radioItem({ value: item.id })}>
+                      {item.name}
+                    </button>
+                  ))}
+                </div>
+              </menu.RadioContext>
+            </div>
+          </menu.Context>
+          <input type="hidden" name="effort" value={currentEffort.id} />
+        </PromptInput>
+        {sent.length > 0 ? (
+          <ul aria-label="Sent messages" mix={sentStyles}>
+            {sent.map((message) => (
+              <li key={message.id}>
+                {message.text}
+                <span mix={detailStyles}>{message.details}</span>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
+    )
+  }
 })
 
 /**
@@ -477,12 +552,54 @@ export const PromptInputExample = clientEntry(import.meta.url, function PromptIn
 export const PromptInputForm = clientEntry(
   import.meta.url,
   function PromptInputForm(handle: Handle<{ action: string }>) {
-    return () => (
-      <div mix={exampleStyles}>
-        <PromptInput action={handle.props.action} placeholder="Describe the change and attach a screenshot...">
-          <ModelSelector providers={exampleProviders} name="model" />
-        </PromptInput>
-      </div>
-    )
+    let models = exampleProviders.flatMap((provider) => provider.models)
+    let model = models[0]?.id
+
+    return () => {
+      let currentModel = modelSelectorChoice(models, model)!
+
+      return (
+        <div mix={exampleStyles}>
+          <PromptInput action={handle.props.action} placeholder="Describe the change and attach a screenshot...">
+            <menu.Context>
+              <button mix={modelSelector.trigger()}>
+                <span mix={modelSelector.value()}>
+                  <span mix={modelSelector.label({ hidden: true })}>Model: </span>
+                  {currentModel.name}
+                </span>
+                <ChevronDownIcon data-icon="inline-end" />
+              </button>
+              <div
+                mix={[
+                  menu.content(),
+                  onMenuValueChange((event) => {
+                    queueMicrotask(() => {
+                      if (event.defaultPrevented) return
+                      model = event.value
+                      void handle.update()
+                    })
+                  }),
+                ]}
+              >
+                {exampleProviders.map((provider, index) => [
+                  index > 0 ? <div key={`separator-${provider.name}`} role="separator" mix={menu.separator()} /> : null,
+                  <menu.RadioContext key={provider.name} value={currentModel.id}>
+                    <div mix={menu.radioGroup()}>
+                      <div mix={menu.label()}>{provider.name}</div>
+                      {provider.models.map((item) => (
+                        <button key={item.id} mix={menu.radioItem({ value: item.id })}>
+                          {item.name}
+                        </button>
+                      ))}
+                    </div>
+                  </menu.RadioContext>,
+                ])}
+              </div>
+            </menu.Context>
+            <input type="hidden" name="model" value={currentModel.id} />
+          </PromptInput>
+        </div>
+      )
+    }
   },
 )

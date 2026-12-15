@@ -9,15 +9,17 @@ import { ImportMap } from 'remix/component/server'
 import type { ImportMapData } from 'remix/component/server'
 
 import { ContextExample, ContextLimits, contextMeter } from '../../../registry/examples/context.tsx'
-import { hoverCard } from '../../../registry/ui/hover-card.tsx'
-import { progress } from '../../../registry/ui/progress.tsx'
+import { ChevronDownIcon } from '../../../registry/lib/icons.tsx'
 import {
-  ModelEffortSelector,
-  ModelSelector,
   ModelSelectorExample,
   exampleProviders,
+  modelSelector,
+  modelSelectorEfforts,
 } from '../../../registry/examples/model-selector.tsx'
 import { PromptInput, PromptInputExample, PromptInputForm } from '../../../registry/examples/prompt-input.tsx'
+import { menu } from '../../../registry/ui/dropdown-menu.tsx'
+import { hoverCard } from '../../../registry/ui/hover-card.tsx'
+import { progress } from '../../../registry/ui/progress.tsx'
 import { ComposerRtl } from './islands.tsx'
 
 interface ScriptEntry {
@@ -291,8 +293,54 @@ export function ComposerExamples(handle: Handle<{ stylesheets: string[]; script:
             </Example>
             <Example id="server-only-prompt-input" title="Prompt Input" wide>
               <PromptInput action="/echo">
-                <ModelSelector providers={exampleProviders} name="model" />
-                <ModelEffortSelector name="effort" defaultValue="medium" />
+                <menu.Context>
+                  <button mix={modelSelector.trigger()}>
+                    <span mix={modelSelector.value()}>
+                      <span mix={modelSelector.label({ hidden: true })}>Model: </span>
+                      GPT-5
+                    </span>
+                    <ChevronDownIcon data-icon="inline-end" />
+                  </button>
+                  <div mix={menu.content()}>
+                    {exampleProviders.map((provider, index) => [
+                      index > 0 ? (
+                        <div key={`separator-${provider.name}`} role="separator" mix={menu.separator()} />
+                      ) : null,
+                      <menu.RadioContext key={provider.name} value="gpt-5">
+                        <div mix={menu.radioGroup()}>
+                          <div mix={menu.label()}>{provider.name}</div>
+                          {provider.models.map((item) => (
+                            <button key={item.id} mix={menu.radioItem({ value: item.id })}>
+                              {item.name}
+                            </button>
+                          ))}
+                        </div>
+                      </menu.RadioContext>,
+                    ])}
+                  </div>
+                </menu.Context>
+                <input type="hidden" name="model" value="gpt-5" />
+                <menu.Context>
+                  <button mix={modelSelector.trigger()}>
+                    <span mix={modelSelector.value()}>
+                      <span mix={modelSelector.label()}>Effort</span> Medium
+                    </span>
+                    <ChevronDownIcon data-icon="inline-end" />
+                  </button>
+                  <div mix={menu.content()}>
+                    <menu.RadioContext value="medium">
+                      <div mix={menu.radioGroup()}>
+                        <div mix={menu.label()}>Effort</div>
+                        {modelSelectorEfforts.map((item) => (
+                          <button key={item.id} mix={menu.radioItem({ value: item.id })}>
+                            {item.name}
+                          </button>
+                        ))}
+                      </div>
+                    </menu.RadioContext>
+                  </div>
+                </menu.Context>
+                <input type="hidden" name="effort" value="medium" />
               </PromptInput>
             </Example>
           </div>

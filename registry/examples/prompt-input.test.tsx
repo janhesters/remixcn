@@ -3,7 +3,8 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
 import { attributes, tags, text } from '../../test/html.ts'
-import { ModelSelector, exampleProviders } from './model-selector.tsx'
+import { ModelMenu } from '../../test/model-menu.tsx'
+import { exampleProviders } from './model-selector.tsx'
 import { PromptInput, isSendKey } from './prompt-input.tsx'
 
 function key(init: KeyboardEventInit & { keyCode?: number }) {
@@ -29,7 +30,7 @@ describe('PromptInput on the server', () => {
   it('renders a native multipart form that sends the text, the files and the controls inside', async () => {
     let html = await renderToString(
       <PromptInput action="/chat">
-        <ModelSelector providers={exampleProviders} name="model" />
+        <ModelMenu providers={exampleProviders} name="model" />
       </PromptInput>,
     )
 
@@ -73,7 +74,7 @@ describe('PromptInput on the server', () => {
   it('keeps Send off until the script runs when only your onSubmit can send, and the menus with it', async () => {
     let html = await renderToString(
       <PromptInput onSubmit={() => {}}>
-        <ModelSelector providers={exampleProviders} name="model" />
+        <ModelMenu providers={exampleProviders} name="model" />
       </PromptInput>,
     )
 

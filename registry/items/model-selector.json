@@ -2,7 +2,7 @@
   "name": "model-selector",
   "type": "registry:component",
   "title": "Model Selector",
-  "description": "Two Dropdown Menus on Input Group buttons: one picks the model the agent runs, grouped by provider, the other how hard it thinks. Each can send its choice with the form.",
-  "registryDependencies": ["@remixcn/dropdown-menu", "@remixcn/icons", "@remixcn/input-group", "@remixcn/styles"],
+  "description": "Two Dropdown Menus on Input Group buttons: one picks the model the agent runs, grouped by provider, the other how hard it thinks. modelSelector mixins on the buttons you render, and a hidden input you keep sends each choice with the form.",
+  "registryDependencies": ["@remixcn/dropdown-menu", "@remixcn/icons", "@remixcn/input-group", "@remixcn/model-selector-mixins"],
   "files": [{ "path": "registry/examples/model-selector.tsx", "type": "registry:component", "target": "@components/model-selector.tsx" }]
 }

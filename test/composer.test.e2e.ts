@@ -4,6 +4,7 @@ import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { findAccessibilityViolations } from './accessibility.ts'
+import { MenuValueChangeEvent } from '../registry/ui/dropdown-menu.tsx'
 import { createComposerExamples } from './fixtures/composer/server.tsx'
 
 // Pages open with reduced motion, so transitions take 0s. A held entry
@@ -326,6 +327,51 @@ describe('Context, Model Selector and Prompt Input examples', () => {
       if (id === 'server-only-prompt-input') expected.push('effort=medium')
       assert.deepEqual([...fields].sort(), [...expected].sort(), id)
     }
+  })
+
+  it('keep and send the current choices when a listener on the form around the menus cancels a change', async (t) => {
+    let { page } = await open(t)
+    let menus = [
+      { id: 'prompt-input-example', button: 'Model: GPT-5', pick: 'Claude Sonnet 4.5', kept: 'GPT-5' },
+      { id: 'prompt-input-example', button: 'Effort Medium', pick: 'High', kept: 'Medium' },
+      { id: 'prompt-input-form', button: 'Model: GPT-5', pick: 'Claude Sonnet 4.5', kept: 'GPT-5' },
+    ]
+
+    for (let { id, button, pick, kept } of menus) {
+      let composer = example(page, id)
+      await composer.locator('form').evaluate((form, type) => {
+        form.addEventListener(type, (event) => event.preventDefault())
+      }, MenuValueChangeEvent.type)
+      let trigger = composer.getByRole('button', { name: button, exact: true })
+      await trigger.click()
+      await page.getByRole('menuitemradio', { name: pick, exact: true }).click()
+      // A choice that slipped through would show a render later.
+      await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))))
+      assert.equal(
+        await page.getByRole('menuitemradio', { name: pick, exact: true }).getAttribute('aria-checked'),
+        'false',
+      )
+      assert.equal(
+        await page.getByRole('menuitemradio', { name: kept, exact: true }).getAttribute('aria-checked'),
+        'true',
+      )
+      assert.equal(await trigger.count(), 1, `${id}: ${button} keeps its choice`)
+      await page.keyboard.press('Escape')
+      await page.getByRole('menuitemradio').first().waitFor({ state: 'hidden' })
+    }
+
+    let prompt = example(page, 'prompt-input-example')
+    await prompt.getByRole('textbox', { name: 'Message' }).fill('Fix the footer')
+    await prompt.getByRole('button', { name: 'Send' }).click()
+    await prompt.locator('li').waitFor()
+    assert.match((await sent(page))[0]!, /GPT-5 · Medium effort/)
+
+    let form = example(page, 'prompt-input-form')
+    await form.getByRole('textbox', { name: 'Message' }).fill('Fix the header')
+    await form.getByRole('button', { name: 'Send' }).click()
+    let { request, fields } = await received(page)
+    assert.equal(request, 'POST /echo')
+    assert.ok(fields.includes('model=gpt-5'), fields.join(', '))
   })
 
   it('work without JavaScript: the file picker opens, an empty message stays, and the form sends', async (t) => {

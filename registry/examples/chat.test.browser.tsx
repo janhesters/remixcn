@@ -4,7 +4,8 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
-import { ModelSelector, exampleProviders } from './model-selector.tsx'
+import { ModelMenu } from '../../test/model-menu.tsx'
+import { exampleProviders } from './model-selector.tsx'
 import type { PromptInputMessage } from './prompt-input.tsx'
 import { Chat, ChatDemo } from './chat.tsx'
 import type { ChatMessage, ChatProps, ChatStatus } from './chat.tsx'
@@ -183,7 +184,7 @@ describe('Chat', () => {
   it("sends a picked suggestion alone, with the field's controls but not its text or files, and focuses the field", async (t) => {
     let { root, sent } = await setup(t, {
       props: { suggestions: ['Fix the build', 'Add tests'] },
-      children: <ModelSelector providers={exampleProviders} name="model" defaultValue="claude-sonnet-4-5" />,
+      children: <ModelMenu providers={exampleProviders} name="model" defaultValue="claude-sonnet-4-5" />,
     })
 
     pick(root, ['draft.txt'])
