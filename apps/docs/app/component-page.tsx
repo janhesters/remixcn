@@ -225,7 +225,7 @@ function joinCode(names: string[]): RemixNode[] {
   ])
 }
 
-/** The part a props type belongs to, such as `StackTraceDetail` for `StackTraceDetailProps`. */
+/** The part a props type belongs to, such as `ChartRoot` for `ChartRootProps`. */
 function partOfProps(type: string): string {
   return type.replace(/<.*$/s, '').replace(/Props$/, '')
 }

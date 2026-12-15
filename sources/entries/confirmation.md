@@ -1,0 +1,3 @@
+| RemixCN file | Upstream | What changed |
+| --- | --- | --- |
+| `registry/examples/confirmation.tsx` | At the shadcn/ui commit: `apps/v4/content/docs/ai-elements/base/confirmation.mdx` and its demo `apps/v4/examples/base/confirmation-demo.tsx` | Exposes `confirmation`'s roles, its Context and its decision event from `registry/lib/confirmation-mixins.tsx`, which holds the port (#1246). The examples render the page's Item with Deny and Approve and its answer, and the demo keeps the answered question above the Tool row, so keyboard focus stays on the page, and plays from timers instead of `useChat`. `docs/components/confirmation.md` maps every part. |

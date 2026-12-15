@@ -59,13 +59,6 @@ export const page: DocsPage = {
           <Code>data-*</Code> and <Code>form</Code> work as on the element. Use HTML's names: <Code>for</Code> on a
           label and <Code>class</Code>, as Remix does.
         </P>
-        <P>
-          A part may also build on another part and take its props. Its table then lists only the props it adds, and the
-          other part's section lists the ones it inherits. On Stack Trace's page, for example,{' '}
-          <A to="docs/ai-elements/stack-trace/#api-stacktrace">StackTrace</A> takes the props of StackTraceDetail, and{' '}
-          <A to="docs/ai-elements/stack-trace/#api-stacktracedetail">its section</A> lists them, the stack and its
-          labels among them.
-        </P>
       </Section>
       <Section {...sections.mix}>
         <P>
