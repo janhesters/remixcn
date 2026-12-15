@@ -570,18 +570,7 @@
       ],
       "dependsOn": [
         "theme",
-        "styles",
-        "aria",
-        "icons",
-        "composite",
-        "layer",
-        "focus-scope",
-        "modal",
-        "anchor-position",
-        "button",
-        "input-group",
-        "portal",
-        "top-layer"
+        "combobox-mixins"
       ],
       "upstreamImports": [
         "@base-ui/react",
@@ -2445,6 +2434,36 @@
       ],
       "target": "registry/lib/select-mixins.tsx",
       "note": "Select's own mixins and its Context, which registry/ui/select.tsx exposes as select: select.Context holds the value, the open state and the form props, and select.trigger(), select.value(), select.content(), select.group(), select.label(), select.item(), select.separator(), select.scrollButton() and select.hiddenInput() give the elements you render their roles, with SelectChangeEvent and SelectOpenChangeEvent."
+    },
+    {
+      "name": "combobox-mixins",
+      "title": "Combobox mixins",
+      "kind": "helper",
+      "batch": 6,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/combobox.tsx",
+      "dependsOn": [
+        "theme",
+        "styles",
+        "aria",
+        "announce",
+        "state",
+        "composite",
+        "focus-scope",
+        "anchor-position",
+        "portal",
+        "popup",
+        "button",
+        "input-group-mixins",
+        "select-mixins"
+      ],
+      "upstreamImports": [
+        "@base-ui/react",
+        "cn",
+        "icon-placeholder",
+        "react"
+      ],
+      "target": "registry/lib/combobox-mixins.tsx",
+      "note": "Combobox's own mixins and its Context, which registry/ui/combobox.tsx exposes as combobox: combobox.Context holds the items, the value, the input's text, the open state and the form props, and combobox.box(), combobox.input(), combobox.toggle(), combobox.clear(), combobox.trigger(), combobox.value(), combobox.content(), combobox.list(), combobox.group(), combobox.label(), combobox.item(), combobox.separator(), combobox.empty(), combobox.status(), combobox.chips(), combobox.chip(), combobox.chipRemove() and combobox.hiddenInput() give the elements you render their roles, with ComboboxChangeEvent, ComboboxInputChangeEvent, ComboboxOpenChangeEvent, ComboboxHighlightEvent and createComboboxFilter()."
     },
     {
       "name": "chart-mixins",

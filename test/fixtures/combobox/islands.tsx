@@ -4,20 +4,11 @@
 import { clientEntry, css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
+import { XIcon } from '#remixcn/lib/icons.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import {
-  Combobox,
-  ComboboxChip,
-  ComboboxChips,
-  ComboboxChipsInput,
-  ComboboxContent,
-  ComboboxEmpty,
-  ComboboxInput,
-  ComboboxItem,
-  ComboboxList,
-  ComboboxValue,
-} from '#remixcn/ui/combobox.tsx'
+import { combobox } from '#remixcn/ui/combobox.tsx'
 import { field } from '#remixcn/ui/field.tsx'
+import { inputGroup } from '#remixcn/ui/input-group.tsx'
 
 interface Choice {
   value: string
@@ -39,18 +30,6 @@ const labels: Choice[] = [
 const formStyles = css({ display: 'grid', gap: 'calc(var(--spacing) * 4)', width: 'min(100%, 24rem)' })
 const rowStyles = css({ display: 'flex', flexWrap: 'wrap', gap: 'calc(var(--spacing) * 2)' })
 
-function ChoiceList() {
-  return () => (
-    <ComboboxList>
-      {(choice: Choice) => (
-        <ComboboxItem key={choice.label} value={choice}>
-          {choice.label}
-        </ComboboxItem>
-      )}
-    </ComboboxList>
-  )
-}
-
 /** An item whose value is empty, None or Unlabelled, chosen apart from the placeholder. */
 export const EmptyValueChoices = clientEntry(import.meta.url, function EmptyValueChoices(handle: Handle) {
   let statusId = `${handle.id}-status`
@@ -63,36 +42,70 @@ export const EmptyValueChoices = clientEntry(import.meta.url, function EmptyValu
           <label for={statusId} mix={field.label()}>
             Status
           </label>
-          <Combobox name="status" items={statuses} defaultValue={statuses[1]}>
-            <ComboboxInput id={statusId} placeholder="Select a status" />
-            <ComboboxContent>
-              <ComboboxEmpty>No statuses found.</ComboboxEmpty>
-              <ChoiceList />
-            </ComboboxContent>
-          </Combobox>
+          <combobox.Context name="status" items={statuses} defaultValue={statuses[1]}>
+            <div mix={[inputGroup(), combobox.box()]}>
+              <input id={statusId} placeholder="Select a status" mix={[inputGroup.control(), combobox.input()]} />
+              <div mix={inputGroup.addon({ align: 'inline-end' })}>
+                <button aria-label="Show suggestions" mix={combobox.toggle()} />
+              </div>
+            </div>
+            <combobox.Portal>
+              <div mix={combobox.content()}>
+                <div mix={combobox.empty()}>No statuses found.</div>
+                <div mix={combobox.list()}>
+                  {statuses.map((status) => (
+                    <div key={status.label} mix={combobox.item(status)}>
+                      {status.label}
+                    </div>
+                  ))}
+                </div>
+                <div mix={combobox.status()} />
+              </div>
+            </combobox.Portal>
+            <select mix={combobox.hiddenInput()}>
+              <combobox.Options />
+            </select>
+          </combobox.Context>
         </div>
         <div mix={field()}>
           <label for={labelsId} mix={field.label()}>
             Labels
           </label>
-          <Combobox name="labels" multiple items={labels} defaultValue={[labels[1]]}>
-            <ComboboxChips>
-              <ComboboxValue>
+          <combobox.Context name="labels" multiple items={labels} defaultValue={[labels[1]]}>
+            <div mix={combobox.chips()}>
+              <combobox.Values>
                 {(values: Choice[]) => (
                   <>
                     {values.map((choice) => (
-                      <ComboboxChip key={choice.label}>{choice.label}</ComboboxChip>
+                      <span key={choice.label} mix={combobox.chip(choice)}>
+                        {choice.label}
+                        <button mix={combobox.chipRemove(choice)}>
+                          <XIcon />
+                        </button>
+                      </span>
                     ))}
-                    <ComboboxChipsInput id={labelsId} placeholder="Add labels" />
+                    <input id={labelsId} placeholder="Add labels" mix={combobox.input()} />
                   </>
                 )}
-              </ComboboxValue>
-            </ComboboxChips>
-            <ComboboxContent>
-              <ComboboxEmpty>No labels found.</ComboboxEmpty>
-              <ChoiceList />
-            </ComboboxContent>
-          </Combobox>
+              </combobox.Values>
+            </div>
+            <combobox.Portal>
+              <div mix={combobox.content()}>
+                <div mix={combobox.empty()}>No labels found.</div>
+                <div mix={combobox.list()}>
+                  {labels.map((choice) => (
+                    <div key={choice.label} mix={combobox.item(choice)}>
+                      {choice.label}
+                    </div>
+                  ))}
+                </div>
+                <div mix={combobox.status()} />
+              </div>
+            </combobox.Portal>
+            <select mix={combobox.hiddenInput()}>
+              <combobox.Options />
+            </select>
+          </combobox.Context>
         </div>
       </div>
       <div mix={rowStyles}>
@@ -131,29 +144,57 @@ export const ListedEmptyValueChoices = clientEntry(import.meta.url, function Lis
           <label for={ownerId} mix={field.label()}>
             Owner
           </label>
-          <Combobox name="owner" defaultValue={owners[1]}>
-            <ComboboxInput id={ownerId} placeholder="Select an owner" />
-            <ComboboxContent>
-              <ComboboxList>
-                {owners.map((owner) => (
-                  <ComboboxItem key={owner.label} value={owner}>
-                    {owner.label}
-                  </ComboboxItem>
-                ))}
-              </ComboboxList>
-            </ComboboxContent>
-          </Combobox>
+          <combobox.Context name="owner" defaultValue={owners[1]}>
+            <div mix={[inputGroup(), combobox.box()]}>
+              <input id={ownerId} placeholder="Select an owner" mix={[inputGroup.control(), combobox.input()]} />
+              <div mix={inputGroup.addon({ align: 'inline-end' })}>
+                <button aria-label="Show suggestions" mix={combobox.toggle()} />
+              </div>
+            </div>
+            <combobox.Portal>
+              <div mix={combobox.content()}>
+                <div mix={combobox.list()}>
+                  {owners.map((owner) => (
+                    <div key={owner.label} mix={combobox.item(owner)}>
+                      {owner.label}
+                    </div>
+                  ))}
+                </div>
+                <div mix={combobox.status()} />
+              </div>
+            </combobox.Portal>
+            <select mix={combobox.hiddenInput()}>
+              <combobox.Options />
+            </select>
+          </combobox.Context>
         </div>
         <div mix={field()}>
           <label for={dueId} mix={field.label()}>
             Due
           </label>
-          <Combobox name="due" filteredItems={dues} defaultValue={dues[1]}>
-            <ComboboxInput id={dueId} placeholder="Select a due date" />
-            <ComboboxContent>
-              <ChoiceList />
-            </ComboboxContent>
-          </Combobox>
+          <combobox.Context name="due" filteredItems={dues} defaultValue={dues[1]}>
+            <div mix={[inputGroup(), combobox.box()]}>
+              <input id={dueId} placeholder="Select a due date" mix={[inputGroup.control(), combobox.input()]} />
+              <div mix={inputGroup.addon({ align: 'inline-end' })}>
+                <button aria-label="Show suggestions" mix={combobox.toggle()} />
+              </div>
+            </div>
+            <combobox.Portal>
+              <div mix={combobox.content()}>
+                <div mix={combobox.list()}>
+                  {dues.map((due) => (
+                    <div key={due.label} mix={combobox.item(due)}>
+                      {due.label}
+                    </div>
+                  ))}
+                </div>
+                <div mix={combobox.status()} />
+              </div>
+            </combobox.Portal>
+            <select mix={combobox.hiddenInput()}>
+              <combobox.Options />
+            </select>
+          </combobox.Context>
         </div>
       </div>
       <div mix={rowStyles}>

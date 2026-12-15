@@ -60,6 +60,9 @@ import {
 // Context reads the items it holds from its children, through host elements,
 // fragments and select.Portal, so the native select lists them with their
 // text before any script runs.
+//
+// Combobox's mixins read their parts the same way and draw the same items,
+// labels and native select, so they import those pieces from here.
 
 export type SelectSize = 'sm' | 'default'
 
@@ -200,7 +203,7 @@ interface ItemEntry {
 }
 
 /** The id and ARIA props of the trigger, which the native select carries until the select runs. */
-type ControlProps = Partial<
+export type ControlProps = Partial<
   Pick<
     Props<'button'>,
     | 'id'
@@ -214,7 +217,7 @@ type ControlProps = Partial<
   >
 >
 
-const controlPropNames = [
+export const controlPropNames = [
   'id',
   'aria-label',
   'aria-labelledby',
@@ -320,7 +323,7 @@ function getSelect(handle: ContextReader, part: string): SelectState {
   return state
 }
 
-function isElement(node: unknown): node is RemixElement {
+export function isElement(node: unknown): node is RemixElement {
   return typeof node === 'object' && node !== null && '$rmx' in node
 }
 
@@ -329,7 +332,7 @@ function isElement(node: unknown): node is RemixElement {
  * host elements and fragments. A component's text is unknown, so it adds
  * nothing.
  */
-function readText(node: unknown): string {
+export function readText(node: unknown): string {
   if (node === null || node === undefined || typeof node === 'boolean') return ''
   if (typeof node === 'string' || typeof node === 'number') return String(node)
   if (Array.isArray(node)) return node.map(readText).join('')
@@ -337,7 +340,7 @@ function readText(node: unknown): string {
   return ''
 }
 
-function collapse(text: string) {
+export function collapse(text: string) {
   return text.replace(/\s+/g, ' ').trim()
 }
 
@@ -366,7 +369,7 @@ function itemLabels(items: SelectItems | undefined): Map<string, string> {
 }
 
 /** The arguments of the first descriptor of `type` in a host's `mix`. */
-function mixedArgs(mix: unknown, type: unknown): unknown[] | undefined {
+export function mixedArgs(mix: unknown, type: unknown): unknown[] | undefined {
   if (Array.isArray(mix)) {
     for (let entry of mix) {
       let found = mixedArgs(entry, type)
@@ -1115,7 +1118,7 @@ export interface SelectTriggerOptions {
   size?: SelectSize
 }
 
-function pick(props: Record<string, unknown>, names: readonly string[]) {
+export function pick(props: Record<string, unknown>, names: readonly string[]) {
   let picked: Record<string, unknown> = {}
   for (let name of names) if (props[name] !== undefined) picked[name] = props[name]
   return picked
@@ -1442,12 +1445,12 @@ function value(options: SelectValueOptions = {}): MixInput<HTMLElement> {
 
 // Runs its mixins after those that the mixins before it add, such as popupSurface()'s top layer, which
 // shows the popover. A mixin's returned mixins run after every mixin of its host's list.
-const afterNested = createMixin<HTMLElement, [inner: MixInput<HTMLElement>]>((handle) => (inner) => (
+export const afterNested = createMixin<HTMLElement, [inner: MixInput<HTMLElement>]>((handle) => (inner) => (
   <handle.element mix={inner} />
 ))
 
 // Runs a task after the mixins before it, such as once the popover shows and is placed.
-const afterMixins = createMixin<HTMLElement, [task: () => void]>(
+export const afterMixins = createMixin<HTMLElement, [task: () => void]>(
   (handle) => (task) => {
     handle.queueTask(task)
     return handle.element
@@ -1904,7 +1907,7 @@ function group(options: SelectGroupOptions = {}): MixInput<HTMLElement> {
   return [groupRule, groupMixin(options)]
 }
 
-const labelRule = css({
+export const labelRule = css({
   paddingInline: space(2),
   paddingBlock: space(1.5),
   fontSize: 'var(--text-xs)',
@@ -1947,7 +1950,7 @@ function label(): MixInput<HTMLElement> {
   return [labelRule, labelMixin()]
 }
 
-const itemRule = css(
+export const itemRule = css(
   mergeStyles(
     {
       ...textSm,
@@ -2199,7 +2202,7 @@ const stroke = (angle: number) =>
 // The falling stroke ends 11 units before the inline end of the 24-unit box, the rising one 5.
 const strokeAt = (edge: 'left' | 'right', units: number) => `${edge} calc(${chevronInset} + ${unit} * ${units}) center`
 
-const nativeRule = css(
+export const nativeRule = css(
   mergeStyles(
     {
       display: 'block',

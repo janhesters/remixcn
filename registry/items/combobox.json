@@ -3,6 +3,6 @@
   "type": "registry:ui",
   "title": "Combobox",
   "description": "A text input that filters a list of items, with one value or several as chips, keys that keep focus in the input, results you load, and a native select that holds the form value and works without JavaScript.",
-  "registryDependencies": ["@remixcn/anchor-position", "@remixcn/aria", "@remixcn/button", "@remixcn/composite", "@remixcn/focus-scope", "@remixcn/icons", "@remixcn/input-group", "@remixcn/layer", "@remixcn/modal", "@remixcn/portal", "@remixcn/styles", "@remixcn/theme", "@remixcn/top-layer"],
+  "registryDependencies": ["@remixcn/combobox-mixins", "@remixcn/theme"],
   "files": [{ "path": "registry/ui/combobox.tsx", "type": "registry:ui", "target": "@ui/combobox.tsx" }]
 }

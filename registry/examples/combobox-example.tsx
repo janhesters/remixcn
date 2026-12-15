@@ -8,24 +8,8 @@ import type { Handle } from 'remix/component'
 import { ChevronDownIcon, Icon, LoaderIcon, XIcon } from '#remixcn/lib/icons.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { card } from '#remixcn/ui/card.tsx'
-import {
-  Combobox,
-  ComboboxChip,
-  ComboboxChips,
-  ComboboxChipsInput,
-  ComboboxCollection,
-  ComboboxContent,
-  ComboboxEmpty,
-  ComboboxGroup,
-  ComboboxInput,
-  ComboboxItem,
-  ComboboxLabel,
-  ComboboxList,
-  ComboboxSeparator,
-  ComboboxTrigger,
-  ComboboxValue,
-} from '#remixcn/ui/combobox.tsx'
-import type { ComboboxInputValueChangeDetails } from '#remixcn/ui/combobox.tsx'
+import { combobox, onComboboxChange, onComboboxInputChange } from '#remixcn/ui/combobox.tsx'
+import type { ComboboxInputChangeEvent } from '#remixcn/ui/combobox.tsx'
 import { dialog } from '#remixcn/ui/dialog.tsx'
 import { field, FieldError } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
@@ -100,19 +84,6 @@ const emailStyles = css({ color: 'var(--muted-foreground)', fontSize: 'var(--tex
 
 const frameworks = ['Next.js', 'SvelteKit', 'Nuxt.js', 'Remix', 'Astro']
 
-/** The frameworks, as options of the list. */
-function FrameworkList(handle: Handle<{ disabled?: readonly string[] }>) {
-  return () => (
-    <ComboboxList>
-      {(item: string) => (
-        <ComboboxItem key={item} value={item} disabled={handle.props.disabled?.includes(item)}>
-          {item}
-        </ComboboxItem>
-      )}
-    </ComboboxList>
-  )
-}
-
 const timezones = [
   {
     value: 'Americas',
@@ -141,29 +112,6 @@ const timezones = [
     ],
   },
 ]
-
-type Timezone = (typeof timezones)[number]
-
-/** Time zones in labelled groups, each a collection of its matching items. */
-function TimezoneGroups(handle: Handle<{ separators?: boolean }>) {
-  return () => (
-    <ComboboxList>
-      {(group: Timezone, index: number) => (
-        <ComboboxGroup key={group.value} items={group.items}>
-          <ComboboxLabel>{group.value}</ComboboxLabel>
-          <ComboboxCollection>
-            {(item: string) => (
-              <ComboboxItem key={item} value={item}>
-                {item}
-              </ComboboxItem>
-            )}
-          </ComboboxCollection>
-          {handle.props.separators && index < timezones.length - 1 ? <ComboboxSeparator /> : null}
-        </ComboboxGroup>
-      )}
-    </ComboboxList>
-  )
-}
 
 function GlobeIcon() {
   return () => (
@@ -200,8 +148,6 @@ const countries = [
 
 const namedCountries = countries.filter((country) => country.code !== '')
 
-type Country = (typeof countries)[number]
-
 /** Chips for the chosen frameworks, and a search after them. The list lines up with the chips. */
 function FrameworkChips(
   handle: Handle<{
@@ -215,9 +161,9 @@ function FrameworkChips(
   }>,
 ) {
   return () => {
-    let { label, defaultValue, disabled, invalid, showRemove, id, describedBy } = handle.props
+    let { label, defaultValue, disabled, invalid, showRemove = true, id, describedBy } = handle.props
     return (
-      <Combobox
+      <combobox.Context
         name="frameworks"
         multiple
         autoHighlight
@@ -225,31 +171,49 @@ function FrameworkChips(
         defaultValue={defaultValue}
         disabled={disabled}
       >
-        <ComboboxChips mix={chipsWidth}>
-          <ComboboxValue>
+        <div mix={[combobox.chips(), chipsWidth]}>
+          <combobox.Values>
             {(values: string[]) => (
               <>
                 {values.map((value) => (
-                  <ComboboxChip key={value} showRemove={showRemove}>
+                  <span key={value} mix={combobox.chip(value)}>
                     {value}
-                  </ComboboxChip>
+                    {showRemove ? (
+                      <button mix={combobox.chipRemove(value)}>
+                        <XIcon />
+                      </button>
+                    ) : null}
+                  </span>
                 ))}
-                <ComboboxChipsInput
+                <input
                   id={id}
                   aria-label={id ? undefined : label}
                   aria-invalid={invalid ? 'true' : undefined}
                   aria-describedby={describedBy}
                   placeholder={values.length === 0 ? 'Add framework' : undefined}
+                  mix={combobox.input()}
                 />
               </>
             )}
-          </ComboboxValue>
-        </ComboboxChips>
-        <ComboboxContent>
-          <ComboboxEmpty>No items found.</ComboboxEmpty>
-          <FrameworkList />
-        </ComboboxContent>
-      </Combobox>
+          </combobox.Values>
+        </div>
+        <combobox.Portal>
+          <div mix={combobox.content()}>
+            <div mix={combobox.empty()}>No items found.</div>
+            <div mix={combobox.list()}>
+              {frameworks.map((framework) => (
+                <div key={framework} mix={combobox.item(framework)}>
+                  {framework}
+                </div>
+              ))}
+            </div>
+            <div mix={combobox.status()} />
+          </div>
+        </combobox.Portal>
+        <select mix={combobox.hiddenInput()}>
+          <combobox.Options />
+        </select>
+      </combobox.Context>
     )
   }
 }
@@ -263,18 +227,33 @@ const categories = [
   { value: 'health', label: 'الصحة' },
 ]
 
-type Category = (typeof categories)[number]
-
 /** A combobox of frameworks: type to filter, then choose. */
 export const ComboboxBasic = clientEntry(import.meta.url, function ComboboxBasic() {
   return () => (
-    <Combobox name="framework" items={frameworks}>
-      <ComboboxInput aria-label="Framework" placeholder="Select a framework" mix={fieldWidth} />
-      <ComboboxContent>
-        <ComboboxEmpty>No items found.</ComboboxEmpty>
-        <FrameworkList />
-      </ComboboxContent>
-    </Combobox>
+    <combobox.Context name="framework" items={frameworks}>
+      <div mix={[inputGroup(), combobox.box(), fieldWidth]}>
+        <input aria-label="Framework" placeholder="Select a framework" mix={[inputGroup.control(), combobox.input()]} />
+        <div mix={inputGroup.addon({ align: 'inline-end' })}>
+          <button aria-label="Show suggestions" mix={combobox.toggle()} />
+        </div>
+      </div>
+      <combobox.Portal>
+        <div mix={combobox.content()}>
+          <div mix={combobox.empty()}>No items found.</div>
+          <div mix={combobox.list()}>
+            {frameworks.map((framework) => (
+              <div key={framework} mix={combobox.item(framework)}>
+                {framework}
+              </div>
+            ))}
+          </div>
+          <div mix={combobox.status()} />
+        </div>
+      </combobox.Portal>
+      <select mix={combobox.hiddenInput()}>
+        <combobox.Options />
+      </select>
+    </combobox.Context>
   )
 })
 
@@ -286,100 +265,218 @@ export const ComboboxMultiple = clientEntry(import.meta.url, function ComboboxMu
 /** A clear button takes the chevron's place while there is a value. */
 export const ComboboxWithClear = clientEntry(import.meta.url, function ComboboxWithClear() {
   return () => (
-    <Combobox items={frameworks} defaultValue={frameworks[0]}>
-      <ComboboxInput aria-label="Framework, clearable" placeholder="Select a framework" showClear mix={fieldWidth} />
-      <ComboboxContent>
-        <ComboboxEmpty>No items found.</ComboboxEmpty>
-        <FrameworkList />
-      </ComboboxContent>
-    </Combobox>
+    <combobox.Context items={frameworks} defaultValue={frameworks[0]}>
+      <div mix={[inputGroup(), combobox.box(), fieldWidth]}>
+        <input
+          aria-label="Framework, clearable"
+          placeholder="Select a framework"
+          mix={[inputGroup.control(), combobox.input()]}
+        />
+        <div mix={inputGroup.addon({ align: 'inline-end' })}>
+          <button aria-label="Clear" mix={combobox.clear()}>
+            <XIcon />
+          </button>
+          <button aria-label="Show suggestions" mix={combobox.toggle()} />
+        </div>
+      </div>
+      <combobox.Portal>
+        <div mix={combobox.content()}>
+          <div mix={combobox.empty()}>No items found.</div>
+          <div mix={combobox.list()}>
+            {frameworks.map((framework) => (
+              <div key={framework} mix={combobox.item(framework)}>
+                {framework}
+              </div>
+            ))}
+          </div>
+          <div mix={combobox.status()} />
+        </div>
+      </combobox.Portal>
+      <select mix={combobox.hiddenInput()}>
+        <combobox.Options />
+      </select>
+    </combobox.Context>
   )
 })
 
 /** Time zones in groups with a separator between them; a group without a match leaves. */
 export const ComboboxWithGroups = clientEntry(import.meta.url, function ComboboxWithGroups() {
   return () => (
-    <Combobox items={timezones}>
-      <ComboboxInput aria-label="Time zone" placeholder="Select a timezone" mix={fieldWidth} />
-      <ComboboxContent>
-        <ComboboxEmpty>No timezones found.</ComboboxEmpty>
-        <TimezoneGroups separators />
-      </ComboboxContent>
-    </Combobox>
+    <combobox.Context items={timezones}>
+      <div mix={[inputGroup(), combobox.box(), fieldWidth]}>
+        <input aria-label="Time zone" placeholder="Select a timezone" mix={[inputGroup.control(), combobox.input()]} />
+        <div mix={inputGroup.addon({ align: 'inline-end' })}>
+          <button aria-label="Show suggestions" mix={combobox.toggle()} />
+        </div>
+      </div>
+      <combobox.Portal>
+        <div mix={combobox.content()}>
+          <div mix={combobox.empty()}>No timezones found.</div>
+          <div mix={combobox.list()}>
+            {timezones.map(({ value, items }, index) => (
+              <div key={value} mix={combobox.group()}>
+                <div mix={combobox.label()}>{value}</div>
+                {items.map((timezone) => (
+                  <div key={timezone} mix={combobox.item(timezone)}>
+                    {timezone}
+                  </div>
+                ))}
+                {index < timezones.length - 1 ? <div mix={combobox.separator()} /> : null}
+              </div>
+            ))}
+          </div>
+          <div mix={combobox.status()} />
+        </div>
+      </combobox.Portal>
+      <select mix={combobox.hiddenInput()}>
+        <combobox.Options />
+      </select>
+    </combobox.Context>
   )
 })
 
 /** Items with a title and a description, matched by the country's name. */
 export const ComboboxWithCustomItems = clientEntry(import.meta.url, function ComboboxWithCustomItems() {
   return () => (
-    <Combobox items={namedCountries} itemToStringValue={(country: Country) => country.label}>
-      <ComboboxInput aria-label="Country, with details" placeholder="Search countries..." mix={fieldWidth} />
-      <ComboboxContent>
-        <ComboboxEmpty>No countries found.</ComboboxEmpty>
-        <ComboboxList>
-          {(country: Country) => (
-            <ComboboxItem key={country.code} value={country}>
-              <div mix={[item({ size: 'xs' }), customItemStyles]}>
-                <div mix={item.content()}>
-                  <div mix={item.title()}>{country.label}</div>
-                  <p mix={item.description()}>
-                    {country.continent} ({country.code})
-                  </p>
+    <combobox.Context items={namedCountries} itemToStringValue={(country: (typeof countries)[number]) => country.label}>
+      <div mix={[inputGroup(), combobox.box(), fieldWidth]}>
+        <input
+          aria-label="Country, with details"
+          placeholder="Search countries..."
+          mix={[inputGroup.control(), combobox.input()]}
+        />
+        <div mix={inputGroup.addon({ align: 'inline-end' })}>
+          <button aria-label="Show suggestions" mix={combobox.toggle()} />
+        </div>
+      </div>
+      <combobox.Portal>
+        <div mix={combobox.content()}>
+          <div mix={combobox.empty()}>No countries found.</div>
+          <div mix={combobox.list()}>
+            {namedCountries.map((country) => (
+              <div key={country.code} mix={combobox.item(country)}>
+                <div mix={[item({ size: 'xs' }), customItemStyles]}>
+                  <div mix={item.content()}>
+                    <div mix={item.title()}>{country.label}</div>
+                    <p mix={item.description()}>
+                      {country.continent} ({country.code})
+                    </p>
+                  </div>
                 </div>
               </div>
-            </ComboboxItem>
-          )}
-        </ComboboxList>
-      </ComboboxContent>
-    </Combobox>
+            ))}
+          </div>
+          <div mix={combobox.status()} />
+        </div>
+      </combobox.Portal>
+      <select mix={combobox.hiddenInput()}>
+        <combobox.Options />
+      </select>
+    </combobox.Context>
   )
 })
 
 /** An invalid input: its border and ring take the destructive color. */
 export const ComboboxInvalid = clientEntry(import.meta.url, function ComboboxInvalid() {
   return () => (
-    <Combobox items={frameworks}>
-      <ComboboxInput
-        aria-label="Framework, invalid"
-        placeholder="Select a framework"
-        aria-invalid="true"
-        mix={fieldWidth}
-      />
-      <ComboboxContent>
-        <ComboboxEmpty>No items found.</ComboboxEmpty>
-        <FrameworkList />
-      </ComboboxContent>
-    </Combobox>
+    <combobox.Context items={frameworks}>
+      <div mix={[inputGroup(), combobox.box(), fieldWidth]}>
+        <input
+          aria-label="Framework, invalid"
+          placeholder="Select a framework"
+          aria-invalid="true"
+          mix={[inputGroup.control(), combobox.input()]}
+        />
+        <div mix={inputGroup.addon({ align: 'inline-end' })}>
+          <button aria-label="Show suggestions" mix={combobox.toggle()} />
+        </div>
+      </div>
+      <combobox.Portal>
+        <div mix={combobox.content()}>
+          <div mix={combobox.empty()}>No items found.</div>
+          <div mix={combobox.list()}>
+            {frameworks.map((framework) => (
+              <div key={framework} mix={combobox.item(framework)}>
+                {framework}
+              </div>
+            ))}
+          </div>
+          <div mix={combobox.status()} />
+        </div>
+      </combobox.Portal>
+      <select mix={combobox.hiddenInput()}>
+        <combobox.Options />
+      </select>
+    </combobox.Context>
   )
 })
 
 /** A disabled input turns the combobox off. */
 export const ComboboxDisabled = clientEntry(import.meta.url, function ComboboxDisabled() {
   return () => (
-    <Combobox items={frameworks}>
-      <ComboboxInput aria-label="Framework, disabled" placeholder="Select a framework" disabled mix={fieldWidth} />
-      <ComboboxContent>
-        <ComboboxEmpty>No items found.</ComboboxEmpty>
-        <FrameworkList />
-      </ComboboxContent>
-    </Combobox>
+    <combobox.Context items={frameworks}>
+      <div mix={[inputGroup(), combobox.box(), fieldWidth]}>
+        <input
+          aria-label="Framework, disabled"
+          placeholder="Select a framework"
+          disabled
+          mix={[inputGroup.control(), combobox.input()]}
+        />
+        <div mix={inputGroup.addon({ align: 'inline-end' })}>
+          <button aria-label="Show suggestions" mix={combobox.toggle()} />
+        </div>
+      </div>
+      <combobox.Portal>
+        <div mix={combobox.content()}>
+          <div mix={combobox.empty()}>No items found.</div>
+          <div mix={combobox.list()}>
+            {frameworks.map((framework) => (
+              <div key={framework} mix={combobox.item(framework)}>
+                {framework}
+              </div>
+            ))}
+          </div>
+          <div mix={combobox.status()} />
+        </div>
+      </combobox.Portal>
+      <select mix={combobox.hiddenInput()}>
+        <combobox.Options />
+      </select>
+    </combobox.Context>
   )
 })
 
 /** The first match lights up as you type, so Enter chooses it. */
 export const ComboboxAutoHighlight = clientEntry(import.meta.url, function ComboboxAutoHighlight() {
   return () => (
-    <Combobox items={frameworks} autoHighlight>
-      <ComboboxInput
-        aria-label="Framework, first match highlighted"
-        placeholder="Select a framework"
-        mix={fieldWidth}
-      />
-      <ComboboxContent>
-        <ComboboxEmpty>No items found.</ComboboxEmpty>
-        <FrameworkList />
-      </ComboboxContent>
-    </Combobox>
+    <combobox.Context items={frameworks} autoHighlight>
+      <div mix={[inputGroup(), combobox.box(), fieldWidth]}>
+        <input
+          aria-label="Framework, first match highlighted"
+          placeholder="Select a framework"
+          mix={[inputGroup.control(), combobox.input()]}
+        />
+        <div mix={inputGroup.addon({ align: 'inline-end' })}>
+          <button aria-label="Show suggestions" mix={combobox.toggle()} />
+        </div>
+      </div>
+      <combobox.Portal>
+        <div mix={combobox.content()}>
+          <div mix={combobox.empty()}>No items found.</div>
+          <div mix={combobox.list()}>
+            {frameworks.map((framework) => (
+              <div key={framework} mix={combobox.item(framework)}>
+                {framework}
+              </div>
+            ))}
+          </div>
+          <div mix={combobox.status()} />
+        </div>
+      </combobox.Portal>
+      <select mix={combobox.hiddenInput()}>
+        <combobox.Options />
+      </select>
+    </combobox.Context>
   )
 })
 
@@ -390,40 +487,73 @@ export const ComboboxAutoHighlight = clientEntry(import.meta.url, function Combo
  */
 export const ComboboxInPopup = clientEntry(import.meta.url, function ComboboxInPopup() {
   return () => (
-    <Combobox name="country" items={countries} defaultValue={countries[0]}>
-      <ComboboxTrigger aria-label="Country" mix={triggerStyles}>
-        <ComboboxValue />
-      </ComboboxTrigger>
-      <ComboboxContent>
-        <ComboboxInput showTrigger={false} aria-label="Search countries" placeholder="Search" />
-        <ComboboxEmpty>No items found.</ComboboxEmpty>
-        <ComboboxList>
-          {(country: Country) => (
-            <ComboboxItem key={country.code} value={country}>
-              {country.label}
-            </ComboboxItem>
-          )}
-        </ComboboxList>
-      </ComboboxContent>
-    </Combobox>
+    <combobox.Context name="country" items={countries} defaultValue={countries[0]}>
+      <button aria-label="Country" mix={[combobox.trigger(), triggerStyles]}>
+        <span mix={combobox.value()} />
+      </button>
+      <combobox.Portal>
+        <div mix={combobox.content()}>
+          <div mix={[inputGroup(), combobox.box()]}>
+            <input aria-label="Search countries" placeholder="Search" mix={[inputGroup.control(), combobox.input()]} />
+          </div>
+          <div mix={combobox.empty()}>No items found.</div>
+          <div mix={combobox.list()}>
+            {countries.map((country) => (
+              <div key={country.code} mix={combobox.item(country)}>
+                {country.label}
+              </div>
+            ))}
+          </div>
+          <div mix={combobox.status()} />
+        </div>
+      </combobox.Portal>
+      <select mix={combobox.hiddenInput()}>
+        <combobox.Options />
+      </select>
+    </combobox.Context>
   )
 })
 
-/** An icon before the text, as an inputGroup.addon() in ComboboxInput. */
+/** An icon before the text, in an inputGroup.addon(). */
 export const ComboboxInputAddon = clientEntry(import.meta.url, function ComboboxInputAddon() {
   return () => (
-    <Combobox items={timezones}>
-      <ComboboxInput aria-label="Time zone, with an icon" placeholder="Select a timezone" mix={fieldWidth}>
+    <combobox.Context items={timezones}>
+      <div mix={[inputGroup(), combobox.box(), fieldWidth]}>
+        <input
+          aria-label="Time zone, with an icon"
+          placeholder="Select a timezone"
+          mix={[inputGroup.control(), combobox.input()]}
+        />
         <div mix={inputGroup.addon()}>
           <GlobeIcon />
         </div>
-      </ComboboxInput>
+        <div mix={inputGroup.addon({ align: 'inline-end' })}>
+          <button aria-label="Show suggestions" mix={combobox.toggle()} />
+        </div>
+      </div>
       {/* shadcn's list lines up with the input and moves 28px back to the group's start. This one lines up with the group. */}
-      <ComboboxContent mix={addonListWidth}>
-        <ComboboxEmpty>No timezones found.</ComboboxEmpty>
-        <TimezoneGroups />
-      </ComboboxContent>
-    </Combobox>
+      <combobox.Portal>
+        <div mix={[combobox.content(), addonListWidth]}>
+          <div mix={combobox.empty()}>No timezones found.</div>
+          <div mix={combobox.list()}>
+            {timezones.map(({ value, items }) => (
+              <div key={value} mix={combobox.group()}>
+                <div mix={combobox.label()}>{value}</div>
+                {items.map((timezone) => (
+                  <div key={timezone} mix={combobox.item(timezone)}>
+                    {timezone}
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+          <div mix={combobox.status()} />
+        </div>
+      </combobox.Portal>
+      <select mix={combobox.hiddenInput()}>
+        <combobox.Options />
+      </select>
+    </combobox.Context>
   )
 })
 
@@ -437,39 +567,48 @@ export const ComboboxRtl = clientEntry(import.meta.url, function ComboboxRtl(han
         <label for={id} mix={field.label()}>
           الفئات
         </label>
-        <Combobox
+        <combobox.Context
           name="categories"
           multiple
           autoHighlight
           items={categories}
           defaultValue={[categories[0]]}
-          itemToStringValue={(category: Category) => category.value}
+          itemToStringValue={(category: (typeof categories)[number]) => category.value}
         >
-          <ComboboxChips>
-            <ComboboxValue>
-              {(values: Category[]) => (
+          <div mix={combobox.chips()}>
+            <combobox.Values>
+              {(values: typeof categories) => (
                 <>
                   {values.map((value) => (
-                    <ComboboxChip key={value.value} removeLabel={`إزالة ${value.label}`}>
+                    <span key={value.value} mix={combobox.chip(value)}>
                       {value.label}
-                    </ComboboxChip>
+                      <button aria-label={`إزالة ${value.label}`} mix={combobox.chipRemove(value)}>
+                        <XIcon />
+                      </button>
+                    </span>
                   ))}
-                  <ComboboxChipsInput id={id} placeholder="أضف فئات" />
+                  <input id={id} placeholder="أضف فئات" mix={combobox.input()} />
                 </>
               )}
-            </ComboboxValue>
-          </ComboboxChips>
-          <ComboboxContent resultsLabel={(count) => `عدد النتائج: ${count}`}>
-            <ComboboxEmpty>لم يتم العثور على فئات.</ComboboxEmpty>
-            <ComboboxList>
-              {(category: Category) => (
-                <ComboboxItem key={category.value} value={category}>
-                  {category.label}
-                </ComboboxItem>
-              )}
-            </ComboboxList>
-          </ComboboxContent>
-        </Combobox>
+            </combobox.Values>
+          </div>
+          <combobox.Portal>
+            <div mix={combobox.content()}>
+              <div mix={combobox.empty()}>لم يتم العثور على فئات.</div>
+              <div mix={combobox.list()}>
+                {categories.map((category) => (
+                  <div key={category.value} mix={combobox.item(category)}>
+                    {category.label}
+                  </div>
+                ))}
+              </div>
+              <div mix={combobox.status({ label: (count) => `عدد النتائج: ${count}` })} />
+            </div>
+          </combobox.Portal>
+          <select mix={combobox.hiddenInput()}>
+            <combobox.Options />
+          </select>
+        </combobox.Context>
       </div>
     </div>
   )
@@ -482,17 +621,34 @@ export const ComboboxSides = clientEntry(import.meta.url, function ComboboxSides
   return () => (
     <div mix={rowStyles}>
       {sides.map((side) => (
-        <Combobox key={side} items={frameworks}>
-          <ComboboxInput
-            aria-label={`Framework, list on ${side.replace('-', ' ')}`}
-            placeholder={side.replace('-', ' ')}
-            mix={sideStyles}
-          />
-          <ComboboxContent side={side}>
-            <ComboboxEmpty>No items found.</ComboboxEmpty>
-            <FrameworkList />
-          </ComboboxContent>
-        </Combobox>
+        <combobox.Context key={side} items={frameworks}>
+          <div mix={[inputGroup(), combobox.box(), sideStyles]}>
+            <input
+              aria-label={`Framework, list on ${side.replace('-', ' ')}`}
+              placeholder={side.replace('-', ' ')}
+              mix={[inputGroup.control(), combobox.input()]}
+            />
+            <div mix={inputGroup.addon({ align: 'inline-end' })}>
+              <button aria-label="Show suggestions" mix={combobox.toggle()} />
+            </div>
+          </div>
+          <combobox.Portal>
+            <div mix={combobox.content({ side })}>
+              <div mix={combobox.empty()}>No items found.</div>
+              <div mix={combobox.list()}>
+                {frameworks.map((framework) => (
+                  <div key={framework} mix={combobox.item(framework)}>
+                    {framework}
+                  </div>
+                ))}
+              </div>
+              <div mix={combobox.status()} />
+            </div>
+          </combobox.Portal>
+          <select mix={combobox.hiddenInput()}>
+            <combobox.Options />
+          </select>
+        </combobox.Context>
       ))}
     </div>
   )
@@ -503,19 +659,30 @@ const largeList = Array.from({ length: 100 }, (_, index) => `Item ${index + 1}`)
 /** A hundred items: the list scrolls, and the highlight stays in view. */
 export const ComboboxLargeList = clientEntry(import.meta.url, function ComboboxLargeList() {
   return () => (
-    <Combobox items={largeList}>
-      <ComboboxInput aria-label="Item" placeholder="Search from 100 items" mix={fieldWidth} />
-      <ComboboxContent>
-        <ComboboxEmpty>No items found.</ComboboxEmpty>
-        <ComboboxList>
-          {(item: string) => (
-            <ComboboxItem key={item} value={item}>
-              {item}
-            </ComboboxItem>
-          )}
-        </ComboboxList>
-      </ComboboxContent>
-    </Combobox>
+    <combobox.Context items={largeList}>
+      <div mix={[inputGroup(), combobox.box(), fieldWidth]}>
+        <input aria-label="Item" placeholder="Search from 100 items" mix={[inputGroup.control(), combobox.input()]} />
+        <div mix={inputGroup.addon({ align: 'inline-end' })}>
+          <button aria-label="Show suggestions" mix={combobox.toggle()} />
+        </div>
+      </div>
+      <combobox.Portal>
+        <div mix={combobox.content()}>
+          <div mix={combobox.empty()}>No items found.</div>
+          <div mix={combobox.list()}>
+            {largeList.map((item) => (
+              <div key={item} mix={combobox.item(item)}>
+                {item}
+              </div>
+            ))}
+          </div>
+          <div mix={combobox.status()} />
+        </div>
+      </combobox.Portal>
+      <select mix={combobox.hiddenInput()}>
+        <combobox.Options />
+      </select>
+    </combobox.Context>
   )
 })
 
@@ -533,13 +700,35 @@ export const ComboboxWithForm = clientEntry(import.meta.url, function ComboboxWi
               <label for={id} mix={field.label()}>
                 Framework
               </label>
-              <Combobox name="framework" items={frameworks} required>
-                <ComboboxInput id={id} placeholder="Select a framework" aria-describedby={`${id}-hint`} />
-                <ComboboxContent>
-                  <ComboboxEmpty>No items found.</ComboboxEmpty>
-                  <FrameworkList />
-                </ComboboxContent>
-              </Combobox>
+              <combobox.Context name="framework" items={frameworks} required>
+                <div mix={[inputGroup(), combobox.box()]}>
+                  <input
+                    id={id}
+                    placeholder="Select a framework"
+                    aria-describedby={`${id}-hint`}
+                    mix={[inputGroup.control(), combobox.input()]}
+                  />
+                  <div mix={inputGroup.addon({ align: 'inline-end' })}>
+                    <button aria-label="Show suggestions" mix={combobox.toggle()} />
+                  </div>
+                </div>
+                <combobox.Portal>
+                  <div mix={combobox.content()}>
+                    <div mix={combobox.empty()}>No items found.</div>
+                    <div mix={combobox.list()}>
+                      {frameworks.map((framework) => (
+                        <div key={framework} mix={combobox.item(framework)}>
+                          {framework}
+                        </div>
+                      ))}
+                    </div>
+                    <div mix={combobox.status()} />
+                  </div>
+                </combobox.Portal>
+                <select mix={combobox.hiddenInput()}>
+                  <combobox.Options />
+                </select>
+              </combobox.Context>
               <p id={`${id}-hint`} mix={field.description()}>
                 The form sends the framework you choose, not the text you type.
               </p>
@@ -618,13 +807,30 @@ export const ComboboxInDialog = clientEntry(import.meta.url, function ComboboxIn
           <label for={id} mix={field.label()}>
             Framework
           </label>
-          <Combobox items={frameworks}>
-            <ComboboxInput id={id} placeholder="Select a framework" />
-            <ComboboxContent>
-              <ComboboxEmpty>No items found.</ComboboxEmpty>
-              <FrameworkList />
-            </ComboboxContent>
-          </Combobox>
+          <combobox.Context items={frameworks}>
+            <div mix={[inputGroup(), combobox.box()]}>
+              <input id={id} placeholder="Select a framework" mix={[inputGroup.control(), combobox.input()]} />
+              <div mix={inputGroup.addon({ align: 'inline-end' })}>
+                <button aria-label="Show suggestions" mix={combobox.toggle()} />
+              </div>
+            </div>
+            <combobox.Portal>
+              <div mix={combobox.content()}>
+                <div mix={combobox.empty()}>No items found.</div>
+                <div mix={combobox.list()}>
+                  {frameworks.map((framework) => (
+                    <div key={framework} mix={combobox.item(framework)}>
+                      {framework}
+                    </div>
+                  ))}
+                </div>
+                <div mix={combobox.status()} />
+              </div>
+            </combobox.Portal>
+            <select mix={combobox.hiddenInput()}>
+              <combobox.Options />
+            </select>
+          </combobox.Context>
         </div>
         <div mix={dialog.footer()}>
           <button mix={[button({ variant: 'outline' }), dialog.close()]}>Cancel</button>
@@ -647,13 +853,34 @@ const otherItems = [
 export const ComboboxWithOtherInputs = clientEntry(import.meta.url, function ComboboxWithOtherInputs() {
   return () => (
     <div mix={rowStyles}>
-      <Combobox items={frameworks}>
-        <ComboboxInput aria-label="Framework, combobox" placeholder="Select a framework" mix={otherWidth} />
-        <ComboboxContent>
-          <ComboboxEmpty>No items found.</ComboboxEmpty>
-          <FrameworkList />
-        </ComboboxContent>
-      </Combobox>
+      <combobox.Context items={frameworks}>
+        <div mix={[inputGroup(), combobox.box(), otherWidth]}>
+          <input
+            aria-label="Framework, combobox"
+            placeholder="Select a framework"
+            mix={[inputGroup.control(), combobox.input()]}
+          />
+          <div mix={inputGroup.addon({ align: 'inline-end' })}>
+            <button aria-label="Show suggestions" mix={combobox.toggle()} />
+          </div>
+        </div>
+        <combobox.Portal>
+          <div mix={combobox.content()}>
+            <div mix={combobox.empty()}>No items found.</div>
+            <div mix={combobox.list()}>
+              {frameworks.map((framework) => (
+                <div key={framework} mix={combobox.item(framework)}>
+                  {framework}
+                </div>
+              ))}
+            </div>
+            <div mix={combobox.status()} />
+          </div>
+        </combobox.Portal>
+        <select mix={combobox.hiddenInput()}>
+          <combobox.Options />
+        </select>
+      </combobox.Context>
       <select.Context>
         <button aria-label="Framework, select" mix={[select.trigger(), otherWidth]}>
           <span mix={select.value()} />
@@ -690,16 +917,39 @@ export const ComboboxWithOtherInputs = clientEntry(import.meta.url, function Com
   )
 })
 
+const unavailable = ['Nuxt.js', 'Remix']
+
 /** Nuxt.js and Remix show, but can't be chosen. */
 export const ComboboxDisabledItems = clientEntry(import.meta.url, function ComboboxDisabledItems() {
   return () => (
-    <Combobox items={frameworks}>
-      <ComboboxInput aria-label="Framework, some disabled" placeholder="Select a framework" mix={fieldWidth} />
-      <ComboboxContent>
-        <ComboboxEmpty>No items found.</ComboboxEmpty>
-        <FrameworkList disabled={['Nuxt.js', 'Remix']} />
-      </ComboboxContent>
-    </Combobox>
+    <combobox.Context items={frameworks}>
+      <div mix={[inputGroup(), combobox.box(), fieldWidth]}>
+        <input
+          aria-label="Framework, some disabled"
+          placeholder="Select a framework"
+          mix={[inputGroup.control(), combobox.input()]}
+        />
+        <div mix={inputGroup.addon({ align: 'inline-end' })}>
+          <button aria-label="Show suggestions" mix={combobox.toggle()} />
+        </div>
+      </div>
+      <combobox.Portal>
+        <div mix={combobox.content()}>
+          <div mix={combobox.empty()}>No items found.</div>
+          <div mix={combobox.list()}>
+            {frameworks.map((framework) => (
+              <div key={framework} mix={combobox.item(framework, { disabled: unavailable.includes(framework) })}>
+                {framework}
+              </div>
+            ))}
+          </div>
+          <div mix={combobox.status()} />
+        </div>
+      </combobox.Portal>
+      <select mix={combobox.hiddenInput()}>
+        <combobox.Options />
+      </select>
+    </combobox.Context>
   )
 })
 
@@ -714,13 +964,34 @@ export const ComboboxControlled = clientEntry(import.meta.url, function Combobox
   return () => (
     <div mix={stackStyles}>
       <div mix={rowStyles}>
-        <Combobox items={frameworks} value={value} onValueChange={set}>
-          <ComboboxInput aria-label="Framework, controlled" placeholder="Select a framework" mix={fieldWidth} />
-          <ComboboxContent>
-            <ComboboxEmpty>No items found.</ComboboxEmpty>
-            <FrameworkList />
-          </ComboboxContent>
-        </Combobox>
+        <combobox.Context items={frameworks} value={value}>
+          <div mix={[inputGroup(), combobox.box(), fieldWidth]}>
+            <input
+              aria-label="Framework, controlled"
+              placeholder="Select a framework"
+              mix={[inputGroup.control(), combobox.input(), onComboboxChange(({ value }) => set(value))]}
+            />
+            <div mix={inputGroup.addon({ align: 'inline-end' })}>
+              <button aria-label="Show suggestions" mix={combobox.toggle()} />
+            </div>
+          </div>
+          <combobox.Portal>
+            <div mix={combobox.content()}>
+              <div mix={combobox.empty()}>No items found.</div>
+              <div mix={combobox.list()}>
+                {frameworks.map((framework) => (
+                  <div key={framework} mix={combobox.item(framework)}>
+                    {framework}
+                  </div>
+                ))}
+              </div>
+              <div mix={combobox.status()} />
+            </div>
+          </combobox.Portal>
+          <select mix={combobox.hiddenInput()}>
+            <combobox.Options />
+          </select>
+        </combobox.Context>
         <button mix={[button({ variant: 'outline' }), on('click', () => set(null))]}>Clear</button>
       </div>
       <p role="status" mix={statusStyles}>
@@ -772,18 +1043,18 @@ export const ComboboxAsync = clientEntry(import.meta.url, function ComboboxAsync
   let query = ''
   let id = `${handle.id}-reviewer`
 
-  function search(text: string, details: ComboboxInputValueChangeDetails) {
+  function search({ text, reason, signal }: ComboboxInputChangeEvent) {
     query = text.trim()
-    if (details.reason !== 'input-change' || query === '') {
+    if (reason !== 'input-change' || query === '') {
       searching = false
       void handle.update()
       return
     }
     searching = true
     void handle.update()
-    searchPeople(text, details.signal).then(
+    searchPeople(text, signal).then(
       (found) => {
-        if (details.signal.aborted) return
+        if (signal.aborted) return
         results = found
         searching = false
         void handle.update()
@@ -807,7 +1078,7 @@ export const ComboboxAsync = clientEntry(import.meta.url, function ComboboxAsync
         <label for={id} mix={field.label()}>
           Assign reviewer
         </label>
-        <Combobox
+        <combobox.Context
           name="reviewer"
           items={items}
           filter={null}
@@ -815,30 +1086,51 @@ export const ComboboxAsync = clientEntry(import.meta.url, function ComboboxAsync
           itemToStringLabel={(person: Person) => person.name}
           itemToStringValue={(person: Person) => person.id}
           isItemEqualToValue={(person: Person, value: Person) => person.id === value.id}
-          onValueChange={(person: Person | null) => {
-            selected = person
-            void handle.update()
-          }}
-          onInputValueChange={search}
         >
-          <ComboboxInput id={id} placeholder="e.g. Ada" showClear />
-          <ComboboxContent aria-busy={searching ? 'true' : undefined}>
-            <div mix={asyncStatusStyles}>
-              {searching ? <LoaderIcon /> : null}
-              {text}
+          <div mix={[inputGroup(), combobox.box()]}>
+            <input
+              id={id}
+              placeholder="e.g. Ada"
+              mix={[
+                inputGroup.control(),
+                combobox.input(),
+                onComboboxInputChange(search),
+                onComboboxChange(({ value }) => {
+                  selected = value
+                  void handle.update()
+                }),
+              ]}
+            />
+            <div mix={inputGroup.addon({ align: 'inline-end' })}>
+              <button aria-label="Clear" mix={combobox.clear()}>
+                <XIcon />
+              </button>
+              <button aria-label="Show suggestions" mix={combobox.toggle()} />
             </div>
-            <ComboboxList>
-              {(person: Person) => (
-                <ComboboxItem key={person.id} value={person}>
-                  <span mix={personStyles}>
-                    <span>{person.name}</span>
-                    <span mix={emailStyles}>{person.email}</span>
-                  </span>
-                </ComboboxItem>
-              )}
-            </ComboboxList>
-          </ComboboxContent>
-        </Combobox>
+          </div>
+          <combobox.Portal>
+            <div aria-busy={searching ? 'true' : undefined} mix={combobox.content()}>
+              <div mix={asyncStatusStyles}>
+                {searching ? <LoaderIcon /> : null}
+                {text}
+              </div>
+              <div mix={combobox.list()}>
+                {items.map((person) => (
+                  <div key={person.id} mix={combobox.item(person)}>
+                    <span mix={personStyles}>
+                      <span>{person.name}</span>
+                      <span mix={emailStyles}>{person.email}</span>
+                    </span>
+                  </div>
+                ))}
+              </div>
+              <div mix={combobox.status()} />
+            </div>
+          </combobox.Portal>
+          <select mix={combobox.hiddenInput()}>
+            <combobox.Options />
+          </select>
+        </combobox.Context>
       </div>
     )
   }

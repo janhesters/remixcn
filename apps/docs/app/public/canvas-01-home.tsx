@@ -25,14 +25,7 @@ import {
 } from '../../../../registry/ui/chart.tsx'
 import type { ChartConfig } from '../../../../registry/ui/chart.tsx'
 import { Checkbox } from '../../../../registry/ui/checkbox.tsx'
-import {
-  Combobox,
-  ComboboxContent,
-  ComboboxEmpty,
-  ComboboxInput,
-  ComboboxItem,
-  ComboboxList,
-} from '../../../../registry/ui/combobox.tsx'
+import { combobox, onComboboxChange } from '../../../../registry/ui/combobox.tsx'
 import {
   Empty,
   EmptyContent,
@@ -839,27 +832,42 @@ export function StockPerformance(handle: Handle<CanvasCardProps>) {
             <label for="c01-ticker-select" mix={field.label()}>
               Ticker
             </label>
-            <Combobox
-              items={tickers}
-              value={ticker}
-              onValueChange={(value) => {
-                if (value === null) return
-                ticker = value
-                void handle.update()
-              }}
-            >
-              <ComboboxInput id="c01-ticker-select" placeholder="Search ticker..." />
-              <ComboboxContent>
-                <ComboboxEmpty>No tickers found.</ComboboxEmpty>
-                <ComboboxList>
-                  {(item: string) => (
-                    <ComboboxItem key={item} value={item}>
-                      {item}
-                    </ComboboxItem>
-                  )}
-                </ComboboxList>
-              </ComboboxContent>
-            </Combobox>
+            <combobox.Context items={tickers} value={ticker}>
+              <div mix={[inputGroup(), combobox.box()]}>
+                <input
+                  id="c01-ticker-select"
+                  placeholder="Search ticker..."
+                  mix={[
+                    inputGroup.control(),
+                    combobox.input(),
+                    onComboboxChange(({ value }) => {
+                      if (value === null) return
+                      ticker = value
+                      void handle.update()
+                    }),
+                  ]}
+                />
+                <div mix={inputGroup.addon({ align: 'inline-end' })}>
+                  <button aria-label="Show suggestions" mix={combobox.toggle()} />
+                </div>
+              </div>
+              <combobox.Portal>
+                <div mix={combobox.content()}>
+                  <div mix={combobox.empty()}>No tickers found.</div>
+                  <div mix={combobox.list()}>
+                    {tickers.map((item) => (
+                      <div key={item} mix={combobox.item(item)}>
+                        {item}
+                      </div>
+                    ))}
+                  </div>
+                  <div mix={combobox.status()} />
+                </div>
+              </combobox.Portal>
+              <select mix={combobox.hiddenInput()}>
+                <combobox.Options />
+              </select>
+            </combobox.Context>
           </div>
         </div>
         {handle.props.style === 'sera' ? null : <div role="none" mix={separator()} />}
