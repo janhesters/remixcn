@@ -2,7 +2,7 @@
 
 The thread of a conversation with an agent. Each turn is an AI Message inside a Message Scroller. The person's message is the scroll anchor, so a new question settles near the top and the reply streams in under it. Below the thread sit Suggestions and a Prompt Input. It's an AI Elements pattern, a recipe of RemixCN's Message Scroller, AI Message, Prompt Input and Suggestion, and installs as `@remixcn/chat`.
 
-- Source: `registry/examples/chat.tsx`. Needs `registry/ui/message-scroller.tsx`, `registry/ui/message.tsx`, `registry/ui/bubble.tsx`, `registry/ui/attachment.tsx`, `registry/ui/button.tsx`, `registry/ui/empty.tsx`, `registry/ui/input-group.tsx`, `registry/ui/spinner.tsx`, `registry/ui/tooltip.tsx`, `registry/examples/ai-message.tsx`, `registry/examples/prompt-input.tsx`, `registry/examples/suggestion.tsx`, `registry/lib/icons.tsx`, `registry/lib/styles.ts` and what they need. `npx shadcn@latest add @remixcn/chat` installs all of them.
+- Source: `registry/examples/chat.tsx`. Needs `registry/ui/message-scroller.tsx`, `registry/ui/message.tsx`, `registry/ui/bubble.tsx`, `registry/ui/attachment.tsx`, `registry/ui/button.tsx`, `registry/ui/empty.tsx`, `registry/ui/input-group.tsx`, `registry/ui/spinner.tsx`, `registry/ui/tooltip.tsx`, `registry/examples/ai-message.tsx`, `registry/examples/model-selector.tsx`, `registry/examples/prompt-input.tsx`, `registry/examples/suggestion.tsx`, `registry/lib/icons.tsx`, `registry/lib/styles.ts` and what they need. `npx shadcn@latest add @remixcn/chat` installs all of them.
 - Example: `ChatDemo`, a scripted conversation in one client entry, in the same file. Run it with `bun run chat-examples` (http://localhost:4525/), and `bun run capture:chat-examples` writes the screenshots in `docs/images/chat/`.
 - Upstream: shadcn/ui's AI Elements [`chat.mdx`](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/chat.mdx), its [docs](https://ui.shadcn.com/docs/ai-elements/base/chat), and the [`chat-demo.tsx`](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/chat-demo.tsx) example.
 
@@ -48,7 +48,8 @@ Chat runs inside your client entry, as `ChatDemo` does. It isn't one itself: an 
 - `onStop()`: shows Stop in the field while the agent answers. Focus goes to the field once Stop goes away.
 - `onRetry(id)`, `onRate(rating, id)`, `onEdit(edit)`: AI Message's actions, whose events Chat hears on its root. Edit puts the question back in the field and focuses it. While the agent answers, every reply's Retry waits, focusable, so a retry never starts beside a running reply. A reply without text, such as one stopped before its first chunk, offers Retry alone: it has nothing to copy or rate.
 - `suggestions`: prompts above the field, sent in one press. They stay focusable but do nothing while the agent answers.
-- `action`, `accept`, `multiple`, `placeholder`, `promptLabels`, `children`: passed to Prompt Input. `children` are your controls in the field, such as the Model Selector menus.
+- `action`, `accept`, `multiple`, `placeholder`: the field's form, file input and textarea take them. `children` are your controls in the field, such as the Model Selector menus.
+- `promptLabels`: your own words for the field, `ChatPromptLabels`: `message`, `attach`, `send`, `remove(fileName)`, `attached(count)` and `files`.
 - `defaultScrollPosition`: Message Scroller's, the end by default.
 - `labels`, `messageLabels`: your own words for Chat's text, and for the messages' actions and code blocks. `chatLabels` and `chatMessageLabels` hold the defaults.
 
@@ -79,7 +80,7 @@ Stop's square and the empty conversation's dashed bubble.
 | Reasoning and tool rows in a `Trace` | Not shipped | Compose Trace, Reasoning or Tool in your own rows |
 | `motion` entry animations | Not shipped | The scroller's own scroll behavior, which reduced motion respects |
 | `Empty` with `MessageCircleDashedIcon` | `Empty` with `ChatEmptyIcon` | |
-| `InputGroupTextarea` with a `+` menu and a send button | `PromptInput`, with `Suggestions` above | Native form, files, Stop while answering |
+| `InputGroupTextarea` with a `+` menu and a send button | A form with the `promptInput` mixins, with `Suggestions` above | Native form, files, Stop while answering |
 | `canSend` is false while `busy`, so Send is off | `sendDisabled` while the agent answers | Enter still reaches Chat, which says why in a status |
 | No actions on the thread's replies; the Message page's Copy, ratings and Retry | AI Message's actions on each reply | Retry waits while any reply streams; a reply without text offers Retry alone |
 | `useChat` and `createChat` | Your `messages`, `status` and callbacks | `ChatDemo` scripts its turns with timers |

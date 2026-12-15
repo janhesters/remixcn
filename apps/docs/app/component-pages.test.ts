@@ -9,6 +9,7 @@ import { describe, it } from 'remix/test'
 
 import * as dialogExamples from '../../../registry/examples/dialog-example.tsx'
 import * as formExamples from '../../../registry/examples/form.tsx'
+import { PromptInputSubmitEvent } from '../../../registry/lib/prompt-input-mixins.ts'
 import { readRegistryItems } from '../../../scripts/registry-manifest.ts'
 import { arrangeExamples, componentPage } from './component-page.tsx'
 import { pages, searchEntries } from './pages.ts'
@@ -615,6 +616,37 @@ describe('the component pages', () => {
     await format(usage, { filepath: 'usage.tsx' }).catch((error: Error) => {
       throw new Error(`Model Selector's usage doesn't parse: ${error.message.split('\n')[0]}`)
     })
+  })
+
+  it("show Prompt Input's roles on the caller's own form, as TSX that parses", async () => {
+    let usage = componentPages.find((page) => page.reference!.name === 'prompt-input')!.reference!.usage
+    assert.ok(usage.includes('promptInput(),') && usage.includes('promptInput.remove(file)'), usage)
+    await format(usage, { filepath: 'usage.tsx' }).catch((error: Error) => {
+      throw new Error(`Prompt Input's usage doesn't parse: ${error.message.split('\n')[0]}`)
+    })
+  })
+
+  it("list the fields of Prompt Input's submit event as the event carries them", async () => {
+    let page = componentPages.find((page) => page.reference!.name === 'prompt-input')!
+    let html = await renderToString(jsx(page.Content, {}))
+    let table = html.slice(html.indexOf('aria-label="PromptInputSubmitEvent fields"'))
+    let rows = table
+      .slice(0, table.indexOf('</table>'))
+      .match(/<tr[\s\S]*?<\/tr>/g)!
+      .slice(1)
+    let fields = rows.map((row) => row.match(/<code[^>]*>([^<]+)<\/code>/)![1])
+
+    let event = new PromptInputSubmitEvent(
+      'Hi',
+      [],
+      () => new FormData(),
+      () => {},
+    )
+    assert.deepEqual(fields, ['text', 'files', 'formData', 'clear'])
+    assert.ok(
+      fields.every((field) => field! in event),
+      'the event lacks a field the page lists',
+    )
   })
 
   it('are found in the search by their exports', () => {

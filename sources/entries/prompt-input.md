@@ -1,0 +1,3 @@
+| RemixCN file | Upstream | What changed |
+| --- | --- | --- |
+| `registry/examples/prompt-input.tsx` | At the shadcn/ui commit: `apps/v4/content/docs/ai-elements/base/prompt-input.mdx` and `apps/v4/examples/base/prompt-input-demo.tsx` | Exposes `promptInput`, its roles and its events from `registry/lib/prompt-input-mixins.ts`, which holds the port (#1240). The examples compose the demo's field on their own form with RemixCN's Input Group, Attachment, Button and Model Selector, and hold the files. One hears `onPromptInputSubmit()` in place of the AI SDK call, the other posts natively with `pending()`. Adds its own plus and file icons and a status with the count of files. `docs/components/prompt-input.md` maps every part. |

@@ -32,6 +32,7 @@ import { usage as messageUsage } from '../apps/docs/app/content/ai-elements/ai-m
 import { usage as contextUsage } from '../apps/docs/app/content/ai-elements/context.tsx'
 import { usage as citationUsage } from '../apps/docs/app/content/ai-elements/inline-citation.tsx'
 import { usage as modelSelectorUsage } from '../apps/docs/app/content/ai-elements/model-selector.tsx'
+import { usage as promptInputUsage } from '../apps/docs/app/content/ai-elements/prompt-input.tsx'
 import { usage as formUsage } from '../apps/docs/app/content/components/form.tsx'
 import { snippets as formsGuide } from '../apps/docs/app/content/forms.tsx'
 import { mixinRows, snippets as mixinsGuide } from '../apps/docs/app/content/mixins.tsx'
@@ -1065,12 +1066,16 @@ describe('the packed remixcn executable', () => {
           'components/ui/progress.tsx',
           'lib/context-mixins.ts',
           'lib/model-selector-mixins.ts',
+          'lib/navigation.ts',
+          'lib/prompt-input-mixins.ts',
+          'lib/state.ts',
         ]) {
           assert.ok(added.stdout.includes(`app/ui/public/${file}`), added.stdout)
         }
         let prompt = readFileSync(join(app, 'app/ui/public/components/prompt-input.tsx'), 'utf8')
         assert.match(prompt, /from '\.\/model-selector\.tsx'/)
         assert.match(prompt, /from '\.\/ui\/attachment\.tsx'/)
+        assert.match(prompt, /from '\.\.\/lib\/prompt-input-mixins\.ts'/)
 
         mkdirSync(join(app, 'app/actions'), { recursive: true })
         writeFileSync(
@@ -1130,6 +1135,20 @@ describe('the packed remixcn executable', () => {
             '',
           ].join('\n'),
         )
+        // The page's and the guide's usage.
+        assert.equal(guideUsage('prompt-input'), withoutInstallNote(promptInputUsage))
+        writeFileSync(join(app, 'app/ui/public/composer.tsx'), installedUsage(promptInputUsage))
+        writeFileSync(
+          join(app, 'app/actions/render-composer.tsx'),
+          [
+            "import { renderToString } from 'remix/component/server'",
+            '',
+            "import { Composer } from '../ui/public/composer.tsx'",
+            '',
+            'process.stdout.write(await renderToString(<Composer action="/messages" />))',
+            '',
+          ].join('\n'),
+        )
         typecheck(app)
 
         let used = await runNode(['--import', 'remix/node-tsx', 'app/actions/render-context.tsx'], app)
@@ -1148,11 +1167,18 @@ describe('the packed remixcn executable', () => {
         assert.match(chosen, /role="menuitemradio" value="claude-sonnet-4-5" aria-checked="true"/)
         assert.match(fallback, /<input type="hidden" name="model" value="gpt-5"/)
 
+        let composer = await runNode(['--import', 'remix/node-tsx', 'app/actions/render-composer.tsx'], app)
+        assert.equal(composer.status, 0, composer.stderr)
+        assert.match(
+          composer.stdout,
+          /<form\b(?=[^>]*method="post")(?=[^>]*action="\/messages")(?=[^>]*enctype="multipart\/form-data")/,
+        )
+
         let rendered = await runNode(['--import', 'remix/node-tsx', 'app/actions/render.tsx'], app)
         assert.equal(rendered.status, 0, rendered.stderr)
         assert.match(rendered.stdout, />8% context</)
         assert.match(rendered.stdout, /<input type="hidden" name="model" value="gpt-5"/)
-        assert.match(rendered.stdout, /<input id="[^"]+" type="file" name="files" multiple/)
+        assert.match(rendered.stdout, /<input type="file" name="files" multiple[^>]* id="[^"]+"/)
 
         let assets = createAssetServer({
           basePath: '/assets',
