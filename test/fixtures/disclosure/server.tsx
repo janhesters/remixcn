@@ -1,7 +1,8 @@
 // Serves the Accordion, Collapsible, Tabs and Pagination examples the way a
 // Remix app would: the page through the render middleware, which resolves
 // client entries, and the stylesheet and browser modules through Remix's
-// asset server. ?page=N picks the current page of the Pagination example.
+// asset server. ?page=N picks the current page of the Pagination example, and
+// ?tab= the panel of the link tabs.
 // Run `bun run disclosure-examples`.
 import * as http from 'node:http'
 import { fileURLToPath } from 'node:url'
@@ -33,9 +34,15 @@ export async function createDisclosureExamples() {
 
   let router = createRouter({ middleware: [render({ assets })] })
   router.get('/', (context) => {
-    let page = Number(new URL(context.request.url).searchParams.get('page') ?? 2)
+    let query = new URL(context.request.url).searchParams
+    let page = Number(query.get('page') ?? 2)
     return context.render(
-      <DisclosureExamples stylesheets={hrefs} script={script} page={Number.isInteger(page) ? page : 2} />,
+      <DisclosureExamples
+        stylesheets={hrefs}
+        script={script}
+        page={Number.isInteger(page) ? page : 2}
+        tab={query.get('tab') ?? 'open'}
+      />,
     )
   })
   router.get(

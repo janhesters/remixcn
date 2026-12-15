@@ -40,9 +40,9 @@ import {
   TabsWithIcons,
 } from '../../../registry/examples/tabs-example.tsx'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '#remixcn/ui/accordion.tsx'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '#remixcn/ui/tabs.tsx'
+import { tabs } from '#remixcn/ui/tabs.tsx'
 
-import { AccordionHorizontal } from './islands.tsx'
+import { AccordionHorizontal, TabsLinks } from './islands.tsx'
 
 interface ScriptEntry {
   href: string
@@ -211,19 +211,23 @@ function ServerOnly() {
           <AccordionContent>Bank transfer and card.</AccordionContent>
         </AccordionItem>
       </Accordion>
-      <Tabs defaultValue="summary">
-        <TabsList aria-label="Statement">
-          <TabsTrigger value="summary">Summary</TabsTrigger>
-          <TabsTrigger value="lines">Lines</TabsTrigger>
-        </TabsList>
-        <TabsContent value="summary">Three invoices, 1,240.00 EUR.</TabsContent>
-        <TabsContent value="lines">INV-0040, INV-0041 and INV-0042.</TabsContent>
-      </Tabs>
+      <tabs.Context defaultValue="summary">
+        <div mix={tabs.root()}>
+          <div aria-label="Statement" mix={tabs.list()}>
+            <button mix={tabs.tab({ value: 'summary' })}>Summary</button>
+            <button mix={tabs.tab({ value: 'lines' })}>Lines</button>
+          </div>
+          <div mix={tabs.panel({ value: 'summary' })}>Three invoices, 1,240.00 EUR.</div>
+          <div mix={tabs.panel({ value: 'lines' })}>INV-0040, INV-0041 and INV-0042.</div>
+        </div>
+      </tabs.Context>
     </div>
   )
 }
 
-export function DisclosureExamples(handle: Handle<{ stylesheets: string[]; script: ScriptEntry; page: number }>) {
+export function DisclosureExamples(
+  handle: Handle<{ stylesheets: string[]; script: ScriptEntry; page: number; tab: string }>,
+) {
   return () => (
     <Document
       title="RemixCN Accordion, Collapsible, Tabs and Pagination examples"
@@ -318,6 +322,9 @@ export function DisclosureExamples(handle: Handle<{ stylesheets: string[]; scrip
             </Example>
             <Example title="Automatic" description="The arrow keys select as they move.">
               <TabsAutomatic />
+            </Example>
+            <Example title="Links" description="Links to ?tab=. Without JavaScript, the server picks the panel.">
+              <TabsLinks value={handle.props.tab} />
             </Example>
           </div>
         </Section>

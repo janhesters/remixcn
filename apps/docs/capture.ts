@@ -691,7 +691,7 @@ const createShots: Shot[] = [
       if (mode) await dialog.getByRole('radio', { name: new RegExp(`^${mode}`) }).check()
       // Fonts only shows its command, with the steps that download the font files.
       if (mode === 'Fonts only') {
-        let command = dialog.locator('[data-get-code-command]')
+        let command = dialog.locator('[data-get-code-command="existing-project"]')
         await command.scrollIntoViewIfNeeded()
         await command.evaluate((pane) => {
           let walker = document.createTreeWalker(pane, NodeFilter.SHOW_TEXT)

@@ -8,7 +8,7 @@ import type { Handle } from 'remix/component'
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { card } from '#remixcn/ui/card.tsx'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '#remixcn/ui/tabs.tsx'
+import { tabs } from '#remixcn/ui/tabs.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const panelBox = css({
@@ -143,26 +143,28 @@ function SectionTabs(handle: Handle<{ sections: Section[]; label: string; dir?: 
   return () => {
     let { sections, label, dir, lang } = handle.props
     return (
-      <Tabs defaultValue="overview" dir={dir} lang={lang} mix={dir ? rtlWidth : demoWidth}>
-        <TabsList aria-label={label}>
+      <tabs.Context defaultValue="overview">
+        <div dir={dir} lang={lang} mix={[tabs.root(), dir ? rtlWidth : demoWidth]}>
+          <div aria-label={label} mix={tabs.list()}>
+            {sections.map((section) => (
+              <button key={section.value} mix={tabs.tab({ value: section.value })}>
+                {section.label}
+              </button>
+            ))}
+          </div>
           {sections.map((section) => (
-            <TabsTrigger key={section.value} value={section.value}>
-              {section.label}
-            </TabsTrigger>
-          ))}
-        </TabsList>
-        {sections.map((section) => (
-          <TabsContent key={section.value} value={section.value}>
-            <div mix={card()}>
-              <div mix={card.header()}>
-                <div mix={card.title()}>{section.title}</div>
-                <div mix={card.description()}>{section.description}</div>
+            <div key={section.value} mix={tabs.panel({ value: section.value })}>
+              <div mix={card()}>
+                <div mix={card.header()}>
+                  <div mix={card.title()}>{section.title}</div>
+                  <div mix={card.description()}>{section.description}</div>
+                </div>
+                <div mix={[card.content(), cardText]}>{section.content}</div>
               </div>
-              <div mix={[card.content(), cardText]}>{section.content}</div>
             </div>
-          </TabsContent>
-        ))}
-      </Tabs>
+          ))}
+        </div>
+      </tabs.Context>
     )
   }
 }
@@ -175,58 +177,66 @@ export const TabsDemo = clientEntry(import.meta.url, function TabsDemo() {
 /** The line variant underlines the selected tab. */
 export const TabsLine = clientEntry(import.meta.url, function TabsLine() {
   return () => (
-    <Tabs defaultValue="overview">
-      <TabsList variant="line" aria-label="Project">
-        <TabsTrigger value="overview">Overview</TabsTrigger>
-        <TabsTrigger value="analytics">Analytics</TabsTrigger>
-        <TabsTrigger value="reports">Reports</TabsTrigger>
-      </TabsList>
-    </Tabs>
+    <tabs.Context defaultValue="overview">
+      <div mix={tabs.root()}>
+        <div aria-label="Project" mix={tabs.list({ variant: 'line' })}>
+          <button mix={tabs.tab({ value: 'overview' })}>Overview</button>
+          <button mix={tabs.tab({ value: 'analytics' })}>Analytics</button>
+          <button mix={tabs.tab({ value: 'reports' })}>Reports</button>
+        </div>
+      </div>
+    </tabs.Context>
   )
 })
 
 /** Tabs in a column. Up and down move between them. */
 export const TabsVertical = clientEntry(import.meta.url, function TabsVertical() {
   return () => (
-    <Tabs defaultValue="account" orientation="vertical">
-      <TabsList aria-label="Settings">
-        <TabsTrigger value="account">Account</TabsTrigger>
-        <TabsTrigger value="password">Password</TabsTrigger>
-        <TabsTrigger value="notifications">Notifications</TabsTrigger>
-      </TabsList>
-    </Tabs>
+    <tabs.Context defaultValue="account" orientation="vertical">
+      <div mix={tabs.root()}>
+        <div aria-label="Settings" mix={tabs.list()}>
+          <button mix={tabs.tab({ value: 'account' })}>Account</button>
+          <button mix={tabs.tab({ value: 'password' })}>Password</button>
+          <button mix={tabs.tab({ value: 'notifications' })}>Notifications</button>
+        </div>
+      </div>
+    </tabs.Context>
   )
 })
 
 /** A disabled tab can't be selected, and the arrow keys skip it. */
 export const TabsDisabled = clientEntry(import.meta.url, function TabsDisabled() {
   return () => (
-    <Tabs defaultValue="home">
-      <TabsList aria-label="Pages">
-        <TabsTrigger value="home">Home</TabsTrigger>
-        <TabsTrigger value="settings" disabled>
-          Disabled
-        </TabsTrigger>
-      </TabsList>
-    </Tabs>
+    <tabs.Context defaultValue="home">
+      <div mix={tabs.root()}>
+        <div aria-label="Pages" mix={tabs.list()}>
+          <button mix={tabs.tab({ value: 'home' })}>Home</button>
+          <button disabled mix={tabs.tab({ value: 'settings' })}>
+            Disabled
+          </button>
+        </div>
+      </div>
+    </tabs.Context>
   )
 })
 
 /** Icons before the labels. */
 export const TabsWithIcons = clientEntry(import.meta.url, function TabsWithIcons() {
   return () => (
-    <Tabs defaultValue="preview">
-      <TabsList aria-label="View">
-        <TabsTrigger value="preview">
-          <WindowIcon />
-          Preview
-        </TabsTrigger>
-        <TabsTrigger value="code">
-          <CodeIcon />
-          Code
-        </TabsTrigger>
-      </TabsList>
-    </Tabs>
+    <tabs.Context defaultValue="preview">
+      <div mix={tabs.root()}>
+        <div aria-label="View" mix={tabs.list()}>
+          <button mix={tabs.tab({ value: 'preview' })}>
+            <WindowIcon />
+            Preview
+          </button>
+          <button mix={tabs.tab({ value: 'code' })}>
+            <CodeIcon />
+            Code
+          </button>
+        </div>
+      </div>
+    </tabs.Context>
   )
 })
 
@@ -238,19 +248,21 @@ export const TabsRtl = clientEntry(import.meta.url, function TabsRtl() {
 /** Icon-only tabs, each named with aria-label. */
 export const TabsIconOnly = clientEntry(import.meta.url, function TabsIconOnly() {
   return () => (
-    <Tabs defaultValue="home">
-      <TabsList aria-label="Navigation">
-        <TabsTrigger value="home" aria-label="Home">
-          <HomeIcon />
-        </TabsTrigger>
-        <TabsTrigger value="search" aria-label="Search">
-          <SearchIcon />
-        </TabsTrigger>
-        <TabsTrigger value="settings" aria-label="Settings">
-          <SettingsIcon />
-        </TabsTrigger>
-      </TabsList>
-    </Tabs>
+    <tabs.Context defaultValue="home">
+      <div mix={tabs.root()}>
+        <div aria-label="Navigation" mix={tabs.list()}>
+          <button aria-label="Home" mix={tabs.tab({ value: 'home' })}>
+            <HomeIcon />
+          </button>
+          <button aria-label="Search" mix={tabs.tab({ value: 'search' })}>
+            <SearchIcon />
+          </button>
+          <button aria-label="Settings" mix={tabs.tab({ value: 'settings' })}>
+            <SettingsIcon />
+          </button>
+        </div>
+      </div>
+    </tabs.Context>
   )
 })
 
@@ -260,17 +272,19 @@ export const TabsIconOnly = clientEntry(import.meta.url, function TabsIconOnly()
  */
 export const TabsAutomatic = clientEntry(import.meta.url, function TabsAutomatic() {
   return () => (
-    <Tabs defaultValue="open">
-      <TabsList aria-label="Invoice status" activateOnFocus>
-        <TabsTrigger value="open">Open</TabsTrigger>
-        <TabsTrigger value="paid">Paid</TabsTrigger>
-        <TabsTrigger value="overdue">Overdue</TabsTrigger>
-      </TabsList>
-      <div mix={panelBox}>
-        <TabsContent value="open">12 open invoices, 4,830.00 EUR in total.</TabsContent>
-        <TabsContent value="paid">38 invoices paid this month.</TabsContent>
-        <TabsContent value="overdue">3 invoices are overdue.</TabsContent>
+    <tabs.Context defaultValue="open">
+      <div mix={tabs.root()}>
+        <div aria-label="Invoice status" mix={tabs.list({ activateOnFocus: true })}>
+          <button mix={tabs.tab({ value: 'open' })}>Open</button>
+          <button mix={tabs.tab({ value: 'paid' })}>Paid</button>
+          <button mix={tabs.tab({ value: 'overdue' })}>Overdue</button>
+        </div>
+        <div mix={panelBox}>
+          <p mix={tabs.panel({ value: 'open' })}>12 open invoices, 4,830.00 EUR in total.</p>
+          <p mix={tabs.panel({ value: 'paid' })}>38 invoices paid this month.</p>
+          <p mix={tabs.panel({ value: 'overdue' })}>3 invoices are overdue.</p>
+        </div>
       </div>
-    </Tabs>
+    </tabs.Context>
   )
 })

@@ -383,6 +383,40 @@ describe('Accordion, Collapsible, Tabs and Pagination examples', () => {
     assert.notEqual(await focusedText(page), 'Previous', 'a turned-off link takes no focus')
   })
 
+  it('follow link tabs to ?tab= without JavaScript, and keep a link tab whose change a listener cancels', async (t) => {
+    let { page, newPage } = await open(t)
+    let staticPage = await withoutJavaScript(newPage)
+    let shown = (current: Page, text: string) => example(current, 'Links').getByText(text).waitFor()
+    let selected = (current: Page) =>
+      example(current, 'Links').locator('[role="tab"][aria-selected="true"]').textContent()
+
+    // Without JavaScript the browser follows each link and the server picks the panel, Archived too.
+    await shown(staticPage, '12 open invoices.')
+    assert.equal(await selected(staticPage), 'Open')
+    await example(staticPage, 'Links').getByRole('tab', { name: 'Paid' }).click()
+    await staticPage.waitForURL((url) => url.search === '?tab=paid')
+    await shown(staticPage, '48 paid invoices.')
+    assert.equal(await selected(staticPage), 'Paid')
+    assert.equal(await example(staticPage, 'Links').getByText('12 open invoices.').isVisible(), false)
+    await example(staticPage, 'Links').getByRole('tab', { name: 'Archived' }).click()
+    await staticPage.waitForURL((url) => url.search === '?tab=archived')
+    await shown(staticPage, '3 archived invoices.')
+
+    // Once hydrated, Enter follows the link, which Remix's runtime opens in place, so the page stays hydrated.
+    await example(page, 'Links').getByRole('tab', { name: 'Paid' }).focus()
+    await page.keyboard.press('Enter')
+    await page.waitForURL((url) => url.search === '?tab=paid')
+    await shown(page, '48 paid invoices.')
+    assert.equal(await selected(page), 'Paid')
+
+    // A cancelled change keeps the tab, its panel and the address.
+    await example(page, 'Links').getByRole('tab', { name: 'Archived' }).click()
+    await example(page, 'Links').getByRole('status').getByText('Archived invoices stay closed in this demo.').waitFor()
+    assert.equal(new URL(page.url()).search, '?tab=paid')
+    assert.equal(await selected(page), 'Paid')
+    assert.equal(await example(page, 'Links').getByText('3 archived invoices.').isVisible(), false)
+  })
+
   it('draw the arrows of Previous and Next from their own CSS, and show only the arrows at a phone width', async (t) => {
     let { page, newPage } = await open(t)
     let staticPage = await withoutJavaScript(newPage)

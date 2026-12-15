@@ -17,7 +17,7 @@ import { button } from '../../../../registry/ui/button.tsx'
 import { dialog, onDialogChange } from '../../../../registry/ui/dialog.tsx'
 import { field } from '../../../../registry/ui/field.tsx'
 import { radio, radioGroup } from '../../../../registry/ui/radio-group.tsx'
-import { Tabs, TabsContent, TabsList, TabsTrigger, tabsChangeType } from '../../../../registry/ui/tabs.tsx'
+import { onTabsChange, tabs } from '../../../../registry/ui/tabs.tsx'
 import {
   applyModes,
   getCodeOutput,
@@ -189,7 +189,7 @@ export function GetCodeDialog(handle: Handle<GetCodeDialogProps>) {
   let copied: CopyTarget | undefined
   let copiedTimer: ReturnType<typeof setTimeout> | undefined
   let notice: { kind: 'info' | 'error'; text: string } | undefined
-  let panes = new Map<CopyTarget, HTMLElement>()
+  let panes = new Map<string, HTMLElement>()
   /** Counts every change of what the dialog shows, so a copy that ends after one reports nothing. */
   let shown = 0
   /** The preset the dialog showed last. Back or Forward can change it while the dialog stays open. */
@@ -205,9 +205,11 @@ export function GetCodeDialog(handle: Handle<GetCodeDialogProps>) {
     notice = undefined
   }
 
+  let paneKey = (target: CopyTarget, variant?: string) => (variant === undefined ? target : `${target}:${variant}`)
+
   /** Selects the copied text, so a refused clipboard leaves the keyboard's copy to the visitor. */
   let selectPane = (target: CopyTarget) => {
-    let pane = panes.get(target)
+    let pane = panes.get(target === 'new-project' ? paneKey(target, manager) : target)
     let selection = pane?.ownerDocument.getSelection()
     if (!pane || !selection) return
     let range = pane.ownerDocument.createRange()
@@ -247,11 +249,12 @@ export function GetCodeDialog(handle: Handle<GetCodeDialogProps>) {
     void handle.update()
   }
 
-  let keepPane = (target: CopyTarget) =>
+  let keepPane = (target: CopyTarget, variant?: string) =>
     ref<HTMLElement>((node, signal) => {
-      panes.set(target, node)
+      let key = paneKey(target, variant)
+      panes.set(key, node)
       signal.addEventListener('abort', () => {
-        if (panes.get(target) === node) panes.delete(target)
+        if (panes.get(key) === node) panes.delete(key)
       })
     })
 
@@ -350,174 +353,182 @@ export function GetCodeDialog(handle: Handle<GetCodeDialogProps>) {
               Start an app with preset {output.code}, apply it to your app, or copy its theme.
             </p>
           </div>
-          <Tabs
-            value={tab}
-            mix={[
-              styles.tabs,
-              on<HTMLDivElement, typeof tabsChangeType>(tabsChangeType, (event) => {
-                let next = getCodeTabs.find((option) => option.value === event.value)?.value
-                if (event.defaultPrevented || !next) return
-                change(() => (tab = next))
-              }),
-            ]}
-          >
-            <TabsList aria-label="Project type" mix={styles.tabList}>
-              {getCodeTabs.map((option) => (
-                <TabsTrigger key={option.value} value={option.value}>
-                  {option.title}
-                </TabsTrigger>
-              ))}
-            </TabsList>
-
-            <TabsContent value="new-project" tabindex={-1} mix={styles.panel} data-get-code-panel="new-project">
-              <p mix={field.description()}>
-                Run these in the folder you keep your projects in. They start a Remix 3 app, set it up for shadcn's CLI
-                as the <a href={setup.guide}>installation guide</a> shows, add the theme and the preset's icons, and
-                write its fonts and theme.
-              </p>
-              <Tabs
-                value={current.id}
-                mix={[
-                  styles.pane,
-                  on<HTMLDivElement, typeof tabsChangeType>(tabsChangeType, (event) => {
-                    event.stopPropagation()
-                    let next = packageManagers.find((option) => option.id === event.value)?.id
-                    if (event.defaultPrevented || !next) return
-                    change(() => (manager = next))
-                  }),
-                ]}
-              >
-                <div mix={styles.paneHead}>
-                  <TabsList variant="line" aria-label="Package manager" mix={styles.managers}>
-                    {output.newProject.map((command) => (
-                      <TabsTrigger key={command.id} value={command.id}>
-                        {command.label}
-                      </TabsTrigger>
-                    ))}
-                  </TabsList>
-                  <CopyIconButton
-                    target="new-project"
-                    label={`Copy the ${current.label} commands`}
-                    onCopy={copyNewProject}
-                  />
-                </div>
-                {output.newProject.map((command) => (
-                  <TabsContent key={command.id} value={command.id} tabindex={-1}>
-                    <pre
-                      mix={[styles.code, keepPane('new-project')]}
-                      tabIndex={0}
-                      aria-label={`${command.label} commands`}
-                      data-get-code-command="new-project"
-                      data-wrap=""
-                      data-tall=""
-                    >
-                      {command.code}
-                    </pre>
-                  </TabsContent>
-                ))}
-              </Tabs>
-              <button data-get-code-copy="new-project" mix={[button(), styles.copy, on('click', copyNewProject)]}>
-                {copyLabel('new-project', 'Copy Commands')}
-              </button>
-              <p mix={field.description()}>Then link the stylesheets in the app's document, the theme's first:</p>
-              {linksPane('new-project-links', newLinks, copyNewLinks)}
-              {iconsNote}
-              {status}
-            </TabsContent>
-
-            <TabsContent
-              value="existing-project"
-              tabindex={-1}
-              mix={styles.panel}
-              data-get-code-panel="existing-project"
+          <tabs.Context value={tab}>
+            <div
+              mix={[
+                tabs.root(),
+                styles.tabs,
+                onTabsChange((event) => {
+                  let next = getCodeTabs.find((option) => option.value === event.value)?.value
+                  if (event.defaultPrevented || !next) return
+                  change(() => (tab = next))
+                }),
+              ]}
             >
-              <fieldset mix={field.set()}>
-                <legend mix={field.legend({ variant: 'label' })}>Apply Preset</legend>
-                <p mix={field.description()}>Pick which parts of the preset to apply.</p>
-                <ApplyModes initial={mode} onChange={(next) => change(() => (mode = next))} />
-              </fieldset>
-              <p mix={field.description()}>
-                Run these in the root of an app set up for shadcn's CLI as the{' '}
-                <a href={setup.guide}>installation guide</a> shows. They write {written.join(' and ')}
-                {mode === 'theme' ? '' : ', with the font files and their licenses under remixcn/presets/'}.
-              </p>
-              <p data-get-code-keep="" mix={field.description()}>
-                When your app already has one of these files with other content, they ask before replacing it: answer y
-                to take the preset's, or anything else to keep yours.
-              </p>
-              {mode === 'theme' ? null : (
-                <p data-get-code-fonts="" mix={field.description()}>
-                  Once you take its fonts.css, your app loads this preset's faces, also one an earlier preset installed.
-                  A face the preset drops stops loading, and its file stays under remixcn/presets/ until you delete it.
-                </p>
-              )}
-              {mode === 'full' ? (
-                <p data-get-code-replace="" mix={field.description()}>
-                  Your app has its own icons.tsx, so shadcn asks whether to overwrite {output.icons}.tsx, the preset's
-                  drawing of it: answer y to take the preset's icons, or n to keep yours.
-                </p>
-              ) : null}
-              <div mix={styles.pane}>
-                <div mix={styles.paneHead}>
-                  <span mix={styles.paneTitle}>Terminal</span>
-                  <CopyIconButton
-                    target="existing-project"
-                    label={`Copy the ${modeTitle.toLowerCase()} commands`}
-                    onCopy={copyApply}
-                  />
-                </div>
-                <pre
-                  mix={[styles.code, keepPane('existing-project')]}
-                  tabIndex={0}
-                  aria-label={`${modeTitle} commands`}
-                  data-get-code-command="existing-project"
-                  data-wrap=""
-                  data-tall=""
-                >
-                  {applied}
-                </pre>
+              <div aria-label="Project type" mix={[tabs.list(), styles.tabList]}>
+                {getCodeTabs.map((option) => (
+                  <button key={option.value} mix={tabs.tab({ value: option.value })}>
+                    {option.title}
+                  </button>
+                ))}
               </div>
-              <button data-get-code-copy="existing-project" mix={[button(), styles.copy, on('click', copyApply)]}>
-                {copyLabel('existing-project', 'Copy Commands')}
-              </button>
-              <p mix={field.description()}>Then link what they wrote right after the theme's stylesheet:</p>
-              {linksPane('existing-project-links', appliedLinks, copyAppliedLinks)}
-              {mode === 'full' ? iconsNote : null}
-              {status}
-            </TabsContent>
 
-            <TabsContent value="theme" tabindex={-1} mix={styles.panel} data-get-code-panel="theme">
-              <fieldset mix={field.set()}>
-                <legend mix={field.legend({ variant: 'label' })}>Theme Tokens</legend>
+              <div
+                tabindex={-1}
+                data-get-code-panel="new-project"
+                mix={[tabs.panel({ value: 'new-project' }), styles.panel]}
+              >
                 <p mix={field.description()}>
-                  Copy the CSS variables for this preset into a stylesheet your app links last: after theme.css, and
-                  after {presetStyleSheets.theme} and {presetStyleSheets.font} when Get Code wrote them, since the last
-                  one wins. They name the preset's fonts in --font-sans and --font-heading but load no font file: where
-                  your app doesn't load those faces, as Existing Project's Fonts only commands do, text falls back to
-                  the system's fonts unless the device has the font installed.
+                  Run these in the folder you keep your projects in. They start a Remix 3 app, set it up for shadcn's
+                  CLI as the <a href={setup.guide}>installation guide</a> shows, add the theme and the preset's icons,
+                  and write its fonts and theme.
                 </p>
-              </fieldset>
-              <div mix={styles.pane}>
-                <div mix={styles.paneHead}>
-                  <span mix={styles.paneTitle}>CSS</span>
-                  <CopyIconButton target="theme" label="Copy the theme CSS" onCopy={copyTheme} />
-                </div>
-                <pre
-                  mix={[styles.code, keepPane('theme')]}
-                  tabIndex={0}
-                  aria-label="Theme CSS"
-                  data-get-code-theme=""
-                  data-tall=""
-                >
-                  {output.theme}
-                </pre>
+                <tabs.Context value={current.id}>
+                  <div
+                    mix={[
+                      tabs.root(),
+                      styles.pane,
+                      onTabsChange((event) => {
+                        event.stopPropagation()
+                        let next = packageManagers.find((option) => option.id === event.value)?.id
+                        if (event.defaultPrevented || !next) return
+                        change(() => (manager = next))
+                      }),
+                    ]}
+                  >
+                    <div mix={styles.paneHead}>
+                      <div aria-label="Package manager" mix={[tabs.list({ variant: 'line' }), styles.managers]}>
+                        {output.newProject.map((command) => (
+                          <button key={command.id} mix={tabs.tab({ value: command.id })}>
+                            {command.label}
+                          </button>
+                        ))}
+                      </div>
+                      <CopyIconButton
+                        target="new-project"
+                        label={`Copy the ${current.label} commands`}
+                        onCopy={copyNewProject}
+                      />
+                    </div>
+                    {output.newProject.map((command) => (
+                      <div key={command.id} tabindex={-1} mix={tabs.panel({ value: command.id })}>
+                        <pre
+                          mix={[styles.code, keepPane('new-project', command.id)]}
+                          tabIndex={0}
+                          aria-label={`${command.label} commands`}
+                          data-get-code-command="new-project"
+                          data-wrap=""
+                          data-tall=""
+                        >
+                          {command.code}
+                        </pre>
+                      </div>
+                    ))}
+                  </div>
+                </tabs.Context>
+                <button data-get-code-copy="new-project" mix={[button(), styles.copy, on('click', copyNewProject)]}>
+                  {copyLabel('new-project', 'Copy Commands')}
+                </button>
+                <p mix={field.description()}>Then link the stylesheets in the app's document, the theme's first:</p>
+                {linksPane('new-project-links', newLinks, copyNewLinks)}
+                {iconsNote}
+                {status}
               </div>
-              <button data-get-code-copy="theme" mix={[button(), styles.copy, on('click', copyTheme)]}>
-                {copyLabel('theme', 'Copy Theme')}
-              </button>
-              {status}
-            </TabsContent>
-          </Tabs>
+
+              <div
+                tabindex={-1}
+                data-get-code-panel="existing-project"
+                mix={[tabs.panel({ value: 'existing-project' }), styles.panel]}
+              >
+                <fieldset mix={field.set()}>
+                  <legend mix={field.legend({ variant: 'label' })}>Apply Preset</legend>
+                  <p mix={field.description()}>Pick which parts of the preset to apply.</p>
+                  <ApplyModes initial={mode} onChange={(next) => change(() => (mode = next))} />
+                </fieldset>
+                <p mix={field.description()}>
+                  Run these in the root of an app set up for shadcn's CLI as the{' '}
+                  <a href={setup.guide}>installation guide</a> shows. They write {written.join(' and ')}
+                  {mode === 'theme' ? '' : ', with the font files and their licenses under remixcn/presets/'}.
+                </p>
+                <p data-get-code-keep="" mix={field.description()}>
+                  When your app already has one of these files with other content, they ask before replacing it: answer
+                  y to take the preset's, or anything else to keep yours.
+                </p>
+                {mode === 'theme' ? null : (
+                  <p data-get-code-fonts="" mix={field.description()}>
+                    Once you take its fonts.css, your app loads this preset's faces, also one an earlier preset
+                    installed. A face the preset drops stops loading, and its file stays under remixcn/presets/ until
+                    you delete it.
+                  </p>
+                )}
+                {mode === 'full' ? (
+                  <p data-get-code-replace="" mix={field.description()}>
+                    Your app has its own icons.tsx, so shadcn asks whether to overwrite {output.icons}.tsx, the preset's
+                    drawing of it: answer y to take the preset's icons, or n to keep yours.
+                  </p>
+                ) : null}
+                <div mix={styles.pane}>
+                  <div mix={styles.paneHead}>
+                    <span mix={styles.paneTitle}>Terminal</span>
+                    <CopyIconButton
+                      target="existing-project"
+                      label={`Copy the ${modeTitle.toLowerCase()} commands`}
+                      onCopy={copyApply}
+                    />
+                  </div>
+                  <pre
+                    mix={[styles.code, keepPane('existing-project')]}
+                    tabIndex={0}
+                    aria-label={`${modeTitle} commands`}
+                    data-get-code-command="existing-project"
+                    data-wrap=""
+                    data-tall=""
+                  >
+                    {applied}
+                  </pre>
+                </div>
+                <button data-get-code-copy="existing-project" mix={[button(), styles.copy, on('click', copyApply)]}>
+                  {copyLabel('existing-project', 'Copy Commands')}
+                </button>
+                <p mix={field.description()}>Then link what they wrote right after the theme's stylesheet:</p>
+                {linksPane('existing-project-links', appliedLinks, copyAppliedLinks)}
+                {mode === 'full' ? iconsNote : null}
+                {status}
+              </div>
+
+              <div tabindex={-1} data-get-code-panel="theme" mix={[tabs.panel({ value: 'theme' }), styles.panel]}>
+                <fieldset mix={field.set()}>
+                  <legend mix={field.legend({ variant: 'label' })}>Theme Tokens</legend>
+                  <p mix={field.description()}>
+                    Copy the CSS variables for this preset into a stylesheet your app links last: after theme.css, and
+                    after {presetStyleSheets.theme} and {presetStyleSheets.font} when Get Code wrote them, since the
+                    last one wins. They name the preset's fonts in --font-sans and --font-heading but load no font file:
+                    where your app doesn't load those faces, as Existing Project's Fonts only commands do, text falls
+                    back to the system's fonts unless the device has the font installed.
+                  </p>
+                </fieldset>
+                <div mix={styles.pane}>
+                  <div mix={styles.paneHead}>
+                    <span mix={styles.paneTitle}>CSS</span>
+                    <CopyIconButton target="theme" label="Copy the theme CSS" onCopy={copyTheme} />
+                  </div>
+                  <pre
+                    mix={[styles.code, keepPane('theme')]}
+                    tabIndex={0}
+                    aria-label="Theme CSS"
+                    data-get-code-theme=""
+                    data-tall=""
+                  >
+                    {output.theme}
+                  </pre>
+                </div>
+                <button data-get-code-copy="theme" mix={[button(), styles.copy, on('click', copyTheme)]}>
+                  {copyLabel('theme', 'Copy Theme')}
+                </button>
+                {status}
+              </div>
+            </div>
+          </tabs.Context>
           <button mix={[button({ variant: 'ghost', size: 'icon-sm' }), dialog.close({ corner: true })]}>
             <XIcon />
             <span mix={styles.hidden}>Close</span>

@@ -39,7 +39,7 @@ import type { MessageScrollerDefaultScrollPosition } from '#remixcn/ui/message-s
 import { onSelectChange, select } from '#remixcn/ui/select.tsx'
 import { onSliderChange, slider } from '#remixcn/ui/slider.tsx'
 import { toast } from '#remixcn/ui/sonner.tsx'
-import { Tabs, TabsList, TabsTrigger, tabsChangeType } from '#remixcn/ui/tabs.tsx'
+import { onTabsChange, tabs } from '#remixcn/ui/tabs.tsx'
 import { onToggleGroupChange, toggleGroup } from '#remixcn/ui/toggle-group.tsx'
 import { tooltip } from '#remixcn/ui/tooltip.tsx'
 
@@ -1030,25 +1030,27 @@ export const MessageScrollerOpeningPosition = clientEntry(
         title="Opening Position"
         description="Choose where a saved transcript opens."
         footer={
-          <Tabs
-            value={position}
-            mix={[
-              styles.tabs,
-              on(tabsChangeType, (event) => {
-                if (!positions.includes(event.value as MessageScrollerDefaultScrollPosition)) return
-                position = event.value as MessageScrollerDefaultScrollPosition
-                void handle.update()
-              }),
-            ]}
-          >
-            <TabsList aria-label="Opening position">
-              {positions.map((option) => (
-                <TabsTrigger key={option} value={option}>
-                  {option}
-                </TabsTrigger>
-              ))}
-            </TabsList>
-          </Tabs>
+          <tabs.Context value={position}>
+            <div
+              mix={[
+                tabs.root(),
+                styles.tabs,
+                onTabsChange((event) => {
+                  if (!positions.includes(event.value as MessageScrollerDefaultScrollPosition)) return
+                  position = event.value as MessageScrollerDefaultScrollPosition
+                  void handle.update()
+                }),
+              ]}
+            >
+              <div aria-label="Opening position" mix={tabs.list()}>
+                {positions.map((option) => (
+                  <button key={option} mix={tabs.tab({ value: option })}>
+                    {option}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </tabs.Context>
         }
         caption="Toggle the defaultScrollPosition to see where the transcript starts when you open the thread"
       >

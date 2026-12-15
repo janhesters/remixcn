@@ -34,7 +34,7 @@ import { select } from '../../../../registry/ui/select.tsx'
 import { separator } from '../../../../registry/ui/separator.tsx'
 import { skeleton } from '../../../../registry/ui/skeleton.tsx'
 import { Spinner } from '../../../../registry/ui/spinner.tsx'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../../../registry/ui/tabs.tsx'
+import { tabs } from '../../../../registry/ui/tabs.tsx'
 import { tooltip } from '../../../../registry/ui/tooltip.tsx'
 import {
   CheckIcon,
@@ -285,166 +285,170 @@ export const CodespacesCard = clientEntry(import.meta.url, function CodespacesCa
     return (
       <div mix={card()}>
         <div mix={card.content()}>
-          <Tabs defaultValue="codespaces">
-            <TabsList mix={styles.full}>
-              <TabsTrigger value="codespaces">Codespaces</TabsTrigger>
-              <TabsTrigger value="local">Local</TabsTrigger>
-            </TabsList>
-            <TabsContent value="codespaces">
-              <div mix={[item({ size: 'sm' }), styles.header]}>
-                <div mix={item.content()}>
-                  <div mix={item.title()}>Codespaces</div>
-                  <p mix={item.description()}>Your workspaces in the cloud</p>
+          <tabs.Context defaultValue="codespaces">
+            <div mix={tabs.root()}>
+              <div mix={[tabs.list(), styles.full]}>
+                <button mix={tabs.tab({ value: 'codespaces' })}>Codespaces</button>
+                <button mix={tabs.tab({ value: 'local' })}>Local</button>
+              </div>
+              <div mix={tabs.panel({ value: 'codespaces' })}>
+                <div mix={[item({ size: 'sm' }), styles.header]}>
+                  <div mix={item.content()}>
+                    <div mix={item.title()}>Codespaces</div>
+                    <p mix={item.description()}>Your workspaces in the cloud</p>
+                  </div>
+                  <div mix={item.actions()}>
+                    <tooltip.Context>
+                      <button
+                        type="button"
+                        aria-label="New codespace"
+                        mix={[
+                          button({ variant: 'ghost', size: 'icon-sm' }),
+                          say.on('A codespace on main starts in an app. This preview starts nothing.'),
+                          tooltip.trigger(),
+                        ]}
+                      >
+                        <PlusIcon />
+                      </button>
+                      <tooltip.Portal>
+                        <div mix={tooltip.content({ side: 'bottom' })}>Create a codespace on main</div>
+                      </tooltip.Portal>
+                    </tooltip.Context>
+                    <menu.Context>
+                      <button
+                        aria-label="Codespace options"
+                        mix={[button({ variant: 'ghost', size: 'icon-sm' }), menu.trigger()]}
+                      >
+                        <MoreIcon />
+                      </button>
+                      <div mix={[menu.content({ align: 'end' }), styles.menuWidth]}>
+                        <div mix={menu.group()}>
+                          <button mix={menu.item()}>
+                            <PlusIcon />
+                            New with options...
+                          </button>
+                          <button mix={menu.item()}>
+                            <ContainerIcon />
+                            Configure container
+                          </button>
+                          <button mix={menu.item()}>
+                            <ZapIcon />
+                            Set up prebuilds
+                          </button>
+                        </div>
+                        <hr mix={menu.separator()} />
+                        <div mix={menu.group()}>
+                          <button mix={menu.item()}>
+                            <ServerIcon />
+                            Manage codespaces
+                          </button>
+                          <button mix={menu.item()}>
+                            <ShareIcon />
+                            Share deep link
+                          </button>
+                          <button mix={menu.item()}>
+                            <InfoIcon />
+                            What are codespaces?
+                          </button>
+                        </div>
+                      </div>
+                    </menu.Context>
+                  </div>
                 </div>
-                <div mix={item.actions()}>
-                  <tooltip.Context>
+                <div mix={[separator(), styles.bleed]} />
+                <Empty mix={styles.emptyPadded}>
+                  <EmptyHeader>
+                    <EmptyMedia variant="icon">
+                      <ServerIcon />
+                    </EmptyMedia>
+                    <EmptyTitle>No codespaces</EmptyTitle>
+                    <EmptyDescription>You don't have any codespaces with this repository checked out</EmptyDescription>
+                  </EmptyHeader>
+                  <EmptyContent>
                     <button
-                      type="button"
-                      aria-label="New codespace"
+                      disabled={creating}
                       mix={[
-                        button({ variant: 'ghost', size: 'icon-sm' }),
-                        say.on('A codespace on main starts in an app. This preview starts nothing.'),
-                        tooltip.trigger(),
+                        button({ size: 'sm', focusableWhenDisabled: true }),
+                        on('click', async (_event, signal) => {
+                          creating = true
+                          void handle.update()
+                          await new Promise((resolve) => setTimeout(resolve, 2000))
+                          if (signal.aborted) return
+                          creating = false
+                          void handle.update()
+                        }),
                       ]}
                     >
-                      <PlusIcon />
+                      {creating ? <Spinner decorative data-icon="inline-start" /> : null}
+                      {creating ? 'Creating Codespace…' : 'Create Codespace'}
                     </button>
-                    <tooltip.Portal>
-                      <div mix={tooltip.content({ side: 'bottom' })}>Create a codespace on main</div>
-                    </tooltip.Portal>
-                  </tooltip.Context>
-                  <menu.Context>
-                    <button
-                      aria-label="Codespace options"
-                      mix={[button({ variant: 'ghost', size: 'icon-sm' }), menu.trigger()]}
+                    <a
+                      href="#learn-more"
+                      mix={[
+                        styles.smallLink,
+                        say.on('Codespaces are explained in an app’s docs. This preview links nowhere.'),
+                      ]}
                     >
-                      <MoreIcon />
-                    </button>
-                    <div mix={[menu.content({ align: 'end' }), styles.menuWidth]}>
-                      <div mix={menu.group()}>
-                        <button mix={menu.item()}>
-                          <PlusIcon />
-                          New with options...
+                      Learn more about codespaces
+                    </a>
+                  </EmptyContent>
+                </Empty>
+                <div mix={[separator(), styles.bleed]} />
+                <p mix={styles.footnote}>
+                  Codespace usage for this repository is paid for by <span mix={styles.strong}>acme</span>.
+                </p>
+              </div>
+              <div mix={tabs.panel({ value: 'local' })}>
+                <tabs.Context defaultValue="https">
+                  <div mix={tabs.root()}>
+                    <div mix={[tabs.list({ variant: 'line' }), styles.lineTabs]}>
+                      {remotes.map((remote) => (
+                        <button key={remote.value} mix={tabs.tab({ value: remote.value })}>
+                          {remote.tab}
                         </button>
-                        <button mix={menu.item()}>
-                          <ContainerIcon />
-                          Configure container
-                        </button>
-                        <button mix={menu.item()}>
-                          <ZapIcon />
-                          Set up prebuilds
-                        </button>
-                      </div>
-                      <hr mix={menu.separator()} />
-                      <div mix={menu.group()}>
-                        <button mix={menu.item()}>
-                          <ServerIcon />
-                          Manage codespaces
-                        </button>
-                        <button mix={menu.item()}>
-                          <ShareIcon />
-                          Share deep link
-                        </button>
-                        <button mix={menu.item()}>
-                          <InfoIcon />
-                          What are codespaces?
-                        </button>
-                      </div>
+                      ))}
                     </div>
-                  </menu.Context>
-                </div>
-              </div>
-              <div mix={[separator(), styles.bleed]} />
-              <Empty mix={styles.emptyPadded}>
-                <EmptyHeader>
-                  <EmptyMedia variant="icon">
-                    <ServerIcon />
-                  </EmptyMedia>
-                  <EmptyTitle>No codespaces</EmptyTitle>
-                  <EmptyDescription>You don't have any codespaces with this repository checked out</EmptyDescription>
-                </EmptyHeader>
-                <EmptyContent>
+                    <div mix={styles.remotes}>
+                      {remotes.map((remote) => (
+                        <div key={remote.value} mix={tabs.panel({ value: remote.value })}>
+                          <CopyField
+                            id={`${id}-${remote.value}`}
+                            label={remote.label}
+                            value={remote.text}
+                            hideLabel
+                            description={remote.description}
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </tabs.Context>
+                <div mix={[separator(), styles.bleed]} />
+                <div mix={styles.openWith}>
                   <button
-                    disabled={creating}
                     mix={[
-                      button({ size: 'sm', focusableWhenDisabled: true }),
-                      on('click', async (_event, signal) => {
-                        creating = true
-                        void handle.update()
-                        await new Promise((resolve) => setTimeout(resolve, 2000))
-                        if (signal.aborted) return
-                        creating = false
-                        void handle.update()
-                      }),
+                      button({ variant: 'ghost', size: 'sm' }),
+                      styles.startAligned,
+                      say.on('The desktop app opens the repository in an app. This preview opens nothing.'),
                     ]}
                   >
-                    {creating ? <Spinner decorative data-icon="inline-start" /> : null}
-                    {creating ? 'Creating Codespace…' : 'Create Codespace'}
+                    <MonitorIcon data-icon="inline-start" />
+                    Open with Desktop
                   </button>
-                  <a
-                    href="#learn-more"
+                  <button
                     mix={[
-                      styles.smallLink,
-                      say.on('Codespaces are explained in an app’s docs. This preview links nowhere.'),
+                      button({ variant: 'ghost', size: 'sm' }),
+                      styles.startAligned,
+                      say.on('The ZIP downloads in an app. This preview downloads nothing.'),
                     ]}
                   >
-                    Learn more about codespaces
-                  </a>
-                </EmptyContent>
-              </Empty>
-              <div mix={[separator(), styles.bleed]} />
-              <p mix={styles.footnote}>
-                Codespace usage for this repository is paid for by <span mix={styles.strong}>acme</span>.
-              </p>
-            </TabsContent>
-            <TabsContent value="local">
-              <Tabs defaultValue="https">
-                <TabsList variant="line" mix={styles.lineTabs}>
-                  {remotes.map((remote) => (
-                    <TabsTrigger key={remote.value} value={remote.value}>
-                      {remote.tab}
-                    </TabsTrigger>
-                  ))}
-                </TabsList>
-                <div mix={styles.remotes}>
-                  {remotes.map((remote) => (
-                    <TabsContent key={remote.value} value={remote.value}>
-                      <CopyField
-                        id={`${id}-${remote.value}`}
-                        label={remote.label}
-                        value={remote.text}
-                        hideLabel
-                        description={remote.description}
-                      />
-                    </TabsContent>
-                  ))}
+                    <DownloadIcon data-icon="inline-start" />
+                    Download ZIP
+                  </button>
                 </div>
-              </Tabs>
-              <div mix={[separator(), styles.bleed]} />
-              <div mix={styles.openWith}>
-                <button
-                  mix={[
-                    button({ variant: 'ghost', size: 'sm' }),
-                    styles.startAligned,
-                    say.on('The desktop app opens the repository in an app. This preview opens nothing.'),
-                  ]}
-                >
-                  <MonitorIcon data-icon="inline-start" />
-                  Open with Desktop
-                </button>
-                <button
-                  mix={[
-                    button({ variant: 'ghost', size: 'sm' }),
-                    styles.startAligned,
-                    say.on('The ZIP downloads in an app. This preview downloads nothing.'),
-                  ]}
-                >
-                  <DownloadIcon data-icon="inline-start" />
-                  Download ZIP
-                </button>
               </div>
-            </TabsContent>
-          </Tabs>
+            </div>
+          </tabs.Context>
           <Status message={say.message()} />
         </div>
       </div>

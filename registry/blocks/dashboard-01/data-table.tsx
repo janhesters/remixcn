@@ -16,7 +16,7 @@ import { label } from '#remixcn/ui/label.tsx'
 import { onSelectChange, select } from '#remixcn/ui/select.tsx'
 import { toast } from '#remixcn/ui/sonner.tsx'
 import { table } from '#remixcn/ui/table.tsx'
-import { Tabs, TabsContent, TabsList, TabsTrigger, tabsChangeType } from '#remixcn/ui/tabs.tsx'
+import { onTabsChange, tabs } from '#remixcn/ui/tabs.tsx'
 
 import { Area, AreaChart, CartesianGrid, chart, ChartTooltipContent, XAxis } from '#remixcn/ui/chart.tsx'
 import type { ChartConfig } from '#remixcn/ui/chart.tsx'
@@ -713,298 +713,302 @@ export function DataTable(handle: Handle<{ data: Section[] }>) {
     }
 
     return (
-      <Tabs
-        value={view}
-        mix={[
-          styles.tabs,
-          ref((element) => (root = element as HTMLElement)),
-          on(tabsChangeType, (event) => {
-            if (event.value === null) return
-            view = event.value
-            void handle.update()
-          }),
-        ]}
-      >
-        <div mix={styles.bar}>
-          <label for={`${handle.id}-view`} mix={[label(), styles.hidden]}>
-            View
-          </label>
-          <select.Context value={view} items={viewLabels}>
-            <button
-              id={`${handle.id}-view`}
-              mix={[
-                select.trigger({ size: 'sm' }),
-                styles.viewSelect,
-                onSelectChange(({ value }) => {
-                  if (value === null) return
-                  view = value
-                  void handle.update()
-                }),
-              ]}
-            >
-              <span mix={select.value()} />
-            </button>
-            <select.Portal>
-              <div mix={select.content()}>
-                <div mix={select.scrollButton({ direction: 'up' })} />
-                <div mix={select.group()}>
-                  {views.map((entry) => (
-                    <div key={entry.value} mix={select.item({ value: entry.value })}>
-                      {entry.label}
-                    </div>
-                  ))}
-                </div>
-                <div mix={select.scrollButton({ direction: 'down' })} />
-              </div>
-            </select.Portal>
-            <select mix={select.hiddenInput()}>
-              <select.Options />
-            </select>
-          </select.Context>
-          <TabsList mix={styles.viewTabs}>
-            {views.map((entry) => (
-              <TabsTrigger key={entry.value} value={entry.value}>
-                {entry.label}
-                {entry.count ? <span mix={[badge({ variant: 'secondary' }), styles.count]}>{entry.count}</span> : null}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-          <div mix={styles.actions}>
-            <menu.Context>
-              <button disabled={!running} mix={[button({ variant: 'outline', size: 'sm' }), menu.trigger()]}>
-                <LayoutColumnsIcon data-icon="inline-start" />
-                <span mix={styles.largeOnly}>Customize Columns</span>
-                <span mix={styles.smallOnly}>Columns</span>
-                <ChevronDownIcon data-icon="inline-end" />
+      <tabs.Context value={view}>
+        <div
+          mix={[
+            tabs.root(),
+            styles.tabs,
+            ref((element) => (root = element as HTMLElement)),
+            onTabsChange((event) => {
+              if (event.value === null) return
+              view = event.value
+              void handle.update()
+            }),
+          ]}
+        >
+          <div mix={styles.bar}>
+            <label for={`${handle.id}-view`} mix={[label(), styles.hidden]}>
+              View
+            </label>
+            <select.Context value={view} items={viewLabels}>
+              <button
+                id={`${handle.id}-view`}
+                mix={[
+                  select.trigger({ size: 'sm' }),
+                  styles.viewSelect,
+                  onSelectChange(({ value }) => {
+                    if (value === null) return
+                    view = value
+                    void handle.update()
+                  }),
+                ]}
+              >
+                <span mix={select.value()} />
               </button>
-              <div aria-label="Columns" mix={[menu.content({ align: 'end' }), styles.columnsMenu]}>
-                {columns
-                  .filter((column) => column.hideable !== false)
-                  .map((column) => (
+              <select.Portal>
+                <div mix={select.content()}>
+                  <div mix={select.scrollButton({ direction: 'up' })} />
+                  <div mix={select.group()}>
+                    {views.map((entry) => (
+                      <div key={entry.value} mix={select.item({ value: entry.value })}>
+                        {entry.label}
+                      </div>
+                    ))}
+                  </div>
+                  <div mix={select.scrollButton({ direction: 'down' })} />
+                </div>
+              </select.Portal>
+              <select mix={select.hiddenInput()}>
+                <select.Options />
+              </select>
+            </select.Context>
+            <div mix={[tabs.list(), styles.viewTabs]}>
+              {views.map((entry) => (
+                <button key={entry.value} mix={tabs.tab({ value: entry.value })}>
+                  {entry.label}
+                  {entry.count ? (
+                    <span mix={[badge({ variant: 'secondary' }), styles.count]}>{entry.count}</span>
+                  ) : null}
+                </button>
+              ))}
+            </div>
+            <div mix={styles.actions}>
+              <menu.Context>
+                <button disabled={!running} mix={[button({ variant: 'outline', size: 'sm' }), menu.trigger()]}>
+                  <LayoutColumnsIcon data-icon="inline-start" />
+                  <span mix={styles.largeOnly}>Customize Columns</span>
+                  <span mix={styles.smallOnly}>Columns</span>
+                  <ChevronDownIcon data-icon="inline-end" />
+                </button>
+                <div aria-label="Columns" mix={[menu.content({ align: 'end' }), styles.columnsMenu]}>
+                  {columns
+                    .filter((column) => column.hideable !== false)
+                    .map((column) => (
+                      <button
+                        key={column.id}
+                        data-column={column.id}
+                        mix={[
+                          menu.checkboxItem({ checked: !hidden.has(column.id) }),
+                          onMenuCheckedChange((event) => {
+                            void change(withDataTableColumnVisible(state, column.id, event.checked))
+                          }),
+                        ]}
+                      >
+                        {menuLabel(column.id)}
+                      </button>
+                    ))}
+                </div>
+              </menu.Context>
+              <button mix={button({ variant: 'outline', size: 'sm' })}>
+                <PlusIcon data-icon="inline-start" />
+                <span mix={styles.addText}>Add Section</span>
+              </button>
+            </div>
+          </div>
+          <div mix={[tabs.panel({ value: 'outline' }), styles.panel]}>
+            <p id={`${handle.id}-reorder-help`} mix={styles.hidden}>
+              Press Space to pick the row up, the arrow keys to move it, Space to drop it, or Escape to put it back.
+            </p>
+            <p role="status" mix={styles.hidden}>
+              {announcement}
+            </p>
+            <div data-slot="data-table" data-running={running ? '' : undefined} mix={styles.frame}>
+              <div role="region" aria-labelledby={captionId} tabIndex={0} mix={table.container()}>
+                <table mix={table()}>
+                  <caption id={captionId} mix={[table.caption(), styles.caption]}>
+                    Document sections
+                  </caption>
+                  <thead mix={[table.header(), styles.head]}>
+                    <tr mix={table.row()}>
+                      {current.columns.flatMap((column) => [
+                        <th
+                          key={column.id}
+                          scope="col"
+                          data-column={column.id}
+                          mix={[table.head(), column.align === 'end' ? styles.end : undefined]}
+                        >
+                          {column.headerHidden ? <span mix={styles.hidden}>{column.header}</span> : column.header}
+                        </th>,
+                        ...(column.id === 'drag'
+                          ? [
+                              <th key="select" scope="col" mix={table.head()}>
+                                <div mix={styles.center}>
+                                  <Checkbox
+                                    data-select-page=""
+                                    aria-label="Select all rows on this page"
+                                    checked={current.pageSelection === 'all'}
+                                    indeterminate={current.pageSelection === 'some'}
+                                    disabled={!running || pageIds.length === 0}
+                                    mix={on('change', (event) => {
+                                      let ids = model().rows.map((row) => row.id)
+                                      void change(withDataTablePageSelected(state, ids, event.currentTarget.checked))
+                                    })}
+                                  />
+                                </div>
+                              </th>,
+                            ]
+                          : []),
+                      ])}
+                    </tr>
+                  </thead>
+                  <tbody mix={[table.body(), styles.body]}>
+                    {current.rows.length === 0 ? (
+                      <tr mix={table.row()}>
+                        <td colSpan={current.columns.length + 1} mix={[table.cell(), styles.empty]}>
+                          No results.
+                        </td>
+                      </tr>
+                    ) : (
+                      current.rows.map(({ id, row, selected }) => (
+                        <tr key={id} data-row-id={id} data-state={selected ? 'selected' : undefined} mix={table.row()}>
+                          {current.columns.flatMap((column) => {
+                            let content = column.cell
+                              ? column.cell(row, { id, selected, ready: running })
+                              : String(column.value?.(row) ?? '')
+                            let align = column.align === 'end' ? styles.end : undefined
+                            let cell = column.rowHeader ? (
+                              <th key={column.id} scope="row" mix={[table.head(), align]}>
+                                {content}
+                              </th>
+                            ) : (
+                              <td key={column.id} mix={[table.cell(), align]}>
+                                {content}
+                              </td>
+                            )
+                            if (column.id !== 'drag') return [cell]
+                            return [
+                              cell,
+                              <td key="select" mix={table.cell()}>
+                                <div mix={styles.center}>
+                                  <Checkbox
+                                    data-select-row=""
+                                    aria-label={`Select ${row.header}`}
+                                    checked={selected}
+                                    disabled={!running}
+                                    mix={on('change', (event) => {
+                                      void change(withDataTableRowSelected(state, id, event.currentTarget.checked))
+                                    })}
+                                  />
+                                </div>
+                              </td>,
+                            ]
+                          })}
+                        </tr>
+                      ))
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div data-slot="data-table-footer" mix={styles.footer}>
+              <p data-slot="data-table-selection" role="status" mix={styles.summary}>
+                {current.selectedMatching ?? current.selected.length} of {current.total} row(s) selected.
+              </p>
+              <div mix={styles.pager}>
+                <div mix={styles.pageSize}>
+                  <label for={pageSizeId} mix={[label(), styles.pageSizeLabel]}>
+                    Rows per page
+                  </label>
+                  <select.Context
+                    value={String(state.pageSize)}
+                    items={Object.fromEntries(pageSizes.map((size) => [String(size), String(size)]))}
+                  >
                     <button
-                      key={column.id}
-                      data-column={column.id}
+                      id={pageSizeId}
+                      disabled={!running}
                       mix={[
-                        menu.checkboxItem({ checked: !hidden.has(column.id) }),
-                        onMenuCheckedChange((event) => {
-                          void change(withDataTableColumnVisible(state, column.id, event.checked))
+                        select.trigger({ size: 'sm' }),
+                        styles.pageSizeSelect,
+                        onSelectChange(({ value }) => {
+                          if (value !== null) void change(withDataTablePageSize(state, Number(value)))
                         }),
                       ]}
                     >
-                      {menuLabel(column.id)}
+                      <span mix={select.value()} />
                     </button>
-                  ))}
-              </div>
-            </menu.Context>
-            <button mix={button({ variant: 'outline', size: 'sm' })}>
-              <PlusIcon data-icon="inline-start" />
-              <span mix={styles.addText}>Add Section</span>
-            </button>
-          </div>
-        </div>
-        <TabsContent value="outline" mix={styles.panel}>
-          <p id={`${handle.id}-reorder-help`} mix={styles.hidden}>
-            Press Space to pick the row up, the arrow keys to move it, Space to drop it, or Escape to put it back.
-          </p>
-          <p role="status" mix={styles.hidden}>
-            {announcement}
-          </p>
-          <div data-slot="data-table" data-running={running ? '' : undefined} mix={styles.frame}>
-            <div role="region" aria-labelledby={captionId} tabIndex={0} mix={table.container()}>
-              <table mix={table()}>
-                <caption id={captionId} mix={[table.caption(), styles.caption]}>
-                  Document sections
-                </caption>
-                <thead mix={[table.header(), styles.head]}>
-                  <tr mix={table.row()}>
-                    {current.columns.flatMap((column) => [
-                      <th
-                        key={column.id}
-                        scope="col"
-                        data-column={column.id}
-                        mix={[table.head(), column.align === 'end' ? styles.end : undefined]}
-                      >
-                        {column.headerHidden ? <span mix={styles.hidden}>{column.header}</span> : column.header}
-                      </th>,
-                      ...(column.id === 'drag'
-                        ? [
-                            <th key="select" scope="col" mix={table.head()}>
-                              <div mix={styles.center}>
-                                <Checkbox
-                                  data-select-page=""
-                                  aria-label="Select all rows on this page"
-                                  checked={current.pageSelection === 'all'}
-                                  indeterminate={current.pageSelection === 'some'}
-                                  disabled={!running || pageIds.length === 0}
-                                  mix={on('change', (event) => {
-                                    let ids = model().rows.map((row) => row.id)
-                                    void change(withDataTablePageSelected(state, ids, event.currentTarget.checked))
-                                  })}
-                                />
-                              </div>
-                            </th>,
-                          ]
-                        : []),
-                    ])}
-                  </tr>
-                </thead>
-                <tbody mix={[table.body(), styles.body]}>
-                  {current.rows.length === 0 ? (
-                    <tr mix={table.row()}>
-                      <td colSpan={current.columns.length + 1} mix={[table.cell(), styles.empty]}>
-                        No results.
-                      </td>
-                    </tr>
-                  ) : (
-                    current.rows.map(({ id, row, selected }) => (
-                      <tr key={id} data-row-id={id} data-state={selected ? 'selected' : undefined} mix={table.row()}>
-                        {current.columns.flatMap((column) => {
-                          let content = column.cell
-                            ? column.cell(row, { id, selected, ready: running })
-                            : String(column.value?.(row) ?? '')
-                          let align = column.align === 'end' ? styles.end : undefined
-                          let cell = column.rowHeader ? (
-                            <th key={column.id} scope="row" mix={[table.head(), align]}>
-                              {content}
-                            </th>
-                          ) : (
-                            <td key={column.id} mix={[table.cell(), align]}>
-                              {content}
-                            </td>
-                          )
-                          if (column.id !== 'drag') return [cell]
-                          return [
-                            cell,
-                            <td key="select" mix={table.cell()}>
-                              <div mix={styles.center}>
-                                <Checkbox
-                                  data-select-row=""
-                                  aria-label={`Select ${row.header}`}
-                                  checked={selected}
-                                  disabled={!running}
-                                  mix={on('change', (event) => {
-                                    void change(withDataTableRowSelected(state, id, event.currentTarget.checked))
-                                  })}
-                                />
-                              </div>
-                            </td>,
-                          ]
-                        })}
-                      </tr>
-                    ))
-                  )}
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <div data-slot="data-table-footer" mix={styles.footer}>
-            <p data-slot="data-table-selection" role="status" mix={styles.summary}>
-              {current.selectedMatching ?? current.selected.length} of {current.total} row(s) selected.
-            </p>
-            <div mix={styles.pager}>
-              <div mix={styles.pageSize}>
-                <label for={pageSizeId} mix={[label(), styles.pageSizeLabel]}>
-                  Rows per page
-                </label>
-                <select.Context
-                  value={String(state.pageSize)}
-                  items={Object.fromEntries(pageSizes.map((size) => [String(size), String(size)]))}
-                >
+                    <select.Portal>
+                      <div mix={select.content({ side: 'top' })}>
+                        <div mix={select.scrollButton({ direction: 'up' })} />
+                        <div mix={select.group()}>
+                          {pageSizes.map((size) => (
+                            <div key={size} mix={select.item({ value: String(size) })}>
+                              {size}
+                            </div>
+                          ))}
+                        </div>
+                        <div mix={select.scrollButton({ direction: 'down' })} />
+                      </div>
+                    </select.Portal>
+                    <select mix={select.hiddenInput()}>
+                      <select.Options />
+                    </select>
+                  </select.Context>
+                </div>
+                <p data-slot="data-table-page" role="status" mix={styles.pageText}>
+                  Page {current.page + 1} of {current.pageCount}
+                </p>
+                <div mix={styles.pageButtons}>
                   <button
-                    id={pageSizeId}
-                    disabled={!running}
+                    data-page-button="first"
+                    disabled={!running || !canPrevious}
                     mix={[
-                      select.trigger({ size: 'sm' }),
-                      styles.pageSizeSelect,
-                      onSelectChange(({ value }) => {
-                        if (value !== null) void change(withDataTablePageSize(state, Number(value)))
-                      }),
+                      button({ variant: 'outline', size: 'icon' }),
+                      styles.pageButton,
+                      styles.edgeButton,
+                      on('click', () => void goTo(0, 'first')),
                     ]}
                   >
-                    <span mix={select.value()} />
+                    <span mix={styles.hidden}>Go to first page</span>
+                    <ChevronsLeftIcon />
                   </button>
-                  <select.Portal>
-                    <div mix={select.content({ side: 'top' })}>
-                      <div mix={select.scrollButton({ direction: 'up' })} />
-                      <div mix={select.group()}>
-                        {pageSizes.map((size) => (
-                          <div key={size} mix={select.item({ value: String(size) })}>
-                            {size}
-                          </div>
-                        ))}
-                      </div>
-                      <div mix={select.scrollButton({ direction: 'down' })} />
-                    </div>
-                  </select.Portal>
-                  <select mix={select.hiddenInput()}>
-                    <select.Options />
-                  </select>
-                </select.Context>
-              </div>
-              <p data-slot="data-table-page" role="status" mix={styles.pageText}>
-                Page {current.page + 1} of {current.pageCount}
-              </p>
-              <div mix={styles.pageButtons}>
-                <button
-                  data-page-button="first"
-                  disabled={!running || !canPrevious}
-                  mix={[
-                    button({ variant: 'outline', size: 'icon' }),
-                    styles.pageButton,
-                    styles.edgeButton,
-                    on('click', () => void goTo(0, 'first')),
-                  ]}
-                >
-                  <span mix={styles.hidden}>Go to first page</span>
-                  <ChevronsLeftIcon />
-                </button>
-                <button
-                  data-page-button="previous"
-                  disabled={!running || !canPrevious}
-                  mix={[
-                    button({ variant: 'outline', size: 'icon' }),
-                    styles.pageButton,
-                    on('click', () => void goTo(current.page - 1, 'previous')),
-                  ]}
-                >
-                  <span mix={styles.hidden}>Go to previous page</span>
-                  <ChevronLeftIcon />
-                </button>
-                <button
-                  data-page-button="next"
-                  disabled={!running || !canNext}
-                  mix={[
-                    button({ variant: 'outline', size: 'icon' }),
-                    styles.pageButton,
-                    on('click', () => void goTo(current.page + 1, 'next')),
-                  ]}
-                >
-                  <span mix={styles.hidden}>Go to next page</span>
-                  <ChevronRightIcon />
-                </button>
-                <button
-                  data-page-button="last"
-                  disabled={!running || !canNext}
-                  mix={[
-                    button({ variant: 'outline', size: 'icon' }),
-                    styles.pageButton,
-                    styles.edgeButton,
-                    on('click', () => void goTo(current.pageCount - 1, 'last')),
-                  ]}
-                >
-                  <span mix={styles.hidden}>Go to last page</span>
-                  <ChevronsRightIcon />
-                </button>
+                  <button
+                    data-page-button="previous"
+                    disabled={!running || !canPrevious}
+                    mix={[
+                      button({ variant: 'outline', size: 'icon' }),
+                      styles.pageButton,
+                      on('click', () => void goTo(current.page - 1, 'previous')),
+                    ]}
+                  >
+                    <span mix={styles.hidden}>Go to previous page</span>
+                    <ChevronLeftIcon />
+                  </button>
+                  <button
+                    data-page-button="next"
+                    disabled={!running || !canNext}
+                    mix={[
+                      button({ variant: 'outline', size: 'icon' }),
+                      styles.pageButton,
+                      on('click', () => void goTo(current.page + 1, 'next')),
+                    ]}
+                  >
+                    <span mix={styles.hidden}>Go to next page</span>
+                    <ChevronRightIcon />
+                  </button>
+                  <button
+                    data-page-button="last"
+                    disabled={!running || !canNext}
+                    mix={[
+                      button({ variant: 'outline', size: 'icon' }),
+                      styles.pageButton,
+                      styles.edgeButton,
+                      on('click', () => void goTo(current.pageCount - 1, 'last')),
+                    ]}
+                  >
+                    <span mix={styles.hidden}>Go to last page</span>
+                    <ChevronsRightIcon />
+                  </button>
+                </div>
               </div>
             </div>
           </div>
-        </TabsContent>
-        {views.slice(1).map((entry) => (
-          <TabsContent key={entry.value} value={entry.value} mix={styles.panel}>
-            <div mix={styles.placeholder} />
-          </TabsContent>
-        ))}
-      </Tabs>
+          {views.slice(1).map((entry) => (
+            <div key={entry.value} mix={[tabs.panel({ value: entry.value }), styles.panel]}>
+              <div mix={styles.placeholder} />
+            </div>
+          ))}
+        </div>
+      </tabs.Context>
     )
   }
 }

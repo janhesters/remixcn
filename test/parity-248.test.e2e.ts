@@ -44,12 +44,11 @@ describe('Batch #248 examples', () => {
     await explorer.waitFor({ state: 'hidden' })
     assert.equal(await components.isVisible(), false, 'the tree hides with its panel')
 
+    // The hidden panel stays in the document, so the tree comes back with the folders it had open.
     await tree.getByRole('tab', { name: 'Explorer' }).click()
     await explorer.waitFor()
-    await components.waitFor()
-    await components.click()
-    await tree.getByRole('button', { name: 'ui' }).click()
     await tree.getByRole('link', { name: 'dialog.tsx' }).waitFor()
+    assert.equal(await components.getAttribute('aria-expanded'), 'true')
     assert.equal(await tree.getByRole('tabpanel').count(), 1)
   })
 

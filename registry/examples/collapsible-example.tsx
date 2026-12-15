@@ -13,7 +13,7 @@ import { card } from '#remixcn/ui/card.tsx'
 import { collapsible, onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
 import { field } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '#remixcn/ui/tabs.tsx'
+import { tabs } from '#remixcn/ui/tabs.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const smallText = { fontSize: 'var(--text-sm)', lineHeight: 'var(--text-sm--line-height)' }
@@ -373,22 +373,24 @@ function FileTree(handle: Handle<{ entries: Entry[] }>) {
 export const CollapsibleFileTree = clientEntry(import.meta.url, function CollapsibleFileTree() {
   return () => (
     <div mix={[card({ size: 'sm' }), treeCardStyles]}>
-      <Tabs defaultValue="explorer">
-        <div mix={card.header()}>
-          <TabsList aria-label="Sidebar" mix={tabsWidth}>
-            <TabsTrigger value="explorer">Explorer</TabsTrigger>
-            <TabsTrigger value="outline">Outline</TabsTrigger>
-          </TabsList>
+      <tabs.Context defaultValue="explorer">
+        <div mix={tabs.root()}>
+          <div mix={card.header()}>
+            <div aria-label="Sidebar" mix={[tabs.list(), tabsWidth]}>
+              <button mix={tabs.tab({ value: 'explorer' })}>Explorer</button>
+              <button mix={tabs.tab({ value: 'outline' })}>Outline</button>
+            </div>
+          </div>
+          <div mix={card.content()}>
+            <div tabindex={-1} mix={tabs.panel({ value: 'explorer' })}>
+              <FileTree entries={files} />
+            </div>
+            <div mix={tabs.panel({ value: 'outline' })}>
+              <p mix={hintStyles}>Open a file to see its outline.</p>
+            </div>
+          </div>
         </div>
-        <div mix={card.content()}>
-          <TabsContent value="explorer" tabindex={-1}>
-            <FileTree entries={files} />
-          </TabsContent>
-          <TabsContent value="outline">
-            <p mix={hintStyles}>Open a file to see its outline.</p>
-          </TabsContent>
-        </div>
-      </Tabs>
+      </tabs.Context>
     </div>
   )
 })

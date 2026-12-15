@@ -71,7 +71,7 @@ async function closeWelcome(page: Page) {
 
 const getCodeButton = (page: Page) => page.locator('[data-docs-header]').getByRole('button', { name: 'Get Code' })
 const dialog = (page: Page) => page.getByRole('dialog', { name: 'Get Code' })
-const status = (page: Page) => dialog(page).locator('[data-get-code-status]')
+const status = (page: Page) => dialog(page).locator('[data-get-code-status]:not([hidden] *)')
 const writes = (page: Page) =>
   page.evaluate(() => [...(window as unknown as { clipboardWrites: string[] }).clipboardWrites])
 
@@ -183,12 +183,18 @@ describe('Get Code in the Create editor', () => {
     let { page } = await openEditor(t, `${create}?preset=${blueCode}`)
     await openGetCode(page)
 
-    assert.equal(await dialog(page).locator('[data-get-code-command="new-project"]').textContent(), command('npm'))
+    assert.equal(
+      await dialog(page).locator('[data-get-code-command="new-project"]:visible').textContent(),
+      command('npm'),
+    )
     assert.equal(await copyFrom(page, 'Copy Commands'), command('npm'))
     assert.match((await status(page).textContent()) ?? '', /^Copied the npm commands/)
 
     await dialog(page).getByRole('tab', { name: 'bun' }).click()
-    assert.equal(await dialog(page).locator('[data-get-code-command="new-project"]').textContent(), command('bun'))
+    assert.equal(
+      await dialog(page).locator('[data-get-code-command="new-project"]:visible').textContent(),
+      command('bun'),
+    )
     let icon = await writes(page)
     await dialog(page).getByRole('button', { name: 'Copy the bun commands' }).click()
     await until(async () => (await writes(page)).length, icon.length + 1, 'the icon button copies')
@@ -280,7 +286,10 @@ describe('Get Code in the Create editor', () => {
   it('keeps a shared preset’s output after a reload and a canvas change, and leaves previews out', async (t) => {
     let { page } = await openEditor(t, `${create}?preset=${blueCode}&item=card`)
     await openGetCode(page)
-    assert.equal(await dialog(page).locator('[data-get-code-command="new-project"]').textContent(), command('npm'))
+    assert.equal(
+      await dialog(page).locator('[data-get-code-command="new-project"]:visible').textContent(),
+      command('npm'),
+    )
     await page.keyboard.press('Escape')
     await dialog(page).waitFor({ state: 'hidden' })
 
@@ -317,7 +326,10 @@ describe('Get Code in the Create editor', () => {
     await getCodeButton(page).evaluate((button: HTMLButtonElement) => button.click())
     await dialog(page).waitFor()
     assert.equal(await dialog(page).getAttribute('data-preset'), blueCode, 'a preview never reaches Get Code')
-    assert.equal(await dialog(page).locator('[data-get-code-command="new-project"]').textContent(), command('npm'))
+    assert.equal(
+      await dialog(page).locator('[data-get-code-command="new-project"]:visible').textContent(),
+      command('npm'),
+    )
     await until(() => framePreset(page), blueCode, 'the frame puts the committed preset back')
   })
 
@@ -437,7 +449,7 @@ describe('Get Code in the Create editor', () => {
     let { answer, copied, pending, settled } = await holdClipboard(page)
     await openGetCode(page)
     let copyCommand = dialog(page).getByRole('button', { name: 'Copy Commands', exact: true })
-    let shownCommand = () => dialog(page).locator('[data-get-code-command="new-project"]').textContent()
+    let shownCommand = () => dialog(page).locator('[data-get-code-command="new-project"]:visible').textContent()
 
     // Back shows Blue while the Green copy waits: its success doesn't mark the Blue command copied.
     await copyCommand.click()
