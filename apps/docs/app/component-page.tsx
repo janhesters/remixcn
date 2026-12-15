@@ -57,7 +57,7 @@ export interface ExamplesSpec {
   include?: string[]
   /**
    * The exports to show, in this order, for a file whose parts start with the
-   * component's name too, such as an AI Elements pattern's `PlanHeader` beside
+   * component's name too, such as an AI Elements pattern's `PlanIcon` beside
    * its `PlanDemo`. The other exports are its parts.
    */
   only?: string[]
