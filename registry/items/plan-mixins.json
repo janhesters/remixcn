@@ -1,0 +1,8 @@
+{
+  "name": "plan-mixins",
+  "type": "registry:lib",
+  "title": "Plan mixins",
+  "description": "The plan() mixin and its roles that Plan exposes: the look of a plan's row, header, trigger, action, steps and footer on your elements, beside Collapsible's and Trace's roles, and each step's status in words.",
+  "registryDependencies": ["@remixcn/trace-mixins"],
+  "files": [{ "path": "registry/lib/plan-mixins.ts", "type": "registry:lib", "target": "@lib/plan-mixins.ts" }]
+}

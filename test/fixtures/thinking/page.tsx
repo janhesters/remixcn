@@ -19,18 +19,16 @@ import {
   ChainOfThoughtStep,
 } from '../../../registry/examples/chain-of-thought.tsx'
 import {
-  Plan,
   PlanCollapsed,
-  PlanContent,
   PlanDemo,
-  PlanDescription,
   PlanEmpty,
   PlanFinished,
-  PlanHeader,
+  PlanIcon,
   PlanInProgress,
-  PlanStep,
-  PlanTitle,
+  PlanStepIcon,
   PlanWithActions,
+  plan,
+  planStepWords,
 } from '../../../registry/examples/plan.tsx'
 import {
   Reasoning,
@@ -42,6 +40,7 @@ import {
   ReasoningInProgress,
   ReasoningTrigger,
 } from '../../../registry/examples/reasoning.tsx'
+import { collapsible } from '#remixcn/ui/collapsible.tsx'
 import { trace } from '#remixcn/ui/trace.tsx'
 
 interface ScriptEntry {
@@ -216,16 +215,34 @@ function ServerOnly() {
         <ReasoningTrigger />
         <ReasoningContent>The cache key includes the commit hash.</ReasoningContent>
       </Reasoning>
-      <Plan defaultOpen>
-        <PlanHeader>
-          <PlanTitle>Plan: key the image cache</PlanTitle>
-          <PlanDescription>1 of 2 done</PlanDescription>
-        </PlanHeader>
-        <PlanContent>
-          <PlanStep status="done">Read the cache key</PlanStep>
-          <PlanStep status="pending">Key it on the image directory</PlanStep>
-        </PlanContent>
-      </Plan>
+      <collapsible.Context defaultOpen>
+        <div mix={plan()}>
+          <button mix={[plan.trigger(), collapsible.trigger()]}>
+            <span mix={trace.line()}>
+              <span mix={trace.icon()}>
+                <PlanIcon />
+              </span>
+              <span mix={trace.title()}>Plan: key the image cache</span>
+              <span mix={trace.description()}>1 of 2 done</span>
+            </span>
+          </button>
+          <ol mix={[plan.content(), collapsible.panel()]}>
+            <li mix={plan.step({ status: 'done' })}>
+              <span mix={trace.icon()}>
+                <PlanStepIcon status="done" />
+              </span>
+              <span mix={trace.title()}>Read the cache key</span>
+            </li>
+            <li mix={plan.step({ status: 'pending' })}>
+              <span mix={trace.icon()}>
+                <PlanStepIcon status="pending" />
+              </span>
+              <span mix={trace.title()}>Key it on the image directory</span>
+              <span mix={trace.status()}>{planStepWords({ status: 'pending' })}</span>
+            </li>
+          </ol>
+        </div>
+      </collapsible.Context>
     </div>
   )
 }

@@ -1127,6 +1127,7 @@ describe('the packed remixcn executable', () => {
           'components/ui/collapsible.tsx',
           'components/ui/spinner.tsx',
           'components/ui/trace.tsx',
+          'lib/plan-mixins.ts',
         ]
         for (let file of files) assert.ok(added.stdout.includes(`app/ui/public/${file}`), added.stdout)
         assert.match(readFileSync(join(app, 'app/ui/public/components/plan.tsx'), 'utf8'), /from '\.\/ui\/trace\.tsx'/)
@@ -1140,10 +1141,27 @@ describe('the packed remixcn executable', () => {
             "import { ChainOfThoughtFinished } from '../ui/public/components/chain-of-thought.tsx'",
             "import { PlanInProgress } from '../ui/public/components/plan.tsx'",
             "import { ReasoningEmpty } from '../ui/public/components/reasoning.tsx'",
+            "import { PlanWithActions } from './copied-plan.tsx'",
             '',
-            'for (let Example of [ChainOfThoughtFinished, ReasoningEmpty, PlanInProgress]) {',
+            'for (let Example of [ChainOfThoughtFinished, ReasoningEmpty, PlanInProgress, PlanWithActions]) {',
             "  process.stdout.write((await renderToString(<Example />)) + '<!-- next -->')",
             '}',
+            '',
+          ].join('\n'),
+        )
+        // The code Plan's page copies for its approval example needs only its imports.
+        writeFileSync(
+          join(app, 'app/actions/copied-plan.tsx'),
+          [
+            "import { clientEntry, css, on } from 'remix/component'",
+            "import type { Handle } from 'remix/component'",
+            '',
+            "import { plan, PlanIcon, PlanStepIcon, planStepWords } from '../ui/public/components/plan.tsx'",
+            "import { button } from '../ui/public/components/ui/button.tsx'",
+            "import { collapsible } from '../ui/public/components/ui/collapsible.tsx'",
+            "import { trace } from '../ui/public/components/ui/trace.tsx'",
+            '',
+            readExample('registry/examples/plan.tsx', 'PlanWithActions'),
             '',
           ].join('\n'),
         )
@@ -1151,13 +1169,14 @@ describe('the packed remixcn executable', () => {
 
         let rendered = await runNode(['--import', 'remix/node-tsx', 'app/actions/render-thinking.tsx'], app)
         assert.equal(rendered.status, 0, rendered.stderr)
-        let [chain, reasoning, plan] = rendered.stdout.split('<!-- next -->')
+        let [chain, reasoning, plan, approval] = rendered.stdout.split('<!-- next -->')
         assert.match(chain, /<button [^>]*aria-expanded="true"[^>]*>.*Researched in 5 steps/)
         assert.match(chain, /Read the build log for dpl_8Kx2/)
         assert.doesNotMatch(reasoning, /<button/)
         assert.match(reasoning, /Thinking.*\(in progress\)/)
         assert.match(plan, /Plan: migrate to Base UI.*2 of 4 done/)
         assert.match(plan, /Rename asChild to render.*\(in progress\)/)
+        assert.match(approval, /Waiting for approval.*Approve<\/button>.*Nothing runs until you approve the plan/)
 
         let assets = createAssetServer({
           basePath: '/assets',

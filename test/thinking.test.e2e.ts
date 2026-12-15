@@ -308,6 +308,11 @@ describe('Chain of Thought, Reasoning and Plan examples', () => {
     assert.equal(await summary.getAttribute('aria-expanded'), 'false')
     assert.equal(staticPage.url(), `${server.baseUrl}/`)
 
+    // A closed plan's steps are in the server's page, hidden.
+    let closedSteps = staticPage.locator('[data-example="Plan: collapsed"] [data-plan-step]')
+    assert.equal(await closedSteps.count(), 4)
+    assert.equal(await closedSteps.first().isVisible(), false)
+
     // Rendered outside any client entry, the parts show their first state and stay put.
     let serverOnly = page.locator('[data-example="Server only"]')
     let reasoning = serverOnly.getByRole('button', { name: 'Thought 4s', exact: true })
