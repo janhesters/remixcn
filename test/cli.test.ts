@@ -28,6 +28,8 @@ import { after, before, describe, it } from 'remix/test'
 
 import { chartCategories } from '../apps/docs/app/charts.ts'
 import { categoryCommand, chartPath, copiedCharts } from '../apps/docs/app/content/charts.tsx'
+import { usage as contextUsage } from '../apps/docs/app/content/ai-elements/context.tsx'
+import { usage as citationUsage } from '../apps/docs/app/content/ai-elements/inline-citation.tsx'
 import { usage as formUsage } from '../apps/docs/app/content/components/form.tsx'
 import { snippets as formsGuide } from '../apps/docs/app/content/forms.tsx'
 import { mixinRows, snippets as mixinsGuide } from '../apps/docs/app/content/mixins.tsx'
@@ -116,6 +118,22 @@ function freePort(): Promise<number> {
 function argumentsOf(command: string, program: string) {
   assert.ok(command.startsWith(`${program} `), command)
   return command.slice(program.length + 1).split(' ')
+}
+
+/** The first TSX block of a component's guide, its usage. */
+function guideUsage(name: string) {
+  let guide = readFileSync(join(root, `docs/components/${name}.md`), 'utf8')
+  return guide.match(/```tsx\n([\s\S]*?)\n```/)![1]
+}
+
+/** A page's usage without the comment that says how to install it, which the guide leaves out. */
+function withoutInstallNote(usage: string) {
+  return usage.replace(/^\/\/ npx .*\n/, '')
+}
+
+/** A usage as a file of app/ui/public/, with its #remixcn/ imports relative, as the installer writes them. */
+function installedUsage(usage: string) {
+  return `${usage.replaceAll("'#remixcn/components/", "'./components/").replaceAll("'#remixcn/ui/", "'./components/ui/")}\n`
 }
 
 describe('the packed remixcn executable', () => {
@@ -855,7 +873,34 @@ describe('the packed remixcn executable', () => {
             '',
           ].join('\n'),
         )
+        // The page's and the guide's usage, with a source a link may open and two it mayn't.
+        assert.equal(guideUsage('inline-citation'), withoutInstallNote(citationUsage))
+        writeFileSync(join(app, 'app/ui/public/cite.tsx'), installedUsage(citationUsage))
+        writeFileSync(
+          join(app, 'app/actions/render-cite.tsx'),
+          [
+            "import { renderToString } from 'remix/component/server'",
+            '',
+            "import { Cite } from '../ui/public/cite.tsx'",
+            '',
+            'let pages: string[] = []',
+            "for (let url of ['https://docs.example.com/guide', '/notes/meeting', 'javascript:alert(1)']) {",
+            '  pages.push(await renderToString(<Cite source={{ url }} />))',
+            '}',
+            'process.stdout.write(JSON.stringify(pages))',
+            '',
+          ].join('\n'),
+        )
         typecheck(app)
+
+        let cited = await runNode(['--import', 'remix/node-tsx', 'app/actions/render-cite.tsx'], app)
+        assert.equal(cited.status, 0, cited.stderr)
+        let [linked, ...unlinked] = JSON.parse(cited.stdout) as string[]
+        assert.equal(linked.match(/<a\b[^>]*href="https:\/\/docs\.example\.com\/guide"/g)?.length, 2)
+        for (let html of unlinked) {
+          assert.doesNotMatch(html, /<a\b/)
+          assert.match(html, /<button\b[^>]*data-slot="inline-citation-card-trigger"/)
+        }
 
         let rendered = await runNode(['--import', 'remix/node-tsx', 'app/actions/render-references.tsx'], app)
         assert.equal(rendered.status, 0, rendered.stderr)
@@ -1016,7 +1061,33 @@ describe('the packed remixcn executable', () => {
             '',
           ].join('\n'),
         )
+        // The page's and the guide's usage, with a limit and without a known one.
+        assert.equal(guideUsage('context'), withoutInstallNote(contextUsage))
+        writeFileSync(join(app, 'app/ui/public/context-used.tsx'), installedUsage(contextUsage))
+        writeFileSync(
+          join(app, 'app/actions/render-context.tsx'),
+          [
+            "import { renderToString } from 'remix/component/server'",
+            '',
+            "import { ContextUsed } from '../ui/public/context-used.tsx'",
+            '',
+            'let pages: string[] = []',
+            'for (let limit of [128_000, 0]) {',
+            '  pages.push(await renderToString(<ContextUsed input={8420} output={1260} limit={limit} />))',
+            '}',
+            'process.stdout.write(JSON.stringify(pages))',
+            '',
+          ].join('\n'),
+        )
         typecheck(app)
+
+        let used = await runNode(['--import', 'remix/node-tsx', 'app/actions/render-context.tsx'], app)
+        assert.equal(used.status, 0, used.stderr)
+        let [known, unknown] = JSON.parse(used.stdout) as string[]
+        assert.match(known, />8% context<\/button>/)
+        assert.match(known, /role="progressbar"/)
+        assert.match(unknown, />Context<\/button>/)
+        assert.doesNotMatch(unknown, /role="progressbar"/)
 
         let rendered = await runNode(['--import', 'remix/node-tsx', 'app/actions/render.tsx'], app)
         assert.equal(rendered.status, 0, rendered.stderr)
