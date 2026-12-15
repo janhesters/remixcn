@@ -37,18 +37,46 @@ export default {
         assert.equal(await picked(), '2026-10-28')
 
         let list = (name: string) => page.locator('[data-slot="sidebar-content"] summary', { hasText: name })
+        let calendar = (name: string) => page.getByRole('checkbox', { name, exact: true })
         await list('Favorites').click()
-        await day('Holidays').waitFor()
+        await calendar('Holidays').waitFor()
         await list('Other').focus()
         await page.keyboard.press('Enter')
-        await day('Travel').waitFor()
+        await calendar('Travel').waitFor()
         await page.keyboard.press('Space')
-        await day('Travel').waitFor({ state: 'hidden' })
+        await calendar('Travel').waitFor({ state: 'hidden' })
+      },
+    },
+    {
+      title:
+        "shows and hides Sidebar 12's calendars as native check boxes by pointer and keyboard, also without JavaScript",
+      async run(t, { open }) {
+        for (let javaScript of [true, false]) {
+          let page = await open(t, '/sidebar-12', { javaScript })
+          let calendar = (name: string) => page.getByRole('checkbox', { name, exact: true })
+          let checked = (names: string[]) => Promise.all(names.map((name) => calendar(name).isChecked()))
 
-        let family = day('Family')
-        assert.equal(await family.getAttribute('aria-pressed'), 'false')
-        await family.click()
-        assert.equal(await family.getAttribute('aria-pressed'), 'true')
+          // The first two of each list start on, in the server's HTML too.
+          assert.deepEqual(await checked(['Personal', 'Work', 'Family']), [true, true, false])
+          let row = page.locator('[data-slot="sidebar-menu-button"]', { has: calendar('Family') })
+          assert.equal(await row.evaluate((node) => node.localName), 'label')
+
+          // A click on the row's name turns it on, and Space from the keyboard turns it off again.
+          await row.getByText('Family', { exact: true }).click()
+          assert.equal(await calendar('Family').isChecked(), true)
+          await calendar('Work').focus()
+          await page.keyboard.press('Tab')
+          assert.ok(await calendar('Family').evaluate((box) => box === document.activeElement))
+          await page.keyboard.press('Space')
+          assert.equal(await calendar('Family').isChecked(), false)
+          await page.keyboard.press('Shift+Tab')
+          await page.keyboard.press('Space')
+          assert.equal(await calendar('Work').isChecked(), false)
+
+          // The other lists open natively and keep their own boxes.
+          await page.locator('summary', { hasText: 'Favorites' }).click()
+          assert.deepEqual(await checked(['Holidays', 'Birthdays']), [true, true])
+        }
       },
     },
   ],
