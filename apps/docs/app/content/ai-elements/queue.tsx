@@ -2,19 +2,46 @@ import * as examples from '../../../../../registry/examples/queue.tsx'
 import { componentPage } from '../../component-page.tsx'
 import { Code, List, P } from '../../ui.tsx'
 
+/** A complete client entry, which test/cli.test.ts compiles and renders in a clean app. */
+export const usage = `// npx shadcn@latest add @remixcn/queue installs it in your components directory.
+import { clientEntry } from 'remix/component'
+import type { Handle } from 'remix/component'
+
+import { queue, QueueSections } from '#remixcn/components/queue.tsx'
+import type { QueueTodo } from '#remixcn/components/queue.tsx'
+
+interface TodosProps {
+  todos: QueueTodo[]
+  /** Whether the agent still works on the list. */
+  running: boolean
+}
+
+export const Todos = clientEntry(import.meta.url, function Todos(handle: Handle<TodosProps>) {
+  return () => (
+    <div mix={queue({ announce: true })}>
+      <QueueSections todos={handle.props.todos} running={handle.props.running} />
+    </div>
+  )
+})`
+
 export const page = componentPage({
   name: 'queue',
-  keywords: ['todo', 'todos', 'to do', 'completed', 'agent', 'trace', 'ai'],
-  usage: `// npx shadcn@latest add @remixcn/queue installs it in your components directory.
-import { Queue } from '#remixcn/components/queue.tsx'
-
-// Inside your client entry, rendered again with each new list:
-<Queue todos={todos} running={streaming} announce />`,
+  keywords: ['todo', 'todos', 'to do', 'completed', 'agent', 'trace', 'mixin', 'ai'],
+  usage,
   usageNotes: () => (
-    <P>
-      An agent's todo list, in a To do and a Completed section, each with its count. The AI SDK's todo tools send the
-      whole list with each call, so render the last call's list, and set <Code>running</Code> while the agent works.
-    </P>
+    <>
+      <P>
+        An agent's todo list, in a To do and a Completed section, each with its count. You render the list, and{' '}
+        <Code>QueueSections</Code> renders its sections from data. The AI SDK's todo tools send the whole list with each
+        call, so render the last call's list, and set <Code>running</Code> while the agent works.
+      </P>
+      <P>
+        Or write the sections yourself, as With descriptions below does: put a <Code>collapsible.Context</Code> around
+        an element with <Code>queue.section()</Code>, give its button <Code>queue.trigger()</Code> and{' '}
+        <Code>collapsible.trigger()</Code>, its <Code>{'<ul>'}</Code> <Code>queue.content()</Code> and{' '}
+        <Code>collapsible.panel()</Code>, and each todo's <Code>{'<li>'}</Code> <Code>queue.item()</Code>.
+      </P>
+    </>
   ),
   examples: {
     module: examples,
@@ -43,14 +70,21 @@ import { Queue } from '#remixcn/components/queue.tsx'
   ),
   withoutJavaScript: () => (
     <P>
-      The server renders the sections in their first state. The triggers are native buttons that do nothing until your
-      entry runs.
+      The server renders the sections in their first state, with a closed one's todos hidden in the page. The triggers
+      are native buttons that do nothing until your entry runs.
     </P>
   ),
   edgeCases: () => (
     <List>
-      <li>A section without todos isn't shown.</li>
-      <li>Each section and todo keeps its open state, keyed by its ID, while the list updates or reorders.</li>
+      <li>
+        <Code>QueueSections</Code> leaves out a section without todos, and keeps each section and todo as open as the
+        reader left it, keyed by its ID, while the list updates or reorders.
+      </li>
+      <li>
+        Each open and close is an <Code>onCollapsibleChange()</Code> event that bubbles to your list and that you may
+        cancel. <Code>data-queue-section</Code> and <Code>data-todo-id</Code> around its target name the section and the
+        todo.
+      </li>
       <li>
         The titles say “2 to do” and “1 completed”; pass <Code>pendingTitle</Code> and <Code>completedTitle</Code> for
         your words.

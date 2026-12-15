@@ -2,25 +2,41 @@ import * as examples from '../../../../../registry/examples/task.tsx'
 import { componentPage } from '../../component-page.tsx'
 import { Code, List, P } from '../../ui.tsx'
 
-export const page = componentPage({
-  name: 'task',
-  keywords: ['tasks', 'steps', 'progress', 'agent', 'status', 'cancelled', 'trace', 'ai'],
-  usage: `// npx shadcn@latest add @remixcn/task installs it in your components directory.
+/** A complete client entry, which test/cli.test.ts compiles and renders in a clean app. */
+export const usage = `// npx shadcn@latest add @remixcn/task installs it in your components directory.
 import { clientEntry } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { TaskList } from '#remixcn/components/task.tsx'
+import { TaskItems } from '#remixcn/components/task.tsx'
 import type { TaskData } from '#remixcn/components/task.tsx'
+import { trace } from '#remixcn/ui/trace.tsx'
 
 export const Tasks = clientEntry(import.meta.url, function Tasks(handle: Handle<{ tasks: TaskData[] }>) {
-  return () => <TaskList tasks={handle.props.tasks} announce />
-})`,
+  return () => (
+    <div mix={trace({ announce: true })}>
+      <TaskItems tasks={handle.props.tasks} />
+    </div>
+  )
+})`
+
+export const page = componentPage({
+  name: 'task',
+  keywords: ['tasks', 'steps', 'progress', 'agent', 'status', 'cancelled', 'trace', 'mixin', 'ai'],
+  usage,
   usageNotes: () => (
-    <P>
-      The tasks an agent works through, each a row that opens its steps. Render <Code>TaskList</Code> inside your client
-      entry with serializable data, and render it again as the work goes on. Write a task's title in the present tense
-      while it runs and in the past tense once it's done.
-    </P>
+    <>
+      <P>
+        The tasks an agent works through, each a row that opens its steps. You render the list, and{' '}
+        <Code>TaskItems</Code> renders its rows from serializable data. Render it again as the work goes on. Write a
+        task's title in the present tense while it runs and in the past tense once it's done.
+      </P>
+      <P>
+        Or write the rows yourself, as Each status below does: put a <Code>collapsible.Context</Code> around an element
+        with <Code>{'task({ status })'}</Code>, give its button <Code>task.trigger()</Code> and{' '}
+        <Code>collapsible.trigger()</Code>, its <Code>{'<ul>'}</Code> <Code>task.content()</Code> and{' '}
+        <Code>collapsible.panel()</Code>, and each <Code>{'<li>'}</Code> <Code>{'task.step({ status })'}</Code>.
+      </P>
+    </>
   ),
   examples: {
     module: examples,
@@ -39,15 +55,15 @@ export const Tasks = clientEntry(import.meta.url, function Tasks(handle: Handle<
         rests on color or motion alone, and hidden words say “(in progress)” or “(failed)”.
       </li>
       <li>
-        With <Code>announce</Code>, the list reads each change of status through one polite live region, such as “Found
-        the project files”.
+        With <Code>{'trace({ announce: true })'}</Code>, the list reads each change of status through one polite live
+        region, such as “Found the project files”.
       </li>
     </List>
   ),
   withoutJavaScript: () => (
     <P>
-      The server renders each task in its first state, with the running one open. The triggers are native buttons that
-      do nothing until your entry runs.
+      The server renders each task in its first state, with the running one open and a closed one's steps hidden in the
+      page. The triggers are native buttons that do nothing until your entry runs.
     </P>
   ),
   edgeCases: () => (
@@ -57,8 +73,12 @@ export const Tasks = clientEntry(import.meta.url, function Tasks(handle: Handle<
         keeps each row's element, focus and open state.
       </li>
       <li>
-        A task stays open while it runs and closes once it's done, until the reader opens or closes it. A cancelled one
-        says “Cancelled”, or your <Code>cancelledLabel</Code>.
+        <Code>TaskItems</Code> keeps a task open while it runs and closes it once it's done, until the reader opens or
+        closes it. A cancelled one says “Cancelled”, or your <Code>cancelledLabel</Code>.
+      </li>
+      <li>
+        Each open and close is an <Code>onCollapsibleChange()</Code> event that bubbles to your list and that you may
+        cancel. <Code>data-task-id</Code> on the row around its target names the task.
       </li>
       <li>
         <Code>getTaskStatus</Code> derives a task's status from its steps when it has none of its own.
@@ -70,5 +90,5 @@ export const Tasks = clientEntry(import.meta.url, function Tasks(handle: Handle<
     ['@ai-sdk/react', 'Your client entry, which renders the list again as the work goes on.'],
     ['lucide-react', 'The icons RemixCN draws itself in `registry/lib/icons.tsx`, and Spinner.'],
   ],
-  related: ['trace', 'queue', 'subagent', 'plan'],
+  related: ['trace', 'collapsible', 'queue', 'subagent', 'plan'],
 })
