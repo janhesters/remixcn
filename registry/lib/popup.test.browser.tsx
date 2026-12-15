@@ -7,7 +7,7 @@ import type { TestContext } from 'remix/test'
 
 import { getOpenLayers } from '#remixcn/lib/layer.ts'
 import { createPopup, definePopupOpenChange, popupClose, popupSurface, popupTrigger } from '#remixcn/lib/popup.tsx'
-import type { Popup, PopupOpenChangeReason } from '#remixcn/lib/popup.tsx'
+import type { Popup, PopupOpenChangeReason, PopupOptions } from '#remixcn/lib/popup.tsx'
 import { PopupPortal } from '#remixcn/lib/portal.tsx'
 import type { ChangeEventOf } from '#remixcn/lib/state.ts'
 
@@ -19,6 +19,7 @@ interface PopProps {
   open?: boolean
   defaultOpen?: boolean
   id?: string
+  accepted?: PopupOptions['accepted']
   render(popup: Popup): RemixNode
 }
 
@@ -29,6 +30,7 @@ function Pop(handle: Handle<PopProps>) {
     defaultOpen: handle.props.defaultOpen,
     event: TestOpenChange,
     id: () => handle.props.id,
+    accepted: (...change) => handle.props.accepted?.(...change),
   })
   return () => handle.props.render(popup)
 }
@@ -251,6 +253,33 @@ describe('createPopup', () => {
     await controlled.act(() => escape(surface))
     await frames()
     assert.equal(isShown(surface), true, 'the caller kept it open')
+  })
+
+  it('tells its family each change no listener canceled, also one a controlled caller keeps', async (t) => {
+    let veto = true
+    let accepted: Array<[boolean, PopupOpenChangeReason, string | undefined]> = []
+    let events = changes(() => veto)
+    let { $, act } = mount(
+      t,
+      <div mix={events.mixin}>
+        <Pop
+          open={false}
+          accepted={(open, reason, cause) => accepted.push([open, reason, cause?.type])}
+          render={(popup) => basic(popup)}
+        />
+      </div>,
+    )
+    let trigger = $('#trigger')!
+    await until(() => trigger.hasAttribute('aria-expanded'), 'the popup never ran')
+    await act(() => trigger.click())
+    assert.deepEqual(events.seen, [[true, 'trigger-press']])
+    assert.deepEqual(accepted, [], 'a canceled change')
+
+    veto = false
+    await act(() => trigger.click())
+    await frames()
+    assert.deepEqual(accepted, [[true, 'trigger-press', 'click']])
+    assert.equal(isShown($('[role="dialog"]')), false, 'the caller kept it closed')
   })
 
   it('takes its id from the Context, so the server and the browser agree', async (t) => {
