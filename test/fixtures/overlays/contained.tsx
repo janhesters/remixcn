@@ -8,14 +8,7 @@ import type { Handle, RemixNode } from 'remix/component'
 
 import { anchorPosition } from '#remixcn/lib/anchor-position.ts'
 import { button } from '#remixcn/ui/button.tsx'
-import {
-  Popover,
-  PopoverContent,
-  PopoverDescription,
-  PopoverHeader,
-  PopoverTitle,
-  PopoverTrigger,
-} from '#remixcn/ui/popover.tsx'
+import { popover } from '#remixcn/ui/popover.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const boxStyles = css({
@@ -53,15 +46,17 @@ function TransformedBox(handle: Handle<{ children?: RemixNode; portal?: boolean 
 export const ContainedPopover = clientEntry(import.meta.url, function ContainedPopover() {
   return () => (
     <TransformedBox portal>
-      <Popover defaultOpen>
-        <PopoverTrigger mix={button({ variant: 'outline' })}>Payment terms</PopoverTrigger>
-        <PopoverContent align="start" initialFocus={false} finalFocus={false}>
-          <PopoverHeader>
-            <PopoverTitle>Payment terms</PopoverTitle>
-            <PopoverDescription>Acme Labs pays within 30 days.</PopoverDescription>
-          </PopoverHeader>
-        </PopoverContent>
-      </Popover>
+      <popover.Context defaultOpen>
+        <button mix={[button({ variant: 'outline' }), popover.trigger()]}>Payment terms</button>
+        <popover.Portal>
+          <div mix={popover.content({ align: 'start', initialFocus: false, finalFocus: false })}>
+            <div mix={popover.header()}>
+              <h2 mix={popover.title()}>Payment terms</h2>
+              <p mix={popover.description()}>Acme Labs pays within 30 days.</p>
+            </div>
+          </div>
+        </popover.Portal>
+      </popover.Context>
     </TransformedBox>
   )
 })

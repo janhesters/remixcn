@@ -22,7 +22,7 @@ import type { CalendarLabels, DateRange } from '#remixcn/ui/calendar.tsx'
 import { describedBy, field, FieldError } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import { inputGroup } from '#remixcn/ui/input-group.tsx'
-import { Popover, PopoverContent, popoverOpenChangeType, PopoverTrigger, popoverTrigger } from '#remixcn/ui/popover.tsx'
+import { onPopoverOpenChange, popover } from '#remixcn/ui/popover.tsx'
 
 // A date picker is a Popover with a Calendar inside: there is no DatePicker
 // part. Each picker here is a client entry. Pass `today` and `locale` from
@@ -118,35 +118,34 @@ export const DatePickerDemo = clientEntry(import.meta.url, function DatePickerDe
   return () => {
     let { today, locale = 'en-US', name } = handle.props
     return (
-      <Popover>
-        <PopoverTrigger
+      <popover.Context id={id.content}>
+        <button
           id={id.trigger}
           data-empty={date ? undefined : ''}
-          mix={[button({ variant: 'outline' }), spreadTriggerStyles, fieldWidth(13.25)]}
+          mix={[button({ variant: 'outline' }), spreadTriggerStyles, fieldWidth(13.25), popover.trigger()]}
         >
           {date ? longDate(date, locale) : <span>Pick a date</span>}
           <ChevronDownIcon data-icon="inline-end" />
-        </PopoverTrigger>
-        <PopoverContent
-          id={id.content}
-          align="start"
-          aria-label="Choose a date"
-          initialFocus={calendarIn(id.content)}
-          mix={flushPopover}
-        >
-          <Calendar
-            today={today}
-            locale={locale}
-            name={name}
-            value={date}
-            defaultMonth={date ?? undefined}
-            mix={onCalendarChange((event) => {
-              date = event.value as CivilDate | null
-              void handle.update()
-            })}
-          />
-        </PopoverContent>
-      </Popover>
+        </button>
+        <popover.Portal>
+          <div
+            aria-label="Choose a date"
+            mix={[popover.content({ align: 'start', initialFocus: calendarIn(id.content) }), flushPopover]}
+          >
+            <Calendar
+              today={today}
+              locale={locale}
+              name={name}
+              value={date}
+              defaultMonth={date ?? undefined}
+              mix={onCalendarChange((event) => {
+                date = event.value as CivilDate | null
+                void handle.update()
+              })}
+            />
+          </div>
+        </popover.Portal>
+      </popover.Context>
     )
   }
 })
@@ -163,33 +162,32 @@ export const DatePickerBasic = clientEntry(import.meta.url, function DatePickerB
         <label id={id.label} for={id.trigger} mix={field.label()}>
           Date
         </label>
-        <Popover>
-          <PopoverTrigger
+        <popover.Context id={id.content}>
+          <button
             id={id.trigger}
             aria-labelledby={`${id.label} ${id.trigger}`}
-            mix={[button({ variant: 'outline' }), triggerStyles]}
+            mix={[button({ variant: 'outline' }), triggerStyles, popover.trigger()]}
           >
             {date ? longDate(date, locale) : <span>Pick a date</span>}
-          </PopoverTrigger>
-          <PopoverContent
-            id={id.content}
-            align="start"
-            aria-label="Choose a date"
-            initialFocus={calendarIn(id.content)}
-            mix={flushPopover}
-          >
-            <Calendar
-              today={today}
-              locale={locale}
-              name={name}
-              value={date}
-              mix={onCalendarChange((event) => {
-                date = event.value as CivilDate | null
-                void handle.update()
-              })}
-            />
-          </PopoverContent>
-        </Popover>
+          </button>
+          <popover.Portal>
+            <div
+              aria-label="Choose a date"
+              mix={[popover.content({ align: 'start', initialFocus: calendarIn(id.content) }), flushPopover]}
+            >
+              <Calendar
+                today={today}
+                locale={locale}
+                name={name}
+                value={date}
+                mix={onCalendarChange((event) => {
+                  date = event.value as CivilDate | null
+                  void handle.update()
+                })}
+              />
+            </div>
+          </popover.Portal>
+        </popover.Context>
       </div>
     )
   }
@@ -212,38 +210,37 @@ export const DatePickerRange = clientEntry(import.meta.url, function DatePickerR
         <label id={id.label} for={id.trigger} mix={field.label()}>
           Date Picker Range
         </label>
-        <Popover>
-          <PopoverTrigger
+        <popover.Context id={id.content}>
+          <button
             id={id.trigger}
             aria-labelledby={`${id.label} ${id.trigger}`}
             data-empty={range ? undefined : ''}
-            mix={[button({ variant: 'outline' }), triggerStyles, rangeTriggerStyles]}
+            mix={[button({ variant: 'outline' }), triggerStyles, rangeTriggerStyles, popover.trigger()]}
           >
             <CalendarIcon data-icon="inline-start" />
             {label ?? <span>Pick a date</span>}
-          </PopoverTrigger>
-          <PopoverContent
-            id={id.content}
-            align="start"
-            aria-label="Choose dates"
-            initialFocus={calendarIn(id.content)}
-            mix={flushPopover}
-          >
-            <Calendar
-              today={handle.props.today ?? today}
-              locale={locale}
-              name={name}
-              mode="range"
-              defaultMonth={from}
-              value={range}
-              numberOfMonths={2}
-              mix={onCalendarChange((event) => {
-                range = event.value as DateRange | null
-                void handle.update()
-              })}
-            />
-          </PopoverContent>
-        </Popover>
+          </button>
+          <popover.Portal>
+            <div
+              aria-label="Choose dates"
+              mix={[popover.content({ align: 'start', initialFocus: calendarIn(id.content) }), flushPopover]}
+            >
+              <Calendar
+                today={handle.props.today ?? today}
+                locale={locale}
+                name={name}
+                mode="range"
+                defaultMonth={from}
+                value={range}
+                numberOfMonths={2}
+                mix={onCalendarChange((event) => {
+                  range = event.value as DateRange | null
+                  void handle.update()
+                })}
+              />
+            </div>
+          </popover.Portal>
+        </popover.Context>
       </div>
     )
   }
@@ -267,43 +264,43 @@ export const DatePickerDateOfBirth = clientEntry(
           <label id={id.label} for={id.trigger} mix={field.label()}>
             Date of birth
           </label>
-          <Popover open={open}>
-            <PopoverTrigger
+          <popover.Context id={id.content} open={open}>
+            <button
               id={id.trigger}
               aria-labelledby={`${id.label} ${id.trigger}`}
-              mix={[button({ variant: 'outline' }), triggerStyles]}
+              mix={[button({ variant: 'outline' }), triggerStyles, popover.trigger()]}
             >
               {date ? formatCivilDate(date, locale, { dateStyle: 'medium' }) : 'Select date'}
-            </PopoverTrigger>
-            <PopoverContent
-              id={id.content}
-              align="start"
-              aria-label="Choose a date"
-              initialFocus={calendarIn(id.content)}
-              mix={[
-                flushPopover,
-                on(popoverOpenChangeType, (event) => {
-                  open = event.open
-                  void handle.update()
-                }),
-              ]}
-            >
-              <Calendar
-                today={today}
-                locale={locale}
-                name={name}
-                value={date}
-                defaultMonth={date ?? undefined}
-                max={today}
-                captionLayout="dropdown"
-                mix={onCalendarChange((event) => {
-                  date = event.value as CivilDate | null
-                  open = false
-                  void handle.update()
-                })}
-              />
-            </PopoverContent>
-          </Popover>
+            </button>
+            <popover.Portal>
+              <div
+                aria-label="Choose a date"
+                mix={[
+                  popover.content({ align: 'start', initialFocus: calendarIn(id.content) }),
+                  flushPopover,
+                  onPopoverOpenChange((event) => {
+                    open = event.open
+                    void handle.update()
+                  }),
+                ]}
+              >
+                <Calendar
+                  today={today}
+                  locale={locale}
+                  name={name}
+                  value={date}
+                  defaultMonth={date ?? undefined}
+                  max={today}
+                  captionLayout="dropdown"
+                  mix={onCalendarChange((event) => {
+                    date = event.value as CivilDate | null
+                    open = false
+                    void handle.update()
+                  })}
+                />
+              </div>
+            </popover.Portal>
+          </popover.Context>
         </div>
       )
     }
@@ -431,47 +428,50 @@ export const DatePickerInput = clientEntry(
                   <XIcon />
                 </button>
               ) : null}
-              <Popover open={open}>
+              <popover.Context id={contentId} open={open}>
                 <button
                   aria-label="Choose a date"
-                  mix={[inputGroup.button({ size: 'icon-xs', variant: 'ghost' }), popoverTrigger()]}
+                  mix={[inputGroup.button({ size: 'icon-xs', variant: 'ghost' }), popover.trigger()]}
                 >
                   <CalendarIcon />
                 </button>
-                <PopoverContent
-                  id={contentId}
-                  align="end"
-                  alignOffset={-8}
-                  sideOffset={10}
-                  aria-label="Choose a date"
-                  initialFocus={calendarIn(contentId)}
-                  finalFocus={() => input}
-                  mix={[
-                    flushPopover,
-                    on(popoverOpenChangeType, (event) => {
-                      open = event.open
-                      void handle.update()
-                    }),
-                  ]}
-                >
-                  <Calendar
-                    today={today}
-                    locale={locale}
-                    value={date}
-                    month={month}
+                <popover.Portal>
+                  <div
+                    aria-label="Choose a date"
                     mix={[
-                      onCalendarChange((event) => {
-                        open = false
-                        write(event.value as CivilDate | null)
+                      popover.content({
+                        align: 'end',
+                        alignOffset: -8,
+                        sideOffset: 10,
+                        initialFocus: calendarIn(contentId),
+                        finalFocus: () => input,
                       }),
-                      onCalendarMonthChange((event) => {
-                        month = event.month
+                      flushPopover,
+                      onPopoverOpenChange((event) => {
+                        open = event.open
                         void handle.update()
                       }),
                     ]}
-                  />
-                </PopoverContent>
-              </Popover>
+                  >
+                    <Calendar
+                      today={today}
+                      locale={locale}
+                      value={date}
+                      month={month}
+                      mix={[
+                        onCalendarChange((event) => {
+                          open = false
+                          write(event.value as CivilDate | null)
+                        }),
+                        onCalendarMonthChange((event) => {
+                          month = event.month
+                          void handle.update()
+                        }),
+                      ]}
+                    />
+                  </div>
+                </popover.Portal>
+              </popover.Context>
             </div>
           </div>
           <p id={hintId} mix={field.description()}>
@@ -499,44 +499,44 @@ export const DatePickerTime = clientEntry(import.meta.url, function DatePickerTi
           <label id={id.label} for={id.trigger} mix={field.label()}>
             Date
           </label>
-          <Popover open={open}>
-            <PopoverTrigger
+          <popover.Context id={id.content} open={open}>
+            <button
               id={id.trigger}
               aria-labelledby={`${id.label} ${id.trigger}`}
-              mix={[button({ variant: 'outline' }), spreadTriggerStyles]}
+              mix={[button({ variant: 'outline' }), spreadTriggerStyles, popover.trigger()]}
             >
               {date ? formatCivilDate(date, locale, { dateStyle: 'medium' }) : 'Select date'}
               <ChevronDownIcon data-icon="inline-end" />
-            </PopoverTrigger>
-            <PopoverContent
-              id={id.content}
-              align="start"
-              aria-label="Choose a date"
-              initialFocus={calendarIn(id.content)}
-              mix={[
-                flushPopover,
-                on(popoverOpenChangeType, (event) => {
-                  open = event.open
-                  void handle.update()
-                }),
-              ]}
-            >
-              <Calendar
-                today={today}
-                locale={locale}
-                name={name}
-                value={date}
-                defaultMonth={date ?? undefined}
-                captionLayout="dropdown"
-                endMonth={today && toCivilDate({ year: dateParts(today).year + 5, month: 12, day: 1 })}
-                mix={onCalendarChange((event) => {
-                  date = event.value as CivilDate | null
-                  open = false
-                  void handle.update()
-                })}
-              />
-            </PopoverContent>
-          </Popover>
+            </button>
+            <popover.Portal>
+              <div
+                aria-label="Choose a date"
+                mix={[
+                  popover.content({ align: 'start', initialFocus: calendarIn(id.content) }),
+                  flushPopover,
+                  onPopoverOpenChange((event) => {
+                    open = event.open
+                    void handle.update()
+                  }),
+                ]}
+              >
+                <Calendar
+                  today={today}
+                  locale={locale}
+                  name={name}
+                  value={date}
+                  defaultMonth={date ?? undefined}
+                  captionLayout="dropdown"
+                  endMonth={today && toCivilDate({ year: dateParts(today).year + 5, month: 12, day: 1 })}
+                  mix={onCalendarChange((event) => {
+                    date = event.value as CivilDate | null
+                    open = false
+                    void handle.update()
+                  })}
+                />
+              </div>
+            </popover.Portal>
+          </popover.Context>
         </div>
         <div mix={[field(), timeFieldStyles]}>
           <label for={timeId} mix={field.label()}>
@@ -585,40 +585,39 @@ export const DatePickerRtl = clientEntry(
       let { today, name, language = 'ar' } = handle.props
       let text = rtl[language]
       return (
-        <Popover>
-          <PopoverTrigger
+        <popover.Context id={id.content}>
+          <button
             id={id.trigger}
             dir="rtl"
             lang={text.locale}
             data-empty={date ? undefined : ''}
-            mix={[button({ variant: 'outline' }), spreadTriggerStyles, fieldWidth(13.25)]}
+            mix={[button({ variant: 'outline' }), spreadTriggerStyles, fieldWidth(13.25), popover.trigger()]}
           >
             {date ? longDate(date, text.locale) : <span>{text.placeholder}</span>}
             <ChevronDownIcon data-icon="inline-end" />
-          </PopoverTrigger>
-          <PopoverContent
-            id={id.content}
-            dir="rtl"
-            align="start"
-            aria-label={text.choose}
-            initialFocus={calendarIn(id.content)}
-            mix={flushPopover}
-          >
-            <Calendar
-              today={today}
-              locale={text.locale}
-              labels={text.labels}
+          </button>
+          <popover.Portal>
+            <div
               dir="rtl"
-              name={name}
-              value={date}
-              defaultMonth={date ?? undefined}
-              mix={onCalendarChange((event) => {
-                date = event.value as CivilDate | null
-                void handle.update()
-              })}
-            />
-          </PopoverContent>
-        </Popover>
+              aria-label={text.choose}
+              mix={[popover.content({ align: 'start', initialFocus: calendarIn(id.content) }), flushPopover]}
+            >
+              <Calendar
+                today={today}
+                locale={text.locale}
+                labels={text.labels}
+                dir="rtl"
+                name={name}
+                value={date}
+                defaultMonth={date ?? undefined}
+                mix={onCalendarChange((event) => {
+                  date = event.value as CivilDate | null
+                  void handle.update()
+                })}
+              />
+            </div>
+          </popover.Portal>
+        </popover.Context>
       )
     }
   },

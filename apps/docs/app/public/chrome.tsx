@@ -13,13 +13,7 @@ import { Icon } from '../../../../registry/lib/icons.tsx'
 import { pageTheme } from '../../../../registry/lib/theme-keeper.ts'
 import type { ThemeKeeper } from '../../../../registry/lib/theme-keeper.ts'
 import { button } from '../../../../registry/ui/button.tsx'
-import {
-  Popover,
-  PopoverContent,
-  PopoverTitle,
-  PopoverTrigger,
-  popoverOpenChangeType,
-} from '../../../../registry/ui/popover.tsx'
+import { onPopoverOpenChange, popover } from '../../../../registry/ui/popover.tsx'
 import { separator } from '../../../../registry/ui/separator.tsx'
 import { Sidebar, sidebar } from '../../../../registry/ui/sidebar.tsx'
 
@@ -226,62 +220,74 @@ function DocsMenu(
     let marked = withStates(navigation, current, links)
 
     return (
-      <Popover open={open} modal>
-        <PopoverTrigger data-docs-menu-trigger="" mix={button({ variant: 'ghost' })}>
+      <popover.Context id="docs-menu" open={open} modal>
+        <button data-docs-menu-trigger="" mix={[button({ variant: 'ghost' }), popover.trigger()]}>
           <MenuIcon />
           Menu
-        </PopoverTrigger>
-        <PopoverContent
-          id="docs-menu"
-          data-docs-menu=""
-          anchor={() => header() ?? { x: 0, y: 0 }}
-          side="bottom"
-          align="start"
-          sideOffset={0}
-          collisionPadding={0}
-          collisionAvoidance={{ side: 'none', align: 'none' }}
-          mix={[
-            ref((node) => (content = node)),
-            on(popoverOpenChangeType, (event) => setOpen(event.open)),
-            on('click', (event) => {
-              if (opensHere(event)) setOpen(false)
-            }),
-          ]}
-        >
-          <nav aria-label="Docs" data-docs-menu-nav="">
-            <section aria-labelledby="docs-menu-title">
-              <PopoverTitle id="docs-menu-title" data-docs-menu-label="">
-                Menu
-              </PopoverTitle>
-              <ul>
-                {marked.after.map((link) => (
-                  <li key={link.href}>
-                    <a href={link.href} aria-current={link.state}>
-                      {link.title}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </section>
-            {marked.groups.map((group, index) => (
-              <section key={group.title} aria-labelledby={`docs-menu-group-${index}`}>
-                <h2 id={`docs-menu-group-${index}`} data-docs-menu-label="">
-                  {group.title}
+        </button>
+        <popover.Portal>
+          <div
+            data-docs-menu=""
+            mix={[
+              popover.content({
+                anchor: () => header() ?? { x: 0, y: 0 },
+                side: 'bottom',
+                align: 'start',
+                sideOffset: 0,
+                collisionPadding: 0,
+                collisionAvoidance: { side: 'none', align: 'none' },
+              }),
+              ref((node) => (content = node)),
+              onPopoverOpenChange((event) => {
+                if (event.target !== event.currentTarget) return
+                // A wide screen shows the sidebar instead, so a Menu the browser opened before the script ran stays closed there.
+                if (event.open && window.matchMedia(wideQuery).matches) event.preventDefault()
+                else setOpen(event.open)
+              }),
+              on('click', (event) => {
+                if (opensHere(event)) setOpen(false)
+              }),
+            ]}
+          >
+            <nav aria-label="Docs" data-docs-menu-nav="">
+              <section aria-labelledby="docs-menu-title">
+                <h2 data-docs-menu-label="" mix={popover.title()}>
+                  Menu
                 </h2>
                 <ul>
-                  {group.items.map((item) => (
-                    <li key={item.href}>
-                      <a href={item.href} aria-current={item.state} data-rmx-document={item.document ? '' : undefined}>
-                        {item.title}
+                  {marked.after.map((link) => (
+                    <li key={link.href}>
+                      <a href={link.href} aria-current={link.state}>
+                        {link.title}
                       </a>
                     </li>
                   ))}
                 </ul>
               </section>
-            ))}
-          </nav>
-        </PopoverContent>
-      </Popover>
+              {marked.groups.map((group, index) => (
+                <section key={group.title} aria-labelledby={`docs-menu-group-${index}`}>
+                  <h2 id={`docs-menu-group-${index}`} data-docs-menu-label="">
+                    {group.title}
+                  </h2>
+                  <ul>
+                    {group.items.map((item) => (
+                      <li key={item.href}>
+                        <a
+                          href={item.href}
+                          aria-current={item.state}
+                          data-rmx-document={item.document ? '' : undefined}
+                        >
+                          {item.title}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </nav>
+          </div>
+        </popover.Portal>
+      </popover.Context>
     )
   }
 }

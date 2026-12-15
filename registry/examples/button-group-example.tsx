@@ -34,14 +34,7 @@ import { menu } from '#remixcn/ui/dropdown-menu.tsx'
 import { field } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import { inputGroup } from '#remixcn/ui/input-group.tsx'
-import {
-  Popover,
-  PopoverContent,
-  PopoverDescription,
-  PopoverHeader,
-  PopoverTitle,
-  popoverTrigger,
-} from '#remixcn/ui/popover.tsx'
+import { popover } from '#remixcn/ui/popover.tsx'
 import { select } from '#remixcn/ui/select.tsx'
 import { textarea } from '#remixcn/ui/textarea.tsx'
 import { tooltip } from '#remixcn/ui/tooltip.tsx'
@@ -666,24 +659,26 @@ export const ButtonGroupPopover = clientEntry(import.meta.url, function ButtonGr
         <button mix={button({ variant: 'outline' })}>
           <BotIcon /> Copilot
         </button>
-        <Popover>
-          <button aria-label="Open Popover" mix={[button({ variant: 'outline', size: 'icon' }), popoverTrigger()]}>
+        <popover.Context>
+          <button aria-label="Open Popover" mix={[button({ variant: 'outline', size: 'icon' }), popover.trigger()]}>
             <ChevronDownIcon />
           </button>
-          <PopoverContent align="end" mix={popoverStyles}>
-            <PopoverHeader>
-              <PopoverTitle>Start a new task with Copilot</PopoverTitle>
-              <PopoverDescription>Describe your task in natural language.</PopoverDescription>
-            </PopoverHeader>
-            <div mix={field()}>
-              <label for={task} mix={[field.label(), css(visuallyHidden)]}>
-                Task Description
-              </label>
-              <textarea id={task} placeholder="I need to..." mix={[textarea(), noResizeStyles]} />
-              <p mix={field.description()}>Copilot will open a pull request for review.</p>
+          <popover.Portal>
+            <div mix={[popover.content({ align: 'end' }), popoverStyles]}>
+              <div mix={popover.header()}>
+                <h2 mix={popover.title()}>Start a new task with Copilot</h2>
+                <p mix={popover.description()}>Describe your task in natural language.</p>
+              </div>
+              <div mix={field()}>
+                <label for={task} mix={[field.label(), css(visuallyHidden)]}>
+                  Task Description
+                </label>
+                <textarea id={task} placeholder="I need to..." mix={[textarea(), noResizeStyles]} />
+                <p mix={field.description()}>Copilot will open a pull request for review.</p>
+              </div>
             </div>
-          </PopoverContent>
-        </Popover>
+          </popover.Portal>
+        </popover.Context>
       </div>
     )
   }

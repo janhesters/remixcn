@@ -153,7 +153,10 @@ async function language(page: Page, frame: Locator, preview: Locator, trigger: s
 
 /** Presses the frame's Toggle button and reads the note it opens. */
 async function note(page: Page, frame: Locator) {
-  let toggle = frame.locator('[data-slot="popover-trigger"]:not([data-parity-preview] *)').first()
+  let toggle = frame
+    .locator('[data-slot="popover-trigger"], [aria-haspopup="dialog"]')
+    .and(frame.locator(':not([data-parity-preview] *)'))
+    .first()
   if (!(await toggle.count())) return null
   let name = (await toggle.getAttribute('aria-label')) ?? (await toggle.textContent())?.trim() ?? null
   await toggle.click()

@@ -137,7 +137,7 @@ const shots: Shot[] = [
     colorScheme: 'dark',
     example: 'popover-hover',
     async prepare(page) {
-      await page.locator('[data-example="popover-hover"] [data-slot="popover-trigger"]').hover()
+      await page.locator('[data-example="popover-hover"] [aria-haspopup="dialog"]').hover()
       await page.locator(`${await popupOf(page, 'popover-hover')}[data-open]`).waitFor()
     },
   },
@@ -279,7 +279,7 @@ const shots: Shot[] = [
     javaScript: false,
     viewport: true,
     async prepare(page) {
-      let trigger = page.locator('[data-example="server-popover"] [data-slot="popover-trigger"]')
+      let trigger = page.locator('[data-example="server-popover"] [aria-haspopup="dialog"]')
       await trigger.scrollIntoViewIfNeeded()
       await trigger.click()
     },
@@ -291,7 +291,7 @@ const shots: Shot[] = [
     path: '/dropdown',
     example: 'dropdown-untouched',
     async prepare(page) {
-      await page.locator('[data-example="dropdown-untouched"] [data-slot="popover-trigger"]').click()
+      await page.locator('[data-example="dropdown-untouched"] [aria-haspopup="dialog"]').click()
       await page.locator(`${await popupOf(page, 'dropdown-untouched')}[data-open]`).waitFor()
     },
   },
@@ -303,13 +303,13 @@ const shots: Shot[] = [
     example: 'dropdown-changed',
     async beforeScript(page) {
       // The browser opens it natively, the reader picks US Dollar, and Escape closes it again.
-      await page.locator('[data-example="dropdown-changed"] [data-slot="popover-trigger"]').click()
+      await page.locator('[data-example="dropdown-changed"] [aria-haspopup="dialog"]').click()
       await page.locator('[data-example="dropdown-changed"] select').selectOption('usd')
       await page.keyboard.press('Escape')
       await page.locator('h1').click()
     },
     async prepare(page) {
-      await page.locator('[data-example="dropdown-changed"] [data-slot="popover-trigger"]').click()
+      await page.locator('[data-example="dropdown-changed"] [aria-haspopup="dialog"]').click()
       await page.locator(`${await popupOf(page, 'dropdown-changed')}[data-open]`).waitFor()
     },
   },

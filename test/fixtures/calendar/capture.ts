@@ -30,7 +30,7 @@ interface Shot {
 /** A date picker's popover, which renders in the body once its client entry runs (#824). */
 async function popoverOf(page: Page, example: string) {
   let id = await page
-    .locator(`[data-example="${example}"] [data-slot="popover-trigger"]`)
+    .locator(`[data-example="${example}"] [aria-haspopup="dialog"][id$="-trigger"]`)
     .first()
     .getAttribute('aria-controls')
   return page.locator(`[id="${id}"]`)
@@ -70,7 +70,7 @@ const shots: Shot[] = [
     colorScheme: 'dark',
     example: 'date-picker-range',
     async prepare(page) {
-      await page.locator('[data-example="date-picker-range"] [data-slot="popover-trigger"]').click()
+      await page.locator('[data-example="date-picker-range"] [aria-haspopup="dialog"][id$="-trigger"]').click()
       let popover = await popoverOf(page, 'date-picker-range')
       await popover.locator('[data-slot="calendar-day"][data-day="2026-01-27"]:not([data-outside]) button').click()
       await popover.locator('[data-slot="calendar-day"][data-day="2026-02-03"]:not([data-outside]) button').click()

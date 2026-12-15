@@ -11,7 +11,7 @@ import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { avatar } from '#remixcn/ui/avatar.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { menu, onMenuValueChange } from '#remixcn/ui/dropdown-menu.tsx'
-import { Popover, PopoverContent, popoverTrigger } from '#remixcn/ui/popover.tsx'
+import { popover } from '#remixcn/ui/popover.tsx'
 import { separator } from '#remixcn/ui/separator.tsx'
 import { getSidebarContext, onSidebarChange, Sidebar, sidebar } from '#remixcn/ui/sidebar.tsx'
 import type { SidebarChangeReason } from '#remixcn/ui/sidebar.tsx'
@@ -949,27 +949,29 @@ export const SidebarDocs = clientEntry(import.meta.url, function SidebarDocs(han
             <div mix={sidebar.header()}>
               <ul mix={sidebar.menu()}>
                 <li mix={sidebar.menuItem()}>
-                  <Popover>
-                    <button type="button" mix={[sidebar.menuButton({ size: 'lg' }), popoverTrigger()]}>
+                  <popover.Context>
+                    <button type="button" mix={[sidebar.menuButton({ size: 'lg' }), popover.trigger()]}>
                       <span mix={styles.menuButtonText}>
                         <span>Documentation</span>
                         <span mix={styles.muted}>v{version}</span>
                       </span>
                       <UpDownIcon />
                     </button>
-                    <PopoverContent align="start" aria-label="Versions" mix={styles.versions}>
-                      {versions.map((option) => (
-                        <a
-                          href={withVersion(current, option)}
-                          aria-current={option === version ? 'true' : undefined}
-                          mix={styles.version}
-                        >
-                          v{option}
-                          {option === version ? <CheckIcon /> : null}
-                        </a>
-                      ))}
-                    </PopoverContent>
-                  </Popover>
+                    <popover.Portal>
+                      <div aria-label="Versions" mix={[popover.content({ align: 'start' }), styles.versions]}>
+                        {versions.map((option) => (
+                          <a
+                            href={withVersion(current, option)}
+                            aria-current={option === version ? 'true' : undefined}
+                            mix={styles.version}
+                          >
+                            v{option}
+                            {option === version ? <CheckIcon /> : null}
+                          </a>
+                        ))}
+                      </div>
+                    </popover.Portal>
+                  </popover.Context>
                 </li>
               </ul>
               <form role="search" mix={styles.search}>
