@@ -352,7 +352,7 @@ describe('the AI Elements section without JavaScript', () => {
     await waitForText(heading(page), 'Prompt Input')
     for (let name of ['Installation', 'Usage', 'API reference', 'Keyboard and focus', 'Forms', 'Source and credits'])
       assert.ok(await page.getByRole('heading', { level: 2, name }).isVisible(), name)
-    assert.ok(await page.getByRole('heading', { level: 3, name: 'PromptInput', exact: true }).isVisible())
+    assert.ok(await page.getByRole('heading', { level: 3, name: 'promptInput', exact: true }).isVisible())
     assert.ok(await page.getByText('npx shadcn@latest add @remixcn/prompt-input').first().isVisible())
     assert.equal(await page.getByText('This example runs with JavaScript.').count(), 2)
 
