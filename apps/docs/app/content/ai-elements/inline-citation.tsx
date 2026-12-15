@@ -2,22 +2,63 @@ import * as examples from '../../../../../registry/examples/inline-citation.tsx'
 import { componentPage } from '../../component-page.tsx'
 import { A, Code, List, P } from '../../ui.tsx'
 
+/** A complete client entry, which test/cli.test.ts compiles and renders in a clean app. */
+export const usage = `// npx shadcn@latest add @remixcn/inline-citation installs it in your components directory.
+import { clientEntry } from 'remix/component'
+import type { Handle } from 'remix/component'
+
+import { citationHost, citationHref, inlineCitation } from '#remixcn/components/inline-citation.tsx'
+import type { CitationSource } from '#remixcn/components/inline-citation.tsx'
+import { hoverCard } from '#remixcn/ui/hover-card.tsx'
+
+export const Cite = clientEntry(import.meta.url, function Cite(handle: Handle<{ source: CitationSource }>) {
+  return () => {
+    let { url, title, description, quote } = handle.props.source
+    // undefined for anything but an absolute http or https URL, which then never becomes a link.
+    let href = citationHref(url)
+    let host = citationHost(url)
+    let chip = [inlineCitation.trigger(), hoverCard.trigger({ delay: 10, closeDelay: 100 })]
+
+    return (
+      <hoverCard.Context>
+        {href ? (
+          <a href={href} target="_blank" rel="noreferrer" mix={chip}>
+            {host}
+          </a>
+        ) : (
+          <button mix={chip}>{host}</button>
+        )}
+        <span mix={[inlineCitation.card(), hoverCard.content()]}>
+          <span mix={inlineCitation.source()}>
+            <span mix={inlineCitation.title()}>{title || host}</span>
+            {description ? <span mix={inlineCitation.description()}>{description}</span> : null}
+            {href ? (
+              <a href={href} target="_blank" rel="noreferrer" mix={inlineCitation.link()}>
+                {host}
+              </a>
+            ) : (
+              <span mix={inlineCitation.description()}>{host}</span>
+            )}
+            {quote ? <q mix={inlineCitation.quote()}>{quote}</q> : null}
+          </span>
+        </span>
+      </hoverCard.Context>
+    )
+  }
+})`
+
 export const page = componentPage({
   name: 'inline-citation',
   keywords: ['citation', 'source', 'footnote', 'hover card', 'quote', 'reference', 'ai'],
-  usage: `// npx shadcn@latest add @remixcn/inline-citation installs it in your components directory.
-import { Citation } from '#remixcn/components/inline-citation.tsx'
-
-// Inside your client entry:
-<p>
-  Pages stream in parts. <Citation sources={[{ url, title, description }]} />
-</p>`,
+  usage,
   usageNotes: () => (
     <P>
-      A chip after the cited words, such as “example.com +2”, that opens a card with each source. Every part renders
-      phrasing content, so a citation sits inside a paragraph. <Code>Citation</Code> builds it from data; compose{' '}
-      <Code>InlineCitationCard</Code> and its parts to lay it out yourself. The card is a{' '}
-      <A to="docs/components/hover-card/">Hover Card</A>.
+      A chip after the cited words, such as “example.com +2”, that opens a card with each source. You render the chip
+      and the card as phrasing elements, so a citation sits inside a paragraph, and <Code>inlineCitation</Code>'s mixins
+      give them their look. The card is a <A to="docs/components/hover-card/">Hover Card</A>: its open state lives in{' '}
+      <Code>hoverCard.Context</Code>, and each change, a tap's too, is an <Code>onHoverCardOpenChange()</Code> event you
+      may cancel. <Code>citationHref</Code>, <Code>citationHost</Code> and <Code>citationLabel</Code> turn your sources
+      into the chip's link and text.
     </P>
   ),
   examples: {
@@ -33,8 +74,8 @@ import { Citation } from '#remixcn/components/inline-citation.tsx'
   accessibility: () => (
     <List>
       <li>
-        The chip is a native link to the first source, which opens a new tab. When that URL isn't http or https, it's a
-        native button with <Code>aria-expanded</Code>.
+        The chip is a native link to the first source, which opens a new tab. When that URL isn't http or https, render
+        a native button: <Code>inlineCitation.trigger()</Code> gives it <Code>aria-expanded</Code>.
       </li>
       <li>
         A mouse click follows the link. On touch or with a pen, the first tap opens the card without leaving the page,
@@ -51,10 +92,10 @@ import { Citation } from '#remixcn/components/inline-citation.tsx'
   edgeCases: () => (
     <List>
       <li>
-        Only absolute <Code>http:</Code> and <Code>https:</Code> URLs become links; others show as text. Caller text
-        never renders as markup.
+        <Code>citationHref</Code> returns only absolute <Code>http:</Code> and <Code>https:</Code> URLs, so others show
+        as text. Caller text never renders as markup.
       </li>
-      <li>No sources render nothing. A citation of several sources lists every one in its card.</li>
+      <li>A citation of several sources lists every one in its card, and its chip names the first with “+N”.</li>
     </List>
   ),
   related: ['sources', 'hover-card', 'ai-message'],
