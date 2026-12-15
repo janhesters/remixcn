@@ -1,3 +1,4 @@
+import type { BrowserContext } from 'playwright'
 import * as assert from 'remix/assert'
 import { createTestServer } from 'remix/node-fetch-server/test'
 import { describe, it } from 'remix/test'
@@ -244,9 +245,9 @@ describe('Toast examples', () => {
     assert.equal(await page.locator('[data-slot="toast-announcer"] [role="status"] > *').count(), 1)
   })
 
-  it("keep each provider's toasts in its own region", async (t) => {
+  it("keep each manager's toasts in its own viewport", async (t) => {
     let page = await open(t)
-    await press(page, 'Own provider')
+    await press(page, 'Own viewport')
     await press(page, 'Basic')
 
     assert.deepEqual(await titles(page, 'Editor notifications (Alt+E)'), ['Draft saved'])
@@ -335,7 +336,7 @@ describe('Toast styles', () => {
       await press(page, 'With action')
       await press(page, 'Persistent')
       await press(page, 'Promise')
-      await press(page, 'Own provider')
+      await press(page, 'Own viewport')
       await press(page, 'Sonner with action')
       await press(page, 'Sonner types', 'Error')
       await press(page, 'Sonner custom')
@@ -388,6 +389,27 @@ describe('Toast styles', () => {
       }),
       ['solid', '2px', 'solid'],
     )
+  })
+
+  it('render each named region without JavaScript, with no toast and no live region until the script runs', async (t) => {
+    let examples = await createToastExamples()
+    t.after(() => void examples.close())
+    let server = await createTestServer(examples.fetch)
+    // A context this test opens closes before the server, which t.serve() closes after its own page.
+    let contexts: BrowserContext[] = []
+    t.after(() => Promise.all(contexts.map((context) => context.close())))
+    let served = await t.serve(server)
+    let context = await served.context().browser()!.newContext({ baseURL: server.baseUrl, javaScriptEnabled: false })
+    contexts.push(context)
+    let page = await context.newPage()
+    await page.goto('/')
+
+    for (let name of ['Notifications (F6)', 'Notifications (Alt+T)', 'Editor notifications (Alt+E)']) {
+      await region(page, name).waitFor({ state: 'attached' })
+    }
+    assert.equal(await page.locator('[data-slot="toast"]').count(), 0)
+    assert.equal(await page.locator('[aria-live]').count(), 0)
+    assert.equal(await example(page, 'Basic').getByRole('button').count(), 1)
   })
 
   it('fit a 320px wide viewport without scrolling sideways, also with text at 200%', async (t) => {

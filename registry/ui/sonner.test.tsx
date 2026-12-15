@@ -11,7 +11,7 @@ function attributes(html: string, tag: string) {
 }
 
 describe('Sonner on the server', () => {
-  it("renders Sonner's region: bottom right, named with its Alt+T hotkey, with empty live regions", async () => {
+  it("renders Sonner's region: bottom right, named with its Alt+T hotkey, and leaves the live regions to the browser", async () => {
     let html = await renderToString(<Toaster />)
     let region = attributes(html, 'section')
 
@@ -20,7 +20,7 @@ describe('Sonner on the server', () => {
     assert.equal(region.get('data-position'), 'bottom-end')
     assert.equal(region.get('aria-label'), 'Notifications (Alt+T)')
     assert.equal(region.has('data-theme'), false)
-    assert.match(html, /<div role="status" aria-live="polite" aria-atomic="false"><\/div>/)
+    assert.doesNotMatch(html, /aria-live/)
   })
 
   it("maps Sonner's positions to sides that follow the text direction, and reads its theme, label and hotkey", async () => {
@@ -50,8 +50,8 @@ describe('Sonner on the server', () => {
   it('keeps no toast on the server: toast() throws without a mounted Toaster', async () => {
     await renderToString(<Toaster />)
 
-    assert.throws(() => toast('Event has been created'), /No ToastProvider is mounted/)
-    assert.throws(() => toast.success('Saved', { toasterId: 'side' }), /No ToastProvider is mounted/)
+    assert.throws(() => toast('Event has been created'), /No toast viewport shows this toast manager/)
+    assert.throws(() => toast.success('Saved', { toasterId: 'side' }), /No toast viewport shows this toast manager/)
     assert.equal(toast.dismiss(), undefined)
   })
 })

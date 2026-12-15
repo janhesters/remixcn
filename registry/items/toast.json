@@ -2,7 +2,7 @@
   "name": "toast",
   "type": "registry:ui",
   "title": "Toast",
-  "description": "Toasts in a stack that pauses on hover and focus: a Toaster, the toast manager, and the provider, viewport and parts to build your own.",
-  "registryDependencies": ["@remixcn/button", "@remixcn/icons", "@remixcn/styles", "@remixcn/theme"],
+  "description": "Toasts you render with toast.viewport() and toast.item() from a manager you subscribe to, in a stack that pauses on hover and focus, and a Toaster that shows toastManager's toasts.",
+  "registryDependencies": ["@remixcn/announce", "@remixcn/button", "@remixcn/gesture", "@remixcn/icons", "@remixcn/styles", "@remixcn/theme"],
   "files": [{ "path": "registry/ui/toast.tsx", "type": "registry:ui", "target": "@ui/toast.tsx" }]
 }

@@ -3,6 +3,6 @@
   "type": "registry:ui",
   "title": "Sonner",
   "description": "Sonner's Toaster and toast() names on top of Toast, without the sonner package: typed toasts, actions, promises and several Toasters.",
-  "registryDependencies": ["@remixcn/button", "@remixcn/styles", "@remixcn/theme", "@remixcn/toast"],
+  "registryDependencies": ["@remixcn/button", "@remixcn/icons", "@remixcn/styles", "@remixcn/theme", "@remixcn/toast"],
   "files": [{ "path": "registry/ui/sonner.tsx", "type": "registry:ui", "target": "@ui/sonner.tsx" }]
 }

@@ -115,7 +115,7 @@ const shots: Shot[] = [
     colorScheme: 'dark',
     async prepare(page) {
       await press(page, 'Right to left')
-      await press(page, 'Own provider')
+      await press(page, 'Own viewport')
     },
   },
   {

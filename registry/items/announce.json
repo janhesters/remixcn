@@ -1,0 +1,8 @@
+{
+  "name": "announce",
+  "type": "registry:lib",
+  "title": "Announcer",
+  "description": "Reads changes aloud through one live region: each update's phrases as one change, each phrase once, with the text a screen reader reads for an element.",
+  "registryDependencies": ["@remixcn/licenses"],
+  "files": [{ "path": "registry/lib/announce.tsx", "type": "registry:lib", "target": "@lib/announce.tsx" }]
+}
