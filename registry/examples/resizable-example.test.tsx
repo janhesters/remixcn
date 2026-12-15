@@ -14,7 +14,7 @@ describe('Resizable examples', () => {
 
     assert.equal(opening(html, 'resizable-panel-group').length, 2)
     assert.equal(opening(html, 'resizable-panel').length, 4)
-    assert.equal(opening(html, 'resizable-handle-icon').length, 2)
+    assert.equal(opening(html, 'resizable-handle').filter((tag) => tag.attributes.has('data-with-handle')).length, 2)
   })
 
   // Regression: the right-to-left example rendered left to right on the site, where no page sets dir; https://github.com/janhesters/remixcn/issues/245
@@ -24,16 +24,17 @@ describe('Resizable examples', () => {
 
     assert.equal(root?.attributes.get('dir'), 'rtl')
     assert.equal(root?.attributes.get('lang'), 'ar')
-    assert.equal(opening(html, 'resizable-handle-icon').length, 2)
+    assert.equal(opening(html, 'resizable-handle').filter((tag) => tag.attributes.has('data-with-handle')).length, 2)
   })
 
   it('show how the nested demos assemble their parts in View Code', () => {
     for (let name of ['ResizableNested', 'ResizableRightToLeft']) {
       let source = readExample('registry/examples/resizable-example.tsx', name)
 
-      assert.equal(source.match(/<ResizablePanelGroup\b/g)?.length, 2, name)
-      assert.equal(source.match(/<ResizablePanel\b/g)?.length, 4, name)
-      assert.equal(source.match(/<ResizableHandle withHandle\b/g)?.length, 2, name)
+      assert.equal(source.match(/<resizable\.Context\b/g)?.length, 2, name)
+      assert.equal(source.match(/resizable\.group\(\)/g)?.length, 2, name)
+      assert.equal(source.match(/resizable\.panel\(/g)?.length, 4, name)
+      assert.equal(source.match(/resizable\.handle\(\{ withHandle: true \}\)/g)?.length, 2, name)
     }
   })
 })

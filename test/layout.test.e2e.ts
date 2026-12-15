@@ -48,11 +48,22 @@ function handles(page: Page, name: string) {
   return example(page, name).locator('[data-slot="resizable-handle"]')
 }
 
+// Each panel's rendered share of its group's panels, in percent, so it reads the same before and after hydration.
 function panelSizes(page: Page, name: string) {
   return example(page, name)
     .locator('[data-slot="resizable-panel"]')
     .evaluateAll((panels) =>
-      panels.map((panel) => Math.round(Number.parseFloat((panel as HTMLElement).style.flexGrow))),
+      panels.map((panel) => {
+        let group = panel.parentElement as HTMLElement
+        let vertical = getComputedStyle(group).flexDirection === 'column'
+        let length = (element: Element) => {
+          let box = element.getBoundingClientRect()
+          return vertical ? box.height : box.width
+        }
+        let siblings = [...group.children].filter((child) => child.getAttribute('data-slot') === 'resizable-panel')
+        let total = siblings.reduce((sum, sibling) => sum + length(sibling), 0)
+        return Math.round((length(panel) / total) * 100)
+      }),
     )
 }
 
@@ -60,8 +71,13 @@ function viewport(page: Page, name: string) {
   return example(page, name).locator('[data-slot="scroll-area-viewport"]').first()
 }
 
-function computed(locator: Locator, property: string) {
-  return locator.first().evaluate((element, name) => getComputedStyle(element).getPropertyValue(name), property)
+function computed(locator: Locator, property: string, pseudo?: string) {
+  return locator
+    .first()
+    .evaluate((element, [name, part]) => getComputedStyle(element, part).getPropertyValue(name as string), [
+      property,
+      pseudo,
+    ] as const)
 }
 
 async function center(locator: Locator) {
@@ -409,8 +425,9 @@ describe('Resizable and Scroll Area examples', () => {
     let separator = handles(page, 'resizable-with-handle').first()
     assert.notEqual(await computed(separator, 'border-inline-start-color'), 'rgba(0, 0, 0, 0)')
     assert.equal(await computed(separator, 'border-inline-start-width'), '1px')
-    let grip = example(page, 'resizable-with-handle').locator('[data-slot="resizable-handle-icon"]')
-    assert.notEqual(await computed(grip, 'border-top-color'), 'rgba(0, 0, 0, 0)')
+    // The grip is the handle's ::before.
+    assert.notEqual(await computed(separator, 'border-top-color', '::before'), 'rgba(0, 0, 0, 0)')
+    assert.equal(await computed(separator, 'width', '::before'), '4px')
   })
 
   it('draws the handle line at 3:1 in both themes and shows a focus ring', async (t) => {

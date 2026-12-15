@@ -6,16 +6,11 @@
 // Resizable examples, after the demos on shadcn's Resizable page, in its
 // order, then more from its resizable-example.tsx. The handles need the
 // browser, so each example is a client entry. The server still renders
-// every layout from its percentages.
+// every panel at its default size.
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import {
-  ResizableHandle,
-  ResizablePanel,
-  ResizablePanelGroup,
-  resizableLayoutChangeType,
-} from '#remixcn/ui/resizable.tsx'
+import { onResizableLayoutChange, resizable } from '#remixcn/ui/resizable.tsx'
 import type { ResizableLayout } from '#remixcn/ui/resizable.tsx'
 
 // Layout for the examples, the way an app would size and fill its own panels
@@ -86,53 +81,61 @@ function Label(handle: Handle<{ children?: string }>) {
 /** shadcn's lead demo: a vertical group inside a panel of a horizontal one, each handle with a grip. */
 export const ResizableNested = clientEntry(import.meta.url, function ResizableNested() {
   return () => (
-    <ResizablePanelGroup orientation="horizontal" mix={[styles.nestedGroup, styles.narrow]}>
-      <ResizablePanel id="nested-one" defaultSize="50%">
-        <div mix={[styles.panelContent, styles.tallPanelContent]}>
-          <span mix={styles.panelLabel}>One</span>
+    <resizable.Context direction="horizontal">
+      <div mix={[resizable.group(), styles.nestedGroup, styles.narrow]}>
+        <div id="nested-one" mix={resizable.panel({ defaultSize: '50%' })}>
+          <div mix={[styles.panelContent, styles.tallPanelContent]}>
+            <span mix={styles.panelLabel}>One</span>
+          </div>
         </div>
-      </ResizablePanel>
-      <ResizableHandle withHandle aria-label="Resize one" />
-      <ResizablePanel id="nested-right" defaultSize="50%">
-        <ResizablePanelGroup orientation="vertical">
-          <ResizablePanel id="nested-two" defaultSize="25%">
-            <Label>Two</Label>
-          </ResizablePanel>
-          <ResizableHandle withHandle aria-label="Resize two" />
-          <ResizablePanel id="nested-three" defaultSize="75%">
-            <Label>Three</Label>
-          </ResizablePanel>
-        </ResizablePanelGroup>
-      </ResizablePanel>
-    </ResizablePanelGroup>
+        <div aria-label="Resize one" mix={resizable.handle({ withHandle: true })} />
+        <div id="nested-right" mix={resizable.panel({ defaultSize: '50%' })}>
+          <resizable.Context direction="vertical">
+            <div mix={resizable.group()}>
+              <div id="nested-two" mix={resizable.panel({ defaultSize: '25%' })}>
+                <Label>Two</Label>
+              </div>
+              <div aria-label="Resize two" mix={resizable.handle({ withHandle: true })} />
+              <div id="nested-three" mix={resizable.panel({ defaultSize: '75%' })}>
+                <Label>Three</Label>
+              </div>
+            </div>
+          </resizable.Context>
+        </div>
+      </div>
+    </resizable.Context>
   )
 })
 
 export const ResizableVertical = clientEntry(import.meta.url, function ResizableVertical() {
   return () => (
-    <ResizablePanelGroup orientation="vertical" mix={[styles.group, styles.narrow]}>
-      <ResizablePanel id="vertical-header" defaultSize="25%">
-        <Label>Header</Label>
-      </ResizablePanel>
-      <ResizableHandle aria-label="Resize the header" />
-      <ResizablePanel id="vertical-content" defaultSize="75%">
-        <Label>Content</Label>
-      </ResizablePanel>
-    </ResizablePanelGroup>
+    <resizable.Context direction="vertical">
+      <div mix={[resizable.group(), styles.group, styles.narrow]}>
+        <div id="vertical-header" mix={resizable.panel({ defaultSize: '25%' })}>
+          <Label>Header</Label>
+        </div>
+        <div aria-label="Resize the header" mix={resizable.handle()} />
+        <div id="vertical-content" mix={resizable.panel({ defaultSize: '75%' })}>
+          <Label>Content</Label>
+        </div>
+      </div>
+    </resizable.Context>
   )
 })
 
 export const ResizableWithHandle = clientEntry(import.meta.url, function ResizableWithHandle() {
   return () => (
-    <ResizablePanelGroup orientation="horizontal" mix={[styles.group, styles.narrow]}>
-      <ResizablePanel id="handle-sidebar" defaultSize="25%">
-        <Label>Sidebar</Label>
-      </ResizablePanel>
-      <ResizableHandle withHandle aria-label="Resize the sidebar" />
-      <ResizablePanel id="handle-content" defaultSize="75%">
-        <Label>Content</Label>
-      </ResizablePanel>
-    </ResizablePanelGroup>
+    <resizable.Context direction="horizontal">
+      <div mix={[resizable.group(), styles.group, styles.narrow]}>
+        <div id="handle-sidebar" mix={resizable.panel({ defaultSize: '25%' })}>
+          <Label>Sidebar</Label>
+        </div>
+        <div aria-label="Resize the sidebar" mix={resizable.handle({ withHandle: true })} />
+        <div id="handle-content" mix={resizable.panel({ defaultSize: '75%' })}>
+          <Label>Content</Label>
+        </div>
+      </div>
+    </resizable.Context>
   )
 })
 
@@ -140,40 +143,46 @@ export const ResizableWithHandle = clientEntry(import.meta.url, function Resizab
 export const ResizableRightToLeft = clientEntry(import.meta.url, function ResizableRightToLeft() {
   return () => (
     <div dir="rtl" lang="ar">
-      <ResizablePanelGroup orientation="horizontal" mix={[styles.nestedGroup, styles.narrow]}>
-        <ResizablePanel id="rtl-one" defaultSize="50%">
-          <div mix={[styles.panelContent, styles.tallPanelContent]}>
-            <span mix={styles.panelLabel}>واحد</span>
+      <resizable.Context direction="horizontal">
+        <div mix={[resizable.group(), styles.nestedGroup, styles.narrow]}>
+          <div id="rtl-one" mix={resizable.panel({ defaultSize: '50%' })}>
+            <div mix={[styles.panelContent, styles.tallPanelContent]}>
+              <span mix={styles.panelLabel}>واحد</span>
+            </div>
           </div>
-        </ResizablePanel>
-        <ResizableHandle withHandle aria-label="تغيير حجم واحد" />
-        <ResizablePanel id="rtl-right" defaultSize="50%">
-          <ResizablePanelGroup orientation="vertical">
-            <ResizablePanel id="rtl-two" defaultSize="25%">
-              <Label>اثنان</Label>
-            </ResizablePanel>
-            <ResizableHandle withHandle aria-label="تغيير حجم اثنان" />
-            <ResizablePanel id="rtl-three" defaultSize="75%">
-              <Label>ثلاثة</Label>
-            </ResizablePanel>
-          </ResizablePanelGroup>
-        </ResizablePanel>
-      </ResizablePanelGroup>
+          <div aria-label="تغيير حجم واحد" mix={resizable.handle({ withHandle: true })} />
+          <div id="rtl-right" mix={resizable.panel({ defaultSize: '50%' })}>
+            <resizable.Context direction="vertical">
+              <div mix={resizable.group()}>
+                <div id="rtl-two" mix={resizable.panel({ defaultSize: '25%' })}>
+                  <Label>اثنان</Label>
+                </div>
+                <div aria-label="تغيير حجم اثنان" mix={resizable.handle({ withHandle: true })} />
+                <div id="rtl-three" mix={resizable.panel({ defaultSize: '75%' })}>
+                  <Label>ثلاثة</Label>
+                </div>
+              </div>
+            </resizable.Context>
+          </div>
+        </div>
+      </resizable.Context>
     </div>
   )
 })
 
 export const ResizableHorizontal = clientEntry(import.meta.url, function ResizableHorizontal() {
   return () => (
-    <ResizablePanelGroup orientation="horizontal" mix={styles.group}>
-      <ResizablePanel id="horizontal-sidebar" defaultSize="25%">
-        <Label>Sidebar</Label>
-      </ResizablePanel>
-      <ResizableHandle aria-label="Resize the sidebar" />
-      <ResizablePanel id="horizontal-content" defaultSize="75%">
-        <Label>Content</Label>
-      </ResizablePanel>
-    </ResizablePanelGroup>
+    <resizable.Context direction="horizontal">
+      <div mix={[resizable.group(), styles.group]}>
+        <div id="horizontal-sidebar" mix={resizable.panel({ defaultSize: '25%' })}>
+          <Label>Sidebar</Label>
+        </div>
+        <div aria-label="Resize the sidebar" mix={resizable.handle()} />
+        <div id="horizontal-content" mix={resizable.panel({ defaultSize: '75%' })}>
+          <Label>Content</Label>
+        </div>
+      </div>
+    </resizable.Context>
   )
 })
 
@@ -182,28 +191,30 @@ export const ResizableControlled = clientEntry(import.meta.url, function Resizab
   let layout: ResizableLayout = {}
 
   return () => (
-    <ResizablePanelGroup
-      orientation="horizontal"
-      mix={[
-        styles.group,
-        on(resizableLayoutChangeType, (event) => {
-          layout = event.layout
-          void handle.update()
-        }),
-      ]}
-    >
-      <ResizablePanel id="controlled-left" defaultSize="30%" minSize="20%">
-        <div mix={styles.panelContent}>
-          <span mix={styles.panelLabel}>{Math.round(layout['controlled-left'] ?? 30)}%</span>
+    <resizable.Context direction="horizontal">
+      <div
+        mix={[
+          resizable.group(),
+          styles.group,
+          onResizableLayoutChange((event) => {
+            layout = event.layout
+            void handle.update()
+          }),
+        ]}
+      >
+        <div id="controlled-left" mix={resizable.panel({ defaultSize: '30%', minSize: '20%' })}>
+          <div mix={styles.panelContent}>
+            <span mix={styles.panelLabel}>{Math.round(layout['controlled-left'] ?? 30)}%</span>
+          </div>
         </div>
-      </ResizablePanel>
-      <ResizableHandle aria-label="Resize the left panel" />
-      <ResizablePanel id="controlled-right" defaultSize="70%" minSize="30%">
-        <div mix={styles.panelContent}>
-          <span mix={styles.panelLabel}>{Math.round(layout['controlled-right'] ?? 70)}%</span>
+        <div aria-label="Resize the left panel" mix={resizable.handle()} />
+        <div id="controlled-right" mix={resizable.panel({ defaultSize: '70%', minSize: '30%' })}>
+          <div mix={styles.panelContent}>
+            <span mix={styles.panelLabel}>{Math.round(layout['controlled-right'] ?? 70)}%</span>
+          </div>
         </div>
-      </ResizablePanel>
-    </ResizablePanelGroup>
+      </div>
+    </resizable.Context>
   )
 })
 
@@ -211,7 +222,7 @@ const folders = ['Inbox', 'Drafts', 'Sent', 'Archive', 'Invoices']
 
 /**
  * A collapsible folder list with a button that hides and shows it. The
- * button sets the layout the group renders, the native way to collapse and
+ * button sets the layout the Context renders, the native way to collapse and
  * expand a panel from code. Enter on the handle, or a drag, collapses it too.
  */
 export const ResizableCollapsible = clientEntry(import.meta.url, function ResizableCollapsible(handle: Handle) {
@@ -241,19 +252,23 @@ export const ResizableCollapsible = clientEntry(import.meta.url, function Resiza
       >
         {collapsed() ? 'Show folders' : 'Hide folders'}
       </button>
-      <ResizablePanelGroup
-        layout={layout}
-        mix={[
-          styles.group,
-          on(resizableLayoutChangeType, (event) => {
-            layout = event.layout
-            if (!collapsed()) open = layout
-            void handle.update()
-          }),
-        ]}
-      >
-        <ResizablePanel id="mail-folders" collapsible minSize="20%" maxSize="20rem">
-          <nav aria-label="Folders">
+      <resizable.Context layout={layout}>
+        <div
+          mix={[
+            resizable.group(),
+            styles.group,
+            onResizableLayoutChange((event) => {
+              layout = event.layout
+              if (!collapsed()) open = layout
+              void handle.update()
+            }),
+          ]}
+        >
+          <nav
+            id="mail-folders"
+            aria-label="Folders"
+            mix={resizable.panel({ collapsible: true, minSize: '20%', maxSize: '20rem' })}
+          >
             <ul mix={styles.folderList}>
               {folders.map((folder) => (
                 <li key={folder}>
@@ -262,16 +277,16 @@ export const ResizableCollapsible = clientEntry(import.meta.url, function Resiza
               ))}
             </ul>
           </nav>
-        </ResizablePanel>
-        <ResizableHandle withHandle aria-label="Resize the folders" />
-        <ResizablePanel id="mail-messages" minSize="30%">
-          <div mix={styles.messages}>
-            <span mix={styles.panelLabel}>Inbox</span>
-            <p mix={styles.muted}>Invoice INV-2026-014 was paid by Northwind Studio.</p>
-            <p mix={styles.muted}>Quote Q-2026-031 for Lumen Labs expires on Friday.</p>
+          <div aria-label="Resize the folders" mix={resizable.handle({ withHandle: true })} />
+          <div id="mail-messages" mix={resizable.panel({ minSize: '30%' })}>
+            <div mix={styles.messages}>
+              <span mix={styles.panelLabel}>Inbox</span>
+              <p mix={styles.muted}>Invoice INV-2026-014 was paid by Northwind Studio.</p>
+              <p mix={styles.muted}>Quote Q-2026-031 for Lumen Labs expires on Friday.</p>
+            </div>
           </div>
-        </ResizablePanel>
-      </ResizablePanelGroup>
+        </div>
+      </resizable.Context>
     </div>
   )
 })

@@ -20,12 +20,7 @@ import type { Handle } from 'remix/component'
 import { CheckIcon, Icon } from '../../../../registry/lib/icons.tsx'
 import { visuallyHidden } from '../../../../registry/lib/styles.ts'
 import { button } from '../../../../registry/ui/button.tsx'
-import {
-  ResizableHandle,
-  ResizablePanel,
-  ResizablePanelGroup,
-  resizableLayoutChangeType,
-} from '../../../../registry/ui/resizable.tsx'
+import { onResizableLayoutChange, resizable } from '../../../../registry/ui/resizable.tsx'
 import { separator } from '../../../../registry/ui/separator.tsx'
 import { Tabs, TabsList, TabsTrigger, tabsChangeType } from '../../../../registry/ui/tabs.tsx'
 import { ToggleGroup, ToggleGroupItem, toggleGroupChangeType } from '../../../../registry/ui/toggle-group.tsx'
@@ -176,7 +171,7 @@ export const BlockViewer = clientEntry(import.meta.url, function BlockViewer(han
     void handle.update()
   })
 
-  let drag = on<HTMLDivElement, typeof resizableLayoutChangeType>(resizableLayoutChangeType, (event) => {
+  let drag = onResizableLayoutChange((event) => {
     let next = event.layout[`${handle.props.name}-frame`]
     if (next === undefined) return
     size = next
@@ -320,20 +315,22 @@ export const BlockViewer = clientEntry(import.meta.url, function BlockViewer(han
           aria-labelledby={views.tab('preview')}
           data-docs-block-stage=""
         >
-          <ResizablePanelGroup layout={{ [frameId]: size, [restId]: 100 - size }} mix={drag}>
-            <ResizablePanel id={frameId} defaultSize={100} minSize={30} data-docs-block-frame-panel="">
-              <iframe
-                key={reloads}
-                src={frame ?? src}
-                title={`${title} preview`}
-                loading="lazy"
-                data-docs-block-frame=""
-                data-reloads={reloads}
-              />
-            </ResizablePanel>
-            <ResizableHandle aria-label={`Width of the ${title} preview`} data-docs-block-handle="" />
-            <ResizablePanel id={restId} defaultSize={0} minSize={0} />
-          </ResizablePanelGroup>
+          <resizable.Context layout={{ [frameId]: size, [restId]: 100 - size }}>
+            <div mix={[resizable.group(), drag]}>
+              <div id={frameId} data-docs-block-frame-panel="" mix={resizable.panel({ defaultSize: 100, minSize: 30 })}>
+                <iframe
+                  key={reloads}
+                  src={frame ?? src}
+                  title={`${title} preview`}
+                  loading="lazy"
+                  data-docs-block-frame=""
+                  data-reloads={reloads}
+                />
+              </div>
+              <div aria-label={`Width of the ${title} preview`} data-docs-block-handle="" mix={resizable.handle()} />
+              <div id={restId} mix={resizable.panel({ defaultSize: 0, minSize: 0 })} />
+            </div>
+          </resizable.Context>
         </div>
       </div>
     )
