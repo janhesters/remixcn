@@ -1,8 +1,8 @@
 # Plan
 
-The steps an agent plans to take, and how far it got: a row such as "Plan: migrate to Base UI, 2 of 4 done" that opens into its steps. Each step is done, running or not started. It's an AI Elements pattern built on [Trace](trace.md).
+The steps an agent plans to take, and how far it got: a row such as "Plan: migrate to Base UI, 2 of 4 done" that opens into its steps. Each step is done, active or not started. It's an AI Elements pattern: you render the elements, and the `plan` roles style them beside [Trace](trace.md)'s and [Collapsible](collapsible.md)'s.
 
-- Source: `registry/examples/plan.tsx`, a pattern. Needs `registry/ui/trace.tsx`, `collapsible.tsx` and `button.tsx`, and `registry/lib/icons.tsx` and `styles.ts`.
+- Source: `registry/examples/plan.tsx`, which exposes `plan` and its helpers from `registry/lib/plan-mixins.ts`. Needs `registry/ui/trace.tsx`, `collapsible.tsx` and `button.tsx`, and `registry/lib/icons.tsx`.
 - Run the examples with `bun run thinking-examples`.
 - Upstream: the AI Elements [Plan page](https://ui.shadcn.com/docs/ai-elements/base/plan), its [source](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/plan.mdx) and [demo](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/plan-demo.tsx).
 
@@ -10,62 +10,82 @@ The steps an agent plans to take, and how far it got: a row such as "Plan: migra
 
 ```tsx
 // npx shadcn@latest add @remixcn/plan installs it in your components directory.
-import { Plan, PlanContent, PlanDescription, PlanHeader, planProgress, PlanStep, PlanTitle } from './plan.tsx'
-import { trace } from './ui/trace.tsx'
+import { plan, PlanIcon, planProgress, PlanStepIcon, planStepWords } from './plan.tsx'
+import { collapsible } from './ui/collapsible.tsx'
+import { trace, traceStatusWords } from './ui/trace.tsx'
 
 <div mix={trace()}>
-  <Plan streaming={streaming} defaultOpen>
-    <PlanHeader>
-      <PlanTitle>{plan.title}</PlanTitle>
-      <PlanDescription>{planProgress(plan.steps)}</PlanDescription>
-    </PlanHeader>
-    <PlanContent>
-      {plan.steps.map((step) => (
-        <PlanStep key={step.title} status={step.status}>
-          {step.title}
-        </PlanStep>
-      ))}
-    </PlanContent>
-  </Plan>
+  <collapsible.Context defaultOpen>
+    <div mix={plan()}>
+      <button mix={[plan.trigger(), collapsible.trigger()]}>
+        <span mix={trace.line({ status: streaming ? 'running' : undefined })}>
+          <span mix={trace.icon()}>
+            <PlanIcon />
+          </span>
+          <span mix={trace.title()}>{title}</span>
+          <span mix={trace.description()}>{planProgress(steps)}</span>
+          <span mix={trace.status()}>{traceStatusWords(streaming ? 'running' : undefined)}</span>
+        </span>
+      </button>
+      <ol mix={[plan.content(), collapsible.panel()]}>
+        {steps.map(({ title, status }) => (
+          <li key={title} mix={plan.step({ status, streaming })}>
+            <span mix={trace.icon()}>
+              <PlanStepIcon status={status} />
+            </span>
+            <span mix={trace.title()}>{title}</span>
+            <span mix={trace.status()}>{planStepWords({ status, streaming })}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </collapsible.Context>
 </div>
 ```
 
-Stream the plan as one piece of data that you replace as it changes, as the AI SDK does with a data part that keeps its `id`, and render the parts again. They run in the browser inside your client entry. Before the script runs, and on a page that only renders on the server, they show the state they start in.
+Stream the plan as one piece of data that you replace as it changes, as the AI SDK does with a data part that keeps its `id`, and render the row again inside your client entry. Before the script runs, and on a page that only renders on the server, the roles show the state they start in.
+
+With a description above the steps, the panel is an element around both: `<div mix={[plan.content(), collapsible.panel()]}><p>…</p><ol>…</ol></div>`. With an action, the trigger and the action share a header: `<div mix={plan.header()}><button mix={[plan.trigger(), collapsible.trigger()]}>…</button><div mix={plan.action()}>…</div></div>`.
 
 ## Parts
 
-| Part | Renders | Props |
+| Export | What it is | Takes |
 | --- | --- | --- |
-| `Plan` | The row: a Trace row in a `collapsible.Context` once it has steps, a plain wrapper before | `streaming`, `open`, `defaultOpen`, `onOpenChange(open)` |
-| `PlanHeader` | A route icon and its children in a `trace.line()`, in a button with `trace.trigger()` once there are steps; its `PlanAction` children after the trigger | `icon`; other props reach the trigger |
-| `PlanTitle` | A span with `trace.title()` | `span` props |
-| `PlanDescription` | A span with `trace.description()`, such as "2 of 4 done" | `span` props |
-| `PlanAction` | A row of buttons beside the header's trigger | `div` props |
-| `PlanTrigger` | Its children only, since the whole line opens the plan | children |
-| `PlanContent` | A panel with `trace.content()` and a list with `trace()`; a description may go above the steps | `div` props and `collapsible.panel()`'s options |
-| `PlanStep` | A `trace.line()` with a check, a dot or a circle | `status`: `'done' \| 'running' \| 'pending'` |
-| `PlanFooter` | A row under the steps | `div` props |
-| `planProgress` | "2 of 4 done" | the steps |
+| `plan()` | The plan's row, inside a `collapsible.Context` | |
+| `plan.header()` | The line of a plan with an action: its trigger, then the action | |
+| `plan.trigger()` | Your `<button>` beside `collapsible.trigger()`, with Trace's chevron | |
+| `plan.action()` | Buttons after the trigger in the header | |
+| `plan.content()` | Your `<ol>` of steps beside `collapsible.panel()`, or an element around a description and that `<ol>` | |
+| `plan.step()` | An `<li>` as a line of Trace | `status`: `'done' \| 'active' \| 'pending'`, and `streaming`, true by default |
+| `plan.footer()` | A row under the plan | |
+| `planStepWords()` | A step's status in words, for `trace.status()` | `{ status, streaming }` |
+| `planProgress()` | "2 of 4 done" | the steps |
+| `planStepStatuses` | The three statuses | |
+| `PlanIcon`, `PlanStepIcon` | The route before the title, and a step's check, dot or circle | `PlanStepIcon`: `status` |
+
+The title, the progress and the icons' boxes are `trace.title()`, `trace.description()` and `trace.icon()`.
 
 ## Behavior
 
-- **Open state.** The reader opens and closes the plan, and a streamed update never does: the plan stays as the reader left it while steps change, also through a moment without steps, such as when a new run starts. `open` makes it controlled.
-- **Nothing to open.** While `PlanContent` has no steps, the header is a plain line, not a button.
-- **Streaming.** While `streaming`, the header's line and the running step shimmer and say "(in progress)". A step not started says "(not started)" and dims its icon. Once the stream stops, a step left running says "(not finished)".
-- **Actions.** A button can't sit inside another, so `PlanAction` goes after the header's trigger, not inside it.
-- **Keyboard.** The header is a native button: Tab reaches it, Enter and Space open and close it. Steps aren't tab stops.
-- **Without JavaScript.** The plan shows its first state, and its button does nothing.
+- **Open state.** `collapsible.Context` holds it. The reader opens and closes the plan, and a streamed update never does: the plan stays as the reader left it while steps change, also through a moment without steps, such as when a new run starts, as long as the Context stays mounted. Each change is a bubbling, cancelable `CollapsibleChangeEvent`, so `onCollapsibleChange()` on the row hears it. `open` on the Context makes it controlled.
+- **Nothing to open.** While the plan has no steps, render the line alone, without the button and the list, as the examples do.
+- **Streaming.** A line with `trace.line({ status: 'running' })` and the active step shimmer and say "(in progress)". A step not started says "(not started)" and dims its icon. Once the stream stops, pass `streaming: false`, and a step left active says "(not finished)".
+- **Announcements.** In a list with `trace({ announce: true })`, a change of the line's or a step's status is read once.
+- **Actions.** A button can't sit inside another, so `plan.action()` goes after the trigger, not inside it. It moves under the trigger before the title gets narrower than 10rem.
+- **Keyboard.** The trigger is a native button: Tab reaches it, Enter and Space open and close it. Steps aren't tab stops.
+- **Without JavaScript.** The plan shows its first state, a closed plan's steps stay in the page, hidden, and its button does nothing.
 
 ## Source and behavior map
 
 | Upstream | RemixCN | Notes |
 | --- | --- | --- |
-| `Plan` with `isStreaming`, `open`, `defaultOpen`, `onOpenChange` (a Card in AI SDK Elements) | `Plan` with `streaming`, `open`, `defaultOpen`, `onOpenChange` | A row for your `Trace`, as the page asks |
-| `PlanHeader`, `PlanTitle`, `PlanDescription` | Same | Trace's running status instead of the Shimmer |
-| `PlanTrigger` | Renders its children only | The whole line opens the plan |
-| `PlanAction` | After the trigger | Buttons can't sit inside a trigger |
-| `PlanContent`, `PlanFooter` | Same | |
-| The demo's step lines | `PlanStep` | Adds "(not finished)" for a step left running |
+| `Plan` with `open`, `defaultOpen`, `onOpenChange` (a Card in AI SDK Elements) | `plan()` in a `collapsible.Context` with `open`, `defaultOpen` and `onCollapsibleChange()` | A row for your `trace()` list, as the page asks |
+| `isStreaming` | `trace.line({ status })` and `plan.step({ status, streaming })` | Trace's running status instead of the Shimmer |
+| `PlanHeader`, `PlanAction` | `plan.header()`, `plan.action()` | The action sits after the trigger, since a button can't hold another |
+| `PlanTitle`, `PlanDescription` | `trace.title()`, `trace.description()` | |
+| `PlanTrigger` | `plan.trigger()` beside `collapsible.trigger()` | The whole line opens the plan |
+| `PlanContent`, `PlanFooter` | `plan.content()` beside `collapsible.panel()`, `plan.footer()` | |
+| The demo's step lines | `plan.step()` on the `<li>` elements of an `<ol>` | Adds "(not finished)" for a step left active |
 | `useChat` and the `data-plan` part | Your data | No AI SDK |
 | `lucide-react` icons | Drawn in the file and in `icons.tsx` | |
 | `plan-demo` | `PlanDemo` | Played from a script; the question is plain text instead of a Bubble |
@@ -84,4 +104,4 @@ Stream the plan as one piece of data that you replace as it changes, as the AI S
 
 ## Accessibility checks
 
-Automated in Chromium, Firefox and WebKit (`test/thinking.test.e2e.ts`): each named state and the steps' words, the plan staying as the reader left it while steps stream in, the action outside the trigger, the first state through hydration and without JavaScript, axe-core's WCAG 2.2 A and AA rules in both color schemes, right-to-left text, and a 320px window with text at 200%.
+Automated in Chromium, Firefox and WebKit. `registry/lib/plan-mixins.test.browser.tsx` mounts the roles on plain elements: hydration, the change event and its cancellation, the reader's choice through a moment without steps, and a step's statuses. `test/thinking.test.e2e.ts` checks the examples: each named state and the steps' words, the plan staying as the reader left it while steps stream in, the action outside the trigger, the first state through hydration and without JavaScript, axe-core's WCAG 2.2 A and AA rules in both color schemes, right-to-left text, and a 320px window with text at 200%.
