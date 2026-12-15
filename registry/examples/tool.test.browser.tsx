@@ -8,7 +8,7 @@ import { CodeBlockContent } from '#remixcn/ui/code-block.tsx'
 import { collapsible } from '#remixcn/ui/collapsible.tsx'
 import { trace } from '#remixcn/ui/trace.tsx'
 
-import { parseStack, StackTrace, StackTraceDetail } from './stack-trace.tsx'
+import { parseStack, stackTrace, StackTraceDetail, stackTraceTitle } from './stack-trace.tsx'
 import { tool, toolDetail, ToolLine, toolView } from './tool.tsx'
 import type { ToolPart } from './tool.tsx'
 
@@ -79,12 +79,33 @@ describe('Tool rows in the browser', () => {
   })
 })
 
-describe('StackTrace in the browser', () => {
+/** A failed call's row, from its stack. */
+function FailedRow(handle: Handle<{ stack: string; error?: string; defaultOpen?: boolean }>) {
+  return () => {
+    let { stack, error, defaultOpen } = handle.props
+    return (
+      <collapsible.Context defaultOpen={defaultOpen}>
+        <div>
+          <button mix={[stackTrace.trigger(), collapsible.trigger()]}>
+            <span mix={trace.line({ status: 'error' })}>
+              <span mix={trace.title()}>{stackTraceTitle(stack, { error })}</span>
+            </span>
+          </button>
+          <div mix={[stackTrace.content(), collapsible.panel()]}>
+            <StackTraceDetail stack={stack} error={error} />
+          </div>
+        </div>
+      </collapsible.Context>
+    )
+  }
+}
+
+describe('Stack Trace rows in the browser', () => {
   it('opens the frames, then the framework frames in their own row', async (t) => {
     let { container, act } = mount(
       t,
       <div mix={trace()}>
-        <StackTrace
+        <FailedRow
           stack={
             'TypeError: x is undefined\n    at seedUsers (db/seed.ts:27:34)\n    at Module.load (node:internal/modules/cjs/loader:1289:32)'
           }
@@ -116,7 +137,7 @@ describe('StackTrace in the browser', () => {
     let { container } = mount(
       t,
       <div mix={trace()}>
-        <StackTrace stack={stack} error={String(error)} defaultOpen />
+        <FailedRow stack={stack} error={String(error)} defaultOpen />
       </div>,
     )
 

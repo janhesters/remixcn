@@ -6,12 +6,19 @@ import type { Handle, RemixNode } from 'remix/component'
 import { ImportMap } from 'remix/component/server'
 import type { ImportMapData } from 'remix/component/server'
 
-import { Confirmation, ConfirmationDemo, ConfirmationStates } from '../../../registry/examples/confirmation.tsx'
-import { StackTrace, StackTraceDemo, StackTraceFrames } from '../../../registry/examples/stack-trace.tsx'
-import { tool, ToolDemo, ToolInputOutput, ToolLine, ToolStates } from '../../../registry/examples/tool.tsx'
+import { confirmation, ConfirmationDemo, ConfirmationStates } from '../../../registry/examples/confirmation.tsx'
+import {
+  stackTrace,
+  StackTraceDemo,
+  StackTraceFrames,
+  StackTraceIcon,
+} from '../../../registry/examples/stack-trace.tsx'
+import { tool, ToolDemo, ToolIcon, ToolInputOutput, ToolLine, ToolStates } from '../../../registry/examples/tool.tsx'
 import { DecisionLog, StackTraceLong } from './islands.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { CodeBlockContent } from '#remixcn/ui/code-block.tsx'
 import { collapsible } from '#remixcn/ui/collapsible.tsx'
+import { item } from '#remixcn/ui/item.tsx'
 import { trace } from '#remixcn/ui/trace.tsx'
 
 interface ScriptEntry {
@@ -206,9 +213,34 @@ function ServerOnly() {
             </div>
           </div>
         </collapsible.Context>
-        <StackTrace stack={'TypeError: total is undefined\n    at formatInvoice (app/lib/billing.ts:42:31)'} />
+        <collapsible.Context>
+          <div>
+            <button mix={[stackTrace.trigger(), collapsible.trigger()]}>
+              <span mix={trace.line({ status: 'error' })}>
+                <span mix={trace.icon()}>
+                  <StackTraceIcon />
+                </span>
+                <span mix={trace.title()}>Failed: TypeError: total is undefined</span>
+              </span>
+            </button>
+            <ol mix={collapsible.panel()}>
+              <li>formatInvoice in app/lib/billing.ts:42</li>
+            </ol>
+          </div>
+        </collapsible.Context>
       </div>
-      <Confirmation approvalId="server-only" title="Run rm -rf dist?" />
+      <div aria-label="Run rm -rf dist?" mix={[item({ variant: 'outline', size: 'sm' }), confirmation()]}>
+        <div mix={item.media({ variant: 'icon' })}>
+          <ToolIcon />
+        </div>
+        <div mix={item.content()}>
+          <div mix={item.title()}>Run rm -rf dist?</div>
+        </div>
+        <div mix={item.actions()}>
+          <button mix={[button({ variant: 'outline', size: 'sm' }), confirmation.deny()]}>Deny</button>
+          <button mix={[button({ size: 'sm' }), confirmation.approve()]}>Approve</button>
+        </div>
+      </div>
     </div>
   )
 }

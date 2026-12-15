@@ -1,0 +1,8 @@
+{
+  "name": "stack-trace-mixins",
+  "type": "registry:lib",
+  "title": "Stack Trace mixins",
+  "description": "Stack Trace's roles on your elements: a failed call's trigger, its detail, its error and its framework frames, with the parser that reads V8's, Firefox's and Safari's stacks and the row's title.",
+  "registryDependencies": ["@remixcn/trace-mixins"],
+  "files": [{ "path": "registry/lib/stack-trace-mixins.ts", "type": "registry:lib", "target": "@lib/stack-trace-mixins.ts" }]
+}

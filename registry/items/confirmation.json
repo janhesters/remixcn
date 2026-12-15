@@ -2,7 +2,7 @@
   "name": "confirmation",
   "type": "registry:component",
   "title": "Confirmation",
-  "description": "An AI Elements pattern: an Item that asks to approve or deny a tool call, sends one decision per approval id, and says the answer.",
-  "registryDependencies": ["@remixcn/bubble", "@remixcn/button", "@remixcn/icons", "@remixcn/item", "@remixcn/message", "@remixcn/tool", "@remixcn/trace"],
+  "description": "An AI Elements pattern: an Item that asks to approve or deny a tool call, with confirmation mixins for its name, its buttons and its answer on the elements you render, one decision per approval id and a bubbling event for it.",
+  "registryDependencies": ["@remixcn/bubble", "@remixcn/button", "@remixcn/confirmation-mixins", "@remixcn/icons", "@remixcn/item", "@remixcn/message", "@remixcn/tool", "@remixcn/trace"],
   "files": [{ "path": "registry/examples/confirmation.tsx", "type": "registry:component", "target": "@components/confirmation.tsx" }]
 }
