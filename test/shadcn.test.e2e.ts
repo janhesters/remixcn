@@ -1116,7 +1116,7 @@ export function InstalledPage() {
       for (let file of [themePath, ...entryModules]) {
         assert.ok(requested.has(file), `${file} was not requested`)
       }
-      assert.deepEqual(failures, [])
+      assert.deepEqual(failures, [], failures.join('\n'))
     },
   )
 })

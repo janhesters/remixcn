@@ -168,6 +168,12 @@ interface DialogInternals extends DialogState {
   whenPlaced(start: () => void): void
   placed(target: PortalTarget | null): void
   attachSurface(element: HTMLDialogElement, signal: AbortSignal): void
+  /**
+   * Renders the dialog again through its Context. Remix drops that update when
+   * an owner removes the dialog in the same pass, but would still run the
+   * dialog's own handle.update(), without its element.
+   */
+  refresh(): void
 }
 
 const internals = new WeakMap<DialogState, DialogInternals>()
@@ -258,6 +264,7 @@ function DialogContext(handle: Handle<DialogContextProps, DialogState>) {
       update()
       return true
     },
+    refresh: update,
     attachSurface(element, signal) {
       surface = element
       signal.addEventListener('abort', () => {
@@ -438,7 +445,7 @@ const surface = createMixin<HTMLDialogElement, [options?: DialogSurfaceOptions]>
 
   function run() {
     running = true
-    void handle.update()
+    state.refresh()
   }
 
   // On the host itself, not a task a move could outlive.
@@ -505,7 +512,7 @@ const surface = createMixin<HTMLDialogElement, [options?: DialogSurfaceOptions]>
             onNativeClose: (event) => {
               state.setOpen(false, { reason: 'none', event })
               // A controlled owner may keep it open: render again, so the native dialog follows.
-              void handle.update()
+              state.refresh()
             },
             onSettled: (settledOpen) => {
               if (!settledOpen) keptFocus = null

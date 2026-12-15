@@ -774,6 +774,73 @@ describe('Dialog in the browser', () => {
   })
 })
 
+// Remix reports an error in a mixin's task with console.error, and goes on.
+function recordErrors(t: TestContext) {
+  let errors: string[] = []
+  let report = console.error
+  console.error = (...args) => void errors.push(args.join(' '))
+  t.after(() => void (console.error = report))
+  return errors
+}
+
+describe('Dialog removed as it changes in the browser', () => {
+  it('leaves without an error when its owner swaps it out in the render that mounted it', async (t) => {
+    let errors = recordErrors(t)
+    function Responsive(handle: Handle) {
+      let wide = false
+      handle.queueTask(() => {
+        wide = true
+        void handle.update()
+      })
+      return () =>
+        wide ? (
+          <p>Wide</p>
+        ) : (
+          <dialog.Context>
+            <dialog mix={dialog.surface()}>Narrow</dialog>
+          </dialog.Context>
+        )
+    }
+    let { act, $ } = mount(t, <Responsive />)
+    await act(() => {})
+    await nextFrame()
+    assert.equal($('dialog'), null)
+    assert.deepEqual(errors, [], errors.join('\n'))
+  })
+
+  it('leaves without an error when its owner removes it as the browser closes it', async (t) => {
+    let errors = recordErrors(t)
+    function Owner(handle: Handle) {
+      let open = true
+      return () =>
+        open ? (
+          <dialog.Context open>
+            <dialog
+              mix={[
+                dialog.surface(),
+                onDialogChange((event) => {
+                  open = event.open
+                  void handle.update()
+                }),
+              ]}
+            >
+              <button type="button">Inside</button>
+            </dialog>
+          </dialog.Context>
+        ) : null
+    }
+    let { act, $ } = mount(t, <Owner />)
+    await act(() => {})
+    await nextFrame()
+    let element = $('dialog') as HTMLDialogElement
+    assert.ok(element.open)
+    await act(() => element.close())
+    await nextFrame()
+    assert.equal($('dialog'), null)
+    assert.deepEqual(errors, [], errors.join('\n'))
+  })
+})
+
 describe('Dialog through the portal in the browser', () => {
   it('renders at the end of the body with its context, and keeps the direction, language and theme around it', async (t) => {
     let { act } = mount(
