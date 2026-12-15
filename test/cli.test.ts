@@ -28,6 +28,7 @@ import { after, before, describe, it } from 'remix/test'
 
 import { chartCategories } from '../apps/docs/app/charts.ts'
 import { categoryCommand, chartPath, copiedCharts } from '../apps/docs/app/content/charts.tsx'
+import { usage as messageUsage } from '../apps/docs/app/content/ai-elements/ai-message.tsx'
 import { usage as contextUsage } from '../apps/docs/app/content/ai-elements/context.tsx'
 import { usage as citationUsage } from '../apps/docs/app/content/ai-elements/inline-citation.tsx'
 import { usage as formUsage } from '../apps/docs/app/content/components/form.tsx'
@@ -599,6 +600,7 @@ describe('the packed remixcn executable', () => {
         for (let pattern of ['ai-message', 'checkpoint', 'suggestion']) {
           assert.ok(files.includes(`components/${pattern}.tsx`), files.join('\n'))
         }
+        assert.ok(files.includes('lib/ai-message-mixins.tsx'), files.join('\n'))
         // The base Message keeps its own name and install path.
         assert.ok(files.includes('components/ui/message.tsx'), files.join('\n'))
         // Each installed file imports only Remix's component package and other installed files.
@@ -619,7 +621,31 @@ describe('the packed remixcn executable', () => {
             '',
           ].join('\n'),
         )
+        // The page's and the guide's usage, whose events and roles must typecheck.
+        assert.equal(guideUsage('ai-message'), withoutInstallNote(messageUsage))
+        writeFileSync(join(app, 'app/ui/public/thread.tsx'), installedUsage(messageUsage))
+        writeFileSync(
+          join(app, 'app/actions/render-thread.tsx'),
+          [
+            "import { renderToString } from 'remix/component/server'",
+            '',
+            "import { Thread } from '../ui/public/thread.tsx'",
+            '',
+            "let question = { id: 'q1', text: 'Is it <b>done</b>?' }",
+            "let reply = { id: 'r1', text: 'Not yet.' }",
+            'process.stdout.write(await renderToString(<Thread question={question} reply={reply} streaming />))',
+            '',
+          ].join('\n'),
+        )
         typecheck(app)
+
+        let thread = await runNode(['--import', 'remix/node-tsx', 'app/actions/render-thread.tsx'], app)
+        assert.equal(thread.status, 0, thread.stderr)
+        assert.match(thread.stdout, />Is it &lt;b&gt;done&lt;\/b&gt;\?</)
+        assert.match(thread.stdout, /<div[^>]*aria-busy="true"[^>]*>/)
+        for (let name of ['Edit', 'Copy', 'Good response', 'Bad response', 'Retry']) {
+          assert.match(thread.stdout, new RegExp(`<button[^>]*aria-label="${name}"`), name)
+        }
 
         let rendered = await runNode(['--import', 'remix/node-tsx', 'app/actions/render.tsx'], app)
         assert.equal(rendered.status, 0, rendered.stderr)
