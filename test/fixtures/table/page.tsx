@@ -2,8 +2,9 @@
 // both themes side by side, right-to-left text, and a table form that sends
 // to /echo. The paged, controlled and server tables start on the page
 // `?page=` names, so their links work without JavaScript. It is a test fixture for browser tests and
-// UI reviews, not the public site.
-import { css } from 'remix/component'
+// UI reviews, not the public site. /payments keeps a data table's sort,
+// filter and page in the URL, in a frame its links and forms reload.
+import { css, Frame } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 import { ImportMap } from 'remix/component/server'
 import type { ImportMapData } from 'remix/component/server'
@@ -11,11 +12,12 @@ import type { ImportMapData } from 'remix/component/server'
 import {
   DataTableControlled,
   DataTableDemo,
+  DataTableInTheUrl,
   DataTableRtl,
   DataTableServer,
   DataTableStates,
 } from '../../../registry/examples/data-table.tsx'
-import type { Payment } from '../../../registry/examples/data-table.tsx'
+import type { DataTableSearchState, Payment } from '../../../registry/examples/data-table.tsx'
 import {
   TableDemo,
   TableRtl,
@@ -342,6 +344,36 @@ export function Echo(handle: Handle<{ stylesheets: string[]; fields: Array<[stri
             ))}
           </dl>
           <a href="/">Back to the examples</a>
+        </main>
+      </Document>
+    )
+  }
+}
+
+/** The table of /payments: the page of payments the URL names, which its frame shows. */
+export function PaymentsTable(handle: Handle<{ rows: Payment[]; rowCount: number; state: DataTableSearchState }>) {
+  return () => {
+    let { rows, rowCount, state } = handle.props
+    return <DataTableInTheUrl rows={rows} rowCount={rowCount} state={state} action="/payments" target="payments" />
+  }
+}
+
+/** /payments: a heading, then the table in a frame named payments, with the URL's search. */
+export function PaymentsPage(handle: Handle<{ stylesheets: string[]; script: ScriptEntry; search: string }>) {
+  return () => {
+    let { stylesheets, script, search } = handle.props
+
+    return (
+      <Document title="Payments in the URL" stylesheets={stylesheets} script={script}>
+        <main mix={pageStyles}>
+          <header mix={headerStyles}>
+            <h1 mix={titleStyles}>Payments</h1>
+            <p mix={mutedStyles}>
+              The sort, the filter, the rows per page and the page live in the URL. Each is a GET form or link to
+              /payments, which works without JavaScript; with it, only the frame below reloads.
+            </p>
+          </header>
+          <Frame name="payments" src={`/payments/table${search}`} />
         </main>
       </Document>
     )

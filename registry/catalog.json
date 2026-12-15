@@ -648,7 +648,8 @@
         "native-select",
         "pagination",
         "spinner",
-        "table"
+        "table",
+        "navigation"
       ],
       "upstreamImports": [
         "@tanstack/react-table",
@@ -2005,7 +2006,7 @@
       "dependsOn": [],
       "upstreamImports": [],
       "target": "registry/lib/navigation.ts",
-      "note": "Prompt Input ships it (#1240). pending() marks a submit button or a form with data-pending and aria-busy=\"true\" while a navigation it started runs, from Remix's rmx:navigation event until its finished promise settles."
+      "note": "Prompt Input ships it (#1240). pending() marks a submit button or a form with data-pending and aria-busy=\"true\" while a navigation it started runs, from Remix's rmx:navigation event until its finished promise settles. Data Table's forms in the URL use it too."
     },
     {
       "name": "layer",

@@ -4,8 +4,10 @@
 // server. `?page=N` starts the paged, controlled and server data tables on
 // page N, as an app's server would read it, so the page links work without
 // JavaScript. The
-// table form sends to /echo, which lists what it received. Run
-// `bun run table-examples`.
+// table form sends to /echo, which lists what it received. /payments keeps
+// a data table's sort, filter and page in its URL: the page renders the
+// table in a frame named payments from /payments/table, and answers a
+// request for that frame with the table alone. Run `bun run table-examples`.
 import * as http from 'node:http'
 import { fileURLToPath } from 'node:url'
 
@@ -14,7 +16,15 @@ import { createRequestListener } from 'remix/node-fetch-server'
 import { render } from 'remix/middleware/render'
 import { createRouter } from 'remix/router'
 
-import { Echo, TableExamples } from './page.tsx'
+import {
+  dataTableModel,
+  defaultDataTableState,
+  paymentColumns,
+  paymentPageSizes,
+  queryPayments,
+  readDataTableSearch,
+} from '../../../registry/examples/data-table.tsx'
+import { Echo, manyPayments, PaymentsPage, PaymentsTable, TableExamples } from './page.tsx'
 
 const root = fileURLToPath(new URL('../../..', import.meta.url))
 
@@ -46,6 +56,28 @@ export async function createTableExamples() {
     return context.render(
       <TableExamples stylesheets={hrefs} script={script} page={Number.isInteger(page) && page > 0 ? page - 1 : 0} />,
     )
+  })
+  // Answers the URL's query as a server would: the page it names, kept inside the pages there are.
+  let paymentsTable = (url: URL) => {
+    let columns = paymentColumns()
+    let read = readDataTableSearch(url.searchParams, columns, { filterColumn: 'email', pageSizes: paymentPageSizes })
+    let answer = queryPayments(manyPayments, { ...defaultDataTableState, ...read })
+    let { page } = dataTableModel(
+      answer.rows,
+      columns,
+      { ...defaultDataTableState, ...read },
+      {
+        getRowId: (payment) => payment.id,
+        rowCount: answer.rowCount,
+      },
+    )
+    return <PaymentsTable rows={answer.rows} rowCount={answer.rowCount} state={{ ...read, page }} />
+  }
+  router.get('/payments/table', (context) => context.render(paymentsTable(new URL(context.request.url))))
+  router.get('/payments', (context) => {
+    let url = new URL(context.request.url)
+    if (context.request.headers.get('X-Remix-Target') === 'payments') return context.render(paymentsTable(url))
+    return context.render(<PaymentsPage stylesheets={hrefs} script={script} search={url.search} />)
   })
   router.get(
     '/assets/*',

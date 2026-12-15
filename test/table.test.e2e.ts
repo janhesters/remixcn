@@ -694,3 +694,144 @@ describe('Table and Data Table examples', () => {
     assert.equal(colors.frame, colors.text)
   })
 })
+
+// /payments keeps the sort, the filter, the rows per page and the page in its URL, in a frame named payments.
+describe('Data Table with its state in the URL', () => {
+  const pageIds = (page: Page) =>
+    page.locator('tr[data-row-id]').evaluateAll((rows) => rows.map((row) => row.getAttribute('data-row-id')))
+  const search = (page: Page) => new URL(page.url()).search
+  const settled = (page: Page) => page.locator('table:not([aria-busy])').waitFor()
+
+  it('sorts, filters, changes the rows per page and pages without JavaScript, from GET forms and links', async (t) => {
+    let { page } = await open(t, { javaScript: 'off', path: '/payments' })
+    assert.deepEqual(await pageIds(page), ids(1, 2))
+    assert.ok(await page.locator('[data-slot="data-table-pending"]').isVisible())
+    assert.equal(await page.getByRole('checkbox', { name: 'Select customer01@example.com' }).isDisabled(), true)
+
+    await page.getByRole('button', { name: 'Amount' }).click()
+    await page.waitForURL(/\?sort=amount$/)
+    assert.equal(await page.locator('th[data-column="amount"]').getAttribute('aria-sort'), 'ascending')
+    assert.deepEqual(await pageIds(page), ['pay-001', 'pay-021'])
+
+    await page.getByRole('searchbox', { name: 'Filter emails' }).fill('customer1')
+    await page.keyboard.press('Enter')
+    await page.waitForURL(/\?q=customer1&sort=amount$/)
+    assert.deepEqual(await pageIds(page), ['pay-015', 'pay-016'])
+
+    await page.getByRole('combobox', { name: 'Rows per page' }).selectOption('5')
+    await page.getByRole('button', { name: 'Show' }).click()
+    await page.waitForURL(/\?q=customer1&sort=amount&size=5$/)
+    assert.equal(await page.locator('[data-slot="data-table-page"]').textContent(), 'Page 1 of 2')
+
+    await page.getByRole('link', { name: 'Next' }).click()
+    await page.waitForURL(/\?q=customer1&sort=amount&page=2&size=5$/)
+    assert.equal(await page.locator('[data-slot="data-table-page"]').textContent(), 'Page 2 of 2')
+    assert.equal(await page.getByRole('searchbox', { name: 'Filter emails' }).inputValue(), 'customer1')
+  })
+
+  it('opens a shared URL on its state, also when the script never loads', async (t) => {
+    let { page } = await open(t, { javaScript: 'never', path: '/payments?q=customer1&sort=-amount&page=2&size=5' })
+    assert.deepEqual(await pageIds(page), ['pay-011', 'pay-017', 'pay-010', 'pay-016', 'pay-015'])
+    assert.equal(await page.locator('th[data-column="amount"]').getAttribute('aria-sort'), 'descending')
+
+    await page.getByRole('link', { name: 'Previous' }).click()
+    await page.waitForURL(/\?q=customer1&sort=-amount&size=5$/)
+    assert.deepEqual(await pageIds(page), ['pay-014', 'pay-013', 'pay-019', 'pay-012', 'pay-018'])
+  })
+
+  it('reloads only its frame from the keyboard, keeps focus on each control and the selection, and goes back', async (t) => {
+    let { page, errors } = await open(t, { path: '/payments' })
+    let documents = 0
+    page.on('domcontentloaded', () => documents++)
+    await page.locator('h1').evaluate((heading) => heading.setAttribute('data-kept', ''))
+
+    let amount = page.getByRole('button', { name: 'Amount' })
+    await amount.focus()
+    await page.keyboard.press('Enter')
+    await page.waitForURL(/\?sort=amount$/)
+    await settled(page)
+    assert.deepEqual(await pageIds(page), ['pay-001', 'pay-021'])
+    assert.ok(await amount.evaluate((button) => button === document.activeElement), 'focus stays on Amount')
+    await page.keyboard.press('Space')
+    await page.waitForURL(/\?sort=-amount$/)
+    await settled(page)
+    assert.equal(await page.locator('th[data-column="amount"]').getAttribute('aria-sort'), 'descending')
+
+    await page.getByRole('checkbox', { name: 'Select customer14@example.com' }).check()
+    let filter = page.getByRole('searchbox', { name: 'Filter emails' })
+    await filter.focus()
+    await page.keyboard.type('customer1')
+    await page.waitForURL(/\?q=customer1&sort=-amount$/)
+    await settled(page)
+    assert.deepEqual(await pageIds(page), ['pay-014', 'pay-013'])
+    assert.equal(await filter.inputValue(), 'customer1')
+    assert.ok(await filter.evaluate((input) => input === document.activeElement), 'focus stays in the filter')
+
+    await page.getByRole('combobox', { name: 'Rows per page' }).selectOption('5')
+    await page.waitForURL(/\?q=customer1&sort=-amount&size=5$/)
+    await settled(page)
+    assert.equal(await page.getByRole('button', { name: 'Show' }).count(), 0)
+    let next = page.getByRole('link', { name: 'Next' })
+    await next.focus()
+    await page.keyboard.press('Enter')
+    await page.waitForURL(/&page=2&size=5$/)
+    await settled(page)
+    assert.equal(await page.locator('[data-slot="data-table-page"]').textContent(), 'Page 2 of 2')
+    assert.ok(
+      await page.getByRole('link', { name: 'Previous' }).evaluate((link) => link === document.activeElement),
+      'focus moves to Previous once Next turns off',
+    )
+    assert.equal(await page.locator('[data-slot="data-table-selection"]').textContent(), '1 row(s) selected.')
+
+    await page.goBack()
+    await page.waitForURL(/\?q=customer1&sort=-amount&size=5$/)
+    await page.locator('[data-slot="data-table-page"]', { hasText: 'Page 1 of 2' }).waitFor()
+    assert.deepEqual(await pageIds(page), ['pay-014', 'pay-013', 'pay-019', 'pay-012', 'pay-018'])
+    assert.equal(await page.locator('h1[data-kept]').count(), 1, 'the page around the frame stays')
+    assert.equal(documents, 0, 'no document loaded')
+    assert.equal(search(page), '?q=customer1&sort=-amount&size=5')
+    assert.deepEqual(errors, [])
+  })
+
+  it('drops a filter still on its way when Back goes to an earlier URL', async (t) => {
+    let { page, errors } = await open(t, { path: '/payments' })
+    await page.getByRole('button', { name: 'Amount' }).click()
+    await page.waitForURL(/\?sort=amount$/)
+    await settled(page)
+    await page.getByRole('link', { name: 'Next' }).click()
+    await page.waitForURL(/\?sort=amount&page=2$/)
+    await settled(page)
+
+    let held: Array<{ abort: () => Promise<void> }> = []
+    await page.route(
+      (url) => url.searchParams.has('q'),
+      (route) => void held.push(route),
+    )
+    let filter = page.getByRole('searchbox', { name: 'Filter emails' })
+    await filter.fill('customer1')
+    await page.waitForFunction(() => document.querySelector('table[aria-busy]'))
+    assert.equal(held.length, 1, 'the filter’s request waits')
+
+    await page.goBack()
+    await page.waitForURL(/\?sort=amount$/)
+    // Back reloads the frame itself, not through a control of the table, so the table isn't busy meanwhile.
+    await page.locator('[data-slot="data-table-page"]', { hasText: 'Page 1 of' }).waitFor()
+    assert.deepEqual(await pageIds(page), ['pay-001', 'pay-021'])
+    assert.equal(await filter.inputValue(), '', 'the field shows the URL’s filter')
+    assert.equal(await page.getByRole('link', { name: 'Next' }).getAttribute('href'), '/payments?sort=amount&page=2')
+
+    assert.deepEqual(errors, [])
+    await Promise.all(held.map((route) => route.abort().catch(() => {})))
+  })
+
+  // axe-core runs in the page, so the server's HTML is checked with a script that never loads.
+  it('has no accessibility violations once hydrated and before its script runs, in light and dark', async (t) => {
+    for (let javaScript of ['on', 'never'] as const) {
+      for (let colorScheme of ['light', 'dark'] as const) {
+        let { page } = await open(t, { javaScript, colorScheme, path: '/payments?sort=-amount' })
+        let violations = await findAccessibilityViolations(page)
+        assert.deepEqual(violations, [], `${javaScript}, ${colorScheme}:\n${violations.join('\n')}`)
+      }
+    }
+  })
+})
