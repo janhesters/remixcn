@@ -13,9 +13,10 @@ import {
   AiMessageText,
   RetryIcon,
 } from '../../../registry/examples/ai-message.tsx'
-import { Checkpoint, CheckpointDemo } from '../../../registry/examples/checkpoint.tsx'
-import { Suggestion, SuggestionDemo, Suggestions } from '../../../registry/examples/suggestion.tsx'
+import { BookmarkIcon, checkpoint, CheckpointDemo } from '../../../registry/examples/checkpoint.tsx'
+import { suggestion, SuggestionDemo, suggestions } from '../../../registry/examples/suggestion.tsx'
 import { button } from '../../../registry/ui/button.tsx'
+import { marker } from '../../../registry/ui/marker.tsx'
 import { message } from '../../../registry/ui/message.tsx'
 import { StreamingReply, SuggestionLog } from './islands.tsx'
 
@@ -207,12 +208,36 @@ function ServerOnly() {
           </div>
         </div>
       </aiMessage.Context>
-      <Checkpoint messageId="server-only" label="Draft saved" onRestore={() => {}} />
+      <checkpoint.Context>
+        <div mix={checkpoint.root()}>
+          <span mix={checkpoint.content()}>
+            <span mix={marker.icon()}>
+              <BookmarkIcon />
+            </span>
+            Draft saved
+            <button
+              aria-label="Restore to Draft saved"
+              mix={[button({ variant: 'outline', size: 'xs' }), checkpoint.restore('server-only')]}
+            >
+              Restore
+            </button>
+            <span mix={checkpoint.status('Restored to Draft saved')} />
+          </span>
+        </div>
+      </checkpoint.Context>
       <form action="/echo" method="get">
-        <Suggestions aria-label="Suggestions sent with the form">
-          <Suggestion suggestion="Fix the failing build" type="submit" name="prompt" />
-          <Suggestion suggestion="Add a loading state" type="submit" name="prompt" />
-        </Suggestions>
+        <div aria-label="Suggestions sent with the form" mix={suggestions()}>
+          {['Fix the failing build', 'Add a loading state'].map((prompt) => (
+            <button
+              key={prompt}
+              type="submit"
+              name="prompt"
+              mix={[button({ variant: 'outline', size: 'sm' }), suggestion(prompt)]}
+            >
+              {prompt}
+            </button>
+          ))}
+        </div>
       </form>
     </div>
   )

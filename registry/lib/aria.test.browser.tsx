@@ -6,7 +6,7 @@ import { describe, it } from 'remix/test'
 
 import { attributes } from '../../test/html.ts'
 import { mountMixins, serverHtml } from '../../test/mixin-mount.tsx'
-import { disabledControl } from './aria.ts'
+import { disabledControl, disabledUntilRunning } from './aria.ts'
 
 /** Records each submission of the form, with its submitter's value, and keeps the page in place. */
 function recordSubmissions(form: HTMLFormElement) {
@@ -229,3 +229,46 @@ describe('disabledControl() on a plain element', () => {
     assert.equal(mount.element.getAttribute('href'), '#invoices')
   })
 })
+
+describe('disabledUntilRunning() on a plain element', () => {
+  it("hydrates the server's disabled control in place, turns it on, and then follows its own disabled", async (t) => {
+    let control = (disabled?: boolean) => (
+      <button disabled={disabled} mix={disabledUntilRunning()}>
+        Restore
+      </button>
+    )
+    let mount = await mountMixins<HTMLButtonElement>(t, control(), { server: true })
+    assert.ok(attributes(await serverHtml(control()), 'button').has('disabled'))
+    await mount.act(() => new Promise((resolve) => setTimeout(resolve)))
+
+    assert.equal(mount.container.querySelectorAll('button').length, 1)
+    assert.equal(mount.element.disabled, false)
+    await mount.update({ element: control(true) })
+    assert.equal(mount.element.disabled, true)
+    await mount.update({ element: control() })
+    assert.equal(mount.element.disabled, false)
+  })
+
+  it('stays disabled when its owner disables it in the same moment it starts to run', async (t) => {
+    let { container, act } = render(<Waiting />)
+    t.after(() => container.remove())
+    await act(() => new Promise((resolve) => setTimeout(resolve)))
+
+    assert.equal(container.querySelector('button')!.disabled, true)
+  })
+})
+
+/** Disables its button in its own first task. */
+function Waiting(handle: Handle) {
+  let waiting = false
+  handle.queueTask(() => {
+    waiting = true
+    void handle.update()
+  })
+
+  return () => (
+    <button disabled={waiting} mix={disabledUntilRunning()}>
+      Restore
+    </button>
+  )
+}

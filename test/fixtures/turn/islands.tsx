@@ -15,7 +15,7 @@ import {
   ThumbsDownIcon,
   ThumbsUpIcon,
 } from '#remixcn/components/ai-message.tsx'
-import { Suggestion, Suggestions } from '#remixcn/components/suggestion.tsx'
+import { onSuggestionSelect, suggestion, suggestions } from '#remixcn/components/suggestion.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const logStyles = css({
@@ -39,18 +39,22 @@ export const SuggestionLog = clientEntry(import.meta.url, function SuggestionLog
 
   return () => (
     <div mix={logStyles}>
-      <Suggestions aria-label="Suggestions">
+      <div
+        aria-label="Suggestions"
+        mix={[
+          suggestions(),
+          onSuggestionSelect((event) => {
+            picks = [...picks, event.suggestion]
+            void handle.update()
+          }),
+        ]}
+      >
         {prompts.map((prompt) => (
-          <Suggestion
-            key={prompt}
-            suggestion={prompt}
-            onSelect={(value) => {
-              picks = [...picks, value]
-              void handle.update()
-            }}
-          />
+          <button key={prompt} mix={[button({ variant: 'outline', size: 'sm' }), suggestion(prompt)]}>
+            {prompt}
+          </button>
         ))}
-      </Suggestions>
+      </div>
       <ol aria-label="Picks">
         {picks.map((pick, index) => (
           <li key={index}>{pick}</li>

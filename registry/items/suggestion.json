@@ -2,7 +2,7 @@
   "name": "suggestion",
   "type": "registry:component",
   "title": "Suggestion",
-  "description": "An AI Elements pattern: prompts the person sends in one press, as outline Buttons in a row that scrolls sideways and fades the end with more to show.",
-  "registryDependencies": ["@remixcn/bubble", "@remixcn/button", "@remixcn/icons", "@remixcn/input-group", "@remixcn/message", "@remixcn/styles"],
+  "description": "An AI Elements pattern: suggestions() and suggestion() mixins for prompts the person sends in one press, as outline Buttons in a row that scrolls sideways and fades the end with more to show.",
+  "registryDependencies": ["@remixcn/bubble", "@remixcn/button", "@remixcn/icons", "@remixcn/input-group", "@remixcn/message", "@remixcn/styles", "@remixcn/suggestion-mixins"],
   "files": [{ "path": "registry/examples/suggestion.tsx", "type": "registry:component", "target": "@components/suggestion.tsx" }]
 }

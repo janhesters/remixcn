@@ -2956,6 +2956,36 @@
       "upstreamImports": [],
       "target": "registry/lib/prompt-input-mixins.ts",
       "note": "Holds promptInput and its roles, which Prompt Input exposes: the native multipart form, its textarea with Enter and input method checks, the file input with its attach label, chips and remove buttons, and Send, with the Context that holds the files and whether there's text, PromptInputSubmitEvent and PromptInputFilesChangeEvent, and isSendKey(). Without the Context, the form, textarea and Send are a plain native form."
+    },
+    {
+      "name": "checkpoint-mixins",
+      "title": "Checkpoint mixins",
+      "kind": "helper",
+      "batch": 8,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/checkpoint-demo.tsx",
+      "dependsOn": [
+        "marker",
+        "aria",
+        "state",
+        "styles"
+      ],
+      "upstreamImports": [],
+      "target": "registry/lib/checkpoint-mixins.tsx",
+      "note": "Holds checkpoint and its roles, which Checkpoint exposes: checkpoint.Context shares whether the conversation went back to one point, checkpoint.root() and checkpoint.content() give a separator Marker its look and take the focus of a Restore button that leaves, checkpoint.restore() makes the button you render announce CheckpointRestoreEvent, and checkpoint.status() says it restored."
+    },
+    {
+      "name": "suggestion-mixins",
+      "title": "Suggestion mixins",
+      "kind": "helper",
+      "batch": 8,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/suggestion-demo.tsx",
+      "dependsOn": [
+        "aria",
+        "state"
+      ],
+      "upstreamImports": [],
+      "target": "registry/lib/suggestion-mixins.tsx",
+      "note": "Holds suggestions() and suggestion(), which Suggestion exposes: a row that scrolls sideways and fades the end with more to show, and a button that carries a prompt and announces SuggestionSelectEvent, or submits it with its form, with scrollableEdges()."
     }
   ],
   "patterns": [
@@ -3375,12 +3405,12 @@
       "docs": "https://ui.shadcn.com/docs/ai-elements/base/checkpoint",
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/checkpoint-demo.tsx",
       "dependsOn": [
+        "checkpoint-mixins",
         "marker",
         "button",
         "message",
         "bubble",
-        "icons",
-        "styles"
+        "icons"
       ],
       "upstreamImports": [
         "ai",
@@ -3398,6 +3428,7 @@
       "docs": "https://ui.shadcn.com/docs/ai-elements/base/suggestion",
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/suggestion-demo.tsx",
       "dependsOn": [
+        "suggestion-mixins",
         "button",
         "message",
         "bubble",

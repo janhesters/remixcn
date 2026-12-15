@@ -1,0 +1,3 @@
+| RemixCN file | Upstream | What changed |
+| --- | --- | --- |
+| `registry/examples/checkpoint.tsx` | At the shadcn/ui commit: `apps/v4/content/docs/ai-elements/base/checkpoint.mdx` and its demo `apps/v4/examples/base/checkpoint-demo.tsx` | Exposes `checkpoint`, its roles and its event from `registry/lib/checkpoint-mixins.tsx`, which holds the port (#1235), and composes them in the demo as the page composes Marker and Button. Adds a bookmark icon, as AI SDK Elements' CheckpointIcon had. The demo plays from timers instead of `useChat` and a scripted transport, and keeps Continue in place while a reply streams. `docs/components/checkpoint.md` maps every part. |
