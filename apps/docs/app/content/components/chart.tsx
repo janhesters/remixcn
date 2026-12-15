@@ -7,17 +7,7 @@ export const page = componentPage({
   keywords: ['graph', 'bar', 'line', 'area', 'pie', 'radar', 'radial', 'svg', 'recharts', 'tooltip', 'legend'],
   usage: `import { clientEntry } from 'remix/component'
 
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  ChartContainer,
-  ChartLegend,
-  ChartLegendContent,
-  ChartTooltip,
-  ChartTooltipContent,
-  XAxis,
-} from '#remixcn/ui/chart.tsx'
+import { Bar, BarChart, CartesianGrid, chart, ChartLegend, ChartLegendContent, ChartTooltipContent, XAxis } from '#remixcn/ui/chart.tsx'
 import type { ChartConfig } from '#remixcn/ui/chart.tsx'
 
 const data = [
@@ -33,26 +23,38 @@ const config = {
 
 export const Visitors = clientEntry(import.meta.url, function Visitors() {
   return () => (
-    <ChartContainer config={config}>
-      <BarChart data={data} aria-label="Visitors per month">
-        <CartesianGrid vertical={false} />
-        <XAxis dataKey="month" tickLine={false} axisLine={false} />
-        <ChartTooltip content={<ChartTooltipContent />} />
-        <ChartLegend content={<ChartLegendContent />} />
-        <Bar dataKey="desktop" radius={4} />
-        <Bar dataKey="mobile" radius={4} />
-      </BarChart>
-    </ChartContainer>
+    <chart.Context config={config}>
+      <div mix={chart.container()}>
+        <BarChart data={data} aria-label="Visitors per month">
+          <CartesianGrid vertical={false} />
+          <XAxis dataKey="month" tickLine={false} axisLine={false} />
+          <div mix={chart.tooltip()}>
+            <ChartTooltipContent />
+          </div>
+          <ChartLegend content={<ChartLegendContent />} />
+          <Bar dataKey="desktop" radius={4} />
+          <Bar dataKey="mobile" radius={4} />
+        </BarChart>
+      </div>
+    </chart.Context>
   )
 })`,
   usageNotes: () => (
     <>
       <P>
-        You build a chart the way shadcn does: a <Code>ChartContainer</Code> with your config, a chart root such as{' '}
-        <Code>BarChart</Code>, <Code>LineChart</Code>, <Code>AreaChart</Code>, <Code>PieChart</Code>,{' '}
-        <Code>RadarChart</Code> or <Code>RadialBarChart</Code>, and parts such as <Code>CartesianGrid</Code>,{' '}
-        <Code>XAxis</Code>, <Code>Bar</Code>, <Code>ChartTooltip</Code> and <Code>ChartLegend</Code> as its children.
+        <Code>chart.Context</Code> holds your config. Inside it, you render the chart's element, such as a{' '}
+        <Code>div</Code>, with <Code>chart.container()</Code>, which sets the config's colors and the chart's box. In
+        that element goes a chart root, such as <Code>BarChart</Code>, <Code>LineChart</Code>, <Code>AreaChart</Code>,{' '}
+        <Code>PieChart</Code>, <Code>RadarChart</Code> or <Code>RadialBarChart</Code>, with parts such as{' '}
+        <Code>CartesianGrid</Code>, <Code>XAxis</Code>, <Code>Bar</Code> and <Code>ChartLegend</Code> as its children.
         The parts are RemixCN's own native SVG, named after the Recharts components they replace.
+      </P>
+      <P>
+        The tooltip is an element of yours among the chart's parts, such as a <Code>div</Code> with{' '}
+        <Code>chart.tooltip()</Code>. Its children are what it shows, usually <Code>ChartTooltipContent</Code>. The
+        chart draws it over the SVG. Its options replace Recharts' props:{' '}
+        <Code>{'chart.tooltip({ cursor: false })'}</Code> leaves the pointer's row unmarked, and{' '}
+        <Code>defaultIndex</Code> shows a row from the start.
       </P>
       <P>
         The server draws the whole chart. In the browser, inside your client entry, it measures its box, draws at that
@@ -108,9 +110,9 @@ export const Visitors = clientEntry(import.meta.url, function Visitors() {
   ),
   withoutJavaScript: () => (
     <P>
-      The chart is an SVG image with the role <Code>img</Code>, named like the interactive one, at its container's
-      initial size and scaled to fit, with the same summary and table. Nothing can be inspected. A chart outside any
-      client entry stays that way.
+      The chart is an SVG image with the role <Code>img</Code>, named like the interactive one, at its Context's initial
+      size and scaled to fit, with the same summary and table. Nothing can be inspected. A chart outside any client
+      entry stays that way.
     </P>
   ),
   edgeCases: () => (

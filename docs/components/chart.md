@@ -1,10 +1,10 @@
 # Chart
 
-Line, area, bar, pie, radar and radial bar charts drawn as native SVG, in place of shadcn's Recharts. You build a chart the way shadcn does: a `ChartContainer` with your config, a chart root such as `BarChart`, and parts such as `CartesianGrid`, `XAxis`, `Bar`, `ChartTooltip` and `ChartLegend` as its children. The parts are RemixCN's own, named after the Recharts components they replace, and nothing else is installed.
+Line, area, bar, pie, radar and radial bar charts drawn as native SVG, in place of shadcn's Recharts. `chart.Context` holds your config, an element of yours with `chart.container()` holds the chart, and in it go a chart root such as `BarChart` and parts such as `CartesianGrid`, `XAxis`, `Bar` and `ChartLegend` as its children, with an element of yours with `chart.tooltip()` among them. The parts are RemixCN's own, named after the Recharts components they replace, and nothing else is installed.
 
 The server draws the whole chart. In the browser it measures its box and draws at that size, and the pointer or the arrow keys inspect each value. Every chart also describes its data in a text summary and a table that only assistive technology reads.
 
-- Source: `registry/ui/chart.tsx`. Needs `registry/lib/theme.css`, `styles.ts`, `composite.ts`, `anchor-position.ts` and `layer.ts`.
+- Source: `registry/ui/chart.tsx`, which passes on the Context and mixins of `registry/lib/chart-mixins.tsx`. Needs `registry/lib/theme.css`, `styles.ts`, `composite.ts`, `anchor-position.ts` and `layer.ts`.
 - Examples: `registry/examples/chart-example.tsx`. Run them with `bun run chart-examples`.
 - Upstream: shadcn/ui [`chart.tsx`](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/chart.tsx), its [docs](https://ui.shadcn.com/docs/components/base/chart), and the behavior of [Recharts 3.8.0](https://github.com/recharts/recharts/tree/v3.8.0), the version shadcn pins. RemixCN copies no Recharts code.
 
@@ -18,10 +18,9 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
-  ChartContainer,
+  chart,
   ChartLegend,
   ChartLegendContent,
-  ChartTooltip,
   ChartTooltipContent,
   XAxis,
 } from '#remixcn/ui/chart.tsx'
@@ -40,21 +39,25 @@ const config = {
 
 export const Visitors = clientEntry(import.meta.url, function Visitors(handle: Handle) {
   return () => (
-    <ChartContainer config={config}>
-      <BarChart data={data} aria-label="Visitors per month">
-        <CartesianGrid vertical={false} />
-        <XAxis dataKey="month" tickLine={false} axisLine={false} tickFormatter={(value) => String(value).slice(0, 3)} />
-        <ChartTooltip content={<ChartTooltipContent />} />
-        <ChartLegend content={<ChartLegendContent />} />
-        <Bar dataKey="desktop" radius={4} />
-        <Bar dataKey="mobile" radius={4} />
-      </BarChart>
-    </ChartContainer>
+    <chart.Context config={config}>
+      <div mix={chart.container()}>
+        <BarChart data={data} aria-label="Visitors per month">
+          <CartesianGrid vertical={false} />
+          <XAxis dataKey="month" tickLine={false} axisLine={false} tickFormatter={(value) => String(value).slice(0, 3)} />
+          <div mix={chart.tooltip()}>
+            <ChartTooltipContent />
+          </div>
+          <ChartLegend content={<ChartLegendContent />} />
+          <Bar dataKey="desktop" radius={4} />
+          <Bar dataKey="mobile" radius={4} />
+        </BarChart>
+      </div>
+    </chart.Context>
   )
 })
 ```
 
-The parts run in the browser inside your client entry, like Button. A chart outside any client entry stays as the server drew it: at its container's initial dimension, scaled to fit its box, with its summary and table, but nothing to inspect.
+The parts run in the browser inside your client entry, like Button. A chart outside any client entry stays as the server drew it: at its Context's initial dimension, scaled to fit its box, with its summary and table, but nothing to inspect.
 
 ## API
 
@@ -62,18 +65,19 @@ The parts run in the browser inside your client entry, like Button. A chart outs
 
 The config names each series and category and gives it a color, as in shadcn. `label` shows in the tooltip, the legend, the summary and the table. `icon` is a component that renders an SVG, such as one drawn with `Icon`, in place of the swatch. `color` is any CSS color, and `theme` a `{ light, dark }` pair that becomes `light-dark(light, dark)`, so the system preference or `data-theme` on any ancestor switches it without drawing again.
 
-Each color becomes the CSS variable `--color-<key>` on the container, which `chartStyle(config)` returns for your own container. It takes the place of shadcn's `ChartStyle`, which wrote a `<style>` element per chart. Keys may hold only letters, digits, `-` and `_`. A color must be a hex color, a named color, a color function, `var()`, `color-mix()` or `light-dark()`, without quotes, semicolons, braces or any other function such as `url()`, so a series name or color from your data can't inject CSS or load anything. `isChartKey()` and `isChartColor()` apply the same rules.
+Each color becomes the CSS variable `--color-<key>` on the element with `chart.container()`, which `chartStyle(config)` returns for an element of your own. It takes the place of shadcn's `ChartStyle`, which wrote a `<style>` element per chart. Keys may hold only letters, digits, `-` and `_`. A color must be a hex color, a named color, a color function, `var()`, `color-mix()` or `light-dark()`, without quotes, semicolons, braces or any other function such as `url()`, so a series name or color from your data can't inject CSS or load anything. `isChartKey()` and `isChartColor()` apply the same rules.
 
-### `ChartContainer`
+### `chart.Context` and `chart.container()`
 
-A `div` that holds the config and the colors, with every `div` prop and `mix`. It keeps a 16 by 9 aspect ratio unless your styles give it another size, as shadcn's `aspect-video` does: give it a height, a minimum height or an aspect ratio, such as `mix={css({ aspectRatio: '1', maxHeight: '15.625rem', marginInline: 'auto' })}`. It's a block rather than shadcn's flex box, so a plot and a legend taller than the ratio grow the box instead of hiding the plot, and the plot keeps at least `--chart-min-height` (6rem).
+`chart.Context` holds the config, which the chart's element, the chart root, its summary, table and status, and the tooltip and legend content read. It renders no element of its own, and it checks every key and color before anything renders.
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | `config` | `ChartConfig` | | The labels, icons and colors |
-| `id` | `string` | its own | Names the chart: `data-chart="chart-<id>"` |
-| `initialDimension` | `{ width, height }` | `320` by `200` | The size it draws at on the server and until it measures its box |
+| `initialDimension` | `{ width, height }` | `320` by `200` | The size the chart draws at on the server and until it measures its box |
 | `locale` | `string` | `'en-US'` | The number format and list punctuation of the tooltip, the axes and the text alternatives. A fixed default keeps the server's HTML and the browser's alike |
+
+`chart.container()` goes on the element you render inside it, usually a `div`, beside your own attributes and mixins: `<div id="visits" mix={[chart.container(), styles.chart]}>`. It sets `data-slot="chart"` unless you set another, `data-chart="chart-<id>"` from your element's `id` or the Context's own, and the config's colors in front of your own `style`. The element keeps a 16 by 9 aspect ratio unless your styles give it another size, as shadcn's `aspect-video` does: give it a height, a minimum height or an aspect ratio, such as `css({ aspectRatio: '1', maxHeight: '15.625rem', marginInline: 'auto' })` after `chart.container()` in its `mix`. Keep that order, for `chart.tooltip()` too: Remix ranks each `css()` rule by where the page first renders it, so a rule before `chart.container()` loses to its box. It's a block rather than shadcn's flex box, so a plot and a legend taller than the ratio grow the box instead of hiding the plot, and the plot keeps at least `--chart-min-height` (6rem).
 
 ### Chart roots
 
@@ -89,7 +93,7 @@ Every root takes:
 | `summary` | `string` | written from the data | Describes the chart, such as in your language |
 | `keyboardHint` | `string` | "Use the arrow keys to read each value, and Home and End for the first and last." | Tells keyboard users what the keys do, once the chart runs |
 | `emptyLabel` | `string` | `'No data'` | Shows when there are no rows |
-| `valueFormatter` | `(value, dataKey) => string` | the container's number format | Turns values into text in the tooltip, the bar labels, the summary, the table and the status. The value axis keeps the number format |
+| `valueFormatter` | `(value, dataKey) => string` | the Context's number format | Turns values into text in the tooltip, the bar labels, the summary, the table and the status. The value axis keeps the number format |
 
 `BarChart`, `LineChart` and `AreaChart` also take `layout` (`'horizontal'`, or `'vertical'` for categories down the side and values across, as in shadcn's horizontal bar charts), `stackOffset` (`'none'`, or `'expand'` to draw each category's stacked values as shares that fill the plot), `barGap` (pixels between the bars of a category, `4`) and `barCategoryGap` (pixels or a percentage at each side of a category's bars, `'10%'`). `PieChart`, `RadarChart` and `RadialBarChart` take `cx` and `cy` (pixels or percentages, `'50%'`). `RadarChart` takes `innerRadius`, `outerRadius` (`'80%'`), `startAngle` (`90`) and `endAngle` (`-270`). `RadialBarChart` takes `innerRadius` (`'30%'`), `outerRadius` (`'100%'`), `startAngle` (`0`), `endAngle` (`360`), `domain` and `barCategoryGap`.
 
@@ -125,13 +129,12 @@ Every root takes:
 
 Labels may reach past the chart's box into its parent, such as a card's content, which the browser measures; the server, which can't, keeps them inside the box. Angles are degrees from three o'clock, growing counterclockwise, as in Recharts. Radii are pixels or percentages of the largest radius that fits. Radii in pixels that don't fit shrink together, along with a grid's `polarRadius`, and an inner radius that reaches the outer one leaves a ring of 40% of it, so a small chart keeps its shape.
 
-### `ChartTooltip` and `ChartTooltipContent`
+### `chart.tooltip()` and `ChartTooltipContent`
 
-`ChartTooltip` shows the row the pointer or keyboard inspects next to it, inside the chart: beside the top value of a category, the middle of a slice, the end of a ring or the farthest value of a spoke. It stays there while the pointer moves within the row, and the pointer can move onto it, also across other rows or a donut's hole on the way, to read it up close, as WCAG 1.4.13 asks. Escape closes it from anywhere, before a dialog the chart is in, and it stays closed until the pointer moves to another row. Put it among the chart's parts.
+`chart.tooltip()` makes an element of yours, usually a `div` among the chart's parts, the tooltip, with what it shows as its children: `<div mix={chart.tooltip({ cursor: false })}><ChartTooltipContent /></div>`. The chart draws that element over its SVG, next to the row the pointer or keyboard inspects: beside the top value of a category, the middle of a slice, the end of a ring or the farthest value of a spoke. It stays there while the pointer moves within the row, and the pointer can move onto it, also across other rows or a donut's hole on the way, to read it up close, as WCAG 1.4.13 asks. Escape closes it from anywhere, before a dialog the chart is in, and it stays closed until the pointer moves to another row. The element is `aria-hidden`, since the chart's status says the same, and carries `data-open` or `data-closed`. The server writes it closed.
 
-| Prop | Type | Default | What it does |
+| Option | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `content` | node | `<ChartTooltipContent />` | What it shows |
 | `cursor` | `boolean` | `true` | Whether to mark the pointer's row: a muted band behind bars, or a line. The keyboard's row is always marked, so its focus stays visible |
 | `defaultIndex` | `number` | | A row to inspect from the start, as Recharts v3's `defaultIndex` does |
 
@@ -172,7 +175,7 @@ Rendering throws a `ChartError` that says what to fix, also on the server, for: 
 ## Composition
 
 - **Names.** Wrap a chart in Card and name it with `aria-labelledby` pointing at the card title, as most examples do, or name a chart on its own with `aria-label`, as the first-chart steps and the right-to-left example do.
-- **Your own SVG.** Any other child of a chart root renders inside its SVG, after the parts before it. For a gradient on an area or bar, use `LinearGradient`, which keeps its id apart from other charts'.
+- **Your own SVG.** Any other child of a chart root renders inside its SVG, after the parts before it, apart from the element with `chart.tooltip()`, which the chart draws over it. For a gradient on an area or bar, use `LinearGradient`, which keeps its id apart from other charts'.
 - **Changing data.** New `data` or parts redraw the chart in place. A row the keyboard or pointer was on that no longer exists stops being inspected.
 - **Right to left.** The plot keeps its geometry, as in shadcn: give `XAxis` `reversed` to run the categories from right to left, which also swaps the arrow keys. Within each category the bars keep their series order, as Recharts draws them. The legend, tooltip and table follow the text direction, and the config's labels translate the months, as the right-to-left example shows.
 - **Without JavaScript.** The chart is an image named like the interactive one, with the same summary and table.
@@ -182,13 +185,13 @@ Rendering throws a `ChartError` that says what to fix, also on the server, for: 
 | Upstream | RemixCN | Notes |
 | --- | --- | --- |
 | `ChartConfig` with `label`, `icon`, `color` or `theme` | Same | `label` is a string, so the text alternatives can read it. `theme` becomes `light-dark()` |
-| `ChartContainer` with `config`, `id`, `initialDimension` and Recharts' `ResponsiveContainer` | `ChartContainer` and the root's own measuring | A `ResizeObserver` on the plot. A block with a 16:9 aspect ratio instead of a flex box, so it grows for a legend; `locale` added |
-| `ChartStyle`, a `<style>` element per chart with `.dark` selectors | `chartStyle()` and the container's `style` | CSS variables on the container. Keys and colors are checked first |
-| `ChartTooltip` (Recharts' `Tooltip`) with `content`, `cursor`, `defaultIndex` | `ChartTooltip` | Placed beside the row inside the chart, as Recharts keeps it in its view box, rather than following the pointer, so the pointer can reach it. Escape closes it through `layer.ts`. Other Recharts `Tooltip` props, such as `trigger`, `offset`, `allowEscapeViewBox` and animation, aren't ported |
-| `ChartTooltipContent` with `indicator`, `hideLabel`, `hideIndicator`, `label`, `labelFormatter`, `labelClassName`, `formatter`, `color`, `nameKey`, `labelKey` | Same, but `labelClassName` | Style the label with `[data-slot="chart-tooltip-label"]` in `@layer app`. Values use the container's locale, not the browser's, so the server and browser agree |
+| `ChartContainer` with `config`, `id`, `initialDimension` and Recharts' `ResponsiveContainer` | `chart.Context` with `config`, `initialDimension` and `locale`, `chart.container()` on your own element, and the root's own measuring | Remix's mixins read context but can't provide it, so the config sits in the Context and the element is yours. A `ResizeObserver` on the plot. A block with a 16:9 aspect ratio instead of a flex box, so it grows for a legend; `locale` added |
+| `ChartStyle`, a `<style>` element per chart with `.dark` selectors | `chartStyle()` and the `style` `chart.container()` sets | CSS variables on the container. Keys and colors are checked first |
+| `ChartTooltip` (Recharts' `Tooltip`) with `content`, `cursor`, `defaultIndex` | `chart.tooltip({ cursor, defaultIndex })` on your own element, with its content as children | Placed beside the row inside the chart, as Recharts keeps it in its view box, rather than following the pointer, so the pointer can reach it. Escape closes it through `layer.ts`. Other Recharts `Tooltip` props, such as `trigger`, `offset`, `allowEscapeViewBox` and animation, aren't ported |
+| `ChartTooltipContent` with `indicator`, `hideLabel`, `hideIndicator`, `label`, `labelFormatter`, `labelClassName`, `formatter`, `color`, `nameKey`, `labelKey` | Same, but `labelClassName` | Style the label with `[data-slot="chart-tooltip-label"]` in `@layer app`. Values use the Context's locale, not the browser's, so the server and browser agree |
 | `ChartLegend` (Recharts' `Legend`) with `content`, `verticalAlign` | `ChartLegend` | A list in the page's flow, not absolutely placed. Recharts' `align`, `layout`, `iconType` and click handlers aren't ported |
 | `ChartLegendContent` with `hideIcon`, `nameKey`, `verticalAlign` | Same | A `<ul role="list">`; a series without a config label shows its key instead of nothing |
-| `useChart()` | `getChartTooltip(handle)` and the container's context | Not a hook: parts read context during render |
+| `useChart()` | `getChartTooltip(handle)` and `chart.Context` | Not a hook: parts read context during render |
 | `getPayloadConfigFromPayload` | The same lookup, inside the content parts | |
 | `LineChart`, `AreaChart`, `BarChart`, `PieChart`, `RadarChart`, `RadialBarChart` | Same names | `layout="vertical"` and `stackOffset="expand"` are ported for the gallery (#448). Recharts' other stack offsets, `syncId`, `ComposedChart` and the other charts aren't |
 | `accessibilityLayer` | Always on | Arrow keys, Home and End, Escape, a status message, a summary and a table; see below |
@@ -211,7 +214,7 @@ Rendering throws a `ChartError` that says what to fix, also on the server, for: 
 Automated, in Chromium, Firefox and WebKit:
 
 - The server draws every family with a role of `img`, a name, a summary and a table that lists every row; once it runs, the chart is one tab stop with the role `application`, described by the summary and the keyboard hint, and without rows it isn't focusable.
-- Keyboard focus shows the first row, or the last one inspected; the arrows move one row and stay at the ends, Home and End jump, Escape hides the tooltip and gives a second Escape back to the page, and modified keys are left alone. Along a reversed axis the arrows swap. Each move is said in a `role="status"` region, such as "February: Desktop 305, Mobile 200", in the container's locale; the pointer stays quiet.
+- Keyboard focus shows the first row, or the last one inspected; the arrows move one row and stay at the ends, Home and End jump, Escape hides the tooltip and gives a second Escape back to the page, and modified keys are left alone. Along a reversed axis the arrows swap. Each move is said in a `role="status"` region, such as "February: Desktop 305, Mobile 200", in the Context's locale; the pointer stays quiet.
 - The keyboard's row keeps a focus ring on the chart, the cursor and outlined bars or slices, also where the pointer's cursor is off.
 - The pointer inspects the category, slice, ring or spoke under it, the tooltip stays inside the chart, and it closes as the pointer leaves. The pointer can move onto the tooltip, across other bars or a donut's hole, without the row changing, and leaving it another way inspects the row there. Escape closes the pointer's tooltip while focus stays elsewhere, and it stays closed until the pointer moves to another row. A tap keeps its row until a press elsewhere or focus moves away.
 - Measuring, resizing, hiding, hydrating server HTML in place with paired ids, several charts on one page, new data (negative values, zeros, gaps and no rows), theme colors that follow `data-theme`, and cleanup of the size observer.
