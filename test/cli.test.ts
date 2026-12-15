@@ -31,6 +31,7 @@ import { categoryCommand, chartPath, copiedCharts } from '../apps/docs/app/conte
 import { usage as messageUsage } from '../apps/docs/app/content/ai-elements/ai-message.tsx'
 import { usage as contextUsage } from '../apps/docs/app/content/ai-elements/context.tsx'
 import { usage as citationUsage } from '../apps/docs/app/content/ai-elements/inline-citation.tsx'
+import { usage as modelSelectorUsage } from '../apps/docs/app/content/ai-elements/model-selector.tsx'
 import { usage as formUsage } from '../apps/docs/app/content/components/form.tsx'
 import { snippets as formsGuide } from '../apps/docs/app/content/forms.tsx'
 import { mixinRows, snippets as mixinsGuide } from '../apps/docs/app/content/mixins.tsx'
@@ -134,7 +135,10 @@ function withoutInstallNote(usage: string) {
 
 /** A usage as a file of app/ui/public/, with its #remixcn/ imports relative, as the installer writes them. */
 function installedUsage(usage: string) {
-  return `${usage.replaceAll("'#remixcn/components/", "'./components/").replaceAll("'#remixcn/ui/", "'./components/ui/")}\n`
+  return `${usage
+    .replaceAll("'#remixcn/components/", "'./components/")
+    .replaceAll("'#remixcn/ui/", "'./components/ui/")
+    .replaceAll("'#remixcn/lib/", "'./lib/")}\n`
 }
 
 describe('the packed remixcn executable', () => {
@@ -1060,6 +1064,7 @@ describe('the packed remixcn executable', () => {
           'components/ui/input-group.tsx',
           'components/ui/progress.tsx',
           'lib/context-mixins.ts',
+          'lib/model-selector-mixins.ts',
         ]) {
           assert.ok(added.stdout.includes(`app/ui/public/${file}`), added.stdout)
         }
@@ -1107,6 +1112,24 @@ describe('the packed remixcn executable', () => {
             '',
           ].join('\n'),
         )
+        // The page's and the guide's usage, on its first model and on one it doesn't know.
+        assert.equal(guideUsage('model-selector'), withoutInstallNote(modelSelectorUsage))
+        writeFileSync(join(app, 'app/ui/public/model-menu.tsx'), installedUsage(modelSelectorUsage))
+        writeFileSync(
+          join(app, 'app/actions/render-model-menu.tsx'),
+          [
+            "import { renderToString } from 'remix/component/server'",
+            '',
+            "import { ModelMenu } from '../ui/public/model-menu.tsx'",
+            '',
+            'let pages: string[] = []',
+            "for (let model of ['claude-sonnet-4-5', 'gpt-4']) {",
+            '  pages.push(await renderToString(<ModelMenu model={model} />))',
+            '}',
+            'process.stdout.write(JSON.stringify(pages))',
+            '',
+          ].join('\n'),
+        )
         typecheck(app)
 
         let used = await runNode(['--import', 'remix/node-tsx', 'app/actions/render-context.tsx'], app)
@@ -1116,6 +1139,14 @@ describe('the packed remixcn executable', () => {
         assert.match(known, /role="progressbar"/)
         assert.match(unknown, />Context<\/button>/)
         assert.doesNotMatch(unknown, /role="progressbar"/)
+
+        let menus = await runNode(['--import', 'remix/node-tsx', 'app/actions/render-model-menu.tsx'], app)
+        assert.equal(menus.status, 0, menus.stderr)
+        let [chosen, fallback] = JSON.parse(menus.stdout) as string[]
+        assert.match(chosen, /<button\b(?=[^>]*aria-haspopup="menu")(?=[^>]*\sdisabled)/)
+        assert.match(chosen, /<input type="hidden" name="model" value="claude-sonnet-4-5"/)
+        assert.match(chosen, /role="menuitemradio" value="claude-sonnet-4-5" aria-checked="true"/)
+        assert.match(fallback, /<input type="hidden" name="model" value="gpt-5"/)
 
         let rendered = await runNode(['--import', 'remix/node-tsx', 'app/actions/render.tsx'], app)
         assert.equal(rendered.status, 0, rendered.stderr)

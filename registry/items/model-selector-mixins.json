@@ -1,0 +1,8 @@
+{
+  "name": "model-selector-mixins",
+  "type": "registry:lib",
+  "title": "Model Selector mixins",
+  "description": "The modelSelector mixins that Model Selector exposes: a small outline Input Group button that opens a Dropdown Menu and waits for the script, the looks of its text and label, and a helper that finds the choice an ID names.",
+  "registryDependencies": ["@remixcn/dropdown-menu", "@remixcn/input-group", "@remixcn/styles"],
+  "files": [{ "path": "registry/lib/model-selector-mixins.ts", "type": "registry:lib", "target": "@lib/model-selector-mixins.ts" }]
+}

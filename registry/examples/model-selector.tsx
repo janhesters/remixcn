@@ -3,46 +3,39 @@
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { clientEntry, css, on, ref } from 'remix/component'
-import type { Handle, MixValue } from 'remix/component'
+import type { Handle } from 'remix/component'
 
 import { ChevronDownIcon, Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
-import { visuallyHidden } from '#remixcn/lib/styles.ts'
+import { modelSelector, modelSelectorChoice } from '#remixcn/lib/model-selector-mixins.ts'
+import type { ModelSelectorChoice } from '#remixcn/lib/model-selector-mixins.ts'
 import { menu, onMenuValueChange } from '#remixcn/ui/dropdown-menu.tsx'
 import { inputGroup } from '#remixcn/ui/input-group.tsx'
 
+export { modelSelector, modelSelectorChoice } from '#remixcn/lib/model-selector-mixins.ts'
+export type { ModelSelectorChoice, ModelSelectorLabelOptions } from '#remixcn/lib/model-selector-mixins.ts'
+
 // Two menus for a message to an agent: one picks the model it runs, the
 // other how hard it thinks. Each is a Dropdown Menu of choices on a small
-// Input Group button that shows the current choice. You supply the models,
-// grouped by provider, and the efforts. With a name, each menu adds a
-// hidden input to the form around it, so the choice goes with the message.
+// Input Group button that shows the current choice, as you render them:
+// modelSelector.trigger() on the button, menu.content() on the menu, and a
+// menu.RadioContext with menu.radioGroup(), menu.label() and
+// menu.radioItem() per group. You hold each choice, take a new one from
+// onMenuValueChange() once its event is over and nobody cancelled it, and
+// put it in a hidden input, so the form sends it.
 // The menus run in the browser inside your client entry, as
 // ModelSelectorExample does. Before that, and without JavaScript, the
 // buttons are disabled: they show the starting choices, which the hidden
 // inputs send, since no choice could reach the form yet.
 
-export interface ModelSelectorModel {
-  /** Your ID for the model, such as gpt-5. The form sends it. */
-  id: string
-  /** The name people read, such as GPT-5. */
-  name: string
-}
-
 export interface ModelSelectorProvider {
   /** The provider's name, which labels its models in the menu, such as OpenAI. */
   name: string
-  models: ModelSelectorModel[]
-}
-
-export interface ModelSelectorEffort {
-  /** Your ID for the effort, such as medium. The form sends it. */
-  id: string
-  /** The name people read, such as Medium. */
-  name: string
+  models: ModelSelectorChoice[]
 }
 
 /** Low, Medium and High, the efforts of the shadcn example. */
-export const modelSelectorEfforts: ModelSelectorEffort[] = [
+export const modelSelectorEfforts: ModelSelectorChoice[] = [
   { id: 'low', name: 'Low' },
   { id: 'medium', name: 'Medium' },
   { id: 'high', name: 'High' },
@@ -57,204 +50,7 @@ export function ArrowUpIcon(handle: Handle<IconProps>) {
   )
 }
 
-interface MenuGroup {
-  label: string
-  options: Array<{ id: string; name: string }>
-}
-
-interface SelectorMenuProps {
-  /** Names the menu and its button, such as Model. */
-  label: string
-  /** Whether the button shows the label before the choice, or only says it to screen readers. */
-  showLabel: boolean
-  groups: MenuGroup[]
-  value: string | undefined
-  defaultValue: string | undefined
-  onValueChange: ((id: string) => void) | undefined
-  name: string | undefined
-  disabled: boolean | undefined
-  mix: MixValue | undefined
-  slot: string
-}
-
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
-const hiddenStyles = css(visuallyHidden)
-// The label keeps the button's color, which the muted color misses 4.5:1 on a dark outline button, and reads lighter by weight.
-const labelStyles = css({ fontWeight: 400 })
-const groupLabelStyles = css({
-  paddingInline: space(2),
-  paddingBlock: space(1.5),
-  color: 'var(--muted-foreground)',
-  fontSize: 'var(--text-xs)',
-  lineHeight: 'var(--text-xs--line-height)',
-  fontWeight: 500,
-})
-const separatorStyles = css({
-  flexShrink: 0,
-  height: 0,
-  marginInline: `calc(${space(1)} * -1)`,
-  marginBlock: space(1),
-  borderBlockStart: '1px solid var(--border)',
-})
-// One text that may shrink to the button and wraps between words first: with anywhere, a flex item's
-// minimum is one letter, so a narrow line broke "GPT-5" into letters.
-const triggerStyles = css({ maxWidth: '100%', '& > span': { minWidth: 0, overflowWrap: 'break-word' } })
-
-/** One menu of choices on an Input Group button, with a hidden input for the form. */
-function SelectorMenu(handle: Handle<SelectorMenuProps>) {
-  let uncontrolled = handle.props.defaultValue
-  let running = false
-
-  return () => {
-    if (!running) {
-      // Tasks run only in the browser, after the first commit: from then on a choice reaches the hidden input.
-      handle.queueTask(() => {
-        running = true
-        void handle.update()
-      })
-    }
-
-    let { label, showLabel, groups, value = uncontrolled, onValueChange, name, disabled, mix, slot } = handle.props
-    let options = groups.flatMap((group) => group.options)
-    // A value that isn't among the choices shows the first, as in the shadcn example.
-    let current = options.find((option) => option.id === value) ?? options[0]
-    let menuId = `${handle.id}-${slot}`
-
-    return [
-      <menu.Context key="menu">
-        <button
-          data-part={`${slot}-trigger`}
-          // Until the script runs, a choice would change nothing the form sends, so the button only shows the
-          // starting choice, which the hidden input holds. A disabled button doesn't open its menu natively either.
-          disabled={disabled || !running}
-          mix={[inputGroup.button({ size: 'sm', variant: 'outline' }), triggerStyles, mix, menu.trigger()]}
-        >
-          <span>
-            {showLabel ? <span mix={labelStyles}>{label}</span> : <span mix={hiddenStyles}>{label}: </span>}
-            {showLabel ? ' ' : null}
-            {current?.name ?? ''}
-          </span>
-          <ChevronDownIcon data-icon="inline-end" />
-        </button>
-        <div
-          data-part={`${slot}-content`}
-          mix={[
-            menu.content({ align: 'start' }),
-            onMenuValueChange((event) => {
-              if (event.defaultPrevented) return
-              if (handle.props.value === undefined) {
-                uncontrolled = event.value
-                void handle.update()
-              }
-              onValueChange?.(event.value)
-            }),
-          ]}
-        >
-          {groups.map((group, index) => {
-            let labelId = `${menuId}-group-${index}`
-            return [
-              index > 0 ? <div key={`separator-${index}`} role="separator" mix={separatorStyles} /> : null,
-              <menu.RadioContext value={current?.id ?? ''}>
-                <div key={`group-${index}`} aria-labelledby={labelId} mix={menu.radioGroup()}>
-                  <div id={labelId} mix={groupLabelStyles}>
-                    {group.label}
-                  </div>
-                  {group.options.map((option) => (
-                    <button key={option.id} data-value={option.id} mix={menu.radioItem({ value: option.id })}>
-                      {option.name}
-                    </button>
-                  ))}
-                </div>
-              </menu.RadioContext>,
-            ]
-          })}
-        </div>
-      </menu.Context>,
-      name ? <input key="value" type="hidden" name={name} value={current?.id ?? ''} /> : null,
-    ]
-  }
-}
-
-interface SelectorProps {
-  /** The chosen ID, for a menu you control. Update it from onValueChange. */
-  value?: string
-  /** The ID chosen at the start. Defaults to the first choice. */
-  defaultValue?: string
-  /** Called with the ID of the choice someone picks. */
-  onValueChange?: (id: string) => void
-  /** The name of the hidden input that sends the chosen ID with the form. Leave it out to send nothing. */
-  name?: string
-  disabled?: boolean
-  /** Mixins for the button, such as a margin that moves it to the end of the line. */
-  mix?: MixValue
-}
-
-export interface ModelSelectorProps extends SelectorProps {
-  /** The models, grouped by provider. The menu labels each group with the provider's name. */
-  providers: ModelSelectorProvider[]
-  /** Names the menu, and starts the button's name, as in "Model: GPT-5". Defaults to "Model". */
-  label?: string
-}
-
-/** The menu of models, grouped by provider. Its button shows the chosen model. */
-export function ModelSelector(handle: Handle<ModelSelectorProps>) {
-  return () => {
-    let { providers, label = 'Model', value, defaultValue, onValueChange, name, disabled, mix } = handle.props
-
-    return (
-      <SelectorMenu
-        slot="model-selector"
-        label={label}
-        showLabel={false}
-        groups={providers.map((provider) => ({ label: provider.name, options: provider.models }))}
-        value={value}
-        defaultValue={defaultValue}
-        onValueChange={onValueChange}
-        name={name}
-        disabled={disabled}
-        mix={mix}
-      />
-    )
-  }
-}
-
-export interface ModelEffortSelectorProps extends SelectorProps {
-  /** The efforts, from the least. Defaults to Low, Medium and High. */
-  efforts?: ModelSelectorEffort[]
-  /** Labels the menu and shows before the chosen effort on the button. Defaults to "Effort". */
-  label?: string
-}
-
-/** The menu of efforts. Its button shows the label and the chosen effort, as in "Effort Medium". */
-export function ModelEffortSelector(handle: Handle<ModelEffortSelectorProps>) {
-  return () => {
-    let {
-      efforts = modelSelectorEfforts,
-      label = 'Effort',
-      value,
-      defaultValue,
-      onValueChange,
-      name,
-      disabled,
-      mix,
-    } = handle.props
-
-    return (
-      <SelectorMenu
-        slot="model-effort-selector"
-        label={label}
-        showLabel
-        groups={[{ label, options: efforts }]}
-        value={value}
-        defaultValue={defaultValue}
-        onValueChange={onValueChange}
-        name={name}
-        disabled={disabled}
-        mix={mix}
-      />
-    )
-  }
-}
 
 /** The providers and models of the shadcn example. */
 export const exampleProviders: ModelSelectorProvider[] = [
@@ -303,8 +99,9 @@ export interface ModelSelectorExampleProps {
 
 /**
  * The shadcn example: a message field with both menus beside the send
- * button. Send reads the model and the effort from the form, as a server
- * would, and says what it would have sent. Nothing leaves the page.
+ * button. It holds each choice and puts it in a hidden input. Send reads
+ * the model and the effort from the form, as a server would, and says what
+ * it would have sent. Nothing leaves the page.
  */
 export const ModelSelectorExample = clientEntry(
   import.meta.url,
@@ -312,6 +109,8 @@ export const ModelSelectorExample = clientEntry(
     let sent = ''
     let running = false
     let form: HTMLFormElement | undefined
+    let model = handle.props.model
+    let effort = handle.props.effort ?? 'medium'
 
     return () => {
       if (!running) {
@@ -322,6 +121,8 @@ export const ModelSelectorExample = clientEntry(
       }
 
       let models = exampleProviders.flatMap((provider) => provider.models)
+      let currentModel = modelSelectorChoice(models, model)!
+      let currentEffort = modelSelectorChoice(modelSelectorEfforts, effort)!
 
       return (
         <form
@@ -350,8 +151,77 @@ export const ModelSelectorExample = clientEntry(
             />
             <div mix={inputGroup.addon({ align: 'block-end' })}>
               <div mix={toolsStyles}>
-                <ModelSelector providers={exampleProviders} name="model" defaultValue={handle.props.model} />
-                <ModelEffortSelector name="effort" defaultValue={handle.props.effort ?? 'medium'} />
+                <menu.Context>
+                  <button mix={modelSelector.trigger()}>
+                    <span mix={modelSelector.value()}>
+                      <span mix={modelSelector.label({ hidden: true })}>Model: </span>
+                      {currentModel.name}
+                    </span>
+                    <ChevronDownIcon data-icon="inline-end" />
+                  </button>
+                  <div
+                    mix={[
+                      menu.content(),
+                      onMenuValueChange((event) => {
+                        // A listener further out can still cancel the change, so take it once the event is over.
+                        queueMicrotask(() => {
+                          if (event.defaultPrevented) return
+                          model = event.value
+                          void handle.update()
+                        })
+                      }),
+                    ]}
+                  >
+                    {exampleProviders.map((provider, index) => [
+                      index > 0 ? (
+                        <div key={`separator-${provider.name}`} role="separator" mix={menu.separator()} />
+                      ) : null,
+                      <menu.RadioContext key={provider.name} value={currentModel.id}>
+                        <div mix={menu.radioGroup()}>
+                          <div mix={menu.label()}>{provider.name}</div>
+                          {provider.models.map((item) => (
+                            <button key={item.id} mix={menu.radioItem({ value: item.id })}>
+                              {item.name}
+                            </button>
+                          ))}
+                        </div>
+                      </menu.RadioContext>,
+                    ])}
+                  </div>
+                </menu.Context>
+                <input type="hidden" name="model" value={currentModel.id} />
+                <menu.Context>
+                  <button mix={modelSelector.trigger()}>
+                    <span mix={modelSelector.value()}>
+                      <span mix={modelSelector.label()}>Effort</span> {currentEffort.name}
+                    </span>
+                    <ChevronDownIcon data-icon="inline-end" />
+                  </button>
+                  <div
+                    mix={[
+                      menu.content(),
+                      onMenuValueChange((event) => {
+                        queueMicrotask(() => {
+                          if (event.defaultPrevented) return
+                          effort = event.value
+                          void handle.update()
+                        })
+                      }),
+                    ]}
+                  >
+                    <menu.RadioContext value={currentEffort.id}>
+                      <div mix={menu.radioGroup()}>
+                        <div mix={menu.label()}>Effort</div>
+                        {modelSelectorEfforts.map((item) => (
+                          <button key={item.id} mix={menu.radioItem({ value: item.id })}>
+                            {item.name}
+                          </button>
+                        ))}
+                      </div>
+                    </menu.RadioContext>
+                  </div>
+                </menu.Context>
+                <input type="hidden" name="effort" value={currentEffort.id} />
               </div>
               <button
                 type="submit"
