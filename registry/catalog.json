@@ -2003,7 +2003,7 @@
       "dependsOn": [],
       "upstreamImports": [],
       "target": "registry/lib/navigation.ts",
-      "note": "Not shipped: it ships with the first entry that imports it (#1175). pending() marks a submit button or a form with data-pending and aria-busy=\"true\" while a navigation it started runs, from Remix's rmx:navigation event until its finished promise settles."
+      "note": "Prompt Input ships it (#1240). pending() marks a submit button or a form with data-pending and aria-busy=\"true\" while a navigation it started runs, from Remix's rmx:navigation event until its finished promise settles."
     },
     {
       "name": "layer",
@@ -2747,6 +2747,20 @@
       "upstreamImports": [],
       "target": "registry/lib/model-selector-mixins.ts",
       "note": "Holds modelSelector and its roles, which Model Selector exposes: the small outline Input Group button that opens a Dropdown Menu and stays disabled until the script runs, and the looks of its text and label, with modelSelectorChoice() for the choice an ID names."
+    },
+    {
+      "name": "prompt-input-mixins",
+      "title": "Prompt Input mixins",
+      "kind": "helper",
+      "batch": 5,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/prompt-input-demo.tsx",
+      "dependsOn": [
+        "state",
+        "styles"
+      ],
+      "upstreamImports": [],
+      "target": "registry/lib/prompt-input-mixins.ts",
+      "note": "Holds promptInput and its roles, which Prompt Input exposes: the native multipart form, its textarea with Enter and input method checks, the file input with its attach label, chips and remove buttons, and Send, with the Context that holds the files and whether there's text, PromptInputSubmitEvent and PromptInputFilesChangeEvent, and isSendKey(). Without the Context, the form, textarea and Send are a plain native form."
     }
   ],
   "patterns": [
@@ -3109,13 +3123,14 @@
       "docs": "https://ui.shadcn.com/docs/ai-elements/base/prompt-input",
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/prompt-input-demo.tsx",
       "dependsOn": [
+        "prompt-input-mixins",
+        "navigation",
         "input-group",
         "attachment",
         "dropdown-menu",
         "model-selector",
         "button",
-        "icons",
-        "styles"
+        "icons"
       ],
       "upstreamImports": [
         "lucide-react",
@@ -3212,6 +3227,7 @@
         "spinner",
         "tooltip",
         "ai-message",
+        "model-selector",
         "prompt-input",
         "suggestion",
         "icons",

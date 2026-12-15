@@ -1,0 +1,8 @@
+{
+  "name": "navigation",
+  "type": "registry:lib",
+  "title": "Navigation",
+  "description": "The pending() mixin, which marks a submit button or a form with data-pending and aria-busy while a native submission it started runs.",
+  "registryDependencies": ["@remixcn/licenses"],
+  "files": [{ "path": "registry/lib/navigation.ts", "type": "registry:lib", "target": "@lib/navigation.ts" }]
+}

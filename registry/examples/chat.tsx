@@ -5,7 +5,7 @@
 import { clientEntry, css, on, ref } from 'remix/component'
 import type { Handle, MixValue, RemixNode } from 'remix/component'
 
-import { ArrowDownIcon, Icon } from '#remixcn/lib/icons.tsx'
+import { ArrowDownIcon, Icon, XIcon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { attachment } from '#remixcn/ui/attachment.tsx'
@@ -38,8 +38,19 @@ import {
   ThumbsUpIcon,
 } from '#remixcn/components/ai-message.tsx'
 import type { AiMessageRating, AiMessageTextLabels } from '#remixcn/components/ai-message.tsx'
-import { FileTextIcon, PromptInput } from '#remixcn/components/prompt-input.tsx'
-import type { PromptInputLabels, PromptInputMessage } from '#remixcn/components/prompt-input.tsx'
+import { ArrowUpIcon } from '#remixcn/components/model-selector.tsx'
+import {
+  FileTextIcon,
+  PlusIcon,
+  onPromptInputFilesChange,
+  onPromptInputSubmit,
+  promptInput,
+} from '#remixcn/components/prompt-input.tsx'
+import type {
+  PromptInputFilesChangeEvent,
+  PromptInputMessage,
+  PromptInputSubmitEvent,
+} from '#remixcn/components/prompt-input.tsx'
 import { Suggestion, Suggestions } from '#remixcn/components/suggestion.tsx'
 
 // The thread of a conversation with an agent: each turn is an AI Message
@@ -137,6 +148,31 @@ export interface ChatEdit {
   text: string
 }
 
+/** The words of the message field. Translate them, or name them for your app. */
+export interface ChatPromptLabels {
+  /** Names the textarea. Defaults to "Message". */
+  message?: string
+  /** Names the attach button. Defaults to "Attach files". */
+  attach?: string
+  /** Names the send button. Defaults to "Send". */
+  send?: string
+  /** Names a file's remove button. Defaults to "Remove report.pdf". */
+  remove?: (fileName: string) => string
+  /** Tells screen readers how many files are attached. Defaults to "2 files attached". */
+  attached?: (count: number) => string
+  /** Names the chips above the text. Defaults to "Attached files". */
+  files?: string
+}
+
+const promptWords: Required<ChatPromptLabels> = {
+  message: 'Message',
+  attach: 'Attach files',
+  send: 'Send',
+  remove: (fileName) => `Remove ${fileName}`,
+  attached: (count) => (count === 1 ? '1 file attached' : `${count} files attached`),
+  files: 'Attached files',
+}
+
 export interface ChatProps {
   messages: ChatMessage[]
   /** Defaults to ready. */
@@ -157,9 +193,9 @@ export interface ChatProps {
   onEdit?: (edit: ChatEdit) => void
   /** Prompts the person sends in one press, above the field. */
   suggestions?: string[]
-  /** Where the field posts without onSend, or before the script runs, as Prompt Input's action. */
+  /** Where the field posts without onSend, or before the script runs: its form's action. */
   action?: string
-  /** The file types people can attach, as Prompt Input's accept. */
+  /** The file types people can attach, as the file input's accept. */
   accept?: string
   /** Whether people can attach more than one file. Defaults to true. */
   multiple?: boolean
@@ -168,7 +204,7 @@ export interface ChatProps {
   defaultScrollPosition?: MessageScrollerDefaultScrollPosition
   labels?: Partial<ChatLabels>
   messageLabels?: Partial<ChatMessageLabels>
-  promptLabels?: PromptInputLabels
+  promptLabels?: ChatPromptLabels
   /** Your controls in the field, such as the Model Selector menus. */
   children?: RemixNode
   /** Mixins for the root. It fills its parent, so give the parent a height. */
@@ -373,6 +409,8 @@ export function Chat(handle: Handle<ChatProps>) {
   let stopFocused = false
   // Tasks run only in the browser, after the first commit. Until then Stop can't call you back.
   let running = false
+  let files: File[] = []
+  let attached = ''
 
   let busy = () => handle.props.status === 'submitted' || handle.props.status === 'streaming'
   let field = () => root?.querySelector<HTMLTextAreaElement>('[data-slot="prompt-input"] textarea') ?? undefined
@@ -387,7 +425,7 @@ export function Chat(handle: Handle<ChatProps>) {
     let element = field()
     if (element) {
       element.value = change.text
-      // Prompt Input reads the text from its input event, and Send follows it.
+      // promptInput.textarea() reads the text from its input event, and Send follows it.
       element.dispatchEvent(new Event('input', { bubbles: true }))
       element.focus()
       element.setSelectionRange(change.text.length, change.text.length)
@@ -395,14 +433,29 @@ export function Chat(handle: Handle<ChatProps>) {
     handle.props.onEdit?.(change)
   }
 
-  function submit(message: PromptInputMessage) {
+  function submit(event: PromptInputSubmitEvent) {
+    let { onSend } = handle.props
+    // Without onSend, the browser posts the form to its action.
+    if (!onSend) return
+    event.preventDefault()
     if (busy()) {
       notice = labels().busy
       void handle.update()
-      return false
+      return
     }
     notice = ''
-    return handle.props.onSend?.(message)
+    let { text, files } = event
+    if (onSend({ text, files, formData: event.formData() }) !== false) event.clear()
+  }
+
+  function takeFiles(event: PromptInputFilesChangeEvent) {
+    // A listener further out can still cancel the change, so take it once the event is over.
+    queueMicrotask(() => {
+      if (event.defaultPrevented) return
+      files = event.files
+      attached = promptLabels().attached(files.length)
+      void handle.update()
+    })
   }
 
   function pick(suggestion: string) {
@@ -425,6 +478,7 @@ export function Chat(handle: Handle<ChatProps>) {
   }
 
   let labels = () => ({ ...chatLabels, ...handle.props.labels })
+  let promptLabels = () => ({ ...promptWords, ...handle.props.promptLabels })
 
   let trackStop = [
     on<HTMLButtonElement, 'focus'>('focus', () => {
@@ -460,15 +514,15 @@ export function Chat(handle: Handle<ChatProps>) {
       suggestions = [],
       action,
       accept,
-      multiple,
-      placeholder,
+      multiple = true,
+      placeholder = 'Ask the agent to change your code...',
       defaultScrollPosition,
       messageLabels,
-      promptLabels,
       children,
       mix,
     } = handle.props
     let words = labels()
+    let fieldWords = promptLabels()
     let answering = status === 'submitted' || status === 'streaming'
     if (!answering) notice = ''
     let last = messages.at(-1)
@@ -566,33 +620,89 @@ export function Chat(handle: Handle<ChatProps>) {
               ))}
             </Suggestions>
           ) : null}
-          <PromptInput
-            action={action}
-            accept={accept}
-            multiple={multiple}
-            placeholder={placeholder}
-            labels={promptLabels}
-            sendDisabled={answering && onSend !== undefined}
-            onSubmit={onSend ? submit : undefined}
-          >
-            {children}
-            {answering && onStop ? (
-              <button
-                key="stop"
-                aria-label={words.stop}
-                data-slot="chat-stop"
-                disabled={!running}
-                mix={[
-                  inputGroup.button({ size: 'icon-sm', variant: 'outline' }),
-                  roundStyles,
-                  trackStop,
-                  on('click', stop),
-                ]}
-              >
-                <StopIcon />
-              </button>
-            ) : null}
-          </PromptInput>
+          <promptInput.Context files={files}>
+            <form
+              method="post"
+              action={action}
+              mix={[promptInput(), onPromptInputSubmit(submit), onPromptInputFilesChange(takeFiles)]}
+            >
+              <div mix={inputGroup()}>
+                {files.length > 0 ? (
+                  <div
+                    aria-label={fieldWords.files}
+                    mix={[inputGroup.addon({ align: 'block-start' }), promptInput.chips()]}
+                  >
+                    {files.map((file) => (
+                      <div key={file} mix={[attachment({ size: 'sm' }), promptInput.chip()]}>
+                        <div mix={attachment.media()}>
+                          <FileTextIcon />
+                        </div>
+                        <div mix={attachment.content()}>
+                          <span mix={attachment.title()}>{file.name}</span>
+                        </div>
+                        <div mix={attachment.actions()}>
+                          <button
+                            aria-label={fieldWords.remove(file.name)}
+                            mix={[attachment.action(), promptInput.remove(file)]}
+                          >
+                            <XIcon />
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
+                <textarea
+                  name="text"
+                  aria-label={fieldWords.message}
+                  placeholder={placeholder}
+                  mix={[inputGroup.control(), promptInput.textarea()]}
+                />
+                <div mix={inputGroup.addon({ align: 'block-end' })}>
+                  <input
+                    type="file"
+                    name="files"
+                    accept={accept}
+                    multiple={multiple}
+                    aria-label={fieldWords.attach}
+                    mix={promptInput.files()}
+                  />
+                  <label mix={[button({ variant: 'outline', size: 'icon-sm' }), promptInput.attach()]}>
+                    <PlusIcon />
+                  </label>
+                  <div mix={promptInput.tools()}>
+                    {children}
+                    {answering && onStop ? (
+                      <button
+                        key="stop"
+                        aria-label={words.stop}
+                        data-slot="chat-stop"
+                        disabled={!running}
+                        mix={[
+                          inputGroup.button({ size: 'icon-sm', variant: 'outline' }),
+                          roundStyles,
+                          trackStop,
+                          on('click', stop),
+                        ]}
+                      >
+                        <StopIcon />
+                      </button>
+                    ) : null}
+                  </div>
+                  <button
+                    type="submit"
+                    aria-label={fieldWords.send}
+                    // Until the script runs, the browser posts the form to its action, also while the agent answers.
+                    disabled={running && answering && onSend !== undefined}
+                    mix={[inputGroup.button({ size: 'icon-sm', variant: 'default' }), promptInput.submit()]}
+                  >
+                    <ArrowUpIcon />
+                  </button>
+                </div>
+              </div>
+              <p mix={promptInput.status()}>{attached}</p>
+            </form>
+          </promptInput.Context>
           <p role="status" data-slot="chat-notice" mix={hiddenStyles}>
             {notice}
           </p>

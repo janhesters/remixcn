@@ -5,12 +5,21 @@ import { clientEntry, css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { contextMeter, formatTokens } from '#remixcn/components/context.tsx'
-import { modelSelector, modelSelectorChoice } from '#remixcn/components/model-selector.tsx'
+import { ArrowUpIcon, modelSelector, modelSelectorChoice } from '#remixcn/components/model-selector.tsx'
 import type { ModelSelectorChoice, ModelSelectorProvider } from '#remixcn/components/model-selector.tsx'
-import { PromptInput } from '#remixcn/components/prompt-input.tsx'
-import { ChevronDownIcon } from '#remixcn/lib/icons.tsx'
+import {
+  FileTextIcon,
+  PlusIcon,
+  onPromptInputFilesChange,
+  onPromptInputSubmit,
+  promptInput,
+} from '#remixcn/components/prompt-input.tsx'
+import { ChevronDownIcon, XIcon } from '#remixcn/lib/icons.tsx'
+import { attachment } from '#remixcn/ui/attachment.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { menu, onMenuValueChange } from '#remixcn/ui/dropdown-menu.tsx'
 import { hoverCard } from '#remixcn/ui/hover-card.tsx'
+import { inputGroup } from '#remixcn/ui/input-group.tsx'
 import { progress } from '#remixcn/ui/progress.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -44,6 +53,7 @@ export const ComposerRtl = clientEntry(import.meta.url, function ComposerRtl(han
   let models = providers.flatMap((provider) => provider.models)
   let model = models[0]?.id
   let effort = 'medium'
+  let files: File[] = []
 
   return () => {
     let currentModel = modelSelectorChoice(models, model)!
@@ -77,88 +87,137 @@ export const ComposerRtl = clientEntry(import.meta.url, function ComposerRtl(han
             </hoverCard.Portal>
           </hoverCard.Context>
         </div>
-        <PromptInput
-          placeholder="اطلب من الوكيل تعديل الشيفرة..."
-          labels={{
-            message: 'الرسالة',
-            attach: 'إرفاق ملفات',
-            send: 'إرسال',
-            remove: (name) => `إزالة ${name}`,
-            attached: (count) => `${count} ملفات مرفقة`,
-            files: 'الملفات المرفقة',
-          }}
-          onSubmit={() => false}
-        >
-          <menu.Context>
-            <button mix={modelSelector.trigger()}>
-              <span mix={modelSelector.value()}>
-                <span mix={modelSelector.label({ hidden: true })}>النموذج: </span>
-                {currentModel.name}
-              </span>
-              <ChevronDownIcon data-icon="inline-end" />
-            </button>
-            <div
-              mix={[
-                menu.content(),
-                onMenuValueChange((event) => {
-                  // A listener further out can still cancel the change, so take it once the event is over.
-                  queueMicrotask(() => {
-                    if (event.defaultPrevented) return
-                    model = event.value
-                    void handle.update()
-                  })
-                }),
-              ]}
-            >
-              {providers.map((provider, index) => [
-                index > 0 ? <div key={`separator-${provider.name}`} role="separator" mix={menu.separator()} /> : null,
-                <menu.RadioContext key={provider.name} value={currentModel.id}>
-                  <div mix={menu.radioGroup()}>
-                    <div mix={menu.label()}>{provider.name}</div>
-                    {provider.models.map((item) => (
-                      <button key={item.id} mix={menu.radioItem({ value: item.id })}>
-                        {item.name}
-                      </button>
-                    ))}
-                  </div>
-                </menu.RadioContext>,
-              ])}
-            </div>
-          </menu.Context>
-          <input type="hidden" name="model" value={currentModel.id} />
-          <menu.Context>
-            <button mix={modelSelector.trigger()}>
-              <span mix={modelSelector.value()}>
-                <span mix={modelSelector.label()}>الجهد</span> {currentEffort.name}
-              </span>
-              <ChevronDownIcon data-icon="inline-end" />
-            </button>
-            <div
-              mix={[
-                menu.content(),
-                onMenuValueChange((event) => {
-                  queueMicrotask(() => {
-                    if (event.defaultPrevented) return
-                    effort = event.value
-                    void handle.update()
-                  })
-                }),
-              ]}
-            >
-              <menu.RadioContext value={currentEffort.id}>
-                <div mix={menu.radioGroup()}>
-                  <div mix={menu.label()}>الجهد</div>
-                  {efforts.map((item) => (
-                    <button key={item.id} mix={menu.radioItem({ value: item.id })}>
-                      {item.name}
-                    </button>
+        <promptInput.Context files={files}>
+          <form
+            method="post"
+            mix={[
+              promptInput(),
+              onPromptInputSubmit((event) => event.preventDefault()),
+              onPromptInputFilesChange((event) => {
+                files = event.files
+                void handle.update()
+              }),
+            ]}
+          >
+            <div mix={inputGroup()}>
+              {files.length > 0 ? (
+                <div
+                  aria-label="الملفات المرفقة"
+                  mix={[inputGroup.addon({ align: 'block-start' }), promptInput.chips()]}
+                >
+                  {files.map((file) => (
+                    <div key={file} mix={[attachment({ size: 'sm' }), promptInput.chip()]}>
+                      <div mix={attachment.media()}>
+                        <FileTextIcon />
+                      </div>
+                      <div mix={attachment.content()}>
+                        <span mix={attachment.title()}>{file.name}</span>
+                      </div>
+                      <div mix={attachment.actions()}>
+                        <button aria-label={`إزالة ${file.name}`} mix={[attachment.action(), promptInput.remove(file)]}>
+                          <XIcon />
+                        </button>
+                      </div>
+                    </div>
                   ))}
                 </div>
-              </menu.RadioContext>
+              ) : null}
+              <textarea
+                name="text"
+                aria-label="الرسالة"
+                placeholder="اطلب من الوكيل تعديل الشيفرة..."
+                mix={[inputGroup.control(), promptInput.textarea()]}
+              />
+              <div mix={inputGroup.addon({ align: 'block-end' })}>
+                <input type="file" name="files" multiple aria-label="إرفاق ملفات" mix={promptInput.files()} />
+                <label mix={[button({ variant: 'outline', size: 'icon-sm' }), promptInput.attach()]}>
+                  <PlusIcon />
+                </label>
+                <div mix={promptInput.tools()}>
+                  <menu.Context>
+                    <button mix={modelSelector.trigger()}>
+                      <span mix={modelSelector.value()}>
+                        <span mix={modelSelector.label({ hidden: true })}>النموذج: </span>
+                        {currentModel.name}
+                      </span>
+                      <ChevronDownIcon data-icon="inline-end" />
+                    </button>
+                    <div
+                      mix={[
+                        menu.content(),
+                        onMenuValueChange((event) => {
+                          // A listener further out can still cancel the change, so take it once the event is over.
+                          queueMicrotask(() => {
+                            if (event.defaultPrevented) return
+                            model = event.value
+                            void handle.update()
+                          })
+                        }),
+                      ]}
+                    >
+                      {providers.map((provider, index) => [
+                        index > 0 ? (
+                          <div key={`separator-${provider.name}`} role="separator" mix={menu.separator()} />
+                        ) : null,
+                        <menu.RadioContext key={provider.name} value={currentModel.id}>
+                          <div mix={menu.radioGroup()}>
+                            <div mix={menu.label()}>{provider.name}</div>
+                            {provider.models.map((item) => (
+                              <button key={item.id} mix={menu.radioItem({ value: item.id })}>
+                                {item.name}
+                              </button>
+                            ))}
+                          </div>
+                        </menu.RadioContext>,
+                      ])}
+                    </div>
+                  </menu.Context>
+                  <input type="hidden" name="model" value={currentModel.id} />
+                  <menu.Context>
+                    <button mix={modelSelector.trigger()}>
+                      <span mix={modelSelector.value()}>
+                        <span mix={modelSelector.label()}>الجهد</span> {currentEffort.name}
+                      </span>
+                      <ChevronDownIcon data-icon="inline-end" />
+                    </button>
+                    <div
+                      mix={[
+                        menu.content(),
+                        onMenuValueChange((event) => {
+                          queueMicrotask(() => {
+                            if (event.defaultPrevented) return
+                            effort = event.value
+                            void handle.update()
+                          })
+                        }),
+                      ]}
+                    >
+                      <menu.RadioContext value={currentEffort.id}>
+                        <div mix={menu.radioGroup()}>
+                          <div mix={menu.label()}>الجهد</div>
+                          {efforts.map((item) => (
+                            <button key={item.id} mix={menu.radioItem({ value: item.id })}>
+                              {item.name}
+                            </button>
+                          ))}
+                        </div>
+                      </menu.RadioContext>
+                    </div>
+                  </menu.Context>
+                  <input type="hidden" name="effort" value={currentEffort.id} />
+                </div>
+                <button
+                  type="submit"
+                  aria-label="إرسال"
+                  mix={[inputGroup.button({ size: 'icon-sm', variant: 'default' }), promptInput.submit()]}
+                >
+                  <ArrowUpIcon />
+                </button>
+              </div>
             </div>
-          </menu.Context>
-          <input type="hidden" name="effort" value={currentEffort.id} />
-        </PromptInput>
+            <p mix={promptInput.status()}>{files.length > 0 ? `${files.length} ملفات مرفقة` : ''}</p>
+          </form>
+        </promptInput.Context>
       </div>
     )
   }
