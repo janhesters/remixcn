@@ -30,6 +30,8 @@ interface Folder {
 }
 
 interface Mail {
+  /** What the mail's link puts in the URL, as `?mail=<id>`. */
+  id: string
   name: string
   email: string
   subject: string
@@ -50,6 +52,7 @@ const data = {
   ] satisfies Folder[],
   mails: [
     {
+      id: 'meeting-tomorrow',
       name: 'William Smith',
       email: 'williamsmith@example.com',
       subject: 'Meeting Tomorrow',
@@ -59,6 +62,7 @@ const data = {
       unread: true,
     },
     {
+      id: 'project-update',
       name: 'Alice Smith',
       email: 'alicesmith@example.com',
       subject: 'Re: Project Update',
@@ -68,6 +72,7 @@ const data = {
       unread: true,
     },
     {
+      id: 'weekend-plans',
       name: 'Bob Johnson',
       email: 'bobjohnson@example.com',
       subject: 'Weekend Plans',
@@ -77,6 +82,7 @@ const data = {
       unread: false,
     },
     {
+      id: 'budget-question',
       name: 'Emily Davis',
       email: 'emilydavis@example.com',
       subject: 'Re: Question about Budget',
@@ -86,6 +92,7 @@ const data = {
       unread: true,
     },
     {
+      id: 'announcement',
       name: 'Michael Wilson',
       email: 'michaelwilson@example.com',
       subject: 'Important Announcement',
@@ -95,6 +102,7 @@ const data = {
       unread: false,
     },
     {
+      id: 'proposal-feedback',
       name: 'Sarah Brown',
       email: 'sarahbrown@example.com',
       subject: 'Re: Feedback on Proposal',
@@ -104,6 +112,7 @@ const data = {
       unread: false,
     },
     {
+      id: 'project-idea',
       name: 'David Lee',
       email: 'davidlee@example.com',
       subject: 'New Project Idea',
@@ -113,6 +122,7 @@ const data = {
       unread: true,
     },
     {
+      id: 'vacation-plans',
       name: 'Olivia Wilson',
       email: 'oliviawilson@example.com',
       subject: 'Vacation Plans',
@@ -122,6 +132,7 @@ const data = {
       unread: false,
     },
     {
+      id: 'conference-registration',
       name: 'James Martin',
       email: 'jamesmartin@example.com',
       subject: 'Re: Conference Registration',
@@ -131,6 +142,7 @@ const data = {
       unread: false,
     },
     {
+      id: 'team-dinner',
       name: 'Sophia White',
       email: 'sophiawhite@example.com',
       subject: 'Team Dinner',
@@ -205,20 +217,25 @@ const styles = {
     lineHeight: 'var(--text-sm--line-height)',
   }),
   mails: css({ paddingInline: 0 }),
+  // A mail is a menu button laid out as shadcn's mail row: this rule renders after the button's, so it wins, also
+  // over the square the button takes while the sidebar collapses to icons, which here only clips the messages.
   mail: css({
-    display: 'flex',
     flexDirection: 'column',
     alignItems: 'flex-start',
     gap: space(2),
+    width: '100%',
+    height: 'auto',
+    minHeight: 0,
     padding: space(4),
     borderBottom: '1px solid var(--sidebar-border)',
-    color: 'inherit',
+    borderRadius: 0,
     fontSize: 'var(--text-sm)',
     lineHeight: 1.25,
-    textDecoration: 'none',
+    fontWeight: 'inherit',
     whiteSpace: 'nowrap',
+    overflowWrap: 'normal',
+    transitionProperty: 'background-color, color',
     '&:last-child': { borderBottom: 0 },
-    '&:hover': { backgroundColor: 'var(--sidebar-accent)', color: 'var(--sidebar-accent-foreground)' },
   }),
   from: css({ display: 'flex', alignItems: 'center', gap: space(2), width: '100%' }),
   date: css({ marginInlineStart: 'auto', fontSize: 'var(--text-xs)', lineHeight: 'var(--text-xs--line-height)' }),
@@ -242,9 +259,12 @@ const styles = {
  * An app's sidebar made of two: a column of folders that stays while the
  * sidebar is collapsed to icons, and the open folder's messages, which a
  * search and an unread switch filter. Choosing a folder expands the sidebar.
+ * Each message links to `?mail=<id>` for your route to open, and a click
+ * marks it as the current one on the page.
  */
 export function AppSidebar(handle: Handle<SidebarProps>) {
   let active: Folder = data.folders[0]!
+  let selected: string | undefined
   let query = ''
   let unreadOnly = false
 
@@ -356,7 +376,21 @@ export function AppSidebar(handle: Handle<SidebarProps>) {
                 <div aria-labelledby="mail-folder" role="region" mix={sidebar.groupContent()}>
                   {mails.length ? (
                     mails.map((mail) => (
-                      <a key={mail.email} href="#" mix={styles.mail}>
+                      <a
+                        key={mail.id}
+                        href={`?mail=${mail.id}`}
+                        mix={[
+                          sidebar.menuButton({ isActive: mail.id === selected }),
+                          styles.mail,
+                          on('click', (event) => {
+                            if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+                              return
+                            event.preventDefault()
+                            selected = mail.id
+                            handle.update()
+                          }),
+                        ]}
+                      >
                         <span mix={styles.from}>
                           <span>{mail.name}</span>
                           <span mix={styles.date}>{mail.date}</span>
