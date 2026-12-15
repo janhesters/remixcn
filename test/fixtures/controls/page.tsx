@@ -8,11 +8,11 @@ import type { Handle, RemixNode } from 'remix/component'
 import { ImportMap } from 'remix/component/server'
 
 import { Checkbox } from '#remixcn/ui/checkbox.tsx'
-import { RadioGroup, RadioGroupItem } from '#remixcn/ui/radio-group.tsx'
+import { radio, radioGroup } from '#remixcn/ui/radio-group.tsx'
 import { Switch } from '#remixcn/ui/switch.tsx'
 
 import * as checkbox from '../../../registry/examples/checkbox-example.tsx'
-import * as radioGroup from '../../../registry/examples/radio-group-example.tsx'
+import * as radioGroupExamples from '../../../registry/examples/radio-group-example.tsx'
 import * as switches from '../../../registry/examples/switch-example.tsx'
 import * as toggleGroup from '../../../registry/examples/toggle-group-example.tsx'
 import * as toggle from '../../../registry/examples/toggle-example.tsx'
@@ -143,20 +143,20 @@ function NativeForm() {
       </fieldset>
       <fieldset mix={styles.fieldset}>
         <legend id="form-plan">Plan</legend>
-        <RadioGroup name="plan" defaultValue="free" required aria-labelledby="form-plan">
+        <div role="radiogroup" aria-required="true" aria-labelledby="form-plan" mix={radioGroup()}>
           <div mix={styles.row}>
-            <RadioGroupItem id="form-free" value="free" />
+            <input type="radio" name="plan" id="form-free" value="free" defaultChecked required mix={radio()} />
             <label for="form-free" mix={styles.plainLabel}>
               Free
             </label>
           </div>
           <div mix={styles.row}>
-            <RadioGroupItem id="form-pro" value="pro" />
+            <input type="radio" name="plan" id="form-pro" value="pro" required mix={radio()} />
             <label for="form-pro" mix={styles.plainLabel}>
               Pro
             </label>
           </div>
-        </RadioGroup>
+        </div>
       </fieldset>
       <div mix={styles.row}>
         <Switch id="form-autopay" name="autopay" value="yes" />
@@ -209,34 +209,55 @@ function ServerReadOnly() {
             Send reminders
           </label>
         </div>
-        <RadioGroup name="period" defaultValue="yearly" readOnly aria-label="Billing period">
+        <div role="radiogroup" aria-label="Billing period" mix={radioGroup({ readOnly: true })}>
           <div mix={styles.row}>
-            <RadioGroupItem id="server-monthly" value="monthly" />
+            <input type="radio" name="period" id="server-monthly" value="monthly" mix={radio({ readOnly: true })} />
             <label for="server-monthly" mix={styles.plainLabel}>
               Monthly
             </label>
           </div>
           <div mix={styles.row}>
-            <RadioGroupItem id="server-yearly" value="yearly" />
+            <input
+              type="radio"
+              name="period"
+              id="server-yearly"
+              value="yearly"
+              defaultChecked
+              mix={radio({ readOnly: true })}
+            />
             <label for="server-yearly" mix={styles.plainLabel}>
               Yearly
             </label>
           </div>
-        </RadioGroup>
-        <RadioGroup name="plan" defaultValue="legacy" readOnly aria-label="Plan">
+        </div>
+        <div role="radiogroup" aria-label="Plan" mix={radioGroup({ readOnly: true })}>
+          <div mix={styles.row}>
+            <input
+              type="radio"
+              name="plan"
+              id="server-legacy"
+              value="legacy"
+              defaultChecked
+              disabled
+              mix={radio({ readOnly: true })}
+            />
+            <label for="server-legacy" mix={styles.plainLabel}>
+              Legacy, retired
+            </label>
+          </div>
+          {/* The checked plan is disabled, so a native radio could either take the selection or no focus. Buttons keep each option's Tab stop and change nothing. */}
           {[
-            ['legacy', 'Legacy, retired'],
             ['basic', 'Basic'],
             ['pro', 'Pro'],
           ].map(([plan, label]) => (
             <div key={plan} mix={styles.row}>
-              <RadioGroupItem id={`server-${plan}`} value={plan} disabled={plan === 'legacy'} />
+              <button type="button" role="radio" aria-checked="false" id={`server-${plan}`} mix={radio()} />
               <label for={`server-${plan}`} mix={styles.plainLabel}>
                 {label}
               </label>
             </div>
           ))}
-        </RadioGroup>
+        </div>
         <div mix={styles.wrap}>
           <button type="submit" mix={buttonStyles}>
             Send
@@ -285,20 +306,20 @@ function RightToLeft() {
           واي فاي
         </label>
       </div>
-      <RadioGroup defaultValue="monthly" aria-label="فترة الفوترة">
+      <div role="radiogroup" aria-label="فترة الفوترة" mix={radioGroup()}>
         <div mix={styles.row}>
-          <RadioGroupItem id="rtl-monthly" value="monthly" />
+          <input type="radio" name="rtl-period" id="rtl-monthly" value="monthly" defaultChecked mix={radio()} />
           <label for="rtl-monthly" mix={styles.plainLabel}>
             شهري
           </label>
         </div>
         <div mix={styles.row}>
-          <RadioGroupItem id="rtl-yearly" value="yearly" />
+          <input type="radio" name="rtl-period" id="rtl-yearly" value="yearly" mix={radio()} />
           <label for="rtl-yearly" mix={styles.plainLabel}>
             سنوي
           </label>
         </div>
-      </RadioGroup>
+      </div>
       <toggleGroup.ToggleGroupJoined label="المحاذاة" />
     </div>
   )
@@ -376,31 +397,31 @@ export function ControlsPage(handle: Handle<{ stylesheets: string[]; script: Scr
             >
               <div mix={gridStyles}>
                 <Example title="Basic">
-                  <radioGroup.RadioGroupBasic />
+                  <radioGroupExamples.RadioGroupBasic />
                 </Example>
                 <Example title="With descriptions">
-                  <radioGroup.RadioGroupWithDescriptions />
+                  <radioGroupExamples.RadioGroupWithDescriptions />
                 </Example>
                 <Example title="Choice card">
-                  <radioGroup.RadioGroupChoiceCard />
+                  <radioGroupExamples.RadioGroupChoiceCard />
                 </Example>
                 <Example title="With fieldset">
-                  <radioGroup.RadioGroupWithFieldset />
+                  <radioGroupExamples.RadioGroupWithFieldset />
                 </Example>
                 <Example title="Disabled">
-                  <radioGroup.RadioGroupDisabled />
+                  <radioGroupExamples.RadioGroupDisabled />
                 </Example>
                 <Example title="Invalid">
-                  <radioGroup.RadioGroupInvalid />
+                  <radioGroupExamples.RadioGroupInvalid />
                 </Example>
                 <Example title="RTL">
-                  <radioGroup.RadioGroupRtl />
+                  <radioGroupExamples.RadioGroupRtl />
                 </Example>
                 <Example title="Grid">
-                  <radioGroup.RadioGroupGrid />
+                  <radioGroupExamples.RadioGroupGrid />
                 </Example>
                 <Example title="Controlled">
-                  <radioGroup.RadioGroupControlled initialValue="monthly" />
+                  <radioGroupExamples.RadioGroupControlled initialValue="monthly" />
                 </Example>
               </div>
             </Section>
@@ -508,8 +529,8 @@ export function ControlsPage(handle: Handle<{ stylesheets: string[]; script: Scr
                 </Example>
                 <Example title="Without a client entry">
                   <p mix={styles.description}>
-                    No script runs here, so each control stays a stand-in that takes focus and keeps its state, and
-                    hidden inputs submit the values.
+                    No script runs here, so each box and switch stays a stand-in that takes focus and keeps its state,
+                    and hidden inputs submit their values. The radios that aren't checked stay locked.
                   </p>
                   <ServerReadOnly />
                 </Example>

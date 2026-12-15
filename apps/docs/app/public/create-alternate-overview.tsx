@@ -20,7 +20,7 @@ import { field } from '../../../../registry/ui/field.tsx'
 import { input } from '../../../../registry/ui/input.tsx'
 import { inputGroup } from '../../../../registry/ui/input-group.tsx'
 import { item } from '../../../../registry/ui/item.tsx'
-import { RadioGroup, RadioGroupItem } from '../../../../registry/ui/radio-group.tsx'
+import { radio, radioGroup } from '../../../../registry/ui/radio-group.tsx'
 import { select } from '../../../../registry/ui/select.tsx'
 import { Slider } from '../../../../registry/ui/slider.tsx'
 import { Switch } from '../../../../registry/ui/switch.tsx'
@@ -428,10 +428,17 @@ export const UiElements = clientEntry(import.meta.url, function UiElements(handl
             <span mix={badge({ variant: 'secondary' })}>Secondary</span>
             <span mix={badge({ variant: 'outline' })}>Outline</span>
           </div>
-          <RadioGroup defaultValue="apple" aria-label="Fruit" mix={styles.choices}>
-            <RadioGroupItem value="apple" aria-label="Apple" />
-            <RadioGroupItem value="banana" aria-label="Banana" />
-          </RadioGroup>
+          <div role="radiogroup" aria-label="Fruit" mix={[radioGroup(), styles.choices]}>
+            <input
+              type="radio"
+              name="create-alternate-fruit"
+              value="apple"
+              defaultChecked
+              aria-label="Apple"
+              mix={radio()}
+            />
+            <input type="radio" name="create-alternate-fruit" value="banana" aria-label="Banana" mix={radio()} />
+          </div>
           <div mix={styles.row}>
             <Checkbox defaultChecked aria-label="Email alerts" />
             <Checkbox aria-label="Text alerts" />

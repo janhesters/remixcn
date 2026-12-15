@@ -26,7 +26,7 @@ import { menu } from '../../../../registry/ui/dropdown-menu.tsx'
 import { field } from '../../../../registry/ui/field.tsx'
 import { inputGroup } from '../../../../registry/ui/input-group.tsx'
 import { item } from '../../../../registry/ui/item.tsx'
-import { RadioGroup, RadioGroupItem } from '../../../../registry/ui/radio-group.tsx'
+import { radio, radioGroup } from '../../../../registry/ui/radio-group.tsx'
 import {
   Sidebar,
   SidebarContent,
@@ -189,10 +189,10 @@ export const UiElements = clientEntry(import.meta.url, function UiElements(handl
           <span mix={badge()}>Badge</span>
           <span mix={badge({ variant: 'secondary' })}>Secondary</span>
           <div mix={styles.choices}>
-            <RadioGroup defaultValue="apple" aria-label="Fruit preference">
-              <RadioGroupItem value="apple" aria-label="Apple" />
-              <RadioGroupItem value="banana" aria-label="Banana" />
-            </RadioGroup>
+            <div role="radiogroup" aria-label="Fruit preference" mix={radioGroup()}>
+              <input type="radio" name="showcase-fruit" value="apple" defaultChecked aria-label="Apple" mix={radio()} />
+              <input type="radio" name="showcase-fruit" value="banana" aria-label="Banana" mix={radio()} />
+            </div>
             <Checkbox defaultChecked aria-label="Enable email alerts" />
             <Switch defaultChecked aria-label="Enable compact notifications" />
           </div>

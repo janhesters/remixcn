@@ -27,7 +27,7 @@ import type { DrawerSnapPoint, DrawerSnapPointChangeReason, DrawerSwipeDirection
 import { field } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import { label } from '#remixcn/ui/label.tsx'
-import { RadioGroup, RadioGroupItem } from '#remixcn/ui/radio-group.tsx'
+import { radio, radioGroup } from '#remixcn/ui/radio-group.tsx'
 import { toast } from '#remixcn/ui/sonner.tsx'
 
 // Every example handles events, so each is a client entry: its drawer parts
@@ -196,11 +196,11 @@ export const DrawerDemo = clientEntry(import.meta.url, function DrawerDemo(handl
             <DrawerDescription>We'll prepare your order as soon as possible.</DrawerDescription>
           </DrawerHeader>
           <div mix={choicesStyles}>
-            <RadioGroup
-              name="delivery-time"
-              value={deliveryTime}
+            <div
+              role="radiogroup"
               aria-label="Delivery time"
               mix={[
+                radioGroup({ value: deliveryTime }),
                 choiceGroupStyles,
                 on('change', (event) => {
                   let target = event.target as HTMLInputElement
@@ -222,16 +222,20 @@ export const DrawerDemo = clientEntry(import.meta.url, function DrawerDemo(handl
                         {time.description}
                       </p>
                     </div>
-                    <RadioGroupItem
+                    <input
+                      type="radio"
+                      name="delivery-time"
                       value={time.value}
                       id={`${id}-${time.value}`}
+                      checked={time.value === deliveryTime}
                       aria-labelledby={`${id}-${time.value}-title`}
                       aria-describedby={`${id}-${time.value}-hint`}
+                      mix={radio()}
                     />
                   </div>
                 </label>
               ))}
-            </RadioGroup>
+            </div>
           </div>
           <DrawerFooter>
             <button mix={[button(), on('click', confirm)]}>Confirm Delivery Time</button>

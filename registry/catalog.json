@@ -1256,7 +1256,7 @@
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/examples/radio-group-example.tsx",
       "behavior": "https://base-ui.com/react/components/radio-group.md",
       "dependsOn": [
-        "styles",
+        "radio-group-mixins",
         "theme"
       ],
       "upstreamImports": [
@@ -2489,6 +2489,26 @@
       ],
       "target": "registry/lib/progress-mixin.ts",
       "note": "The bar and fill behind Progress's progress() mixin and its indicator role: role=\"progressbar\" with Base UI's range, clamping, status attributes and aria-valuetext, the value's share in --progress-value, and the Nova track and fill as css() rules. It ships with Progress, whose public progress() delegates to it."
+    },
+    {
+      "name": "radio-group-mixins",
+      "title": "Radio Group mixins",
+      "kind": "helper",
+      "batch": 3,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/radio-group.tsx",
+      "adaptedFrom": [
+        "https://github.com/mui/base-ui/blob/06cf9a0064231a1393cd43d86439bbc52255fa5a/packages/react/src/radio-group/RadioGroup.tsx"
+      ],
+      "dependsOn": [
+        "theme",
+        "styles"
+      ],
+      "upstreamImports": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "target": "registry/lib/radio-group-mixins.ts",
+      "note": "Radio Group's own mixins, which registry/ui/radio-group.tsx exposes: radio() gives a native radio shadcn's look with its dot drawn by indicator(), and radioGroup() lays out the element around the radios, restores a controlled value and keeps a read-only selection."
     }
   ],
   "patterns": [

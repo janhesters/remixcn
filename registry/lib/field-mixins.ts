@@ -84,9 +84,9 @@ const groupRule = css({
 // A row wraps when its parts can't fit, so a narrow screen never scrolls sideways.
 const row = { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' } as const
 const startWithContent = { alignItems: 'flex-start' } as const
-// A native checkbox or radio, or the wrapper Checkbox, Switch and RadioGroupItem draw around theirs.
+// A native checkbox or radio, or the wrapper Checkbox and Switch draw around theirs.
 const choice =
-  ':is(input[type="checkbox"], input[type="radio"], [role="checkbox"], [role="radio"], [role="switch"], [data-slot="checkbox-root"], [data-slot="switch-root"], [data-slot="radio-group-item-root"])'
+  ':is(input[type="checkbox"], input[type="radio"], [role="checkbox"], [role="radio"], [role="switch"], [data-slot="checkbox-root"], [data-slot="switch-root"])'
 
 const fieldRule = css({
   display: 'flex',

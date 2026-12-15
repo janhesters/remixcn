@@ -58,6 +58,25 @@ function computed(locator: ReturnType<Page['locator']>, property: string) {
   return locator.first().evaluate((element, name) => getComputedStyle(element).getPropertyValue(name), property)
 }
 
+// The style of a radio's dot, which radio() draws on the radio's own ::after.
+function dotStyle(locator: ReturnType<Page['locator']>, property: string) {
+  return locator
+    .first()
+    .evaluate((element, name) => getComputedStyle(element, '::after').getPropertyValue(name), property)
+}
+
+// A system color as this engine computes it, read from a probe the page paints with it.
+function systemColor(page: Page, color: string) {
+  return page.evaluate((name) => {
+    let probe = document.createElement('span')
+    probe.style.color = name
+    document.body.append(probe)
+    let value = getComputedStyle(probe).color
+    probe.remove()
+    return value
+  }, color)
+}
+
 // The states assistive technology reads, from the accessibility tree.
 async function states(page: Page) {
   let checkbox = section(page, 'checkbox')
@@ -420,7 +439,7 @@ describe('controls', () => {
     }
   })
 
-  it('hands boxes and radios to the system in forced colors, and keeps switches and pressed toggles visible', async (t) => {
+  it('hands boxes to the system in forced colors, draws radios in the text color, and keeps switches and pressed toggles visible', async (t) => {
     let page = await open(t)
     await page.emulateMedia({ forcedColors: 'active' })
 
@@ -431,7 +450,17 @@ describe('controls', () => {
       'none',
     )
     let density = page.getByRole('radiogroup', { name: 'Density' })
-    assert.equal(await computed(density.getByRole('radio', { name: 'Comfortable' }), 'appearance'), 'auto')
+    for (let scheme of ['light', 'dark'] as const) {
+      await page.emulateMedia({ colorScheme: scheme, forcedColors: 'active' })
+      let text = await systemColor(page, 'CanvasText')
+      for (let name of ['Comfortable', 'Default']) {
+        let radio = density.getByRole('radio', { name })
+        assert.equal(await computed(radio, 'appearance'), 'none', `${name}, ${scheme}`)
+        assert.equal(await computed(radio, 'border-top-style'), 'solid', `${name}, ${scheme}`)
+        assert.equal(await computed(radio, 'border-top-color'), text, `${name}, ${scheme}`)
+      }
+    }
+    await page.emulateMedia({ colorScheme: 'light', forcedColors: 'active' })
 
     let track = page.getByRole('switch', { name: 'Bluetooth' })
     let thumb = example(page, 'With label').locator('[data-slot="switch-thumb"]')
@@ -450,20 +479,24 @@ describe('controls', () => {
     assert.equal(await computed(pressed, 'color'), await computed(released, 'color'))
   })
 
-  it('shows which read-only stand-in radio is selected in forced colors, before the browser runs it', async (t) => {
+  it('shows which radio is checked in forced colors, without JavaScript', async (t) => {
     let page = await open(t, { javaScript: false })
     await page.emulateMedia({ forcedColors: 'active' })
-    let locked = example(page, 'Without a client entry')
-    let dot = (name: string) =>
-      locked.getByRole('radio', { name }).locator('xpath=following-sibling::*[@data-slot="radio-group-indicator"]')
+    let density = page.getByRole('radiogroup', { name: 'Density' })
+    let checked = density.getByRole('radio', { name: 'Comfortable' })
+    let unchecked = density.getByRole('radio', { name: 'Default' })
 
-    assert.equal(await computed(dot('Monthly'), 'display'), 'none')
-    assert.equal(await computed(dot('Yearly'), 'display'), 'block')
-    assert.equal(await computed(dot('Yearly'), 'border-top-width'), '4px')
-    assert.notEqual(
-      await computed(dot('Yearly'), 'border-top-color'),
-      await computed(locked.getByRole('radio', { name: 'Yearly' }), 'background-color'),
-    )
+    // The ring and the dot, a disc drawn with a border, take the system's text
+    // color, which forced colors keep, in either color scheme.
+    for (let scheme of ['light', 'dark'] as const) {
+      await page.emulateMedia({ colorScheme: scheme, forcedColors: 'active' })
+      let text = await systemColor(page, 'CanvasText')
+      assert.equal(await dotStyle(unchecked, 'content'), 'none', scheme)
+      assert.equal(await dotStyle(checked, 'border-top-width'), '4px', scheme)
+      assert.equal(await dotStyle(checked, 'border-top-color'), text, scheme)
+      assert.equal(await computed(checked, 'border-top-color'), text, scheme)
+      assert.equal(await computed(unchecked, 'border-top-color'), text, scheme)
+    }
   })
 
   it('animates the switch thumb only without reduced motion', async (t) => {
@@ -653,13 +686,24 @@ describe('controls', () => {
         .evaluate((element) => [...new FormData(element as HTMLFormElement)].map((pair) => pair.join('=')))
     let focused = () => page.evaluate(() => `${document.activeElement?.localName}#${document.activeElement?.id}`)
 
+    let quarterly = invoice.getByRole('radio', { name: 'Quarterly' })
+    let monthly = invoice.getByRole('radio', { name: 'Monthly' })
     await invoice.locator('button#locked-paid').waitFor()
     await invoice.getByText('Paid', { exact: true }).click()
     await paid.click()
-    await invoice.getByText('Monthly', { exact: true }).click()
+    // The radios that aren't checked stay disabled until the script runs, so
+    // neither a label nor the arrow keys can select one. The click skips
+    // Playwright's wait for an enabled control, as a person's would.
+    await invoice.getByText('Monthly', { exact: true }).click({ force: true })
+    await quarterly.focus()
+    await page.keyboard.press('ArrowDown')
+    await page.keyboard.press('ArrowUp')
     assert.equal(await paid.isChecked(), true)
     assert.equal(await paid.getAttribute('aria-readonly'), 'true')
-    assert.equal(await invoice.getByRole('radio', { name: 'Quarterly' }).isChecked(), true)
+    // The radio group is the caller's own element with native radios, which says it's read-only from the server on.
+    assert.equal(await invoice.getByRole('radiogroup').getAttribute('aria-readonly'), 'true')
+    assert.equal(await quarterly.isChecked(), true)
+    assert.equal(await monthly.isDisabled(), true)
     assert.deepEqual(await values(), ['paid=yes', 'period=quarterly', 'archived=yes'])
 
     await paid.focus()
@@ -671,48 +715,69 @@ describe('controls', () => {
     assert.deepEqual(order, [
       'button#locked-paid',
       'button#locked-reminders',
-      'button#locked-quarterly',
+      'input#locked-quarterly',
       'button#locked-archived',
       'button#locked-autopay',
     ])
 
-    await invoice.getByRole('radio', { name: 'Quarterly' }).focus()
+    await quarterly.focus()
     hold.release()
     await page.locator('html[data-hydrated]').waitFor({ state: 'attached' })
-    await page.waitForFunction(() => document.activeElement?.matches('input#locked-quarterly'))
-    assert.equal(await invoice.locator('button[data-readonly], input[type="hidden"]').count(), 0)
-    assert.equal(await invoice.getByRole('radio', { name: 'Quarterly' }).isChecked(), true)
+    assert.equal(await focused(), 'input#locked-quarterly')
+    assert.equal(await invoice.locator('button[data-readonly], input[type="hidden"], input:disabled').count(), 0)
+    assert.equal(await quarterly.isChecked(), true)
     assert.deepEqual(await values(), ['paid=yes', 'period=quarterly', 'archived=yes'])
 
+    // Once the script runs, the group keeps the selection and the arrow keys move focus only.
     await page.keyboard.press('ArrowDown')
     assert.equal(await focused(), 'input#locked-yearly')
-    assert.equal(await invoice.getByRole('radio', { name: 'Quarterly' }).isChecked(), true)
+    await invoice.getByText('Monthly', { exact: true }).click()
+    assert.equal(await quarterly.isChecked(), true)
+    assert.deepEqual(await values(), ['paid=yes', 'period=quarterly', 'archived=yes'])
     assert.deepEqual(page.errors, [])
   })
 
   for (let javaScript of [true, false]) {
-    it(`keeps read-only stand-ins without a client entry, ${javaScript ? 'with' : 'without'} JavaScript, and submits their values`, async (t) => {
+    it(`keeps read-only stand-ins and radios without a client entry, ${javaScript ? 'with' : 'without'} JavaScript, lets Tab reach a disabled plan's other options, and submits their values`, async (t) => {
       let page = await open(t, { javaScript })
       let locked = example(page, 'Without a client entry')
       let paid = locked.getByRole('checkbox', { name: 'Paid' })
+      let yearly = locked.getByRole('radio', { name: 'Yearly' })
       let focused = () => page.evaluate(() => document.activeElement?.id || document.activeElement?.textContent)
 
       await locked.getByText('Paid', { exact: true }).click()
       await paid.press('Space')
       await locked.getByText('Send reminders', { exact: true }).click()
-      await locked.getByText('Monthly', { exact: true }).click()
+      // A read-only radio that isn't checked stays disabled without its script,
+      // so neither its label nor the arrow keys select it. The click skips
+      // Playwright's wait for an enabled control, as a person's would.
+      await locked.getByText('Monthly', { exact: true }).click({ force: true })
+      await yearly.focus()
+      await page.keyboard.press('ArrowUp')
+      await page.keyboard.press('ArrowDown')
+      assert.equal(await focused(), 'server-yearly')
       assert.equal(await paid.isChecked(), true)
       assert.equal(await locked.getByRole('switch', { name: 'Send reminders' }).isChecked(), false)
-      assert.equal(await locked.getByRole('radio', { name: 'Yearly' }).isChecked(), true)
+      assert.equal(await yearly.isChecked(), true)
+      assert.equal(await locked.getByRole('radio', { name: 'Monthly' }).isDisabled(), true)
 
-      await paid.focus()
-      let order = [await focused()]
-      for (let step = 0; step < 6; step += 1) {
-        await page.keyboard.press('Tab')
-        order.push(await focused())
+      // The checked plan is disabled, so Basic and Pro are the caller's buttons
+      // with the radio role: each keeps its name and Tab stop, and no click,
+      // label, Space, Enter or arrow key changes the plan.
+      let legacy = locked.getByRole('radio', { name: 'Legacy, retired' })
+      for (let name of ['Basic', 'Pro']) {
+        let option = locked.getByRole('radio', { name })
+        await locked.getByText(name, { exact: true }).click()
+        await option.click()
+        for (let key of ['Space', 'Enter', 'ArrowDown', 'ArrowUp']) await option.press(key)
+        assert.equal(await option.getAttribute('aria-checked'), 'false')
       }
-      // The plan's selected radio is disabled, so its other radios take Tab, as the browser's would.
-      assert.deepEqual(order, [
+      assert.equal(await legacy.isChecked(), true)
+      assert.equal(await legacy.isDisabled(), true)
+
+      // The checked radio holds the period's one Tab stop, and each plan button
+      // takes one of its own, as the stand-ins before them did.
+      let forward = [
         'server-paid',
         'server-reminders',
         'server-yearly',
@@ -720,7 +785,20 @@ describe('controls', () => {
         'server-pro',
         'Send',
         'server-autopay',
-      ])
+      ]
+      await paid.focus()
+      let order = [await focused()]
+      for (let step = 1; step < forward.length; step += 1) {
+        await page.keyboard.press('Tab')
+        order.push(await focused())
+      }
+      assert.deepEqual(order, forward)
+      let backward = [await focused()]
+      for (let step = 1; step < forward.length; step += 1) {
+        await page.keyboard.press('Shift+Tab')
+        backward.push(await focused())
+      }
+      assert.deepEqual(backward, forward.toReversed())
 
       await locked.getByRole('button', { name: 'Send' }).click()
       await page.getByRole('heading', { name: 'Submitted values' }).waitFor()

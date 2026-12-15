@@ -56,7 +56,7 @@ import { inputGroup } from '../../../../registry/ui/input-group.tsx'
 import { item } from '../../../../registry/ui/item.tsx'
 import { label } from '../../../../registry/ui/label.tsx'
 import { progress } from '../../../../registry/ui/progress.tsx'
-import { RadioGroup, RadioGroupItem } from '../../../../registry/ui/radio-group.tsx'
+import { radio, radioGroup } from '../../../../registry/ui/radio-group.tsx'
 import { select } from '../../../../registry/ui/select.tsx'
 import { separator } from '../../../../registry/ui/separator.tsx'
 import { skeleton } from '../../../../registry/ui/skeleton.tsx'
@@ -549,15 +549,19 @@ export function ReceivingMethod() {
           </div>
           <fieldset mix={field.set()}>
             <legend mix={field.legend({ variant: 'label' })}>Receiving Method</legend>
-            <RadioGroup name="c01-receiving-method" defaultValue="bank" mix={styles.methods}>
+            <div role="radiogroup" aria-label="Receiving Method" mix={[radioGroup(), styles.methods]}>
               {methods.map((method) => (
                 <label key={method.value} for={`c01-method-${method.value}`} mix={field.label()}>
                   <div mix={[field({ orientation: 'horizontal' }), styles.methodField]}>
-                    <RadioGroupItem
+                    <input
+                      type="radio"
+                      name="c01-receiving-method"
                       id={`c01-method-${method.value}`}
                       value={method.value}
+                      defaultChecked={method.value === 'bank'}
                       aria-labelledby={`c01-method-${method.value}-title`}
                       aria-describedby={`c01-method-${method.value}-hint`}
+                      mix={radio()}
                     />
                     <div mix={field.content()}>
                       <div id={`c01-method-${method.value}-title`} mix={field.title()}>
@@ -570,7 +574,7 @@ export function ReceivingMethod() {
                   </div>
                 </label>
               ))}
-            </RadioGroup>
+            </div>
           </fieldset>
           <div mix={field()}>
             <label for="c01-iban" mix={field.label()}>
