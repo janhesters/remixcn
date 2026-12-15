@@ -18,10 +18,9 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
-  ChartContainer,
+  chart,
   ChartLegend,
   ChartLegendContent,
-  ChartTooltip,
   ChartTooltipContent,
   XAxis,
 } from '#remixcn/ui/chart.tsx'
@@ -238,17 +237,21 @@ function ContributionHistory(handle: Handle<{ style: string }>) {
         <CardDescription>Last 6 months of activity</CardDescription>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={contributionConfig} mix={styles.chart('12.5rem')}>
-          <BarChart
-            data={contributions}
-            margin={{ left: 0, right: 0, top: 8, bottom: 0 }}
-            aria-labelledby="contribution-title"
-          >
-            <XAxis dataKey="month" tickLine={false} tickMargin={8} axisLine={false} />
-            <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} />
-            <Bar dataKey="amount" radius={barRadius(handle.props.style, 6)} />
-          </BarChart>
-        </ChartContainer>
+        <chart.Context config={contributionConfig}>
+          <div mix={[chart.container(), styles.chart('12.5rem')]}>
+            <BarChart
+              data={contributions}
+              margin={{ left: 0, right: 0, top: 8, bottom: 0 }}
+              aria-labelledby="contribution-title"
+            >
+              <XAxis dataKey="month" tickLine={false} tickMargin={8} axisLine={false} />
+              <div mix={chart.tooltip({ cursor: false })}>
+                <ChartTooltipContent hideLabel />
+              </div>
+              <Bar dataKey="amount" radius={barRadius(handle.props.style, 6)} />
+            </BarChart>
+          </div>
+        </chart.Context>
       </CardContent>
       <CardContent>
         <div mix={styles.pairWide}>
@@ -288,16 +291,24 @@ function TrafficChannels(handle: Handle<{ style: string }>) {
           </CardDescription>
         </CardHeader>
         <CardContent mix={styles.stack}>
-          <ChartContainer config={trafficConfig} locale="en-US" mix={styles.chart('180px')}>
-            <BarChart data={traffic} margin={{ left: 0, right: 0, top: 8, bottom: 0 }} aria-labelledby="traffic-title">
-              <CartesianGrid vertical={false} strokeDasharray="3 3" />
-              <XAxis dataKey="month" tickLine={false} tickMargin={8} axisLine={false} tickFormatter={shortMonth} />
-              <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dashed" />} />
-              <ChartLegend content={<ChartLegendContent />} />
-              <Bar dataKey="desktop" radius={radius} />
-              <Bar dataKey="mobile" radius={radius} />
-            </BarChart>
-          </ChartContainer>
+          <chart.Context config={trafficConfig} locale="en-US">
+            <div mix={[chart.container(), styles.chart('180px')]}>
+              <BarChart
+                data={traffic}
+                margin={{ left: 0, right: 0, top: 8, bottom: 0 }}
+                aria-labelledby="traffic-title"
+              >
+                <CartesianGrid vertical={false} strokeDasharray="3 3" />
+                <XAxis dataKey="month" tickLine={false} tickMargin={8} axisLine={false} tickFormatter={shortMonth} />
+                <div mix={chart.tooltip({ cursor: false })}>
+                  <ChartTooltipContent indicator="dashed" />
+                </div>
+                <ChartLegend content={<ChartLegendContent />} />
+                <Bar dataKey="desktop" radius={radius} />
+                <Bar dataKey="mobile" radius={radius} />
+              </BarChart>
+            </div>
+          </chart.Context>
           <dl mix={styles.totals}>
             {totals.map((total) => (
               <div key={total.label} mix={styles.total}>

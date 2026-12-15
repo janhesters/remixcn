@@ -13,10 +13,9 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
-  ChartContainer,
+  chart,
   ChartLegend,
   ChartLegendContent,
-  ChartTooltip,
   ChartTooltipContent,
   XAxis,
 } from '#remixcn/ui/chart.tsx'
@@ -77,16 +76,20 @@ export const ChartBarStacked = clientEntry(import.meta.url, function ChartBarSta
         <CardDescription>January - June 2024</CardDescription>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={chartConfig}>
-          <BarChart data={chartData} aria-labelledby={`${handle.id}-title`}>
-            <CartesianGrid vertical={false} />
-            <XAxis dataKey="month" tickLine={false} tickMargin={10} axisLine={false} tickFormatter={shortMonth} />
-            <ChartTooltip content={<ChartTooltipContent hideLabel />} />
-            <ChartLegend content={<ChartLegendContent />} />
-            <Bar dataKey="desktop" stackId="a" radius={[0, 0, 4, 4]} />
-            <Bar dataKey="mobile" stackId="a" radius={[4, 4, 0, 0]} />
-          </BarChart>
-        </ChartContainer>
+        <chart.Context config={chartConfig}>
+          <div mix={chart.container()}>
+            <BarChart data={chartData} aria-labelledby={`${handle.id}-title`}>
+              <CartesianGrid vertical={false} />
+              <XAxis dataKey="month" tickLine={false} tickMargin={10} axisLine={false} tickFormatter={shortMonth} />
+              <div mix={chart.tooltip()}>
+                <ChartTooltipContent hideLabel />
+              </div>
+              <ChartLegend content={<ChartLegendContent />} />
+              <Bar dataKey="desktop" stackId="a" radius={[0, 0, 4, 4]} />
+              <Bar dataKey="mobile" stackId="a" radius={[4, 4, 0, 0]} />
+            </BarChart>
+          </div>
+        </chart.Context>
       </CardContent>
       <CardFooter mix={footerStyles}>
         <div mix={trendStyles}>

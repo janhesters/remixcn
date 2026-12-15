@@ -9,17 +9,7 @@ import type { Handle } from 'remix/component'
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Cell,
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  LabelList,
-  XAxis,
-} from '#remixcn/ui/chart.tsx'
+import { Bar, BarChart, CartesianGrid, Cell, chart, ChartTooltipContent, LabelList, XAxis } from '#remixcn/ui/chart.tsx'
 import type { ChartConfig } from '#remixcn/ui/chart.tsx'
 
 const chartData = [
@@ -70,19 +60,23 @@ export const ChartBarNegative = clientEntry(import.meta.url, function ChartBarNe
         <CardDescription>January - June 2024</CardDescription>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={chartConfig}>
-          <BarChart data={chartData} aria-labelledby={`${handle.id}-title`}>
-            <CartesianGrid vertical={false} />
-            <XAxis dataKey="month" hide />
-            <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel hideIndicator />} />
-            <Bar dataKey="visitors">
-              <LabelList position="top" dataKey="month" />
-              {chartData.map((item) => (
-                <Cell key={item.month} fill={item.visitors > 0 ? 'var(--chart-1)' : 'var(--chart-2)'} />
-              ))}
-            </Bar>
-          </BarChart>
-        </ChartContainer>
+        <chart.Context config={chartConfig}>
+          <div mix={chart.container()}>
+            <BarChart data={chartData} aria-labelledby={`${handle.id}-title`}>
+              <CartesianGrid vertical={false} />
+              <XAxis dataKey="month" hide />
+              <div mix={chart.tooltip({ cursor: false })}>
+                <ChartTooltipContent hideLabel hideIndicator />
+              </div>
+              <Bar dataKey="visitors">
+                <LabelList position="top" dataKey="month" />
+                {chartData.map((item) => (
+                  <Cell key={item.month} fill={item.visitors > 0 ? 'var(--chart-1)' : 'var(--chart-2)'} />
+                ))}
+              </Bar>
+            </BarChart>
+          </div>
+        </chart.Context>
       </CardContent>
       <CardFooter mix={footerStyles}>
         <div mix={trendStyles}>

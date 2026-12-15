@@ -9,14 +9,7 @@ import type { Handle } from 'remix/component'
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
-import {
-  ChartCenterLabel,
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  RadialBar,
-  RadialBarChart,
-} from '#remixcn/ui/chart.tsx'
+import { chart, ChartCenterLabel, ChartTooltipContent, RadialBar, RadialBarChart } from '#remixcn/ui/chart.tsx'
 import type { ChartConfig } from '#remixcn/ui/chart.tsx'
 
 const chartData = [{ month: 'january', mobile: 570, desktop: 1260 }]
@@ -72,31 +65,35 @@ export const ChartRadialStacked = clientEntry(import.meta.url, function ChartRad
         <CardDescription>January - June 2024</CardDescription>
       </CardHeader>
       <CardContent mix={contentStyles}>
-        <ChartContainer config={chartConfig} mix={containerStyles}>
-          <RadialBarChart
-            data={chartData}
-            endAngle={180}
-            innerRadius={80}
-            outerRadius={110}
-            aria-labelledby={`${handle.id}-title`}
-          >
-            <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} />
-            <RadialBar dataKey="mobile" fill="var(--color-mobile)" stackId="a" cornerRadius={5} />
-            <RadialBar dataKey="desktop" stackId="a" cornerRadius={5} fill="var(--color-desktop)" />
-            <ChartCenterLabel
-              content={({ cx, cy }) => (
-                <text x={cx} y={cy} text-anchor="middle">
-                  <tspan x={cx} y={cy - 16} mix={totalStyles}>
-                    {totalVisitors.toLocaleString('en-US')}
-                  </tspan>
-                  <tspan x={cx} y={cy + 4} mix={captionStyles}>
-                    Visitors
-                  </tspan>
-                </text>
-              )}
-            />
-          </RadialBarChart>
-        </ChartContainer>
+        <chart.Context config={chartConfig}>
+          <div mix={[chart.container(), containerStyles]}>
+            <RadialBarChart
+              data={chartData}
+              endAngle={180}
+              innerRadius={80}
+              outerRadius={110}
+              aria-labelledby={`${handle.id}-title`}
+            >
+              <div mix={chart.tooltip({ cursor: false })}>
+                <ChartTooltipContent hideLabel />
+              </div>
+              <RadialBar dataKey="mobile" fill="var(--color-mobile)" stackId="a" cornerRadius={5} />
+              <RadialBar dataKey="desktop" stackId="a" cornerRadius={5} fill="var(--color-desktop)" />
+              <ChartCenterLabel
+                content={({ cx, cy }) => (
+                  <text x={cx} y={cy} text-anchor="middle">
+                    <tspan x={cx} y={cy - 16} mix={totalStyles}>
+                      {totalVisitors.toLocaleString('en-US')}
+                    </tspan>
+                    <tspan x={cx} y={cy + 4} mix={captionStyles}>
+                      Visitors
+                    </tspan>
+                  </text>
+                )}
+              />
+            </RadialBarChart>
+          </div>
+        </chart.Context>
       </CardContent>
       <CardFooter mix={footerStyles}>
         <div mix={trendStyles}>

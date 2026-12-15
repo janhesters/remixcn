@@ -22,7 +22,7 @@ import {
   ChartRtlExample,
   ChartTooltipExample,
 } from '../../../registry/examples/chart-example.tsx'
-import { Bar, BarChart, CartesianGrid, ChartContainer, XAxis } from '#remixcn/ui/chart.tsx'
+import { Bar, BarChart, CartesianGrid, chart, XAxis } from '#remixcn/ui/chart.tsx'
 import { ChangingData, LongLabels, ReversedDays } from './islands.tsx'
 
 interface ScriptEntry {
@@ -302,19 +302,21 @@ export function ChartExamples(handle: Handle<{ stylesheets: string[]; script: Sc
         >
           <div mix={gridStyles}>
             <Example name="server-bar" title="Visitors">
-              <ChartContainer config={serverConfig}>
-                <BarChart
-                  data={[
-                    { month: 'January', desktop: 186 },
-                    { month: 'February', desktop: 305 },
-                    { month: 'March', desktop: 237 },
-                  ]}
-                >
-                  <CartesianGrid vertical={false} />
-                  <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} />
-                  <Bar dataKey="desktop" radius={4} />
-                </BarChart>
-              </ChartContainer>
+              <chart.Context config={serverConfig}>
+                <div mix={chart.container()}>
+                  <BarChart
+                    data={[
+                      { month: 'January', desktop: 186 },
+                      { month: 'February', desktop: 305 },
+                      { month: 'March', desktop: 237 },
+                    ]}
+                  >
+                    <CartesianGrid vertical={false} />
+                    <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} />
+                    <Bar dataKey="desktop" radius={4} />
+                  </BarChart>
+                </div>
+              </chart.Context>
             </Example>
           </div>
         </Section>

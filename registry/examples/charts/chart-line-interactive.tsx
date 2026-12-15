@@ -8,15 +8,7 @@ import type { Handle } from 'remix/component'
 import { formatCivilDate } from '#remixcn/lib/civil-date.ts'
 import type { CivilDate } from '#remixcn/lib/civil-date.ts'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
-import {
-  Line,
-  LineChart,
-  CartesianGrid,
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  XAxis,
-} from '#remixcn/ui/chart.tsx'
+import { CartesianGrid, chart, ChartTooltipContent, Line, LineChart, XAxis } from '#remixcn/ui/chart.tsx'
 import type { ChartConfig } from '#remixcn/ui/chart.tsx'
 
 const chartData = [
@@ -226,16 +218,18 @@ export const ChartLineInteractive = clientEntry(import.meta.url, function ChartL
         </div>
       </CardHeader>
       <CardContent mix={contentStyles}>
-        <ChartContainer config={chartConfig} mix={containerStyles}>
-          <LineChart data={chartData} margin={{ left: 12, right: 12 }} aria-labelledby={`${handle.id}-title`}>
-            <CartesianGrid vertical={false} />
-            <XAxis dataKey="date" tickLine={false} axisLine={false} tickMargin={8} tickFormatter={shortDate} />
-            <ChartTooltip
-              content={<ChartTooltipContent nameKey="views" labelFormatter={longDate} mix={tooltipStyles} />}
-            />
-            <Line dataKey={active} type="monotone" strokeWidth={2} dot={false} />
-          </LineChart>
-        </ChartContainer>
+        <chart.Context config={chartConfig}>
+          <div mix={[chart.container(), containerStyles]}>
+            <LineChart data={chartData} margin={{ left: 12, right: 12 }} aria-labelledby={`${handle.id}-title`}>
+              <CartesianGrid vertical={false} />
+              <XAxis dataKey="date" tickLine={false} axisLine={false} tickMargin={8} tickFormatter={shortDate} />
+              <div mix={chart.tooltip()}>
+                <ChartTooltipContent nameKey="views" labelFormatter={longDate} mix={tooltipStyles} />
+              </div>
+              <Line dataKey={active} type="monotone" strokeWidth={2} dot={false} />
+            </LineChart>
+          </div>
+        </chart.Context>
       </CardContent>
     </Card>
   )

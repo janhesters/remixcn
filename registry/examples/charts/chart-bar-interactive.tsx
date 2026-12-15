@@ -8,15 +8,7 @@ import type { Handle } from 'remix/component'
 import { formatCivilDate } from '#remixcn/lib/civil-date.ts'
 import type { CivilDate } from '#remixcn/lib/civil-date.ts'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  XAxis,
-} from '#remixcn/ui/chart.tsx'
+import { Bar, BarChart, CartesianGrid, chart, ChartTooltipContent, XAxis } from '#remixcn/ui/chart.tsx'
 import type { ChartConfig } from '#remixcn/ui/chart.tsx'
 
 const chartData = [
@@ -226,16 +218,18 @@ export const ChartBarInteractive = clientEntry(import.meta.url, function ChartBa
         </div>
       </CardHeader>
       <CardContent mix={contentStyles}>
-        <ChartContainer config={chartConfig} mix={containerStyles}>
-          <BarChart data={chartData} margin={{ left: 12, right: 12 }} aria-labelledby={`${handle.id}-title`}>
-            <CartesianGrid vertical={false} />
-            <XAxis dataKey="date" tickLine={false} axisLine={false} tickMargin={8} tickFormatter={shortDate} />
-            <ChartTooltip
-              content={<ChartTooltipContent nameKey="views" labelFormatter={longDate} mix={tooltipStyles} />}
-            />
-            <Bar dataKey={active} />
-          </BarChart>
-        </ChartContainer>
+        <chart.Context config={chartConfig}>
+          <div mix={[chart.container(), containerStyles]}>
+            <BarChart data={chartData} margin={{ left: 12, right: 12 }} aria-labelledby={`${handle.id}-title`}>
+              <CartesianGrid vertical={false} />
+              <XAxis dataKey="date" tickLine={false} axisLine={false} tickMargin={8} tickFormatter={shortDate} />
+              <div mix={chart.tooltip()}>
+                <ChartTooltipContent nameKey="views" labelFormatter={longDate} mix={tooltipStyles} />
+              </div>
+              <Bar dataKey={active} />
+            </BarChart>
+          </div>
+        </chart.Context>
       </CardContent>
     </Card>
   )

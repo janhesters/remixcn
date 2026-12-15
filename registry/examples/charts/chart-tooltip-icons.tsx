@@ -11,7 +11,7 @@ import type { CivilDate } from '#remixcn/lib/civil-date.ts'
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
-import { Bar, BarChart, ChartContainer, ChartTooltip, ChartTooltipContent, XAxis } from '#remixcn/ui/chart.tsx'
+import { Bar, BarChart, chart, ChartTooltipContent, XAxis } from '#remixcn/ui/chart.tsx'
 import type { ChartConfig } from '#remixcn/ui/chart.tsx'
 
 function FootprintsIcon(handle: Handle<IconProps>) {
@@ -64,14 +64,18 @@ export const ChartTooltipIcons = clientEntry(import.meta.url, function ChartTool
         <CardDescription>Tooltip with icons.</CardDescription>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={chartConfig}>
-          <BarChart data={chartData} aria-labelledby={`${handle.id}-title`}>
-            <XAxis dataKey="date" tickLine={false} tickMargin={10} axisLine={false} tickFormatter={weekday} />
-            <Bar dataKey="running" stackId="a" radius={[0, 0, 4, 4]} />
-            <Bar dataKey="swimming" stackId="a" radius={[4, 4, 0, 0]} />
-            <ChartTooltip content={<ChartTooltipContent hideLabel />} cursor={false} defaultIndex={1} />
-          </BarChart>
-        </ChartContainer>
+        <chart.Context config={chartConfig}>
+          <div mix={chart.container()}>
+            <BarChart data={chartData} aria-labelledby={`${handle.id}-title`}>
+              <XAxis dataKey="date" tickLine={false} tickMargin={10} axisLine={false} tickFormatter={weekday} />
+              <Bar dataKey="running" stackId="a" radius={[0, 0, 4, 4]} />
+              <Bar dataKey="swimming" stackId="a" radius={[4, 4, 0, 0]} />
+              <div mix={chart.tooltip({ cursor: false, defaultIndex: 1 })}>
+                <ChartTooltipContent hideLabel />
+              </div>
+            </BarChart>
+          </div>
+        </chart.Context>
       </CardContent>
     </Card>
   )

@@ -6,7 +6,7 @@ import { clientEntry, css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
-import { ChartContainer, ChartLegend, ChartLegendContent, Pie, PieChart } from '#remixcn/ui/chart.tsx'
+import { chart, ChartLegend, ChartLegendContent, Pie, PieChart } from '#remixcn/ui/chart.tsx'
 import type { ChartConfig } from '#remixcn/ui/chart.tsx'
 
 const chartData = [
@@ -59,12 +59,14 @@ export const ChartPieLegend = clientEntry(import.meta.url, function ChartPieLege
         <CardDescription>January - June 2024</CardDescription>
       </CardHeader>
       <CardContent mix={contentStyles}>
-        <ChartContainer config={chartConfig} mix={containerStyles}>
-          <PieChart aria-labelledby={`${handle.id}-title`}>
-            <Pie data={chartData} dataKey="visitors" nameKey="browser" />
-            <ChartLegend content={<ChartLegendContent nameKey="browser" />} />
-          </PieChart>
-        </ChartContainer>
+        <chart.Context config={chartConfig}>
+          <div mix={[chart.container(), containerStyles]}>
+            <PieChart aria-labelledby={`${handle.id}-title`}>
+              <Pie data={chartData} dataKey="visitors" nameKey="browser" />
+              <ChartLegend content={<ChartLegendContent nameKey="browser" />} />
+            </PieChart>
+          </div>
+        </chart.Context>
       </CardContent>
     </Card>
   )

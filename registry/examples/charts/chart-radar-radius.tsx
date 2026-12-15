@@ -10,8 +10,7 @@ import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
 import {
-  ChartContainer,
-  ChartTooltip,
+  chart,
   ChartTooltipContent,
   PolarAngleAxis,
   PolarGrid,
@@ -77,16 +76,20 @@ export const ChartRadarRadius = clientEntry(import.meta.url, function ChartRadar
         <CardDescription>Showing total visitors for the last 6 months</CardDescription>
       </CardHeader>
       <CardContent mix={contentStyles}>
-        <ChartContainer config={chartConfig} mix={containerStyles}>
-          <RadarChart data={chartData} aria-labelledby={`${handle.id}-title`}>
-            <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="line" labelKey="month" />} />
-            <PolarGrid />
-            <PolarAngleAxis dataKey="month" tick={false} />
-            <Radar dataKey="desktop" fill="var(--color-desktop)" fillOpacity={0.6} />
-            <Radar dataKey="mobile" fill="var(--color-mobile)" />
-            <PolarRadiusAxis angle={60} stroke="var(--foreground)" orientation="middle" axisLine={false} />
-          </RadarChart>
-        </ChartContainer>
+        <chart.Context config={chartConfig}>
+          <div mix={[chart.container(), containerStyles]}>
+            <RadarChart data={chartData} aria-labelledby={`${handle.id}-title`}>
+              <div mix={chart.tooltip({ cursor: false })}>
+                <ChartTooltipContent indicator="line" labelKey="month" />
+              </div>
+              <PolarGrid />
+              <PolarAngleAxis dataKey="month" tick={false} />
+              <Radar dataKey="desktop" fill="var(--color-desktop)" fillOpacity={0.6} />
+              <Radar dataKey="mobile" fill="var(--color-mobile)" />
+              <PolarRadiusAxis angle={60} stroke="var(--foreground)" orientation="middle" axisLine={false} />
+            </RadarChart>
+          </div>
+        </chart.Context>
       </CardContent>
       <CardFooter mix={footerStyles}>
         <div mix={trendStyles}>

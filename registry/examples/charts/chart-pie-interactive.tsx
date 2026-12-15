@@ -6,16 +6,7 @@ import { clientEntry, css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
-import {
-  ChartCenterLabel,
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  Pie,
-  PieChart,
-  Sector,
-  chartStyle,
-} from '#remixcn/ui/chart.tsx'
+import { chart, ChartCenterLabel, chartStyle, ChartTooltipContent, Pie, PieChart, Sector } from '#remixcn/ui/chart.tsx'
 import type { ChartConfig, SectorShapeProps } from '#remixcn/ui/chart.tsx'
 import { onSelectChange, select } from '#remixcn/ui/select.tsx'
 
@@ -151,20 +142,24 @@ export const ChartPieInteractive = clientEntry(import.meta.url, function ChartPi
           </select.Context>
         </CardHeader>
         <CardContent mix={contentStyles}>
-          <ChartContainer config={chartConfig} mix={containerStyles}>
-            <PieChart aria-labelledby={`${handle.id}-title`}>
-              <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} />
-              <Pie
-                data={desktopData}
-                dataKey="desktop"
-                nameKey="month"
-                innerRadius={60}
-                strokeWidth={5}
-                shape={monthSlice}
-              />
-              <ChartCenterLabel value={active.desktop.toLocaleString('en-US')} caption="Visitors" />
-            </PieChart>
-          </ChartContainer>
+          <chart.Context config={chartConfig}>
+            <div mix={[chart.container(), containerStyles]}>
+              <PieChart aria-labelledby={`${handle.id}-title`}>
+                <div mix={chart.tooltip({ cursor: false })}>
+                  <ChartTooltipContent hideLabel />
+                </div>
+                <Pie
+                  data={desktopData}
+                  dataKey="desktop"
+                  nameKey="month"
+                  innerRadius={60}
+                  strokeWidth={5}
+                  shape={monthSlice}
+                />
+                <ChartCenterLabel value={active.desktop.toLocaleString('en-US')} caption="Visitors" />
+              </PieChart>
+            </div>
+          </chart.Context>
         </CardContent>
       </Card>
     )

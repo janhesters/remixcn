@@ -12,10 +12,9 @@ import {
   Area,
   AreaChart,
   CartesianGrid,
-  ChartContainer,
+  chart,
   ChartLegend,
   ChartLegendContent,
-  ChartTooltip,
   ChartTooltipContent,
   LinearGradient,
   XAxis,
@@ -225,33 +224,40 @@ export const ChartAreaInteractive = clientEntry(import.meta.url, function ChartA
         </select.Context>
       </CardHeader>
       <CardContent mix={contentStyles}>
-        <ChartContainer config={chartConfig} mix={containerStyles}>
-          <AreaChart data={daysInRange(timeRange)} aria-labelledby={`${handle.id}-title`}>
-            <LinearGradient
-              id="fillDesktop"
-              stops={[
-                { offset: '5%', color: 'var(--color-desktop)', opacity: 0.8 },
-                { offset: '95%', color: 'var(--color-desktop)', opacity: 0.1 },
-              ]}
-            />
-            <LinearGradient
-              id="fillMobile"
-              stops={[
-                { offset: '5%', color: 'var(--color-mobile)', opacity: 0.8 },
-                { offset: '95%', color: 'var(--color-mobile)', opacity: 0.1 },
-              ]}
-            />
-            <CartesianGrid vertical={false} />
-            <XAxis dataKey="date" tickLine={false} axisLine={false} tickMargin={8} tickFormatter={shortDate} />
-            <ChartTooltip
-              cursor={false}
-              content={<ChartTooltipContent labelFormatter={(label) => shortDate(label)} indicator="dot" />}
-            />
-            <Area dataKey="mobile" type="natural" fill="url(#fillMobile)" stroke="var(--color-mobile)" stackId="a" />
-            <Area dataKey="desktop" type="natural" fill="url(#fillDesktop)" stroke="var(--color-desktop)" stackId="a" />
-            <ChartLegend content={<ChartLegendContent />} />
-          </AreaChart>
-        </ChartContainer>
+        <chart.Context config={chartConfig}>
+          <div mix={[chart.container(), containerStyles]}>
+            <AreaChart data={daysInRange(timeRange)} aria-labelledby={`${handle.id}-title`}>
+              <LinearGradient
+                id="fillDesktop"
+                stops={[
+                  { offset: '5%', color: 'var(--color-desktop)', opacity: 0.8 },
+                  { offset: '95%', color: 'var(--color-desktop)', opacity: 0.1 },
+                ]}
+              />
+              <LinearGradient
+                id="fillMobile"
+                stops={[
+                  { offset: '5%', color: 'var(--color-mobile)', opacity: 0.8 },
+                  { offset: '95%', color: 'var(--color-mobile)', opacity: 0.1 },
+                ]}
+              />
+              <CartesianGrid vertical={false} />
+              <XAxis dataKey="date" tickLine={false} axisLine={false} tickMargin={8} tickFormatter={shortDate} />
+              <div mix={chart.tooltip({ cursor: false })}>
+                <ChartTooltipContent labelFormatter={(label) => shortDate(label)} indicator="dot" />
+              </div>
+              <Area dataKey="mobile" type="natural" fill="url(#fillMobile)" stroke="var(--color-mobile)" stackId="a" />
+              <Area
+                dataKey="desktop"
+                type="natural"
+                fill="url(#fillDesktop)"
+                stroke="var(--color-desktop)"
+                stackId="a"
+              />
+              <ChartLegend content={<ChartLegendContent />} />
+            </AreaChart>
+          </div>
+        </chart.Context>
       </CardContent>
     </Card>
   )

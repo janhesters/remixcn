@@ -10,10 +10,9 @@ import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '#remixcn/ui/card.tsx'
 import {
-  ChartContainer,
+  chart,
   ChartLegend,
   ChartLegendContent,
-  ChartTooltip,
   ChartTooltipContent,
   PolarAngleAxis,
   PolarGrid,
@@ -100,16 +99,20 @@ export const ChartRadarIcons = clientEntry(import.meta.url, function ChartRadarI
         <CardDescription>Showing total visitors for the last 6 months</CardDescription>
       </CardHeader>
       <CardContent mix={contentStyles}>
-        <ChartContainer config={chartConfig} mix={containerStyles}>
-          <RadarChart data={chartData} aria-labelledby={`${handle.id}-title`}>
-            <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="line" />} />
-            <PolarAngleAxis dataKey="month" />
-            <PolarGrid />
-            <Radar dataKey="desktop" fillOpacity={0.6} />
-            <Radar dataKey="mobile" />
-            <ChartLegend content={<ChartLegendContent />} />
-          </RadarChart>
-        </ChartContainer>
+        <chart.Context config={chartConfig}>
+          <div mix={[chart.container(), containerStyles]}>
+            <RadarChart data={chartData} aria-labelledby={`${handle.id}-title`}>
+              <div mix={chart.tooltip({ cursor: false })}>
+                <ChartTooltipContent indicator="line" />
+              </div>
+              <PolarAngleAxis dataKey="month" />
+              <PolarGrid />
+              <Radar dataKey="desktop" fillOpacity={0.6} />
+              <Radar dataKey="mobile" />
+              <ChartLegend content={<ChartLegendContent />} />
+            </RadarChart>
+          </div>
+        </chart.Context>
       </CardContent>
       <CardFooter mix={footerStyles}>
         <div mix={trendStyles}>

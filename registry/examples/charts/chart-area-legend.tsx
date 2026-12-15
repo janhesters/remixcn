@@ -13,10 +13,9 @@ import {
   Area,
   AreaChart,
   CartesianGrid,
-  ChartContainer,
+  chart,
   ChartLegend,
   ChartLegendContent,
-  ChartTooltip,
   ChartTooltipContent,
   XAxis,
 } from '#remixcn/ui/chart.tsx'
@@ -77,16 +76,20 @@ export const ChartAreaLegend = clientEntry(import.meta.url, function ChartAreaLe
         <CardDescription>Showing total visitors for the last 6 months</CardDescription>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={chartConfig}>
-          <AreaChart data={chartData} margin={{ left: 12, right: 12 }} aria-labelledby={`${handle.id}-title`}>
-            <CartesianGrid vertical={false} />
-            <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} tickFormatter={shortMonth} />
-            <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="line" />} />
-            <Area dataKey="mobile" type="natural" fillOpacity={0.4} stackId="a" />
-            <Area dataKey="desktop" type="natural" fillOpacity={0.4} stackId="a" />
-            <ChartLegend content={<ChartLegendContent />} />
-          </AreaChart>
-        </ChartContainer>
+        <chart.Context config={chartConfig}>
+          <div mix={chart.container()}>
+            <AreaChart data={chartData} margin={{ left: 12, right: 12 }} aria-labelledby={`${handle.id}-title`}>
+              <CartesianGrid vertical={false} />
+              <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} tickFormatter={shortMonth} />
+              <div mix={chart.tooltip({ cursor: false })}>
+                <ChartTooltipContent indicator="line" />
+              </div>
+              <Area dataKey="mobile" type="natural" fillOpacity={0.4} stackId="a" />
+              <Area dataKey="desktop" type="natural" fillOpacity={0.4} stackId="a" />
+              <ChartLegend content={<ChartLegendContent />} />
+            </AreaChart>
+          </div>
+        </chart.Context>
       </CardContent>
       <CardFooter mix={footerStyles}>
         <div mix={trendStyles}>
