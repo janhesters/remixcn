@@ -1957,7 +1957,7 @@
         "react"
       ],
       "target": "registry/lib/scroll-follow.ts",
-      "note": "Not shipped: it ships with the first entry that imports it. It keeps a native scroll surface at its end while content arrives, stops when the reader scrolls toward the start, and follows again at the end or after an explicit jump, announcing each change with a cancelable ScrollFollowChangeEvent. It extracts Message Scroller's following, for the scroller and any plain surface."
+      "note": "Message Scroller ships it (#1223), for its following. It keeps a native scroll surface at its end while content arrives, stops when the reader scrolls toward the start, and follows again at the end or after an explicit jump, announcing each change with a cancelable ScrollFollowChangeEvent. It extracts Message Scroller's following, for the scroller and any plain surface."
     },
     {
       "name": "announce",
