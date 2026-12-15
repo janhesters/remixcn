@@ -1,10 +1,8 @@
 // The Typeset guide, after shadcn/ui's (#229), for the typography RemixCN
-// ships: the type tokens of theme.css, read from the file, and the Typography
-// recipe's styles, read from its module, so the guide can't list a token or a
-// style that doesn't exist.
+// ships: the type tokens of theme.css, read from the file, so the guide can't
+// list a token that doesn't exist, and the Typography recipe's typography().
 import { readFileSync } from 'node:fs'
 
-import { typography } from '../../../../registry/examples/typography.tsx'
 import { shadcnAddCommand } from '../install.ts'
 import type { DocsPage } from '../page.ts'
 import { A, Code, H3, List, P, ReferenceTable, Section, Snippet } from '../ui.tsx'
@@ -18,9 +16,6 @@ export const typeScale = [
 
 /** The font stacks of theme.css. */
 export const fontTokens = [...theme.matchAll(/(--font-[a-z]+):/g)].map(([, token]) => token!)
-
-/** The Typography recipe's styles, in the order its module lists them. */
-export const typographyStyles = Object.keys(typography)
 
 const sections = {
   ships: { id: 'what-ships', title: 'What ships' },
@@ -46,14 +41,14 @@ export const snippets = {
 
 export function InvoiceHelp() {
   return () => (
-    <article>
-      <h1 mix={typography.h1}>Payment terms</h1>
-      <p mix={typography.lead}>When invoices are due, and what happens when they're late.</p>
-      <h2 mix={typography.h2}>Due dates</h2>
-      <p mix={typography.p}>
-        Invoices are due in 14 days. The number follows <code mix={typography.inlineCode}>INV-YYYY-0001</code>.
+    <article mix={typography()}>
+      <h1>Payment terms</h1>
+      <p data-variant="lead">When invoices are due, and what happens when they're late.</p>
+      <h2>Due dates</h2>
+      <p>
+        Invoices are due in 14 days. The number follows <code>INV-YYYY-0001</code>.
       </p>
-      <ul mix={typography.list}>
+      <ul>
         <li>First reminder: 3 days after the due date</li>
         <li>Final notice: 30 days after the due date</li>
       </ul>
@@ -105,8 +100,8 @@ export function InvoiceHelp() {
   },
   table: {
     file: 'TSX',
-    code: `<div mix={typography.tableRegion} role="region" aria-label="Late fees" tabIndex={0}>
-  <table mix={typography.table}>
+    code: `<div role="region" aria-label="Late fees" tabIndex={0}>
+  <table>
     <caption>Late fees by days overdue</caption>
     …
   </table>
@@ -127,8 +122,8 @@ export const page: DocsPage = {
       <P>
         Long-form text, such as a help article, a changelog or a chat reply, needs sizes and spacing for its headings,
         paragraphs, lists and tables. RemixCN gives you two parts you own: the type tokens in your theme, and the
-        Typography recipe, a style for each native element. Both use your theme, so dark mode and your own tokens
-        follow.
+        Typography recipe, which styles the native elements inside the element you give it. Both use your theme, so dark
+        mode and your own tokens follow.
       </P>
       <Section {...sections.ships}>
         <List>
@@ -138,13 +133,13 @@ export const page: DocsPage = {
           </li>
           <li>
             <strong>The Typography recipe.</strong> <Code>{shadcnAddCommand(['typography'])}</Code> installs{' '}
-            <Code>typography.tsx</Code> in your components directory. It exports one style for each element, and styles
-            nothing you don't give a style to.
+            <Code>typography.tsx</Code> in your components directory. Its <Code>typography()</Code> styles the text
+            inside the element you mix it into, and nothing else.
           </li>
         </List>
         <P>
-          RemixCN doesn't ship shadcn's <Code>typeset.css</Code>, its typeset builder or a class that styles everything
-          inside a container. <A href="#compared-with-shadcn-typeset">The comparison below</A> lists the differences.
+          RemixCN doesn't ship shadcn's <Code>typeset.css</Code> or its typeset builder.{' '}
+          <A href="#compared-with-shadcn-typeset">The comparison below</A> lists the differences.
         </P>
       </Section>
       <Section {...sections.scale}>
@@ -172,41 +167,33 @@ export const page: DocsPage = {
       </Section>
       <Section {...sections.recipe}>
         <P>
-          Give each element the style that matches it with <Code>mix</Code>. Import the recipe by its relative path,
-          which works whether shadcn's CLI installed it or you copied it by hand. The path here is the default one, from
-          a file in <Code>app/actions/</Code>. The recipe's <A to="docs/components/typography/">reference page</A> shows
-          each style.
+          Mix <Code>typography()</Code> into the element that holds the text, such as an <Code>article</Code>, and write
+          native elements inside it. Import the recipe by its relative path, which works whether shadcn's CLI installed
+          it or you copied it by hand. The path here is the default one, from a file in <Code>app/actions/</Code>. The
+          recipe's <A to="docs/components/typography/">reference page</A> shows each style.
         </P>
         <Snippet title={snippets.article.file} code={snippets.article.code} label="an article styled with the recipe" />
-        <P>The recipe has these styles:</P>
         <P>
-          {typographyStyles.map((name, index) => (
-            <>
-              {index === 0 ? '' : ', '}
-              <Code>{name}</Code>
-            </>
-          ))}
-          .
-        </P>
-        <P>
-          A style only reaches the element you give it, so copying the recipe never restyles the rest of your app, and
-          there's nothing to opt out of. Headings keep clear of a sticky header when a link scrolls to them.
+          It styles <Code>h1</Code> to <Code>h4</Code>, paragraphs, links, quotes, lists, inline code,{' '}
+          <Code>small</Code> and tables. A paragraph takes <Code>data-variant="lead"</Code>, <Code>"large"</Code> or{' '}
+          <Code>"muted"</Code> for those styles. Only the text inside the element changes, so copying the recipe never
+          restyles the rest of your app. Headings keep clear of a sticky header when a link scrolls to them.
         </P>
       </Section>
       <Section {...sections.rendered}>
         <P>
-          When your text arrives as HTML, such as Markdown you render on the server, its elements can't take{' '}
-          <Code>mix</Code>. Give its container a class of your own and write the rules in <Code>@layer app</Code> with
-          the same tokens. <Code>:where()</Code> keeps them at the container's specificity, so a style you set on one
-          element still wins.
+          When your text arrives as HTML, such as Markdown you render on the server with <Code>innerHTML</Code>, mix{' '}
+          <Code>typography()</Code> into the element that holds it: its rules reach the rendered elements as well. For
+          rules of your own, give the container a class and write them in <Code>@layer app</Code> with the same tokens.{' '}
+          <Code>:where()</Code> keeps them at the container's specificity, so a style you set on one element still wins.
         </P>
         <Snippet title={snippets.prose.file} code={snippets.prose.code} label="rules for rendered HTML" />
         <H3 id="components-in-text">Components in text</H3>
         <P>
           Rules in <Code>@layer app</Code> beat every component's styles, so a rule for <Code>code</Code> would also
           restyle the code of a Code Block inside the text. Every RemixCN component marks its parts with{' '}
-          <Code>data-slot</Code>, so the rules above skip each element that has one and everything inside it. A
-          component inside the text, such as a Card or a Code Block, keeps its own styles.
+          <Code>data-slot</Code>, so <Code>typography()</Code> and the rules above skip each element that has one and
+          everything inside it. A component inside the text, such as a Card or a Code Block, keeps its own styles.
         </P>
       </Section>
       <Section {...sections.tune}>
@@ -232,8 +219,8 @@ export const page: DocsPage = {
       </Section>
       <Section {...sections.tables}>
         <P>
-          Tables stay real tables. A wide one scrolls sideways inside <Code>tableRegion</Code>, not the page. Name the
-          region and give it <Code>tabIndex={'{0}'}</Code>, so a keyboard can scroll it.
+          Tables stay real tables. A wide one scrolls sideways inside a <Code>role="region"</Code> around it, not the
+          page. Name the region and give it <Code>tabIndex={'{0}'}</Code>, so a keyboard can scroll it.
         </P>
         <Snippet title={snippets.table.file} code={snippets.table.code} label="a table in a scroll region" />
       </Section>
@@ -254,12 +241,12 @@ export const page: DocsPage = {
           label="RemixCN typography compared with shadcn's Typeset"
           columns={['', "shadcn's Typeset", 'RemixCN']}
           rows={[
-            ['Distribution', 'One CSS file you own', 'Tokens in theme.css and one recipe file you own'],
-            ['Scope', 'Everything inside a typeset container', 'Each element you give a style'],
+            ['Distribution', 'One CSS file you own', 'Tokens in theme.css and the recipe files you own'],
+            ['Scope', 'Everything inside a typeset container', 'Everything inside the element you give typography()'],
             ['Sizing', 'Relative to the container', 'The rem type scale, which text zoom follows'],
             ['Tuning', 'Size, leading and flow on a preset class', 'Type and space tokens on any container'],
             ['Dark mode', 'Your theme tokens', 'Your theme tokens'],
-            ['Opting out', 'not-typeset or data-not-typeset', 'Leave out the style'],
+            ['Opting out', 'not-typeset or data-not-typeset', 'Each element with data-slot and what it holds'],
             ['Builder', 'The typeset builder', 'None'],
           ]}
         />

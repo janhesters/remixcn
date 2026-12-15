@@ -1,0 +1,8 @@
+{
+  "name": "typography-mixin",
+  "type": "registry:lib",
+  "title": "Typography mixin",
+  "description": "The scope behind typography(): shadcn's styles for the headings, paragraphs, links, quotes, lists, inline code and tables inside your own element, leaving every component inside it as it is.",
+  "registryDependencies": ["@remixcn/licenses"],
+  "files": [{ "path": "registry/lib/typography-mixin.ts", "type": "registry:lib", "target": "@lib/typography-mixin.ts" }]
+}

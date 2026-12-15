@@ -1948,7 +1948,7 @@ describe('the packed remixcn executable', () => {
   )
 
   it(
-    "follows the Typeset guide in a fresh app: its article compiles and renders with the recipe's styles",
+    "follows the Typeset guide in a fresh app: its article compiles and renders in the recipe's scope",
     { timeout: 120_000 },
     async () => {
       let out = join(scratch, 'typeset-site/r')
@@ -1977,8 +1977,9 @@ describe('the packed remixcn executable', () => {
         typecheck(app)
         let rendered = await runNode(['--import', 'remix/node-tsx', 'app/actions/render-typeset.tsx'], app)
         assert.equal(rendered.status, 0, rendered.stderr)
-        assert.match(rendered.stdout, /<h1 class="[^"]+">Payment terms<\/h1>/)
-        assert.match(rendered.stdout, /<code class="[^"]+">INV-YYYY-0001<\/code>/)
+        assert.match(rendered.stdout, /<article class="[^"]+" data-slot="typography"><h1>Payment terms<\/h1>/)
+        assert.match(rendered.stdout, /<code>INV-YYYY-0001<\/code>/)
+        assert.match(rendered.stdout, /:is\(h1\)/)
       } finally {
         await workspace.close()
       }

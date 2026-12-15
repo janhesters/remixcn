@@ -172,29 +172,45 @@ export const batch410: ComponentSpec[] = [
   ]),
 ]
 
-/** Each standalone Typography view of shadcn's, with RemixCN's example of the same name. */
-const typographyViews: Array<[view: string, example: string]> = [
+/**
+ * Each standalone Typography view of shadcn's, with the RemixCN example that shows it and, for a view of one
+ * element, that element inside the example's typography() scope. #1233 dropped the examples of one element
+ * each, so the headings example holds h1 to h4, the demo the paragraph, quote and list, the table example its
+ * scrolling region, and TypographyText the lead, large, small, muted and inline code.
+ */
+const typographyViews: Array<[view: string, example: string, element?: string]> = [
   ['demo', 'TypographyDemo'],
-  ['h1', 'TypographyH1'],
-  ['h2', 'TypographyH2'],
-  ['h3', 'TypographyH3'],
-  ['h4', 'TypographyH4'],
-  ['p', 'TypographyP'],
-  ['blockquote', 'TypographyBlockquote'],
-  ['table', 'TypographyTable'],
-  ['list', 'TypographyList'],
-  ['inline-code', 'TypographyInlineCode'],
-  ['lead', 'TypographyLead'],
-  ['large', 'TypographyLarge'],
-  ['small', 'TypographySmall'],
-  ['muted', 'TypographyMuted'],
+  ['h1', 'TypographyHeadings', 'h1'],
+  ['h2', 'TypographyHeadings', 'h2'],
+  ['h3', 'TypographyHeadings', 'h3'],
+  ['h4', 'TypographyHeadings', 'h4'],
+  ['p', 'TypographyDemo', 'p:not([data-variant])'],
+  ['blockquote', 'TypographyDemo', 'blockquote'],
+  ['table', 'TypographyTable', '[role="region"]'],
+  ['list', 'TypographyDemo', 'ul'],
+  ['inline-code', 'TypographyText', 'code'],
+  ['lead', 'TypographyText', '[data-variant="lead"]'],
+  ['large', 'TypographyText', '[data-variant="large"]'],
+  ['small', 'TypographyText', 'small'],
+  ['muted', 'TypographyText', '[data-variant="muted"]'],
 ]
 
-export const typography410: ComponentSpec[] = typographyViews.map(([view, example]) => ({
+/**
+ * The view's root: shadcn's preview child, as `exampleRoot` finds it, and in RemixCN's canvas the view's
+ * element inside the scope, so the parts below measure the same element on both sites. Each branch matches
+ * only on its own site, since RemixCN's preview has a canvas and shadcn's has no data-docs-preview.
+ */
+const typographyRoot = (element?: string) =>
+  element === undefined
+    ? exampleRoot
+    : `:scope > [data-docs-canvas] [data-slot="typography"] ${element}, ` +
+      ':scope:not([data-docs-preview]) > :not(noscript, script, style, template, link, meta)'
+
+export const typography410: ComponentSpec[] = typographyViews.map(([view, example, element]) => ({
   name: `typography-${view}`,
   shadcnPath: `/view/new-york-v4/typography-${view}`,
   remixcnPath: '/docs/components/typography/',
-  root: exampleRoot,
+  root: typographyRoot(element),
   parts: {
     root: ':scope',
     h1: 'h1',
