@@ -751,6 +751,18 @@ export type PagerChangeEvent = ChangeEventOf<typeof PagerChangeEvent>
 /** Listens for PagerChangeEvent on the element it's mixed into and inside it. */
 export const onPagerChange = PagerChangeEvent.on
 
+/** What a proposed row carries. */
+export interface RowChange {
+  /** The first chosen row. */
+  row: string | null
+}
+
+/** Proposes another row. */
+export const RowChangeEvent = defineChangeEvent(
+  'remixcn:row-change',
+  (rows: readonly string[]): RowChange => ({ row: rows[0] ?? null }),
+)
+
 /** Proposes that the switch flips. */
 export const SwitchChangeEvent = defineToggleChange('remixcn:switch-change')
 
@@ -776,6 +788,14 @@ export const onSwitchChange = SwitchChangeEvent.on
         },
       },
       {
+        name: 'RowChangeEvent',
+        type: 'remixcn:row-change',
+        typeConstant: 'RowChangeEvent.type',
+        description: 'Proposes another row.',
+        fields: [{ name: 'row', type: 'string | null', optional: false, description: 'The first chosen row.' }],
+        listener: undefined,
+      },
+      {
         name: 'SwitchChangeEvent',
         type: 'remixcn:switch-change',
         typeConstant: 'SwitchChangeEvent.type',
@@ -796,7 +816,13 @@ export const onSwitchChange = SwitchChangeEvent.on
       },
     ])
     assert.deepEqual(api.values, [])
-    assert.deepEqual(exportedNames(api), ['PagerChangeEvent', 'onPagerChange', 'SwitchChangeEvent', 'onSwitchChange'])
+    assert.deepEqual(exportedNames(api), [
+      'PagerChangeEvent',
+      'onPagerChange',
+      'RowChangeEvent',
+      'SwitchChangeEvent',
+      'onSwitchChange',
+    ])
   })
 
   it('shows how to listen with the mixin, and the fields, on the page', async () => {
