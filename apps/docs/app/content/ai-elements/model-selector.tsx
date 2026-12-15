@@ -2,31 +2,85 @@ import * as examples from '../../../../../registry/examples/model-selector.tsx'
 import { componentPage } from '../../component-page.tsx'
 import { A, Code, List, P } from '../../ui.tsx'
 
-export const page = componentPage({
-  name: 'model-selector',
-  keywords: ['model', 'effort', 'provider', 'menu', 'picker', 'dropdown', 'ai'],
-  usage: `// npx shadcn@latest add @remixcn/model-selector installs it in your components directory.
-import { ModelEffortSelector, ModelSelector } from '#remixcn/components/model-selector.tsx'
+/** A complete client entry, which test/cli.test.ts compiles and renders in a clean app. */
+export const usage = `// npx shadcn@latest add @remixcn/model-selector installs it in your components directory.
+import { clientEntry } from 'remix/component'
+import type { Handle } from 'remix/component'
 
-const providers = [
+import { modelSelector, modelSelectorChoice } from '#remixcn/components/model-selector.tsx'
+import type { ModelSelectorProvider } from '#remixcn/components/model-selector.tsx'
+import { ChevronDownIcon } from '#remixcn/lib/icons.tsx'
+import { menu, onMenuValueChange } from '#remixcn/ui/dropdown-menu.tsx'
+
+const providers: ModelSelectorProvider[] = [
   { name: 'OpenAI', models: [{ id: 'gpt-5', name: 'GPT-5' }, { id: 'gpt-5-mini', name: 'GPT-5 mini' }] },
   { name: 'Anthropic', models: [{ id: 'claude-sonnet-4-5', name: 'Claude Sonnet 4.5' }] },
 ]
+const models = providers.flatMap((provider) => provider.models)
 
-function MessageMenus() {
-  return () => (
-    <>
-      <ModelSelector providers={providers} name="model" />
-      <ModelEffortSelector name="effort" defaultValue="medium" />
-    </>
-  )
-}`,
+export const ModelMenu = clientEntry(import.meta.url, function ModelMenu(handle: Handle<{ model?: string }>) {
+  let model = handle.props.model
+
+  return () => {
+    let current = modelSelectorChoice(models, model)!
+
+    return (
+      <>
+        <menu.Context>
+          <button mix={modelSelector.trigger()}>
+            <span mix={modelSelector.value()}>
+              <span mix={modelSelector.label({ hidden: true })}>Model: </span>
+              {current.name}
+            </span>
+            <ChevronDownIcon data-icon="inline-end" />
+          </button>
+          <div
+            mix={[
+              menu.content(),
+              onMenuValueChange((event) => {
+                // A listener further out can still cancel the change, so take it once the event is over.
+                queueMicrotask(() => {
+                  if (event.defaultPrevented) return
+                  model = event.value
+                  void handle.update()
+                })
+              }),
+            ]}
+          >
+            {providers.map((provider, index) => [
+              index > 0 ? <div key={\`separator-\${provider.name}\`} role="separator" mix={menu.separator()} /> : null,
+              <menu.RadioContext key={provider.name} value={current.id}>
+                <div mix={menu.radioGroup()}>
+                  <div mix={menu.label()}>{provider.name}</div>
+                  {provider.models.map((item) => (
+                    <button key={item.id} mix={menu.radioItem({ value: item.id })}>
+                      {item.name}
+                    </button>
+                  ))}
+                </div>
+              </menu.RadioContext>,
+            ])}
+          </div>
+        </menu.Context>
+        <input type="hidden" name="model" value={current.id} />
+      </>
+    )
+  }
+})`
+
+export const page = componentPage({
+  name: 'model-selector',
+  keywords: ['model', 'effort', 'provider', 'menu', 'picker', 'dropdown', 'ai'],
+  usage,
   usageNotes: () => (
     <P>
-      Two menus for a message field: the model, grouped by provider, and the effort. They are{' '}
-      <A to="docs/components/dropdown-menu/">Dropdown Menus</A> with radio items. With a <Code>name</Code>, each adds a
-      hidden input to the form around it, so the choice goes with the message. They run inside your client entry, or
-      inside <A to="docs/ai-elements/prompt-input/">Prompt Input</A>.
+      Menus for a message field, such as the model, grouped by provider, and the effort. Each is a{' '}
+      <A to="docs/components/dropdown-menu/">Dropdown Menu</A> of radio items that you render: the{' '}
+      <Code>modelSelector</Code> mixins give its button the look of a small Input Group button, and{' '}
+      <Code>menu.radioGroup()</Code>, <Code>menu.label()</Code> and <Code>menu.radioItem()</Code> list the choices. You
+      hold the choice, take a new one from <Code>onMenuValueChange()</Code>, and keep it in a hidden input, so the form
+      sends it with the message. The menus run inside your client entry, or inside{' '}
+      <A to="docs/ai-elements/prompt-input/">Prompt Input</A>.
     </P>
   ),
   examples: {
@@ -52,22 +106,32 @@ function MessageMenus() {
   ),
   forms: () => (
     <P>
-      With <Code>name</Code>, the menu keeps a hidden input with the chosen ID, so a native form or your{' '}
-      <Code>FormData</Code> sends it. <Code>value</Code> with <Code>onValueChange</Code> controls the choice.
+      Your hidden input holds the chosen ID, so a native form or your <Code>FormData</Code> sends it. Each pick is a
+      bubbling, cancelable <Code>MenuValueChangeEvent</Code> from the chosen item, which{' '}
+      <Code>onMenuValueChange()</Code> on the menu hears; cancel it with <Code>preventDefault()</Code>, there or on any
+      element around it, to keep the current choice and the menu open. So take the new choice in a microtask, as the
+      usage does, once every listener has had its say.
     </P>
   ),
   withoutJavaScript: () => (
     <P>
-      Before your entry runs, and without JavaScript, the buttons are disabled: they show the starting choices, which
-      the hidden inputs send.
+      The server renders each button with the starting choice and its menu, which it names as its popover target.{' '}
+      <Code>modelSelector.trigger()</Code> keeps the button disabled until your entry runs, and without JavaScript, so
+      it shows the choice the hidden input sends and opens no menu whose choices couldn't reach the form.
     </P>
   ),
   edgeCases: () => (
     <List>
-      <li>An ID that isn't among the choices shows the first model.</li>
       <li>
-        The efforts are Low, Medium and High by default (<Code>modelSelectorEfforts</Code>); pass <Code>efforts</Code>{' '}
-        for your own.
+        <Code>modelSelectorChoice()</Code> gives the first model for an ID that isn't among the choices, as the shadcn
+        example does.
+      </li>
+      <li>
+        <Code>modelSelectorEfforts</Code> holds Low, Medium and High, the efforts of the shadcn example, for an effort
+        menu such as the example's.
+      </li>
+      <li>
+        A model you mark with <Code>disabled</Code> on its item stays in the list, and the keys skip it.
       </li>
     </List>
   ),
