@@ -1458,6 +1458,7 @@
       "dependsOn": [
         "theme",
         "styles",
+        "icons",
         "button",
         "toast"
       ],
@@ -1587,7 +1588,9 @@
         "theme",
         "styles",
         "icons",
-        "button"
+        "button",
+        "announce",
+        "gesture"
       ],
       "upstreamImports": [
         "@base-ui/react",
@@ -1988,7 +1991,7 @@
         "react"
       ],
       "target": "registry/lib/announce.tsx",
-      "note": "Not shipped: it ships with the first entry that imports it. It reads changes aloud through one live region that liveRegion() renders empty on the server: each update passes its phrases together and goes out as one change of the region's text, each phrase once, every update its own change, and the same words again still change it. It extracts Trace's status announcements, for Trace and any plain live region."
+      "note": "Toast ships it (#1221), for spokenText(). It reads changes aloud through one live region that liveRegion() renders empty on the server: each update passes its phrases together and goes out as one change of the region's text, each phrase once, every update its own change, and the same words again still change it. It extracts Trace's status announcements, for Trace and any plain live region."
     },
     {
       "name": "clipboard",

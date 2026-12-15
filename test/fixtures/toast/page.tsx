@@ -17,7 +17,7 @@ import {
   ToastBasic,
   ToastCloseAll,
   ToastDeduplicated,
-  ToastOwnProvider,
+  ToastOwnViewport,
   ToastPersistent,
   ToastPromise,
   ToastRightToLeft,
@@ -155,7 +155,7 @@ export function ToastExamples(handle: Handle<{ stylesheets: string[]; script: Sc
             <Section
               id="toast"
               title="Toast"
-              description="toast.add(), update(), close() and promise(), shown by <Toaster />."
+              description="toastManager.add(), update(), close() and promise(), shown by <Toaster />, and viewports of their own on the toast mixins."
             >
               <div mix={gridStyles}>
                 <Example title="Basic">
@@ -182,8 +182,11 @@ export function ToastExamples(handle: Handle<{ stylesheets: string[]; script: Sc
                 <Example title="Dismiss all">
                   <ToastCloseAll />
                 </Example>
-                <Example title="Own provider" description="Its toasts show at the bottom start, apart from the page's.">
-                  <ToastOwnProvider />
+                <Example
+                  title="Own viewport"
+                  description="Its own manager: its toasts show at the bottom start, apart from the page's."
+                >
+                  <ToastOwnViewport />
                 </Example>
                 <Example title="Right to left" description="Its toasts show at the top start, on the right.">
                   <ToastRightToLeft />

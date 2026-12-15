@@ -2,22 +2,13 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { clientEntry, css, on, ref } from 'remix/component'
+import { clientEntry, css, on } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 
+import { CircleCheckIcon, InfoIcon, LoaderIcon, OctagonXIcon, TriangleAlertIcon, XIcon } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
-import {
-  Toast,
-  ToastClose,
-  ToastContent,
-  ToastDescription,
-  ToastIcon,
-  ToastProvider,
-  ToastTitle,
-  ToastViewport,
-  createToastManager,
-} from '#remixcn/ui/toast.tsx'
+import { createToastManager, toast as toastParts } from '#remixcn/ui/toast.tsx'
 import type {
   ToastManager,
   ToastObject,
@@ -109,9 +100,15 @@ export interface ToasterProps {
 interface SonnerData {
   sonner: Omit<ExternalToast, 'id' | 'toasterId' | 'description' | 'duration' | 'important'> & {
     custom?: (id: string) => RemixNode
-    /** A custom toast's description, which joins it once its content's text is known. */
+    /** A custom toast's description, which screen readers get with its content. */
     customDescription?: RemixNode
   }
+  /** What onDismiss and onAutoClose get. */
+  snapshot: () => ToastT
+  /** The Toaster the toast shows in, whose promises it holds. */
+  key: string
+  onDismiss?: (toast: ToastT) => void
+  onAutoClose?: (toast: ToastT) => void
 }
 
 const positions: Record<ToasterPosition, ToastPosition> = {
@@ -132,6 +129,18 @@ function managerFor(toasterId = '') {
   let manager = managers.get(toasterId)
   if (!manager) {
     manager = createToastManager<SonnerData>()
+    // Sonner's callbacks follow the manager's events: a toast that closes lets
+    // go of its promises and calls back, and one that leaves without closing,
+    // when its Toaster unmounts, lets go of them too.
+    manager.addEventListener('close', ({ toast: item, reason }) => {
+      let data = item.data
+      if (!data) return
+      detach(data.key)
+      ;(reason === 'timeout' ? data.onAutoClose : data.onDismiss)?.(data.snapshot())
+    })
+    manager.addEventListener('remove', ({ toast: item }) => {
+      if (item.data) detach(item.data.key)
+    })
     managers.set(toasterId, manager)
   }
   return manager
@@ -166,9 +175,8 @@ function toToast(
   data: ExternalToast,
   type?: ToastTypes,
 ): ToastAddOptions<SonnerData> & { id: string } {
-  let { id, toasterId, description, duration, important, ...sonner } = data
+  let { id, toasterId, description, duration, important, onDismiss, onAutoClose, ...sonner } = data
   let key = id === undefined ? `sonner-${++lastId}` : String(id)
-  let snapshot = (): ToastT => ({ ...data, id: key, title: message, type })
   return {
     id: key,
     title: message,
@@ -176,13 +184,13 @@ function toToast(
     type: type === 'normal' || type === 'default' || type === 'action' ? undefined : type,
     timeout: duration,
     priority: important ? 'high' : 'low',
-    data: { sonner },
-    onClose: (reason) => {
-      detach(keyOf(toasterId, key))
-      ;(reason === 'timeout' ? data.onAutoClose : data.onDismiss)?.(snapshot())
+    data: {
+      sonner,
+      snapshot: () => ({ ...data, id: key, title: message, type }),
+      key: keyOf(toasterId, key),
+      onDismiss,
+      onAutoClose,
     },
-    // A toast leaves without closing when its Toaster unmounts. Its promises let go then too.
-    onRemove: () => detach(keyOf(toasterId, key)),
   }
 }
 
@@ -300,7 +308,7 @@ function dismiss(id?: string | number) {
 function custom(render: (id: string) => RemixNode, data: ExternalToast = {}) {
   let { description, ...rest } = data
   let options = toToast(undefined, rest)
-  options.data = { sonner: { ...options.data?.sonner, custom: render, customDescription: description } }
+  options.data!.sonner = { ...options.data!.sonner, custom: render, customDescription: description }
   return managerFor(data.toasterId).add(options)
 }
 
@@ -341,120 +349,128 @@ const buttonsStyles = css({
   gap: 'calc(var(--spacing) * 2)',
   marginInlineStart: 'auto',
 })
-const iconStyles = css({
-  display: 'inline-flex',
-  flexShrink: 0,
-  '& svg': { width: '1rem', height: '1rem', pointerEvents: 'none' },
-})
-
+// Custom content names its toast as its title, in its own type.
+const customStyles = css({ font: 'inherit', fontWeight: 'inherit', color: 'inherit' })
 const hiddenStyles = css(visuallyHidden)
 
-/**
- * Renders a custom toast's content as its title: the toast is named by it,
- * and its text is announced. A description stays for screen readers only, as
- * the content replaces the toast's own text. The toast gets its text and
- * description together, once the content has rendered, so it's announced once.
- */
-function CustomContent(handle: Handle<{ render: (id: string) => RemixNode; description?: RemixNode }>) {
-  let element: HTMLElement | undefined
-  return () => {
-    let { toast: item, store, titleId } = handle.context.get(Toast)
-    let { render, description } = handle.props
-    handle.queueTask(() => {
-      let text = element?.textContent?.replace(/\s+/g, ' ').trim() || undefined
-      if (text !== item.title || description !== item.description) {
-        store.update(item.id, { title: text, description })
-      }
-    })
-    return (
-      <>
-        <div id={titleId} data-slot="toast-custom" mix={ref((node) => (element = node))}>
-          {render(item.id)}
+// Toast's icons for its built-in types.
+const typeIcons: Partial<Record<string, () => RemixNode>> = {
+  success: () => <CircleCheckIcon />,
+  info: () => <InfoIcon />,
+  warning: () => <TriangleAlertIcon />,
+  error: () => <OctagonXIcon />,
+  loading: () => <LoaderIcon />,
+}
+
+interface ListOptions {
+  manager: ToastManager<SonnerData>
+  closeButton: boolean
+  closeLabel: string
+  icons?: ToastIcons
+  swipe?: ToastSwipeDirection[]
+}
+
+/** One of Sonner's toasts on Toast's mixins. */
+function renderToast(item: ToastObject<SonnerData>, { manager, closeButton, closeLabel, icons, swipe }: ListOptions) {
+  let options = item.data?.sonner ?? {}
+  let dismissible = options.dismissible !== false
+  // As in Sonner: an action closes its toast unless onClick prevents it,
+  // and a cancel button does nothing on a toast that isn't dismissible.
+  let runAction = (event: MouseEvent) => {
+    options.action?.onClick(event)
+    if (!event.defaultPrevented) manager.close(item.id)
+  }
+  let runCancel = (event: MouseEvent) => {
+    if (!dismissible) return
+    options.cancel?.onClick(event)
+    manager.close(item.id)
+  }
+  let icon = options.icon ?? (item.type ? icons?.[item.type as keyof ToastIcons] : undefined)
+  let builtIn = icon === undefined && item.type !== undefined ? typeIcons[item.type] : undefined
+
+  return (
+    <div key={item.id} data-sonner-toast="" mix={toastParts.item(item, { dismissible, swipeDirection: swipe })}>
+      {options.custom ? (
+        <>
+          <div data-slot="toast-custom" mix={[toastParts.title({ type: item.type }), customStyles]}>
+            {options.custom(item.id)}
+          </div>
+          {options.customDescription != null ? (
+            <p mix={[toastParts.description({ type: item.type }), hiddenStyles]}>{options.customDescription}</p>
+          ) : null}
+        </>
+      ) : (
+        <div mix={toastParts.content()}>
+          {icon !== undefined ? (
+            <span mix={toastParts.icon()}>{icon}</span>
+          ) : builtIn ? (
+            <span mix={toastParts.icon({ type: item.type })}>{builtIn()}</span>
+          ) : null}
+          <div mix={textColumnStyles}>
+            {item.title != null ? <h2 mix={toastParts.title({ type: item.type })}>{item.title}</h2> : null}
+            {item.description != null ? (
+              <p mix={toastParts.description({ type: item.type })}>{item.description}</p>
+            ) : null}
+          </div>
+          <div mix={buttonsStyles}>
+            {options.cancel ? (
+              <button
+                type="button"
+                data-slot="toast-cancel"
+                mix={[
+                  button({ variant: 'secondary', size: 'xs' }),
+                  buttonStyles,
+                  on('click', (event) => runCancel(event)),
+                ]}
+              >
+                {options.cancel.label}
+              </button>
+            ) : null}
+            {options.action ? (
+              <button
+                type="button"
+                mix={[
+                  button({ size: 'xs' }),
+                  toastParts.action({ type: item.type }),
+                  on('click', (event) => runAction(event)),
+                ]}
+              >
+                {options.action.label}
+              </button>
+            ) : null}
+            {(options.closeButton ?? closeButton) && dismissible ? (
+              <button
+                aria-label={closeLabel}
+                mix={[button({ variant: 'ghost', size: 'icon-sm' }), toastParts.close({ type: item.type })]}
+              >
+                {icons?.close ?? <XIcon />}
+              </button>
+            ) : null}
+          </div>
         </div>
-        <ToastDescription mix={hiddenStyles} />
-      </>
-    )
-  }
-}
-
-function SonnerList(
-  handle: Handle<{ closeButton: boolean; closeLabel: string; icons?: ToastIcons; swipe?: ToastSwipeDirection[] }>,
-) {
-  return () => {
-    let store = handle.context.get(ToastProvider)
-    let { closeButton, closeLabel, icons, swipe } = handle.props
-
-    return store.toasts.map((item) => {
-      let options = (item as ToastObject<SonnerData>).data?.sonner ?? {}
-      let dismissible = options.dismissible !== false
-      // As in Sonner: an action closes its toast unless onClick prevents it,
-      // and a cancel button does nothing on a toast that isn't dismissible.
-      let runAction = (event: MouseEvent) => {
-        options.action?.onClick(event)
-        if (!event.defaultPrevented) store.close(item.id)
-      }
-      let runCancel = (event: MouseEvent) => {
-        if (!dismissible) return
-        options.cancel?.onClick(event)
-        store.close(item.id)
-      }
-      let icon = options.icon ?? (item.type ? icons?.[item.type as keyof ToastIcons] : undefined)
-
-      return (
-        <Toast key={item.id} toast={item} dismissible={dismissible} swipeDirection={swipe} data-sonner-toast="">
-          {options.custom ? (
-            <CustomContent render={options.custom} description={options.customDescription} />
-          ) : (
-            <ToastContent>
-              {icon !== undefined ? (
-                <span data-slot="toast-icon" aria-hidden="true" mix={iconStyles}>
-                  {icon}
-                </span>
-              ) : (
-                <ToastIcon type={item.type} />
-              )}
-              <div mix={textColumnStyles}>
-                <ToastTitle />
-                <ToastDescription />
-              </div>
-              <div mix={buttonsStyles}>
-                {options.cancel ? (
-                  <button
-                    data-slot="toast-cancel"
-                    mix={[
-                      button({ variant: 'secondary', size: 'xs' }),
-                      buttonStyles,
-                      on('click', (event) => runCancel(event)),
-                    ]}
-                  >
-                    {options.cancel.label}
-                  </button>
-                ) : null}
-                {options.action ? (
-                  <button
-                    data-slot="toast-action"
-                    mix={[button({ size: 'xs' }), buttonStyles, on('click', (event) => runAction(event))]}
-                  >
-                    {options.action.label}
-                  </button>
-                ) : null}
-                {(options.closeButton ?? closeButton) && dismissible ? (
-                  <ToastClose aria-label={closeLabel}>{icons?.close}</ToastClose>
-                ) : null}
-              </div>
-            </ToastContent>
-          )}
-        </Toast>
-      )
-    })
-  }
+      )}
+    </div>
+  )
 }
 
 /**
- * Sonner's Toaster as a client entry over RemixCN's Toast. Render it once, at
- * the end of <body>, and call toast() from browser code.
+ * Sonner's Toaster on Toast's mixins: a viewport and each toast of its
+ * manager. Render it once, at the end of <body>, and call toast() from
+ * browser code. Its props serialize, so it's a client entry of its own.
  */
 export const Toaster = clientEntry(import.meta.url, function Toaster(handle: Handle<ToasterProps>) {
+  let subscribed: ToastManager<SonnerData> | undefined
+  let subscription: AbortController | undefined
+
+  function subscribe(manager: ToastManager<SonnerData>) {
+    if (subscribed === manager) return
+    subscription?.abort()
+    subscribed = manager
+    subscription = new AbortController()
+    manager.addEventListener('change', () => void handle.update(), { signal: subscription.signal })
+  }
+  handle.signal.addEventListener('abort', () => subscription?.abort())
+
   return () => {
     let {
       id,
@@ -471,30 +487,37 @@ export const Toaster = clientEntry(import.meta.url, function Toaster(handle: Han
       toastOptions = {},
       icons,
     } = handle.props
+    let manager = managerFor(id)
+    let timeout = toastOptions.duration ?? duration
+    // Tasks run only in the browser, so the server never changes a shared
+    // manager or keeps a listener on it between requests.
+    handle.queueTask(() => {
+      subscribe(manager)
+      manager.configure({ timeout, limit: visibleToasts })
+    })
+    let list: ListOptions = {
+      manager,
+      closeButton: toastOptions.closeButton ?? closeButton,
+      closeLabel: toastOptions.closeButtonAriaLabel ?? 'Close toast',
+      icons,
+      swipe: swipeDirections?.map((direction) => swipes[direction]),
+    }
 
     return (
-      <ToastProvider
-        toastManager={managerFor(id) as ToastManager}
-        timeout={toastOptions.duration ?? duration}
-        limit={visibleToasts}
+      <section
+        dir={dir}
+        data-theme={theme === 'system' ? undefined : theme}
+        data-sonner-toaster=""
+        mix={toastParts.viewport({
+          manager: manager as ToastManager,
+          position: positions[position],
+          label: containerAriaLabel,
+          hotkey,
+          expanded: expand,
+        })}
       >
-        <ToastViewport
-          position={positions[position]}
-          label={containerAriaLabel}
-          hotkey={hotkey}
-          expanded={expand}
-          dir={dir}
-          data-theme={theme === 'system' ? undefined : theme}
-          data-sonner-toaster=""
-        >
-          <SonnerList
-            closeButton={toastOptions.closeButton ?? closeButton}
-            closeLabel={toastOptions.closeButtonAriaLabel ?? 'Close toast'}
-            icons={icons}
-            swipe={swipeDirections?.map((direction) => swipes[direction])}
-          />
-        </ToastViewport>
-      </ToastProvider>
+        {manager.items.map((item) => renderToast(item, list))}
+      </section>
     )
   }
 })

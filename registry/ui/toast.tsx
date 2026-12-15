@@ -2,13 +2,19 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn), Base UI (MIT, Copyright (c) 2019 Material-UI SAS) and Remix (MIT, Copyright (c) 2025 Shopify Inc.).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { TypedEventTarget, clientEntry, css, on, ref } from 'remix/component'
-import type { Handle, Props, RemixNode } from 'remix/component'
+import { TypedEventTarget, attrs, clientEntry, createMixin, css, on } from 'remix/component'
+import type { Handle, MixInput, Props, RemixNode } from 'remix/component'
 
+import { spokenText } from '#remixcn/lib/announce.tsx'
+import { drag, dragCancelType, dragEndType, dragMoveType, dragStartType } from '#remixcn/lib/gesture.ts'
 import { CircleCheckIcon, InfoIcon, LoaderIcon, OctagonXIcon, TriangleAlertIcon, XIcon } from '#remixcn/lib/icons.tsx'
 import { keptRadius, mergeStyles, visuallyHidden } from '#remixcn/lib/styles.ts'
 import type { Styles } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
+
+// Toasts you render. A manager keeps them and their timers; you subscribe to
+// it in your own component and render its items on your own elements, with
+// toast.viewport() on the region and toast.item() on each toast.
 
 /** The types the built-in icon knows. Any other string styles a toast through data-type. */
 export const toastTypes = ['success', 'info', 'warning', 'error', 'loading'] as const
@@ -33,7 +39,7 @@ export type ToastCloseReason = 'timeout' | 'dismiss'
 export type ToastPauseReason = 'hover' | 'focus' | 'interaction' | 'hidden' | 'blur'
 const pauseReasons: ToastPauseReason[] = ['hover', 'focus', 'interaction', 'hidden', 'blur']
 
-/** The action button's props: its label as children, and your on('click') in mix. */
+/** The action button's props, for a list that renders one from the toast: its label as children, and your on('click') in mix. */
 export type ToastActionProps = Props<'button'>
 
 export interface ToastUpdate<Data = unknown> {
@@ -41,15 +47,11 @@ export interface ToastUpdate<Data = unknown> {
   description?: RemixNode
   /** One of toastTypes, or your own. A loading toast waits until you update or close it. */
   type?: ToastType | (string & {})
-  /** Milliseconds before it closes by itself. 0 or Infinity keeps it until it's closed. Defaults to the provider's timeout. */
+  /** Milliseconds before it closes by itself. 0 or Infinity keeps it until it's closed. Defaults to the manager's timeout. */
   timeout?: number
   priority?: ToastPriority
-  /** Renders an action button. It runs only when someone activates it. */
+  /** The action button's props. The Toaster renders it; your own list may too. */
   actionProps?: ToastActionProps
-  /** Runs once when the toast starts to close. */
-  onClose?: (reason: ToastCloseReason) => void
-  /** Runs once the toast has left the screen and the list. */
-  onRemove?: () => void
   /** Your own data. An update replaces it as a whole. */
   data?: Data
 }
@@ -68,7 +70,7 @@ export interface ToastObject<Data = unknown> extends ToastUpdate<Data> {
   /** Marks a toast that is closing. It stays in the list until its exit finishes. */
   readonly transitionStatus?: 'ending'
   readonly closeReason?: ToastCloseReason
-  /** Marks a toast past the provider's limit: hidden and inert until newer toasts close. */
+  /** Marks a toast past the manager's limit: hidden and inert until newer toasts close. */
   readonly limited: boolean
 }
 
@@ -136,17 +138,49 @@ export function layoutToasts(toasts: readonly ToastObject<unknown>[], heights: R
   return layout
 }
 
-/** Runs a caller's callback, and reports an error without stopping the store's own work. */
-function runCallback(callback: () => void) {
-  try {
-    callback()
-  } catch (error) {
-    if (typeof reportError === 'function') reportError(error)
-    else
-      queueMicrotask(() => {
-        throw error
-      })
+/** A toast started to close: its timer ran out, or a person or your code dismissed it. */
+export class ToastCloseEvent<Data = unknown> extends Event {
+  readonly toast: ToastObject<Data>
+  readonly reason: ToastCloseReason
+
+  constructor(toast: ToastObject<Data>, reason: ToastCloseReason) {
+    super('close')
+    this.toast = toast
+    this.reason = reason
   }
+}
+
+/** A toast left the list: its exit ended, or no viewport shows the manager's toasts any more. */
+export class ToastRemoveEvent<Data = unknown> extends Event {
+  readonly toast: ToastObject<Data>
+
+  constructor(toast: ToastObject<Data>) {
+    super('remove')
+    this.toast = toast
+  }
+}
+
+interface ToastManagerEvents<Data> {
+  change: Event
+  close: ToastCloseEvent<Data>
+  remove: ToastRemoveEvent<Data>
+}
+
+/** Dispatches an event, and reports a listener's error without stopping the manager's own work. */
+function dispatch(target: EventTarget, event: Event) {
+  try {
+    target.dispatchEvent(event)
+  } catch (error) {
+    report(error)
+  }
+}
+
+function report(error: unknown) {
+  if (typeof reportError === 'function') reportError(error)
+  else
+    queueMicrotask(() => {
+      throw error
+    })
 }
 
 interface Timer {
@@ -155,23 +189,43 @@ interface Timer {
   handle?: ReturnType<typeof setTimeout>
 }
 
-export interface ToastStoreOptions {
-  /** The default timeout in milliseconds. 0 keeps toasts until they're closed. */
+export interface ToastManagerOptions {
+  /** The default timeout in milliseconds. Defaults to 5000; 0 keeps toasts until they're closed. */
   timeout?: number
-  /** How many toasts show at once. Older ones are limited until newer ones close. */
+  /** How many toasts show at once. Older ones are limited until newer ones close. Defaults to 3. */
   limit?: number
 }
 
-/**
- * The toasts of one provider and their timers. ToastProvider creates one per
- * mounted provider, in the browser, and gives it to its descendants: read it
- * with handle.context.get(ToastProvider). It dispatches change after every
- * change, so a component can listen and update.
- */
-export class ToastStore<Data = unknown> extends TypedEventTarget<{ change: Event }> {
-  /** The element focused before focus entered the viewport. The viewport sets it, and closing toasts return focus there. */
-  returnFocus: HTMLElement | null = null
+/** What the viewport tells its items, and what they tell it back. */
+interface ViewportLink {
+  position: ToastPosition
+  expanded: boolean
+  /** The element focused before focus entered the viewport. Closing toasts return focus there. */
+  returnFocus: HTMLElement | null
+  announce(id: string, key: number, phrases: readonly string[], high: boolean): void
+}
 
+interface ManagerInternals {
+  viewport: ViewportLink | null
+  setHeight(id: string, height: number): void
+  /** Connects a toast's element until the signal aborts. */
+  attach(id: string, element: HTMLElement, signal: AbortSignal): void
+  /** The open elements that may take focus, front first. */
+  focusable(): HTMLElement[]
+  /** Connects a viewport until the signal aborts. Toasts show only while one is connected. */
+  connect(link: ViewportLink, signal: AbortSignal): void
+}
+
+const internals = new WeakMap<object, ManagerInternals>()
+// Each toast object knows its manager, so toast.item() needs only the toast.
+const owners = new WeakMap<object, ToastManager<any>>()
+
+/**
+ * The toasts of one viewport and their timers. Create one with
+ * createToastManager(), subscribe to its change event in your own
+ * component, and render its items with toast.viewport() and toast.item().
+ */
+class ToastManager<Data = unknown> extends TypedEventTarget<ToastManagerEvents<Data>> {
   #toasts: ToastObject<Data>[] = []
   #heights = new Map<string, number>()
   #timers = new Map<string, Timer>()
@@ -180,16 +234,51 @@ export class ToastStore<Data = unknown> extends TypedEventTarget<{ change: Event
   #announcements = 0
   #timeout: number
   #limit: number
-  #disposed = false
+  #viewports = 0
 
-  constructor({ timeout = 5000, limit = 3 }: ToastStoreOptions = {}) {
+  constructor({ timeout = 5000, limit = 3 }: ToastManagerOptions = {}) {
     super()
     this.#timeout = timeout
     this.#limit = limit
+    let own: ManagerInternals = {
+      viewport: null,
+      setHeight: (id, height) => {
+        if (this.#heights.get(id) === height || !this.#find(id)) return
+        this.#heights.set(id, height)
+        this.dispatchEvent(new Event('change'))
+      },
+      attach: (id, element, signal) => {
+        this.#elements.set(id, element)
+        signal.addEventListener('abort', () => {
+          if (this.#elements.get(id) !== element) return
+          this.#elements.delete(id)
+          if (this.#find(id)?.transitionStatus === 'ending') this.remove(id)
+        })
+      },
+      focusable: () =>
+        this.#toasts
+          .map((toast) => this.#elements.get(toast.id))
+          .filter(
+            (element): element is HTMLElement =>
+              element !== undefined && !element.hasAttribute('data-ending-style') && !element.closest('[inert]'),
+          ),
+      connect: (link, signal) => {
+        if (signal.aborted) return
+        this.#viewports++
+        own.viewport = link
+        signal.addEventListener('abort', () => {
+          if (own.viewport === link) own.viewport = null
+          // Toasts don't wait for a viewport that's gone.
+          for (let reason of pauseReasons) this.resume(reason)
+          if (--this.#viewports === 0) this.#clear()
+        })
+      },
+    }
+    internals.set(this, own)
   }
 
   /** Newest first, closing toasts included until their exit ends. */
-  get toasts(): readonly ToastObject<Data>[] {
+  get items(): readonly ToastObject<Data>[] {
     return this.#toasts
   }
 
@@ -211,10 +300,6 @@ export class ToastStore<Data = unknown> extends TypedEventTarget<{ change: Event
     return this.#pauses.has('hover') || this.#pauses.has('focus')
   }
 
-  get disposed() {
-    return this.#disposed
-  }
-
   /** The measured height of a toast in pixels, once its element reported it. */
   height(id: string) {
     return this.#heights.get(id)
@@ -225,19 +310,27 @@ export class ToastStore<Data = unknown> extends TypedEventTarget<{ change: Event
     return layoutToasts(this.#toasts, this.#heights)
   }
 
-  /** Applies a provider's changed timeout and limit. A new timeout counts for timers that start later. */
-  configure({ timeout = this.#timeout, limit = this.#limit }: ToastStoreOptions) {
-    if (this.#disposed || (timeout === this.#timeout && limit === this.#limit)) return
+  /** Changes the timeout and limit. A new timeout counts for timers that start later. */
+  configure({ timeout = this.#timeout, limit = this.#limit }: ToastManagerOptions) {
+    if (timeout === this.#timeout && limit === this.#limit) return
     this.#timeout = timeout
     this.#limit = limit
     this.#set(applyLimit(this.#toasts, limit))
   }
 
-  /** Shows a toast and returns its id. With the id of an open toast, it updates that toast in place. */
+  /**
+   * Shows a toast and returns its id. With the id of an open toast, it updates
+   * that toast in place. Throws while no viewport shows this manager's toasts,
+   * such as on the server, so a toast never waits unseen.
+   */
   add(options: ToastOptions<Data>): string {
+    if (this.#viewports === 0) {
+      throw new Error(
+        'No toast viewport shows this toast manager. Render its toast.viewport(), or the <Toaster />, on the page, and show toasts from browser code, such as an event handler.',
+      )
+    }
     let { id: given, ...fields } = options
     let id = given || nextId()
-    if (this.#disposed) return id
 
     let existing = this.#find(id)
     if (existing && existing.transitionStatus !== 'ending') {
@@ -245,7 +338,7 @@ export class ToastStore<Data = unknown> extends TypedEventTarget<{ change: Event
       return id
     }
 
-    // A closing toast with the same id makes room at once, without onRemove.
+    // A closing toast with the same id makes room at once, without a remove event.
     let rest = existing ? this.#toasts.filter((toast) => toast.id !== id) : this.#toasts
     this.#heights.delete(id)
     let toast: ToastObject<Data> = { ...fields, id, updateKey: 0, announcement: ++this.#announcements, limited: false }
@@ -257,13 +350,12 @@ export class ToastStore<Data = unknown> extends TypedEventTarget<{ change: Event
   /** Changes an open toast. Ignores a closing or unknown toast, and never runs the updater for one. */
   update(id: string, updates: ToastUpdate<Data> | ((toast: ToastObject<Data>) => ToastUpdate<Data>)) {
     let toast = this.#find(id)
-    if (this.#disposed || !toast || toast.transitionStatus === 'ending') return
+    if (!toast || toast.transitionStatus === 'ending') return
     this.#change(id, typeof updates === 'function' ? updates(toast) : updates, false)
   }
 
   /** Closes one toast, or every open toast without an id. */
   close(id?: string) {
-    if (this.#disposed) return
     let closing = this.#toasts.filter(
       (toast) => toast.transitionStatus !== 'ending' && (id === undefined || toast.id === id),
     )
@@ -285,10 +377,10 @@ export class ToastStore<Data = unknown> extends TypedEventTarget<{ change: Event
     )
   }
 
-  /** Takes a toast out of the list at once. A Toast calls it when its exit ends. */
+  /** Takes a toast out of the list at once. toast.item() calls it when a closing toast's exit ends. */
   remove(id: string) {
     let toast = this.#find(id)
-    if (this.#disposed || !toast) return
+    if (!toast) return
     this.#clearTimer(id)
     this.#heights.delete(id)
     this.#set(
@@ -297,33 +389,12 @@ export class ToastStore<Data = unknown> extends TypedEventTarget<{ change: Event
         this.#limit,
       ),
     )
-    if (toast.onRemove) runCallback(toast.onRemove)
-  }
-
-  /** Records the measured height of a toast, which places the toasts after it. */
-  setHeight(id: string, height: number) {
-    if (this.#disposed || this.#heights.get(id) === height || !this.#find(id)) return
-    this.#heights.set(id, height)
-    this.dispatchEvent(new Event('change'))
-  }
-
-  /**
-   * Connects a toast's element until the signal aborts. A closing toast
-   * without one leaves the list at once, and so does one whose element goes
-   * away before its exit ends.
-   */
-  attach(id: string, element: HTMLElement, signal: AbortSignal) {
-    this.#elements.set(id, element)
-    signal.addEventListener('abort', () => {
-      if (this.#elements.get(id) !== element) return
-      this.#elements.delete(id)
-      if (this.#find(id)?.transitionStatus === 'ending') this.remove(id)
-    })
+    dispatch(this, new ToastRemoveEvent(toast))
   }
 
   /** Stops every timer for this reason, keeping their remaining time. */
   pause(reason: ToastPauseReason) {
-    if (this.#disposed || this.#pauses.has(reason)) return
+    if (this.#pauses.has(reason)) return
     let { paused, expanded } = this
     this.#pauses.add(reason)
     if (!paused) for (let timer of this.#timers.values()) this.#stop(timer)
@@ -332,26 +403,27 @@ export class ToastStore<Data = unknown> extends TypedEventTarget<{ change: Event
 
   /** Lifts this reason. The timers go on once no reason is left. */
   resume(reason: ToastPauseReason) {
-    if (this.#disposed || !this.#pauses.delete(reason)) return
+    if (!this.#pauses.delete(reason)) return
     if (!this.paused) for (let [id, timer] of this.#timers) this.#start(id, timer)
     if (reason === 'hover' || reason === 'focus') this.dispatchEvent(new Event('change'))
   }
 
   /**
-   * Stops every timer, empties the list and ignores later calls. ToastProvider
-   * calls it when it unmounts. Its toasts have then left the screen, so each
-   * one's onRemove runs once; onClose doesn't, since nobody closed them.
+   * Empties the list once no viewport shows it. Its toasts have left the
+   * screen, so each gets one remove event; none gets a close event, since
+   * nobody closed them.
    */
-  dispose() {
-    if (this.#disposed) return
-    this.#disposed = true
+  #clear() {
     for (let timer of this.#timers.values()) clearTimeout(timer.handle)
     this.#timers.clear()
     this.#elements.clear()
-    // Empty the list first, so each toast is told once, whatever its callback calls.
+    this.#heights.clear()
+    // Empty the list first, so each toast is told once, whatever its listener calls.
     let toasts = this.#toasts
+    if (toasts.length === 0) return
     this.#toasts = []
-    for (let toast of toasts) if (toast.onRemove) runCallback(toast.onRemove)
+    for (let toast of toasts) dispatch(this, new ToastRemoveEvent(toast))
+    this.dispatchEvent(new Event('change'))
   }
 
   #find(id: string) {
@@ -360,11 +432,12 @@ export class ToastStore<Data = unknown> extends TypedEventTarget<{ change: Event
 
   #set(toasts: ToastObject<Data>[]) {
     this.#toasts = toasts
+    for (let toast of toasts) owners.set(toast, this)
     this.dispatchEvent(new Event('change'))
   }
 
   #change(id: string, fields: ToastUpdate<Data> & { id?: string }, upsert: boolean) {
-    // An updater may have changed the store, so read the toast again.
+    // An updater may have changed the manager, so read the toast again.
     let previous = this.#find(id)
     if (!previous || previous.transitionStatus === 'ending') return
 
@@ -396,11 +469,11 @@ export class ToastStore<Data = unknown> extends TypedEventTarget<{ change: Event
     )
     this.#set(applyLimit(next, this.#limit))
 
-    for (let toast of closing) {
-      if (toast.onClose) runCallback(() => toast.onClose?.(reason))
+    for (let toast of next) {
+      if (ids.has(toast.id)) dispatch(this, new ToastCloseEvent(toast, reason))
     }
     // Without an element to animate, a closing toast leaves at once, unless
-    // an onClose callback already showed a new toast with its id.
+    // a close listener already showed a new toast with its id.
     for (let id of ids) {
       if (!this.#elements.has(id) && this.#find(id)?.transitionStatus === 'ending') this.remove(id)
     }
@@ -442,67 +515,24 @@ export class ToastStore<Data = unknown> extends TypedEventTarget<{ change: Event
   }
 }
 
-export interface ToastManager<Data = unknown> {
-  /** Shows a toast in every provider this manager reaches and returns its id. Throws when no provider is mounted. */
-  add(options: ToastOptions<Data>): string
-  /** Changes an open toast. Does nothing for a closed or unknown one. */
-  update(id: string, updates: ToastUpdate<Data> | ((toast: ToastObject<Data>) => ToastUpdate<Data>)): void
-  /** Closes one toast, or all of them without an id. */
-  close(id?: string): void
-  /** Shows a loading toast while the promise runs, then its success or error. */
-  promise<Value>(promise: Promise<Value>, options: ToastPromiseOptions<Value, Data>): Promise<Value>
-  /** Connects a provider's store and returns the function that disconnects it. ToastProvider calls it. */
-  subscribe(store: ToastStore<Data>): () => void
-}
+export type { ToastManager }
 
 /**
- * Creates a manager that reaches the providers it's given to, so code outside
- * them can show toasts. It holds no toasts itself: each mounted provider keeps
- * its own, and a manager no provider uses throws on add().
+ * Creates the toasts of one viewport: add(), update(), close() and promise()
+ * show and change them, and items lists them, newest first. It dispatches
+ * change after every change, close when a toast starts to close, and remove
+ * once it left. Render its viewport with toast.viewport() before you add a
+ * toast: until one shows them, add() throws.
  */
-export function createToastManager<Data = unknown>(): ToastManager<Data> {
-  let stores = new Set<ToastStore<Data>>()
-
-  let manager: ToastManager<Data> = {
-    add(options) {
-      if (stores.size === 0) {
-        throw new Error(
-          'No ToastProvider is mounted for this toast manager. Render <Toaster /> on the page, and show toasts from browser code, such as an event handler.',
-        )
-      }
-      let id = options.id || nextId()
-      for (let store of stores) store.add({ ...options, id })
-      return id
-    },
-    update(id, updates) {
-      for (let store of stores) store.update(id, updates)
-    },
-    close(id) {
-      for (let store of stores) store.close(id)
-    },
-    promise(promise, options) {
-      let id = manager.add({ ...resolvePromiseOption(options.loading, undefined), type: 'loading' })
-      return promise.then(
-        (value) => {
-          manager.update(id, { timeout: undefined, ...resolvePromiseOption(options.success, value), type: 'success' })
-          return value
-        },
-        (error: unknown) => {
-          manager.update(id, { timeout: undefined, ...resolvePromiseOption(options.error, error), type: 'error' })
-          throw error
-        },
-      )
-    },
-    subscribe(store) {
-      stores.add(store)
-      return () => void stores.delete(store)
-    },
-  }
-  return manager
+export function createToastManager<Data = unknown>(options?: ToastManagerOptions): ToastManager<Data> {
+  return new ToastManager<Data>(options)
 }
 
-/** The manager every Toaster uses: call toast.add() from browser code to show a toast in it. */
-export const toast: ToastManager = createToastManager()
+function managerOf(toast: ToastObject<any>, part: string) {
+  let manager = owners.get(toast)
+  if (!manager) throw new Error(`${part} takes a toast from a toast manager's items`)
+  return manager
+}
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const text = (size: 'xs' | 'sm'): Styles => ({
@@ -514,48 +544,16 @@ const text = (size: 'xs' | 'sm'): Styles => ({
 const stackDuration = 'calc(var(--duration-normal) * 2.5)'
 const stackEase = 'cubic-bezier(0.22, 1, 0.36, 1)'
 
-export interface ToastProviderProps extends ToastStoreOptions {
-  /** A manager whose add(), update() and close() reach this provider. Without one, only its descendants reach it, through context. */
-  toastManager?: ToastManager
-  children?: RemixNode
-}
-
-/**
- * Keeps the toasts of everything inside it. Its descendants read its store
- * with handle.context.get(ToastProvider). It runs in the browser inside a
- * client entry, such as Toaster: on the server it holds nothing.
- */
-export function ToastProvider(handle: Handle<ToastProviderProps, ToastStore>) {
-  let store = new ToastStore({ timeout: handle.props.timeout, limit: handle.props.limit })
-  let subscribed: ToastManager | undefined
-  let unsubscribe: (() => void) | undefined
-  handle.context.set(store)
-
-  handle.signal.addEventListener('abort', () => {
-    unsubscribe?.()
-    store.dispose()
-  })
-
-  return () => {
-    let { toastManager, timeout, limit, children } = handle.props
-
-    // Tasks run only in the browser, so the server never subscribes.
-    handle.queueTask(() => {
-      store.configure({ timeout, limit })
-      if (subscribed === toastManager) return
-      unsubscribe?.()
-      subscribed = toastManager
-      unsubscribe = toastManager?.subscribe(store)
-    })
-
-    return children
+// Adds custom properties to the host's own style, whether it's an object or a string.
+function withProperties(style: unknown, properties: Record<string, string | null>): Props<'div'>['style'] {
+  if (typeof style === 'string') {
+    let own = Object.entries(properties)
+      .filter(([, value]) => value !== null)
+      .map(([name, value]) => `${name}: ${value}`)
+      .join('; ')
+    return `${style};${own}` as Props<'div'>['style']
   }
-}
-
-function useStore(handle: Handle<any, any>, part: string): ToastStore {
-  let store = handle.context.get(ToastProvider)
-  if (!store) throw new Error(`${part} must be inside a ToastProvider.`)
-  return store
+  return { ...(style as object | undefined), ...properties } as Props<'div'>['style']
 }
 
 const modifierNames: Record<string, string> = { altKey: 'Alt', ctrlKey: 'Ctrl', metaKey: 'Meta', shiftKey: 'Shift' }
@@ -583,7 +581,28 @@ const isKeyboardFocus = (element: Element | null) => {
   }
 }
 
-export interface ToastViewportProps extends Props<'section'> {
+/** Focuses the first candidate that takes focus, and says whether one did. */
+function focusFirst(candidates: readonly HTMLElement[]) {
+  return candidates.some((candidate) => {
+    candidate.focus()
+    return candidate.ownerDocument.activeElement === candidate
+  })
+}
+
+/** Returns focus to where it came from, the page or an element, and says whether it did. */
+function returnFocus(link: ViewportLink, region: HTMLElement) {
+  let doc = region.ownerDocument
+  let target = link.returnFocus ?? doc.body
+  if (target === doc.body) (doc.activeElement as HTMLElement | null)?.blur()
+  else target.focus()
+  let returned = !region.contains(doc.activeElement)
+  if (returned) link.returnFocus = null
+  return returned
+}
+
+export interface ToastViewportOptions {
+  /** The manager whose toasts this region shows. */
+  manager: ToastManager<any>
   /** The corner or edge it sits at. Start and end follow the text direction. Defaults to bottom-end. */
   position?: ToastPosition
   /** The region's name. The hotkey is added to it. Defaults to Notifications. */
@@ -594,12 +613,7 @@ export interface ToastViewportProps extends Props<'section'> {
   expanded?: boolean
 }
 
-interface ViewportContext {
-  position: ToastPosition
-  expanded: boolean
-}
-
-const viewportStyles = css({
+const viewportRule = css({
   position: 'fixed',
   zIndex: 50,
   insetInline: space(4),
@@ -615,215 +629,242 @@ const viewportStyles = css({
   },
 })
 
-const announcerStyles = css(visuallyHidden)
-
 /**
- * The fixed region the toasts show in, named Notifications (F6). It pauses
- * the timers while a pointer is over it, keyboard focus is in it, the page is
- * hidden or the window lost focus, and expands the stack on hover and focus.
- * The hotkey moves focus to the newest toast and back. Two hidden live
- * regions beside it announce each toast once: a status for low priority, an
- * alert for high.
+ * Two hidden live regions beside the viewport, a status for low priority and
+ * an alert for high. Each announcement adds one element, which stays while
+ * its toast is open, so a render never repeats it and the buttons aren't read.
  */
-export function ToastViewport(handle: Handle<ToastViewportProps, ViewportContext>) {
-  let section: HTMLElement | undefined
+function createAnnouncerRegions(section: HTMLElement, signal: AbortSignal) {
+  let doc = section.ownerDocument
+  let container = doc.createElement('div')
+  container.setAttribute('data-slot', 'toast-announcer')
+  Object.assign(container.style, visuallyHidden as Partial<CSSStyleDeclaration>)
+  let regions = { low: doc.createElement('div'), high: doc.createElement('div') }
+  regions.low.setAttribute('role', 'status')
+  regions.low.setAttribute('aria-live', 'polite')
+  regions.high.setAttribute('role', 'alert')
+  regions.high.setAttribute('aria-live', 'assertive')
+  for (let region of [regions.low, regions.high]) {
+    region.setAttribute('aria-atomic', 'false')
+    container.append(region)
+  }
+  section.after(container)
+  signal.addEventListener('abort', () => container.remove())
+
+  let entries = new Map<string, { key: number; element: HTMLElement }>()
+  return {
+    announce(id: string, key: number, phrases: readonly string[], high: boolean) {
+      let entry = entries.get(id)
+      if (entry?.key === key) return
+      entry?.element.remove()
+      let element = doc.createElement('div')
+      for (let phrase of phrases) element.append(Object.assign(doc.createElement('div'), { textContent: phrase }))
+      ;(high ? regions.high : regions.low).append(element)
+      entries.set(id, { key, element })
+    },
+    /** Takes out the announcements of toasts that closed or left. */
+    keep(open: ReadonlySet<string>) {
+      for (let [id, entry] of entries) {
+        if (open.has(id)) continue
+        entry.element.remove()
+        entries.delete(id)
+      }
+    },
+  }
+}
+
+const viewportRole = createMixin<HTMLElement, [options: ToastViewportOptions]>((handle) => {
+  // Remix reads handle.signal only during setup, render and lifecycle callbacks, so keep it for listeners and tasks.
+  let lifetime = handle.signal
+  let options: ToastViewportOptions
+  let section: HTMLElement | null = null
+  let connection: { manager: ToastManager<any>; controller: AbortController; link: ViewportLink } | null = null
   let touchOutside: AbortController | undefined
 
-  handle.queueTask(() => {
-    let store = useStore(handle, 'ToastViewport')
-    let { signal } = handle
-    let doc = section?.ownerDocument ?? document
+  function sync() {
+    if (connection && (connection.manager !== options.manager || !section)) {
+      connection.controller.abort()
+      connection = null
+    }
+    if (connection || !section) return
+    let node = section
+    let manager = options.manager
+    let controller = new AbortController()
+    let { signal } = controller
+    let doc = node.ownerDocument
     let win = doc.defaultView ?? window
-    store.addEventListener('change', () => void handle.update(), { signal })
-    // Toasts don't wait for a viewport that's gone.
-    signal.addEventListener('abort', () => pauseReasons.forEach((reason) => store.resume(reason)))
+    let regions = createAnnouncerRegions(node, signal)
+    let link: ViewportLink = {
+      position: options.position ?? 'bottom-end',
+      expanded: Boolean(options.expanded),
+      returnFocus: null,
+      announce: regions.announce,
+    }
+    connection = { manager, controller, link }
 
-    let syncHidden = () => (doc.hidden ? store.pause('hidden') : store.resume('hidden'))
+    manager.addEventListener(
+      'change',
+      () => {
+        regions.keep(new Set(manager.items.filter((t) => t.transitionStatus !== 'ending').map((t) => t.id)))
+        if (!lifetime.aborted) void handle.update()
+      },
+      { signal },
+    )
+    internals.get(manager)!.connect(link, signal)
+
+    let syncHidden = () => (doc.hidden ? manager.pause('hidden') : manager.resume('hidden'))
     syncHidden()
     doc.addEventListener('visibilitychange', syncHidden, { signal })
     // A window already in the background sends no blur.
-    if (!doc.hasFocus()) store.pause('blur')
-    win.addEventListener('blur', (event) => event.target === win && store.pause('blur'), { signal })
-    win.addEventListener('focus', (event) => event.target === win && store.resume('blur'), { signal })
+    if (!doc.hasFocus()) manager.pause('blur')
+    win.addEventListener('blur', (event) => event.target === win && manager.pause('blur'), { signal })
+    win.addEventListener('focus', (event) => event.target === win && manager.resume('blur'), { signal })
 
     doc.addEventListener(
       'keydown',
       (event) => {
-        if (event.defaultPrevented || !section || !matchesHotkey(event, handle.props.hotkey ?? ['F6'])) return
-        if (section.contains(doc.activeElement)) {
+        if (event.defaultPrevented || !matchesHotkey(event, options.hotkey ?? ['F6'])) return
+        if (node.contains(doc.activeElement)) {
           // The hotkey again returns to where you were, if it can.
-          if (returnFocus(store, section)) event.preventDefault()
+          if (returnFocus(link, node)) event.preventDefault()
           return
         }
         let from = doc.activeElement instanceof win.HTMLElement ? doc.activeElement : null
         // Under a modal dialog, no toast takes focus: leave the key to the page.
-        if (!focusFirst(openToasts(section))) return
+        if (!focusFirst(internals.get(manager)!.focusable())) return
         event.preventDefault()
-        store.returnFocus = from
+        link.returnFocus = from
       },
       { signal },
     )
+  }
+
+  handle.addEventListener('insert', (event) => {
+    section = event.node
+    sync()
+  })
+  handle.addEventListener('remove', () => {
+    section = null
+    touchOutside?.abort()
+    sync()
   })
 
-  return () => {
-    let store = useStore(handle, 'ToastViewport')
-    let {
-      position = 'bottom-end',
-      label = 'Notifications',
-      hotkey = ['F6'],
-      expanded,
-      children,
-      mix,
-      ...props
-    } = handle.props
-    let open = Boolean(expanded) || store.expanded
-    handle.context.set({ position, expanded: open })
+  return (next, props) => {
+    let previous = options
+    options = next
+    if (section && previous?.manager !== next.manager) handle.queueTask(sync)
+    let { manager, position = 'bottom-end', label = 'Notifications', hotkey = ['F6'], expanded = false } = next
+    let open = expanded || manager.expanded
+    if (connection) Object.assign(connection.link, { position, expanded })
 
-    let front = store.toasts.find((toast) => toast.transitionStatus !== 'ending')
-    let frontHeight = front ? store.height(front.id) : undefined
-    // A toast without text has nothing to announce yet, such as custom content before it's measured.
-    let announced = store.toasts.filter(
-      (toast) => toast.transitionStatus !== 'ending' && (toast.title != null || toast.description != null),
-    )
+    let front = manager.items.find((toast) => toast.transitionStatus !== 'ending')
+    let frontHeight = front ? manager.height(front.id) : undefined
 
     return (
-      <>
-        <section
-          data-slot="toast-viewport"
-          data-position={position}
-          data-expanded={open ? '' : undefined}
-          aria-label={hotkey.length > 0 ? `${label} (${describeHotkey(hotkey)})` : label}
-          {...props}
-          style={
-            {
-              '--toast-frontmost-height': frontHeight === undefined ? null : `${frontHeight}px`,
-            } as Props<'div'>['style']
-          }
-          mix={[
-            viewportStyles,
-            mix,
-            ref((node) => (section = node)),
-            on('pointerenter', (event) => {
-              if (event.pointerType !== 'touch') store.pause('hover')
-            }),
-            on('pointermove', (event) => {
-              if (event.pointerType !== 'touch') store.pause('hover')
-            }),
-            on('pointerleave', (event) => {
-              if (event.pointerType !== 'touch') store.resume('hover')
-            }),
-            on('pointerdown', (event) => {
-              let target = event.target as Element
-              if (!target.closest('[data-slot="toast"]')) return
-              store.pause('interaction')
-              let doc = event.currentTarget.ownerDocument
-              let release = new AbortController()
-              let end = () => {
-                release.abort()
-                store.resume('interaction')
-              }
-              handle.signal.addEventListener('abort', () => release.abort(), { signal: release.signal })
-              doc.addEventListener('pointerup', end, { signal: release.signal })
-              doc.addEventListener('pointercancel', end, { signal: release.signal })
+      <handle.element
+        data-position={position}
+        data-expanded={open ? '' : undefined}
+        style={withProperties(props.style, {
+          '--toast-frontmost-height': frontHeight === undefined ? null : `${frontHeight}px`,
+        })}
+        mix={[
+          attrs({
+            'data-slot': 'toast-viewport',
+            'aria-label': hotkey.length > 0 ? `${label} (${describeHotkey(hotkey)})` : label,
+          }),
+          on('pointerenter', (event) => {
+            if (event.pointerType !== 'touch') options.manager.pause('hover')
+          }),
+          on('pointermove', (event) => {
+            if (event.pointerType !== 'touch') options.manager.pause('hover')
+          }),
+          on('pointerleave', (event) => {
+            if (event.pointerType !== 'touch') options.manager.resume('hover')
+          }),
+          on('pointerdown', (event) => {
+            let target = event.target as Element
+            if (!target.closest('[data-slot="toast"]')) return
+            let current = options.manager
+            current.pause('interaction')
+            let viewport = event.currentTarget
+            let doc = viewport.ownerDocument
+            let release = new AbortController()
+            let end = () => {
+              release.abort()
+              current.resume('interaction')
+            }
+            lifetime.addEventListener('abort', () => release.abort(), { signal: release.signal })
+            doc.addEventListener('pointerup', end, { signal: release.signal })
+            doc.addEventListener('pointercancel', end, { signal: release.signal })
 
-              // There is no hover on a touch screen: a tap opens the stack until a tap lands outside it.
-              if (event.pointerType !== 'touch') return
-              store.pause('hover')
-              touchOutside?.abort()
-              touchOutside = new AbortController()
-              let outside = touchOutside
-              handle.signal.addEventListener('abort', () => outside.abort(), { signal: outside.signal })
-              doc.addEventListener(
-                'pointerdown',
-                (next) => {
-                  if (section?.contains(next.target as Node)) return
-                  outside.abort()
-                  store.resume('hover')
-                },
-                { capture: true, signal: outside.signal },
-              )
-            }),
-            on('focusin', (event) => {
-              let viewport = event.currentTarget
-              let from = event.relatedTarget
-              let win = viewport.ownerDocument.defaultView ?? window
-              if (from instanceof win.HTMLElement && !viewport.contains(from)) store.returnFocus = from
-              if (isKeyboardFocus(event.target as Element)) store.pause('focus')
-            }),
-            on('focusout', (event) => {
-              let viewport = event.currentTarget
-              // Chromium reports a focused element that is being removed as a blur
-              // to nowhere. Decide once the removal is done.
-              queueMicrotask(() => {
-                if (!viewport.contains(viewport.ownerDocument.activeElement)) store.resume('focus')
-              })
-            }),
-          ]}
-        >
-          {children}
-        </section>
-        <div data-slot="toast-announcer" mix={announcerStyles}>
-          <div role="status" aria-live="polite" aria-atomic="false">
-            {announced
-              .filter((toast) => toast.priority !== 'high')
-              .map((toast) => (
-                <Announcement
-                  key={`${toast.id}:${toast.announcement}`}
-                  title={toast.title}
-                  description={toast.description}
-                />
-              ))}
-          </div>
-          <div role="alert" aria-live="assertive" aria-atomic="false">
-            {announced
-              .filter((toast) => toast.priority === 'high')
-              .map((toast) => (
-                <Announcement
-                  key={`${toast.id}:${toast.announcement}`}
-                  title={toast.title}
-                  description={toast.description}
-                />
-              ))}
-          </div>
-        </div>
-      </>
+            // There is no hover on a touch screen: a tap opens the stack until a tap lands outside it.
+            if (event.pointerType !== 'touch') return
+            current.pause('hover')
+            touchOutside?.abort()
+            touchOutside = new AbortController()
+            let outside = touchOutside
+            lifetime.addEventListener('abort', () => outside.abort(), { signal: outside.signal })
+            doc.addEventListener(
+              'pointerdown',
+              (later) => {
+                if (viewport.contains(later.target as Node)) return
+                outside.abort()
+                current.resume('hover')
+              },
+              { capture: true, signal: outside.signal },
+            )
+          }),
+          on('focusin', (event) => {
+            let viewport = event.currentTarget
+            let from = event.relatedTarget
+            let win = viewport.ownerDocument.defaultView ?? window
+            if (connection && from instanceof win.HTMLElement && !viewport.contains(from)) {
+              connection.link.returnFocus = from
+            }
+            if (isKeyboardFocus(event.target as Element)) options.manager.pause('focus')
+          }),
+          on('focusout', (event) => {
+            let viewport = event.currentTarget
+            let current = options.manager
+            // Chromium reports a focused element that is being removed as a blur
+            // to nowhere. Decide once the removal is done.
+            queueMicrotask(() => {
+              if (!viewport.contains(viewport.ownerDocument.activeElement)) current.resume('focus')
+            })
+          }),
+        ]}
+      />
     )
   }
+})
+
+/**
+ * Makes your `<section>` the fixed region a manager's toasts show in, named
+ * Notifications (F6). It pauses the timers while a pointer is over it,
+ * keyboard focus is in it, the page is hidden or the window lost focus, and
+ * expands the stack on hover and focus. The hotkey moves focus to the newest
+ * toast and back. Once its script runs, two hidden live regions beside it
+ * announce each toast once: a status for low priority, an alert for high.
+ * Until a viewport shows a manager's toasts, its add() throws.
+ */
+function viewport(options: ToastViewportOptions): MixInput<HTMLElement> {
+  return [viewportRule, viewportRole(options)]
 }
 
-// One added element per announcement. It keeps its node while the toast
-// renders again, so screen readers don't hear it twice.
-function Announcement(handle: Handle<{ title?: RemixNode; description?: RemixNode }>) {
-  return () => (
-    <div>
-      {handle.props.title != null ? <div>{handle.props.title}</div> : null}
-      {handle.props.description != null ? <div>{handle.props.description}</div> : null}
-    </div>
-  )
-}
-
-export interface ToastProps extends Props<'div'> {
-  /** The toast to show, from the provider's store. */
-  toast: ToastObject<any>
+export interface ToastItemOptions {
   /** The directions a swipe dismisses it in. Defaults to toward the screen edge and toward the end of the line. An empty list turns swiping off. */
   swipeDirection?: ToastSwipeDirection | ToastSwipeDirection[]
   /** Whether Escape and swipes close it. Defaults to true. */
   dismissible?: boolean
 }
 
-interface ToastContext {
-  toast: ToastObject<any>
-  store: ToastStore
-  titleId: string
-  descriptionId: string
-  front: boolean
-  expanded: boolean
-}
-
 const swipeThreshold = 40
 const swipeIgnore = 'button, a, input, select, textarea, [role="button"], [data-swipe-ignore]'
 
-const toastStyles = css(
+// The viewport's state reaches a toast through its attributes, so these hold wherever the item sits in it.
+const inTopViewport = ':where([data-slot="toast-viewport"][data-position^="top"]) &'
+
+const itemRule = css(
   mergeStyles({
     '--gap': '0.75rem',
     '--peek': '0.75rem',
@@ -844,6 +885,7 @@ const toastStyles = css(
     boxSizing: 'border-box',
     width: '100%',
     height: 'var(--height)',
+    margin: 0,
     transformOrigin: 'bottom',
     border: '1px solid var(--border)',
     borderRadius: keptRadius('xl', 'var(--radius-2xl)'),
@@ -865,7 +907,7 @@ const toastStyles = css(
       width: '100%',
       height: 'calc(var(--gap) + 1px)',
     },
-    ':where([data-position^="top"]) > &': {
+    [inTopViewport]: {
       '--lift': '1',
       top: 0,
       bottom: 'auto',
@@ -908,78 +950,155 @@ function naturalHeight(element: HTMLElement) {
   return natural
 }
 
-/** The toasts that may take focus, front first. */
-function openToasts(scope: ParentNode) {
-  return [...scope.querySelectorAll<HTMLElement>('[data-slot="toast"]')].filter(
-    (toast) => !toast.hasAttribute('data-ending-style') && !toast.closest('[inert]'),
-  )
-}
-
-/** Focuses the first candidate that takes focus, and says whether one did. */
-function focusFirst(candidates: readonly HTMLElement[]) {
-  return candidates.some((candidate) => {
-    candidate.focus()
-    return candidate.ownerDocument.activeElement === candidate
-  })
-}
-
-/** Returns focus to where it came from, the page or an element, and says whether it did. */
-function returnFocus(store: ToastStore, region: HTMLElement) {
-  let doc = region.ownerDocument
-  let target = store.returnFocus ?? doc.body
-  if (target === doc.body) (doc.activeElement as HTMLElement | null)?.blur()
-  else target.focus()
-  let returned = !region.contains(doc.activeElement)
-  if (returned) store.returnFocus = null
-  return returned
-}
-
 /** Moves focus out of a closing toast: to the next open toast, the previous one, or where it was before. */
-function moveFocusOut(element: HTMLElement, store: ToastStore) {
+function moveFocusOut(element: HTMLElement, manager: ToastManager<any>) {
   let doc = element.ownerDocument
   if (!element.contains(doc.activeElement)) return
-  let viewport = element.closest<HTMLElement>('[data-slot="toast-viewport"]') ?? element
-  let open = openToasts(viewport)
+  let own = internals.get(manager)!
+  let open = own.focusable()
   let next = open.filter((toast) => element.compareDocumentPosition(toast) & Node.DOCUMENT_POSITION_FOLLOWING)
   let previous = open.filter((toast) => !next.includes(toast)).reverse()
-  if (!focusFirst([...next, ...previous]) && !returnFocus(store, viewport)) (doc.activeElement as HTMLElement).blur()
+  if (focusFirst([...next, ...previous])) return
+  let region = element.closest<HTMLElement>('[data-slot="toast-viewport"]') ?? element
+  if (!own.viewport || !returnFocus(own.viewport, region)) (doc.activeElement as HTMLElement).blur()
 }
 
+const partType = 'remixcn:toast-part'
+type PartName = 'title' | 'description'
+
 /**
- * One toast: a non-modal dialog, or an alertdialog for high priority, named
- * by its title. It's focusable, Escape closes it, and a swipe toward an
- * allowed direction dismisses it. Limited and closing toasts can't be used.
+ * A part tells its toast it's there, or asks it to close. It bubbles to the
+ * nearest toast.item(), which takes it.
  */
-export function Toast(handle: Handle<ToastProps, ToastContext>) {
-  let element: HTMLElement | undefined
+class ToastPartEvent extends Event {
+  readonly part: PartName | 'close'
+  readonly element: HTMLElement | null
+  readonly until: AbortSignal | null
+
+  constructor(part: PartName | 'close', element: HTMLElement | null = null, until: AbortSignal | null = null) {
+    super(partType, { bubbles: true })
+    this.part = part
+    this.element = element
+    this.until = until
+  }
+}
+
+const itemRole = createMixin<HTMLElement, [toast: ToastObject<any>, options: ToastItemOptions]>((handle) => {
+  let lifetime = handle.signal
+  let element: HTMLElement | null = null
+  let current: ToastObject<any>
+  let options: ToastItemOptions = {}
+  let manager: ToastManager<any>
+  let attachment: { id: string; manager: ToastManager<any>; controller: AbortController } | null = null
   let exiting: string | undefined
   let swipedTo: ToastSwipeDirection | undefined
   // Set once focus has left a closing toast: it then turns inert for the rest of its exit.
   let handedOff = false
-  let drag: { x: number; y: number; pointerId: number; directions: ToastSwipeDirection[] } | undefined
+  let allowed: ToastSwipeDirection[] = []
+  let parts: Partial<Record<PartName, HTMLElement>> = {}
+  let announced: number | undefined
+  let announcing = false
+
+  let update = () => {
+    if (!lifetime.aborted && element) void handle.update()
+  }
+
+  function attach() {
+    if (attachment && (attachment.id !== current.id || attachment.manager !== manager || !element)) {
+      attachment.controller.abort()
+      attachment = null
+    }
+    if (attachment || !element) return
+    attachment = { id: current.id, manager, controller: new AbortController() }
+    internals.get(manager)!.attach(current.id, element, attachment.controller.signal)
+  }
+
+  // Waits until every part that rendered with the toast has joined, so its text is announced once.
+  function scheduleAnnouncement() {
+    if (announcing) return
+    announcing = true
+    queueMicrotask(() => {
+      announcing = false
+      announce()
+    })
+  }
+
+  function announce() {
+    let link = internals.get(manager)?.viewport
+    if (!element || !link || current.transitionStatus === 'ending' || announced === current.announcement) return
+    let phrases = [parts.title, parts.description].flatMap((part) => (part ? [spokenText(part)] : [])).filter(Boolean)
+    if (phrases.length === 0) return
+    announced = current.announcement
+    link.announce(current.id, current.announcement, phrases, current.priority === 'high')
+  }
 
   function setMovement(x: number, y: number) {
     element?.style.setProperty('--toast-swipe-movement-x', `${x}px`)
     element?.style.setProperty('--toast-swipe-movement-y', `${y}px`)
   }
 
-  function endDrag() {
-    drag = undefined
-    element?.removeAttribute('data-swiping')
+  // Movement toward a direction that doesn't dismiss is damped.
+  function follow(dx: number, dy: number) {
+    let x = allowed.includes(dx < 0 ? 'left' : 'right') ? dx : dx * 0.2
+    let y = allowed.includes(dy < 0 ? 'up' : 'down') ? dy : dy * 0.2
+    setMovement(x, y)
   }
 
-  return () => {
-    let store = useStore(handle, 'Toast')
-    let viewport = handle.context.get(ToastViewport) as ViewportContext | undefined
-    let { toast: item, swipeDirection, dismissible = true, mix, ...props } = handle.props
+  let listening: AbortController | null = null
+
+  handle.addEventListener('insert', (event) => {
+    let node = event.node
+    element = node
+    attach()
+    listening?.abort()
+    listening = new AbortController()
+    let { signal } = listening
+    let observer = new ResizeObserver(() => {
+      if (!node.hasAttribute('data-ending-style')) internals.get(manager)?.setHeight(current.id, naturalHeight(node))
+    })
+    observer.observe(node)
+    signal.addEventListener('abort', () => observer.disconnect())
+    node.addEventListener(
+      partType,
+      (partEvent) => {
+        let { part, element: partElement, until } = partEvent as ToastPartEvent
+        partEvent.stopPropagation()
+        if (part === 'close') {
+          if (current.transitionStatus !== 'ending') manager.close(current.id)
+          return
+        }
+        if (!partElement || !until || until.aborted) return
+        parts[part] = partElement
+        until.addEventListener('abort', () => {
+          if (parts[part] !== partElement) return
+          delete parts[part]
+          update()
+        })
+        update()
+        scheduleAnnouncement()
+      },
+      { signal },
+    )
+  })
+
+  handle.addEventListener('remove', () => {
+    listening?.abort()
+    listening = null
+    element = null
+    attach()
+  })
+
+  return (item, nextOptions, props) => {
+    current = item
+    options = nextOptions
+    manager = managerOf(item, 'toast.item()')
+    let own = internals.get(manager)!
+    let { swipeDirection, dismissible = true } = options
     let ending = item.transitionStatus === 'ending'
-    let layout = store.layout().get(item.id) ?? { index: 0, offsetY: 0 }
-    let height = store.height(item.id)
-    let expanded = viewport?.expanded ?? false
-    let titleId = `${handle.id}-title`
-    let descriptionId = `${handle.id}-description`
+    let layout = manager.layout().get(item.id) ?? { index: 0, offsetY: 0 }
+    let height = manager.height(item.id)
+    let expanded = Boolean(own.viewport?.expanded) || manager.expanded
     let high = item.priority === 'high'
-    handle.context.set({ toast: item, store, titleId, descriptionId, front: layout.index === 0, expanded })
 
     if (!ending) {
       exiting = undefined
@@ -988,34 +1107,35 @@ export function Toast(handle: Handle<ToastProps, ToastContext>) {
     } else if (exiting !== item.id) {
       exiting = item.id
       let id = item.id
+      let owner = manager
       handle.queueTask(() => {
         if (!element) return
         let node = element
         // Move focus first: an element that turns inert while it has focus drops it to the page.
-        moveFocusOut(node, store)
+        moveFocusOut(node, owner)
         handedOff = true
-        void handle.update()
+        update()
         // Wait for the exit transitions. Reduced motion has none, so the toast leaves at once.
         void Promise.allSettled(node.getAnimations().map((animation) => animation.finished)).then(() => {
-          if (
-            node.isConnected &&
-            store.toasts.some((toast) => toast.id === id && toast.transitionStatus === 'ending')
-          ) {
-            store.remove(id)
+          if (node.isConnected && owner.items.some((toast) => toast.id === id && toast.transitionStatus === 'ending')) {
+            owner.remove(id)
           }
         })
       })
     }
 
     handle.queueTask(() => {
-      if (element && !ending) store.setHeight(item.id, naturalHeight(element))
+      attach()
+      if (element && !ending) own.setHeight(item.id, naturalHeight(element))
+      scheduleAnnouncement()
     })
 
     let directions = swipeDirection === undefined ? undefined : [swipeDirection].flat()
+    let title = parts.title?.isConnected ? parts.title : undefined
+    let description = parts.description?.isConnected ? parts.description : undefined
 
     return (
-      <div
-        data-slot="toast"
+      <handle.element
         data-type={item.type}
         data-priority={high ? 'high' : 'low'}
         data-front={layout.index === 0 ? '' : undefined}
@@ -1023,94 +1143,76 @@ export function Toast(handle: Handle<ToastProps, ToastContext>) {
         data-limited={item.limited ? '' : undefined}
         data-ending-style={ending ? '' : undefined}
         data-swipe-direction={ending ? swipedTo : undefined}
-        role={high ? 'alertdialog' : 'dialog'}
         aria-modal="false"
-        aria-labelledby={item.title != null ? titleId : item.description != null ? descriptionId : undefined}
-        aria-describedby={item.title != null && item.description != null ? descriptionId : undefined}
-        tabIndex={0}
+        aria-labelledby={(title ?? description)?.id || undefined}
+        aria-describedby={title && description ? description.id || undefined : undefined}
         inert={item.limited || (ending && handedOff)}
-        {...props}
-        style={
-          {
-            '--toast-index': String(layout.index),
-            '--toast-offset-y': `${layout.offsetY}px`,
-            '--toast-height': height === undefined ? null : `${height}px`,
-          } as Props<'div'>['style']
-        }
+        style={withProperties(props.style, {
+          '--toast-index': String(layout.index),
+          '--toast-offset-y': `${layout.offsetY}px`,
+          '--toast-height': height === undefined ? null : `${height}px`,
+        })}
         mix={[
-          toastStyles,
-          mix,
-          ref((node, signal) => {
-            element = node
-            store.attach(item.id, node, signal)
-            let observer = new ResizeObserver(() => {
-              if (!node.hasAttribute('data-ending-style')) store.setHeight(item.id, naturalHeight(node))
-            })
-            observer.observe(node)
-            signal.addEventListener('abort', () => observer.disconnect())
+          attrs({ 'data-slot': 'toast', role: high ? 'alertdialog' : 'dialog', tabIndex: 0 }),
+          drag({
+            disabled: !dismissible || ending,
+            canStart: (press) => {
+              if ((press.target as Element).closest(swipeIgnore)) return false
+              if (!element) return false
+              allowed = directions ?? defaultSwipeDirections(own.viewport?.position ?? 'bottom-end', element)
+              return allowed.length > 0
+            },
           }),
-          on('keydown', (event) => {
-            if (event.key !== 'Escape' || event.defaultPrevented || !dismissible || ending) return
-            event.preventDefault()
-            store.close(item.id)
+          on(dragStartType, (event) => {
+            event.currentTarget.setAttribute('data-swiping', '')
+            follow(event.deltaX, event.deltaY)
           }),
-          on('pointerdown', (event) => {
-            if (!dismissible || ending || !event.isPrimary || event.button !== 0) return
-            if ((event.target as Element).closest(swipeIgnore)) return
-            let node = event.currentTarget
-            let allowed = directions ?? defaultSwipeDirections(viewport?.position ?? 'bottom-end', node)
-            if (allowed.length === 0) return
-            drag = { x: event.clientX, y: event.clientY, pointerId: event.pointerId, directions: allowed }
-            try {
-              node.setPointerCapture(event.pointerId)
-            } catch {
-              // A synthetic pointer can't be captured. The drag still follows its events.
-            }
-          }),
-          on('pointermove', (event) => {
-            if (!drag || event.pointerId !== drag.pointerId) return
-            let dx = event.clientX - drag.x
-            let dy = event.clientY - drag.y
-            // Movement toward a direction that doesn't dismiss is damped.
-            let x = drag.directions.includes(dx < 0 ? 'left' : 'right') ? dx : dx * 0.2
-            let y = drag.directions.includes(dy < 0 ? 'up' : 'down') ? dy : dy * 0.2
-            if (Math.abs(dx) + Math.abs(dy) > 1) element?.setAttribute('data-swiping', '')
-            setMovement(x, y)
-          }),
-          on('pointerup', (event) => {
-            if (!drag || event.pointerId !== drag.pointerId) return
-            let dx = event.clientX - drag.x
-            let dy = event.clientY - drag.y
+          on(dragMoveType, (event) => follow(event.deltaX, event.deltaY)),
+          on(dragEndType, (event) => {
+            event.currentTarget.removeAttribute('data-swiping')
+            let { deltaX: dx, deltaY: dy } = event
             let horizontal = Math.abs(dx) >= Math.abs(dy)
             let direction: ToastSwipeDirection = horizontal ? (dx < 0 ? 'left' : 'right') : dy < 0 ? 'up' : 'down'
             let distance = horizontal ? Math.abs(dx) : Math.abs(dy)
-            let dismissed = drag.directions.includes(direction) && distance >= swipeThreshold
-            endDrag()
-            if (dismissed) {
+            if (allowed.includes(direction) && distance >= swipeThreshold) {
               swipedTo = direction
-              store.close(item.id)
+              manager.close(current.id)
             } else {
               setMovement(0, 0)
             }
           }),
-          on('pointercancel', () => {
-            if (!drag) return
-            endDrag()
+          on(dragCancelType, (event) => {
+            event.currentTarget.removeAttribute('data-swiping')
             setMovement(0, 0)
+          }),
+          on('keydown', (event) => {
+            let closing = current.transitionStatus === 'ending'
+            if (event.key !== 'Escape' || event.defaultPrevented || options.dismissible === false || closing) return
+            event.preventDefault()
+            manager.close(current.id)
           }),
         ]}
       />
     )
   }
+})
+
+/**
+ * Makes your element one toast of a manager's items: a non-modal dialog, or an
+ * alertdialog for high priority, named by its toast.title(). It's focusable,
+ * Escape closes it, and a swipe toward an allowed direction dismisses it. A
+ * closing toast stays until its exit ends, then leaves the manager's items.
+ * Limited and closing toasts can't be used. Key it by the toast's id.
+ */
+function item(toast: ToastObject<any>, options: ToastItemOptions = {}): MixInput<HTMLElement> {
+  return [itemRule, itemRole(toast, options)]
 }
 
-function useToast(handle: Handle<any, any>, part: string): ToastContext {
-  let context = handle.context.get(Toast) as ToastContext | undefined
-  if (!context) throw new Error(`${part} must be inside a Toast.`)
-  return context
-}
+// Each styled role returns its rule first, so a css() you mix in after it wins.
+const slot = (name: string) =>
+  createMixin<HTMLElement>((handle) => () => <handle.element mix={attrs({ 'data-slot': name })} />)
 
-const contentStyles = css(
+const contentRule = css(
   mergeStyles({
     display: 'flex',
     // On a narrow screen or with large text, the buttons wrap below the text.
@@ -1124,96 +1226,74 @@ const contentStyles = css(
     transitionProperty: 'opacity',
     transitionDuration: 'calc(var(--duration-normal) * 1.25)',
     transitionTimingFunction: stackEase,
-    '&[data-behind]': { opacity: 0 },
+    // Behind the front toast of a closed stack, the content fades out.
+    ':where([data-slot="toast"]:not([data-front]):not([data-expanded])) > &': { opacity: 0 },
   }),
 )
+const contentRole = slot('toast-content')
 
 /** Lays out a toast's icon, text and buttons in a row. Behind the front toast of a closed stack it fades out. */
-export function ToastContent(handle: Handle<Props<'div'>>) {
-  return () => {
-    let { front, expanded } = useToast(handle, 'ToastContent')
-    let { mix, ...props } = handle.props
-    return (
-      <div
-        data-slot="toast-content"
-        data-behind={!front && !expanded ? '' : undefined}
-        data-expanded={expanded ? '' : undefined}
-        {...props}
-        mix={[contentStyles, mix]}
+function content(): MixInput<HTMLElement> {
+  return [contentRule, contentRole()]
+}
+
+export interface ToastPartOptions {
+  /** The toast's type, such as its item's type, which the part writes as data-type for your styles. */
+  type?: string
+}
+
+// A title or description joins its toast once it's in the page, until it's removed.
+const partRole = (part: PartName) =>
+  createMixin<HTMLElement, [options: ToastPartOptions]>((handle) => {
+    let joined: AbortController | null = null
+    handle.addEventListener('insert', (event) => {
+      let node = event.node
+      handle.queueTask(() => {
+        joined?.abort()
+        joined = new AbortController()
+        node.dispatchEvent(new ToastPartEvent(part, node, joined.signal))
+      })
+    })
+    handle.addEventListener('remove', () => {
+      joined?.abort()
+      joined = null
+    })
+    return (options) => (
+      <handle.element
+        data-type={options.type}
+        mix={attrs({ id: `${handle.id}-${part}`, 'data-slot': `toast-${part}` })}
       />
     )
-  }
+  })
+
+const titleRule = css({ ...text('sm'), margin: 0, fontWeight: 500, overflowWrap: 'anywhere' })
+const titleRole = partRole('title')
+
+/** Makes your heading its toast's name. Its text is announced with the description. */
+function title(options: ToastPartOptions = {}): MixInput<HTMLElement> {
+  return [titleRule, titleRole(options)]
 }
 
-const titleStyles = css({ ...text('sm'), margin: 0, fontWeight: 500, overflowWrap: 'anywhere' })
+const descriptionRule = css({ ...text('sm'), margin: 0, color: 'var(--muted-foreground)', overflowWrap: 'anywhere' })
+const descriptionRole = partRole('description')
 
-/** The toast's title, which names it. Renders the toast's title unless you give children, and nothing without either. */
-export function ToastTitle(handle: Handle<Props<'h2'>>) {
-  return () => {
-    let { toast: item, titleId } = useToast(handle, 'ToastTitle')
-    let { children, mix, ...props } = handle.props
-    let content = children ?? item.title
-    if (content == null) return null
-    return (
-      <h2 id={titleId} data-slot="toast-title" data-type={item.type} {...props} mix={[titleStyles, mix]}>
-        {content}
-      </h2>
-    )
-  }
+/** Makes your paragraph its toast's description. It names a toast without a title. */
+function description(options: ToastPartOptions = {}): MixInput<HTMLElement> {
+  return [descriptionRule, descriptionRole(options)]
 }
 
-const descriptionStyles = css({ ...text('sm'), margin: 0, color: 'var(--muted-foreground)', overflowWrap: 'anywhere' })
+const actionRule = css({ flexShrink: 0 })
+// The part's own slot wins over button()'s default, whatever order the mix lists them in.
+const actionRole = createMixin<HTMLElement, [options: ToastPartOptions]>((handle) => (options) => (
+  <handle.element data-slot="toast-action" data-type={options.type} />
+))
 
-/** The toast's description. Renders the toast's description unless you give children, and nothing without either. */
-export function ToastDescription(handle: Handle<Props<'p'>>) {
-  return () => {
-    let { toast: item, descriptionId } = useToast(handle, 'ToastDescription')
-    let { children, mix, ...props } = handle.props
-    let content = children ?? item.description
-    if (content == null) return null
-    return (
-      <p
-        id={descriptionId}
-        data-slot="toast-description"
-        data-type={item.type}
-        {...props}
-        mix={[descriptionStyles, mix]}
-      >
-        {content}
-      </p>
-    )
-  }
+/** Marks your button as the toast's action, which doesn't shrink. Your on('click') says what it does. Mix button() in for its look. */
+function action(options: ToastPartOptions = {}): MixInput<HTMLElement> {
+  return [actionRule, actionRole(options)]
 }
 
-const actionStyles = css({ flexShrink: 0 })
-
-/**
- * The toast's action button: an outline Button with the toast's actionProps.
- * Their children win over yours, as in Base UI. It renders nothing without a
- * label, and runs only your click handlers, when someone activates it.
- */
-export function ToastAction(handle: Handle<Props<'button'>>) {
-  return () => {
-    let { toast: item } = useToast(handle, 'ToastAction')
-    let { mix: actionMix, children: actionChildren, ...action } = item.actionProps ?? {}
-    let { mix, children, ...props } = handle.props
-    let label = actionChildren ?? children
-    if (label == null) return null
-    return (
-      <button
-        data-slot="toast-action"
-        data-type={item.type}
-        {...props}
-        {...action}
-        mix={[button({ variant: 'outline', size: 'sm' }), actionStyles, mix, actionMix]}
-      >
-        {label}
-      </button>
-    )
-  }
-}
-
-const closeStyles = css({
+const closeRule = css({
   position: 'relative',
   flexShrink: 0,
   color: 'var(--muted-foreground)',
@@ -1222,33 +1302,29 @@ const closeStyles = css({
   '&::after': { content: '""', position: 'absolute', inset: '-0.5rem' },
 })
 
-/** Closes its toast. A ghost icon Button named Close toast, with an X unless you give children. */
-export function ToastClose(handle: Handle<Props<'button'>>) {
-  return () => {
-    let { toast: item, store } = useToast(handle, 'ToastClose')
-    let { mix, children, ...props } = handle.props
-    return (
-      <button
-        data-slot="toast-close"
-        data-type={item.type}
-        aria-label="Close toast"
-        {...props}
-        mix={[
-          button({ variant: 'ghost', size: 'icon-sm' }),
-          closeStyles,
-          mix,
-          on('click', (event) => {
-            if (!event.defaultPrevented) store.close(item.id)
-          }),
-        ]}
-      >
-        {children ?? <XIcon />}
-      </button>
-    )
-  }
+const closeRole = createMixin<HTMLButtonElement, [options: ToastPartOptions]>((handle) => (options) => (
+  <handle.element
+    type="button"
+    data-slot="toast-close"
+    data-type={options.type}
+    mix={[
+      on('click', (event) => {
+        if (!event.defaultPrevented) event.currentTarget.dispatchEvent(new ToastPartEvent('close'))
+      }),
+    ]}
+  />
+))
+
+/**
+ * Makes your button close its toast, unless your click handler calls
+ * preventDefault(). Write its name, such as aria-label="Close toast", and mix
+ * button({ variant: 'ghost', size: 'icon-sm' }) in for shadcn's look.
+ */
+function close(options: ToastPartOptions = {}): MixInput<HTMLButtonElement> {
+  return [closeRule, closeRole(options)]
 }
 
-const iconStyles = css({
+const iconRule = css({
   display: 'inline-flex',
   flexShrink: 0,
   '& svg': { width: '1rem', height: '1rem', pointerEvents: 'none' },
@@ -1261,6 +1337,27 @@ const iconStyles = css({
   '@keyframes remixcn-toast-spin': { to: { transform: 'rotate(360deg)' } },
 })
 
+const iconRole = createMixin<HTMLElement, [options: ToastPartOptions]>((handle) => (options) => (
+  <handle.element data-type={options.type} mix={attrs({ 'data-slot': 'toast-icon', 'aria-hidden': 'true' })} />
+))
+
+/** Holds a toast's status icon, hidden from assistive technology, since the text says the same. Its type error draws it in the destructive color, and loading spins it. */
+function icon(options: ToastPartOptions = {}): MixInput<HTMLElement> {
+  return [iconRule, iconRole(options)]
+}
+
+/** Toast's role mixins: the viewport, each toast, and its parts. */
+export const toast = {
+  viewport,
+  item,
+  content,
+  title,
+  description,
+  action,
+  close,
+  icon,
+}
+
 const typeIcons: Record<ToastType, () => RemixNode> = {
   success: () => <CircleCheckIcon />,
   info: () => <InfoIcon />,
@@ -1269,21 +1366,7 @@ const typeIcons: Record<ToastType, () => RemixNode> = {
   loading: () => <LoaderIcon />,
 }
 
-/** The icon of a known toast type, hidden from assistive technology. Renders nothing for other types. */
-export function ToastIcon(handle: Handle<{ type?: string }>) {
-  return () => {
-    let { type } = handle.props
-    let icon = type && (toastTypes as readonly string[]).includes(type) ? typeIcons[type as ToastType]() : null
-    if (!icon) return null
-    return (
-      <span data-slot="toast-icon" data-type={type} mix={iconStyles}>
-        {icon}
-      </span>
-    )
-  }
-}
-
-const textColumnStyles = css({
+const textColumnRule = css({
   display: 'flex',
   flex: '1 1 7rem',
   minWidth: 0,
@@ -1291,7 +1374,7 @@ const textColumnStyles = css({
   gap: space(1),
 })
 // Keeps the buttons together at the end, also when they wrap below the text.
-const buttonsStyles = css({
+const buttonsRule = css({
   display: 'flex',
   flexWrap: 'wrap',
   justifyContent: 'flex-end',
@@ -1301,27 +1384,8 @@ const buttonsStyles = css({
   marginInlineStart: 'auto',
 })
 
-/** Renders every toast of its provider with the default parts. Put it in a ToastViewport, which renders it again on every change. */
-export function ToastList(handle: Handle<{ closeLabel?: string }>) {
-  return () => {
-    let store = useStore(handle, 'ToastList')
-    return store.toasts.map((item) => (
-      <Toast key={item.id} toast={item}>
-        <ToastContent>
-          <ToastIcon type={item.type} />
-          <div mix={textColumnStyles}>
-            <ToastTitle />
-            <ToastDescription />
-          </div>
-          <div mix={buttonsStyles}>
-            <ToastAction />
-            <ToastClose aria-label={handle.props.closeLabel ?? 'Close toast'} />
-          </div>
-        </ToastContent>
-      </Toast>
-    ))
-  }
-}
+/** The manager the Toaster shows: call toastManager.add() from browser code to show a toast in it. */
+export const toastManager: ToastManager = createToastManager()
 
 export interface ToasterProps {
   position?: ToastPosition
@@ -1340,19 +1404,62 @@ export interface ToasterProps {
 }
 
 /**
- * Shows the toasts of the toast manager: a client entry with a ToastProvider,
- * a ToastViewport and a ToastList. Render it once, at the end of <body>, and
- * call toast.add() from browser code.
+ * Shows the toasts of toastManager in a viewport, each with its icon, title,
+ * description, action and close button. Render it once, at the end of
+ * <body>, and call toastManager.add() from browser code. Its props
+ * serialize, so it's a client entry of its own.
  */
 export const Toaster = clientEntry(import.meta.url, function Toaster(handle: Handle<ToasterProps>) {
+  let lifetime = handle.signal
+  let subscribed = false
+
   return () => {
-    let { timeout, limit, closeLabel, ...viewport } = handle.props
+    let { timeout = 5000, limit = 3, closeLabel = 'Close toast', ...viewportOptions } = handle.props
+    // Tasks run only in the browser, so the server never changes the shared
+    // manager or keeps a listener on it between requests.
+    handle.queueTask(() => {
+      toastManager.configure({ timeout, limit })
+      if (subscribed) return
+      subscribed = true
+      toastManager.addEventListener('change', () => void handle.update(), { signal: lifetime })
+    })
+
     return (
-      <ToastProvider toastManager={toast} timeout={timeout} limit={limit}>
-        <ToastViewport {...viewport}>
-          <ToastList closeLabel={closeLabel} />
-        </ToastViewport>
-      </ToastProvider>
+      <section mix={toast.viewport({ manager: toastManager, ...viewportOptions })}>
+        {toastManager.items.map((item) => {
+          let { children: actionLabel, mix: actionMix, ...actionProps } = item.actionProps ?? {}
+          let typeIcon = item.type && item.type in typeIcons ? typeIcons[item.type as ToastType]() : null
+          return (
+            <div key={item.id} mix={toast.item(item)}>
+              <div mix={toast.content()}>
+                {typeIcon ? <span mix={toast.icon({ type: item.type })}>{typeIcon}</span> : null}
+                <div mix={textColumnRule}>
+                  {item.title != null ? <h2 mix={toast.title({ type: item.type })}>{item.title}</h2> : null}
+                  {item.description != null ? (
+                    <p mix={toast.description({ type: item.type })}>{item.description}</p>
+                  ) : null}
+                </div>
+                <div mix={buttonsRule}>
+                  {actionLabel != null ? (
+                    <button
+                      {...actionProps}
+                      mix={[button({ variant: 'outline', size: 'sm' }), toast.action({ type: item.type }), actionMix]}
+                    >
+                      {actionLabel}
+                    </button>
+                  ) : null}
+                  <button
+                    aria-label={closeLabel}
+                    mix={[button({ variant: 'ghost', size: 'icon-sm' }), toast.close({ type: item.type })]}
+                  >
+                    <XIcon />
+                  </button>
+                </div>
+              </div>
+            </div>
+          )
+        })}
+      </section>
     )
   }
 })

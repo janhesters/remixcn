@@ -5,12 +5,13 @@
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
+import { CircleCheckIcon, XIcon } from '#remixcn/lib/icons.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import { ToastList, ToastProvider, ToastViewport, toast } from '#remixcn/ui/toast.tsx'
-import type { ToastStore } from '#remixcn/ui/toast.tsx'
+import { createToastManager, toast, toastManager } from '#remixcn/ui/toast.tsx'
 
-// Each example shows toasts in the page's <Toaster />, through the shared
-// toast manager. Render <Toaster /> once, at the end of <body>.
+// Most examples show toasts in the page's <Toaster />, through toastManager.
+// Render <Toaster /> once, at the end of <body>. The last two render their
+// own viewport and toasts with the toast mixins.
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const rowStyles = css({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: space(2) })
@@ -26,10 +27,10 @@ export const ToastBasic = clientEntry(import.meta.url, function ToastBasic() {
       mix={[
         button({ variant: 'outline' }),
         on('click', () => {
-          let id = toast.add({
+          let id = toastManager.add({
             title: 'Event created',
             description: 'Sunday, December 3 at 9:00 AM',
-            actionProps: { children: 'Undo', mix: [on('click', () => toast.close(id))] },
+            actionProps: { children: 'Undo', mix: [on('click', () => toastManager.close(id))] },
           })
         }),
       ]}
@@ -55,7 +56,10 @@ export const ToastTypes = clientEntry(import.meta.url, function ToastTypes() {
   return () => (
     <div mix={rowStyles}>
       {typeExamples.map(({ label, options }) => (
-        <button key={label} mix={[button({ variant: 'outline' }), on('click', () => void toast.add({ ...options }))]}>
+        <button
+          key={label}
+          mix={[button({ variant: 'outline' }), on('click', () => void toastManager.add({ ...options }))]}
+        >
           {label}
         </button>
       ))}
@@ -77,7 +81,7 @@ export const ToastPromise = clientEntry(
               if (fail) throw new Error('The calendar did not answer.')
               return { name: 'Event' }
             })
-            toast
+            toastManager
               .promise(task, {
                 loading: 'Creating event…',
                 success: (data) => `${data.name} created.`,
@@ -101,15 +105,15 @@ export const ToastWithAction = clientEntry(import.meta.url, function ToastWithAc
       mix={[
         button({ variant: 'outline' }),
         on('click', () => {
-          let id = toast.add({
+          let id = toastManager.add({
             title: 'Invoice archived',
             description: 'INV-0042 moved to the archive.',
             actionProps: {
               children: 'Undo',
               mix: [
                 on('click', () => {
-                  toast.close(id)
-                  toast.add({ description: 'INV-0042 is back in your invoices.' })
+                  toastManager.close(id)
+                  toastManager.add({ description: 'INV-0042 is back in your invoices.' })
                 }),
               ],
             },
@@ -132,13 +136,13 @@ export const ToastPersistent = clientEntry(import.meta.url, function ToastPersis
       mix={[
         button({ variant: 'outline' }),
         on('click', () => {
-          let id = toast.add({
+          let id = toastManager.add({
             type: 'error',
             priority: 'high',
             timeout: 0,
             title: 'Card declined',
             description: 'The payment for INV-0040 failed. Nothing was charged.',
-            actionProps: { children: 'Retry', mix: [on('click', () => toast.close(id))] },
+            actionProps: { children: 'Retry', mix: [on('click', () => toastManager.close(id))] },
           })
         }),
       ]}
@@ -157,7 +161,7 @@ export const ToastDeduplicated = clientEntry(import.meta.url, function ToastDedu
         button({ variant: 'outline' }),
         on('click', () => {
           copies++
-          toast.add({
+          toastManager.add({
             id: `${handle.id}-copied`,
             title: 'Payment link copied',
             description: `Copied ${copies === 1 ? 'once' : `${copies} times`}.`,
@@ -172,72 +176,124 @@ export const ToastDeduplicated = clientEntry(import.meta.url, function ToastDedu
 
 /** Closes every open toast. */
 export const ToastCloseAll = clientEntry(import.meta.url, function ToastCloseAll() {
-  return () => <button mix={[button({ variant: 'ghost' }), on('click', () => toast.close())]}>Dismiss all</button>
-})
-
-/**
- * A provider of its own, with a viewport at the bottom start: its toasts stay
- * apart from the page's Toaster. Its descendants reach it through context,
- * without a manager.
- */
-export const ToastOwnProvider = clientEntry(import.meta.url, function ToastOwnProvider() {
   return () => (
-    <ToastProvider timeout={4000}>
-      <AddDraftSaved />
-      <ToastViewport position="bottom-start" label="Editor notifications" hotkey={['altKey', 'KeyE']}>
-        <ToastList />
-      </ToastViewport>
-    </ToastProvider>
+    <button mix={[button({ variant: 'ghost' }), on('click', () => toastManager.close())]}>Dismiss all</button>
   )
 })
 
-function AddDraftSaved(handle: Handle) {
-  return () => (
-    <button
-      mix={[
-        button({ variant: 'outline' }),
-        on('click', () => {
-          let store = handle.context.get(ToastProvider) as ToastStore
-          store.add({ type: 'success', title: 'Draft saved', description: 'Only this editor shows it.' })
-        }),
-      ]}
-    >
-      Save draft
-    </button>
-  )
+const ownStyles = {
+  text: css({ display: 'flex', flex: '1 1 7rem', minWidth: 0, flexDirection: 'column', gap: space(1) }),
+  buttons: css({ display: 'flex', alignItems: 'center', gap: space(2), marginInlineStart: 'auto' }),
 }
 
-/** In right-to-left text the viewport's start is on the right, and the parts mirror. */
-export const ToastRightToLeft = clientEntry(import.meta.url, function ToastRightToLeft() {
+/**
+ * A viewport of its own at the bottom start, with its own manager: its toasts
+ * stay apart from the page's Toaster. The component subscribes to the
+ * manager, and renders its toasts on its own elements with the toast mixins.
+ */
+export const ToastOwnViewport = clientEntry(import.meta.url, function ToastOwnViewport(handle: Handle) {
+  let toasts = createToastManager({ timeout: 4000 })
+  toasts.addEventListener('change', () => void handle.update(), { signal: handle.signal })
+
   return () => (
-    <div dir="rtl" lang="ar">
-      <ToastProvider>
-        <AddArabicToast />
-        <ToastViewport position="top-start" label="الإشعارات" hotkey={['altKey', 'KeyR']}>
-          <ToastList closeLabel="إغلاق" />
-        </ToastViewport>
-      </ToastProvider>
+    <div>
+      <button
+        mix={[
+          button({ variant: 'outline' }),
+          on('click', () => {
+            toasts.add({ type: 'success', title: 'Draft saved', description: 'Only this editor shows it.' })
+          }),
+        ]}
+      >
+        Save draft
+      </button>
+      <section
+        mix={toast.viewport({
+          manager: toasts,
+          position: 'bottom-start',
+          label: 'Editor notifications',
+          hotkey: ['altKey', 'KeyE'],
+        })}
+      >
+        {toasts.items.map((item) => (
+          <article key={item.id} mix={toast.item(item)}>
+            <div mix={toast.content()}>
+              <span mix={toast.icon({ type: item.type })}>
+                <CircleCheckIcon />
+              </span>
+              <div mix={ownStyles.text}>
+                <h2 mix={toast.title({ type: item.type })}>{item.title}</h2>
+                <p mix={toast.description({ type: item.type })}>{item.description}</p>
+              </div>
+              <button
+                aria-label="Close toast"
+                mix={[button({ variant: 'ghost', size: 'icon-sm' }), toast.close({ type: item.type })]}
+              >
+                <XIcon />
+              </button>
+            </div>
+          </article>
+        ))}
+      </section>
     </div>
   )
 })
 
-function AddArabicToast(handle: Handle) {
+/** In right-to-left text the viewport's start is on the right, and the parts mirror. */
+export const ToastRightToLeft = clientEntry(import.meta.url, function ToastRightToLeft(handle: Handle) {
+  let toasts = createToastManager()
+  toasts.addEventListener('change', () => void handle.update(), { signal: handle.signal })
+
   return () => (
-    <button
-      mix={[
-        button({ variant: 'outline' }),
-        on('click', () => {
-          let store = handle.context.get(ToastProvider) as ToastStore
-          store.add({
-            type: 'success',
-            title: 'تم إرسال الفاتورة',
-            description: 'أُرسلت الفاتورة INV-0042 إلى Acme Labs.',
-            actionProps: { children: 'تراجع', mix: [on('click', () => store.close())] },
-          })
-        }),
-      ]}
-    >
-      إظهار إشعار
-    </button>
+    <div dir="rtl" lang="ar">
+      <button
+        mix={[
+          button({ variant: 'outline' }),
+          on('click', () => {
+            toasts.add({
+              type: 'success',
+              title: 'تم إرسال الفاتورة',
+              description: 'أُرسلت الفاتورة INV-0042 إلى Acme Labs.',
+            })
+          }),
+        ]}
+      >
+        إظهار إشعار
+      </button>
+      <section
+        mix={toast.viewport({ manager: toasts, position: 'top-start', label: 'الإشعارات', hotkey: ['altKey', 'KeyR'] })}
+      >
+        {toasts.items.map((item) => (
+          <article key={item.id} mix={toast.item(item)}>
+            <div mix={toast.content()}>
+              <span mix={toast.icon({ type: item.type })}>
+                <CircleCheckIcon />
+              </span>
+              <div mix={ownStyles.text}>
+                <h2 mix={toast.title({ type: item.type })}>{item.title}</h2>
+                <p mix={toast.description({ type: item.type })}>{item.description}</p>
+              </div>
+              <div mix={ownStyles.buttons}>
+                <button
+                  mix={[
+                    button({ variant: 'outline', size: 'sm' }),
+                    toast.action({ type: item.type }),
+                    on('click', () => toasts.close()),
+                  ]}
+                >
+                  تراجع
+                </button>
+                <button
+                  aria-label="إغلاق"
+                  mix={[button({ variant: 'ghost', size: 'icon-sm' }), toast.close({ type: item.type })]}
+                >
+                  <XIcon />
+                </button>
+              </div>
+            </div>
+          </article>
+        ))}
+      </section>
+    </div>
   )
-}
+})
