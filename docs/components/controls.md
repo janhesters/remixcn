@@ -9,12 +9,12 @@ Their sources are `registry/ui/checkbox.tsx`, `radio-group.tsx`, `switch.tsx`, `
 | Entry | Element | Works without JavaScript |
 | --- | --- | --- |
 | Checkbox | `<input type="checkbox">` | Yes, except the mixed state and `uncheckedValue`, and a read-only box stays a stand-in |
-| Radio Group | `<div role="radiogroup">` around `<input type="radio">` with one name | Yes, but a read-only group's radios stay stand-ins without arrow keys |
+| Radio Group | Your `<input type="radio">`s with one name and `radio()`, in your `<div role="radiogroup">` or `<fieldset>` with `radioGroup()` | Yes. A read-only group locks the radios that aren't checked until its script runs, and a controlled group follows its owner once its script runs |
 | Switch | `<input type="checkbox" role="switch">` | Yes, except `uncheckedValue`, and a read-only switch stays a stand-in |
 | Toggle | `<button type="button" aria-pressed="true|false">` | Renders its state, but changes it only in the browser |
 | Toggle Group | `<div role="group">` around toggle buttons | Renders its state, but changes it and moves focus only in the browser |
 
-Checkboxes, radios and switches are native form controls. Labels, Space, the radio arrow keys, `name`, `value`, `form`, `required`, `disabled`, form submission and form reset all come from the browser. Apart from `readOnly` and `uncheckedValue`, their components handle no events, so they need no client entry.
+Checkboxes, radios and switches are native form controls. Labels, Space, the radio arrow keys, `name`, `value`, `form`, `required`, `disabled`, form submission and form reset all come from the browser. Apart from `readOnly`, `uncheckedValue` and a controlled radio group's `value`, they handle no events, so they need no client entry.
 
 Toggle and Toggle Group handle clicks and keys, so they work once the browser runs them: inside a client entry of your app, as the examples are. They aren't client entries themselves, for two reasons found in `remix@3.0.0`:
 
@@ -25,13 +25,15 @@ Before the browser runs them, every toggle shows its server-rendered pressed sta
 
 The mixed state of a checkbox needs the browser too. HTML has an `indeterminate` property but no attribute, and ARIA in HTML forbids `aria-checked` on a native checkbox. So the server renders the checked value, and the box looks and is announced as checked or unchecked until the browser sets the property. That matches what the form submits.
 
-Browsers ignore the `readonly` attribute on checkboxes and radios, so `readOnly` is the components' own. In the browser, a read-only Checkbox or Switch cancels the click that a press, its label or Space sends, and each radio of a read-only Radio Group cancels its own and moves focus itself on the arrow keys, which would select the radio they reach. Each control listens on its own input, so a caller that stops the click or the key from bubbling can't skip it. The arrow keys move only to the group's radios that can take focus: they skip a disabled radio, also one in a disabled fieldset, and one that is hidden, not rendered or inside an inert subtree. The browser then puts the old state back and fires no `change` or `input` event. The control stays focusable, says `aria-readonly="true"` (on the group for a Radio Group, since radios can't) and `data-readonly`, and submits and resets as usual. That needs the browser to run the component, inside a client entry of your app. So the server renders a read-only control as a stand-in: a `<button type="button">` with the control's role, id, `hidden`, `inert`, `aria-checked`, `aria-readonly="true"`, `data-readonly` and look, which Tab reaches and its label names, but which has no state to change, and beside it, while it's checked and named, a hidden input with its name, its `value`, `defaultValue` or `on`, as the native control would send, and its `form`. In a Radio Group, the selected stand-in holds the Tab stop. When no enabled radio holds the selection, such as when the selected radio is disabled, hidden or inert, every enabled stand-in takes Tab, so the group stays reachable. A hidden or inert stand-in stays out of reach, as its radio would, and its hidden input still submits the selection. A hidden Checkbox, Switch or radio hides its whole control, with its check, thumb or dot, before and after the browser runs it. The group finds its radios among its children through host elements and fragments; when it can't see the selected one, such as inside another component, it gives every stand-in Tab too. Once the browser runs the component, the native control replaces the stand-in and takes the focus if the stand-in had it, and the hidden input goes, so the control is the one source of its state. Outside a client entry, a read-only control stays a stand-in: it takes focus, keeps its state and submits its value, but a Radio Group's arrow keys move nothing, and `required` checks nothing, since only the native control takes part in validation. Once the browser runs it, a required read-only control that is unchecked, or a required read-only group without a selection, keeps its form from submitting for as long as it stays read-only, since nothing can change it.
+Browsers ignore the `readonly` attribute on checkboxes and radios, so `readOnly` is the components' own. In the browser, a read-only Checkbox or Switch cancels the click that a press, its label or Space sends, and listens on its own input, so a caller that stops the click from bubbling can't skip it. The browser then puts the old state back and fires no `change` or `input` event. The control stays focusable, says `aria-readonly="true"` and `data-readonly`, and submits and resets as usual. That needs the browser to run the component, inside a client entry of your app. So the server renders a read-only control as a stand-in: a `<button type="button">` with the control's role, id, `hidden`, `inert`, `aria-checked`, `aria-readonly="true"`, `data-readonly` and look, which Tab reaches and its label names, but which has no state to change, and beside it, while it's checked and named, a hidden input with its name, its `value`, `defaultValue` or `on`, as the native control would send, and its `form`. A hidden or inert stand-in stays out of reach, as its control would. A hidden Checkbox or Switch hides its whole control, with its check or thumb, before and after the browser runs it. Once the browser runs the component, the native control replaces the stand-in and takes the focus if the stand-in had it, and the hidden input goes, so the control is the one source of its state. Outside a client entry, a read-only control stays a stand-in: it takes focus, keeps its state and submits its value, but `required` checks nothing, since only the native control takes part in validation. Once the browser runs it, a required read-only control that is unchecked keeps its form from submitting for as long as it stays read-only, since nothing can change it.
+
+A radio group is the element you render, so `radioGroup({ readOnly: true })` can't swap your radios for stand-ins. It says `aria-readonly="true"` and `data-readonly` on the group from the server's HTML on, and once its script runs, it cancels the click that a press, a label or Space sends one of its radios, and moves focus itself on the arrow keys, which would select the radio they reach, wrapping at the ends and mirrored in right-to-left text. Both listen while the event captures through the group, so a caller that stops it on a radio can't skip them. The arrow keys move only to the group's radios that can take focus: they skip a disabled radio, also one in a disabled fieldset, and one that is hidden, not rendered or inside an inert subtree. Before the script runs, and outside a client entry, nothing can cancel the browser's clicks and arrow keys, so pass `readOnly` to each radio too, as `radio({ readOnly: true })`. Until its script runs, a read-only radio that isn't checked renders `disabled` and `data-locked`, without the disabled look: no press, label or arrow key can select it, and the checked radio keeps the group's one Tab stop and submits the value as usual. Once the script runs, the radios render as you wrote them, and the group keeps the selection while focus moves through all of them. Outside a client entry the lock stays, as the controls page's Without a client entry form shows. When you disable the checked radio of a read-only group, no native radio can keep the other options in reach: an enabled one can take the selection before the script runs, and a disabled one takes no focus. So render each of those options as `<button type="button" role="radio" aria-checked="false">` with its `<label for>` and `radio()`, which gives it the radio's look. Each button keeps its name and its own Tab stop, and its press, label, Space, Enter and arrow keys change nothing; it submits nothing, and the disabled radio sends no value. The Without a client entry form's Plan group shows it. Check the value on the server too, as for any read-only field.
 
 A native checkbox submits nothing while it's unchecked, so a form action can't tell an unchecked box from a box the form never had. `uncheckedValue` on a Checkbox or Switch opts in to an off value, as Base UI's does: while the named control is unchecked, the form submits that value under its name, and while it's checked, its usual value, so the action gets exactly one entry either way. An empty string counts as a value. Without `uncheckedValue`, nothing changes. The control's state at the moment the form builds its data decides, whether a click, a reset, a controlled update or a script set it: the shared `registry/lib/unchecked-value.ts` helper adds the entry in the form's `formdata` event, which a submission and `new FormData(form)` both fire. It listens only while the control has an `uncheckedValue`, on the control's form and on the root of its tree, the document or a shadow root. It checks both again after each render, after each change in that tree that can move the control to another form, such as a control or form that moves or leaves the document or a changed `form` or `id` attribute, and whenever it sees a `formdata` event. So a form inside a shadow root or outside the document gets the entry, and so does a form that becomes the control's form without a render, such as one its `form` attribute names that appears later, or one the control moved into that then left the document. One limit remains: the helper learns of a new form owner from a `MutationObserver`, which reports changes only once the running script ends. So when a script moves the control into a form, takes that form out of the document and reads it with `new FormData(form)`, all in one go, that read gets no off entry. A form outside the document can't submit, so a submission never meets this. Read the form before you take it out of the document, or once the browser has reported the change, such as in a later task. Since the entry comes from the control's state when the form builds its data, an `input` or `change` handler that reads the form gets the new value once, as with any native control. A form gets the entry once, also when both listeners see it. The same rules apply as for the checked value: the entry goes to the control's form, also one its `form` attribute names, and a control that is disabled, also through a disabled fieldset, or has no name sends nothing. Other entries under the same name stay, and the off entry comes after the form's other entries. A submission that validation blocks sends nothing. The entry needs the component running in the browser, inside a client entry of your app; before that, an unchecked control sends nothing, as a native one does. A read-only control can't change, so its stand-in's hidden input sends the off value while it's unchecked, also outside a client entry. A stand-in takes no part in validation, so when a required read-only control with `uncheckedValue` is unchecked, the stand-in brings an unnamed, empty required text field that covers it unseen, takes no Tab stop and accepts no text, and the form doesn't submit, as with the native control. When the browser refuses the submit, it moves focus to that field and shows its message there; Space or any other key changes nothing, so every later submit is refused too, as long as the visible control stays unchecked. A box would have taken Space and turned valid.
 
 ## Composing
 
-Every part takes the props of its element and forwards them, with `mix`, to the native element the user interacts with: the input of a Checkbox, Switch or Radio Group Item, the `radiogroup` of a Radio Group, the button of a Toggle or Toggle Group Item, and the `group` of a Toggle Group. So the caller's `css()`, `on()`, `ref()` and other mixins act on that element.
+Every part takes the props of its element and forwards them, with `mix`, to the native element the user interacts with: the input of a Checkbox or Switch, the button of a Toggle or Toggle Group Item, and the `group` of a Toggle Group. So the caller's `css()`, `on()`, `ref()` and other mixins act on that element.
 
 Native events replace shadcn's change callbacks:
 
@@ -39,16 +41,20 @@ Native events replace shadcn's change callbacks:
 import { on } from 'remix/component'
 
 import { Checkbox } from './ui/checkbox.tsx'
-import { RadioGroup, RadioGroupItem } from './ui/radio-group.tsx'
+import { radio, radioGroup } from './ui/radio-group.tsx'
 import { Toggle, toggleChangeType } from './ui/toggle.tsx'
 import { ToggleGroup, ToggleGroupItem, toggleGroupChangeType } from './ui/toggle-group.tsx'
 
 <Checkbox mix={on('change', (event) => save(event.currentTarget.checked))} />
 
-<RadioGroup mix={on('change', (event) => choose((event.target as HTMLInputElement).value))}>
-  <RadioGroupItem value="monthly" />
-  <RadioGroupItem value="yearly" />
-</RadioGroup>
+<div
+  role="radiogroup"
+  aria-label="Billing period"
+  mix={[radioGroup(), on('change', (event) => choose((event.target as HTMLInputElement).value))]}
+>
+  <label><input type="radio" name="period" value="monthly" mix={radio()} /> Monthly</label>
+  <label><input type="radio" name="period" value="yearly" mix={radio()} /> Yearly</label>
+</div>
 
 <Toggle mix={on(toggleChangeType, (event) => setBold(event.pressed))} aria-label="Bold" />
 
@@ -60,7 +66,7 @@ import { ToggleGroup, ToggleGroupItem, toggleGroupChangeType } from './ui/toggle
 
 `ToggleChangeEvent` and `ToggleGroupChangeEvent` bubble, so an ancestor can listen too. Both are cancelable: `event.preventDefault()` keeps the current state of an uncontrolled toggle or group. A controlled one (`pressed`, `value`) changes only when its owner renders the new value.
 
-A controlled checkbox, switch or radio group (`checked`, `value`) works the same way: its owner reads the `change` event and renders the new value. When the owner keeps the old value, Remix puts a controlled checkbox or switch back, and the radio group checks the radio of its value again. A form reset restores the defaults (`defaultChecked`, `defaultValue`), so a form with controlled controls listens to its `reset` event.
+A controlled checkbox, switch or radio group (`checked`, and for the group also `radioGroup({ value })`) works the same way: its owner reads the `change` event and renders the new value. When the owner keeps the old value, Remix puts a controlled checkbox or switch back, and the radio group checks the radio of its value again. A form reset restores the defaults (`defaultChecked`, `defaultValue`), so a form with controlled controls listens to its `reset` event.
 
 Style a part with `mix={css(...)}`, a `class`, or a rule in `@layer app`, as `AGENTS.md` describes. `toggleStyles({ variant, size })` returns a toggle's style object, so another element can look like a toggle.
 
@@ -80,9 +86,20 @@ Parts: `data-slot="checkbox-root"` (the wrapper), `checkbox` (the input), `check
 
 ### Radio Group
 
-`RadioGroup` takes the props of `<div>` except `role`, plus `name`, `value`, `defaultValue`, `disabled`, `readOnly`, `required` and `form`. It hands them to every item. Without a `name`, the radios share a generated one, so they still form one group.
+`radio(options?)` goes on each `<input type="radio">` you render, or on a `<button type="button" role="radio">` that stands in for an option of a read-only group whose checked radio is disabled (see How they run). It gives the radio shadcn's look and draws the dot on the radio's own `::after` with `indicator()`, and adds `data-slot="radio-group-item"`, and `type="radio"` when the input has none. Its name, value, `defaultChecked`, `checked`, `disabled`, `required` and `form` are the input's own, so give every radio of a group the same `name`.
 
-`RadioGroupItem` takes the props of `<input>` except `type`, `role`, `children`, `checked` and `defaultChecked`, and needs `value`. Parts: `radio-group`, `radio-group-item-root`, `radio-group-item` (the input) and `radio-group-indicator` (the dot).
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `readOnly` | `boolean` | `false` | For a radio of a read-only group: until its script runs, it renders `disabled` and `data-locked` while it isn't checked, so the browser can't select it. See How they run. |
+
+`radioGroup(options?)` goes on the element around the radios, such as a `<div>` or a `<fieldset>` with a legend. It lays them out in one column and adds `role="radiogroup"` and `data-slot="radio-group"` when the element has none.
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `string` | not set | The value its owner keeps, for a controlled group. Write the same value as `checked` on the radios: after each change, the group checks the radio of this value again. |
+| `readOnly` | `boolean` | `false` | Says `aria-readonly="true"` and `data-readonly`, and once its script runs, keeps the selection while focus still moves. Pass `readOnly` to each `radio()` too. See How they run. |
+
+Each mixin returns its look's rule first, so a `css()` you mix in after it wins.
 
 ### Switch
 
@@ -147,16 +164,16 @@ Upstream: `apps/v4/registry/bases/base/ui/<name>.tsx`, its example and the `cn-*
 
 | Upstream | RemixCN |
 | --- | --- |
-| `RadioGroup`, a `<div role="radiogroup">` | The same element, with `aria-required` when required |
-| `Radio.Root`, a `<span role="radio">` beside a hidden input | A visible native radio with `appearance: none` |
-| `Radio.Indicator` with a dot | A decorative dot beside the input, shown by `:checked` |
-| `value`, `defaultValue`, `name`, `disabled`, `required`, `form` | Passed to every radio as `checked`, `defaultChecked`, `name`, `disabled`, `required` and `form` |
+| `RadioGroup`, a `<div role="radiogroup">` | `radioGroup()` on the element you render, a `<div>` or a `<fieldset>`, with `role="radiogroup"` when it has none. Add `aria-required="true"` yourself beside `required` radios |
+| `Radio.Root`, a `<span role="radio">` beside a hidden input | `radio()` on the native `<input type="radio">` you render, with `appearance: none` |
+| `Radio.Indicator` with a dot | The dot drawn on the radio's own `::after` by `indicator('dot')`, shown by `:checked`, so there's no indicator element |
+| `value`, `defaultValue`, `name`, `disabled`, `required`, `form` | The native attributes of each radio: `checked`, `defaultChecked`, one shared `name`, `disabled`, `required` and `form` |
 | `onValueChange` | The native `change` event, which bubbles to the group |
-| Controlled `value` | A click unchecks the selected radio before the owner decides. Remix restores only the clicked radio, so a controlled group checks the radio of its value again after each change |
+| Controlled `value` | `checked` on the radios and `radioGroup({ value })`. A click unchecks the selected radio before the owner decides. Remix restores only the clicked radio, so a controlled group checks the radio of its value again after each change |
 | Keyboard: arrows move and select, Tab enters at the selected radio | The browser's own radio keys. So is the arrow direction in right-to-left text, and what happens at the ends: Chromium and Firefox wrap around, WebKit stays put |
-| `readOnly`, with `aria-readonly` on the group and `data-readonly` | The same. The group cancels clicks on its radios, and its arrow keys move focus through the radios that can take it, wrapping at the ends and mirrored in right-to-left text, without selecting one, as Base UI's composite focus does. The server renders focusable stand-ins for the radios beside a hidden input with the selected value |
-| `inputRef`, `render`, `nativeButton` | As for Checkbox: `ref()`, and not needed |
-| Forced colors | The system draws its own radio |
+| `readOnly`, with `aria-readonly` on the group and `data-readonly` | `radioGroup({ readOnly: true })` with `radio({ readOnly: true })` on each radio. Once its script runs, the group cancels clicks on its radios, and its arrow keys move focus through the radios that can take it, wrapping at the ends and mirrored in right-to-left text, without selecting one, as Base UI's composite focus does. Before that, the radios that aren't checked stay disabled; see How they run, and a group whose checked radio is disabled renders its other options as buttons with the radio role |
+| `inputRef`, `render`, `nativeButton` | `ref()` on the radio, and not needed: the radio is the native input |
+| Forced colors | The radio keeps `appearance: none`: its ring is a border in the text color, gray while disabled, and its dot a disc drawn with a border in the text color |
 
 ### Switch
 
@@ -206,7 +223,7 @@ The tests check these in Chromium, Firefox and WebKit, through Playwright:
 - Labels, Space, Enter, the radio arrow keys, the toggle group's arrow keys, Home, End and Tab.
 - Native submission, reset, `required` and `disabled`, and that toggles never submit or add a value.
 - `uncheckedValue`: one off entry while a named box or switch is unchecked and its value while checked, an empty string, disabled, unnamed and fieldset-disabled controls, a form named by `form`, a form in a shadow root or outside the document, a form the control moves into that then leaves the document, `input` and `change` handlers that read the form, other entries under the same name, reset, controlled updates, read-only controls and their stand-ins, and a submission `required` blocks.
-- Read-only controls: the pointer, labels, Space and the radio arrow keys keep their state and fire no change, Tab and the arrow keys still reach them, controlled values still follow the app, and their values submit, also from outside the form, with and without a script.
+- Read-only controls: the pointer, labels, Space and the radio arrow keys keep their state and fire no change, Tab and the arrow keys still reach them, controlled values still follow the app, and their values submit, also from outside the form, with and without a script. A read-only radio group holds once its script runs; without one, its locked radios hold the value, and the plan buttons of a group whose checked radio is disabled keep their names and Tab stops in both directions and change nothing.
 - The focus ring on every control, also in forced colors, and the forced-colors rendering above.
 - Light and dark themes, reduced motion, right-to-left text, and a 320px viewport with text at 200%.
 
