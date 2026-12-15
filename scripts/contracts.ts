@@ -779,8 +779,15 @@ const retired = [
   { pattern: /ms-playwright/, why: 'CI caches no browser' },
 ]
 
-/** The longest any job may run before Actions stops it: a safety limit, not a lane deadline. */
+/** The longest any job but the CI gate may run before Actions stops it: a safety limit, not a lane deadline. */
 export const jobMinutes = 15
+
+/**
+ * The longest the CI gate, the job named CI, may run (#1370): it may wait for
+ * main's push run of a pull request's base while that run is queued or
+ * running, a bounded wait far within the six hours GitHub allows a job.
+ */
+export const gateMinutes = 90
 
 /**
  * The longest a job's `Run the checks` step may run: three minutes below the
@@ -801,7 +808,8 @@ const jobScopes = ['actions: read', 'contents: read']
  * nightly's call, only reads the
  * repository, and a job at most its Actions runs too, pins each action to a
  * commit and its container to the Playwright image of the locked version,
- * runs on free hosted runners without secrets within 15 minutes a job,
+ * runs on free hosted runners without secrets within 15 minutes a job, the
+ * CI gate within 90 (#1370),
  * publishes and deploys nothing, and keeps its diagnostics briefly. It plans no jobs, gives no lane a deadline, and
  * installs no browser or Ubuntu package (#543).
  */
@@ -843,9 +851,13 @@ export function checkWorkflow(workflow: string, { image }: { image: string }): s
     problems.push(`image "${other}": run in ${image}, the image of the locked Playwright version`)
   }
 
-  let limits = [...workflow.matchAll(/^\s*timeout-minutes:\s*(.+?)\s*$/gm)].map((match) => match[1]!)
-  for (let limit of limits.filter((limit) => !(Number(limit) <= jobMinutes))) {
+  let gate = /^ {2}[\w-]+:\n {4}name: CI\n(?:(?: {4}.*)?\n)*/m.exec(workflow)?.[0] ?? ''
+  let limitsOf = (text: string) => [...text.matchAll(/^\s*timeout-minutes:\s*(.+?)\s*$/gm)].map((match) => match[1]!)
+  for (let limit of limitsOf(workflow.replace(gate, '')).filter((limit) => !(Number(limit) <= jobMinutes))) {
     problems.push(`timeout-minutes ${limit}: a job ends within ${jobMinutes} minutes, a fixed number`)
+  }
+  for (let limit of limitsOf(gate).filter((limit) => !(Number(limit) <= gateMinutes))) {
+    problems.push(`timeout-minutes ${limit}: the CI job ends within ${gateMinutes} minutes, a fixed number`)
   }
 
   let checkSteps = [...workflow.matchAll(/^( *)- name: Run the checks\n((?:\1  .*\n)*)/gm)]

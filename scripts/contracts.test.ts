@@ -1111,6 +1111,23 @@ jobs:
     ])
   })
 
+  it('lets only the job named CI run up to 90 minutes, as a fixed number (#1370)', () => {
+    let gate = (limits: string) =>
+      `${workflow}  ci:\n    name: CI\n    runs-on: ubuntu-24.04\n${limits}    steps:\n      - run: node scripts/check-base.ts\n`
+    let other = workflow.replace('timeout-minutes: 15', 'timeout-minutes: 90')
+
+    assert.deepEqual(checkWorkflow(gate('    timeout-minutes: 90\n'), { image }), [])
+    assert.deepEqual(checkWorkflow(gate('    timeout-minutes: 91\n'), { image }), [
+      'timeout-minutes 91: the CI job ends within 90 minutes, a fixed number',
+    ])
+    assert.deepEqual(checkWorkflow(gate('    timeout-minutes: ${{ inputs.minutes }}\n'), { image }), [
+      'timeout-minutes ${{ inputs.minutes }}: the CI job ends within 90 minutes, a fixed number',
+    ])
+    assert.deepEqual(checkWorkflow(other, { image }), [
+      'timeout-minutes 90: a job ends within 15 minutes, a fixed number',
+    ])
+  })
+
   it("reports a check step that may run to the job's limit, so a hung check would leave no time for its diagnostics", () => {
     let problem =
       'each "Run the checks" step stops after 12 minutes, so a hung check leaves time to upload its diagnostics'

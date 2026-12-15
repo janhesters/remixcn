@@ -203,12 +203,17 @@ jobs:
   # request's title or text, which runs no other job, it reports the newest
   # full run of the same head, base and tested merge instead, and proves the
   # base again, since a newer run on main may have turned it red (#1078).
+  # It may wait for main's push run of the base while that run is queued or
+  # running, so its limit is longer than the other jobs' (#1370). The wait
+  # is bounded and holds back no run on main: a push run has a concurrency
+  # group of its own and never waits for a pull request, while a waiting CI
+  # job takes one runner until its verdict.
   ci:
     name: CI
     needs: [static, tests]
     if: ${{ always() }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 90
     permissions:
       actions: read
       contents: read
@@ -263,16 +268,25 @@ jobs:
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: node scripts/check-full-run.ts --wait-minutes 12
-      # Waits up to ten minutes for a base run still going, such as main's run
-      # of a push that landed just before, and fails a base that's red,
-      # canceled, unknown, of another commit, or still running after that. An
-      # edit, whose full run proved the base already, waits one minute, so
-      # both waits fit the job's limit.
+      # Waits up to ten minutes for GitHub to list main's run of the base, such
+      # as the run of a push that landed just before, and once GitHub lists
+      # that push run as queued or running, up to 75 minutes from the step's
+      # start, read every minute (#1370). Only an answer read within the
+      # window that applied as its read started counts, and the last read
+      # starts five seconds before the window ends. It fails a base that's red, canceled,
+      # unknown or unreadable, of another commit, or still running then, and
+      # the step's limit leaves five minutes to record the verdict. An edit,
+      # whose full run proved the base already, looks for the run for one
+      # minute and waits up to 60, so the full run's reuse and the proof both
+      # fit the job's limit. When a step before it failed, such as a failed job
+      # or full run, CI fails anyway, so the proof reads the base once,
+      # records it as it is, and frees its runner.
       - name: Prove the base
         if: ${{ !cancelled() }}
-        timeout-minutes: 12
+        timeout-minutes: 80
         env:
           GITHUB_TOKEN: ${{ github.token }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-          WAIT_MINUTES: ${{ (github.event_name == 'pull_request' && github.event.action == 'edited' && !github.event.changes.base) && '1' || '10' }}
-        run: node scripts/check-base.ts --wait-minutes "$WAIT_MINUTES"
+          DISCOVER_MINUTES: ${{ job.status == 'success' && ((github.event_name == 'pull_request' && github.event.action == 'edited' && !github.event.changes.base) && '1' || '10') || '0' }}
+          WAIT_MINUTES: ${{ job.status == 'success' && ((github.event_name == 'pull_request' && github.event.action == 'edited' && !github.event.changes.base) && '60' || '75') || '0' }}
+        run: node scripts/check-base.ts --discover-minutes "$DISCOVER_MINUTES" --wait-minutes "$WAIT_MINUTES"
