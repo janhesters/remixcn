@@ -5,7 +5,7 @@ import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
-import { Trace } from '#remixcn/ui/trace.tsx'
+import { trace } from '#remixcn/ui/trace.tsx'
 
 import { Reasoning, ReasoningContent, ReasoningTrigger } from './reasoning.tsx'
 
@@ -43,12 +43,12 @@ describe('Reasoning in the browser', () => {
           if (cancel) event.preventDefault()
         })}
       >
-        <Trace>
+        <div mix={trace()}>
           <Reasoning defaultOpen duration={4} onOpenChange={(open) => changes.push(open)}>
             <ReasoningTrigger />
             <ReasoningContent>The cache key includes the commit hash.</ReasoningContent>
           </Reasoning>
-        </Trace>
+        </div>
       </div>,
     )
 
@@ -67,14 +67,14 @@ describe('Reasoning in the browser', () => {
   it('counts a bare image as reasoning content, so the row opens to show it', async (t) => {
     let { container } = mount(
       t,
-      <Trace>
+      <div mix={trace()}>
         <Reasoning defaultOpen duration={4}>
           <ReasoningTrigger />
           <ReasoningContent>
             <img alt="The deploy phases as a chart" width="16" height="16" />
           </ReasoningContent>
         </Reasoning>
-      </Trace>,
+      </div>,
     )
 
     assert.equal(trigger(container).getAttribute('aria-expanded'), 'true')

@@ -14,7 +14,7 @@ import {
   TestResultsStates,
   TestResultsSuites,
 } from '../../../registry/examples/test-results.tsx'
-import { Trace } from '#remixcn/ui/trace.tsx'
+import { trace } from '#remixcn/ui/trace.tsx'
 
 interface ScriptEntry {
   href: string
@@ -176,7 +176,7 @@ function ThemePanel(handle: Handle<{ theme: 'light' | 'dark' }>) {
 /** Rows the page renders outside any client entry, so no code of theirs runs in the browser. */
 function ServerOnly() {
   return () => (
-    <Trace>
+    <div mix={trace()}>
       <Terminal command="pnpm build" running output={'> acme-invoices@0.1.0 build\n> node build.ts'} />
       <Terminal command="pnpm lint" exitCode={1} output="Found 0 warnings and 2 errors." />
       <TestResults
@@ -191,7 +191,7 @@ function ServerOnly() {
           },
         ]}
       />
-    </Trace>
+    </div>
   )
 }
 

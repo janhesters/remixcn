@@ -60,7 +60,7 @@ describe('Queue', () => {
 
     assert.deepEqual(buttons(html), [{ expanded: 'false', name: 'Noch 2' }])
     assert.deepEqual(
-      slots(html, 'trace-collapsible').map((section) => section.get('data-queue-section')),
+      tags(html).flatMap((tag) => tag.attributes.get('data-queue-section') ?? []),
       ['pending'],
     )
   })

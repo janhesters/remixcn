@@ -1,0 +1,8 @@
+{
+  "name": "trace-mixins",
+  "type": "registry:lib",
+  "title": "Trace mixins",
+  "description": "The trace() mixin and its roles that Trace exposes: the look of a list, its lines and their status, a row's trigger and detail on your elements, and the status announcements of a list that announces.",
+  "registryDependencies": ["@remixcn/announce", "@remixcn/licenses", "@remixcn/styles", "@remixcn/theme"],
+  "files": [{ "path": "registry/lib/trace-mixins.tsx", "type": "registry:lib", "target": "@lib/trace-mixins.tsx" }]
+}

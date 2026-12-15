@@ -3,6 +3,6 @@
   "type": "registry:component",
   "title": "Sources",
   "description": "The links an agent used for a reply, on Trace: a row that says how many there are and opens into a new-tab link for each unique URL. Only http and https URLs become links.",
-  "registryDependencies": ["@remixcn/button", "@remixcn/icons", "@remixcn/styles", "@remixcn/trace"],
+  "registryDependencies": ["@remixcn/button", "@remixcn/collapsible", "@remixcn/icons", "@remixcn/styles", "@remixcn/trace"],
   "files": [{ "path": "registry/examples/sources.tsx", "type": "registry:component", "target": "@components/sources.tsx" }]
 }

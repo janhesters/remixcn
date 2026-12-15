@@ -4,18 +4,8 @@ import { describe, it } from 'remix/test'
 
 import { attributes, shown, slots, tags, text } from '../../test/html.ts'
 
-import {
-  Trace,
-  TraceCollapsible,
-  TraceCollapsibleContent,
-  TraceCollapsibleTrigger,
-  TraceDescription,
-  TraceIcon,
-  TraceLine,
-  TraceTitle,
-  traceStatusLabels,
-  traceStatuses,
-} from './trace.tsx'
+import { collapsible } from './collapsible.tsx'
+import { trace, traceStatusLabels, traceStatusWords, traceStatuses } from './trace.tsx'
 
 /** The tags that carry a data-slot, as name:slot, in document order. */
 function slotTags(html: string) {
@@ -24,18 +14,18 @@ function slotTags(html: string) {
     .map((tag) => `${tag.name}:${tag.attributes.get('data-slot')}`)
 }
 
-describe('Trace', () => {
-  it('renders a list of lines without roles, and hides the icons from assistive technology', async () => {
+describe('trace()', () => {
+  it('renders a list of lines on the elements the caller writes, without roles, and hides the icons', async () => {
     let html = await renderToString(
-      <Trace>
-        <TraceLine>
-          <TraceIcon>
+      <div mix={trace()}>
+        <span mix={trace.line()}>
+          <span mix={trace.icon()}>
             <svg />
-          </TraceIcon>
-          <TraceTitle>Ran pnpm test</TraceTitle>
-          <TraceDescription>14s</TraceDescription>
-        </TraceLine>
-      </Trace>,
+          </span>
+          <span mix={trace.title()}>Ran pnpm test</span>
+          <span mix={trace.description()}>14s</span>
+        </span>
+      </div>,
     )
 
     assert.deepEqual(slotTags(html), [
@@ -51,12 +41,28 @@ describe('Trace', () => {
     assert.equal(text(html), 'Ran pnpm test14s')
   })
 
-  it('marks a status on the line and says it in hidden text after the title', async () => {
+  it("renders a row's status on the element with trace({ status }), around a collapsible row whose detail is in the HTML", async () => {
+    let html = await renderToString(
+      <div mix={trace({ status: 'running' })}>
+        <collapsible.Context>
+          <button mix={[trace.trigger(), collapsible.trigger()]}>Searching the web</button>
+          <div mix={[trace.content(), collapsible.panel()]}>Read example.com</div>
+        </collapsible.Context>
+      </div>,
+    )
+
+    assert.equal(attributes(html, 'slot:trace').get('data-status'), 'running')
+    assert.deepEqual(slotTags(html), ['div:trace', 'button:trace-trigger', 'div:trace-content'])
+    assert.equal(text(html), 'Searching the webRead example.com')
+  })
+
+  it('marks a status on the line, and says it in the hidden words after the title', async () => {
     for (let status of traceStatuses) {
       let html = await renderToString(
-        <TraceLine status={status}>
-          <TraceTitle>Build</TraceTitle>
-        </TraceLine>,
+        <span mix={trace.line({ status })}>
+          <span mix={trace.title()}>Build</span>
+          <span mix={trace.status()}>{traceStatusWords(status)}</span>
+        </span>,
       )
 
       assert.equal(attributes(html, 'slot:trace-line').get('data-status'), status)
@@ -66,149 +72,116 @@ describe('Trace', () => {
     assert.deepEqual(traceStatusLabels, { running: 'in progress', error: 'failed', pending: 'not started' })
   })
 
-  it('takes its own status words, or none when the title already says it', async () => {
-    let html = await renderToString(
-      <div>
-        <TraceLine status="error" statusLabel="needs a retry">
-          <TraceTitle>pnpm lint</TraceTitle>
-        </TraceLine>
-        <TraceLine status="running" statusLabel="">
-          <TraceTitle>Running pnpm build</TraceTitle>
-        </TraceLine>
-        <TraceLine statusLabel="done">
-          <TraceTitle>Ran pnpm install</TraceTitle>
-        </TraceLine>
-      </div>,
-    )
-
-    assert.equal(text(html), 'pnpm lint (needs a retry)Running pnpm buildRan pnpm install')
-    assert.equal(slots(html, 'trace-status').length, 1)
+  it('takes its own status words, or none when the title already says it or nothing runs', () => {
+    assert.equal(traceStatusWords('error', 'needs a retry'), ' (needs a retry)')
+    assert.equal(traceStatusWords('running', ''), '')
+    assert.equal(traceStatusWords(undefined, 'done'), '')
+    assert.equal(traceStatusWords(undefined), '')
   })
 
-  it('renders a closed row as a native button with a chevron and its detail hidden', async () => {
+  it('renders a closed row as a native button with a chevron, and its detail in the HTML, hidden', async () => {
     let html = await renderToString(
-      <TraceCollapsible id="node">
-        <TraceCollapsibleTrigger>
-          <TraceLine>
-            <TraceTitle>Ran node --version</TraceTitle>
-          </TraceLine>
-        </TraceCollapsibleTrigger>
-        <TraceCollapsibleContent>v24.18.0</TraceCollapsibleContent>
-      </TraceCollapsible>,
+      <collapsible.Context id="node">
+        <div>
+          <button mix={[trace.trigger(), collapsible.trigger()]}>
+            <span mix={trace.line()}>
+              <span mix={trace.title()}>Ran node --version</span>
+            </span>
+          </button>
+          <div mix={[trace.content(), collapsible.panel()]}>v24.18.0</div>
+        </div>
+      </collapsible.Context>,
     )
-    let trigger = attributes(html, 'slot:trace-collapsible-trigger')
+    let trigger = attributes(html, 'slot:trace-trigger')
+    let panel = attributes(html, 'slot:trace-content')
 
     assert.deepEqual(slotTags(html), [
-      'div:trace-collapsible',
-      'button:trace-collapsible-trigger',
+      'button:trace-trigger',
       'span:trace-line',
       'span:trace-title',
-      'span:trace-icon',
-      'div:trace-collapsible-content',
-      'div:trace-collapsible-content-inner',
+      'div:trace-content',
     ])
-    assert.ok(attributes(html, 'slot:trace-collapsible').has('data-closed'))
-    assert.equal(attributes(html, 'slot:trace-collapsible-content').get('hidden'), '')
     assert.equal(trigger.get('type'), 'button')
     assert.equal(trigger.get('id'), 'node-trigger')
     assert.equal(trigger.get('aria-expanded'), 'false')
-    assert.equal(attributes(html, 'slot:trace-icon').get('aria-hidden'), 'true')
+    assert.equal(panel.get('id'), 'node-panel')
+    assert.equal(panel.get('hidden'), '')
+    assert.ok(html.includes('v24.18.0'))
     assert.ok(!shown(html).includes('v24.18.0'))
   })
 
-  it('renders an open row with its detail in an inner wrapper, and lets open win over defaultOpen', async () => {
+  it('renders an open row with its detail shown, and lets open win over defaultOpen', async () => {
     let html = await renderToString(
       <div>
-        <TraceCollapsible id="open" defaultOpen>
-          <TraceCollapsibleTrigger>
-            <TraceLine>
-              <TraceTitle>Ran node --version</TraceTitle>
-            </TraceLine>
-          </TraceCollapsibleTrigger>
-          <TraceCollapsibleContent>v24.18.0</TraceCollapsibleContent>
-        </TraceCollapsible>
-        <TraceCollapsible open={false} defaultOpen>
-          <TraceCollapsibleTrigger>
-            <TraceLine>
-              <TraceTitle>Ran pnpm --version</TraceTitle>
-            </TraceLine>
-          </TraceCollapsibleTrigger>
-          <TraceCollapsibleContent>10.33.4</TraceCollapsibleContent>
-        </TraceCollapsible>
+        <collapsible.Context id="open" defaultOpen>
+          <div>
+            <button mix={[trace.trigger(), collapsible.trigger()]}>
+              <span mix={trace.line()}>
+                <span mix={trace.title()}>Ran node --version</span>
+              </span>
+            </button>
+            <div mix={[trace.content(), collapsible.panel()]}>v24.18.0</div>
+          </div>
+        </collapsible.Context>
+        <collapsible.Context open={false} defaultOpen>
+          <div>
+            <button mix={[trace.trigger(), collapsible.trigger()]}>
+              <span mix={trace.line()}>
+                <span mix={trace.title()}>Ran pnpm --version</span>
+              </span>
+            </button>
+            <div mix={[trace.content(), collapsible.panel()]}>10.33.4</div>
+          </div>
+        </collapsible.Context>
       </div>,
     )
-    let [first, second] = slots(html, 'trace-collapsible-trigger')
+    let [first, second] = slots(html, 'trace-trigger')
 
     assert.equal(first.get('aria-expanded'), 'true')
     assert.equal(first.get('aria-controls'), 'open-panel')
-    assert.equal(attributes(html, 'slot:trace-collapsible-content').get('id'), 'open-panel')
-    assert.deepEqual(slotTags(html).slice(5, 7), [
-      'div:trace-collapsible-content',
-      'div:trace-collapsible-content-inner',
-    ])
-    assert.ok(html.includes('v24.18.0'))
+    assert.ok(shown(html).includes('v24.18.0'))
     assert.equal(second.get('aria-expanded'), 'false')
     assert.ok(!shown(html).includes('10.33.4'))
   })
 
-  it("puts the caller's class and mixins on the detail's inner wrapper, and other props on the panel", async () => {
+  it("keeps the caller's own attributes and slot names, and disables a row natively", async () => {
     let html = await renderToString(
-      <TraceCollapsible>
-        <TraceCollapsibleTrigger>
-          <TraceLine>
-            <TraceTitle>Used 3 sources</TraceTitle>
-          </TraceLine>
-        </TraceCollapsibleTrigger>
-        <TraceCollapsibleContent class="sources" data-test="panel">
-          Links
-        </TraceCollapsibleContent>
-      </TraceCollapsible>,
-    )
-    let panel = attributes(html, 'slot:trace-collapsible-content')
-    let inner = attributes(html, 'slot:trace-collapsible-content-inner')
-
-    assert.equal(panel.get('hidden'), '')
-    assert.equal(panel.get('data-test'), 'panel')
-    assert.ok(!panel.get('class')?.split(' ').includes('sources'))
-    assert.ok(inner.get('class')?.split(' ').includes('sources'))
-  })
-
-  it("passes the caller's props through, and disables a row natively", async () => {
-    let html = await renderToString(
-      <Trace id="steps" aria-label="Steps" data-test="trace">
-        <TraceCollapsible disabled data-test="row">
-          <TraceCollapsibleTrigger aria-describedby="why">
-            <TraceLine data-test="line">
-              <TraceTitle>Ran pnpm test</TraceTitle>
-            </TraceLine>
-          </TraceCollapsibleTrigger>
-        </TraceCollapsible>
-      </Trace>,
+      <div id="steps" aria-label="Steps" data-slot="steps" mix={trace()}>
+        <collapsible.Context disabled>
+          <div data-test="row">
+            <button aria-describedby="why" mix={[trace.trigger(), collapsible.trigger()]}>
+              <span data-test="line" mix={trace.line()}>
+                <span mix={trace.title()}>Ran pnpm test</span>
+              </span>
+            </button>
+            <div class="detail" mix={[trace.content(), collapsible.panel()]} />
+          </div>
+        </collapsible.Context>
+      </div>,
     )
 
-    assert.equal(attributes(html, 'slot:trace').get('id'), 'steps')
-    assert.equal(attributes(html, 'slot:trace').get('aria-label'), 'Steps')
-    assert.equal(attributes(html, 'slot:trace-collapsible').get('data-test'), 'row')
-    assert.ok(attributes(html, 'slot:trace-collapsible').has('data-disabled'))
-    assert.ok(attributes(html, 'slot:trace-collapsible-trigger').has('disabled'))
-    assert.equal(attributes(html, 'slot:trace-collapsible-trigger').get('aria-describedby'), 'why')
+    assert.equal(attributes(html, 'slot:steps').get('id'), 'steps')
+    assert.equal(attributes(html, 'slot:steps').get('aria-label'), 'Steps')
+    assert.ok(attributes(html, 'slot:trace-trigger').has('disabled'))
+    assert.equal(attributes(html, 'slot:trace-trigger').get('aria-describedby'), 'why')
     assert.equal(attributes(html, 'slot:trace-line').get('data-test'), 'line')
+    assert.ok(attributes(html, 'slot:trace-content').get('class')?.split(' ').includes('detail'))
   })
 
   it('keeps a native link or button that wraps a line as it is', async () => {
     let html = await renderToString(
-      <Trace>
+      <div mix={trace()}>
         <a href="https://example.com/docs" target="_blank" rel="noreferrer">
-          <TraceLine>
-            <TraceTitle>Read the docs</TraceTitle>
-          </TraceLine>
+          <span mix={trace.line()}>
+            <span mix={trace.title()}>Read the docs</span>
+          </span>
         </a>
         <button type="button" aria-haspopup="dialog">
-          <TraceLine>
-            <TraceTitle>Searched the web</TraceTitle>
-          </TraceLine>
+          <span mix={trace.line()}>
+            <span mix={trace.title()}>Searched the web</span>
+          </span>
         </button>
-      </Trace>,
+      </div>,
     )
 
     assert.equal(attributes(html, 'a').get('href'), 'https://example.com/docs')
@@ -217,32 +190,19 @@ describe('Trace', () => {
     assert.equal(attributes(html, 'button').get('aria-haspopup'), 'dialog')
   })
 
-  it('renders a polite status region only when asked to announce, once for nested lists', async () => {
-    let quiet = await renderToString(
-      <Trace>
-        <TraceLine status="running">
-          <TraceTitle>Running pnpm build</TraceTitle>
-        </TraceLine>
-      </Trace>,
+  it('renders no live region on the server, where no status changes, so nothing is read on load', async () => {
+    let html = await renderToString(
+      <div mix={trace({ announce: true })}>
+        <span mix={trace.line({ status: 'running' })}>
+          <span mix={trace.title()}>Running pnpm build</span>
+          <span mix={trace.status()}>{traceStatusWords('running')}</span>
+        </span>
+      </div>,
     )
-    let announcing = await renderToString(
-      <Trace announce>
-        <TraceLine status="running">
-          <TraceTitle>Running pnpm build</TraceTitle>
-        </TraceLine>
-        <Trace>
-          <TraceLine>
-            <TraceTitle>Ran pnpm install</TraceTitle>
-          </TraceLine>
-        </Trace>
-      </Trace>,
-    )
-    let regions = slots(announcing, 'trace-announcer')
 
-    assert.deepEqual(slots(quiet, 'trace-announcer'), [])
-    assert.equal(regions.length, 1)
-    assert.equal(regions[0].get('role'), 'status')
-    // The region starts empty, so nothing is read when the page loads.
-    assert.equal(text(announcing), 'Running pnpm build (in progress)Ran pnpm install')
+    assert.deepEqual(slots(html, 'trace-announcer'), [])
+    assert.ok(!html.includes('aria-live'))
+    assert.ok(!attributes(html, 'slot:trace').has('announce'))
+    assert.equal(text(html), 'Running pnpm build (in progress)')
   })
 })

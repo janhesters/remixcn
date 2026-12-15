@@ -7,19 +7,10 @@ import type { Handle, Props, RemixNode } from 'remix/component'
 
 import { CircleCheckIcon } from '#remixcn/lib/icons.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import { onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
+import { collapsible, onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
+import type { CollapsiblePanelOptions } from '#remixcn/ui/collapsible.tsx'
 import { Spinner } from '#remixcn/ui/spinner.tsx'
-import {
-  Trace,
-  TraceCollapsible,
-  TraceCollapsibleContent,
-  TraceCollapsibleTrigger,
-  TraceDescription,
-  TraceIcon,
-  TraceLine,
-  TraceTitle,
-} from '#remixcn/ui/trace.tsx'
-import type { TraceCollapsibleContentProps, TraceCollapsibleTriggerProps } from '#remixcn/ui/trace.tsx'
+import { trace, traceStatusWords } from '#remixcn/ui/trace.tsx'
 
 // Reasoning is one row of a Trace: the model's thinking, which opens while
 // it streams and closes once it's done. Put one Reasoning in a Trace for
@@ -40,15 +31,20 @@ export interface ReasoningProps extends Props<'div'> {
   duration?: number
 }
 
-export interface ReasoningTriggerProps extends TraceCollapsibleTriggerProps {}
+export interface ReasoningTriggerProps extends Omit<
+  Props<'button'>,
+  'type' | 'id' | 'aria-expanded' | 'aria-controls'
+> {}
 
-export interface ReasoningContentProps extends TraceCollapsibleContentProps {}
+export interface ReasoningContentProps extends Omit<Props<'div'>, 'id' | 'hidden'>, CollapsiblePanelOptions {}
 
 interface ReasoningContext {
   streaming: boolean
   duration?: number
   /** False until there's text, so there's nothing to open before the model has written anything. */
   collapsible: boolean
+  /** Hears the row's own change, from its trigger or its content, and leaves nested rows' changes to them. */
+  onOwnChange: ReturnType<typeof onCollapsibleChange>
 }
 
 type PartElement = { type: unknown; props: { children?: RemixNode } }
@@ -130,6 +126,17 @@ export function Reasoning(handle: Handle<ReasoningProps, ReasoningContext>) {
     void handle.update()
   }
 
+  // The trigger and the content announce the row's change. A nested row's
+  // change bubbles through the content too, so only the part's own counts.
+  // Listeners around the row see the change after this one and may still
+  // cancel it, so it applies once the dispatch is over.
+  let onOwnChange = onCollapsibleChange((event) => {
+    if (event.target !== event.currentTarget) return
+    queueMicrotask(() => {
+      if (!event.defaultPrevented) change(event.open)
+    })
+  })
+
   return () => {
     let {
       streaming: nowStreaming = false,
@@ -146,40 +153,17 @@ export function Reasoning(handle: Handle<ReasoningProps, ReasoningContext>) {
     streaming = nowStreaming
 
     let content = findContent(children)
-    let collapsible = content === undefined || hasContent(content.props.children)
-    handle.context.set({ streaming, duration, collapsible })
+    let opens = content === undefined || hasContent(content.props.children)
+    handle.context.set({ streaming, duration, collapsible: opens, onOwnChange })
 
-    if (!collapsible) {
-      return (
-        <div data-slot="reasoning" {...props} data-streaming={streaming ? '' : undefined} mix={[rowRule, mix]}>
-          {children}
-        </div>
-      )
-    }
-
-    return (
-      <TraceCollapsible
-        data-slot="reasoning"
-        {...props}
-        data-streaming={streaming ? '' : undefined}
-        open={open ?? choice ?? streaming}
-        mix={[
-          // The caller's handlers run first, so they can cancel the change.
-          mix,
-          onCollapsibleChange((event) => {
-            // A nested row's change bubbles through this one.
-            if (event.target !== event.currentTarget) return
-            // Listeners around the row see the change after this one and may
-            // still cancel it, so it applies once the dispatch is over.
-            queueMicrotask(() => {
-              if (!event.defaultPrevented) change(event.open)
-            })
-          }),
-        ]}
-      >
+    let row = (
+      <div data-slot="reasoning" {...props} data-streaming={streaming ? '' : undefined} mix={[rowRule, mix]}>
         {children}
-      </TraceCollapsible>
+      </div>
     )
+    if (!opens) return row
+
+    return <collapsible.Context open={open ?? choice ?? streaming}>{row}</collapsible.Context>
   }
 }
 
@@ -193,24 +177,31 @@ export function ReasoningTrigger(handle: Handle<ReasoningTriggerProps>) {
     let reasoning = handle.context.get(Reasoning) as ReasoningContext | undefined
     let streaming = reasoning?.streaming ?? false
     let duration = reasoning?.duration
-    let { children, ...props } = handle.props
+    let { children, mix, ...props } = handle.props
     let title = children ?? (streaming ? 'Thinking' : 'Thought')
+    let status = streaming ? ('running' as const) : undefined
 
     let line = (
-      <TraceLine status={streaming ? 'running' : undefined}>
-        <TraceIcon>{streaming ? <Spinner decorative /> : <CircleCheckIcon />}</TraceIcon>
-        <TraceTitle>{title}</TraceTitle>
+      <span mix={trace.line({ status })}>
+        <span mix={trace.icon()}>{streaming ? <Spinner decorative /> : <CircleCheckIcon />}</span>
+        <span mix={trace.title()}>{title}</span>
         {!streaming && duration !== undefined ? (
-          <TraceDescription>{formatReasoningDuration(duration)}</TraceDescription>
+          <span mix={trace.description()}>{formatReasoningDuration(duration)}</span>
         ) : null}
-      </TraceLine>
+        <span mix={trace.status()}>{traceStatusWords(status)}</span>
+      </span>
     )
     if (reasoning && !reasoning.collapsible) return line
 
     return (
-      <TraceCollapsibleTrigger data-slot="reasoning-trigger" {...props}>
+      <button
+        data-slot="reasoning-trigger"
+        {...props}
+        // The caller's handlers run first, so they can cancel the click.
+        mix={[trace.trigger(), mix, collapsible.trigger(), reasoning?.onOwnChange]}
+      >
         {line}
-      </TraceCollapsibleTrigger>
+      </button>
     )
   }
 }
@@ -220,9 +211,15 @@ export function ReasoningContent(handle: Handle<ReasoningContentProps>) {
   return () => {
     let reasoning = handle.context.get(Reasoning) as ReasoningContext | undefined
     if (reasoning && !reasoning.collapsible) return null
-    let { mix, ...props } = handle.props
+    let { hiddenUntilFound, mix, ...props } = handle.props
 
-    return <TraceCollapsibleContent data-slot="reasoning-content" {...props} mix={[textRule, mix]} />
+    return (
+      <div
+        data-slot="reasoning-content"
+        {...props}
+        mix={[trace.content(), textRule, mix, collapsible.panel({ hiddenUntilFound }), reasoning?.onOwnChange]}
+      />
+    )
   }
 }
 
@@ -260,12 +257,12 @@ export const ReasoningPreview = clientEntry(
       let { text, streaming, duration, defaultOpen } = handle.props
 
       return (
-        <Trace mix={widthStyles}>
+        <div mix={[trace(), widthStyles]}>
           <Reasoning streaming={streaming} duration={duration} defaultOpen={defaultOpen}>
             <ReasoningTrigger />
             <ReasoningContent>{text}</ReasoningContent>
           </Reasoning>
-        </Trace>
+        </div>
       )
     }
   },
@@ -330,12 +327,12 @@ export const ReasoningDemo = clientEntry(import.meta.url, function ReasoningDemo
     <div mix={demoStyles}>
       {phase === 'idle' ? null : <p mix={questionStyles}>{demoQuestion}</p>}
       {phase === 'idle' ? null : (
-        <Trace mix={widthStyles}>
+        <div mix={[trace(), widthStyles]}>
           <Reasoning streaming={phase === 'thinking'} duration={phase === 'answered' ? 5 : undefined}>
             <ReasoningTrigger />
             <ReasoningContent>{words.slice(0, shown).join('')}</ReasoningContent>
           </Reasoning>
-        </Trace>
+        </div>
       )}
       {phase === 'answered' ? <p>{demoAnswer}</p> : null}
       <button

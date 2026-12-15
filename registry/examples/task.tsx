@@ -3,24 +3,15 @@
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { clientEntry, css, on } from 'remix/component'
-import type { Handle } from 'remix/component'
+import type { Handle, Props } from 'remix/component'
 
 import { CircleAlertIcon, CircleCheckIcon, Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import { onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
+import { collapsible, onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
 import { Spinner } from '#remixcn/ui/spinner.tsx'
-import {
-  Trace,
-  TraceCollapsible,
-  TraceCollapsibleContent,
-  TraceCollapsibleTrigger,
-  TraceDescription,
-  TraceIcon,
-  TraceLine,
-  TraceTitle,
-} from '#remixcn/ui/trace.tsx'
-import type { TraceProps, TraceStatus } from '#remixcn/ui/trace.tsx'
+import { trace, traceStatusWords } from '#remixcn/ui/trace.tsx'
+import type { TraceOptions, TraceStatus } from '#remixcn/ui/trace.tsx'
 
 // A task is a piece of work the agent is doing, with the steps it took so
 // far. Task and TaskList take plain data keyed by your IDs, so a task or step
@@ -87,7 +78,7 @@ function StatusIcon(handle: Handle<{ status: TaskStatus }>) {
     let { status } = handle.props
 
     return (
-      <TraceIcon>
+      <span mix={trace.icon()}>
         {status === 'running' ? (
           <Spinner decorative />
         ) : status === 'error' ? (
@@ -97,15 +88,18 @@ function StatusIcon(handle: Handle<{ status: TaskStatus }>) {
         ) : (
           <CircleCheckIcon />
         )}
-      </TraceIcon>
+      </span>
     )
   }
 }
 
-/** Calls back for the row's own change only: a nested row's change event bubbles through it too. */
+/**
+ * Calls back for the row's own change only, which its trigger or its panel
+ * announces: a nested row's change bubbles through the row too.
+ */
 function onOwnChange(handler: (open: boolean) => void) {
   return onCollapsibleChange((event) => {
-    if (event.target === event.currentTarget) handler(event.open)
+    if ((event.target as Node).parentNode === event.currentTarget) handler(event.open)
   })
 }
 
@@ -120,10 +114,11 @@ export function TaskStepLine(handle: Handle<TaskStepLineProps>) {
   return () => {
     let { step, cancelledLabel = 'Cancelled' } = handle.props
     let line = (
-      <TraceLine status={traceStatus(step.status)} data-step-status={step.status}>
-        <TraceTitle>{step.title}</TraceTitle>
-        {step.status === 'cancelled' ? <TraceDescription>{` ${cancelledLabel}`}</TraceDescription> : null}
-      </TraceLine>
+      <span data-step-status={step.status} mix={trace.line({ status: traceStatus(step.status) })}>
+        <span mix={trace.title()}>{step.title}</span>
+        {step.status === 'cancelled' ? <span mix={trace.description()}>{` ${cancelledLabel}`}</span> : null}
+        <span mix={trace.status()}>{traceStatusWords(traceStatus(step.status))}</span>
+      </span>
     )
 
     return step.href ? <a href={step.href}>{line}</a> : line
@@ -155,36 +150,38 @@ export function Task(handle: Handle<TaskProps>) {
     let status = getTaskStatus(task)
 
     return (
-      <TraceCollapsible
-        data-task-status={status}
-        open={open ?? chosen ?? defaultOpen ?? status === 'running'}
-        mix={onOwnChange((next) => {
-          onOpenChange?.(next, task.id)
-          if (handle.props.open !== undefined) return
-          chosen = next
-          void handle.update()
-        })}
-      >
-        <TraceCollapsibleTrigger>
-          <TraceLine status={traceStatus(status)}>
-            <StatusIcon status={status} />
-            <TraceTitle>{task.title}</TraceTitle>
-            {status === 'cancelled' ? <TraceDescription>{` ${cancelledLabel}`}</TraceDescription> : null}
-          </TraceLine>
-        </TraceCollapsibleTrigger>
-        <TraceCollapsibleContent>
-          <Trace>
-            {task.steps.map((step) => (
-              <TaskStepLine key={step.id} step={step} cancelledLabel={cancelledLabel} />
-            ))}
-          </Trace>
-        </TraceCollapsibleContent>
-      </TraceCollapsible>
+      <collapsible.Context open={open ?? chosen ?? defaultOpen ?? status === 'running'}>
+        <div
+          data-task-status={status}
+          mix={onOwnChange((next) => {
+            onOpenChange?.(next, task.id)
+            if (handle.props.open !== undefined) return
+            chosen = next
+            void handle.update()
+          })}
+        >
+          <button mix={[trace.trigger(), collapsible.trigger()]}>
+            <span mix={trace.line({ status: traceStatus(status) })}>
+              <StatusIcon status={status} />
+              <span mix={trace.title()}>{task.title}</span>
+              {status === 'cancelled' ? <span mix={trace.description()}>{` ${cancelledLabel}`}</span> : null}
+              <span mix={trace.status()}>{traceStatusWords(traceStatus(status))}</span>
+            </span>
+          </button>
+          <div mix={[trace.content(), collapsible.panel()]}>
+            <div mix={trace()}>
+              {task.steps.map((step) => (
+                <TaskStepLine key={step.id} step={step} cancelledLabel={cancelledLabel} />
+              ))}
+            </div>
+          </div>
+        </div>
+      </collapsible.Context>
     )
   }
 }
 
-export interface TaskListProps extends Omit<TraceProps, 'children'> {
+export interface TaskListProps extends Omit<Props<'div'>, 'children'>, TraceOptions {
   tasks: TaskData[]
   /** Called when the reader opens or closes a task, with the task's ID. */
   onOpenChange?: (open: boolean, id: string) => void
@@ -198,14 +195,14 @@ export interface TaskListProps extends Omit<TraceProps, 'children'> {
  */
 export function TaskList(handle: Handle<TaskListProps>) {
   return () => {
-    let { tasks, onOpenChange, cancelledLabel, ...props } = handle.props
+    let { tasks, onOpenChange, cancelledLabel, announce, mix, ...props } = handle.props
 
     return (
-      <Trace {...props}>
+      <div {...props} mix={[trace({ announce }), mix]}>
         {tasks.map((task) => (
           <Task key={task.id} task={task} onOpenChange={onOpenChange} cancelledLabel={cancelledLabel} />
         ))}
-      </Trace>
+      </div>
     )
   }
 }

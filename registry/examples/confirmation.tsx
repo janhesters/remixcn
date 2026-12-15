@@ -10,7 +10,7 @@ import { bubble } from '#remixcn/ui/bubble.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { item } from '#remixcn/ui/item.tsx'
 import { message } from '#remixcn/ui/message.tsx'
-import { Trace } from '#remixcn/ui/trace.tsx'
+import { trace } from '#remixcn/ui/trace.tsx'
 import { Tool, ToolIcon } from '#remixcn/components/tool.tsx'
 import type { ToolPart } from '#remixcn/components/tool.tsx'
 
@@ -311,9 +311,9 @@ export const ConfirmationDemo = clientEntry(import.meta.url, function Confirmati
               onDecision={answer}
             />
             {decision ? (
-              <Trace announce>
+              <div mix={trace({ announce: true })}>
                 <Tool part={call()} />
-              </Trace>
+              </div>
             ) : null}
             {phase === 'done' ? (
               <p>{decision?.approved ? 'Removed the dist folder.' : 'Okay, I left the dist folder in place.'}</p>

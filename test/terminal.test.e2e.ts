@@ -103,7 +103,7 @@ async function streamUntil(page: Page, text: ReturnType<Page['getByText']>) {
 /** The states the server renders, which hydration must keep. */
 function states(page: Page) {
   return page
-    .locator('[data-slot="trace-line"], [data-slot="trace-collapsible-trigger"], [data-slot="code-block-content"]')
+    .locator('[data-slot="trace-line"], [data-slot="trace-trigger"], [data-slot="code-block-content"]')
     .evaluateAll((nodes) =>
       nodes.map((node) =>
         [

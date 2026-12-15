@@ -5,7 +5,7 @@ import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
-import { Trace } from '#remixcn/ui/trace.tsx'
+import { trace } from '#remixcn/ui/trace.tsx'
 
 import { ChainOfThought, ChainOfThoughtContent, ChainOfThoughtHeader, ChainOfThoughtStep } from './chain-of-thought.tsx'
 
@@ -43,14 +43,14 @@ describe('Chain of Thought in the browser', () => {
           if (cancel) event.preventDefault()
         })}
       >
-        <Trace>
+        <div mix={trace()}>
           <ChainOfThought defaultOpen onOpenChange={(open) => changes.push(open)}>
             <ChainOfThoughtHeader>Researched in 1 step</ChainOfThoughtHeader>
             <ChainOfThoughtContent>
               <ChainOfThoughtStep label="Read the build log" />
             </ChainOfThoughtContent>
           </ChainOfThought>
-        </Trace>
+        </div>
       </div>,
     )
 
@@ -69,7 +69,7 @@ describe('Chain of Thought in the browser', () => {
   it("counts a bare image as a step's detail, so the step opens to show it", async (t) => {
     let { container } = mount(
       t,
-      <Trace>
+      <div mix={trace()}>
         <ChainOfThought defaultOpen>
           <ChainOfThoughtHeader>Researched in 1 step</ChainOfThoughtHeader>
           <ChainOfThoughtContent>
@@ -78,7 +78,7 @@ describe('Chain of Thought in the browser', () => {
             </ChainOfThoughtStep>
           </ChainOfThoughtContent>
         </ChainOfThought>
-      </Trace>,
+      </div>,
     )
 
     assert.equal(summary(container).getAttribute('aria-expanded'), 'true')
@@ -91,14 +91,14 @@ describe('Chain of Thought in the browser', () => {
   it('counts a bare image in the summary alone as content', async (t) => {
     let { container } = mount(
       t,
-      <Trace>
+      <div mix={trace()}>
         <ChainOfThought defaultOpen>
           <ChainOfThoughtHeader>Researched in 1 step</ChainOfThoughtHeader>
           <ChainOfThoughtContent>
             <img alt="The deploy phases as a chart" width="16" height="16" />
           </ChainOfThoughtContent>
         </ChainOfThought>
-      </Trace>,
+      </div>,
     )
 
     assert.equal(summary(container).getAttribute('aria-expanded'), 'true')

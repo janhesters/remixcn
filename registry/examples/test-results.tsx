@@ -3,23 +3,16 @@
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { clientEntry, css, on } from 'remix/component'
-import type { Handle } from 'remix/component'
+import type { Handle, Props } from 'remix/component'
 
 import { CheckIcon, Icon, XIcon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { codeBlock, CodeBlockContent } from '#remixcn/ui/code-block.tsx'
-import { onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
-import {
-  Trace,
-  TraceCollapsible,
-  TraceCollapsibleContent,
-  TraceCollapsibleTrigger,
-  TraceIcon,
-  TraceLine,
-  TraceTitle,
-} from '#remixcn/ui/trace.tsx'
-import type { TraceCollapsibleProps, TraceStatus } from '#remixcn/ui/trace.tsx'
+import { collapsible, onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
+import type { CollapsibleContextProps } from '#remixcn/ui/collapsible.tsx'
+import { trace, traceStatusWords } from '#remixcn/ui/trace.tsx'
+import type { TraceStatus } from '#remixcn/ui/trace.tsx'
 
 // Test Results is a test run an agent started: a Trace row whose line
 // counts what passed and failed, with a row for each suite and a line for
@@ -106,7 +99,8 @@ export interface TestRunSummary {
   counts?: TestCounts
 }
 
-export interface TestResultsProps extends TestRun, Omit<TraceCollapsibleProps, 'open' | 'defaultOpen' | 'children'> {
+export interface TestResultsProps
+  extends TestRun, Omit<Props<'div'>, 'children' | 'id'>, Pick<CollapsibleContextProps, 'id' | 'disabled'> {
   /** Whether the detail shows, for a row you control. */
   open?: boolean
   /** Whether the detail shows from the start of each run. Defaults to whether the run failed. */
@@ -165,30 +159,33 @@ export function TestCase(handle: Handle<TestCaseProps>) {
 
     if (test.status === 'failed') {
       let line = (
-        <TraceLine status="error">
-          <TraceIcon>
+        <span mix={trace.line({ status: 'error' })}>
+          <span mix={trace.icon()}>
             <XIcon />
-          </TraceIcon>
-          <TraceTitle>{test.name}</TraceTitle>
-        </TraceLine>
+          </span>
+          <span mix={trace.title()}>{test.name}</span>
+          <span mix={trace.status()}>{traceStatusWords('error')}</span>
+        </span>
       )
       if (!test.error) return line
 
       return (
-        <TraceCollapsible data-test-status="failed" defaultOpen={defaultOpen}>
-          <TraceCollapsibleTrigger>{line}</TraceCollapsibleTrigger>
-          <TraceCollapsibleContent>
-            <TestError error={test.error} />
-          </TraceCollapsibleContent>
-        </TraceCollapsible>
+        <collapsible.Context defaultOpen={defaultOpen}>
+          <div data-test-status="failed">
+            <button mix={[trace.trigger(), collapsible.trigger()]}>{line}</button>
+            <div mix={[trace.content(), collapsible.panel()]}>
+              <TestError error={test.error} />
+            </div>
+          </div>
+        </collapsible.Context>
       )
     }
 
     return (
-      <TraceLine data-test-status={test.status}>
-        <TraceIcon>{test.status === 'skipped' ? <CircleDashedIcon /> : <CheckIcon />}</TraceIcon>
-        <TraceTitle>{test.status === 'skipped' ? `Skipped ${test.name}` : test.name}</TraceTitle>
-      </TraceLine>
+      <span data-test-status={test.status} mix={trace.line()}>
+        <span mix={trace.icon()}>{test.status === 'skipped' ? <CircleDashedIcon /> : <CheckIcon />}</span>
+        <span mix={trace.title()}>{test.status === 'skipped' ? `Skipped ${test.name}` : test.name}</span>
+      </span>
     )
   }
 }
@@ -203,25 +200,27 @@ export function TestSuite(handle: Handle<TestSuiteProps>) {
     let counts = countTests(suite.tests)
 
     return (
-      <TraceCollapsible data-test-suite={suite.name} defaultOpen={defaultOpen ?? counts.failed > 0}>
-        <TraceCollapsibleTrigger>
-          <TraceLine status={counts.failed > 0 ? 'error' : undefined} statusLabel={counts.failed > 0 ? '' : undefined}>
-            <TraceIcon>
-              <FileCodeIcon />
-            </TraceIcon>
-            <TraceTitle>
-              {suite.name}, {formatTestCounts(counts)}
-            </TraceTitle>
-          </TraceLine>
-        </TraceCollapsibleTrigger>
-        <TraceCollapsibleContent>
-          <Trace>
-            {suite.tests.map((test) => (
-              <TestCase key={test.name} test={test} />
-            ))}
-          </Trace>
-        </TraceCollapsibleContent>
-      </TraceCollapsible>
+      <collapsible.Context defaultOpen={defaultOpen ?? counts.failed > 0}>
+        <div data-test-suite={suite.name}>
+          <button mix={[trace.trigger(), collapsible.trigger()]}>
+            <span mix={trace.line({ status: counts.failed > 0 ? 'error' : undefined })}>
+              <span mix={trace.icon()}>
+                <FileCodeIcon />
+              </span>
+              <span mix={trace.title()}>
+                {suite.name}, {formatTestCounts(counts)}
+              </span>
+            </span>
+          </button>
+          <div mix={[trace.content(), collapsible.panel()]}>
+            <div mix={trace()}>
+              {suite.tests.map((test) => (
+                <TestCase key={test.name} test={test} />
+              ))}
+            </div>
+          </div>
+        </div>
+      </collapsible.Context>
     )
   }
 }
@@ -252,7 +251,7 @@ export function summarizeTestResults(run: TestRun): TestRunSummary {
  */
 function onOwnChange(handler: (open: boolean) => void) {
   return onCollapsibleChange((event) => {
-    if (event.target !== event.currentTarget) return
+    if ((event.target as Node).parentNode !== event.currentTarget) return
     // The event is dispatched from script, so this runs after its last listener.
     queueMicrotask(() => {
       if (!event.defaultPrevented) handler(event.open)
@@ -273,7 +272,19 @@ export function TestResults(handle: Handle<TestResultsProps>) {
   let wasRunning = false
 
   return () => {
-    let { command, suites, running = false, error, open, defaultOpen, onOpenChange, mix, ...props } = handle.props
+    let {
+      command,
+      suites,
+      running = false,
+      error,
+      open,
+      defaultOpen,
+      onOpenChange,
+      id,
+      disabled,
+      mix,
+      ...props
+    } = handle.props
     let { state, status, title } = summarizeTestResults({ command, suites, running, error })
 
     // A new run follows its results again.
@@ -292,37 +303,43 @@ export function TestResults(handle: Handle<TestResultsProps>) {
       ) : state === 'empty' ? (
         <p mix={emptyRule}>No tests matched</p>
       ) : (
-        <Trace>
+        <div mix={trace()}>
           {(suites ?? []).map((suite) => (
             <TestSuite key={suite.name} suite={suite} />
           ))}
-        </Trace>
+        </div>
       )
 
     return (
-      <TraceCollapsible
-        data-test-results={state}
-        {...props}
+      <collapsible.Context
+        id={id}
+        disabled={disabled}
         open={open ?? chosen ?? defaultOpen ?? (state === 'failed' || state === 'error')}
-        mix={[
-          mix,
-          onOwnChange((next) => {
-            chosen = next
-            onOpenChange?.(next)
-            void handle.update()
-          }),
-        ]}
       >
-        <TraceCollapsibleTrigger>
-          <TraceLine status={status} statusLabel={status === 'error' ? '' : undefined}>
-            <TraceIcon>
-              <FlaskConicalIcon />
-            </TraceIcon>
-            <TraceTitle>{title}</TraceTitle>
-          </TraceLine>
-        </TraceCollapsibleTrigger>
-        <TraceCollapsibleContent>{detail}</TraceCollapsibleContent>
-      </TraceCollapsible>
+        <div
+          data-test-results={state}
+          {...props}
+          mix={[
+            mix,
+            onOwnChange((next) => {
+              chosen = next
+              onOpenChange?.(next)
+              void handle.update()
+            }),
+          ]}
+        >
+          <button mix={[trace.trigger(), collapsible.trigger()]}>
+            <span mix={trace.line({ status })}>
+              <span mix={trace.icon()}>
+                <FlaskConicalIcon />
+              </span>
+              <span mix={trace.title()}>{title}</span>
+              {status === 'error' ? null : <span mix={trace.status()}>{traceStatusWords(status)}</span>}
+            </span>
+          </button>
+          <div mix={[trace.content(), collapsible.panel()]}>{detail}</div>
+        </div>
+      </collapsible.Context>
     )
   }
 }
@@ -395,9 +412,9 @@ export const TestResultsDemo = clientEntry(
 
     return () => (
       <div mix={exampleRule}>
-        <Trace announce>
+        <div mix={trace({ announce: true })}>
           <TestResults command="pnpm test checkout" running={running} suites={running ? undefined : checkoutSuites} />
-        </Trace>
+        </div>
         {running ? null : <p>{checkoutAnswer}</p>}
         <button
           disabled={running}
@@ -448,9 +465,9 @@ const accountSuites: TestSuiteResult[] = [
 export const TestResultsSuites = clientEntry(import.meta.url, function TestResultsSuites() {
   return () => (
     <div mix={exampleRule}>
-      <Trace>
+      <div mix={trace()}>
         <TestResults command="pnpm test" suites={accountSuites} />
-      </Trace>
+      </div>
     </div>
   )
 })
@@ -459,12 +476,12 @@ export const TestResultsSuites = clientEntry(import.meta.url, function TestResul
 export const TestResultsStates = clientEntry(import.meta.url, function TestResultsStates() {
   return () => (
     <div mix={exampleRule}>
-      <Trace>
+      <div mix={trace()}>
         <TestResults command="pnpm test cart" suites={checkoutSuites.slice(0, 1)} />
         <TestResults command="pnpm test reports" running />
         <TestResults command="pnpm test emails" suites={[]} />
         <TestResults command="pnpm test:e2e" error="Executable doesn't exist: chromium" />
-      </Trace>
+      </div>
     </div>
   )
 })

@@ -92,7 +92,7 @@ describe('TestResults', () => {
       'retries a declined card (failed): true',
     ])
     assert.deepEqual(
-      slots(html, 'trace-collapsible-content').map((panel) => panel.has('hidden')),
+      slots(html, 'trace-content').map((panel) => panel.has('hidden')),
       [false, true, false, false],
     )
     // The counts say failed; only the test's own line adds the status word.
@@ -104,8 +104,13 @@ describe('TestResults', () => {
   it('keeps a passed run closed', async () => {
     let html = await renderToString(<TestResults command="pnpm test cart" suites={suites.slice(0, 1)} />)
 
-    assert.equal(attributes(html, 'slot:trace-collapsible').get('data-test-results'), 'passed')
-    assert.equal(attributes(html, 'slot:trace-collapsible-trigger').get('aria-expanded'), 'false')
+    assert.equal(
+      tags(html)
+        .find((tag) => tag.attributes.has('data-test-results'))
+        ?.attributes.get('data-test-results'),
+      'passed',
+    )
+    assert.equal(attributes(html, 'slot:trace-trigger').get('aria-expanded'), 'false')
     assert.ok(!attributes(html, 'slot:trace-line').has('data-status'))
   })
 
@@ -125,20 +130,20 @@ describe('TestResults', () => {
   it("opens a run that couldn't start on its error, as text", async () => {
     let html = await renderToString(<TestResults command="pnpm test" error={'<b>spawn</b> pnpm ENOENT'} />)
 
-    assert.equal(attributes(html, 'slot:trace-collapsible-trigger').get('aria-expanded'), 'true')
+    assert.equal(attributes(html, 'slot:trace-trigger').get('aria-expanded'), 'true')
     assert.equal(tags(html, 'b').length, 0)
     assert.equal(text(html), 'Failed to run pnpm test<b>spawn</b> pnpm ENOENT')
   })
 
   it('takes defaultOpen for the run, the suite and the failed test', async () => {
     let html = await renderToString(<TestResults command="pnpm test" suites={suites} defaultOpen={false} />)
-    assert.equal(slots(html, 'trace-collapsible-trigger')[0]?.get('aria-expanded'), 'false')
+    assert.equal(slots(html, 'trace-trigger')[0]?.get('aria-expanded'), 'false')
 
     let test = await renderToString(<TestCase test={suites[1]!.tests[1]!} defaultOpen={false} />)
-    assert.equal(attributes(test, 'slot:trace-collapsible-trigger').get('aria-expanded'), 'false')
+    assert.equal(attributes(test, 'slot:trace-trigger').get('aria-expanded'), 'false')
 
     let withoutError = await renderToString(<TestCase test={{ name: 'flaky', status: 'failed' }} />)
-    assert.equal(slots(withoutError, 'trace-collapsible-trigger').length, 0)
+    assert.equal(slots(withoutError, 'trace-trigger').length, 0)
     assert.equal(text(withoutError), 'flaky (failed)')
   })
 })
@@ -162,7 +167,7 @@ describe('the Test Results examples', () => {
 
     let states = await renderToString(<TestResultsStates />)
     assert.deepEqual(
-      slots(states, 'trace-collapsible').flatMap((row) => row.get('data-test-results') ?? []),
+      tags(states).flatMap((tag) => tag.attributes.get('data-test-results') ?? []),
       ['passed', 'running', 'empty', 'error'],
     )
   })

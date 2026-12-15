@@ -88,9 +88,7 @@ function isOpen(card: ReturnType<Page['locator']>) {
 /** What the server renders for each row, which hydration must keep. */
 function states(page: Page) {
   return page
-    .locator(
-      '[role="treeitem"], [data-slot="trace-collapsible-trigger"], [data-slot="inline-citation-card-trigger"], a',
-    )
+    .locator('[role="treeitem"], [data-slot="trace-trigger"], [data-slot="inline-citation-card-trigger"], a')
     .evaluateAll((nodes) =>
       nodes.map((node) =>
         [

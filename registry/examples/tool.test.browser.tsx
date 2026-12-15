@@ -4,7 +4,7 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
-import { Trace } from '#remixcn/ui/trace.tsx'
+import { trace } from '#remixcn/ui/trace.tsx'
 
 import { parseStack, StackTrace, StackTraceDetail } from './stack-trace.tsx'
 import { Tool } from './tool.tsx'
@@ -26,8 +26,9 @@ function trigger(root: ParentNode, name: string) {
   return found
 }
 
-function microtask() {
-  return new Promise<void>((resolve) => queueMicrotask(resolve))
+/** Waits for a list's announcement: its lines batch in a microtask, and the live region writes in a task. */
+function spoken() {
+  return new Promise((resolve) => setTimeout(() => setTimeout(resolve)))
 }
 
 describe('Tool in the browser', () => {
@@ -42,9 +43,9 @@ describe('Tool in the browser', () => {
         void handle.update()
       }
       return () => (
-        <Trace announce>
+        <div mix={trace({ announce: true })}>
           <Tool part={part} streaming={part.state === 'input-available'} />
-        </Trace>
+        </div>
       )
     }
     let { container, act } = mount(t, <Call />)
@@ -67,7 +68,7 @@ describe('Tool in the browser', () => {
         output: 'v24.18.0',
       }),
     )
-    await act(() => microtask())
+    await act(() => spoken())
 
     assert.equal(trigger(container, 'Ran node --version'), row, 'the same button stays, with its focus and state')
     assert.equal(row.getAttribute('aria-expanded'), 'true')
@@ -89,13 +90,13 @@ describe('Tool in the browser', () => {
         void handle.update()
       }
       return () => (
-        <Trace>
+        <div mix={trace()}>
           <Tool
             part={part}
             streaming={part.state === 'input-available'}
             error={<StackTraceDetail stack={part.errorText ?? ''} />}
           />
-        </Trace>
+        </div>
       )
     }
     let { container, act } = mount(t, <Call />)
@@ -118,13 +119,13 @@ describe('StackTrace in the browser', () => {
   it('opens the frames, then the framework frames in their own row', async (t) => {
     let { container, act } = mount(
       t,
-      <Trace>
+      <div mix={trace()}>
         <StackTrace
           stack={
             'TypeError: x is undefined\n    at seedUsers (db/seed.ts:27:34)\n    at Module.load (node:internal/modules/cjs/loader:1289:32)'
           }
         />
-      </Trace>,
+      </div>,
     )
 
     let row = trigger(container, 'Failed: TypeError: x is undefined')
@@ -150,9 +151,9 @@ describe('StackTrace in the browser', () => {
     let stack = error.stack ?? ''
     let { container } = mount(
       t,
-      <Trace>
+      <div mix={trace()}>
         <StackTrace stack={stack} error={String(error)} defaultOpen />
-      </Trace>,
+      </div>,
     )
 
     let title = container.querySelector('[data-slot="trace-title"]')?.textContent

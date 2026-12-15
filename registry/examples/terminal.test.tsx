@@ -4,7 +4,7 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
 import { attributes, shown, slots, tags, text } from '../../test/html.ts'
-import { Trace } from '#remixcn/ui/trace.tsx'
+import { trace } from '#remixcn/ui/trace.tsx'
 
 import {
   summarizeTerminal,
@@ -43,15 +43,20 @@ describe('summarizeTerminal', () => {
 describe('Terminal', () => {
   it('renders a finished command as a closed row: a native button with the title and its output hidden below', async () => {
     let html = await renderToString(
-      <Trace>
+      <div mix={trace()}>
         <Terminal command="pnpm build" exitCode={0} output="Compiled 48 modules" />
-      </Trace>,
+      </div>,
     )
 
-    let trigger = attributes(html, 'slot:trace-collapsible-trigger')
+    let trigger = attributes(html, 'slot:trace-trigger')
     assert.equal(trigger.get('type'), 'button')
     assert.equal(trigger.get('aria-expanded'), 'false')
-    assert.equal(attributes(html, 'slot:trace-collapsible').get('data-terminal'), 'succeeded')
+    assert.equal(
+      tags(html)
+        .find((tag) => tag.attributes.has('data-terminal'))
+        ?.attributes.get('data-terminal'),
+      'succeeded',
+    )
     assert.ok(!attributes(html, 'slot:trace-line').has('data-status'))
     assert.equal(text(shown(html)), 'Ran pnpm build')
     assert.ok(text(html).includes('Compiled 48 modules'), 'the closed output stays in the page for find in page')
@@ -60,7 +65,7 @@ describe('Terminal', () => {
   it('opens on the output of a running command, which says it is busy', async () => {
     let html = await renderToString(<Terminal command="pnpm dev" running output={'> dev\n> node server.ts'} />)
 
-    assert.equal(attributes(html, 'slot:trace-collapsible-trigger').get('aria-expanded'), 'true')
+    assert.equal(attributes(html, 'slot:trace-trigger').get('aria-expanded'), 'true')
     assert.equal(attributes(html, 'slot:trace-line').get('data-status'), 'running')
     let content = attributes(html, 'slot:code-block-content')
     assert.equal(content.get('aria-busy'), 'true')
@@ -72,7 +77,7 @@ describe('Terminal', () => {
   it('stays closed while a running command has printed nothing', async () => {
     let html = await renderToString(<Terminal command="pnpm dev" running />)
 
-    assert.equal(attributes(html, 'slot:trace-collapsible-trigger').get('aria-expanded'), 'false')
+    assert.equal(attributes(html, 'slot:trace-trigger').get('aria-expanded'), 'false')
     assert.equal(slots(html, 'collapsible-content').length, 0)
   })
 
@@ -118,7 +123,7 @@ describe('the Terminal examples', () => {
   it('render readable output on the server: the finished demo opens its last command', async () => {
     let html = await renderToString(<TerminalDemo />)
 
-    let triggers = slots(html, 'trace-collapsible-trigger').map((trigger) => trigger.get('aria-expanded'))
+    let triggers = slots(html, 'trace-trigger').map((trigger) => trigger.get('aria-expanded'))
     assert.deepEqual(triggers, ['false', 'false', 'true'])
     assert.match(text(shown(html)), /Ran pnpm lintRan pnpm testRan pnpm build> acme-invoices@0\.1\.0 build/)
     assert.match(text(shown(html)), /Lint and tests pass, and the build wrote all 12 routes\.Replay/)
@@ -131,7 +136,7 @@ describe('the Terminal examples', () => {
 
     let states = await renderToString(<TerminalStates />)
     assert.deepEqual(
-      slots(states, 'trace-collapsible').map((row) => row.get('data-terminal')),
+      tags(states).flatMap((tag) => tag.attributes.get('data-terminal') ?? []),
       ['running', 'succeeded', 'failed', 'exited'],
     )
   })

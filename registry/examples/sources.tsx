@@ -9,16 +9,9 @@ import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { mirrorInRtl, visuallyHidden } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
-import {
-  Trace,
-  TraceCollapsible,
-  TraceCollapsibleContent,
-  TraceCollapsibleTrigger,
-  TraceIcon,
-  TraceLine,
-  TraceTitle,
-} from '#remixcn/ui/trace.tsx'
-import type { TraceCollapsibleContentProps, TraceCollapsibleProps } from '#remixcn/ui/trace.tsx'
+import { collapsible } from '#remixcn/ui/collapsible.tsx'
+import type { CollapsibleContextProps, CollapsiblePanelOptions } from '#remixcn/ui/collapsible.tsx'
+import { trace } from '#remixcn/ui/trace.tsx'
 
 // The links an agent used for a reply: a row that says how many there are,
 // such as "Used 3 sources", and opens into a link for each one. It's a
@@ -91,15 +84,27 @@ function ArrowUpRightIcon(handle: Handle<IconProps>) {
 const onwardStyles = css(mirrorInRtl)
 const hiddenStyles = css(visuallyHidden)
 
-export interface SourcesProps extends TraceCollapsibleProps {}
+export interface SourcesProps extends Omit<Props<'div'>, 'id'>, Omit<CollapsibleContextProps, 'children'> {}
 
-/** The row that opens the list: a Trace with one collapsible row, and the row's props. */
+/**
+ * The row that opens the list, in a Trace: its open state, as
+ * `collapsible.Context` holds it, and the row's element, which gets your
+ * other props.
+ */
 export function Sources(handle: Handle<SourcesProps>) {
-  return () => (
-    <Trace>
-      <TraceCollapsible {...handle.props} />
-    </Trace>
-  )
+  return () => {
+    let { id, open, defaultOpen, disabled, children, ...props } = handle.props
+
+    return (
+      <div mix={trace()}>
+        <collapsible.Context id={id} open={open} defaultOpen={defaultOpen} disabled={disabled}>
+          <div data-slot="sources" {...props}>
+            {children}
+          </div>
+        </collapsible.Context>
+      </div>
+    )
+  }
 }
 
 export interface SourcesTriggerProps extends Props<'button'> {
@@ -110,30 +115,32 @@ export interface SourcesTriggerProps extends Props<'button'> {
 /** The row's button: a globe and "Used 3 sources", or your own title as children. */
 export function SourcesTrigger(handle: Handle<SourcesTriggerProps>) {
   return () => {
-    let { count, children, ...props } = handle.props
+    let { count, children, mix, ...props } = handle.props
 
     return (
-      <TraceCollapsibleTrigger {...props}>
-        <TraceLine>
-          <TraceIcon>
+      <button {...props} mix={[trace.trigger(), mix, collapsible.trigger()]}>
+        <span mix={trace.line()}>
+          <span mix={trace.icon()}>
             <GlobeIcon />
-          </TraceIcon>
-          <TraceTitle>{children ?? usedSourcesTitle(count)}</TraceTitle>
-        </TraceLine>
-      </TraceCollapsibleTrigger>
+          </span>
+          <span mix={trace.title()}>{children ?? usedSourcesTitle(count)}</span>
+        </span>
+      </button>
     )
   }
 }
 
+export interface SourcesContentProps extends Omit<Props<'div'>, 'id' | 'hidden'>, CollapsiblePanelOptions {}
+
 /** The list the row opens. Put a Source in it for each link. */
-export function SourcesContent(handle: Handle<TraceCollapsibleContentProps>) {
+export function SourcesContent(handle: Handle<SourcesContentProps>) {
   return () => {
-    let { children, ...props } = handle.props
+    let { children, hiddenUntilFound, mix, ...props } = handle.props
 
     return (
-      <TraceCollapsibleContent {...props}>
-        <Trace>{children}</Trace>
-      </TraceCollapsibleContent>
+      <div {...props} mix={[trace.content(), mix, collapsible.panel({ hiddenUntilFound })]}>
+        <div mix={trace()}>{children}</div>
+      </div>
     )
   }
 }
@@ -158,23 +165,23 @@ export function Source(handle: Handle<SourceProps>) {
 
     if (!destination) {
       return (
-        <TraceLine>
-          <TraceTitle>{name}</TraceTitle>
-        </TraceLine>
+        <span mix={trace.line()}>
+          <span mix={trace.title()}>{name}</span>
+        </span>
       )
     }
 
     return (
       <a href={destination} target="_blank" rel="noreferrer">
-        <TraceLine>
-          <TraceTitle>
+        <span mix={trace.line()}>
+          <span mix={trace.title()}>
             {name}
             <span mix={hiddenStyles}> (opens in a new tab)</span>
-          </TraceTitle>
-          <TraceIcon mix={onwardStyles}>
+          </span>
+          <span mix={[trace.icon(), onwardStyles]}>
             <ArrowUpRightIcon />
-          </TraceIcon>
-        </TraceLine>
+          </span>
+        </span>
       </a>
     )
   }

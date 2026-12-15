@@ -1669,11 +1669,7 @@
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/examples/trace-example.tsx",
       "dependsOn": [
         "theme",
-        "styles",
-        "icons",
-        "disclosure",
-        "state",
-        "collapsible"
+        "trace-mixins"
       ],
       "upstreamImports": [
         "cn",
@@ -2531,6 +2527,25 @@
       "note": "Holds sidebar.Context and the roles Sidebar exposes: the wide state, the narrow sheet's state, the cookie and the keyboard shortcut, and the looks, data slots and behavior of the wrapper, trigger, rail, inset, groups, menus and rows on the elements you render."
     },
     {
+      "name": "trace-mixins",
+      "title": "Trace mixins",
+      "kind": "helper",
+      "batch": 8,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/trace.tsx",
+      "dependsOn": [
+        "theme",
+        "styles",
+        "announce"
+      ],
+      "upstreamImports": [
+        "cn",
+        "icon-placeholder",
+        "react"
+      ],
+      "target": "registry/lib/trace-mixins.tsx",
+      "note": "Holds trace() and its roles, which Trace exposes: the look of a list, its rows and lines, their status, a row's trigger and detail on the elements you render, and the status announcements of a list that announces."
+    },
+    {
       "name": "message-mixins",
       "title": "Message mixins",
       "kind": "helper",
@@ -2944,6 +2959,7 @@
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/tool-demo.tsx",
       "dependsOn": [
         "trace",
+        "collapsible",
         "code-block",
         "button",
         "message",
@@ -2992,6 +3008,7 @@
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/stack-trace-demo.tsx",
       "dependsOn": [
         "trace",
+        "collapsible",
         "code-block",
         "button",
         "message",
@@ -3061,6 +3078,7 @@
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/sources-demo.tsx",
       "dependsOn": [
         "trace",
+        "collapsible",
         "button",
         "icons",
         "styles"

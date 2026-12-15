@@ -5,7 +5,7 @@ import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
-import { Trace } from '#remixcn/ui/trace.tsx'
+import { trace } from '#remixcn/ui/trace.tsx'
 
 import { TestResults, TestResultsDemo } from './test-results.tsx'
 import type { TestResultsProps, TestSuiteResult } from './test-results.tsx'
@@ -56,8 +56,8 @@ async function settle(act: (fn: () => unknown) => Promise<void>) {
 }
 
 function row(root: ParentNode, title: RegExp) {
-  let button = [...root.querySelectorAll<HTMLButtonElement>('[data-slot="trace-collapsible-trigger"]')].find(
-    (trigger) => title.test(trigger.textContent ?? ''),
+  let button = [...root.querySelectorAll<HTMLButtonElement>('[data-slot="trace-trigger"]')].find((trigger) =>
+    title.test(trigger.textContent ?? ''),
   )
   if (!button) throw new Error(`No row matches ${title}`)
   return button
@@ -71,12 +71,17 @@ const suites: TestSuiteResult[] = [
   },
 ]
 
+/** Waits for a list's announcement: its lines batch in a microtask, and the live region writes in a task. */
+function spoken() {
+  return new Promise((resolve) => setTimeout(() => setTimeout(resolve)))
+}
+
 describe('TestResults', () => {
   it('keeps one line from the start of a run to its results, so an announcing list reads the change', async (t) => {
     let run = controlled<TestResultsProps>({ command: 'pnpm test', running: true }, (props) => (
-      <Trace announce>
+      <div mix={trace({ announce: true })}>
         <TestResults {...props} />
-      </Trace>
+      </div>
     ))
     let { container, act } = mount(t, run.node)
     let line = container.querySelector('[data-slot="trace-line"]')
@@ -84,7 +89,7 @@ describe('TestResults', () => {
     assert.equal(row(container, /^Running pnpm test/).getAttribute('aria-expanded'), 'false')
 
     await act(() => run.set({ running: false, suites }))
-    await act(() => Promise.resolve())
+    await act(() => spoken())
 
     assert.equal(container.querySelector('[data-slot="trace-line"]'), line)
     assert.equal(region.textContent, 'Ran 2 tests, 1 failed')
@@ -118,18 +123,18 @@ describe('TestResults', () => {
     let { container, act } = mount(
       t,
       <div>
-        <Trace>
+        <div mix={trace()}>
           <TestResults command="pnpm test a" suites={suites} onOpenChange={record('a')} mix={cancel} />
           <TestResults command="pnpm test b" suites={suites.slice(0, 1)} onOpenChange={record('b')} mix={cancel} />
-        </Trace>
-        <Trace mix={cancel}>
+        </div>
+        <div mix={[trace(), cancel]}>
           <TestResults command="pnpm test c" suites={suites} onOpenChange={record('c')} />
           <TestResults command="pnpm test d" suites={suites.slice(0, 1)} onOpenChange={record('d')} />
-        </Trace>
+        </div>
       </div>,
     )
     let runs = [...container.querySelectorAll<HTMLElement>('[data-test-results]')].map((run) =>
-      run.querySelector<HTMLButtonElement>('[data-slot="trace-collapsible-trigger"]')!,
+      run.querySelector<HTMLButtonElement>('[data-slot="trace-trigger"]')!,
     )
 
     for (let run of runs) await act(() => run.click())

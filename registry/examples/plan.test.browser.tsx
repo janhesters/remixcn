@@ -5,7 +5,7 @@ import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
-import { Trace } from '#remixcn/ui/trace.tsx'
+import { trace } from '#remixcn/ui/trace.tsx'
 
 import { Plan, PlanContent, PlanHeader, PlanStep, PlanTitle } from './plan.tsx'
 
@@ -43,7 +43,7 @@ describe('Plan in the browser', () => {
           if (cancel) event.preventDefault()
         })}
       >
-        <Trace>
+        <div mix={trace()}>
           <Plan defaultOpen onOpenChange={(open) => changes.push(open)}>
             <PlanHeader>
               <PlanTitle>Plan: key the image cache</PlanTitle>
@@ -52,7 +52,7 @@ describe('Plan in the browser', () => {
               <PlanStep status="done">Read the cache config</PlanStep>
             </PlanContent>
           </Plan>
-        </Trace>
+        </div>
       </div>,
     )
 
@@ -71,7 +71,7 @@ describe('Plan in the browser', () => {
   it('counts a bare image as the plan content, so the plan opens to show it', async (t) => {
     let { container } = mount(
       t,
-      <Trace>
+      <div mix={trace()}>
         <Plan defaultOpen>
           <PlanHeader>
             <PlanTitle>Plan: key the image cache</PlanTitle>
@@ -80,7 +80,7 @@ describe('Plan in the browser', () => {
             <img alt="The plan as a diagram" width="16" height="16" />
           </PlanContent>
         </Plan>
-      </Trace>,
+      </div>,
     )
 
     assert.equal(trigger(container).getAttribute('aria-expanded'), 'true')

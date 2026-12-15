@@ -3,23 +3,16 @@
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { clientEntry, css, on, ref } from 'remix/component'
-import type { Handle } from 'remix/component'
+import type { Handle, Props } from 'remix/component'
 
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { codeBlock, CodeBlockContent } from '#remixcn/ui/code-block.tsx'
-import { onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
-import {
-  Trace,
-  TraceCollapsible,
-  TraceCollapsibleContent,
-  TraceCollapsibleTrigger,
-  TraceIcon,
-  TraceLine,
-  TraceTitle,
-} from '#remixcn/ui/trace.tsx'
-import type { TraceCollapsibleProps, TraceStatus } from '#remixcn/ui/trace.tsx'
+import { collapsible, onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
+import type { CollapsibleContextProps } from '#remixcn/ui/collapsible.tsx'
+import { trace, traceStatusWords } from '#remixcn/ui/trace.tsx'
+import type { TraceStatus } from '#remixcn/ui/trace.tsx'
 
 // Terminal is a shell command an agent runs, such as a lint, a test run or a
 // build: a Trace row whose line says what ran and how it ended, and whose
@@ -76,7 +69,8 @@ export interface TerminalOutputProps {
   emptyLabel?: string
 }
 
-export interface TerminalProps extends TerminalRun, Omit<TraceCollapsibleProps, 'open' | 'defaultOpen' | 'children'> {
+export interface TerminalProps
+  extends TerminalRun, Omit<Props<'div'>, 'children' | 'id'>, Pick<CollapsibleContextProps, 'id' | 'disabled'> {
   /** Whether the output shows, for a row you control. */
   open?: boolean
   /**
@@ -209,7 +203,7 @@ export function TerminalOutput(handle: Handle<TerminalOutputProps>) {
  */
 function onOwnChange(handler: (open: boolean) => void) {
   return onCollapsibleChange((event) => {
-    if (event.target !== event.currentTarget) return
+    if ((event.target as Node).parentNode !== event.currentTarget) return
     // The event is dispatched from script, so this runs after its last listener.
     queueMicrotask(() => {
       if (!event.defaultPrevented) handler(event.open)
@@ -237,6 +231,8 @@ export function Terminal(handle: Handle<TerminalProps>) {
       defaultOpen,
       onOpenChange,
       emptyLabel,
+      id,
+      disabled,
       mix,
       ...props
     } = handle.props
@@ -248,31 +244,33 @@ export function Terminal(handle: Handle<TerminalProps>) {
     if (chosen === undefined && running && output !== '') chosen = true
 
     return (
-      <TraceCollapsible
-        data-terminal={state}
-        {...props}
-        open={open ?? chosen ?? false}
-        mix={[
-          mix,
-          onOwnChange((next) => {
-            chosen = next
-            onOpenChange?.(next)
-            void handle.update()
-          }),
-        ]}
-      >
-        <TraceCollapsibleTrigger>
-          <TraceLine status={status} statusLabel={state === 'failed' ? '' : undefined}>
-            <TraceIcon>
-              <TerminalIcon />
-            </TraceIcon>
-            <TraceTitle>{title}</TraceTitle>
-          </TraceLine>
-        </TraceCollapsibleTrigger>
-        <TraceCollapsibleContent>
-          <TerminalOutput output={error ?? output} running={running} emptyLabel={emptyLabel} />
-        </TraceCollapsibleContent>
-      </TraceCollapsible>
+      <collapsible.Context id={id} disabled={disabled} open={open ?? chosen ?? false}>
+        <div
+          data-terminal={state}
+          {...props}
+          mix={[
+            mix,
+            onOwnChange((next) => {
+              chosen = next
+              onOpenChange?.(next)
+              void handle.update()
+            }),
+          ]}
+        >
+          <button mix={[trace.trigger(), collapsible.trigger()]}>
+            <span mix={trace.line({ status })}>
+              <span mix={trace.icon()}>
+                <TerminalIcon />
+              </span>
+              <span mix={trace.title()}>{title}</span>
+              {state === 'failed' ? null : <span mix={trace.status()}>{traceStatusWords(status)}</span>}
+            </span>
+          </button>
+          <div mix={[trace.content(), collapsible.panel()]}>
+            <TerminalOutput output={error ?? output} running={running} emptyLabel={emptyLabel} />
+          </div>
+        </div>
+      </collapsible.Context>
     )
   }
 }
@@ -411,7 +409,7 @@ export const TerminalDemo = clientEntry(import.meta.url, function TerminalDemo(h
 
     return (
       <div mix={exampleRule}>
-        <Trace announce>
+        <div mix={trace({ announce: true })}>
           {demoCommands.slice(0, started).map(({ command, lines, exitCode }, index) => {
             let last = index === started - 1
             let shown = last && !done ? lines.slice(0, printed) : lines
@@ -426,7 +424,7 @@ export const TerminalDemo = clientEntry(import.meta.url, function TerminalDemo(h
               />
             )
           })}
-        </Trace>
+        </div>
         {done ? <p>{demoAnswer}</p> : null}
         <button
           disabled={!done}
@@ -461,10 +459,10 @@ Found 0 warnings and 2 errors.
 export const TerminalError = clientEntry(import.meta.url, function TerminalError() {
   return () => (
     <div mix={exampleRule}>
-      <Trace>
+      <div mix={trace()}>
         <Terminal command="pnpm install" exitCode={0} output="Lockfile is up to date, resolution step is skipped" />
         <Terminal command="pnpm lint" exitCode={1} output={lintOutput} defaultOpen />
-      </Trace>
+      </div>
     </div>
   )
 })
@@ -473,7 +471,7 @@ export const TerminalError = clientEntry(import.meta.url, function TerminalError
 export const TerminalStates = clientEntry(import.meta.url, function TerminalStates() {
   return () => (
     <div mix={exampleRule}>
-      <Trace>
+      <div mix={trace()}>
         <Terminal command="pnpm dev" running output={'> acme-invoices@0.1.0 dev\n> node --watch server.ts'} />
         <Terminal command="git add app/invoices" exitCode={0} defaultOpen />
         <Terminal command="pnpm --version" error="command not found: pnpm" defaultOpen />
@@ -482,7 +480,7 @@ export const TerminalStates = clientEntry(import.meta.url, function TerminalStat
           exitCode={2}
           output="app/invoices/tax.ts(8,3): error TS2322: Type 'string' is not assignable to type 'number'."
         />
-      </Trace>
+      </div>
     </div>
   )
 })

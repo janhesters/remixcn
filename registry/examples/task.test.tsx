@@ -42,14 +42,14 @@ describe('Task', () => {
       { expanded: 'true', name: 'Running the metadata tests (in progress)' },
     ])
     assert.deepEqual(
-      slots(html, 'trace-collapsible').map((row) => row.get('data-task-status')),
+      tags(html).flatMap((tag) => tag.attributes.get('data-task-status') ?? []),
       ['done', 'error', 'cancelled', 'running'],
     )
   })
 
   it('keeps the steps of closed tasks in the document, hidden, and links a step that has an href', async () => {
     let html = await renderToString(<TaskExample />)
-    let panels = slots(html, 'trace-collapsible-content')
+    let panels = slots(html, 'trace-content')
 
     assert.deepEqual(
       panels.map((panel) => panel.has('hidden')),
@@ -115,6 +115,6 @@ describe('Task', () => {
       { expanded: 'false', name: 'Updated the page metadata' },
       { expanded: undefined, name: 'Run again' },
     ])
-    assert.equal(slots(html, 'trace-announcer').length, 1)
+    assert.equal(slots(html, 'trace-announcer').length, 0, 'the list adds its live region once its script runs')
   })
 })
