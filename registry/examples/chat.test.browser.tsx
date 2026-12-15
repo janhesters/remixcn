@@ -466,4 +466,57 @@ describe('ChatDemo', () => {
     await wait()
     assert.ok(root.querySelector('[data-slot="empty"]'))
   })
+
+  it('reads a retried reply once it is done, and restores a saved thread quietly at its end when Reset cancels a retry', async (t) => {
+    let paragraph = 'The scroller keeps the reader at the end while a reply arrives, and pauses once they scroll back. '
+    let saved: ChatMessage[] = [
+      { id: 'saved-1', role: 'user', text: 'How does following work?' },
+      { id: 'saved-2', role: 'assistant', text: paragraph.repeat(12) },
+      { id: 'saved-3', role: 'user', text: 'And when a reply is stopped?' },
+      { id: 'saved-4', role: 'assistant', text: `Saved answer. ${paragraph.repeat(12)}` },
+    ]
+    let result = mount(t, <ChatDemo messages={saved} />)
+    let root = result.container
+    let viewport = () => root.querySelector<HTMLElement>('[data-slot="message-scroller-viewport"]')!
+    let reply = () => root.querySelector('[data-message-id="saved-4"]')!
+    let atEnd = () => {
+      let { scrollTop, scrollHeight, clientHeight } = viewport()
+      return Math.abs(scrollHeight - clientHeight - scrollTop) <= 2
+    }
+    await until(() => viewport().scrollHeight > viewport().clientHeight && atEnd())
+
+    let heard: string[] = []
+    let observer = new MutationObserver((records) => {
+      for (let record of records) {
+        let region = (record.target instanceof Element ? record.target : record.target.parentElement)?.closest(
+          '[data-slot="message-scroller-status"]',
+        )
+        if (region?.textContent) heard.push(region.textContent)
+      }
+    })
+    observer.observe(root, { childList: true, characterData: true, subtree: true })
+    t.after(() => observer.disconnect())
+
+    // Reset while a retry streams: the saved thread comes back at its end, and nothing is read.
+    viewport().scrollTop = 0
+    button(reply(), 'Retry').click()
+    await until(() => root.querySelector('[data-slot="chat"][data-status="streaming"]') !== null)
+    await wait(100)
+    button(root, 'Reset').click()
+    await until(() => root.querySelector('[data-slot="chat"][data-status="ready"]') !== null)
+    await until(() => atEnd())
+    await wait(300)
+    assert.ok(reply().textContent?.includes('Saved answer.'))
+    assert.deepEqual(heard, [])
+
+    // A retry that finishes is read once.
+    button(reply(), 'Retry').click()
+    await until(() => root.querySelector('[data-slot="chat"][data-status="streaming"]') !== null)
+    await until(() => root.querySelector('[data-slot="chat"][data-status="ready"]') !== null)
+    await wait(300)
+    let [read, ...more] = heard as string[]
+    assert.deepEqual(more, [])
+    assert.ok(read?.includes("This demo only knows the suggested questions, so it can't answer that one."), read)
+    assert.equal(read.includes('Saved answer.'), false)
+  })
 })

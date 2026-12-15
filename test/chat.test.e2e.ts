@@ -379,14 +379,31 @@ describe('Chat examples', () => {
       ['Retry'],
     )
 
+    // The retried reply keeps its row, and the live region reads it once it's whole.
+    let region = demo.locator('[data-slot="message-scroller-status"]')
+    await region.evaluate((node) => {
+      let heard: string[] = []
+      new MutationObserver(() => heard.push(node.textContent ?? '')).observe(node, { childList: true, subtree: true })
+      Object.assign(node, { heard })
+    })
+    let heard = () => region.evaluate((node) => (node as unknown as { heard: string[] }).heard.filter(Boolean))
+
     await reply.getByRole('button', { name: 'Retry' }).click()
     await status(demo, 'streaming')
     assert.equal(await reply.locator('[data-slot="chat-stopped"]').count(), 0)
-    await page.clock.runFor(5000)
+    await page.clock.runFor(500)
+    await status(demo, 'streaming')
+    assert.deepEqual(await heard(), [])
+    await page.clock.runFor(4500)
     await status(demo, 'ready')
     assert.ok(
       (await reply.locator('[data-slot="ai-message-body"]').textContent())?.startsWith('The theme is already set up'),
     )
+    await page.clock.runFor(100)
+    let read = await heard()
+    assert.equal(read.length, 1)
+    assert.ok(read[0]!.includes('The theme is already set up'), read[0])
+    assert.equal(read[0]!.includes('Stopped'), false)
     assert.deepEqual(
       await demo
         .locator('[data-slot="message-scroller-item"]')
