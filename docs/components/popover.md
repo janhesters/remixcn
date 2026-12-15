@@ -2,7 +2,7 @@
 
 A non-modal dialog beside its trigger, in a native `popover` element in the top layer. A click opens it and moves focus inside, and with `openOnHover` the pointer resting on its trigger opens it too; Escape, a press elsewhere, focus leaving it and its trigger, and its close button close it. Escape and the close button return focus to the trigger.
 
-- Source: `registry/ui/popover.tsx`. Needs `registry/lib/theme.css`, `styles.ts`, `layer.ts`, `focus-scope.ts`, `modal.ts`, `anchor-position.ts`, `hover-intent.ts`, `portal.tsx` and `top-layer.ts`.
+- Source: `registry/ui/popover.tsx`. Needs `registry/lib/theme.css`, `styles.ts`, `state.ts`, `popup.tsx` and the helpers it builds on: `layer.ts`, `focus-scope.ts`, `modal.ts`, `anchor-position.ts`, `hover-intent.ts`, `portal.tsx` and `top-layer.ts`.
 - Examples: `registry/examples/popover-example.tsx`. Run them with `bun run overlays`.
 - Upstream: shadcn/ui [`popover.tsx`](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/popover.tsx), its [docs](https://ui.shadcn.com/docs/components/base/popover), [Base UI Popover](https://base-ui.com/react/components/popover.md), and Remix's [`popover.ts`](https://github.com/remix-run/remix/blob/6ab529634e35cac4eff786b048800831d1c5cf99/packages/ui/src/popover.ts).
 
@@ -10,47 +10,46 @@ A non-modal dialog beside its trigger, in a native `popover` element in the top 
 
 ```tsx
 import { button } from '#remixcn/ui/button.tsx'
-import {
-  Popover,
-  PopoverContent,
-  PopoverDescription,
-  PopoverHeader,
-  PopoverTitle,
-  PopoverTrigger,
-} from '#remixcn/ui/popover.tsx'
+import { popover } from '#remixcn/ui/popover.tsx'
 
-<Popover>
-  <PopoverTrigger mix={button({ variant: 'outline' })}>Payment terms</PopoverTrigger>
-  <PopoverContent align="start">
-    <PopoverHeader>
-      <PopoverTitle>Payment terms</PopoverTitle>
-      <PopoverDescription>Invoices are due 30 days after they are sent.</PopoverDescription>
-    </PopoverHeader>
-  </PopoverContent>
-</Popover>
+<popover.Context>
+  <button mix={[button({ variant: 'outline' }), popover.trigger()]}>Payment terms</button>
+  <popover.Portal>
+    <div mix={popover.content({ align: 'start' })}>
+      <div mix={popover.header()}>
+        <h2 mix={popover.title()}>Payment terms</h2>
+        <p mix={popover.description()}>Invoices are due 30 days after they are sent.</p>
+      </div>
+      <button mix={[button({ variant: 'outline', size: 'sm' }), popover.close()]}>Close</button>
+    </div>
+  </popover.Portal>
+</popover.Context>
 ```
 
-The parts run in the browser inside your client entry, like Button: they take your mixins, which can't cross from the server into an entry. Put the popover in a component you mark with `clientEntry(...)`, as the examples do.
+You render every element and give it its role through `mix` (R-1667). The roles stack with your other mixins, so one button can be a styled Button and the trigger at once. They run in the browser inside your client entry, like Button: they take your mixins, which can't cross from the server into an entry. Put the popover in a component you mark with `clientEntry(...)`, as the examples do.
 
 ## API
 
-### `Popover`
+### `popover.Context`
 
-Groups the parts and holds whether the popover is open. It renders no element.
+Holds whether the popover is open, and the ids its trigger, content, title and description share. It renders no element.
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | `open` | `boolean` | | Whether it's open, for a popover you control. Update it from `PopoverOpenChangeEvent` |
 | `defaultOpen` | `boolean` | `false` | Whether it starts open |
 | `modal` | `boolean` | `false` | Whether the page behind it waits: it can't be scrolled or used, and focus stays in the popover and its trigger |
+| `id` | `string` | the content's own id, else one the Context makes | The content's id, which the trigger names on the server too. A title or description without an id of its own takes `<id>-title` or `<id>-description` |
 
-### `PopoverTrigger` and `popoverTrigger()`
+### `popover.Portal`
 
-`PopoverTrigger` is a native `<button type="button">` that opens and closes the popover. It takes every button prop and `mix`. Give it a Button's look with `mix={button({ variant: 'outline' })}`.
+Renders the content at the end of the page once its client entry runs, as Base UI's Portal does. See [Where it renders](#composition). Content outside it renders in place.
 
-`popoverTrigger()` makes any element the trigger, such as `<button type="button" mix={[button(), popoverTrigger()]}>`. It keeps the element's own `data-slot`. It takes the same options as an object, such as `popoverTrigger({ openOnHover: true })`.
+### `popover.trigger(options?)`
 
-| Prop | Type | Default | What it does |
+Makes the element you render open and close the popover. On a `<button>`, it defaults to `type="button"` and opens the content natively with `popovertarget` before the script runs. It keeps the element's own `data-slot`, so `button()` before it keeps Button's.
+
+| Option | Type | Default | What it does |
 | --- | --- | --- | --- |
 | `openOnHover` | `boolean` | `false` | Whether the pointer resting on the trigger opens it. Keyboard focus doesn't |
 | `delay` | `number` | `300` | With `openOnHover`, milliseconds the pointer rests on the trigger before it opens |
@@ -60,11 +59,11 @@ A popover hover opened stays open while the pointer is on the trigger, the popov
 
 The trigger renders `aria-haspopup="dialog"`, `aria-controls` with the content's id, `aria-expanded` once the popover runs, and `data-popup-open` while open.
 
-### `PopoverContent`
+### `popover.content(options?)`
 
-The popover: a `<div role="dialog">` in the top layer. It takes every `div` prop and `mix`, and:
+Makes the element you render, such as a `<div>`, the popover: `role="dialog"` in the top layer, with the id its trigger names. An `id` of your own on it stays, and the trigger and close button name it, also on the server, unless the Context's `id` gives another. Its look comes first, so a `css()` you mix in after it wins. It takes:
 
-| Prop | Type | Default | What it does |
+| Option | Type | Default | What it does |
 | --- | --- | --- | --- |
 | `side` | `'top' \| 'bottom' \| 'left' \| 'right' \| 'inline-start' \| 'inline-end'` | `'bottom'` | The side of the trigger. Inline sides follow the text direction |
 | `sideOffset` | `number` | `4` | The gap to the trigger, in pixels |
@@ -79,29 +78,29 @@ The popover: a `<div role="dialog">` in the top layer. It takes every `div` prop
 
 It renders `data-open` or `data-closed`, and while open `data-side`, `data-align`, `data-anchor-hidden` while the trigger is scrolled out of view, and the CSS variables `--anchor-width`, `--anchor-height`, `--available-width`, `--available-height` and `--transform-origin`. It's never wider or taller than the room beside the trigger, and scrolls what doesn't fit.
 
-A `PopoverTitle` names the dialog and a `PopoverDescription` describes it: the content points `aria-labelledby` and `aria-describedby` at them. It finds them among its children, inside host elements and `PopoverHeader`, so the server renders the links. One rendered by your own component is linked once the popover runs, and stays linked as its `id` changes. So does content inside your own component and the trigger's `aria-controls`.
+Its title names the dialog and its description describes it, through `aria-labelledby` and `aria-describedby`. On the server and until the script runs, the content names the ids the Context gives them, so the server HTML carries the links. When you give the title or description an `id` of your own, name it on the content with `aria-labelledby` or `aria-describedby`, so the link also holds before the script runs. Once it runs, it names the title and description that joined the Context as they mounted, wherever your own components render them, and drops a link whose part left. A label of your own on the content, `aria-label` or `aria-labelledby`, takes the title's place, and your own `aria-describedby` the description's.
 
-### `PopoverHeader`, `PopoverTitle`, `PopoverDescription`
+### `popover.header()`, `popover.title()`, `popover.description()`
 
-A `<div>` that stacks the title and description, an `<h2>` heading, and a `<p>`. Each takes its element's props and `mix`. Pass an `id` to choose your own.
+`popover.header()` stacks the title and description, on the element you render around them, such as a `<div>`. `popover.title()` makes your element, such as an `<h2>`, the heading that names the popover, and `popover.description()` your element, such as a `<p>`, the sentence that describes it. The title and description keep an `id` of your own, or take theirs from the Context.
 
-### `PopoverClose`
+### `popover.close()`
 
-A native `<button type="button">` that closes the popover with focus back on the trigger. Style it with `button()`.
+Makes the element you render close the popover with focus back on the trigger. On a `<button>`, it defaults to `type="button"` and closes the content natively with `popovertarget` before the script runs. Style it with `button()`.
 
-### `PopoverOpenChangeEvent`
+### `PopoverOpenChangeEvent` and `onPopoverOpenChange()`
 
-Dispatched on the content before the popover opens or closes, with `open`, the next state, `reason` and `cause`, the event that asked. It's cancelable: `preventDefault()` keeps the current state. It doesn't bubble, so a listener on the content hears only its own popover, not one nested inside it.
+Dispatched on the content before the popover opens or closes, with `open`, the next state, `reason` and `cause`, the event that asked. It's cancelable: `preventDefault()` keeps the current state. It bubbles, so `onPopoverOpenChange()` on the content or any element around it hears it; a listener around a nested popover hears that one's too, so compare `event.target` with `event.currentTarget` when only its own counts.
 
 ```tsx
-<PopoverContent mix={on(popoverOpenChangeType, (event) => { open = event.open; handle.update() })}>
+<div mix={[popover.content(), onPopoverOpenChange((event) => { open = event.open; handle.update() })]}>
 ```
 
-`reason` is `'trigger-press'`, `'trigger-hover'` (the pointer arrived on or left a trigger with `openOnHover`), `'close-press'`, `'escape-key'`, `'outside-press'`, `'focus-out'`, `'parent-dismissed'` (its parent popover closed) or `'trigger-removed'`.
+`reason` is `'trigger-press'`, `'trigger-hover'` (the pointer arrived on or left a trigger with `openOnHover`), `'trigger-focus'`, `'close-press'`, `'escape-key'`, `'outside-press'`, `'focus-out'`, `'parent-dismissed'` (its parent popover closed) or `'trigger-removed'`.
 
 ### Also exported
 
-`popoverOpenChangeType`, and the types `PopoverProps`, `PopoverTriggerProps`, `PopoverTriggerOptions`, `PopoverContentProps`, `PopoverOpenChangeReason` and `CollisionAvoidance`.
+The types `PopoverContextProps`, `PopoverTriggerOptions`, `PopoverContentOptions`, `PopoverOpenChangeReason` and `CollisionAvoidance`.
 
 ## Composition
 
@@ -110,36 +109,36 @@ Dispatched on the content before the popover opens or closes, with `open`, the n
 - **Stays in the document.** The content renders while closed, hidden, so the trigger's `aria-controls` always points at it and fields keep what you typed. Base UI unmounts it unless you ask it to keep it mounted.
 - **Nested popovers.** Put one popover in another's content. Presses and focus in the inner one count as inside the outer one, Escape closes the inner one first, and a press outside both closes both.
 - **Modal.** With `modal`, the rest of the page is inert and doesn't scroll. The trigger stays usable, so it can close the popover.
-- **Where it renders.** Once its client entry runs, the content renders through Remix's `Portal` into the body, or into the dialog, popover or form around its trigger, or an element marked with `data-portal-container`. So a nested popover and one inside a modal dialog stay usable, and a field in it still submits and resets with the form around its trigger. It keeps the `dir`, `lang` and `data-theme` it had beside its trigger, and Tab moves between it and the page as if it sat there. A listener or theme token on a wrapper around the trigger reaches it only once you mark that wrapper with `data-portal-container`, or set the token on the root or on the content with `mix`. Server HTML stays in place, and so does a popover that's open, focused or edited before the script runs. Without `Portal`, as in an app locked to a `remix/component` from before Remix 3.4.0, it renders in place.
+- **Where it renders.** Once its client entry runs, content inside `popover.Portal` renders through Remix's `Portal` into the body, or into the dialog, popover or form around its trigger, or an element marked with `data-portal-container`. So a nested popover and one inside a modal dialog stay usable, and a field in it still submits and resets with the form around its trigger. It keeps the `dir`, `lang` and `data-theme` it had beside its trigger, and Tab moves between it and the page as if it sat there. A listener or theme token on a wrapper around the trigger reaches it only once you mark that wrapper with `data-portal-container`, or set the token on the root or on the content with `mix`. Server HTML stays in place, and so does a popover that's open, focused or edited before the script runs. Without `Portal`, as in an app locked to a `remix/component` from before Remix 3.4.0, it renders in place.
 - **Clipping.** The popover sits in the top layer, so a box with `overflow: hidden` around the trigger doesn't clip it.
-- **Overrides.** A `css()` you pass with `mix` renders after the content's own rule, so it wins, as in `mix={css({ width: '10rem' })}`.
+- **Overrides.** A `css()` you mix in after `popover.content()` renders after the content's own rule, so it wins, as in `mix={[popover.content(), css({ width: '10rem' })]}`.
 
 ## Source and behavior map
 
 | Upstream | RemixCN | Notes |
 | --- | --- | --- |
-| `Popover` on Base UI's `Popover.Root` | `Popover` | |
+| `Popover` on Base UI's `Popover.Root` | `popover.Context` | Renders no element |
 | Root `open`, `defaultOpen` | Same | |
-| Root `onOpenChange` | `PopoverOpenChangeEvent` on the content | Cancelable, like `eventDetails.cancel()` |
+| Root `onOpenChange` | `PopoverOpenChangeEvent` on the content, with `onPopoverOpenChange()` | Cancelable, like `eventDetails.cancel()`, and bubbling |
 | Root `modal` | `modal: boolean` | `'trap-focus'` isn't ported: `inert` traps focus and blocks the page together |
 | Root `actionsRef`, `onOpenChangeComplete` | Not ported | `top-layer.ts` ends the exit on its own, so nothing waits for it |
 | Root `handle`, `triggerId`, `defaultTriggerId`, Trigger `payload` | Not ported | One trigger per popover |
-| `PopoverTrigger` on `Popover.Trigger` | `PopoverTrigger` and `popoverTrigger()` | `popoverTrigger()` replaces `render` and `nativeButton` |
+| `PopoverTrigger` on `Popover.Trigger` | `popover.trigger()` on your element | Your own element replaces `render` and `nativeButton` |
 | Trigger `openOnHover`, `delay`, `closeDelay` | Same, with Base UI's defaults: off, 300 ms and 0 ms | The pointer's safe path and timers come from `hover-intent.ts`. A press keeps a popover hover opened, as Base UI's `stickIfOpen`. Hover opening skips the focus manager and the modal backdrop, as Base UI's popup does for `'trigger-hover'` |
 | Trigger `data-popup-open` | Same | `data-pressed` isn't ported |
-| `PopoverContent` on `Portal`, `Positioner` and `Popup` | `PopoverContent`, a native popover, rendered through `portal.tsx` | Once its client entry runs, Remix's `Portal` renders it into the body, or the dialog, popover or form around its trigger, or an element marked with `data-portal-container`, which stand in for `container`. Server HTML, and content that's open, focused or edited before hydration, stays in place. Without `Portal`, it renders in place |
+| `PopoverContent` on `Portal`, `Positioner` and `Popup` | `popover.Portal` around your element with `popover.content()`, a native popover, rendered through `portal.tsx` | The positioner's props are `popover.content()`'s options. Once its client entry runs, Remix's `Portal` renders it into the body, or the dialog, popover or form around its trigger, or an element marked with `data-portal-container`, which stand in for `container`. Server HTML, and content that's open, focused or edited before hydration, stays in place. Without `Portal`, it renders in place |
 | Positioner `side`, `align`, `sideOffset`, `alignOffset` | Same, with shadcn's defaults | Offsets are numbers; the offset functions aren't ported |
 | Positioner `collisionPadding`, `collisionBoundary`, `anchor` | Same | `collisionBoundary` takes an element |
 | Positioner `collisionAvoidance` | `side: 'flip' \| 'none'`, `align: 'shift' \| 'none'` | Shifting on the side axis and flipping only the alignment aren't ported |
 | Positioner `sticky`, `positionMethod`, `disableAnchorTracking`, `arrowPadding` | Not ported | Always fixed, tracked, and hidden while the anchor is out of view |
 | Popup `initialFocus`, `finalFocus` | Same | Elements, functions or `false`; the interaction-type function form isn't ported |
 | `data-open`, `data-closed`, `data-side`, `data-align`, `data-anchor-hidden`, CSS variables | Same | `data-starting-style`, `data-ending-style` and `data-instant` aren't ported |
-| `PopoverHeader`, `PopoverTitle`, `PopoverDescription` | Same | Title and description link to the dialog through `aria-labelledby` and `aria-describedby` |
-| Base UI's `Popover.Close` | `PopoverClose` | shadcn doesn't export one |
+| `PopoverHeader`, `PopoverTitle`, `PopoverDescription` | `popover.header()`, `popover.title()`, `popover.description()` on your elements | Title and description join the Context as they mount and link to the dialog through `aria-labelledby` and `aria-describedby` |
+| Base UI's `Popover.Close` | `popover.close()` on your element | shadcn doesn't export one |
 | `Popover.Arrow`, `Backdrop`, `Viewport` | Not ported | shadcn's popover doesn't draw them |
 | Classes in `style-vega.css` | Same measures and colors | `ring-1` becomes a border, drawn in `CanvasText` in forced colors; `w-72` stays, within the room on screen |
 | Fade and zoom in and out | A fade in and out | A transform would move the box the positioning measures. `top-layer.ts` keeps the closing popup shown, `inert` and where it was, also while its trigger scrolls, until its transitions end, as Remix UI's popover does at commit `9681e82`; a popover the browser opened before the script ran closes at once |
-| Docs: lead preview (`popover-demo`), Basic, Align, With Form, RTL | `PopoverDemo`, `PopoverBasic`, `PopoverAlignments`, `PopoverWithForm`, `PopoverRtl`, in the reference's order and with its text | The demo names its dialog with `PopoverTitle`, where the reference's has a plain heading and no name. The parity comparison is in `docs/component-parity/popover.md` (#252) |
+| Docs: lead preview (`popover-demo`), Basic, Align, With Form, RTL | `PopoverDemo`, `PopoverBasic`, `PopoverAlignments`, `PopoverWithForm`, `PopoverRtl`, in the reference's order and with its text | The demo names its dialog with `popover.title()`, where the reference's has a plain heading and no name. The parity comparison is in `docs/component-parity/popover.md` (#252) |
 | Example: Sides | `PopoverSides` | |
 | Example: In Dialog | `PopoverNested`, `PopoverModal` | The dialog example waits for the Dialog port |
 | — | `PopoverControlled` | The open-change event and an outside button |

@@ -6,29 +6,24 @@ export const page = componentPage({
   name: 'popover',
   keywords: ['popup', 'floating', 'dropdown panel', 'anchor', 'non-modal dialog', 'top layer'],
   usage: `import { button } from '#remixcn/ui/button.tsx'
-import {
-  Popover,
-  PopoverContent,
-  PopoverDescription,
-  PopoverHeader,
-  PopoverTitle,
-  PopoverTrigger,
-} from '#remixcn/ui/popover.tsx'
+import { popover } from '#remixcn/ui/popover.tsx'
 
-<Popover>
-  <PopoverTrigger mix={button({ variant: 'outline' })}>Payment terms</PopoverTrigger>
-  <PopoverContent align="start">
-    <PopoverHeader>
-      <PopoverTitle>Payment terms</PopoverTitle>
-      <PopoverDescription>Invoices are due 30 days after they are sent.</PopoverDescription>
-    </PopoverHeader>
-  </PopoverContent>
-</Popover>`,
+<popover.Context>
+  <button mix={[button({ variant: 'outline' }), popover.trigger()]}>Payment terms</button>
+  <popover.Portal>
+    <div mix={popover.content({ align: 'start' })}>
+      <h2 mix={popover.title()}>Payment terms</h2>
+      <p mix={popover.description()}>Invoices are due 30 days after they are sent.</p>
+      <button mix={[button({ variant: 'outline', size: 'sm' }), popover.close()]}>Close</button>
+    </div>
+  </popover.Portal>
+</popover.Context>`,
   usageNotes: () => (
     <P>
-      The parts run inside your client entry and take your mixins. The content is a native <Code>popover</Code> in the
-      top layer, placed beside its trigger with CSS anchor positioning, or measured where the browser lacks it.{' '}
-      <Code>side</Code>, <Code>align</Code> and their offsets place it.
+      You render each element and give it its role with <Code>mix</Code>; <Code>popover.Context</Code> holds the state
+      they share and renders nothing. The content is a native <Code>popover</Code> in the top layer, placed beside its
+      trigger with CSS anchor positioning, or measured where the browser lacks it. <Code>side</Code>, <Code>align</Code>{' '}
+      and their offsets place it. <Code>onPopoverOpenChange()</Code> hears each change it asks for.
     </P>
   ),
   examples: { module: examples },
@@ -41,11 +36,11 @@ import {
     <List>
       <li>
         The trigger has <Code>aria-haspopup="dialog"</Code>, <Code>aria-controls</Code> and <Code>aria-expanded</Code>.
-        The content is a dialog named by its title and described by its description.
+        The content is a dialog named by its title and described by its description, or by a label of your own.
       </li>
       <li>
-        It isn't modal by default: the page stays usable beside it. <Code>modal</Code> keeps focus in it and its trigger
-        and stops the page scrolling.
+        It isn't modal by default: the page stays usable beside it. <Code>modal</Code> on the Context keeps focus in it
+        and its trigger and stops the page scrolling.
       </li>
       <li>A nested popover closes first on Escape.</li>
     </List>

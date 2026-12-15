@@ -25,10 +25,11 @@ The pieces:
 ```text
 field() on a <div>
 ├── field.label() on a <label>
-└── Popover
-    ├── PopoverTrigger (a Button's look)
-    └── PopoverContent (initialFocus: getCalendarFocusTarget)
-        └── Calendar (name: the form value)
+└── popover.Context
+    ├── <button> with popover.trigger() (a Button's look)
+    └── popover.Portal
+        └── <div> with popover.content({ initialFocus: getCalendarFocusTarget })
+            └── Calendar (name: the form value)
 ```
 
 ## The pickers
@@ -46,7 +47,7 @@ field() on a <div>
 ## Behavior
 
 - **Trigger.** It names itself from its label and the day it shows: `aria-labelledby` lists the label and the trigger, so a screen reader hears "Date, October 30, 2026". An empty Demo or right-to-left trigger shows "Pick a date" in muted text, as shadcn's do.
-- **Focus.** When the popover opens, focus moves to the picked day, else today, else the first available day, through `initialFocus={() => getCalendarFocusTarget(content)}`. The calendar's keys work as in [calendar.md](calendar.md). Escape and a press elsewhere close it, with focus back on the trigger. The date of birth, time, and text field pickers close once a day is picked.
+- **Focus.** When the popover opens, focus moves to the picked day, else today, else the first available day, through `popover.content({ initialFocus: () => getCalendarFocusTarget(content) })`. The calendar's keys work as in [calendar.md](calendar.md). Escape and a press elsewhere close it, with focus back on the trigger. The date of birth, time, and text field pickers close once a day is picked.
 - **Typed days.** `DatePickerInput` takes `YYYY-MM-DD` only. `03/04/2026` means March 4 in the United States and April 3 in most of Europe, so it is refused, not guessed. A typed day that doesn't exist, such as `2026-02-30`, is refused too: once you leave the field, it gets `aria-invalid="true"`, an error message linked by `aria-describedby`, and a custom validity that blocks the submit. While the text is a real day, the description repeats it in words, such as "Monday, June 1, 2026", and the calendar shows its month.
 - **Arrow Down** in the text field opens the calendar. Picking a day writes it into the field and returns focus there. Clear empties the field and keeps focus in it.
 - **Forms.** The pickers with a button submit through the calendar's hidden inputs: one value, or two for a range. The text field is the form value itself, so the browser submits, validates `required` and its `pattern`, and resets it, also without JavaScript. A form reset returns every picker to its default.
@@ -57,12 +58,12 @@ field() on a <div>
 
 | Upstream | RemixCN | Notes |
 | --- | --- | --- |
-| Composition of `Popover` and `Calendar` | Same | `PopoverContent` gets `getCalendarFocusTarget` for its initial focus |
+| Composition of `Popover` and `Calendar` | Same | `popover.content()` gets `getCalendarFocusTarget` for its initial focus |
 | `date-fns` `format(date, "PPP")` | `formatCivilDate(date, locale, { dateStyle: 'long' })` | The user's locale instead of English |
 | `format(date, "LLL dd, y")` for ranges | `formatCivilDateRange(from, to, locale, { dateStyle: 'medium' })` | The locale's own range format |
 | `date.toLocaleDateString()` | `formatCivilDate(date, locale, { dateStyle: 'medium' })` | The same text on server and browser |
 | `lucide-react` icons | `CalendarIcon`, `ChevronDownIcon`, `XIcon` from `icons.tsx` | Drawn for RemixCN |
-| `useState` and `onOpenChange` | Component state, `open`, and `popoverOpenChangeType` | |
+| `useState` and `onOpenChange` | Component state, `open`, and `onPopoverOpenChange()` | |
 | `date-picker-demo` | `DatePickerDemo` | |
 | `date-picker-basic` | `DatePickerBasic` | |
 | `date-picker-range` | `DatePickerRange` | |
