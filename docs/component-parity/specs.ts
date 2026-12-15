@@ -913,7 +913,7 @@ export const specs: ComponentSpec[] = [
         ['persistent', 'Persistent', 'ToastPersistent'],
         ['deduplicated', 'Deduplicated', 'ToastDeduplicated'],
         ['close-all', 'Close all', 'ToastCloseAll'],
-        ['own-provider', 'Own provider', 'ToastOwnProvider'],
+        ['own-viewport', 'Own viewport', 'ToastOwnViewport'],
         ['right-to-left', 'Right to left', 'ToastRightToLeft'],
       ].map(([id, title, name]) => ({ id: id!, title: title!, remixcn: remixcnPreview(name!) })),
     ],

@@ -2,7 +2,7 @@
 
 Sonner's `Toaster` and `toast()` on top of RemixCN's [Toast](toast.md), without the `sonner` or `next-themes` packages. Code written for shadcn's Sonner keeps its calls, and the toasts look and behave as Toast's.
 
-- Source: `registry/ui/sonner.tsx`. Needs `registry/ui/toast.tsx`, `registry/ui/button.tsx` and `registry/lib/styles.ts`.
+- Source: `registry/ui/sonner.tsx`. Needs `registry/ui/toast.tsx`, `registry/ui/button.tsx`, `registry/lib/icons.tsx` and `registry/lib/styles.ts`.
 - Examples: `registry/examples/sonner-example.tsx`. Run them with `bun run toast-examples`.
 - Upstream: shadcn/ui [`sonner.tsx`](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/sonner.tsx), its [example](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/examples/sonner-example.tsx), and the API of [Sonner](https://sonner.emilkowal.ski) 2.0.7, the version shadcn/ui pins. RemixCN copies none of Sonner's code. shadcn's Sonner docs page redirects to Toast.
 
@@ -54,7 +54,7 @@ Shows a toast with `message` as its title and returns its id.
 
 ### `Toaster`
 
-A client entry over `ToastProvider`, `ToastViewport` and Sonner's list. Its props:
+A client entry: a `<section>` with Toast's `toast.viewport()`, and each toast an element with `toast.item()` and Toast's part mixins, from a manager per `id`. Its props:
 
 | Prop | Default | What it does |
 | --- | --- | --- |
@@ -80,7 +80,7 @@ A client entry over `ToastProvider`, `ToastViewport` and Sonner's list. Its prop
 | shadcn's `--normal-bg`, `--normal-text`, `--normal-border`, `--border-radius` | Toast's `--popover`, `--popover-foreground`, `--border` and `--radius-xl` | |
 | Sonner's `toast()` and its methods | `toast()` with the same methods | Throws without a mounted Toaster instead of keeping the toast; the state stays with the page |
 | `toast.promise` returning the id with `unwrap()` | `{ id, unwrap() }` | |
-| `toast.getHistory()`, `toast.getToasts()`, `useSonner()` | `handle.context.get(ToastProvider).toasts` | No toast lives outside a mounted Toaster |
+| `toast.getHistory()`, `toast.getToasts()`, `useSonner()` | Not ported | No toast lives outside a mounted Toaster, and the Toaster keeps its manager to itself |
 | `<Toaster id>` and `toasterId` | Same | Each id has its own manager |
 | `position` | Same names, logical sides | Left and right mirror in right-to-left text, as RemixCN's conventions ask |
 | `hotkey`, `containerAriaLabel`, `closeButton`, `duration`, `visibleToasts`, `expand`, `swipeDirections`, `dir`, `icons` | Same | |
@@ -93,7 +93,7 @@ A client entry over `ToastProvider`, `ToastViewport` and Sonner's list. Its prop
 
 ## Accessibility checks
 
-Sonner's entry renders Toast's parts, so [Toast's checks](toast.md#accessibility-checks) apply. Also automated, in Chromium, Firefox and WebKit:
+Sonner's entry renders Toast's role mixins, so [Toast's checks](toast.md#accessibility-checks) apply. Also automated, in Chromium, Firefox and WebKit:
 
 - `important` toasts are announced as alerts, others as a status.
 - Alt+T moves focus to the newest toast and back. It stays the page's when no toast can take focus, such as while a modal dialog is open, or when the place focus came from can't take it back.
