@@ -1,0 +1,8 @@
+{
+  "name": "prompt-input-mixins",
+  "type": "registry:lib",
+  "title": "Prompt Input mixins",
+  "description": "The promptInput mixins that Prompt Input exposes: a native message form's roles on your own elements, the Context that holds its files and text state, and the bubbling events for a sent message and changed files.",
+  "registryDependencies": ["@remixcn/state", "@remixcn/styles"],
+  "files": [{ "path": "registry/lib/prompt-input-mixins.ts", "type": "registry:lib", "target": "@lib/prompt-input-mixins.ts" }]
+}

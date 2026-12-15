@@ -391,6 +391,30 @@ describe('Context, Model Selector and Prompt Input examples', () => {
     assert.deepEqual([...fields].sort(), ['files=notes.txt (13 bytes)', 'model=gpt-5', 'text=No script'])
   })
 
+  it('send a plain form without a Context, also without JavaScript', async (t) => {
+    let { page } = await open(t, { javaScript: false })
+    let form = example(page, 'server-only-native-form')
+
+    await form.getByRole('button', { name: 'Send' }).click()
+    assert.equal(new URL(page.url()).pathname, '/', 'the browser keeps an empty message from being sent')
+    await form.getByRole('textbox', { name: 'Prompt' }).fill('Plain and native')
+    await form.getByRole('button', { name: 'Send' }).click()
+    assert.deepEqual(await received(page), { request: 'POST /echo', fields: ['prompt=Plain and native'] })
+  })
+
+  it('leave Enter to the browser in a form no client entry renders, while the page runs its script', async (t) => {
+    let { page } = await open(t)
+    let form = example(page, 'server-only-native-form')
+    let prompt = form.getByRole('textbox', { name: 'Prompt' })
+
+    await prompt.fill('One')
+    await prompt.press('Enter')
+    await page.keyboard.type('Two')
+    assert.equal(await prompt.inputValue(), 'One\nTwo')
+    await form.getByRole('button', { name: 'Send' }).click()
+    assert.equal((await received(page)).request, 'POST /echo')
+  })
+
   it('without JavaScript, read the share used on each Context button, with every card hidden', async (t) => {
     let { page } = await open(t, { javaScript: false })
 
@@ -450,7 +474,7 @@ describe('Context, Model Selector and Prompt Input examples', () => {
 
     await prompt.getByRole('textbox', { name: 'Message' }).fill('Typed early')
     await prompt.getByLabel('Attach files').setInputFiles([file('early.txt')])
-    // Only the onSubmit can send these messages, and the menus can't reach the form yet.
+    // Only their listeners can send these messages, and the menus can't reach the form yet.
     await pressAnyway(prompt.getByRole('button', { name: 'Send' }))
     await selector.getByRole('textbox', { name: 'Message' }).fill('Also early')
     await pressAnyway(selector.getByRole('button', { name: 'Send' }))
