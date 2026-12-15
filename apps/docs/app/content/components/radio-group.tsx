@@ -4,18 +4,20 @@ import { Code, List, P } from '../../ui.tsx'
 
 export const page = componentPage({
   name: 'radio-group',
-  keywords: ['radio', 'option', 'choice', 'single choice', 'radiogroup'],
-  usage: `import { RadioGroup, RadioGroupItem } from '#remixcn/ui/radio-group.tsx'
+  keywords: ['radio', 'option', 'choice', 'single choice', 'radiogroup', 'radioGroup', 'mixin'],
+  usage: `import { radio, radioGroup } from '#remixcn/ui/radio-group.tsx'
 
-<RadioGroup name="plan" defaultValue="monthly" aria-label="Billing plan">
-  <label><RadioGroupItem value="monthly" /> Monthly</label>
-  <label><RadioGroupItem value="yearly" /> Yearly</label>
-</RadioGroup>`,
+<div role="radiogroup" aria-label="Billing plan" mix={radioGroup()}>
+  <label><input type="radio" name="plan" value="monthly" defaultChecked mix={radio()} /> Monthly</label>
+  <label><input type="radio" name="plan" value="yearly" mix={radio()} /> Yearly</label>
+</div>`,
   usageNotes: () => (
     <P>
-      The group hands <Code>name</Code>, <Code>value</Code>, <Code>defaultValue</Code>, <Code>disabled</Code>,{' '}
-      <Code>required</Code> and <Code>form</Code> to every radio. Without a <Code>name</Code>, the radios share a
-      generated one. Listen to the native <Code>change</Code> event, which bubbles to the group.
+      You render the native radios and give them one <Code>name</Code>, so the browser groups them. Put{' '}
+      <Code>radio()</Code> on each <Code>{'<input type="radio">'}</Code> and <Code>radioGroup()</Code> on the element
+      around them, a <Code>{'<div role="radiogroup">'}</Code> or a <Code>{'<fieldset>'}</Code> with a legend.{' '}
+      <Code>defaultChecked</Code>, <Code>disabled</Code>, <Code>required</Code> and <Code>form</Code> stay on the
+      radios. Listen to the native <Code>change</Code> event, which bubbles to the group.
     </P>
   ),
   examples: {
@@ -42,18 +44,34 @@ export const page = componentPage({
   accessibility: () => (
     <List>
       <li>
-        The group has the <Code>radiogroup</Code> role and <Code>aria-required</Code> when required. Name it with{' '}
-        <Code>aria-label</Code>, or with a fieldset's legend.
+        <Code>radioGroup()</Code> gives the element the <Code>radiogroup</Code> role when it has none. Name it with{' '}
+        <Code>aria-label</Code>, or with a fieldset's legend, and add <Code>aria-required="true"</Code> beside{' '}
+        <Code>required</Code> radios.
       </li>
       <li>The radios are native, so the keys and the arrow direction in right-to-left text are the browser's own.</li>
-      <li>In forced colors the system draws its own radios.</li>
+      <li>
+        <Code>radio()</Code> draws the radio itself with <Code>appearance: none</Code>. In forced colors its ring and
+        dot are drawn in the system's text color, so a checked radio still shows.
+      </li>
     </List>
   ),
   forms: () => (
     <P>
-      The checked radio submits its value under the group's name, and a reset restores <Code>defaultValue</Code>. A
-      controlled group (<Code>value</Code>) checks the radio of its value again after each change, so its owner decides.
+      The checked radio submits its value under its name, and a reset restores <Code>defaultChecked</Code>. For a group
+      its owner controls, write <Code>checked</Code> on each radio and pass the same value to{' '}
+      <Code>{'radioGroup({ value })'}</Code>: it checks the radio of that value again after each change, so the owner
+      decides. <Code>{'radioGroup({ readOnly: true })'}</Code>, with <Code>{'radio({ readOnly: true })'}</Code> on each
+      radio, keeps the selection and still submits it.
     </P>
   ),
-  withoutJavaScript: () => <P>Radio Group is native radios: everything works before any script runs.</P>,
+  withoutJavaScript: () => (
+    <P>
+      The radios are native: selecting, the arrow keys, Tab, submitting and resetting work before any script runs. A
+      controlled group needs its client entry's script. In a read-only group, <Code>{'radio({ readOnly: true })'}</Code>{' '}
+      keeps each radio that isn't checked disabled until the script runs, so the checked radio holds the Tab stop and
+      submits the value, and nothing can change it. When the checked radio is itself disabled, render the other options
+      as <Code>{'<button type="button" role="radio" aria-checked="false">'}</Code> with their labels and{' '}
+      <Code>radio()</Code>: Tab still reaches each one by its name, and none can change the selection.
+    </P>
+  ),
 })

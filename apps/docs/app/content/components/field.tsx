@@ -7,12 +7,12 @@ const namedRadioGroup = `<fieldset mix={field.set()}>
     Subscription Plan
   </legend>
   <p id="plan-description" mix={field.description()}>Yearly and lifetime plans offer significant savings.</p>
-  <RadioGroup name="plan" defaultValue="monthly" aria-labelledby="plan-legend" aria-describedby="plan-description">
+  <div role="radiogroup" aria-labelledby="plan-legend" aria-describedby="plan-description" mix={radioGroup()}>
     <div mix={field({ orientation: 'horizontal' })}>
-      <RadioGroupItem value="monthly" id="plan-monthly" />
+      <input type="radio" name="plan" value="monthly" id="plan-monthly" defaultChecked mix={radio()} />
       <label for="plan-monthly" mix={field.label()}>Monthly</label>
     </div>
-  </RadioGroup>
+  </div>
 </fieldset>`
 
 const contextWiring = `<field.Context id="email">
@@ -109,8 +109,8 @@ let invalid = fieldErrorMessages(errors.email).length > 0
         </li>
         <li>
           Group radios in a <Code>{'<fieldset>'}</Code> with a <Code>{'<legend>'}</Code>. The legend names the fieldset,
-          but not the radio group inside it, so give the legend an <Code>id</Code> and point the <Code>RadioGroup</Code>
-          's <Code>aria-labelledby</Code> at it. The group then takes its name from the visible legend, as the snippet
+          but not the radio group inside it, so give the legend an <Code>id</Code> and point the group's{' '}
+          <Code>aria-labelledby</Code> at it. The group then takes its name from the visible legend, as the snippet
           below shows.
         </li>
         <li>
