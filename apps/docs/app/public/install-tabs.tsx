@@ -5,10 +5,10 @@
 // other, and the tabs hide. So do
 // the method tabs two seconds after the page shows while they still don't run. Those
 // rules sit in docs.css, in the app layer, which beats the components' own.
-import { attrs, clientEntry, on, ref } from 'remix/component'
+import { clientEntry, ref } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { Tabs, TabsList, TabsTrigger, tabsChangeType } from '../../../../registry/ui/tabs.tsx'
+import { onTabsChange, tabs } from '../../../../registry/ui/tabs.tsx'
 
 import { revealType } from './reveal.ts'
 
@@ -67,7 +67,7 @@ export const MethodTabs = clientEntry(import.meta.url, function MethodTabs(handl
   // Until the tabs run, the panels show as they do without scripting, once two seconds pass.
   let ready = false
 
-  let change = on<HTMLDivElement, typeof tabsChangeType>(tabsChangeType, (event) => {
+  let change = onTabsChange((event) => {
     if (event.defaultPrevented || event.value === null) return
     selected = event.value
     void handle.update()
@@ -110,25 +110,22 @@ export const MethodTabs = clientEntry(import.meta.url, function MethodTabs(handl
     let { id, label, methods } = handle.props
     let ids = methodIds(id)
     return (
-      <Tabs
-        id={id}
-        value={selected}
-        data-docs-install-tabs=""
-        data-docs-ready={ready ? '' : undefined}
-        mix={[change, followHash]}
-      >
-        <TabsList variant="line" aria-label={label}>
-          {methods.map((method) => (
-            <TabsTrigger
-              key={method.value}
-              value={method.value}
-              mix={attrs({ 'aria-controls': ids.panel(method.value) })}
-            >
-              {method.title}
-            </TabsTrigger>
-          ))}
-        </TabsList>
-      </Tabs>
+      <tabs.Context id={id} value={selected}>
+        <div data-docs-install-tabs="" data-docs-ready={ready ? '' : undefined} mix={[tabs.root(), change, followHash]}>
+          <div aria-label={label} mix={tabs.list({ variant: 'line' })}>
+            {methods.map((method) => (
+              <button
+                key={method.value}
+                value={method.value}
+                aria-controls={ids.panel(method.value)}
+                mix={tabs.tab({ value: method.value })}
+              >
+                {method.title}
+              </button>
+            ))}
+          </div>
+        </div>
+      </tabs.Context>
     )
   }
 })

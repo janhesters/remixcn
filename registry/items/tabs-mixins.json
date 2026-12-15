@@ -1,0 +1,8 @@
+{
+  "name": "tabs-mixins",
+  "type": "registry:lib",
+  "title": "Tabs mixins",
+  "description": "The tabs roles that Tabs exposes: tabs.Context with tabs.root(), tabs.list(), tabs.tab() and tabs.panel() on your elements, with one tab stop, arrow keys and every panel in the server HTML.",
+  "registryDependencies": ["@remixcn/composite", "@remixcn/state", "@remixcn/styles"],
+  "files": [{ "path": "registry/lib/tabs-mixins.tsx", "type": "registry:lib", "target": "@lib/tabs-mixins.tsx" }]
+}

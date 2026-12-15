@@ -14,7 +14,7 @@
 // show the one it marks while this entry shows Code.
 // Without scripting, the frame keeps the whole width, the command and every
 // file show, and only the controls that need a script hide.
-import { attrs, clientEntry, css, on, ref } from 'remix/component'
+import { clientEntry, css, on, ref } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { CheckIcon, Icon } from '../../../../registry/lib/icons.tsx'
@@ -22,7 +22,7 @@ import { visuallyHidden } from '../../../../registry/lib/styles.ts'
 import { button } from '../../../../registry/ui/button.tsx'
 import { onResizableLayoutChange, resizable } from '../../../../registry/ui/resizable.tsx'
 import { separator } from '../../../../registry/ui/separator.tsx'
-import { Tabs, TabsList, TabsTrigger, tabsChangeType } from '../../../../registry/ui/tabs.tsx'
+import { onTabsChange, tabs } from '../../../../registry/ui/tabs.tsx'
 import { onToggleGroupChange, toggleGroup } from '../../../../registry/ui/toggle-group.tsx'
 
 import { highlightShown, repaintSelection } from './highlight-on-open.ts'
@@ -150,7 +150,7 @@ export const BlockViewer = clientEntry(import.meta.url, function BlockViewer(han
     void handle.update()
   })
 
-  let pickView = on<HTMLDivElement, typeof tabsChangeType>(tabsChangeType, (event) => {
+  let pickView = onTabsChange((event) => {
     if (event.defaultPrevented || (event.value !== 'preview' && event.value !== 'code')) return
     view = event.value
     void handle.update().then(() => {
@@ -236,16 +236,18 @@ export const BlockViewer = clientEntry(import.meta.url, function BlockViewer(han
         mix={start}
       >
         <div data-docs-block-toolbar="">
-          <Tabs id={views.tabs} value={view} inert={waiting} data-docs-block-views="" mix={pickView}>
-            <TabsList aria-label={`View of ${title}`}>
-              <TabsTrigger value="preview" mix={attrs({ 'aria-controls': views.panel('preview') })}>
-                Preview
-              </TabsTrigger>
-              <TabsTrigger value="code" mix={attrs({ 'aria-controls': views.panel('code') })}>
-                Code
-              </TabsTrigger>
-            </TabsList>
-          </Tabs>
+          <tabs.Context id={views.tabs} value={view}>
+            <div inert={waiting} data-docs-block-views="" mix={[tabs.root(), pickView]}>
+              <div aria-label={`View of ${title}`} mix={tabs.list()}>
+                <button aria-controls={views.panel('preview')} mix={tabs.tab({ value: 'preview' })}>
+                  Preview
+                </button>
+                <button aria-controls={views.panel('code')} mix={tabs.tab({ value: 'code' })}>
+                  Code
+                </button>
+              </div>
+            </div>
+          </tabs.Context>
           <div role="none" data-docs-block-separator="views" mix={separator({ orientation: 'vertical' })} />
           <a href={`#${name}`} data-docs-block-description="">
             {description.replace(/\.$/, '')}

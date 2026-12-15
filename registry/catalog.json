@@ -1530,8 +1530,7 @@
       "behavior": "https://base-ui.com/react/components/tabs.md",
       "dependsOn": [
         "theme",
-        "styles",
-        "composite"
+        "tabs-mixins"
       ],
       "upstreamImports": [
         "@base-ui/react",
@@ -2693,6 +2692,29 @@
       "upstreamImports": [],
       "target": "registry/lib/inline-citation-mixins.ts",
       "note": "Holds inlineCitation and its roles, which Inline Citation exposes: a secondary chip beside hoverCard.trigger() that a tap opens, a card that stays phrasing content beside hoverCard.content(), and the source's title, description, link and quote, with citationHref(), citationHost() and citationLabel()."
+    },
+    {
+      "name": "tabs-mixins",
+      "title": "Tabs mixins",
+      "kind": "helper",
+      "batch": 3,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/tabs.tsx",
+      "adaptedFrom": [
+        "https://github.com/mui/base-ui/blob/06cf9a0064231a1393cd43d86439bbc52255fa5a/packages/react/src/tabs/root/TabsRoot.tsx",
+        "https://github.com/remix-run/remix/blob/9681e82041a42e0b455ea6e3611fa39aa5efe85e/packages/ui/src/tabs.ts"
+      ],
+      "dependsOn": [
+        "styles",
+        "state",
+        "composite"
+      ],
+      "upstreamImports": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "target": "registry/lib/tabs-mixins.tsx",
+      "note": "Holds tabs and its roles, which Tabs exposes: tabs.Context keeps the selected tab, and tabs.root(), tabs.list(), tabs.tab() and tabs.panel() put the look, ARIA and keys on the elements you render. Tabs and panels join the Context through state.ts, and the list's keys come from rovingFocus()."
     },
     {
       "name": "scroll-area-mixins",

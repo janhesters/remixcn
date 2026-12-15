@@ -23,7 +23,7 @@ function preview(page: Page, name: string) {
 // The examples #255's brief names, by export and the fragment their heading
 // links, with what their View Code must show for a reader to copy them whole.
 const named = [
-  ['CodeBlockTabs', 'example-tabs', ['TabsTrigger', 'codeBlock.copy(']],
+  ['CodeBlockTabs', 'example-tabs', ['tabs.tab(', 'codeBlock.copy(']],
   ['CodeBlockLanguages', 'example-languages', ["text: '@import '", "title: 'scripts/greet.py'", 'splitTokenLines(']],
   [
     'CodeBlockTerminalOutput',

@@ -17,7 +17,7 @@ import { item } from '../../../../registry/ui/item.tsx'
 import { nativeSelect } from '../../../../registry/ui/native-select.tsx'
 import { progress } from '../../../../registry/ui/progress.tsx'
 import { table } from '../../../../registry/ui/table.tsx'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../../../registry/ui/tabs.tsx'
+import { tabs } from '../../../../registry/ui/tabs.tsx'
 import { toggleGroup } from '../../../../registry/ui/toggle-group.tsx'
 import { NavCard, PaymentsCard } from './showcase.tsx'
 import type { NavSection, PaymentAction } from './showcase.tsx'
@@ -415,27 +415,29 @@ export function Faq() {
   return () => (
     <div mix={card()}>
       <div mix={card.content()}>
-        <Tabs defaultValue="general">
-          <TabsList mix={styles.fullTabs}>
+        <tabs.Context defaultValue="general">
+          <div mix={tabs.root()}>
+            <div mix={[tabs.list(), styles.fullTabs]}>
+              {questionTabs.map((tab) => (
+                <button key={tab.value} mix={[tabs.tab({ value: tab.value }), styles.tab]}>
+                  {tab.label}
+                </button>
+              ))}
+            </div>
             {questionTabs.map((tab) => (
-              <TabsTrigger key={tab.value} value={tab.value} mix={styles.tab}>
-                {tab.label}
-              </TabsTrigger>
+              <div key={tab.value} mix={tabs.panel({ value: tab.value })}>
+                <Accordion defaultValue={['0']} headingLevel={3}>
+                  {tab.questions.map((item, index) => (
+                    <AccordionItem key={item.q} value={String(index)}>
+                      <AccordionTrigger>{item.q}</AccordionTrigger>
+                      <AccordionContent>{item.a}</AccordionContent>
+                    </AccordionItem>
+                  ))}
+                </Accordion>
+              </div>
             ))}
-          </TabsList>
-          {questionTabs.map((tab) => (
-            <TabsContent key={tab.value} value={tab.value}>
-              <Accordion defaultValue={['0']} headingLevel={3}>
-                {tab.questions.map((item, index) => (
-                  <AccordionItem key={item.q} value={String(index)}>
-                    <AccordionTrigger>{item.q}</AccordionTrigger>
-                    <AccordionContent>{item.a}</AccordionContent>
-                  </AccordionItem>
-                ))}
-              </Accordion>
-            </TabsContent>
-          ))}
-        </Tabs>
+          </div>
+        </tabs.Context>
       </div>
       <div mix={card.footer()}>
         <button mix={[button({ variant: 'outline' }), s.full]}>Contact Support</button>

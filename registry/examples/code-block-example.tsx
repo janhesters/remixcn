@@ -13,7 +13,7 @@ import { button } from '#remixcn/ui/button.tsx'
 import { codeBlock, CodeBlockContent, CodeBlockLine, splitCodeLines, splitTokenLines } from '#remixcn/ui/code-block.tsx'
 import type { CodeBlockLineVariant, CodeBlockToken } from '#remixcn/ui/code-block.tsx'
 import { message } from '#remixcn/ui/message.tsx'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '#remixcn/ui/tabs.tsx'
+import { tabs } from '#remixcn/ui/tabs.tsx'
 import {
   Trace,
   TraceCollapsible,
@@ -962,31 +962,33 @@ const files = [
 /** One file per tab, each in its own block with a copy button. */
 export const CodeBlockTabs = clientEntry(import.meta.url, function CodeBlockTabs() {
   return () => (
-    <Tabs defaultValue="route">
-      <TabsList aria-label="Files">
+    <tabs.Context defaultValue="route">
+      <div mix={tabs.root()}>
+        <div aria-label="Files" mix={tabs.list()}>
+          {files.map((file) => (
+            <button key={file.id} mix={tabs.tab({ value: file.id })}>
+              {file.title.split('/').at(-1)}
+            </button>
+          ))}
+        </div>
         {files.map((file) => (
-          <TabsTrigger key={file.id} value={file.id}>
-            {file.title.split('/').at(-1)}
-          </TabsTrigger>
-        ))}
-      </TabsList>
-      {files.map((file) => (
-        <TabsContent key={file.id} value={file.id}>
-          <div mix={codeBlock()}>
-            <div mix={codeBlock.header()}>
-              <span mix={codeBlock.title()}>{file.title}</span>
-              <div mix={codeBlock.actions()}>
-                <button
-                  aria-label="Copy"
-                  mix={[button({ variant: 'ghost', size: 'icon-xs' }), codeBlock.copy(file.code)]}
-                />
+          <div key={file.id} mix={tabs.panel({ value: file.id })}>
+            <div mix={codeBlock()}>
+              <div mix={codeBlock.header()}>
+                <span mix={codeBlock.title()}>{file.title}</span>
+                <div mix={codeBlock.actions()}>
+                  <button
+                    aria-label="Copy"
+                    mix={[button({ variant: 'ghost', size: 'icon-xs' }), codeBlock.copy(file.code)]}
+                  />
+                </div>
               </div>
+              <CodeBlockContent lineNumbers>{file.code}</CodeBlockContent>
             </div>
-            <CodeBlockContent lineNumbers>{file.code}</CodeBlockContent>
           </div>
-        </TabsContent>
-      ))}
-    </Tabs>
+        ))}
+      </div>
+    </tabs.Context>
   )
 })
 
