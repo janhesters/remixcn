@@ -5,36 +5,33 @@ import { A, Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'menubar',
   keywords: ['menu bar', 'application menu', 'file edit view', 'desktop', 'menus'],
-  usage: `import {
-  Menubar,
-  MenubarContent,
-  MenubarItem,
-  MenubarMenu,
-  MenubarShortcut,
-  MenubarTrigger,
-} from '#remixcn/ui/menubar.tsx'
+  usage: `import { menu, menubar } from '#remixcn/ui/menubar.tsx'
 
-<Menubar>
-  <MenubarMenu>
-    <MenubarTrigger>File</MenubarTrigger>
-    <MenubarContent>
-      <MenubarItem>
-        New invoice <MenubarShortcut>⌘N</MenubarShortcut>
-      </MenubarItem>
-    </MenubarContent>
-  </MenubarMenu>
-  <MenubarMenu>
-    <MenubarTrigger>Edit</MenubarTrigger>
-    <MenubarContent>
-      <MenubarItem>Undo</MenubarItem>
-    </MenubarContent>
-  </MenubarMenu>
-</Menubar>`,
+<menubar.Context>
+  <div mix={menubar.root()}>
+    <menu.Context>
+      <button mix={menubar.trigger()}>File</button>
+      <div mix={menu.content()}>
+        <button mix={menu.item()}>
+          New invoice <span mix={menu.shortcut()}>⌘N</span>
+        </button>
+      </div>
+    </menu.Context>
+    <menu.Context>
+      <button mix={menubar.trigger()}>Edit</button>
+      <div mix={menu.content()}>
+        <button mix={menu.item()}>Undo</button>
+      </div>
+    </menu.Context>
+  </div>
+</menubar.Context>`,
   usageNotes: () => (
     <P>
-      Each menu is <A to="docs/components/dropdown-menu/">Dropdown Menu</A>'s engine, with its own <Code>open</Code>,{' '}
-      <Code>defaultOpen</Code> and <Code>onOpenChange</Code>, as in Base UI. Once a menu is open, the pointer opens the
-      others by moving onto their buttons. Render it inside your client entry.
+      <Code>menubar.root()</Code> makes the element you render the bar, and <Code>menubar.trigger()</Code> each button.
+      Each menu is a <Code>menu.Context</Code> of <A to="docs/components/dropdown-menu/">Dropdown Menu</A>, whose page
+      documents its parts, with its own <Code>open</Code> and <Code>defaultOpen</Code>, and its{' '}
+      <Code>onMenuOpenChange()</Code> event, as in Base UI. Once a menu is open, the pointer opens the others by moving
+      onto their buttons. The mixins run inside your client entry.
     </P>
   ),
   examples: {
@@ -52,13 +49,18 @@ export const page = componentPage({
     <List>
       <li>
         The bar has the <Code>menubar</Code> role and one tab stop. The arrow keys skip disabled buttons and wrap unless{' '}
-        <Code>loopFocus</Code> is false.
+        <Code>loopFocus</Code> on <Code>menubar.Context</Code> is false.
       </li>
       <li>
-        <Code>orientation="vertical"</Code> runs the buttons down, with the up and down arrows between them.
+        <Code>orientation="vertical"</Code> on <Code>menubar.Context</Code> runs the buttons down, with the up and down
+        arrows between them.
       </li>
       <li>On a narrow screen its buttons wrap.</li>
     </List>
   ),
-  withoutJavaScript: () => <P>Each button opens its menu natively, as Dropdown Menu's does.</P>,
+  withoutJavaScript: () => (
+    <P>
+      Each button opens its menu natively with <Code>popovertarget</Code>, as Dropdown Menu's does.
+    </P>
+  ),
 })

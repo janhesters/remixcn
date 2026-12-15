@@ -167,7 +167,7 @@ Each bubbles and has `cause`, the event that asked. `MenuOpenChangeEvent` has `o
 
 ### Also exported
 
-The types `MenuContextProps`, `MenuRadioContextProps`, `MenuContentOptions`, `MenuItemOptions`, `MenuCheckboxItemOptions`, `MenuRadioItemOptions`, `MenuLabelOptions`, `MenuSubTriggerOptions`, `MenuOpenChangeReason` and `CollisionAvoidance`. `MenuRoot`, `getMenu`, `menuOfTrigger` and their types are the engine Context Menu and Menubar build on; an app doesn't need them.
+The types `MenuContextProps`, `MenuRadioContextProps`, `MenuContentOptions`, `MenuItemOptions`, `MenuCheckboxItemOptions`, `MenuRadioItemOptions`, `MenuLabelOptions`, `MenuSubTriggerOptions`, `MenuOpenChangeReason` and `CollisionAvoidance`. `getMenu`, `menuOfTrigger` and their types are the engine Context Menu's `menu.contextTrigger()` and Menubar's `menubar.trigger()` build on: a trigger role joins its `menu.Context` to its family with `join()`. An app doesn't need them.
 
 ## Composition
 
