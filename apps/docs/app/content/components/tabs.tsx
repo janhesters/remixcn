@@ -5,22 +5,23 @@ import { Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'tabs',
   keywords: ['tab', 'tablist', 'panel', 'segmented', 'views'],
-  usage: `import { on } from 'remix/component'
-import { Tabs, TabsContent, TabsList, TabsTrigger, tabsChangeType } from '#remixcn/ui/tabs.tsx'
+  usage: `import { onTabsChange, tabs } from '#remixcn/ui/tabs.tsx'
 
-<Tabs id="settings" defaultValue="account" mix={on(tabsChangeType, (event) => remember(event.value))}>
-  <TabsList aria-label="Settings">
-    <TabsTrigger value="account">Account</TabsTrigger>
-    <TabsTrigger value="password">Password</TabsTrigger>
-  </TabsList>
-  <TabsContent value="account">…</TabsContent>
-  <TabsContent value="password">…</TabsContent>
-</Tabs>`,
+<tabs.Context id="settings" defaultValue="account">
+  <div mix={[tabs.root(), onTabsChange((event) => remember(event.value))]}>
+    <div aria-label="Settings" mix={tabs.list({ variant: 'line' })}>
+      <button mix={tabs.tab({ value: 'account' })}>Account</button>
+      <button mix={tabs.tab({ value: 'password' })}>Password</button>
+    </div>
+    <section mix={tabs.panel({ value: 'account' })}>…</section>
+    <section mix={tabs.panel({ value: 'password' })}>…</section>
+  </div>
+</tabs.Context>`,
   usageNotes: () => (
     <P>
-      Render Tabs inside a client entry of your app, with an <Code>id</Code> that stays the same on the server and in
-      the browser. By default the arrow keys only move focus and Enter or Space selects; set{' '}
-      <Code>activateOnFocus</Code> when panels show at once.
+      You render each element and mix in its role. Render them inside a client entry of your app, with an{' '}
+      <Code>id</Code> on <Code>tabs.Context</Code> that stays the same on the server and in the browser. By default the
+      arrow keys only move focus and Enter or Space selects; set <Code>activateOnFocus</Code> when panels show at once.
     </P>
   ),
   examples: {
@@ -45,19 +46,25 @@ import { Tabs, TabsContent, TabsList, TabsTrigger, tabsChangeType } from '#remix
   accessibility: () => (
     <List>
       <li>
-        The list has the <Code>tablist</Code> role, each trigger <Code>tab</Code> with <Code>aria-selected</Code>, and
-        each panel <Code>tabpanel</Code>, named by its tab.
+        The list has the <Code>tablist</Code> role, each tab <Code>tab</Code> with <Code>aria-selected</Code>, and each
+        panel <Code>tabpanel</Code>, named by its tab.
       </li>
       <li>
         Name the list with <Code>aria-label</Code>, and an icon-only tab with its own <Code>aria-label</Code>.
+      </li>
+      <li>
+        A tab is best a native <Code>{'<button>'}</Code>. Any other element works too: it takes focus, and Enter or
+        Space selects it. A link keeps the browser's Enter, and a cancelled change cancels its navigation too.
       </li>
       <li>Labels wrap only when a tab can't fit, so a narrow screen never scrolls sideways.</li>
     </List>
   ),
   withoutJavaScript: () => (
     <P>
-      Before the browser runs them, the server HTML shows the selected tab and its panel, every tab is in the tab order,
-      and the other tabs do nothing. Hydration keeps the selection.
+      The server HTML holds every panel, with all but the selected tab's <Code>hidden</Code>. Before the browser runs
+      them, every tab is in the tab order and the other tabs do nothing, unless a tab is a link, such as{' '}
+      <Code>{'<a href="?tab=password">'}</Code>, whose page your server renders with that <Code>value</Code>. Hydration
+      keeps the selection.
     </P>
   ),
 })
