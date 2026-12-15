@@ -8,6 +8,7 @@ import { ImportMap } from 'remix/component/server'
 
 import * as examples from '../../../registry/examples/message-scroller-example.tsx'
 import { Toaster } from '../../../registry/ui/sonner.tsx'
+import { PlainTranscripts } from './islands.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const shrinkingColumn = 'minmax(0, 1fr)'
@@ -95,25 +96,39 @@ function Example(handle: Handle<{ name: string; title: string; children?: RemixN
   )
 }
 
-export function MessageScrollerPage(handle: Handle<{ stylesheets: string[]; script: ScriptEntry }>) {
+interface PageProps {
+  stylesheets: string[]
+  script: ScriptEntry
+}
+
+function Head(handle: Handle<PageProps & { title: string }>) {
+  return () => {
+    let { title, stylesheets, script } = handle.props
+    return (
+      <head>
+        <meta charSet="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{title}</title>
+        {stylesheets.map((href) => (
+          <link key={href} rel="stylesheet" href={href} />
+        ))}
+        <ImportMap value={script.importMap} />
+        {script.preloads.map((preload) => (
+          <link key={preload} rel="modulepreload" href={preload} />
+        ))}
+        <script type="module" src={script.href}></script>
+      </head>
+    )
+  }
+}
+
+export function MessageScrollerPage(handle: Handle<PageProps>) {
   return () => {
     let { stylesheets, script } = handle.props
 
     return (
       <html lang="en">
-        <head>
-          <meta charSet="utf-8" />
-          <meta name="viewport" content="width=device-width, initial-scale=1" />
-          <title>RemixCN Message Scroller</title>
-          {stylesheets.map((href) => (
-            <link key={href} rel="stylesheet" href={href} />
-          ))}
-          <ImportMap value={script.importMap} />
-          {script.preloads.map((preload) => (
-            <link key={preload} rel="modulepreload" href={preload} />
-          ))}
-          <script type="module" src={script.href}></script>
-        </head>
+        <Head title="RemixCN Message Scroller" stylesheets={stylesheets} script={script} />
         <body>
           <main mix={pageStyles}>
             <header mix={headerStyles}>
@@ -203,4 +218,19 @@ export function MessageScrollerPage(handle: Handle<{ stylesheets: string[]; scri
       </html>
     )
   }
+}
+
+/** The smallest composition on a page of its own, so the screenshots keep only the examples. */
+export function PlainTranscriptsPage(handle: Handle<PageProps>) {
+  return () => (
+    <html lang="en">
+      <Head title="RemixCN Message Scroller without a frame" {...handle.props} />
+      <body>
+        <main>
+          <h1>Transcripts without a frame</h1>
+          <PlainTranscripts />
+        </main>
+      </body>
+    </html>
+  )
 }

@@ -11,11 +11,15 @@ interface OpenOptions {
   javaScript?: 'on' | 'off' | 'never'
   reducedMotion?: 'reduce' | 'no-preference'
   width?: number
+  path?: string
 }
 
 // Pages open with reduced motion, so transitions take 0s and every read sees
 // the final style. The motion test opts back in.
-async function open(t: TestContext, { javaScript = 'on', reducedMotion = 'reduce', width = 1280 }: OpenOptions = {}) {
+async function open(
+  t: TestContext,
+  { javaScript = 'on', reducedMotion = 'reduce', width = 1280, path = '/' }: OpenOptions = {},
+) {
   let examples = await createMessageScrollerExamples()
   t.after(() => void examples.close())
 
@@ -42,7 +46,7 @@ async function open(t: TestContext, { javaScript = 'on', reducedMotion = 'reduce
 
   await page.setViewportSize({ width, height: 900 })
   await page.emulateMedia({ colorScheme: 'light', reducedMotion })
-  await page.goto('/')
+  await page.goto(path)
   if (javaScript === 'on') await page.locator('html[data-hydrated]').waitFor({ state: 'attached' })
   return Object.assign(page, { errors })
 }
@@ -367,6 +371,60 @@ describe('Message Scroller examples', () => {
     assert.equal(await transcript.evaluate((element) => element === document.activeElement), true)
   })
 
+  it('shows a transcript without a frame its own focus ring, by Tab and after its button', async (t) => {
+    let page = await open(t, { path: '/plain' })
+    let transcript = viewport(page, 'words')
+    let ringed = async () => {
+      assert.equal(await transcript.evaluate((element) => element === document.activeElement), true)
+      assert.equal(await computed(transcript, 'outline-style'), 'solid')
+      assert.equal(await computed(transcript, 'outline-width'), '2px')
+      assert.equal(await computed(transcript, 'outline-offset'), '-2px')
+      assert.equal(await computed(transcript, 'mask-image'), 'none')
+    }
+
+    await page.keyboard.press('Tab')
+    await ringed()
+    // The button hides until there is something below. The fade that shows then would clip the ring.
+    await page.keyboard.press('Home')
+    let button = page.getByRole('button', { name: 'Jump to latest', exact: true })
+    await button.waitFor()
+    await until(
+      page,
+      async () => (await transcript.getAttribute('data-scrollable')) === 'end',
+      'the transcript is at its start',
+    )
+    await ringed()
+
+    await page.keyboard.press('Tab')
+    assert.equal(await button.evaluate((element) => element === document.activeElement), true)
+    assert.notEqual(await computed(transcript, 'mask-image'), 'none')
+    await page.keyboard.press('Enter')
+    await until(page, () => atEnd(transcript), 'the button scrolls to the end')
+    await ringed()
+  })
+
+  it('names a jump button by its words, and by its direction when it shows only an arrow', async (t) => {
+    let page = await open(t, { path: '/plain' })
+    for (let [name, label] of [
+      ['words', 'Jump to latest'],
+      ['arrow', 'Scroll to end'],
+    ] as const) {
+      await viewport(page, name).evaluate((element) => element.scrollTo(0, 0))
+      await example(page, name).getByRole('button', { name: label, exact: true }).waitFor()
+      assert.equal(await example(page, name).getByRole('button').count(), 1)
+    }
+    assert.deepEqual(await findAccessibilityViolations(page), [])
+    assert.deepEqual(page.errors, [])
+  })
+
+  it('shows that ring without JavaScript too', async (t) => {
+    let page = await open(t, { path: '/plain', javaScript: 'off' })
+    await page.keyboard.press('Tab')
+    let transcript = viewport(page, 'words')
+    assert.equal(await transcript.evaluate((element) => element === document.activeElement), true)
+    assert.equal(await computed(transcript, 'outline-style'), 'solid')
+  })
+
   it('resets a chat to its empty state, and keeps the composer read only', async (t) => {
     let page = await open(t)
     let demo = example(page, 'message-scroller-demo')
@@ -432,7 +490,7 @@ describe('Message Scroller examples', () => {
       'the marker starts the turn near the top',
     )
     await group.getByRole('button', { name: 'Send Message as Rocky' }).click()
-    await group.getByText('Amaze. Astrophage eats light', { exact: false }).waitFor()
+    await group.getByRole('log').getByText('Amaze. Astrophage eats light', { exact: false }).waitFor()
     assert.equal(
       await group.getByRole('button', { name: 'Send Message as Rocky' }).getAttribute('aria-disabled'),
       'true',
