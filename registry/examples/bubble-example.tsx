@@ -9,14 +9,7 @@ import { CheckIcon, ChevronDownIcon, Icon, InfoIcon } from '#remixcn/lib/icons.t
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { bubble } from '#remixcn/ui/bubble.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import {
-  Popover,
-  PopoverContent,
-  PopoverDescription,
-  PopoverHeader,
-  PopoverTitle,
-  PopoverTrigger,
-} from '#remixcn/ui/popover.tsx'
+import { popover } from '#remixcn/ui/popover.tsx'
 import { toast } from '#remixcn/ui/sonner.tsx'
 import { tooltip } from '#remixcn/ui/tooltip.tsx'
 
@@ -372,22 +365,24 @@ export const BubblePopover = clientEntry(import.meta.url, function BubblePopover
       <div mix={bubble({ variant: 'destructive' })}>
         <div mix={bubble.content()}>Failed to run the command.</div>
         <div mix={bubble.reactions()}>
-          <Popover>
-            <PopoverTrigger
+          <popover.Context>
+            <button
               aria-label="Show error details"
-              mix={[button({ variant: 'ghost', size: 'icon-xs' }), errorTriggerStyles]}
+              mix={[button({ variant: 'ghost', size: 'icon-xs' }), errorTriggerStyles, popover.trigger()]}
             >
               <InfoIcon />
-            </PopoverTrigger>
-            <PopoverContent>
-              <PopoverHeader>
-                <PopoverTitle mix={smallTextStyles}>Command failed with exit code 1</PopoverTitle>
-                <PopoverDescription mix={smallTextStyles}>
-                  ENOENT: no such file or directory, open pnpm-lock.yaml
-                </PopoverDescription>
-              </PopoverHeader>
-            </PopoverContent>
-          </Popover>
+            </button>
+            <popover.Portal>
+              <div mix={popover.content()}>
+                <div mix={popover.header()}>
+                  <h2 mix={[popover.title(), smallTextStyles]}>Command failed with exit code 1</h2>
+                  <p mix={[popover.description(), smallTextStyles]}>
+                    ENOENT: no such file or directory, open pnpm-lock.yaml
+                  </p>
+                </div>
+              </div>
+            </popover.Portal>
+          </popover.Context>
         </div>
       </div>
     </div>

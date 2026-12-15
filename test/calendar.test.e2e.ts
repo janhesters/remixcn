@@ -253,11 +253,14 @@ describe('Calendar and Date Picker examples', () => {
 
       // A day picked near the year's end submits as itself.
       let form = example(page, 'form')
-      await form.locator('[data-slot="popover-trigger"]').click()
+      await form.locator('[aria-haspopup="dialog"][id$="-trigger"]').click()
       await waitFocusedDay(page, fixtureToday)
       await page.keyboard.press('ArrowRight')
       await page.keyboard.press('Enter')
-      assert.match((await form.locator('[data-slot="popover-trigger"]').textContent()) ?? '', /October 31, 2026/)
+      assert.match(
+        (await form.locator('[aria-haspopup="dialog"][id$="-trigger"]').textContent()) ?? '',
+        /October 31, 2026/,
+      )
       await page.keyboard.press('Escape')
       await form.getByRole('button', { name: 'Send' }).click()
       let fields = await echoed(page)
@@ -271,7 +274,7 @@ describe('Calendar and Date Picker examples', () => {
   it('open a date picker from the keyboard on today, move by day, week and month, pick, and return focus', async (t) => {
     let { page } = await open(t)
     let basic = '[data-example="date-picker-basic"]'
-    let trigger = page.locator(`${basic} [data-slot="popover-trigger"]`)
+    let trigger = page.locator(`${basic} [aria-haspopup="dialog"][id$="-trigger"]`)
     let content = await pickerOf(page, 'date-picker-basic')
 
     await example(page, 'date-picker-basic').locator('h3').click()
@@ -325,7 +328,7 @@ describe('Calendar and Date Picker examples', () => {
     // The basic picker stays open; Escape closes it and focus returns to the trigger.
     await page.keyboard.press('Escape')
     await page.waitForFunction((selector) => !document.querySelector(selector)?.matches(':popover-open'), content)
-    await waitFocused(page, `${basic} [data-slot="popover-trigger"]`)
+    await waitFocused(page, `${basic} [aria-haspopup="dialog"][id$="-trigger"]`)
 
     // Opening again lands on the picked day.
     await page.keyboard.press('Enter')
@@ -338,7 +341,7 @@ describe('Calendar and Date Picker examples', () => {
   it('close the date-of-birth picker once a day is picked with the pointer, and pick a year from its dropdown', async (t) => {
     let { page } = await open(t)
     let dob = example(page, 'date-picker-dob')
-    let trigger = dob.locator('[data-slot="popover-trigger"]')
+    let trigger = dob.locator('[aria-haspopup="dialog"][id$="-trigger"]')
     let content = await pickerOf(page, 'date-picker-dob')
     await trigger.click()
     await waitFocusedDay(page, fixtureToday)
@@ -356,7 +359,7 @@ describe('Calendar and Date Picker examples', () => {
 
     await page.waitForFunction((selector) => !document.querySelector(selector)?.matches(':popover-open'), content)
     assert.equal(await trigger.textContent(), 'Apr 17, 1990')
-    await waitFocused(page, '[data-example="date-picker-dob"] [data-slot="popover-trigger"]')
+    await waitFocused(page, '[data-example="date-picker-dob"] [aria-haspopup="dialog"][id$="-trigger"]')
     // Days after today can't be picked.
     await trigger.click()
     await waitFocusedDay(page, '1990-04-17')
@@ -365,7 +368,7 @@ describe('Calendar and Date Picker examples', () => {
   it('pick a range across two months with the pointer and write it the way the locale writes ranges', async (t) => {
     let { page } = await open(t)
     let range = example(page, 'date-picker-range')
-    let trigger = range.locator('[data-slot="popover-trigger"]')
+    let trigger = range.locator('[aria-haspopup="dialog"][id$="-trigger"]')
     let content = await pickerOf(page, 'date-picker-range')
     assert.match((await trigger.textContent()) ?? '', /Jan 20\s–\sFeb 9, 2026/)
     await trigger.click()
@@ -446,7 +449,7 @@ describe('Calendar and Date Picker examples', () => {
     let rangeScope = '[data-example="form"] [role="group"][aria-label="Stay"]'
 
     await input.fill('2026-07-15')
-    await form.locator('[data-slot="popover-trigger"]').click()
+    await form.locator('[aria-haspopup="dialog"][id$="-trigger"]').click()
     await waitFocusedDay(page, fixtureToday)
     await page.keyboard.press('Enter')
     await page.keyboard.press('Escape')
@@ -465,7 +468,7 @@ describe('Calendar and Date Picker examples', () => {
     assert.equal(await input.inputValue(), '2026-06-01')
     assert.equal(
       await form
-        .locator('[data-slot="popover-trigger"]')
+        .locator('[aria-haspopup="dialog"][id$="-trigger"]')
         .textContent()
         .then((text) => text?.trim()),
       'Pick a date',
@@ -508,7 +511,7 @@ describe('Calendar and Date Picker examples', () => {
     assert.equal(await input.inputValue(), '2026-06-01')
 
     // The calendar's popover opens natively; its days look disabled and pick nothing.
-    let trigger = form.locator('[data-slot="popover-trigger"]')
+    let trigger = form.locator('[aria-haspopup="dialog"][id$="-trigger"]')
     let content = `[id="${await trigger.getAttribute('aria-controls')}"]`
     await trigger.click()
     assert.equal(await isOpen(page, content), true)

@@ -10,15 +10,7 @@ import type { Handle } from 'remix/component'
 
 import { button } from '#remixcn/ui/button.tsx'
 import { hoverCard } from '#remixcn/ui/hover-card.tsx'
-import {
-  Popover,
-  PopoverClose,
-  PopoverContent,
-  PopoverDescription,
-  PopoverHeader,
-  PopoverTitle,
-  PopoverTrigger,
-} from '#remixcn/ui/popover.tsx'
+import { popover } from '#remixcn/ui/popover.tsx'
 import { tooltip } from '#remixcn/ui/tooltip.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -47,22 +39,24 @@ export const OpenPopover = clientEntry(import.meta.url, function OpenPopover(han
     let days = `${handle.id}-days`
 
     return (
-      <Popover defaultOpen>
-        <PopoverTrigger mix={button({ variant: 'outline' })}>Reminder schedule</PopoverTrigger>
-        <PopoverContent align="start" initialFocus={false} finalFocus={false}>
-          <PopoverHeader>
-            <PopoverTitle>Reminder schedule</PopoverTitle>
-            <PopoverDescription>When Acme Labs hears about an open invoice.</PopoverDescription>
-          </PopoverHeader>
-          <div mix={fieldStyles}>
-            <label for={days}>Days after due</label>
-            <input id={days} type="number" min={1} defaultValue="3" mix={inputStyles} />
+      <popover.Context defaultOpen>
+        <button mix={[button({ variant: 'outline' }), popover.trigger()]}>Reminder schedule</button>
+        <popover.Portal>
+          <div mix={popover.content({ align: 'start', initialFocus: false, finalFocus: false })}>
+            <div mix={popover.header()}>
+              <h2 mix={popover.title()}>Reminder schedule</h2>
+              <p mix={popover.description()}>When Acme Labs hears about an open invoice.</p>
+            </div>
+            <div mix={fieldStyles}>
+              <label for={days}>Days after due</label>
+              <input id={days} type="number" min={1} defaultValue="3" mix={inputStyles} />
+            </div>
+            <div mix={actionsStyles}>
+              <button mix={[button({ size: 'sm' }), popover.close()]}>Save</button>
+            </div>
           </div>
-          <div mix={actionsStyles}>
-            <PopoverClose mix={button({ size: 'sm' })}>Save</PopoverClose>
-          </div>
-        </PopoverContent>
-      </Popover>
+        </popover.Portal>
+      </popover.Context>
     )
   }
 })

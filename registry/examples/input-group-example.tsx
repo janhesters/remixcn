@@ -15,7 +15,7 @@ import { field, FieldError } from '#remixcn/ui/field.tsx'
 import { input } from '#remixcn/ui/input.tsx'
 import { inputGroup } from '#remixcn/ui/input-group.tsx'
 import { kbd } from '#remixcn/ui/kbd.tsx'
-import { Popover, PopoverContent, popoverTrigger } from '#remixcn/ui/popover.tsx'
+import { popover } from '#remixcn/ui/popover.tsx'
 import { Spinner } from '#remixcn/ui/spinner.tsx'
 import { textarea } from '#remixcn/ui/textarea.tsx'
 
@@ -539,18 +539,20 @@ export const InputGroupButtons = clientEntry(import.meta.url, function InputGrou
       </div>
       <div mix={[inputGroup(), roundStyles]}>
         <div mix={inputGroup.addon()}>
-          <Popover>
+          <popover.Context>
             <button
               aria-label="Connection"
-              mix={[inputGroup.button({ variant: 'secondary', size: 'icon-xs' }), popoverTrigger()]}
+              mix={[inputGroup.button({ variant: 'secondary', size: 'icon-xs' }), popover.trigger()]}
             >
               <InfoIcon />
             </button>
-            <PopoverContent align="start" aria-label="Connection" mix={noticeStyles}>
-              <p mix={noticeTitleStyles}>Your connection is not secure.</p>
-              <p mix={noticeTextStyles}>You should not enter any sensitive information on this site.</p>
-            </PopoverContent>
-          </Popover>
+            <popover.Portal>
+              <div aria-label="Connection" mix={[popover.content({ align: 'start' }), noticeStyles]}>
+                <p mix={noticeTitleStyles}>Your connection is not secure.</p>
+                <p mix={noticeTextStyles}>You should not enter any sensitive information on this site.</p>
+              </div>
+            </popover.Portal>
+          </popover.Context>
         </div>
         <div mix={[inputGroup.addon(), prefixStyles]}>https://</div>
         <input id="input-secure-19" name="site" aria-label="Website" mix={inputGroup.control()} />

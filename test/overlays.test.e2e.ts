@@ -191,7 +191,7 @@ describe('Popover, Hover Card and Tooltip examples', () => {
         assert.equal(await isOpen(page, content), true, `${name} is closed`)
         assert.equal(await page.locator(content).getAttribute('data-side'), side)
       }
-      let trigger = await box(page, '[data-example="open-popover"] [data-slot="popover-trigger"]')
+      let trigger = await box(page, '[data-example="open-popover"] [aria-haspopup="dialog"]')
       let content = await box(page, await popup(page, 'open-popover', 'popover'))
       assert.equal(content.top, trigger.bottom + 4)
       assert.equal(await open_.getByRole('button', { name: 'Reminder schedule' }).getAttribute('aria-expanded'), 'true')
@@ -371,7 +371,7 @@ describe('Popover, Hover Card and Tooltip examples', () => {
     await hover.locator('h3').click()
     await trigger.hover()
     await waitOpen(page, content)
-    let from = await box(page, '[data-example="popover-hover"] [data-slot="popover-trigger"]')
+    let from = await box(page, '[data-example="popover-hover"] [aria-haspopup="dialog"]')
     assert.notEqual(await focused(page), 'View invoices')
 
     // Down out of the trigger, across the gap, to the link in the popover.
@@ -765,7 +765,7 @@ describe('Popover, Hover Card and Tooltip examples', () => {
     assert.equal(await isOpen(page, content), true)
     assert.equal(await basic.getByRole('button', { name: 'Open Popover' }).getAttribute('aria-expanded'), 'true')
     // The trigger may sit at the window's bottom edge, where the popover flips above it.
-    let trigger = await box(page, '[data-example="popover-basic"] [data-slot="popover-trigger"]')
+    let trigger = await box(page, '[data-example="popover-basic"] [aria-haspopup="dialog"]')
     let popup = await box(page, content)
     if ((await page.locator(content).getAttribute('data-side')) === 'top') assert.equal(popup.bottom, trigger.top - 4)
     else assert.equal(popup.top, trigger.bottom + 4)
@@ -1042,7 +1042,7 @@ describe('Popover, Hover Card and Tooltip examples', () => {
     // A popup hides while its trigger is scrolled out of view.
     await example(page, 'rtl-popover').scrollIntoViewIfNeeded()
     await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
-    let trigger = await box(page, '[data-example="rtl-popover"] [data-slot="popover-trigger"]')
+    let trigger = await box(page, '[data-example="rtl-popover"] [aria-haspopup="dialog"]')
     let content = await box(page, await popup(page, 'rtl-popover', 'popover'))
     assert.equal(content.right, trigger.right)
 

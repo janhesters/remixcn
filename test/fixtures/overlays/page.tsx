@@ -39,15 +39,7 @@ import {
   TooltipWithKeyboard,
 } from '../../../registry/examples/tooltip-example.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import {
-  Popover,
-  PopoverClose,
-  PopoverContent,
-  PopoverDescription,
-  PopoverHeader,
-  PopoverTitle,
-  PopoverTrigger,
-} from '#remixcn/ui/popover.tsx'
+import { popover } from '#remixcn/ui/popover.tsx'
 import { tooltip } from '#remixcn/ui/tooltip.tsx'
 import { CurrencyPopover } from './dropdown.tsx'
 import { ContainedPopover, InlineFixedPopup } from './contained.tsx'
@@ -397,18 +389,20 @@ export function OverlayExamples(handle: Handle<{ stylesheets: string[]; script: 
               name="server-popover"
               description="The browser opens it natively, in the middle of the screen."
             >
-              <Popover>
-                <PopoverTrigger mix={button({ variant: 'outline' })}>Payment terms</PopoverTrigger>
-                <PopoverContent>
-                  <PopoverHeader>
-                    <PopoverTitle>Payment terms</PopoverTitle>
-                    <PopoverDescription>Invoices are due 30 days after they are sent.</PopoverDescription>
-                  </PopoverHeader>
-                  <div>
-                    <PopoverClose mix={button({ variant: 'outline', size: 'sm' })}>Close</PopoverClose>
+              <popover.Context>
+                <button mix={[button({ variant: 'outline' }), popover.trigger()]}>Payment terms</button>
+                <popover.Portal>
+                  <div mix={popover.content()}>
+                    <div mix={popover.header()}>
+                      <h2 mix={popover.title()}>Payment terms</h2>
+                      <p mix={popover.description()}>Invoices are due 30 days after they are sent.</p>
+                    </div>
+                    <div>
+                      <button mix={[button({ variant: 'outline', size: 'sm' }), popover.close()]}>Close</button>
+                    </div>
                   </div>
-                </PopoverContent>
-              </Popover>
+                </popover.Portal>
+              </popover.Context>
             </Example>
             <Example title="Tooltip" name="server-tooltip" description="Its text still describes the trigger.">
               <tooltip.Context>

@@ -14,7 +14,7 @@ import { CheckIcon, ChevronDownIcon, CircleAlertIcon, CopyIcon, Icon } from '../
 import { visuallyHidden } from '../../../../registry/lib/styles.ts'
 import { button } from '../../../../registry/ui/button.tsx'
 import { menu } from '../../../../registry/ui/dropdown-menu.tsx'
-import { Popover, PopoverContent, PopoverTrigger } from '../../../../registry/ui/popover.tsx'
+import { popover } from '../../../../registry/ui/popover.tsx'
 
 import { pageActions } from './page-actions.ts'
 import type { PageAction } from './page-actions.ts'
@@ -205,30 +205,32 @@ export const CopyPage = clientEntry(import.meta.url, function CopyPage(handle: H
             ))}
           </div>
         </menu.Context>
-        <Popover>
-          <PopoverTrigger
+        <popover.Context>
+          <button
             aria-label="More page options"
             data-docs-copy-page-trigger="popover"
-            mix={button({ variant: 'secondary', size: 'icon-sm' })}
+            mix={[button({ variant: 'secondary', size: 'icon-sm' }), popover.trigger()]}
           >
             <ChevronDownIcon />
-          </PopoverTrigger>
-          <PopoverContent align="end" aria-label="Page options" data-docs-copy-page-popover="">
-            {actions.map((action) => (
-              <a
-                key={action.id}
-                href={action.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-docs-page-action={action.id}
-                mix={button({ variant: 'ghost', size: 'lg' })}
-              >
-                <ActionIcon action={action} />
-                {action.label}
-              </a>
-            ))}
-          </PopoverContent>
-        </Popover>
+          </button>
+          <popover.Portal>
+            <div aria-label="Page options" data-docs-copy-page-popover="" mix={popover.content({ align: 'end' })}>
+              {actions.map((action) => (
+                <a
+                  key={action.id}
+                  href={action.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-docs-page-action={action.id}
+                  mix={button({ variant: 'ghost', size: 'lg' })}
+                >
+                  <ActionIcon action={action} />
+                  {action.label}
+                </a>
+              ))}
+            </div>
+          </popover.Portal>
+        </popover.Context>
       </div>
     )
   }

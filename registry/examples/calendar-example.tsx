@@ -14,7 +14,7 @@ import type { CalendarLabels, DateRange } from '#remixcn/ui/calendar.tsx'
 import { card } from '#remixcn/ui/card.tsx'
 import { field } from '#remixcn/ui/field.tsx'
 import { inputGroup } from '#remixcn/ui/input-group.tsx'
-import { Popover, PopoverContent, PopoverTrigger } from '#remixcn/ui/popover.tsx'
+import { popover } from '#remixcn/ui/popover.tsx'
 
 // Each example is a client entry, so its calendar runs in the browser. Pass
 // `today` from the server, worked out in the user's time zone, so the server
@@ -494,15 +494,17 @@ export const CalendarInPopover = clientEntry(
   import.meta.url,
   function CalendarInPopover(handle: Handle<CalendarExampleProps>) {
     return () => (
-      <Popover>
-        <PopoverTrigger mix={button({ variant: 'outline' })}>
+      <popover.Context>
+        <button mix={[button({ variant: 'outline' }), popover.trigger()]}>
           <CalendarIcon data-icon="inline-start" />
           Open calendar
-        </PopoverTrigger>
-        <PopoverContent align="start" aria-label="Calendar" mix={flushPopover}>
-          <Calendar today={handle.props.today} />
-        </PopoverContent>
-      </Popover>
+        </button>
+        <popover.Portal>
+          <div aria-label="Calendar" mix={[popover.content({ align: 'start' }), flushPopover]}>
+            <Calendar today={handle.props.today} />
+          </div>
+        </popover.Portal>
+      </popover.Context>
     )
   },
 )

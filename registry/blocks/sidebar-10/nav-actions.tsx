@@ -2,13 +2,13 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { css, on } from 'remix/component'
+import { css } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 
 import { ArrowDownIcon, CopyIcon, EllipsisIcon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import { Popover, PopoverContent, popoverOpenChangeType, popoverTrigger } from '#remixcn/ui/popover.tsx'
+import { onPopoverOpenChange, popover } from '#remixcn/ui/popover.tsx'
 import { Sidebar, sidebar } from '#remixcn/ui/sidebar.tsx'
 
 import {
@@ -93,48 +93,49 @@ export function NavActions(handle: Handle) {
       <button aria-label="Favorite" mix={button({ variant: 'ghost', size: 'icon-sm' })}>
         <StarIcon />
       </button>
-      <Popover defaultOpen>
+      <popover.Context defaultOpen>
         <button
           aria-label="Page actions"
-          mix={[button({ variant: 'ghost', size: 'icon-sm' }), styles.open, popoverTrigger()]}
+          mix={[button({ variant: 'ghost', size: 'icon-sm' }), styles.open, popover.trigger()]}
         >
           <EllipsisIcon />
         </button>
-        <PopoverContent
-          align="end"
-          aria-label="Page actions"
-          initialFocus={initialFocus()}
-          mix={[
-            styles.content,
-            on(popoverOpenChangeType, (event) => {
-              if (event.open || !loading) return
-              loading = false
-              void handle.update()
-            }),
-          ]}
-        >
-          <Sidebar collapsible="none" mix={styles.list}>
-            <div mix={sidebar.content()}>
-              {groups.map((group, index) => (
-                <div key={index} mix={[sidebar.group(), styles.group]}>
-                  <div mix={sidebar.groupContent()}>
-                    <ul mix={sidebar.menu()}>
-                      {group.map((action) => (
-                        <li key={action.label} mix={sidebar.menuItem()}>
-                          <button mix={sidebar.menuButton()}>
-                            <action.icon />
-                            <span>{action.label}</span>
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
+        <popover.Portal>
+          <div
+            aria-label="Page actions"
+            mix={[
+              popover.content({ align: 'end', initialFocus: initialFocus() }),
+              styles.content,
+              onPopoverOpenChange((event) => {
+                if (event.open || !loading) return
+                loading = false
+                void handle.update()
+              }),
+            ]}
+          >
+            <Sidebar collapsible="none" mix={styles.list}>
+              <div mix={sidebar.content()}>
+                {groups.map((group, index) => (
+                  <div key={index} mix={[sidebar.group(), styles.group]}>
+                    <div mix={sidebar.groupContent()}>
+                      <ul mix={sidebar.menu()}>
+                        {group.map((action) => (
+                          <li key={action.label} mix={sidebar.menuItem()}>
+                            <button mix={sidebar.menuButton()}>
+                              <action.icon />
+                              <span>{action.label}</span>
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
-                </div>
-              ))}
-            </div>
-          </Sidebar>
-        </PopoverContent>
-      </Popover>
+                ))}
+              </div>
+            </Sidebar>
+          </div>
+        </popover.Portal>
+      </popover.Context>
     </div>
   )
 }
