@@ -104,6 +104,13 @@ export interface PopupOptions {
   surfaces?: Array<(...args: never[]) => { type: unknown }>
   /** The element that opens it while no popupTrigger() joined, such as a context menu's area or a submenu's item. */
   trigger?: () => HTMLElement | null
+  /**
+   * Runs once no listener canceled an open or a close, before the render that
+   * shows it, also while the caller owns the state and hasn't passed the new
+   * one. A family does its own part of the change here, such as returning a
+   * search to the chosen label.
+   */
+  accepted?: (open: boolean, reason: PopupOpenChangeReason, cause?: Event) => void
 }
 
 export interface Popup {
@@ -234,7 +241,7 @@ function isDisabled(element: Element | null) {
  * popup through the Context.
  */
 export function createPopup(handle: Handle<any, any>, options: PopupOptions): Popup {
-  let { open: read, defaultOpen = false, event, id, through = [], surfaces = [], trigger: fallback } = options
+  let { open: read, defaultOpen = false, event, id, through = [], surfaces = [], trigger: fallback, accepted } = options
   // A factory only pairs its arguments with its setup, so calling it without any runs nothing.
   let search: SurfaceSearch = { through, types: [surfaceType, ...surfaces.map((factory) => factory().type)] }
   let adoptedId: string | undefined
@@ -327,6 +334,7 @@ export function createPopup(handle: Handle<any, any>, options: PopupOptions): Po
       let target: EventTarget = surface ?? trigger() ?? new EventTarget()
       if (!state.set(open, target)) return false
       if (open) openedBy = reason
+      accepted?.(open, reason, cause)
       // A controlled popup also renders again, so its parts learn what opened it.
       update()
       return true
