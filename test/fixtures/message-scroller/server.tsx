@@ -10,7 +10,7 @@ import { render } from 'remix/middleware/render'
 import { createRequestListener } from 'remix/node-fetch-server'
 import { createRouter } from 'remix/router'
 
-import { MessageScrollerPage } from './page.tsx'
+import { MessageScrollerPage, PlainTranscriptsPage } from './page.tsx'
 
 const root = fileURLToPath(new URL('../../..', import.meta.url))
 
@@ -20,7 +20,11 @@ export async function createMessageScrollerExamples() {
     basePath: '/assets',
     mounts: { registry: 'registry', fixture: 'test/fixtures/message-scroller', npm: 'node_modules' },
     // The browser reaches the registry source and the examples, as it would once installed under app/**/public/.
-    allowFiles: ['registry/**', 'test/fixtures/message-scroller/entry.ts'],
+    allowFiles: [
+      'registry/**',
+      'test/fixtures/message-scroller/entry.ts',
+      'test/fixtures/message-scroller/islands.tsx',
+    ],
     denyFiles: ['**/*.test.*'],
     allowPackages: ['remix'],
     watch: false,
@@ -34,6 +38,7 @@ export async function createMessageScrollerExamples() {
     async ({ request }) => (await assets.fetch(request)) ?? new Response('Not found', { status: 404 }),
   )
   router.get('/', (context) => context.render(<MessageScrollerPage stylesheets={stylesheets} script={script} />))
+  router.get('/plain', (context) => context.render(<PlainTranscriptsPage stylesheets={stylesheets} script={script} />))
 
   return { fetch: (request: Request) => router.fetch(request), close: () => assets.close() }
 }
