@@ -57,15 +57,16 @@ function title(root: ReturnType<typeof example>, text: string) {
   return root.locator('[data-slot="trace-title"]').getByText(text, { exact: true })
 }
 
+/** The focused element's rendered text, such as the answer a question shows, without the one it hides. */
 function focusedText(page: Page) {
-  return page.evaluate(() => document.activeElement?.textContent?.trim())
+  return page.evaluate(() => (document.activeElement as HTMLElement | null)?.innerText.trim())
 }
 
 /** The states the server renders, which hydration must keep: each row, each button, and each question. */
 function states(page: Page) {
   return page
     .locator(
-      '[data-tool-state], [data-slot="trace-line"], [data-slot="tool-trigger"], [data-slot="trace-trigger"], [data-slot="tool-content"], [data-slot="trace-content"], [data-confirmation]',
+      '[data-tool-state], [data-slot="trace-line"], [data-slot="tool-trigger"], [data-slot="trace-trigger"], [data-slot="stack-trace-trigger"], [data-slot="tool-content"], [data-slot="trace-content"], [data-slot="stack-trace-content"], [data-confirmation], [data-slot="confirmation-status"], [data-slot="confirmation-answer"]',
     )
     .evaluateAll((nodes) =>
       nodes.map((node) =>
@@ -132,6 +133,24 @@ describe('Tool, Confirmation and Stack Trace examples', () => {
     for (let name of ['Deny', 'Approve']) {
       assert.equal(await question.getByRole('button', { name }).isDisabled(), true, name)
     }
+    // Each question is named by its title, described only when it has a description, and answered ones show their answer in place of buttons.
+    let pending = question.getByRole('group', { name: 'Run bun run deploy:preview?' })
+    await pending.waitFor()
+    let pendingDescriptionId = await pending.getAttribute('aria-describedby')
+    assert.ok(pendingDescriptionId)
+    assert.equal(
+      await staticPage.locator(`[id="${pendingDescriptionId}"]`).innerText(),
+      'It uploads this branch to a preview server.',
+    )
+    for (let [name, answer] of [
+      ['Run bun install?', 'Approved'],
+      ['Run rm -rf dist?', 'Denied'],
+    ] as const) {
+      let answered = question.getByRole('group', { name })
+      assert.equal(await answered.getAttribute('aria-describedby'), null, name)
+      assert.equal(await answered.getByRole('status').innerText(), answer)
+      assert.equal(await answered.getByRole('button').count(), 0, name)
+    }
 
     // A question the page renders outside any client entry never runs, so its buttons stay disabled.
     let serverOnly = page.locator('[data-example="Server only"]')
@@ -139,6 +158,9 @@ describe('Tool, Confirmation and Stack Trace examples', () => {
     let row = serverOnly.getByRole('button', { name: /^Failed: TypeError/ })
     await row.click()
     assert.equal(await row.getAttribute('aria-expanded'), 'false')
+    let frame = serverOnly.getByText('formatInvoice in app/lib/billing.ts:42')
+    assert.equal(await frame.count(), 1, 'the closed frames stay in the page')
+    assert.equal(await frame.isVisible(), false)
   })
 
   it('name each tool row by its title and status, and open it with Enter and Space to its input and result', async (t) => {
@@ -233,7 +255,8 @@ describe('Tool, Confirmation and Stack Trace examples', () => {
     await group.getByRole('button', { name: 'Approve' }).dblclick()
     assert.deepEqual(await decisions.allTextContents(), ['approval-1: approved'])
     assert.equal(await group.getAttribute('data-confirmation'), 'approved')
-    assert.equal(await group.getByRole('status').textContent(), 'Approved')
+    assert.equal(await group.getByRole('status').innerText(), 'Approved')
+    assert.equal(await group.getByRole('button').count(), 0, 'both buttons hide')
 
     await log.getByRole('button', { name: 'Ask again' }).click()
     let next = log.getByRole('group', { name: 'Run bun run deploy:preview (round 2)?' })

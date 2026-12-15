@@ -3,10 +3,20 @@
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { clientEntry, css, on } from 'remix/component'
-import type { Handle, MixValue, RemixNode } from 'remix/component'
+import type { Handle } from 'remix/component'
 
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
+import {
+  isSafeFrameHref,
+  parseStack,
+  stackFrameLabel,
+  stackTrace,
+  stackTraceError,
+  stackTraceLabels,
+  stackTraceTitle,
+} from '#remixcn/lib/stack-trace-mixins.ts'
+import type { StackFrame, StackTraceLabels } from '#remixcn/lib/stack-trace-mixins.ts'
 import { bubble } from '#remixcn/ui/bubble.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { codeBlock, CodeBlockContent } from '#remixcn/ui/code-block.tsx'
@@ -16,131 +26,27 @@ import { trace } from '#remixcn/ui/trace.tsx'
 import { tool, toolDetail, ToolLine, toolView } from '#remixcn/components/tool.tsx'
 import type { ToolPart } from '#remixcn/components/tool.tsx'
 
-/** One line of a stack, with what could be read from it. */
-export interface StackFrame {
-  /** The line as it came, trimmed. */
-  text: string
-  /** The function, such as "seedUsers", when the line names one. */
-  name?: string
-  /** The file or URL, such as "prisma/seed.ts". */
-  file?: string
-  line?: number
-  column?: number
-  /** A frame of a dependency or the runtime: from node_modules, node: or internal/, or the engine's own code. */
-  internal: boolean
-}
+export {
+  isSafeFrameHref,
+  parseStack,
+  parseStackFrame,
+  stackFrameLabel,
+  stackTrace,
+  stackTraceError,
+  stackTraceLabels,
+  stackTraceTitle,
+} from '#remixcn/lib/stack-trace-mixins.ts'
+export type {
+  ParsedStack,
+  StackFrame,
+  StackTraceLabels,
+  StackTraceTitleOptions,
+} from '#remixcn/lib/stack-trace-mixins.ts'
 
-export interface ParsedStack {
-  /** The error's type and message: every line before the first frame. */
-  error: string
-  frames: StackFrame[]
-}
-
-// V8: "at name (file:1:2)", "at async name (file:1:2)" or "at file:1:2".
-const v8Frame = /^at (?:async )?(?:(.+?) \((.+):(\d+):(\d+)\)|(.+):(\d+):(\d+))$/
-// Firefox and Safari: "name@file:1:2", with an empty name for an anonymous function
-// and a name with a space for Safari's "global code" or Firefox's "setTimeout handler*retry".
-const atFrame = /^([^@]*)@(.+):(\d+):(\d+)$/
-// A message that ends in a source location, such as "Error: Could not read @ https://x/a.ts:8:3",
-// isn't a frame: no engine's name ends in a space or holds a colon and a space.
-const messageName = /\s$|:\s/
-// A function of the engine: "at JSON.parse (<anonymous>)" in V8, "parse@[native code]" in Safari.
-const nativeFrame = /^(?:at (?:async )?(.+?) \((?:<anonymous>|native)\)|([^@]*)@\[native code\])$/
-const internalFile = /(?:^|[/\\])node_modules[/\\]|^node:|^internal[/\\]/
-
-function frame(text: string, name: string | undefined, file: string, line: string, column: string): StackFrame {
-  return {
-    text,
-    ...(name ? { name } : {}),
-    file,
-    line: Number(line),
-    column: Number(column),
-    internal: internalFile.test(file),
-  }
-}
-
-/** Reads one line of a stack. A line in no known form keeps its text, and counts as your own code. */
-export function parseStackFrame(line: string): StackFrame | undefined {
-  let text = line.trim()
-  let v8 = v8Frame.exec(text)
-  if (v8) {
-    return v8[2] !== undefined
-      ? frame(text, v8[1], v8[2], v8[3] ?? '', v8[4] ?? '')
-      : frame(text, undefined, v8[5] ?? '', v8[6] ?? '', v8[7] ?? '')
-  }
-  let at = atFrame.exec(text)
-  if (at && !messageName.test(at[1] ?? '')) return frame(text, at[1], at[2] ?? '', at[3] ?? '', at[4] ?? '')
-  let native = nativeFrame.exec(text)
-  if (native) {
-    let name = native[1] ?? native[2]
-    return { text, ...(name ? { name } : {}), internal: true }
-  }
-  return undefined
-}
-
-/**
- * Splits an error's stack, such as error.stack or a failed tool's
- * errorText, into the error and its frames. The error is every line before
- * the first frame, and empty for a stack that starts with its frames, as
- * Firefox's and Safari's error.stack does. A line after the first frame in
- * no known form, such as "... 3 more", stays as a frame of text.
- */
-export function parseStack(stack: string): ParsedStack {
-  let lines = stack.replace(/\r\n?/g, '\n').split('\n')
-  let first = lines.findIndex((line) => parseStackFrame(line) !== undefined)
-  let head = first === -1 ? lines : lines.slice(0, first)
-  let frames = (first === -1 ? [] : lines.slice(first))
-    .map((line) => line.trim())
-    .filter((line) => line !== '')
-    .map((line) => parseStackFrame(line) ?? { text: line, internal: false })
-
-  return {
-    error: head
-      .map((line) => line.trim())
-      .filter((line) => line !== '')
-      .join('\n'),
-    frames,
-  }
-}
-
-/** Where a frame points, such as "seedUsers in prisma/seed.ts:27". */
-export function stackFrameLabel(frame: StackFrame) {
-  if (frame.file === undefined) return frame.text
-  let place = `${frame.file}:${frame.line}`
-  return frame.name ? `${frame.name} in ${place}` : place
-}
-
-// A link from stack text could carry a script. Only links that load a page
-// or open an app, such as an editor, stay links.
-const scriptProtocols = new Set(['javascript:', 'data:', 'vbscript:'])
-
-/**
- * Whether a frame link is safe to render: anything but a javascript:, data:
- * or vbscript: URL. It reads the protocol as the browser's URL parser does,
- * which drops the control characters and spaces around a URL and the tabs and
- * newlines inside it, so "\u0001java\tscript:" is a script too. A link the
- * parser refuses goes nowhere, so it renders as text.
- */
-export function isSafeFrameHref(href: string) {
-  try {
-    return !scriptProtocols.has(new URL(href, 'https://example.invalid/').protocol)
-  } catch {
-    return false
-  }
-}
-
-/** The words of the parts. Translate them. */
-export interface StackTraceLabels {
-  /** Before the error in the title, such as "Failed". */
-  failed: string
-  /** The row that holds the framework frames. */
-  frameworkFrames: (count: number) => string
-}
-
-export const stackTraceLabels: StackTraceLabels = {
-  failed: 'Failed',
-  frameworkFrames: (count) => (count === 1 ? '1 framework frame' : `${count} framework frames`),
-}
+// A failed call as one row of a Trace. You render its button and its detail
+// inside a collapsible.Context and give them their stackTrace and collapsible
+// roles, and stackTraceTitle() says the error. StackTraceDetail draws what
+// the stack holds, in that row or in a Tool row's detail.
 
 /** What a stack shows when it opens. */
 export interface StackTraceDetailProps {
@@ -161,31 +67,8 @@ export interface StackTraceDetailProps {
   labels?: Partial<StackTraceLabels>
 }
 
-export interface StackTraceProps extends StackTraceDetailProps {
-  /** Whether the frames start open. */
-  defaultOpen?: boolean
-  /** Opens or closes the frames from your state. Listen for CollapsibleChangeEvent to follow the reader. */
-  open?: boolean
-  /** The icon before the error. Defaults to a crossed circle. */
-  icon?: RemixNode
-  /** Mixins for the row's element. */
-  mix?: MixValue
-}
-
-const space = (steps: number) => `calc(var(--spacing) * ${steps})`
-const contentStyles = css({ display: 'flex', flexDirection: 'column', gap: space(2) })
-const errorStyles = css({
-  margin: 0,
-  color: 'var(--destructive)',
-  fontFamily: 'var(--font-mono)',
-  fontSize: 'var(--text-xs)',
-  lineHeight: 'var(--text-xs--line-height)',
-  whiteSpace: 'pre-wrap',
-  overflowWrap: 'anywhere',
-})
-const framesStyles = css({ maxHeight: '16rem' })
-
-function CircleXIcon(handle: Handle<IconProps>) {
+/** A crossed circle, the icon of a failed row. */
+export function StackTraceIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
       <circle cx="12" cy="12" r="9" />
@@ -223,30 +106,25 @@ function FrameLine(handle: Handle<{ frame: StackFrame }>) {
   )
 }
 
-/** The error of a stack, given or read from its lines, without empty lines around it. */
-function errorOf(parsed: Pick<ParsedStack, 'error'>, error: string | undefined) {
-  return error === undefined ? parsed.error : error.trim()
-}
-
 /**
  * What a stack shows when it opens: the error, then your own frames, as
  * lines or links, then the framework frames folded in a row of their own.
- * StackTrace opens to it, and a Tool row's detail can show it in place of a
- * failed call's error, so the row keeps its button when the call fails.
+ * Put it in the row's `stackTrace.content()`, or in a Tool row's detail in
+ * place of a failed call's error, so the row keeps its button when the call
+ * fails.
  */
 export function StackTraceDetail(handle: Handle<StackTraceDetailProps>) {
   return () => {
     let { stack, error, frameHref, labels } = handle.props
-    let words = { ...stackTraceLabels, ...labels }
-    let parsed = parseStack(stack)
-    let { frames } = parsed
-    let message = errorOf(parsed, error)
+    let frameworkFrames = labels?.frameworkFrames ?? stackTraceLabels.frameworkFrames
+    let { frames } = parseStack(stack)
+    let message = stackTraceError(stack, error)
     let own = frames.filter((frame) => !frame.internal)
     let framework = frames.filter((frame) => frame.internal)
 
     return (
       <>
-        {message === '' ? null : <p mix={errorStyles}>{message}</p>}
+        {message === '' ? null : <p mix={stackTrace.error()}>{message}</p>}
         {frames.length === 0 ? null : (
           <div mix={trace()}>
             {own.map((frame, index) => {
@@ -267,12 +145,12 @@ export function StackTraceDetail(handle: Handle<StackTraceDetailProps>) {
                       <span mix={trace.icon()}>
                         <LayersIcon />
                       </span>
-                      <span mix={trace.title()}>{words.frameworkFrames(framework.length)}</span>
+                      <span mix={trace.title()}>{frameworkFrames(framework.length)}</span>
                     </span>
                   </button>
                   <div mix={[trace.content(), collapsible.panel()]}>
                     <div mix={codeBlock({ size: 'sm' })}>
-                      <CodeBlockContent mix={framesStyles}>
+                      <CodeBlockContent mix={stackTrace.frames()}>
                         {framework.map((frame) => frame.text).join('\n')}
                       </CodeBlockContent>
                     </div>
@@ -287,40 +165,10 @@ export function StackTraceDetail(handle: Handle<StackTraceDetailProps>) {
   }
 }
 
-/**
- * A failed call as a row of a Trace. Its title says the error, such as
- * "Failed: TypeError: …", or "Failed" alone for a stack without one, and
- * opens the StackTraceDetail. It renders on the server; its rows open once
- * it runs in the browser inside your client entry.
- */
-export function StackTrace(handle: Handle<StackTraceProps>) {
-  return () => {
-    let { stack, error, defaultOpen, open, frameHref, icon, labels, mix } = handle.props
-    let words = { ...stackTraceLabels, ...labels }
-    let message = errorOf(parseStack(stack), error)
-    let headline = message.split('\n')[0] ?? ''
-
-    return (
-      <collapsible.Context open={open} defaultOpen={defaultOpen}>
-        <div mix={mix}>
-          <button mix={[trace.trigger(), collapsible.trigger()]}>
-            <span mix={trace.line({ status: 'error' })}>
-              <span mix={trace.icon()}>{icon ?? <CircleXIcon />}</span>
-              <span mix={trace.title()}>{headline === '' ? words.failed : `${words.failed}: ${headline}`}</span>
-            </span>
-          </button>
-          <div mix={[trace.content(), contentStyles, collapsible.panel()]}>
-            <StackTraceDetail stack={stack} error={message} frameHref={frameHref} labels={labels} />
-          </div>
-        </div>
-      </collapsible.Context>
-    )
-  }
-}
-
 // The examples. Their rows open and close, so each is a client entry with
 // no props. Before the browser runs one, it shows the rows as they start.
 
+const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const widthStyles = css({ width: '100%', maxWidth: '24rem' })
 
 const invoiceStack = `TypeError: Cannot read properties of undefined (reading 'total')
@@ -334,11 +182,24 @@ const invoiceStack = `TypeError: Cannot read properties of undefined (reading 't
 export const StackTraceFrames = clientEntry(import.meta.url, function StackTraceFrames() {
   return () => (
     <div mix={[trace(), widthStyles]}>
-      <StackTrace
-        stack={invoiceStack}
-        defaultOpen
-        frameHref={(frame) => (frame.file ? `#${frame.file}:${frame.line}` : undefined)}
-      />
+      <collapsible.Context defaultOpen>
+        <div>
+          <button mix={[stackTrace.trigger(), collapsible.trigger()]}>
+            <span mix={trace.line({ status: 'error' })}>
+              <span mix={trace.icon()}>
+                <StackTraceIcon />
+              </span>
+              <span mix={trace.title()}>{stackTraceTitle(invoiceStack)}</span>
+            </span>
+          </button>
+          <div mix={[stackTrace.content(), collapsible.panel()]}>
+            <StackTraceDetail
+              stack={invoiceStack}
+              frameHref={(frame) => (frame.file ? `#${frame.file}:${frame.line}` : undefined)}
+            />
+          </div>
+        </div>
+      </collapsible.Context>
     </div>
   )
 })

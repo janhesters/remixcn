@@ -2,7 +2,7 @@
   "name": "stack-trace",
   "type": "registry:component",
   "title": "Stack Trace",
-  "description": "An AI Elements pattern: a failed call as a Trace row that opens its stack, with your own frames first, as links if you like, and the framework frames folded away.",
-  "registryDependencies": ["@remixcn/bubble", "@remixcn/button", "@remixcn/code-block", "@remixcn/collapsible", "@remixcn/icons", "@remixcn/message", "@remixcn/tool", "@remixcn/trace"],
+  "description": "An AI Elements pattern: a failed call as a Trace row that opens its stack, with stackTrace mixins for its trigger and detail on the elements you render, your own frames first, as links if you like, and the framework frames folded away.",
+  "registryDependencies": ["@remixcn/bubble", "@remixcn/button", "@remixcn/code-block", "@remixcn/collapsible", "@remixcn/icons", "@remixcn/message", "@remixcn/stack-trace-mixins", "@remixcn/tool", "@remixcn/trace"],
   "files": [{ "path": "registry/examples/stack-trace.tsx", "type": "registry:component", "target": "@components/stack-trace.tsx" }]
 }

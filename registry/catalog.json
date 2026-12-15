@@ -2584,6 +2584,33 @@
       "note": "Holds tool's roles, which Tool exposes: a call's trigger and line with the status its state gives, its detail and the small Code Blocks of its input and result on the elements you render, with toolView(), toolTitle(), toolStatusWords() and toolDetail()."
     },
     {
+      "name": "confirmation-mixins",
+      "title": "Confirmation mixins",
+      "kind": "helper",
+      "batch": 8,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/confirmation.mdx",
+      "dependsOn": [
+        "theme",
+        "state"
+      ],
+      "upstreamImports": [],
+      "target": "registry/lib/confirmation-mixins.tsx",
+      "note": "Holds confirmation.Context and the roles Confirmation exposes: a question's group with its name and description, its Approve and Deny buttons, its status and answers on the elements you render, one decision per approval id, and the event that announces it."
+    },
+    {
+      "name": "stack-trace-mixins",
+      "title": "Stack Trace mixins",
+      "kind": "helper",
+      "batch": 8,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/stack-trace.mdx",
+      "dependsOn": [
+        "trace-mixins"
+      ],
+      "upstreamImports": [],
+      "target": "registry/lib/stack-trace-mixins.ts",
+      "note": "Holds stackTrace's roles, which Stack Trace exposes: a failed row's trigger, detail, error and framework frames on the elements you render, with parseStack(), stackFrameLabel(), isSafeFrameHref(), stackTraceError() and stackTraceTitle()."
+    },
+    {
       "name": "message-mixins",
       "title": "Message mixins",
       "kind": "helper",
@@ -3058,6 +3085,7 @@
       "docs": "https://ui.shadcn.com/docs/ai-elements/base/confirmation",
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/confirmation-demo.tsx",
       "dependsOn": [
+        "confirmation-mixins",
         "item",
         "button",
         "icons",
@@ -3083,6 +3111,7 @@
       "docs": "https://ui.shadcn.com/docs/ai-elements/base/stack-trace",
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/stack-trace-demo.tsx",
       "dependsOn": [
+        "stack-trace-mixins",
         "trace",
         "collapsible",
         "code-block",

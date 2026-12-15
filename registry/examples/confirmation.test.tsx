@@ -2,52 +2,37 @@ import { renderToString } from 'remix/component/server'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { attributes, tags, text } from '../../test/html.ts'
+import { slots, tags, text } from '../../test/html.ts'
 
-import { Confirmation, ConfirmationDemo } from './confirmation.tsx'
+import { ConfirmationDemo, ConfirmationStates } from './confirmation.tsx'
 
 describe('Confirmation', () => {
-  it('renders a group named by its question and described by its detail, with both buttons disabled until it runs', async () => {
-    let html = await renderToString(
-      <Confirmation approvalId="a1" title="Run rm -rf dist?" description="It deletes the build output." />,
+  it('describes only the questions in ConfirmationStates that render a description, with every ARIA id resolving', async () => {
+    let html = await renderToString(<ConfirmationStates />)
+    let ids = new Set(
+      tags(html)
+        .map((tag) => tag.attributes.get('id'))
+        .filter((id): id is string => id !== undefined && id !== ''),
     )
-    let group = attributes(html, 'slot:item')
-    let title = attributes(html, 'slot:item-title')
-    let description = attributes(html, 'slot:item-description')
-    let buttons = tags(html, 'button')
+    let groups = slots(html, 'item')
+    let titles = slots(html, 'item-title')
+    let descriptions = slots(html, 'item-description')
 
-    assert.equal(group.get('role'), 'group')
-    assert.equal(group.get('aria-labelledby'), title.get('id'))
-    assert.equal(group.get('aria-describedby'), description.get('id'))
-    assert.equal(group.get('data-confirmation'), 'pending')
-    assert.deepEqual(
-      buttons.map((button) => [button.attributes.get('type'), button.attributes.has('disabled')]),
-      [
-        ['button', true],
-        ['button', true],
-      ],
-    )
-    assert.equal(text(html), 'Run rm -rf dist?It deletes the build output.DenyApprove')
-    assert.equal(attributes(html, 'span').get('role'), 'status')
-  })
-
-  it('leaves the description out of the name and the description when there is none', async () => {
-    let html = await renderToString(<Confirmation approvalId="a1" title="Run bun run deploy:preview?" />)
-
-    assert.ok(!attributes(html, 'slot:item').has('aria-describedby'))
-  })
-
-  it('renders an answer its owner already knows as the decided state, without buttons', async () => {
-    let approved = await renderToString(<Confirmation approvalId="a1" title="Run rm -rf dist?" approved />)
-    let denied = await renderToString(
-      <Confirmation approvalId="a1" title="Run rm -rf dist?" approved={false} labels={{ denied: 'Abgelehnt' }} />,
-    )
-
-    assert.equal(attributes(approved, 'slot:item').get('data-confirmation'), 'approved')
-    assert.equal(tags(approved, 'button').length, 0)
-    assert.ok(text(approved).endsWith('Approved'))
-    assert.equal(attributes(denied, 'slot:item').get('data-confirmation'), 'denied')
-    assert.ok(text(denied).endsWith('Abgelehnt'))
+    assert.equal(groups.length, 3)
+    assert.equal(descriptions.length, 1)
+    assert.equal(groups[0]?.get('aria-labelledby'), titles[0]?.get('id'))
+    assert.equal(groups[0]?.get('aria-describedby'), descriptions[0]?.get('id'))
+    assert.equal(groups[1]?.get('aria-labelledby'), titles[1]?.get('id'))
+    assert.equal(groups[1]?.has('aria-describedby'), false)
+    assert.equal(groups[2]?.get('aria-labelledby'), titles[2]?.get('id'))
+    assert.equal(groups[2]?.has('aria-describedby'), false)
+    for (let group of groups) {
+      for (let attr of ['aria-labelledby', 'aria-describedby'] as const) {
+        let value = group.get(attr)
+        if (!value) continue
+        for (let id of value.split(/\s+/)) assert.ok(ids.has(id), `${attr} references missing id "${id}"`)
+      }
+    }
   })
 
   it('renders the demo with only its button before the browser runs it', async () => {

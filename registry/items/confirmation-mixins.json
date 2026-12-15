@@ -1,0 +1,8 @@
+{
+  "name": "confirmation-mixins",
+  "type": "registry:lib",
+  "title": "Confirmation mixins",
+  "description": "confirmation.Context and the confirmation(), confirmation.approve(), confirmation.deny(), confirmation.status() and other role mixins that Confirmation exposes: a question's name, buttons and answer on the elements you render, one decision per approval id, and a bubbling event for it.",
+  "registryDependencies": ["@remixcn/state", "@remixcn/theme"],
+  "files": [{ "path": "registry/lib/confirmation-mixins.tsx", "type": "registry:lib", "target": "@lib/confirmation-mixins.tsx" }]
+}
