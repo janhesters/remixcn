@@ -1,0 +1,3 @@
+| RemixCN file | Upstream | What changed |
+| --- | --- | --- |
+| `registry/lib/queue-mixins.tsx` | At the shadcn/ui commit: `apps/v4/content/docs/ai-elements/base/queue.mdx`, `apps/v4/examples/base/queue-demo.tsx` and `queue-descriptions.tsx` | The page's composition of Trace as mixins on the elements you render (#1247): `queue()` is the list, `queue.section()` a section, `queue.item({ status, running })` a todo's `<li>`, a `trace()` row whose status its line takes, and `queue.trigger()`, `queue.content()` and `queue.description()` go beside `collapsible.trigger()` and `collapsible.panel()` in a `collapsible.Context`. Adds keyboard focus that moves with a todo to another section, the status words, and the todos as a `<ul>`. |

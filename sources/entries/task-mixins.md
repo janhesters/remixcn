@@ -1,0 +1,3 @@
+| RemixCN file | Upstream | What changed |
+| --- | --- | --- |
+| `registry/lib/task-mixins.tsx` | At the shadcn/ui commit: `apps/v4/content/docs/ai-elements/base/task.mdx` and `apps/v4/examples/base/task-demo.tsx` | The page's composition of Trace as mixins on the elements you render (#1247): `task({ status })` is a task's row and `task.step({ status })` a step's `<li>`, both `trace()` rows whose status their line takes, and `task.trigger()` and `task.content()` go beside `collapsible.trigger()` and `collapsible.panel()` in a `collapsible.Context`. `task.trigger({ status })` colors and announces a trigger without a row around it. Adds a cancelled status, the status words, and the steps as a `<ul>`. |

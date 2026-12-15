@@ -2,8 +2,8 @@ import { renderToString } from 'remix/component/server'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { slots, tags, text } from '../../test/html.ts'
-import { Queue, QueueDemo, QueueExample, scriptedTodos } from './queue.tsx'
+import { tags, text } from '../../test/html.ts'
+import { QueueDemo, QueueExample, QueueSections, scriptedTodos } from './queue.tsx'
 import type { QueueTodo } from './queue.tsx'
 
 /** Each button's state and text, in order. */
@@ -24,25 +24,23 @@ const todos: QueueTodo[] = [
   { id: 'c', title: 'Update the snapshots', status: 'pending' },
 ]
 
-describe('Queue', () => {
+describe('QueueSections', () => {
   it('splits the todos into what is left and what is done, each with its count', async () => {
-    let html = await renderToString(<Queue todos={todos} />)
+    let html = await renderToString(<QueueSections todos={todos} />)
 
     assert.deepEqual(buttons(html), [
       { expanded: 'true', name: '2 to do' },
       { expanded: 'true', name: '1 completed' },
     ])
     assert.deepEqual(
-      slots(html, 'trace-line')
-        .map((line) => line.get('data-todo-status'))
-        .filter(Boolean),
+      tags(html, 'li').map(({ attributes }) => attributes.get('data-todo-status')),
       ['in_progress', 'pending', 'completed'],
     )
   })
 
   it('says the todo in progress is in progress only while the agent runs', async () => {
-    let running = text(await renderToString(<Queue todos={todos} running />))
-    let stopped = text(await renderToString(<Queue todos={todos} />))
+    let running = text(await renderToString(<QueueSections todos={todos} running />))
+    let stopped = text(await renderToString(<QueueSections todos={todos} />))
 
     assert.ok(running.includes('Fix the focus ring (in progress)'))
     assert.ok(!stopped.includes('(in progress)'))
@@ -50,7 +48,7 @@ describe('Queue', () => {
 
   it('leaves out a section without todos, and takes your section titles and open sections', async () => {
     let html = await renderToString(
-      <Queue
+      <QueueSections
         todos={todos.filter((todo) => todo.status !== 'completed')}
         defaultOpen={[]}
         pendingTitle={(count) => `Noch ${count}`}

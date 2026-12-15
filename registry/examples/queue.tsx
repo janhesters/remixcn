@@ -2,27 +2,33 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { clientEntry, css, on, ref } from 'remix/component'
-import type { Handle, Props } from 'remix/component'
+import { clientEntry, css, on } from 'remix/component'
+import type { Handle, RemixNode } from 'remix/component'
 
 import { CircleCheckIcon, Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
+import { queue, queueStatusWords } from '#remixcn/lib/queue-mixins.tsx'
+import type { QueueStatusOptions, QueueTodoStatus } from '#remixcn/lib/queue-mixins.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { collapsible, onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
-import { trace, traceStatusWords } from '#remixcn/ui/trace.tsx'
-import type { TraceOptions } from '#remixcn/ui/trace.tsx'
+import { trace } from '#remixcn/ui/trace.tsx'
 
-// The agent's todo list, in two sections: what is left and what is done.
-// Queue takes plain data keyed by your IDs, so a todo keeps its place, and
-// a todo with a description its open state, when the list updates or
-// reorders, and when it moves to the other section. Keyboard focus moves
-// with it. It runs in the browser inside your client entry, as QueueDemo
-// does. Before that, the sections show the state they start in.
+export { queue, queueStatusWords, queueTodoStatuses } from '#remixcn/lib/queue-mixins.tsx'
+export type {
+  QueueItemOptions,
+  QueueOptions,
+  QueueSectionOptions,
+  QueueStatusOptions,
+  QueueTodoStatus,
+} from '#remixcn/lib/queue-mixins.tsx'
 
-export const queueTodoStatuses = ['pending', 'in_progress', 'completed'] as const
-
-/** The statuses of the AI SDK's todo tools: waiting, being worked on, or done. */
-export type QueueTodoStatus = (typeof queueTodoStatuses)[number]
+// The agent's todo list, in two sections: what is left and what is done. You
+// render the list, its sections and its todos, each that opens inside a
+// collapsible.Context, and give them their queue and collapsible roles, or
+// let QueueSections render the sections from data. Render them in your client
+// entry, as QueueDemo does. Before it runs, and without JavaScript, the
+// sections show the state they start in, and closed ones stay in the page,
+// hidden.
 
 export interface QueueTodo {
   /** Your ID for the todo, unique within the list. */
@@ -35,279 +41,230 @@ export interface QueueTodo {
 
 export type QueueSection = 'pending' | 'completed'
 
-export interface QueueProps extends Omit<Props<'div'>, 'children'>, TraceOptions {
-  todos: QueueTodo[]
-  /**
-   * Whether the agent still works on the list. The todo in progress
-   * shimmers, and screen readers hear it's in progress, only while it does.
-   */
-  running?: boolean
-  /** The sections that start open. Defaults to both. */
-  defaultOpen?: QueueSection[]
-  /** Called when the reader opens or closes a section. */
-  onOpenChange?: (open: boolean, section: QueueSection) => void
-  /** The title of the section of todos left. Defaults to "2 to do". */
-  pendingTitle?: (count: number) => string
-  /** The title of the section of todos done. Defaults to "1 completed". */
-  completedTitle?: (count: number) => string
-}
-
-function CircleIcon(handle: Handle<IconProps>) {
+function ListTodoIcon() {
   return () => (
-    <Icon {...handle.props}>
-      <circle cx="12" cy="12" r="9" />
-    </Icon>
-  )
-}
-
-function CircleDotIcon(handle: Handle<IconProps>) {
-  return () => (
-    <Icon {...handle.props}>
-      <circle cx="12" cy="12" r="9" />
-      <circle cx="12" cy="12" r="2.5" fill="currentColor" />
-    </Icon>
-  )
-}
-
-function ListTodoIcon(handle: Handle<IconProps>) {
-  return () => (
-    <Icon {...handle.props}>
+    <Icon>
       <rect x="3" y="5" width="6" height="6" rx="1" />
       <path d="M13 6h8M13 12h8M13 18h8M3 17l2 2 4-4" />
     </Icon>
   )
 }
 
-function ListChecksIcon(handle: Handle<IconProps>) {
+function ListChecksIcon() {
   return () => (
-    <Icon {...handle.props}>
+    <Icon>
       <path d="m3 7 2 2 4-4M3 17l2 2 4-4M13 6h8M13 12h8M13 18h8" />
     </Icon>
   )
 }
 
-/** Calls back for the row's own change, which its trigger or panel announces: a todo's change event bubbles through its section too. */
-function onOwnChange(handler: (open: boolean) => void) {
-  return onCollapsibleChange((event) => {
-    if ((event.target as Node).parentNode === event.currentTarget) handler(event.open)
-  })
-}
-
-export interface QueueItemProps {
-  todo: QueueTodo
-  /** Whether the agent still works on the list, as on Queue. */
-  running?: boolean
-  /** Whether the description is open, for a todo you control. */
-  open?: boolean
-  /** Called when the reader opens or closes the description, with the todo's ID. */
-  onOpenChange?: (open: boolean, id: string) => void
-}
-
-/** One todo: a line with its status icon and title, or a row that opens its description. */
-export function QueueItem(handle: Handle<QueueItemProps>) {
+/** A todo's icon: an empty circle, one with a dot while it's in progress, and a check once it's done. */
+function TodoIcon(handle: Handle<IconProps & { status: QueueTodoStatus }>) {
   return () => {
-    let { todo, running = false, open } = handle.props
-    let line = (
-      <span
-        data-todo-status={todo.status}
-        mix={trace.line({ status: running && todo.status === 'in_progress' ? 'running' : undefined })}
-      >
-        <span mix={trace.icon()}>
-          {todo.status === 'completed' ? (
-            <CircleCheckIcon />
-          ) : todo.status === 'in_progress' ? (
-            <CircleDotIcon />
-          ) : (
-            <CircleIcon />
-          )}
-        </span>
-        <span mix={trace.title()}>{todo.title}</span>
-        <span mix={trace.status()}>
-          {traceStatusWords(running && todo.status === 'in_progress' ? 'running' : undefined)}
-        </span>
-      </span>
-    )
-
-    if (!todo.description) return line
-
+    let { status, ...props } = handle.props
+    if (status === 'completed') return <CircleCheckIcon {...props} />
     return (
-      <collapsible.Context open={open}>
-        <div
-          data-todo-id={todo.id}
-          mix={onOwnChange((next) => handle.props.onOpenChange?.(next, handle.props.todo.id))}
-        >
-          <button mix={[trace.trigger(), collapsible.trigger()]}>{line}</button>
-          <div mix={[trace.content(), collapsible.panel()]}>{todo.description}</div>
-        </div>
-      </collapsible.Context>
+      <Icon {...props}>
+        <circle cx="12" cy="12" r="9" />
+        {status === 'in_progress' ? <circle cx="12" cy="12" r="2.5" fill="currentColor" /> : null}
+      </Icon>
     )
   }
 }
 
-const triggerSlot = '[data-slot="trace-trigger"]'
+export interface QueueSectionLineProps {
+  section: QueueSection
+  /** The title, such as "2 to do". */
+  children?: RemixNode
+}
+
+/** A section's line, inside its trigger: a list icon and its title. */
+export function QueueSectionLine(handle: Handle<QueueSectionLineProps>) {
+  return () => (
+    <span mix={trace.line()}>
+      <span mix={trace.icon()}>{handle.props.section === 'completed' ? <ListChecksIcon /> : <ListTodoIcon />}</span>
+      <span mix={trace.title()}>{handle.props.children}</span>
+    </span>
+  )
+}
+
+export interface QueueLineProps extends QueueStatusOptions {
+  /** The title. */
+  children?: RemixNode
+}
 
 /**
- * The todo list: a section of todos left and one of todos done, each a row
- * with its count that opens its todos. A section without todos isn't shown.
- * A todo that moves to the other section is a new row there: Queue keeps
- * its description open if the reader opened it, and moves keyboard focus to
- * it, or to its section's row while that section is closed.
+ * A todo's line: its status icon, its title, and " (in progress)" in hidden
+ * words while the agent works on it. The `queue.item()` around it gives it
+ * its shimmer.
  */
-export function Queue(handle: Handle<QueueProps>) {
+export function QueueLine(handle: Handle<QueueLineProps>) {
+  return () => {
+    let { status, running, children } = handle.props
+
+    return (
+      <span mix={trace.line()}>
+        <span mix={trace.icon()}>
+          <TodoIcon status={status} />
+        </span>
+        <span mix={trace.title()}>{children}</span>
+        <span mix={trace.status()}>{queueStatusWords({ status, running })}</span>
+      </span>
+    )
+  }
+}
+
+export interface QueueSectionsProps {
+  todos: readonly QueueTodo[]
+  /**
+   * Whether the agent still works on the list. The todo in progress
+   * shimmers, and screen readers hear it's in progress, only while it does.
+   */
+  running?: boolean
+  /** The sections that start open. Defaults to both. */
+  defaultOpen?: readonly QueueSection[]
+  /** The title of the section of todos left. Defaults to "2 to do". */
+  pendingTitle?: (count: number) => string
+  /** The title of the section of todos done. Defaults to "1 completed". */
+  completedTitle?: (count: number) => string
+}
+
+/**
+ * The section of todos left and the one of todos done from plain data, keyed
+ * by your IDs. Render it inside your list, an element with `queue()`. A
+ * section without todos isn't shown. A todo that moves to the other section
+ * is a new row there, and keeps its description open if the reader opened it.
+ */
+export function QueueSections(handle: Handle<QueueSectionsProps>) {
   // The todos whose description the reader opened, by ID.
   let opened = new Set<string>()
-  let root: HTMLElement | undefined
 
-  /** The ID of the todo whose row has keyboard focus, before the update renders. */
-  function focusedTodo() {
-    let active = root?.ownerDocument.activeElement
-    if (!root || !active || !root.contains(active) || !active.matches(triggerSlot)) return undefined
-    return active.closest('[data-todo-id]')?.getAttribute('data-todo-id') ?? undefined
-  }
-
-  /** Focuses the todo's row again once the update left focus nowhere, as when the todo moved. */
-  function refocus(id: string) {
-    let document = root?.ownerDocument
-    let active = document?.activeElement
-    if (!root || !document || (active && active !== document.body && active.isConnected)) return
-    let row = Array.from(root.querySelectorAll('[data-todo-id]')).find(
-      (todo) => todo.getAttribute('data-todo-id') === id,
-    )
-    let trigger = row?.querySelector<HTMLElement>(triggerSlot)
-    trigger?.focus()
-    if (!row || document.activeElement === trigger) return
-    row.closest('[data-queue-section]')?.querySelector<HTMLElement>(`:scope > ${triggerSlot}`)?.focus()
-  }
-
-  function setTodoOpen(open: boolean, id: string) {
-    if (open) opened.add(id)
-    else opened.delete(id)
-    void handle.update()
-  }
-
-  let rootRef = ref<HTMLDivElement>((node, signal) => {
-    root = node
-    signal.addEventListener('abort', () => {
-      if (root === node) root = undefined
+  function onTodoChange(id: string) {
+    return onCollapsibleChange((event) => {
+      // Listeners around the list hear the event next and may still cancel it.
+      queueMicrotask(() => {
+        if (event.defaultPrevented || handle.signal.aborted) return
+        if (event.open) opened.add(id)
+        else opened.delete(id)
+        void handle.update()
+      })
     })
-  })
+  }
 
   return () => {
     let {
       todos,
       running = false,
       defaultOpen = ['pending', 'completed'],
-      onOpenChange,
       pendingTitle = (count) => `${count} to do`,
       completedTitle = (count) => `${count} completed`,
-      announce,
-      mix,
-      ...props
     } = handle.props
-    let ids = new Set(todos.map((todo) => todo.id))
-    for (let id of opened) if (!ids.has(id)) opened.delete(id)
-    let focused = focusedTodo()
-    if (focused !== undefined) handle.queueTask(() => refocus(focused))
-    let sections = [
-      {
-        key: 'pending' as const,
-        title: pendingTitle,
-        icon: <ListTodoIcon />,
-        todos: todos.filter((todo) => todo.status !== 'completed'),
-      },
-      {
-        key: 'completed' as const,
-        title: completedTitle,
-        icon: <ListChecksIcon />,
-        todos: todos.filter((todo) => todo.status === 'completed'),
-      },
-    ]
+    for (let id of opened) if (!todos.some((todo) => todo.id === id)) opened.delete(id)
 
-    return (
-      <div {...props} mix={[trace({ announce }), rootRef, mix]}>
-        {sections.map((section) =>
-          section.todos.length === 0 ? null : (
-            <collapsible.Context key={section.key} defaultOpen={defaultOpen.includes(section.key)}>
-              <div data-queue-section={section.key} mix={onOwnChange((open) => onOpenChange?.(open, section.key))}>
-                <button mix={[trace.trigger(), collapsible.trigger()]}>
-                  <span mix={trace.line()}>
-                    <span mix={trace.icon()}>{section.icon}</span>
-                    <span mix={trace.title()}>{section.title(section.todos.length)}</span>
-                  </span>
-                </button>
-                <div mix={[trace.content(), collapsible.panel()]}>
-                  <div mix={trace()}>
-                    {section.todos.map((todo) => (
-                      <QueueItem
-                        key={todo.id}
-                        todo={todo}
-                        running={running}
-                        open={opened.has(todo.id)}
-                        onOpenChange={setTodoOpen}
-                      />
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </collapsible.Context>
-          ),
-        )}
-      </div>
+    let sections = [
+      { name: 'pending', title: pendingTitle, todos: todos.filter((todo) => todo.status !== 'completed') },
+      { name: 'completed', title: completedTitle, todos: todos.filter((todo) => todo.status === 'completed') },
+    ] as const
+
+    return sections.map(({ name, title, todos }) =>
+      todos.length === 0 ? null : (
+        <collapsible.Context key={name} defaultOpen={defaultOpen.includes(name)}>
+          <div mix={queue.section({ name })}>
+            <button mix={[queue.trigger(), collapsible.trigger()]}>
+              <QueueSectionLine section={name}>{title(todos.length)}</QueueSectionLine>
+            </button>
+            <ul mix={[queue.content(), collapsible.panel()]}>
+              {todos.map(({ id, title, description, status }) => {
+                let line = (
+                  <QueueLine status={status} running={running}>
+                    {title}
+                  </QueueLine>
+                )
+                return (
+                  <collapsible.Context key={id} open={opened.has(id)}>
+                    <li mix={[queue.item({ id, status, running }), onTodoChange(id)]}>
+                      {description ? <button mix={[queue.trigger(), collapsible.trigger()]}>{line}</button> : line}
+                      {description ? <div mix={[queue.description(), collapsible.panel()]}>{description}</div> : null}
+                    </li>
+                  </collapsible.Context>
+                )
+              })}
+            </ul>
+          </div>
+        </collapsible.Context>
+      ),
     )
   }
 }
 
-const space = (steps: number) => `calc(var(--spacing) * ${steps})`
-const widthStyles = css({ width: '100%', maxWidth: '24rem' })
-const demoStyles = css({
-  display: 'flex',
-  flexDirection: 'column',
-  alignItems: 'flex-start',
-  gap: space(4),
-  width: '100%',
-  maxWidth: '24rem',
-})
-
-const exampleTodos: QueueTodo[] = [
-  {
-    id: 'guide',
-    title: 'Write the migration guide',
-    description: 'Cover the renamed props and the new data attributes.',
-    status: 'completed',
-  },
-  { id: 'changeset', title: 'Add a changeset', status: 'completed' },
-  {
-    id: 'focus-ring',
-    title: 'Fix the focus ring on the select trigger',
-    description: 'It is clipped by overflow: hidden on the field.',
-    status: 'in_progress',
-  },
-  { id: 'snapshots', title: 'Update the registry snapshots', status: 'pending' },
-  {
-    id: 'combobox-tests',
-    title: 'Add tests for the combobox',
-    description: 'Typing, clearing and keyboard selection.',
-    status: 'pending',
-  },
-]
-
 /**
- * Todos with descriptions: each one with a description opens to show it.
- * The completed section starts closed. Pass your own todos as plain data.
+ * Todos with descriptions, with each element and its roles written out: each
+ * todo with a description opens to show it. The completed section starts
+ * closed.
  */
-export const QueueExample = clientEntry(
-  import.meta.url,
-  function QueueExample(handle: Handle<{ todos?: QueueTodo[]; running?: boolean }>) {
-    return () => (
-      <Queue
-        todos={handle.props.todos ?? exampleTodos}
-        running={handle.props.running ?? true}
-        defaultOpen={['pending']}
-        mix={widthStyles}
-      />
+export const QueueExample = clientEntry(import.meta.url, function QueueExample() {
+  let left: QueueTodo[] = [
+    {
+      id: 'focus-ring',
+      title: 'Fix the focus ring on the select trigger',
+      description: 'It is clipped by overflow: hidden on the field.',
+      status: 'in_progress',
+    },
+    { id: 'snapshots', title: 'Update the registry snapshots', status: 'pending' },
+    {
+      id: 'combobox-tests',
+      title: 'Add tests for the combobox',
+      description: 'Typing, clearing and keyboard selection.',
+      status: 'pending',
+    },
+  ]
+  let done: QueueTodo[] = [
+    {
+      id: 'guide',
+      title: 'Write the migration guide',
+      description: 'Cover the renamed props and the new data attributes.',
+      status: 'completed',
+    },
+    { id: 'changeset', title: 'Add a changeset', status: 'completed' },
+  ]
+
+  function renderTodo({ id, title, description, status }: QueueTodo) {
+    let line = (
+      <QueueLine status={status} running>
+        {title}
+      </QueueLine>
     )
-  },
-)
+    return (
+      <collapsible.Context key={id}>
+        <li mix={queue.item({ id, status, running: true })}>
+          {description ? <button mix={[queue.trigger(), collapsible.trigger()]}>{line}</button> : line}
+          {description ? <div mix={[queue.description(), collapsible.panel()]}>{description}</div> : null}
+        </li>
+      </collapsible.Context>
+    )
+  }
+
+  return () => (
+    <div mix={[queue(), css({ maxWidth: '24rem' })]}>
+      <collapsible.Context defaultOpen>
+        <div mix={queue.section({ name: 'pending' })}>
+          <button mix={[queue.trigger(), collapsible.trigger()]}>
+            <QueueSectionLine section="pending">{left.length} to do</QueueSectionLine>
+          </button>
+          <ul mix={[queue.content(), collapsible.panel()]}>{left.map(renderTodo)}</ul>
+        </div>
+      </collapsible.Context>
+      <collapsible.Context>
+        <div mix={queue.section({ name: 'completed' })}>
+          <button mix={[queue.trigger(), collapsible.trigger()]}>
+            <QueueSectionLine section="completed">{done.length} completed</QueueSectionLine>
+          </button>
+          <ul mix={[queue.content(), collapsible.panel()]}>{done.map(renderTodo)}</ul>
+        </div>
+      </collapsible.Context>
+    </div>
+  )
+})
 
 const script = [
   { id: 'tokens', title: 'Add a dark variant to the theme tokens' },
@@ -323,6 +280,15 @@ export function scriptedTodos(current: number): QueueTodo[] {
     status: index < current ? 'completed' : index === current ? 'in_progress' : 'pending',
   }))
 }
+
+const demoStyles = css({
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'flex-start',
+  gap: 'calc(var(--spacing) * 4)',
+  width: '100%',
+  maxWidth: '24rem',
+})
 
 /**
  * A todo list the agent works through, played from a script: each todo
@@ -357,7 +323,9 @@ export const QueueDemo = clientEntry(import.meta.url, function QueueDemo(handle:
 
   return () => (
     <div mix={demoStyles}>
-      <Queue todos={scriptedTodos(current)} running={running} announce />
+      <div mix={queue({ announce: true })}>
+        <QueueSections todos={scriptedTodos(current)} running={running} />
+      </div>
       <button mix={[button({ variant: 'outline', size: 'sm' }), on('click', () => (running ? stop() : start()))]}>
         {running ? 'Stop' : 'Run again'}
       </button>

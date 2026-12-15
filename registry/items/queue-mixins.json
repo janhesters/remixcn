@@ -1,0 +1,8 @@
+{
+  "name": "queue-mixins",
+  "type": "registry:lib",
+  "title": "Queue mixins",
+  "description": "The queue() mixin and its roles that Queue exposes: the todo list, its sections, todos and descriptions on your elements, with keyboard focus that moves with a todo to another section.",
+  "registryDependencies": ["@remixcn/trace-mixins"],
+  "files": [{ "path": "registry/lib/queue-mixins.tsx", "type": "registry:lib", "target": "@lib/queue-mixins.tsx" }]
+}

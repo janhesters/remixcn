@@ -2544,6 +2544,33 @@
       "note": "Holds trace() and its roles, which Trace exposes: the look of a list, its rows and lines, their status, a row's trigger and detail on the elements you render, and the status announcements of a list that announces."
     },
     {
+      "name": "task-mixins",
+      "title": "Task mixins",
+      "kind": "helper",
+      "batch": 8,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/task.mdx",
+      "dependsOn": [
+        "announce",
+        "trace-mixins"
+      ],
+      "upstreamImports": [],
+      "target": "registry/lib/task-mixins.tsx",
+      "note": "Holds task() and its roles, which Task exposes: a task's row, its trigger, its list of steps and each step on the elements you render, with the status their lines take and a list that announces reads."
+    },
+    {
+      "name": "queue-mixins",
+      "title": "Queue mixins",
+      "kind": "helper",
+      "batch": 8,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/queue.mdx",
+      "dependsOn": [
+        "trace-mixins"
+      ],
+      "upstreamImports": [],
+      "target": "registry/lib/queue-mixins.tsx",
+      "note": "Holds queue() and its roles, which Queue exposes: the list, its sections, their todos and a todo's description on the elements you render, and the keyboard focus that moves with a todo to another section."
+    },
+    {
       "name": "message-mixins",
       "title": "Message mixins",
       "kind": "helper",
@@ -2887,6 +2914,7 @@
       "docs": "https://ui.shadcn.com/docs/ai-elements/base/task",
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/task-demo.tsx",
       "dependsOn": [
+        "task-mixins",
         "trace",
         "collapsible",
         "button",
@@ -2910,6 +2938,7 @@
       "docs": "https://ui.shadcn.com/docs/ai-elements/base/queue",
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/queue-demo.tsx",
       "dependsOn": [
+        "queue-mixins",
         "trace",
         "collapsible",
         "button",

@@ -34,7 +34,9 @@ function example(page: Page, title: string) {
 /** The states the server renders, which hydration must keep. */
 function states(page: Page) {
   return page
-    .locator('[data-slot="trace-line"], [data-slot="trace-trigger"], [data-slot="trace-content"]')
+    .locator(
+      '[data-slot="trace-line"], [data-slot="trace-trigger"], [data-slot="trace-content"], [data-task-status], [data-todo-status]',
+    )
     .evaluateAll((nodes) =>
       nodes.map((node) =>
         [
@@ -167,6 +169,22 @@ describe('Task, Queue and Subagent examples', () => {
     assert.equal(await research.getAttribute('aria-expanded'), 'false')
   })
 
+  it('open and close the right-to-left tasks with Enter once the page hydrates', async (t) => {
+    let { page } = await open(t)
+    let tasks = example(page, 'مهام')
+    let found = tasks.getByRole('button', { name: 'تم العثور على ملفات المشروع', exact: true })
+    let step = tasks.getByText('تمت قراءة app/page.tsx')
+    assert.equal(await found.getAttribute('aria-expanded'), 'false')
+    assert.equal(await step.isVisible(), false)
+
+    await found.focus()
+    await page.keyboard.press('Enter')
+    assert.equal(await found.getAttribute('aria-expanded'), 'true')
+    await step.waitFor()
+    await page.keyboard.press('Enter')
+    assert.equal(await found.getAttribute('aria-expanded'), 'false')
+  })
+
   it('play the task demo, keep a task the reader opened open, and cancel the running step on Stop', async (t) => {
     let { page } = await open(t)
     let demo = example(page, 'Task demo')
@@ -221,7 +239,8 @@ describe('Task, Queue and Subagent examples', () => {
     await demo.getByRole('button', { name: 'Stop' }).click()
 
     await demo.getByRole('button', { name: '3 to do', exact: true }).waitFor()
-    assert.equal(await demo.getByText('(in progress)').count(), 0)
+    // The rows, not the live region, which may still read the last change.
+    assert.equal(await demo.locator('[data-queue-section]').getByText('(in progress)').count(), 0)
     assert.equal(
       await demo
         .locator('[data-queue-section="completed"]')
@@ -284,6 +303,19 @@ describe('Task, Queue and Subagent examples', () => {
     await running.click()
     assert.equal(await running.getAttribute('aria-expanded'), 'true')
     assert.equal(staticPage.url(), `${server.baseUrl}/`)
+    await staticPage
+      .locator('[data-example="Server only"]')
+      .getByRole('button', { name: 'Read the build log (failed)', exact: true })
+      .waitFor()
+
+    // A closed task's steps and a closed section's todos are in the server's page, hidden.
+    for (let hidden of [
+      staticPage.locator('[data-example="Task states"]').getByText('Read app/layout.tsx'),
+      staticPage.locator('[data-example="Queue descriptions"]').getByText('Add a changeset'),
+    ]) {
+      assert.equal(await hidden.count(), 1)
+      assert.equal(await hidden.isVisible(), false)
+    }
   })
 
   it('show the patterns the page renders outside a client entry in their first state, and leave them put', async (t) => {
@@ -295,6 +327,8 @@ describe('Task, Queue and Subagent examples', () => {
     await building.click()
     assert.equal(await building.getAttribute('aria-expanded'), 'true')
     await serverOnly.getByText('Add the sitemap (in progress)').waitFor()
+    // A trigger that holds only its title ends its name with its status.
+    await serverOnly.getByRole('button', { name: 'Read the build log (failed)', exact: true }).waitFor()
   })
 
   it("pass axe's WCAG 2.2 A and AA rules in both color schemes, with rows open", async (t) => {

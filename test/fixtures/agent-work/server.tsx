@@ -16,13 +16,14 @@ const root = fileURLToPath(new URL('../../..', import.meta.url))
 
 const stylesheets = ['registry/lib/theme.css']
 const entry = 'test/fixtures/agent-work/entry.ts'
+const islands = 'test/fixtures/agent-work/islands.tsx'
 
 export async function createAgentWorkExamples() {
   let assets = createAssetServer({
     rootDir: root,
     basePath: '/assets',
     mounts: { registry: 'registry', fixture: 'test/fixtures/agent-work', npm: 'node_modules' },
-    allowFiles: [...stylesheets, entry, 'registry/**'],
+    allowFiles: [...stylesheets, entry, islands, 'registry/**'],
     allowPackages: ['remix'],
     denyFiles: ['**/*.test.*'],
     watch: false,

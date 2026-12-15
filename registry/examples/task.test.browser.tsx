@@ -4,7 +4,9 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
-import { TaskList } from './task.tsx'
+import { onCollapsibleChange } from '../ui/collapsible.tsx'
+import { trace } from '../ui/trace.tsx'
+import { TaskItems } from './task.tsx'
 import type { TaskData } from './task.tsx'
 
 function mount(t: TestContext, node: RemixNode) {
@@ -57,6 +59,7 @@ const updating: TaskData = {
 function setup(t: TestContext, first: TaskData[]) {
   let show: (tasks: TaskData[]) => void = () => {}
   let changes: string[] = []
+  let vetoed = false
 
   function Owner(handle: Handle) {
     let tasks = first
@@ -64,14 +67,27 @@ function setup(t: TestContext, first: TaskData[]) {
       tasks = next
       void handle.update()
     }
-    return () => <TaskList tasks={tasks} onOpenChange={(open, id) => changes.push(`${id}:${open}`)} />
+    let listen = onCollapsibleChange((event) => {
+      changes.push(`${(event.target as Element).closest('[data-task-id]')?.getAttribute('data-task-id')}:${event.open}`)
+      if (vetoed) event.preventDefault()
+    })
+    return () => (
+      <div mix={[trace(), listen]}>
+        <TaskItems tasks={tasks} />
+      </div>
+    )
   }
 
   let result = mount(t, <Owner />)
-  return { ...result, show: (tasks: TaskData[]) => result.act(() => show(tasks)), changes }
+  return {
+    ...result,
+    show: (tasks: TaskData[]) => result.act(() => show(tasks)),
+    changes,
+    veto: (next: boolean) => void (vetoed = next),
+  }
 }
 
-describe('Task in the browser', () => {
+describe('TaskItems in the browser', () => {
   it('stays open while it runs and closes once it is done, until the reader opens or closes it', async (t) => {
     let { container, act, show, changes } = setup(t, [searching])
 
@@ -120,5 +136,18 @@ describe('Task in the browser', () => {
     )
     let titles = [...findRow!.querySelectorAll('[data-slot="trace-title"]')].map((node) => node.textContent)
     assert.deepEqual(titles, ['Found the project files', 'Read app/page.tsx', 'Searched for generateMetadata'])
+  })
+  it('keeps a running task open when a listener around the list cancels the close', async (t) => {
+    let { container, act, veto } = setup(t, [updating])
+
+    veto(true)
+    await act(() => trigger(container, 'Updating the page metadata').click())
+    await settle(act)
+    assert.equal(expanded(container, 'Updating the page metadata'), 'true')
+
+    veto(false)
+    await act(() => trigger(container, 'Updating the page metadata').click())
+    await settle(act)
+    assert.equal(expanded(container, 'Updating the page metadata'), 'false')
   })
 })

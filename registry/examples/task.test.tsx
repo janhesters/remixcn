@@ -3,7 +3,7 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
 import { slots, tags, text } from '../../test/html.ts'
-import { TaskDemo, TaskExample, TaskList, getTaskStatus, scriptedTasks } from './task.tsx'
+import { TaskDemo, TaskExample, TaskItems, getTaskStatus, scriptedTasks } from './task.tsx'
 import type { TaskData, TaskStatus } from './task.tsx'
 
 function steps(...statuses: TaskStatus[]) {
@@ -67,7 +67,7 @@ describe('Task', () => {
     let tasks: TaskData[] = [
       { id: 'a', title: 'Übersetzen', steps: [{ id: 's', title: 'Datei lesen', status: 'cancelled' }] },
     ]
-    let html = await renderToString(<TaskList tasks={tasks} cancelledLabel="Abgebrochen" />)
+    let html = await renderToString(<TaskItems tasks={tasks} cancelledLabel="Abgebrochen" />)
 
     assert.deepEqual(triggers(html), [{ expanded: 'false', name: 'Übersetzen Abgebrochen' }])
     assert.ok(text(html).includes('Datei lesen Abgebrochen'))
