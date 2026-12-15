@@ -1,23 +1,16 @@
-import { css, on } from 'remix/component'
-import type { Handle, RemixNode } from 'remix/component'
+import { css } from 'remix/component'
+import type { Handle, MixInput, RemixNode } from 'remix/component'
 import { render } from 'remix/component/test'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
+import { mountMixins, serverHtml } from '../../test/mixin-mount.tsx'
+
 import { hoverCard } from './hover-card.tsx'
 import { tooltip } from './tooltip.tsx'
-import {
-  Popover,
-  PopoverClose,
-  PopoverContent,
-  PopoverDescription,
-  PopoverOpenChangeEvent,
-  PopoverTitle,
-  PopoverTrigger,
-  popoverOpenChangeType,
-} from './popover.tsx'
-import type { PopoverContentProps, PopoverOpenChangeReason } from './popover.tsx'
+import { onPopoverOpenChange, popover, PopoverOpenChangeEvent } from './popover.tsx'
+import type { PopoverContentOptions, PopoverOpenChangeReason } from './popover.tsx'
 
 function mount(t: TestContext, node: RemixNode) {
   let result = render(node)
@@ -61,6 +54,11 @@ function escape(target: Element = document.activeElement ?? document.body) {
   target.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }))
 }
 
+/** Listens for the popover's open-change event on `element`. */
+function listen(element: Element, listener: (event: PopoverOpenChangeEvent) => void) {
+  element.addEventListener(PopoverOpenChangeEvent.type, (event) => listener(event as PopoverOpenChangeEvent))
+}
+
 function isOpen(content: Element) {
   return content.matches(':popover-open')
 }
@@ -85,19 +83,21 @@ function parts(container: ParentNode, index = 0) {
 
 const at = (left: number, top: number) => css({ position: 'fixed', left: `${left}px`, top: `${top}px`, margin: 0 })
 
-function Dimensions(handle: Handle<Partial<PopoverContentProps> & { trigger?: string }>) {
+function Dimensions(handle: Handle<PopoverContentOptions & { trigger?: string; mix?: MixInput<HTMLElement> }>) {
   return () => {
-    let { trigger = 'Dimensions', ...content } = handle.props
+    let { trigger = 'Dimensions', mix, ...options } = handle.props
     return (
-      <Popover>
-        <PopoverTrigger mix={at(200, 200)}>{trigger}</PopoverTrigger>
-        <PopoverContent {...content}>
-          <PopoverTitle>Dimensions</PopoverTitle>
-          <PopoverDescription>Set the dimensions for the layer.</PopoverDescription>
-          <input aria-label="Width" defaultValue="100%" />
-          <PopoverClose>Done</PopoverClose>
-        </PopoverContent>
-      </Popover>
+      <popover.Context>
+        <button mix={[at(200, 200), popover.trigger()]}>{trigger}</button>
+        <popover.Portal>
+          <div mix={[popover.content(options), mix]}>
+            <h2 mix={popover.title()}>Dimensions</h2>
+            <p mix={popover.description()}>Set the dimensions for the layer.</p>
+            <input aria-label="Width" defaultValue="100%" />
+            <button mix={popover.close()}>Done</button>
+          </div>
+        </popover.Portal>
+      </popover.Context>
     )
   }
 }
@@ -215,18 +215,22 @@ describe('Popover in the browser', () => {
     let { container } = mount(
       t,
       <div>
-        <Popover>
-          <PopoverTrigger mix={at(100, 100)}>Filters</PopoverTrigger>
-          <PopoverContent>
-            <p>Status</p>
-            <Popover>
-              <PopoverTrigger>Customer</PopoverTrigger>
-              <PopoverContent side="right">
-                <input aria-label="Customer name" />
-              </PopoverContent>
-            </Popover>
-          </PopoverContent>
-        </Popover>
+        <popover.Context>
+          <button mix={[at(100, 100), popover.trigger()]}>Filters</button>
+          <popover.Portal>
+            <div mix={popover.content()}>
+              <p>Status</p>
+              <popover.Context>
+                <button mix={popover.trigger()}>Customer</button>
+                <popover.Portal>
+                  <div mix={popover.content({ side: 'right' })}>
+                    <input aria-label="Customer name" />
+                  </div>
+                </popover.Portal>
+              </popover.Context>
+            </div>
+          </popover.Portal>
+        </popover.Context>
         <p mix={at(600, 500)}>Elsewhere</p>
       </div>,
     )
@@ -262,19 +266,21 @@ describe('Popover in the browser', () => {
   it('lets Escape close a tooltip inside it before the popover', async (t) => {
     let { container } = mount(
       t,
-      <Popover>
-        <PopoverTrigger>Filters</PopoverTrigger>
-        <PopoverContent>
-          <tooltip.Context>
-            <button type="button" mix={tooltip.trigger()}>
-              Status
-            </button>
-            <tooltip.Portal>
-              <div mix={tooltip.content()}>Paid, open or overdue</div>
-            </tooltip.Portal>
-          </tooltip.Context>
-        </PopoverContent>
-      </Popover>,
+      <popover.Context>
+        <button mix={popover.trigger()}>Filters</button>
+        <popover.Portal>
+          <div mix={popover.content()}>
+            <tooltip.Context>
+              <button type="button" mix={tooltip.trigger()}>
+                Status
+              </button>
+              <tooltip.Portal>
+                <div mix={tooltip.content()}>Paid, open or overdue</div>
+              </tooltip.Portal>
+            </tooltip.Context>
+          </div>
+        </popover.Portal>
+      </popover.Context>,
     )
     await settle()
     let { trigger, content } = parts(container)
@@ -298,19 +304,21 @@ describe('Popover in the browser', () => {
   it('lets Escape close only a tooltip inside it, which the pointer resting on its trigger opens no more', async (t) => {
     let { container } = mount(
       t,
-      <Popover>
-        <PopoverTrigger>Filters</PopoverTrigger>
-        <PopoverContent>
-          <tooltip.Context>
-            <button type="button" mix={tooltip.trigger()}>
-              Status
-            </button>
-            <tooltip.Portal>
-              <div mix={tooltip.content()}>Paid, open or overdue</div>
-            </tooltip.Portal>
-          </tooltip.Context>
-        </PopoverContent>
-      </Popover>,
+      <popover.Context>
+        <button mix={popover.trigger()}>Filters</button>
+        <popover.Portal>
+          <div mix={popover.content()}>
+            <tooltip.Context>
+              <button type="button" mix={tooltip.trigger()}>
+                Status
+              </button>
+              <tooltip.Portal>
+                <div mix={tooltip.content()}>Paid, open or overdue</div>
+              </tooltip.Portal>
+            </tooltip.Context>
+          </div>
+        </popover.Portal>
+      </popover.Context>,
     )
     await settle()
     let { trigger, content } = parts(container)
@@ -342,21 +350,23 @@ describe('Popover in the browser', () => {
   it('keeps a hover card inside it open for presses in the card, and Escape closes the card first', async (t) => {
     let { container } = mount(
       t,
-      <Popover>
-        <PopoverTrigger>Customer</PopoverTrigger>
-        <PopoverContent>
-          <hoverCard.Context>
-            <a href="#acme" mix={hoverCard.trigger()}>
-              Acme Labs
-            </a>
-            <hoverCard.Portal>
-              <div mix={hoverCard.content()}>
-                <p>Customer since 2021</p>
-              </div>
-            </hoverCard.Portal>
-          </hoverCard.Context>
-        </PopoverContent>
-      </Popover>,
+      <popover.Context>
+        <button mix={popover.trigger()}>Customer</button>
+        <popover.Portal>
+          <div mix={popover.content()}>
+            <hoverCard.Context>
+              <a href="#acme" mix={hoverCard.trigger()}>
+                Acme Labs
+              </a>
+              <hoverCard.Portal>
+                <div mix={hoverCard.content()}>
+                  <p>Customer since 2021</p>
+                </div>
+              </hoverCard.Portal>
+            </hoverCard.Context>
+          </div>
+        </popover.Portal>
+      </popover.Context>,
     )
     await settle()
     let { trigger, content } = parts(container)
@@ -382,12 +392,14 @@ describe('Popover in the browser', () => {
     let { container } = mount(
       t,
       <div>
-        <Popover modal>
-          <PopoverTrigger>Filters</PopoverTrigger>
-          <PopoverContent>
-            <button type="button">Apply</button>
-          </PopoverContent>
-        </Popover>
+        <popover.Context modal>
+          <button mix={popover.trigger()}>Filters</button>
+          <popover.Portal>
+            <div mix={popover.content()}>
+              <button type="button">Apply</button>
+            </div>
+          </popover.Portal>
+        </popover.Context>
         <button type="button">Elsewhere</button>
       </div>,
     )
@@ -408,6 +420,35 @@ describe('Popover in the browser', () => {
     assert.notEqual(getComputedStyle(document.documentElement).overflowY, 'hidden')
   })
 
+  it('leaves Tab to the browser while modal, so focus moves between it and its trigger', async (t) => {
+    let { container } = mount(
+      t,
+      <div>
+        <popover.Context modal>
+          <button mix={popover.trigger()}>Filters</button>
+          <popover.Portal>
+            <div mix={popover.content()}>
+              <button type="button">Apply</button>
+            </div>
+          </popover.Portal>
+        </popover.Context>
+      </div>,
+    )
+    await settle()
+    let { trigger, content } = parts(container)
+
+    trigger.click()
+    await settle()
+    let apply = byText(content, 'Apply')
+    assert.equal(document.activeElement, apply)
+    for (let shiftKey of [true, false]) {
+      let event = new KeyboardEvent('keydown', { key: 'Tab', shiftKey, bubbles: true, cancelable: true })
+      apply.dispatchEvent(event)
+      assert.equal(event.defaultPrevented, false, shiftKey ? 'Shift+Tab' : 'Tab')
+    }
+    assert.equal(isOpen(content), true)
+  })
+
   it('asks before each change with a cancelable event, and follows its open prop', async (t) => {
     let reasons: Array<[boolean, PopoverOpenChangeReason]> = []
     let open = false
@@ -415,20 +456,25 @@ describe('Popover in the browser', () => {
 
     function Controlled(handle: Handle) {
       return () => (
-        <Popover open={open}>
-          <PopoverTrigger>Filters</PopoverTrigger>
-          <PopoverContent
-            mix={on(popoverOpenChangeType, (event) => {
-              assert.ok(event instanceof PopoverOpenChangeEvent)
-              reasons.push([event.open, event.reason])
-              if (keepOpen && !event.open) return event.preventDefault()
-              open = event.open
-              void handle.update()
-            })}
-          >
-            <PopoverClose>Done</PopoverClose>
-          </PopoverContent>
-        </Popover>
+        <popover.Context open={open}>
+          <button mix={popover.trigger()}>Filters</button>
+          <popover.Portal>
+            <div
+              mix={[
+                popover.content(),
+                onPopoverOpenChange((event) => {
+                  assert.ok(event instanceof PopoverOpenChangeEvent)
+                  reasons.push([event.open, event.reason])
+                  if (keepOpen && !event.open) return event.preventDefault()
+                  open = event.open
+                  void handle.update()
+                }),
+              ]}
+            >
+              <button mix={popover.close()}>Done</button>
+            </div>
+          </popover.Portal>
+        </popover.Context>
       )
     }
 
@@ -504,14 +550,16 @@ describe('Popover in the browser', () => {
     for (let { dir, top, props, side } of cases) {
       let { container, cleanup } = render(
         <div dir={dir}>
-          <Popover defaultOpen>
-            <PopoverTrigger mix={css({ position: 'fixed', left: '300px', top: `${top}px`, width: '100px' })}>
+          <popover.Context defaultOpen>
+            <button
+              mix={[css({ position: 'fixed', left: '300px', top: `${top}px`, width: '100px' }), popover.trigger()]}
+            >
               Filters
-            </PopoverTrigger>
-            <PopoverContent {...props} mix={css({ width: '160px', height: '80px', padding: 0 })}>
-              Filters
-            </PopoverContent>
-          </Popover>
+            </button>
+            <popover.Portal>
+              <div mix={[popover.content(props), css({ width: '160px', height: '80px', padding: 0 })]}>Filters</div>
+            </popover.Portal>
+          </popover.Context>
         </div>,
       )
       t.after(cleanup)
@@ -535,10 +583,12 @@ describe('Popover in the browser', () => {
         mix={css({ position: 'fixed', left: '100px', top: '100px', width: '300px', height: '200px', overflow: 'auto' })}
       >
         <div mix={css({ height: '1000px', paddingTop: '50px' })}>
-          <Popover defaultOpen>
-            <PopoverTrigger>Filters</PopoverTrigger>
-            <PopoverContent>Filters</PopoverContent>
-          </Popover>
+          <popover.Context defaultOpen>
+            <button mix={popover.trigger()}>Filters</button>
+            <popover.Portal>
+              <div mix={popover.content()}>Filters</div>
+            </popover.Portal>
+          </popover.Context>
         </div>
       </div>,
     )
@@ -576,10 +626,12 @@ describe('Popover in the browser', () => {
           })}
         >
           <div mix={css({ height: '1000px', paddingTop: '50px' })}>
-            <Popover defaultOpen>
-              <PopoverTrigger>Filters</PopoverTrigger>
-              <PopoverContent align="start">Filters</PopoverContent>
-            </Popover>
+            <popover.Context defaultOpen>
+              <button mix={popover.trigger()}>Filters</button>
+              <popover.Portal>
+                <div mix={popover.content({ align: 'start' })}>Filters</div>
+              </popover.Portal>
+            </popover.Context>
           </div>
         </div>
         <div mix={css({ height: '3000px' })} />
@@ -623,12 +675,14 @@ describe('Popover in the browser', () => {
           overflow: 'hidden',
         })}
       >
-        <Popover defaultOpen>
-          <PopoverTrigger>Filters</PopoverTrigger>
-          <PopoverContent>
-            <button type="button">Apply</button>
-          </PopoverContent>
-        </Popover>
+        <popover.Context defaultOpen>
+          <button mix={popover.trigger()}>Filters</button>
+          <popover.Portal>
+            <div mix={popover.content()}>
+              <button type="button">Apply</button>
+            </div>
+          </popover.Portal>
+        </popover.Context>
       </div>,
     )
     await settle()
@@ -655,12 +709,14 @@ describe('Popover in the browser', () => {
       return () => (
         <section>
           <button type="button">Before</button>
-          <Popover>
-            {shown ? <PopoverTrigger>Filters</PopoverTrigger> : null}
-            <PopoverContent mix={on(popoverOpenChangeType, (event) => void reasons.push(event.reason))}>
-              <button type="button">Apply</button>
-            </PopoverContent>
-          </Popover>
+          <popover.Context>
+            {shown ? <button mix={popover.trigger()}>Filters</button> : null}
+            <popover.Portal>
+              <div mix={[popover.content(), onPopoverOpenChange((event) => void reasons.push(event.reason))]}>
+                <button type="button">Apply</button>
+              </div>
+            </popover.Portal>
+          </popover.Context>
         </section>
       )
     }
@@ -679,89 +735,113 @@ describe('Popover in the browser', () => {
     assert.equal(document.activeElement, byText(container, 'Before'))
   })
 
-  it('follows the ids of content and a title inside other components, also as they change', async (t) => {
+  it("follows the Context's id in its trigger, content and title, also as it changes", async (t) => {
     let suffix = 'first'
     let rename: () => Promise<AbortSignal>
 
     function Heading() {
-      return () => <PopoverTitle id={`${suffix}-title`}>Filters</PopoverTitle>
+      return () => <h2 mix={popover.title()}>Filters</h2>
     }
 
-    function Wrapped(handle: Handle) {
+    function Renamed(handle: Handle) {
       rename = () => {
         suffix = 'second'
         return handle.update()
       }
       return () => (
-        <PopoverContent id={`${suffix}-popover`}>
-          <Heading />
-        </PopoverContent>
+        <popover.Context id={`${suffix}-popover`}>
+          <button mix={popover.trigger()}>Filters</button>
+          <popover.Portal>
+            <div mix={popover.content()}>
+              <Heading />
+            </div>
+          </popover.Portal>
+        </popover.Context>
       )
     }
 
-    let { container } = mount(
-      t,
-      <Popover>
-        <PopoverTrigger>Filters</PopoverTrigger>
-        <Wrapped />
-      </Popover>,
-    )
+    let { container } = mount(t, <Renamed />)
     await settle()
     let { trigger, content } = parts(container)
     assert.equal(trigger.getAttribute('aria-controls'), 'first-popover')
-    assert.equal(content.getAttribute('aria-labelledby'), 'first-title')
+    assert.equal(content.getAttribute('aria-labelledby'), 'first-popover-title')
 
     await rename!()
     await settle()
     assert.equal(content.id, 'second-popover')
     assert.equal(trigger.getAttribute('aria-controls'), 'second-popover')
-    assert.equal(content.getAttribute('aria-labelledby'), 'second-title')
+    assert.equal(content.getAttribute('aria-labelledby'), 'second-popover-title')
+    assert.equal(document.getElementById('second-popover-title')?.textContent, 'Filters')
   })
 
-  it('names the dialog from a title inside another component without an id of its own', async (t) => {
-    function Heading() {
-      return () => <PopoverTitle>Filters</PopoverTitle>
+  it('names and describes the dialog only with the title and description that joined, and follows them as they come and go', async (t) => {
+    let labelled = true
+    let toggle: () => Promise<AbortSignal>
+
+    function Toggled(handle: Handle) {
+      toggle = () => {
+        labelled = !labelled
+        return handle.update()
+      }
+      return () => (
+        <popover.Context>
+          <button mix={popover.trigger()}>Filters</button>
+          <popover.Portal>
+            <div mix={popover.content()}>
+              {labelled ? <h2 mix={popover.title()}>Filters</h2> : null}
+              {labelled ? <p mix={popover.description()}>Show invoices that match.</p> : null}
+            </div>
+          </popover.Portal>
+        </popover.Context>
+      )
     }
 
-    let { container } = mount(
-      t,
-      <Popover>
-        <PopoverTrigger>Filters</PopoverTrigger>
-        <PopoverContent>
-          <Heading />
-        </PopoverContent>
-      </Popover>,
-    )
+    let { container } = mount(t, <Toggled />)
     await settle()
     let { content } = parts(container)
     let title = document.querySelector('[data-slot="popover-title"]')!
-
-    assert.ok(title.id)
+    let description = document.querySelector('[data-slot="popover-description"]')!
     assert.equal(content.getAttribute('aria-labelledby'), title.id)
+    assert.equal(content.getAttribute('aria-describedby'), description.id)
+
+    await toggle!()
+    await settle()
+    assert.ok(!content.hasAttribute('aria-labelledby'))
+    assert.ok(!content.hasAttribute('aria-describedby'))
+
+    await toggle!()
+    await settle()
+    assert.equal(content.getAttribute('aria-labelledby'), document.querySelector('[data-slot="popover-title"]')!.id)
   })
 
   it('renders its content through a portal into the body, the popover around a nested one, or the modal dialog around its trigger', async (t) => {
     let { container, cleanup } = render(
       <div>
-        <Popover>
-          <PopoverTrigger>Filters</PopoverTrigger>
-          <PopoverContent>
-            <Popover>
-              <PopoverTrigger>Customer</PopoverTrigger>
-              <PopoverContent>
-                <input aria-label="Customer name" />
-              </PopoverContent>
-            </Popover>
-          </PopoverContent>
-        </Popover>
+        <popover.Context>
+          <button mix={popover.trigger()}>Filters</button>
+          <popover.Portal>
+            <div mix={popover.content()}>
+              <popover.Context>
+                <button mix={popover.trigger()}>Customer</button>
+                <popover.Portal>
+                  <div mix={popover.content()}>
+                    <input aria-label="Customer name" />
+                  </div>
+                </popover.Portal>
+              </popover.Context>
+            </div>
+          </popover.Portal>
+        </popover.Context>
         <dialog>
           <button type="button">Close</button>
-          <Popover>
-            <PopoverTrigger>Terms</PopoverTrigger>
-            <PopoverContent>
-              <input aria-label="Days" />
-            </PopoverContent>
-          </Popover>
+          <popover.Context>
+            <button mix={popover.trigger()}>Terms</button>
+            <popover.Portal>
+              <div mix={popover.content()}>
+                <input aria-label="Days" />
+              </div>
+            </popover.Portal>
+          </popover.Context>
         </dialog>
         <button type="button">After</button>
       </div>,
@@ -803,10 +883,12 @@ describe('Popover in the browser', () => {
       t,
       <div>
         <Dimensions trigger="First" />
-        <Popover>
-          <PopoverTrigger mix={at(400, 200)}>Second</PopoverTrigger>
-          <PopoverContent>Second</PopoverContent>
-        </Popover>
+        <popover.Context>
+          <button mix={[at(400, 200), popover.trigger()]}>Second</button>
+          <popover.Portal>
+            <div mix={popover.content()}>Second</div>
+          </popover.Portal>
+        </popover.Context>
       </div>,
     )
     await settle()
@@ -875,20 +957,22 @@ function HoverDimensions(
   }>,
 ) {
   return () => {
-    let { openOnHover = true, modal, autofocus, ...trigger } = handle.props
+    let { openOnHover = true, delay, closeDelay, modal, autofocus, disabled } = handle.props
     return (
-      <Popover modal={modal}>
-        <PopoverTrigger openOnHover={openOnHover} {...trigger} mix={at(200, 200)}>
+      <popover.Context modal={modal}>
+        <button disabled={disabled} mix={[at(200, 200), popover.trigger({ openOnHover, delay, closeDelay })]}>
           Dimensions
-        </PopoverTrigger>
-        <PopoverContent>
-          <PopoverTitle>Dimensions</PopoverTitle>
-          <input aria-label="Width" defaultValue="100%" />
-          <button type="button" autofocus={autofocus}>
-            Apply
-          </button>
-        </PopoverContent>
-      </Popover>
+        </button>
+        <popover.Portal>
+          <div mix={popover.content()}>
+            <h2 mix={popover.title()}>Dimensions</h2>
+            <input aria-label="Width" defaultValue="100%" />
+            <button type="button" autofocus={autofocus}>
+              Apply
+            </button>
+          </div>
+        </popover.Portal>
+      </popover.Context>
     )
   }
 }
@@ -905,7 +989,7 @@ describe('Popover opening on hover', () => {
     )
     await settle()
     let { trigger, content } = parts(container)
-    content.addEventListener(popoverOpenChangeType, (event) => reasons.push([event.open, event.reason]))
+    listen(content, (event) => reasons.push([event.open, event.reason]))
     let before = byText(container, 'Before')
     before.focus()
 
@@ -966,14 +1050,14 @@ describe('Popover opening on hover', () => {
       t,
       <div>
         <HoverDimensions openOnHover={false} delay={0} />
-        <Popover>
-          <PopoverTrigger openOnHover delay={0} mix={at(400, 200)}>
-            Hoverable
-          </PopoverTrigger>
-          <PopoverContent>
-            <input aria-label="Name" />
-          </PopoverContent>
-        </Popover>
+        <popover.Context>
+          <button mix={[at(400, 200), popover.trigger({ openOnHover: true, delay: 0 })]}>Hoverable</button>
+          <popover.Portal>
+            <div mix={popover.content()}>
+              <input aria-label="Name" />
+            </div>
+          </popover.Portal>
+        </popover.Context>
       </div>,
     )
     await settle()
@@ -994,7 +1078,7 @@ describe('Popover opening on hover', () => {
     let { container } = mount(t, <HoverDimensions delay={0} />)
     await settle()
     let { trigger, content } = parts(container)
-    content.addEventListener(popoverOpenChangeType, (event) => reasons.push([event.open, event.reason]))
+    listen(content, (event) => reasons.push([event.open, event.reason]))
 
     enter(trigger)
     await settle()
@@ -1025,7 +1109,7 @@ describe('Popover opening on hover', () => {
     let { container } = mount(t, <HoverDimensions delay={60} />)
     await settle()
     let { trigger, content } = parts(container)
-    content.addEventListener(popoverOpenChangeType, (event) => reasons.push([event.open, event.reason]))
+    listen(content, (event) => reasons.push([event.open, event.reason]))
 
     enter(trigger)
     trigger.focus()
@@ -1097,18 +1181,20 @@ describe('Popover opening on hover', () => {
       t,
       <div>
         <HoverDimensions delay={0} disabled />
-        <Popover>
-          <PopoverTrigger openOnHover delay={0} aria-disabled="true" mix={at(400, 200)}>
+        <popover.Context>
+          <button aria-disabled="true" mix={[at(400, 200), popover.trigger({ openOnHover: true, delay: 0 })]}>
             Soon
-          </PopoverTrigger>
-          <PopoverContent>Soon</PopoverContent>
-        </Popover>
-        <Popover>
-          <PopoverTrigger openOnHover delay={0} mix={at(600, 200)}>
-            Focused
-          </PopoverTrigger>
-          <PopoverContent>Focused</PopoverContent>
-        </Popover>
+          </button>
+          <popover.Portal>
+            <div mix={popover.content()}>Soon</div>
+          </popover.Portal>
+        </popover.Context>
+        <popover.Context>
+          <button mix={[at(600, 200), popover.trigger({ openOnHover: true, delay: 0 })]}>Focused</button>
+          <popover.Portal>
+            <div mix={popover.content()}>Focused</div>
+          </popover.Portal>
+        </popover.Context>
       </div>,
     )
     await settle()
@@ -1137,21 +1223,24 @@ describe('Popover opening on hover', () => {
 
     function Controlled(handle: Handle) {
       return () => (
-        <Popover open={open}>
-          <PopoverTrigger openOnHover delay={0}>
-            Filters
-          </PopoverTrigger>
-          <PopoverContent
-            mix={on(popoverOpenChangeType, (event) => {
-              reasons.push([event.open, event.reason])
-              if (refuse) return event.preventDefault()
-              open = event.open
-              void handle.update()
-            })}
-          >
-            Status
-          </PopoverContent>
-        </Popover>
+        <popover.Context open={open}>
+          <button mix={popover.trigger({ openOnHover: true, delay: 0 })}>Filters</button>
+          <popover.Portal>
+            <div
+              mix={[
+                popover.content(),
+                onPopoverOpenChange((event) => {
+                  reasons.push([event.open, event.reason])
+                  if (refuse) return event.preventDefault()
+                  open = event.open
+                  void handle.update()
+                }),
+              ]}
+            >
+              Status
+            </div>
+          </popover.Portal>
+        </popover.Context>
       )
     }
 
@@ -1212,14 +1301,14 @@ describe('Popover opening on hover', () => {
       update = () => void handle.update()
       return () =>
         shown ? (
-          <Popover>
-            <PopoverTrigger openOnHover={openOnHover} delay={40}>
-              Filters
-            </PopoverTrigger>
-            <PopoverContent mix={on(popoverOpenChangeType, (event) => void reasons.push(event.reason))}>
-              Status
-            </PopoverContent>
-          </Popover>
+          <popover.Context>
+            <button mix={popover.trigger({ openOnHover, delay: 40 })}>Filters</button>
+            <popover.Portal>
+              <div mix={[popover.content(), onPopoverOpenChange((event) => void reasons.push(event.reason))]}>
+                Status
+              </div>
+            </popover.Portal>
+          </popover.Context>
         ) : null
     }
 
@@ -1250,7 +1339,7 @@ describe('Popover opening on hover', () => {
     let { container } = mount(t, <HoverDimensions delay={80} />)
     await settle()
     let { trigger, content } = parts(container)
-    content.addEventListener(popoverOpenChangeType, (event) => reasons.push([event.open, event.reason]))
+    listen(content, (event) => reasons.push([event.open, event.reason]))
 
     enter(trigger)
     trigger.focus()
@@ -1315,22 +1404,25 @@ describe('Popover opening on hover', () => {
     function Controlled(handle: Handle) {
       return () => (
         <div>
-          <Popover open={open} modal>
-            <PopoverTrigger openOnHover delay={0} mix={at(200, 200)}>
-              Filters
-            </PopoverTrigger>
-            <PopoverContent
-              mix={on(popoverOpenChangeType, (event) => {
-                reasons.push([event.open, event.reason])
-                // The owner opens it, and keeps it open.
-                if (!event.open) return
-                open = true
-                void handle.update()
-              })}
-            >
-              <input aria-label="Filter" />
-            </PopoverContent>
-          </Popover>
+          <popover.Context open={open} modal>
+            <button mix={[at(200, 200), popover.trigger({ openOnHover: true, delay: 0 })]}>Filters</button>
+            <popover.Portal>
+              <div
+                mix={[
+                  popover.content(),
+                  onPopoverOpenChange((event) => {
+                    reasons.push([event.open, event.reason])
+                    // The owner opens it, and keeps it open.
+                    if (!event.open) return
+                    open = true
+                    void handle.update()
+                  }),
+                ]}
+              >
+                <input aria-label="Filter" />
+              </div>
+            </popover.Portal>
+          </popover.Context>
           <button type="button" mix={at(600, 500)}>
             Elsewhere
           </button>
@@ -1498,5 +1590,214 @@ describe('Popover closing', () => {
     await settle(0)
     assert.equal(isOpen(content), false)
     assert.ok(!content.hasAttribute('inert'))
+  })
+})
+
+describe('popover roles on plain elements', () => {
+  /** A Context with a plain content, so an element mounts beside it as a trigger, or `inside` it. */
+  let terms =
+    (inside = false) =>
+    (element: RemixNode) => (
+      <popover.Context id="terms">
+        {inside ? null : element}
+        <div mix={popover.content()}>
+          <h2 mix={popover.title()}>Payment terms</h2>
+          {inside ? element : <p>Net 30</p>}
+        </div>
+      </popover.Context>
+    )
+
+  it('renders a plain button as a native popovertarget trigger on the server, and a stateful one once it runs', async (t) => {
+    let html = await serverHtml(<button mix={popover.trigger()}>Terms</button>, terms())
+    assert.match(html, /<button[^>]*popovertarget="terms"/)
+    assert.match(html, /<button[^>]*type="button"/)
+    assert.match(html, /<button[^>]*aria-haspopup="dialog"/)
+    assert.match(html, /<button[^>]*aria-controls="terms"/)
+    assert.doesNotMatch(html, /aria-expanded/)
+    assert.match(html, /<div[^>]*id="terms"[^>]*popover="auto"|<div[^>]*popover="auto"[^>]*id="terms"/)
+    assert.match(html, /aria-labelledby="terms-title"/)
+    assert.match(html, /<h2[^>]*id="terms-title"/)
+
+    let mount = await mountMixins<HTMLButtonElement>(t, <button mix={popover.trigger()}>Terms</button>, {
+      within: terms(),
+      server: true,
+    })
+    await settle()
+    let content = document.getElementById('terms')!
+    assert.equal(mount.element.hasAttribute('popovertarget'), false)
+    assert.equal(mount.element.getAttribute('aria-expanded'), 'false')
+    assert.equal(content.getAttribute('popover'), 'manual')
+    assert.equal(content.getAttribute('aria-labelledby'), 'terms-title')
+
+    press(mount.element)
+    await settle()
+    assert.equal(isOpen(content), true)
+    assert.equal(mount.element.getAttribute('aria-expanded'), 'true')
+  })
+
+  it('gives a trigger that is no button neither popovertarget nor a type, and still opens on a press once it runs', async (t) => {
+    let element = (
+      <span role="button" tabIndex={0} mix={popover.trigger()}>
+        Terms
+      </span>
+    )
+    let html = await serverHtml(element, terms())
+    assert.doesNotMatch(html, /popovertarget/)
+    assert.doesNotMatch(html, /<span[^>]*type=/)
+
+    let mount = await mountMixins(t, element, { within: terms() })
+    await settle()
+    press(mount.element)
+    await settle()
+    assert.equal(isOpen(document.getElementById('terms')!), true)
+  })
+
+  it('keeps it closed when a listener cancels the open-change event, and lets the next press through', async (t) => {
+    let cancel = true
+    let reasons: Array<[boolean, PopoverOpenChangeReason]> = []
+    let within = (element: RemixNode) => (
+      <div
+        mix={onPopoverOpenChange((event) => {
+          reasons.push([event.open, event.reason])
+          if (cancel) event.preventDefault()
+        })}
+      >
+        {terms()(element)}
+      </div>
+    )
+    let mount = await mountMixins<HTMLButtonElement>(t, <button mix={popover.trigger()}>Terms</button>, { within })
+    await settle()
+    let content = document.getElementById('terms')!
+
+    press(mount.element)
+    await settle()
+    assert.equal(isOpen(content), false)
+
+    cancel = false
+    press(mount.element)
+    await settle()
+    assert.equal(isOpen(content), true)
+    assert.deepEqual(reasons, [
+      [true, 'trigger-press'],
+      [true, 'trigger-press'],
+    ])
+  })
+
+  it('closes from a plain close button, natively before it runs and with focus back once it runs', async (t) => {
+    let close = <button mix={popover.close()}>Done</button>
+    let within = (element: RemixNode) => (
+      <popover.Context id="terms" defaultOpen>
+        <button mix={popover.trigger()}>Terms</button>
+        <div mix={popover.content()}>{element}</div>
+      </popover.Context>
+    )
+    let html = await serverHtml(close, within)
+    assert.match(
+      html,
+      /<button[^>]*popovertargetaction="hide"[^>]*>Done|popovertarget="terms"[^>]*popovertargetaction="hide"/,
+    )
+    assert.match(html, /<button[^>]*data-slot="popover-close"/)
+
+    let mount = await mountMixins<HTMLButtonElement>(t, close, { within })
+    await settle()
+    let content = document.getElementById('terms')!
+    assert.equal(isOpen(content), true)
+    assert.equal(mount.element.hasAttribute('popovertarget'), false)
+
+    press(mount.element)
+    await settle()
+    assert.equal(isOpen(content), false)
+    assert.equal(document.activeElement?.textContent, 'Terms')
+  })
+
+  it('takes the title and description off the content as they leave it', async (t) => {
+    let mount = await mountMixins(t, <p mix={popover.description()}>Due in 30 days.</p>, { within: terms(true) })
+    await settle()
+    let content = document.getElementById('terms')!
+    assert.equal(mount.element.id, 'terms-description')
+    assert.equal(content.getAttribute('aria-describedby'), 'terms-description')
+
+    await mount.unmount()
+    await settle()
+    assert.equal(content.hasAttribute('aria-describedby'), false)
+    assert.equal(content.getAttribute('aria-labelledby'), 'terms-title')
+  })
+
+  it("opens and closes natively by the content's own id before any script runs, inline and inside popover.Portal", async (t) => {
+    let trigger = <button mix={popover.trigger()}>Payment terms</button>
+    let inline = (
+      <div id="payment-terms" mix={popover.content()}>
+        <button mix={popover.close()}>Done</button>
+      </div>
+    )
+    for (let content of [inline, <popover.Portal>{inline}</popover.Portal>]) {
+      let page = document.createElement('div')
+      page.innerHTML = await serverHtml(trigger, (element) => (
+        <popover.Context>
+          {element}
+          {content}
+        </popover.Context>
+      ))
+      document.body.append(page)
+      t.after(() => page.remove())
+      let panel = page.querySelector<HTMLElement>('#payment-terms')!
+
+      page.querySelector<HTMLButtonElement>('[aria-haspopup="dialog"]')!.click()
+      assert.equal(isOpen(panel), true)
+      page.querySelector<HTMLButtonElement>('[data-slot="popover-close"]')!.click()
+      assert.equal(isOpen(panel), false)
+      page.remove()
+    }
+  })
+
+  it("keeps the title's and description's own ids once it runs, so the dialog's references still name it", async (t) => {
+    let element = (
+      <div aria-labelledby="terms-heading" aria-describedby="terms-note" mix={popover.content()}>
+        <h2 id="terms-heading" mix={popover.title()}>
+          Payment terms
+        </h2>
+        <p id="terms-note" mix={popover.description()}>
+          Invoices are due 30 days after they are sent.
+        </p>
+      </div>
+    )
+    for (let own of [true, false]) {
+      let content = own ? element : <div mix={popover.content()}>{element.props.children}</div>
+      let mount = await mountMixins(t, content, {
+        within: (node) => (
+          <popover.Context>
+            <button mix={popover.trigger()}>Payment terms</button>
+            <popover.Portal>{node}</popover.Portal>
+          </popover.Context>
+        ),
+        server: true,
+      })
+      await settle()
+      let dialog = mount.element
+      let title = document.getElementById(dialog.getAttribute('aria-labelledby') ?? '')
+      let description = document.getElementById(dialog.getAttribute('aria-describedby') ?? '')
+
+      assert.equal(dialog.getAttribute('aria-labelledby'), 'terms-heading')
+      assert.equal(dialog.getAttribute('aria-describedby'), 'terms-note')
+      assert.equal(title?.textContent, 'Payment terms')
+      assert.equal(description?.textContent, 'Invoices are due 30 days after they are sent.')
+      await mount.unmount()
+    }
+  })
+
+  it('lets a label of your own on the content take the place of the title', async (t) => {
+    let mount = await mountMixins(t, <div aria-label="Invoice filters" mix={popover.content()} />, {
+      within: (element) => (
+        <popover.Context>
+          <button mix={popover.trigger()}>Filters</button>
+          {element}
+        </popover.Context>
+      ),
+      server: true,
+    })
+    await settle()
+    assert.equal(mount.element.getAttribute('aria-label'), 'Invoice filters')
+    assert.equal(mount.element.hasAttribute('aria-labelledby'), false)
+    assert.equal(mount.element.getAttribute('role'), 'dialog')
   })
 })
