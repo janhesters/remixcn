@@ -34,6 +34,7 @@ import { usage as citationUsage } from '../apps/docs/app/content/ai-elements/inl
 import { usage as modelSelectorUsage } from '../apps/docs/app/content/ai-elements/model-selector.tsx'
 import { usage as promptInputUsage } from '../apps/docs/app/content/ai-elements/prompt-input.tsx'
 import { usage as queueUsage } from '../apps/docs/app/content/ai-elements/queue.tsx'
+import { usage as sourcesUsage } from '../apps/docs/app/content/ai-elements/sources.tsx'
 import { usage as taskUsage } from '../apps/docs/app/content/ai-elements/task.tsx'
 import { usage as formUsage } from '../apps/docs/app/content/components/form.tsx'
 import { snippets as formsGuide } from '../apps/docs/app/content/forms.tsx'
@@ -919,11 +920,12 @@ describe('the packed remixcn executable', () => {
           'components/sources.tsx',
           'components/inline-citation.tsx',
           'components/file-tree.tsx',
-          'components/ui/trace.tsx',
           'components/ui/hover-card.tsx',
           'components/ui/collapsible.tsx',
           'lib/composite.ts',
           'lib/inline-citation-mixins.ts',
+          'lib/sources-mixins.ts',
+          'lib/trace-mixins.tsx',
           'lib/disclosure.ts',
           'lib/state.ts',
         ]) {
@@ -970,6 +972,21 @@ describe('the packed remixcn executable', () => {
             '',
           ].join('\n'),
         )
+        // The same for Sources, with a repeat and a URL that mayn't be a link.
+        assert.equal(guideUsage('sources'), withoutInstallNote(sourcesUsage))
+        writeFileSync(join(app, 'app/ui/public/used-sources.tsx'), installedUsage(sourcesUsage))
+        writeFileSync(
+          join(app, 'app/actions/render-used-sources.tsx'),
+          [
+            "import { renderToString } from 'remix/component/server'",
+            '',
+            "import { UsedSources } from '../ui/public/used-sources.tsx'",
+            '',
+            "let urls = ['https://docs.example.com/guide', 'https://docs.example.com/guide', 'javascript:alert(1)']",
+            'process.stdout.write(await renderToString(<UsedSources parts={urls.map((url) => ({ url }))} />))',
+            '',
+          ].join('\n'),
+        )
         typecheck(app)
 
         let cited = await runNode(['--import', 'remix/node-tsx', 'app/actions/render-cite.tsx'], app)
@@ -980,6 +997,14 @@ describe('the packed remixcn executable', () => {
           assert.doesNotMatch(html, /<a\b/)
           assert.match(html, /<button\b[^>]*data-slot="inline-citation-card-trigger"/)
         }
+
+        let used = await runNode(['--import', 'remix/node-tsx', 'app/actions/render-used-sources.tsx'], app)
+        assert.equal(used.status, 0, used.stderr)
+        assert.match(used.stdout, /Used 2 sources/)
+        assert.deepEqual(
+          [...used.stdout.matchAll(/<a\b[^>]*href="([^"]*)"/g)].map(([, href]) => href),
+          ['https://docs.example.com/guide'],
+        )
 
         let rendered = await runNode(['--import', 'remix/node-tsx', 'app/actions/render-references.tsx'], app)
         assert.equal(rendered.status, 0, rendered.stderr)
