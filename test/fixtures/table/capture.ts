@@ -4,7 +4,8 @@
 // the loading, error and empty states, forced colors, right-to-left text,
 // the paged table at 320px with text at 200%, the page a browser without
 // JavaScript shows on page 2, and the Columns, row actions and With Actions
-// menus open, also with a copy the clipboard refused. Run
+// menus open, also with a copy the clipboard refused, and /payments, whose
+// table keeps its state in the URL, with and without JavaScript. Run
 // `bun run capture:table-examples`.
 import { mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -212,6 +213,29 @@ const shots: Shot[] = [
     javaScript: false,
     path: '/?page=2',
     example: 'Paged',
+  },
+  {
+    name: 'in-the-url-light',
+    width: desktop,
+    colorScheme: 'light',
+    path: '/payments?q=customer1&sort=-amount&size=5',
+    async prepare(page) {
+      await page.getByRole('checkbox', { name: 'Select customer14@example.com' }).check()
+      await page.getByRole('button', { name: 'Amount' }).focus()
+    },
+  },
+  {
+    name: 'in-the-url-narrow-dark',
+    width: narrow,
+    colorScheme: 'dark',
+    path: '/payments?sort=email&page=3&size=5',
+  },
+  {
+    name: 'in-the-url-without-javascript-light',
+    width: desktop,
+    colorScheme: 'light',
+    javaScript: false,
+    path: '/payments?q=customer1&sort=-amount&page=2&size=5',
   },
 ]
 
