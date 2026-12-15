@@ -5,37 +5,37 @@ import { Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'resizable',
   keywords: ['panels', 'split', 'splitter', 'layout', 'drag', 'collapse', 'separator'],
-  usage: `import { on } from 'remix/component'
-import {
-  ResizableHandle,
-  ResizablePanel,
-  ResizablePanelGroup,
-  resizableLayoutChangedType,
-} from '#remixcn/ui/resizable.tsx'
+  usage: `import { onResizableLayoutChanged, resizable } from '#remixcn/ui/resizable.tsx'
 
-<ResizablePanelGroup
-  orientation="horizontal"
-  mix={on(resizableLayoutChangedType, (event) => save(event.layout))}
->
-  <ResizablePanel id="sidebar" defaultSize="25%" minSize="12rem" collapsible>
-    …
-  </ResizablePanel>
-  <ResizableHandle withHandle aria-label="Resize the sidebar" />
-  <ResizablePanel id="content">…</ResizablePanel>
-</ResizablePanelGroup>`,
+<resizable.Context direction="horizontal">
+  <div mix={[resizable.group(), onResizableLayoutChanged((event) => save(event.layout))]}>
+    <nav id="sidebar" mix={resizable.panel({ defaultSize: '25%', minSize: '12rem', collapsible: true })}>
+      …
+    </nav>
+    <div aria-label="Resize the sidebar" mix={resizable.handle({ withHandle: true })} />
+    <main id="content" mix={resizable.panel()}>…</main>
+  </div>
+</resizable.Context>`,
   usageNotes: () => (
     <>
       <P>
-        Panels and handles are direct children of their group; nest a group inside a panel for a two-way layout. A
-        string such as <Code>"25%"</Code> counts percent of the group, a number pixels, and strings may say{' '}
-        <Code>px</Code>, <Code>rem</Code>, <Code>em</Code>, <Code>vh</Code> or <Code>vw</Code>. Give{' '}
-        <Code>defaultSize</Code> in percent, which the server renders exactly.
+        You render each element and mix in its role: <Code>resizable.group()</Code> on the element that holds the
+        panels, <Code>resizable.panel()</Code> on each panel and <Code>resizable.handle()</Code> on each line between
+        two, all inside <Code>resizable.Context</Code>. Panels and handles are direct children of their group; nest a
+        Context and its group inside a panel for a two-way layout. A panel's <Code>id</Code> names it in the layout, and
+        one without gets a generated id.
+      </P>
+      <P>
+        A string such as <Code>"25%"</Code> counts percent of the group, a number pixels, and strings may say{' '}
+        <Code>px</Code>, <Code>rem</Code>, <Code>em</Code>, <Code>vh</Code> or <Code>vw</Code>. The server renders each
+        panel's <Code>defaultSize</Code> in its own unit.
       </P>
       <P>
         Events replace the library's callbacks: <Code>ResizableLayoutChangeEvent</Code> fires before each change and can
-        be cancelled, and <Code>ResizableLayoutChangedEvent</Code> fires once it's done. Pass <Code>layout</Code> to own
-        the layout, in place of <Code>setLayout()</Code>, <Code>collapse()</Code> and <Code>expand()</Code>. The group
-        stores nothing: keep <Code>event.layout</Code> and pass it back as <Code>defaultLayout</Code>.
+        be cancelled, and <Code>ResizableLayoutChangedEvent</Code> fires once it's done. Pass <Code>layout</Code> to the
+        Context to own the layout, in place of <Code>setLayout()</Code>, <Code>collapse()</Code> and{' '}
+        <Code>expand()</Code>. The Context stores nothing: keep <Code>event.layout</Code> and pass it back as{' '}
+        <Code>defaultLayout</Code>.
       </P>
     </>
   ),
@@ -69,26 +69,27 @@ import {
         before it. Name each handle with <Code>aria-label</Code>.
       </li>
       <li>
-        Your <Code>mix</Code> on a handle runs first: <Code>preventDefault()</Code> on a <Code>pointerdown</Code>,{' '}
-        <Code>keydown</Code> or <Code>dblclick</Code> keeps the handle from acting on it.
+        Mix your own listeners in before <Code>resizable.handle()</Code> to run first: <Code>preventDefault()</Code> on
+        a <Code>pointerdown</Code>, <Code>keydown</Code> or <Code>dblclick</Code> keeps the handle from acting on it.
       </li>
     </List>
   ),
   withoutJavaScript: () => (
     <P>
-      The server renders the layout from the panels' percentages. The handles are static separators: not focusable, and
-      without a resize cursor. Sizes in other units resolve once the browser has measured the group.
+      The server renders the layout in CSS: each panel's default size, or its share of the Context's layout, within its
+      minimum and maximum, and the panels fill the group. A collapsible panel below halfway to its minimum renders
+      collapsed and out of reach. The handles are static separators: not focusable, and without a resize cursor.
     </P>
   ),
   edgeCases: () => (
     <List>
       <li>
-        Sizes that can never work fail the render with a <Code>RangeError</Code> that names the panel and the prop: a
-        negative size, more than 100%, a minimum above the maximum, or a default outside the bounds.
+        Sizes that can never work fail the panel's render with a <Code>RangeError</Code> that names the panel and the
+        prop: a negative size, more than 100%, a minimum above the maximum, or a default outside the bounds.
       </li>
       <li>
-        A panel or handle outside its group fails the render with an error that names it. Panel ids are element ids, so
-        keep them unique on the page.
+        A group, panel or handle outside its <Code>resizable.Context</Code> fails its render with an error that names
+        it. Panel ids are element ids, so keep them unique on the page.
       </li>
       <li>
         A panel that joins takes its default size or an equal share, and the others shrink in proportion. When one
@@ -99,7 +100,7 @@ import {
   replaces: [
     [
       'react-resizable-panels',
-      'Resizable’s own panels and keys, with layout events and a controlled `layout` in place of the imperative API.',
+      'Resizable’s own Context and role mixins, with layout events and a controlled `layout` in place of the imperative API.',
     ],
   ],
   related: ['sidebar', 'scroll-area', 'separator'],
