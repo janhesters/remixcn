@@ -1279,6 +1279,8 @@
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/examples/resizable-example.tsx",
       "behavior": "https://github.com/bvaughn/react-resizable-panels",
       "dependsOn": [
+        "gesture",
+        "state",
         "styles",
         "theme"
       ],
@@ -2228,7 +2230,7 @@
         "react"
       ],
       "target": "registry/lib/gesture.ts",
-      "note": "Ships with Carousel, its first consuming entry (#1172, #1219). One pointer drag on a host element as typed start, move, end and cancel events: pointer capture, a threshold, an axis lock, velocity, cancellation and cleanup. Snapping, reordering, resizing and keys stay with each widget. Nested hosts hand a press to the innermost one that takes it."
+      "note": "Ships with Carousel, its first consuming entry, and Resizable (#1172, #1219, #1217). One pointer drag on a host element as typed start, move, end and cancel events: pointer capture, a threshold, an axis lock, velocity, cancellation and cleanup. Snapping, reordering, resizing and keys stay with each widget. Nested hosts hand a press to the innermost one that takes it."
     },
     {
       "name": "civil-date",

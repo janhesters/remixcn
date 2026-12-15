@@ -4,16 +4,7 @@ import { renderToString } from 'remix/component/server'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import {
-  adjustLayout,
-  checkPanels,
-  fitLayout,
-  ResizableHandle,
-  ResizablePanel,
-  ResizablePanelGroup,
-  resolveBounds,
-  separatorValues,
-} from './resizable.tsx'
+import { adjustLayout, checkPanels, fitLayout, resizable, resolveBounds, separatorValues } from './resizable.tsx'
 import type { PanelBounds, PanelConstraints, ResizableLayout, ResizableMeasure } from './resizable.tsx'
 
 // A group 1000px wide on a page with 16px text, so 1% is 10px and 1rem is 16px.
@@ -327,28 +318,51 @@ function slots(html: string, slot: string) {
   return tags(html).filter((tag) => tag.attributes.get('data-slot') === slot)
 }
 
-function flexGrow(tag: Tag | undefined) {
-  return Number(/flex:\s*([\d.]+) 1 0px/.exec(tag?.attributes.get('style') ?? '')?.[1])
+// One property of the style a panel renders before the group runs.
+function styleOf(tag: Tag | undefined, property: string) {
+  return new RegExp(`(?:^|;)\\s*${property}:\\s*([^;]+)`).exec(tag?.attributes.get('style') ?? '')?.[1]?.trim()
+}
+
+// The flex basis a panel renders before the group runs: its size in its own unit, or 0% without one.
+function basis(tag: Tag | undefined) {
+  return styleOf(tag, 'flex')?.split(/\s+/).at(-1)
 }
 
 async function serverHtml(node: RemixNode) {
   return renderToString(node)
 }
 
-describe('ResizablePanelGroup on the server', () => {
+// What the server reports while it renders: Remix logs a mixin's error and renders its element without it.
+async function renderErrors(node: RemixNode) {
+  let errors: string[] = []
+  let log = console.error
+  console.error = (...values: unknown[]) => void errors.push(values.map(String).join(' '))
+  try {
+    await renderToString(node)
+  } finally {
+    console.error = log
+  }
+  return errors
+}
+
+describe('resizable on the server', () => {
   it('lays out its panels from their default sizes, with handles between them', async () => {
     let html = await serverHtml(
-      <ResizablePanelGroup orientation="horizontal" aria-label="Workspace">
-        <ResizablePanel id="sidebar" defaultSize="25%">
-          Sidebar
-        </ResizablePanel>
-        <ResizableHandle aria-label="Resize the sidebar" />
-        <ResizablePanel id="content">Content</ResizablePanel>
-      </ResizablePanelGroup>,
+      <resizable.Context direction="horizontal">
+        <div aria-label="Workspace" mix={resizable.group()}>
+          <div id="sidebar" mix={resizable.panel({ defaultSize: '25%' })}>
+            Sidebar
+          </div>
+          <div aria-label="Resize the sidebar" mix={resizable.handle()} />
+          <div id="content" mix={resizable.panel({ defaultSize: '75%' })}>
+            Content
+          </div>
+        </div>
+      </resizable.Context>,
     )
 
     let [group] = slots(html, 'resizable-panel-group')
-    assert.equal(group?.attributes.get('data-orientation'), 'horizontal')
+    assert.equal(group?.attributes.get('data-direction'), 'horizontal')
     assert.equal(group?.attributes.get('aria-label'), 'Workspace')
 
     let panels = slots(html, 'resizable-panel')
@@ -356,7 +370,7 @@ describe('ResizablePanelGroup on the server', () => {
       panels.map((panel) => panel.attributes.get('id')),
       ['sidebar', 'content'],
     )
-    assert.deepEqual(panels.map(flexGrow), [25, 75])
+    assert.deepEqual(panels.map(basis), ['25%', '75%'])
 
     let [separator] = slots(html, 'resizable-handle')
     assert.equal(separator?.attributes.get('role'), 'separator')
@@ -365,77 +379,102 @@ describe('ResizablePanelGroup on the server', () => {
     assert.ok(html.indexOf('Sidebar') < html.indexOf('data-slot="resizable-handle"'))
   })
 
+  it('shares what the default sizes leave between the panels without one, and writes other units as they are', async () => {
+    let html = await serverHtml(
+      <resizable.Context>
+        <div mix={resizable.group()}>
+          <div id="nav" mix={resizable.panel({ defaultSize: '16rem' })} />
+          <div mix={resizable.handle()} />
+          <div id="list" mix={resizable.panel({ defaultSize: 240 })} />
+          <div mix={resizable.handle()} />
+          <div id="detail" mix={resizable.panel()} />
+        </div>
+      </resizable.Context>,
+    )
+
+    assert.deepEqual(slots(html, 'resizable-panel').map(basis), ['16rem', '240px', '0%'])
+  })
+
   it('keeps the handles out of the tab order until the browser runs the group', async () => {
     let html = await serverHtml(
-      <ResizablePanelGroup>
-        <ResizablePanel />
-        <ResizableHandle withHandle />
-        <ResizablePanel />
-      </ResizablePanelGroup>,
+      <resizable.Context>
+        <div mix={resizable.group()}>
+          <div mix={resizable.panel()} />
+          <div mix={resizable.handle({ withHandle: true })} />
+          <div mix={resizable.panel()} />
+        </div>
+      </resizable.Context>,
     )
 
     let [separator] = slots(html, 'resizable-handle')
-    for (let attribute of ['tabindex', 'aria-valuenow', 'aria-controls']) {
+    for (let attribute of ['tabindex', 'aria-valuenow', 'aria-controls', 'aria-disabled']) {
       assert.equal(separator?.attributes.has(attribute), false, attribute)
     }
-    assert.equal(slots(html, 'resizable-handle-icon')[0]?.attributes.get('aria-hidden'), 'true')
+    assert.equal(separator?.attributes.has('data-with-handle'), true)
   })
 
   it('stacks vertical groups and nests groups inside panels', async () => {
     let html = await serverHtml(
-      <ResizablePanelGroup orientation="horizontal">
-        <ResizablePanel id="one" defaultSize="40%" />
-        <ResizableHandle />
-        <ResizablePanel id="right">
-          <ResizablePanelGroup orientation="vertical">
-            <ResizablePanel id="two" defaultSize="30%" />
-            <ResizableHandle />
-            <ResizablePanel id="three" />
-          </ResizablePanelGroup>
-        </ResizablePanel>
-      </ResizablePanelGroup>,
+      <resizable.Context direction="horizontal">
+        <div mix={resizable.group()}>
+          <div id="one" mix={resizable.panel({ defaultSize: '40%' })} />
+          <div mix={resizable.handle()} />
+          <div id="right" mix={resizable.panel({ defaultSize: '60%' })}>
+            <resizable.Context direction="vertical">
+              <div mix={resizable.group()}>
+                <div id="two" mix={resizable.panel({ defaultSize: '30%' })} />
+                <div mix={resizable.handle()} />
+                <div id="three" mix={resizable.panel()} />
+              </div>
+            </resizable.Context>
+          </div>
+        </div>
+      </resizable.Context>,
     )
 
     let groups = slots(html, 'resizable-panel-group')
     assert.deepEqual(
-      groups.map((group) => group.attributes.get('data-orientation')),
+      groups.map((group) => group.attributes.get('data-direction')),
       ['horizontal', 'vertical'],
     )
-    assert.deepEqual(slots(html, 'resizable-panel').map(flexGrow), [40, 60, 30, 70])
+    assert.deepEqual(slots(html, 'resizable-panel').map(basis), ['40%', '60%', '30%', '0%'])
     assert.deepEqual(
       slots(html, 'resizable-handle').map((separator) => separator.attributes.get('aria-orientation')),
       ['vertical', 'horizontal'],
     )
   })
 
-  it('starts from a default layout, or follows the layout its owner controls', async () => {
+  it("starts from a default layout, or from the layout its owner controls, within the panels' bounds", async () => {
     let panels = (props: { layout?: ResizableLayout; defaultLayout?: ResizableLayout }) => (
-      <ResizablePanelGroup {...props}>
-        <ResizablePanel id="a" defaultSize="50%" minSize="20%" />
-        <ResizableHandle />
-        <ResizablePanel id="b" defaultSize="50%" />
-      </ResizablePanelGroup>
+      <resizable.Context {...props}>
+        <div mix={resizable.group()}>
+          <div id="a" mix={resizable.panel({ defaultSize: '50%', minSize: '20%' })} />
+          <div mix={resizable.handle()} />
+          <div id="b" mix={resizable.panel({ defaultSize: '50%' })} />
+        </div>
+      </resizable.Context>
     )
 
     assert.deepEqual(
-      slots(await serverHtml(panels({ defaultLayout: { a: 30, b: 70 } })), 'resizable-panel').map(flexGrow),
-      [30, 70],
+      slots(await serverHtml(panels({ defaultLayout: { a: 30, b: 70 } })), 'resizable-panel').map(basis),
+      ['30%', '70%'],
     )
-    assert.deepEqual(
-      slots(await serverHtml(panels({ layout: { a: 10, b: 90 } })), 'resizable-panel').map(flexGrow),
-      [20, 80],
-    )
+    let controlled = slots(await serverHtml(panels({ layout: { a: 10, b: 90 } })), 'resizable-panel')
+    assert.deepEqual(controlled.map(basis), ['10%', '90%'])
+    assert.equal(styleOf(controlled[0], 'min-width'), '20%')
   })
 
   it('marks a collapsed panel and takes a panel without size out of reach', async () => {
     let html = await serverHtml(
-      <ResizablePanelGroup>
-        <ResizablePanel id="nav" collapsible minSize="20%" defaultSize="0%">
-          <a href="/inbox">Inbox</a>
-        </ResizablePanel>
-        <ResizableHandle />
-        <ResizablePanel id="main" />
-      </ResizablePanelGroup>,
+      <resizable.Context>
+        <div mix={resizable.group()}>
+          <nav id="nav" mix={resizable.panel({ collapsible: true, minSize: '20%', defaultSize: '0%' })}>
+            <a href="/inbox">Inbox</a>
+          </nav>
+          <div mix={resizable.handle()} />
+          <div id="main" mix={resizable.panel()} />
+        </div>
+      </resizable.Context>,
     )
 
     let [nav, main] = slots(html, 'resizable-panel')
@@ -445,59 +484,51 @@ describe('ResizablePanelGroup on the server', () => {
     assert.equal(main?.attributes.has('inert'), false)
   })
 
-  it("passes the caller's attributes and mixins to each part", async () => {
+  it("keeps the caller's attributes, styles and mixins on each element", async () => {
     let html = await serverHtml(
-      <ResizablePanelGroup class="workspace" mix={css({ minHeight: '12rem' })}>
-        <ResizablePanel class="pane" data-testid="first" />
-        <ResizableHandle class="grip" />
-        <ResizablePanel />
-      </ResizablePanelGroup>,
+      <resizable.Context>
+        <section class="workspace" mix={[resizable.group(), css({ minHeight: '12rem' })]}>
+          <aside class="pane" data-testid="first" style={{ color: 'red' }} mix={resizable.panel()} />
+          <div class="grip" mix={resizable.handle()} />
+          <div mix={resizable.panel()} />
+        </section>
+      </resizable.Context>,
     )
 
-    assert.match(slots(html, 'resizable-panel-group')[0]?.attributes.get('class') ?? '', /workspace/)
-    assert.match(slots(html, 'resizable-panel')[0]?.attributes.get('class') ?? '', /pane/)
-    assert.equal(slots(html, 'resizable-panel')[0]?.attributes.get('data-testid'), 'first')
+    let [group] = slots(html, 'resizable-panel-group')
+    let [first] = slots(html, 'resizable-panel')
+    assert.equal(group?.name, 'section')
+    assert.match(group?.attributes.get('class') ?? '', /workspace/)
+    assert.equal(first?.name, 'aside')
+    assert.match(first?.attributes.get('class') ?? '', /pane/)
+    assert.equal(first?.attributes.get('data-testid'), 'first')
+    assert.match(first?.attributes.get('style') ?? '', /color: red/)
+    assert.match(first?.attributes.get('style') ?? '', /flex: \d+ 1 0%/)
     assert.match(slots(html, 'resizable-handle')[0]?.attributes.get('class') ?? '', /grip/)
     assert.match(html, /min-height: 12rem/)
   })
 
-  it('fails the render on impossible sizes, naming the panel', async () => {
-    await assert.rejects(
-      serverHtml(
-        <ResizablePanelGroup>
-          <ResizablePanel id="nav" minSize="60%" maxSize="40%" />
-          <ResizableHandle />
-          <ResizablePanel />
-        </ResizablePanelGroup>,
-      ),
-      /ResizablePanel "nav": minSize 60% is larger than maxSize 40%/,
+  it('reports impossible sizes as a render error that names the panel', async () => {
+    let errors = await renderErrors(
+      <resizable.Context>
+        <div mix={resizable.group()}>
+          <div id="nav" mix={resizable.panel({ minSize: '60%', maxSize: '40%' })} />
+          <div mix={resizable.handle()} />
+          <div mix={resizable.panel()} />
+        </div>
+      </resizable.Context>,
     )
+    assert.match(errors.join('\n'), /Resizable panel "nav": minSize 60% is larger than maxSize 40%/)
   })
 
-  it('fails the render when a panel or handle is not a direct child of a group', async () => {
-    await assert.rejects(
-      serverHtml(<ResizablePanel />),
-      /ResizablePanel must be a direct child of a ResizablePanelGroup/,
-    )
-    await assert.rejects(
-      serverHtml(
-        <ResizablePanelGroup>
-          <ResizablePanel>
-            <ResizableHandle />
-          </ResizablePanel>
-        </ResizablePanelGroup>,
-      ),
-      /ResizableHandle must be a direct child of a ResizablePanelGroup/,
-    )
-    await assert.rejects(
-      serverHtml(
-        <ResizablePanelGroup>
-          <ResizablePanel>
-            <ResizablePanel />
-          </ResizablePanel>
-        </ResizablePanelGroup>,
-      ),
-      /ResizablePanel must be a direct child of a ResizablePanelGroup/,
-    )
+  it('reports a part outside resizable.Context as a render error that names it', async () => {
+    for (let [node, name] of [
+      [<div mix={resizable.group()} />, 'group'],
+      [<div mix={resizable.panel()} />, 'panel'],
+      [<div mix={resizable.handle()} />, 'handle'],
+    ] as const) {
+      let errors = await renderErrors(node)
+      assert.match(errors.join('\n'), new RegExp(`resizable\\.${name}\\(\\) must sit inside resizable\\.Context`))
+    }
   })
 })

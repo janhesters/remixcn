@@ -1,18 +1,19 @@
 import { on } from 'remix/component'
-import type { Handle, RemixNode } from 'remix/component'
+import type { Handle, MixInput, RemixNode } from 'remix/component'
+import { renderToString } from 'remix/component/server'
 import { render } from 'remix/component/test'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
+import { mountMixins, serverHtml } from '../../test/mixin-mount.tsx'
 import {
-  ResizableHandle,
-  ResizablePanel,
-  ResizablePanelGroup,
-  resizableLayoutChangedType,
-  resizableLayoutChangeType,
+  onResizableLayoutChange,
+  onResizableLayoutChanged,
+  resizable,
+  ResizableLayoutChangeEvent,
 } from './resizable.tsx'
-import type { ResizableLayout, ResizablePanelGroupProps } from './resizable.tsx'
+import type { ResizableContextProps, ResizableLayout, ResizablePanelOptions } from './resizable.tsx'
 
 // A 1001px row: one 1px handle leaves 1000px to the panels, so 1% is 10px.
 const frame = 'width: 1001px; height: 200px;'
@@ -23,10 +24,9 @@ function mount(t: TestContext, node: RemixNode, style = frame) {
   return result
 }
 
-// The group measures and turns its handles on after the first commit.
+// The panels and handles join their Context after the first commit, then the group measures.
 async function settle(act: (fn: () => void) => Promise<void>) {
-  await act(() => {})
-  await act(() => {})
+  for (let round = 0; round < 4; round++) await act(() => {})
 }
 
 function sizes(container: ParentNode) {
@@ -48,6 +48,7 @@ function pointer(target: EventTarget, type: string, x: number, y = 100) {
     new PointerEvent(type, {
       pointerId: 1,
       pointerType: 'mouse',
+      isPrimary: true,
       button: 0,
       buttons: 1,
       clientX: x,
@@ -58,22 +59,225 @@ function pointer(target: EventTarget, type: string, x: number, y = 100) {
   )
 }
 
-function Workspace(handle: Handle<Partial<ResizablePanelGroupProps> & { sidebar?: Record<string, unknown> }>) {
+function doubleClick(target: Element) {
+  target.dispatchEvent(new MouseEvent('dblclick', { bubbles: true, cancelable: true }))
+}
+
+function Workspace(
+  handle: Handle<
+    Omit<ResizableContextProps, 'children'> & { sidebar?: ResizablePanelOptions; listen?: MixInput<HTMLElement> }
+  >,
+) {
   return () => {
-    let { sidebar, ...group } = handle.props
+    let { sidebar, listen, ...context } = handle.props
     return (
-      <ResizablePanelGroup {...group}>
-        <ResizablePanel id="sidebar" defaultSize="30%" minSize="20%" maxSize="60%" {...sidebar}>
-          Sidebar
-        </ResizablePanel>
-        <ResizableHandle aria-label="Resize the sidebar" />
-        <ResizablePanel id="content" minSize="20%">
-          Content
-        </ResizablePanel>
-      </ResizablePanelGroup>
+      <resizable.Context {...context}>
+        <div mix={[resizable.group(), listen]}>
+          <div id="sidebar" mix={resizable.panel({ defaultSize: '30%', minSize: '20%', maxSize: '60%', ...sidebar })}>
+            Sidebar
+          </div>
+          <div aria-label="Resize the sidebar" mix={resizable.handle()} />
+          <div id="content" mix={resizable.panel({ minSize: '20%' })}>
+            Content
+          </div>
+        </div>
+      </resizable.Context>
     )
   }
 }
+
+describe('resizable mixins on plain elements', () => {
+  let row = (
+    <div style={frame} mix={resizable.group()}>
+      <section id="list" mix={resizable.panel({ defaultSize: '40%' })}>
+        List
+      </section>
+      <div aria-label="Resize the list" mix={resizable.handle({ withHandle: true })} />
+      <section id="detail" mix={resizable.panel()}>
+        Detail
+      </section>
+    </div>
+  )
+  let within = (element: RemixNode) => <resizable.Context>{element}</resizable.Context>
+
+  it('hydrates the server HTML and turns its static separator into a focusable one', async (t) => {
+    let served = new DOMParser().parseFromString(await serverHtml(row, within), 'text/html')
+    assert.equal(served.querySelector('[role="separator"]')?.hasAttribute('tabindex'), false)
+    assert.match(served.querySelector('#list')?.getAttribute('style') ?? '', / 1 40%/)
+
+    let mount = await mountMixins(t, row, { within, server: true })
+    let separator = mount.element.querySelector<HTMLElement>('[role="separator"]')!
+    assert.equal(mount.element.getAttribute('data-slot'), 'resizable-panel-group')
+
+    await settle(mount.act)
+    assert.equal(mount.element.querySelector('[role="separator"]'), separator)
+    assert.equal(separator.tabIndex, 0)
+    assert.equal(separator.getAttribute('aria-valuenow'), '40')
+    assert.equal(separator.getAttribute('aria-controls'), 'list')
+    assert.equal(separator.hasAttribute('data-with-handle'), true)
+    assert.deepEqual(sizes(mount.element), [40, 60])
+  })
+
+  it('follows new options on the same elements, and lets go of them once removed', async (t) => {
+    let mount = await mountMixins(t, row, { within })
+    await settle(mount.act)
+
+    await mount.update({
+      within: (element) => (
+        <resizable.Context direction="vertical" disabled>
+          {element}
+        </resizable.Context>
+      ),
+    })
+    await settle(mount.act)
+    let separator = mount.element.querySelector<HTMLElement>('[role="separator"]')!
+    assert.equal(mount.element.getAttribute('data-direction'), 'vertical')
+    assert.equal(separator.getAttribute('aria-orientation'), 'horizontal')
+    assert.equal(separator.getAttribute('aria-disabled'), 'true')
+    assert.equal(separator.hasAttribute('tabindex'), false)
+
+    let changes = 0
+    let listener = () => void changes++
+    document.addEventListener(ResizableLayoutChangeEvent.type, listener)
+    t.after(() => document.removeEventListener(ResizableLayoutChangeEvent.type, listener))
+    await mount.unmount()
+    pointer(separator, 'pointerdown', 10)
+    pointer(document, 'pointermove', 200)
+    key(separator, 'ArrowDown')
+    assert.equal(changes, 0)
+  })
+})
+
+// The server's HTML with its style tags, laid out in a 1001px frame, without hydrating it, as a page without JavaScript shows it.
+async function served(t: TestContext, node: RemixNode, style = frame) {
+  let container = document.createElement('div')
+  container.setAttribute('style', style)
+  container.innerHTML = await renderToString(node)
+  document.body.append(container)
+  t.after(() => container.remove())
+  return container
+}
+
+// Each panel's rendered share of the space its group leaves the panels, from the boxes the browser laid out.
+function shares(group: Element) {
+  let vertical = group.getAttribute('data-direction') === 'vertical'
+  let panels = [...group.children].filter((child) => child.getAttribute('data-slot') === 'resizable-panel')
+  let lengths = panels.map((panel) => {
+    let box = panel.getBoundingClientRect()
+    return vertical ? box.height : box.width
+  })
+  let total = lengths.reduce((sum, length) => sum + length, 0)
+  return lengths.map((length) => Math.round((length / total) * 1000) / 10)
+}
+
+// The group's own length beside what its panels and handles take, which match once the panels fill it.
+function filled(group: Element) {
+  let vertical = group.getAttribute('data-direction') === 'vertical'
+  let length = (element: Element) => {
+    let box = element.getBoundingClientRect()
+    return vertical ? box.height : box.width
+  }
+  return [Math.round(length(group)), Math.round([...group.children].reduce((sum, child) => sum + length(child), 0))]
+}
+
+// CSS counts a percentage of the whole group, handles included, so a share may differ from fitLayout's by about a
+// handle's width: 1px is 0.1% of the 1000px row, and 0.5% of the 200px column.
+function near(actual: number[], expected: number[], tolerance = 0.2) {
+  assert.equal(actual.length, expected.length, JSON.stringify(actual))
+  actual.forEach((share, index) =>
+    assert.ok(Math.abs(share - (expected[index] ?? 0)) <= tolerance, JSON.stringify(actual)),
+  )
+}
+
+function Row(
+  handle: Handle<
+    Omit<ResizableContextProps, 'children'> & { first?: ResizablePanelOptions; second?: ResizablePanelOptions }
+  >,
+) {
+  return () => {
+    let { first, second, ...context } = handle.props
+    return (
+      <resizable.Context {...context}>
+        <div mix={resizable.group()}>
+          <div id="first" mix={resizable.panel(first)}>
+            <a href="#first">First</a>
+          </div>
+          <div aria-label="Resize the first panel" mix={resizable.handle()} />
+          <div id="second" mix={resizable.panel(second)}>
+            Second
+          </div>
+        </div>
+      </resizable.Context>
+    )
+  }
+}
+
+describe('Resizable before its script runs', () => {
+  let groupOf = (container: Element) => container.querySelector('[data-slot="resizable-panel-group"]')!
+
+  it('fits a layout below a minimum or above a maximum within the bounds, as fitLayout does', async (t) => {
+    let below = groupOf(await served(t, <Row layout={{ first: 10, second: 90 }} first={{ minSize: '20%' }} />))
+    near(shares(below), [20, 80])
+    assert.deepEqual(filled(below), [1001, 1001])
+
+    let above = groupOf(await served(t, <Row defaultLayout={{ first: 80, second: 20 }} first={{ maxSize: '60%' }} />))
+    near(shares(above), [60, 40])
+  })
+
+  it('scales default sizes that leave room or overfill the group in proportion, so the panels fill it', async (t) => {
+    let room = groupOf(await served(t, <Row first={{ defaultSize: '25%' }} second={{ defaultSize: '50%' }} />))
+    near(shares(room), [33.3, 66.7])
+    assert.deepEqual(filled(room), [1001, 1001])
+
+    let over = groupOf(await served(t, <Row first={{ defaultSize: '60%' }} second={{ defaultSize: '90%' }} />))
+    near(shares(over), [40, 60])
+    assert.deepEqual(filled(over), [1001, 1001])
+  })
+
+  it('gives a panel without a size what the default sizes leave, within its own bounds, in a row or a column', async (t) => {
+    let row = groupOf(await served(t, <Row first={{ defaultSize: '25%' }} />))
+    near(shares(row), [25, 75])
+    assert.deepEqual(filled(row), [1001, 1001])
+
+    let column = groupOf(
+      await served(t, <Row direction="vertical" first={{ defaultSize: '30%' }} />, 'width: 300px; height: 201px;'),
+    )
+    near(shares(column), [30, 70], 0.5)
+    assert.deepEqual(filled(column), [201, 201])
+
+    let capped = groupOf(await served(t, <Row first={{ defaultSize: 50 }} second={{ maxSize: '60%' }} />))
+    near(shares(capped), [40, 60])
+    assert.deepEqual(filled(capped), [1001, 1001])
+
+    let held = groupOf(await served(t, <Row first={{ defaultSize: '90%' }} second={{ minSize: '20%' }} />))
+    near(shares(held), [80, 20])
+    assert.deepEqual(filled(held), [1001, 1001])
+
+    let bothWithout = groupOf(await served(t, <Row first={{ maxSize: '30%' }} />))
+    near(shares(bothWithout), [30, 70])
+    assert.deepEqual(filled(bothWithout), [1001, 1001])
+
+    let pixels = groupOf(await served(t, <Row first={{ defaultSize: 240 }} />))
+    assert.equal(Math.round(pixels.children[0]!.getBoundingClientRect().width), 240)
+    assert.deepEqual(filled(pixels), [1001, 1001])
+  })
+
+  it('collapses a collapsible panel below halfway to its minimum and keeps its content out of reach', async (t) => {
+    for (let defaultSize of ['0%', 0] as const) {
+      let container = await served(t, <Row first={{ collapsible: true, minSize: '20%', defaultSize }} />)
+      let first = container.querySelector('#first')!
+      assert.equal(first.getBoundingClientRect().width, 0, String(defaultSize))
+      assert.equal(first.hasAttribute('data-collapsed'), true, String(defaultSize))
+      assert.equal(first.hasAttribute('inert'), true, String(defaultSize))
+      assert.deepEqual(filled(groupOf(container)), [1001, 1001])
+    }
+
+    let opened = groupOf(
+      await served(t, <Row layout={{ first: 15, second: 85 }} first={{ collapsible: true, minSize: '20%' }} />),
+    )
+    near(shares(opened), [20, 80])
+  })
+})
 
 describe('Resizable in the browser', () => {
   it('turns each handle into a focusable separator that describes the panel before it', async (t) => {
@@ -87,6 +291,24 @@ describe('Resizable in the browser', () => {
     assert.equal(separator?.getAttribute('aria-valuemin'), '20')
     assert.equal(separator?.getAttribute('aria-valuemax'), '60')
     assert.deepEqual(sizes(container), [30, 70])
+  })
+
+  it('gives a panel without an id one of its own, which its handle controls', async (t) => {
+    let { act, container } = mount(
+      t,
+      <resizable.Context>
+        <div mix={resizable.group()}>
+          <div mix={resizable.panel()} />
+          <div mix={resizable.handle()} />
+          <div mix={resizable.panel()} />
+        </div>
+      </resizable.Context>,
+    )
+    await settle(act)
+    let [first] = [...container.querySelectorAll('[data-slot="resizable-panel"]')]
+    assert.notEqual(first?.id, '')
+    assert.equal(separators(container)[0]?.getAttribute('aria-controls'), first?.id)
+    assert.deepEqual(sizes(container), [50, 50])
   })
 
   it('moves by 5% with the arrow keys and to the bounds with Home and End', async (t) => {
@@ -108,7 +330,7 @@ describe('Resizable in the browser', () => {
   })
 
   it('uses the up and down arrows in a vertical group, and ignores the others', async (t) => {
-    let { act, container } = mount(t, <Workspace orientation="vertical" />, 'width: 300px; height: 1001px;')
+    let { act, container } = mount(t, <Workspace direction="vertical" />, 'width: 300px; height: 1001px;')
     await settle(act)
     let [separator] = separators(container) as [HTMLElement]
     assert.equal(separator.getAttribute('aria-orientation'), 'horizontal')
@@ -157,11 +379,13 @@ describe('Resizable in the browser', () => {
   it('collapses the panel after the handle with Enter when only that one is collapsible', async (t) => {
     let { act, container } = mount(
       t,
-      <ResizablePanelGroup>
-        <ResizablePanel id="editor" />
-        <ResizableHandle />
-        <ResizablePanel id="inspector" collapsible minSize="20%" defaultSize="35%" />
-      </ResizablePanelGroup>,
+      <resizable.Context>
+        <div mix={resizable.group()}>
+          <div id="editor" mix={resizable.panel()} />
+          <div mix={resizable.handle()} />
+          <div id="inspector" mix={resizable.panel({ collapsible: true, minSize: '20%', defaultSize: '35%' })} />
+        </div>
+      </resizable.Context>,
     )
     await settle(act)
     let [separator] = separators(container) as [HTMLElement]
@@ -194,8 +418,8 @@ describe('Resizable in the browser', () => {
       t,
       <div
         mix={[
-          on(resizableLayoutChangeType, (event) => void changes.push(event.layout)),
-          on(resizableLayoutChangedType, (event) => void done.push(event.layout)),
+          onResizableLayoutChange((event) => void changes.push(event.layout)),
+          onResizableLayoutChanged((event) => void done.push(event.layout)),
         ]}
       >
         <Workspace />
@@ -203,11 +427,13 @@ describe('Resizable in the browser', () => {
     )
     await settle(act)
     let [separator] = separators(container) as [HTMLElement]
+    let group = container.querySelector('[data-slot="resizable-panel-group"]') as HTMLElement
     let x = separator.getBoundingClientRect().x
 
     await act(() => pointer(separator, 'pointerdown', x))
     assert.equal(document.activeElement, separator)
     assert.equal(separator.hasAttribute('data-dragging'), true)
+    assert.equal(group.hasAttribute('data-dragging'), true)
     await act(() => pointer(document, 'pointermove', x + 50))
     await act(() => pointer(document, 'pointermove', x + 100))
     // Past the sidebar's 60% maximum, the line stops.
@@ -222,6 +448,7 @@ describe('Resizable in the browser', () => {
     assert.equal(done.length, 1)
     assert.equal(Math.round(done[0]?.sidebar ?? 0), 60)
     assert.equal(separator.hasAttribute('data-dragging'), false)
+    assert.equal(group.hasAttribute('data-dragging'), false)
 
     // Moves after the release do nothing.
     await act(() => pointer(document, 'pointermove', x))
@@ -232,7 +459,7 @@ describe('Resizable in the browser', () => {
     let done = 0
     let { act, container } = mount(
       t,
-      <div mix={on(resizableLayoutChangedType, () => void done++)}>
+      <div mix={onResizableLayoutChanged(() => void done++)}>
         <Workspace />
       </div>,
     )
@@ -255,16 +482,18 @@ describe('Resizable in the browser', () => {
     assert.equal(done, 0)
   })
 
-  it('ignores other mouse buttons, a disabled group and a disabled handle', async (t) => {
+  it('ignores other mouse buttons, a disabled Context and a disabled handle', async (t) => {
     function Groups() {
       return () => (
         <>
           <Workspace disabled />
-          <ResizablePanelGroup>
-            <ResizablePanel />
-            <ResizableHandle disabled />
-            <ResizablePanel />
-          </ResizablePanelGroup>
+          <resizable.Context>
+            <div mix={resizable.group()}>
+              <div mix={resizable.panel()} />
+              <div mix={resizable.handle({ disabled: true })} />
+              <div mix={resizable.panel()} />
+            </div>
+          </resizable.Context>
         </>
       )
     }
@@ -276,6 +505,10 @@ describe('Resizable in the browser', () => {
       assert.equal(separator.hasAttribute('tabindex'), false)
       assert.equal(separator.getAttribute('aria-disabled'), 'true')
       await act(() => key(separator, 'ArrowRight'))
+      let x = separator.getBoundingClientRect().x
+      await act(() => pointer(separator, 'pointerdown', x))
+      await act(() => pointer(document, 'pointermove', x + 100))
+      await act(() => pointer(document, 'pointerup', x + 100))
     }
     assert.deepEqual(sizes(container), [30, 70, 50, 50])
 
@@ -284,7 +517,15 @@ describe('Resizable in the browser', () => {
     let [separator] = separators(other) as [HTMLElement]
     let x = separator.getBoundingClientRect().x
     separator.dispatchEvent(
-      new PointerEvent('pointerdown', { pointerId: 1, pointerType: 'mouse', button: 2, clientX: x, bubbles: true }),
+      new PointerEvent('pointerdown', {
+        pointerId: 1,
+        pointerType: 'mouse',
+        isPrimary: true,
+        button: 2,
+        buttons: 2,
+        clientX: x,
+        bubbles: true,
+      }),
     )
     await act2(() => pointer(document, 'pointermove', x + 100))
     assert.deepEqual(sizes(other), [30, 70])
@@ -293,7 +534,7 @@ describe('Resizable in the browser', () => {
   it('keeps its layout when a listener cancels the change', async (t) => {
     let { act, container } = mount(
       t,
-      <div mix={on(resizableLayoutChangeType, (event) => event.preventDefault())}>
+      <div mix={onResizableLayoutChange((event) => event.preventDefault())}>
         <Workspace />
       </div>,
     )
@@ -321,7 +562,7 @@ describe('Resizable in the browser', () => {
           </button>
           <Workspace
             layout={layout}
-            mix={on(resizableLayoutChangeType, (event) => {
+            listen={onResizableLayoutChange((event) => {
               if (!handle.props.follow) return
               layout = event.layout
               void handle.update()
@@ -351,21 +592,23 @@ describe('Resizable in the browser', () => {
     function Owned(handle: Handle<{ follow: boolean; done: ResizableLayout[] }>) {
       let layout: ResizableLayout = { a: 30, b: 70 }
       return () => (
-        <ResizablePanelGroup
-          layout={layout}
-          mix={[
-            on(resizableLayoutChangeType, (event) => {
-              if (!handle.props.follow) return
-              layout = event.layout
-              void handle.update()
-            }),
-            on(resizableLayoutChangedType, (event) => void handle.props.done.push(event.layout)),
-          ]}
-        >
-          <ResizablePanel id="a" defaultSize="30%" />
-          <ResizableHandle />
-          <ResizablePanel id="b" />
-        </ResizablePanelGroup>
+        <resizable.Context layout={layout}>
+          <div
+            mix={[
+              resizable.group(),
+              onResizableLayoutChange((event) => {
+                if (!handle.props.follow) return
+                layout = event.layout
+                void handle.update()
+              }),
+              onResizableLayoutChanged((event) => void handle.props.done.push(event.layout)),
+            ]}
+          >
+            <div id="a" mix={resizable.panel({ defaultSize: '30%' })} />
+            <div mix={resizable.handle()} />
+            <div id="b" mix={resizable.panel()} />
+          </div>
+        </resizable.Context>
       )
     }
 
@@ -382,7 +625,7 @@ describe('Resizable in the browser', () => {
       [35],
     )
 
-    await followed.act(() => separator.dispatchEvent(new MouseEvent('dblclick', { bubbles: true, cancelable: true })))
+    await followed.act(() => doubleClick(separator))
     await settle(followed.act)
     assert.deepEqual(sizes(followed.container), [30, 70])
     assert.deepEqual(
@@ -400,42 +643,53 @@ describe('Resizable in the browser', () => {
     assert.deepEqual(ignored, [])
   })
 
-  it("lets the caller's own handlers cancel a key or a double click first", async (t) => {
+  it("lets the caller's own handlers mixed in before the handle cancel a press, a key or a double click", async (t) => {
     let { act, container } = mount(
       t,
-      <ResizablePanelGroup>
-        <ResizablePanel defaultSize="30%" />
-        <ResizableHandle
-          mix={[
-            on('keydown', (event) => {
-              if (event.key === 'ArrowRight') event.preventDefault()
-            }),
-            on('dblclick', (event) => event.preventDefault()),
-          ]}
-        />
-        <ResizablePanel />
-      </ResizablePanelGroup>,
+      <resizable.Context>
+        <div mix={resizable.group()}>
+          <div mix={resizable.panel({ defaultSize: '30%' })} />
+          <div
+            mix={[
+              on('pointerdown', (event) => event.preventDefault()),
+              on('keydown', (event) => {
+                if (event.key === 'ArrowRight') event.preventDefault()
+              }),
+              on('dblclick', (event) => event.preventDefault()),
+              resizable.handle(),
+            ]}
+          />
+          <div mix={resizable.panel()} />
+        </div>
+      </resizable.Context>,
     )
     await settle(act)
     let [separator] = separators(container) as [HTMLElement]
+    let x = separator.getBoundingClientRect().x
 
+    await act(() => pointer(separator, 'pointerdown', x))
+    await act(() => pointer(document, 'pointermove', x + 100))
+    await act(() => pointer(document, 'pointerup', x + 100))
+    assert.deepEqual(sizes(container), [30, 70])
     await act(() => key(separator, 'ArrowRight'))
     assert.deepEqual(sizes(container), [30, 70])
     await act(() => key(separator, 'ArrowLeft'))
-    await act(() => separator.dispatchEvent(new MouseEvent('dblclick', { bubbles: true, cancelable: true })))
+    await act(() => doubleClick(separator))
     assert.deepEqual(sizes(container), [25, 75])
   })
 
   it('moves focus between the handles of a group with F6', async (t) => {
     let { act, container } = mount(
       t,
-      <ResizablePanelGroup>
-        <ResizablePanel />
-        <ResizableHandle />
-        <ResizablePanel />
-        <ResizableHandle />
-        <ResizablePanel />
-      </ResizablePanelGroup>,
+      <resizable.Context>
+        <div mix={resizable.group()}>
+          <div mix={resizable.panel()} />
+          <div mix={resizable.handle()} />
+          <div mix={resizable.panel()} />
+          <div mix={resizable.handle()} />
+          <div mix={resizable.panel()} />
+        </div>
+      </resizable.Context>,
     )
     await settle(act)
     let [first, second] = separators(container) as [HTMLElement, HTMLElement]
@@ -455,24 +709,28 @@ describe('Resizable in the browser', () => {
     let [separator] = separators(container) as [HTMLElement]
 
     await act(() => key(separator, 'End'))
-    await act(() => separator.dispatchEvent(new MouseEvent('dblclick', { bubbles: true, cancelable: true })))
+    await act(() => doubleClick(separator))
     assert.deepEqual(sizes(container), [30, 70])
   })
 
   it('resizes nested groups on their own', async (t) => {
     let { act, container } = mount(
       t,
-      <ResizablePanelGroup>
-        <ResizablePanel id="one" />
-        <ResizableHandle />
-        <ResizablePanel id="right">
-          <ResizablePanelGroup orientation="vertical">
-            <ResizablePanel id="two" />
-            <ResizableHandle />
-            <ResizablePanel id="three" />
-          </ResizablePanelGroup>
-        </ResizablePanel>
-      </ResizablePanelGroup>,
+      <resizable.Context>
+        <div mix={resizable.group()}>
+          <div id="one" mix={resizable.panel()} />
+          <div mix={resizable.handle()} />
+          <div id="right" mix={resizable.panel()}>
+            <resizable.Context direction="vertical">
+              <div mix={resizable.group()}>
+                <div id="two" mix={resizable.panel()} />
+                <div mix={resizable.handle()} />
+                <div id="three" mix={resizable.panel()} />
+              </div>
+            </resizable.Context>
+          </div>
+        </div>
+      </resizable.Context>,
     )
     await settle(act)
     let [outer, inner] = separators(container) as [HTMLElement, HTMLElement]
@@ -482,16 +740,19 @@ describe('Resizable in the browser', () => {
     assert.equal(inner.getAttribute('aria-controls'), 'two')
     await act(() => key(outer, 'ArrowLeft'))
     assert.deepEqual(sizes(container), [45, 55, 55, 45])
+    assert.equal(outer.getAttribute('aria-controls'), 'one')
   })
 
   it('applies a default size in pixels once the browser has measured the group', async (t) => {
     let { act, container } = mount(
       t,
-      <ResizablePanelGroup>
-        <ResizablePanel id="nav" defaultSize={240} />
-        <ResizableHandle />
-        <ResizablePanel id="main" />
-      </ResizablePanelGroup>,
+      <resizable.Context>
+        <div mix={resizable.group()}>
+          <div id="nav" mix={resizable.panel({ defaultSize: 240 })} />
+          <div mix={resizable.handle()} />
+          <div id="main" mix={resizable.panel()} />
+        </div>
+      </resizable.Context>,
     )
     await settle(act)
 
@@ -502,11 +763,13 @@ describe('Resizable in the browser', () => {
   it('refits pixel bounds when the group changes size', async (t) => {
     let { act, container } = mount(
       t,
-      <ResizablePanelGroup>
-        <ResizablePanel id="nav" minSize={300} />
-        <ResizableHandle />
-        <ResizablePanel id="main" />
-      </ResizablePanelGroup>,
+      <resizable.Context>
+        <div mix={resizable.group()}>
+          <div id="nav" mix={resizable.panel({ minSize: 300 })} />
+          <div mix={resizable.handle()} />
+          <div id="main" mix={resizable.panel()} />
+        </div>
+      </resizable.Context>,
     )
     await settle(act)
     assert.deepEqual(sizes(container), [50, 50])
@@ -534,13 +797,15 @@ describe('Resizable in the browser', () => {
           >
             Toggle preview
           </button>
-          <ResizablePanelGroup>
-            <ResizablePanel id="files" defaultSize="20%" />
-            <ResizableHandle />
-            <ResizablePanel id="code" />
-            {preview ? <ResizableHandle /> : null}
-            {preview ? <ResizablePanel id="preview" defaultSize="30%" /> : null}
-          </ResizablePanelGroup>
+          <resizable.Context>
+            <div mix={resizable.group()}>
+              <div id="files" mix={resizable.panel({ defaultSize: '20%' })} />
+              <div mix={resizable.handle()} />
+              <div id="code" mix={resizable.panel()} />
+              {preview ? <div mix={resizable.handle()} /> : null}
+              {preview ? <div id="preview" mix={resizable.panel({ defaultSize: '30%' })} /> : null}
+            </div>
+          </resizable.Context>
         </div>
       )
     }
@@ -559,6 +824,7 @@ describe('Resizable in the browser', () => {
     assert.equal(separators(container).length, 2)
 
     await act(() => toggle.click())
+    await settle(act)
     assert.deepEqual(sizes(container), [25, 75])
   })
 
@@ -576,11 +842,13 @@ describe('Resizable in the browser', () => {
           >
             Close preview
           </button>
-          <ResizablePanelGroup>
-            <ResizablePanel id="code" />
-            {preview ? <ResizableHandle /> : null}
-            {preview ? <ResizablePanel id="preview" /> : null}
-          </ResizablePanelGroup>
+          <resizable.Context>
+            <div mix={resizable.group()}>
+              <div id="code" mix={resizable.panel()} />
+              {preview ? <div mix={resizable.handle()} /> : null}
+              {preview ? <div id="preview" mix={resizable.panel()} /> : null}
+            </div>
+          </resizable.Context>
         </div>
       )
     }
@@ -588,7 +856,7 @@ describe('Resizable in the browser', () => {
     let changes = 0
     let { act, container } = mount(
       t,
-      <div mix={on(resizableLayoutChangeType, () => void changes++)}>
+      <div mix={onResizableLayoutChange(() => void changes++)}>
         <Editor />
       </div>,
     )
@@ -598,6 +866,7 @@ describe('Resizable in the browser', () => {
 
     await act(() => pointer(separator, 'pointerdown', x))
     await act(() => (container.querySelector('button') as HTMLButtonElement).click())
+    await settle(act)
     await act(() => pointer(document, 'pointermove', x - 300))
     await act(() => pointer(document, 'pointerup', x - 300))
 
@@ -620,13 +889,15 @@ describe('Resizable in the browser', () => {
           >
             Toggle preview
           </button>
-          <ResizablePanelGroup>
-            <ResizablePanel id="files" defaultSize="20%" />
-            <ResizableHandle />
-            <ResizablePanel id="code" />
-            {preview ? <ResizableHandle /> : null}
-            {preview ? <ResizablePanel id="preview" defaultSize="30%" /> : null}
-          </ResizablePanelGroup>
+          <resizable.Context>
+            <div mix={resizable.group()}>
+              <div id="files" mix={resizable.panel({ defaultSize: '20%' })} />
+              <div mix={resizable.handle()} />
+              <div id="code" mix={resizable.panel()} />
+              {preview ? <div mix={resizable.handle()} /> : null}
+              {preview ? <div id="preview" mix={resizable.panel({ defaultSize: '30%' })} /> : null}
+            </div>
+          </resizable.Context>
         </div>
       )
     }
@@ -664,13 +935,15 @@ describe('Resizable in the browser', () => {
         <div>
           {toggle('Toggle files', () => (files = !files))}
           {toggle('Toggle preview', () => (preview = !preview))}
-          <ResizablePanelGroup>
-            {files ? <ResizablePanel key="files" id="files" defaultSize="20%" /> : null}
-            {files ? <ResizableHandle key="files-handle" /> : null}
-            <ResizablePanel key="code" id="code" />
-            {preview ? <ResizableHandle key="preview-handle" /> : null}
-            {preview ? <ResizablePanel key="preview" id="preview" defaultSize="30%" /> : null}
-          </ResizablePanelGroup>
+          <resizable.Context>
+            <div mix={resizable.group()}>
+              {files ? <div key="files" id="files" mix={resizable.panel({ defaultSize: '20%' })} /> : null}
+              {files ? <div key="files-handle" mix={resizable.handle()} /> : null}
+              <div key="code" id="code" mix={resizable.panel()} />
+              {preview ? <div key="preview-handle" mix={resizable.handle()} /> : null}
+              {preview ? <div key="preview" id="preview" mix={resizable.panel({ defaultSize: '30%' })} /> : null}
+            </div>
+          </resizable.Context>
         </div>
       )
     }
@@ -708,8 +981,8 @@ describe('Resizable in the browser', () => {
 
     let changes = 0
     let listener = () => void changes++
-    document.addEventListener(resizableLayoutChangeType, listener)
-    t.after(() => document.removeEventListener(resizableLayoutChangeType, listener))
+    document.addEventListener(ResizableLayoutChangeEvent.type, listener)
+    t.after(() => document.removeEventListener(ResizableLayoutChangeEvent.type, listener))
 
     let { act, container, cleanup } = render(
       <div style={frame}>

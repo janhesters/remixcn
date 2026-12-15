@@ -2,9 +2,13 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { css, Fragment, on, ref } from 'remix/component'
-import type { Handle, Props, RemixElement, RemixNode } from 'remix/component'
+import { attrs, createMixin, css, on, ref } from 'remix/component'
+import type { Handle, MixInput, RemixNode } from 'remix/component'
 
+import { drag, dragCancelType, dragEndType, dragMoveType, dragStartType } from '#remixcn/lib/gesture.ts'
+import type { Drag, DragCancelEvent, DragMoveEvent, DragStartEvent } from '#remixcn/lib/gesture.ts'
+import { controllable, createRegistry, defineChangeEvent, registerPart } from '#remixcn/lib/state.ts'
+import type { ChangeEventOf, Registry } from '#remixcn/lib/state.ts'
 import { mergeStyles, transition } from '#remixcn/lib/styles.ts'
 
 // ---------------------------------------------------------------------------
@@ -96,12 +100,12 @@ function parseLength(size: ResizableSize, panel: string, prop: SizeProp): Length
 
   if (!Number.isFinite(value)) {
     throw new RangeError(
-      `ResizablePanel "${panel}": ${prop} ${describeSize(size)} is not a size. Use a number of pixels or a string such as "25%", "240px" or "16rem".`,
+      `Resizable panel "${panel}": ${prop} ${describeSize(size)} is not a size. Use a number of pixels or a string such as "25%", "240px" or "16rem".`,
     )
   }
-  if (value < 0) throw new RangeError(`ResizablePanel "${panel}": ${prop} ${describeSize(size)} is negative.`)
+  if (value < 0) throw new RangeError(`Resizable panel "${panel}": ${prop} ${describeSize(size)} is negative.`)
   if (unit === '%' && value > 100) {
-    throw new RangeError(`ResizablePanel "${panel}": ${prop} ${describeSize(size)} is more than 100% of the group.`)
+    throw new RangeError(`Resizable panel "${panel}": ${prop} ${describeSize(size)} is more than 100% of the group.`)
   }
 
   return { value, unit }
@@ -125,6 +129,32 @@ function lengthsOf(panel: PanelConstraints) {
   }
 }
 
+// Rejects one panel's sizes that can never work, whatever the other panels are, and returns its lengths.
+function checkPanel(panel: PanelConstraints) {
+  let lengths = lengthsOf(panel)
+  let { defaultSize, minSize, maxSize, collapsedSize } = lengths
+  let fail = (message: string) => {
+    throw new RangeError(`Resizable panel "${panel.id}": ${message}`)
+  }
+  let larger = (a: Length, b: Length) => (compareLengths(a, b) ?? 0) > epsilon
+
+  if (larger(minSize, maxSize))
+    fail(`minSize ${formatLength(minSize)} is larger than maxSize ${formatLength(maxSize)}.`)
+  if (panel.collapsible && larger(collapsedSize, minSize)) {
+    fail(`collapsedSize ${formatLength(collapsedSize)} is larger than minSize ${formatLength(minSize)}.`)
+  }
+  if (defaultSize) {
+    let collapsed = panel.collapsible && compareLengths(defaultSize, collapsedSize) === 0
+    if (!collapsed && larger(minSize, defaultSize)) {
+      fail(`defaultSize ${formatLength(defaultSize)} is smaller than minSize ${formatLength(minSize)}.`)
+    }
+    if (larger(defaultSize, maxSize)) {
+      fail(`defaultSize ${formatLength(defaultSize)} is larger than maxSize ${formatLength(maxSize)}.`)
+    }
+  }
+  return lengths
+}
+
 /**
  * Rejects sizes that can never work: sizes it can't read, bounds that
  * contradict each other, and minimums or maximums that can't fill the group.
@@ -138,29 +168,10 @@ export function checkPanels(panels: PanelConstraints[]): void {
   let maxes: Length[] = []
 
   for (let panel of panels) {
-    if (ids.has(panel.id)) throw new RangeError(`ResizablePanelGroup: two panels with the id "${panel.id}".`)
+    if (ids.has(panel.id)) throw new RangeError(`Resizable group: two panels with the id "${panel.id}".`)
     ids.add(panel.id)
 
-    let { defaultSize, minSize, maxSize, collapsedSize } = lengthsOf(panel)
-    let fail = (message: string) => {
-      throw new RangeError(`ResizablePanel "${panel.id}": ${message}`)
-    }
-    let larger = (a: Length, b: Length) => (compareLengths(a, b) ?? 0) > epsilon
-
-    if (larger(minSize, maxSize))
-      fail(`minSize ${formatLength(minSize)} is larger than maxSize ${formatLength(maxSize)}.`)
-    if (panel.collapsible && larger(collapsedSize, minSize)) {
-      fail(`collapsedSize ${formatLength(collapsedSize)} is larger than minSize ${formatLength(minSize)}.`)
-    }
-    if (defaultSize) {
-      let collapsed = panel.collapsible && compareLengths(defaultSize, collapsedSize) === 0
-      if (!collapsed && larger(minSize, defaultSize)) {
-        fail(`defaultSize ${formatLength(defaultSize)} is smaller than minSize ${formatLength(minSize)}.`)
-      }
-      if (larger(defaultSize, maxSize))
-        fail(`defaultSize ${formatLength(defaultSize)} is larger than maxSize ${formatLength(maxSize)}.`)
-    }
-
+    let { minSize, maxSize } = checkPanel(panel)
     mins.push(minSize)
     maxes.push(maxSize)
   }
@@ -172,11 +183,11 @@ export function checkPanels(panels: PanelConstraints[]): void {
 
   let minTotal = percentages(mins)
   if (minTotal !== undefined && minTotal > 100 + epsilon) {
-    throw new RangeError(`ResizablePanelGroup: the minimum sizes add up to ${minTotal}%, more than the group.`)
+    throw new RangeError(`Resizable group: the minimum sizes add up to ${minTotal}%, more than the group.`)
   }
   let maxTotal = percentages(maxes)
   if (panels.length > 0 && maxTotal !== undefined && maxTotal < 100 - epsilon) {
-    throw new RangeError(`ResizablePanelGroup: the maximum sizes add up to ${maxTotal}%, less than the group.`)
+    throw new RangeError(`Resizable group: the maximum sizes add up to ${maxTotal}%, less than the group.`)
   }
 }
 
@@ -436,155 +447,107 @@ export function separatorValues(bounds: PanelBounds[], layout: ResizableLayout, 
 }
 
 // ---------------------------------------------------------------------------
-// Components
+// Context and role mixins
 // ---------------------------------------------------------------------------
 
-export type ResizableOrientation = 'horizontal' | 'vertical'
+/** Side by side (horizontal) or stacked (vertical). */
+export type ResizableDirection = 'horizontal' | 'vertical'
 
-export interface ResizablePanelGroupProps extends Omit<Props<'div'>, 'children'> {
+/**
+ * Proposes a new layout while a pointer, a key or a double click resizes the
+ * panels, from the group element. It bubbles, and `preventDefault()` keeps
+ * the current layout. It takes the place of react-resizable-panels'
+ * `onLayoutChange`.
+ */
+export const ResizableLayoutChangeEvent = defineChangeEvent(
+  'remixcn:resizable-layout-change',
+  (layout: ResizableLayout) => ({ layout }),
+)
+export type ResizableLayoutChangeEvent = ChangeEventOf<typeof ResizableLayoutChangeEvent>
+
+/** Listens for ResizableLayoutChangeEvent on the element it's mixed into and inside it. */
+export const onResizableLayoutChange = ResizableLayoutChangeEvent.on
+
+/**
+ * Tells that a change is done, from the group element: the pointer was
+ * released, or a key or a double click changed the layout, and the group
+ * rendered it. It bubbles, and takes the place of `onLayoutChanged`. Store
+ * `layout` here to restore it with `defaultLayout`. The change is done by
+ * then, so `preventDefault()` changes nothing.
+ */
+export const ResizableLayoutChangedEvent = defineChangeEvent(
+  'remixcn:resizable-layout-changed',
+  (layout: ResizableLayout) => ({ layout }),
+)
+export type ResizableLayoutChangedEvent = ChangeEventOf<typeof ResizableLayoutChangedEvent>
+
+/** Listens for ResizableLayoutChangedEvent on the element it's mixed into and inside it. */
+export const onResizableLayoutChanged = ResizableLayoutChangedEvent.on
+
+export interface ResizableContextProps {
   /** Side by side (horizontal, the default) or stacked (vertical). */
-  orientation?: ResizableOrientation
-  /** The layout its owner controls. The group renders it within the panels' bounds. */
+  direction?: ResizableDirection
+  /** The layout its owner controls. The group renders it within the panels' bounds. Render the new one from ResizableLayoutChangeEvent. */
   layout?: ResizableLayout
   /** The layout to start from, such as one the caller stored. It wins over the panels' default sizes. */
   defaultLayout?: ResizableLayout
   /** Keeps every handle from resizing. */
   disabled?: boolean
-  /** ResizablePanel and ResizableHandle parts, as direct children. */
   children?: RemixNode
 }
 
-export interface ResizablePanelProps extends Props<'div'>, Omit<PanelConstraints, 'id'> {
-  /**
-   * Names the panel in the group's layout and is its element id. Give one to
-   * panels that come and go, so the others keep their sizes.
-   */
-  id?: string
-}
+/** A panel's sizes: percentages of the group, or pixels and font or viewport units the browser converts. */
+export interface ResizablePanelOptions extends Omit<PanelConstraints, 'id'> {}
 
-export interface ResizableHandleProps extends Omit<Props<'div'>, 'role' | 'children'> {
-  /** Shows a grip on the line. */
+export interface ResizableHandleOptions {
+  /** Draws a grip on the line (defaults to `false`). */
   withHandle?: boolean
-  /** Keeps this handle from resizing its panels. */
+  /** Keeps this handle from resizing its panels (defaults to `false`). */
   disabled?: boolean
 }
 
-export const resizableLayoutChangeType = 'remixcn:resizable-layout-change' as const
-export const resizableLayoutChangedType = 'remixcn:resizable-layout-changed' as const
+// What a panel or a handle registers with its Context. Flat, so the registry compares it shallowly.
+type PartItem = ({ kind: 'panel'; id: string } & ResizablePanelOptions) | { kind: 'handle'; disabled: boolean }
 
-/**
- * Dispatched on the group while a pointer, a key or a double click changes
- * its layout, before the change, and bubbles. `layout` is the next layout.
- * Cancel it with `preventDefault()` to keep the current one. It takes the
- * place of react-resizable-panels' `onLayoutChange`.
- */
-export class ResizableLayoutChangeEvent extends Event {
-  readonly layout: ResizableLayout
-
-  constructor(layout: ResizableLayout) {
-    super(resizableLayoutChangeType, { bubbles: true, cancelable: true })
-    this.layout = layout
-  }
+interface HandleInfo {
+  index: number
+  interactive: boolean
+  disabled: boolean
+  controls: string | undefined
+  values: { now: number; min: number; max: number } | undefined
 }
 
-/**
- * Dispatched on the group once a change is done: when the pointer is
- * released, or after a key. It bubbles, and takes the place of
- * `onLayoutChanged`. Store `layout` here to restore it with `defaultLayout`.
- */
-export class ResizableLayoutChangedEvent extends Event {
-  readonly layout: ResizableLayout
-
-  constructor(layout: ResizableLayout) {
-    super(resizableLayoutChangedType, { bubbles: true })
-    this.layout = layout
-  }
+interface ResizableInternals {
+  readonly direction: ResizableDirection
+  readonly disabled: boolean
+  readonly registry: Registry<PartItem>
+  /** Whether a handle is dragged now. */
+  readonly dragging: HTMLElement | null
+  /** The size of panel `id` in percent, once the group runs and the panel joined it. */
+  size(id: string): number | undefined
+  /** Whether panel `id` is collapsed, once the group runs. */
+  collapsed(id: string): boolean
+  /** What the server and the first render give panel `id`: its stored share or its default size, in its own unit. */
+  initialBasis(id: string, options: ResizablePanelOptions): Length | undefined
+  handleInfo(node: Element | null): HandleInfo | undefined
+  canResize(node: Element | null): boolean
+  attachGroup(node: HTMLElement, signal: AbortSignal): void
+  dragStart(node: HTMLElement, event: DragStartEvent): void
+  dragMove(node: HTMLElement, event: DragMoveEvent): void
+  dragEnd(node: HTMLElement): void
+  dragCancel(node: HTMLElement, event: DragCancelEvent): void
+  keyDown(node: HTMLElement, event: KeyboardEvent): void
+  doubleClick(node: HTMLElement, event: MouseEvent): void
 }
 
-declare global {
-  interface HTMLElementEventMap {
-    [resizableLayoutChangeType]: ResizableLayoutChangeEvent
-    [resizableLayoutChangedType]: ResizableLayoutChangedEvent
-  }
+interface ContextReader {
+  readonly context: { get(component: any): unknown }
 }
 
-// What the group hands each of its direct children through ResizableSlot.
-interface GroupApi {
-  pointerDown(index: number, event: PointerEvent): void
-  keyDown(index: number, event: KeyboardEvent): void
-  doubleClick(index: number, event: MouseEvent): void
-  handleRemoved(separator: HTMLElement): void
-}
-
-type SlotValue =
-  | { kind: 'panel'; group: GroupApi; id: string; size: number; collapsed: boolean }
-  | {
-      kind: 'handle'
-      group: GroupApi
-      index: number
-      orientation: ResizableOrientation
-      interactive: boolean
-      disabled: boolean
-      dragging: boolean
-      controls: string | undefined
-      values: { now: number; min: number; max: number } | undefined
-    }
-
-function ResizableSlot(handle: Handle<{ value: SlotValue; children?: RemixNode }, SlotValue>) {
-  return () => {
-    handle.context.set(handle.props.value)
-    return handle.props.children
-  }
-}
-
-interface Part {
-  node: RemixNode
-  key: string | undefined
-  panel?: PanelConstraints & { elementId: string }
-  handle?: true
-}
-
-function isElement(node: unknown): node is RemixElement {
-  return typeof node === 'object' && node !== null && '$rmx' in node
-}
-
-// The group's direct children in order, with fragments and arrays flattened.
-function partsOf(children: RemixNode, groupId: string): Part[] {
-  let parts: Part[] = []
-  let panelCount = 0
-
-  let visit = (node: unknown) => {
-    if (Array.isArray(node)) return node.forEach(visit)
-    if (node === null || node === undefined || typeof node === 'boolean') return
-    if (isElement(node) && node.type === Fragment) return visit(node.props.children)
-
-    let key = isElement(node) && node.key !== undefined && node.key !== null ? String(node.key) : undefined
-    if (isElement(node) && node.type === ResizablePanel) {
-      let props = node.props as unknown as ResizablePanelProps
-      let id = props.id ?? (key === undefined ? `${groupId}-panel-${panelCount}` : `${groupId}-${key}`)
-      panelCount++
-      parts.push({
-        node,
-        key,
-        panel: {
-          id,
-          elementId: id,
-          defaultSize: props.defaultSize,
-          minSize: props.minSize,
-          maxSize: props.maxSize,
-          collapsible: props.collapsible,
-          collapsedSize: props.collapsedSize,
-        },
-      })
-    } else if (isElement(node) && node.type === ResizableHandle) {
-      parts.push({ node, key, handle: true })
-    } else {
-      parts.push({ node: node as RemixNode, key })
-    }
-  }
-
-  visit(children)
-  return parts
+function inside(handle: ContextReader, part: string): ResizableInternals {
+  let state = handle.context.get(ResizableContext) as ResizableInternals | undefined
+  if (!state) throw new Error(`${part} must sit inside resizable.Context.`)
+  return state
 }
 
 function sameLayout(a: ResizableLayout, b: ResizableLayout) {
@@ -594,34 +557,36 @@ function sameLayout(a: ResizableLayout, b: ResizableLayout) {
   )
 }
 
+function constraintsOf(id: string, options: ResizablePanelOptions): PanelConstraints {
+  let { defaultSize, minSize, maxSize, collapsible, collapsedSize } = options
+  return { id, defaultSize, minSize, maxSize, collapsible, collapsedSize }
+}
+
+// Whether a size only resolves once the browser measured the group: pixels, font or viewport units.
+function measuredSize(size: ResizableSize | undefined) {
+  return size !== undefined && (typeof size === 'number' || !/^[\d.]+%?$/.test(size.trim()))
+}
+
 const keyboardStep = 5
 
-const groupStyles = css({
-  display: 'flex',
-  width: '100%',
-  height: '100%',
-  overflow: 'hidden',
-  '&[data-orientation="vertical"]': { flexDirection: 'column' },
-  '&[data-dragging]': { userSelect: 'none', WebkitUserSelect: 'none' },
-  '&[data-dragging][data-orientation="horizontal"]': { cursor: 'col-resize' },
-  '&[data-dragging][data-orientation="vertical"]': { cursor: 'row-resize' },
-})
-
 /**
- * Lays out ResizablePanels in a row or a column, with ResizableHandles
- * between them. The server renders the layout from the panels' percentage
- * sizes. Once the browser runs the group, inside a client entry of the app,
- * the handles take the pointer and the keyboard.
+ * Holds the layout a group's panels and handles share. It renders no
+ * element: mix `resizable.group()` into the element that holds the panels,
+ * `resizable.panel()` into each panel and `resizable.handle()` into each
+ * line between two panels. The server renders each panel's default size.
+ * Once the browser runs it, inside a client entry of the app, the handles
+ * take the pointer and the keyboard.
  */
-export function ResizablePanelGroup(handle: Handle<ResizablePanelGroupProps, GroupApi>) {
-  let group: HTMLElement | undefined
-  let enhanced = false
+function ResizableContext(handle: Handle<ResizableContextProps, ResizableInternals>) {
+  let registry = createRegistry<PartItem>({ signal: handle.signal })
+  let group: HTMLElement | null = null
   let measure: ResizableMeasure | undefined
   let measured = false
   // Whether any size uses pixels or font or viewport units, so a new group size changes the bounds.
   let needsMeasure = false
   let bounds: PanelBounds[] = []
-  let elementIds: string[] = []
+  let panelIds: string[] = []
+  let handles = new Map<Element, HandleInfo>()
   // The layout of the last render, which each drag or key starts from.
   let current: ResizableLayout | undefined
   // Whether the group has its first layout with every size known. Until the
@@ -633,31 +598,56 @@ export function ResizablePanelGroup(handle: Handle<ResizablePanelGroupProps, Gro
   let lastRendered: ResizableLayout | undefined
   // The size each collapsible panel had before it last collapsed, for Enter.
   let expandedSizes = new Map<string, number>()
-  let drag:
-    | {
-        index: number
-        pointerId: number
-        start: ResizableLayout
-        origin: number
-        separator: HTMLElement
-        done: AbortController
-      }
-    | undefined
+  let drag: { node: HTMLElement; index: number; start: ResizableLayout } | undefined
+
+  let update = () => {
+    if (!handle.signal.aborted) void handle.update()
+  }
+
+  let value = controllable<ResizableLayout | undefined>({
+    value: () => handle.props.layout,
+    defaultValue: undefined,
+    change: (next) => new ResizableLayoutChangeEvent(next ?? {}),
+    update,
+    // The group compares a proposal with the layout it rendered, before it proposes it.
+    equal: () => false,
+  })
+
+  registry.subscribe(() => {
+    // The handle under a drag left the group, such as with its panel. The
+    // drag helper lets go of it without an event, so the group ends the drag
+    // here and keeps what it did, once the removal is done.
+    if (drag && registry.get(drag.node) === undefined) {
+      let { start } = drag
+      drag = undefined
+      queueMicrotask(() => {
+        if (!handle.signal.aborted) commit(start)
+      })
+      return
+    }
+    update()
+  })
 
   function horizontal() {
-    return (handle.props.orientation ?? 'horizontal') === 'horizontal'
+    return (handle.props.direction ?? 'horizontal') === 'horizontal'
   }
 
   function rtl() {
     return group ? getComputedStyle(group).direction === 'rtl' : false
   }
 
+  function panelNodes() {
+    return registry
+      .entries()
+      .filter((entry) => entry.item.kind === 'panel')
+      .map((entry) => entry.node)
+  }
+
   function measureGroup(): ResizableMeasure | undefined {
     if (!group) return undefined
 
-    let panels = [...group.children].filter((child) => child.getAttribute('data-slot') === 'resizable-panel')
     let panelSpace = sum(
-      panels.map((panel) => {
+      panelNodes().map((panel) => {
         let box = panel.getBoundingClientRect()
         return horizontal() ? box.width : box.height
       }),
@@ -672,6 +662,14 @@ export function ResizablePanelGroup(handle: Handle<ResizablePanelGroupProps, Gro
     }
   }
 
+  function remeasure() {
+    let next = measureGroup()
+    if (next && next.panelSpace !== measure?.panelSpace) {
+      measure = next
+      update()
+    }
+  }
+
   function layout() {
     return current ?? {}
   }
@@ -679,15 +677,12 @@ export function ResizablePanelGroup(handle: Handle<ResizablePanelGroupProps, Gro
   // Offers a layout to the caller and, unless it's canceled or controlled, renders it.
   function propose(next: ResizableLayout) {
     if (!group || sameLayout(next, layout())) return
-
-    let accepted = group.dispatchEvent(new ResizableLayoutChangeEvent(next))
-    if (!accepted) return
-
-    if (handle.props.layout === undefined) {
+    if (!value.set(next, group)) return
+    if (!value.controlled) {
       settled = true
       current = next
     }
-    void handle.update()
+    update()
   }
 
   // Reports a finished change after the next render, so a controlled owner
@@ -696,114 +691,116 @@ export function ResizablePanelGroup(handle: Handle<ResizablePanelGroupProps, Gro
     handle.queueTask(() => {
       if (group && !sameLayout(start, layout())) group.dispatchEvent(new ResizableLayoutChangedEvent(layout()))
     })
-    void handle.update()
+    update()
   }
 
-  function canResize(index: number, separator: Element) {
-    return (
-      enhanced &&
-      !handle.props.disabled &&
-      separator.getAttribute('aria-disabled') !== 'true' &&
-      index >= 0 &&
-      index < bounds.length - 1
-    )
+  function separators() {
+    return registry
+      .entries()
+      .filter((entry) => entry.item.kind === 'handle')
+      .map((entry) => entry.node as HTMLElement)
   }
 
-  function endDrag({ render = true } = {}) {
-    if (!drag) return
-    let { separator, pointerId, done } = drag
-    drag = undefined
-    done.abort()
-    if (separator.hasPointerCapture(pointerId)) separator.releasePointerCapture(pointerId)
-    if (render) void handle.update()
-  }
-
-  function cancelDrag() {
-    if (!drag) return
-    let { start } = drag
-    propose(start)
-    endDrag()
-  }
-
-  let api: GroupApi = {
-    pointerDown(index, event) {
-      let separator = event.currentTarget as HTMLElement
-      if (event.defaultPrevented || !canResize(index, separator) || drag) return
-      if (event.pointerType === 'mouse' && event.button !== 0) return
-
-      // Keep text from being selected, and focus the handle so Escape cancels.
-      event.preventDefault()
-      separator.focus({ preventScroll: true })
-      measure = measureGroup()
-
-      let done = new AbortController()
-      handle.signal.addEventListener('abort', () => done.abort(), { signal: done.signal })
-      drag = {
-        index,
-        pointerId: event.pointerId,
-        start: layout(),
-        origin: horizontal() ? event.clientX : event.clientY,
-        separator,
-        done,
+  let state: ResizableInternals = {
+    get direction() {
+      return handle.props.direction ?? 'horizontal'
+    },
+    get disabled() {
+      return handle.props.disabled ?? false
+    },
+    registry,
+    get dragging() {
+      return drag?.node ?? null
+    },
+    size(id) {
+      return panelIds.includes(id) ? current?.[id] : undefined
+    },
+    collapsed(id) {
+      let panel = bounds.find((each) => each.id === id)
+      let size = state.size(id)
+      return panel !== undefined && size !== undefined && isCollapsed(panel, size)
+    },
+    initialBasis(id, options) {
+      let stored = (handle.props.layout ?? handle.props.defaultLayout)?.[id]
+      if (typeof stored === 'number' && Number.isFinite(stored) && stored >= 0) {
+        return { value: clamp(stored, 0, 100), unit: '%' }
       }
-      // Capture keeps the moves coming when the pointer leaves the handle. The
-      // document hears them either way, so a failed capture still drags.
-      try {
-        separator.setPointerCapture(event.pointerId)
-      } catch {}
-
-      let options = { signal: done.signal }
-      let finish = (end: PointerEvent) => {
-        if (!drag || end.pointerId !== drag.pointerId) return
-        let { start } = drag
-        endDrag()
-        commit(start)
-      }
-      separator.ownerDocument.addEventListener(
-        'pointermove',
-        (move) => {
-          if (!drag || move.pointerId !== drag.pointerId) return
-          let space = measure?.panelSpace ?? 0
-          if (space <= 0) return
-
-          let pixels = (horizontal() ? move.clientX : move.clientY) - drag.origin
-          let delta = ((horizontal() && rtl() ? -pixels : pixels) / space) * 100
-          propose(adjustLayout(bounds, drag.start, drag.index, delta, 'pointer'))
-        },
-        options,
-      )
-      separator.ownerDocument.addEventListener('pointerup', finish, options)
-      separator.ownerDocument.addEventListener(
-        'pointercancel',
-        (cancel) => {
-          if (drag && cancel.pointerId === drag.pointerId) cancelDrag()
-        },
-        options,
-      )
-      // The handle went away or another element took the pointer: keep what the drag did.
-      separator.addEventListener('lostpointercapture', finish, options)
-      void handle.update()
+      if (options.defaultSize === undefined) return undefined
+      return parseLength(options.defaultSize, id, 'defaultSize')
+    },
+    handleInfo(node) {
+      return node ? handles.get(node) : undefined
+    },
+    canResize(node) {
+      let info = state.handleInfo(node)
+      return info !== undefined && info.interactive && node?.getAttribute('aria-disabled') !== 'true'
+    },
+    attachGroup(node, signal) {
+      group = node
+      let observer = new ResizeObserver(() => {
+        if (!needsMeasure && measured) return
+        measured = true
+        remeasure()
+      })
+      observer.observe(node)
+      signal.addEventListener('abort', () => {
+        observer.disconnect()
+        if (group === node) group = null
+      })
+      update()
     },
 
-    keyDown(index, event) {
-      let separator = event.currentTarget as HTMLElement
-      if (event.key === 'Escape' && drag) {
-        event.preventDefault()
-        cancelDrag()
-        return
+    dragStart(node, event) {
+      let info = state.handleInfo(node)
+      if (!info || drag) return
+      // Keep text from being selected, and focus the handle so Escape cancels.
+      event.pointerEvent?.preventDefault()
+      node.focus({ preventScroll: true })
+      measure = measureGroup()
+      drag = { node, index: info.index, start: layout() }
+      update()
+    },
+
+    dragMove(node, event) {
+      if (drag?.node !== node) return
+      let space = measure?.panelSpace ?? 0
+      if (space <= 0) return
+      let pixels = horizontal() ? event.deltaX : event.deltaY
+      let delta = ((horizontal() && rtl() ? -pixels : pixels) / space) * 100
+      propose(adjustLayout(bounds, drag.start, drag.index, delta, 'pointer'))
+    },
+
+    dragEnd(node) {
+      if (drag?.node !== node) return
+      let { start } = drag
+      drag = undefined
+      commit(start)
+    },
+
+    dragCancel(node, event) {
+      if (drag?.node !== node) return
+      let { start } = drag
+      drag = undefined
+      // The browser or the owner canceled it: put the layout back. Another
+      // element took the pointer, or the button came up unseen: keep it.
+      if (event.reason === 'pointercancel' || event.reason === 'owner' || event.reason === 'disabled') {
+        propose(start)
+        update()
+      } else {
+        commit(start)
       }
-      if (event.defaultPrevented || !canResize(index, separator)) return
+    },
+
+    keyDown(node, event) {
+      if (event.defaultPrevented || !state.canResize(node)) return
+      let { index } = state.handleInfo(node) as HandleInfo
 
       if (event.key === 'F6') {
         event.preventDefault()
-        let separators = group
-          ? [...group.children].filter(
-              (child): child is HTMLElement => child.getAttribute('data-slot') === 'resizable-handle',
-            )
-          : []
-        let at = separators.indexOf(separator)
-        let next = event.shiftKey ? (at - 1 + separators.length) % separators.length : (at + 1) % separators.length
-        separators[next]?.focus()
+        let all = separators()
+        let at = all.indexOf(node)
+        let next = event.shiftKey ? (at - 1 + all.length) % all.length : (at + 1) % all.length
+        all[next]?.focus()
         return
       }
 
@@ -834,21 +831,9 @@ export function ResizablePanelGroup(handle: Handle<ResizablePanelGroupProps, Gro
       commit(start)
     },
 
-    // The handle under a drag left the group, such as with its panel. The
-    // browser tells the document, not the handle, so the group ends the drag
-    // here and keeps what it did. The group is rendering, so it updates after.
-    handleRemoved(separator) {
-      if (drag?.separator !== separator) return
-      let { start } = drag
-      endDrag({ render: false })
-      queueMicrotask(() => {
-        if (!handle.signal.aborted) commit(start)
-      })
-    },
-
-    doubleClick(index, event) {
-      let separator = event.currentTarget as HTMLElement
-      if (event.defaultPrevented || !canResize(index, separator)) return
+    doubleClick(node, event) {
+      if (event.defaultPrevented || !state.canResize(node)) return
+      let { index } = state.handleInfo(node) as HandleInfo
 
       // Puts the first neighbor with a default size back to it.
       let start = layout()
@@ -868,31 +853,26 @@ export function ResizablePanelGroup(handle: Handle<ResizablePanelGroupProps, Gro
     },
   }
 
-  return () => {
-    let {
-      orientation = 'horizontal',
-      layout: controlled,
-      defaultLayout,
-      disabled = false,
-      children,
-      mix,
-      ...props
-    } = handle.props
+  handle.context.set(state)
 
-    let parts = partsOf(children, handle.id)
-    let panels = parts.flatMap((part) => (part.panel ? [part.panel] : []))
+  return () => {
+    let { layout: controlled, defaultLayout, disabled = false, children } = handle.props
+    let entries = registry.entries()
+    let panels = entries.flatMap(({ item }) => (item.kind === 'panel' ? [constraintsOf(item.id, item)] : []))
     checkPanels(panels)
 
     bounds = resolveBounds(panels, measure)
     needsMeasure = panels.some((panel) =>
-      [panel.defaultSize, panel.minSize, panel.maxSize, panel.collapsedSize].some(
-        (size) => size !== undefined && (typeof size === 'number' || !/^[\d.]+%?$/.test(size.trim())),
-      ),
+      [panel.defaultSize, panel.minSize, panel.maxSize, panel.collapsedSize].some(measuredSize),
     )
-    elementIds = panels.map((panel) => panel.elementId)
+    panelIds = panels.map((panel) => panel.id)
+    handles = new Map()
+    if (!group || panels.length === 0) return children
+
     current = fitLayout(bounds, controlled ?? (settled ? current : undefined) ?? defaultLayout ?? {})
     let rendered = current
-    if (enhanced && (!needsMeasure || (measure?.panelSpace ?? 0) > 0)) settled = true
+    if (measure === undefined) handle.queueTask(remeasure)
+    if (!needsMeasure || (measure?.panelSpace ?? 0) > 0) settled = true
     // Remember a panel's size when it collapses, whoever collapsed it, so Enter restores it.
     for (let panel of bounds) {
       let before = lastRendered?.[panel.id]
@@ -902,156 +882,164 @@ export function ResizablePanelGroup(handle: Handle<ResizablePanelGroupProps, Gro
     }
     lastRendered = rendered
 
-    if (!enhanced) {
-      handle.queueTask(() => {
-        enhanced = true
-        measure = measureGroup()
-        void handle.update()
+    let panelCount = 0
+    for (let { node, item } of entries) {
+      if (item.kind === 'panel') {
+        panelCount++
+        continue
+      }
+      let index = panelCount - 1
+      let valid = index >= 0 && index < bounds.length - 1
+      let interactive = valid && !disabled && !item.disabled
+      handles.set(node, {
+        index,
+        interactive,
+        disabled: disabled || item.disabled,
+        controls: interactive ? panelIds[index] : undefined,
+        values: interactive ? separatorValues(bounds, rendered, index) : undefined,
       })
     }
-    handle.context.set(api)
 
-    let panelIndex = 0
-    let content = parts.map((part, at) => {
-      let key = part.key ?? `part-${at}`
-      if (part.panel) {
-        let id = part.panel.id
-        let size = rendered[id] ?? 0
-        let panel = bounds[panelIndex] as PanelBounds
-        panelIndex++
-        return (
-          <ResizableSlot key={key} value={{ kind: 'panel', group: api, id, size, collapsed: isCollapsed(panel, size) }}>
-            {part.node}
-          </ResizableSlot>
-        )
-      }
-      if (part.handle) {
-        let index = panelIndex - 1
-        let valid = index >= 0 && index < bounds.length - 1
-        let separatorProps = (part.node as unknown as { props: ResizableHandleProps }).props
-        let interactive = enhanced && valid && !disabled && !separatorProps.disabled
-        return (
-          <ResizableSlot
-            key={key}
-            value={{
-              kind: 'handle',
-              group: api,
-              index,
-              orientation,
-              interactive,
-              disabled: enhanced && (disabled || Boolean(separatorProps.disabled)),
-              dragging: drag?.index === index,
-              controls: interactive ? elementIds[index] : undefined,
-              values: interactive ? separatorValues(bounds, rendered, index) : undefined,
-            }}
-          >
-            {part.node}
-          </ResizableSlot>
-        )
-      }
-      return part.node
-    })
-
-    return (
-      <div
-        {...props}
-        data-slot="resizable-panel-group"
-        data-orientation={orientation}
-        data-disabled={disabled ? '' : undefined}
-        data-dragging={drag ? '' : undefined}
-        mix={[
-          groupStyles,
-          ref<HTMLDivElement>((node, signal) => {
-            group = node
-            let observer = new ResizeObserver(() => {
-              if (!needsMeasure && measured) return
-              measured = true
-              let next = measureGroup()
-              if (next && next.panelSpace !== measure?.panelSpace) {
-                measure = next
-                void handle.update()
-              }
-            })
-            observer.observe(node)
-            signal.addEventListener('abort', () => {
-              observer.disconnect()
-              drag?.done.abort()
-              if (group === node) group = undefined
-            })
-          }),
-          mix,
-        ]}
-      >
-        {content}
-      </div>
-    )
+    return children
   }
 }
 
-function readSlot(handle: Handle<object>, kind: SlotValue['kind'], part: string) {
-  let slot = handle.context.get(ResizableSlot) as SlotValue | undefined
-  let group = handle.context.get(ResizablePanelGroup) as GroupApi | undefined
-  // A panel inside a panel would find its parent's slot: the parent marks it as taken.
-  let taken = (handle.context.get(ResizablePanel) as { slot?: SlotValue } | undefined)?.slot
-  if (!slot || slot.kind !== kind || slot.group !== group || taken === slot) {
-    throw new Error(`${part} must be a direct child of a ResizablePanelGroup.`)
-  }
-  return slot
+// A mixin gets its arguments, then the host's props, so a call without options gets only the props.
+function optionsAndProps<Options, Props>(args: readonly unknown[]): [Options, Props] {
+  return (args.length > 1 ? [args[0] ?? {}, args[1]] : [{}, args[0]]) as [Options, Props]
 }
 
-function withStyle(style: Props<'div'>['style'], extra: Record<string, string>) {
-  if (typeof style === 'string') {
-    return `${style}; ${Object.entries(extra)
-      .map(([name, value]) => `${name}: ${value}`)
-      .join('; ')}`
-  }
-  return { ...(style as object), ...extra }
+const space = (steps: number) => `calc(var(--spacing) * ${steps})`
+
+const groupRule = css({
+  display: 'flex',
+  width: '100%',
+  height: '100%',
+  overflow: 'hidden',
+  '&[data-direction="vertical"]': { flexDirection: 'column' },
+  '&[data-dragging]': { userSelect: 'none', WebkitUserSelect: 'none' },
+  '&[data-dragging][data-direction="horizontal"]': { cursor: 'col-resize' },
+  '&[data-dragging][data-direction="vertical"]': { cursor: 'row-resize' },
+})
+
+const groupRole = createMixin<HTMLElement>((handle) => () => {
+  let state = inside(handle, 'resizable.group()')
+
+  return (
+    <handle.element
+      data-direction={state.direction}
+      data-disabled={state.disabled ? '' : undefined}
+      data-dragging={state.dragging ? '' : undefined}
+      mix={[attrs({ 'data-slot': 'resizable-panel-group' }), ref((node, signal) => state.attachGroup(node, signal))]}
+    />
+  )
+})
+
+/** Makes your element the row or column that holds the panels and handles of its Context. */
+function resizableGroup(): MixInput<HTMLElement> {
+  return [groupRule, groupRole()]
 }
 
-const panelStyles = css({
+const panelRule = css({
   minWidth: 0,
   minHeight: 0,
   overflow: 'auto',
 })
 
-/**
- * One panel of a ResizablePanelGroup. Its sizes are percentages of the group,
- * or pixels and font or viewport units the browser converts.
- */
-export function ResizablePanel(handle: Handle<ResizablePanelProps, { slot?: SlotValue }>) {
-  return () => {
-    let slot = readSlot(handle, 'panel', 'ResizablePanel') as Extract<SlotValue, { kind: 'panel' }>
-    handle.context.set({ slot })
-
-    let {
-      id: _id,
-      defaultSize: _defaultSize,
-      minSize: _minSize,
-      maxSize: _maxSize,
-      collapsible: _collapsible,
-      collapsedSize: _collapsedSize,
-      style,
-      mix,
-      ...props
-    } = handle.props
-
-    return (
-      <div
-        {...props}
-        id={slot.id}
-        data-slot="resizable-panel"
-        data-collapsed={slot.collapsed ? '' : undefined}
-        inert={slot.size < epsilon ? true : undefined}
-        style={withStyle(style, { flex: `${slot.size} 1 0px` })}
-        mix={[panelStyles, mix]}
-      />
-    )
+function withStyle(style: unknown, extra: Record<string, string>) {
+  if (typeof style === 'string') {
+    return `${style}; ${Object.entries(extra)
+      .map(([name, value]) => `${name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)}: ${value}`)
+      .join('; ')}`
   }
+  return { ...(style as object), ...extra }
 }
 
-const space = (steps: number) => `calc(var(--spacing) * ${steps})`
+// A length as a share of the group, when it reads without a measurement: a percentage, or 0 in any unit.
+function shareOf(length: Length) {
+  return length.unit === '%' || length.value === 0 ? length.value : undefined
+}
 
-const handleStyles = css(
+// The flex-grow of a panel without a size before the group runs: so large
+// that it takes what the sized panels leave, while they keep theirs. Once it
+// meets its maximum, flexbox gives the rest to the sized panels, by their grow.
+const restGrow = 1_000_000
+
+// Before the group runs, as on the server, each panel lays itself out with
+// CSS: its stored share or default size is its flex basis, in its own unit,
+// and a share is also its flex-grow, so sizes that leave room grow in
+// proportion and sizes that overfill shrink in proportion. A panel without a
+// size takes what the others leave. Every panel's minimum and maximum are CSS
+// bounds on the group's axis, which flexbox keeps by moving the difference to
+// the other panels. A collapsible panel below halfway to its minimum renders
+// collapsed.
+function initialPanelStyle(
+  lengths: ReturnType<typeof checkPanel>,
+  basis: Length | undefined,
+  options: ResizablePanelOptions,
+  direction: ResizableDirection,
+) {
+  let { minSize, maxSize, collapsedSize } = lengths
+  let share = basis ? shareOf(basis) : undefined
+  let min = shareOf(minSize)
+  let collapsedShare = shareOf(collapsedSize)
+  let collapsed =
+    (options.collapsible ?? false) &&
+    share !== undefined &&
+    min !== undefined &&
+    collapsedShare !== undefined &&
+    collapsedShare < min &&
+    share < (collapsedShare + min) / 2
+
+  if (collapsed) {
+    return { style: { flex: `0 0 ${formatLength(collapsedSize)}` }, collapsed: true, empty: collapsedSize.value === 0 }
+  }
+
+  let axis = direction === 'horizontal' ? { min: 'minWidth', max: 'maxWidth' } : { min: 'minHeight', max: 'maxHeight' }
+  let style: Record<string, string> = {
+    flex: basis ? `${share ?? 1} 1 ${formatLength(basis)}` : `${restGrow} 1 0%`,
+  }
+  if (minSize.value > 0) style[axis.min] = formatLength(minSize)
+  if (!(maxSize.unit === '%' && maxSize.value >= 100)) style[axis.max] = formatLength(maxSize)
+  return { style, collapsed: false, empty: basis !== undefined && basis.value === 0 && minSize.value === 0 }
+}
+
+const panelRole = createMixin<HTMLElement, [options?: ResizablePanelOptions]>((handle) => (...args) => {
+  let [options, props] = optionsAndProps<ResizablePanelOptions, { id?: string; style?: unknown }>(args)
+  let state = inside(handle, 'resizable.panel()')
+  let id = props.id ?? `resizable-panel-${handle.id}`
+  let lengths = checkPanel(constraintsOf(id, options))
+
+  let size = state.size(id)
+  let { style, collapsed, empty } =
+    size === undefined
+      ? initialPanelStyle(lengths, state.initialBasis(id, options), options, state.direction)
+      : { style: { flex: `${size} 1 0px` }, collapsed: state.collapsed(id), empty: size < epsilon }
+
+  return (
+    <handle.element
+      id={id}
+      data-collapsed={collapsed ? '' : undefined}
+      inert={empty ? true : undefined}
+      style={withStyle(props.style, style)}
+      mix={[
+        attrs({ 'data-slot': 'resizable-panel' }),
+        registerPart(state.registry, { kind: 'panel', ...constraintsOf(id, options) }),
+      ]}
+    />
+  )
+})
+
+/**
+ * Makes your element a panel of its Context's group. Its `id`, generated
+ * when you give none, names it in the layout. Sizes are percentages of the
+ * group, or pixels and font or viewport units the browser converts.
+ */
+function resizablePanel(options?: ResizablePanelOptions): MixInput<HTMLElement> {
+  return [panelRule, panelRole(options ?? {})]
+}
+
+const handleRule = css(
   mergeStyles(
     {
       position: 'relative',
@@ -1079,57 +1067,98 @@ const handleStyles = css(
       '&[tabindex][aria-orientation="horizontal"]': { cursor: 'row-resize' },
       '&[tabindex]:hover, &[data-dragging]': { borderColor: 'var(--foreground)' },
       '&[aria-disabled="true"]': { cursor: 'not-allowed' },
+      // The grip: a bordered pill on the line, in the line's color, so it stays in forced colors.
+      '&[data-with-handle]::before': {
+        content: '""',
+        flexShrink: 0,
+        borderRadius: 'var(--radius-lg)',
+        border: '0.125rem solid',
+        borderColor: 'inherit',
+        backgroundColor: 'var(--background)',
+      },
+      '&[data-with-handle][aria-orientation="vertical"]::before': { width: space(1), height: space(6) },
+      '&[data-with-handle][aria-orientation="horizontal"]::before': { width: space(6), height: space(1) },
     },
     transition('border-color'),
   ),
 )
 
-const gripStyles = css({
-  flexShrink: 0,
-  borderRadius: 'var(--radius-lg)',
-  border: '0.125rem solid',
-  borderColor: 'inherit',
-  backgroundColor: 'var(--background)',
-  ':where([aria-orientation="vertical"]) > &': { width: space(1), height: space(6) },
-  ':where([aria-orientation="horizontal"]) > &': { width: space(6), height: space(1) },
-})
+const handleRole = createMixin<HTMLElement, [options?: ResizableHandleOptions]>((handle) => {
+  let node: HTMLElement | null = null
+  let tracker: Drag | null = null
+  let state: ResizableInternals
 
-/**
- * The line between two panels. Once the browser runs the group, it is a
- * focusable separator: drag it, or use the arrow keys, Home, End, Enter to
- * collapse, F6 to move to the next handle, and a double click to reset.
- */
-export function ResizableHandle(handle: Handle<ResizableHandleProps>) {
-  return () => {
-    let slot = readSlot(handle, 'handle', 'ResizableHandle') as Extract<SlotValue, { kind: 'handle' }>
-    let { withHandle = false, disabled: _disabled, mix, ...props } = handle.props
-    let { index, group, interactive, values } = slot
+  return (...args) => {
+    let [options] = optionsAndProps<ResizableHandleOptions, unknown>(args)
+    state = inside(handle, 'resizable.handle()')
+    let info = state.handleInfo(node)
+    let values = info?.values
 
     return (
-      <div
-        {...props}
+      <handle.element
         role="separator"
-        data-slot="resizable-handle"
-        aria-orientation={slot.orientation === 'horizontal' ? 'vertical' : 'horizontal'}
-        tabIndex={interactive ? 0 : undefined}
-        aria-controls={slot.controls}
+        aria-orientation={state.direction === 'horizontal' ? 'vertical' : 'horizontal'}
+        tabIndex={info?.interactive ? 0 : undefined}
+        aria-controls={info?.controls}
         aria-valuenow={values ? Math.round(values.now) : undefined}
         aria-valuemin={values ? Math.round(values.min) : undefined}
         aria-valuemax={values ? Math.round(values.max) : undefined}
-        aria-disabled={slot.disabled ? 'true' : undefined}
-        data-dragging={slot.dragging ? '' : undefined}
+        aria-disabled={info?.disabled ? 'true' : undefined}
+        data-dragging={node !== null && state.dragging === node ? '' : undefined}
+        data-with-handle={options.withHandle ? '' : undefined}
         mix={[
-          handleStyles,
-          // The caller's handlers run first, so they can cancel a press, a key or a double click.
-          mix,
-          ref<HTMLDivElement>((node, signal) => signal.addEventListener('abort', () => group.handleRemoved(node))),
-          on<HTMLDivElement, 'pointerdown'>('pointerdown', (event) => group.pointerDown(index, event)),
-          on<HTMLDivElement, 'keydown'>('keydown', (event) => group.keyDown(index, event)),
-          on<HTMLDivElement, 'dblclick'>('dblclick', (event) => group.doubleClick(index, event)),
+          attrs({ 'data-slot': 'resizable-handle' }),
+          ref((inserted, signal) => {
+            node = inserted
+            signal.addEventListener('abort', () => {
+              if (node === inserted) node = null
+            })
+          }),
+          registerPart(state.registry, { kind: 'handle', disabled: options.disabled ?? false }),
+          drag({
+            threshold: 0,
+            disabled: !info?.interactive,
+            canStart: (press) => !press.defaultPrevented && state.canResize(node),
+            connect: (helper, signal) => {
+              tracker = helper
+              signal.addEventListener('abort', () => {
+                if (tracker === helper) tracker = null
+              })
+            },
+          }),
+          on(dragStartType, (event) => state.dragStart(event.currentTarget, event)),
+          on(dragMoveType, (event) => state.dragMove(event.currentTarget, event)),
+          on(dragEndType, (event) => state.dragEnd(event.currentTarget)),
+          on(dragCancelType, (event) => state.dragCancel(event.currentTarget, event)),
+          on('keydown', (event) => {
+            if (event.key === 'Escape' && state.dragging === event.currentTarget) {
+              event.preventDefault()
+              tracker?.cancel()
+              return
+            }
+            state.keyDown(event.currentTarget, event)
+          }),
+          on('dblclick', (event) => state.doubleClick(event.currentTarget, event)),
         ]}
-      >
-        {withHandle ? <div data-slot="resizable-handle-icon" aria-hidden="true" mix={gripStyles} /> : null}
-      </div>
+      />
     )
   }
+})
+
+/**
+ * Makes your element the line between two panels of its Context's group.
+ * Once the browser runs the group, it is a focusable separator: drag it, or
+ * use the arrow keys, Home, End, Enter to collapse, F6 to move to the next
+ * handle, and a double click to reset. Name it with `aria-label`.
+ */
+function resizableHandle(options?: ResizableHandleOptions): MixInput<HTMLElement> {
+  return [handleRule, handleRole(options ?? {})]
+}
+
+/** Resizable's Context and role mixins. */
+export const resizable = {
+  Context: ResizableContext,
+  group: resizableGroup,
+  panel: resizablePanel,
+  handle: resizableHandle,
 }
