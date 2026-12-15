@@ -9,7 +9,13 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
 import { llmsFullLimit, llmsFullMargin } from '../apps/docs/app/catalog.ts'
-import { checkNightlyWorkflow, checkPagesWorkflow, checkWorkflow, readCiChecks } from '../scripts/contracts.ts'
+import {
+  checkNightlyWorkflow,
+  checkPagesWorkflow,
+  checkWorkflow,
+  gateMinutes,
+  readCiChecks,
+} from '../scripts/contracts.ts'
 import { ciNode, ciProjects, laneFiles, lanes, parseShard, testFiles } from '../scripts/lanes.ts'
 import { listWorkspaceFiles } from '../scripts/workspace.ts'
 import { expectedJobs, identityName, readIdentity } from '../scripts/full-run.ts'
@@ -379,7 +385,7 @@ describe('CI', () => {
     }
     assert.equal(/^ {4}if: (.+)$/m.exec(job('ci'))?.[1], '${{ always() }}')
     let edits = [...ci.matchAll(/github\.event\.action == 'edited'[^}]*/g)].map(([found]) => found)
-    assert.equal(edits.length, 7)
+    assert.equal(edits.length, 8)
     for (let found of edits)
       assert.ok(found.startsWith("github.event.action == 'edited' && !github.event.changes.base"), found)
   })
@@ -451,11 +457,53 @@ describe('CI', () => {
       assert.match(step, /^(?:name: .+\n {8})?if: \$\{\{ !cancelled\(\)(?: && .+)? \}\}$/m)
     assert.match(steps[checkout]!, /^ {10}persist-credentials: false$/m)
     assert.match(steps[checkout]!, /^ {10}fetch-depth: 2$/m)
-    assert.match(steps[proof]!, /^ {8}timeout-minutes: 12$/m)
+    assert.match(steps[proof]!, /^ {8}timeout-minutes: 80$/m)
     assert.match(steps[proof]!, /^ {10}GITHUB_TOKEN: \$\{\{ github\.token \}\}$/m)
     assert.match(steps[proof]!, /^ {10}HEAD_SHA: \$\{\{ github\.event\.pull_request\.head\.sha \}\}$/m)
-    assert.equal(/^ {10}WAIT_MINUTES: (.+)$/m.exec(steps[proof]!)?.[1], `\${{ (${textEdit}) && '1' || '10' }}`)
-    assert.match(steps[proof]!, /^ {8}run: node scripts\/check-base\.ts --wait-minutes "\$WAIT_MINUTES"$/m)
+    assert.equal(
+      /^ {10}DISCOVER_MINUTES: (.+)$/m.exec(steps[proof]!)?.[1],
+      `\${{ job.status == 'success' && ((${textEdit}) && '1' || '10') || '0' }}`,
+    )
+    assert.equal(
+      /^ {10}WAIT_MINUTES: (.+)$/m.exec(steps[proof]!)?.[1],
+      `\${{ job.status == 'success' && ((${textEdit}) && '60' || '75') || '0' }}`,
+    )
+    assert.match(
+      steps[proof]!,
+      /^ {8}run: node scripts\/check-base\.ts --discover-minutes "\$DISCOVER_MINUTES" --wait-minutes "\$WAIT_MINUTES"$/m,
+    )
+  })
+
+  it("fits each wait of the CI job in its step's limit and both paths in the job's, with time to record the verdict (#1370)", () => {
+    let gateJob = job('ci')
+    let steps = gateJob.split(/^ {6}- /m)
+    let step = (name: string) => steps.find((found) => found.startsWith(`name: ${name}\n`))!
+    let limit = (text: string, indent: number) =>
+      Number(new RegExp(`^ {${indent}}timeout-minutes: (\\d+)$`, 'm').exec(text)?.[1])
+    let minutes = (key: string) =>
+      /&& '(\d+)' \|\| '(\d+)'\) \|\| '0' \}\}$/m
+        .exec(new RegExp(`^ {10}${key}: (.+)$`, 'm').exec(step('Prove the base'))![1]!)!
+        .slice(1)
+        .map(Number)
+    let [editDiscover, fullDiscover] = minutes('DISCOVER_MINUTES')
+    let [editWait, fullWait] = minutes('WAIT_MINUTES')
+    let reuseWait = Number(/--wait-minutes (\d+)$/m.exec(step('Reuse the full run'))?.[1])
+    let jobLimit = limit(gateJob, 4)
+    let proofLimit = limit(step('Prove the base'), 8)
+    let reuseLimit = limit(step('Reuse the full run'), 8)
+    let reserve = 5
+    let setup = 5
+
+    assert.equal(jobLimit, gateMinutes)
+    assert.ok(jobLimit < 360, "within GitHub's six hours for a job on a hosted runner")
+    assert.deepEqual([fullDiscover, editDiscover], [10, 1])
+    assert.ok(
+      fullWait! > fullDiscover! && editWait! > editDiscover!,
+      'a queued or running push gets longer than discovery',
+    )
+    assert.ok(fullWait! + reserve <= proofLimit && editWait! + reserve <= proofLimit)
+    assert.ok(setup + proofLimit <= jobLimit, 'a full run')
+    assert.ok(reuseWait < reuseLimit && setup + reuseLimit + editWait! + reserve <= jobLimit, 'an edit')
   })
 
   it('reports the newest full run on an edit, with a read-only token, before it proves the base again (#1078)', () => {

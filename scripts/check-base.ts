@@ -1,5 +1,7 @@
 // Proves the base of a pull request into main: the main commit its tested merge sits on has a green CI run of its own push (#1039).
-// Usage: node scripts/check-base.ts [--wait-minutes <n>] [--poll-seconds <n>]
+// Usage: node scripts/check-base.ts [--discover-minutes <n>] [--wait-minutes <n>] [--poll-seconds <n>] [--pending-poll-seconds <n>]
+//   It waits up to --discover-minutes for a base without a run on main yet, or whose runs can't be read, and up to
+//   --wait-minutes, counted from its start too, once the base's push run shows as queued or running (#1370).
 //   It reads GitHub's own variables, GITHUB_TOKEN with `actions: read` and HEAD_SHA, the pull request's head,
 //   and the tested commit's parents with git in the working directory. Any other run needs no proof and passes.
 import { execFileSync } from 'node:child_process'
@@ -7,15 +9,24 @@ import { appendFileSync } from 'node:fs'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { parseArgs } from 'node:util'
 
-import { awaitBase, bindBase, type Judgment, readRuns, withRetries, workflowFile } from './base-proof.ts'
+import { awaitBase, bindBase, errorReason, type Judgment, readRuns, withRetries, workflowFile } from './base-proof.ts'
 
 let { values } = parseArgs({
-  options: { 'wait-minutes': { type: 'string', default: '0' }, 'poll-seconds': { type: 'string', default: '30' } },
+  options: {
+    'discover-minutes': { type: 'string', default: '0' },
+    'wait-minutes': { type: 'string', default: '0' },
+    'poll-seconds': { type: 'string', default: '30' },
+    'pending-poll-seconds': { type: 'string', default: '60' },
+  },
 })
+let discoverSeconds = Number(values['discover-minutes']) * 60
 let waitSeconds = Number(values['wait-minutes']) * 60
 let pollSeconds = Number(values['poll-seconds'])
-if (!(waitSeconds >= 0) || !(pollSeconds > 0))
-  fail('--wait-minutes takes minutes from 0, --poll-seconds seconds above 0')
+let pendingPollSeconds = Number(values['pending-poll-seconds'])
+if (!(discoverSeconds >= 0) || !(waitSeconds >= 0) || !(pollSeconds > 0) || !(pendingPollSeconds > 0))
+  fail(
+    '--discover-minutes and --wait-minutes take minutes from 0, --poll-seconds and --pending-poll-seconds seconds above 0',
+  )
 
 let env = process.env
 let event = env.GITHUB_EVENT_NAME ?? 'unknown'
@@ -58,10 +69,19 @@ try {
         () => readRuns({ api: env.GITHUB_API_URL ?? 'https://api.github.com', token, repository, workflow, sha: base }),
         { sleep: (ms) => sleep(ms) },
       ),
-    { sha: base, repository, waitSeconds, pollSeconds, sleep: (ms) => sleep(ms), log: (line) => console.log(line) },
+    {
+      sha: base,
+      repository,
+      discoverSeconds,
+      waitSeconds,
+      pollSeconds,
+      pendingPollSeconds,
+      sleep: (ms) => sleep(ms),
+      log: (line) => console.log(line),
+    },
   )
 } catch (error) {
-  fail(`The base ${base} has no proof: ${reason(error)}, so its CI run on main can't be read.`)
+  fail(`The base ${base} has no proof: ${errorReason(error)}, so its CI run on main can't be read.`)
 }
 
 let summary = [
@@ -70,13 +90,16 @@ let summary = [
   `- Tested commit: \`${tested}\`, the pull request's head \`${head}\` merged into main at \`${base}\``,
   `- Base: ${judgment.message}`,
 ]
+let link = judgment.run && !judgment.message.includes(judgment.run.html_url) ? judgment.run.html_url : undefined
+if (link) summary.push(`- Run: ${link}`)
 if (judgment.verdict !== 'pass') {
   summary.push(
     '- A pull request into main passes CI only once the newest CI run of its base commit is a push to main that succeeded. See "When main is red" in AGENTS.md.',
   )
 }
 appendSummary(summary.join('\n'))
-if (judgment.verdict !== 'pass') fail(`The base ${base} has no green push run: ${judgment.message}`)
+if (judgment.verdict !== 'pass')
+  fail(`The base ${base} has no green push run: ${judgment.message}${link ? ` (${link})` : ''}`)
 console.log(`Base proof: ${judgment.message}`)
 
 function required(name: string): string {
@@ -87,13 +110,6 @@ function required(name: string): string {
 
 function git(...args: string[]): string {
   return execFileSync('git', args, { encoding: 'utf8' }).trim()
-}
-
-/** An error's own short code or message, never an answer's body. */
-function reason(error: unknown): string {
-  let cause = (error as { cause?: { code?: unknown } })?.cause?.code
-  if (typeof cause === 'string') return cause
-  return error instanceof Error ? error.message : 'an unknown error'
 }
 
 function record(line: string) {

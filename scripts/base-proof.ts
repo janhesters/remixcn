@@ -24,6 +24,14 @@ export type Judgment =
   | { verdict: 'wait'; run?: WorkflowRun; message: string }
   | { verdict: 'fail'; run?: WorkflowRun; message: string }
 
+/** The statuses with which the Actions API lists a run that's queued or running, which may still pass (#1370). */
+const pendingStatuses = new Set(['requested', 'queued', 'pending', 'waiting', 'in_progress'])
+
+/** Whether GitHub lists the run as queued or running, rather than completed or with a status it doesn't document. */
+export function isPending(run: WorkflowRun): boolean {
+  return run.status !== null && pendingStatuses.has(run.status)
+}
+
 /** The runs that ran CI on the commit as main: its pushes and manual runs, never a pull request's, which anyone may open. */
 const mainEvents = new Set(['push', 'workflow_dispatch'])
 
@@ -55,11 +63,10 @@ export function judgeBase(
     return { verdict: 'fail', run, message: `${newest} is a manual run, not its push: ${run.html_url}` }
   }
   if (run.status !== 'completed') {
-    return {
-      verdict: 'wait',
-      run,
-      message: `${newest}, its push, is still ${run.status ?? 'unknown'}: ${run.html_url}`,
-    }
+    let status = isPending(run)
+      ? `is still ${run.status}`
+      : `has a status that says neither queued, running nor completed (${run.status ?? 'none'})`
+    return { verdict: 'wait', run, message: `${newest}, its push, ${status}: ${run.html_url}` }
   }
   if (run.conclusion !== 'success') {
     let ended = run.conclusion ? `ended ${run.conclusion}` : 'ended without a conclusion'
@@ -199,40 +206,98 @@ export async function withRetries<T>(
   }
 }
 
+/** An error's own short code or message, never an answer's body. */
+export function errorReason(error: unknown): string {
+  let cause = (error as { cause?: { code?: unknown } })?.cause?.code
+  if (typeof cause === 'string') return cause
+  return error instanceof Error ? error.message : 'an unknown error'
+}
+
+/** A wait in the words the log and summary use, such as "10 minutes" or "1 minute". */
+function waited(seconds: number): string {
+  let [count, unit] = seconds < 60 ? [Math.round(seconds), 'second'] : [Math.round(seconds / 60), 'minute']
+  return `${count} ${unit}${count === 1 ? '' : 's'}`
+}
+
+/** How long before a window ends its last read starts, at most, so that read can still answer within it. */
+const finalReadSeconds = 5
+
 /**
- * Judges the base again while it waits, every `pollSeconds`, until it passes,
- * fails, or `waitSeconds` run out. A base still waiting then fails, with what
- * it waited for.
+ * Judges the base again while it waits, until it passes or fails (#1370). Its
+ * window depends on what GitHub shows, both counted from the start: a base
+ * without a run on main yet, or whose runs or status can't be read, fails
+ * once `discoverSeconds` end, read every `pollSeconds`. Once GitHub lists its
+ * push run as queued or running, it may still pass, so the proof waits for it
+ * up to `waitSeconds`, read every `pendingPollSeconds`. A read that fails,
+ * after its own retries, is a wait too, so one bad answer during a long wait
+ * doesn't decide it.
+ *
+ * A verdict counts only when its read ended within the window that applied
+ * when the read started, so an answer that comes after the window, green or
+ * not, never decides it, and a queued push listed only after the discovery
+ * window ended never starts the longer wait. The last read starts at most
+ * `finalReadSeconds` before the window ends, so a push listed or finished in
+ * the window's last interval is still seen. A window of zero takes one read,
+ * whenever it ends.
  */
 export async function awaitBase(
   read: () => Promise<readonly WorkflowRun[]>,
   {
     sha,
     repository,
+    discoverSeconds,
     waitSeconds,
     pollSeconds = 30,
+    pendingPollSeconds = 60,
     sleep,
     now = Date.now,
     log = () => {},
   }: {
     sha: string
     repository: string
+    discoverSeconds: number
     waitSeconds: number
     pollSeconds?: number
+    pendingPollSeconds?: number
     sleep: (ms: number) => Promise<void>
     now?: () => number
     log?: (line: string) => void
   },
 ): Promise<Judgment> {
-  let deadline = now() + waitSeconds * 1000
+  let start = now()
+  let pending: WorkflowRun | undefined
+  let limitNow = () => (pending ? Math.max(waitSeconds, discoverSeconds) : discoverSeconds)
+  let windowOf = (seconds: number) => `its window of ${waited(seconds)}`
   for (;;) {
-    let judgment = judgeBase(await read(), { sha, repository })
-    if (judgment.verdict !== 'wait') return judgment
-    if (now() + pollSeconds * 1000 > deadline) {
-      let waited = waitSeconds > 0 ? `, after waiting ${Math.round(waitSeconds / 60)} minutes` : ''
-      return { verdict: 'fail', run: judgment.run, message: `${judgment.message}${waited}` }
+    let judgment: Judgment
+    try {
+      judgment = judgeBase(await read(), { sha, repository })
+    } catch (error) {
+      judgment = { verdict: 'wait', message: `The CI runs of ${sha} can't be read: ${errorReason(error)}` }
     }
-    log(`${judgment.message}. Checking again in ${pollSeconds} seconds.`)
-    await sleep(pollSeconds * 1000)
+    let at = now()
+    let run = judgment.run ?? pending
+    let readIn = limitNow()
+    if (readIn > 0 && at > start + readIn * 1000) {
+      return {
+        verdict: 'fail',
+        run,
+        message: `${judgment.message}, an answer that came after ${windowOf(readIn)} ended`,
+      }
+    }
+    if (judgment.verdict !== 'wait') return judgment
+
+    if (judgment.run && isPending(judgment.run)) pending = judgment.run
+    let limit = limitNow()
+    let deadline = start + limit * 1000
+    let window = windowOf(limit)
+    let poll = (pending ? pendingPollSeconds : pollSeconds) * 1000
+    let wake = Math.min(at + poll, deadline - Math.min(finalReadSeconds * 1000, poll))
+    if (wake <= at) {
+      let after = limit > 0 ? `, at the last read of ${window}` : ''
+      return { verdict: 'fail', run, message: `${judgment.message}${after}` }
+    }
+    log(`${judgment.message}. Checking again in ${Math.round(wake - at) / 1000} seconds.`)
+    await sleep(wake - at)
   }
 }

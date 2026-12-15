@@ -6,7 +6,9 @@
  */
 
 import { readCiChecks } from './contracts.ts'
-import { readPages, type WorkflowRun } from './base-proof.ts'
+import { errorReason, readPages, type WorkflowRun } from './base-proof.ts'
+
+export { errorReason }
 
 /** A pull request's CI run, as the Actions API lists it, with the fields the reuse reads. */
 export interface PullRequestRun extends WorkflowRun {
@@ -181,13 +183,6 @@ export function judgeJobs(
     attempt,
     message: `The full CI run ${link} passed all ${expected.length} jobs, CI included.`,
   }
-}
-
-/** An error's own short code or message, never an answer's body. */
-export function errorReason(error: unknown): string {
-  let cause = (error as { cause?: { code?: unknown } })?.cause?.code
-  if (typeof cause === 'string') return cause
-  return error instanceof Error ? error.message : 'an unknown error'
 }
 
 /** Reads each job's latest attempt in a run from the Actions API. */
