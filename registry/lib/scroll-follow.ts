@@ -252,15 +252,15 @@ export function createScrollFollow({
       node.addEventListener(
         'touchstart',
         (event) => {
-          touchY = event.touches.length === 1 ? event.touches[0].clientY : undefined
+          touchY = event.touches.length === 1 ? event.touches[0]?.clientY : undefined
         },
         listen,
       )
       node.addEventListener(
         'touchmove',
         (event) => {
-          if (touchY === undefined || event.touches.length !== 1) return
-          let y = event.touches[0].clientY
+          let y = event.touches.length === 1 ? event.touches[0]?.clientY : undefined
+          if (touchY === undefined || y === undefined) return
           // A finger that moves down drags the content toward its start.
           if (!event.defaultPrevented && y > touchY) reach()
           touchY = y

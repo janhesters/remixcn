@@ -1,0 +1,8 @@
+{
+  "name": "scroll-follow",
+  "type": "registry:lib",
+  "title": "Scroll follow",
+  "description": "Keeps a native scroll surface at its end while content arrives, stops when the reader scrolls toward the start, and follows again at the end or after an explicit jump, announcing each change with a cancelable event.",
+  "registryDependencies": ["@remixcn/licenses", "@remixcn/state"],
+  "files": [{ "path": "registry/lib/scroll-follow.ts", "type": "registry:lib", "target": "@lib/scroll-follow.ts" }]
+}
