@@ -13,6 +13,11 @@
 //   to in the whole window, and Firefox leaves one that shows only under the
 //   header where it is. A press of the pointer moves nothing, so the page stays
 //   still under it.
+// - A control in a box that keeps its place against the window, such as the
+//   sticky outline that scrolls inside itself below the header, is left to the
+//   browser's own focus scroll. Bringing it into view from here would scroll
+//   the window too in WebKit, which moves the article under a keyboard user
+//   who only tabs through the outline.
 
 const headerSelector = '[data-docs-header]'
 
@@ -48,6 +53,15 @@ function ringSpan(element: Element): Span {
   let style = getComputedStyle(element)
   let reach = Math.max(0, (parseFloat(style.outlineOffset) || 0) + (parseFloat(style.outlineWidth) || 0))
   return { top: box.top - reach, bottom: box.bottom + reach }
+}
+
+/** Whether an element sits in a sticky or fixed box inside `within`, which the window's scroll doesn't move. */
+function keepsItsPlace(element: Element, within: Element): boolean {
+  for (let box = element.parentElement; box && box !== within; box = box.parentElement) {
+    let { position } = getComputedStyle(box)
+    if (position === 'sticky' || position === 'fixed') return true
+  }
+  return false
 }
 
 /** Keeps the scroll padding on the header's height, and keyboard focus below the header, while the page shows. */
@@ -87,7 +101,8 @@ export function keepClearOfHeader(document: Document) {
       let header = update()
       let target = event.target
       if (pointer || !header || !(target instanceof Element)) return
-      if (!target.closest(pageSelector) || target.closest(popupSelector)) return
+      let page = target.closest(pageSelector)
+      if (!page || target.closest(popupSelector) || keepsItsPlace(target, page)) return
       let alignment = focusAlignment(ringSpan(target), {
         top: header.getBoundingClientRect().bottom,
         bottom: document.documentElement.clientHeight,
