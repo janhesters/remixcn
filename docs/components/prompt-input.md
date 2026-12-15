@@ -2,7 +2,7 @@
 
 The field people type into to message an agent: a native form around an Input Group with a textarea, an attach button, room for your own controls such as the Model Selector menus, and a send button. Attached files show as Attachment chips above the text, each with a button that removes it. It's an AI Elements pattern, a recipe of RemixCN's Input Group, Attachment, Button and Model Selector, and installs as `@remixcn/prompt-input`.
 
-- Source: `registry/examples/prompt-input.tsx`. Needs `registry/ui/input-group.tsx`, `registry/ui/attachment.tsx`, `registry/ui/button.tsx`, `registry/examples/model-selector.tsx`, `registry/lib/icons.tsx`, `registry/lib/styles.ts` and what they need.
+- Source: `registry/examples/prompt-input.tsx`. Needs `registry/ui/input-group.tsx`, `registry/ui/attachment.tsx`, `registry/ui/button.tsx`, `registry/ui/dropdown-menu.tsx`, `registry/examples/model-selector.tsx`, `registry/lib/icons.tsx`, `registry/lib/styles.ts` and what they need.
 - Examples: `PromptInputExample`, which handles the message in the browser, and `PromptInputForm`, which posts it, in the same file. Run them with `bun run composer-examples` (http://localhost:4523/), and `bun run capture:composer-examples` writes the screenshots in `docs/images/composer/`.
 - Upstream: shadcn/ui's AI Elements [`prompt-input.mdx`](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/prompt-input.mdx), its [docs](https://ui.shadcn.com/docs/ai-elements/base/prompt-input), and the [`prompt-input-demo.tsx`](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/prompt-input-demo.tsx) example.
 
@@ -19,8 +19,9 @@ The field people type into to message an agent: a native form around an Input Gr
 ## Usage
 
 ```tsx
-import { ModelEffortSelector, ModelSelector } from '#remixcn/components/model-selector.tsx'
 import { PromptInput } from '#remixcn/components/prompt-input.tsx'
+// Your model menu, composed as the Model Selector page shows.
+import { ModelMenu } from './model-menu.tsx'
 
 <PromptInput
   accept="image/*,.pdf,.txt"
@@ -28,8 +29,7 @@ import { PromptInput } from '#remixcn/components/prompt-input.tsx'
     sendMessage({ text, files, model: formData.get('model') })
   }}
 >
-  <ModelSelector providers={providers} name="model" />
-  <ModelEffortSelector name="effort" defaultValue="medium" />
+  <ModelMenu />
 </PromptInput>
 ```
 

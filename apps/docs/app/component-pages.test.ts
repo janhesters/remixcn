@@ -609,9 +609,9 @@ describe('the component pages', () => {
     assert.ok(related('ai-message').includes('message'), 'AI Message links no Message')
   })
 
-  it("show Model Selector's two menus as TSX that parses", async () => {
+  it("show Model Selector's menu on the caller's own button and menu, as TSX that parses", async () => {
     let usage = componentPages.find((page) => page.reference!.name === 'model-selector')!.reference!.usage
-    assert.ok(usage.includes('<ModelSelector ') && usage.includes('<ModelEffortSelector '), usage)
+    assert.ok(usage.includes('<button mix={modelSelector.trigger()}>') && usage.includes('mix={menu.radioItem('), usage)
     await format(usage, { filepath: 'usage.tsx' }).catch((error: Error) => {
       throw new Error(`Model Selector's usage doesn't parse: ${error.message.split('\n')[0]}`)
     })

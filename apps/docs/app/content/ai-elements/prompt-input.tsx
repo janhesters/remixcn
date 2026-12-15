@@ -6,8 +6,9 @@ export const page = componentPage({
   name: 'prompt-input',
   keywords: ['composer', 'message field', 'attachments', 'files', 'send', 'textarea', 'chat input', 'ai'],
   usage: `// npx shadcn@latest add @remixcn/prompt-input installs it in your components directory.
-import { ModelEffortSelector, ModelSelector } from '#remixcn/components/model-selector.tsx'
 import { PromptInput } from '#remixcn/components/prompt-input.tsx'
+// Your model menu, composed as the Model Selector page shows.
+import { ModelMenu } from './model-menu.tsx'
 
 <PromptInput
   accept="image/*,.pdf,.txt"
@@ -15,8 +16,7 @@ import { PromptInput } from '#remixcn/components/prompt-input.tsx'
     sendMessage({ text, files, model: formData.get('model') })
   }}
 >
-  <ModelSelector providers={providers} name="model" />
-  <ModelEffortSelector name="effort" defaultValue="medium" />
+  <ModelMenu />
 </PromptInput>`,
   usageNotes: () => (
     <P>
