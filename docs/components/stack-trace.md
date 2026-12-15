@@ -10,12 +10,12 @@ An AI Elements pattern: a tool call that failed, as a row of a [Trace](trace.md)
 
 ```tsx
 // npx shadcn@latest add @remixcn/stack-trace installs it in your components directory.
-import { Trace } from './ui/trace.tsx'
+import { trace } from './ui/trace.tsx'
 import { StackTrace } from './stack-trace.tsx'
 
-<Trace>
+<div mix={trace()}>
   <StackTrace stack={part.errorText} frameHref={(frame) => `vscode://file/${root}/${frame.file}:${frame.line}`} />
-</Trace>
+</div>
 ```
 
 For a tool call that can fail while someone reads it, keep its [Tool](tool.md) row and show the stack inside it, so the row keeps its button, focus and open state when the call fails:
@@ -41,7 +41,7 @@ A failed AI SDK tool part holds only the message unless your server sends the st
 | `stack` | `string` | required | The stack as text. It renders as text, never as markup |
 | `error` | `string` | the lines before the first frame | The error's type and message, such as `String(caught)`, for a stack without them |
 | `frameHref` | `(frame: StackFrame) => string \| undefined` | | Turns your frames into links. A `javascript:`, `data:` or `vbscript:` link renders as text, since stack text can come from anywhere. `isSafeFrameHref` reads the protocol with the URL parser, as the browser does, so control characters before it or tabs inside it change nothing |
-| `defaultOpen`, `open` | `boolean` | closed | Open the frames, as on [TraceCollapsible](trace.md#tracecollapsible) |
+| `defaultOpen`, `open` | `boolean` | closed | Open the frames, as on a [Trace row](trace.md#rows) |
 | `labels` | `Partial<StackTraceLabels>` | `stackTraceLabels` | "Failed" and the framework row's count, such as `(count) => \`${count} Framework-Frames\`` |
 | `icon` | `RemixNode` | a crossed circle | The icon before the error |
 | `mix` | `MixValue` | | Mixins for the row |

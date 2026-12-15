@@ -5,43 +5,35 @@ import { A, Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'trace',
   keywords: ['agent', 'steps', 'tool calls', 'log', 'thinking', 'activity', 'timeline', 'ai'],
-  usage: `import {
-  Trace,
-  TraceCollapsible,
-  TraceCollapsibleContent,
-  TraceCollapsibleTrigger,
-  TraceLine,
-  TraceTitle,
-} from '#remixcn/ui/trace.tsx'
+  usage: `import { collapsible } from '#remixcn/ui/collapsible.tsx'
+import { trace, traceStatusWords } from '#remixcn/ui/trace.tsx'
 
-<Trace>
-  <TraceLine>
-    <TraceTitle>Searched for minimumReleaseAge</TraceTitle>
-  </TraceLine>
-  <TraceCollapsible>
-    <TraceCollapsibleTrigger>
-      <TraceLine status="error">
-        <TraceTitle>Failed to run pnpm --version</TraceTitle>
-      </TraceLine>
-    </TraceCollapsibleTrigger>
-    <TraceCollapsibleContent>command not found: pnpm</TraceCollapsibleContent>
-  </TraceCollapsible>
-</Trace>`,
+<div mix={trace({ announce: true })}>
+  <span mix={trace.line()}>
+    <span mix={trace.title()}>Searched for minimumReleaseAge</span>
+  </span>
+  <collapsible.Context id="pnpm-version">
+    <div>
+      <button mix={[trace.trigger(), collapsible.trigger()]}>
+        <span mix={trace.line({ status: 'error' })}>
+          <span mix={trace.title()}>Failed to run pnpm --version</span>
+          <span mix={trace.status()}>{traceStatusWords('error')}</span>
+        </span>
+      </button>
+      <div mix={[trace.content(), collapsible.panel()]}>command not found: pnpm</div>
+    </div>
+  </collapsible.Context>
+</div>`,
   usageNotes: () => (
-    <>
-      <P>
-        A trace lists the steps an agent takes, such as calling a tool, reading a file or thinking. A{' '}
-        <Code>TraceLine</Code> holds icons, a title and a description, and is always text. To make a line do something,
-        wrap it: in a <Code>TraceCollapsible</Code> to expand it, in an <Code>{'<a href>'}</Code> to link it, or in a{' '}
-        button with <A to="docs/components/dialog/">dialog.trigger()</A>, for a dialog or a sheet, or{' '}
-        <A to="docs/components/drawer/">drawer.trigger()</A> to open more.
-      </P>
-      <P>
-        Use Trace for the steps, <A to="docs/components/message/">Message</A> for the reply, and{' '}
-        <A to="docs/components/marker/">Marker</A> for notes between turns. The AI Elements patterns built on Trace,
-        such as Plan and Tool, have pages of their own.
-      </P>
-    </>
+    <P>
+      A trace lists the steps an agent takes. You render each element and give it a role: <Code>trace()</Code> on the
+      list, <Code>trace.line()</Code> on a line, and <Code>trace.icon()</Code>, <Code>trace.title()</Code>,{' '}
+      <Code>trace.description()</Code> and <Code>trace.status()</Code> on its parts. A line is text. To make it do
+      something, wrap it in a row's trigger, beside its panel in a <Code>collapsible.Context</Code>, in an{' '}
+      <Code>{'<a href>'}</Code>, or in a <A to="docs/components/dialog/">dialog.trigger()</A> or{' '}
+      <A to="docs/components/drawer/">drawer.trigger()</A> button. The AI Elements patterns, such as Plan and Tool,
+      build on it.
+    </P>
   ),
   examples: {
     // Base UI's order, for the demos it shows too.
@@ -87,12 +79,13 @@ export const page = componentPage({
   accessibility: () => (
     <List>
       <li>
-        <Code>TraceCollapsibleTrigger</Code> is a native button with <Code>aria-expanded</Code> and a chevron.
+        A row's trigger is your native button, with <Code>aria-expanded</Code> and <Code>aria-controls</Code> from{' '}
+        <Code>collapsible.trigger()</Code>, and a chevron that <Code>trace.trigger()</Code> draws.
       </li>
       <li>
         Colors and the shimmer show a status, and hidden words after the title, such as “in progress” or “failed”, say
-        it when someone reads the line. A change of status isn't read aloud by default, so a busy list doesn't talk over
-        everything else; put a summary in a status of your own where it matters.
+        it when someone reads the line. With <Code>trace({'{ announce: true }'})</Code>, the list reads each line whose
+        status changes through a polite live region it adds in the browser.
       </li>
       <li>
         For a link to another site, add an arrow icon and hidden “(opens in a new tab)” text inside the title, as the
@@ -102,9 +95,10 @@ export const page = componentPage({
   ),
   withoutJavaScript: () => (
     <P>
-      The lines, icons, titles and descriptions only render. Before the script runs, each expandable row shows as it
-      starts, open or closed, and its trigger does nothing; hydration keeps that state. A link row is a native link, so
-      it works at once.
+      The lines, icons, titles, descriptions and status words are in the server's HTML, and so is the detail of a closed
+      row, hidden. Before the script runs, each expandable row shows as it starts, open or closed, and its trigger is a{' '}
+      <Code>type="button"</Code> that does nothing; hydration keeps that state. A link row is a native link, so it works
+      at once.
     </P>
   ),
   edgeCases: () => (
@@ -114,8 +108,9 @@ export const page = componentPage({
         <Code>open={'{choice ?? running}'}</Code>, as the Thinking example does.
       </li>
       <li>
-        Nested rows each toggle only themselves. A row's change event bubbles through the rows around it, so check{' '}
-        <Code>event.target === event.currentTarget</Code>.
+        Nested rows each toggle only themselves. A row's <Code>onCollapsibleChange()</Code> event bubbles from its
+        trigger or panel through the rows around it, so a listener on the row's element checks that the event's target
+        is one of its own children.
       </li>
     </List>
   ),

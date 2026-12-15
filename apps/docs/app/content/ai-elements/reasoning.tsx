@@ -7,16 +7,16 @@ export const page = componentPage({
   keywords: ['thinking', 'thought', 'duration', 'stream', 'trace', 'ai'],
   usage: `// npx shadcn@latest add @remixcn/reasoning installs it in your components directory.
 import { Reasoning, ReasoningContent, ReasoningTrigger } from '#remixcn/components/reasoning.tsx'
-import { Trace } from '#remixcn/ui/trace.tsx'
+import { trace } from '#remixcn/ui/trace.tsx'
 
-<Trace>
+<div mix={trace()}>
   {parts.map((part, index) => (
     <Reasoning key={index} streaming={part.streaming} duration={part.seconds}>
       <ReasoningTrigger />
       <ReasoningContent>{part.text}</ReasoningContent>
     </Reasoning>
   ))}
-</Trace>`,
+</div>`,
   usageNotes: () => (
     <P>
       The model's thinking as one row of a <A to="docs/components/trace/">Trace</A>: “Thinking” while it streams, then

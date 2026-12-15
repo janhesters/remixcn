@@ -7,9 +7,9 @@ export const page = componentPage({
   keywords: ['command', 'shell', 'output', 'exit code', 'stream', 'logs', 'trace', 'ai'],
   usage: `// npx shadcn@latest add @remixcn/terminal installs it in your components directory.
 import { Terminal } from '#remixcn/components/terminal.tsx'
-import { Trace } from '#remixcn/ui/trace.tsx'
+import { trace } from '#remixcn/ui/trace.tsx'
 
-<Trace announce>
+<div mix={trace({ announce: true })}>
   {commands.map((command) => (
     <Terminal
       key={command.id}
@@ -20,7 +20,7 @@ import { Trace } from '#remixcn/ui/trace.tsx'
       error={command.toolError}
     />
   ))}
-</Trace>`,
+</div>`,
   usageNotes: () => (
     <P>
       A command an agent ran, as a row of a <A to="docs/components/trace/">Trace</A> that opens its output. Pass the

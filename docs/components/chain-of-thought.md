@@ -11,9 +11,9 @@ A summary row, such as "Researched in 3 steps", that opens into the steps an age
 ```tsx
 // npx shadcn@latest add @remixcn/chain-of-thought installs it in your components directory.
 import { ChainOfThought, ChainOfThoughtContent, ChainOfThoughtHeader, ChainOfThoughtStep } from './chain-of-thought.tsx'
-import { Trace } from './ui/trace.tsx'
+import { trace } from './ui/trace.tsx'
 
-<Trace>
+<div mix={trace()}>
   <ChainOfThought status={running ? 'running' : failed > 0 ? 'error' : undefined}>
     <ChainOfThoughtHeader>{running ? 'Researching' : `Researched in ${steps.length} steps`}</ChainOfThoughtHeader>
     <ChainOfThoughtContent>
@@ -24,7 +24,7 @@ import { Trace } from './ui/trace.tsx'
       ))}
     </ChainOfThoughtContent>
   </ChainOfThought>
-</Trace>
+</div>
 ```
 
 The parts run in the browser inside your client entry, which owns the stream: render them again with the new steps as each one arrives. Before the script runs, and on a page that only renders on the server, they show the state they start in.
@@ -33,10 +33,10 @@ The parts run in the browser inside your client entry, which owns the stream: re
 
 | Part | Renders | Props |
 | --- | --- | --- |
-| `ChainOfThought` | The summary row: a `TraceCollapsible` once it has steps, a plain wrapper before | `status` (`'running' \| 'error' \| 'pending'`, or none when done), `open`, `defaultOpen`, `onOpenChange(open)` |
-| `ChainOfThoughtHeader` | The summary's line, in a `TraceCollapsibleTrigger` once there are steps | children (the title), `icon`, `description` |
-| `ChainOfThoughtContent` | A `TraceCollapsibleContent`, which stays in the document while closed, and a `Trace` for the steps | `TraceCollapsibleContent`'s props |
-| `ChainOfThoughtStep` | A `TraceLine`; a link with `href`; a row that opens with children | `label`, `status`, `description`, `icon`, `href`, `defaultOpen`, children (the detail) |
+| `ChainOfThought` | The summary row: a Trace row in a `collapsible.Context` once it has steps, a plain wrapper before | `status` (`'running' \| 'error' \| 'pending'`, or none when done), `open`, `defaultOpen`, `onOpenChange(open)` |
+| `ChainOfThoughtHeader` | The summary's line, in a button with `trace.trigger()` once there are steps | children (the title), `icon`, `description` |
+| `ChainOfThoughtContent` | A panel with `trace.content()`, which stays in the document while closed, and a list with `trace()` for the steps | `div` props and `collapsible.panel()`'s options |
+| `ChainOfThoughtStep` | A `trace.line()`; a link with `href`; a row that opens with children | `label`, `status`, `description`, `icon`, `href`, `defaultOpen`, children (the detail) |
 | `ChainOfThoughtSearchResults` | A wrapping row for results | `div` props |
 | `ChainOfThoughtSearchResult` | A `<span>` with `badge({ variant: 'secondary' })` | `span` props and `variant` |
 | `ChainOfThoughtImage` | A `figure` with a muted frame and a `figcaption` | `caption`, children (an `img` or `svg`) |
@@ -50,7 +50,7 @@ Write each label in the tense of its status: "Searching the web" while it runs, 
 - **Nothing to open.** While `ChainOfThoughtContent` holds no steps, the summary is a plain line, not a button. It becomes a button once the first step arrives.
 - **Steps keep their state.** The steps stay in the document, hidden, while the summary is closed, so a step the reader opened is still open when the summary opens again. A step with detail opens and closes on its own, and its state survives new steps arriving.
 - **Status.** A status adds color, motion and hidden words to its line, such as "(in progress)" or "(failed)", as Trace does. Icons are hidden from assistive technology.
-- **Announcements.** Wrap the summary in `<Trace announce>` to announce each step's change of status through a polite live region.
+- **Announcements.** Wrap the summary in a list with `trace({ announce: true })` to announce each step's change of status through a polite live region.
 - **Keyboard.** Each summary and step with detail is a native button: Tab reaches it, Enter and Space open and close it. A link step is a native link. Plain lines aren't tab stops.
 - **Without JavaScript.** The rows show their first state, and their buttons do nothing.
 

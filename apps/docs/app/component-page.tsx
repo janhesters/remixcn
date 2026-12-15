@@ -224,7 +224,7 @@ function joinCode(names: string[]): RemixNode[] {
   ])
 }
 
-/** The part a props type belongs to, such as `TraceCollapsibleTrigger` for `TraceCollapsibleTriggerProps`. */
+/** The part a props type belongs to, such as `StackTraceDetail` for `StackTraceDetailProps`. */
 function partOfProps(type: string): string {
   return type.replace(/<.*$/s, '').replace(/Props$/, '')
 }

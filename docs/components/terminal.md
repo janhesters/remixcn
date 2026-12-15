@@ -10,10 +10,10 @@ A shell command an agent runs, such as a lint, a test run or a build, as a Trace
 
 ```tsx
 // npx shadcn@latest add @remixcn/terminal installs it in your components directory.
-import { Trace } from './ui/trace.tsx'
+import { trace } from './ui/trace.tsx'
 import { Terminal } from './terminal.tsx'
 
-<Trace announce>
+<div mix={trace({ announce: true })}>
   {commands.map((command) => (
     <Terminal
       key={command.id}
@@ -24,16 +24,16 @@ import { Terminal } from './terminal.tsx'
       error={command.toolError}
     />
   ))}
-</Trace>
+</div>
 ```
 
 `Terminal` and `TerminalOutput` run in the browser inside your client entry, where you read the streamed output. Pass the whole output so far on each render: the row reads it from its props. Before the entry runs, and on a page that renders only on the server, the row shows its first state as text.
 
 ```text
-TraceCollapsible (data-terminal: the state)
-├── TraceCollapsibleTrigger
-│   └── TraceLine (status) > TraceIcon, TraceTitle
-└── TraceCollapsibleContent
+collapsible.Context > <div> (data-terminal: the state)
+├── <button mix={[trace.trigger(), collapsible.trigger()]}>
+│   └── trace.line({ status }) > trace.icon(), trace.title(), trace.status()
+└── <div mix={[trace.content(), collapsible.panel()]}>
     └── TerminalOutput: a small code block, `codeBlock({ size: 'sm' })`, or plain text when there's no output
 ```
 
@@ -66,7 +66,7 @@ A failure to run shows the tool's `error` in place of the output, and its line a
 | `onOpenChange` | `(open: boolean) => void` | | Called when the reader opens or closes it |
 | `emptyLabel` | `string` | | As in `TerminalOutput` |
 
-Other props reach the `TraceCollapsible`. The reader's choice holds for the rest of the run; a new run (`running` turning true again) starts from `defaultOpen` again. An `onCollapsibleChange()` listener that calls `preventDefault()`, in `mix` or on any ancestor, keeps the row as it is, without calling `onOpenChange`: the row decides once the event has reached every listener.
+`id` and `disabled` reach the row's `collapsible.Context`, and other props its `<div>`. The reader's choice holds for the rest of the run; a new run (`running` turning true again) starts from `defaultOpen` again. An `onCollapsibleChange()` listener that calls `preventDefault()`, in `mix` or on any ancestor, keeps the row as it is, without calling `onOpenChange`: the row decides once the event has reached every listener.
 
 ### `TerminalOutput`
 

@@ -8,15 +8,15 @@ export const page = componentPage({
   usage: `// npx shadcn@latest add @remixcn/test-results installs it in your components directory.
 import { TestResults } from '#remixcn/components/test-results.tsx'
 import type { TestSuiteResult } from '#remixcn/components/test-results.tsx'
-import { Trace } from '#remixcn/ui/trace.tsx'
+import { trace } from '#remixcn/ui/trace.tsx'
 
 let suites: TestSuiteResult[] = [
   { name: 'cart.test.ts', tests: [{ name: 'adds an item', status: 'passed' }] },
 ]
 
-<Trace announce>
+<div mix={trace({ announce: true })}>
   <TestResults command="pnpm test checkout" running={running} suites={running ? undefined : suites} />
-</Trace>`,
+</div>`,
   usageNotes: () => (
     <P>
       A test run an agent started, as one row of a <A to="docs/components/trace/">Trace</A> from its start to its

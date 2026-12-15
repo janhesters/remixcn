@@ -7,11 +7,11 @@ export const page = componentPage({
   keywords: ['error', 'stack', 'frames', 'exception', 'debug', 'tool call', 'ai'],
   usage: `// npx shadcn@latest add @remixcn/stack-trace installs it in your components directory.
 import { StackTrace } from '#remixcn/components/stack-trace.tsx'
-import { Trace } from '#remixcn/ui/trace.tsx'
+import { trace } from '#remixcn/ui/trace.tsx'
 
-<Trace>
+<div mix={trace()}>
   <StackTrace stack={part.errorText} frameHref={(frame) => \`vscode://file/\${root}/\${frame.file}:\${frame.line}\`} />
-</Trace>`,
+</div>`,
   usageNotes: () => (
     <>
       <P>

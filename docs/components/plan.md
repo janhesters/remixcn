@@ -11,9 +11,9 @@ The steps an agent plans to take, and how far it got: a row such as "Plan: migra
 ```tsx
 // npx shadcn@latest add @remixcn/plan installs it in your components directory.
 import { Plan, PlanContent, PlanDescription, PlanHeader, planProgress, PlanStep, PlanTitle } from './plan.tsx'
-import { Trace } from './ui/trace.tsx'
+import { trace } from './ui/trace.tsx'
 
-<Trace>
+<div mix={trace()}>
   <Plan streaming={streaming} defaultOpen>
     <PlanHeader>
       <PlanTitle>{plan.title}</PlanTitle>
@@ -27,7 +27,7 @@ import { Trace } from './ui/trace.tsx'
       ))}
     </PlanContent>
   </Plan>
-</Trace>
+</div>
 ```
 
 Stream the plan as one piece of data that you replace as it changes, as the AI SDK does with a data part that keeps its `id`, and render the parts again. They run in the browser inside your client entry. Before the script runs, and on a page that only renders on the server, they show the state they start in.
@@ -36,14 +36,14 @@ Stream the plan as one piece of data that you replace as it changes, as the AI S
 
 | Part | Renders | Props |
 | --- | --- | --- |
-| `Plan` | The row: a `TraceCollapsible` once it has steps, a plain wrapper before | `streaming`, `open`, `defaultOpen`, `onOpenChange(open)` |
-| `PlanHeader` | A route icon and its children in a `TraceLine`, in a `TraceCollapsibleTrigger` once there are steps; its `PlanAction` children after the trigger | `icon`; other props reach the trigger |
-| `PlanTitle` | A `TraceTitle` | `span` props |
-| `PlanDescription` | A `TraceDescription`, such as "2 of 4 done" | `span` props |
+| `Plan` | The row: a Trace row in a `collapsible.Context` once it has steps, a plain wrapper before | `streaming`, `open`, `defaultOpen`, `onOpenChange(open)` |
+| `PlanHeader` | A route icon and its children in a `trace.line()`, in a button with `trace.trigger()` once there are steps; its `PlanAction` children after the trigger | `icon`; other props reach the trigger |
+| `PlanTitle` | A span with `trace.title()` | `span` props |
+| `PlanDescription` | A span with `trace.description()`, such as "2 of 4 done" | `span` props |
 | `PlanAction` | A row of buttons beside the header's trigger | `div` props |
 | `PlanTrigger` | Its children only, since the whole line opens the plan | children |
-| `PlanContent` | A `TraceCollapsibleContent` with a `Trace`; a description may go above the steps | `TraceCollapsibleContent`'s props |
-| `PlanStep` | A `TraceLine` with a check, a dot or a circle | `status`: `'done' \| 'running' \| 'pending'` |
+| `PlanContent` | A panel with `trace.content()` and a list with `trace()`; a description may go above the steps | `div` props and `collapsible.panel()`'s options |
+| `PlanStep` | A `trace.line()` with a check, a dot or a circle | `status`: `'done' \| 'running' \| 'pending'` |
 | `PlanFooter` | A row under the steps | `div` props |
 | `planProgress` | "2 of 4 done" | the steps |
 

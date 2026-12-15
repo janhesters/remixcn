@@ -10,14 +10,14 @@ An AI Elements pattern: one tool call the agent makes, such as running a command
 
 ```tsx
 // npx shadcn@latest add @remixcn/tool installs it in your components directory.
-import { Trace } from './ui/trace.tsx'
+import { trace } from './ui/trace.tsx'
 import { Tool } from './tool.tsx'
 
-<Trace>
+<div mix={trace()}>
   {calls.map((part) => (
     <Tool key={part.id} part={part} streaming={streaming} />
   ))}
-</Trace>
+</div>
 ```
 
 `Tool` reads no AI SDK types. Map each tool part to a `ToolPart`: its id, its state, the action in a few words, and its input, output or error as text.
@@ -34,7 +34,7 @@ let part: ToolPart = {
 }
 ```
 
-The row is a `TraceLine` while there's nothing to show, and a `TraceCollapsible` once there is: the input, then the result or the error, each in a small [Code Block](code-block.md). A row that holds both labels them. Give the input from the start, and the row keeps its shape while the call runs, so `<Trace announce>` reads the change from running to done.
+The row is a `trace.line()` while there's nothing to show, and a [Trace row](trace.md#rows) once there is: the input, then the result or the error, each in a small [Code Block](code-block.md). A row that holds both labels them. Give the input from the start, and the row keeps its shape while the call runs, so `trace({ announce: true })` reads the change from running to done.
 
 ## States
 
@@ -66,7 +66,7 @@ Assistive technology hears the status after the title, such as "Failed to run pn
 | `labels` | `Partial<ToolLabels>` | `toolLabels` | The labels above the input and the result or error |
 | `icon` | `RemixNode` | `<ToolIcon />` | The icon before the title |
 | `error` | `RemixNode` | | Shows in place of the error's Code Block once the call fails, such as `<StackTraceDetail stack={part.errorText} />` from [Stack Trace](stack-trace.md). The row keeps its button, focus and open state |
-| `defaultOpen`, `open` | `boolean` | closed | Open the row, as on [TraceCollapsible](trace.md#tracecollapsible). Listen with `onCollapsibleChange()` to follow the reader |
+| `defaultOpen`, `open` | `boolean` | closed | Open the row, as on a [Trace row](trace.md#rows). Listen with `onCollapsibleChange()` to follow the reader |
 | `mix` | `MixValue` | | Mixins for the row |
 
 ### `ToolPart`
@@ -97,4 +97,4 @@ Rows render on the server. A row opens once the browser runs it inside your clie
 
 - A row is a native button with `aria-expanded`, named by its title and status. A plain line is text, not a tab stop.
 - Each Code Block scrolls by keyboard.
-- `<Trace announce>` reads each finished call once.
+- `trace({ announce: true })` reads each finished call once.
