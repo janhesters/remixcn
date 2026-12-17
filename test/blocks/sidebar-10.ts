@@ -24,6 +24,28 @@ export default {
       },
     },
     {
+      title: 'opens the page actions of Sidebar 10 from their button without JavaScript, and closes them with Escape',
+      async run(t, { open }) {
+        let page = await open(t, '/sidebar-10', { javaScript: false })
+        let actions = page.getByRole('button', { name: 'Page actions' })
+        let popover = page.getByLabel('Page actions').and(page.locator('[popover]'))
+        let target = await actions.getAttribute('popovertarget')
+        assert.ok(target, 'the server renders the button with popovertarget')
+        assert.equal(await popover.getAttribute('id'), target, 'popovertarget names the page actions')
+        assert.equal(await popover.evaluate((node) => node.matches(':popover-open')), false, 'it starts closed')
+
+        await actions.click()
+        await popover.waitFor()
+        assert.ok(await popover.evaluate((node) => node.matches(':popover-open')))
+        assert.ok(await popover.getByRole('button', { name: 'Customize Page' }).isVisible())
+        assert.ok(await popover.getByRole('button', { name: 'Export' }).count())
+
+        await page.keyboard.press('Escape')
+        await popover.waitFor({ state: 'hidden' })
+        assert.equal(await popover.evaluate((node) => node.matches(':popover-open')), false)
+      },
+    },
+    {
       title: "keeps Sidebar 10's pages on one line and its team menu as shadcn's block has them",
       async run(t, { open }) {
         let page = await open(t, '/sidebar-10')
