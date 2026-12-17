@@ -37,7 +37,7 @@ const cardRule = css({
   color: 'var(--card-foreground)',
   fontSize: 'var(--text-sm)',
   lineHeight: 'var(--text-sm--line-height)',
-  '&[data-size="sm"]': { '--card-spacing': space(3) },
+  '&:where([data-size="sm"])': { '--card-spacing': space(3) },
   // The footer reaches the card's bottom edge.
   '&:has(> [data-slot="card-footer"])': { paddingBlockEnd: 0 },
   // An image that starts the card reaches its top edge.
@@ -67,7 +67,7 @@ const headerRule = css({
   containerName: 'card-header',
   '&:has([data-slot="card-action"])': { gridTemplateColumns: 'minmax(0, 1fr) auto' },
   '&:has([data-slot="card-description"])': { gridTemplateRows: 'auto auto' },
-  '&[data-border]': { paddingBlockEnd: cardSpacing, borderBlockEnd: '1px solid var(--border)' },
+  '&:where([data-border])': { paddingBlockEnd: cardSpacing, borderBlockEnd: '1px solid var(--border)' },
 })
 
 /**

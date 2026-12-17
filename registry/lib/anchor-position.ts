@@ -927,8 +927,9 @@ export const anchorPosition: MixinFactory<HTMLElement, [options: AnchorPositionO
         return
       }
       running?.resume()
-      let anchor = typeof options.anchor === 'function' ? options.anchor() : options.anchor
-      let active = host !== null && anchor !== null && options.open !== false
+      // A popup that left asks for no anchor: its owner's Context may be gone before it hears so.
+      let anchor = host && (typeof options.anchor === 'function' ? options.anchor() : options.anchor)
+      let active = anchor !== null && options.open !== false
       if (running && (!active || !sameAnchor(started!.anchor, anchor) || !samePlacement(started!.options, options))) {
         running.stop()
         running = null

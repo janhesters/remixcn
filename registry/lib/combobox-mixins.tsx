@@ -34,8 +34,8 @@ import {
   readText,
 } from '#remixcn/lib/select-mixins.tsx'
 import type { CollisionAvoidance, ControlProps } from '#remixcn/lib/select-mixins.tsx'
-import { controllable, createRegistry, defineChangeEvent, registerPart } from '#remixcn/lib/state.ts'
-import type { ChangeEventOf, Registry } from '#remixcn/lib/state.ts'
+import { controllable, createRegistry, defineChangeEvent, readContext, registerPart } from '#remixcn/lib/state.ts'
+import type { ChangeEventOf, ContextReader, Registry } from '#remixcn/lib/state.ts'
 import {
   buttonGroupItem,
   fieldItem,
@@ -494,12 +494,8 @@ interface ComboboxState {
 
 const onServer = typeof document === 'undefined'
 
-interface ContextReader {
-  readonly context: { get(component: any): unknown }
-}
-
 function getCombobox(handle: ContextReader, part: string): ComboboxState {
-  let state = handle.context.get(ComboboxContext) as ComboboxState | undefined
+  let state = readContext<ComboboxState>(handle, ComboboxContext)
   if (!state) throw new Error(`${part} must sit inside combobox.Context`)
   return state
 }

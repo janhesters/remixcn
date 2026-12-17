@@ -297,7 +297,13 @@ const music = [
   },
 ]
 
-const clampStyles = css({ display: '-webkit-box', WebkitLineClamp: 1, WebkitBoxOrient: 'vertical', overflow: 'hidden' })
+const clampStyles = css({
+  display: '-webkit-box',
+  '--line-clamp': '1',
+  WebkitLineClamp: 'var(--line-clamp)',
+  WebkitBoxOrient: 'vertical',
+  overflow: 'hidden',
+})
 const mutedStyles = css({ color: 'var(--muted-foreground)' })
 const durationStyles = css({ flex: 'none', textAlign: 'center' })
 const songGroupStyles = css({ gap: space(4) })

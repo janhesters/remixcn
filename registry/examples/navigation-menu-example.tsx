@@ -114,7 +114,8 @@ const clampStyles = css({
   overflow: 'hidden',
   color: 'var(--muted-foreground)',
   WebkitBoxOrient: 'vertical',
-  WebkitLineClamp: 2,
+  '--line-clamp': '2',
+  WebkitLineClamp: 'var(--line-clamp)',
 })
 
 export function CircleDashedIcon(handle: Handle<IconProps>) {

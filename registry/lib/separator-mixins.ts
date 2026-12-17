@@ -19,8 +19,8 @@ const separatorRule = css({
   flexShrink: 0,
   margin: 0,
   border: 0,
-  '&[data-orientation="horizontal"]': { width: '100%', height: 0, borderBlockStart: '1px solid var(--border)' },
-  '&[data-orientation="vertical"]': {
+  '&:where([data-orientation="horizontal"])': { width: '100%', height: 0, borderBlockStart: '1px solid var(--border)' },
+  '&:where([data-orientation="vertical"])': {
     width: 0,
     height: 'auto',
     alignSelf: 'stretch',

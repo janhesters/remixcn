@@ -59,8 +59,8 @@ const bubbleRule = css({
   width: 'fit-content',
   minWidth: 0,
   maxWidth: '80%',
-  '&[data-variant="ghost"]': { maxWidth: '100%' },
-  '&[data-align="end"]': { alignSelf: 'flex-end' },
+  '&:where([data-variant="ghost"])': { maxWidth: '100%' },
+  '&:where([data-align="end"])': { alignSelf: 'flex-end' },
   [endOfMessage]: { alignSelf: 'flex-end' },
 })
 
@@ -176,10 +176,10 @@ const reactionsRule = css({
   fontSize: 'var(--text-sm)',
   lineHeight: 'var(--text-sm--line-height)',
   '&:has(button)': { padding: 0 },
-  '&[data-side="top"]': { insetBlockStart: 0, translate: '0 -75%' },
-  '&[data-side="bottom"]': { insetBlockEnd: 0, translate: '0 75%' },
-  '&[data-align="start"]': { insetInlineStart: space(3) },
-  '&[data-align="end"]': { insetInlineEnd: space(3) },
+  '&:where([data-side="top"])': { insetBlockStart: 0, translate: '0 -75%' },
+  '&:where([data-side="bottom"])': { insetBlockEnd: 0, translate: '0 75%' },
+  '&:where([data-align="start"])': { insetInlineStart: space(3) },
+  '&:where([data-align="end"])': { insetInlineEnd: space(3) },
 })
 
 /** The look behind `bubble.reactions()`: a row that overlaps an edge of its bubble. */

@@ -41,7 +41,8 @@ const styles = {
     display: '-webkit-box',
     overflow: 'hidden',
     WebkitBoxOrient: 'vertical',
-    WebkitLineClamp: 1,
+    '--line-clamp': '1',
+    WebkitLineClamp: 'var(--line-clamp)',
   }),
   body: css({
     display: 'flex',

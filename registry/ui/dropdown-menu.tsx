@@ -1143,7 +1143,7 @@ const itemBase = mergeStyles(
     outline: 'none',
     '&:focus, &[data-popup-open]': { backgroundColor: 'var(--accent)', color: 'var(--accent-foreground)' },
     '& svg': { flexShrink: 0, width: '1rem', height: '1rem', pointerEvents: 'none' },
-    '&[data-inset]': { paddingInlineStart: space(7) },
+    '&:where([data-inset])': { paddingInlineStart: space(7) },
   },
   // The background alone is too faint to find from the keyboard, so the shared ring marks keyboard focus too.
   focusRing(),
@@ -1454,7 +1454,7 @@ const labelStyles = css({
   fontWeight: 500,
   color: 'var(--muted-foreground)',
   overflowWrap: 'break-word',
-  '&[data-inset]': { paddingInlineStart: space(7) },
+  '&:where([data-inset])': { paddingInlineStart: space(7) },
 })
 
 export interface MenuLabelOptions {

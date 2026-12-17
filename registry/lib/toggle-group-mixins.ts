@@ -162,7 +162,7 @@ const rootRule = css({
   maxWidth: '100%',
   gap: 'calc(var(--spacing) * var(--gap))',
   borderRadius: keptRadius('md', 'var(--radius-lg)'),
-  '&[data-orientation="vertical"]': { flexDirection: 'column', flexWrap: 'nowrap', alignItems: 'stretch' },
+  '&:where([data-orientation="vertical"])': { flexDirection: 'column', flexWrap: 'nowrap', alignItems: 'stretch' },
   '&[data-spacing="0"][data-variant="outline"]': { boxShadow: 'var(--shadow-xs)' },
 })
 

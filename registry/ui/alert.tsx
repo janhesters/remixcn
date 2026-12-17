@@ -69,7 +69,7 @@ const alertRule = css({
     color: 'currentColor',
     translate: '0 0.125rem',
   },
-  '&[data-variant="destructive"]': { color: 'var(--destructive)' },
+  '&:where([data-variant="destructive"])': { color: 'var(--destructive)' },
 })
 
 /**

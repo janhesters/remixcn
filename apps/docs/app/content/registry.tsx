@@ -187,7 +187,7 @@ export const page: DocsPage = {
         </List>
         <H3 id="remix-versions">Remix versions</H3>
         <P>
-          Each item's <Code>meta</Code> names the Remix version RemixCN tests it with, now 3.4.0, and installs into any
+          Each item's <Code>meta</Code> names the Remix version RemixCN tests it with, now 3.5.0, and installs into any
           Remix 3 app. Remix 3.4.0 added <Code>Portal</Code>, which renders part of a component somewhere else in the
           same document while it keeps the context of the parts around it. Popover, Hover Card, Tooltip, Select,
           Combobox, Dropdown Menu, Context Menu, Menubar and Navigation Menu show their popups through it, and Dialog,

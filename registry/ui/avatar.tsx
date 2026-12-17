@@ -56,8 +56,8 @@ const avatarRule = css({
   height: space(8),
   borderRadius: '9999px',
   userSelect: 'none',
-  '&[data-size="sm"]': { width: space(6), height: space(6) },
-  '&[data-size="lg"]': { width: space(10), height: space(10) },
+  '&:where([data-size="sm"])': { width: space(6), height: space(6) },
+  '&:where([data-size="lg"])': { width: space(10), height: space(10) },
   // A faint edge, so a light photo keeps its shape on a light page. A border
   // instead of shadcn's blend mode, so it follows data-theme and forced colors.
   '&::after': {

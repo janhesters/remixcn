@@ -118,7 +118,7 @@ export const page: DocsPage = {
     <>
       <Callout id="what-you-need" label="What you need">
         A Remix 3 app, such as one from <Code>npx remix new</Code>, and Node 24.3 or later. RemixCN is built and tested
-        with <Code>remix@3.4.0</Code>, and installs into earlier Remix 3 releases too. Nothing else: the components
+        with <Code>remix@3.5.0</Code>, and installs into earlier Remix 3 releases too. Nothing else: the components
         import only <Code>remix/component</Code> and each other, so <Code>remix</Code> stays your only runtime
         dependency.
       </Callout>

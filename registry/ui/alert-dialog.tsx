@@ -49,7 +49,7 @@ const contentRule = css(
   mergeStyles(centeredDialogStyles, {
     maxWidth: 'min(20rem, calc(100% - 2rem))',
     '--dialog-title-line-height': 'var(--text-base--line-height)',
-    ...under(sm, { '&[data-size="default"]': { maxWidth: 'min(24rem, calc(100% - 2rem))' } }),
+    ...under(sm, { '&:where([data-size="default"])': { maxWidth: 'min(24rem, calc(100% - 2rem))' } }),
   }),
 )
 

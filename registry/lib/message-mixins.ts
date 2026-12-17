@@ -37,7 +37,7 @@ const messageRule = css({
   fontSize: 'var(--text-sm)',
   lineHeight: 'var(--text-sm--line-height)',
   // Reverses the inline order, so the avatar sits at the end, also in right-to-left text.
-  '&[data-align="end"]': { flexDirection: 'row-reverse' },
+  '&:where([data-align="end"])': { flexDirection: 'row-reverse' },
 })
 
 const avatarRule = css({

@@ -916,7 +916,7 @@ const groupRule = css({
   width: '100%',
   height: '100%',
   overflow: 'hidden',
-  '&[data-direction="vertical"]': { flexDirection: 'column' },
+  '&:where([data-direction="vertical"])': { flexDirection: 'column' },
   '&[data-dragging]': { userSelect: 'none', WebkitUserSelect: 'none' },
   '&[data-dragging][data-direction="horizontal"]': { cursor: 'col-resize' },
   '&[data-dragging][data-direction="vertical"]': { cursor: 'row-resize' },

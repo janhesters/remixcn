@@ -68,7 +68,10 @@ const selectRule = css(
       fontSize: 'var(--text-sm)',
       lineHeight: 'var(--text-sm--line-height)',
       userSelect: 'none',
-      '&[data-size="sm"]': { minHeight: space(8), borderRadius: keptRadius('md', 'min(var(--radius-md), 10px)') },
+      '&:where([data-size="sm"])': {
+        minHeight: space(8),
+        borderRadius: keptRadius('md', 'min(var(--radius-md), 10px)'),
+      },
       '&:hover:not(:disabled)': {
         backgroundColor: 'light-dark(transparent, color-mix(in oklab, var(--input) 50%, transparent))',
       },

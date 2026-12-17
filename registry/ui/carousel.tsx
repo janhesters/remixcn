@@ -7,8 +7,8 @@ import type { Handle, MixInput, RemixElement, RemixNode } from 'remix/component'
 
 import { drag, dragCancelType, dragEndType, dragMoveType, dragStartType } from '#remixcn/lib/gesture.ts'
 import type { PointerDragEvent } from '#remixcn/lib/gesture.ts'
-import { createRegistry, defineChangeEvent, registerPart } from '#remixcn/lib/state.ts'
-import type { ChangeEventOf, Registry } from '#remixcn/lib/state.ts'
+import { createRegistry, defineChangeEvent, readContext, registerPart } from '#remixcn/lib/state.ts'
+import type { ChangeEventOf, ContextReader, Registry } from '#remixcn/lib/state.ts'
 import { mergeStyles, mirrorInRtl } from '#remixcn/lib/styles.ts'
 
 // A carousel is a native scroll container with CSS scroll snapping, so it
@@ -220,13 +220,9 @@ interface CarouselInternals extends CarouselState {
 
 const internals = new WeakMap<CarouselState, CarouselInternals>()
 
-interface ContextReader {
-  readonly context: { get(component: any): unknown }
-}
-
 /** The state of the nearest carousel.Context. Throws when `part` sits outside one. */
 export function getCarouselState(handle: ContextReader, part: string): CarouselState {
-  let state = handle.context.get(CarouselContext) as CarouselState | undefined
+  let state = readContext<CarouselState>(handle, CarouselContext)
   if (!state) throw new Error(`${part} must sit inside carousel.Context`)
   return state
 }
@@ -786,6 +782,7 @@ function CarouselContext(handle: Handle<CarouselContextProps, CarouselState>) {
     element.append(probe)
     let resizes = new ResizeObserver(measureLayout)
     let watch = () => {
+      if (probe.parentNode !== element) element.append(probe)
       resizes.disconnect()
       resizes.observe(element)
       resizes.observe(probe)
@@ -1210,13 +1207,17 @@ const contentRule = css({
   display: 'flex',
   gap,
   overflow: 'hidden',
-  '&[data-orientation="horizontal"]': {
+  '&:where([data-orientation="horizontal"])': {
     overflowX: 'auto',
     scrollSnapType: 'x mandatory',
     // A swipe past the ends doesn't go back in history or scroll the page sideways.
     overscrollBehaviorX: 'contain',
   },
-  '&[data-orientation="vertical"]': { flexDirection: 'column', overflowY: 'auto', scrollSnapType: 'y mandatory' },
+  '&:where([data-orientation="vertical"])': {
+    flexDirection: 'column',
+    overflowY: 'auto',
+    scrollSnapType: 'y mandatory',
+  },
   // Until the controls run, the scrollbar shows, so a mouse can still scroll.
   '&[data-ready]': { scrollbarWidth: 'none', '&::-webkit-scrollbar': { display: 'none' } },
 })
@@ -1270,9 +1271,9 @@ const itemRule = css({
   // One slide fills the view by default; --carousel-slides fits more, with --carousel-gap between them.
   flexBasis: `var(--carousel-item-size, calc((100% - (${perView} - 1) * ${gap}) / ${perView}))`,
   scrollSnapStop: 'always',
-  '&[data-align="start"]': { scrollSnapAlign: 'start' },
-  '&[data-align="center"]': { scrollSnapAlign: 'center' },
-  '&[data-align="end"]': { scrollSnapAlign: 'end' },
+  '&:where([data-align="start"])': { scrollSnapAlign: 'start' },
+  '&:where([data-align="center"])': { scrollSnapAlign: 'center' },
+  '&:where([data-align="end"])': { scrollSnapAlign: 'end' },
 })
 
 const itemRole = createMixin<HTMLElement>((handle) => {
@@ -1324,8 +1325,13 @@ function navigationRule(side: 'previous' | 'next') {
     touchAction: 'manipulation',
     // Round, as shadcn's cn-carousel-previous and cn-carousel-next.
     borderRadius: '9999px',
-    '&[data-orientation="horizontal"]': { [inline]: space(-12), insetBlockStart: '50%', translate: '0 -50%' },
-    '&[data-orientation="vertical"]': { [block]: space(-12), left: '50%', translate: '-50% 0', rotate: '90deg' },
+    '&:where([data-orientation="horizontal"])': { [inline]: space(-12), insetBlockStart: '50%', translate: '0 -50%' },
+    '&:where([data-orientation="vertical"])': {
+      [block]: space(-12),
+      left: '50%',
+      translate: '-50% 0',
+      rotate: '90deg',
+    },
     // The chevrons point the way the slides move. In a column they turn with the button instead.
     '&[data-orientation="horizontal"] svg': mirrorInRtl,
   })

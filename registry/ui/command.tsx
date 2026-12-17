@@ -6,8 +6,8 @@ import { attrs, createMixin, css, Fragment, on, ref } from 'remix/component'
 import type { Handle, MixInput, RemixNode } from 'remix/component'
 
 import { activeDescendant, getNextIndex, isFocusableItem } from '#remixcn/lib/composite.ts'
-import { controllable, createRegistry, defineChangeEvent, registerPart } from '#remixcn/lib/state.ts'
-import type { ChangeEventOf, Controllable } from '#remixcn/lib/state.ts'
+import { controllable, createRegistry, defineChangeEvent, readContext, registerPart } from '#remixcn/lib/state.ts'
+import type { ChangeEventOf, ContextReader, Controllable } from '#remixcn/lib/state.ts'
 import { focusRing, indicator, mergeStyles } from '#remixcn/lib/styles.ts'
 import { dialog } from '#remixcn/ui/dialog.tsx'
 import type { DialogState, DialogSurfaceOptions } from '#remixcn/ui/dialog.tsx'
@@ -250,13 +250,9 @@ interface CommandInternals extends CommandState {
 
 const internals = new WeakMap<CommandState, CommandInternals>()
 
-interface ContextReader {
-  readonly context: { get(component: any): unknown }
-}
-
 /** The state of the nearest command.Context, in place of cmdk's useCommandState(). Throws when `part` sits outside one. */
 export function getCommandState(handle: ContextReader, part: string): CommandState {
-  let state = handle.context.get(CommandContext) as CommandState | undefined
+  let state = readContext<CommandState>(handle, CommandContext)
   if (!state) throw new Error(`${part} must sit inside command.Context`)
   return state
 }

@@ -175,11 +175,11 @@ describe('server output', () => {
     assert.equal(styles.length, 2)
 
     let [, selector, rule] = styles.find(([, , text]) => text.includes('var(--input)')) ?? []
-    assert.ok(rule.startsWith(`@layer rmx.${selector} {`), rule)
+    assert.ok(selector && rule.startsWith(`@layer rmx { .${selector} {`), rule)
     for (let part of [
       'outline: 2px solid var(--ring)',
       '&[aria-invalid="true"] {\n    border-color: var(--destructive);',
-      '&:disabled, &[aria-disabled="true"]',
+      '&:where(:disabled, [aria-disabled="true"])',
       'transition-duration: var(--duration-fast)',
     ]) {
       assert.ok(rule.includes(part), part)

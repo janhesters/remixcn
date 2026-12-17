@@ -102,7 +102,7 @@ const rootBase = mergeStyles(
     minWidth: 0,
     overflow: 'hidden',
     borderRadius: 'var(--radius-lg)',
-    '&[data-size="sm"]': text('xs'),
+    '&:where([data-size="sm"])': text('xs'),
   },
   focusRing(contentFocused),
 )

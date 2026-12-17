@@ -34,7 +34,7 @@ let registry: Awaited<ReturnType<typeof serveRegistry>>
 
 before(async () => {
   scratch = mkdtempSync(join(tmpdir(), 'remixcn-cli-'))
-  buildRegistryFolder({ root: fixture, out: join(scratch, 'r'), remix: '3.4.0' })
+  buildRegistryFolder({ root: fixture, out: join(scratch, 'r'), remix: '3.5.0' })
   registry = await serveRegistry(join(scratch, 'r'), '/remixcn/r/')
 })
 
@@ -57,7 +57,7 @@ async function remixcn(argv: string[], environment: Partial<CliEnvironment> = {}
 
 let apps = 0
 
-/** Copies the Remix 3.4.0 consumer fixture and points @remixcn at the local registry. */
+/** Copies the Remix 3.5.0 consumer fixture and points @remixcn at the local registry. */
 function createApp(config: Record<string, unknown> = {}) {
   let app = join(scratch, `app-${++apps}`)
   cpSync(join(root, 'test/fixtures/consumer-app'), app, { recursive: true })
@@ -412,14 +412,14 @@ describe('remixcn add', () => {
     assert.equal(read(app, `${lib}/cx.ts`), read(fixture, 'registry/lib/cx.ts'))
   })
 
-  it('installs items built for Remix 3.4.0 into an app on an earlier Remix 3 release', async () => {
+  it('installs items built for Remix 3.5.0 into an app on an earlier Remix 3 release', async () => {
     let app = await initializedApp()
     let pkg = JSON.parse(read(app, 'package.json'))
     writeFileSync(join(app, 'package.json'), JSON.stringify({ ...pkg, dependencies: { remix: '3.0.0' } }))
 
     let result = await remixcn(['add', 'button', '--cwd', app])
 
-    assert.equal(payload('button').meta.remix, '3.4.0')
+    assert.equal(payload('button').meta.remix, '3.5.0')
     assert.equal(result.code, 0, result.stderr)
     assert.equal(read(app, `${lib}/cx.ts`), read(fixture, 'registry/lib/cx.ts'))
   })
@@ -646,7 +646,7 @@ describe('remixcn add', () => {
       'an item written for another Remix major',
       () => ({ cx: { ...payload('cx'), meta: { ...payload('cx').meta, remix: '4.0.0' } } }),
       5,
-      /cx is written for remix 4\.0\.0, but the app runs remix 3\.4\.0/,
+      /cx is written for remix 4\.0\.0, but the app runs remix 3\.5\.0/,
     ],
   ] as Array<[string, () => Record<string, unknown>, number, RegExp]>) {
     it(`refuses ${name} with exit code ${code} and writes nothing`, async () => {
@@ -661,15 +661,15 @@ describe('remixcn add', () => {
     })
   }
 
-  it('installs items built for an earlier Remix 3 release into an app on Remix 3.4.0', async () => {
+  it('installs items built for an earlier Remix 3 release into an app on Remix 3.5.0', async () => {
     let app = await initializedApp()
-    let earlier = (name: string) => ({ ...payload(name), meta: { ...payload(name).meta, remix: '3.3.0' } })
+    let earlier = (name: string) => ({ ...payload(name), meta: { ...payload(name).meta, remix: '3.4.0' } })
 
     let result = await remixcn(['add', 'button', '--cwd', app], {
       fetch: registryWith({ button: earlier('button'), cx: earlier('cx') }),
     })
 
-    assert.equal(JSON.parse(read(app, 'package.json')).dependencies.remix, '3.4.0')
+    assert.equal(JSON.parse(read(app, 'package.json')).dependencies.remix, '3.5.0')
     assert.equal(result.code, 0, result.stderr)
     assert.equal(read(app, `${lib}/cx.ts`), read(fixture, 'registry/lib/cx.ts'))
   })
@@ -779,7 +779,7 @@ describe('remixcn add', () => {
         type: 'registry:lib',
         title: 'Links',
         files: [{ path: 'registry/lib/links.ts', type: 'registry:lib', target: '@lib/links.ts', content }],
-        meta: { remix: '3.4.0' },
+        meta: { remix: '3.5.0' },
       }),
     )
     assert.equal((await remixcn(['add', item, '--cwd', app])).code, 0)
@@ -814,7 +814,7 @@ describe('remixcn add', () => {
         type: 'registry:lib',
         title: 'Project',
         files: [{ path: 'registry/lib/project.ts', type: 'registry:lib', target: '@lib/project.ts', content }],
-        meta: { remix: '3.4.0' },
+        meta: { remix: '3.5.0' },
       }),
     )
     assert.equal((await remixcn(['add', item, '--cwd', app])).code, 0)

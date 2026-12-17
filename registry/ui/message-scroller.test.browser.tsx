@@ -1328,6 +1328,26 @@ describe('Message Scroller in the browser', () => {
       }
     })
 
+    it('reads new rows after a keyed content replaced the one before it, such as another thread', async (t) => {
+      let log = (thread: string, text?: string) => (
+        <div mix={messageScroller.viewport()}>
+          <div key={thread} mix={messageScroller.content()}>
+            {text ? <div mix={messageScroller.item()}>{text}</div> : null}
+          </div>
+        </div>
+      )
+      let mounted = await mountMixins(t, log('first'), { within: transcript(0) })
+      await frames(2)
+      await mounted.update({ element: log('second') })
+      await frames(2)
+      await mounted.update({ element: log('second', 'Hello') })
+      await frames(2)
+      await wait(20)
+      let regions = mounted.element.querySelectorAll('[data-slot="message-scroller-status"]')
+      assert.equal(regions.length, 1)
+      assert.equal(regions[0]?.textContent, 'Hello')
+    })
+
     it('names a plain button by the words it shows, and by its direction without any', async (t) => {
       let within = (element: RemixNode) => (
         <messageScroller.Context>

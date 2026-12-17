@@ -381,7 +381,7 @@ const rootRule = css({
   maxWidth: 'max-content',
   alignItems: 'center',
   justifyContent: 'center',
-  '&[data-orientation="vertical"]': { flexDirection: 'column', alignItems: 'stretch' },
+  '&:where([data-orientation="vertical"])': { flexDirection: 'column', alignItems: 'stretch' },
 })
 
 const rootRole = createMixin<HTMLElement>((handle) => (props) => {
@@ -427,7 +427,7 @@ const listRule = css({
   margin: 0,
   padding: 0,
   listStyle: 'none',
-  '&[data-orientation="vertical"]': { flexDirection: 'column', alignItems: 'stretch' },
+  '&:where([data-orientation="vertical"])': { flexDirection: 'column', alignItems: 'stretch' },
 })
 
 /** The buttons and links of `list` itself, not those inside a panel. */

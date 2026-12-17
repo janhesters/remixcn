@@ -31,11 +31,13 @@ const enabled = ':not(:disabled, [aria-disabled="true"])'
 const hover = `&:hover${enabled}`
 const expanded = '&[aria-expanded="true"]'
 const inGroup = ':where([data-slot="button-group"]) > &'
-const iconSize = (size: string): Styles => ({ '& svg:not([data-slot="spinner"])': { width: size, height: size } })
+const iconSize = (size: string): Styles => ({
+  '& :where(svg:not([data-slot="spinner"]))': { width: size, height: size },
+})
 // Tightens the padding beside an icon marked data-icon="inline-start" or "inline-end".
 const iconPadding = (steps: number): Styles => ({
-  '&:has([data-icon="inline-start"])': { paddingInlineStart: space(steps) },
-  '&:has([data-icon="inline-end"])': { paddingInlineEnd: space(steps) },
+  '&:where(:has([data-icon="inline-start"]))': { paddingInlineStart: space(steps) },
+  '&:where(:has([data-icon="inline-end"]))': { paddingInlineEnd: space(steps) },
 })
 
 const base: Styles = mergeStyles(
@@ -62,7 +64,7 @@ const base: Styles = mergeStyles(
     overflowWrap: 'anywhere',
     userSelect: 'none',
     cursor: 'pointer',
-    '& svg': { flexShrink: 0, pointerEvents: 'none', width: '1rem', height: '1rem' },
+    '& :where(svg)': { flexShrink: 0, pointerEvents: 'none', width: '1rem', height: '1rem' },
     [`&:active${enabled}:not([aria-haspopup])`]: { transform: 'translateY(1px)' },
     // An aria-disabled button keeps focus but is dimmed to half opacity, which
     // dims its ring too. The text color keeps that ring at 3:1 or more.
