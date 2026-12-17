@@ -11,7 +11,7 @@ import { button } from '#remixcn/ui/button.tsx'
 import { item } from '#remixcn/ui/item.tsx'
 import { message } from '#remixcn/ui/message.tsx'
 import { trace } from '#remixcn/ui/trace.tsx'
-import { Tool, ToolIcon } from '#remixcn/components/tool.tsx'
+import { ToolIcon, ToolLine } from '#remixcn/components/tool.tsx'
 import type { ToolPart } from '#remixcn/components/tool.tsx'
 
 /** The person's answer to one approval, such as what the AI SDK's addToolApprovalResponse takes. */
@@ -190,7 +190,7 @@ export function Confirmation(handle: Handle<ConfirmationProps>) {
 // The examples handle events, so each is a client entry with no props. In
 // the demo, the question stays with its answer, so keyboard focus moves to
 // the answer instead of falling to the page, and the call goes on as a Tool
-// row below it.
+// line below it, alone, since the demo's call shows no input or result.
 
 const statesStyles = css({ display: 'flex', flexDirection: 'column', gap: space(3), width: '100%', maxWidth: '28rem' })
 
@@ -312,7 +312,7 @@ export const ConfirmationDemo = clientEntry(import.meta.url, function Confirmati
             />
             {decision ? (
               <div mix={trace({ announce: true })}>
-                <Tool part={call()} />
+                <ToolLine part={call()} />
               </div>
             ) : null}
             {phase === 'done' ? (

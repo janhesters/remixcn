@@ -2570,6 +2570,20 @@
       "note": "Holds queue() and its roles, which Queue exposes: the list, its sections, their todos and a todo's description on the elements you render, and the keyboard focus that moves with a todo to another section."
     },
     {
+      "name": "tool-mixins",
+      "title": "Tool mixins",
+      "kind": "helper",
+      "batch": 8,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/tool.mdx",
+      "dependsOn": [
+        "trace-mixins",
+        "code-block"
+      ],
+      "upstreamImports": [],
+      "target": "registry/lib/tool-mixins.ts",
+      "note": "Holds tool's roles, which Tool exposes: a call's trigger and line with the status its state gives, its detail and the small Code Blocks of its input and result on the elements you render, with toolView(), toolTitle(), toolStatusWords() and toolDetail()."
+    },
+    {
       "name": "message-mixins",
       "title": "Message mixins",
       "kind": "helper",
@@ -3005,6 +3019,7 @@
       "docs": "https://ui.shadcn.com/docs/ai-elements/base/tool",
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/tool-demo.tsx",
       "dependsOn": [
+        "tool-mixins",
         "trace",
         "collapsible",
         "code-block",

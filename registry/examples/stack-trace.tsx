@@ -13,7 +13,7 @@ import { codeBlock, CodeBlockContent } from '#remixcn/ui/code-block.tsx'
 import { collapsible } from '#remixcn/ui/collapsible.tsx'
 import { message } from '#remixcn/ui/message.tsx'
 import { trace } from '#remixcn/ui/trace.tsx'
-import { Tool } from '#remixcn/components/tool.tsx'
+import { tool, toolDetail, ToolLine, toolView } from '#remixcn/components/tool.tsx'
 import type { ToolPart } from '#remixcn/components/tool.tsx'
 
 /** One line of a stack, with what could be read from it. */
@@ -231,8 +231,8 @@ function errorOf(parsed: Pick<ParsedStack, 'error'>, error: string | undefined) 
 /**
  * What a stack shows when it opens: the error, then your own frames, as
  * lines or links, then the framework frames folded in a row of their own.
- * StackTrace opens to it, and a Tool row can show it in place of a failed
- * call's error, so the row keeps its button when the call fails.
+ * StackTrace opens to it, and a Tool row's detail can show it in place of a
+ * failed call's error, so the row keeps its button when the call fails.
  */
 export function StackTraceDetail(handle: Handle<StackTraceDetailProps>) {
   return () => {
@@ -417,18 +417,47 @@ export const StackTraceDemo = clientEntry(import.meta.url, function StackTraceDe
     })
   }
 
+  // A call keeps its row from running to done, so a reader who opened it
+  // keeps their place, and a failed call opens to its stack.
   function row(call: ToolPart, index: number, busy: boolean) {
-    if (index >= finished) {
-      return (
-        <Tool
-          key={call.id}
-          part={{ id: call.id, state: 'input-available', action: call.action, input: call.input }}
-          streaming={busy}
-        />
-      )
-    }
-    let stack = call.errorText
-    return <Tool key={call.id} part={call} error={stack ? <StackTraceDetail stack={stack} /> : undefined} />
+    let done = index < finished
+    let part: ToolPart = done ? call : { id: call.id, state: 'input-available', action: call.action, input: call.input }
+    let streaming = !done && busy
+    let { input, result, failed } = toolDetail(part, toolView(part, { streaming }))
+
+    return (
+      <collapsible.Context key={call.id}>
+        <div mix={trace()}>
+          <button mix={[tool.trigger({ state: part.state, streaming }), collapsible.trigger()]}>
+            <ToolLine part={part} streaming={streaming} />
+          </button>
+          <div mix={[tool.content(), collapsible.panel()]}>
+            <div mix={tool.code()}>
+              {result === undefined ? null : (
+                <div mix={codeBlock.header()}>
+                  <span mix={codeBlock.title()}>Input</span>
+                </div>
+              )}
+              <CodeBlockContent wrap mix={tool.text()}>
+                {input ?? ''}
+              </CodeBlockContent>
+            </div>
+            {result === undefined ? null : failed ? (
+              <StackTraceDetail stack={result} />
+            ) : (
+              <div mix={tool.code()}>
+                <div mix={codeBlock.header()}>
+                  <span mix={codeBlock.title()}>Output</span>
+                </div>
+                <CodeBlockContent wrap mix={tool.text()}>
+                  {result}
+                </CodeBlockContent>
+              </div>
+            )}
+          </div>
+        </div>
+      </collapsible.Context>
+    )
   }
 
   return () => {

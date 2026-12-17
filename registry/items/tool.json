@@ -2,7 +2,7 @@
   "name": "tool",
   "type": "registry:component",
   "title": "Tool",
-  "description": "An AI Elements pattern: a tool call as a Trace row, from running to done, failed, denied or waiting for approval, with its input and result in Code Blocks.",
-  "registryDependencies": ["@remixcn/bubble", "@remixcn/button", "@remixcn/code-block", "@remixcn/collapsible", "@remixcn/icons", "@remixcn/message", "@remixcn/trace"],
+  "description": "An AI Elements pattern: a tool call as a Trace row, from running to done, failed, denied or waiting for approval, with tool mixins for its trigger, its line and its input and result in Code Blocks, on the elements you render.",
+  "registryDependencies": ["@remixcn/bubble", "@remixcn/button", "@remixcn/code-block", "@remixcn/collapsible", "@remixcn/icons", "@remixcn/message", "@remixcn/tool-mixins", "@remixcn/trace"],
   "files": [{ "path": "registry/examples/tool.tsx", "type": "registry:component", "target": "@components/tool.tsx" }]
 }
