@@ -1,0 +1,8 @@
+{
+  "name": "suggestion-mixins",
+  "type": "registry:lib",
+  "title": "Suggestion mixins",
+  "description": "The suggestions() and suggestion() mixins that Suggestion exposes: a row that scrolls sideways and fades the end with more to show, and prompts on the buttons you render, with a bubbling event for each pick.",
+  "registryDependencies": ["@remixcn/aria", "@remixcn/state"],
+  "files": [{ "path": "registry/lib/suggestion-mixins.tsx", "type": "registry:lib", "target": "@lib/suggestion-mixins.tsx" }]
+}

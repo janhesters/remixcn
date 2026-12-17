@@ -44,7 +44,7 @@ import type {
   PromptInputMessage,
   PromptInputSubmitEvent,
 } from '#remixcn/components/prompt-input.tsx'
-import { Suggestion, Suggestions } from '#remixcn/components/suggestion.tsx'
+import { onSuggestionSelect, suggestion, suggestions } from '#remixcn/components/suggestion.tsx'
 
 // The thread of a conversation with an agent: each turn is an AI Message
 // in a Message Scroller, with suggestions and a Prompt Input below. The
@@ -391,7 +391,7 @@ function ChatTurn(handle: Handle<ChatTurnProps>) {
 
 /**
  * A conversation with an agent: the transcript in a Message Scroller, each
- * message an AI Message, and Suggestions and a Prompt Input below. It runs
+ * message an AI Message, and suggestions and a Prompt Input below. It runs
  * in the browser inside your client entry, which owns the messages, the
  * status and the callbacks.
  */
@@ -451,16 +451,16 @@ export function Chat(handle: Handle<ChatProps>) {
     })
   }
 
-  function pick(suggestion: string) {
+  function pick(prompt: string) {
     let { onSend } = handle.props
     if (busy() || !onSend) return
     // The suggestion goes alone; the text and files in the field stay for later. Controls such as the model go too.
     let form = root?.querySelector<HTMLFormElement>('form[data-slot="prompt-input"]')
     let formData = form ? new FormData(form) : new FormData()
-    formData.set('text', suggestion)
+    formData.set('text', prompt)
     formData.delete('files')
     notice = ''
-    onSend({ text: suggestion, files: [], formData })
+    onSend({ text: prompt, files: [], formData })
     focusField()
   }
 
@@ -504,7 +504,7 @@ export function Chat(handle: Handle<ChatProps>) {
       onStop,
       onRetry,
       onRate,
-      suggestions = [],
+      suggestions: prompts = [],
       action,
       accept,
       multiple = true,
@@ -606,18 +606,21 @@ export function Chat(handle: Handle<ChatProps>) {
           )}
         </div>
         <div data-slot="chat-composer" mix={composerStyles}>
-          {suggestions.length > 0 ? (
-            <Suggestions aria-label={words.suggestions}>
-              {suggestions.map((suggestion) => (
-                <Suggestion
-                  key={suggestion}
-                  suggestion={suggestion}
+          {prompts.length > 0 ? (
+            <div
+              aria-label={words.suggestions}
+              mix={[suggestions(), onSuggestionSelect((event) => pick(event.suggestion))]}
+            >
+              {prompts.map((prompt) => (
+                <button
+                  key={prompt}
                   disabled={answering}
-                  focusableWhenDisabled
-                  onSelect={pick}
-                />
+                  mix={[button({ variant: 'outline', size: 'sm', focusableWhenDisabled: true }), suggestion(prompt)]}
+                >
+                  {prompt}
+                </button>
               ))}
-            </Suggestions>
+            </div>
           ) : null}
           <promptInput.Context files={files}>
             <form

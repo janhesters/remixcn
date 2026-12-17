@@ -1,0 +1,8 @@
+{
+  "name": "checkpoint-mixins",
+  "type": "registry:lib",
+  "title": "Checkpoint mixins",
+  "description": "checkpoint.Context and the checkpoint.root(), checkpoint.content(), checkpoint.restore() and checkpoint.status() mixins that Checkpoint exposes: a separator Marker to return to on the elements you render, with a bubbling event for Restore.",
+  "registryDependencies": ["@remixcn/aria", "@remixcn/marker", "@remixcn/state", "@remixcn/styles"],
+  "files": [{ "path": "registry/lib/checkpoint-mixins.tsx", "type": "registry:lib", "target": "@lib/checkpoint-mixins.tsx" }]
+}

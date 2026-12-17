@@ -1,0 +1,3 @@
+| RemixCN file | Upstream | What changed |
+| --- | --- | --- |
+| `registry/lib/checkpoint-mixins.tsx` | At the shadcn/ui commit: `apps/v4/content/docs/ai-elements/base/checkpoint.mdx` and its demo `apps/v4/examples/base/checkpoint-demo.tsx` | The page's separator Marker with Restore as mixins on the elements you render (#1235): `checkpoint.root()` and `checkpoint.content()` carry the page's layout on Marker's roles, and `checkpoint.restore()` makes your button announce `CheckpointRestoreEvent` with the turn's id in place of an `onClick` handler. Restore stays disabled until it runs in the browser. `checkpoint.Context` adds what the page leaves out: when a pressed Restore leaves with focus, the checkpoint takes it, and `checkpoint.status()` says it restored. |

@@ -213,6 +213,33 @@ describe('AI Message, Checkpoint and Suggestion examples', () => {
     assert.equal(await focusedLabel(page), 'Continue')
   })
 
+  it('keep Restore and the suggestions off while the script is late, then turn the same buttons on', async (t) => {
+    let hold = createHold(t, { record: (step) => phase(t, step) })
+    let { page } = await open(t, { hold })
+    let demo = example(page, 'Checkpoint demo')
+    let restore = demo.getByRole('button', { name: 'Restore to Button renamed' })
+    let log = example(page, 'Suggestion log')
+    let pick = log.getByRole('button', { name: 'Fix the failing build' })
+    let nodes = [await restore.elementHandle(), await pick.elementHandle()]
+
+    assert.equal(await restore.isDisabled(), true)
+    assert.equal(await pick.isDisabled(), true)
+    hold.release()
+    await page.locator('html[data-ready]').waitFor({ state: 'attached', timeout: 30_000 })
+
+    assert.equal(await restore.evaluate((element, before) => element === before, nodes[0]), true)
+    assert.equal(await pick.evaluate((element, before) => element === before, nodes[1]), true)
+    await pick.click()
+    await restore.click()
+    assert.deepEqual(await log.getByRole('list', { name: 'Picks' }).locator('li').allTextContents(), [
+      'Fix the failing build',
+    ])
+    assert.equal(
+      await demo.locator('[data-slot="checkpoint"]').getByRole('status').textContent(),
+      'Restored to Button renamed',
+    )
+  })
+
   it('send a picked suggestion or a typed message, and scroll a narrow row to the suggestion keyboard focus reaches', async (t) => {
     let { page } = await open(t)
     let demo = example(page, 'Suggestion demo')

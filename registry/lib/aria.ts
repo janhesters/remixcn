@@ -40,6 +40,28 @@ export function ariaStateStrings(): MixInput<HTMLElement> {
   return ariaStateStringsMixin()
 }
 
+const disabledUntilRunningMixin = createMixin<HTMLElement>((handle) => {
+  // Tasks run only in the browser, after the first commit.
+  let running = false
+
+  handle.queueTask(() => {
+    running = true
+    // An update reads the host's props from when it was asked for, so ask once this flush ends.
+    queueMicrotask(() => void handle.update())
+  })
+
+  return () => (running ? handle.element : createElement(handle.element, { disabled: true }))
+})
+
+/**
+ * Keeps a native control disabled until it runs in the browser, inside a
+ * client entry, so the server's HTML never shows a button that does nothing.
+ * After that, the control follows its own `disabled`.
+ */
+export function disabledUntilRunning(): MixInput<HTMLElement> {
+  return disabledUntilRunningMixin()
+}
+
 /** Options of {@link disabledControl}. */
 export interface DisabledControlOptions {
   /**

@@ -29,6 +29,7 @@ import { after, before, describe, it } from 'remix/test'
 import { chartCategories } from '../apps/docs/app/charts.ts'
 import { categoryCommand, chartPath, copiedChart } from '../apps/docs/app/content/charts.tsx'
 import { usage as messageUsage } from '../apps/docs/app/content/ai-elements/ai-message.tsx'
+import { usage as checkpointUsage } from '../apps/docs/app/content/ai-elements/checkpoint.tsx'
 import { usage as confirmationUsage } from '../apps/docs/app/content/ai-elements/confirmation.tsx'
 import { usage as contextUsage } from '../apps/docs/app/content/ai-elements/context.tsx'
 import { usage as citationUsage } from '../apps/docs/app/content/ai-elements/inline-citation.tsx'
@@ -37,6 +38,7 @@ import { usage as promptInputUsage } from '../apps/docs/app/content/ai-elements/
 import { usage as queueUsage } from '../apps/docs/app/content/ai-elements/queue.tsx'
 import { usage as sourcesUsage } from '../apps/docs/app/content/ai-elements/sources.tsx'
 import { usage as stackTraceUsage } from '../apps/docs/app/content/ai-elements/stack-trace.tsx'
+import { usage as suggestionUsage } from '../apps/docs/app/content/ai-elements/suggestion.tsx'
 import { usage as taskUsage } from '../apps/docs/app/content/ai-elements/task.tsx'
 import { usage as toolUsage } from '../apps/docs/app/content/ai-elements/tool.tsx'
 import { usage as formUsage } from '../apps/docs/app/content/components/form.tsx'
@@ -613,6 +615,9 @@ describe('the packed remixcn executable', () => {
           assert.ok(files.includes(`components/${pattern}.tsx`), files.join('\n'))
         }
         assert.ok(files.includes('lib/ai-message-mixins.tsx'), files.join('\n'))
+        for (let name of ['checkpoint-mixins', 'suggestion-mixins']) {
+          assert.ok(files.includes(`lib/${name}.tsx`), files.join('\n'))
+        }
         // The base Message keeps its own name and install path.
         assert.ok(files.includes('components/ui/message.tsx'), files.join('\n'))
         // Each installed file imports only Remix's component package and other installed files.
@@ -649,6 +654,28 @@ describe('the packed remixcn executable', () => {
             '',
           ].join('\n'),
         )
+        // The pages' and the guides' usage, whose roles and events must typecheck.
+        assert.equal(guideUsage('checkpoint'), withoutInstallNote(checkpointUsage))
+        assert.equal(guideUsage('suggestion'), withoutInstallNote(suggestionUsage))
+        writeFileSync(join(app, 'app/ui/public/turns.tsx'), installedUsage(checkpointUsage))
+        writeFileSync(join(app, 'app/ui/public/prompts.tsx'), installedUsage(suggestionUsage))
+        writeFileSync(
+          join(app, 'app/actions/render-usage.tsx'),
+          [
+            "import { renderToString } from 'remix/component/server'",
+            '',
+            "import { Prompts } from '../ui/public/prompts.tsx'",
+            "import { Turns } from '../ui/public/turns.tsx'",
+            '',
+            'let turns = [',
+            "  { id: 't1', text: 'Rename the button.', label: 'Button renamed' },",
+            "  { id: 't2', text: 'Update the docs.', label: 'Docs updated' },",
+            ']',
+            'process.stdout.write(await renderToString(<Turns turns={turns} />))',
+            "process.stdout.write(await renderToString(<Prompts prompts={['Ship it']} />))",
+            '',
+          ].join('\n'),
+        )
         typecheck(app)
 
         let thread = await runNode(['--import', 'remix/node-tsx', 'app/actions/render-thread.tsx'], app)
@@ -658,6 +685,14 @@ describe('the packed remixcn executable', () => {
         for (let name of ['Edit', 'Copy', 'Good response', 'Bad response', 'Retry']) {
           assert.match(thread.stdout, new RegExp(`<button[^>]*aria-label="${name}"`), name)
         }
+
+        let usage = await runNode(['--import', 'remix/node-tsx', 'app/actions/render-usage.tsx'], app)
+        assert.equal(usage.status, 0, usage.stderr)
+        // Only the first turn has something after it to drop.
+        assert.deepEqual(usage.stdout.match(/aria-label="Restore to [^"]*"/g), [
+          'aria-label="Restore to Button renamed"',
+        ])
+        assert.match(usage.stdout, /<button\b[^>]*value="Ship it"[^>]*>Ship it<\/button>/)
 
         let rendered = await runNode(['--import', 'remix/node-tsx', 'app/actions/render.tsx'], app)
         assert.equal(rendered.status, 0, rendered.stderr)

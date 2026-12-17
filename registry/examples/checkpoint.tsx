@@ -2,63 +2,27 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { clientEntry, css, on, ref } from 'remix/component'
-import type { Handle, MixValue, RemixNode } from 'remix/component'
+import { clientEntry, css, on } from 'remix/component'
+import type { Handle } from 'remix/component'
 
+import { checkpoint, onCheckpointRestore } from '#remixcn/lib/checkpoint-mixins.tsx'
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
-import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { bubble } from '#remixcn/ui/bubble.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { marker } from '#remixcn/ui/marker.tsx'
 import { message } from '#remixcn/ui/message.tsx'
 
-/** The words of a checkpoint. Translate them, or name the action for your app. */
-export interface CheckpointLabels {
-  /** The button's visible text. */
-  restore: string
-  /** The button's name, which tells it apart from the other checkpoints. */
-  restoreTo: (label: string) => string
-  /** What a screen reader hears once this checkpoint restored the conversation. */
-  restored: (label: string) => string
-}
+export { checkpoint, CheckpointRestoreEvent, onCheckpointRestore } from '#remixcn/lib/checkpoint-mixins.tsx'
+export type { CheckpointContextProps } from '#remixcn/lib/checkpoint-mixins.tsx'
 
-export const checkpointLabels: CheckpointLabels = {
-  restore: 'Restore',
-  restoreTo: (label) => `Restore to ${label}`,
-  restored: (label) => `Restored to ${label}`,
-}
-
-export interface CheckpointProps {
-  /** The turn the checkpoint follows, such as the AI SDK's message.id. onRestore gets it back. */
-  messageId: string
-  /** What the conversation had reached here, such as "Button renamed". */
-  label: string
-  /** Shows Restore. Called with the message's id: keep that turn and drop every message after it. */
-  onRestore?: (messageId: string) => void
-  /**
-   * Whether there is anything to restore. Defaults to true. Set it to false
-   * for the latest turn, which nothing follows: Restore then hides. Restore
-   * shows only while you pass onRestore too.
-   */
-  canRestore?: boolean
-  /** The icon before the label. Defaults to a bookmark. */
-  icon?: RemixNode
-  labels?: Partial<CheckpointLabels>
-  /** Mixins for the Marker. */
-  mix?: MixValue
-}
+// A point in the conversation to return to. You render the separator, its
+// label and its Restore button after a turn, and give them the checkpoint
+// roles inside a checkpoint.Context, as CheckpointDemo does. Restore
+// announces a bubbling event with the turn's id, so onCheckpointRestore() on
+// the thread hears every checkpoint: keep that turn and drop the ones after it.
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
-const contentStyles = css({
-  display: 'inline-flex',
-  flexWrap: 'wrap',
-  alignItems: 'center',
-  justifyContent: 'center',
-  gap: space(2),
-})
-const hiddenStyles = css(visuallyHidden)
-const markerStyles = css({ '&:focus-visible': { outlineOffset: '4px' } })
 
 /** A ribbon with a notch, for a point to come back to. */
 export function BookmarkIcon(handle: Handle<IconProps>) {
@@ -67,96 +31,6 @@ export function BookmarkIcon(handle: Handle<IconProps>) {
       <path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4-6.5 4v-16a1 1 0 0 1 1-1Z" />
     </Icon>
   )
-}
-
-/**
- * A point in the conversation to return to: a separator Marker after a turn,
- * with its label and a Restore button. Restore calls onRestore with the
- * turn's id; you keep that turn and drop the ones after it. The button is
- * named after the label, so a list of checkpoints reads apart.
- *
- * When Restore had focus and goes away, because nothing follows the turn
- * any more, focus moves to the checkpoint and a status says it restored. The
- * button stays disabled until it runs in the browser inside your client
- * entry, so server HTML never shows a button that does nothing.
- */
-export function Checkpoint(handle: Handle<CheckpointProps>) {
-  // Tasks run only in the browser, after the first commit.
-  let running = false
-  // The message this checkpoint restored last, until something follows it again.
-  let restoredId: string | undefined
-  let host: HTMLElement | undefined
-  let restoreButton: HTMLElement | undefined
-
-  function restore() {
-    let { messageId, onRestore } = handle.props
-    let focused = restoreButton !== undefined && restoreButton === document.activeElement
-    restoredId = messageId
-    onRestore?.(messageId)
-    void handle.update().then(() => {
-      if (focused && host?.isConnected && !restoreButton?.isConnected) host.focus()
-    })
-  }
-
-  return () => {
-    let { messageId, label, onRestore, canRestore = true, icon, labels, mix } = handle.props
-    let words = { ...checkpointLabels, ...labels }
-    // Only a callback can restore, so Restore never shows without one.
-    let restorable = canRestore && onRestore !== undefined
-    if (restorable || restoredId !== messageId) restoredId = undefined
-
-    if (!running) {
-      handle.queueTask(() => {
-        running = true
-        void handle.update()
-      })
-    }
-
-    return (
-      <div
-        data-slot="checkpoint"
-        data-message-id={messageId}
-        tabIndex={-1}
-        mix={[
-          marker({ variant: 'separator' }),
-          markerStyles,
-          mix,
-          ref<HTMLDivElement>((node, signal) => {
-            host = node
-            signal.addEventListener('abort', () => {
-              if (host === node) host = undefined
-            })
-          }),
-        ]}
-      >
-        <span mix={[marker.content(), contentStyles]}>
-          <span mix={marker.icon()}>{icon ?? <BookmarkIcon />}</span>
-          {label}
-          {restorable ? (
-            <button
-              aria-label={words.restoreTo(label)}
-              disabled={!running}
-              mix={[
-                button({ variant: 'outline', size: 'xs' }),
-                on('click', restore),
-                ref<HTMLButtonElement>((node, signal) => {
-                  restoreButton = node
-                  signal.addEventListener('abort', () => {
-                    if (restoreButton === node) restoreButton = undefined
-                  })
-                }),
-              ]}
-            >
-              {words.restore}
-            </button>
-          ) : null}
-          <span role="status" mix={hiddenStyles}>
-            {restoredId === messageId ? words.restored(label) : ''}
-          </span>
-        </span>
-      </div>
-    )
-  }
 }
 
 // The example handles events, so it is a client entry with no props. It
@@ -241,7 +115,7 @@ export const CheckpointDemo = clientEntry(import.meta.url, function CheckpointDe
     let busy = streamed !== undefined
 
     return (
-      <div mix={demoStyles}>
+      <div mix={[demoStyles, onCheckpointRestore((event) => restore(event.messageId))]}>
         {messages.map((turn, index) => {
           let last = index === messages.length - 1
           let text = last && busy ? turn.text.slice(0, streamed) : turn.text
@@ -262,13 +136,25 @@ export const CheckpointDemo = clientEntry(import.meta.url, function CheckpointDe
               </div>
             ),
             turn.checkpoint && !(last && busy) ? (
-              <Checkpoint
-                key={`${turn.id}-checkpoint`}
-                messageId={turn.id}
-                label={turn.checkpoint}
-                canRestore={!last}
-                onRestore={restore}
-              />
+              <checkpoint.Context key={`${turn.id}-checkpoint`}>
+                <div mix={checkpoint.root()}>
+                  <span mix={checkpoint.content()}>
+                    <span mix={marker.icon()}>
+                      <BookmarkIcon />
+                    </span>
+                    {turn.checkpoint}
+                    {last ? null : (
+                      <button
+                        aria-label={`Restore to ${turn.checkpoint}`}
+                        mix={[button({ variant: 'outline', size: 'xs' }), checkpoint.restore(turn.id)]}
+                      >
+                        Restore
+                      </button>
+                    )}
+                    <span mix={checkpoint.status(`Restored to ${turn.checkpoint}`)} />
+                  </span>
+                </div>
+              </checkpoint.Context>
             ) : null,
           ]
         })}
