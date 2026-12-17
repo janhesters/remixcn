@@ -57,9 +57,10 @@ import { DatePickerBasic, DatePickerInput } from '#remixcn/components/date-picke
   ),
   withoutJavaScript: () => (
     <P>
-      The text field works, and its pattern catches other formats. A trigger opens its popover natively, but the
-      calendar inside can't pick, and its days look disabled. Use <Code>DatePickerInput</Code> when a form must work
-      without JavaScript.
+      A native <Code>{'<input type="date">'}</Code> shows in place of each trigger, with a label of the same text and
+      the same <Code>name</Code>, and <Code>DatePickerRange</Code> shows two, labeled From and To. The browser submits
+      and resets them. The text field works as it is, and its pattern catches other formats. Check on the server that a
+      range ends after it starts.
     </P>
   ),
   edgeCases: () => (

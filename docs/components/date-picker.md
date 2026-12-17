@@ -24,9 +24,10 @@ The pieces:
 
 ```text
 field() on a <div>
-├── field.label() on a <label>
+├── field.label() on a <label> for the trigger
+├── a <label> and an <input type="date"> with input() (only without JavaScript)
 └── popover.Context
-    ├── <button> with popover.trigger() (a Button's look)
+    ├── <button> with button() and popover.trigger()
     └── popover.Portal
         └── <div> with popover.content({ initialFocus: getCalendarFocusTarget })
             └── Calendar (name: the form value)
@@ -50,8 +51,8 @@ field() on a <div>
 - **Focus.** When the popover opens, focus moves to the picked day, else today, else the first available day, through `popover.content({ initialFocus: () => getCalendarFocusTarget(content) })`. The calendar's keys work as in [calendar.md](calendar.md). Escape and a press elsewhere close it, with focus back on the trigger. The date of birth, time, and text field pickers close once a day is picked.
 - **Typed days.** `DatePickerInput` takes `YYYY-MM-DD` only. `03/04/2026` means March 4 in the United States and April 3 in most of Europe, so it is refused, not guessed. A typed day that doesn't exist, such as `2026-02-30`, is refused too: once you leave the field, it gets `aria-invalid="true"`, an error message linked by `aria-describedby`, and a custom validity that blocks the submit. While the text is a real day, the description repeats it in words, such as "Monday, June 1, 2026", and the calendar shows its month.
 - **Arrow Down** in the text field opens the calendar. Picking a day writes it into the field and returns focus there. Clear empties the field and keeps focus in it.
-- **Forms.** The pickers with a button submit through the calendar's hidden inputs: one value, or two for a range. The text field is the form value itself, so the browser submits, validates `required` and its `pattern`, and resets it, also without JavaScript. A form reset returns every picker to its default.
-- **Without JavaScript.** The text field works, and its pattern catches other formats. A trigger opens its popover natively, but the calendar inside can't pick, and its days look disabled. Use the text field when a form must work without JavaScript.
+- **Forms.** The pickers with a button submit through the calendar's hidden inputs: one value, or two for a range. Until the script runs, their native date fields hold the same names, so a form gets each value once. The text field is the form value itself, so the browser submits, validates `required` and its `pattern`, and resets it, also without JavaScript. A form reset returns every picker to its default.
+- **Without JavaScript.** Every picker works. A native `<input type="date">` shows in place of each trigger, with a label of the same text and the same `name`, and the browser submits and resets it: two fields for `DatePickerRange`, labeled From and To in a fieldset named by its label, and one with `max={today}` for `DatePickerDateOfBirth`. Check on the server that a range ends after it starts. The text field works as it is, and its pattern catches other formats; its calendar button opens a calendar whose days look disabled. Under `@media (scripting: enabled)` the native fields and their labels hide, and they leave once the script runs. Until then, the trigger's label stays on the trigger, so a press on it opens the popover natively.
 - **Time zones.** Days are civil dates, so a browser in UTC+14 or UTC−11 submits the day it shows.
 
 ## Source and behavior map
@@ -71,6 +72,7 @@ field() on a <div>
 | `date-picker-input` | `DatePickerInput` | Takes `YYYY-MM-DD` instead of `new Date(text)`, which guesses; adds validation, a description in words, and a clear button |
 | `date-picker-time` | `DatePickerTime` | |
 | `date-picker-rtl` | `DatePickerRtl` | Arabic and Hebrew through `Intl` |
+| None | `<input type="date">` in place of each trigger without JavaScript | shadcn's pickers need React to pick a day |
 | `date-picker-natural-language` (`chrono-node`) | Not ported | It needs a parsing library, and typed days are `YYYY-MM-DD` only (AGENTS.md, Dates). #243 asks whether a small English reader that refuses numeric dates may ship |
 | calendar-example's Date Picker with Dropdowns, with Range | `DatePickerDateOfBirth`, `DatePickerRange` | |
 
@@ -82,7 +84,8 @@ Automated, in Chromium, Firefox, and WebKit (`bun run test:e2e`):
 - A pointer picks a range across two months, and the date of birth picker picks a year and month from its dropdowns, keeps focus on the select, and closes with focus on the trigger.
 - The text field takes a typed ISO day, refuses a day that doesn't exist and a numeric date in another order, opens on Arrow Down with focus on its day, writes the picked day back, and clears.
 - A form reset returns every field to its default; an empty required field blocks the submit; the form submits the text field, the trigger's day, and both ends of a range.
-- Without JavaScript the form submits and resets, the pattern catches another format, and the popover opens natively with its days dimmed.
+- Without JavaScript each trigger's native date field shows under its label, with its default days, and the form submits and resets it; the text field's pattern catches another format, and its calendar opens natively with its days dimmed.
+- Before the script runs, a trigger opens its popover natively, and a form gets a picker's value once then and once the calendar has taken over.
 - A browser in UTC+14 or UTC−11 submits the day it shows.
 - axe-core finds no WCAG 2.2 A or AA violation, in both themes and before hydration.
 

@@ -95,7 +95,7 @@ export const DueDate = clientEntry(import.meta.url, function DueDate(handle: Han
     <P>
       The server renders the months, today and the picked days, and a form submits the default value. Days can't be
       picked, so the buttons and selects look disabled under <Code>@media (scripting: none)</Code>. For a form that must
-      work without JavaScript, use the Date Picker's text field.
+      work without JavaScript, use the Date Picker, which shows native date fields there.
     </P>
   ),
   edgeCases: () => (

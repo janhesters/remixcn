@@ -1,0 +1,3 @@
+| RemixCN file | Upstream | What changed |
+| --- | --- | --- |
+| `registry/examples/date-picker.tsx` | At the shadcn/ui commit: `apps/v4/content/docs/components/base/date-picker.mdx` and the `date-picker-*.tsx` examples in `apps/v4/examples/base/` | Rewrites the pickers for Remix with Popover, Calendar, Field and Input Group, formats days with `Intl` in the user's locale, and names each trigger from its label and day. Without JavaScript, native date fields take the place of the triggers. The text field takes `YYYY-MM-DD` only, validates the day, describes it in words and clears; the natural-language picker isn't ported. |
