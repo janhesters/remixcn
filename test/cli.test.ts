@@ -43,6 +43,8 @@ import { usage as stackTraceUsage } from '../apps/docs/app/content/ai-elements/s
 import { usage as subagentUsage } from '../apps/docs/app/content/ai-elements/subagent.tsx'
 import { usage as suggestionUsage } from '../apps/docs/app/content/ai-elements/suggestion.tsx'
 import { usage as taskUsage } from '../apps/docs/app/content/ai-elements/task.tsx'
+import { usage as terminalUsage } from '../apps/docs/app/content/ai-elements/terminal.tsx'
+import { usage as testResultsUsage } from '../apps/docs/app/content/ai-elements/test-results.tsx'
 import { usage as toolUsage } from '../apps/docs/app/content/ai-elements/tool.tsx'
 import { usage as formUsage } from '../apps/docs/app/content/components/form.tsx'
 import { snippets as formsGuide } from '../apps/docs/app/content/forms.tsx'
@@ -90,6 +92,7 @@ import { presetComponentIcons, presetIconDrawing } from '../packages/cli/src/pre
 import { presetStyleSheet, resolvePreset } from '../packages/cli/src/preset-theme.ts'
 import { rewriteOption, shadcnComponentsJson } from '../apps/docs/app/install.ts'
 import { tsc } from '../scripts/typescript.ts'
+import { attributes, shown, slots, text } from './html.ts'
 import { startMcp } from './mcp-client.ts'
 import { buildWorkspaceRegistry, createConsumerApp, inPool, packCli, runNode, typecheckApp } from './packed-cli.ts'
 import type { PackedCli } from './packed-cli.ts'
@@ -1475,6 +1478,12 @@ describe('the packed remixcn executable', () => {
           assert.doesNotMatch(source, /#remixcn\//, file)
         }
 
+        // The pages' and the guides' usage: complete client entries an app writes with the mixins.
+        assert.equal(guideUsage('terminal'), withoutInstallNote(terminalUsage))
+        assert.equal(guideUsage('test-results'), withoutInstallNote(testResultsUsage))
+        writeFileSync(join(app, 'app/ui/public/commands.tsx'), installedUsage(terminalUsage))
+        writeFileSync(join(app, 'app/ui/public/test-run.tsx'), installedUsage(testResultsUsage))
+
         mkdirSync(join(app, 'app/actions'), { recursive: true })
         writeFileSync(
           join(app, 'app/actions/render.tsx'),
@@ -1483,12 +1492,71 @@ describe('the packed remixcn executable', () => {
             '',
             "import { TerminalError } from '../ui/public/components/terminal.tsx'",
             "import { TestResultsSuites } from '../ui/public/components/test-results.tsx'",
+            "import { Commands } from '../ui/public/commands.tsx'",
+            "import { TestRunRow } from '../ui/public/test-run.tsx'",
             '',
-            'process.stdout.write(await renderToString(<><TerminalError /><TestResultsSuites /></>))',
+            'let runs = [',
+            "  { command: 'pnpm build', exitCode: 0, output: 'Built 12 routes' },",
+            "  { command: 'pnpm lint', exitCode: 1, output: 'Found 2 errors.' },",
+            ']',
+            "let suites = [{ name: 'tax.test.ts', tests: [{ name: 'rounds a total', status: 'failed' as const, error: 'Expected 2.60, received 2.6' }] }]",
+            'process.stdout.write(',
+            '  await renderToString(',
+            '    <>',
+            '      <TerminalError />',
+            '      <TestResultsSuites />',
+            '      <Commands runs={runs} />',
+            "      <TestRunRow run={{ command: 'pnpm test', suites }} />",
+            '    </>,',
+            '  ),',
+            ')',
+            '',
+          ].join('\n'),
+        )
+        writeFileSync(
+          join(app, 'app/actions/render-runs.tsx'),
+          [
+            "import { renderToString } from 'remix/component/server'",
+            '',
+            "import type { TestRun } from '../ui/public/components/test-results.tsx'",
+            "import { TestRunRow } from '../ui/public/test-run.tsx'",
+            '',
+            "let command = 'pnpm test'",
+            'let tests = [',
+            "  { name: 'rounds a total', status: 'failed' as const, error: 'Expected 2.60, received 2.6' },",
+            "  { name: 'adds a fee', status: 'skipped' as const },",
+            ']',
+            'let runs: TestRun[] = [',
+            "  { command, error: 'spawn pnpm ENOENT' },",
+            "  { command, suites: [{ name: 'tax.test.ts', tests }] },",
+            '  { command, running: true },',
+            '  { command, suites: [] },',
+            ']',
+            'let pages: string[] = []',
+            'for (let run of runs) pages.push(await renderToString(<TestRunRow run={run} />))',
+            'process.stdout.write(JSON.stringify(pages))',
             '',
           ].join('\n'),
         )
         typecheck(app)
+
+        // The usage keeps each state of a run readable: an error that kept it from starting, and each test by its status.
+        let runPages = await runNode(['--import', 'remix/node-tsx', 'app/actions/render-runs.tsx'], app)
+        assert.equal(runPages.status, 0, runPages.stderr)
+        let [broken, failed, running, empty] = JSON.parse(runPages.stdout) as string[]
+        assert.match(text(shown(broken!)), /^Failed to run pnpm testspawn pnpm ENOENT/)
+        assert.match(
+          text(shown(failed!)),
+          /^Ran 2 tests, 1 failed, 1 skippedtax\.test\.ts, 2 tests, 1 failed, 1 skippedrounds a total \(failed\)Expected 2\.60, received 2\.6Skipped adds a fee/,
+        )
+        assert.deepEqual(
+          slots(failed!, 'trace-trigger').map((trigger) => trigger.get('aria-expanded')),
+          ['true', 'true', 'true'],
+          'the run, the suite and the failed test each open and close',
+        )
+        assert.equal(attributes(running!, 'slot:trace-trigger').get('aria-expanded'), 'false')
+        assert.match(text(running!), /Waiting for results/)
+        assert.match(text(empty!), /^Found no tests for pnpm testNo tests matched/)
 
         let rendered = await runNode(['--import', 'remix/node-tsx', 'app/actions/render.tsx'], app)
         assert.equal(rendered.status, 0, rendered.stderr)
@@ -1496,6 +1564,10 @@ describe('the packed remixcn executable', () => {
         assert.match(rendered.stdout, /Command failed with exit code 1\./)
         assert.match(rendered.stdout, /Ran 8 tests, 2 failed, 1 skipped/)
         assert.match(rendered.stdout, /Expected status 200, received 500/)
+        assert.match(rendered.stdout, /Ran pnpm build/)
+        assert.match(rendered.stdout, /Found 2 errors\./)
+        assert.match(rendered.stdout, /Ran 1 test, 1 failed/)
+        assert.match(rendered.stdout, /Expected 2\.60, received 2\.6/)
 
         let assets = createAssetServer({
           basePath: '/assets',
@@ -1511,6 +1583,12 @@ describe('the packed remixcn executable', () => {
             'app/ui/public/components/ui/trace.tsx',
             'app/ui/public/components/ui/code-block.tsx',
             'app/ui/public/components/ui/collapsible.tsx',
+            'app/ui/public/lib/terminal-mixins.tsx',
+            'app/ui/public/lib/test-results-mixins.tsx',
+            'app/ui/public/lib/trace-mixins.tsx',
+            'app/ui/public/lib/scroll-follow.ts',
+            'app/ui/public/commands.tsx',
+            'app/ui/public/test-run.tsx',
           ]) {
             let response = await assets.fetch(new Request(`http://localhost/assets/${path}`))
             assert.equal(response?.status, 200, path)

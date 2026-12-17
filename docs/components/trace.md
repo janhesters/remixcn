@@ -106,9 +106,11 @@ The title (`data-slot="trace-title"`). It names the line, so write a sentence th
 
 A description after the title (`data-slot="trace-description"`), for a count, a duration or a diff stat. It uses tabular figures. It moves under a long title instead of squeezing it.
 
-### `trace.trigger()`
+### `trace.trigger({ status })`
 
 A row's trigger, a native `<button>` (`data-slot="trace-trigger"`) beside [collapsible.trigger()](collapsible.md#collapsibletrigger), which gives it `type="button"`, `aria-expanded` and `aria-controls`. Put a line in it. It draws a chevron in its own `::after`, after the line and on its first line, that turns down while the row is open, and takes the `--destructive` color when its line failed. A disabled row's trigger is natively disabled and dimmed.
+
+A trigger may also hold a line's icon, title and status directly, without the line, as [Terminal](terminal.md) and [Test Results](test-results.md) rows do. Then `status` is the line's: it sets `data-status`, colors the trigger `--destructive` for `error`, shimmers its title while `running`, dims its icon while `pending`, and in an announcing `trace()`, reads each change once, as a line does: its own text, with the words of its `trace.status()`.
 
 ### `trace.content()`
 
