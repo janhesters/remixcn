@@ -132,7 +132,7 @@ function Document(handle: Handle<DocumentProps>) {
     let { metadata, assets, children } = handle.props
 
     return (
-      <html lang="en">
+      <html lang="en" data-rmx-preserve-attrs="data-theme data-ready">
         <head>
           <PageHead metadata={metadata} />
           {assets.stylesheets.map((stylesheet) => (
@@ -336,7 +336,7 @@ export function BlockViewDocument(
     let { metadata, Page, props, assets } = handle.props
 
     return (
-      <html lang="en">
+      <html lang="en" data-rmx-preserve-attrs="data-theme data-ready">
         <head>
           <PageHead metadata={metadata} />
           <link rel="stylesheet" href={assets.stylesheets[0]} />
@@ -398,7 +398,7 @@ export function CreatePreviewDocument(handle: Handle<{ canvas: CreateCanvasPage;
     let { canvas, assets } = handle.props
 
     return (
-      <html lang="en">
+      <html lang="en" data-rmx-preserve-attrs="data-theme data-ready">
         <head>
           <PageHead metadata={canvasPreviewMetadata(canvas)} />
           {assets.stylesheets.map((stylesheet) => (

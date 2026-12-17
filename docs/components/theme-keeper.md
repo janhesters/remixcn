@@ -9,7 +9,7 @@ Lets the user pick Light, Dark or System, applies a saved Light or Dark choice b
 
 These files show an app set up the way the installation guide sets up a `remix new` app, with the helper installed at `app/ui/public/lib/theme-keeper.ts`. They import it with a relative path, as the installer writes the imports of the files it installs. With `rewriteRelativeImportExtensions` on, as in a `remix new` app, TypeScript refuses a `#remixcn/` alias import that ends in `.ts` (TS2877). Change the paths if your files live elsewhere.
 
-Put the bootstrap first in `<head>`, before the stylesheets and the runtime's scripts. It's a fixed string from the module, with no user input in it, so it's safe as inline script text.
+Put the bootstrap first in `<head>`, before the stylesheets and the runtime's scripts. It's a fixed string from the module, with no user input in it, so it's safe as inline script text. On Remix 3.2 and later, add `data-rmx-preserve-attrs="data-theme"` (or space-separated client-owned attributes such as `data-theme data-ready`) on `<html>` so Remix keeps `data-theme` in place across document navigations without removing and restoring it. The keeper keeps its `MutationObserver` fallback for older Remix 3 releases and documents that omit the attribute.
 
 ```tsx
 // app/actions/document.tsx
@@ -31,7 +31,7 @@ export function Document(handle: Handle<DocumentProps>) {
   return () => {
     let { title, themeHref, script, children } = handle.props
     return (
-      <html lang="en">
+      <html lang="en" data-rmx-preserve-attrs="data-theme">
         <head>
           <meta charset="utf-8" />
           <script innerHTML={unsafeHTML(themeScript)} />
@@ -124,7 +124,7 @@ Makes a keeper for any element and storage, until `signal` aborts: then it stops
 - `set(choice)`: applies the choice and saves it. When the storage refuses the write, the choice still holds for the open page.
 - `change`: dispatched once each time the choice changes, by `set()` or another tab.
 
-It starts in System when the storage is missing, holds anything but the three choices, or can't be read. When Remix's runtime drops or changes `data-theme` in an in-place update, a mutation observer puts the choice back before the next paint. When another tab saves a choice, it follows; when another tab removes it or clears the storage, it resets to System.
+It starts in System when the storage is missing, holds anything but the three choices, or can't be read. With `data-rmx-preserve-attrs="data-theme"` on `<html>`, Remix 3.2+ preserves the attribute across in-place document updates; without that attribute or on older Remix 3 releases, a mutation observer puts the choice back before the next paint. When another tab saves a choice, it follows; when another tab removes it or clears the storage, it resets to System.
 
 ### `readSavedTheme(storage)`, `isThemeChoice(value)`, `themeChoices`, `themeStorageKey`
 

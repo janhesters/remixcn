@@ -202,7 +202,7 @@ export const page: DocsPage = {
         <ul role="list" mix={nameListStyles}>
           {componentPages.map((component) => (
             <li key={component.path}>
-              <a href={href(component.path)} mix={nameStyles}>
+              <a href={href(component.path)} data-rmx-prefetch="intent" mix={nameStyles}>
                 {component.title}
               </a>
             </li>

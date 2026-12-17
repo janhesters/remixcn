@@ -4,7 +4,8 @@
 // test/site-content.test.e2e.ts and test/site-home.test.e2e.ts, so the e2e
 // lane runs them side by side.
 
-import { existsSync } from 'node:fs'
+import { existsSync, mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
 import type { BrowserContext } from 'playwright'
@@ -90,6 +91,10 @@ interface OpenOptions {
   empty?: string[]
   /** Runs before the page's first navigation, such as to add an init script every document runs first. */
   before?: (page: Page) => Promise<unknown>
+  /** Wraps the static site handler so tests can observe or gate real HTTP requests without disabling browser HTTP cache. */
+  intercept?: (request: Request, next: (request: Request) => Promise<Response>) => Promise<Response>
+  /** Needs the browser's HTTP cache. WebKit's private contexts have none, so there the page opens in a profile of its own on disk. */
+  httpCache?: boolean
 }
 
 export async function open(
@@ -109,9 +114,14 @@ export async function open(
     fonts,
     empty,
     before,
+    intercept,
+    httpCache = false,
   }: OpenOptions = {},
 ) {
-  let server = await createTestServer(createStaticSite(site))
+  let staticHandler = createStaticSite(site)
+  let server = await createTestServer(
+    intercept ? (request) => intercept(request, (req) => Promise.resolve(staticHandler(req))) : staticHandler,
+  )
   // The runner runs cleanups in the order they were added, and t.serve() adds the
   // close of its page and server. So the context a test opens beside that page
   // closes first: a connection it keeps open would hold the server's close (#93).
@@ -125,6 +135,14 @@ export async function open(
       .newContext({ javaScriptEnabled: javaScript, hasTouch: touch, baseURL: server.baseUrl })
     contexts.push(context)
     page = await context.newPage()
+  }
+  let engine = page.context().browser()!.browserType()
+  if (httpCache && engine.name() === 'webkit') {
+    let profile = mkdtempSync(join(tmpdir(), 'remixcn-profile-'))
+    let context = await engine.launchPersistentContext(profile, { baseURL: server.baseUrl })
+    contexts.push(context)
+    context.on('close', () => rmSync(profile, { recursive: true, force: true }))
+    page = context.pages()[0] ?? (await context.newPage())
   }
   await page.setViewportSize({ width, height })
   await page.emulateMedia({ colorScheme, reducedMotion })

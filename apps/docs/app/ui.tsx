@@ -14,6 +14,7 @@ import { transition, visuallyHidden } from '../../../registry/lib/styles.ts'
 import { table } from '../../../registry/ui/table.tsx'
 import { codeBlock, CodeBlockContent } from '../../../registry/ui/code-block.tsx'
 import { ExampleGuard } from './public/example-guard.tsx'
+import { isEligibleDocsHref } from './public/docs-nav.ts'
 import { isPlain, languageOf, tokenize } from './public/highlight.ts'
 import type { Language } from './public/highlight.ts'
 import { MethodTabs, methodIds } from './public/install-tabs.tsx'
@@ -447,13 +448,23 @@ export function TitlePager(handle: Handle<NeighborProps>) {
     return (
       <>
         {previous ? (
-          <a href={previous.href} rel="prev" mix={look}>
+          <a
+            href={previous.href}
+            rel="prev"
+            data-rmx-prefetch={isEligibleDocsHref(previous.href) ? 'viewport' : undefined}
+            mix={look}
+          >
             <ArrowLeftIcon />
             <span mix={styles.hidden}>Previous: {previous.title}</span>
           </a>
         ) : null}
         {next ? (
-          <a href={next.href} rel="next" mix={look}>
+          <a
+            href={next.href}
+            rel="next"
+            data-rmx-prefetch={isEligibleDocsHref(next.href) ? 'viewport' : undefined}
+            mix={look}
+          >
             <span mix={styles.hidden}>Next: {next.title}</span>
             <ArrowRightIcon />
           </a>
@@ -472,14 +483,24 @@ export function FooterPager(handle: Handle<NeighborProps>) {
     return (
       <nav aria-label="Previous and next pages" data-docs-pager="" mix={styles.pager}>
         {previous ? (
-          <a href={previous.href} rel="prev" mix={look}>
+          <a
+            href={previous.href}
+            rel="prev"
+            data-rmx-prefetch={isEligibleDocsHref(previous.href) ? 'viewport' : undefined}
+            mix={look}
+          >
             <ArrowLeftIcon data-icon="inline-start" />
             <span mix={styles.hidden}>Previous: </span>
             {previous.title}
           </a>
         ) : null}
         {next ? (
-          <a href={next.href} rel="next" mix={look}>
+          <a
+            href={next.href}
+            rel="next"
+            data-rmx-prefetch={isEligibleDocsHref(next.href) ? 'viewport' : undefined}
+            mix={look}
+          >
             <span mix={styles.hidden}>Next: </span>
             {next.title}
             <ArrowRightIcon data-icon="inline-end" />

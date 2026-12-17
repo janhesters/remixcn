@@ -33,8 +33,8 @@ export const page: DocsPage = {
         id="home-title"
         title={seoPhrase}
         summary={summary}
-        primary={{ title: 'Get Started', href: href('docs/installation/') }}
-        secondary={{ title: 'View Components', href: href('docs/components/') }}
+        primary={{ title: 'Get Started', href: href('docs/installation/'), prefetch: 'viewport' }}
+        secondary={{ title: 'View Components', href: href('docs/components/'), prefetch: 'viewport' }}
       >
         <CopyPrompt prompt={agentPrompt} />
       </Hero>

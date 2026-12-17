@@ -1,5 +1,6 @@
 import * as assert from 'remix/assert'
-import type { Handle } from 'remix/component'
+import { createRoot, Frame } from 'remix/component'
+import type { FrameHandle, FrameReloadStartEvent, Handle } from 'remix/component'
 import { render } from 'remix/component/test'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
@@ -316,5 +317,238 @@ describe('pending', () => {
     assert.deepEqual(submissions, [{ submitter: 'save', prevented: false }], 'the submission goes ahead')
     await rendered()
     expectMarks(form, idle, 'a submission marks nothing until Remix starts its navigation')
+  })
+
+  it('marks an initiating link via event.element, leaves sibling links idle, and clears on settle or removal', async (t) => {
+    let setMarked!: (marked: boolean) => Promise<void>
+    function Nav(handle: Handle) {
+      let marked = true
+      setMarked = async (next) => {
+        marked = next
+        await handle.update()
+      }
+      return () => (
+        <nav>
+          <a href="/docs/button/" data-testid="first" mix={marked ? pending() : undefined}>
+            Button
+          </a>
+          <a href="/docs/dialog/" data-testid="second" mix={pending()}>
+            Dialog
+          </a>
+        </nav>
+      )
+    }
+
+    let { $ } = mount(t, <Nav />)
+    let first = $('[data-testid="first"]')!
+    let second = $('[data-testid="second"]')!
+    expectMarks(first, idle)
+    expectMarks(second, idle)
+
+    // Completion clears marks; sibling link stays idle.
+    let okNav = startNavigation(first)
+    await rendered()
+    expectMarks(first, running)
+    expectMarks(second, idle, 'sibling link stays idle')
+    await okNav.succeed()
+    expectMarks(first, idle)
+
+    // Failure clears marks.
+    let failNav = startNavigation(first)
+    await rendered()
+    expectMarks(first, running)
+    await failNav.fail()
+    expectMarks(first, idle)
+
+    // Cancellation clears marks.
+    let cancelNav = startNavigation(first)
+    await rendered()
+    expectMarks(first, running)
+    await cancelNav.cancel()
+    expectMarks(first, idle)
+
+    // Superseded event cannot clear a newer navigation on the same link.
+    let older = startNavigation(first)
+    let newer = startNavigation(first)
+    await rendered()
+    await older.cancel()
+    expectMarks(first, running, 'superseded link navigation leaves newer one pending')
+    await newer.succeed()
+    expectMarks(first, idle)
+
+    // Removing the mixin clears pending marks and ignores late settlement.
+    let removed = startNavigation(first)
+    await rendered()
+    expectMarks(first, running)
+    await setMarked(false)
+    expectMarks(first, idle)
+    await removed.succeed()
+    expectMarks(first, idle)
+  })
+
+  it('keeps pending states independent when both a form and a link inside it use pending()', async (t) => {
+    let { $ } = mount(
+      t,
+      <form action="/invoices" method="post" data-testid="form" mix={pending()}>
+        <button type="submit" data-testid="save">
+          Save
+        </button>
+        <a href="/invoices/INV-1001" data-testid="link" mix={pending()}>
+          View invoice
+        </a>
+      </form>,
+    )
+    let form = $('[data-testid="form"]')!
+    let save = $('[data-testid="save"]')!
+    let link = $('[data-testid="link"]')!
+
+    let linkNav = startNavigation(link)
+    await rendered()
+    expectMarks(link, running, 'link marks itself')
+    expectMarks(form, idle, 'form ignores link navigation')
+
+    let formNav = startNavigation(save)
+    await rendered()
+    expectMarks(link, running)
+    expectMarks(form, running)
+
+    await linkNav.succeed()
+    expectMarks(link, idle, 'link clears independently')
+    expectMarks(form, running, 'form stays pending while its submission runs')
+
+    await formNav.succeed()
+    expectMarks(form, idle)
+  })
+})
+
+describe('Frame reloadStart lifecycle', () => {
+  it('tracks reload completion, superseded cancellation, failure, and disposed frame reload', async (t) => {
+    type Deferred = {
+      resolve: (html: string) => void
+      reject: (error: unknown) => void
+      signal?: AbortSignal
+    }
+    let queue: Deferred[] = []
+    let resolveFrame = (_src: string, _target?: string, signal?: AbortSignal) =>
+      new Promise<string>((resolve, reject) => {
+        let entry: Deferred = { resolve, reject, signal }
+        signal?.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')), { once: true })
+        queue.push(entry)
+      })
+
+    let statusLog: string[] = []
+    let capturedFrame: FrameHandle | undefined
+
+    function PanelShell(handle: Handle) {
+      let reloading = false
+      let current: FrameReloadStartEvent | null = null
+      let frame = handle.frames.get('panel')
+
+      handle.queueTask(() => {
+        frame = handle.frames.get('panel')
+        capturedFrame = frame
+        if (!frame) return
+        let onReloadStart = (event: FrameReloadStartEvent) => {
+          current = event
+          reloading = true
+          statusLog.push('start')
+          void handle.update()
+          event.finished.then(
+            (signal) => {
+              statusLog.push(signal.aborted ? 'aborted' : 'done')
+              if (current !== event) return
+              reloading = false
+              void handle.update()
+            },
+            () => {
+              statusLog.push('failed')
+              if (current !== event) return
+              reloading = false
+              void handle.update()
+            },
+          )
+        }
+        frame.addEventListener('reloadStart', onReloadStart)
+        handle.signal.addEventListener('abort', () => frame?.removeEventListener('reloadStart', onReloadStart), {
+          once: true,
+        })
+      })
+
+      return () => (
+        <section
+          data-testid="panel-shell"
+          data-reloading={reloading ? '' : undefined}
+          aria-busy={reloading || undefined}
+        >
+          <Frame name="panel" src="/panel" fallback={<p>Loading panel</p>} />
+        </section>
+      )
+    }
+
+    let container = document.createElement('div')
+    document.body.append(container)
+    let root = createRoot(container, {
+      frameInit: {
+        resolveFrame: (src, options) => resolveFrame(src, options?.target, options?.signal),
+      },
+    })
+    t.after(() => {
+      root.dispose()
+      container.remove()
+    })
+
+    root.render(<PanelShell />)
+    root.flush()
+    await rendered()
+    // Initial frame load
+    assert.equal(queue.length, 1)
+    queue.shift()!.resolve('<p data-testid="panel-body">Initial</p>')
+    await new Promise((done) => setTimeout(done, 20))
+
+    assert.ok(capturedFrame, 'named frame handle is available')
+    let shell = container.querySelector('[data-testid="panel-shell"]')!
+    assert.equal(shell.getAttribute('data-reloading'), null)
+
+    // 1. Successful reload
+    let reload1 = capturedFrame.reload()
+    await rendered()
+    assert.equal(shell.getAttribute('data-reloading'), '')
+    assert.equal(shell.getAttribute('aria-busy'), 'true')
+    queue.shift()!.resolve('<p data-testid="panel-body">Updated 1</p>')
+    await reload1
+    await rendered()
+    assert.equal(shell.getAttribute('data-reloading'), null)
+
+    // 2. Superseded reload: first aborts while second stays active until it completes.
+    let reload2a = capturedFrame.reload()
+    await rendered()
+    let reload2b = capturedFrame.reload()
+    await rendered()
+    assert.equal(shell.getAttribute('data-reloading'), '')
+    let firstPending = queue.shift()!
+    let secondPending = queue.shift()!
+    assert.equal(firstPending.signal?.aborted, true, 'superseded reload signal is aborted')
+    await reload2a.catch(() => {})
+    await rendered()
+    assert.equal(shell.getAttribute('data-reloading'), '', 'newer reload keeps reloading state active')
+    secondPending.resolve('<p data-testid="panel-body">Updated 2</p>')
+    await reload2b
+    await rendered()
+    assert.equal(shell.getAttribute('data-reloading'), null)
+
+    // 3. Failed reload clears reloading state cleanly.
+    let reload3 = capturedFrame.reload()
+    await rendered()
+    assert.equal(shell.getAttribute('data-reloading'), '')
+    queue.shift()!.reject(new TypeError('network failure'))
+    await assert.rejects(() => reload3)
+    await rendered()
+    assert.equal(shell.getAttribute('data-reloading'), null)
+    assert.ok(statusLog.includes('failed'))
+
+    // 4. Reloading a disposed frame returns an already-aborted AbortSignal instead of throwing.
+    root.dispose()
+    let disposedSignal = await capturedFrame!.reload()
+    assert.equal(disposedSignal.aborted, true, 'disposed frame reload resolves to an aborted signal')
   })
 })

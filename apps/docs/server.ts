@@ -6,8 +6,23 @@ import { serve } from 'remix/node-fetch-server'
 
 import { createDocsSite } from './app/router.tsx'
 import { basePath } from './app/site.ts'
+import { attachGracefulShutdown } from './shutdown.ts'
 
-let site = await createDocsSite()
-let server = await serve({ fetch: site.fetch, hostname: 'localhost', port: Number(process.env.PORT ?? 4440) })
+export async function startDocsServer(port = Number(process.env.PORT ?? 4440)) {
+  let site = await createDocsSite()
+  try {
+    let server = await serve({ fetch: site.fetch, hostname: 'localhost', port })
+    let lifecycle = attachGracefulShutdown(server, { onAfterStop: () => site.close() })
+    return { server, site, ...lifecycle }
+  } catch (error) {
+    await site.close().catch((closeError) => {
+      process.stderr.write(`Failed to close docs site after startup failure: ${String(closeError)}\n`)
+    })
+    throw error
+  }
+}
 
-process.stdout.write(`RemixCN docs: ${new URL(basePath, server.url)}\n`)
+if (import.meta.main) {
+  let { server } = await startDocsServer()
+  process.stdout.write(`RemixCN docs: ${new URL(basePath, server.url)}\n`)
+}

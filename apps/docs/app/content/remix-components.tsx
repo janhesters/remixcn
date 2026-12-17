@@ -6,6 +6,7 @@ const sections = {
   props: { id: 'props', title: 'Props are element props' },
   mix: { id: 'mixins', title: 'Mixins: styles, events and refs' },
   events: { id: 'events', title: 'Events and controlled state' },
+  navigation: { id: 'navigation', title: 'Navigation and frame reloads' },
   refs: { id: 'refs', title: 'Refs' },
   entries: { id: 'client-entries', title: 'Client entries' },
   react: { id: 'not-react', title: 'Not React' },
@@ -31,6 +32,9 @@ export const page: DocsPage = {
     'uncontrolled',
     'clientEntry',
     'hydration',
+    'pending',
+    'reloadStart',
+    'FrameReloadStartEvent',
     'react',
     'asChild',
   ],
@@ -169,6 +173,70 @@ import { marker } from '#remixcn/ui/marker.tsx'
           or <Code>defaultOpen</Code>, and the event still tells you about each change.
         </P>
       </Section>
+      <Section {...sections.navigation}>
+        <P>
+          Native links and form submissions dispatch <Code>rmx:navigation</Code> when Remix intercepts them. Mix{' '}
+          <Code>pending()</Code> from <Code>#remixcn/lib/navigation.ts</Code> onto a link, submit button, or form to set{' '}
+          <Code>data-pending</Code> and <Code>aria-busy="true"</Code> while its own navigation runs, until{' '}
+          <Code>event.finished</Code> settles.
+        </P>
+        <P>
+          An independent <Code>frame.reload()</Code> dispatches no <Code>rmx:navigation</Code> event. Listen to{' '}
+          <Code>reloadStart</Code> on the frame handle and follow <Code>FrameReloadStartEvent.finished</Code> to track
+          completion, cancellation, or failure:
+        </P>
+        <Snippet
+          title="TSX"
+          code={`import { clientEntry, on } from 'remix/component'
+import type { FrameReloadStartEvent, Handle } from 'remix/component'
+
+export const RefreshStatus = clientEntry(import.meta.url, function RefreshStatus(handle: Handle) {
+  let reloading = false
+  let status = ''
+  let active: FrameReloadStartEvent | undefined
+
+  handle.frame.addEventListener(
+    'reloadStart',
+    (event) => {
+      active = event
+      reloading = true
+      status = 'Refreshing…'
+      void handle.update()
+
+      void event.finished.then(
+        (reloadSignal) => {
+          if (active !== event || handle.signal.aborted) return
+          reloading = false
+          status = reloadSignal.aborted ? 'Refresh cancelled' : 'Up to date'
+          void handle.update()
+        },
+        () => {
+          if (active !== event || handle.signal.aborted) return
+          reloading = false
+          status = 'Refresh failed'
+          void handle.update()
+        },
+      )
+    },
+    { signal: handle.signal },
+  )
+
+  return () => (
+    <div>
+      <button
+        type="button"
+        aria-busy={reloading ? 'true' : undefined}
+        mix={on('click', () => void handle.frame.reload())}
+      >
+        Refresh
+      </button>
+      <span role="status">{status}</span>
+    </div>
+  )
+})`}
+          label="following an independent frame reload with reloadStart"
+        />
+      </Section>
       <Section {...sections.refs}>
         <P>
           There's no <Code>forwardRef</Code>. Pass <Code>ref()</Code> with <Code>mix</Code>: it calls you with the
@@ -195,17 +263,67 @@ import { input } from '#remixcn/ui/input.tsx'
       <Section {...sections.entries}>
         <P>
           <Code>clientEntry(import.meta.url, Component)</Code> marks a component that hydrates in the browser. Remix
-          serializes its props to JSON, and renders its component children on the server to static HTML. So:
+          serializes an entry's own props to JSON and renders plain (non-entry) component children on the server to
+          static HTML. Since Remix 3.4 (and on pinned Remix 3.5), a nested <Code>clientEntry()</Code> passed in props or
+          children hydrates independently, keeps its state across outer updates and frame reloads, loads dynamically
+          when rendered later (such as inside a closed dialog or portal), and reads context set via{' '}
+          <Code>handle.context.set()</Code> on the outer entry during server rendering:
         </P>
+        <Snippet
+          title="TSX"
+          code={`import { clientEntry, on } from 'remix/component'
+import type { Handle, RemixNode } from 'remix/component'
+
+export const CounterButton = clientEntry(import.meta.url, function CounterButton(handle: Handle<{ label: string }>) {
+  let count = 0
+  return () => (
+    <button
+      type="button"
+      mix={on('click', () => {
+        count++
+        void handle.update()
+      })}
+    >
+      {handle.props.label}: {count}
+    </button>
+  )
+})
+
+export const PanelShell = clientEntry(
+  import.meta.url,
+  function PanelShell(handle: Handle<{ title: string; children?: RemixNode }>) {
+    let open = true
+    handle.context.set({ title: handle.props.title })
+    return () => (
+      <section>
+        <button
+          type="button"
+          mix={on('click', () => {
+            open = !open
+            void handle.update()
+          })}
+        >
+          {open ? 'Hide' : 'Show'} {handle.props.title}
+        </button>
+        {open ? <div>{handle.props.children}</div> : null}
+      </section>
+    )
+  },
+)
+
+// Server-rendered: PanelShell and CounterButton hydrate independently.
+// <PanelShell title="Billing"><CounterButton label="Approvals" /></PanelShell>`}
+          label="nested client entries hydrating independently on Remix 3.5"
+        />
         <List>
           <li>
-            Parts that take your mixins or functions, or that hold live children, such as a select, a menu or a toggle
-            group, aren't entries themselves. Put them in a component of yours that you mark with{' '}
-            <Code>clientEntry(...)</Code>, as every example on these pages does.
+            Parts that take your mixins or callback functions, or plain compound parts whose non-entry children share
+            live updates, stay plain components rather than entries themselves. Put them in a component of yours that
+            you mark with <Code>clientEntry(...)</Code>, as every example on these pages does.
           </li>
           <li>
-            Give an entry only JSON props: strings, numbers, booleans, lists and plain objects, such as the{' '}
-            <Code>action</Code> of a form. Keep functions and mixins inside it.
+            Give an entry only serializable props: strings, numbers, booleans, arrays, plain objects, and nested{' '}
+            <Code>clientEntry()</Code> elements. Keep functions and mixins inside the entry.
           </li>
           <li>
             The server's HTML must work without the entry: links navigate, forms submit, and each component page says

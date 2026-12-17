@@ -6,7 +6,7 @@
 // time it opens, without the search in its URL, so nothing typed leaves the
 // page. Without the index, it still finds the pages. Without scripting, the
 // button hides and the navigation lists every page.
-import { css, navigate, on, ref } from 'remix/component'
+import { css, navigate, on, prefetch, ref } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { ChevronRightIcon, SearchIcon } from '../../../../registry/lib/icons.tsx'
@@ -16,6 +16,7 @@ import { command, onCommandSelect, onCommandValueChange } from '../../../../regi
 import { dialog, onDialogChange, onDialogChangeComplete } from '../../../../registry/ui/dialog.tsx'
 import { kbd } from '../../../../registry/ui/kbd.tsx'
 
+import { canonicalDocumentUrl, isEligibleDocsHref } from './docs-nav.ts'
 import {
   articleValue,
   closeMatch,
@@ -153,6 +154,12 @@ function MarkedText(handle: Handle<Marked>) {
   }
 }
 
+function highlightedHref(value: string): string | undefined {
+  if (value.startsWith('page ')) return value.slice(5)
+  if (value.startsWith('text ')) return value.slice(5)
+  return undefined
+}
+
 type IndexState = 'idle' | 'loading' | 'ready' | 'failed'
 
 /**
@@ -191,12 +198,58 @@ export function DocsSearch(handle: Handle<DocsSearchProps>) {
       })
   }
 
+  let activePrefetch: { url: string; controller: AbortController } | undefined
+  // Only trigger imperative prefetch after explicit selection intent (keyboard
+  // navigation or real pointer movement in the results list), never while merely typing.
+  let explicitIntent = false
+  let lastPointer: { x: number; y: number } | undefined
+
+  let cancelPrefetch = () => {
+    activePrefetch?.controller.abort()
+    activePrefetch = undefined
+  }
+
+  let syncPrefetch = (value: string) => {
+    if (!open || typeof location === 'undefined') {
+      cancelPrefetch()
+      return
+    }
+    let rawHref = highlightedHref(value)
+    if (!rawHref || !isEligibleDocsHref(rawHref, location.href)) {
+      cancelPrefetch()
+      return
+    }
+    let targetUrl = canonicalDocumentUrl(rawHref, location.href)
+    let currentUrl = canonicalDocumentUrl(location.href, location.href)
+    if (!targetUrl || targetUrl === currentUrl) {
+      cancelPrefetch()
+      return
+    }
+    if (activePrefetch?.url === targetUrl) return
+    cancelPrefetch()
+    let controller = new AbortController()
+    activePrefetch = { url: targetUrl, controller }
+    prefetch(targetUrl, { signal: controller.signal })
+  }
+
+  handle.signal.addEventListener('abort', cancelPrefetch, { once: true })
+
   let setOpen = (next: boolean) => {
     if (next && !open) {
       destination = undefined
       returnTo = handle.props.onOpen?.() ?? null
       search = ''
+      highlighted = ''
+      explicitIntent = false
+      lastPointer = undefined
+      cancelPrefetch()
       loadIndex()
+    } else if (!next && open) {
+      explicitIntent = false
+      lastPointer = undefined
+      let chosenUrl =
+        destination && typeof location !== 'undefined' ? canonicalDocumentUrl(destination, location.href) : undefined
+      if (!chosenUrl || activePrefetch?.url !== chosenUrl) cancelPrefetch()
     }
     open = next
     void handle.update()
@@ -216,17 +269,21 @@ export function DocsSearch(handle: Handle<DocsSearchProps>) {
     if (isOpen || destination === undefined) return
     let url = new URL(destination, location.href)
     destination = undefined
-    if (url.pathname !== location.pathname || url.search !== location.search) {
-      await navigate(url.href)
-      return
+    try {
+      if (url.pathname !== location.pathname || url.search !== location.search) {
+        await navigate(url.href)
+        return
+      }
+      // A section on this page: its fragment may be in the URL already, where
+      // following it again scrolls nowhere, so the heading comes into view here.
+      if (url.hash !== location.hash) await navigate(url.href)
+      let id = decodeURIComponent(url.hash.slice(1))
+      let target = id ? document.getElementById(id) : null
+      if (target) reveal(target)
+      else if (!id) window.scrollTo(0, 0)
+    } finally {
+      cancelPrefetch()
     }
-    // A section on this page: its fragment may be in the URL already, where
-    // following it again scrolls nowhere, so the heading comes into view here.
-    if (url.hash !== location.hash) await navigate(url.href)
-    let id = decodeURIComponent(url.hash.slice(1))
-    let target = id ? document.getElementById(id) : null
-    if (target) reveal(target)
-    else if (!id) window.scrollTo(0, 0)
   }
 
   // Moves focus into the field once it's on, with the caret after the query.
@@ -250,6 +307,8 @@ export function DocsSearch(handle: Handle<DocsSearchProps>) {
     event.preventDefault()
     event.stopPropagation()
     search = next
+    explicitIntent = false
+    cancelPrefetch()
     void handle.update().then(focusField)
   }
 
@@ -313,8 +372,22 @@ export function DocsSearch(handle: Handle<DocsSearchProps>) {
               <div
                 mix={[
                   command.root(),
+                  on('keydown', (event) => {
+                    if (
+                      event.key === 'ArrowDown' ||
+                      event.key === 'ArrowUp' ||
+                      event.key === 'Home' ||
+                      event.key === 'End' ||
+                      (event.ctrlKey && ['n', 'p', 'j', 'k'].includes(event.key.toLowerCase()))
+                    ) {
+                      explicitIntent = true
+                      if (highlighted) syncPrefetch(highlighted)
+                    }
+                  }),
                   onCommandValueChange((event) => {
                     highlighted = event.value
+                    if (explicitIntent) syncPrefetch(highlighted)
+                    else cancelPrefetch()
                     void handle.update()
                   }),
                 ]}
@@ -329,12 +402,30 @@ export function DocsSearch(handle: Handle<DocsSearchProps>) {
                       ref((node) => (field = node as HTMLInputElement)),
                       on('input', (event) => {
                         search = event.currentTarget.value
+                        explicitIntent = false
+                        cancelPrefetch()
                         void handle.update()
                       }),
                     ]}
                   />
                 </div>
-                <div aria-label="Results" mix={command.list()}>
+                <div
+                  aria-label="Results"
+                  mix={[
+                    command.list(),
+                    on('pointermove', (event) => {
+                      let nextPointer = { x: event.clientX, y: event.clientY }
+                      if (lastPointer && lastPointer.x === nextPointer.x && lastPointer.y === nextPointer.y) return
+                      if (!lastPointer && event.movementX === 0 && event.movementY === 0) {
+                        lastPointer = nextPointer
+                        return
+                      }
+                      lastPointer = nextPointer
+                      explicitIntent = true
+                      if (highlighted) syncPrefetch(highlighted)
+                    }),
+                  ]}
+                >
                   <p mix={command.empty()}>{waiting ? 'Searching the articles…' : 'No results found.'}</p>
                   {pages.map(({ group, entries }) => (
                     <div key={group} mix={command.group({ heading: group })}>

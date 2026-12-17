@@ -5,19 +5,20 @@
 import { createElement, createMixin, on } from 'remix/component'
 import type { MixinFactory, NavigationEvent } from 'remix/component'
 
-/** The elements a native form navigation starts on: a submit button or the form itself. */
-export type PendingHost = HTMLButtonElement | HTMLInputElement | HTMLFormElement
+/** The elements a native navigation starts on: a link, a submit button, or a form. */
+export type PendingHost = HTMLAnchorElement | HTMLButtonElement | HTMLInputElement | HTMLFormElement
 
 /**
- * Marks a submit button or a form with `data-pending` and `aria-busy="true"`
- * while a submission it started runs: from Remix's `rmx:navigation` event
+ * Marks a link, submit button, or form with `data-pending` and `aria-busy="true"`
+ * while a navigation it started runs: from Remix's `rmx:navigation` event
  * until that navigation's `finished` promise settles, whether it renders,
- * fails, or another navigation replaces it. A newer submission of the same
- * element keeps the marks until that one settles. A button marks only the
- * submissions it sends; a form marks every submission of its own, and never
- * a link's navigation inside it. Nothing else changes: the marks never
- * disable, cancel or resubmit anything, the server renders neither, and
- * removing the mixin or its element drops them.
+ * fails, or another navigation replaces it. A newer navigation of the same
+ * element keeps the marks until that one settles. A link matches `event.element`,
+ * a button marks only the submissions it sends (`event.submitter`), and a form
+ * marks every submission of its own (`event.element`), never a link's navigation
+ * inside it. Nothing else changes: the marks never disable, cancel or resubmit
+ * anything, the server renders neither, and removing the mixin or its element
+ * drops them.
  */
 export const pending: MixinFactory<PendingHost> = createMixin<PendingHost>((handle) => {
   // The newest submission this element started, while it runs. The listener
@@ -28,9 +29,11 @@ export const pending: MixinFactory<PendingHost> = createMixin<PendingHost>((hand
   let disposed = handle.signal
 
   async function follow(event: NavigationEvent) {
-    // localName, not instanceof, so a form from another window counts too.
+    // localName, not instanceof, so elements from another window count too.
     let host = event.currentTarget as PendingHost
-    if (host.localName === 'form' ? event.element !== host : event.submitter !== host) return
+    let matches =
+      host.localName === 'form' || host.localName === 'a' ? event.element === host : event.submitter === host
+    if (!matches) return
 
     current = event
     void handle.update()
