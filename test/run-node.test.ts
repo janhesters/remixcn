@@ -1,7 +1,6 @@
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { setTimeout as delay } from 'node:timers/promises'
 
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
@@ -16,13 +15,8 @@ function scratch(t: TestContext) {
   return folder
 }
 
-async function until(check: () => boolean, ms = 10_000) {
-  let end = Date.now() + ms
-  while (!check()) {
-    if (Date.now() > end) throw new Error('timed out waiting')
-    await delay(20)
-  }
-}
+/** The time bound and polling pace this file's waits keep with `t.waitFor()`. */
+const patience = { timeout: 10_000, interval: 20 }
 
 describe('runNode', () => {
   it('passes when the script exits with 0, and fails with its output otherwise', async (t) => {
@@ -60,7 +54,7 @@ setInterval(() => {}, 1000)
     let stop = new AbortController()
 
     let running = runNode([script], { cwd: folder, signal: stop.signal })
-    await until(() => existsSync(ready))
+    await t.waitFor(() => assert.ok(existsSync(ready), 'the child is ready'), patience)
     stop.abort()
 
     await assert.rejects(running)
@@ -88,7 +82,10 @@ spawnSync(process.execPath, [${JSON.stringify(worker)}], { stdio: 'pipe' })
     let stop = new AbortController()
 
     let running = runNode([script], { cwd: folder, signal: stop.signal })
-    await until(() => existsSync(pidFile) && readFileSync(pidFile, 'utf8') !== '')
+    await t.waitFor(
+      () => assert.ok(existsSync(pidFile) && readFileSync(pidFile, 'utf8') !== '', 'the worker wrote its pid'),
+      patience,
+    )
     let pid = Number(readFileSync(pidFile, 'utf8'))
     t.after(() => {
       try {

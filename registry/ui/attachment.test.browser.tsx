@@ -27,13 +27,8 @@ function mount(t: TestContext, node: RemixNode) {
   return result
 }
 
-async function waitFor(condition: () => boolean, message: string) {
-  let deadline = performance.now() + 3000
-  while (!condition()) {
-    if (performance.now() > deadline) throw new Error(`Timed out: ${message}`)
-    await new Promise((resolve) => requestAnimationFrame(resolve))
-  }
-}
+/** The time bound and polling pace this file's waits keep with `t.waitFor()`. */
+const patience = { timeout: 3000, interval: 10 }
 
 async function frames(count: number) {
   for (let index = 0; index < count; index++) await new Promise((resolve) => requestAnimationFrame(resolve))
@@ -161,8 +156,8 @@ describe('attachment roles on plain elements', () => {
       />,
     )
 
-    await waitFor(() => mount.element.dataset.imageStatus === 'error', 'the image fails')
-    await waitFor(() => statuses.at(-1) === 'error', 'the failure is announced')
+    await t.waitFor(() => assert.ok(mount.element.dataset.imageStatus === 'error', 'the image fails'), patience)
+    await t.waitFor(() => assert.ok(statuses.at(-1) === 'error', 'the failure is announced'), patience)
     assert.equal(getComputedStyle(mount.element).display, 'none')
 
     await mount.update({ element: <img src={broken} alt="" /> })
@@ -175,15 +170,19 @@ describe('attachment roles on plain elements', () => {
     let second = new Blob([square.replace('teal', 'navy')], { type: 'image/svg+xml' })
     let mount = await mountMixins<HTMLImageElement>(t, <img alt="" mix={attachment.image({ file: first })} />)
 
-    await waitFor(() => mount.element.dataset.imageStatus === 'loaded', 'the first file shows')
+    await t.waitFor(() => assert.ok(mount.element.dataset.imageStatus === 'loaded', 'the first file shows'), patience)
     assert.equal(mount.element.src, urls.created[0])
 
     await mount.update({ element: <img alt="" mix={attachment.image({ file: second })} /> })
-    await waitFor(
-      () => mount.element.dataset.imageStatus === 'loaded' && mount.element.src === urls.created[1],
-      'the second file shows',
+    await t.waitFor(
+      () =>
+        assert.ok(
+          mount.element.dataset.imageStatus === 'loaded' && mount.element.src === urls.created[1],
+          'the second file shows',
+        ),
+      patience,
     )
-    await waitFor(() => urls.revoked.length === 1, 'the first URL is released')
+    await t.waitFor(() => assert.ok(urls.revoked.length === 1, 'the first URL is released'), patience)
 
     await mount.unmount()
     assert.deepEqual([...urls.revoked].sort(), [...urls.created].sort())
@@ -208,19 +207,25 @@ describe('attachment in the browser', () => {
     let statuses: ImageStatus[] = []
     let { container } = mount(t, <Preview initial={{ src: photo }} next={{ src: broken }} statuses={statuses} />)
 
-    await waitFor(() => image(container)?.dataset.imageStatus === 'loaded', 'the image loads')
+    await t.waitFor(() => assert.ok(image(container)?.dataset.imageStatus === 'loaded', 'the image loads'), patience)
     let media = container.querySelector('[data-slot="attachment-media"]')!.getBoundingClientRect()
     let shown = image(container)!.getBoundingClientRect()
     assert.deepEqual([shown.width, shown.height], [media.width, media.height])
     assert.equal(getComputedStyle(image(container)!).display, 'block')
 
     click(container, 'swap')
-    await waitFor(() => image(container)?.dataset.imageStatus === 'error', 'the replaced image fails')
+    await t.waitFor(
+      () => assert.ok(image(container)?.dataset.imageStatus === 'error', 'the replaced image fails'),
+      patience,
+    )
     assert.equal(getComputedStyle(image(container)!).display, 'none')
     assert.equal(image(container)!.alt, 'Screenshot of the invoice list')
 
     click(container, 'swap')
-    await waitFor(() => image(container)?.dataset.imageStatus === 'loaded', 'the image loads again')
+    await t.waitFor(
+      () => assert.ok(image(container)?.dataset.imageStatus === 'loaded', 'the image loads again'),
+      patience,
+    )
     assert.equal(getComputedStyle(image(container)!).display, 'block')
     assert.equal(statuses.at(-1), 'loaded')
     assert.ok(statuses.includes('error'))
@@ -233,18 +238,24 @@ describe('attachment in the browser', () => {
     let statuses: ImageStatus[] = []
     let { container } = mount(t, <Preview initial={{ file: first }} next={{ file: second }} statuses={statuses} />)
 
-    await waitFor(() => image(container)?.dataset.imageStatus === 'loaded', 'the local file shows')
+    await t.waitFor(
+      () => assert.ok(image(container)?.dataset.imageStatus === 'loaded', 'the local file shows'),
+      patience,
+    )
     assert.equal(urls.created.length, 1)
     assert.equal(image(container)!.src, urls.created[0])
     assert.deepEqual(urls.revoked, [])
 
     click(container, 'swap')
-    await waitFor(() => urls.created.length === 2 && image(container)?.src === urls.created[1], 'the new file shows')
-    await waitFor(() => urls.revoked.length === 1, 'the first URL is released')
+    await t.waitFor(
+      () => assert.ok(urls.created.length === 2 && image(container)?.src === urls.created[1], 'the new file shows'),
+      patience,
+    )
+    await t.waitFor(() => assert.ok(urls.revoked.length === 1, 'the first URL is released'), patience)
     assert.deepEqual(urls.revoked, [urls.created[0]])
 
     click(container, 'remove')
-    await waitFor(() => urls.revoked.length === 2, 'the second URL is released')
+    await t.waitFor(() => assert.ok(urls.revoked.length === 2, 'the second URL is released'), patience)
     assert.deepEqual(urls.revoked, urls.created)
   })
 
@@ -254,9 +265,12 @@ describe('attachment in the browser', () => {
     let second = new Blob([square.replace('teal', 'navy')], { type: 'image/svg+xml' })
     let { container } = mount(t, <Preview initial={{ file: first }} next={{ file: second }} statuses={[]} />)
 
-    await waitFor(() => image(container)?.dataset.imageStatus === 'loaded', 'the local file shows')
+    await t.waitFor(
+      () => assert.ok(image(container)?.dataset.imageStatus === 'loaded', 'the local file shows'),
+      patience,
+    )
     click(container, 'swap-and-remove')
-    await waitFor(() => image(container) === null, 'the preview is removed')
+    await t.waitFor(() => assert.ok(image(container) === null, 'the preview is removed'), patience)
     await frames(5)
 
     assert.ok(urls.created.length >= 1)
@@ -269,7 +283,7 @@ describe('attachment in the browser', () => {
     let { container } = mount(t, <Preview initial={{ file }} next={{ file }} statuses={statuses} />)
 
     // Remove it as soon as its image exists, before it has loaded.
-    await waitFor(() => image(container) !== null, 'the preview renders')
+    await t.waitFor(() => assert.ok(image(container) !== null, 'the preview renders'), patience)
     click(container, 'remove')
     let seen = statuses.length
     await frames(10)
@@ -283,7 +297,7 @@ describe('attachment in the browser', () => {
     let file = new Blob(['not an image'], { type: 'image/png' })
     let { container } = mount(t, <Preview initial={{ file }} next={{ file }} statuses={statuses} />)
 
-    await waitFor(() => image(container)?.dataset.imageStatus === 'error', 'the preview fails')
+    await t.waitFor(() => assert.ok(image(container)?.dataset.imageStatus === 'error', 'the preview fails'), patience)
     assert.equal(getComputedStyle(image(container)!).display, 'none')
   })
 

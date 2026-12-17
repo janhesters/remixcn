@@ -162,7 +162,7 @@ Added in PR #54 (overlays, 2026-10-29):
 Added in PR #57 (Toast, 2026-10-29):
 
 - After `page.clock.install()` + `pauseAt(...)`, the page's `setTimeout` and `requestAnimationFrame` stand still. `page.waitForFunction` (polls with rAF) and axe-core (`AxeBuilder.analyze`, uses page timers) then hang until the lane times out, with no output if piped. Poll from Node (`page.evaluate` in a loop with Node's setTimeout), and run axe on a page without a paused clock.
-- `remix/test`'s `t.useFakeTimers()` fakes only setTimeout/setInterval, not `performance.now()` or `Date.now()`. Code that measures remaining time needs `t.mock.method(performance, 'now', () => now)` moved together with `timers.advance`.
+- `remix/test`'s `t.useFakeTimers()` (`@remix-run/test` 1.2.2, pinned through `remix` 3.5.0) fakes the timers, `AbortSignal.timeout()`, `Date` and `performance.now()`. The fake `performance.now()` starts at 0 and moves with `timers.advance`, also to each timer's own time while it fires, so code that measures remaining time needs no mock of its own beside it (#1377).
 - Fixed toasts cover example buttons, so Playwright clicks time out ("subtree intercepts pointer events"). Trigger example buttons with `locator.dispatchEvent('click')` in captures and tests.
 - Fixture server ports: style-reference 4400, button 4401, layout 4402, toast 4403 (and #46's controls), code-block 4428, dialog 4413. Newer PRs pick 4400 + ticket number (4405, 4407, 4410, 4413, 4420, 4423, 4428). Check main and the open PRs before picking one.
 

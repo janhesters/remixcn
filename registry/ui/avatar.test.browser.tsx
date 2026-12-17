@@ -31,13 +31,8 @@ function mount(t: TestContext, node: RemixNode) {
   return result
 }
 
-async function waitFor(condition: () => boolean, message: string) {
-  let deadline = performance.now() + 3000
-  while (!condition()) {
-    if (performance.now() > deadline) throw new Error(`Timed out: ${message}`)
-    await new Promise((resolve) => requestAnimationFrame(resolve))
-  }
-}
+/** The time bound and polling pace this file's waits keep with `t.waitFor()`. */
+const patience = { timeout: 3000, interval: 10 }
 
 const shows = (element: Element | null) =>
   !!element && getComputedStyle(element).display !== 'none' && getComputedStyle(element).visibility !== 'hidden'
@@ -118,20 +113,29 @@ describe('avatar.image() on a plain image', () => {
       />,
     )
 
-    await waitFor(() => mount.element.getAttribute('data-image-status') === 'loaded', 'the image loads')
-    await waitFor(() => statuses.includes('loaded'), 'the event arrives')
+    await t.waitFor(
+      () => assert.ok(mount.element.getAttribute('data-image-status') === 'loaded', 'the image loads'),
+      patience,
+    )
+    await t.waitFor(() => assert.ok(statuses.includes('loaded'), 'the event arrives'), patience)
 
     assert.equal(mount.element.getAttribute('data-slot'), 'avatar-image')
     assert.equal(mount.element.getAttribute('alt'), 'Ada Lovelace')
     assert.equal(statuses.at(-1), 'loaded')
-    await waitFor(() => !mount.element.hasAttribute('aria-hidden'), 'the loaded image takes over the name')
+    await t.waitFor(
+      () => assert.ok(!mount.element.hasAttribute('aria-hidden'), 'the loaded image takes over the name'),
+      patience,
+    )
   })
 
   it('keeps an image that is loading or failed out of the accessibility tree, so the fallback names the avatar', async (t) => {
     let mount = await mountMixins<HTMLImageElement>(t, <img src={broken} alt="Ada Lovelace" mix={avatar.image()} />)
 
     assert.equal(mount.element.getAttribute('aria-hidden'), 'true')
-    await waitFor(() => mount.element.getAttribute('data-image-status') === 'error', 'the image fails')
+    await t.waitFor(
+      () => assert.ok(mount.element.getAttribute('data-image-status') === 'error', 'the image fails'),
+      patience,
+    )
     assert.equal(mount.element.getAttribute('aria-hidden'), 'true')
     assert.equal(mount.element.getAttribute('alt'), 'Ada Lovelace')
   })
@@ -149,7 +153,14 @@ describe('avatar.image() on a plain image', () => {
       </div>,
     )
 
-    await waitFor(() => seen.some((event) => event.status === 'error'), 'the failure is announced')
+    await t.waitFor(
+      () =>
+        assert.ok(
+          seen.some((event) => event.status === 'error'),
+          'the failure is announced',
+        ),
+      patience,
+    )
 
     let failure = seen.find((event) => event.status === 'error')!
     assert.equal(failure.bubbles, true)
@@ -161,7 +172,7 @@ describe('avatar.image() on a plain image', () => {
       within: (element) => <span mix={avatar()}>{element}</span>,
     })
     let root = mount.element.parentElement!
-    await waitFor(() => statusOf(root) === 'loaded', 'the image loads')
+    await t.waitFor(() => assert.ok(statusOf(root) === 'loaded', 'the image loads'), patience)
 
     await mount.update({ element: <img src={photo} alt="" /> })
 
@@ -175,10 +186,10 @@ describe('avatar in the browser', () => {
     let statuses: ImageStatus[] = []
     let { container } = mount(t, <Picker initial={photo} next={broken} statuses={statuses} />)
 
-    await waitFor(() => statusOf(avatarAt(container)) === 'loaded', 'the image loads')
+    await t.waitFor(() => assert.ok(statusOf(avatarAt(container)) === 'loaded', 'the image loads'), patience)
 
     assert.deepEqual(state(avatarAt(container)), { image: 'shown', fallback: null })
-    await waitFor(() => statuses.at(-1) === 'loaded', 'the event arrives')
+    await t.waitFor(() => assert.ok(statuses.at(-1) === 'loaded', 'the event arrives'), patience)
   })
 
   it('shows the fallback while a new image loads, so the avatar never shows a blank', async (t) => {
@@ -187,7 +198,7 @@ describe('avatar in the browser', () => {
 
     assert.equal(statusOf(root), 'loading')
     assert.deepEqual(state(root), { image: 'hidden', fallback: 'AL' })
-    await waitFor(() => statusOf(root) === 'loaded', 'the image loads')
+    await t.waitFor(() => assert.ok(statusOf(root) === 'loaded', 'the image loads'), patience)
     assert.deepEqual(state(root), { image: 'shown', fallback: null })
   })
 
@@ -195,39 +206,42 @@ describe('avatar in the browser', () => {
     let statuses: ImageStatus[] = []
     let { container } = mount(t, <Picker initial={broken} next={photo} statuses={statuses} />)
 
-    await waitFor(() => statusOf(avatarAt(container)) === 'error', 'the image fails')
+    await t.waitFor(() => assert.ok(statusOf(avatarAt(container)) === 'error', 'the image fails'), patience)
 
     assert.deepEqual(state(avatarAt(container)), { image: 'hidden', fallback: 'AL' })
-    await waitFor(() => statuses.at(-1) === 'error', 'the event arrives')
+    await t.waitFor(() => assert.ok(statuses.at(-1) === 'error', 'the event arrives'), patience)
   })
 
   it('follows a changed source, both ways', async (t) => {
     let { container, act } = mount(t, <Picker initial={photo} next={broken} />)
     let root = avatarAt(container)
-    await waitFor(() => statusOf(root) === 'loaded', 'the first image loads')
+    await t.waitFor(() => assert.ok(statusOf(root) === 'loaded', 'the first image loads'), patience)
 
     await act(() => click(container, 'swap'))
-    await waitFor(() => statusOf(root) === 'error', 'the new source fails')
+    await t.waitFor(() => assert.ok(statusOf(root) === 'error', 'the new source fails'), patience)
     assert.deepEqual(state(root), { image: 'hidden', fallback: 'AL' })
-    await waitFor(
-      () => root.querySelector('img')!.getAttribute('aria-hidden') === 'true',
-      'the fallback names it again',
+    await t.waitFor(
+      () => assert.ok(root.querySelector('img')!.getAttribute('aria-hidden') === 'true', 'the fallback names it again'),
+      patience,
     )
 
     await act(() => click(container, 'swap'))
-    await waitFor(() => statusOf(root) === 'loaded', 'the first source loads again')
+    await t.waitFor(() => assert.ok(statusOf(root) === 'loaded', 'the first source loads again'), patience)
     assert.deepEqual(state(root), { image: 'shown', fallback: null })
-    await waitFor(() => !root.querySelector('img')!.hasAttribute('aria-hidden'), 'the image names it again')
+    await t.waitFor(
+      () => assert.ok(!root.querySelector('img')!.hasAttribute('aria-hidden'), 'the image names it again'),
+      patience,
+    )
   })
 
   it('ignores a late load event for an image it has replaced', async (t) => {
     let { container, act } = mount(t, <Picker initial={photo} next={broken} keyed />)
     let root = avatarAt(container)
-    await waitFor(() => statusOf(root) === 'loaded', 'the first image loads')
+    await t.waitFor(() => assert.ok(statusOf(root) === 'loaded', 'the first image loads'), patience)
     let replaced = root.querySelector('img')!
 
     await act(() => click(container, 'swap'))
-    await waitFor(() => statusOf(root) === 'error', 'the new image fails')
+    await t.waitFor(() => assert.ok(statusOf(root) === 'error', 'the new image fails'), patience)
     assert.notEqual(root.querySelector('img'), replaced)
 
     await act(() => replaced.dispatchEvent(new Event('load')))
@@ -238,11 +252,11 @@ describe('avatar in the browser', () => {
   it('ignores a late load event for the source it had before on the same image', async (t) => {
     let { container, act } = mount(t, <Picker initial={photo} next={broken} />)
     let root = avatarAt(container)
-    await waitFor(() => statusOf(root) === 'loaded', 'the first image loads')
+    await t.waitFor(() => assert.ok(statusOf(root) === 'loaded', 'the first image loads'), patience)
     let image = root.querySelector('img')!
 
     await act(() => click(container, 'swap'))
-    await waitFor(() => statusOf(root) === 'error', 'the new source fails')
+    await t.waitFor(() => assert.ok(statusOf(root) === 'error', 'the new source fails'), patience)
     await act(() => image.dispatchEvent(new Event('load')))
 
     assert.deepEqual(state(root), { image: 'hidden', fallback: 'AL' })
@@ -258,7 +272,10 @@ describe('avatar in the browser', () => {
     )
     let [loaded, failed] = [avatarAt(container, 0), avatarAt(container, 1)]
     let before = failed.getBoundingClientRect()
-    await waitFor(() => statusOf(loaded) === 'loaded' && statusOf(failed) === 'error', 'both settle')
+    await t.waitFor(
+      () => assert.ok(statusOf(loaded) === 'loaded' && statusOf(failed) === 'error', 'both settle'),
+      patience,
+    )
 
     assert.deepEqual(
       [state(loaded), state(failed)],
@@ -301,7 +318,7 @@ describe('avatar in the browser', () => {
       )
     }
     let { container, act } = mount(t, <Removable />)
-    await waitFor(() => statusOf(avatarAt(container)) === 'loaded', 'the image loads')
+    await t.waitFor(() => assert.ok(statusOf(avatarAt(container)) === 'loaded', 'the image loads'), patience)
 
     await act(() => click(container, 'remove'))
 
@@ -318,7 +335,7 @@ describe('avatar in the browser', () => {
       </span>,
     )
     let root = container.querySelector('[data-slot="profile-avatar"]')!
-    await waitFor(() => statusOf(root) === 'loaded', 'the image loads')
+    await t.waitFor(() => assert.ok(statusOf(root) === 'loaded', 'the image loads'), patience)
 
     assert.deepEqual(state(root), { image: 'shown', fallback: null })
   })
@@ -362,7 +379,7 @@ describe('avatar in the browser', () => {
 
     assert.equal(getComputedStyle(image).position, 'absolute')
     assert.deepEqual([root.getBoundingClientRect().width, root.getBoundingClientRect().height], [32, 32])
-    await waitFor(() => statusOf(root) === 'loaded', 'the image loads')
+    await t.waitFor(() => assert.ok(statusOf(root) === 'loaded', 'the image loads'), patience)
     assert.deepEqual([image.getBoundingClientRect().width, image.getBoundingClientRect().height], [32, 32])
   })
 })
@@ -383,18 +400,28 @@ describe('avatar from the server HTML', () => {
       let preview = document.createElement('div')
       document.body.append(preview)
       preview.innerHTML = `<img src="${src}" alt="">`
-      await waitFor(() => (preview.querySelector('img') as HTMLImageElement).complete, 'the browser settles the image')
+      await t.waitFor(
+        () => assert.ok((preview.querySelector('img') as HTMLImageElement).complete, 'the browser settles the image'),
+        patience,
+      )
       preview.remove()
 
       let mount = await mountMixins<HTMLImageElement>(t, element, { within, server: true })
       let root = mount.element.parentElement!
       assert.equal(mount.element.getAttribute('aria-hidden'), 'true', 'the server HTML names it by its fallback')
-      await waitFor(() => statusOf(root) === (src === photo ? 'loaded' : 'error'), 'the status is read')
+      await t.waitFor(
+        () => assert.ok(statusOf(root) === (src === photo ? 'loaded' : 'error'), 'the status is read'),
+        patience,
+      )
 
       assert.deepEqual(state(root), expected)
-      await waitFor(
-        () => mount.element.hasAttribute('aria-hidden') === (src !== photo),
-        'a loaded image takes over the name, and a failed one leaves it to the fallback',
+      await t.waitFor(
+        () =>
+          assert.ok(
+            mount.element.hasAttribute('aria-hidden') === (src !== photo),
+            'a loaded image takes over the name, and a failed one leaves it to the fallback',
+          ),
+        patience,
       )
     }
   })

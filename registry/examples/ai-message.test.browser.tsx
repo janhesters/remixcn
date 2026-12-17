@@ -107,28 +107,16 @@ function setup(t: TestContext) {
 
 function stubClipboard(t: TestContext) {
   let written: string[] = []
-  let original = Object.getOwnPropertyDescriptor(navigator, 'clipboard')
-  Object.defineProperty(navigator, 'clipboard', {
-    configurable: true,
-    value: { writeText: (value: string) => (written.push(value), Promise.resolve()) },
-  })
-  t.after(() => {
-    if (original) Object.defineProperty(navigator, 'clipboard', original)
-    else delete (navigator as { clipboard?: unknown }).clipboard
-  })
+  let clipboard = { writeText: (value: string) => (written.push(value), Promise.resolve()) } as unknown as Clipboard
+  t.mock.getter(Navigator.prototype, 'clipboard', () => clipboard)
   return written
 }
 
 function refuseClipboard(t: TestContext) {
-  let original = Object.getOwnPropertyDescriptor(navigator, 'clipboard')
-  Object.defineProperty(navigator, 'clipboard', {
-    configurable: true,
-    value: { writeText: () => Promise.reject(new DOMException('Write permission denied.', 'NotAllowedError')) },
-  })
-  t.after(() => {
-    if (original) Object.defineProperty(navigator, 'clipboard', original)
-    else delete (navigator as { clipboard?: unknown }).clipboard
-  })
+  let clipboard = {
+    writeText: () => Promise.reject(new DOMException('Write permission denied.', 'NotAllowedError')),
+  } as unknown as Clipboard
+  t.mock.getter(Navigator.prototype, 'clipboard', () => clipboard)
 }
 
 function settle() {

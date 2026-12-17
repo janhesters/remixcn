@@ -17,13 +17,8 @@ function wait(ms = 20) {
   return new Promise((resolve) => setTimeout(resolve, ms))
 }
 
-async function waitFor(condition: () => boolean, message: string) {
-  let deadline = performance.now() + 3000
-  while (!condition()) {
-    if (performance.now() > deadline) throw new Error(`Timed out: ${message}`)
-    await wait(10)
-  }
-}
+/** The time bound and polling pace this file's waits keep with `t.waitFor()`. */
+const patience = { timeout: 3000, interval: 10 }
 
 function Theme(handle: Handle<{ value: string; children?: RemixNode }, { value: string }>) {
   let context = { value: handle.props.value }
@@ -445,7 +440,7 @@ describe('isUntouched', () => {
     assert.equal(guardState(), 'pending')
     assert.equal(untouched.container.contains(surfaceOf()), true)
     untouchedGuard.resolve()
-    await waitFor(() => guardState() === 'settled', 'the guard lets the untouched surface move')
+    await t.waitFor(() => assert.ok(guardState() === 'settled', 'the guard lets the untouched surface move'), patience)
     assert.equal(surfaceOf().parentElement, document.body)
     assert.equal(surfaceOf().querySelector('select')!.value, 'EUR')
     untouched.cleanup()
@@ -456,7 +451,10 @@ describe('isUntouched', () => {
     select.value = 'USD'
     assert.equal(guardState(), 'pending')
     changedGuard.resolve()
-    await waitFor(() => guardState() === 'settled', 'the guard keeps the changed surface in place')
+    await t.waitFor(
+      () => assert.ok(guardState() === 'settled', 'the guard keeps the changed surface in place'),
+      patience,
+    )
     assert.equal(container.contains(surfaceOf()), true)
     assert.equal(surfaceOf().querySelector('select'), select)
     assert.equal(select.value, 'USD')

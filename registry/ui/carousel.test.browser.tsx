@@ -1095,16 +1095,14 @@ describe('Carousel autoplay in the browser', () => {
     assert.equal(carousel.api.autoplayState, 'running')
 
     // The frame can't hide itself, so the page's visibility is stubbed on the document.
-    let show = () => delete (document as { visibilityState?: unknown }).visibilityState
-    Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' })
-    t.after(show)
+    let visibility = t.mock.getter(Document.prototype, 'visibilityState', () => 'hidden' as const)
     document.dispatchEvent(new Event('visibilitychange'))
     await carousel.act(() => {})
     assert.equal(carousel.api.autoplayState, 'paused')
     await new Promise((resolve) => setTimeout(resolve, 400))
     assert.equal(carousel.api.selectedIndex, 0)
 
-    show()
+    visibility.mock.restore()
     document.dispatchEvent(new Event('visibilitychange'))
     await carousel.act(() => {})
     assert.equal(carousel.api.autoplayState, 'running')
