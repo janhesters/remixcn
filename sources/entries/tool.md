@@ -1,0 +1,3 @@
+| RemixCN file | Upstream | What changed |
+| --- | --- | --- |
+| `registry/examples/tool.tsx` | At the shadcn/ui commit: `apps/v4/content/docs/ai-elements/base/tool.mdx` and its demos `tool-demo.tsx`, `tool-states.tsx` and `tool-approval.tsx` in `apps/v4/examples/base/` | Exposes `tool`'s roles, `toolView()`, `toolTitle()`, `toolStatusWords()`, `toolDetail()`, the states, verbs and labels from `registry/lib/tool-mixins.ts`, which holds the port (#1245). Adds `ToolLine`, the line of a row from a call's data, and `ToolIcon`, RemixCN's own terminal icon. The examples render each row's elements with the tool and collapsible roles, and the demo plays from timers instead of `useChat` and a scripted transport. `docs/components/tool.md` maps every part. |

@@ -20,8 +20,8 @@ import { trace } from '#remixcn/ui/trace.tsx'
       </P>
       <P>
         For a tool call that can fail while someone reads it, keep its <A to="docs/ai-elements/tool/">Tool</A> row and
-        pass <Code>{'<StackTraceDetail stack={…} />'}</Code> as its <Code>error</Code>. A stack shows your server's file
-        paths, so send it only in development.
+        put <Code>{'<StackTraceDetail stack={…} />'}</Code> in its detail in place of the error's block. A stack shows
+        your server's file paths, so send it only in development.
       </P>
     </>
   ),

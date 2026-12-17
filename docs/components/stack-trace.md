@@ -18,10 +18,19 @@ import { StackTrace } from './stack-trace.tsx'
 </div>
 ```
 
-For a tool call that can fail while someone reads it, keep its [Tool](tool.md) row and show the stack inside it, so the row keeps its button, focus and open state when the call fails:
+For a tool call that can fail while someone reads it, keep its [Tool](tool.md) row and show the stack in its detail in place of the error's block, so the row keeps its button, focus and open state when the call fails:
 
 ```tsx
-<Tool key={part.id} part={part} streaming={streaming} error={<StackTraceDetail stack={part.errorText ?? ''} />} />
+<div mix={[tool.content(), collapsible.panel()]}>
+  {input === undefined ? null : (
+    <div mix={tool.code()}>
+      <CodeBlockContent wrap mix={tool.text()}>
+        {input}
+      </CodeBlockContent>
+    </div>
+  )}
+  {failed && result !== undefined ? <StackTraceDetail stack={result} /> : null}
+</div>
 ```
 
 Firefox and Safari leave the error's type and message out of `error.stack`. Pass them as `error`, such as `error={String(caught)}`, or the title says only "Failed".
@@ -48,7 +57,7 @@ A failed AI SDK tool part holds only the message unless your server sends the st
 
 ### `StackTraceDetail`
 
-What the row opens to: the error, left out when it's empty, your frames and the framework row. It takes `stack`, `error`, `frameHref` and `labels`, and goes inside a Tool row's `error`, or anywhere else a stack shows.
+What the row opens to: the error, left out when it's empty, your frames and the framework row. It takes `stack`, `error`, `frameHref` and `labels`, and goes in a Tool row's detail, or anywhere else a stack shows.
 
 ### `StackFrame`
 
