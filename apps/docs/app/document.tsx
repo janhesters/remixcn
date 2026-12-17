@@ -64,6 +64,8 @@ export interface SiteAssets {
   createStylesheet: string
   /** The license and notice texts of the preset fonts and icons that sheet and the canvases use. */
   createNotices: string
+  /** Optional cache-busted search index URL used only in supervised Bun HMR development. */
+  searchIndex?: string
   script: ScriptEntry
 }
 
@@ -219,6 +221,8 @@ interface LayoutProps {
   app?: boolean
   /** The app's one project action in the header, such as Get Code. */
   action?: DocsChromeProps['action']
+  /** Search index URL override for dev HMR cache busting. */
+  searchIndex?: string
   children?: RemixNode
 }
 
@@ -236,6 +240,7 @@ function Layout(handle: Handle<LayoutProps>) {
       gallery = false,
       app = false,
       action,
+      searchIndex,
       children,
     } = handle.props
     let full = landing || gallery
@@ -261,7 +266,7 @@ function Layout(handle: Handle<LayoutProps>) {
             links={headerLinks}
             brand={{ name: siteName, href: href() }}
             search={searchEntries}
-            searchIndex={searchIndexUrl}
+            searchIndex={searchIndex ?? searchIndexUrl}
             repository={repository}
             sidebar={!full}
             action={action}
@@ -311,6 +316,7 @@ export function DocsDocument(handle: Handle<{ page: DocsPage; assets: SiteAssets
           copy={page.landing ? undefined : { markdown: markdownHref(page.path), url: canonicalUrl(page.path) }}
           landing={page.landing}
           gallery={page.gallery}
+          searchIndex={assets.searchIndex}
         >
           <Content />
         </Layout>
@@ -380,6 +386,7 @@ export function CreateDocument(handle: Handle<{ items: CreateItem[]; assets: Sit
         sections={[]}
         app
         action={getCodeAction}
+        searchIndex={handle.props.assets.searchIndex}
       >
         <h1 mix={createStyles.heading}>{createTitle}</h1>
         <CreateEditor items={handle.props.items} setup={getCodeSetup} />
@@ -440,7 +447,13 @@ export function NotFoundDocument(handle: Handle<{ assets: SiteAssets }>) {
 
     return (
       <Document metadata={notFoundMetadata(summary)} assets={handle.props.assets}>
-        <Layout title="Page not found" summary={summary} crumbs={[]} sections={[]}>
+        <Layout
+          title="Page not found"
+          summary={summary}
+          crumbs={[]}
+          sections={[]}
+          searchIndex={handle.props.assets.searchIndex}
+        >
           <p>
             <A to="docs/components/">Browse the components</A> or <A to="">go to the home page</A>.
           </p>

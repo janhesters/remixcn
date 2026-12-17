@@ -19,6 +19,7 @@ import type {
   ReexportDoc,
   RoleDoc,
 } from './api.ts'
+import { isBunHmr } from './bun-hmr.ts'
 import { namespace, registryMappingLine, shadcnAddCommand, shadcnUrlCommand } from './install.ts'
 import type { DocsPage } from './page.ts'
 import {
@@ -1091,7 +1092,6 @@ function ShownExample(
   }
 }
 
-/** A component's reference page, from its catalog entry, its registry item, its source and `content`. */
 /**
  * The search title of a reference page names what it is for someone looking
  * for it: a component, a recipe or an AI Elements pattern for Remix V3.
@@ -1103,7 +1103,23 @@ export function referenceSearchTitle(reference: Pick<ComponentReference, 'title'
     : `${reference.title} recipe for Remix V3`
 }
 
+/**
+ * A component's reference page, from its catalog entry, its registry item, its
+ * source and `content`. Under `bun run docs:dev`, an accepted edit replaces a
+ * component without running its page's module again, so each render reads the
+ * API, Manual files and examples from the source anew.
+ */
 export function componentPage(content: ComponentPageContent): DocsPage {
+  let page = readComponentPage(content)
+  if (!isBunHmr) return page
+  return {
+    ...page,
+    Content: (handle) => readComponentPage(content).Content(handle),
+    Canvas: (handle) => readComponentPage(content).Canvas!(handle),
+  }
+}
+
+function readComponentPage(content: ComponentPageContent): DocsPage {
   let catalogReference = componentReference(content.name)
   let reference = content.title ? { ...catalogReference, title: content.title } : catalogReference
   let exampleFile = reference.exampleTarget ?? reference.target

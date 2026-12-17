@@ -11,6 +11,7 @@ import { FastResponse, serve } from 'remix/node-fetch-server'
 
 import { docsHtmlCacheControl, isEligibleDocsPath } from './app/public/docs-nav.ts'
 import { basePath } from './app/site.ts'
+import { localOrigin, loopbackHost } from './local-address.ts'
 import { attachGracefulShutdown } from './shutdown.ts'
 import { staticFilePath } from './static.ts'
 
@@ -82,7 +83,7 @@ export async function startPreviewServer(
 ) {
   let server = await serve({
     fetch: createStaticSite(directory, base),
-    hostname: 'localhost',
+    hostname: loopbackHost,
     port,
   })
   let lifecycle = attachGracefulShutdown(server)
@@ -91,5 +92,5 @@ export async function startPreviewServer(
 
 if (import.meta.main) {
   let { server } = await startPreviewServer()
-  process.stdout.write(`RemixCN site build: ${new URL(basePath, server.url)}\n`)
+  process.stdout.write(`RemixCN site build: ${new URL(basePath, localOrigin(server.port))}\n`)
 }

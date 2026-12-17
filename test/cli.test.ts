@@ -27,7 +27,7 @@ import { createAssetServer } from 'remix/assets'
 import { after, before, describe, it } from 'remix/test'
 
 import { chartCategories } from '../apps/docs/app/charts.ts'
-import { categoryCommand, chartPath, copiedCharts } from '../apps/docs/app/content/charts.tsx'
+import { categoryCommand, chartPath, copiedChart } from '../apps/docs/app/content/charts.tsx'
 import { usage as messageUsage } from '../apps/docs/app/content/ai-elements/ai-message.tsx'
 import { usage as contextUsage } from '../apps/docs/app/content/ai-elements/context.tsx'
 import { usage as citationUsage } from '../apps/docs/app/content/ai-elements/inline-citation.tsx'
@@ -2263,7 +2263,7 @@ describe('the packed remixcn executable', () => {
           for (let chart of category.charts) {
             let file = join(app, defaultDirectories.components, chartPath(chart))
             mkdirSync(dirname(file), { recursive: true })
-            writeFileSync(file, copiedCharts.get(chart.name)!)
+            writeFileSync(file, copiedChart(chart))
           }
           let result = typecheckApp(app)
           assert.equal(result.status, 0, `${category.title}\n${result.stdout}${result.stderr}`)

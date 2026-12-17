@@ -6,8 +6,8 @@
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { chartCategories } from '../apps/docs/app/charts.ts'
-import { copiedCharts } from '../apps/docs/app/content/charts.tsx'
+import { allCharts, chartCategories } from '../apps/docs/app/charts.ts'
+import { copiedChart } from '../apps/docs/app/content/charts.tsx'
 import { href } from '../apps/docs/app/site.ts'
 import { heading, home, open, useSiteBuild } from './site.ts'
 import type { Page } from './site.ts'
@@ -311,7 +311,7 @@ describe('charts gallery', () => {
   it('shows a chart’s file and copies it, and copies the category’s add command', async (t) => {
     let { page } = await open(t, galleryPage('radar'))
     let name = 'chart-radar-radius'
-    let file = copiedCharts.get(name)
+    let file = copiedChart(allCharts.find((entry) => entry.name === name)!)
     await chart(page, name).locator('summary').first().click()
     await chart(page, name)
       .getByRole('button', { name: `Copy the ${name}.tsx source` })
