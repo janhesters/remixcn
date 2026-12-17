@@ -116,7 +116,8 @@ describe('button()', () => {
 
     let rules = [...html.matchAll(/<style data-rmx-style="([^"]+)">(.*?)<\/style>/gs)]
     assert.equal(rules.length, buttonVariantNames.length * buttonSizes.length)
-    for (let [, selector, rule] of rules) assert.ok(rule.startsWith(`@layer rmx.${selector} {`), rule)
+    assert.equal(new Set(rules.map(([, selector]) => selector)).size, rules.length)
+    for (let [, selector, rule] of rules) assert.ok(rule.startsWith(`@layer rmx { .${selector} {`), rule)
   })
 
   it('gives a native link the button look without changing its role, type or href', async () => {

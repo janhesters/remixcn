@@ -932,8 +932,8 @@ const menuButtonRule = css(
         boxShadow: '0 0 0 1px var(--sidebar-border)',
         '&:hover': { boxShadow: '0 0 0 1px var(--sidebar-accent)' },
       },
-      '&[data-size="sm"]': { minHeight: space(7), ...tinyText },
-      '&[data-size="lg"]': { minHeight: space(12) },
+      '&:where([data-size="sm"])': { minHeight: space(7), ...tinyText },
+      '&:where([data-size="lg"])': { minHeight: space(12) },
       [besideEnd]: { paddingInlineEnd: space(8) },
       // Forced colors drop the highlight, so the current item draws an edge.
       [forcedColors]: {
@@ -946,7 +946,7 @@ const menuButtonRule = css(
       minHeight: 0,
       padding: space(2),
       whiteSpace: 'nowrap',
-      '&[data-size="lg"]': { minHeight: 0, padding: 0 },
+      '&:where([data-size="lg"])': { minHeight: 0, padding: 0 },
     }),
   ),
 )
@@ -1171,7 +1171,7 @@ const menuSubButtonRule = css(
       ...smallText,
       '& > svg': { flexShrink: 0, width: '1rem', height: '1rem', color: 'var(--sidebar-accent-foreground)' },
       '&:hover, &:active, &[data-active]': accent,
-      '&[data-size="sm"]': tinyText,
+      '&:where([data-size="sm"])': tinyText,
       '&[aria-disabled="true"]': { pointerEvents: 'none', opacity: 0.5 },
       [forcedColors]: {
         '&[data-active]:not(:focus-visible)': { outline: '1px solid CanvasText', outlineOffset: '-1px' },

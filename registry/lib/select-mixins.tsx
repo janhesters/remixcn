@@ -18,8 +18,8 @@ import { getTabbableElements } from '#remixcn/lib/focus-scope.ts'
 import { createPopup, popupSurface } from '#remixcn/lib/popup.tsx'
 import type { Popup, PopupOpenChangeEventClass, PopupOpenChangeReason } from '#remixcn/lib/popup.tsx'
 import { PopupPortal } from '#remixcn/lib/portal.tsx'
-import { controllable, createRegistry, defineChangeEvent, registerPart } from '#remixcn/lib/state.ts'
-import type { ChangeEventOf, Controllable, Registry } from '#remixcn/lib/state.ts'
+import { controllable, createRegistry, defineChangeEvent, readContext, registerPart } from '#remixcn/lib/state.ts'
+import type { ChangeEventOf, ContextReader, Controllable, Registry } from '#remixcn/lib/state.ts'
 import {
   buttonGroupItem,
   fieldItem,
@@ -313,12 +313,8 @@ interface SelectState {
 
 const onServer = typeof document === 'undefined'
 
-interface ContextReader {
-  readonly context: { get(component: any): unknown }
-}
-
 function getSelect(handle: ContextReader, part: string): SelectState {
-  let state = handle.context.get(SelectContext) as SelectState | undefined
+  let state = readContext<SelectState>(handle, SelectContext)
   if (!state) throw new Error(`${part} must sit inside select.Context`)
   return state
 }
@@ -1093,7 +1089,10 @@ const triggerRule = css(
       fontFamily: 'inherit',
       textAlign: 'start',
       userSelect: 'none',
-      '&[data-size="sm"]': { minHeight: space(8), borderRadius: keptRadius('md', 'min(var(--radius-md), 10px)') },
+      '&:where([data-size="sm"])': {
+        minHeight: space(8),
+        borderRadius: keptRadius('md', 'min(var(--radius-md), 10px)'),
+      },
       '&[data-placeholder]': { color: 'var(--muted-foreground)' },
       // shadcn's 50% tint drops the dark placeholder below 4.5:1; 40% keeps it.
       '&:hover:not(:disabled)': {
@@ -2101,8 +2100,8 @@ const scrollButtonRule = css({
   cursor: 'default',
   '&[data-visible]': { display: 'flex' },
   // Sticks to its edge of the list, over the items it scrolls past.
-  '&[data-direction="up"]': { insetBlockStart: 0, marginBlockEnd: `calc(${space(6)} * -1)` },
-  '&[data-direction="down"]': { insetBlockEnd: 0, marginBlockStart: `calc(${space(6)} * -1)` },
+  '&:where([data-direction="up"])': { insetBlockStart: 0, marginBlockEnd: `calc(${space(6)} * -1)` },
+  '&:where([data-direction="down"])': { insetBlockEnd: 0, marginBlockStart: `calc(${space(6)} * -1)` },
   // Touch screens scroll the list directly.
   '@media (hover: none)': { '&[data-visible]': { display: 'none' } },
 })
@@ -2228,7 +2227,10 @@ export const nativeRule = css(
       color: 'inherit',
       fontFamily: 'inherit',
       ...textSm,
-      '&[data-size="sm"]': { minHeight: space(8), borderRadius: keptRadius('md', 'min(var(--radius-md), 10px)') },
+      '&:where([data-size="sm"])': {
+        minHeight: space(8),
+        borderRadius: keptRadius('md', 'min(var(--radius-md), 10px)'),
+      },
       '&[multiple]': { paddingInlineEnd: space(2.5), backgroundImage: 'none' },
       '&:focus-visible': { borderColor: 'var(--ring)' },
       '&:disabled': { cursor: 'not-allowed', opacity: 0.5 },

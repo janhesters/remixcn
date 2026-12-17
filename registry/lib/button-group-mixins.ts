@@ -90,13 +90,13 @@ const separatorRule = css({
   position: 'relative',
   margin: 0,
   border: 0,
-  '&[data-orientation="vertical"]': {
+  '&:where([data-orientation="vertical"])': {
     width: 0,
     height: 'auto',
     marginBlock: '1px',
     borderInlineStart: '1px solid var(--input)',
   },
-  '&[data-orientation="horizontal"]': {
+  '&:where([data-orientation="horizontal"])': {
     width: 'auto',
     height: 0,
     marginInline: '1px',

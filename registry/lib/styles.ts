@@ -5,10 +5,11 @@
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import type { css } from 'remix/component'
 
-// Remix gives every css() rule its own layer inside rmx, ordered by where the
-// rule first renders, not by selector specificity. So compose a component's
-// states into one css() call with mergeStyles: inside one rule, the more
-// specific state selectors win as usual.
+// Remix puts every css() rule in the shared @layer rmx layer (or its own
+// rmx.<class> sublayer in Remix 3.0–3.4), ordered by where the rule first
+// renders. Compose a component's states into one css() call with mergeStyles:
+// inside one rule, the more specific state selectors win as usual on every
+// Remix 3 release.
 
 /** The style object css() takes. */
 export type Styles = Parameters<typeof css>[0]
@@ -68,7 +69,7 @@ export const invalidState: Styles = {
 
 /** Dims a disabled control. The disabled attribute or aria-disabled tells assistive technology. */
 export const disabledState: Styles = {
-  '&:disabled, &[aria-disabled="true"]': { cursor: 'not-allowed', opacity: 0.5 },
+  '&:where(:disabled, [aria-disabled="true"])': { cursor: 'not-allowed', opacity: 0.5 },
 }
 
 /** Hides text visually but keeps it for screen readers. */

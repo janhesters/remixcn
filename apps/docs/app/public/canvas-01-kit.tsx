@@ -127,7 +127,13 @@ export const canvasStyles = {
     textUnderlineOffset: '4px',
     '&:hover': { color: 'var(--primary)' },
   }),
-  clamp: css({ overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 1, WebkitBoxOrient: 'vertical' }),
+  clamp: css({
+    overflow: 'hidden',
+    display: '-webkit-box',
+    '--line-clamp': '1',
+    WebkitLineClamp: 'var(--line-clamp)',
+    WebkitBoxOrient: 'vertical',
+  }),
   tabular: css({ fontVariantNumeric: 'tabular-nums' }),
 }
 

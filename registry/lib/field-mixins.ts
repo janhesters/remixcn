@@ -54,8 +54,8 @@ const legendRule = css({
   padding: 0,
   fontWeight: 500,
   overflowWrap: 'anywhere',
-  '&[data-variant="legend"]': { fontSize: 'var(--text-base)', lineHeight: 'var(--text-base--line-height)' },
-  '&[data-variant="label"]': smallText,
+  '&:where([data-variant="legend"])': { fontSize: 'var(--text-base)', lineHeight: 'var(--text-base--line-height)' },
+  '&:where([data-variant="label"])': smallText,
 })
 
 const groupRule = css({
@@ -95,15 +95,15 @@ const fieldRule = css({
   width: '100%',
   minWidth: 0,
   '&[data-invalid="true"]': { color: 'var(--destructive)' },
-  '&[data-orientation="horizontal"]': row,
-  '&[data-orientation="horizontal"]:has(> [data-slot="field-content"])': startWithContent,
+  '&:where([data-orientation="horizontal"])': row,
+  '&:where([data-orientation="horizontal"]:has(> [data-slot="field-content"]))': startWithContent,
   '@container field-group (min-width: 28rem)': {
-    '&[data-orientation="responsive"]': row,
-    '&[data-orientation="responsive"]:has(> [data-slot="field-content"])': startWithContent,
+    '&:where([data-orientation="responsive"])': row,
+    '&:where([data-orientation="responsive"]:has(> [data-slot="field-content"]))': startWithContent,
   },
   // A native checkbox or radio loses the browser's margins and lines up with
   // the first line of the content beside it. Its own styles still win.
-  '& > input:is([type="checkbox"], [type="radio"])': { flexShrink: 0, margin: 0 },
+  ':where(& > input:is([type="checkbox"], [type="radio"]))': { flexShrink: 0, margin: 0 },
   [`&:has(> [data-slot="field-content"]) > ${choice}`]: { marginBlockStart: '1px' },
   // A field inside a choice card's label takes the card's padding.
   ':where(label[data-slot="field-label"]) > &': { padding: space(3) },

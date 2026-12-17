@@ -91,7 +91,8 @@ const styles = {
     '& > span': {
       display: '-webkit-box',
       WebkitBoxOrient: 'vertical',
-      WebkitLineClamp: 2,
+      '--line-clamp': '2',
+      WebkitLineClamp: 'var(--line-clamp)',
       overflow: 'hidden',
       opacity: 0.6,
     },

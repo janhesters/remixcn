@@ -110,12 +110,12 @@ Why the wait is there: `actions/deploy-pages` looks the upload up once, through 
 - https://remixcn.com/r/button.json returns JSON whose `meta.homepage` is `https://remixcn.com/`. An item keeps its homepage under `meta`, the index at the top.
 - https://remixcn.com/schema/components.json returns the schema with `$id` `https://remixcn.com/schema/components.json`.
 - https://remixcn.com/docs/installation/, https://remixcn.com/docs/mcp/, https://remixcn.com/create/, the home page's Copy prompt for your agent, https://remixcn.com/llms.txt and https://remixcn.com/llms-full.txt show the shadcn commands, and no `remixcn` package command.
-- In a fresh Remix 3.4.0 app with the Installation guide's `components.json`, package.json imports and tsconfig.json change: `npx shadcn@latest add @remixcn/button`, and `npx shadcn@latest add https://remixcn.com/r/dialog.json`.
+- In a fresh Remix 3.5.0 app with the Installation guide's `components.json`, package.json imports and tsconfig.json change: `npx shadcn@latest add @remixcn/button`, and `npx shadcn@latest add https://remixcn.com/r/dialog.json`.
 
 ## Updates and versions
 
 - The site and registry change with each deployment. Users keep the source they copied: an update reaches their app only when they run shadcn's `add` again, which asks before it replaces a file they changed.
-- Each registry item names the Remix version it's written for in `meta.remix`, now `3.4.0`.
+- Each registry item names the Remix version it's written for in `meta.remix`, now `3.5.0`.
 
 ## Rollback
 

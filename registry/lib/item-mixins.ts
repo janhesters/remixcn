@@ -40,8 +40,8 @@ const groupRule = css({
   flexDirection: 'column',
   gap: space(4),
   width: '100%',
-  '&:has([data-size="sm"])': { gap: space(2.5) },
-  '&:has([data-size="xs"])': { gap: space(2) },
+  '&:where(:has([data-size="sm"]))': { gap: space(2.5) },
+  '&:where(:has([data-size="xs"]))': { gap: space(2) },
 })
 
 const separatorRule = css({ marginBlock: space(2) })
@@ -103,8 +103,8 @@ const mediaRule = css({
   gap: space(2),
   '& svg': { pointerEvents: 'none' },
   [withDescription]: { alignSelf: 'flex-start', translate: '0 0.125rem' },
-  '&[data-variant="icon"] svg': { width: '1rem', height: '1rem' },
-  '&[data-variant="image"]': {
+  '&:where([data-variant="icon"]) :where(svg)': { width: '1rem', height: '1rem' },
+  '&:where([data-variant="image"])': {
     width: space(10),
     height: space(10),
     overflow: 'hidden',
@@ -124,7 +124,7 @@ const contentRule = css({
   minWidth: 'min(100%, 8rem)',
   [inSize('xs')]: { gap: 0 },
   // A second content part, such as a progress bar, keeps its own width.
-  '[data-slot="item-content"] + &': { flex: 'none', minWidth: 0 },
+  ':where([data-slot="item-content"]) + &': { flex: 'none', minWidth: 0 },
 })
 
 const titleRule = css({

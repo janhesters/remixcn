@@ -36,7 +36,7 @@ import {
 import type { GetCodeSetup } from './create-get-code.ts'
 
 const setup: GetCodeSetup = {
-  remixVersion: '3.4.0',
+  remixVersion: '3.5.0',
   lib: 'app/ui/public/lib',
   registry: 'https://registry.example.com/r/',
   setup: ['echo components.json', "cat > a.json <<'EOF'\n{}\nEOF"],
@@ -92,7 +92,7 @@ describe('Get Code’s output', () => {
     )
     for (let [index, { run, install }] of packageManagers.entries()) {
       let commands = commandsOf(newProject[index]!.code)
-      assert.deepEqual(commands.slice(0, 3), [`${run} remix@3.4.0 new my-app`, 'cd my-app', install])
+      assert.deepEqual(commands.slice(0, 3), [`${run} remix@3.5.0 new my-app`, 'cd my-app', install])
       assert.deepEqual(commands.slice(3, 5), ['echo components.json', "cat > a.json <<'EOF'"])
       assert.equal(commands[5], `${run} shadcn@latest add @remixcn/icons-tabler @remixcn/theme`)
       assert.equal(newProject[index]!.code.endsWith(joinSteps(newAppSteps(setup, config, run).slice(-1))), true)

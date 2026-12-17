@@ -232,7 +232,8 @@ const styles = {
     lineHeight: 'var(--text-xs--line-height)',
     whiteSpace: 'break-spaces',
     WebkitBoxOrient: 'vertical',
-    WebkitLineClamp: 2,
+    '--line-clamp': '2',
+    WebkitLineClamp: 'var(--line-clamp)',
   }),
   empty: css({ margin: 0, padding: space(4), color: 'var(--muted-foreground)', fontSize: 'var(--text-sm)' }),
 }

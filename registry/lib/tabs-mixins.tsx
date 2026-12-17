@@ -208,9 +208,9 @@ const rootRule = css({
   display: 'flex',
   gap: space(2),
   minWidth: 0,
-  '&[data-orientation="horizontal"]': { flexDirection: 'column' },
+  '&:where([data-orientation="horizontal"])': { flexDirection: 'column' },
   // Without room beside the tabs, such as on a narrow screen, the panel moves below them.
-  '&[data-orientation="vertical"]': { flexWrap: 'wrap' },
+  '&:where([data-orientation="vertical"])': { flexWrap: 'wrap' },
 })
 
 const rootRole = createMixin<HTMLElement>((handle) => () => {
@@ -250,16 +250,16 @@ const listRule = css({
   padding: '3px',
   borderRadius: 'var(--radius-lg)',
   color: 'var(--muted-foreground)',
-  '&[data-orientation="horizontal"]': { minHeight: space(8) },
+  '&:where([data-orientation="horizontal"])': { minHeight: space(8) },
   // A column keeps its labels whole beside the panel, unless it's wider than the tabs.
-  '&[data-orientation="vertical"]': {
+  '&:where([data-orientation="vertical"])': {
     flexDirection: 'column',
     flexShrink: 0,
     alignItems: 'stretch',
     height: 'fit-content',
   },
-  '&[data-variant="default"]': { backgroundColor: 'var(--muted)' },
-  '&[data-variant="line"]': { gap: space(1), backgroundColor: 'transparent', borderRadius: 0 },
+  '&:where([data-variant="default"])': { backgroundColor: 'var(--muted)' },
+  '&:where([data-variant="line"])': { gap: space(1), backgroundColor: 'transparent', borderRadius: 0 },
 })
 
 const listRole = createMixin<HTMLElement, [options?: TabsListOptions]>((handle) => (...args) => {
@@ -343,7 +343,7 @@ const tabBase: Styles = {
   '& svg': { flexShrink: 0, pointerEvents: 'none', width: '1rem', height: '1rem' },
   '&:has([data-icon="inline-start"])': { paddingInlineStart: space(1) },
   '&:has([data-icon="inline-end"])': { paddingInlineEnd: space(1) },
-  '&[data-orientation="vertical"]': { width: '100%', justifyContent: 'flex-start', textAlign: 'start' },
+  '&:where([data-orientation="vertical"])': { width: '100%', justifyContent: 'flex-start', textAlign: 'start' },
   [selected]: {
     color: 'var(--foreground)',
     backgroundColor: 'light-dark(var(--background), color-mix(in oklab, var(--input) 30%, transparent))',
@@ -445,7 +445,7 @@ export interface TabsPanelOptions {
 const panelRule = css({
   flex: '1 1 0%',
   minWidth: 0,
-  '&[data-orientation="vertical"]': { flexBasis: '10rem' },
+  '&:where([data-orientation="vertical"])': { flexBasis: '10rem' },
   fontSize: 'var(--text-sm)',
   lineHeight: 'var(--text-sm--line-height)',
 })

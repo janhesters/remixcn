@@ -74,7 +74,7 @@ const mediaRule = css({
   justifyContent: 'center',
   marginBlockEnd: space(2),
   '& svg': { flexShrink: 0, pointerEvents: 'none' },
-  '&[data-variant="icon"]': {
+  '&:where([data-variant="icon"])': {
     width: space(8),
     height: space(8),
     borderRadius: 'var(--radius-lg)',

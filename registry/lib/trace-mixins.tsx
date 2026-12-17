@@ -147,6 +147,9 @@ const listMixin = createMixin<HTMLElement, [options: TraceOptions]>((handle) => 
       host.append(node)
       announcer.attach(node, controller.signal)
       region = { node, controller }
+    } else if (region && announcing && host && region.node.parentNode !== host) {
+      // Clearing a list's JSX children can reset host.textContent, detaching the live region.
+      host.append(region.node)
     }
   }
 
@@ -179,6 +182,8 @@ const listMixin = createMixin<HTMLElement, [options: TraceOptions]>((handle) => 
     if (options.announce !== announcing) {
       announcing = options.announce
       if (host) handle.queueTask(syncRegion)
+    } else if (announcing && host) {
+      handle.queueTask(syncRegion)
     }
     return <handle.element data-status={options.status} mix={[traceRule, attrs({ 'data-slot': 'trace' })]} />
   }

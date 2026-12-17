@@ -132,6 +132,28 @@ export function defineChangeEvent<const Type extends string, Args extends unknow
   return DefinedChangeEvent as unknown as ChangeEventClass<Type, Args, Detail>
 }
 
+/** What reads a Context, such as the handle of a component or a mixin. */
+export interface ContextReader {
+  readonly context: { get(component: any): unknown }
+}
+
+const lastValues = new WeakMap<object, WeakMap<ContextReader, unknown>>()
+
+/**
+ * The value of the nearest `component` Context around `handle`, `undefined`
+ * outside one. A part that leaves together with its Context keeps the value it
+ * read last: since Remix 3.5, a removed Context lost its value before its parts
+ * hear of it, such as by the `focusout` of a focused part or in a timer.
+ */
+export function readContext<Value>(handle: ContextReader, component: object): Value | undefined {
+  let values = lastValues.get(component)
+  if (!values) lastValues.set(component, (values = new WeakMap()))
+  let value = handle.context.get(component)
+  if (value === undefined) return values.get(handle) as Value | undefined
+  values.set(handle, value)
+  return value as Value
+}
+
 export interface RegistryEntry<Item> {
   readonly node: Element
   readonly item: Item

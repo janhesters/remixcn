@@ -28,7 +28,8 @@ const styles = {
     display: '-webkit-box',
     overflow: 'hidden',
     WebkitBoxOrient: 'vertical',
-    WebkitLineClamp: 1,
+    '--line-clamp': '1',
+    WebkitLineClamp: 'var(--line-clamp)',
   }),
   end: css({ marginInlineStart: 'auto', paddingInline: space(3) }),
   body: css({

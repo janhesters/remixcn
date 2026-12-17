@@ -253,6 +253,7 @@ function createScroller(initial: Options, signal: AbortSignal) {
   let rows = createRegistry<Row>({ signal })
   let root: HTMLElement | undefined
   let viewport: HTMLElement | undefined
+  let region: HTMLElement | undefined
   let content: HTMLElement | undefined
   let preserveScrollOnPrepend = true
 
@@ -1061,7 +1062,8 @@ function createScroller(initial: Options, signal: AbortSignal) {
       startVisibility()
       // It sits in the viewport, so a modal dialog around the transcript
       // leaves it audible, and beside the log, which holds only rows.
-      let region = node.ownerDocument.createElement('div')
+      let status = node.ownerDocument.createElement('div')
+      region = status
       region.dataset.slot = 'message-scroller-status'
       region.setAttribute('aria-live', 'polite')
       region.setAttribute('aria-atomic', 'true')
@@ -1070,9 +1072,10 @@ function createScroller(initial: Options, signal: AbortSignal) {
       announcer.attach(region, partSignal)
       partSignal.addEventListener('abort', () => {
         resize.disconnect()
-        region.remove()
+        status.remove()
         if (viewport !== node) return
         viewport = undefined
+        region = undefined
         followerAttachment?.abort()
         followerAttachment = undefined
         stopVisibility()
@@ -1083,6 +1086,8 @@ function createScroller(initial: Options, signal: AbortSignal) {
       content = node
       current = undefined
       spacerHeight = 0
+      // A keyed content that replaces another, such as a new thread, can clear the whole viewport, the region too.
+      if (viewport && region && region.parentNode !== viewport) viewport.append(region)
       writeSpacer()
       quietLog()
       let resize = new ResizeObserver(onResize)
@@ -1442,8 +1447,8 @@ const jumpRule = css(
       insetInlineStart: '50%',
       translate: 'var(--message-scroller-button-x) 0',
       '&:dir(rtl)': { '--message-scroller-button-x': '50%' },
-      '&[data-direction="end"]': { bottom: space(4) },
-      '&[data-direction="start"]': { top: space(4) },
+      '&:where([data-direction="end"])': { bottom: space(4) },
+      '&:where([data-direction="start"])': { top: space(4) },
       '&[data-variant="secondary"]': {
         borderColor: 'var(--border)',
         backgroundColor: 'var(--background)',

@@ -61,7 +61,7 @@ export type PackageManager = (typeof packageManagers)[number]['id']
  * set up a new app's root for shadcn's CLI, and how a command starts it.
  */
 export interface GetCodeSetup {
-  /** The Remix version a new app starts with, such as 3.4.0. */
+  /** The Remix version a new app starts with, such as 3.5.0. */
   remixVersion: string
   /** The lib directory of the default aliases, such as app/ui/public/lib. */
   lib: string

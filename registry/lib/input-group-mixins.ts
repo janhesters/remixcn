@@ -214,7 +214,7 @@ function buttonRule(variant: ButtonVariant, size: InputGroupButtonSize) {
   let rule = buttonRules.get(key)
   if (!rule) {
     let styles: Styles = {}
-    styles[`&[data-variant="${variant}"][data-size="${size}"]`] = mergeStyles(
+    styles[`&:where([data-variant="${variant}"][data-size="${size}"])`] = mergeStyles(
       buttonBase,
       // An outline button would take the addon's muted text, which misses
       // 4.5:1 on its own tint over the group's in dark mode.

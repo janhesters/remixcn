@@ -51,7 +51,13 @@ const paymentStyles = css({
   width: 'min(100%, 20rem)',
   marginInline: 'auto',
 })
-const clampStyles = css({ display: '-webkit-box', WebkitBoxOrient: 'vertical', WebkitLineClamp: 1, overflow: 'hidden' })
+const clampStyles = css({
+  display: '-webkit-box',
+  WebkitBoxOrient: 'vertical',
+  '--line-clamp': '1',
+  WebkitLineClamp: 'var(--line-clamp)',
+  overflow: 'hidden',
+})
 const amountContentStyles = css({ flex: 'none', justifyContent: 'flex-end' })
 const amountStyles = css({
   fontSize: 'var(--text-sm)',

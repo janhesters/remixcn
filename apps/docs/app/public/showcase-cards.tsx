@@ -127,7 +127,13 @@ const styles = {
   }),
   rowButton: css({ width: '100%', textAlign: 'start', font: 'inherit', cursor: 'pointer' }),
   onward: css({ width: '1rem', height: '1rem', flexShrink: 0, color: 'var(--muted-foreground)' }),
-  clamp: css({ overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 1, WebkitBoxOrient: 'vertical' }),
+  clamp: css({
+    overflow: 'hidden',
+    display: '-webkit-box',
+    '--line-clamp': '1',
+    WebkitLineClamp: 'var(--line-clamp)',
+    WebkitBoxOrient: 'vertical',
+  }),
   // Stays in the accessibility tree while empty, so a screen reader announces its first message.
   status: css({ margin: 0, ...text('sm'), color: 'var(--muted-foreground)', '&:empty': visuallyHidden }),
   report: css({

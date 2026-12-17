@@ -51,12 +51,12 @@ describe('workspace', () => {
     }
   })
 
-  it('pins remix to 3.4.0 and supports Node 24.3.0 and later everywhere', () => {
+  it('pins remix to 3.5.0 and supports Node 24.3.0 and later everywhere', () => {
     let lock = readLockfile()
 
-    assert.equal(lock.packages.remix[0], 'remix@3.4.0')
-    assert.equal(readJson('package.json').devDependencies.remix, '3.4.0')
-    assert.equal(readJson('apps/docs/package.json').dependencies.remix, '3.4.0')
+    assert.equal(lock.packages.remix[0], 'remix@3.5.0')
+    assert.equal(readJson('package.json').devDependencies.remix, '3.5.0')
+    assert.equal(readJson('apps/docs/package.json').dependencies.remix, '3.5.0')
     for (let file of packageFiles) assert.equal(readJson(file).engines.node, '>=24.3.0', file)
   })
 
@@ -269,7 +269,7 @@ describe('contributor docs and credits', () => {
     assert.ok(agents.includes('node_modules/remix/INDEX.md'))
   })
 
-  it('keeps the requested remix skill as remix 3.4.0 ships it', () => {
+  it('keeps the requested remix skill as remix 3.5.0 ships it', () => {
     let fromRemix = createRequire(fileURLToPath(import.meta.resolve('remix/package.json')))
     let template = dirname(fromRemix.resolve('@remix-run/cli/package.json'))
 
@@ -299,7 +299,7 @@ describe('contributor docs and credits', () => {
 
     assert.deepEqual(problems, [])
     for (let { commit } of Object.values(upstream)) assert.ok(sources.includes(commit), commit)
-    assert.ok(sources.includes('remix@3.4.0'))
+    assert.ok(sources.includes('remix@3.5.0'))
     for (let { name } of blocks?.items ?? []) {
       assert.match(sources, new RegExp(`^\\| \`registry/blocks/${name}/\` \\| At the shadcn/ui commit: `, 'm'), name)
     }
@@ -307,11 +307,11 @@ describe('contributor docs and credits', () => {
 })
 
 describe('consumer fixture', () => {
-  it('is a Remix 3.4.0 app that installs no RemixCN runtime package', () => {
+  it('is a Remix 3.5.0 app that installs no RemixCN runtime package', () => {
     let pkg = readJson('test/fixtures/consumer-app/package.json')
     let { compilerOptions } = readJson('test/fixtures/consumer-app/tsconfig.json')
 
-    assert.deepEqual(pkg.dependencies, { remix: '3.4.0' })
+    assert.deepEqual(pkg.dependencies, { remix: '3.5.0' })
     assert.equal(compilerOptions.jsxImportSource, 'remix/component')
   })
 })

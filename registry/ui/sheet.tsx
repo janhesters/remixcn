@@ -136,21 +136,26 @@ function content(options?: SheetContentOptions): MixInput<HTMLDialogElement> {
 // shows first in the panel's column and sticks to the top corner while the
 // panel scrolls, on the panel's own background, so text doesn't show through.
 // Its negative margin takes back the room it would push the header down by:
-// its own height, its top margin and the panel's gap. It comes after
-// dialog.close()'s corner rule, so it wins over that rule's place.
+// its own height, its top margin and the panel's gap. Matching &[data-corner]
+// and rendering after dialog.close({ corner: true }) keeps it winning inside
+// Remix 3.5's shared @layer rmx as well as pre-3.5 sublayers.
 const closeRule = css({
-  backgroundColor: 'var(--popover)',
-  '&:hover': { backgroundColor: 'light-dark(var(--muted), color-mix(in oklab, var(--muted) 50%, var(--popover)))' },
-  order: -1,
-  position: 'sticky',
-  insetBlockStart: space(4),
-  insetInlineEnd: 'auto',
-  zIndex: 1,
-  flexShrink: 0,
-  alignSelf: 'flex-end',
-  marginBlockStart: space(4),
-  marginBlockEnd: space(-16),
-  marginInlineEnd: space(4),
+  '&[data-corner]': {
+    backgroundColor: 'var(--popover)',
+    '&:hover:not(:disabled, [aria-disabled="true"])': {
+      backgroundColor: 'light-dark(var(--muted), color-mix(in oklab, var(--muted) 50%, var(--popover)))',
+    },
+    order: -1,
+    position: 'sticky',
+    insetBlockStart: space(4),
+    insetInlineEnd: 'auto',
+    zIndex: 1,
+    flexShrink: 0,
+    alignSelf: 'flex-end',
+    marginBlockStart: space(4),
+    marginBlockEnd: space(-16),
+    marginInlineEnd: space(4),
+  },
 })
 
 /**

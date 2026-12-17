@@ -22,8 +22,8 @@ const cell = {
   paddingBlock: space(2),
   border: '1px solid var(--border)',
   textAlign: 'start',
-  '&[data-align="center"]': { textAlign: 'center' },
-  '&[data-align="end"]': { textAlign: 'end' },
+  '&:where([data-align="center"])': { textAlign: 'center' },
+  '&:where([data-align="end"])': { textAlign: 'end' },
 }
 
 // One rule for the whole scope, so every element's styles resolve by

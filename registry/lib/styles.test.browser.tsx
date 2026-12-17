@@ -1,5 +1,6 @@
 import { css } from 'remix/component'
-import type { RemixNode } from 'remix/component'
+import type { Handle, RemixNode } from 'remix/component'
+import { renderToString } from 'remix/component/server'
 import { render } from 'remix/component/test'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
@@ -529,5 +530,101 @@ describe('directionOf', () => {
     shadow.innerHTML = '<span>داخل</span>'
 
     assert.equal(directionOf(shadow.querySelector('span')!), 'rtl')
+  })
+})
+
+describe('shared @layer rmx cascade', () => {
+  it('updates dynamic css() rules, cleans up removed styles, and lets later caller rules and @layer app win', async (t) => {
+    let sheet = document.createElement('style')
+    sheet.textContent = '@layer theme, base, rmx, app; @layer app { .app-override { padding-left: 19px; } }'
+    document.head.append(sheet)
+    t.after(() => sheet.remove())
+
+    let setTone!: (tone: 'warm' | 'cool' | 'none') => Promise<void>
+    let baseRule = css({ paddingLeft: '6px', marginTop: '4px' })
+    let callerRule = css({ marginTop: '12px' })
+
+    function Box(handle: Handle) {
+      let tone: 'warm' | 'cool' | 'none' = 'warm'
+      setTone = async (next) => {
+        tone = next
+        await handle.update()
+      }
+      return () => (
+        <div
+          id="cascade-box"
+          className="app-override"
+          mix={[
+            baseRule,
+            callerRule,
+            tone === 'warm'
+              ? css({ borderTopWidth: '3px', borderTopStyle: 'solid' })
+              : tone === 'cool'
+                ? css({ borderTopWidth: '7px', borderTopStyle: 'solid' })
+                : undefined,
+          ]}
+        >
+          Box
+        </div>
+      )
+    }
+
+    let result = render(<Box />)
+    t.after(result.cleanup)
+    let box = result.$('#cascade-box') as HTMLElement
+
+    assert.equal(getComputedStyle(box).marginTop, '12px', 'later equal-specificity css() rule wins inside @layer rmx')
+    assert.equal(getComputedStyle(box).paddingLeft, '19px', '@layer app beats @layer rmx')
+    assert.equal(getComputedStyle(box).borderTopWidth, '3px')
+
+    await result.act(() => setTone('cool'))
+    assert.equal(getComputedStyle(box).borderTopWidth, '7px', 'dynamic css() update applies')
+
+    await result.act(() => setTone('none'))
+    assert.equal(getComputedStyle(box).borderTopWidth, '0px', 'removed dynamic css() rule cleans up')
+  })
+
+  it('keeps computed styles identical between SSR output and client hydration', async (t) => {
+    let base = css({ letterSpacing: '2px', paddingRight: '10px' })
+    let override = css({ paddingRight: '22px' })
+    let tree = (
+      <div id="ssr-parity" mix={[base, override]}>
+        Parity
+      </div>
+    )
+
+    let html = await renderToString(tree)
+    let styleMatches = [...html.matchAll(/<style data-rmx-style="([^"]+)">([\s\S]*?)<\/style>/g)]
+    assert.ok(styleMatches.length >= 2, 'server emits style tags for each css() rule')
+    let injectedStyles: HTMLStyleElement[] = []
+    for (let [, selector, content] of styleMatches) {
+      let style = document.createElement('style')
+      style.setAttribute('data-rmx-style', selector!)
+      style.textContent = content!
+      document.head.append(style)
+      injectedStyles.push(style)
+    }
+    t.after(() => {
+      for (let style of injectedStyles) style.remove()
+    })
+
+    let container = document.createElement('div')
+    container.innerHTML = html.replace(/<head>[\s\S]*?<\/head>/, '')
+    document.body.append(container)
+
+    let ssrEl = container.querySelector('#ssr-parity') as HTMLElement
+    let before = {
+      letterSpacing: getComputedStyle(ssrEl).letterSpacing,
+      paddingRight: getComputedStyle(ssrEl).paddingRight,
+    }
+    assert.deepEqual(before, { letterSpacing: '2px', paddingRight: '22px' })
+
+    let hydrated = render(tree, { container })
+    t.after(hydrated.cleanup)
+    let after = {
+      letterSpacing: getComputedStyle(ssrEl).letterSpacing,
+      paddingRight: getComputedStyle(ssrEl).paddingRight,
+    }
+    assert.deepEqual(after, before, 'hydration preserves SSR computed styles')
   })
 })

@@ -151,7 +151,7 @@
     "oxlint": "1.90.0",
     "playwright": "1.64.1",
     "prettier": "3.9.10",
-    "remix": "3.4.0",
+    "remix": "3.5.0",
     "shadcn": "4.23.0",
     "typescript": "7.0.2"
   }

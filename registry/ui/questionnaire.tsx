@@ -1979,7 +1979,7 @@ type ActionKind = 'previous' | 'skip' | 'next' | 'submit'
 const actionRule = css({
   // Easy to tap on a narrow screen.
   '@media (max-width: 40rem)': { minHeight: space(11) },
-  '&[data-kind="previous"]': { marginInlineEnd: 'auto' },
+  '&:where([data-kind="previous"])': { marginInlineEnd: 'auto' },
   // Button's own display comes from another rule, so these must win over it.
   [scripted]: { '&[data-hidden]': { display: 'none !important' } },
   // Without a script, the browser submits every question at once.

@@ -848,4 +848,38 @@ describe('Trace look in the browser', () => {
     )
     assert.ok(slot(container, 'trace-title').getBoundingClientRect().height > 30, 'the title wraps')
   })
+
+  it('keeps its live region connected and announces after the list empties and refills', async (t) => {
+    let setItems!: (items: Array<{ id: string; title: string; status: TraceStatus }>) => Promise<void>
+
+    function DynamicList(handle: Handle) {
+      let items: Array<{ id: string; title: string; status: TraceStatus }> = [
+        { id: '1', title: 'Checking schema', status: 'running' },
+      ]
+      setItems = async (next) => {
+        items = next
+        await handle.update()
+      }
+      return () => (
+        <div mix={trace({ announce: true })}>
+          {items.map((item) => (
+            <Step key={item.id} title={item.title} status={item.status} />
+          ))}
+        </div>
+      )
+    }
+
+    let { container, act } = mount(t, <DynamicList />)
+    let list = slot(container, 'trace')
+    assert.ok(slot(list, 'trace-announcer'), 'live region is attached on initial mount')
+
+    // Clearing all JSX children triggers bulk clear; the announcer must stay attached.
+    await act(() => setItems([]))
+    assert.ok(slot(list, 'trace-announcer')?.isConnected, 'live region stays attached when the list empties')
+
+    await act(() => setItems([{ id: '2', title: 'Running build', status: 'running' }]))
+    await act(() => setItems([{ id: '2', title: 'Running build', status: 'error' }]))
+    await spoken(act)
+    assert.equal(slot(list, 'trace-announcer').textContent, 'Running build (failed)')
+  })
 })
