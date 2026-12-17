@@ -64,7 +64,9 @@ import { createToastManager, toast } from '#remixcn/ui/toast.tsx'
 
 function EditorToasts(handle: Handle) {
   let toasts = createToastManager({ timeout: 4000 })
-  toasts.addEventListener('change', () => handle.update(), { signal: handle.signal })
+  handle.queueTask(() => {
+    toasts.addEventListener('change', () => void handle.update(), { signal: handle.signal })
+  })
 
   return () => (
     <section mix={toast.viewport({ manager: toasts, label: 'Editor notifications' })}>

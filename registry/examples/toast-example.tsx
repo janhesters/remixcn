@@ -193,7 +193,9 @@ const ownStyles = {
  */
 export const ToastOwnViewport = clientEntry(import.meta.url, function ToastOwnViewport(handle: Handle) {
   let toasts = createToastManager({ timeout: 4000 })
-  toasts.addEventListener('change', () => void handle.update(), { signal: handle.signal })
+  handle.queueTask(() => {
+    toasts.addEventListener('change', () => void handle.update(), { signal: handle.signal })
+  })
 
   return () => (
     <div>
@@ -242,7 +244,9 @@ export const ToastOwnViewport = clientEntry(import.meta.url, function ToastOwnVi
 /** In right-to-left text the viewport's start is on the right, and the parts mirror. */
 export const ToastRightToLeft = clientEntry(import.meta.url, function ToastRightToLeft(handle: Handle) {
   let toasts = createToastManager()
-  toasts.addEventListener('change', () => void handle.update(), { signal: handle.signal })
+  handle.queueTask(() => {
+    toasts.addEventListener('change', () => void handle.update(), { signal: handle.signal })
+  })
 
   return () => (
     <div dir="rtl" lang="ar">

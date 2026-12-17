@@ -77,7 +77,10 @@ export function siteCharts(catalog: CatalogCharts, readSource: (path: string) =>
         category: chart.category,
         file: chart.target,
         exportName: chartExport(chart.name),
-        code: readSource(chart.target),
+        // Read as a page renders, so a server that replaced the chart in place shows its new source.
+        get code() {
+          return readSource(chart.target)
+        },
         fullWidth: chart.fullWidth === true,
         upstream: { source: chart.source, docs: chart.docs },
       })),

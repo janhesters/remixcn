@@ -13,6 +13,7 @@ import { serve } from 'remix/node-fetch-server'
 import { describe, it } from 'remix/test'
 
 import { docsHtmlCacheControl } from './app/public/docs-nav.ts'
+import { localOrigin, loopbackHost } from './local-address.ts'
 import { createStaticSite } from './preview.ts'
 import { attachGracefulShutdown } from './shutdown.ts'
 
@@ -20,7 +21,7 @@ const root = fileURLToPath(new URL('../../', import.meta.url))
 
 async function freePort(): Promise<number> {
   let server = createServer()
-  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve))
+  await new Promise<void>((resolve) => server.listen(0, loopbackHost, resolve))
   let address = server.address()
   let port = typeof address === 'object' && address ? address.port : 0
   await new Promise<void>((resolve) => server.close(() => resolve()))
@@ -90,7 +91,9 @@ async function untilRefused(url: string, timeoutMs = 10_000): Promise<void> {
     try {
       await (await fetch(url, { headers: { Connection: 'close' } })).body?.cancel()
     } catch (error) {
-      if (((error as Error).cause as NodeJS.ErrnoException | undefined)?.code === 'ECONNREFUSED') return
+      let cause = (error as Error).cause as (NodeJS.ErrnoException & { errors?: NodeJS.ErrnoException[] }) | undefined
+      let codes = [cause?.code, ...(cause?.errors ?? []).map((each) => each.code)]
+      if (codes.includes('ECONNREFUSED')) return
     }
     await new Promise((resolve) => setTimeout(resolve, 20))
   }
@@ -268,7 +271,7 @@ describe('docs server and preview CLI commands', () => {
       await writeFile(join(dir, 'large.txt'), large)
 
       let port = await freePort()
-      let origin = `http://localhost:${port}`
+      let origin = localOrigin(port)
       let { child, exited } = startCommand('apps/docs/preview.ts', port, dir)
       t.after(() => void child.kill('SIGKILL'))
       let startup = await waitForLine(child.stdout, /RemixCN site build:/)
@@ -293,7 +296,7 @@ describe('docs server and preview CLI commands', () => {
 
     it(`server.ts finishes a request in progress on ${signal}, refuses new connections, and exits`, async (t) => {
       let port = await freePort()
-      let origin = `http://localhost:${port}`
+      let origin = localOrigin(port)
       let { child, exited } = startCommand('apps/docs/server.ts', port)
       t.after(() => void child.kill('SIGKILL'))
       let startup = await waitForLine(child.stdout, /RemixCN docs:/, 60_000)
@@ -321,7 +324,7 @@ describe('docs server and preview CLI commands', () => {
     let dir = await makeStaticFixture()
     t.after(() => rm(dir, { recursive: true, force: true }))
     let blocker = createServer()
-    await new Promise<void>((resolve) => blocker.listen(0, 'localhost', resolve))
+    await new Promise<void>((resolve) => blocker.listen(0, loopbackHost, resolve))
     t.after(() => new Promise<void>((resolve) => blocker.close(() => resolve())))
     let { port } = blocker.address() as { port: number }
 

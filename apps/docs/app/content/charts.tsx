@@ -61,19 +61,15 @@ export function categoryCommand(category: SiteChartCategory): string {
 export const chartPath = (chart: SiteChart) => `charts/${chart.name}.tsx`
 
 /**
- * Each chart's file as its View Code shows it and the reader copies it, by
- * its name: at its path under the default aliases once its category's command
- * ran, with its imports relative to the files the command installs.
+ * A chart's file as its View Code shows it and the reader copies it: at its
+ * path under the default aliases once its category's command ran, with its
+ * imports relative to the files the command installs.
  */
-export const copiedCharts = new Map(
-  chartCategories.flatMap((category) => {
-    let names = chartInstalls(category.charts.map((chart) => chart.code))
-    return category.charts.map((chart): [string, string] => [
-      chart.name,
-      copiedSource(chartPath(chart), chart.code, names),
-    ])
-  }),
-)
+export function copiedChart(chart: SiteChart): string {
+  let category = chartCategories.find((candidate) => candidate.name === chart.category)!
+  let names = chartInstalls(category.charts.map((sibling) => sibling.code))
+  return copiedSource(chartPath(chart), chart.code, names)
+}
 
 const headingStyles = css(visuallyHidden)
 
@@ -118,12 +114,7 @@ function ChartItem(handle: Handle<{ chart: SiteChart }>) {
         <div data-docs-chart-preview="">
           <Chart />
         </div>
-        <SourceDisclosure
-          title={file}
-          code={copiedCharts.get(chart.name)!}
-          label={`the ${file} source`}
-          language="tsx"
-        />
+        <SourceDisclosure title={file} code={copiedChart(chart)} label={`the ${file} source`} language="tsx" />
       </div>
     )
   }

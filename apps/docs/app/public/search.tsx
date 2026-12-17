@@ -178,20 +178,26 @@ export function DocsSearch(handle: Handle<DocsSearchProps>) {
   let highlighted = ''
   let indexState: IndexState = 'idle'
   let index: PreparedIndex | undefined
+  let loadedIndexUrl: string | undefined
   let field: HTMLInputElement | null = null
 
-  // Loads the index once. A failed load leaves the titles to search, and the next opening tries again.
+  // Loads the index once per URL (stable in production; versioned on reload in dev HMR).
+  // A failed load leaves the titles to search, and the next opening tries again.
   let loadIndex = () => {
-    if (indexState === 'loading' || indexState === 'ready') return
+    let targetIndex = handle.props.index
+    if (loadedIndexUrl === targetIndex && (indexState === 'loading' || indexState === 'ready')) return
+    loadedIndexUrl = targetIndex
     indexState = 'loading'
-    fetch(handle.props.index, { signal: handle.signal })
+    fetch(targetIndex, { signal: handle.signal })
       .then(async (response) => {
         if (!response.ok) throw new Error(`The search index answered ${response.status}`)
-        index = prepareIndex((await response.json()) as SearchIndex)
+        let prepared = prepareIndex((await response.json()) as SearchIndex)
+        if (loadedIndexUrl !== targetIndex) return
+        index = prepared
         indexState = 'ready'
       })
       .catch(() => {
-        indexState = 'failed'
+        if (loadedIndexUrl === targetIndex) indexState = 'failed'
       })
       .finally(() => {
         if (!handle.signal.aborted) void handle.update()
@@ -332,6 +338,8 @@ export function DocsSearch(handle: Handle<DocsSearchProps>) {
         apple = isApple()
         void handle.update()
       })
+    } else if (open && loadedIndexUrl !== handle.props.index) {
+      handle.queueTask(loadIndex)
     }
 
     let articles = index ? findArticles(index, search) : []

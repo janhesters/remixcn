@@ -157,7 +157,10 @@ export function siteBlocks(
             files: block.files.map((path) => ({
               path,
               installsTo: installsTo(targets.get(path), path),
-              code: readSource(path),
+              // Read as a page renders, so a server that replaced the block in place shows its new source.
+              get code() {
+                return readSource(path)
+              },
             })),
             command: `npx shadcn@latest add @remixcn/${block.name}`,
             payload: itemUrl(block.name),

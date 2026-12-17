@@ -70,6 +70,7 @@ const stylesheets = ['registry/lib/theme.css', 'apps/docs/app/public/docs.css']
 // Only Create's preview documents load it, so no other page names a preset font.
 const createStylesheet = 'apps/docs/app/public/create-assets.css'
 const entry = 'apps/docs/app/public/entry.ts'
+const devEntry = 'apps/docs/app/dev/entry.ts'
 
 /** The URL of the page a static host shows for a path the site doesn't have. */
 export const notFoundPath = `${basePath}404.html`
@@ -110,19 +111,23 @@ interface RenderedPage {
  * and the static build writes the very page its twin was read from. A render
  * that fails or answers with a server error is tried again on the next request.
  */
-function createPageCache(fetch: (request: Request) => Promise<Response>) {
+function createPageCache(fetch: (request: Request) => Promise<Response>, { enabled = true } = {}) {
   let own = new WeakSet<Request>()
   let rendered = new Map<string, Promise<RenderedPage>>()
+  let fetchPage = (url: string) => {
+    let request = new Request(new URL(url, 'http://localhost'))
+    own.add(request)
+    return fetch(request).then(async (response) => {
+      let body = new Uint8Array(await response.arrayBuffer())
+      if (response.status >= 500) throw new Error(`${url} answered ${response.status}`)
+      return { status: response.status, headers: response.headers, body }
+    })
+  }
   let load = (url: string) => {
+    if (!enabled) return fetchPage(url)
     let page = rendered.get(url)
     if (!page) {
-      let request = new Request(new URL(url, 'http://localhost'))
-      own.add(request)
-      page = fetch(request).then(async (response) => {
-        let body = new Uint8Array(await response.arrayBuffer())
-        if (response.status >= 500) throw new Error(`${url} answered ${response.status}`)
-        return { status: response.status, headers: response.headers, body }
-      })
+      page = fetchPage(url)
       rendered.set(url, page)
       page.catch(() => rendered.delete(url))
     }
@@ -131,7 +136,7 @@ function createPageCache(fetch: (request: Request) => Promise<Response>) {
   return {
     /** Answers a reader of the page at `url` from the cache, and the cache's own request with a render. */
     async serve(url: string, request: Request, render: () => Response | Promise<Response>) {
-      if (own.has(request)) return render()
+      if (!enabled || own.has(request)) return render()
       let { status, headers, body } = await load(url)
       return new Response(body, { status, headers })
     },
@@ -233,6 +238,8 @@ function canvasNotes(canvas: { name: string; group: string }): string[] {
 export interface DocsSiteOptions {
   /** llms-full.txt's limit in bytes, which only a test lowers. */
   llmsFullLimit?: number
+  /** Enables supervised Bun HMR development mode (asset watching, componentHmr(), uncached renders, no-store). */
+  dev?: boolean
 }
 
 /** Each page's share image, by its URL, drawn from the title and description its head carries. Two pages never share one. */
@@ -252,6 +259,8 @@ function shareImageResponses(routes: readonly HtmlRoute[]) {
 
 export async function createDocsSite(options: DocsSiteOptions = {}) {
   let fullLimit = options.llmsFullLimit ?? llmsFullLimit
+  let isDev = options.dev ?? false
+  let activeEntry = isDev ? devEntry : entry
   let missing = entriesWithoutPages(pages)
   if (missing.length > 0) {
     throw new Error(
@@ -259,6 +268,7 @@ export async function createDocsSite(options: DocsSiteOptions = {}) {
     )
   }
 
+  let devLoaders = isDev ? [(await import('remix/component-hmr/assets')).componentHmr()] : undefined
   let assets = createAssetServer({
     rootDir: root,
     basePath: `${basePath}assets`,
@@ -272,6 +282,7 @@ export async function createDocsSite(options: DocsSiteOptions = {}) {
     },
     allowFiles: [
       'apps/docs/app/**/public/**',
+      ...(isDev ? ['apps/docs/app/dev/**'] : []),
       'registry/ui/**',
       'registry/lib/**',
       'registry/examples/**',
@@ -291,40 +302,63 @@ export async function createDocsSite(options: DocsSiteOptions = {}) {
     files: { extensions: ['.woff2'] },
     allowPackages: ['remix'],
     denyFiles: ['**/*.test.*'],
-    watch: false,
+    watch: isDev,
+    hmr: isDev
+      ? {
+          channel: async () => (await import('remix/bun-hmr/runtime')).createBrowserHmrChannel(),
+          moduleImporter: 'remix/multiple-import-maps-polyfill',
+        }
+      : undefined,
+    scripts: devLoaders ? { loaders: devLoaders } : undefined,
   })
 
-  let script = await assets.getScriptEntry(entry)
-  let site: SiteAssets = {
-    stylesheets: await Promise.all(stylesheets.map((file) => assets.getHref(file))),
-    createStylesheet: await assets.getHref(createStylesheet),
-    createNotices: createNoticesUrl,
-    script: { ...script, importMap: await assets.getImportMap([entry, ...clientModules()]) },
+  let buildSiteAssets = async (): Promise<SiteAssets> => {
+    let script = await assets.getScriptEntry(activeEntry)
+    let [sheetHrefs, createSheetHref, importMap] = await Promise.all([
+      Promise.all(stylesheets.map((file) => assets.getHref(file))),
+      assets.getHref(createStylesheet),
+      assets.getImportMap([activeEntry, ...clientModules()]),
+    ])
+    return {
+      stylesheets: sheetHrefs,
+      createStylesheet: createSheetHref,
+      createNotices: createNoticesUrl,
+      ...(isDev ? { searchIndex: `${searchIndexUrl}?v=${Date.now()}` } : {}),
+      script: { ...script, importMap },
+    }
   }
+  let cachedSiteAssets = isDev ? undefined : await buildSiteAssets()
+  let siteAssets = () => (cachedSiteAssets ? Promise.resolve(cachedSiteAssets) : buildSiteAssets())
 
   let router = createRouter({ middleware: [render({ assets })] })
-  let cache = createPageCache((request) => router.fetch(request))
+  let cache = createPageCache((request) => router.fetch(request), { enabled: !isDev })
+  let docsHeaders = { 'Cache-Control': isDev ? 'no-store' : docsHtmlCacheControl }
+  let devNoStoreHeaders = isDev ? { 'Cache-Control': 'no-store' } : undefined
   router.get(
     `${basePath}assets/*`,
     async ({ request }) => (await assets.fetch(request)) ?? new Response('Not found', { status: 404 }),
   )
   // The HTML this router renders for a page, which the search index and the Markdown files read.
   let renderPage = (url: string, status = 200) => cache.html(url, status)
-  // Read once, from the pages this router renders, the first time anyone asks.
+  // Read once in production/build; recomputed fresh in supervised Bun HMR dev mode.
   let searchIndex: Promise<string> | undefined
   router.get(createNoticesUrl, () => {
     return new Response(presetNotices(root), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } })
   })
   router.get(searchIndexUrl, async () => {
-    searchIndex ??= createSearchIndex(searchEntries, renderPage).then((index) => JSON.stringify(index))
-    return new Response(await searchIndex, { headers: { 'Content-Type': 'application/json; charset=utf-8' } })
+    let payload = isDev
+      ? await createSearchIndex(searchEntries, renderPage).then((index) => JSON.stringify(index))
+      : await (searchIndex ??= createSearchIndex(searchEntries, renderPage).then((index) => JSON.stringify(index)))
+    return new Response(payload, {
+      headers: { 'Content-Type': 'application/json; charset=utf-8', ...devNoStoreHeaders },
+    })
   })
   for (let page of pages) {
     let url = href(page.path)
     router.get(url, (context) =>
-      cache.serve(url, context.request, () =>
-        context.render(<DocsDocument page={page} assets={site} />, {
-          headers: { 'Cache-Control': docsHtmlCacheControl },
+      cache.serve(url, context.request, async () =>
+        context.render(<DocsDocument page={page} assets={await siteAssets()} />, {
+          headers: docsHeaders,
         }),
       ),
     )
@@ -344,9 +378,15 @@ export async function createDocsSite(options: DocsSiteOptions = {}) {
   ).flat()
   for (let preview of previews) {
     router.get(preview.url, (context) =>
-      cache.serve(preview.url, context.request, () =>
+      cache.serve(preview.url, context.request, async () =>
         context.render(
-          <BlockViewDocument metadata={preview.metadata} Page={preview.Page} props={preview.props} assets={site} />,
+          <BlockViewDocument
+            metadata={preview.metadata}
+            Page={preview.Page}
+            props={preview.props}
+            assets={await siteAssets()}
+          />,
+          devNoStoreHeaders ? { headers: devNoStoreHeaders } : undefined,
         ),
       ),
     )
@@ -354,14 +394,20 @@ export async function createDocsSite(options: DocsSiteOptions = {}) {
   let canvases = await createCanvases()
   let items = createItems(canvases)
   router.get(href(createPath), (context) =>
-    cache.serve(href(createPath), context.request, () =>
-      context.render(<CreateDocument items={items} assets={site} />),
+    cache.serve(href(createPath), context.request, async () =>
+      context.render(
+        <CreateDocument items={items} assets={await siteAssets()} />,
+        devNoStoreHeaders ? { headers: devNoStoreHeaders } : undefined,
+      ),
     ),
   )
   for (let canvas of canvases) {
     router.get(canvas.preview, (context) =>
-      cache.serve(canvas.preview, context.request, () =>
-        context.render(<CreatePreviewDocument canvas={canvas} assets={site} />),
+      cache.serve(canvas.preview, context.request, async () =>
+        context.render(
+          <CreatePreviewDocument canvas={canvas} assets={await siteAssets()} />,
+          devNoStoreHeaders ? { headers: devNoStoreHeaders } : undefined,
+        ),
       ),
     )
   }
@@ -383,30 +429,34 @@ export async function createDocsSite(options: DocsSiteOptions = {}) {
     })),
     { url: notFoundPath, kind: 'not-found', metadata: notFoundMetadata(notFoundSummary) },
   ]
-  // Each page's Markdown twin, read once from the HTML this router renders for it: the file its head links, Copy Page copies and llms-full.txt joins.
+  // Each page's Markdown twin, read once from the HTML this router renders for it in production/build,
+  // or regenerated fresh on each request in supervised Bun HMR development mode.
   let twins = new Map<SiteRoute, Promise<string>>()
+  let renderTwin = (route: SiteRoute) =>
+    renderPage(route.url, route.kind === 'not-found' ? 404 : 200).then((html) =>
+      pageMarkdown(
+        html,
+        {
+          title: route.page?.title ?? route.metadata.title,
+          description: route.page?.summary ?? route.metadata.description,
+          url: route.metadata.url,
+        },
+        markdownRoot(route),
+        { notes: route.notes, demos: route.kind === 'block-preview' || route.kind === 'canvas-preview' },
+      ),
+    )
   let twin = (route: SiteRoute) => {
+    if (isDev) return renderTwin(route)
     let markdown = twins.get(route)
     if (!markdown) {
-      markdown = renderPage(route.url, route.kind === 'not-found' ? 404 : 200).then((html) =>
-        pageMarkdown(
-          html,
-          {
-            title: route.page?.title ?? route.metadata.title,
-            description: route.page?.summary ?? route.metadata.description,
-            url: route.metadata.url,
-          },
-          markdownRoot(route),
-          { notes: route.notes, demos: route.kind === 'block-preview' || route.kind === 'canvas-preview' },
-        ),
-      )
+      markdown = renderTwin(route)
       twins.set(route, markdown)
     }
     return markdown
   }
   let markdownFiles = new Map<string, Respond>()
   let markdownResponse = (route: SiteRoute) => async () =>
-    new Response(await twin(route), { headers: { 'Content-Type': markdownType } })
+    new Response(await twin(route), { headers: { 'Content-Type': markdownType, ...devNoStoreHeaders } })
   for (let route of routes) markdownFiles.set(route.metadata.markdown, markdownResponse(route))
   for (let alias of markdownAliases) {
     let route = routes.find((candidate) => candidate.page?.path === alias.path)!
@@ -455,8 +505,8 @@ export async function createDocsSite(options: DocsSiteOptions = {}) {
       return new Response(null, { status: 301, headers: { Location: withSlash } })
     }
     // Every unknown path shows the one not-found page, which the static build writes as 404.html.
-    return cache.serve(notFoundPath, context.request, () =>
-      context.render(<NotFoundDocument assets={site} />, { status: 404 }),
+    return cache.serve(notFoundPath, context.request, async () =>
+      context.render(<NotFoundDocument assets={await siteAssets()} />, { status: 404, headers: devNoStoreHeaders }),
     )
   })
 
