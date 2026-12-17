@@ -2,30 +2,64 @@ import * as examples from '../../../../../registry/examples/terminal.tsx'
 import { componentPage } from '../../component-page.tsx'
 import { A, Code, List, P } from '../../ui.tsx'
 
+/** A complete client entry, which test/cli.test.ts compiles and renders in a clean app. */
+export const usage = `// npx shadcn@latest add @remixcn/terminal installs it in your components directory.
+import { clientEntry } from 'remix/component'
+import type { Handle } from 'remix/component'
+
+import { summarizeTerminal, terminal, TerminalIcon } from '#remixcn/components/terminal.tsx'
+import type { TerminalRun } from '#remixcn/components/terminal.tsx'
+import { codeBlock, CodeBlockContent } from '#remixcn/ui/code-block.tsx'
+import { collapsible } from '#remixcn/ui/collapsible.tsx'
+import { trace, traceStatusWords } from '#remixcn/ui/trace.tsx'
+
+export const Commands = clientEntry(import.meta.url, function Commands(handle: Handle<{ runs: TerminalRun[] }>) {
+  return () => (
+    <div mix={trace({ announce: true })}>
+      {handle.props.runs.map((run) => {
+        let { status, title } = summarizeTerminal(run)
+        let output = run.error ?? run.output ?? ''
+
+        return (
+          <collapsible.Context key={run.command} defaultOpen={run.running || run.exitCode !== 0}>
+            <button mix={[terminal.trigger(run), collapsible.trigger()]}>
+              <span mix={trace.icon()}>
+                <TerminalIcon />
+              </span>
+              <span mix={trace.title()}>{title}</span>
+              {run.error === undefined ? <span mix={trace.status()}>{traceStatusWords(status)}</span> : null}
+            </button>
+            <div mix={[trace.content(), collapsible.panel()]}>
+              {output === '' ? (
+                <p mix={terminal.empty()}>{run.running ? 'Waiting for output' : 'No output'}</p>
+              ) : (
+                <div mix={codeBlock({ size: 'sm' })}>
+                  <CodeBlockContent wrap mix={terminal.output({ running: run.running })}>
+                    {output}
+                  </CodeBlockContent>
+                </div>
+              )}
+            </div>
+          </collapsible.Context>
+        )
+      })}
+    </div>
+  )
+})`
+
 export const page = componentPage({
   name: 'terminal',
   keywords: ['command', 'shell', 'output', 'exit code', 'stream', 'logs', 'trace', 'ai'],
-  usage: `// npx shadcn@latest add @remixcn/terminal installs it in your components directory.
-import { Terminal } from '#remixcn/components/terminal.tsx'
-import { trace } from '#remixcn/ui/trace.tsx'
-
-<div mix={trace({ announce: true })}>
-  {commands.map((command) => (
-    <Terminal
-      key={command.id}
-      command={command.line}
-      output={command.output}
-      running={command.running}
-      exitCode={command.exitCode}
-      error={command.toolError}
-    />
-  ))}
-</div>`,
+  usage,
   usageNotes: () => (
     <P>
-      A command an agent ran, as a row of a <A to="docs/components/trace/">Trace</A> that opens its output. Pass the
-      whole output so far on each render, inside your client entry. <Code>summarizeTerminal()</Code> gives the title
-      from the state: “Running pnpm build”, “Ran pnpm build”, “pnpm lint exited with code 1” or “Failed to run pnpm”.
+      A command an agent ran, as a row of a <A to="docs/components/trace/">Trace</A> that opens its output. You render
+      the row's button and its output's <Code>{'<pre>'}</Code> in a <Code>collapsible.Context</Code>, and{' '}
+      <Code>terminal</Code>'s mixins give them their look: <Code>terminal.trigger()</Code> colors and announces the
+      command's state, and <Code>terminal.output()</Code> follows new lines. <Code>summarizeTerminal()</Code> gives the
+      title from the state: “Running pnpm build”, “Ran pnpm build”, “pnpm lint exited with code 1” or “Failed to run
+      pnpm”. Each open or close is an <Code>onCollapsibleChange()</Code> event that bubbles from the button, in place of{' '}
+      <Code>onOpenChange</Code>.
     </P>
   ),
   examples: {
@@ -51,8 +85,8 @@ import { trace } from '#remixcn/ui/trace.tsx'
   ),
   withoutJavaScript: () => (
     <P>
-      Before your entry runs, and on a page that renders only on the server, each row shows its first state as text,
-      with its output when it starts open.
+      The server renders each row's button and its output in the HTML: an open row's output reads before your entry
+      runs, and a closed row's stays in the page, hidden, until it runs.
     </P>
   ),
   edgeCases: () => (
@@ -66,8 +100,9 @@ import { trace } from '#remixcn/ui/trace.tsx'
         empty box.
       </li>
       <li>
-        The row opens with the first output and stays as the reader leaves it; a new run starts from{' '}
-        <Code>defaultOpen</Code> again.
+        Keep the row's <Code>open</Code> in your state to open it with the first output, as the demo does, and follow
+        the reader with <Code>onCollapsibleChange()</Code>. A listener that calls <Code>preventDefault()</Code> keeps it
+        as it is.
       </li>
     </List>
   ),
