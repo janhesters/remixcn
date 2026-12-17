@@ -39,12 +39,8 @@ function inThread(props: Partial<AiMessageContextProps> = {}, listeners: Listene
 }
 
 function stubClipboard(t: TestContext, writeText: (text: string) => Promise<void>) {
-  let original = Object.getOwnPropertyDescriptor(navigator, 'clipboard')
-  Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } })
-  t.after(() => {
-    if (original) Object.defineProperty(navigator, 'clipboard', original)
-    else delete (navigator as { clipboard?: unknown }).clipboard
-  })
+  let clipboard = { writeText } as unknown as Clipboard
+  t.mock.getter(Navigator.prototype, 'clipboard', () => clipboard)
 }
 
 const settle = () => new Promise((resolve) => setTimeout(resolve, 0))

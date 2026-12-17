@@ -18,21 +18,13 @@ import type {
 } from './toast.tsx'
 
 /**
- * Fake timers with a clock that moves with them, so paused timers know how
- * much time is left. It also fakes whether the window has focus, which the
- * runner's own frame may not have.
+ * Remix's fake clock, whose `performance.now()` moves with its timers, so
+ * paused timers know how much time is left. It also fakes whether the window
+ * has focus, which the runner's own frame may not have.
  */
 function useClock(t: TestContext, { windowFocused = true } = {}) {
-  let timers = t.useFakeTimers()
-  let now = 0
-  t.mock.method(performance, 'now', () => now)
   t.mock.method(document, 'hasFocus', () => windowFocused)
-  return {
-    advance(ms: number) {
-      now += ms
-      timers.advance(ms)
-    },
-  }
+  return t.useFakeTimers()
 }
 
 /** The toasts of a manager, each in the anatomy a caller writes: an article with its parts. */
@@ -839,8 +831,7 @@ describe('toast mixins in the browser', () => {
   it('pauses while a pointer presses a toast, and while the page is hidden or the window is in the background', async (t) => {
     let clock = useClock(t)
     let hidden = false
-    Object.defineProperty(document, 'hidden', { configurable: true, get: () => hidden })
-    t.after(() => delete (document as { hidden?: boolean }).hidden)
+    t.mock.getter(Document.prototype, 'hidden', () => hidden)
     let { container, act, manager } = await mount(t, { timeout: 1000 })
     await act(() => manager.add({ title: 'Invoice sent' }))
 

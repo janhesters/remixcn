@@ -7,18 +7,10 @@ import type { TestContext } from 'remix/test'
 import { Toaster, toast } from './sonner.tsx'
 import type { ToasterProps } from './sonner.tsx'
 
-/** Fake timers with a clock that moves with them, in a window that has focus, which the runner's frame may not. */
+/** Remix's fake clock, whose `performance.now()` moves with its timers, in a window that has focus, which the runner's frame may not. */
 function useClock(t: TestContext) {
-  let timers = t.useFakeTimers()
-  let now = 0
-  t.mock.method(performance, 'now', () => now)
   t.mock.method(document, 'hasFocus', () => true)
-  return {
-    advance(ms: number) {
-      now += ms
-      timers.advance(ms)
-    },
-  }
+  return t.useFakeTimers()
 }
 
 function mount(t: TestContext, props: ToasterProps = {}, children?: RemixNode) {
