@@ -16,6 +16,12 @@ export interface ChangelogEntry {
 /** The user-facing changes on main, newest day first, from the merged pull requests (#449). */
 export const entries: ChangelogEntry[] = [
   {
+    day: '2026-12-17',
+    change:
+      'RemixCN now tests against Remix 3.5.0: Sheet keeps its sticky corner close button and hover state inside @remix-run/component 1.5’s shared @layer rmx, your css() still styles over Button’s disabled and icon states, Separator’s orientations and Field’s rows there, Combobox, Command, Select and Carousel leave without an error when the page changes around them, Trace and Message Scroller keep their live regions when a list clears or another thread replaces it, pending() also marks native links while Remix navigates, and the docs site adds prefetching, in-flight request sharing, Back/Forward cache reuse, data-rmx-preserve-attrs for theme stability, graceful local server shutdown, and updated nested clientEntry and Frame reloadStart guides',
+    prs: [1383],
+  },
+  {
     day: '2026-12-10',
     change:
       'A Button that stays focusable while disabled ignores a pointer press: its pointerdown, mousedown and click no longer reach your mixins, while keys, hover and focus still do, so a tooltip can say why it waits',
