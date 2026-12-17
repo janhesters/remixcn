@@ -1,5 +1,5 @@
 import * as assert from 'remix/assert'
-import type { Browser, BrowserContext } from 'playwright'
+import type { Browser, BrowserContext, Page } from 'playwright'
 import { createTestServer } from 'remix/node-fetch-server/test'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
@@ -18,6 +18,13 @@ interface OpenOptions {
   timezoneId?: string
   /** Whether to wait for hydration; false keeps the module scripts from loading at all. */
   hydrate?: boolean
+}
+
+/** Keeps the module scripts from loading, so the page stays as the server rendered it. */
+async function keepScriptsOut(page: Page) {
+  await page.route('**/assets/**', (route) =>
+    route.request().url().endsWith('.css') ? route.continue() : route.abort(),
+  )
 }
 
 // Pages open with reduced motion, so transitions take 0s and every read sees the final style.
@@ -42,12 +49,7 @@ async function open(t: TestContext, options: OpenOptions = {}) {
     context = await page.context().browser()!.newContext({ javaScriptEnabled, timezoneId, baseURL: server.baseUrl })
     page = await context.newPage()
   }
-  if (!hydrate) {
-    // Keep the module scripts from loading, so the page stays as the server rendered it.
-    await page.route('**/assets/**', (route) =>
-      route.request().url().endsWith('.css') ? route.continue() : route.abort(),
-    )
-  }
+  if (!hydrate) await keepScriptsOut(page)
 
   let errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
@@ -57,8 +59,6 @@ async function open(t: TestContext, options: OpenOptions = {}) {
   if (javaScriptEnabled && hydrate) await page.locator('html[data-ready]').waitFor({ state: 'attached' })
   return { page, server, errors }
 }
-
-type Page = Awaited<ReturnType<typeof open>>['page']
 
 function example(page: Page, name: string) {
   return page.locator(`[data-example="${name}"]`)
@@ -133,7 +133,13 @@ function calendarState(page: Page) {
         tabStop: calendar.checkVisibility()
           ? calendar.querySelector('[data-slot="calendar-day-button"][tabindex="0"]')?.getAttribute('data-day')
           : undefined,
-        inputs: [...calendar.querySelectorAll<HTMLInputElement>('input[type="hidden"]')].map((input) => input.value),
+        // A date picker's native field holds the form value until its script runs, and its calendar from then on.
+        inputs: [
+          ...calendar.querySelectorAll<HTMLInputElement>('input[type="hidden"]'),
+          ...(place === calendar
+            ? []
+            : place.parentElement!.querySelectorAll<HTMLInputElement>('input[type="date"][name]')),
+        ].map((input) => input.value),
       }))
   })
 }
@@ -141,15 +147,16 @@ function calendarState(page: Page) {
 const timeTrigger = '[data-example="date-picker-time"] button[data-variant="outline"]'
 
 /**
- * Opens the examples in a context of its own without JavaScript, with the page's animations paused, so a transition
+ * Opens the examples in a context of its own whose scripts never load, with the page's animations paused, so a transition
  * that starts as theme.css applies keeps its first value, and reads the time picker's outline button once the page
  * loaded. With `read`, it holds theme.css, forces a style or layout read meanwhile, as #312's probe did, and then lets
  * the stylesheet through. Chromium only, since the pause runs through its DevTools protocol.
  */
 async function timeTriggerAsThemeApplies(browser: Browser, baseURL: string, read?: 'style' | 'layout') {
-  let context = await browser.newContext({ javaScriptEnabled: false, baseURL })
+  let context = await browser.newContext({ baseURL })
   try {
     let page = await context.newPage()
+    await keepScriptsOut(page)
     let cdp = await context.newCDPSession(page)
     await cdp.send('Animation.enable')
     await cdp.send('Animation.setPlaybackRate', { playbackRate: 0 })
@@ -510,23 +517,140 @@ describe('Calendar and Date Picker examples', () => {
     await form.getByRole('button', { name: 'Reset' }).click()
     assert.equal(await input.inputValue(), '2026-06-01')
 
-    // The calendar's popover opens natively; its days look disabled and pick nothing.
-    let trigger = form.locator('[aria-haspopup="dialog"][id$="-trigger"]')
-    let content = `[id="${await trigger.getAttribute('aria-controls')}"]`
-    await trigger.click()
+    // The text field's calendar opens natively; its days look disabled and pick nothing.
+    let content = await pickerOf(page, 'form')
+    await form.getByRole('button', { name: 'Choose a date' }).click()
     assert.equal(await isOpen(page, content), true)
-    let opacity = await dayIn(page, content, '2026-10-12').evaluate((button) => getComputedStyle(button).opacity)
+    let opacity = await dayIn(page, content, '2026-06-12').evaluate((button) => getComputedStyle(button).opacity)
     assert.equal(opacity, '0.5')
     await page.keyboard.press('Escape')
+
+    // The other picker's native field takes a day, resets and submits it under the same name.
+    let due = form.getByRole('textbox', { name: 'Date', exact: true })
+    await due.fill('2026-11-20')
+    await form.getByRole('button', { name: 'Reset' }).click()
+    assert.equal(await due.inputValue(), '')
+    await due.fill('2026-11-20')
 
     await input.fill('2026-09-01')
     await form.getByRole('button', { name: 'Send' }).click()
     assert.deepEqual(await echoed(page), [
       ['subscription', '2026-09-01'],
-      ['due', '(empty)'],
+      ['due', '2026-11-20'],
       ['stay', '2026-10-12'],
       ['stay', '2026-10-16'],
     ])
+  })
+
+  it("show native date fields in place of each picker's trigger without JavaScript", async (t) => {
+    let { page } = await open(t, { javaScriptEnabled: false })
+    let fields: Array<[example: string, name: string, value: string]> = [
+      ['date-picker-demo', 'Choose a date', ''],
+      ['date-picker-basic', 'Date', ''],
+      ['date-picker-range', 'From', '2026-01-20'],
+      ['date-picker-range', 'To', '2026-02-09'],
+      ['date-picker-dob', 'Date of birth', ''],
+      ['date-picker-time', 'Date', ''],
+      ['rtl-date-picker', 'اختر تاريخًا', ''],
+    ]
+    for (let [name, label, value] of fields) {
+      let field = example(page, name)
+        .locator('input[type="date"]')
+        .and(page.getByRole('textbox', { name: label, exact: true }))
+      assert.equal(await field.isVisible(), true, `${name} shows ${label}`)
+      assert.equal(await field.inputValue(), value, `${name}: ${label}`)
+      assert.equal(
+        await example(page, name).locator('[aria-haspopup="dialog"]').isVisible(),
+        false,
+        `${name}'s trigger`,
+      )
+    }
+    let shown = await page.locator('input[type="date"]').evaluateAll((inputs) => inputs.length)
+    assert.equal(shown, fields.length + 3, 'one more in the form and one in each theme')
+
+    // The range names its ends in text you can see, under the field's own label.
+    let range = example(page, 'date-picker-range')
+    assert.deepEqual(await range.locator('label:visible, legend:visible').allTextContents(), [
+      'Date Picker Range',
+      'From',
+      'To',
+    ])
+    assert.equal(await range.getByRole('group', { name: 'Date Picker Range' }).isVisible(), true)
+
+    let birth = example(page, 'date-picker-dob').locator('input[type="date"]')
+    await birth.fill('2026-10-31')
+    assert.equal(await birth.evaluate((input: HTMLInputElement) => input.validity.rangeOverflow), true, 'after today')
+
+    // A press on the label reaches the field.
+    await example(page, 'date-picker-basic').locator('label:visible').click()
+    let focused = example(page, 'date-picker-basic').locator('input[type="date"]:focus')
+    assert.equal(await focused.count(), 1)
+  })
+
+  it("open each picker's popover from its label before the script runs", async (t) => {
+    let { page } = await open(t, { hydrate: false })
+    let pickers = [
+      ['date-picker-basic', 'Date'],
+      ['date-picker-range', 'Date Picker Range'],
+      ['date-picker-dob', 'Date of birth'],
+      ['date-picker-time', 'Date'],
+    ]
+    for (let [name, text] of pickers) {
+      let content = await pickerOf(page, name)
+      let label = example(page, name).locator('label:visible').getByText(text, { exact: true })
+      assert.equal(await label.count(), 1, `${name} shows one ${text} label`)
+      await label.click()
+      assert.equal(await isOpen(page, content), true, `${name}'s label opens its popover`)
+      await page.keyboard.press('Escape')
+      assert.equal(await isOpen(page, content), false)
+    }
+  })
+
+  it('pass axe with the native date fields shown', async (t) => {
+    let { page } = await open(t, { hydrate: false })
+    // axe can't run in a page without JavaScript, so this page answers its scripting queries as one would.
+    await page.route(page.url(), async (route) => {
+      let response = await route.fetch()
+      let html = await response.text()
+      let body = html.replaceAll('(scripting: none)', 'all').replaceAll('(scripting: enabled)', 'not all')
+      await route.fulfill({ response, body })
+    })
+    await page.reload()
+    assert.equal(await example(page, 'date-picker-basic').locator('input[type="date"]').isVisible(), true)
+    assert.equal(await example(page, 'date-picker-basic').locator('[aria-haspopup="dialog"]').isVisible(), false)
+    // A calendar dims the controls that need its script, and WCAG asks no contrast of inactive controls.
+    let violations = await findAccessibilityViolations(page, {
+      except: [{ rule: 'color-contrast', selector: '[data-slot="calendar"] *' }],
+    })
+    assert.deepEqual(violations, [], violations.join('\n'))
+  })
+
+  it("send a picker's value once, from its hidden native field before the script runs and from its calendar after", async (t) => {
+    let due = (page: Page) =>
+      page
+        .locator('form[data-example="form"]')
+        .evaluate((form: HTMLFormElement) => new FormData(form).getAll('due').map(String))
+
+    let { page: unhydrated } = await open(t, { hydrate: false })
+    let form = example(unhydrated, 'form')
+    assert.deepEqual(await due(unhydrated), [''])
+    assert.equal(await form.locator('input[type="date"]').isVisible(), false)
+    // The trigger shows and opens its popover natively before the script runs.
+    let trigger = form.locator('[aria-haspopup="dialog"][id$="-trigger"]')
+    await trigger.click()
+    assert.equal(await isOpen(unhydrated, `[id="${await trigger.getAttribute('aria-controls')}"]`), true)
+
+    let { page, errors } = await open(t)
+    assert.deepEqual(await due(page), [''])
+    assert.equal(await page.locator('input[type="date"]').count(), 0, 'the native fields leave')
+    // The label names and opens the trigger again.
+    await example(page, 'form')
+      .locator('label', { hasText: /^Date$/ })
+      .click()
+    await waitFocusedDay(page, fixtureToday)
+    await page.keyboard.press('Enter')
+    assert.deepEqual(await due(page), [fixtureToday])
+    assert.deepEqual(errors, [], errors.join('\n'))
   })
 
   it('mirror the arrow keys and the navigation in right-to-left text', async (t) => {
