@@ -72,9 +72,9 @@ async function tabInto(page: Page, name: string) {
 }
 
 /**
- * A selector for the menu or panel `trigger` opens. Once the page runs, a context menu, a menubar's menus and a
- * navigation panel render through a portal at the end of the body (#826), a submenu at the end of its menu, and a
- * dropdown menu stays where its caller wrote it, so the trigger's aria-controls names it.
+ * A selector for the menu or panel `trigger` opens. Once the page runs, a navigation panel renders through a portal
+ * at the end of the body (#826), and a dropdown, context or menubar menu stays where its caller wrote it, so the
+ * trigger's aria-controls names it.
  */
 async function popupOf(page: Page, trigger: string | ReturnType<Page['locator']>) {
   let locator = typeof trigger === 'string' ? page.locator(trigger) : trigger
@@ -90,8 +90,8 @@ function submenu(page: Page, menu: string, name?: string) {
 }
 
 /**
- * Waits until `area` opened its context menu and returns a selector for it. A context menu's area names no menu,
- * and its menu renders through a portal at the end of the body (#826); one context menu opens at a time.
+ * Waits until `area` opened its context menu and returns a selector for it. A context menu's area names no menu;
+ * one context menu opens at a time.
  */
 async function openedContextMenu(area: ReturnType<Page['locator']>) {
   let page = area.page()
@@ -279,13 +279,15 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
         '[data-example="open-navigation"] [data-slot="navigation-menu-trigger"][aria-expanded="true"]',
       )
       assert.equal(await isOpen(page, panel), true)
-      // The menubar's menu and the panel render through a portal at the end of the page. The dropdown menu stays
-      // where its caller wrote it, and its submenu inside it.
-      for (let popup of [menubar, panel]) {
-        assert.equal(await page.locator(popup).evaluate((element) => element.parentElement === document.body), true)
-      }
+      // The panel renders through a portal at the end of the page. The dropdown menu and the menubar's menu stay
+      // where their callers wrote them, and the submenu inside its menu.
+      assert.equal(await page.locator(panel).evaluate((element) => element.parentElement === document.body), true)
       assert.equal(
         await page.locator(dropdown).evaluate((element) => element.closest('[data-example="open-dropdown"]') !== null),
+        true,
+      )
+      assert.equal(
+        await page.locator(menubar).evaluate((element) => element.closest('[data-example="open-menubar"]') !== null),
         true,
       )
       assert.equal(
@@ -424,10 +426,41 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     assert.equal(await rows.getByRole('status').textContent(), 'Last chosen: Send reminder: INV-2042')
   })
 
+  it('open a row’s context menu from its visible menu button, below it, and return focus to it', async (t) => {
+    let { page } = await open(t)
+    let rows = example(page, 'context-rows')
+    let actions = rows.getByRole('button', { name: 'Actions for INV-2042' })
+    let content = await popupOf(page, actions)
+    await actions.click()
+    await waitOpen(page, content)
+    let button = await box(page, '[data-example="context-rows"] [aria-label="Actions for INV-2042"]')
+    let menu = await box(page, content)
+    assert.equal(menu.top, button.bottom + 4, 'below the button, as a dropdown menu opens')
+    assert.ok(Math.abs(menu.left - button.left) <= 1 || Math.abs(menu.right - button.right) <= 1, 'beside its edge')
+    assert.ok(
+      await page.getByRole('menu', { name: 'Actions for INV-2042', exact: true }).isVisible(),
+      'named by its button',
+    )
+    assert.deepEqual(await findAccessibilityViolations(page), [], 'a row menu opened from its button')
+    await page.keyboard.press('Escape')
+    await waitOpen(page, content, false)
+    await waitFocused(page, 'Actions for INV-2042')
+
+    await page.keyboard.press('Enter')
+    await waitOpen(page, content)
+    await waitFocused(page, 'Open')
+    await page.keyboard.press('ArrowDown')
+    await page.keyboard.press('ArrowDown')
+    await page.keyboard.press('Enter')
+    await waitOpen(page, content, false)
+    assert.equal(await rows.getByRole('status').textContent(), 'Last chosen: Mark as paid: INV-2042')
+    await waitFocused(page, 'Actions for INV-2042')
+  })
+
   it('move through a menubar and between its menus with the arrows, and switch menus under the pointer', async (t) => {
     let { page } = await open(t)
     let menubar = example(page, 'menubar-basic')
-    // The buttons whose menus are open: each renders through a portal, at the end of the page.
+    // The buttons whose menus are open: each menu stays beside its button in the bar.
     let open_ = () =>
       page.evaluate(() =>
         [...document.querySelectorAll('[data-example="menubar-basic"] [data-slot="menubar-trigger"]')]
@@ -1004,6 +1037,19 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
       assert.equal(new URL(current.url()).hash, '#tax')
     }
 
+    // A row's menu button opens the menu the right click opens once the script runs, so its actions stay in reach.
+    let rowActions = example(static_, 'context-rows').getByRole('button', { name: 'Actions for INV-2042' })
+    let rowMenu = `[id="${await rowActions.getAttribute('popovertarget')}"]`
+    await rowActions.click()
+    assert.equal(await isOpen(static_, rowMenu), true)
+    assert.ok(await static_.locator(rowMenu).getByRole('menuitem', { name: 'Send reminder' }).isVisible())
+    assert.ok(
+      await static_.getByRole('menu', { name: 'Actions for INV-2042', exact: true }).isVisible(),
+      'named by its button in the server HTML',
+    )
+    await static_.keyboard.press('Escape')
+    assert.equal(await isOpen(static_, rowMenu), false)
+
     // Entries before their script runs: a dropdown trigger opens its menu, whose link item works.
     await example(static_, 'dropdown-parts').getByRole('button', { name: 'Invoice INV-2041' }).click()
     await example(static_, 'dropdown-parts').getByRole('menuitem', { name: 'Help center' }).click()
@@ -1120,6 +1166,28 @@ describe('Context Menu, Menubar and Navigation Menu examples, with the Dropdown 
     assert.equal((await box(page, content)).top, trigger.bottom + 4)
     await page.keyboard.press('ArrowDown')
     assert.equal(await focused(page), 'Edit⌘E', 'and the keys work in it')
+  })
+
+  it('keep a row’s context menu the browser opened from its button before the script ran, below the button', async (t) => {
+    let { page, release } = await holdScripts(t)
+    let actions = example(page, 'context-rows').getByRole('button', { name: 'Actions for INV-2042' })
+    await actions.click()
+    assert.equal(await isOpen(page, `[id="${await actions.getAttribute('popovertarget')}"]`), true)
+
+    release()
+    await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+    // The script gives the menu its own id, which the button then names.
+    let content = `[id="${await actions.getAttribute('aria-controls')}"]`
+    await page.locator(`${content}[data-open][data-side="bottom"]`).waitFor({ state: 'attached' })
+    let button = await box(page, '[data-example="context-rows"] [aria-label="Actions for INV-2042"]')
+    assert.equal((await box(page, content)).top, button.bottom + 4, 'below the button, not beside it')
+    assert.ok(
+      await page.getByRole('menu', { name: 'Actions for INV-2042', exact: true }).isVisible(),
+      'named by its button',
+    )
+    await page.keyboard.press('Escape')
+    await waitOpen(page, content, false)
+    await waitFocused(page, 'Actions for INV-2042')
   })
 
   it('keep the navigation indicator under its button when the list wraps with a panel open', async (t) => {

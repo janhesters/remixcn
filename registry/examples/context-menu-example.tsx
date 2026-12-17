@@ -5,29 +5,15 @@
 import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { CopyIcon, Icon } from '#remixcn/lib/icons.tsx'
+import { CopyIcon, EllipsisIcon, Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
-import {
-  ContextMenu,
-  ContextMenuCheckboxItem,
-  ContextMenuContent,
-  ContextMenuGroup,
-  ContextMenuItem,
-  ContextMenuLabel,
-  ContextMenuRadioGroup,
-  ContextMenuRadioItem,
-  ContextMenuSeparator,
-  ContextMenuShortcut,
-  ContextMenuSub,
-  ContextMenuSubContent,
-  ContextMenuSubTrigger,
-  ContextMenuTrigger,
-  contextMenuTrigger,
-  onMenuValueChange,
-} from '#remixcn/ui/context-menu.tsx'
+import { visuallyHidden } from '#remixcn/lib/styles.ts'
+import { button } from '#remixcn/ui/button.tsx'
+import { menu, onMenuValueChange } from '#remixcn/ui/context-menu.tsx'
 
 // Each example is a client entry, so its menu runs in the browser. Without
-// JavaScript, a right click shows the browser's own menu.
+// JavaScript, a right click shows the browser's own menu, and On rows' menu
+// buttons open the same menus natively.
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const areaStyles = css({
@@ -88,24 +74,24 @@ function AreaHint(handle: Handle<{ fine?: string; coarse?: string }>) {
 /** The reference's More Tools submenu, with a destructive Delete at its end. */
 function MoreTools(handle: Handle<{ narrow?: boolean }>) {
   return () => (
-    <ContextMenuSub>
-      <ContextMenuSubTrigger>More Tools</ContextMenuSubTrigger>
-      <ContextMenuSubContent mix={handle.props.narrow === false ? undefined : width(11)}>
-        <ContextMenuGroup>
-          <ContextMenuItem>Save Page...</ContextMenuItem>
-          <ContextMenuItem>Create Shortcut...</ContextMenuItem>
-          <ContextMenuItem>Name Window...</ContextMenuItem>
-        </ContextMenuGroup>
-        <ContextMenuSeparator />
-        <ContextMenuGroup>
-          <ContextMenuItem>Developer Tools</ContextMenuItem>
-        </ContextMenuGroup>
-        <ContextMenuSeparator />
-        <ContextMenuGroup>
-          <ContextMenuItem variant="destructive">Delete</ContextMenuItem>
-        </ContextMenuGroup>
-      </ContextMenuSubContent>
-    </ContextMenuSub>
+    <menu.Context>
+      <button mix={menu.subTrigger()}>More Tools</button>
+      <div mix={[menu.content(), handle.props.narrow === false ? undefined : width(11)]}>
+        <div mix={menu.group()}>
+          <button mix={menu.item()}>Save Page...</button>
+          <button mix={menu.item()}>Create Shortcut...</button>
+          <button mix={menu.item()}>Name Window...</button>
+        </div>
+        <hr mix={menu.separator()} />
+        <div mix={menu.group()}>
+          <button mix={menu.item()}>Developer Tools</button>
+        </div>
+        <hr mix={menu.separator()} />
+        <div mix={menu.group()}>
+          <button mix={menu.item({ variant: 'destructive' })}>Delete</button>
+        </div>
+      </div>
+    </menu.Context>
   )
 }
 
@@ -185,239 +171,239 @@ export function TrashIcon(handle: Handle<IconProps>) {
  */
 export const ContextMenuDemo = clientEntry(import.meta.url, function ContextMenuDemo() {
   return () => (
-    <ContextMenu>
-      <ContextMenuTrigger tabIndex={0} mix={referenceAreaStyles}>
+    <menu.Context>
+      <div tabIndex={0} mix={[menu.contextTrigger(), referenceAreaStyles]}>
         <AreaHint />
-      </ContextMenuTrigger>
-      <ContextMenuContent mix={width(12)}>
-        <ContextMenuGroup>
-          <ContextMenuItem>
+      </div>
+      <div mix={[menu.content(), width(12)]}>
+        <div mix={menu.group()}>
+          <button mix={menu.item()}>
             Back
-            <ContextMenuShortcut>⌘[</ContextMenuShortcut>
-          </ContextMenuItem>
-          <ContextMenuItem disabled>
+            <span mix={menu.shortcut()}>⌘[</span>
+          </button>
+          <button disabled mix={menu.item()}>
             Forward
-            <ContextMenuShortcut>⌘]</ContextMenuShortcut>
-          </ContextMenuItem>
-          <ContextMenuItem>
+            <span mix={menu.shortcut()}>⌘]</span>
+          </button>
+          <button mix={menu.item()}>
             Reload
-            <ContextMenuShortcut>⌘R</ContextMenuShortcut>
-          </ContextMenuItem>
+            <span mix={menu.shortcut()}>⌘R</span>
+          </button>
           <MoreTools />
-        </ContextMenuGroup>
-        <ContextMenuSeparator />
-        <ContextMenuGroup>
-          <ContextMenuCheckboxItem defaultChecked>Show Bookmarks</ContextMenuCheckboxItem>
-          <ContextMenuCheckboxItem>Show Full URLs</ContextMenuCheckboxItem>
-        </ContextMenuGroup>
-        <ContextMenuSeparator />
-        <ContextMenuGroup>
-          <ContextMenuRadioGroup defaultValue="pedro">
-            <ContextMenuLabel>People</ContextMenuLabel>
-            <ContextMenuRadioItem closeOnClick={false} value="pedro">
-              Pedro Duarte
-            </ContextMenuRadioItem>
-            <ContextMenuRadioItem closeOnClick={false} value="colm">
-              Colm Tuite
-            </ContextMenuRadioItem>
-          </ContextMenuRadioGroup>
-        </ContextMenuGroup>
-      </ContextMenuContent>
-    </ContextMenu>
+        </div>
+        <hr mix={menu.separator()} />
+        <div mix={menu.group()}>
+          <button mix={menu.checkboxItem({ defaultChecked: true })}>Show Bookmarks</button>
+          <button mix={menu.checkboxItem()}>Show Full URLs</button>
+        </div>
+        <hr mix={menu.separator()} />
+        <div mix={menu.group()}>
+          <menu.RadioContext defaultValue="pedro">
+            <div mix={menu.radioGroup()}>
+              <div mix={menu.label()}>People</div>
+              <button mix={menu.radioItem({ closeOnClick: false, value: 'pedro' })}>Pedro Duarte</button>
+              <button mix={menu.radioItem({ closeOnClick: false, value: 'colm' })}>Colm Tuite</button>
+            </div>
+          </menu.RadioContext>
+        </div>
+      </div>
+    </menu.Context>
   )
 })
 
 /** A right click, Shift+F10 or a held touch inside the area opens the menu at that spot. */
 export const ContextMenuBasic = clientEntry(import.meta.url, function ContextMenuBasic() {
   return () => (
-    <ContextMenu>
-      <ContextMenuTrigger tabIndex={0} mix={referenceAreaStyles}>
+    <menu.Context>
+      <div tabIndex={0} mix={[menu.contextTrigger(), referenceAreaStyles]}>
         <AreaHint />
-      </ContextMenuTrigger>
-      <ContextMenuContent>
-        <ContextMenuGroup>
-          <ContextMenuItem>Back</ContextMenuItem>
-          <ContextMenuItem disabled>Forward</ContextMenuItem>
-          <ContextMenuItem>Reload</ContextMenuItem>
-        </ContextMenuGroup>
-      </ContextMenuContent>
-    </ContextMenu>
+      </div>
+      <div mix={menu.content()}>
+        <div mix={menu.group()}>
+          <button mix={menu.item()}>Back</button>
+          <button disabled mix={menu.item()}>
+            Forward
+          </button>
+          <button mix={menu.item()}>Reload</button>
+        </div>
+      </div>
+    </menu.Context>
   )
 })
 
 /** A submenu opens beside its item, on hover, a click or Arrow Right. */
 export const ContextMenuSubmenu = clientEntry(import.meta.url, function ContextMenuSubmenu() {
   return () => (
-    <ContextMenu>
-      <ContextMenuTrigger tabIndex={0} mix={referenceAreaStyles}>
+    <menu.Context>
+      <div tabIndex={0} mix={[menu.contextTrigger(), referenceAreaStyles]}>
         <AreaHint />
-      </ContextMenuTrigger>
-      <ContextMenuContent>
-        <ContextMenuGroup>
-          <ContextMenuItem>
+      </div>
+      <div mix={menu.content()}>
+        <div mix={menu.group()}>
+          <button mix={menu.item()}>
             Copy
-            <ContextMenuShortcut>⌘C</ContextMenuShortcut>
-          </ContextMenuItem>
-          <ContextMenuItem>
+            <span mix={menu.shortcut()}>⌘C</span>
+          </button>
+          <button mix={menu.item()}>
             Cut
-            <ContextMenuShortcut>⌘X</ContextMenuShortcut>
-          </ContextMenuItem>
-        </ContextMenuGroup>
+            <span mix={menu.shortcut()}>⌘X</span>
+          </button>
+        </div>
         <MoreTools narrow={false} />
-      </ContextMenuContent>
-    </ContextMenu>
+      </div>
+    </menu.Context>
   )
 })
 
 /** Keyboard shortcuts at the end of each item. They only show the keys: the app binds them. */
 export const ContextMenuShortcuts = clientEntry(import.meta.url, function ContextMenuShortcuts() {
   return () => (
-    <ContextMenu>
-      <ContextMenuTrigger tabIndex={0} mix={referenceAreaStyles}>
+    <menu.Context>
+      <div tabIndex={0} mix={[menu.contextTrigger(), referenceAreaStyles]}>
         <AreaHint />
-      </ContextMenuTrigger>
-      <ContextMenuContent>
-        <ContextMenuGroup>
-          <ContextMenuItem>
+      </div>
+      <div mix={menu.content()}>
+        <div mix={menu.group()}>
+          <button mix={menu.item()}>
             Back
-            <ContextMenuShortcut>⌘[</ContextMenuShortcut>
-          </ContextMenuItem>
-          <ContextMenuItem disabled>
+            <span mix={menu.shortcut()}>⌘[</span>
+          </button>
+          <button disabled mix={menu.item()}>
             Forward
-            <ContextMenuShortcut>⌘]</ContextMenuShortcut>
-          </ContextMenuItem>
-          <ContextMenuItem>
+            <span mix={menu.shortcut()}>⌘]</span>
+          </button>
+          <button mix={menu.item()}>
             Reload
-            <ContextMenuShortcut>⌘R</ContextMenuShortcut>
-          </ContextMenuItem>
-        </ContextMenuGroup>
-        <ContextMenuSeparator />
-        <ContextMenuGroup>
-          <ContextMenuItem>
+            <span mix={menu.shortcut()}>⌘R</span>
+          </button>
+        </div>
+        <hr mix={menu.separator()} />
+        <div mix={menu.group()}>
+          <button mix={menu.item()}>
             Save
-            <ContextMenuShortcut>⌘S</ContextMenuShortcut>
-          </ContextMenuItem>
-          <ContextMenuItem>
+            <span mix={menu.shortcut()}>⌘S</span>
+          </button>
+          <button mix={menu.item()}>
             Save As...
-            <ContextMenuShortcut>⇧⌘S</ContextMenuShortcut>
-          </ContextMenuItem>
-        </ContextMenuGroup>
-      </ContextMenuContent>
-    </ContextMenu>
+            <span mix={menu.shortcut()}>⇧⌘S</span>
+          </button>
+        </div>
+      </div>
+    </menu.Context>
   )
 })
 
 /** Labeled groups between separators. */
 export const ContextMenuGroups = clientEntry(import.meta.url, function ContextMenuGroups() {
   return () => (
-    <ContextMenu>
-      <ContextMenuTrigger tabIndex={0} mix={referenceAreaStyles}>
+    <menu.Context>
+      <div tabIndex={0} mix={[menu.contextTrigger(), referenceAreaStyles]}>
         <AreaHint />
-      </ContextMenuTrigger>
-      <ContextMenuContent>
-        <ContextMenuGroup>
-          <ContextMenuLabel>File</ContextMenuLabel>
-          <ContextMenuItem>
+      </div>
+      <div mix={menu.content()}>
+        <div mix={menu.group()}>
+          <div mix={menu.label()}>File</div>
+          <button mix={menu.item()}>
             New File
-            <ContextMenuShortcut>⌘N</ContextMenuShortcut>
-          </ContextMenuItem>
-          <ContextMenuItem>
+            <span mix={menu.shortcut()}>⌘N</span>
+          </button>
+          <button mix={menu.item()}>
             Open File
-            <ContextMenuShortcut>⌘O</ContextMenuShortcut>
-          </ContextMenuItem>
-          <ContextMenuItem>
+            <span mix={menu.shortcut()}>⌘O</span>
+          </button>
+          <button mix={menu.item()}>
             Save
-            <ContextMenuShortcut>⌘S</ContextMenuShortcut>
-          </ContextMenuItem>
-        </ContextMenuGroup>
-        <ContextMenuSeparator />
-        <ContextMenuGroup>
-          <ContextMenuLabel>Edit</ContextMenuLabel>
-          <ContextMenuItem>
+            <span mix={menu.shortcut()}>⌘S</span>
+          </button>
+        </div>
+        <hr mix={menu.separator()} />
+        <div mix={menu.group()}>
+          <div mix={menu.label()}>Edit</div>
+          <button mix={menu.item()}>
             Undo
-            <ContextMenuShortcut>⌘Z</ContextMenuShortcut>
-          </ContextMenuItem>
-          <ContextMenuItem>
+            <span mix={menu.shortcut()}>⌘Z</span>
+          </button>
+          <button mix={menu.item()}>
             Redo
-            <ContextMenuShortcut>⇧⌘Z</ContextMenuShortcut>
-          </ContextMenuItem>
-        </ContextMenuGroup>
-        <ContextMenuSeparator />
-        <ContextMenuGroup>
-          <ContextMenuItem>
+            <span mix={menu.shortcut()}>⇧⌘Z</span>
+          </button>
+        </div>
+        <hr mix={menu.separator()} />
+        <div mix={menu.group()}>
+          <button mix={menu.item()}>
             Cut
-            <ContextMenuShortcut>⌘X</ContextMenuShortcut>
-          </ContextMenuItem>
-          <ContextMenuItem>
+            <span mix={menu.shortcut()}>⌘X</span>
+          </button>
+          <button mix={menu.item()}>
             Copy
-            <ContextMenuShortcut>⌘C</ContextMenuShortcut>
-          </ContextMenuItem>
-          <ContextMenuItem>
+            <span mix={menu.shortcut()}>⌘C</span>
+          </button>
+          <button mix={menu.item()}>
             Paste
-            <ContextMenuShortcut>⌘V</ContextMenuShortcut>
-          </ContextMenuItem>
-        </ContextMenuGroup>
-        <ContextMenuSeparator />
-        <ContextMenuGroup>
-          <ContextMenuItem variant="destructive">
+            <span mix={menu.shortcut()}>⌘V</span>
+          </button>
+        </div>
+        <hr mix={menu.separator()} />
+        <div mix={menu.group()}>
+          <button mix={menu.item({ variant: 'destructive' })}>
             Delete
-            <ContextMenuShortcut>⌫</ContextMenuShortcut>
-          </ContextMenuItem>
-        </ContextMenuGroup>
-      </ContextMenuContent>
-    </ContextMenu>
+            <span mix={menu.shortcut()}>⌫</span>
+          </button>
+        </div>
+      </div>
+    </menu.Context>
   )
 })
 
 /** An icon at the start of each item. */
 export const ContextMenuIcons = clientEntry(import.meta.url, function ContextMenuIcons() {
   return () => (
-    <ContextMenu>
-      <ContextMenuTrigger tabIndex={0} mix={referenceAreaStyles}>
+    <menu.Context>
+      <div tabIndex={0} mix={[menu.contextTrigger(), referenceAreaStyles]}>
         <AreaHint />
-      </ContextMenuTrigger>
-      <ContextMenuContent>
-        <ContextMenuGroup>
-          <ContextMenuItem>
+      </div>
+      <div mix={menu.content()}>
+        <div mix={menu.group()}>
+          <button mix={menu.item()}>
             <CopyIcon />
             Copy
-          </ContextMenuItem>
-          <ContextMenuItem>
+          </button>
+          <button mix={menu.item()}>
             <ScissorsIcon />
             Cut
-          </ContextMenuItem>
-          <ContextMenuItem>
+          </button>
+          <button mix={menu.item()}>
             <ClipboardIcon />
             Paste
-          </ContextMenuItem>
-        </ContextMenuGroup>
-        <ContextMenuSeparator />
-        <ContextMenuGroup>
-          <ContextMenuItem variant="destructive">
+          </button>
+        </div>
+        <hr mix={menu.separator()} />
+        <div mix={menu.group()}>
+          <button mix={menu.item({ variant: 'destructive' })}>
             <TrashIcon />
             Delete
-          </ContextMenuItem>
-        </ContextMenuGroup>
-      </ContextMenuContent>
-    </ContextMenu>
+          </button>
+        </div>
+      </div>
+    </menu.Context>
   )
 })
 
 /** Options that turn on and off and keep the menu open. */
 export const ContextMenuCheckboxes = clientEntry(import.meta.url, function ContextMenuCheckboxes() {
   return () => (
-    <ContextMenu>
-      <ContextMenuTrigger tabIndex={0} mix={referenceAreaStyles}>
+    <menu.Context>
+      <div tabIndex={0} mix={[menu.contextTrigger(), referenceAreaStyles]}>
         <AreaHint />
-      </ContextMenuTrigger>
-      <ContextMenuContent>
-        <ContextMenuGroup>
-          <ContextMenuCheckboxItem defaultChecked>Show Bookmarks Bar</ContextMenuCheckboxItem>
-          <ContextMenuCheckboxItem>Show Full URLs</ContextMenuCheckboxItem>
-          <ContextMenuCheckboxItem defaultChecked>Show Developer Tools</ContextMenuCheckboxItem>
-        </ContextMenuGroup>
-      </ContextMenuContent>
-    </ContextMenu>
+      </div>
+      <div mix={menu.content()}>
+        <div mix={menu.group()}>
+          <button mix={menu.checkboxItem({ defaultChecked: true })}>Show Bookmarks Bar</button>
+          <button mix={menu.checkboxItem()}>Show Full URLs</button>
+          <button mix={menu.checkboxItem({ defaultChecked: true })}>Show Developer Tools</button>
+        </div>
+      </div>
+    </menu.Context>
   )
 })
 
@@ -427,81 +413,79 @@ export const ContextMenuRadio = clientEntry(import.meta.url, function ContextMen
   let theme = 'light'
 
   return () => (
-    <ContextMenu>
-      <ContextMenuTrigger tabIndex={0} mix={referenceAreaStyles}>
+    <menu.Context>
+      <div tabIndex={0} mix={[menu.contextTrigger(), referenceAreaStyles]}>
         <AreaHint />
-      </ContextMenuTrigger>
-      <ContextMenuContent>
-        <ContextMenuGroup>
-          <ContextMenuLabel>People</ContextMenuLabel>
-          <ContextMenuRadioGroup
-            value={user}
-            mix={onMenuValueChange((event) => {
-              user = event.value
-              void handle.update()
-            })}
-          >
-            <ContextMenuRadioItem closeOnClick={false} value="pedro">
-              Pedro Duarte
-            </ContextMenuRadioItem>
-            <ContextMenuRadioItem closeOnClick={false} value="colm">
-              Colm Tuite
-            </ContextMenuRadioItem>
-          </ContextMenuRadioGroup>
-        </ContextMenuGroup>
-        <ContextMenuSeparator />
-        <ContextMenuGroup>
-          <ContextMenuLabel>Theme</ContextMenuLabel>
-          <ContextMenuRadioGroup
-            value={theme}
-            mix={onMenuValueChange((event) => {
-              theme = event.value
-              void handle.update()
-            })}
-          >
-            <ContextMenuRadioItem closeOnClick={false} value="light">
-              Light
-            </ContextMenuRadioItem>
-            <ContextMenuRadioItem closeOnClick={false} value="dark">
-              Dark
-            </ContextMenuRadioItem>
-            <ContextMenuRadioItem closeOnClick={false} value="system">
-              System
-            </ContextMenuRadioItem>
-          </ContextMenuRadioGroup>
-        </ContextMenuGroup>
-      </ContextMenuContent>
-    </ContextMenu>
+      </div>
+      <div mix={menu.content()}>
+        <div mix={menu.group()}>
+          <div mix={menu.label()}>People</div>
+          <menu.RadioContext value={user}>
+            <div
+              mix={[
+                menu.radioGroup(),
+                onMenuValueChange((event) => {
+                  user = event.value
+                  void handle.update()
+                }),
+              ]}
+            >
+              <button mix={menu.radioItem({ closeOnClick: false, value: 'pedro' })}>Pedro Duarte</button>
+              <button mix={menu.radioItem({ closeOnClick: false, value: 'colm' })}>Colm Tuite</button>
+            </div>
+          </menu.RadioContext>
+        </div>
+        <hr mix={menu.separator()} />
+        <div mix={menu.group()}>
+          <div mix={menu.label()}>Theme</div>
+          <menu.RadioContext value={theme}>
+            <div
+              mix={[
+                menu.radioGroup(),
+                onMenuValueChange((event) => {
+                  theme = event.value
+                  void handle.update()
+                }),
+              ]}
+            >
+              <button mix={menu.radioItem({ closeOnClick: false, value: 'light' })}>Light</button>
+              <button mix={menu.radioItem({ closeOnClick: false, value: 'dark' })}>Dark</button>
+              <button mix={menu.radioItem({ closeOnClick: false, value: 'system' })}>System</button>
+            </div>
+          </menu.RadioContext>
+        </div>
+      </div>
+    </menu.Context>
   )
 })
 
 /** A destructive item, for an action that deletes or can't be undone. */
 export const ContextMenuDestructive = clientEntry(import.meta.url, function ContextMenuDestructive() {
   return () => (
-    <ContextMenu>
-      <ContextMenuTrigger tabIndex={0} mix={referenceAreaStyles}>
+    <menu.Context>
+      <div tabIndex={0} mix={[menu.contextTrigger(), referenceAreaStyles]}>
         <AreaHint />
-      </ContextMenuTrigger>
-      <ContextMenuContent>
-        <ContextMenuGroup>
-          <ContextMenuItem>
+      </div>
+      <div mix={menu.content()}>
+        <div mix={menu.group()}>
+          <button mix={menu.item()}>
             <PencilIcon />
             Edit
-          </ContextMenuItem>
-          <ContextMenuItem>
+          </button>
+          <button mix={menu.item()}>
             <ShareIcon />
             Share
-          </ContextMenuItem>
-        </ContextMenuGroup>
-        <ContextMenuSeparator />
-        <ContextMenuGroup>
-          <ContextMenuItem variant="destructive">
+          </button>
+        </div>
+        <hr mix={menu.separator()} />
+        <div mix={menu.group()}>
+          <button mix={menu.item({ variant: 'destructive' })}>
             <TrashIcon />
             Delete
-          </ContextMenuItem>
-        </ContextMenuGroup>
-      </ContextMenuContent>
-    </ContextMenu>
+          </button>
+        </div>
+      </div>
+    </menu.Context>
   )
 })
 
@@ -512,18 +496,18 @@ export const ContextMenuSides = clientEntry(import.meta.url, function ContextMen
   return () => (
     <div mix={sidesGridStyles}>
       {sides.map((side) => (
-        <ContextMenu key={side}>
-          <ContextMenuTrigger tabIndex={0} mix={referenceAreaStyles}>
+        <menu.Context key={side}>
+          <div tabIndex={0} mix={[menu.contextTrigger(), referenceAreaStyles]}>
             <AreaHint fine={`Right click (${side})`} coarse={`Long press (${side})`} />
-          </ContextMenuTrigger>
-          <ContextMenuContent side={side}>
-            <ContextMenuGroup>
-              <ContextMenuItem>Back</ContextMenuItem>
-              <ContextMenuItem>Forward</ContextMenuItem>
-              <ContextMenuItem>Reload</ContextMenuItem>
-            </ContextMenuGroup>
-          </ContextMenuContent>
-        </ContextMenu>
+          </div>
+          <div mix={menu.content({ side })}>
+            <div mix={menu.group()}>
+              <button mix={menu.item()}>Back</button>
+              <button mix={menu.item()}>Forward</button>
+              <button mix={menu.item()}>Reload</button>
+            </div>
+          </div>
+        </menu.Context>
       ))}
     </div>
   )
@@ -533,72 +517,70 @@ export const ContextMenuSides = clientEntry(import.meta.url, function ContextMen
 export const ContextMenuRtl = clientEntry(import.meta.url, function ContextMenuRtl() {
   return () => (
     <div dir="rtl" lang="ar" mix={rtlStyles}>
-      <ContextMenu>
-        <ContextMenuTrigger tabIndex={0} mix={referenceAreaStyles}>
+      <menu.Context>
+        <div tabIndex={0} mix={[menu.contextTrigger(), referenceAreaStyles]}>
           <AreaHint fine="انقر بزر الماوس الأيمن هنا" coarse="اضغط مطولاً هنا" />
-        </ContextMenuTrigger>
-        <ContextMenuContent mix={width(12)}>
-          <ContextMenuGroup>
-            <ContextMenuSub>
-              <ContextMenuSubTrigger>التنقل</ContextMenuSubTrigger>
-              <ContextMenuSubContent mix={width(11)}>
-                <ContextMenuGroup>
-                  <ContextMenuItem>
+        </div>
+        <div mix={[menu.content(), width(12)]}>
+          <div mix={menu.group()}>
+            <menu.Context>
+              <button mix={menu.subTrigger()}>التنقل</button>
+              <div mix={[menu.content(), width(11)]}>
+                <div mix={menu.group()}>
+                  <button mix={menu.item()}>
                     <ArrowLeftIcon />
                     رجوع
-                    <ContextMenuShortcut>⌘[</ContextMenuShortcut>
-                  </ContextMenuItem>
-                  <ContextMenuItem disabled>
+                    <span mix={menu.shortcut()}>⌘[</span>
+                  </button>
+                  <button disabled mix={menu.item()}>
                     <ArrowRightIcon />
                     تقدم
-                    <ContextMenuShortcut>⌘]</ContextMenuShortcut>
-                  </ContextMenuItem>
-                  <ContextMenuItem>
+                    <span mix={menu.shortcut()}>⌘]</span>
+                  </button>
+                  <button mix={menu.item()}>
                     <RotateIcon />
                     إعادة تحميل
-                    <ContextMenuShortcut>⌘R</ContextMenuShortcut>
-                  </ContextMenuItem>
-                </ContextMenuGroup>
-              </ContextMenuSubContent>
-            </ContextMenuSub>
-            <ContextMenuSub>
-              <ContextMenuSubTrigger>المزيد من الأدوات</ContextMenuSubTrigger>
-              <ContextMenuSubContent mix={width(11)}>
-                <ContextMenuGroup>
-                  <ContextMenuItem>حفظ الصفحة...</ContextMenuItem>
-                  <ContextMenuItem>إنشاء اختصار...</ContextMenuItem>
-                  <ContextMenuItem>تسمية النافذة...</ContextMenuItem>
-                </ContextMenuGroup>
-                <ContextMenuSeparator />
-                <ContextMenuGroup>
-                  <ContextMenuItem>أدوات المطور</ContextMenuItem>
-                </ContextMenuGroup>
-                <ContextMenuSeparator />
-                <ContextMenuGroup>
-                  <ContextMenuItem variant="destructive">حذف</ContextMenuItem>
-                </ContextMenuGroup>
-              </ContextMenuSubContent>
-            </ContextMenuSub>
-          </ContextMenuGroup>
-          <ContextMenuSeparator />
-          <ContextMenuGroup>
-            <ContextMenuCheckboxItem defaultChecked>إظهار الإشارات المرجعية</ContextMenuCheckboxItem>
-            <ContextMenuCheckboxItem>إظهار عناوين URL الكاملة</ContextMenuCheckboxItem>
-          </ContextMenuGroup>
-          <ContextMenuSeparator />
-          <ContextMenuGroup>
-            <ContextMenuRadioGroup defaultValue="pedro">
-              <ContextMenuLabel>الأشخاص</ContextMenuLabel>
-              <ContextMenuRadioItem closeOnClick={false} value="pedro">
-                Pedro Duarte
-              </ContextMenuRadioItem>
-              <ContextMenuRadioItem closeOnClick={false} value="colm">
-                Colm Tuite
-              </ContextMenuRadioItem>
-            </ContextMenuRadioGroup>
-          </ContextMenuGroup>
-        </ContextMenuContent>
-      </ContextMenu>
+                    <span mix={menu.shortcut()}>⌘R</span>
+                  </button>
+                </div>
+              </div>
+            </menu.Context>
+            <menu.Context>
+              <button mix={menu.subTrigger()}>المزيد من الأدوات</button>
+              <div mix={[menu.content(), width(11)]}>
+                <div mix={menu.group()}>
+                  <button mix={menu.item()}>حفظ الصفحة...</button>
+                  <button mix={menu.item()}>إنشاء اختصار...</button>
+                  <button mix={menu.item()}>تسمية النافذة...</button>
+                </div>
+                <hr mix={menu.separator()} />
+                <div mix={menu.group()}>
+                  <button mix={menu.item()}>أدوات المطور</button>
+                </div>
+                <hr mix={menu.separator()} />
+                <div mix={menu.group()}>
+                  <button mix={menu.item({ variant: 'destructive' })}>حذف</button>
+                </div>
+              </div>
+            </menu.Context>
+          </div>
+          <hr mix={menu.separator()} />
+          <div mix={menu.group()}>
+            <button mix={menu.checkboxItem({ defaultChecked: true })}>إظهار الإشارات المرجعية</button>
+            <button mix={menu.checkboxItem()}>إظهار عناوين URL الكاملة</button>
+          </div>
+          <hr mix={menu.separator()} />
+          <div mix={menu.group()}>
+            <menu.RadioContext defaultValue="pedro">
+              <div mix={menu.radioGroup()}>
+                <div mix={menu.label()}>الأشخاص</div>
+                <button mix={menu.radioItem({ closeOnClick: false, value: 'pedro' })}>Pedro Duarte</button>
+                <button mix={menu.radioItem({ closeOnClick: false, value: 'colm' })}>Colm Tuite</button>
+              </div>
+            </menu.RadioContext>
+          </div>
+        </div>
+      </menu.Context>
     </div>
   )
 })
@@ -606,34 +588,34 @@ export const ContextMenuRtl = clientEntry(import.meta.url, function ContextMenuR
 /** Icons, shortcuts and a destructive item. */
 export const ContextMenuWithIcons = clientEntry(import.meta.url, function ContextMenuWithIcons() {
   return () => (
-    <ContextMenu>
-      <ContextMenuTrigger tabIndex={0} mix={areaStyles}>
+    <menu.Context>
+      <div tabIndex={0} mix={[menu.contextTrigger(), areaStyles]}>
         {hint}
-      </ContextMenuTrigger>
-      <ContextMenuContent mix={width(12)}>
-        <ContextMenuItem>
+      </div>
+      <div mix={[menu.content(), width(12)]}>
+        <button mix={menu.item()}>
           <ScissorsIcon />
           Cut
-          <ContextMenuShortcut>⌘X</ContextMenuShortcut>
-        </ContextMenuItem>
-        <ContextMenuItem>
+          <span mix={menu.shortcut()}>⌘X</span>
+        </button>
+        <button mix={menu.item()}>
           <CopyIcon />
           Copy
-          <ContextMenuShortcut>⌘C</ContextMenuShortcut>
-        </ContextMenuItem>
-        <ContextMenuItem>
+          <span mix={menu.shortcut()}>⌘C</span>
+        </button>
+        <button mix={menu.item()}>
           <ClipboardIcon />
           Paste
-          <ContextMenuShortcut>⌘V</ContextMenuShortcut>
-        </ContextMenuItem>
-        <ContextMenuSeparator />
-        <ContextMenuItem variant="destructive">
+          <span mix={menu.shortcut()}>⌘V</span>
+        </button>
+        <hr mix={menu.separator()} />
+        <button mix={menu.item({ variant: 'destructive' })}>
           <TrashIcon />
           Delete
-          <ContextMenuShortcut>⌫</ContextMenuShortcut>
-        </ContextMenuItem>
-      </ContextMenuContent>
-    </ContextMenu>
+          <span mix={menu.shortcut()}>⌫</span>
+        </button>
+      </div>
+    </menu.Context>
   )
 })
 
@@ -642,57 +624,53 @@ export const ContextMenuWithGroups = clientEntry(import.meta.url, function Conte
   let sort = 'date'
 
   return () => (
-    <ContextMenu>
-      <ContextMenuTrigger tabIndex={0} mix={areaStyles}>
+    <menu.Context>
+      <div tabIndex={0} mix={[menu.contextTrigger(), areaStyles]}>
         {hint}
-      </ContextMenuTrigger>
-      <ContextMenuContent mix={width(13)}>
-        <ContextMenuGroup>
-          <ContextMenuLabel>Invoice</ContextMenuLabel>
-          <ContextMenuItem>
+      </div>
+      <div mix={[menu.content(), width(13)]}>
+        <div mix={menu.group()}>
+          <div mix={menu.label()}>Invoice</div>
+          <button mix={menu.item()}>
             <PencilIcon />
             Edit
-          </ContextMenuItem>
-          <ContextMenuSub>
-            <ContextMenuSubTrigger inset>Move to</ContextMenuSubTrigger>
-            <ContextMenuSubContent>
-              <ContextMenuItem>Drafts</ContextMenuItem>
-              <ContextMenuItem>Sent</ContextMenuItem>
-              <ContextMenuItem>Archive</ContextMenuItem>
-            </ContextMenuSubContent>
-          </ContextMenuSub>
-        </ContextMenuGroup>
-        <ContextMenuSeparator />
-        <ContextMenuGroup>
-          <ContextMenuLabel inset>Show</ContextMenuLabel>
-          <ContextMenuCheckboxItem inset defaultChecked>
-            Paid invoices
-          </ContextMenuCheckboxItem>
-          <ContextMenuCheckboxItem inset>Void invoices</ContextMenuCheckboxItem>
-        </ContextMenuGroup>
-        <ContextMenuSeparator />
-        <ContextMenuGroup>
-          <ContextMenuLabel inset>Sort by</ContextMenuLabel>
-          <ContextMenuRadioGroup
-            value={sort}
-            mix={onMenuValueChange((event) => {
-              sort = event.value
-              void handle.update()
-            })}
-          >
-            <ContextMenuRadioItem inset value="date">
-              Date
-            </ContextMenuRadioItem>
-            <ContextMenuRadioItem inset value="amount">
-              Amount
-            </ContextMenuRadioItem>
-            <ContextMenuRadioItem inset value="customer">
-              Customer
-            </ContextMenuRadioItem>
-          </ContextMenuRadioGroup>
-        </ContextMenuGroup>
-      </ContextMenuContent>
-    </ContextMenu>
+          </button>
+          <menu.Context>
+            <button mix={menu.subTrigger({ inset: true })}>Move to</button>
+            <div mix={menu.content()}>
+              <button mix={menu.item()}>Drafts</button>
+              <button mix={menu.item()}>Sent</button>
+              <button mix={menu.item()}>Archive</button>
+            </div>
+          </menu.Context>
+        </div>
+        <hr mix={menu.separator()} />
+        <div mix={menu.group()}>
+          <div mix={menu.label({ inset: true })}>Show</div>
+          <button mix={menu.checkboxItem({ inset: true, defaultChecked: true })}>Paid invoices</button>
+          <button mix={menu.checkboxItem({ inset: true })}>Void invoices</button>
+        </div>
+        <hr mix={menu.separator()} />
+        <div mix={menu.group()}>
+          <div mix={menu.label({ inset: true })}>Sort by</div>
+          <menu.RadioContext value={sort}>
+            <div
+              mix={[
+                menu.radioGroup(),
+                onMenuValueChange((event) => {
+                  sort = event.value
+                  void handle.update()
+                }),
+              ]}
+            >
+              <button mix={menu.radioItem({ inset: true, value: 'date' })}>Date</button>
+              <button mix={menu.radioItem({ inset: true, value: 'amount' })}>Amount</button>
+              <button mix={menu.radioItem({ inset: true, value: 'customer' })}>Customer</button>
+            </div>
+          </menu.RadioContext>
+        </div>
+      </div>
+    </menu.Context>
   )
 })
 
@@ -708,14 +686,19 @@ const tableStyles = css({
   '& tbody tr:focus-visible': { outlineOffset: '-2px' },
 })
 
-const scrollStyles = css({ maxWidth: '100%', overflowX: 'auto' })
+// Positioned, so the visually hidden column heading scrolls with the table rather than widening the page.
+const scrollStyles = css({ position: 'relative', maxWidth: '100%', overflowX: 'auto' })
+const visuallyHiddenStyles = css(visuallyHidden)
 
 const invoices = [
   { number: 'INV-2041', customer: 'Lindqvist & Partner', amount: '€1,240.00' },
   { number: 'INV-2042', customer: 'Nordhafen Logistik', amount: '€380.50' },
 ]
 
-/** contextMenuTrigger() makes any element the area, such as each row of a table. */
+/**
+ * menu.contextTrigger() makes any element the area, such as each row of a
+ * table, and a menu.trigger() button in the row opens the same menu.
+ */
 export const ContextMenuOnRows = clientEntry(import.meta.url, function ContextMenuOnRows(handle: Handle) {
   let last = 'nothing yet'
 
@@ -729,33 +712,46 @@ export const ContextMenuOnRows = clientEntry(import.meta.url, function ContextMe
               <th scope="col">Invoice</th>
               <th scope="col">Customer</th>
               <th scope="col">Amount</th>
+              <th scope="col">
+                <span mix={visuallyHiddenStyles}>Actions</span>
+              </th>
             </tr>
           </thead>
           <tbody>
             {invoices.map((invoice) => (
-              <ContextMenu key={invoice.number}>
-                <tr tabIndex={0} mix={contextMenuTrigger()}>
+              <menu.Context key={invoice.number}>
+                <tr tabIndex={0} mix={menu.contextTrigger()}>
                   <td>{invoice.number}</td>
                   <td>{invoice.customer}</td>
+                  <td>{invoice.amount}</td>
                   <td>
-                    {invoice.amount}
+                    {/* The same menu behind a visible button, for touch, assistive technology and no JavaScript. */}
+                    <button
+                      aria-label={`Actions for ${invoice.number}`}
+                      mix={[button({ variant: 'ghost', size: 'icon-sm' }), menu.trigger()]}
+                    >
+                      <EllipsisIcon />
+                    </button>
                     {/* A table row holds only cells, so the menu sits in one. */}
-                    <ContextMenuContent>
+                    <div mix={menu.content()}>
                       {['Open', 'Send reminder', 'Mark as paid'].map((action) => (
-                        <ContextMenuItem
+                        <button
                           key={action}
-                          mix={on('click', () => {
-                            last = `${action}: ${invoice.number}`
-                            void handle.update()
-                          })}
+                          mix={[
+                            menu.item(),
+                            on('click', () => {
+                              last = `${action}: ${invoice.number}`
+                              void handle.update()
+                            }),
+                          ]}
                         >
                           {action}
-                        </ContextMenuItem>
+                        </button>
                       ))}
-                    </ContextMenuContent>
+                    </div>
                   </td>
                 </tr>
-              </ContextMenu>
+              </menu.Context>
             ))}
           </tbody>
         </table>

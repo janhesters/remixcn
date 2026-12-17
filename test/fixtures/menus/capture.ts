@@ -152,6 +152,30 @@ const shots: Shot[] = [
     },
   },
   {
+    name: 'context-menu-row-button-light',
+    width: desktop,
+    colorScheme: 'light',
+    example: 'context-rows',
+    async prepare(page) {
+      let button = page.locator('[data-example="context-rows"]').getByRole('button', { name: 'Actions for INV-2042' })
+      await button.click()
+      await waitOpen(page, `[id="${await button.getAttribute('aria-controls')}"]`)
+      await page.getByRole('menuitem', { name: 'Send reminder' }).hover()
+    },
+  },
+  {
+    name: 'context-menu-row-button-without-javascript-light',
+    width: desktop,
+    colorScheme: 'light',
+    javaScript: false,
+    viewport: true,
+    async prepare(page) {
+      let button = page.locator('[data-example="context-rows"]').getByRole('button', { name: 'Actions for INV-2042' })
+      await button.scrollIntoViewIfNeeded()
+      await button.click()
+    },
+  },
+  {
     name: 'dropdown-press-drag-light',
     width: desktop,
     colorScheme: 'light',

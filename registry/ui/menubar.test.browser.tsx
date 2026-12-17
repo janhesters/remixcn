@@ -5,19 +5,10 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
-import {
-  Menubar,
-  MenubarCheckboxItem,
-  MenubarContent,
-  MenubarItem,
-  MenubarMenu,
-  MenubarSub,
-  MenubarSubContent,
-  MenubarSubTrigger,
-  MenubarTrigger,
-  MenuOpenChangeEvent,
-} from './menubar.tsx'
-import type { MenubarMenuProps, MenubarProps } from './menubar.tsx'
+import { mountMixins, serverHtml } from '../../test/mixin-mount.tsx'
+import { menu, menubar, MenuOpenChangeEvent, onMenuOpenChange } from './menubar.tsx'
+import type { MenubarContextProps } from './menubar.tsx'
+import type { MenuContextProps } from './dropdown-menu.tsx'
 
 function mount(t: TestContext, node: RemixNode) {
   let result = render(node)
@@ -71,49 +62,58 @@ function focused() {
 
 const at = css({ position: 'fixed', left: '100px', top: '100px', margin: 0 })
 
-interface AppProps extends Partial<MenubarProps> {
-  file?: MenubarMenuProps
-  edit?: MenubarMenuProps
+/** A menu of the test's menubar: its Context's props, and a listener for its open-change event. */
+interface MenuProps extends MenuContextProps {
+  onChange?: (event: MenuOpenChangeEvent) => void
+}
+
+interface AppProps extends MenubarContextProps {
+  file?: MenuProps
+  edit?: MenuProps
 }
 
 function App(handle: Handle<AppProps>) {
   return () => {
-    let { file, edit, ...props } = handle.props
+    let { file = {}, edit = {}, ...bar } = handle.props
+    let { onChange: onFile, ...fileProps } = file
+    let { onChange: onEdit, ...editProps } = edit
     return (
       <div>
-        <Menubar {...props} mix={at}>
-          <MenubarMenu {...file}>
-            <MenubarTrigger>File</MenubarTrigger>
-            <MenubarContent>
-              <MenubarItem>New invoice</MenubarItem>
-              <MenubarSub>
-                <MenubarSubTrigger>Export</MenubarSubTrigger>
-                <MenubarSubContent>
-                  <MenubarItem>PDF</MenubarItem>
-                  <MenubarItem>CSV</MenubarItem>
-                </MenubarSubContent>
-              </MenubarSub>
-            </MenubarContent>
-          </MenubarMenu>
-          <MenubarMenu {...edit}>
-            <MenubarTrigger>Edit</MenubarTrigger>
-            <MenubarContent>
-              <MenubarItem>Undo</MenubarItem>
-            </MenubarContent>
-          </MenubarMenu>
-          <MenubarMenu disabled>
-            <MenubarTrigger>Share</MenubarTrigger>
-            <MenubarContent>
-              <MenubarItem>Email</MenubarItem>
-            </MenubarContent>
-          </MenubarMenu>
-          <MenubarMenu>
-            <MenubarTrigger>View</MenubarTrigger>
-            <MenubarContent>
-              <MenubarCheckboxItem>Status bar</MenubarCheckboxItem>
-            </MenubarContent>
-          </MenubarMenu>
-        </Menubar>
+        <menubar.Context {...bar}>
+          <div mix={[menubar.root(), at]}>
+            <menu.Context {...fileProps}>
+              <button mix={menubar.trigger()}>File</button>
+              <div mix={[menu.content(), onMenuOpenChange((event) => onFile?.(event))]}>
+                <button mix={menu.item()}>New invoice</button>
+                <menu.Context>
+                  <button mix={menu.subTrigger()}>Export</button>
+                  <div mix={menu.content()}>
+                    <button mix={menu.item()}>PDF</button>
+                    <button mix={menu.item()}>CSV</button>
+                  </div>
+                </menu.Context>
+              </div>
+            </menu.Context>
+            <menu.Context {...editProps}>
+              <button mix={menubar.trigger()}>Edit</button>
+              <div mix={[menu.content(), onMenuOpenChange((event) => onEdit?.(event))]}>
+                <button mix={menu.item()}>Undo</button>
+              </div>
+            </menu.Context>
+            <menu.Context disabled>
+              <button mix={menubar.trigger()}>Share</button>
+              <div mix={menu.content()}>
+                <button mix={menu.item()}>Email</button>
+              </div>
+            </menu.Context>
+            <menu.Context>
+              <button mix={menubar.trigger()}>View</button>
+              <div mix={menu.content()}>
+                <button mix={menu.checkboxItem()}>Status bar</button>
+              </div>
+            </menu.Context>
+          </div>
+        </menubar.Context>
         <button type="button">After</button>
       </div>
     )
@@ -124,7 +124,7 @@ function parts(container: ParentNode) {
   let menubar = container.querySelector<HTMLElement>('[role="menubar"]')!
   let triggers = [...container.querySelectorAll<HTMLElement>('[data-slot="menubar-trigger"]')]
   let trigger = (name: string) => triggers.find((element) => element.textContent === name)!
-  // The content renders through a portal, into the body.
+  // Each menu stays where it's written, inside the bar, and shows in the top layer.
   let content = (name: string) => document.getElementById(trigger(name).getAttribute('aria-controls')!)!
   return { menubar, triggers, trigger, content }
 }
@@ -150,22 +150,24 @@ function changing() {
     state.update = () => void handle.update()
     return () => (
       <div>
-        <Menubar disabled={state.barDisabled} mix={at}>
-          <MenubarMenu>
-            <MenubarTrigger>File</MenubarTrigger>
-            <MenubarContent>
-              <MenubarItem>New invoice</MenubarItem>
-            </MenubarContent>
-          </MenubarMenu>
-          {state.shown ? (
-            <MenubarMenu disabled={state.disabled}>
-              <MenubarTrigger>Reports</MenubarTrigger>
-              <MenubarContent>
-                <MenubarItem>Revenue</MenubarItem>
-              </MenubarContent>
-            </MenubarMenu>
-          ) : null}
-        </Menubar>
+        <menubar.Context disabled={state.barDisabled}>
+          <div mix={[menubar.root(), at]}>
+            <menu.Context>
+              <button mix={menubar.trigger()}>File</button>
+              <div mix={menu.content()}>
+                <button mix={menu.item()}>New invoice</button>
+              </div>
+            </menu.Context>
+            {state.shown ? (
+              <menu.Context disabled={state.disabled}>
+                <button mix={menubar.trigger()}>Reports</button>
+                <div mix={menu.content()}>
+                  <button mix={menu.item()}>Revenue</button>
+                </div>
+              </menu.Context>
+            ) : null}
+          </div>
+        </menubar.Context>
         <button type="button">After</button>
       </div>
     )
@@ -199,8 +201,7 @@ describe('Menubar in the browser', () => {
     let { container } = mount(t, <App />)
     await settle()
     let { trigger, content, menubar } = parts(container)
-    assert.equal(content('Edit').parentElement, document.body, 'each menu renders through a portal')
-    assert.equal(menubar.contains(content('Edit')), false)
+    assert.ok(menubar.contains(content('Edit')), 'each menu stays where it is written')
 
     trigger('Edit').focus()
     key('ArrowDown')
@@ -278,12 +279,12 @@ describe('Menubar in the browser', () => {
       t,
       <App
         file={{
-          onOpenChange: (open, details) => {
-            calls.push(`file ${open} ${details.reason}`)
-            if (refuse && details.reason === 'sibling-open') details.cancel()
+          onChange: (event) => {
+            calls.push(`file ${event.open} ${event.reason}`)
+            if (refuse && event.reason === 'sibling-open') event.preventDefault()
           },
         }}
-        edit={{ onOpenChange: (open, details) => calls.push(`edit ${open} ${details.reason}`) }}
+        edit={{ onChange: (event) => calls.push(`edit ${event.open} ${event.reason}`) }}
       />,
     )
     await settle()
@@ -335,8 +336,8 @@ describe('Menubar in the browser', () => {
       t,
       <App
         file={{
-          onOpenChange: (_open, details) => {
-            if (refuse && details.reason === 'sibling-open') details.cancel()
+          onChange: (event) => {
+            if (refuse && event.reason === 'sibling-open') event.preventDefault()
           },
         }}
       />,
@@ -371,16 +372,16 @@ describe('Menubar in the browser', () => {
       return () => (
         <App
           file={{
-            onOpenChange: (_open, details) => {
-              if (refuse && details.reason === 'sibling-open') details.cancel()
+            onChange: (event) => {
+              if (refuse && event.reason === 'sibling-open') event.preventDefault()
             },
           }}
           edit={{
             open: editOpen,
-            onOpenChange: (open, details) => {
-              calls.push(`edit ${open} ${details.reason}`)
-              if (!open && details.reason === 'sibling-close-refused' && !reset) return
-              editOpen = open
+            onChange: (event) => {
+              calls.push(`edit ${event.open} ${event.reason}`)
+              if (!event.open && event.reason === 'sibling-close-refused' && !reset) return
+              editOpen = event.open
               void handle.update()
             },
           }}
@@ -425,13 +426,13 @@ describe('Menubar in the browser', () => {
         <App
           file={{
             open: fileOpen,
-            onOpenChange: (open) => {
-              if (!open && hold) return
-              fileOpen = open
+            onChange: (event) => {
+              if (!event.open && hold) return
+              fileOpen = event.open
               void handle.update()
             },
           }}
-          edit={{ onOpenChange: (open, details) => calls.push(`edit ${open} ${details.reason}`) }}
+          edit={{ onChange: (event) => calls.push(`edit ${event.open} ${event.reason}`) }}
         />
       )
     }
@@ -468,13 +469,15 @@ describe('Menubar in the browser', () => {
     function Owner(handle: Handle) {
       return () => (
         <App
-          file={{ onOpenChange: (open, details) => calls.push(`file ${open} ${details.reason}`) }}
+          file={{ onChange: (event) => calls.push(`file ${event.open} ${event.reason}`) }}
           edit={{
             open: editOpen,
-            onOpenChange: (open, details) => {
-              calls.push(`edit ${open} ${details.reason}`)
+            onChange: (event) => {
+              // An owner follows only the requests no other listener canceled.
+              if (event.defaultPrevented) return
+              calls.push(`edit ${event.open} ${event.reason}`)
               if (!mirror) return
-              editOpen = open
+              editOpen = event.open
               void handle.update()
             },
           }}
@@ -511,10 +514,10 @@ describe('Menubar in the browser', () => {
     assert.deepEqual(calls.splice(0), ['edit true trigger-hover'])
     await stays('owner keeps it closed, by the pointer')
 
-    // A listener cancels Edit's event, and the owner would open it: the owner isn't asked.
+    // A listener ahead of the owner's cancels Edit's event, and the owner would open it: the request ends.
     mirror = true
     let veto = (event: Event) => event.preventDefault()
-    content('Edit').addEventListener(MenuOpenChangeEvent.type, veto)
+    document.addEventListener(MenuOpenChangeEvent.type, veto, true)
     newInvoice.focus()
     key('ArrowRight')
     await settle()
@@ -524,7 +527,7 @@ describe('Menubar in the browser', () => {
     assert.equal(document.activeElement, newInvoice)
 
     // Without the veto, the owner opens Edit, and only then is File asked to close.
-    content('Edit').removeEventListener(MenuOpenChangeEvent.type, veto)
+    document.removeEventListener(MenuOpenChangeEvent.type, veto, true)
     key('ArrowRight')
     await settle()
     assert.deepEqual(calls.splice(0), ['edit true list-navigation', 'file false sibling-open'])
@@ -537,8 +540,8 @@ describe('Menubar in the browser', () => {
     let { container } = mount(
       t,
       <App
-        file={{ onOpenChange: (open, details) => calls.push(`file ${open} ${details.reason}`) }}
-        edit={{ onOpenChange: (_open, details) => details.cancel() }}
+        file={{ onChange: (event) => calls.push(`file ${event.open} ${event.reason}`) }}
+        edit={{ onChange: (event) => event.preventDefault() }}
       />,
     )
     await settle()
@@ -634,8 +637,11 @@ describe('Menubar in the browser', () => {
 })
 
 /** Gives every menu a fade, as the theme's motion token does: browser tests run without the theme. */
+// Long enough that a busy machine still checks a fading menu before its fade ends.
+const fadeMs = 600
+
 function slowExits(t: TestContext) {
-  document.documentElement.style.setProperty('--duration-fast', '200ms')
+  document.documentElement.style.setProperty('--duration-fast', `${fadeMs}ms`)
   t.after(() => document.documentElement.style.removeProperty('--duration-fast'))
 }
 
@@ -648,11 +654,11 @@ describe('Menubar menus closing', () => {
 
     trigger('File').focus()
     key('ArrowDown')
-    await settle(250)
+    await settle(fadeMs + 50)
     key('ArrowDown')
     assert.equal(focused(), 'Export')
     key('ArrowRight')
-    await settle(250)
+    await settle(fadeMs + 50)
     assert.equal(focused(), 'PDF')
     let file = content('File')
     let exportMenu = document.getElementById(document.activeElement!.closest('[role="menu"]')!.id)!
@@ -676,16 +682,19 @@ describe('Menubar menus closing', () => {
 
     key('ArrowDown')
     assert.equal(focused(), 'Undo', 'the open menu keeps its keys')
-    await wait(250)
+    await wait(fadeMs + 50)
     assert.ok(!file.matches(':popover-open') && !exportMenu.matches(':popover-open'))
-    assert.ok(file.hasAttribute('inert'), 'the faded menu stays out of reach while Edit is modal')
+    // It stays in the bar, which Edit keeps usable, so it's the closed popover that keeps it out of reach.
+    assert.ok(!file.checkVisibility(), 'the faded menu shows nothing to press')
+    file.querySelector<HTMLElement>('[role="menuitem"]')!.focus()
+    assert.equal(focused(), 'Undo', 'and its items take no focus')
     assert.deepEqual(openMenus(container), ['Edit'])
 
     // Escape closes the open menu, as before, with focus back on its button.
     key('Escape')
     await settle()
     assert.equal(focused(), 'Edit')
-    await wait(250)
+    await wait(fadeMs + 50)
     assert.deepEqual(openMenus(container), [])
     for (let menu of [file, exportMenu, edit]) {
       assert.ok(!menu.hasAttribute('inert'), `${menu.dataset.slot} is no longer inert`)
@@ -699,7 +708,7 @@ describe('Menubar menus closing', () => {
     let { trigger, content } = parts(container)
 
     press(trigger('File'))
-    await settle(250)
+    await settle(fadeMs + 50)
     press(trigger('File'))
     await settle()
     let file = content('File')
@@ -707,9 +716,87 @@ describe('Menubar menus closing', () => {
     press(trigger('File'))
     await settle()
     assert.ok(!file.hasAttribute('inert'))
-    await wait(250)
+    await wait(fadeMs + 50)
     assert.deepEqual(openMenus(container), ['File'])
     key('ArrowDown', file)
     assert.equal(focused(), 'New invoice')
+  })
+})
+
+describe('menubar mixins on the caller’s elements', () => {
+  let bar = (mix: boolean) => (
+    <div aria-label="Workspace" mix={mix ? [menubar.root(), at] : at}>
+      <menu.Context>
+        <button mix={menubar.trigger()}>File</button>
+        <div mix={menu.content()}>
+          <button mix={menu.item()}>New invoice</button>
+        </div>
+      </menu.Context>
+      <menu.Context>
+        <button mix={menubar.trigger()}>Edit</button>
+        <div mix={menu.content()}>
+          <button mix={menu.item()}>Undo</button>
+        </div>
+      </menu.Context>
+    </div>
+  )
+  let within = (element: RemixNode) => <menubar.Context>{element}</menubar.Context>
+
+  it('renders the bar and its buttons on the server, and opens with the browser before the script', async (t) => {
+    let html = await serverHtml(bar(true), within)
+    assert.match(html, /<div[^>]*role="menubar"/)
+    assert.match(html, /<button[^>]*role="menuitem"[^>]*popovertarget="[^"]+"/)
+
+    let mounted = await mountMixins<HTMLDivElement>(t, bar(true), { within, server: true })
+    await settle()
+    let { trigger, content } = parts(mounted.element.parentElement!)
+    trigger('File').focus()
+    key('ArrowRight')
+    assert.equal(focused(), 'Edit')
+    key('ArrowDown')
+    await settle()
+    assert.equal(content('Edit').matches(':popover-open'), true)
+    assert.equal(focused(), 'Undo')
+    key('ArrowLeft')
+    await settle()
+    assert.equal(content('File').matches(':popover-open'), true, 'the arrows cross to the next menu')
+    key('Escape')
+    await settle()
+  })
+
+  it('stops moving between the buttons once the root mixin leaves', async (t) => {
+    let mounted = await mountMixins<HTMLDivElement>(t, bar(true), { within })
+    await settle()
+    await mounted.update({ element: bar(false) })
+    await settle()
+    assert.equal(mounted.element.hasAttribute('role'), false)
+    let file = [...mounted.element.querySelectorAll('button')].find((element) => element.textContent === 'File')!
+    file.focus()
+    key('ArrowRight')
+    assert.equal(focused(), 'File', 'no roving focus without the bar')
+  })
+
+  // Regression: Remix 3.5 puts every css() rule in one layer, where a state selector of the menubar's own look beat a
+  // caller's css() on a vertical bar and a disabled button; https://github.com/janhesters/remixcn/pull/1383
+  it("lets a caller's css() set a vertical bar's direction and a disabled button's opacity", async (t) => {
+    let mounted = await mountMixins<HTMLDivElement>(
+      t,
+      <div aria-label="Workspace" mix={[menubar.root(), css({ flexDirection: 'row', alignItems: 'center' })]}>
+        <menu.Context>
+          <button disabled mix={[menubar.trigger(), css({ opacity: 1 })]}>
+            Share
+          </button>
+          <div mix={menu.content()}>
+            <button mix={menu.item()}>Copy link</button>
+          </div>
+        </menu.Context>
+      </div>,
+      { within: (element) => <menubar.Context orientation="vertical">{element}</menubar.Context> },
+    )
+    await settle()
+    let styles = getComputedStyle(mounted.element)
+    assert.equal(mounted.element.getAttribute('aria-orientation'), 'vertical')
+    assert.deepEqual([styles.flexDirection, styles.alignItems], ['row', 'center'])
+    assert.equal(getComputedStyle(mounted.element.querySelector('button')!).opacity, '1')
   })
 })

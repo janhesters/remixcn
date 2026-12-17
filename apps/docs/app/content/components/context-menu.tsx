@@ -6,27 +6,25 @@ export const page = componentPage({
   name: 'context-menu',
   keywords: ['right click', 'menu', 'long press', 'shift+f10', 'actions'],
   usage: `import { on } from 'remix/component'
-import {
-  ContextMenu,
-  ContextMenuContent,
-  ContextMenuItem,
-  ContextMenuSeparator,
-  ContextMenuTrigger,
-} from '#remixcn/ui/context-menu.tsx'
+import { menu } from '#remixcn/ui/context-menu.tsx'
 
-<ContextMenu>
-  <ContextMenuTrigger tabIndex={0}>Invoice INV-2041</ContextMenuTrigger>
-  <ContextMenuContent>
-    <ContextMenuItem mix={on('click', open)}>Open</ContextMenuItem>
-    <ContextMenuSeparator />
-    <ContextMenuItem variant="destructive">Delete</ContextMenuItem>
-  </ContextMenuContent>
-</ContextMenu>`,
+<menu.Context>
+  <div tabIndex={0} mix={menu.contextTrigger()}>
+    Invoice INV-2041
+  </div>
+  <div mix={menu.content()}>
+    <button mix={[menu.item(), on('click', open)]}>Open</button>
+    <hr mix={menu.separator()} />
+    <button mix={menu.item({ variant: 'destructive' })}>Delete</button>
+  </div>
+</menu.Context>`,
   usageNotes: () => (
     <P>
-      The menu opens where you right-click inside its area. Inside, it's{' '}
-      <A to="docs/components/dropdown-menu/">Dropdown Menu</A>'s engine: the same items, groups, checkbox and radio
-      items, submenus, keys and events. Render it inside your client entry.
+      <Code>menu</Code> here is <A to="docs/components/dropdown-menu/">Dropdown Menu</A>'s namespace with one more role:{' '}
+      <Code>menu.contextTrigger()</Code> makes the element you render open the menu where you right-click inside it.
+      Everything else, the items, groups, checkbox and radio items, submenus, keys and events, is the menu's, so its
+      page documents them. A <Code>menu.trigger()</Code> button in the same <Code>menu.Context</Code> opens the same
+      menu at itself, as the rows example shows. The mixins run inside your client entry.
     </P>
   ),
   examples: {
@@ -44,7 +42,8 @@ import {
     <List>
       <li>
         A context menu is a shortcut: offer its actions somewhere visible too, since touch and assistive technology
-        users may never find it.
+        users may never find it. A <Code>menu.trigger()</Code> button beside the area opens the same menu, and the menu
+        takes that button's text as its name. Without one, give the menu an <Code>aria-label</Code>.
       </li>
       <li>
         Give the area <Code>tabIndex={'{0}'}</Code>, or put focusable elements in it, so the keyboard can open the menu.
@@ -53,6 +52,9 @@ import {
     </List>
   ),
   withoutJavaScript: () => (
-    <P>A right click shows the browser's own menu. Nothing in the area depends on the context menu.</P>
+    <P>
+      A right click shows the browser's own menu. A <Code>menu.trigger()</Code> button in the same{' '}
+      <Code>menu.Context</Code> still opens the menu natively, so its actions stay in reach.
+    </P>
   ),
 })

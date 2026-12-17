@@ -852,8 +852,10 @@ describe('the packed remixcn executable', () => {
           'components/ui/navigation-menu.tsx',
           'lib/anchor-position.ts',
           'lib/composite.ts',
+          'lib/context-menu-mixins.tsx',
           'lib/hover-intent.ts',
           'lib/layer.ts',
+          'lib/menubar-mixins.tsx',
         ]) {
           assert.ok(existsSync(join(app, 'app/ui/public', file)), `${file} isn't installed`)
         }

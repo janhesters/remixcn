@@ -44,7 +44,7 @@ export interface PartDoc {
   props: PropsDoc
   /** What each shape of a union adds to the props every shape takes. */
   oneOf: Array<PropsDoc & { name: string }>
-  /** The part it is another name for, such as `ContextMenuContent` for `ContextMenuSubContent`. */
+  /** The part it is another name for, such as `CardContent` for `CardBody`. */
   alias?: string
 }
 
@@ -70,9 +70,9 @@ export interface ValueDoc {
 
 /** An export the module passes on from another registry file, such as Menubar's parts from Dropdown Menu. */
 export interface ReexportDoc {
-  /** Its name in this module, such as `MenubarItem`. */
+  /** Its name in this module, such as Menubar's `menu`. */
   name: string
-  /** Its name in the module it comes from, such as `ContextMenuItem`. */
+  /** Its name in the module it comes from, such as Dropdown Menu's `menu`. */
   original: string
   /** The module it comes from, as imported, such as `#remixcn/ui/dropdown-menu.tsx`. */
   from: string
@@ -504,7 +504,7 @@ function readChangeEvent(declaration: Declaration, context: ModuleContext): Even
   }
 }
 
-/** The part an exported constant names, such as `ContextMenuContent` for `export const ContextMenuSubContent = ContextMenuContent`. */
+/** The part an exported constant names, such as `CardContent` for `export const CardBody = CardContent`. */
 function aliasOf(head: string, parts: PartDoc[]): PartDoc | undefined {
   let match = /^export const [\w$]+ = ([A-Z][\w$]*)\s*$/m.exec(head.split('\n')[0]!)
   return match ? parts.find((part) => part.name === match[1]) : undefined

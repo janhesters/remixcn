@@ -5,17 +5,9 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
-import {
-  ContextMenu,
-  ContextMenuContent,
-  ContextMenuItem,
-  ContextMenuSub,
-  ContextMenuSubContent,
-  ContextMenuSubTrigger,
-  ContextMenuTrigger,
-  onMenuOpenChange,
-} from './context-menu.tsx'
-import type { ContextMenuProps, MenuOpenChangeReason } from './context-menu.tsx'
+import { mountMixins, serverHtml } from '../../test/mixin-mount.tsx'
+import { menu, onMenuOpenChange } from './context-menu.tsx'
+import type { MenuContextProps, MenuOpenChangeReason } from './context-menu.tsx'
 
 function mount(t: TestContext, node: RemixNode) {
   let result = render(node)
@@ -84,36 +76,36 @@ function focused() {
 
 const areaStyles = css({ position: 'fixed', left: '100px', top: '100px', width: '400px', height: '200px', margin: 0 })
 
-function Invoice(handle: Handle<ContextMenuProps & { onClickLink?: () => void }>) {
+function Invoice(handle: Handle<MenuContextProps & { onClickLink?: () => void }>) {
   return () => {
     let { onClickLink, ...props } = handle.props
     return (
-      <ContextMenu {...props}>
-        <ContextMenuTrigger mix={areaStyles}>
+      <menu.Context {...props}>
+        <div mix={[menu.contextTrigger(), areaStyles]}>
           <button type="button">INV-2041</button>
           <a href="#invoice" mix={on('click', (event) => (event.preventDefault(), onClickLink?.()))}>
             Open invoice
           </a>
-        </ContextMenuTrigger>
-        <ContextMenuContent>
-          <ContextMenuItem>Open</ContextMenuItem>
-          <ContextMenuItem>Duplicate</ContextMenuItem>
-          <ContextMenuSub>
-            <ContextMenuSubTrigger>Move to</ContextMenuSubTrigger>
-            <ContextMenuSubContent>
-              <ContextMenuItem>Archive</ContextMenuItem>
-            </ContextMenuSubContent>
-          </ContextMenuSub>
-        </ContextMenuContent>
-      </ContextMenu>
+        </div>
+        <div mix={menu.content()}>
+          <button mix={menu.item()}>Open</button>
+          <button mix={menu.item()}>Duplicate</button>
+          <menu.Context>
+            <button mix={menu.subTrigger()}>Move to</button>
+            <div mix={menu.content()}>
+              <button mix={menu.item()}>Archive</button>
+            </div>
+          </menu.Context>
+        </div>
+      </menu.Context>
     )
   }
 }
 
 function parts(container: ParentNode) {
   let trigger = container.querySelector<HTMLElement>('[data-slot="context-menu-trigger"]')
-  // The content renders through a portal, into the body.
-  let content = document.querySelector<HTMLElement>('[data-slot="context-menu-content"]')
+  // The content stays where it's written and shows in the top layer.
+  let content = container.querySelector<HTMLElement>('[data-slot="context-menu-content"]')
   assert.ok(trigger && content, 'no context menu')
   return { trigger, content }
 }
@@ -123,7 +115,7 @@ describe('ContextMenu in the browser', () => {
     let { container } = mount(t, <Invoice />)
     await settle()
     let { trigger, content } = parts(container)
-    assert.equal(content.parentElement, document.body, 'the menu renders through a portal')
+    assert.equal(trigger.nextElementSibling, content, 'the menu stays where it is written')
 
     let native = rightClick(250, 180)
     await settle()
@@ -314,17 +306,17 @@ describe('ContextMenu in the browser', () => {
     let changes: Array<[boolean, MenuOpenChangeReason]> = []
     let { container } = mount(
       t,
-      <ContextMenu>
-        <ContextMenuTrigger mix={areaStyles}>Area</ContextMenuTrigger>
-        <ContextMenuContent mix={onMenuOpenChange((event) => void changes.push([event.open, event.reason]))}>
-          <ContextMenuSub>
-            <ContextMenuSubTrigger>Move to</ContextMenuSubTrigger>
-            <ContextMenuSubContent>
-              <ContextMenuItem>Archive</ContextMenuItem>
-            </ContextMenuSubContent>
-          </ContextMenuSub>
-        </ContextMenuContent>
-      </ContextMenu>,
+      <menu.Context>
+        <div mix={[menu.contextTrigger(), areaStyles]}>Area</div>
+        <div mix={[menu.content(), onMenuOpenChange((event) => void changes.push([event.open, event.reason]))]}>
+          <menu.Context>
+            <button mix={menu.subTrigger()}>Move to</button>
+            <div mix={menu.content()}>
+              <button mix={menu.item()}>Archive</button>
+            </div>
+          </menu.Context>
+        </div>
+      </menu.Context>,
     )
     await settle()
     let { content } = parts(container)
@@ -502,5 +494,86 @@ describe('ContextMenu on a right press', () => {
     assert.equal(isOpen(content), true)
     right('pointerup', trigger, 250, 180)
     assert.equal(rightClick(250, 180, document.body), false)
+  })
+})
+
+describe('menu.contextTrigger() on the caller’s element', () => {
+  const area = css({ position: 'fixed', left: '40px', top: '40px', width: '300px', height: '120px', margin: 0 })
+  const corner = css({ position: 'fixed', left: '360px', top: '40px', margin: 0 })
+  let within = (element: RemixNode) => (
+    <menu.Context>
+      {element}
+      <button mix={[menu.trigger(), corner]}>Actions</button>
+      <div mix={menu.content()}>
+        <button mix={menu.item()}>Rename</button>
+      </div>
+    </menu.Context>
+  )
+
+  it('leaves the browser menu to the server’s HTML, with a menu button that opens natively', async () => {
+    let html = await serverHtml(
+      <div tabIndex={0} mix={menu.contextTrigger()}>
+        Right-click a file
+      </div>,
+      within,
+    )
+    assert.match(html, /<div[^>]*data-slot="context-menu-trigger"/)
+    assert.doesNotMatch(html, /<div[^>]*(aria-haspopup|popovertarget)=/, 'the area claims no popup before its script')
+    assert.match(html, /<button[^>]*aria-haspopup="menu"[^>]*popovertarget="[^"]+"/)
+  })
+
+  it('opens at the pointer once it hydrates, and the menu button opens the same menu at itself', async (t) => {
+    let mounted = await mountMixins<HTMLDivElement>(
+      t,
+      <div tabIndex={0} mix={[menu.contextTrigger(), area]}>
+        Right-click a file
+      </div>,
+      { within, server: true },
+    )
+    await settle()
+    let content = document.querySelector<HTMLElement>('[data-slot="context-menu-content"]')!
+    assert.equal(rightClick(100, 80, mounted.element), false, 'the browser menu stays away')
+    await settle()
+    assert.equal(isOpen(content), true)
+    assert.equal(Math.round(content.getBoundingClientRect().left), 100)
+    key('Escape')
+    await settle()
+    assert.equal(isOpen(content), false)
+
+    let button = [...document.querySelectorAll('button')].find((element) => element.textContent === 'Actions')!
+    button.click()
+    await settle()
+    assert.equal(isOpen(content), true)
+    let anchor = button.getBoundingClientRect()
+    let rect = content.getBoundingClientRect()
+    assert.ok(Math.abs(rect.top - anchor.bottom) < 12, 'it opens below the menu button')
+    assert.ok(Math.abs(rect.left - anchor.left) < 2, 'aligned with its start')
+    key('Escape')
+    await settle()
+    assert.equal(document.activeElement, button, 'focus goes back to the button')
+  })
+
+  it('gives the browser its menu back once the mixin leaves the element', async (t) => {
+    let mounted = await mountMixins<HTMLDivElement>(
+      t,
+      <div tabIndex={0} mix={[menu.contextTrigger(), area]}>
+        Right-click a file
+      </div>,
+      { within },
+    )
+    await settle()
+    await mounted.update({
+      element: (
+        <div tabIndex={0} mix={area}>
+          Right-click a file
+        </div>
+      ),
+    })
+    await settle()
+    let content = document.querySelector<HTMLElement>('[data-slot="context-menu-content"]')!
+    assert.equal(rightClick(100, 80, mounted.element), true, 'the browser menu shows')
+    await settle()
+    assert.equal(isOpen(content), false)
+    assert.equal(mounted.element.hasAttribute('data-slot'), false)
   })
 })

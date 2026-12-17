@@ -8,25 +8,7 @@ import type { Handle } from 'remix/component'
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 
-import {
-  Menubar,
-  MenubarCheckboxItem,
-  MenubarContent,
-  MenubarGroup,
-  MenubarItem,
-  MenubarLabel,
-  MenubarMenu,
-  MenubarRadioGroup,
-  MenubarRadioItem,
-  MenubarSeparator,
-  MenubarShortcut,
-  MenubarSub,
-  MenubarSubContent,
-  MenubarSubTrigger,
-  MenubarTrigger,
-  onMenuCheckedChange,
-  onMenuValueChange,
-} from '#remixcn/ui/menubar.tsx'
+import { menu, menubar, onMenuCheckedChange, onMenuOpenChange, onMenuValueChange } from '#remixcn/ui/menubar.tsx'
 
 // Each example is a client entry, so its menus run in the browser. Until
 // then, and without JavaScript, a button opens its menu natively.
@@ -99,157 +81,159 @@ function TrashIcon(handle: Handle<IconProps>) {
 /** The reference's demo: File, Edit, View and Profiles menus, with shortcuts, submenus, checkbox and radio items. */
 export const MenubarDemo = clientEntry(import.meta.url, function MenubarDemo() {
   return () => (
-    <Menubar mix={barWidth}>
-      <MenubarMenu>
-        <MenubarTrigger>File</MenubarTrigger>
-        <MenubarContent>
-          <MenubarGroup>
-            <MenubarItem>
-              New Tab <MenubarShortcut>⌘T</MenubarShortcut>
-            </MenubarItem>
-            <MenubarItem>
-              New Window <MenubarShortcut>⌘N</MenubarShortcut>
-            </MenubarItem>
-            <MenubarItem disabled>New Incognito Window</MenubarItem>
-          </MenubarGroup>
-          <MenubarSeparator />
-          <MenubarGroup>
-            <MenubarSub>
-              <MenubarSubTrigger>Share</MenubarSubTrigger>
-              <MenubarSubContent>
-                <MenubarGroup>
-                  <MenubarItem>Email link</MenubarItem>
-                  <MenubarItem>Messages</MenubarItem>
-                  <MenubarItem>Notes</MenubarItem>
-                </MenubarGroup>
-              </MenubarSubContent>
-            </MenubarSub>
-          </MenubarGroup>
-          <MenubarSeparator />
-          <MenubarGroup>
-            <MenubarItem>
-              Print... <MenubarShortcut>⌘P</MenubarShortcut>
-            </MenubarItem>
-          </MenubarGroup>
-        </MenubarContent>
-      </MenubarMenu>
-      <MenubarMenu>
-        <MenubarTrigger>Edit</MenubarTrigger>
-        <MenubarContent>
-          <MenubarGroup>
-            <MenubarItem>
-              Undo <MenubarShortcut>⌘Z</MenubarShortcut>
-            </MenubarItem>
-            <MenubarItem>
-              Redo <MenubarShortcut>⇧⌘Z</MenubarShortcut>
-            </MenubarItem>
-          </MenubarGroup>
-          <MenubarSeparator />
-          <MenubarGroup>
-            <MenubarSub>
-              <MenubarSubTrigger>Find</MenubarSubTrigger>
-              <MenubarSubContent>
-                <MenubarGroup>
-                  <MenubarItem>Search the web</MenubarItem>
-                </MenubarGroup>
-                <MenubarSeparator />
-                <MenubarGroup>
-                  <MenubarItem>Find...</MenubarItem>
-                  <MenubarItem>Find Next</MenubarItem>
-                  <MenubarItem>Find Previous</MenubarItem>
-                </MenubarGroup>
-              </MenubarSubContent>
-            </MenubarSub>
-          </MenubarGroup>
-          <MenubarSeparator />
-          <MenubarGroup>
-            <MenubarItem>Cut</MenubarItem>
-            <MenubarItem>Copy</MenubarItem>
-            <MenubarItem>Paste</MenubarItem>
-          </MenubarGroup>
-        </MenubarContent>
-      </MenubarMenu>
-      <MenubarMenu>
-        <MenubarTrigger>View</MenubarTrigger>
-        <MenubarContent mix={width(11)}>
-          <MenubarGroup>
-            <MenubarCheckboxItem>Bookmarks Bar</MenubarCheckboxItem>
-            <MenubarCheckboxItem defaultChecked>Full URLs</MenubarCheckboxItem>
-          </MenubarGroup>
-          <MenubarSeparator />
-          <MenubarGroup>
-            <MenubarItem inset>
-              Reload <MenubarShortcut>⌘R</MenubarShortcut>
-            </MenubarItem>
-            <MenubarItem disabled inset>
-              Force Reload <MenubarShortcut>⇧⌘R</MenubarShortcut>
-            </MenubarItem>
-          </MenubarGroup>
-          <MenubarSeparator />
-          <MenubarGroup>
-            <MenubarItem inset>Toggle Fullscreen</MenubarItem>
-          </MenubarGroup>
-          <MenubarSeparator />
-          <MenubarGroup>
-            <MenubarItem inset>Hide Sidebar</MenubarItem>
-          </MenubarGroup>
-        </MenubarContent>
-      </MenubarMenu>
-      <MenubarMenu>
-        <MenubarTrigger>Profiles</MenubarTrigger>
-        <MenubarContent>
-          <MenubarRadioGroup defaultValue="benoit">
-            <MenubarRadioItem closeOnClick={false} value="andy">
-              Andy
-            </MenubarRadioItem>
-            <MenubarRadioItem closeOnClick={false} value="benoit">
-              Benoit
-            </MenubarRadioItem>
-            <MenubarRadioItem closeOnClick={false} value="luis">
-              Luis
-            </MenubarRadioItem>
-          </MenubarRadioGroup>
-          <MenubarSeparator />
-          <MenubarGroup>
-            <MenubarItem inset>Edit...</MenubarItem>
-          </MenubarGroup>
-          <MenubarSeparator />
-          <MenubarGroup>
-            <MenubarItem inset>Add Profile...</MenubarItem>
-          </MenubarGroup>
-        </MenubarContent>
-      </MenubarMenu>
-    </Menubar>
+    <menubar.Context>
+      <div mix={[menubar.root(), barWidth]}>
+        <menu.Context>
+          <button mix={menubar.trigger()}>File</button>
+          <div mix={menu.content()}>
+            <div mix={menu.group()}>
+              <button mix={menu.item()}>
+                New Tab <span mix={menu.shortcut()}>⌘T</span>
+              </button>
+              <button mix={menu.item()}>
+                New Window <span mix={menu.shortcut()}>⌘N</span>
+              </button>
+              <button disabled mix={menu.item()}>
+                New Incognito Window
+              </button>
+            </div>
+            <hr mix={menu.separator()} />
+            <div mix={menu.group()}>
+              <menu.Context>
+                <button mix={menu.subTrigger()}>Share</button>
+                <div mix={menu.content()}>
+                  <div mix={menu.group()}>
+                    <button mix={menu.item()}>Email link</button>
+                    <button mix={menu.item()}>Messages</button>
+                    <button mix={menu.item()}>Notes</button>
+                  </div>
+                </div>
+              </menu.Context>
+            </div>
+            <hr mix={menu.separator()} />
+            <div mix={menu.group()}>
+              <button mix={menu.item()}>
+                Print... <span mix={menu.shortcut()}>⌘P</span>
+              </button>
+            </div>
+          </div>
+        </menu.Context>
+        <menu.Context>
+          <button mix={menubar.trigger()}>Edit</button>
+          <div mix={menu.content()}>
+            <div mix={menu.group()}>
+              <button mix={menu.item()}>
+                Undo <span mix={menu.shortcut()}>⌘Z</span>
+              </button>
+              <button mix={menu.item()}>
+                Redo <span mix={menu.shortcut()}>⇧⌘Z</span>
+              </button>
+            </div>
+            <hr mix={menu.separator()} />
+            <div mix={menu.group()}>
+              <menu.Context>
+                <button mix={menu.subTrigger()}>Find</button>
+                <div mix={menu.content()}>
+                  <div mix={menu.group()}>
+                    <button mix={menu.item()}>Search the web</button>
+                  </div>
+                  <hr mix={menu.separator()} />
+                  <div mix={menu.group()}>
+                    <button mix={menu.item()}>Find...</button>
+                    <button mix={menu.item()}>Find Next</button>
+                    <button mix={menu.item()}>Find Previous</button>
+                  </div>
+                </div>
+              </menu.Context>
+            </div>
+            <hr mix={menu.separator()} />
+            <div mix={menu.group()}>
+              <button mix={menu.item()}>Cut</button>
+              <button mix={menu.item()}>Copy</button>
+              <button mix={menu.item()}>Paste</button>
+            </div>
+          </div>
+        </menu.Context>
+        <menu.Context>
+          <button mix={menubar.trigger()}>View</button>
+          <div mix={[menu.content(), width(11)]}>
+            <div mix={menu.group()}>
+              <button mix={menu.checkboxItem()}>Bookmarks Bar</button>
+              <button mix={menu.checkboxItem({ defaultChecked: true })}>Full URLs</button>
+            </div>
+            <hr mix={menu.separator()} />
+            <div mix={menu.group()}>
+              <button mix={menu.item({ inset: true })}>
+                Reload <span mix={menu.shortcut()}>⌘R</span>
+              </button>
+              <button disabled mix={menu.item({ inset: true })}>
+                Force Reload <span mix={menu.shortcut()}>⇧⌘R</span>
+              </button>
+            </div>
+            <hr mix={menu.separator()} />
+            <div mix={menu.group()}>
+              <button mix={menu.item({ inset: true })}>Toggle Fullscreen</button>
+            </div>
+            <hr mix={menu.separator()} />
+            <div mix={menu.group()}>
+              <button mix={menu.item({ inset: true })}>Hide Sidebar</button>
+            </div>
+          </div>
+        </menu.Context>
+        <menu.Context>
+          <button mix={menubar.trigger()}>Profiles</button>
+          <div mix={menu.content()}>
+            <menu.RadioContext defaultValue="benoit">
+              <div mix={menu.radioGroup()}>
+                <button mix={menu.radioItem({ closeOnClick: false, value: 'andy' })}>Andy</button>
+                <button mix={menu.radioItem({ closeOnClick: false, value: 'benoit' })}>Benoit</button>
+                <button mix={menu.radioItem({ closeOnClick: false, value: 'luis' })}>Luis</button>
+              </div>
+            </menu.RadioContext>
+            <hr mix={menu.separator()} />
+            <div mix={menu.group()}>
+              <button mix={menu.item({ inset: true })}>Edit...</button>
+            </div>
+            <hr mix={menu.separator()} />
+            <div mix={menu.group()}>
+              <button mix={menu.item({ inset: true })}>Add Profile...</button>
+            </div>
+          </div>
+        </menu.Context>
+      </div>
+    </menubar.Context>
   )
 })
 
 /** Checkbox items, and inset items that line up with their text. */
 export const MenubarCheckbox = clientEntry(import.meta.url, function MenubarCheckbox() {
   return () => (
-    <Menubar mix={barWidth}>
-      <MenubarMenu>
-        <MenubarTrigger>View</MenubarTrigger>
-        <MenubarContent mix={width(16)}>
-          <MenubarCheckboxItem>Always Show Bookmarks Bar</MenubarCheckboxItem>
-          <MenubarCheckboxItem defaultChecked>Always Show Full URLs</MenubarCheckboxItem>
-          <MenubarSeparator />
-          <MenubarItem inset>
-            Reload <MenubarShortcut>⌘R</MenubarShortcut>
-          </MenubarItem>
-          <MenubarItem disabled inset>
-            Force Reload <MenubarShortcut>⇧⌘R</MenubarShortcut>
-          </MenubarItem>
-        </MenubarContent>
-      </MenubarMenu>
-      <MenubarMenu>
-        <MenubarTrigger>Format</MenubarTrigger>
-        <MenubarContent>
-          <MenubarCheckboxItem defaultChecked>Strikethrough</MenubarCheckboxItem>
-          <MenubarCheckboxItem>Code</MenubarCheckboxItem>
-          <MenubarCheckboxItem>Superscript</MenubarCheckboxItem>
-        </MenubarContent>
-      </MenubarMenu>
-    </Menubar>
+    <menubar.Context>
+      <div mix={[menubar.root(), barWidth]}>
+        <menu.Context>
+          <button mix={menubar.trigger()}>View</button>
+          <div mix={[menu.content(), width(16)]}>
+            <button mix={menu.checkboxItem()}>Always Show Bookmarks Bar</button>
+            <button mix={menu.checkboxItem({ defaultChecked: true })}>Always Show Full URLs</button>
+            <hr mix={menu.separator()} />
+            <button mix={menu.item({ inset: true })}>
+              Reload <span mix={menu.shortcut()}>⌘R</span>
+            </button>
+            <button disabled mix={menu.item({ inset: true })}>
+              Force Reload <span mix={menu.shortcut()}>⇧⌘R</span>
+            </button>
+          </div>
+        </menu.Context>
+        <menu.Context>
+          <button mix={menubar.trigger()}>Format</button>
+          <div mix={menu.content()}>
+            <button mix={menu.checkboxItem({ defaultChecked: true })}>Strikethrough</button>
+            <button mix={menu.checkboxItem()}>Code</button>
+            <button mix={menu.checkboxItem()}>Superscript</button>
+          </div>
+        </menu.Context>
+      </div>
+    </menubar.Context>
   )
 })
 
@@ -259,150 +243,152 @@ export const MenubarRadio = clientEntry(import.meta.url, function MenubarRadio(h
   let theme = 'system'
 
   return () => (
-    <Menubar mix={barWidth}>
-      <MenubarMenu>
-        <MenubarTrigger>Profiles</MenubarTrigger>
-        <MenubarContent>
-          <MenubarRadioGroup
-            value={user}
-            mix={onMenuValueChange((event) => {
-              user = event.value
-              void handle.update()
-            })}
-          >
-            <MenubarRadioItem closeOnClick={false} value="andy">
-              Andy
-            </MenubarRadioItem>
-            <MenubarRadioItem closeOnClick={false} value="benoit">
-              Benoit
-            </MenubarRadioItem>
-            <MenubarRadioItem closeOnClick={false} value="luis">
-              Luis
-            </MenubarRadioItem>
-          </MenubarRadioGroup>
-          <MenubarSeparator />
-          <MenubarItem inset>Edit...</MenubarItem>
-          <MenubarItem inset>Add Profile...</MenubarItem>
-        </MenubarContent>
-      </MenubarMenu>
-      <MenubarMenu>
-        <MenubarTrigger>Theme</MenubarTrigger>
-        <MenubarContent>
-          <MenubarRadioGroup
-            value={theme}
-            mix={onMenuValueChange((event) => {
-              theme = event.value
-              void handle.update()
-            })}
-          >
-            <MenubarRadioItem closeOnClick={false} value="light">
-              Light
-            </MenubarRadioItem>
-            <MenubarRadioItem closeOnClick={false} value="dark">
-              Dark
-            </MenubarRadioItem>
-            <MenubarRadioItem closeOnClick={false} value="system">
-              System
-            </MenubarRadioItem>
-          </MenubarRadioGroup>
-        </MenubarContent>
-      </MenubarMenu>
-    </Menubar>
+    <menubar.Context>
+      <div mix={[menubar.root(), barWidth]}>
+        <menu.Context>
+          <button mix={menubar.trigger()}>Profiles</button>
+          <div mix={menu.content()}>
+            <menu.RadioContext value={user}>
+              <div
+                mix={[
+                  menu.radioGroup(),
+                  onMenuValueChange((event) => {
+                    user = event.value
+                    void handle.update()
+                  }),
+                ]}
+              >
+                <button mix={menu.radioItem({ closeOnClick: false, value: 'andy' })}>Andy</button>
+                <button mix={menu.radioItem({ closeOnClick: false, value: 'benoit' })}>Benoit</button>
+                <button mix={menu.radioItem({ closeOnClick: false, value: 'luis' })}>Luis</button>
+              </div>
+            </menu.RadioContext>
+            <hr mix={menu.separator()} />
+            <button mix={menu.item({ inset: true })}>Edit...</button>
+            <button mix={menu.item({ inset: true })}>Add Profile...</button>
+          </div>
+        </menu.Context>
+        <menu.Context>
+          <button mix={menubar.trigger()}>Theme</button>
+          <div mix={menu.content()}>
+            <menu.RadioContext value={theme}>
+              <div
+                mix={[
+                  menu.radioGroup(),
+                  onMenuValueChange((event) => {
+                    theme = event.value
+                    void handle.update()
+                  }),
+                ]}
+              >
+                <button mix={menu.radioItem({ closeOnClick: false, value: 'light' })}>Light</button>
+                <button mix={menu.radioItem({ closeOnClick: false, value: 'dark' })}>Dark</button>
+                <button mix={menu.radioItem({ closeOnClick: false, value: 'system' })}>System</button>
+              </div>
+            </menu.RadioContext>
+          </div>
+        </menu.Context>
+      </div>
+    </menubar.Context>
   )
 })
 
 /** Submenus open beside their item, on hover, a click or Arrow Right. */
 export const MenubarSubmenu = clientEntry(import.meta.url, function MenubarSubmenu() {
   return () => (
-    <Menubar mix={barWidth}>
-      <MenubarMenu>
-        <MenubarTrigger>File</MenubarTrigger>
-        <MenubarContent>
-          <MenubarSub>
-            <MenubarSubTrigger>Share</MenubarSubTrigger>
-            <MenubarSubContent>
-              <MenubarItem>Email link</MenubarItem>
-              <MenubarItem>Messages</MenubarItem>
-              <MenubarItem>Notes</MenubarItem>
-            </MenubarSubContent>
-          </MenubarSub>
-          <MenubarSeparator />
-          <MenubarItem>
-            Print... <MenubarShortcut>⌘P</MenubarShortcut>
-          </MenubarItem>
-        </MenubarContent>
-      </MenubarMenu>
-      <MenubarMenu>
-        <MenubarTrigger>Edit</MenubarTrigger>
-        <MenubarContent>
-          <MenubarItem>
-            Undo <MenubarShortcut>⌘Z</MenubarShortcut>
-          </MenubarItem>
-          <MenubarItem>
-            Redo <MenubarShortcut>⇧⌘Z</MenubarShortcut>
-          </MenubarItem>
-          <MenubarSeparator />
-          <MenubarSub>
-            <MenubarSubTrigger>Find</MenubarSubTrigger>
-            <MenubarSubContent>
-              <MenubarItem>Find...</MenubarItem>
-              <MenubarItem>Find Next</MenubarItem>
-              <MenubarItem>Find Previous</MenubarItem>
-            </MenubarSubContent>
-          </MenubarSub>
-          <MenubarSeparator />
-          <MenubarItem>Cut</MenubarItem>
-          <MenubarItem>Copy</MenubarItem>
-          <MenubarItem>Paste</MenubarItem>
-        </MenubarContent>
-      </MenubarMenu>
-    </Menubar>
+    <menubar.Context>
+      <div mix={[menubar.root(), barWidth]}>
+        <menu.Context>
+          <button mix={menubar.trigger()}>File</button>
+          <div mix={menu.content()}>
+            <menu.Context>
+              <button mix={menu.subTrigger()}>Share</button>
+              <div mix={menu.content()}>
+                <button mix={menu.item()}>Email link</button>
+                <button mix={menu.item()}>Messages</button>
+                <button mix={menu.item()}>Notes</button>
+              </div>
+            </menu.Context>
+            <hr mix={menu.separator()} />
+            <button mix={menu.item()}>
+              Print... <span mix={menu.shortcut()}>⌘P</span>
+            </button>
+          </div>
+        </menu.Context>
+        <menu.Context>
+          <button mix={menubar.trigger()}>Edit</button>
+          <div mix={menu.content()}>
+            <button mix={menu.item()}>
+              Undo <span mix={menu.shortcut()}>⌘Z</span>
+            </button>
+            <button mix={menu.item()}>
+              Redo <span mix={menu.shortcut()}>⇧⌘Z</span>
+            </button>
+            <hr mix={menu.separator()} />
+            <menu.Context>
+              <button mix={menu.subTrigger()}>Find</button>
+              <div mix={menu.content()}>
+                <button mix={menu.item()}>Find...</button>
+                <button mix={menu.item()}>Find Next</button>
+                <button mix={menu.item()}>Find Previous</button>
+              </div>
+            </menu.Context>
+            <hr mix={menu.separator()} />
+            <button mix={menu.item()}>Cut</button>
+            <button mix={menu.item()}>Copy</button>
+            <button mix={menu.item()}>Paste</button>
+          </div>
+        </menu.Context>
+      </div>
+    </menubar.Context>
   )
 })
 
 /** An icon at the start of each item, and a destructive item. */
 export const MenubarWithIcons = clientEntry(import.meta.url, function MenubarWithIcons() {
   return () => (
-    <Menubar mix={barWidth}>
-      <MenubarMenu>
-        <MenubarTrigger>File</MenubarTrigger>
-        <MenubarContent>
-          <MenubarItem>
-            <FileIcon />
-            New File <MenubarShortcut>⌘N</MenubarShortcut>
-          </MenubarItem>
-          <MenubarItem>
-            <FolderIcon />
-            Open Folder
-          </MenubarItem>
-          <MenubarSeparator />
-          <MenubarItem>
-            <SaveIcon />
-            Save <MenubarShortcut>⌘S</MenubarShortcut>
-          </MenubarItem>
-        </MenubarContent>
-      </MenubarMenu>
-      <MenubarMenu>
-        <MenubarTrigger>More</MenubarTrigger>
-        <MenubarContent>
-          <MenubarGroup>
-            <MenubarItem>
-              <SettingsIcon />
-              Settings
-            </MenubarItem>
-            <MenubarItem>
-              <HelpCircleIcon />
-              Help
-            </MenubarItem>
-            <MenubarSeparator />
-            <MenubarItem variant="destructive">
-              <TrashIcon />
-              Delete
-            </MenubarItem>
-          </MenubarGroup>
-        </MenubarContent>
-      </MenubarMenu>
-    </Menubar>
+    <menubar.Context>
+      <div mix={[menubar.root(), barWidth]}>
+        <menu.Context>
+          <button mix={menubar.trigger()}>File</button>
+          <div mix={menu.content()}>
+            <button mix={menu.item()}>
+              <FileIcon />
+              New File <span mix={menu.shortcut()}>⌘N</span>
+            </button>
+            <button mix={menu.item()}>
+              <FolderIcon />
+              Open Folder
+            </button>
+            <hr mix={menu.separator()} />
+            <button mix={menu.item()}>
+              <SaveIcon />
+              Save <span mix={menu.shortcut()}>⌘S</span>
+            </button>
+          </div>
+        </menu.Context>
+        <menu.Context>
+          <button mix={menubar.trigger()}>More</button>
+          <div mix={menu.content()}>
+            <div mix={menu.group()}>
+              <button mix={menu.item()}>
+                <SettingsIcon />
+                Settings
+              </button>
+              <button mix={menu.item()}>
+                <HelpCircleIcon />
+                Help
+              </button>
+              <hr mix={menu.separator()} />
+              <button mix={menu.item({ variant: 'destructive' })}>
+                <TrashIcon />
+                Delete
+              </button>
+            </div>
+          </div>
+        </menu.Context>
+      </div>
+    </menubar.Context>
   )
 })
 
@@ -410,127 +396,127 @@ export const MenubarWithIcons = clientEntry(import.meta.url, function MenubarWit
 export const MenubarRtl = clientEntry(import.meta.url, function MenubarRtl() {
   return () => (
     <div dir="rtl" lang="ar">
-      <Menubar mix={barWidth}>
-        <MenubarMenu>
-          <MenubarTrigger>ملف</MenubarTrigger>
-          <MenubarContent>
-            <MenubarGroup>
-              <MenubarItem>
-                علامة تبويب جديدة <MenubarShortcut>⌘T</MenubarShortcut>
-              </MenubarItem>
-              <MenubarItem>
-                نافذة جديدة <MenubarShortcut>⌘N</MenubarShortcut>
-              </MenubarItem>
-              <MenubarItem disabled>نافذة التصفح المتخفي الجديدة</MenubarItem>
-            </MenubarGroup>
-            <MenubarSeparator />
-            <MenubarGroup>
-              <MenubarSub>
-                <MenubarSubTrigger>مشاركة</MenubarSubTrigger>
-                <MenubarSubContent>
-                  <MenubarGroup>
-                    <MenubarItem>رابط البريد الإلكتروني</MenubarItem>
-                    <MenubarItem>الرسائل</MenubarItem>
-                    <MenubarItem>الملاحظات</MenubarItem>
-                  </MenubarGroup>
-                </MenubarSubContent>
-              </MenubarSub>
-            </MenubarGroup>
-            <MenubarSeparator />
-            <MenubarGroup>
-              <MenubarItem>
-                طباعة... <MenubarShortcut>⌘P</MenubarShortcut>
-              </MenubarItem>
-            </MenubarGroup>
-          </MenubarContent>
-        </MenubarMenu>
-        <MenubarMenu>
-          <MenubarTrigger>تعديل</MenubarTrigger>
-          <MenubarContent>
-            <MenubarGroup>
-              <MenubarItem>
-                تراجع <MenubarShortcut>⌘Z</MenubarShortcut>
-              </MenubarItem>
-              <MenubarItem>
-                إعادة <MenubarShortcut>⇧⌘Z</MenubarShortcut>
-              </MenubarItem>
-            </MenubarGroup>
-            <MenubarSeparator />
-            <MenubarGroup>
-              <MenubarSub>
-                <MenubarSubTrigger>بحث</MenubarSubTrigger>
-                <MenubarSubContent>
-                  <MenubarGroup>
-                    <MenubarItem>البحث على الويب</MenubarItem>
-                  </MenubarGroup>
-                  <MenubarSeparator />
-                  <MenubarGroup>
-                    <MenubarItem>بحث...</MenubarItem>
-                    <MenubarItem>البحث التالي</MenubarItem>
-                    <MenubarItem>البحث السابق</MenubarItem>
-                  </MenubarGroup>
-                </MenubarSubContent>
-              </MenubarSub>
-            </MenubarGroup>
-            <MenubarSeparator />
-            <MenubarGroup>
-              <MenubarItem>قص</MenubarItem>
-              <MenubarItem>نسخ</MenubarItem>
-              <MenubarItem>لصق</MenubarItem>
-            </MenubarGroup>
-          </MenubarContent>
-        </MenubarMenu>
-        <MenubarMenu>
-          <MenubarTrigger>عرض</MenubarTrigger>
-          <MenubarContent mix={width(11)}>
-            <MenubarGroup>
-              <MenubarCheckboxItem>شريط الإشارات المرجعية</MenubarCheckboxItem>
-              <MenubarCheckboxItem defaultChecked>عناوين URL الكاملة</MenubarCheckboxItem>
-            </MenubarGroup>
-            <MenubarSeparator />
-            <MenubarGroup>
-              <MenubarItem inset>
-                إعادة تحميل <MenubarShortcut>⌘R</MenubarShortcut>
-              </MenubarItem>
-              <MenubarItem disabled inset>
-                إعادة تحميل قسري <MenubarShortcut>⇧⌘R</MenubarShortcut>
-              </MenubarItem>
-            </MenubarGroup>
-            <MenubarSeparator />
-            <MenubarGroup>
-              <MenubarItem inset>تبديل وضع ملء الشاشة</MenubarItem>
-            </MenubarGroup>
-            <MenubarSeparator />
-            <MenubarGroup>
-              <MenubarItem inset>إخفاء الشريط الجانبي</MenubarItem>
-            </MenubarGroup>
-          </MenubarContent>
-        </MenubarMenu>
-        <MenubarMenu>
-          <MenubarTrigger>الملفات الشخصية</MenubarTrigger>
-          <MenubarContent>
-            <MenubarRadioGroup defaultValue="benoit">
-              <MenubarRadioItem closeOnClick={false} value="andy">
-                Andy
-              </MenubarRadioItem>
-              <MenubarRadioItem closeOnClick={false} value="benoit">
-                Benoit
-              </MenubarRadioItem>
-              <MenubarRadioItem closeOnClick={false} value="luis">
-                Luis
-              </MenubarRadioItem>
-            </MenubarRadioGroup>
-            <MenubarSeparator />
-            <MenubarGroup>
-              <MenubarItem inset>تعديل...</MenubarItem>
-            </MenubarGroup>
-            <MenubarSeparator />
-            <MenubarGroup>
-              <MenubarItem inset>إضافة ملف شخصي...</MenubarItem>
-            </MenubarGroup>
-          </MenubarContent>
-        </MenubarMenu>
-      </Menubar>
+      <menubar.Context>
+        <div mix={[menubar.root(), barWidth]}>
+          <menu.Context>
+            <button mix={menubar.trigger()}>ملف</button>
+            <div mix={menu.content()}>
+              <div mix={menu.group()}>
+                <button mix={menu.item()}>
+                  علامة تبويب جديدة <span mix={menu.shortcut()}>⌘T</span>
+                </button>
+                <button mix={menu.item()}>
+                  نافذة جديدة <span mix={menu.shortcut()}>⌘N</span>
+                </button>
+                <button disabled mix={menu.item()}>
+                  نافذة التصفح المتخفي الجديدة
+                </button>
+              </div>
+              <hr mix={menu.separator()} />
+              <div mix={menu.group()}>
+                <menu.Context>
+                  <button mix={menu.subTrigger()}>مشاركة</button>
+                  <div mix={menu.content()}>
+                    <div mix={menu.group()}>
+                      <button mix={menu.item()}>رابط البريد الإلكتروني</button>
+                      <button mix={menu.item()}>الرسائل</button>
+                      <button mix={menu.item()}>الملاحظات</button>
+                    </div>
+                  </div>
+                </menu.Context>
+              </div>
+              <hr mix={menu.separator()} />
+              <div mix={menu.group()}>
+                <button mix={menu.item()}>
+                  طباعة... <span mix={menu.shortcut()}>⌘P</span>
+                </button>
+              </div>
+            </div>
+          </menu.Context>
+          <menu.Context>
+            <button mix={menubar.trigger()}>تعديل</button>
+            <div mix={menu.content()}>
+              <div mix={menu.group()}>
+                <button mix={menu.item()}>
+                  تراجع <span mix={menu.shortcut()}>⌘Z</span>
+                </button>
+                <button mix={menu.item()}>
+                  إعادة <span mix={menu.shortcut()}>⇧⌘Z</span>
+                </button>
+              </div>
+              <hr mix={menu.separator()} />
+              <div mix={menu.group()}>
+                <menu.Context>
+                  <button mix={menu.subTrigger()}>بحث</button>
+                  <div mix={menu.content()}>
+                    <div mix={menu.group()}>
+                      <button mix={menu.item()}>البحث على الويب</button>
+                    </div>
+                    <hr mix={menu.separator()} />
+                    <div mix={menu.group()}>
+                      <button mix={menu.item()}>بحث...</button>
+                      <button mix={menu.item()}>البحث التالي</button>
+                      <button mix={menu.item()}>البحث السابق</button>
+                    </div>
+                  </div>
+                </menu.Context>
+              </div>
+              <hr mix={menu.separator()} />
+              <div mix={menu.group()}>
+                <button mix={menu.item()}>قص</button>
+                <button mix={menu.item()}>نسخ</button>
+                <button mix={menu.item()}>لصق</button>
+              </div>
+            </div>
+          </menu.Context>
+          <menu.Context>
+            <button mix={menubar.trigger()}>عرض</button>
+            <div mix={[menu.content(), width(11)]}>
+              <div mix={menu.group()}>
+                <button mix={menu.checkboxItem()}>شريط الإشارات المرجعية</button>
+                <button mix={menu.checkboxItem({ defaultChecked: true })}>عناوين URL الكاملة</button>
+              </div>
+              <hr mix={menu.separator()} />
+              <div mix={menu.group()}>
+                <button mix={menu.item({ inset: true })}>
+                  إعادة تحميل <span mix={menu.shortcut()}>⌘R</span>
+                </button>
+                <button disabled mix={menu.item({ inset: true })}>
+                  إعادة تحميل قسري <span mix={menu.shortcut()}>⇧⌘R</span>
+                </button>
+              </div>
+              <hr mix={menu.separator()} />
+              <div mix={menu.group()}>
+                <button mix={menu.item({ inset: true })}>تبديل وضع ملء الشاشة</button>
+              </div>
+              <hr mix={menu.separator()} />
+              <div mix={menu.group()}>
+                <button mix={menu.item({ inset: true })}>إخفاء الشريط الجانبي</button>
+              </div>
+            </div>
+          </menu.Context>
+          <menu.Context>
+            <button mix={menubar.trigger()}>الملفات الشخصية</button>
+            <div mix={menu.content()}>
+              <menu.RadioContext defaultValue="benoit">
+                <div mix={menu.radioGroup()}>
+                  <button mix={menu.radioItem({ closeOnClick: false, value: 'andy' })}>Andy</button>
+                  <button mix={menu.radioItem({ closeOnClick: false, value: 'benoit' })}>Benoit</button>
+                  <button mix={menu.radioItem({ closeOnClick: false, value: 'luis' })}>Luis</button>
+                </div>
+              </menu.RadioContext>
+              <hr mix={menu.separator()} />
+              <div mix={menu.group()}>
+                <button mix={menu.item({ inset: true })}>تعديل...</button>
+              </div>
+              <hr mix={menu.separator()} />
+              <div mix={menu.group()}>
+                <button mix={menu.item({ inset: true })}>إضافة ملف شخصي...</button>
+              </div>
+            </div>
+          </menu.Context>
+        </div>
+      </menubar.Context>
     </div>
   )
 })
@@ -547,78 +533,86 @@ export const MenubarBasic = clientEntry(import.meta.url, function MenubarBasic(h
 
   return () => (
     <div>
-      <Menubar>
-        <MenubarMenu>
-          <MenubarTrigger>File</MenubarTrigger>
-          <MenubarContent mix={width(14)}>
-            <MenubarItem mix={ran('New invoice')}>
-              New invoice <MenubarShortcut>⌘N</MenubarShortcut>
-            </MenubarItem>
-            <MenubarItem mix={ran('New customer')}>
-              New customer <MenubarShortcut>⇧⌘N</MenubarShortcut>
-            </MenubarItem>
-            <MenubarItem disabled>New credit note</MenubarItem>
-            <MenubarSeparator />
-            <MenubarSub>
-              <MenubarSubTrigger>Export</MenubarSubTrigger>
-              <MenubarSubContent>
-                <MenubarItem mix={ran('Export as PDF')}>PDF</MenubarItem>
-                <MenubarItem mix={ran('Export as CSV')}>CSV</MenubarItem>
-              </MenubarSubContent>
-            </MenubarSub>
-            <MenubarSeparator />
-            <MenubarItem mix={ran('Print')}>
-              Print… <MenubarShortcut>⌘P</MenubarShortcut>
-            </MenubarItem>
-          </MenubarContent>
-        </MenubarMenu>
-        <MenubarMenu>
-          <MenubarTrigger>Edit</MenubarTrigger>
-          <MenubarContent>
-            <MenubarItem mix={ran('Undo')}>
-              Undo <MenubarShortcut>⌘Z</MenubarShortcut>
-            </MenubarItem>
-            <MenubarItem mix={ran('Redo')}>
-              Redo <MenubarShortcut>⇧⌘Z</MenubarShortcut>
-            </MenubarItem>
-            <MenubarSeparator />
-            <MenubarItem mix={ran('Cut')}>Cut</MenubarItem>
-            <MenubarItem mix={ran('Copy')}>Copy</MenubarItem>
-            <MenubarItem mix={ran('Paste')}>Paste</MenubarItem>
-          </MenubarContent>
-        </MenubarMenu>
-        <MenubarMenu>
-          <MenubarTrigger>View</MenubarTrigger>
-          <MenubarContent mix={width(13)}>
-            <MenubarGroup>
-              <MenubarLabel>Columns</MenubarLabel>
-              <MenubarCheckboxItem defaultChecked>Due date</MenubarCheckboxItem>
-              <MenubarCheckboxItem>Tax</MenubarCheckboxItem>
-            </MenubarGroup>
-            <MenubarSeparator />
-            <MenubarGroup>
-              <MenubarLabel>Currency</MenubarLabel>
-              <MenubarRadioGroup
-                value={currency}
-                mix={onMenuValueChange((event) => {
-                  currency = event.value
-                  void handle.update()
-                })}
-              >
-                <MenubarRadioItem value="eur">Euro</MenubarRadioItem>
-                <MenubarRadioItem value="chf">Swiss franc</MenubarRadioItem>
-                <MenubarRadioItem value="usd">US dollar</MenubarRadioItem>
-              </MenubarRadioGroup>
-            </MenubarGroup>
-          </MenubarContent>
-        </MenubarMenu>
-        <MenubarMenu disabled>
-          <MenubarTrigger>Share</MenubarTrigger>
-          <MenubarContent>
-            <MenubarItem>Email</MenubarItem>
-          </MenubarContent>
-        </MenubarMenu>
-      </Menubar>
+      <menubar.Context>
+        <div mix={menubar.root()}>
+          <menu.Context>
+            <button mix={menubar.trigger()}>File</button>
+            <div mix={[menu.content(), width(14)]}>
+              <button mix={[menu.item(), ran('New invoice')]}>
+                New invoice <span mix={menu.shortcut()}>⌘N</span>
+              </button>
+              <button mix={[menu.item(), ran('New customer')]}>
+                New customer <span mix={menu.shortcut()}>⇧⌘N</span>
+              </button>
+              <button disabled mix={menu.item()}>
+                New credit note
+              </button>
+              <hr mix={menu.separator()} />
+              <menu.Context>
+                <button mix={menu.subTrigger()}>Export</button>
+                <div mix={menu.content()}>
+                  <button mix={[menu.item(), ran('Export as PDF')]}>PDF</button>
+                  <button mix={[menu.item(), ran('Export as CSV')]}>CSV</button>
+                </div>
+              </menu.Context>
+              <hr mix={menu.separator()} />
+              <button mix={[menu.item(), ran('Print')]}>
+                Print… <span mix={menu.shortcut()}>⌘P</span>
+              </button>
+            </div>
+          </menu.Context>
+          <menu.Context>
+            <button mix={menubar.trigger()}>Edit</button>
+            <div mix={menu.content()}>
+              <button mix={[menu.item(), ran('Undo')]}>
+                Undo <span mix={menu.shortcut()}>⌘Z</span>
+              </button>
+              <button mix={[menu.item(), ran('Redo')]}>
+                Redo <span mix={menu.shortcut()}>⇧⌘Z</span>
+              </button>
+              <hr mix={menu.separator()} />
+              <button mix={[menu.item(), ran('Cut')]}>Cut</button>
+              <button mix={[menu.item(), ran('Copy')]}>Copy</button>
+              <button mix={[menu.item(), ran('Paste')]}>Paste</button>
+            </div>
+          </menu.Context>
+          <menu.Context>
+            <button mix={menubar.trigger()}>View</button>
+            <div mix={[menu.content(), width(13)]}>
+              <div mix={menu.group()}>
+                <div mix={menu.label()}>Columns</div>
+                <button mix={menu.checkboxItem({ defaultChecked: true })}>Due date</button>
+                <button mix={menu.checkboxItem()}>Tax</button>
+              </div>
+              <hr mix={menu.separator()} />
+              <div mix={menu.group()}>
+                <div mix={menu.label()}>Currency</div>
+                <menu.RadioContext value={currency}>
+                  <div
+                    mix={[
+                      menu.radioGroup(),
+                      onMenuValueChange((event) => {
+                        currency = event.value
+                        void handle.update()
+                      }),
+                    ]}
+                  >
+                    <button mix={menu.radioItem({ value: 'eur' })}>Euro</button>
+                    <button mix={menu.radioItem({ value: 'chf' })}>Swiss franc</button>
+                    <button mix={menu.radioItem({ value: 'usd' })}>US dollar</button>
+                  </div>
+                </menu.RadioContext>
+              </div>
+            </div>
+          </menu.Context>
+          <menu.Context disabled>
+            <button mix={menubar.trigger()}>Share</button>
+            <div mix={menu.content()}>
+              <button mix={menu.item()}>Email</button>
+            </div>
+          </menu.Context>
+        </div>
+      </menubar.Context>
       <p mix={hintStyles} role="status">
         Last chosen: {last}. Currency: {currency.toUpperCase()}.
       </p>
@@ -633,15 +627,17 @@ export const MenubarSides = clientEntry(import.meta.url, function MenubarSides()
   return () => (
     <div mix={rowStyles}>
       {sides.map((side) => (
-        <Menubar key={side}>
-          <MenubarMenu>
-            <MenubarTrigger>{side.replace('-', ' ')}</MenubarTrigger>
-            <MenubarContent side={side}>
-              <MenubarItem>New invoice</MenubarItem>
-              <MenubarItem>New customer</MenubarItem>
-            </MenubarContent>
-          </MenubarMenu>
-        </Menubar>
+        <menubar.Context key={side}>
+          <div mix={menubar.root()}>
+            <menu.Context>
+              <button mix={menubar.trigger()}>{side.replace('-', ' ')}</button>
+              <div mix={menu.content({ side })}>
+                <button mix={menu.item()}>New invoice</button>
+                <button mix={menu.item()}>New customer</button>
+              </div>
+            </menu.Context>
+          </div>
+        </menubar.Context>
       ))}
     </div>
   )
@@ -650,29 +646,32 @@ export const MenubarSides = clientEntry(import.meta.url, function MenubarSides()
 /** A vertical menubar opens its menus beside it, with Arrow Right, or Arrow Left in right-to-left text. */
 export const MenubarVertical = clientEntry(import.meta.url, function MenubarVertical() {
   return () => (
-    <Menubar orientation="vertical" aria-label="Workspace">
-      <MenubarMenu>
-        <MenubarTrigger>Invoices</MenubarTrigger>
-        <MenubarContent>
-          <MenubarItem>Drafts</MenubarItem>
-          <MenubarItem>Sent</MenubarItem>
-        </MenubarContent>
-      </MenubarMenu>
-      <MenubarMenu>
-        <MenubarTrigger>Customers</MenubarTrigger>
-        <MenubarContent>
-          <MenubarItem>All customers</MenubarItem>
-          <MenubarItem>New customer</MenubarItem>
-        </MenubarContent>
-      </MenubarMenu>
-    </Menubar>
+    <menubar.Context orientation="vertical">
+      <div aria-label="Workspace" mix={menubar.root()}>
+        <menu.Context>
+          <button mix={menubar.trigger()}>Invoices</button>
+          <div mix={menu.content()}>
+            <button mix={menu.item()}>Drafts</button>
+            <button mix={menu.item()}>Sent</button>
+          </div>
+        </menu.Context>
+        <menu.Context>
+          <button mix={menubar.trigger()}>Customers</button>
+          <div mix={menu.content()}>
+            <button mix={menu.item()}>All customers</button>
+            <button mix={menu.item()}>New customer</button>
+          </div>
+        </menu.Context>
+      </div>
+    </menubar.Context>
   )
 })
 
 /**
- * Menus whose open state the app holds, one boolean each. A pinned Invoices
- * menu refuses to close for another menu, so Invoices stays the only open
- * menu, and Reports hears `'sibling-close-refused'` and resets its state.
+ * Menus whose open state the app holds, one boolean each, updated from
+ * `onMenuOpenChange()`. A pinned Invoices menu cancels its close for another
+ * menu, so Invoices stays the only open menu, and Reports hears
+ * `'sibling-close-refused'` and resets its state.
  */
 export const MenubarControlled = clientEntry(import.meta.url, function MenubarControlled(handle: Handle) {
   let invoicesOpen = false
@@ -686,43 +685,52 @@ export const MenubarControlled = clientEntry(import.meta.url, function MenubarCo
 
   return () => (
     <div>
-      <Menubar>
-        <MenubarMenu
-          open={invoicesOpen}
-          onOpenChange={(open, details) => {
-            if (!open && pinned && details.reason === 'sibling-open') return details.cancel()
-            set(() => (invoicesOpen = open))
-          }}
-        >
-          <MenubarTrigger>Invoices</MenubarTrigger>
-          <MenubarContent>
-            <MenubarItem>Drafts</MenubarItem>
-            <MenubarItem>Sent</MenubarItem>
-            <MenubarSeparator />
-            <MenubarCheckboxItem
-              checked={pinned}
-              mix={onMenuCheckedChange((event) => set(() => (pinned = event.checked)))}
+      <menubar.Context>
+        <div mix={menubar.root()}>
+          <menu.Context open={invoicesOpen}>
+            <button mix={menubar.trigger()}>Invoices</button>
+            <div
+              mix={[
+                menu.content(),
+                onMenuOpenChange((event) => {
+                  if (!event.open && pinned && event.reason === 'sibling-open') return event.preventDefault()
+                  set(() => (invoicesOpen = event.open))
+                }),
+              ]}
             >
-              Keep open
-            </MenubarCheckboxItem>
-          </MenubarContent>
-        </MenubarMenu>
-        <MenubarMenu
-          open={reportsOpen}
-          onOpenChange={(open, details) =>
-            set(() => {
-              reportsOpen = open
-              note = details.reason === 'sibling-close-refused' ? ' Reports stayed closed: Invoices is kept open.' : ''
-            })
-          }
-        >
-          <MenubarTrigger>Reports</MenubarTrigger>
-          <MenubarContent>
-            <MenubarItem>Revenue</MenubarItem>
-            <MenubarItem>Tax</MenubarItem>
-          </MenubarContent>
-        </MenubarMenu>
-      </Menubar>
+              <button mix={menu.item()}>Drafts</button>
+              <button mix={menu.item()}>Sent</button>
+              <hr mix={menu.separator()} />
+              <button
+                mix={[
+                  menu.checkboxItem({ checked: pinned }),
+                  onMenuCheckedChange((event) => set(() => (pinned = event.checked))),
+                ]}
+              >
+                Keep open
+              </button>
+            </div>
+          </menu.Context>
+          <menu.Context open={reportsOpen}>
+            <button mix={menubar.trigger()}>Reports</button>
+            <div
+              mix={[
+                menu.content(),
+                onMenuOpenChange((event) =>
+                  set(() => {
+                    reportsOpen = event.open
+                    note =
+                      event.reason === 'sibling-close-refused' ? ' Reports stayed closed: Invoices is kept open.' : ''
+                  }),
+                ),
+              ]}
+            >
+              <button mix={menu.item()}>Revenue</button>
+              <button mix={menu.item()}>Tax</button>
+            </div>
+          </menu.Context>
+        </div>
+      </menubar.Context>
       <p mix={hintStyles} role="status">
         Open menu: {invoicesOpen ? 'Invoices' : reportsOpen ? 'Reports' : 'none'}.{note}
       </p>

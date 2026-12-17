@@ -651,7 +651,7 @@ describe('the component pages', () => {
 
   it('are found in the search by their exports', () => {
     let menubar = searchEntries.find((entry) => entry.href === href('docs/components/menubar/'))
-    assert.ok(menubar?.keywords.includes('MenubarItem'))
+    assert.ok(menubar?.keywords.includes('onMenuOpenChange'))
     let select = searchEntries.find((entry) => entry.href === href('docs/components/select/'))
     assert.ok(select?.keywords.includes('onSelectChange'))
     let dataTable = searchEntries.find((entry) => entry.href === href('docs/components/data-table/'))

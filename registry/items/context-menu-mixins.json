@@ -1,0 +1,8 @@
+{
+  "name": "context-menu-mixins",
+  "type": "registry:lib",
+  "title": "Context Menu mixins",
+  "description": "The menu.contextTrigger() mixin that the Context Menu entry exposes beside Dropdown Menu's roles: it makes the element you render open the menu of the menu.Context around it at the pointer on a right press, at the focused element with Shift+F10 or the Context Menu key, and on a held touch.",
+  "registryDependencies": ["@remixcn/anchor-position", "@remixcn/dropdown-menu"],
+  "files": [{ "path": "registry/lib/context-menu-mixins.tsx", "type": "registry:lib", "target": "@lib/context-menu-mixins.tsx" }]
+}
