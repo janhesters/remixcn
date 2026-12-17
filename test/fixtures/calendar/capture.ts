@@ -99,6 +99,20 @@ const shots: Shot[] = [
   },
   { name: 'without-javascript-light', width: desktop, colorScheme: 'light', javaScript: false, section: 'form' },
   {
+    name: 'date-picker-without-javascript-light',
+    width: desktop,
+    colorScheme: 'light',
+    javaScript: false,
+    section: 'date-picker',
+  },
+  {
+    name: 'date-picker-without-javascript-dark',
+    width: narrow,
+    colorScheme: 'dark',
+    javaScript: false,
+    section: 'date-picker',
+  },
+  {
     name: 'events-light',
     width: desktop,
     colorScheme: 'light',
