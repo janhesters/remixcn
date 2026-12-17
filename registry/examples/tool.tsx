@@ -3,138 +3,52 @@
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
 import { clientEntry, css, on } from 'remix/component'
-import type { Handle, MixValue, RemixNode } from 'remix/component'
+import type { Handle, RemixNode } from 'remix/component'
 
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
+import { tool, toolDetail, toolLabels, toolStatusWords, toolTitle, toolView } from '#remixcn/lib/tool-mixins.ts'
+import type { ToolPart, ToolVerbs, ToolViewOptions } from '#remixcn/lib/tool-mixins.ts'
 import { bubble } from '#remixcn/ui/bubble.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { codeBlock, CodeBlockContent } from '#remixcn/ui/code-block.tsx'
 import { collapsible } from '#remixcn/ui/collapsible.tsx'
 import { message } from '#remixcn/ui/message.tsx'
-import { trace, traceStatusWords } from '#remixcn/ui/trace.tsx'
-import type { TraceStatus } from '#remixcn/ui/trace.tsx'
+import { trace } from '#remixcn/ui/trace.tsx'
 
-/** The states of a tool call, with the AI SDK's names for its tool parts. */
-export const toolStates = [
-  'input-streaming',
-  'input-available',
-  'approval-requested',
-  'approval-responded',
-  'output-available',
-  'output-error',
-  'output-denied',
-] as const
+export {
+  tool,
+  toolDetail,
+  toolLabels,
+  toolStates,
+  toolStatusWords,
+  toolTitle,
+  toolVerbs,
+  toolView,
+} from '#remixcn/lib/tool-mixins.ts'
+export type {
+  ToolCodeOptions,
+  ToolDetail,
+  ToolLabels,
+  ToolOptions,
+  ToolPart,
+  ToolState,
+  ToolVerbs,
+  ToolView,
+  ToolViewOptions,
+} from '#remixcn/lib/tool-mixins.ts'
 
-export type ToolState = (typeof toolStates)[number]
-
-/** A tool call as plain data, such as one an AI SDK tool part maps to. Every text renders as text. */
-export interface ToolPart {
-  /** The call's id, such as the AI SDK's toolCallId. Key rows by it. */
-  id: string
-  state: ToolState
-  /** What the call does, in a few words, such as the command "git status --short". The title puts a verb before it. */
-  action: string
-  /** The call's input as text, such as the command or its JSON arguments. */
-  input?: string
-  /** The call's result as text, for output-available. */
-  output?: string
-  /** What went wrong, for output-error. */
-  errorText?: string
-  /** The person's answer, for approval-responded. */
-  approved?: boolean
-}
-
-/** The verb before the action in each title. Translate them, or name another kind of tool, such as "Read". */
-export interface ToolVerbs {
-  running: string
-  done: string
-  failed: string
-  denied: string
-  waiting: string
-  approval: string
-}
-
-export const toolVerbs: ToolVerbs = {
-  running: 'Running',
-  done: 'Ran',
-  failed: 'Failed to run',
-  denied: 'Denied',
-  waiting: 'Waiting to run',
-  approval: 'Waiting for approval to run',
-}
-
-/** The labels above the input and the result, shown when a row holds both. */
-export interface ToolLabels {
-  input: string
-  output: string
-  error: string
-}
-
-export const toolLabels: ToolLabels = { input: 'Input', output: 'Output', error: 'Error' }
-
-/** How a row shows a call: the line's status, the verb of its title, and the result its detail holds. */
-export interface ToolView {
-  status?: TraceStatus
-  verb: keyof ToolVerbs
-  result?: 'output' | 'error'
-}
-
-export interface ToolViewOptions {
-  /** Whether the chat still streams the message. A call without output fails once it stops, unless it's waiting. */
-  streaming?: boolean
-  /** The call runs in the browser and its output hasn't come back yet, so it waits instead of failing. */
-  waiting?: boolean
-}
-
-/**
- * Maps a call's state to how its row shows it. A pending approval and a
- * call that runs in the browser wait; a denied call is done, without a
- * status; a call without output fails once the chat stops streaming.
- */
-export function toolView(part: Pick<ToolPart, 'state' | 'approved'>, options: ToolViewOptions = {}): ToolView {
-  switch (part.state) {
-    case 'output-available':
-      return { verb: 'done', result: 'output' }
-    case 'output-error':
-      return { status: 'error', verb: 'failed', result: 'error' }
-    case 'output-denied':
-      return { verb: 'denied' }
-    case 'approval-requested':
-      return { status: 'pending', verb: 'approval' }
-    case 'approval-responded':
-      return part.approved ? { status: 'running', verb: 'running' } : { verb: 'denied' }
-    case 'input-streaming':
-    case 'input-available':
-      if (options.streaming) return { status: 'running', verb: 'running' }
-      if (options.waiting) return { status: 'pending', verb: 'waiting' }
-      return { status: 'error', verb: 'failed' }
-  }
-}
-
-export interface ToolProps extends ToolViewOptions {
-  part: ToolPart
-  /** The icon before the title. Defaults to a terminal prompt. */
-  icon?: RemixNode
-  verbs?: Partial<ToolVerbs>
-  labels?: Partial<ToolLabels>
-  /**
-   * Shows in place of the error's Code Block once the call fails, such as a
-   * StackTraceDetail of its errorText. The row keeps its button, so a
-   * reader who opened it while it ran keeps their place.
-   */
-  error?: RemixNode
-  /** Whether the row's detail starts open. It applies to a row with something to show. */
-  defaultOpen?: boolean
-  /** Opens or closes the row's detail from your state. Listen for CollapsibleChangeEvent to follow the reader. */
-  open?: boolean
-  /** Mixins for the row's element, or its line when there's nothing to show. */
-  mix?: MixValue
-}
-
-const space = (steps: number) => `calc(var(--spacing) * ${steps})`
-const detailStyles = css({ display: 'flex', flexDirection: 'column', gap: space(2) })
-const outputStyles = css({ maxHeight: '16rem' })
+// A tool call as one row of a Trace: a line while there's nothing to show,
+// and a trigger that opens its input and result once there is. You render
+// the elements inside a collapsible.Context and give them their tool and
+// collapsible roles; tool.trigger({ state }) and tool.line({ state }) give
+// them the call's status. Give the input from the start, and the row keeps
+// its trigger while the call runs, so a Trace that announces reads the
+// change from running to done.
+//
+// Render the rows in your client entry, as ToolDemo does. Before it runs,
+// and without JavaScript, they show the state they start in, and the detail
+// of a closed row stays in the page, hidden.
 
 /** A terminal prompt, the default icon of a tool call. */
 export function ToolIcon(handle: Handle<IconProps>) {
@@ -145,90 +59,81 @@ export function ToolIcon(handle: Handle<IconProps>) {
   )
 }
 
-export interface ToolCodeProps {
-  /** The text to show. It renders as text and never runs. */
-  children: string
-  /** A label above the text, such as "Input". */
-  label?: string
-  /** Draws the block in the destructive colors, for an error. */
-  failed?: boolean
+export interface ToolLineProps extends ToolViewOptions {
+  part: Pick<ToolPart, 'state' | 'action' | 'approved'>
+  /** The icon before the title. Defaults to a terminal prompt. */
+  icon?: RemixNode
+  verbs?: Partial<ToolVerbs>
 }
 
-/** A call's input, result or error in a small Code Block that wraps long lines and scrolls past 16rem. */
-export function ToolCode(handle: Handle<ToolCodeProps>) {
+/**
+ * A call's line, inside its trigger or alone: the icon, the verb and the
+ * action, such as "Ran git status --short", and the hidden status words,
+ * on `tool.line()` with the call's state, which colors and shimmers it.
+ */
+export function ToolLine(handle: Handle<ToolLineProps>) {
   return () => {
-    let { children, label, failed } = handle.props
+    let { part, streaming, waiting, icon, verbs } = handle.props
+    let view = toolView(part, { streaming, waiting })
 
     return (
-      <div mix={codeBlock({ variant: failed ? 'destructive' : 'default', size: 'sm' })}>
-        {label ? (
-          <div mix={codeBlock.header()}>
-            <span mix={codeBlock.title()}>{label}</span>
-          </div>
-        ) : null}
-        <CodeBlockContent wrap mix={outputStyles}>
-          {children}
-        </CodeBlockContent>
-      </div>
+      <span mix={tool.line({ state: part.state, approved: part.approved, streaming, waiting })}>
+        <span mix={trace.icon()}>{icon ?? <ToolIcon />}</span>
+        <span mix={trace.title()}>{toolTitle(part, view, verbs)}</span>
+        <span mix={trace.status()}>{toolStatusWords(view)}</span>
+      </span>
     )
   }
 }
 
-/** The text a row's detail holds: the input, then the result or the error. */
-function detailOf(part: ToolPart, view: ToolView) {
-  let input = part.input ? part.input : undefined
-  let result =
-    view.result === 'output'
-      ? part.output || undefined
-      : view.result === 'error'
-        ? part.errorText || undefined
-        : undefined
-  return { input, result }
+// The examples. Their rows open and close, so each is a client entry with
+// no props. Before the browser runs one, it shows the rows as they start.
+
+interface RowProps extends ToolViewOptions {
+  part: ToolPart
 }
 
-/**
- * One tool call as a row of a Trace: a line while there's nothing to show,
- * and a row that opens its input and result once there is. Give the input
- * from the start, and the row keeps its shape while it runs, so an
- * announcing Trace reads the change from running to done. It renders on the
- * server; its row opens once it runs in the browser inside your client entry.
- */
-export function Tool(handle: Handle<ToolProps>) {
+/** One call from its data: the line alone while there's nothing to show, then a row that opens to its detail. */
+function Row(handle: Handle<RowProps>) {
   return () => {
-    let { part, streaming, waiting, icon, verbs, labels, error, defaultOpen, open, mix } = handle.props
+    let { part, streaming, waiting } = handle.props
     let view = toolView(part, { streaming, waiting })
-    let words = { ...toolVerbs, ...verbs }
-    let names = { ...toolLabels, ...labels }
-    let { input, result } = detailOf(part, view)
-    let shown = view.result === 'error' && error !== undefined && error !== null ? error : undefined
+    let { input, result, failed } = toolDetail(part, view)
+    let both = input !== undefined && result !== undefined
+    let line = <ToolLine part={part} streaming={streaming} waiting={waiting} />
 
-    let plain = input === undefined && result === undefined && shown === undefined
-    let line = (
-      <span data-tool-state={part.state} mix={[trace.line({ status: view.status }), plain ? mix : undefined]}>
-        <span mix={trace.icon()}>{icon ?? <ToolIcon />}</span>
-        <span mix={trace.title()}>
-          {words[view.verb]} {part.action}
-        </span>
-        <span mix={trace.status()}>{traceStatusWords(view.status)}</span>
-      </span>
-    )
-    if (plain) return line
+    if (input === undefined && result === undefined) return line
 
-    let both = input !== undefined && (result !== undefined || shown !== undefined)
-    let failed = view.result === 'error'
+    let state = { state: part.state, approved: part.approved, streaming, waiting }
 
     return (
-      <collapsible.Context open={open} defaultOpen={defaultOpen}>
-        <div mix={mix}>
-          <button mix={[trace.trigger(), collapsible.trigger()]}>{line}</button>
-          <div mix={[trace.content(), detailStyles, collapsible.panel()]}>
-            {input === undefined ? null : <ToolCode label={both ? names.input : undefined}>{input}</ToolCode>}
-            {shown !== undefined ? (
-              shown
-            ) : result === undefined ? null : (
-              <ToolCode label={both ? (failed ? names.error : names.output) : undefined} failed={failed}>
-                {result}
-              </ToolCode>
+      <collapsible.Context>
+        <div mix={trace()}>
+          <button mix={[tool.trigger(state), collapsible.trigger()]}>{line}</button>
+          <div mix={[tool.content(), collapsible.panel()]}>
+            {input === undefined ? null : (
+              <div mix={tool.code()}>
+                {both ? (
+                  <div mix={codeBlock.header()}>
+                    <span mix={codeBlock.title()}>{toolLabels.input}</span>
+                  </div>
+                ) : null}
+                <CodeBlockContent wrap mix={tool.text()}>
+                  {input}
+                </CodeBlockContent>
+              </div>
+            )}
+            {result === undefined ? null : (
+              <div mix={tool.code({ failed })}>
+                {both ? (
+                  <div mix={codeBlock.header()}>
+                    <span mix={codeBlock.title()}>{failed ? toolLabels.error : toolLabels.output}</span>
+                  </div>
+                ) : null}
+                <CodeBlockContent wrap mix={tool.text()}>
+                  {result}
+                </CodeBlockContent>
+              </div>
             )}
           </div>
         </div>
@@ -237,9 +142,7 @@ export function Tool(handle: Handle<ToolProps>) {
   }
 }
 
-// The examples. Their rows open and close, so each is a client entry with
-// no props. Before the browser runs one, it shows the rows as they start.
-
+const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const widthStyles = css({ width: '100%', maxWidth: '24rem' })
 const chatStyles = css({
   display: 'flex',
@@ -259,7 +162,7 @@ const replayStyles = css({ marginBlockStart: 'auto', alignSelf: 'flex-start' })
 export const ToolStates = clientEntry(import.meta.url, function ToolStates() {
   return () => (
     <div mix={[trace(), widthStyles]}>
-      <Tool
+      <Row
         part={{
           id: 'status',
           state: 'output-available',
@@ -267,7 +170,7 @@ export const ToolStates = clientEntry(import.meta.url, function ToolStates() {
           output: ' M app/routes/invoices.tsx\n M app/ui/public/invoice-row.tsx',
         }}
       />
-      <Tool
+      <Row
         part={{
           id: 'dev',
           state: 'output-error',
@@ -275,29 +178,51 @@ export const ToolStates = clientEntry(import.meta.url, function ToolStates() {
           errorText: 'Command timed out after 120 seconds.',
         }}
       />
-      <Tool part={{ id: 'clean', state: 'output-denied', action: 'rm -rf dist' }} />
-      <Tool part={{ id: 'test', state: 'input-available', action: 'bun run test' }} streaming />
-      <Tool part={{ id: 'deploy', state: 'approval-requested', action: 'bun run deploy:preview' }} />
-      <Tool part={{ id: 'format', state: 'input-available', action: 'bun run format' }} waiting />
+      <Row part={{ id: 'clean', state: 'output-denied', action: 'rm -rf dist' }} />
+      <Row part={{ id: 'test', state: 'input-available', action: 'bun run test' }} streaming />
+      <Row part={{ id: 'deploy', state: 'approval-requested', action: 'bun run deploy:preview' }} />
+      <Row part={{ id: 'format', state: 'input-available', action: 'bun run format' }} waiting />
     </div>
   )
 })
 
-/** A call with its input and result in one row, open from the start. */
+/**
+ * A call with its input and result in one row, open from the start, with
+ * each element and its roles written out.
+ */
 export const ToolInputOutput = clientEntry(import.meta.url, function ToolInputOutput() {
   return () => (
     <div mix={[trace(), widthStyles]}>
-      <Tool
-        defaultOpen
-        part={{
-          id: 'lookup',
-          state: 'output-available',
-          action: 'lookupInvoice',
-          input: '{\n  "number": "2026-114"\n}',
-          output: '{\n  "number": "2026-114",\n  "status": "open",\n  "total": "1,240.00 CHF"\n}',
-        }}
-        verbs={{ done: 'Called' }}
-      />
+      <collapsible.Context defaultOpen>
+        <div mix={trace()}>
+          <button mix={[tool.trigger({ state: 'output-available' }), collapsible.trigger()]}>
+            <span mix={tool.line({ state: 'output-available' })}>
+              <span mix={trace.icon()}>
+                <ToolIcon />
+              </span>
+              <span mix={trace.title()}>Called lookupInvoice</span>
+            </span>
+          </button>
+          <div mix={[tool.content(), collapsible.panel()]}>
+            <div mix={tool.code()}>
+              <div mix={codeBlock.header()}>
+                <span mix={codeBlock.title()}>Input</span>
+              </div>
+              <CodeBlockContent wrap mix={tool.text()}>
+                {'{\n  "number": "2026-114"\n}'}
+              </CodeBlockContent>
+            </div>
+            <div mix={tool.code()}>
+              <div mix={codeBlock.header()}>
+                <span mix={codeBlock.title()}>Output</span>
+              </div>
+              <CodeBlockContent wrap mix={tool.text()}>
+                {'{\n  "number": "2026-114",\n  "status": "open",\n  "total": "1,240.00 CHF"\n}'}
+              </CodeBlockContent>
+            </div>
+          </div>
+        </div>
+      </collapsible.Context>
     </div>
   )
 })
@@ -390,7 +315,7 @@ export const ToolDemo = clientEntry(import.meta.url, function ToolDemo(handle: H
             <div mix={[message.content(), answerStyles]}>
               <div mix={trace({ announce: true })}>
                 {demoCalls.slice(0, started).map((call, index) => (
-                  <Tool key={call.id} part={partAt(index)} streaming={busy} />
+                  <Row key={call.id} part={partAt(index)} streaming={busy} />
                 ))}
               </div>
               {answered ? <p>{demoAnswer}</p> : null}

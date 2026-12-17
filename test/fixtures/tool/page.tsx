@@ -8,8 +8,10 @@ import type { ImportMapData } from 'remix/component/server'
 
 import { Confirmation, ConfirmationDemo, ConfirmationStates } from '../../../registry/examples/confirmation.tsx'
 import { StackTrace, StackTraceDemo, StackTraceFrames } from '../../../registry/examples/stack-trace.tsx'
-import { Tool, ToolDemo, ToolInputOutput, ToolStates } from '../../../registry/examples/tool.tsx'
+import { tool, ToolDemo, ToolInputOutput, ToolLine, ToolStates } from '../../../registry/examples/tool.tsx'
 import { DecisionLog, StackTraceLong } from './islands.tsx'
+import { CodeBlockContent } from '#remixcn/ui/code-block.tsx'
+import { collapsible } from '#remixcn/ui/collapsible.tsx'
 import { trace } from '#remixcn/ui/trace.tsx'
 
 interface ScriptEntry {
@@ -175,11 +177,35 @@ function ServerOnly() {
   return () => (
     <div mix={serverOnlyStyles}>
       <div mix={trace()}>
-        <Tool part={{ id: 'build', state: 'input-available', action: 'bun run build' }} streaming />
-        <Tool
-          defaultOpen
-          part={{ id: 'node', state: 'output-available', action: 'node --version', output: 'v24.18.0' }}
-        />
+        <ToolLine part={{ state: 'input-available', action: 'bun run build' }} streaming />
+        <collapsible.Context defaultOpen>
+          <div mix={trace()}>
+            <button data-server-done mix={[tool.trigger({ state: 'output-available' }), collapsible.trigger()]}>
+              <ToolLine part={{ state: 'output-available', action: 'node --version' }} />
+            </button>
+            <div mix={[tool.content(), collapsible.panel()]}>
+              <div mix={tool.code()}>
+                <CodeBlockContent wrap mix={tool.text()}>
+                  v24.18.0
+                </CodeBlockContent>
+              </div>
+            </div>
+          </div>
+        </collapsible.Context>
+        <collapsible.Context>
+          <div mix={trace()}>
+            <button data-server-failed mix={[tool.trigger({ state: 'output-error' }), collapsible.trigger()]}>
+              search_web
+            </button>
+            <div mix={[tool.content(), collapsible.panel()]}>
+              <div mix={tool.code({ failed: true })}>
+                <CodeBlockContent wrap mix={tool.text()}>
+                  rate limited
+                </CodeBlockContent>
+              </div>
+            </div>
+          </div>
+        </collapsible.Context>
         <StackTrace stack={'TypeError: total is undefined\n    at formatInvoice (app/lib/billing.ts:42:31)'} />
       </div>
       <Confirmation approvalId="server-only" title="Run rm -rf dist?" />

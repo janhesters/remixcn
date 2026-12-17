@@ -64,11 +64,14 @@ function focusedText(page: Page) {
 /** The states the server renders, which hydration must keep: each row, each button, and each question. */
 function states(page: Page) {
   return page
-    .locator('[data-slot="trace-line"], [data-slot="trace-trigger"], [data-slot="trace-content"], [data-confirmation]')
+    .locator(
+      '[data-tool-state], [data-slot="trace-line"], [data-slot="tool-trigger"], [data-slot="trace-trigger"], [data-slot="tool-content"], [data-slot="trace-content"], [data-confirmation]',
+    )
     .evaluateAll((nodes) =>
       nodes.map((node) =>
         [
           node.getAttribute('data-slot'),
+          node.getAttribute('data-tool-state'),
           node.getAttribute('data-status'),
           node.getAttribute('data-confirmation'),
           node.getAttribute('aria-expanded'),
@@ -104,6 +107,25 @@ describe('Tool, Confirmation and Stack Trace examples', () => {
     ]) {
       await tools.getByText(title, { exact: true }).waitFor()
     }
+    // Each line and trigger carries its call's state and status, and a closed row's detail is in the page, hidden.
+    let called = (selector: string) =>
+      tools
+        .locator(selector)
+        .evaluateAll((nodes) =>
+          nodes.map((node) => `${node.getAttribute('data-tool-state')} ${node.getAttribute('data-status')}`),
+        )
+    assert.deepEqual(await called('[data-slot="tool-trigger"]'), ['output-available null', 'output-error error'])
+    assert.deepEqual(await called('[data-slot="trace-line"][data-tool-state]'), [
+      'output-available null',
+      'output-error error',
+      'output-denied null',
+      'input-available running',
+      'approval-requested pending',
+      'input-available pending',
+    ])
+    let detail = tools.getByText('Command timed out after 120 seconds.')
+    assert.equal(await detail.count(), 1)
+    assert.equal(await detail.isVisible(), false)
     let frames = staticPage.locator('[data-example="Frames"]')
     await frames.getByRole('link', { name: 'formatInvoice in app/lib/billing.ts:42' }).waitFor()
     let question = staticPage.locator('[data-example="Confirmation states"]')
@@ -141,6 +163,28 @@ describe('Tool, Confirmation and Stack Trace examples', () => {
     await called.focus()
     await page.keyboard.press('Tab')
     assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('data-slot')), 'code-block-content')
+  })
+
+  it("keep a failed call's color on a trigger with its own text while the pointer is over it", async (t) => {
+    let { page } = await open(t)
+    let color = (locator: ReturnType<Page['locator']>) => locator.evaluate((node) => getComputedStyle(node).color)
+    let done = page.locator('[data-server-done]')
+    let failed = page.locator('[data-server-failed]')
+    let destructive = await page.evaluate(() => {
+      let probe = document.body.appendChild(document.createElement('span'))
+      probe.style.color = 'var(--destructive)'
+      let value = getComputedStyle(probe).color
+      probe.remove()
+      return value
+    })
+
+    let doneAtRest = await color(done)
+    await done.hover()
+    assert.notEqual(await color(done), doneAtRest, 'a done call brightens under the pointer')
+
+    assert.equal(await color(failed), destructive)
+    await failed.hover()
+    assert.equal(await color(failed), destructive)
   })
 
   it('play the tool demo with an announcement per finished call, and play it again', async (t) => {

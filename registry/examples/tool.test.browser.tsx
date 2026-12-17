@@ -4,10 +4,12 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
+import { CodeBlockContent } from '#remixcn/ui/code-block.tsx'
+import { collapsible } from '#remixcn/ui/collapsible.tsx'
 import { trace } from '#remixcn/ui/trace.tsx'
 
 import { parseStack, StackTrace, StackTraceDetail } from './stack-trace.tsx'
-import { Tool } from './tool.tsx'
+import { tool, toolDetail, ToolLine, toolView } from './tool.tsx'
 import type { ToolPart } from './tool.tsx'
 
 function mount(t: TestContext, node: RemixNode) {
@@ -26,59 +28,7 @@ function trigger(root: ParentNode, name: string) {
   return found
 }
 
-/** Waits for a list's announcement: its lines batch in a microtask, and the live region writes in a task. */
-function spoken() {
-  return new Promise((resolve) => setTimeout(() => setTimeout(resolve)))
-}
-
-describe('Tool in the browser', () => {
-  it('opens a row to its input and result, and keeps it in place while the call goes from running to done', async (t) => {
-    let set: (part: ToolPart) => void = () => {}
-    let added: string[] = []
-
-    function Call(handle: Handle) {
-      let part: ToolPart = { id: 'a', state: 'input-available', action: 'node --version', input: 'node --version' }
-      set = (next) => {
-        part = next
-        void handle.update()
-      }
-      return () => (
-        <div mix={trace({ announce: true })}>
-          <Tool part={part} streaming={part.state === 'input-available'} />
-        </div>
-      )
-    }
-    let { container, act } = mount(t, <Call />)
-    let status = container.querySelector('[role="status"]') as HTMLElement
-    new MutationObserver(() => {
-      if (status.textContent) added.push(status.textContent)
-    }).observe(status, { childList: true, characterData: true, subtree: true })
-
-    let row = trigger(container, 'Running node --version')
-    await act(() => row.click())
-    assert.equal(row.getAttribute('aria-expanded'), 'true')
-    assert.ok(container.textContent?.includes('node --version'))
-
-    await act(() =>
-      set({
-        id: 'a',
-        state: 'output-available',
-        action: 'node --version',
-        input: 'node --version',
-        output: 'v24.18.0',
-      }),
-    )
-    await act(() => spoken())
-
-    assert.equal(trigger(container, 'Ran node --version'), row, 'the same button stays, with its focus and state')
-    assert.equal(row.getAttribute('aria-expanded'), 'true')
-    assert.deepEqual(
-      [...container.querySelectorAll('[data-slot="code-block-title"]')].map((node) => node.textContent),
-      ['Input', 'Output'],
-    )
-    assert.deepEqual(added, ['Ran node --version'])
-  })
-
+describe('Tool rows in the browser', () => {
   it('keeps the focused, open row when the call fails and its stack takes the place of the error', async (t) => {
     let set: (part: ToolPart) => void = () => {}
     let stack = 'TypeError: x is undefined\n    at seedUsers (db/seed.ts:27:34)'
@@ -89,15 +39,29 @@ describe('Tool in the browser', () => {
         part = next
         void handle.update()
       }
-      return () => (
-        <div mix={trace()}>
-          <Tool
-            part={part}
-            streaming={part.state === 'input-available'}
-            error={<StackTraceDetail stack={part.errorText ?? ''} />}
-          />
-        </div>
-      )
+      return () => {
+        let streaming = part.state === 'input-available'
+        let { input, result, failed } = toolDetail(part, toolView(part, { streaming }))
+        return (
+          <div mix={trace()}>
+            <collapsible.Context>
+              <div mix={trace()}>
+                <button mix={[tool.trigger({ state: part.state, streaming }), collapsible.trigger()]}>
+                  <ToolLine part={part} streaming={streaming} />
+                </button>
+                <div mix={[tool.content(), collapsible.panel()]}>
+                  <div mix={tool.code()}>
+                    <CodeBlockContent wrap mix={tool.text()}>
+                      {input ?? ''}
+                    </CodeBlockContent>
+                  </div>
+                  {failed && result !== undefined ? <StackTraceDetail stack={result} /> : null}
+                </div>
+              </div>
+            </collapsible.Context>
+          </div>
+        )
+      }
     }
     let { container, act } = mount(t, <Call />)
 
