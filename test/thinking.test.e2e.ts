@@ -50,10 +50,10 @@ function focusedText(page: Page) {
   return page.evaluate(() => document.activeElement?.textContent?.replace(/\s+/g, ' ').trim())
 }
 
-/** Each line's spoken text and each trigger's state, as the server renders them and hydration must keep them. */
+/** Each row's status, each line's spoken text and each trigger's state, as the server renders them and hydration must keep them. */
 function states(page: Page) {
   return page
-    .locator('[data-slot="trace-line"], [aria-expanded]')
+    .locator('[data-slot="trace"][data-status], [data-slot="trace-line"], [aria-expanded]')
     .evaluateAll((nodes) =>
       nodes.map((node) =>
         [
@@ -307,6 +307,17 @@ describe('Chain of Thought, Reasoning and Plan examples', () => {
     await summary.click()
     assert.equal(await summary.getAttribute('aria-expanded'), 'false')
     assert.equal(staticPage.url(), `${server.baseUrl}/`)
+    // The closed summary's steps are in the page, hidden, and an open one's link step works.
+    let closed = staticPage.locator('[data-example="Chain of thought: collapsed"] ol')
+    assert.equal(await closed.locator('> li').count(), 5)
+    assert.equal(await closed.isVisible(), false)
+    assert.equal(
+      await staticPage
+        .locator('[data-example="Chain of thought: finished"]')
+        .getByRole('link', { name: 'Read the image optimization docs', exact: true })
+        .getAttribute('href'),
+      'https://nextjs.org/docs/app/api-reference/components/image',
+    )
 
     // A closed plan's steps are in the server's page, hidden.
     let closedSteps = staticPage.locator('[data-example="Plan: collapsed"] [data-plan-step]')
@@ -361,7 +372,7 @@ describe('Chain of Thought, Reasoning and Plan examples', () => {
 
     let [iconBox, titleBox] = await Promise.all([icon.boundingBox(), title.boundingBox()])
     assert.ok(iconBox!.x > titleBox!.x, 'the icon sits to the right of the title')
-    let link = rtl.locator('[data-slot="chain-of-thought-step-link"] [data-slot="trace-icon"]').last()
+    let link = rtl.locator('li > a [data-slot="trace-icon"]').last()
     assert.equal(await link.evaluate((element) => getComputedStyle(element).transform), 'matrix(-1, 0, 0, 1, 0, 0)')
   })
 

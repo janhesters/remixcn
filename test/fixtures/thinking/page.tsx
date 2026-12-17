@@ -7,16 +7,13 @@ import { ImportMap } from 'remix/component/server'
 import type { ImportMapData } from 'remix/component/server'
 
 import {
-  ChainOfThought,
+  chainOfThought,
   ChainOfThoughtCollapsed,
-  ChainOfThoughtContent,
   ChainOfThoughtDemo,
   ChainOfThoughtEmpty,
   ChainOfThoughtFailed,
   ChainOfThoughtFinished,
-  ChainOfThoughtHeader,
   ChainOfThoughtInProgress,
-  ChainOfThoughtStep,
 } from '../../../registry/examples/chain-of-thought.tsx'
 import {
   PlanCollapsed,
@@ -204,13 +201,24 @@ function ThemePanel(handle: Handle<{ theme: 'light' | 'dark' }>) {
 function ServerOnly() {
   return () => (
     <div mix={trace()}>
-      <ChainOfThought defaultOpen>
-        <ChainOfThoughtHeader>Researched in 2 steps</ChainOfThoughtHeader>
-        <ChainOfThoughtContent>
-          <ChainOfThoughtStep label="Read the build log for dpl_8Kx2" />
-          <ChainOfThoughtStep label="Searched the code for cacheKey">app.config.ts</ChainOfThoughtStep>
-        </ChainOfThoughtContent>
-      </ChainOfThought>
+      <collapsible.Context defaultOpen>
+        <div mix={chainOfThought()}>
+          <button mix={[chainOfThought.header(), collapsible.trigger()]}>Researched in 2 steps</button>
+          <ol mix={[chainOfThought.content(), collapsible.panel()]}>
+            <li mix={chainOfThought.step({ status: 'done' })}>
+              <span mix={trace.line()}>
+                <span mix={trace.title()}>Read the build log for dpl_8Kx2</span>
+              </span>
+            </li>
+            <li mix={chainOfThought.step({ status: 'done' })}>
+              <collapsible.Context>
+                <button mix={[trace.trigger(), collapsible.trigger()]}>Searched the code for cacheKey</button>
+                <div mix={[trace.content(), collapsible.panel()]}>app.config.ts</div>
+              </collapsible.Context>
+            </li>
+          </ol>
+        </div>
+      </collapsible.Context>
       <Reasoning duration={4}>
         <ReasoningTrigger />
         <ReasoningContent>The cache key includes the commit hash.</ReasoningContent>

@@ -31,6 +31,7 @@ import { categoryCommand, chartPath, copiedChart } from '../apps/docs/app/conten
 import { usage as messageUsage } from '../apps/docs/app/content/ai-elements/ai-message.tsx'
 import { usage as checkpointUsage } from '../apps/docs/app/content/ai-elements/checkpoint.tsx'
 import { usage as confirmationUsage } from '../apps/docs/app/content/ai-elements/confirmation.tsx'
+import { usage as chainOfThoughtUsage } from '../apps/docs/app/content/ai-elements/chain-of-thought.tsx'
 import { usage as contextUsage } from '../apps/docs/app/content/ai-elements/context.tsx'
 import { usage as citationUsage } from '../apps/docs/app/content/ai-elements/inline-citation.tsx'
 import { usage as modelSelectorUsage } from '../apps/docs/app/content/ai-elements/model-selector.tsx'
@@ -1164,7 +1165,9 @@ describe('the packed remixcn executable', () => {
           'components/ui/collapsible.tsx',
           'components/ui/spinner.tsx',
           'components/ui/trace.tsx',
+          'lib/chain-of-thought-mixins.ts',
           'lib/plan-mixins.ts',
+          'lib/trace-mixins.tsx',
         ]
         for (let file of files) assert.ok(added.stdout.includes(`app/ui/public/${file}`), added.stdout)
         assert.match(readFileSync(join(app, 'app/ui/public/components/plan.tsx'), 'utf8'), /from '\.\/ui\/trace\.tsx'/)
@@ -1202,7 +1205,26 @@ describe('the packed remixcn executable', () => {
             '',
           ].join('\n'),
         )
+        assert.equal(guideUsage('chain-of-thought'), withoutInstallNote(chainOfThoughtUsage))
+        writeFileSync(join(app, 'app/ui/public/research.tsx'), installedUsage(chainOfThoughtUsage))
+        writeFileSync(
+          join(app, 'app/actions/render-research.tsx'),
+          [
+            "import { renderToString } from 'remix/component/server'",
+            '',
+            "import { Research } from '../ui/public/research.tsx'",
+            '',
+            "let steps = [{ id: 'log', label: 'Reading the build log', status: 'running' as const }]",
+            'process.stdout.write(await renderToString(<Research running steps={steps} />))',
+            '',
+          ].join('\n'),
+        )
         typecheck(app)
+
+        let research = await runNode(['--import', 'remix/node-tsx', 'app/actions/render-research.tsx'], app)
+        assert.equal(research.status, 0, research.stderr)
+        assert.match(research.stdout, /<button [^>]*aria-expanded="true"[^>]*>Researching</)
+        assert.match(research.stdout, /<li [^>]*data-status="running"[^>]*>.*Reading the build log.*\(in progress\)/)
 
         let rendered = await runNode(['--import', 'remix/node-tsx', 'app/actions/render-thinking.tsx'], app)
         assert.equal(rendered.status, 0, rendered.stderr)

@@ -1,0 +1,8 @@
+{
+  "name": "chain-of-thought-mixins",
+  "type": "registry:lib",
+  "title": "Chain of Thought mixins",
+  "description": "The chainOfThought mixins that Chain of Thought exposes: a summary's header and list of steps on Trace, each step's status, and the look of search results and images, on the elements you render.",
+  "registryDependencies": ["@remixcn/badge", "@remixcn/trace-mixins"],
+  "files": [{ "path": "registry/lib/chain-of-thought-mixins.ts", "type": "registry:lib", "target": "@lib/chain-of-thought-mixins.ts" }]
+}

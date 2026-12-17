@@ -1,0 +1,3 @@
+| RemixCN file | Upstream | What changed |
+| --- | --- | --- |
+| `registry/lib/chain-of-thought-mixins.ts` | At the shadcn/ui commit: `apps/v4/content/docs/ai-elements/base/chain-of-thought.mdx`, with its migration prompt's parts, and `apps/v4/examples/base/chain-of-thought-demo.tsx` | The parts the page names as mixins on the elements you render, beside Collapsible's and Trace's roles (#1236): `chainOfThought()` for the summary, `header()`, `content()` on the list of steps, `step()`, `searchResults()`, `searchResult()` on RemixCN's Badge, and `image()` with its frame and caption. Steps take Trace's statuses and `done`, which Trace marks by leaving the status out. The steps are one `<ol>` that is the panel itself, in place of a Trace inside the content. |
