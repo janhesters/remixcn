@@ -36,6 +36,7 @@ import { usage as promptInputUsage } from '../apps/docs/app/content/ai-elements/
 import { usage as queueUsage } from '../apps/docs/app/content/ai-elements/queue.tsx'
 import { usage as sourcesUsage } from '../apps/docs/app/content/ai-elements/sources.tsx'
 import { usage as taskUsage } from '../apps/docs/app/content/ai-elements/task.tsx'
+import { usage as toolUsage } from '../apps/docs/app/content/ai-elements/tool.tsx'
 import { usage as formUsage } from '../apps/docs/app/content/components/form.tsx'
 import { snippets as formsGuide } from '../apps/docs/app/content/forms.tsx'
 import { mixinRows, snippets as mixinsGuide } from '../apps/docs/app/content/mixins.tsx'
@@ -707,11 +708,12 @@ describe('the packed remixcn executable', () => {
         for (let pattern of ['tool', 'confirmation', 'stack-trace']) {
           assert.ok(files.includes(`components/${pattern}.tsx`), files.join('\n'))
         }
+        assert.ok(files.includes('lib/tool-mixins.ts'), files.join('\n'))
         // Each installed file imports only Remix's component package and other installed files.
         assert.deepEqual(foreignImports(installed, files), [])
         assert.match(
           readFileSync(join(installed, 'components/confirmation.tsx'), 'utf8'),
-          /import \{ Tool, ToolIcon \} from '\.\/tool\.tsx'/,
+          /import \{ ToolIcon, ToolLine \} from '\.\/tool\.tsx'/,
         )
 
         mkdirSync(join(app, 'app/actions'), { recursive: true })
@@ -729,7 +731,38 @@ describe('the packed remixcn executable', () => {
             '',
           ].join('\n'),
         )
+        // The page's and the guide's usage: a call with nothing to show, one that runs and one that failed.
+        assert.equal(guideUsage('tool'), withoutInstallNote(toolUsage))
+        writeFileSync(join(app, 'app/ui/public/tool-calls.tsx'), installedUsage(toolUsage))
+        writeFileSync(
+          join(app, 'app/actions/render-tool.tsx'),
+          [
+            "import { renderToString } from 'remix/component/server'",
+            '',
+            "import { ToolCalls } from '../ui/public/tool-calls.tsx'",
+            '',
+            'let calls = [',
+            "  { id: 'a', state: 'output-denied' as const, action: 'rm -rf dist' },",
+            "  { id: 'b', state: 'input-available' as const, action: 'ls', input: 'ls' },",
+            "  { id: 'c', state: 'output-error' as const, action: 'pnpm -v', input: 'pnpm -v', errorText: 'not found' },",
+            ']',
+            'process.stdout.write(await renderToString(<ToolCalls calls={calls} streaming />))',
+            '',
+          ].join('\n'),
+        )
         typecheck(app)
+
+        let calls = await runNode(['--import', 'remix/node-tsx', 'app/actions/render-tool.tsx'], app)
+        assert.equal(calls.status, 0, calls.stderr)
+        assert.match(calls.stdout, /Denied rm -rf dist/)
+        assert.match(
+          calls.stdout,
+          /data-tool-state="input-available"[^>]*data-status="running"|data-status="running"[^>]*data-tool-state="input-available"/,
+        )
+        assert.match(calls.stdout, /Running ls/)
+        assert.match(calls.stdout, /Failed to run pnpm -v/)
+        assert.match(calls.stdout, /data-variant="destructive"/)
+        assert.equal(calls.stdout.match(/aria-expanded="false"/g)?.length, 2)
 
         let rendered = await runNode(['--import', 'remix/node-tsx', 'app/actions/render.tsx'], app)
         assert.equal(rendered.status, 0, rendered.stderr)
