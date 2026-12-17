@@ -210,6 +210,43 @@ describe('followScroll', () => {
     assert.ok(end(element) - element.scrollTop >= 40)
   })
 
+  it('leaves a reader in place when chunks land before the event of their scroll, unless a listener cancels it', async (t) => {
+    for (let canceled of [false, true]) {
+      let log: Log[] = []
+      let { element, follower } = await setup(t, {}, { log, veto: () => canceled })
+      let last = element.querySelector('#last')!
+      last.append('First chunk\n')
+      last.setAttribute('style', 'height: 60px')
+      // The observer follows in a microtask, and the reader scrolls before the event of that jump too.
+      await Promise.resolve()
+      assert.equal(element.scrollTop, end(element))
+      let place = element.scrollTop - 30
+      element.scrollTop = place
+      last.append('Second chunk\n')
+      last.setAttribute('style', 'height: 120px')
+      await frames()
+
+      assert.equal(follower.following, canceled)
+      assert.equal(element.scrollTop, canceled ? end(element) : place)
+      assert.deepEqual(log, [{ following: false, cause: 'reader' }])
+    }
+  })
+
+  it('keeps following content that shrinks, which lowers scrollTop without a reader', async (t) => {
+    let log: Log[] = []
+    let { element, follower } = await setup(t, {}, { log })
+    let last = element.querySelector('#last')!
+    for (let height of [200, 20, 160]) {
+      last.textContent = `${height}px`
+      last.setAttribute('style', `height: ${height}px`)
+      await Promise.resolve()
+      assert.equal(element.scrollTop, end(element))
+    }
+    await frames()
+    assert.equal(follower.following, true)
+    assert.deepEqual(log, [])
+  })
+
   it('follows text streamed into one text node of a surface whose size stays', async (t) => {
     let follower = createScrollFollow()
     let log = document.createElement('pre')

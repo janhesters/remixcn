@@ -56,6 +56,23 @@ describe('trace()', () => {
     assert.equal(text(html), 'Searching the webRead example.com')
   })
 
+  it('renders a status on a trigger that holds the parts of a line, and none when it sets none', async () => {
+    let html = await renderToString(
+      <collapsible.Context>
+        <button mix={[trace.trigger({ status: 'error' }), collapsible.trigger()]}>
+          <span mix={trace.title()}>pnpm lint exited with code 1</span>
+        </button>
+        <button mix={[trace.trigger(), collapsible.trigger()]}>
+          <span mix={trace.title()}>Ran pnpm install</span>
+        </button>
+      </collapsible.Context>,
+    )
+
+    let [failed, done] = slots(html, 'trace-trigger')
+    assert.equal(failed.get('data-status'), 'error')
+    assert.equal(done.has('data-status'), false)
+  })
+
   it('marks a status on the line, and says it in the hidden words after the title', async () => {
     for (let status of traceStatuses) {
       let html = await renderToString(

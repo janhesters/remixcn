@@ -2,7 +2,14 @@
   "name": "terminal",
   "type": "registry:component",
   "title": "Terminal",
-  "description": "A command an agent runs as a Trace row: running, exited and failed states, and its output in a Code Block that follows new lines until the reader scrolls back.",
-  "registryDependencies": ["@remixcn/button", "@remixcn/code-block", "@remixcn/collapsible", "@remixcn/icons", "@remixcn/trace"],
+  "description": "A command an agent runs as a Trace row: terminal mixins for its trigger with running, exited and failed states, and its output in a Code Block that follows new lines until the reader scrolls back, on the elements you render.",
+  "registryDependencies": [
+    "@remixcn/button",
+    "@remixcn/code-block",
+    "@remixcn/collapsible",
+    "@remixcn/icons",
+    "@remixcn/terminal-mixins",
+    "@remixcn/trace"
+  ],
   "files": [{ "path": "registry/examples/terminal.tsx", "type": "registry:component", "target": "@components/terminal.tsx" }]
 }

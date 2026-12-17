@@ -1,14 +1,10 @@
-import type { Handle, RemixNode } from 'remix/component'
+import type { RemixNode } from 'remix/component'
 import { render } from 'remix/component/test'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
-import { onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
-import { trace } from '#remixcn/ui/trace.tsx'
-
-import { Terminal, TerminalDemo, TerminalOutput } from './terminal.tsx'
-import type { TerminalProps } from './terminal.tsx'
+import { TerminalDemo, TerminalStates } from './terminal.tsx'
 
 // Browser tests run without theme.css, so the container sets the tokens the
 // parts measure. Without --duration-normal, panels move in 0s, as with
@@ -33,301 +29,74 @@ function mount(t: TestContext, node: RemixNode) {
   return { ...result, cleanup: () => cleanup() }
 }
 
-/** A part whose props the test changes, as an owner's render would. */
-function controlled<P extends object>(initial: P, view: (props: P) => RemixNode) {
-  let props = initial
-  let owner: Handle | undefined
-
-  function Owner(handle: Handle) {
-    owner = handle
-    return () => view(props)
-  }
-
-  return {
-    node: <Owner />,
-    async set(next: Partial<P>) {
-      props = { ...props, ...next }
-      await owner?.update()
-    },
-  }
-}
-
 function nextFrame() {
   return new Promise((resolve) => requestAnimationFrame(resolve))
 }
 
-function trigger(root: ParentNode) {
-  return root.querySelector('[data-slot="trace-trigger"]') as HTMLButtonElement
+/** Lets a closing panel finish and render once more. */
+async function settle(act: (fn: () => unknown) => Promise<void>) {
+  for (let i = 0; i < 3; i++) await act(() => nextFrame())
 }
 
-function output(root: ParentNode) {
-  return root.querySelector('[data-slot="code-block-content"]') as HTMLPreElement | null
+function triggers(root: ParentNode) {
+  return [...root.querySelectorAll<HTMLButtonElement>('[data-slot="trace-trigger"]')]
 }
 
-function lines(count: number, from = 1) {
-  return Array.from({ length: count }, (_, index) => `line ${from + index}`).join('\n')
+function expanded(root: ParentNode) {
+  return triggers(root).map((trigger) => trigger.getAttribute('aria-expanded'))
 }
 
-function distanceFromEnd(node: HTMLElement) {
-  return node.scrollHeight - node.clientHeight - node.scrollTop
+/** Waits in the test, not the page, until the condition holds or the deadline passes. */
+async function until(act: (fn: () => unknown) => Promise<void>, condition: () => boolean, ms = 5000) {
+  let deadline = Date.now() + ms
+  while (!condition() && Date.now() < deadline) {
+    await act(() => new Promise((resolve) => setTimeout(resolve, 5)))
+  }
+  assert.ok(condition(), 'the condition held before the deadline')
 }
 
-/** Scrolls as the reader would, and waits for the scroll event. */
-async function scrollTo(node: HTMLElement, top: number) {
-  let scrolled = new Promise((resolve) => node.addEventListener('scroll', resolve, { once: true }))
-  node.scrollTop = top
-  await scrolled
+/** Cancels every collapsible change on the page, as a listener further up would. */
+function cancelChanges(t: TestContext) {
+  let cancel = (event: Event) => event.preventDefault()
+  document.addEventListener('remixcn:collapsible-change', cancel)
+  t.after(() => document.removeEventListener('remixcn:collapsible-change', cancel))
 }
 
-describe('Terminal', () => {
-  it('opens once a running command prints, stays open after it ends, and starts again closed', async (t) => {
-    let run = controlled<TerminalProps>({ command: 'pnpm build', running: true }, (props) => (
-      <div mix={trace()}>
-        <Terminal {...props} />
-      </div>
-    ))
-    let { container, act } = mount(t, run.node)
-    assert.equal(trigger(container).getAttribute('aria-expanded'), 'false')
-
-    await act(() => run.set({ output: '> build' }))
-    assert.equal(trigger(container).getAttribute('aria-expanded'), 'true')
-    assert.equal(output(container)?.getAttribute('aria-busy'), 'true')
-
-    await act(() => run.set({ running: false, exitCode: 0, output: '> build\ndone' }))
-    assert.equal(trigger(container).getAttribute('aria-expanded'), 'true')
-    assert.equal(output(container)?.hasAttribute('aria-busy'), false)
-    assert.equal(trigger(container).textContent, 'Ran pnpm build')
-
-    await act(() => run.set({ running: true, exitCode: undefined, output: '' }))
-    assert.equal(trigger(container).getAttribute('aria-expanded'), 'false')
-  })
-
-  it("keeps the reader's choice while the command runs, and calls back with it", async (t) => {
-    let changes: boolean[] = []
-    let run = controlled<TerminalProps>(
-      { command: 'pnpm dev', running: true, output: '> dev', onOpenChange: (open) => changes.push(open) },
-      (props) => <Terminal {...props} />,
-    )
-    let { container, act } = mount(t, run.node)
-    assert.equal(trigger(container).getAttribute('aria-expanded'), 'true')
-
-    await act(() => trigger(container).click())
-    for (let i = 0; i < 3; i++) await act(() => nextFrame())
-    await act(() => run.set({ output: '> dev\nlistening' }))
-    assert.equal(trigger(container).getAttribute('aria-expanded'), 'false')
-    assert.deepEqual(changes, [false])
-
-    await act(() => trigger(container).click())
-    assert.equal(trigger(container).getAttribute('aria-expanded'), 'true')
-    assert.deepEqual(changes, [false, true])
-  })
-
-  it('stays open or closed when a listener on it or further up cancels the change, and calls back with nothing', async (t) => {
-    let changes: string[] = []
-    let cancel = onCollapsibleChange((event) => event.preventDefault())
-    let record = (command: string) => (open: boolean) => changes.push(`${command} ${open}`)
+describe('the Terminal examples with a reader', () => {
+  it("keep a row open or closed when a listener around them cancels the reader's change", async (t) => {
     let { container, act } = mount(
       t,
       <div>
-        <div mix={trace()}>
-          <Terminal command="ls" exitCode={0} output="a" onOpenChange={record('ls')} mix={cancel} />
-          <Terminal command="pwd" exitCode={0} output="/app" defaultOpen onOpenChange={record('pwd')} mix={cancel} />
-        </div>
-        <div mix={[trace(), cancel]}>
-          <Terminal command="whoami" exitCode={0} output="ada" onOpenChange={record('whoami')} />
-          <Terminal command="date" exitCode={0} output="Tue" defaultOpen onOpenChange={record('date')} />
-        </div>
+        <TerminalDemo />
+        <TerminalStates />
       </div>,
     )
-    let triggers = [...container.querySelectorAll<HTMLButtonElement>('[data-slot="trace-trigger"]')]
+    await settle(act)
+    let before = expanded(container)
+    assert.deepEqual(before, ['false', 'false', 'true', 'true', 'true', 'true', 'false'])
 
-    for (let trigger of triggers) await act(() => trigger.click())
-    for (let i = 0; i < 3; i++) await act(() => nextFrame())
-    assert.deepEqual(
-      triggers.map((trigger) => trigger.getAttribute('aria-expanded')),
-      ['false', 'true', 'false', 'true'],
-    )
-    assert.deepEqual(
-      [...container.querySelectorAll('[data-slot="code-block-content"]')]
-        .filter((node) => !node.closest('[hidden]'))
-        .map((node) => node.textContent),
-      ['/app', 'Tue'],
-    )
-    assert.deepEqual(changes, [])
+    cancelChanges(t)
+    for (let trigger of triggers(container)) await act(() => trigger.click())
+    await settle(act)
+    assert.deepEqual(expanded(container), before)
   })
 
-  it('follows a controlled open prop over its own state', async (t) => {
-    let run = controlled<TerminalProps>({ command: 'ls', exitCode: 0, output: 'a', open: true }, (props) => (
-      <Terminal {...props} />
-    ))
-    let { container, act } = mount(t, run.node)
+  it("keep the reader's choice while a replayed command prints, and follow the output again on the next replay", async (t) => {
+    let { container, act } = mount(t, <TerminalDemo delay={40} />)
+    await settle(act)
+    let replay = [...container.querySelectorAll('button')].find((button) => button.textContent === 'Replay')!
 
-    await act(() => trigger(container).click())
-    assert.equal(trigger(container).getAttribute('aria-expanded'), 'true')
-    await act(() => run.set({ open: false }))
-    assert.equal(trigger(container).getAttribute('aria-expanded'), 'false')
-  })
-})
+    await act(() => replay.click())
+    await until(act, () => triggers(container)[0]?.getAttribute('aria-expanded') === 'true')
+    await act(() => triggers(container)[0]!.click())
+    await settle(act)
+    assert.equal(triggers(container)[0]!.getAttribute('aria-expanded'), 'false')
 
-describe('TerminalOutput', () => {
-  it('starts at the newest line and follows each new one', async (t) => {
-    let run = controlled({ output: lines(40), running: true }, (props) => <TerminalOutput {...props} />)
-    let { container, act } = mount(t, run.node)
-    let pre = output(container)!
-    assert.ok(pre.scrollHeight > pre.clientHeight, 'the output scrolls')
-    assert.ok(distanceFromEnd(pre) <= 1, `starts ${distanceFromEnd(pre)}px from the end`)
+    await until(act, () => replay.getAttribute('aria-disabled') !== 'true', 10_000)
+    assert.deepEqual(expanded(container), ['false', 'true', 'true'])
 
-    await act(() => run.set({ output: `${lines(40)}\n${lines(20, 41)}` }))
-    assert.ok(distanceFromEnd(pre) <= 1, `follows to ${distanceFromEnd(pre)}px from the end`)
-  })
-
-  it('stays where the reader scrolled back to while output arrives, and follows again from the end', async (t) => {
-    let text = lines(60)
-    let run = controlled({ output: text, running: true }, (props) => <TerminalOutput {...props} />)
-    let { container, act } = mount(t, run.node)
-    let pre = output(container)!
-
-    await scrollTo(pre, 100)
-    for (let more = 1; more <= 3; more++) {
-      text += `\nmore ${more}`
-      await act(() => run.set({ output: text }))
-      assert.equal(pre.scrollTop, 100)
-    }
-
-    await scrollTo(pre, pre.scrollHeight)
-    text += `\n${lines(10, 100)}`
-    await act(() => run.set({ output: text }))
-    assert.ok(distanceFromEnd(pre) <= 1, `follows to ${distanceFromEnd(pre)}px from the end`)
-  })
-
-  it('follows again when a scroll toward the end lands after the next line arrived', async (t) => {
-    let text = lines(60)
-    let run = controlled({ output: text, running: true }, (props) => <TerminalOutput {...props} />)
-    let { container, act } = mount(t, run.node)
-    let pre = output(container)!
-    await scrollTo(pre, 0)
-
-    // The wheel aims at the end the output has now, and a smooth scroll lands there after another line arrived.
-    let end = pre.scrollHeight - pre.clientHeight
-    pre.dispatchEvent(new WheelEvent('wheel', { deltaY: 2000, bubbles: true }))
-    text += '\nmore 1'
-    await act(() => run.set({ output: text }))
-    await scrollTo(pre, end)
-    assert.ok(distanceFromEnd(pre) <= 1, `lands ${distanceFromEnd(pre)}px from the end`)
-
-    text += '\nmore 2'
-    await act(() => run.set({ output: text }))
-    assert.ok(distanceFromEnd(pre) <= 1, `follows to ${distanceFromEnd(pre)}px from the end`)
-  })
-
-  it('stays back when the reader scrolls up from the end, also while lines arrive', async (t) => {
-    let text = lines(60)
-    let run = controlled({ output: text, running: true }, (props) => <TerminalOutput {...props} />)
-    let { container, act } = mount(t, run.node)
-    let pre = output(container)!
-
-    pre.dispatchEvent(new WheelEvent('wheel', { deltaY: -40, bubbles: true }))
-    let top = pre.scrollTop - 40
-    await scrollTo(pre, top)
-    text += '\nmore 1'
-    await act(() => run.set({ output: text }))
-    assert.equal(pre.scrollTop, top)
-  })
-
-  it('stays put when a line arrives after a wheel or key toward older lines but before it scrolls', async (t) => {
-    let text = lines(60)
-    let run = controlled({ output: text, running: true }, (props) => <TerminalOutput {...props} />)
-    let { container, act } = mount(t, run.node)
-    let pre = output(container)!
-    let end = pre.scrollTop
-
-    pre.dispatchEvent(new WheelEvent('wheel', { deltaY: -40, bubbles: true }))
-    text += '\nmore 1'
-    await act(() => run.set({ output: text }))
-    assert.equal(pre.scrollTop, end)
-
-    await scrollTo(pre, pre.scrollHeight)
-    end = pre.scrollTop
-    pre.dispatchEvent(new KeyboardEvent('keydown', { key: 'PageUp', bubbles: true }))
-    text += '\nmore 2'
-    await act(() => run.set({ output: text }))
-    assert.equal(pre.scrollTop, end)
-  })
-
-  it('keeps following when a wheel toward older lines finds nothing older to show', async (t) => {
-    let text = lines(2)
-    let run = controlled({ output: text, running: true }, (props) => <TerminalOutput {...props} />)
-    let { container, act } = mount(t, run.node)
-    let pre = output(container)!
-
-    pre.dispatchEvent(new WheelEvent('wheel', { deltaY: -40, bubbles: true }))
-    text += `\n${lines(60, 100)}`
-    await act(() => run.set({ output: text }))
-    assert.ok(distanceFromEnd(pre) <= 1, `follows to ${distanceFromEnd(pre)}px from the end`)
-  })
-
-  it('stays back when a touch that started at the end swipes toward older lines after more arrived', async (t) => {
-    let text = lines(60)
-    let run = controlled({ output: text, running: true }, (props) => <TerminalOutput {...props} />)
-    let { container, act } = mount(t, run.node)
-    let pre = output(container)!
-
-    pre.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }))
-    text += `\n${lines(10, 100)}`
-    await act(() => run.set({ output: text }))
-    assert.ok(distanceFromEnd(pre) <= 1, `follows to ${distanceFromEnd(pre)}px from the end`)
-
-    let top = pre.scrollTop - 10
-    await scrollTo(pre, top)
-    assert.equal(pre.scrollTop, top)
-    await scrollTo(pre, top + 5)
-    assert.equal(pre.scrollTop, top + 5)
-    text += '\nmore 1'
-    await act(() => run.set({ output: text }))
-    assert.equal(pre.scrollTop, top + 5)
-  })
-
-  it('stays back when a line arrives after the reader scrolled back from the end but before the scroll event', async (t) => {
-    let text = lines(60)
-    let run = controlled({ output: text, running: true }, (props) => <TerminalOutput {...props} />)
-    let { container, act } = mount(t, run.node)
-    let pre = output(container)!
-    assert.ok(distanceFromEnd(pre) <= 1, `starts ${distanceFromEnd(pre)}px from the end`)
-
-    // The browser fires scroll at its next frame, so a timer can render the next line first.
-    let top = pre.scrollTop - 40
-    pre.scrollTop = top
-    text += '\nmore 1'
-    await act(() => run.set({ output: text }))
-    assert.equal(pre.scrollTop, top)
-
-    await new Promise((resolve) => pre.addEventListener('scroll', resolve, { once: true }))
-    text += '\nmore 2'
-    await act(() => run.set({ output: text }))
-    assert.equal(pre.scrollTop, top)
-  })
-
-  it('starts a new run at its end, even when the reader had scrolled back', async (t) => {
-    let run = controlled({ output: lines(60), running: true }, (props) => <TerminalOutput {...props} />)
-    let { container, act } = mount(t, run.node)
-    let pre = output(container)!
-
-    await scrollTo(pre, 0)
-    await act(() => run.set({ output: lines(30, 200) }))
-    await act(() => run.set({ output: `${lines(30, 200)}\n${lines(30, 300)}` }))
-    assert.ok(distanceFromEnd(pre) <= 1, `starts the new run ${distanceFromEnd(pre)}px from the end`)
-  })
-
-  it('shows plain text until output arrives', async (t) => {
-    let run = controlled({ output: '', running: true }, (props) => <TerminalOutput {...props} />)
-    let { container, act } = mount(t, run.node)
-    assert.equal(container.textContent, 'Waiting for output')
-    assert.equal(output(container), null)
-
-    await act(() => run.set({ output: 'ready' }))
-    assert.equal(output(container)?.textContent, 'ready')
-    await act(() => run.set({ output: '', running: false }))
-    assert.equal(container.textContent, 'No output')
+    await act(() => replay.click())
+    await until(act, () => triggers(container)[0]?.getAttribute('aria-expanded') === 'true')
   })
 })
 

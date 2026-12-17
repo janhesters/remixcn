@@ -148,10 +148,16 @@ export function createScrollFollow({
   }
 
   // Instant, also under the page's `scroll-behavior: smooth`, so each chunk lands at once.
+  // A reader's scroll toward the start, such as a scrollbar drag, can wait for its event while a chunk lands, so it
+  // counts here too. Content that shrank also lowers scrollTop, but leaves it at the end.
   function follow() {
     if (!surface || ended) return
-    let end = maxScrollTop(surface)
-    if (following && Math.abs(surface.scrollTop - end) > epsilon) surface.scrollTo({ top: end, behavior: 'instant' })
+    if (following && surface.scrollTop < lastTop - threshold && !measureAtEnd()) propose(false, 'reader')
+    if (following) {
+      let end = maxScrollTop(surface)
+      if (Math.abs(surface.scrollTop - end) > epsilon) surface.scrollTo({ top: end, behavior: 'instant' })
+      lastTop = surface.scrollTop
+    }
     commit()
   }
 

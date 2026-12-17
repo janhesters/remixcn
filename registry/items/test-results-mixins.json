@@ -1,0 +1,8 @@
+{
+  "name": "test-results-mixins",
+  "type": "registry:lib",
+  "title": "Test Results mixins",
+  "description": "The testResults mixins that Test Results exposes: a run's and a suite's row triggers with their status, a test's line and a failure's error on your elements, with helpers that count tests and say a run's title.",
+  "registryDependencies": ["@remixcn/licenses", "@remixcn/trace-mixins"],
+  "files": [{ "path": "registry/lib/test-results-mixins.tsx", "type": "registry:lib", "target": "@lib/test-results-mixins.tsx" }]
+}

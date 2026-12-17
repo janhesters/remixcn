@@ -1,0 +1,8 @@
+{
+  "name": "terminal-mixins",
+  "type": "registry:lib",
+  "title": "Terminal mixins",
+  "description": "The terminal mixins that Terminal exposes: a command's row trigger with its status and its output that follows new lines until the reader scrolls back, on your elements, with summarizeTerminal().",
+  "registryDependencies": ["@remixcn/licenses", "@remixcn/scroll-follow", "@remixcn/trace-mixins"],
+  "files": [{ "path": "registry/lib/terminal-mixins.tsx", "type": "registry:lib", "target": "@lib/terminal-mixins.tsx" }]
+}
