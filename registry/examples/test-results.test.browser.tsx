@@ -1,14 +1,10 @@
-import type { Handle, RemixNode } from 'remix/component'
+import type { RemixNode } from 'remix/component'
 import { render } from 'remix/component/test'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
-import { onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
-import { trace } from '#remixcn/ui/trace.tsx'
-
-import { TestResults, TestResultsDemo } from './test-results.tsx'
-import type { TestResultsProps, TestSuiteResult } from './test-results.tsx'
+import { TestResultsDemo, TestResultsSuites } from './test-results.tsx'
 
 function mount(t: TestContext, node: RemixNode) {
   let container = document.createElement('div')
@@ -25,25 +21,6 @@ function mount(t: TestContext, node: RemixNode) {
     container.remove()
   })
   return { ...result, cleanup: () => cleanup() }
-}
-
-/** A part whose props the test changes, as an owner's render would. */
-function controlled<P extends object>(initial: P, view: (props: P) => RemixNode) {
-  let props = initial
-  let owner: Handle | undefined
-
-  function Owner(handle: Handle) {
-    owner = handle
-    return () => view(props)
-  }
-
-  return {
-    node: <Owner />,
-    async set(next: Partial<P>) {
-      props = { ...props, ...next }
-      await owner?.update()
-    },
-  }
 }
 
 function nextFrame() {
@@ -63,102 +40,94 @@ function row(root: ParentNode, title: RegExp) {
   return button
 }
 
-const suites: TestSuiteResult[] = [
-  { name: 'cart.test.ts', tests: [{ name: 'adds an item', status: 'passed' }] },
-  {
-    name: 'payment.test.ts',
-    tests: [{ name: 'retries a declined card', status: 'failed', error: 'Expected 2 charge attempts, received 1' }],
-  },
-]
-
 /** Waits for a list's announcement: its lines batch in a microtask, and the live region writes in a task. */
 function spoken() {
   return new Promise((resolve) => setTimeout(() => setTimeout(resolve)))
 }
 
-describe('TestResults', () => {
-  it('keeps one line from the start of a run to its results, so an announcing list reads the change', async (t) => {
-    let run = controlled<TestResultsProps>({ command: 'pnpm test', running: true }, (props) => (
-      <div mix={trace({ announce: true })}>
-        <TestResults {...props} />
-      </div>
-    ))
-    let { container, act } = mount(t, run.node)
-    let line = container.querySelector('[data-slot="trace-line"]')
-    let region = container.querySelector('[data-slot="trace-announcer"]')!
-    assert.equal(row(container, /^Running pnpm test/).getAttribute('aria-expanded'), 'false')
+/** Waits in the test, not the page, until a row matches. */
+async function rowAppears(act: (fn: () => unknown) => Promise<void>, root: ParentNode, title: RegExp) {
+  let deadline = Date.now() + 5000
+  let found = () =>
+    [...root.querySelectorAll('[data-slot="trace-trigger"]')].some((node) => title.test(node.textContent ?? ''))
+  while (!found() && Date.now() < deadline) await act(() => new Promise((resolve) => setTimeout(resolve, 10)))
+  return row(root, title)
+}
 
-    await act(() => run.set({ running: false, suites }))
+function replayButton(root: ParentNode) {
+  return [...root.querySelectorAll('button')].find((button) => button.textContent === 'Replay')!
+}
+
+describe('the Test Results examples with a reader', () => {
+  it("keep the run's button from its start to its results, so the announcing list reads the change once", async (t) => {
+    let { container, act } = mount(t, <TestResultsDemo delay={1000} />)
+    await settle(act)
+    await act(() => replayButton(container).click())
+    let run = row(container, /^Running pnpm test checkout/)
+    let region = container.querySelector('[data-slot="trace-announcer"]')!
+    assert.equal(run.getAttribute('aria-expanded'), 'false')
     await act(() => spoken())
 
-    assert.equal(container.querySelector('[data-slot="trace-line"]'), line)
-    assert.equal(region.textContent, 'Ran 2 tests, 1 failed')
-    assert.equal(row(container, /^Ran 2 tests, 1 failed/).getAttribute('aria-expanded'), 'true')
+    assert.equal(await rowAppears(act, container, /^Ran 5 tests, 1 failed/), run)
+    await act(() => spoken())
+    assert.equal(region.textContent, 'Ran 5 tests, 1 failed')
+    assert.equal(run.getAttribute('aria-expanded'), 'true')
     assert.equal(row(container, /^payment\.test\.ts/).getAttribute('aria-expanded'), 'true')
     assert.equal(row(container, /^cart\.test\.ts/).getAttribute('aria-expanded'), 'false')
   })
 
-  it("keeps the reader's choice for the rest of the run, and follows the next run's results again", async (t) => {
-    let changes: boolean[] = []
-    let run = controlled<TestResultsProps>(
-      { command: 'pnpm test', suites, onOpenChange: (open) => changes.push(open) },
-      (props) => <TestResults {...props} />,
-    )
-    let { container, act } = mount(t, run.node)
-
-    await act(() => row(container, /^Ran/).click())
+  it("keep the reader's choice for the rest of the run, and follow the next run's results again", async (t) => {
+    let { container, act } = mount(t, <TestResultsDemo delay={1000} />)
     await settle(act)
-    assert.equal(row(container, /^Ran/).getAttribute('aria-expanded'), 'false')
-    assert.deepEqual(changes, [false])
+    await act(() => replayButton(container).click())
+    await act(() => row(container, /^Running/).click())
+    await settle(act)
+    assert.equal(row(container, /^Running/).getAttribute('aria-expanded'), 'true')
+    await act(() => row(container, /^Running/).click())
+    await settle(act)
 
-    await act(() => run.set({ running: true, suites: undefined }))
-    await act(() => run.set({ running: false, suites }))
-    assert.equal(row(container, /^Ran/).getAttribute('aria-expanded'), 'true')
+    assert.equal((await rowAppears(act, container, /^Ran/)).getAttribute('aria-expanded'), 'false')
+
+    await act(() => replayButton(container).click())
+    assert.equal((await rowAppears(act, container, /^Ran/)).getAttribute('aria-expanded'), 'true')
   })
 
-  it('stays open or closed when a listener on it or further up cancels the change, and calls back with nothing', async (t) => {
-    let changes: string[] = []
-    let cancel = onCollapsibleChange((event) => event.preventDefault())
-    let record = (command: string) => (open: boolean) => changes.push(`${command} ${open}`)
+  it('stay open or closed when a listener further up cancels the change', async (t) => {
     let { container, act } = mount(
       t,
       <div>
-        <div mix={trace()}>
-          <TestResults command="pnpm test a" suites={suites} onOpenChange={record('a')} mix={cancel} />
-          <TestResults command="pnpm test b" suites={suites.slice(0, 1)} onOpenChange={record('b')} mix={cancel} />
-        </div>
-        <div mix={[trace(), cancel]}>
-          <TestResults command="pnpm test c" suites={suites} onOpenChange={record('c')} />
-          <TestResults command="pnpm test d" suites={suites.slice(0, 1)} onOpenChange={record('d')} />
-        </div>
+        <TestResultsDemo />
+        <TestResultsSuites />
       </div>,
     )
-    let runs = [...container.querySelectorAll<HTMLElement>('[data-test-results]')].map((run) =>
-      run.querySelector<HTMLButtonElement>('[data-slot="trace-trigger"]')!,
-    )
+    await settle(act)
+    let triggers = [...container.querySelectorAll<HTMLButtonElement>('[data-slot="trace-trigger"]')]
+    let before = triggers.map((trigger) => trigger.getAttribute('aria-expanded'))
 
-    for (let run of runs) await act(() => run.click())
+    let cancel = (event: Event) => event.preventDefault()
+    document.addEventListener('remixcn:collapsible-change', cancel)
+    t.after(() => document.removeEventListener('remixcn:collapsible-change', cancel))
+    for (let trigger of triggers) await act(() => trigger.click())
     await settle(act)
     assert.deepEqual(
-      runs.map((run) => run.getAttribute('aria-expanded')),
-      ['true', 'false', 'true', 'false'],
+      triggers.map((trigger) => trigger.getAttribute('aria-expanded')),
+      before,
     )
-    assert.deepEqual(changes, [])
   })
 
-  it("keeps each suite's state while the run is closed", async (t) => {
-    let { container, act } = mount(t, <TestResults command="pnpm test" suites={suites} />)
+  it("keep each suite's state while the run is closed", async (t) => {
+    let { container, act } = mount(t, <TestResultsSuites />)
 
-    await act(() => row(container, /^cart\.test\.ts/).click())
-    await act(() => row(container, /^payment\.test\.ts/).click())
+    await act(() => row(container, /^auth\.test\.ts/).click())
+    await act(() => row(container, /^db\.test\.ts/).click())
     await settle(act)
     await act(() => row(container, /^Ran/).click())
     await settle(act)
     await act(() => row(container, /^Ran/).click())
     await settle(act)
 
-    assert.equal(row(container, /^cart\.test\.ts/).getAttribute('aria-expanded'), 'true')
-    assert.equal(row(container, /^payment\.test\.ts/).getAttribute('aria-expanded'), 'false')
+    assert.equal(row(container, /^auth\.test\.ts/).getAttribute('aria-expanded'), 'true')
+    assert.equal(row(container, /^db\.test\.ts/).getAttribute('aria-expanded'), 'false')
   })
 })
 

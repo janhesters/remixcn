@@ -2,108 +2,38 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { clientEntry, css, on, ref } from 'remix/component'
-import type { Handle, Props } from 'remix/component'
+import { clientEntry, css, on } from 'remix/component'
+import type { Handle } from 'remix/component'
 
 import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
+import { summarizeTerminal, terminal } from '#remixcn/lib/terminal-mixins.tsx'
+import type { TerminalRun } from '#remixcn/lib/terminal-mixins.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { codeBlock, CodeBlockContent } from '#remixcn/ui/code-block.tsx'
 import { collapsible, onCollapsibleChange } from '#remixcn/ui/collapsible.tsx'
-import type { CollapsibleContextProps } from '#remixcn/ui/collapsible.tsx'
 import { trace, traceStatusWords } from '#remixcn/ui/trace.tsx'
-import type { TraceStatus } from '#remixcn/ui/trace.tsx'
+
+export { summarizeTerminal, terminal } from '#remixcn/lib/terminal-mixins.tsx'
+export type {
+  TerminalOutputOptions,
+  TerminalRun,
+  TerminalRunState,
+  TerminalState,
+  TerminalSummary,
+} from '#remixcn/lib/terminal-mixins.tsx'
 
 // Terminal is a shell command an agent runs, such as a lint, a test run or a
-// build: a Trace row whose line says what ran and how it ended, and whose
-// detail is the command's output in a Code Block. Terminal and
-// TerminalOutput run in the browser inside your client entry. Before that,
-// and on a page that renders only on the server, they show their first
-// state as text. The examples at the end are client entries.
+// build: a Trace row whose trigger says what ran and how it ended, and whose
+// panel holds the command's output in a Code Block. You render each element
+// inside a collapsible.Context and give it its terminal role:
+// terminal.trigger() on the row's button and terminal.output() on the
+// output's pre, which follows new lines until the reader scrolls back. The
+// server renders every row with its output in the HTML, so it reads before
+// the script runs; the examples are client entries.
 
-/** A command and what it printed so far. */
-export interface TerminalRun {
-  /** The command line, such as "pnpm build". */
-  command: string
-  /** The output so far, as plain text. It renders as text, never as HTML. */
-  output?: string
-  /** True while the command runs. */
-  running?: boolean
-  /** The exit code once the command ended: 0 for success. */
-  exitCode?: number
-  /** Why the command couldn't run, such as a tool error. It shows in place of the output. */
-  error?: string
-}
-
-/** How a command ended, or that it still runs. */
-export type TerminalState = 'running' | 'succeeded' | 'exited' | 'failed'
-
-/** What the line shows for a command: its state, its Trace status and its title. */
-export interface TerminalSummary {
-  state: TerminalState
-  status?: TraceStatus
-  title: string
-}
-
-/**
- * Reads how a command went: running while it runs, succeeded on exit code
- * 0, exited on any other code, and failed when it couldn't run or ended
- * without an exit code.
- */
-export function summarizeTerminal(run: TerminalRun): TerminalSummary {
-  let { command, running, exitCode, error } = run
-  if (running) return { state: 'running', status: 'running', title: `Running ${command}` }
-  if (error === undefined && exitCode === 0) return { state: 'succeeded', title: `Ran ${command}` }
-  if (error === undefined && exitCode !== undefined) {
-    return { state: 'exited', status: 'error', title: `${command} exited with code ${exitCode}` }
-  }
-  return { state: 'failed', status: 'error', title: `Failed to run ${command}` }
-}
-
-export interface TerminalOutputProps {
-  /** The output so far. */
-  output: string
-  /** True while more output may arrive: the output follows its newest line and says it's busy. */
-  running?: boolean
-  /** The text that shows when there's no output. Defaults to "Waiting for output" while running and "No output" after. */
-  emptyLabel?: string
-}
-
-export interface TerminalProps
-  extends TerminalRun, Omit<Props<'div'>, 'children' | 'id'>, Pick<CollapsibleContextProps, 'id' | 'disabled'> {
-  /** Whether the output shows, for a row you control. */
-  open?: boolean
-  /**
-   * Whether the output shows from the start. Left out, the row opens once
-   * the first output arrives while the command runs, and stays open after.
-   */
-  defaultOpen?: boolean
-  /** Called when the reader opens or closes the row. */
-  onOpenChange?: (open: boolean) => void
-  /** The text that shows when there's no output, as in TerminalOutput. */
-  emptyLabel?: string
-}
-
-const space = (steps: number) => `calc(var(--spacing) * ${steps})`
-const outputRule = css({ maxHeight: '16rem' })
-const emptyRule = css({ margin: 0, color: 'var(--muted-foreground)' })
-
-// The output counts as read to its end within this many pixels, which
-// covers rounding at zoom levels.
-const liveEdgeSlack = 4
-
-function atLiveEdge(node: HTMLElement) {
-  return node.scrollHeight - node.clientHeight - node.scrollTop <= liveEdgeSlack
-}
-
-const olderKeys = new Set(['ArrowUp', 'PageUp', 'Home'])
-
-function towardOlder(event: Event) {
-  if (event instanceof WheelEvent) return event.deltaY < 0
-  return event instanceof KeyboardEvent && olderKeys.has(event.key)
-}
-
-function TerminalIcon(handle: Handle<IconProps>) {
+/** Lucide's square terminal, without its square: the icon of a command's row. */
+export function TerminalIcon(handle: Handle<IconProps>) {
   return () => (
     <Icon {...handle.props}>
       <path d="M5 7.5 9.5 12 5 16.5M12 17h7" />
@@ -111,171 +41,9 @@ function TerminalIcon(handle: Handle<IconProps>) {
   )
 }
 
-/**
- * The output of a command in a small Code Block that scrolls past 16rem.
- * While the reader is at its newest line, it follows each new line. Once
- * they scroll back, it stays where they are, and following picks up again
- * when they scroll to the end. A scroll toward the end counts once it
- * reaches the end there was when they turned the wheel, touched or pressed a
- * key, since it can land after more lines arrived; then the output moves on
- * to the newest line. A scroll toward older lines never does, and a wheel or
- * key toward them stops following at once, before its scroll lands. Output that
- * doesn't continue the last, such as a new run, starts at its end. The
- * block is in the tab order, so the keyboard scrolls it too.
- */
-export function TerminalOutput(handle: Handle<TerminalOutputProps>) {
-  let node: HTMLPreElement | undefined
-  let following = true
-  let shown = ''
-  let aim = Infinity
-  let top = 0
-
-  let follow = ref<HTMLPreElement>((element, signal) => {
-    node = element
-    element.scrollTop = element.scrollHeight
-    let beforeScroll = (event: Event) => {
-      aim = element.scrollHeight - element.clientHeight
-      if (element.scrollTop > 0 && towardOlder(event)) following = false
-    }
-    for (let type of ['wheel', 'keydown', 'pointerdown', 'touchstart']) {
-      element.addEventListener(type, beforeScroll, { signal, passive: true })
-    }
-    top = element.scrollTop
-    element.addEventListener(
-      'scroll',
-      () => {
-        let back = element.scrollTop < top
-        top = element.scrollTop
-        following = atLiveEdge(element)
-        if (back || following) aim = Infinity
-        else if (element.scrollTop >= aim - liveEdgeSlack) {
-          aim = Infinity
-          following = true
-          element.scrollTop = element.scrollHeight
-          top = element.scrollTop
-        }
-      },
-      { signal },
-    )
-    signal.addEventListener('abort', () => {
-      if (node === element) node = undefined
-    })
-  })
-
-  return () => {
-    let { output, running, emptyLabel } = handle.props
-
-    if (output !== shown) {
-      if (!output.startsWith(shown)) following = true
-      else if (following && node && node.scrollTop < top - 1) following = false
-      shown = output
-      handle.queueTask(() => {
-        if (!following || !node) return
-        node.scrollTop = node.scrollHeight
-        top = node.scrollTop
-        aim = Infinity
-      })
-    }
-
-    if (output === '') {
-      return (
-        <p data-slot="terminal-empty" mix={emptyRule}>
-          {emptyLabel ?? (running ? 'Waiting for output' : 'No output')}
-        </p>
-      )
-    }
-
-    return (
-      <div mix={codeBlock({ size: 'sm' })}>
-        <CodeBlockContent wrap aria-busy={running ? 'true' : undefined} mix={[outputRule, follow]}>
-          {output}
-        </CodeBlockContent>
-      </div>
-    )
-  }
-}
-
-/**
- * Calls back for the row's own change only: a nested row's change event
- * bubbles through it too. A listener on the row or on any ancestor may
- * cancel the change, so it calls back once the event has finished its way,
- * and only when nobody cancelled it.
- */
-function onOwnChange(handler: (open: boolean) => void) {
-  return onCollapsibleChange((event) => {
-    if ((event.target as Node).parentNode !== event.currentTarget) return
-    // The event is dispatched from script, so this runs after its last listener.
-    queueMicrotask(() => {
-      if (!event.defaultPrevented) handler(event.open)
-    })
-  })
-}
-
-/**
- * One command as a Trace row: a line with a terminal icon and a title that
- * says what ran and how it ended, and the output underneath. Put it in a
- * Trace, with announce to have screen readers hear each change of state.
- */
-export function Terminal(handle: Handle<TerminalProps>) {
-  let chosen = handle.props.defaultOpen
-  let wasRunning = false
-
-  return () => {
-    let {
-      command,
-      output = '',
-      running = false,
-      exitCode,
-      error,
-      open,
-      defaultOpen,
-      onOpenChange,
-      emptyLabel,
-      id,
-      disabled,
-      mix,
-      ...props
-    } = handle.props
-    let { state, status, title } = summarizeTerminal({ command, running, exitCode, error })
-
-    // A new run follows its output again, and the row opens with its first line.
-    if (running && !wasRunning) chosen = defaultOpen
-    wasRunning = running
-    if (chosen === undefined && running && output !== '') chosen = true
-
-    return (
-      <collapsible.Context id={id} disabled={disabled} open={open ?? chosen ?? false}>
-        <div
-          data-terminal={state}
-          {...props}
-          mix={[
-            mix,
-            onOwnChange((next) => {
-              chosen = next
-              onOpenChange?.(next)
-              void handle.update()
-            }),
-          ]}
-        >
-          <button mix={[trace.trigger(), collapsible.trigger()]}>
-            <span mix={trace.line({ status })}>
-              <span mix={trace.icon()}>
-                <TerminalIcon />
-              </span>
-              <span mix={trace.title()}>{title}</span>
-              {state === 'failed' ? null : <span mix={trace.status()}>{traceStatusWords(status)}</span>}
-            </span>
-          </button>
-          <div mix={[trace.content(), collapsible.panel()]}>
-            <TerminalOutput output={error ?? output} running={running} emptyLabel={emptyLabel} />
-          </div>
-        </div>
-      </collapsible.Context>
-    )
-  }
-}
-
 // The examples. Their commands and output are invented.
+
+const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 
 const exampleRule = css({
   display: 'flex',
@@ -374,8 +142,11 @@ export interface TerminalDemoProps {
 
 /**
  * Three commands an agent ran, with the output they printed. Replay streams
- * them again, line by line: each row opens once its output starts, and the
- * list announces each change of state to screen readers.
+ * them again, line by line: each row opens once its output starts, unless
+ * the reader opened or closed it, and the list announces each change of
+ * state to screen readers. Each row's open state is the example's, which
+ * follows the reader through `onCollapsibleChange()` once no listener
+ * around the row cancelled the change.
  */
 export const TerminalDemo = clientEntry(import.meta.url, function TerminalDemo(handle: Handle<TerminalDemoProps>) {
   let replay = createReplay(handle)
@@ -383,10 +154,27 @@ export const TerminalDemo = clientEntry(import.meta.url, function TerminalDemo(h
   let started = demoCommands.length
   let printed = Infinity
   let finished = demoCommands.length
+  // Each row's open state, and whether the reader chose it during this replay.
+  let open = demoCommands.map((_, index) => index === demoCommands.length - 1)
+  let chosen = demoCommands.map(() => false)
+
+  function follow(index: number) {
+    return onCollapsibleChange((event) => {
+      // Listeners around the row hear the change after this one and may still cancel it.
+      queueMicrotask(() => {
+        if (event.defaultPrevented) return
+        open[index] = event.open
+        chosen[index] = true
+        void handle.update()
+      })
+    })
+  }
 
   function start() {
     let delay = handle.props.delay ?? 200
     started = printed = finished = 0
+    open = open.map(() => false)
+    chosen = chosen.map(() => false)
     void handle.update()
     replay([
       ...demoCommands.flatMap(({ lines }, index): Array<[number, () => void]> => [
@@ -397,7 +185,13 @@ export const TerminalDemo = clientEntry(import.meta.url, function TerminalDemo(h
             printed = 0
           },
         ],
-        ...lines.map((): [number, () => void] => [delay, () => void printed++]),
+        ...lines.map((): [number, () => void] => [
+          delay,
+          () => {
+            printed++
+            if (!chosen[index]) open[index] = true
+          },
+        ]),
         [delay, () => void (finished = index + 1)],
       ]),
       [delay, () => void (printed = Infinity)],
@@ -412,16 +206,31 @@ export const TerminalDemo = clientEntry(import.meta.url, function TerminalDemo(h
         <div mix={trace({ announce: true })}>
           {demoCommands.slice(0, started).map(({ command, lines, exitCode }, index) => {
             let last = index === started - 1
-            let shown = last && !done ? lines.slice(0, printed) : lines
+            let output = (last && !done ? lines.slice(0, printed) : lines).join('\n')
+            let run = { command, running: index >= finished, exitCode: index < finished ? exitCode : undefined }
+            let { status, title } = summarizeTerminal(run)
+
             return (
-              <Terminal
-                key={command}
-                command={command}
-                output={shown.join('\n')}
-                running={index >= finished}
-                exitCode={index < finished ? exitCode : undefined}
-                defaultOpen={done && last ? true : undefined}
-              />
+              <collapsible.Context key={command} open={open[index]}>
+                <button mix={[terminal.trigger(run), collapsible.trigger(), follow(index)]}>
+                  <span mix={trace.icon()}>
+                    <TerminalIcon />
+                  </span>
+                  <span mix={trace.title()}>{title}</span>
+                  <span mix={trace.status()}>{traceStatusWords(status)}</span>
+                </button>
+                <div mix={[trace.content(), collapsible.panel()]}>
+                  {output === '' ? (
+                    <p mix={terminal.empty()}>{run.running ? 'Waiting for output' : 'No output'}</p>
+                  ) : (
+                    <div mix={codeBlock({ size: 'sm' })}>
+                      <CodeBlockContent wrap mix={terminal.output({ running: run.running })}>
+                        {output}
+                      </CodeBlockContent>
+                    </div>
+                  )}
+                </div>
+              </collapsible.Context>
             )
           })}
         </div>
@@ -460,26 +269,89 @@ export const TerminalError = clientEntry(import.meta.url, function TerminalError
   return () => (
     <div mix={exampleRule}>
       <div mix={trace()}>
-        <Terminal command="pnpm install" exitCode={0} output="Lockfile is up to date, resolution step is skipped" />
-        <Terminal command="pnpm lint" exitCode={1} output={lintOutput} defaultOpen />
+        <collapsible.Context>
+          <button mix={[terminal.trigger({ exitCode: 0 }), collapsible.trigger()]}>
+            <span mix={trace.icon()}>
+              <TerminalIcon />
+            </span>
+            <span mix={trace.title()}>Ran pnpm install</span>
+          </button>
+          <div mix={[trace.content(), collapsible.panel()]}>
+            <div mix={codeBlock({ size: 'sm' })}>
+              <CodeBlockContent wrap mix={terminal.output()}>
+                Lockfile is up to date, resolution step is skipped
+              </CodeBlockContent>
+            </div>
+          </div>
+        </collapsible.Context>
+        <collapsible.Context defaultOpen>
+          <button mix={[terminal.trigger({ exitCode: 1 }), collapsible.trigger()]}>
+            <span mix={trace.icon()}>
+              <TerminalIcon />
+            </span>
+            <span mix={trace.title()}>pnpm lint exited with code 1</span>
+            <span mix={trace.status()}>{traceStatusWords('error')}</span>
+          </button>
+          <div mix={[trace.content(), collapsible.panel()]}>
+            <div mix={codeBlock({ size: 'sm' })}>
+              <CodeBlockContent wrap mix={terminal.output()}>
+                {lintOutput}
+              </CodeBlockContent>
+            </div>
+          </div>
+        </collapsible.Context>
       </div>
     </div>
   )
 })
 
-/** Every state: running with its first output, exited cleanly without output, not found, and exited with a code. */
+const statesRuns: Array<TerminalRun & { open?: boolean }> = [
+  { command: 'pnpm dev', running: true, output: '> acme-invoices@0.1.0 dev\n> node --watch server.ts', open: true },
+  { command: 'git add app/invoices', exitCode: 0, open: true },
+  { command: 'pnpm --version', error: 'command not found: pnpm', open: true },
+  {
+    command: 'pnpm typecheck',
+    exitCode: 2,
+    output: "app/invoices/tax.ts(8,3): error TS2322: Type 'string' is not assignable to type 'number'.",
+  },
+]
+
+/**
+ * Every state: running with its first output, exited cleanly without
+ * output, not found, and exited with a code. `summarizeTerminal()` gives
+ * each title and status, and a tool error shows in place of the output.
+ */
 export const TerminalStates = clientEntry(import.meta.url, function TerminalStates() {
   return () => (
     <div mix={exampleRule}>
       <div mix={trace()}>
-        <Terminal command="pnpm dev" running output={'> acme-invoices@0.1.0 dev\n> node --watch server.ts'} />
-        <Terminal command="git add app/invoices" exitCode={0} defaultOpen />
-        <Terminal command="pnpm --version" error="command not found: pnpm" defaultOpen />
-        <Terminal
-          command="pnpm typecheck"
-          exitCode={2}
-          output="app/invoices/tax.ts(8,3): error TS2322: Type 'string' is not assignable to type 'number'."
-        />
+        {statesRuns.map((run) => {
+          let { state, status, title } = summarizeTerminal(run)
+          let output = run.error ?? run.output ?? ''
+
+          return (
+            <collapsible.Context key={run.command} defaultOpen={run.open}>
+              <button mix={[terminal.trigger(run), collapsible.trigger()]}>
+                <span mix={trace.icon()}>
+                  <TerminalIcon />
+                </span>
+                <span mix={trace.title()}>{title}</span>
+                {state === 'failed' ? null : <span mix={trace.status()}>{traceStatusWords(status)}</span>}
+              </button>
+              <div mix={[trace.content(), collapsible.panel()]}>
+                {output === '' ? (
+                  <p mix={terminal.empty()}>{run.running ? 'Waiting for output' : 'No output'}</p>
+                ) : (
+                  <div mix={codeBlock({ size: 'sm' })}>
+                    <CodeBlockContent wrap mix={terminal.output({ running: run.running })}>
+                      {output}
+                    </CodeBlockContent>
+                  </div>
+                )}
+              </div>
+            </collapsible.Context>
+          )
+        })}
       </div>
     </div>
   )

@@ -275,6 +275,53 @@ describe('trace() on plain elements', () => {
     assert.notEqual(getComputedStyle(slot(mount.element, 'trace-trigger')).color, 'rgb(100, 100, 100)')
   })
 
+  it("gives a trigger that holds a line's parts its own status: color, shimmer, dim icon, and one reading per change", async (t) => {
+    let trigger = (status?: TraceStatus, words = true) => (
+      <button mix={[trace.trigger({ status }), collapsible.trigger()]}>
+        <span mix={trace.icon()}>
+          <svg />
+        </span>
+        <span mix={trace.title()}>pnpm lint</span>
+        {words ? <span mix={trace.status()}>{traceStatusWords(status)}</span> : null}
+      </button>
+    )
+    let mount = await mountMixins<HTMLButtonElement>(t, trigger('running'), {
+      within: (element) => (
+        <div style={tokens}>
+          <div mix={trace({ announce: true })}>
+            <collapsible.Context>{element}</collapsible.Context>
+          </div>
+        </div>
+      ),
+      server: true,
+    })
+    let region = slot(mount.element.parentElement!, 'trace-announcer')
+    let title = slot(mount.element, 'trace-title')
+
+    assert.equal(mount.element.dataset.status, 'running')
+    assert.equal(getComputedStyle(mount.element).columnGap, '8px', "the icon sits a line's gap from the title")
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      assert.notEqual(getComputedStyle(title).animationName, 'none')
+    }
+    await spoken(mount.act)
+    assert.equal(region.textContent, '', 'the first status is never read')
+
+    await mount.update({ element: trigger('error') })
+    await spoken(mount.act)
+    assert.equal(region.textContent, 'pnpm lint (failed)')
+    assert.equal(getComputedStyle(title).animationName, 'none')
+    assert.equal(getComputedStyle(mount.element).color, 'rgb(200, 0, 0)')
+
+    await mount.update({ element: trigger('pending', false) })
+    await spoken(mount.act)
+    assert.equal(region.textContent, 'pnpm lint', 'it reads its own text, as a line does')
+    assert.equal(getComputedStyle(slot(mount.element, 'trace-icon')).opacity, '0.6')
+
+    await mount.update({ element: trigger(undefined) })
+    assert.equal(mount.element.hasAttribute('data-status'), false)
+    assert.equal(getComputedStyle(mount.element).color, 'rgb(100, 100, 100)')
+  })
+
   it('lets a line announce through the list around it with announceTrace, and says nothing without one', async (t) => {
     let mount = await mountMixins(
       t,

@@ -2702,6 +2702,28 @@
       "note": "Holds subagent() and its roles, which Subagent exposes: the row of a run or tool call with the status its line takes, its trigger, its detail, the badges of a run's model and tools and a call's scrolling output on the elements you render, with subagentStatusWords()."
     },
     {
+      "name": "terminal-mixins",
+      "title": "Terminal mixins",
+      "kind": "helper",
+      "batch": 8,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/terminal.mdx",
+      "dependsOn": ["trace-mixins", "scroll-follow"],
+      "upstreamImports": ["ai", "@ai-sdk/react", "react"],
+      "target": "registry/lib/terminal-mixins.tsx",
+      "note": "Holds terminal and its roles, which Terminal exposes: a command's row trigger with its status, its output that follows new lines until the reader scrolls back, and the muted note for a command without output, on the elements you render, with summarizeTerminal()."
+    },
+    {
+      "name": "test-results-mixins",
+      "title": "Test Results mixins",
+      "kind": "helper",
+      "batch": 8,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/test-results.mdx",
+      "dependsOn": ["trace-mixins"],
+      "upstreamImports": ["ai", "@ai-sdk/react"],
+      "target": "registry/lib/test-results-mixins.tsx",
+      "note": "Holds testResults and its roles, which Test Results exposes: a run's and a suite's row triggers with their status, a test's line, a failure's error and the muted note for a run without results, on the elements you render, with countTests(), formatTestCounts() and summarizeTestResults()."
+    },
+    {
       "name": "message-mixins",
       "title": "Message mixins",
       "kind": "helper",
@@ -3274,6 +3296,7 @@
       "docs": "https://ui.shadcn.com/docs/ai-elements/base/terminal",
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/terminal-demo.tsx",
       "dependsOn": [
+        "terminal-mixins",
         "trace",
         "code-block",
         "collapsible",
@@ -3297,6 +3320,7 @@
       "docs": "https://ui.shadcn.com/docs/ai-elements/base/test-results",
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/test-results-demo.tsx",
       "dependsOn": [
+        "test-results-mixins",
         "trace",
         "code-block",
         "collapsible",

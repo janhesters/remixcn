@@ -53,9 +53,15 @@ function lineWith<S extends TraceStatus>(status: S) {
 const rowTrigger = ':scope > [data-slot="trace-trigger"], :scope > a[href], :scope > button'
 const errorRow = `:where(${traceSlot}[data-status="error"])` as const
 const errorLine = `&[data-status="error"], ${rowLine(errorRow, '&:not([data-status])')}` as const
-const pendingIcon = `:where(${lineWith('pending')}) &` as const
-const runningTitle = `:where(${lineWith('running')}) &` as const
-const errorTrigger = `&:has(> ${line}[data-status="error"]), ${errorRow} > &:not(:has(> ${line}[data-status]))` as const
+/** A trigger with this status of its own, which holds its icon and title without a line. */
+function triggerWith<S extends TraceStatus>(status: S) {
+  return `[data-slot="trace-trigger"][data-status="${status}"]` as const
+}
+
+const pendingIcon = `:where(${lineWith('pending')}, ${triggerWith('pending')}) &` as const
+const runningTitle = `:where(${lineWith('running')}, ${triggerWith('running')}) &` as const
+const errorTrigger =
+  `&[data-slot][data-status="error"], &:has(> ${line}[data-status="error"]), ${errorRow} > &:not([data-status], :has(> ${line}[data-status]))` as const
 
 const statusChange = 'remixcn:trace-status'
 
@@ -350,6 +356,8 @@ const triggerRule = css(
       cursor: 'pointer',
       '&:enabled:hover': { color: 'var(--foreground)' },
       [errorTrigger]: { color: 'var(--destructive)' },
+      // An icon directly inside sits a line's gap from the title.
+      [`&:has(> ${iconSlot})`]: { columnGap: space(2) },
     },
     transition('color'),
     disabledState,
@@ -374,9 +382,32 @@ const triggerRule = css(
   ),
 )
 
-/** A row's trigger on your `<button>`, beside `collapsible.trigger()`, with a chevron that turns down while open. */
-function trigger(): MixInput<HTMLButtonElement> {
-  return [triggerRule, attrs({ 'data-slot': 'trace-trigger' })]
+const triggerStatus = createMixin<HTMLButtonElement, [status: TraceStatus | undefined]>((handle) => {
+  let rendered = false
+  let shown: TraceStatus | undefined
+
+  return (status) => {
+    if (!rendered) {
+      rendered = true
+      shown = status
+    } else if (status !== shown) {
+      shown = status
+      handle.queueTask((node) => announceTrace(node, spokenText(node)))
+    }
+
+    // Without a status of its own, a trigger keeps the one its caller gives it, as Tool's does.
+    return status === undefined ? handle.element : <handle.element data-status={status} />
+  }
+})
+
+/**
+ * A row's trigger on your `<button>`, beside `collapsible.trigger()`, with a
+ * chevron that turns down while open. It holds a line, or a line's icon,
+ * title and status directly, with `status` for the state of the work, which
+ * colors it, shimmers its title and is announced when it changes.
+ */
+function trigger({ status }: TraceLineOptions = {}): MixInput<HTMLButtonElement> {
+  return [triggerRule, attrs({ 'data-slot': 'trace-trigger' }), triggerStatus(status)]
 }
 
 // The margins close with the panel's height.

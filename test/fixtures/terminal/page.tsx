@@ -7,14 +7,25 @@ import type { Handle, RemixNode } from 'remix/component'
 import { ImportMap } from 'remix/component/server'
 import type { ImportMapData } from 'remix/component/server'
 
-import { Terminal, TerminalDemo, TerminalError, TerminalStates } from '../../../registry/examples/terminal.tsx'
 import {
-  TestResults,
+  TerminalDemo,
+  TerminalError,
+  TerminalIcon,
+  TerminalStates,
+  terminal,
+} from '../../../registry/examples/terminal.tsx'
+import {
+  FileCodeIcon,
+  FlaskConicalIcon,
   TestResultsDemo,
   TestResultsStates,
   TestResultsSuites,
+  testResults,
 } from '../../../registry/examples/test-results.tsx'
-import { trace } from '#remixcn/ui/trace.tsx'
+import { CheckIcon, XIcon } from '#remixcn/lib/icons.tsx'
+import { codeBlock, CodeBlockContent } from '#remixcn/ui/code-block.tsx'
+import { collapsible } from '#remixcn/ui/collapsible.tsx'
+import { trace, traceStatusWords } from '#remixcn/ui/trace.tsx'
 
 interface ScriptEntry {
   href: string
@@ -177,20 +188,86 @@ function ThemePanel(handle: Handle<{ theme: 'light' | 'dark' }>) {
 function ServerOnly() {
   return () => (
     <div mix={trace()}>
-      <Terminal command="pnpm build" running output={'> acme-invoices@0.1.0 build\n> node build.ts'} />
-      <Terminal command="pnpm lint" exitCode={1} output="Found 0 warnings and 2 errors." />
-      <TestResults
-        command="pnpm test"
-        suites={[
-          {
-            name: 'tax.test.ts',
-            tests: [
-              { name: 'rounds to the cent', status: 'passed' },
-              { name: 'applies the reduced rate', status: 'failed', error: 'Expected 2.60, received 2.6' },
-            ],
-          },
-        ]}
-      />
+      <collapsible.Context defaultOpen>
+        <button mix={[terminal.trigger({ running: true }), collapsible.trigger()]}>
+          <span mix={trace.icon()}>
+            <TerminalIcon />
+          </span>
+          <span mix={trace.title()}>Running pnpm build</span>
+          <span mix={trace.status()}>{traceStatusWords('running')}</span>
+        </button>
+        <div mix={[trace.content(), collapsible.panel()]}>
+          <div mix={codeBlock({ size: 'sm' })}>
+            <CodeBlockContent wrap mix={terminal.output({ running: true })}>
+              {'> acme-invoices@0.1.0 build\n> node build.ts'}
+            </CodeBlockContent>
+          </div>
+        </div>
+      </collapsible.Context>
+      <collapsible.Context>
+        <button mix={[terminal.trigger({ exitCode: 1 }), collapsible.trigger()]}>
+          <span mix={trace.icon()}>
+            <TerminalIcon />
+          </span>
+          <span mix={trace.title()}>pnpm lint exited with code 1</span>
+          <span mix={trace.status()}>{traceStatusWords('error')}</span>
+        </button>
+        <div mix={[trace.content(), collapsible.panel()]}>
+          <div mix={codeBlock({ size: 'sm' })}>
+            <CodeBlockContent wrap mix={terminal.output()}>
+              Found 0 warnings and 2 errors.
+            </CodeBlockContent>
+          </div>
+        </div>
+      </collapsible.Context>
+      <collapsible.Context defaultOpen>
+        <button mix={[testResults.summary({ state: 'failed' }), collapsible.trigger()]}>
+          <span mix={trace.icon()}>
+            <FlaskConicalIcon />
+          </span>
+          <span mix={trace.title()}>Ran 2 tests, 1 failed</span>
+        </button>
+        <div mix={[trace.content(), collapsible.panel()]}>
+          <div mix={trace()}>
+            <collapsible.Context defaultOpen>
+              <button mix={[testResults.suite({ failed: 1 }), collapsible.trigger()]}>
+                <span mix={trace.icon()}>
+                  <FileCodeIcon />
+                </span>
+                <span mix={trace.title()}>tax.test.ts, 2 tests, 1 failed</span>
+              </button>
+              <div mix={[trace.content(), collapsible.panel()]}>
+                <div mix={trace()}>
+                  <span mix={testResults.case({ status: 'passed' })}>
+                    <span mix={trace.icon()}>
+                      <CheckIcon />
+                    </span>
+                    <span mix={trace.title()}>rounds to the cent</span>
+                  </span>
+                  <collapsible.Context defaultOpen>
+                    <button mix={[trace.trigger(), collapsible.trigger()]}>
+                      <span mix={testResults.case({ status: 'failed' })}>
+                        <span mix={trace.icon()}>
+                          <XIcon />
+                        </span>
+                        <span mix={trace.title()}>applies the reduced rate</span>
+                        <span mix={trace.status()}>{traceStatusWords('error')}</span>
+                      </span>
+                    </button>
+                    <div mix={[trace.content(), collapsible.panel()]}>
+                      <div mix={codeBlock({ size: 'sm' })}>
+                        <CodeBlockContent wrap mix={testResults.error()}>
+                          Expected 2.60, received 2.6
+                        </CodeBlockContent>
+                      </div>
+                    </div>
+                  </collapsible.Context>
+                </div>
+              </div>
+            </collapsible.Context>
+          </div>
+        </div>
+      </collapsible.Context>
     </div>
   )
 }
