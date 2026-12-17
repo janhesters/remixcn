@@ -318,6 +318,10 @@ describe('Chain of Thought, Reasoning and Plan examples', () => {
         .getAttribute('href'),
       'https://nextjs.org/docs/app/api-reference/components/image',
     )
+    // A closed reasoning row's text is in the page, hidden, so it reads before hydration.
+    let closedText = staticPage.locator('[data-example="Reasoning: collapsed"] [data-slot="reasoning-content"]')
+    assert.match((await closedText.textContent()) ?? '', /Image optimization takes 3m 50s\./)
+    assert.equal(await closedText.isVisible(), false)
 
     // A closed plan's steps are in the server's page, hidden.
     let closedSteps = staticPage.locator('[data-example="Plan: collapsed"] [data-plan-step]')
