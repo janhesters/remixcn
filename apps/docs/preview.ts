@@ -7,9 +7,11 @@ import { readFile, stat } from 'node:fs/promises'
 import { extname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { serve } from 'remix/node-fetch-server'
+import { FastResponse, serve } from 'remix/node-fetch-server'
 
+import { docsHtmlCacheControl, isEligibleDocsPath } from './app/public/docs-nav.ts'
 import { basePath } from './app/site.ts'
+import { attachGracefulShutdown } from './shutdown.ts'
 import { staticFilePath } from './static.ts'
 
 const types: Record<string, string> = {
@@ -60,20 +62,34 @@ export function createStaticSite(directory: string, base = basePath) {
     if (found === 'missing') return notFound()
     if (found === 'directory') return Response.redirect(new URL(`${pathname}/`, request.url), 301)
 
+    let extension = extname(file)
+    let headers: Record<string, string> = {
+      'Content-Type': types[extension] ?? 'application/octet-stream',
+    }
+    if (extension === '.html' && isEligibleDocsPath(pathname, base)) {
+      headers['Cache-Control'] = docsHtmlCacheControl
+    }
+
     let body = request.method === 'HEAD' ? null : await readFile(file)
-    return new Response(body, {
-      headers: { 'Content-Type': types[extname(file)] ?? 'application/octet-stream' },
-    })
+    return new FastResponse(body, { headers })
   }
 }
 
-if (import.meta.main) {
-  let directory = resolve(process.argv[2] ?? fileURLToPath(new URL('../../dist/site', import.meta.url)))
+export async function startPreviewServer(
+  directory = resolve(process.argv[2] ?? fileURLToPath(new URL('../../dist/site', import.meta.url))),
+  port = Number(process.env.PORT ?? 4441),
+  base = basePath,
+) {
   let server = await serve({
-    fetch: createStaticSite(directory),
+    fetch: createStaticSite(directory, base),
     hostname: 'localhost',
-    port: Number(process.env.PORT ?? 4441),
+    port,
   })
+  let lifecycle = attachGracefulShutdown(server)
+  return { server, ...lifecycle }
+}
 
+if (import.meta.main) {
+  let { server } = await startPreviewServer()
   process.stdout.write(`RemixCN site build: ${new URL(basePath, server.url)}\n`)
 }

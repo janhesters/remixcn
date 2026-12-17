@@ -58,6 +58,7 @@ import {
 } from './metadata.ts'
 import type { PageMetadata } from './metadata.ts'
 import { navigationGroups, pages, searchEntries } from './pages.ts'
+import { docsHtmlCacheControl } from './public/docs-nav.ts'
 import { createSearchIndex } from './search-index.ts'
 import { basePath, href, manualHref, markdownAliases, markdownHref, publicUrl, searchIndexUrl } from './site.ts'
 import pageDates from './sitemap-dates.json' with { type: 'json' }
@@ -321,7 +322,11 @@ export async function createDocsSite(options: DocsSiteOptions = {}) {
   for (let page of pages) {
     let url = href(page.path)
     router.get(url, (context) =>
-      cache.serve(url, context.request, () => context.render(<DocsDocument page={page} assets={site} />)),
+      cache.serve(url, context.request, () =>
+        context.render(<DocsDocument page={page} assets={site} />, {
+          headers: { 'Cache-Control': docsHtmlCacheControl },
+        }),
+      ),
     )
   }
   // Each block's preview page, then the page the gallery frames in its place, where it has one.

@@ -8,6 +8,7 @@
 import { run } from 'remix/component'
 
 import { pageTheme } from '../../../../registry/lib/theme-keeper.ts'
+import { createDocsFrameHandlers } from './frame-cache.ts'
 import { keepClearOfHeader } from './header-offset.ts'
 import { highlightOnOpen } from './highlight-on-open.ts'
 import { keepTargetInPlace } from './keep-target.ts'
@@ -21,6 +22,23 @@ highlightOnOpen(document)
 revealFocusInRows(document)
 keepTargetInPlace(document)
 
+function detectBasePath(): string {
+  let describedBy = document.querySelector('link[rel="describedby"]')?.getAttribute('href')
+  if (!describedBy) return '/'
+  try {
+    let pathname = new URL(describedBy, location.origin).pathname
+    return pathname.endsWith('llms.txt') ? pathname.slice(0, -'llms.txt'.length) || '/' : '/'
+  } catch {
+    return '/'
+  }
+}
+
+let navigationController = new AbortController()
+let { resolveFrame, prefetch } = createDocsFrameHandlers({
+  signal: navigationController.signal,
+  base: detectBasePath(),
+})
+
 let app = run({
   async loadModule(moduleUrl, exportName) {
     let module = await import(moduleUrl)
@@ -28,6 +46,8 @@ let app = run({
     if (typeof Component !== 'function') throw new Error(`Unknown component: ${moduleUrl}#${exportName}`)
     return Component
   },
+  resolveFrame,
+  prefetch,
 })
 
 app.addEventListener('error', (event) => console.error('Component error:', event.error))

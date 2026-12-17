@@ -81,6 +81,8 @@ function ArrowRight() {
 export interface HeroAction {
   title: string
   href: string
+  /** Optional Remix link prefetch trigger for read-only docs destinations. */
+  prefetch?: 'intent' | 'viewport'
 }
 
 export interface HeroProps {
@@ -115,10 +117,10 @@ export function Hero(handle: Handle<HeroProps>) {
         </h1>
         <p mix={styles.lead}>{summary}</p>
         <div mix={styles.actions}>
-          <a href={primary.href} mix={[button(), styles.primary]}>
+          <a href={primary.href} data-rmx-prefetch={primary.prefetch} mix={[button(), styles.primary]}>
             {primary.title}
           </a>
-          <a href={secondary.href} mix={button({ variant: 'secondary' })}>
+          <a href={secondary.href} data-rmx-prefetch={secondary.prefetch} mix={button({ variant: 'secondary' })}>
             {secondary.title}
           </a>
         </div>

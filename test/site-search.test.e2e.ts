@@ -564,8 +564,13 @@ describe('the search', () => {
       requests.indexLoads().map((url) => new URL(url).search),
       [''],
     )
+    // Ignore static /assets/registry/... module prefetches from adjacent viewport links;
+    // any search query or /docs/registry/ request while merely typing would still fail here.
+    let assetsPrefix = `${href()}assets/`
     assert.deepEqual(
-      requests.urls.filter((url) => /cascade|registry\b/i.test(decodeURIComponent(url))),
+      requests.urls.filter(
+        (url) => !new URL(url).pathname.startsWith(assetsPrefix) && /cascade|registry\b/i.test(decodeURIComponent(url)),
+      ),
       [],
     )
     assert.deepEqual(problems, [])

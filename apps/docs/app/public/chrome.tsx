@@ -10,6 +10,7 @@ import { clientEntry, on, ref } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { Icon } from '../../../../registry/lib/icons.tsx'
+import { pending } from '../../../../registry/lib/navigation.ts'
 import { pageTheme } from '../../../../registry/lib/theme-keeper.ts'
 import type { ThemeKeeper } from '../../../../registry/lib/theme-keeper.ts'
 import { button } from '../../../../registry/ui/button.tsx'
@@ -18,6 +19,7 @@ import { separator } from '../../../../registry/ui/separator.tsx'
 import { Sidebar, sidebar } from '../../../../registry/ui/sidebar.tsx'
 
 import { brandMark } from './brand-mark.ts'
+import { isEligibleDocsHref } from './docs-nav.ts'
 import { currentStates } from './nav-current.ts'
 import { DocsSearch } from './search.tsx'
 import type { SearchEntry } from './search.tsx'
@@ -71,6 +73,12 @@ export interface DocsChromeProps {
 
 /** Where the sidebar shows beside the page, and the Menu button hides. */
 const wideQuery = '(width >= 64rem)'
+
+function isEligibleChromeLink(item: NavItem, base: string) {
+  if (item.document) return false
+  let origin = typeof location !== 'undefined' ? location.href : 'https://remixcn.com/'
+  return isEligibleDocsHref(item.href, origin, base)
+}
 
 /** Whether a click on a link opens it in this tab, as Remix's runtime then does in place. */
 function opensHere(event: MouseEvent) {
@@ -180,6 +188,7 @@ function MenuIcon() {
 function DocsMenu(
   handle: Handle<
     Pick<DocsChromeProps, 'current' | 'navigation' | 'links'> & {
+      base: string
       header: () => HTMLElement | null
       open: boolean
       onOpenChange: (open: boolean) => void
@@ -215,7 +224,7 @@ function DocsMenu(
       })
     }
 
-    let { current, navigation, links, header, open } = handle.props
+    let { current, navigation, links, base, header, open } = handle.props
     // The groups come first, so Components in Sections is the index's current page, as in the sidebar.
     let marked = withStates(navigation, current, links)
 
@@ -257,7 +266,11 @@ function DocsMenu(
                 <ul>
                   {marked.after.map((link) => (
                     <li key={link.href}>
-                      <a href={link.href} aria-current={link.state}>
+                      <a
+                        href={link.href}
+                        aria-current={link.state}
+                        data-rmx-prefetch={isEligibleChromeLink(link, base) ? 'intent' : undefined}
+                      >
                         {link.title}
                       </a>
                     </li>
@@ -276,6 +289,7 @@ function DocsMenu(
                           href={item.href}
                           aria-current={item.state}
                           data-rmx-document={item.document ? '' : undefined}
+                          data-rmx-prefetch={isEligibleChromeLink(item, base) ? 'intent' : undefined}
                         >
                           {item.title}
                         </a>
@@ -308,7 +322,7 @@ function revealCurrent(container: HTMLElement) {
 }
 
 /** The wide screen's navigation, beside the page. It opens scrolled to the current page. */
-function DocsSidebar(handle: Handle<Pick<DocsChromeProps, 'current' | 'navigation'>>) {
+function DocsSidebar(handle: Handle<Pick<DocsChromeProps, 'current' | 'navigation'> & { base: string }>) {
   let container: HTMLElement | null = null
   let revealed: string | undefined
   let watching = false
@@ -318,7 +332,7 @@ function DocsSidebar(handle: Handle<Pick<DocsChromeProps, 'current' | 'navigatio
   }
 
   return () => {
-    let { current, navigation } = handle.props
+    let { current, navigation, base } = handle.props
     if (typeof document !== 'undefined' && revealed !== current) {
       handle.queueTask(() => {
         reveal()
@@ -340,18 +354,23 @@ function DocsSidebar(handle: Handle<Pick<DocsChromeProps, 'current' | 'navigatio
                 </div>
                 <div mix={sidebar.groupContent()}>
                   <ul aria-labelledby={`docs-nav-${index}`} mix={sidebar.menu()}>
-                    {group.items.map((item) => (
-                      <li key={item.href} mix={sidebar.menuItem()}>
-                        <a
-                          href={item.href}
-                          aria-current={item.state}
-                          data-rmx-document={item.document ? '' : undefined}
-                          mix={sidebar.menuButton({ isActive: item.state !== undefined })}
-                        >
-                          {item.title}
-                        </a>
-                      </li>
-                    ))}
+                    {group.items.map((item) => {
+                      let eligible = isEligibleChromeLink(item, base)
+                      let buttonLook = sidebar.menuButton({ isActive: item.state !== undefined })
+                      return (
+                        <li key={item.href} mix={sidebar.menuItem()}>
+                          <a
+                            href={item.href}
+                            aria-current={item.state}
+                            data-rmx-document={item.document ? '' : undefined}
+                            data-rmx-prefetch={eligible ? 'intent' : undefined}
+                            mix={eligible ? [buttonLook, pending()] : buttonLook}
+                          >
+                            {item.title}
+                          </a>
+                        </li>
+                      )
+                    })}
                   </ul>
                 </div>
               </div>
@@ -401,11 +420,19 @@ export const DocsChrome = clientEntry(import.meta.url, function DocsChrome(handl
               current={current}
               navigation={navigation}
               links={links}
+              base={brand.href}
               header={() => header}
               open={menuOpen}
               onOpenChange={setMenuOpen}
             />
-            <a href={brand.href} data-docs-brand="" mix={button({ variant: 'ghost', size: 'sm' })}>
+            <a
+              href={brand.href}
+              data-docs-brand=""
+              data-rmx-prefetch={
+                isEligibleChromeLink({ title: brand.name, href: brand.href }, brand.href) ? 'intent' : undefined
+              }
+              mix={button({ variant: 'ghost', size: 'sm' })}
+            >
               <BrandMark />
               <span data-docs-brand-name="">{brand.name}</span>
             </a>
@@ -415,6 +442,7 @@ export const DocsChrome = clientEntry(import.meta.url, function DocsChrome(handl
                   key={link.href}
                   href={link.href}
                   aria-current={link.href === current ? 'page' : undefined}
+                  data-rmx-prefetch={isEligibleChromeLink(link, brand.href) ? 'intent' : undefined}
                   mix={button({ variant: 'ghost', size: 'sm' })}
                 >
                   {link.title}
@@ -440,7 +468,7 @@ export const DocsChrome = clientEntry(import.meta.url, function DocsChrome(handl
               ) : null}
             </div>
           </header>
-          {hasSidebar ? <DocsSidebar current={current} navigation={navigation} /> : null}
+          {hasSidebar ? <DocsSidebar current={current} navigation={navigation} base={brand.href} /> : null}
         </div>
       </sidebar.Context>
     )
