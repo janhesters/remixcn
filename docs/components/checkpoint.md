@@ -83,6 +83,8 @@ Render Restore only while something follows the turn, so it never offers a press
 
 Restore stays disabled until your client entry runs in the browser, so server HTML never shows a button that does nothing. `CheckpointDemo` is a client entry without props: it plays a scripted conversation from timers, and Continue sends the next message again.
 
+Take `checkpoint.status()` off an element that stays, and the words it said go with it, while your own content in the element stays. Put it back, and it says the checkpoint's current state again.
+
 ## Differences from shadcn
 
 - shadcn's page composes Marker and Button in place. So do you, with mixins that add the event with the turn's id, the focus and the status, and with AI SDK Elements' icon.

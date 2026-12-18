@@ -1,4 +1,4 @@
-import { on } from 'remix/component'
+import { createMixin, on } from 'remix/component'
 import type { RemixNode } from 'remix/component'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
@@ -151,5 +151,94 @@ describe('checkpoint.root() and checkpoint.status() on plain elements', () => {
     await mount.unmount()
     await mount.act(settle)
     assert.equal(mount.container.querySelector('[data-slot="checkpoint"]'), null)
+  })
+})
+
+describe('checkpoint.status() removed from a host that stays', () => {
+  /** The checkpoint after a restore, its status span kept, with the role on it or your own words in it. */
+  const keptSpan = (role: boolean, words?: string) => (
+    <div mix={checkpoint.root()}>
+      <span mix={checkpoint.content()}>
+        Button renamed
+        {null}
+        <span mix={role ? checkpoint.status('Restored to Button renamed') : undefined}>{words}</span>
+      </span>
+    </div>
+  )
+
+  it('clears the words it said, keeps your own, and says the current state again once it comes back', async (t) => {
+    let { mount, status, press } = await mountPoint(t)
+    let span = () => mount.element.querySelector<HTMLElement>(':scope > span > span')!
+
+    await press()
+    let host = span()
+    assert.equal(status(), 'Restored to Button renamed')
+
+    await mount.update({ element: keptSpan(false) })
+    await mount.act(settle)
+    assert.equal(span(), host)
+    assert.equal(host.getAttribute('role'), null)
+    assert.equal(host.textContent, '')
+
+    await mount.update({ element: keptSpan(false, 'Your own words') })
+    await mount.act(settle)
+    assert.equal(span(), host)
+    assert.equal(host.textContent, 'Your own words')
+
+    await mount.update({ element: keptSpan(false) })
+    await mount.act(settle)
+    assert.equal(host.textContent, '')
+    await mount.update({ element: keptSpan(true) })
+    await mount.act(settle)
+    assert.equal(span(), host)
+    assert.equal(host.getAttribute('role'), 'status')
+    assert.equal(host.textContent, 'Restored to Button renamed')
+
+    await mount.update({ element: point(true) })
+    await mount.act(settle)
+    assert.equal(span(), host)
+    assert.equal(host.textContent, '')
+  })
+
+  it('writes nothing from a host update queued before it came off, and leaves the words you put in its place', async (t) => {
+    let poke = (): Promise<unknown> => Promise.resolve()
+    // A caller's own mixin on the same span, which renders the span's mixins again.
+    let keeper = createMixin<HTMLElement>((handle) => {
+      poke = () => handle.update()
+      return () => handle.element
+    })
+    let view = (followed: boolean, role: boolean, words?: string) => (
+      <div mix={checkpoint.root()}>
+        <span mix={checkpoint.content()}>
+          Button renamed
+          {followed ? restoreButton('m2') : null}
+          <span mix={[keeper(), role && checkpoint.status('Restored to Button renamed')]}>{words}</span>
+        </span>
+      </div>
+    )
+    let mount = await mountMixins(t, view(true, true), {
+      within: (element) => (
+        <div mix={onCheckpointRestore(() => void mount.update({ element: view(false, true) }))}>
+          {inContext(element)}
+        </div>
+      ),
+    })
+    await mount.act(settle)
+    await mount.act(() => mount.element.querySelector('button')!.click())
+    await mount.act(settle)
+    let host = mount.element.querySelector<HTMLElement>(':scope > span > span')!
+    assert.equal(host.textContent, 'Restored to Button renamed')
+
+    await Promise.all([poke(), mount.update({ element: view(false, false, 'Your own words') })])
+    await mount.act(settle)
+    assert.equal(mount.element.querySelector(':scope > span > span'), host)
+    assert.equal(host.getAttribute('role'), null)
+    assert.equal(host.textContent, 'Your own words')
+
+    await mount.update({ element: view(false, false) })
+    await mount.act(settle)
+    await Promise.all([poke(), mount.update({ element: view(false, false) })])
+    await mount.act(settle)
+    assert.equal(host.textContent, '')
   })
 })
