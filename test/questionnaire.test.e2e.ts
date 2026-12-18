@@ -354,6 +354,42 @@ describe('Questionnaire examples', () => {
     assert.equal(await question(page, 'demo', 'signals').getAttribute('data-status'), 'skipped')
   })
 
+  it('name no Enter on the kept text of a skipped question, and name it again once answered', async (t) => {
+    let { page } = await open(t)
+    let skip = example(page, 'skip')
+    let constraint = skip.getByRole('textbox', { name: 'Another implementation constraint' })
+    let constraintKeys = (keys: string | null) =>
+      skip
+        .locator(
+          `input[aria-label="Another implementation constraint"]${keys === null ? ':not([aria-keyshortcuts])' : `[aria-keyshortcuts="${keys}"]`}`,
+        )
+        .waitFor({ state: 'attached' })
+    let constraintsStatus = (status: string) =>
+      skip.locator(`fieldset[data-name="constraints"][data-status="${status}"]`).waitFor({ state: 'attached' })
+
+    await skip.getByRole('radio', { name: 'Bug fix' }).check()
+    await skip.getByRole('button', { name: 'Next' }).press('Enter')
+    await constraint.fill('Keep the old endpoint')
+    await constraintKeys('Enter')
+    await skip.getByRole('button', { name: 'Skip' }).press('Enter')
+    assert.equal(await activeName(page, 'skip'), 'review')
+    await skip.getByRole('button', { name: 'Previous' }).press('Enter')
+    assert.equal(await activeName(page, 'skip'), 'constraints')
+
+    // The skip keeps what was typed, but it isn't the answer, so it names no Enter.
+    await constraintsStatus('skipped')
+    assert.equal(await constraint.inputValue(), 'Keep the old endpoint')
+    await constraintKeys(null)
+
+    // Typing again ends the skip, and Enter goes on from the answer as before.
+    await constraint.press('End')
+    await constraint.pressSequentially('s')
+    await constraintsStatus('answered')
+    await constraintKeys('Enter')
+    await constraint.press('Enter')
+    assert.equal(await activeName(page, 'skip'), 'review')
+  })
+
   it('refuse a public summary on submit, go back to its question, and clear the message on a new answer', async (t) => {
     let { page } = await open(t)
     let validation = example(page, 'validation')

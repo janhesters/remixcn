@@ -1137,16 +1137,20 @@ function QuestionnaireContext(handle: Handle<QuestionnaireContextProps, Question
   }
 
   // Each answer names its own keys, as its question does: its choice's key,
-  // and Enter once it's the answer. Your own aria-keyshortcuts stays first.
+  // and Enter once it's the answer, which a skipped question has none of.
+  // Your own aria-keyshortcuts stays first.
   function markShortcuts() {
     for (let [control] of ownKeys) if (!control.isConnected) ownKeys.delete(control)
     for (let { node, item } of ownEntries(items)) {
       let controls = controlsIn(node).filter((control) => !control.disabled)
       let picked = controls.some((control) => isChoice(control) && control.checked)
       let text = controls.find((control) => !isChoice(control) && control.value.trim() !== '')
+      let answered = statusOf(item.id) === 'answered'
       for (let control of controlsIn(node)) {
         let answer =
-          !control.disabled && (isChoice(control) ? control.checked : control === text && (item.multiple || !picked))
+          answered &&
+          !control.disabled &&
+          (isChoice(control) ? control.checked : control === text && (item.multiple || !picked))
         let keys = [isChoice(control) ? choiceKey(control) : null, answer ? 'Enter' : null]
         if (!ownKeys.has(control)) ownKeys.set(control, control.getAttribute('aria-keyshortcuts'))
         let value = [ownKeys.get(control), ...keys].filter(Boolean).join(' ')

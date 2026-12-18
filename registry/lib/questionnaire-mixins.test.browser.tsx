@@ -33,6 +33,7 @@ type Defaults = Record<string, string | string[]>
 interface SurveyProps extends Omit<QuestionnaireContextProps, 'children'> {
   rtl?: boolean
   defaults?: Defaults
+  textKeys?: string
   form?: QuestionnaireFormOptions
   mix?: MixInput<HTMLFormElement>
 }
@@ -58,7 +59,7 @@ function option(defaults: Defaults, name: string, value: string, label: string, 
 
 function Survey(handle: Handle<SurveyProps>) {
   return () => {
-    let { rtl, defaults = {}, form, mix, ...props } = handle.props
+    let { rtl, defaults = {}, textKeys, form, mix, ...props } = handle.props
     let typed = defaults.direction
     let text = typeof typed === 'string' && !['delegation', 'questions'].includes(typed) ? typed : undefined
 
@@ -73,7 +74,12 @@ function Survey(handle: Handle<SurveyProps>) {
               <div mix={questionnaire.choices()}>
                 {option(defaults, 'direction', 'delegation', 'Sub-agent delegation')}
                 {option(defaults, 'direction', 'questions', 'Question prompts')}
-                <input name="direction" aria-label="Another direction" defaultValue={text} />
+                <input
+                  name="direction"
+                  aria-label="Another direction"
+                  aria-keyshortcuts={textKeys}
+                  defaultValue={text}
+                />
               </div>
               <questionnaire.Error />
             </fieldset>
@@ -819,6 +825,40 @@ describe('questionnaire in the browser', () => {
     await act(() => root.render(<Survey />))
     await act(() => settle())
     assert.deepEqual(keys(), [null, null, null])
+  })
+
+  it('names no Enter on the kept text of a skipped question, and names it again once the person answers', async (t) => {
+    let optional = [{ id: 'direction' }, { id: 'signals', multiple: true }, { id: 'timing', required: true }]
+    let { container, act } = await mount(t, <Survey items={optional} shortcuts="letters" textKeys="Alt+T" />)
+    let input = text(container)
+    let keys = () =>
+      [choice(container, 'delegation'), choice(container, 'questions'), input].map((control) =>
+        control.getAttribute('aria-keyshortcuts'),
+      )
+
+    await type(act, input, 'Inbox triage')
+    assert.deepEqual(keys(), ['A', 'B', 'Alt+T Enter'])
+    await click(act, action(container, 'skip'))
+    await click(act, action(container, 'previous'))
+    assert.equal(active(container), 'direction')
+    assert.equal(item(container, 'direction').dataset.status, 'skipped')
+    assert.equal(input.value, 'Inbox triage', 'the skip keeps the text')
+    assert.deepEqual(keys(), ['A', 'B', 'Alt+T'], 'the kept text isn’t the answer')
+
+    input.focus()
+    await act(() => press('Enter'))
+    await act(() => settle())
+    assert.equal(active(container), 'signals', 'Enter still goes on from a skipped question')
+
+    await click(act, action(container, 'previous'))
+    await type(act, input, 'Inbox triage, again')
+    assert.equal(item(container, 'direction').dataset.status, 'answered')
+    assert.deepEqual(keys(), ['A', 'B', 'Alt+T Enter'], 'the text is the answer again')
+
+    await click(act, action(container, 'skip'))
+    await click(act, action(container, 'previous'))
+    await click(act, choice(container, 'questions'))
+    assert.deepEqual(keys(), ['A', 'B Enter', 'Alt+T'], 'a picked choice ends the skip too')
   })
 
   it('leaves a disabled choice out of the answers and the keys', async (t) => {
