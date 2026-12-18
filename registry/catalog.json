@@ -1213,11 +1213,7 @@
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/examples/questionnaire-example.tsx",
       "dependsOn": [
         "theme",
-        "styles",
-        "icons",
-        "button",
-        "input",
-        "spinner"
+        "questionnaire-mixins"
       ],
       "upstreamImports": [
         "@shadcn/react",
@@ -3065,6 +3061,26 @@
       "upstreamImports": [],
       "target": "registry/lib/chain-of-thought-mixins.ts",
       "note": "Holds chainOfThought and its roles, which Chain of Thought exposes: the summary, its header and its list of steps on Trace's mixins beside collapsible.trigger() and collapsible.panel(), each step's status, and the look of search results and images, with chainOfThoughtStatusWords()."
+    },
+    {
+      "name": "questionnaire-mixins",
+      "title": "Questionnaire mixins",
+      "kind": "helper",
+      "batch": 8,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/questionnaire.tsx",
+      "dependsOn": [
+        "styles",
+        "icons",
+        "state"
+      ],
+      "upstreamImports": [
+        "@shadcn/react",
+        "cn",
+        "icon-placeholder",
+        "react"
+      ],
+      "target": "registry/lib/questionnaire-mixins.tsx",
+      "note": "Holds questionnaire and its roles, which Questionnaire exposes: questionnaire.Context keeps the current question, the checks and the keys, and questionnaire.form(), item(), choice() and the action mixins put the look, ARIA and behavior on the native form, fieldsets, labels and buttons you render. Its parts join the Context through state.ts, and its changes are events."
     }
   ],
   "patterns": [

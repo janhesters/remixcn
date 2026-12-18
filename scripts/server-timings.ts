@@ -155,7 +155,7 @@ export const serverSeconds: Record<string, number> = {
   'registry/ui/pagination.test.tsx': 1,
   'registry/ui/popover.test.tsx': 1,
   'registry/ui/progress.test.tsx': 1,
-  'registry/ui/questionnaire.test.tsx': 1,
+  'registry/lib/questionnaire-mixins.test.tsx': 1,
   'registry/ui/radio-group.test.tsx': 1,
   'registry/ui/resizable.test.tsx': 1,
   'registry/ui/scroll-area.test.tsx': 1,

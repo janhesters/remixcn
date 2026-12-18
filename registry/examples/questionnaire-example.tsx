@@ -9,35 +9,26 @@ import { XIcon } from '#remixcn/lib/icons.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
 import { card } from '#remixcn/ui/card.tsx'
+import { checkbox } from '#remixcn/ui/checkbox.tsx'
 import { dialog, onDialogChange } from '#remixcn/ui/dialog.tsx'
+import { input } from '#remixcn/ui/input.tsx'
 import { nativeSelect } from '#remixcn/ui/native-select.tsx'
 import {
-  Questionnaire,
-  QuestionnaireActions,
-  QuestionnaireChoice,
-  QuestionnaireChoiceDescription,
-  QuestionnaireChoices,
-  QuestionnaireDescription,
-  QuestionnaireError,
-  QuestionnaireInput,
-  QuestionnaireItem,
-  QuestionnaireNext,
-  QuestionnairePrevious,
-  QuestionnaireProgress,
-  QuestionnaireSkip,
-  QuestionnaireSubmit,
+  onQuestionnaireAnswersChange,
+  onQuestionnaireItemChange,
+  onQuestionnaireStatusChange,
+  onQuestionnaireSubmit,
+  questionnaire,
   QuestionnaireSubmitError,
-  QuestionnaireTitle,
 } from '#remixcn/ui/questionnaire.tsx'
-import type {
-  QuestionnaireItemDefinition,
-  QuestionnaireItemStatus,
-  QuestionnaireSnapshot,
-} from '#remixcn/ui/questionnaire.tsx'
+import type { QuestionnaireItemDefinition, QuestionnaireItemStatus } from '#remixcn/ui/questionnaire.tsx'
+import { radio } from '#remixcn/ui/radio-group.tsx'
+import { Spinner } from '#remixcn/ui/spinner.tsx'
 
-// Every example is a client entry: a questionnaire keeps its answers and its
-// current question in the browser, inside your entry. Each one shows what it
-// would send in a status line, where your app would send it to its server.
+// Every example is a client entry: a questionnaire keeps its current
+// question and its checks in the browser, inside your entry. Each one shows
+// what it would send in a status line, where your app would send it to its
+// server.
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const smallText = { fontSize: 'var(--text-sm)', lineHeight: 'var(--text-sm--line-height)' }
@@ -53,8 +44,10 @@ const labelStyles = css({ ...smallText, display: 'inline-flex', alignItems: 'cen
 const strongStyles = css({ fontWeight: 500 })
 const outline = button({ variant: 'outline' })
 
-/** Formats a snapshot's answers on one line, such as "direction: delegation · signals: skipped". */
-export function describeAnswers(answers: QuestionnaireSnapshot['answers']) {
+type Answers = Record<string, string | string[] | null>
+
+/** Formats a submit's answers on one line, such as "direction: delegation · signals: skipped". */
+export function describeAnswers(answers: Answers) {
   return Object.entries(answers)
     .map(
       ([name, answer]) =>
@@ -71,145 +64,173 @@ function Result(handle: Handle<{ children?: RemixNode }>) {
   )
 }
 
-function Navigation(handle: Handle<{ submit?: RemixNode; pendingLabel?: RemixNode; children?: RemixNode }>) {
-  return () => (
-    <QuestionnaireActions>
-      {handle.props.children}
-      <QuestionnairePrevious />
-      <QuestionnaireSkip />
-      <QuestionnaireNext />
-      <QuestionnaireSubmit pendingLabel={handle.props.pendingLabel}>
-        {handle.props.submit ?? 'Save answers'}
-      </QuestionnaireSubmit>
-    </QuestionnaireActions>
+interface ChoiceOptions {
+  /** A checkbox, for a question with several answers. */
+  multiple?: boolean
+  /** Asks the browser for an answer without a script. */
+  required?: boolean
+  disabled?: boolean
+  checked?: boolean
+}
+
+/** One fixed answer: your label around a native radio, or a checkbox for several answers. */
+function choice(name: string, value: string, text: RemixNode, options: ChoiceOptions = {}) {
+  let { multiple = false, required = false, disabled = false, checked = false } = options
+  return (
+    <label key={value} mix={questionnaire.choice()}>
+      <input
+        type={multiple ? 'checkbox' : 'radio'}
+        name={name}
+        value={value}
+        required={required || undefined}
+        disabled={disabled || undefined}
+        defaultChecked={checked || undefined}
+        mix={multiple ? checkbox() : radio()}
+      />
+      <span>{text}</span>
+    </label>
+  )
+}
+
+/** Previous, Skip, Next and Submit, each showing only where it applies. */
+function navigation(submit: RemixNode = 'Save answers') {
+  return (
+    <div mix={questionnaire.actions()}>
+      <button mix={[outline, questionnaire.previous()]}>Previous</button>
+      <button mix={[outline, questionnaire.skip()]}>Skip</button>
+      <button mix={[button(), questionnaire.next()]}>Next</button>
+      <button mix={[button(), questionnaire.submit()]}>{submit}</button>
+    </div>
   )
 }
 
 const planItems = [
-  {
-    name: 'direction',
-    required: true,
-    choices: [{ value: 'tool-calls' }, { value: 'approvals' }, { value: 'handoffs' }],
-  },
-  {
-    name: 'signals',
-    multiple: true,
-    choices: [{ value: 'progress' }, { value: 'decisions' }, { value: 'risks' }, { value: 'next-step' }],
-  },
-  { name: 'timing', required: true, choices: [{ value: 'now' }, { value: 'next-cycle' }, { value: 'backlog' }] },
+  { id: 'direction', required: true },
+  { id: 'signals', multiple: true },
+  { id: 'timing', required: true },
 ] as const satisfies readonly QuestionnaireItemDefinition[]
 
 /**
  * Three questions: one answer or your own, several or a skip, and one
- * answer. Letter keys pick answers, and the snapshot shows below.
+ * answer. Letter keys pick answers, and the answers show below.
  */
 export const QuestionnaireDemo = clientEntry(import.meta.url, function QuestionnaireDemo(handle: Handle) {
   let result = ''
 
   return () => (
     <div mix={exampleStyles}>
-      <Questionnaire
-        aria-label="Agent plan"
-        defaultItem="direction"
-        items={planItems}
-        shortcuts="letters"
-        onSubmit={({ answers }) => {
-          result = `Agent plan saved. ${describeAnswers(answers)}`
-          void handle.update()
-        }}
-      >
-        <QuestionnaireProgress />
-        <QuestionnaireItem name="direction">
-          <QuestionnaireTitle>What should the agent build next?</QuestionnaireTitle>
-          <QuestionnaireDescription>Choose a direction or describe another task.</QuestionnaireDescription>
-          <QuestionnaireChoices>
-            <QuestionnaireChoice value="tool-calls">
-              <span mix={strongStyles}>Tool call timeline</span>
-              <QuestionnaireChoiceDescription>
-                Show what the agent ran and what came back.
-              </QuestionnaireChoiceDescription>
-            </QuestionnaireChoice>
-            <QuestionnaireChoice value="approvals">
-              <span mix={strongStyles}>Approval checkpoints</span>
-              <QuestionnaireChoiceDescription>
-                Ask before sensitive or destructive actions.
-              </QuestionnaireChoiceDescription>
-            </QuestionnaireChoice>
-            <QuestionnaireChoice value="handoffs">
-              <span mix={strongStyles}>Sub-agent handoffs</span>
-              <QuestionnaireChoiceDescription>
-                Make delegated work and results easier to follow.
-              </QuestionnaireChoiceDescription>
-            </QuestionnaireChoice>
-            <QuestionnaireInput aria-label="Another agent feature" placeholder="Describe another feature…" />
-          </QuestionnaireChoices>
-          <QuestionnaireError />
-        </QuestionnaireItem>
-        <QuestionnaireItem name="signals">
-          <QuestionnaireTitle>What should every progress update include?</QuestionnaireTitle>
-          <QuestionnaireDescription>Select all that apply, or skip this question.</QuestionnaireDescription>
-          <QuestionnaireChoices>
-            <QuestionnaireChoice value="progress">Progress</QuestionnaireChoice>
-            <QuestionnaireChoice value="decisions">Decisions</QuestionnaireChoice>
-            <QuestionnaireChoice value="risks">Risks</QuestionnaireChoice>
-            <QuestionnaireChoice value="next-step">Next step</QuestionnaireChoice>
-          </QuestionnaireChoices>
-          <QuestionnaireError />
-        </QuestionnaireItem>
-        <QuestionnaireItem name="timing">
-          <QuestionnaireTitle>When should work begin?</QuestionnaireTitle>
-          <QuestionnaireDescription>Choose when the agent should begin the work.</QuestionnaireDescription>
-          <QuestionnaireChoices>
-            <QuestionnaireChoice value="now">Start now</QuestionnaireChoice>
-            <QuestionnaireChoice value="next-cycle">Next development cycle</QuestionnaireChoice>
-            <QuestionnaireChoice value="backlog">Add it to the backlog</QuestionnaireChoice>
-          </QuestionnaireChoices>
-          <QuestionnaireError />
-        </QuestionnaireItem>
-        <Navigation submit="Save plan" />
-      </Questionnaire>
+      <questionnaire.Context items={planItems} defaultItem="direction" shortcuts="letters">
+        <form
+          aria-label="Agent plan"
+          mix={[
+            questionnaire.form(),
+            onQuestionnaireSubmit((event) => {
+              event.preventDefault()
+              result = `Agent plan saved. ${describeAnswers(event.answers)}`
+              void handle.update()
+            }),
+          ]}
+        >
+          <button mix={questionnaire.defaultButton()} />
+          <questionnaire.Progress />
+          <fieldset mix={questionnaire.item({ id: 'direction' })}>
+            <legend mix={questionnaire.title()}>What should the agent build next?</legend>
+            <p mix={questionnaire.description()}>Choose a direction or describe another task.</p>
+            <div mix={questionnaire.choices()}>
+              <label mix={questionnaire.choice()}>
+                <input type="radio" name="direction" value="tool-calls" mix={radio()} />
+                <span>
+                  <span mix={strongStyles}>Tool call timeline</span>
+                  <span mix={questionnaire.choiceDescription()}>Show what the agent ran and what came back.</span>
+                </span>
+              </label>
+              <label mix={questionnaire.choice()}>
+                <input type="radio" name="direction" value="approvals" mix={radio()} />
+                <span>
+                  <span mix={strongStyles}>Approval checkpoints</span>
+                  <span mix={questionnaire.choiceDescription()}>Ask before sensitive or destructive actions.</span>
+                </span>
+              </label>
+              <label mix={questionnaire.choice()}>
+                <input type="radio" name="direction" value="handoffs" mix={radio()} />
+                <span>
+                  <span mix={strongStyles}>Sub-agent handoffs</span>
+                  <span mix={questionnaire.choiceDescription()}>Make delegated work and results easier to follow.</span>
+                </span>
+              </label>
+              <input
+                name="direction"
+                aria-label="Another agent feature"
+                placeholder="Describe another feature…"
+                mix={input()}
+              />
+            </div>
+            <questionnaire.Error />
+          </fieldset>
+          <fieldset mix={questionnaire.item({ id: 'signals' })}>
+            <legend mix={questionnaire.title()}>What should every progress update include?</legend>
+            <p mix={questionnaire.description()}>Select all that apply, or skip this question.</p>
+            <div mix={questionnaire.choices()}>
+              {choice('signals', 'progress', 'Progress', { multiple: true })}
+              {choice('signals', 'decisions', 'Decisions', { multiple: true })}
+              {choice('signals', 'risks', 'Risks', { multiple: true })}
+              {choice('signals', 'next-step', 'Next step', { multiple: true })}
+            </div>
+            <questionnaire.Error />
+          </fieldset>
+          <fieldset mix={questionnaire.item({ id: 'timing' })}>
+            <legend mix={questionnaire.title()}>When should work begin?</legend>
+            <p mix={questionnaire.description()}>Choose when the agent should begin the work.</p>
+            <div mix={questionnaire.choices()}>
+              {choice('timing', 'now', 'Start now', { required: true })}
+              {choice('timing', 'next-cycle', 'Next development cycle', { required: true })}
+              {choice('timing', 'backlog', 'Add it to the backlog', { required: true })}
+            </div>
+            <questionnaire.Error />
+          </fieldset>
+          {navigation('Save plan')}
+        </form>
+      </questionnaire.Context>
       <Result>{result}</Result>
     </div>
   )
 })
 
-/** Checkboxes for several answers. The snapshot gives them as a list. */
+/** Checkboxes for several answers. The submit gives them as a list. */
 export const QuestionnaireMultiple = clientEntry(import.meta.url, function QuestionnaireMultiple(handle: Handle) {
   let result = ''
 
   return () => (
     <div mix={exampleStyles}>
-      <Questionnaire
-        aria-label="Agent context"
-        items={[
-          {
-            name: 'context',
-            required: true,
-            multiple: true,
-            choices: [{ value: 'source' }, { value: 'tests' }, { value: 'docs' }, { value: 'history' }],
-          },
-        ]}
-        shortcuts="letters"
-        onSubmit={({ answers }) => {
-          result = `Context selected. ${describeAnswers(answers)}`
-          void handle.update()
-        }}
-      >
-        <QuestionnaireItem name="context">
-          <QuestionnaireTitle>What context should the agent inspect?</QuestionnaireTitle>
-          <QuestionnaireDescription>Select every source that may affect the implementation.</QuestionnaireDescription>
-          <QuestionnaireChoices>
-            <QuestionnaireChoice value="source">Relevant source files</QuestionnaireChoice>
-            <QuestionnaireChoice value="tests">Existing tests</QuestionnaireChoice>
-            <QuestionnaireChoice value="docs">Architecture documentation</QuestionnaireChoice>
-            <QuestionnaireChoice value="history">Recent commit history</QuestionnaireChoice>
-          </QuestionnaireChoices>
-          <QuestionnaireError />
-        </QuestionnaireItem>
-        <QuestionnaireActions>
-          <QuestionnaireSubmit>Share context</QuestionnaireSubmit>
-        </QuestionnaireActions>
-      </Questionnaire>
+      <questionnaire.Context items={[{ id: 'context', required: true, multiple: true }]} shortcuts="letters">
+        <form
+          aria-label="Agent context"
+          mix={[
+            questionnaire.form(),
+            onQuestionnaireSubmit((event) => {
+              event.preventDefault()
+              result = `Context selected. ${describeAnswers(event.answers)}`
+              void handle.update()
+            }),
+          ]}
+        >
+          <button mix={questionnaire.defaultButton()} />
+          <fieldset mix={questionnaire.item({ id: 'context' })}>
+            <legend mix={questionnaire.title()}>What context should the agent inspect?</legend>
+            <p mix={questionnaire.description()}>Select every source that may affect the implementation.</p>
+            <div mix={questionnaire.choices()}>
+              {choice('context', 'source', 'Relevant source files', { multiple: true })}
+              {choice('context', 'tests', 'Existing tests', { multiple: true })}
+              {choice('context', 'docs', 'Architecture documentation', { multiple: true })}
+              {choice('context', 'history', 'Recent commit history', { multiple: true })}
+            </div>
+            <questionnaire.Error />
+          </fieldset>
+          <div mix={questionnaire.actions()}>
+            <button mix={[button(), questionnaire.submit()]}>Share context</button>
+          </div>
+        </form>
+      </questionnaire.Context>
       <Result>{result}</Result>
     </div>
   )
@@ -221,36 +242,40 @@ export const QuestionnaireFreeform = clientEntry(import.meta.url, function Quest
 
   return () => (
     <div mix={exampleStyles}>
-      <Questionnaire
-        aria-label="Refactor approach"
-        items={[
-          {
-            name: 'approach',
-            required: true,
-            choices: [{ value: 'incremental' }, { value: 'module' }, { value: 'rewrite' }],
-          },
-        ]}
-        shortcuts="letters"
-        onSubmit={({ answers }) => {
-          result = `Approach selected. ${describeAnswers(answers)}`
-          void handle.update()
-        }}
-      >
-        <QuestionnaireItem name="approach">
-          <QuestionnaireTitle>How should the agent approach this refactor?</QuestionnaireTitle>
-          <QuestionnaireDescription>Choose a strategy or write a more specific instruction.</QuestionnaireDescription>
-          <QuestionnaireChoices>
-            <QuestionnaireChoice value="incremental">Make the smallest safe change</QuestionnaireChoice>
-            <QuestionnaireChoice value="module">Refactor one module at a time</QuestionnaireChoice>
-            <QuestionnaireChoice value="rewrite">Replace the implementation completely</QuestionnaireChoice>
-            <QuestionnaireInput aria-label="Another refactoring approach" placeholder="Describe another approach…" />
-          </QuestionnaireChoices>
-          <QuestionnaireError />
-        </QuestionnaireItem>
-        <QuestionnaireActions>
-          <QuestionnaireSubmit>Use this approach</QuestionnaireSubmit>
-        </QuestionnaireActions>
-      </Questionnaire>
+      <questionnaire.Context items={[{ id: 'approach', required: true }]} shortcuts="letters">
+        <form
+          aria-label="Refactor approach"
+          mix={[
+            questionnaire.form(),
+            onQuestionnaireSubmit((event) => {
+              event.preventDefault()
+              result = `Approach selected. ${describeAnswers(event.answers)}`
+              void handle.update()
+            }),
+          ]}
+        >
+          <button mix={questionnaire.defaultButton()} />
+          <fieldset mix={questionnaire.item({ id: 'approach' })}>
+            <legend mix={questionnaire.title()}>How should the agent approach this refactor?</legend>
+            <p mix={questionnaire.description()}>Choose a strategy or write a more specific instruction.</p>
+            <div mix={questionnaire.choices()}>
+              {choice('approach', 'incremental', 'Make the smallest safe change')}
+              {choice('approach', 'module', 'Refactor one module at a time')}
+              {choice('approach', 'rewrite', 'Replace the implementation completely')}
+              <input
+                name="approach"
+                aria-label="Another refactoring approach"
+                placeholder="Describe another approach…"
+                mix={input()}
+              />
+            </div>
+            <questionnaire.Error />
+          </fieldset>
+          <div mix={questionnaire.actions()}>
+            <button mix={[button(), questionnaire.submit()]}>Use this approach</button>
+          </div>
+        </form>
+      </questionnaire.Context>
       <Result>{result}</Result>
     </div>
   )
@@ -263,59 +288,66 @@ export const QuestionnaireSkipExample = clientEntry(import.meta.url, function Qu
 
   return () => (
     <div mix={exampleStyles}>
-      <Questionnaire
-        aria-label="Agent brief"
+      <questionnaire.Context
+        items={[{ id: 'task', required: true }, { id: 'constraints' }, { id: 'review', required: true }]}
         defaultItem="task"
-        items={[{ name: 'task', required: true }, { name: 'constraints' }, { name: 'review', required: true }]}
-        onSubmit={({ answers }) => {
-          result = `Agent brief submitted. ${describeAnswers(answers)}`
-          void handle.update()
-        }}
       >
-        <QuestionnaireProgress />
-        <QuestionnaireItem name="task">
-          <QuestionnaireTitle>What kind of change is this?</QuestionnaireTitle>
-          <QuestionnaireDescription>Choose the category that best describes the work.</QuestionnaireDescription>
-          <QuestionnaireChoices>
-            <QuestionnaireChoice value="feature">New feature</QuestionnaireChoice>
-            <QuestionnaireChoice value="fix">Bug fix</QuestionnaireChoice>
-            <QuestionnaireChoice value="refactor">Refactor</QuestionnaireChoice>
-          </QuestionnaireChoices>
-          <QuestionnaireError />
-        </QuestionnaireItem>
-        <QuestionnaireItem
-          name="constraints"
-          onStatusChange={(next) => {
-            status = next
-            void handle.update()
-          }}
+        <form
+          aria-label="Agent brief"
+          mix={[
+            questionnaire.form(),
+            onQuestionnaireStatusChange((event) => {
+              if (event.item !== 'constraints') return
+              status = event.status
+              void handle.update()
+            }),
+            onQuestionnaireSubmit((event) => {
+              event.preventDefault()
+              result = `Agent brief submitted. ${describeAnswers(event.answers)}`
+              void handle.update()
+            }),
+          ]}
         >
-          <QuestionnaireTitle>Are there any implementation constraints?</QuestionnaireTitle>
-          <QuestionnaireDescription>Answer if needed, or intentionally skip this question.</QuestionnaireDescription>
-          <QuestionnaireChoices>
-            <QuestionnaireChoice value="no-dependencies">Do not add dependencies</QuestionnaireChoice>
-            <QuestionnaireChoice value="no-migrations">Do not change the database</QuestionnaireChoice>
-            <QuestionnaireChoice value="preserve-api">Preserve the public API</QuestionnaireChoice>
-            <QuestionnaireInput
-              aria-label="Another implementation constraint"
-              placeholder="Describe another constraint…"
-            />
-          </QuestionnaireChoices>
-        </QuestionnaireItem>
-        <QuestionnaireItem name="review">
-          <QuestionnaireTitle>How should the work be reviewed?</QuestionnaireTitle>
-          <QuestionnaireDescription>
-            Choose the checks the agent should complete before handoff.
-          </QuestionnaireDescription>
-          <QuestionnaireChoices>
-            <QuestionnaireChoice value="tests">Run the test suite</QuestionnaireChoice>
-            <QuestionnaireChoice value="diff">Review the final diff</QuestionnaireChoice>
-            <QuestionnaireChoice value="both">Tests and diff review</QuestionnaireChoice>
-          </QuestionnaireChoices>
-          <QuestionnaireError />
-        </QuestionnaireItem>
-        <Navigation submit="Submit brief" />
-      </Questionnaire>
+          <button mix={questionnaire.defaultButton()} />
+          <questionnaire.Progress />
+          <fieldset mix={questionnaire.item({ id: 'task' })}>
+            <legend mix={questionnaire.title()}>What kind of change is this?</legend>
+            <p mix={questionnaire.description()}>Choose the category that best describes the work.</p>
+            <div mix={questionnaire.choices()}>
+              {choice('task', 'feature', 'New feature', { required: true })}
+              {choice('task', 'fix', 'Bug fix', { required: true })}
+              {choice('task', 'refactor', 'Refactor', { required: true })}
+            </div>
+            <questionnaire.Error />
+          </fieldset>
+          <fieldset mix={questionnaire.item({ id: 'constraints' })}>
+            <legend mix={questionnaire.title()}>Are there any implementation constraints?</legend>
+            <p mix={questionnaire.description()}>Answer if needed, or intentionally skip this question.</p>
+            <div mix={questionnaire.choices()}>
+              {choice('constraints', 'no-dependencies', 'Do not add dependencies')}
+              {choice('constraints', 'no-migrations', 'Do not change the database')}
+              {choice('constraints', 'preserve-api', 'Preserve the public API')}
+              <input
+                name="constraints"
+                aria-label="Another implementation constraint"
+                placeholder="Describe another constraint…"
+                mix={input()}
+              />
+            </div>
+          </fieldset>
+          <fieldset mix={questionnaire.item({ id: 'review' })}>
+            <legend mix={questionnaire.title()}>How should the work be reviewed?</legend>
+            <p mix={questionnaire.description()}>Choose the checks the agent should complete before handoff.</p>
+            <div mix={questionnaire.choices()}>
+              {choice('review', 'tests', 'Run the test suite', { required: true })}
+              {choice('review', 'diff', 'Review the final diff', { required: true })}
+              {choice('review', 'both', 'Tests and diff review', { required: true })}
+            </div>
+            <questionnaire.Error />
+          </fieldset>
+          {navigation('Submit brief')}
+        </form>
+      </questionnaire.Context>
       <Result>
         Constraints are {status}. {result}
       </Result>
@@ -350,31 +382,34 @@ export const QuestionnaireShortcuts = clientEntry(import.meta.url, function Ques
           <option value="numbers">Numbers</option>
         </select>
       </div>
-      <Questionnaire
-        aria-label="Next action"
-        items={[
-          { name: 'action', required: true, choices: [{ value: 'inspect' }, { value: 'tests' }, { value: 'patch' }] },
-        ]}
-        shortcuts={shortcuts}
-        onSubmit={({ answers }) => {
-          result = `Next action selected. ${describeAnswers(answers)} · shortcuts: ${shortcuts ?? 'none'}`
-          void handle.update()
-        }}
-      >
-        <QuestionnaireItem name="action">
-          <QuestionnaireTitle>What should the agent do next?</QuestionnaireTitle>
-          <QuestionnaireDescription>Use the displayed shortcut or navigate with the keyboard.</QuestionnaireDescription>
-          <QuestionnaireChoices>
-            <QuestionnaireChoice value="inspect">Inspect the implementation</QuestionnaireChoice>
-            <QuestionnaireChoice value="tests">Run the relevant tests</QuestionnaireChoice>
-            <QuestionnaireChoice value="patch">Prepare the patch</QuestionnaireChoice>
-          </QuestionnaireChoices>
-          <QuestionnaireError />
-        </QuestionnaireItem>
-        <QuestionnaireActions>
-          <QuestionnaireSubmit>Confirm action</QuestionnaireSubmit>
-        </QuestionnaireActions>
-      </Questionnaire>
+      <questionnaire.Context items={[{ id: 'action', required: true }]} shortcuts={shortcuts}>
+        <form
+          aria-label="Next action"
+          mix={[
+            questionnaire.form(),
+            onQuestionnaireSubmit((event) => {
+              event.preventDefault()
+              result = `Next action selected. ${describeAnswers(event.answers)} · shortcuts: ${shortcuts ?? 'none'}`
+              void handle.update()
+            }),
+          ]}
+        >
+          <button mix={questionnaire.defaultButton()} />
+          <fieldset mix={questionnaire.item({ id: 'action' })}>
+            <legend mix={questionnaire.title()}>What should the agent do next?</legend>
+            <p mix={questionnaire.description()}>Use the displayed shortcut or navigate with the keyboard.</p>
+            <div mix={questionnaire.choices()}>
+              {choice('action', 'inspect', 'Inspect the implementation', { required: true })}
+              {choice('action', 'tests', 'Run the relevant tests', { required: true })}
+              {choice('action', 'patch', 'Prepare the patch', { required: true })}
+            </div>
+            <questionnaire.Error />
+          </fieldset>
+          <div mix={questionnaire.actions()}>
+            <button mix={[button(), questionnaire.submit()]}>Confirm action</button>
+          </div>
+        </form>
+      </questionnaire.Context>
       <Result>{result}</Result>
     </div>
   )
@@ -393,6 +428,7 @@ function wait(ms: number, signal?: AbortSignal) {
 }
 
 const compactProgressStyles = css({ minWidth: 0 })
+const cardStyles = css({ width: '100%' })
 
 /**
  * Your own check of the answers together: a public answer needs the
@@ -402,70 +438,82 @@ const compactProgressStyles = css({ minWidth: 0 })
 export const QuestionnaireValidation = clientEntry(import.meta.url, function QuestionnaireValidation(handle: Handle) {
   let result = ''
 
+  async function save(answers: Answers) {
+    if (answers.audience === 'public' && answers.detail === 'summary') {
+      throw new QuestionnaireSubmitError('Public answers need enough context. Choose a complete answer.', {
+        item: 'detail',
+      })
+    }
+    result = `Agent response configured. ${describeAnswers(answers)}`
+    void handle.update()
+  }
+
   return () => (
     <div mix={exampleStyles}>
-      <Questionnaire
-        aria-label="Agent response"
+      <questionnaire.Context
         items={[
-          { name: 'detail', required: true, choices: [{ value: 'summary' }, { value: 'complete' }] },
-          { name: 'audience', required: true, choices: [{ value: 'team' }, { value: 'public' }] },
+          { id: 'detail', required: true },
+          { id: 'audience', required: true },
         ]}
-        onSubmit={({ answers }) => {
-          if (answers.audience === 'public' && answers.detail === 'summary') {
-            throw new QuestionnaireSubmitError('Public answers need enough context. Choose a complete answer.', {
-              item: 'detail',
-            })
-          }
-          result = `Agent response configured. ${describeAnswers(answers)}`
-          void handle.update()
-        }}
       >
-        <div mix={[card(), cardStyles]}>
-          <QuestionnaireItem name="detail">
-            <div mix={card.header()}>
-              <QuestionnaireTitle>How much detail should the answer include?</QuestionnaireTitle>
-              <QuestionnaireDescription>Choose the response depth.</QuestionnaireDescription>
-              <div mix={card.action()}>
-                <QuestionnaireProgress mix={compactProgressStyles}>
-                  {({ current, total }) => `${current} / ${total}`}
-                </QuestionnaireProgress>
+        <form
+          aria-label="Agent response"
+          mix={[
+            questionnaire.form(),
+            onQuestionnaireSubmit((event) => {
+              event.preventDefault()
+              event.waitUntil(save(event.answers))
+            }),
+          ]}
+        >
+          <button mix={questionnaire.defaultButton()} />
+          <div mix={[card(), cardStyles]}>
+            <fieldset mix={questionnaire.item({ id: 'detail' })}>
+              <div mix={card.header()}>
+                <legend mix={questionnaire.title()}>How much detail should the answer include?</legend>
+                <p mix={questionnaire.description()}>Choose the response depth.</p>
+                <div mix={card.action()}>
+                  <questionnaire.Progress mix={compactProgressStyles}>
+                    {({ current, total }) => `${current} / ${total}`}
+                  </questionnaire.Progress>
+                </div>
+              </div>
+              <div mix={card.content()}>
+                <div mix={questionnaire.choices()}>
+                  {choice('detail', 'summary', 'Concise summary', { required: true })}
+                  {choice('detail', 'complete', 'Complete answer', { required: true })}
+                </div>
+                <questionnaire.Error />
+              </div>
+            </fieldset>
+            <fieldset mix={questionnaire.item({ id: 'audience' })}>
+              <div mix={card.header()}>
+                <legend mix={questionnaire.title()}>Who will read the answer?</legend>
+                <p mix={questionnaire.description()}>Public answers require complete context.</p>
+                <div mix={card.action()}>
+                  <questionnaire.Progress mix={compactProgressStyles}>
+                    {({ current, total }) => `${current} / ${total}`}
+                  </questionnaire.Progress>
+                </div>
+              </div>
+              <div mix={card.content()}>
+                <div mix={questionnaire.choices()}>
+                  {choice('audience', 'team', 'My team', { required: true })}
+                  {choice('audience', 'public', 'Public audience', { required: true })}
+                </div>
+                <questionnaire.Error />
+              </div>
+            </fieldset>
+            <div mix={card.footer()}>
+              <div mix={questionnaire.actions()}>
+                <button mix={[outline, questionnaire.previous()]}>Previous</button>
+                <button mix={[button(), questionnaire.next()]}>Next</button>
+                <button mix={[button(), questionnaire.submit()]}>Validate answers</button>
               </div>
             </div>
-            <div mix={card.content()}>
-              <QuestionnaireChoices>
-                <QuestionnaireChoice value="summary">Concise summary</QuestionnaireChoice>
-                <QuestionnaireChoice value="complete">Complete answer</QuestionnaireChoice>
-              </QuestionnaireChoices>
-              <QuestionnaireError />
-            </div>
-          </QuestionnaireItem>
-          <QuestionnaireItem name="audience">
-            <div mix={card.header()}>
-              <QuestionnaireTitle>Who will read the answer?</QuestionnaireTitle>
-              <QuestionnaireDescription>Public answers require complete context.</QuestionnaireDescription>
-              <div mix={card.action()}>
-                <QuestionnaireProgress mix={compactProgressStyles}>
-                  {({ current, total }) => `${current} / ${total}`}
-                </QuestionnaireProgress>
-              </div>
-            </div>
-            <div mix={card.content()}>
-              <QuestionnaireChoices>
-                <QuestionnaireChoice value="team">My team</QuestionnaireChoice>
-                <QuestionnaireChoice value="public">Public audience</QuestionnaireChoice>
-              </QuestionnaireChoices>
-              <QuestionnaireError />
-            </div>
-          </QuestionnaireItem>
-          <div mix={card.footer()}>
-            <QuestionnaireActions>
-              <QuestionnairePrevious />
-              <QuestionnaireNext />
-              <QuestionnaireSubmit>Validate answers</QuestionnaireSubmit>
-            </QuestionnaireActions>
           </div>
-        </div>
-      </Questionnaire>
+        </form>
+      </questionnaire.Context>
       <Result>{result}</Result>
     </div>
   )
@@ -478,52 +526,78 @@ export const QuestionnaireValidation = clientEntry(import.meta.url, function Que
 export const QuestionnaireAsyncValidation = clientEntry(
   import.meta.url,
   function QuestionnaireAsyncValidation(handle: Handle<{ delay?: number }>) {
+    let checking = false
     let result = ''
+
+    async function lookUp(code: string, signal: AbortSignal) {
+      checking = true
+      void handle.update()
+      try {
+        await wait(handle.props.delay ?? 600, signal)
+        if (!projectCodes.includes(code)) {
+          return `No project uses ${code}. Check the code on the invoice, such as INV-2041.`
+        }
+      } finally {
+        checking = false
+        void handle.update()
+      }
+    }
 
     return () => (
       <div mix={exampleStyles}>
-        <Questionnaire
-          aria-label="Invoice project"
+        <questionnaire.Context
           items={[
-            { name: 'code', required: true },
-            { name: 'detail', required: true, choices: [{ value: 'summary' }, { value: 'complete' }] },
+            { id: 'code', required: true },
+            { id: 'detail', required: true },
           ]}
-          validate={async ({ item, answers, signal }) => {
-            if (item !== 'code') return
-            await wait(handle.props.delay ?? 600, signal)
-            let code = String(answers.code ?? '')
-              .trim()
-              .toUpperCase()
-            if (!projectCodes.includes(code)) {
-              return `No project uses ${code}. Check the code on the invoice, such as INV-2041.`
-            }
-          }}
-          onSubmit={({ answers }) => {
-            result = `Saved. ${describeAnswers(answers)}`
-            void handle.update()
-          }}
+          validate={({ item, answers, signal }) =>
+            item === 'code'
+              ? lookUp(
+                  String(answers.code ?? '')
+                    .trim()
+                    .toUpperCase(),
+                  signal,
+                )
+              : undefined
+          }
         >
-          <QuestionnaireProgress />
-          <QuestionnaireItem name="code">
-            <QuestionnaireTitle>Which project should the invoice go to?</QuestionnaireTitle>
-            <QuestionnaireDescription>Enter the project code, such as INV-2041.</QuestionnaireDescription>
-            <QuestionnaireInput aria-label="Project code" autocomplete="off" />
-            <QuestionnaireError />
-          </QuestionnaireItem>
-          <QuestionnaireItem name="detail">
-            <QuestionnaireTitle>How much detail should the invoice include?</QuestionnaireTitle>
-            <QuestionnaireChoices>
-              <QuestionnaireChoice value="summary">A concise summary</QuestionnaireChoice>
-              <QuestionnaireChoice value="complete">Every line item</QuestionnaireChoice>
-            </QuestionnaireChoices>
-            <QuestionnaireError />
-          </QuestionnaireItem>
-          <QuestionnaireActions>
-            <QuestionnairePrevious />
-            <QuestionnaireNext pendingLabel="Checking…" />
-            <QuestionnaireSubmit>Save project</QuestionnaireSubmit>
-          </QuestionnaireActions>
-        </Questionnaire>
+          <form
+            aria-label="Invoice project"
+            mix={[
+              questionnaire.form(),
+              onQuestionnaireSubmit((event) => {
+                event.preventDefault()
+                result = `Saved. ${describeAnswers(event.answers)}`
+                void handle.update()
+              }),
+            ]}
+          >
+            <button mix={questionnaire.defaultButton()} />
+            <questionnaire.Progress />
+            <fieldset mix={questionnaire.item({ id: 'code' })}>
+              <legend mix={questionnaire.title()}>Which project should the invoice go to?</legend>
+              <p mix={questionnaire.description()}>Enter the project code, such as INV-2041.</p>
+              <input name="code" required aria-label="Project code" autocomplete="off" mix={input()} />
+              <questionnaire.Error />
+            </fieldset>
+            <fieldset mix={questionnaire.item({ id: 'detail' })}>
+              <legend mix={questionnaire.title()}>How much detail should the invoice include?</legend>
+              <div mix={questionnaire.choices()}>
+                {choice('detail', 'summary', 'A concise summary', { required: true })}
+                {choice('detail', 'complete', 'Every line item', { required: true })}
+              </div>
+              <questionnaire.Error />
+            </fieldset>
+            <div mix={questionnaire.actions()}>
+              <button mix={[outline, questionnaire.previous()]}>Previous</button>
+              <button mix={[button(), questionnaire.next()]}>
+                {checking ? <Spinner decorative data-icon="inline-start" /> : null}
+                {checking ? 'Checking…' : 'Next'}
+              </button>
+              <button mix={[button(), questionnaire.submit()]}>Save project</button>
+            </div>
+          </form>
+        </questionnaire.Context>
         <Result>{result}</Result>
       </div>
     )
@@ -540,26 +614,31 @@ export const QuestionnaireSubmitting = clientEntry(
   import.meta.url,
   function QuestionnaireSubmitting(handle: Handle<{ delay?: number }>) {
     let failNext = false
+    let sending = false
     let sends = 0
     let result = ''
 
-    async function send({ answers }: QuestionnaireSnapshot, signal: AbortSignal) {
+    async function send(answers: Answers, signal: AbortSignal) {
       sends += 1
+      sending = true
       result = ''
       void handle.update()
-      await wait(handle.props.delay ?? 800, signal)
-      if (failNext) {
-        failNext = false
+      try {
+        await wait(handle.props.delay ?? 800, signal)
+        if (failNext) {
+          failNext = false
+          throw new Error('The planning service didn’t answer. Your answers are still here: send them again.')
+        }
+        if (answers.window === 'weekend') {
+          throw new QuestionnaireSubmitError('Weekend deploys need an on-call reviewer. Choose another time.', {
+            item: 'window',
+          })
+        }
+        result = `Sent ${sends === 1 ? 'once' : `after ${sends} tries`}. ${describeAnswers(answers)}`
+      } finally {
+        sending = false
         void handle.update()
-        throw new Error('The planning service didn’t answer. Your answers are still here: send them again.')
       }
-      if (answers.window === 'weekend') {
-        throw new QuestionnaireSubmitError('Weekend deploys need an on-call reviewer. Choose another time.', {
-          item: 'window',
-        })
-      }
-      result = `Sent ${sends === 1 ? 'once' : `after ${sends} tries`}. ${describeAnswers(answers)}`
-      void handle.update()
     }
 
     return () => (
@@ -568,40 +647,60 @@ export const QuestionnaireSubmitting = clientEntry(
           <input
             type="checkbox"
             checked={failNext}
-            mix={on('change', (event) => {
-              failNext = (event.currentTarget as HTMLInputElement).checked
-              void handle.update()
-            })}
+            mix={[
+              checkbox(),
+              on('change', (event) => {
+                failNext = (event.currentTarget as HTMLInputElement).checked
+                void handle.update()
+              }),
+            ]}
           />
           Fail the next send
         </label>
-        <Questionnaire
-          aria-label="Deploy plan"
+        <questionnaire.Context
           items={[
-            { name: 'window', required: true, choices: [{ value: 'now' }, { value: 'tonight' }, { value: 'weekend' }] },
-            { name: 'approver', required: true },
+            { id: 'window', required: true },
+            { id: 'approver', required: true },
           ]}
-          onSubmit={(snapshot, { signal }) => send(snapshot, signal)}
         >
-          <QuestionnaireProgress />
-          <QuestionnaireItem name="window">
-            <QuestionnaireTitle>When should the agent deploy?</QuestionnaireTitle>
-            <QuestionnaireChoices>
-              <QuestionnaireChoice value="now">Right away</QuestionnaireChoice>
-              <QuestionnaireChoice value="tonight">Tonight at 22:00</QuestionnaireChoice>
-              <QuestionnaireChoice value="weekend">Over the weekend</QuestionnaireChoice>
-            </QuestionnaireChoices>
-            <QuestionnaireError />
-          </QuestionnaireItem>
-          <QuestionnaireItem name="approver">
-            <QuestionnaireTitle>Who approves the deploy?</QuestionnaireTitle>
-            <QuestionnaireDescription>A name or a team, such as Billing on-call.</QuestionnaireDescription>
-            <QuestionnaireInput aria-label="Approver" autocomplete="off" />
-            <QuestionnaireError />
-          </QuestionnaireItem>
-          <QuestionnaireError />
-          <Navigation submit="Send plan" pendingLabel="Sending…" />
-        </Questionnaire>
+          <form
+            aria-label="Deploy plan"
+            mix={[
+              questionnaire.form(),
+              onQuestionnaireSubmit((event) => {
+                event.preventDefault()
+                event.waitUntil(send(event.answers, event.signal))
+              }),
+            ]}
+          >
+            <button mix={questionnaire.defaultButton()} />
+            <questionnaire.Progress />
+            <fieldset mix={questionnaire.item({ id: 'window' })}>
+              <legend mix={questionnaire.title()}>When should the agent deploy?</legend>
+              <div mix={questionnaire.choices()}>
+                {choice('window', 'now', 'Right away', { required: true })}
+                {choice('window', 'tonight', 'Tonight at 22:00', { required: true })}
+                {choice('window', 'weekend', 'Over the weekend', { required: true })}
+              </div>
+              <questionnaire.Error />
+            </fieldset>
+            <fieldset mix={questionnaire.item({ id: 'approver' })}>
+              <legend mix={questionnaire.title()}>Who approves the deploy?</legend>
+              <p mix={questionnaire.description()}>A name or a team, such as Billing on-call.</p>
+              <input name="approver" required aria-label="Approver" autocomplete="off" mix={input()} />
+              <questionnaire.Error />
+            </fieldset>
+            <questionnaire.Error />
+            <div mix={questionnaire.actions()}>
+              <button mix={[outline, questionnaire.previous()]}>Previous</button>
+              <button mix={[button(), questionnaire.next()]}>Next</button>
+              <button mix={[button(), questionnaire.submit()]}>
+                {sending ? <Spinner decorative data-icon="inline-start" /> : null}
+                {sending ? 'Sending…' : 'Send plan'}
+              </button>
+            </div>
+          </form>
+        </questionnaire.Context>
         <Result>{result}</Result>
       </div>
     )
@@ -614,7 +713,7 @@ const checkpointLabels: Record<string, string> = {
   output: 'Final output',
 }
 
-/** The caller keeps the current question: the status line reads it while the questionnaire navigates. */
+/** You keep the current question: the status line reads it while the questionnaire navigates. */
 export const QuestionnaireControlled = clientEntry(import.meta.url, function QuestionnaireControlled(handle: Handle) {
   let item = 'scope'
   let result = ''
@@ -624,60 +723,68 @@ export const QuestionnaireControlled = clientEntry(import.meta.url, function Que
       <p role="status" mix={resultStyles}>
         Current checkpoint: {checkpointLabels[item]}
       </p>
-      <Questionnaire
-        aria-label="Agent workflow"
+      <questionnaire.Context
         item={item}
         items={[
-          { name: 'scope', required: true },
-          { name: 'checks', required: true },
-          { name: 'output', required: true },
+          { id: 'scope', required: true },
+          { id: 'checks', required: true },
+          { id: 'output', required: true },
         ]}
-        onItemChange={(next) => {
-          item = next
-          void handle.update()
-        }}
-        onSubmit={(snapshot) => {
-          result = `Agent workflow configured. ${describeAnswers(snapshot.answers)}`
-          void handle.update()
-        }}
       >
-        <QuestionnaireProgress />
-        <QuestionnaireItem name="scope">
-          <QuestionnaireTitle>What may the agent change?</QuestionnaireTitle>
-          <QuestionnaireDescription>
-            The host stores the active checkpoint while Questionnaire navigates.
-          </QuestionnaireDescription>
-          <QuestionnaireChoices>
-            <QuestionnaireChoice value="component">Only the target component</QuestionnaireChoice>
-            <QuestionnaireChoice value="tests">Component and related tests</QuestionnaireChoice>
-            <QuestionnaireChoice value="feature">The complete feature area</QuestionnaireChoice>
-          </QuestionnaireChoices>
-          <QuestionnaireError />
-        </QuestionnaireItem>
-        <QuestionnaireItem name="checks">
-          <QuestionnaireTitle>Which verification level should it use?</QuestionnaireTitle>
-          <QuestionnaireChoices>
-            <QuestionnaireChoice value="targeted">Targeted tests</QuestionnaireChoice>
-            <QuestionnaireChoice value="package">Package tests and typecheck</QuestionnaireChoice>
-            <QuestionnaireChoice value="full">Full workspace verification</QuestionnaireChoice>
-          </QuestionnaireChoices>
-          <QuestionnaireError />
-        </QuestionnaireItem>
-        <QuestionnaireItem name="output">
-          <QuestionnaireTitle>What should the agent return when finished?</QuestionnaireTitle>
-          <QuestionnaireChoices>
-            <QuestionnaireChoice value="summary">Concise summary</QuestionnaireChoice>
-            <QuestionnaireChoice value="diff">Summary with changed files</QuestionnaireChoice>
-            <QuestionnaireChoice value="handoff">Detailed implementation handoff</QuestionnaireChoice>
-          </QuestionnaireChoices>
-          <QuestionnaireError />
-        </QuestionnaireItem>
-        <QuestionnaireActions>
-          <QuestionnairePrevious />
-          <QuestionnaireNext />
-          <QuestionnaireSubmit>Save workflow</QuestionnaireSubmit>
-        </QuestionnaireActions>
-      </Questionnaire>
+        <form
+          aria-label="Agent workflow"
+          mix={[
+            questionnaire.form(),
+            onQuestionnaireItemChange((event) => {
+              item = event.item
+              void handle.update()
+            }),
+            onQuestionnaireSubmit((event) => {
+              event.preventDefault()
+              result = `Agent workflow configured. ${describeAnswers(event.answers)}`
+              void handle.update()
+            }),
+          ]}
+        >
+          <button mix={questionnaire.defaultButton()} />
+          <questionnaire.Progress />
+          <fieldset mix={questionnaire.item({ id: 'scope' })}>
+            <legend mix={questionnaire.title()}>What may the agent change?</legend>
+            <p mix={questionnaire.description()}>
+              The host stores the active checkpoint while the questionnaire navigates.
+            </p>
+            <div mix={questionnaire.choices()}>
+              {choice('scope', 'component', 'Only the target component', { required: true })}
+              {choice('scope', 'tests', 'Component and related tests', { required: true })}
+              {choice('scope', 'feature', 'The complete feature area', { required: true })}
+            </div>
+            <questionnaire.Error />
+          </fieldset>
+          <fieldset mix={questionnaire.item({ id: 'checks' })}>
+            <legend mix={questionnaire.title()}>Which verification level should it use?</legend>
+            <div mix={questionnaire.choices()}>
+              {choice('checks', 'targeted', 'Targeted tests', { required: true })}
+              {choice('checks', 'package', 'Package tests and typecheck', { required: true })}
+              {choice('checks', 'full', 'Full workspace verification', { required: true })}
+            </div>
+            <questionnaire.Error />
+          </fieldset>
+          <fieldset mix={questionnaire.item({ id: 'output' })}>
+            <legend mix={questionnaire.title()}>What should the agent return when finished?</legend>
+            <div mix={questionnaire.choices()}>
+              {choice('output', 'summary', 'Concise summary', { required: true })}
+              {choice('output', 'diff', 'Summary with changed files', { required: true })}
+              {choice('output', 'handoff', 'Detailed implementation handoff', { required: true })}
+            </div>
+            <questionnaire.Error />
+          </fieldset>
+          <div mix={questionnaire.actions()}>
+            <button mix={[outline, questionnaire.previous()]}>Previous</button>
+            <button mix={[button(), questionnaire.next()]}>Next</button>
+            <button mix={[button(), questionnaire.submit()]}>Save workflow</button>
+          </div>
+        </form>
+      </questionnaire.Context>
       <Result>{result}</Result>
     </div>
   )
@@ -689,62 +796,70 @@ export const QuestionnaireResume = clientEntry(import.meta.url, function Questio
 
   return () => (
     <div mix={exampleStyles}>
-      <Questionnaire
-        aria-label="Migration draft"
-        defaultItem="verification"
+      <questionnaire.Context
         items={[
-          { name: 'change', required: true },
-          { name: 'verification', required: true, multiple: true },
-          { name: 'notes' },
+          { id: 'change', required: true },
+          { id: 'verification', required: true, multiple: true },
+          { id: 'notes' },
         ]}
-        defaultAnswers={{
-          change: 'incremental',
-          verification: ['tests', 'typecheck'],
-          notes: 'Keep the existing public API stable.',
-        }}
-        mix={on('reset', () => {
-          result = 'Saved answers restored.'
-          void handle.update()
-        })}
-        onSubmit={({ answers }) => {
-          result = `Draft updated. ${describeAnswers(answers)}`
-          void handle.update()
-        }}
+        defaultItem="verification"
       >
-        <QuestionnaireProgress />
-        <QuestionnaireItem name="change">
-          <QuestionnaireTitle>What kind of migration is this?</QuestionnaireTitle>
-          <QuestionnaireDescription>This answer was saved during the previous session.</QuestionnaireDescription>
-          <QuestionnaireChoices>
-            <QuestionnaireChoice value="incremental">Incremental migration</QuestionnaireChoice>
-            <QuestionnaireChoice value="cutover">Single cutover</QuestionnaireChoice>
-          </QuestionnaireChoices>
-          <QuestionnaireError />
-        </QuestionnaireItem>
-        <QuestionnaireItem name="verification">
-          <QuestionnaireTitle>How should the migration be verified?</QuestionnaireTitle>
-          <QuestionnaireDescription>These checks were selected during the previous session.</QuestionnaireDescription>
-          <QuestionnaireChoices>
-            <QuestionnaireChoice value="tests">Run migration tests</QuestionnaireChoice>
-            <QuestionnaireChoice value="typecheck">Run the typecheck</QuestionnaireChoice>
-            <QuestionnaireChoice value="manual">Perform a manual smoke test</QuestionnaireChoice>
-          </QuestionnaireChoices>
-          <QuestionnaireError />
-        </QuestionnaireItem>
-        <QuestionnaireItem name="notes">
-          <QuestionnaireTitle>Anything else the agent should remember?</QuestionnaireTitle>
-          <QuestionnaireDescription>This note was saved with the draft.</QuestionnaireDescription>
-          <QuestionnaireInput aria-label="Saved migration note" />
-        </QuestionnaireItem>
-        <QuestionnaireActions>
-          <button type="reset" mix={button({ variant: 'outline' })}>
-            Reset changes
-          </button>
-          <QuestionnairePrevious />
-          <QuestionnaireNext />
-          <QuestionnaireSubmit>Update draft</QuestionnaireSubmit>
-        </QuestionnaireActions>
-      </Questionnaire>
+        <form
+          aria-label="Migration draft"
+          mix={[
+            questionnaire.form(),
+            on('reset', () => {
+              result = 'Saved answers restored.'
+              void handle.update()
+            }),
+            onQuestionnaireSubmit((event) => {
+              event.preventDefault()
+              result = `Draft updated. ${describeAnswers(event.answers)}`
+              void handle.update()
+            }),
+          ]}
+        >
+          <button mix={questionnaire.defaultButton()} />
+          <questionnaire.Progress />
+          <fieldset mix={questionnaire.item({ id: 'change' })}>
+            <legend mix={questionnaire.title()}>What kind of migration is this?</legend>
+            <p mix={questionnaire.description()}>This answer was saved during the previous session.</p>
+            <div mix={questionnaire.choices()}>
+              {choice('change', 'incremental', 'Incremental migration', { required: true, checked: true })}
+              {choice('change', 'cutover', 'Single cutover', { required: true })}
+            </div>
+            <questionnaire.Error />
+          </fieldset>
+          <fieldset mix={questionnaire.item({ id: 'verification' })}>
+            <legend mix={questionnaire.title()}>How should the migration be verified?</legend>
+            <p mix={questionnaire.description()}>These checks were selected during the previous session.</p>
+            <div mix={questionnaire.choices()}>
+              {choice('verification', 'tests', 'Run migration tests', { multiple: true, checked: true })}
+              {choice('verification', 'typecheck', 'Run the typecheck', { multiple: true, checked: true })}
+              {choice('verification', 'manual', 'Perform a manual smoke test', { multiple: true })}
+            </div>
+            <questionnaire.Error />
+          </fieldset>
+          <fieldset mix={questionnaire.item({ id: 'notes' })}>
+            <legend mix={questionnaire.title()}>Anything else the agent should remember?</legend>
+            <p mix={questionnaire.description()}>This note was saved with the draft.</p>
+            <input
+              name="notes"
+              aria-label="Saved migration note"
+              defaultValue="Keep the existing public API stable."
+              mix={input()}
+            />
+          </fieldset>
+          <div mix={questionnaire.actions()}>
+            <button type="reset" mix={outline}>
+              Reset changes
+            </button>
+            <button mix={[outline, questionnaire.previous()]}>Previous</button>
+            <button mix={[button(), questionnaire.next()]}>Next</button>
+            <button mix={[button(), questionnaire.submit()]}>Update draft</button>
+          </div>
+        </form>
+      </questionnaire.Context>
       <Result>{result}</Result>
     </div>
   )
@@ -757,59 +872,66 @@ export const QuestionnaireConditional = clientEntry(import.meta.url, function Qu
 
   return () => (
     <div mix={exampleStyles}>
-      <Questionnaire
-        aria-label="Execution plan"
+      <questionnaire.Context
         items={[
-          { name: 'runtime', required: true },
-          { name: 'environment', required: true, disabled: runtime !== 'cloud' },
-          { name: 'approval', required: true },
+          { id: 'runtime', required: true },
+          { id: 'environment', required: true, disabled: runtime !== 'cloud' },
+          { id: 'approval', required: true },
         ]}
-        defaultAnswers={{ runtime }}
-        onAnswersChange={(answers) => {
-          let next = String(answers.runtime ?? 'local')
-          if (next === runtime) return
-          runtime = next
-          void handle.update()
-        }}
-        onSubmit={({ answers }) => {
-          result = `Execution plan saved. ${describeAnswers(answers)}`
-          void handle.update()
-        }}
       >
-        <QuestionnaireProgress />
-        <QuestionnaireItem name="runtime">
-          <QuestionnaireTitle>Where should the agent run?</QuestionnaireTitle>
-          <QuestionnaireDescription>Cloud runs add an environment question to this flow.</QuestionnaireDescription>
-          <QuestionnaireChoices>
-            <QuestionnaireChoice value="local">Local workspace</QuestionnaireChoice>
-            <QuestionnaireChoice value="cloud">Cloud workspace</QuestionnaireChoice>
-          </QuestionnaireChoices>
-          <QuestionnaireError />
-        </QuestionnaireItem>
-        <QuestionnaireItem name="environment">
-          <QuestionnaireTitle>Which cloud environment should it use?</QuestionnaireTitle>
-          <QuestionnaireChoices>
-            <QuestionnaireChoice value="preview">Preview</QuestionnaireChoice>
-            <QuestionnaireChoice value="staging">Staging</QuestionnaireChoice>
-            <QuestionnaireChoice value="isolated">Isolated sandbox</QuestionnaireChoice>
-          </QuestionnaireChoices>
-          <QuestionnaireError />
-        </QuestionnaireItem>
-        <QuestionnaireItem name="approval">
-          <QuestionnaireTitle>When should the agent request approval?</QuestionnaireTitle>
-          <QuestionnaireChoices>
-            <QuestionnaireChoice value="writes">Before writing files</QuestionnaireChoice>
-            <QuestionnaireChoice value="commands">Before running commands</QuestionnaireChoice>
-            <QuestionnaireChoice value="sensitive">Only for sensitive actions</QuestionnaireChoice>
-          </QuestionnaireChoices>
-          <QuestionnaireError />
-        </QuestionnaireItem>
-        <QuestionnaireActions>
-          <QuestionnairePrevious />
-          <QuestionnaireNext />
-          <QuestionnaireSubmit>Save execution plan</QuestionnaireSubmit>
-        </QuestionnaireActions>
-      </Questionnaire>
+        <form
+          aria-label="Execution plan"
+          mix={[
+            questionnaire.form(),
+            onQuestionnaireAnswersChange((event) => {
+              let next = String(event.answers.runtime ?? 'local')
+              if (next === runtime) return
+              runtime = next
+              void handle.update()
+            }),
+            onQuestionnaireSubmit((event) => {
+              event.preventDefault()
+              result = `Execution plan saved. ${describeAnswers(event.answers)}`
+              void handle.update()
+            }),
+          ]}
+        >
+          <button mix={questionnaire.defaultButton()} />
+          <questionnaire.Progress />
+          <fieldset mix={questionnaire.item({ id: 'runtime' })}>
+            <legend mix={questionnaire.title()}>Where should the agent run?</legend>
+            <p mix={questionnaire.description()}>Cloud runs add an environment question to this flow.</p>
+            <div mix={questionnaire.choices()}>
+              {choice('runtime', 'local', 'Local workspace', { required: true, checked: true })}
+              {choice('runtime', 'cloud', 'Cloud workspace', { required: true })}
+            </div>
+            <questionnaire.Error />
+          </fieldset>
+          <fieldset mix={questionnaire.item({ id: 'environment' })}>
+            <legend mix={questionnaire.title()}>Which cloud environment should it use?</legend>
+            <div mix={questionnaire.choices()}>
+              {choice('environment', 'preview', 'Preview', { required: true })}
+              {choice('environment', 'staging', 'Staging', { required: true })}
+              {choice('environment', 'isolated', 'Isolated sandbox', { required: true })}
+            </div>
+            <questionnaire.Error />
+          </fieldset>
+          <fieldset mix={questionnaire.item({ id: 'approval' })}>
+            <legend mix={questionnaire.title()}>When should the agent request approval?</legend>
+            <div mix={questionnaire.choices()}>
+              {choice('approval', 'writes', 'Before writing files', { required: true })}
+              {choice('approval', 'commands', 'Before running commands', { required: true })}
+              {choice('approval', 'sensitive', 'Only for sensitive actions', { required: true })}
+            </div>
+            <questionnaire.Error />
+          </fieldset>
+          <div mix={questionnaire.actions()}>
+            <button mix={[outline, questionnaire.previous()]}>Previous</button>
+            <button mix={[button(), questionnaire.next()]}>Next</button>
+            <button mix={[button(), questionnaire.submit()]}>Save execution plan</button>
+          </div>
+        </form>
+      </questionnaire.Context>
       <Result>{result}</Result>
     </div>
   )
@@ -823,60 +945,67 @@ export const QuestionnaireNavigationState = clientEntry(
     let statuses: Record<string, QuestionnaireItemStatus> = { permission: 'unanswered', verification: 'unanswered' }
     let result = ''
 
-    function track(name: string) {
-      return (status: QuestionnaireItemStatus) => {
-        statuses = { ...statuses, [name]: status }
-        void handle.update()
-      }
-    }
-
     return () => {
       let unanswered = statuses[item] === 'unanswered'
 
       return (
         <div mix={exampleStyles}>
-          <Questionnaire
-            aria-label="Agent permissions"
+          <questionnaire.Context
             item={item}
             items={[
-              { name: 'permission', required: true },
-              { name: 'verification', required: true },
+              { id: 'permission', required: true },
+              { id: 'verification', required: true },
             ]}
-            onItemChange={(next) => {
-              item = next
-              void handle.update()
-            }}
-            onSubmit={({ answers }) => {
-              result = `Saved. ${describeAnswers(answers)}`
-              void handle.update()
-            }}
           >
-            <QuestionnaireProgress />
-            <QuestionnaireItem name="permission" onStatusChange={track('permission')}>
-              <QuestionnaireTitle>What may the agent modify?</QuestionnaireTitle>
-              <QuestionnaireDescription>
-                Next is intentionally disabled until an answer is selected.
-              </QuestionnaireDescription>
-              <QuestionnaireChoices>
-                <QuestionnaireChoice value="files">Project files</QuestionnaireChoice>
-                <QuestionnaireChoice value="tests">Project files and tests</QuestionnaireChoice>
-                <QuestionnaireChoice value="config">Files, tests, and configuration</QuestionnaireChoice>
-              </QuestionnaireChoices>
-            </QuestionnaireItem>
-            <QuestionnaireItem name="verification" onStatusChange={track('verification')}>
-              <QuestionnaireTitle>What must pass before completion?</QuestionnaireTitle>
-              <QuestionnaireChoices>
-                <QuestionnaireChoice value="tests">Tests</QuestionnaireChoice>
-                <QuestionnaireChoice value="types">Tests and types</QuestionnaireChoice>
-                <QuestionnaireChoice value="all">Tests, types, and visual QA</QuestionnaireChoice>
-              </QuestionnaireChoices>
-            </QuestionnaireItem>
-            <QuestionnaireActions>
-              <QuestionnairePrevious />
-              <QuestionnaireNext variant="secondary" disabled={unanswered} />
-              <QuestionnaireSubmit disabled={unanswered}>Save permissions</QuestionnaireSubmit>
-            </QuestionnaireActions>
-          </Questionnaire>
+            <form
+              aria-label="Agent permissions"
+              mix={[
+                questionnaire.form(),
+                onQuestionnaireItemChange((event) => {
+                  item = event.item
+                  void handle.update()
+                }),
+                onQuestionnaireStatusChange((event) => {
+                  statuses = { ...statuses, [event.item]: event.status }
+                  void handle.update()
+                }),
+                onQuestionnaireSubmit((event) => {
+                  event.preventDefault()
+                  result = `Saved. ${describeAnswers(event.answers)}`
+                  void handle.update()
+                }),
+              ]}
+            >
+              <button mix={questionnaire.defaultButton()} />
+              <questionnaire.Progress />
+              <fieldset mix={questionnaire.item({ id: 'permission' })}>
+                <legend mix={questionnaire.title()}>What may the agent modify?</legend>
+                <p mix={questionnaire.description()}>Next is intentionally disabled until an answer is selected.</p>
+                <div mix={questionnaire.choices()}>
+                  {choice('permission', 'files', 'Project files', { required: true })}
+                  {choice('permission', 'tests', 'Project files and tests', { required: true })}
+                  {choice('permission', 'config', 'Files, tests, and configuration', { required: true })}
+                </div>
+              </fieldset>
+              <fieldset mix={questionnaire.item({ id: 'verification' })}>
+                <legend mix={questionnaire.title()}>What must pass before completion?</legend>
+                <div mix={questionnaire.choices()}>
+                  {choice('verification', 'tests', 'Tests', { required: true })}
+                  {choice('verification', 'types', 'Tests and types', { required: true })}
+                  {choice('verification', 'all', 'Tests, types, and visual QA', { required: true })}
+                </div>
+              </fieldset>
+              <div mix={questionnaire.actions()}>
+                <button mix={[outline, questionnaire.previous()]}>Previous</button>
+                <button disabled={unanswered} mix={[button({ variant: 'secondary' }), questionnaire.next()]}>
+                  Next
+                </button>
+                <button disabled={unanswered} mix={[button(), questionnaire.submit()]}>
+                  Save permissions
+                </button>
+              </div>
+            </form>
+          </questionnaire.Context>
           <Result>{result}</Result>
         </div>
       )
@@ -907,75 +1036,83 @@ export const QuestionnaireCustomProgress = clientEntry(
 
     return () => (
       <div mix={exampleStyles}>
-        <Questionnaire
-          aria-label="Pull request plan"
+        <questionnaire.Context
           items={[
-            { name: 'scope', required: true },
-            { name: 'strategy', required: true },
-            { name: 'tests', required: true },
-            { name: 'delivery', required: true },
+            { id: 'scope', required: true },
+            { id: 'strategy', required: true },
+            { id: 'tests', required: true },
+            { id: 'delivery', required: true },
           ]}
-          onSubmit={({ answers }) => {
-            result = `Plan ready. ${describeAnswers(answers)}`
-            void handle.update()
-          }}
         >
-          <QuestionnaireProgress aria-label="Plan progress" mix={fullWidthStyles}>
-            {({ current, total }) => (
-              <>
-                <span aria-hidden="true" mix={stepsStyles}>
-                  {Array.from({ length: total }, (_, index) => (
-                    <span key={index} data-done={index < current ? '' : undefined} mix={stepStyles} />
-                  ))}
-                </span>
-                <span>
-                  Checkpoint {current} of {total}
-                </span>
-              </>
-            )}
-          </QuestionnaireProgress>
-          <QuestionnaireItem name="scope">
-            <QuestionnaireTitle>How large is the change?</QuestionnaireTitle>
-            <QuestionnaireChoices>
-              <QuestionnaireChoice value="small">Small patch</QuestionnaireChoice>
-              <QuestionnaireChoice value="medium">Feature-sized change</QuestionnaireChoice>
-              <QuestionnaireChoice value="large">Cross-package change</QuestionnaireChoice>
-            </QuestionnaireChoices>
-            <QuestionnaireError />
-          </QuestionnaireItem>
-          <QuestionnaireItem name="strategy">
-            <QuestionnaireTitle>How should commits be organized?</QuestionnaireTitle>
-            <QuestionnaireChoices>
-              <QuestionnaireChoice value="single">Single commit</QuestionnaireChoice>
-              <QuestionnaireChoice value="logical">Logical commits</QuestionnaireChoice>
-              <QuestionnaireChoice value="squash">Squash before review</QuestionnaireChoice>
-            </QuestionnaireChoices>
-            <QuestionnaireError />
-          </QuestionnaireItem>
-          <QuestionnaireItem name="tests">
-            <QuestionnaireTitle>Which tests should run?</QuestionnaireTitle>
-            <QuestionnaireChoices>
-              <QuestionnaireChoice value="targeted">Targeted tests</QuestionnaireChoice>
-              <QuestionnaireChoice value="package">Package suite</QuestionnaireChoice>
-              <QuestionnaireChoice value="workspace">Full workspace</QuestionnaireChoice>
-            </QuestionnaireChoices>
-            <QuestionnaireError />
-          </QuestionnaireItem>
-          <QuestionnaireItem name="delivery">
-            <QuestionnaireTitle>How should the work be delivered?</QuestionnaireTitle>
-            <QuestionnaireChoices>
-              <QuestionnaireChoice value="patch">Patch only</QuestionnaireChoice>
-              <QuestionnaireChoice value="commit">Committed locally</QuestionnaireChoice>
-              <QuestionnaireChoice value="branch">Push a review branch</QuestionnaireChoice>
-            </QuestionnaireChoices>
-            <QuestionnaireError />
-          </QuestionnaireItem>
-          <QuestionnaireActions>
-            <QuestionnairePrevious />
-            <QuestionnaireNext />
-            <QuestionnaireSubmit>Finish plan</QuestionnaireSubmit>
-          </QuestionnaireActions>
-        </Questionnaire>
+          <form
+            aria-label="Pull request plan"
+            mix={[
+              questionnaire.form(),
+              onQuestionnaireSubmit((event) => {
+                event.preventDefault()
+                result = `Plan ready. ${describeAnswers(event.answers)}`
+                void handle.update()
+              }),
+            ]}
+          >
+            <button mix={questionnaire.defaultButton()} />
+            <questionnaire.Progress aria-label="Plan progress" mix={fullWidthStyles}>
+              {({ current, total }) => (
+                <>
+                  <span aria-hidden="true" mix={stepsStyles}>
+                    {Array.from({ length: total }, (_, index) => (
+                      <span key={index} data-done={index < current ? '' : undefined} mix={stepStyles} />
+                    ))}
+                  </span>
+                  <span>
+                    Checkpoint {current} of {total}
+                  </span>
+                </>
+              )}
+            </questionnaire.Progress>
+            <fieldset mix={questionnaire.item({ id: 'scope' })}>
+              <legend mix={questionnaire.title()}>How large is the change?</legend>
+              <div mix={questionnaire.choices()}>
+                {choice('scope', 'small', 'Small patch', { required: true })}
+                {choice('scope', 'medium', 'Feature-sized change', { required: true })}
+                {choice('scope', 'large', 'Cross-package change', { required: true })}
+              </div>
+              <questionnaire.Error />
+            </fieldset>
+            <fieldset mix={questionnaire.item({ id: 'strategy' })}>
+              <legend mix={questionnaire.title()}>How should commits be organized?</legend>
+              <div mix={questionnaire.choices()}>
+                {choice('strategy', 'single', 'Single commit', { required: true })}
+                {choice('strategy', 'logical', 'Logical commits', { required: true })}
+                {choice('strategy', 'squash', 'Squash before review', { required: true })}
+              </div>
+              <questionnaire.Error />
+            </fieldset>
+            <fieldset mix={questionnaire.item({ id: 'tests' })}>
+              <legend mix={questionnaire.title()}>Which tests should run?</legend>
+              <div mix={questionnaire.choices()}>
+                {choice('tests', 'targeted', 'Targeted tests', { required: true })}
+                {choice('tests', 'package', 'Package suite', { required: true })}
+                {choice('tests', 'workspace', 'Full workspace', { required: true })}
+              </div>
+              <questionnaire.Error />
+            </fieldset>
+            <fieldset mix={questionnaire.item({ id: 'delivery' })}>
+              <legend mix={questionnaire.title()}>How should the work be delivered?</legend>
+              <div mix={questionnaire.choices()}>
+                {choice('delivery', 'patch', 'Patch only', { required: true })}
+                {choice('delivery', 'commit', 'Committed locally', { required: true })}
+                {choice('delivery', 'branch', 'Push a review branch', { required: true })}
+              </div>
+              <questionnaire.Error />
+            </fieldset>
+            <div mix={questionnaire.actions()}>
+              <button mix={[outline, questionnaire.previous()]}>Previous</button>
+              <button mix={[button(), questionnaire.next()]}>Next</button>
+              <button mix={[button(), questionnaire.submit()]}>Finish plan</button>
+            </div>
+          </form>
+        </questionnaire.Context>
         <Result>{result}</Result>
       </div>
     )
@@ -999,73 +1136,79 @@ export const QuestionnaireAnimated = clientEntry(import.meta.url, function Quest
 
   return () => (
     <div mix={exampleStyles}>
-      <Questionnaire
-        aria-label="Agent workflow"
-        defaultItem="task"
+      <questionnaire.Context
         items={[
-          { name: 'task', required: true },
-          { name: 'review', required: true },
-          { name: 'delivery', required: true },
+          { id: 'task', required: true },
+          { id: 'review', required: true },
+          { id: 'delivery', required: true },
         ]}
-        onSubmit={({ answers }) => {
-          result = `Agent workflow saved. ${describeAnswers(answers)}`
-          void handle.update()
-        }}
+        defaultItem="task"
       >
-        <QuestionnaireProgress />
-        <QuestionnaireItem name="task" mix={animatedItemStyles}>
-          <QuestionnaireTitle>What should the agent do?</QuestionnaireTitle>
-          <QuestionnaireDescription>Choose the task for this run.</QuestionnaireDescription>
-          <QuestionnaireChoices>
-            <QuestionnaireChoice value="implement">Implement the requested change</QuestionnaireChoice>
-            <QuestionnaireChoice value="debug">Debug the current behavior</QuestionnaireChoice>
-            <QuestionnaireChoice value="review">Review the implementation</QuestionnaireChoice>
-          </QuestionnaireChoices>
-          <QuestionnaireError />
-        </QuestionnaireItem>
-        <QuestionnaireItem name="review" mix={animatedItemStyles}>
-          <QuestionnaireTitle>How should the work be reviewed?</QuestionnaireTitle>
-          <QuestionnaireDescription>Select the verification depth.</QuestionnaireDescription>
-          <QuestionnaireChoices>
-            <QuestionnaireChoice value="targeted">Targeted checks</QuestionnaireChoice>
-            <QuestionnaireChoice value="complete">Complete test suite</QuestionnaireChoice>
-            <QuestionnaireChoice value="manual">Tests and manual QA</QuestionnaireChoice>
-          </QuestionnaireChoices>
-          <QuestionnaireError />
-        </QuestionnaireItem>
-        <QuestionnaireItem name="delivery" mix={animatedItemStyles}>
-          <QuestionnaireTitle>How should the result be delivered?</QuestionnaireTitle>
-          <QuestionnaireDescription>Choose the final handoff format.</QuestionnaireDescription>
-          <QuestionnaireChoices>
-            <QuestionnaireChoice value="summary">Concise summary</QuestionnaireChoice>
-            <QuestionnaireChoice value="diff">Summary and changed files</QuestionnaireChoice>
-            <QuestionnaireChoice value="handoff">Detailed review handoff</QuestionnaireChoice>
-          </QuestionnaireChoices>
-          <QuestionnaireError />
-        </QuestionnaireItem>
-        <QuestionnaireActions>
-          <QuestionnairePrevious />
-          <QuestionnaireNext />
-          <QuestionnaireSubmit>Save workflow</QuestionnaireSubmit>
-        </QuestionnaireActions>
-      </Questionnaire>
+        <form
+          aria-label="Agent workflow"
+          mix={[
+            questionnaire.form(),
+            onQuestionnaireSubmit((event) => {
+              event.preventDefault()
+              result = `Agent workflow saved. ${describeAnswers(event.answers)}`
+              void handle.update()
+            }),
+          ]}
+        >
+          <button mix={questionnaire.defaultButton()} />
+          <questionnaire.Progress />
+          <fieldset mix={[questionnaire.item({ id: 'task' }), animatedItemStyles]}>
+            <legend mix={questionnaire.title()}>What should the agent do?</legend>
+            <p mix={questionnaire.description()}>Choose the task for this run.</p>
+            <div mix={questionnaire.choices()}>
+              {choice('task', 'implement', 'Implement the requested change', { required: true })}
+              {choice('task', 'debug', 'Debug the current behavior', { required: true })}
+              {choice('task', 'review', 'Review the implementation', { required: true })}
+            </div>
+            <questionnaire.Error />
+          </fieldset>
+          <fieldset mix={[questionnaire.item({ id: 'review' }), animatedItemStyles]}>
+            <legend mix={questionnaire.title()}>How should the work be reviewed?</legend>
+            <p mix={questionnaire.description()}>Select the verification depth.</p>
+            <div mix={questionnaire.choices()}>
+              {choice('review', 'targeted', 'Targeted checks', { required: true })}
+              {choice('review', 'complete', 'Complete test suite', { required: true })}
+              {choice('review', 'manual', 'Tests and manual QA', { required: true })}
+            </div>
+            <questionnaire.Error />
+          </fieldset>
+          <fieldset mix={[questionnaire.item({ id: 'delivery' }), animatedItemStyles]}>
+            <legend mix={questionnaire.title()}>How should the result be delivered?</legend>
+            <p mix={questionnaire.description()}>Choose the final handoff format.</p>
+            <div mix={questionnaire.choices()}>
+              {choice('delivery', 'summary', 'Concise summary', { required: true })}
+              {choice('delivery', 'diff', 'Summary and changed files', { required: true })}
+              {choice('delivery', 'handoff', 'Detailed review handoff', { required: true })}
+            </div>
+            <questionnaire.Error />
+          </fieldset>
+          <div mix={questionnaire.actions()}>
+            <button mix={[outline, questionnaire.previous()]}>Previous</button>
+            <button mix={[button(), questionnaire.next()]}>Next</button>
+            <button mix={[button(), questionnaire.submit()]}>Save workflow</button>
+          </div>
+        </form>
+      </questionnaire.Context>
       <Result>{result}</Result>
     </div>
   )
 })
 
-const cardStyles = css({ width: '100%' })
-
 /**
  * The questions in a card. Each title is the card's heading while its
- * question shows, so the item names itself with aria-labelledby. Number
+ * question shows, so the fieldset names itself with aria-labelledby. Number
  * keys pick an answer.
  */
 export const QuestionnaireCard = clientEntry(import.meta.url, function QuestionnaireCard(handle: Handle) {
   let result = ''
   let questions = [
     {
-      name: 'task',
+      id: 'task',
       title: 'What should the agent work on?',
       description: 'Choose the task that should be handled next.',
       choices: [
@@ -1075,7 +1218,7 @@ export const QuestionnaireCard = clientEntry(import.meta.url, function Questionn
       ],
     },
     {
-      name: 'output',
+      id: 'output',
       title: 'What should the final handoff include?',
       description: 'Pick the level of detail needed for review.',
       choices: [
@@ -1091,60 +1234,60 @@ export const QuestionnaireCard = clientEntry(import.meta.url, function Questionn
 
     return (
       <div mix={exampleStyles}>
-        <Questionnaire
-          aria-label="Agent task"
+        <questionnaire.Context
+          items={questions.map((question) => ({ id: question.id, required: true }))}
           defaultItem="task"
-          items={questions.map(({ name, choices }) => ({
-            name,
-            required: true,
-            choices: choices.map(([value]) => ({ value })),
-          }))}
           shortcuts="numbers"
-          onSubmit={({ answers }) => {
-            result = `Agent task created. ${describeAnswers(answers)}`
-            void handle.update()
-          }}
         >
-          <div mix={[card(), cardStyles]}>
-            {questions.map((question) => (
-              <QuestionnaireItem
-                key={question.name}
-                name={question.name}
-                aria-labelledby={`${id}-${question.name}-title`}
-                aria-describedby={`${id}-${question.name}-description`}
-              >
-                <div mix={card.header()}>
-                  <h3 id={`${id}-${question.name}-title`} mix={card.title()}>
-                    {question.title}
-                  </h3>
-                  <div id={`${id}-${question.name}-description`} mix={card.description()}>
-                    {question.description}
+          <form
+            aria-label="Agent task"
+            mix={[
+              questionnaire.form(),
+              onQuestionnaireSubmit((event) => {
+                event.preventDefault()
+                result = `Agent task created. ${describeAnswers(event.answers)}`
+                void handle.update()
+              }),
+            ]}
+          >
+            <button mix={questionnaire.defaultButton()} />
+            <div mix={[card(), cardStyles]}>
+              {questions.map((question) => (
+                <fieldset
+                  key={question.id}
+                  aria-labelledby={`${id}-${question.id}-title`}
+                  aria-describedby={`${id}-${question.id}-description`}
+                  mix={questionnaire.item({ id: question.id })}
+                >
+                  <div mix={card.header()}>
+                    <h3 id={`${id}-${question.id}-title`} mix={card.title()}>
+                      {question.title}
+                    </h3>
+                    <div id={`${id}-${question.id}-description`} mix={card.description()}>
+                      {question.description}
+                    </div>
+                    <div mix={card.action()}>
+                      <questionnaire.Progress />
+                    </div>
                   </div>
-                  <div mix={card.action()}>
-                    <QuestionnaireProgress />
+                  <div mix={card.content()}>
+                    <div mix={questionnaire.choices()}>
+                      {question.choices.map(([value, label]) => choice(question.id, value, label, { required: true }))}
+                    </div>
+                    <questionnaire.Error />
                   </div>
+                </fieldset>
+              ))}
+              <div mix={card.footer()}>
+                <div mix={[questionnaire.actions(), fullWidthStyles]}>
+                  <button mix={[outline, questionnaire.previous()]}>Previous</button>
+                  <button mix={[button(), questionnaire.next()]}>Next</button>
+                  <button mix={[button(), questionnaire.submit()]}>Create task</button>
                 </div>
-                <div mix={card.content()}>
-                  <QuestionnaireChoices>
-                    {question.choices.map(([value, label]) => (
-                      <QuestionnaireChoice key={value} value={value}>
-                        {label}
-                      </QuestionnaireChoice>
-                    ))}
-                  </QuestionnaireChoices>
-                  <QuestionnaireError />
-                </div>
-              </QuestionnaireItem>
-            ))}
-            <div mix={card.footer()}>
-              <QuestionnaireActions mix={fullWidthStyles}>
-                <QuestionnairePrevious />
-                <QuestionnaireNext />
-                <QuestionnaireSubmit>Create task</QuestionnaireSubmit>
-              </QuestionnaireActions>
+              </div>
             </div>
-          </div>
-        </Questionnaire>
+          </form>
+        </questionnaire.Context>
         <Result>{result}</Result>
       </div>
     )
@@ -1157,7 +1300,8 @@ const dialogActionsStyles = css({ '@media (min-width: 40rem)': { flex: '1 1 0%' 
 
 /**
  * A questionnaire in a dialog. Each question leads with the progress, its
- * title and its description. Cancel closes the dialog without an answer,
+ * title and its description. The title isn't the fieldset's first child, so
+ * it's a heading the fieldset names itself by with aria-labelledby. Cancel closes the dialog without an answer,
  * and sending closes it. From 40rem, Cancel and the navigation share the
  * footer's row. The dialog's own title and description are for screen
  * readers.
@@ -1182,58 +1326,66 @@ export const QuestionnaireDialog = clientEntry(import.meta.url, function Questio
           >
             <h2 mix={[dialog.title(), visuallyHiddenStyles]}>Clarify the task</h2>
             <p mix={[dialog.description(), visuallyHiddenStyles]}>Answer two questions before the agent starts.</p>
-            <Questionnaire
-              aria-label="Clarify the task"
-              defaultItem="scope"
+            <questionnaire.Context
               items={[
-                { name: 'scope', required: true },
-                { name: 'tests', required: true },
+                { id: 'scope', required: true },
+                { id: 'tests', required: true },
               ]}
-              onSubmit={({ answers }) => {
-                result = `Clarification sent. ${describeAnswers(answers)}`
-                open = false
-                void handle.update()
-              }}
+              defaultItem="scope"
             >
-              <QuestionnaireItem name="scope">
-                <div mix={dialog.header()}>
-                  <QuestionnaireProgress />
-                  <QuestionnaireTitle>Which files are in scope?</QuestionnaireTitle>
-                  <QuestionnaireDescription>
-                    Choose how broadly the agent can update the workspace.
-                  </QuestionnaireDescription>
+              <form
+                aria-label="Clarify the task"
+                mix={[
+                  questionnaire.form(),
+                  onQuestionnaireSubmit((event) => {
+                    event.preventDefault()
+                    result = `Clarification sent. ${describeAnswers(event.answers)}`
+                    open = false
+                    void handle.update()
+                  }),
+                ]}
+              >
+                <button mix={questionnaire.defaultButton()} />
+                <fieldset aria-labelledby={`${handle.id}-scope-title`} mix={questionnaire.item({ id: 'scope' })}>
+                  <div mix={dialog.header()}>
+                    <questionnaire.Progress />
+                    <h3 id={`${handle.id}-scope-title`} mix={questionnaire.title()}>
+                      Which files are in scope?
+                    </h3>
+                    <p mix={questionnaire.description()}>Choose how broadly the agent can update the workspace.</p>
+                  </div>
+                  <div mix={questionnaire.choices()}>
+                    {choice('scope', 'component', 'Component only', { required: true })}
+                    {choice('scope', 'feature', 'Complete feature directory', { required: true })}
+                    {choice('scope', 'workspace', 'Any related workspace file', { required: true })}
+                  </div>
+                  <questionnaire.Error />
+                </fieldset>
+                <fieldset aria-labelledby={`${handle.id}-tests-title`} mix={questionnaire.item({ id: 'tests' })}>
+                  <div mix={dialog.header()}>
+                    <questionnaire.Progress />
+                    <h3 id={`${handle.id}-tests-title`} mix={questionnaire.title()}>
+                      How much verification is needed?
+                    </h3>
+                    <p mix={questionnaire.description()}>Choose the checks the agent should run before handoff.</p>
+                  </div>
+                  <div mix={questionnaire.choices()}>
+                    {choice('tests', 'targeted', 'Targeted tests', { required: true })}
+                    {choice('tests', 'package', 'Package tests', { required: true })}
+                    {choice('tests', 'full', 'Full workspace verification', { required: true })}
+                  </div>
+                  <questionnaire.Error />
+                </fieldset>
+                <div mix={dialog.footer()}>
+                  <button mix={[outline, dialog.close()]}>Cancel</button>
+                  <div mix={[questionnaire.actions(), dialogActionsStyles]}>
+                    <button mix={[outline, questionnaire.previous()]}>Previous</button>
+                    <button mix={[button(), questionnaire.next()]}>Next</button>
+                    <button mix={[button(), questionnaire.submit()]}>Send answer</button>
+                  </div>
                 </div>
-                <QuestionnaireChoices>
-                  <QuestionnaireChoice value="component">Component only</QuestionnaireChoice>
-                  <QuestionnaireChoice value="feature">Complete feature directory</QuestionnaireChoice>
-                  <QuestionnaireChoice value="workspace">Any related workspace file</QuestionnaireChoice>
-                </QuestionnaireChoices>
-                <QuestionnaireError />
-              </QuestionnaireItem>
-              <QuestionnaireItem name="tests">
-                <div mix={dialog.header()}>
-                  <QuestionnaireProgress />
-                  <QuestionnaireTitle>How much verification is needed?</QuestionnaireTitle>
-                  <QuestionnaireDescription>
-                    Choose the checks the agent should run before handoff.
-                  </QuestionnaireDescription>
-                </div>
-                <QuestionnaireChoices>
-                  <QuestionnaireChoice value="targeted">Targeted tests</QuestionnaireChoice>
-                  <QuestionnaireChoice value="package">Package tests</QuestionnaireChoice>
-                  <QuestionnaireChoice value="full">Full workspace verification</QuestionnaireChoice>
-                </QuestionnaireChoices>
-                <QuestionnaireError />
-              </QuestionnaireItem>
-              <div mix={dialog.footer()}>
-                <button mix={[outline, dialog.close()]}>Cancel</button>
-                <QuestionnaireActions mix={dialogActionsStyles}>
-                  <QuestionnairePrevious />
-                  <QuestionnaireNext />
-                  <QuestionnaireSubmit>Send answer</QuestionnaireSubmit>
-                </QuestionnaireActions>
-              </div>
-            </Questionnaire>
+              </form>
+            </questionnaire.Context>
             <button mix={[button({ variant: 'ghost', size: 'icon-sm' }), dialog.close({ corner: true })]}>
               <XIcon label="Close" />
             </button>
@@ -1251,92 +1403,112 @@ export const QuestionnaireDisabled = clientEntry(import.meta.url, function Quest
 
   return () => (
     <div mix={exampleStyles}>
-      <Questionnaire
-        aria-label="Plan"
-        items={[
-          {
-            name: 'plan',
-            required: true,
-            choices: [{ value: 'plus' }, { value: 'pro' }, { value: 'enterprise', disabled: true }],
-          },
-        ]}
-        onSubmit={({ answers }) => {
-          result = `Saved. ${describeAnswers(answers)}`
-          void handle.update()
-        }}
-      >
-        <QuestionnaireItem name="plan">
-          <QuestionnaireTitle>Choose a plan</QuestionnaireTitle>
-          <QuestionnaireDescription>Enterprise isn’t available on your account.</QuestionnaireDescription>
-          <QuestionnaireChoices>
-            <QuestionnaireChoice value="plus">
-              <span mix={strongStyles}>Plus</span>
-              <QuestionnaireChoiceDescription>For individuals and small teams</QuestionnaireChoiceDescription>
-            </QuestionnaireChoice>
-            <QuestionnaireChoice value="pro">
-              <span mix={strongStyles}>Pro</span>
-              <QuestionnaireChoiceDescription>For growing businesses</QuestionnaireChoiceDescription>
-            </QuestionnaireChoice>
-            <QuestionnaireChoice value="enterprise" disabled>
-              <span mix={strongStyles}>Enterprise</span>
-              <QuestionnaireChoiceDescription>For large teams and enterprises</QuestionnaireChoiceDescription>
-            </QuestionnaireChoice>
-          </QuestionnaireChoices>
-          <QuestionnaireError />
-        </QuestionnaireItem>
-        <Navigation />
-      </Questionnaire>
+      <questionnaire.Context items={[{ id: 'plan', required: true }]}>
+        <form
+          aria-label="Plan"
+          mix={[
+            questionnaire.form(),
+            onQuestionnaireSubmit((event) => {
+              event.preventDefault()
+              result = `Saved. ${describeAnswers(event.answers)}`
+              void handle.update()
+            }),
+          ]}
+        >
+          <button mix={questionnaire.defaultButton()} />
+          <fieldset mix={questionnaire.item({ id: 'plan' })}>
+            <legend mix={questionnaire.title()}>Choose a plan</legend>
+            <p mix={questionnaire.description()}>Enterprise isn’t available on your account.</p>
+            <div mix={questionnaire.choices()}>
+              {choice(
+                'plan',
+                'plus',
+                <>
+                  <span mix={strongStyles}>Plus</span>
+                  <span mix={questionnaire.choiceDescription()}>For individuals and small teams</span>
+                </>,
+                { required: true },
+              )}
+              {choice(
+                'plan',
+                'pro',
+                <>
+                  <span mix={strongStyles}>Pro</span>
+                  <span mix={questionnaire.choiceDescription()}>For growing businesses</span>
+                </>,
+                { required: true },
+              )}
+              {choice(
+                'plan',
+                'enterprise',
+                <>
+                  <span mix={strongStyles}>Enterprise</span>
+                  <span mix={questionnaire.choiceDescription()}>For large teams and enterprises</span>
+                </>,
+                { required: true, disabled: true },
+              )}
+            </div>
+            <questionnaire.Error />
+          </fieldset>
+          {navigation()}
+        </form>
+      </questionnaire.Context>
       <Result>{result}</Result>
     </div>
   )
 })
 
 /**
- * No onSubmit: once every question passes, the form posts natively to its
- * action, as any form does. Without a script, every question shows at once
- * and the browser checks the required ones before it posts.
+ * No submit listener: once every question passes, the form posts natively
+ * to its action, as any form does. Without a script, every question shows
+ * at once and the browser checks the required ones before it posts.
  */
 export const QuestionnaireNativeForm = clientEntry(
   import.meta.url,
   function QuestionnaireNativeForm(handle: Handle<{ action: string }>) {
     return () => (
-      <Questionnaire
-        aria-label="Invoice reminders"
-        action={handle.props.action}
-        method="post"
+      <questionnaire.Context
         items={[
-          { name: 'reminder', required: true, choices: [{ value: 'due' }, { value: 'week' }] },
-          { name: 'channels', multiple: true, choices: [{ value: 'email' }, { value: 'sms' }] },
-          { name: 'contact', required: true },
+          { id: 'reminder', required: true },
+          { id: 'channels', multiple: true },
+          { id: 'contact', required: true },
         ]}
       >
-        <QuestionnaireProgress />
-        <QuestionnaireItem name="reminder">
-          <QuestionnaireTitle>When should customers get a reminder?</QuestionnaireTitle>
-          <QuestionnaireChoices>
-            <QuestionnaireChoice value="due">On the due date</QuestionnaireChoice>
-            <QuestionnaireChoice value="week">A week before</QuestionnaireChoice>
-          </QuestionnaireChoices>
-          <QuestionnaireError />
-        </QuestionnaireItem>
-        <QuestionnaireItem name="channels">
-          <QuestionnaireTitle>How should it reach them?</QuestionnaireTitle>
-          <QuestionnaireDescription>
-            Select all that apply, or skip to use the account’s default.
-          </QuestionnaireDescription>
-          <QuestionnaireChoices>
-            <QuestionnaireChoice value="email">Email</QuestionnaireChoice>
-            <QuestionnaireChoice value="sms">Text message</QuestionnaireChoice>
-          </QuestionnaireChoices>
-          <QuestionnaireError />
-        </QuestionnaireItem>
-        <QuestionnaireItem name="contact">
-          <QuestionnaireTitle>Who answers questions about the invoice?</QuestionnaireTitle>
-          <QuestionnaireInput type="email" aria-label="Contact email" placeholder="billing@example.com" />
-          <QuestionnaireError />
-        </QuestionnaireItem>
-        <Navigation submit="Save reminders" />
-      </Questionnaire>
+        <form aria-label="Invoice reminders" action={handle.props.action} method="post" mix={questionnaire.form()}>
+          <button mix={questionnaire.defaultButton()} />
+          <questionnaire.Progress />
+          <fieldset mix={questionnaire.item({ id: 'reminder' })}>
+            <legend mix={questionnaire.title()}>When should customers get a reminder?</legend>
+            <div mix={questionnaire.choices()}>
+              {choice('reminder', 'due', 'On the due date', { required: true })}
+              {choice('reminder', 'week', 'A week before', { required: true })}
+            </div>
+            <questionnaire.Error />
+          </fieldset>
+          <fieldset mix={questionnaire.item({ id: 'channels' })}>
+            <legend mix={questionnaire.title()}>How should it reach them?</legend>
+            <p mix={questionnaire.description()}>Select all that apply, or skip to use the account’s default.</p>
+            <div mix={questionnaire.choices()}>
+              {choice('channels', 'email', 'Email', { multiple: true })}
+              {choice('channels', 'sms', 'Text message', { multiple: true })}
+            </div>
+            <questionnaire.Error />
+          </fieldset>
+          <fieldset mix={questionnaire.item({ id: 'contact' })}>
+            <legend mix={questionnaire.title()}>Who answers questions about the invoice?</legend>
+            <input
+              type="email"
+              name="contact"
+              required
+              aria-label="Contact email"
+              placeholder="billing@example.com"
+              mix={input()}
+            />
+            <questionnaire.Error />
+          </fieldset>
+          {navigation('Save reminders')}
+        </form>
+      </questionnaire.Context>
     )
   },
 )
@@ -1350,50 +1522,58 @@ export const QuestionnaireRightToLeft = clientEntry(import.meta.url, function Qu
 
   return () => (
     <div dir="rtl" lang="ar" mix={exampleStyles}>
-      <Questionnaire
-        aria-label="تذكيرات الفواتير"
-        items={[
-          { name: 'reminder', required: true, choices: [{ value: 'due' }, { value: 'week' }] },
-          { name: 'channel', choices: [{ value: 'email' }, { value: 'sms' }] },
-        ]}
-        shortcuts="numbers"
+      <questionnaire.Context
+        items={[{ id: 'reminder', required: true }, { id: 'channel' }]}
         defaultItem="channel"
-        defaultAnswers={{ reminder: 'week' }}
-        onSubmit={() => {
-          result = 'تم الحفظ.'
-          void handle.update()
-        }}
+        shortcuts="numbers"
       >
-        <QuestionnaireProgress aria-label="التقدم">
-          {({ current, total }) => `السؤال ${current} من ${total}`}
-        </QuestionnaireProgress>
-        <QuestionnaireItem name="reminder">
-          <QuestionnaireTitle>متى نرسل التذكير؟</QuestionnaireTitle>
-          <QuestionnaireChoices>
-            <QuestionnaireChoice value="due">في تاريخ الاستحقاق</QuestionnaireChoice>
-            <QuestionnaireChoice value="week">قبل أسبوع</QuestionnaireChoice>
-          </QuestionnaireChoices>
-          <QuestionnaireError>اختر إجابة للمتابعة.</QuestionnaireError>
-        </QuestionnaireItem>
-        <QuestionnaireItem name="channel">
-          <QuestionnaireTitle>كيف نصل إلى العميل؟</QuestionnaireTitle>
-          <QuestionnaireDescription>يمكنك تخطي هذا السؤال.</QuestionnaireDescription>
-          <QuestionnaireChoices>
-            <QuestionnaireChoice value="email">
-              البريد الإلكتروني
-              <QuestionnaireChoiceDescription>نرسل الفاتورة مع التذكير.</QuestionnaireChoiceDescription>
-            </QuestionnaireChoice>
-            <QuestionnaireChoice value="sms">رسالة نصية</QuestionnaireChoice>
-          </QuestionnaireChoices>
-          <QuestionnaireError>اختر إجابة أو تخطَّ هذا السؤال.</QuestionnaireError>
-        </QuestionnaireItem>
-        <QuestionnaireActions>
-          <QuestionnairePrevious>السابق</QuestionnairePrevious>
-          <QuestionnaireSkip>تخطٍّ</QuestionnaireSkip>
-          <QuestionnaireNext>التالي</QuestionnaireNext>
-          <QuestionnaireSubmit>حفظ</QuestionnaireSubmit>
-        </QuestionnaireActions>
-      </Questionnaire>
+        <form
+          aria-label="تذكيرات الفواتير"
+          mix={[
+            questionnaire.form(),
+            onQuestionnaireSubmit((event) => {
+              event.preventDefault()
+              result = 'تم الحفظ.'
+              void handle.update()
+            }),
+          ]}
+        >
+          <button mix={questionnaire.defaultButton()} />
+          <questionnaire.Progress aria-label="التقدم">
+            {({ current, total }) => `السؤال ${current} من ${total}`}
+          </questionnaire.Progress>
+          <fieldset mix={questionnaire.item({ id: 'reminder' })}>
+            <legend mix={questionnaire.title()}>متى نرسل التذكير؟</legend>
+            <div mix={questionnaire.choices()}>
+              {choice('reminder', 'due', 'في تاريخ الاستحقاق', { required: true })}
+              {choice('reminder', 'week', 'قبل أسبوع', { required: true, checked: true })}
+            </div>
+            <questionnaire.Error>اختر إجابة للمتابعة.</questionnaire.Error>
+          </fieldset>
+          <fieldset mix={questionnaire.item({ id: 'channel' })}>
+            <legend mix={questionnaire.title()}>كيف نصل إلى العميل؟</legend>
+            <p mix={questionnaire.description()}>يمكنك تخطي هذا السؤال.</p>
+            <div mix={questionnaire.choices()}>
+              {choice(
+                'channel',
+                'email',
+                <>
+                  البريد الإلكتروني
+                  <span mix={questionnaire.choiceDescription()}>نرسل الفاتورة مع التذكير.</span>
+                </>,
+              )}
+              {choice('channel', 'sms', 'رسالة نصية')}
+            </div>
+            <questionnaire.Error>اختر إجابة أو تخطَّ هذا السؤال.</questionnaire.Error>
+          </fieldset>
+          <div mix={questionnaire.actions()}>
+            <button mix={[outline, questionnaire.previous()]}>السابق</button>
+            <button mix={[outline, questionnaire.skip()]}>تخطٍّ</button>
+            <button mix={[button(), questionnaire.next()]}>التالي</button>
+            <button mix={[button(), questionnaire.submit()]}>حفظ</button>
+          </div>
+        </form>
+      </questionnaire.Context>
       <Result>{result}</Result>
     </div>
   )
