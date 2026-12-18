@@ -32,8 +32,13 @@ import { onPopoverOpenChange, popover } from '#remixcn/ui/popover.tsx'
 // calendar's `name` puts its value, YYYY-MM-DD, into the form. A text field
 // takes typed days as YYYY-MM-DD only: a date such as 03/04/2026 means
 // different days in different countries, so it is refused, not guessed. The
-// text field submits and resets natively, also without JavaScript, when the
-// popover can't open and its calendar can't pick.
+// text field submits and resets natively, also without JavaScript.
+//
+// The calendar needs the script to pick a day. Without JavaScript, a native
+// <input type="date"> shows in the trigger's place, with a label of its own,
+// and submits the same value under the same name. The trigger's label stays
+// on the trigger, which opens its popover natively until the script runs. Once the script runs, the calendar takes the name over
+// and the native field leaves, so a form always gets the value once.
 
 export interface DatePickerProps {
   /** Today as YYYY-MM-DD. */
@@ -60,8 +65,9 @@ const spreadTriggerStyles = css({
 })
 const rangeTriggerStyles = css({ paddingInline: space(2.5) })
 const flushPopover = css({ width: 'auto', padding: 0, overflow: 'hidden' })
-// Clearing needs the script; without it, select the text and delete it. The rule beats Button's display.
+// Clearing and the calendar need the script; without it, the native field does both. The rule beats Button's display.
 const scriptOnly = css({ '@media (scripting: none)': { display: 'none !important' } })
+const withoutScriptOnly = css({ '@media (scripting: enabled)': { display: 'none !important' } })
 // A row, where field.group() stacks: the day takes the room the time leaves, and both wrap on a narrow screen.
 // It centers itself, since a field group's preview is wider than the row.
 const rowStyles = css({
@@ -106,23 +112,44 @@ function ids(handle: Handle<unknown>) {
   return {
     label: `${handle.id}-label`,
     trigger: `${handle.id}-trigger`,
+    native: `${handle.id}-native`,
+    nativeEnd: `${handle.id}-native-end`,
     content: `${handle.id}-content`,
   }
+}
+
+/** Whether the calendar can pick: not in the server HTML or while it hydrates, then from the first task on. */
+function scriptRuns(handle: Handle<unknown>) {
+  let running = false
+  handle.queueTask(() => {
+    running = true
+    void handle.update()
+  })
+  return () => running
 }
 
 /** A button that shows the picked day, and a calendar in a popover. */
 export const DatePickerDemo = clientEntry(import.meta.url, function DatePickerDemo(handle: Handle<DatePickerProps>) {
   let date: CivilDate | null = null
   let id = ids(handle)
+  let scripted = scriptRuns(handle)
 
   return () => {
     let { today, locale = 'en-US', name } = handle.props
     return (
       <popover.Context id={id.content}>
+        {scripted() ? null : (
+          <input
+            type="date"
+            name={name}
+            aria-label="Choose a date"
+            mix={[input(), fieldWidth(13.25), withoutScriptOnly]}
+          />
+        )}
         <button
           id={id.trigger}
           data-empty={date ? undefined : ''}
-          mix={[button({ variant: 'outline' }), spreadTriggerStyles, fieldWidth(13.25), popover.trigger()]}
+          mix={[button({ variant: 'outline' }), spreadTriggerStyles, fieldWidth(13.25), popover.trigger(), scriptOnly]}
         >
           {date ? longDate(date, locale) : <span>Pick a date</span>}
           <ChevronDownIcon data-icon="inline-end" />
@@ -135,7 +162,7 @@ export const DatePickerDemo = clientEntry(import.meta.url, function DatePickerDe
             <Calendar
               today={today}
               locale={locale}
-              name={name}
+              name={scripted() ? name : undefined}
               value={date}
               defaultMonth={date ?? undefined}
               mix={onCalendarChange((event) => {
@@ -154,19 +181,28 @@ export const DatePickerDemo = clientEntry(import.meta.url, function DatePickerDe
 export const DatePickerBasic = clientEntry(import.meta.url, function DatePickerBasic(handle: Handle<DatePickerProps>) {
   let date: CivilDate | null = null
   let id = ids(handle)
+  let scripted = scriptRuns(handle)
 
   return () => {
     let { today, locale = 'en-US', name } = handle.props
     return (
       <div mix={[field(), fieldWidth(11)]}>
-        <label id={id.label} for={id.trigger} mix={field.label()}>
+        <label id={id.label} for={id.trigger} mix={[field.label(), scriptOnly]}>
           Date
         </label>
+        {scripted() ? null : (
+          <>
+            <label for={id.native} mix={[field.label(), withoutScriptOnly]}>
+              Date
+            </label>
+            <input type="date" id={id.native} name={name} mix={[input(), withoutScriptOnly]} />
+          </>
+        )}
         <popover.Context id={id.content}>
           <button
             id={id.trigger}
             aria-labelledby={`${id.label} ${id.trigger}`}
-            mix={[button({ variant: 'outline' }), triggerStyles, popover.trigger()]}
+            mix={[button({ variant: 'outline' }), triggerStyles, popover.trigger(), scriptOnly]}
           >
             {date ? longDate(date, locale) : <span>Pick a date</span>}
           </button>
@@ -178,7 +214,7 @@ export const DatePickerBasic = clientEntry(import.meta.url, function DatePickerB
               <Calendar
                 today={today}
                 locale={locale}
-                name={name}
+                name={scripted() ? name : undefined}
                 value={date}
                 mix={onCalendarChange((event) => {
                   date = event.value as CivilDate | null
@@ -197,8 +233,10 @@ export const DatePickerBasic = clientEntry(import.meta.url, function DatePickerB
 export const DatePickerRange = clientEntry(import.meta.url, function DatePickerRange(handle: Handle<DatePickerProps>) {
   let today = handle.props.today ?? todayIn()
   let from = toCivilDate({ year: dateParts(today).year, month: 1, day: 20 })
-  let range: DateRange | null = { from, to: addDays(from, 20) }
+  let to = addDays(from, 20)
+  let range: DateRange | null = { from, to }
   let id = ids(handle)
+  let scripted = scriptRuns(handle)
 
   return () => {
     let { locale = 'en-US', name } = handle.props
@@ -207,15 +245,32 @@ export const DatePickerRange = clientEntry(import.meta.url, function DatePickerR
       : undefined
     return (
       <div mix={[field(), fieldWidth(15)]}>
-        <label id={id.label} for={id.trigger} mix={field.label()}>
+        <label id={id.label} for={id.trigger} mix={[field.label(), scriptOnly]}>
           Date Picker Range
         </label>
+        {scripted() ? null : (
+          <fieldset mix={[field.set(), withoutScriptOnly]}>
+            <legend mix={field.legend({ variant: 'label' })}>Date Picker Range</legend>
+            <div mix={field()}>
+              <label for={id.native} mix={field.label()}>
+                From
+              </label>
+              <input type="date" id={id.native} name={name} defaultValue={from} mix={input()} />
+            </div>
+            <div mix={field()}>
+              <label for={id.nativeEnd} mix={field.label()}>
+                To
+              </label>
+              <input type="date" id={id.nativeEnd} name={name} defaultValue={to} mix={input()} />
+            </div>
+          </fieldset>
+        )}
         <popover.Context id={id.content}>
           <button
             id={id.trigger}
             aria-labelledby={`${id.label} ${id.trigger}`}
             data-empty={range ? undefined : ''}
-            mix={[button({ variant: 'outline' }), triggerStyles, rangeTriggerStyles, popover.trigger()]}
+            mix={[button({ variant: 'outline' }), triggerStyles, rangeTriggerStyles, popover.trigger(), scriptOnly]}
           >
             <CalendarIcon data-icon="inline-start" />
             {label ?? <span>Pick a date</span>}
@@ -228,7 +283,7 @@ export const DatePickerRange = clientEntry(import.meta.url, function DatePickerR
               <Calendar
                 today={handle.props.today ?? today}
                 locale={locale}
-                name={name}
+                name={scripted() ? name : undefined}
                 mode="range"
                 defaultMonth={from}
                 value={range}
@@ -256,19 +311,28 @@ export const DatePickerDateOfBirth = clientEntry(
     let date: CivilDate | null = null
     let open = false
     let id = ids(handle)
+    let scripted = scriptRuns(handle)
 
     return () => {
       let { today, locale = 'en-US', name } = handle.props
       return (
         <div mix={[field(), fieldWidth(11)]}>
-          <label id={id.label} for={id.trigger} mix={field.label()}>
+          <label id={id.label} for={id.trigger} mix={[field.label(), scriptOnly]}>
             Date of birth
           </label>
+          {scripted() ? null : (
+            <>
+              <label for={id.native} mix={[field.label(), withoutScriptOnly]}>
+                Date of birth
+              </label>
+              <input type="date" id={id.native} name={name} max={today} mix={[input(), withoutScriptOnly]} />
+            </>
+          )}
           <popover.Context id={id.content} open={open}>
             <button
               id={id.trigger}
               aria-labelledby={`${id.label} ${id.trigger}`}
-              mix={[button({ variant: 'outline' }), triggerStyles, popover.trigger()]}
+              mix={[button({ variant: 'outline' }), triggerStyles, popover.trigger(), scriptOnly]}
             >
               {date ? formatCivilDate(date, locale, { dateStyle: 'medium' }) : 'Select date'}
             </button>
@@ -287,7 +351,7 @@ export const DatePickerDateOfBirth = clientEntry(
                 <Calendar
                   today={today}
                   locale={locale}
-                  name={name}
+                  name={scripted() ? name : undefined}
                   value={date}
                   defaultMonth={date ?? undefined}
                   max={today}
@@ -489,6 +553,7 @@ export const DatePickerTime = clientEntry(import.meta.url, function DatePickerTi
   let date: CivilDate | null = null
   let open = false
   let id = ids(handle)
+  let scripted = scriptRuns(handle)
   let timeId = `${handle.id}-time`
 
   return () => {
@@ -496,14 +561,22 @@ export const DatePickerTime = clientEntry(import.meta.url, function DatePickerTi
     return (
       <div mix={[field.group(), rowStyles]}>
         <div mix={[field(), dayFieldStyles]}>
-          <label id={id.label} for={id.trigger} mix={field.label()}>
+          <label id={id.label} for={id.trigger} mix={[field.label(), scriptOnly]}>
             Date
           </label>
+          {scripted() ? null : (
+            <>
+              <label for={id.native} mix={[field.label(), withoutScriptOnly]}>
+                Date
+              </label>
+              <input type="date" id={id.native} name={name} mix={[input(), withoutScriptOnly]} />
+            </>
+          )}
           <popover.Context id={id.content} open={open}>
             <button
               id={id.trigger}
               aria-labelledby={`${id.label} ${id.trigger}`}
-              mix={[button({ variant: 'outline' }), spreadTriggerStyles, popover.trigger()]}
+              mix={[button({ variant: 'outline' }), spreadTriggerStyles, popover.trigger(), scriptOnly]}
             >
               {date ? formatCivilDate(date, locale, { dateStyle: 'medium' }) : 'Select date'}
               <ChevronDownIcon data-icon="inline-end" />
@@ -523,7 +596,7 @@ export const DatePickerTime = clientEntry(import.meta.url, function DatePickerTi
                 <Calendar
                   today={today}
                   locale={locale}
-                  name={name}
+                  name={scripted() ? name : undefined}
                   value={date}
                   defaultMonth={date ?? undefined}
                   captionLayout="dropdown"
@@ -580,18 +653,35 @@ export const DatePickerRtl = clientEntry(
   function DatePickerRtl(handle: Handle<Omit<DatePickerProps, 'locale'> & { language?: 'ar' | 'he' }>) {
     let date: CivilDate | null = null
     let id = ids(handle)
+    let scripted = scriptRuns(handle)
 
     return () => {
       let { today, name, language = 'ar' } = handle.props
       let text = rtl[language]
       return (
         <popover.Context id={id.content}>
+          {scripted() ? null : (
+            <input
+              type="date"
+              name={name}
+              dir="rtl"
+              lang={text.locale}
+              aria-label={text.choose}
+              mix={[input(), fieldWidth(13.25), withoutScriptOnly]}
+            />
+          )}
           <button
             id={id.trigger}
             dir="rtl"
             lang={text.locale}
             data-empty={date ? undefined : ''}
-            mix={[button({ variant: 'outline' }), spreadTriggerStyles, fieldWidth(13.25), popover.trigger()]}
+            mix={[
+              button({ variant: 'outline' }),
+              spreadTriggerStyles,
+              fieldWidth(13.25),
+              popover.trigger(),
+              scriptOnly,
+            ]}
           >
             {date ? longDate(date, text.locale) : <span>{text.placeholder}</span>}
             <ChevronDownIcon data-icon="inline-end" />
@@ -607,7 +697,7 @@ export const DatePickerRtl = clientEntry(
                 locale={text.locale}
                 labels={text.labels}
                 dir="rtl"
-                name={name}
+                name={scripted() ? name : undefined}
                 value={date}
                 defaultMonth={date ?? undefined}
                 mix={onCalendarChange((event) => {
