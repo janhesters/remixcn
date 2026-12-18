@@ -5,6 +5,8 @@
 import { css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
+import { disabledUntilRunning } from '#remixcn/lib/aria.ts'
+import { demoForm } from '#remixcn/lib/demo-form.ts'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
 import { card } from '#remixcn/ui/card.tsx'
@@ -68,11 +70,6 @@ export interface LoginFormProps {
  */
 export function LoginForm(handle: Handle<LoginFormProps>) {
   let status = ''
-  let listening = false
-  handle.queueTask(() => {
-    listening = true
-    void handle.update()
-  })
 
   function say(message: string) {
     status = message
@@ -96,11 +93,9 @@ export function LoginForm(handle: Handle<LoginFormProps>) {
             <form
               method="post"
               action={action}
-              mix={on('submit', (event) => {
-                if (handle.props.action) return
-                event.preventDefault()
-                let email = String(new FormData(event.currentTarget).get('email'))
-                say(`Demo: nothing was sent. Your app would sign in ${email} here.`)
+              mix={demoForm({
+                action,
+                onDemo: (data) => say(`Demo: nothing was sent. Your app would sign in ${data.get('email')} here.`),
               })}
             >
               <div mix={field.group()}>
@@ -151,7 +146,7 @@ export function LoginForm(handle: Handle<LoginFormProps>) {
                   />
                 </div>
                 <div mix={field()}>
-                  <button type="submit" disabled={!action && !listening} mix={button()}>
+                  <button type="submit" mix={[button(), !action && disabledUntilRunning()]}>
                     Login
                   </button>
                   <p role="status" mix={styles.status}>

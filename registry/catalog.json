@@ -4124,8 +4124,10 @@
         "source": "https://github.com/shadcn-ui/ui/tree/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/blocks/login-01",
         "docs": "https://ui.shadcn.com/blocks/login#login-01",
         "dependsOn": [
+          "aria",
           "button",
           "card",
+          "demo-form",
           "field",
           "input",
           "styles"
@@ -4146,7 +4148,9 @@
         "source": "https://github.com/shadcn-ui/ui/tree/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/blocks/login-02",
         "docs": "https://ui.shadcn.com/blocks/login#login-02",
         "dependsOn": [
+          "aria",
           "button",
+          "demo-form",
           "field",
           "icons",
           "input",
@@ -4170,8 +4174,10 @@
         "source": "https://github.com/shadcn-ui/ui/tree/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/blocks/login-03",
         "docs": "https://ui.shadcn.com/blocks/login#login-03",
         "dependsOn": [
+          "aria",
           "button",
           "card",
+          "demo-form",
           "field",
           "icons",
           "input",
@@ -4195,8 +4201,10 @@
         "source": "https://github.com/shadcn-ui/ui/tree/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/blocks/login-04",
         "docs": "https://ui.shadcn.com/blocks/login#login-04",
         "dependsOn": [
+          "aria",
           "button",
           "card",
+          "demo-form",
           "field",
           "icons",
           "input",
@@ -4219,7 +4227,9 @@
         "source": "https://github.com/shadcn-ui/ui/tree/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/blocks/login-05",
         "docs": "https://ui.shadcn.com/blocks/login#login-05",
         "dependsOn": [
+          "aria",
           "button",
+          "demo-form",
           "field",
           "icons",
           "input",

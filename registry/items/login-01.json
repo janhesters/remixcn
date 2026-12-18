@@ -3,7 +3,7 @@
   "type": "registry:block",
   "title": "Login 01",
   "description": "A simple login form.",
-  "registryDependencies": ["@remixcn/button", "@remixcn/card", "@remixcn/field", "@remixcn/input", "@remixcn/styles"],
+  "registryDependencies": ["@remixcn/aria", "@remixcn/button", "@remixcn/card", "@remixcn/demo-form", "@remixcn/field", "@remixcn/input", "@remixcn/styles"],
   "files": [
     { "path": "registry/blocks/login-01/page.tsx", "type": "registry:component", "target": "@components/blocks/login-01/page.tsx" },
     { "path": "registry/blocks/login-01/login-form.tsx", "type": "registry:component", "target": "@components/blocks/login-01/login-form.tsx" }

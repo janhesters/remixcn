@@ -2,8 +2,9 @@
 // every block on wide and narrow windows in both themes with axe-core, its
 // labeled fields, a keyboard submit, the browser's validation, 320px with
 // text at 200%, provider buttons that lead nowhere, the demo that sends
-// nothing with or without JavaScript, and a form given an app's route, which
-// posts there with or without JavaScript. Each block's parameters and own
+// nothing with or without JavaScript, also with what the reader typed before
+// the script ran, and a form given an app's route, which posts there with or
+// without JavaScript. Each block's parameters and own
 // cases, such as its cover, are in its module in test/blocks/.
 import type { BrowserContext } from 'playwright'
 import * as assert from 'remix/assert'
@@ -12,6 +13,7 @@ import { afterAll, describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
 import { findAccessibilityViolations } from './accessibility.ts'
+import { createHold } from './held-entry.ts'
 import { loadBlockTests, registerBlockCases } from './block-tests.ts'
 import type { FormKit, LoginBlockTests, LoginParams } from './block-tests.ts'
 import { blocks as catalogBlocks } from './fixtures/blocks/page.tsx'
@@ -72,7 +74,6 @@ const modules = await loadBlockTests<LoginBlockTests>(blocks.map((block) => bloc
 const params = new Map<string, LoginParams>(modules.map(({ name, tests }) => [name, tests.params]))
 /** The parameters of a block, from its module. */
 const of = (block: { name: string }) => params.get(block.name)!
-const withPassword = blocks.filter((block) => of(block).password)
 const kit: FormKit = { open, visit }
 
 function status(page: Page) {
@@ -251,9 +252,34 @@ describe('the Login blocks', () => {
     assert.deepEqual(sent, [])
   })
 
+  it('keeps what the reader typed before the script ran, and its demo then says it and sends nothing', async (t) => {
+    let { page, sent } = await open(t, `/${blocks[0]!.name}`)
+    for (let block of blocks) {
+      let hold = createHold(t)
+      await hold.attach(page, /entry\.ts/)
+      // A module script holds DOMContentLoaded, so wait for the server's HTML instead.
+      await page.goto(`/${block.name}`, { waitUntil: 'commit' })
+      let email = page.getByLabel('Email', { exact: true })
+      await email.waitFor()
+      let login = page.getByRole('button', { name: 'Login', exact: true })
+      assert.ok(await login.isDisabled(), `${block.name}'s Login waits for the script`)
+      await email.fill('early@example.com')
+      if (of(block).password) await page.getByLabel('Password', { exact: true }).fill('a secret')
+
+      hold.release()
+      await page.locator('html[data-ready]').waitFor({ state: 'attached', timeout: 30_000 })
+      assert.equal(await email.inputValue(), 'early@example.com', `${block.name} kept the email`)
+      await login.and(page.locator(':enabled')).waitFor({ timeout: 5_000 })
+      await email.press('Enter')
+      let verb = of(block).password ? 'sign in' : 'email a sign-in link to'
+      await status(page).getByText(`Demo: nothing was sent. Your app would ${verb} early@example.com here.`).waitFor()
+    }
+    assert.deepEqual(sent, [])
+  })
+
   it("posts to the app's own route once it's given one, with and without JavaScript", async (t) => {
     for (let javaScript of [false, true]) {
-      for (let block of [withPassword[0]!, blocks.at(-1)!]) {
+      for (let block of blocks) {
         let { page } = await open(t, `/${block.name}?action=/echo`, { javaScript })
         let email = page.getByLabel('Email', { exact: true })
         await email.fill('reader@example.com')
