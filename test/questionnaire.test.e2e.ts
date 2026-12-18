@@ -61,6 +61,7 @@ function focused(page: Page) {
     if (element.matches('fieldset')) return `item:${element.dataset.name}`
     if (element.matches('input[type="radio"], input[type="checkbox"]'))
       return `choice:${(element as HTMLInputElement).value}`
+    if (element.dataset.kind) return `action:${element.dataset.kind}`
     return element.getAttribute('data-slot') ?? element.tagName.toLowerCase()
   })
 }
@@ -101,6 +102,31 @@ async function received(page: Page) {
     .evaluateAll((rows) =>
       rows.map((row) => `${row.querySelector('dt')!.textContent}=${row.querySelector('dd')!.textContent}`),
     )
+}
+
+/** Paints a choice key's text on its background, as paintColors does for an element. */
+function keyColors(page: Page, selector: string) {
+  return page
+    .locator(selector)
+    .first()
+    .evaluate((element) => {
+      let canvas = document.createElement('canvas')
+      canvas.width = canvas.height = 1
+      let context = canvas.getContext('2d', { willReadFrequently: true })!
+      let key = getComputedStyle(element, '::after')
+      let layers = [key.backgroundColor]
+      for (let node: Element | null = element; node; node = node.parentElement) {
+        layers.unshift(getComputedStyle(node).backgroundColor)
+      }
+      for (let layer of layers) {
+        context.fillStyle = layer
+        context.fillRect(0, 0, 1, 1)
+      }
+      let background = [...context.getImageData(0, 0, 1, 1).data]
+      context.fillStyle = key.color
+      context.fillRect(0, 0, 1, 1)
+      return { background, text: [...context.getImageData(0, 0, 1, 1).data] }
+    })
 }
 
 function result(page: Page, id: string) {
@@ -163,6 +189,10 @@ describe('Questionnaire examples', () => {
       .getByRole('radio', { name: /Approval checkpoints/ })
       .check()
     await freeform.getByLabel('Another refactoring approach').fill('Split the parser first')
+    // The disabled default button keeps Enter from sending the answer before the script runs.
+    await freeform.getByLabel('Another refactoring approach').press('Enter')
+    assert.equal(new URL(page.url()).search, '', 'Enter sends nothing')
+    assert.equal(await freeform.getByLabel('Another refactoring approach').inputValue(), 'Split the parser first')
     // Navigation needs the script, so it waits, disabled.
     assert.ok(await example(page, 'demo').getByRole('button', { name: 'Next' }).isDisabled())
     release()
@@ -185,18 +215,19 @@ describe('Questionnaire examples', () => {
     assert.ok(!(await demo.getByRole('button', { name: 'Previous' }).isVisible()))
     assert.ok(await demo.getByRole('button', { name: 'Save plan' }).isVisible())
     assert.ok(!(await demo.locator('[data-slot="questionnaire-progress"]').isVisible()))
-    assert.ok(!(await demo.locator('[data-slot="questionnaire-choice-shortcut"]').first().isVisible()))
+    assert.equal(await demo.locator('label[data-shortcut]').count(), 0, 'no keys without the script')
     assert.ok(!(await question(page, 'conditional', 'environment').isVisible()), 'a disabled question stays out')
 
     let native = example(page, 'native')
     await native.getByRole('button', { name: 'Save reminders' }).click()
     assert.equal(new URL(page.url()).pathname, '/', 'the browser keeps an incomplete form')
-    await native.getByLabel('Contact email').press('Enter')
-    assert.equal(new URL(page.url()).pathname, '/', 'Enter submits nothing')
 
+    // Firefox's message about the refused submit takes the next click, but not typing.
+    await native.getByLabel('Contact email').fill('billing@example.com')
     await native.getByRole('radio', { name: 'A week before' }).check()
     await native.getByRole('checkbox', { name: 'Email' }).check()
-    await native.getByLabel('Contact email').fill('billing@example.com')
+    await native.getByLabel('Contact email').press('Enter')
+    assert.equal(new URL(page.url()).pathname, '/', 'Enter in a field sends nothing, also a complete form')
     await native.getByRole('button', { name: 'Save reminders' }).click()
     assert.deepEqual(await received(page), ['reminder=week', 'channels=email', 'contact=billing@example.com'])
   })
@@ -226,6 +257,12 @@ describe('Questionnaire examples', () => {
     await page.keyboard.press('ArrowDown')
     assert.equal(await focused(page), 'choice:approvals')
     assert.ok(await demo.getByRole('radio', { name: /Approval checkpoints/ }).isChecked())
+    // Each answer names its own key, and the picked one Enter too.
+    assert.equal(await demo.getByRole('radio', { name: /Tool call timeline/ }).getAttribute('aria-keyshortcuts'), 'A')
+    assert.equal(
+      await demo.getByRole('radio', { name: /Approval checkpoints/ }).getAttribute('aria-keyshortcuts'),
+      'B Enter',
+    )
     await page.keyboard.press('Enter')
     assert.equal(await activeName(page, 'demo'), 'signals')
     assert.equal(await focused(page), 'item:signals')
@@ -359,7 +396,7 @@ describe('Questionnaire examples', () => {
 
     let error = question(page, 'async-validation', 'code').locator('[data-slot="questionnaire-error"]')
     await error.getByText('No project uses INV-9999.', { exact: false }).waitFor()
-    assert.equal(await focused(page), 'questionnaire-input')
+    assert.equal(await focused(page), 'input')
     assert.equal(await activeName(page, 'async-validation'), 'code')
 
     await validation.getByLabel('Project code').fill('inv-2041')
@@ -382,7 +419,7 @@ describe('Questionnaire examples', () => {
     await submitting.getByRole('button', { name: 'Next' }).click()
     await submitting.getByLabel('Approver').fill('Billing on-call')
     await submitting.getByLabel('Fail the next send').check()
-    let send = submitting.locator('button[data-slot="questionnaire-submit"]')
+    let send = submitting.locator('button[data-kind="submit"]')
     await send.click()
     assert.equal(await send.getAttribute('aria-disabled'), 'true')
     assert.ok((await send.textContent())?.includes('Sending…'))
@@ -394,7 +431,7 @@ describe('Questionnaire examples', () => {
     let error = submitting.locator('[data-slot="questionnaire-error"][data-scope="questionnaire"]')
     await error.getByText('The planning service didn’t answer.', { exact: false }).waitFor()
     assert.equal(await error.getAttribute('role'), 'alert')
-    assert.equal(await focused(page), 'questionnaire-submit', 'focus stays on Send plan')
+    assert.equal(await focused(page), 'action:submit', 'focus stays on Send plan')
     assert.equal(await submitting.getByLabel('Approver').inputValue(), 'Billing on-call')
 
     await send.click()
@@ -497,8 +534,13 @@ describe('Questionnaire examples', () => {
     await dialog.getByRole('button', { name: 'Open clarification' }).click()
     let popup = page.getByRole('dialog', { name: 'Clarify the task' })
     await popup.waitFor()
+    // Each question's heading names its group, which focus moves to.
+    assert.ok(await popup.getByRole('group', { name: 'Which files are in scope?' }).isVisible())
     await popup.getByText('Complete feature directory').click()
     await popup.getByRole('button', { name: 'Next' }).click()
+    let tests = popup.getByRole('group', { name: 'How much verification is needed?' })
+    await tests.waitFor()
+    assert.ok(await tests.evaluate((group) => group === document.activeElement))
     await popup.getByText('Package tests').click()
     await popup.getByRole('button', { name: 'Send answer' }).click()
 
@@ -533,11 +575,11 @@ describe('Questionnaire styles', () => {
       let selector = [
         '[data-slot="questionnaire-title"]',
         '[data-slot="questionnaire-description"]',
-        '[data-slot="questionnaire-choice-label"]',
+        '[data-slot="questionnaire-choice"] > span',
         '[data-slot="questionnaire-choice-description"]',
         '[data-slot="questionnaire-error"]:not([hidden])',
       ]
-        .map((part) => `[data-theme="${theme}"] ${part}:not([data-disabled] *)`)
+        .map((part) => `[data-theme="${theme}"] ${part}:not([data-slot="questionnaire-choice"]:has(input:disabled) *)`)
         .join(', ')
       for (let { label, background, text } of await paintColors(page, selector)) {
         let ratio = contrastRatio(toRgba(text), toRgba(background))
@@ -546,11 +588,15 @@ describe('Questionnaire styles', () => {
     }
     for (let { label, background, text } of await paintColors(
       page,
-      '[data-example="demo"] [data-slot="questionnaire-progress"], [data-example="demo"] [data-slot="questionnaire-choice-shortcut"]',
+      '[data-example="demo"] [data-slot="questionnaire-progress"]',
     )) {
       let ratio = contrastRatio(toRgba(text), toRgba(background))
       if (ratio < 4.5) failures.push(`page ${label}: ${ratio.toFixed(2)}`)
     }
+    // A choice's key is its label's ::after, drawn on its own background.
+    let key = await keyColors(page, '[data-example="demo"] label[data-shortcut]')
+    let keyRatio = contrastRatio(toRgba(key.text), toRgba(key.background))
+    if (keyRatio < 4.5) failures.push(`page key: ${keyRatio.toFixed(2)}`)
 
     assert.deepEqual(failures, [], failures.join('\n'))
   })
@@ -585,10 +631,11 @@ describe('Questionnaire styles', () => {
     let choice = `${panel} label[data-slot="questionnaire-choice"]`
     assert.equal(await computed(page, choice, 'border-top-style'), 'solid')
     assert.notEqual(await computed(page, choice, 'border-top-color'), 'rgba(0, 0, 0, 0)')
-    assert.equal(await computed(page, `${panel} input[data-slot="questionnaire-choice-input"]`, 'appearance'), 'auto')
+    // Radio draws its ring as a border in the text color there, which forced colors keep.
+    assert.equal(await computed(page, `${panel} input[type="radio"]`, 'border-top-style'), 'solid')
 
     await page.locator(panel).getByText('Pro', { exact: true }).click()
-    assert.equal(await computed(page, `${choice}[data-checked]`, 'border-top-width'), '2px')
+    assert.equal(await computed(page, `${choice}:has(input:checked)`, 'border-top-width'), '2px')
   })
 
   it('take no time to change colors or bring in a question with reduced motion', async (t) => {
@@ -612,12 +659,19 @@ describe('Questionnaire styles', () => {
     let current = rtl.locator('fieldset[data-active]')
     let choice = (await current.locator('label[data-slot="questionnaire-choice"]').first().boundingBox())!
     let radio = (await current.getByRole('radio').first().boundingBox())!
-    let key = (await current.locator('[data-slot="questionnaire-choice-shortcut"]').first().boundingBox())!
     let previous = (await rtl.getByRole('button', { name: 'السابق' }).boundingBox())!
     let save = (await rtl.getByRole('button', { name: 'حفظ' }).boundingBox())!
 
     assert.ok(radio.x > choice.x + choice.width / 2, 'the radio starts the row on the right')
-    assert.ok(key.x < choice.x + choice.width / 2, 'the key ends it on the left')
+    let first = current.locator('label[data-slot="questionnaire-choice"]').first()
+    assert.equal(await first.getAttribute('data-shortcut'), '1')
+    assert.equal(
+      await first.evaluate(
+        (element) => getComputedStyle(element).direction + ' ' + getComputedStyle(element, '::after').visibility,
+      ),
+      'rtl visible',
+      'the key follows the row to its end, on the left',
+    )
     assert.ok(previous.x > save.x, 'Previous on the right, Save on the left')
     assert.equal(await rtl.locator('[data-slot="questionnaire-progress"]').textContent(), 'السؤال 2 من 2')
 

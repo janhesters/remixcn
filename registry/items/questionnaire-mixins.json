@@ -1,0 +1,8 @@
+{
+  "name": "questionnaire-mixins",
+  "type": "registry:lib",
+  "title": "Questionnaire mixins",
+  "description": "The questionnaire roles that Questionnaire exposes: questionnaire.Context with questionnaire.form(), item(), choice() and the action mixins on your native form, fieldsets, labels and buttons, with checks, keys, events and a form that posts without a script.",
+  "registryDependencies": ["@remixcn/icons", "@remixcn/state", "@remixcn/styles"],
+  "files": [{ "path": "registry/lib/questionnaire-mixins.tsx", "type": "registry:lib", "target": "@lib/questionnaire-mixins.tsx" }]
+}
