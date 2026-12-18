@@ -19,7 +19,7 @@ import type { BubbleVariant } from '#remixcn/ui/bubble.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { card } from '#remixcn/ui/card.tsx'
 import { menu } from '#remixcn/ui/dropdown-menu.tsx'
-import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '#remixcn/ui/empty.tsx'
+import { empty } from '#remixcn/ui/empty.tsx'
 import { hoverCard } from '#remixcn/ui/hover-card.tsx'
 import { inputGroup } from '#remixcn/ui/input-group.tsx'
 import { marker } from '#remixcn/ui/marker.tsx'
@@ -479,15 +479,15 @@ function ResetButton(handle: Handle<{ label: string; disabled?: boolean; onReset
 /** The empty transcript, with its icon, title and description. */
 function EmptyChat(handle: Handle<{ title: string; description: string }>) {
   return () => (
-    <Empty mix={css({ height: '100%' })}>
-      <EmptyHeader>
-        <EmptyMedia variant="icon">
+    <div mix={[empty(), css({ height: '100%' })]}>
+      <div mix={empty.header()}>
+        <div mix={empty.media({ variant: 'icon' })}>
           <MessageCircleDashedIcon />
-        </EmptyMedia>
-        <EmptyTitle>{handle.props.title}</EmptyTitle>
-        <EmptyDescription>{handle.props.description}</EmptyDescription>
-      </EmptyHeader>
-    </Empty>
+        </div>
+        <div mix={empty.title()}>{handle.props.title}</div>
+        <div mix={empty.description()}>{handle.props.description}</div>
+      </div>
+    </div>
   )
 }
 

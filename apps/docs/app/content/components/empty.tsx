@@ -6,20 +6,21 @@ export const page = componentPage({
   name: 'empty',
   keywords: ['empty state', 'blank', 'zero state', 'no results', 'placeholder'],
   usage: `import { button } from '#remixcn/ui/button.tsx'
-import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '#remixcn/ui/empty.tsx'
+import { empty } from '#remixcn/ui/empty.tsx'
 
-<Empty>
-  <EmptyHeader>
-    <EmptyMedia variant="icon"><InboxIcon /></EmptyMedia>
-    <EmptyTitle level={3}>No invoices yet</EmptyTitle>
-    <EmptyDescription>Create your first invoice.</EmptyDescription>
-  </EmptyHeader>
-  <EmptyContent><button mix={button()}>New invoice</button></EmptyContent>
-</Empty>`,
+<div mix={empty()}>
+  <div mix={empty.header()}>
+    <div mix={empty.media({ variant: 'icon' })}><InboxIcon /></div>
+    <h3 mix={empty.title()}>No invoices yet</h3>
+    <p mix={empty.description()}>Create your first invoice.</p>
+  </div>
+  <div mix={empty.content()}><button mix={button()}>New invoice</button></div>
+</div>`,
   usageNotes: () => (
     <P>
-      For a pending state, put a named Spinner in the media and mark the region <Code>aria-busy="true"</Code>. Add a
-      background or border with a <Code>css()</Code> in <Code>mix</Code>.
+      <Code>empty()</Code> and its roles style the elements you render. For a pending state, put a named Spinner in the
+      media and mark the region <Code>aria-busy="true"</Code>. Add a background or border with a <Code>css()</Code> in{' '}
+      <Code>mix</Code> after <Code>empty()</Code>.
     </P>
   ),
   examples: {
@@ -34,7 +35,7 @@ import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTi
   accessibility: () => (
     <List>
       <li>
-        Give the title a <Code>level</Code> that fits the page's outline.
+        Pick a title element that fits the page's outline, such as an <Code>h3</Code>.
       </li>
       <li>Title and description are 4.5:1 or more in both themes, and long titles break.</li>
     </List>

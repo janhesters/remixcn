@@ -1,0 +1,8 @@
+{
+  "name": "empty-mixins",
+  "type": "registry:lib",
+  "title": "Empty mixins",
+  "description": "The empty() mixin and its roles that Empty exposes: the look, media variants and slots of an empty state's media, title, description and actions on your elements.",
+  "registryDependencies": ["@remixcn/styles"],
+  "files": [{ "path": "registry/lib/empty-mixins.ts", "type": "registry:lib", "target": "@lib/empty-mixins.ts" }]
+}

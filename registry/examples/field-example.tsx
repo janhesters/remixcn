@@ -11,7 +11,7 @@ import { clientEntry, css, on, ref } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { CircleAlertIcon } from '#remixcn/lib/icons.tsx'
-import { Alert, AlertDescription, AlertTitle } from '#remixcn/ui/alert.tsx'
+import { alert } from '#remixcn/ui/alert.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { checkbox } from '#remixcn/ui/checkbox.tsx'
 import { describedBy, field, FieldError, fieldErrorMessages } from '#remixcn/ui/field.tsx'
@@ -962,11 +962,11 @@ export const FieldInvoiceForm = clientEntry(
             mix={[formStyles, ...events]}
           >
             {formError ? (
-              <Alert variant="destructive" id="invoice-form-error">
+              <div role="alert" id="invoice-form-error" mix={alert({ variant: 'destructive' })}>
                 <CircleAlertIcon />
-                <AlertTitle>The invoice wasn't created</AlertTitle>
-                <AlertDescription>{formError}</AlertDescription>
-              </Alert>
+                <div mix={alert.title()}>The invoice wasn't created</div>
+                <div mix={alert.description()}>{formError}</div>
+              </div>
             ) : null}
             <fieldset mix={field.set()}>
               <legend id="invoice-form-title" mix={field.legend()}>

@@ -198,7 +198,8 @@
       "docs": "https://ui.shadcn.com/docs/components/base/alert",
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/examples/alert-example.tsx",
       "dependsOn": [
-        "theme"
+        "theme",
+        "alert-mixins"
       ],
       "upstreamImports": [
         "class-variance-authority",
@@ -794,7 +795,7 @@
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/examples/empty-example.tsx",
       "dependsOn": [
         "theme",
-        "styles"
+        "empty-mixins"
       ],
       "upstreamImports": [
         "class-variance-authority",
@@ -3104,6 +3105,39 @@
       ],
       "target": "registry/lib/questionnaire-mixins.tsx",
       "note": "Holds questionnaire and its roles, which Questionnaire exposes: questionnaire.Context keeps the current question, the checks and the keys, and questionnaire.form(), item(), choice() and the action mixins put the look, ARIA and behavior on the native form, fieldsets, labels and buttons you render. Its parts join the Context through state.ts, and its changes are events."
+    },
+    {
+      "name": "alert-mixins",
+      "title": "Alert mixins",
+      "kind": "helper",
+      "batch": 1,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/alert.tsx",
+      "dependsOn": [
+        "theme"
+      ],
+      "upstreamImports": [
+        "class-variance-authority",
+        "cn",
+        "react"
+      ],
+      "target": "registry/lib/alert-mixins.ts",
+      "note": "Holds alert() and its roles, which Alert exposes: the look, variants and data slots of a callout with an optional icon, a title, a description and an action on the elements you render. The caller writes the live role and picks the title's element."
+    },
+    {
+      "name": "empty-mixins",
+      "title": "Empty mixins",
+      "kind": "helper",
+      "batch": 2,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/empty.tsx",
+      "dependsOn": [
+        "styles"
+      ],
+      "upstreamImports": [
+        "class-variance-authority",
+        "cn"
+      ],
+      "target": "registry/lib/empty-mixins.ts",
+      "note": "Holds empty() and its roles, which Empty exposes: the look, media variants and data slots of an empty state's media, title, description and actions on the elements you render. The caller picks the title's element."
     }
   ],
   "patterns": [

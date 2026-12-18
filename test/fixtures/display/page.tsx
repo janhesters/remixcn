@@ -8,6 +8,7 @@ import type { ImportMapData } from 'remix/component/server'
 
 import { aspectRatio } from '../../../registry/ui/aspect-ratio.tsx'
 import { card } from '../../../registry/ui/card.tsx'
+import { AlertOnHosts, EmptyOnHosts } from './hosts.tsx'
 import {
   AlertBasic,
   AlertCustomColors,
@@ -330,7 +331,11 @@ export function DisplayExamples(handle: Handle<{ stylesheets: string[]; script: 
           </nav>
         </header>
 
-        <Section id="alert" title="Alert" description="Callouts whose live role follows the message's urgency.">
+        <Section
+          id="alert"
+          title="Alert"
+          description="Callouts whose live role the caller picks for the message's urgency."
+        >
           <div mix={gridStyles}>
             <Example id="alert-basic" title="Basic" description="No live role: static callouts.">
               <AlertBasic />
@@ -353,6 +358,9 @@ export function DisplayExamples(handle: Handle<{ stylesheets: string[]; script: 
               description='role="status" stays rendered while its text changes.'
             >
               <AlertLiveStatus />
+            </Example>
+            <Example id="alert-hosts" title="On your elements" description='role="alert", an h5 title and a paragraph.'>
+              <AlertOnHosts />
             </Example>
           </div>
         </Section>
@@ -503,6 +511,9 @@ export function DisplayExamples(handle: Handle<{ stylesheets: string[]; script: 
             </Example>
             <Example id="empty-loading" title="Loading">
               <EmptyLoading />
+            </Example>
+            <Example id="empty-hosts" title="On your elements" description="The media and an h3 title.">
+              <EmptyOnHosts />
             </Example>
           </div>
         </Section>
