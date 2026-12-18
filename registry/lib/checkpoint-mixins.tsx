@@ -145,11 +145,28 @@ const restoreMixin = createMixin<HTMLButtonElement, [messageId: string]>((handle
 
 const statusMixin = createMixin<HTMLElement, [text: string]>((handle) => {
   let state = getCheckpoint(handle, 'status')
+  // This role's own lifetime: a queued task gets the host's, which outlives the role.
+  let slot = handle.signal
+  let host: HTMLElement | undefined
+  let said: Node | null = null
+
+  handle.addEventListener('insert', (event) => {
+    host = event.node
+  })
+  // The host may stay without the role, so the words it said go with it.
+  handle.addEventListener('remove', () => {
+    if (said && host && said.parentNode === host) host.removeChild(said)
+    said = null
+  })
 
   return (text) => {
+    // A task queued before the role came off, such as by another mixin's update, still runs.
     handle.queueTask((node) => {
+      if (slot.aborted) return
       let words = state.restored ? text : ''
-      if (node.textContent !== words) node.textContent = words
+      if (node.textContent === words) return
+      node.textContent = words
+      said = node.firstChild
     })
     return <handle.element mix={[hiddenRule, attrs({ role: 'status', 'data-slot': 'checkpoint-status' })]} />
   }
