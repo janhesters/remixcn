@@ -5,54 +5,50 @@ import { Code, List, P } from '../../ui.tsx'
 export const page = componentPage({
   name: 'questionnaire',
   keywords: ['survey', 'wizard', 'steps', 'quiz', 'form', 'questions', 'multi-step', 'choices'],
-  usage: `import {
-  Questionnaire,
-  QuestionnaireActions,
-  QuestionnaireChoice,
-  QuestionnaireChoices,
-  QuestionnaireError,
-  QuestionnaireItem,
-  QuestionnaireNext,
-  QuestionnairePrevious,
-  QuestionnaireProgress,
-  QuestionnaireSubmit,
-  QuestionnaireTitle,
-} from '#remixcn/ui/questionnaire.tsx'
+  usage: `import { input } from '#remixcn/ui/input.tsx'
+import { button } from '#remixcn/ui/button.tsx'
+import { onQuestionnaireSubmit, questionnaire } from '#remixcn/ui/questionnaire.tsx'
+import { radio } from '#remixcn/ui/radio-group.tsx'
 
-const items = [
-  { name: 'direction', required: true, choices: [{ value: 'delegation' }, { value: 'questions' }] },
-] as const
-
-<Questionnaire
-  aria-label="Plan the next prototype"
-  items={items}
-  onSubmit={async ({ formData }, { signal }) => {
-    let response = await fetch('/plans', { method: 'POST', body: formData, signal })
-    if (!response.ok) throw new Error('The plan wasn’t saved. Try again.')
-  }}
->
-  <QuestionnaireProgress />
-  <QuestionnaireItem name="direction">
-    <QuestionnaireTitle>What should we prototype next?</QuestionnaireTitle>
-    <QuestionnaireChoices>
-      <QuestionnaireChoice value="delegation">Delegation</QuestionnaireChoice>
-      <QuestionnaireChoice value="questions">Question prompts</QuestionnaireChoice>
-    </QuestionnaireChoices>
-    <QuestionnaireError />
-  </QuestionnaireItem>
-  <QuestionnaireActions>
-    <QuestionnairePrevious />
-    <QuestionnaireNext />
-    <QuestionnaireSubmit />
-  </QuestionnaireActions>
-</Questionnaire>`,
+<questionnaire.Context items={[{ id: 'role', required: true }]}>
+  <form
+    method="post"
+    mix={[
+      questionnaire.form(),
+      onQuestionnaireSubmit((event) => {
+        event.preventDefault()
+        event.waitUntil(save(event.formData, event.signal))
+      }),
+    ]}
+  >
+    <button mix={questionnaire.defaultButton()} />
+    <questionnaire.Progress />
+    <fieldset mix={questionnaire.item({ id: 'role' })}>
+      <legend mix={questionnaire.title()}>Your role</legend>
+      <div mix={questionnaire.choices()}>
+        <label mix={questionnaire.choice()}>
+          <input type="radio" name="role" value="dev" mix={radio()} /> Developer
+        </label>
+        <input name="role" aria-label="Another role" mix={input()} />
+      </div>
+      <questionnaire.Error />
+    </fieldset>
+    <div mix={questionnaire.actions()}>
+      <button mix={[button({ variant: 'outline' }), questionnaire.previous()]}>Previous</button>
+      <button mix={[button(), questionnaire.next()]}>Next</button>
+      <button mix={[button(), questionnaire.submit()]}>Save</button>
+    </div>
+  </form>
+</questionnaire.Context>`,
   usageNotes: () => (
     <P>
-      One question at a time in one native form: choices are native radios and checkboxes, a freeform answer is a native
-      input, and a submit hands you one snapshot of every answer with the <Code>FormData</Code>, the submitter and an
-      abort signal. <Code>items</Code> lets the server render the progress and the order. Questions take{' '}
-      <Code>required</Code>, <Code>multiple</Code> and <Code>disabled</Code>, and <Code>validate</Code> runs your own
-      async checks. The parts run inside your client entry, since they take your functions and mixins.
+      You render the form, a <Code>{'<fieldset>'}</Code> per question, a <Code>{'<label>'}</Code> around each native
+      radio or checkbox, any text answer and the buttons, and mix in each role. Name every control of a question after
+      its <Code>id</Code>. The answers live in those controls, so <Code>defaultChecked</Code> and{' '}
+      <Code>defaultValue</Code> restore a saved draft, and a reset puts them back. <Code>items</Code> lets the server
+      render the progress and the order, and <Code>validate</Code> runs your own async checks. The questionnaire
+      announces each change as an event you listen to with its mixin, such as <Code>onQuestionnaireSubmit()</Code>.
+      Render it inside a client entry of your app.
     </P>
   ),
   examples: {
@@ -112,16 +108,23 @@ const items = [
         first one. A failed submit goes back to the first question that needs an answer.
       </li>
       <li>
-        <Code>aria-keyshortcuts</Code> names the keys on the item, the answers and the actions once the script runs.
+        <Code>aria-keyshortcuts</Code> names the keys on the question, the actions and each answer once the script runs:
+        a choice's key, and Enter on the picked answer. Each choice shows its key, and a fieldset whose title isn't its
+        first child names itself with <Code>aria-labelledby</Code>, as the Card and Dialog examples do.
       </li>
     </List>
   ),
   forms: () => (
     <P>
-      The questionnaire is the <Code>{'<form>'}</Code>. Once it runs, it's <Code>novalidate</Code> and checks every
-      question itself, so a required control on a hidden question never blocks a submit. A disabled default button comes
-      first, so Enter in a field never submits by accident. A reset puts back the default answers and the first
-      question. Give it an <Code>action</Code> to post natively, as the Native form example does.
+      The questionnaire is your <Code>{'<form>'}</Code>. Once it runs, it's <Code>novalidate</Code> and checks every
+      question itself, so a required control on a hidden question never blocks a submit;{' '}
+      <Code>questionnaire.form({'{ nativeValidation: true }'})</Code> adds the browser's own checks of each answer.
+      Enter in a field moves on only from a filled answer. Make the form's first button an empty one with{' '}
+      <Code>questionnaire.defaultButton()</Code>: Enter presses a form's first submit button, and that one is disabled,
+      so Enter never sends a half-answered form, also before the script runs. Each question sends its answer alone,
+      without a skipped one or the text beside a picked choice. A reset puts back the default answers and the first
+      question. Without a submit listener, or one that doesn't cancel, the form posts natively to its{' '}
+      <Code>action</Code>, as the Native form example does.
     </P>
   ),
   withoutJavaScript: () => (
@@ -134,20 +137,21 @@ const items = [
   edgeCases: () => (
     <List>
       <li>
-        An async check shows a pending state with <Code>aria-busy</Code> and <Code>pendingLabel</Code>, ignores presses,
-        and aborts when the answer changes. A pending submit sends once.
+        An async check shows a pending state with <Code>aria-busy</Code> and <Code>data-pending</Code> on the form and
+        its buttons, ignores presses, and aborts when the answer changes. A pending submit sends once. A pending label
+        is your own button text.
       </li>
       <li>
-        <Code>onSubmit</Code> may throw. Throw a <Code>QuestionnaireSubmitError</Code> with an <Code>item</Code> to send
-        the person back to the question your server refused; any other error shows in the questionnaire's own{' '}
-        <Code>QuestionnaireError</Code>, and focus stays on Submit.
+        The promise you pass to <Code>waitUntil()</Code> may reject. Reject with a <Code>QuestionnaireSubmitError</Code>{' '}
+        with an <Code>item</Code> to send the person back to the question your server refused; any other error shows in
+        a <Code>questionnaire.Error</Code> outside the questions, and focus stays on Submit.
       </li>
     </List>
   ),
   replaces: [
     [
       '@shadcn/react',
-      'Questionnaire’s own parts on a native form, with `answers`, `onAnswersChange` and an async `onSubmit` snapshot.',
+      'Mixins on your native form, fieldsets, labels and buttons, with change events and a submit event that can wait.',
     ],
   ],
   related: ['radio-group', 'checkbox', 'field', 'progress'],
