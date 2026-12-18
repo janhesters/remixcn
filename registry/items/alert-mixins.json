@@ -1,0 +1,8 @@
+{
+  "name": "alert-mixins",
+  "type": "registry:lib",
+  "title": "Alert mixins",
+  "description": "The alert() mixin and its roles that Alert exposes: the look, variants and slots of a callout with an icon, a title, a description and an action on your elements.",
+  "registryDependencies": ["@remixcn/theme"],
+  "files": [{ "path": "registry/lib/alert-mixins.ts", "type": "registry:lib", "target": "@lib/alert-mixins.ts" }]
+}

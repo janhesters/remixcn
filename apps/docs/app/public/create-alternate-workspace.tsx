@@ -11,20 +11,13 @@ import type { Handle, RemixNode } from 'remix/component'
 
 import { portrait } from '../../../../registry/examples/avatar-example.tsx'
 import { visuallyHidden } from '../../../../registry/lib/styles.ts'
-import { Alert, AlertDescription } from '../../../../registry/ui/alert.tsx'
+import { alert } from '../../../../registry/ui/alert.tsx'
 import { avatar } from '../../../../registry/ui/avatar.tsx'
 import { badge } from '../../../../registry/ui/badge.tsx'
 import { button } from '../../../../registry/ui/button.tsx'
 import { card } from '../../../../registry/ui/card.tsx'
 import { menu } from '../../../../registry/ui/dropdown-menu.tsx'
-import {
-  Empty,
-  EmptyContent,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from '../../../../registry/ui/empty.tsx'
+import { empty } from '../../../../registry/ui/empty.tsx'
 import { field } from '../../../../registry/ui/field.tsx'
 import { input } from '../../../../registry/ui/input.tsx'
 import { inputGroup } from '../../../../registry/ui/input-group.tsx'
@@ -356,15 +349,15 @@ export const CodespacesCard = clientEntry(import.meta.url, function CodespacesCa
                   </div>
                 </div>
                 <div mix={[separator(), styles.bleed]} />
-                <Empty mix={styles.emptyPadded}>
-                  <EmptyHeader>
-                    <EmptyMedia variant="icon">
+                <div mix={[empty(), styles.emptyPadded]}>
+                  <div mix={empty.header()}>
+                    <div mix={empty.media({ variant: 'icon' })}>
                       <ServerIcon />
-                    </EmptyMedia>
-                    <EmptyTitle>No codespaces</EmptyTitle>
-                    <EmptyDescription>You don't have any codespaces with this repository checked out</EmptyDescription>
-                  </EmptyHeader>
-                  <EmptyContent>
+                    </div>
+                    <div mix={empty.title()}>No codespaces</div>
+                    <div mix={empty.description()}>You don't have any codespaces with this repository checked out</div>
+                  </div>
+                  <div mix={empty.content()}>
                     <button
                       disabled={creating}
                       mix={[
@@ -391,8 +384,8 @@ export const CodespacesCard = clientEntry(import.meta.url, function CodespacesCa
                     >
                       Learn more about codespaces
                     </a>
-                  </EmptyContent>
-                </Empty>
+                  </div>
+                </div>
                 <div mix={[separator(), styles.bleed]} />
                 <p mix={styles.footnote}>
                   Codespace usage for this repository is paid for by <span mix={styles.strong}>acme</span>.
@@ -669,11 +662,11 @@ export const ActivateAgentDialog = clientEntry(import.meta.url, function Activat
             </div>
           ))}
         </div>
-        <Alert>
-          <AlertDescription>
+        <div mix={alert()}>
+          <div mix={alert.description()}>
             Pro teams get $100 in Acme Agent trial credit for 2 weeks after activation.
-          </AlertDescription>
-        </Alert>
+          </div>
+        </div>
         <Status message={say.message()} />
       </div>
       <div mix={[card.footer(), styles.agentFooter]}>
@@ -767,9 +760,9 @@ export const NoTeamMembers = clientEntry(import.meta.url, function NoTeamMembers
   return () => (
     <div mix={card()}>
       <div mix={card.content()}>
-        <Empty mix={[styles.tallEmpty(56), styles.bordered]}>
-          <EmptyHeader>
-            <EmptyMedia>
+        <div mix={[empty(), styles.tallEmpty(56), styles.bordered]}>
+          <div mix={empty.header()}>
+            <div mix={empty.media()}>
               <div mix={[avatar.group(), styles.grayscale]}>
                 {team.map((person) => (
                   <span key={person.initials} mix={avatar({ size: 'lg' })}>
@@ -778,19 +771,19 @@ export const NoTeamMembers = clientEntry(import.meta.url, function NoTeamMembers
                   </span>
                 ))}
               </div>
-            </EmptyMedia>
-            <EmptyTitle>No Team Members</EmptyTitle>
-            <EmptyDescription>Invite your team to collaborate on this project.</EmptyDescription>
-          </EmptyHeader>
-          <EmptyContent>
+            </div>
+            <div mix={empty.title()}>No Team Members</div>
+            <div mix={empty.description()}>Invite your team to collaborate on this project.</div>
+          </div>
+          <div mix={empty.content()}>
             <button
               mix={[button({ size: 'sm' }), say.on('Invitations go out from an app. This preview invites no one.')]}
             >
               Invite Members
             </button>
             <Status message={say.message()} />
-          </EmptyContent>
-        </Empty>
+          </div>
+        </div>
       </div>
     </div>
   )
@@ -899,15 +892,15 @@ export const FileUpload = clientEntry(import.meta.url, function FileUpload(handl
         <div mix={card.description()}>Browse files on your device</div>
       </div>
       <div mix={card.content()}>
-        <Empty mix={styles.bordered}>
-          <EmptyHeader>
-            <EmptyMedia variant="icon">
+        <div mix={[empty(), styles.bordered]}>
+          <div mix={empty.header()}>
+            <div mix={empty.media({ variant: 'icon' })}>
               <UploadCloudIcon />
-            </EmptyMedia>
-            <EmptyTitle>Upload files</EmptyTitle>
-            <EmptyDescription>PNG, JPG, PDF up to 10MB</EmptyDescription>
-          </EmptyHeader>
-          <EmptyContent>
+            </div>
+            <div mix={empty.title()}>Upload files</div>
+            <div mix={empty.description()}>PNG, JPG, PDF up to 10MB</div>
+          </div>
+          <div mix={empty.content()}>
             <input
               type="file"
               multiple
@@ -925,8 +918,8 @@ export const FileUpload = clientEntry(import.meta.url, function FileUpload(handl
             />
             <button mix={[button(), on<HTMLElement>('click', () => picker?.click())]}>Browse Files</button>
             <Status message={message} />
-          </EmptyContent>
-        </Empty>
+          </div>
+        </div>
       </div>
     </div>
   )
@@ -1051,18 +1044,18 @@ export const AnomalyAlert = clientEntry(import.meta.url, function AnomalyAlert(h
   return () => (
     <div mix={card()}>
       <div mix={card.content()}>
-        <Empty mix={styles.tallEmpty(48)}>
-          <EmptyHeader>
-            <EmptyTitle>Get alerted for anomalies</EmptyTitle>
-            <EmptyDescription>Automatically monitor your projects for anomalies and get notified.</EmptyDescription>
-          </EmptyHeader>
-          <EmptyContent>
+        <div mix={[empty(), styles.tallEmpty(48)]}>
+          <div mix={empty.header()}>
+            <div mix={empty.title()}>Get alerted for anomalies</div>
+            <div mix={empty.description()}>Automatically monitor your projects for anomalies and get notified.</div>
+          </div>
+          <div mix={empty.content()}>
             <button mix={[button(), say.on('The upgrade happens in an app. This preview charges nothing.')]}>
               Upgrade to Observability Plus
             </button>
             <Status message={say.message()} />
-          </EmptyContent>
-        </Empty>
+          </div>
+        </div>
       </div>
     </div>
   )
@@ -1075,14 +1068,14 @@ export const NotFound = clientEntry(import.meta.url, function NotFound(handle: H
   return () => (
     <div mix={card()}>
       <div mix={card.content()}>
-        <Empty mix={styles.tallEmpty(72)}>
-          <EmptyHeader>
-            <EmptyTitle>404 - Not Found</EmptyTitle>
-            <EmptyDescription>
+        <div mix={[empty(), styles.tallEmpty(72)]}>
+          <div mix={empty.header()}>
+            <div mix={empty.title()}>404 - Not Found</div>
+            <div mix={empty.description()}>
               The page you're looking for doesn't exist. Try searching for what you need below.
-            </EmptyDescription>
-          </EmptyHeader>
-          <EmptyContent>
+            </div>
+          </div>
+          <div mix={empty.content()}>
             <form
               role="search"
               method={keptOnCard}
@@ -1121,8 +1114,8 @@ export const NotFound = clientEntry(import.meta.url, function NotFound(handle: H
               Go to homepage
             </button>
             <Status message={say.message()} />
-          </EmptyContent>
-        </Empty>
+          </div>
+        </div>
       </div>
     </div>
   )

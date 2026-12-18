@@ -9,7 +9,7 @@ import { Icon } from '#remixcn/lib/icons.tsx'
 import type { IconProps } from '#remixcn/lib/icons.tsx'
 import { badge } from '#remixcn/ui/badge.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '#remixcn/ui/empty.tsx'
+import { empty } from '#remixcn/ui/empty.tsx'
 import { inputGroup } from '#remixcn/ui/input-group.tsx'
 import { item } from '#remixcn/ui/item.tsx'
 import { Spinner } from '#remixcn/ui/spinner.tsx'
@@ -233,18 +233,18 @@ const fullStyles = css({ width: '100%' })
 /** In an empty state's media, while a request processes. */
 export function SpinnerEmpty() {
   return () => (
-    <Empty mix={fullStyles}>
-      <EmptyHeader>
-        <EmptyMedia variant="icon">
+    <div mix={[empty(), fullStyles]}>
+      <div mix={empty.header()}>
+        <div mix={empty.media({ variant: 'icon' })}>
           <Spinner />
-        </EmptyMedia>
-        <EmptyTitle>Processing your request</EmptyTitle>
-        <EmptyDescription>Please wait while we process your request. Do not refresh the page.</EmptyDescription>
-      </EmptyHeader>
-      <EmptyContent>
+        </div>
+        <div mix={empty.title()}>Processing your request</div>
+        <div mix={empty.description()}>Please wait while we process your request. Do not refresh the page.</div>
+      </div>
+      <div mix={empty.content()}>
         <button mix={button({ variant: 'outline', size: 'sm' })}>Cancel</button>
-      </EmptyContent>
-    </Empty>
+      </div>
+    </div>
   )
 }
 

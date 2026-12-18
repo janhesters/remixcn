@@ -7,7 +7,7 @@
 import { clientEntry, css, on, ref } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { Alert, AlertDescription, AlertTitle } from '../../../../registry/ui/alert.tsx'
+import { alert } from '../../../../registry/ui/alert.tsx'
 import { badge } from '../../../../registry/ui/badge.tsx'
 import { button } from '../../../../registry/ui/button.tsx'
 import { card } from '../../../../registry/ui/card.tsx'
@@ -593,10 +593,10 @@ export const BookAppointment = clientEntry(import.meta.url, function BookAppoint
               </toggleGroup.Context>
             </div>
           </div>
-          <Alert>
-            <AlertTitle>New patient?</AlertTitle>
-            <AlertDescription>Please arrive 15 minutes early.</AlertDescription>
-          </Alert>
+          <div mix={alert()}>
+            <div mix={alert.title()}>New patient?</div>
+            <div mix={alert.description()}>Please arrive 15 minutes early.</div>
+          </div>
           <Status message={message} />
         </div>
         <div mix={card.footer()}>

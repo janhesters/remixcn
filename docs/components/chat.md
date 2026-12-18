@@ -79,7 +79,7 @@ Stop's square and the empty conversation's dashed bubble.
 | `Message` and `Bubble` per turn, `Markdown` for the reply | `message()`, `bubble()` and `aiMessage`'s roles | Escaped text with Code Blocks instead of a Markdown runtime, and AI Message's actions |
 | Reasoning and tool rows in a `Trace` | Not shipped | Compose Trace, Reasoning or Tool in your own rows |
 | `motion` entry animations | Not shipped | The scroller's own scroll behavior, which reduced motion respects |
-| `Empty` with `MessageCircleDashedIcon` | `Empty` with `ChatEmptyIcon` | |
+| `Empty` with `MessageCircleDashedIcon` | `empty()` with `ChatEmptyIcon` | |
 | `InputGroupTextarea` with a `+` menu and a send button | A form with the `promptInput` mixins, with `suggestions()` above | Native form, files, Stop while answering |
 | `canSend` is false while `busy`, so Send is off | `sendDisabled` while the agent answers | Enter still reaches Chat, which says why in a status |
 | No actions on the thread's replies; the Message page's Copy, ratings and Retry | AI Message's actions on each reply | Retry waits while any reply streams; a reply without text offers Retry alone |

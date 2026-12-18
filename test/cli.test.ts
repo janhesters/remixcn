@@ -1626,6 +1626,7 @@ describe('the packed remixcn executable', () => {
           'components/ui/message-scroller.tsx',
           'components/ui/attachment.tsx',
           'components/ui/empty.tsx',
+          'lib/empty-mixins.ts',
           'components/ui/input-group.tsx',
           'components/ui/spinner.tsx',
         ]) {
@@ -1705,6 +1706,7 @@ describe('the packed remixcn executable', () => {
           'components/ui/field.tsx',
           'components/ui/native-select.tsx',
           'components/ui/textarea.tsx',
+          'lib/alert-mixins.ts',
           'lib/icons.tsx',
           'lib/field-mixins.ts',
           'lib/field-wiring.tsx',
@@ -1712,7 +1714,7 @@ describe('the packed remixcn executable', () => {
           'lib/native-select-mixin.ts',
         ]
         for (let file of files) assert.ok(added.stdout.includes(`app/ui/public/${file}`), added.stdout)
-        assert.match(added.stdout, /✓ Created 15 files:/, 'init installed the theme')
+        assert.match(added.stdout, /✓ Created 16 files:/, 'init installed the theme')
         assert.equal(readFileSync(themePath, 'utf8'), theme, 'add keeps the theme init installed')
         assert.match(readFileSync(join(app, 'app/ui/public/components/form.tsx'), 'utf8'), /from '\.\/ui\/field\.tsx'/)
 

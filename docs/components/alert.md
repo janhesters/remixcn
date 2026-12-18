@@ -1,66 +1,53 @@
 # Alert
 
-A callout for a message, with an optional icon, title, description and action. Its live role follows the message's urgency.
+A callout for a message, with an optional icon, title, description and action. Its parts are look mixins on the elements you render, so you pick the heading and the live role.
 
-- Source: `registry/ui/alert.tsx`. Needs `registry/lib/theme.css`.
+- Source: `registry/ui/alert.tsx`, which exposes `registry/lib/alert-mixins.ts`. Needs `registry/lib/theme.css`.
 - Examples: `registry/examples/alert-example.tsx`. Run them with `bun run display-examples`.
 - Upstream: shadcn/ui [`alert.tsx`](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/alert.tsx) and its [docs](https://ui.shadcn.com/docs/components/base/alert).
 
 ## Usage
 
 ```tsx
-import { Alert, AlertAction, AlertDescription, AlertTitle } from '#remixcn/ui/alert.tsx'
+import { alert } from '#remixcn/ui/alert.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 
-<Alert variant="destructive">
+<div role="alert" mix={alert({ variant: 'destructive' })}>
   <CircleAlertIcon />
-  <AlertTitle>Payment failed</AlertTitle>
-  <AlertDescription>The card ending in 4242 was declined.</AlertDescription>
-  <AlertAction>
+  <h5 mix={alert.title()}>Payment failed</h5>
+  <p mix={alert.description()}>The card ending in 4242 was declined.</p>
+  <div mix={alert.action()}>
     <button mix={button({ variant: 'destructive', size: 'xs' })}>Retry</button>
-  </AlertAction>
-</Alert>
+  </div>
+</div>
 ```
 
 ## API
 
-### `Alert`
+`alert` and its roles are mixins: put each in the `mix` of an element you render. They set the part's `data-slot` and styles, and nothing else, so every attribute you write stays.
 
-A `<div>` that takes every native `<div>` prop, `mix`, and:
-
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `variant` | `'default' \| 'destructive'` | `'default'` | Neutral, or red for an error |
-| `live` | `'assertive' \| 'polite' \| 'off'` | `'assertive'` when destructive, else `'off'` | `assertive` renders `role="alert"`, which interrupts a screen reader. `polite` renders `role="status"`, which waits. `off` renders no live role, for a static callout |
-
-A `role` you pass wins. It renders `data-slot="alert"` and `data-variant`.
-
-### `AlertTitle`
-
-A `<div>`, as in shadcn. `level={2}` and so on render a native `<h2>` to `<h6>` instead, so the title joins the document outline.
-
-### `AlertDescription`
-
-A `<div>` for the message. It may hold paragraphs, which get space between them, and links, which are underlined.
-
-### `AlertAction`
-
-A `<div>` for a button or link that acts on the alert. It sits in the end corner, in a column of its own, so the text never runs under it. In an alert narrower than 18rem, it moves under the text.
+| Mixin | Put it on | What it does |
+| --- | --- | --- |
+| `alert({ variant })` | The callout, such as a `<div>` or `<section>` | A grid with an icon column when it starts with an icon, and an action column when it has an action. `variant`: `'default'`, neutral, or `'destructive'`, red for an error. It sets `data-slot="alert"` and `data-variant` |
+| `alert.title()` | A heading, such as an `<h5>`, or a `<div>` | Medium weight in the alert's text size, without the heading's own margins |
+| `alert.description()` | A `<p>` or a `<div>` | The message, muted. Paragraphs inside get space between them, and links are underlined |
+| `alert.action()` | A `<div>` around a button or link | Sits in the end corner, in a column of its own, so the text never runs under it. In an alert narrower than 18rem, it moves under the text |
 
 ## Composition
 
+- **Heading.** Pick the element that fits the page's outline, such as an `<h2>` under the page title, or a `<div>` for a callout that shouldn't join it.
+- **Urgency.** `alert()` sets no live role. Write `role="alert"` for a message that must interrupt, such as a failed payment, `role="status"` for one that can wait, and none for content that is there when the page loads. For a message that appears or changes later, render the live element before the change and change its text: a live region that appears together with its text may not be announced. The Live status example shows it.
 - **Icon.** Put an icon first. It takes a column of its own and the alert's text color. RemixCN icons hide themselves from assistive technology, so the text carries the meaning.
-- **Urgency.** Keep `live="off"` for content that is there when the page loads. For a message that appears or changes later, render the alert with `live="polite"` or `"assertive"` before the change and change its text: a live region that appears together with its text may not be announced. The Live status example shows it.
-- **Colors.** Pass a `css()` with `mix`, or set `--card`, `--card-foreground` and `--destructive` on an ancestor.
+- **Colors.** Pass a `css()` with `mix`, after `alert()`, or set `--card`, `--card-foreground` and `--destructive` on an ancestor.
 
 ## Source and behavior map
 
 | Upstream | RemixCN | Notes |
 | --- | --- | --- |
-| `Alert` with `role="alert"` | `Alert` with `live` | shadcn interrupts screen readers for every alert. RemixCN picks the role by urgency: `alert` for destructive, none for a default callout, `status` when you ask for it |
-| `variant`: default, destructive | Same | |
-| `AlertTitle`, `AlertDescription` | Same, as `<div>` | `AlertTitle` adds `level` for a native heading |
-| `AlertAction`, absolute in the end corner with `pr-18` on the alert | A grid column at the end | Reserving a fixed 4.5rem let a wider action cover the text. The column fits the action, and a container query moves it under the text in a narrow alert |
+| `Alert`, a `<div>` with `role="alert"` | `alert()` on the element you render | shadcn interrupts screen readers for every alert. RemixCN sets no role: you write `role="alert"`, `role="status"` or none for the message's urgency |
+| `variant`: default, destructive | `alert({ variant })` | |
+| `AlertTitle`, `AlertDescription`, as `<div>` | `alert.title()`, `alert.description()` on the element you pick | A heading or a paragraph keeps the part's look, without its own margins |
+| `AlertAction`, absolute in the end corner with `pr-18` on the alert | `alert.action()`, a grid column at the end | Reserving a fixed 4.5rem let a wider action cover the text. The column fits the action, and a container query moves it under the text in a narrow alert |
 | `*:[svg]` icon column, `translate-y-0.5` | Same, in the alert's own rule | |
 | `[&_a]:underline` | Same | |
 | Destructive description `text-destructive/90` | `--destructive` mixed with 15% `--foreground` | Keeps 4.5:1 or more |
@@ -73,7 +60,7 @@ A `<div>` for a button or link that acts on the alert. It sits in the end corner
 
 Automated (`bun run test`, `test:browser`, `test:e2e`):
 
-- A default alert has no live role, a destructive one has `role="alert"`, and `live` sets `status`, `alert` or none.
+- `alert()` and its roles set their slots and styles on the element the caller renders, keep its role and attributes, follow a new variant, and leave the element plain once they're removed. The examples keep their roles: none for a default callout, `role="alert"` for the destructive ones, and `role="status"` for the Live status.
 - A polite status keeps its element while its text changes, from a click or Enter.
 - Title, description and alert-colored text are 4.5:1 or more in both themes.
 - The action keeps clear of the text, and moves under it in a narrow alert. Long words break.

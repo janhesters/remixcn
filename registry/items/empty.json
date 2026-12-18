@@ -2,7 +2,7 @@
   "name": "empty",
   "type": "registry:ui",
   "title": "Empty",
-  "description": "Shows that there is nothing here yet, with media, a title, a description and actions.",
-  "registryDependencies": ["@remixcn/styles", "@remixcn/theme"],
+  "description": "An empty() mixin and its roles that show there is nothing here yet, with media, a title, a description and actions, on the elements you render.",
+  "registryDependencies": ["@remixcn/empty-mixins", "@remixcn/theme"],
   "files": [{ "path": "registry/ui/empty.tsx", "type": "registry:ui", "target": "@ui/empty.tsx" }]
 }

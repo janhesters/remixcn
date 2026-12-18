@@ -6,7 +6,7 @@ import { css } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 
 import { breadcrumb } from '../../../registry/ui/breadcrumb.tsx'
-import { Alert } from '../../../registry/ui/alert.tsx'
+import { alert } from '../../../registry/ui/alert.tsx'
 import { button } from '../../../registry/ui/button.tsx'
 import { ChevronDownIcon, Icon } from '../../../registry/lib/icons.tsx'
 import type { IconProps } from '../../../registry/lib/icons.tsx'
@@ -737,14 +737,14 @@ export function Callout(handle: Handle<{ id?: string; label?: string; children?:
   return () => {
     let { id, label, children } = handle.props
     return (
-      <Alert id={id} role="note" data-docs-callout="" mix={guideStyles.callout}>
+      <div id={id} role="note" data-docs-callout="" mix={[alert(), guideStyles.callout]}>
         <div mix={guideStyles.calloutBody}>
           <p>
             {label ? <strong>{label}: </strong> : null}
             {children}
           </p>
         </div>
-      </Alert>
+      </div>
     )
   }
 }

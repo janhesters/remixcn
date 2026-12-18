@@ -95,6 +95,50 @@ describe('Display and feedback examples', () => {
     assert.equal(await region!.evaluate((element) => element.isConnected), true)
   })
 
+  it("render the alert and empty mixins on the page's own elements, with and without JavaScript", async (t) => {
+    let { page, newPage } = await open(t)
+    // A page without JavaScript never answers the watchdog's checks.
+    let static_ = await newPage('static', { javaScriptEnabled: false }, { watchdog: false })
+    await static_.goto('/')
+
+    for (let [label, current] of [
+      ['hydrated', page],
+      ['without JavaScript', static_],
+    ] as const) {
+      let alert = example(current, 'alert-hosts').getByRole('alert')
+      let title = alert.getByRole('heading', { level: 5, name: 'Payment failed' })
+      let description = alert.getByText('The card ending in 4242 was declined.')
+      let read = await alert.evaluate((element) => {
+        let destructive = document.querySelector('[data-example="alert-destructive"] [role="alert"]')!
+        return {
+          slot: element.dataset.slot,
+          variant: element.dataset.variant,
+          display: getComputedStyle(element).display,
+          sameColorAsDestructive: getComputedStyle(element).color === getComputedStyle(destructive).color,
+        }
+      })
+      assert.deepEqual(
+        read,
+        { slot: 'alert', variant: 'destructive', display: 'grid', sameColorAsDestructive: true },
+        label,
+      )
+      assert.equal(await title.getAttribute('data-slot'), 'alert-title', label)
+      assert.equal(await title.evaluate((element) => getComputedStyle(element).marginBlockStart), '0px', label)
+      assert.equal(await description.evaluate((element) => element.tagName), 'P', label)
+      assert.equal(await description.evaluate((element) => getComputedStyle(element).marginBlockEnd), '0px', label)
+
+      let empty = example(current, 'empty-hosts').locator('[data-slot="empty"]')
+      let heading = empty.getByRole('heading', { level: 3, name: 'No invoices' })
+      assert.equal(await heading.getAttribute('data-slot'), 'empty-title', label)
+      assert.equal(await empty.evaluate((element) => getComputedStyle(element).display), 'flex', label)
+      let media = await empty.locator('[data-slot="empty-icon"]').evaluate((element) => ({
+        variant: element.getAttribute('data-variant'),
+        width: element.getBoundingClientRect().width,
+      }))
+      assert.deepEqual(media, { variant: 'icon', width: 32 }, label)
+    }
+  })
+
   it('swap a failed avatar image for its fallback, and follow a changed image', async (t) => {
     let { page } = await open(t)
     let picker = example(page, 'avatar-picker')

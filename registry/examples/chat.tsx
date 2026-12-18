@@ -11,7 +11,7 @@ import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { attachment } from '#remixcn/ui/attachment.tsx'
 import { bubble } from '#remixcn/ui/bubble.tsx'
 import { button } from '#remixcn/ui/button.tsx'
-import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '#remixcn/ui/empty.tsx'
+import { empty } from '#remixcn/ui/empty.tsx'
 import { inputGroup } from '#remixcn/ui/input-group.tsx'
 import { messageScroller } from '#remixcn/ui/message-scroller.tsx'
 import type { MessageScrollerDefaultScrollPosition } from '#remixcn/ui/message-scroller.tsx'
@@ -321,7 +321,7 @@ function ChatTurn(handle: Handle<ChatTurnProps>) {
     let words = { ...chatMessageLabels, ...labels }
     let user = message.role === 'user'
     // A reply without text, such as one stopped before its first chunk, has nothing to copy or rate.
-    let empty = !user && message.text.trim() === ''
+    let blank = !user && message.text.trim() === ''
     let action = [button({ variant: 'ghost', size: 'icon-sm' }), tooltip.trigger({ describe: false })]
 
     return (
@@ -329,7 +329,7 @@ function ChatTurn(handle: Handle<ChatTurnProps>) {
         messageId={message.id}
         text={message.text}
         streaming={streaming}
-        rating={empty ? undefined : message.rating}
+        rating={blank ? undefined : message.rating}
       >
         <div data-message-id={message.id} mix={messageRow({ from: message.role })}>
           <div mix={aiMessage.content()}>
@@ -342,9 +342,9 @@ function ChatTurn(handle: Handle<ChatTurnProps>) {
                 <AiMessageText text={message.text} labels={labels} />
               </div>
             )}
-            {!empty || canRetry ? (
+            {!blank || canRetry ? (
               <div mix={aiMessage.actions()}>
-                {empty ? null : (
+                {blank ? null : (
                   <ChatAction label={words.copy}>
                     <button
                       aria-label={words.copy}
@@ -359,14 +359,14 @@ function ChatTurn(handle: Handle<ChatTurnProps>) {
                     </button>
                   </ChatAction>
                 ) : null}
-                {canRate && !empty ? (
+                {canRate && !blank ? (
                   <ChatAction label={words.goodResponse}>
                     <button aria-label={words.goodResponse} mix={[action, aiMessage.rate('up')]}>
                       <ThumbsUpIcon />
                     </button>
                   </ChatAction>
                 ) : null}
-                {canRate && !empty ? (
+                {canRate && !blank ? (
                   <ChatAction label={words.badResponse}>
                     <button aria-label={words.badResponse} mix={[action, aiMessage.rate('down')]}>
                       <ThumbsDownIcon />
@@ -544,15 +544,15 @@ export function Chat(handle: Handle<ChatProps>) {
       >
         <div data-slot="chat-thread" mix={threadStyles}>
           {messages.length === 0 && status !== 'submitted' ? (
-            <Empty mix={emptyStyles}>
-              <EmptyHeader>
-                <EmptyMedia variant="icon">
+            <div mix={[empty(), emptyStyles]}>
+              <div mix={empty.header()}>
+                <div mix={empty.media({ variant: 'icon' })}>
                   <ChatEmptyIcon />
-                </EmptyMedia>
-                <EmptyTitle>{words.emptyTitle}</EmptyTitle>
-                <EmptyDescription>{words.emptyDescription}</EmptyDescription>
-              </EmptyHeader>
-            </Empty>
+                </div>
+                <div mix={empty.title()}>{words.emptyTitle}</div>
+                <div mix={empty.description()}>{words.emptyDescription}</div>
+              </div>
+            </div>
           ) : (
             <messageScroller.Context autoScroll defaultScrollPosition={defaultScrollPosition}>
               <div mix={messageScroller.root()}>

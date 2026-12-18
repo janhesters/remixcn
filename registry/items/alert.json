@@ -2,7 +2,7 @@
   "name": "alert",
   "type": "registry:ui",
   "title": "Alert",
-  "description": "A callout with an optional icon, title, description and action, whose live role follows the message's urgency.",
-  "registryDependencies": ["@remixcn/theme"],
+  "description": "An alert() mixin and its roles that lay out a callout with an optional icon, title, description and action on the elements you render, with the heading and live role you pick.",
+  "registryDependencies": ["@remixcn/alert-mixins", "@remixcn/theme"],
   "files": [{ "path": "registry/ui/alert.tsx", "type": "registry:ui", "target": "@ui/alert.tsx" }]
 }

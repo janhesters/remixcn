@@ -21,14 +21,7 @@ import {
   XAxis,
 } from '../../../../registry/ui/chart.tsx'
 import type { ChartConfig } from '../../../../registry/ui/chart.tsx'
-import {
-  Empty,
-  EmptyContent,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from '../../../../registry/ui/empty.tsx'
+import { empty } from '../../../../registry/ui/empty.tsx'
 import { field } from '../../../../registry/ui/field.tsx'
 import { item } from '../../../../registry/ui/item.tsx'
 import { select } from '../../../../registry/ui/select.tsx'
@@ -189,20 +182,20 @@ export function EmptyDistributeTrack() {
   return () => (
     <div mix={card()}>
       <div mix={card.content()}>
-        <Empty mix={styles.emptyPadding}>
-          <EmptyMedia variant="icon">
+        <div mix={[empty(), styles.emptyPadding]}>
+          <div mix={empty.media({ variant: 'icon' })}>
             <PlusIcon />
-          </EmptyMedia>
-          <EmptyHeader>
-            <EmptyTitle level={2}>Distribute Track</EmptyTitle>
-            <EmptyDescription>
+          </div>
+          <div mix={empty.header()}>
+            <h2 mix={empty.title()}>Distribute Track</h2>
+            <div mix={empty.description()}>
               Upload your first master to start reaching listeners on every major streaming service.
-            </EmptyDescription>
-          </EmptyHeader>
-          <EmptyContent>
+            </div>
+          </div>
+          <div mix={empty.content()}>
             <button mix={button()}>Create Release</button>
-          </EmptyContent>
-        </Empty>
+          </div>
+        </div>
       </div>
     </div>
   )
@@ -400,20 +393,20 @@ export function SyncingState() {
   return () => (
     <div mix={card()}>
       <div mix={[card.content(), styles.flush]}>
-        <Empty mix={styles.emptyPadding}>
-          <EmptyHeader>
-            <EmptyMedia variant="icon">
+        <div mix={[empty(), styles.emptyPadding]}>
+          <div mix={empty.header()}>
+            <div mix={empty.media({ variant: 'icon' })}>
               <Spinner />
-            </EmptyMedia>
-            <EmptyTitle level={2}>Syncing your accounts</EmptyTitle>
-            <EmptyDescription>
+            </div>
+            <h2 mix={empty.title()}>Syncing your accounts</h2>
+            <div mix={empty.description()}>
               We're pulling in your latest transactions. This usually takes a few seconds.
-            </EmptyDescription>
-          </EmptyHeader>
-          <EmptyContent>
+            </div>
+          </div>
+          <div mix={empty.content()}>
             <button mix={button({ variant: 'outline' })}>Cancel</button>
-          </EmptyContent>
-        </Empty>
+          </div>
+        </div>
       </div>
     </div>
   )

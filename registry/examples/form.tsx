@@ -6,7 +6,7 @@ import { clientEntry, css, on, ref } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { CircleAlertIcon, CircleCheckIcon } from '#remixcn/lib/icons.tsx'
-import { Alert, AlertDescription, AlertTitle } from '#remixcn/ui/alert.tsx'
+import { alert } from '#remixcn/ui/alert.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { describedBy, field, FieldError, fieldErrorMessages } from '#remixcn/ui/field.tsx'
 import type { FieldErrorEntry } from '#remixcn/ui/field.tsx'
@@ -165,18 +165,18 @@ export const InvoiceForm = clientEntry(import.meta.url, function InvoiceForm(han
         mix={[formStyles, ...events]}
       >
         {notice ? (
-          <Alert id={id('notice')} live="polite">
+          <div role="status" id={id('notice')} mix={alert()}>
             <CircleCheckIcon />
-            <AlertTitle>Saved</AlertTitle>
-            <AlertDescription>{notice}</AlertDescription>
-          </Alert>
+            <div mix={alert.title()}>Saved</div>
+            <div mix={alert.description()}>{notice}</div>
+          </div>
         ) : null}
         {formError ? (
-          <Alert variant="destructive" id={id('error')}>
+          <div role="alert" id={id('error')} mix={alert({ variant: 'destructive' })}>
             <CircleAlertIcon />
-            <AlertTitle>The invoice wasn't created</AlertTitle>
-            <AlertDescription>{formError}</AlertDescription>
-          </Alert>
+            <div mix={alert.title()}>The invoice wasn't created</div>
+            <div mix={alert.description()}>{formError}</div>
+          </div>
         ) : null}
         <fieldset mix={field.set()}>
           <legend id={id('title')} mix={field.legend()}>

@@ -6,7 +6,7 @@ import { clientEntry, css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { CheckIcon, CircleAlertIcon, CircleCheckIcon, InfoIcon, TriangleAlertIcon } from '#remixcn/lib/icons.tsx'
-import { Alert, AlertAction, AlertDescription, AlertTitle } from '#remixcn/ui/alert.tsx'
+import { alert } from '#remixcn/ui/alert.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -16,58 +16,58 @@ const stackStyles = css({ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)'
 export function AlertDemo() {
   return () => (
     <div mix={stackStyles}>
-      <Alert>
+      <div mix={alert()}>
         <CircleCheckIcon />
-        <AlertTitle>Payment successful</AlertTitle>
-        <AlertDescription>
+        <div mix={alert.title()}>Payment successful</div>
+        <div mix={alert.description()}>
           Your payment of $29.99 has been processed. A receipt has been sent to your email address.
-        </AlertDescription>
-      </Alert>
-      <Alert>
+        </div>
+      </div>
+      <div mix={alert()}>
         <InfoIcon />
-        <AlertTitle>New feature available</AlertTitle>
-        <AlertDescription>We've added dark mode support. You can enable it in your account settings.</AlertDescription>
-      </Alert>
+        <div mix={alert.title()}>New feature available</div>
+        <div mix={alert.description()}>We've added dark mode support. You can enable it in your account settings.</div>
+      </div>
     </div>
   )
 }
 
-/** An icon, a title and a description. A default alert doesn't interrupt a screen reader. */
+/** An icon, a title and a description. Without a live role, it doesn't interrupt a screen reader. */
 export function AlertBasic() {
   return () => (
-    <Alert>
+    <div mix={alert()}>
       <CircleCheckIcon />
-      <AlertTitle>Account updated successfully</AlertTitle>
-      <AlertDescription>
+      <div mix={alert.title()}>Account updated successfully</div>
+      <div mix={alert.description()}>
         Your profile information has been saved. Changes will be reflected immediately.
-      </AlertDescription>
-    </Alert>
+      </div>
+    </div>
   )
 }
 
-/** `variant="destructive"`: red, and announced at once, with role="alert". */
+/** `alert({ variant: 'destructive' })`: red, and announced at once through the role="alert" its host sets. */
 export function AlertDestructive() {
   return () => (
-    <Alert variant="destructive">
+    <div role="alert" mix={alert({ variant: 'destructive' })}>
       <CircleAlertIcon />
-      <AlertTitle>Payment failed</AlertTitle>
-      <AlertDescription>
+      <div mix={alert.title()}>Payment failed</div>
+      <div mix={alert.description()}>
         Your payment could not be processed. Please check your payment method and try again.
-      </AlertDescription>
-    </Alert>
+      </div>
+    </div>
   )
 }
 
-/** AlertAction puts a button or another action in the end corner. */
+/** `alert.action()` puts a button or another action in the end corner. */
 export function AlertWithActions() {
   return () => (
-    <Alert>
-      <AlertTitle>Dark mode is now available</AlertTitle>
-      <AlertDescription>Enable it under your profile settings to get started.</AlertDescription>
-      <AlertAction>
+    <div mix={alert()}>
+      <div mix={alert.title()}>Dark mode is now available</div>
+      <div mix={alert.description()}>Enable it under your profile settings to get started.</div>
+      <div mix={alert.action()}>
         <button mix={button({ size: 'xs' })}>Enable</button>
-      </AlertAction>
-    </Alert>
+      </div>
+    </div>
   )
 }
 
@@ -80,13 +80,13 @@ const amberStyles = css({
 /** Your own colors, here amber, with a css() you pass with mix. */
 export function AlertCustomColors() {
   return () => (
-    <Alert mix={amberStyles} data-override="mix">
+    <div data-override="mix" mix={[alert(), amberStyles]}>
       <TriangleAlertIcon />
-      <AlertTitle>Your subscription will expire in 3 days.</AlertTitle>
-      <AlertDescription>
+      <div mix={alert.title()}>Your subscription will expire in 3 days.</div>
+      <div mix={alert.description()}>
         Renew now to avoid service interruption or upgrade to a paid plan to continue using the service.
-      </AlertDescription>
-    </Alert>
+      </div>
+    </div>
   )
 }
 
@@ -94,18 +94,18 @@ export function AlertCustomColors() {
 export function AlertRtl() {
   return () => (
     <div dir="rtl" lang="ar" mix={stackStyles}>
-      <Alert>
+      <div mix={alert()}>
         <CircleCheckIcon />
-        <AlertTitle>تم الدفع بنجاح</AlertTitle>
-        <AlertDescription>
+        <div mix={alert.title()}>تم الدفع بنجاح</div>
+        <div mix={alert.description()}>
           تمت معالجة دفعتك البالغة 29.99 دولارًا. تم إرسال إيصال إلى عنوان بريدك الإلكتروني.
-        </AlertDescription>
-      </Alert>
-      <Alert>
+        </div>
+      </div>
+      <div mix={alert()}>
         <InfoIcon />
-        <AlertTitle>ميزة جديدة متاحة</AlertTitle>
-        <AlertDescription>لقد أضفنا دعم الوضع الداكن. يمكنك تفعيله في إعدادات حسابك.</AlertDescription>
-      </Alert>
+        <div mix={alert.title()}>ميزة جديدة متاحة</div>
+        <div mix={alert.description()}>لقد أضفنا دعم الوضع الداكن. يمكنك تفعيله في إعدادات حسابك.</div>
+      </div>
     </div>
   )
 }
@@ -114,50 +114,51 @@ export function AlertRtl() {
 export function AlertWithIcons() {
   return () => (
     <div mix={stackStyles}>
-      <Alert>
+      <div mix={alert()}>
         <InfoIcon />
-        <AlertTitle>
+        <div mix={alert.title()}>
           Reminders now go out at 9:00 in each customer's time zone. <a href="#reminders">Change it</a>.
-        </AlertTitle>
-      </Alert>
-      <Alert>
+        </div>
+      </div>
+      <div mix={alert()}>
         <CheckIcon />
-        <AlertTitle>Payment received</AlertTitle>
-        <AlertDescription>
+        <div mix={alert.title()}>Payment received</div>
+        <div mix={alert.description()}>
           Globex paid INV-0042 in full. <a href="#receipt">Send a receipt</a> or <a href="#ledger">open the ledger</a>.
-        </AlertDescription>
-      </Alert>
-      <Alert>
+        </div>
+      </div>
+      <div mix={alert()}>
         <InfoIcon />
-        <AlertTitle>
+        <div mix={alert.title()}>
           This title is long on purpose, to show that it wraps onto as many lines as it needs on a narrow screen instead
           of running out of the alert
-        </AlertTitle>
-        <AlertDescription>
+        </div>
+        <div mix={alert.description()}>
           <p>The description wraps too, and keeps its own column next to the icon.</p>
           <p>Paragraphs inside it get space between them.</p>
-        </AlertDescription>
-      </Alert>
+        </div>
+      </div>
     </div>
   )
 }
 
 /**
- * A polite status that stays rendered while its text changes, so screen
- * readers announce each change without interrupting.
+ * A polite status, with role="status" on its host, that stays rendered while
+ * its text changes, so screen readers announce each change without
+ * interrupting.
  */
 export const AlertLiveStatus = clientEntry(import.meta.url, function AlertLiveStatus(handle: Handle) {
   let saves = 0
 
   return () => (
     <div mix={stackStyles}>
-      <Alert live="polite">
+      <div role="status" mix={alert()}>
         <InfoIcon />
-        <AlertTitle>Draft</AlertTitle>
-        <AlertDescription>
+        <div mix={alert.title()}>Draft</div>
+        <div mix={alert.description()}>
           {saves === 0 ? 'No changes saved yet.' : `Draft saved ${saves === 1 ? 'once' : `${saves} times`}.`}
-        </AlertDescription>
-      </Alert>
+        </div>
+      </div>
       <div>
         <button
           mix={[

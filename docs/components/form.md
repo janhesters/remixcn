@@ -28,6 +28,7 @@ From a checkout of this repository, copy each file below to the same path in you
 | `registry/ui/label.tsx` | `app/ui/public/components/ui/label.tsx` |
 | `registry/ui/native-select.tsx` | `app/ui/public/components/ui/native-select.tsx` |
 | `registry/ui/textarea.tsx` | `app/ui/public/components/ui/textarea.tsx` |
+| `registry/lib/alert-mixins.ts` | `app/ui/public/lib/alert-mixins.ts` |
 | `registry/lib/aria.ts` | `app/ui/public/lib/aria.ts` |
 | `registry/lib/field-mixins.ts` | `app/ui/public/lib/field-mixins.ts` |
 | `registry/lib/field-wiring.tsx` | `app/ui/public/lib/field-wiring.tsx` |

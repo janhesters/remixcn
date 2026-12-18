@@ -11,7 +11,7 @@ import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { avatar } from '#remixcn/ui/avatar.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { card } from '#remixcn/ui/card.tsx'
-import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '#remixcn/ui/empty.tsx'
+import { empty } from '#remixcn/ui/empty.tsx'
 import { inputGroup } from '#remixcn/ui/input-group.tsx'
 import { kbd } from '#remixcn/ui/kbd.tsx'
 import { Spinner } from '#remixcn/ui/spinner.tsx'
@@ -150,22 +150,22 @@ function EmptyProjects(handle: Handle<{ text: ProjectsText; dir?: 'ltr' | 'rtl';
     let { text, dir, lang } = handle.props
 
     return (
-      <Empty dir={dir} lang={lang}>
-        <EmptyHeader>
-          <EmptyMedia variant="icon">
+      <div dir={dir} lang={lang} mix={empty()}>
+        <div mix={empty.header()}>
+          <div mix={empty.media({ variant: 'icon' })}>
             <FolderCodeIcon />
-          </EmptyMedia>
-          <EmptyTitle>{text.title}</EmptyTitle>
-          <EmptyDescription>{text.description}</EmptyDescription>
-        </EmptyHeader>
-        <EmptyContent mix={actionsRowStyles}>
+          </div>
+          <div mix={empty.title()}>{text.title}</div>
+          <div mix={empty.description()}>{text.description}</div>
+        </div>
+        <div mix={[empty.content(), actionsRowStyles]}>
           <button mix={button()}>{text.createProject}</button>
           <button mix={button({ variant: 'outline' })}>{text.importProject}</button>
-        </EmptyContent>
+        </div>
         <a href="#" mix={[button({ variant: 'link', size: 'sm' }), learnMoreStyles]}>
           {text.learnMore} <ArrowUpRightIcon data-icon="inline-end" />
         </a>
-      </Empty>
+      </div>
     )
   }
 }
@@ -178,72 +178,70 @@ export function EmptyDemo() {
 /** A dashed outline from a border width you pass with mix. */
 export function EmptyOutline() {
   return () => (
-    <Empty mix={outlineStyles}>
-      <EmptyHeader>
-        <EmptyMedia variant="icon">
+    <div mix={[empty(), outlineStyles]}>
+      <div mix={empty.header()}>
+        <div mix={empty.media({ variant: 'icon' })}>
           <CloudIcon />
-        </EmptyMedia>
-        <EmptyTitle>Cloud Storage Empty</EmptyTitle>
-        <EmptyDescription>Upload files to your cloud storage to access them anywhere.</EmptyDescription>
-      </EmptyHeader>
-      <EmptyContent>
+        </div>
+        <div mix={empty.title()}>Cloud Storage Empty</div>
+        <div mix={empty.description()}>Upload files to your cloud storage to access them anywhere.</div>
+      </div>
+      <div mix={empty.content()}>
         <button mix={button({ variant: 'outline', size: 'sm' })}>Upload Files</button>
-      </EmptyContent>
-    </Empty>
+      </div>
+    </div>
   )
 }
 
 /** A muted background from a css() you pass with mix. */
 export function EmptyBackground() {
   return () => (
-    <Empty mix={backgroundStyles}>
-      <EmptyHeader>
-        <EmptyMedia variant="icon">
+    <div mix={[empty(), backgroundStyles]}>
+      <div mix={empty.header()}>
+        <div mix={empty.media({ variant: 'icon' })}>
           <BellIcon />
-        </EmptyMedia>
-        <EmptyTitle>No Notifications</EmptyTitle>
-        <EmptyDescription mix={prettyStyles}>
-          You're all caught up. New notifications will appear here.
-        </EmptyDescription>
-      </EmptyHeader>
-      <EmptyContent>
+        </div>
+        <div mix={empty.title()}>No Notifications</div>
+        <div mix={[empty.description(), prettyStyles]}>You're all caught up. New notifications will appear here.</div>
+      </div>
+      <div mix={empty.content()}>
         <button mix={button({ variant: 'outline' })}>
           <RefreshIcon data-icon="inline-start" />
           Refresh
         </button>
-      </EmptyContent>
-    </Empty>
+      </div>
+    </div>
   )
 }
 
 /** An avatar as the media, for a person who isn't there. */
 export function EmptyAvatar() {
   return () => (
-    <Empty>
-      <EmptyHeader>
-        <EmptyMedia variant="default">
+    <div mix={empty()}>
+      <div mix={empty.header()}>
+        <div mix={empty.media({ variant: 'default' })}>
           <span mix={[avatar(), avatarStyles]}>
             <span mix={avatar.fallback()}>LR</span>
           </span>
-        </EmptyMedia>
-        <EmptyTitle>User Offline</EmptyTitle>
-        <EmptyDescription>
+        </div>
+        <div mix={empty.title()}>User Offline</div>
+        <div mix={empty.description()}>
           This user is currently offline. You can leave a message to notify them or try again later.
-        </EmptyDescription>
-      </EmptyHeader>
-      <EmptyContent>
+        </div>
+      </div>
+      <div mix={empty.content()}>
         <button mix={button({ size: 'sm' })}>Leave Message</button>
-      </EmptyContent>
-    </Empty>
+      </div>
+    </div>
   )
 }
 
 /** Overlapping avatars as the media, for a team without members. */
 export function EmptyAvatarGroup() {
   return () => (
-    <Empty>
-      <EmptyHeader>
-        <EmptyMedia>
+    <div mix={empty()}>
+      <div mix={empty.header()}>
+        <div mix={empty.media()}>
           <div mix={avatarStackStyles}>
             {['CN', 'LR', 'ER'].map((initials) => (
               <span key={initials} mix={avatar()}>
@@ -251,31 +249,31 @@ export function EmptyAvatarGroup() {
               </span>
             ))}
           </div>
-        </EmptyMedia>
-        <EmptyTitle>No Team Members</EmptyTitle>
-        <EmptyDescription>Invite your team to collaborate on this project.</EmptyDescription>
-      </EmptyHeader>
-      <EmptyContent>
+        </div>
+        <div mix={empty.title()}>No Team Members</div>
+        <div mix={empty.description()}>Invite your team to collaborate on this project.</div>
+      </div>
+      <div mix={empty.content()}>
         <button mix={button({ size: 'sm' })}>
           <PlusIcon />
           Invite Members
         </button>
-      </EmptyContent>
-    </Empty>
+      </div>
+    </div>
   )
 }
 
 /** A search field in an Input Group as the action, for a page that doesn't exist. */
 export function EmptyInputGroup() {
   return () => (
-    <Empty>
-      <EmptyHeader>
-        <EmptyTitle>404 - Not Found</EmptyTitle>
-        <EmptyDescription>
+    <div mix={empty()}>
+      <div mix={empty.header()}>
+        <div mix={empty.title()}>404 - Not Found</div>
+        <div mix={empty.description()}>
           The page you're looking for doesn't exist. Try searching for what you need below.
-        </EmptyDescription>
-      </EmptyHeader>
-      <EmptyContent>
+        </div>
+      </div>
+      <div mix={empty.content()}>
         <div mix={[inputGroup(), searchGroupStyles]}>
           <input placeholder="Try searching for pages..." aria-label="Search pages" mix={inputGroup.control()} />
           <div mix={inputGroup.addon()}>
@@ -285,11 +283,11 @@ export function EmptyInputGroup() {
             <kbd mix={kbd()}>/</kbd>
           </div>
         </div>
-        <EmptyDescription>
+        <div mix={empty.description()}>
           Need help? <a href="#">Contact support</a>
-        </EmptyDescription>
-      </EmptyContent>
-    </Empty>
+        </div>
+      </div>
+    </div>
   )
 }
 
@@ -309,25 +307,25 @@ export function EmptyRtl() {
 /** An icon on a muted tile, a title, a description, and the actions. */
 export function EmptyBasic() {
   return () => (
-    <Empty>
-      <EmptyHeader>
-        <EmptyMedia variant="icon">
+    <div mix={empty()}>
+      <div mix={empty.header()}>
+        <div mix={empty.media({ variant: 'icon' })}>
           <InboxIcon />
-        </EmptyMedia>
-        <EmptyTitle level={3}>No invoices yet</EmptyTitle>
-        <EmptyDescription>
+        </div>
+        <h3 mix={empty.title()}>No invoices yet</h3>
+        <div mix={empty.description()}>
           Create your first invoice, or <a href="#import">import them from a spreadsheet</a>.
-        </EmptyDescription>
-      </EmptyHeader>
-      <EmptyContent>
+        </div>
+      </div>
+      <div mix={empty.content()}>
         <div mix={rowStyles}>
           <button mix={button()}>New invoice</button>
           <a href="#import" mix={button({ variant: 'outline' })}>
             Import
           </a>
         </div>
-      </EmptyContent>
-    </Empty>
+      </div>
+    </div>
   )
 }
 
@@ -335,24 +333,24 @@ export function EmptyBasic() {
 export function EmptyOutlineAndBackground() {
   return () => (
     <div style={{ display: 'grid', gap: space(4) }}>
-      <Empty mix={borderStyles}>
-        <EmptyHeader>
-          <EmptyMedia variant="icon">
+      <div mix={[empty(), borderStyles]}>
+        <div mix={empty.header()}>
+          <div mix={empty.media({ variant: 'icon' })}>
             <FolderIcon />
-          </EmptyMedia>
-          <EmptyTitle level={3}>No files</EmptyTitle>
-          <EmptyDescription>Attach a contract or a purchase order to this customer.</EmptyDescription>
-        </EmptyHeader>
-        <EmptyContent>
+          </div>
+          <h3 mix={empty.title()}>No files</h3>
+          <div mix={empty.description()}>Attach a contract or a purchase order to this customer.</div>
+        </div>
+        <div mix={empty.content()}>
           <button mix={button({ variant: 'outline', size: 'sm' })}>Upload a file</button>
-        </EmptyContent>
-      </Empty>
-      <Empty mix={mutedStyles}>
-        <EmptyHeader>
-          <EmptyTitle level={3}>No reminders scheduled</EmptyTitle>
-          <EmptyDescription>Reminders appear here once an invoice is overdue.</EmptyDescription>
-        </EmptyHeader>
-      </Empty>
+        </div>
+      </div>
+      <div mix={[empty(), mutedStyles]}>
+        <div mix={empty.header()}>
+          <h3 mix={empty.title()}>No reminders scheduled</h3>
+          <div mix={empty.description()}>Reminders appear here once an invoice is overdue.</div>
+        </div>
+      </div>
     </div>
   )
 }
@@ -360,9 +358,9 @@ export function EmptyOutlineAndBackground() {
 /** An avatar or a group of avatars as the media, such as for a team without members. */
 export function EmptyWithAvatars() {
   return () => (
-    <Empty mix={borderStyles}>
-      <EmptyHeader>
-        <EmptyMedia>
+    <div mix={[empty(), borderStyles]}>
+      <div mix={empty.header()}>
+        <div mix={empty.media()}>
           <div mix={avatar.group()}>
             {['AL', 'GH', 'KJ'].map((initials) => (
               <span key={initials} mix={avatar({ size: 'lg' })}>
@@ -370,14 +368,14 @@ export function EmptyWithAvatars() {
               </span>
             ))}
           </div>
-        </EmptyMedia>
-        <EmptyTitle level={3}>No one is on the billing team</EmptyTitle>
-        <EmptyDescription>Invite people to send invoices and see payments.</EmptyDescription>
-      </EmptyHeader>
-      <EmptyContent>
+        </div>
+        <h3 mix={empty.title()}>No one is on the billing team</h3>
+        <div mix={empty.description()}>Invite people to send invoices and see payments.</div>
+      </div>
+      <div mix={empty.content()}>
         <button mix={button({ size: 'sm' })}>Invite people</button>
-      </EmptyContent>
-    </Empty>
+      </div>
+    </div>
   )
 }
 
@@ -387,20 +385,20 @@ export function EmptyWithSearch(handle: Handle) {
     let search = `${handle.id}-search`
 
     return (
-      <Empty mix={borderStyles}>
-        <EmptyHeader>
-          <EmptyTitle level={3}>No customers match “Initech”</EmptyTitle>
-          <EmptyDescription>Check the spelling, or search by email instead.</EmptyDescription>
-        </EmptyHeader>
-        <EmptyContent>
+      <div mix={[empty(), borderStyles]}>
+        <div mix={empty.header()}>
+          <h3 mix={empty.title()}>No customers match “Initech”</h3>
+          <div mix={empty.description()}>Check the spelling, or search by email instead.</div>
+        </div>
+        <div mix={empty.content()}>
           <form role="search" action="#customers" style={{ width: '100%' }}>
             <label for={search} mix={hiddenStyles}>
               Search customers
             </label>
             <input id={search} name="q" type="search" defaultValue="Initech" mix={searchStyles} />
           </form>
-        </EmptyContent>
-      </Empty>
+        </div>
+      </div>
     )
   }
 }
@@ -409,15 +407,15 @@ export function EmptyWithSearch(handle: Handle) {
 export function EmptyLoading() {
   return () => (
     <div mix={card()}>
-      <Empty aria-busy="true">
-        <EmptyHeader>
-          <EmptyMedia>
+      <div aria-busy="true" mix={empty()}>
+        <div mix={empty.header()}>
+          <div mix={empty.media()}>
             <Spinner label="Loading payments" />
-          </EmptyMedia>
-          <EmptyTitle level={3}>Loading payments</EmptyTitle>
-          <EmptyDescription>This takes a few seconds for a year of payments.</EmptyDescription>
-        </EmptyHeader>
-      </Empty>
+          </div>
+          <h3 mix={empty.title()}>Loading payments</h3>
+          <div mix={empty.description()}>This takes a few seconds for a year of payments.</div>
+        </div>
+      </div>
     </div>
   )
 }

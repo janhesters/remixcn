@@ -26,14 +26,7 @@ import {
 import type { ChartConfig } from '../../../../registry/ui/chart.tsx'
 import { checkbox } from '../../../../registry/ui/checkbox.tsx'
 import { combobox, onComboboxChange } from '../../../../registry/ui/combobox.tsx'
-import {
-  Empty,
-  EmptyContent,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from '../../../../registry/ui/empty.tsx'
+import { empty } from '../../../../registry/ui/empty.tsx'
 import { field } from '../../../../registry/ui/field.tsx'
 import { input } from '../../../../registry/ui/input.tsx'
 import { inputGroup } from '../../../../registry/ui/input-group.tsx'
@@ -646,20 +639,20 @@ export function EmptyConnectBank() {
   return () => (
     <div mix={card()}>
       <div mix={card.content()}>
-        <Empty mix={styles.emptyPadding}>
-          <EmptyMedia variant="icon">
+        <div mix={[empty(), styles.emptyPadding]}>
+          <div mix={empty.media({ variant: 'icon' })}>
             <CardIcon />
-          </EmptyMedia>
-          <EmptyHeader>
-            <EmptyTitle level={2}>Connect Bank</EmptyTitle>
-            <EmptyDescription>
+          </div>
+          <div mix={empty.header()}>
+            <h2 mix={empty.title()}>Connect Bank</h2>
+            <div mix={empty.description()}>
               Link your payout method to receive monthly royalty distributions automatically.
-            </EmptyDescription>
-          </EmptyHeader>
-          <EmptyContent>
+            </div>
+          </div>
+          <div mix={empty.content()}>
             <button mix={button()}>Set Up Payouts</button>
-          </EmptyContent>
-        </Empty>
+          </div>
+        </div>
       </div>
     </div>
   )
@@ -897,18 +890,18 @@ export function EmptyExploreCatalog() {
   return () => (
     <div mix={card()}>
       <div mix={card.content()}>
-        <Empty mix={styles.emptyPadding}>
-          <EmptyMedia variant="icon">
+        <div mix={[empty(), styles.emptyPadding]}>
+          <div mix={empty.media({ variant: 'icon' })}>
             <AudioLinesIcon />
-          </EmptyMedia>
-          <EmptyHeader>
-            <EmptyTitle level={2}>Explore Catalog</EmptyTitle>
-            <EmptyDescription>Check your ISRC codes, metadata, and visual assets before going live.</EmptyDescription>
-          </EmptyHeader>
-          <EmptyContent>
+          </div>
+          <div mix={empty.header()}>
+            <h2 mix={empty.title()}>Explore Catalog</h2>
+            <div mix={empty.description()}>Check your ISRC codes, metadata, and visual assets before going live.</div>
+          </div>
+          <div mix={empty.content()}>
             <button mix={button()}>View Catalog</button>
-          </EmptyContent>
-        </Empty>
+          </div>
+        </div>
       </div>
     </div>
   )
