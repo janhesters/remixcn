@@ -29,11 +29,11 @@ interface OpenOptions {
 let shared: ReturnType<typeof createBlockExamples> | undefined
 
 /**
- * Opens the fixture at a path and waits until it hydrated, and records every
- * request that could carry what the reader typed: any but a GET, and any to
- * another host.
+ * Gives a test a page of its own on the fixture, before its first navigation,
+ * and records every request that could carry what the reader typed: any but a
+ * GET, and any to another host.
  */
-async function open(t: TestContext, path: string, { javaScript = true, width = 1280 }: OpenOptions = {}) {
+async function start(t: TestContext, { javaScript = true, width = 1280 }: OpenOptions = {}) {
   let examples = await (shared ??= createBlockExamples())
 
   let server = await createTestServer(examples.fetch)
@@ -57,9 +57,15 @@ async function open(t: TestContext, path: string, { javaScript = true, width = 1
   })
   await page.setViewportSize({ width, height: 720 })
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await visit(page, path, javaScript)
   t.after(() => assert.deepEqual(errors, []))
   return { page, sent }
+}
+
+/** Opens the fixture at a path on a page of its own and waits until it hydrated. */
+async function open(t: TestContext, path: string, options: OpenOptions = {}) {
+  let opened = await start(t, options)
+  await visit(opened.page, path, options.javaScript ?? true)
+  return opened
 }
 
 type Page = Awaited<ReturnType<typeof open>>['page']
@@ -253,14 +259,25 @@ describe('the Login blocks', () => {
   })
 
   it('keeps what the reader typed before the script ran, and its demo then says it and sends nothing', async (t) => {
-    let { page, sent } = await open(t, `/${blocks[0]!.name}`)
+    let pages: Array<{ name: string; sent: string[] }> = []
     for (let block of blocks) {
-      let hold = createHold(t)
+      // WebKit loads a page's module scripts again without page.route once that page ran them, so each block
+      // gets a new page whose hold is set before its first navigation. The hold's teardown is registered before
+      // the page's, so a request still held settles before its page and server close.
+      let steps: string[] = []
+      let hold = createHold(t, { record: (step) => steps.push(step) })
+      let { page, sent } = await start(t)
+      pages.push({ name: block.name, sent })
       await hold.attach(page, /entry\.ts/)
       // A module script holds DOMContentLoaded, so wait for the server's HTML instead.
       await page.goto(`/${block.name}`, { waitUntil: 'commit' })
       let email = page.getByLabel('Email', { exact: true })
       await email.waitFor()
+      for (let waited = 0; !steps.some((step) => step.endsWith('entry.ts held')); waited += 10) {
+        assert.ok(waited < 5_000, `${block.name}'s entry reached the hold: ${JSON.stringify(steps)}`)
+        await page.waitForTimeout(10)
+      }
+      assert.equal(await page.locator('html[data-ready]').count(), 0, `${block.name} waits for its entry`)
       let login = page.getByRole('button', { name: 'Login', exact: true })
       assert.ok(await login.isDisabled(), `${block.name}'s Login waits for the script`)
       await email.fill('early@example.com')
@@ -268,13 +285,18 @@ describe('the Login blocks', () => {
 
       hold.release()
       await page.locator('html[data-ready]').waitFor({ state: 'attached', timeout: 30_000 })
+      assert.equal(hold.outcome, 'released', block.name)
       assert.equal(await email.inputValue(), 'early@example.com', `${block.name} kept the email`)
       await login.and(page.locator(':enabled')).waitFor({ timeout: 5_000 })
       await email.press('Enter')
       let verb = of(block).password ? 'sign in' : 'email a sign-in link to'
       await status(page).getByText(`Demo: nothing was sent. Your app would ${verb} early@example.com here.`).waitFor()
     }
-    assert.deepEqual(sent, [])
+    assert.equal(pages.length, 5)
+    assert.deepEqual(
+      pages.flatMap(({ name, sent }) => sent.map((request) => `${name}: ${request}`)),
+      [],
+    )
   })
 
   it("posts to the app's own route once it's given one, with and without JavaScript", async (t) => {
