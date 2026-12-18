@@ -319,7 +319,9 @@ function createScroller(initial: Options, signal: AbortSignal) {
     )
   }
 
-  rows.subscribe(() => {
+  // After rows joined, left or changed, and after the content's own children
+  // moved: a keyed render that reorders rows keeps every registration.
+  function queueReconcile() {
     current = undefined
     if (reconcileQueued) return
     reconcileQueued = true
@@ -328,7 +330,9 @@ function createScroller(initial: Options, signal: AbortSignal) {
       reconcileQueued = false
       if (!ended) scroller.reconcile()
     })
-  })
+  }
+
+  rows.subscribe(queueReconcile)
 
   function items() {
     if (!content) return []
@@ -566,6 +570,12 @@ function createScroller(initial: Options, signal: AbortSignal) {
     return element && known.includes(element) ? element : undefined
   }
 
+  // Rows the content's children list moved, such as keyed rows a render put in another order, and the edits inside rows.
+  function noteMutations(records: MutationRecord[]) {
+    if (records.some((record) => record.type === 'childList' && record.target === content)) queueReconcile()
+    noteEdits(records)
+  }
+
   // Only a busy content's edits are news: a render that changes a row while nothing streams isn't read.
   function noteEdits(records: MutationRecord[]) {
     if (isBusy()) heldEdits = true
@@ -579,7 +589,7 @@ function createScroller(initial: Options, signal: AbortSignal) {
   // Reads the rows that arrived or were written again together as one change, once the reply they belong to is whole.
   function announceRows() {
     if (!content) return
-    noteEdits(edits?.takeRecords() ?? [])
+    noteMutations(edits?.takeRecords() ?? [])
     if (isBusy()) return
     if (heldEdits) for (let row of edited) if (known.includes(row)) unread.add(row)
     heldEdits = false
@@ -927,6 +937,17 @@ function createScroller(initial: Options, signal: AbortSignal) {
     scheduleVisibilitySync()
   }
 
+  // The same rows in another order. Nothing is new and no turn starts: the
+  // view follows, aims a jump or holds a turn as after a resize, and the
+  // first visible row is read again from the new layout.
+  function rowsMoved(list: HTMLElement[]) {
+    known = list
+    firstMessage = list.find((item) => item.dataset.messageId) ?? null
+    rowsChanged(list)
+    handleResize()
+    captureAnchor()
+  }
+
   function handleResize() {
     if (mode === 'following-bottom' && options.autoScroll) {
       follow()
@@ -1092,7 +1113,7 @@ function createScroller(initial: Options, signal: AbortSignal) {
       quietLog()
       let resize = new ResizeObserver(onResize)
       resize.observe(node)
-      let watch = new MutationObserver(noteEdits)
+      let watch = new MutationObserver(noteMutations)
       watch.observe(node, { childList: true, characterData: true, subtree: true })
       edits = watch
       partSignal.addEventListener('abort', () => {
@@ -1120,11 +1141,12 @@ function createScroller(initial: Options, signal: AbortSignal) {
     reconcile() {
       if (!content) return
       let list = items()
-      if (reconciled && list.length === known.length && list.every((item, index) => item === known[index])) {
-        rowsChanged(list)
+      let previous = new Set(known)
+      if (reconciled && list.length === known.length && list.every((item) => previous.has(item))) {
+        if (list.every((item, index) => item === known[index])) rowsChanged(list)
+        else rowsMoved(list)
         return
       }
-      let previous = new Set(known)
       // The rows the transcript opens with are there to read, not news.
       if (reconciled) noteNewRows(list, previous)
       reconciled = true

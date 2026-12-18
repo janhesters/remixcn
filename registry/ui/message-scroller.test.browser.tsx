@@ -903,6 +903,37 @@ describe('Message Scroller in the browser', () => {
     assert.equal(disconnected, 1)
   })
 
+  it('reports moved rows in their new order and the turn now at the top, without reading them as new', async (t) => {
+    function Outline(handle: Handle) {
+      return () => {
+        let { currentAnchorId, visibleMessageIds } = watchMessageScrollerVisibility(handle)
+        return <output data-outline>{`${currentAnchorId} ${visibleMessageIds.join(',')}`}</output>
+      }
+    }
+    let a: Row = { id: 'a', height: 40, anchor: true }
+    let b: Row = { id: 'b', height: 40 }
+    let c: Row = { id: 'c', height: 40, anchor: true }
+    let d: Row = { id: 'd', height: 40 }
+    let chat = (list: Row[]) => <Chat autoScroll scrollPreviousItemPeek={0} rows={list} outside={<Outline />} />
+    let mounted = mount(t, chat([a, b, c]))
+    await mounted.settle()
+    let outline = () => mounted.container.querySelector('[data-outline]')?.textContent
+    let region = () => mounted.container.querySelector('[data-slot="message-scroller-status"]')?.textContent
+    await until(() => outline() === 'a a,b,c', `the outline shows every row in order, not ${outline()}`)
+    let nodes = ['a', 'b', 'c'].map(mounted.row)
+
+    await mounted.update(chat([c, b, a]))
+    assert.deepEqual(['a', 'b', 'c'].map(mounted.row), nodes, 'the rows moved, none mounted again')
+    await until(() => outline() === 'c c,b,a', `the outline follows the moved rows, not ${outline()}`)
+    await wait(20)
+    assert.equal(region(), '', 'rows that only moved are no news')
+
+    await mounted.update(chat([c, b, a, d]))
+    await until(() => outline() === 'c c,b,a,d', `the outline adds the new row at the end, not ${outline()}`)
+    await wait(20)
+    assert.equal(region(), 'd', 'only the new row is read')
+  })
+
   // Instances and cleanup
   it('keeps two transcripts apart', async (t) => {
     let chat = mount(
