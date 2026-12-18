@@ -3,7 +3,7 @@
   "type": "registry:block",
   "title": "Signup 04",
   "description": "A signup page with form and image.",
-  "registryDependencies": ["@remixcn/button", "@remixcn/card", "@remixcn/field", "@remixcn/icons", "@remixcn/input", "@remixcn/styles"],
+  "registryDependencies": ["@remixcn/aria", "@remixcn/button", "@remixcn/card", "@remixcn/demo-form", "@remixcn/field", "@remixcn/icons", "@remixcn/input", "@remixcn/match-fields", "@remixcn/styles"],
   "files": [
     { "path": "registry/blocks/signup-04/page.tsx", "type": "registry:component", "target": "@components/blocks/signup-04/page.tsx" },
     { "path": "registry/blocks/signup-04/icons.tsx", "type": "registry:component", "target": "@components/blocks/signup-04/icons.tsx" },
