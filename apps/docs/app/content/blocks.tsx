@@ -247,6 +247,14 @@ const guides: Record<string, CategoryGuide> = {
           the demo shown here: it says what it would send and sends nothing.
         </P>
         <P>
+          Three helpers do this on the form you own, and the add command installs them with the block:{' '}
+          <Code>demoForm({'{ action, onDemo }'})</Code> from <Code>demo-form.ts</Code> keeps a submit only while the
+          form has no route, <Code>disabledUntilRunning()</Code> from <Code>aria.ts</Code> keeps a routeless form's
+          submit button disabled until the script runs, and in Signup 01 to 04, <Code>matchFields()</Code> from{' '}
+          <Code>match-fields.tsx</Code> gives the confirmation the browser's own message while it differs from the
+          password.
+        </P>
+        <P>
           <Code>signInHref</Code> takes your sign-in page, and Signup 03, 04 and 05 also take <Code>termsHref</Code> and{' '}
           <Code>privacyHref</Code>. The provider buttons do nothing: make each a link to your provider's sign-up route.
         </P>
