@@ -95,7 +95,9 @@ export const page = componentPage({
       <Code>InvoiceForm</Code> is a client entry with plain JSON props: <Code>action</Code>, and from your action{' '}
       <Code>values</Code>, <Code>errors</Code> by field name, <Code>formError</Code>, and <Code>notice</Code>. The
       server renders it with the errors in place, and the browser hydrates it with the same props. With JavaScript,
-      Remix's runtime posts the form and renders the action's answer in place.
+      Remix's runtime posts the form and renders the action's answer in place, and <Code>pending()</Code> marks the
+      submit button with <Code>data-pending</Code> and <Code>aria-busy="true"</Code> until that answer renders or the
+      post fails.
     </P>
   ),
   withoutJavaScript: () => (
