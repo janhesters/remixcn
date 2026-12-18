@@ -1,0 +1,3 @@
+| RemixCN file | Upstream | What changed |
+| --- | --- | --- |
+| `registry/lib/demo-form.ts` | At the shadcn/ui commit: `apps/v4/registry/bases/base/blocks/login-01/components/login-form.tsx`, the native form the Login blocks serve (R-1667, #1250) | Copies no code. Upstream's form has no submit handling. RemixCN's blocks show a working demo until the app passes its route, so `demoForm()` cancels a submit the browser validated while the form has no `action` and hands its `FormData`, with a named submitter, to the caller's callback. With `action`, it leaves the native post alone, and the caller keeps its submit button disabled until the script runs with `disabledUntilRunning()`. |

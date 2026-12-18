@@ -1,0 +1,8 @@
+{
+  "name": "demo-form",
+  "type": "registry:lib",
+  "title": "Demo form",
+  "description": "The demoForm() mixin, which makes a native form a demo until it has an action: a submit the browser validated goes to a callback with the form's data and sends nothing.",
+  "registryDependencies": ["@remixcn/licenses"],
+  "files": [{ "path": "registry/lib/demo-form.ts", "type": "registry:lib", "target": "@lib/demo-form.ts" }]
+}

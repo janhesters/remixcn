@@ -2005,6 +2005,17 @@
       "note": "Prompt Input ships it (#1240). pending() marks a submit button or a form with data-pending and aria-busy=\"true\" while a navigation it started runs, from Remix's rmx:navigation event until its finished promise settles. Data Table's forms in the URL use it too."
     },
     {
+      "name": "demo-form",
+      "title": "Demo form",
+      "kind": "helper",
+      "batch": 1,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/blocks/login-01/components/login-form.tsx",
+      "dependsOn": [],
+      "upstreamImports": [],
+      "target": "registry/lib/demo-form.ts",
+      "note": "The Login blocks ship it (#1250). demoForm() makes a native form a demo until it has an action: a submit the browser validated goes to the caller's callback with its FormData, named submitter included, and sends nothing; with an action, the form posts natively."
+    },
+    {
       "name": "layer",
       "title": "Dismissable layer",
       "kind": "helper",
