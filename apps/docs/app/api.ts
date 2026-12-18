@@ -671,18 +671,22 @@ function readRole(name: string, description: string, value: string, context: Mod
 /**
  * An exported object whose members include a mixin, such as
  * `export const dialog = { Context, trigger, … }`, or a mixin function with
- * its roles, such as `export const codeBlock = Object.assign(root, { header, … })`.
+ * its roles, such as `export const codeBlock = Object.assign(root, { header, … })`, on one line
+ * or several.
  */
 function readNamespace(declaration: Declaration, context: ModuleContext): NamespaceDoc | undefined {
   let first = declaration.lines[0]!
   let oneLine = /^export const [\w$]+(?:: [^=]+)? = \{ (.+) \}$/.exec(first)
-  let assigned = /^export const [\w$]+ = Object\.assign\(([\w$]+), \{$/.exec(first)
+  let assigned =
+    /^export const [\w$]+ = Object\.assign\(([\w$]+), \{$/.exec(first) ??
+    /^export const [\w$]+ = Object\.assign\(([\w$]+), \{ (.+) \}\)$/.exec(first)
+  let members = oneLine?.[1] ?? assigned?.[2]
   if (!oneLine && !assigned && !/^export const [\w$]+(?:: [^=]+)? = \{$/.test(first)) return undefined
   let root = assigned ? context.declarations.get(assigned[1]!) : undefined
   let call = root ? readFunctionMixin(root, context.types) : undefined
   if (assigned && !call) return undefined
-  let body = oneLine
-    ? splitTopLevel(oneLine[1]!, ',').map((member) => `  ${member.trim()},`)
+  let body = members
+    ? splitTopLevel(members, ',').map((member) => `  ${member.trim()},`)
     : declaration.lines.slice(1, -1)
   let roles: RoleDoc[] = []
   for (let index = 0; index < body.length; index++) {

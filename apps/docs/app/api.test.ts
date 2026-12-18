@@ -730,6 +730,97 @@ describe('readApi on a namespace that is a mixin too', () => {
   })
 })
 
+describe('readApi on a namespace that is a mixin too, written on one line', () => {
+  let api = readApi(
+    callableSource.replace(/Object\.assign\(root, \{[\s\S]*?\n\}\)/, 'Object.assign(root, { header, copy })'),
+  )
+
+  it('reads the call and its roles as it reads the same namespace on several lines', () => {
+    assert.ok(!callableSource.includes('Object.assign(root, { header, copy })'))
+    let [panel] = api.namespaces
+    let [several] = readApi(callableSource).namespaces
+    assert.deepEqual(exportedNames(api), ['panel'])
+    assert.deepEqual(panel!.call, several!.call)
+    assert.deepEqual(
+      panel!.roles.map((role) => [role.name, role.mixin?.host, role.mixin?.args.length]),
+      [
+        ['header', 'HTMLElement', 0],
+        ['copy', 'HTMLButtonElement', 2],
+      ],
+    )
+  })
+})
+
+describe('the API reference of Alert and Empty', () => {
+  let twin = async (title: string, target: string) => {
+    let html = await renderToString(
+      jsx('div', {
+        'data-docs-page': '',
+        children: jsx(ApiReference, { api: readModuleApi(target), reference: { title, target } }),
+      }),
+    )
+    let url = `https://remixcn.com/docs/components/${title.toLowerCase()}/`
+    return articleMarkdown(html, { title, description: `${title}.`, url })
+  }
+
+  it('reads alert() with its variant, and its title, description and action roles', () => {
+    let [alert, ...others] = readModuleApi('registry/ui/alert.tsx').namespaces
+    assert.deepEqual(others, [])
+    assert.equal(alert!.name, 'alert')
+    assert.equal(alert!.call?.host, 'HTMLElement')
+    assert.deepEqual(
+      alert!.call?.options?.members.map((member) => member.name),
+      ['variant'],
+    )
+    assert.deepEqual(
+      alert!.roles.map((role) => [role.name, role.mixin?.host, role.description !== '']),
+      [
+        ['title', 'HTMLElement', true],
+        ['description', 'HTMLElement', true],
+        ['action', 'HTMLElement', true],
+      ],
+    )
+  })
+
+  it('reads empty() and its roles, with the media variant', () => {
+    let [empty, ...others] = readModuleApi('registry/ui/empty.tsx').namespaces
+    assert.deepEqual(others, [])
+    assert.equal(empty!.call?.name, 'empty')
+    assert.deepEqual(
+      empty!.roles.map((role) => role.name),
+      ['header', 'media', 'title', 'description', 'content'],
+    )
+    let media = empty!.roles.find((role) => role.name === 'media')!.mixin!
+    assert.deepEqual(
+      media.options?.members.map((member) => member.name),
+      ['variant'],
+    )
+  })
+
+  it('gives each page and Markdown twin the call, its options and a heading per role', async () => {
+    let alert = await twin('Alert', 'registry/ui/alert.tsx')
+    for (let heading of ['`alert.title()`', '`alert.description()`', '`alert.action()`']) {
+      assert.ok(alert.includes(`#### ${heading}`), alert)
+    }
+    assert.match(alert, /Call it as \[?`alert\(options\?\)`/)
+    assert.match(alert, /\| `variant\?` \|/)
+    let empty = await twin('Empty', 'registry/ui/empty.tsx')
+    for (let heading of [
+      '`empty.header()`',
+      '`empty.media(options?)`',
+      '`empty.title()`',
+      '`empty.description()`',
+      '`empty.content()`',
+    ]) {
+      assert.ok(empty.includes(`#### ${heading}`), empty)
+    }
+    assert.match(empty, /Call it as \[?`empty\(\)`/)
+    assert.match(alert, /\| `AlertVariant` \| .*'destructive'/)
+    assert.match(empty, /\| `EmptyMediaVariant` \| .*'icon'/)
+    assert.match(empty, /\| `variant\?` \|/)
+  })
+})
+
 describe('readApi on change events', () => {
   let libs: Record<string, string> = {
     '#remixcn/lib/toggle.ts': `import { defineChangeEvent } from '#remixcn/lib/state.ts'
