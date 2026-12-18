@@ -4,6 +4,7 @@ import { createTestServer } from 'remix/node-fetch-server/test'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
+import { addDays, formatCivilDate, todayIn } from '#remixcn/lib/civil-date.ts'
 import { contrastRatio } from '../scripts/color.ts'
 import { findAccessibilityViolations } from './accessibility.ts'
 import { createCalendarExamples, fixtureToday } from './fixtures/calendar/server.tsx'
@@ -18,6 +19,8 @@ interface OpenOptions {
   timezoneId?: string
   /** Whether to wait for hydration; false keeps the module scripts from loading at all. */
   hydrate?: boolean
+  /** The page to open (defaults to `/`). */
+  path?: string
 }
 
 /** Keeps the module scripts from loading, so the page stays as the server rendered it. */
@@ -35,6 +38,7 @@ async function open(t: TestContext, options: OpenOptions = {}) {
     javaScriptEnabled = true,
     timezoneId,
     hydrate = true,
+    path = '/',
   } = options
   let examples = await createCalendarExamples()
   t.after(() => void examples.close())
@@ -55,7 +59,7 @@ async function open(t: TestContext, options: OpenOptions = {}) {
   page.on('pageerror', (error) => errors.push(error.message))
   page.on('console', (message) => message.type() === 'error' && errors.push(message.text()))
   await page.emulateMedia({ colorScheme, reducedMotion })
-  await page.goto('/')
+  await page.goto(path)
   if (javaScriptEnabled && hydrate) await page.locator('html[data-ready]').waitFor({ state: 'attached' })
   return { page, server, errors }
 }
@@ -975,4 +979,78 @@ describe('Calendar and Date Picker examples', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     assert.equal(await duration(), '0s')
   })
+})
+
+/**
+ * A browser time zone whose day isn't the server's now. UTC+14 and UTC−11 are 25 hours apart, so one of them
+ * always reads another day than any host.
+ */
+function otherDayZone() {
+  let zone = ['Pacific/Kiritimati', 'Pacific/Pago_Pago'].find((zone) => todayIn(zone) !== todayIn())
+  assert.ok(zone, 'a time zone on another day than the host')
+  return zone
+}
+
+describe('Date of birth picker in a browser on another day than the server', () => {
+  it("limits the server's native field to the server's today when today is omitted, and to the given today", async (t) => {
+    let timezoneId = otherDayZone()
+    let before = todayIn()
+    let { page } = await open(t, { path: '/date-of-birth', javaScriptEnabled: false, timezoneId })
+    let after = todayIn()
+    let omitted = example(page, 'date-picker-dob-omitted').getByRole('textbox', { name: 'Date of birth' })
+    let given = example(page, 'date-picker-dob-given').getByRole('textbox', { name: 'Date of birth' })
+
+    let max = await omitted.getAttribute('max')
+    assert.ok(max === before || max === after, `the omitted picker's max ${max} is the server's today`)
+    assert.equal(await given.getAttribute('max'), fixtureToday)
+
+    for (let [field, limit] of [
+      [omitted, max!],
+      [given, fixtureToday],
+    ] as const) {
+      await field.fill(addDays(limit, 1))
+      assert.equal(await field.evaluate((input: HTMLInputElement) => input.validity.rangeOverflow), true, 'after today')
+      await field.fill(limit)
+      assert.equal(await field.evaluate((input: HTMLInputElement) => input.checkValidity()), true, 'today')
+      await field.fill('1990-04-17')
+      assert.equal(await field.evaluate((input: HTMLInputElement) => input.checkValidity()), true, 'earlier')
+    }
+  })
+
+  for (let name of ['date-picker-dob-omitted', 'date-picker-dob-given']) {
+    it(`offers no day after today in ${name}'s calendar, and closes with focus on the trigger once today is picked`, async (t) => {
+      let timezoneId = otherDayZone()
+      let before = todayIn()
+      let { page, errors } = await open(t, { path: '/date-of-birth', timezoneId })
+      let after = todayIn()
+      let trigger = example(page, name).locator('[aria-haspopup="dialog"][id$="-trigger"]')
+      let content = await pickerOf(page, name)
+      await trigger.click()
+
+      // The omitted picker keeps the server's today, which its native field had as its limit, not the browser's.
+      let limit = await page
+        .locator(`${content} [data-slot="calendar-day"][data-today]:not([data-outside])`)
+        .getAttribute('data-day')
+      if (name === 'date-picker-dob-given') assert.equal(limit, fixtureToday, 'the given today')
+      else assert.ok(limit === before || limit === after, `today ${limit} is the server's, not ${todayIn(timezoneId)}`)
+      await waitFocusedDay(page, limit!)
+
+      let offered = await page
+        .locator(`${content} [data-slot="calendar-day"][data-day]`)
+        .evaluateAll(
+          (cells, limit) =>
+            cells
+              .filter((cell) => cell.getAttribute('data-day')! > limit && !cell.hasAttribute('data-disabled'))
+              .map((cell) => cell.getAttribute('data-day')),
+          limit!,
+        )
+      assert.deepEqual(offered, [], 'no day after today')
+
+      await dayIn(page, content, limit!).click()
+      await page.waitForFunction((selector) => !document.querySelector(selector)?.matches(':popover-open'), content)
+      assert.equal(await trigger.textContent(), formatCivilDate(limit!, 'en-US', { dateStyle: 'medium' }))
+      await waitFocused(page, `[data-example="${name}"] [aria-haspopup="dialog"][id$="-trigger"]`)
+      assert.deepEqual(errors, [], errors.join('\n'))
+    })
+  }
 })

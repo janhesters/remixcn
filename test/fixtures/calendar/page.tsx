@@ -458,6 +458,29 @@ export function CalendarExamples(handle: Handle<{ stylesheets: string[]; script:
   }
 }
 
+/** Two date-of-birth pickers: one works out today where it renders, and one takes the page's today. */
+export function DateOfBirthExamples(handle: Handle<{ stylesheets: string[]; script: ScriptEntry; today: CivilDate }>) {
+  return () => {
+    let { stylesheets, script, today } = handle.props
+
+    return (
+      <Document title="RemixCN Date of birth pickers" stylesheets={stylesheets} script={script}>
+        <main mix={pageStyles}>
+          <h1 mix={titleStyles}>Date of birth</h1>
+          <div mix={gridStyles}>
+            <Example title="Without today" name="date-picker-dob-omitted" description="Today is where it renders.">
+              <DatePickerDateOfBirth name="birth" />
+            </Example>
+            <Example title="With today" name="date-picker-dob-given" description={`Today is ${today}.`}>
+              <DatePickerDateOfBirth today={today} name="birth" />
+            </Example>
+          </div>
+        </main>
+      </Document>
+    )
+  }
+}
+
 export function Echo(handle: Handle<{ stylesheets: string[]; fields: Array<[string, string]> }>) {
   return () => {
     let { stylesheets, fields } = handle.props
