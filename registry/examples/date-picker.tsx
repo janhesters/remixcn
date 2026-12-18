@@ -128,6 +128,15 @@ function scriptRuns(handle: Handle<unknown>) {
   return () => running
 }
 
+/**
+ * The day the server limited a native date field to, read while its entry hydrates and before the browser
+ * patches the field, so the page keeps one today when the browser's clock or time zone reads another day.
+ */
+function serverMax(fieldId: string) {
+  if (typeof document === 'undefined') return undefined
+  return parseCivilDate(document.getElementById(fieldId)?.getAttribute('max') ?? '')
+}
+
 /** A button that shows the picked day, and a calendar in a popover. */
 export const DatePickerDemo = clientEntry(import.meta.url, function DatePickerDemo(handle: Handle<DatePickerProps>) {
   let date: CivilDate | null = null
@@ -312,9 +321,10 @@ export const DatePickerDateOfBirth = clientEntry(
     let open = false
     let id = ids(handle)
     let scripted = scriptRuns(handle)
+    let fallbackToday = serverMax(id.native) ?? todayIn()
 
     return () => {
-      let { today, locale = 'en-US', name } = handle.props
+      let { today = fallbackToday, locale = 'en-US', name } = handle.props
       return (
         <div mix={[field(), fieldWidth(11)]}>
           <label id={id.label} for={id.trigger} mix={[field.label(), scriptOnly]}>

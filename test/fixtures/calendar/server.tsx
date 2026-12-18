@@ -3,6 +3,7 @@
 // stylesheets and browser modules through Remix's asset server. The form
 // sends to /echo, which shows what it received. Every example gets the same
 // fixed today, so the server HTML, the browser and the screenshots agree.
+// /date-of-birth sets a date-of-birth picker without today beside one with it.
 // Run `bun run calendar-examples`.
 import * as http from 'node:http'
 import { fileURLToPath } from 'node:url'
@@ -12,7 +13,7 @@ import { createRequestListener } from 'remix/node-fetch-server'
 import { render } from 'remix/middleware/render'
 import { createRouter } from 'remix/router'
 
-import { CalendarExamples, Echo } from './page.tsx'
+import { CalendarExamples, DateOfBirthExamples, Echo } from './page.tsx'
 
 const root = fileURLToPath(new URL('../../..', import.meta.url))
 
@@ -44,6 +45,9 @@ export async function createCalendarExamples() {
   let router = createRouter({ middleware: [render({ assets })] })
   router.get('/', (context) =>
     context.render(<CalendarExamples stylesheets={hrefs} script={script} today={fixtureToday} />),
+  )
+  router.get('/date-of-birth', (context) =>
+    context.render(<DateOfBirthExamples stylesheets={hrefs} script={script} today={fixtureToday} />),
   )
   router.get(
     '/assets/*',
