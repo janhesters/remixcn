@@ -1712,9 +1712,10 @@ describe('the packed remixcn executable', () => {
           'lib/field-wiring.tsx',
           'lib/state.ts',
           'lib/native-select-mixin.ts',
+          'lib/navigation.ts',
         ]
         for (let file of files) assert.ok(added.stdout.includes(`app/ui/public/${file}`), added.stdout)
-        assert.match(added.stdout, /✓ Created 16 files:/, 'init installed the theme')
+        assert.match(added.stdout, /✓ Created 17 files:/, 'init installed the theme')
         assert.equal(readFileSync(themePath, 'utf8'), theme, 'add keeps the theme init installed')
         assert.match(readFileSync(join(app, 'app/ui/public/components/form.tsx'), 'utf8'), /from '\.\/ui\/field\.tsx'/)
 
