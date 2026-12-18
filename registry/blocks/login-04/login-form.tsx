@@ -5,6 +5,8 @@
 import { css, on } from 'remix/component'
 import type { Handle } from 'remix/component'
 
+import { disabledUntilRunning } from '#remixcn/lib/aria.ts'
+import { demoForm } from '#remixcn/lib/demo-form.ts'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
 import { card } from '#remixcn/ui/card.tsx'
@@ -94,11 +96,6 @@ export function LoginForm(handle: Handle<LoginFormProps>) {
   // Ids from the form's own handle, so each of two forms on a page keeps its labels.
   let id = (name: string) => `login-04-${handle.id}-${name}`
   let status = ''
-  let listening = false
-  handle.queueTask(() => {
-    listening = true
-    void handle.update()
-  })
 
   function say(message: string) {
     status = message
@@ -120,11 +117,9 @@ export function LoginForm(handle: Handle<LoginFormProps>) {
               action={action}
               mix={[
                 styles.form,
-                on('submit', (event) => {
-                  if (handle.props.action) return
-                  event.preventDefault()
-                  let email = String(new FormData(event.currentTarget).get('email'))
-                  say(`Demo: nothing was sent. Your app would sign in ${email} here.`)
+                demoForm({
+                  action,
+                  onDemo: (data) => say(`Demo: nothing was sent. Your app would sign in ${data.get('email')} here.`),
                 }),
               ]}
             >
@@ -166,7 +161,7 @@ export function LoginForm(handle: Handle<LoginFormProps>) {
                   />
                 </div>
                 <div mix={field()}>
-                  <button type="submit" disabled={!action && !listening} mix={button()}>
+                  <button type="submit" mix={[button(), !action && disabledUntilRunning()]}>
                     Login
                   </button>
                   <p role="status" mix={styles.status}>
