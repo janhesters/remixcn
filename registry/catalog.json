@@ -2016,6 +2016,17 @@
       "note": "The Login blocks ship it (#1250). demoForm() makes a native form a demo until it has an action: a submit the browser validated goes to the caller's callback with its FormData, named submitter included, and sends nothing; with an action, the form posts natively."
     },
     {
+      "name": "match-fields",
+      "title": "Match fields",
+      "kind": "helper",
+      "batch": 1,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/blocks/signup-01/components/signup-form.tsx",
+      "dependsOn": [],
+      "upstreamImports": [],
+      "target": "registry/lib/match-fields.tsx",
+      "note": "The Signup blocks ship it (#1251). matchFields() makes the browser refuse a native form while a confirmation field differs from the field it repeats, with a custom validity message it sets and clears itself."
+    },
+    {
       "name": "layer",
       "title": "Dismissable layer",
       "kind": "helper",
