@@ -74,6 +74,7 @@ export function scrollableEdges(scrollLeft: number, range: number): string {
 
 const watchEdges = ref<HTMLElement>((element, signal) => {
   let update = () => {
+    if (signal.aborted) return
     let edges = scrollableEdges(element.scrollLeft, element.scrollWidth - element.clientWidth)
     if (edges) element.setAttribute('data-scrollable', edges)
     else element.removeAttribute('data-scrollable')
@@ -105,6 +106,8 @@ const watchEdges = ref<HTMLElement>((element, signal) => {
   signal.addEventListener('abort', () => {
     resize.disconnect()
     mutations.disconnect()
+    // The row may stay without the mixin, and the fade's attribute goes with it.
+    element.removeAttribute('data-scrollable')
   })
   update()
 })

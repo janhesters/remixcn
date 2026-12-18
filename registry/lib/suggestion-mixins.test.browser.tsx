@@ -157,4 +157,49 @@ describe('suggestions() on a plain div', () => {
     assert.equal(mount.element.hasAttribute('data-scrollable'), false)
     assert.equal(getComputedStyle(mount.element).maskImage, 'none')
   })
+
+  it('lets go of the fade when it is removed from a row that stays, and measures it again once it comes back', async (t) => {
+    for (let dir of ['ltr', 'rtl'] as const) {
+      let row = (mixed: boolean) => (
+        <div mix={mixed ? suggestions() : undefined} style={{ display: 'flex', overflowX: 'auto' }}>
+          {prompts.map((prompt) => (
+            <button key={prompt} mix={[look, suggestion(prompt)]}>
+              {prompt}
+            </button>
+          ))}
+        </div>
+      )
+      let mount = await mountMixins(t, row(true), {
+        within: (element) => (
+          <div dir={dir} style={{ width: '12rem', '--spacing': '0.25rem' }}>
+            {element}
+          </div>
+        ),
+      })
+      await mount.act(() => frames(2))
+      let host = mount.element
+      assert.equal(host.getAttribute('data-scrollable'), 'end', dir)
+
+      await mount.update({ element: row(false) })
+      await mount.act(() => frames(2))
+      assert.equal(mount.element, host, dir)
+      assert.equal(host.hasAttribute('data-scrollable'), false, dir)
+
+      host.scrollLeft = (dir === 'rtl' ? -1 : 1) * 40
+      host.style.width = '10rem'
+      host.append(document.createElement('span'))
+      await mount.act(() => frames(3))
+      assert.equal(host.hasAttribute('data-scrollable'), false, `${dir}: after a scroll, a resize and a new child`)
+      host.lastElementChild!.remove()
+      host.style.width = ''
+
+      await mount.update({ element: row(true) })
+      await mount.act(() => frames(2))
+      assert.equal(mount.element, host, dir)
+      assert.equal(host.getAttribute('data-scrollable'), 'start end', dir)
+      host.scrollLeft = (dir === 'rtl' ? -1 : 1) * host.scrollWidth
+      await mount.act(() => frames(2))
+      assert.equal(host.getAttribute('data-scrollable'), 'start', dir)
+    }
+  })
 })

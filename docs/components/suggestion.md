@@ -79,6 +79,8 @@ The button keeps your own attributes, such as `name` and `disabled`, and is `typ
 
 A suggestion stays disabled until your client entry runs in the browser, so server HTML never shows a button that does nothing. A submit suggestion works from the start. `SuggestionDemo` is a client entry without props: picking a suggestion sends it as the message, as typing it would, and the reply comes from a script.
 
+Take `suggestions()` off a row that stays, and it drops `data-scrollable` and stops watching the row's scrolling, size and content. Put it back, and it measures the row again.
+
 ## Differences from shadcn
 
 - shadcn's page writes a row of Buttons in place. So do you, with `suggestions()` on the row and `suggestion()` on each button, which adds the event, and the suggestion as the button's value for forms.
