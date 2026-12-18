@@ -6,8 +6,15 @@ import type { Handle, RemixNode } from 'remix/component'
 import { ImportMap } from 'remix/component/server'
 import type { ImportMapData } from 'remix/component/server'
 
-import { Chat, ChatDemo } from '../../../registry/examples/chat.tsx'
-import type { ChatMessage } from '../../../registry/examples/chat.tsx'
+import { ArrowDownIcon } from '../../../registry/lib/icons.tsx'
+import { button } from '../../../registry/ui/button.tsx'
+import { inputGroup } from '../../../registry/ui/input-group.tsx'
+import { messageScroller } from '../../../registry/ui/message-scroller.tsx'
+import { ArrowUpIcon } from '../../../registry/examples/model-selector.tsx'
+import { PlusIcon, promptInput } from '../../../registry/examples/prompt-input.tsx'
+import { suggestion, suggestions } from '../../../registry/examples/suggestion.tsx'
+import { chat, ChatDemo, ChatMessages, StopIcon } from '../../../registry/examples/chat.tsx'
+import type { ChatMessage, ChatStatus } from '../../../registry/examples/chat.tsx'
 
 interface ScriptEntry {
   href: string
@@ -157,6 +164,90 @@ const arabicThread: ChatMessage[] = [
   },
 ]
 
+/**
+ * A conversation the page renders outside any client entry, from Chat's
+ * parts: no script runs it, so its actions wait and its field posts to its
+ * action.
+ */
+function ServerChat(
+  handle: Handle<{ messages: ChatMessage[]; status: ChatStatus; action: string; prompts: string[] }>,
+) {
+  return () => {
+    let { messages, status, action, prompts } = handle.props
+
+    return (
+      <chat.Context status={status}>
+        <div mix={chat()}>
+          <div mix={chat.thread()}>
+            <messageScroller.Context autoScroll>
+              <div mix={messageScroller.root()}>
+                <div aria-label="Messages" mix={messageScroller.viewport()}>
+                  <div mix={[messageScroller.content(), chat.transcript()]}>
+                    <ChatMessages messages={messages} status={status} />
+                  </div>
+                </div>
+                <button
+                  aria-label="Scroll to the latest message"
+                  mix={[button({ variant: 'secondary', size: 'icon-sm' }), messageScroller.toBottom()]}
+                >
+                  <ArrowDownIcon />
+                </button>
+              </div>
+            </messageScroller.Context>
+          </div>
+          <div mix={chat.composer()}>
+            <div aria-label="Suggestions" mix={suggestions()}>
+              {prompts.map((prompt) => (
+                <button key={prompt} mix={[button({ variant: 'outline', size: 'sm' }), suggestion(prompt)]}>
+                  {prompt}
+                </button>
+              ))}
+            </div>
+            <promptInput.Context>
+              <form method="post" action={action} mix={promptInput()}>
+                <div mix={inputGroup()}>
+                  <textarea
+                    name="text"
+                    aria-label="Message"
+                    placeholder="Ask the agent to change your code..."
+                    mix={[inputGroup.control(), promptInput.textarea(), chat.field()]}
+                  />
+                  <div mix={inputGroup.addon({ align: 'block-end' })}>
+                    <input type="file" name="files" multiple aria-label="Attach files" mix={promptInput.files()} />
+                    <label mix={[button({ variant: 'outline', size: 'icon-sm' }), promptInput.attach()]}>
+                      <PlusIcon />
+                    </label>
+                    <div mix={promptInput.tools()}>
+                      <button
+                        aria-label="Stop"
+                        mix={[inputGroup.button({ size: 'icon-sm', variant: 'outline' }), chat.stop()]}
+                      >
+                        <StopIcon />
+                      </button>
+                    </div>
+                    <button
+                      type="submit"
+                      aria-label="Send"
+                      mix={[
+                        inputGroup.button({ size: 'icon-sm', variant: 'default' }),
+                        promptInput.submit(),
+                        chat.send(),
+                      ]}
+                    >
+                      <ArrowUpIcon />
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </promptInput.Context>
+            <p mix={chat.notice('The agent is still answering. Stop it, or send once it ends.')} />
+          </div>
+        </div>
+      </chat.Context>
+    )
+  }
+}
+
 function Section(handle: Handle<{ id: string; title: string; description: string; children?: RemixNode }>) {
   return () => {
     let { id, title, description, children } = handle.props
@@ -263,11 +354,11 @@ export function ChatExamples(handle: Handle<{ stylesheets: string[]; script: Scr
               description="Rendered by the page, outside any client entry: a stopped reply, a streaming one, and a field that posts to /echo."
             >
               <div mix={serverOnlyStyles}>
-                <Chat
+                <ServerChat
                   messages={serverThread}
                   status="streaming"
                   action="/echo"
-                  suggestions={['Run the build before I ship it.']}
+                  prompts={['Run the build before I ship it.']}
                 />
               </div>
             </Example>

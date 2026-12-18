@@ -1,0 +1,8 @@
+{
+  "name": "chat-mixins",
+  "type": "registry:lib",
+  "title": "Chat mixins",
+  "description": "chat.Context, the chat() root and the roles that Chat exposes: a conversation's thread and field on the elements you render, with bubbling events to send a message or a suggestion and to stop the reply.",
+  "registryDependencies": ["@remixcn/ai-message-mixins", "@remixcn/aria", "@remixcn/prompt-input-mixins", "@remixcn/state", "@remixcn/styles", "@remixcn/suggestion-mixins"],
+  "files": [{ "path": "registry/lib/chat-mixins.tsx", "type": "registry:lib", "target": "@lib/chat-mixins.tsx" }]
+}
