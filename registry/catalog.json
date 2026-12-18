@@ -841,6 +841,7 @@
         "icons",
         "input",
         "native-select",
+        "navigation",
         "textarea"
       ],
       "upstreamImports": [
@@ -2003,7 +2004,7 @@
       "dependsOn": [],
       "upstreamImports": [],
       "target": "registry/lib/navigation.ts",
-      "note": "Prompt Input ships it (#1240). pending() marks a submit button or a form with data-pending and aria-busy=\"true\" while a navigation it started runs, from Remix's rmx:navigation event until its finished promise settles. Data Table's forms in the URL use it too."
+      "note": "Prompt Input ships it (#1240). pending() marks a submit button or a form with data-pending and aria-busy=\"true\" while a navigation it started runs, from Remix's rmx:navigation event until its finished promise settles. Data Table's forms in the URL and the Form recipe's submit button use it too."
     },
     {
       "name": "demo-form",
