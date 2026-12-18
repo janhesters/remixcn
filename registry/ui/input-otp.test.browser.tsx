@@ -973,6 +973,68 @@ describe('inputOTP mixins on plain elements', () => {
     assert.equal(mounted.element.hasAttribute('data-pending'), false)
   })
 
+  it("submits and resets to the server's controlled code before hydration, and hydrates without an event", async (t) => {
+    let events = recorder()
+    let within = (element: RemixNode) => (
+      <form mix={events.mix}>
+        <inputOTP.Context maxLength={6} value="123456" defaultValue="654321">
+          {element}
+          <div mix={inputOTP.slot(0)} />
+          <div mix={inputOTP.slot(5)} />
+        </inputOTP.Context>
+      </form>
+    )
+    let element = <input name="code" aria-label="Code" mix={inputOTP.input()} />
+
+    let page = document.createElement('div')
+    page.innerHTML = await serverHtml(element, within)
+    document.body.append(page)
+    let form = page.querySelector('form')!
+    let plain = page.querySelector('input')!
+    assert.equal(plain.value, '123456')
+    assert.equal(new FormData(form).get('code'), '123456', 'a form sent before hydration sends the shown code')
+    form.reset()
+    assert.equal(plain.value, '123456', 'without JavaScript, a reset keeps the rendered code')
+    page.remove()
+
+    let mounted = await mountMixins<HTMLInputElement>(t, element, { within, server: true })
+    await mounted.act(() => new Promise((resolve) => setTimeout(resolve, 10)))
+    let slotChars = () =>
+      [...mounted.container.querySelectorAll<HTMLElement>('[data-slot="input-otp-slot"]')].map(
+        (slot) => slot.dataset.char,
+      )
+
+    assert.equal(mounted.element.value, '123456')
+    assert.equal(mounted.element.hasAttribute('data-pending'), false)
+    assert.deepEqual(slotChars(), ['1', '6'])
+    assert.equal(new FormData(mounted.container.querySelector('form')!).get('code'), '123456')
+    assert.deepEqual(events.changes, [], 'hydration proposes no change')
+    assert.deepEqual(events.completes, [], 'and completes nothing')
+
+    mounted.container.querySelector('form')!.reset()
+    await mounted.act(() => new Promise((resolve) => setTimeout(resolve, 10)))
+    assert.deepEqual(events.changes, [['654321', 'reset']], 'a reset proposes the default code to its owner')
+    assert.equal(mounted.element.value, '123456', 'which the owner keeps until it renders the new value')
+    assert.deepEqual(slotChars(), ['1', '6'])
+  })
+
+  it('starts a client-rendered controlled code with its value, not a different default', async (t) => {
+    let events = recorder()
+    let mounted = await mountMixins<HTMLInputElement>(t, <input aria-label="Code" mix={inputOTP.input()} />, {
+      within: (element) => (
+        <div mix={events.mix}>
+          <inputOTP.Context maxLength={4} value="12" defaultValue="9876">
+            {element}
+          </inputOTP.Context>
+        </div>
+      ),
+    })
+    await mounted.act(() => new Promise((resolve) => setTimeout(resolve, 10)))
+
+    assert.equal(mounted.element.value, '12')
+    assert.deepEqual(events.changes, [], 'the first render proposes no change')
+  })
+
   it('announces each change with a cancelable event, and a canceled change keeps the code', async (t) => {
     let proposed: string[] = []
     let mounted = await mountMixins<HTMLInputElement>(

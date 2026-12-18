@@ -139,6 +139,18 @@ describe('inputOTP.Context', () => {
     assert.deepEqual(slotTexts(html), ['0', '1', '2', '3', '4', '5'])
   })
 
+  it('writes a controlled value into the input, not a different default, so a form sent before hydration sends what the slots show', async () => {
+    let html = await renderToString(sixSlots({ value: '123456', defaultValue: '654321', input: { name: 'code' } }))
+    let cut = await renderToString(sixSlots({ value: '12345678', defaultValue: '654321' }))
+    let empty = await renderToString(sixSlots({ value: '', defaultValue: '654321' }))
+
+    assert.equal(attributes(html, 'input').get('value'), '123456')
+    assert.deepEqual(slotTexts(html), ['1', '2', '3', '4', '5', '6'])
+    assert.equal(attributes(cut, 'input').get('value'), '123456')
+    assert.equal(attributes(empty, 'input').has('value'), false, 'an empty controlled code renders an empty input')
+    assert.deepEqual(slotTexts(empty), ['', '', '', '', '', ''])
+  })
+
   it('leaves the slots after the code empty, and shows a placeholder only while the code is empty', async () => {
     let partial = await renderToString(sixSlots({ defaultValue: '12', placeholder: '○○○○○○' }))
     let empty = await renderToString(sixSlots({ placeholder: '○○○○○○' }))

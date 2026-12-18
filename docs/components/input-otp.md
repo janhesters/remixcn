@@ -44,7 +44,7 @@ Holds the code, its selection and its focus, which the input and the slots share
 | --- | --- | --- | --- |
 | `maxLength` | `number` | | Required. How many characters the code has. Typing, pasting and autofill stop there. The input writes it as `maxlength` |
 | `value` | `string` | | The controlled code. The slots show only this value, and ask for changes with `InputOTPChangeEvent` |
-| `defaultValue` | `string` | | The starting code when the Context owns it, and the code a form reset returns to. A controlled code without one resets to its first value |
+| `defaultValue` | `string` | | The starting code when the Context owns it, and the code a form reset returns to. A controlled code without one resets to its first value. Until the input's script runs, a reset returns to the code it rendered |
 | `placeholder` | `string` | | One character per slot while the code is empty, and the input's native placeholder |
 | `mask` | `boolean \| string` | | Shows `•`, or this text, in each filled slot, and makes the input `type="password"` |
 
@@ -92,7 +92,7 @@ Listen with `onInputOTPChange((event) => …)` and `onInputOTPComplete`, in the 
 - **Input methods.** While an input method composes, the slots show its text as typed. When it commits, the text is normalized with NFKC, so full-width digits become 0 to 9, and filtered once the input method is done: in the `input` event Firefox sends after `compositionend`, or else in the next task, so the edit can't disturb the input method. A full-width digit typed without one becomes a digit at once.
 - **Leading zeroes.** The code is text, so 007123 stays 007123 in the slots, the events and the form.
 - **Forms.** The input submits under its `name`, resets to the Context's `defaultValue`, and validates natively: `required`, `minLength` and the pattern of the whole code. Browsers check `minLength` only on text the user typed or pasted. Chromium counts the component's own edits, such as a filtered paste or a committed input method's text, as a script's. So when the browser doesn't report a code shorter than `minLength`, the component does, as a custom validity error with `tooShortMessage`, and clears it once the code is long enough. A form can send itself on `InputOTPCompleteEvent` with `requestSubmit()`, which still validates.
-- **Before its script runs.** The server's slots show the starting code under the clear input, which takes the theme's focus ring. Without scripting, or when the component still doesn't run two seconds later, the input shows itself as a plain text box over the slots, so the code stays visible, editable and valid. A code typed before hydration becomes the component's.
+- **Before its script runs.** The server's slots show the starting code under the clear input, which takes the theme's focus ring. The input holds the same code, a controlled `value` too, so a form sent or reset before hydration keeps what the slots show. Without scripting, or when the component still doesn't run two seconds later, the input shows itself as a plain text box over the slots, so the code stays visible, editable and valid. A code typed before hydration becomes the component's.
 - **Forced colors.** The running input is hidden with opacity, since forced colors would paint its clear text over the first slot. The slots, their borders, the ring of the active slot and the caret stay visible.
 - **Reduced motion.** The caret stops blinking.
 - **Direction.** Slots follow the text direction: in right-to-left text the first slot is on the right. Set `dir="ltr"` on the root and the input to keep a code left to right.
@@ -106,7 +106,7 @@ Listen with `onInputOTPChange((event) => …)` and `onInputOTPComplete`, in the 
 | `OTPInput` from input-otp, with `data-slot="input-otp"` on its input | `inputOTP.Context` with your native `<input mix={inputOTP.input()}>` in your `<div mix={inputOTP.root()}>` | The box holds the data-slot most parts use; no input-otp package |
 | `containerClassName` | Your own `mix` on the root | |
 | `className` and other props on the input | Your props and `mix` on your input | |
-| `value`, `onChange`, `defaultValue` | `value` and `defaultValue` on the Context, `InputOTPChangeEvent` | `defaultValue` is also the native reset value. The change event is cancelable |
+| `value`, `onChange`, `defaultValue` | `value` and `defaultValue` on the Context, `InputOTPChangeEvent` | `defaultValue` is also the reset value once the script runs; before then the input resets to the code it rendered. The change event is cancelable |
 | `onComplete` | `InputOTPCompleteEvent` | Dispatched after the render that shows the full code, so a controlled owner has rendered it |
 | `maxLength`, `placeholder`, `inputMode="numeric"`, `autoComplete="one-time-code"` | `maxLength` and `placeholder` on the Context; the input's defaults | Without a pattern or with digits only, the keyboard is numeric; another pattern gets a text keyboard |
 | `pattern`: a typed or pasted value that doesn't match as a whole is refused | Characters the pattern refuses on their own are dropped | The ticket asks to ignore invalid pasted characters; a pattern describes one character |
