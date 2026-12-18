@@ -2,9 +2,12 @@
 // Copyright (c) 2026 Jan Hesters. MIT License.
 // Adapted from shadcn/ui (MIT, Copyright (c) 2023 shadcn).
 // License texts: https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md
-import { css, on, ref } from 'remix/component'
+import { css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
+import { disabledUntilRunning } from '#remixcn/lib/aria.ts'
+import { demoForm } from '#remixcn/lib/demo-form.ts'
+import { matchFields } from '#remixcn/lib/match-fields.tsx'
 import { visuallyHidden } from '#remixcn/lib/styles.ts'
 import { button } from '#remixcn/ui/button.tsx'
 import { card } from '#remixcn/ui/card.tsx'
@@ -31,17 +34,6 @@ const styles = {
   }),
 }
 
-/** What the browser says when the confirmation differs from the password. */
-const passwordMismatch = "Passwords don't match."
-
-/** Makes the browser refuse a confirmation that differs from the password. */
-function matchPasswords(form: HTMLFormElement | null) {
-  let password = form?.elements.namedItem('password')
-  let confirm = form?.elements.namedItem('confirm-password')
-  if (!(password instanceof HTMLInputElement) || !(confirm instanceof HTMLInputElement)) return
-  confirm.setCustomValidity(confirm.value === password.value ? '' : passwordMismatch)
-}
-
 export interface SignupFormProps {
   /**
    * Your sign-up route, such as `/signup`. The form posts its `name`,
@@ -66,18 +58,14 @@ export interface SignupFormProps {
  */
 export function SignupForm(handle: Handle<SignupFormProps>) {
   let status = ''
-  let listening = false
-  let form: HTMLFormElement | null = null
-  handle.queueTask(() => {
-    listening = true
-    matchPasswords(form)
-    void handle.update()
-  })
 
   function say(message: string) {
     status = message
     void handle.update()
   }
+
+  let demo = (data: FormData) =>
+    say(`Demo: nothing was sent. Your app would create an account for ${String(data.get('email'))} here.`)
 
   return () => {
     let { action, signInHref = '#', termsHref = '#', privacyHref = '#' } = handle.props
@@ -94,14 +82,8 @@ export function SignupForm(handle: Handle<SignupFormProps>) {
               method="post"
               action={action}
               mix={[
-                ref((node) => (form = node)),
-                on('input', (event) => matchPasswords(event.currentTarget)),
-                on('submit', (event) => {
-                  if (handle.props.action) return
-                  event.preventDefault()
-                  let email = String(new FormData(event.currentTarget).get('email'))
-                  say(`Demo: nothing was sent. Your app would create an account for ${email} here.`)
-                }),
+                demoForm({ action, onDemo: demo }),
+                matchFields({ field: 'password', confirmation: 'confirm-password' }),
               ]}
             >
               <div mix={field.group()}>
@@ -171,7 +153,7 @@ export function SignupForm(handle: Handle<SignupFormProps>) {
                   </p>
                 </div>
                 <div mix={field()}>
-                  <button type="submit" disabled={!action && !listening} mix={button()}>
+                  <button type="submit" mix={[button(), !action && disabledUntilRunning()]}>
                     Create Account
                   </button>
                   <p role="status" mix={styles.status}>

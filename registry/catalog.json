@@ -4281,10 +4281,13 @@
         "source": "https://github.com/shadcn-ui/ui/tree/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/blocks/signup-01",
         "docs": "https://ui.shadcn.com/blocks/signup#signup-01",
         "dependsOn": [
+          "aria",
           "button",
           "card",
+          "demo-form",
           "field",
           "input",
+          "match-fields",
           "styles"
         ],
         "upstreamImports": [],
@@ -4301,10 +4304,13 @@
         "source": "https://github.com/shadcn-ui/ui/tree/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/blocks/signup-02",
         "docs": "https://ui.shadcn.com/blocks/signup#signup-02",
         "dependsOn": [
+          "aria",
           "button",
+          "demo-form",
           "field",
           "icons",
           "input",
+          "match-fields",
           "styles"
         ],
         "upstreamImports": [
@@ -4325,11 +4331,14 @@
         "source": "https://github.com/shadcn-ui/ui/tree/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/blocks/signup-03",
         "docs": "https://ui.shadcn.com/blocks/signup#signup-03",
         "dependsOn": [
+          "aria",
           "button",
           "card",
+          "demo-form",
           "field",
           "icons",
           "input",
+          "match-fields",
           "styles"
         ],
         "upstreamImports": [
@@ -4350,11 +4359,14 @@
         "source": "https://github.com/shadcn-ui/ui/tree/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/blocks/signup-04",
         "docs": "https://ui.shadcn.com/blocks/signup#signup-04",
         "dependsOn": [
+          "aria",
           "button",
           "card",
+          "demo-form",
           "field",
           "icons",
           "input",
+          "match-fields",
           "styles"
         ],
         "upstreamImports": [
@@ -4374,7 +4386,9 @@
         "source": "https://github.com/shadcn-ui/ui/tree/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/blocks/signup-05",
         "docs": "https://ui.shadcn.com/blocks/signup#signup-05",
         "dependsOn": [
+          "aria",
           "button",
+          "demo-form",
           "field",
           "icons",
           "input",
