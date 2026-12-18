@@ -1,0 +1,8 @@
+{
+  "name": "match-fields",
+  "type": "registry:lib",
+  "title": "Match fields",
+  "description": "The matchFields() mixin, which makes the browser refuse a native form while a confirmation field, such as a repeated password, differs from the field it repeats.",
+  "registryDependencies": ["@remixcn/licenses"],
+  "files": [{ "path": "registry/lib/match-fields.tsx", "type": "registry:lib", "target": "@lib/match-fields.tsx" }]
+}

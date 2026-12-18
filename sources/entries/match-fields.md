@@ -1,0 +1,3 @@
+| RemixCN file | Upstream | What changed |
+| --- | --- | --- |
+| `registry/lib/match-fields.tsx` | At the shadcn/ui commit: `apps/v4/registry/bases/base/blocks/signup-01/components/signup-form.tsx`, the native form the Signup blocks serve (R-1667, #1251) | Copies no code. Upstream's form only asks to confirm the password in its help text. RemixCN's Signup 01 to 04 make the browser refuse a confirmation that differs, so `matchFields()` sets the confirmation's custom validity from the form's first render in the browser and as the reader types, with "Passwords don't match." or the caller's message, and clears only the message it set: once the fields match, when it's removed, or when it names another confirmation. |
