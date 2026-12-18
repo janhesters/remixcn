@@ -2,7 +2,7 @@
 
 A native Remix form that you install and change. shadcn's [Forms guide](https://ui.shadcn.com/docs/forms/react-hook-form) builds a form from Field with React Hook Form and Zod. RemixCN's Form recipe builds the same flows with what the browser and Remix already have: `<form method="post">`, HTML constraints, `FormData`, and an action that checks the post again on the server. It works before its script loads and with JavaScript off.
 
-- Source: `registry/examples/form.tsx`, a companion recipe to the Forms guide. Needs `registry/ui/field.tsx`, `input.tsx`, `native-select.tsx`, `textarea.tsx`, `alert.tsx` and `button.tsx`, and `registry/lib/icons.tsx`.
+- Source: `registry/examples/form.tsx`, a companion recipe to the Forms guide. Needs `registry/ui/field.tsx`, `input.tsx`, `native-select.tsx`, `textarea.tsx`, `alert.tsx` and `button.tsx`, and `registry/lib/icons.tsx` and `navigation.ts`.
 - The server side, which you write in your app: `test/fixtures/form/invoice.ts` checks a post with `remix/data-schema`, and `test/fixtures/form/server.tsx` is the route. Run them with `bun run form-examples`.
 - Upstream: shadcn/ui's [React Hook Form guide](https://ui.shadcn.com/docs/forms/react-hook-form) and its [source](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/forms/react-hook-form.mdx).
 
@@ -34,6 +34,7 @@ From a checkout of this repository, copy each file below to the same path in you
 | `registry/lib/field-wiring.tsx` | `app/ui/public/lib/field-wiring.tsx` |
 | `registry/lib/icons.tsx` | `app/ui/public/lib/icons.tsx` |
 | `registry/lib/native-select-mixin.ts` | `app/ui/public/lib/native-select-mixin.ts` |
+| `registry/lib/navigation.ts` | `app/ui/public/lib/navigation.ts` |
 | `registry/lib/state.ts` | `app/ui/public/lib/state.ts` |
 | `registry/lib/styles.ts` | `app/ui/public/lib/styles.ts` |
 | `registry/lib/theme.css` | `app/ui/public/lib/theme.css` |
@@ -94,7 +95,7 @@ The fixture keeps its invoices in memory and puts the invoice number in the redi
 ## Behavior
 
 - **Without JavaScript.** The browser checks the required fields, the email type, the minimum amount, the date and the note's length before it sends the form. The server renders a refused post with the values, `aria-invalid="true"`, the error ids in `aria-describedby`, and `autofocus` on the first field it rejected. Reset returns each field to what the server rendered. A save redirects to the page with its notice and an empty form.
-- **With JavaScript.** Remix's runtime posts the form and renders the action's answer in place, also after the redirect. The form listens for `invalid` in the capture phase and shows the browser's message in the field's `FieldError` instead of the browser's bubble. It focuses the first invalid field, or the first field the server rejected. While you type, a shown message follows the field's current problem, such as an empty email that now lacks its domain, and it clears as soon as the field is valid. Reset drops the browser's messages. After a save, the form empties itself.
+- **With JavaScript.** Remix's runtime posts the form and renders the action's answer in place, also after the redirect. The form listens for `invalid` in the capture phase and shows the browser's message in the field's `FieldError` instead of the browser's bubble. It focuses the first invalid field, or the first field the server rejected. While you type, a shown message follows the field's current problem, such as an empty email that now lacks its domain, and it clears as soon as the field is valid. Reset drops the browser's messages. After a save, the form empties itself. While a post is on its way, `pending()` from `registry/lib/navigation.ts` marks the submit button with `data-pending` and `aria-busy="true"`, until the answer renders or the post fails; it disables nothing, and the server renders neither mark.
 - **Before hydration.** What the user typed or picked stays. Remix replays an `input` event for each field edited before hydration, so the form counts those edits, and a fix typed before the script ran also clears that field's server error. A choice in the currency's Native Select stays too: since Remix 3.3, hydration keeps a select's options as the server rendered them, with the user's choice, so it doesn't jump back to its `defaultValue`.
 - **Errors.** A field error is a `FieldError`, a `role="alert"` with an icon and text, named in the control's `aria-describedby`, and the field and control are invalid together. An error for the whole form is a destructive Alert named in the form's `aria-describedby`, and no field turns invalid. A saved notice is a `role="status"` Alert.
 
@@ -119,6 +120,7 @@ Automated, in Chromium, Firefox and WebKit (`bun run test:e2e`, `test/form.test.
 - A valid post redirects, says what was saved and empties the form. A field the server rejects keeps its value and error, has focus, moves on with Tab and back with Shift+Tab, shows its focus ring, and recovers once corrected. A refused save is an alert for the whole form that marks no field invalid, and recovers.
 - Once hydrated, the browser's messages show in each field, focus moves to the first, each follows its field's current problem while you type and clears when fixed; Reset drops them.
 - Without JavaScript, the browser refuses an empty form and a bad email, the server's error and value show with focus on the field, Reset returns the server's values, and a corrected post saves.
+- While a post is held, the submit button has `data-pending` and `aria-busy="true"`, the form doesn't, and axe-core finds no violation; both marks go once the answer renders, and the server's HTML has neither.
 - Values typed before hydration stay, and a typed fix clears its server error once the script runs.
 - The page fits 320px with an error and text at 200%, and axe-core finds no WCAG 2.2 A or AA violation in both color schemes, with and without errors.
 

@@ -506,7 +506,8 @@ export const page: DocsPage = {
         <P>
           With JavaScript, Remix's runtime posts the same form, renders the action's answer in place and follows the
           redirect, so the page doesn't reload. <Code>InvoiceForm</Code> takes the answer's errors and starts empty
-          again after a save.
+          again after a save. Meanwhile, <Code>pending()</Code> from the Navigation helper marks the submit button with{' '}
+          <Code>aria-busy="true"</Code> and <Code>data-pending</Code>, which your CSS may style. It disables nothing.
         </P>
         <P>A user may edit the form before its script runs. Nothing they did is lost:</P>
         <List>

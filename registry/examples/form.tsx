@@ -6,6 +6,7 @@ import { clientEntry, css, on, ref } from 'remix/component'
 import type { Handle } from 'remix/component'
 
 import { CircleAlertIcon, CircleCheckIcon } from '#remixcn/lib/icons.tsx'
+import { pending } from '#remixcn/lib/navigation.ts'
 import { alert } from '#remixcn/ui/alert.tsx'
 import { button } from '#remixcn/ui/button.tsx'
 import { describedBy, field, FieldError, fieldErrorMessages } from '#remixcn/ui/field.tsx'
@@ -67,7 +68,9 @@ function controlsOf(form: HTMLFormElement) {
  * browser's messages in FieldError instead of the browser's bubbles, focuses
  * the first invalid field, and clears an error as soon as its field is fixed.
  * A refused save shows as an alert for the whole form and marks no field
- * invalid.
+ * invalid. While Remix's runtime sends a post, `pending()` marks the submit
+ * button with `data-pending` and `aria-busy="true"`, until the action's answer
+ * renders or the post fails.
  */
 export const InvoiceForm = clientEntry(import.meta.url, function InvoiceForm(handle: Handle<InvoiceFormProps>) {
   let serverErrors = handle.props.errors
@@ -278,7 +281,7 @@ export const InvoiceForm = clientEntry(import.meta.url, function InvoiceForm(han
           </div>
         </fieldset>
         <div mix={actionsStyles}>
-          <button type="submit" mix={button()}>
+          <button type="submit" mix={[button(), pending()]}>
             Create invoice
           </button>
           <button type="reset" mix={button({ variant: 'outline' })}>

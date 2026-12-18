@@ -1,0 +1,3 @@
+| RemixCN file | Upstream | What changed |
+| --- | --- | --- |
+| `registry/examples/form.tsx` | At the shadcn/ui commit: `apps/v4/content/docs/forms/react-hook-form.mdx`, the Forms guide, and RemixCN's own `FieldInvoiceForm` in `registry/examples/field-example.tsx` | A companion recipe, not a port: the guide's React Hook Form, Zod and toast become a native `<form method="post">` with HTML constraints, server validation in the app's action, field errors and an error for the whole form in Field and Alert, and a notice after a redirect. The submit button takes `pending()` from `registry/lib/navigation.ts` beside `button()`, so it reads as busy while Remix's runtime sends a post (#1230). |

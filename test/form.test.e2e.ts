@@ -2,7 +2,7 @@ import * as assert from 'remix/assert'
 import { createTestServer } from 'remix/node-fetch-server/test'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
-import type { BrowserContext } from 'playwright'
+import type { BrowserContext, Route } from 'playwright'
 
 import { sharedRules } from '../apps/docs/app/content/forms.tsx'
 import { findAccessibilityViolations } from './accessibility.ts'
@@ -146,6 +146,8 @@ describe('Form recipe', () => {
     )
     assert.equal(tags(html, 'form')[0]?.attributes.get('method'), 'post')
     assert.equal(tags(html, 'form')[0]?.attributes.get('action'), '/invoices')
+    let busy = tags(html).filter((tag) => tag.attributes.has('data-pending') || tag.attributes.has('aria-busy'))
+    assert.deepEqual(busy, [], 'the server renders no pending marks')
     assert.deepEqual(await checkReferences(page), [])
     assert.deepEqual(errors, [])
   })
@@ -226,6 +228,38 @@ describe('Form recipe', () => {
     await fill(page, { customer: 'Globex AG' })
     await submit(page)
     await expectSaved(page, 'INV-1001', /Globex AG/)
+  })
+
+  it('marks the submit button busy while its post is on its way, and only until the answer renders', async (t) => {
+    let { page, errors } = await open(t)
+    let held: Route[] = []
+    await page.route('**/invoices', (route) =>
+      route.request().method() === 'POST' ? void held.push(route) : route.continue(),
+    )
+    let button = form(page).getByRole('button', { name: 'Create invoice' })
+    let marks = (locator: typeof button) =>
+      locator.evaluate((element) => [element.getAttribute('data-pending'), element.getAttribute('aria-busy')])
+
+    await fill(page, { ...valid, amount: '25000' })
+    await control(page, 'amount').press('Enter')
+    await page.waitForFunction(() => document.querySelector('#invoice-form button[type="submit"][data-pending]'))
+    assert.equal(held.length, 1, 'the post is held')
+    assert.deepEqual(await marks(button), ['', 'true'])
+    assert.deepEqual(await marks(form(page)), [null, null], 'the form itself stays readable')
+    assert.deepEqual(await marks(form(page).getByRole('button', { name: 'Reset' })), [null, null])
+    assert.deepEqual(await findAccessibilityViolations(page), [])
+
+    await held[0]!.continue()
+    await expectAmountRejected(page)
+    await page.waitForFunction(() => !document.querySelector('#invoice-form [data-pending]'))
+    assert.deepEqual(await marks(button), [null, null])
+
+    await page.unroute('**/invoices')
+    await fill(page, { amount: '300' })
+    await submit(page)
+    await expectSaved(page, 'INV-1001', /Globex AG over CHF 300\.00/)
+    await page.waitForFunction(() => !document.querySelector('#invoice-form [data-pending]'))
+    assert.deepEqual(errors, [])
   })
 
   it("shows the browser's messages in FieldError once hydrated, focuses the first, clears each when fixed, and resets", async (t) => {
