@@ -35,13 +35,14 @@ function example(page: Page, title: string) {
 function states(page: Page) {
   return page
     .locator(
-      '[data-slot="trace-line"], [data-slot="trace-trigger"], [data-slot="trace-content"], [data-task-status], [data-todo-status]',
+      '[data-slot="trace-line"], [data-slot="trace-trigger"], [data-slot="trace-content"], [data-task-status], [data-todo-status], [data-slot="subagent-trigger"], [data-slot="subagent-content"], [data-subagent-status]',
     )
     .evaluateAll((nodes) =>
       nodes.map((node) =>
         [
           node.getAttribute('data-slot'),
           node.getAttribute('data-status'),
+          node.getAttribute('data-subagent-status'),
           node.getAttribute('aria-expanded'),
           node.getAttribute('hidden'),
           node.textContent?.trim().slice(0, 24),
@@ -316,6 +317,15 @@ describe('Task, Queue and Subagent examples', () => {
       assert.equal(await hidden.count(), 1)
       assert.equal(await hidden.isVisible(), false)
     }
+
+    // Open runs read in full, and a closed call's output stays in the page, hidden.
+    let runs = staticPage.locator('[data-example="Subagent states"]')
+    await runs.getByText('The cache key changed to the commit SHA three weeks ago.').waitFor()
+    let call = runs.getByRole('button', { name: /^Ran sed/ })
+    assert.equal(await call.getAttribute('aria-expanded'), 'false')
+    let output = runs.getByText('const cacheKey = process.env.COMMIT_SHA')
+    assert.equal(await output.count(), 1)
+    assert.equal(await output.isVisible(), false)
   })
 
   it('show the patterns the page renders outside a client entry in their first state, and leave them put', async (t) => {

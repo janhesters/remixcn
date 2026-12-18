@@ -1,0 +1,8 @@
+{
+  "name": "subagent-mixins",
+  "type": "registry:lib",
+  "title": "Subagent mixins",
+  "description": "The subagent() mixin and its roles that Subagent exposes: the row of a run or tool call, whose status its line takes, its trigger and its detail, with the badges of a run's model and tools, on your elements.",
+  "registryDependencies": ["@remixcn/announce", "@remixcn/badge", "@remixcn/trace-mixins"],
+  "files": [{ "path": "registry/lib/subagent-mixins.tsx", "type": "registry:lib", "target": "@lib/subagent-mixins.tsx" }]
+}

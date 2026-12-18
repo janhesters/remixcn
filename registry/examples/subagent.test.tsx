@@ -3,7 +3,8 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
 import { slots, tags, text } from '../../test/html.ts'
-import { SubagentDemo, SubagentExample, SubagentList, scriptedRun } from './subagent.tsx'
+import { trace } from '../ui/trace.tsx'
+import { SubagentDemo, SubagentDetails, SubagentExample, SubagentItems, scriptedRun } from './subagent.tsx'
 
 /** Each button's state and text, in order. */
 function buttons(html: string) {
@@ -49,11 +50,23 @@ describe('Subagent', () => {
 
   it('renders a run without details, calls or a result as a line', async () => {
     let html = await renderToString(
-      <SubagentList runs={[{ type: 'subagent', id: 'r', title: 'Running the review agent', status: 'running' }]} />,
+      <div mix={trace()}>
+        <SubagentItems steps={[{ type: 'subagent', id: 'r', title: 'Running the review agent', status: 'running' }]} />
+      </div>,
     )
 
     assert.equal(tags(html, 'button').length, 0)
     assert.ok(text(html).includes('Running the review agent (in progress)'))
+  })
+
+  it('writes one run from its roles, with its model, tool, task, call and result', async () => {
+    let html = await renderToString(<SubagentDetails />)
+
+    assert.deepEqual(buttons(html), [{ expanded: 'true', name: 'Ran the review agent 21s' }])
+    assert.equal(slots(html, 'badge').length, 2)
+    for (let part of ['Check the cache change', 'Read scripts/optimize-images.ts', 'The new key only changes']) {
+      assert.ok(text(html).includes(part), part)
+    }
   })
 
   it('plays the script with the same IDs, and cancels the running call and the run when stopped', () => {

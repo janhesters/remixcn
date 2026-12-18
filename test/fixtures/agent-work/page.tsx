@@ -8,7 +8,7 @@ import { ImportMap } from 'remix/component/server'
 import type { ImportMapData } from 'remix/component/server'
 
 import { QueueDemo, QueueExample, QueueSections, queue } from '../../../registry/examples/queue.tsx'
-import { SubagentDemo, SubagentExample, SubagentList } from '../../../registry/examples/subagent.tsx'
+import { SubagentDemo, SubagentDetails, SubagentExample, SubagentItems } from '../../../registry/examples/subagent.tsx'
 import type { SubagentRun } from '../../../registry/examples/subagent.tsx'
 import { task, TaskDemo, TaskExample, TaskItems, TaskLine } from '../../../registry/examples/task.tsx'
 import type { TaskData } from '../../../registry/examples/task.tsx'
@@ -285,7 +285,9 @@ function ServerOnly() {
           running
         />
       </div>
-      <SubagentList runs={serverRuns} />
+      <div mix={trace()}>
+        <SubagentItems steps={serverRuns} />
+      </div>
     </>
   )
 }
@@ -336,6 +338,9 @@ export function AgentWorkExamples(handle: Handle<{ stylesheets: string[]; script
             </Example>
             <Example title="Subagent demo" description="Its calls arrive one by one, then its report.">
               <SubagentDemo />
+            </Example>
+            <Example title="Subagent details" description="One run, each element and its roles written out.">
+              <SubagentDetails />
             </Example>
           </div>
         </Section>

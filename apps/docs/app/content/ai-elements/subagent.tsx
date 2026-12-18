@@ -1,27 +1,52 @@
 import * as examples from '../../../../../registry/examples/subagent.tsx'
 import { componentPage } from '../../component-page.tsx'
-import { Code, List, P } from '../../ui.tsx'
+import { A, Code, List, P } from '../../ui.tsx'
+
+/** A complete client entry, which test/cli.test.ts compiles and renders in a clean app. */
+export const usage = `// npx shadcn@latest add @remixcn/subagent installs it in your components directory.
+import { clientEntry } from 'remix/component'
+import type { Handle } from 'remix/component'
+
+import { SubagentItems } from '#remixcn/components/subagent.tsx'
+import type { SubagentRun } from '#remixcn/components/subagent.tsx'
+import { trace } from '#remixcn/ui/trace.tsx'
+
+export const Runs = clientEntry(import.meta.url, function Runs(handle: Handle<{ runs: SubagentRun[] }>) {
+  return () => (
+    <div mix={trace({ announce: true })}>
+      <SubagentItems steps={handle.props.runs} />
+    </div>
+  )
+})`
 
 export const page = componentPage({
   name: 'subagent',
-  keywords: ['agent', 'nested', 'tool calls', 'run', 'delegate', 'trace', 'ai'],
-  usage: `// npx shadcn@latest add @remixcn/subagent installs it in your components directory.
-import { SubagentList } from '#remixcn/components/subagent.tsx'
-
-// Inside your client entry, rendered again as the run streams:
-<SubagentList runs={runs} announce />`,
+  keywords: ['agent', 'nested', 'tool calls', 'run', 'delegate', 'trace', 'mixin', 'ai'],
+  usage,
   usageNotes: () => (
-    <P>
-      The runs an agent hands to other agents, each with its model, tools, task, tool calls and result. A run's{' '}
-      <Code>steps</Code> hold its tool calls and nested runs in order. With the AI SDK, a run's ID is its tool call's{' '}
-      <Code>toolCallId</Code>.
-    </P>
+    <>
+      <P>
+        You render the <A to="docs/components/trace/">Trace</A> list, and <Code>SubagentItems</Code> fills it with the
+        runs an agent hands to other agents. A run's <Code>steps</Code> hold its tool calls and nested runs in order.
+        With the AI SDK, a run's ID is its tool call's <Code>toolCallId</Code>.
+      </P>
+      <P>
+        Or write a row yourself, as Details below does: <Code>{'subagent({ status })'}</Code> on the row gives its line
+        the status, and <Code>subagent.trigger()</Code> and <Code>subagent.content()</Code> go beside{' '}
+        <A to="docs/components/collapsible/">Collapsible</A>'s trigger and panel. Its <Code>collapsible.Context</Code>{' '}
+        takes <Code>open</Code> or <Code>defaultOpen</Code>.
+      </P>
+      <P>
+        Each open and close is an <Code>onCollapsibleChange()</Code> event that bubbles to your list, and that you may
+        cancel. <Code>subagentId(event)</Code> names the run it's about.
+      </P>
+    </>
   ),
   examples: {
     module: examples,
     alignStart: true,
-    only: ['SubagentDemo', 'SubagentExample'],
-    titles: { SubagentDemo: 'Demo', SubagentExample: 'Each state' },
+    only: ['SubagentDemo', 'SubagentExample', 'SubagentDetails'],
+    titles: { SubagentDemo: 'Demo', SubagentExample: 'Each state', SubagentDetails: 'Details' },
   },
   keyboard: [
     ['Tab', 'Reaches each run and each tool call with output.'],
@@ -35,14 +60,14 @@ import { SubagentList } from '#remixcn/components/subagent.tsx'
       </li>
       <li>
         Running shimmers and says “(in progress)”, failed turns red and says “(failed)”, and the icon repeats it. With{' '}
-        <Code>announce</Code>, screen readers hear each change of status.
+        <Code>{'trace({ announce: true })'}</Code> around the rows, screen readers hear each change of status.
       </li>
     </List>
   ),
   withoutJavaScript: () => (
     <P>
-      The server renders each run in its first state. The triggers are native buttons that do nothing until your entry
-      runs.
+      The server renders each run in its first state, open, with a closed call's output hidden in the page. The triggers
+      are native buttons that do nothing until your entry runs.
     </P>
   ),
   edgeCases: () => (

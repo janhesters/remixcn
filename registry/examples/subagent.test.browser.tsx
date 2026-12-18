@@ -4,7 +4,9 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
-import { SubagentList } from './subagent.tsx'
+import { onCollapsibleChange } from '../ui/collapsible.tsx'
+import { trace } from '../ui/trace.tsx'
+import { subagentId, SubagentItems } from './subagent.tsx'
 import type { SubagentRun } from './subagent.tsx'
 
 function mount(t: TestContext, node: RemixNode) {
@@ -60,9 +62,14 @@ const review: SubagentRun = {
   result: 'Looks good.',
 }
 
-function setup(t: TestContext, first: SubagentRun[], announce = false) {
+function setup(t: TestContext, first: SubagentRun[], { announce = false, veto = '' } = {}) {
   let show: (runs: SubagentRun[]) => void = () => {}
   let changes: string[] = []
+  let listen = onCollapsibleChange((event) => {
+    let id = subagentId(event)
+    changes.push(`${id}:${event.open}`)
+    if (id === veto) event.preventDefault()
+  })
 
   function Owner(handle: Handle) {
     let runs = first
@@ -71,7 +78,9 @@ function setup(t: TestContext, first: SubagentRun[], announce = false) {
       void handle.update()
     }
     return () => (
-      <SubagentList runs={runs} announce={announce} onOpenChange={(open, id) => changes.push(`${id}:${open}`)} />
+      <div mix={[trace({ announce }), listen]}>
+        <SubagentItems steps={runs} />
+      </div>
     )
   }
 
@@ -134,6 +143,34 @@ describe('Subagent in the browser', () => {
     assert.equal(block?.textContent, 'Missing script')
   })
 
+  it('names the run an event that bubbles is about, not a call, and keeps a run open when the event is canceled', async (t) => {
+    let { container, act, changes } = setup(
+      t,
+      [research([{ type: 'tool', id: 'grep', title: 'Ran grep', status: 'done', output: 'cacheKey' }, history])],
+      { veto: 'history' },
+    )
+
+    await act(() => trigger(container, 'Running the history agent').click())
+    await act(() => trigger(container, 'Ran grep').click())
+    await settle(act)
+
+    assert.equal(expanded(container, 'Running the history agent'), 'true')
+    assert.equal(expanded(container, 'Ran grep'), 'true')
+    assert.deepEqual(changes, ['history:false', 'undefined:true'])
+  })
+
+  it("keeps the reader's choice while a run has nothing to open for a moment", async (t) => {
+    let { container, act, show } = setup(t, [review])
+    await act(() => trigger(container, 'Ran the review agent').click())
+    await settle(act)
+
+    await show([{ ...review, title: 'Running the review agent', status: 'running', result: undefined }])
+    assert.equal(container.querySelectorAll('button').length, 0)
+
+    await show([review])
+    assert.equal(expanded(container, 'Ran the review agent'), 'false')
+  })
+
   it('announces a call or a run that becomes a row as its status changes, once, and keeps quiet when only its output arrives', async (t) => {
     let lint: SubagentRun = { type: 'subagent', id: 'lint', title: 'Running the lint agent', status: 'running' }
     let { container, act, show } = setup(
@@ -146,7 +183,7 @@ describe('Subagent in the browser', () => {
           lint,
         ]),
       ],
-      true,
+      { announce: true },
     )
     let region = container.querySelector('[data-slot="trace-announcer"]')
 
