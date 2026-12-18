@@ -77,9 +77,10 @@ export const page = componentPage({
   ),
   withoutJavaScript: () => (
     <P>
-      The server's slots show the starting code under the input. Without scripting, or when the component still doesn't
-      run two seconds later, the input shows itself as a plain text box, so the code stays visible, editable and valid.
-      A code typed before hydration becomes the component's.
+      The server's slots show the starting code under the input, which holds the same code, so a form sends it before
+      hydration too. Without scripting, or when the component still doesn't run two seconds later, the input shows
+      itself as a plain text box, so the code stays visible, editable and valid. A code typed before hydration becomes
+      the component's.
     </P>
   ),
 })

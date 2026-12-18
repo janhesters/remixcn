@@ -111,6 +111,7 @@ export interface InputOTPContextProps {
   /**
    * The starting code when the Context owns it, and the code a form reset
    * returns to. A controlled code without one resets to its first value.
+   * Until the input's script runs, a reset returns to the code it rendered.
    */
   defaultValue?: string
   /** One character per slot while the code is empty, and the input's native placeholder. */
@@ -152,7 +153,7 @@ export interface InputOTPState {
 type Selection = [number | null, number | null]
 
 interface InputOTPInternals extends InputOTPState {
-  /** The code the input renders as its default value, which a form reset returns to. */
+  /** The code a form reset returns to once the input's mixin runs. */
   readonly resetValue: string | undefined
   /** The slots, each with its index. */
   readonly slotParts: Registry<number>
@@ -565,6 +566,11 @@ const inputRole = createMixin<HTMLInputElement, [options: InputOTPInputOptions]>
   let editing: InputOTPChangeReason | undefined
   // The custom validity message checkLength set, if any.
   let lengthError: string | undefined
+  // The code the input first renders as its native value: the Context's
+  // current code, controlled or not, so the server's input submits what its
+  // slots show. It stays, so no later render moves the browser's reset value,
+  // and once the mixin runs a reset returns to the Context's reset value.
+  let rendered: string | undefined
   // Whether a password manager's badge was found, whether the room beside
   // the slots is free for it, and the searches a focus started.
   let badge = false
@@ -1044,12 +1050,12 @@ const inputRole = createMixin<HTMLInputElement, [options: InputOTPInputOptions]>
     handle.queueTask(running ? afterRender : start)
 
     let max = otp.maxLength
-    let reset = otp.resetValue
+    rendered ??= otp.value
     let keyboard = pattern === undefined || pattern === REGEXP_ONLY_DIGITS ? 'numeric' : 'text'
     // A browser-owned attribute stays out of the props when unset, since an undefined prop removes it on every render.
     let owned = {
       ...(otp.mask ? { type: 'password' } : {}),
-      ...(reset !== undefined ? { defaultValue: reset } : {}),
+      ...(rendered !== '' ? { defaultValue: rendered } : {}),
       ...(otp.placeholder !== undefined ? { placeholder: otp.placeholder } : {}),
     } as Props<'input'>
 
