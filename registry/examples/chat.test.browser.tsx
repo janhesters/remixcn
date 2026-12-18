@@ -1,14 +1,15 @@
-import type { Handle, RemixNode } from 'remix/component'
+import type { Handle } from 'remix/component'
 import { render } from 'remix/component/test'
+import type { RemixNode } from 'remix/component'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
-import { ModelMenu } from '../../test/model-menu.tsx'
-import { exampleProviders } from './model-selector.tsx'
-import type { PromptInputMessage } from './prompt-input.tsx'
-import { Chat, ChatDemo } from './chat.tsx'
-import type { ChatMessage, ChatProps, ChatStatus } from './chat.tsx'
+import { messageScroller } from '../ui/message-scroller.tsx'
+import { onAiMessageRate, onAiMessageRetry } from './ai-message.tsx'
+import type { AiMessageRating } from './ai-message.tsx'
+import { chat, ChatDemo, ChatMessages } from './chat.tsx'
+import type { ChatMessage, ChatStatus } from './chat.tsx'
 
 function mount(t: TestContext, node: RemixNode) {
   let container = document.createElement('div')
@@ -44,10 +45,6 @@ function button(root: ParentNode, name: string) {
   return found
 }
 
-function maybeButton(root: ParentNode, name: string) {
-  return [...root.querySelectorAll('button')].find((node) => node.getAttribute('aria-label') === name)
-}
-
 function field(root: ParentNode) {
   let textarea = root.querySelector('textarea')
   assert.ok(textarea, 'no field')
@@ -60,14 +57,6 @@ function type(textarea: HTMLTextAreaElement, value: string) {
   textarea.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertText', data: value }))
 }
 
-function pick(root: ParentNode, names: string[]) {
-  let input = root.querySelector<HTMLInputElement>('input[type="file"]')!
-  let transfer = new DataTransfer()
-  for (let name of names) transfer.items.add(new File([name], name, { type: 'text/plain' }))
-  input.files = transfer.files
-  input.dispatchEvent(new Event('change', { bubbles: true }))
-}
-
 function enter(target: Element) {
   target.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }))
 }
@@ -76,15 +65,14 @@ interface Control {
   set: (change: { messages?: ChatMessage[]; status?: ChatStatus }) => Promise<void>
 }
 
-/** An owner that holds the messages and the status, as an app does with the AI SDK's useChat. */
+interface Heard {
+  retried: string[]
+  rated: Array<[AiMessageRating | null, string]>
+}
+
+/** An owner that holds the messages and the status, as an app does with the AI SDK's useChat, and renders the turns in a transcript. */
 function Owner(
-  handle: Handle<{
-    messages: ChatMessage[]
-    status?: ChatStatus
-    props?: Partial<ChatProps>
-    control: (api: Control) => void
-    children?: RemixNode
-  }>,
+  handle: Handle<{ messages: ChatMessage[]; status?: ChatStatus; heard: Heard; control: (api: Control) => void }>,
 ) {
   let messages = handle.props.messages
   let status = handle.props.status ?? 'ready'
@@ -96,11 +84,32 @@ function Owner(
     },
   })
 
-  return () => (
-    <Chat messages={messages} status={status} {...handle.props.props}>
-      {handle.props.children}
-    </Chat>
-  )
+  return () => {
+    let { heard } = handle.props
+    return (
+      <chat.Context status={status}>
+        <div
+          mix={[
+            chat(),
+            onAiMessageRetry((event) => void heard.retried.push(event.messageId)),
+            onAiMessageRate((event) => void heard.rated.push([event.rating, event.messageId])),
+          ]}
+        >
+          <div mix={chat.thread()}>
+            <messageScroller.Context autoScroll>
+              <div mix={messageScroller.root()}>
+                <div aria-label="Messages" mix={messageScroller.viewport()}>
+                  <div mix={[messageScroller.content(), chat.transcript()]}>
+                    <ChatMessages messages={messages} status={status} />
+                  </div>
+                </div>
+              </div>
+            </messageScroller.Context>
+          </div>
+        </div>
+      </chat.Context>
+    )
+  }
 }
 
 const thread: ChatMessage[] = [
@@ -110,165 +119,21 @@ const thread: ChatMessage[] = [
 
 async function setup(
   t: TestContext,
-  {
-    messages = thread,
-    status,
-    props,
-    children,
-  }: { messages?: ChatMessage[]; status?: ChatStatus; props?: Partial<ChatProps>; children?: RemixNode } = {},
+  { messages = thread, status }: { messages?: ChatMessage[]; status?: ChatStatus } = {},
 ) {
-  let sent: PromptInputMessage[] = []
+  let heard: Heard = { retried: [], rated: [] }
   let control: Control | undefined
-  let result = mount(
-    t,
-    <Owner
-      messages={messages}
-      status={status}
-      props={{ onSend: (message) => void sent.push(message), ...props }}
-      control={(api) => (control = api)}
-    >
-      {children}
-    </Owner>,
-  )
+  let result = mount(t, <Owner messages={messages} status={status} heard={heard} control={(api) => (control = api)} />)
   await wait()
   assert.ok(control)
-  return { root: result.container, sent, control }
+  return { root: result.container, heard, control }
 }
 
-describe('Chat', () => {
-  it('sends the typed text and the attached files through onSend, and empties the field', async (t) => {
-    let { root, sent } = await setup(t)
-
-    pick(root, ['notes.txt'])
-    type(field(root), 'Summarize the notes')
-    await wait()
-    enter(field(root))
-    await wait()
-
-    assert.equal(sent.length, 1)
-    assert.equal(sent[0]?.text, 'Summarize the notes')
-    assert.deepEqual(
-      sent[0]?.files.map((file) => file.name),
-      ['notes.txt'],
-    )
-    assert.equal(field(root).value, '')
-  })
-
-  it('sends nothing while the agent answers, keeps the text, and says why', async (t) => {
-    let { root, sent, control } = await setup(t, { status: 'streaming' })
-
-    type(field(root), 'One more thing')
-    await wait()
-    assert.equal(button(root, 'Send').disabled, true, 'Send waits while the agent answers')
-    enter(field(root))
-    await wait()
-
-    assert.equal(sent.length, 0)
-    assert.equal(field(root).value, 'One more thing')
-    assert.equal(
-      root.querySelector('[data-slot="chat-notice"]')?.textContent,
-      'The agent is still answering. Stop it, or send once it ends.',
-    )
-
-    await control.set({ status: 'ready' })
-    assert.equal(root.querySelector('[data-slot="chat-notice"]')?.textContent, '')
-    assert.equal(button(root, 'Send').disabled, false)
-    enter(field(root))
-    await wait()
-    assert.deepEqual(
-      sent.map((message) => message.text),
-      ['One more thing'],
-    )
-  })
-
-  it("sends a picked suggestion alone, with the field's controls but not its text or files, and focuses the field", async (t) => {
-    let { root, sent } = await setup(t, {
-      props: { suggestions: ['Fix the build', 'Add tests'] },
-      children: <ModelMenu providers={exampleProviders} name="model" defaultValue="claude-sonnet-4-5" />,
-    })
-
-    pick(root, ['draft.txt'])
-    type(field(root), 'A draft I keep')
-    await wait()
-    button(root, 'Add tests').click()
-    await wait()
-
-    assert.equal(sent.length, 1)
-    assert.equal(sent[0]?.text, 'Add tests')
-    assert.deepEqual(sent[0]?.files, [])
-    assert.equal(sent[0]?.formData.get('text'), 'Add tests')
-    assert.equal(sent[0]?.formData.get('model'), 'claude-sonnet-4-5')
-    assert.equal(sent[0]?.formData.has('files'), false)
-    assert.equal(field(root).value, 'A draft I keep')
-    assert.equal(document.activeElement, field(root))
-  })
-
-  it('keeps the suggestions focusable but inert while the agent answers', async (t) => {
-    let { root, sent } = await setup(t, { status: 'submitted', props: { suggestions: ['Fix the build'] } })
-    let suggestion = button(root, 'Fix the build')
-
-    suggestion.focus()
-    suggestion.click()
-    await wait()
-
-    assert.equal(sent.length, 0)
-    assert.equal(document.activeElement, suggestion)
-    assert.equal(suggestion.getAttribute('aria-disabled'), 'true')
-  })
-
-  it('puts a question back in the field with Edit, ready to send, with the caret at its end', async (t) => {
-    let edits: string[] = []
-    let { root } = await setup(t, { props: { onEdit: (edit) => void edits.push(edit.messageId) } })
-
-    button(root.querySelector('[data-message-id="q1"]')!, 'Edit').click()
-    await wait()
-
-    let textarea = field(root)
-    assert.equal(textarea.value, 'Where is the theme set up?')
-    assert.equal(document.activeElement, textarea)
-    assert.equal(textarea.selectionStart, textarea.value.length)
-    assert.equal(button(root, 'Send').disabled, false)
-    assert.deepEqual(edits, ['q1'])
-  })
-
-  it('shows Stop while the agent answers, calls onStop, and hands the focus to the field', async (t) => {
-    let stops = 0
-    let { root, control } = await setup(t, {
-      status: 'streaming',
-      props: {
-        onStop: () => {
-          stops++
-          void control.set({ status: 'ready' })
-        },
-      },
-    })
-
-    let stop = button(root, 'Stop')
-    stop.focus()
-    stop.click()
-    await wait()
-
-    assert.equal(stops, 1)
-    assert.equal(maybeButton(root, 'Stop'), undefined)
-    assert.equal(document.activeElement, field(root))
-  })
-
-  it('hands the focus from Stop to the field when the reply ends on its own', async (t) => {
-    let { root, control } = await setup(t, { status: 'streaming', props: { onStop: () => {} } })
-
-    button(root, 'Stop').focus()
-    await control.set({ status: 'ready' })
-    await wait()
-
-    assert.equal(maybeButton(root, 'Stop'), undefined)
-    assert.equal(document.activeElement, field(root))
-  })
-
+describe('ChatMessages', () => {
   it("keeps a streaming reply's row and its focus as chunks arrive, and marks only it busy", async (t) => {
     let { root, control } = await setup(t, {
       messages: [...thread, { id: 'q2', role: 'user', text: 'And the colors?' }],
       status: 'submitted',
-      props: { onRetry: () => {}, onRate: () => {} },
     })
 
     assert.ok(root.querySelector('[data-slot="chat-pending"]'))
@@ -305,15 +170,13 @@ describe('Chat', () => {
   })
 
   it("keeps an older reply's Retry focusable but inert while another reply streams", async (t) => {
-    let retried: string[] = []
-    let { root, control } = await setup(t, {
+    let { root, control, heard } = await setup(t, {
       messages: [
         ...thread,
         { id: 'q2', role: 'user', text: 'And the colors?' },
         { id: 'r2', role: 'assistant', text: 'They are' },
       ],
       status: 'streaming',
-      props: { onRetry: (id) => void retried.push(id) },
     })
 
     let older = button(root.querySelector('[data-message-id="r1"]')!, 'Retry')
@@ -321,22 +184,20 @@ describe('Chat', () => {
     older.click()
     await wait()
 
-    assert.deepEqual(retried, [])
+    assert.deepEqual(heard.retried, [])
     assert.equal(document.activeElement, older)
     assert.equal(older.getAttribute('aria-disabled'), 'true')
 
     await control.set({ status: 'ready' })
     older.click()
     await wait()
-    assert.deepEqual(retried, ['r1'])
+    assert.deepEqual(heard.retried, ['r1'])
   })
 
   it('keeps a rating on its reply while that reply and the next one change their text', async (t) => {
-    let rated: Array<[string | null, string]> = []
     let question: ChatMessage = { id: 'q2', role: 'user', text: 'And the colors?' }
-    let { root, control } = await setup(t, {
-      props: { onRate: (rating, id) => void rated.push([rating, id]), onRetry: () => {} },
-    })
+    let { root, control, heard } = await setup(t)
+    let rated = heard.rated
     let reply = () => root.querySelector('[data-slot="message-scroller-item"][data-message-id="r1"]')!
     let row = reply()
 
@@ -373,18 +234,20 @@ describe('Chat', () => {
     assert.deepEqual(rated, [['up', 'r1']])
   })
 
-  it('shows the empty conversation until the first message, then the transcript', async (t) => {
-    let { root, control } = await setup(t, { messages: [] })
+  it('offers only Retry on a stopped reply without text, since it has nothing to copy or rate, and marks it Stopped', async (t) => {
+    let { root } = await setup(t, {
+      messages: [
+        { id: 'q1', role: 'user', text: 'Fix the build' },
+        { id: 'r1', role: 'assistant', text: '', stopped: true, rating: 'up' },
+      ],
+    })
+    let reply = root.querySelector('[data-slot="message-scroller-item"][data-message-id="r1"]')!
 
-    assert.ok(root.querySelector('[data-slot="empty"]'))
-    assert.equal(root.querySelector('[data-slot="message-scroller"]'), null)
-
-    await control.set({ messages: [{ id: 'q1', role: 'user', text: 'Hello' }], status: 'submitted' })
-    await wait()
-
-    assert.equal(root.querySelector('[data-slot="empty"]'), null)
-    assert.ok(root.querySelector('[data-message-id="q1"]'))
-    assert.ok(root.querySelector('[data-slot="chat-pending"]'))
+    assert.deepEqual(
+      [...reply.querySelectorAll('button')].map((node) => node.getAttribute('aria-label')),
+      ['Retry'],
+    )
+    assert.equal(reply.querySelector('[data-slot="chat-stopped"]')?.textContent, 'Stopped')
   })
 })
 

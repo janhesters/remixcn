@@ -29,6 +29,7 @@ import { after, before, describe, it } from 'remix/test'
 import { chartCategories } from '../apps/docs/app/charts.ts'
 import { categoryCommand, chartPath, copiedChart } from '../apps/docs/app/content/charts.tsx'
 import { usage as messageUsage } from '../apps/docs/app/content/ai-elements/ai-message.tsx'
+import { usage as chatUsage } from '../apps/docs/app/content/ai-elements/chat.tsx'
 import { usage as checkpointUsage } from '../apps/docs/app/content/ai-elements/checkpoint.tsx'
 import { usage as confirmationUsage } from '../apps/docs/app/content/ai-elements/confirmation.tsx'
 import { usage as chainOfThoughtUsage } from '../apps/docs/app/content/ai-elements/chain-of-thought.tsx'
@@ -1627,6 +1628,7 @@ describe('the packed remixcn executable', () => {
           'components/ui/attachment.tsx',
           'components/ui/empty.tsx',
           'lib/empty-mixins.ts',
+          'lib/chat-mixins.tsx',
           'components/ui/input-group.tsx',
           'components/ui/spinner.tsx',
         ]) {
@@ -1644,26 +1646,38 @@ describe('the packed remixcn executable', () => {
             "import { renderToString } from 'remix/component/server'",
             '',
             "import { ChatDemo } from '../ui/public/components/chat.tsx'",
+            "import { Conversation } from '../ui/public/conversation.tsx'",
             '',
             'process.stdout.write(',
             '  await renderToString(',
             '    <main>',
             '      <ChatDemo />',
             "      <ChatDemo messages={[{ id: 'q', role: 'user', text: 'Ship <it>' }]} title=\"Saved\" />",
+            "      <Conversation messages={[{ id: 'u', role: 'user', text: 'Usage <here>' }]} />",
             '    </main>,',
             '  ),',
             ')',
             '',
           ].join('\n'),
         )
+        // The page's and the guide's usage, whose roles and events must typecheck.
+        assert.equal(guideUsage('chat'), withoutInstallNote(chatUsage))
+        writeFileSync(join(app, 'app/ui/public/conversation.tsx'), installedUsage(chatUsage))
         typecheck(app)
 
         let rendered = await runNode(['--import', 'remix/node-tsx', 'app/actions/render.tsx'], app)
         assert.equal(rendered.status, 0, rendered.stderr)
-        for (let text of ['What should we build?', 'Add a dark mode toggle to the settings page.', 'Ship &lt;it&gt;']) {
+        for (let text of [
+          'What should we build?',
+          'Add a dark mode toggle to the settings page.',
+          'Ship &lt;it&gt;',
+          'Usage &lt;here&gt;',
+        ]) {
           assert.ok(rendered.stdout.includes(text), text)
         }
         assert.match(rendered.stdout, /data-message-id="q"/)
+        assert.match(rendered.stdout, /<form[^>]*action="\/chat"/)
+        assert.match(rendered.stdout, /data-slot="chat-notice"/)
 
         let assets = createAssetServer({
           basePath: '/assets',

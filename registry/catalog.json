@@ -3073,6 +3073,24 @@
       "note": "Holds suggestions() and suggestion(), which Suggestion exposes: a row that scrolls sideways and fades the end with more to show, and a button that carries a prompt and announces SuggestionSelectEvent, or submits it with its form, with scrollableEdges()."
     },
     {
+      "name": "chat-mixins",
+      "title": "Chat mixins",
+      "kind": "helper",
+      "batch": 8,
+      "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/chat.mdx",
+      "dependsOn": [
+        "ai-message-mixins",
+        "aria",
+        "prompt-input-mixins",
+        "state",
+        "styles",
+        "suggestion-mixins"
+      ],
+      "upstreamImports": [],
+      "target": "registry/lib/chat-mixins.tsx",
+      "note": "Holds chat() and its roles, which Chat exposes: the root that turns Prompt Input's sends and Suggestion's picks into ChatSendEvent while the agent doesn't answer, the Context with the status, Stop with ChatStopEvent, Send, the field Edit fills, and the looks of the thread, the turns, the files and the notes on the elements you render."
+    },
+    {
       "name": "chain-of-thought-mixins",
       "title": "Chain of Thought mixins",
       "kind": "helper",
@@ -3607,6 +3625,7 @@
       "docs": "https://ui.shadcn.com/docs/ai-elements/base/chat",
       "example": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/chat-demo.tsx",
       "dependsOn": [
+        "chat-mixins",
         "message-scroller",
         "attachment",
         "bubble",
@@ -3620,8 +3639,7 @@
         "model-selector",
         "prompt-input",
         "suggestion",
-        "icons",
-        "styles"
+        "icons"
       ],
       "upstreamImports": [
         "ai",
