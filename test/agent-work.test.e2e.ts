@@ -308,6 +308,10 @@ describe('Task, Queue and Subagent examples', () => {
       .locator('[data-example="Server only"]')
       .getByRole('button', { name: 'Read the build log (failed)', exact: true })
       .waitFor()
+    await staticPage
+      .locator('[data-example="Server only"]')
+      .getByRole('button', { name: 'Researcher (failed)', exact: true })
+      .waitFor()
 
     // A closed task's steps and a closed section's todos are in the server's page, hidden.
     for (let hidden of [
@@ -339,6 +343,7 @@ describe('Task, Queue and Subagent examples', () => {
     await serverOnly.getByText('Add the sitemap (in progress)').waitFor()
     // A trigger that holds only its title ends its name with its status.
     await serverOnly.getByRole('button', { name: 'Read the build log (failed)', exact: true }).waitFor()
+    await serverOnly.getByRole('button', { name: 'Researcher (failed)', exact: true }).waitFor()
   })
 
   it("pass axe's WCAG 2.2 A and AA rules in both color schemes, with rows open", async (t) => {

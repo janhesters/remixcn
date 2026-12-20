@@ -43,12 +43,29 @@ function look({ status }: SubagentOptions): MixInput<HTMLElement> {
 export interface SubagentTriggerOptions {
   /**
    * Where the run stands, for a trigger that holds only its text, in no
-   * `subagent()` row. It turns red once it failed, and a change is announced.
+   * `subagent()` row. Its name then ends with the status words, such as
+   * " (failed)", also in the server's HTML. It turns red once it failed, and
+   * a change is announced.
    */
   status?: SubagentStatus
 }
 
-const triggerRule = css({ '&[data-subagent-status="error"]': { color: 'var(--destructive)' } })
+// A trigger with its own status ends its name with the words, as the
+// alternative text of its chevron's content, a zero-width space, as Task's
+// does. A trigger that holds a line with its own words keeps only those, and
+// an aria-label you give it still names it instead.
+const triggerRule = css({
+  '&[data-subagent-status="error"]': { color: 'var(--destructive)' },
+  ...Object.fromEntries(
+    subagentStatuses
+      .map((status) => [status, subagentStatusWords(status)] as const)
+      .filter(([, words]) => words)
+      .map(([status, words]) => [
+        `&[data-subagent-status="${status}"]:not(:has([data-slot="trace-status"]))::after`,
+        { content: `"\\200B" / ${JSON.stringify(words)}` },
+      ]),
+  ),
+})
 
 const triggerMixin = createMixin<HTMLButtonElement, [options: SubagentTriggerOptions]>((handle) => {
   let rendered = false

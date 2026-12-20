@@ -122,6 +122,12 @@ const shots: Shot[] = [
     clip: '[aria-labelledby="subagent"]',
   },
   {
+    name: 'server-only-light',
+    width: desktop,
+    colorScheme: 'light',
+    clip: '[data-example="Server only"]',
+  },
+  {
     name: 'right-to-left-dark',
     width: desktop,
     colorScheme: 'dark',
