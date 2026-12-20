@@ -39,6 +39,22 @@ export function rewriteAssetUrls(text: string, prefix: string, urls: ReadonlyMap
 // A static or dynamic import of a relative path, as the asset server writes them: `from "./x.ts"`, `import "./x.ts"` or `import("./x.ts")`.
 const relativeImport = /(\bfrom\s*|\bimport\s*\(?\s*)(["'])(\.{1,2}\/[^"'\n]+)\2/g
 
+// A dynamic import of a relative path: `import("./x.ts")`.
+const relativeDynamicImport = /\bimport\s*\(\s*(["'])(\.{1,2}\/[^"'\n]+)\1\s*\)/g
+
+/**
+ * The asset URLs under `prefix` that the module at `moduleUrl` loads with a
+ * relative dynamic import, such as a module the site's browser entry loads
+ * only for a page that needs it. The asset server lists only static imports
+ * as a module's preloads, so a build follows these on its own.
+ */
+export function findDynamicImports(code: string, moduleUrl: string, prefix: string): string[] {
+  let urls = [...code.matchAll(relativeDynamicImport)]
+    .map(([, , specifier]) => new URL(specifier!, new URL(moduleUrl, 'http://localhost')).pathname)
+    .filter((url) => url.startsWith(prefix))
+  return [...new Set(urls)]
+}
+
 /**
  * Renames the relative imports of the module at `moduleUrl` that point at a
  * renamed asset. The asset server keeps relative imports as they were
