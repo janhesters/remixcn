@@ -20,9 +20,11 @@ import type { TestContext } from 'remix/test'
 
 import { encodePreset, parsePresetCode, updatePreset, defaultPreset } from '../packages/cli/src/preset.ts'
 import type { PresetConfig, PresetField } from '../packages/cli/src/preset.ts'
+import { contrastRatio } from '../scripts/color.ts'
 import { href } from '../apps/docs/app/site.ts'
 import { findAccessibilityViolations } from './accessibility.ts'
 import { createHold } from './held-entry.ts'
+import { paintColors, toRgba } from './paint.ts'
 import { home, hydrated, isFocused, open, useSiteBuild } from './site.ts'
 import type { Page } from './site.ts'
 
@@ -480,6 +482,52 @@ describe('the Create editor', () => {
       'the docs replace the editor, not the frame',
     )
     assert.deepEqual(problems, [])
+  })
+
+  it('paints the style sample’s Read the docs link at 4.5:1 or more on the card and the page under Dark Blue', async (t) => {
+    // Regression: the link painted at about 2.7:1 on its card in the dark Blue preset; https://github.com/janhesters/remixcn/issues/1026
+    let { page } = await openEditor(t, `${create}?preset=${encodePreset(blue)}`, { colorScheme: 'dark' })
+    await frame(page).getByRole('link', { name: 'Read the docs' }).waitFor()
+
+    let [link] = await paintColors(frame(page), '[data-create-sample] a[data-variant="link"]')
+    let [card] = await paintColors(frame(page), '[data-create-sample] [data-slot="card"]')
+    let [body] = await paintColors(frame(page), 'body')
+    assert.ok(link && card && body, 'the sample has its link, its card and the page')
+    for (let [surface, painted] of [
+      ['card', card],
+      ['page', body],
+    ] as const) {
+      let ratio = contrastRatio(toRgba(link.text), toRgba(painted.background))
+      assert.ok(ratio >= 4.5, `the link on the ${surface}: ${ratio.toFixed(2)}:1`)
+    }
+  })
+
+  it('paints the style sample’s Create project button’s text at 4.5:1 or more at rest and on hover under Dark Blue', async (t) => {
+    // Regression: its text read 4.53:1 at rest but 3.30:1 on the translucent hover fill over the card; https://github.com/janhesters/remixcn/pull/1419
+    let { page } = await openEditor(t, `${create}?preset=${encodePreset(blue)}`, { colorScheme: 'dark' })
+    let button = frame(page).getByRole('button', { name: 'Create project' })
+    await button.waitFor()
+    let selector = '[data-create-sample] button[data-variant="default"]'
+    let settled = () =>
+      button.evaluate((node) =>
+        Promise.all(node.ownerDocument.getAnimations().map((animation) => animation.finished.catch(() => undefined))),
+      )
+
+    let [rest] = await paintColors(frame(page), selector)
+    assert.ok(rest, 'the sample has its filled button')
+    await button.hover()
+    await settled()
+    let [hovered] = await paintColors(frame(page), selector)
+    assert.ok(hovered, 'the hovered button')
+    assert.notDeepEqual(hovered.background, rest.background, 'the hover fill shows')
+
+    for (let [state, painted] of [
+      ['at rest', rest],
+      ['on hover', hovered],
+    ] as const) {
+      let ratio = contrastRatio(toRgba(painted.text), toRgba(painted.background))
+      assert.ok(ratio >= 4.5, `the button’s text ${state}: ${ratio.toFixed(2)}:1`)
+    }
   })
 
   it('passes shortcuts pressed in the frame on, and ignores messages from anywhere but the editor', async (t) => {

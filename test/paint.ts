@@ -1,10 +1,10 @@
 // Measures colors as the browser paints them, for contrast checks in
 // end-to-end tests: a canvas resolves every color syntax, translucent
 // backgrounds and all, to sRGB bytes.
-import type { Page } from 'playwright'
+import type { FrameLocator, Page } from 'playwright'
 
 /** Paints each element's background and text on a canvas, as the browser composites them, and returns sRGB bytes. */
-export function paintColors(page: Page, selector: string) {
+export function paintColors(page: Page | FrameLocator, selector: string) {
   return page.locator(selector).evaluateAll((elements) => {
     let canvas = document.createElement('canvas')
     canvas.width = canvas.height = 1
