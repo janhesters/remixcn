@@ -182,12 +182,12 @@ const radioRule = css(
     // Forced colors paint every background with the canvas, so the ring is
     // the border in the text color, checked or not, grayed while disabled,
     // and indicator() draws the dot as a border in the text color. WebKit
-    // keeps an author's border color there, so the checked ring names the
-    // system color itself.
+    // keeps an author's colors there, so the checked radio names the system
+    // colors itself, and its dot stays clear of the primary fill.
     {
       '@media (forced-colors: active)': {
         borderColor: 'CanvasText',
-        '&:checked': { borderColor: 'CanvasText' },
+        '&:checked': { backgroundColor: 'Canvas', borderColor: 'CanvasText' },
         '&:disabled': { borderColor: 'GrayText' },
         '&[data-locked]': { borderColor: 'CanvasText' },
       },
