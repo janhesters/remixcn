@@ -7,7 +7,7 @@
 // stylesheet, and its style picks the grid's width and gap and the cards'
 // own differences, such as square bars under Lyra and Sera. A link or a
 // form stays on the page.
-import { clientEntry, css, ref } from 'remix/component'
+import { clientEntry, css, on, ref } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 
 import { defaultPreset, styleOptions } from '../../../../packages/cli/src/preset.ts'
@@ -113,28 +113,20 @@ function Cell(handle: Handle<{ name: string; children?: RemixNode }>) {
   )
 }
 
-/**
- * Keeps the demo on the page: a link the cards leave to the browser and any
- * form submit stay here, so the frame never navigates or sends anything.
- */
-function stayOnPage(root: HTMLElement, signal: AbortSignal) {
-  root.addEventListener(
-    'click',
-    (event) => {
-      if (event.defaultPrevented) return
-      let link = event.target instanceof Element ? event.target.closest('a[href]') : null
-      if (link) event.preventDefault()
-    },
-    { signal },
-  )
-  root.addEventListener('submit', (event) => event.preventDefault(), { signal })
-}
+/** Keeps a link the cards leave to the browser on the page, so the frame never navigates. */
+const keepLinks = on<HTMLElement>('click', (event) => {
+  if (event.defaultPrevented) return
+  let link = event.target instanceof Element ? event.target.closest('a[href]') : null
+  if (link) event.preventDefault()
+})
+
+/** Keeps any form submit on the page, so the frame never sends anything. */
+const keepSubmits = on<HTMLElement>('submit', (event) => event.preventDefault())
 
 export const DefaultCanvas = clientEntry(import.meta.url, function DefaultCanvas(handle: Handle<{ today: CivilDate }>) {
   let style: PresetStyle = defaultPreset.style
 
-  let follow = ref((node, signal) => {
-    stayOnPage(node as HTMLElement, signal)
+  let follow = ref((_node, signal) => {
     style = shownStyle()
     void handle.update()
     window.addEventListener(
@@ -150,7 +142,7 @@ export const DefaultCanvas = clientEntry(import.meta.url, function DefaultCanvas
   return () => {
     let { today } = handle.props
     return (
-      <div data-create-canvas-01="" data-style={style} mix={[styles.shell, follow]}>
+      <div data-create-canvas-01="" data-style={style} mix={[styles.shell, keepLinks, keepSubmits, follow]}>
         <h1 mix={styles.heading}>Canvas 01</h1>
         <div mix={styles.row}>
           <div data-slot="capture-target" mix={styles.grid}>

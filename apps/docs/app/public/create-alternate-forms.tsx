@@ -161,7 +161,6 @@ const countries = [
 /** A shipping address with a state and a country to choose, Save as default, Cancel and Save Address. */
 export const ShippingAddress = clientEntry(import.meta.url, function ShippingAddress(handle: Handle) {
   let message = ''
-  let form: HTMLFormElement | undefined
 
   return () => {
     let id = handle.id
@@ -176,7 +175,6 @@ export const ShippingAddress = clientEntry(import.meta.url, function ShippingAdd
             id={`${id}-form`}
             method={keptOnCard}
             mix={[
-              ref((node) => void (form = node as HTMLFormElement)),
               keepSubmit(
                 (form) => {
                   let data = new FormData(form)
@@ -298,7 +296,7 @@ export const ShippingAddress = clientEntry(import.meta.url, function ShippingAdd
           <Status message={message} />
         </div>
         <div mix={card.footer()}>
-          <button mix={[button({ variant: 'outline', size: 'sm' }), on<HTMLElement>('click', () => form?.reset())]}>
+          <button type="reset" form={`${id}-form`} mix={button({ variant: 'outline', size: 'sm' })}>
             Cancel
           </button>
           <button type="submit" form={`${id}-form`} mix={[button({ size: 'sm' }), styles.pushEnd]}>

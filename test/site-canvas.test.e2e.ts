@@ -2,6 +2,7 @@
 // as GitHub Pages serves it: its 33 cards under each of the eight styles, the
 // grid that Lyra and Mira make narrower, the editor's style picker reaching
 // the frame, focus through its menus, select and combobox, its live controls,
+// the links its cards leave to the browser,
 // a phone's width without scrolling the page sideways, and axe-core in both
 // themes. test/site.ts holds the build and the helpers.
 import * as assert from 'remix/assert'
@@ -192,6 +193,23 @@ describe('Canvas 01', () => {
     assert.match((await payments.getByRole('status').textContent()) ?? '', /Direct Debits opens its own page/)
     await payments.getByRole('link', { name: 'Home' }).click()
     assert.equal(page.url(), start, 'a link stays on the page, hash and all')
+    assert.deepEqual(problems, [])
+    assert.deepEqual(departures, [])
+  })
+
+  it('keeps the links its cards leave to the browser on the page, without a hash', async (t) => {
+    let { page, problems, departures } = await open(t, canvas, { width: 3100 })
+    let start = page.url()
+    for (let [name, link] of [
+      ['index-investing', 'Over time'],
+      ['account-access', 'Forgot?'],
+      ['account-access', /Danger Zone/],
+    ] as const) {
+      let target = card(page, name).getByRole('link', { name: link })
+      await target.scrollIntoViewIfNeeded()
+      await target.click()
+      assert.equal(page.url(), start, `${String(link)} stays on the page`)
+    }
     assert.deepEqual(problems, [])
     assert.deepEqual(departures, [])
   })
