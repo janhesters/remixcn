@@ -150,7 +150,7 @@ const sections = {
   components: { id: 'components', title: 'Components' },
   install: { id: 'install', title: 'Install one' },
   machine: { id: 'for-tools', title: 'For tools' },
-  scope: { id: 'what-isnt-here', title: "What isn't here" },
+  scope: { id: 'what-isnt-here', title: 'Related components and blocks' },
 }
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -249,7 +249,10 @@ export const page: DocsPage = {
             <A to="docs/ai-elements/">pages of their own</A>. The base <A to="docs/components/message/">Message</A> is
             here, and AI Elements' Message installs as <Code>ai-message</Code>.
           </li>
-          <li>shadcn's Blocks, whole pages built from the components, aren't part of RemixCN.</li>
+          <li>
+            Blocks, whole pages built from these components, such as a dashboard or a login page, are in the{' '}
+            <A to="blocks/">Blocks</A> gallery, each with the command that installs it.
+          </li>
         </List>
       </Section>
     </>
