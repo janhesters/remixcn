@@ -3,32 +3,61 @@ import { readFileSync } from 'node:fs'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { contrastRatio, parseColor } from './color.ts'
+import { contrastRatio, parseColor, readOklch } from './color.ts'
 import type { Rgba } from './color.ts'
 import { baseColorOptions, defaultPreset, menuAccentOptions, stylePresets, themesForBaseColor } from './preset.ts'
 import type { PresetConfig } from './preset.ts'
-import { contrastRules, resolvePreset, shadcnTokens } from './preset-theme.ts'
+import {
+  contrastRules,
+  earlierPresetStyleSheets,
+  presetStyleSheet,
+  resolvePreset,
+  shadcnTokens,
+  surfaceLayers,
+  surfaceName,
+} from './preset-theme.ts'
 
 const shadcn = JSON.parse(readFileSync(new URL('../../../test/fixtures/presets/shadcn.json', import.meta.url), 'utf8'))
 const schemes = ['light', 'dark'] as const
 
-/** Contrast in the 8-bit sRGB a browser paints, each channel rounded to the nearest byte, as Chromium paints them. */
-function paintedRatio(color: string, surface: string) {
-  let bytes = ({ r, g, b }: Rgba): Rgba => ({
-    r: Math.round(r * 255) / 255,
-    g: Math.round(g * 255) / 255,
-    b: Math.round(b * 255) / 255,
-    alpha: 1,
-  })
-  let [top, bottom] = [parseColor(color), bytes(parseColor(surface))]
-  let blended = {
-    r: top.r * top.alpha + bottom.r * (1 - top.alpha),
-    g: top.g * top.alpha + bottom.g * (1 - top.alpha),
-    b: top.b * top.alpha + bottom.b * (1 - top.alpha),
-    alpha: 1,
+type Layers = { color: string; opacity: number }[]
+
+const layersOf = (surface: string | Layers): Layers =>
+  typeof surface === 'string' ? [{ color: surface, opacity: 1 }] : surface
+
+/** A surface's layers composited bottom first, the bottom one opaque, each rounded to the nearest byte when `bytes` asks, as Chromium paints them. */
+function composite(surface: string | Layers, bytes: (color: Rgba) => Rgba = (color) => color): Rgba {
+  let layers = layersOf(surface)
+  let painted: Rgba = { r: 0, g: 0, b: 0, alpha: 1 }
+  for (let [index, { color, opacity }] of layers.entries()) {
+    let top = parseColor(color)
+    let alpha = index === 0 ? 1 : top.alpha * opacity
+    painted = bytes({
+      r: top.r * alpha + painted.r * (1 - alpha),
+      g: top.g * alpha + painted.g * (1 - alpha),
+      b: top.b * alpha + painted.b * (1 - alpha),
+      alpha: 1,
+    })
   }
-  return contrastRatio(bytes(blended), bottom)
+  return painted
 }
+
+const toBytes = ({ r, g, b }: Rgba): Rgba => ({
+  r: Math.round(r * 255) / 255,
+  g: Math.round(g * 255) / 255,
+  b: Math.round(b * 255) / 255,
+  alpha: 1,
+})
+
+/** Contrast in the 8-bit sRGB a browser paints, each layer rounded to the nearest byte, as Chromium paints them. */
+function paintedRatio(color: string, surface: string | Layers) {
+  let layers = layersOf(surface)
+  return contrastRatio(composite([...layers, { color, opacity: 1 }], toBytes), composite(layers, toBytes))
+}
+
+/** Contrast of the exact colors, a translucent surface composited first. */
+const exactRatio = (color: string, surface: string | Layers) =>
+  contrastRatio(composite([...layersOf(surface), { color, opacity: 1 }]), composite(surface))
 
 /** Every base gray with every theme it offers, with either menu accent: each palette a preset can resolve. */
 function* palettes(): Generator<PresetConfig> {
@@ -72,10 +101,10 @@ describe('preset themes', () => {
         let tokens = resolved.tokens[scheme]
         for (let { token, against, minimum } of contrastRules) {
           for (let surface of against) {
-            let exact = contrastRatio(parseColor(tokens[token]), parseColor(tokens[surface]))
-            let painted = paintedRatio(tokens[token], tokens[surface])
-            let ratio = Math.min(exact, painted)
-            assert.ok(ratio >= minimum, `${JSON.stringify(config)} ${scheme} --${token} on --${surface}: ${ratio}`)
+            let layers = surfaceLayers(tokens, surface)
+            let ratio = Math.min(exactRatio(tokens[token], layers), paintedRatio(tokens[token], layers))
+            let on = surfaceName(surface)
+            assert.ok(ratio >= minimum, `${JSON.stringify(config)} ${scheme} --${token} on ${on}: ${ratio}`)
           }
         }
 
@@ -99,6 +128,62 @@ describe('preset themes', () => {
     let { tokens } = resolvePreset({ ...defaultPreset, theme: 'cyan', chartColor: 'cyan' })
     let ratio = paintedRatio(tokens.light['sidebar-primary-foreground'], tokens.light['sidebar-primary'])
     assert.ok(ratio >= 4.5, `${ratio}`)
+  })
+
+  it("paints Button's and Badge's link text at 4.5:1 or more on the page and on cards, and keeps filled primary controls readable at rest and on hover", () => {
+    // Regression: Dark Blue's link text painted at 2.62:1 on cards and 3.00:1 on the page; https://github.com/janhesters/remixcn/issues/1026
+    let upstream = shadcnTokens({ ...defaultPreset, theme: 'blue', chartColor: 'blue' }).dark
+    assert.ok(paintedRatio(upstream.primary, upstream.card) < 3)
+
+    let blue = 0
+    for (let config of palettes()) {
+      let { tokens } = resolvePreset(config)
+      for (let scheme of schemes) {
+        let { primary, background, card, 'primary-foreground': foreground } = tokens[scheme]
+        let hover = (surface: string): Layers => [
+          { color: surface, opacity: 1 },
+          { color: primary, opacity: 0.8 },
+        ]
+        let pairs: [string, string, string | Layers][] = [
+          ['--primary on --background', primary, background],
+          ['--primary on --card', primary, card],
+          ['--primary-foreground on --primary', foreground, primary],
+          ['--primary-foreground on the hover fill on --background', foreground, hover(background)],
+          ['--primary-foreground on the hover fill on --card', foreground, hover(card)],
+        ]
+        for (let [pair, color, surface] of pairs) {
+          let ratio = paintedRatio(color, surface)
+          assert.ok(
+            ratio >= 4.5,
+            `${config.baseColor}/${config.theme} ${config.menuAccent} ${scheme} ${pair}: ${ratio}`,
+          )
+        }
+        if (config.theme === 'blue' && scheme === 'dark') blue++
+      }
+    }
+    assert.equal(blue, 2 * 7)
+  })
+
+  it('keeps a filled control’s text on its side, light or dark, where a darker or lighter primary allows it', () => {
+    // Regression: Dark Blue's filled button text read 3.30:1 on its hover fill after the primary turned lighter; https://github.com/janhesters/remixcn/pull/1419
+    let light = resolvePreset({ ...defaultPreset, theme: 'amber', chartColor: 'amber' }).tokens.light
+    assert.ok(readOklch(light['primary-foreground']).l > 0.9, light['primary-foreground'])
+
+    let dark = resolvePreset({ ...defaultPreset, theme: 'blue', chartColor: 'blue' }).tokens.dark
+    assert.ok(readOklch(dark['primary-foreground']).l < 0.2, dark['primary-foreground'])
+  })
+
+  it('recognizes the preset.css an earlier contract wrote, so an install still replaces its own output', () => {
+    let config: PresetConfig = { ...defaultPreset, theme: 'blue', chartColor: 'blue' }
+    let resolved = resolvePreset(config)
+    let earlier = earlierPresetStyleSheets(resolved)
+
+    assert.ok(!presetStyleSheet(resolved).includes('oklch(0.492 0.199 265.638)'))
+    assert.ok(earlier[0]!.startsWith('@layer base {'))
+    assert.ok(earlier.every((sheet) => sheet.includes('oklch(0.492 0.199 265.638)')))
+    let unchanged = earlierPresetStyleSheets(resolvePreset(defaultPreset))
+    assert.equal(unchanged.length, 1, 'a preset the change leaves alone has only its unlayered sheet')
+    assert.ok(unchanged[0]!.startsWith(':root {'))
   })
 
   it("changes the default preset's tokens only where RemixCN's theme already does", () => {

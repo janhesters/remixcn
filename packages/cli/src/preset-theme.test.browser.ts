@@ -3,7 +3,9 @@ import { describe, it } from 'remix/test'
 
 import { contrastRatio } from './color.ts'
 import { baseColorOptions, defaultPreset, menuAccentOptions, themesForBaseColor } from './preset.ts'
-import { contrastRules, presetStyleSheet, resolvePreset } from './preset-theme.ts'
+import { contrastRules, presetStyleSheet, resolvePreset, surfaceLayers, surfaceName } from './preset-theme.ts'
+
+type Layers = { color: string; opacity: number }[]
 
 /** Paints a color over a surface on a canvas, as the browser composites it, and returns both as sRGB bytes. */
 function painter() {
@@ -21,9 +23,13 @@ function painter() {
     return { r: r / 255, g: g / 255, b: b / 255, alpha: 1 }
   }
 
-  return (color: string, surface: string) => {
+  return (color: string, surface: string | Layers) => {
     context.clearRect(0, 0, 1, 1)
-    paint(surface)
+    for (let layer of typeof surface === 'string' ? [{ color: surface, opacity: 1 }] : surface) {
+      context.globalAlpha = layer.opacity
+      paint(layer.color)
+    }
+    context.globalAlpha = 1
     let background = read()
     paint(color)
     return contrastRatio(read(), background)
@@ -43,9 +49,11 @@ describe('preset themes as the browser paints them', () => {
           for (let scheme of ['light', 'dark'] as const) {
             for (let { token, against, minimum } of contrastRules) {
               for (let surface of against) {
-                let ratio = measure(tokens[scheme][token], tokens[scheme][surface])
+                let ratio = measure(tokens[scheme][token], surfaceLayers(tokens[scheme], surface))
                 if (ratio < minimum)
-                  misses.push(`${baseColor}/${theme} ${menuAccent} ${scheme} --${token} on --${surface}: ${ratio}`)
+                  misses.push(
+                    `${baseColor}/${theme} ${menuAccent} ${scheme} --${token} on ${surfaceName(surface)}: ${ratio}`,
+                  )
                 checked++
               }
             }
@@ -54,8 +62,41 @@ describe('preset themes as the browser paints them', () => {
       }
     }
 
-    assert.deepEqual(misses, [])
+    assert.equal(misses.slice(0, 8).join(' | ') + ` (${misses.length})`, ' (0)')
     assert.ok(checked > 10_000, `${checked} pairs`)
+  })
+
+  it("paints Dark Blue's link text at 4.5:1 or more on the page and on cards on every base gray, and its filled controls' text at rest and on hover", () => {
+    // Regression: Dark Blue's link text painted at 2.62:1 on cards and 3.00:1 on the page; https://github.com/janhesters/remixcn/issues/1026
+    let measure = painter()
+    let misses: string[] = []
+    let checked = 0
+
+    for (let { value: baseColor } of baseColorOptions) {
+      for (let { value: menuAccent } of menuAccentOptions) {
+        let dark = resolvePreset({ ...defaultPreset, baseColor, theme: 'blue', chartColor: 'blue', menuAccent }).tokens
+          .dark
+        let hover = (surface: string): Layers => [
+          { color: dark[surface], opacity: 1 },
+          { color: dark.primary, opacity: 0.8 },
+        ]
+        let pairs: [string, string, string | Layers][] = [
+          ['--primary on --background', dark.primary, dark.background],
+          ['--primary on --card', dark.primary, dark.card],
+          ['--primary-foreground on --primary', dark['primary-foreground'], dark.primary],
+          ['--primary-foreground on the hover fill on --background', dark['primary-foreground'], hover('background')],
+          ['--primary-foreground on the hover fill on --card', dark['primary-foreground'], hover('card')],
+        ]
+        for (let [pair, color, surface] of pairs) {
+          let ratio = measure(color, surface)
+          if (ratio < 4.5) misses.push(`${baseColor} ${menuAccent} ${pair}: ${ratio}`)
+          checked++
+        }
+      }
+    }
+
+    assert.equal(misses.slice(0, 8).join(' | ') + ` (${misses.length})`, ' (0)')
+    assert.equal(checked, 7 * 2 * 5)
   })
 
   it('paints the Cyan sidebar primary text at 4.5:1 or more', () => {
