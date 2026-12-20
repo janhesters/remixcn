@@ -8,12 +8,22 @@
 // preview page does, while the editor's setting keeps single-key shortcuts
 // on. It draws the components' own icons, such as Select's
 // chevron, in the preset's icon library too, as an installed app does.
-import { clientEntry, ref } from 'remix/component'
+//
+// The entry owns the frame's preset: it renders the preset's stylesheet into
+// the head, names the preset on the document's root, which the popups the
+// components portal to the body and the style rules of create-assets.css and
+// the canvases read, and publishes it to the canvas's entries through
+// `framePreset`.
+import { clientEntry, Portal, ref } from 'remix/component'
+import type { Handle } from 'remix/component'
 
 import { parsePresetSearchParams } from '../../../../packages/cli/src/preset.ts'
 import type { PresetConfig } from '../../../../packages/cli/src/preset.ts'
 import { resolvePreset } from '../../../../packages/cli/src/preset-theme.ts'
+import type { ResolvedPreset } from '../../../../packages/cli/src/preset-theme.ts'
 import { followComponentIcons } from './create-component-icons.ts'
+import { createPresetChannel } from './create-preset.ts'
+import type { PresetSource } from './create-preset.ts'
 import {
   commandMessage,
   isEditableTarget,
@@ -24,10 +34,10 @@ import {
   shortcutCommand,
 } from './create-state.ts'
 
-/** Dispatched on the window each time the frame shows a preset, with the preset as its detail. */
-export const presetAppliedType = 'remixcn-create:preset'
+const channel = createPresetChannel()
 
-const styleId = 'remixcn-create-preset'
+/** The preset this frame shows, which only the frame's `CreateCanvas` publishes, once its stylesheet is in the head. */
+export const framePreset: PresetSource = channel.source
 
 /** The preset a query names, such as `?preset=b0`, if it names one the parser reads. */
 function presetOf(search: string): PresetConfig | undefined {
@@ -46,31 +56,34 @@ function editorSearch(): string {
   }
 }
 
-/** Shows a preset in this document: its tokens and fonts as a stylesheet, and its code, style and icon library on the root. */
-export function applyPreset(config: PresetConfig) {
-  let resolved = resolvePreset(config)
-  let style = document.getElementById(styleId)
-  if (!style) {
-    style = document.createElement('style')
-    style.id = styleId
-    document.head.append(style)
-  }
-  style.textContent = presetStyleSheet(resolved)
+/** Names the preset on the document's root, which no entry renders. */
+function nameOnRoot(config: PresetConfig, resolved: ResolvedPreset) {
   let root = document.documentElement
   root.dataset.preset = resolved.code
   root.dataset.presetStyle = config.style
   root.dataset.presetIconLibrary = config.iconLibrary
-  window.dispatchEvent(new CustomEvent(presetAppliedType, { detail: config }))
 }
 
 /** Whether a dialog or a menu is open in this document, which keeps the editor's single-key shortcuts from it. */
 const overlayOpen = () => document.querySelector('dialog[open], [popover]:popover-open') !== null
 
-export const CreateCanvas = clientEntry(import.meta.url, function CreateCanvas() {
+export const CreateCanvas = clientEntry(import.meta.url, function CreateCanvas(handle: Handle) {
+  let shown: { config: PresetConfig; resolved: ResolvedPreset } | undefined
+
+  function show(config: PresetConfig) {
+    shown = { config, resolved: resolvePreset(config) }
+    void handle.update()
+    handle.queueTask(() => {
+      if (!shown || shown.config !== config) return
+      nameOnRoot(config, shown.resolved)
+      channel.publish(config)
+    })
+  }
+
   let listen = ref((_node, signal) => {
     followComponentIcons(document.body, signal)
     let initial = presetOf(window.location.search) ?? presetOf(editorSearch())
-    if (initial) applyPreset(initial)
+    if (initial) show(initial)
 
     let editor = window.parent === window ? undefined : window.parent
     if (!editor) return
@@ -82,7 +95,7 @@ export const CreateCanvas = clientEntry(import.meta.url, function CreateCanvas()
       (event) => {
         if (event.origin !== window.location.origin || event.source !== editor) return
         let config = readPresetMessage(event.data)
-        if (config) applyPreset(config)
+        if (config) show(config)
         let shortcuts = readShortcutsMessage(event.data)
         if (shortcuts !== undefined) {
           characterKeys = shortcuts
@@ -112,5 +125,13 @@ export const CreateCanvas = clientEntry(import.meta.url, function CreateCanvas()
     editor.postMessage(readyMessage(), window.location.origin)
   })
 
-  return () => <span hidden data-create-canvas="" mix={listen} />
+  return () => (
+    <span hidden data-create-canvas="" mix={listen}>
+      {shown && (
+        <Portal container={document.head}>
+          <style data-create-preset={shown.resolved.code}>{presetStyleSheet(shown.resolved)}</style>
+        </Portal>
+      )}
+    </span>
+  )
 })
