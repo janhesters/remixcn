@@ -709,6 +709,16 @@ function definedState(state: Partial<DataTableState> | undefined): Partial<DataT
 const plainClick = (event: MouseEvent) =>
   event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey
 
+/**
+ * Whether Remix can take a form's navigation in place in the element's window, as its runtime checks: the
+ * Navigation API with `NavigateEvent.prototype.sourceElement`. Without it, a submit loads a new document.
+ */
+function interceptsNavigation(element: Element) {
+  let view = element.ownerDocument.defaultView as (Window & typeof globalThis) | null
+  if (!view?.navigation || typeof view.NavigateEvent !== 'function') return false
+  return 'sourceElement' in view.NavigateEvent.prototype
+}
+
 /** The state a form carries along as hidden fields, without the ones its own controls send. */
 function searchFields(params: URLSearchParams, ...sent: string[]) {
   return [...params]
@@ -980,7 +990,8 @@ export function DataTable<Row>(handle: Handle<DataTableProps<Row>>) {
         {filterColumn || columnsMenu || toolbar ? (
           <div data-slot="data-table-toolbar" mix={styles.toolbar}>
             {filterColumn && url ? (
-              // Enter sends the filter without JavaScript; once Remix runs, each change does, in place of the last.
+              // Enter sends the filter natively. Once Remix runs and can take the navigation in place, each change sends
+              // it too, in place of the last; where it can't, that would load a document per keystroke, so only Enter does.
               <form
                 method="get"
                 action={url.action || undefined}
@@ -999,7 +1010,7 @@ export function DataTable<Row>(handle: Handle<DataTableProps<Row>>) {
                     input(),
                     on('input', (event) => {
                       typed = event.currentTarget.value
-                      event.currentTarget.form?.requestSubmit()
+                      if (interceptsNavigation(event.currentTarget)) event.currentTarget.form?.requestSubmit()
                       void handle.update()
                     }),
                   ]}

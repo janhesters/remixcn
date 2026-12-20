@@ -5,8 +5,9 @@
 // the paged table at 320px with text at 200%, the page a browser without
 // JavaScript shows on page 2, and the Columns, row actions and With Actions
 // menus open, also with a copy the clipboard refused, and /payments, whose
-// table keeps its state in the URL, with and without JavaScript. Run
-// `bun run capture:table-examples`.
+// table keeps its state in the URL, with and without JavaScript, and its
+// filter typed into and sent with Enter where Remix can't take navigations in
+// place. Run `bun run capture:table-examples`.
 import { mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
@@ -26,6 +27,8 @@ interface Shot {
   javaScript?: boolean
   // A clipboard that refuses every write, as a browser that doesn't allow it.
   refuseClipboard?: boolean
+  // No window.navigation, as a browser where Remix can't take a navigation in place.
+  withoutInterception?: boolean
   path?: string
   // Capture only this section or example, after an optional interaction.
   section?: string
@@ -225,6 +228,45 @@ const shots: Shot[] = [
     },
   },
   {
+    name: 'in-the-url-typed-light',
+    width: desktop,
+    colorScheme: 'light',
+    path: '/payments?sort=amount&page=2&size=5',
+    async prepare(page) {
+      await page.getByRole('searchbox', { name: 'Filter emails' }).focus()
+      await page.keyboard.type('customer1')
+      await page.waitForURL(/\?q=customer1&sort=amount&size=5$/)
+      await page.locator('table:not([aria-busy])').waitFor()
+    },
+  },
+  {
+    name: 'in-the-url-without-interception-typed-light',
+    width: desktop,
+    colorScheme: 'light',
+    withoutInterception: true,
+    path: '/payments?sort=amount&page=2&size=5',
+    async prepare(page) {
+      await page.getByRole('searchbox', { name: 'Filter emails' }).focus()
+      await page.keyboard.type('customer1')
+      await page.waitForLoadState('load')
+    },
+  },
+  {
+    name: 'in-the-url-without-interception-enter-light',
+    width: desktop,
+    colorScheme: 'light',
+    withoutInterception: true,
+    path: '/payments?sort=amount&page=2&size=5',
+    async prepare(page) {
+      await page.getByRole('searchbox', { name: 'Filter emails' }).focus()
+      await page.keyboard.type('customer1')
+      await page.keyboard.press('Enter')
+      await page.waitForURL(/\?q=customer1&sort=amount&size=5$/)
+      await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+      await page.getByRole('searchbox', { name: 'Filter emails' }).focus()
+    },
+  },
+  {
     name: 'in-the-url-narrow-dark',
     width: narrow,
     colorScheme: 'dark',
@@ -262,6 +304,11 @@ try {
           value: { writeText: () => Promise.reject(new DOMException('Write permission denied.', 'NotAllowedError')) },
         })
       })
+    }
+    if (shot.withoutInterception) {
+      await page.addInitScript(() =>
+        Object.defineProperty(window, 'navigation', { configurable: true, value: undefined }),
+      )
     }
     await page.goto(new URL(shot.path ?? '/', server.baseUrl).href)
     if (javaScript) await page.locator('html[data-ready]').waitFor({ state: 'attached' })
