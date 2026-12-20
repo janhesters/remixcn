@@ -252,7 +252,7 @@ describe('the built registry', () => {
       mkdirSync(join(app, 'app/actions/public'), { recursive: true })
       writeFileSync(
         join(app, 'app/actions/public/save-button.tsx'),
-        'import { Button } from \'../../ui/public/components/ui/button.tsx\'\n\nexport function SaveButton() {\n  return () => <Button label="Save" variant="outline" />\n}\n',
+        "import { button } from '../../ui/public/components/ui/button.tsx'\n\nexport function SaveButton() {\n  return () => (\n    <button type=\"button\" mix={button({ variant: 'outline' })}>\n      Save\n    </button>\n  )\n}\n",
       )
       let result = typecheck(app)
       assert.equal(result.status, 0, result.stdout + result.stderr)
