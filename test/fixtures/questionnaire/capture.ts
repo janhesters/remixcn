@@ -4,8 +4,11 @@
 // can't go on, an async check that refused an answer, a submit that waits,
 // a submit that failed, keyboard focus on a checked choice in forced colors,
 // a theme panel with text at 200%, right-to-left text, the page without
-// JavaScript, and the questionnaire in a dialog. Run
-// `bun run capture:questionnaire-examples`.
+// JavaScript, and the questionnaire in a dialog, and with the browser's own
+// checks: a refused email, a choice and an email that replace each other,
+// and a skip of the last question. Run
+// `bun run capture:questionnaire-examples`, or name the shots that start
+// with a prefix, such as `-- native-validation`.
 import { mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
@@ -27,6 +30,8 @@ interface Shot {
   clip?: string
   // Capture the page from the top of one element to the top of another, or to the end.
   part?: { from: string; to?: string }
+  // The page to open, the examples by default.
+  path?: string
   prepare?: (page: Page) => Promise<void>
 }
 
@@ -36,6 +41,9 @@ const narrow = 390
 const parts = [{ from: 'body', to: '#checks' }, { from: '#checks', to: '#composition' }, { from: '#composition' }]
 
 const example = (page: Page, id: string) => page.locator(`[data-example="${id}"]`)
+const nativeValidation = (page: Page) => example(page, 'native-validation')
+const settled = (page: Page) =>
+  page.evaluate(() => new Promise((done) => requestAnimationFrame(() => setTimeout(done))))
 
 const shots: Shot[] = [
   { name: 'desktop-light', width: desktop, colorScheme: 'light' },
@@ -134,6 +142,60 @@ const shots: Shot[] = [
       await dialog.getByRole('button', { name: 'Next' }).click()
     },
   },
+  {
+    name: 'native-validation-invalid-answer-light',
+    width: desktop,
+    colorScheme: 'light',
+    path: '/native-validation',
+    clip: '[data-example="native-validation"]',
+    async prepare(page) {
+      let form = nativeValidation(page)
+      await form.getByLabel('Email address').fill('ap@')
+      await form.getByRole('button', { name: 'Next' }).press('Enter')
+      await settled(page)
+    },
+  },
+  {
+    name: 'native-validation-picked-choice-light',
+    width: desktop,
+    colorScheme: 'light',
+    path: '/native-validation',
+    clip: '[data-example="native-validation"]',
+    async prepare(page) {
+      let form = nativeValidation(page)
+      await form.getByLabel('Email address').fill('ap@')
+      await form.getByRole('radio', { name: 'Phone' }).press('Space')
+      await form.getByRole('button', { name: 'Next' }).press('Enter')
+      await settled(page)
+    },
+  },
+  {
+    name: 'native-validation-typed-answer-dark',
+    width: desktop,
+    colorScheme: 'dark',
+    path: '/native-validation',
+    clip: '[data-example="native-validation"]',
+    async prepare(page) {
+      let form = nativeValidation(page)
+      await form.getByLabel('Email address').fill('ap@example.com')
+      await form.getByRole('button', { name: 'Next' }).press('Enter')
+      await settled(page)
+    },
+  },
+  {
+    name: 'native-validation-skip-last-light',
+    width: desktop,
+    colorScheme: 'light',
+    path: '/native-validation',
+    async prepare(page) {
+      let form = nativeValidation(page)
+      await form.getByRole('radio', { name: 'Phone' }).press('Space')
+      await form.getByRole('button', { name: 'Next' }).press('Enter')
+      await form.getByLabel('Copy to').fill('cc@')
+      await form.getByRole('button', { name: 'Skip' }).press('Enter')
+      await settled(page)
+    },
+  },
 ]
 
 const output = fileURLToPath(new URL('../../../docs/images/questionnaire/', import.meta.url))
@@ -159,8 +221,13 @@ function bounds(page: Page, selector: string, margin: number) {
     }, margin)
 }
 
+// Names to capture, such as `-- native-validation`, which captures every shot whose name starts with it.
+const only = process.argv.slice(2)
+const chosen = only.length === 0 ? shots : shots.filter((shot) => only.some((name) => shot.name.startsWith(name)))
+if (chosen.length === 0) throw new Error(`No shot starts with ${only.join(', ')}`)
+
 try {
-  for (let shot of shots) {
+  for (let shot of chosen) {
     let javaScriptEnabled = shot.javaScriptEnabled ?? true
     let context = await browser.newContext({ viewport: { width: shot.width, height: 900 }, javaScriptEnabled })
     let page = await context.newPage()
@@ -169,7 +236,7 @@ try {
       forcedColors: shot.forcedColors ?? 'none',
       reducedMotion: 'reduce',
     })
-    await page.goto(server.baseUrl)
+    await page.goto(new URL(shot.path ?? '/', server.baseUrl).href)
     if (javaScriptEnabled) await page.locator('html[data-ready]').waitFor({ state: 'attached' })
     if (shot.fontSize) await page.evaluate((size) => (document.documentElement.style.fontSize = size), shot.fontSize)
     await shot.prepare?.(page)

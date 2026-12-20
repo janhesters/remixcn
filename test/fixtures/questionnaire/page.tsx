@@ -28,6 +28,7 @@ import {
   QuestionnaireSubmitting,
   QuestionnaireValidation,
 } from '../../../registry/examples/questionnaire-example.tsx'
+import { NativeValidationQuestionnaire } from './native-validation.tsx'
 
 interface ScriptEntry {
   href: string
@@ -342,6 +343,30 @@ export function QuestionnaireExamples(handle: Handle<{ stylesheets: string[]; sc
               </Example>
             </div>
           </Section>
+        </main>
+      </Document>
+    )
+  }
+}
+
+/** A page of its own for the browser's checks, so the examples page keeps its sections. */
+export function NativeValidation(handle: Handle<{ stylesheets: string[]; script: ScriptEntry }>) {
+  return () => {
+    let { stylesheets, script } = handle.props
+
+    return (
+      <Document title="RemixCN Questionnaire native validation" stylesheets={stylesheets} script={script}>
+        <main mix={pageStyles}>
+          <header mix={headerStyles}>
+            <h1 mix={titleStyles}>Native validation</h1>
+            <p>
+              The browser checks only the answer the form sends: not a skipped question's text, and not a box beside a
+              picked choice. Posts to /echo.
+            </p>
+          </header>
+          <Example id="native-validation" title="Invoice contact">
+            <NativeValidationQuestionnaire action="/echo" />
+          </Example>
         </main>
       </Document>
     )
