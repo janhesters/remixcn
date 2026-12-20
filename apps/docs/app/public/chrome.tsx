@@ -190,6 +190,8 @@ function DocsMenu(
     Pick<DocsChromeProps, 'current' | 'navigation' | 'links'> & {
       base: string
       header: () => HTMLElement | null
+      /** Receives the Menu's button, where the search gives focus back once it closes the Menu. */
+      onTrigger: (node: HTMLElement) => void
       open: boolean
       onOpenChange: (open: boolean) => void
     }
@@ -230,7 +232,10 @@ function DocsMenu(
 
     return (
       <popover.Context id="docs-menu" open={open} modal>
-        <button data-docs-menu-trigger="" mix={[button({ variant: 'ghost' }), popover.trigger()]}>
+        <button
+          data-docs-menu-trigger=""
+          mix={[button({ variant: 'ghost' }), popover.trigger(), ref((node) => handle.props.onTrigger(node))]}
+        >
           <MenuIcon />
           Menu
         </button>
@@ -310,8 +315,7 @@ function DocsMenu(
  * Scrolls the sidebar, not the page, so the current page's link shows in its
  * middle, unless it shows already. Returns false while the sidebar is hidden.
  */
-function revealCurrent(container: HTMLElement) {
-  let active = container.querySelector('[aria-current="page"]')
+function revealCurrent(container: HTMLElement, active: Element | undefined) {
   if (!active || container.clientHeight === 0) return false
   let box = container.getBoundingClientRect()
   let item = active.getBoundingClientRect()
@@ -324,11 +328,17 @@ function revealCurrent(container: HTMLElement) {
 /** The wide screen's navigation, beside the page. It opens scrolled to the current page. */
 function DocsSidebar(handle: Handle<Pick<DocsChromeProps, 'current' | 'navigation'> & { base: string }>) {
   let container: HTMLElement | null = null
+  /** Each link the sidebar renders, by its group and address, as its ref registers it. */
+  let links = new Map<string, Element>()
+  /** The key of the link the sidebar marks as the current page, in `links`. */
+  let currentKey: string | undefined
   let revealed: string | undefined
   let watching = false
 
   let reveal = () => {
-    if (container && revealed !== handle.props.current && revealCurrent(container)) revealed = handle.props.current
+    let active = currentKey === undefined ? undefined : links.get(currentKey)
+    if (container && revealed !== handle.props.current && revealCurrent(container, active))
+      revealed = handle.props.current
   }
 
   return () => {
@@ -343,11 +353,17 @@ function DocsSidebar(handle: Handle<Pick<DocsChromeProps, 'current' | 'navigatio
       })
     }
 
+    let { groups } = withStates(navigation, current)
+    currentKey = undefined
+    groups.forEach((group, index) => {
+      for (let item of group.items) if (item.state === 'page') currentKey = `${index} ${item.href}`
+    })
+
     return (
       <Sidebar collapsible="none" data-docs-sidebar="">
         <div data-docs-sidebar-content="" mix={[sidebar.content(), ref((node) => (container = node))]}>
           <nav id="docs-navigation" aria-label="Docs" tabIndex={-1}>
-            {withStates(navigation, current).groups.map((group, index) => (
+            {groups.map((group, index) => (
               <div key={group.title} mix={sidebar.group()}>
                 <div id={`docs-nav-${index}`} mix={sidebar.groupLabel()}>
                   {group.title}
@@ -357,6 +373,13 @@ function DocsSidebar(handle: Handle<Pick<DocsChromeProps, 'current' | 'navigatio
                     {group.items.map((item) => {
                       let eligible = isEligibleChromeLink(item, base)
                       let buttonLook = sidebar.menuButton({ isActive: item.state !== undefined })
+                      let key = `${index} ${item.href}`
+                      let register = ref((node, signal) => {
+                        links.set(key, node)
+                        signal.addEventListener('abort', () => {
+                          if (links.get(key) === node) links.delete(key)
+                        })
+                      })
                       return (
                         <li key={item.href} mix={sidebar.menuItem()}>
                           <a
@@ -364,7 +387,7 @@ function DocsSidebar(handle: Handle<Pick<DocsChromeProps, 'current' | 'navigatio
                             aria-current={item.state}
                             data-rmx-document={item.document ? '' : undefined}
                             data-rmx-prefetch={eligible ? 'intent' : undefined}
-                            mix={eligible ? [buttonLook, pending()] : buttonLook}
+                            mix={eligible ? [buttonLook, pending(), register] : [buttonLook, register]}
                           >
                             {item.title}
                           </a>
@@ -384,6 +407,7 @@ function DocsSidebar(handle: Handle<Pick<DocsChromeProps, 'current' | 'navigatio
 
 export const DocsChrome = clientEntry(import.meta.url, function DocsChrome(handle: Handle<DocsChromeProps>) {
   let header: HTMLElement | null = null
+  let menuTrigger: HTMLElement | null = null
   let menuOpen = false
 
   let setMenuOpen = (next: boolean) => {
@@ -396,7 +420,7 @@ export const DocsChrome = clientEntry(import.meta.url, function DocsChrome(handl
   let closeMenuForSearch = () => {
     if (!menuOpen) return null
     setMenuOpen(false)
-    return header?.querySelector<HTMLElement>('[data-docs-menu-trigger]') ?? null
+    return menuTrigger
   }
 
   return () => {
@@ -422,6 +446,7 @@ export const DocsChrome = clientEntry(import.meta.url, function DocsChrome(handl
               links={links}
               base={brand.href}
               header={() => header}
+              onTrigger={(node) => (menuTrigger = node)}
               open={menuOpen}
               onOpenChange={setMenuOpen}
             />
