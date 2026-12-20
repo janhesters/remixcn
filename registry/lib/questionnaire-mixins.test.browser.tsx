@@ -1104,6 +1104,135 @@ describe('questionnaire in the browser', () => {
     assert.equal(active(container), 'copy')
   })
 
+  it('leaves a skipped answer’s text out of the browser’s checks, also on the last question', async (t) => {
+    let sent: Sent[] = []
+    let { container, act } = await mount(
+      t,
+      <questionnaire.Context>
+        <form mix={[questionnaire.form({ nativeValidation: true }), recordSubmits(sent)]}>
+          <fieldset mix={questionnaire.item({ id: 'email' })}>
+            <legend mix={questionnaire.title()}>Where should we send the invoice?</legend>
+            <input type="email" name="email" aria-label="Email" />
+          </fieldset>
+          <fieldset mix={questionnaire.item({ id: 'copy' })}>
+            <legend mix={questionnaire.title()}>Anyone else?</legend>
+            <input type="email" name="copy" aria-label="Copy to" />
+          </fieldset>
+          <button mix={questionnaire.previous()}>Previous</button>
+          <button mix={questionnaire.skip()}>Skip</button>
+          <button mix={questionnaire.next()}>Next</button>
+          <button mix={questionnaire.submit()}>Save</button>
+        </form>
+      </questionnaire.Context>,
+    )
+    let email = container.querySelector<HTMLInputElement>('input[name="email"]')!
+    let copy = container.querySelector<HTMLInputElement>('input[name="copy"]')!
+
+    await type(act, email, 'ap@')
+    await click(act, action(container, 'skip'))
+    assert.equal(active(container), 'copy', 'a skip moves on past text the browser would refuse')
+
+    await click(act, action(container, 'previous'))
+    assert.equal(email.value, 'ap@', 'the skipped text stays for a revisit')
+    await click(act, action(container, 'next'))
+    assert.equal(active(container), 'copy', 'Next passes a question that stays skipped')
+
+    await type(act, copy, 'cc@')
+    await click(act, action(container, 'skip'))
+    await act(() => settle())
+    assert.equal(sent.length, 1, 'skipping the last question submits')
+    assert.deepEqual(sent[0].answers, { email: null, copy: null })
+    assert.deepEqual([...sent[0].formData.keys()], [], 'no skipped answer is sent')
+
+    assert.equal(active(container), 'copy')
+    await type(act, copy, 'cc@')
+    await click(act, action(container, 'submit'))
+    await act(() => settle())
+    assert.equal(sent.length, 1, 'an edited answer is checked again')
+    assert.equal(active(container), 'copy')
+    assert.equal(document.activeElement, copy)
+  })
+
+  it('checks only the control that answers a single question with nativeValidation', async (t) => {
+    let sent: Sent[] = []
+    let { container, act } = await mount(
+      t,
+      <questionnaire.Context>
+        <form mix={[questionnaire.form({ nativeValidation: true }), recordSubmits(sent)]}>
+          <fieldset mix={questionnaire.item({ id: 'contact', required: true })}>
+            <legend mix={questionnaire.title()}>How should we reach you?</legend>
+            <label mix={questionnaire.choice()}>
+              <input type="radio" name="contact" value="phone" required />
+              Phone
+            </label>
+            <label mix={questionnaire.choice()}>
+              <input type="radio" name="contact" value="post" required />
+              Post
+            </label>
+            <input type="email" name="contact" aria-label="Email" />
+          </fieldset>
+          <button mix={questionnaire.submit()}>Save</button>
+        </form>
+      </questionnaire.Context>,
+    )
+    let email = container.querySelector<HTMLInputElement>('input[type="email"]')!
+
+    await type(act, email, 'ap@')
+    await click(act, action(container, 'submit'))
+    await act(() => settle())
+    assert.equal(sent.length, 0, 'invalid typed text that answers still blocks')
+    assert.equal(document.activeElement, email)
+
+    await click(act, choice(container, 'phone'))
+    assert.equal(email.value, 'ap@', 'a picked choice leaves the typed text in the box')
+    await click(act, action(container, 'submit'))
+    await act(() => settle())
+    assert.equal(sent.length, 1, 'the picked choice replaces the typed text')
+    assert.deepEqual(sent[0].formData.getAll('contact'), ['phone'])
+
+    await type(act, email, 'ap@example.com')
+    assert.ok(!choice(container, 'phone').checked)
+    assert.ok(!choice(container, 'phone').validity.valid, 'the required choices now miss a value')
+    await click(act, action(container, 'submit'))
+    await act(() => settle())
+    assert.equal(sent.length, 2, 'valid typed text replaces the required choices')
+    assert.equal(sent[1].answers.contact, 'ap@example.com')
+    assert.deepEqual(sent[1].formData.getAll('contact'), ['ap@example.com'])
+  })
+
+  it('checks every control of a multiple question with nativeValidation', async (t) => {
+    let sent: Sent[] = []
+    let { container, act } = await mount(
+      t,
+      <questionnaire.Context>
+        <form mix={[questionnaire.form({ nativeValidation: true }), recordSubmits(sent)]}>
+          <fieldset mix={questionnaire.item({ id: 'notify', multiple: true })}>
+            <legend mix={questionnaire.title()}>Who should hear about it?</legend>
+            <label mix={questionnaire.choice()}>
+              <input type="checkbox" name="notify" value="team" />
+              Team
+            </label>
+            <input type="email" name="notify" aria-label="Someone else" />
+          </fieldset>
+          <button mix={questionnaire.submit()}>Save</button>
+        </form>
+      </questionnaire.Context>,
+    )
+    let email = container.querySelector<HTMLInputElement>('input[type="email"]')!
+
+    await click(act, choice(container, 'team'))
+    await type(act, email, 'ap@')
+    await click(act, action(container, 'submit'))
+    await act(() => settle())
+    assert.equal(sent.length, 0, 'typed text adds to the choices, so it counts')
+    assert.equal(document.activeElement, email)
+
+    await type(act, email, 'ap@example.com')
+    await click(act, action(container, 'submit'))
+    await act(() => settle())
+    assert.deepEqual(sent[0].formData.getAll('notify'), ['team', 'ap@example.com'])
+  })
+
   it('drops a submit whose answers change while its checks run, and checks the new answers', async (t) => {
     let checks: Array<{
       answers: QuestionnaireAnswers
