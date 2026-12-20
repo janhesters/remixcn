@@ -340,6 +340,9 @@ describe('Canvas 02 of the Create editor', () => {
     await page.getByRole('option', { name: 'Texas' }).click()
     await shipping.getByRole('button', { name: 'Save Address' }).click()
     await shipping.getByText('An app would save the address in Springfield, Texas.', { exact: false }).waitFor()
+    await shipping.getByRole('button', { name: 'Cancel' }).click()
+    await shipping.getByText('The address is back to where it started.').waitFor()
+    assert.equal(await shipping.getByLabel('City').inputValue(), '', 'Cancel resets the form')
 
     let appointment = page.locator('[data-create-card="book-appointment"]')
     await appointment.getByRole('button', { name: '1:30 PM' }).click()
@@ -455,6 +458,12 @@ describe('Canvas 02 of the Create editor', () => {
       await shipping.getByLabel('Street address').fill('1 Sample Way')
       await shipping.getByLabel('City').fill('Springfield')
       await shipping.getByRole('button', { name: 'Save Address' }).click()
+      await shipping.getByRole('button', { name: 'Cancel' }).click()
+      assert.deepEqual(
+        [await shipping.getByLabel('Street address').inputValue(), await shipping.getByLabel('City').inputValue()],
+        ['', ''],
+        `${mode}: Cancel resets the address natively`,
+      )
       let search = page.locator('[data-create-card="not-found"]').getByLabel('Search pages')
       await search.fill('pricing')
       await search.press('Enter')
