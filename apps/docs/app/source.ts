@@ -34,8 +34,13 @@ export function readExport(source: string, name: string): string {
 
 /** Reads one export of a file in `registry/examples`, such as `ButtonForm`. */
 export function readExample(file: string, name: string): string {
+  return readExport(readFileSync(exampleUrl(file), 'utf8'), name)
+}
+
+/** The URL of an example module in registry/examples, as its own `import.meta.url` names it. */
+export function exampleUrl(file: string): URL {
   if (!/^registry\/examples\/[a-z0-9-]+\.tsx$/.test(file)) {
     throw new Error(`${file}: the docs show examples from registry/examples only`)
   }
-  return readExport(readFileSync(new URL(file, root), 'utf8'), name)
+  return new URL(file, root)
 }

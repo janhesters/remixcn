@@ -4,7 +4,7 @@
 // descriptions. A page module adds only what the source can't say: a usage
 // snippet, the examples it shows, and its keyboard, form and no-JavaScript notes.
 import { css } from 'remix/component'
-import type { Handle, RemixNode } from 'remix/component'
+import type { Handle, RemixNode, SerializableObject } from 'remix/component'
 
 import { table } from '../../../registry/ui/table.tsx'
 import { exportedNames, readModuleApi } from './api.ts'
@@ -62,7 +62,7 @@ export interface ExamplesSpec {
    */
   only?: string[]
   /** The props an example needs, such as the action of its form. */
-  props?: Record<string, Record<string, unknown>>
+  props?: Record<string, SerializableObject>
   /** Headings that differ from the export's name without the component's. */
   titles?: Record<string, string>
   /** Descriptions of examples without a doc comment, or that say it differently. */
@@ -967,9 +967,9 @@ interface ResolvedExample {
   anchors: string[]
   title: string
   description: string
-  // A component or a client entry of the example module, rendered with its props.
-  Component: any
-  props: Record<string, unknown>
+  // The example module, whose preview entry renders this export with its props.
+  module: Record<string, unknown>
+  props: SerializableObject
 }
 
 /**
@@ -1039,7 +1039,7 @@ function readExamples(reference: ComponentReference, file: string, spec: Example
       anchors: spec.anchors?.[part.name] ?? [],
       title,
       description,
-      Component: spec.module[part.name],
+      module: spec.module,
       props,
     }
   })
@@ -1085,9 +1085,9 @@ function ShownExample(
         {...(anchor === undefined ? {} : { anchor })}
         {...(example.anchors.length === 0 ? {} : { anchors: example.anchors })}
         {...(contained === undefined ? {} : { contained })}
-      >
-        <example.Component {...example.props} />
-      </Example>
+        module={example.module}
+        props={example.props}
+      />
     )
   }
 }
@@ -1181,14 +1181,16 @@ function readComponentPage(content: ComponentPageContent): DocsPage {
               {example.title}
             </h2>
             <ExamplePreview
+              module={example.module}
+              file={exampleFile}
+              name={example.name}
+              props={example.props}
               fill={example.fill}
               alignStart={example.alignStart}
               {...(example.width === undefined ? {} : { width: example.width })}
               note="This example runs with JavaScript."
               {...(content.examples.contained === undefined ? {} : { contained: content.examples.contained })}
-            >
-              <example.Component {...example.props} />
-            </ExamplePreview>
+            />
           </section>
         ))}
         {content.extras?.()}

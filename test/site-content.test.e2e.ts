@@ -11,6 +11,7 @@ import { href } from '../apps/docs/app/site.ts'
 import { mcpTools } from '../apps/docs/app/tools.ts'
 import { readExample } from '../apps/docs/app/source.ts'
 import { findAccessibilityViolations } from './accessibility.ts'
+import { createHold } from './held-entry.ts'
 import {
   assertExamplesStayStill,
   button,
@@ -19,6 +20,7 @@ import {
   exampleStatus,
   focusLeftDialogs,
   heading,
+  hydrated,
   open,
   searchReady,
   useSiteBuild,
@@ -150,6 +152,38 @@ describe('with the example guard blocked', () => {
 
     await example(page, 'ButtonForm').getByText('This example runs with JavaScript.').waitFor({ timeout: 10_000 })
     await assertExamplesStayStill(page, departures)
+  })
+})
+
+describe('the preview entries', () => {
+  it('keep a plain example and one that hydrates on its own inert until their preview listens, then run them', async (t) => {
+    let hold = createHold(t)
+    let { page, problems, departures } = await open(t, button, { hold, holdPattern: '**/example-guard.tsx*' })
+    let componentErrors: string[] = []
+    page.on('console', (message) => {
+      if (message.type() === 'error') componentErrors.push(message.text())
+    })
+    await page.waitForLoadState('domcontentloaded')
+
+    // ButtonForm is a client entry of its own, ButtonAsLink a plain component with registry mixins.
+    for (let name of ['ButtonForm', 'ButtonAsLink']) {
+      assert.equal(await example(page, name).locator('[data-docs-preview]').getAttribute('data-pending'), '', name)
+      assert.notEqual(await example(page, name).locator('[data-docs-canvas]').getAttribute('inert'), null, name)
+    }
+
+    hold.release()
+    await hydrated(page)
+    for (let name of ['ButtonForm', 'ButtonAsLink']) {
+      await example(page, name).locator('[data-docs-preview]:not([data-pending])').waitFor()
+      assert.equal(await example(page, name).locator('[data-docs-canvas]').getAttribute('inert'), null, name)
+    }
+    await example(page, 'ButtonForm').getByRole('button', { name: 'Schedule' }).click()
+    await waitForText(exampleStatus(page, 'ButtonForm'), 'intent=schedule')
+    await example(page, 'ButtonAsLink').getByRole('link', { name: 'View invoices' }).click()
+    await waitForText(exampleStatus(page, 'ButtonAsLink'), 'It goes to #invoices.')
+    assert.deepEqual(departures, [])
+    assert.deepEqual(problems, [])
+    assert.deepEqual(componentErrors, [])
   })
 })
 
