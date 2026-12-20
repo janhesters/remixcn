@@ -34,10 +34,11 @@ export function runNode(args: string[], cwd: string): Promise<NodeResult> {
 /**
  * Builds the workspace's registry, which registry/manifest.json and
  * registry/items/ assemble, into `out` as `bun run build:registry` does, for
- * the packed executable to install from.
+ * the packed executable to install from. `url` names where the folder is
+ * served, so its dependency URLs point there, as shadcn's CLI follows them.
  */
-export function buildWorkspaceRegistry(out: string, cwd: string): Promise<NodeResult> {
-  return runNode([join(root, 'scripts/build-registry.ts'), root, '--out', out], cwd)
+export function buildWorkspaceRegistry(out: string, cwd: string, url?: string): Promise<NodeResult> {
+  return runNode([join(root, 'scripts/build-registry.ts'), root, '--out', out, ...(url ? ['--url', url] : [])], cwd)
 }
 
 export interface PackedCli {

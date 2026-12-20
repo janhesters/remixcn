@@ -1,5 +1,5 @@
 // The walkthrough the Registry examples page shows: the installable fixture
-// registry, a Button that imports a helper, built with the repository's
+// registry, a button() mixin that imports a helper, built with the repository's
 // registry build, served from a local folder, and installed into a Remix 3 app
 // with shadcn's CLI.
 // test/cli.test.ts follows these steps with the same values, in a clean folder
@@ -182,18 +182,24 @@ export const installedFiles = [...exampleRegistry.items]
 
 export const typecheckCommand = 'npx tsc --noEmit'
 
-/** A script that renders Button on the server, through the alias shadcn's CLI leaves. */
+/** A script that renders a native button with the button() mixin on the server, through the alias shadcn's CLI leaves. */
 export const renderScript = `import { renderToString } from 'remix/component/server'
 
-import { Button } from '#remixcn/ui/button.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 
-console.log(await renderToString(<Button label="Save" variant="outline" />))
+console.log(
+  await renderToString(
+    <button type="button" mix={button({ variant: 'outline' })}>
+      Save
+    </button>,
+  ),
+)
 `
 
 export const renderFile = 'app/render-button.tsx'
 export const renderCommand = `node --import remix/node-tsx ${renderFile}`
 
-/** The button the script prints after the style tag of its css(): the helper joined its class names. */
+/** The button the script prints after the style tag of its css(): the mixin added the class names the helper joined, then the css() class. */
 export const renderedButton = '<button type="button" class="button button-outline rmxc-…">Save</button>'
 
 const workspace = JSON.parse(readFileSync(new URL('../../../package.json', import.meta.url), 'utf8')) as {

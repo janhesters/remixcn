@@ -89,7 +89,7 @@ describe('remixcn mcp with the pinned MCP client', () => {
       assert.match(search, /Add command: `npx remixcn add button`/)
 
       let view = await text(client, 'view_items_in_registries', { items: ['button'] })
-      assert.match(view, /export function Button\(/)
+      assert.match(view, /export function button\(/)
 
       let invalid = await client.callTool({ name: 'view_items_in_registries', arguments: { items: 'button' } })
       assert.equal(invalid.isError, true)

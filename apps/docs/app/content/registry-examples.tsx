@@ -44,7 +44,7 @@ export const page: DocsPage = {
   title: 'Registry examples',
   navTitle: 'Examples',
   summary:
-    "Build a small registry with RemixCN's registry build: a Button that imports a helper, served from a local folder and installed into a Remix 3 app with shadcn's CLI.",
+    "Build a small registry with RemixCN's registry build: a button mixin that imports a helper, served from a local folder and installed into a Remix 3 app with shadcn's CLI.",
   seo: { title: 'Build a shadcn registry for Remix 3' },
   keywords: [
     'registry',
@@ -70,7 +70,7 @@ export const page: DocsPage = {
         </P>
         <List>
           <li>
-            <Code>button</Code>, a component that imports <Code>cx</Code>;
+            <Code>button</Code>, a mixin that gives a native button its look and imports <Code>cx</Code>;
           </li>
           <li>
             <Code>cx</Code>, a helper that joins class names;
@@ -83,9 +83,9 @@ export const page: DocsPage = {
           </li>
         </List>
         <P>
-          You build it with the registry build of RemixCN's repository, serve it on your machine, and install Button
-          into a Remix 3 app with shadcn's CLI. The install brings all four items. The app then type-checks and renders
-          the button with its helper.
+          You build it with the registry build of RemixCN's repository, serve it on your machine, and install the button
+          item into a Remix 3 app with shadcn's CLI. The install brings all four items. The app then type-checks and
+          renders a native button with the mixin and its helper.
         </P>
         <P>
           RemixCN's tests follow these steps with the same files and commands, in a clean folder and a fresh Remix app:
@@ -113,9 +113,11 @@ export const page: DocsPage = {
         <H3 id="sources">The source</H3>
         <P>
           The component imports the helper through the <Code>#remixcn/lib/</Code> alias and <Code>remix/component</Code>
-          , nothing else. Each file starts with its license header.
+          , nothing else. It exports <Code>button()</Code>, a mixin built with <Code>createMixin()</Code>: you render
+          your own <Code>{'<button>'}</Code> and attach the look through <Code>mix</Code>. Each file starts with its
+          license header.
         </P>
-        <Snippet title="registry/ui/button.tsx" code={source('registry/ui/button.tsx')} label="the Button source" />
+        <Snippet title="registry/ui/button.tsx" code={source('registry/ui/button.tsx')} label="the button source" />
         <Snippet title="registry/lib/cx.ts" code={source('registry/lib/cx.ts')} label="the cx helper" />
         <Snippet title="registry/lib/theme.css" code={source('registry/lib/theme.css')} label="the theme" />
         <H3 id="license-files">The license files</H3>
@@ -152,7 +154,7 @@ export const page: DocsPage = {
           <Code>dist/r/button.json</Code>: the item, each file's content, its dependencies as URLs, and the{' '}
           <Code>meta</Code> the build adds.
         </P>
-        <Snippet title="dist/r/button.json" code={payload} label="the Button payload" />
+        <Snippet title="dist/r/button.json" code={payload} label="the button payload" />
         <P>
           A mistake stops the build before it writes anything. The <A to="docs/registry/faq/#build-errors">FAQ</A> lists
           the common ones.
@@ -182,10 +184,11 @@ export const page: DocsPage = {
           label="the shadcn add commands"
         />
         <P>
-          Install Button by its name in the namespace, or by its payload's URL. Both install the same files. The URL
-          form needs no <Code>{exampleNamespace}</Code> entry: shadcn's CLI follows the dependency URLs in the payload.
-          It keeps the <Code>#remixcn/lib/cx.ts</Code> import, which the aliases resolve, and drops the comments at the
-          top of each TypeScript file, its license header among them. Your <Code>package.json</Code> stays as it was.
+          Install the button item by its name in the namespace, or by its payload's URL. Both install the same files.
+          The URL form needs no <Code>{exampleNamespace}</Code> entry: shadcn's CLI follows the dependency URLs in the
+          payload. It keeps the <Code>#remixcn/lib/cx.ts</Code> import, which the aliases resolve, and drops the
+          comments at the top of each TypeScript file, its license header among them. Your <Code>package.json</Code>{' '}
+          stays as it was.
         </P>
       </Section>
       <Section {...sections.installed}>
@@ -212,17 +215,20 @@ export const page: DocsPage = {
       <Section {...sections.render}>
         <P>Type-check the app:</P>
         <Snippet title="Terminal" code={typecheckCommand} label="the type-check command" />
-        <P>Then render the button on the server. Import it through the alias:</P>
+        <P>
+          Then render a native <Code>{'<button>'}</Code> on the server, with the <Code>button()</Code> mixin imported
+          through the alias:
+        </P>
         <Snippet title={renderFile} code={renderScript} label="the render script" />
         <Snippet title="Terminal" code={renderCommand} label="the render command" />
         <P>
-          It prints the style tag of the button's <Code>css()</Code>, then the button, whose classes <Code>cx</Code>{' '}
-          joined:
+          It prints the style tag of the mixin's <Code>css()</Code>, then the button, with the classes the mixin joined
+          with <Code>cx</Code> and the generated <Code>css()</Code> class, shortened here:
         </P>
         <Snippet title="Output" code={renderedButton} label="the rendered button" language="html" />
         <P>
-          In an app, render it in a route as any other component, and link the theme first in <Code>{'<head>'}</Code>,
-          as the <A to="docs/installation/#theme">Installation guide</A> shows. The{' '}
+          In an app, mix it into a button or link in any route, and link the theme first in <Code>{'<head>'}</Code>, as
+          the <A to="docs/installation/#theme">Installation guide</A> shows. The{' '}
           <A to="docs/registry/faq/">Registry FAQ</A> answers what this walkthrough leaves out.
         </P>
       </Section>

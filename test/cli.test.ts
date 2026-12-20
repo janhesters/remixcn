@@ -66,6 +66,7 @@ import {
   cliSetup,
   installCommands,
   installedFiles,
+  installPath,
   remixcnCommand,
   renderCommand,
   renderedButton,
@@ -276,7 +277,7 @@ describe('the packed remixcn executable', () => {
     mkdirSync(join(app, 'app/actions'), { recursive: true })
     writeFileSync(
       join(app, 'app/actions/render.tsx'),
-      'import { renderToString } from \'remix/component/server\'\n\nimport { Button } from \'../ui/public/components/ui/button.tsx\'\n\nprocess.stdout.write(await renderToString(<Button label="Save" variant="outline" />))\n',
+      "import { renderToString } from 'remix/component/server'\n\nimport { button } from '../ui/public/components/ui/button.tsx'\n\nprocess.stdout.write(await renderToString(<button type=\"button\" mix={button({ variant: 'outline' })}>Save</button>))\n",
     )
     typecheck(app)
 
@@ -513,7 +514,7 @@ describe('the packed remixcn executable', () => {
     { timeout: 120_000 },
     async () => {
       // A copy of the fixture registry with two AI Elements patterns: Suggestion renders the
-      // fixture's Button, and Chat imports Suggestion from the components directory.
+      // fixture's button() mixin, and Chat imports Suggestion from the components directory.
       let copy = join(scratch, 'patterns-registry')
       cpSync(fixture, copy, { recursive: true })
       let header = (title: string) =>
@@ -521,7 +522,7 @@ describe('the packed remixcn executable', () => {
       mkdirSync(join(copy, 'registry/examples'))
       writeFileSync(
         join(copy, 'registry/examples/suggestion.tsx'),
-        `${header('Suggestion')}import type { Handle } from 'remix/component'\n\nimport { Button } from '#remixcn/ui/button.tsx'\n\nexport function Suggestion(handle: Handle<{ text: string }>) {\n  return () => <Button label={handle.props.text} variant="outline" />\n}\n`,
+        `${header('Suggestion')}import type { Handle } from 'remix/component'\n\nimport { button } from '#remixcn/ui/button.tsx'\n\nexport function Suggestion(handle: Handle<{ text: string }>) {\n  return () => (\n    <button type="button" mix={button({ variant: 'outline' })}>\n      {handle.props.text}\n    </button>\n  )\n}\n`,
       )
       writeFileSync(
         join(copy, 'registry/examples/chat.tsx'),
@@ -581,7 +582,7 @@ describe('the packed remixcn executable', () => {
         assert.match(chat, /import \{ Suggestion \} from '\.\/suggestion\.tsx'/)
         assert.match(
           readFileSync(join(app, 'app/ui/public/components/suggestion.tsx'), 'utf8'),
-          /import \{ Button \} from '\.\/ui\/button\.tsx'/,
+          /import \{ button \} from '\.\/ui\/button\.tsx'/,
         )
 
         mkdirSync(join(app, 'app/actions'), { recursive: true })
@@ -1810,7 +1811,7 @@ describe('the packed remixcn executable', () => {
           await call('list_items_in_registries', {}),
           /- button \(registry:ui\) - A button in the default and outline variants\. \[@remixcn\]\n {2}Add command: `npx remixcn add button`/,
         )
-        assert.match(await call('view_items_in_registries', { items: ['button'] }), /export function Button\(/)
+        assert.match(await call('view_items_in_registries', { items: ['button'] }), /export function button\(/)
         assert.equal(
           await call('get_add_command_for_items', { items: ['button', '@remixcn/cx'] }),
           'npx remixcn add button cx',
@@ -2645,6 +2646,64 @@ describe('the packed remixcn executable', () => {
         }
       } finally {
         await assets.close()
+      }
+    },
+  )
+
+  it(
+    "runs the Registry examples guide's render script against the workspace registry's Button, installed with shadcn's CLI",
+    { timeout: 180_000 },
+    async () => {
+      // The walkthrough above installs the small example registry. This installs the real one, so the guide's
+      // script fails here once the registry's Button stops exporting what it imports, whatever the example keeps.
+      let out = join(scratch, 'render-script-workspace/r')
+      let workspace = await serveRegistry(out, '/remixcn/r/')
+      try {
+        let build = await buildWorkspaceRegistry(out, scratch, workspace.url)
+        assert.equal(build.status, 0, build.stdout + build.stderr)
+
+        let app = join(scratch, 'render-script')
+        cpSync(join(root, 'test/fixtures/consumer-app'), app, { recursive: true })
+        symlinkSync(join(root, 'node_modules'), join(app, 'node_modules'), 'dir')
+        let pkg = JSON.parse(readFileSync(join(app, 'package.json'), 'utf8'))
+        writeFileSync(join(app, 'package.json'), JSON.stringify({ ...pkg, imports: appImports }, null, 2))
+        writeFileSync(
+          join(app, 'components.json'),
+          JSON.stringify(
+            { ...shadcnComponentsJson, registries: { '@remixcn': `${workspace.url}{name}.json` } },
+            null,
+            2,
+          ),
+        )
+        let tsconfig = JSON.parse(readFileSync(join(app, 'tsconfig.json'), 'utf8'))
+        assert.equal(tsconfig.compilerOptions[rewriteOption], true)
+        delete tsconfig.compilerOptions[rewriteOption]
+        writeFileSync(join(app, 'tsconfig.json'), JSON.stringify(tsconfig, null, 2))
+
+        let added = await runNode([shadcn, 'add', '@remixcn/button', '--yes'], app)
+        assert.equal(added.status, 0, added.stdout + added.stderr)
+        assert.ok(existsSync(join(app, installPath('@ui/button.tsx'))), added.stdout)
+
+        writeFileSync(join(app, renderFile), renderScript)
+        let checked = spawnSync(process.execPath, [tsc, ...argumentsOf(typecheckCommand, 'npx tsc'), '-p', app], {
+          encoding: 'utf8',
+        })
+        assert.equal(checked.status, 0, checked.stdout + checked.stderr)
+        let rendered = await runNode(argumentsOf(renderCommand, 'node'), app)
+        assert.equal(rendered.status, 0, rendered.stderr)
+
+        let rendering = attributes(rendered.stdout, 'button')
+        assert.equal(rendering.get('type'), 'button')
+        assert.equal(rendering.get('data-slot'), 'button')
+        assert.equal(rendering.get('data-variant'), 'outline')
+        let classes = (rendering.get('class') ?? '').split(' ').filter(Boolean)
+        assert.ok(classes.length > 0, rendered.stdout)
+        for (let name of classes) {
+          assert.match(rendered.stdout, new RegExp(`<style[^>]*>[^<]*\\.${name}\\b`), name)
+        }
+        assert.equal(text(rendered.stdout).trim(), 'Save')
+      } finally {
+        await workspace.close()
       }
     },
   )
