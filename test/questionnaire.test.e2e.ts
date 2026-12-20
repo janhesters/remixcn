@@ -13,7 +13,7 @@ import { paintColors, toRgba } from './paint.ts'
 const hydrationTimeout = 30_000
 
 // Pages open with reduced motion, so transitions take 0s and every read sees the final style.
-async function open(t: TestContext, { javaScriptEnabled = true, clock = false } = {}) {
+async function open(t: TestContext, { javaScriptEnabled = true, clock = false, path = '/' } = {}) {
   let examples = await createQuestionnaireExamples()
   t.after(() => void examples.close())
 
@@ -34,7 +34,7 @@ async function open(t: TestContext, { javaScriptEnabled = true, clock = false } 
   // navigation that waits for load times hydration against the 10s navigation limit there, and Chromium against the
   // 5s action limit. The navigation waits for the document; hydration, every questionnaire on this long page, gets its
   // own limit. A page without JavaScript has nothing to hydrate, and load also waits for its stylesheet.
-  await page.goto('/', { waitUntil: javaScriptEnabled ? 'domcontentloaded' : 'load' })
+  await page.goto(path, { waitUntil: javaScriptEnabled ? 'domcontentloaded' : 'load' })
   if (javaScriptEnabled)
     await page.locator('html[data-ready]').waitFor({ state: 'attached', timeout: hydrationTimeout })
   return { page, server, errors }
@@ -243,6 +243,35 @@ describe('Questionnaire examples', () => {
     await native.getByRole('button', { name: 'Save reminders' }).click()
 
     assert.deepEqual(await received(page), ['reminder=due', 'contact=billing@example.com'])
+  })
+
+  it('check only the answer the form sends with nativeValidation, and post it', async (t) => {
+    let { page, errors } = await open(t, { path: '/native-validation' })
+    let form = example(page, 'native-validation')
+    let email = form.getByLabel('Email address')
+    let label = () => page.evaluate(() => document.activeElement?.getAttribute('aria-label'))
+
+    await email.fill('ap@')
+    await form.getByRole('button', { name: 'Next' }).press('Enter')
+    assert.equal(await activeName(page, 'native-validation'), 'contact', 'typed text that answers is checked')
+    assert.equal(await label(), 'Email address')
+
+    // Firefox's message about the refused answer takes the next click, so the keys go on.
+    await form.getByRole('radio', { name: 'Phone' }).press('Space')
+    assert.equal(await email.inputValue(), 'ap@', 'the picked choice leaves the text in the box')
+    await form.getByRole('button', { name: 'Next' }).press('Enter')
+    assert.equal(await activeName(page, 'native-validation'), 'copy', 'the picked choice replaces the text')
+
+    await form.getByRole('button', { name: 'Previous' }).press('Enter')
+    await email.fill('ap@example.com')
+    assert.equal(await form.getByRole('radio', { name: 'Phone' }).isChecked(), false)
+    await form.getByRole('button', { name: 'Next' }).press('Enter')
+    assert.equal(await activeName(page, 'native-validation'), 'copy', 'the text replaces the required choices')
+
+    await form.getByLabel('Copy to').fill('cc@')
+    await form.getByRole('button', { name: 'Skip' }).press('Enter')
+    assert.deepEqual(await received(page), ['contact=ap@example.com'], 'a skip on the last question posts without it')
+    assert.deepEqual(errors, [])
   })
 
   it('work with the keyboard alone: Tab, the arrows, Space, Enter and letter keys', async (t) => {

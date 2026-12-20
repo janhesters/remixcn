@@ -380,21 +380,22 @@ function controlsOf(node: Element, items: Registry<ItemPart>): HTMLInputElement[
   )
 }
 
-// The answer a question's controls show: the checked choices, or the text.
-// Typing in a single question's box clears its choices, so a choice that's
-// checked was picked after the text.
-function readControls(node: Element, items: Registry<ItemPart>, multiple: boolean): QuestionnaireAnswer {
-  let controls = controlsOf(node, items)
-  let checked = controls
-    .filter(isChoice)
-    .filter((control) => control.checked && !control.disabled)
-    .map((control) => control.value)
-  let text = controls
-    .filter((control) => !isChoice(control) && !control.disabled)
-    .map((control) => control.value)
-    .find((value) => value.trim() !== '')
+// The controls whose values make up a question's answer: the checked
+// choices and the text of a multiple question, or a single question's
+// checked choice, else its text. Typing in a single question's box clears
+// its choices, so a choice that's checked was picked after the text.
+function answeringControls(controls: readonly HTMLInputElement[], multiple: boolean): HTMLInputElement[] {
+  let checked = controls.filter((control) => isChoice(control) && control.checked && !control.disabled)
+  let text = controls.find((control) => !isChoice(control) && !control.disabled && control.value.trim() !== '')
   if (multiple) return text === undefined ? checked : [...checked, text]
-  return checked[0] ?? text ?? ''
+  let answering = checked[0] ?? text
+  return answering ? [answering] : []
+}
+
+// The answer a question's controls show: the checked choices, or the text.
+function readControls(node: Element, items: Registry<ItemPart>, multiple: boolean): QuestionnaireAnswer {
+  let values = answeringControls(controlsOf(node, items), multiple).map((control) => control.value)
+  return multiple ? values : (values[0] ?? '')
 }
 
 /**
@@ -613,11 +614,22 @@ function QuestionnaireContext(handle: Handle<QuestionnaireContextProps, Question
     return item.external || messages.has(id) || (attempted.has(id) && status !== 'answered')
   }
 
+  // The controls the browser checks: none of a skipped question, a single
+  // question's answering control alone, so a box beside a picked choice or
+  // the choices beside typed text don't count, and every control of a
+  // multiple question or one without an answer.
+  function validatedControls(id: string): HTMLInputElement[] {
+    let node = itemNode(id)
+    if (!node || skipped.has(id)) return []
+    let controls = controlsIn(node)
+    let multiple = info(id)?.multiple ?? false
+    let answering = answeringControls(controls, multiple)
+    return multiple || answering.length === 0 ? controls : answering
+  }
+
   function nativelyValid(id: string, report: boolean) {
     if (!form?.hasAttribute('data-native-validation')) return true
-    let node = itemNode(id)
-    if (!node) return true
-    let invalid = controlsIn(node).find(
+    let invalid = validatedControls(id).find(
       (control) => control.hasAttribute('name') && control.willValidate && !control.validity.valid,
     )
     if (!invalid) return true

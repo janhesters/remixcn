@@ -193,7 +193,7 @@ const shots: Shot[] = [
       await form.getByRole('button', { name: 'Next' }).press('Enter')
       await form.getByLabel('Copy to').fill('cc@')
       await form.getByRole('button', { name: 'Skip' }).press('Enter')
-      await settled(page)
+      await page.waitForURL('**/echo')
     },
   },
 ]
