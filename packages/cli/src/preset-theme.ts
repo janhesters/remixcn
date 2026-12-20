@@ -58,24 +58,44 @@ export function shadcnTokens(
   return { light: { ...light, radius: size ?? light.radius ?? defaultRadius }, dark: merge('dark') }
 }
 
+/**
+ * A surface a token sits on: a token's own color, or a token's color at an
+ * opacity over another, as a filled control's hover paints
+ * `color-mix(in oklab, var(--primary) 80%, transparent)` over the page or a card.
+ */
+export type Surface = string | { token: string; opacity: number; over: string }
+
 /** A rule of RemixCN's contrast contract (registry/lib/theme.test.ts): one token against the surfaces it sits on. */
 interface ContrastRule {
   token: string
-  against: string[]
+  against: Surface[]
   minimum: number
+  /**
+   * The surface token that moves when no color of the token passes, such as
+   * the primary fill under its foreground: to the nearest lightness that keeps
+   * the rules it already met.
+   */
+  moves?: string
 }
 
-const text = (token: string, ...against: string[]): ContrastRule => ({ token, against, minimum: 4.5 })
-const boundary = (token: string, ...against: string[]): ContrastRule => ({ token, against, minimum: 3 })
+const text = (token: string, ...against: Surface[]): ContrastRule => ({ token, against, minimum: 4.5 })
+const boundary = (token: string, ...against: Surface[]): ContrastRule => ({ token, against, minimum: 3 })
+const hovered = (token: string, over: string): Surface => ({ token, opacity: 0.8, over })
 
-// WCAG 2.2 AA: 4.5:1 for text (1.4.3), 3:1 for focus rings, control borders
-// and the primary fill (1.4.11). A surface comes before the text on it.
+// WCAG 2.2 AA: 4.5:1 for text (1.4.3), 3:1 for focus rings and control
+// borders (1.4.11). The primary color is text too, since Button's and Badge's
+// link variants write with it on the page and on cards (#1026), and its
+// foreground stays readable on the translucent fill Button, Badge and Bubble
+// hover with. A surface comes before the text on it.
 export const contrastRules: readonly ContrastRule[] = [
   text('foreground', 'background'),
   text('card-foreground', 'card'),
   text('popover-foreground', 'popover'),
-  boundary('primary', 'background'),
-  text('primary-foreground', 'primary'),
+  text('primary', 'background', 'card'),
+  {
+    ...text('primary-foreground', 'primary', hovered('primary', 'background'), hovered('primary', 'card')),
+    moves: 'primary',
+  },
   text('secondary-foreground', 'secondary'),
   text('muted-foreground', 'muted', 'background', 'card'),
   text('accent-foreground', 'accent'),
@@ -87,6 +107,47 @@ export const contrastRules: readonly ContrastRule[] = [
   text('sidebar-primary-foreground', 'sidebar-primary'),
   text('sidebar-accent-foreground', 'sidebar-accent'),
 ]
+
+/** The colors a surface paints, bottom first, each with its opacity. */
+export function surfaceLayers(tokens: Tokens, surface: Surface): { color: string; opacity: number }[] {
+  if (typeof surface === 'string') return [{ color: tokens[surface], opacity: 1 }]
+  return [
+    { color: tokens[surface.over], opacity: 1 },
+    { color: tokens[surface.token], opacity: surface.opacity },
+  ]
+}
+
+/** A surface as a rule's reason names it, such as `--primary at 80% on --card`. */
+export function surfaceName(surface: Surface) {
+  return typeof surface === 'string'
+    ? `--${surface}`
+    : `--${surface.token} at ${surface.opacity * 100}% on --${surface.over}`
+}
+
+/**
+ * The colors a surface may paint. A token's own color is one. A translucent
+ * layer blends 8-bit colors, and engines round each color and each blended
+ * term on its own (Firefox painted a channel of 139 at 80% over 9 as 112, not
+ * 113), so a composite is every value rounded down, then every value rounded up.
+ */
+function paintSurface(tokens: Tokens, surface: Surface): Rgba[] {
+  let layers = surfaceLayers(tokens, surface).map(({ color, opacity }) => ({
+    rgba: oklchToRgba(readOklch(color)),
+    opacity,
+  }))
+  if (layers.length === 1) return [{ ...layers[0]!.rgba, alpha: 1 }]
+  return [Math.floor, Math.ceil].map((round) => {
+    let bytes = (value: number) => round(Number(value.toFixed(6)))
+    let painted = { r: 0, g: 0, b: 0 }
+    for (let [index, { rgba, opacity }] of layers.entries()) {
+      let alpha = index === 0 ? 1 : rgba.alpha * opacity
+      let mix = (top: number, bottom: number) =>
+        Math.min(255, bytes(bytes(top * 255) * alpha) + bytes(bottom * (1 - alpha)))
+      painted = { r: mix(rgba.r, painted.r), g: mix(rgba.g, painted.g), b: mix(rgba.b, painted.b) }
+    }
+    return { r: painted.r / 255, g: painted.g / 255, b: painted.b / 255, alpha: 1 }
+  })
+}
 
 /** A token RemixCN changed from shadcn's value to meet a contrast rule, or to keep a bold accent on the primary color. */
 export interface TokenAdjustment {
@@ -102,6 +163,18 @@ function passes(color: Oklch, surfaces: Rgba[], minimum: number) {
   return surfaces.every((surface) => paintedContrast(rgba, surface) >= minimum)
 }
 
+const written = (candidate: Oklch) => readOklch(formatOklch(candidate))
+
+/** Each lightness of a color, as the token will be written, nearest first, a thousandth at a time. Hue and chroma stay. */
+function* byLightness(color: Oklch): Generator<Oklch> {
+  let start = Math.round(color.l * 1000)
+  for (let distance = 0; distance <= 1000; distance++) {
+    for (let l of distance === 0 ? [start] : [start - distance, start + distance]) {
+      if (l >= 0 && l <= 1000) yield written({ ...color, l: l / 1000, alpha: 1 })
+    }
+  }
+}
+
 /**
  * The nearest color that meets the rule, as the token will be written: a
  * translucent token first grows more opaque, a percent at a time, then the
@@ -109,32 +182,39 @@ function passes(color: Oklch, surfaces: Rgba[], minimum: number) {
  * and chroma stay.
  */
 function nearestPassing(color: Oklch, surfaces: Rgba[], minimum: number): Oklch | undefined {
-  let written = (candidate: Oklch) => readOklch(formatOklch(candidate))
-
   for (let percent = Math.round(color.alpha * 100) + 1; percent < 100; percent++) {
     let candidate = written({ ...color, alpha: percent / 100 })
     if (passes(candidate, surfaces, minimum)) return candidate
   }
-
-  let start = Math.round(color.l * 1000)
-  for (let distance = 0; distance <= 1000; distance++) {
-    for (let l of [start - distance, start + distance]) {
-      if (l < 0 || l > 1000) continue
-      let candidate = written({ ...color, l: l / 1000, alpha: 1 })
-      if (passes(candidate, surfaces, minimum)) return candidate
-    }
-  }
+  for (let candidate of byLightness(color)) if (passes(candidate, surfaces, minimum)) return candidate
   return undefined
 }
 
-function keepContrast(tokens: Tokens, scheme: Scheme, bold: boolean): TokenAdjustment[] {
+/** The contract earlier remixcn versions kept, before the primary color had to read as text: their preset.css holds its tokens. */
+const earlierContrastRules: readonly ContrastRule[] = contrastRules.map((rule) =>
+  rule.token === 'primary'
+    ? boundary('primary', 'background')
+    : rule.token === 'primary-foreground'
+      ? text('primary-foreground', 'primary')
+      : rule,
+)
+
+function keepContrast(
+  tokens: Tokens,
+  scheme: Scheme,
+  bold: boolean,
+  rules: readonly ContrastRule[],
+): TokenAdjustment[] {
   let adjustments: TokenAdjustment[] = []
   let change = (token: string, to: string, reason: string) => {
     adjustments.push({ scheme, token, from: tokens[token], to, reason })
     tokens[token] = to
   }
+  let reasonOf = (rule: ContrastRule) => `${rule.minimum}:1 on ${rule.against.map(surfaceName).join(', ')}`
+  let surfacesOf = (rule: ContrastRule, on: Tokens = tokens) =>
+    rule.against.flatMap((surface) => paintSurface(on, surface))
 
-  for (let rule of contrastRules) {
+  for (let [index, rule] of rules.entries()) {
     if (bold && rule.token === 'accent-foreground') {
       for (let [token, source] of [
         ['accent', 'primary'],
@@ -144,13 +224,30 @@ function keepContrast(tokens: Tokens, scheme: Scheme, bold: boolean): TokenAdjus
       }
     }
 
-    let surfaces = rule.against.map((token) => oklchToRgba(readOklch(tokens[token])))
     let color = readOklch(tokens[rule.token])
-    if (passes(color, surfaces, rule.minimum)) continue
+    if (passes(color, surfacesOf(rule), rule.minimum)) continue
 
-    let fixed = nearestPassing(color, surfaces, rule.minimum)
-    if (!fixed) throw new Error(`No ${scheme} --${rule.token} reaches ${rule.minimum}:1 on ${rule.against.join(', ')}.`)
-    change(rule.token, formatOklch(fixed), `${rule.minimum}:1 on --${rule.against.join(', --')}`)
+    let fixed = nearestPassing(color, surfacesOf(rule), rule.minimum)
+    if (!fixed && rule.moves) {
+      let moved = rule.moves
+      let kept = rules.slice(0, index).filter((earlier) => earlier.token === moved)
+      let [darkest, lightest] = [0, 1].map((l) => written({ ...color, l, alpha: 1 }))
+      // The token keeps its side, light or dark, where a move allows it, and turns only where none does.
+      let sides = color.l >= 0.5 ? [[lightest], [darkest, lightest]] : [[darkest], [darkest, lightest]]
+      search: for (let ends of sides) {
+        for (let candidate of byLightness(readOklch(tokens[moved]))) {
+          let trial = { ...tokens, [moved]: formatOklch(candidate) }
+          if (!kept.every((earlier) => passes(candidate, surfacesOf(earlier, trial), earlier.minimum))) continue
+          let surfaces = surfacesOf(rule, trial)
+          if (!ends.some((end) => passes(end, surfaces, rule.minimum))) continue
+          change(moved, formatOklch(candidate), `${reasonOf(rule)} for its --${rule.token}`)
+          fixed = nearestPassing(color, surfaces, rule.minimum)
+          break search
+        }
+      }
+    }
+    if (!fixed) throw new Error(`No ${scheme} --${rule.token} reaches ${reasonOf(rule)}.`)
+    change(rule.token, formatOklch(fixed), reasonOf(rule))
   }
   return adjustments
 }
@@ -182,11 +279,15 @@ function option<Option extends { value: string }>(options: readonly Option[], va
 
 /** Resolves a valid preset, such as a parse result's config, to its style, fonts, icons and tokens. */
 export function resolvePreset(config: PresetConfig): ResolvedPreset {
+  return resolveWith(config, contrastRules)
+}
+
+function resolveWith(config: PresetConfig, rules: readonly ContrastRule[]): ResolvedPreset {
   let radius = styleRadius(config)
   let { light, dark } = shadcnTokens({ ...config, radius })
   let { radius: size, ...lightColors } = light
   let bold = config.menuAccent === 'bold'
-  let adjustments = [...keepContrast(lightColors, 'light', bold), ...keepContrast(dark, 'dark', bold)]
+  let adjustments = [...keepContrast(lightColors, 'light', bold, rules), ...keepContrast(dark, 'dark', bold, rules)]
 
   let body = option(fontOptions, config.font)
   let headingInherits = config.fontHeading === 'inherit' || config.fontHeading === config.font
@@ -266,14 +367,18 @@ export function presetStyleSheet(resolved: ResolvedPreset, parts: readonly Prese
 
 /**
  * The stylesheets earlier remixcn versions wrote for the same preset, newest
- * first: before the tokens moved into the base layer, they sat in a plain
- * `:root` rule. An install replaces one of them as its own output.
+ * first: before the primary color had to read as text, its tokens kept the
+ * earlier contract, and before the tokens moved into the base layer, they sat
+ * in a plain `:root` rule. An install replaces one of them as its own output.
  */
 export function earlierPresetStyleSheets(
   resolved: ResolvedPreset,
   parts: readonly PresetPart[] = presetParts,
 ): string[] {
-  return [styleSheet(resolved, parts, false)]
+  let earlier = resolveWith(resolved.config, earlierContrastRules)
+  let current = styleSheet(resolved, parts, true)
+  let sheets = new Set([styleSheet(earlier, parts, true), styleSheet(earlier, parts, false)])
+  return [...sheets].filter((sheet) => sheet !== current)
 }
 
 function styleSheet(resolved: ResolvedPreset, parts: readonly PresetPart[], layered: boolean): string {
