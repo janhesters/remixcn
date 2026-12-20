@@ -7,14 +7,13 @@
 // stylesheet, and its style picks the grid's width and gap and the cards'
 // own differences, such as square bars under Lyra and Sera. A link or a
 // form stays on the page.
-import { clientEntry, css, on, ref } from 'remix/component'
+import { clientEntry, css, on } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 
-import { defaultPreset, styleOptions } from '../../../../packages/cli/src/preset.ts'
-import type { PresetConfig, PresetStyle } from '../../../../packages/cli/src/preset.ts'
 import type { CivilDate } from '../../../../registry/lib/civil-date.ts'
 import { canvasLayout } from './canvas-01-kit.tsx'
-import { presetAppliedType } from './create-canvas.tsx'
+import { framePreset } from './create-canvas.tsx'
+import { followPreset } from './create-preset.ts'
 import {
   ClaimableBalance,
   ContributionHistory,
@@ -96,14 +95,6 @@ const styles = {
   cell: css({ display: 'flex', flexDirection: 'column', minWidth: 0 }),
 }
 
-const styleValues = new Set<string>(styleOptions.map((option) => option.value))
-
-/** The style the frame shows now: the one it applied last, or the default preset's before it applies one. */
-function shownStyle(): PresetStyle {
-  let style = document.documentElement.dataset.presetStyle
-  return style && styleValues.has(style) ? (style as PresetStyle) : defaultPreset.style
-}
-
 /** One card's slot, named by its upstream file. */
 function Cell(handle: Handle<{ name: string; children?: RemixNode }>) {
   return () => (
@@ -124,25 +115,13 @@ const keepLinks = on<HTMLElement>('click', (event) => {
 const keepSubmits = on<HTMLElement>('submit', (event) => event.preventDefault())
 
 export const DefaultCanvas = clientEntry(import.meta.url, function DefaultCanvas(handle: Handle<{ today: CivilDate }>) {
-  let style: PresetStyle = defaultPreset.style
-
-  let follow = ref((_node, signal) => {
-    style = shownStyle()
-    void handle.update()
-    window.addEventListener(
-      presetAppliedType,
-      (event) => {
-        style = (event as CustomEvent<PresetConfig>).detail.style
-        void handle.update()
-      },
-      { signal },
-    )
-  })
+  let shown = followPreset(handle, framePreset)
 
   return () => {
     let { today } = handle.props
+    let { style } = shown.preset()
     return (
-      <div data-create-canvas-01="" data-style={style} mix={[styles.shell, keepLinks, keepSubmits, follow]}>
+      <div data-create-canvas-01="" data-style={style} mix={[styles.shell, keepLinks, keepSubmits, shown.follow]}>
         <h1 mix={styles.heading}>Canvas 01</h1>
         <div mix={styles.row}>
           <div data-slot="capture-target" mix={styles.grid}>

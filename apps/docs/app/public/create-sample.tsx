@@ -6,11 +6,10 @@
 // Its icons are drawn by the preset's icon library, and its text in the
 // preset's local fonts, through create-assets.css. Its Read the docs link
 // opens the docs landing page in the editor's window, not inside the frame.
-import { clientEntry, css, ref } from 'remix/component'
+import { clientEntry, css } from 'remix/component'
 import type { Handle } from 'remix/component'
 
-import { defaultPreset, fontOptions, parsePresetCode } from '../../../../packages/cli/src/preset.ts'
-import type { PresetConfig } from '../../../../packages/cli/src/preset.ts'
+import { fontOptions } from '../../../../packages/cli/src/preset.ts'
 import { resolvePreset } from '../../../../packages/cli/src/preset-theme.ts'
 import { badge } from '../../../../registry/ui/badge.tsx'
 import { button } from '../../../../registry/ui/button.tsx'
@@ -18,7 +17,8 @@ import { card } from '../../../../registry/ui/card.tsx'
 import { menu, onMenuCheckedChange } from '../../../../registry/ui/dropdown-menu.tsx'
 import { field } from '../../../../registry/ui/field.tsx'
 import { input } from '../../../../registry/ui/input.tsx'
-import { presetAppliedType } from './create-canvas.tsx'
+import { framePreset } from './create-canvas.tsx'
+import { followPreset } from './create-preset.ts'
 import { presetIcon } from './preset-icon.tsx'
 
 const PlusIcon = presetIcon('plus')
@@ -73,35 +73,17 @@ const bars = [
   { token: 'chart-5', height: '30%' },
 ]
 
-function shownPreset(): PresetConfig {
-  let code = document.documentElement.dataset.preset
-  let parsed = code ? parsePresetCode(code) : undefined
-  return parsed?.ok ? parsed.config : defaultPreset
-}
-
 export interface CreateSampleProps {
   /** The docs landing page's URL, which the footer's link opens. */
   docs: string
 }
 
 export const CreateSample = clientEntry(import.meta.url, function CreateSample(handle: Handle<CreateSampleProps>) {
-  let config = defaultPreset
+  let shown = followPreset(handle, framePreset)
   let notifications = true
 
-  let follow = ref((_node, signal) => {
-    config = shownPreset()
-    void handle.update()
-    window.addEventListener(
-      presetAppliedType,
-      (event) => {
-        config = (event as CustomEvent<PresetConfig>).detail
-        void handle.update()
-      },
-      { signal },
-    )
-  })
-
   return () => {
+    let config = shown.preset()
     let resolved = resolvePreset(config)
     let heading = resolved.fonts.headingInherits ? resolved.fonts.body : resolved.fonts.heading
     let radius = resolved.radius === 'default' ? 'Default' : resolved.radius
@@ -112,7 +94,7 @@ export const CreateSample = clientEntry(import.meta.url, function CreateSample(h
         data-create-sample=""
         data-style={config.style}
         data-icon-library={config.iconLibrary}
-        mix={[styles.page, follow]}
+        mix={[styles.page, shown.follow]}
       >
         <div mix={[card(), styles.card]}>
           <div mix={card.header()}>

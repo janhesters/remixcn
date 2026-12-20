@@ -26,14 +26,9 @@ import { slider } from '../../../../registry/ui/slider.tsx'
 import { switchControl } from '../../../../registry/ui/switch.tsx'
 import { textarea } from '../../../../registry/ui/textarea.tsx'
 import { ChevronUpIcon, SearchIcon, previewIcons } from './create-alternate-icons.tsx'
-import {
-  followPreset,
-  keptOnCard,
-  presetLabels,
-  underLyraMira,
-  underLyraMiraSera,
-  underSera,
-} from './create-alternate-preset.ts'
+import { keptOnCard, presetLabels, underLyraMira, underLyraMiraSera, underSera } from './create-alternate-preset.ts'
+import { framePreset } from './create-canvas.tsx'
+import { followPreset } from './create-preset.ts'
 import { Status } from './showcase-cards.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -180,7 +175,7 @@ const swatchTokens = [
 
 /** The style's title and the heading font, a pangram, and twelve of the preset's colors. */
 export const StyleOverview = clientEntry(import.meta.url, function StyleOverview(handle: Handle) {
-  let shown = followPreset(handle)
+  let shown = followPreset(handle, framePreset)
 
   return () => {
     let labels = presetLabels(shown.preset())
@@ -221,7 +216,7 @@ const categories = [
  * Share Feedback dialog whose Submit closes it and says what it would send.
  */
 export const TypographySpecimen = clientEntry(import.meta.url, function TypographySpecimen(handle: Handle) {
-  let shown = followPreset(handle)
+  let shown = followPreset(handle, framePreset)
   let open = false
   let message = ''
 
@@ -349,7 +344,7 @@ export const TypographySpecimen = clientEntry(import.meta.url, function Typograp
 
 /** Sixteen icons, each in a square, drawn by the canvas for every icon library. */
 export const IconPreviewGrid = clientEntry(import.meta.url, function IconPreviewGrid(handle: Handle) {
-  let shown = followPreset(handle)
+  let shown = followPreset(handle, framePreset)
 
   return () => (
     <div data-create-icon-grid="" data-icon-library={shown.preset().iconLibrary} mix={[card(), shown.follow]}>

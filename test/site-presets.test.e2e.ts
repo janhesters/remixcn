@@ -9,12 +9,20 @@ import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
-import { defaultPreset, encodePreset, iconLibraryOptions, updatePreset } from '../packages/cli/src/preset.ts'
+import {
+  defaultPreset,
+  encodePreset,
+  iconLibraryOptions,
+  parsePresetCode,
+  updatePreset,
+} from '../packages/cli/src/preset.ts'
 import type { PresetField, PresetFont, PresetIconLibrary } from '../packages/cli/src/preset.ts'
 import { presetFontFace, presetFontFaces, presetFontStack, systemFontStacks } from '../packages/cli/src/preset-fonts.ts'
 import { presetIconDrawing, presetIconLibraries } from '../packages/cli/src/preset-icons.ts'
+import { presetStyleSheet, resolvePreset } from '../packages/cli/src/preset-theme.ts'
 import { href } from '../apps/docs/app/site.ts'
 import { createNoticesUrl } from '../apps/docs/app/create.tsx'
+import { createHold } from './held-entry.ts'
 import { button, open, useSiteBuild } from './site.ts'
 import type { Page } from './site.ts'
 
@@ -357,5 +365,73 @@ describe('the preset icons', () => {
     let handle = (await page.locator('iframe[data-create-frame]').elementHandle())!
     await assertIcons((await handle.contentFrame())!, 'remixicon', 'the reopened link')
     assert.deepEqual(problems, [])
+  })
+})
+
+describe('the preset stylesheet', () => {
+  const canvas02 = href('create/preview/preview/')
+  const presetSheets = (frame: Frame) =>
+    frame.locator('style[data-create-preset]').evaluateAll((sheets) =>
+      sheets.map((sheet) => ({
+        code: sheet.getAttribute('data-create-preset'),
+        text: sheet.textContent,
+        inHead: sheet.parentElement === document.head,
+      })),
+    )
+  const sheetOf = (preset: string) => {
+    let parsed = parsePresetCode(preset)
+    assert.ok(parsed.ok)
+    return presetStyleSheet(resolvePreset(parsed.config))
+  }
+
+  it('renders one sheet in the head that follows each preset the editor sends, and every card shows the same one', async (t) => {
+    let first = code({ style: 'lyra', theme: 'blue' })
+    let { page, problems } = await open(t, `${create}?preset=${first}&item=preview`)
+    let welcome = page.getByRole('dialog', { name: 'Build your own RemixCN' })
+    await welcome.getByRole('button', { name: 'Get Started' }).click()
+    await welcome.waitFor({ state: 'hidden' })
+    let handle = (await page.locator('iframe[data-create-frame]').elementHandle())!
+    let frame = (await handle.contentFrame())!
+    await settled(frame, first)
+    assert.deepEqual(await presetSheets(frame), [{ code: first, text: sheetOf(first), inHead: true }])
+
+    let last = code({ style: 'mira', theme: 'green', iconLibrary: 'tabler' })
+    await page.evaluate(
+      ([codes]) => {
+        let target = document.querySelector<HTMLIFrameElement>('iframe[data-create-frame]')!.contentWindow!
+        for (let preset of codes) {
+          target.postMessage({ source: 'remixcn-create', type: 'preset', code: preset }, window.location.origin)
+        }
+      },
+      [[code({ style: 'sera' }), last]],
+    )
+    await settled(frame, last)
+    assert.deepEqual(await presetSheets(frame), [{ code: last, text: sheetOf(last), inHead: true }])
+    assert.equal(await frame.locator('html').getAttribute('data-preset-style'), 'mira')
+    assert.equal(await frame.locator('html').getAttribute('data-preset-icon-library'), 'tabler')
+    assert.match((await frame.locator('[data-create-style-title]').textContent()) ?? '', /^Mira - /)
+    assert.deepEqual(problems, [])
+  })
+
+  it('starts a card whose script runs after the preset applied on that preset', async (t) => {
+    let preset = code({ style: 'sera', iconLibrary: 'phosphor' })
+    let hold = createHold(t)
+    let { page, problems } = await open(t, `${canvas02}?preset=${preset}`, {
+      hold,
+      holdPattern: '**/create-alternate-overview.*',
+    })
+    let title = page.locator('[data-create-style-title]')
+    await until(() => page.locator('html').getAttribute('data-preset'), preset, 'the preset applies first')
+    assert.match((await title.textContent()) ?? '', /^Nova - /, 'the held card still shows the server’s preset')
+    hold.release()
+    await until(async () => ((await title.textContent()) ?? '').startsWith('Sera - '), true, 'the card starts on Sera')
+    assert.deepEqual(await presetSheets(page.mainFrame()), [{ code: preset, text: sheetOf(preset), inHead: true }])
+    assert.deepEqual(problems, [])
+  })
+
+  it('renders no sheet without scripting, where the site’s own tokens show', async (t) => {
+    let { page } = await open(t, `${canvas02}?preset=${code({ style: 'mira' })}`, { javaScript: false })
+    assert.deepEqual(await presetSheets(page.mainFrame()), [])
+    assert.equal(await page.locator('html').getAttribute('data-preset'), null)
   })
 })

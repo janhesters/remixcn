@@ -27,7 +27,8 @@ import {
 import type { ChartConfig } from '../../../../registry/ui/chart.tsx'
 import { progress } from '../../../../registry/ui/progress.tsx'
 import { barRadius } from './canvas-01-kit.tsx'
-import { followPreset } from './create-alternate-preset.ts'
+import { framePreset } from './create-canvas.tsx'
+import { followPreset } from './create-preset.ts'
 import { Status } from './showcase-cards.tsx'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
@@ -150,7 +151,7 @@ const mixDelta = Math.round(((desktopTotal - mobileTotal) / mobileTotal) * 100)
  * the Lyra and Sera styles, as upstream's are.
  */
 export const BarChartCard = clientEntry(import.meta.url, function BarChartCard(handle: Handle) {
-  let shown = followPreset(handle)
+  let shown = followPreset(handle, framePreset)
   let report = opener(handle)
 
   return () => {
