@@ -1,10 +1,11 @@
 // The Create editor's Get Code (#267) on the static build, as GitHub Pages
-// serves it: the header's one project action on wide and phone windows, each
-// tab's and mode's copy for the committed preset, a shared preset after a
-// reload and a canvas change, a preview that never reaches the commands, the
-// keyboard's way through the dialog and back to its button, a clipboard that
-// refuses, reflow at 320px with text at 200%, axe-core in both themes, and the
-// header without JavaScript. test/site.ts holds the build and the helpers.
+// serves it: the header's one project action on wide and phone windows, the
+// cancelable event it opens Get Code with, a header that runs after the
+// editor, each tab's and mode's copy for the committed preset, a shared
+// preset after a reload and a canvas change, a preview that never reaches the
+// commands, the keyboard's way through the dialog and back to its button, a
+// clipboard that refuses, reflow at 320px with text at 200%, axe-core in both
+// themes, and the header without JavaScript. test/site.ts holds the build and the helpers.
 import { readFileSync } from 'node:fs'
 
 import * as assert from 'remix/assert'
@@ -18,6 +19,7 @@ import { getCodeSetup } from '../apps/docs/app/create.tsx'
 import { getCodeOutput, linkedStyleSheets, linkSnippet, themeCss } from '../apps/docs/app/public/create-get-code.ts'
 import { href } from '../apps/docs/app/site.ts'
 import { findAccessibilityViolations } from './accessibility.ts'
+import { createHold } from './held-entry.ts'
 import { hydrated, isFocused, open } from './site.ts'
 import type { Page } from './site.ts'
 import { useSiteBuild } from './site.ts'
@@ -331,6 +333,58 @@ describe('Get Code in the Create editor', () => {
       command('npm'),
     )
     await until(() => framePreset(page), blueCode, 'the frame puts the committed preset back')
+  })
+
+  it('opens only for its own action, which the header asks for with a cancelable event, and gives focus back to it', async (t) => {
+    let { page } = await openEditor(t, `${create}?preset=${blueCode}`)
+    await page.evaluate(() => {
+      let seen: { action: unknown; canceled: boolean }[] = []
+      Object.assign(window, { appActions: seen })
+      window.addEventListener('docs:app-action', (event) =>
+        seen.push({ action: (event as Event & { action?: unknown }).action, canceled: event.defaultPrevented }),
+      )
+    })
+    let other = await getCodeButton(page).evaluate((button) =>
+      button.dispatchEvent(
+        Object.assign(new Event('docs:app-action', { bubbles: true, cancelable: true }), { action: 'deploy' }),
+      ),
+    )
+    assert.equal(other, true, 'the editor leaves another action alone')
+    await new Promise((resolve) => setTimeout(resolve, 300))
+    assert.equal(await dialog(page).count(), 0, 'another action opens nothing')
+
+    await openGetCode(page)
+    assert.deepEqual(
+      await page.evaluate(() => (window as unknown as { appActions: unknown[] }).appActions),
+      [
+        { action: 'deploy', canceled: false },
+        { action: 'get-code', canceled: true },
+      ],
+      'the header names its action, and the editor takes it',
+    )
+    await dialog(page).getByRole('button', { name: 'Close', exact: true }).click()
+    await dialog(page).waitFor({ state: 'hidden' })
+    await until(() => isFocused(getCodeButton(page)), true, 'focus returns to the button that asked')
+  })
+
+  it('waits for the header as well as the editor, and opens once the header runs late', async (t) => {
+    let hold = createHold(t)
+    let { page } = await open(t, `${create}?preset=${blueCode}`, { hold, holdPattern: '**/public/chrome.tsx.js' })
+    let welcome = page.getByRole('dialog', { name: 'Build your own RemixCN' })
+    await welcome.waitFor()
+    await welcome.getByRole('button', { name: 'Get Started' }).click()
+    await welcome.waitFor({ state: 'hidden' })
+    await page.locator('[data-docs-app-ready]').waitFor({ state: 'attached' })
+    assert.equal(await getCodeButton(page).isVisible(), false, 'Get Code waits for the header while the editor runs')
+
+    hold.release()
+    await getCodeButton(page).waitFor()
+    assert.equal(await getCodeButton(page).isEnabled(), true, 'the header turns Get Code on once it runs')
+    await openGetCode(page)
+    assert.equal(await dialog(page).getAttribute('data-preset'), blueCode)
+    await page.keyboard.press('Escape')
+    await dialog(page).waitFor({ state: 'hidden' })
+    await until(() => isFocused(getCodeButton(page)), true, 'focus returns to Get Code')
   })
 
   it('works from the keyboard, and gives focus back to its header button', async (t) => {
