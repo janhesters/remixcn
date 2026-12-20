@@ -3,11 +3,13 @@ import { createTestServer } from 'remix/node-fetch-server/test'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
+import { contrastRatio } from '../scripts/color.ts'
 import { findAccessibilityViolations } from './accessibility.ts'
 import { createControls } from './fixtures/controls/server.tsx'
 import { createHold } from './held-entry.ts'
 import type { Hold } from './held-entry.ts'
 import { assertNamedByLegend } from './legend.ts'
+import { toRgba } from './paint.ts'
 import { suppressValidationMessages } from './validation.ts'
 
 interface OpenOptions {
@@ -75,6 +77,37 @@ function systemColor(page: Page, color: string) {
     probe.remove()
     return value
   }, color)
+}
+
+// What a checked radio paints, from its screenshot decoded on a canvas: the
+// middle of its dot, and its fill on the same row between the ring and the dot.
+async function paintedRadio(page: Page, radio: ReturnType<Page['locator']>) {
+  let png = (await radio.screenshot({ animations: 'disabled' })).toString('base64')
+  return page.evaluate(async (data) => {
+    let image = new Image()
+    image.src = `data:image/png;base64,${data}`
+    await image.decode()
+    let canvas = document.createElement('canvas')
+    canvas.width = image.width
+    canvas.height = image.height
+    let context = canvas.getContext('2d', { willReadFrequently: true })!
+    context.drawImage(image, 0, 0)
+    let row = Math.floor(image.height / 2)
+    let pixel = (x: number) => [...context.getImageData(x, row, 1, 1).data]
+    return { dot: pixel(Math.floor(image.width / 2)), fill: pixel(Math.floor(image.width / 8)) }
+  }, png)
+}
+
+// Forced colors keep the checked radio's dot clear of its fill: the fill is
+// the canvas, and the dot and the ring the text color, in every engine.
+async function assertForcedCheckedRadio(page: Page, radio: ReturnType<Page['locator']>, label: string) {
+  assert.equal(await computed(radio, 'background-color'), await systemColor(page, 'Canvas'), label)
+  let text = await systemColor(page, 'CanvasText')
+  assert.equal(await computed(radio, 'border-top-color'), text, label)
+  assert.equal(await drawn(radio, 'border-top-color'), text, label)
+  let { dot, fill } = await paintedRadio(page, radio)
+  let ratio = contrastRatio(toRgba(dot), toRgba(fill))
+  assert.ok(ratio >= 4.5, `${label}: the dot paints ${dot} on ${fill}, ${ratio.toFixed(2)}:1`)
 }
 
 // The states assistive technology reads, from the accessibility tree.
@@ -479,6 +512,7 @@ describe('controls', () => {
         assert.equal(await computed(radio, 'border-top-style'), 'solid', `${name}, ${scheme}`)
         assert.equal(await computed(radio, 'border-top-color'), text, `${name}, ${scheme}`)
       }
+      await assertForcedCheckedRadio(page, density.getByRole('radio', { name: 'Comfortable' }), scheme)
     }
     await page.emulateMedia({ colorScheme: 'light', forcedColors: 'active' })
 
@@ -517,6 +551,7 @@ describe('controls', () => {
       assert.equal(await drawn(checked, 'border-top-color'), text, scheme)
       assert.equal(await computed(checked, 'border-top-color'), text, scheme)
       assert.equal(await computed(unchecked, 'border-top-color'), text, scheme)
+      await assertForcedCheckedRadio(page, checked, scheme)
     }
   })
 
