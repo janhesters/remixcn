@@ -108,6 +108,57 @@ describe('nativeDialog on a plain dialog', () => {
     assert.deepEqual(closes, ['close'])
   })
 
+  it('settles a close the browser made once its owner accepts it, and settles the next opening', async (t) => {
+    let { settled, options } = recorder()
+    let dialog = (open: boolean) => (
+      <dialog mix={nativeDialog(options(open))}>
+        <form method="dialog">
+          <button>Done</button>
+        </form>
+      </dialog>
+    )
+    let mounted = await mountMixins<HTMLDialogElement>(t, dialog(true))
+    await frames()
+    assert.deepEqual(settled, [true])
+
+    mounted.element.querySelector('button')!.click()
+    await new Promise((resolve) => mounted.element.addEventListener('close', resolve, { once: true }))
+    await mounted.update({ element: dialog(false) })
+    await frames()
+    assert.equal(mounted.element.open, false)
+    assert.deepEqual(settled, [true, false])
+
+    await mounted.update({ element: dialog(false) })
+    await frames()
+    assert.deepEqual(settled, [true, false], 'a render that keeps it closed settles nothing more')
+
+    await mounted.update({ element: dialog(true) })
+    await frames()
+    assert.ok(mounted.element.matches(':modal'))
+    assert.deepEqual(settled, [true, false, true])
+  })
+
+  it('opens it again when its owner declines a close the browser made, and settles nothing', async (t) => {
+    let { settled, closes, options } = recorder()
+    let dialog = () => (
+      <dialog mix={nativeDialog(options(true))}>
+        <form method="dialog">
+          <button>Done</button>
+        </form>
+      </dialog>
+    )
+    let mounted = await mountMixins<HTMLDialogElement>(t, dialog())
+    await frames()
+
+    mounted.element.querySelector('button')!.click()
+    await new Promise((resolve) => mounted.element.addEventListener('close', resolve, { once: true }))
+    await mounted.update({ element: dialog() })
+    await frames()
+    assert.ok(mounted.element.matches(':modal'), 'the owner kept it open')
+    assert.deepEqual(closes, ['close'])
+    assert.deepEqual(settled, [true])
+  })
+
   it('lets go of the page when it is removed from a modal dialog that stays mounted', async (t) => {
     let { options } = recorder()
     let outside = outsideButton(t)

@@ -606,10 +606,18 @@ describe('Dialog in the browser', () => {
 
   it('follows a native close, such as a form with method="dialog", and lets a controlled owner keep it open', async (t) => {
     let reasons: DialogChangeReason[] = []
+    let completed: boolean[] = []
     let { $, act } = mount(
       t,
       <dialog.Context defaultOpen>
-        <dialog mix={[dialog.content(), onDialogChange((event) => void reasons.push(event.reason))]}>
+        <button mix={dialog.trigger()}>Terms</button>
+        <dialog
+          mix={[
+            dialog.content(),
+            onDialogChange((event) => void reasons.push(event.reason)),
+            onDialogChangeComplete((event) => void completed.push(event.open)),
+          ]}
+        >
           <h2 mix={dialog.title()}>Terms</h2>
           <form method="dialog">
             <button type="submit">Accept</button>
@@ -618,32 +626,65 @@ describe('Dialog in the browser', () => {
       </dialog.Context>,
     )
     await act(() => {})
+    await nextFrame()
     let native = $('dialog') as HTMLDialogElement
     assert.ok(native.matches(':modal'))
+    assert.deepEqual(completed, [true])
 
     await act(() => button('Accept').click())
     await new Promise((resolve) => setTimeout(resolve, 20))
     await act(() => {})
+    await nextFrame()
     assert.equal(native.open, false)
     assert.deepEqual(reasons, ['none'])
+    assert.deepEqual(completed, [true, false], 'the closing completes once')
 
-    let kept = mount(
-      t,
-      <dialog.Context open>
-        <dialog mix={dialog.content()}>
-          <h2 mix={dialog.title()}>Required</h2>
-          <form method="dialog">
-            <button type="submit">Skip</button>
-          </form>
-        </dialog>
-      </dialog.Context>,
-    )
-    await kept.act(() => {})
+    await act(() => button('Terms').click())
+    await nextFrame()
+    assert.ok(native.matches(':modal'))
+    assert.deepEqual(completed, [true, false, true], 'the next opening completes')
+
+    let kept: boolean[] = []
+    function Owner(handle: Handle<{ accept: boolean }>) {
+      let open = true
+      return () => (
+        <InvoiceDialog
+          open={open}
+          extra={
+            <form method="dialog">
+              <button type="submit">Skip</button>
+            </form>
+          }
+          onChange={(event) => {
+            if (!handle.props.accept) return
+            open = event.open
+            void handle.update()
+          }}
+          onComplete={(open) => void kept.push(open)}
+        />
+      )
+    }
+
+    let owner = mount(t, <Owner accept={false} />)
+    await owner.act(() => {})
+    await nextFrame()
     let required = [...document.querySelectorAll('dialog')].at(-1)!
-    await kept.act(() => button('Skip').click())
+    assert.deepEqual(kept, [true])
+
+    await owner.act(() => button('Skip').click())
     await new Promise((resolve) => setTimeout(resolve, 20))
-    await kept.act(() => {})
+    await owner.act(() => {})
+    await nextFrame()
     assert.ok(required.matches(':modal'), 'the owner kept it open, so it opens again')
+    assert.deepEqual(kept, [true], 'a declined closing completes nothing, and the reopening nothing new')
+
+    await owner.act(() => owner.root.render(<Owner accept />))
+    await owner.act(() => button('Skip').click())
+    await new Promise((resolve) => setTimeout(resolve, 20))
+    await owner.act(() => {})
+    await nextFrame()
+    assert.equal(required.open, false)
+    assert.deepEqual(kept, [true, false], 'the accepted closing completes once')
   })
 
   it('keeps its open state while its children change, and reports when an opening or closing finished', async (t) => {
