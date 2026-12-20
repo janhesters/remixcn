@@ -28,7 +28,14 @@ import { catalogFiles } from './app/catalog.ts'
 import { createDocsSite, notFoundPath } from './app/router.tsx'
 import type { DocsSiteOptions } from './app/router.tsx'
 import { basePath } from './app/site.ts'
-import { findAssetUrls, rewriteAssetUrls, rewriteRelativeImports, staticAssetUrl, staticFilePath } from './static.ts'
+import {
+  findAssetUrls,
+  findDynamicImports,
+  rewriteAssetUrls,
+  rewriteRelativeImports,
+  staticAssetUrl,
+  staticFilePath,
+} from './static.ts'
 
 /** Marks a site build. GitHub Pages then serves the files as they are, without Jekyll. */
 const marker = '.nojekyll'
@@ -133,6 +140,7 @@ export async function buildSite(out: string, options: DocsSiteOptions = {}): Pro
       assets.set(url, text)
       findAssetUrls(text, assetPrefix).forEach(follow)
       if (type.includes('javascript')) {
+        findDynamicImports(text, url, assetPrefix).forEach(follow)
         let { filePath } = await docs.assets.getAssetDetails(url)
         if (filePath) (await docs.assets.getPreloads(filePath)).forEach(follow)
       }

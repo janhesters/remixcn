@@ -1,7 +1,14 @@
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { findAssetUrls, rewriteAssetUrls, rewriteRelativeImports, staticAssetUrl, staticFilePath } from './static.ts'
+import {
+  findAssetUrls,
+  findDynamicImports,
+  rewriteAssetUrls,
+  rewriteRelativeImports,
+  staticAssetUrl,
+  staticFilePath,
+} from './static.ts'
 
 describe('findAssetUrls', () => {
   it('finds asset URLs in attributes, import maps, client entry ids and compiled imports', () => {
@@ -76,6 +83,25 @@ describe('rewriteRelativeImports', () => {
         'let text = "./theme.ts";',
       ].join('\n'),
     )
+  })
+})
+
+describe('findDynamicImports', () => {
+  it("lists a module's relative dynamic imports under the asset prefix, once each, and nothing else", () => {
+    let code = [
+      'import { pageTheme } from "./theme.ts";',
+      'let guard = await import("./example-guard.tsx");',
+      "let again = import( './example-guard.tsx' );",
+      'let other = import("../dev/entry.ts");',
+      'let outside = import("../../../../registry/ui/button.tsx");',
+      'let named = import(moduleUrl);',
+      'let text = "import(./search.tsx)";',
+    ].join('\n')
+
+    assert.deepEqual(findDynamicImports(code, '/remixcn/assets/docs/public/entry.ts', '/remixcn/assets/'), [
+      '/remixcn/assets/docs/public/example-guard.tsx',
+      '/remixcn/assets/docs/dev/entry.ts',
+    ])
   })
 })
 
