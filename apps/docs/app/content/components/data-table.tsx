@@ -83,7 +83,10 @@ export const Invoices = clientEntry(
   keyboard: [
     ['Tab', 'Moves through the filter, the sort buttons, the checkboxes, the menus and the page controls.'],
     ['Enter, Space on a header', 'Sorts by that column, then the other way.'],
-    ['Enter in the filter', 'With url, sends the filter without JavaScript; with it, typing sends it.'],
+    [
+      'Enter in the filter',
+      'With url, sends the filter; once Remix runs, typing sends it where Remix can navigate in place.',
+    ],
     ['Space on a checkbox', 'Selects the row, or every row on the page.'],
     ['Arrow keys, Escape in a menu', 'Work as in Dropdown Menu, and Escape returns focus to the menu’s button.'],
   ],

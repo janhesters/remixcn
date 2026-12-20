@@ -15,11 +15,21 @@ interface OpenOptions {
   colorScheme?: 'light' | 'dark'
   // How the clipboard answers a write; it records each one. Leaves the browser's own clipboard when unset.
   clipboard?: 'resolve' | 'reject'
+  // What Remix finds of the Navigation API it takes navigations in place with: all of it, no window.navigation, or no
+  // NavigateEvent.prototype.sourceElement. Without either, it leaves every navigation to the browser.
+  interception?: 'on' | 'no-navigation' | 'no-source-element'
 }
 
 async function open(
   t: TestContext,
-  { javaScript = 'on', path = '/', width = 1280, colorScheme = 'light', clipboard }: OpenOptions = {},
+  {
+    javaScript = 'on',
+    path = '/',
+    width = 1280,
+    colorScheme = 'light',
+    clipboard,
+    interception = 'on',
+  }: OpenOptions = {},
 ) {
   let examples = await createTableExamples()
   t.after(() => void examples.close())
@@ -57,6 +67,14 @@ async function open(
         },
       })
     }, clipboard)
+  }
+  if (interception !== 'on') {
+    await page.addInitScript((missing) => {
+      if (missing === 'no-navigation')
+        Object.defineProperty(window, 'navigation', { configurable: true, value: undefined })
+      else if (typeof NavigateEvent === 'function')
+        delete (NavigateEvent.prototype as { sourceElement?: unknown }).sourceElement
+    }, interception)
   }
   await page.setViewportSize({ width, height: 720 })
   await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
@@ -792,6 +810,39 @@ describe('Data Table with its state in the URL', () => {
     assert.equal(search(page), '?q=customer1&sort=-amount&size=5')
     assert.deepEqual(errors, [])
   })
+
+  for (let interception of ['no-navigation', 'no-source-element'] as const) {
+    it(`keeps typing in the filter and sends it with Enter when Remix can't take navigations in place (${interception})`, async (t) => {
+      let { page, errors } = await open(t, { path: '/payments?sort=amount&page=2&size=5', interception })
+      assert.equal(
+        await page.evaluate(() => {
+          let NavigateEvent = (window as { NavigateEvent?: { prototype: object } }).NavigateEvent
+          return Boolean(window.navigation) && NavigateEvent !== undefined && 'sourceElement' in NavigateEvent.prototype
+        }),
+        false,
+        'the page finds no interceptable Navigation API',
+      )
+      let navigations: string[] = []
+      page.on('framenavigated', (frame) => frame === page.mainFrame() && navigations.push(new URL(frame.url()).search))
+
+      let filter = page.getByRole('searchbox', { name: 'Filter emails' })
+      await filter.focus()
+      await page.keyboard.type('customer1')
+      assert.equal(await filter.inputValue(), 'customer1')
+      assert.ok(await filter.evaluate((input) => input === document.activeElement), 'focus stays in the filter')
+      assert.deepEqual(navigations, [], 'typing loads no document')
+      assert.equal(await page.locator('[data-slot="data-table-page"]').textContent(), 'Page 2 of 5')
+
+      await page.keyboard.press('Enter')
+      await page.waitForURL(/\?q=customer1&sort=amount&size=5$/)
+      await page.locator('html[data-ready]').waitFor({ state: 'attached', timeout: 30_000 })
+      assert.deepEqual(navigations, ['?q=customer1&sort=amount&size=5'], 'Enter loads one document, on the first page')
+      assert.equal(await page.locator('[data-slot="data-table-page"]').textContent(), 'Page 1 of 2')
+      assert.deepEqual(await pageIds(page), ['pay-015', 'pay-016', 'pay-010', 'pay-017', 'pay-011'])
+      assert.equal(await page.getByRole('searchbox', { name: 'Filter emails' }).inputValue(), 'customer1')
+      assert.deepEqual(errors, [])
+    })
+  }
 
   it('drops a filter still on its way when Back goes to an earlier URL', async (t) => {
     let { page, errors } = await open(t, { path: '/payments' })
