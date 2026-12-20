@@ -3,7 +3,7 @@
 // runtime and no snippet can add markup. The parts that run in the browser,
 // a source pane's copy button and an example's guard, are client entries.
 import { css } from 'remix/component'
-import type { Handle, RemixNode } from 'remix/component'
+import type { Handle, RemixNode, SerializableObject } from 'remix/component'
 
 import { breadcrumb } from '../../../registry/ui/breadcrumb.tsx'
 import { alert } from '../../../registry/ui/alert.tsx'
@@ -13,14 +13,15 @@ import type { IconProps } from '../../../registry/lib/icons.tsx'
 import { transition, visuallyHidden } from '../../../registry/lib/styles.ts'
 import { table } from '../../../registry/ui/table.tsx'
 import { codeBlock, CodeBlockContent } from '../../../registry/ui/code-block.tsx'
-import { ExampleGuard } from './public/example-guard.tsx'
+import { examplePreviewEntry, GuardedExample } from './public/example-guard.tsx'
+import type { PreviewOptions } from './public/example-guard.tsx'
 import { isEligibleDocsHref } from './public/docs-nav.ts'
 import { isPlain, languageOf, tokenize } from './public/highlight.ts'
 import type { Language } from './public/highlight.ts'
 import { MethodTabs, methodIds } from './public/install-tabs.tsx'
 import { CopyShownCode, SourcePane, ToneText, toneLines, toneNodes, toneRule } from './public/source-pane.tsx'
 import { href } from './site.ts'
-import { readExample } from './source.ts'
+import { exampleUrl, readExample } from './source.ts'
 
 const space = (steps: number) => `calc(var(--spacing) * ${steps})`
 const text = (size: string) => ({ fontSize: `var(--text-${size})`, lineHeight: `var(--text-${size}--line-height)` })
@@ -123,43 +124,6 @@ const styles = {
   // An earlier id takes no grid row, so it adds no gap, and lands where the example starts.
   earlierAnchor: css({ position: 'absolute', scrollMarginBlockStart: space(20) }),
   description: css(description),
-  // A rounded panel about 290px tall, as Base UI's docs show their demos,
-  // with the example in its middle. A taller example makes it grow. An example
-  // that opens panels sits at its top instead, so it grows downward (#231).
-  preview: css({
-    position: 'relative',
-    display: 'grid',
-    gridTemplateColumns: 'minmax(0, 1fr)',
-    alignContent: 'center',
-    justifyItems: 'center',
-    gap: space(4),
-    minHeight: '18rem',
-    padding: space(6),
-    border: '1px solid var(--border)',
-    borderRadius: 'var(--radius-lg)',
-    '@media (width < 40rem)': { padding: space(4) },
-    '&[data-align="start"]': { alignContent: 'start' },
-  }),
-  // The example takes the width it needs, up to the panel's. A field group or
-  // an alert sizes itself by its container, so it has no width of its own to
-  // give: an example with one takes at least the width of a form.
-  canvas: css({
-    minWidth: 0,
-    maxWidth: '100%',
-    '&:has([data-slot="field-group"], [data-slot="checkbox-group"], [data-slot="alert"])': {
-      minWidth: 'min(100%, 32rem)',
-    },
-    // At the top, the canvas takes the panel's width and centers the example
-    // in it, so an example sized as a share of its container, such as one of
-    // 100% up to 32rem, keeps its width when a panel's text shows.
-    ':where([data-align="start"]) > &': {
-      justifySelf: 'stretch',
-      display: 'grid',
-      gridTemplateColumns: 'minmax(0, 1fr)',
-      justifyItems: 'center',
-    },
-  }),
-  fill: css({ justifySelf: 'stretch', minWidth: 0 }),
   // The source, closed behind View Code until the reader opens it, natively,
   // so it opens by keyboard and without scripting too.
   source: css({
@@ -225,23 +189,6 @@ const styles = {
   focus: css({
     '&:focus-visible': { outline: 'none' },
     '&:focus-visible > [data-docs-code-label]': { outline: '2px solid var(--ring)', outlineOffset: '2px' },
-  }),
-  // Shows at once without scripting, and after two seconds while the guard
-  // still hasn't run, such as when its script never loads.
-  pendingNote: css({
-    '@keyframes remixcn-docs-pending-note': {
-      to: { position: 'static', visibility: 'visible', height: 'auto', overflow: 'visible' },
-    },
-    margin: 0,
-    ...text('sm'),
-    color: 'var(--muted-foreground)',
-    position: 'absolute',
-    insetInline: 0,
-    visibility: 'hidden',
-    height: 0,
-    overflow: 'hidden',
-    ':where([data-pending]) > &': { animation: 'remixcn-docs-pending-note 0s 2s forwards' },
-    '@media (scripting: none)': { position: 'static', visibility: 'visible', height: 'auto', overflow: 'visible' },
   }),
 }
 
@@ -864,7 +811,10 @@ export interface ExampleProps {
   anchor?: string
   /** Earlier ids that land on the example, such as one a removed example had. */
   anchors?: string[]
-  children?: RemixNode
+  /** The example module, such as `import * as examples from '…/checkbox-example.tsx'`. */
+  module: Record<string, unknown>
+  /** The props the example needs, plain data that its preview entry serializes. */
+  props?: SerializableObject
 }
 
 const peekLines = 6
@@ -1032,69 +982,44 @@ function ExampleSource(handle: Handle<{ file: string; name: string }>) {
   }
 }
 
-export interface ExamplePreviewProps {
-  /** Fills the preview's width instead of sitting in its middle. */
-  fill?: boolean
-  /** Puts the example at the top of its preview, at a width its content doesn't change. */
-  alignStart?: boolean
-  /** A width for an example that its own content sizes, up to the preview's. */
-  width?: string
-  /** The height of a preview that contains an example made to fill the window. */
-  contained?: string
-  /** Says what the note shows until the example runs, such as where its source is. */
-  note?: string
-  children?: RemixNode
+export interface ExamplePreviewProps extends PreviewOptions {
+  /** The example module, such as `import * as examples from '…/checkbox-example.tsx'`. */
+  module: Record<string, unknown>
+  /** The example file in registry/examples, which names the module's preview entry. */
+  file: string
+  /** The export the preview renders. */
+  name: string
+  /** The props the example needs, plain data that its entry serializes. */
+  props?: SerializableObject
 }
 
 /**
  * An example running in its own preview, with its guard: inert until the
  * guard runs, with a note that says it runs with JavaScript. The component
  * pages show it above the example's source, and the Create editor's canvas
- * shows it alone. The popups the example opens render inside the preview
- * (`data-portal-container`), so the guard still sees their links and forms.
+ * shows it alone. An example that is a client entry hydrates on its own
+ * inside `GuardedExample`; a plain one renders in its module's preview entry,
+ * in the same tree as its guarded preview, so its mixins run in the browser.
  */
 export function ExamplePreview(handle: Handle<ExamplePreviewProps>) {
   return () => {
-    let {
-      fill = false,
-      alignStart = false,
-      width,
-      contained,
-      note = 'This example runs with JavaScript. View Code shows its source.',
-      children,
-    } = handle.props
-
-    return (
-      <div
-        data-docs-preview=""
-        data-portal-container=""
-        data-pending=""
-        data-align={alignStart ? 'start' : undefined}
-        mix={styles.preview}
-      >
-        <div
-          data-docs-canvas=""
-          data-docs-contained={contained === undefined ? undefined : ''}
-          inert
-          mix={
-            contained !== undefined
-              ? css({ height: contained })
-              : width !== undefined
-                ? css({ justifySelf: 'center', width: `min(100%, ${width})`, minWidth: 0 })
-                : fill
-                  ? styles.fill
-                  : styles.canvas
-          }
-        >
-          {children}
-        </div>
-        <p data-docs-pending-note="" mix={styles.pendingNote}>
-          {note}
-        </p>
-        <ExampleGuard />
-      </div>
-    )
+    let { module, file, name, props = {}, ...options } = handle.props
+    let Shown = module[name]
+    if (isClientEntry(Shown)) {
+      return (
+        <GuardedExample {...options}>
+          <Shown {...props} />
+        </GuardedExample>
+      )
+    }
+    let Entry = examplePreviewEntry(module, exampleUrl(file).href)
+    return <Entry example={name} props={props} {...options} />
   }
+}
+
+/** Whether an export is a client entry, which hydrates on its own and takes only serializable props. */
+function isClientEntry(value: unknown): value is (handle: Handle<SerializableObject>) => () => RemixNode {
+  return typeof value === 'function' && (value as { $entry?: unknown }).$entry === true
 }
 
 /**
@@ -1120,7 +1045,8 @@ export function Example(handle: Handle<ExampleProps>) {
       width,
       anchor,
       anchors = [],
-      children,
+      module,
+      props,
     } = handle.props
 
     return (
@@ -1145,13 +1071,15 @@ export function Example(handle: Handle<ExampleProps>) {
         )}
         <p mix={lead ? styles.leadDescription : styles.description}>{description}</p>
         <ExamplePreview
+          module={module}
+          file={file}
+          name={name}
+          {...(props === undefined ? {} : { props })}
           fill={fill}
           alignStart={alignStart}
           {...(width === undefined ? {} : { width })}
           {...(contained === undefined ? {} : { contained })}
-        >
-          {children}
-        </ExamplePreview>
+        />
         <ExampleSource file={file} name={name} />
       </section>
     )

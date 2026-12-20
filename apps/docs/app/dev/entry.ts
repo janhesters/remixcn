@@ -11,6 +11,7 @@ import { pageTheme } from '../../../../registry/lib/theme-keeper.ts'
 import { keepClearOfHeader } from '../public/header-offset.ts'
 import { highlightOnOpen } from '../public/highlight-on-open.ts'
 import { keepTargetInPlace } from '../public/keep-target.ts'
+import { previewExport } from '../public/preview-entry.ts'
 import { revealFocusInRows } from '../public/scroll-row.ts'
 import { keepThemeColor } from '../public/theme-color.ts'
 
@@ -23,6 +24,11 @@ keepTargetInPlace(document)
 
 let app = run({
   async loadModule(moduleUrl, exportName) {
+    // An example module's previews: the entry that renders its examples in their guarded preview.
+    if (exportName === previewExport) {
+      let [module, guard] = await Promise.all([importModule(moduleUrl), import('../public/example-guard.tsx')])
+      return guard.examplePreviewEntry(module, moduleUrl)
+    }
     let module = await importModule(moduleUrl)
     let Component = module[exportName]
     if (typeof Component !== 'function') throw new Error(`Unknown component: ${moduleUrl}#${exportName}`)

@@ -12,6 +12,7 @@ import { createDocsFrameHandlers } from './frame-cache.ts'
 import { keepClearOfHeader } from './header-offset.ts'
 import { highlightOnOpen } from './highlight-on-open.ts'
 import { keepTargetInPlace } from './keep-target.ts'
+import { previewExport } from './preview-entry.ts'
 import { revealFocusInRows } from './scroll-row.ts'
 import { keepThemeColor } from './theme-color.ts'
 
@@ -41,6 +42,11 @@ let { resolveFrame, prefetch } = createDocsFrameHandlers({
 
 let app = run({
   async loadModule(moduleUrl, exportName) {
+    // An example module's previews: the entry that renders its examples in their guarded preview.
+    if (exportName === previewExport) {
+      let [module, guard] = await Promise.all([import(moduleUrl), import('./example-guard.tsx')])
+      return guard.examplePreviewEntry(module, moduleUrl)
+    }
     let module = await import(moduleUrl)
     let Component = module[exportName]
     if (typeof Component !== 'function') throw new Error(`Unknown component: ${moduleUrl}#${exportName}`)
