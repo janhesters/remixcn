@@ -34,7 +34,8 @@ import { CreateEditor, getCodeAction } from './public/create-editor.tsx'
 import type { CreateItem } from './public/create-state.ts'
 import { CreateSample } from './public/create-sample.tsx'
 import type { CopyPageProps } from './public/copy-page.tsx'
-import { OutlineSpy } from './public/outline-spy.tsx'
+import { Outline } from './public/outline-spy.tsx'
+import type { OutlineSection } from './public/outline-spy.tsx'
 import { themeColors, themeColorScript } from './public/theme-color.ts'
 import { shareImageSize } from './share-image.ts'
 import {
@@ -152,31 +153,17 @@ function Document(handle: Handle<DocumentProps>) {
   }
 }
 
-function OutlineList(handle: Handle<{ sections: SectionInfo[] }>) {
-  return () => (
-    <ul>
-      {handle.props.sections.map((section) => (
-        <li key={section.id}>
-          <a href={`#${section.id}`}>{section.title}</a>
-          {section.subsections && section.subsections.length > 0 ? (
-            <OutlineList sections={section.subsections} />
-          ) : null}
-        </li>
-      ))}
-    </ul>
+/** Only the ids and titles the outline lists, which its entry's props carry into the page. */
+function outlineSections(sections: SectionInfo[]): OutlineSection[] {
+  return sections.map(({ id, title, subsections }) =>
+    subsections && subsections.length > 0 ? { id, title, subsections: outlineSections(subsections) } : { id, title },
   )
 }
 
-/** The page's outline: its sections, and the headings inside them, such as its examples. The spy marks the one in view. */
+/** The page's outline: its sections, and the headings inside them, such as its examples. It marks the one in view. */
 function TableOfContents(handle: Handle<{ sections: SectionInfo[] }>) {
   return () =>
-    handle.props.sections.length === 0 ? null : (
-      <nav aria-labelledby="docs-toc-title" data-docs-toc="">
-        <p id="docs-toc-title">On this page</p>
-        <OutlineList sections={handle.props.sections} />
-        <OutlineSpy />
-      </nav>
-    )
+    handle.props.sections.length === 0 ? null : <Outline sections={outlineSections(handle.props.sections)} />
 }
 
 function Credits() {

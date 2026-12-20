@@ -1,67 +1,100 @@
-// Marks the outline's entry for the part of the page the reader is in, as
-// they scroll, with aria-current="location". Its links work without it. The
-// entry is the last one whose heading reached the top of the window, where a
-// link to it scrolls it, and at the end of the page, the last heading in view.
-import { clientEntry, ref } from 'remix/component'
+// The page's outline, which marks its entry for the part of the page the
+// reader is in, as they scroll, with aria-current="location". The server
+// renders its links without a mark, so they work without scripting. The entry
+// is the last one whose heading reached the top of the window, where a link
+// to it scrolls it, and at the end of the page, the last heading in view.
+import { clientEntry } from 'remix/component'
 import type { Handle } from 'remix/component'
+
+export interface OutlineSection {
+  id: string
+  title: string
+  /** Headings inside the section, listed under it, such as a page's examples. */
+  subsections?: OutlineSection[]
+}
 
 /** Some room below the heading's scroll margin, so a heading a link scrolled to counts as reached. */
 const slack = 8
 
-/** The outline's link for the heading in view: the last one that reached the top, or at the end, the last in view. */
-export function currentLink(nav: Element): HTMLAnchorElement | undefined {
-  let links = [...nav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')]
+/** Every section's id in the order the outline lists them, each section before the headings inside it. */
+export function outlineIds(sections: OutlineSection[]): string[] {
+  return sections.flatMap((section) => [section.id, ...outlineIds(section.subsections ?? [])])
+}
+
+/** The id of the heading in view: the last one that reached the top, or at the end, the last in view. */
+export function currentSection(ids: string[]): string | undefined {
   let atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
   // A link scrolls its heading below the page's scroll padding, which keeps it
   // clear of the sticky header, and the heading's own scroll margin.
   let padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0
-  let current: HTMLAnchorElement | undefined
-  for (let link of links) {
-    let target = document.getElementById(decodeURIComponent(link.hash.slice(1)))
+  let current: string | undefined
+  for (let id of ids) {
+    let target = document.getElementById(id)
     if (!target) continue
     let top = target.getBoundingClientRect().top
     let reached = top <= padding + (parseFloat(getComputedStyle(target).scrollMarginTop) || 0) + slack
-    if (reached || (atEnd && top < window.innerHeight)) current = link
+    if (reached || (atEnd && top < window.innerHeight)) current = id
   }
   return current
 }
 
-export const OutlineSpy = clientEntry(import.meta.url, function OutlineSpy(_handle: Handle) {
-  let watch = ref((node, signal) => {
-    let nav = node.closest('[data-docs-toc]')
-    if (!nav) return
+function OutlineList(handle: Handle<{ sections: OutlineSection[]; active: string | undefined }>) {
+  return () => (
+    <ul>
+      {handle.props.sections.map((section) => (
+        <li key={section.id}>
+          <a href={`#${section.id}`} aria-current={section.id === handle.props.active ? 'location' : undefined}>
+            {section.title}
+          </a>
+          {section.subsections && section.subsections.length > 0 ? (
+            <OutlineList sections={section.subsections} active={handle.props.active} />
+          ) : null}
+        </li>
+      ))}
+    </ul>
+  )
+}
 
-    let frame = 0
-    let mark = () => {
-      frame = 0
-      let current = currentLink(nav)
-      for (let link of nav.querySelectorAll('a[aria-current]')) {
-        if (link !== current) link.removeAttribute('aria-current')
-      }
-      if (current && current.getAttribute('aria-current') !== 'location')
-        current.setAttribute('aria-current', 'location')
-    }
-    let schedule = () => {
-      if (frame === 0) frame = requestAnimationFrame(mark)
-    }
+export const Outline = clientEntry(import.meta.url, function Outline(handle: Handle<{ sections: OutlineSection[] }>) {
+  let active: string | undefined
+  let frame = 0
+  let measured: OutlineSection[] | undefined
 
-    mark()
-    window.addEventListener('scroll', schedule, { passive: true, signal })
-    window.addEventListener('resize', schedule, { signal })
-    window.addEventListener('hashchange', schedule, { signal })
-    // An in-place navigation renders the server's outline again, which marks
-    // no entry, so the spy marks it anew.
-    let observer = new MutationObserver(schedule)
-    observer.observe(nav, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-current'] })
-    signal.addEventListener(
-      'abort',
-      () => {
-        observer.disconnect()
-        cancelAnimationFrame(frame)
-      },
-      { once: true },
-    )
+  let mark = () => {
+    frame = 0
+    let next = currentSection(outlineIds(handle.props.sections))
+    if (next === active) return
+    active = next
+    void handle.update()
+  }
+  let schedule = () => {
+    if (frame === 0) frame = requestAnimationFrame(mark)
+  }
+
+  handle.queueTask(() => {
+    if (handle.signal.aborted) return
+    window.addEventListener('scroll', schedule, { passive: true, signal: handle.signal })
+    window.addEventListener('resize', schedule, { signal: handle.signal })
+    window.addEventListener('hashchange', schedule, { signal: handle.signal })
+    handle.signal.addEventListener('abort', () => cancelAnimationFrame(frame), { once: true })
   })
 
-  return () => <span hidden data-docs-outline-spy="" mix={watch} />
+  return () => {
+    let { sections } = handle.props
+    // The first render, and each in-place navigation, which brings the new
+    // page's sections, measure the headings on the page anew.
+    if (sections !== measured) {
+      measured = sections
+      handle.queueTask((signal) => {
+        if (!signal.aborted) mark()
+      })
+    }
+
+    return (
+      <nav aria-labelledby="docs-toc-title" data-docs-toc="">
+        <p id="docs-toc-title">On this page</p>
+        <OutlineList sections={sections} active={active} />
+      </nav>
+    )
+  }
 })
