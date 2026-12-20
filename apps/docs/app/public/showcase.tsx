@@ -4,13 +4,13 @@
 // the reference's order, on a muted panel that fades into the page at its
 // top and its bottom. Wider screens show more columns. The cards that run in
 // the browser are client entries of their own, beside Message Scroller's
-// demo, and showcase-cards.tsx holds the rest. The server renders the gallery
-// inert, so before its guard runs, without scripting, or if its script never
-// loads, nothing in it can take focus, and a note says it runs with
-// JavaScript. It binds no keyboard shortcut, and a Ctrl or ⌘ press inside it
+// demo, and showcase-cards.tsx holds the rest. The gallery is a client entry
+// that renders itself inert until it runs, so before then, without scripting,
+// or if its script never loads, nothing in it can take focus, and a note says
+// it runs with JavaScript. It binds no keyboard shortcut, and a Ctrl or ⌘ press inside it
 // reaches neither the page's search nor a sidebar's shortcut. The fade at the
 // bottom lets pointers through, and a card that holds focus rises above it.
-import { clientEntry, css, on, ref } from 'remix/component'
+import { clientEntry, css, on } from 'remix/component'
 import type { Handle, RemixNode } from 'remix/component'
 
 import { EllipsisIcon, SearchIcon } from '../../../../registry/lib/icons.tsx'
@@ -485,34 +485,6 @@ export const Payments = clientEntry(import.meta.url, function Payments(handle: H
   return () => <PaymentsCard home={handle.props.home} actions={paymentActions} />
 })
 
-/**
- * Lets go of the gallery once it listens, and again when an in-place
- * navigation brings the server's inert gallery back while it keeps running.
- * A Ctrl or ⌘ press inside the gallery stays the cards' and the browser's.
- */
-export const ShowcaseGuard = clientEntry(import.meta.url, function ShowcaseGuard() {
-  let guard = ref((node, signal) => {
-    let root = node.closest<HTMLElement>('[data-docs-showcase]')
-    if (!root) return
-    root.addEventListener('keydown', keepShortcutFromPage, { signal })
-    let release = () => {
-      root.removeAttribute('data-pending')
-      root.querySelector(':scope > [data-docs-showcase-canvas]')?.removeAttribute('inert')
-    }
-    release()
-    let observer = new MutationObserver(release)
-    observer.observe(root, {
-      subtree: true,
-      childList: true,
-      attributes: true,
-      attributeFilter: ['inert', 'data-pending'],
-    })
-    signal.addEventListener('abort', () => observer.disconnect(), { once: true })
-  })
-
-  return () => <span hidden data-docs-showcase-guard="" mix={guard} />
-})
-
 /** One cell of a column, named for its card or demo, that rises above the fade while it holds focus. */
 function Cell(handle: Handle<{ name: string; children?: RemixNode }>) {
   return () => <div data-docs-showcase-cell={handle.props.name}>{handle.props.children}</div>
@@ -521,11 +493,29 @@ function Cell(handle: Handle<{ name: string; children?: RemixNode }>) {
 /**
  * The gallery: the reference's columns in its order. The first shows at every
  * width, the fourth from 48rem, the second from 64rem and the third from
- * 87.5rem, so the visible ones keep the reference's left-to-right order.
+ * 87.5rem, so the visible ones keep the reference's left-to-right order. It
+ * renders its cards inert, as the server writes them, and lets go of them
+ * once its first render is in the page with its listener, and a Ctrl or ⌘
+ * press inside it stays the cards' and the browser's. The cards that handle
+ * events are client entries of their own, which hydrate on their own inside
+ * it; the others render in its tree, so their mixins run in the browser.
  */
-export function Showcase(handle: Handle<{ home: string }>) {
+export const Showcase = clientEntry(import.meta.url, function Showcase(handle: Handle<{ home: string }>) {
+  let ready = false
+  handle.queueTask(() => {
+    ready = true
+    void handle.update()
+  })
+  let keepShortcuts = on<HTMLElement, 'keydown'>('keydown', keepShortcutFromPage)
+
   return () => (
-    <section aria-labelledby="showcase-title" data-docs-showcase="" data-portal-container="" data-pending="">
+    <section
+      aria-labelledby="showcase-title"
+      data-docs-showcase=""
+      data-portal-container=""
+      data-pending={ready ? undefined : ''}
+      mix={keepShortcuts}
+    >
       <h2 id="showcase-title" mix={styles.hiddenLabel}>
         Examples
       </h2>
@@ -533,7 +523,7 @@ export function Showcase(handle: Handle<{ home: string }>) {
         The examples run with JavaScript.
       </p>
       <div data-docs-showcase-fade="top" aria-hidden="true" />
-      <div data-docs-showcase-canvas="" inert>
+      <div data-docs-showcase-canvas="" inert={!ready}>
         <div data-docs-showcase-column="1">
           <Cell name="ui-elements">
             <UiElements />
@@ -580,7 +570,6 @@ export function Showcase(handle: Handle<{ home: string }>) {
         </div>
       </div>
       <div data-docs-showcase-fade="bottom" aria-hidden="true" />
-      <ShowcaseGuard />
     </section>
   )
-}
+})
