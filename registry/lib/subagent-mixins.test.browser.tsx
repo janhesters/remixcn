@@ -152,6 +152,39 @@ describe('subagent on plain elements', () => {
     assert.deepEqual(bothSeen, ['Reviewer (failed)'])
   })
 
+  it("names a trigger that holds only its text with its status from the server's HTML on, and a trigger with a line once", async (t) => {
+    let mount = await mountMixins(t, plainTrigger('Researcher', 'error'), { within: announcing, server: true })
+    let chevron = (node: HTMLElement) => getComputedStyle(node, '::after')
+    // The chevron's content is a zero-width space, and its alternative text ends the button's name.
+    assert.match(chevron(mount.element).content, /^"(\u200b|\\200b)" \/ " \(failed\)"$/i)
+    assert.equal(chevron(mount.element).width, '16px', 'the chevron still draws')
+
+    await mount.update({ element: plainTrigger('Researcher', 'running') })
+    assert.match(chevron(mount.element).content, /^"(\u200b|\\200b)" \/ " \(in progress\)"$/i)
+    for (let status of ['done', 'cancelled'] as const) {
+      await mount.update({ element: plainTrigger('Researcher', status) })
+      assert.equal(chevron(mount.element).content, '""', `${status} keeps its title alone`)
+    }
+
+    let lined = (status: SubagentStatus) => (
+      <button style={tokens} mix={[subagent.trigger({ status }), collapsible.trigger()]}>
+        <span mix={trace.line()}>
+          <span mix={trace.title()}>Reviewer</span>
+          <span mix={trace.status()}>{subagentStatusWords(status)}</span>
+        </span>
+      </button>
+    )
+    let withLine = await mountMixins(t, lined('error'), { within: announcing, server: true })
+    let seen = record(find(withLine.element.parentElement!, '[role="status"]'))
+    assert.equal(chevron(withLine.element).content, '""', 'its line says the words')
+    assert.equal(withLine.element.textContent, 'Reviewer (failed)')
+
+    await withLine.update({ element: lined('running') })
+    await spoken(withLine.act)
+    assert.equal(chevron(withLine.element).content, '""')
+    assert.deepEqual(seen, ['Reviewer (in progress)'])
+  })
+
   it('scrolls a long output past 16rem', async (t) => {
     let mount = await mountMixins(
       t,

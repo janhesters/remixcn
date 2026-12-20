@@ -8,7 +8,13 @@ import { ImportMap } from 'remix/component/server'
 import type { ImportMapData } from 'remix/component/server'
 
 import { QueueDemo, QueueExample, QueueSections, queue } from '../../../registry/examples/queue.tsx'
-import { SubagentDemo, SubagentDetails, SubagentExample, SubagentItems } from '../../../registry/examples/subagent.tsx'
+import {
+  subagent,
+  SubagentDemo,
+  SubagentDetails,
+  SubagentExample,
+  SubagentItems,
+} from '../../../registry/examples/subagent.tsx'
 import type { SubagentRun } from '../../../registry/examples/subagent.tsx'
 import { task, TaskDemo, TaskExample, TaskItems, TaskLine } from '../../../registry/examples/task.tsx'
 import type { TaskData } from '../../../registry/examples/task.tsx'
@@ -287,6 +293,12 @@ function ServerOnly() {
       </div>
       <div mix={trace()}>
         <SubagentItems steps={serverRuns} />
+        <collapsible.Context>
+          <button mix={[subagent.trigger({ status: 'error' }), collapsible.trigger()]}>Researcher</button>
+          <div mix={[subagent.content(), collapsible.panel()]}>
+            <p>No such agent.</p>
+          </div>
+        </collapsible.Context>
       </div>
     </>
   )

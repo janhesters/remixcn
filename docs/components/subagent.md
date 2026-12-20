@@ -51,7 +51,7 @@ Each open and close is Collapsible's `onCollapsibleChange()` event. It bubbles t
 | Mixin | On | What it does |
 | --- | --- | --- |
 | `subagent({ status })` | the element around a row's trigger and detail, or around its line alone | A `trace()` row whose line takes the status: its color, its shimmer and the announcement of a change |
-| `subagent.trigger({ status? })` | `<button>`, beside `collapsible.trigger()` | Trace's row trigger. Pass `status` only for a trigger that holds just its text, in no `subagent()` row: it turns red on `error` and its change is read |
+| `subagent.trigger({ status? })` | `<button>`, beside `collapsible.trigger()` | Trace's row trigger. Pass `status` only for a trigger that holds just its text, in no `subagent()` row: it turns red on `error`, its name ends with the status words, such as " (failed)", unless a `trace.status()` inside says them, and its change is read |
 | `subagent.content()` | the detail, beside `collapsible.panel()` | Trace's row detail, stacked |
 | `subagent.details()` | the element around the model's and tools' badges | A row that wraps |
 | `subagent.tool()` | a `<span>` with a tool's name | An outline Badge in mono type |
