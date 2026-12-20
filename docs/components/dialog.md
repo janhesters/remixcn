@@ -98,7 +98,7 @@ Renders the `<dialog>` inside it at the end of the body once it runs, or in the 
 ## Composition
 
 - **Triggers and close buttons** are your native buttons. Style them with `button()` beside the role's mixin. A native button with `button()` and your own `on('click')` works too, for actions that aren't open or close.
-- **Forms.** A modal dialog stays where you render it in the document, and `dialog.Portal` keeps one that isn't modal in the form around it, so its fields belong to a form around it and a submit button sends them, also without a script. A form inside with `method="dialog"` closes it natively, with the reason `none`.
+- **Forms.** A modal dialog stays where you render it in the document, and `dialog.Portal` keeps one that isn't modal in the form around it, so its fields belong to a form around it and a submit button sends them, also without a script. A form inside with `method="dialog"` closes it natively, with the reason `none`, and that closing and the next opening each report `DialogChangeCompleteEvent` once, as any other does.
 - **Controlled.** Pass `open` to `dialog.Context` and render the new value from `onDialogChange()` on the dialog. When you keep the old value, the dialog stays as it was, also after a native close.
 - **Several triggers** sit inside one Context. Focus returns to the one that opened the dialog.
 - **Nested.** A `dialog.Context` and its dialog inside another dialog open above it. Escape and outside presses close the inner one first, closing the outer one closes the inner one, and the inner one draws no second backdrop.

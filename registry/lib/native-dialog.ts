@@ -38,10 +38,13 @@ export const nativeDialog: MixinFactory<HTMLDialogElement, [options: NativeDialo
     let host: HTMLDialogElement | null = null
     let options: NativeDialogOptions
     let settled: boolean | undefined
+    // The state it last moved the dialog to, which a close the browser made doesn't change.
+    let shown = false
     let generation = 0
 
     // After the dialog's and backdrop's own motion; a newer change supersedes it.
     function settle(open: boolean) {
+      shown = open
       let current = ++generation
       let motion = host ? finishAnimations([host], ['::backdrop']) : undefined
       void (motion ?? Promise.resolve()).then(() => {
@@ -70,8 +73,8 @@ export const nativeDialog: MixinFactory<HTMLDialogElement, [options: NativeDialo
           switching.delete(host)
         }
         settle(true)
-      } else if (host.open) {
-        host.close()
+      } else if (shown || host.open) {
+        if (host.open) host.close()
         settle(false)
       }
     }
@@ -79,6 +82,7 @@ export const nativeDialog: MixinFactory<HTMLDialogElement, [options: NativeDialo
     handle.addEventListener('insert', (event) => {
       host = event.node
       settled = host.open
+      shown = host.open
       host.addEventListener(
         'close',
         (event) => {
