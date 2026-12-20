@@ -18,6 +18,7 @@ import { onPopoverOpenChange, popover } from '../../../../registry/ui/popover.ts
 import { separator } from '../../../../registry/ui/separator.tsx'
 import { Sidebar, sidebar } from '../../../../registry/ui/sidebar.tsx'
 
+import { requestAppAction } from './app-action.ts'
 import { brandMark } from './brand-mark.ts'
 import { isEligibleDocsHref } from './docs-nav.ts'
 import { currentStates } from './nav-current.ts'
@@ -65,8 +66,9 @@ export interface DocsChromeProps {
   sidebar?: boolean
   /**
    * An app's one project action at the header's end, such as the Create
-   * editor's Get Code. The app handles its clicks, and docs.css shows it
-   * once the app marks itself ready with `data-docs-app-ready`.
+   * editor's Get Code. A press sends the app a `docs:app-action` event, and
+   * docs.css shows it once this header runs and the app marks itself ready
+   * with `data-docs-app-ready`.
    */
   action?: { name: string; label: string }
 }
@@ -163,6 +165,45 @@ function ThemeToggle(handle: Handle) {
         ]}
       >
         <ThemeIcon />
+      </button>
+    )
+  }
+}
+
+/**
+ * The app's project action, such as Get Code, which asks the app to run it.
+ * The server renders it disabled, and it turns on once this entry listens, so
+ * a press always reaches the app; docs.css shows it only once the app runs too.
+ */
+function AppAction(handle: Handle<{ name: string; label: string }>) {
+  let ready = false
+  let starting = false
+
+  return () => {
+    let { name, label } = handle.props
+    if (!starting && typeof document !== 'undefined') {
+      starting = true
+      handle.queueTask(() => {
+        ready = true
+        void handle.update()
+      })
+    }
+
+    return (
+      <button
+        aria-haspopup="dialog"
+        disabled={!ready}
+        data-docs-app-action={name}
+        data-docs-app-action-ready={ready ? '' : undefined}
+        mix={[
+          button({ size: 'sm' }),
+          on('click', (event) => {
+            if (event.defaultPrevented) return
+            if (requestAppAction(event.currentTarget, name)) event.preventDefault()
+          }),
+        ]}
+      >
+        {label}
       </button>
     )
   }
@@ -486,9 +527,7 @@ export const DocsChrome = clientEntry(import.meta.url, function DocsChrome(handl
               {action ? (
                 <>
                   <div role="none" data-docs-action-separator="" mix={separator({ orientation: 'vertical' })} />
-                  <button aria-haspopup="dialog" data-docs-app-action={action.name} mix={button({ size: 'sm' })}>
-                    {action.label}
-                  </button>
+                  <AppAction name={action.name} label={action.label} />
                 </>
               ) : null}
             </div>

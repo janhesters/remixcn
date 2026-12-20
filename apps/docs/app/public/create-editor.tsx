@@ -78,6 +78,7 @@ import {
   undoHistory,
 } from './create-state.ts'
 import type { CreateItem, EditorCommand, EditorHistory, OpenOverlay } from './create-state.ts'
+import { appActionType } from './app-action.ts'
 import { GetCodeDialog } from './create-get-code-dialog.tsx'
 import type { GetCodeSetup } from './create-get-code.ts'
 import { nextScheme, resolveScheme } from './theme-toggle.ts'
@@ -92,7 +93,6 @@ export interface CreateEditorProps {
 
 /** The header's Get Code button, the editor's one project action (C-3612), which opens Get Code. */
 export const getCodeAction = { name: 'get-code', label: 'Get Code' } as const
-const getCodeSelector = `[data-docs-app-action="${getCodeAction.name}"]`
 
 /** Where the editor remembers that its introduction was closed, as upstream's welcome dialog does. */
 export const welcomeStorageKey = 'remixcn-create-welcome'
@@ -612,6 +612,8 @@ export const CreateEditor = clientEntry(import.meta.url, function CreateEditor(h
   /** Whether O, R, D and Shift+R run their commands, in the editor and its preview. */
   let characterKeys = true
   let frame: HTMLIFrameElement | null = null
+  /** The header button that opened Get Code last, which gets focus back when it closes. */
+  let getCodeInvoker: HTMLElement | null = null
   /** The URL the editor wrote last, so its own history entries don't read as Back or Forward. */
   let writtenHref = ''
 
@@ -880,13 +882,13 @@ export const CreateEditor = clientEntry(import.meta.url, function CreateEditor(h
     }
     window.addEventListener('popstate', onTraverse, { signal })
 
-    // The header's Get Code button sits in the site's chrome, beside this entry.
+    // The header's Get Code button is the site's chrome, a client entry beside this one, so it asks through the document.
     document.addEventListener(
-      'click',
+      appActionType,
       (event) => {
-        let target = event.target instanceof Element ? event.target.closest(getCodeSelector) : null
-        if (!target || event.defaultPrevented) return
+        if (event.action !== getCodeAction.name || event.defaultPrevented) return
         event.preventDefault()
+        getCodeInvoker = event.target instanceof HTMLElement ? event.target : null
         clearPreview()
         setDialog('get-code')
       },
@@ -946,20 +948,18 @@ export const CreateEditor = clientEntry(import.meta.url, function CreateEditor(h
     void handle.update()
   })
 
+  /** Keeps the frame, to address its window. */
   let keepFrame = ref((node, signal) => {
     frame = node as HTMLIFrameElement
-    // A frame that loads again, such as after a reload inside it, gets the setting and the preset again.
-    frame.addEventListener(
-      'load',
-      () => {
-        sendShortcuts()
-        sendPreset()
-      },
-      { signal },
-    )
     signal.addEventListener('abort', () => {
       if (frame === node) frame = null
     })
+  })
+
+  /** A frame that loads again, such as after a reload inside it, gets the setting and the preset again. */
+  let reloadFrame = on<HTMLIFrameElement, 'load'>('load', () => {
+    sendShortcuts()
+    sendPreset()
   })
 
   let modKey = (key: string) => (apple ? `⌘${key}` : `Ctrl+${key}`)
@@ -975,14 +975,17 @@ export const CreateEditor = clientEntry(import.meta.url, function CreateEditor(h
       let value = spec.value(config)
       let lockLabel = `${locked ? 'Unlock' : 'Lock'} ${spec.label}`
 
-      let previewItem = (event: Event) => {
-        if (event instanceof PointerEvent && event.pointerType === 'touch') return
-        let target = event.target instanceof Element ? event.target.closest('[role="menuitemradio"]') : null
-        if (!(target instanceof HTMLButtonElement) || target.disabled) return
-        let section = target.closest('[data-create-section]')?.getAttribute('data-create-section')
-        if (!section) return
-        previewChange(spec.change(config, section, target.value, solidAccent))
-      }
+      /** Previews a choice under the pointer or the keys; a touch only commits. */
+      let previewOption = (section: string, option: PickerOption) => [
+        on<HTMLButtonElement, 'pointermove'>('pointermove', (event) => {
+          if (event.pointerType === 'touch' || option.disabled) return
+          previewChange(spec.change(config, section, option.value, solidAccent))
+        }),
+        on<HTMLButtonElement, 'focus'>('focus', () => {
+          if (option.disabled) return
+          previewChange(spec.change(config, section, option.value, solidAccent))
+        }),
+      ]
 
       return (
         <div data-create-picker={spec.id} mix={styles.picker}>
@@ -1004,8 +1007,6 @@ export const CreateEditor = clientEntry(import.meta.url, function CreateEditor(h
                   sideOffset: mobile ? 8 : 20,
                 }),
                 styles.menu,
-                on<HTMLDivElement, 'pointermove'>('pointermove', previewItem),
-                on<HTMLDivElement, 'focusin'>('focusin', previewItem),
                 on('pointerleave', () => clearPreview()),
                 onMenuOpenChange((event) => {
                   if (!event.open) clearPreview()
@@ -1041,7 +1042,10 @@ export const CreateEditor = clientEntry(import.meta.url, function CreateEditor(h
                             <button
                               key={option.value}
                               disabled={option.disabled}
-                              mix={menu.radioItem({ value: option.value, closeOnClick: mobile })}
+                              mix={[
+                                menu.radioItem({ value: option.value, closeOnClick: mobile }),
+                                ...previewOption(section.name, option),
+                              ]}
                             >
                               {option.label}
                             </button>
@@ -1145,7 +1149,7 @@ export const CreateEditor = clientEntry(import.meta.url, function CreateEditor(h
             src={current.preview}
             title={`Preview: ${current.title}`}
             data-create-frame={current.name}
-            mix={[styles.frame, keepFrame]}
+            mix={[styles.frame, keepFrame, reloadFrame]}
           />
         </div>
         <section aria-labelledby="create-customizer-title" data-create-customizer="" mix={styles.customizer}>
@@ -1240,7 +1244,7 @@ export const CreateEditor = clientEntry(import.meta.url, function CreateEditor(h
           onOpenChange={(open) => setDialog(open ? 'get-code' : 'none')}
           config={config}
           setup={handle.props.setup}
-          returnFocus={() => document.querySelector<HTMLElement>(getCodeSelector)}
+          returnFocus={() => getCodeInvoker}
         />
 
         <dialog.Context role="alertdialog" open={openDialog === 'reset'}>
