@@ -150,37 +150,53 @@ const tabStops = new WeakMap<Document, TabStop[]>()
 
 const follows = (a: Node, b: Node) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING)
 
-/** Where Tab goes from the focused element, as if the surface sat at its anchor, or null for the browser's own move. */
-function nextStop(stop: TabStop, active: Element, forward: boolean): HTMLElement | null {
-  let surface = stop.surface()
-  let { anchor } = stop
-  if (!surface?.isConnected || !anchor.isConnected || !stop.enabled()) return null
+// Where an element sits in Tab order: its own place, or inside the innermost surface that holds it, at that surface's
+// anchor, which may itself sit in another surface, as a nested popup's surface portaled outside its parent's does.
+function placeOf(stops: TabStop[], node: Node): Node[] {
+  let place: Node[] = [node]
+  let visited = new Set<TabStop>()
+  for (let current: Node = node; ;) {
+    let holders = stops.filter((stop) => !visited.has(stop) && stop.surface()!.contains(current))
+    let innermost = holders.find((stop) => holders.every((other) => other.surface()!.contains(stop.surface()!)))
+    if (!innermost) return place
+    visited.add(innermost)
+    current = innermost.anchor
+    place.unshift(current)
+  }
+}
+
+function comparePlaces(a: Node[], b: Node[]): number {
+  for (let index = 0; index < Math.min(a.length, b.length); index++) {
+    if (a[index] === b[index]) continue
+    return follows(a[index]!, b[index]!) ? -1 : 1
+  }
+  return a.length - b.length
+}
+
+/** Where Tab goes from the focused element, as if each surface sat at its anchor, or null for the browser's own move. */
+function nextStop(stops: TabStop[], active: Element, forward: boolean): HTMLElement | null {
+  let document = active.ownerDocument
+  let enabled = stops.filter((stop) => stop.surface()?.isConnected && stop.anchor.isConnected && stop.enabled())
+  if (enabled.length === 0) return null
   // Inside a modal dialog, the page around it is inert, so Tab moves among the dialog's stops only.
-  let tabbable = getTabbableElements(anchor.closest('dialog:modal') ?? surface.ownerDocument.body)
-  let inside = tabbable.filter((element) => surface.contains(element))
-  let outside = tabbable.filter((element) => !surface.contains(element))
-
-  if (surface.contains(active)) {
-    // At its last stop, or on the surface itself without one, Tab leaves for the page after the anchor.
-    let leaving = forward
-      ? !inside.some((element) => element !== active && follows(active, element))
-      : !inside.some((element) => element !== active && follows(element, active))
-    if (!leaving) return null
-    return forward
-      ? (outside.find((element) => follows(anchor, element)) ?? null)
-      : (outside.findLast((element) => follows(element, anchor)) ?? null)
-  }
-
-  // From the page, when the browser's next stop would pass the anchor.
-  if (inside.length === 0) return null
-  if (forward) {
-    if (!follows(active, anchor)) return null
-    let next = outside.find((element) => element !== active && follows(active, element))
-    return next && follows(next, anchor) ? null : inside[0]!
-  }
-  if (!follows(anchor, active)) return null
-  let previous = outside.findLast((element) => element !== active && follows(element, active))
-  return previous && follows(anchor, previous) ? null : inside.at(-1)!
+  let tabbable = getTabbableElements(active.closest('dialog:modal') ?? document.body).filter(
+    (element) => element !== active,
+  )
+  let place = placeOf(enabled, active)
+  let ordered = tabbable
+    .map((element) => ({ element, place: placeOf(enabled, element) }))
+    .sort((a, b) => comparePlaces(a.place, b.place))
+  let target = forward
+    ? ordered.find((entry) => comparePlaces(entry.place, place) > 0)
+    : ordered.findLast((entry) => comparePlaces(entry.place, place) < 0)
+  if (!target) return null
+  // Within one surface, or the page, the browser moves on by itself when its own next stop in document order is the same.
+  let own = forward
+    ? tabbable.find((element) => follows(active, element))
+    : tabbable.findLast((element) => follows(element, active))
+  let sameSurface =
+    target.place.length === place.length && place.slice(0, -1).every((node, index) => target.place[index] === node)
+  return own === target.element && sameSurface ? null : target.element
 }
 
 function onKeyDown(event: KeyboardEvent) {
@@ -188,14 +204,10 @@ function onKeyDown(event: KeyboardEvent) {
   let document = event.currentTarget as Document
   let active = document.activeElement
   if (!active) return
-  // The newest first, so a nested surface decides before the one around it.
-  for (let stop of [...(tabStops.get(document) ?? [])].reverse()) {
-    let target = nextStop(stop, active, !event.shiftKey)
-    if (!target) continue
-    event.preventDefault()
-    target.focus()
-    return
-  }
+  let target = nextStop(tabStops.get(document) ?? [], active, !event.shiftKey)
+  if (!target) return
+  event.preventDefault()
+  target.focus()
 }
 
 function addTabStop(stop: TabStop, signal: AbortSignal) {

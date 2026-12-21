@@ -41,6 +41,8 @@ interface SurfaceProps {
    * The surface's `data-guard` reads `pending` until then and `settled` once that decision has rendered.
    */
   guard?: Promise<unknown>
+  /** The owner's and the following button's names, or `null` for no button after it (default to `Owner` and `After`). */
+  names?: [owner: string, after: string | null]
   children?: RemixNode
 }
 
@@ -60,12 +62,12 @@ function Surface(handle: Handle<SurfaceProps>) {
   } else handle.queueTask(() => void handle.update())
 
   return () => {
-    let { portaled = true, tabOrder = false, children } = handle.props
+    let { portaled = true, tabOrder = false, names = ['Owner', 'After'], children } = handle.props
     let target = portaled && untouched ? portalTarget(owner) : null
     return (
       <Fragment>
         <button type="button" mix={ref((node) => (owner = node))}>
-          Owner
+          {names[0]}
         </button>
         <PopupPortal target={target} surface={() => surface} tabOrder={tabOrder}>
           <div
@@ -77,7 +79,7 @@ function Surface(handle: Handle<SurfaceProps>) {
             {children}
           </div>
         </PopupPortal>
-        <button type="button">After</button>
+        {names[1] === null ? null : <button type="button">{names[1]}</button>}
       </Fragment>
     )
   }
@@ -266,6 +268,37 @@ describe('Portal', () => {
     assert.equal(document.activeElement, button('After'))
     assert.equal(tab(true), true)
     assert.equal(document.activeElement, button('Last'))
+    button('First').focus()
+    assert.equal(tab(true), true)
+    assert.equal(document.activeElement, button('Owner'))
+  })
+
+  it('moves Tab through a surface portaled outside the surface it is declared in, as if each sat where it is declared', async (t) => {
+    mount(
+      t,
+      <Surface tabOrder>
+        <button type="button">First</button>
+        <Surface tabOrder names={['Inner owner', null]}>
+          <button type="button">Inner</button>
+        </Surface>
+      </Surface>,
+    )
+    await t.waitFor(() => {
+      assert.equal(button('Inner').closest('[data-surface]')?.parentElement, document.body)
+      assert.equal(button('First').closest('[data-surface]')!.contains(button('Inner')), false)
+    }, patience)
+
+    button('Inner owner').focus()
+    assert.equal(tab(), true)
+    assert.equal(document.activeElement, button('Inner'))
+    // Past the inner surface's last control, which is the outer one's last too, on to the page after the outer anchor.
+    assert.equal(tab(), true)
+    assert.equal(document.activeElement, button('After'))
+    assert.equal(tab(true), true)
+    assert.equal(document.activeElement, button('Inner'))
+    assert.equal(tab(true), true)
+    assert.equal(document.activeElement, button('Inner owner'))
+    // Before the outer surface's first control, back to the owner before the outer anchor.
     button('First').focus()
     assert.equal(tab(true), true)
     assert.equal(document.activeElement, button('Owner'))
