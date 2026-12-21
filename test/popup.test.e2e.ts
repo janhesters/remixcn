@@ -40,6 +40,23 @@ function focused(page: Page) {
   })
 }
 
+/** Waits for focus to arrive where `expected` describes it, as focused() does, and fails with where it is after 5 seconds. */
+async function focusArrives(page: Page, expected: string) {
+  try {
+    await page.waitForFunction(
+      (expected) => {
+        let active = document.activeElement
+        let now = active ? `${active.tagName.toLowerCase()} ${active.textContent?.trim() ?? ''}`.trim() : 'nothing'
+        return now === expected
+      },
+      expected,
+      { timeout: 5000 },
+    )
+  } catch {
+    assert.equal(await focused(page), expected)
+  }
+}
+
 describe('popup', () => {
   it("wire a button trigger and its surface natively in the server's HTML, without JavaScript", async (t) => {
     let { newPage } = await open(t)
@@ -121,8 +138,7 @@ describe('popup', () => {
     assert.equal(await trigger.getAttribute('aria-expanded'), 'false')
     await trigger.click()
     await waitOpen(page, basic)
-    await page.locator(basic).getByRole('textbox', { name: 'Days after due' }).waitFor()
-    assert.equal(await focused(page), 'input')
+    await focusArrives(page, 'input')
     assert.deepEqual(await findAccessibilityViolations(page), [])
 
     // Tab moves on from the surface's last control to the page after its trigger, which closes it.
@@ -153,8 +169,7 @@ describe('popup', () => {
     assert.deepEqual(await findAccessibilityViolations(page), [])
 
     // Tab and Shift+Tab wrap inside the modal popup, past its Close button and back from its first field.
-    await page.locator(modal).getByRole('textbox', { name: 'Days after due' }).waitFor()
-    assert.equal(await focused(page), 'input')
+    await focusArrives(page, 'input')
     await page.keyboard.press('Shift+Tab')
     assert.equal(await focused(page), 'button Close')
     await page.keyboard.press('Tab')
