@@ -5,7 +5,7 @@ import type { Handle, RemixNode } from 'remix/component'
 import { ImportMap } from 'remix/component/server'
 import type { ImportMapData } from 'remix/component/server'
 
-import { PopupBasic, PopupModal } from './islands.tsx'
+import { PopupBasic, PopupModal, PopupNested } from './islands.tsx'
 
 interface ScriptEntry {
   href: string
@@ -49,6 +49,22 @@ export function PopupExamples(handle: Handle<{ stylesheets: string[]; script: Sc
         </section>
         <section data-example="modal">
           <PopupModal />
+        </section>
+        <p>
+          <button type="button">After the popups</button>
+        </p>
+      </main>
+    </Document>
+  )
+}
+
+export function PopupNestedExamples(handle: Handle<{ stylesheets: string[]; script: ScriptEntry }>) {
+  return () => (
+    <Document stylesheets={handle.props.stylesheets} script={handle.props.script}>
+      <main>
+        <h1>Nested popups</h1>
+        <section data-example="nested">
+          <PopupNested />
         </section>
         <p>
           <button type="button">After the popups</button>

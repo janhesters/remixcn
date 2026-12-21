@@ -5,7 +5,7 @@ import { render } from 'remix/component/test'
 import { describe, it } from 'remix/test'
 import type { TestContext } from 'remix/test'
 
-import { getOpenLayers } from '#remixcn/lib/layer.ts'
+import { getOpenLayers, openLayer } from '#remixcn/lib/layer.ts'
 import { createPopup, definePopupOpenChange, popupClose, popupSurface, popupTrigger } from '#remixcn/lib/popup.tsx'
 import type { Popup, PopupOpenChangeReason, PopupOptions } from '#remixcn/lib/popup.tsx'
 import { PopupPortal } from '#remixcn/lib/portal.tsx'
@@ -477,6 +477,131 @@ describe('createPopup', () => {
     await frames()
     assert.equal(isShown(surface), true)
     assert.equal($('#trigger')!.getAttribute('aria-controls'), surface.id)
+  })
+
+  it('stays open while focus is in a popup it owns that a separate body portal renders, and closes once it leaves', async (t) => {
+    let events = changes()
+    let body = { container: document.body, inherited: {} }
+    let { $, act } = mount(
+      t,
+      <div mix={events.mixin}>
+        <Pop
+          render={(parent) => (
+            <div>
+              <button type="button" id="trigger" mix={[placed, popupTrigger(parent)]}>
+                Filters
+              </button>
+              <div role="dialog" aria-label="Filters" id="parent" mix={popupSurface(parent)}>
+                <input aria-label="Amount" id="field" />
+                <Pop
+                  render={(child) => (
+                    <div>
+                      <button type="button" id="child-trigger" mix={popupTrigger(child)}>
+                        Currency
+                      </button>
+                      <PopupPortal target={body} surface={() => child.surface}>
+                        <div role="dialog" aria-label="Currency" id="child" mix={popupSurface(child)}>
+                          <input aria-label="Code" id="child-field" />
+                          <Pop
+                            render={(grandchild) => (
+                              <div>
+                                <button type="button" id="grandchild-trigger" mix={popupTrigger(grandchild)}>
+                                  Rate
+                                </button>
+                                <PopupPortal target={body} surface={() => grandchild.surface}>
+                                  <div role="dialog" aria-label="Rate" id="grandchild" mix={popupSurface(grandchild)}>
+                                    <input aria-label="Rate" id="grandchild-field" />
+                                  </div>
+                                </PopupPortal>
+                              </div>
+                            )}
+                          />
+                        </div>
+                      </PopupPortal>
+                    </div>
+                  )}
+                />
+              </div>
+              <button type="button" id="outside">
+                Outside
+              </button>
+            </div>
+          )}
+        />
+      </div>,
+    )
+    let surface = (id: string) => document.getElementById(id)!
+    let parent = surface('parent')
+    let child = () => surface('child')
+    let grandchild = () => surface('grandchild')
+    await until(() => child()?.parentElement === document.body, 'the child stayed in its parent')
+    await until(() => grandchild()?.parentElement === document.body, 'the grandchild stayed in the child')
+    assert.equal(parent.contains(child()), false)
+
+    async function openAll() {
+      await act(() => $('#trigger')!.click())
+      await frames()
+      await act(() => surface('child-trigger').click())
+      await frames()
+      await until(() => child().contains(document.activeElement), 'the child never took focus')
+      await act(() => surface('grandchild-trigger').click())
+      await frames()
+      await until(() => grandchild().contains(document.activeElement), 'the grandchild never took focus')
+    }
+
+    await openAll()
+    await act(() => surface('grandchild-field').focus())
+    await wait(20)
+    assert.equal(isShown(parent), true)
+    assert.equal(isShown(child()), true)
+    assert.equal(isShown(grandchild()), true)
+    assert.equal(getOpenLayers(document).length, 3)
+
+    await act(() => escape(surface('grandchild-field')))
+    await frames()
+    assert.equal(isShown(grandchild()), false)
+    assert.equal(isShown(child()), true)
+    assert.equal(isShown(parent), true)
+    assert.equal(document.activeElement, surface('grandchild-trigger'))
+
+    await act(() => surface('field').focus())
+    await until(() => !isShown(child()), 'focus back in the parent kept the child open')
+    assert.equal(isShown(parent), true)
+
+    await act(() => surface('outside').focus())
+    await until(() => !isShown(parent), 'focus that left the branch kept it open')
+
+    await openAll()
+    await act(() => surface('outside').focus())
+    await until(
+      () => !isShown(parent) && !isShown(child()) && !isShown(grandchild()),
+      'focus that left the branch from its deepest popup kept it open',
+    )
+    assert.equal(getOpenLayers(document).length, 0)
+
+    await openAll()
+    await act(() => pressOutside(surface('outside')))
+    await frames()
+    assert.equal(isShown(parent), false)
+    assert.equal(isShown(child()), false)
+    assert.equal(isShown(grandchild()), false)
+    assert.equal(getOpenLayers(document).length, 0)
+
+    let unrelated = document.createElement('div')
+    unrelated.innerHTML = '<input aria-label="Elsewhere">'
+    document.body.append(unrelated)
+    t.after(() => unrelated.remove())
+    await act(() => $('#trigger')!.click())
+    await frames()
+    let layer = openLayer(unrelated, { onDismiss: () => {} })
+    t.after(() => layer.release())
+    await act(() => unrelated.querySelector('input')!.focus())
+    await until(() => !isShown(parent), "focus in a layer it doesn't own kept it open")
+
+    assert.deepEqual(
+      events.seen.filter(([open]) => !open).map(([, reason]) => reason),
+      ['focus-out', 'focus-out', 'outside-press', 'focus-out'],
+    )
   })
 
   it('closes once its last trigger is gone, and tears everything down with its Context', async (t) => {
