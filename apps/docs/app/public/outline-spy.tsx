@@ -3,6 +3,9 @@
 // renders its links without a mark, so they work without scripting. The entry
 // is the last one whose heading reached the top of the window, where a link
 // to it scrolls it, and at the end of the page, the last heading in view.
+// Once an in-place navigation has rendered, hydrated and restored its scroll,
+// it measures again: a page's examples change height as they hydrate, and
+// Firefox can restore Back's position before that, so no scroll follows.
 import { clientEntry } from 'remix/component'
 import type { Handle } from 'remix/component'
 
@@ -76,6 +79,7 @@ export const Outline = clientEntry(import.meta.url, function Outline(handle: Han
     window.addEventListener('scroll', schedule, { passive: true, signal: handle.signal })
     window.addEventListener('resize', schedule, { signal: handle.signal })
     window.addEventListener('hashchange', schedule, { signal: handle.signal })
+    window.navigation?.addEventListener('navigatesuccess', schedule, { signal: handle.signal })
     handle.signal.addEventListener('abort', () => cancelAnimationFrame(frame), { once: true })
   })
 
