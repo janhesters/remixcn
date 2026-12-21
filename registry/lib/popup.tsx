@@ -11,7 +11,7 @@ import { focusScope } from '#remixcn/lib/focus-scope.ts'
 import type { FocusScopeOptions } from '#remixcn/lib/focus-scope.ts'
 import { hoverIntent } from '#remixcn/lib/hover-intent.ts'
 import type { HoverIntent } from '#remixcn/lib/hover-intent.ts'
-import { dismissableLayer } from '#remixcn/lib/layer.ts'
+import { containsComposed, dismissableLayer, getLayerBranch, getOpenLayers } from '#remixcn/lib/layer.ts'
 import { modal as modalMixin } from '#remixcn/lib/modal.ts'
 import { isUntouched, portalTarget } from '#remixcn/lib/portal.tsx'
 import type { PortalTarget } from '#remixcn/lib/portal.tsx'
@@ -378,7 +378,7 @@ export function createPopup(handle: Handle<any, any>, options: PopupOptions): Po
       let within = (node: Node | null) =>
         Boolean(
           node &&
-          (surface?.contains(node) ||
+          (withinBranch(surface, node) ||
             trigger()?.contains(node) ||
             triggers.entries().some((entry) => entry.node.contains(node))),
         )
@@ -581,6 +581,17 @@ export interface PopupSurfaceOptions extends Omit<FloatingOptions, 'strategy'> {
   trapFocus?: boolean
 }
 
+// The surface with the layers it owns now, such as a child popup portaled elsewhere in the page.
+function currentBranch(surface: HTMLElement | null): HTMLElement[] {
+  if (!surface) return []
+  let open = getOpenLayers(surface.ownerDocument).some((layer) => layer.element === surface)
+  return open ? getLayerBranch(surface) : [surface]
+}
+
+function withinBranch(surface: HTMLElement | null, node: Node): boolean {
+  return currentBranch(surface).some((element) => containsComposed(element, node))
+}
+
 const surfaceMixin = createMixin<HTMLElement, [popup: Popup, options: PopupSurfaceOptions]>(
   (handle) => (popup, options, props) => {
     let state = inside(popup)
@@ -657,6 +668,19 @@ const surfaceMixin = createMixin<HTMLElement, [popup: Popup, options: PopupSurfa
           modalMixin({ open: open && isModal, keep: kept }),
           // Tab out of a non-modal popup closes it. Focus inside a nested popup is still inside.
           on('focusout', (event) => state.focusOut(event)),
+          // Focus that leaves a popup it owns that renders elsewhere, such as in a portal to the body, may leave it too.
+          ref((node, signal) =>
+            node.ownerDocument.addEventListener(
+              'focusout',
+              (event) => {
+                let target = event.target
+                if (state.open && target instanceof Node && !node.contains(target) && withinBranch(node, target)) {
+                  state.focusOut(event)
+                }
+              },
+              { capture: true, signal },
+            ),
+          ),
         ]}
       />
     )

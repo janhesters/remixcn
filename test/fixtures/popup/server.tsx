@@ -7,7 +7,7 @@ import { createAssetServer } from 'remix/assets'
 import { render } from 'remix/middleware/render'
 import { createRouter } from 'remix/router'
 
-import { PopupExamples } from './page.tsx'
+import { PopupExamples, PopupNestedExamples } from './page.tsx'
 
 const root = fileURLToPath(new URL('../../..', import.meta.url))
 
@@ -29,6 +29,7 @@ export async function createPopupExamples() {
 
   let router = createRouter({ middleware: [render({ assets })] })
   router.get('/', (context) => context.render(<PopupExamples stylesheets={hrefs} script={script} />))
+  router.get('/nested', (context) => context.render(<PopupNestedExamples stylesheets={hrefs} script={script} />))
   router.get(
     '/assets/*',
     async ({ request }) => (await assets.fetch(request)) ?? new Response('Not found', { status: 404 }),

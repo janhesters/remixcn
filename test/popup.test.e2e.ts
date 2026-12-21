@@ -21,6 +21,8 @@ type Page = Awaited<ReturnType<typeof open>>['page']
 
 const basic = '[data-surface="basic"]'
 const modal = '[data-surface="modal"]'
+const nestedParent = '[data-surface="nested-parent"]'
+const nestedChild = '[data-surface="nested-child"]'
 
 function isOpen(page: Page, selector: string) {
   return page.locator(selector).evaluate((element) => element.matches(':popover-open'))
@@ -54,6 +56,17 @@ async function focusArrives(page: Page, expected: string) {
     )
   } catch {
     assert.equal(await focused(page), expected)
+  }
+}
+
+/** Waits for focus to arrive on the element `selector` names, and fails with where it is after 5 seconds. */
+async function focusOn(page: Page, selector: string) {
+  try {
+    await page.waitForFunction((selector) => document.activeElement?.matches(selector) === true, selector, {
+      timeout: 5000,
+    })
+  } catch {
+    assert.fail(`focus never reached ${selector}: it is on ${await focused(page)}`)
   }
 }
 
@@ -154,6 +167,71 @@ describe('popup', () => {
     await page.locator(basic).getByRole('button', { name: 'Close' }).click()
     await waitOpen(page, basic, false)
     assert.equal(await trigger.evaluate((element) => element === document.activeElement), true)
+  })
+
+  it('keep a parent open while pointer and keyboard focus move into its child in a body portal, and close both once focus leaves', async (t) => {
+    let { page } = await open(t)
+    await page.goto('/nested')
+    await page.locator('html[data-ready]').waitFor({ state: 'attached' })
+    await page.waitForFunction(
+      (selector) => document.querySelector(selector)?.parentElement === document.body,
+      nestedChild,
+    )
+
+    let parentTrigger = page.getByRole('button', { name: 'Reminder settings' })
+    let childTrigger = page.getByRole('button', { name: 'Channel' })
+    let days = `${nestedParent} input[name="days"]`
+    let email = `${nestedChild} input[name="email"]`
+    await parentTrigger.click()
+    await waitOpen(page, nestedParent)
+    await focusOn(page, days)
+    await childTrigger.click()
+    await waitOpen(page, nestedChild)
+    await focusOn(page, email)
+    assert.equal(
+      await page
+        .locator(nestedChild)
+        .evaluate((child, parent) => !document.querySelector(parent)!.contains(child), nestedParent),
+      true,
+    )
+    phase(t, 'opened the child with the pointer')
+    assert.equal(await isOpen(page, nestedParent), true)
+
+    await page.keyboard.press('Tab')
+    await focusArrives(page, 'button Done')
+    await page.locator(email).click()
+    await focusOn(page, email)
+    await page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 50)))
+    assert.equal(await isOpen(page, nestedParent), true)
+    assert.equal(await isOpen(page, nestedChild), true)
+    assert.deepEqual(await findAccessibilityViolations(page), [])
+
+    await page.keyboard.press('Escape')
+    await waitOpen(page, nestedChild, false)
+    await focusArrives(page, 'button Channel')
+    assert.equal(await isOpen(page, nestedParent), true)
+
+    await page.keyboard.press('Enter')
+    await waitOpen(page, nestedChild)
+    await focusOn(page, email)
+    phase(t, 'opened the child from the keyboard')
+    assert.equal(await isOpen(page, nestedParent), true)
+
+    // Tab moves as if the child's surface sat at its trigger, inside the parent's.
+    await page.keyboard.press('Shift+Tab')
+    await focusArrives(page, 'button Channel')
+    await page.keyboard.press('Tab')
+    await focusOn(page, email)
+    assert.equal(await isOpen(page, nestedParent), true)
+    assert.equal(await isOpen(page, nestedChild), true)
+
+    // Tab past the child's last control leaves the whole branch for the page after the parent, which closes both.
+    await page.keyboard.press('Tab')
+    await focusArrives(page, 'button Done')
+    await page.keyboard.press('Tab')
+    await focusArrives(page, 'button After the popups')
+    await waitOpen(page, nestedChild, false)
+    await waitOpen(page, nestedParent, false)
   })
 
   it('keep the page waiting behind a modal popup until it closes', async (t) => {

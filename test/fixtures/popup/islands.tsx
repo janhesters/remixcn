@@ -89,3 +89,63 @@ export const PopupModal = clientEntry(import.meta.url, function PopupModal() {
     />
   )
 })
+
+// A popup whose own popup renders in a portal to the body, outside its
+// parent's surface, as an app's portal container may put it.
+export const PopupNested = clientEntry(import.meta.url, function PopupNested() {
+  return () => (
+    <Pop
+      id="nested-parent-popup"
+      render={(parent) => (
+        <div>
+          <button type="button" mix={[buttonStyles, popupTrigger(parent)]}>
+            Reminder settings
+          </button>
+          <PopupPortal target={parent.portal} surface={() => parent.surface} tabOrder={parent.open}>
+            <div
+              role="dialog"
+              aria-labelledby="nested-parent-title"
+              data-surface="nested-parent"
+              mix={[surfaceStyles, popupSurface(parent)]}
+            >
+              <h2 id="nested-parent-title">Reminder settings</h2>
+              <label>
+                Days after due <input name="days" defaultValue="3" />
+              </label>
+              <Pop
+                id="nested-child-popup"
+                render={(child) => (
+                  <div>
+                    <button type="button" mix={[buttonStyles, popupTrigger(child)]}>
+                      Channel
+                    </button>
+                    <PopupPortal
+                      target={child.portal && { ...child.portal, container: child.portal.container.ownerDocument.body }}
+                      surface={() => child.surface}
+                      tabOrder={child.open}
+                    >
+                      <div
+                        role="dialog"
+                        aria-labelledby="nested-child-title"
+                        data-surface="nested-child"
+                        mix={[surfaceStyles, popupSurface(child, { side: 'right', align: 'start' })]}
+                      >
+                        <h2 id="nested-child-title">Channel</h2>
+                        <label>
+                          Email <input name="email" defaultValue="billing@example.com" />
+                        </label>
+                        <button type="button" mix={[buttonStyles, popupClose(child)]}>
+                          Done
+                        </button>
+                      </div>
+                    </PopupPortal>
+                  </div>
+                )}
+              />
+            </div>
+          </PopupPortal>
+        </div>
+      )}
+    />
+  )
+})
