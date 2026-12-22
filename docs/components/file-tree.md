@@ -93,7 +93,7 @@ Or write the folders and files yourself:
 | AI SDK Elements' `FileTreeIcon`, `FileTreeName` | `FolderIcon`, `FileIcon` and the row's text | |
 | Buttons in nested lists, Tab between every row | A `tree` with one tab stop, arrow keys, Home, End and typeahead | New: `rovingFocus()`, after WAI-ARIA's tree view |
 | The demo's recursive `FileTreeNode` | `FileTreeItems` and `folderPaths` | |
-| lucide's `ChevronRightIcon`, `FolderIcon`, `FileIcon` | RemixCN's chevron and icons drawn for it | The chevron mirrors in right-to-left text |
+| lucide's `ChevronRightIcon`, `FolderIcon`, `FileIcon` | The shared chevron, which is Lucide's, and icons drawn for RemixCN | The chevron mirrors in right-to-left text |
 
 ## Accessibility checks
 

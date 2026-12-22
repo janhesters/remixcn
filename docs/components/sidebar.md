@@ -3,7 +3,7 @@
 An app's column of navigation beside the page. On a wide screen it expands and collapses, off the screen or to icons whose labels show in tooltips. Below 48rem the same parts open in a Sheet. A button, a click on its edge and Ctrl+B or ⌘B toggle it. Its links are native links, so navigation works before any script runs.
 
 - Source: `registry/ui/sidebar.tsx`, the `Sidebar` component, and `registry/lib/sidebar-mixins.tsx`, its Context and role mixins, which `sidebar.tsx` exports again. They need `registry/ui/dialog.tsx`, `input.tsx`, `sheet.tsx` and `tooltip.tsx`, and `registry/lib/focus-scope.ts`, `separator-mixins.ts`, `skeleton-mixin.ts`, `state.ts`, `styles.ts`, `use-mobile.ts` and `theme.css`. Add Button for the trigger's look.
-- Examples: `registry/examples/sidebar-example.tsx`. Run them with `bun run sidebar-examples`: `/` shows each in a frame, and `/docs`, `/icons`, `/floating`, `/inset`, `/controlled` and `/settings` each on a page of its own.
+- Examples: `registry/examples/sidebar-example.tsx`. Run them with `bun run sidebar-examples`: `/` shows each in a frame, and `/demo`, `/docs`, `/icons`, `/floating`, `/inset`, `/controlled` and `/settings` each on a page of its own.
 - Upstream: shadcn/ui [`sidebar.tsx`](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/sidebar.tsx), [`use-mobile.ts`](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/hooks/use-mobile.ts), its [example](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/examples/sidebar-example.tsx) and [docs](https://ui.shadcn.com/docs/components/base/sidebar), and the Sidebar classes in `style-vega.css`.
 
 ## Usage
@@ -212,7 +212,8 @@ shadcn's `useIsMobile()` hook as plain functions: `isMobile(view?)` asks once, a
 | `SidebarMenuAction` 20px | 24px | WCAG 2.5.8: it sits over its row's link. `showOnHover` applies only where the primary pointer can hover |
 | `SidebarMenuSkeleton` with `showIcon` and a random width | `sidebar.menuSkeleton()` around your own places for the icon and the label, with a width from its place in the menu, or `--skeleton-width` | The server and the browser draw the same |
 | Classes in `style-vega.css` | Same measures and colors | Edges are borders, so forced colors keep them; the current row draws an outline there |
-| Example | `SidebarDocs` | The version switcher is a Popover of links, as the dropdown menu isn't ported yet; the search is a native form |
+| Docs: the demo | `SidebarDemo` | The team switcher is a Dropdown Menu, and the sidebar collapses to icons |
+| Example | `SidebarDocs` | The version switcher is a Popover of links; the search is a native form |
 | Docs: SidebarHeader, SidebarFooter, SidebarGroup, collapsible group, SidebarMenuAction, SidebarMenuSub, SidebarMenuBadge, SidebarMenuSkeleton, controlled, RTL | `SidebarIcons`, `SidebarSettings`, `SidebarControlled`, the fixture's `?dir=rtl` | The example uses a native `<details>`; RemixCN's Collapsible works too |
 | — | `SidebarFloatingRight`, `SidebarInsetLayout` | The floating and inset variants |
 

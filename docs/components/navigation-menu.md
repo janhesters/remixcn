@@ -120,7 +120,7 @@ The types `NavigationMenuContextProps`, `NavigationMenuTriggerOptions`, `Navigat
 | --- | --- | --- |
 | `NavigationMenu` on Base UI's `NavigationMenu.Root` | `navMenu.Context`, and `navMenu.root()` on your `<nav>` | `value`, `defaultValue`, `delay`, `closeDelay`, `orientation` on the Context |
 | Root `onValueChange` | `NavigationMenuValueChangeEvent` on the `<nav>`, with `onNavigationMenuValueChange()` | Cancelable, bubbles |
-| Root `actionsRef`, `onOpenChangeComplete` | Not ported | No exit animation to wait for |
+| Root `actionsRef`, `onOpenChangeComplete` | Not ported | `top-layer.ts` ends the exit on its own, so nothing waits for it |
 | A nested Root, rendered as a `<div>` in a panel | Not ported | shadcn's examples don't nest menus; a panel holds links |
 | shadcn's `align` on `NavigationMenu` for the positioner | `side`, `sideOffset`, `align`, `alignOffset` on `navMenu.Context` | The positioner's props move to the Context |
 | shadcn's `NavigationMenuPositioner`, Base UI's `Portal`, `Positioner`, `Popup` and `Viewport` | `navMenu.viewport()` on a `<div>` you render in the `<nav>`, a popover that draws the surface itself; `navMenu.Portal` around each panel | Leave the viewport out for shadcn's `viewport={false}`. One surface below the open panel takes its size and moves and resizes on a switch. Each panel renders through `portal.tsx`, not into the surface, and stays its own popover above it, clipped to the surface while it resizes, as the viewport clips it. The panels' slide isn't ported. `data-activation-direction` is, for an animation of your own |
@@ -132,6 +132,8 @@ The types `NavigationMenuContextProps`, `NavigationMenuTriggerOptions`, `Navigat
 | `navigationMenuTriggerStyle()` from `cva` | `navMenu.triggerStyle()` | |
 | `NavigationMenuIndicator` on `NavigationMenu.Icon` | `navMenu.indicator({ value })` on your element | Placed inside an item with its `value`, or beside the list without one, where it follows the open button |
 | Classes in `style-vega.css` | Same measures and colors | `ring-1` becomes a border, `CanvasText` in forced colors; the list wraps on a narrow screen; in forced colors an open button and the current page are underlined |
+| Docs: the demo | `NavigationMenuDemo` | |
+| Docs: RTL | `NavigationMenuRtl` | |
 | Example: Basic | `NavigationMenuBasic` | |
 | — | `NavigationMenuWithIndicator`, `NavigationMenuVertical`, `NavigationMenuSectionLinks` | The indicator, Base UI's vertical orientation, and buttons that are links to their sections' pages |
 

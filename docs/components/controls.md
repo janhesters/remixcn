@@ -203,7 +203,7 @@ Upstream: `apps/v4/registry/bases/base/ui/<name>.tsx`, its example and the `cn-*
 | `value` | The native `value` of the button. It identifies a toggle and is never submitted |
 | `variant`, `size` and `toggleVariants` | The `variant` and `size` options, and `toggleStyles()` |
 | `aria-pressed:bg-muted` | The muted background, plus a 2px bar along the bottom edge, so the state doesn't rest on color. In forced colors the bar is a thick highlight border |
-| `has-data-[icon=inline-start]` padding | Not ported: the icon slots belong to Button, which lands with Button's own ticket |
+| `has-data-[icon=inline-start]` padding | Not ported: the icon slots belong to Button |
 
 ### Toggle Group
 
@@ -220,7 +220,7 @@ Upstream: `apps/v4/registry/bases/base/ui/<name>.tsx`, its example and the `cn-*
 
 ### Examples
 
-Checkbox, Radio Group and Switch follow the live shadcn Base UI pages' demos in their order, composed of Field, Label and Table as upstream's are (#247): each page's lead, then Checkbox's Invalid, Basic, Description, Disabled, Group, Table and RTL, Radio Group's Description, Choice Card, Fieldset, Disabled, Invalid and RTL, and Switch's Description, Choice Card, Disabled, Invalid, Size and RTL. Existing examples keep their export names and links, and RemixCN's own examples follow the reference's. Three things differ on purpose: an invalid example shows its error message, so color isn't the only sign; a choice card's control takes its title as its name with `aria-labelledby`, not the whole card's text; and the Table's header box shows the mixed state over a partial selection. [`docs/component-parity/`](../component-parity/README.md) holds the comparison. Toggle's "With button" rows and Toggle Group's "With input and select" are left out, since Button, Input and Select land with other tickets. And each example shows its state beyond color: checks, dots, thumbs, the pressed bar, and in "Formatting", "Select all" and "Filter" the result itself.
+Checkbox, Radio Group and Switch follow the live shadcn Base UI pages' demos in their order, composed of Field, Label and Table as upstream's are (#247): each page's lead, then Checkbox's Invalid, Basic, Description, Disabled, Group, Table and RTL, Radio Group's Description, Choice Card, Fieldset, Disabled, Invalid and RTL, and Switch's Description, Choice Card, Disabled, Invalid, Size and RTL. Existing examples keep their export names and links, and RemixCN's own examples follow the reference's. Three things differ on purpose: an invalid example shows its error message, so color isn't the only sign; a choice card's control takes its title as its name with `aria-labelledby`, not the whole card's text; and the Table's header box shows the mixed state over a partial selection. [`docs/component-parity/`](../component-parity/README.md) holds the comparison. Toggle's "With button" rows and Toggle Group's "With input and select" aren't among the examples. They were left out before Button, Input and Select shipped. Each example shows its state beyond color: checks, dots, thumbs, the pressed bar, and in "Formatting", "Select all" and "Filter" the result itself.
 
 ## Accessibility checks
 

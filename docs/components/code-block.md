@@ -2,7 +2,7 @@
 
 Code, terminal output, logs and diffs in a native `<pre>` and `<code>`, with an optional header, line numbers, line variants, tokens from your own highlighter, and a copy button.
 
-- Source: `registry/ui/code-block.tsx`. Needs `registry/lib/styles.ts` and `registry/lib/theme.css`. A copy button usually takes `button()` from `registry/ui/button.tsx` for its look.
+- Source: `registry/ui/code-block.tsx`. Needs `registry/lib/clipboard.tsx`, `registry/lib/styles.ts` and `registry/lib/theme.css`. A copy button usually takes `button()` from `registry/ui/button.tsx` for its look.
 - Examples: `registry/examples/code-block-example.tsx`. Run them with `bun run code-block-examples`.
 - Upstream: shadcn/ui [`code-block.tsx`](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/code-block.tsx), its [docs](https://ui.shadcn.com/docs/components/base/code-block), and its [examples](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/examples/code-block-example.tsx).
 

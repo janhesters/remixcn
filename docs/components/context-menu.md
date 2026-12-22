@@ -85,9 +85,13 @@ Dropdown Menu's types `MenuContextProps`, `MenuRadioContextProps`, `MenuOpenChan
 | `ContextMenuContent` on `Portal`, `Positioner` and `Popup` | `menu.content()`, a native popover at the pointer, in place | shadcn's defaults; `side="right"` becomes `'inline-end'`, so it opens to the left in right-to-left text |
 | `ContextMenuItem`, `CheckboxItem`, `RadioGroup`, `RadioItem`, `Group`, `Label`, `Separator`, `Shortcut`, `Sub`, `SubTrigger`, `SubContent`, `Portal` | Dropdown Menu's roles | shadcn's context menu is a copy of its dropdown menu; here it is the same code, its slots named per family. A link item is an `<a>` with `menu.item()` |
 | Context Menu classes in `style-vega.css` | The trigger area's own styles; the menu and its items take Dropdown Menu's Nova measures and colors | One look for every menu of the engine, as Dropdown Menu settled it (#115) |
-| Examples: Basic, With Icons, With Shortcuts, With Destructive Items | `ContextMenuBasic`, `ContextMenuWithIcons` | |
-| Examples: With Submenu, With Groups, Labels & Separators, With Checkboxes, With Radio Group, With Inset | `ContextMenuWithGroups` | One menu with all of them |
+| Docs: the demo | `ContextMenuDemo` | |
+| Example: Basic | `ContextMenuBasic` | |
+| Examples: With Icons, With Shortcuts, With Destructive Items | `ContextMenuIcons`, `ContextMenuShortcuts`, `ContextMenuDestructive` | `ContextMenuWithIcons` shows all three in one menu |
+| Examples: With Submenu, With Groups, Labels & Separators, With Checkboxes, With Radio Group | `ContextMenuSubmenu`, `ContextMenuGroups`, `ContextMenuCheckboxes`, `ContextMenuRadio` | `ContextMenuWithGroups` shows all four in one menu |
+| Example: With Inset | `ContextMenuWithGroups` | |
 | Example: With Sides | `ContextMenuSides` | |
+| Docs: RTL | `ContextMenuRtl` | |
 | Example: In Dialog | Not repeated | The shared engine closes a menu before the dialog around it, as Dropdown Menu does |
 | — | `ContextMenuOnRows` | `menu.contextTrigger()` on table rows, with a menu button in each row |
 

@@ -65,15 +65,15 @@ A link has no native disabled state, so an ordinary link always navigates. A lin
 | `aria-invalid:border-destructive` | `invalidState` from `styles.ts` | |
 | `disabled:opacity-50 disabled:pointer-events-none` | `disabledState` from `styles.ts` | Dims `aria-disabled` too and shows the not-allowed cursor |
 | `active:not-aria-[haspopup]:translate-y-px` | Same, skipped while disabled | |
-| `aria-expanded:bg-muted` and friends | Same | For menu and popover triggers in later batches |
+| `aria-expanded:bg-muted` and friends | Same | For menu and popover triggers |
 | `[&_svg]` sizing, `has-data-[icon=…]` padding | Same | |
 | `in-data-[slot=button-group]:rounded-md` | Same, through an ancestor selector in the button's own rule | |
 | `dark:` colors | `light-dark()` | So `data-theme` picks them too, not only the system preference |
 | Docs: Size, Default, Outline, Secondary, Ghost, Destructive, Link, Icon, With Icon, Invalid | `ButtonVariantsAndSizes`, `ButtonWithIcons`, `ButtonIconOnly`, `ButtonInvalid` | |
-| Docs: Rounded | `ButtonOverrides` | A caller `css()` instead of the `rounded-full` class |
-| Docs: Spinner | `ButtonLoading` | Draws its own ring. Spinner is ported with its own ticket |
+| Docs: Rounded | `ButtonRounded`, `ButtonOverrides` | A caller `css()` instead of the `rounded-full` class |
+| Docs: Spinner | `ButtonSpinner`, `ButtonLoading` | `ButtonSpinner` uses Spinner; `ButtonLoading` draws its own ring |
 | Docs: As Link | `ButtonAsLink` | |
-| Docs: RTL | The fixture's Direction section | |
+| Docs: RTL | `ButtonRtl` | |
 | Docs: Button Group | See `button-group.md` | |
 | Docs: Cursor | Not needed | Buttons show the pointer cursor, as in the style reference |
 | — | `ButtonForm`, `ButtonDisabled` | Submit, reset and action buttons, and disabled buttons with a reason |

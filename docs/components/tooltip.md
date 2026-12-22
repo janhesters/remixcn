@@ -90,7 +90,7 @@ Dispatched on the content before the tooltip opens or closes, with `open`, `reas
 | `Tooltip` on `Tooltip.Root` | `tooltip.Context` | `open`, `defaultOpen`, `disabled`, `disableHoverablePopup` |
 | Root `onOpenChange` | `TooltipOpenChangeEvent` on the content | |
 | Root `trackCursorAxis` | `trackCursorAxis` | Same values and default. A virtual anchor in `anchor-position.ts` measures the pointer on the tracked axes and the trigger on the others, in place of Floating UI's `useClientPoint`. With `'both'`, the content takes no pointer and isn't hoverable, as Base UI's positioner. `data-instant="tracking-cursor"` isn't ported: the fade runs only as it opens |
-| Root `actionsRef`, `onOpenChangeComplete`, `handle`, `triggerId`, `defaultTriggerId`, Trigger `payload` | Not ported | One trigger per tooltip, no exit animation |
+| Root `actionsRef`, `onOpenChangeComplete`, `handle`, `triggerId`, `defaultTriggerId`, Trigger `payload` | Not ported | One trigger per tooltip; `top-layer.ts` ends the exit on its own, so nothing waits for it |
 | `TooltipTrigger` on `Tooltip.Trigger` | `tooltip.trigger()` on the element you render | Replaces `render`; the options are the trigger's props |
 | Trigger `delay`, `closeDelay`, `closeOnClick` | Same, as `tooltip.trigger()` options | Defaults come from the group |
 | Trigger `disabled` | `tooltip.Context`'s `disabled` | On the trigger, `disabled` is the native button's |

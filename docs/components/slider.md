@@ -170,7 +170,7 @@ When your client entry hydrates, the slider takes over the values the user set b
 | Thumb `index`, `inputRef`, `tabIndex` | `slider.thumb(index)` on your input, with your own `ref()` and attributes | Per-thumb `disabled` isn't ported: the Context disables every thumb |
 | `Slider.Value`, `Slider.Label` | Not ported | shadcn's `Slider` doesn't render them. Use your own text, `aria-labelledby` or a `<fieldset>` |
 | `render`, `className` and `style` functions | Your own elements | You render each part, with its `class`, `style`, `data-*` and `mix` |
-| `Field.Root` states (`data-valid`, `data-touched`, …) | Not ported | Field is ported with its own ticket |
+| `Field.Root` states (`data-valid`, `data-touched`, …) | Not ported | RemixCN's Field has no such states |
 | `cn-slider`: `data-vertical:min-h-40` | `min-height: calc(var(--spacing) * 40)` on a vertical root | |
 | Nova's `cn-slider-track`: `bg-muted rounded-full h-1` / `w-1` | Same | Draws its edge in forced colors |
 | `cn-slider-range`: `bg-primary` | Same | `Highlight` in forced colors |

@@ -63,7 +63,7 @@ field() on a <div>
 | `date-fns` `format(date, "PPP")` | `formatCivilDate(date, locale, { dateStyle: 'long' })` | The user's locale instead of English |
 | `format(date, "LLL dd, y")` for ranges | `formatCivilDateRange(from, to, locale, { dateStyle: 'medium' })` | The locale's own range format |
 | `date.toLocaleDateString()` | `formatCivilDate(date, locale, { dateStyle: 'medium' })` | The same text on server and browser |
-| `lucide-react` icons | `CalendarIcon`, `ChevronDownIcon`, `XIcon` from `icons.tsx` | Drawn for RemixCN |
+| `lucide-react` icons | `CalendarIcon`, `ChevronDownIcon`, `XIcon` from `icons.tsx` | Lucide's paths |
 | `useState` and `onOpenChange` | Component state, `open`, and `onPopoverOpenChange()` | |
 | `date-picker-demo` | `DatePickerDemo` | |
 | `date-picker-basic` | `DatePickerBasic` | |
@@ -73,7 +73,7 @@ field() on a <div>
 | `date-picker-time` | `DatePickerTime` | |
 | `date-picker-rtl` | `DatePickerRtl` | Arabic and Hebrew through `Intl` |
 | None | `<input type="date">` in place of each trigger without JavaScript | shadcn's pickers need React to pick a day |
-| `date-picker-natural-language` (`chrono-node`) | Not ported | It needs a parsing library, and typed days are `YYYY-MM-DD` only (AGENTS.md, Dates). #243 asks whether a small English reader that refuses numeric dates may ship |
+| `date-picker-natural-language` (`chrono-node`) | Not ported | It needs a parsing library, and typed days are `YYYY-MM-DD` only (AGENTS.md, Dates). |
 | calendar-example's Date Picker with Dropdowns, with Range | `DatePickerDateOfBirth`, `DatePickerRange` | |
 
 ## Accessibility checks
