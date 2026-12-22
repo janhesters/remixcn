@@ -5,7 +5,7 @@ A button that opens a menu: actions, such as a row's Edit and Delete, options th
 The port covers the single-choice picker approved on #83, the actions and options the Table and Data Table examples need (#21), and the parts [Context Menu](context-menu.md) and [Menubar](menubar.md) share with it (#16): the root, a trigger that composes with Button, the popup, actions, links, options, a radio group and its choices, groups with labels, separators, shortcuts and submenus. This file also holds the menu engine those two build on, and each part takes its `data-slot` from the menu it's in, such as `context-menu-item` inside a Context Menu.
 
 - Source: `registry/ui/dropdown-menu.tsx`. Needs `registry/lib/theme.css`, `styles.ts`, `state.ts`, `composite.ts`, `focus-scope.ts`, `anchor-position.ts`, `hover-intent.ts` and `popup.tsx`, the shared popup, which composes `layer.ts`, `modal.ts`, `portal.tsx` and `top-layer.ts`.
-- Example: `registry/examples/dropdown-menu-example.tsx`, which also uses `registry/ui/button.tsx`, so the item depends on `@remixcn/button` and one `npx shadcn@latest add @remixcn/dropdown-menu` installs both. Run it with `bun run dropdown-menu-examples`.
+- Example: `registry/examples/dropdown-menu-example.tsx`, which also uses `registry/ui/button.tsx` and, in one example, `avatar.tsx`. The item depends on `@remixcn/button`, so one `npx shadcn@latest add @remixcn/dropdown-menu` installs both; add `@remixcn/avatar` for that example. Run it with `bun run dropdown-menu-examples`.
 - Upstream: shadcn/ui [`dropdown-menu.tsx`](https://github.com/shadcn-ui/ui/blob/055aa6b7837b1808456a24beb4c97a677864aa82/apps/v4/registry/bases/base/ui/dropdown-menu.tsx), the same file as at the catalog's pinned commit, its classes in [`style-nova.css`](https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/styles/style-nova.css), shadcn's default style (#232; Mira's before), its [docs](https://ui.shadcn.com/docs/components/base/dropdown-menu), and [Base UI 1.6.0's Menu](https://github.com/mui/base-ui/tree/b34551d644f2e58ebf8fc1050d949f6654ceca6c/packages/react/src/menu) ([docs](https://base-ui.com/react/components/menu.md)).
 
 ## Usage
@@ -112,7 +112,7 @@ An option that turns on and off, on a `<button>`: `role="menuitemcheckbox"` with
   mix={[
     menu.checkboxItem({ checked: !hidden.has('status') }),
     onMenuCheckedChange((event) => {
-      hidden = event.checked ? without(hidden, 'status') : with(hidden, 'status')
+      hidden = event.checked ? without(hidden, 'status') : add(hidden, 'status')
       handle.update()
     }),
   ]}
@@ -188,7 +188,7 @@ The types `MenuContextProps`, `MenuRadioContextProps`, `MenuContentOptions`, `Me
 | Root `open`, `defaultOpen`, `modal` | Same | Base UI's default: modal. The arrows always loop |
 | Root `onOpenChange` | `MenuOpenChangeEvent` on the content, with `onMenuOpenChange()` | Cancelable, like `eventDetails.cancel()` |
 | Root `disabled` | Same | |
-| Root `loopFocus`, `orientation`, `highlightItemOnHover`, `actionsRef`, `onOpenChangeComplete`, `handle`, `triggerId` | Not ported | A vertical menu with one trigger that loops, focused under the pointer; no exit animation to wait for |
+| Root `loopFocus`, `orientation`, `highlightItemOnHover`, `actionsRef`, `onOpenChangeComplete`, `handle`, `triggerId` | Not ported | A vertical menu with one trigger that loops, focused under the pointer; `top-layer.ts` ends the exit on its own, so nothing waits for it |
 | `DropdownMenuTrigger` on `Menu.Trigger` | `menu.trigger()` on the element you render | The mixin replaces `render` and `nativeButton`, and composes with Button and Tooltip's `tooltipTrigger()` on one element |
 | Trigger opens on press and drags to an item | Same | Select's guard decides a release: the pointer moved more than 4 pixels or rested 300 ms, where Base UI waits 200 ms. A release outside the menu and trigger closes it, as Base UI's `'cancel-open'` does, with `'outside-press'` |
 | Trigger `openOnHover`, `delay`, `closeDelay` | On `menu.subTrigger()` only | A root menu opens on press; Menubar opens its menus under the pointer once one is open |
@@ -213,8 +213,7 @@ The types `MenuContextProps`, `MenuRadioContextProps`, `MenuContentOptions`, `Me
 | Fade, zoom and slide in and out | A fade in and out | A transform would move the box the positioning measures. Once the script runs, `top-layer.ts` keeps a closing menu, a submenu too, shown and `inert` until its fade ends, so it takes no input meanwhile; a menu the browser opened before the script ran closes at once |
 | Examples: With Radio Group, Radio with Icons | `DropdownMenuThemePicker` | A Light, Dark and System picker on an icon button, with icons drawn with `Icon`, that closes on a choice |
 | Actions and checkboxes in use | Table's `TableWithActions`, the Data Table's Columns menu and `PaymentActions` | See [Table](table.md) and [Data Table](data-table.md); `bun run table-examples` shows them |
-| Examples with groups, shortcuts, submenus and links | Context Menu's and Menubar's examples | `bun run menu-examples` shows them, with the fixture's own Dropdown Menu of these parts |
-| Every other example | Not ported | The theme picker stays the one Dropdown Menu example (#115) |
+| Docs examples | `DropdownMenuDemo`, `DropdownMenuBasic`, `DropdownMenuSubmenu`, `DropdownMenuShortcuts`, `DropdownMenuIcons`, `DropdownMenuCheckboxes`, `DropdownMenuCheckboxesIcons`, `DropdownMenuRadioGroupDemo`, `DropdownMenuRadioIcons`, `DropdownMenuDestructive`, `DropdownMenuAvatar`, `DropdownMenuComplex`, `DropdownMenuRtl` | `bun run menu-examples` shows more menus of these parts |
 
 ## Accessibility checks
 

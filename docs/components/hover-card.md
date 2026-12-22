@@ -62,7 +62,7 @@ Dispatched on the card before it opens or closes, with `open`, `reason` and `cau
 | --- | --- | --- |
 | `HoverCard` on Base UI's `PreviewCard.Root` | `hoverCard.Context` | `open` and `defaultOpen` |
 | Root `onOpenChange` | `HoverCardOpenChangeEvent` on the card | |
-| Root `actionsRef`, `onOpenChangeComplete`, `handle`, `triggerId`, `defaultTriggerId`, Trigger `payload` | Not ported | One trigger per card, no exit animation |
+| Root `actionsRef`, `onOpenChangeComplete`, `handle`, `triggerId`, `defaultTriggerId`, Trigger `payload` | Not ported | One trigger per card; `top-layer.ts` ends the exit on its own, so nothing waits for it |
 | `HoverCardTrigger` on `PreviewCard.Trigger` | `hoverCard.trigger()` on the link you render | Replaces `render`; the options are the trigger's props |
 | Trigger `delay`, `closeDelay` | Same, with Base UI's defaults of 600 and 300 | |
 | Hover with Base UI's safe polygon | `hover-intent.ts`: a bridge across the gap the size of both boxes | Simpler than a polygon; diagonal moves rely on the close delay |
@@ -73,7 +73,7 @@ Dispatched on the card before it opens or closes, with `open`, `reason` and `cau
 | `PreviewCard.Arrow`, `Backdrop`, `Viewport` | Not ported | shadcn's hover card doesn't draw them |
 | Docs: lead preview and Basic (`hover-card-demo`), Sides, RTL | `HoverCardBasic`, `HoverCardSides`, `HoverCardRtl`, in the reference's order and with its text | The demo's trigger is a Button styled as a link, as the reference renders it. The parity comparison is in `docs/component-parity/hover-card.md` (#252) |
 | Docs: Trigger Delays, Positioning | `HoverCardDelays`, and `side` and `align` on `hoverCard.content()` | The reference shows these as code only; `HoverCardDelays` runs them |
-| Example: In Dialog | Not yet | Waits for the Dialog port. A hover card inside a popover is tested instead |
+| Example: In Dialog | Not ported | A hover card inside a popover is tested instead |
 
 ## Accessibility checks
 

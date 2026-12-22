@@ -140,7 +140,7 @@ The types `PopoverContextProps`, `PopoverTriggerOptions`, `PopoverContentOptions
 | Fade and zoom in and out | A fade in and out | A transform would move the box the positioning measures. `top-layer.ts` keeps the closing popup shown, `inert` and where it was, also while its trigger scrolls, until its transitions end, as Remix UI's popover does at commit `9681e82`; a popover the browser opened before the script ran closes at once |
 | Docs: lead preview (`popover-demo`), Basic, Align, With Form, RTL | `PopoverDemo`, `PopoverBasic`, `PopoverAlignments`, `PopoverWithForm`, `PopoverRtl`, in the reference's order and with its text | The demo names its dialog with `popover.title()`, where the reference's has a plain heading and no name. The parity comparison is in `docs/component-parity/popover.md` (#252) |
 | Example: Sides | `PopoverSides` | |
-| Example: In Dialog | `PopoverNested`, `PopoverModal` | The dialog example waits for the Dialog port |
+| Example: In Dialog | `PopoverNested`, `PopoverModal` | No dialog example |
 | — | `PopoverControlled` | The open-change event and an outside button |
 | Base UI demo: Open on hover | `PopoverOpenOnHover` | |
 

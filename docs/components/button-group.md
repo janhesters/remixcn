@@ -68,11 +68,12 @@ Each mixin returns its look's rule first, so a `css()` made for your element and
 | `*:focus-visible:relative *:focus-visible:z-10` | Same, in `buttonGroupItem` | |
 | `[&>input]:flex-1` | `flex: 1 1 auto` with `min-width: 0`, in `buttonGroupItem` | Grows from the input's own width, so a group never squeezes it to nothing |
 | `has-[>[data-slot=button-group]]:gap-2` | Same | |
-| `[&>[data-slot=select-trigger]]:w-fit`, the hidden-select corner rule | Left to Select | Select's trigger sets its own width when it's ported. A hidden select has no `data-slot`, so it already doesn't count as a neighbor |
+| `[&>[data-slot=select-trigger]]:w-fit`, the hidden-select corner rule | Left to Select | Select's trigger sets its own width. A hidden select has no `data-slot`, so it already doesn't count as a neighbor |
 | No wrapping | Rows wrap when they can't fit | For 320px reflow. A wrapped row keeps its corners as one row |
 | Examples: Basic, With Input, With Text, With Icons, Nested, Pagination, Pagination Split, Navigation, Text Alignment, Vertical, Vertical Nested, Orientation, Size, Separator, Split | `ButtonGroupBasic`, `ButtonGroupWithInput`, `ButtonGroupWithText`, `ButtonGroupWithIcons`, `ButtonGroupNested`, `ButtonGroupPagination`, `ButtonGroupLabelled`, `ButtonGroupVertical`, `ButtonGroupSizes`, `ButtonGroupSplit` | Pagination uses native links. Nested and Pagination cover Pagination Split and Navigation, which nest groups of arrow buttons. Labelled replaces Text Alignment, whose buttons would be toggles |
 | Example: With Like | `ButtonGroupWithCount` | The count is group text, not a span that looks like a button |
-| Examples: With Dropdown, With Select, With Select and Input, With Input Group, With Fields, Popover | Not here yet | They need Dropdown Menu (#16), Select (#17), Input Group (#11), Field (#8) and Popover (#15). The examples use native inputs and labels meanwhile |
+| Examples: With Dropdown, With Select, With Select and Input, With Input Group, With Fields, Popover | `ButtonGroupDropdown`, `ButtonGroupSelect`, `ButtonGroupInputGroup`, `ButtonGroupPopover` | They use RemixCN's Dropdown Menu, Select, Input Group, Field and Popover |
+| Docs: the demo, RTL | `ButtonGroupDemo`, `ButtonGroupRtl` | A message toolbar whose last button opens a menu, in English and in Arabic |
 | — | `ButtonGroupStepper` | A client entry with its own state, a hidden input, and buttons that keep focus at their limits |
 
 ## Accessibility checks

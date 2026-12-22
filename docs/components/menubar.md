@@ -88,9 +88,11 @@ Makes a native `<button>` a menu's button: `type="button"`, `role="menuitem"`, t
 | `MenubarContent` with `align="start"`, `alignOffset={-4}`, `sideOffset={8}` | `menu.content()`, with the same defaults, in place | A vertical menubar's menus show on `'inline-end'`, as Base UI's do |
 | `MenubarItem`, `CheckboxItem`, `RadioGroup`, `RadioItem`, `Group`, `Label`, `Separator`, `Shortcut`, `Sub`, `SubTrigger`, `SubContent`, `Portal` | Dropdown Menu's roles | shadcn's menubar wraps its dropdown parts with other slots and classes; here the styles key on `data-slot`. A link item is an `<a>` with `menu.item()` |
 | Menubar classes in `style-vega.css` | Same measures and colors for the bar and its buttons; the menus and items take Dropdown Menu's Nova measures and colors | `h-9` becomes a minimum height, and the buttons wrap on a narrow screen |
-| Examples: Basic, With Submenu, With Checkboxes, With Radio, With Shortcuts, Format, Insert, Destructive | `MenubarBasic` | One menubar with File, Edit, View and a disabled Share menu |
+| Examples: Basic, With Submenu, With Checkboxes, With Radio, With Shortcuts, Format, Insert, Destructive | `MenubarBasic`, `MenubarSubmenu`, `MenubarCheckbox`, `MenubarRadio` | `MenubarBasic` is one menubar with File, Edit, View and a disabled Share menu |
 | Example: Sides | `MenubarSides` | |
-| Examples: With Icons, With Inset, In Dialog | Not repeated | The roles are Dropdown Menu's, which `ContextMenuWithIcons` shows with icons |
+| Example: With Icons | `MenubarWithIcons` | |
+| Examples: With Inset, In Dialog | Not repeated | The roles are Dropdown Menu's |
+| Docs: the demo, RTL | `MenubarDemo`, `MenubarRtl` | |
 | — | `MenubarVertical` | Base UI's vertical orientation |
 | — | `MenubarControlled` | Two menus the app controls: a kept-open Invoices refuses to close for Reports, which resets on `'sibling-close-refused'` |
 

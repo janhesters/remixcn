@@ -79,7 +79,7 @@ A padded column for the title and description, in the foreground color, that lea
 | Docs and example file: Demo, With Form | `SheetWithForm` | |
 | Docs: Side, example: Sides | `SheetSides` | With long content in a scroll region, and top and bottom sheets at most half the screen, as upstream |
 | Docs: No Close Button | `SheetNoCloseButton` | Upstream's text names a button below that it doesn't render; RemixCN's has one |
-| Docs: RTL | The fixture's Direction section | |
+| Docs: RTL | `SheetRtl` | The fixture's Direction section shows more |
 | — | `SheetLongContent` | Content without a scroll region of its own |
 
 ### Where it looks different from shadcn

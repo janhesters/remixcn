@@ -140,8 +140,8 @@ Renders the `<dialog>` inside it at the end of the body once it runs, or in the 
 | Docs: Sticky Footer | `DialogWithStickyFooter` | |
 | Docs: No Close Button | `DialogNoCloseButton` | |
 | Docs: Custom Close Button | `DialogCustomCloseButton` | |
-| Docs: RTL | The fixture's Direction section | |
-| Example file: Chat Settings | Not ported yet | It needs Tabs, Select, Native Select, Switch, Field, Textarea, Input Group, Kbd and Tooltip, which come with their own tickets |
+| Docs: RTL | `DialogRtl` | The fixture's Direction section shows more |
+| Example file: Chat Settings | Not ported | It was left out before the components it uses shipped |
 | — | `DialogWithChoices`, `DialogNonModal`, `DialogControlled`, `DialogStartsOpen` | A dialog that opens on a native radio group, one that isn't modal, a controlled one with two triggers, and one that starts open |
 
 ### Where it looks different from shadcn
