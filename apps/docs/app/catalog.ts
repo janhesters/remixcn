@@ -6,6 +6,7 @@
 // each component's registry payload, and llms-full.txt, the docs' Markdown
 // twins in one file. The static build writes them beside the pages, with the
 // registry at r/.
+import { mapRegistryUrl } from './agent-prompt.ts'
 import type { PageMetadata } from './metadata.ts'
 import type { DocsPage } from './page.ts'
 import { catalogNames, componentReference, patternNames } from './reference.ts'
@@ -38,8 +39,6 @@ export const registryIndexUrl = new URL('r/registry.json', homepage).href
 /** Where the static build writes that index, under the site's base path. */
 export const registryIndexPath = `${basePath}r/registry.json`
 
-/** The installation guide's shadcn setup: the registries entry components.json needs, and the rest of an app's setup. */
-export const shadcnSetupUrl = new URL('docs/installation/#shadcn', homepage).href
 /** The URL of each item's payload, with the item's name for `{name}`, as components.json maps `@remixcn`. */
 export const itemUrlTemplate = `${new URL('r/', homepage).href}{name}.json`
 
@@ -211,7 +210,7 @@ export function llmsTxt(routes: readonly SiteRoute[], groups: readonly PageGroup
 
   let install = [
     ...aiInstallPages.flatMap((path) => take(byPath.get(path))),
-    `- [Registry index](${registryIndexUrl}): Every item in shadcn's registry format, as \`@remixcn/<name>\`. Each item's payload is at ${itemUrlTemplate}, which [the installation guide's shadcn setup](${shadcnSetupUrl}) maps in components.json's \`registries\`.`,
+    `- [Registry index](${registryIndexUrl}): Every item in shadcn's registry format, as \`@remixcn/<name>\`. Each item's payload is at ${itemUrlTemplate}. shadcn's CLI finds it by name; [map it by hand](${mapRegistryUrl}) for shadcn's MCP server or when the CLI can't find it.`,
     `- [Full docs](${new URL(catalogFiles.llmsFull, homepage).href}): The Markdown of the docs landing and every docs, component and AI Elements page, in one file.`,
   ]
   let site = routes
@@ -241,9 +240,9 @@ export function llmsTxt(routes: readonly SiteRoute[], groups: readonly PageGroup
 
   return `# ${siteName}
 
-> ${seoPhrase}: ${siteName} is a Remix V3 component library whose source you copy into your app and own, with a shadcn registry that shadcn's CLI and MCP server install from.
+> ${seoPhrase}: ${siteName} is a Remix V3 component library whose source you copy into your app and own, with a registry that shadcn's CLI installs from.
 
-${siteName} components are source you copy into a Remix 3 app and own. They need only \`remix\`: no React, Tailwind or other runtime package. Install them with shadcn's CLI, \`npx shadcn@latest add @remixcn/<name>\`, once components.json maps "@remixcn" under "registries", or let an AI client find and add them through shadcn's MCP server: the installation and MCP guides below walk through it. Each link opens a page's Markdown.
+${siteName} components are source you copy into a Remix 3 app and own. They need only \`remix\`: no React, Tailwind or other runtime package. Install them with shadcn's CLI, \`npx shadcn@latest add @remixcn/<name>\`, in an app set up as the installation guide shows. The CLI finds \`@remixcn\` in shadcn's registry directory. Optionally, shadcn's MCP server lets an AI client search the items and get the command that adds them, once components.json maps \`@remixcn\`. The installation and MCP guides below walk through both. Each link opens a page's Markdown.
 
 ${sections.join('\n\n')}
 `

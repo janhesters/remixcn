@@ -60,8 +60,8 @@ export const page: DocsPage = {
         <H3 id="project-context">Project context</H3>
         <P>
           It reads your <Code>components.json</Code>: where the <Code>ui</Code>, <Code>lib</Code> and{' '}
-          <Code>components</Code> aliases put each file, and which registries it can install from, with{' '}
-          <Code>@remixcn</Code> mapped under <Code>registries</Code>. Without one, it sets up the app as{' '}
+          <Code>components</Code> aliases put each file, and which other registries it can install from. shadcn's CLI
+          finds <Code>@remixcn</Code> without a mapping. Without a <Code>components.json</Code>, it sets up the app as{' '}
           <A to="docs/installation/#shadcn">Installation</A> shows.
         </P>
         <H3 id="cli-commands">CLI commands</H3>
@@ -89,8 +89,9 @@ export const page: DocsPage = {
       <Section {...sections.works}>
         <List ordered>
           <li>
-            <strong>Project detection.</strong> The skill applies when your app has a <Code>components.json</Code> that
-            names <Code>@remixcn</Code>, or when you ask for RemixCN or shadcn-style components in a Remix 3 app.
+            <strong>Project detection.</strong> The skill applies when your app's <Code>components.json</Code> names{' '}
+            <Code>@remixcn</Code> or the <Code>#remixcn/</Code> aliases, or when you ask for RemixCN or shadcn-style
+            components in a Remix 3 app.
           </li>
           <li>
             <strong>Component discovery.</strong> Your assistant searches the registries and reads an item before it
@@ -121,10 +122,11 @@ export const page: DocsPage = {
       <Section {...sections.more}>
         <List>
           <li>
-            <A to="docs/cli/">CLI</A>: every command, option and exit code
+            <A to="docs/cli/">CLI</A>: every command and option, and what to do when one fails
           </li>
           <li>
-            <A to="docs/mcp/">MCP Server</A>: connect the MCP server so your assistant can search and read registries
+            <A to="docs/mcp/">MCP Server</A>: connect shadcn's MCP server, if you like, so your assistant can search
+            registries and get add commands
           </li>
           <li>
             <A to="docs/theming/">Theming</A>: tokens, light and dark, and overrides

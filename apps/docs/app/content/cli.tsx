@@ -69,7 +69,7 @@ const searchOptions: Array<[option: string, does: string]> = [
   ['-l, --limit <number>', 'Lists at most this many items. Defaults to 100.'],
   ['-o, --offset <number>', 'Skips this many items first, for the next page.'],
   ['--json', 'Prints the result as JSON.'],
-  ['-c, --cwd <cwd>', "The app's root, whose components.json names the registries."],
+  ['-c, --cwd <cwd>', "The app's root, whose components.json may map more registries."],
 ]
 
 /** What shadcn's CLI says when something goes wrong, and what to do, as the tested shadcn release prints it. */

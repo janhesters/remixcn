@@ -1,9 +1,9 @@
 ---
 name: remixcn
-description: Finds, installs, composes and themes RemixCN components, the shadcn components for Remix V3, in a Remix 3 app with shadcn's CLI. Applies when the project has a components.json whose registries name @remixcn, when the user asks for shadcn-style UI in a Remix 3 app, or mentions remixcn, @remixcn items or a RemixCN registry.
+description: "Finds, installs, composes and themes RemixCN components, the shadcn components for Remix V3, in a Remix 3 app with shadcn's CLI. Applies when the project's components.json names @remixcn or #remixcn aliases, when the user asks for shadcn-style UI in a Remix 3 app, or mentions remixcn, @remixcn items or a RemixCN registry."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
   homepage: https://remixcn.com/docs/skills/
 allowed-tools: Bash(npx shadcn@latest *)
 ---
@@ -16,13 +16,13 @@ Docs: https://remixcn.com/docs/. Every docs page has a Markdown file, such as ht
 
 ## Project context
 
-The app is ready when its root has a `components.json` with shadcn's settings whose `registries` map `@remixcn`:
+The app is ready when its root has a `components.json` with shadcn's settings and RemixCN's aliases. It needs no `registries` entry: shadcn's CLI finds `@remixcn` in shadcn's registry directory and saves this line on the first add by name. Add it yourself only for shadcn's MCP server, or when the CLI says `Unknown registry "@remixcn"`:
 
 ```json
 "registries": { "@remixcn": "https://remixcn.com/r/{name}.json" }
 ```
 
-Read it first: `aliases` say where items land, and `registries` names `@remixcn` and any other registry. When it has `registries` already, add the `@remixcn` line to that object. Without the file, set the app up as https://remixcn.com/docs/installation.md shows: `components.json` with shadcn's `style`, `tailwind` and `aliases` settings, the `#remixcn/ui/*`, `#remixcn/lib/*` and `#remixcn/components/*` imports in `package.json`, and `tsconfig.json` without `rewriteRelativeImportExtensions`. Then tell the user to link the theme first in `<head>` and to start the browser runtime with `run()` from `remix/component`, as the same page shows.
+Read the file first: `aliases` say where items land, and `registries`, when there, names other registries. Keep the ones it has. Without the file, set the app up as https://remixcn.com/docs/installation.md shows: `components.json` with shadcn's `style`, `tailwind` and `aliases` settings, the `#remixcn/ui/*`, `#remixcn/lib/*` and `#remixcn/components/*` imports in `package.json`, and `tsconfig.json` without `rewriteRelativeImportExtensions`. Then tell the user to link the theme first in `<head>` and to start the browser runtime with `run()` from `remix/component`, as the same page shows.
 
 ## Find and install a component
 
@@ -40,7 +40,7 @@ npx shadcn@latest add @remixcn/dialog
 3. `add --dry-run` previews every file `add` would write, and leaves the project's files alone. `add` then writes the project's files: the item with its helpers, theme tokens and license texts.
 4. Read the component's page, such as https://remixcn.com/docs/components/dialog.md, for its parts, props and examples before you use it.
 
-Always namespace an item, as `@remixcn/button`: a bare name such as `button` means shadcn's React component. Namespace each one when you pass several: `npx shadcn@latest add @remixcn/button @remixcn/card @remixcn/dialog`. Without the `registries` entry, add an item by its URL, such as `npx shadcn@latest add https://remixcn.com/r/button.json`; the rest of the setup still applies.
+Always namespace an item, as `@remixcn/button`: a bare name such as `button` means shadcn's React component. Namespace each one when you pass several: `npx shadcn@latest add @remixcn/button @remixcn/card @remixcn/dialog`. When shadcn's CLI can't find `@remixcn`, add the `registries` line above, or add an item by its URL, such as `npx shadcn@latest add https://remixcn.com/r/button.json`; the rest of the setup still applies.
 
 shadcn's CLI asks before it replaces a file whose content differs, such as one the user changed. Never answer yes or pass `--overwrite` on your own: only the user decides to replace it. Run commands from the app's root, or pass `--cwd <dir>`.
 

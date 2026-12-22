@@ -55,9 +55,11 @@ export const page: DocsPage = {
       <Section {...sections.setup}>
         <H3 id="app-root">Map @remixcn in the app</H3>
         <P>
-          The server runs in the app's root and reads its <Code>components.json</Code>. Use the one{' '}
-          <A to="docs/installation/#shadcn">Installation</A> sets up for shadcn's CLI. Its <Code>registries</Code> entry
-          maps <Code>{namespace}</Code> to <Code>{registryUrl}</Code>, the registry RemixCN publishes, in one line:
+          The server runs in the app's root and reads its <Code>components.json</Code>. The file{' '}
+          <A to="docs/installation/#shadcn">Installation</A> starts with has no <Code>registries</Code> entry; your
+          first <Code>{'npx shadcn@latest add @remixcn/<name>'}</Code> saves one. To connect the server before that,{' '}
+          <A to="docs/installation/#map-registry">add the entry yourself</A>, beside any the file has. It maps{' '}
+          <Code>{namespace}</Code> to <Code>{registryUrl}</Code>, the registry RemixCN publishes, in one line:
         </P>
         <Snippet title="components.json" code={registriesEntry} label="the registries entry" />
         <P>The whole file, with the settings and aliases shadcn's CLI needs:</P>
@@ -153,9 +155,9 @@ export const page: DocsPage = {
         />
         <Snippet title="Terminal" code={mcpWalkthrough.source} label="the command that prints Dialog's source" />
         <P>
-          Run it in the app's root: it finds <Code>{mcpWalkthrough.item}</Code> through the <Code>registries</Code>{' '}
-          entry of the app's <Code>components.json</Code>, which <A to="docs/installation/#shadcn">Installation</A> sets
-          up and <A to="docs/mcp/#app-root">Map @remixcn in the app</A> shows.
+          Run it in the app's root. shadcn's CLI finds <Code>{mcpWalkthrough.item}</Code> through the{' '}
+          <Code>registries</Code> entry of <Code>components.json</Code>, or without one through shadcn's registry
+          directory.
         </P>
         <Snippet
           title="tools/call: get the add command"
