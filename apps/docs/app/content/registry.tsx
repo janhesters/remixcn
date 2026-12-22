@@ -29,6 +29,7 @@ const itemTypes: Array<[type: string, use: string, example: string]> = [
   ['registry:component', 'A recipe or an AI Elements pattern from registry/examples.', 'data-table, form'],
   ['registry:lib', 'A TypeScript helper from registry/lib.', 'composite, civil-date'],
   ['registry:style', 'The CSS helper with the theme tokens.', 'theme'],
+  ['registry:block', 'A whole layout from registry/blocks, with all its files.', 'login-01, sidebar-07'],
   ['registry:file', 'The license texts every item reaches.', 'licenses'],
 ]
 
@@ -36,6 +37,7 @@ const targets: Array<[target: string, lands: string]> = [
   ['@ui/<file>', 'The ui directory, aliases.ui in components.json.'],
   ['@lib/<file>', 'The lib directory, aliases.lib.'],
   ['@components/<file>', 'The components directory, aliases.components.'],
+  ['@components/blocks/<block>/<file>', "A folder of the block's own in the components directory."],
   ['@lib/remixcn/<file>', 'LICENSE and THIRD_PARTY_NOTICES.md, beside the helpers.'],
 ]
 
@@ -50,9 +52,9 @@ export const page: DocsPage = {
   Content: () => () => (
     <>
       <P>
-        RemixCN serves its components as a registry in shadcn's format, so shadcn's CLI and MCP server install them. The
-        registry build of RemixCN's repository builds a registry of your own the same way, for the components, helpers
-        and recipes you share between your Remix 3 apps.
+        RemixCN serves its components as a registry in shadcn's format, so shadcn's CLI installs them, and shadcn's MCP
+        server finds them and gives the command that adds them. The registry build of RemixCN's repository builds a
+        registry of your own the same way, for the components, helpers and recipes you share between your Remix 3 apps.
       </P>
       <Callout label="Note">
         A RemixCN registry serves source for Remix 3 apps. Its items add no npm package, Tailwind config or CSS
@@ -107,8 +109,9 @@ export const page: DocsPage = {
           </li>
         </List>
         <P>
-          <Code>@remixcn/button</Code> names that file. shadcn's CLI and MCP server read it, with every item it depends
-          on, once your <Code>components.json</Code> maps the namespace.
+          <Code>@remixcn/button</Code> names that file. shadcn's CLI reads it, with every item it depends on. It finds{' '}
+          <Code>{namespace}</Code> in shadcn's registry directory, and the first add by name saves the mapping in your{' '}
+          <Code>components.json</Code>. shadcn's MCP server needs that mapping first.
         </P>
       </Section>
       <Section {...sections.config}>
@@ -130,8 +133,9 @@ export const page: DocsPage = {
             <Code>{'https://registry.example.com/r/{name}.json?version=1'}</Code>.
           </li>
           <li>
-            Without a <Code>{namespace}</Code> entry, shadcn's CLI doesn't know the namespace; add items by their URLs
-            instead.
+            shadcn's CLI finds <Code>{namespace}</Code> without an entry, through shadcn's registry directory. When it
+            can't reach the directory, <A to="docs/installation/#map-registry">map it by hand</A>. A namespace the
+            directory doesn't list, such as <Code>@acme</Code>, needs its entry here, or add its items by their URLs.
           </li>
         </List>
         <P>
@@ -156,8 +160,8 @@ export const page: DocsPage = {
           rows={itemTypes.map(([type, use, example]) => [<Code>{type}</Code>, use, example])}
         />
         <P>
-          A TypeScript file has its item's type. CSS and the license texts are <Code>registry:file</Code>, so shadcn's
-          CLI copies them byte for byte.
+          A TypeScript file has its item's type, except in a block, whose files are <Code>registry:component</Code>. CSS
+          and the license texts are <Code>registry:file</Code>, so shadcn's CLI copies them byte for byte.
         </P>
         <H3 id="targets">Targets</H3>
         <ReferenceTable
@@ -172,7 +176,9 @@ export const page: DocsPage = {
             name would mean shadcn/ui's React item.
           </li>
           <li>
-            Every item reaches <Code>@remixcn/theme</Code> and <Code>@remixcn/licenses</Code> through them.
+            Every item except <Code>@remixcn/licenses</Code> itself reaches <Code>@remixcn/licenses</Code> through its
+            dependencies. Every component, recipe, pattern and block reaches <Code>@remixcn/theme</Code> too. Some
+            helpers do not depend on <Code>@remixcn/theme</Code>.
           </li>
           <li>
             Items list no <Code>dependencies</Code> or <Code>devDependencies</Code>: your app already has{' '}
@@ -187,18 +193,24 @@ export const page: DocsPage = {
         </List>
         <H3 id="remix-versions">Remix versions</H3>
         <P>
-          Each item's <Code>meta</Code> names the Remix version RemixCN tests it with, now 3.5.0, and installs into any
-          Remix 3 app. Remix 3.4.0 added <Code>Portal</Code>, which renders part of a component somewhere else in the
-          same document while it keeps the context of the parts around it. Popover, Hover Card, Tooltip, Select,
-          Combobox, Dropdown Menu, Context Menu, Menubar and Navigation Menu show their popups through it, and Dialog,
-          Sheet, Drawer and Command's palette their dialogs, with the <Code>@remixcn/portal</Code> helper:
+          Each item's <Code>meta</Code> names the Remix version RemixCN tests it with, now 3.5.0. shadcn's CLI doesn't
+          compare it with your app's version.
+        </P>
+        <P>
+          Remix 3.4.0 added <Code>Portal</Code>, which renders part of a component somewhere else in the same document
+          while it keeps the context of the parts around it. Popover, Hover Card, Tooltip, Select, Combobox and
+          Navigation Menu each have a <Code>Portal</Code> part, such as <Code>popover.Portal</Code>, to put their popup
+          in, and <Code>dialog.Portal</Code> is for a dialog that isn't modal. They use the <Code>@remixcn/portal</Code>{' '}
+          helper. Dropdown Menu, Context Menu and Menubar menus and modal dialogs need none: they stay where you render
+          them and show in the browser's top layer.
         </P>
         <List>
           <li>
             A portal renders only in the browser, inside a client entry. On the server, and until your client entry
             runs, a popup renders where you put it, so a tooltip still describes its trigger and a popover still opens
-            without JavaScript. Once the entry runs, the popup moves to the end of the page, or of the dialog, popover
-            or form around its trigger, or of an element you mark with <Code>data-portal-container</Code>.
+            without JavaScript. Once the entry runs, a popup inside its <Code>Portal</Code> moves to the end of the
+            page, or of the dialog, popover or form around its trigger, or of an element you mark with{' '}
+            <Code>data-portal-container</Code>.
           </li>
           <li>
             Where the popup lands decides what the DOM decides: which listeners hear its events, which form owns its
@@ -206,8 +218,7 @@ export const page: DocsPage = {
             listener on a wrapper around the trigger, such as one that handles the links inside it, hears the popup only
             once you mark the wrapper with <Code>data-portal-container</Code>. A token you set on a wrapper reaches the
             popup only from the page's root, a marked wrapper or the popup's own rule. The popup keeps the text
-            direction, language and <Code>data-theme</Code> of its trigger. A submenu renders at the end of its menu, so
-            it stays inside it.
+            direction, language and <Code>data-theme</Code> of its trigger.
           </li>
           <li>
             Tab doesn't follow where a popup lands. A popup that lets Tab through, such as a popover that isn't modal,
@@ -243,8 +254,8 @@ export const page: DocsPage = {
           <li>a field outside the format above, such as tailwind, cssVars, envVars or meta, which the build writes;</li>
           <li>npm dependencies, a name or target used twice, or a dependency cycle;</li>
           <li>
-            a missing file, a path or target that leaves its directory, or a file outside registry/ui, registry/lib and
-            registry/examples;
+            a missing file, a path or target that leaves its directory, or a source file outside registry/ui,
+            registry/lib, registry/examples and registry/blocks;
           </li>
           <li>an item whose title or file differs from its entry in registry/catalog.json;</li>
           <li>an import from an item the importer doesn't list, an npm or Node import, and a Tailwind directive.</li>
@@ -252,7 +263,8 @@ export const page: DocsPage = {
         <P>
           The same source gives the same bytes: items, dependencies and keys keep a fixed order, with LF newlines. Give
           the build an output folder of its own: it replaces the whole folder, so every JSON file in it goes, also one
-          it didn't write. It refuses a folder that holds anything else, such as an HTML page or a subfolder.
+          it didn't write. It refuses a folder that holds anything else, such as an HTML page or a folder other than the
+          build's own <Code>presets</Code>.
         </P>
         <P>
           <A to="docs/registry/examples/">Registry examples</A> walks through a whole registry, from its files to a
