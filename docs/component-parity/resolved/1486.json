@@ -1,0 +1,45 @@
+{
+  "rows": [
+    {
+      "finding": 147,
+      "components": [
+        "accordion",
+        "attachment",
+        "avatar",
+        "badge",
+        "bubble",
+        "carousel",
+        "collapsible",
+        "marker",
+        "message",
+        "message-scroller",
+        "pagination",
+        "resizable",
+        "scroll-area",
+        "tabs",
+        "tooltip"
+      ],
+      "outcome": "fixed",
+      "summary": "No report names C-977 as support for a font, size or radius any more. Each names R-1228, and the Vega measures as a move to Nova in progress.",
+      "evidence": [
+        "accordion.md",
+        "attachment.md",
+        "avatar.md",
+        "badge.md",
+        "bubble.md",
+        "collapsible.md",
+        "marker.md",
+        "message.md",
+        "message-scroller.md",
+        "pagination.md",
+        "tabs.md",
+        "tooltip.md",
+        "rows/245-carousel-resizable-scroll-area.md",
+        "../block-parity/sidebar-05.md#differences-and-why"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/issues/1486"
+      ]
+    }
+  ]
+}
