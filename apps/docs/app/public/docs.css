@@ -321,7 +321,7 @@
 
   /*
    * The sidebar sits under the header beside the page, without a background
-   * of its own, and stays in view while the page scrolls. Its links are as
+   * of its own, and stays in view while the page scrolls. Its links look as
    * wide as their names, and the current one has the accent behind it.
    */
   [data-docs-sidebar] {
@@ -380,6 +380,18 @@
     font-size: 0.8rem;
     line-height: 1.25;
     font-weight: 500;
+  }
+
+  /*
+   * The link takes the pointer over its whole row: past its name to the end
+   * of what scrolls, and down over the gap to the next row. The row is the
+   * containing block, so the link's own overflow doesn't clip it.
+   */
+  [data-docs-sidebar] [data-slot="sidebar-menu-button"]::before {
+    content: "";
+    position: absolute;
+    inset-block: 0 calc(var(--spacing) * -0.5);
+    inset-inline: 0 calc(var(--spacing) * -2);
   }
 
   [data-docs-sidebar] [data-slot="sidebar-menu-button"]:not(:hover, [data-active]) {

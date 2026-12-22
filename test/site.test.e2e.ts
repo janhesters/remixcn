@@ -389,6 +389,98 @@ describe('the header and the sidebar', () => {
   })
 })
 
+// Regression (#1483): each link took the pointer only over its name, so the end of its row and the gap below it did nothing.
+describe("the sidebar's rows (#1483)", () => {
+  let names = ['Input OTP', 'Item', 'Kbd', 'Label', 'Marker']
+  let link = (page: Page, name: string) =>
+    page.locator('#docs-navigation').getByRole('list', { name: 'Components' }).getByRole('link', { name, exact: true })
+
+  /** Opens Kbd's page, whose row the sidebar scrolls into view, and reads where its neighbors' names show. */
+  async function openKbd(t: Parameters<typeof open>[0], colorScheme: 'light' | 'dark' = 'light') {
+    let opened = await open(t, href('docs/components/kbd/'), { colorScheme })
+    let { page } = opened
+    let boxes = []
+    for (let name of names) {
+      assert.ok(await inView(link(page, name), '[data-docs-sidebar-content]'), `${name} shows in the sidebar`)
+      boxes.push((await link(page, name).boundingBox())!)
+    }
+    let sidebar = (await page.locator('[data-docs-sidebar-content]').boundingBox())!
+    let end = sidebar.x + sidebar.width - 4
+    for (let box of boxes) assert.ok(end > box.x + box.width + 40, 'the row leaves room after its name')
+    return { ...opened, boxes, end }
+  }
+
+  let look = (page: Page, name: string) =>
+    link(page, name).evaluate((node) => {
+      let { backgroundColor, color } = getComputedStyle(node)
+      let { x, y, width, height } = node.getBoundingClientRect()
+      return { backgroundColor, color, x, y, width, height }
+    })
+
+  it('each take the pointer from their start to the end of the sidebar, and meet without a gap', async (t) => {
+    let { page, boxes, end } = await openKbd(t)
+    let first = boxes[0]!
+    let last = boxes.at(-1)!
+
+    for (let x of [first.x + 4, first.x + 120, end]) {
+      let hits = await page.evaluate(
+        ({ x, from, to }) => {
+          let hits: string[] = []
+          for (let y = from; y < to; y += 0.25) {
+            let name = document.elementFromPoint(x, y)?.closest('#docs-navigation a')?.textContent ?? 'nothing'
+            if (hits.at(-1) !== name) hits.push(name)
+          }
+          return hits
+        },
+        { x, from: first.y + 1, to: last.y + last.height - 1 },
+      )
+      assert.deepEqual(hits, names, `down the rows at ${x}px`)
+    }
+  })
+
+  for (let colorScheme of ['light', 'dark'] as const) {
+    it(`show the same highlight, as wide as the name, from the row's empty end in ${colorScheme} mode`, async (t) => {
+      let { page, boxes, end } = await openKbd(t, colorScheme)
+      let label = boxes[3]!
+      let middle = label.y + label.height / 2
+      let resting = await look(page, 'Label')
+
+      await page.mouse.move(label.x + label.width / 2, middle)
+      let overName = await look(page, 'Label')
+      assert.notEqual(overName.backgroundColor, resting.backgroundColor)
+
+      await page.mouse.move(640, middle)
+      assert.deepEqual(await look(page, 'Label'), resting)
+
+      await page.mouse.move(end, middle)
+      assert.deepEqual(await look(page, 'Label'), overName)
+      assert.equal(overName.width, resting.width)
+    })
+  }
+
+  it('open their page from the empty end and from the gap below, and from the keyboard', async (t) => {
+    let { page, boxes, end, problems } = await openKbd(t)
+    let label = boxes[3]!
+    await page.mouse.click(end, label.y + label.height / 2)
+    await waitForText(heading(page), 'Label')
+    assert.equal(new URL(page.url()).pathname, href('docs/components/label/'))
+
+    let item = (await link(page, 'Item').boundingBox())!
+    let kbd = (await link(page, 'Kbd').boundingBox())!
+    assert.ok(kbd.y > item.y + item.height, 'the rows leave a gap')
+    await page.mouse.click(end, (item.y + item.height + kbd.y) / 2)
+    await waitForText(heading(page), 'Item')
+    assert.equal(new URL(page.url()).pathname, href('docs/components/item/'))
+
+    await link(page, 'Item').focus()
+    await page.keyboard.press('Tab')
+    assert.ok(await isFocused(link(page, 'Kbd')))
+    await page.keyboard.press('Enter')
+    await waitForText(heading(page), 'Kbd')
+    assert.deepEqual(problems, [])
+  })
+})
+
 describe("the header and Sections in shadcn/ui's order (#229)", () => {
   let header = ['Home', 'Docs', 'Components', 'Blocks', 'Charts', 'Create']
   let sections = [
