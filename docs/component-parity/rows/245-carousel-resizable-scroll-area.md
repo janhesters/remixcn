@@ -29,7 +29,7 @@ Measured on the submitted build, at 1280×800 and 390×844, in light and dark: [
 
 | What | shadcn | RemixCN | Where it belongs |
 | --- | --- | --- | --- |
-| Font | Geist | The system sans stack (`ui-sans-serif`) | Shared styles (#410); RemixCN loads no font (C-977) |
+| Font | Geist | The system sans stack (`ui-sans-serif`) | Shared styles (#410); RemixCN loads no font ([R-1228](../../../AGENTS.md#accepted-decisions)) |
 | Type sizes | Slide numbers 36/40px, 30/36px and 24/32px, 600; Scroll Area heading 14/14px 500, tags 14/20px, captions 12/16px | The same | Same |
 | Resizable labels | 15px on a 26.25px line at 1280px, 18.9px on 33.075px at 390px, 600 | 16px on a 24px line at both sizes, 600 | Shared styles (#410) |
 | Text color | Black in light, `rgb(250 250 250)` in dark | `rgb(10 10 10)` in light, the same in dark | Shared styles (#410) |
