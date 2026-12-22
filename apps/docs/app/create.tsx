@@ -67,7 +67,7 @@ export function presetNotices(root: string): string {
     "# Create's preset fonts and icons",
     '',
     "RemixCN's Create editor previews these fonts and icons, and an install with a preset copies the ones it names.",
-    "Every other RemixCN page and install uses system fonts and RemixCN's own icons. SOURCES.md lists each file.",
+    "Every other RemixCN page and install uses system fonts and RemixCN's default icons. SOURCES.md lists each file.",
     '',
     '# Fonts',
     '',
