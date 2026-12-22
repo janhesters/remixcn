@@ -11,6 +11,8 @@ import { chat, ChatMessages, onChatSend, onChatStop, StopIcon } from '#remixcn/c
 import type { ChatMessage, ChatStatus } from '#remixcn/components/chat.tsx'
 import { ArrowUpIcon } from '#remixcn/components/model-selector.tsx'
 import { promptInput } from '#remixcn/components/prompt-input.tsx'
+import { ArrowDownIcon } from '#remixcn/lib/icons.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { inputGroup } from '#remixcn/ui/input-group.tsx'
 import { messageScroller } from '#remixcn/ui/message-scroller.tsx'
 
@@ -48,6 +50,12 @@ export const Conversation = clientEntry(
                     <ChatMessages messages={messages} status={status} retry={false} />
                   </div>
                 </div>
+                <button
+                  aria-label="Scroll to the latest message"
+                  mix={[button({ variant: 'secondary', size: 'icon-sm' }), messageScroller.toBottom()]}
+                >
+                  <ArrowDownIcon />
+                </button>
               </div>
             </messageScroller.Context>
           </div>
@@ -167,8 +175,9 @@ export const page = componentPage({
         It offers Retry alone, since it has nothing to copy or rate.
       </li>
       <li>
-        While the agent answers, <Code>chat()</Code> holds every reply's Retry and every suggestion before any listener
-        on its element or inside it hears them, so a retry never starts beside a running reply.
+        While the agent answers, <Code>chat()</Code> holds every send, suggestion and Retry, so none starts beside a
+        running reply. Their events reach no listener inside its element and no bubbling listener on it or around it.
+        Only a capture listener on that element or around it still sees them.
       </li>
       <li>A picked suggestion goes alone, with the form's other controls, such as the model; the draft stays.</li>
     </List>

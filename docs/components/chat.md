@@ -25,6 +25,8 @@ import { chat, ChatMessages, onChatSend, onChatStop, StopIcon } from '#remixcn/c
 import type { ChatMessage, ChatStatus } from '#remixcn/components/chat.tsx'
 import { ArrowUpIcon } from '#remixcn/components/model-selector.tsx'
 import { promptInput } from '#remixcn/components/prompt-input.tsx'
+import { ArrowDownIcon } from '#remixcn/lib/icons.tsx'
+import { button } from '#remixcn/ui/button.tsx'
 import { inputGroup } from '#remixcn/ui/input-group.tsx'
 import { messageScroller } from '#remixcn/ui/message-scroller.tsx'
 
@@ -62,6 +64,12 @@ export const Conversation = clientEntry(
                     <ChatMessages messages={messages} status={status} retry={false} />
                   </div>
                 </div>
+                <button
+                  aria-label="Scroll to the latest message"
+                  mix={[button({ variant: 'secondary', size: 'icon-sm' }), messageScroller.toBottom()]}
+                >
+                  <ArrowDownIcon />
+                </button>
               </div>
             </messageScroller.Context>
           </div>
@@ -121,7 +129,7 @@ Its parts announce bubbling events in place of callbacks, so a listener on the e
 
 ### `chat()` and its roles
 
-- `chat()`: the root, a grid of the thread over the composer, with `data-status`. It turns Prompt Input's submit and Suggestion's pick into `ChatSendEvent`. While the agent answers, it holds both, and every reply's Retry, as they pass it on their way in, so their events reach no listener, on the element with `chat()` itself or inside it: the text stays, and after a send `chat.notice()` says why. It puts an edited question back in the field and focuses it.
+- `chat()`: the root, a grid of the thread over the composer, with `data-status`. It turns Prompt Input's submit and Suggestion's pick into `ChatSendEvent`. While the agent answers, it holds both, and every reply's Retry, as they pass it on their way in, so their events reach no listener inside the element with `chat()` and no bubbling listener on it or around it. Only a capture listener on that element or around it still sees them. The text stays, and after a send `chat.notice()` says why. It puts an edited question back in the field and focuses it.
 - `chat.thread()`, `chat.composer()`: the room for the transcript, and the room under it for the suggestions and the field.
 - `chat.transcript()`: beside `messageScroller.content()`, the gap between turns and room for the actions' focus rings. It's `aria-busy` while a reply streams.
 - `chat.empty()`: lets `empty()` fill the thread while there are no messages.

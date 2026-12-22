@@ -86,7 +86,10 @@ export const page = componentPage({
   replaces: [
     ['ai', 'Your own data: `SubagentRun` with its steps.'],
     ['@ai-sdk/react', 'Your client entry, which renders the runs again as they stream.'],
-    ['lucide-react', 'The icons RemixCN draws itself in `registry/lib/icons.tsx`, and Spinner.'],
+    [
+      'lucide-react',
+      'Lucide’s icons as inline SVG in `registry/lib/icons.tsx`, icons of the pattern’s own, and Spinner.',
+    ],
   ],
   related: ['trace', 'task', 'tool', 'code-block'],
 })
