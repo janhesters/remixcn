@@ -2,7 +2,7 @@
   "name": "remixcn",
   "version": "0.1.0",
   "private": true,
-  "description": "shadcn components for Remix V3: accessible, dependency-free UI components, a shadcn-style registry, CLI and MCP server",
+  "description": "shadcn components for Remix V3: the private registry build, installer and MCP tooling of the RemixCN repository",
   "keywords": [
     "shadcn components for Remix V3",
     "Remix V3 component library",

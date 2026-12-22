@@ -1,7 +1,7 @@
 {
   "name": "@remixcn/workspace",
   "private": true,
-  "description": "shadcn components for Remix V3: accessible, dependency-free UI components, a shadcn-style registry, CLI and MCP server",
+  "description": "shadcn components for Remix V3: accessible, dependency-free UI components and a shadcn-style registry",
   "keywords": [
     "shadcn components for Remix V3",
     "shadcn",
