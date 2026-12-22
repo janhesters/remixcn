@@ -6,7 +6,7 @@ This checklist tracks whether each RemixCN component looks and behaves like shad
 
 - **The inventory.** [`inventory.json`](inventory.json) lists the 66 components from shadcn's [Components index](https://ui.shadcn.com/docs/components) and [sitemap](https://ui.shadcn.com/sitemap.xml), each with its Base UI page and its RemixCN page, and the result of checking both routes and both sites' indexes and sitemaps. Radix and React Aria pages of the same component count once, as their Base UI row. Typography's Base UI page redirects to Typeset, so its row links the pinned page RemixCN's Typography follows. Form and Sonner are RemixCN-only companion pages: they show below the checklist and stay out of the 66. The mapping keeps the one the [#172 audit](https://github.com/janhesters/remixcn/issues/172#issuecomment-7330331629) set: `/docs/components/base/<name>` pairs with `/docs/components/<name>/`. `bun run parity:inventory` checks the live sites again and rewrites it.
 - **The rows.** Each batch keeps its own rows in `rows/<issue>.json`, so a batch's PR changes only its own file. [`rows/235.json`](rows/235.json) holds Accordion, the first row.
-- **The aggregate.** `bun run parity` checks that every component has exactly one row, in its batch's file, with the evidence its result needs, and prints the totals. `bun run parity --table` prints the progress and the whole checklist as Markdown too. Both are made from the rows on demand and aren't checked in, so a batch's PR changes only its own row file and its evidence. A checklist with problems gets no totals or table: the command lists the problems and exits 1. The test lane runs the same checks offline, in [`parity.test.ts`](parity.test.ts).
+- **The aggregate.** `bun run parity` checks that every component has exactly one row, in its batch's file, with the evidence its result needs, and prints the totals. `bun run parity --table` prints the progress and the whole checklist as Markdown too. Both are made from the rows on demand and aren't checked in, so a batch's PR changes only its own row file and its evidence. It also prints how many [outstanding differences](#outstanding-differences) hold components back. A checklist with problems gets no totals or table: the command lists the problems and exits 1. The test lane runs the same checks offline, in [`parity.test.ts`](parity.test.ts).
 - **The capture.** `bun run parity:capture <component>` compares one component's pages in headless Chromium and writes its results to scratch. See [Evidence](#evidence).
 
 ## Results
@@ -16,11 +16,11 @@ This checklist tracks whether each RemixCN component looks and behaves like shad
 | Not started | Nobody has compared it yet. | No |
 | Pending | It was compared, and a gap or a missing piece of evidence remains. `findings` links what's open. | No |
 | Unavailable | One side can't be compared, such as a page that's missing or won't load. The inventory's route checks show why. | No |
-| Same | The evidence shows no difference that matters. | Yes |
+| Same | The evidence shows no difference that matters, and nothing is outstanding. | Yes |
 | Fixed | It differed, and the evidence of the fix, on the submitted build, shows it matches now. `fix` links the change. | Yes |
 | Differs: Remix or accessibility | It differs on purpose, for Remix or for measured accessibility, and the summary says why. | No |
 
-Progress is the identical rows out of 66. Justified, pending, unavailable and unstarted rows are counted separately.
+Progress is the identical rows out of 66. Justified, pending, unavailable and unstarted rows are counted separately. A component with an outstanding difference can't be Same, Fixed or Differs, so its row stays Pending.
 
 ## Row format
 
@@ -60,7 +60,43 @@ Run `bun run parity --table` for the current progress and checklist: one row per
 
 ## Earlier decisions
 
-[`prior-decisions.md`](prior-decisions.md) collects what the earlier reports decided about differences from shadcn: the reason, whether it's still there, the approval evidence and a recommendation. It's a list for review and changes no row.
+[`prior-decisions.md`](prior-decisions.md) collects what the earlier reports decided about differences from shadcn: the reason, whether it's still there, the approval evidence and a recommendation. It's a dated review. The next section tracks what became of each row.
+
+## Outstanding differences
+
+[`outstanding.json`](outstanding.json) routes every row of the earlier decisions to the issue that owns it and the components it holds back ([#1486](https://github.com/janhesters/remixcn/issues/1486)). `bun run parity --table` lists them all, and each component's Open column links the issues it waits for with their row numbers.
+
+| Kind | Means |
+| --- | --- |
+| `fix` | RemixCN has to match shadcn, or do better. |
+| `conditional` | `condition` decides whether it's a fix. It stays open until someone measures that. |
+| `keep` | The difference may stay once evidence shows that it looks the same or behaves better, or that a stronger contrast shows only to readers who ask for more. |
+
+- **Affected components.** A `fix` or `conditional` lists each component whose page shows it, also through another component in an example, such as the Input in Card's demo. A `keep` lists the components it's about, and may stand beside the fix of a row that recommends both. `"all"` means all 66. `outside` names what a finding is about when that's none of the 66, such as the home page.
+- **Cited reports.** Each component whose report a row cites is either in a finding of that row or in its `unaffected`, with the reason and evidence, such as a component whose reference page has no right-to-left preview. `bun run parity` fails otherwise.
+- **Shared rows.** A row that several issues split has one finding per issue. A difference stays open on each component until that component has evidence, so fixing it in one place doesn't clear the others. [#1477](https://github.com/janhesters/remixcn/issues/1477), [#1478](https://github.com/janhesters/remixcn/issues/1478) and [#1479](https://github.com/janhesters/remixcn/issues/1479) each own their family's kept differences.
+- **New differences.** One that the catalog comparison ([#1476](https://github.com/janhesters/remixcn/issues/1476)) measures gets `measured`, its ID in the comparison's records, in place of `decision`, and links its record in `evidence`.
+
+To settle a finding, add it to `resolved/<issue>.json`, the owning issue's own file, and leave `outstanding.json` as it is:
+
+```json
+{
+  "rows": [
+    {
+      "finding": 29,
+      "components": ["item"],
+      "outcome": "fixed",
+      "summary": "What the measurement shows, in one or two plain sentences.",
+      "evidence": ["item.md#findings"],
+      "fix": ["https://github.com/janhesters/remixcn/pull/124"]
+    }
+  ]
+}
+```
+
+`outcome` is `fixed`, which needs `fix`, or `kept`, for a `keep` or a `conditional`. `evidence` needs a file in this repository, measured with the fix. `"all"` settles every component of the finding. The PR links its issue and the rows it leaves open. Once nothing is outstanding on a component, its row can move on from Pending with the evidence its result needs.
+
+**The move to Nova** is in progress. Row 23 stays open on every component until [#1477](https://github.com/janhesters/remixcn/issues/1477), [#1478](https://github.com/janhesters/remixcn/issues/1478) and [#1479](https://github.com/janhesters/remixcn/issues/1479) have measured its family.
 
 ## The home page's gallery
 

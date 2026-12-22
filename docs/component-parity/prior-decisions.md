@@ -4,6 +4,8 @@ This page collects what the earlier parity reports decided about differences bet
 
 Reviewed on 22 December 2026 at main [`732d7e19`](https://github.com/janhesters/remixcn/tree/732d7e1937ef07f8df492ac69985bcdd84642ea2). Links in the table open the current files. For the text as reviewed, open the same path under that commit.
 
+Since this review, the owner approved every **Fix** (R-2096), and [#1486](https://github.com/janhesters/remixcn/issues/1486) tracks them. [Outstanding differences](README.md#outstanding-differences) names the issue that owns each row, the components it holds back and what's settled. The page below stays as reviewed.
+
 ## What stands out
 
 - **Button's border has no approval of its own on record.** The 3:1 border comes from an engineering report and a test. The recorded default look (R-1228) keeps "its contrast fixes" and doesn't name this one. Rows 1 to 4 hold the `--input` differences. They're deferred to [#1481](https://github.com/janhesters/remixcn/issues/1481).
