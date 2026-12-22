@@ -2,7 +2,7 @@
   "name": "icons",
   "type": "registry:lib",
   "title": "Icons",
-  "description": "The Icon wrapper for inline SVG on a 24 by 24 grid, and the icons RemixCN draws itself.",
+  "description": "The Icon wrapper for inline SVG on a 24 by 24 grid, and the shared icons, drawn with Lucide's paths.",
   "registryDependencies": ["@remixcn/licenses"],
   "files": [{ "path": "registry/lib/icons.tsx", "type": "registry:lib", "target": "@lib/icons.tsx" }]
 }
