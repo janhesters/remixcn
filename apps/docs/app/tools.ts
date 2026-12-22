@@ -76,7 +76,7 @@ export const mcpTools: Array<{ name: string; does: string }> = [
   },
   {
     name: 'get_item_examples_from_registries',
-    does: "Finds shadcn's demo items. RemixCN's examples live on each component's page, not in demo items.",
+    does: "Finds items whose names or descriptions match and returns their files with the full source. RemixCN has no demo items: its examples are on each component's page.",
   },
   { name: 'get_add_command_for_items', does: 'Returns the shadcn command that adds items, as text.' },
   { name: 'get_audit_checklist', does: 'Returns a checklist to review the files once they are added.' },

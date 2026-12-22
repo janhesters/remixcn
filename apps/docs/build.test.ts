@@ -623,7 +623,7 @@ describe('the site build', () => {
       publicUrl(markdownHref('docs/mcp/')),
       `${homepage}r/registry.json`,
       `${homepage}llms-full.txt`,
-      `${homepage}docs/installation/#shadcn`,
+      `${homepage}docs/installation/#map-registry`,
     ]) {
       assert.ok(llms.includes(`(${url})`), url)
       let [path, fragment] = url.slice(homepage.length).split('#')

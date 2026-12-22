@@ -37,11 +37,11 @@ export const page: DocsPage = {
         <List>
           <li>
             <strong>Remix.</strong> Remix 3. Each registry item records the version it was built with,{' '}
-            <Code>remix@3.5.0</Code>, and the CLI refuses an app on another major version.
+            <Code>remix@3.5.0</Code>. shadcn's CLI doesn't check your app's Remix version, so check it before you add.
           </li>
           <li>
-            <strong>Node.</strong> 24.3.0 or later, to run the CLI and to render on the server. CI tests the oldest
-            supported version and the newest LTS release.
+            <strong>Node.</strong> 24.3.0 or later, which Remix 3.5 needs. shadcn's CLI runs on it too. CI tests the
+            oldest supported version and the newest LTS release.
           </li>
           <li>
             <strong>Dependencies.</strong> None at runtime besides <Code>remix</Code>. The components use only{' '}
@@ -92,10 +92,10 @@ export const page: DocsPage = {
           </li>
         </List>
         <P>
-          Parts that need a script, such as tabs, accordions and tooltips, show the state the server rendered and wait
-          for it. Each component page has a <strong>Without JavaScript</strong> section that says exactly what works
-          before its script. See <A to="docs/installation/#client-entries">Start the browser runtime</A> for what makes
-          them interactive.
+          Parts that need a script, such as tabs, tooltips and accordions without <Code>{'<details>'}</Code>, show the
+          state the server rendered and wait for it. Each component page has a <strong>Without JavaScript</strong>{' '}
+          section that says exactly what works before its script. See{' '}
+          <A to="docs/installation/#client-entries">Start the browser runtime</A> for what makes them interactive.
         </P>
         <P>The previews on these docs work differently:</P>
         <List>
