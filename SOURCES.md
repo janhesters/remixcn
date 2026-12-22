@@ -131,7 +131,7 @@ When a PR ports a component, recipe, helper, or block:
 
 Show this on the site:
 
-> RemixCN adapts [shadcn/ui](https://github.com/shadcn-ui/ui) (MIT, Copyright (c) 2023 shadcn) and the accessible behavior of [Base UI](https://github.com/mui/base-ui) (MIT, Copyright (c) 2019 Material-UI SAS), and builds on [Remix](https://github.com/remix-run/remix) (MIT, Copyright (c) 2025 Shopify Inc.). [Licenses](https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md)
+> RemixCN adapts [shadcn/ui](https://github.com/shadcn-ui/ui) (MIT, Copyright (c) 2023 shadcn) and the accessible behavior of [Base UI](https://github.com/mui/base-ui) (MIT, Copyright (c) 2019 Material-UI SAS), and builds on [Remix](https://github.com/remix-run/remix) (MIT, Copyright (c) 2025 Shopify Inc.). Input OTP adapts [input-otp](https://github.com/guilhermerodz/input-otp) (MIT, Copyright (c) 2024 Guilherme Rodz), and the icons use [Lucide](https://github.com/lucide-icons/lucide)'s paths (ISC). The Create editor, presets and Dashboard 01 also use the fonts and icon libraries the notices list. [Licenses](https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md)
 
 ### Installed source
 

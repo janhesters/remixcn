@@ -59,9 +59,9 @@ export const page: DocsPage = {
         <P>
           A component page is a short module in <Code>apps/docs/app/content/components/</Code>. The page reads
           everything else from the source: the title and summary from the catalog and the registry, the files an install
-          copies, the API tables from the part's props, its JSDoc and its events, and the examples from the example
-          file's exports and their JSDoc. A renamed prop or a new example shows up without an edit, and a missing
-          description fails the build.
+          copies, the API tables from each mixin's options, each namespace's roles, each component's props, and their
+          JSDoc and events, and the examples from the example file's exports and their JSDoc. A renamed prop or a new
+          example shows up without an edit, and a missing description fails the build.
         </P>
       </Section>
       <Section {...sections.rules}>
