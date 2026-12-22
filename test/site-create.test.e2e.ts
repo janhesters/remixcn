@@ -502,6 +502,31 @@ describe('the Create editor', () => {
     }
   })
 
+  it('paints the style sample’s Read the docs link at 4.5:1 or more on its card footer under light Lime and Yellow', async (t) => {
+    // Regression: the link painted at 4.27:1 on the footer's half-muted band in the light Taupe and Yellow preset; https://github.com/janhesters/remixcn/issues/1421
+    let { page } = await openEditor(t, create, { colorScheme: 'light' })
+    let selector = '[data-create-sample] [data-slot="card-footer"] a[data-variant="link"]'
+    for (let [baseColor, theme] of [
+      ['taupe', 'yellow'],
+      ['taupe', 'lime'],
+      ['neutral', 'yellow'],
+      ['neutral', 'lime'],
+    ] as const) {
+      let shown = preset({ baseColor, theme, chartColor: theme })
+      await page.goto(new URL(`${create}?preset=${encodePreset(shown)}`, page.url()).href)
+      await frameReady(page)
+      await until(() => framePreset(page), encodePreset(shown), `the frame shows ${baseColor} and ${theme}`)
+      await frame(page).getByRole('link', { name: 'Read the docs' }).waitFor()
+
+      let [link] = await paintColors(frame(page), selector)
+      let [card] = await paintColors(frame(page), '[data-create-sample] [data-slot="card"]')
+      assert.ok(link && card, 'the sample has its card and the link in its footer')
+      assert.notDeepEqual(link.background, card.background, 'the footer paints its band over the card')
+      let ratio = contrastRatio(toRgba(link.text), toRgba(link.background))
+      assert.ok(ratio >= 4.5, `${baseColor}/${theme}: ${ratio.toFixed(2)}:1`)
+    }
+  })
+
   it('paints the style sample’s Create project button’s text at 4.5:1 or more at rest and on hover under Dark Blue', async (t) => {
     // Regression: its text read 4.53:1 at rest but 3.30:1 on the translucent hover fill over the card; https://github.com/janhesters/remixcn/pull/1419
     let { page } = await openEditor(t, `${create}?preset=${encodePreset(blue)}`, { colorScheme: 'dark' })

@@ -415,43 +415,58 @@ describe('remixcn apply', () => {
     assert.deepEqual(snapshot(app), before)
   })
 
-  it('replaces the preset.css an earlier remixcn wrote, before its tokens moved into the base layer, and asks about an edited one', async () => {
-    let menus = preset({ ...vega, menuColor: 'inverted-translucent' })
-    let menusCode = encodePreset(menus)
-    let earlier = readFileSync(join(root, 'test/fixtures/presets/preset-before-layers.css'), 'utf8')
-    let upgraded = async () => {
-      let app = createApp({ registries: { '@remixcn': plain } })
-      await ok(['init', '--preset', menusCode, '--cwd', app])
-      await ok(['add', 'field', '--cwd', app])
-      writeFileSync(join(app, lib, 'preset.css'), earlier)
-      return app
-    }
+  let earlierSheets = [
+    {
+      when: 'before its tokens moved into the base layer',
+      fixture: 'preset-before-layers.css',
+      config: preset({ ...vega, menuColor: 'inverted-translucent' }),
+    },
+    {
+      when: 'before its link text had to read on card footers',
+      fixture: 'preset-before-footers.css',
+      config: preset({ baseColor: 'taupe', theme: 'yellow', chartColor: 'yellow', menuAccent: 'bold' }),
+    },
+  ]
+  for (let { when, fixture, config } of earlierSheets) {
+    it(`replaces the preset.css an earlier remixcn wrote, ${when}, and asks about an edited one`, async () => {
+      let code = encodePreset(config)
+      let earlier = readFileSync(join(root, 'test/fixtures/presets', fixture), 'utf8')
+      let upgraded = async () => {
+        let app = createApp({ registries: { '@remixcn': plain } })
+        await ok(['init', '--preset', code, '--cwd', app])
+        await ok(['add', 'field', '--cwd', app])
+        writeFileSync(join(app, lib, 'preset.css'), earlier)
+        return app
+      }
 
-    let again = await upgraded()
-    await ok(['init', '--preset', menusCode, '--cwd', again, '--yes'])
-    assert.equal(read(again, `${lib}/preset.css`), presetStyleSheetFile(mergePreset(undefined, menus)))
+      let current = presetStyleSheetFile(mergePreset(undefined, config))
+      assert.notEqual(earlier, current)
+      let again = await upgraded()
+      await ok(['init', '--preset', code, '--cwd', again, '--yes'])
+      assert.equal(read(again, `${lib}/preset.css`), current)
 
-    let theme = await upgraded()
-    await ok(['apply', '--preset', novaCode, '--only', 'theme', '--cwd', theme, '--yes'])
-    assert.ok(read(theme, `${lib}/preset.css`).includes('@layer base {\n  :root {'))
+      let theme = await upgraded()
+      await ok(['apply', '--preset', novaCode, '--only', 'theme', '--cwd', theme, '--yes'])
+      assert.ok(read(theme, `${lib}/preset.css`).includes('@layer base {\n  :root {'))
 
-    let fonts = await upgraded()
-    await ok(['apply', '--preset', novaCode, '--only', 'font', '--cwd', fonts, '--yes'])
-    assertFonts(fonts, { ...menus, font: nova.font, fontHeading: nova.fontHeading }, ['inter'])
+      let fonts = await upgraded()
+      await ok(['apply', '--preset', novaCode, '--only', 'font', '--cwd', fonts, '--yes'])
+      assertFonts(fonts, { ...config, font: nova.font, fontHeading: nova.fontHeading }, ['inter'])
 
-    let edited = await upgraded()
-    writeFileSync(join(edited, lib, 'preset.css'), `${earlier}/* mine */\n`)
-    let before = snapshot(edited)
-    for (let argv of [
-      ['init', '--preset', menusCode],
-      ['apply', '--preset', novaCode, '--only', 'theme'],
-    ]) {
-      let refused = await remixcn([...argv, '--cwd', edited, '--yes'])
-      assert.equal(refused.code, 7, argv.join(' '))
-      assert.ok(refused.stderr.includes(`${lib}/preset.css`))
-    }
-    assert.deepEqual(snapshot(edited), before)
-  })
+      let edited = await upgraded()
+      writeFileSync(join(edited, lib, 'preset.css'), `${earlier}/* mine */\n`)
+      let before = snapshot(edited)
+      for (let argv of [
+        ['init', '--preset', code],
+        ['apply', '--preset', novaCode, '--only', 'theme'],
+      ]) {
+        let refused = await remixcn([...argv, '--cwd', edited, '--yes'])
+        assert.equal(refused.code, 7, argv.join(' '))
+        assert.ok(refused.stderr.includes(`${lib}/preset.css`))
+      }
+      assert.deepEqual(snapshot(edited), before)
+    })
+  }
 
   it('takes only the theme in an app without a preset, without fonts', async () => {
     let app = createApp({ registries: { '@remixcn': plain } })
