@@ -61,7 +61,8 @@ export function shadcnTokens(
 /**
  * A surface a token sits on: a token's own color, or a token's color at an
  * opacity over another, as a filled control's hover paints
- * `color-mix(in oklab, var(--primary) 80%, transparent)` over the page or a card.
+ * `color-mix(in oklab, var(--primary) 80%, transparent)` over the page or a
+ * card, and a card's footer paints `--muted` at 50% over its card.
  */
 export type Surface = string | { token: string; opacity: number; over: string }
 
@@ -81,17 +82,18 @@ interface ContrastRule {
 const text = (token: string, ...against: Surface[]): ContrastRule => ({ token, against, minimum: 4.5 })
 const boundary = (token: string, ...against: Surface[]): ContrastRule => ({ token, against, minimum: 3 })
 const hovered = (token: string, over: string): Surface => ({ token, opacity: 0.8, over })
+const cardFooter: Surface = { token: 'muted', opacity: 0.5, over: 'card' }
 
 // WCAG 2.2 AA: 4.5:1 for text (1.4.3), 3:1 for focus rings and control
 // borders (1.4.11). The primary color is text too, since Button's and Badge's
-// link variants write with it on the page and on cards (#1026), and its
-// foreground stays readable on the translucent fill Button, Badge and Bubble
-// hover with. A surface comes before the text on it.
+// link variants write with it on the page, on cards (#1026) and on card
+// footers (#1421), and its foreground stays readable on the translucent fill
+// Button, Badge and Bubble hover with. A surface comes before the text on it.
 export const contrastRules: readonly ContrastRule[] = [
   text('foreground', 'background'),
   text('card-foreground', 'card'),
   text('popover-foreground', 'popover'),
-  text('primary', 'background', 'card'),
+  text('primary', 'background', 'card', cardFooter),
   {
     ...text('primary-foreground', 'primary', hovered('primary', 'background'), hovered('primary', 'card')),
     moves: 'primary',
@@ -190,13 +192,18 @@ function nearestPassing(color: Oklch, surfaces: Rgba[], minimum: number): Oklch 
   return undefined
 }
 
-/** The contract earlier remixcn versions kept, before the primary color had to read as text: their preset.css holds its tokens. */
-const earlierContrastRules: readonly ContrastRule[] = contrastRules.map((rule) =>
-  rule.token === 'primary'
-    ? boundary('primary', 'background')
-    : rule.token === 'primary-foreground'
-      ? text('primary-foreground', 'primary')
-      : rule,
+/** A contract with other rules for some tokens, each in its token's place. */
+const withRules = (rules: readonly ContrastRule[], ...replaced: ContrastRule[]): readonly ContrastRule[] =>
+  rules.map((rule) => replaced.find(({ token }) => token === rule.token) ?? rule)
+
+/** The contract before the primary color had to read on card footers (#1421): preset.css files from then hold its tokens. */
+const beforeFooterRules = withRules(contrastRules, text('primary', 'background', 'card'))
+
+/** The contract before the primary color had to read as text at all (#1026). */
+const beforeLinkTextRules = withRules(
+  beforeFooterRules,
+  boundary('primary', 'background'),
+  text('primary-foreground', 'primary'),
 )
 
 function keepContrast(
@@ -367,17 +374,23 @@ export function presetStyleSheet(resolved: ResolvedPreset, parts: readonly Prese
 
 /**
  * The stylesheets earlier remixcn versions wrote for the same preset, newest
- * first: before the primary color had to read as text, its tokens kept the
- * earlier contract, and before the tokens moved into the base layer, they sat
- * in a plain `:root` rule. An install replaces one of them as its own output.
+ * first: before the primary color had to read on card footers, and before it
+ * had to read as text at all, its tokens kept the contract of the time, and
+ * before the tokens moved into the base layer, they sat in a plain `:root`
+ * rule. An install replaces one of them as its own output.
  */
 export function earlierPresetStyleSheets(
   resolved: ResolvedPreset,
   parts: readonly PresetPart[] = presetParts,
 ): string[] {
-  let earlier = resolveWith(resolved.config, earlierContrastRules)
+  let beforeFooter = resolveWith(resolved.config, beforeFooterRules)
+  let beforeLinkText = resolveWith(resolved.config, beforeLinkTextRules)
   let current = styleSheet(resolved, parts, true)
-  let sheets = new Set([styleSheet(earlier, parts, true), styleSheet(earlier, parts, false)])
+  let sheets = new Set([
+    styleSheet(beforeFooter, parts, true),
+    styleSheet(beforeLinkText, parts, true),
+    styleSheet(beforeLinkText, parts, false),
+  ])
   return [...sheets].filter((sheet) => sheet !== current)
 }
 

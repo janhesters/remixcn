@@ -59,6 +59,12 @@ function paintedRatio(color: string, surface: string | Layers) {
 const exactRatio = (color: string, surface: string | Layers) =>
   contrastRatio(composite([...layersOf(surface), { color, opacity: 1 }]), composite(surface))
 
+/** A card's footer: half the muted color over the card, as `card.footer()` paints it. */
+const footerOf = (tokens: Record<string, string>): Layers => [
+  { color: tokens.card, opacity: 1 },
+  { color: tokens.muted, opacity: 0.5 },
+]
+
 /** Every base gray with every theme it offers, with either menu accent: each palette a preset can resolve. */
 function* palettes(): Generator<PresetConfig> {
   for (let { value: baseColor } of baseColorOptions) {
@@ -130,12 +136,16 @@ describe('preset themes', () => {
     assert.ok(ratio >= 4.5, `${ratio}`)
   })
 
-  it("paints Button's and Badge's link text at 4.5:1 or more on the page and on cards, and keeps filled primary controls readable at rest and on hover", () => {
+  it("paints Button's and Badge's link text at 4.5:1 or more on the page, on cards and on their footers, and keeps filled primary controls readable at rest and on hover", () => {
     // Regression: Dark Blue's link text painted at 2.62:1 on cards and 3.00:1 on the page; https://github.com/janhesters/remixcn/issues/1026
     let upstream = shadcnTokens({ ...defaultPreset, theme: 'blue', chartColor: 'blue' }).dark
     assert.ok(paintedRatio(upstream.primary, upstream.card) < 3)
+    // Regression: light Yellow's link text painted at 4.27:1 on a Taupe card's footer; https://github.com/janhesters/remixcn/issues/1421
+    let taupe = resolvePreset({ ...defaultPreset, baseColor: 'taupe', theme: 'yellow', chartColor: 'yellow' }).tokens
+    assert.ok(paintedRatio('oklch(0.564 0.199 91.936)', footerOf(taupe.light)) < 4.3)
 
     let blue = 0
+    let footers = 0
     for (let config of palettes()) {
       let { tokens } = resolvePreset(config)
       for (let scheme of schemes) {
@@ -147,6 +157,7 @@ describe('preset themes', () => {
         let pairs: [string, string, string | Layers][] = [
           ['--primary on --background', primary, background],
           ['--primary on --card', primary, card],
+          ['--primary on a card footer', primary, footerOf(tokens[scheme])],
           ['--primary-foreground on --primary', foreground, primary],
           ['--primary-foreground on the hover fill on --background', foreground, hover(background)],
           ['--primary-foreground on the hover fill on --card', foreground, hover(card)],
@@ -159,9 +170,11 @@ describe('preset themes', () => {
           )
         }
         if (config.theme === 'blue' && scheme === 'dark') blue++
+        footers++
       }
     }
     assert.equal(blue, 2 * 7)
+    assert.equal(footers, 2 * 2 * 7 * 18)
   })
 
   it('keeps a filled control’s text on its side, light or dark, where a darker or lighter primary allows it', () => {
@@ -184,6 +197,22 @@ describe('preset themes', () => {
     let unchanged = earlierPresetStyleSheets(resolvePreset(defaultPreset))
     assert.equal(unchanged.length, 1, 'a preset the change leaves alone has only its unlayered sheet')
     assert.ok(unchanged[0]!.startsWith(':root {'))
+  })
+
+  it('recognizes the preset.css from before link text had to read on card footers, and keeps every earlier one', () => {
+    for (let [theme, beforeFooters] of [
+      ['lime', 'oklch(0.546 0.238 128.85)'],
+      ['yellow', 'oklch(0.564 0.199 91.936)'],
+    ] as const) {
+      let resolved = resolvePreset({ ...defaultPreset, baseColor: 'taupe', theme, chartColor: theme })
+      let earlier = earlierPresetStyleSheets(resolved)
+
+      assert.ok(!presetStyleSheet(resolved).includes(beforeFooters), theme)
+      assert.equal(earlier.length, 3, theme)
+      assert.ok(earlier[0]!.includes(`--primary: light-dark(${beforeFooters}, `), theme)
+      assert.ok(earlier[0]!.startsWith('@layer base {'), theme)
+      assert.ok(earlier[2]!.startsWith(':root {'), theme)
+    }
   })
 
   it("changes the default preset's tokens only where RemixCN's theme already does", () => {

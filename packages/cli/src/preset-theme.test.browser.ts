@@ -99,6 +99,35 @@ describe('preset themes as the browser paints them', () => {
     assert.equal(checked, 7 * 2 * 5)
   })
 
+  it('paints link text at 4.5:1 or more on card footers for every palette in both schemes and with both menu accents', () => {
+    // Regression: light Lime's and Yellow's link text painted at 4.27:1 to 4.34:1 on a card's footer; https://github.com/janhesters/remixcn/issues/1421
+    let measure = painter()
+    let misses: string[] = []
+    let checked = 0
+
+    for (let { value: baseColor } of baseColorOptions) {
+      for (let theme of themesForBaseColor(baseColor)) {
+        for (let { value: menuAccent } of menuAccentOptions) {
+          let { tokens } = resolvePreset({ ...defaultPreset, baseColor, theme, chartColor: theme, menuAccent })
+          for (let scheme of ['light', 'dark'] as const) {
+            let { primary, card, muted } = tokens[scheme]
+            // The footer's own declaration, in registry/lib/card-mixin.ts.
+            let footer = `color-mix(in oklab, ${muted} 50%, transparent)`
+            let ratio = measure(primary, [
+              { color: card, opacity: 1 },
+              { color: footer, opacity: 1 },
+            ])
+            if (ratio < 4.5) misses.push(`${baseColor}/${theme} ${menuAccent} ${scheme}: ${ratio}`)
+            checked++
+          }
+        }
+      }
+    }
+
+    assert.equal(misses.slice(0, 8).join(' | ') + ` (${misses.length})`, ' (0)')
+    assert.equal(checked, 2 * 2 * 7 * 18)
+  })
+
   it('paints the Cyan sidebar primary text at 4.5:1 or more', () => {
     // Regression: Chromium painted it at 4.472:1 while the exact colors measured 4.505:1; https://github.com/janhesters/remixcn/pull/271#pullrequestreview-6154688810
     let { tokens } = resolvePreset({ ...defaultPreset, theme: 'cyan', chartColor: 'cyan' })
