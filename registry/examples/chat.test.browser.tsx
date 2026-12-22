@@ -298,6 +298,41 @@ describe('ChatDemo', () => {
     assert.equal([...timers].length, 0, 'leaving the page stops the stream')
   })
 
+  it('keeps focus on a suggestion that waits for the reply, and sends it only once the reply ends', async (t) => {
+    let { container: root } = mount(t, <ChatDemo />)
+    let status = () => root.querySelector('[data-slot="chat"]')?.getAttribute('data-status')
+    let questions = () =>
+      [...root.querySelectorAll('[data-slot="message-scroller-item"][data-message-id$="-question"]')].map((row) =>
+        row.getAttribute('data-message-id'),
+      )
+    await wait()
+
+    button(root, 'Add a dark mode toggle to the settings page.').click()
+    await until(() => status() === 'submitted')
+    let waiting = button(root, 'Run the build before I ship it.')
+    waiting.focus()
+
+    for (let busy of ['submitted', 'streaming']) {
+      await until(() => status() === busy)
+      assert.equal(waiting.getAttribute('aria-disabled'), 'true', busy)
+      assert.equal(document.activeElement, waiting, busy)
+      waiting.click()
+      await wait()
+      assert.equal(status(), busy, 'the reply goes on')
+      assert.equal(document.activeElement, waiting, `${busy}, after the press`)
+      assert.deepEqual(questions(), ['turn-1-question'], busy)
+    }
+
+    await until(() => status() === 'ready')
+    assert.equal(document.activeElement, waiting)
+    assert.equal(waiting.getAttribute('aria-disabled'), null)
+    assert.deepEqual(questions(), ['turn-1-question'], 'no blocked press is sent late')
+
+    waiting.click()
+    await until(() => status() === 'submitted')
+    assert.deepEqual(questions(), ['turn-1-question', 'turn-2-question'])
+  })
+
   it('marks a stopped reply, streams it again on Retry, and starts over on Reset', async (t) => {
     let result = mount(t, <ChatDemo />)
     let root = result.container
