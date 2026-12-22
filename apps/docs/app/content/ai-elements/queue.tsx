@@ -94,7 +94,7 @@ export const page = componentPage({
   replaces: [
     ['ai', 'Your own data: `QueueTodo` items, as the todo tools send them.'],
     ['@ai-sdk/react', 'Your client entry, which renders the list again with each call.'],
-    ['lucide-react', 'The icons RemixCN draws itself in `registry/lib/icons.tsx`.'],
+    ['lucide-react', 'Lucide’s icons as inline SVG in `registry/lib/icons.tsx`, and icons of the pattern’s own.'],
   ],
   related: ['trace', 'task', 'plan', 'collapsible'],
 })

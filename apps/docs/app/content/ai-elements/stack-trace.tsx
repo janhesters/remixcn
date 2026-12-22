@@ -114,7 +114,7 @@ export const page = componentPage({
   replaces: [
     ['ai', 'The error text your tool part or server sends.'],
     ['@ai-sdk/react', 'Your client entry, which passes the stack.'],
-    ['lucide-react', 'The icons RemixCN draws itself in `registry/lib/icons.tsx`.'],
+    ['lucide-react', 'Icons of the pattern’s own, in its file.'],
   ],
   related: ['tool', 'trace', 'collapsible', 'code-block'],
 })

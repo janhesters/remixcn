@@ -100,7 +100,7 @@ Write each label in the tense of its status: "Searching the web" while it runs, 
 | `ChainOfThoughtSearchResults`, `ChainOfThoughtSearchResult` | `chainOfThought.searchResults()`, `searchResult()` | A wrapping row and a `secondary` Badge |
 | `ChainOfThoughtImage` | `chainOfThought.image()`, `imageFrame()`, `imageCaption()` | On a `<figure>`, its frame and its `<figcaption>` |
 | `useChat`, tool parts and `useState` | Your data, `status` and `onCollapsibleChange()` | No AI SDK: pass the steps you have |
-| `lucide-react` icons | `icons.tsx` and `Spinner` | Drawn for RemixCN |
+| `lucide-react` icons | `icons.tsx` and `Spinner` | Lucide's paths, and one of its own |
 | `chain-of-thought-demo` | `ChainOfThoughtDemo` | Played from a script; the question is plain text instead of a Bubble |
 
 ## Examples

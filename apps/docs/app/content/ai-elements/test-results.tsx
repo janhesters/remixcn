@@ -179,7 +179,7 @@ export const page = componentPage({
   replaces: [
     ['ai', 'Your own data: the suites and their tests.'],
     ['@ai-sdk/react', 'Your client entry, which passes the results once the run ends.'],
-    ['lucide-react', 'Icons drawn on RemixCN’s 24 by 24 grid.'],
+    ['lucide-react', 'Lucide’s icons as inline SVG in `registry/lib/icons.tsx`, and icons of the pattern’s own.'],
   ],
   related: ['trace', 'terminal', 'code-block', 'collapsible'],
 })

@@ -128,7 +128,7 @@ export const page = componentPage({
   replaces: [
     ['ai', 'Your approval id and `ConfirmationDecisionEvent`, which you answer the tool call with.'],
     ['@ai-sdk/react', 'Your client entry, which calls `addToolApprovalResponse` or your own API.'],
-    ['lucide-react', 'The icons RemixCN draws itself in `registry/lib/icons.tsx`.'],
+    ['lucide-react', 'Lucide’s icons as inline SVG in `registry/lib/icons.tsx`.'],
   ],
   related: ['tool', 'item', 'button', 'trace'],
 })

@@ -191,7 +191,7 @@ Types: `TestCaseResult` (`name`, `status`: `passed`, `failed` or `skipped`, `err
 | `countTests` and `formatCounts` | `countTests` and `formatTestCounts`, with "1 test" in the singular |
 | While running, a line; after, a new row | One row throughout, so an announcing list reads the change, and a reader's choice holds until the next run |
 | `onOpenChange` | `CollapsibleChangeEvent`, which bubbles from the trigger and can be cancelled |
-| lucide's FlaskConical, FileCode, Check, X and CircleDashed | Icons drawn on RemixCN's 24 by 24 grid |
+| lucide's FlaskConical, FileCode, Check, X and CircleDashed | Lucide's `Check` and `X` from `icons.tsx`, and three icons of its own |
 
 AI SDK Elements' durations, progress bar and per-suite stats aren't ported, as shadcn's page leaves them out.
 

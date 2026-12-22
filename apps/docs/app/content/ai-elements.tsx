@@ -184,11 +184,14 @@ export const page: DocsPage = {
         <List>
           <li>
             Each pattern is a recipe of <A to="docs/components/">RemixCN's components</A>, such as Trace, Code Block,
-            Hover Card and Input Group, in one file you own. It needs only <Code>remix</Code>.
+            Hover Card and Input Group, in files you own: the recipe in your components directory and, for all but File
+            Tree, its mixins in your lib directory. It needs only <Code>remix</Code>.
           </li>
           <li>
-            Patterns take your data as plain props and call you back, so they work with the AI SDK or any other stream.
-            Render them inside your client entry, and render them again as the stream arrives.
+            You render the elements and give each its role with a mixin. Patterns take your data as options, props or
+            children, and announce what the reader does with events that bubble, such as Chat's, which you hear with{' '}
+            <Code>onChatSend()</Code>. So they work with the AI SDK or any other stream. Render them inside your client
+            entry, and render them again as the stream arrives.
           </li>
           <li>
             The server renders each one in its first state, so a page reads before its script runs. Each page says what
