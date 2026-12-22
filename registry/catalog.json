@@ -60,7 +60,7 @@
   "aiElements": {
     "index": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/meta.json",
     "docsPages": 21,
-    "note": "The 21 Base pages that apps/v4/content/docs/ai-elements/base/meta.json lists at the shadcn commit. Each pattern composes base entries and ships as a registry:component recipe in registry/examples, so the installer and MCP server need nothing new. Its source links its page, and its example the page's demo in apps/v4/examples/base. Message installs as ai-message, so the base message item keeps its name. R-1154 adds the patterns that Jan's C-978 answer had left out of the first release; Blocks stay out. A pattern ships once its batch's ticket adds its file to registry/items/"
+    "note": "The 21 Base pages that apps/v4/content/docs/ai-elements/base/meta.json lists at the shadcn commit. Each pattern composes base entries and ships as a registry:component recipe in registry/examples, so the installer and MCP server need nothing new. Its source links its page, and its example the page's demo in apps/v4/examples/base. Message installs as ai-message, so the base message item keeps its name. R-1154 adds the patterns that Jan's C-978 answer had left out of the first release. A pattern ships once its batch's ticket adds its file to registry/items/"
   },
   "upstreamImportNotes": {
     "cn": "shadcn's class-name helper (clsx and tailwind-merge) for Tailwind classes.",
@@ -162,7 +162,7 @@
   "outOfScope": [
     {
       "name": "Blocks",
-      "reason": "Outside the first release (Jan's C-978 answer). R-1205 brings blocks in category by category: the categories under blocks ship, and the rest stay out until their tickets land."
+      "reason": "Not entries: `blocks` lists the 27 that ship, in 4 categories."
     }
   ],
   "entries": [

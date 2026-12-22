@@ -16,6 +16,18 @@ export interface ChangelogEntry {
 /** The user-facing changes on main, newest day first, from the merged pull requests (#449). */
 export const entries: ChangelogEntry[] = [
   {
+    day: '2026-12-20',
+    change: (
+      <>
+        The registry's API is mixins first: you render your own elements and give them their look and behavior through{' '}
+        <Code>mix</Code>, such as <Code>button()</Code> on a <Code>{'<button>'}</Code>, in place of wrapper components.
+        A Context component holds the state a widget's parts share, where they need one. Menus, and modal dialogs
+        without a Portal, stay where you render them
+      </>
+    ),
+    prs: [1279, 1282, 1303, 1309, 1327, 1346, 1349, 1411, 1410],
+  },
+  {
     day: '2026-12-17',
     change:
       'RemixCN now tests against Remix 3.5.0: Sheet keeps its sticky corner close button and hover state inside @remix-run/component 1.5’s shared @layer rmx, your css() still styles over Button’s disabled and icon states, Separator’s orientations and Field’s rows there, Combobox, Command, Select and Carousel leave without an error when the page changes around them, Trace and Message Scroller keep their live regions when a list clears or another thread replaces it, pending() also marks native links while Remix navigates, and the docs site adds prefetching, in-flight request sharing, Back/Forward cache reuse, data-rmx-preserve-attrs for theme stability, graceful local server shutdown, and updated nested clientEntry and Frame reloadStart guides',
@@ -508,8 +520,8 @@ export const page: DocsPage = {
     <>
       <Section {...status}>
         <P>
-          RemixCN ships through its registry at https://remixcn.com/r/, which shadcn's CLI and MCP server install from.
-          It publishes no npm package, and none is planned: the <Code>remixcn</Code> package prepared as version 0.1.0 (
+          RemixCN ships through its registry at https://remixcn.com/r/, which shadcn's CLI installs from. It publishes
+          no npm package, and none is planned: the <Code>remixcn</Code> package prepared as version 0.1.0 (
           <A href={pullRequestUrl(369)}>#369</A>) was never published. The repository has no release tags.
         </P>
         <P>
