@@ -243,6 +243,12 @@ describe('Form recipe', () => {
     await fill(page, { ...valid, amount: '25000' })
     await control(page, 'amount').press('Enter')
     await page.waitForFunction(() => document.querySelector('#invoice-form button[type="submit"][data-pending]'))
+    // The marks can show before Playwright hands the post to the route.
+    let deadline = Date.now() + 5_000
+    while (held.length === 0) {
+      if (Date.now() > deadline) throw new Error('No POST to /invoices arrived')
+      await new Promise((done) => setTimeout(done, 20))
+    }
     assert.equal(held.length, 1, 'the post is held')
     assert.deepEqual(await marks(button), ['', 'true'])
     assert.deepEqual(await marks(form(page)), [null, null], 'the form itself stays readable')
