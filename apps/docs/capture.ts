@@ -20,7 +20,8 @@
 // the narrow Menu open, also without JavaScript, and the wide page the window
 // shows once it widens with that Menu open, then the previous and next
 // links at the top and the end of a middle, the first and the last page, on a
-// wide and a narrow screen in both themes, and the installation page at 320px
+// wide and a narrow screen in both themes, the pointer at the empty end of a
+// sidebar row in both themes, and the installation page at 320px
 // with text at 200% and focus in its content in both themes. Then the data and
 // widget pages: Data Table, Calendar, Chart and Sidebar in both themes and
 // widths, a filtered table, a shown toast and the contained Sidebar examples,
@@ -107,6 +108,19 @@ function scrollTo(selector: string) {
   return async (page: Page) => {
     await page.locator(selector).scrollIntoViewIfNeeded()
     await page.evaluate((target) => document.querySelector(target)?.scrollIntoView(), selector)
+  }
+}
+
+/** Rests the mouse at the empty end of a component's row in the sidebar, 8px from the end of what scrolls there. */
+function hoverRowEnd(name: string) {
+  return async (page: Page) => {
+    let link = page
+      .locator('#docs-navigation')
+      .getByRole('list', { name: 'Components' })
+      .getByRole('link', { name, exact: true })
+    let row = (await link.boundingBox())!
+    let sidebar = (await page.locator('[data-docs-sidebar-content]').boundingBox())!
+    await page.mouse.move(sidebar.x + sidebar.width - 8, row.y + row.height / 2)
   }
 }
 
@@ -1120,6 +1134,14 @@ const shots: Shot[] = [
       for (let step = 1; step < (await links.count()); step++) await page.keyboard.press('Tab')
     },
   },
+  ...(['light', 'dark'] as const).map((colorScheme): Shot => ({
+    name: `sidebar-row-end-hover-${colorScheme}`,
+    path: href('docs/components/kbd/'),
+    width: desktop,
+    height: 720,
+    colorScheme,
+    prepare: hoverRowEnd('Label'),
+  })),
   { name: 'components-desktop-light', path: components, width: desktop, colorScheme: 'light', fullPage: true },
   { name: 'components-desktop-dark', path: components, width: desktop, colorScheme: 'dark' },
   { name: 'components-narrow-light', path: components, width: narrow, colorScheme: 'light', fullPage: true },
