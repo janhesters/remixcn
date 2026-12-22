@@ -1,6 +1,6 @@
 # Aspect Ratio
 
-**Result: Differs, for accessibility.** With #235, on a Pages build of main after [#232](https://github.com/janhesters/remixcn/issues/232)'s shared default look landed, the page leads with the reference's 16:9 photo and shows Square, Portrait and RTL in its order, at the reference's sizes and radius, and its full-width preview fills the panel at both window sizes. RTL's photo has Arabic alt text, so a screen reader reads it in the figure's language.
+**Result: Pending.** The component differs only for accessibility. Its docs page still differs in the preview's frame ([#1482](https://github.com/janhesters/remixcn/issues/1482)), the language controls ([#1517](https://github.com/janhesters/remixcn/issues/1517)) and the text size ([#1518](https://github.com/janhesters/remixcn/issues/1518)). With #235, on a Pages build of main after [#232](https://github.com/janhesters/remixcn/issues/232)'s shared default look landed, the page leads with the reference's 16:9 photo and shows Square, Portrait and RTL in its order, at the reference's sizes and radius, and its full-width preview fills the panel at both window sizes. RTL's photo has Arabic alt text, so a screen reader reads it in the figure's language.
 
 ## Capture inputs
 

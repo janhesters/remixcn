@@ -1,12 +1,16 @@
 // The component parity checklist: reads the inventory and each batch's rows,
 // checks that every canonical shadcn component has exactly one row with the
-// evidence its result needs, and prints the progress, and with --table the
-// whole checklist as Markdown, made from the rows on demand. Nothing it
-// prints is checked in, so a batch changes only its own row file.
+// evidence its result needs and that none with an outstanding difference
+// counts as settled, and prints the progress, and with --table the whole
+// checklist as Markdown, made from the rows on demand. Nothing it prints is
+// checked in, so a batch changes only its own row file.
 // Usage: node docs/component-parity/parity.ts [--table]
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+
+import { checkOutstanding, findingId, openByComponent, openComponents, readOutstanding } from './outstanding.ts'
+import type { Finding, Outstanding } from './outstanding.ts'
 
 export const results = ['not-started', 'pending', 'unavailable', 'same', 'fixed', 'justified'] as const
 export type Result = (typeof results)[number]
@@ -166,6 +170,44 @@ export function checkChecklist(
   return problems
 }
 
+/**
+ * Every problem with the outstanding differences: their routing and
+ * evidence, and each component whose row says it's settled while one is open.
+ */
+export function checkSettled(
+  inventory: Inventory,
+  files: { file: string; data: RowFile }[],
+  outstanding: Outstanding,
+  exists: (path: string) => boolean,
+): string[] {
+  let names = inventory.components.map((entry) => entry.name)
+  let problems = checkOutstanding(outstanding, names, (link, where) => checkLink(link, where, exists))
+  let open = openByComponent(outstanding, names)
+  for (let { file, data } of files) {
+    for (let row of data.rows) {
+      let findings = open.get(row.name) ?? []
+      if (!settledResults.includes(row.result) || !findings.length) continue
+      problems.push(
+        `${file} ${row.name}: a ${row.result} row has no outstanding differences, but these are open: ${byOwner(
+          findings,
+        )
+          .map(([owner, ids]) => `${ids.join(', ')} in #${owner}`)
+          .join('; ')}`,
+      )
+    }
+  }
+  return problems
+}
+
+/** The results that say nothing is left to do. */
+const settledResults: Result[] = ['same', 'fixed', 'justified']
+
+/** The findings' IDs under each issue that owns them, by issue. */
+function byOwner(findings: Finding[]): [number, (number | string)[]][] {
+  let owners = [...new Set(findings.map((finding) => finding.owner))].sort((a, b) => a - b)
+  return owners.map((owner) => [owner, findings.filter((finding) => finding.owner === owner).map(findingId)])
+}
+
 function duplicates(values: string[]): string[] {
   return [...new Set(values.filter((value, index) => values.indexOf(value) !== index))]
 }
@@ -215,11 +257,37 @@ function links(list: string[] = []) {
     .join(', ')
 }
 
+function issueLink(issue: number) {
+  return `[#${issue}](${github}issues/${issue})`
+}
+
+/** Each owning issue with the findings a component waits for there. */
+function outstandingLinks(findings: Finding[]) {
+  return byOwner(findings)
+    .map(([owner, ids]) => `${issueLink(owner)} (${ids.map((id) => cell(String(id))).join(', ')})`)
+    .join(', ')
+}
+
+/** The evidence and fixes of what's settled in a finding. */
+function settledBy(finding: Finding, { resolved }: Outstanding) {
+  let rows = resolved
+    .filter(({ issue }) => finding.owner === issue)
+    .flatMap(({ rows }) => rows.filter((row) => row.finding === findingId(finding)))
+  let list = rows.map((row) => `${row.outcome}: ${links([...row.evidence, ...(row.fix ?? [])])}`)
+  return list.length ? ` (${list.join('; ')})` : ''
+}
+
 /** The aggregate of the latest sweep over every component and block (#410), beside this file. */
 export const latestSweep = 'sweep-410.md'
 
 /** The progress and the checklist as Markdown, in the inventory's order. */
-export function renderChecklist(inventory: Inventory, files: { file: string; data: RowFile }[]): string {
+export function renderChecklist(
+  inventory: Inventory,
+  files: { file: string; data: RowFile }[],
+  outstanding: Outstanding,
+): string {
+  let names = inventory.components.map((entry) => entry.name)
+  let open = openByComponent(outstanding, names)
   let rows = new Map(files.flatMap(({ data }) => data.rows.map((row) => [row.name, row])))
   let totals = countResults([...rows.values()])
   let lines = [
@@ -247,7 +315,7 @@ export function renderChecklist(inventory: Inventory, files: { file: string; dat
       let row = rows.get(entry.name)
       let result = row ? labels[row.result] : 'No row'
       let note = entry.note ? ` ${entry.note}` : ''
-      return `| ${index + 1} | ${entry.title} | ${route(entry.shadcn)}${cell(note)} | ${route(entry.remixcn)} | [#${entry.batch}](${github}issues/${entry.batch}) | ${result} | ${links(row?.evidence)} | ${links(row?.findings)} |`
+      return `| ${index + 1} | ${entry.title} | ${route(entry.shadcn)}${cell(note)} | ${route(entry.remixcn)} | [#${entry.batch}](${github}issues/${entry.batch}) | ${result} | ${links(row?.evidence)} | ${[links(row?.findings), outstandingLinks(open.get(entry.name) ?? [])].filter(Boolean).join('; ')} |`
     }),
     '',
     'RemixCN-only companion pages, outside the 66:',
@@ -258,6 +326,19 @@ export function renderChecklist(inventory: Inventory, files: { file: string; dat
       (companion) =>
         `| ${companion.title} | ${route(companion.remixcn)} | ${companion.shadcn ? route(companion.shadcn) : 'None'} | [#${companion.batch}](${github}issues/${companion.batch}) | ${cell(companion.note)} |`,
     ),
+    '',
+    `Outstanding differences: the numbers are rows of [the earlier decisions](prior-decisions.md#decisions), and the names measured differences.`,
+    '',
+    '| Finding | Part | Kind | Owner | Open on | Settled |',
+    '| --- | --- | --- | --- | --- | --- |',
+    ...outstanding.findings.map((finding) => {
+      let affected = finding.outside ? 1 : finding.components === 'all' ? names.length : finding.components!.length
+      let left = openComponents(finding, outstanding, names)
+      let where =
+        left.length === 0 ? 'None' : (finding.outside ?? (left.length === names.length ? 'All' : left.join(', ')))
+      let kind = finding.condition ? `${finding.kind}: ${finding.condition}` : finding.kind
+      return `| ${cell(String(findingId(finding)))} | ${cell(finding.part)} | ${cell(kind)} | ${issueLink(finding.owner)} | ${where} | ${affected - left.length} of ${affected}${settledBy(finding, outstanding)} |`
+    }),
   ]
   return lines.join('\n')
 }
@@ -271,7 +352,12 @@ export function readChecklist(folder: string) {
       file: `rows/${file}`,
       data: JSON.parse(readFileSync(join(folder, 'rows', file), 'utf8')) as RowFile,
     }))
-  return { inventory, files, exists: (path: string) => existsSync(join(folder, path)) }
+  return {
+    inventory,
+    files,
+    outstanding: readOutstanding(folder),
+    exists: (path: string) => existsSync(join(folder, path)),
+  }
 }
 
 /**
@@ -289,8 +375,8 @@ export function runParity(
     io.err(`✗ Unknown option ${unknown.join(' ')}. Usage: bun run parity [--table]\n`)
     return 1
   }
-  let { inventory, files, exists } = readChecklist(folder)
-  let problems = checkChecklist(inventory, files, exists)
+  let { inventory, files, outstanding, exists } = readChecklist(folder)
+  let problems = [...checkChecklist(inventory, files, exists), ...checkSettled(inventory, files, outstanding, exists)]
   if (problems.length) {
     for (let problem of problems) io.err(`✗ ${problem}\n`)
     io.err("The checklist has problems, so its progress isn't printed.\n")
@@ -300,8 +386,15 @@ export function runParity(
   io.out(
     `Identical ${totals.identical} of ${totals.total}. ${results.map((result) => `${labels[result]} ${totals.counts[result]}`).join(', ')}.\n`,
   )
+  let names = inventory.components.map((entry) => entry.name)
+  let left = outstanding.findings.filter((finding) => openComponents(finding, outstanding, names).length)
+  let count = (kind: Finding['kind']) => left.filter((finding) => finding.kind === kind).length
+  let held = [...openByComponent(outstanding, names).values()].filter((findings) => findings.length).length
+  io.out(
+    `Outstanding on ${held} of ${totals.total}: ${count('fix')} fixes, ${count('conditional')} conditional and ${count('keep')} kept differences without evidence yet.\n`,
+  )
   io.out(`The latest sweep of every component and block, with its findings: docs/component-parity/${latestSweep}\n`)
-  if (args.includes('--table')) io.out(`\n${renderChecklist(inventory, files)}\n`)
+  if (args.includes('--table')) io.out(`\n${renderChecklist(inventory, files, outstanding)}\n`)
   return 0
 }
 

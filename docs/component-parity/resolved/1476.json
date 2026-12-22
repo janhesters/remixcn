@@ -1,0 +1,17 @@
+{
+  "rows": [
+    {
+      "finding": 144,
+      "outcome": "fixed",
+      "summary": "The gallery frame keeps a wheel over the open drawer, and a collapsed sidebar no longer moves sideways on Tab.",
+      "evidence": [
+        "../block-parity/sidebar-08.md#follow-ups",
+        "../block-parity/sidebar-09.md#follow-ups"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/issues/647",
+        "https://github.com/janhesters/remixcn/issues/715"
+      ]
+    }
+  ]
+}

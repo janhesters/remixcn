@@ -1,4 +1,4 @@
-import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -6,8 +6,19 @@ import { fileURLToPath } from 'node:url'
 import * as assert from 'remix/assert'
 import { describe, it } from 'remix/test'
 
-import { checkChecklist, countResults, latestSweep, readChecklist, runParity, upstreamTotal } from './parity.ts'
+import { openByComponent, readDecisions } from './outstanding.ts'
+import type { Decision, Finding, Outstanding, Resolution } from './outstanding.ts'
+import {
+  checkChecklist,
+  checkSettled,
+  countResults,
+  latestSweep,
+  readChecklist,
+  runParity,
+  upstreamTotal,
+} from './parity.ts'
 import type { Inventory, Row, RowFile } from './parity.ts'
+import { specs } from './specs.ts'
 
 const folder = fileURLToPath(new URL('.', import.meta.url))
 
@@ -55,14 +66,70 @@ function files(edit: (rows: Row[]) => Row[] = (rows) => rows) {
 
 const exists = (path: string) => path === 'accordion.md'
 
-/** Runs `test` on a scratch copy of the repository's checklist, without the screenshot pairs. */
+const issue = 'https://github.com/janhesters/remixcn/issues/7'
+
+function decision(overrides: Partial<Decision> = {}): Decision {
+  return { fix: true, keep: false, cites: [], ...overrides }
+}
+
+/** A tracker whose one shared fix, row 24, holds back accordion and component-1. */
+function tracker(overrides: { finding?: Partial<Finding>; resolved?: Partial<Resolution>[] } = {}): Outstanding {
+  return {
+    findings: [
+      {
+        decision: 24,
+        owner: 7,
+        kind: 'fix',
+        part: 'Size',
+        components: ['accordion', 'component-1'],
+        ...overrides.finding,
+      },
+    ],
+    resolved: (overrides.resolved ?? []).map((resolution) => ({
+      file: 'resolved/7.json',
+      issue: 7,
+      rows: [
+        {
+          finding: 24,
+          components: ['accordion'],
+          outcome: 'fixed',
+          summary: 'Both are 32px tall.',
+          evidence: ['accordion.md'],
+          fix: [issue],
+          ...resolution,
+        },
+      ],
+    })),
+    decisions: new Map([[24, decision()]]),
+  }
+}
+
+/** The checklist with these results, each with the evidence it needs. */
+function withResults(settled: Record<string, Row['result']>) {
+  return files((rows) =>
+    rows.map((candidate) =>
+      settled[candidate.name]
+        ? row(candidate.name, {
+            result: settled[candidate.name],
+            summary: 'Matches.',
+            evidence: ['accordion.md'],
+            fix: [issue],
+          })
+        : candidate,
+    ),
+  )
+}
+
+/** Runs `test` on a scratch copy of the repository's checklist, beside the block records it links, without the screenshot pairs. */
 function withCopy(test: (copy: string) => void) {
-  let copy = mkdtempSync(join(tmpdir(), 'parity-'))
+  let root = mkdtempSync(join(tmpdir(), 'parity-'))
+  let copy = join(root, 'component-parity')
   try {
+    symlinkSync(join(folder, '..', 'block-parity'), join(root, 'block-parity'))
     cpSync(folder, copy, { recursive: true, filter: (path) => basename(path) !== 'pairs' })
     test(copy)
   } finally {
-    rmSync(copy, { recursive: true, force: true })
+    rmSync(root, { recursive: true, force: true })
   }
 }
 
@@ -83,6 +150,13 @@ describe('the component parity checklist', () => {
   it('holds one valid row for each of the 66 components', () => {
     let checklist = readChecklist(folder)
     assert.deepEqual(checkChecklist(checklist.inventory, checklist.files, checklist.exists), [])
+  })
+
+  it('routes every earlier decision and settles no component with an open difference', () => {
+    let checklist = readChecklist(folder)
+
+    assert.ok(checklist.outstanding.decisions.size > 0)
+    assert.deepEqual(checkSettled(checklist.inventory, checklist.files, checklist.outstanding, checklist.exists), [])
   })
 
   it('links the latest sweep, which sits beside the checklist', () => {
@@ -279,6 +353,243 @@ describe('the component parity checklist', () => {
       assert.equal(run.out, '')
       assert.ok(run.err.includes('accordion: a same row needs a reachable RemixCN page, but answers 404'))
       assert.ok(!run.err.includes('Identical'))
+    })
+  })
+
+  it('refuses to settle a component while a fix is open', () => {
+    let settled = withResults({ accordion: 'same', 'component-1': 'fixed', 'component-2': 'same' })
+
+    assert.deepEqual(checkSettled(inventory, settled, tracker(), exists), [
+      'rows/1.json accordion: a same row has no outstanding differences, but these are open: 24 in #7',
+      'rows/1.json component-1: a fixed row has no outstanding differences, but these are open: 24 in #7',
+    ])
+    assert.deepEqual(checkSettled(inventory, withResults({ accordion: 'justified' }), tracker(), exists), [
+      'rows/1.json accordion: a justified row has no outstanding differences, but these are open: 24 in #7',
+    ])
+  })
+
+  it('holds a component back for an unmeasured condition or kept difference too', () => {
+    let settled = withResults({ accordion: 'same' })
+    let open: Partial<Finding>[] = [
+      { kind: 'conditional', condition: 'The comparison still measures it.' },
+      { kind: 'keep' },
+    ]
+
+    for (let finding of open) {
+      let outstanding = { ...tracker({ finding }), decisions: new Map([[24, decision({ fix: false, keep: true })]]) }
+      assert.deepEqual(checkSettled(inventory, settled, outstanding, exists), [
+        'rows/1.json accordion: a same row has no outstanding differences, but these are open: 24 in #7',
+      ])
+    }
+  })
+
+  it('settles a shared fix only on the components with evidence', () => {
+    let outstanding = tracker({ resolved: [{}] })
+
+    assert.deepEqual(checkSettled(inventory, withResults({ accordion: 'same' }), outstanding, exists), [])
+    assert.deepEqual(checkSettled(inventory, withResults({ 'component-1': 'same' }), outstanding, exists), [
+      'rows/1.json component-1: a same row has no outstanding differences, but these are open: 24 in #7',
+    ])
+    let open = openByComponent(outstanding, names)
+    assert.equal(open.get('accordion')!.length, 0)
+    assert.equal(open.get('component-1')!.length, 1)
+  })
+
+  it('still asks for the evidence of a result once the last fix is settled', () => {
+    let outstanding = tracker({ resolved: [{ components: 'all' }] })
+    let bare = files((rows) =>
+      rows.map((candidate) => (candidate.name === 'accordion' ? row('accordion', { result: 'same' }) : candidate)),
+    )
+
+    assert.deepEqual(checkSettled(inventory, bare, outstanding, exists), [])
+    assert.deepEqual(checkChecklist(inventory, bare, exists), [
+      'rows/1.json accordion: a same row needs a summary',
+      'rows/1.json accordion: a same row needs evidence',
+    ])
+  })
+
+  it('refuses a resolution without evidence in the repository, its fix or an owned finding', () => {
+    let problems = (resolved: Partial<Resolution>) =>
+      checkSettled(inventory, files(), tracker({ resolved: [resolved] }), exists)
+
+    assert.deepEqual(problems({ evidence: [issue] }), [
+      'resolved/7.json 24: a resolution needs evidence in this repository',
+    ])
+    assert.deepEqual(problems({ evidence: ['gone.md'], fix: [] }), [
+      'resolved/7.json 24: a fixed finding links its fix',
+      "resolved/7.json 24: gone.md doesn't exist",
+    ])
+    assert.deepEqual(problems({ outcome: 'kept' }), [
+      "resolved/7.json 24: a fix can't be kept. Change its kind in outstanding.json first",
+    ])
+    assert.deepEqual(problems({ components: ['component-2'] }), [
+      "resolved/7.json 24: component-2 isn't one of the finding's components",
+    ])
+    assert.deepEqual(problems({ finding: 25 }), ['resolved/7.json 25: #7 owns no such finding'])
+  })
+
+  it('refuses an earlier decision without an owner and a fix listed as kept', () => {
+    let unrouted = { ...tracker(), findings: [] }
+
+    assert.deepEqual(checkSettled(inventory, files(), unrouted, exists), [
+      'outstanding.json: row 24 of prior-decisions.md has no owner',
+    ])
+    assert.deepEqual(checkSettled(inventory, files(), tracker({ finding: { kind: 'keep' } }), exists), [
+      "outstanding.json 24: prior-decisions.md recommends a fix, so it can't be a keep",
+    ])
+  })
+
+  it('takes a measured difference with its record', () => {
+    let measured = (evidence: string[]) => ({
+      ...tracker({ finding: { decision: undefined, measured: 'accordion rest trigger gap', evidence } }),
+      decisions: new Map(),
+    })
+
+    assert.deepEqual(checkSettled(inventory, withResults({ accordion: 'same' }), measured(['accordion.md']), exists), [
+      'rows/1.json accordion: a same row has no outstanding differences, but these are open: accordion rest trigger gap in #7',
+    ])
+    assert.deepEqual(checkSettled(inventory, files(), measured([]), exists), [
+      'outstanding.json accordion rest trigger gap: a measured finding links its record',
+    ])
+  })
+
+  it('asks for each component whose report a decision cites, or why it stays out', () => {
+    let cited = (finding: Partial<Finding>) => ({
+      ...tracker({ finding }),
+      decisions: new Map([[24, decision({ cites: ['accordion', 'component-2'] })]]),
+    })
+    let unaffected = { components: ['component-2'], reason: 'Its report is about another part.' }
+
+    assert.deepEqual(checkSettled(inventory, files(), cited({}), exists), [
+      "outstanding.json 24: cites component-2's report, but lists it as neither affected nor unaffected",
+    ])
+    assert.deepEqual(
+      checkSettled(inventory, files(), cited({ unaffected: [{ ...unaffected, evidence: ['accordion.md'] }] }), exists),
+      [],
+    )
+    assert.deepEqual(
+      checkSettled(inventory, files(), cited({ unaffected: [{ ...unaffected, evidence: [] }] }), exists),
+      ['outstanding.json 24: unaffected components need a reason and evidence'],
+    )
+  })
+
+  it('keeps part of a decision only beside the fix it also recommends', () => {
+    let mixed = new Map([[24, decision({ keep: true })]])
+    let kept = tracker({ finding: { kind: 'keep', owner: 8 } }).findings
+
+    assert.deepEqual(
+      checkSettled(
+        inventory,
+        files(),
+        { ...tracker(), findings: [...tracker().findings, ...kept], decisions: mixed },
+        exists,
+      ),
+      [],
+    )
+    assert.deepEqual(checkSettled(inventory, files(), { ...tracker(), findings: kept, decisions: mixed }, exists), [
+      "outstanding.json 24: prior-decisions.md recommends a fix, so it can't only be kept",
+    ])
+  })
+
+  it("holds Spinner back for Input Group's disabled fill until Spinner itself is measured", () => {
+    let { inventory: real, outstanding } = readChecklist(folder)
+    let components = real.components.map((entry) => entry.name)
+    let fill = outstanding.findings.find((finding) => finding.decision === 16)!
+    let measured: Resolution = {
+      finding: 16,
+      components: ['input', 'textarea', 'input-group', 'combobox'],
+      outcome: 'fixed',
+      summary: 'A disabled field has the muted fill.',
+      evidence: ['input.md'],
+      fix: [issue],
+    }
+    let resolved = [...outstanding.resolved, { file: 'resolved/1487.json', issue: fill.owner, rows: [measured] }]
+
+    let open = openByComponent({ ...outstanding, resolved }, components)
+
+    assert.ok(!open.get('input-group')!.includes(fill))
+    assert.ok(open.get('spinner')!.includes(fill))
+  })
+
+  it("holds back every component with a right-to-left preview on the reference for the preview's language controls", () => {
+    let { inventory: real, outstanding } = readChecklist(folder)
+    let components = real.components.map((entry) => entry.name)
+    let controls = outstanding.findings.find((finding) => finding.decision === 42)!
+    let paired = specs
+      .filter((spec) => spec.examples.some((example) => example.id === 'rtl' && example.shadcn))
+      .map((spec) => spec.name)
+    // Direction's lead is shadcn's Arabic card, so no example of it is named rtl.
+    let reference = [...paired, 'direction']
+    let excluded = controls.unaffected!.flatMap((group) => group.components)
+
+    assert.ok(paired.includes('chart') && paired.includes('carousel'))
+    assert.deepEqual(
+      reference.filter((name) => !controls.components!.includes(name)),
+      [],
+    )
+    assert.deepEqual([...controls.components!, ...excluded].sort(), [...components].sort())
+  })
+
+  it('reads what the numbered decisions recommend and whose reports they cite', () => {
+    let table = [
+      '| # | Part | Source | Recommendation and reason |',
+      '| --- | --- | --- | --- |',
+      '| 1 | Border \\| ring | [Input](input.md#findings), [Card](rows/245-batch.md#card) | **Keep** until decided. **Fix** the fill |',
+      '| 2 | Fix | [Guide](../../AGENTS.md#styling) | **Keep** the fix |',
+    ].join('\n')
+
+    assert.deepEqual(
+      [...readDecisions(table)],
+      [
+        [1, { fix: true, keep: true, cites: ['input', 'card'] }],
+        [2, { fix: false, keep: true, cites: [] }],
+      ],
+    )
+  })
+
+  it('prints no progress when a row settles a component with an open difference', () => {
+    withCopy((copy) => {
+      editRows(copy, 235, (rows) =>
+        rows.map((candidate) =>
+          candidate.name === 'aspect-ratio' ? { ...candidate, result: 'justified' } : candidate,
+        ),
+      )
+
+      let run = runIn(copy, ['--table'])
+
+      assert.equal(run.code, 1)
+      assert.equal(run.out, '')
+      assert.match(
+        run.err,
+        /aspect-ratio: a justified row has no outstanding differences, but these are open: [^\n]*39 in #1482/,
+      )
+    })
+  })
+
+  it('lists what each component waits for and what each finding still holds back', () => {
+    withCopy((copy) => {
+      writeFileSync(
+        join(copy, 'resolved', '1482.json'),
+        JSON.stringify({
+          rows: [
+            {
+              finding: 39,
+              components: ['accordion'],
+              outcome: 'fixed',
+              summary: 'The frames match.',
+              evidence: ['accordion.md'],
+              fix: [issue],
+            },
+          ],
+        }),
+      )
+
+      let table = runIn(copy, ['--table']).out
+
+      let line = (start: string) => table.split('\n').find((text) => text.startsWith(start))!
+      assert.ok(!line('| 1 | Accordion |').includes('issues/1482)'))
+      assert.ok(line('| 2 | Alert |').includes('[#1482](https://github.com/janhesters/remixcn/issues/1482) (39)'))
+      assert.match(line('| 39 | Preview frame |'), /\| 1 of 66 \(fixed: \[accordion\.md\]/)
     })
   })
 

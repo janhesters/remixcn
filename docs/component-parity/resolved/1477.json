@@ -1,0 +1,19 @@
+{
+  "rows": [
+    {
+      "finding": 61,
+      "components": [
+        "slider"
+      ],
+      "outcome": "fixed",
+      "summary": "A dragged thumb pushes its neighbor. Every measured drag gives shadcn's values at both widths.",
+      "evidence": [
+        "slider.md#what-the-fix-changed",
+        "evidence/slider/interactions.json"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/issues/246"
+      ]
+    }
+  ]
+}

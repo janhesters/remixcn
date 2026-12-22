@@ -1,0 +1,29 @@
+{
+  "rows": [
+    {
+      "finding": 67,
+      "components": [
+        "alert-dialog"
+      ],
+      "outcome": "fixed",
+      "summary": "The action is a plain button, as shadcn's is, and the app closes the dialog.",
+      "evidence": [
+        "alert-dialog.md#findings"
+      ],
+      "fix": [
+        "https://github.com/janhesters/remixcn/issues/909"
+      ]
+    },
+    {
+      "finding": 140,
+      "components": [
+        "sidebar"
+      ],
+      "outcome": "kept",
+      "summary": "The trigger draws Lucide's icon at the pinned version, and shadcn's site a newer drawing of the same icon.",
+      "evidence": [
+        "../block-parity/sidebar-15.md#differences-that-remain"
+      ]
+    }
+  ]
+}

@@ -71,8 +71,8 @@
     },
     {
       "name": "aspect-ratio",
-      "result": "justified",
-      "summary": "On a Pages build after #232 landed, the page leads with shadcn's 16:9 photo and shows Square, Portrait and RTL at shadcn's sizes and radius, and the full-width preview fills its panel at both window sizes. RTL's photo has Arabic alt text, so a screen reader reads it in the figure's language. The #410 sweep found only differences kept on purpose at rest: No difference beyond the recorded RTL alt text.",
+      "result": "pending",
+      "summary": "On a Pages build after #232 landed, the page leads with shadcn's 16:9 photo and shows Square, Portrait and RTL at shadcn's sizes and radius, and the full-width preview fills its panel at both window sizes. RTL's photo has Arabic alt text, so a screen reader reads it in the figure's language. The #410 sweep found only differences kept on purpose at rest: No difference beyond the recorded RTL alt text. The docs page's frame, text size and language controls still differ, so the row waits for them.",
       "evidence": [
         "aspect-ratio.md",
         "evidence/aspect-ratio/after/summary.md",
@@ -82,6 +82,11 @@
         "sweep-410.md#aspect-ratio",
         "evidence/sweep-410/aspect-ratio/summary.md",
         "evidence/sweep-410/aspect-ratio/capture.json"
+      ],
+      "findings": [
+        "https://github.com/janhesters/remixcn/issues/1482",
+        "https://github.com/janhesters/remixcn/issues/1517",
+        "https://github.com/janhesters/remixcn/issues/1518"
       ],
       "fix": [
         "https://github.com/janhesters/remixcn/issues/235"
