@@ -323,7 +323,8 @@ export function GetCodeDialog(handle: Handle<GetCodeDialogProps>) {
     let iconsNote = (
       <p data-get-code-icons="" mix={field.description()}>
         @remixcn/{output.icons} draws every component's icons in the preset's library: it replaces icons.tsx. A later
-        add of a component asks before it replaces icons.tsx with RemixCN's own icons: answer no to keep the preset's.
+        add of a component asks before it replaces icons.tsx with RemixCN's default icons: answer no to keep the
+        preset's.
       </p>
     )
 

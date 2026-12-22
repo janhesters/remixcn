@@ -49,8 +49,8 @@
 // and over its 10MB limit, Canvas 01 in the editor on both
 // screens in both themes and alone at its grid's width, a component canvas and a block
 // canvas, the editor at 320px with text at 200%, Get Code's tabs on both screens
-// in both themes and a copy the clipboard answers after another package manager
-// shows, and a link that names only the Stone base gray. The installation guide's setup,
+// in both themes, its note on the preset's icons on both screens, and a copy the
+// clipboard answers after another package manager shows, and a link that names only the Stone base gray. The installation guide's setup,
 // Dialog's Installation and its Manual panel with a file open show on both
 // screens in both themes, and Dialog's without JavaScript. It builds the site
 // into dist/site first and reads it back as GitHub Pages would serve it. Run
@@ -706,6 +706,27 @@ const createShots: Shot[] = [
         })
       }
       if (tab === 'New Project') await dialog.getByRole('button', { name: 'Copy Commands', exact: true }).click()
+      await page.waitForTimeout(400)
+    },
+  })),
+  // The note below New Project's commands, which says what a later add does to the preset's icons.
+  ...(
+    [
+      ['desktop', 'light'],
+      ['narrow', 'dark'],
+    ] as const
+  ).map(([screen, colorScheme]): Shot => ({
+    name: `create-get-code-icons-note-${screen}-${colorScheme}`,
+    path: createShared,
+    width: screen === 'desktop' ? desktop : narrow,
+    height: 800,
+    colorScheme,
+    async prepare(page) {
+      await startEditor(page)
+      await page.locator('[data-docs-header]').getByRole('button', { name: 'Get Code' }).click()
+      let panel = page.getByRole('dialog', { name: 'Get Code' }).getByRole('tabpanel', { name: 'New Project' })
+      let note = panel.locator('[data-get-code-icons]')
+      await note.evaluate((element) => element.scrollIntoView({ block: 'center' }))
       await page.waitForTimeout(400)
     },
   })),
