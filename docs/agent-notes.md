@@ -265,14 +265,18 @@ Long-lived PRs (remixcn #51, 2026-10-30): while it waited, main added the same i
 
 ## Registry json hand formatted
 
-_remixcn's registry.json keeps compact one-line arrays; rewriting it with json.dumps churns every item, so insert items as text_
+_remixcn's item files, registry/items/<name>.json, keep compact one-line arrays; rewriting one with json.dumps expands them, so edit item files as text_
 
-`registry.json` in remixcn is hand-formatted: `registryDependencies` and `files` sit on one line each (`[{ "path": … }]`). Prettier accepts both that and fully expanded JSON, so `bun run check:format` won't catch a reformat. Loading it with Python's `json.load` and writing it back with `json.dumps(indent=2)` expanded all 25 items and made the PR's diff huge, and it conflicted with every other PR adding items (#27, 2026-10-30).
+Each shipping item has its own source file, `registry/items/<name>.json`, named after it. `registry/manifest.json` holds only the common header (`$schema`, `name` and `homepage`), and the build generates `dist/r/registry.json` from both, so never edit that one by hand.
 
-`registry/catalog.json` is the opposite: it already is `json.dumps(indent=2)` style, so a load-and-dump edit there leaves a clean diff.
+The item files are hand-formatted: `registryDependencies` mostly sits on one line, and so does each entry of `files` (`{ "path": … }`). `.prettierignore` skips `*.json`, so `bun run check:format` won't catch a reformat.
 
-**Why:** a whole-file reformat hides the real change in review and turns every rebase into a conflict.
-**How to apply:** add registry items by inserting text blocks in main's compact style after the right neighbor, then check `git diff --stat origin/main -- registry.json` shows only your lines. Related: [Rebuild commits before rebasing](#rebuild-commits-before-rebasing).
+History: until #1275, all items sat in one root `registry.json`, which is gone. Loading it with Python's `json.load` and writing it back with `json.dumps(indent=2)` expanded all 25 items it held then and made the PR's diff huge, and it conflicted with every other PR adding items (#27, 2026-10-30). The same rewrite still expands every item file.
+
+`registry/catalog.json` is mostly in `json.dumps(indent=2)` style, but some of its arrays are compact too, so a load-and-dump edit there also reformats lines you didn't mean to change.
+
+**Why:** a whole-file reformat hides the real change in review and invites conflicts on rebase.
+**How to apply:** add an item as a new `registry/items/<name>.json` in the compact style of a similar item, such as `registry/items/button.json`, and change an existing one by editing only its lines as text. Once committed, check `git diff origin/main...HEAD -- registry/items/` shows only the lines you meant to change. Related: [Rebuild commits before rebasing](#rebuild-commits-before-rebasing).
 
 <a id="remix-3-rendering-gotchas"></a>
 
@@ -309,7 +313,7 @@ Added in review round 1 of PR #46:
 - PM decision on #9: interactive parts use the shared `registry/lib/composite.ts` helpers (`rovingFocus`), extended there if needed. A local focus engine gets no exception.
 
 **Why:** these drove the "plain components + app island" design and several test fixes; later batches (Tabs, Accordion, Select…) will hit the same walls.
-**How to apply:** check these before choosing clientEntry boundaries or ARIA rendering in a new RemixCN component; see `docs/controls.md` in the repo. Related: [Webkit not runnable locally](#webkit-not-runnable-locally).
+**How to apply:** check these before choosing clientEntry boundaries or ARIA rendering in a new RemixCN component; see `docs/components/controls.md` in the repo. Related: [Webkit not runnable locally](#webkit-not-runnable-locally).
 
 Added while porting Slider (PR #48, ticket #10):
 
