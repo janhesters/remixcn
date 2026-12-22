@@ -53,18 +53,19 @@ export const page: DocsPage = {
       </Section>
       <Section {...sections.props}>
         <P>
-          A part takes the props of the native element it renders, such as <Code>{"Props<'button'>"}</Code>, and adds
-          its own. Its API table on the component page says which element, which props it adds, and which it keeps for
-          itself. Attributes go through to the element: <Code>id</Code>, <Code>name</Code>, <Code>aria-*</Code>,{' '}
-          <Code>data-*</Code> and <Code>form</Code> work as on the element. Use HTML's names: <Code>for</Code> on a
-          label and <Code>class</Code>, as Remix does.
+          You write the native element, so its attributes are HTML's and Remix's own: <Code>id</Code>, <Code>name</Code>
+          , <Code>aria-*</Code>, <Code>data-*</Code> and <Code>form</Code> go on it as usual, with <Code>for</Code> on a
+          label and <Code>class</Code>. A mixin takes its own options, such as{' '}
+          <Code>{"button({ variant: 'outline' })"}</Code>, and adds only what its role needs. A Context takes the state
+          its parts share, and a component that builds its elements from data, such as Calendar, takes props. The API
+          tables on each component page list them all.
         </P>
       </Section>
       <Section {...sections.mix}>
         <P>
-          Each part forwards <Code>mix</Code> to its element, so the mixins of <Code>remix/component</Code> reach it:{' '}
-          <Code>css()</Code> for styles, <Code>on()</Code> for events and <Code>ref()</Code> for the element itself.
-          Pass one or a list.
+          Your element takes one mixin or a list in <Code>mix</Code>, so RemixCN's mixins stack with those of{' '}
+          <Code>remix/component</Code>: <Code>css()</Code> for styles, <Code>on()</Code> for events and{' '}
+          <Code>ref()</Code> for the element itself.
         </P>
         <Snippet
           title="TSX"
@@ -161,14 +162,19 @@ import { marker } from '#remixcn/ui/marker.tsx'
           <Code>onToggleGroupChange((event) =&gt; …)</Code>, and read <Code>event.value</Code>. Most are cancelable:{' '}
           <Code>event.preventDefault()</Code> keeps the current state. They take the place of shadcn's{' '}
           <Code>onValueChange</Code>. A component that builds its elements from data, such as Calendar, dispatches them
-          from its root, so you listen in its <Code>mix</Code> with <Code>onCalendarChange()</Code>. Parts that run only
-          inside your client entry, such as Dropdown Menu and Menubar, may also take Base UI's callbacks, such as{' '}
-          <Code>onValueChange</Code> and <Code>onOpenChange</Code>. Each component page lists its events, callbacks and
-          their fields.
+          from its root, so you listen in its <Code>mix</Code> with <Code>onCalendarChange()</Code>.
         </P>
         <P>
-          Without a value prop, a part keeps its own state from <Code>defaultValue</Code>, <Code>defaultChecked</Code>{' '}
-          or <Code>defaultOpen</Code>, and the event still tells you about each change.
+          Dropdown Menu, Context Menu and Menubar do the same: <Code>onMenuOpenChange()</Code> on a menu's content hears
+          it open or close, <Code>onMenuValueChange()</Code> a radio choice, <Code>onMenuCheckedChange()</Code> a
+          checkbox item and <Code>onMenuSelect()</Code> a chosen item. Each component page lists its events and their
+          fields.
+        </P>
+        <P>
+          Without a controlled value, the Context or mixin that owns the state keeps it: a Context starts from its{' '}
+          <Code>defaultValue</Code> or <Code>defaultOpen</Code>, <Code>menu.checkboxItem()</Code> from its{' '}
+          <Code>defaultChecked</Code> option and <Code>toggle()</Code> from <Code>defaultPressed</Code>. The event still
+          tells you about each change.
         </P>
       </Section>
       <Section {...sections.navigation}>
@@ -315,8 +321,7 @@ export const PanelShell = clientEntry(
         />
         <List>
           <li>
-            Parts that take your mixins or callback functions, or plain compound parts whose non-entry children share
-            live updates, stay plain components rather than entries themselves. Put them in a component of yours that
+            Mixins and Contexts run inside an entry and aren't entries themselves. Put them in a component of yours that
             you mark with <Code>clientEntry(...)</Code>, as every example on these pages does.
           </li>
           <li>

@@ -75,7 +75,7 @@ import { DatePickerBasic, DatePickerInput } from '#remixcn/components/date-picke
   ),
   replaces: [
     ['date-fns', '`registry/lib/civil-date.ts`, and `Intl` in the user’s locale for the words.'],
-    ['lucide-react', 'The icons RemixCN draws itself in `registry/lib/icons.tsx`.'],
+    ['lucide-react', 'Lucide’s icons as inline SVG in `registry/lib/icons.tsx`.'],
   ],
   related: ['calendar', 'popover', 'input-group', 'field'],
 })
