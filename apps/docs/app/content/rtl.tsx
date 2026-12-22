@@ -166,12 +166,12 @@ export const page: DocsPage = {
         </P>
         <P>
           Text and layout mirror, but an icon doesn't. Mirror an icon that points onward, such as a chevron, with{' '}
-          <Code>mirrorInRtl</Code> from the shared styles, as Dropdown Menu's submenu chevrons do. Breadcrumb's
-          separators and Pagination's arrows draw theirs with <Code>indicator()</Code>, which turns them for you.{' '}
-          <Code>mirrorInRtl</Code> comes with the shared styles, and the chevron with the icons. A component that uses
-          them installs them for you; to use them on their own, set your app up for shadcn's CLI as the{' '}
-          <A to="docs/installation/#shadcn">Installation</A> guide shows, or copy the files by hand as its manual steps
-          say, and add them:
+          <Code>mirrorInRtl</Code> from the shared styles, as Carousel's arrows do. Breadcrumb's separators,
+          Pagination's arrows and Dropdown Menu's submenu chevrons draw theirs with <Code>indicator()</Code>, which
+          turns them for you. <Code>mirrorInRtl</Code> comes with the shared styles, and the chevron with the icons. A
+          component that uses them installs them for you; to use them on their own, set your app up for shadcn's CLI as
+          the <A to="docs/installation/#shadcn">Installation</A> guide shows, or copy the files by hand as its manual
+          steps say, and add them:
         </P>
         <Snippet
           title={snippets.helpers.file}
@@ -193,15 +193,21 @@ export const page: DocsPage = {
         <P>
           In the browser, such as in an event handler that maps arrow keys to onward and back,{' '}
           <Code>directionOf(element)</Code> returns the direction an element takes from its own <Code>dir</Code> or the
-          nearest one above it. Add it with the Direction component, which brings the shared styles it comes from:
+          nearest one above it. Add it with the <Code>direction</Code> item, which brings the shared styles it comes
+          from:
         </P>
         <Snippet title={snippets.install.file} code={snippets.install.code} label="the Direction install command" />
       </Section>
       <Section {...sections.overlays}>
         <P>
-          Popovers, tooltips, menus, selects and dialogs stay where you render them in the document and show in the
-          browser's top layer, so they take the direction of the section you render them in. Nothing else is needed.
-          RemixCN's tests check these in right-to-left text:
+          Menus, and popups and dialogs without a <Code>Portal</Code>, stay where you render them in the document. A
+          popover, tooltip, hover card, select, combobox or navigation menu panel inside its <Code>Portal</Code> moves
+          once its script runs: to the end of the page, or of the dialog, popover, form or element marked with{' '}
+          <Code>data-portal-container</Code> around its trigger. It keeps the trigger's direction and language. A dialog
+          inside <Code>dialog.Portal</Code>, modal or not, moves the same way and keeps those of the place you render it
+          in. A popup or dialog opened, focused or edited before the script ran stays in place. So each takes the
+          direction of the section you render it in. Nothing else is needed. RemixCN's tests check these in
+          right-to-left text:
         </P>
         <List>
           <li>A Popover aligned to its trigger's start lines up with the trigger's right edge.</li>

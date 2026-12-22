@@ -152,7 +152,7 @@ export const Invoices = clientEntry(
       '@tanstack/react-table',
       'The state object and the pure functions of the recipe, rendered with Table and its neighbors.',
     ],
-    ['lucide-react', 'The icons RemixCN draws itself in `registry/lib/icons.tsx`.'],
+    ['lucide-react', 'Lucide’s icons as inline SVG in `registry/lib/icons.tsx`, and two sort arrows of its own.'],
   ],
   related: ['table', 'pagination', 'checkbox', 'dropdown-menu'],
 })
