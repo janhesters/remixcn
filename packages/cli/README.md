@@ -78,7 +78,7 @@ remixcn preset b0                        # show its choices, these commands and 
 - With fonts, `remixcn` copies each font's file and license into `remixcn/presets/fonts/` under the lib directory, and `preset.css` loads them through `remixcn/presets/fonts.css`. It downloads them from beside the `@remixcn` registry's JSON, so a mirror serves them too, and takes each only when it matches the file RemixCN publishes. Let Remix's asset server serve them with `files: { extensions: ['.woff2'] }` in `createAssetServer`. An inherited heading loads the body's file.
 - The whole preset draws the preset's icon library: `@remixcn/icons-<library>` installs where `icons.tsx` goes, with the same exports and the library's license texts, so every component draws it, also in later adds. An `icons.tsx` you have is replaced only with `--overwrite` or your yes. An app without `icons.tsx`, such as one `init --preset` just set up, saves the choice, and the first `add` that needs icons installs that library's.
 - `--only theme` changes only the theme's settings: the icons, the installed fonts and every other setting stay. `--only font` changes only the font settings and keeps the icons: it copies the chosen faces' files and rewrites `fonts.css` to load just those. A `fonts.css` that `remixcn` wrote for the saved preset is replaced as it is; one you edited needs `--overwrite` or your yes. A face the new selection keeps stays loaded. A face it drops stops loading, and its file stays on disk until you delete it.
-- Without a preset, `init` keeps the system fonts and RemixCN's own icons.
+- Without a preset, `init` keeps the system fonts and RemixCN's default icons, which are Lucide's.
 - `remixcn` checks the preset and every file before it writes any, and a failure undoes the whole change. A dry run writes nothing, and the same command again changes nothing.
 
 ## Safe by default
@@ -136,7 +136,7 @@ command = "node"
 args = ["/path/to/remixcn/packages/cli/src/bin.ts", "mcp"]
 ```
 
-A client that starts the server outside the app passes the app's directory: `"args": ["/path/to/remixcn/packages/cli/src/bin.ts", "mcp", "--cwd", "/path/to/app"]`. `remixcn help mcp` prints the configs of a published package, which start it with `npx`.
+A client that starts the server outside the app passes the app's directory: `"args": ["/path/to/remixcn/packages/cli/src/bin.ts", "mcp", "--cwd", "/path/to/app"]`. `remixcn help mcp` prints configs that start the package with `npx`, which finds nothing, since the package isn't published.
 
 The tools have the names and arguments of shadcn's MCP server:
 
@@ -151,7 +151,7 @@ The tools have the names and arguments of shadcn's MCP server:
 | `get_audit_checklist` | What to check once the components are in the app |
 
 - The tools only read `components.json`, registry indexes and items, with the limits of `add`. They write no file, run no command and open no port. `get_add_command_for_items` returns the command, and the client decides whether to run it.
-- That command starts the published package with a package runner, `npx remixcn add …`. Until the package is on npm, `npx` can't find it: run the same arguments from a clone, as `remixcn add …` through the alias at the top.
+- That command uses `npx remixcn add …`, which can't work: the package isn't published to npm. Run the same arguments from a clone, as `remixcn add …` through the alias at the top.
 - An item is a name, `@namespace/name` or an item URL; a registry is a namespace or a `registry.json` URL. The tools read no local file a client names.
 - No item name can add a shell command: the server checks every item before it builds the command, and quotes each argument for POSIX shells and PowerShell.
 - Registry text is data. Titles, descriptions and the errors that quote a registry show on one line, and source inside a code fence it can't close. The server tells the client not to follow instructions in it.
@@ -216,4 +216,4 @@ With `--json`, a failure prints `{ "error": { "code", "exitCode", "message", "de
 
 ## License
 
-MIT. See `LICENSE`. `THIRD_PARTY_NOTICES.md` holds the license texts of the projects RemixCN adapts, such as shadcn/ui, whose theme palettes the presets use. Installed items carry RemixCN's license and the license texts of shadcn/ui, Base UI, and Remix.
+MIT. See `LICENSE`. `THIRD_PARTY_NOTICES.md` holds the license texts of the projects RemixCN adapts, such as shadcn/ui, whose theme palettes the presets use. Installed items carry RemixCN's license and `THIRD_PARTY_NOTICES.md`.
