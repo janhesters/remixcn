@@ -23,6 +23,7 @@ const targets: Array<[path: string, target: string, lands: string]> = [
   ['registry/ui/<file>', '@ui/<file>', 'aliases.ui, such as app/ui/public/components/ui/'],
   ['registry/lib/<file>', '@lib/<file>', 'aliases.lib, such as app/ui/public/lib/'],
   ['registry/examples/<file>', '@components/<file>', 'aliases.components, such as app/ui/public/components/'],
+  ['registry/blocks/<block>/<file>', '@components/blocks/<block>/<file>', 'app/ui/public/components/blocks/<block>/'],
   ['LICENSE, THIRD_PARTY_NOTICES.md', '@lib/remixcn/<file>', 'app/ui/public/lib/remixcn/'],
 ]
 
@@ -82,10 +83,10 @@ export const page: DocsPage = {
             others.
           </li>
           <li>
-            <strong>registry/catalog.json</strong> is RemixCN's own. Only the registry build reads it: a{' '}
-            <Code>namespace</Code>, a <Code>homepage</Code>, and <Code>entries</Code> and <Code>helpers</Code> with each
-            item's name, title, kind, source and target. The{' '}
-            <A to="docs/registry/examples/#catalog-json">walkthrough</A> shows one.
+            <strong>registry/catalog.json</strong> is RemixCN's own, and no shadcn tool reads it: a{' '}
+            <Code>namespace</Code>, a <Code>homepage</Code>, <Code>entries</Code> and <Code>helpers</Code> with each
+            item's name, title, kind, source and target, and, when a registry has them, <Code>patterns</Code> and{' '}
+            <Code>blocks</Code>. The <A to="docs/registry/examples/#catalog-json">walkthrough</A> shows one.
           </li>
           <li>
             <strong>components.json</strong> in the app follows{' '}
@@ -162,7 +163,8 @@ export const page: DocsPage = {
             the files at these paths.
           </li>
           <li>
-            One registry can't install two files at one target. Two registries can, such as two themes at{' '}
+            One registry can't install two files at one target, apart from RemixCN's icon library items, which replace
+            each other's <Code>icons.tsx</Code>. Two registries can, such as two themes at{' '}
             <Code>app/ui/public/lib/theme.css</Code>: the second install then meets a file that differs, as{' '}
             <A href="#overwrite">below</A>.
           </li>
@@ -200,9 +202,10 @@ export const page: DocsPage = {
         />
         <P>
           Give the build an output folder of its own. It replaces the whole folder, so every JSON file already in it
-          goes, also one the build didn't write. A folder that holds anything else, such as an HTML page or a subfolder,
-          stops the build with the <Code>CONFLICT</Code> error (exit code {exitCodes.CONFLICT}), and stays as it was.
-          The <A to="docs/registry/#build-a-registry">Registry guide</A> lists every check.
+          goes, also one the build didn't write. A folder that holds anything else, such as an HTML page or a folder
+          other than the build's own <Code>presets</Code>, stops the build with the <Code>CONFLICT</Code> error (exit
+          code {exitCodes.CONFLICT}), and stays as it was. The{' '}
+          <A to="docs/registry/#build-a-registry">Registry guide</A> lists every check.
         </P>
       </Section>
       <Section {...sections.resolution}>
