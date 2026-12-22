@@ -129,7 +129,7 @@ describe('metadata', () => {
     assert.ok(readme.includes(`over the line “${projectDescription}”`), 'the preview image names the line it shows')
     assert.equal(
       projectDescription,
-      'shadcn/ui for Remix: a Remix V3 component library of accessible Remix 3 UI components you copy and own, with a Remix 3 shadcn registry and MCP server.',
+      'shadcn/ui for Remix: a Remix V3 component library of accessible Remix 3 UI components you copy and own, from a Remix 3 shadcn registry.',
     )
   })
 

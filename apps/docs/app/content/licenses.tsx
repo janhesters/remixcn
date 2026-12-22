@@ -10,7 +10,7 @@ const sections = {
 export const page: DocsPage = {
   path: 'docs/licenses/',
   title: 'Licenses and credits',
-  summary: 'RemixCN is MIT licensed. It adapts shadcn/ui and Base UI and builds on Remix.',
+  summary: "RemixCN is MIT licensed. It adapts shadcn/ui, Base UI, input-otp and Lucide's icons, and builds on Remix.",
   seo: { title: 'RemixCN licenses and credits' },
   keywords: ['license', 'mit', 'credits', 'notices', 'shadcn', 'base ui', 'remix'],
   sections: Object.values(sections),
@@ -28,7 +28,10 @@ export const page: DocsPage = {
           RemixCN adapts <A href="https://github.com/shadcn-ui/ui">shadcn/ui</A> (MIT, Copyright (c) 2023 shadcn) and
           the accessible behavior of <A href="https://github.com/mui/base-ui">Base UI</A> (MIT, Copyright (c) 2019
           Material-UI SAS), and builds on <A href="https://github.com/remix-run/remix">Remix</A> (MIT, Copyright (c)
-          2025 Shopify Inc.).{' '}
+          2025 Shopify Inc.). Input OTP adapts <A href="https://github.com/guilhermerodz/input-otp">input-otp</A> (MIT,
+          Copyright (c) 2024 Guilherme Rodz), and the icons use{' '}
+          <A href="https://github.com/lucide-icons/lucide">Lucide</A>'s paths (ISC). The Create editor, presets and
+          Dashboard 01 also use the fonts and icon libraries the notices list.{' '}
           <A href="https://github.com/janhesters/remixcn/blob/main/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</A>{' '}
           holds their license texts, and{' '}
           <A href="https://github.com/janhesters/remixcn/blob/main/SOURCES.md">SOURCES.md</A> lists what comes from

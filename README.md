@@ -3,14 +3,14 @@
 # RemixCN
 
 **shadcn/ui components for Remix V3.**
-shadcn/ui for Remix: a Remix V3 component library of accessible Remix 3 UI components you copy and own, with a Remix 3 shadcn registry and MCP server.
+shadcn/ui for Remix: a Remix V3 component library of accessible Remix 3 UI components you copy and own, from a Remix 3 shadcn registry.
 
 [Website](https://remixcn.com/) · [Docs](https://remixcn.com/docs/) · [Components](https://remixcn.com/docs/components/) · [Blocks](https://remixcn.com/blocks/)
 
 <br />
 
 <a href="https://remixcn.com/">
-  <img alt="RemixCN's link preview: the title “RemixCN - shadcn components for Remix V3” in large white type on a dark background, over the line “shadcn/ui for Remix: a Remix V3 component library of accessible Remix 3 UI components you copy and own, with a Remix 3 shadcn registry and MCP server.”, with the RemixCN mark in the corner." src="https://remixcn.com/og/home.png" width="800">
+  <img alt="RemixCN's link preview: the title “RemixCN - shadcn components for Remix V3” in large white type on a dark background, over the line “shadcn/ui for Remix: a Remix V3 component library of accessible Remix 3 UI components you copy and own, from a Remix 3 shadcn registry.”, with the RemixCN mark in the corner." src="https://remixcn.com/og/home.png" width="800">
 </a>
 
 </div>
@@ -29,7 +29,7 @@ npx shadcn@latest add @remixcn/button
 
 The command works after a one-time Remix setup: shadcn's settings and RemixCN's aliases in `components.json`, the `#remixcn/` imports in `package.json`, and one change to `tsconfig.json`. You don't map the registry yourself: shadcn's registry directory lists `@remixcn`, and the CLI saves the mapping in `components.json`. The [Installation guide](https://remixcn.com/docs/installation/) shows each step, how to link the theme, and [how to map `@remixcn` by hand](https://remixcn.com/docs/installation/#map-registry) when the CLI doesn't know it.
 
-To read a component's source before you add it, print its registry item, which holds each file's source. The command finds `@remixcn/dialog` through the same `registries` mapping in `components.json` and leaves your project's files alone. When `npx` downloads shadcn's CLI to run it, npm can save the package in its own cache, outside your project:
+To read a component's source before you add it, print its registry item, which holds each file's source. The command finds `@remixcn/dialog` as `add` does, also before your app has a mapping, and leaves your project's files alone. When `npx` downloads shadcn's CLI to run it, npm can save the package in its own cache, outside your project:
 
 ```sh
 npx shadcn@latest view @remixcn/dialog
@@ -41,7 +41,7 @@ npx shadcn@latest view @remixcn/dialog
 2. **Remix is the only dependency.** Installed components import only `remix/component` and each other, so `remix` stays your one npm runtime dependency. No React, Tailwind or headless UI kit.
 3. **Accessible by default.** Components build on native elements, handle keyboard and focus, and support right-to-left text and forced colors. The theme meets WCAG 2.2 AA contrast, and the tests run axe-core in Chromium, Firefox and WebKit.
 4. **Close to shadcn/ui.** Components follow shadcn/ui's Base UI variant, with Base UI as the reference for behavior. Names, parts and variants match where Remix allows; some APIs differ.
-5. **Remix components, not React.** State lives in plain variables, and `handle.update()` renders again. Controls dispatch DOM events that you handle with `on()`, in place of React callback props. The [Remix components guide](https://remixcn.com/docs/remix-components/) explains the differences.
+5. **Remix components, not React.** State lives in plain variables, and `handle.update()` renders again. Native controls keep their DOM events, which you handle with `on()`, and widgets dispatch typed ones with a mixin of their own, such as `onTabsChange()`, in place of React callback props. The [Remix components guide](https://remixcn.com/docs/remix-components/) explains the differences.
 
 ## What's inside
 

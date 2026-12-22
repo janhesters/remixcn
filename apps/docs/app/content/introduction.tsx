@@ -26,7 +26,7 @@ export const page: DocsPage = {
   seo: {
     title: 'RemixCN docs: shadcn/ui for Remix',
     description:
-      "Get started with RemixCN, shadcn components for Remix V3: Remix 3 UI components you copy into your app, a Remix 3 shadcn registry you install from with shadcn's CLI and MCP server.",
+      "Get started with RemixCN, shadcn components for Remix V3: Remix 3 UI components you copy into your app, a Remix 3 shadcn registry you install from with shadcn's CLI.",
   },
   keywords: ['getting started', 'overview', 'source', 'copy', 'own', 'updates', 'principles'],
   sections: Object.values(sections),
@@ -87,8 +87,8 @@ export const page: DocsPage = {
         <List ordered>
           <li>
             Set up your app's root once, as the <A to="docs/installation/#shadcn">installation guide</A> shows: shadcn's{' '}
-            <Code>components.json</Code> with the <Code>@remixcn</Code> registry, the import aliases and{' '}
-            <Code>tsconfig.json</Code>.
+            <Code>components.json</Code> with RemixCN's aliases, the <Code>#remixcn/</Code> imports in{' '}
+            <Code>package.json</Code> and <Code>tsconfig.json</Code>.
           </li>
           <li>shadcn's CLI copies a component and everything it imports, the theme and license texts too:</li>
         </List>
@@ -100,7 +100,7 @@ export const page: DocsPage = {
           <li>
             A Remix 3 app, such as one from <Code>npx remix new</Code>. RemixCN is tested with <Code>remix@3.5.0</Code>.
           </li>
-          <li>Node 24.3 or later to run the command line.</li>
+          <li>Node 24.3 or later, which Remix 3.5 needs.</li>
           <li>Nothing else: the components add no npm package.</li>
         </List>
       </Section>
@@ -152,7 +152,8 @@ export const page: DocsPage = {
           <P>
             RemixCN is a Remix V3 component library: shadcn/ui's components, ported to Remix 3 as source you copy into
             your app and own. It comes with a registry in shadcn's format, so shadcn's CLI copies a component with every
-            file it imports, and shadcn's MCP server lets AI clients find and add components.
+            file it imports, and shadcn's optional MCP server lets AI clients find components and get the command that
+            adds them.
           </P>
         </Question>
         <Question question={faq.frameworks}>
@@ -169,14 +170,15 @@ export const page: DocsPage = {
             styles. RemixCN ports that catalog to Remix 3. It keeps shadcn's component names, parts, examples and theme
             tokens, and rebuilds Base UI's behavior on Remix's components, events and <Code>css()</Code> styles, so it
             adds no React, Base UI or Tailwind to your app. shadcn doesn't make RemixCN. Its registry uses shadcn's
-            format, so shadcn's CLI and MCP server install RemixCN items too.
+            format, so shadcn's CLI installs RemixCN items too.
           </P>
         </Question>
         <Question question={faq.license}>
           <P>
-            The MIT license, as are shadcn/ui, Base UI and Remix, whose code RemixCN adapts. The license texts install
-            beside the files, whether shadcn's CLI copies them or you do. A file you copy by hand keeps its license
-            header; shadcn's CLI leaves the header out. The <A to="docs/licenses/">Licenses</A> page has the full texts.
+            The MIT license. RemixCN adapts shadcn/ui, Base UI and input-otp, which are MIT licensed too, and Lucide's
+            icons (ISC), and builds on Remix. The license texts install beside the files, whether shadcn's CLI copies
+            them or you do. A file you copy by hand keeps its license header; shadcn's CLI leaves the header out. The{' '}
+            <A to="docs/licenses/">Licenses</A> page links the full texts.
           </P>
         </Question>
       </Section>
