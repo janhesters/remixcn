@@ -45,7 +45,7 @@
 // choice, a picker opened by touch on a phone, the item search, Open Preset
 // refusing a code, the reset's confirmation, the menu with single-key
 // shortcuts on and off, the style sample's Read the docs link focused from
-// the keyboard in both themes, Canvas 02's File Upload card with files within
+// the keyboard in both themes, its card footer under light Lime and Yellow, Canvas 02's File Upload card with files within
 // and over its 10MB limit, Canvas 01 in the editor on both
 // screens in both themes and alone at its grid's width, a component canvas and a block
 // canvas, the editor at 320px with text at 200%, Get Code's tabs on both screens
@@ -531,6 +531,20 @@ const createShots: Shot[] = [
         if (link !== document.activeElement) throw new Error('Tab left Read the docs unfocused')
       })
     },
+  })),
+  // The card footer's link under Taupe with Lime and with Yellow, the palettes nearest the contrast limit (#1421).
+  ...(
+    [
+      ['lime', 'b3Qxvc0fI'],
+      ['yellow', 'b6FBSt3AW'],
+    ] as const
+  ).map(([theme, preset]): Shot => ({
+    name: `create-sample-footer-${theme}-desktop-light`,
+    path: `${create}?preset=${preset}`,
+    width: desktop,
+    height: 800,
+    colorScheme: 'light',
+    prepare: startEditorWithFonts,
   })),
   {
     name: 'create-canvas-button-desktop-light',
