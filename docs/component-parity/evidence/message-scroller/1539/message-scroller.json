@@ -1,0 +1,1650 @@
+{
+ "captured": "2026-12-23T17:02:19.572Z in Chromium 156.0.8078.4, headless",
+ "reference": {
+  "nova": "https://ui.shadcn.com/preview/base/message-scroller-example?preset=b0",
+  "docs": "https://ui.shadcn.com/docs/components/base/message-scroller"
+ },
+ "builds": {
+  "shadcn": [
+   "dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2"
+  ],
+  "before": "fd40eca29",
+  "after": "bae1ba451"
+ },
+ "nova": {
+  "Card: radius": {
+   "desktop light": {
+    "before": "14px",
+    "after": "14px",
+    "shadcn": "14px"
+   },
+   "desktop dark": {
+    "shadcn": "14px",
+    "before": "14px",
+    "after": "14px"
+   },
+   "mobile light": {
+    "before": "14px",
+    "after": "14px",
+    "shadcn": "14px"
+   },
+   "mobile dark": {
+    "before": "14px",
+    "shadcn": "14px",
+    "after": "14px"
+   }
+  },
+  "Card: fill": {
+   "desktop light": {
+    "before": "rgb(255, 255, 255)",
+    "after": "rgb(255, 255, 255)",
+    "shadcn": "rgb(255, 255, 255)"
+   },
+   "desktop dark": {
+    "shadcn": "rgb(23, 23, 23)",
+    "before": "rgb(23, 23, 23)",
+    "after": "rgb(23, 23, 23)"
+   },
+   "mobile light": {
+    "before": "rgb(255, 255, 255)",
+    "after": "rgb(255, 255, 255)",
+    "shadcn": "rgb(255, 255, 255)"
+   },
+   "mobile dark": {
+    "before": "rgb(23, 23, 23)",
+    "shadcn": "rgb(23, 23, 23)",
+    "after": "rgb(23, 23, 23)"
+   }
+  },
+  "Transcript: gap": {
+   "desktop light": {
+    "before": "32px",
+    "after": "24px",
+    "shadcn": "24px"
+   },
+   "desktop dark": {
+    "shadcn": "24px",
+    "before": "32px",
+    "after": "24px"
+   },
+   "mobile light": {
+    "before": "32px",
+    "after": "24px",
+    "shadcn": "24px"
+   },
+   "mobile dark": {
+    "before": "32px",
+    "shadcn": "24px",
+    "after": "24px"
+   }
+  },
+  "Transcript: padding": {
+   "desktop light": {
+    "before": "16px",
+    "after": "16px",
+    "shadcn": "16px"
+   },
+   "desktop dark": {
+    "shadcn": "16px",
+    "before": "16px",
+    "after": "16px"
+   },
+   "mobile light": {
+    "before": "16px",
+    "after": "16px",
+    "shadcn": "16px"
+   },
+   "mobile dark": {
+    "before": "16px",
+    "shadcn": "16px",
+    "after": "16px"
+   }
+  },
+  "Jump button: size": {
+   "desktop light": {
+    "before": "28 × 28",
+    "after": "28 × 28",
+    "shadcn": "28 × 28"
+   },
+   "desktop dark": {
+    "shadcn": "28 × 28",
+    "before": "28 × 28",
+    "after": "28 × 28"
+   },
+   "mobile light": {
+    "before": "28 × 28",
+    "after": "28 × 28",
+    "shadcn": "28 × 28"
+   },
+   "mobile dark": {
+    "before": "28 × 28",
+    "shadcn": "28 × 28",
+    "after": "28 × 28"
+   }
+  },
+  "Jump button: radius": {
+   "desktop light": {
+    "before": "8px",
+    "after": "8px",
+    "shadcn": "8px"
+   },
+   "desktop dark": {
+    "shadcn": "8px",
+    "before": "8px",
+    "after": "8px"
+   },
+   "mobile light": {
+    "before": "8px",
+    "after": "8px",
+    "shadcn": "8px"
+   },
+   "mobile dark": {
+    "before": "8px",
+    "shadcn": "8px",
+    "after": "8px"
+   }
+  },
+  "Jump button: border": {
+   "desktop light": {
+    "before": "1px rgb(229, 229, 229)",
+    "after": "1px rgb(229, 229, 229)",
+    "shadcn": "1px rgb(229, 229, 229)"
+   },
+   "desktop dark": {
+    "shadcn": "1px rgb(245, 255, 255) at 10%",
+    "before": "1px rgb(245, 255, 255) at 10%",
+    "after": "1px rgb(245, 255, 255) at 10%"
+   },
+   "mobile light": {
+    "before": "1px rgb(229, 229, 229)",
+    "after": "1px rgb(229, 229, 229)",
+    "shadcn": "1px rgb(229, 229, 229)"
+   },
+   "mobile dark": {
+    "before": "1px rgb(245, 255, 255) at 10%",
+    "shadcn": "1px rgb(245, 255, 255) at 10%",
+    "after": "1px rgb(245, 255, 255) at 10%"
+   }
+  },
+  "Jump button: fill": {
+   "desktop light": {
+    "before": "rgb(255, 255, 255)",
+    "after": "rgb(255, 255, 255)",
+    "shadcn": "rgb(255, 255, 255)"
+   },
+   "desktop dark": {
+    "shadcn": "rgb(10, 10, 10)",
+    "before": "rgb(10, 10, 10)",
+    "after": "rgb(10, 10, 10)"
+   },
+   "mobile light": {
+    "before": "rgb(255, 255, 255)",
+    "after": "rgb(255, 255, 255)",
+    "shadcn": "rgb(255, 255, 255)"
+   },
+   "mobile dark": {
+    "before": "rgb(10, 10, 10)",
+    "shadcn": "rgb(10, 10, 10)",
+    "after": "rgb(10, 10, 10)"
+   }
+  },
+  "Jump button: shadow": {
+   "desktop light": {
+    "before": "none",
+    "after": "none",
+    "shadcn": "none"
+   },
+   "desktop dark": {
+    "shadcn": "none",
+    "before": "none",
+    "after": "none"
+   },
+   "mobile light": {
+    "before": "none",
+    "after": "none",
+    "shadcn": "none"
+   },
+   "mobile dark": {
+    "before": "none",
+    "shadcn": "none",
+    "after": "none"
+   }
+  },
+  "Jump button: cursor": {
+   "desktop light": {
+    "before": "default",
+    "after": "default",
+    "shadcn": "default"
+   },
+   "desktop dark": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   },
+   "mobile light": {
+    "before": "default",
+    "after": "default",
+    "shadcn": "default"
+   },
+   "mobile dark": {
+    "before": "default",
+    "shadcn": "default",
+    "after": "default"
+   }
+  },
+  "Card footer: padding": {
+   "desktop light": {
+    "before": "16px",
+    "after": "16px",
+    "shadcn": "16px"
+   },
+   "desktop dark": {
+    "shadcn": "16px",
+    "before": "16px",
+    "after": "16px"
+   },
+   "mobile light": {
+    "before": "16px",
+    "after": "16px",
+    "shadcn": "16px"
+   },
+   "mobile dark": {
+    "before": "16px",
+    "shadcn": "16px",
+    "after": "16px"
+   }
+  },
+  "Card footer: border": {
+   "desktop light": {
+    "before": "1px rgb(229, 229, 229)",
+    "after": "1px rgb(229, 229, 229)",
+    "shadcn": "1px rgb(229, 229, 229)"
+   },
+   "desktop dark": {
+    "shadcn": "1px rgb(245, 255, 255) at 10%",
+    "before": "1px rgb(245, 255, 255) at 10%",
+    "after": "1px rgb(245, 255, 255) at 10%"
+   },
+   "mobile light": {
+    "before": "1px rgb(229, 229, 229)",
+    "after": "1px rgb(229, 229, 229)",
+    "shadcn": "1px rgb(229, 229, 229)"
+   },
+   "mobile dark": {
+    "before": "1px rgb(245, 255, 255) at 10%",
+    "shadcn": "1px rgb(245, 255, 255) at 10%",
+    "after": "1px rgb(245, 255, 255) at 10%"
+   }
+  },
+  "Card footer: fill": {
+   "desktop light": {
+    "before": "rgb(245, 245, 245) at 50%",
+    "after": "rgb(245, 245, 245) at 50%",
+    "shadcn": "rgb(245, 245, 245) at 50%"
+   },
+   "desktop dark": {
+    "shadcn": "rgb(38, 38, 38) at 50%",
+    "before": "rgb(38, 38, 38) at 50%",
+    "after": "rgb(38, 38, 38) at 50%"
+   },
+   "mobile light": {
+    "before": "rgb(245, 245, 245) at 50%",
+    "after": "rgb(245, 245, 245) at 50%",
+    "shadcn": "rgb(245, 245, 245) at 50%"
+   },
+   "mobile dark": {
+    "before": "rgb(38, 38, 38) at 50%",
+    "shadcn": "rgb(38, 38, 38) at 50%",
+    "after": "rgb(38, 38, 38) at 50%"
+   }
+  },
+  "Composer: radius": {
+   "desktop light": {
+    "before": "10px",
+    "after": "10px",
+    "shadcn": "10px"
+   },
+   "desktop dark": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "mobile light": {
+    "before": "10px",
+    "after": "10px",
+    "shadcn": "10px"
+   },
+   "mobile dark": {
+    "before": "10px",
+    "shadcn": "10px",
+    "after": "10px"
+   }
+  },
+  "Composer: border": {
+   "desktop light": {
+    "before": "1px rgb(229, 229, 229)",
+    "after": "1px rgb(229, 229, 229)",
+    "shadcn": "1px rgb(229, 229, 229)"
+   },
+   "desktop dark": {
+    "shadcn": "1px rgb(255, 255, 255) at 15%",
+    "before": "1px rgb(255, 255, 255) at 15%",
+    "after": "1px rgb(255, 255, 255) at 15%"
+   },
+   "mobile light": {
+    "before": "1px rgb(229, 229, 229)",
+    "after": "1px rgb(229, 229, 229)",
+    "shadcn": "1px rgb(229, 229, 229)"
+   },
+   "mobile dark": {
+    "before": "1px rgb(255, 255, 255) at 15%",
+    "shadcn": "1px rgb(255, 255, 255) at 15%",
+    "after": "1px rgb(255, 255, 255) at 15%"
+   }
+  },
+  "Composer: fill": {
+   "desktop light": {
+    "before": "transparent",
+    "after": "transparent",
+    "shadcn": "transparent"
+   },
+   "desktop dark": {
+    "shadcn": "rgb(255, 255, 255) at 4%",
+    "before": "rgb(255, 255, 255) at 4%",
+    "after": "rgb(255, 255, 255) at 4%"
+   },
+   "mobile light": {
+    "before": "transparent",
+    "after": "transparent",
+    "shadcn": "transparent"
+   },
+   "mobile dark": {
+    "before": "rgb(255, 255, 255) at 4%",
+    "shadcn": "rgb(255, 255, 255) at 4%",
+    "after": "rgb(255, 255, 255) at 4%"
+   }
+  },
+  "Composer: shadow": {
+   "desktop light": {
+    "before": "rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
+    "after": "rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
+    "shadcn": "none"
+   },
+   "desktop dark": {
+    "shadcn": "none",
+    "before": "rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
+    "after": "rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
+   },
+   "mobile light": {
+    "before": "rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
+    "after": "rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
+    "shadcn": "none"
+   },
+   "mobile dark": {
+    "before": "rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
+    "shadcn": "none",
+    "after": "rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
+   }
+  },
+  "Composer addon: gap": {
+   "desktop light": {
+    "before": "8px",
+    "after": "8px",
+    "shadcn": "8px"
+   },
+   "desktop dark": {
+    "shadcn": "8px",
+    "before": "8px",
+    "after": "8px"
+   },
+   "mobile light": {
+    "before": "8px",
+    "after": "8px",
+    "shadcn": "8px"
+   },
+   "mobile dark": {
+    "before": "8px",
+    "shadcn": "8px",
+    "after": "8px"
+   }
+  },
+  "Send: size": {
+   "desktop light": {
+    "before": "32 × 32",
+    "after": "32 × 32",
+    "shadcn": "32 × 32"
+   },
+   "desktop dark": {
+    "shadcn": "32 × 32",
+    "before": "32 × 32",
+    "after": "32 × 32"
+   },
+   "mobile light": {
+    "before": "32 × 32",
+    "after": "32 × 32",
+    "shadcn": "32 × 32"
+   },
+   "mobile dark": {
+    "before": "32 × 32",
+    "shadcn": "32 × 32",
+    "after": "32 × 32"
+   }
+  },
+  "Send: radius": {
+   "desktop light": {
+    "before": "10px",
+    "after": "10px",
+    "shadcn": "10px"
+   },
+   "desktop dark": {
+    "shadcn": "10px",
+    "before": "10px",
+    "after": "10px"
+   },
+   "mobile light": {
+    "before": "10px",
+    "after": "10px",
+    "shadcn": "10px"
+   },
+   "mobile dark": {
+    "before": "10px",
+    "shadcn": "10px",
+    "after": "10px"
+   }
+  },
+  "Send: border": {
+   "desktop light": {
+    "before": "1px transparent",
+    "after": "1px transparent",
+    "shadcn": "1px transparent"
+   },
+   "desktop dark": {
+    "shadcn": "1px transparent",
+    "before": "1px transparent",
+    "after": "1px transparent"
+   },
+   "mobile light": {
+    "before": "1px transparent",
+    "after": "1px transparent",
+    "shadcn": "1px transparent"
+   },
+   "mobile dark": {
+    "before": "1px transparent",
+    "shadcn": "1px transparent",
+    "after": "1px transparent"
+   }
+  },
+  "Send: fill": {
+   "desktop light": {
+    "before": "rgb(23, 23, 23)",
+    "after": "rgb(23, 23, 23)",
+    "shadcn": "rgb(23, 23, 23)"
+   },
+   "desktop dark": {
+    "shadcn": "rgb(229, 229, 229)",
+    "before": "rgb(229, 229, 229)",
+    "after": "rgb(229, 229, 229)"
+   },
+   "mobile light": {
+    "before": "rgb(23, 23, 23)",
+    "after": "rgb(23, 23, 23)",
+    "shadcn": "rgb(23, 23, 23)"
+   },
+   "mobile dark": {
+    "before": "rgb(229, 229, 229)",
+    "shadcn": "rgb(229, 229, 229)",
+    "after": "rgb(229, 229, 229)"
+   }
+  },
+  "Send: color": {
+   "desktop light": {
+    "before": "rgb(250, 250, 250)",
+    "after": "rgb(250, 250, 250)",
+    "shadcn": "rgb(250, 250, 250)"
+   },
+   "desktop dark": {
+    "shadcn": "rgb(23, 23, 23)",
+    "before": "rgb(23, 23, 23)",
+    "after": "rgb(23, 23, 23)"
+   },
+   "mobile light": {
+    "before": "rgb(250, 250, 250)",
+    "after": "rgb(250, 250, 250)",
+    "shadcn": "rgb(250, 250, 250)"
+   },
+   "mobile dark": {
+    "before": "rgb(23, 23, 23)",
+    "shadcn": "rgb(23, 23, 23)",
+    "after": "rgb(23, 23, 23)"
+   }
+  },
+  "Send: shadow": {
+   "desktop light": {
+    "before": "none",
+    "after": "none",
+    "shadcn": "none"
+   },
+   "desktop dark": {
+    "shadcn": "none",
+    "before": "none",
+    "after": "none"
+   },
+   "mobile light": {
+    "before": "none",
+    "after": "none",
+    "shadcn": "none"
+   },
+   "mobile dark": {
+    "before": "none",
+    "shadcn": "none",
+    "after": "none"
+   }
+  },
+  "Send: cursor": {
+   "desktop light": {
+    "before": "default",
+    "after": "default",
+    "shadcn": "default"
+   },
+   "desktop dark": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   },
+   "mobile light": {
+    "before": "default",
+    "after": "default",
+    "shadcn": "default"
+   },
+   "mobile dark": {
+    "before": "default",
+    "shadcn": "default",
+    "after": "default"
+   }
+  }
+ },
+ "controls": {
+  "Add files, Lead preview: size": {
+   "desktop light": {
+    "before": "28 × 28",
+    "after": "32 × 32",
+    "shadcn": "32 × 32"
+   },
+   "desktop dark": {
+    "before": "28 × 28",
+    "after": "32 × 32",
+    "shadcn": "32 × 32"
+   },
+   "mobile light": {
+    "before": "28 × 28",
+    "after": "32 × 32",
+    "shadcn": "32 × 32"
+   },
+   "mobile dark": {
+    "before": "28 × 28",
+    "shadcn": "32 × 32",
+    "after": "32 × 32"
+   }
+  },
+  "Add files, Lead preview: radius": {
+   "desktop light": {
+    "before": "8px",
+    "after": "10px",
+    "shadcn": "18px"
+   },
+   "desktop dark": {
+    "before": "8px",
+    "after": "10px",
+    "shadcn": "18px"
+   },
+   "mobile light": {
+    "before": "8px",
+    "after": "10px",
+    "shadcn": "18px"
+   },
+   "mobile dark": {
+    "before": "8px",
+    "shadcn": "18px",
+    "after": "10px"
+   }
+  },
+  "Add files, Lead preview: border": {
+   "desktop light": {
+    "before": "1px rgb(229, 229, 229)",
+    "after": "1px rgb(229, 229, 229)",
+    "shadcn": "1px rgb(229, 229, 229)"
+   },
+   "desktop dark": {
+    "before": "1px rgb(255, 255, 255) at 15%",
+    "after": "1px rgb(255, 255, 255) at 15%",
+    "shadcn": "1px rgb(245, 255, 255) at 10%"
+   },
+   "mobile light": {
+    "before": "1px rgb(229, 229, 229)",
+    "after": "1px rgb(229, 229, 229)",
+    "shadcn": "1px rgb(229, 229, 229)"
+   },
+   "mobile dark": {
+    "before": "1px rgb(255, 255, 255) at 15%",
+    "shadcn": "1px rgb(245, 255, 255) at 10%",
+    "after": "1px rgb(255, 255, 255) at 15%"
+   }
+  },
+  "Add files, Lead preview: cursor": {
+   "desktop light": {
+    "before": "default",
+    "after": "default",
+    "shadcn": "default"
+   },
+   "desktop dark": {
+    "before": "default",
+    "after": "default",
+    "shadcn": "default"
+   },
+   "mobile light": {
+    "before": "default",
+    "after": "default",
+    "shadcn": "default"
+   },
+   "mobile dark": {
+    "before": "default",
+    "shadcn": "default",
+    "after": "default"
+   }
+  },
+  "Add files, Lead preview: presses that reach it": {
+   "desktop light": {
+    "before": "5 of 5",
+    "after": "5 of 5",
+    "shadcn": "5 of 5"
+   },
+   "desktop dark": {
+    "before": "5 of 5",
+    "after": "5 of 5",
+    "shadcn": "5 of 5"
+   },
+   "mobile light": {
+    "before": "5 of 5",
+    "after": "5 of 5",
+    "shadcn": "5 of 5"
+   },
+   "mobile dark": {
+    "before": "5 of 5",
+    "shadcn": "5 of 5",
+    "after": "5 of 5"
+   }
+  },
+  "Add files, Keeping Context Visible: size": {
+   "desktop light": {
+    "before": "28 × 28",
+    "after": "32 × 32",
+    "shadcn": "32 × 32"
+   },
+   "desktop dark": {
+    "before": "28 × 28",
+    "after": "32 × 32",
+    "shadcn": "32 × 32"
+   },
+   "mobile light": {
+    "before": "28 × 28",
+    "after": "32 × 32",
+    "shadcn": "32 × 32"
+   },
+   "mobile dark": {
+    "before": "28 × 28",
+    "shadcn": "32 × 32",
+    "after": "32 × 32"
+   }
+  },
+  "Add files, Keeping Context Visible: radius": {
+   "desktop light": {
+    "before": "8px",
+    "after": "10px",
+    "shadcn": "18px"
+   },
+   "desktop dark": {
+    "before": "8px",
+    "after": "10px",
+    "shadcn": "18px"
+   },
+   "mobile light": {
+    "before": "8px",
+    "after": "10px",
+    "shadcn": "18px"
+   },
+   "mobile dark": {
+    "before": "8px",
+    "shadcn": "18px",
+    "after": "10px"
+   }
+  },
+  "Add files, Keeping Context Visible: border": {
+   "desktop light": {
+    "before": "1px rgb(229, 229, 229)",
+    "after": "1px rgb(229, 229, 229)",
+    "shadcn": "1px rgb(229, 229, 229)"
+   },
+   "desktop dark": {
+    "before": "1px rgb(255, 255, 255) at 15%",
+    "after": "1px rgb(255, 255, 255) at 15%",
+    "shadcn": "1px rgb(245, 255, 255) at 10%"
+   },
+   "mobile light": {
+    "before": "1px rgb(229, 229, 229)",
+    "after": "1px rgb(229, 229, 229)",
+    "shadcn": "1px rgb(229, 229, 229)"
+   },
+   "mobile dark": {
+    "before": "1px rgb(255, 255, 255) at 15%",
+    "shadcn": "1px rgb(245, 255, 255) at 10%",
+    "after": "1px rgb(255, 255, 255) at 15%"
+   }
+  },
+  "Add files, Keeping Context Visible: cursor": {
+   "desktop light": {
+    "before": "default",
+    "after": "default",
+    "shadcn": "default"
+   },
+   "desktop dark": {
+    "before": "default",
+    "after": "default",
+    "shadcn": "default"
+   },
+   "mobile light": {
+    "before": "default",
+    "after": "default",
+    "shadcn": "default"
+   },
+   "mobile dark": {
+    "before": "default",
+    "shadcn": "default",
+    "after": "default"
+   }
+  },
+  "Add files, Keeping Context Visible: presses that reach it": {
+   "desktop light": {
+    "before": "5 of 5",
+    "after": "5 of 5",
+    "shadcn": "5 of 5"
+   },
+   "desktop dark": {
+    "before": "5 of 5",
+    "after": "5 of 5",
+    "shadcn": "5 of 5"
+   },
+   "mobile light": {
+    "before": "5 of 5",
+    "after": "5 of 5",
+    "shadcn": "5 of 5"
+   },
+   "mobile dark": {
+    "before": "5 of 5",
+    "shadcn": "5 of 5",
+    "after": "5 of 5"
+   }
+  },
+  "Add files, Following the Live Edge: size": {
+   "desktop light": {
+    "before": "28 × 28",
+    "after": "32 × 32",
+    "shadcn": "32 × 32"
+   },
+   "desktop dark": {
+    "before": "28 × 28",
+    "after": "32 × 32",
+    "shadcn": "32 × 32"
+   },
+   "mobile light": {
+    "before": "28 × 28",
+    "after": "32 × 32",
+    "shadcn": "32 × 32"
+   },
+   "mobile dark": {
+    "shadcn": "32 × 32",
+    "before": "28 × 28",
+    "after": "32 × 32"
+   }
+  },
+  "Add files, Following the Live Edge: radius": {
+   "desktop light": {
+    "before": "8px",
+    "after": "10px",
+    "shadcn": "18px"
+   },
+   "desktop dark": {
+    "before": "8px",
+    "after": "10px",
+    "shadcn": "18px"
+   },
+   "mobile light": {
+    "before": "8px",
+    "after": "10px",
+    "shadcn": "18px"
+   },
+   "mobile dark": {
+    "shadcn": "18px",
+    "before": "8px",
+    "after": "10px"
+   }
+  },
+  "Add files, Following the Live Edge: border": {
+   "desktop light": {
+    "before": "1px rgb(229, 229, 229)",
+    "after": "1px rgb(229, 229, 229)",
+    "shadcn": "1px rgb(229, 229, 229)"
+   },
+   "desktop dark": {
+    "before": "1px rgb(255, 255, 255) at 15%",
+    "after": "1px rgb(255, 255, 255) at 15%",
+    "shadcn": "1px rgb(245, 255, 255) at 10%"
+   },
+   "mobile light": {
+    "before": "1px rgb(229, 229, 229)",
+    "after": "1px rgb(229, 229, 229)",
+    "shadcn": "1px rgb(229, 229, 229)"
+   },
+   "mobile dark": {
+    "shadcn": "1px rgb(245, 255, 255) at 10%",
+    "before": "1px rgb(255, 255, 255) at 15%",
+    "after": "1px rgb(255, 255, 255) at 15%"
+   }
+  },
+  "Add files, Following the Live Edge: cursor": {
+   "desktop light": {
+    "before": "default",
+    "after": "default",
+    "shadcn": "default"
+   },
+   "desktop dark": {
+    "before": "default",
+    "after": "default",
+    "shadcn": "default"
+   },
+   "mobile light": {
+    "before": "default",
+    "after": "default",
+    "shadcn": "default"
+   },
+   "mobile dark": {
+    "shadcn": "default",
+    "before": "default",
+    "after": "default"
+   }
+  },
+  "Add files, Following the Live Edge: presses that reach it": {
+   "desktop light": {
+    "before": "5 of 5",
+    "after": "5 of 5",
+    "shadcn": "5 of 5"
+   },
+   "desktop dark": {
+    "before": "5 of 5",
+    "after": "5 of 5",
+    "shadcn": "5 of 5"
+   },
+   "mobile light": {
+    "before": "5 of 5",
+    "after": "5 of 5",
+    "shadcn": "5 of 5"
+   },
+   "mobile dark": {
+    "shadcn": "5 of 5",
+    "before": "5 of 5",
+    "after": "5 of 5"
+   }
+  },
+  "Add files, Following the Live Edge: its menu": {
+   "desktop light": {
+    "before": "click: 4 items, Enter: 4 items, Space: 4 items. Escape gives focus back",
+    "after": "click: 4 items, Enter: 4 items, Space: 4 items. Escape gives focus back",
+    "shadcn": "click: 4 items, Enter: 4 items, Space: 4 items. Escape gives focus back"
+   },
+   "desktop dark": {
+    "before": "click: 4 items, Enter: 4 items, Space: 4 items. Escape gives focus back",
+    "after": "click: 4 items, Enter: 4 items, Space: 4 items. Escape gives focus back",
+    "shadcn": "click: 4 items, Enter: 4 items, Space: 4 items. Escape gives focus back"
+   },
+   "mobile light": {
+    "before": "tap: 4 items, Enter: 4 items, Space: 4 items. Escape gives focus back",
+    "after": "tap: 4 items, Enter: 4 items, Space: 4 items. Escape gives focus back",
+    "shadcn": "tap: 4 items, Enter: 4 items, Space: 4 items. Escape gives focus back"
+   },
+   "mobile dark": {
+    "before": "tap: 4 items, Enter: 4 items, Space: 4 items. Escape gives focus back",
+    "shadcn": "tap: 4 items, Enter: 4 items, Space: 4 items. Escape gives focus back",
+    "after": "tap: 4 items, Enter: 4 items, Space: 4 items. Escape gives focus back"
+   }
+  },
+  "Tab start: size": {
+   "desktop light": {
+    "before": "101.94 × 25",
+    "after": "114.66 × 25",
+    "shadcn": "112.66 × 25"
+   },
+   "desktop dark": {
+    "before": "101.94 × 25",
+    "after": "114.66 × 25",
+    "shadcn": "112.66 × 25"
+   },
+   "mobile light": {
+    "before": "76.61 × 25",
+    "after": "89.33 × 25",
+    "shadcn": "84 × 25"
+   },
+   "mobile dark": {
+    "before": "76.61 × 25",
+    "shadcn": "84 × 25",
+    "after": "89.33 × 25"
+   }
+  },
+  "Tab start: radius": {
+   "desktop light": {
+    "before": "8px",
+    "after": "8px",
+    "shadcn": "18px"
+   },
+   "desktop dark": {
+    "before": "8px",
+    "after": "8px",
+    "shadcn": "18px"
+   },
+   "mobile light": {
+    "before": "8px",
+    "after": "8px",
+    "shadcn": "18px"
+   },
+   "mobile dark": {
+    "before": "8px",
+    "shadcn": "18px",
+    "after": "8px"
+   }
+  },
+  "Tab start: border": {
+   "desktop light": {
+    "before": "1px transparent",
+    "after": "1px transparent",
+    "shadcn": "1px transparent"
+   },
+   "desktop dark": {
+    "before": "1px transparent",
+    "after": "1px transparent",
+    "shadcn": "1px transparent"
+   },
+   "mobile light": {
+    "before": "1px transparent",
+    "after": "1px transparent",
+    "shadcn": "1px transparent"
+   },
+   "mobile dark": {
+    "before": "1px transparent",
+    "shadcn": "1px transparent",
+    "after": "1px transparent"
+   }
+  },
+  "Tab start: cursor": {
+   "desktop light": {
+    "before": "default",
+    "after": "default",
+    "shadcn": "default"
+   },
+   "desktop dark": {
+    "before": "default",
+    "after": "default",
+    "shadcn": "default"
+   },
+   "mobile light": {
+    "before": "default",
+    "after": "default",
+    "shadcn": "default"
+   },
+   "mobile dark": {
+    "before": "default",
+    "shadcn": "default",
+    "after": "default"
+   }
+  },
+  "Tab end: size": {
+   "desktop light": {
+    "before": "98.08 × 25",
+    "after": "114.67 × 25",
+    "shadcn": "112.67 × 25"
+   },
+   "desktop dark": {
+    "before": "98.08 × 25",
+    "after": "114.67 × 25",
+    "shadcn": "112.67 × 25"
+   },
+   "mobile light": {
+    "before": "72.75 × 25",
+    "after": "89.34 × 25",
+    "shadcn": "84 × 25"
+   },
+   "mobile dark": {
+    "before": "72.75 × 25",
+    "shadcn": "84 × 25",
+    "after": "89.34 × 25"
+   }
+  },
+  "Tab end: radius": {
+   "desktop light": {
+    "before": "8px",
+    "after": "8px",
+    "shadcn": "18px"
+   },
+   "desktop dark": {
+    "before": "8px",
+    "after": "8px",
+    "shadcn": "18px"
+   },
+   "mobile light": {
+    "before": "8px",
+    "after": "8px",
+    "shadcn": "18px"
+   },
+   "mobile dark": {
+    "before": "8px",
+    "shadcn": "18px",
+    "after": "8px"
+   }
+  },
+  "Tab end: border": {
+   "desktop light": {
+    "before": "1px transparent",
+    "after": "1px transparent",
+    "shadcn": "1px transparent"
+   },
+   "desktop dark": {
+    "before": "1px transparent",
+    "after": "1px transparent",
+    "shadcn": "1px transparent"
+   },
+   "mobile light": {
+    "before": "1px transparent",
+    "after": "1px transparent",
+    "shadcn": "1px transparent"
+   },
+   "mobile dark": {
+    "before": "1px transparent",
+    "shadcn": "1px transparent",
+    "after": "1px transparent"
+   }
+  },
+  "Tab end: cursor": {
+   "desktop light": {
+    "before": "default",
+    "after": "default",
+    "shadcn": "default"
+   },
+   "desktop dark": {
+    "before": "default",
+    "after": "default",
+    "shadcn": "default"
+   },
+   "mobile light": {
+    "before": "default",
+    "after": "default",
+    "shadcn": "default"
+   },
+   "mobile dark": {
+    "before": "default",
+    "shadcn": "default",
+    "after": "default"
+   }
+  },
+  "Tab last-anchor: size": {
+   "desktop light": {
+    "before": "143.98 × 25",
+    "after": "114.67 × 25",
+    "shadcn": "112.67 × 25"
+   },
+   "desktop dark": {
+    "before": "143.98 × 25",
+    "after": "114.67 × 25",
+    "shadcn": "112.67 × 25"
+   },
+   "mobile light": {
+    "before": "118.64 × 25",
+    "after": "89.33 × 25",
+    "shadcn": "94 × 25"
+   },
+   "mobile dark": {
+    "before": "118.64 × 25",
+    "shadcn": "94 × 25",
+    "after": "89.33 × 25"
+   }
+  },
+  "Tab last-anchor: radius": {
+   "desktop light": {
+    "before": "8px",
+    "after": "8px",
+    "shadcn": "18px"
+   },
+   "desktop dark": {
+    "before": "8px",
+    "after": "8px",
+    "shadcn": "18px"
+   },
+   "mobile light": {
+    "before": "8px",
+    "after": "8px",
+    "shadcn": "18px"
+   },
+   "mobile dark": {
+    "before": "8px",
+    "shadcn": "18px",
+    "after": "8px"
+   }
+  },
+  "Tab last-anchor: border": {
+   "desktop light": {
+    "before": "1px transparent",
+    "after": "1px transparent",
+    "shadcn": "1px transparent"
+   },
+   "desktop dark": {
+    "before": "1px rgb(255, 255, 255) at 15%",
+    "after": "1px rgb(255, 255, 255) at 15%",
+    "shadcn": "1px transparent"
+   },
+   "mobile light": {
+    "before": "1px transparent",
+    "after": "1px transparent",
+    "shadcn": "1px transparent"
+   },
+   "mobile dark": {
+    "before": "1px rgb(255, 255, 255) at 15%",
+    "shadcn": "1px transparent",
+    "after": "1px rgb(255, 255, 255) at 15%"
+   }
+  },
+  "Tab last-anchor: cursor": {
+   "desktop light": {
+    "before": "default",
+    "after": "default",
+    "shadcn": "default"
+   },
+   "desktop dark": {
+    "before": "default",
+    "after": "default",
+    "shadcn": "default"
+   },
+   "mobile light": {
+    "before": "default",
+    "after": "default",
+    "shadcn": "default"
+   },
+   "mobile dark": {
+    "before": "default",
+    "shadcn": "default",
+    "after": "default"
+   }
+  },
+  "Tab end: presses that reach it": {
+   "desktop light": {
+    "before": "5 of 5",
+    "after": "5 of 5",
+    "shadcn": "5 of 5"
+   },
+   "desktop dark": {
+    "before": "5 of 5",
+    "after": "5 of 5",
+    "shadcn": "5 of 5"
+   },
+   "mobile light": {
+    "before": "5 of 5",
+    "after": "5 of 5",
+    "shadcn": "5 of 5"
+   },
+   "mobile dark": {
+    "before": "5 of 5",
+    "shadcn": "5 of 5",
+    "after": "5 of 5"
+   }
+  },
+  "Tab end: selected by a press": {
+   "desktop light": {
+    "before": "true",
+    "after": "true",
+    "shadcn": "true"
+   },
+   "desktop dark": {
+    "before": "true",
+    "after": "true",
+    "shadcn": "true"
+   },
+   "mobile light": {
+    "before": "true",
+    "after": "true",
+    "shadcn": "true"
+   },
+   "mobile dark": {
+    "before": "true",
+    "shadcn": "true",
+    "after": "true"
+   }
+  },
+  "Outline button: size": {
+   "desktop light": {
+    "before": "36 × 36",
+    "after": "36 × 36",
+    "shadcn": "36 × 36"
+   },
+   "desktop dark": {
+    "before": "36 × 36",
+    "after": "36 × 36",
+    "shadcn": "36 × 36"
+   },
+   "mobile light": {
+    "before": "36 × 36",
+    "after": "36 × 36",
+    "shadcn": "36 × 36"
+   },
+   "mobile dark": {
+    "before": "36 × 36",
+    "shadcn": "36 × 36",
+    "after": "36 × 36"
+   }
+  },
+  "Outline button: radius": {
+   "desktop light": {
+    "before": "8px",
+    "after": "8px",
+    "shadcn": "8px"
+   },
+   "desktop dark": {
+    "before": "8px",
+    "after": "8px",
+    "shadcn": "8px"
+   },
+   "mobile light": {
+    "before": "8px",
+    "after": "8px",
+    "shadcn": "8px"
+   },
+   "mobile dark": {
+    "before": "8px",
+    "shadcn": "8px",
+    "after": "8px"
+   }
+  },
+  "Outline button: border": {
+   "desktop light": {
+    "before": "1px transparent",
+    "after": "1px transparent",
+    "shadcn": "none"
+   },
+   "desktop dark": {
+    "before": "1px transparent",
+    "after": "1px transparent",
+    "shadcn": "none"
+   },
+   "mobile light": {
+    "before": "1px transparent",
+    "after": "1px transparent",
+    "shadcn": "none"
+   },
+   "mobile dark": {
+    "before": "1px transparent",
+    "shadcn": "none",
+    "after": "1px transparent"
+   }
+  },
+  "Outline button: cursor": {
+   "desktop light": {
+    "before": "pointer",
+    "after": "default",
+    "shadcn": "default"
+   },
+   "desktop dark": {
+    "before": "pointer",
+    "after": "default",
+    "shadcn": "default"
+   },
+   "mobile light": {
+    "before": "pointer",
+    "after": "default",
+    "shadcn": "default"
+   },
+   "mobile dark": {
+    "before": "pointer",
+    "shadcn": "default",
+    "after": "default"
+   }
+  }
+ },
+ "focus": {
+  "Anchoring Turns: Tab stops": {
+   "desktop light": {
+    "before": "Reset anchored turns → Anchor user messages → Send Message",
+    "after": "Reset anchored turns → Anchor user messages → Send Message",
+    "shadcn": "Anchor user messages → Send Message"
+   },
+   "desktop dark": {
+    "before": "Reset anchored turns → Anchor user messages → Send Message",
+    "after": "Reset anchored turns → Anchor user messages → Send Message",
+    "shadcn": "Anchor user messages → Send Message"
+   },
+   "mobile light": {
+    "before": "Reset anchored turns → Anchor user messages → Send Message",
+    "after": "Reset anchored turns → Anchor user messages → Send Message",
+    "shadcn": "Anchor user messages → Send Message"
+   },
+   "mobile dark": {
+    "before": "Reset anchored turns → Anchor user messages → Send Message",
+    "after": "Reset anchored turns → Anchor user messages → Send Message",
+    "shadcn": "Anchor user messages → Send Message"
+   }
+  },
+  "Group Chat: Tab stops": {
+   "desktop light": {
+    "before": "Reset conversation → transcript → Add Rocky",
+    "after": "Reset conversation → transcript → Add Rocky",
+    "shadcn": "transcript → Add Rocky"
+   },
+   "desktop dark": {
+    "before": "Reset conversation → transcript → Add Rocky",
+    "after": "Reset conversation → transcript → Add Rocky",
+    "shadcn": "transcript → Add Rocky"
+   },
+   "mobile light": {
+    "before": "Reset conversation → transcript → Add Rocky",
+    "after": "Reset conversation → transcript → Add Rocky",
+    "shadcn": "transcript → Add Rocky"
+   },
+   "mobile dark": {
+    "before": "Reset conversation → transcript → Add Rocky",
+    "after": "Reset conversation → transcript → Add Rocky",
+    "shadcn": "transcript → Add Rocky"
+   }
+  },
+  "Keeping Context Visible: where it opens": {
+   "desktop light": {
+    "before": "at the end, jump button off",
+    "after": "at the end, jump button off",
+    "shadcn": "31px above the end, jump button on"
+   },
+   "desktop dark": {
+    "before": "at the end, jump button off",
+    "after": "at the end, jump button off",
+    "shadcn": "31px above the end, jump button on"
+   },
+   "mobile light": {
+    "before": "at the end, jump button off",
+    "after": "at the end, jump button off",
+    "shadcn": "144px above the end, jump button on"
+   },
+   "mobile dark": {
+    "before": "at the end, jump button off",
+    "after": "at the end, jump button off",
+    "shadcn": "144px above the end, jump button on"
+   }
+  },
+  "Keeping Context Visible: Tab stops": {
+   "desktop light": {
+    "before": "Reset context example → transcript → Add files → Previous context peek → Send",
+    "after": "Reset context example → transcript → Add files → Previous context peek → Send",
+    "shadcn": "Reset context example → transcript → Scroll to end → Add files → input → Send"
+   },
+   "desktop dark": {
+    "before": "Reset context example → transcript → Add files → Previous context peek → Send",
+    "after": "Reset context example → transcript → Add files → Previous context peek → Send",
+    "shadcn": "Reset context example → transcript → Scroll to end → Add files → input → Send"
+   },
+   "mobile light": {
+    "before": "Reset context example → transcript → Add files → Previous context peek → Send",
+    "after": "Reset context example → transcript → Add files → Previous context peek → Send",
+    "shadcn": "Reset context example → transcript → Scroll to end → Add files → input → Send"
+   },
+   "mobile dark": {
+    "before": "Reset context example → transcript → Add files → Previous context peek → Send",
+    "after": "Reset context example → transcript → Add files → Previous context peek → Send",
+    "shadcn": "Reset context example → transcript → Scroll to end → Add files → input → Send"
+   }
+  },
+  "Following the Live Edge: Tab stops": {
+   "desktop light": {
+    "before": "Reset stream → Add files → Send",
+    "after": "Reset stream → Add files → Send",
+    "shadcn": "Add files → Send"
+   },
+   "desktop dark": {
+    "before": "Reset stream → Add files → Send",
+    "after": "Reset stream → Add files → Send",
+    "shadcn": "Add files → Send"
+   },
+   "mobile light": {
+    "before": "Reset stream → Add files → Send",
+    "after": "Reset stream → Add files → Send",
+    "shadcn": "Add files → Send"
+   },
+   "mobile dark": {
+    "before": "Reset stream → Add files → Send",
+    "after": "Reset stream → Add files → Send",
+    "shadcn": "Add files → Send"
+   }
+  },
+  "Opening Saved Threads: where it opens": {
+   "desktop light": {
+    "after": "91px above the end, jump button on",
+    "before": "99px above the end, jump button on",
+    "shadcn": "at the end, jump button off"
+   },
+   "desktop dark": {
+    "before": "99px above the end, jump button on",
+    "after": "91px above the end, jump button on",
+    "shadcn": "at the end, jump button off"
+   },
+   "mobile light": {
+    "before": "168px above the end, jump button on",
+    "after": "160px above the end, jump button on",
+    "shadcn": "59px above the end, jump button on"
+   },
+   "mobile dark": {
+    "before": "168px above the end, jump button on",
+    "after": "160px above the end, jump button on",
+    "shadcn": "59px above the end, jump button on"
+   }
+  },
+  "Opening Saved Threads: Tab stops": {
+   "desktop light": {
+    "after": "transcript → Scroll to end → last-anchor",
+    "before": "transcript → Scroll to end → last-anchor",
+    "shadcn": "transcript → last-anchor"
+   },
+   "desktop dark": {
+    "before": "transcript → Scroll to end → last-anchor",
+    "after": "transcript → Scroll to end → last-anchor",
+    "shadcn": "transcript → last-anchor"
+   },
+   "mobile light": {
+    "before": "transcript → Scroll to end → last-anchor",
+    "after": "transcript → Scroll to end → last-anchor",
+    "shadcn": "transcript → Scroll to end → last-anchor"
+   },
+   "mobile dark": {
+    "before": "transcript → Scroll to end → last-anchor",
+    "after": "transcript → Scroll to end → last-anchor",
+    "shadcn": "transcript → Scroll to end → last-anchor"
+   }
+  },
+  "Loading Earlier Messages: Tab stops": {
+   "desktop light": {
+    "after": "Reset loaded messages → transcript → Load History",
+    "before": "Reset loaded messages → transcript → Load History",
+    "shadcn": "transcript → Load History"
+   },
+   "desktop dark": {
+    "before": "Reset loaded messages → transcript → Load History",
+    "after": "Reset loaded messages → transcript → Load History",
+    "shadcn": "transcript → Load History"
+   },
+   "mobile light": {
+    "before": "Reset loaded messages → transcript → Load History",
+    "after": "Reset loaded messages → transcript → Load History",
+    "shadcn": "transcript → Load History"
+   },
+   "mobile dark": {
+    "before": "Reset loaded messages → transcript → Load History",
+    "after": "Reset loaded messages → transcript → Load History",
+    "shadcn": "transcript → Load History"
+   }
+  },
+  "Animating New Messages: Tab stops": {
+   "desktop light": {
+    "before": "Reset animated messages → Animation preset → Send Message",
+    "after": "Reset animated messages → Animation preset → Send Message",
+    "shadcn": "Animation preset → Send Message"
+   },
+   "desktop dark": {
+    "before": "Reset animated messages → Animation preset → Send Message",
+    "after": "Reset animated messages → Animation preset → Send Message",
+    "shadcn": "Animation preset → Send Message"
+   },
+   "mobile light": {
+    "before": "Reset animated messages → Animation preset → Send Message",
+    "after": "Reset animated messages → Animation preset → Send Message",
+    "shadcn": "Animation preset → Send Message"
+   },
+   "mobile dark": {
+    "before": "Reset animated messages → Animation preset → Send Message",
+    "after": "Reset animated messages → Animation preset → Send Message",
+    "shadcn": "Animation preset → Send Message"
+   }
+  },
+  "Tracking the Reader's Position: Tab stops": {
+   "desktop light": {
+    "after": "transcript → Open transcript outline → Review the incident handoff and  → What was the customer impact? → What actions are open? → Give me the follow-up checklist.",
+    "before": "transcript → Open transcript outline → Review the incident handoff and  → What was the customer impact? → What actions are open? → Give me the follow-up checklist.",
+    "shadcn": "transcript → Open transcript outline"
+   },
+   "desktop dark": {
+    "before": "transcript → Open transcript outline → Review the incident handoff and  → What was the customer impact? → What actions are open? → Give me the follow-up checklist.",
+    "after": "transcript → Open transcript outline → Review the incident handoff and  → What was the customer impact? → What actions are open? → Give me the follow-up checklist.",
+    "shadcn": "transcript → Open transcript outline"
+   },
+   "mobile light": {
+    "before": "transcript → Open transcript outline → Review the incident handoff and  → What was the customer impact? → What actions are open? → Give me the follow-up checklist.",
+    "after": "transcript → Open transcript outline → Review the incident handoff and  → What was the customer impact? → What actions are open? → Give me the follow-up checklist.",
+    "shadcn": "transcript → Open transcript outline"
+   },
+   "mobile dark": {
+    "before": "transcript → Open transcript outline → Review the incident handoff and  → What was the customer impact? → What actions are open? → Give me the follow-up checklist.",
+    "after": "transcript → Open transcript outline → Review the incident handoff and  → What was the customer impact? → What actions are open? → Give me the follow-up checklist.",
+    "shadcn": "transcript → Open transcript outline"
+   }
+  },
+  "Reset with nothing to reset": {
+   "desktop light": {
+    "after": "takes focus, and its tooltip shows",
+    "before": "takes focus, and its tooltip shows",
+    "shadcn": "takes no focus, so no tooltip"
+   },
+   "desktop dark": {
+    "before": "takes focus, and its tooltip shows",
+    "after": "takes focus, and its tooltip shows",
+    "shadcn": "takes no focus, so no tooltip"
+   },
+   "mobile light": {
+    "before": "takes focus, and its tooltip shows",
+    "after": "takes focus, and its tooltip shows",
+    "shadcn": "takes no focus, so no tooltip"
+   },
+   "mobile dark": {
+    "before": "takes focus, and its tooltip shows",
+    "after": "takes focus, and its tooltip shows",
+    "shadcn": "takes no focus, so no tooltip"
+   }
+  },
+  "Reset pressed with Enter": {
+   "desktop light": {
+    "after": "focus on Reset stream, then Tab to Add files",
+    "before": "focus on Reset stream, then Tab to Add files",
+    "shadcn": "focus on the page, then Tab to Add files"
+   },
+   "desktop dark": {
+    "before": "focus on Reset stream, then Tab to Add files",
+    "after": "focus on Reset stream, then Tab to Add files",
+    "shadcn": "focus on the page, then Tab to Add files"
+   },
+   "mobile light": {
+    "before": "focus on Reset stream, then Tab to Add files",
+    "after": "focus on Reset stream, then Tab to Add files",
+    "shadcn": "focus on the page, then Tab to Add files"
+   },
+   "mobile dark": {
+    "before": "focus on Reset stream, then Tab to Add files",
+    "after": "focus on Reset stream, then Tab to Add files",
+    "shadcn": "focus on the page, then Tab to Add files"
+   }
+  },
+  "Outline from the keyboard": {
+   "desktop light": {
+    "after": "Tab to “Review the incident handoff and ”, and Enter scrolls the transcript -585px",
+    "before": "Tab to “Review the incident handoff and ”, and Enter scrolls the transcript -641px",
+    "shadcn": "Tab leaves it, so no question can be reached"
+   },
+   "desktop dark": {
+    "before": "Tab to “Review the incident handoff and ”, and Enter scrolls the transcript -641px",
+    "after": "Tab to “Review the incident handoff and ”, and Enter scrolls the transcript -585px",
+    "shadcn": "Tab leaves it, so no question can be reached"
+   },
+   "mobile light": {
+    "before": "Tab to “Review the incident handoff and ”, and Enter scrolls the transcript -823px",
+    "after": "Tab to “Review the incident handoff and ”, and Enter scrolls the transcript -767px",
+    "shadcn": "Tab leaves it, so no question can be reached"
+   },
+   "mobile dark": {
+    "before": "Tab to “Review the incident handoff and ”, and Enter scrolls the transcript -823px",
+    "after": "Tab to “Review the incident handoff and ”, and Enter scrolls the transcript -767px",
+    "shadcn": "Tab leaves it, so no question can be reached"
+   }
+  }
+ },
+ "forced": {
+  "Add files": {
+   "desktop light": {
+    "before": "28 × 28, border 1px rgb(0, 0, 0)",
+    "after": "32 × 32, border 1px rgb(0, 0, 0)",
+    "shadcn": "32 × 32, border 1px rgb(0, 0, 0)"
+   },
+   "desktop dark": {
+    "before": "28 × 28, border 1px rgb(255, 255, 255)",
+    "after": "32 × 32, border 1px rgb(255, 255, 255)",
+    "shadcn": "32 × 32, border 1px rgb(255, 255, 255)"
+   },
+   "mobile light": {
+    "before": "28 × 28, border 1px rgb(0, 0, 0)",
+    "after": "32 × 32, border 1px rgb(0, 0, 0)",
+    "shadcn": "32 × 32, border 1px rgb(0, 0, 0)"
+   },
+   "mobile dark": {
+    "before": "28 × 28, border 1px rgb(255, 255, 255)",
+    "shadcn": "32 × 32, border 1px rgb(255, 255, 255)",
+    "after": "32 × 32, border 1px rgb(255, 255, 255)"
+   }
+  },
+  "Send": {
+   "desktop light": {
+    "before": "32 × 32, border 1px rgb(0, 0, 0)",
+    "after": "32 × 32, border 1px rgb(0, 0, 0)",
+    "shadcn": "32 × 32, border 1px rgb(0, 0, 0)"
+   },
+   "desktop dark": {
+    "before": "32 × 32, border 1px rgb(255, 255, 255)",
+    "after": "32 × 32, border 1px rgb(255, 255, 255)",
+    "shadcn": "32 × 32, border 1px rgb(255, 255, 255)"
+   },
+   "mobile light": {
+    "before": "32 × 32, border 1px rgb(0, 0, 0)",
+    "after": "32 × 32, border 1px rgb(0, 0, 0)",
+    "shadcn": "32 × 32, border 1px rgb(0, 0, 0)"
+   },
+   "mobile dark": {
+    "before": "32 × 32, border 1px rgb(255, 255, 255)",
+    "shadcn": "32 × 32, border 1px rgb(255, 255, 255)",
+    "after": "32 × 32, border 1px rgb(255, 255, 255)"
+   }
+  }
+ }
+}

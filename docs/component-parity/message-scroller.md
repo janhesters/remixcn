@@ -1,8 +1,68 @@
 # Message Scroller
 
-**Result: Pending.** RemixCN's Message Scroller page now has all eleven of shadcn's demos in its order, with shadcn's cards, titles, controls and scripted conversations, and in the scripted steps the same layers open, the same toasts show and each animation preset starts from the same frame. Where the steps differ, finding 5 and the steps table say how and why. What differs is either decided for accessibility, such as each transcript's own name, or comes from the Rhea style and blue theme of shadcn's previews, which [#410](https://github.com/janhesters/remixcn/issues/410) rechecks against the shared styles once [#260](https://github.com/janhesters/remixcn/pull/260) lands.
+**Result: Pending.** RemixCN's Message Scroller page now has all eleven of shadcn's demos in its order, with shadcn's cards, titles, controls and scripted conversations, and in the scripted steps the same layers open, the same toasts show and each animation preset starts from the same frame. Where the steps differ, finding 5 and the steps table say how and why. What differs is either decided for accessibility, such as each transcript's own name, or comes from the Rhea style and blue theme of shadcn's previews, which [#410](https://github.com/janhesters/remixcn/issues/410) rechecks against the shared styles once [#260](https://github.com/janhesters/remixcn/pull/260) lands. Since then, [#1539](#nova-comparison) matched the demos' controls, message gap and icons to Nova, and settled each recorded difference in Tab order.
 
 This compares shadcn's live Base UI page with RemixCN's page as [PR #287](https://github.com/janhesters/remixcn/pull/287) builds it on the current main, at commit `3d39a458`, with RemixCN's current base styles.
+
+## Nova comparison
+
+[#1539](https://github.com/janhesters/remixcn/issues/1539) compared the demos' controls, spacing and focus with shadcn's, before and after its change.
+
+| Input | Value |
+| --- | --- |
+| Captured | `2026-12-23T17:02:19.572Z` |
+| Reference for the shared parts | https://ui.shadcn.com/preview/base/message-scroller-example?preset=b0, in Nova with the Neutral theme |
+| Reference for the demos | https://ui.shadcn.com/docs/components/base/message-scroller, which draws them in Rhea. Both are deployment `dpl_3LvEYYSF1JjP7io1C2mJJeS51ta2` |
+| RemixCN | Static builds of `fd40eca29`, before, and `bae1ba451`, after |
+| Browser | Chromium 156.0.8078.4, headless, at 1280×800 with a mouse and 390×844 with touch, in light and dark |
+| Reproduce | [`batches/1539/`](batches/1539/README.md) |
+
+[`summary.md`](evidence/message-scroller/1539/summary.md) lists every value, and [`message-scroller.json`](evidence/message-scroller/1539/message-scroller.json) every reading. Each picture shows the reference, before and after side by side at one scale.
+
+| Pictures | 1280×800, light | 1280×800, dark | 390×844, light | 390×844, dark |
+| --- | --- | --- | --- | --- |
+| Shared parts, beside Nova | [picture](evidence/message-scroller/1539/pairs/nova-desktop-light.webp) | [picture](evidence/message-scroller/1539/pairs/nova-desktop-dark.webp) | [picture](evidence/message-scroller/1539/pairs/nova-mobile-light.webp) | [picture](evidence/message-scroller/1539/pairs/nova-mobile-dark.webp) |
+| Composer with Add files | [picture](evidence/message-scroller/1539/pairs/composer-desktop-light.webp) | [picture](evidence/message-scroller/1539/pairs/composer-desktop-dark.webp) | [picture](evidence/message-scroller/1539/pairs/composer-mobile-light.webp) | [picture](evidence/message-scroller/1539/pairs/composer-mobile-dark.webp) |
+| Add files, open | [picture](evidence/message-scroller/1539/pairs/menu-desktop-light.webp) | [picture](evidence/message-scroller/1539/pairs/menu-desktop-dark.webp) | [picture](evidence/message-scroller/1539/pairs/menu-mobile-light.webp) | [picture](evidence/message-scroller/1539/pairs/menu-mobile-dark.webp) |
+| Tabs of Opening Saved Threads | [picture](evidence/message-scroller/1539/pairs/tabs-desktop-light.webp) | [picture](evidence/message-scroller/1539/pairs/tabs-desktop-dark.webp) | [picture](evidence/message-scroller/1539/pairs/tabs-mobile-light.webp) | [picture](evidence/message-scroller/1539/pairs/tabs-mobile-dark.webp) |
+| Reset with nothing to reset, focused | [picture](evidence/message-scroller/1539/pairs/reset-at-rest-desktop-light.webp) | [picture](evidence/message-scroller/1539/pairs/reset-at-rest-desktop-dark.webp) | [picture](evidence/message-scroller/1539/pairs/reset-at-rest-mobile-light.webp) | [picture](evidence/message-scroller/1539/pairs/reset-at-rest-mobile-dark.webp) |
+| Reset, after Enter | [picture](evidence/message-scroller/1539/pairs/reset-pressed-desktop-light.webp) | [picture](evidence/message-scroller/1539/pairs/reset-pressed-desktop-dark.webp) | [picture](evidence/message-scroller/1539/pairs/reset-pressed-mobile-light.webp) | [picture](evidence/message-scroller/1539/pairs/reset-pressed-mobile-dark.webp) |
+| Outline from the keyboard | [picture](evidence/message-scroller/1539/pairs/outline-desktop-light.webp) | [picture](evidence/message-scroller/1539/pairs/outline-desktop-dark.webp) | [picture](evidence/message-scroller/1539/pairs/outline-mobile-light.webp) | [picture](evidence/message-scroller/1539/pairs/outline-mobile-dark.webp) |
+| Composer in forced colors | [picture](evidence/message-scroller/1539/pairs/forced-desktop-light.webp) | [picture](evidence/message-scroller/1539/pairs/forced-desktop-dark.webp) | [picture](evidence/message-scroller/1539/pairs/forced-mobile-light.webp) | [picture](evidence/message-scroller/1539/pairs/forced-mobile-dark.webp) |
+
+### Fixed
+
+Each value reads the same in both themes, and at both sizes unless the table says otherwise.
+
+| Difference | Part | shadcn | Before | After |
+| --- | --- | --- | --- | --- |
+| `message-scroller-31c23` | Add files, in all three composers | 32×32px | 28×28px | 32×32px |
+| The same | Its corners, which are Nova's 10px at this size | 18px, Rhea's | 8px | 10px |
+| `message-scroller-63fb6` | The start, end and last-anchor tabs at 1280 | 112.7, 112.7 and 112.7px | 101.9, 98.1 and 144px | 114.7, 114.7 and 114.7px |
+| `message-scroller-975d0` | The same tabs at 390 | 84, 84 and 94px | 76.6, 72.8 and 118.6px | 89.3, 89.3 and 89.3px |
+| `message-scroller-a5698` | Cursor over the outline's button | The arrow | The hand | The arrow |
+| Not recorded | Gap between messages, beside Nova | 24px | 32px | 24px |
+| Not recorded | Icons of Reset, Send, Add files, its menu and the empty states | Lucide's | Drawn by hand | Lucide's |
+
+The tabs' last 2px and 5.3px come from Rhea: its cards have 20px of padding against Nova's 16px, and its font makes last-anchor wider than a third of the row at 390.
+
+### Kept
+
+| Difference | shadcn | RemixCN, before and after | Why it stays |
+| --- | --- | --- | --- |
+| `message-scroller-3bdb1`, `3f574`, `103af`: Reset is a Tab stop while there is nothing to reset | Natively disabled, so Tab skips it and its tooltip can't show. Pressed with Enter, it turns off and focus falls to the page | Off with `aria-disabled`. It takes focus and shows its tooltip, and focus stays on it after Enter | A keyboard user can read what the icon does and keeps their place (rows 81 and 85 of the [earlier decisions](prior-decisions.md#decisions)). It adds one stop |
+| `message-scroller-70968`: the end button in Keeping Context Visible is no Tab stop | Rhea's composer overlaps the transcript, which rests 31px above its end at 1280 and 144px at 390, so its end button is on | The transcript rests at its end, so the button is off | A button that scrolls nowhere is no use as a stop. It's a stop once the reader scrolls up |
+| `message-scroller-6823b`: the end button in Opening Saved Threads is a Tab stop | Opens at the end at 1280, so the button is off. At 390 it opens 59px above and the button is a stop too | Opens at the last question, 91px above the end at 1280 and 160px at 390 | `last-anchor` asks for the last question, and there is more to read below it (row 57) |
+| `message-scroller-ad700`: Tab goes on into the outline's questions | Focus opens the questions, but Tab leaves them, so none can be reached | Tab reaches all four, and Enter jumps to one | The outline works from the keyboard |
+
+### Pending
+
+| Difference | Owner |
+| --- | --- |
+| `message-scroller-719e6`: the composer has a small shadow, where Nova has none | Input Group, in [#1492](https://github.com/janhesters/remixcn/issues/1492) |
+| The composer's and buttons' shared styles, measured again once every repair is on main | [#1479](https://github.com/janhesters/remixcn/issues/1479) |
+
+Every other shared part measured, the card, jump button, footer, composer and Send, reads as Nova's in size, corners, border and color. Add files takes a press in its middle and 1px inside each edge, opens its four items by pointer or touch, Enter and Space, and takes focus back on Escape. In forced colors it keeps its 1px border.
 
 ## Capture inputs
 
